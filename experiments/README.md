@@ -142,6 +142,14 @@ python -I experiments/recheck-dorsal-photo-order/check.py PHOTOS.xlsx
 
 Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal opportunities, one in-horizon joint dive and zero paired scores.
 
+[T-3398 · Simulated track joins](../theories/failed/id-rejoin.md#replay) · [Plan](id-rejoin-plan.md) · [Timing](id-centre-rejoin.md) · [Assignment](id-masterpeak-rejoin.md) · [Missing sources](id-bandcopy-rejoin.md) · [Precision](id-bandnull-rejoin.md) · [Shared errors](id-rejoin-coverage.md)
+
+[T-3398 · Turnover](id-centre-rejointurn.md) · [Equal volume](id-bandcopy-rejoinquota.md) · [Partial assignment](id-masterpeak-rejoinpartial.md) · [Midpoint](id-bandnull-rejoinmid.md)
+
+[T-3398 · Continuous timing errors](id-centre-rejoinnoise.md) · [Shared queries](id-bandcopy-rejoinshared.md) · [Array span](id-masterpeak-rejoingeom.md) · [Clock steps](id-bandnull-rejoinshift.md)
+
+[T-3398 · Moving reflection](id-centre-rejoinecho.md) · [Assignment](id-masterpeak-rejoinecho.md) · [Delayed copy](id-bandcopy-rejoinecho.md) · [Spacing check](id-bandnull-rejoinecho.md)
+
 [T-3040 · Search starts after nominal pulsed sonar arrival](../theories/failed/ping-restart-risk.md) · [Frozen plan](recheck-ping-restart-risk/plan.md) · [Replay and independent check](../theories/failed/ping-restart-risk.md#replay). Pinned S299R CSV. The short-pulse sample gives 73 forward starts vs 75.32 matched expected.
 
 [T-3290 · Four series on two tags](../theories/current/four-sources.md) · [Checks and source versions](four-sources/README.md). All 15 partitions tested in each window. A single link separates two groups from three in one filtered bout.
@@ -343,6 +351,28 @@ ten reruns and verdict retire. Each case precedes its nine forecasts.
 python -I experiments/recheck-hunt-gap-timing/score.py "$D/clall.txt"
 python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
 ~~~
+
+## Paired acceleration
+
+[Plan](paired-effort-plan.md) · [Results](../theories/failed/paired-effort.md).
+Set D to an external directory containing [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals)
+v1 and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) 0a36e4c.
+Run from the repository root with Python 3.14.7, numpy 2.5.5,
+rdata 1.0.0 and pandas 3.1.2.
+
+~~~sh
+python -I experiments/paired-effort.py "$D/experiment_clean.RData" "$D/Supplementary_data.Rdata"
+~~~
+
+Omit the second input for the planned analysis alone. The reader checks
+hashes and reads primitive XDR vectors from the first input. POSIXct warnings
+on the second leave numeric UTC seconds. No manual steps. Expect 740 recent
+cues in 1,847 tests, MSE .115504 history, .115369 recent and .115227 older.
+Case lines give group, one-based mtab_all B row, log target, two cue flags
+(recent then older), three predictions in MSE order and two cue probabilities.
+Date lines give shift in ms, group, total, recent count, three losses and
+linear and quadratic coefficients for change in loss. The optional check
+prints matching grid and stroke counts, then two paired comparisons.
 
 ## Paired pursuit and stroke-drop order
 
@@ -2207,6 +2237,12 @@ OPENBLAS_NUM_THREADS=1 python3 -m experiments.gulf_slowing "$D"
 
 Expect 167, 114, 154 and 167 forecasts with 43, 29, 39 and 39 positive labels. Primary means .28640769, .32311080, .31694911, .32535082. No detection or manual scoring.
 
+## T-3397 · Extending a change in click spacing
+
+[Result](../theories/failed/next-gap-trend.md) · [Frozen plan](next-gap-trend/plan.md) · [Waveform replay and independent check](next-gap-trend/).
+Run `python3 -I experiments/next-gap-trend/replay.py` with NumPy on the daily sums.
+Across 1,260 and 3,633 forecasts, weekly mean error rose by 7.07 and 6.71 ms versus repeating the last interval.
+
 ## T02 · Two stereo click trains
 
 [Replay and results](../theories/current/stereo-spacing.md#replay) · [Plan](stereo-spacing/plan.md) · [Decisions](stereo-spacing/output.txt). Use the [S2094P](../SOURCES.md#s2094p-pamguard-stereo-examples) ZIP and NumPy. Expect 40 development and eight later returns, 60.898 → 61.879 ms later.
@@ -2723,6 +2759,10 @@ python3 -I experiments/depth-choice/score.py "$D" --cases
 
 Expect 428 forecasts in 80 files and 21 date groups. Depth choice saves 0.136% against equal pooling (−6.358 to +5.616%). The last command lists every case in descending order of error saved. F, D and H mean equal weights, depth choice and horizontal choice, and y is the later speed. The replay starts at derived measurements. It requires no manual scoring and does not reconstruct the acoustic tracks.
 
+## T-3407 · Which test recordings enter training?
+
+[Report](../theories/current/pam-days.md) · [Replay](pam-days/README.md#replay) · [Plan](pam-days/plan.md) · [Day and fold table](pam-days/days.csv). Rebuild both classifier partitions. All 1,151 spectrogram test parents contribute a short piece under the example encoder recipe, zero after assigning by parent.
+
 ## T-2883 · When does a detector lose the start of a coda?
 
 [Report](../theories/current/start-detection-guide.md) · [Replay](start-detection-guide/README.md) · [#2883](https://github.com/DenisSergeevitch/whales2human/pull/2883) · @eugeneasib
@@ -3182,6 +3222,26 @@ python3 -I experiments/return-mirror/exposure.py experiments/near-join-calls.csv
 ## T-3054 · Can new wearer clocks supply anchors for a second tag on a labelled coda?
 
 [Replay and credits](wearer-clock-anchors/README.md) · [Report](../theories/failed/wearer-clock-anchors.md)
+
+## Dive floor in 2019
+
+[Plan](dive-floor19-plan.md) · [Results](../theories/failed/dive-floor19.md).
+Point D outside the repository to [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+0a36e4c and [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals) v1.
+From the root with Python 3.14.7, rdata 1.0.0, pandas 3.1.2 and numpy 2.5.5 run
+
+~~~sh
+python -m experiments.dive_floor19 "$D/Supplementary_data.Rdata" "$D/experiment_clean.RData"
+~~~
+
+Both hashes checked. POSIXct warnings leave numeric UTC seconds.
+Expect 31 dives at zero offset and equal-date MAE 149.216, 151.019,
+150.055 and 144.537 m. Case lines give offset in ms, B, one-based mtab
+row, recent and earlier classes, one-based event rows, durations in s,
+B minute depth changes before recent onset and at issue, past and future
+excursions, then errors for persistence, recent, earlier and constant
+subtraction in m. Bound lines give numerator and dive count per pair.
+No manual joins.
 
 ## Dive floor
 
@@ -18837,6 +18897,44 @@ events change a cue`.
 
 [T-684 length retrieval](../theories/failed/opening-memory.md) uses [opening_memory.py](opening_memory.py) with the pinned S01 dialogue file above. [Timer audit and replay](../theories/failed/opening-memory.md#reproduce-the-follow-up) also use the seven S04 clips and worksheets. The [caller audit](../theories/failed/opening-voice.md#replay) uses those files alone for signed waveform, gain and pulse checks.
 
+## FORK crossings
+
+[Plan](fork-onsets-plan.md) · [Report](../theories/failed/fork-onsets.md).
+Set D outside the checkout. Use the [S19A](../SOURCES.md#s19a-retagged-deployment)
+table and [S06](../SOURCES.md#s06-depth-and-posture) v2 files
+sw15_090aprh10.mat and sw15_090bprh10.mat. With Python 3.14.7,
+numpy 2.5.5 and scipy 1.18.1 run from the root
+
+~~~sh
+python -I experiments/fork-onsets.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+~~~
+
+Hashes checked, no manual steps. Cue lines give listener and partner
+row numbers, listener, end indices at 10 Hz, partner activity and
+crossing lag, triple, pair and half-height triple in ticks from issue.
+Control 0 uses the original grid, 1 matches the partner's activity.
+Arrays count crossings after rest through issue and the three peak
+rules in cue order. Expect three partner crossings, one triple
+(row 2422), 0.310 expected nearby and 1.404 matching activity.
+
+## Paired pressure at three openings
+
+[Plan](opening-depth-plan.md) · [Report](../theories/current/opening-depth.md).
+Set D outside the checkout. Use [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [S06](../SOURCES.md#s06-depth-and-posture) v2 sw15_090aprh10.mat
+and sw15_090bprh10.mat. From the root with Python 3.14.7, numpy 2.5.5
+and scipy 1.18.1 run
+
+~~~sh
+python -I experiments/opening-depth.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+~~~
+
+Hashes checked. No manual steps. Expect 38, 9 and 51 candidates.
+Cue output gives absolute gap change, signed gaps, signed crossing
+seconds (negative for ascent, zero for no crossing), prior 4 and 20 s
+changes and next 20 s changes. Positive depth change means descent.
+History rows give depth, 4 and 20 s speeds and capped annotation gap.
+
 ## Partner call and fluke strokes
 ## W03 voice check
 ## Reply direction
@@ -25922,6 +26020,32 @@ decision and compare `cue >= .5` with `y` for each miss. The check reads
 both files with pyreadr, joins forward from cue times, refits by solving
 the score equations and compares row keys, flags, labels, probabilities
 and losses (absolute tolerance 1e-8). No manual selection.
+
+### Seconds before a turn
+
+[Plan](buzz-turn-seconds-plan.md) · [Results](../theories/failed/buzz-turn-seconds.md).
+Set D to a directory outside this checkout holding
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) Supplementary_data.Rdata,
+[S300F](../SOURCES.md#s300f-norwegian-depth-plots) Appendix B as plots.pdf
+and [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals)
+experiment_clean.RData v1. The readers check hashes. From the repository
+root with Python 3.14.7 run
+
+~~~sh
+python -m pip install numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0 rdata==1.0.0 scipy==1.18.1 PyMuPDF==2.3 pillow==13.0.0 pypdf==7.4.2
+python -m experiments.buzz_turn_seconds "$D/Supplementary_data.Rdata" "$D/plots.pdf" "$D/experiment_clean.RData"
+~~~
+
+Expect 816 decisions, 33 turns, eight with A activity. Score lines give
+date, cases, turns, exposed cases and turns for A then B, losses for
+context, B seconds, A seconds, both and optionally the earlier control.
+Expect .241496 with B and .241483 with both. Coefficients give B then A.
+Steps give omitted date, threshold count, negative count and least slope.
+Bound gives linear slope at zero, best nonnegative coefficient and loss.
+Rows give group, B, one-based B and A cue rows, outcome, A cue flag,
+count, scaled age and carry-in for A then B, A and B seconds divided by
+ten, earlier value (zero placeholder outside control), then log odds in
+score order. Keep output local. No manual choices.
 
 ### Norwegian turns between minute readings
 
@@ -51953,6 +52077,24 @@ OPENBLAS_NUM_THREADS=1 python3 -m experiments.buzz_halves "$D" "$D/clall.txt"
 
 Expect 154, 98 and 61 forecasts. Mean losses in printed order .19066903, .21000781, .20830486, .20788935. All rotations .20751384. The shifted and stricter checks give 309, 312 and 185 decisions. No manual scoring.
 
+## Overlapping buzzes on 259
+
+[Plan](buzz-twins-plan.md) · [Report](../theories/failed/buzz-twins.md).
+Set D to an external directory containing [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals)
+v1 and [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+From the root with Python 3.14.7 and numpy 2.5.5 run
+
+~~~sh
+python -I experiments/buzz-twins.py "$D/experiment_clean.RData" "$D/clall.txt"
+~~~
+
+Both hashes checked. No manual steps. The built-in tests include
+exhaustive small alignments. Read window, pair, control, uncertainty
+in microseconds, two counts, target and two directional ceilings
+followed by their minimum. Expect primary minima 114 and 74 at
+500 microseconds. The extra runs lines give the two directional
+ceilings and their minimum at 2,000 microseconds (183 and 135).
+
 ## Buzz after buzz
 
 [Result](../theories/failed/buzz-after-buzz.md) · [Plan](buzz-after-buzz/plan.md) · [Expected output](buzz-after-buzz/output.txt).
@@ -53364,6 +53506,10 @@ previous miss, absolute projection error in metres, 18 features in
 report order (A before B within each movement measure) and the four
 probabilities. Omission lines drop test scores. Refit runs exclude
 a date from both training and testing. Clock shifts are in seconds.
+
+## Ionian pulse spacing and track hours
+
+[T-3400 result](../theories/current/ionian.md) · [Replay and input versions](ionian/README.md) · [Plan](ionian/plan.md). Run `python3 -I experiments/ionian/recount.py` for the 30 clock scenarios. The original PNGs and three text logs yield 1,833 plotted 2005 starts plus 81 more logged as loaded. Four have agreeing candidate spacings across folders. None has a verified caller-to-track link.
 
 ## Independent recording leads
 
@@ -61461,6 +61607,24 @@ Pre-registered plan: [`experiments/weber-galapagos/plan.md`](weber-galapagos/pla
 python3 -I experiments/weber-galapagos/score.py --s03 "$D/S03/codasp.galapagos.20260423.csv" --out experiments/weber-galapagos/results.json
 python3 -I experiments/weber-galapagos/check.py --s03 "$D/S03/codasp.galapagos.20260423.csv"
 ```
+
+## T-3399 Which results hang on Pacific codas measured in steps of 12.5 ms?
+
+[Result](pacific-steps/README.md) · [plan](pacific-steps/plan.md) · [every command](pacific-steps/commands.csv), [every study](pacific-steps/studies.csv), [every number that moves](pacific-steps/moves.csv), [what we read](pacific-steps/read.csv)
+
+Python 3.11 or later with numpy, scipy, pandas and openpyxl. `$D` holds `pacific_coda_data.csv` of [S02](../SOURCES.md#s02-pacific-codas) (SHA-256 `96bbf264…`), and for `draws.py` also `DominicaCodas.csv` of [S01](../SOURCES.md#s01-dominica-dialogues), `rsos211737_si_002.xlsx` of [S28V](../SOURCES.md#s28v-caribbean-repertoires) and the analysed table of [S782M](../SOURCES.md#s782m-mediterranean-dialects) as `med.csv`.
+
+```sh
+E=experiments/pacific-steps
+python3 -I $E/coarse.py days "$D/pacific_coda_data.csv"          # the days, places and clans, seconds
+python3 -I $E/coarse.py write "$D/pacific_coda_data.csv" OUT.csv without
+python3 -I $E/equal.py "$D/pacific_coda_data.csv"                # equal.txt, half a minute
+python3 -I $E/other_days.py "$D/pacific_coda_data.csv"           # other-days.txt, about two minutes
+python3 -I $E/draws.py "$D" 200 4                                # draws.txt, about twelve minutes
+python3 -I tools/check_corpus_hygiene.py --corpus s02 "$D/pacific_coda_data.csv" --verify-sha
+```
+
+Expect 2276 of 24237 rows on 21 days, a table of 21,961 rows, 9.842%, 8.772% and .079% equal pairs of three-click calls, p below .025 in 27.3% of the 400 sets, 1121 near-copies with 439 left without the rows, and in the last line 682 of them on coarse steps. The run of all published commands takes about 18 hours of computing and is described [there](pacific-steps/README.md#repeat-it).
 
 ## Whales off Hatteras, placed again from the sound
 
