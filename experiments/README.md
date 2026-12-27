@@ -3237,6 +3237,8 @@ python3 -I experiments/who-clicks/atlantic.py
 uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/who-clicks/codas.py experiments experiments/who-clicks score test
 ```
 
+[T-3563 · Which train retains a remote mark?](peak-survivor/README.md) · [Plan](peak-survivor/plan.md)
+
 ## T-3563 · Two clicks, one peak picker
 
 [T-3563 · Two clicks, one peak picker](peak-restarts/README.md) · [Plan](peak-restarts/plan.md) · From root run `python3 -IB experiments/peak-restarts/audit.py experiments/who-clicks` and `check.py` there with the same input. The report gives an exact comparison of per-trial records.
