@@ -6,6 +6,7 @@ from hashlib import sha256
 from math import hypot, sqrt
 from pathlib import Path
 import sys
+from random import Random
 
 import numpy as np
 from scipy.ndimage import gaussian_filter1d, median_filter
@@ -137,9 +138,9 @@ def opposing(r,side,values,q,cert):
     return out
 
 
-def spectrum(candidate,kind):
+def spectrum(candidate,kind,arrays=None):
     """Analytic interference spectrum of two separated Ricker pulses per cut."""
-    emit,L = acoustic_paths(candidate,kind=='fixed')
+    emit,L = acoustic_paths(candidate,kind=='fixed') if arrays is None else arrays
     loc = np.rint(200000*(emit+L/1500)).astype(int)
     # Validate the analytic simplification. The simulated cuts isolate both
     # complete pulses, with no other arrival and both in the untapered part.
@@ -188,6 +189,27 @@ def spectrum(candidate,kind):
     return j, bool(ok), readings
 
 
+def planted():
+    # Numerical guard only. Every path is known to be below the speed
+    # limit. Use its full delay range, never the smoothed one here.
+    rng = Random(3794)
+    for line in range(400):
+        H = rng.uniform(800,1400)
+        sec = rng.uniform(35,140)
+        time = np.linspace(0.,sec,65)
+        x = rng.uniform(2200,6500)+rng.uniform(-4,4)*time
+        z = rng.uniform(130,240)+rng.uniform(-.75,.75)*time
+        d,e = np.hypot(x,H-z),np.hypot(x,H+z)
+        surf = (e-d)/1.5
+        a,b = (np.hypot(x,H+40-z)-d)/1.5,(np.hypot(x,H+40+z)-e)/1.5
+        r = dict(z_h_m=str(H),h_bot_m='20',dur_s=str(sec+(d[-1]-d[0])/1500),
+                 dt_med_ms=str(np.median(surf)),dt_drift_ms=str(np.ptp(surf)))
+        marks = [str(y+rng.uniform(-.25,.25)) for y in (a[2],a[40],b[25],b[62])]
+        for side in (0,1):
+            assert not any(bound(r,side,marks,[3]*4,False)[1:])
+    print('400 moving ray controls, two orientations each, no false exclusions')
+
+
 def main(path):
     tally = Counter()
     for line,r,k,lag,q in read(path):
@@ -219,4 +241,5 @@ def main(path):
 
 
 if __name__ == '__main__':
+    planted()
     main(Path(sys.argv[1]))

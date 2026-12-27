@@ -1,3 +1,4 @@
+400 moving ray controls, two orientations each, no false exclusions
 50 speed 7.745950 other failures 2
   moving 0 0 7.680 25.617 8.800 24.988 8.660 25.200 9.860 25.274
   fixed 0 0 7.660 45.726 7.660 45.636 8.660 57.275 8.660 57.275
