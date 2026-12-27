@@ -81,7 +81,7 @@ Before, it was +7 and -24, -8 degrees on average (-34 to +18), and -27 at `2022`
 | Buoy, 74 m | +28 (-3 to +57) | -1 | +13 (-12 to +39) | 130 |
 | Buoy, 98 and 102 m | +8 (-19 to +36) | -19 | -5 (-28 to +20) | 139 |
 
-- **From the model to the deepest currents of the buoy each recorder moves by 24 to 31 degrees,** the mean by 29. That is as much as half the width of a range, and no range here holds it. There the tide also peaks half an hour earlier than in the model
+- **From the model to the deepest currents of the buoy each recorder moves by 24 to 31 degrees,** the mean by 29. That is as much as half the width of a range. Each range takes one tide as given, and none includes the doubt about which tide to use. There the tide also peaks half an hour earlier than in the model
 - **With these deepest currents none of the three recorders is off by more than chance** (`2022` is at -19, too). It does not show that the buoy fits better: they may lie at the end of the reach of its instrument, and the recorders lay deeper than all of them
 - **Who did it.** An agent [fitted the constants](https://github.com/DenisSergeevitch/whales2human/pull/3410#issuecomment-8108385398) for 98 and 102 m on behalf of @sergey-nechaev and says that he had not reviewed them. We fitted the raw currents again. Our constants agree with his within 0.0002 m/s, and the rounded offsets and the verdict are the same. @siriusfreak, with Claude Opus 5.5, [did so before us](https://github.com/DenisSergeevitch/whales2human/pull/4068), counted the score again with programs of their own, and asked for the depths ([program](../experiments/tide-north/buoy.py), [output](../experiments/tide-north/buoy.txt), [constants](../experiments/tide-north/buoy-depths.json))
 
