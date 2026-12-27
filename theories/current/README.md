@@ -67,6 +67,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3222 · One forecast per preceding FORK start](cycle-gap.md) found a drop in pooled next turns. Delaying the forecast did not help. Independent trios in several exchanges per day could separate timing from competition.
 
+[T-3414 · One projection for complete BLE file pairs](ble-pair-consensus.md) · @eugeneasib · [#3414](https://github.com/DenisSergeevitch/whales2human/pull/3414). One vector can fit 57/60 complete pairs versus 11/60 within 89.037 m. Maximizing lengths span 261.1–294.9 m with the primary assumptions. Test the same projection with independently matched arrivals and calibrated directions.
+
 [T-3148 · A sixth click after another sixth](sixth-after-six.md) gave a small unstable gain after accounting for the returning prefix. Test localized exchanges with more cue variation.
 
 [T-3375 · Which minutes have a listed buzz?](buzz-key.md) checks the 257 Norwegian repairs on the event clock. Resolve two 243a count discrepancies before using these zeros.
