@@ -148,17 +148,15 @@ PLANTED = "added_after_scoring/planted_two_modes"
 SAVED = {  # what numbers.json takes from the full results
     "3182": [
         "overall_verdict",
-        *(f"subsets/{s}/{x}" for s in SETS for x in ("load_counts", "eligible_cells", "eligible_dates", "loss_mae_equal_date", "paired_gain")),
-        *(f"subsets/{s}/{x}" for s in SETS for x in ("date_bootstrap_ci95", "permutation_null", "sign_agreement", "paired_cell_wins")),
-        *(f"subsets/{s}/{x}" for s in SETS for x in ("group_breakdown", "omissions", "criteria", "verdict")),
+        "subsets/S01_ALL/load_counts/rows",
+        *(f"subsets/{s}/{x}" for s in SETS for x in ("eligible_cells", "eligible_dates", "loss_mae_equal_date", "paired_gain", "date_bootstrap_ci95")),
+        *(f"subsets/{s}/{x}" for s in SETS for x in ("permutation_null/p_null", "permutation_null/exceed_count_vs_count", "permutation_null/draws", "verdict")),
         "posthoc/circularity_random_centroids/datasets/S01_ALL",
         "posthoc/day_shuffle_exploratory/datasets/S01_ALL",
         "posthoc/ec1_donor_size_subsampling",
     ],
     "3551": [
         "verdict",
-        "dataset_stats/S01",
-        "dataset_stats/S19A",
         *(f"cohorts/{g}/{x}" for g in GROUPS for x in ("n_unique_codas", "primary_Delta_E", "primary_raw_E", "guard_Delta_E_no_last", "guard_raw_E_no_last")),
         "cross_cohort_12/primary_Delta_E",
         "cross_cohort_12/guard_Delta_E_no_last",
@@ -243,7 +241,7 @@ def table(work):
     out = [
         "# Three studies with each coda counted once: all numbers",
         "",
-        "Written by [recount.py](recount.py) from the results. [Plan](plan.md) · [All values](numbers.json).",
+        "Written by [recount.py](recount.py) from the results. [Plan](plan.md) · [Values to full precision](numbers.json).",
         "",
         "- **As published:** every row, as on the pages. The programs gave the published results again within 1e-9.",
         "- **Each coda once:** the main count of the plan.",
@@ -339,14 +337,12 @@ def main():
     ap.add_argument("do", choices=["run", "table"])
     ap.add_argument("--inputs-dir", type=pathlib.Path)
     ap.add_argument("--work", type=pathlib.Path, required=True)
-    ap.add_argument("--studies", nargs="+", choices=FOLDER, default=list(FOLDER))
-    ap.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES))
     ap.add_argument("--jobs", type=int, default=4)
     args = ap.parse_args()
     if args.do == "run":
         args.work.mkdir(parents=True, exist_ok=True)
         with concurrent.futures.ProcessPoolExecutor(max_workers=args.jobs, max_tasks_per_child=1) as pool:
-            jobs = [pool.submit(run, s, m, args.inputs_dir.resolve(), args.work.resolve()) for s in args.studies for m in args.modes]
+            jobs = [pool.submit(run, s, m, args.inputs_dir.resolve(), args.work.resolve()) for s in FOLDER for m in MODES]
             for j in concurrent.futures.as_completed(jobs):
                 print(j.result(), flush=True)
     else:

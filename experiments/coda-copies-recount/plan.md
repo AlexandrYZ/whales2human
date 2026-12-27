@@ -36,6 +36,8 @@ If the two counts disagree on a verdict, we say so and call it open. All old num
 
 The published results. The list itself: 448 pairs and 445 rows to leave out in `DominicaCodas.csv`, 454 rows in S19A, all on five dates of 2014 to 2016. The labels, click counts and callers of the listed pairs in `DominicaCodas.csv`: in about a dozen pairs only one of the two rows has a noise label. No score without the copies had been computed.
 
+*Note of 27 December 2026, after review: "about a dozen" is too low. It is 17 of the 448 pairs, and in 8 more both rows have a noise label. No rule or number depends on it.*
+
 ## What it cannot show
 
 The list may miss pairs or hold a wrong one. It covers codas on two tags, not a coda that one tag has twice. Dates before 2014 have no such list. Nothing here is a new recording.
@@ -43,3 +45,5 @@ The list may miss pairs or hold a wrong one. It covers codas on two tags, not a 
 ## Check
 
 `check.py` does not import `recount.py`. It reads the list and the tables itself, builds both sets of rows to leave out by its own code, and gives them to the second programs of the three studies, which recompute the results.
+
+*Note of 27 December 2026, after review: they do not recompute every value. The head of `check.py` names the main ones that are only matched to the result files.*

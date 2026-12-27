@@ -4,7 +4,7 @@
 
 **Once each day's average is taken out, 0 of 108 groups (one coda type in one clan or region) pass the plan's test for two tempos. The test often misses two tempos that are there, so this does not show that a group has one tempo.** Dominica's `1+1+3` does show two inside single days, as [T-1895](../current/exchange-state.md#one-call-at-two-speeds) had found.
 
-- **Planned verdict:** `UNIMODAL_RUBATO`. This is the plan's name for under 10% on both counts below, not a finding of one tempo. **With each coda counted once it is `HETEROGENEOUS_OR_DATE_ARTIFACT`** ([corrected on 27 December 2026](#counted-again-each-coda-once)).
+- **Planned verdict:** `UNIMODAL_RUBATO`. This is the plan's name for under 10% on both counts below, not a finding of one tempo. **With each coda counted once it is `HETEROGENEOUS_OR_DATE_ARTIFACT`** ([corrected on 27 December 2026](#counted-again-each-coda-once)). Neither verdict is firm: 12 of 20 other seeds give the new one, 4,000 resamples the old one.
 - **Plan:** [frozen](../../experiments/within-type-tempo-bimodality/plan.md) in `cacf679c8` before scoring. [All tables](../../experiments/within-type-tempo-bimodality/report.md), [results](../../experiments/within-type-tempo-bimodality/results.json), [second program](../../experiments/within-type-tempo-bimodality/check.py).
 - **Recordings:** [S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues), all used before. No discovery and no progress bar change.
 

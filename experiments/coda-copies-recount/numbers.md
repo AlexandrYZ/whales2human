@@ -1,6 +1,6 @@
 # Three studies with each coda counted once: all numbers
 
-Written by [recount.py](recount.py) from the results. [Plan](plan.md) · [All values](numbers.json).
+Written by [recount.py](recount.py) from the results. [Plan](plan.md) · [Values to full precision](numbers.json).
 
 - **As published:** every row, as on the pages. The programs gave the published results again within 1e-9.
 - **Each coda once:** the main count of the plan.

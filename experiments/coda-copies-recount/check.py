@@ -5,9 +5,15 @@
 
 It reads tools/coda-pairs.csv and the two tables itself, decides by its own code which rows each
 study keeps (the rules as its plan states them), and makes both sets of rows to leave out. Then
-the second program of each study recomputes the results in WORK from the remaining rows. At the
-end every value of numbers.json is compared with the results that were checked.
-Not computed a second time: the two controls of T-3551 with changed groups of codas.
+the second program of each study recomputes its results in WORK from the remaining rows. At the
+end every value of numbers.json is matched to the result files in WORK.
+
+Some values are only matched and not recomputed, mainly:
+  T-3182  whether a set is SUPPORTED or FAILED_NULL by its plan, the number of rows read,
+          the percentages (from checked errors) and two mean errors of the small-sample control
+  T-3551  everything under "controls": two controls, 4-click codas, codas that also stand in S01
+  T-3594  the medians in "overall", and for single groups the mean, the spread, where
+          the modes lie and how wide they are, skewness, kurtosis and the count of resamples
 """
 
 import argparse

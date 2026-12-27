@@ -63480,7 +63480,7 @@ python3 -I experiments/coda-profile-transfer-cross-ocean/render_report.py \
   --out theories/current/coda-profile-transfer-cross-ocean.md
 ```
 
-Expect `frozen_overall_verdict=SUPPORTED | posthoc_interpretation=CANNOT_TELL` (`S782M_CLEAN_CONF80` `0.083009`/`0.189007`/`0.340226` `p_null=0.0050`; `S782M_ALL_CLEAN` `0.086468`/`0.174134`/`0.333827` `p_null=0.0050`; `S782M_CROSS_DIALECT` `0.115584`/`0.255092`/`0.344215` `p_null=0.0050`; `S01_ALL` `0.060936`/`0.114664`/`0.151210` `p_null=0.0050`; `S01_CROSS_CLAN` `FAILED_NULL` `0.095356`/`0.083585`/`0.080113` `p_null=0.9450`; post-hoc typeless circularity `20/20` at `p_null=0.0050`, day-shuffle `0/200`, EC1 donor-size subsampling `27/300` `9.0%`) and `CHECK PASS`.
+Expect `frozen_overall_verdict=SUPPORTED | posthoc_interpretation=CANNOT_TELL` (`S782M_CLEAN_CONF80` `0.083009`/`0.189007`/`0.340226` `p_null=0.0050`; `S782M_ALL_CLEAN` `0.086468`/`0.174134`/`0.333827` `p_null=0.0050`; `S782M_CROSS_DIALECT` `0.115584`/`0.255092`/`0.344215` `p_null=0.0050`; `S01_ALL` `0.060936`/`0.114664`/`0.151210` `p_null=0.0050`; `S01_CROSS_CLAN` `FAILED_NULL` `0.095356`/`0.083585`/`0.080113` `p_null=0.9450`; post-hoc typeless circularity `20/20` at `p_null=0.0050`, day-shuffle `0/200`, EC1 donor-size subsampling `27/300` `9.0%`) and `CHECK PASS`. The dated note on the page takes its numbers from [`coda-copies-recount/numbers.json`](coda-copies-recount/numbers.json).
 
 ## 4-click vs 5–10-click Weber-scaling audit (`S02` Pacific 4-click & `S19A` `Focal == 1`, `T-2124` follow-up)
 
@@ -63874,7 +63874,7 @@ python3 -I experiments/within-type-tempo-bimodality/check.py --s02 "$D/S02/pacif
 python3 -I experiments/within-type-tempo-bimodality/render_reports.py
 ```
 
-Expected from `score.py`: `VERDICT: UNIMODAL_RUBATO -> theories/failed/within-type-tempo-bimodality.md`, with 0 of 108 groups (one coda type in one clan or region) passing once day averages are removed, 7 of 108 with dates pooled and 17 of 179 single-date groups. `--added-only` keeps the planned results and redoes only the checks added after scoring. Expected from `check.py`: one line that starts `PASS: verified all 3 SHA-256 hashes, hygiene counts, 108 primary cells, 179 single-date cells` and ends `and the checks added after scoring (10 whale-and-date cells, 20 other seeds, coarse rows and planted modes).` It took 12 minutes of processor time, 15 minutes on a busy machine. `render_reports.py` writes both pages from `results.json`.
+Expected from `score.py`: `VERDICT: UNIMODAL_RUBATO -> theories/failed/within-type-tempo-bimodality.md`, with 0 of 108 groups (one coda type in one clan or region) passing once day averages are removed, 7 of 108 with dates pooled and 17 of 179 single-date groups. `--added-only` keeps the planned results and redoes only the checks added after scoring. Expected from `check.py`: one line that starts `PASS: verified all 3 SHA-256 hashes, hygiene counts, 108 primary cells, 179 single-date cells` and ends `and the checks added after scoring (10 whale-and-date cells, 20 other seeds, coarse rows and planted modes).` It took 12 minutes of processor time, 15 minutes on a busy machine. `render_reports.py` writes both pages from `results.json` and, for the count of 27 December with each coda once, from [`coda-copies-recount/numbers.json`](coda-copies-recount/numbers.json).
 
 ## T-4056 · Three coda-type studies with each coda counted once
 
@@ -63886,7 +63886,7 @@ python3 -I experiments/coda-copies-recount/recount.py table --work WORK && git d
 python3 -I experiments/coda-copies-recount/check.py --inputs-dir "$D" --work WORK
 ```
 
-The first command runs the three programs unchanged, three times each: with all rows, with each coda once, and without every row on the list. It takes about 40 minutes of processor time, spread over four processes (`--jobs`). The second one stops if the run with all rows does not give the published results within 1e-9. Then it writes `numbers.json` and `numbers.md`, which should not change. The third one chooses the rows to leave out by its own code and has the second programs of the three studies recompute all nine results. It takes about as long as the first. Expect `CHECK PASS: 9 of 9 runs, 223 values of numbers.json`. The two controls of T-3551 with changed groups of codas are not computed a second time.
+The first command runs the three programs unchanged, three times each: with all rows, with each coda once, and without every row on the list. It takes about 40 minutes of processor time, spread over four processes (`--jobs`). The second one stops if the run with all rows does not give the published results within 1e-9. Then it writes `numbers.json` and `numbers.md`, which should not change. The third one chooses the rows to leave out by its own code and has the second programs of the three studies recompute the errors, slopes, intervals, p values and counts of all nine runs. It takes about as long as the first. Expect `CHECK PASS: 9 of 9 runs, 196 values of numbers.json`. All 196 are matched to the result files, but some are not recomputed: whether a set of #3182 is `SUPPORTED` or `FAILED_NULL`, the two controls of T-3551 with changed groups of codas, the medians of T-3594 and a few more. The head of `check.py` names the main ones.
 
 ## T-3593 gaps before and after a coda and its length
 

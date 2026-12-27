@@ -36,10 +36,10 @@ def recount_note() -> str:
             f"`{name}` stays `{new[f'subsets/{name}/verdict']}` (error {f6(m['exact_form'])} vs {f6(m['count_only'])} and {f6(m['zero'])}, "
             f"{fpct(g['pct_reduction_vs_count'])} / {fpct(g['pct_reduction_vs_zero'])}, "
             f"95% CI {fci(new[f'subsets/{name}/date_bootstrap_ci95']['count_only_minus_exact'])} vs count-only, "
-            f"`p_null = {new[f'subsets/{name}/permutation_null']['p_null']:.4f}`)"
+            f"`p_null = {new[f'subsets/{name}/permutation_null/p_null']:.4f}`)"
         )
 
-    lost = runs["all"]["subsets/S01_ALL/load_counts"]["rows"] - new["subsets/S01_ALL/load_counts"]["rows"]
+    lost = runs["all"]["subsets/S01_ALL/load_counts/rows"] - new["subsets/S01_ALL/load_counts/rows"]
     day = new["posthoc/day_shuffle_exploratory/datasets/S01_ALL"]
     circ = new["posthoc/circularity_random_centroids/datasets/S01_ALL"]
     return (

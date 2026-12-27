@@ -65,7 +65,8 @@ def counted_once() -> tuple[str, list[str]]:
     n4000 = sum(c["p_unimodal"] < 0.05 for c in new["added_after_scoring/p_4000_resamples"])
     whales = [r["added_after_scoring/by_whale_ec1_113"] for r in (old, new)]
     line = (
-        f"**With each coda counted once it is `{new['verdict']}`** ([corrected on 27 December 2026](#counted-again-each-coda-once))."
+        f"**With each coda counted once it is `{new['verdict']}`** ([corrected on 27 December 2026](#counted-again-each-coda-once)). "
+        f"Neither verdict is firm: {flips(new)} of 20 other seeds give the new one, 4,000 resamples the old one."
     )
     rows = [
         ("Day averages removed (primary)", "n_bimodal_demeaned", "n_primary_cells"),
@@ -161,7 +162,8 @@ def main() -> None:
     lines.append(f"Tables for [the result page](../../{d['destination']}). {OWNER}.")
     lines.append("")
     lines.append(f"- **Planned verdict:** `{d['verdict']}`, the plan's name for under 10% on both counts. It does not show that calls have one tempo ([section 7](#7-added-after-scoring)).")
-    lines.append(f"- {once_line.replace('](#', f'](../../{d["destination"]}#')} All tables below are those of the first count, in which a coda on two tags counts twice.")
+    once_link = once_line.replace("](#", "](../../" + d["destination"] + "#")
+    lines.append(f"- {once_link} All tables below are those of the first count, in which a coda on two tags counts twice.")
     lines.append(f"- **Frozen plan commit:** `{d['plan_commit']}` ([`plan.md`](plan.md))")
     lines.append(f"- **Framing:** Exploratory reanalysis of three familiar public coda catalogues ({SOURCES}). Does not change any discovery or the progress bar.")
     lines.append("- **Inputs (SHA-256 verified, never redistributed):**")
