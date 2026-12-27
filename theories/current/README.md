@@ -19,7 +19,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-4090 · Last vs. first mid-segment click-bout pace ln(ICI_last / ICI_first) in S429C](s429c-first-vs-last-bout-pace.md) · @kviz781 · [#4090](https://github.com/DenisSergeevitch/whales2human/pull/4090). `SUPPORTED` (`P1 = -0.4145`, `p = 0.0001`, `4/95` pos tags, `G1`–`G4` all `p < 0.01` incl. rapid-click removal and day clustering, reused `S429C`). Next: Compare opening vs. closing bout pace strictly within depth-matched bottom-phase bouts on continuous-pressure DTAGs.
+[T-4090 · Last vs. first click-bout pace ln(ICI_last / ICI_first) in S429C](s429c-first-vs-last-bout-pace.md) · @kviz781 · [#4090](https://github.com/DenisSergeevitch/whales2human/pull/4090). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.4145`, `p = 0.0001`, `4/95` pos tags), driven mostly by dive phase and depth (vanishes in depth-matched segments: `|dz| < 25 m` gives `+0.0010`, `p = 0.9902`; plan-vs-code discrepancies disclosed). Next: Test opening vs. closing bout pace strictly within depth-matched bottom-phase bouts on new continuous-pressure DTAGs.
 
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
