@@ -242,6 +242,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4227 · What if one reviewer misses a whole burst?](block-coverage.md) Eight reviewers could protect a fixed mean with 82 checks of whole blocks if each has half sensitivity after the others pass. Test that assumption on shared misses.
+
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T02 · Trio pacing](trio-metronome.md) | Test calibrated clocks on new localized trios. |
