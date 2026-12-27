@@ -65,6 +65,13 @@ Across 13 sensitivity runs the date-balanced gain ranged from
 
 ## Ten batches on the same encounters
 
+In a [post hoc check](https://github.com/DenisSergeevitch/whales2human/pull/3611#issuecomment-8122875894),
+@crimeacs reported the following results.
+Late weighting beat its mirror in 7,922 of 18,000 supported forecasts
+(44.0%). The weights differed by more than 0.1 in only 23 of 68 cases.
+The forecasts share those cases, so the percentage describes this
+family of forecasts.
+
 Of 20,000 forecasts, 17,953 retired, 47 remained inconclusive and
 2,000 lacked support. Batch 10 lacked positive signs when March 31
 was held out. Only 3355 passed every candidate requirement except
