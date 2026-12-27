@@ -59,7 +59,7 @@ The same 375 seconds and strange clicks as for versions 1 and 2 ([../echo-steps/
 
 ## The ground
 
-No step for it here. The microphones stand 1 to 2 m above the sea floor, so its echo falls into the click itself, and before the plan nothing in 13,000 known clicks moved with the angle as a ground's echo must. @crimeacs came to the same end by another way, in the same night and without knowing of us: a late copy in the clicks at these recorders [is not the sea floor](https://github.com/DenisSergeevitch/whales2human/pull/4254) (T-4254, open).
+No step for it here. The microphones stand 1 to 2 m above the sea floor, so its echo falls into the click itself, and before the plan nothing in 13,000 known clicks moved with the angle as a ground's echo must. @crimeacs came to the same end by another way in the same night: a late copy in the clicks at these recorders [is not the sea floor](https://github.com/DenisSergeevitch/whales2human/pull/4254) (T-4254, open).
 
 ## Limits of the judge
 

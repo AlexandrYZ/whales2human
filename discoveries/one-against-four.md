@@ -58,7 +58,7 @@ At the islands the first version of the remover had missed its mark (71 of 100 l
 
 ## What it does not show
 
-- **That three in ten lines are wrong.** The judge misses some, too. @abarsegov found that [one echo in five](../experiments/adeon/echo-check.md) of four-microphone tracks does not come from where flat geometry puts it, because layered water bends sound.
+- **That three in ten lines are wrong.** The judge misses some, too. @abarsegov found that [one echo in five](../experiments/adeon/echo-check.md) of four-microphone tracks does not come from where flat geometry puts it. Why is open, layered water can bend sound.
 - **That it works everywhere.** 108 of 305 recordings were clean. At Cape Hatteras it was 2 of 40, at Jacksonville 6 of 40. The settings of version 3 were chosen with this judge at the same places, in the season before.
 - **That nobody knew this sound.** Others in this project have read all of it with four microphones, and we chose by [their tables](../tools/whale-minutes.md) where whales are. New is only that a program with one microphone met it.
 - **Anything about what whales say or do.**
