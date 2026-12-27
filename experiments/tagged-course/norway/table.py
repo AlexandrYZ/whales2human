@@ -1,0 +1,104 @@
+"""Write the minute table of S2648R (Pipeline/experiment_clean.RData, OSF g698z, CC BY 4.0, SHA-256 22da2fa0fb7addd25370766265a278a475922f5265cd5bf8181d16ace4602bd9) as npz.
+
+    python3 table.py RDATA out.npz   the minute table
+    python3 table.py RDATA fine      its mean heading against the 5 Hz record of the one whale that has both"""
+import gzip
+import hashlib
+import struct
+import sys
+
+import numpy as np
+
+HASH, AT, FINE = "22da2fa0fb7addd25370766265a278a475922f5265cd5bf8181d16ace4602bd9", 177151528, 640432406
+KEEP = ("Deploy", "datetime", "sfromtot", "tagstart_str", "tagon", "depth_mean", "depth_min", "depth_max", "head_mean", "pitch_mean", "Session", "UPAS", "Lat", "Lon", "Vis_lat", "Vis_lon")
+
+
+def item(d, i):
+    """one item of R's binary format: (value, next byte). An item with attributes gives (value, list of its attributes)"""
+    flags = struct.unpack(">i", d[i:i + 4])[0]
+    i, kind, attr, tag = i + 4, flags & 255, flags & 512, flags & 1024
+    if kind in (254, 253, 252, 251, 242, 241):
+        return None, i
+    if kind == 255:
+        return None, i if flags >> 8 else i + 4
+    if kind == 1:
+        return item(d, i)
+    if kind == 9:
+        n = struct.unpack(">i", d[i:i + 4])[0]
+        return (None if n < 0 else d[i + 4:i + 4 + n].decode("latin1")), i + 4 + max(n, 0)
+    if kind == 2:
+        out = []
+        while kind == 2:
+            for skip in (attr, tag):
+                if skip:
+                    i = item(d, i)[1]
+            v, i = item(d, i)
+            out.append(v)
+            flags = struct.unpack(">i", d[i:i + 4])[0]
+            i, kind, attr, tag = i + 4, flags & 255, flags & 512, flags & 1024
+        return out, i
+    n, i = struct.unpack(">i", d[i:i + 4])[0], i + 4
+    if kind == 14:
+        v, i = np.frombuffer(d, ">f8", n, i).astype(float), i + 8 * n
+    elif kind in (10, 13):
+        v, i = np.frombuffer(d, ">i4", n, i).astype(float), i + 4 * n
+        v[v == -2 ** 31] = np.nan
+    elif kind in (16, 19):
+        v = []
+        for _ in range(n):
+            x, i = item(d, i)
+            v.append(x)
+    else:
+        raise ValueError(f"unknown kind {kind} at {i}")
+    if attr:
+        a, i = item(d, i)
+        v = v, [x for x in a if isinstance(x, list)]
+    return v, i
+
+
+def frame(d, at, keep):
+    (columns, attributes), _ = item(d, at)
+    names, out = next(x for x in attributes if len(x) == len(columns)), {}
+    for k in keep:
+        c = columns[names.index(k)]
+        c, extra = c if isinstance(c, tuple) else (c, [])
+        if "factor" in sum(extra, []):
+            c = [next(x for x in extra if "factor" not in x)[int(x) - 1] if np.isfinite(x) else "" for x in c]
+        out[k] = np.array(["" if x is None else x for x in c]) if isinstance(c, list) else c
+    return out
+
+
+def fine(d):
+    f, m = frame(d, FINE, ("datetime", "whale", "pitch", "head", "head_norm")), frame(d, AT, KEEP)
+    whale, = set(f["whale"])
+    i = m["Deploy"] == whale
+    turn = lambda x: np.degrees(np.angle(np.exp(1j * x)))
+    print(whale, i.sum(), "minutes. head less head_norm:", np.quantile(turn(f["head"] - f["head_norm"]), (0, 1)).round(2), "degrees")
+    circle, plain, cross, true = [], [], [], []
+    for t in m["datetime"][i]:
+        a, b = np.searchsorted(f["datetime"], (t - 1e-6, t + 60 - 1e-6))
+        h, q = f["head"][a:b], f["pitch"][a:b]
+        circle.append(np.angle(np.exp(1j * h).mean()))
+        plain.append(h.mean())
+        cross.append((abs(np.diff(h)) > np.pi).any())
+        true.append((np.cos(q) * np.exp(1j * h)).mean())
+    head, cross, true = m["head_mean"][i], np.array(cross), np.array(true)
+    for name, x in (("circular", circle), ("ordinary", plain)):
+        e = abs(turn(np.array(x) - head))
+        print(f"head_mean against the {name} mean of the minute that begins at datetime: largest difference {e.max():.1f} degrees, "
+              f"{e[cross].max():.1f} in the {cross.sum()} minutes that cross 180 degrees")
+    ours, deep = np.cos(m["pitch_mean"][i]) * np.exp(1j * head), m["depth_min"][i] > 100
+    print(f"our vector of a minute against that of the 5 Hz record, {deep.sum()} minutes below 100 m: "
+          f"{(true * ours.conj()).real[deep].sum() / (abs(true) * abs(ours))[deep].sum():+.3f}")
+
+
+if __name__ == "__main__":
+    raw = open(sys.argv[1], "rb").read()
+    assert hashlib.sha256(raw).hexdigest() == HASH, "another version of the file"
+    d = gzip.decompress(raw)
+    if sys.argv[2] == "fine":
+        fine(d)
+    else:
+        out = frame(d, AT, KEEP)
+        np.savez(sys.argv[2], **out)
+        print(len(out["Deploy"]), "minutes of", len(set(out["Deploy"])), "tags")

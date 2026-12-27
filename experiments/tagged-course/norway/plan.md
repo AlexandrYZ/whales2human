@@ -1,0 +1,144 @@
+# Plan: do whales swim the same way without company?
+
+Written on 2026-12-27, before we compared the headings of any two whales below. Owner @codeproger, with Claude Code.
+
+## Why
+
+Whales tagged on one day off Dominica point the same way while they hunt ([T-2868](../../../discoveries/tagged-companions-course.md) by @abarsegov, +.57 where +1 is always the same way and 0 is no relation). The page leaves open why: the same water, the same food or the same group. Part of this can be told apart.
+
+- **If it is the place and the hour** (current, food, the edge of a canyon), whales a few km from each other should swim alike too, though nobody saw them together.
+- **If it is company,** they should not.
+
+Off Norway two or three males, most likely grown ([S160W](../../../SOURCES.md#s160w-norway-2019-paired-tags), Table 1), wore tags at the same time, a few km apart. [T-401](../../../theories/failed/norway-pair-separation.md) by @antonakulov went through these pairs and found only one with evidence that the two were together, `sw19_241a` and `b`. The minute table of these tags has a mean compass heading, `head_mean` ([S2648R](../../../SOURCES.md#s2648r-norwegian-sound-intervals)). We found no page here that compares it between two whales.
+
+**What to expect.** If these whales have nothing in common, we will more often than not have to say "unclear". If they swim alike as much as off Dominica, we will rarely miss it. See [the odds](#how-often-would-this-be-wrong).
+
+## The days
+
+| Day | Tags | What is known of the distance | Minutes that count |
+| --- | --- | --- | --- |
+| 18 July 2005 | `sw05_199a`, `b`, `c` | when tagged a-b 3.4 km, a-c 2.5, b-c 4.9 ([S378O](../../../SOURCES.md#s378o-male-slow-clicks), p. 3137). No positions after that. Alone whenever seen, but for one time up when a and b were a few hundred metres apart ([S95T](../../../SOURCES.md#s95t-norway-deployment-clocks), p. 124) | a-b 76, a-c 45, b-c 78 |
+| 12 September 2019 | `sw19_255b`, `c` | 5.0 km (3.9 to 6.6) | b-c 130 |
+| 16 September 2019 | `sw19_259a`, `b` | 4.4 km (3.5 to 5.9) | a-b 169 |
+| *Together:* 29 August 2019 | `sw19_241a`, `b` | "diving synchronously" ([S164F](../../../SOURCES.md#s164f-double-deployments), Table 3.8) | a-b 78 |
+
+Distances of 2019 are the median and the range in the minutes that count, from the positions in the table.
+
+**"Not shown to be together" is not "apart".** For 2005 we do not know the distance after tagging. And whales hear each other's clicks over several km. How near the whales of T-2868 were to each other is not known either.
+
+**Which days.** All in the table on which two whales without a known fault of the compass wore tags at the same time and were less than 10 km apart in the middle of their common time, or when tagged if there is nothing else. The compasses of 2016 and of `sw17_184a` [failed](../../../theories/current/step-norway.md#three-tags-left-out-after-the-score).
+
+**`sw19_255d` has no vote.** It was on a third whale on 12 September. Its depth sensor failed that day, and our [list of known faults](../../../tools/known-faults.csv) says to leave its depths out, but we need them to choose the minutes. It was also only 1.8 km from c, so these two may have been company. Its scores are printed.
+
+**A minute counts** if both whales are deeper than 100 m all through it and it is
+
+- at least 30 minutes after the last whale of that day was tagged (on 12 September that is `255d`). A boat goes close to a whale to tag it, and when it left is not published. The authors begin their baseline at about the same time (S164F, Table 3.4).
+- before the first sonar trial or the first pass of the ship without sonar, by the table's `Session`. The table begins a trial 1 to 3 minutes earlier than the report.
+- more than an hour after any minute that the table marks for a sonar from elsewhere (`UPAS`) on any tag of the day. **On 18 July 2005 such a sonar was marked until 19:14 UTC, though the table calls it all "Baseline".** So of that day only the time after 20:14 is left. On 12 September one mark at 13:13 also costs an hour.
+
+Each tag has its own minutes, which begin at other seconds. We round them to whole minutes, so two "same" minutes can be up to 36 s apart. A pair needs 30 minutes.
+
+## Score
+
+The formula of T-1614 and T-2868 ([`course.py`](../course.py)), on means of whole minutes: +1 if both whales point the same way, 0 for no relation, -1 for opposite ways. A minute weighs less the steeper a whale points up or down (cosine of its pitch). The mean over the pairs of a day, then over the days.
+
+Off Dominica they had seconds, here we have only minutes. On ten pairs off Dominica, minutes give the published scores within .02. If the minutes of the second whale begin 36 s later, the mean of the ten changes from +.453 to +.448. ([All outputs](blind.txt) of this plan.)
+
+**What `head_mean` is.** One whale, `sw17_191a`, has both the table and a record with five values a second. There `head_mean` is the mean on the *circle*, which knows that 359 and 1 degree are neighbours, over the 60 seconds that begin at `datetime`. It fits to 0.0 degrees in all 933 minutes, also in the 282 in which the heading crosses 180 degrees. An ordinary mean would be wrong by up to 179 degrees there.
+
+**`sw19_241b` is in no table with a heading.** We read it from the drawing on page 197 of the [report's Appendix B](../../../SOURCES.md#s300f-norwegian-depth-plots) with [`drawn.py`](drawn.py). On six other pages the drawing and the table of the *same* tag agree to 2 to 6 degrees (median).
+
+**Do the compasses point the right way?** 0 is north and it grows clockwise. For the six tags of 2017 and four of 2019 that were followed by eye, the way between two sightings fits the compass (+.72 to +.99), and fits a mirrored compass less. Of the seven tags that vote only `sw19_259b` is among these (+.72). `255b`, `c` and `259a` fit their own track (+.77 to +.92). That is weaker proof, because the track was itself made with the heading. The three of 2005 cannot be checked. The cruise report (Table 3.7) says that one of its new units had a broken magnetometer, but not which. Seven tags of 2008 to 2010 give +.25 to +.97. They serve for chance only.
+
+**North by the compass or true north?** No report says. In the fine record one heading column is a fixed 7.34 degrees more than another, which looks like this correction. If all tags of a day were treated alike it cannot change the score. If not, it costs 1%.
+
+## Chance
+
+How alike are two whales that have nothing to do with each other? We take whales from the same table that never wore tags at the same time, cleaned by the same rules: 33 tags. A made-up day has as many whales as the real one, at random shifts of the clock. Each pair gets as many counting minutes, one after another, as the real pair, or fewer if there are not enough, but at least 30. We do this 10,000 times. In 95 of 100 made-up studies the mean of three days is below **+.227**.
+
+## Rule
+
+`python3 norway.py score TABLE`, once, after this plan is public.
+
+**The answer for 12 September is partly known,** [see below](#what-we-already-know-of-these-whales). So an answer counts only if it holds with that day *and* without it.
+
+| | Mean of three days | Without 12 September | We say |
+| --- | --- | --- | --- |
+| **Yes** | above +.227 | and above +.258 | On these days whales that were not known to be together shared their course too. That makes company a weaker reason for the common course off Dominica, and place and hour a stronger one |
+| **No** | below +.05 | and below +.05 | We see no common course without company on these days. That fits company as the reason, but does not prove it: these are males, in another sea |
+| **Unclear** | all else | | We cannot tell |
+
+- The two limits for yes are the higher of "95 of 100 by chance" and "chance + .15", as in T-2868. Here it is the first. The limit for no lies just above the mean of chance, +.03.
+- **None of the answers changes T-2868.** It speaks of companions, and these are not known to be any.
+- If the mean of three days is below what 95 of 100 made-up studies reach (-.185), we also say "opposite ways".
+- If a yes is lost without 18 July 2005 or without 16 September 2019, we say on which day it rests.
+
+**"No" needs one thing more.** The two that dived together, `sw19_241a` and `b`, must score above +.227. If they do not, perhaps our score cannot see a common course on these tags at all, and "no" becomes "unclear". They have no other vote. We expect them to pass, because T-401 says that their tracks were parallel. By chance a pair passes in 22%, so this checks the tool and is no finding.
+
+**Read only after a yes:**
+
+- **The minute or the hours?** Each pair's score less its mean score with the clock of one whale moved by 30 to 180 minutes both ways, in steps of 5 (those that leave 30 minutes, at least 10 of 62 steps, `199a`-`c` has 26). Averaged over pairs, then days. Above **+.149** we say that the minute counts. Else we cannot tell the minute from the hours. A true common course of +.30 passes this in 70%, one of +.23 in 53%.
+- **How far does it reach?** Three more days have two whales much farther apart at the same time: 1 July 2017 (`182a`, `b`, 16 km, at times only 6), 5 July 2017 (`186a`, `b`, 46 km) and 2 September 2019 (`244a`, `245a`, 18 km). If their mean is above **+.262**, the limit by chance for them, we say that the common course reaches over 15 km. Else we say nothing about it. `sw19_254a` was also on, 50 km from the whales of 12 September, but its sonar trials came before, so it has no minutes that count.
+
+## How often would this be wrong?
+
+Three days are few, so we give no interval over days. The odds depend on how much the score changes from day to day. The five days off Dominica known so far (T-2868 and [#2659](https://github.com/DenisSergeevitch/whales2human/pull/2659), more tags of the same table) have a mean of .49 and a standard deviation of .16. Five days cannot fix that number, it could well be as large as .38 (one-sided 95% bound). That is our bad case:
+
+| True score | From day to day | yes | unclear | no |
+| --- | ---: | ---: | ---: | ---: |
+| chance only (+.03) | .16 | **5%** | 59% | 36% |
+| chance only (+.03) | .38, bad case | **14%** | 55% | 31% |
+| +.30 | .16 | 54% | 44% | **3%** |
+| +.30 | .38, bad case | 49% | 43% | **9%** |
+| +.48, as off Dominica | .16 | 87% | 13% | **0%** |
+| +.48, as off Dominica | .38, bad case | 74% | 24% | **2%** |
+
+The pair that dived together is taken to have the score of the whales off Dominica here, .49.
+
+## Other reasons for a yes
+
+- **One ship near both.** This we cannot exclude. In 2019 the research ship followed `255b`, and first `259a`, then `259b`, in boxes of 4 to 6 km (S160W, methods), so the other whale was at times not far from it. In 2005 a sailing boat followed the whales (S95T, p. 122). Whales that swim away from one ship swim alike.
+- **Whale-watching boats in 2005.** Three were once within 100 m of `199a`, which moved away. The authors left out three dives for this (S95T, p. 124). The paper gives no time, so we cannot cut them out.
+- **They heard each other,** or were together when nobody looked. Then it is company after all.
+- **Dolphins or pilot whales.** Both days of 2019 have marks of their sounds in many of our minutes. We do not cut these out.
+- **A favourite way at some time of day.** Whales of the same year on different days, compared at the same hour, give +.02 (64 pairs, already counted). This does not speak about the tide, which comes later every day.
+
+**Printed for information, without a vote:** each pair and day, the scores with `255d`, the clock wrong by 2 and 5 minutes, the score without each day, and the score without the mean course of each dive (do they also turn together?).
+
+## What we already know of these whales
+
+**Of their ways**, all that we found in the cruise report, in the papers on 2005 and in T-401:
+
+| Whales | Known before |
+| --- | --- |
+| `255b`, `c`, `d` | T-401 reads from a map in the cruise report (Figure 3.12) that b went south-southeast, c and d west. The map shows the whole record with the sonar, our minutes are only the hours before |
+| `241a`, `b` | parallel tracks to the northwest for 21 hours (Figure 3.5, read by T-401) |
+| `244a`, `245a` | their tracks went apart (Figure 3.7, read by T-401) |
+| `182a`, `b`, `186a`, `b` | the program of T-401 works out a rough direction for each from two places. We have not looked at the result |
+| `259a`, `b` | nothing in words. Figure 3.14 shows both tracks. We have not opened it |
+| `199a`, `b`, `c` | nothing. The one meeting of a and b is told without a course |
+
+**In which order.** We read the lines on `255` in T-401 before we chose the cuts and the limit for "no". The question itself, the condition "with and without 12 September" and the check on `241a` and `b` came after that, from a second Claude Code session that works with us. `255d` lost its vote after a review of the first draft, when its way was known. The score, the three days and the way to set the limits for yes are those of the first draft.
+
+- **Of the rest:** depths, clicks, buzzes and positions, on many pages here and by us.
+- For a count that we did not publish we saw by how many degrees single whales of 2005 and 2019 changed their own course, one whale at a time.
+- The headings of two whales that wore tags at the same time we have not compared. The program was tried on made-up headings.
+
+**We expect** "unclear" or "no", because on 12 September b went another way than c.
+
+## Replay
+
+Python 3.11 or later with NumPy and SciPy, `drawn.py` also needs PyMuPDF. `RDATA` is [experiment_clean.RData](../../../SOURCES.md#s2648r-norwegian-sound-intervals), `PDF` the [Appendix B](../../../SOURCES.md#s300f-norwegian-depth-plots), `S06` the folder with the `prh` files of [S06](../../../SOURCES.md#s06-depth-and-posture) version 2.
+
+```
+python3 table.py RDATA fine
+python3 table.py RDATA minutes.npz
+python3 drawn.py PDF minutes.npz TABLE.npz
+python3 norway.py known S06
+python3 norway.py compass TABLE.npz
+python3 norway.py size TABLE.npz
+```
+
+## Thanks
+
+To @antonakulov for T-401, without which we would have taken these whales for companions. To @abarsegov for T-1614, T-2868 and the score, and to @sergey-nechaev, whose reader of the drawings we use for the depth. To the field teams of Andenes 2005 and 3S, and to Alec Burslem, Patrick Miller and Saana Isojunno for the open table (CC BY 4.0).
