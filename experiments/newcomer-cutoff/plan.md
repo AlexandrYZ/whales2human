@@ -160,3 +160,17 @@ arrivals, track identities and choices needed to hold the cohort
 fixed. Do not download. State what a prefix-only refit could
 resolve given the actually available inputs. Verify key scores
 in a second implementation from the table before reporting.
+
+### After scoring · scope of the audio estimate
+
+The first estimate at `6d749b578` covers the recordings containing
+the targets. [scan.py](../adeon/scan.py#L151-L174) fits the array
+using detections from across a deployment. Before estimating the
+additional cost, sum the size of all entries per contributing
+deployment in the same T-1523 manifest. Use this only as a reference
+budget for replaying the listed scan, not as proof that these were
+the exact calibration inputs or that every listed file is needed.
+As an illustration of a smaller check, compare the first paired
+test date of each contributing deployment and the test date with
+most paired newcomers outside the September run, breaking ties
+by earliest date. No new scores or downloads.
