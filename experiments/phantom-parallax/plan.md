@@ -160,3 +160,34 @@ bound and whether the 2 m/s decision changes. For an infeasible
 stationary model report no range. No reassignment between groups
 across legs. Also show the no-translation control by setting all
 midpoints to the first one and leaving all angles unchanged.
+
+## After scoring the leg medians
+
+At 2 m/s and ±5° the near test failed narrowly for all three nominal
+associations. At ±8° all three near alternatives passed. A change of
+navigation or an omitted leg could also reverse a decision. A separate
+geometric proof suggested using just two later legs (5a and 5c for D,
+2 and 3 for A) and weighting their inward normals by 0.8 and 1. This
+was chosen after the scores. Keep the primary results and challenge
+the key assumption that one point can explain a whole direction group.
+
+1. For nominal matches at 2 m/s, bound both endpoints of the distance
+   interval in the median model. Maximize the initial projection with
+   the same outer speed constraint and divide by cos 5° for a ceiling.
+   Exhibit feasible ranges by optimizing projection in each direction
+   with ≥1 m axial distances and w ≤ 2 cos(π/64)(1−V/c)/(1+2/c).
+   Check actual speeds at retarded times. These outer limits may be
+   loose. A point between them need not have been located there.
+2. Replace each later median by **every** contributing run in time
+   order, at its own corrected start and recomputed bearing. Leave
+   the first leg represented by its single mark. Use the same GP170
+   track, current, sound speed, nominal side, 2 m/s test and 5°,
+   then 8°. Stop on tied timestamps. If no track can fit at any
+   distance, look for a short contradiction. For adjacent disjoint
+   wedges with center difference d > 2 times the tolerance, the
+   earlier range is at most (receiver displacement + allowed point
+   displacement) / sin(min(90°, d−2 tolerance)). Use the same
+   Euclidean reception speed cap as in the outer bound. Propagate
+   each ceiling back to the target by triangle inequality. Print the
+   tightest. Report a fit only with a verified witness. This tests a
+   strong one-point reading of groups, not a way to confirm identity.
