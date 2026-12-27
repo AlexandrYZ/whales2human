@@ -13,6 +13,12 @@ without changing the fits. Just one omission reversed the ranking.
 Without the second March 19 case the changes were **0.181 mm for
 history and 0.422 mm for gaps**. We would not rely on the ranking.
 
+In a [post hoc check](https://github.com/DenisSergeevitch/whales2human/pull/3842#issuecomment-8122934327),
+@crimeacs reported the following results.
+For 2729, changing gaps moved the timing input more than changing
+history in 65 of 70 windows. The matching rule limits gap differences
+to 2 ms. It places no equivalent limit on changes in history.
+
 ## Change one input at a time
 
 In [#3636](https://github.com/DenisSergeevitch/whales2human/pull/3636)
