@@ -12,6 +12,12 @@
 
 **T02 · Who breaks a pause in May?** [Replay and independent recount](pause-race/README.md) · [Retired forecast](../theories/failed/pause-race.md). On 147 audio-covered windows race loss fell .007631 but any-B loss fell only .001697 against .003710 with displaced endings.
 
+
+[T-3774 · The day at the start of a recording](day-at-start/README.md) · [Plan](day-at-start/plan.md) · [Clock note](day-at-start/clock-note.md) · [Counts](day-at-start/result.txt). The earlier files lose 324 of 6,080 whole-day marks for sperm whales despite available history. Run `python3 -I experiments/day-at-start/screen.py --history` to get the earlier evidence for each recorded file with tracks.
+
+
+[T-3776 · When one empty resample withholds the interval](empty-draw/README.md) · [Plan](empty-draw/plan.md) · [Exact count](empty-draw/score.py) · [Synthetic streams](empty-draw/construct.py) · [T-208 replay](empty-draw/replay.py). At Q = 0.50 on constructed dive rosters, the probability of retaining every denominator over 9,999 draws was 80.71% versus 65.14% with all eleven support counts matched post hoc. The planned comparison matched ten and gave 80.71% versus 27.64%. Run `python3 -I experiments/empty-draw/score.py` or supply a headerless component-by-requirement table from development.
+
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
 ```sh
@@ -301,6 +307,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T02 · The gap after another voice's first click](foreign-click/README.md) · [Plan](foreign-click/plan.md) · [Score](foreign-click/score.txt) · [Paired rows and conflicting credits](foreign-click/README.md#one-coda-two-tags) · [#3506](https://github.com/DenisSergeevitch/whales2human/pull/3506)
 
+
+[T-3453 · Testing whether two simulated paths fit one train](echo-chain/README.md) · [Plan](echo-chain/plan.md)
 
 [T-3453 · Shared omissions let one source pass two grouping checks in 358 of 512 synthetic minutes](echo-dependence/README.md) · [Plan](echo-dependence/plan.md) · [Output](echo-dependence/result.txt). One simulated source with shared path omissions passes in 358/512 minutes versus 0/512 with both copies available and 511/512 for two sources.
 
@@ -1031,6 +1039,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 
 [T-3220 · Which tag first records reduced stroking after a feeding buzz?](../theories/failed/paired-buzz-first-stroke-drop.md#replay-and-evidence-limits) · [Frozen plan](recheck-paired-buzz-first-stroke-drop/plan.md). Replay 184 forecasts on two spent Norway pairs and the four-pair false-zero sensitivities from three pinned inputs.
+
+[T-3465 · One coda unavailable](caller-loss/README.md) · [Plan](caller-loss/plan.md). Up to three scores can change together.
 
 [T-3465 · How many same-caller checks settle a turn score?](caller-checks/README.md) · [Result](../theories/current/caller-checks.md). With two extra edits above the cheapest repair, 188 fixed questions fall to exactly 122 adaptive ones. One possible wrong answer raises the fixed cost to 549.
 
@@ -3937,6 +3947,22 @@ python -I -X utf8 experiments/between_unit_overlap.py --input "$D/S01/DominicaCo
 python -I -X utf8 experiments/check_between_unit_overlap.py "$D/S01/DominicaCodas.csv" --review
 ```
 
+## Click by click
+
+[Result](../theories/failed/click-by-click.md) · [Plan](click-by-click/plan.md) · Programs: [scorer](click-by-click/score.py), [attacks](click-by-click/after.py), [second count](click-by-click/check.py). Save the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) table and the [S04](../SOURCES.md#s04-may-recordings) and [S62R](../SOURCES.md#s62r-remote-codas) sheets outside the checkout. The scorer tests their checksums. Needs NumPy and xlrd 2.0.2. No manual steps.
+
+```sh
+I="--s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --s04 $D/S04 --s62r $D/S62R"
+python3 experiments/click-by-click/score.py count $I
+python3 experiments/click-by-click/score.py worlds $I
+python3 experiments/click-by-click/score.py score $I
+python3 experiments/click-by-click/after.py $I
+python3 experiments/click-by-click/wearer.py --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv
+python3 experiments/click-by-click/check.py $I --motion experiments/galapagos-ocean/extensions/dominica/retag_context.csv
+```
+
+Expect [counts](click-by-click/count.txt), [made-up worlds](click-by-click/worlds.txt) (six to ten minutes), [the score](click-by-click/results.txt), [the attacks](click-by-click/after.txt), [part B with named wearers](click-by-click/wearer.txt) (240 pairs, +0.437 and +0.385) and [the second count](click-by-click/check.txt): 202 later gaps, excess −0.080 and −0.103, both "a share of .3 excluded".
+
 ## Tempo news
 
 [Result](../theories/failed/tempo-news.md) · [Plan](tempo-news/plan.md) · Programs: [scorer](tempo-news/score.py), [attacks](tempo-news/after.py), [recount](tempo-news/check.py), [checks asked for in review](tempo-news/review.py). Save the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) and [S01](../SOURCES.md#s01-dominica-dialogues) tables outside the checkout. The recount needs only Python 3.10 or newer, the others NumPy (we used 1.26.4). No manual steps.
@@ -6714,6 +6740,23 @@ On 90 returns the date-balanced absolute error was 0.02558 with the intervening 
 python3 -I experiments/uneven-return/run.py "$D/S01/sperm-whale-dialogues.csv"
 python3 -I experiments/uneven-return/check.py "$D/S01/sperm-whale-dialogues.csv"
 python3 -I experiments/uneven-return/extra.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+## T-1887 follow-up - Opening rhythm at a fixed click count
+
+[#3773](https://github.com/DenisSergeevitch/whales2human/pull/3773) - [Result](../theories/failed/rhythm-at-fixed-count.md) - [Plan](rhythm-at-fixed-count/plan.md) - [Weighting and simulation](rhythm-at-fixed-count/sensitivity.md)
+
+Put the [three pinned tables](count-roles/plan.md#inputs-and-split) in DATA.
+With Python 3.12, expect 129 returns on seven dates and error .06712 for
+the latest opening versus .06019 repeating B. Masking changed no forecast.
+The increase is 11.5% weighting dates equally and 2.6% weighting returns
+equally. With a planted quarter step, expect 1,157 full passes with
+pooled noise and 1,433 with same-date noise out of 2,000 each.
+
+```sh
+python3 -I experiments/rhythm-at-fixed-count/run.py DATA --cases
+python3 -I experiments/rhythm-at-fixed-count/check.py DATA
+python3 -I experiments/rhythm-at-fixed-count/sensitivity.py DATA
 ```
 
 ## Onset order at click four
@@ -64714,3 +64757,36 @@ reconstruction from annotations and pressure used the four possible
 reference-weight products and weighted marginal differences instead of
 enumerating orders. All eight gains, three contributions and their
 date values and worst two-date current means agreed within 1e−10 m.
+
+## Averaging borrowed calls
+
+[T-3772 plan](donor-order/plan.md) · [Report](../theories/failed/donor-order.md) · [Tables](donor-order/results/)
+
+Use Python 3.13, NumPy and SciPy. Set D to the external directory of
+[paired swing inputs](#paired-swing) with S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b. From the repository root
+use fresh sibling paths. The loaders verify code and table hashes.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379 fbc7e35446eefda4749b030e1a9ef6f5bca12893 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884
+git worktree add --detach ../order-fit 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../order-motion fbc7e35446eefda4749b030e1a9ef6f5bca12893
+git worktree add --detach ../order-cue 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884
+A=experiments/donor-order
+C=../order-cue/experiments/cue-split/run.py
+M=../order-motion/experiments/motion-donor/run.py
+B=../order-fit/experiments/paired_rowreset.py
+python3 -I "$A/run.py" "$C" "$M" "$B" "$D" ../order-output
+python3 -I "$A/test_order.py" ../order-output
+diff -ru "$A/results" ../order-output
+```
+
+Expect five tests, ten 2,000-row batches and omit-2729.csv. Join global_id
+with the original forecast tables. F, P and L are advantages in metres
+against averaging inputs, predictions and errors respectively. near and
+far rank the two nearest matches, one per training date. A separate
+reconstruction used pressure and annotations, recomputed donor ranks
+and calculated the average absolute error as the larger of the distance
+to the midpoint and half the prediction spread. All ten numeric contrasts
+agreed within 1e−10 m on every row.
+
