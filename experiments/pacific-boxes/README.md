@@ -26,4 +26,6 @@ python3 runs_needed.py         # reads the tables in ../adeon
 
 [The plan](plan.md) asks whether whales heard together swim the same way here too. Its first half was written before anything about these recordings was known. It needs bearings only and no echo. [`runs_needed.py`](runs_needed.py) draws from our Atlantic seasons ([output](runs-needed.txt)): with 16 runs of dates a common way as strong as there is found in about 84%, with 8 runs in 64%.
 
+A [second question](plan.md#second-question-first-half-are-surely-different-whales-alike-minutes-later-here-too), written before anything was known too: are whales that are surely two alike in course, depth and pace minutes later? That one needs distances, so it hangs on the echoes.
+
 **What the made-up whales do not show:** flat water, one kind of click, no other animals and no echoes of the sea floor.

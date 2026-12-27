@@ -39,3 +39,36 @@ That whales react to each other. A common way can come from the place, the hour,
 ## Before the second half
 
 Files and gaps, among them those cut out for the navy. Clocks. The written heading and how it was read. Current meters. Then the number of runs with two whales or more, by a program that prints no drift.
+
+# Second question, first half: are surely different whales alike minutes later here too?
+
+Written 27 December 2026, 08:20 UTC. **Still no recording, no list of files and no count of whales of these places has been seen.** The first question above is about whales heard at once and stays as it is.
+
+## Question
+
+Off the southeastern United States whales that are surely two, heard 1 to 45 minutes apart, are alike in course (+0.49), depth (+0.32) and click pace (+0.21) ([two ends](https://github.com/abarsegov/whales2human/blob/2045a62d48f/experiments/two-ends/README.md)). That was a second look at recordings scored before, nearly all from one place. **Here nobody has looked, so this can confirm it or not.**
+
+## Rule and score, all as there
+
+- Tracks as in [`scan.py`](../adeon/scan.py) with the build of `box.py`. Whales, places at both ends of a track, depth, pace and sideways speed as in `ends.py` and `more.py` of commit 2045a62d48f, silence 60 s to 45 minutes. Each deployment is freed of distance and bearing for itself.
+- **Surely two:** the rule by the ends of the tracks. Its spare way is set anew for these arrays in the same way and before any two whales are compared: single tracks with a silence cut out, 99 of 100 must stay one whale, by steps of 500 m, rounded up to 50 m, never below 300 m. A step with fewer than 100 tracks takes the value of the next farther one that has them, the farthest is closed if it has too few.
+- **Likeness** as there. **Unit:** a run of days in a row at one place. **Judged** by turning whole runs round at random, 20,000 times.
+- **Passes:** at most 2.5% come as high, for all runs and also without the heaviest one. Where nothing is shared this happens in about 1 to 2% ([output](https://github.com/abarsegov/whales2human/blob/2045a62d48f/experiments/two-ends/needed.txt)).
+- **Three measures, one order, fixed now:** course, then depth, then pace. The next one has a vote only if the one before has passed. So the chance of any false pass stays that of one test.
+
+## Split and verdict
+
+- Split as above: Barkley node to the end of 2022 for development, everything else for the test, scored once.
+- A place takes part if at least 100 hunting whales there have a distance. This is counted before any likeness.
+- **Held** for a measure: it passes.
+- **Failed:** it does not, with at least 12 runs for course, 16 for depth, 24 for pace. As strong as in the Atlantic it would then have been found in 85%, 73% and 89%.
+- **Undecided:** it does not, with fewer.
+
+## Rivals
+
+1. **The same whale.** The rule above. Beside it, without a vote: only whales nearer than 2 km, and what is left if as many whales came back as the 1% allows ([`leak.py`](https://github.com/abarsegov/whales2human/blob/2045a62d48f/experiments/two-ends/leak.py)).
+2. **The hour of the day and the place.** Whales of other days at the same hour and spot. Their likeness is given beside it. If it is more than half as large, the text says that the hour is not needed to explain the result.
+3. **A turning recorder** makes a false common course. The check of the first question decides for the course here too.
+4. **Wrong distances shared by an hour,** for example by a wrong clock. Then depths of one hour err together. Hours without clocks good to 5 microseconds are left out.
+
+Both questions use the same test whales. If both hold for the course, that is one finding seen twice and not two.
