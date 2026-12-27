@@ -104,8 +104,27 @@ def scalar(clicks, directory):
                  (p[a]-p[a-50])/5, log1p(1000*heights[1]), log1p(1000*heights[2])]
             truth = int(9*per <= 5*gap <= 11*per)
             yield (tag, j+1, truth, cue, early, wins/(wins+losses), x,
-                   (ns+1.6*per)/10**9 - (i+1)/10)
+                   (ns+1.6*per)/10**9 - (i+1)/10, int(heights[3] > max(heights[1:3])))
             wins, losses = wins+truth, losses+1-truth
+
+
+def alternative(z, y, fit):
+    sd = z[fit].std(axis=0)
+    z = (z - z[fit].mean(axis=0))/np.where(sd == 0, 1, sd)
+    z = np.column_stack((z, np.ones(len(y))))
+    s = (2*y[:, None] - 1)*z
+    a = s[fit]
+
+    def cost(w):
+        value = np.logaddexp(0., -a @ w).sum() + 5*np.sum(w[:-1]**2)
+        grad = -a.T @ expit(-a @ w) + np.r_[10*w[:-1], 0.]
+        return value, grad
+
+    opt = minimize(cost, np.zeros(z.shape[1]), jac=True, method="BFGS",
+                   options={"gtol": 1e-8, "maxiter": 500})
+    if np.max(abs(opt.jac)) > 1e-4:
+        raise ArithmeticError(opt.message)
+    return np.logaddexp(0, -s[~fit] @ opt.x)
 
 
 def check(clicks, directory):
@@ -113,7 +132,7 @@ def check(clicks, directory):
     primary = main.records(clicks, directory)
     other = list(scalar(clicks, directory))
     for x, y in zip(primary, other, strict=True):
-        if x[:6] != y[:6] or abs(x.lead-y[7]) > 1e-10:
+        if x[:6] != y[:6] or abs(x.lead-y[7]) > 1e-10 or x.reverse != y[8]:
             raise ValueError((x.tag, x.ordinal))
         np.testing.assert_allclose(x.features, y[6], atol=1e-10, rtol=0)
     print("same opportunities, labels, cues, histories, leads", len(other))
@@ -130,22 +149,7 @@ def check(clicks, directory):
         m[~fit, 0] = -np.log(np.where(y[~fit], rate, 1-rate))
         for index, col in enumerate([None, 3, 4], 2):
             z = np.array([r[6] + ([] if col is None else [r[col]]) for r in other])
-            sd = z[fit].std(axis=0)
-            z = (z - z[fit].mean(axis=0))/np.where(sd == 0, 1, sd)
-            z = np.column_stack((z, np.ones(len(y))))
-            s = (2*y[:, None] - 1)*z
-            a = s[fit]
-
-            def cost(w):
-                value = np.logaddexp(0., -a @ w).sum() + 5*np.sum(w[:-1]**2)
-                grad = -a.T @ expit(-a @ w) + np.r_[10*w[:-1], 0.]
-                return value, grad
-
-            opt = minimize(cost, np.zeros(z.shape[1]), jac=True, method="BFGS",
-                           options={"gtol": 1e-8, "maxiter": 500})
-            if np.max(abs(opt.jac)) > 1e-4:
-                raise ArithmeticError(opt.message)
-            m[~fit, index] = np.logaddexp(0, -s[~fit] @ opt.x)
+            m[~fit, index] = alternative(z, y, fit)
     np.testing.assert_allclose(m, result[4], rtol=0, atol=1e-5)
     print("all five losses within 1e-5 per opportunity")
     days = np.array([t[:-1] for t in tag])

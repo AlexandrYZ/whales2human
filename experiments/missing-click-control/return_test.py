@@ -15,7 +15,7 @@ from windows import Device, read_times, s06
 
 SEC = 10**9
 TICK = SEC // 10
-Case = namedtuple("Case", "tag ordinal outcome cue early fraction features lead")
+Case = namedtuple("Case", "tag ordinal outcome cue early fraction features lead reverse")
 MODELS = "constant fraction history plus_peak plus_early"
 
 
@@ -69,7 +69,8 @@ def delays(t, device, cuts):
         cue = int(m[0] > max(m[1], m[2]))
         early = int(m[3] > max(m[4], m[5]))
         y = int(9*period <= 5*(t[j+1]-t[j]) <= 11*period)
-        yield Case(tag, int(j+1), y, cue, early, (k+1)/(n+6), features, lead)
+        reverse = int(m[3] > max(m[1], m[2]))
+        yield Case(tag, int(j+1), y, cue, early, (k+1)/(n+6), features, lead, reverse)
         # Another anchor necessarily observes this next mark before its issue.
         n, k = n+1, k+y
 
