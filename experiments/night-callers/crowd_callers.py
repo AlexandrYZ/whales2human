@@ -14,7 +14,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "crowd-pace"))
 import crowd as C  # noqa: E402
 
-SLOW = 1.4                                                 # s, the limit of #3654
+SLOW = 1.4                                                 # s, our own limit, for all recorders. #3654 advises it for the two at Virginia canyons, and only for low clicks
 warnings.simplefilter("ignore")
 A, U = (list(csv.DictReader(gzip.open(C.HERE / f, "rt"))) for f in ("atlantic.csv.gz", "atlantic-even.csv.gz"))    # the same rows
 assert all(a["recording"] == u["recording"] for a, u in zip(A, U, strict=True))
