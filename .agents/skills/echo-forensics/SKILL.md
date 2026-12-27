@@ -28,10 +28,11 @@ In: `id t1 t2 ...`. Out: `id p delay_ms strength_db limit_db click_db`.
 - The same round delay in every call is a fault of the file or a machine, not water.
 - `upto`: a little over 2 x recorder depth / 1.5, in ms.
 - Always `steady=1`. Without it the whale's own next click can pass for an echo.
+- `steady=1` is not enough for evenly spaced clicks. If the delay is within 15 ms of a gap of the call, look after the clicks that have no next click there, the last one above all. Nothing there: it was the next click, not an echo.
 - Always run it again with `shift=-4` and `shift=4`. If more than 2% of those reach p < .01, do not use the collection.
 - Many calls: correct for many tests (5% false discovery) inside each collection.
 - Hits up to 45 ms, or at the edge of the search, are the click's own tail. Drop them.
-- Expect few. Of 11,516 calls 35 had an echo that stood out. A smooth change of delay from call to call is stronger evidence than one strong echo.
+- Expect few. Of 11,774 calls 34 had an echo that stood out. A smooth change of delay from call to call is stronger evidence than one strong echo.
 - No echo found is not "no echo". Say "undecided".
 
 For steady clicking use `verdict` on a table of clicks. "Undecided" is the normal answer with many whales.

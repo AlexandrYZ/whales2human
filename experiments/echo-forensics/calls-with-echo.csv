@@ -21,7 +21,7 @@ Dominica clips,s07_1415,1,5,"echo, depth if the caller carried the recorder",113
 Dominica clips,s07_1416,1,5,"echo, depth if the caller carried the recorder",81.0,0.004,62.4,second
 Dominica clips,s07_1417,1,5,"echo, depth if the caller carried the recorder",75.0,0.0005,57.8,fixed
 Dominica clips,s07_1419,1,7,only the tail of the click (40-45 ms),,0.0045,,
-Dominica clips,s07_809,1,5,"echo, depth if the caller carried the recorder",266.0,0.0045,204.3,second
+Dominica clips,s07_809,1,5,the call's own next click,,0.0045,,
 Dominica tags 2018,sw140a_Coda_15,9,5,"echo, depth if the caller carried the recorder",50.0,0.0005,38.5,second
 Dominica tags 2018,sw140a_Coda_15,10,5,only the tail of the click (40-45 ms),,0.0005,,
 Dominica tags 2018,sw140b_Coda_11,12,9,only the tail of the click (40-45 ms),,0.0005,,
@@ -49,6 +49,7 @@ Dominica tags 2018,sw143a_Coda_2,13,5,"echo, depth if the caller carried the rec
 Dominica tags 2018,sw143a_Coda_2,14,5,"echo, depth if the caller carried the recorder",132.0,0.0005,101.7,second
 Dominica tags 2018,sw143a_Coda_2,18,3,"echo, depth if the caller carried the recorder",80.0,0.0005,61.7,second
 Dominica tags 2018,sw143a_Coda_2,22,5,only the tail of the click (40-45 ms),,0.0005,,
+finder SANCTSOUND_PM01_02,SanctSound_PM01_02_671129638_201227120002,4,12,the call's own next click,,0.0005,,
 tag with depth meter,s07_1341,1,5,"echo, depth if the caller carried the recorder",191.0,0.0015,147.0,fixed
 tag with depth meter,s07_1342,1,5,"echo, depth if the caller carried the recorder",208.0,0.0025,160.0,fixed
 tag with depth meter,s07_1364,1,5,only the tail of the click (40-45 ms),,0.0005,,
