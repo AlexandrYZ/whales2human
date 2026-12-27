@@ -1,5 +1,7 @@
 """Descriptive challenges specified after the primary forecast."""
 import sys
+from statistics import mean
+from fractions import Fraction
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -47,8 +49,41 @@ def sensitivity(rows, train, donors):
     blend('all A', np.array(broad), guesses[:,-1], y, weights)
 
 
+def geometry(label, panel):
+    positions = defaultdict(list)
+    for r in panel:
+        q = r.q
+        slack = q.t-q.a.start-q.b.gaps[0]
+        positions[q.key].append((q, Fraction(q.b.start-q.a.start, slack)))
+    parts, slides, substitutions = defaultdict(list), defaultdict(list), defaultdict(list)
+    for r in panel:
+        q = r.q
+        first, second = q.a.gaps[:2]
+        gap = q.b.gaps[0]
+        slack = first+second-gap
+        lo, hi = max(0, first-gap), min(first, slack)
+        p = Fraction(hi-lo, slack)
+        hit = int(q.b.start<q.a.times[1]<q.b.times[1])
+        slides[q.a.group].append((hit, p))
+        parts['forced' if p==1 else 'optional' if hit else 'outside'].append(r)
+        others = [lo<slack*f<hi for row, f in positions[q.key] if row!=q]
+        if others:
+            substitutions[q.a.group].append((hit, Fraction(sum(others), len(others))))
+    for kind, by in [('slide', slides), ('swap', substitutions)]:
+        pooled = [v for vals in by.values() for v in vals]
+        dif = [float(mean(h-p for h,p in vals)) for vals in by.values()]
+        print(label, kind, len(pooled), len(by), sum(h for h,p in pooled),
+              float(sum(p for h,p in pooled)), 'mean difference', mean(dif),
+              'omit', (min((sum(dif)-v)/(len(dif)-1) for v in dif),
+                       max((sum(dif)-v)/(len(dif)-1) for v in dif)) if len(dif)>1 else '-')
+    for name in ('forced', 'optional', 'outside'):
+        run.report(label+' '+name, parts[name])
+
+
 def analyze(name, strict, prefix, train, donors):
     print(name)
+    geometry("strict", strict)
+    geometry("prefix", prefix)
     gain = lambda r: r.error[1].mean()-r.error[2].mean()
     print('signs', Counter(int(np.sign(gain(r))) for r in strict))
     counts = Counter(r.q.a.group for r in strict)
