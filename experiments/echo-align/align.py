@@ -31,7 +31,7 @@ def evaluate(case):
     return scores.mean(axis=1) if np.isfinite(scores).all() else None
 
 
-def summarize(panel,scenes,fixed):
+def summarize(panel,scenes,fixed,methods=METHODS):
     keys = sorted(scenes)
     ids = sorted({component for pair in keys for component in pair})
     valid = [k for k in keys if scenes[k] is not None]
@@ -47,7 +47,7 @@ def summarize(panel,scenes,fixed):
     ties = abs(delta)<=parent.TIE
     credit = wins+0.5*ties
     omitted = np.array([credit[[c not in k for k in valid]].mean(axis=0) for c in ids])
-    for j,method in enumerate(METHODS):
+    for j,method in enumerate(methods):
         gaps = omitted[:,0]-omitted[:,j]
         yield dict(panel=panel,method=method,total=len(keys),valid=len(valid),
                    wins=wins[:,j].sum(),ties=ties[:,j].sum(),losses=(delta[:,j]<-parent.TIE).sum(),
