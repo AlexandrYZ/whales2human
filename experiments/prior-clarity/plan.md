@@ -112,3 +112,14 @@ score behavior, count absences or award a Listener check. An eventual
 test needs those measurements, both directions in new encounters and
 higher first-starter accuracy than the same pair's calling histories,
 prior movement and shared circumstances alone on held-out dates.
+
+## 27 December 2026 · after the primary score
+
+Both contrasts fell (−5.13 and −6.85 dB). Check a rival before
+interpreting the difference. Repeat the same measurement and rotation
+requiring equal (REC, Bout, Whale) for the prior and current rows,
+grouping by that triple instead of REC. Do not skip intervening rows
+or infer individual identity. Also check for overlap between current
+measurement windows within sw061b by counting unordered pairs with
+any intersecting half-open 10 ms blocks using tag-local TsTo and the
+rounded block offsets. These checks do not change the primary verdict.
