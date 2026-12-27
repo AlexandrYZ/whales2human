@@ -152,3 +152,28 @@ the old clock alone (14 s bound), and show the result without each week.
 No pseudocounts. Unresolved prefix comparisons remain in the denominator
 as unknowns. Keep matched hits in the pre-A history analysis even if
 the A prefix fails. Check pre-D history only when D exists and B is later.
+
+### After the score, 27 December · diagnostics only
+
+Eight of 16 date-first hits had B by D. The only eligible mask split
+after three deletions. The five later cases had no prior triple. I then
+looked at [heard.csv](../heard.csv) for these cases, including the 26.9 s
+shift on 12 August 2022 and the jitter shares. No new vote or refitting.
+
+* Cross-tabulate **all** first-pair hits with the published T-2619
+  [jitter check](../../../theories/current/slow-click-answers.md#tried-to-break-it).
+  Use the published per-caller rounded shares strictly below .25 for both
+  first directions (lookup by recording and onset formatted to one decimal).
+  Report B onset minus its listed earlier_s against unchanged D. That
+  extension uses future information and leaves A fixed deliberately.
+* Check how many B starts precede the actual fifth group, the last group of
+  the first passing prefix, and D. This isolates delay due to waiting
+  for isolation from delay due to the sequence itself.
+* A shorter loss at B's leading edge can also move an onset. For every
+  first-pair hit with both prefixes available, drop just B's first group
+  and replay the remaining anchored groups, keeping bearing fixed.
+  Compare to dropping the group halfway between first and second (none
+  by construction, identical to intact). Count newly late cases, losses,
+  and shifts beyond the original one-minute deadline. No claim about
+  how often A physically causes this. Check separately whether any A
+  prefix click actually arrived 0–.5 s before B.
