@@ -122,3 +122,14 @@ invented trains including a delayed copy. No threshold search.
 Run Python 3.12 with DuckDB 1.4.3 from the root:
 `python3 -I experiments/slow-gap/audit.py DIRECTORY`. Recount decisive
 support from source in a separate implementation.
+
+27 December, implementation details before scoring. Issue means surprise,
+stable B, no .10 s copy or prefix mask, and 22 s coverage. Check alternative
+assignments among **all** pace-eligible pairs at that minimum run count
+sharing D and both last times. Any nonissue, abstention, different target
+times, .30 s prefix fit, first start ≤D+1.5 or failure of either gain test
+blocks a robust win. Use available groups to file end for target masks,
+retrospective echo flags on the two prefixes and target only. For the
+unfiltered comparison require only the two gap bounds (bridge alone
+requires only its bound) after surprise. Check release by truncation for
+all paired D. Use closed lag constraints with 1e-10 s numerical tolerance.
