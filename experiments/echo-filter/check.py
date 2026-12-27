@@ -177,7 +177,46 @@ def report(held):
             print(f"Primary filter advantage={keep[0] and better}")
 
 
+def audit(folder):
+    """Post hoc split checks at the published cutoffs (rounded to nine decimals)."""
+    cut = np.array([.335386632, .710014205])
+    odd_even = [0, 2, 4, 6, 1, 3, 5, 7]
+    print("Noise-free, pooled 174 phase draws per class, per-window normalized")
+    print("d median_echo_FIR median_distinct_FIR median_echo_corr median_distinct_corr "
+          "FIR_TP FIR_FP corr_TP corr_FP")
+    zeros = np.zeros_like(INDEX, dtype=float)
+    for q, d in ARMS:
+        if q != 10:
+            continue  # Cosines are scale invariant without noise.
+        whole = []
+        for m in TEST:
+            x, y = plant(pulses(m), (zeros, zeros, 1.), (q, d))
+            z = scores(x, y)
+            np.testing.assert_allclose(z, replay(x, y), atol=1e-10, rtol=0)
+            whole.append(z)
+        whole = np.concatenate(whole)
+        print(d, *(f"{v:.6f}" for v in np.median(whole, axis=0).T.ravel()),
+              *(whole > cut).sum(axis=0).T.ravel())
+    print("Per minute, both channels, 116 per class. Same primary labels and thresholds.")
+    print("minute chronological_FIR_TP chronological_FIR_FP interleaved_FIR_TP interleaved_FIR_FP")
+    for m, data in recordings(folder):
+        if m not in TEST:
+            continue
+        totals = np.zeros((2, 2), dtype=int)
+        for ch in CHANNELS:
+            x, y = plant(pulses(m), background(data[:, ch-1]), PRIMARY)
+            for k, sel in enumerate((list(range(8)), odd_even)):
+                xx, yy = x[:, sel], y[:, :, sel]
+                s = scores(xx, yy)
+                np.testing.assert_allclose(s, replay(xx, yy), atol=1e-10, rtol=0)
+                totals[k] += (s[:, :, 0] > cut[0]).sum(axis=0)
+        print(m, *totals.ravel())
+
+
 if __name__ == "__main__":
+    if sys.argv[2:] == ["--audit"]:
+        audit(Path(sys.argv[1]))
+        raise SystemExit
     if len(sys.argv) != 2:
         raise SystemExit("python -I -B experiments/echo-filter/check.py WAV_DIR")
     report(evaluate(Path(sys.argv[1])))
