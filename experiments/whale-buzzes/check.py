@@ -81,15 +81,26 @@ for name, k in sorted(places.items(), key=lambda p: -sum(map(both, p[1]))):
 EXAMPLE = [r for r in yes if "20190208T062618Z" in r["buzz"]]
 (m, a), (n, b) = {(float(r["whale_distance_m"]), float(r["whale"])) for r in EXAMPLE}
 print(f"The recording to hear: buzzes at {', '.join(r['second_in_recording'] for r in EXAMPLE)} s, of two whales {math.sqrt(m * m + n * n - 2 * m * n * math.cos(math.radians(a - b))):.0f} m apart")
-FIRST, SECOND = "BLE2018-384", "BLE2019-705"  # side by side at Blake Escarpment in autumn 2019. The clock of the first is 51 s ahead
-CLOCK, NEAR, EDGE = {FIRST: -51, SECOND: 0}, 3, 5  # s
+FIRST, SECOND = "BLE2018-384", "BLE2019-705"  # side by side at Blake Escarpment in autumn 2019
+NEAR, EDGE = 3, 5  # s
 seconds = lambda stamp: (dt.datetime.strptime(stamp, "%Y%m%dT%H%M%SZ") - dt.datetime(2018, 1, 1)).total_seconds()
+with gzip.open(HERE.parent / "two-landers" / "table.csv.gz", "rt") as f:  # how much later a click is on the clock of the first, from the usual clicks that both heard: it drifts by 2 s
+    later = collections.defaultdict(list)
+    for r in csv.DictReader(f):
+        later[seconds(r["recording_384"].split(".")[1])].append(float(r["later_at_384"]))
+LATER = {t: sorted(v)[len(v) // 2] for t, v in later.items()}
+
+
+def real(recorder, stamp):
+    """When a recording began on the clock of the second, s. If no whale was heard by both, the clock of the nearest recording"""
+    t = seconds(stamp)
+    return t - LATER[min(LATER, key=lambda q: abs(q - t))] if recorder == FIRST else t
 
 
 def spans(recorder):
     """The recordings in which whales are followed, all of them were read. From ../whale-minutes"""
     with gzip.open(HERE.parent / "whale-minutes" / "recordings" / f"{recorder}.csv.gz", "rt") as f:
-        return [(t, t + float(r["seconds"])) for r in csv.DictReader(f) if int(r["whales"]) for t in [seconds(r["recording"]) + CLOCK[recorder]]]
+        return [(t, t + float(r["seconds"])) for r in csv.DictReader(f) if int(r["whales"]) for t in [real(recorder, r["recording"])]]
 
 
 joint = [(max(a, c), min(b, d)) for a, b in spans(FIRST) for c, d in spans(SECOND) if min(b, d) > max(a, c)]
@@ -97,7 +108,7 @@ heard, taken = {FIRST: [], SECOND: []}, set()
 for r in yes:
     if r["recorder"] in heard and not set(r["same_sound"].split()) & taken:
         taken.add(r["buzz"])
-        t = seconds(r["buzz"].split("_")[1]) + float(r["buzz"].split("_")[2]) + CLOCK[r["recorder"]]
+        t = real(r["recorder"], r["buzz"].split("_")[1]) + float(r["buzz"].split("_")[2])
         if any(a + EDGE <= t <= b - EDGE for a, b in joint):
             heard[r["recorder"]].append((t, r["start_utc"][:10]))
 one, two = heard.values()
@@ -122,6 +133,7 @@ def pairs(off=0):
     return [(abs(a[0] - b[0] - off), a[1]) for a, b in matched(off)]
 
 
+print(f"The clock of the first is {min(LATER.values()):.1f} to {max(LATER.values()):.1f} s ahead")
 print(f"Side by side at Blake Escarpment: {sum(b - a for a, b in joint) / 3600:.1f} hours in {len(joint)} pieces in which both recorded and whales are followed at both, {sum(max(b - a - 2 * EDGE, 0) for a, b in joint) / 3600:.1f} without {EDGE} s at each end. "
       f"There the first has {len(one)} buzzes for both readers, the second {len(two)}. The same, one to one: {len(pairs())} within {NEAR} s, {sum(d < 2 for d, _ in pairs())} within 2, {sum(d < 1 for d, _ in pairs())} within 1, "
       f"by dates {dict(sorted(collections.Counter(day for _, day in pairs()).items()))}. With the clocks shifted by 10, 20, 30, 40, 50 or 60 s more, either way, {sum(len(pairs(o)) for o in moved)} in all 12 together, "
@@ -135,7 +147,7 @@ for r in buzzes:
     if r["recorder"] in where:
         one_sound = min(sounds([r]))
         kind_of[one_sound] = max(kind_of.get(one_sound, 0), 2 if both(r) else int(r["reader_one"] + r["reader_two"] != "NN"))
-        t = seconds(r["buzz"].split("_")[1]) + float(r["buzz"].split("_")[2]) + CLOCK[r["recorder"]]
+        t = real(r["recorder"], r["buzz"].split("_")[1]) + float(r["buzz"].split("_")[2])
         if any(a + EDGE <= t <= b - EDGE for a, b in joint):
             where[r["recorder"]].append((one_sound, t))
 shifts = [s * o for o in range(10, 61, 5) for s in (-1, 1)]

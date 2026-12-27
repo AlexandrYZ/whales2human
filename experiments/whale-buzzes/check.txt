@@ -14,9 +14,10 @@ Place: rows, a buzz for both, firm, dates with one for both
    Gulf of Maine: Wilkinson Basin: 1, 0, 0, 0
    Charleston Bump: 1, 0, 0, 0
 The recording to hear: buzzes at 87.3, 140.0, 227.3 s, of two whales 1668 m apart
-Side by side at Blake Escarpment: 8.4 hours in 145 pieces in which both recorded and whales are followed at both, 8.0 without 5 s at each end. There the first has 24 buzzes for both readers, the second 20. The same, one to one: 10 within 3 s, 8 within 2, 6 within 1, by dates {'2019-10-30': 5, '2019-10-31': 1, '2019-11-02': 3, '2019-11-05': 1}. With the clocks shifted by 10, 20, 30, 40, 50 or 60 s more, either way, 1 in all 12 together, and at 80% of the shifted times both still recorded: 0.1 on average
-The first has the beginning +0.32 s later on average, standard deviation 1.25, at most 2.2
-   a buzz for both: 44 entries in the two lists, for 23 the other list has any row within 3 s, by chance 1.0
+The clock of the first is 50.1 to 52.7 s ahead
+Side by side at Blake Escarpment: 8.4 hours in 145 pieces in which both recorded and whales are followed at both, 8.0 without 5 s at each end. There the first has 24 buzzes for both readers, the second 20. The same, one to one: 10 within 3 s, 10 within 2, 7 within 1, by dates {'2019-10-30': 5, '2019-10-31': 1, '2019-11-02': 3, '2019-11-05': 1}. With the clocks shifted by 10, 20, 30, 40, 50 or 60 s more, either way, 1 in all 12 together, and at 80% of the shifted times both still recorded: 0.1 on average
+The first has the beginning +0.21 s later on average, standard deviation 0.97, at most 2.0
+   a buzz for both: 44 entries in the two lists, for 22 the other list has any row within 3 s, by chance 1.0
    perhaps for one or both, or not of one mind: 41 entries in the two lists, for 13 the other list has any row within 3 s, by chance 1.1
    none for both: 4 entries in the two lists, for 0 the other list has any row within 3 s, by chance 0.1
 What the readers call a buzz, both of them
