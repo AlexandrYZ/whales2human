@@ -125,6 +125,9 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3581 · Forecast the fifth peak level](alternating-level/) · [Plan](alternating-level/plan.md) · [Result](../theories/failed/alternating-level.md). Replay 638 and 497 forecasts. Pooling beat alternation on both recorders.
 
 [T-3582 · The old beat after an early peak](../theories/current/early-peak.md) · [Plan](early-peak/plan.md) · [Audio replay and independent check](early-peak/README.md). Run `python3 -I experiments/early-peak/replay.py` with Python 3.12 and NumPy. Expect gains of 26.177 and 11.286 points and `INCONCLUSIVE`.
+
+[T-2251 | Isolating one coda in the roll comparison](roll-context/README.md) | [Replay](roll-context/README.md#replay)
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -61835,6 +61838,18 @@ python3 -I $E/after_score.py
 ```
 
 Expect `all checks: PASS` and `nothing planted: CONFIRMED 0, REFUTED 20, INCONCLUSIVE 0` in the design run, `+3.500 m (95% -1.030 to +7.336)` and `Verdict by the frozen rule: REFUTED` in the score, and `167 of 167 numbers agree with results.json` with `PASS` from the second count. Fixed seeds, so all outputs repeat. The design run takes about two minutes, the others under half a minute each. In `results.json` the readings without a vote are the first item of the list `sensitivity`.
+
+### T-3624 · S299R reliable RC fluke-stroke rate vs. click pace (`ICI_med`)
+
+[Result](../theories/failed/s299r-rc-fluke-rate-vs-click-pace.md) · [plan](s299r-rc-fluke-rate-vs-click-pace/plan.md) · [scorer](s299r-rc-fluke-rate-vs-click-pace/score.py) · [independent stdlib check](s299r-rc-fluke-rate-vs-click-pace/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-rc-fluke-rate-vs-click-pace/score.py --self-test
+python3 -I experiments/s299r-rc-fluke-rate-vs-click-pace/score.py --data-dir "$D" --json-out "$D/t3624.json"
+python3 -I experiments/s299r-rc-fluke-rate-vs-click-pace/check.py --data-dir "$D" --score-json "$D/t3624.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1096`, `p = 0.01172`; `G1` deep `>= 200 m` `-0.0137`, `p = 0.5854`), and `CHECK_PASS max_diff=5.551e-16`.
 
 ### T-3623 · S299R foraging buzz duration vs. body acceleration (`odba_rms`)
 
