@@ -83,3 +83,7 @@ cases were outside catalogue coverage.
 [Follow-up on click delays](lag.md) found a selection problem. The
 catalogue filters delayed copies before export. A negative result on
 the surviving pairs cannot resolve the echo alternative.
+
+[Fixing the delay tie](tie.md) recovered all nine artificial drifting
+copies. Independent clocks also passed. Abstaining on competing delays
+removed those false flags at the cost of all flagged regular copies.
