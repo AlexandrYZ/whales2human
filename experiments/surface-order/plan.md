@@ -134,3 +134,15 @@ to learn from, not sensitivity to a missing response. No listener check.
 Run `python3 -I experiments/surface-order/score.py D` with D/retag.csv
 and D/S06 as above. Independently rebuild the decisive support count from
 source locators. Record exclusions and counterexamples. No source rows shared.
+
+### Coding note, 27 December, before outcome scoring
+
+The acoustic file manifest selected 15 pressure records. Interpret “since
+last ≥50 m” relative to t−1, so age ≤60 includes t−61. Count end ages
+exactly 60 in the recent minute. Drop B windows touching both sides of the
+091a gap, including t=6432. Rank the stages by applying B pressure matching
+before call history. The largest day is defined by the number of scorable
+B windows. Give a descriptive upper bound before applying the 271 s guard
+by also showing same-tag comparisons without spacing. Each case locator
+uses the line of its second coda. In the paired subset the A pressure check
+runs at the local decision (end floored +2), with no A outcome.
