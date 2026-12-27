@@ -65,7 +65,10 @@ def from_one_tag(rows, by_tag, near, v, p):
             counts = list(map(supported, values))
             cases.append((a, b, full, worst, min(counts) >= 3, margin(parts, True) > 0, strict))
             if worst > CUT:
-                print('split pass', r.tag, a, b, 'ms', margin(parts)/run.MS, margin(parts, True)/run.MS,
+                shared = [sum(near.get((u, i), 2*run.MS) <= run.MS for u in rows[i].times)
+                          for i in (a, b)]
+                print('split pass', r.tag, a, b, 'shared', shared,
+                      'ms', margin(parts)/run.MS, margin(parts, True)/run.MS,
                       'medians', run.fmt(x.value for x in profiles), 'counts', counts, 'strict', strict)
     print('ordered measured pairs, split measurable, triple spans', pairs, measured, len(cases))
 
@@ -85,6 +88,71 @@ def from_one_tag(rows, by_tag, near, v, p):
         return rows[c[0]].tag[2:5]
     for d, group in groupby(sorted(cases, key=day), day):
         show(d, list(group))
+
+
+def trace(rows, by_tag, near, rates, p, counts, groups):
+    for ids in [*run.TARGETS, (363, 364, 365), (1361, 1363, 1364)]:
+        def margin(mode):
+            spans = [[rows[i].times[j] for j in run.positions(i, rows[i], near, mode)] for i in ids]
+            if min(map(len, spans)) < 2:
+                return None
+            return (min(s[-1] for s in spans) - max(s[0] for s in spans))/run.MS
+
+        first = min(ids, key=lambda i: rows[i].times[0])
+        last = max(ids, key=lambda i: rows[i].times[-1])
+        others = sorted(set(extra(rows, by_tag, first, last)) - set(ids))
+        shared = [sum(near.get((t, i), 2*run.MS) <= run.MS for t in rows[i].times) for i in ids]
+        print('trace', ids, run.overlap(rows, ids)/run.MS, margin('main'), margin('interior'),
+              'extra', others, 'shared', shared)
+        for mode in run.MODES[:-1]:
+            q = {i: run.profile(run.readings(i, rows[i], near, rates, mode)) for i in ids}
+            print('profile', ids[0], mode, [float(q[i].value) if q[i] else None for i in ids],
+                  run.fmt(run.gaps(ids, q)))
+        for i in ids:
+            if p[i].value <= F('2.72'):
+                dist, j = min((abs(2*p[i].value - p[j].value), j) for j in ids if i != j)
+                print('double', i, j, run.fmt([dist]))
+
+    # Require six separate supporting series, including across receivers.
+    links = {frozenset((x.a, x.b)) for x in run.links(rows)}
+    values = {i: run.readings(i, r, near, rates, 'main') for i, r in rows.items()}
+
+    def choose(sides, picked=()):
+        if not sides:
+            return picked
+        for line in sides[0]:
+            if all(j != line and frozenset((line, j)) not in links for j in picked):
+                witness = choose(sides[1:], picked + (line,))
+                if witness:
+                    return witness
+        return None
+
+    def test(label, ids, original):
+        if min(counts[i] for i in ids) < 3 or run.gaps(ids, p)[1] <= CUT:
+            return
+        sides = []
+        for i in ids:
+            block = rows[i].block
+            members = [rows[j] for j in original if rows[j].block == block]
+            lo, hi = min(r.times[0] for r in members), max(r.times[-1] for r in members)
+            left, right = [], []
+            for j in by_tag[block[0]]:
+                if rows[j].block != block or not p[j] or abs(p[i].value-p[j].value) > BAND:
+                    continue
+                if sum(abs(x-p[i].value) <= BAND for x in values[j]) < 3:
+                    continue
+                if 0 < lo-rows[j].times[-1] <= 30*10**7:
+                    left.append(j)
+                if 0 < rows[j].times[0]-hi <= 30*10**7:
+                    right.append(j)
+            sides.extend([left, right])
+        print('flanks', label, ids, list(map(len, sides)), choose(sides))
+
+    for ids in run.triples(rows):
+        test('raw', ids, ids)
+    for g in groups:
+        for k in range(4):
+            test('control', run.omit(g, k), g)
 
 
 def report(rows, near, rates):
@@ -125,6 +193,7 @@ def report(rows, near, rates):
             delta = max(abs((t-u)-(s-vv)) for t, u, s, vv in zip(x[1:], x, y[1:], y))
             print('pair', a, b, 'clicks', len(x), 'max gap discrepancy ms', delta/run.MS)
     from_one_tag(rows, by_tag, near, v, p)
+    trace(rows, by_tag, near, rates, p, counts, groups)
 
 
 if __name__ == '__main__':

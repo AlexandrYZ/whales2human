@@ -1,5 +1,5 @@
 """Pulse profiles in the four fixed overlaps and two-event controls."""
-from collections import Counter, defaultdict
+from collections import defaultdict
 import csv
 from decimal import Decimal
 from fractions import Fraction as F
@@ -179,7 +179,8 @@ def omit(ids, k):
 
 def summarize(cases, profiles, cutoff=F('0.10')):
     variants = [[omit(ids, k) for k in range(4)] for ids in cases]
-    complete = [tally(v, profiles, cutoff) for v in variants if all(profiles[i] for i in set().union(*v))]
+    complete = [tally(v, profiles, cutoff) for ids, v in zip(cases, variants)
+                if all(profiles[i] for i in ids)]
     # Each complete group gives four choices. Report any / all / none.
     summary = [(sum(t[j] > 0 for t in complete), sum(t[j] == 4 for t in complete),
                 sum(t[j] == 0 for t in complete)) for j in (2, 3)]
