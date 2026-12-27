@@ -85,7 +85,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3589 · The second channel adds no midpoint hits in ten gaps left quiet on the first](missed-alternates.md). Validate weak-click sensitivity on independently marked intervals before interpreting long gaps.
 
-[T-4095 · Pulse spacing within a minute](ipi-order.md). Local order matters for measured spacing. The source remains unverified.
+[T-4095 · Pulse spacing within a minute](ipi-order.md). Recorded spacing is more similar than under a within-minute exchange. Adjacency cannot be separated from elapsed time.
 
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit.md). Use independently assigned sources and run detection separately at both rates.
 

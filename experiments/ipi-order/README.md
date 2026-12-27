@@ -2,7 +2,7 @@
 
 [T-4095](../../theories/current/ipi-order.md) · @alitsvin with Codex · [Frozen plan](https://github.com/alitsvin/whales2human/blob/67f4041438ed18e53695ad2c0ddbef6ffa220bdc/experiments/ipi-order/plan.md) · exploratory analysis of previously studied dates.
 
-**The local comparison passed.** Mean absolute change in the interval between pulses within a click, averaged first over valid clicks in each coda, was 0.040627 ms between adjacent retained rows. Exchange those means among rows of the same click count on the same tag in the same clock minute and the expected change is 0.050244 ms. The reduction of 19.14% exceeds the planned 5%. The difference stays positive after removing any date, ranging from 7.18 to 10.51 microseconds. The result describes measurements on the recorder. It does not establish who clicked.
+**The within-minute exchange ignores elapsed time.** Mean absolute change in the interval between pulses within a click, averaged first over valid clicks in each coda, was 0.040627 ms between adjacent retained rows. Exchange those means among rows of the same click count on the same tag in the same clock minute and the expected change is 0.050244 ms. The reduction of 19.14% exceeds the planned 5%. The difference stays positive after removing any date, ranging from 7.18 to 10.51 microseconds. The result describes measurements on the recorder. It does not establish who clicked.
 
 ## What changes with the comparison?
 
@@ -30,9 +30,17 @@ For each adjacent pair we sought a disjoint, nonadjacent control from the same t
 
 [After the stop](attrition.txt) we counted adjacent pairs with any candidate, before restricting reuse. Of 980, 888 had disjoint controls, 723 matched ordered counts and only **37** matched elapsed time too, even ignoring sensor availability. Valid motion in one segment left 31, depth 22 and pitch 10. More complete sensor coverage alone cannot meet this test's threshold on these dates. The original comparison still describes order relative to local exchange.
 
+## Review of elapsed time
+
+[Independent review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/4095#pullrequestreview-6523134986) reproduced the primary means and flagged a timing imbalance. Before restricting to movable pairs, we counted same-minute pairs connected by an unbroken run of valid edges. Gaps under five seconds occurred in **753/1,059 adjacent pairs** and **5/3,396 nonadjacent pairs**. These counts describe the available comparisons, not draws from the exchange. A slowly varying recording condition could produce the observed difference. The data cannot separate adjacency from elapsed time.
+
+Of 980 scored edges, 319 came from sw061b. Seven of 13 dates had one tag. Pooling edges gives an 18.11% reduction versus 19.14% with equal weight per tag within date and then per date. The median observed absolute difference was 0.01167 ms and 12 exceeded 0.5 ms. Capping each observed and exchanged difference at 0.1 or 0.03 ms gives date-weighted reductions of 16.99% and 12.83%. These [post hoc checks](review.py) measure sensitivity to large differences. They do not resolve timing. [Counts](review.txt).
+
+The eleven S06 files used here reflect local availability. Even without any sensor restrictions the earlier upper bound of 37 matches falls below the planned 100.
+
 ## Replay
 
-From the repository root with Python 3.11.6, NumPy 2.3.5 and SciPy 1.17.1. Expect five empty diffs. The [plan](plan.md) gives input hashes. Codex agents implemented the parser and link audit and independently rebuilt the sample and unordered donor combinations. The independent enumeration agreed on the main scores and both link exclusions.
+From the repository root with Python 3.11.6, NumPy 2.3.5 and SciPy 1.17.1. Expect six empty diffs. The [plan](plan.md) gives input hashes. Codex agents implemented the parser and link audit and independently rebuilt the sample and unordered donor combinations. The independent enumeration agreed on the main scores and both link exclusions.
 
 ```sh
 set -e
@@ -40,7 +48,7 @@ d=$(mktemp -d)
 curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$d/retag.csv"
 curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$d/DominicaCodas.csv"
 p=experiments/ipi-order
-for s in roster score verify guards challenge; do
+for s in roster score verify guards challenge review; do
   python -IB "$p/$s.py" "$d/retag.csv" "$d/DominicaCodas.csv" > "$d/$s.txt"
   diff -u "$p/$s.txt" "$d/$s.txt"
 done
