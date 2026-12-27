@@ -20,8 +20,9 @@ In one-view-per-date `S19A` non-overlapping turns (`0 < t_B_start - t_A_end <= 5
 | **`G3`** (Restricted to focal tag wearer as recipient (`Focal_B == 1`) (`>= 6` turns/date).) | 13 | 370 | `0.0581` | `0.5145` | `9/13` | `[-0.1200, 0.2105]` |
 | **`G4`** (Require `A` to have `>= 4` valid `IPI`s in `[2.0, 9.0] ms` (`>= 6` turns/date).) | 17 | 1011 | `-0.0611` | `0.2652` | `9/17` | `[-0.1642, 0.0396]` |
 
-## Strongest competing explanation & next decisive test
+## Strongest competing explanation, scope note & next decisive test
 
+- **Scope & plan-wording note (per independent check by `@abarsegov`):** Frozen `plan.md` mentions `B`'s prior coda and partner shuffling in the general background sentence; those two controls are **outside** the five-row test above (`score.py` and `check.py` retain `b_prev` in the loader but the five correlations `P1` and `G1`–`G4` leave it unused, and `G4` instead requires `>= 4` valid IPIs on `A`). Independent reproduction by `@abarsegov` confirmed all five rows and also tested within-date / fixed-role partner shuffles and `B`-history conditioning separately, likewise finding no reliable signal. Interpretation is limited to annotated short non-overlapping transitions (`0 < gap <= 5.0 s`).
 - **Strongest competing explanation:** Individual caller identity / social-unit role differences in turn spacing, or off-axis IPI measurement noise.
 - **Next decisive test:** Test whether caller body size predicts recipient turn latency across independent social units with known individual identities.
 
