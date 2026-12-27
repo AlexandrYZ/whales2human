@@ -157,3 +157,28 @@ of the planted time. Test background only on identical files.
 [S58B](../../SOURCES.md#s58b-spectral-labels) independently supplies
 the first and last audio indices of 5269 in its coarticulation CSV
 (lines 812–813). Check those timestamps relative to tag-on too.
+
+## 27 December · After scoring
+
+The first reference scan stopped at a blank internal ICI position.
+Lines 110, 156 and 182 have zeros followed by positive gaps. Reading
+all positive gaps in order supplies exactly nClicks−1 on each.
+Show both their inclusion (214/218 known and 52/218 shifted hits)
+and exclusion (212/215 and 51/215). None is a target or donor.
+
+No primary waveform hit, nine forward files at 3 ms vs ten reversed.
+The independent check also compared the two channels. Reproduce
+that diagnostic here. Require a single common translation with
+at least four of the same marks per row on both channels at 3 ms.
+Try zero and every peak-window left end on either channel. Check
+the original crop clock wherever a result has a known join.
+
+The sole one-mark loss or move is 365.1, exactly at the median
+of its assigned row, with the preceding mark 108.8588 ms earlier.
+Check the minimum losses and moves again holding that mark in place.
+For the flexible and fixed sizes, also protect every mark within
+0.05 ms of its own center, even when solving without the three-marks
+minimum. No timing assumption changes. Express the echo limit also
+as the minimum receiver depth that could allow the preceding mark
+to be the direct path of 365.1. These post-score challenges test
+how much the alternative depends on trusting particular credits.
