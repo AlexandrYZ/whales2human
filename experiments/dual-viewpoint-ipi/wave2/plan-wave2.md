@@ -8,9 +8,9 @@ Wave 1 (`commit 1728be289`, [plan.md](../plan.md)) ran the frozen pipeline once 
 
 | Wave 1 blind panel (`1728be289`) | Screened | Stage-B files | Raw tracks | Clear (`q >= 2.0`) | Weeks | Primary match (`<= 0.15 ms`) | Cross-week decoy | Excess | `p_perm` | Noise clear | Wave 1 verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | --- |
-| **Atlantic (`mbarc_onslowbay`, 12%)** | 432 | 40 | 43 | 14 | 5 | **11 / 14 (78.6%)** (`med |Δ| = 0.030 ms`) | 8.2% (`strat 0.0%`) | +70.4 pp | 0.0002 | 0 / 43 | `INCONCLUSIVE (below support)` |
-| **Pacific (`mbarc_socal`, 8%)** | 2,040 | 17 | 28 | 9 | 2 | **8 / 9 (88.9%)** (`med |Δ| = 0.100 ms`) | 31.2% | +57.6 pp | 0.0002 | 0 / 28 | `INCONCLUSIVE (below support)` |
-| **Combined Wave 1** | 2,472 | 57 | 71 | 23 | 7 | **19 / 23 (82.6%)** (`med |Δ| = 0.040 ms`) | 3.8% (`strat 2.6%`) | +78.8 pp | 0.0002 | 0 / 71 | `INCONCLUSIVE (below support)` |
+| **Atlantic (`mbarc_onslowbay`, 12%)** | 432 | 40 | 43 | 14 | 5 | **11 / 14 (78.6%)** (`med abs(Δ) = 0.030 ms`) | 8.2% (`strat 0.0%`) | +70.4 pp | 0.0002 | 0 / 43 | `INCONCLUSIVE (below support)` |
+| **Pacific (`mbarc_socal`, 8%)** | 2,040 | 17 | 28 | 9 | 2 | **8 / 9 (88.9%)** (`med abs(Δ) = 0.100 ms`) | 31.2% | +57.6 pp | 0.0002 | 0 / 28 | `INCONCLUSIVE (below support)` |
+| **Combined Wave 1** | 2,472 | 57 | 71 | 23 | 7 | **19 / 23 (82.6%)** (`med abs(Δ) = 0.040 ms`) | 3.8% (`strat 2.6%`) | +78.8 pp | 0.0002 | 0 / 71 | `INCONCLUSIVE (below support)` |
 
 Both Wave 1 ocean panels hit `INCONCLUSIVE (below support)` strictly because sample support fell below Rule 23 (`>= 40` clear tracks and `>= 12` active ISO weeks):
 

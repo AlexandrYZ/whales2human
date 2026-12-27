@@ -120,6 +120,6 @@ Run with the exact frozen `pipeline.py` and `score.py` on the `7` seen DEV-only 
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Atlantic DEV (`USWTR06E`, 2 wks) | 7 | 4 | **4 / 4 (100.0%)** (`5.72`, `6.38 ms`) | 0 / 6 (0.0%) | 0 / 7 | `-0.020 ms` vs `+3.167 ms` |
 | Pacific DEV (`SOCAL32E`, 1 wk) | 2 | 1 | **1 / 1 (100.0%)** (`8.70 ms`) | — | 0 / 2 | `+0.080 ms` vs `+2.270 ms` |
-| Combined DEV (3 wks) | 9 | 5 | **5 / 5 (100.0%)** (`med |Δ| = 0.040 ms`) | 0 / 14 (0.0%) | 0 / 9 | `+0.000 ms` vs `+2.910 ms` |
+| Combined DEV (3 wks) | 9 | 5 | **5 / 5 (100.0%)** (`med abs(Δ) = 0.040 ms`) | 0 / 14 (0.0%) | 0 / 9 | `+0.000 ms` vs `+2.910 ms` |
 
 All `5/5` DEV clear tracks also passed viewpoint swing `>= 6 dB` (`5/5`), full sign-flip (`2/2`), alternate `2–14 kHz` band (`5/5`), and `±0.10 ms` tolerance (`5/5`). All DEV ISO weeks (`2011-W33`, `2011-W34`, `2006-W35`, `2006-W36`, `2008-W31`, `2008-W32`) and `SDCLDE15` are strictly excluded from [schedule.tsv](schedule.tsv).
