@@ -62850,3 +62850,22 @@ python3 -I experiments/frequency-precision-law/render_report.py
 ```
 
 Expect `CHECK PASS` and verdict `NULL_OR_MIXED` across 11 cohorts (34,131 kept calls, 262 eligible types). `check.py` imports nothing from `score.py`. It was changed on 2026-12-27 and then passed on all three files. Without the `S01` file, `--without-s01` gives `PARTIAL CHECK PASS`.
+
+## Does the double click of Virginia Canyons sound every summer night
+
+[Page](../theories/current/virginia-summer.md), [plan with two amendments](virginia-summer/plan.md), [second program](virginia-summer/second/notes.md). Python 3 with numpy, scipy, numba, soundfile and matplotlib. The sound comes from the archive as a stream (some 53 GB), each file is checked against its MD5 in [`recordings.csv.gz`](virginia-summer/recordings.csv.gz) and none is kept. `OUT` is an empty folder outside the repository.
+
+```sh
+cd experiments/virginia-summer
+for s in gate night day june; do python3 summer.py hear $s OUT; done      # an hour with four processes
+python3 summer.py gate OUT                       # results/gate.txt
+python3 summer.py score OUT                      # results/score.txt: VAC2018-506: BETWEEN, NEITHER YES NOR NO
+python3 beside.py nights OUT                     # results/beside.txt, after the score
+python3 beside.py draw OUT virginia-summer.png   # needs OUT/noise.json, from results/ or from beside.py noise
+```
+
+**Without the sound,** in seconds: `python3 summer.py gate results`, and the same for `score`, `beside.py nights` and `beside.py draw`.
+
+**With the recordings on disk** as `RECORDER.TIME.flac` in `PIECES`: `beside.py noise PIECES OUT` (last lines of results/beside.txt), `real.py plant PIECES OUT` (results/real.txt) and `real.py shift night PIECES OUT` (results/shift.txt). `real.py clicks`, `summer.py known`, `power` and `jersey` need the sound, the click tables and the folder of [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654), see the heads of the programs.
+
+**Columns** of `results/gate.csv`, `night.csv`, `day.csv` and `june.csv`, all values are ours, one row a recording: `set`, `recorder`, `recording` (its start in UTC), `sun` (height in degrees in the middle of the piece), `background` (dB, full scale is 0), `pulses` (loud ones), `double` (double clicks), `row` (clicks of the longest even row), `interval` (its last step, seconds), `gap` (ms). **`gap` is `nan` in the last three files:** we have not looked at it, it is kept for a test whose plan is not public yet.
