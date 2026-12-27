@@ -131,7 +131,7 @@ The earlier course tells most, and the hunters of the moment add to it. **That i
 
 ## Nor do they go to the hunters
 
-We fitted the newcomer's velocity to the common course and the direction to the hunters at the last pre-click estimate. [Smoothing the hunters' positions can use clicks after the newcomer's first assigned click](#what-the-earlier-window-shows). The second term measures speed towards them. The [plan](../experiments/newcomer-course/plan-join.md) asked for both widened intervals to end below +0.30 m/s. That is a third of a newcomer's speed, 0.9 to 1.0 m/s in the middle. The plan had said 1.1 and a quarter, from a rougher first look.
+We fitted the newcomer's velocity to the common course and the direction to the hunters. The second term measures speed towards them. We used the newcomer's fitted position in its first 150 s and each hunter's fitted position in its latest qualifying two-minute window before the newcomer's first assigned click. These positions represent different times. [Smoothing the hunters' positions can use later clicks](#what-the-earlier-window-shows). The [plan](../experiments/newcomer-course/plan-join.md) asked for both widened intervals to end below +0.30 m/s. That is a third of a newcomer's speed, 0.9 to 1.0 m/s in the middle. The plan had said 1.1 and a quarter, from a rougher first look.
 
 | Speed towards the hunters, m/s | The test, 120 newcomers on 24 days | Widened | 2018-2019, used for the plan |
 | --- | ---: | ---: | ---: |
@@ -160,7 +160,7 @@ We fitted the newcomer's velocity to the common course and the direction to the 
 - **That no whale ever joins another.** Slower than 0.30 m/s, later in the dive, or at the surface before we hear it, whales may go to each other. If a few do and most do not, the mean hides them.
 - **The start of the dive at other places.** 116 of the 120 newcomers of the first test are from Blake Escarpment, as are all of 2018-2019. The [other places](#at-seven-other-places) have new whales, but not surely ones that begin to dive. A recorder that turns a little is not excluded there. 30 are from one day, 10 September 2018, and 9 to 11 September are one encounter.
 - **The surface.** We hear a whale only when it clicks, in the middle at 276 m in these first minutes. What it did above we do not know.
-- **A forecast in use.** Who counts as a newcomer or a hunter is decided a little later: a newcomer by a minute of steady descent, a hunter by being heard for 30 s beside it, so that the two are surely two whales. Hunter velocity is fitted at earlier times, but later clicks can change the positions used in the fit. The separation screen also uses the newcomer's bearing fitted over its first 150 s.
+- **A forecast in use.** Selection requires a minute of steady descent by the newcomer and a separate hunter track extending at least 30 s past the newcomer's first assigned click. Hunter velocity is fitted at earlier times, but later clicks can change the positions used in the fit. The separation screen also uses the newcomer's bearing fitted over its first 150 s.
 
 ## What the earlier window shows
 
