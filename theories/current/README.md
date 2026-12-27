@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3840 · Two views of the same cue](paired-view-next-coda.md) · All three conditional forecasts fail frozen gates on 23 targets; both views lose to simple history, and only two reused encounters score. Next: synchronized independently attributed tagged pairs and power planning.
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
@@ -55,9 +57,15 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3562 · A timing cutoff separates every constructed archive label before listening](coda-transfer.md). Obtain independently labeled examples of both classes on one device within each archive.
 
+[T-3586 · Counting within-event gaps as pauses can reverse a planted effect](pause-bias.md). Separate adjustment gaps from the event definition and verify detection coverage before fitting.
+
 [T-3561 · Eight usable joint file pairs yield no eligible short run for confirmation](dual-confirm.md). Check the second-recorder procedure on independently labeled events with measured visibility.
 
+[T-3588 · Similar bearings leave large uncertainty in horizontal range](bearing-neighbors.md). Test synchronous localizations during a slow-click series with calibrated timing.
+
 [T-3560 · None of 17 shortlisted minutes clears the gain seen for a single reflected source](two-path-audit.md). Seek independent path labels or a calibrated third perspective before assigning sources.
+
+[T-3589 · The second channel adds no midpoint hits in ten gaps left quiet on the first](missed-alternates.md). Validate weak-click sensitivity on independently marked intervals before interpreting long gaps.
 
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit.md). Use independently assigned sources and run detection separately at both rates.
 
