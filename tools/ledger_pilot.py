@@ -780,10 +780,14 @@ def cmd_resolve(root: Path, into_main: bool) -> int:
         print("RESOLVE REFUSED: no merge in progress", file=sys.stderr)
         return 1
     stages: dict[str, dict[str, str]] = {}
+    irregular: set[str] = set()
     for entry in run_git(root, ["ls-files", "-u", "-z"]).stdout.split("\0")[:-1]:
         meta, rel = entry.split("\t", 1)
-        _, oid, stage = meta.split()
+        mode, oid, stage = meta.split()
         stages.setdefault(rel, {})[stage] = oid
+        path = root / rel
+        if not mode.startswith("100") or path.resolve() != path or not path.is_file():
+            irregular.add(rel)
 
     errors: list[str] = []
     resolved: dict[str, str] = {}
@@ -792,6 +796,8 @@ def cmd_resolve(root: Path, into_main: bool) -> int:
             errors.append(f"{rel}: not a shared ledger")
         elif len(oids) != 3:
             errors.append(f"{rel}: added or deleted on one side")
+        elif rel in irregular:
+            errors.append(f"{rel}: not a regular file, or in a linked folder")
         else:
             base, main, branch = (
                 subprocess.run(

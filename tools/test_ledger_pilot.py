@@ -774,6 +774,46 @@ def test_resolve_refusals_change_nothing() -> None:
     print("PASS: resolve refuses unsafe merges and leaves every file and the index unchanged")
 
 
+def link_out(repo: Path, rel: str, outside: Path) -> None:
+    """Move a file or folder out of the repository and leave a link to it."""
+    (repo / rel).rename(outside / "target")
+    (repo / rel).symlink_to(outside / "target")
+
+
+def link_stages(repo: Path, rel: str, _outside: Path) -> None:
+    """Record rel as a link in the index."""
+    stages = run(["git", "ls-files", "-u", rel], cwd=repo).stdout
+    assert stages.count("100644 ") == 3, stages
+    subprocess.run(
+        ["git", "update-index", "--index-info"], cwd=repo, check=True, text=True,
+        input=f"0 {'0' * 40}\t{rel}\n" + stages.replace("100644 ", "120000 "),
+    )
+
+
+def test_resolve_refuses_links() -> None:
+    cases = (
+        (link_out, "LOG.md", "LOG.md"),
+        (link_out, "experiments", "experiments/README.md"),
+        (link_stages, "LOG.md", "LOG.md"),
+    )
+    for (make_link, linked, rel), into_main in itertools.product(cases, (False, True)):
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as out:
+            repo, outside = Path(tmp), Path(out)
+            start_merge(repo, ledger_edit(602, "@b"), ledger_edit(601, "@a"), into_main=into_main)
+            make_link(repo, linked, outside)
+
+            def state():
+                target = {p: p.read_bytes() for p in outside.rglob("*") if p.is_file()}
+                return target, (repo / linked).is_symlink(), snapshot(repo)
+
+            before = state()
+            res = resolve(repo, *["--into-main"] * into_main)
+            message = f"RESOLVE REFUSED: {rel}: not a regular file, or in a linked folder"
+            assert res.returncode == 1 and message in res.stderr, f"{linked}: {res.stdout} {res.stderr}"
+            assert res.stdout == "" and state() == before, linked
+    print("PASS: resolve refuses linked ledgers and folders and leaves the target and the index unchanged")
+
+
 def main() -> None:
     test_two_branch_zero_conflict()
     test_validation_rejects_bad_fragments()
@@ -789,6 +829,7 @@ def main() -> None:
     test_resolve_accepts_the_same_edit_and_a_new_heading()
     test_resolve_reports_malformed_rows_after_staging()
     test_resolve_refusals_change_nothing()
+    test_resolve_refuses_links()
     print("All ledger_pilot tests passed.")
 
 

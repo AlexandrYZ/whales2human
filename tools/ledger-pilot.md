@@ -34,7 +34,7 @@ Every research PR currently appends to `DISCOVERY_REVIEWS.md`, `LOG.md`, `SOURCE
    - Limits: contradictory entries and other duplicates are both kept, among them `###` headings, Open tracks rows with no `T-<number>` or link, and source IDs with no digit after the S. A line can end under a heading that `main` added outside the conflicting region (5 of 144 tried). A row can join a new table of the same width that the other side added in the same place. Level-1 and underlined headings are not checked.
    - Why not git's `merge=union`: in [#3370](https://github.com/DenisSergeevitch/whales2human/pull/3370) and [#3374](https://github.com/DenisSergeevitch/whales2human/pull/3374) it silently keeps two versions of a row that both sides edited. `resolve` refuses both.
    - @sergey-nechaev ran `resolve` on every open PR and suggested the closing table check and ignoring changed blank lines.
-   - The maintainer's review found that a line of 99 or more `=` signs was taken for a conflict marker, so the text after it was lost. The marker is now longer than any line in the files, and out-of-order or unfinished sections are refused.
+   - The maintainer's review found that a line of 99 or more `=` signs was taken for a conflict marker, so the text after it was lost. The marker is now longer than any line in the files, and out-of-order or unfinished sections are refused. It also found that a linked ledger could make `resolve` change a file elsewhere. A ledger that is a link in the index or on disk, or that lies in a linked folder, is now refused.
 
 ## Who runs `build` and when (and current status)
 
