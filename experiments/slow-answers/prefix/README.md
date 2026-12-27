@@ -113,7 +113,10 @@ Python 3.12.13 with DuckDB 1.4.3. From repository root with an external
 directory in `$D`, download only the three required deployment tables
 (98 MB total). No manual labels. Run in order. The first script checks
 [SHA-256](inputs.sha256) for all 14 files. The second starts from
-[cases.csv](../cases.csv) and independently groups the marks in SQL.
+[cases.csv](../cases.csv) and independently groups the marks in SQL. It also checks the prior
+rhythm by searching only directions compatible with B at scoring time.
+This reproduces 15 unknown histories and two misses before A and five
+unknown histories at D.
 
 ```sh
 for y in 2022 2023 2024; do

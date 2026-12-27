@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DB = duckdb.connect()
 
 
-def events(file, stamp, anchor, stop):
+def events(file, stamp, anchor, stop, grid=None):
     # Number adjacent clusters by a cumulative sum, then test both neighbours.
     return DB.execute("""
       WITH marks AS (
@@ -27,6 +27,7 @@ def events(file, stamp, anchor, stop):
       ), origin AS (
         SELECT min(t) AS t0, min(az) AS az0 FROM marks
         WHERE abs(t-?)<=.006 HAVING count(*)=1
+        UNION ALL SELECT 0, ?::DOUBLE WHERE ? IS NOT NULL
       ), near_marks AS (
         SELECT *, lag(t,1,-1) OVER (ORDER BY t) AS prev
         FROM marks CROSS JOIN origin WHERE abs(az-az0)<6 OR abs(az-az0)>354
@@ -42,7 +43,32 @@ def events(file, stamp, anchor, stop):
       SELECT s, e, origin, azimuth FROM isolated
       WHERE s>=origin AND e-s<.6 AND freq>.55 AND s-earlier>2.5
         AND later-e>2.5 AND floor(e+2.5)+1<=? ORDER BY s
-    """, [str(file), stamp, stop, anchor, stop]).fetchall()
+    """, [str(file), stamp, stop, anchor, grid, grid, stop]).fetchall()
+
+
+def prior(file, stamp, cutoff, bearing, onset):
+    """For the recount only, search just the grid positions that can match B."""
+    valid = []
+    for angle in range(-180, 180):
+        if 6 <= abs(angle-bearing) <= 354:
+            continue
+        row = events(file, stamp, None, cutoff, angle)
+        times = [s for s, e, *_ in row if int(e+3.5) < cutoff]
+        if len(times) < 3 or times[-1] < cutoff-20:
+            continue
+        a, b, c = times[-3:]
+        if not (4.3 < b-a < 8 and 4.3 < c-b < 8):
+            continue
+        residual = abs(math.log(b-a)-math.log(c-b))
+        if residual < .12:
+            valid.append((-c, residual, angle, (c-a)/2))
+    if not valid:
+        return "unknown"
+    last, _, _, period = min(valid)
+    fraction = (onset+last) / period % 1
+    if .4 <= fraction <= .6:
+        return "half"
+    return "beat" if fraction <= .1 or fraction >= .9 else "other"
 
 
 def detect(points, initial=True):
@@ -129,6 +155,8 @@ def main():
         if x and y:
             assert 15 < abs(x[0][3]-y[0][3]) < 345
         available = i is not None and y and y[0][0] == y[0][2]
+        if y and y[0][0] == y[0][2]:
+            counts["prior A "+prior(file, stamp, a, y[0][3], b)] += 1
         counts["hits"] += 1
         counts["clear"] += clear
         counts["date-first"] += first
@@ -136,6 +164,8 @@ def main():
             print(stamp, int(first), int(clear), "unresolved", b)
             continue
         fifth, last, d = x[4][0], x[i][0], int(x[i][1]+3.5)
+        if d < b:
+            counts["prior D "+prior(file, stamp, d, y[0][3], b)] += 1
         check = detect(y) is not None
         mask = any(0 <= b-r[0] <= .5 for r in x[:i+1])
         later = b > d+.5 and not mask
