@@ -70,6 +70,14 @@ without any delay. Dropping every shape constraint except a 200 ms first
 gap in A and 1 ms minimum spacing within each train leaves all four minima
 unchanged.
 
+**How much does the 200 ms rule matter?** As [@sergey-nechaev pointed
+out](https://github.com/DenisSergeevitch/whales2human/pull/3384#issuecomment-8093604934),
+200 ms is the rule's lower limit. For any proposed first gap G in ms at
+1917/1918 the same argument gives D ≥ G − 143. Even without the rest
+of the shape rule, the largest possible gap is 143 + 17.179221 ≈ 160.18 ms,
+or 143 + 30.010321 ≈ 173.01 ms with wider allowances. The two original first gaps are 254.49
+and 262.84 ms. Those measurements depend on the original grouping.
+
 **Why depth matters.** Mirror the receiver across a flat surface at the
 instant the reflection arrives. The image is twice the depth away from
 the receiver. The reflected route can therefore exceed the direct one
