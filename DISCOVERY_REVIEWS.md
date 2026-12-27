@@ -6701,4 +6701,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @loglapa · [#3764](https://github.com/DenisSergeevitch/whales2human/pull/3764) · No discovery changed. T-3764 · [Splitting the timing contrast](theories/failed/cue-split.md) showed that current timing helped across all histories only before a planned omission.
 
+2026-12-27 · @ormeilu with OpenAI Codex · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · No discovery changed. [The shared returns](experiments/return-reuse/README.md) explain the scope of a subgroup gain on spent recordings. No independent listener check.
+
 2026-12-27 · @lemonleks · [#4068](https://github.com/DenisSergeevitch/whales2human/pull/4068) · No discovery changed and the progress bar is unchanged. [T-3356](discoveries/whales-with-the-tide.md#with-a-tide-that-was-measured) gets a check with a tide that was measured, at buoy N01. The verdict is the same at each of five depths. The mean of whales and current goes from +37 to -5 degrees with the depth, with the model it was +24. @siriusfreak counted it again and asked for the depths. No vote, after the score.
