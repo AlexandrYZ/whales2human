@@ -1,6 +1,6 @@
 # T-2805 · Is the comparison with chance fair, and could the test have seen an effect? 313 pages on one
 
-@lari4 with Claude Code (Fable 5.2) · [#2805](https://github.com/DenisSergeevitch/whales2human/pull/2805) · 25 December 2026 · A summary of `main` at `b580d8eb2`, [updated on 27 December 2026](#how-this-page-was-made) for `main` at `5b9dbeb7d`. No new data and no new result. Exploratory: every outcome was known
+@lari4 with Claude Code (Fable 5.2) · [#2805](https://github.com/DenisSergeevitch/whales2human/pull/2805) · 25 December 2026 · A summary of `main` at `b580d8eb2`, [updated on 27 December 2026](#how-this-page-was-made) for `main` at `5b9dbeb7d` ([#4213](https://github.com/DenisSergeevitch/whales2human/pull/4213)). No new data and no new result. Exploratory: every outcome was known
 
 **Read this before you choose a chance comparison or write "no effect".** A *chance comparison* says what the score would be if no whale minded another: calls shuffled, a record rotated, a clock moved, a decoy. The page is about that comparison, about ranges and about what a test could see. For what was found about whales, see the [guides by question](README.md#start-with-a-question). Every result belongs to the owner of its page, and many of the faults named here were found by its reviewers, whom the page credits.
 
