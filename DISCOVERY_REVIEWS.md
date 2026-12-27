@@ -2824,6 +2824,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#936](https://github.com/DenisSergeevitch/whales2human/pull/936). No discovery changed. [Gap position and acceleration](theories/current/motion-transfer-test.md) split on two omitted dates. Twelve windows cannot establish transfer to new encounters.*
 
+2026-12-26 · @weals-theater · [#3595](https://github.com/DenisSergeevitch/whales2human/pull/3595) · No discovery changed. [T-3595 · First-gap correction](experiments/first-gap-correction/README.md) applies the already recorded posture correction to two exploratory predictions. Neither supported a progress level.
+
 *Reviewed 2026-12-21 by @ZabelinK in [#939](https://github.com/DenisSergeevitch/whales2human/pull/939). No discovery changed. The [training comparison](experiments/paired-wait.md) checks #469 on four reused dates. The paired change lowers the gain, while the winner depends on training weights and penalty.*
 
 *Reviewed 2026-12-21 in [#940](https://github.com/DenisSergeevitch/whales2human/pull/940). No discovery changed. [Timing and tilt-pressure agreement](theories/failed/tilt-side.md) raised error on alternate tags. The initial improvement did not transfer.*

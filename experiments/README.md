@@ -35684,7 +35684,7 @@ use the original maximum as zero. Each displaced control gives 0/16.
 
 ## Alternate tags and acceleration
 
-[T-921 plan](motion-context-plan.md) · [Results](../theories/current/motion-context.md)
+[T-921 plan](motion-context-plan.md) · [Results](../theories/current/motion-context.md) · [Posture correction and replay](first-gap-correction/README.md)
 
 Under an external D put the original [S19A table](../SOURCES.md#s19a-retagged-deployment)
 at S19A/retag.csv and [S06 v2](../SOURCES.md#s06-depth-and-posture)
@@ -36250,7 +36250,7 @@ agreeing within 1e−9.
 
 ## Gap position and acceleration
 
-[T-936 plan](motion-transfer-test-plan.md) · [Results](../theories/current/motion-transfer-test.md)
+[T-936 plan](motion-transfer-test-plan.md) · [Results](../theories/current/motion-transfer-test.md) · [Posture correction and replay](first-gap-correction/README.md)
 
 Under an external D put the original [S19A table](../SOURCES.md#s19a-retagged-deployment)
 at S19A/retag.csv and all 22 [S06 v2](../SOURCES.md#s06-depth-and-posture)
