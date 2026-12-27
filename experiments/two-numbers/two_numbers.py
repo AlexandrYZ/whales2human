@@ -3,6 +3,7 @@
 
     python3 two_numbers.py whales.csv courses.csv SETS/*.pkl        one row a whale; the course of its echo
     python3 two_numbers.py leftover leftover.csv WAYS.pkl [...]     what usually stays with a whale, from the recordings of T-2959
+    python3 two_numbers.py copy copy.csv SETS/*.pkl                 how a perfect copy of the clicks would look, for the picture
 
 Taken are whales whose echo of the ground can be followed (score 2 or more, ../seabed-copy/way.py) in 3 minutes or more at 22 degrees or steeper. The minutes are laid over each other at the first return, each weighted by its noise.
 all_db       number 1, what comes back: energy from .2 ms before the first return to 2.2 ms after it, in dB of the click's own. After that the copy of the click's second pulse would come
@@ -42,6 +43,12 @@ def leftover(out, files):
     with open(out, "w", newline="") as f: o = csv.writer(f); o.writerow(["delay_ms", "energy_per_ms", "whales"]); [o.writerow([f"{a:.2f}", f"{b:.3g}", c]) for a, b, c in zip(GRID, m, np.isfinite(y).sum(0))]
 
 
+def copies(out, files):
+    """The middle whale's click multiplied with itself, in the 2.2 ms after its peak; energy for each ms, 1 in all from .3 ms before to .3 ms after."""
+    y = np.array([np.mean([m["own"] for m in w["M"]], 0) for w in ways(files)]); t = (np.arange(y.shape[1]) + .5) * 2.2 / y.shape[1]; y = y / (2 * y[:, t < .3].sum(1, keepdims=True) * (t[1] - t[0])); q = np.quantile(y, [.5, .25, .75], 0)
+    with open(out, "w", newline="") as f: o = csv.writer(f); o.writerow(["ms", "middle", "quarter", "three_quarters", "whales"]); [o.writerow([f"{a:.3f}", *(f"{v:.4g}" for v in b), len(y)]) for a, b in zip(t, q.T)]
+
+
 def numbers(w, usual, steep=STEEP):
     """One whale: its row and the course of its echo from 1.5 ms before the first return to 6 ms after it."""
     D = axis(w["rate"])[2]; w["still"] = np.interp(D, *usual); reach = 2e3 * region.mic(w["place"]) / 1500; k = [i for i in np.nonzero(w["each"] > 0)[0] if w["D"][i] / reach >= np.sin(np.radians(steep))]
@@ -55,7 +62,7 @@ def numbers(w, usual, steep=STEEP):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "leftover": leftover(sys.argv[2], sys.argv[3:]); sys.exit()
+    if sys.argv[1] in ("leftover", "copy"): (leftover if sys.argv[1] == "leftover" else copies)(sys.argv[2], sys.argv[3:]); sys.exit()
     U = np.array([[float(r["delay_ms"]), float(r["energy_per_ms"])] for r in csv.DictReader(open(gulf.HERE / "leftover.csv"))]).T; R = [r for r in (numbers(w, U) for w in ways(sys.argv[3:])) if r]; show = (X > -.76) & (X < 4.01)
     with open(sys.argv[1], "w", newline="") as f: o = csv.DictWriter(f, list(R[0][0])); o.writeheader(); [o.writerow({k: f"{v:.4g}" if isinstance(v, float) else v for k, v in r.items()}) for r, _ in R]
     with open(sys.argv[2], "w", newline="") as f: o = csv.writer(f); o.writerow(["recording", "whale"] + [f"{x:.2f}" for x in X[show]]); [o.writerow([r["recording"], r["whale"]] + [f"{v:.3g}" for v in y[show]]) for r, y in R]

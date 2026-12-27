@@ -109,3 +109,18 @@ Every hour of the list is read once, all of it, and counted once. A file that ca
     python3 two_numbers.py whales.csv courses.csv SETS/*.pkl
     python3 rules.py whales.csv earlier.csv > rules.txt
     python3 course.py whales.csv courses.csv earlier.csv earlier_courses.csv > course.txt
+
+## Note of 27 December 2026, 06:31 UTC, before the count
+
+152 of the 217 hours are read. **Nothing has been counted, and nobody has looked at either number.** We have seen how many clicks and whales each hour holds, no more. The rules and the list of hours stay as they are.
+
+**A sentence above is wrong. 87 of the 217 hours were opened by us before,** for the echo remover ([T-2975](../../discoveries/distil-echoes.md)): S1 6, S3 16, S6 16, S7 5, S9 15, S1 moved 5, S3 moved 12, S9 moved 12. Its [list](../distil-echoes/hours.csv) names them. choose_hours.py asked only the lists of T-2871 and T-2959.
+
+- **What T-2975 took from them:** the length, the distance and the depth of each whale in the first 43.75 minutes. In 68 of the 87 hours it followed the delay of the ground's echo, with the height that T-2959 gives for each place, and for S7 with that of mud.
+- **What it did not measure:** how much comes back, and for how long. No number from these hours is in this plan.
+- **What we knew from it:** over all its places together, the right ground read the length of a whale no better than sand or rock.
+- **What follows:** both rules will also be counted without these 87 hours and with them alone ([after.py](after.py)). This has no vote. The table of recordings will mark them.
+
+Others have opened a few more: the first five minutes of five hours for [lines of surface echoes](../../theories/current/echo-lines.md), one hour for [machine beats](../gulf-beats.md), two for [weak pulses in a pause](../gulf-midpoint/plan.md). Four were practice hours of T-2666. None of these tests looked at the ground.
+
+**What books expect of the two numbers** was worked out before the count, too ([books.py](books.py), [books.txt](books.txt)). Mud should send back little, and late, because sound goes in and comes back from inside. Fine sand should send back much and short, gravel much and long. This is a picture to hold the places against. It is no rule.
