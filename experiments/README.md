@@ -61840,3 +61840,35 @@ python3 -I experiments/hear-who-copies/drift_check.py "$D/S429C/clall.txt"      
 
 Expected: shared blocks 14 (090a/b) and 12 (119a/b), 0 on 078a/c and 078b/c; 446 and 471 shared clicks; 0 decided; `OVERALL: insufficient`. Since 26 December 2026 the saved `output.txt` and `output-e2.txt` leave out the block rows, which locate clicks and which `score.py` prints. From `second_review.py`: 180 and 111 covered blocks before the 078c clock break, `at least 917 of 75007 = 1.22%`, and 0 of 458 blocks at 50 m or more by the chain screen. `second_review.py` takes about a minute, the others a few seconds.
 
+
+## Averaging borrowed calls
+
+[T-3772 plan](donor-order/plan.md) · [Report](../theories/failed/donor-order.md) · [Tables](donor-order/results/)
+
+Use Python 3.13, NumPy and SciPy. Set D to the external directory of
+[paired swing inputs](#paired-swing) with S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b. From the repository root
+use fresh sibling paths. The loaders verify code and table hashes.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379 fbc7e35446eefda4749b030e1a9ef6f5bca12893 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884
+git worktree add --detach ../order-fit 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../order-motion fbc7e35446eefda4749b030e1a9ef6f5bca12893
+git worktree add --detach ../order-cue 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884
+A=experiments/donor-order
+C=../order-cue/experiments/cue-split/run.py
+M=../order-motion/experiments/motion-donor/run.py
+B=../order-fit/experiments/paired_rowreset.py
+python3 -I "$A/run.py" "$C" "$M" "$B" "$D" ../order-output
+python3 -I "$A/test_order.py" ../order-output
+diff -ru "$A/results" ../order-output
+```
+
+Expect five tests, ten 2,000-row batches and omit-2729.csv. Join global_id
+with the original forecast tables. F, P and L are advantages in metres
+against averaging inputs, predictions and errors respectively. near and
+far rank the two nearest matches, one per training date. A separate
+reconstruction used pressure and annotations, recomputed donor ranks
+and calculated the average absolute error as the larger of the distance
+to the midpoint and half the prediction spread. All ten numeric contrasts
+agreed within 1e−10 m on every row.
