@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4254 · Distance from two echoes on the ADEON landers](lander-copy.md) | The late copy does not come later at the upper hydrophone, as a seabed copy must. | Check a copy at two heights before using it for distance. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3785 · Where prior speeds overlap](motion-support.md) | All gain came from outside the range of joint mixtures. | Test motion overlap before scoring. |
 | [T-3764 · Current and earlier timing](cue-split.md) | One omission reversed two of four contrasts. | Keep movement and model fits fixed. |

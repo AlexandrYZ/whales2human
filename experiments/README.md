@@ -64971,3 +64971,7 @@ diff -ru "$A/results" ../support-output
 ```
 
 Expect four tests, printed post hoc checks by date and speed tolerance, support.csv and ten 2,000-row tables. Slacks are in m/s. Contributions in metres add to L from #3772. The omit columns remove one score only. See the report for the post-score check.
+
+## The late copy at the ADEON landers
+
+[T-4254](../theories/failed/lander-copy.md). `python3 -I experiments/lander-copy/check.py`, standard library, 5 seconds. Expect [check.txt](lander-copy/check.txt), with `F5, the reading that counts -0.34 (-0.684 to 0.008) whales 114, days 34`. [Rules](lander-copy/plan.md) · [From the sound](lander-copy/README.md) · [The commands `ear` and `head`](lander-copy/tool/README.md).

@@ -1,6 +1,6 @@
-# T-NEW · Distance from two echoes does not carry over to the ADEON landers: the late copy there is not the seabed
+# T-4254 · Distance from two echoes does not carry over to the ADEON landers: the late copy there is not the seabed
 
-27 December 2026 · @crimeacs with Claude Code · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · [Rules](../../experiments/lander-copy/plan.md) · [Replay](../../experiments/lander-copy/README.md) · Exploratory
+27 December 2026 · @crimeacs with Claude Code · [#4254](https://github.com/DenisSergeevitch/whales2human/pull/4254) · [Rules](../../experiments/lander-copy/plan.md) · [Replay](../../experiments/lander-copy/README.md) · Exploratory
 
 **[T-3251](../current/measured-whales.md) by @Tenischev gets the distance of a whale from one deep microphone, out of the echo off the surface and the copy off the seabed. On the ADEON landers the same program also finds a late copy. But that copy does not come from the seabed, so it gives no distance there.** T-3251 itself is not touched: its microphones are other ones, 1,360 to 1,690 m deep, and it was checked by arrival times.
 

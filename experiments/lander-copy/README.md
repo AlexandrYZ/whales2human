@@ -1,6 +1,6 @@
 # Is the late copy at a lander the seabed?
 
-Result: [T-NEW](../../theories/failed/lander-copy.md). [Rules](plan.md).
+Result: [T-4254](../../theories/failed/lander-copy.md). [Rules](plan.md).
 
 ```sh
 python3 -I experiments/lander-copy/check.py        # every number, standard library, 5 s. Expect check.txt
