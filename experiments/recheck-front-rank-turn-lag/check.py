@@ -247,7 +247,8 @@ def main():
     tracks = read_fixes(args.input_dir)
     published = json.loads(args.private_cases.read_text(encoding="utf-8"))
     groups = None
-    matches_by_clock = {}
+    signed_by_clock = {}
+    found_by_clock = {}
     for offset in (0, -120, 120):
         found, stops, inferred = derive(tracks, offset)
         if groups is None:
@@ -268,15 +269,51 @@ def main():
             raise ValueError("Published denominator differs")
         check_score(matched, summary["matched"])
         check_score(broad, summary["broad"])
-        matches_by_clock[offset] = matches
+        found_by_clock[offset] = found
+        signed_by_clock[offset] = {frozenset((key, found[key][0]) for key in unit) for unit in matches}
         print(json.dumps({"shift": offset, "excluded": len(stops), "covered": len(found),
                           "matched_hours": 2 * len(matches), "matched_forward_reverse_delta": matched,
                           "broad_forward_reverse_delta": broad}))
-    common = set.intersection(*matches_by_clock.values())
-    if 2 * len(common) != published["summary"]["same_matches"]["hours"]:
-        raise ValueError("Clock-stable matches differ")
-    print(f"Independent replay agreed on all locators, exclusions, ranks and directional comparisons; "
-          f"{2 * len(common)} matched hours survive all clocks.")
+
+    nominal = signed_by_clock[0]
+    nominal_dyads = {key[1:3] for unit in nominal for key, _ in unit}
+    common = set.intersection(*signed_by_clock.values())
+    common_units = [frozenset(key for key, _ in unit) for unit in common]
+    common_keys = {key for unit in common_units for key in unit}
+    for offset, signed in signed_by_clock.items():
+        summary = published["summary"] if offset == 0 else published["summary"][str(offset)]
+        membership = {}
+        if offset:
+            dyads = {key[1:3] for unit in signed for key, _ in unit}
+            membership = dict(matched_dyads_lost=len(nominal_dyads - dyads),
+                              matched_dyads_gained=len(dyads - nominal_dyads),
+                              matches_lost=len(nominal - signed), matches_gained=len(signed - nominal))
+            if any(summary[k] != v for k, v in membership.items()):
+                raise ValueError("Clock-shift match membership counts differ")
+        expected = summary["same_matches"]
+        if (len(common_keys) != expected["hours"]
+                or len({key[1:3] for key in common_keys}) != expected["dyads"]
+                or len({groups[key[0]] for key in common_keys}) != expected["groups"]):
+            raise ValueError("Clock-stable match counts differ")
+        result = direction_result(common_units, found_by_clock[offset], groups)
+        check_score(result, expected)
+        print(json.dumps(dict(shift=offset, same_matched_hours=len(common_keys),
+                              same_matches_forward_reverse_delta=result, **membership)))
+
+    nominal_fixes = found_by_clock[0]
+    roles = defaultdict(set)
+    for key, result in nominal_fixes.items():
+        roles[key[1:3]].add(result[0])
+    fixed = [key for key in nominal_fixes if len(roles[key[1:3]]) == 1]
+    expected = published["summary"]["fixed_role_only"]
+    if (len(fixed) != expected["hours"]
+            or len({key[1:3] for key in fixed}) != expected["dyads"]
+            or len({groups[key[0]] for key in fixed}) != expected["groups"]):
+        raise ValueError("Fixed-role coverage differs")
+    result = direction_result(({key} for key in fixed), nominal_fixes, groups)
+    check_score(result, expected)
+    print(json.dumps(dict(fixed_role_hours=len(fixed), fixed_role_forward_reverse_delta=result)))
+    print("Independent replay agreed on locators, exclusions, ranks, match membership and directional comparisons.")
 
 
 if __name__ == "__main__":

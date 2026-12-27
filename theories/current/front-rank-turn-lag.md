@@ -14,9 +14,23 @@
 | −120 s | 95 | 22 | 2 | +0.00452 | +0.05194 | −0.04741 |
 | +120 s | 85 | 14 | 2 | +0.16956 | −0.02513 | +0.19469 |
 
-The 18 nominal matched hours came from five dyads. March 2007 contributed 10 hours and a difference of −0.04685. The linked April 2007 windows contributed eight and +0.04937. Removing either group leaves the other, with opposite signs. Each shifted clock flips the role in one retained hour. The score changes as coverage and matches also change. The four clock-stable hours give +0.41955 at the released clocks, from two matched switches. That subset also falls short of the support floor.
+The 18 nominal matched hours came from five dyads. March 2007 contributed 10 hours and a difference of −0.04685. The linked April 2007 windows contributed eight and +0.04937. Removing either group leaves the other, with opposite signs. Each shifted clock flips the front role in one hour among the hours covered on both that clock and the released clock.
 
-The broader 90 hours came from 14 dyads and four groups, with differences of −0.09056, −0.10096, +0.10787 and −0.11833 in chronological group order. On that shared denominator the forward and reverse products were +0.06008 and +0.11058, a difference of −0.05049. Keeping direction fixed by tag ordering gave +0.04441. These figures describe the existing records under the screening rules.
+### Clock sensitivity on the same matches
+
+The frozen plan specified the subset with identical matched origins and roles. The review adds a post hoc breakdown of dyad gains and losses and scores the common subset under all three clocks. A dyad counts as matched if it supplies at least one pair of opposite-role hours. An exact match requires the same dyad, the same two UTC origins and the same front identity at each origin. The losses and gains below are relative to the released clocks. Each exact match covers two pair-hours.
+
+| Clock for higher tag | Matched dyads | Dyads lost / gained | Exact matches lost / gained | Common subset front-to-rear | Common subset reverse | Common subset difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Released | 5 | — | — | +0.27596 | −0.14360 | +0.41955 |
+| −120 s | 6 | 0 / 1 | 4 / 6 | +0.27851 | −0.12033 | +0.39884 |
+| +120 s | 4 | 1 / 0 | 5 / 3 | +0.27327 | −0.16531 | +0.43859 |
+
+The −120 s shift adds a matched dyad in the linked April 2007 group. The +120 s shift loses a matched dyad in that group. The lost dyad still has three covered hours with both front roles represented and yields no qualifying match at +120 s. The common subset contains four pair-hours in two exact matches from one April dyad. Its difference is positive under all three clocks. The full matched score changes sign at −120 s while the fixed-membership score stays positive, and recalculating turn outcomes on the same four hours also changes the magnitude. The single-dyad subset falls short of the three-group support floor.
+
+### Broader eligible hours and fixed roles
+
+The broader 90 hours came from 14 dyads and four groups, with differences of −0.09056, −0.10096, +0.10787 and −0.11833 in chronological group order. On that shared denominator the forward and reverse products were +0.06008 and +0.11058, a difference of −0.05049. Keeping direction fixed by tag ordering gave +0.04441. The post hoc fixed-role-only slice consists of eight hours from six dyads in three groups where only one front identity per dyad occurs among the covered hours at the released clocks. Its forward and reverse products are +0.00103 and +0.12885, a difference of −0.12782. Both the broader comparison and the fixed-role slice are descriptive. The primary comparison uses only matched role switches.
 
 Of the 3,023 enumerated pair-hours, 1,787 failed the fresh-fix requirement, 463 the earlier fix, 79 prior speed, 448 distance, 13 common speed, 38 longitudinal gap, 25 position/clock margin, one the window boundary, and 79 two-hour outcome coverage. Of the 90 retained hours, 64 did not get a match and eight had a fixed front role in their dyad. Paired pressure context at the origin was available on 72 of the 90, split as 17 with neither tag deep, 34 with one deep and 21 with both deep. The respective broad-pool differences were −0.07027, −0.11675 and −0.05255. The 18 hours with unknown paired pressure gave −0.00928. Pressure availability did not determine eligibility.
 
@@ -37,11 +51,11 @@ A follow-up needs prospectively synchronized positions or headings through turns
 
 ## Replay
 
-Irvine, Mate, Palacios and Follett (2019), [Movebank S-GOC](https://doi.org/10.5441/001/1.rj857167), CC0 1.0. Use the pinned original GPS and pressure files in one directory. The nominal windows were previously analyzed in #1929 and #2593. This is an exploratory reuse with no independent encounter. The pressure clock limitation is documented in [#1669](https://github.com/DenisSergeevitch/whales2human/pull/1669) and [#2430](https://github.com/DenisSergeevitch/whales2human/pull/2430).
+Irvine, Mate, Palacios and Follett (2019), [Movebank S-GOC](https://doi.org/10.5441/001/1.rj857167), CC0 1.0. Use the pinned original GPS and pressure files in one directory and write the case JSON outside the checkout. Both replays verified the SHA-256 pins from the frozen plan. The six nominal windows were previously analyzed in #1929 and #2593. This is an exploratory reuse with no independent encounter. The pressure clock limitation is documented in [#1669](https://github.com/DenisSergeevitch/whales2human/pull/1669) and [#2430](https://github.com/DenisSergeevitch/whales2human/pull/2430).
 
 ```sh
 python -I -X utf8 experiments/recheck-front-rank-turn-lag/score.py INPUT_DIR PRIVATE_CASES_JSON
 python -I -X utf8 experiments/recheck-front-rank-turn-lag/check.py INPUT_DIR PRIVATE_CASES_JSON
 ```
 
-The checker independently uses complex vectors to reconstruct GPS eligibility, order, all exclusion locators, angular outcomes, match pairs and both directional products on all three assumed clocks. It verifies both input hashes. The synthetic calibration and pressure-phase breakdown are reproduced by the scorer. No case rows, positions, or tag identifiers are published.
+The [independent checker](../../experiments/recheck-front-rank-turn-lag/check.py) uses complex vectors to reconstruct GPS eligibility, order, all exclusion locators, angular outcomes, match pairs and both directional products on all three assumed clocks. It agreed on 2,933, 2,930 and 2,934 exclusions for released, −120 s and +120 s respectively, and reproduced the matched membership counts, common-subset scores and fixed-role slice above. The scorer reproduces the synthetic calibration and pressure-phase breakdown. The public output consists of aggregate results.

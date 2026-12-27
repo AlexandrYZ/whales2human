@@ -479,23 +479,37 @@ def main():
         status.append("matched" if i in chosen else
                       ("unpaired role match" if len(front_roles[row["loc"][1:3]]) > 1 else "fixed role"))
     summary["unmatched"] = dict(Counter(label for label in status if label != "matched"))
-    signatures = [{match_signature(rows, pair) for pair in picks}]
+    summary["fixed_role_only"] = describe(
+        [row for row, label in zip(rows, status) if label == "fixed role"], None)
+    match_sets = {0: {match_signature(rows, pair): pair for pair in picks}}
+    nominal = match_sets[0].keys()
+    nominal_dyads = {signature[:2] for signature in nominal}
+    replay_rows = {0: rows}
     clocks = {}
     for delta in (-120, 120):
         alternative, excluded, _ = scan(tracks, delta, groups)
         matches = match(alternative)
-        signatures.append({match_signature(alternative, pair) for pair in matches})
+        replay_rows[delta] = alternative
+        match_sets[delta] = {match_signature(alternative, pair): pair for pair in matches}
+        shifted = match_sets[delta].keys()
+        shifted_dyads = {signature[:2] for signature in shifted}
         alt_roles = {row["loc"]: row["front"] for row in alternative}
         main_roles = {row["loc"]: row["front"] for row in rows}
         summary[str(delta)] = dict(broad=describe(alternative, None), matched=describe(alternative, matches),
+                                   matched_dyads_lost=len(nominal_dyads - shifted_dyads),
+                                   matched_dyads_gained=len(shifted_dyads - nominal_dyads),
+                                   matches_lost=len(nominal - shifted),
+                                   matches_gained=len(shifted - nominal),
                                    role_flipped=sum(main_roles[k] != alt_roles[k] for k in main_roles.keys() & alt_roles.keys()),
                                    row_lost=len(main_roles.keys() - alt_roles.keys()),
                                    row_gained=len(alt_roles.keys() - main_roles.keys()))
         clocks[delta] = dict(rows=[dict(loc=r["loc"], front=r["front"], values=r["values"])
                                     for r in alternative], misses=excluded, matches=matches)
-    common = set.intersection(*signatures)
-    restricted = [pair for pair in picks if match_signature(rows, pair) in common]
-    summary["same_matches"] = describe(rows, restricted)
+    common = nominal & match_sets[-120].keys() & match_sets[120].keys()
+    for delta, pairs in match_sets.items():
+        report = summary if delta == 0 else summary[str(delta)]
+        report["same_matches"] = describe(
+            replay_rows[delta], [pair for signature, pair in pairs.items() if signature in common])
     summary["calibration"] = calibrate(rows, picks)
     summary["verdict"] = "insufficient role-switch support"
     if summary["matched"]["groups"] >= 3:
