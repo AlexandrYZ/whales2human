@@ -102,3 +102,31 @@ These are ideal digital copies including noise. Report failures
 rather than fitting a new cutoff. A miss cannot exclude weak, rough,
 distorted, out-of-grid or unobserved paths. Independently recount
 the decisive timing and matched-filter comparisons.
+
+## After seeing the first results
+
+Read the neighboring second outside the FLAC for local windows near
+its end. The first run stopped at the minute edge without that
+neighbor. Use exactly the 60 in-minute depth rows for the separate
+whole-minute sensitivity check.
+
+All 41 nonempty rival searches failed the RMS requirement. To show
+how close they came, report the maximum over the same grid of the
+weaker end median RMS ratio and repeat without that requirement,
+including shifts and both signs. These are post-score diagnostics.
+
+The primary time bound excludes all three pairs. It excludes the
+closest one by under 1.1 ms per receiver. Adding 2 m instead of
+1 m allows this pair, so the primary search could never test the
+observed predecessor itself. Compare the earlier and later picks
+directly on each phone. In the 57 s window take every pairing of
+the five group 2 and six group 3 marks, keeping group 2 as template
+predecessor even in decoys out of time order. Test offsets within
+±0.50 ms at each end, retaining the ±0.15 ms difference between
+ends. Use the same signed cosines, with and without the RMS gate.
+Report both polarities at zero and at their optima. Rank the
+critical pair against the other 29, counting equal or higher
+scores. Report ≥0.50 hits. As a sensitivity check, allow a separate
+±0.50 ms optimum on each phone before taking end medians. These
+are similarity checks, not physically feasible assignments for all
+30 pairings. No new threshold, species or count claim.
