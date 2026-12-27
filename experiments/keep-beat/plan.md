@@ -132,3 +132,29 @@ pace within .5 s than controls. Otherwise show which contrasts
 fail and leave coordination open. Verify lines and primary
 errors independently from the pinned CSV. Replay from root
 with python3 -I experiments/keep-beat/run.py ../metronome19.csv.
+
+## 2026-12-27 · After the primary comparison
+
+The first full interval gave 537 vs 1,669 ms on 14 early
+pairs, but the following interval gave 1,583 vs 706 ms on
+ten complete triples. The preceding interval was further
+from p for entries and some controls come later in the same
+exchange. Challenge this descriptive contrast as follows.
+
+1. For the ten triples report both gaps on exactly the same
+   rows, pooled and equally weighted by group, wins, omissions
+   and the within-pair change in advantage. Split the 14 by
+   whether control issue comes before or after B. Count shared
+   outcome lines. Repeat requiring both waits >150 ms AND both
+   paths nonoverlapping through A2 within that pair.
+2. Repeat matching among projections strictly earlier in time
+   only. Separately, require absolute period difference <=.5 s
+   and difference in prior absolute error <=.5 s, then nearest
+   in either direction. Same matching order, no fallback after
+   checking outcomes. Report attrition.
+3. For each primary gap allow one hypothetical omitted start
+   exactly halfway, scoring min(|gap−p|, |gap/2−p|) on each
+   side. Give a bound allowing such improvement on controls
+   alone. This is a fixed-history sensitivity, not evidence of
+   any missing marks. Report the two singleton groups' leverage
+   by keeping only groups with at least two pairs.
