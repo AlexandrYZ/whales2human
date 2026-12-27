@@ -31,6 +31,10 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3654 · Who clicks every 1.5 to 2 seconds at Virginia Canyons?](virginia-ticks.md) · @codeproger · [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). Mostly one kind of double click by night (69 of 80 trains, 1 of 221 usual ones), from callers on or near the sea floor close to the recorder. It matches a chorus off New Jersey that its authors tentatively give to a fish. The nights of July and August are scored in [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830).
 
+[T-3830 · Does the double click of Virginia Canyons sound every summer night?](virginia-summer.md) · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). In 2018 on 15 of the 24 nights that the plan counts, not found by day. In July nearly every night, less in August. Find a recording of a known fish with this sound.
+
+[T-3830 · The double click of Virginia Canyons follows the temperature at the sea floor](virginia-warmth.md) · @codeproger, idea of @crimeacs · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). The two beats move 4.7% closer together per degree at both recorders, and by 4.3% in a summer whose gaps nobody had looked at, foretold beforehand. Two sets of gaps are heard all that summer. Find a mark of the caller that does not hang on the gap.
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3816 · Switching and recorded steps](lag-parity.md) On 194 forward and 197 reverse targets it gained .00976 and .01419 nats. Changing 15 lags cost the deletion win. Test both definitions on new direct arrivals.

@@ -64592,6 +64592,36 @@ python3 -I experiments/frequency-precision-law/render_report.py
 
 Expect `CHECK PASS` and verdict `NULL_OR_MIXED` across 11 cohorts (34,131 kept calls, 262 eligible types). `check.py` imports nothing from `score.py`. It was changed on 2026-12-27 and then passed on all three files. Without the `S01` file, `--without-s01` gives `PARTIAL CHECK PASS`.
 
+## Does the double click of Virginia Canyons sound every summer night
+
+[Page](../theories/current/virginia-summer.md), [plan with two amendments](virginia-summer/plan.md), [second program](virginia-summer/second/notes.md). Python 3 with numpy, scipy, numba, soundfile and matplotlib. The sound comes from the archive as a stream (some 53 GB), each file is checked against its MD5 in [`recordings.csv.gz`](virginia-summer/recordings.csv.gz) and none is kept. `OUT` is an empty folder outside the repository.
+
+```sh
+cd experiments/virginia-summer
+for s in gate night day june; do python3 summer.py hear $s OUT; done      # an hour with four processes
+python3 summer.py gate OUT                       # results/gate.txt
+python3 summer.py score OUT                      # results/score.txt: VAC2018-506: BETWEEN, NEITHER YES NOR NO
+python3 beside.py nights OUT                     # results/beside.txt, after the score
+python3 beside.py draw OUT virginia-summer.png   # needs OUT/noise.json, from results/ or from beside.py noise
+```
+
+**Without the sound,** in seconds: `python3 summer.py gate results`, and the same for `score`, `beside.py nights` and `beside.py draw`.
+
+**Against the originals:** `python3 sample.py heads` and `python3 sample.py sound` draw files with a fixed seed, read them again from the NOAA archives, measure them again and write their object names and SHA-256: [40 thermometer files](virginia-warmth/results/sample-heads.csv) of both recorders and [40 recordings](virginia-summer/results/sample-sound.csv) with and without a row, each with those around the lifting. `why` says how a file was chosen (with a row or without by the first count), `same_in_our_table` whether our table has the same values. The heads need seconds, the sound a minute and 0.9 GB, none is kept.
+
+**With the recordings on disk** as `RECORDER.TIME.flac` in `PIECES`: `beside.py noise PIECES OUT` (last lines of results/beside.txt), `real.py plant PIECES OUT` (results/real.txt) and `real.py shift night PIECES OUT` (results/shift.txt). `real.py clicks`, `summer.py known`, `power` and `jersey` need the sound, the click tables and the folder of [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654), see the heads of the programs.
+
+**The first count** is in [`results/either-step`](virginia-summer/results/either-step). It let a distance count as one step towards the pulse before and as two towards the pulse after, and took the 12% from the later step ([correction](virginia-summer/plan.md#correction-27-december-2026-after-the-score)). In `summer.py` that rule is now `rows`, used only by the [forecast](virginia-warmth/forecast-plan.md), whose plan allows both. The rule of the plan is `row_by_plan`.
+
+**Columns** of `results/gate.csv`, `night.csv`, `day.csv` and `june.csv`, all values are ours, one row a recording: `set`, `recorder`, `recording` (its start in UTC), `sun` (height in degrees in the middle of the piece), `background` (dB, full scale is 0), `pulses` (loud ones), `double` (double clicks), `row` (clicks of the longest even row), `interval` (its last step, seconds), `gap` (ms). **`gap` is `nan` in the last three files.** The gaps of the nights were looked at later, after a forecast of them was public, and are in [`new-pieces.csv`](virginia-warmth/results/new-pieces.csv). `virginia-summer/second/` has the same tables by the second program, without the column `gap` in the last three. In its `*-moved.csv`, `row` is the longest even row as heard and `moved` the longest one after every double click is moved by up to 2 s at random. In its `planted.csv` one row is one caller put into a quiet recording: `clicks` put in, `level` (dB over the background), `row` found.
+
+## Does the double click of Virginia Canyons follow the temperature
+
+[Page with all commands](../theories/current/virginia-warmth.md#replay), [plan](virginia-warmth/plan.md), [forecast](virginia-warmth/forecast-plan.md). From the published tables alone, in seconds: `python3 forecast.py score` gives −4.29% per degree (−5.59 to −2.99), "the forecast holds", and +2.1%, "the level does not hold". `python3 gap_sets.py tell` gives the sets of gaps, in two minutes, and `python3 gap_sets.py second` compares them with the second program.
+
+**Columns** of the tables in `virginia-warmth/results`, all values are ours. `*-floor.csv`: `hour` of the file in UTC, `minute` of its first ping, `celsius` at the sea floor. `known-pieces.csv` and `new-pieces.csv`, and the same with `-strict`, one row a recording: `double` (double clicks), `row` (clicks of the longest even row), `gap` (ms, middle one of all double clicks). `new-pieces-second.csv` is the same table by the second program. `gap-sets-pulses.csv.gz` and `gap-sets-pulses-spring.csv.gz`, one row a double click: `sample` (place in the recording at 8 kHz), then the gap in samples at 64 kHz by the measure of the forecast and by the envelope alone in three bands. `gap-sets-sample.csv`: the rows that sound at once in 64 recordings, two for each `pair`, with object name, SHA-256 and `times_s`, the time of every click in seconds.
+
+
 ## T-3551 · Evenness of codas and number of clicks
 
 [Result](../theories/failed/gap-entropy-scaling.md) · [plan](gap-entropy-scaling/plan.md), frozen in `30153da41` · [report](gap-entropy-scaling/report.md). Python 3.11 or later, standard library only. Put the five files in one folder `$D`:
