@@ -195,6 +195,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2731](https://github.com/DenisSergeevitch/whales2human/pull/2731). No discovery changed and the progress bar is unchanged. [A sperm whale does not keep its clicks off the echo of the surface](theories/failed/own-echo.md): a planned test on 115 tags, sharp and negative. It concerns one whale and its own echo, not a listener. Revised 2026-12-25: the test counts any later click near the echo, not only the next one as first written. The next click alone gives the same answer.*
 
+2026-12-27 · @eugeneasib with OpenAI Codex · [#3837](https://github.com/DenisSergeevitch/whales2human/pull/3837) · No discovery changed. [T-3837 · Can geometry reject the wrong track when the matching track is hidden?](theories/current/ble-missing-match.md) Timing-selected catalogue links are provisional. Three date omissions drop correct coverage below half. HEAR stays at 3/4.
+
 2026-12-26 · @weals-theater · [#3381](https://github.com/DenisSergeevitch/whales2human/pull/3381) · No discovery changed. [T-3381](theories/current/width-guard.md) leaves one pair on one date after accounting for slowdown width and rival timings. The listener question remains open.
 
 2026-12-26 · @weals-theater · [#3379](https://github.com/DenisSergeevitch/whales2human/pull/3379) · No discovery changed. [Smooth one-source examples](theories/current/smooth-source.md) fit selected marks with missing rays on a reused date. They leave caller counts open.

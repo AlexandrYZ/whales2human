@@ -2112,6 +2112,10 @@ checks the implied cue ends under the two class-preserving controls on
 both spent T-269 panels. The independent check agrees on 722 pairs and
 417 incompatible transfers across the two controls.
 
+## T-3837 · Can geometry reject the wrong track when the matching track is hidden?
+
+[Plan](ble-missing-match/plan.md) · [Replay](ble-missing-match/README.md) · [Result](../theories/current/ble-missing-match.md)
+
 ## T-2795 · One wait across two stretches
 
 [Conditional counterexample](../theories/failed/fixed-reply.md) · [Plans, eleven S04 inputs and ten checks](drifting-arrival/README.md#how-to-reproduce). With uv installed and S04 set to the audio folder, run
