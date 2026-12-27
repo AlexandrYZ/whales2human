@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Programmatically generate theories/current/near-collision-cross-ocean.md from results.json.
 
-Standard library only. All numerical claims in the report are formatted directly
-from results.json to prevent transcription errors. The correction of 27 December
-2026 also reads recount-by-year.json, which stands beside results.json.
+Standard library only. The result tables are formatted from results.json and, for
+the correction of 27 December 2026, from recount-by-year.json beside it. Counts
+quoted from other pages are typed.
 """
 from __future__ import annotations
 
@@ -126,7 +126,7 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
         f"**Verdict:** `{vs['verdict']}` under the frozen rule ({vs['replicated_count']}/3 corpora replicate at `BASE`: "
         f"`S782M` = {vs['base_replications']['S782M']}, `S01` = {vs['base_replications']['S01']}, "
         f"`S03` = {vs['base_replications']['S03']}), **but post-hoc duplicate auditing shows the `p <= 0.01` residual "
-        f"under finest conditioning stands on `S01` alone, in its years 2005–2012 and again in 2014–2016:** once the {inv['exact_duplicate_rows']} exact-duplicate "
+        f"under finest conditioning stands on `S01` alone, in its years 2005–2012 and again in 2014–2016, there only within a unit and not shown for named whales:** once the {inv['exact_duplicate_rows']} exact-duplicate "
         f"Balearic rows in `S782M` count once (`equal_rows_once`, added after scoring), `S782M_PLUS_LOC_UNIT` drops to "
         f"{pp(d7_lu_eq['excess_pp'])} (`p = {d7_lu_eq['p_one_sided']:.3f} > 0.01`, and {pp(d7_lu_025['excess_pp'])}, "
         f"`p = {d7_lu_025['p_one_sided']:.3f}` at `<= 0.25 ms` dedup), leaving **no robust `S782M` residual at `p <= 0.01`**; "
@@ -145,7 +145,10 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
         "[list](../../tools/coda-pairs.md) of @lemonleks ([#3074](https://github.com/DenisSergeevitch/whales2human/pull/3074)). "
         f"With one row per coda {pp(ph_b['excess_pp'])} becomes {pp(rc['all_one_row']['BASE']['excess_pp'])}.",
         "- **Changed: the `p <= 0.01` residual \"stands on `S01` (2005–2012) alone\".** It does stand in these years. "
-        "With one row per coda it also stands in 2014–2016. The other two tables have none once equal rows count once, as before.",
+        "With one row per coda it also stands in 2014–2016, but only within a unit: it rests on rows without a whale's name. "
+        "The other two tables have none once equal rows count once, as before.",
+        "- **Changed: \"a robust within-unit and within-whale residual survives\".** Within a unit it does. "
+        f"For named whales the test of this page has `p = {m_s1_kn['fine']['p_one_sided']:.3f}`, above the limit of 0.01, and mixes both periods.",
         "",
         "Recount, added after scoring. [Rules](../../experiments/near-collision-cross-ocean/recount-by-year.md) written before it ran, "
         "with the results of T-3183 and T-3187 known:",
@@ -162,11 +165,30 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
             for spec in ("BASE", "PLUS_UNIT", "PLUS_UNIT_IDN")
         ],
         "",
+        "**Named whales and rows without a name.** Added after the recount, after a review. `IDN` 0 means that no name is given, and `PLUS_UNIT_IDN` "
+        "puts all such rows of a unit into one group. It splits exactly into these two parts:",
+        "",
+        "| `PLUS_UNIT_IDN` | Near / eligible pairs | Expected near pairs | Excess | One-sided `p` | Without any one date (pp) |",
+        "| --- | ---: | ---: | ---: | ---: | --- |",
+        *[
+            fmt_recount_row(f"{label}, {part}", rc[name][f"PLUS_UNIT_IDN_{key}"])
+            for name, label in (("years_2005_2012", "2005–2012"), ("years_2014_2016_one_row", "2014–2016, one row per coda"))
+            for key, part in (("NAMED", "named whales"), ("UNNAMED", "no name"))
+        ],
+        "",
+        "- **2005–2012:** the excess is there in both parts. For named whales `p` is exactly at the limit, and with other random seeds it falls on either side.",
+        f"- **2014–2016:** it is there only without a name. {rc['years_2014_2016_one_row']['PLUS_UNIT_IDN_NAMED']['eligible_pairs']} pairs of named whales "
+        "are few, so this does not show that named whales have none.",
+        "- **Without a name another cause is open:** different whales of one unit called on different days. Then two calls of one day are more often by the same whale, "
+        "and more alike, than two calls of different days.",
+        "",
+        "**How to read the counts.** The two periods do not add up to the counts for all dates (`BASE` 96 and 45, not 143). Panels are built anew for each period "
+        "and need two dates in it. For the same reason the rules say 97 for 2005–2012, counted in the panels of all dates. "
+        "An excess in points depends on how the pairs are spread over groups and dates, so do not compare the periods by it.",
+        "",
         "The list has no pair in 2005–2012, because it needs two tags with a clock. So doubles of those years, if there are any, are still in, and the list can miss one in 2014–2016. "
         "Of the 32 slash rows left out, 28 have their other row under a hyphen date. If these 28 stay, `PLUS_UNIT_IDN` gives "
-        f"{pp(rc['slash_one_row_inside']['PLUS_UNIT_IDN']['excess_pp'])} (`p = {rc['slash_one_row_inside']['PLUS_UNIT_IDN']['p_one_sided']:.3f}`). "
-        "An excess in points depends on how many pairs a sample has, so do not compare the periods by it. "
-        "`IDN` 0 means no name, and such rows count as one group.",
+        f"{pp(rc['slash_one_row_inside']['PLUS_UNIT_IDN']['excess_pp'])} (`p = {rc['slash_one_row_inside']['PLUS_UNIT_IDN']['p_one_sided']:.3f}`).",
         "",
         "**`S782M`.** [T-3340](../../experiments/mediterranean-repeats/README.md) by @sergey-nechaev "
         "([#3340](https://github.com/DenisSergeevitch/whales2human/pull/3340)) lists 33 codas that stand twice. 26 of them are our 19 exact and 7 near pairs. "
@@ -283,13 +305,13 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
         f"**all {inv['exact_duplicate_rows']} exact-duplicate rows in `S782M` are Balearic (`BAL`)**, and once they are counted once "
         f"(see post-hoc duplicate audit below), `S782M_PLUS_LOC_UNIT` falls below the `p <= 0.01` gate ({pp(d7_lu_eq['excess_pp'])}, "
         f"`p = {d7_lu_eq['p_one_sided']:.3f}`; and {pp(d7_lu_025['excess_pp'])}, `p = {d7_lu_025['p_one_sided']:.3f}` at `<= 0.25 ms` dedup).",
-        f"- **In `S01`, conditioning on `Unit` and `IDN` cuts the matched-row excess roughly in half, and a robust within-unit and within-whale residual survives both conditioning and deduplication:** "
+        f"- **In `S01`, conditioning on `Unit` and `IDN` cuts the matched-row excess roughly in half, and a robust within-unit residual survives both conditioning and deduplication** (corrected 27 December 2026, before: \"within-unit and within-whale\")**:** "
         f"adding `Unit` cuts the matched-row excess by **{atten_pct(m_s1_u['merged_base']['excess_pp'], m_s1_u['fine']['excess_pp'])}** "
         f"({pp(m_s1_u['merged_base']['excess_pp'])} -> {pp(m_s1_u['fine']['excess_pp'])}, `p = {m_s1_u['fine']['p_one_sided']:.3f}`), and "
         f"adding `Unit + IDN` cuts it by **{atten_pct(m_s1_ui['merged_base']['excess_pp'], m_s1_ui['fine']['excess_pp'])}** "
         f"({pp(m_s1_ui['merged_base']['excess_pp'])} -> {pp(m_s1_ui['fine']['excess_pp'])}, `p = {m_s1_ui['fine']['p_one_sided']:.3f}`, "
         f"LODO `[{s1_ui['min_lodo_excess_pp']:+.3f}, {s1_ui['max_lodo_excess_pp']:+.3f}]` pp). "
-        f"Even restricted exclusively to identified individuals (`IDN != \"0\"`, `S01_KNOWN_IDN`), same-date same-whale codas show "
+        f"Restricted to identified individuals (`IDN != \"0\"`, `S01_KNOWN_IDN`), same-date same-whale codas show "
         f"{m_s1_kn['fine']['near_pairs']}/{m_s1_kn['fine']['eligible_pairs']} near-collisions "
         f"({pct(m_s1_kn['fine']['observed_rate'])} vs {pct(m_s1_kn['fine']['exact_null_mean'])}, **{pp(m_s1_kn['fine']['excess_pp'])}**, "
         f"`p = {m_s1_kn['fine']['p_one_sided']:.3f}`, LODO `[{m_s1_kn['fine']['min_lodo_excess_pp']:+.3f}, {m_s1_kn['fine']['max_lodo_excess_pp']:+.3f}]` pp).",
@@ -374,9 +396,10 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
         "- **Precision and power in `S03`:** `S03` has 7–9 decimal places (avoiding 1 ms grid coarsening) and shows a positive excess "
         f"({pp(s3_base['excess_pp'])}, `p = {s3_base['p_one_sided']:.3f}`), but with only {s3_base['eligible_pairs']} eligible pairs "
         "it is underpowered at `alpha = 0.01`.",
-        "- **What stays open** (changed 27 December 2026; the next test named here before was to set near pairs beside their start times). "
-        "For codas on two tags T-3074 has done it with clocks. For 2005–2012 nobody can yet tell a double mark from a whale that repeats itself: "
-        "[S82R](../../SOURCES.md#s82r-recording-identifiers) names the recording of each coda, but its start times are empty in all 4,930 rows "
+        "- **What stays open** (changed 27 December 2026). The next test named here before was to set near pairs beside their start times. "
+        "For codas on two tags T-3074 has done it with clocks. For named whales of 2005–2012 nobody can yet tell a double mark from a whale that repeats itself. "
+        "For rows without a name there is a third reading, other whales of the unit on other days. "
+        "[S82R](../../SOURCES.md#s82r-recording-identifiers) names the recording of each coda of 2005–2012, but its start times are empty in all 4,930 rows "
         "([T-3160](historical-count-clock.md)). The names could show how many near pairs lie in one recording. The rest needs the original marks. "
         "Near pairs of 2014–2016 on one tag have start times in `S19A` and are not sorted here.",
         "",

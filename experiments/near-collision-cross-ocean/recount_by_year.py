@@ -1,4 +1,5 @@
 """Added after scoring: the Dominica numbers of T-3183 by year, one row per coda. Rules: recount-by-year.md.
+Added after the recount, after a review: PLUS_UNIT_IDN split into named whales and rows without a name (IDN 0).
 
   python3 -I recount_by_year.py DominicaCodas.csv > recount-by-year.json"""
 import csv
@@ -15,6 +16,13 @@ import score
 
 LIST_SHA = "61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b"
 PUBLISHED = ROOT / "experiments" / "id-bandnull-coincide-summary.csv"  # T-3187
+SPECS = (  # name, columns added to the panel, which rows
+    ("BASE", (), lambda r: True),
+    ("PLUS_UNIT", ("unit",), lambda r: True),
+    ("PLUS_UNIT_IDN", ("unit", "idn"), lambda r: r["idn"]),
+    ("PLUS_UNIT_IDN_NAMED", ("unit", "idn"), lambda r: r["idn"] not in ("", "0")),
+    ("PLUS_UNIT_IDN_UNNAMED", ("unit", "idn"), lambda r: r["idn"] == "0"),
+)
 KEEP = ("admitted_rows", "retained_rows", "qualifying_dates", "near_pairs", "eligible_pairs", "exact_null_mean",
         "excess_pp", "p_one_sided", "min_lodo_excess_pp", "max_lodo_excess_pp", "min_lodo_date")
 
@@ -43,11 +51,13 @@ samples = {
 out = {}
 for name, rows in samples.items():
     out[name] = {}
-    for spec, extra in (("BASE", ()), ("PLUS_UNIT", ("unit",)), ("PLUS_UNIT_IDN", ("unit", "idn"))):
-        some = [r for r in rows if ("unit" not in extra or r["unit"].lower() not in score.BAD_LABELS) and ("idn" not in extra or r["idn"])]
+    for spec, extra, take in SPECS:
+        some = [r for r in rows if take(r) and ("unit" not in extra or r["unit"].lower() not in score.BAD_LABELS)]
         key = lambda r: tuple(r[k] for k in ("clan", "codatype", "nclicks", "dur_bin", *extra))
         got = score.evaluate_spec(spec, some, key, score.DEFAULT_REPS, score.DEFAULT_SEED)[0]
-        out[name][spec] = {"status": got["status"]} | {k: got[k] for k in KEEP if k in got}
+        out[name][spec] = {k: got[k] for k in KEEP}
+    whole, *parts = (out[name][s] for s in ("PLUS_UNIT_IDN", "PLUS_UNIT_IDN_NAMED", "PLUS_UNIT_IDN_UNNAMED"))
+    assert all(whole[k] == sum(p[k] for p in parts) for k in ("near_pairs", "eligible_pairs")), name
 
 with PUBLISHED.open(encoding="utf-8") as f:
     theirs = {(r["scope"], r["panel"]): r for r in csv.DictReader(f) if r["stage"] == "one_row"}

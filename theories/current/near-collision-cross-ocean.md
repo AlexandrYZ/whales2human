@@ -2,13 +2,14 @@
 
 NEW · @lebedevilya with Antigravity · 2026-12-25 (post-hoc duplicate & distance-profile audit added after scoring, 2026-12-26; [corrected 2026-12-27](#correction-27-december-2026))
 
-**Verdict:** `REPLICATED_WITH_RESIDUAL` under the frozen rule (2/3 corpora replicate at `BASE`: `S782M` = True, `S01` = True, `S03` = False), **but post-hoc duplicate auditing shows the `p <= 0.01` residual under finest conditioning stands on `S01` alone, in its years 2005–2012 and again in 2014–2016:** once the 19 exact-duplicate Balearic rows in `S782M` count once (`equal_rows_once`, added after scoring), `S782M_PLUS_LOC_UNIT` drops to +0.549 pp (`p = 0.019 > 0.01`, and +0.336 pp, `p = 0.092` at `<= 0.25 ms` dedup), leaving **no robust `S782M` residual at `p <= 0.01`**; meanwhile `S01_PLUS_UNIT_IDN` remains significant under both exact-row (+0.361 pp, `p = 0.001`) and `<= 0.25 ms` (+0.330 pp, `p = 0.002`) deduplication.
+**Verdict:** `REPLICATED_WITH_RESIDUAL` under the frozen rule (2/3 corpora replicate at `BASE`: `S782M` = True, `S01` = True, `S03` = False), **but post-hoc duplicate auditing shows the `p <= 0.01` residual under finest conditioning stands on `S01` alone, in its years 2005–2012 and again in 2014–2016, there only within a unit and not shown for named whales:** once the 19 exact-duplicate Balearic rows in `S782M` count once (`equal_rows_once`, added after scoring), `S782M_PLUS_LOC_UNIT` drops to +0.549 pp (`p = 0.019 > 0.01`, and +0.336 pp, `p = 0.092` at `<= 0.25 ms` dedup), leaving **no robust `S782M` residual at `p <= 0.01`**; meanwhile `S01_PLUS_UNIT_IDN` remains significant under both exact-row (+0.361 pp, `p = 0.001`) and `<= 0.25 ms` (+0.330 pp, `p = 0.002`) deduplication.
 
 ## Correction, 27 December 2026
 
 - **Wrong years.** This page called the rows with slash dates "2005–2012" and said that the dates of 2014–2016 have hyphens. But 1,713 rows of 2015 and 154 of 2016 have slashes too, on five days, four of which are written both ways ([T-2793](../../experiments/one-day-two-names/README.md)). So the primary `S01` numbers, and all that say "slash dates" below, mix the two periods. They stay as frozen. A note inside `results.json` keeps the old label.
 - **Withdrawn: the all-dates reading is "unchanged and even stronger".** @alitsvin showed in [T-3187](id-coincide.md) ([#3187](https://github.com/DenisSergeevitch/whales2human/pull/3187)) that 312 of its 492 `BASE` hits are one coda heard on two tags, by the [list](../../tools/coda-pairs.md) of @lemonleks ([#3074](https://github.com/DenisSergeevitch/whales2human/pull/3074)). With one row per coda +1.743 pp becomes +0.530 pp.
-- **Changed: the `p <= 0.01` residual "stands on `S01` (2005–2012) alone".** It does stand in these years. With one row per coda it also stands in 2014–2016. The other two tables have none once equal rows count once, as before.
+- **Changed: the `p <= 0.01` residual "stands on `S01` (2005–2012) alone".** It does stand in these years. With one row per coda it also stands in 2014–2016, but only within a unit: it rests on rows without a whale's name. The other two tables have none once equal rows count once, as before.
+- **Changed: "a robust within-unit and within-whale residual survives".** Within a unit it does. For named whales the test of this page has `p = 0.011`, above the limit of 0.01, and mixes both periods.
 
 Recount, added after scoring. [Rules](../../experiments/near-collision-cross-ocean/recount-by-year.md) written before it ran, with the results of T-3183 and T-3187 known:
 
@@ -24,7 +25,22 @@ Recount, added after scoring. [Rules](../../experiments/near-collision-cross-oce
 | 2014–2016, one row per coda, `PLUS_UNIT` | 42 / 5,827 | 29.2 | +0.220 pp | `0.002` | [+0.174, +0.293] |
 | 2014–2016, one row per coda, `PLUS_UNIT_IDN` | 23 / 2,224 | 15.2 | +0.350 pp | `0.001` | [+0.267, +0.530] |
 
-The list has no pair in 2005–2012, because it needs two tags with a clock. So doubles of those years, if there are any, are still in, and the list can miss one in 2014–2016. Of the 32 slash rows left out, 28 have their other row under a hyphen date. If these 28 stay, `PLUS_UNIT_IDN` gives +0.370 pp (`p = 0.002`). An excess in points depends on how many pairs a sample has, so do not compare the periods by it. `IDN` 0 means no name, and such rows count as one group.
+**Named whales and rows without a name.** Added after the recount, after a review. `IDN` 0 means that no name is given, and `PLUS_UNIT_IDN` puts all such rows of a unit into one group. It splits exactly into these two parts:
+
+| `PLUS_UNIT_IDN` | Near / eligible pairs | Expected near pairs | Excess | One-sided `p` | Without any one date (pp) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 2005–2012, named whales | 20 / 799 | 11.5 | +1.064 pp | `0.010` | [+0.719, +1.213] |
+| 2005–2012, no name | 59 / 3,665 | 44.7 | +0.390 pp | `0.005` | [+0.336, +0.486] |
+| 2014–2016, one row per coda, named whales | 5 / 461 | 4.5 | +0.110 pp | `0.542` | [-0.096, +0.507] |
+| 2014–2016, one row per coda, no name | 18 / 1,763 | 10.7 | +0.413 pp | `0.001` | [+0.307, +0.532] |
+
+- **2005–2012:** the excess is there in both parts. For named whales `p` is exactly at the limit, and with other random seeds it falls on either side.
+- **2014–2016:** it is there only without a name. 461 pairs of named whales are few, so this does not show that named whales have none.
+- **Without a name another cause is open:** different whales of one unit called on different days. Then two calls of one day are more often by the same whale, and more alike, than two calls of different days.
+
+**How to read the counts.** The two periods do not add up to the counts for all dates (`BASE` 96 and 45, not 143). Panels are built anew for each period and need two dates in it. For the same reason the rules say 97 for 2005–2012, counted in the panels of all dates. An excess in points depends on how the pairs are spread over groups and dates, so do not compare the periods by it.
+
+The list has no pair in 2005–2012, because it needs two tags with a clock. So doubles of those years, if there are any, are still in, and the list can miss one in 2014–2016. Of the 32 slash rows left out, 28 have their other row under a hyphen date. If these 28 stay, `PLUS_UNIT_IDN` gives +0.370 pp (`p = 0.002`).
 
 **`S782M`.** [T-3340](../../experiments/mediterranean-repeats/README.md) by @sergey-nechaev ([#3340](https://github.com/DenisSergeevitch/whales2human/pull/3340)) lists 33 codas that stand twice. 26 of them are our 19 exact and 7 near pairs. The other seven differ by 1 to 8 ms and were found by their place in the recording, six on 19 July 2005 and one on 8 June 2021. We did not leave these seven out. Use the longer list.
 
@@ -81,7 +97,7 @@ To separate panel-key conditioning from row-attrition effects, each finer panel'
 ### What the place/unit/identity decomposition shows
 
 - **In `S782M`, `loc` (`BAL` vs `HEL`) barely shifts the raw excess** (+1.133 pp -> +1.130 pp, 0.2% attenuation), because `codatype` already separates most Balearic and Hellenic panels. Within `HEL` (`S782M_HEL_UNIT`, 57/837 pairs), conditioning on `socunit` cuts the matched-row excess by **86.1%** (from +0.891 pp to +0.124 pp, `p = 0.454`, LODO `[-0.421, +1.086]` pp), mirroring T-2020's five-sixths attenuation in `S02`. Crucially, the apparent pooled `S782M_PLUS_LOC_UNIT` residual (+0.902 pp, `p = 0.002`) is **not** simply an artefact of unlabelled Balearic social units: **all 19 exact-duplicate rows in `S782M` are Balearic (`BAL`)**, and once they are counted once (see post-hoc duplicate audit below), `S782M_PLUS_LOC_UNIT` falls below the `p <= 0.01` gate (+0.549 pp, `p = 0.019`; and +0.336 pp, `p = 0.092` at `<= 0.25 ms` dedup).
-- **In `S01`, conditioning on `Unit` and `IDN` cuts the matched-row excess roughly in half, and a robust within-unit and within-whale residual survives both conditioning and deduplication:** adding `Unit` cuts the matched-row excess by **44.3%** (+0.607 pp -> +0.338 pp, `p = 0.001`), and adding `Unit + IDN` cuts it by **50.9%** (+0.758 pp -> +0.372 pp, `p = 0.001`, LODO `[+0.318, +0.461]` pp). Even restricted exclusively to identified individuals (`IDN != "0"`, `S01_KNOWN_IDN`), same-date same-whale codas show 20/1022 near-collisions (1.957% vs 1.130%, **+0.827 pp**, `p = 0.011`, LODO `[+0.533, +1.054]` pp).
+- **In `S01`, conditioning on `Unit` and `IDN` cuts the matched-row excess roughly in half, and a robust within-unit residual survives both conditioning and deduplication** (corrected 27 December 2026, before: "within-unit and within-whale")**:** adding `Unit` cuts the matched-row excess by **44.3%** (+0.607 pp -> +0.338 pp, `p = 0.001`), and adding `Unit + IDN` cuts it by **50.9%** (+0.758 pp -> +0.372 pp, `p = 0.001`, LODO `[+0.318, +0.461]` pp). Restricted to identified individuals (`IDN != "0"`, `S01_KNOWN_IDN`), same-date same-whale codas show 20/1022 near-collisions (1.957% vs 1.130%, **+0.827 pp**, `p = 0.011`, LODO `[+0.533, +1.054]` pp).
 
 ## Post-hoc duplicate and distance-profile audits (added after scoring)
 
@@ -134,7 +150,7 @@ During post-scoring exclusion inspection, we discovered that `DominicaCodas.csv`
 - **No audio or annotation-provenance ground truth:** Even within a single identified whale (`S01_KNOWN_IDN`), a `<= 2 ms` same-date excess cannot distinguish genuine short-term rhythmic repetition (a whale repeating its own timing closely within one bout) from double-marked codas or rounding-grid clustering.
 - **Balearic duplicates and missing unit labels in `S782M`:** All 19 exact-duplicate rows in `S782M` are in `BAL`, and `socunit` is only recorded in `HEL`. Once exact duplicates are counted once, `S782M_PLUS_LOC_UNIT` no longer clears `p <= 0.01`, so `S782M` provides no independent residual beyond social-unit structure and duplicate rows.
 - **Precision and power in `S03`:** `S03` has 7–9 decimal places (avoiding 1 ms grid coarsening) and shows a positive excess (+1.882 pp, `p = 0.034`), but with only 112 eligible pairs it is underpowered at `alpha = 0.01`.
-- **What stays open** (changed 27 December 2026; the next test named here before was to set near pairs beside their start times). For codas on two tags T-3074 has done it with clocks. For 2005–2012 nobody can yet tell a double mark from a whale that repeats itself: [S82R](../../SOURCES.md#s82r-recording-identifiers) names the recording of each coda, but its start times are empty in all 4,930 rows ([T-3160](historical-count-clock.md)). The names could show how many near pairs lie in one recording. The rest needs the original marks. Near pairs of 2014–2016 on one tag have start times in `S19A` and are not sorted here.
+- **What stays open** (changed 27 December 2026). The next test named here before was to set near pairs beside their start times. For codas on two tags T-3074 has done it with clocks. For named whales of 2005–2012 nobody can yet tell a double mark from a whale that repeats itself. For rows without a name there is a third reading, other whales of the unit on other days. [S82R](../../SOURCES.md#s82r-recording-identifiers) names the recording of each coda of 2005–2012, but its start times are empty in all 4,930 rows ([T-3160](historical-count-clock.md)). The names could show how many near pairs lie in one recording. The rest needs the original marks. Near pairs of 2014–2016 on one tag have start times in `S19A` and are not sorted here.
 
 ## Reproduction
 

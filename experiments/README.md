@@ -62610,7 +62610,7 @@ cmp "$D/recount-by-year.json" experiments/near-collision-cross-ocean/recount-by-
 python3 -I experiments/near-collision-cross-ocean/recount_by_year_check.py "$D/S01/DominicaCodas.csv"
 ```
 
-Expect `equal to T-3187 in four of four cells`, no output of `cmp`, then 15 lines and `CHECK PASS 15 cells`.
+Expect `equal to T-3187 in four of four cells`, no output of `cmp`, then `rows left out 445 with a / date 32 inside the / dates 4`, 25 lines of counts and `CHECK PASS`.
 
 ## T-3214 · Pressure interruption and recovery during descent
 
