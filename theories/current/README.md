@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4105 · How many hunts does a louder sea hide?](louder-sea.md) · @lemonleks · [#4105](https://github.com/DenisSergeevitch/whales2human/pull/4105). With 3 dB more noise about half as many likely buzzes are counted, at two places. Next: what a passing ship hides, and what it adds.
+
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
