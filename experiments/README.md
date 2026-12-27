@@ -32557,7 +32557,17 @@ python3 broken.py              # the harder rule, expect depth +0.41 (+0.33 to +
 python3 angles.py && python3 waits.py && python3 leak.py && python3 recount.py && python3 hour_tables.py
 ```
 
-Each has its output beside it under a like name. `ends.py`, `more.py table` and `one_whale.py` need the tracks of [`scan.py`](adeon/scan.py) with the corrected lander.
+And told apart by [body size](two-sizes/README.md), [plan](two-sizes/plan.md), two minutes:
+
+```sh
+cd experiments/two-sizes
+python3 sizes.py score                          # pace, expect +0.09 (-0.04 to +0.20), does not pass
+python3 sizes.py score depth ranged.csv         # expect +0.40 (+0.28 to +0.51), passes
+python3 sizes.py score sideways ranged.csv      # course, expect +0.32 (+0.20 to +0.45), passes
+python3 sizes.py single ranged.csv && python3 breaks.py
+```
+
+`spacing.py` reads the sizes from the public sound, 13 minutes on four cores. Each has its output beside it under a like name. `ends.py`, `more.py table` and `one_whale.py` need the tracks of [`scan.py`](adeon/scan.py) with the corrected lander.
 
 ## Were they sperm whales
 
