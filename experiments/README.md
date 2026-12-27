@@ -22383,6 +22383,8 @@ python3 once.py pairs        # five seasons, one minute. Expect 17.40% for "coun
 python3 once.py recorders    # the season of the test, each recorder with its own ships
 python3 once.py worlds       # made-up whales at a recorder that turns, two minutes. Expect 49% and 18% in the first
 python3 once.py gulf         # inside the Gulf of Maine, an hour on four cores
+python3 once.py steady       # the same for steady turns of all sizes, half a minute. Expect 1.3% and 20.0% for "shape kept"
+python3 once.py kinds        # the 108 kinds with the shape of the drifts kept, three minutes. Expect 10.2%
 ```
 
 **From the audio**, for each of the eight recorders. This streams about 225 GB in five hours on four cores:

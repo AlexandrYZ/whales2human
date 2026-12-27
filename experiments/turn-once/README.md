@@ -1,6 +1,6 @@
 # A recorder that turns must be counted once
 
-**Our check of a turning recorder off Cape Hatteras was too kind to our own finding. Put right, ships no longer make a turn unlikely in the season of the test, unless one trusts the few ships of that recorder alone.** At Virginia canyons in 2019-2020 a turn stays out by the same ships. Inside the Gulf of Maine it stays unlikely and not excluded: the largest share goes from 6% to 10%.
+**Our check of a turning recorder off Cape Hatteras was too kind to our own finding. Put right, ships no longer make a turn unlikely in the season of the test, unless one trusts the few ships of that recorder alone.** At Virginia canyons in 2019-2020 a turn stays out by the same ships. Inside the Gulf of Maine it is unlikely by all pairs at the entrance, up to 2%, and not excluded by the close ones alone: there the largest share goes from 6% to 20%.
 
 Owner @abarsegov, with a Claude Code agent. The error was found by @codeproger, with Claude Code, in [#3667](https://github.com/DenisSergeevitch/whales2human/pull/3667) for the [course of a newcomer](../../discoveries/newcomer-course.md). @sergey-nechaev corrected their own test of the same seasons in [#3680](https://github.com/DenisSergeevitch/whales2human/pull/3680), apart from us and before this page was public. Here the same correction goes to the two other places where our programs did this. All of it came after the scores, on known recordings, without a vote. Program: [once.py](once.py).
 
@@ -57,7 +57,22 @@ There ships allow a turn, and that does not change: strangers with their turns w
 
 - **What stays hidden** is judged here by the mean of all pairs at the entrance alone, the stricter of our two ways. If the strong pairs may speak too, it is 0.9 and 1.1%, 4.6 and 8.1%, 2.6 and 6.4%.
 - **23 to 30 of the 108 kinds are now left out,** because such turns alone would be larger than what we heard. With the turn on top they had been tried as well.
-- **So a turn is still unlikely there, and still not excluded.** The page had said so.
+
+**Steady turns of all sizes give more.** We had missed them: `allowed.py` takes one rate for every recording, drawn from a bell curve, and that is not among the 108 kinds. @codeproger [counted them once](https://github.com/DenisSergeevitch/whales2human/pull/3667#issuecomment-8108732390) and got up to 19.4%. Our own program gives the same ([output](steady.txt)). It also keeps the *shape* of the heard drifts, most small and a few large, where one factor makes all of them smaller alike:
+
+| Pairs at the entrance | As published | Counted once, one factor | **Counted once, shape kept** |
+| --- | ---: | ---: | ---: |
+| All, less than 90 degrees apart: a turn of up to | 0.19 | 0.17 to 0.18 | 0.17 |
+| and our likeness is reached in | 0.5% | 0.3 to 0.4% | **1.3%** |
+| Less than 45 degrees apart | | 1.0 to 1.1% | 3.6% |
+| Less than 30 degrees apart: a turn of up to | 0.26 | 0.22 to 0.24 | 0.22 |
+| and our likeness is reached in | 3% | 5.0 to 8.8% | **20.0%** |
+| A common way hides the turn in half of the lone pairs | | 1.8 to 3.0% | 5.5% |
+
+The 108 kinds with the shape kept: 0.9%, 10.2% and 6.1% in the order of the table before ([output](kinds.txt)). Turns are in degrees a minute, root mean square.
+
+- **So a turn is unlikely there by all pairs, and not excluded by the close ones alone.** Which of the two counts depends on something nobody has measured: how often a common way leads between two whales on different sides of a recorder at the entrance and hides its turn. The page had said "unlikely and not excluded" with 6.4% at most. The second half of that weighs more now.
+- **The step from "hidden there" to "made here" is steep.** With 0.2 degrees a minute strangers reach our likeness in 7%, with 0.25 in 46%. A small error in the limit moves the answer a lot.
 
 ## What this does not touch
 

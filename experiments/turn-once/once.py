@@ -2,6 +2,8 @@
 
     python3 once.py pairs       Cape Hatteras and Virginia canyons (T-1976): ../adeon/turn_check.py again
     python3 once.py gulf        inside the Gulf of Maine (T-2233): ../newcomer-course/family.py again
+    python3 once.py steady      the same for steady turns of all sizes: ../newcomer-course/allowed.py again
+    python3 once.py kinds       the 108 kinds of family.py again, with the shape of the heard drifts kept
     python3 once.py worlds      whales that share nothing at a recorder that turns: how often does each way of counting clear the turn, wrongly?
     python3 once.py recorders   the season of T-1976's test, each recorder with its own ships
 
@@ -236,9 +238,141 @@ def gulf():
                   f"own part there {w[5]:.2f}, here {w[6]:.2f}), hidden from the mean alone {mean_only[4]:.1%} ({mean_only[0]:.1%} at {mean_only[1]})", flush=True)
 
 
+class Turn:
+    """a kind of turn: normal rates of size v in all recordings (share None), or as in family.py a share of the recordings at v, either way round"""
+
+    def __init__(self, share, v):
+        self.share, self.v = share, v
+
+    def draw(self, rng, shape):
+        return rng.normal(0, self.v, shape) if self.share is None else self.v * rng.choice([-1, 1], shape) * (rng.random(shape) < self.share)
+
+    def density(self, x):
+        bell = lambda y, w: np.exp(-0.5 * (y / w) ** 2)                       # noqa: E731
+        return bell(x, self.v) if self.share is None else (1 - self.share) * bell(x, 0.02) + self.share / 2 * (bell(x - self.v, 0.02) + bell(x + self.v, 0.02))
+
+
+class Kept:
+    """the whales' own drifts, such that own drift and turn together have the *shape* of the heard ones, not only their size: most whales drift little and a few
+    a lot. The own drifts are sought on a grid (each heard drift hands its weight to the own drifts that could have made it, 300 rounds)"""
+    GRID = np.arange(-4, 4.001, 0.02)
+
+    def __init__(self, heard, turn):
+        self.turn, h = turn, np.clip(np.r_[heard, -heard], -4, 4)
+        here, times = np.unique(np.round(h, 2), return_counts=True)
+        L, w = turn.density(here[:, None] - self.GRID) + 1e-300, np.full(len(self.GRID), 1 / len(self.GRID))
+        for _ in range(300):
+            p = L * w
+            w = (p / p.sum(1, keepdims=True) * times[:, None]).sum(0) / len(h)
+        self.w = w
+        both = np.convolve(w, turn.density(np.arange(-4, 4.001, 0.02)), "same")
+        self.gap = abs(np.cumsum(both / both.sum())[None] - np.searchsorted(np.sort(h), self.GRID + 0.0101)[None] / len(h)).max()      # largest gap to the heard drifts
+
+    def of(self, x, rng):
+        """a likely own drift for each heard drift of x (any shape): drawn from what could have made it"""
+        out, flat = np.empty(x.size), x.ravel()
+        there, back = np.unique(flat, return_inverse=True)
+        for i, k in enumerate(np.split(np.argsort(back, kind="stable"), np.cumsum(np.bincount(back))[:-1])):
+            h = np.clip(there[i], -4, 4)
+            p = np.cumsum((self.turn.density(np.round(h, 2) - self.GRID) + 1e-300) * self.w)
+            out[k] = self.GRID[np.minimum(np.searchsorted(p / p[-1], rng.random(len(k))), len(p) - 1)] + there[i] - h
+        return out.reshape(x.shape)
+
+
+def own_part(heard, turn, how):
+    """from heard drifts to the whales' own, by one factor or by shape. Second: can such a turn be in these drifts at all?"""
+    if how == "shape":
+        k = Kept(heard, turn)
+        return k.of, k.gap < 1.36 / np.sqrt(len(heard))
+    c = left(heard, turn.draw(np.random.default_rng(4), 40000), how)
+    return (lambda x, rng: c * x), c > 0
+
+
+def there(job):
+    """likeness that whales at the entrance would have in the mean, sharing nothing but such turns. half: in half of the lone pairs a common way hides the turn"""
+    turn, how, near, half = job
+    x = X_[near]
+    r, rng, n = np.unique(x[:, 1], return_inverse=True)[1], np.random.default_rng([8, int(turn.v * 1000), int((turn.share or 0) * 1000)]), 1000
+    own, can = own_part(x[:, [4, 6]].ravel(), turn, how)
+    y = own(np.broadcast_to(x[:, [4, 6]], (n, len(x), 2)), rng) * rng.choice([-1, 1], (n, len(x), 2))
+    if half:
+        flip = (x[:, 8] == 1) & (rng.random((n, len(x))) < 0.5) & (y.prod(2) > 0)
+        y[..., 1] *= np.where(flip, -1, 1)
+    z = np.clip((y + turn.draw(rng, (n, r.max() + 1))[:, r, None]) / x[:, [5, 7]], -W.CUT, W.CUT)
+    return float((z.prod(2) @ x[:, 8]).mean() / x[:, 8].sum()), can
+
+
+def here(job):
+    """how often strangers inside the Gulf with such turns are as much alike as our whales"""
+    turn, how, n = job
+    P, pr, pe, q = P_
+    rng = np.random.default_rng([9, int(turn.v * 1000), int((turn.share or 0) * 1000)])
+    (mine, a), (theirs, b) = own_part(np.array([d[0] for p in P for d in p[2:4]]), turn, how), own_part(pr, turn, how)
+    if how != "shape":
+        theirs = mine
+    rates, y = {}, []
+    for key, cos, one, two, near in P:
+        o = [(keep, m) for keep, m in ((two, near[0]), (one, near[1])) if len(m)]
+        if not o:
+            continue
+        t = rates.setdefault(key, turn.draw(rng, n))
+        side, z = rng.integers(len(o), size=n), np.zeros(n)
+        for j, (keep, m) in enumerate(o):
+            k = m[rng.integers(len(m), size=n)]
+            z += (side == j) * np.clip((mine(np.full(n, keep[0]), rng) + t) / keep[1], -W.CUT, W.CUT) * np.clip((theirs(pr[k], rng) + t) / pe[k], -W.CUT, W.CUT)
+        y.append(cos * z)
+    return float((value(np.array(y)) >= q).mean()), a and b
+
+
+def load():
+    global G, W, M, X_, P_
+    import family as M
+    import ships_gulf as G
+    import still as W
+    P_, X_, most = G.together(), {}, {}
+    for near in (90.0, 45.0, 30.0):
+        W.NEAR = near
+        X_[near] = W.pairs(W.GROUPS["entrance"])
+        most[near] = M.limit(X_[near], W.alike(X_[near]))[3]
+    print(f"inside the Gulf: {len(P_[0])} pairs, likeness {P_[3]:+.3f}")
+    return most
+
+
+SAY = {"twice": "counted twice", "mean square": "counted once, mean square", "middle": "counted once, middle", "shape": "counted once, shape kept"}
+
+
+def steady():
+    most = load()
+    print("steady turns in every recording, rates normal, root mean square in degrees a minute")
+    sizes = (0.05, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275, 0.3)
+    with Pool(4) as pool:
+        for near, half in ((90.0, False), (45.0, False), (30.0, False), (90.0, True)):
+            A = np.reshape([a for a, _ in pool.map(there, [(Turn(None, v), h, near, half) for h in SAY for v in sizes])], (len(SAY), -1))
+            top = [float(np.interp(most[near], a, sizes)) for a in A]
+            hit = pool.map(here, [(Turn(None, v), h, 4000 if h == "shape" else 20000) for v, h in zip(top, SAY)])
+            print(f"entrance, {len(X_[near])} pairs less than {near:.0f} degrees apart" + (", half of the lone ones opposite" if half else "") + ": " + "; ".join(f"{h}, up to {v:.2f} hidden there, our likeness here in {p:.1%}" for h, v, (p, _) in zip(SAY.values(), top, hit)), flush=True)
+        for v in (0.1, 0.15, 0.2, 0.25, 0.3):
+            print(f"    turns of {v}: " + ", ".join(f"{h} {p:.1%}" for h, (p, _) in zip(SAY.values(), pool.map(here, [(Turn(None, v), h, 4000) for h in SAY]))), flush=True)
+
+
+def kinds():
+    most = load()
+    print("the 108 kinds of family.py, hidden at the entrance by the mean of all pairs")
+    T = [Turn(s, v) for s in M.SHARES for v in M.RATES]
+    with Pool(4) as pool:
+        for how in ("mean square", "shape"):
+            H = pool.map(here, [(t, how, 2000) for t in T], chunksize=2)
+            for near, half in ((90.0, False), (30.0, False), (90.0, True)):
+                A = pool.map(there, [(t, how, near, half) for t in T], chunksize=2)
+                fit = [k for k in range(len(T)) if A[k][1] and H[k][1]]
+                hid = sorted((k for k in fit if A[k][0] <= most[near]), key=lambda k: -H[k][0])
+                print(f"less than {near:.0f} degrees apart" + (", half of the lone ones opposite" if half else "") + f", {SAY[how]}: {len(fit)} kinds can be in the drifts, {len(hid)} hidden. At worst "
+                      + ", ".join(f"{H[k][0]:.1%} ({T[k].share:.1%} of recordings at {T[k].v})" for k in hid[:3]), flush=True)
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "gulf":
-        sys.exit(gulf())
+    if sys.argv[1] in ("gulf", "steady", "kinds"):
+        sys.exit({"gulf": gulf, "steady": steady, "kinds": kinds}[sys.argv[1]]())
     if sys.argv[1] == "recorders":
         for who, own in (("AMAR381", ["HAT2018-381"]), ("AMAR509", ["HAT2017-509"])):
             D = Season("far-first-test", "hat", who)
