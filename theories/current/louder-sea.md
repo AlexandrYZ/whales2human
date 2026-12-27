@@ -59,7 +59,7 @@ python3 experiments/louder-sea/fade.py found quiet copies 2500 7600 3 6 9 12    
 
 ## What was known
 
-**Counts of these sounds have been put right for noise before, by a formula.** [Thode and others 2014](https://doi.org/10.1121/1.4869853) counted the creaks, that is buzzes, of sperm whales at longlines off Alaska and multiplied each count by a power of the noise. It comes from how sound spreads, if the whales are spread evenly around the recorder. Only then did the counts fit the fish that whales had taken. "Clearly, this adjustment has limits", they write. Ours is a measurement of the same thing through the whole way from sound to count:
+**Counts of these sounds have been put right for noise before, by a formula.** [Thode and others 2014](https://doi.org/10.1121/1.4869853) counted the creaks, that is buzzes, of sperm whales at longlines off Alaska and multiplied each count by a power of the noise. It comes from how sound spreads, if the whales are spread evenly around the recorder. With it their counts of creaks that are followed by a pause went along with the fish lips left on the lines, correlation 0.49 in 2011 and 0.16 without it. "Clearly, this adjustment has limits", they write. Ours is a measurement of the same thing through the whole way from sound to count:
 
 | So many times more one would have to count | 3 dB | 6 dB | 9 dB | 12 dB |
 | --- | ---: | ---: | ---: | ---: |
