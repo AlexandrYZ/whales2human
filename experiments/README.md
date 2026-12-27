@@ -2124,6 +2124,10 @@ sh experiments/drifting-arrival/replay.sh "$S04"
 
 Expect at most 53 links after reassignment at 40 m, 15 m/s and 4 ms, and 137/192 energy hits for the B-only forecast.
 
+## T-3838 · Do the 17 BLE minutes survive missing tracks and the label cutoff?
+
+[Plan](ble-shortlist-retest/plan.md) · [Replay](ble-shortlist-retest/README.md) · [Result](../theories/current/ble-shortlist-retest.md)
+
 ## T-2246 after the ADEON recording audit
 
 [Results and replay](id-bandnull-lagrival.md) · [Plan](id-bandnull-lagrival-plan.md) · [T-2225 and T-2227 retrieval](id-bandnull-retrieval.md) · [Catalogue overlap](id-bandnull-makers.md)

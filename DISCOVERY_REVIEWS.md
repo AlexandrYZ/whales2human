@@ -199,6 +199,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-26 · @weals-theater · [#3379](https://github.com/DenisSergeevitch/whales2human/pull/3379) · No discovery changed. [Smooth one-source examples](theories/current/smooth-source.md) fit selected marks with missing rays on a reused date. They leave caller counts open.
 
+2026-12-27 · @eugeneasib with OpenAI Codex · [#3838](https://github.com/DenisSergeevitch/whales2human/pull/3838) · No discovery changed. [T-3838 · Do the 17 BLE minutes survive missing tracks and the label cutoff?](theories/current/ble-shortlist-retest.md) 27 of 34 comparisons lack complete geometry. A single reflected source remains possible. The minimum retained set failed. HEAR stays at 3/4.
+
 2026-12-26 · [#3321](https://github.com/DenisSergeevitch/whales2human/pull/3321) · No discovery changed. [Cross-view pulse profiles](theories/current/paired-profiles.md) can improve prediction on one reused date without identifying another caller. No change to progress.
 
 *Reviewed 2026-12-24 in [#2573](https://github.com/DenisSergeevitch/whales2human/pull/2573). No discovery changed and the progress bar is unchanged. [Do humpback whales answer each other?](theories/failed/hump-answer.md): a planned vote passed, the planned claim is withdrawn and the callers are unresolved, since loudness is a poor sign of the caller when whales are close.*
