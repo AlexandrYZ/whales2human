@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @eugeneasib · [#3876](https://github.com/DenisSergeevitch/whales2human/pull/3876) · No discovery changed. T-3876 · [Reconnecting two tracks](theories/current/visual-crossing.md) · One previously studied day supplies all four scenes. Click-conditioned positions and audiovisual labels cannot independently show a crossing or establish caller accuracy. No progress check changed.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
