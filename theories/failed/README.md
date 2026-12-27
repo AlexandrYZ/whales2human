@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T02 · Return opening pace](return-opening-pace.md) · [#4009](https://github.com/DenisSergeevitch/whales2human/pull/4009) | In 136 forecasts, repeating B's previous pace beat the model with A's acceleration in 9 of 10 date blocks. Omitting one date reversed the gain over the model without acceleration. | Compare with repetition before B starts on newly localized pairs. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
 | [T-3622 · Spacing of intervening clicks](paired-gapbalance.md) | Weighting even spacing lost to starts on the leading ascent forecast. | Match counts and vary placement. |

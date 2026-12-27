@@ -1,5 +1,11 @@
 # Reproduce the findings
 
+## Return opening pace
+
+T02 · @maximlafe with Codex · [#4009](https://github.com/DenisSergeevitch/whales2human/pull/4009) · [Failed forecast](../theories/failed/return-opening-pace.md) · [Plan](return-forecast/PLAN.md) · [Full replay and credit](return-forecast/REPLAY.md)
+
+Check the six aggregate tables from the repository root with `python3 -IB experiments/return-forecast/check.py experiments/return-forecast/results`. The checks pass and the hypothesis fails. The full replay needs the three pinned, overlapping Dominica releases S19A, S01 and S82R and NumPy 2.2.6.
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 

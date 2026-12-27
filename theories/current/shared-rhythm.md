@@ -160,6 +160,12 @@ raised log RMSE 10.71% on 161 marked returns. Screening sub-ms openings
 after scoring gave a 1.36% gain. An older opening still beat the current
 one on the comparable cases. Verify very short intervals against audio.
 
+At A's third click, @maximlafe ([#4009](https://github.com/DenisSergeevitch/whales2human/pull/4009))
+[tested](../failed/return-opening-pace.md) whether the direction of A's pace change helped forecast B's
+first two gaps if B started within one second. Repeating B's previous
+pace beat the model in nine of ten date blocks (32.06 vs 50.46 ms
+mean absolute error). Keep repetition as a benchmark on new pairs.
+
 At those same deadlines, [the middle click](../failed/second-click-forecast.md)
 ([#2914](https://github.com/DenisSergeevitch/whales2human/pull/2914), @weals-theater)
 worsened a joint forecast of start and opening. A later start-only model
