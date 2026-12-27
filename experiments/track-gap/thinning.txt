@@ -10,6 +10,8 @@ observed minus stratified -0.05984720 -0.08872636 +0.00297928
 undefined 0
 post hoc ceiling on same targets (original, duration) 0.12708410 0.04312064
 changes to normalized cross-product and square -0.0727431181 +0.2765278974
+affected targets, dates, on two busy dates 275 17 234
+equal date weights -0.03750620 -0.09316526 +0.00371786
 omit one date -0.10721773 -0.03997200
 lander-moved/tables/whales.csv recorder b 0.4108559262 initial 634 +0.12317869 later with retained partners 362
 original/common +0.12371699 +0.03992957 +0.21386437
@@ -22,6 +24,8 @@ observed minus stratified -0.06966802 -0.10178076 +0.00077040
 undefined 0
 post hoc ceiling on same targets (original, duration) 0.12708410 0.04312064
 changes to normalized cross-product and square -0.0727431181 +0.2765278974
+affected targets, dates, on two busy dates 275 17 234
+equal date weights -0.04451808 -0.10852167 +0.00274018
 omit one date -0.12856070 -0.05082545
 lander-moved/tables/whales.csv site b 0.4143104887 initial 634 +0.12753478 later with retained partners 362
 original/common +0.13554909 +0.07351281 +0.22351162
@@ -34,4 +38,6 @@ observed minus stratified -0.07240289 -0.10523703 +0.00192046
 undefined 0
 post hoc ceiling on same targets (original, duration) 0.14008396 0.04878351
 changes to normalized cross-product and square -0.0779517250 +0.2656022524
+affected targets, dates, on two busy dates 275 17 234
+equal date weights -0.03874130 -0.10007826 +0.00342241
 omit one date -0.13168306 -0.05170691

@@ -90,7 +90,7 @@ def compare(name, site):
     b = x@dev[list(A)] / (x@x)
     full = []
     common = []
-    dates, basis = [], []
+    dates, basis, changed = [], [], []
     for i, partners in B.items():
         y = test[i]
         before = b*np.mean([z for z,k,c in partners])
@@ -105,6 +105,8 @@ def compare(name, site):
             losses.append((y-b*mu)**2+b*b*var)
         common.append(losses)
         dates.append(day[i])
+        if not all(k for z,k,c in partners):
+            changed.append(day[i])
     den, err = np.sum(full, axis=0)
     print(name, "site" if site else "recorder", "b", f"{b:.10f}", "initial", len(full),
           f"{1-err/den:+.8f}", "later with retained partners", len(common))
@@ -129,6 +131,13 @@ def compare(name, site):
           *(f"{(z@y)**2/((z@z)*den):.8f}" for z in (old,new)))
     print("changes to normalized cross-product and square",
           f"{(new-old)@y/den:+.10f}", f"{(new@new-old@old)/den:+.10f}")
+    print("affected targets, dates, on two busy dates", len(changed), len(set(changed)),
+          sum(d in ("ble50820180910", "ble50820180911") for d in changed))
+    balanced = byday / np.bincount(which)[:, None]
+    S = np.vstack([balanced.sum(axis=0), balanced[draws].sum(axis=1)])
+    contrast = (S[:, 1]-S[:, 2])/S[:, 0]
+    print("equal date weights", f"{contrast[0]:+.8f}",
+          *(f"{z:+.8f}" for z in np.percentile(contrast[1:], [2.5,97.5])))
     leave = byday.sum(axis=0) - byday
     delta = (leave[:, 1]-leave[:, 2])/leave[:, 0]
     print("omit one date", f"{min(delta):+.8f}", f"{max(delta):+.8f}")

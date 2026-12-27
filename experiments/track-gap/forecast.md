@@ -40,8 +40,13 @@ The change uses the two predictions **together in each draw** and
 unrounded values. This paired comparison differs from inspecting
 whether two individual intervals overlap. Each interval uses 4,000
 draws of the contributing later deployment-dates. All were defined.
-Large weight on a few dates, the selected pairs and reuse of earlier
-tracks limit interpretation of the ranges.
+**Date concentration, post hoc.** Of 362 targets only 275 lose
+any partner, across 17 of 35 deployment-dates. Fully 234 of those
+275 belong to the two busy dates. Give each deployment-date equal
+total weight by dividing both sums of squares by its number of targets
+before adding across dates. With the same resamples the change is
+−4.45 points (−10.85 to +0.27). The track-weighted loss may not
+generalize to a typical date.
 
 | Subset on common targets | Tracks | Gain before / after, % | Paired change in percentage points (95%) |
 |---|---:|---:|---:|
