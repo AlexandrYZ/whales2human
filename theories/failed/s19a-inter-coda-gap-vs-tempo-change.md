@@ -4,7 +4,7 @@
 - **PR:** [#3531](https://github.com/DenisSergeevitch/whales2human/pull/3531)
 - **Frozen plan:** [`experiments/s19a-inter-coda-gap-vs-tempo-change/plan.md`](../../experiments/s19a-inter-coda-gap-vs-tempo-change/plan.md) (committed in `0180013d4` before scoring)
 - **Scorer & independent verifier:** [`score.py`](../../experiments/s19a-inter-coda-gap-vs-tempo-change/score.py) · [`check.py`](../../experiments/s19a-inter-coda-gap-vs-tempo-change/check.py) (pure Python stdlib, max diff `6.939e-18`)
-- **Datasets:** Reused `S19A` (`S19A.csv`, `Focal in {"1", "1.0"}`, `1,312` deduplicated focal codas across `19` tags / `13` recording days, cross-tag duplicates within `(date, m)` at `<= 0.002 s` excluded on both copies) with recording dates resolved via `S01` (`DominicaCodas.csv` opened with `encoding="utf-8-sig"`); credits Sharma et al. and the Dominica Sperm Whale Project.
+- **Datasets:** Reused `S19A` (`S19A.csv`, `Focal in {"1", "1.0"}`, `1,312` deduplicated focal codas across `19` tags / `13` recording days, cross-tag duplicates within `(date, m)` at `<= 0.002 s` excluded on both copies; credits Maor Assayag, Shane Gero, Orr Paradise, and Roee Diamant) with recording dates resolved via `S01` (`DominicaCodas.csv` opened with `encoding="utf-8-sig"`; credits Sharma et al., Gero et al., and the Dominica Sperm Whale Project).
 
 ## Plain-language summary
 
