@@ -86,6 +86,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3556](https://github.com/DenisSergeevitch/whales2human/pull/3556) · No discovery changed. [T-3556](experiments/ipi-bandlimit/README.md) Only one Pacific rival pair. Neither spacing nor bandwidth establishes identity.
 
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3538](https://github.com/DenisSergeevitch/whales2human/pull/3538) · No discovery changed. [T-3538](experiments/survey-repeats/README.md) This archive cannot corroborate a new target across both instruments. The EK80 coverage alone establishes no object identity. Updated 2026-12-27. The five original compressed survey files reproduce the same date limit.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3560](https://github.com/DenisSergeevitch/whales2human/pull/3560) · No discovery changed. [T-3560](experiments/two-path-audit/README.md) Three minutes lack coverage. A physical image alternative survives in eleven. No certified number of animals.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3561](https://github.com/DenisSergeevitch/whales2human/pull/3561) · No discovery changed. [T-3561](experiments/dual-confirm/README.md) There is no denominator for real confirmation. The calibration failed its 90% target on one day.

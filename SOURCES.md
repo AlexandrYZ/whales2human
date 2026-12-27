@@ -42,6 +42,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-26 | @eugeneasib · [#3553](https://github.com/DenisSergeevitch/whales2human/pull/3553) | [T-3553](experiments/echo-transfer/README.md) | [SAR40CTD](#sar40ctd-two-processed-ar40-profiles). Simulate reciprocal echo intervals using two processed casts and the four T-3541 length hypotheses. |
 | 2026-12-26 | @eugeneasib · [#3554](https://github.com/DenisSergeevitch/whales2human/pull/3554) | [T-3554](experiments/short-copy-power/README.md) | No external material used. Construct synthetic panels using only the published block sizes in T-3310. |
 | 2026-12-26 | @eugeneasib · [#3556](https://github.com/DenisSergeevitch/whales2human/pull/3556) | [T-3556](experiments/ipi-bandlimit/README.md) | [S-MBARC-ONSLOW](#s-mbarc-onslow-mbarc-onslow-bay) · [S-MBARC-SOCAL](#s-mbarc-socal-mbarc-southern-california). Test narrowing the band at fixed T-3412 assignments and compare concurrent alternative tracks. |
+| 2026-12-26 | @eugeneasib · [#3538](https://github.com/DenisSergeevitch/whales2human/pull/3538) | [T-3538](experiments/survey-repeats/README.md) | [SAR40SONAR](#sar40sonar-ar40-ship-sonars). Count manifest entries and survey times. No bottom imagery or geographic information released. Verified SHA-256 for all five NOAA compressed EM710 downloads, including file 9999. |
 | 2026-12-26 | @eugeneasib · [#3560](https://github.com/DenisSergeevitch/whales2human/pull/3560) | [T-3560](experiments/two-path-audit/README.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) · [SADEONP](#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata). Recount published T-3305 forecast summaries on the T-3249 shortlist and comparison panel. |
 | 2026-12-26 | @eugeneasib · [#3561](https://github.com/DenisSergeevitch/whales2human/pull/3561) | [T-3561](experiments/dual-confirm/README.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive). Use T-2986 derived tables and T-3537 headers to test T-3170 sequence coverage. |
 | 2026-12-26 | @eugeneasib · [#3562](https://github.com/DenisSergeevitch/whales2human/pull/3562) | [T-3562](experiments/coda-transfer/README.md) | [S04](#s04-may-recordings) · [S08](#s08-hawaiian-array) · [S09](#s09-whalesonic). Compare the T-1539 and T-2686 panels and bound the impact of incomplete labels using T-1647. |
@@ -3637,6 +3638,10 @@ NOAA Southeast Fisheries Science Center, InPort and DataCite metadata checked 26
 ## S3525A Azores field inventory
 
 Burslem et al. OSF field summaries and inventory checked 26 December 2026. [Credits and replay](experiments/paired-innovation-archive.md). No new qualifying paired dives identified.
+
+## SAR40SONAR AR40 ship sonars
+
+Jennifer Miksis-Olds (2019), Kongsberg [EM710 multibeam](https://doi.org/10.7284/136186) and [EK80 splitbeam](https://doi.org/10.7284/136461) sonar data for [AR40](https://www.rvdata.us/search/cruise/AR40), Rolling Deck to Repository. Joseph Warren, ADEON, WHOI R/V Neil Armstrong, NOAA NCEI. Raw releases 12 and 11 August 2020, accessed 26 December 2026. Manifest names and EM710 datagram headers only, [versions and terms](experiments/survey-repeats/README.md#sources). Archive terms retained.
 
 ## S3530A Project CETI inventory
 
