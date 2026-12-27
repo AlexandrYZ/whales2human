@@ -123,6 +123,8 @@ Chosen after the first score, in [after.py](../../experiments/towards-buzz/after
 
 A [later audit of the two positive directions for 253a](buzz-depth-decoy.md) found only five cases with qualifying companions on opposite sides in depth. The buzzing whale was always deeper. Four movements favored it relative to the model, two were actual descents. [#3157](https://github.com/DenisSergeevitch/whales2human/pull/3157) leaves the seven-date result unchanged.
 
+[Two marked companions](../current/buzz-priority.md) on that same date gave nine choices where the first train was shallower. Only three forecasts differed and all three lost to averaging. This measures the value of order given two marks.
+
 ## What would settle it
 
 **The click lists cannot tell us if a buzz was heard.** After the scores we looked for the same ten fast gaps on both lists of a pair ([both_lists.py](../../experiments/towards-buzz/both_lists.py), [output](../../experiments/towards-buzz/both-lists-output.txt)). 241a/b, who share thousands of usual clicks, have 5 such stretches at the true clock and 8 to 12 at wrong ones. No pair stands clearly above its wrong clocks. The lists may simply leave out another whale's buzzes.
