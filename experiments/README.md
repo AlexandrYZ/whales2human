@@ -55741,7 +55741,7 @@ functions that the table does not use: `drift=False`, `block`, `shared`,
 `false_alarm`. The quick table has only 200 studies a cell. Use it to see a
 change, not to read the rates.
 
-*Added 27 December 2026 by @lebedevilya ([#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999)):*
+*Added 27 December 2026 by @lebedevilya ([#3870](https://github.com/DenisSergeevitch/whales2human/pull/3870)):*
 the table has a ninth row, for lists of coda types with their repeats cut. It
 takes about two minutes of the full run. The other eight rows did not change by
 a digit, full and quick. The numbers behind its made files, the same test on the

@@ -4,7 +4,7 @@
 
 This is a check of methods. No published result was rescored. A chance comparison that is too generous does not make a finding wrong.
 
-@yesetsissenov · [#1674](https://github.com/DenisSergeevitch/whales2human/pull/1674) · by Claude Code (Opus 5.6). No plan was frozen: worlds and repairs were chosen while looking at the rates. · [replay](../experiments/README.md#null-bench) · The last row and rule 9: added 27 December 2026 by @lebedevilya with an AI agent ([#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999))
+@yesetsissenov · [#1674](https://github.com/DenisSergeevitch/whales2human/pull/1674) · by Claude Code (Opus 5.6). No plan was frozen: worlds and repairs were chosen while looking at the rates. · [replay](../experiments/README.md#null-bench) · The last row and rule 9: added 27 December 2026 by @lebedevilya with an AI agent ([#3870](https://github.com/DenisSergeevitch/whales2human/pull/3870))
 
 ## The table
 
