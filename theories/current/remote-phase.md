@@ -1,7 +1,9 @@
 # Can losing overlapping calls explain the two-second pause?
 
-T-1056 follow-up · @ormeilu with Codex · 27 December 2026 · exploratory
+T-1056 follow-up · [#3704](https://github.com/DenisSergeevitch/whales2human/pull/3704) · @ormeilu with Codex · 27 December 2026 · exploratory
 [Plan](../../experiments/remote-phase/plan.md) (517aa41639) · [Diagnostic](../../experiments/remote-phase/grouping.md) (0cd2c1b) · [Replay](../../experiments/remote-phase/README.md) · [Output](../../experiments/remote-phase/output.txt)
+
+The first plan was committed locally before scoring. The grouping diagnostic was committed after the first search failed and before its own score. Both calculations and the separate recount finished before the first push and draft on 27 December.
 
 **The search failed its controls.** A detector requiring consecutive peaks recovered only one of 196 planted short codas. Even granting perfect separation of interleaved peaks, the loss pattern learned from other recordings made the forecast of real marked returns worse than using recent activity alone. The direction of loss changed between recordings. We still cannot estimate how many actual answers Haifa annotators missed.
 
