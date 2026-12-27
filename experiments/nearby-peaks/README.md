@@ -7,7 +7,10 @@ Combining nearby arrivals removed **35,172 of 248,972 peaks**.
 The pooled change moved by **−0.135 percentage points** (paired
 95% week interval −0.407 to +0.141). The strongest local example
 goes from one active bin before and two after to one before and
-none after, depending on which peak survives.
+none after, depending on which peak survives. A [follow-up bound](certificate.md)
+allows a different decision in every linked group and full direction
+reselection. Even then, all pooled interval endpoints stay inside
+four points on either time grid.
 
 [Question and next test](../../theories/current/nearby-peaks.md) ·
 [Plan](plan.md) · [Numbers and counterexamples](result.txt) ·
@@ -38,7 +41,7 @@ the same weeks and keeping each run's own denominator.
 The pooled four-point decision survived. Omitting the largest
 printed week (81 pairs) gives −1.418 [−3.142, +0.114] after reselection.
 **2022 alone does not pass** either before or after merging on the
-replay (lower ends −4.086 and −4.133). Its printed lower end is
+replay (lower ends −4.086 and −4.133). Its printed lower endpoint is
 −3.760. In 2024 the reselected estimate is −0.443 [−2.752, +1.222].
 These splits are checks on the same observations.
 
@@ -112,7 +115,7 @@ without merging and eleven with merging and reselection. In the
 rise and ties the aligned count. Applying the rule throughout the
 file gives 4 → 5 on the grid and 3 → 4 when aligned.
 
-Two different guarantees are possible on these inputs.
+The initial analysis gives two guarantees on these inputs.
 
 1. **Fixed centres, any nonempty subset per linked group.**
    Join every eligible pair. All 208,493 connected groups must keep
@@ -140,8 +143,10 @@ Two different guarantees are possible on these inputs.
    encloses every point in [−1.791, −0.584] and every interval in
    **[−3.444, +0.902]**. The endpoints need not be attainable together.
 
-Neither guarantee covers arbitrary selective deletions followed by
-reselection, moving the callers, unrounded directions or missing peaks.
+The [post hoc follow-up](certificate.md) combines selective merging
+and reselection. The resulting enclosure on the original grid is
+[−3.654, +1.074]. Moving callers, unrounded directions and missed
+peaks remain outside all three calculations.
 
 ## Can we hear a duplicate?
 
@@ -167,11 +172,13 @@ experiments directory except for these two files. Text uses LF.
 d=$(mktemp -d)
 python3 -IB checks.py
 python3 -IB run.py "$PEAKS" "$d/dates.csv" > "$d/result.txt"
+python3 -IB certify.py "$PEAKS" > "$d/certificate.txt"
+diff -u certificate.txt "$d/certificate.txt"
 diff -u result.txt "$d/result.txt"
 diff -u dates.csv "$d/dates.csv"
 ```
 
-Expect seven tests and empty diffs. For the separate shape check add
+Expect nine tests and empty diffs. For the separate shape check add
 SoundFile 0.14.0. Use the original names, sizes and hashes for the six
 stamps in [sound.py](sound.py) from the [manifest](../slow-listeners/sha256.csv).
 Put those six recordings in `AUDIO`.

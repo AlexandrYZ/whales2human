@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bounds import alternatives, candidates, components, positive
 from compare import clean_pairs, heterogeneous, point, thinning
 from sample import COS8, File, RULES, links, merge
+from enclosure import enclose, gap_range
 
 
 def fixture(t, az=None, starts=(12,)):
@@ -121,6 +122,51 @@ class Checks(unittest.TestCase):
         opts = [("a", {0: (), 1: (1,), 2: (2, 3, 4)}), ("b", {0: (), 1: (0,)})]
         self.assertEqual(positive(-1, opts), (("a", 1), ("b", 0)))
         self.assertIsNone(positive(-3, opts))
+
+    def test_gap_relaxation(self):
+        # Interleaving two required groups can make an invalid path look possible.
+        # The permitted extra paths must never exclude a real one.
+        t = [0, .01, .25, .26, .5, .51, 1.85, 1.86, 3.5]
+        labels = [0, 1, 0, 1, 2, 3, 4, 4, 5]
+        for sizes in ([2, 2, 1, 1, 2, 1], [2, 3, 2, 2, 2, 2]):
+            lo, hi = gap_range(t, labels, sizes)
+            for keep in product((0, 1), repeat=len(t)):
+                lost = Counter(g for j, g in enumerate(labels) if not keep[j])
+                if all(lost[g] < n for g, n in enumerate(sizes)):
+                    d = np.diff([x for x, k in zip(t, keep) if k])
+                    self.assertTrue(lo <= np.count_nonzero((d > .25) & (d < 1.6)) <= hi)
+
+    def test_every_reselection(self):
+        rng = np.random.default_rng(17)
+        rosters, varied = set(), 0
+        for r in range(24):
+            # Two or three competing sectors near the signed-angle seam.
+            angles = rng.choice([-179.9, 179, -172, -166, -162, -154], size=104)
+            angles += rng.uniform(-1.5, 1.5, size=len(angles))
+            t = np.cumsum(rng.choice([.1, .25, .4, .52, .7], size=len(angles))) + 65
+            f = fixture(t, angles, (12, 31))
+            f.aligned += .68
+            indices = rng.choice(len(t), 8, replace=False)
+            sets = components(range(len(t)), zip(indices[::2], indices[1::2]))
+            ids = {i: k for k, g in enumerate(sets) for i in g}
+            m, M, a, b, x, y = enclose(f, ids, list(map(len, sets)), Counter())
+            local = set()
+            for choices in product((-1, 0, 1), repeat=4):
+                keep = f.all.copy()
+                for j, pick in enumerate(choices):
+                    if pick >= 0:
+                        keep[indices[2*j+pick]] = False
+                centres = f.select(keep)
+                rosters.add(tuple(centres))
+                local.add(tuple(centres))
+                self.assertTrue(m <= len(centres)*2 <= M)
+                for at_t, low, high in [(False, a, b), (True, x, y)]:
+                    scores = f.score(keep, centres, at_t)
+                    d = sum(int(s[:, 12:].sum()-s[:, :12].sum()) for s in scores.values())
+                    self.assertTrue(low <= d <= high)
+            varied += len(local) > 1
+        self.assertGreater(len(rosters), 4)
+        self.assertGreater(varied, 0)
 
     def test_ratio_interval(self):
         w = np.array([1, 1, 3])

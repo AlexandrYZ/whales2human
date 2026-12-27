@@ -168,6 +168,11 @@ def heterogeneous(week, scan):
     d = scan[:, :, :, 2] - scan[:, :, :, 1]
     low, high = n.min((1, 2)), n.max((1, 2))
     low_d, high_d = d.min((1, 2)), d.max((1, 2))
+    return envelope(week, low, high, low_d, high_d)
+
+
+def envelope(week, low, high, low_d, high_d):
+    """Give independent file count and D intervals, return an outer weekly band."""
     weeks = np.unique(week[high > 0])
     assert np.array_equal(weeks, np.unique(week[low > 0]))
     table = np.array([[x[week == w].sum() for x in (low, high, low_d, high_d)]

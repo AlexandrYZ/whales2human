@@ -19,6 +19,14 @@ directions again. That stays inside the original four-point margin.
 The prediction of a strict local reversal under this particular
 rule failed.
 
+A [post hoc check](../../experiments/nearby-peaks/certificate.md)
+let every linked group retain any nonempty subset of peaks and
+repeated the direction search. All 95% interval endpoints lie
+between −3.654 and +1.074 points, conditional on these recorded
+rows and directions. Shifting the grid to the printed beginning
+also preserves the pooled decision. On that grid the primary merge
+reverses five cases that keep their exact centre.
+
 ## One direction, two outcomes
 
 Take 12 August 2024 at 13:01:24 UTC, direction −179°. The printed
