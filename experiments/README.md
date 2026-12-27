@@ -63164,6 +63164,18 @@ The first two take about a minute of computing each. The third writes the result
 
 Expect `verdict=HETEROGENEOUS_OR_NULL` (`S19A` focal `T_bout = 10 s` `beta_pooled = -0.046220 [-0.056218, -0.037147]`, `p = 0.0262`, `T_bout = 20 s` `-0.021378` `p = 0.3017`; `S782M` coarse file-count proxy `-0.004919 [-0.020848, +0.006580]`, `p = 0.5601`; `S03` structurally ineligible) and `PASS` from `check.py`, which recounts every value in `results.json`. The planned Dominica conditions are met (`s19a_neg_clear` true) and the Mediterranean ones are not (`s782m_neg_clear` false).
 
+## T-3593 gaps before and after a coda and its length
+
+[Summary](../theories/failed/pre-post-pause-asymmetry.md) · [plan](pre-post-pause-asymmetry/plan.md) · [report](pre-post-pause-asymmetry/report.md) · [results](pre-post-pause-asymmetry/results.json). From the repository root, Python 3.11 or later, standard library only. `--input-root` is the folder with `S19A/` and `S01/`:
+
+```sh
+python3 -I experiments/pre-post-pause-asymmetry/score.py --input-root /path/to/inputs
+python3 -I experiments/pre-post-pause-asymmetry/check.py --input-root /path/to/inputs --self-test
+python3 -I experiments/pre-post-pause-asymmetry/render_report.py
+```
+
+`score.py` checks the SHA-256 of S19A (`17b37605…`) and of the S01 dialogues (`1856c8bf…`) and writes `results.json`. `check.py` is a second program of the same agent. It computes every value of `results.json` again and compares them all. `render_report.py` writes the report and the summary page. Expected: verdict `SYMMETRIC_OR_NULL`, `PASS: every value of results.json came out again (23 runs, ...)`, and with `--self-test` `1890 single changes were all noticed`. Each of the first two takes under a minute.
+
 ## Order and direction of coda types
 
 T-3592. [Plan](coda-transition-irreversibility/plan.md) · [all numbers](coda-transition-irreversibility/report.md) · [result](../theories/failed/coda-transition-irreversibility.md). From the repository root. `$D` holds the folders `S19A`, `S782M`, `S01` and `S02`. Python 3.11+, standard library only.
