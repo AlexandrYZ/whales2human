@@ -141,3 +141,19 @@ Run `python3 -I experiments/clang-reversion/replay.py` from the root.
 Check decisions after deleting events from q onward, including an
 event inserted at q. Independently recount matched windows directly
 from the TSV locators. Keep all attempts and exclusions.
+
+## 27 December clarification before scoring
+
+The shared post mask in step 5 depends on later candidates in the real
+window. Preserve that comparison as a retrospective score only. For a
+forecast available at q, freeze the sham post rate using its own candidates
+and only real candidates strictly before q (include half-second tails).
+Keep recent rates and the measured target unchanged. Apply the same rule
+for a lead to both versions and require both to pass. Check that the
+frozen forecasts as well as assignments survive truncation. For the
+unmasked diagnostic both versions coincide.
+
+Rising means last ten exceeds first ten on the matching counts.
+Use half-even rounding on exact millidegrees, including circular
+midpoints in [−180°,180°). Use exact rate arithmetic for sign ties.
+For date signs test a negative residual and a positive gain separately.
