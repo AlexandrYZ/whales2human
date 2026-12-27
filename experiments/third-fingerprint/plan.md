@@ -177,3 +177,30 @@ Check these examples directly and test two objections.
    readings above 2.72 ms, and no extra overlapping row on either
    receiver. Conditions fixed before these further counts. No
    substitution of another case into the original four.
+
+## 27 December 2026 · Trace the two exploratory leads
+
+The two synthetic passes both include shared marks. Of 35 raw triples,
+10 passed the robust gap, five also had three readings near each median
+and only 363–365 and 1361/1363/1364 also had all six flanks. A separate
+recount found that both lose their common time after trimming, and each
+uses a low median, including 1.6917 against 3.3583 ms on 078a. This
+motivates the following diagnostics after seeing those outcomes.
+
+Print the raw, screened and trimmed common margins for those two and
+all original targets, extra intersecting rows, count of marks near other
+rows per series, signed robust gap with 10 ms or interior marks and
+the effect of removing low readings. Test simply doubling each median
+at or below 2.72 ms, one at a time, reporting distance to the closest
+other unmodified median. This is a possible half-period artifact, not
+a correction. For each of the five robust and supported raw triples
+and seven such control triples also count persistence as above with
+two extra requirements. Each of the six flanking series must itself
+contain three readings within 0.05 ms of the candidate's median as
+well as a median within 0.05 ms. Never reuse a series or both views
+of any non-part >=4 match among the six. In controls define flanks
+on each candidate's own tag relative to the union of both original
+series on that tag, including the omitted one. Before and after use
+the same 30 s boundary and block as before. Report the full count,
+and give line witnesses for passes. These are diagnostics on selected
+examples and cannot establish the sensitivity of the added conditions.
