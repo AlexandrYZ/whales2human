@@ -75,6 +75,17 @@ Repeated views and donations remain possible.
 | True planted buzz / real buzz | 9/11 | 1.249 | 1.192–1.344 |
 | True planted call / true planted buzz | 4/11 | 0.948 | 0.912–0.994 |
 
+**The target 1.20 remains unresolved.** The omission range measures
+sensitivity to one day. It is not a confidence interval. Following
+[@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3805#issuecomment-8123075056),
+we used the 11 printed station-day log contrasts in
+[the output](../../experiments/before-last-gaps/result.txt).
+Their mean is .047135 and sample SD .556735. Exponentiating
+mean ± 2.228139 SD / sqrt(11) gives **0.721 to 1.524**. This
+post hoc 95% t interval assumes independent, approximately normal
+day differences. Shared donors or encounters could invalidate it.
+It includes both no difference and the proposed increase.
+
 Of all 2,048 station-day sign choices, 802 give a difference at least
 as large as observed for the main contrast. This is a reference under
 symmetric independent day differences. Selection and shared donors
