@@ -63,6 +63,15 @@ They used the seeds 351400 to 351463 and 351500 to 351531. `clocks.py` gives the
 - Which marks are beats is told by our fit, and it sees the whole train.
 - A limit from 64 sets is good to about 0.1 ms.
 
+## Changes
+
+**27 December 2026, 08:10 UTC: what `kept` assumes, and a fifth clock.** After a [question by the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/3811#pullrequestreview-6520024587). The sets of the four clocks in which every whale pushes were done and read (limits of 1.0, 1.2, 1.4 and 2.1 ms). Those for the nearest whale were being made. No set of the fifth clock with these seeds had been made.
+
+- **`kept` hears less than `beats`, but it does not know less.** Its last beat is always one that our list has. The length is the one that `beats` has there: the middle one of the last seven lengths of our fit. The fit bridges up to two missing clicks and shares the gap out among the beats. So this listener still knows where a beat is missing, and the estimated lengths of such beats count among its seven. 13% of all beats are missing in this way (121,869 of 915,771).
+- **Short histories.** After a gap that the fit does not bridge, a run of beats begins anew. In `beats` and `kept` its second beat goes by one length, the third by the middle of two, and so on up to seven. 37% of the beats of `kept` have a length from fewer than seven. The first beat of a run has none and pushes nobody (8%). In `marks` a mark needs seven gaps before it, whatever lies in them. If the middle one is not between 0.2 and 2.5 s, it pushes nobody.
+- **`gaps` does without this help.** The last beat that our list has, and the middle one of the seven gaps before it between such beats, with the same limits. A missing beat then makes one double gap. Only which marks are beats and which are strays still comes from our fit. All rules above hold for this clock too. We expect its limit at 1.5 ms if every whale pushes and at 1.8 ms for the nearest.
+- **What we have seen of it.** The set of seed 351400 with 2.2 ms gives 2.0424 ms², where `kept` gives 2.0271 (thinned 1.61 and 1.70). The two clocks have the same length within 5% at 67% of the beats, and it is off by more than 20% at 11%.
+
 ## Commands
 
 Python 3 with numpy and duckdb. FOLDER is a folder of yours, the download is 224 MB.
@@ -70,8 +79,8 @@ Python 3 with numpy and duckdb. FOLDER is a folder of yours, the download is 224
 ```sh
 E=experiments/heard-click
 python3 $E/heard.py fetch FOLDER
-python3 $E/clocks.py plant FOLDER completed:1.1,beats:1.2,kept:1.3,marks:1.8 351600 351663 > all.txt
-python3 $E/clocks.py plant FOLDER completed:1.4,beats:1.5,kept:1.7,marks:2.3 351600 351663 --who nearest > nearest.txt
+python3 $E/clocks.py plant FOLDER completed:1.1,beats:1.2,kept:1.3,marks:1.8,gaps:1.5 351600 351663 > all.txt
+python3 $E/clocks.py plant FOLDER completed:1.4,beats:1.5,kept:1.7,marks:2.3,gaps:1.8 351600 351663 --who nearest > nearest.txt
 python3 $E/clocks.py read all.txt nearest.txt
 ```
 
