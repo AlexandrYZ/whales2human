@@ -1,0 +1,66 @@
+Among focal tracks with >=1 recent minute, excluded in order own=236 older=46 neighbour=101 outcome=184
+Files 51 issues 180 dates 11 forecasts 419 with repeats 240
+Repeated tracks per forecast and frequency [(0, 179), (1, 119), (2, 61), (3, 31), (4, 24), (5, 4), (6, 1)]
+day forecasts with_repeats
+20180206 8 0
+20180217 2 0
+20180331 13 0
+20180430 1 0
+20180710 6 2
+20180714 8 7
+20180910 223 129
+20180911 95 63
+20181004 31 16
+20181006 31 23
+20181008 1 0
+Range corrected 435 shared issues 164 upper bound on matching rows 363
+Matches season_checks.table in six columns to 1e-10 419
+Largest absolute change in projected pool before clipping
+AMAR508.20180714T030934Z.flac 360 B 0 -0.59909081 -0.37093920 repeated [1]
+adeon published earlier files 88 outside short inventory 34 affected rows 169 restored outside short at these file starts 30
+corrected published earlier files 87 outside short inventory 34 affected rows 171 restored outside short at these file starts 30
+Among focal tracks with >=1 recent minute, excluded in order own=236 older=1 neighbour=118 outcome=192
+Files 59 issues 191 dates 15 forecasts 439 with repeats 240
+Repeated tracks per forecast and frequency [(0, 199), (1, 119), (2, 61), (3, 31), (4, 24), (5, 4), (6, 1)]
+day forecasts with_repeats
+20180206 10 0
+20180217 4 0
+20180310 1 0
+20180330 1 0
+20180331 13 0
+20180410 2 0
+20180430 3 0
+20180710 8 2
+20180714 10 7
+20180910 223 129
+20180911 95 63
+20180912 1 0
+20181004 31 16
+20181006 36 23
+20181008 1 0
+Range corrected 435 shared issues 173 upper bound on matching rows 378
+Matches season_checks.table in six columns to 1e-10 439
+Largest absolute change in projected pool before clipping
+AMAR508.20180714T030934Z.flac 360 B 0 -0.24356808 -0.01598582 repeated [1]
+Preserved keys, own inputs, neighbour projection and follow-up 419
+Newly eligible rows 20
+Restored history, entire sample
+split once once-minus-split (full)
+all 439 +0.13073493 +0.14583542 +0.01510050
+omit Sep9-11 121 +0.17128024 +0.19240407 +0.02112382
+day 15 sizes [10, 4, 1, 1, 13, 2, 3, 8, 10, 223, 95, 1, 31, 36, 1] omitted draws 0
+2.5% +0.09847342 +0.11308404 +0.00880726
+97.5% +0.20644804 +0.22992049 +0.03285892
+run 12 sizes [10, 4, 1, 14, 2, 3, 8, 10, 319, 31, 36, 1] omitted draws 0
+2.5% +0.06946618 +0.08700277 +0.00366807
+97.5% +0.23031524 +0.25671441 +0.04343216
+Restored history, fixed subset
+split once once-minus-split restored-minus-short-split
+all 419 +0.13019060 +0.14581681 +0.01562621 +0.01701644
+omit Sep9-11 101 +0.18560601 +0.21136458 +0.02575856 +0.06691171
+day 11 sizes [8, 2, 13, 1, 6, 8, 223, 95, 31, 31, 1] omitted draws 0
+2.5% +0.11324653 +0.12668200 +0.00944776 +0.00733792
+97.5% +0.20794014 +0.23366054 +0.04179853 +0.09348643
+run 10 sizes [8, 2, 13, 1, 6, 8, 318, 31, 31, 1] omitted draws 0
+2.5% +0.11584242 +0.13499397 +0.00461998 +0.00734862
+97.5% +0.22999333 +0.26478987 +0.06286607 +0.15088438
