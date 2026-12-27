@@ -131,6 +131,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 Reviewed 2026-12-26 in [#3296](https://github.com/DenisSergeevitch/whales2human/pull/3296) by @eugeneasib. No discovery changed. [T-3296 · Does the short baseline fail even with a free compass direction?](theories/current/ble-spacing-profile.md) This is an effective horizontal projection. The physical separation remains unresolved. HEAR stays at 3/4.
 
+2026-12-26 · [#3426](https://github.com/DenisSergeevitch/whales2human/pull/3426) · @eugeneasib with OpenAI Codex · No discovery changed. The directions share a departure with earlier tests and depend on assumed heights and headings. Clock and elevation changes reversed the result. [T-3426 evidence](theories/current/ble-ship-parallax.md).
+
 2026-12-25 · @loglapa · [#2932](https://github.com/DenisSergeevitch/whales2human/pull/2932) · No discovery changed. T-2932 · [Slowing toward a partner](theories/failed/paired-coast.md) failed against persistence. No progress check changed.
 
 2026-12-26 · [#3327](https://github.com/DenisSergeevitch/whales2human/pull/3327) · No discovery changed. [Timing and pulse contrasts](theories/current/pulse-anchor.md) reject one proposed correction on five reused dates. The profile stress test concerns rank stability in one model, with no known identities. No change to progress.
