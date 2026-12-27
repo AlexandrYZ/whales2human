@@ -40,6 +40,9 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound/README.md) · [Plan](curvature-bound/plan.md) · [Output](curvature-bound/result.txt). At eight baseline lengths the largest of four hypothetical corrections is below 17.377 m versus a 27.910 m residual even after timing freedom.
 
+
+[T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo/README.md) · [Plan](autec-echo/plan.md) · [Output](autec-echo/result.txt). The path model scored 204.091 versus 120.200 ms in ten minutes and 205.418 versus 301.947 ms in nineteen. It beat 7/19 and 21/24 shifts.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
