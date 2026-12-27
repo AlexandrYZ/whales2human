@@ -46,6 +46,8 @@ A season, a recorder and a deployment are the same thing in these tables. A real
 The last of these has support now: the depths of the recorder of 2018-2019 are under correction, and with the proposed ones its season moves to −0.013 (−0.052 to +0.022). See the next section.
 Without that recorder the two other seasons together give +0.042 (−0.008 to +0.107), on 940 tracks. That interval was added after the score.
 
+**27 December 2026 · [T-3778](../current/track-numbers.md)** reproduced the planned estimate. Applying the later check to the newer releases, 96 of 769 AMAR384 joins have a bearing conflict over 45°. Of these, 25 have a different possible match. The pooled estimate changes little on a fixed subset. For a full update compute pace and depth on the same retracked clicks. The original numbers above refer to the earlier versions.
+
 ## Two corrections that were open at the time
 
 **Found after the score, on 2026-12-25, while this was prepared for publication. No vote.** Both are open pull requests of other contributors. Neither was merged then. Their tables are not copied here. [`after.py`](../../experiments/adeon-updown-pace/after.py) reads them from a folder outside the repository, checks their SHA-256 and runs the rules, constants and seeds of the plan. [Output](../../experiments/adeon-updown-pace/after.txt), [every number](../../experiments/adeon-updown-pace/after.json).
@@ -68,8 +70,6 @@ Without that recorder the two other seasons together give +0.042 (−0.008 to +0
 | Both | +0.009 (−0.034 to +0.064) | +0.034 (+0.002 to +0.070) | .19 | REFUTED |
 
 - **The verdict does not depend on either correction.** Every interval lies inside ±0.10 and holds 0. The planned score stays the result of this page. If #2968 or #2986 changes its table, `after.py` stops at the checksum and these rows must be made again.
-
-**27 December 2026 · [T-3778](../current/track-numbers.md)** reproduced the planned estimate. Applying the later check to the newer releases, 96 of 769 AMAR384 joins have a bearing conflict over 45°. Of these, 25 have a different possible match. The pooled estimate changes little on a fixed subset. For a full update compute pace and depth on the same retracked clicks. The original numbers above refer to the earlier versions.
 - **The odd season was the one with the wrong depths.** With the depths of #2968 no season has an interval that excludes 0. The signs still differ. The spread between seasons that the planned score shows is therefore partly, perhaps mostly, an error of depth and not a change in the whales.
 - **One new lead, weak.** With the depths of #2968, whales going up at 600 m and deeper click 3.6% slower (+0.004 to +0.071), on 82 tracks going up. It is one of eight zone intervals in these tables, it appears only after a correction that is not merged, and it is not a result.
 - **Our intervals may be too narrow, and it does not change the verdict.** [T-2716](../../experiments/day-intervals/README.md) by @cheack, merged on 2026-12-25 after our score, shows that intervals from days drawn again are too narrow when few days carry the weight, and advises to widen them below about 15 equal days. Our days are worth 28.7 equal ones, the seasons alone 6.8, 15.9 and 8.2. So the intervals of single seasons deserve less trust than their width says, and the −0.045 of 2018-2019 is weaker than it looks. For the pooled score the largest factor found in T-2716, 1.68, would give −0.054 to +0.072, and −0.036 to +0.088 with both corrections: still inside ±0.10. In our own blind runs the interval held 0 in 282 of 300 sets, 94%.
@@ -119,6 +119,8 @@ All planned in advance. Point values of Δ.
 | Moving from 0.2 m/s | −0.001 | |
 | Moving from 0.5 m/s | −0.017 | |
 | Interval from 76 whole weeks instead of days | −0.030 to +0.051 | 1,622 |
+
+**27 December 2026 · [T-3780](../../experiments/spacing-depth/README.md)** found a large directional conflict in 59 of the 311 joins in the spacing check. Pulse spacing and depth were measured by different track finders. The main test needs no pulse spacing.
 
 **Depth does the work.** On the same day, without depth, whales going up click 5% faster. Whales going up are deeper (median 522 m against 320 m for whales going down), and deeper whales click faster (median pace 0.65 s above 300 m, 0.57 s at 600 m and deeper, all tracks). With depth in the model the difference is gone. On 49 days with both kinds the raw mean of the whales going up is the faster one on 28 and the slower one on 21.
 No version reaches 0.05 in either direction. The largest, +0.036, drops the level tracks, which the plan kept because they sharpen the values of days and bands.
