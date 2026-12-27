@@ -63305,3 +63305,7 @@ are reductions in absolute error from projecting recent speed in metres.
 Clear denotes five clicks per start on average (including no starts),
 interrupted denotes every other case. Calls counts starts, count uses
 the click weight alone. See the plan for all controls and reruns.
+
+## Matching intervening calls
+
+[T-3860 plan](common-history/plan.md) · [Replay](common-history/README.md) · [Report](../theories/failed/common-history.md). Compare local and paired histories in #3842.
