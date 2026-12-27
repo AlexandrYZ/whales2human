@@ -54,7 +54,7 @@ Every whale stands in [whales.csv](whales.csv), and in [counted.csv](counted.csv
 
 ## The first rule and its controls
 
-**Is it the place, whichever hydrophone hangs there?** Each hydrophone at one place is worth the middle of its recordings. They are put in a row by one number. If the place makes the number, hydrophones of one place stand close together in this row. We measure how close, and then deal out the names of the places by lot, 20,000 times. *Chance* is the share of lots that stand as close or closer ([verdict.txt](verdict.txt), [beside_rules.txt](beside_rules.txt), [limits.txt](limits.txt)).
+**Is it the place, whichever hydrophone hangs there?** Each hydrophone at one place is worth the middle of its recordings. One that was carried to another place counts at both: the 11 of the count are 8 hydrophones. They are put in a row by one number. If the place makes the number, hydrophones of one place stand close together in this row. We measure how close, and then deal out the names of the places by lot, 20,000 times. *Chance* is the share of lots that stand as close or closer ([verdict.txt](verdict.txt), [beside_rules.txt](beside_rules.txt), [limits.txt](limits.txt)).
 
 | Asked | What comes back | The stretch | In plain words |
 | --- | ---: | ---: | --- |
