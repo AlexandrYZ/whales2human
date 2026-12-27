@@ -5391,3 +5391,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-25 · [#2754](https://github.com/DenisSergeevitch/whales2human/pull/2754) · No discovery changed and the progress bar is unchanged. [Do singing fin whales time their notes to each other?](theories/failed/fin-duet.md): the planned test is undecided (the next note moves by up to 0.124 s, p .001, where 0.15 s was needed), and the cause of this small link is unknown. Another species, and nothing about sperm whales follows.
 
+2026-12-27 · @SeiOkami · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) · No discovery changed. [Projected pair motion](theories/current/mauritius-relative-motion.md) found zero matched comparisons after screening 27/422 short and 2/54 ordinary anchors. The coverage audit describes selection of pre-existing image positions in one spent encounter. The progress bar is unchanged.
