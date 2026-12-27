@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4191 · Closing-to-middle interval ratio ln(ICI3 / ICI2) in Mediterranean 4-click codas (S782M) (Exploratory)
+
+[Result](../theories/current/s782m-4click-gap3-vs-gap2-ratio.md) · [plan](s782m-4click-gap3-vs-gap2-ratio/plan.md) · [scorer](s782m-4click-gap3-vs-gap2-ratio/score.py) · [stdlib verifier](s782m-4click-gap3-vs-gap2-ratio/check.py). Reuses pinned `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`, `clean`, 33 `T-3340` duplicates excluded) outside the repository.
+
+```bash
+python3 -I experiments/s782m-4click-gap3-vs-gap2-ratio/score.py --self-test
+python3 -I experiments/s782m-4click-gap3-vs-gap2-ratio/score.py --data-dir "$D" --json-out "$D/t4191.json"
+python3 -I experiments/s782m-4click-gap3-vs-gap2-ratio/check.py --data-dir "$D" --score-json "$D/t4191.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.9117`, `p = 0.0001`), and `CHECK_PASS max_diff=0.000e+00`.
