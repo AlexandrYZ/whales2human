@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+**T-3880 · Tracking a moving direction** · @eugeneasib · [#3880](https://github.com/DenisSergeevitch/whales2human/pull/3880) · The moving sector gave zero false pauses in 2,048 continuous trials. It captured a neighbour in 420 of 512 continuous crossings and missed all 512 planted pauses during crossings. [Report and replay](sector-following/README.md) · [Plan](sector-following/plan.md) · [Output](sector-following/result.txt).
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
