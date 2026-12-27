@@ -1,8 +1,10 @@
 # T-3888 · Do the same two track links survive every instrument check?
 
+**Review update, 27 December 2026.** The single ray pass is outside the three recovered raw wins. Zero joint passes were forced even with separate spacings. The spacing comparison is inconclusive. Checks suggested by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3888#issuecomment-8122857841) and [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3888#pullrequestreview-6521703241). The original plan and numerical outputs are preserved. [Post hoc analysis](../../experiments/joint-minutes/README.md#review-check).
+
 @eugeneasib with OpenAI Codex · [#3888](https://github.com/DenisSergeevitch/whales2human/pull/3888) · Published evidence audit · [Report and replay](../../experiments/joint-minutes/README.md) · [Plan](../../experiments/joint-minutes/plan.md) · [Counts](../../experiments/joint-minutes/result.txt)
 
-Can the same BLE minute satisfy lag, assignment, ray and forecast tests at a common spacing while resisting a reflected-source explanation? Letting each test choose its own spacing should yield more apparent successes than requiring one spacing throughout.
+Can the same BLE minute satisfy lag, assignment, ray and forecast tests at a common spacing while resisting a reflected-source explanation? The proposed comparison of separate and common spacings was uninformative given the disjoint component passes.
 
 **Zero of 17 minutes passed under common or separate spacing choices. At 280 m all three raw forecast winners were among eight recovered assignments. Only row 13 had a feasible ray solution and it was outside the eight. Row 8 passed the continuation screen alone.**
 
