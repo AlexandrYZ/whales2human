@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Looked at after the count, for the page and its details. Nothing here has a vote.
 
-    python3 more.py counted.csv courses.csv hours.csv > more.txt
+    python3 more.py counted.csv courses.csv hours.csv [second_hours.csv] > more.txt
 
 1. Every place and hydrophone, with the range of the middle if the recordings are drawn again
 2. The scatter in four parts (power.py): places, hydrophones of one place, recordings, whales of one recording
@@ -61,9 +61,11 @@ if __name__ == "__main__":
         d, t = [], []
         for q in P: S = [u for u in U if u[0] == q]; [(d.append(abs(M[k][x] - M[k][y])), t.append(abs(when(x[2]) - when(y[2])))) for n, x in enumerate(S) for y in S[n + 1:]]
         d, t = np.array(d), np.array(t); print(f"{name}: " + ", ".join(f"{a} {np.median(d[q]):.2f} ({q.sum()} pairs)" for a, q in (("up to 10 days", t <= 10), ("10 to 60 days", (t > 10) & (t <= 60)), ("60 days to a year", (t > 60) & (t <= 365)), ("over a year", t > 365)) if q.any()))
-    print("\n6. HOW LOUD must a recording be? Loud clicks a minute in the first look, recordings, those with a whale that counts"); H = [(float(r["loud_a_minute"]), f"p_{r['deployment']}_{islands.whale.stamp(r['file'])}", r["place"]) for r in csv.DictReader(open(sys.argv[3]))]; has = {u[2] for u in U}
-    for a, b in ((0, 16), (16, 30), (30, 60), (60, 120), (120, 1e9)): q = [x for v, x, _ in H if a <= v < b]; print(f"   {a:3.0f} to {b:3.0f}: {len(q):3d}, {sum(x in has for x in q):3d}")
-    for q in sorted({x[2] for x in H}): z = [x for _, x, p in H if p == q]; print(f"   {q}: {len(z)} recordings, {sum(x in has for x in z)} with a whale that counts")
+    print("\n6. HOW LOUD must a recording be? Loud clicks a minute when it was chosen, recordings, those with a whale that counts"); has = {u[2] for u in U}
+    for f in sys.argv[3:]:
+        H = [(float(r["loud_a_minute"]), f"p_{r['deployment']}_{islands.whale.stamp(r['file'])}", r["place"]) for r in csv.DictReader(open(f))]; print(f"   {f}")
+        for a, b in ((0, 16), (16, 30), (30, 60), (60, 120), (120, 1e9)): q = [x for v, x, _ in H if a <= v < b]; print(f"   {a:3.0f} to {b:3.0f}: {len(q):3d}, {sum(x in has for x in q):3d}")
+        for q in sorted({x[2] for x in H}): z = [x for _, x, p in H if p == q]; print(f"   {q}: {len(z)} recordings, {sum(x in has for x in z)} with a whale that counts")
     print(f"\n7. FAR FROM THE MIDDLE OF ITS PLACE: {FAR['all_db']:.0f} dB or {FAR['stretch']} and more")
     for p in P:
         S = [u for u in U if u[0] == p]; m = {k: np.median([M[k][u] for u in S]) for k in M}

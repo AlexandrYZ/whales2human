@@ -144,7 +144,7 @@ Tried on made-up files over eight places, with Lambert's law left in and taken o
 
 About 24 hydrophones and 8 sites should have enough recordings. For the stretch no yes is to be expected, because on known sound the places do not differ in it. **So a "not shown" does not say that all places are alike, and rule 2 cannot say that the sonar is useless.** The scatter itself is known from 48 whales only.
 
-**When to stop.** Every recording of the list is read once, all of it, and counted once. A file that cannot be read after three tries is named and left out, and so is a sonar file that is no longer there or holds no strength. No recording and no sonar file is added. If a program fails and has to be mended, the page says what was changed and when. All whales and all numbers go on the page or beside it, whatever they say.
+**When to stop.** Every recording of the list is read once, all of it, and counted once. A file that cannot be read after three tries is named and left out, and so is a sonar file that is no longer there or holds no strength. No recording and no sonar file is added *([recordings were added before the count](#note-a-second-list-of-recordings-by-the-whales-own-echo))*. If a program fails and has to be mended, the page says what was changed and when. All whales and all numbers go on the page or beside it, whatever they say.
 
 ## Commands
 
@@ -191,3 +191,40 @@ What comes back now scatters between places by 6.2 dB (4.8 before), between hydr
 - **The control at 14.5 to 19 ms** was to be a window in which the ground can no longer answer. With a hydrophone at 14.5 m it can answer there, up to 19.3 ms. So [beside_rules.py](beside_rules.py) takes this control only from whales whose first return comes before 12 ms.
 - **[more.py](more.py)** writes the lists for the page: every place with its range, the scatter in its parts, every recording far from its place. It has no vote.
 - **Added 10:39 UTC (126 read):** [sonar.py](sonar.py) now writes the strength of the ground within 100 m and within 500 m of the recorder as well, because the spot of a recorder is known to 100 or 200 m only. They have no vote. Rule 2 takes 250 m, and there the program gives the same numbers as before on the made-up files. No sonar file has been opened.
+
+## Note: a second list of recordings, by the whales' own echo
+
+27 December 2026, 11:07 UTC, before the count, with 470 of the 773 recordings read. **This changes one sentence of the plan: "No recording and no sonar file is added." We add 170 recordings.** No sonar file is added.
+
+**Why.** Only 64 of the 470 hold a line of clicks that the program could follow: 40 of 163 at Pearl and Hermes, 12 of 85 at Kauai, 4 of 52 at Howland, 8 of 170 at Kona. The first look counts the loud clicks of any animal, and at Hawaii most of them do not come from sperm whales. With so few whales the rules could end as "undecided" for want of recordings. **How many lines were followed at each recorder is all that we knew of the new sound when we decided this.** No strength, shape or delay of any echo off the ground had been looked at.
+
+**The guide.** For [T-2639](../../theories/current/pacific-fast-start.md) we had read copies of this network's sound with 10,000 samples a second. In two fixed minutes of every 37.5, if they held 25 clicks or more, that program tried for a line of echoes off the sea surface and gave it a score ([the rule in words](../pacific-fast-start/plan.md), "Echo" and "Line"). Sperm whales make such lines, dolphins hardly.
+
+**The rule** ([second_look.py](second_look.py)). Its limits were set on the known recordings:
+
+1. All minutes with a score of 6 or more and the echo 200 ms or more after the click: 1,734 minutes in 1,594 recordings of 36 of our recorders ([seen.csv](seen.csv)). A long delay means a whale that is deep and not far away.
+2. Out are the recordings of the first list, those from before the first or after the last day on the ground, and those less than two days from any that we had opened at this place at full quality before. Two recorders are not used, Kauai 01 and Pearl and Hermes A 05: their sound drops out again and again, and the edges look like clicks ([T-3086](../who-calls-next/plan.md)). In the first list they stay. This leaves 1,025 minutes in 954 recordings.
+3. Of each such minute we read the 30 s in its middle at full quality and count the clicks of 28 dB or more over the noise, as in the first look ([second_looked.csv](second_looked.csv)). Five minutes run into a rest of the recorder and are not read. No echo is measured.
+4. A recording can be chosen if one of its minutes has five such clicks or more. Each hydrophone at each place gives up to 20, those with the most loud clicks first, each a day or more from the others.
+
+Of the 102 known recordings this rule takes 53. The program follows a line in 35 of them, and 18 hold a whale that counts. In the eight known ones with fewer loud clicks in that minute it follows none.
+
+**What it gives: 170 recordings, 51 GB, from 28 recorders with 22 hydrophones at 9 places** ([second_hours.csv](second_hours.csv), [second_hours.txt](second_hours.txt)). Saipan 41, Kona 37, Pearl and Hermes B north 24 and south 12, Howland 20, Wake east 18 and west 4, Kauai 9, Pearl and Hermes A 5. Samoa has none, because T-2639 did not read it that way.
+
+**How the two lists are counted.** The second list is read by the same program, once, all of it. Then both are counted as one, with the same limits, rules and judge, and in the same order of work. 82 of the 170 lie less than a day from a recording of the first list by the same hydrophone. If both hold a whale that counts, the one of the second list is left out (`second_look.py join`). **The first list alone is counted beside it, and the page says where the two differ.** There is no third list.
+
+**Also added, all without a vote:**
+
+- [depths.py](depths.py), [depths.txt](depths.txt): how the depth and the slope at each recorder were taken from the soundings of ships.
+- [laid_in_here.py](laid_in_here.py): echoes of known strength laid into the clicks of island whales. What does the program give back?
+- [recordings.py](recordings.py) and [more.py](more.py) take both lists.
+
+**A small fault of the first look:** where a piece ends in the middle of a FLAC frame, the decoder can leave noise in the last part, and it was counted as loud clicks. We checked every eighth recording of the first list, 97 in all. One had got into the list that way. It costs a reading and changes no number.
+
+    python3 second_look.py seen.csv second_looked.csv 3
+    python3 second_look.py choose second_looked.csv second_hours.csv > second_hours.txt
+    python3 read_islands.py second_hours.csv SETS 4
+    python3 who_counts.py whales.csv minutes.csv beside.csv all.csv
+    python3 second_look.py join all.csv second_hours.csv counted.csv counted_first.csv
+    python3 verdict.py counted.csv sonar.csv > verdict.txt
+    python3 verdict.py counted_first.csv sonar.csv > verdict_first.txt
