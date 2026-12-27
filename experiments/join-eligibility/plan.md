@@ -152,3 +152,38 @@ the bounds by another optimization or full enumeration on small sets.
 
     python3 -I experiments/join-eligibility/run.py "$D"
     python3 -I experiments/join-eligibility/check.py "$D"
+
+## Follow-up after scoring the unconstrained bounds, 27 December
+
+Opening the waits gave +0.08125676 nats against +0.06031534 using
+any A click. Fixing all 1,308 events and allowing arbitrary competitor
+choices yielded a minimum of −0.03476283. That calculation permits
+a scored wait to disappear as a competitor before its own event. It
+therefore does **not** show that any coherent selection can reverse the
+gain. We also saw the counts of added events per tag (0 to 82).
+
+Before testing the stronger constraint, require a scored wait to remain
+in every other set on its tag up to and including its event. Fix weights
+at the open-panel fits. Analyze two allowed selections.
+
+1. Keep all events. At each event require all original competitors and
+   every open competitor whose own wait ends in an event. Let all
+   remaining competitors enter or leave independently. This remains
+   conservative because decisions on these unscored waits can vary
+   between events.
+2. Decide once per tag whether to restore **all** its additional events
+   or none. This models a change in which recorder views to trust.
+   If all, use the bounds above. If none, require the original event
+   waits and original competitors at each retained event. All remaining
+   entries, even an unscored wait that could have an event on the full
+   table, can vary independently. For each possible retained event count,
+   record the minimum and maximum total gains over the two choices for
+   each successive tag. Divide by the final counts, take the extrema
+   over counts and list the tags attaining the minimum. Do this both
+   with and without the largest date, omitting it from training as well.
+
+A minimum above zero rules out a reversal under that relaxation. A
+minimum ≤0 is inconclusive about coherent selection. No inference for
+choosing events individually. Check the tag calculation by summing
+independent tag minima at a trial gain and bisecting the zero. Retain
+the unconstrained results. No refitting for selection choices.
