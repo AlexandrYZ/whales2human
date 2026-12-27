@@ -216,6 +216,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T02 · Trio pacing](trio-metronome.md) | Test calibrated clocks on new localized trios. |
 | [T-3208 · Stereo spectral tilt across marked clicks](stereo-tilt-locality.md) · @SeiOkami [#3208](https://github.com/DenisSergeevitch/whales2human/pull/3208) | One reused tag date gave 1.0714 vs 1.7076 dB spectral-tilt error on 836 targets. Bring time-matched donors in calibrated continuous stereo with localized sources across separate deployments. |
 | [T-2644 · Double gaps in the Gulf](gulf-midpoint.md) | Only 2 and 10 doubles qualified. Check for faint pulses on synchronized channels with independent direction estimates. |
 | [T-3377 · Fading peaks and missed beats](fade-warning.md) | Two winters gave opposite estimates. Check direct arrivals on other synchronized channels, blind to fades. |
