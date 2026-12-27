@@ -59771,11 +59771,13 @@ python3 -I $N/test_sort.py                      # nine made-up commands with a k
 
 Expect `Each line stands in the output of its command and each sentence on its page` from the first, `So 312 of 468 (283 to 336)` with `turned: 77`, `family: 53` and `all: 51` from the second, `two whales: 125 commands on 68 pages. 63 the moment, 17 the exchange, 15 the family or less, 30 not clear` from the third, and nine lines without an error from the last.
 
-**Your own program** on 20 tables without answers. D is a folder with S19A or S01 in it, under any name:
+**Your own program** on 20 tables without answers. D is a folder with S19A in it, and S01 if your program uses it, under any name. Your command comes after the two dashes. This one is [T-1560](../theories/current/agreement-scale.md):
 
 ```sh
-python3 experiments/no-answer/own.py D -- python3 -I experiments/mine/score.py D
+python3 experiments/no-answer/own.py "$D" -- python3 -O -I experiments/agreement_scale.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
 ```
+
+Expect `yes on 12 of 20` for `moment over other days` and `yes on  4 of 20` for `moment over episode`. `-O` leaves out its assert statements, which refuse a changed table.
 
 **All of it** takes about 98 hours of one core, and up to 900 MB for each of the jobs. macOS only, because [rerun.py](../tools/rerun.py) shuts the programs in with `sandbox-exec`. They need numpy, pandas, scipy, xlrd, openpyxl, scikit-learn, soundfile, rdata, duckdb, matplotlib and pygeomag. ORIGINALS is a folder of yours with the published files that [inputs.csv](no-answer/inputs.csv) names by their SHA-256. What is missing there is listed, and the commands that need it are counted as lacking a file.
 

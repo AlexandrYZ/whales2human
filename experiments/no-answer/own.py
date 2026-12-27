@@ -91,8 +91,13 @@ def main():
 
         def word(w, base):
             head, eq, tail = w.rpartition("=") if w.startswith("-") else ("", "", w)
-            p = Path(tail).resolve() if tail else None
-            return f"{head}{eq}{base / p.relative_to(folder)}" if p and (p == folder or folder in p.parents) and p.exists() else w
+            if tail and Path(tail).exists():
+                full = Path(os.path.abspath(tail))
+                for p in full, full.parent.resolve() / full.name:   # as typed first, because a file in D can be a link to another place
+                    for root in Path(os.path.abspath(mine[0])), folder:
+                        if p == root or root in p.parents:
+                            return f"{head}{eq}{base / p.relative_to(root)}"
+            return w
 
         def go(name, wrote=()):
             base = folder if name in ("plain", "again") else Path(tmp, "in", name)

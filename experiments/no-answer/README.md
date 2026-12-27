@@ -73,7 +73,7 @@ Each command counts with the one of its published yes that the fewest tables mat
 
 ## Check your own program
 
-One command, before you believe a score. It works for every program that reads S19A or S01 from a folder:
+One command, before you believe a score. It works for every program that reads S19A or S01 from a folder. S19A has to be there in any case, because it names the families:
 
 ```sh
 python3 experiments/no-answer/own.py "$D" -- python3 -I experiments/mine/score.py "$D"
