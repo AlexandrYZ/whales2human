@@ -62669,3 +62669,6 @@ python3 -I experiments/hear_new_survey_posthoc3.py --dominica $D/S01/DominicaCod
 
 Expect coverage 0.7588 (0.6998–0.8131) on 6,181 codas and 57 dates, random rhythm 0.0218 and `VERDICT BROKEN`; the recount prints `P1 False P2 True P3 True -> BROKEN`. The three post hoc outputs do not change the verdict. The last one runs `coda_1386.py` unchanged and prints `T-1386 gate: 4441 inside` (0.8097 of 5,485 rows, 0.7185 of all 6,181), the split by file name (0.7604 and 0.7586), the 2018 rows (0.8012), other radii, and the misses in two parts: 721 on duration, 675 on rhythm.
 
+## T-3818 · Four paired foraging forecasts
+
+[#3818](https://github.com/DenisSergeevitch/whales2human/pull/3818) · [Frozen plan](paired-foraging-four/plan.md) · [Decision note](paired-foraging-four/decisions.md) · [Report and exact replay commands](../theories/failed/paired-foraging-four.md#reproduce) · [Input digest](paired-foraging-four/inputs.sha256) · [Scorer](paired-foraging-four/score.py) · [Independent check](paired-foraging-four/check.py) · [Aggregate results](paired-foraging-four/results.json). Expected date counts 179/295, 53/95, 115/205, 138/264. All four fail the cross-date criterion; no source rows or positions included.

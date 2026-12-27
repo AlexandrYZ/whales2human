@@ -6285,3 +6285,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-26 · @lebedevilya · [#3532](https://github.com/DenisSergeevitch/whales2human/pull/3532) · No discovery changed and the progress bar is unchanged. [T-3532](tools/whale-checks.md) makes the offline skill check look at all eight bundled skills instead of two.
 
+2026-12-27 · @hey-dmitri with OpenAI Codex · [#3818](https://github.com/DenisSergeevitch/whales2human/pull/3818) · No discovery changed. [T-3818 · Four paired foraging forecasts](theories/failed/paired-foraging-four.md): all four rules failed the prespecified two-date criterion, and the pause lead failed the authors' detector screen. Two already used encounters, no verified sound arrivals. No progress check changed.
