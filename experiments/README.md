@@ -59531,6 +59531,14 @@ Expect `heard.csv` with SHA-256 `59ece712bd88edb67a5e333f572c84eb97a1cdd9f204f13
 
 ## T-2642 Largest hidden effect
 
+[Reversed coda counts and shallow stays](surface-order/) · [plan](surface-order/plan.md) · [date results](surface-order/output.txt). The only opposite orders share a coda. No comparison survives separation on one tag. Use the same S19A table as below and only the 15 S06 v2 files listed by the first command.
+
+```sh
+python3 -I experiments/surface-order/score.py "$D" --files
+python3 -I experiments/surface-order/score.py "$D"
+python3 -I experiments/surface-order/check.py "$D"
+```
+
 [Wearer calling history audit](departure-own-history/) · [plan](departure-own-history/plan.md) · [date results](departure-own-history/output.txt) · [#3087](https://github.com/DenisSergeevitch/whales2human/pull/3087). With the same 22 tags, matching recent own calls raises the departure rate ratio's upper limit from 0.72 to 4.75. Use the table as `$D/retag.csv` with Python 3.11+, NumPy and SciPy.
 
 ```sh
