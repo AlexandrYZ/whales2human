@@ -1,5 +1,11 @@
 # Reproduce the findings
 
+[T-3757 · Short returns](short-path/README.md) · S04 audio and worksheets, delayed paths, matched substitutions and second-click errors.
+
+[T-486 · Does a third voice return when the other two grow more alike?](../theories/current/pair-narrowing.md#replay) · [Plan](pair-narrowing/plan.md) · [Score](pair-narrowing/score.py) · [Independent count](pair-narrowing/check.py). On S19A expect 47 resolved starts in 55 forecasts and 13 changed probabilities on one day.
+
+[T-1074 · Overdue returns](../theories/current/overdue-repeat.md#limits-and-replay) · [Plan](overdue-repeat/plan.md) · [Scores](overdue-repeat/result.txt) · [Recount](overdue-repeat/recount.txt). Expect 38 issues and 93 planted false skips, 28 passing both slot checks.
+
 [T-3747 · Recorder drift and two-track forecasts](../theories/current/flank-yaw.md#replay) · [Plan](flank-yaw/plan.md) · [Audit](flank-yaw/audit.py) · [Independent count](flank-yaw/check.py). On 85 measured directions the first error cap allowing +0.010 on the 0.1° grid was 0.5° per minute.
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
@@ -10564,6 +10570,17 @@ recover all 232 scored and 58 withheld decisions.
 `python3 -I experiments/extra-deadline/score.py CSV --rows` and
 `python3 -I experiments/extra-deadline/check.py CSV` give 1/12 late
 versus 81/427 and Brier .133955 rising to .134413.
+
+## Early warning of an extra click
+
+[T02 · Timing and misses](../theories/failed/early-extension.md) · [Plan](early-extension/plan.md).
+With the pinned S19A CSV and Python 3.10+, expect 2 advance warnings among
+14 early starts, 889 warnings on 1,238 openings and 818 B scores.
+
+```sh
+python3 -I experiments/early-extension/score.py CSV --rows
+python3 -I experiments/early-extension/check.py CSV
+```
 
 ## T-1217 · Opening change and vertical speed
 
@@ -53372,6 +53389,10 @@ python3 -I experiments/birth_specificity.py "$HOME/whales2human-inputs" --out /t
 ```
 
 Expect `5,727` usable S05 calls (`625` in the delivery window, `723` excluded by the two-minute buffer, `4,379` in other retained phases), `2,746` deduplicated S01 calls across the seven development dates (after removing `270` cross-tag duplicates), `760` comparison rows written to `--out`, and `0` of `40` rules passing the specificity criteria (best supported rule: W03 split five with `177/625` delivery hits, `10.06%` equal-date S01 flag rate, `2.77%` modeled PPV at 1% prevalence).
+
+## Finding two tags without clocks
+
+[T-1514 search, checks and replay](nor-control/README.md) · 19 Norwegian lists, one known double deployment missed.
 
 ## Two tags, one lag
 
