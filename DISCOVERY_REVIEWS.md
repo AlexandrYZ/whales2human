@@ -2701,9 +2701,7 @@ Reviewed 2026-12-26 in [#3249](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#2167](https://github.com/DenisSergeevitch/whales2human/pull/2167). No discovery changed. [T-2167](theories/failed/id-partitionrisk.md) Remote missed both the error and false split limits.*
 
-*Reviewed 2026-12-26 in [#3455](https://github.com/DenisSergeevitch/whales2human/pull/3455). Clean replay of #2262. No discovery changed. [T-2262](theories/failed/id-gapcount.md) Only seconds with one to twelve entries were tested. Unmarked intervals and actual caller counts are outside this comparison.*
-
-*Reviewed 2026-12-26 in [#3455](https://github.com/DenisSergeevitch/whales2human/pull/3455). Clean replay of #2268. No discovery changed. [T-2268](theories/failed/id-gridphase.md) Both grids require one to twelve entries and real filter context. Shared marks and audio make the grids dependent.*
+*Reviewed 2026-12-26 by @alitsvin in [#3455](https://github.com/DenisSergeevitch/whales2human/pull/3455). No discovery changed. The replay confirmed higher Remote count error than a constant three in [T-2262](theories/failed/id-gapcount.md) and sensitivity to the counting grid in [T-2268](theories/failed/id-gridphase.md). Both checks used the same marked recordings.*
 
 *Reviewed 2026-12-23 in [#2196](https://github.com/DenisSergeevitch/whales2human/pull/2196). No discovery changed. [T-2196](theories/failed/id-trackrepeat.md) Eighth-mark availability excluded every S07 single-row error and the Remote gain depended on one file.*
 
