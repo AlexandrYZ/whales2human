@@ -46,6 +46,8 @@ closing score above is unchanged.
 
 ## Local reciprocal timing
 
+[Separate pressure traces](../failed/which-side.md) on 1 April gave the presumed listener the larger contribution to increased vertical closing speed in 3 of 9 windows. Repeating the previous movement pattern predicted the outcome in 6. No window fixes the three-dimensional winner without a bound on horizontal motion.
+
 **Reciprocal timing check, [#3004](https://github.com/DenisSergeevitch/whales2human/pull/3004) (@SeiOkami).** Two-way local interpolation gave −0.074 m in the one April 1 comparison supported by pulse intervals on both tags. The timing bounds [−3.204, +3.056] m include zero and the six lags fit a constant common-source path. Local interpolation removes affine drift from this acoustic proxy. Direct arrivals and inter-animal movement remain unmeasured. [Method and replay](../../experiments/recheck-reciprocal-range/README.md)
 
 ## Idea
