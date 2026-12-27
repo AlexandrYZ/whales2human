@@ -180,8 +180,8 @@ def select(tags, day, offset):
     return cases
 
 
-def shift(base, sign):
-    return max(0, min(15, base + sign/2))
+def shift(base, sign, step=0.5):
+    return max(0, min(15, base + sign*step))
 
 
 def predict(x, train, both):
@@ -229,6 +229,31 @@ def rotations(rows):
     return sum(v >= values[0]-1e-10 for v in values), len(values)
 
 
+def secondary(rows):
+    """Outcome-dependent checks in checks.md, never used to choose the forecast."""
+    data = [(r.context, r.case.x.sign, r.case.y) for r in rows]
+    cuts = sorted({0, 15} | {15-c if s > 0 else c for c, s, y in data if s})
+    steps = cuts.copy()
+    for left, right in pairwise(cuts):
+        # On this interval, only still-moving predictions contribute slope.
+        moving = [s*(y-c) for c, s, y in data if s and 0 < c+s*(left+right)/2 < 15]
+        if moving and left < fmean(moving) < right:
+            steps.append(fmean(moving))
+    print("best MSE, step", min((fmean(error(y, shift(c, s, step)) for c, s, y in data),
+                                 step) for step in steps))
+    for sign in (-1, 1):
+        sub = [r for r in rows if r.case.x.sign == sign]
+        if sub:
+            print("sign, N, wins, context, updated", sign, len(sub),
+                  sum(r.saving(r.case.y) > 0 for r in sub),
+                  fmean(error(r.case.y, r.context) for r in sub),
+                  fmean(error(r.case.y, shift(r.context, sign)) for r in sub))
+    for label, sub in ((">0", [r for r in rows if r.case.y > 0]),
+                       (">=1", [r for r in rows if r.case.y >= 1]),
+                       (">1", [r for r in rows if r.case.y > 1])):
+        print("delay", label, len(sub), mean_gain(sub))
+
+
 def report(day, offset, test, train, details):
     train = [r for r in train if r.y is not None]
     forecasts = [Forecast(r, predict(r.x, train, False), predict(r.x, train, True)) for r in test]
@@ -259,6 +284,7 @@ def report(day, offset, test, train, details):
     first = {}
     for r in rows:
         first.setdefault(r.case.x.new.key, r)
+    common = [r for r in rows if r.case.x.self_sign is not None]
     for name, sub in (
         ("a", [r for r in rows if r.case.tag.endswith("a")]),
         ("b", [r for r in rows if r.case.tag.endswith("b")]),
@@ -267,9 +293,10 @@ def report(day, offset, test, train, details):
         ("clean", [r for r in rows if r.case.x.clean]),
         ("unique", [r for r in rows if r.case.unique]),
         ("first", list(first.values())),
-        ("common", [r for r in rows if r.case.x.self_sign is not None])):
+        ("common", common)):
         print(name, len(sub), round(mean_gain(sub), 6))
-    print("self", fmean(r.saving(r.case.y, r.case.x.self_sign) for r in sub) if sub else None)
+    print("self", fmean(r.saving(r.case.y, r.case.x.self_sign) for r in common) if common else None)
+    secondary(rows)
     if details:
         for r in forecasts:
             c = r.case
