@@ -22,10 +22,10 @@ SITES = (384, 705)
 
 def verified(folder):
     pins = (BASE / "plan.md").read_text().split("SHA-256\n\n")[1].splitlines()
-    for line in pins:
-        if line.endswith(".parquet"):
-            digest, name = line.split()
-            assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest
+    tables = [line.split() for line in pins if line.endswith(".parquet")]
+    assert len(tables) == 2
+    for digest, name in tables:
+        assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest
     days = HERE.parent / "whale-minutes/days.csv"
     assert (
         hashlib.sha256(days.read_bytes()).hexdigest()
@@ -80,7 +80,7 @@ def panel(folder):
         for letter, left, right in (("x", (x, y), (u, v)), ("y", (y, x), (v, u))):
             yield (
                 f"{i}{letter}",
-                a[:8],
+                a,
                 miss,
                 tuple(map(int, (left[0], right[0]))),
                 views,
@@ -246,16 +246,12 @@ def run(folder):
         *modes,
         "| 384 blank/full | dB705 difference",
     )
-    for key, day, miss, ids, views, order in panel(folder):
+    for key, file, miss, ids, views, order in panel(folder):
+        day = file[:8]
         paths = [tracks(v, k) for v, k in zip(views, order)]
         if key == "5y":
             seven(views, paths)
-        token = (
-            views[0][0],
-            day,
-            ids[0],
-            (HERE / "panel.txt").read_text().splitlines()[int(key[:-1])].split()[0],
-        )
+        token = (file, views[0][0], ids[0])
         if token in seen:
             print(key, "duplicate", ids)
             continue
@@ -266,6 +262,7 @@ def run(folder):
         count = sum(second >= 0)
         f = forecast(b, a)
         assert f == forecast(b[b < 0], a[a < 0])
+        assert f == forecast(np.append(b[b < 0], 0), np.append(a[a < 0], 0))
         prior = b[b < 0]
         skip = beats[0] > prior[-1] + 1.5 * median(np.diff(prior[-4:]))
         lag = ble.clock(prior, second[second < 0])

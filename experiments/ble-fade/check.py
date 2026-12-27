@@ -127,7 +127,8 @@ def main(folder):
     print(
         "track day room_s | in both after end after end+32 | split -120 +120 swap clear | labels before / after"
     )
-    for key, day, _, ids, views, order in run.panel(folder):
+    for key, file, _, ids, views, order in run.panel(folder):
+        day = file[:8]
         name = (HERE / "panel.txt").read_text().splitlines()[int(key[:-1])].split()[1]
         z = views[1][0]
         if (name, z, ids[1]) in seen:
