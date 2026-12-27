@@ -64927,3 +64927,17 @@ diff -ru "$A/results" ../support-output
 ```
 
 Expect four tests, printed post hoc checks by date and speed tolerance, support.csv and ten 2,000-row tables. Slacks are in m/s. Contributions in metres add to L from #3772. The omit columns remove one score only. See the report for the post-score check.
+
+### Mid-water three-ear recovery (`FRAM F5-17`, `[NEW]`)
+
+[Plan](midwater-three-ears/plan.md) · [Results](midwater-three-ears/results.txt) · [Report](../theories/current/midwater-three-ears.md). Re-verifies split integrity, straight-ray `(r, z_w)` path closure (`<= 15 m`), exact McNemar p-values, and `Zone B` vs `Zone C` counts offline from `manifest.csv` and `test_windows.csv` (standard library only):
+
+```sh
+python3 -I experiments/midwater-three-ears/recount.py
+```
+
+Expect `Manifest files: 120 | Split check: PASS | Geometry check: 6/6 PASS` and `ALL CHECKS PASS`. To re-stream the 120 blind Test FLACs from public NOAA GCS (`numpy`, `scipy`, `ffmpeg` required):
+
+```sh
+python3 experiments/midwater-three-ears/score.py
+```
