@@ -6,6 +6,8 @@ T-3556 · [#3824](https://github.com/DenisSergeevitch/whales2human/pull/3824) ·
 
 [Plan](plan.md) · [Code](retrieve.py) · [Counts and omissions](counts.csv) · [Separate replay](double.md)
 
+[Using both paths jointly](joint.md) gave 22 correct and 14 wrong decisions for 232 tracks. Removing the correct continuation yielded 50 substitutes.
+
 ## Why compare against local alternatives?
 
 [@rskvazh's #3412](https://github.com/DenisSergeevitch/whales2human/pull/3412) reports cross-path agreement on clear tracks against other weeks. [@eugeneasib's #3556](../ipi-bandlimit/README.md) tested bandwidth and overlapping rivals in two files. Here we use all 561 rows of the earlier derived table and ask which continuation a spacing rule selects. We have no track endpoints for enforcing overlap. We retain the original reconstruction, selection and dependence between measurements. No fresh holdout or raw audio processing.
