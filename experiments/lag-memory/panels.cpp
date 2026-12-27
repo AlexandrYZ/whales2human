@@ -97,6 +97,7 @@ Result panel(const vector<Block>& blocks,bool print){
     }
     return r;
 }
+#ifndef DIAGNOSTIC
 int main(int argc,char **argv){
     cout<<setprecision(15);
     vector<Block> blocks;
@@ -154,3 +155,4 @@ int main(int argc,char **argv){
         }
     }
 }
+#endif
