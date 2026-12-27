@@ -35,6 +35,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation/README.md) · [Plan](ship-separation/plan.md) · [Output](ship-separation/result.txt). Two sight lines admit identical delays. At three horizontal directions spaced 60° apart the tightest ideal error ceiling across six pairs is 1.705 ms.
 
 
+[T02 · Which click matters most for the March 2 trio?](../theories/current/march-trio-audio.md#replay-and-limits) · [Plan](march-trio-audio/plan.md). No verified match in 1,501 audio files. A single surface reflection still leaves at least 282 ms of overlap. Reassigning click 365.1 makes the timing compatible with two callers.
+
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict/README.md) · [Plan](lag-conflict/plan.md) · [Output](lag-conflict/result.txt). Even a 90 m perturbation falls short of the 117.910 m minimum. In 26 nonreserved bins the largest nearest-pair change was 2.460 ms versus 5.257 ms for farthest pairs.
 
 

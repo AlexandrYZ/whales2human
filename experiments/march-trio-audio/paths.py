@@ -102,21 +102,29 @@ def timing(t, pulse, limit):
     print('T ms', limit*1000, 'possible copies', [(label(i), label(j)) for i, j in edges],
           'max AB/AC/BC/all', [matching(frozenset(i for i in range(15) if i//5 in allowed))
                               for allowed in ((0, 1), (0, 2), (1, 2), (0, 1, 2))])
+    for protect in (False, True):
+        drops(t, pulse, limit, protect)
+
+
+def drops(t, pulse, limit, protect):
     for count in range(7):
         solutions = []
         for dropped in combinations(range(15), count):
+            if protect and 10 in dropped:
+                continue
             kept = [[j for j in range(15) if j//5 == k and j not in dropped] for k in range(3)]
             if min(map(len, kept)) < 3:
                 continue
             if any(t[a[-1]] - t[b[0]] <= limit for a, b in permutations(kept, 2)):
                 solutions.append(dropped)
         if solutions:
-            print('minimum loss', count, 'solutions', [list(map(label, s)) for s in solutions])
+            print('protect 365.1', protect, 'minimum loss', count, 'solutions', [list(map(label, s)) for s in solutions])
             for i in sorted(set().union(*solutions)):
                 prior = [t[i]-s for s in t if s < t[i]]
                 print('removed', label(i), 'nearest prior ms', min(prior)*1000 if prior else None,
                       'IPI minus center ms', pulse[i]-CENTERS[i//5])
-            break
+            return
+    print('protect 365.1', protect, 'no permitted deletion')
 
 
 def regroup(t, pulse, limits):
@@ -147,27 +155,33 @@ def regroup(t, pulse, limits):
             ok &= (use & support[:, k]).sum(axis=1) >= 3
         need = np.minimum.reduce([high[i]-low[j] for i, j in permutations(range(3), 2)])
         costs = (dest != src).sum(axis=1)
+        # Keyed variants let us test which clicks the cheapest repair needs.
+        frozen = support[np.arange(15), src]
+        protected = [('none', np.ones(len(dest), dtype=bool)), ('365.1', dest[:, 10] == 2),
+                     ('all supported', (dest[:, frozen] == src[frozen]).all(axis=1))]
         for limit in limits:
-            for five in (False, True):
-                for band in (False, True):
-                    key = limit, five, band
-                    keep = (need <= limit) & (costs <= best[key])
-                    if five:
-                        keep &= fixed
-                    if band:
-                        keep &= ok
-                    if not keep.any():
-                        continue
-                    cost = int(costs[keep].min())
-                    if cost < best[key]:
-                        best[key] = cost
-                        examples[key] = []
-                    for v in dest[keep & (costs == cost)]:
-                        examples[key].append([(label(i), TRIO[v[i]]) for i in np.flatnonzero(v != src)])
+            for name, mask in protected:
+                for five in (False, True):
+                    for band in (False, True):
+                        key = limit, name, five, band
+                        keep = (need <= limit) & mask & (costs <= best[key])
+                        if five:
+                            keep &= fixed
+                        if band:
+                            keep &= ok
+                        if not keep.any():
+                            continue
+                        cost = int(costs[keep].min())
+                        if cost < best[key]:
+                            best[key] = cost
+                            examples[key] = []
+                        for v in dest[keep & (costs == cost)]:
+                            examples[key].append([(label(i), TRIO[v[i]]) for i in np.flatnonzero(v != src)])
     print('partitions fixed / flexible', nfixed, nfree)
     assert nfixed == 756756
     for key in sorted(best):
-        print('T, fixed, profile, moves, witnesses', key, best[key], examples[key])
+        print('T, protected, fixed, profile, moves, witnesses', key,
+              best[key] if examples[key] else None, examples[key])
 
 
 if __name__ == '__main__':
@@ -177,6 +191,7 @@ if __name__ == '__main__':
     t = np.concatenate([float(rows[i]['TsTo'])+scan.offsets(rows[i]) for i in TRIO])
     pulse = np.array([float(rows[i][f'IPI{j}']) for i in TRIO for j in range(1, 6)])
     assert len(t) == 15
+    print('minimum depth for 365.1 echo', (min(t[10]-s for s in t if s < t[10])-.015)*1435/2/1.0001)
     limits = pressure(root, rows, t)
     for limit in limits:
         timing(t, pulse, limit)

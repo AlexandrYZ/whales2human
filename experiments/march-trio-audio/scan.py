@@ -87,14 +87,17 @@ def distance(peaks, marks):
     return np.minimum(np.abs(pad[j]-marks), np.abs(pad[j-1]-marks))
 
 
-def search(peaks, pattern, tol, duration, bounds=None):
+def search(peaks, pattern, tol, duration, bounds=None, second=None):
     """Score only starts where a hit becomes possible, including the left limit."""
     lo, hi = bounds or (0., duration - pattern.max())
     if hi < lo:
         return None, None
-    left = (peaks[:, None] - pattern.ravel() - tol).ravel()
+    anchors = peaks if second is None else np.r_[peaks, second]
+    left = (anchors[:, None] - pattern.ravel() - tol).ravel()
     t = np.unique(np.r_[lo, left[(left >= lo) & (left <= hi)]])
     hits = distance(peaks, t[:, None, None] + pattern) <= tol + 1e-12
+    if second is not None:
+        hits &= distance(second, t[:, None, None] + pattern) <= tol + 1e-12
     per = hits.sum(axis=2)
     totals = per.sum(axis=1)
     def best(scores):
@@ -179,6 +182,14 @@ def scan(root):
                             passing.add((direction, ms, n))
                         item = (score[0], score[1], -n, -ch, score[2])
                         best[k] = max(item, best.get(k, item))
+        if len(peaks) == 2:
+            for direction, pattern in [('forward', pat), ('reverse', pat.max()-pat)]:
+                if (direction, 3, n) in passing:
+                    _, joint = search(peaks[0], pattern, .003, duration, second=peaks[1])
+                    if joint:
+                        i = mapping.get(n)
+                        left = float(rows[i]['TsTo']) - .5 if i else None
+                        print('joint', direction, n, joint, 'line', i, 'left', left)
     print('formats', formats, 'long enough', eligible, 'channels', chans)
     print('mapped recall', dict(known), 'of', len(mapping), 'without gapped indices', dict(regular), 'of 215')
     for (direction, ms, kind), (total, neg, n, ch, per) in sorted(best.items()):
