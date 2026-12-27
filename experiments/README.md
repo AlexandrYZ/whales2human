@@ -55741,6 +55741,25 @@ functions that the table does not use: `drift=False`, `block`, `shared`,
 `false_alarm`. The quick table has only 200 studies a cell. Use it to see a
 change, not to read the rates.
 
+*Added 27 December 2026 by @lebedevilya ([#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999)):*
+the table has a ninth row, for lists of coda types with their repeats cut. It
+takes about two minutes of the full run. The other eight rows did not change by
+a digit, full and quick. The numbers behind its made files, the same test on the
+real files in random order and the rates by number of files come from a separate
+program. It needs the pinned [S782M](../SOURCES.md#s782m-mediterranean-dialects)
+table as `S782M/data_MedSpermWhales_AnalysedCodas.csv` in `D` and stops on
+any other file:
+
+~~~sh
+python3 experiments/null-bench/measure_types.py    # 10 minutes
+~~~
+
+It keeps rows with `codacontam` `clean` and a `codatype`. A file is one
+`date` and `file`, in the order of `codanum`. The quick table gives 9.5% (6.2
+to 14.4) for the repaired shuffle, the full one 5.8% (4.8 to 6.9). Eight seeds
+of 1,000 studies gave 3.1 to 6.6%, together 4.8%:
+`false_alarm(shuffle_apart, type_files, 1000, seed)` with seeds 1 to 8.
+
 ## Which clicks could have arrived?
 
 [T02 · Timing at a potential listener](../theories/failed/arrival-time.md) · [Plan](arrival-time-plan.md) · [Fixed geometry](arrival-time-fixed.md) · [Sharp boundary](arrival-time-boundary.md)
