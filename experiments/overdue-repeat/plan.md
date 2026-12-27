@@ -148,3 +148,14 @@ Run Python 3.11+ with NumPy and SciPy from the root:
 `python3 -I experiments/overdue-repeat/score.py D`. Print exclusions,
 line-level misses, dates, alternatives and checks. Independently rebuild
 issues, outcomes and hidden-slot counts from source locators.
+
+### Implementation conventions, 2026-12-27 before scoring
+
+Read zero as a missing ICI for quality checks, preserving original listed
+onsets for competition and outcomes. Compare ties across the whole tag.
+Depth samples need to exist for both forecast covariates. Omit a hidden
+row also from competition. Only the latest B before A2 can be hidden
+inside a reconstructed slot without a later B before issue. In the
+screened sensitivity rebuild training, matches and rotations on survivors.
+Movable scores subset predictions after fitting on all eligible training
+groups. Use unrounded distances (binary64), reports to six places.
