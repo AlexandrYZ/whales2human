@@ -115,14 +115,14 @@ def touching(r, bclicks):
                for t in r.clicks())
 
 
-def features(rows, flagged, mode):
+def features(rows, flagged, mode, omit=()):
     a = [r for r in rows if r.role == "0.0"]
     b = [r for r in rows if r.role == "1.0"]
     bc = sorted(t for r in b for t in r.clicks())
     starts = [r.start for r in a]
     ends = sorted(r.reach for r in a if r.complete)
     own = sorted(r.reach for r in b if r.complete and r.line not in flagged)
-    cues = [r.start for r in a if mode!="clean" or not touching(r, bc)]
+    cues = [r.start for r in a if r.line not in omit and (mode!="clean" or not touching(r, bc))]
 
     def at(t):
         if mode == "parent":
@@ -139,7 +139,7 @@ def features(rows, flagged, mode):
     return at
 
 
-def risks(rows, flagged, sign, mode):
+def risks(rows, flagged, sign, mode, omit=()):
     groups = defaultdict(list)
     for r in rows:
         groups[r.tag].append(r._replace(start=sign*r.start))
@@ -148,7 +148,7 @@ def risks(rows, flagged, sign, mode):
         seq.sort(key=lambda r: (r.start,r.line))
         origin = (lambda r: r.start) if mode=="start" else (lambda r: r.reach)
         chart = [(origin(a), a.reach, end, j) for a,end,j in intervals(seq, flagged, counts)]
-        at = features(seq, flagged, mode)
+        at = features(seq, flagged, mode, omit)
         for start, _, end, event in chart:
             if event is None:
                 continue

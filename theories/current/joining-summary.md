@@ -121,6 +121,7 @@ Pages that test whether, when or why two whales start within a second of each ot
 | [T-1081](listener-rule.md) | Does guessing the caller hide it? | Perhaps in part, undetermined |
 | [T-1090](../failed/distant-groups.md) | Between groups kilometres apart? | Not seen on one day |
 | [T-865](lead-placebo.md) | Heard, or not yet heard? | Heard is ahead in 2014–2016, but both go with a start. Later: [range](lead-placebo-interval.md) |
+| [T-3792](mirrored-risk.md) | Would earlier still win if every sequence ran both ways? | Yes, 1.54 on the same 842 starts with equal counts. The comparison moments give later starts more chances. |
 | [T-740](onset-direction.md) | Does an earlier or a later coda tell more? | Depends on the moments compared |
 | [T-1336](off-beat-join.md) | The sound, or the caller's beat? | Not the beat; who follows whom stays open |
 | [T-902](../failed/arrival-order.md) | More starts after a heard coda than before an unheard one? | No, and both are above chance |

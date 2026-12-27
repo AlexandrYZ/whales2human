@@ -19270,6 +19270,15 @@ events change a cue`.
 
 [T-684 length retrieval](../theories/failed/opening-memory.md) uses [opening_memory.py](opening_memory.py) with the pinned S01 dialogue file above. [Timer audit and replay](../theories/failed/opening-memory.md#reproduce-the-follow-up) also use the seven S04 clips and worksheets. The [caller audit](../theories/failed/opening-voice.md#replay) uses those files alone for signed waveform, gain and pulse checks.
 
+## T-3792 · Running the sequence both ways
+
+[Result](../theories/current/mirrored-risk.md) · [Plan](mirrored-risk/plan.md) · [Replay and post hoc checks](mirrored-risk/README.md).
+With `S19A` set to the pinned retagged CSV, NumPy and SciPy, run
+`python3 -I experiments/mirrored-risk/score.py "$S19A"`,
+`python3 -I experiments/mirrored-risk/check.py "$S19A"` and
+`python3 -I experiments/mirrored-risk/stress.py "$S19A"`.
+Expect 842 paired events, 1.539241 pooled and 1.000000 with exact column swaps.
+
 ## FORK crossings
 
 [Plan](fork-onsets-plan.md) · [Report](../theories/failed/fork-onsets.md).
