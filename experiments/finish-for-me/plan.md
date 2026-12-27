@@ -185,3 +185,18 @@ what this can exclude, keep the same pairs and library.
   the second smallest date minimum. Report best case per
   source. Count shortest row and joined lengths. Individual
   examples and these challenges remain descriptive.
+
+## 2026-12-27 · Can the table test the familiar five?
+
+The switches below the cap have no 2+3 or 3+2 partition.
+In three cases deleting a mark produced a match. Both scaled
+matches used two intact fives. Try one deliberately weaker
+reading using the original 219 and 37 changes before the cap:
+A plus just the first k clicks of B may complete a five,
+even if B keeps going. Require k=5−length(A)>=1 and at least
+k clicks in B. Keep every observed gap including the bridge.
+Compare to the S01 two-date rule. Report k, whether B ends
+there and same-count donor expectation as before. For k=1
+only timing can contribute. Report whether the three
+deletion hits share the same unordered input types (S19A guy_coda_type).
+These are descriptions of annotation limits, no new candidate.
