@@ -90,6 +90,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2731](https://github.com/DenisSergeevitch/whales2human/pull/2731). No discovery changed and the progress bar is unchanged. [A sperm whale does not keep its clicks off the echo of the surface](theories/failed/own-echo.md): a planned test on 115 tags, sharp and negative. It concerns one whale and its own echo, not a listener. Revised 2026-12-25: the test counts any later click near the echo, not only the next one as first written. The next click alone gives the same answer.*
 
+2026-12-26 · @weals-theater · [#3379](https://github.com/DenisSergeevitch/whales2human/pull/3379) · No discovery changed. [Smooth one-source examples](theories/current/smooth-source.md) fit selected marks with missing rays on a reused date. They leave caller counts open.
+
 2026-12-26 · [#3321](https://github.com/DenisSergeevitch/whales2human/pull/3321) · No discovery changed. [Cross-view pulse profiles](theories/current/paired-profiles.md) can improve prediction on one reused date without identifying another caller. No change to progress.
 
 *Reviewed 2026-12-24 in [#2573](https://github.com/DenisSergeevitch/whales2human/pull/2573). No discovery changed and the progress bar is unchanged. [Do humpback whales answer each other?](theories/failed/hump-answer.md): a planned vote passed, the planned claim is withdrawn and the callers are unresolved, since loudness is a poor sign of the caller when whales are close.*
@@ -6004,6 +6006,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @ormeilu · [#3369](https://github.com/DenisSergeevitch/whales2human/pull/3369) · No discovery changed. [When shared clicks become visible](theories/current/return-screen.md) shows that all 47 lost warnings relied on the returning row. This audits a screen on reused data and leaves the direct-path finding and listener stage unchanged.
 2026-12-26 · @ormeilu · [#3378](https://github.com/DenisSergeevitch/whales2human/pull/3378) · No discovery changed. [T-3378](theories/failed/count-at-entry.md) found that later marks affect 225 of 991 count choices on reused dates. The visible count missed the forecast target and verifies no listener. The bar is unchanged.
+
+2026-12-26 · @ormeilu · [#3380](https://github.com/DenisSergeevitch/whales2human/pull/3380) · No discovery changed. [A recent minute of clicks](theories/failed/descent-click-forecast.md) raised forecast error on both lists across reused descents. No Listener check passed.
 
 
 2026-12-27 · @loglapa · [#3676](https://github.com/DenisSergeevitch/whales2human/pull/3676) · No discovery changed. [Ascent loss](theories/failed/ascent-loss.md) shows that the apparent ascent gain in #3636 disappears under absolute loss.
