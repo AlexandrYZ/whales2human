@@ -55,3 +55,16 @@ counts for the three previously examined files and the additional
 ones. Any missing or failed file stays in the list. These selected
 replays cannot establish a frequency of reversals in original audio.
 The pooled claim remains restricted to reconstructions.
+
+### Added on 27 December at 08:49 UTC
+
+The exact centre and bits count rose from 95 to 930. The original
+names of the directions are part of that comparison. Before examining
+the bits alone, drop the exact-centre requirement and count equal
+24-bit vectors at the closest centre within 6°. Score missing as
+unrecovered. Compare the two reconstructions on the same original
+opportunities. Count gains, losses, ties and weeks with net gains
+or losses. This lets even a different adjustment of the direction
+label in every case explain a match within that range. Also report
+the comparison restricted to cases matched by both methods. No
+change to the planned score.

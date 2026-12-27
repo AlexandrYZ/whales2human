@@ -78,13 +78,13 @@ def series(out, week):
     return np.column_stack((out.key[keep], np.full(keep.sum(), week), delta[keep]))
 
 
-def scan(files, folder, unit, reverse, compare):
+def scan(files, folder, unit, reverse, compare, reader=readings):
     stats = Counter()
     changes = []
     dates, weeks, flip_dates, flip_weeks = set(), set(), set(), set()
     keys, at_zero, old = set(), [], []
     baseline, literal = np.zeros(3, int), np.zeros(3, int)
-    for f, t, az in readings(files, folder):
+    for f, t, az in reader(files, folder):
         dates.add(f.day)
         weeks.add(f.week)
         out = sweep(f, t, az, unit, reverse)

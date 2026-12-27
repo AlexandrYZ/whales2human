@@ -89,25 +89,32 @@ def activity(counts, starts):
                             prefix[starts + 12] - prefix[starts]))
 
 
-def readings(files, folder):
+def vectors(files, folder):
     year = files[0].year
     # Work only with files that have a qualifying start, even if no listener
     # was printed. Do not condition on a published whale or echo label.
     path = str(folder / f"{year}.parquet")
     data = duckdb.execute("""
-        SELECT recording, second, x, y, up FROM read_parquet(?)
+        SELECT recording, second, x, y, up,
+               abs(sqrt(x*x + y*y + up*up) - 1) < 0.12 AS fits
+        FROM read_parquet(?)
         WHERE recording IN (SELECT unnest(?)) AND loud > 11.8 AND alike > 0.4
-          AND abs(sqrt(x*x + y*y + up*up) - 1) < 0.12
         ORDER BY recording, second
     """, [path, [f.stamp for f in files]]).fetchnumpy()
     stamps, start, size = np.unique(data["recording"], return_index=True,
                                     return_counts=True)
     slices = {s: slice(i, i+n) for s, i, n in zip(stamps, start, size)}
-    a, b = AXES[year]
     for file in files:
         part = slices.get(file.stamp, slice(0, 0))
         t = data["second"][part].astype(float)
         v = np.column_stack([data[k][part] for k in ("x", "y", "up")]).astype(float)
+        yield file, t, v, data["fits"][part]
+
+
+def readings(files, folder):
+    a, b = AXES[files[0].year]
+    for file, t, v, fits in vectors(files, folder):
+        t, v = t[fits], v[fits]
         az = np.rad2deg(np.arctan2(v @ b, v @ a))
         assert np.all(np.isfinite(az)) and np.all(t >= 0)
         keep = np.ones(len(t), dtype=bool)
