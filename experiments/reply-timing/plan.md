@@ -154,3 +154,21 @@ Use Python 3.12, standard library. Run
 `python -I experiments/reply-timing/run.py DATA --cases` with the three
 files above. Check the cutoff by removing later marks. Independently
 rebuild the cases and forecast errors from source before reporting.
+
+## After scoring - 27 December 2026
+
+The aligned model beat base by 1.67% but lost to clock by 10.09%.
+The largest individual gain over base (lines 3294-3297) fell after the
+release flag. Check two explanations without changing the verdict.
+
+1. To isolate the cost of the extra base features, add just one order
+   cost to clock. Refit each of the six alignments on the original folds,
+   keeping the target, penalty and weights unchanged.
+2. To check the impact of questionable attachment, remove every scored
+   case with any I, P, A or Q start at or after the selected release
+   flag minus 30 s. Refit the original models, using only the remaining
+   cases for both training and testing. This checks starts regardless
+   of gap completeness. The planned strict check still uses full ends
+   and keeps the original forecasts.
+
+Both are descriptive checks on outcomes we have seen.
