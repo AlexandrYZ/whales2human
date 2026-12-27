@@ -1,6 +1,6 @@
 # Discovery review history
 
-2026-12-26 · @crimeacs · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · No discovery changed and the progress bar is unchanged. [T-NNNN · Click by click](theories/failed/click-by-click.md) finds no following of the other whale's later gaps on 202 gaps of other days than [T-2332](theories/failed/tempo-news.md) used. Following of .2 or less is not excluded. How much of the shared tempo is the dive stays undecided.
+2026-12-26 · @crimeacs · [#3770](https://github.com/DenisSergeevitch/whales2human/pull/3770) · No discovery changed and the progress bar is unchanged. [T-3770 · Click by click](theories/failed/click-by-click.md) finds no following of the other whale's later gaps on 202 gaps of other days than [T-2332](theories/failed/tempo-news.md) used. Following of .2 or less is not excluded. How much of the shared tempo is the dive stays undecided.
 
 2026-12-26 · @AlexandrYZ · [#3374](https://github.com/DenisSergeevitch/whales2human/pull/3374) · No discovery changed. [T-3374](theories/failed/monterey-ping.md) found one click mark at 596 scheduled pulses in largely quiet recordings. This detector check leaves the busy-minute question open.
 

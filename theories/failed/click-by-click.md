@@ -1,4 +1,4 @@
-# T-NNNN · During a shared coda, does one whale follow the other click by click?
+# T-3770 · During a shared coda, does one whale follow the other click by click?
 
 **No sign of it on new days.** When two whales make the same coda at the same time, their tempos agree from the **first gap**. A later gap that one whale has just heard adds nothing to what the other does next. So the agreement seems to be there when the coda starts, not made while it runs. Weak following, a fifth or less, is not excluded.
 
@@ -6,7 +6,7 @@
 
 *For the next move:* the other whale's tempo tells you the tempo of a coda that starts beside it. Its latest click does not help to time the next one.
 
-2026-12-26 · @crimeacs with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · part A tests a rule fixed on other days, part B is exploratory on reused dates · [Plan, public before the score](https://github.com/crimeacs/whales2human/blob/5ac05013c2/experiments/click-by-click/plan.md), [with later notes](../../experiments/click-by-click/plan.md) · [Output](../../experiments/click-by-click/results.txt) · [Replay](../../experiments/README.md#click-by-click)
+2026-12-26 · @crimeacs with Claude Code · [#3770](https://github.com/DenisSergeevitch/whales2human/pull/3770) · part A tests a rule fixed on other days, part B is exploratory on reused dates · [Plan, public before the score](https://github.com/crimeacs/whales2human/blob/5ac05013c2/experiments/click-by-click/plan.md), [with later notes](../../experiments/click-by-click/plan.md) · [Output](../../experiments/click-by-click/results.txt) · [Replay](../../experiments/README.md#click-by-click)
 
 ## Why this question
 
