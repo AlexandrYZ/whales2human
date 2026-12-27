@@ -4,7 +4,7 @@
 
 **All eight matched comparisons tied.** When the returning role B previously gave a count other than five, it switched to five on 10 of 24 returns after the other role A had reached five clicks (41.7%) and 10 of 29 after other counts (34.5%). That apparent 7.2 percentage point advantage disappears when we compare the same previous count in the same recording section. The matched sample is too sparse to decide whether whales copy.
 
-[Count roles](count-roles.md) found 17 matches versus 12 repeats when only A offered five. That compares two guesses on the same returns. Here we compare **different returns** where B had the same starting point and A offered different counts. Following [count at entry](count-at-entry.md), we hide clicks at and after B's first return click. We include agreements, keep exact prior counts and use one tag per date. This changes the sample. We do not reproduce the 17/12 split.
+[Count roles](count-roles.md) found 17 matches versus 12 repeats when only A offered five. That compares two guesses on the same returns. Here we compare **different returns** where B had the same starting point and A offered different counts. Following [count at entry](https://github.com/DenisSergeevitch/whales2human/pull/3378), we hide clicks at and after B's first return click. We include agreements, keep exact prior counts and use one tag per date. This changes the sample. The 17/12 split was not a replay target.
 
 ## Where the comparison runs out
 
@@ -36,11 +36,11 @@ These are retrospective annotation roles. A can pool whales. Visible counts can 
 
 ## Replay
 
-Use Assayag, Gero, Paradise and Diamant's S19A retagging and, for section repair only, Sharma et al.'s S01 from Project CETI and the Dominica Sperm Whale Project, who collected the recordings. Download retag.csv and dialogues.csv from the [pinned links](../../experiments/count-roles/plan.md#inputs-and-split) outside the checkout. Separate data terms unclear. Both digests checked on read. No manual labels.
+Use Assayag, Gero, Paradise and Diamant's S19A retagging and, for section repair only, Sharma et al.'s S01 from Project CETI and the Dominica Sperm Whale Project, who collected the recordings. Download retag.csv and dialogues.csv from the [pinned links](../../experiments/count-roles/plan.md#inputs-and-split) in DATA outside the checkout. Separate data terms unclear. Both digests checked on read. No manual labels.
 
 ```sh
-python3 -I experiments/visible-five/check.py /tmp/retag.csv --cases
-python3 -I experiments/visible-five/check.py /tmp/retag.csv --restore /tmp/dialogues.csv
+python3 -I experiments/visible-five/check.py DATA/retag.csv --cases
+python3 -I experiments/visible-five/check.py DATA/retag.csv --restore DATA/dialogues.csv
 ```
 
-Expect all rows with 10/24 and 10/29, wins/losses/ties 0/0/8 then 0/0/5. The cases option prints P, A and Q source lines and counts for every eligible return.
+Expect the overall row with 10/24 and 10/29, wins/losses/ties 0/0/8 then 0/0/5. The cases option prints P, A and Q source lines and counts for every eligible return.
