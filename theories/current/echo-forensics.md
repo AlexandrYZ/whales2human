@@ -2,7 +2,7 @@
 
 27 December 2026 · @crimeacs with Claude Code · [#3791](https://github.com/DenisSergeevitch/whales2human/pull/3791) · [Plan](../../experiments/echo-forensics/plan.md) · [Program](../../experiments/echo-forensics/tool/README.md) · [How to use it](../../experiments/echo-forensics/how-to.md) · [Recount and replay](../../experiments/echo-forensics/README.md)
 
-**A tool result, exploratory. The echo of a call can be found in the sound, but its delay is one equation with two unknowns. Alone it gave neither the depth nor the distance of real whales. With the angle of the click it predicted the angle of the echo. On a tag it gives the depth of the tag, whoever calls.**
+**A tool result, exploratory. The echo of a call can be found in the sound, but its delay is one equation with two unknowns. Alone it gave neither the depth nor the distance of real whales. With the angle of the click it predicted the angle of the echo. On a tag it gives the depth when the tagged whale itself calls. When another whale calls it is only a least depth for both.**
 
 That one delay is not enough is known ([Thode 2004](https://doi.org/10.1121/1.1758972), [Tran and others 2014](https://doi.org/10.1121/1.4874601)). New here are only the program and its checks on real whales. All scores below can be replayed from [tables in this repository](../../experiments/echo-forensics/inputs/). The rules were written down before the program, but published after the scores were known, so nobody can verify that. Take all of it as exploratory.
 
@@ -21,16 +21,33 @@ That one delay is not enough is known ([Thode 2004](https://doi.org/10.1121/1.17
 
 **Check 3.** We first reported 11 of 14. That version of the program no longer exists, so the number is withdrawn.
 
-## On a tag the echo tells the depth of the tag
+## On a tag the echo tells the depth only if its wearer calls
 
-@siriusfreak found this in review, and we confirm it. We joined the clips to the call table [S19A](../../SOURCES.md#s19a-retagged-deployment) by their click gaps and compared the delay with the depth of the tag at the same second.
+@siriusfreak found in review that these delays are bound to the depth of the tag. We joined the clips to the call table [S19A](../../SOURCES.md#s19a-retagged-deployment) by their click gaps and compared the delay with the depth of the tag at the same second.
 
 | Clips with an echo credited to | Clips | Depth of the tag within 3% | Smaller | Larger |
 | --- | ---: | ---: | ---: | ---: |
 | the whale with the tag | 5 | 5 | 0 | 0 |
 | another whale | 16 | 10 | 6 | 0 |
 
-A surface echo at the tag cannot show more than the depth of the tag, and shows just that when the caller is right below or close by. So our first table, which called these numbers depths "if the caller carried the recorder", said too much. Clips 1410 to 1417 (143 to 75 ms) are the tagged whale coming up, not the caller. For 8 of the 16 the depth of the tag is a guess: they lie in a gap of 2,778 s (46 minutes) between two meter readings of our table. These are all six smaller ones, and two of the ten matches (`s07_1355`, `1356`). **Without them it is 8 of 8.** So the six say nothing about where the caller was.
+A surface echo heard at the tag can never show more than the depth of the tag. It shows just that when the caller is close to the tag or straight above or below it, and less when the caller is off to the side. By the same geometry (straight rays) it cannot show more than the depth of the caller either. So the delay is **a least depth for both whales**, and the depth of the tag only if the caller carries it.
+
+**Corrected on 27 December after review by @DenisSergeevitch.** We had set the six smaller ones aside, because they lie in a gap of 2,778 s between two readings of our call table. The pressure record of the tag itself ([S06](../../SOURCES.md#s06-depth-and-posture), `sw15_061bprh10.mat`) has no gap. Read directly, for the eight clips in the gap:
+
+| Clip | Depth by the delay, m | Depth of the tag, m | Delay / tag |
+| --- | ---: | ---: | ---: |
+| `s07_1355` | 217.3 | 217.7 | 1.00 |
+| `s07_1356` | 227.9 | 229.3 | .99 |
+| `s07_1370` | 148.6 | 322.5 | .46 |
+| `s07_1371` | 150.1 | 317.8 | .47 |
+| `s07_1377` | 168.5 | 271.1 | .62 |
+| `s07_1378` | 175.3 | 257.6 | .68 |
+| `s07_1385` | 176.1 | 253.8 | .69 |
+| `s07_1386` | 188.3 | 229.1 | .82 |
+
+**The six are really smaller, and "8 of 8" is withdrawn.** A wrong clock does not explain them: it would have to be off by 20 to 98 s, while 5 s already leave only 2 or 3 of the ten matches ([record_depth.py](../../experiments/echo-forensics/tests/record_depth.py)). The repaired and the raw record agree at all these moments.
+
+**A trend of the delay is not the movement of the tag.** From 1370 to 1386 the depth by the delay grows from 149 to 188 m while the tag rises from 323 to 229 m. In clips 1410 to 1417 the delay does follow the tag up, from 110 to 57 m, but we know that from the pressure record and not from the delay. When another whale calls, a changing delay can come from either whale, and without a depth meter nobody can tell which.
 
 Three more clips cannot be joined safely, among them `s07_1284`, whose 202 m would be impossible at 155 to 163 m. Two calls of the table fit it equally well. The next clip, `s07_1285`, has the same delay, 263 ms, at a meter depth of 201.7 m. So perhaps the echo is right and only the join is wrong: a guess from one neighbour.
 

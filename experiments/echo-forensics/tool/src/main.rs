@@ -11,7 +11,7 @@ echo-forensics paths DELAY_MS WATER HEIGHT [SPEED FAR]    what one echo delay ca
 echo-forensics locate LINE_MS BOUNCE_MS WATER HEIGHT [SPEED]  depth and range from a line and the short seabed bounce
 echo-forensics track depth=M [seabed=FILE] [water=FILE | speed=M_S] [far=M] [height=LO-HI] [late=CHANCE] [shared=SHARE] < 't line_ms bounce_ms [angle=DEG:ERR] [echo_angle=DEG:ERR] [range=M:ERR] [depth=M:ERR]'
                                                           where the whale can have been (- = not known). depth: of the microphone's seabed. seabed: rows of distance and depths by direction. water: rows of depth and speed of sound
-echo-forensics tag [water=FILE | speed=M_S] < delays ms     depth of a recorder that rides on the calling whale
+echo-forensics tag [water=FILE | speed=M_S] < delays ms     depth of a recorder that rides on the CALLING whale. If another whale calls it is only a least depth for both whales
 echo-forensics call SOUND [from=MS upto=MS lo=HZ hi=HZ draws=N shift=S curve=1 steady=1] < 'id t1 t2 ...'  id p delay_ms strength_db limit_db click_db: has this call an echo of its own? shift = control: look away from the call
 echo-forensics follow [rate=MS_PER_S gap=S draws=N] < rows of `call ... curve=1` with the time in seconds put in front   group p, then for each call t id delay_ms share_of_limit: calls of ONE whale, linked by how fast it can move
 echo-forensics model DEPTH RANGE WATER HEIGHT [SPEED]      echo delays in ms";

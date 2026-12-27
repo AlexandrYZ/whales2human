@@ -9,7 +9,7 @@ An echo is a second look at the same whale. One echo gives one equation, and dep
 | Recorder | What the surface echo gives |
 | --- | --- |
 | On the calling whale (tag) | The depth of the tag, and so of the caller: `tag` |
-| On another whale | At most the depth of the TAG, and nothing about the caller. In 8 of 8 such clips with a meter reading close by, the delay gave the depth of the tag within 3% |
+| On another whale | Only a least depth, for the tag and for the caller. Of 16 such clips it was within 3% of the depth of the tag in 10 and too shallow in 6, down to less than half |
 | On the seabed, depth known | A curve of places: `track`, then add a fact |
 | Near the surface (boat, towed) | An angle at best, no depth |
 | Place or depth unknown | Only whether there is an echo |
@@ -55,5 +55,5 @@ Read `limits`. The 5/50/95% columns assume that all places are equally likely, a
 - Write the limits, the facts used and what each one rests on.
 - A late copy at a fixed delay is an echo until shown otherwise. Never count it as a second whale or as an answer.
 - Candidates stay candidates. This tool confirms no species and no call.
-- A trend of the delay on a tag is the tag going down or up, whoever calls.
+- A trend of the delay on a tag is its wearer going down or up only if the wearer calls. If another whale calls, either of the two can have moved: we saw the delay grow while the tag was rising.
 - Report failed controls, and calls without an echo, beside the ones found.

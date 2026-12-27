@@ -74,11 +74,10 @@ def meter():
 
 
 def recorder():
-    """The delay in the clips against the meter of the tag that heard them, also for calls of another whale."""
+    """The delay in the clips against the pressure record of the tag that heard them, also for calls of another whale."""
     q = [x for x in rows("recorder-depth.csv") if x["joined"] == "1"]
-    near = [x for x in q if float(x["s_between_meter_readings"]) < 60]
-    for name, k, q in (("the wearer", "1", q), ("another whale", "0", q), ("another whale, meter readings at most a minute apart", "0", near)):
-        v = [float(x["delay_as_recorder_depth_m"]) / float(x["meter_m"]) for x in q if x["wearer_calls"] == k]
+    for name, k in (("the wearer", "1"), ("another whale", "0")):
+        v = [float(x["delay_as_recorder_depth_m"]) / float(x["record_m"]) for x in q if x["wearer_calls"] == k]
         print(f"4 Clips credited to {name}: {len(v)}; delay gives the depth of the tag within 3% in {sum(abs(a - 1) <= .03 for a in v)}, a smaller depth in {sum(a < .97 for a in v)}, a larger one in {sum(a > 1.03 for a in v)}")
 
 

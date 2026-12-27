@@ -4,7 +4,7 @@ What one underwater microphone can say about a whale from echoes. Rust. Only the
     cargo build --release
     echo-forensics call SOUND.flac upto=1500 steady=1 < calls.txt     has this call an echo of its own? one call per row: id, then click times in seconds
     echo-forensics track depth=880 water=water.txt < track.txt        where the whale can have been
-    echo-forensics tag water=water.txt < delays.txt                   depth of the recorder on the tag, whoever calls
+    echo-forensics tag water=water.txt < delays.txt                   depth of a recorder on the CALLING whale; if another whale calls, a least depth for both
     echo-forensics follow < curves.txt                                link the calls of one whale (rows of `call ... curve=1`, time in front)
     echo-forensics verdict < clicks.txt                               each sharp sound: click, echo, machine or undecided
     echo-forensics clicks | count | size | lines | model | locate     `echo-forensics` alone lists them all
