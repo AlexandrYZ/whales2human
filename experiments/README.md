@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3794 · Motion and apparent pulse spacing](moving-bottom/README.md) · [First plan](moving-bottom/plan.md) · [Result](../theories/failed/moving-bottom.md). Test if motion could let a bottom reflection imitate stable pulse spacing and check the estimator with synthetic controls.
+
 [T-3788 · Can one faulty hydrophone explain two apparent trains?](one-bad-ear/README.md) · [First plan](one-bad-ear/plan.md) · [Result](../theories/failed/one-bad-ear.md). Recompute the best local pair and count how many receiver lists must be set aside with a limited emission budget.
 
 **T-3730 · [Which returns change the forecast?](return-reuse/README.md)** · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · [Join and score](return-reuse/audit.py) · [Independent arithmetic](return-reuse/check.py) · [Recording index](return-reuse/views.md).
@@ -61531,6 +61533,36 @@ python3 $E/second.py $D/clicks 2022 2023 2024 VAC2018-506 VAC2018-510 VAC2019-51
 `build` takes half a minute with six processes, makes the published forecasts byte for byte, and says for each recorder how many stay the same when the recording is cut off at their moment, 648 of 648 in all. `second.py` takes any names of [recorders.csv](whale-minutes/recorders.csv). For these six expect +0.304 (−0.047 to +0.654) at Virginia Canyons, which it also calls "Seven other places together" because no other is given, and +0.089 (−0.133 to +0.311) at Northeast Channel. With all 28 away from Blake Escarpment it gives [this](next-way-elsewhere/results/second-score.txt).
 
 In a forecast table `half_minute` is the moment, counted from the start of the recording, and `bearing` the last one of the whale. `last`, `long` and `next` are its drifts over the two and four minutes before and the two after, in degrees a minute. `neighbours` and `older` list bearing:drift of the other whales. The tables hold 10,026 forecasts, of which the score leaves out 1,305 on dates used by T-1254 or T-1522 or shared by two recorders of one place.
+
+## T-3795 Four click tracks
+
+[Result](../theories/failed/pair-drift.md) · [Plan and dates](pair-drift/plan.md)
+· [Recount](pair-drift/checks.md) · [Precision](pair-drift/precision.md)
+· [Input hashes](pair-drift/inputs.sha256)
+
+From the repository root with CPython 3.11 and its standard library.
+The scorer verifies 98 files in [whale-minutes](whale-minutes).
+No audio, fitting or manual selection. Use a fresh directory outside
+the checkout.
+
+```sh
+out=$(mktemp -d)
+python3 -I experiments/pair-drift/score.py --rows "$out/cases.csv"
+python3 -I experiments/pair-drift/check.py --rows "$out/cases.csv"
+python3 -I experiments/pair-drift/precision.py --rows "$out/cases.csv"
+```
+
+Expect `issued 2825 276 97 24` and `BLE 1050 234 88 23 15 8 -0.00685988`.
+The second program rebuilds all 2,825 decisions and checks 8 wins in
+15 blocks with exact tail 1/2. The third gives a possible rounding of
+eight readings that changes two losses, giving 9 wins and gain +.00203.
+Its last two columns give old and possible bearings in hundredths of a degree.
+
+In the local CSV, IDs are within file. Start minute `m` counts from zero.
+`early`, `cue` and `later` give signed changes in tenths of a degree
+for B,C early, A,D early and B,C later. An empty `later` means missing
+follow-up. `gain` is the reduction in squared error from adding the vote.
+`other_time` gives the comparison gain using other times when available.
 
 ## T-3245 Across the recorder
 
