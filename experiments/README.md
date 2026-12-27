@@ -47962,6 +47962,7 @@ Expect 8,359 linked rows and 8,233 comparable predecessor positions on 126 dates
 
 ## Do associated units grow alike
 
+[T-3957 · Coda recurrence and later photo ID](recheck-photo-coda-recurrence/README.md) · [Frozen plan](recheck-photo-coda-recurrence/plan.md). Replay score.py and check.py with the three pinned inputs as shown in the audit. Expect one primary and nine wider mixed forward dates; no Brier fit.
 [Annual co-photography follow-up](annual-photo-dyads/README.md) with replay and independent recount. It tests individual co-photography recurrence after conditioning on monthly sighting margins and encounter roster sizes.
 
 T-1645 · [Page](../theories/current/unit-drift.md) · [association by pair and year](unit-drift/association.csv) · outputs: [association](unit-drift/association.txt), [dates by unit](unit-drift/coverage.txt), [one unit's rhythm after a decade](unit-drift/power.txt), [convergence](unit-drift/convergence_power.txt). As first published, with every date counted: [rhythm](unit-drift/power-dates.txt), [convergence](unit-drift/convergence_power-dates.txt). Feasibility only.
