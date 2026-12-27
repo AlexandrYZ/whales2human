@@ -6,6 +6,8 @@ T-3540 · [#3820](https://github.com/DenisSergeevitch/whales2human/pull/3820) ·
 
 [Plan](plan.md) · [Fit](model.py) · [Date scores](scores.csv) · [Independent score-equation replay](check.md)
 
+[Transfer to eleven other eligible groups](transfer.md) reversed the equal-unit gain. At 0.90 the model made 40 errors in 65 decisions across the additional pairs.
+
 ## What the score measures
 
 We reused @weals-theater's [#3540 roster](../tempo-merge/plan.md). The earlier study asks what order preserves tempo persistence. We ask whether fine timing helps recognize a change of binary role after both selected calls finish. Within each date the selected group fixes coda type and click count. The baseline uses onset separation, both durations and their log difference as [specified](plan.md). The extra feature is the sum of absolute differences between corresponding intervals after dividing each by its own coda duration.
