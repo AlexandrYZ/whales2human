@@ -116,3 +116,21 @@ N[p(1−m)+(1−p)f] with actual, also give full possible range over p.
 Do not assume transfer to other paths, infer prevalence or discount
 the original triples. Independently recount decisions from saved scores,
 check timing arithmetic and verify issue invariance to later audio.
+
+### 27 December, before scoring · #3726
+
+The original 150 ms right edge with 60 ms reserved for the witness
+would censor B after 90 ms. Extend just that edge to +170 ms, keeping
+the same background starts and 300 ms spacing (buffers can overlap).
+Report how many joint decisions also fit the old edge. Apply center
+bounds before 4 ms suppression. Use the complete-file filtered signal
+for background slices. A buffer trial checks background alone at the
+same geometry once. Oracle errors compare picked relative lags with
+rounded per-channel centers minus rounded reference. Check clipping
+only on real recordings. At least one nonpositive gap means reversal
+or tie, at most 2/288 ms fails the clock guard. Earlier history needs
+a full second, otherwise label it missing. For the timing null count
+the next mark of any direction first, then check direction. For a
+cutoff check zero all native samples from the issue time of the first
+eligible A per minute and compare the entire issued prefix. Apart
+from the declared matching lookahead, no future data enter an issue.
