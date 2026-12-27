@@ -52,11 +52,12 @@ def report(label, scenes, pooled=False):
               fmt(0), k, fmt(k-1 if k else None), fmt(k))
 
 
-helper = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).with_name('maps.py')
-scenes = [(d, n, fronts(scores)) for d, n, scores in
-          runpy.run_path(str(helper))['load'](Path(sys.argv[1]))]
-print('weight dates targets pairs action zero budget previous reached')
-report('dates', scenes)
-report('targets', scenes, True)
-for d in sorted({s[0] for s in scenes}):
-    report(f'omit-{d}', [s for s in scenes if s[0] != d])
+if __name__ == "__main__":
+    helper = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).with_name('maps.py')
+    scenes = [(d, n, fronts(scores)) for d, n, scores in
+              runpy.run_path(str(helper))['load'](Path(sys.argv[1]))]
+    print('weight dates targets pairs action zero budget previous reached')
+    report('dates', scenes)
+    report('targets', scenes, True)
+    for d in sorted({s[0] for s in scenes}):
+        report(f'omit-{d}', [s for s in scenes if s[0] != d])
