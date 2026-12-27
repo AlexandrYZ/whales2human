@@ -191,3 +191,17 @@ the key assumption that one point can explain a whole direction group.
    each ceiling back to the target by triangle inequality. Print the
    tightest. Report a fit only with a verified witness. This tests a
    strong one-point reading of groups, not a way to confirm identity.
+
+## After the individual-run check
+
+The full A series failed at 5°. An independent check found that
+[coda lines 699 and 701](../far-groups-codas.csv) alone can contradict
+a single moving point. Project the receiver step onto the normal
+pointing into the first 5° wedge from its edge nearest the second.
+If the two wedges are separated, use the projection lower bound
+on source displacement. Check this same pair on each navigation
+and sound-speed variant. Use the same start-time convention even
+though the lag is a run median. At 8° the full D check straddled 5 km.
+Try the pre-existing near speed test there as well, reporting a
+straddle if still unresolved. For the median side swaps also count
+distant and unrestricted solutions at 2 m/s.
