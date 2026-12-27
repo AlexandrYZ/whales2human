@@ -116,7 +116,7 @@ The pair that dived together is taken to have the mean of the five days here, .4
 | --- | --- | --- |
 | `255b`, `c`, `d` | b went south-southeast, c and d west. That is the whole record with the sonar, our minutes are only the hours before | [T-401](../../../theories/failed/norway-pair-separation.md), read from S164F, Figure 3.12 |
 | `241a`, `b` | parallel tracks to the northwest | [T-401](../../../theories/failed/norway-pair-separation.md), read from S164F, Figure 3.5 |
-| `244a`, `245a` | about 30 km apart | [T-401](../../../theories/failed/norway-pair-separation.md), read from S164F, Figure 3.7 |
+| `244a`, `245a` | their tracks went apart, to about 30 km | [T-401](../../../theories/failed/norway-pair-separation.md), read from S164F, Figure 3.7 |
 | `182a`, `b`, `186a`, `b` | a rough direction for each, from the place of tagging to the place where the tag was found. These days have no vote | [T-401](../../../theories/failed/norway-pair-separation.md), point 1 |
 | `259a`, `b` | we found nothing in words. A map shows both tracks. We have not opened it | S164F, Figure 3.14 |
 | `199a`, `b`, `c` | we found nothing. The one meeting of a and b is told without a course | S95T, p. 124 |
