@@ -61185,6 +61185,8 @@ python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/reta
 
 [Coverage, source links and replay](recheck-adeon-new-track-directional-pace/README.md). The minute-table control paired three scorable newcomers with a false source, below the planned minimum of 15 encounters.
 
+[T-3700 · Rebuild tracks at forecast time](track-at-issue/README.md#replay) · [Plan](track-at-issue/plan.md) · [Output](track-at-issue/results.txt). The full reconstruction matched 18 of 41 opportunities. After cutting detections, nine continuing and no new pairs remained. [One check from sound](track-at-issue/sound.txt).
+
 ## T-3294 Can a turning recorder make whales share a course
 
 [Page](../theories/failed/recorder-turns.md) · [plan](recorder-turns/plan.md) · [program](recorder-turns/turns.py) · [after the score](recorder-turns/after.py)

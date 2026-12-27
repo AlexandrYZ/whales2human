@@ -1,16 +1,20 @@
-# What could the tracker know at the end of the minute?
+# T-3700 · What could the tracker know at the end of the minute?
 
-[Plan before counting](plan.md) · [every decision](results.txt) · [one check from sound](sound.txt) · @ormeilu with Codex, 27 December 2026
+[#3700](https://github.com/DenisSergeevitch/whales2human/pull/3700) · [Plan and later notes](plan.md) · [every decision](results.txt) · [one check from sound](sound.txt) · @ormeilu with Codex, 27 December 2026
 
 At 240 seconds in the recording beginning 26 November 2018 at 08:46:18 UTC, the two continuing tracks survived a cut to the sound. The neighbour's estimated interval changed from **537 to 548 ms**. The forecast using only the resident's history stayed at **449.091 ms**. Including its neighbour moved the forecast from **458.560 to 460.890 ms**. Cutting the detections or cutting the sound gave the same result. Cutting only the finished table missed it.
 
-This is an exploratory availability audit of [T-3234](../recheck-adeon-new-track-directional-pace/README.md). Its question was whether a new track's pace helps predict the next minute of another track's clicks. It also tried two continuing tracks as a comparison. The paper explicitly used retrospective tracks. This audit leaves its error estimates and the [T-3368 depth comparison](../pace-depth-choice/plan.md) alone.
+This is an exploratory availability audit of [T-3234](../recheck-adeon-new-track-directional-pace/README.md). Its question was whether a new track's pace helps predict the next minute of another track's clicks. It also tried two continuing tracks as a comparison. The original analysis explicitly used retrospective tracks. This audit leaves its error estimates and the [T-3368 depth comparison](../pace-depth-choice/plan.md) alone.
+
+The [plan](https://github.com/ormeilu/whales2human/blob/962d671d3f6a5326597aa98271c5b0e45c1711d3/experiments/track-at-issue/plan.md) and [implementation notes](https://github.com/ormeilu/whales2human/blob/00ebfe846397b53865db94ab023409f1a0d0f924/experiments/track-at-issue/plan.md) were committed locally before the first count. Both the main analysis and the later sound check ran **before** the first push and draft. There was no public preregistration.
 
 ## What changed when we took away later detections?
 
 We checked every published opportunity at BLE2018-384 including those with no later pace. Of 1,861 files in both inventories, 148 fell on excluded species days and eight more failed array fit. Of 1,705 remaining, 1,678 had no continuing pair and 1,691 had no new pair. Both rules together gave 41 issues in 37 files. Removing later minute rows changed **0/41** choices or interval inputs.
 
 The public [T-2986 detection file](../../tools/whale-minutes.md) contains rounded directions and levels. We ignored its finished identities and echo labels. Before truncating detections we required a full-file reconstruction to recover the published minute, both track numbers, both first centres and four pace inputs. **23/41 failed** that check. The [ledger](results.txt) prints the original and rebuilt tuples (minute, A, B, centres in seconds, then A current, B current, B prior and B earlier in ms). None of these discrepancies counts as evidence of future dependence. Precision and tracker instability remain possible explanations.
+
+Of the **23 unresolved cases**, 18 were continuing and five were new. Four rebuilt files gave no choice (two of each kind), four changed the chosen minute or pair and one more changed a first centre. The remaining 14 differed only in pace inputs (11 continuing and three new). The cutoff comparison below is conditional on the **18 matches**. It cannot establish an eligibility rate for all 41.
 
 | A | Published | Full replay matched | Same pair at cut | B history usable | Missing next pace among matched |
 | --- | ---: | ---: | ---: | ---: | ---: |
