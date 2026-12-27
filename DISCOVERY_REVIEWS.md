@@ -2,6 +2,8 @@
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
+2026-12-26 · @loglapa · [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) · No discovery changed. T-3559 · [New timing in the latest call](theories/failed/paired-novelty.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
+
 2026-12-26 · @loglapa · [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) · No discovery changed. T-3516 · [Timing and activity interactions](theories/failed/paired-incremental.md) · All forecasts lost to speed alone on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3520](https://github.com/DenisSergeevitch/whales2human/pull/3520) · No discovery changed. T-3520 · [Directional timing corrections](theories/failed/paired-regimes.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
