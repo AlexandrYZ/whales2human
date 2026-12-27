@@ -139,3 +139,22 @@ read at most 40 gaps. Reject an overlength series and exclude training
 calls with intervals touching its entire TsTo through TsTo + Duration
 span expanded by 2 ms at each end. This is the only overlength or
 missing-gap row on these tags. No scores printed or calculated.
+
+### 27 December, after the primary score
+
+119 gave 2/5 concordant at matched posture (3/5 swapped), no comparison
+on 090 or the 091 extension. None of the five crossed zero on a. The
+largest movement toward i on both tags was 8474→8475 and 8569→8570,
++1.377 and +1.098. Only b crossed. The two highest scores on 119a
+also picked out the only two i scores on 119b, both in this run.
+
+Is this one apparent success confined to the first three clicks?
+Keep exactly the same fit rows and test pairs. Compute a separate
+projection by the same rule for positions 4 and 5 together in every
+series (even longer calls), requiring finite positive power there.
+Report the signs and shifts on all five contrasts, the number concordant
+on both sets of positions and whether the same two events still lead
+on both tags (ties fail). A change in the opposite direction on either
+tag contradicts continuation of the selected rise. This is post hoc
+within the same calls, with correlated clicks and whole-call training
+labels. It cannot repair the primary outcome.
