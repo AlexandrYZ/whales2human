@@ -35,7 +35,8 @@ def tell(folder):
     N = rows(folder / "near.csv.gz"); H, E = rows(folder / "rhythm.csv.gz"), rows(folder / "beside.csv.gz"); num = lambda X, k: np.array([float(r[k] or "nan") for r in X]); f = hit(R); x, s, l = num(H, "rhythm"), num(H, "swapped"), num(H, "later"); x[np.isnan(s)] = np.nan; s[np.isnan(x)] = np.nan
     W = np.array([week(r["recording"]) for r in R]); by = [np.flatnonzero(W == w) for w in np.unique(W)]; g = np.random.default_rng(0); draws = [np.concatenate([by[i] for i in g.integers(len(by), size=len(by))]) for _ in range(4000)]; few, noisy, every = num(E, "clicks_all_sides") <= 5, num(E, "noisy_s") >= 10, np.arange(len(R))
     ci = lambda q: "{:.0f} to {:.0f}".format(*(100 * np.nanpercentile([q(d) for d in draws], (2.5, 97.5))))
-    for name, k in (("all", f >= 0), ("not after a noise", ~noisy), ("at most 5 clicks from all sides", few), ("the same, not after a noise", few & ~noisy)):
+    other = num(R, "listeners") > 0; kept = {}
+    for name, k in (("all", f >= 0), ("not after a noise", ~noisy), ("at most 5 clicks from all sides", few), ("the same, not after a noise", few & ~noisy), ("with another followed whale", other), ("without one", ~other)):
         print(f"{name}, {k.sum()}: a faint train before {100 * f[k].mean():.0f}%")
         for what, some in (("12 and 16", COUNT), *((str(q), (q,)) for q in COUNT + TOLD)):
             c, n = np.zeros(len(R)), np.zeros(len(R)); X = [r for r in N if abs(int(r["degrees"])) in some]; i = np.array([at[key(r)] for r in X]); np.add.at(c, i, hit(X)); np.add.at(n, i, 1); back = lambda d: c[d[k[d]]].sum() / n[d[k[d]]].sum()
@@ -45,6 +46,10 @@ def tell(folder):
         print(f"   by rhythm, all finds times the share that is the same whale: {100 * same(every):.0f}% ({ci(same)})")
         h = np.flatnonzero(k & (f > 0)); only = lambda d: same(d) / f[d[k[d]]].mean()
         print(f"   of these finds alone, the same whale by rhythm: {100 * only(every):.0f}% ({ci(only)}), read in {np.sum(~np.isnan(x[h]))} of {len(h)}. Score {np.nanmean(x[h]):+.2f}, loud train moved {np.nanmean(s[h]):+.2f}, cut {np.nanmean(l[k]):+.2f}")
+        c, n = np.zeros(len(R)), np.zeros(len(R)); X = [r for r in N if abs(int(r["degrees"])) in COUNT]; i = np.array([at[key(r)] for r in X]); np.add.at(c, i, hit(X)); np.add.at(n, i, 1)
+        kept[name] = [(100 * rest(d), 100 * same(d)) for d in (every, *draws)]
+    d = np.array(kept["with another followed whale"]) - np.array(kept["all"]); lo, hi = np.nanpercentile(d[1:], (2.5, 97.5), axis=0)
+    print(f"With another followed whale less all, points: without as many others {d[0, 0]:+.0f} ({lo[0]:+.0f} to {hi[0]:+.0f}), by rhythm {d[0, 1]:+.0f} ({lo[1]:+.0f} to {hi[1]:+.0f})")
 
 
 if __name__ == "__main__":

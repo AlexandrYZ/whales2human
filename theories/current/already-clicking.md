@@ -2,7 +2,7 @@
 
 **Often it has been clicking before, too faintly for the tables.** Before about half of the beginnings at one recorder a faint train of clicks already comes from the same side, more than other whales nearby would explain. More than half of these trains, by our counts, are [the same whale](#is-it-the-same-whale): 75% by the rhythm, some 55% by two stricter counts. [T-2069](../failed/start-stop.md) already said that most starts are whales that turn towards the recorder or away from it. New here is a check of each beginning in the sound itself, and [a list of 1,272 beginnings](../../experiments/turn-to-starter/results/marks.csv) with a mark for each.
 
-**So "a whale begins to click" should not be read from a click table alone.** Whoever asks what other whales do at that moment asks, in some 42 to 48% of cases, about a whale that already clicked faintly in the minute before. We wanted to ask that ourselves, whether hunting whales turn towards a neighbour that begins. [Too few beginnings stay clean for it](#the-test-we-did-not-run), and we did not run that test.
+**So "a whale begins to click" should not be read from a click table alone.** Of all beginnings at this recorder some 42 to 48% are of a whale that already clicked faintly in the minute before. Whoever asks what other whales do at that moment needs another whale that is followed then. [Of those beginnings](#with-another-whale-followed) it is some 27 to 33% on the even weeks. We wanted to ask that ourselves, whether hunting whales turn towards a neighbour that begins. [Too few beginnings stay clean for it](#the-test-we-did-not-run), and we did not run that test.
 
 @codeproger with Claude Code (Claude Opus 5.6) · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944) · [plan with two dated amendments](../../experiments/turn-to-starter/gate.md) · [the whole method in words](../../experiments/turn-to-starter/method.md) · [replay](../../experiments/README.md#does-a-sperm-whale-begin-to-click-when-it-becomes-audible) · stage `SENDER` · exploratory
 
@@ -37,6 +37,18 @@ Intervals are 95% over whole weeks. A share can come out above 100% because it i
 **The louder the beginner, the less often a faint train is found before it.** Under 14 dB it is 74% (66 to 81), at 22 dB and more 25% (19 to 30). That is still more than the 15% beside them.
 
 **An empty table is no silence.** 411 of the even beginnings have not one click of the tables within 6 degrees in the minute before. A faint train still lies before 43% of them. In directions just as empty, 45 degrees and more to the side, it is 10%.
+
+## With another whale followed
+
+**Where another whale is followed at that moment, a faint train is found less often.** [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/3944#issuecomment-8120832272) counted this from our tables after the page was public, and our count gives the same:
+
+| | Odd weeks | Even weeks |
+| --- | ---: | ---: |
+| Beginnings with another followed whale | 107 of 431 | 306 of 841 |
+| A faint train before, less what is found 12 and 16 degrees to the side | 33% (26 to 38), all 48% | **33% (24 to 42)**, all 48% |
+| By the rhythm, all finds times the share that is the same whale | 44% (19 to 62), all 45% | **27% (16 to 36)**, all 42% |
+
+By the background the gap is alike in both halves. By the rhythm it is there on the even weeks only, and on the odd ones just 43 trains can be read. These beginnings may be real more often, or the clicks of the other whale may hide the train. So this is no fixed correction for studies that need a second whale, and it does not say that the second whale heard anything ([output](../../experiments/turn-to-starter/results/even/near.txt)).
 
 ## Is it the same whale?
 
@@ -94,7 +106,6 @@ The method was put into words only after the score. Until then the search stood 
 - **"Not found" does not mean "began".** The search misses four of five trains 9 dB below the tables. And whales pause: a third of the loud beginnings with nothing found had clicked from that side one to two minutes before ([above](#how-to-use-it)).
 - **The false finds are an average.** They come from directions that hold almost no click of the tables. Where such a direction holds 1 to 3 clicks, a train is found in 30% on the even weeks and 42% on the odd ones. Compared at equal numbers of clicks the share would be some 43 and 39% instead of 51 and 50%, from few cases ([output](../../experiments/turn-to-starter/second/doubts.txt)).
 - **120 of the 1,272 are no beginnings even by the tables.** They have more than 3 clicks round their mean direction in the minute before, because our rule looked round the first click only. Without them the share is 49% instead of 51% on the even weeks, and still 50% on the odd ones ([output](../../experiments/turn-to-starter/second/doubts2.txt)).
-- **Beginnings with a followed whale nearby are different.** On the even weeks a faint train lies before 44% of them, and before 62% of those without one. They may be real more often, or the neighbour's clicks may hide the train.
 - **After a noise** the rhythm says 77% for the even beginnings that do not follow one if they are compared with all cut trains, and 70% if compared with their own.
 
 ## Next test
