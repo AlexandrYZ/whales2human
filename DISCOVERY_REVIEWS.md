@@ -3136,6 +3136,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#806](https://github.com/DenisSergeevitch/whales2human/pull/806). No discovery changed. [T-806](theories/current/coda-806.md) The type gain over combined history is uncertain and one date supplies 94.9% of the shared-change mean. The code is supplied and reused labels may encode individual or session differences. No listener outcome was observed.
 
+2026-12-27 · @SeiOkami with Codex · [#3969](https://github.com/DenisSergeevitch/whales2human/pull/3969). No discovery changed. [Cross-type duration order](theories/current/cross-type-caller-duration.md) found two comparisons on three dates, below the registered coverage minimum. The primary remains unscored.
+
 2026-12-24 · @SeiOkami · [#2455](https://github.com/DenisSergeevitch/whales2human/pull/2455). No discovery changed. [Within-type caller-code matching](experiments/paired-id-shape/README.md) did not pass the registered date-swap and date-omission checks on overlapping Dominica catalogues.
 
 2026-12-22 · @weals-theater · [#807](https://github.com/DenisSergeevitch/whales2human/pull/807). No discovery changed. [T-807](theories/failed/coda-807.md) The magnetic rise was not specific to wearer starts and the remaining contrasts missed their margins.
