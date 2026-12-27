@@ -57,3 +57,19 @@ fourth-clock graph. Recompute with passing references only to separate
 a conflict between recorded orders from competition by unlisted rows.
 Record how many lost required links are accounted for and any residual.
 This post-result explanation uses no new gate or tuning.
+
+## Rounding sensitivity after identifying the two pairs
+
+Both reversals in the previous diagnostic have fourth marks under
+0.006 ms apart on B. The five-click starts in the three tables
+have at most four decimal places in seconds. Keep gaps fixed.
+As an illustration permit an additive perturbation within ±0.05 ms
+per start (a half step if printed starts were rounded to nearest).
+For each reversal on B shift only the later-starting row by twice
+the absolute reversed separation forwards. Verify the shifts are
+within the assumed range. Compare the fourth-clock forced set before
+and after these changes and with the first-clock result. Check that
+the first-clock order of all rows remains the same. Report the
+indices that can be omitted from each reference in the two reversals.
+These are post hoc counterexamples to precision claims. They do not
+assert how the timestamps were rounded or change any primary result.
