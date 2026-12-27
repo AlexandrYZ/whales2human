@@ -7,7 +7,7 @@ from itertools import permutations
 from math import expm1, log1p, sqrt
 from pathlib import Path
 from runpy import run_path
-from statistics import fmean, median
+from statistics import correlation, fmean, median, pstdev
 
 # T-3092 checks three hashes, restores sections and groups views by date.
 source = run_path(str(Path(__file__).resolve().parents[1] / "count-roles" / "audit.py"))
@@ -17,9 +17,9 @@ ALIGNMENTS = tuple("".join(str(i + 1) for i in o) for o in ORDERS)
 MODELS = ("median", "clock", "base", *ALIGNMENTS)
 
 
-def span(call):
+def span(call, *, require_valid=True):
     gaps = call.gaps[:3]
-    if len(gaps) == 3 and min(gaps) >= .015:
+    if len(gaps) == 3 and (not require_valid or min(gaps) >= .015):
         return sum(gaps)
 
 
@@ -41,7 +41,7 @@ def features(i, p, a, t, group):
     return base, costs
 
 
-def issue(i, p, group):
+def issue(i, p, group, *, select_first=False):
     if not i:
         return "no_I"
     if not 0 < p.start - i.start <= 30:
@@ -52,12 +52,14 @@ def issue(i, p, group):
     openings = []
     for x in group:
         if not x.focal and p.start + width < x.start <= p.start + 30:
-            length = span(x)
+            length = span(x, require_valid=not select_first)
             if length is not None and x.start + length <= p.start + 30:
                 openings.append((x.start + length, x.row, x))
     if not openings:
         return "no_A"
     t, _, a = min(openings)
+    if select_first and span(a) is None:
+        return "invalid_A"
     if any(x.focal and (x.start, x.row) > (p.start, p.row) and x.start <= t for x in group):
         return "B_already_started"
     return a, t, *features(i, p, a, t, group)
@@ -101,7 +103,7 @@ def sections(calls):
     return groups
 
 
-def collect(root):
+def collect(root, *, select_first=False):
     calls, linked = source["read"](root)
     disputed = source["disputes"](calls)
     groups = sections(calls)
@@ -110,7 +112,7 @@ def collect(root):
         own = sorted((x for x in group if x.focal), key=lambda x: (x.start, x.row))
         for j, p in enumerate(own):
             i = own[j - 1] if j else None
-            result = issue(i, p, group)
+            result = issue(i, p, group, select_first=select_first)
             if isinstance(result, str):
                 losses[result] += 1
                 continue
@@ -156,7 +158,12 @@ def solve(matrix, rhs):
     return out
 
 
-def fit(train, test, model, compact):
+def weights_for(train):
+    counts = Counter(x.day for x in train)
+    return [1 / (len(counts) * counts[x.day]) for x in train]
+
+
+def fit(train, test, model, compact, *, penalty=.1, weighted_sd=True):
     def inputs(x):
         if model == "clock":
             return x.base[:5]
@@ -165,11 +172,11 @@ def fit(train, test, model, compact):
         baseline = x.base[:5] if compact else x.base
         return (*baseline, x.costs[ALIGNMENTS.index(model)])
 
-    counts = Counter(x.day for x in train)
-    weights = [1 / (len(counts) * counts[x.day]) for x in train]
+    weights = weights_for(train)
     cols = list(zip(*(inputs(x) for x in train)))
     means = [dot(weights, col) for col in cols]
-    scales = [sqrt(dot(weights, [(v - m) ** 2 for v in col])) for col, m in zip(cols, means)]
+    scales = [sqrt(dot(weights, [(v - m) ** 2 for v in col])) if weighted_sd else pstdev(col)
+              for col, m in zip(cols, means)]
 
     def standard(x):
         return [(v - m) / s if s > 1e-12 else 0 for v, m, s in zip(inputs(x), means, scales)]
@@ -178,7 +185,7 @@ def fit(train, test, model, compact):
     intercept = dot(weights, y)
     z = list(zip(*(standard(x) for x in train)))
     weighted = [[a * b for a, b in zip(col, weights)] for col in z]
-    matrix = [[dot(w, col) + (.1 if j == k else 0) for k, col in enumerate(z)]
+    matrix = [[dot(w, col) + (penalty if j == k else 0) for k, col in enumerate(z)]
               for j, w in enumerate(weighted)]
     centered = [v - intercept for v in y]
     coef = solve(matrix, [dot(w, centered) for w in weighted])
@@ -186,7 +193,7 @@ def fit(train, test, model, compact):
     return predictions, coef[-1]
 
 
-def predict(cases, models=MODELS, compact=False):
+def predict(cases, models=MODELS, compact=False, *, penalty=.1, weighted_sd=True):
     result, slopes = {}, {}
     for day in sorted({x.day for x in cases}):
         train = [x for x in cases if x.day != day]
@@ -198,7 +205,8 @@ def predict(cases, models=MODELS, compact=False):
             if model == "median":
                 values = [median(x.wait for x in train)] * len(test)
             else:
-                values, slope = fit(train, test, model, compact)
+                values, slope = fit(train, test, model, compact,
+                                    penalty=penalty, weighted_sd=weighted_sd)
                 if model == "123":
                     slopes[day] = slope
             columns.append(values)
@@ -215,6 +223,59 @@ def report(name, preds):
         errors[x.day].append([abs(v - x.wait) for v in row])
     daily = [list(map(fmean, zip(*rows))) for rows in errors.values()]
     print(name, len(preds), len(daily), *(f"{fmean(col):.7f}" for col in zip(*daily)))
+
+
+def review_checks(root, preds, disjoint):
+    """Post-score sensitivities requested in the review. Keep the original fits intact."""
+    cases = list(preds)
+    calls, _ = source["read"](root)
+    rows = {c.row: c for c in calls}
+    groups = sections(calls)
+    longer = [x for x in cases if rows[x.lines[2]].n != 4]
+    print("review: exclude four-click A", len(cases) - len(longer))
+    print("refit n dates MAE(s)", *MODELS[:4])
+    report("longer A", predict(longer, MODELS[:4])[0])
+    alternate = collect(root, select_first=True)
+    report("select first", predict([x for x in alternate if x.wait is not None], MODELS[:4])[0])
+
+    counts = Counter()
+    for x in cases:
+        a, q = (rows[n] for n in x.lines[2:])
+        others = [c.start for c in groups[a.tag, x.section]
+                  if not c.focal and a.start < c.start < q.start]
+        counts["Q before A end"] += q.start < a.end
+        counts["other between starts"] += bool(others)
+        counts["other after cutoff"] += any(s > x.t for s in others)
+        counts["wait under .5"] += x.wait < .5
+        counts["strict and disjoint"] += x.flag == "keep" and x in disjoint
+        counts["zero cost"] += x.costs[0] == 0
+    print("review counts", dict(counts))
+    print("release exclusions", dict(Counter(x.day for x in cases if not x.before_release)))
+    print("equal cases MAE(s)", *(f"{fmean(abs(x.wait - v[j]) for x, v in preds.items()):.7f}"
+                                  for j in range(4)))
+    days = sorted({x.day for x in cases})
+    april = [x for x in cases if x.day == "2014-04-24"]
+    diffs = [abs(preds[x][3] - x.wait) - abs(preds[x][1] - x.wait) for x in april]
+    print("24 April zero costs", sum(x.costs[0] == 0 for x in april),
+          "contribution (s)", f"{fmean(diffs) / len(days):.7f}")
+
+    print("refit n dates MAE(s) clock base 123")
+    for penalty in (0, .01, .1, .3, .5, 1, 3, 10):
+        report(f"penalty {penalty}", predict(cases, MODELS[1:4], penalty=penalty)[0])
+    for label, sample in (("all", cases), ("omit 2 March", [x for x in cases if x.day != "2015-03-02"])):
+        report("unweighted SD " + label, predict(sample, MODELS[1:4], weighted_sd=False)[0])
+    fitted, _ = fit(cases, cases, "123", False)
+    report("in sample 123", {x: (v,) for x, v in zip(cases, fitted)})
+    sizes, ranks = [], []
+    for day in days:
+        w = weights_for([x for x in cases if x.day != day])
+        sizes.append(1 / dot(w, w))
+        costs, waits = zip(*((x.costs[0], x.wait) for x in cases if x.day == day))
+        if len(set(costs)) > 1 and len(set(waits)) > 1:
+            ranks.append((correlation(costs, waits, method="ranked"), len(waits)))
+    print("effective row weights", min(sizes), max(sizes))
+    print("case-weighted within-date Spearman", fmean([r for r, n in ranks],
+                                                       weights=[n for r, n in ranks]))
 
 
 def main(root, show):
@@ -246,6 +307,7 @@ def main(root, show):
     report("clock + cost", predict(cases, ALIGNMENTS, compact=True)[0])
     print("post hoc n dates MAE(s)", *MODELS)
     report("before release", predict([x for x in cases if x.before_release])[0])
+    review_checks(root, preds, disjoint)
     if show:
         print("date I P A Q flag time cost wait", *MODELS)
         for x in issued:

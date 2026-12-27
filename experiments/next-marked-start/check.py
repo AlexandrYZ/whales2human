@@ -26,6 +26,11 @@ def boundaries():
     assert issue(i, p, [i, p, call(3, 59.26)]) == "no_A"
     assert run["span"](call(3, 31, .01499)) is None
     assert isclose(run["span"](call(3, 31, .015)), .045)
+    tiny = call(5, 31, .01499)
+    assert issue(i, p, group + [tiny])[0] == fast
+    assert issue(i, p, group + [tiny], select_first=True) == "invalid_A"
+    valid = call(5, 31, .015)
+    assert issue(i, p, group + [valid], select_first=True)[0] == valid
 
 
 def mask(x, t):
@@ -37,7 +42,8 @@ def mask(x, t):
 
 def check(root):
     cases = run["collect"](root)
-    groups = run["sections"](source["read"](root)[0])
+    calls, _ = source["read"](root)
+    groups = run["sections"](calls)
     for x in cases:
         tag = run["DATES"][x.day][1]
         visible = [mask(c, x.t) for c in groups[tag, x.section] if c.start <= x.t]
@@ -58,6 +64,25 @@ def check(root):
                 assert predictions[x] == rerun[replace(x, wait=30 - x.wait)]
     print(len(cases), "unchanged decisions after masking,", len(predictions),
           "unchanged forecasts after altering their held-out date's waits")
+
+    by_line = {c.row: c for c in calls}
+    longer = [x for x in scored if by_line[x.lines[2]].n > 4]
+    alternate = run["collect"](root, select_first=True)
+    alternate_scored = [x for x in alternate if x.wait is not None]
+    assert (len(longer), len(alternate), len(alternate_scored)) == (148, 207, 181)
+    for sample, expected in (
+        (scored, (2.4486495, 2.3893886, 2.6750291, 2.6304451)),
+        (longer, (2.5815223, 2.5232995, 2.7594206, 2.7261082)),
+        (alternate_scored, (2.4261235, 2.3585977, 2.6393839, 2.5920047)),
+    ):
+        pred, _ = run["predict"](sample, run["MODELS"][:4])
+        assert len(pred) == len(sample)
+        for j, target in enumerate(expected):
+            errors = [[abs(row[j] - x.wait) for x, row in pred.items() if x.day == day]
+                      for day in run["DATES"]]
+            mae = sum(sum(day) / len(day) for day in errors) / len(errors)
+            assert isclose(mae, target, abs_tol=1e-7), (len(sample), j, mae)
+    print("Verified original and alternative refits on 182, 148 and 181 cases")
 
 
 if __name__ == "__main__":
