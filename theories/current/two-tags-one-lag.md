@@ -101,4 +101,4 @@ One pair of tags on one whale with depth ten times a second. If they agree withi
 
 ## Can click order find the double deployment without a clock?
 
-[The bilateral search](../../experiments/nor-control/README.md) missed 248, with zero matches in 1,615 late groups from 248b. After excluding a suspected partial copy, only two different wearers passed. A shared sequence can warn of dependence. This check leaves the depth lags above unchanged.
+[The bilateral search](../../experiments/nor-control/README.md) missed 248, with zero matches in 1,615 late groups from 248b. After excluding a suspected partial copy, only two different wearers passed. A shared sequence can warn of dependence. [Depth alignment](../../experiments/nor-control/coverage.md) placed every late 248b query over three hours beyond the last 248a minute. This check leaves the depth lags above unchanged.

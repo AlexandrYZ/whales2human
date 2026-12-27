@@ -1,6 +1,6 @@
 # Discovery review history
 
-2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. No caller assigned.
+2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. [Late queries](experiments/nor-control/coverage.md) lacked documented overlap. No caller assigned.
 
 2026-12-26 · @AlexandrYZ · [#3374](https://github.com/DenisSergeevitch/whales2human/pull/3374) · No discovery changed. [T-3374](theories/failed/monterey-ping.md) found one click mark at 596 scheduled pulses in largely quiet recordings. This detector check leaves the busy-minute question open.
 

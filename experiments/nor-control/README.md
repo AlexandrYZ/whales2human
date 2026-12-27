@@ -4,6 +4,8 @@
 
 **The one documented pair of lists from two tags on a single whale failed.** Of 171 pairs only 241a/243a passed. The two deployments were days apart and [#2964](../buzz-marks/README.md) already flagged overlapping exports. Excluding 243a left one winner among 153 pairs, **241a/b, two different whales**. The second exclusion was diagnostic after seeing the primary ranks. Removing only the known 248 pairing from contention never changed the winner.
 
+**[Coverage follow-up](coverage.md)** found all 1,615 late 248b queries beyond the documented 248a span. The zero measures a missing opportunity. Among 1,230 directional hits, 1,227 had a start within two seconds.
+
 ## How the error arose
 
 [Plan before scoring](plan.md) · [All 684 comparisons](pairs.csv) · [Source audit](provenance.md)
