@@ -1,4 +1,11 @@
 # Reproduce the findings
+
+[T-3716 · Return to search after a chase](../theories/failed/search-after-chase.md#replay) · [Plan](search-after-chase/plan.md). Rebuild 400 forecasts and 227 graded returns from S299R.
+
+```sh
+python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
+```
+
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 [T-3362 · Random second review for unresolved encounter signs](listener-random-audit/README.md) · [Frozen plan](listener-random-audit/plan.md). Exact synthetic replay. At 75% sign-independent coverage, expect 83.29% power with up to ten reviews versus 10.01% without.

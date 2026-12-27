@@ -6037,3 +6037,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
+2026-12-27 · @ormeilu · [#3716](https://github.com/DenisSergeevitch/whales2human/pull/3716) · No discovery changed. [A’s search pace](theories/failed/search-after-chase.md) raised recovery forecast error on the second reused date. Listener remains open.

@@ -165,7 +165,10 @@ def select(tags, day, offset):
                 prefixes = [[r for r in rows if r.end <= b.end] for rows in (bs, aa)]
                 assert issue(b, *prefixes, lo, hi, run) == x
                 assert issue(b, *(p+[fake] for p in prefixes), lo, hi, run) == x
-                assert copy_of(fake, [fake._replace(key=-2)])
+                if isinstance(x, Issue):
+                    # Inject a second view of B's buzz on A, completed at issue.
+                    copied = prefixes[1]+[b._replace(key=-2)]
+                    assert issue(b, prefixes[0], copied, lo, hi, run) == "shared"
             if isinstance(x, str):
                 counts[x] += 1
                 continue
@@ -267,7 +270,7 @@ def report(day, offset, test, train, details):
           *(round(v, 6) for v in losses))
     if offset:
         return {r.x.b.key: (r.x.new.key, r.x.sign) for r in test}
-    print("issued/graded", Counter((r.tag, r.x.sign, r.y is not None) for r in test))
+    print("tag/sign/graded?", Counter((r.tag, r.x.sign, r.y is not None) for r in test))
     print("distinct old/new, zeros, capped, prior missing",
           len({r.case.x.old.key for r in rows}), len({r.case.x.new.key for r in rows}),
           sum(r.case.y == 0 for r in rows), sum(r.case.y == 15 for r in rows),
