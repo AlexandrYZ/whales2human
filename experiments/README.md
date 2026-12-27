@@ -62866,6 +62866,8 @@ python3 beside.py draw OUT virginia-summer.png   # needs OUT/noise.json, from re
 
 **Without the sound,** in seconds: `python3 summer.py gate results`, and the same for `score`, `beside.py nights` and `beside.py draw`.
 
+**Against the originals:** `python3 sample.py heads` and `python3 sample.py sound` draw files with a fixed seed, read them again from the NOAA archives, measure them again and write their object names and SHA-256: [40 thermometer files](virginia-warmth/results/sample-heads.csv) of both recorders and [40 recordings](virginia-summer/results/sample-sound.csv) with and without a row, each with those around the lifting. `why` says how a file was chosen, `same_in_our_table` whether our table has the same values. The heads need seconds, the sound a minute and 0.9 GB, none is kept.
+
 **With the recordings on disk** as `RECORDER.TIME.flac` in `PIECES`: `beside.py noise PIECES OUT` (last lines of results/beside.txt), `real.py plant PIECES OUT` (results/real.txt) and `real.py shift night PIECES OUT` (results/shift.txt). `real.py clicks`, `summer.py known`, `power` and `jersey` need the sound, the click tables and the folder of [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654), see the heads of the programs.
 
 **Columns** of `results/gate.csv`, `night.csv`, `day.csv` and `june.csv`, all values are ours, one row a recording: `set`, `recorder`, `recording` (its start in UTC), `sun` (height in degrees in the middle of the piece), `background` (dB, full scale is 0), `pulses` (loud ones), `double` (double clicks), `row` (clicks of the longest even row), `interval` (its last step, seconds), `gap` (ms). **`gap` is `nan` in the last three files:** we have not looked at it, it is kept for a test whose plan is not public yet.
