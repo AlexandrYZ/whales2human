@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""The public paired starts of W03 (#1258) under five screens for copies. Rules: plan.md.
+
+  python3 -I experiments/paired-starts-copies/copies.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
+
+Pairs, dates, joint rule and Fisher p are those of w03-part5-date-split.py, which is run first. Standard library only."""
+
+import contextlib
+import io
+import itertools
+import pathlib
+import runpy
+import statistics
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+import coda_pairs  # noqa: E402
+
+BIG = "2015-03-02"
+if len(sys.argv) != 3:
+    sys.exit(__doc__)
+printed = io.StringIO()
+with contextlib.redirect_stdout(printed):
+    old = runpy.run_path(str(ROOT / "experiments/w03-part5-date-split.py"))
+if printed.getvalue() != (ROOT / "experiments/w03-part5-date-split-output.txt").read_text():
+    sys.exit("the published program no longer prints the published output")
+tag, date, close, joint, summary = (old[k] for k in ("tag", "date", "close", "joint", "summary"))
+line = {id(r): i for i, r in enumerate(old["rows"], 2)}
+same, leave = coda_pairs.other("dialogues"), coda_pairs.second("dialogues")
+
+
+def lines(pair):
+    return tuple(line[id(r)] for r in pair)
+
+
+def clicks(r):
+    return list(itertools.accumulate((old["gap"](r, k) for k in range(1, old["ncl"](r))), initial=old["to"](r)))
+
+
+def by_list(pairs):
+    kept = []
+    for p in sorted(pairs, key=lambda o: (tag(o[0]), o[0]["REC"], old["to"](o[0]))):
+        a, b = (same.get(n, set()) for n in lines(p))
+        if not any(tag(q[0]) != tag(p[0]) and (x in a and y in b or x in b and y in a) for q in kept for x, y in [lines(q)]):
+            kept.append(p)
+    return kept
+
+
+def copied(pair):
+    """T-2524: at one delay all clicks of the shorter call but one, and at least four, have a partner within 2 ms"""
+    x, y = map(clicks, pair)
+    need = max(4, min(len(x), len(y)) - 1)
+    return min(len(x), len(y)) >= 4 and any(
+        sum(any(abs(u + b - a - w) <= 0.002 for u in x) for w in y) >= need for a in x for b in y
+    )
+
+
+def shared(pair):
+    x, y = map(clicks, pair)
+    return any(abs(u - w) <= 0.001 for u in x for w in y)
+
+
+a = old["f2"]
+b = old["kept"]
+c = by_list(a)
+c2 = [p for p in a if not set(lines(p)) & leave]
+d = [p for p in c if not copied(p)]
+e = [p for p in d if not shared(p)]
+screens = [("A  nothing removed", a), ("B  published, 3 ms", b), ("C  list (main)", c), ("C2 list, stricter", c2), ("D  C, no copied rhythm", d), ("E  D, no shared click", e)]
+groups = [
+    ("development dates", lambda p: date(p) < old["DEV_BOUNDARY"]),
+    ("development dates without " + BIG, lambda p: date(p) < old["DEV_BOUNDARY"] and date(p) != BIG),
+    ("dates scored before", lambda p: date(p) >= old["DEV_BOUNDARY"]),
+]
+print("The published program gives the published output: yes\n")
+for title, inside in groups:
+    print(title)
+    print(f"  {'screen':<24}{'pairs':>6}{'close joint':>13}{'far joint':>12}{'Fisher p':>10}")
+    for name, pairs in screens:
+        n, cj, cn, fj, fn, p = summary([q for q in pairs if inside(q)])
+        print(f"  {name:<24}{n:>6}{f'{cj}/{cn}':>13}{f'{fj}/{fn}':>12}{p:>10.4f}")
+    print()
+
+print("Taken out, all dates: pairs (joint among them)")
+print(f"  {'step':<24}{'close':>12}{'far':>12}")
+for name, before, after in [("A to B", a, b), ("A to C", a, c), ("A to C2", a, c2), ("C to D", c, d), ("D to E", d, e)]:
+    ids = set(map(id, after))
+    out = [p for p in before if id(p) not in ids]
+    cells = [f"{len(s)} ({sum(map(joint, s))})" for s in ([p for p in out if close(p)], [p for p in out if not close(p)])]
+    print(f"  {name:<24}{cells[0]:>12}{cells[1]:>12}")
+print("  C to D, lines (difference of the starts in ms, j = joint): " + ", ".join(
+    f"{'/'.join(map(str, lines(p)))} ({1000 * abs(old['to'](p[1]) - old['to'](p[0])):.0f}{' j' if joint(p) else ''})"
+    for p in c if copied(p)))
+
+gone_b, gone_c = ({id(p) for p in a} - {id(p) for p in kept} for kept in (b, c))
+print(f"  Taken out by B and C: {len(gone_b & gone_c)}, by B only: {len(gone_b - gone_c)}, by C only: {len(gone_c - gone_b)}")
+
+print("\nMain screen C by date")
+print(f"  {'date':<12}{'close joint':>12}{'far joint':>12}{'difference, points':>20}")
+diff = {}
+for day in sorted(set(map(date, a))):
+    _, cj, cn, fj, fn, _ = summary([p for p in c if date(p) == day])
+    if cn and fn:
+        diff[day] = 100 * (cj / cn - fj / fn)
+    print(f"  {day:<12}{f'{cj}/{cn}':>12}{f'{fj}/{fn}':>12}{f'{diff[day]:+.1f}' if day in diff else 'none':>20}")
+print("\nMean of the dates, each counted once, and its range when one date is left out")
+for title, inside in ("development dates", lambda x: x < old["DEV_BOUNDARY"]), ("dates scored before", lambda x: x >= old["DEV_BOUNDARY"]):
+    v = {k: x for k, x in diff.items() if inside(k)}
+    left = {k: statistics.mean(x for j, x in v.items() if j != k) for k in v}
+    low, high = min(left, key=left.get), max(left, key=left.get)
+    print(f"  {title}: {statistics.mean(v.values()):+.2f} points on {len(v)} dates, {left[low]:+.2f} (without {low}) to {left[high]:+.2f} (without {high})")

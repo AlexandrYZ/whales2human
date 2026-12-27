@@ -111,6 +111,8 @@ joint). [Full output](w03-part5-date-split-output.txt).
 | Development, before 2015-04-01 (720 → 695 pairs) | 24/240 vs 17/480 | 24/232 vs 17/463 | 0.0006 |
 | Already scored, from 2015-04-01 (187 → 172 pairs) | 5/84 vs 4/103 | 5/80 vs 4/92 | 0.41 |
 
+*Correction of 27 December 2026 ([#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999), @lebedevilya with an AI agent):* the 3 ms rule missed 32 copies that the later list [T-3074](../tools/coda-pairs.md) by @lemonleks names. Without them the development dates give 24/213 vs 17/454 (p=.0003) and the already scored ones 5/77 vs 4/91 (p=.40). [Counts under each screen](../discoveries/paired-starts.md#public-label-population-check).
+
 31 of the 50 joint switches come from one tag on 2015-03-02 (17/111 close vs
 14/251 farther). Without that date the development pairs give 7/121 vs 3/212
 (p=0.030). The already scored dates show no close excess. At a 2 ms tolerance
