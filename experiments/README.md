@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3806 · Post-bout angular recipient coverage](../theories/current/slow-angular-paired-response.md) · [Plan](slow-angular-paired-response/plan.md) · [Output](slow-angular-paired-response/result.json) · [Independent check](slow-angular-paired-response/check.txt). Standard library: `python3 -I experiments/slow-angular-paired-response/score.py experiments/slow-listeners > /tmp/t3806-result.json`; `python3 -I experiments/slow-angular-paired-response/check.py experiments/slow-listeners /tmp/t3806-result.json`. Expect 8 primary-season pairs / 7 weeks, all five coverage-inconclusive; 1 late pair; independent recount agrees.
+
 [T-3794 · Motion and apparent pulse spacing](moving-bottom/README.md) · [First plan](moving-bottom/plan.md) · [Result](../theories/failed/moving-bottom.md). Test if motion could let a bottom reflection imitate stable pulse spacing and check the estimator with synthetic controls.
 
 [T-3788 · Can one faulty hydrophone explain two apparent trains?](one-bad-ear/README.md) · [First plan](one-bad-ear/plan.md) · [Result](../theories/failed/one-bad-ear.md). Recompute the best local pair and count how many receiver lists must be set aside with a limited emission budget.
@@ -1182,6 +1184,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 
 [T-3797 · Signed pitch at the third click](../theories/failed/pitch-clock.md) · [Replay and sources](pitch-clock/README.md) · [Plan](pitch-clock/plan.md). Compare a cycle fitted before a call to recent movement, then add gap order. Change training and testing selection separately. Move all sensor times while keeping cases fixed.
+
+[T-3808 · Moving source at fixed radius](axis-tolerance/README.md) · [Plan](axis-tolerance/plan.md) · [Result](../theories/current/axis-tolerance.md). Verify posture error bounds and continuous motion with all 226 paired arrivals.
 ## T-3412 · Dual-viewpoint sperm whale pulse spacing across two oceans (`S-MBARC-ONSLOW`, `S-MBARC-PS`, `S-MBARC-SOCAL`)
 
 [Discovery page](../discoveries/dual-viewpoint-ipi.md) · [Replay README](dual-viewpoint-ipi/README.md) · [Frozen plan](dual-viewpoint-ipi/plan.md) (`1728be289`) · [Wave 2 plan](dual-viewpoint-ipi/wave2/plan-wave2.md) (`f098f6032`) · [Wave 3 plan](dual-viewpoint-ipi/wave3/plan-wave3.md) (`f0a21c072`) · [Post-hoc audit](dual-viewpoint-ipi/posthoc.txt).
@@ -5897,6 +5901,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1335 · Calls and the caller's own strokes](swim-rhythm/README.md)
 
+[T-3809 · Coda order and movement](stroke-clock/README.md) · [#3809](https://github.com/DenisSergeevitch/whales2human/pull/3809) · Replay two calculations on 11 dates and remove the same sensor offsets around every listed click for both schedules. After review, condition on nearby starts on the same recordings.
+
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
 
 
@@ -6061,6 +6067,8 @@ python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 [T-3287 · How hunting buzzes end in the sound of the sea floor](buzz-ends-in-sound/README.md)
 
 [T-3801 · How 17 tagged whales end a hunting buzz](buzz-ends-on-tags/README.md)
+
+[T-3805 · Three-gap spans and terminal rank](before-last-gaps/README.md) · [Initial plan](before-last-gaps/plan.md) · [Result](../theories/failed/before-last-gaps.md). Compare earlier slowing in the T-3287 scenes and check which planted clicks still occupy the same position.
 
 [T-1829 · The beat of resting whales after they turn head up](heart-turn/README.md)
 
@@ -52436,6 +52444,10 @@ python3 -I experiments/coda_order_reversibility_diagnostics.py "$D"
 
 Expect `5/5` synthetic self-tests to pass (`--test`), `31/31` SHA-256 matches, valid counts `4,878` (`S782M`), `7,395` (`S28V 2018–2020`), `685` (`S03`), `3,068` (`S19A`, 14 dates), and `399` (`S04`, 17 sheets). Primary Test 1 (`COUNT strict_no_pm1`, `BLOCK=10`): `S782M` `ABA +0.0020 (p=0.4695)`, `S28V` `ABA +0.0336 (p=0.0010)` / `LZ +0.0379 (p=0.0250)`, `S03` `ABA +0.0500 (p=0.0180)` / `LZ -0.0326 (p=0.8402)`, pooled `ABA +0.0285 (p=0.0030)` / `LZ +0.0112 (p=0.2058)` (`Inconclusive`). Primary Test 2a (`S19A` single callers, exploratory): `p_dir = 0.4074` (`by-Whale COUNT`) and `0.3230` (`RHYTHM_DET`) (`No direction detected`; power 20% at 10% rhythm, 18% at 30% focal counts). Primary Test 2b: `S782M` `0.9810`/`0.9003`/`0.0060` (`Inconclusive under the frozen rule`; note `coda_order_reversibility.py` lines 1319–1324 omit `strict_no_pm1` in its printed label), `S03` `0.7245`/`0.1788` (`No direction detected`), `S28V` `0.1553`/`0.0225` (L1O `0.0998`, `Inconclusive`). Post-hoc diagnostics (`D1`–`D6`): unbiased raw-reversal `S782M strict_no_pm1` `p_rawrev = 0.1904` (`16/200` vs `3/200` FP at `0.025` on symmetric Markov-1 chains); `S19A` pooled `strict_no_pm1` `A-B-A` split `155/233 (66.5%)` `W1-W2-W1` vs `16/233 (6.9%)` `W-W-W`; restoring 12 unsorted days dropped by `down/shuf < 0.50` leaves Test 1 `Inconclusive` (`ABA +0.0303 p=0.0010`, `LZ +0.0115 p=0.1918`).
 
+## T-3807 · Returns at fixed transition counts
+
+[Result](../theories/current/exact-returns.md) · [Plan](exact-returns/plan.md) · [Role check](exact-returns/role-plan.md) · [Phase check](exact-returns/phase-plan.md) · [Proof and replay](exact-returns/README.md) · [#3807](https://github.com/DenisSergeevitch/whales2human/pull/3807). Standard Python with the pinned S03 and S19A CSVs. Count the full distribution on short paths and exact moments on long paths.
+
 ## Cross-ocean buzz-tempo transfer and online causal detector
 
 [T-1400](../theories/current/buzz-tempo-transfer.md) · [Frozen plan](buzz-tempo-transfer-plan.md) · [Verification log](buzz-tempo-transfer-checks.md) · [Checksums](buzz-tempo-transfer.sha256) · [Primary scorer](buzz_tempo_transfer.py) · [Blind independent verifier](buzz_tempo_transfer_check.py) · [Post-hoc diagnostics](buzz_tempo_transfer_diagnostics.py).
@@ -60853,6 +60865,10 @@ python3 -I $E/cage_calls.py "$D" $E/cage-calls.csv --score   # the caged marmose
 
 The readers stop if a new file does not have its [SHA-256](known-callers/input.sha256). Expect `people laughing, main: starts 1289 | join 2.53 (2.06 to 3.07)` and `marmosets apart, main: starts 1427 | join 0.20 (0.13 to 0.35)`. Two processes, fixed seeds, no manual step.
 
+## T-3803 · Which missing marks can mimic persistence?
+
+[Result](../theories/current/missing-roles.md) · [Replay and calculator](missing-roles/README.md) · [First plan](missing-roles/plan.md) · [Proof](missing-roles/law.md). Calculate a sharp retention bound given two true and two recorded switch probabilities. Price omitted and mislabelled events for an ordered binary record under strict alternation.
+
 ## One name, one whale
 
 [T-2595](../theories/current/one-name.md) · [plan](one-name/plan.md) · [program](one-name/one_name.py), outputs [counts](one-name/counts.txt), [made-up whales](one-name/synth.txt), [score](one-name/output.txt) · [after the score](one-name/after.py), [output](one-name/after.txt) · [second count](one-name/check.py), [output](one-name/check.txt) · [reviewer's count](one-name/review_check.py), [output](one-name/review_check.txt) · [after the review](one-name/followup.py), [output](one-name/followup.txt) · [whose row is cut](one-name/wearer.py), [output](one-name/wearer.txt). Inputs: the dialogue table of [S01](../SOURCES.md#s01-dominica-dialogues) and the table of [S19A](../SOURCES.md#s19a-retagged-deployment). Python 3.14.3 and NumPy 2.5.5, the last program standard library only. It uses `agreement_scale.py`, `joint_switch.py` and `tempo-agreement-windows/score.py` unchanged.
@@ -60941,6 +60957,10 @@ python3 -I $E/reply.py "$D/r"
 
 `worlds` and `realworlds` take a few minutes on four cores, `reply.py` about two minutes, the rest a few seconds. Expected output is in `worlds.txt`, `counts.txt`,
 `realworlds.txt`, `score.txt`, `after.txt`, `review.txt` and `reply.txt`. Expect `PRIMARY ... B  112  expected   87.4  excess +14.3 points ... p 0.001108`.
+
+## T-3802 · Neighbouring hunts
+
+[Result](../theories/current/buzz-neighbours.md) · [Plan](buzz-neighbours/plan.md) · [Post hoc challenges](buzz-neighbours/challenge-plan.md) · [Replay and method](buzz-neighbours/README.md) · [#3802](https://github.com/DenisSergeevitch/whales2human/pull/3802). Standard Python on the S590Z graph and event labels. Exact comparison with all orders preserving each dive’s label counts and unknown slots.
 
 ## T-2663 Size of a playback test
 
