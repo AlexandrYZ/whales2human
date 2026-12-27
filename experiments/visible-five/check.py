@@ -3,6 +3,7 @@ import csv
 import hashlib
 import sys
 from collections import Counter, defaultdict
+from decimal import Decimal
 from itertools import product
 from pathlib import Path
 
@@ -11,6 +12,15 @@ FLAGS = dict(sw106a=30655, sw114b=23390, sw119a=33470, sw061b=26830,
 raw = Path(sys.argv[1]).read_bytes()
 if hashlib.sha256(raw).hexdigest() != '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856':
     raise ValueError("Expected S19A retag.csv")
+names = defaultdict(set)
+if '--restore' in sys.argv:
+    source = Path(sys.argv[sys.argv.index('--restore') + 1]).read_bytes()
+    if hashlib.sha256(source).hexdigest() != '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2':
+        raise ValueError("Expected S01 dialogues.csv")
+    for r in csv.DictReader(source.decode('utf-8-sig').splitlines()):
+        if r['REC'].startswith('sw061b'):
+            names[Decimal(r['TsTo'])].add(r['REC'])
+
 sections = defaultdict(list)
 stats = Counter()
 for line, row in enumerate(csv.DictReader(raw.decode().splitlines()), 2):
@@ -25,6 +35,9 @@ for line, row in enumerate(csv.DictReader(raw.decode().splitlines()), 2):
             break
         times.append(times[-1] + gap)
     stats['B' if row['Focal'] == '1.0' else 'A'] += 1
+    if '--restore' in sys.argv and row['REC'] == 'sw061b00':
+        row['REC'], = names[Decimal(row['TsTo'])]
+        stats['restored'] += 1
     sections[row['Tag'], row['REC']].append((times[0], line, row['Focal'], times, n))
 
 groups = defaultdict(list)
