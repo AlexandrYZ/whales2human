@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-3842 | [Two recorder switches](theories/failed/view-history.md) · Measurement audit | Verify intervening clicks on fresh dives. | @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) |
 | T-3549 | [Timing shared by two calls](theories/failed/paired-consensus.md) · Inconclusive | Compare 4178 against the current call on unused paired dives with verified arrivals. | @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) |
 | T-3572 | [Fading weight of the earlier call](theories/failed/paired-retention.md) · Inconclusive | Compare 14729 against fixed weights on unused paired dives with verified arrivals. | @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) |
 | T-3559 | [New timing in the latest call](theories/failed/paired-novelty.md) · Inconclusive | Compare 8650 against the full change on unused paired dives with verified arrivals. | @loglapa · [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) |
@@ -2864,6 +2865,7 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | T-3842 · [Two recorder switches](theories/failed/view-history.md) | @loglapa with Codex | [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) | Test history versus measured gaps in #3829 | 1.493 vs 1.040 mm, ranking reversed on one omission | Fragile. Keep 2729 retired. | S19A, S06 |
 | 2026-12-26 | T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) | @loglapa with Codex | [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) | Test the smaller shared signal against both calls and their average | Best gain 21.79% on 68 calls, current call alone did better | 17,971 retired, 29 inconclusive, 2,000 insufficient. Seek unused dives. | S19A, S06, S3549A |
 | 2026-12-26 | T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) | @loglapa with Codex | [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) | Test fading against constant and growing weights | Best gain 34.04% on 68 calls, lost on April 1 | 17,943 retired, 57 inconclusive, 2,000 insufficient. Seek unused dives. | S19A, S06, S3572A |
 | 2026-12-26 | T-3559 · [New timing in the latest call](theories/failed/paired-novelty.md) | @loglapa with Codex | [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) | Compare timing added and lost between calls | Best gain 29.38% on 68 calls, lost on April 1 | 17,881 retired, 119 inconclusive, 2,000 insufficient. Seek unused dives. | S19A, S06, S3559A |
