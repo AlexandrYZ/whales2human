@@ -6635,3 +6635,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3725](https://github.com/DenisSergeevitch/whales2human/pull/3725) · No discovery changed. [T-3725](theories/current/ble-angle-loss.md) checks missing directions on reused Blake Escarpment recordings. No pair had the planned angle contrast and continued tracks do not establish listener behavior.
 
+2026-12-27 · @ormeilu · [#3726](https://github.com/DenisSergeevitch/whales2human/pull/3726) · No discovery changed. [T-3726 · A fourth microphone](theories/failed/echo-witness.md) missed 149/154 distorted copies. One reused S06 date without verified sources cannot settle a listener forecast. No progress change.
+
