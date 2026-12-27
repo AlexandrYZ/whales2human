@@ -2,7 +2,7 @@
 
 **Summer of 2018, by the plan: between yes and no.** The double click sounds on 15 of the 24 nights that the plan counts, 62.5%. A yes needed 90%, a no fewer than half. By day we found it in none of 224 recordings.
 
-*Corrected on 27 December 2026: we first had 17 nights. @DenisSergeevitch found that our program was looser than the plan in two points ([what was wrong](../../experiments/virginia-summer/plan.md#correction-27-december-2026-after-the-score)). The verdict is the same, and now both programs agree on each of the 24 nights.*
+*Corrected on 27 December 2026: we first had 17 nights. @DenisSergeevitch found that our program departed from the plan in two points ([what was wrong](../../experiments/virginia-summer/plan.md#correction-27-december-2026-after-the-score)). The verdict is the same, and now both programs agree on each of the 24 nights.*
 
 **Summer of 2020, by the plan: no verdict.** The recorder had been lifted from the sea floor on the day before the first of these nights ([how we nearly missed it](#the-summer-that-was-not-there)).
 
