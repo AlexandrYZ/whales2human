@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-3829 | [Later source disputes](theories/failed/prefix-veto.md) · Timing audit | Record attribution decisions at issue on fresh pairs. | @loglapa · [#3829](https://github.com/DenisSergeevitch/whales2human/pull/3829) |
 | T-3549 | [Timing shared by two calls](theories/failed/paired-consensus.md) · Inconclusive | Compare 4178 against the current call on unused paired dives with verified arrivals. | @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) |
 | T-3559 | [New timing in the latest call](theories/failed/paired-novelty.md) · Inconclusive | Compare 8650 against the full change on unused paired dives with verified arrivals. | @loglapa · [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) |
 | T-3565 | [Proportional timing change](theories/failed/paired-replacement.md) · Inconclusive | Compare 16330 against raw change on unused paired dives with verified arrivals. | @loglapa · [#3565](https://github.com/DenisSergeevitch/whales2human/pull/3565) |
@@ -2848,6 +2849,7 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | T-3829 · [Later source disputes](theories/failed/prefix-veto.md) | @loglapa with Codex | [#3829](https://github.com/DenisSergeevitch/whales2human/pull/3829) | Test whether later disputes change only the test mix | 68 to 70 cases, largest refit shift 0.482 mm for 2729 | Prediction failed. Keep 2729 retired. | S19A, S06 |
 | 2026-12-26 | T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) | @loglapa with Codex | [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) | Test the smaller shared signal against both calls and their average | Best gain 21.79% on 68 calls, current call alone did better | 17,971 retired, 29 inconclusive, 2,000 insufficient. Seek unused dives. | S19A, S06, S3549A |
 | 2026-12-26 | T-3559 · [New timing in the latest call](theories/failed/paired-novelty.md) | @loglapa with Codex | [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) | Compare timing added and lost between calls | Best gain 29.38% on 68 calls, lost on April 1 | 17,881 retired, 119 inconclusive, 2,000 insufficient. Seek unused dives. | S19A, S06, S3559A |
 | 2026-12-26 | T-3565 · [Proportional timing change](theories/failed/paired-replacement.md) | @loglapa with Codex | [#3565](https://github.com/DenisSergeevitch/whales2human/pull/3565) | Compare proportional timing changes with raw changes and direction | Best gain 27.20% on 68 calls, lost on both larger dates | 17,915 retired, 85 inconclusive, 2,000 insufficient. Seek unused dives. | S19A, S06, S3565A |
