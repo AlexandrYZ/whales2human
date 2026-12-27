@@ -13,6 +13,12 @@ from pathlib import Path
 import csv
 import sys
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import registry
+
+
+SUFFIXES, GUARDS = registry.rules()
+
 
 def load(path,digest):
     assert sha256(path.read_bytes()).hexdigest() == digest
@@ -26,20 +32,20 @@ def nearest(t,scale):
 
 
 def clock(raw, index):
-    from datetime import date
-    day = (date(2014,4,29),date(2015,3,31),date(2015,4,1))[index]
-    suffix = day.strftime('%j')
+    suffix = SUFFIXES[index]
     data = [(Decimal(r['TsTo']),j,r['Tag'].strip()[-1]) for j,r in raw.items()
             if r['Tag'].strip()[-4:] in (suffix+'a',suffix+'b')]
     scale = 10**max([2]+[-t.as_tuple().exponent for t,_,_ in data])
     samples = sorted((int(t*scale),j,side) for t,j,side in data)
-    anchors = [(t,j) for t,j,side in samples if side == 'a' and
-               (index!=2 or t<6422*scale or t>6432*scale)]
-    followers = [(t,j) for t,j,side in samples if side=='b' and
-                 (index!=0 or 10*t<10092*scale or 10*t>10232*scale)]
+    def usable(t, side):
+        window = GUARDS.get(suffix+side)
+        return not window or not window[0]*scale <= t <= window[1]*scale
+    anchors = [(t,j) for t,j,side in samples if side=='a' and usable(t,side)]
+    followers = [(t,j) for t,j,side in samples if side=='b' and usable(t,side)]
+    cut = GUARDS.get(suffix+'a')
     candidates = {q:set() for q in (-30,0,30)}
     for part in (0,1):
-        segment = [(t,j) for t,j in anchors if int(index==2 and t>6432*scale)==part]
+        segment = [(t,j) for t,j in anchors if int(cut is not None and t>cut[1]*scale)==part]
         bins = Counter(nearest(b-a,scale) for a,_ in segment for b,_ in followers)
         if not bins:
             continue
@@ -183,8 +189,8 @@ def all_deletions(choices):
     scale = lcm(*(v.denominator for d in choices for row in d for v in row))
     packed = [[tuple(int(scale*y) for y in tests(x)) for x in d] for d in choices]
     for label,series,weight in (
-        ('2014',packed[0],1),
-        ('2015',([b+c for b,c in zip(x,y)] for x,y in product(*packed[1:])),2),
+        ('encounter 1',packed[0],1),
+        ('encounter 2',([b+c for b,c in zip(x,y)] for x,y in product(*packed[1:])),2),
         ('pooled',([2*a+b+c for a,b,c in zip(x,y,z)]
                    for x,y,z in product(*packed)),4)):
         worst = [None]*7

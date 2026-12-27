@@ -4,7 +4,6 @@ Usage: python -I compare.py RETAGGED PAIRS
 All outputs are aggregate statistics. Standard library only.
 """
 from collections import Counter, defaultdict
-from datetime import date
 from fractions import Fraction as Q
 from hashlib import sha256
 from itertools import combinations
@@ -13,11 +12,15 @@ from statistics import median
 import csv
 import sys
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import registry
+
 
 SOURCE = '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'
 LINKS = '61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b'
-DATES = ('2014-04-29', '2015-03-31', '2015-04-01')
-GROUPS = {'2014': (1, 0, 0), '2015': (0, 1, 1), 'pooled': (2, 1, 1)}
+SUFFIXES, GUARDS = registry.rules()
+DATES = {f'date {i}':s for i,s in enumerate(SUFFIXES,1)}
+GROUPS = {'encounter 1': (1, 0, 0), 'encounter 2': (0, 1, 1), 'pooled': (2, 1, 1)}
 CUT = Q(1,4)
 SMALL = Q(15)
 
@@ -30,7 +33,7 @@ def read(path, digest):
 
 
 def start_sets(records, day):
-    stamp = str(date.fromisoformat(day).timetuple().tm_yday).zfill(3)
+    stamp = DATES[day]
     a, b = [], []
     missing = 0
     omit = 0
@@ -43,20 +46,16 @@ def start_sets(records, day):
         except ValueError:
             missing += 1
             continue
-        if key.endswith('a'):
-            if day == DATES[2] and 6422 <= t <= 6432:
-                omit += 1
-                continue
-            a.append((t,i))
-        else:
-            if day == DATES[0] and Q('1009.2') <= t <= Q('1023.2'):
-                omit += 1
-                continue
-            b.append((t,i))
+        bounds = GUARDS.get(key[-4:])
+        if bounds and bounds[0] <= t <= bounds[1]:
+            omit += 1
+            continue
+        (a if key.endswith('a') else b).append((t,i))
     print(day, 'A B missing clock-excluded', len(a), len(b), missing, omit)
     segments = [a]
-    if day == DATES[2]:
-        segments = [[p for p in a if p[0] < 6422], [p for p in a if p[0] > 6432]]
+    if stamp+'a' in GUARDS:
+        lower,upper = GUARDS[stamp+'a']
+        segments = [[p for p in a if p[0] < lower], [p for p in a if p[0] > upper]]
     return segments,b
 
 
