@@ -1,6 +1,6 @@
 # When voices change type together, which rotations count?
 
-27 December 2026 · exploratory audit on used dates 
+27 December 2026 · exploratory audit on used dates
 
 Performed by: @weals-theater (with OpenAI Codex)
 
@@ -138,3 +138,10 @@ sample, can create new neighbours and cannot certify voices or remove
 all shared clicks. S01 labels, uncertain propagation, shared marks,
 unobserved events and the partial tag records preclude a test of
 biological independence. A loss here cannot establish no synchrony.
+
+## 27 December 2026 · source reference clarification before computation
+
+The base on GitHub is c52e04d8e6c0d67874aa8b9945a999988f58c2b1.
+The earlier hash is a local child of this commit containing an
+unrelated plan. The inputs and method are identical, including
+both.py (SHA-256 d0df42ad80b5c89f73729eb298c7422fcba1c9dbfc6e65f059bf9e4698db5c22).
