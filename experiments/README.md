@@ -63827,6 +63827,17 @@ python3 $E/figure.py
 
 Expect `all: 10,981 pair-minutes, +0.343 ms2, SD by chance 0.267, p 0.1038`. Each line of [gate.csv](heard-click/results/gate.csv) names its push, its seed and its set. A push of 2.2 ms made at the whale is planted as 2.06, because the sound keeps 0.88 of a squared push.
 
+**How large a push could hide** ([#3811](https://github.com/DenisSergeevitch/whales2human/pull/3811)): [plan](heard-click/clocks-plan.md) · [program](heard-click/clocks.py) · [every set](heard-click/results/clocks.tsv) · [counts](heard-click/results/clocks.txt). The counts need no clicks. [`ahead.py`](heard-click/ahead.py) shows how often each clock hangs on clicks that come later ([output](heard-click/results/ahead.txt)).
+
+```sh
+python3 $E/clocks.py read $E/results/clocks.tsv    # 1 s, results/clocks.txt
+python3 $E/ahead.py example; python3 $E/ahead.py count $D    # 2 min, results/ahead.txt
+python3 $E/clocks.py plant $D completed:0.9,completed:1.0,completed:1.1,beats:1.1,beats:1.2,kept:1.3,kept:1.4,gaps:1.3,gaps:1.4,gaps:1.5,marks:1.8,marks:1.9,marks:2.0,marks:2.1 351600 351663 > all.txt
+python3 $E/clocks.py plant $D completed:1.3,completed:1.4,beats:1.4,beats:1.5,kept:1.7,kept:1.8,gaps:1.7,gaps:1.8,marks:2.3,marks:2.4 351600 351663 --who nearest > nearest.txt
+```
+
+Expect limits of 1.0 (`completed`), 1.2 (`beats`), 1.4 (`kept`), 1.4 (`gaps`), 2.1 (`marks`) ms if every neighbour pushes and 1.4 (`completed`), 1.5 (`beats`), 1.8 (`kept`), 1.8 (`gaps`), 2.4 (`marks`) ms if only the nearest does. One line takes about 12 seconds and there are 1,536, so run a few seeds of a few pushes, or split the seeds over several processes. Each line must equal that of `clocks.tsv`. `fetch` stops at `days.csv`, which has changed since. [#3637](https://github.com/DenisSergeevitch/whales2human/pull/3637) mends that. Until it is merged, put the old file in place with `git show 4c8753689b:experiments/whale-minutes/days.csv > experiments/whale-minutes/days.csv`.
+
 ## Opening-tempo to closing-gap scaling within identified whales and matched coda types
 
 [Plan](opening-tempo-within-whale/plan.md) (frozen at `77f848578`) · [Results](../theories/current/opening-tempo-within-whale.md) · [JSON](opening-tempo-within-whale/results.json). Standard library only (Python 3.11+). Keep [S19A](../SOURCES.md#s19a-retagged-deployment) (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`) and [S01](../SOURCES.md#s01-dominica-dialogues) (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`) outside the checkout.
