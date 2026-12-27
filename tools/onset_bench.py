@@ -205,8 +205,8 @@ class Table:
 class Unit:
     """One recording of a study: its week in the study, its listeners and the bouts it was given"""
 
-    def __init__(self, rec, week_id, source):
-        self.rec, self.week, self.source = rec, week_id, source
+    def __init__(self, rec, week_id, source, turn=1):
+        self.rec, self.week, self.source, self.turn = rec, week_id, source, turn
         self.seconds, self.bearings, self.steps = rec.seconds, rec.bearings, rec.steps
         self.table = rec.table
         self.bouts = source.bouts if source is not None else []
@@ -242,15 +242,25 @@ def groups(recs):
     return [out[k] for k in sorted(out)]
 
 
+class Rings:
+    """Every group of recordings in a shuffled ring. A recording gets the bouts of the next one, so nobody keeps its own.
+    In a week drawn for the m-th time it gets those of the recording m places on, so no two copies of a week carry the same bouts."""
+
+    def __init__(self, recs, rng):
+        self.recs, self.place = recs, {}
+        for names in groups(recs):
+            ring = names[:]
+            rng.shuffle(ring)
+            for j, name in enumerate(ring):
+                self.place[name] = (ring, j)
+
+    def get(self, name, turn=1):
+        ring, j = self.place[name]
+        return self.recs[ring[(j + turn) % len(ring)]] if turn % len(ring) else None
+
+
 def move(recs, rng):
-    """Whose bouts every recording gets: those of the next one in a shuffled ring of its group. Nobody keeps its own."""
-    source = {}
-    for names in groups(recs):
-        ring = names[:]
-        rng.shuffle(ring)
-        for j, name in enumerate(ring):
-            source[name] = recs[ring[(j + 1) % len(ring)]] if len(ring) > 1 else None
-    return source
+    return Rings(recs, rng)
 
 
 def prepared(recs):
@@ -260,9 +270,9 @@ def prepared(recs):
     return recs
 
 
-def make_study(recs, rng, world="redrawn", source=None):
-    """One study without an effect. source: None for moved bouts, or a mapping, as {name: rec} for the tables as they are."""
-    source = move(recs, rng) if source is None else source
+def make_study(recs, rng, world="redrawn", own=False):
+    """One study without an effect. own: every recording keeps its bouts, the tables as they are."""
+    rings = None if own else move(recs, rng)
     heard = sorted(n for n in recs if recs[n].steps)
     weeks = sorted({recs[n].week for n in heard})
     if world == "redrawn":
@@ -274,7 +284,10 @@ def make_study(recs, rng, world="redrawn", source=None):
     by_week = {}
     for n in heard:
         by_week.setdefault(recs[n].week, []).append(n)
-    units = [Unit(recs[n], k, source[n]) for k, w in enumerate(pick) for n in by_week[w]]
+    units, drawn = [], {}
+    for k, w in enumerate(pick):
+        drawn[w] = drawn.get(w, 0) + 1
+        units += [Unit(recs[n], k, recs[n] if own else rings.get(n, drawn[w]), drawn[w]) for n in by_week[w]]
     return Study(recs, units, len(pick))
 
 
@@ -395,10 +408,10 @@ def moments(study, rng):
 
 def moved_again(study, rng):
     """One set with the bouts of all records moved anew and the weeks of the study kept: sums and cases of A and of E"""
-    source = move(study.records, rng)
+    rings = move(study.records, rng)
     a = an = e = en = 0
     for u in study.units:
-        t, m = u.table, marks(source[u.rec.name], u.seconds)
+        t, m = u.table, marks(rings.get(u.rec.name, u.turn), u.seconds)
         for i in m.at:
             a += t.change[i]
             an += t.cases
@@ -503,7 +516,7 @@ def published():
     ok, lines = True, []
     for records in RECORDS:
         recs = records_of(records)
-        study = make_study(recs, random.Random(0), "fixed", source=recs)
+        study = make_study(recs, random.Random(0), "fixed", own=True)
         r = compare(study, random.Random(0), fair=False)
         all_beginnings = sum(len(marks(x, x.seconds).at) for x in recs.values())
         lines.append(f"  {records}: A {r['cases A']} cases at {all_beginnings} beginnings in {r['weeks A']} weeks, score {r['score A']:+.4f}. "

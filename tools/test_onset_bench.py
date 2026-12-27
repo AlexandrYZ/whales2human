@@ -130,11 +130,24 @@ class OnTheTables(unittest.TestCase):
         self.assertTrue(ok, "\n".join(lines))
 
     def test_nobody_keeps_its_bouts_and_groups_hold(self):
-        source = ob.move(self.recs, random.Random(5))
-        for name, other in source.items():
-            self.assertIsNot(other, self.recs[name])
-            self.assertEqual((other.season, other.seconds >= 400), (self.recs[name].season, self.recs[name].seconds >= 400))
-        self.assertEqual(sorted(o.name for o in source.values()), sorted(self.recs))
+        rings = ob.move(self.recs, random.Random(5))
+        for turn in (1, 2, 5):
+            for name, rec in self.recs.items():
+                other = rings.get(name, turn)
+                self.assertIsNot(other, rec)
+                self.assertEqual((other.season, other.seconds >= 400), (rec.season, rec.seconds >= 400))
+            self.assertEqual(sorted(rings.get(n, turn).name for n in self.recs), sorted(self.recs))
+        self.assertIsNot(rings.get(name, 1), rings.get(name, 2))
+
+    def test_two_copies_of_a_week_get_different_bouts(self):
+        study = ob.make_study(self.recs, random.Random(2), "redrawn")
+        seen = {}
+        for u in study.units:
+            seen.setdefault(u.rec.name, []).append(u.source.name)
+        self.assertTrue(any(len(v) > 1 for v in seen.values()))
+        for name, sources in seen.items():
+            self.assertEqual(len(set(sources)), len(sources))
+            self.assertNotIn(name, sources)
 
     def test_a_study_is_the_same_twice(self):
         a = ob.compare(ob.make_study(self.recs, random.Random(7), "redrawn"), random.Random(8))
