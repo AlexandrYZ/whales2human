@@ -405,17 +405,19 @@ def load_accepted(path: Path, name: str) -> list[dict]:
         # A byte order mark at the start is passed over. A quote that is not closed is a fault,
         # not the start of a cell that swallows the rows after it.
         with path.open(encoding="utf-8-sig", newline="") as handle:
-            table = [row for row in csv.reader(handle, strict=True) if row]
+            # Rows are numbered as in the file, so an empty line counts although it is passed over.
+            table = [(at, row) for at, row in enumerate(csv.reader(handle, strict=True), 1) if row]
     except (OSError, UnicodeDecodeError, csv.Error) as fault:
         stop(f"{name}: cannot be read as a table: {fault}")
-    if not table or table[0] != COLUMNS:
+    if not table or table[0][1] != COLUMNS:
         stop(f"{name}: the first row must be {','.join(COLUMNS)}")
     rows = []
-    for at, cells in enumerate(table[1:], 2):
+    for at, cells in table[1:]:
         if len(cells) != len(COLUMNS):
             stop(f"{name}, row {at}: {len(cells)} cells, not {len(COLUMNS)}")
-        if any("\n" in cell or "\r" in cell for cell in cells):
+        if any(cell.splitlines() not in ([], [cell]) for cell in cells):
             # A cell is printed in the report. A line break in it could pass for a line of the tool.
+            # splitlines() is how run_checks.py reads the report. It also breaks at U+2028, a form feed and others.
             stop(f"{name}, row {at}: a line break inside a cell")
         row = dict(zip(COLUMNS, (cell.strip() for cell in cells)))
         empty = [column for column in COLUMNS if not row[column]]
@@ -449,6 +451,24 @@ def sort_missing(results: list[dict], rows: list[dict]) -> None:
             f["row"] = next((row for row in rows if not row["used"] and (row["guide"], row["number"], row["files"]) == key), None)
             if f["row"]:
                 f["row"]["used"] = True
+
+
+def why_stale(row: dict, missing: list[tuple[str, dict]], gone: set[str]) -> str:
+    """Why a row of the list fits no number, so that a reader knows whether to correct it or to remove it."""
+    if row["guide"] in gone:
+        return "the guide is no file here"
+    same = [f for page, f in missing if (page, f["text"]) == (row["guide"], row["number"])]
+    free = next((f for f in same if not f["row"]), None)
+    if free:
+        return f"on line {free['line']} it is missing on other files, {', '.join(free['files'])}: correct looked_on"
+    if same:
+        return "each such number that is missing there has another row"
+    return "no such number is missing there now"
+
+
+def few(items: list[str]) -> str:
+    """The first three of a list for a note, and how many are left out."""
+    return "; ".join(items[:3]) + (f" and {len(items) - 3} more" if len(items) > 3 else "")
 
 
 def report_accepted(result: dict, show_all: bool) -> str:
@@ -526,7 +546,8 @@ def main(argv: list[str] | None = None) -> int:
                          "the list, or a link does not lead where it says. Without pages: the default ones and the guides of the list.")
     ap.add_argument("--list", type=Path, default=None, metavar="CSV", help=f"With --accepted: the list. Default: {ACCEPTED}.")
     ap.add_argument("--note-numbers", action="store_true",
-                    help="With --accepted: exit 1 only for a link that does not lead where it says. Numbers are named in lines that begin with NOTE.")
+                    help="With --accepted: exit 1 only for a link that does not lead where it says. New numbers, numbers sorted as "
+                         f"{' or '.join(OPEN_KINDS)} and rows that fit nothing are named in lines that begin with NOTE, at most three in each.")
     args = ap.parse_args(argv)
     if args.accepted and args.strict:
         ap.error("--strict takes no list: leave out one of --strict and --accepted")
@@ -575,25 +596,26 @@ def main(argv: list[str] | None = None) -> int:
     checked = {result["page"] for result in results}
     mine = [row for row in rows if row["guide"] in checked or row["guide"] in gone]
     stale = [row for row in mine if not row["used"]]
+    missing = [(result["page"], f) for result in results for f in result["findings"] if f["kind"] == "missing"]
     print(f"\n{name}\n  {len(mine)} rows for these pages: {len(mine) - len(stale)} fit a number that is not found, {len(stale)} fit none")
     for row in stale:
-        why = "the guide is no file here" if row["guide"] in gone else "no such number is missing there now"
-        print(f"  row {row['row']}: {row['guide']}: {row['number']} not on {row['looked_on']} ({row['kind']}): {why}")
-    missing = [(result["page"], f) for result in results for f in result["findings"] if f["kind"] == "missing"]
+        print(f"  row {row['row']}: {row['guide']}: {row['number']} not on {row['looked_on']} ({row['kind']}): {why_stale(row, missing, gone)}")
     new = [f"{page} line {f['line']}: {f['text']}" for page, f in missing if not f["row"]]
-    still_open = sum(bool(f["row"]) and f["row"]["kind"] in OPEN_KINDS for _, f in missing)
+    still_open = [f"{page} line {f['line']}: {f['text']}" for page, f in missing if f["row"] and f["row"]["kind"] in OPEN_KINDS]
     bad_links = sum(result["counts"]["bad_links"] for result in results)
     print(f"\n{len(pages)} pages: {bad_links} links that do not lead where they say, {len(new)} numbers not found and not on the list, "
-          f"{still_open} on the list as {' or '.join(OPEN_KINDS)}, {len(stale)} rows of the list that fit no number.")
+          f"{len(still_open)} on the list as {' or '.join(OPEN_KINDS)}, {len(stale)} rows of the list that fit no number.")
     if args.note_numbers:
         if new:
-            more = f" and {len(new) - 3} more" if len(new) > 3 else ""
             print(f"NOTE: {len(new)} numbers of the question guides are not found on a linked file and not on {name}: "
-                  f"{'; '.join(new[:3])}{more}. No fault by itself, see {ABOUT_LIST}")
+                  f"{few(new)}. No fault by itself, see {ABOUT_LIST}")
         if still_open:
-            print(f"NOTE: {still_open} numbers of the question guides are on {name} as {' or '.join(OPEN_KINDS)}, see {ABOUT_LIST}")
+            print(f"NOTE: {len(still_open)} numbers of the question guides are on {name} as {' or '.join(OPEN_KINDS)}: "
+                  f"{few(still_open)}. See {ABOUT_LIST}")
         if stale:
-            print(f"NOTE: {len(stale)} rows of {name} fit no number that is missing now, see {ABOUT_LIST}")
+            unfit = few([f"row {row['row']}, {row['number']} of {row['guide']}" for row in stale])
+            print(f"NOTE: {len(stale)} rows of {name} fit no number that is missing now: "
+                  f"{unfit}. See {ABOUT_LIST}")
     return 1 if bad_links or (new and not args.note_numbers) else 0
 
 

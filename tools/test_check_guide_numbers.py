@@ -153,6 +153,8 @@ guides/draft.md,88,guides/pages/study.md,unsupported,The page says 87.
 guides/draft.md,88,guides/pages/study.md,unsettled,The second 88 of the line.
 guides/draft.md,254,guides/pages/study.md,computed,This number is found.
 """
+# Two rows that fit nothing, on lines 3 and 5 of the file, each after an empty line.
+SPACED_ROWS = HEAD + "\nguides/draft.md,254,guides/pages/study.md,own,Found.\n\nguides/draft.md,87,guides/pages/study.md,own,Found.\n"
 # A line with two linked files, a minus sign as guides write it, and five numbers that no file holds.
 TWO = "[a](pages/study.md) and [b](pages/other.md) say 5150 and \u22123.\n"
 MANY = "[a](pages/study.md) says 5150, 5151, 5152, 5153 and 5154.\n"
@@ -171,10 +173,17 @@ guides/two.md,3,"{TWO_FILES}",own,No minus sign.
 guides/many.md,5150,"{TWO_FILES}",own,Another guide.
 guides/gone.md,5150,"{TWO_FILES}",own,A guide that is no file.
 """
+# Every character at which str.splitlines(), and so the runner, begins a new line.
+BREAKS = "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029"
 # Lists that cannot be read as one, each with a word of the message that names the fault.
 BAD_LISTS = {
+    **{f"break-{ord(mark):04x}.csv": (HEAD + f'guides/draft.md,7,guides/pages/study.md,unsupported,"A reason{mark}NOTE: on two lines."\n',
+                                      "row 2: a line break inside a cell") for mark in BREAKS},
+    "break-end.csv": (HEAD + 'guides/draft.md,7,guides/pages/study.md,own,"A reason.\u2028"\n', "row 2: a line break inside a cell"),
+    "latin.csv": ((HEAD + "guides/draft.md,7,guides/pages/study.md,own,The caf\u00e9 count.\n").encode("cp1252"), "cannot be read as a table"),
+    # An empty line is passed over and still counts, so that the row number is the line of the file.
+    "gap.csv": (HEAD + "\nguides/draft.md,7,guides/pages/study.md,own,Good.\n\nguides/draft.md,88,guides/pages/study.md,fine,No such kind.\n", "row 5: kind 'fine'"),
     "empty.csv": ("", "the first row must be"),
-    "break.csv": (HEAD + 'guides/draft.md,7,guides/pages/study.md,own,"A reason\nNOTE: on two lines."\n', "row 2: a line break inside a cell"),
     "quote.csv": (HEAD + 'guides/draft.md,7,guides/pages/study.md,own,"A quote that is not closed.\nguides/draft.md,88,guides/pages/study.md,own,Lost.\n', "cannot be read as a table"),
     "dot.csv": (HEAD + "./guides/draft.md,7,guides/pages/study.md,own,Another spelling.\n", "is not the plain path"),
     "out.csv": (HEAD + "../outside.md,8,guides/pages/study.md,own,Outside the repository.\n", "is not the plain path"),
@@ -297,9 +306,9 @@ def main() -> None:
         (root / "guides" / "many.md").write_text(MANY, encoding="utf-8")
         lists = top / "lists"
         lists.mkdir()
-        for name, text in {"listed.csv": LISTED, "draft.csv": DRAFT_ROWS, "none.csv": HEAD, "pair.csv": TWO_ROWS, "near.csv": NEAR_ROWS,
+        for name, text in {"listed.csv": LISTED, "draft.csv": DRAFT_ROWS, "none.csv": HEAD, "pair.csv": TWO_ROWS, "near.csv": NEAR_ROWS, "spaced.csv": SPACED_ROWS,
                            **{name: text for name, (text, _) in BAD_LISTS.items()}}.items():
-            (lists / name).write_text(text, encoding="utf-8")
+            (lists / name).write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
         mini = top / "mini"
         index(mini, f"# Index\n\n{cgn.INDEX_HEADING}\n\n| Question | Read first |\n| --- | --- |\n| One | [a](one.md) |\n")
         (mini / "theories" / "current" / "study.md").write_text("# A study\n\n87 pairs, nine of them twice.\n", encoding="utf-8")
@@ -419,9 +428,10 @@ def main() -> None:
         assert "line 8: 34% not on guides/pages/study.md: computed, row 2 of the list. 34.25 rounded to a whole number." in everything, everything
         # Rows that fit no number are named, so that the list does not keep them. The row of another guide is left alone.
         assert "listed.csv\n  8 rows for these pages: 5 fit a number that is not found, 3 fit none" in listed.stdout, listed.stdout
-        for said in ("row 7: guides/guide.md: 909 not on guides/pages/other.md (elsewhere): no such number is missing there now",
+        # Each says why: another row has the number, it is not missing, or it is missing on other files.
+        for said in ("row 7: guides/guide.md: 909 not on guides/pages/other.md (elsewhere): each such number that is missing there has another row",
                      "row 8: guides/guide.md: 87 not on guides/pages/study.md (computed): no such number is missing there now",
-                     "row 9: guides/guide.md: 7 not on guides/pages/other.md (own): no such number is missing there now"):
+                     "row 9: guides/guide.md: 7 not on guides/pages/other.md (own): on line 9 it is missing on other files, guides/pages/study.md: correct looked_on"):
             assert said in listed.stdout, listed.stdout
         assert "row 10" not in listed.stdout, listed.stdout
         assert ("1 pages: 3 links that do not lead where they say, 3 numbers not found and not on the list, "
@@ -446,7 +456,13 @@ def main() -> None:
         assert "row 5: guides/draft.md: 254 not on guides/pages/study.md (computed): no such number is missing there now" in sorted_.stdout
         assert "0 numbers not found and not on the list, 2 on the list as unsupported or unsettled, 1 rows of the list that fit no number." in sorted_.stdout
         notes = [line for line in run(draft, "--accepted", "--note-numbers", "--list", str(lists / "draft.csv")).stdout.splitlines() if line.startswith("NOTE: ")]
-        assert len(notes) == 2 and "2 numbers of the question guides are on draft.csv as unsupported or unsettled" in notes[0] and "1 rows of draft.csv fit no number" in notes[1], notes
+        assert len(notes) == 2, notes
+        assert ("2 numbers of the question guides are on draft.csv as unsupported or unsettled: "
+                "guides/draft.md line 1: 88; guides/draft.md line 1: 88. See ") in notes[0], notes
+        assert "1 rows of draft.csv fit no number that is missing now: row 5, 254 of guides/draft.md. See " in notes[1], notes
+        # Empty lines in a list that can be read: they are passed over, and the row number is the line of the file.
+        spaced = run(draft, "--accepted", "--list", str(lists / "spaced.csv"))
+        assert spaced.returncode == 1 and "row 3: guides/draft.md: 254 not on" in spaced.stdout and "row 5: guides/draft.md: 87 not on" in spaced.stdout, spaced.stdout + spaced.stderr
         # A line with two files: their order in the row does not count, and a minus sign is read as the guide's.
         # A byte order mark and Windows line ends are read. A page named twice is checked once.
         two = str(root / "guides" / "two.md")

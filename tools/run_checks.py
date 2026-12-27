@@ -81,7 +81,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run curated offline repository checks in isolated Python (-I).")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--list", action="store_true", help="List curated offline checks without running them.")
-    parser.add_argument("--only", default=None, help="Run only checks whose path contains this substring.")
+    parser.add_argument("--only", default=None, help="Run only checks whose entry (script and arguments) contains this substring.")
     args = parser.parse_args()
 
     selected = [c for c in CURATED_CHECKS if not args.only or args.only in c]

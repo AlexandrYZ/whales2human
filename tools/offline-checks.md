@@ -66,7 +66,7 @@ Two entries came with this change: `tools/test_check_guide_numbers.py`, and the 
 - **An entry may be a script with arguments.** The runner splits the entry at spaces and passes the rest on. `--list` prints the whole entry, and `--only` matches anywhere in it.
 - **A passing check may leave notes.** Lines of its output that begin with `NOTE: ` are repeated under its `PASS` line. They do not fail the run. The output of a failing check is printed whole, as before.
 
-The lookup is the first check here that reads pages which change every day. It fails only when a link of a question guide does not lead where it says. A number that it does not find on a linked file and that nobody has sorted yet gives a note, not a failure. The [reasons and the cost](guide-numbers.md#with-the-offline-checks) are on its page. If a note names a number of a guide you changed, see [the accepted list](guide-numbers.md#the-accepted-list).
+The lookup is the first check here that reads pages which change every day. It fails when a link of a question guide does not lead where it says, or when it cannot start: the list of sorted numbers cannot be read, or the table under "Start with a question" is gone, links no page or links a page that is no file. The output of the failed run says which. A number that it does not find on a linked file and that nobody has sorted yet gives a note, not a failure. The [reasons and the cost](guide-numbers.md#with-the-offline-checks) are on its page. If a note names a number of a guide you changed, see [the accepted list](guide-numbers.md#the-accepted-list).
 
 ```sh
 python3 -I tools/check_guide_numbers.py --accepted

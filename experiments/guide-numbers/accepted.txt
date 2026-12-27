@@ -49,7 +49,7 @@ theories/current/listener-summary.md
   line 111: 38 not on theories/current/gaps-before-climb.md: computed, row 32 of the list. 12 + 1 + 13 + 12 ten-second intervals in the table of gaps-before-climb.md. experiments/gaps-before-climb/README.md, which the guide does not link, says 38/38.
   line 115: 69% not on theories/failed/s429c-paired-pause-synchrony.md, experiments/shared-gap-accounting/README.md: computed, row 33 of the list. 69.4% on experiments/shared-gap-accounting/README.md, rounded to a whole number. It is 0.214 / 0.309.
   line 129: 35% not on theories/current/arrival-budget.md: computed, row 34 of the list. 1,447 and 1,439 of 4,096 panels are 35.3% and 35.1%: column 'No change, selective loss' of arrival-budget.md.
-  line 135: 318 not on theories/failure-map.md: computed, row 35 of the list. 208 + 110, the two numbers that follow it on the line. experiments/listener-summary/pages.csv, which the guide does not link, has 318 rows.
+  line 135: 318 not on theories/failure-map.md: computed, row 35 of the list. 208 + 110, the two numbers that follow it on the line. experiments/listener-summary/pages.csv, which the guide does not link, has 318 rows. SOURCES.md, a ledger that is no source here, has it too.
   line 135: 208 not on theories/failure-map.md: computed, row 36 of the list. 162 + 46: the pages on movement and on hunting in theories/failure-map.md.
   line 135: 110 not on theories/failure-map.md: own, row 37 of the list. The guide's own count of later pages. No file gives it as a number.
 theories/current/listener-map.md
@@ -58,7 +58,7 @@ theories/current/listener-map.md
 theories/current/chance-summary.md
   1 numbers not found: 1 on the list (1 computed), 0 not on it
   102 links to files and folders here: 0 do not lead where they say
-  line 78: 54 not on discoveries/six-in-mixtures.md: computed, row 38 of the list. 36 + 18: discoveries/six-in-mixtures.md has 36 clips in 18 pairs and nine further pairs. Its scatter of the observed losses is on the 36.
+  line 78: 54 not on discoveries/six-in-mixtures.md: computed, row 38 of the list. 36 + 18: discoveries/six-in-mixtures.md has 36 clips in 18 pairs and nine further pairs. Its scatter of the observed losses is on the 36. SOURCES.md, a ledger that is no source here, has 54.
 theories/current/slow-click-summary.md
   24 numbers not found: 24 on the list (17 computed, 6 elsewhere, 1 further), 0 not on it
   97 links to files and folders here: 0 do not lead where they say
@@ -67,7 +67,7 @@ theories/current/slow-click-summary.md
   line 22: 2.78 not on experiments/slow-phase/README.md, theories/current/slow-click-beat.md: computed, row 41 of the list. 86.45 - 83.67 ms on experiments/slow-phase/README.md. experiments/slow-phase/output.txt, which the guide does not link, has -2.7772.
   line 34: 1.56 not on discoveries/slow-click-audience.md: further, row 42 of the list. experiments/slow-audience/in-sound.txt, which the linked page links and the guide does not: 2024 to 2025 corrected x1.18 (0.87 to 1.56).
   line 69: 30% not on experiments/slow-click-beat/after_score.txt: computed, row 43 of the list. 1 - 0.697: row +0.00 to +0.25 of after_score.txt, all 804 cases.
-  line 69: 13% not on experiments/slow-click-beat/after_score.txt: computed, row 44 of the list. 1 - 0.869: row +0.25 to +0.50 of after_score.txt, all 804 cases.
+  line 69: 13% not on experiments/slow-click-beat/after_score.txt: computed, row 44 of the list. 1 - 0.869: row +0.25 to +0.50 of after_score.txt, all 804 cases. SOURCES.md, a ledger that is no source here, has 13%.
   line 95: 200 not on experiments/slow-click-guide/chance.txt: elsewhere, row 45 of the list. experiments/slow-click-guide/plan.md: 200 random times for each case.
   line 95: -10.6% not on experiments/slow-click-guide/chance.txt: computed, row 46 of the list. -0.106 x 100: E of all listeners in experiments/slow-click-guide/rate.txt, linked elsewhere in the guide.
   line 107: 20 not on experiments/slow-click-guide/seeds.txt: elsewhere, row 47 of the list. experiments/slow-click-guide/chance.txt, linked elsewhere in the guide: bootstrap seeds 0 to 19, -0.5 to +0.6%, below 0 with 9 of 20.
