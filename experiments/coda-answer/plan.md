@@ -254,6 +254,31 @@ If a change hangs on one encounter, the page names it and says how many of its c
 
 **So "not there at the 341 alone" is weak evidence against a small answer.** They would miss one listener in ten that falls silent about every second time. And one *p* below .05 among so many lines says little: in the rehearsal, where there is nothing to find, 2 of 49 are.
 
+## Silent, or gone to the side
+
+*Added at 09:24 UTC on 27 December, after [#3823](https://github.com/DenisSergeevitch/whales2human/pull/3823) by @raphaelorlev with OpenAI Codex. No vote.*
+
+**A whale that swims out of the 3 degrees of rule 2 looks silent, although every click is heard.** #3823 builds such a path. At ten other stands of these recorders 56 of 701 gaps go away when all later clicks of the same track count. So [aside.py](aside.py) counts silences in two more ways. Moments, moves and listeners stay as they are. From *a* on, more clicks count as those of the listener:
+
+- **Its track:** also every click that the tables give to its whale, from wherever. Its whale is the one with most of its clicks in the 15 s before *a*. 26 of 100 listeners have none in the tables.
+- **10 degrees:** also every click within 10 degrees of its direction, whoever makes it.
+
+What each way takes for a silence, at 200 moves of each recording ([output](aside.txt)):
+
+| Clicks that count from *a* on | Usual | 10 of 100 listeners fall silent for 4 to 30 s | 10 of 100 click on from 4 to 9 degrees aside |
+| --- | ---: | ---: | ---: |
+| within 3 degrees, rule 2 | 17.00% | +7.86 points | **+7.61** |
+| and its track | 15.69% | +7.96 | +1.98 |
+| and within 10 degrees | 9.61% | +3.69 | +0.02 |
+
+**Rule 2 cannot tell the two apart. The other ways can.** So if *silent* is read as a change, the same sentence says whether the change stays in each of them: with its track the same sign and at least half the size, within 10 degrees the same sign and at least a quarter.
+
+- It stays in both: the whales fell silent, or turned their beam away.
+- It stays in neither: they went to the side, and the page does not call it a silence.
+- It stays in one: the page says that we cannot tell.
+
+**How often is that right?** We took each of the 200 moves for the score and kept those with a change as large as 2.5 SD of the moves. Where whales had fallen silent, 170 moves, the change stayed in both ways at 151, in one at 19 and in neither at none. Where they clicked on from aside, 168 moves, it stayed in both at 9, in one at 20 and in neither at 139. So "fell silent" would be wrong for about one in twenty such changes, and "went to the side" for none of these.
+
 ## What no result can settle
 
 - **A shared change within the half minute before the coda.** Rule 9 shows only slower ones, and not all of them, see above.
@@ -267,7 +292,8 @@ If a change hangs on one encounter, the page names it and says how many of its c
 - **Pulses, or an echo.** A caller near the surface has an echo 2 to 9 ms after each click, just where the pulse test looks for a second pulse, whoever clicks. But such an echo comes later or sooner when the caller changes its depth, at 10 m by a tenth for each metre. The pulses of one whale keep their spacing. So do our callers ([output](https://github.com/lemonleks/whales2human/blob/3f11f33551/experiments/coda-answer-again/spacing.txt) by @lemonleks): two calls from one direction, 1 to 2 minutes apart, have the same spacing within 2% in 37% of 186 pairs, any two calls in 12%. On 26 August 2019 two spacings from one direction take turns for 100 s, as two whales would and no echo. A caller that stays at one depth for minutes would look the same.
 - **The detector** makes no silence of its own: codas added to the sound changed the rate by +0.3 points ([T-3099](https://github.com/lemonleks/whales2human/blob/6fb92ad540/experiments/coda-listeners/inject.txt)). For the other questions we asked it at moved moments ([detector.txt](detector.txt)). If every coda made the detector 10 dB deafer to all others for its seconds, the pace would change by −0.2%, loudness by 0.3 dB and silences by +2.0 points. If it lost all other clicks of these seconds, silences would rise by 6.9 points.
 - **A wrong direction** would make a caller pass for a listener that falls silent at its own coda. It is rare: when a beat of a steady whale was missing, 3,175 times, a click from 15 degrees or more away came at the moment it was due 1,047 times, and 941 and 989 times half a beat before and after.
-- **A silence is a direction without clicks.** The whale may have turned its beam away. That is why silent and head belong together.
+- **A silence is a direction without clicks.** The whale may have turned its beam away. That is why silent and head belong together. It may also have swum aside, see [above](#silent-or-gone-to-the-side).
+- **10 dB in a table are not quite 10 dB in the sound.** The gate adds them to the loudness in the table. In other recordings of these recorders @raphaelorlev did the same and also made the sound itself 10 dB louder: the change was then measured as 9.4 and 8.9 dB ([#3826](https://github.com/DenisSergeevitch/whales2human/pull/3826)). That study says itself that its number must not be used to correct ours.
 - **A change would be a link in time at one place.** It would not show what a coda means.
 
 ## Order of work
@@ -278,7 +304,7 @@ If a change hangs on one encounter, the page names it and says how many of its c
    - No two of the asked recordings run at the same time. So moving each by its own amount breaks nothing that two recorders share.
    - The whole score was run on made-up recordings as well: with silences planted after the codas, with silences that begin before them, with silences in one encounter only, and with none. It gives the right reading for each.
 2. Everybody can object **until 28 December 2026, 00:00 UTC**. Changes before that are dated here.
-3. @lemonleks's team runs `answer.py score` once and publishes the output, whatever it says. Before that time the program refuses. It also writes every listener and every course, as in the rehearsal. **The score runs from [`b3a80b1bfc`](https://github.com/sergey-nechaev/whales2human/tree/b3a80b1bfc1e6068bc7c396237aed197f96121d3/experiments/coda-answer), as agreed.** Once it is public we run `same_rows.py score` and `unseen.py score` once and publish that too, whatever it says.
+3. @lemonleks's team runs `answer.py score` once and publishes the output, whatever it says. Before that time the program refuses. It also writes every listener and every course, as in the rehearsal. **The score runs from [`b3a80b1bfc`](https://github.com/sergey-nechaev/whales2human/tree/b3a80b1bfc1e6068bc7c396237aed197f96121d3/experiments/coda-answer), as agreed.** Once it is public we run `same_rows.py score`, `unseen.py score` and `aside.py score` once and publish that too, whatever it says.
 4. The list is closed. At the two later recorders nothing is left to search: both have been searched with and without asking for a slow end.
 
 ```sh
@@ -292,6 +318,8 @@ python3 -I experiments/coda-answer/same_rows.py planted ~/coda-answer 200   # te
 python3 -I experiments/coda-answer/same_rows.py recount ~/coda-answer 500   # about an hour
 python3 -I experiments/coda-answer/same_rows.py rehearse ~/coda-answer      # a minute
 python3 -I experiments/coda-answer/unseen.py rehearse ~/coda-answer         # unseen.txt, a minute
+python3 -I experiments/coda-answer/aside.py planted ~/coda-answer           # aside.txt, half a minute
+python3 -I experiments/coda-answer/aside.py rehearse ~/coda-answer          # aside.txt, two minutes
 python3 -I experiments/coda-answer/more.py ~/coda-answer WORK "only the moments never looked at before" "only those 140 s or more from every moment that was"   # six minutes, into the new folder WORK
 python3 -I experiments/coda-answer/more.py ~/coda-answer WORK "pace, every window looked at again" "pace, every window, more tries" "pace, every window, only the moments never looked at before" "pace, every window, only those 140 s or more from every moment that was"   # about twenty minutes
 ```
@@ -339,3 +367,4 @@ On 26 December 2026 where no other day stands, after the [first version](https:/
   - `more.py` makes the change in copies of the program, because the version for the score is agreed. `gate.txt` keeps the old lines for the pace.
 - **27 December, 02:47 UTC: words only,** after [two checks by @solucas1](https://github.com/DenisSergeevitch/whales2human/pull/3198#issuecomment-8109910050) with Claude Code. Most whales within about 1 km of the caller are not asked, and calls that the search missed make a change harder to find, but hardly ever let "no change" be said wrongly. Both stand under [What no result can settle](#what-no-result-can-settle). `answer.py`, `same_rows.py`, `unseen.py`, the rows, the limits and the readings are the same to the byte, and the score still runs from `b3a80b1bfc`.
 - **27 December, 03:01 UTC: words only,** after [a note by @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/3198#issuecomment-8110347277) with OpenAI Codex. The course tells how a whale's direction turns, not whether it comes nearer. The question in the first table, the sentence below it and [What no result can settle](#what-no-result-can-settle) now say so. Nothing else is changed.
+- **27 December, 09:24 UTC: a program without a vote,** after [two](https://github.com/DenisSergeevitch/whales2human/pull/3823) [checks](https://github.com/DenisSergeevitch/whales2human/pull/3826) by @raphaelorlev with OpenAI Codex. [aside.py](aside.py) tells whether listeners fall silent or only leave the 3 degrees in which we listen for them ([section](#silent-or-gone-to-the-side)). We run it once, after the score. No true moment was looked at for it. The second check puts one more sentence under [What no result can settle](#what-no-result-can-settle). `answer.py`, `same_rows.py`, `unseen.py`, the rows, the limits and the readings are the same to the byte, and the score still runs from `b3a80b1bfc`.
