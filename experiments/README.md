@@ -32544,6 +32544,20 @@ The first is the planned test. Expect **+0.165 (+0.067 to +0.323)**, 946 pairs o
 
 **From the audio:** [`scan.py`](adeon/scan.py) makes the tracks of each deployment, then `moves.py`, `after.py` and `hour.py make`. No step needs a manual decision.
 
+## Are they surely two whales
+
+[Page](two-ends/README.md), [plan](two-ends/plan.md). Whether an earlier and a later whale of [T-2097](../discoveries/shared-hour.md) could be one, judged by where each track starts and ends. From published tables, no sound, Python 3.11 with numpy, ten minutes:
+
+```sh
+cd experiments/two-ends
+python3 again.py sure          # depth, expect +0.26 (+0.17 to +0.46) and a forecast of +9.2% (+1.9% to +22.1%)
+python3 more.py score          # pace +0.21 (+0.11 to +0.34), sideways speed +0.49 (+0.39 to +0.59)
+python3 again.py score         # the first step, whose rule was still too easy
+python3 waits.py && python3 leak.py && python3 recount.py && python3 hour_tables.py
+```
+
+Each has its output beside it under a like name. `ends.py`, `more.py table` and `one_whale.py` need the tracks of [`scan.py`](adeon/scan.py) with the corrected lander.
+
 ## Were they sperm whales
 
 [Page](which-animal/README.md), [plan](which-animal/plan.md). Every planned score on shared course, depth and pace without the days on which other animals were probably heard. From the tables, no sound, Python 3.11 with numpy, five minutes, and five more for `python3 range_out.py`:
