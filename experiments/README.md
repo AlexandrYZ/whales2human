@@ -23120,6 +23120,8 @@ python3 experiments/unseen-turns/season.py write "$D"        # writes course-*.c
 ## Neighbours and the course of the group
 
 The score with every day alike has [its own folder](forecast-equal-days/README.md).
+[**T-1916 LISTEN clock follow-up**](listen-clocks/README.md) finds 212 nonoverlapping GC14 pulse sequences against 12 reversed. The MR03 recording totals limit simultaneous coverage to 197 days.
+
 [**T-1916 input audit and LISTEN check**](turn-audit/README.md) reproduces A, B and the three-season comparison independently. The 396 channel files below cover the first-season focal recordings. The older course also draws on 34 starts outside that list. The 90-minute lookback compares file starts.
 
 
