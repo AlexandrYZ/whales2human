@@ -1,6 +1,6 @@
-# T-9999 · When a sperm whale repeats a coda, is its timing error a fixed number of milliseconds or a fixed share of the gap?
+# T-4032 · When a sperm whale repeats a coda, is its timing error a fixed number of milliseconds or a fixed share of the gap?
 
-@lebedevilya with an AI agent · [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999) · 27 December 2026, `main` at `6ad8f8c69` · A guide to 8 pages. No new scoring and no new result. **The author of this guide also wrote five of the eight pages.**
+@lebedevilya with an AI agent · [#4032](https://github.com/DenisSergeevitch/whales2human/pull/4032) · 27 December 2026, `main` at `6ad8f8c69` · A guide to 8 pages. No new scoring and no new result. **The author of this guide also wrote five of the eight pages.**
 
 **Neither rule is shown to hold everywhere.** Four-click codas are closer to fixed milliseconds in the Pacific and the Mediterranean. So are the even codas of 5 to 10 clicks from one Pacific clan and from Dominica, as long as no marking error is taken out ("as marked" below). For the other codas it is undecided. In most of the larger tables a middle rule fits better than both: a longer gap has a larger error, but less than in proportion.
 

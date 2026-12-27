@@ -58097,7 +58097,7 @@ python3 -I -B experiments/marking-error-4click/gap_split_check.py "$D/S782M/data
 
 About one and three minutes on a free core. The first writes `gap_split.json`. Expect the last `MED` gap to hold 53.1% of the squared error in the real calls and 38.6% at 8 ms. The second ends with `CHECK PASS: 369 numbers agree`.
 
-## T-9999 · Shared dates in the timing-error guide
+## T-4032 · Shared dates in the timing-error guide
 
 [Guide](../theories/current/timing-error-guide.md). It has no score of its own. Two counts of shared dates are not on the pages it links. Python 3.11+, standard library. Put [S02](../SOURCES.md#s02-pacific-codas) and [S782M](../SOURCES.md#s782m-mediterranean-dialects) into `D` as in the replays of T-2124 and T-3616. The published readers check the files.
 
