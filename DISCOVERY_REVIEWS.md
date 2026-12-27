@@ -1296,6 +1296,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 in [#1335](https://github.com/DenisSergeevitch/whales2human/pull/1335). No discovery changed and the progress bar is unchanged. [Calls in time with the caller's own strokes](theories/failed/swim-rhythm.md) were not supported: the first comparison passed, its two guards failed and the effect did not carry over between bouts. W03 keeps its status.*
 
+2026-12-27 · @weals-theater with OpenAI Codex · [#3809](https://github.com/DenisSergeevitch/whales2human/pull/3809) · No discovery changed. [Actual coda order fits sensor changes](theories/current/coda-order-and-motion.md) better than reversed order on average for both roles. After review, only the adjusted comparison gives a stable wearer lead. Impulses alone can produce it on raw signals. Neither joint starts nor the separate search-click finding changes.
+
 *Reviewed 2026-12-22 in [#1303](https://github.com/DenisSergeevitch/whales2human/pull/1303). No discovery changed and the progress bar is unchanged. A [replay of 40 randomly drawn guide sections](experiments/replay-sample/README.md) returned all 536 stated values, 39 sections as written. The same programs were run on the same data, so this checks the records and not the methods.*
 
 *Reviewed 2026-12-24 in [#2442](https://github.com/DenisSergeevitch/whales2human/pull/2442). No discovery changed and the progress bar is unchanged. Of 95 commands that print a verdict after random draws, [91 keep every verdict word with other random starts](experiments/random-start/README.md). The planned decision of [W01 prefix order](theories/current/w01-prefix-rise.md) does not, as its page already says.*
