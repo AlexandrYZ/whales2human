@@ -189,20 +189,25 @@ def check():
         print(n, len(k), "files, one an hour;", good, "of 10 heads can be read, carry the hour of their name and give 0 to 30 degrees")
 
 
+def when(head):
+    """Minute of the first ping and temperature"""
+    return int.from_bytes(head[20:22], "big"), celsius(head)
+
+
 def read(out):
     pathlib.Path(out).mkdir(exist_ok=True)
     for n, (folder, _) in STATIONS.items():
         k = files(folder)
-        with ThreadPoolExecutor(16) as pool: c = list(pool.map(lambda f: celsius(fetch(ARCHIVE + urllib.parse.quote(f), 124)), k))
+        with ThreadPoolExecutor(16) as pool: c = list(pool.map(lambda f: when(fetch(ARCHIVE + urllib.parse.quote(f), 124)), k))
         with open(pathlib.Path(out) / f"{n}-floor.csv", "w", newline="") as f:
-            w = csv.writer(f, lineterminator="\n"); w.writerow(["hour", "celsius"]); w.writerows((f"20{a[-12:-4]}", f"{b:.3f}") for a, b in zip(k, c) if b is not None)
-        print(n, len(k), "files,", sum(b is None for b in c), "without a temperature")
+            w = csv.writer(f, lineterminator="\n"); w.writerow(["hour", "minute", "celsius"]); w.writerows((f"20{a[-12:-4]}", m, f"{b:.3f}") for a, (m, b) in zip(k, c) if b is not None)
+        print(n, len(k), "files,", sum(b is None for _, b in c), "without a temperature, first ping in minute", collections.Counter(m for m, _ in c).most_common(3))
 
 
 def score(folder, out):
     s, series = trains(folder), {}; show = lambda b, e: f"{100 * b:+.2f}% per degree ({100 * (b - e):+.2f} to {100 * (b + e):+.2f})"
     for n in s:
-        r = list(csv.DictReader(open(pathlib.Path(out) / f"{n}-floor.csv"))); series[n] = np.array([days(x["hour"], "%Y%m%d%H") for x in r]), np.array([float(x["celsius"]) for x in r]); c = np.interp(s[n]["t"], *series[n])
+        r = list(csv.DictReader(open(pathlib.Path(out) / f"{n}-floor.csv"))); series[n] = np.array([days(x["hour"], "%Y%m%d%H") + int(x["minute"]) / 1440 for x in r]), np.array([float(x["celsius"]) for x in r]); c = np.interp(s[n]["t"], *series[n])
         print(f"{n}: {len(c)} double trains on {len(set(s[n]['night']))} nights, temperature 10/50/90% {np.percentile(c, 10):.1f}/{np.median(c):.1f}/{np.percentile(c, 90):.1f}, spread left after season and hour {rest(c, season(s[n])).std():.2f}, in the middle of the wrong dates {np.median(rest(moved(s[n], *series[n]), season(s[n])).std(0)):.2f}")
     for what in ("gap", "pace"):
         ys = {n: s[n][what] for n in s}; curve, level, alone, low, high, m, v = judge(ys, s, series); print(f"\n{what}: {show(*curve)}\n  a level for every {LEVEL} nights: {show(*level)}\n  " + "\n  ".join(f"{n} alone: {show(*x)}" for n, x in alone.items()) + f"\n  of {m} pairs of wrong dates {low:.1%} give a correlation as low, {high:.1%} one as high")
