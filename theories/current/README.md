@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3907 · Testing an echo on paired spectra](echo-tilt.md) · The copy scored 4.156 dB error and 81.60% sign agreement versus 3.758 dB and 91.32% for smooth. It predicted 9 of 13 reversals and added 5 among the other 26. Repeat on raw waveforms with a separate measurement of the direct and reflected path delays. @eugeneasib · [#3907](https://github.com/DenisSergeevitch/whales2human/pull/3907)
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
