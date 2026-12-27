@@ -9,12 +9,19 @@
 | Does the tag wearer pause for two seconds after another whale finishes a coda? | S19A and S04 | [#1402 · Pause](pause-summary.md#where-we-stop) | Two calling whales wearing synchronized tags in a new encounter, so we can identify each caller and account for the wearer's own rhythm. |
 | Does one whale start within a second because it heard the other begin? | S19A and S04 | [#1408 · Joining](joining-summary.md#next-test) | Synchronized tags, or tags and a hydrophone array in the same new encounter, to tell whether the sound reached each whale before it started. |
 | Does a new arrival change an ongoing coda? | S19A and S04 | [A click still pending](coda-in-progress.md) | New synchronized encounters with direct arrival times and one- and two-click attempts retained. Check whether new timing helps beyond the earlier rhythms. |
+| Does an outsider interrupt more often than a usual partner? | Seven S19A development dates | [Next click after entry](third-stop.md) | Count disagreements after the shortest listed length. All three repeat matches were at two clicks, where this export already implies continuation. |
 
 Moving the pause cutoff from 2.0 to 2.2 seconds on S19A alone sends us back to [#1402](pause-summary.md#where-we-stop). A suspected timestamp error still merits an audit. A [ten-second count](ten-second-total.md) asked a different question on familiar recordings. Did a whale add a call or move one forward? That test was inconclusive. Check any new pair with the [data audit](../../.agents/skills/whale-data-audit/SKILL.md) before treating it as independent.
 
+[A late return during an overlap](../failed/late-flanks.md) raised error on the next complete gap by 1.184 ms. The same update hurt more on the earlier gap. Test matched on-time and late returns with both voices localized and the earlier gap already measured.
+
 ## Evidence on shared rhythm
 
+[An unusually close match](record-match.md) changed eight of 64 choices between two personal clocks. Both changes with a candidate next came on 2 March. Even selecting from the caller's available shapes after seeing the answer could only tie recency, 18/64. Compare against recency as well as pace in independent localized trios.
+
 [Ordered coda prefixes](paired-ordered-prefix.md) gave four jointly credited next-wearer marks in seven issued opportunities, all from one reused encounter. The ordered and sorted rules agreed on all seven. Check independent pairing and cue disagreement before scoring the forecast. @SeiOkami [#3194](https://github.com/DenisSergeevitch/whales2human/pull/3194).
+
+[Double-turn rhythm](double-turn-rhythm.md) compared retaining the earlier opening with the same forecast using both recent openings. Three strict and seven wider returns could distinguish the two. Earlier weighting increased loss, and both comparisons missed the sample floor. @SeiOkami with Codex · [#3244](https://github.com/DenisSergeevitch/whales2human/pull/3244).
 
 [Paired recipient map](paired-recipient-map.md) found no cue with two mapped prior companions among 497 focal marks. The next-caller endpoint remains unresolved. Bring independent source localizations in continuously covered bouts with repeated pre-cue calls from both candidates. @SeiOkami [#3005](https://github.com/DenisSergeevitch/whales2human/pull/3005).
 
@@ -382,6 +389,8 @@ receiving A’s second click. This assumes a first interval of at least
 The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at once by direction off Hawaii. Their search clicks show no clear response to each other. Others follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms, if every whale heard pushes at once and the sound takes almost no extra travel time ([correction](side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold)). The question about codas remains open.
 
 A [forecast from earlier marks](past-phase.md) asked whether that beat persisted into the next half minute. Restarting tracking per file raised forecast error on all three dates. Cutting previously tracked sequences gave a small overall gain. Both approaches had too few minutes to decide.
+
+[The Atlantic forecast](frozen-directions.md) learned from a full minute and froze the directions before predicting. Adding phase helped in 7 of 25 weeks. Even with only a 2.2 ms beat in the target the mean saving was 0.66 ms², below the required 1. [Moving click times](../../experiments/frozen-directions/moved.md) gave too few decisions on displaced trains. Simulated missing marks reduced recovery even on regular artificial trains.
 
 ## A two-tag sampling limit
 
