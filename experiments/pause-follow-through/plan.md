@@ -138,3 +138,19 @@ an absent biological effect, claim a Listener check or spend new dates.
 Recount decisive cases independently from source using separate indexing.
 Run `python -I experiments/pause-follow-through/score.py D` with NumPy and
 SciPy, D holding clall.txt and S06/. Preserve failures and counterexamples.
+
+### Implementation conventions, 27 December before counting
+
+Use tick minus each offset for local pressure and mark windows. For the
+copy screen take marks in those local windows then add the offset. Count
+cross differences with multiplicity. For the isolated-mark check consult
+the immediate predecessor even before t−60. Test the four 10 s changes
+ending at t, t−10, t−30, t−40, and exclude on any violation. Apply the
+buffer to every sample including the initial one-second block. Show the
+three changes on B whenever covered, reporting a separate history flag
+for both tags. For controls, a same-B donor must have a seen end and
+complete +180 follow-up by issue. Skip incomplete donors before ranking,
+print squared distances, and do not replace missing target outcomes.
+For the A-not-rising sensitivity restrict the primary comparisons to those
+issues (same references). Count a missing date as unsupported only if no
+comparison remains in that stress. Primary still needs three dates.
