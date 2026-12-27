@@ -3621,8 +3621,18 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-27 | @ormeilu · [#3731](https://github.com/DenisSergeevitch/whales2human/pull/3731) | [T-392 · B’s own deadline](theories/current/extra-deadline.md) | Reuse [S19A](#s19a-retagged-deployment) as in [#3388](theories/failed/pause-prefix.md). Reconstruct clicks and local roles from Tag, REC, Bout, Whale, TsTo, nClicks and ICIs on one view per date for 14 dates. Compare extra clicks with projected return deadlines. |
 | 2026-12-27 | @ormeilu · [#3732](https://github.com/DenisSergeevitch/whales2human/pull/3732) | [T-293](theories/current/vowel-views.md) | Reused [S19A](#s19a-retagged-deployment) marks and conflicting credits, [S58B](#s58b-spectral-labels) categories and types, [S293P](#s293p-paired-click-spectra) powers (061b fit, 119/090 test, 091 check), [S06](#s06-depth-and-posture) repaired rotations and depths, [S1821W](#s1821w-wear-estimates) intervals and merged [S3092L](#s3092l-cross-tag-links) links to predict the order on the second tag. Same recordings. |
 | 2026-12-27 | @ormeilu · [#3740](https://github.com/DenisSergeevitch/whales2human/pull/3740) | [T-3740 · CalCOFI clock](theories/failed/calcofi-clock.md) | [S3740V](#s3740v-calcofi-visual-surveys) PM sighting times, updates and offsets against [S3740A](#s3740a-calcofi-sonobuoys) sample spans, effort sheet and three waveform checks. |
+| 2026-12-27 | @astandrik with OpenAI Codex · [#4097](https://github.com/DenisSergeevitch/whales2human/pull/4097) | [T-4097 · How many roles to verify?](theories/current/role-audit.md) | [S19A](#s19a-retagged-deployment), DSWP and Assayag, Gero, Paradise and Diamant for 13 training dates. [S04](#s04-may-recordings), DSWP / CETI and Gubnitsky, Mevorach, Gero, Gruber and Diamant for 17 paired sheets and FLACs on 20 and 23 May. [S01](#s01-dominica-dialogues), Sharma et al., and two more S04 pairs only for candidate recovery. [Input versions, rights and reuse](experiments/role-audit/README.md#inputs). [S4097M](#s4097m-audit-methods) for comparisons. Derived bounds only, no new recording. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
+
+## S4097M Audit methods
+
+Method comparisons for [T-4097](experiments/role-audit/bounds.md#precedents). Read on 27 December 2026. Public papers linked only. The authors retain their respective rights. No third-party text, software or data from these papers are distributed here.
+
+- S4097M.1. Scott Aaronson, [Quantum Certificate Complexity](https://arxiv.org/abs/quant-ph/0210020v1), 2002, Definition 3. Verification of a fixed Boolean input.
+- S4097M.2. Mathieu Dahan, Lina Sela and Saurabh Amin, [Network Inspection for Detecting Strategic Attacks](https://arxiv.org/abs/1705.00349v4), 2017, revised 2020. Randomized inspection via covers and packings.
+- S4097M.3. Kellie Ottoboni, Philip B. Stark, Mark Lindeman and Neal McBurnett, [Risk-Limiting Audits by Stratified Union-Intersection Tests of Elections](https://arxiv.org/abs/1809.04235v1), 2018. Stratification and risk control.
+- S4097M.4. Warpify Robotics, [How many unflagged CCTV and patrol robot checks should a human audit across two shifts?](https://www.alphaxiv.org/abs/2612.two-shift-robot-audit-sampling?utm_source=alphaxiv-mcp&utm_medium=mcp), AI-generated preprint v1, 23 December 2026. Motivation for the recognition sensitivity only.
 
 ## S3549A Figshare inventory
 

@@ -4,7 +4,7 @@
 [Proof](bounds.md) · [Results](expected.json) ·
 [PR](https://github.com/DenisSergeevitch/whales2human/pull/4097)
 
-Three independent entry points below. Start in the repository root.
+The checks below can be run separately. Start in the repository root.
 No script downloads data. No other PR checkout is required.
 
 ## Check the finite claim without recordings
@@ -15,7 +15,7 @@ Python 3.12 standard library only. This accepts the graph as input.
 python3 -ISB experiments/role-audit/check.py
 ~~~
 
-The first three numbers on each line of `risk32_min5_min0` give
+Each entry in `risk32_min5_min0` gives
 the optimum risk at 32, minimum budget at 5% and minimum at zero.
 Expect `37/102, 49, 51` for free choice and `11/15, 80, 80` with both
 constraints. `risk_by_cap` runs from 0 through 51 checks. See
@@ -72,7 +72,8 @@ python3 -IB experiments/role-audit/replay.py --data "$DATA" --out "$OUT"
 
 Expect `79801 role assignments. All requested results match.` The
 replay checks source hashes before and after, reads S04 with xlrd
-and the repository's [second reader](../s04_biff.py), refits the two
+and @prokopchukalexan's [second reader](../s04_biff.py) from
+[#1132](https://github.com/DenisSergeevitch/whales2human/pull/1132), refits the two
 models and compares the reconstructed incidence and every requested
 result with the shipped files. It writes `results.json` and local
 intermediates. Without `--insertions` the expected `insertions`
@@ -109,7 +110,7 @@ Optional. Also requires SciPy 1.16.3, a C++17 compiler with `__int128`
 as `c++` (tested with Apple clang 17) and permission to create local
 symlinks. It repeats [#2015](../early-arrival/pool.py) and
 [#1647](../missed-codas/find.py) using [seven pinned files](readers.sha256).
-The search covers 19 clips. Only 16 candidates in the 17 scored files
+The search covers 19 clips. Only 16 candidates in the 17 retained files
 enter the stress. The second judge marked nine of these `y`. Their
 status is not ground truth.
 
@@ -172,7 +173,7 @@ python3 -ISB experiments/role-audit/verify_lean.py "$LEAN_BIN" --fresh
 rejects a stronger assumption or altered transcript. The conditional
 proof does not establish any biological input.
 
-The initial local generator consumed its iterator after the empty
+During the new implementation the initial generator consumed its iterator after the empty
 edit. The case count rejected that run. A regression test now uses
 one-shot iterators. The [public plan](plan.md) and [follow-up](bounds.md)
 separate prior results, subsequent checks and assumptions.

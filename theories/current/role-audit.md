@@ -73,7 +73,7 @@ In contrast, removing any one contributing clip still leaves a gain of
 at least +0.006425 on 20 May and +0.005591 on 23 May with
 the same last-mark rule. Clip deletion and relabelling answer different
 questions. This example also differs from dropping clip **7** in the
-four-group deadline test in #3814.
+four-group deadline test that [@crimeacs challenged in #3814](https://github.com/DenisSergeevitch/whales2human/pull/3814#issuecomment-8123614007).
 
 ## What our audit adds
 
@@ -159,7 +159,7 @@ counterexample and tight bounds on this roster.
 
 | Related work | What changes here |
 |---|---|
-| [#3263](../failed/opener-stability.md) | Three readings determine an opener verdict among 32 completions of five unknown outcomes. Here a new role can change which windows exist. We price certification only on agreement. |
+| [#2937](https://github.com/DenisSergeevitch/whales2human/pull/2937) and [#3263](../failed/opener-stability.md) | The earlier verification budget concerned fixed opener forecasts. In #3263 three readings determine an opener verdict among 32 completions of five unknown outcomes. Here a new role can change which windows exist. We price certification only on agreement. |
 | [#3315](../failed/choice-information.md) | The 614 answers concern power for a future form contrast. The costs here count checks of an existing record. Five percent refers to missing a score reversal. |
 | [#3814](https://github.com/DenisSergeevitch/whales2human/pull/3814) | We reuse the fixed three-second score, ten targets and triage design. We test interacting edits, two end rules and the best achievable review risk. The earlier deadline and shape results stand. |
 | [#4036](https://github.com/weals-theater/whales2human/blob/b0fc85fd3daf5f0e7fc65ff54d78d7117e227413/theories/current/role-budget.md) | @weals-theater's one-sided audit motivated the risk question. Their 82 pair checks address excess switching on 14 S19A dates with a cap of 144 missing starts and arbitrary role errors. We query distinct single roles on S04 under a two-error cap. |
