@@ -11,7 +11,7 @@ Sperm whales heard at the same time drift round our Atlantic landers as if they 
 - As in [`far.py`](../adeon/far.py), with its constants: bearings only, windows of 60 s every 30 s, whales at least 12 degrees apart and heard together for at least 120 s. No surface echo is needed.
 - **Score:** sum(cos * z1 * z2) / sum(|cos * z1 * z2|), z a drift divided by its error, cut at 3. From -1 to +1.
 - **Unit:** a run of dates, days in a row (UTC) with pairs at one place.
-- **Judged by turning whales:** the drift of every whale is turned round or not at random, 10,000 times, who was heard with whom stays. The interval from drawing runs again, which our earlier pages used, passes in 4 to 9% where nothing is shared if there are few runs ([output](runs-needed.txt)). The turning passes in 2 to 3%, as it should, and finds a common way about as often. The interval is shown, without a vote.
+- **Judged by turning whales:** the drift of every whale is turned round or not at random, 10,000 times, who was heard with whom stays. A whale keeps its turn through all its recordings: whales of one place up to 2 hours and 30 degrees apart count as the same, nearest first (`chains` in [`runs_needed.py`](runs_needed.py)). Where nothing is shared this passes in 2 to 4%, and the interval from drawing runs again, which our earlier pages used, in 4 to 9% if there are fewer than 20 runs ([output](runs-needed.txt)). It finds a common way about as often. The interval is shown, without a vote, and so is the turning of whole runs.
 
 ## Split
 
