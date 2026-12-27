@@ -2,7 +2,7 @@
 
 On 10 April 2015 **100b left the surface at least 35.4 seconds after 100a in the third paired rest, yet reached the upright label at least 1.4 seconds earlier**. This reversal survives the range of constant clock offsets supported by deep dives photographed on one camera clock. The label uses a centred minute of pitch. It cannot date the first movement of a possible listener.
 
-27 December 2026 · @ormeilu with Codex · [plan committed before scoring](plan.md) · [original study](../../theories/current/asleep.md) · [movement guide](../../theories/current/listener-summary.md). One reused encounter, no replication.
+27 December 2026 · @ormeilu with Codex · [#3701](https://github.com/DenisSergeevitch/whales2human/pull/3701) · [original plan](https://github.com/ormeilu/whales2human/blob/fa66d31d37ea21602d7129cd65f0b342ce7330bd/experiments/rest-clock-april/plan.md) · [original study](../../theories/current/asleep.md) · [movement guide](../../theories/current/listener-summary.md). One reused encounter, no replication. We committed the plan locally before the main count and published it after that count and its independent check.
 
 ## Four pairs and two unmatched starts
 
@@ -31,20 +31,33 @@ Following [T-2023](../../theories/current/dive-order.md#camera-clocks-for-ten-ta
 
 A is 100b (SOPH), B is 100a (LAIUS). B was shallow and changed depth by at most 0.5 m at the two checks 40 and 30 s before all six departures. A too was shallow at both checks for **4/4 paired starts and 0/2 unmatched starts** across the full-day clock range. That leaves no same-phase solo comparison. The third pair fails the 30 s departure test despite sharing this phase.
 
-Of 47 and 173 [S19A](../../SOURCES.md#s19a-retagged-deployment) rows, all had usable click trains. Neither tag listed even a possible coda ending in any of the six two-minute windows ending 30 s before B left. Thus zero five-click candidates, consistent with [#3024's broader search](../recheck-paired-rest-gap/README.md). The last 30 seconds are outside this screen. Neither the catalogue nor the photos document continuous acoustic coverage. Surface gaps, missing direct arrivals, other callers and echoes remain possible. No silence, caller assignment, hearing or acoustic forecast follows. Dropping this one day leaves no observations.
+Of 47 and 173 [S19A](../../SOURCES.md#s19a-retagged-deployment) rows, all had usable click trains. Neither tag listed even a possible coda ending in any of the six two-minute windows ending 30 s before B left. Thus zero five-click candidates, consistent with [#3024's broader search](../recheck-paired-rest-gap/README.md). The last 30 seconds are outside this coda screen. Neither the catalogue nor the photos document continuous acoustic coverage. Surface gaps, missing direct arrivals, other callers and echoes remain possible. No silence, caller assignment, hearing or acoustic forecast follows. Dropping this one day leaves no observations.
+
+### One click list breaks the apparent quiet
+
+After the coda count we [specified a separate check](https://github.com/ormeilu/whales2human/blob/60ff27533512634e3bde52f489ed8bbc56870bbb/experiments/rest-clock-april/plan.md#supplemental-click-inventory--27-december-2026) of [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). **100b has listed clicks before the first solo departure of 100a.** At least one mark stays inside the window under every full-day correction in each of two intervals, from 150 to 30 s before departure and from 30 to 1 s before. We left the uncertain crossing second out.
+
+| Departure of 100a | Both shallow under the phase rule | Windows with a listed click on 100b, earlier / later | On 100a, earlier / later |
+| --- | ---: | ---: | ---: |
+| Paired by posture | 4/4 | 0/4, 0/4 | 0/4, 0/4 |
+| Solo | 0/2 | 1/2, 1/2 | 0/2, 0/2 |
+
+The possible and secure counts agree. A separate calculation used elapsed time to each independently reconstructed departure and tested the two window edges directly. It reproduced all 24 tag-window indicators for each definition. The two positive windows describe one departure, excluded by the phase screen. The click list gives neither a five-click coda nor evidence of its source or of arrival at 100a. Neither list certifies silence elsewhere.
 
 The next test needs continuous synchronized recordings of both wearers during shallow breaks with both paired and solo returns in the same phase. Establish the clocks before the breaks. Mark direct arrivals blind to movement and test prediction against the two whales' earlier depth and speed before either has started down.
 
 ## Replay
 
-Python 3.11+ with NumPy and SciPy (tested with 3.14.6, 2.5.5 and 1.18.1). Place these four originals in one directory outside Git. Only 10 April data enter the analysis. The program checks SHA-256 before parsing.
+Python 3.11+ with NumPy and SciPy (tested with 3.14.6, 2.5.5 and 1.18.1). Place the first four originals in one directory outside Git. The fifth file supplies the supplemental check. Only 10 April data enter the analysis. The program checks SHA-256 before parsing.
 
 * Jacobs et al. [S06 v2](../../SOURCES.md#s06-depth-and-posture), CC BY 4.0, sw15_100aprh10.mat and sw15_100bprh10.mat from the [pinned list](../inputs.sha256). Pressure, pitch and the raw axes for the fixed frame of [#2647](../../discoveries/drifting-posture.md). Wear limits and initial pressure repair from [s06.py](../../tools/s06.py) at bac1ad04c8.
 * Konrad, Frasier, Whitehead and Gero [S1645B](../../SOURCES.md#s1645b-dominica-sighting-records), CC0, PhotoID workbook as photos.xlsx. DSWP collection and identification. The [T-2023 reader](../dive-order/photographs.py) supplies date, time, body part and ID.
 * Assayag, Gero, Paradise and Diamant [S19A](../../SOURCES.md#s19a-retagged-deployment), DSWP recordings, revision aab40e2, CSV as retagged.csv. Separate data terms unclear. No source rows included.
+* Marques and the original tag teams including DSWP [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), revision f35af43, clall.txt under Related Files in the supplement. No separate licence identified. The optional second argument checks its digest and reads only the two tags for the count.
 
 ```sh
 python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR
+python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 ```
 
-Expect the table above. The per-tag fit endpoints printed by the program are in tenths of seconds. Corrections and lag ranges are in seconds. Margin 4800 is the conservative cut, 10 the conditional one and 11 its follow-up. No hand matching. Codex also ran a separate local calculation using openpyxl, direct projection of raw acceleration, scalar median windows, a pressure scan and interval endpoints in place of grid search. It reproduced the ten departures, both sets of four lags, full and earlier clock limits, phase exclusions and empty windows.
+Expect the lag table above. With the click file, expect two (1, 1) flags on the first solo row for sw15_100b and zeros elsewhere. The per-tag fit endpoints printed by the program are in tenths of seconds. Corrections and lag ranges are in seconds. Margin 4800 is the conservative cut, 10 the conditional one and 11 its follow-up. No hand matching. Codex also ran a separate local calculation using openpyxl, direct projection of raw acceleration, scalar median windows, a pressure scan and interval endpoints in place of grid search. It reproduced the ten departures, both sets of four lags, full and earlier clock limits, phase exclusions and empty windows.

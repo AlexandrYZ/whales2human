@@ -4630,10 +4630,11 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1621 · Rest in step](asleep/README.md) · [April photo clock and surface departures](rest-clock-april/README.md)
 
-With NumPy, SciPy and the [four pinned files](rest-clock-april/README.md#replay), expect three close departures on the full-day clock and one using conservative early anchors.
+With NumPy, SciPy and the [four pinned files](rest-clock-april/README.md#replay), expect three close departures on the full-day clock and one using conservative early anchors. The second command adds S429C and finds listed clicks on 100b before one solo departure of 100a.
 
 ```sh
 python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR
+python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 ```
 
 [T-1685 · Contrast or style between the calls of one clan](contrast/README.md)

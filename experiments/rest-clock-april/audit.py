@@ -214,7 +214,37 @@ def availability(a, pairs, pressure, logs, deep, bursts, delta, marks):
         print(i, "phase B,A", bool(phase_b), phase_a, "marks (all,five) a,b", counts)
 
 
-def main(folder):
+def click_windows(path, starts, pairs, delta):
+    """Separate S429C inventory. A timestamp alone cannot identify its maker."""
+    verify(path, "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2")
+    if delta is None:
+        print("No joint clock, skip click inventory")
+        return
+    lists = {"sw15_100a": set(), "sw15_100b": set()}
+    with path.open() as f:
+        rows = csv.reader(f, delimiter=" ", skipinitialspace=True)
+        next(rows)
+        for row in rows:
+            if row[2] in lists:
+                sec = float(row[1])
+                if 0 <= sec < s06.END[row[2]]:
+                    lists[row[2]].add(sec)
+    for tag, times in lists.items():
+        if not times:
+            print(tag, "no list, abstain")
+            continue
+        lo, hi = (0, 0) if tag.endswith("a") else (SHIFT + delta[0], SHIFT + delta[1])
+        print(tag, "windows (possible, secure) for 150–30 and 30–1 seconds before departure")
+        for i, (d, _) in enumerate(starts, 1):
+            flags = []
+            for start, end in [(d-150, d-30), (d-30, d-1)]:
+                possible = any(t+hi >= start and t+lo < end for t in times)
+                secure = any(start <= t+lo and t+hi < end for t in times)
+                flags.append((int(possible), int(secure)))
+            print(i, "paired" if d in pairs else "solo", flags)
+
+
+def main(folder, clicks=None):
     logs, marks, photos = inputs(folder)
     for repair in (False, True):
         print("posture repair", repair)
@@ -231,7 +261,9 @@ def main(folder):
             pairs = comparison(a, b, delta, omissions)
             if repair:
                 availability(a, pairs, p, logs, deep, bursts, delta, marks)
+                if clicks and not extra:
+                    click_windows(clicks, a, pairs, delta)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(*map(Path, sys.argv[1:]))

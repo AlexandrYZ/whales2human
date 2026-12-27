@@ -82,13 +82,13 @@ Between the first and the second rest of 31 March there was one short exchange o
 
 ## The April clock
 
-27 December 2026 · @ormeilu · [Plan, all four pairs and replay](../../experiments/rest-clock-april/README.md)
+27 December 2026 · @ormeilu · [#3701](https://github.com/DenisSergeevitch/whales2human/pull/3701) · [Plan, all four pairs and replay](../../experiments/rest-clock-april/README.md)
 
 [Photographs of deep dives](dive-order.md#camera-clocks-for-ten-tag-days) give a check independent of the rests. Assuming one camera clock and constant offsets, the third pair left the surface **35.4 to 51.6 seconds apart**. The first whale took 177 seconds to reach the upright label and the second took 125. That puts the labels in the opposite order. Removing one of nine photo matches can make the label order uncertain. The departure gap stays above 35 seconds in all nine checks.
 
 Using only anchors safely available 150 seconds before 100a left, only the fourth pair is securely within 30 seconds. The first lacks enough anchors unless we assume the common hour correction. The second could be 32.1 seconds apart. Allowing different camera clocks leaves all four unresolved.
 
-Neither tag listed a coda ending 150 to 30 seconds before any of the six departures of 100a, consistent with the [paired catalogue check](return-to-rest.md#paired-catalogue-check--25-december-2026). Both tags were shallow at both checks before all four paired starts and neither solo start. We lack continuous sound and a solo comparison in the same movement phase.
+Neither tag listed a coda ending 150 to 30 seconds before any of the six departures of 100a, consistent with the [paired catalogue check](return-to-rest.md#paired-catalogue-check--25-december-2026). The [separate click list](../../experiments/rest-clock-april/README.md#one-click-list-breaks-the-apparent-quiet) does have marks on 100b before the first solo departure of 100a. Both tags met the shallow phase rule before all four paired starts and neither solo start. We lack continuous sound and a solo comparison in the same movement phase.
 
 ## What to test next
 
