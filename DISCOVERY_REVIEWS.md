@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) · No discovery changed and the progress bar is unchanged. T-3830 holds two plans about the double click of [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654), [every summer night](experiments/virginia-summer/plan.md) and [the temperature at the sea floor](experiments/virginia-warmth/plan.md), the second an idea of @crimeacs. Exploratory, stage `SENDER`, no result yet.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) · No discovery changed. T-3516 · [Timing and activity interactions](theories/failed/paired-incremental.md) · All forecasts lost to speed alone on three reused dates. No progress check changed.

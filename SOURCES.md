@@ -10,6 +10,8 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-27 | @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) | [T-3830 · Virginia summer](experiments/virginia-summer/plan.md), plan and control | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire, JASCO Applied Sciences and NOAA: sound of hydrophone 1 of VAC2019-510 (June 2020) and VAC2018-506 (June and September 2018) by day, and controls from BLE2018-508, HAT2018-381, SAV2018-505 and WIL2018-379. Every file, also those still to be opened, with its MD5 in [`recordings.csv.gz`](experiments/virginia-summer/recordings.csv.gz), checked on download. The controls were drawn from the recordings of [T-2986](tools/whale-minutes.md) by @lemonleks. The rule was chosen on recordings opened for [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654), real double clicks from them were planted into the controls with the click tables of T-2986, and it was tried on the published sound of Zhang and Katsnelson 2021 ([doi:10.3389/fmars.2021.671965](https://doi.org/10.3389/fmars.2021.671965), CC BY 4.0), measured only. Published are our own measurements, one row a recording, and no sound. Terms: SADEON asks for its citation. |
+| 2026-12-27 | @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) | [T-3830 · Virginia warmth](experiments/virginia-warmth/plan.md), plan, idea of @crimeacs | Plan only, no temperature of the two recorders read yet. New [S-OOI-PIONEER](#s-ooi-pioneer-pioneer-moorings-off-north-carolina), only for the power of the test. New [S3830F](#s3830f-fish-sounds-and-temperature), numbers quoted from three papers. Reuse the click table of T-3654 at `5ebd77f29b`, from [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive). [SADEONE](#sadeone-adeon-echosounders): the first 124 bytes of 20 hourly files of ar040-vac-55144 and ar049-vac-5144, checked for the right hour and a value from 0 to 30 °C, no value shown. Formula of the thermometer from [T-2135](experiments/instruments/echosounder.py) by @abarsegov. |
 | 2026-12-26 | @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) | T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3549A](#s3549a-figshare-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) | T-3516 · [Timing and activity interactions](theories/failed/paired-incremental.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3516A](#s3516a-delaware-archive-check) checks availability. |
 | 2026-12-26 | @loglapa · [#3520](https://github.com/DenisSergeevitch/whales2human/pull/3520) | T-3520 · [Directional timing corrections](theories/failed/paired-regimes.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3520A](#s3520a-gulf-survey-check) checks availability. |
@@ -11567,6 +11569,21 @@ accessed 2026-12-22.
   before fetching.
 - **Reserved, not opened:** 2024-01-08 to 2024-03-24 and all dates from
   2025-01-01, for a later repeat of #1651 and #1673.
+
+## S-OOI-PIONEER Pioneer moorings off North Carolina
+
+**NSF Ocean Observatories Initiative (OOI)**. *Coastal Pioneer MAB: Northeastern Profiler Mooring* and *Southeastern Profiler Mooring: Wire-Following Profiler: CTD*, CP14NEPM-WFP01-03-CTDPFK000 and CP14SEPM-WFP01-03-CTDPFK000. OOI Data Explorer, ERDDAP, [northeastern](https://erddap.dataexplorer.oceanobservatories.org/erddap/tabledap/ooi-cp14nepm-wfp01-03-ctdpfk000.html), [southeastern](https://erddap.dataexplorer.oceanobservatories.org/erddap/tabledap/ooi-cp14sepm-wfp01-03-ctdpfk000.html), accessed 2026-12-27.
+
+- **Used:** `sea_water_temperature_profiler_depth_enabled` within 3 m of 212 and 257 m, asked for April to November of 2024 and 2025. The records begin on 10 April 2024, the southeastern one ends on 4 July 2025. Only as borrowed water, to see what [the plan](experiments/virginia-warmth/plan.md) can find. No result on the animals rests on it. `warmth.py water` fetches it again, no copy is included.
+- **Terms:** the datasets say "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies." OOI asks for the acknowledgement given under [S-OOI](#s-ooi-oregon-offshore-hydrophones).
+
+## S3830F Fish sounds and temperature
+
+Three papers, read for their numbers on 27 December 2026 for [the plan](experiments/virginia-warmth/plan.md#what-is-known-about-fish) of T-3830. No file is included, the percentages per degree are ours.
+
+- **L. Kéver, K. S. Boyle and E. Parmentier** (2015). [Effects of seawater temperature on sound characteristics in *Ophidion rochei* (Ophidiidae)](https://doi.org/10.1111/jfb.12730), *Journal of Fish Biology* 87:502-509. Read in the [copy of the University of Liège](https://orbi.uliege.be/handle/2268/184282).
+- **Sandra Papes and Friedrich Ladich** (2011). [Effects of temperature on sound production and auditory abilities in the striped Raphael catfish *Platydoras armatulus* (Family Doradidae)](https://doi.org/10.1371/journal.pone.0026479), *PLoS ONE* 6:e26479. CC BY 4.0.
+- **Shannon W. Ricci, DelWayne R. Bohnenstiehl, David B. Eggleston, M. Lisa Kellogg and R. Patrick Lyon** (2017). [Oyster toadfish (*Opsanus tau*) boatwhistle call detection and patterns within a large-scale oyster restoration site](https://doi.org/10.1371/journal.pone.0182757), *PLOS ONE* 12:e0182757. CC BY 4.0.
 
 ## S1575W Dominica transponder cruise
 
