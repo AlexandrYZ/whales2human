@@ -65,6 +65,8 @@ def main(path):
     dates = {"sw"+k[5:]: r["date"] for r in read("tools/encounters.csv")
              for k in r["views"].split() if k.startswith("S19A:")}
     links, partial, panel = [], set(), set()
+    reverse_drop = []
+    changes, deleted = Counter(), set()
     for r in read("tools/coda-pairs.csv", "61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b", normalize=True):
         if r["table"] != "S19A":
             continue
@@ -76,6 +78,7 @@ def main(path):
             partial.add(len(links))
         twice = int(r["click_twice"] or 0)
         assert twice in (0, a, b)
+        reverse_drop.append(twice or min(a, b))
         links.append(Link(a, b, twice or max(a, b), bool(part or twice or r["clicks"] != r["other_clicks"])))
     rows = defaultdict(list)
     raw = invalid = outside = 0
@@ -96,6 +99,8 @@ def main(path):
     on = {e.drop for e in links}
     off = {e.drop for e in links if not e.switch}
     first = {max(e.a, e.b) for e in links}
+    reverse_on = set(reverse_drop)
+    reverse_off = {drop for e, drop in zip(links, reverse_drop) if not e.switch}
     singles = [on-{k} for k, count in Counter(e.drop for e in links).items() if count == 1 and k not in off]
     exact = []
     for group in partial_groups(links, partial):
@@ -132,6 +137,22 @@ def main(path):
             diff = [x != y for x, y in zip(clean, loose)]
             for name, v in zip(["last", "ten", "gate"], diff):
                 c[name] += v
+            if "--audit" in sys.argv:
+                if diff[0]:
+                    deleted.add(loose[0][0])
+                    changes["none"] += not clean[0]
+                    changes["main_"+tag[-1]] += 1
+                if f(reverse_on)[0] != f(reverse_off)[0]:
+                    changes["reverse_"+tag[-1]] += 1
+                def availability(mask):
+                    counts = Counter(e.role for e in past if e.line not in mask)
+                    own = counts.pop(at.role, 0)
+                    return bool(own), max(counts.values(), default=0)
+                x, y = availability(off), availability(on)
+                changes["count"] += x[1] != y[1]
+                changes["own"] += x[1] != y[1] and x[0]
+                for limit in (8, 9, 10, 11):
+                    changes[limit] += (x[0] and x[1] >= limit) != (y[0] and y[1] >= limit)
             if diff[0] and example is None:
                 example = (day, at.line, loose[0], clean[0])
             for affected, fixed, settings in exact:
@@ -155,6 +176,11 @@ def main(path):
     print("pooled equal_date omit_min omit_max", *(f"{v:.6f}" for v in (
         total["last"]/total["starts"], statistics.mean(rates.values()), min(omit), max(omit))))
     print("example date target off on", example)
+    if "--audit" in sys.argv:
+        assert changes[10] == total["gate"]
+        print("post hoc deleted lines, empty, max changed all and own present before", len(deleted), changes["none"], changes["count"], changes["own"])
+        print("main a/b/c vs reversed fallback a/b/c", *(changes[k+d] for k in ["main_", "reverse_"] for d in "abc"))
+        print("eligibility at 8,9,10,11", *(changes[i] for i in range(8, 12)))
 
 
 if __name__ == "__main__":

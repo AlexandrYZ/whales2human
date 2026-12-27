@@ -4,7 +4,7 @@
 
 Does the previous other-role row depend on disputed T-3074 deletions? The earlier other-role row could change before a fixed B onset. Zero changes would defeat that concern.
 
-**106/1,527 last rows change on five reused dates, 102 under individual switches. Length eligibility changes at zero starts. Removing all duplicates instead of preserving local histories loses 40/193 eligible starts.**
+**Of 106 changed last rows in 1,527 starts, 96 leave no partner row. Eligibility changes at zero starts for ten calls and eight for eleven. Applying all count deletions to intact histories loses 40/193 eligible starts.**
 
 All starts on the five linked dates. No training or unseen outcomes. Only earlier completions on the same tag in one REC enter a history. The rival is invariance to removing suspect copies. The [guide](https://github.com/DenisSergeevitch/whales2human/blob/main/theories/current/coda-choice-summary.md) still requires independent listeners. A retrospective recorder-level audit cannot establish identity, reception or a new listener effect.
 

@@ -1,6 +1,6 @@
-# Which call came last on this recorder?
+# Disputed duplicate cuts erase the last partner row at 96 of 1,527 starts
 
-**106 of 1,527 recorder starts change their last earlier other-role row** when disputed duplicate deletions are switched together. The ten-call length test changes at **zero** of those 1,527 starts. A stable eligibility count can hide a changed input.
+**The last earlier other-role row changes at 106 of 1,527 starts. In 96 of them no partner row remains.** Switching all disputed deletions changes eligibility at zero starts under the planned ten-call limit and at eight under a post hoc limit of eleven.
 
 T-3852 · @eugeneasib with OpenAI Codex · [frozen plan](plan.md) · [counts](result.txt) · [code](check.py)
 
@@ -23,6 +23,14 @@ Of 3,933 rows, 2,406 lie outside dates with links and no other row failed the fi
 - Applying all count deletions compared with intact recorder histories changes 292 last rows and removes 40 of 193 length-eligible starts. Eligibility requires at least one prior own completion and ten from one other local role. The pooled ten-row suffix uses all other roles. A length-eligible start need not be scorable in a forecast.
 
 Any subset of switches leaves an ordered subsequence between the two extremes. If the shorter list still ends in the same ten elements, none of those elements can vanish at an intermediate setting. A threshold on retained counts is monotone as well. A backwards scan independently recovered both endpoint states for every start. Direct enumeration of 16 and 4 settings in the two components with partial links agreed at all 45 affected start-component checks. A separate SQLite recount selected the latest earlier row by descending completion, start and line with anti-joins for the two masks and recovered 106 and 292. No scoring rules changed.
+
+## Which recorder loses history?
+
+Following [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3852#issuecomment-8121854764), we traced the 106 changes to 17 deleted lines. The usual fallback drops the larger line number, giving 4 changes on a and 102 on b. Dropping the smaller line instead, while retaining the repeated-click exception, gives 102 on a and 4 on b. File order can create the apparent recorder imbalance.
+
+The largest count from any one other role changes at 124 starts, including 63 with an earlier own completion before the disputed cuts. Requiring an earlier own completion plus at least 8, 9, 10 or 11 partner calls changes eligibility at 1, 0, 0 or 8 starts respectively. Only ten was planned. This check leaves link validity open.
+
+Append `--audit` to the Python command below to run this post hoc check. The default output still matches [result.txt](result.txt).
 
 ## Replay and limits
 
