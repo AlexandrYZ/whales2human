@@ -46,7 +46,7 @@ Across `116` qualifying listed tags (`88` recording days, `21,735` consecutive b
 
 ## Strongest limitation & next decisive test
 
-- **Strongest limitation:** `clall.txt` provides click timestamps only — it cannot establish acoustic silence during a gap, and `28` of the `116` lists contain `>= 10%` rapid-click runs while `88` omit most rapid clicks (`experiments/buzz-marks/README.md`). Although removing rapid-click runs shifts the `28`-tag group by `-0.0324` and the before-vs-after asymmetry rules out symmetric missed-click artifacts, the list composition also covaries with region and sex, so the mechanism behind the regional difference remains open.
+- **Strongest limitation:** `clall.txt` provides click timestamps only — it cannot establish acoustic silence during a gap, and while `28` of the `116` lists have `>= 10%` of listed clicks meeting the rapid-run screen, fewer than `10%` of listed clicks meet that screen in the other `88` lists, leaving completeness open (only `sw10_149a` of those `88` appears in `experiments/buzz-marks/recordings.csv`, so a low recorded share cannot be separated from missed clicks on the other `87`). Although removing rapid-click runs shifts the `28`-tag group by `-0.0324` and the before-vs-after asymmetry rules out symmetric missed-click artifacts, the list composition also covaries with region and sex, so the mechanism behind the regional difference remains open.
 - **Next decisive test:** Repeat `ln(gap) ~ ln(bout_dur) + z_km` on multi-region DTAG records with **raw audio and independently verified buzz vs. silent-pause labels** to separate true silent pauses from buzz-occupied gaps across both sexes and regions.
 
 ## Reproduction
