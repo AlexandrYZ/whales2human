@@ -4,7 +4,7 @@
 
 Can a lower bound at an unknown instant certify separation at a particular train start? The suspected loss fails if every previously selected start still reaches four kilometres under the primary motion and timing allowances.
 
-**All 273 starts in 7/7 bins retained the floor at 6 m/s relative speed, 1 s timing uncertainty and zero range error. Allowing 0.5 km range error left 236/273.**
+**Allowing 500 m of range error leaves 236/273 starts certified at four kilometres. At 6 m/s, 1 s uncertainty and zero range error, the lowest minute bound already guarantees all 273.**
 
 Use the published sample of seven minutes. None of 26,806 candidate starts on 241a/b received the same certificate. Lack of a lower bound cannot establish proximity. No source identities or listener outcomes were scored. One 255b/c deployment contributes all seven bins. The floor depends on track reconstruction and speed bounds, with no direct measure of hearing.
 

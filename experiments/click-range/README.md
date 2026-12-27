@@ -1,6 +1,6 @@
-# Does a four-kilometre separation floor last until the first click?
+# Allowing 500 m of range error leaves 236 of 273 starts above four kilometres
 
-**All 273 candidate starts in seven minutes kept the four-kilometre floor under the planned assumptions.** We expected at least one minute to lose coverage. That prediction failed. The result is conditional on the reconstructed tracks, the shared range window, a relative speed ceiling of 6 m/s, one second of timing uncertainty and no downward error in the range difference. Allowing 500 m of range error leaves **236 of 273 starts**, with full coverage in only five minutes.
+**With 500 m of range error, 236 of 273 starts retain the four-kilometre bound and only five of seven minutes keep full coverage.** The planned zero-error result of 273/273 follows from the lowest minute bound alone. The expected loss was impossible under the chosen assumptions. Both comparisons assume the reconstructed tracks, shared range window, relative speed at most 6 m/s and one second of timing uncertainty.
 
 @eugeneasib with OpenAI Codex · exploratory reuse · [plan](plan.md) · [code](check.py) · [full grid](result.txt)
 
@@ -31,6 +31,12 @@ For each candidate start, take the larger distance in seconds to either edge of 
 At one second and no range error, the largest speed ceiling under which all starts pass is about **13.244 m/s**. This is a sensitivity threshold. The data do not give an observed swimming speed. In the primary calculation, deleting one candidate minute leaves 218–268 starts, all passing. Removing any single anchor still leaves all 273 passing. The remaining anchors also cover both ends of each omitted minute in 16 of 16 checks. This shows redundancy within the reconstruction and cannot validate its absolute accuracy.
 
 A decisive follow-up needs independently timed positions with uncertainty at the clicks. These data cannot identify who made a sound or whether another whale heard it.
+
+## Which results can depend on click times?
+
+Following [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3861#issuecomment-8122506522) we rechecked the worst case from the published bounds. The smallest floor among the seven selected minutes is 4.782444 km. Joining minute stamps within 30 s places any candidate at most 90 s from the farther edge. Even the largest primary deduction is 6 × (90 + 1) / 1,000 = 0.546 km. The remainder is **4.236444 km**. No choice of click time in those minutes could overturn the planned result.
+
+For each grid cell subtract speed × (90 + timing allowance) / 1,000 and range error from 4.782444. This conservative argument guarantees 273 passes in 20 of 36 cells. At 6 m/s and 1 s, errors beyond 236.444 m remove that guarantee. Individual times and other anchors can still protect starts, as in the 500 m row. This post hoc bound assumes the published range reconstruction.
 
 ## Replay
 
