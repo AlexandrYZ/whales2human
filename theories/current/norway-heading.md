@@ -1,6 +1,6 @@
-# NEW · Which way did tagged whales off Norway point, minute by minute?
+# T-3847 · Which way did tagged whales off Norway point, minute by minute?
 
-@codeproger with Claude Code · 27 December 2026 · Data check, and one planned test that is not scored yet
+@codeproger with Claude Code · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847) · 27 December 2026 · Data check, and one planned test that is not scored yet
 · [Table](../../experiments/tagged-course/norway/headings.csv.gz)
 · [Programs and commands](../../experiments/tagged-course/norway/README.md)
 · [All outputs](../../experiments/tagged-course/norway/blind.txt)
@@ -21,7 +21,7 @@ Python reads it with `gzip` and `csv`, a spreadsheet after unpacking. [`table.py
 | --- | --- |
 | `tag` | name of the tag, for example `sw19_255b` |
 | `start_utc` | first second of the minute, UTC. The minutes of two tags begin at different seconds. On five tags rows are missing, up to 162 in a row, so join by time and not by row number |
-| `heading_deg` | where the whale points: 0 north, 90 east, 180 south, 270 west ([which north](#how-we-checked-it), point 4). Mean over 60 seconds, taken on the circle |
+| `heading_deg` | where the whale points: 0 north, 90 east, 180 south, 270 west ([which north](#how-we-checked-it), point 4). Mean over 60 seconds, taken on the circle, to one decimal. 360.0 is north too, rounded up from 359.95 or more |
 | `pitch_deg` | how steeply it points, up is positive. Not the plain mean: the authors double the angle, take the mean on the circle and halve it. A whale that points steeply up and steeply down within one minute gets a steep value and not a flat one |
 | `least_depth_m` | least depth in the minute. Empty for `sw19_255d`, whose [depth sensor failed](../../tools/known-faults.csv) |
 | `sonar` | `yes` if a sonar of the ship or from elsewhere is marked in this minute |
