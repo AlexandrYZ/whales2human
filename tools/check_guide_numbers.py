@@ -12,8 +12,11 @@ Usage, from the repository root:
     python3 -I tools/check_guide_numbers.py --all           # also list rounded and unlinked numbers and links not read
     python3 -I tools/check_guide_numbers.py --strict        # exit 1 if anything is not found
     python3 -I tools/check_guide_numbers.py --chance        # how much is a found number worth?
+    python3 -I tools/check_guide_numbers.py --accepted      # leave out the numbers a reader has sorted; exit 1 for a new one
+    python3 -I tools/check_guide_numbers.py --accepted --note-numbers   # exit 1 only for a link that does not lead where it says
 
-Exit 2 means the tool could not start: a page that is no file here, or an index without pages.
+Exit 2 means the tool could not start: a page that is no file here, an index without pages,
+or a list of sorted numbers that cannot be read as one.
 
 A number that is found is on the linked page. The tool cannot tell whether it means
 the same thing there. See tools/guide-numbers.md for the rules and their limits.
@@ -34,6 +37,14 @@ MAX_BYTES = 5_000_000  # larger linked files are not read
 MAX_NUMBERS = 1000  # a file with more different numbers would confirm almost any number
 HINT_FILES = 3  # other files named beside a number that was not found
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+
+# The numbers that were not found and that a reader has sorted by hand, one row for each.
+# A row fits a number of the same guide, written the same, that was looked for on the same files.
+ACCEPTED = "tools/guide-numbers-accepted.csv"
+COLUMNS = ["guide", "number", "looked_on", "kind", "reason"]
+KINDS = ("computed", "elsewhere", "further", "outside", "word", "label", "own", "unsupported", "unsettled")
+OPEN_KINDS = ("unsupported", "unsettled")  # listed so that they are known, and printed on every run
+ABOUT_LIST = "tools/guide-numbers.md#the-accepted-list"
 
 # What became of a link. A broken link does not lead where it says. An unread one leads to
 # something that is there but holds no text to look numbers up in.
@@ -306,7 +317,8 @@ def check_page(page: Path, sources: Sources) -> dict:
                 continue
             counts["missing"] += 1
             missing.append({"line": lineno, "kind": "missing", "text": n["text"], "value": abs(n["value"]),
-                            "why": "not on " + ", ".join(rel(t) for t in targets), "hint": ""})
+                            "why": "not on " + ", ".join(rel(t) for t in targets), "hint": "",
+                            "files": [rel(t) for t in targets], "row": None})
             findings.append(missing[-1])
         # Where else the guide links a file with exactly this number. A file that holds more of
         # the numbers missing on this line comes first: it is the likelier source of the line.
@@ -384,6 +396,71 @@ def default_pages(root: Path) -> list[Path]:
     return pages
 
 
+def load_accepted(path: Path, name: str) -> list[dict]:
+    """The rows of the list of sorted numbers. A list that cannot be read as one stops the tool."""
+    if not path.is_file():
+        stop(f"{name}: no such list")
+    try:
+        with path.open(encoding="utf-8", newline="") as handle:
+            table = [row for row in csv.reader(handle) if row]
+    except (UnicodeDecodeError, csv.Error) as fault:
+        stop(f"{name}: cannot be read as a table: {fault}")
+    if not table or table[0] != COLUMNS:
+        stop(f"{name}: the first row must be {','.join(COLUMNS)}")
+    rows = []
+    for at, cells in enumerate(table[1:], 2):
+        if len(cells) != len(COLUMNS):
+            stop(f"{name}, row {at}: {len(cells)} cells, not {len(COLUMNS)}")
+        row = dict(zip(COLUMNS, (cell.strip() for cell in cells)))
+        empty = [column for column in COLUMNS if not row[column]]
+        if empty:
+            stop(f"{name}, row {at}: no {empty[0]}")
+        read = numbers(row["number"])
+        if len(read) != 1 or read[0]["text"] != plain(row["number"]):
+            stop(f"{name}, row {at}: {row['number']!r} is not one number as the tool prints it")
+        if row["kind"] not in KINDS:
+            stop(f"{name}, row {at}: kind {row['kind']!r} is none of {', '.join(KINDS)}")
+        files = frozenset(part.strip() for part in row["looked_on"].split(",") if part.strip())
+        rows.append({**row, "number": read[0]["text"], "files": files, "row": at, "used": False})
+    return rows
+
+
+def sort_missing(results: list[dict], rows: list[dict]) -> None:
+    """Give each number that was not found its row of the list, if one is left for it.
+
+    Each row is used once, so a number that a line holds twice needs two rows.
+    Rows that are alike stand for one another: it does not matter which of them a number takes.
+    """
+    for result in results:
+        for f in result["findings"]:
+            if f["kind"] != "missing":
+                continue
+            key = (result["page"], f["text"], frozenset(f["files"]))
+            f["row"] = next((row for row in rows if not row["used"] and (row["guide"], row["number"], row["files"]) == key), None)
+            if f["row"]:
+                f["row"]["used"] = True
+
+
+def report_accepted(result: dict, show_all: bool) -> str:
+    """What is open on one guide once the sorted numbers are left out."""
+    c = result["counts"]
+    missing = [f for f in result["findings"] if f["kind"] == "missing"]
+    listed = [f["row"]["kind"] for f in missing if f["row"]]
+    kinds = ", ".join(f"{listed.count(kind)} {kind}" for kind in KINDS if kind in listed)
+    out = [result["page"],
+           f"  {len(missing)} numbers not found: {len(listed)} on the list{f' ({kinds})' if kinds else ''}, {len(missing) - len(listed)} not on it",
+           f"  {c['links']} links to files and folders here: {c['bad_links']} do not lead where they say"]
+    for f in result["findings"]:
+        if f["kind"] == "link":
+            out.append(f"  line {f['line']}: link {f['text']}: {f['why']}")
+        elif f["kind"] == "missing" and not f["row"]:
+            hint = f"  (but on {f['hint']})" if f["hint"] else ""
+            out.append(f"  line {f['line']}: {f['text']} {f['why']}{hint}: not on the list")
+        elif f["kind"] == "missing" and (show_all or f["row"]["kind"] in OPEN_KINDS):
+            out.append(f"  line {f['line']}: {f['text']} {f['why']}: {f['row']['kind']}, row {f['row']['row']} of the list. {f['row']['reason']}")
+    return "\n".join(out)
+
+
 def report(result: dict, show_all: bool) -> str:
     c = result["counts"]
     out = [result["page"],
@@ -432,25 +509,77 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--all", action="store_true", help="Also list rounded numbers, numbers without a linked file and links that are not read.")
     ap.add_argument("--chance", action="store_true", help="Also print how often a number is found on the wrong page or with its last digit raised by one.")
     ap.add_argument("--strict", action="store_true", help="Exit 1 if a number is not found or a link does not lead where it says.")
+    ap.add_argument("--accepted", action="store_true",
+                    help="Leave out the numbers that a reader has sorted by hand. Exit 1 if a number is not found and not on "
+                         "the list, or a link does not lead where it says. Without pages: the default ones and the guides of the list.")
+    ap.add_argument("--list", type=Path, default=None, metavar="CSV", help=f"With --accepted: the list. Default: {ACCEPTED}.")
+    ap.add_argument("--note-numbers", action="store_true",
+                    help="With --accepted: exit 1 only for a link that does not lead where it says. Numbers are named in lines that begin with NOTE.")
     args = ap.parse_args(argv)
+    if args.accepted and args.strict:
+        ap.error("--strict takes no list: leave out one of --strict and --accepted")
+    if not args.accepted and (args.list or args.note_numbers):
+        ap.error("--list and --note-numbers need --accepted")
 
     root = args.root.resolve()
-    pages = [p.resolve() for p in args.pages] or default_pages(root)
+    rows, gone = [], set()
+    if args.accepted:
+        at = (args.list or root / ACCEPTED).resolve()
+        name = at.relative_to(root).as_posix() if at.is_relative_to(root) else at.name
+        rows = load_accepted(at, name)
+    pages = [p.resolve() for p in args.pages]
+    if not pages:
+        pages = default_pages(root)
+        for guide in dict.fromkeys(row["guide"] for row in rows):
+            listed = (root / guide).resolve()
+            if not listed.is_file() or not listed.is_relative_to(root):
+                gone.add(guide)  # its rows fit no number: said below
+            elif listed not in pages:
+                pages.append(listed)
     sources = Sources(root)
-    open_items = 0
     results = []
     for page in pages:
         if not page.is_file() or not page.is_relative_to(root):
             print(f"{page}: not a file of this repository", file=sys.stderr)
             return 2
-        result = check_page(page, sources)
-        open_items += result["counts"]["missing"] + result["counts"]["bad_links"]
-        results.append(result)
-        print(report(result, args.all))
+        results.append(check_page(page, sources))
+    if not args.accepted:
+        for result in results:
+            print(report(result, args.all))
+        if args.chance:
+            print(report_chance(results, sources))
+        open_items = sum(result["counts"]["missing"] + result["counts"]["bad_links"] for result in results)
+        print(f"\n{len(pages)} pages, {open_items} numbers or links to look at by hand.")
+        return 1 if args.strict and open_items else 0
+
+    sort_missing(results, rows)
+    for result in results:
+        print(report_accepted(result, args.all))
     if args.chance:
         print(report_chance(results, sources))
-    print(f"\n{len(pages)} pages, {open_items} numbers or links to look at by hand.")
-    return 1 if args.strict and open_items else 0
+    checked = {result["page"] for result in results}
+    mine = [row for row in rows if row["guide"] in checked or row["guide"] in gone]
+    stale = [row for row in mine if not row["used"]]
+    print(f"\n{name}\n  {len(mine)} rows for these pages: {len(mine) - len(stale)} fit a number that is not found, {len(stale)} fit none")
+    for row in stale:
+        why = "the guide is no file here" if row["guide"] in gone else "no such number is missing there now"
+        print(f"  row {row['row']}: {row['guide']}: {row['number']} not on {row['looked_on']} ({row['kind']}): {why}")
+    missing = [(result["page"], f) for result in results for f in result["findings"] if f["kind"] == "missing"]
+    new = [f"{page} line {f['line']}: {f['text']}" for page, f in missing if not f["row"]]
+    still_open = sum(bool(f["row"]) and f["row"]["kind"] in OPEN_KINDS for _, f in missing)
+    bad_links = sum(result["counts"]["bad_links"] for result in results)
+    print(f"\n{len(pages)} pages: {bad_links} links that do not lead where they say, {len(new)} numbers not found and not on the list, "
+          f"{still_open} on the list as {' or '.join(OPEN_KINDS)}, {len(stale)} rows of the list that fit no number.")
+    if args.note_numbers:
+        if new:
+            more = f" and {len(new) - 3} more" if len(new) > 3 else ""
+            print(f"NOTE: {len(new)} numbers of the question guides are not found on a linked file and not on {name}: "
+                  f"{'; '.join(new[:3])}{more}. No fault by itself, see {ABOUT_LIST}")
+        if still_open:
+            print(f"NOTE: {still_open} numbers of the question guides are on {name} as {' or '.join(OPEN_KINDS)}, see {ABOUT_LIST}")
+        if stale:
+            print(f"NOTE: {len(stale)} rows of {name} fit no number that is missing now, see {ABOUT_LIST}")
+    return 1 if bad_links or (new and not args.note_numbers) else 0
 
 
 if __name__ == "__main__":
