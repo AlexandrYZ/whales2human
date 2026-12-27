@@ -1,6 +1,6 @@
 # Reproduce the findings
 
-[T-4230 · Select on a fourth receiver and check on a fifth](ear-vote/README.md) · [Plan](ear-vote/plan.md) · [Replay](ear-vote/replay.sh)
+[T-3794 · Motion and apparent pulse spacing](moving-bottom/README.md) · [First plan](moving-bottom/plan.md) · [Result](../theories/failed/moving-bottom.md). Test if motion could let a bottom reflection imitate stable pulse spacing and check the estimator with synthetic controls.
 
 [T-3788 · Can one faulty hydrophone explain two apparent trains?](one-bad-ear/README.md) · [First plan](one-bad-ear/plan.md) · [Result](../theories/failed/one-bad-ear.md). Recompute the best local pair and count how many receiver lists must be set aside with a limited emission budget.
 
@@ -1203,6 +1203,8 @@ Expect `PASS (GO)` in **Atlantic** (`129/154 = 83.8%`, `14` wks, `2` deps, decoy
 [T-3674 · Delay histories](lag-memory/README.md) · [Question and controls](../theories/current/lag-memory.md) · [Protocol](lag-memory/plan.md). Reconstruct 194 forward and 197 reverse forecasts on paired S19A rows and check how missing positions affect an alternating model.
 
 [T-3332 · Can spacing supply a missing arrival time?](../theories/current/hidden-arrival.md) · [Replay](hidden-arrival/README.md). Two series back beats nearest pulse spacing in both directions. Timing alone cannot assign a caller.
+
+[T-3790 · Missing rows under alternation](alternation-cost/README.md) · [Plan](alternation-cost/plan.md) · [Finding](../theories/current/alternation-cost.md). On linked Dominica recordings test one or two delay paths, omissions and misaligned starts. Check [within-series tolerances](alternation-cost/pulses-plan.md) and replay the forecast using matched clicks.
 
 [T-3036 · Calls off Dominica, labelled as diving or not](dive-call-labels/README.md). Python only: `python3 -I experiments/dive-call-labels/check.py` recomputes the 1,156 tag labels and should print [check.txt](dive-call-labels/check.txt).
 
@@ -20413,6 +20415,15 @@ events change a cue`.
 [T-2659 · Tagged whales off Dominica share a course, without a doubtful compass](course-sound/README.md)
 
 [T-684 length retrieval](../theories/failed/opening-memory.md) uses [opening_memory.py](opening_memory.py) with the pinned S01 dialogue file above. [Timer audit and replay](../theories/failed/opening-memory.md#reproduce-the-follow-up) also use the seven S04 clips and worksheets. The [caller audit](../theories/failed/opening-voice.md#replay) uses those files alone for signed waveform, gain and pulse checks.
+
+## T-3792 · Running the sequence both ways
+
+[Result](../theories/current/mirrored-risk.md) · [Plan](mirrored-risk/plan.md) · [Replay and post hoc checks](mirrored-risk/README.md).
+With `S19A` set to the pinned retagged CSV, NumPy and SciPy, run
+`python3 -I experiments/mirrored-risk/score.py "$S19A"`,
+`python3 -I experiments/mirrored-risk/check.py "$S19A"` and
+`python3 -I experiments/mirrored-risk/stress.py "$S19A"`.
+Expect 842 paired events, 1.539241 pooled and 1.000000 with exact column swaps.
 
 ## FORK crossings
 
@@ -46227,6 +46238,8 @@ Omit --cases for summaries. Case gives mode, B, q in first-tag seconds, last B k
 [Method, inputs and commands](track-roles.md) · [Plan](track-plan.md) · [Retraining extension](track-refit-plan.md). On the original 100 ms grid, giving one complete track in each eligible section its own category leaves at least +.002916 nats per occupied cell for one change of penalty. Some refits permit losses under adverse evaluation choices.
 
 ## Every microphone has two ears
+
+[T-4230 · Select on a fourth receiver and check on a fifth](ear-vote/README.md) · [Plan](ear-vote/plan.md) · [Replay](ear-vote/replay.sh)
 
 [Page](../discoveries/echo-ears.md) · [Plan](echo-ears/plan.md) · Output: [the practice](echo-ears/practice.txt), [the test and the rules](echo-ears/test.txt), [a second, very simple program](echo-ears/simple.txt), [all that we asked after the count](echo-ears/after.txt), [the shape of the echo](echo-ears/shape.txt) · Tables of the test: [every place of every way](echo-ears/places_test.csv), [the same with the lost second put back](echo-ears/places_filled.csv), [the published way as read off the figure](echo-ears/published.csv), [clicks and echoes that the microphones heard](echo-ears/arrivals_test.csv), [lines of echoes](echo-ears/lines_test.csv), [the mended numbers](echo-ears/numbers.csv) · Tables of 25 March: [the ways of four whales](echo-ears/ways.csv), [every line of echoes that is not the echo of a whale at its place](echo-ears/left.csv), [the tracker of T-1254](echo-ears/tracker.csv), [the five published tracks beside ours](echo-ears/beside.csv), [the whale that is not there](echo-ears/mixture.csv) · [How often the echo is seen](echo-ears/seen.csv) and [its curves](echo-ears/shape.csv) · [37 recordings with size and SHA-256](echo-ears/recordings.csv)
 
