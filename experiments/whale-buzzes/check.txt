@@ -1,0 +1,21 @@
+2222 rows in 801 recordings of 22 recorders, 2018-11-07 to 2024-08-27
+A buzz for both readers: 824 rows, 807 sounds, 108 dates, 16 recorders. Firm: 361. With a whale 746, with its distance and depth 539. No for both: 405
+Place: rows, a buzz for both, firm, dates with one for both
+   Blake Escarpment: 1611, 625, 272, 53
+   Gulf of Maine: Jordan Basin: 278, 106, 43, 19
+   Savannah Deep: 72, 52, 26, 8
+   Virginia Canyons: 69, 20, 12, 13
+   Cape Hatteras: 29, 10, 5, 6
+   Gulf of Maine: 85 km inside: 56, 5, 0, 4
+   Jacksonville: 57, 3, 0, 2
+   Gulf of Maine: Northeast Channel: 19, 2, 2, 2
+   Wilmington: 29, 1, 1, 1
+   Gulf of Maine: Wilkinson Basin: 1, 0, 0, 0
+   Charleston Bump: 1, 0, 0, 0
+Side by side at Blake Escarpment: 8.4 hours in which both recorded and whales are followed at both. The first has 24 buzzes for both readers, the second 20. 10 of the first are in the list of the second, 11 of the second in that of the first. With the clocks shifted by 10 to 60 s more, on average 0.1
+What the readers call a buzz, both of them
+   Gulf of Maine: rows of the rule 113 of 353, beams beside the whales 4 of 60, empty moments of loud whales 0 of 40, of faint whales 0 of 0, read before and a buzz then 0 of 0, read before and none then 0 of 0
+   South, with a neighbour: rows of the rule 225 of 386, beams beside the whales 9 of 60, empty moments of loud whales 1 of 40, of faint whales 0 of 0, read before and a buzz then 0 of 0, read before and none then 0 of 0
+   All others: rows of the rule 249 of 598, beams beside the whales 8 of 60, empty moments of loud whales 0 of 40, of faint whales 0 of 0, read before and a buzz then 28 of 30, read before and none then 1 of 30
+   Blake Escarpment, faint whales: rows of the rule 237 of 885, beams beside the whales 5 of 60, empty moments of loud whales 0 of 40, of faint whales 0 of 40, read before and a buzz then 28 of 30, read before and none then 3 of 30
+Rows whose two answers are not those in readers.csv: 0

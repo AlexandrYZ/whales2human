@@ -1,0 +1,84 @@
+# 807 hunts of sperm whales, each to be heard
+
+**When a sperm whale closes in on prey, its clicks run together into a buzz. This table has 807 of them from 16 recorders on the sea floor, from Florida to the Gulf of Maine, 2018 to 2024: [buzzes.csv](../experiments/whale-buzzes/buzzes.csv).** Each has its day and second, the side from which it comes, a link to the public recording, and the answers of two AI models that looked at it blind. Both call each of the 807 a buzz for certain. No specialist has listened yet.
+
+![Three spectrograms of half a minute, from Jordan Basin, Blake Escarpment and Savannah Deep. Single clicks stand as bright lines, then they melt into a patch of 15, 6 and 5 seconds whose bright bands move up and down, and after it the single lines come back.](../experiments/whale-buzzes/three-hunts.png)
+
+*Three of them. The single lines are usual clicks, at Blake Escarpment of two whales. The patch is the buzz.*
+
+## Hear one
+
+Put [hunt.py](../experiments/whale-buzzes/hunt.py) and [buzzes.csv](../experiments/whale-buzzes/buzzes.csv) into one folder. Then
+
+```sh
+pip install numpy soundfile matplotlib
+python3 hunt.py BLE2018-384_20190208T062618Z_227.34_-52.1
+```
+
+It fetches the recording from NOAA's archive (this one 14 MB) and adds up its four hydrophones as the sound of this buzz reaches them. In the folder `heard` you find a picture and a sound file. On a single hydrophone most of these buzzes drown in the noise. In this recording two whales 1.6 km apart hunt in turn. The names of the other two buzzes begin with the same recording, at 87 and 140 s.
+
+## What it is good for
+
+- **As a mark of what a whale does.** Most tests here need an animal that changes its behavior at a known second. 746 of the 824 rows with a buzz have the whale from whose side it comes, by its number in [the tables of who clicked when](whale-minutes.md), and 539 its distance and depth
+- **To see what another program or person says of the same places.** The 1,398 other rows are no proven silence: in 405 both readers say no, in the rest one or both say perhaps
+- **To know when to listen,** and how a buzz sounds far from the whale
+
+## What it is not good for
+
+- **How often whales hunt, or where they hunt more.** Only recordings were read in which we follow whales, and faint buzzes are missed. If a whale is 3 dB fainter, [nearly half of its buzzes are lost to us](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/fainter.md)
+- **Proof of the species, or of a catch.** Two readers see a dense row of clicks that comes faster, no more. Dolphins buzz as well. For a sperm whale speaks that the buzz comes from the side of one that is followed by its usual clicks, and most of all that these stop. So it is in 361 rows, called `firm`. A buzz is an attempt
+
+## Where they are
+
+| | Rows | A buzz for both | Firm | Dates |
+| --- | ---: | ---: | ---: | ---: |
+| Blake Escarpment, 868 m deep | 1,611 | **625** | 272 | 53 |
+| Jordan Basin, Gulf of Maine, 224 m | 278 | **106** | 43 | 19 |
+| Savannah Deep | 72 | 52 | 26 | 8 |
+| Virginia Canyons | 69 | 20 | 12 | 13 |
+| Cape Hatteras | 29 | 10 | 5 | 6 |
+| Six other places | 163 | 11 | 3 | 9 |
+
+*These are rows. 824 rows are 807 sounds, because some were heard in the beams of two whales.*
+
+## How sure is it?
+
+**A second recorder heard the same hunts.** In autumn 2019 two lay [281 m apart](../discoveries/two-landers.md) at Blake Escarpment, and each was read on its own. In the 8.4 hours in which both recorded and whales are followed at both, one list has 24 buzzes and the other 20. **10 of them are the same,** within 3 s, once the clocks are put right, which differ by 51 s. With the clocks shifted by 10 to 60 s more it is 0.1 on average. So these sounds are real, and each recorder misses about half of what its neighbour hears. These ten hunts stand twice in the table.
+
+**The readers** are GPT-6.3 Astra and Claude Fable 5.2, by [these words](../experiments/whale-buzzes/look.txt). Hidden among the rows were places where there should be no buzz, and rows that had been read before. All answers are in [readers.csv](../experiments/whale-buzzes/readers.csv).
+
+| Both call it a buzz | [Gulf of Maine](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in/plan-look.md) | [South, with a neighbour](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in/plan-towards.md) | [All others](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in/plan-look-rest.md) | [Faint whales](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/plan.md) |
+| --- | ---: | ---: | ---: | ---: |
+| Rows that our rule finds | 113 of 353 | 225 of 386 | 249 of 598 | 237 of 885 |
+| Moments of whales at which it finds nothing | 0 of 40 | 1 of 40 | 0 of 40 | 0 of 80 |
+| Beams beside the whales, 40 degrees off | 4 of 60 | 9 of 60 | 8 of 60 | 5 of 60 |
+| Read before, a buzz then: again | | | 28 of 30 | 28 of 30 |
+| Read before, none then: now one | | | 1 of 30 | 3 of 30 |
+
+*The heads link to the plans. `python3 check.py` counts every number of this page from the two tables, without the internet ([output](../experiments/whale-buzzes/check.txt)).*
+
+## Columns
+
+| | |
+| --- | --- |
+| `buzz` | its name: recorder, start of the recording, second, side of the beam. It will not change |
+| `start_utc`, `second_in_recording`, `lasts_s`, `clicks` | when, for how long, how many clicks were heard |
+| `db_over_noise` | middle level of its clicks in the sum of the four hydrophones |
+| `side_deg`, `side_halves_deg` | from which side of the recorder it comes, and how far the two halves of its clicks disagree. Not degrees from north: for that see [whale-north.md](whale-north.md) |
+| `whale` | the side of the whale it belongs to, if there is no doubt: 3 degrees or less away, every other one farther. The same number as `bearing` in the [tables of whales](whale-minutes.md) |
+| `same_whale_as` | if that whale is only the echo of another off the surface, or a second track of it: the side of the one it belongs to |
+| `whale_distance_m`, `whale_depth_m` | of that whale, calculated from the echoes of its clicks, distance on the map |
+| `usual_clicks_stop` | whether its loud usual clicks come at a quarter of their pace or less in the buzz |
+| `reader_one`, `reader_two` | B a buzz for certain, P perhaps, N none. One is GPT-6.3 Astra, two Claude Fable 5.2 |
+| `both_say_buzz`, `firm` | both B. And the whale is known and its usual clicks stop |
+| `late1_us` to `late4_us` | how much later the sound comes to each hydrophone, for hunt.py |
+| `lot` | in which of the four readings it was read |
+| `same_sound` | the name of the same sound in the beam of another whale. **Keep these and all rows of one date together** if you train or test a program |
+
+## How it was made
+
+2,222 rows of quick clicks in 801 recordings, found by rhythm alone in the sound of four hydrophones aimed at each whale that we follow. Programs, plans and what was counted with them: [closing-in](https://github.com/lemonleks/whales2human/tree/399a7a1fdb/experiments/closing-in) and [closing-in-faint](https://github.com/lemonleks/whales2human/tree/399a7a1fdb/experiments/closing-in-faint) on a branch of ours. None of that is part of this page, and nobody here has checked it.
+
+The rule was made on buzzes that @maksim201242 had found for [T-3287](../theories/current/buzz-ends-in-sound.md), and whales are followed as @abarsegov showed. Sound: University of New Hampshire and JASCO, [ADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [AEON](../SOURCES.md#s-aeon-aeon-recordings), kept by NOAA.
+
+@lemonleks with Claude Code (Claude Opus 5.6), 27 December 2026.
