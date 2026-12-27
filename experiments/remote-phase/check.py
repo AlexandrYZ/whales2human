@@ -24,18 +24,19 @@ def verify(y, hz):
 def nearest(candidate, target, m, hz):
     peaks, y, _ = candidate
     if not len(peaks):
-        return 0, 0
+        return (0, 0), (0, 0)
     idx = np.argmin(abs(peaks[:, None] - target), axis=0)
     pick = peaks[idx]
     if (
         np.max(abs(pick - target)) > hz / 200
-        or not np.all(np.diff(idx) == 1)
         or pick[-1] - pick[0] > hz
         or np.max(np.diff(pick)) > hz * 0.7
     ):
-        return 0, 0
+        return (0, 0), (0, 0)
     ipi, agree, _ = run.rs.coda_ipi(y, hz, pick / hz)
-    return 1, int(agree >= 0.6 and ipi is not None and abs(ipi - m) <= 0.05)
+    hit = 1, int(agree >= 0.6 and ipi is not None and abs(ipi - m) <= 0.05)
+
+    return (hit if np.all(np.diff(idx) == 1) else (0, 0)), hit
 
 
 def gap_recount(raw):
@@ -122,4 +123,6 @@ if __name__ == "__main__":
     clean = gap_recount(run.inputs(data))
     run.search = verify
     run.match = nearest
-    check(*run.audit(data, clean))
+    events, series = run.audit(data, clean)
+    for tests in series:
+        check(events, tests)

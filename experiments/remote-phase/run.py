@@ -88,24 +88,22 @@ def search(y, hz):
     """No sheet, target time, voice, level or condition is supplied."""
     env = np.abs(y)
     peaks = find_peaks(env, height=6 * np.median(env), distance=round(0.030 * hz))[0]
-    out = []
-    for n in (4, 5):
-        for i in range(len(peaks) - n + 1):
-            p = peaks[i : i + n]
-            if p[-1] - p[0] > hz or max(np.diff(p)) > 0.7 * hz:
-                continue
-            c = rs.coda(y, hz, p / hz)
-            out.append((p, c["ipi"] if c["reliable"] else None))
-    return out
+    return y, peaks
 
 
-def match(runs, target, m, hz):
-    near = [
-        ipi
-        for p, ipi in runs
-        if len(p) == len(target) and max(abs(p - target)) <= 0.005 * hz
-    ]
-    return int(bool(near)), int(any(v is not None and abs(v - m) <= 0.05 for v in near))
+def match(result, target, m, hz):
+    """Unique possible match. Score consecutive and oracle-separated runs together."""
+    y, peaks = result
+    index = np.searchsorted(peaks, target - 0.005 * hz)
+    miss = (0, 0)
+    if np.any(index == len(peaks)) or np.any(peaks[index] > target + 0.005 * hz):
+        return miss, miss
+    p = peaks[index]
+    if p[-1] - p[0] > hz or max(np.diff(p)) > 0.7 * hz:
+        return miss, miss
+    c = rs.coda(y, hz, p / hz)
+    hit = (1, int(rs.role(c, m, 0.05) == "own"))
+    return (hit if index[-1] - index[0] == len(target) - 1 else miss), hit
 
 
 def eligible(c):
@@ -155,6 +153,7 @@ def audit(data, recs, delay=20):
     funnel = Counter()
     events = []
     tests = []
+    donors = set()
     current = None
     for i, indices, e in sets:
         tag = iv[i]["tag"]
@@ -166,6 +165,12 @@ def audit(data, recs, delay=20):
         s = [x - delay * U // 1000 for x in t]
         features = np.array([oc.covariates(x, a[tag], b[tag]) for x in s])
         for x, feat, end in zip(s, features, t):
+            # A row starting at t has a later ending. Even adding a mark
+            # exactly at t must leave the primary (20 ms lagged) view alone.
+            if delay:
+                assert tuple(feat) == oc.covariates(
+                    x, sorted([*a[tag], end]), sorted([*b[tag], end])
+                )
             assert tuple(feat) == oc.covariates(
                 x,
                 [v for v in a[tag] if v <= x] + [x + 1, end + 1],
@@ -188,7 +193,8 @@ def audit(data, recs, delay=20):
                 r["times"][0] <= x <= r["times"][-1] and rs.role(r, m, 0.05) == "cue"
                 for r in rows
             )
-            early = any(U // 50 <= stamp - v <= U // 4 for v in a[tag])
+            age = min((stamp - v for v in a[tag] if v <= stamp), default=U)
+            early = U // 50 <= age <= U // 4
             labels.append((int(features[j, 0]), overlap, early))
 
         actual = samples(c, hz)
@@ -217,6 +223,7 @@ def audit(data, recs, delay=20):
         if len(slots) < 2:
             funnel["no contrast " + str(sorted(slots))] += 1
             continue
+        donors.add((name, p[0]))
         funnel["paired"] += 1
         signal, offsets = plant(y, hz, p)
         for j, k in slots.values():
@@ -226,8 +233,8 @@ def audit(data, recs, delay=20):
                     (block, name, kind, *labels[j], *match(runs, offsets, m, hz))
                 )
     if tests:
-        print("pair selection", funnel)
-    return events, tests
+        print("pair selection", funnel, "donors", len(donors))
+    return events, [[(*r[:-2], *r[i]) for r in tests] for i in (-2, -1)]
 
 
 def score(events, coeff):
@@ -242,14 +249,16 @@ def fit(events, fixed=None):
     """Unit ridge, conditional on which pause of this voice ended."""
     start = int(fixed is not None)
 
+    design = np.vstack([x - x[j] for _, _, x, j, _ in events])
+    sizes = [len(x) for _, _, x, _, _ in events]
+    starts = np.cumsum([0] + sizes[:-1])
+
     def objective(beta):
         w = np.r_[fixed, beta] if start else beta
-        loss = beta @ beta / 2
-        grad = beta.copy()
-        for _, _, x, j, _ in events:
-            logp = log_softmax(x @ w)
-            loss -= logp[j]
-            grad += (np.exp(logp) @ x - x[j])[start:]
+        odds = np.exp(design @ w)
+        denom = np.add.reduceat(odds, starts)
+        loss = beta @ beta / 2 + np.log(denom).sum()
+        grad = beta + ((odds / np.repeat(denom, sizes)) @ design)[start:]
         return loss, grad
 
     opt = minimize(objective, np.zeros(3 - start), jac=True, method="BFGS", tol=1e-8)
@@ -268,6 +277,8 @@ def offset(tests, kind):
 
 
 def describe(tests, events):
+    hits = [[r[-1] for r in tests if r[2] == "unit" and r[3] == z] for z in (0, 1)]
+    print("paired control/exposed", Counter(zip(*hits)))
     print("recovery: (n,timing,voice) unexposed then exposed")
     for group, part in [
         ("all", tests),
@@ -331,7 +342,7 @@ def compare(events, tests, year=False, verbose=False):
             short = score([r for r in test if r[-1]], coef)[0]
             if model == "history":
                 base, small = ll, short
-            report.append(round((ll - base) / len(test), 6))
+            report.append(round(float(ll - base) / len(test), 6))
             totals[model] += ll - base
             totals[model + " short"] += short - small
             totals[model + " expected"] += expected
@@ -369,7 +380,12 @@ if __name__ == "__main__":
         round(oc.e_own(design), 2),
     ) == (27, 192, 20, 33.03)
     clean = dedup(raw)
-    events, tests = audit(data, clean)
+    events, (original, tests) = audit(data, clean)
+    print("consecutive")
+    describe(original, events)
+    print("history free unit reverse half")
+    compare(events, original, verbose=True)
+    print("perfect grouping")
     describe(tests, events)
     print("history free unit reverse half")
     compare(events, tests, verbose=True)
@@ -383,3 +399,8 @@ if __name__ == "__main__":
     for delay in (0, 700):
         print("delay ms", delay, "primary calibration")
         compare(audit(data, clean, delay)[0], tests)
+    for label, rows in [("raw", raw), ("dedup", clean)]:
+        ev = audit(data, rows, 0)[0]
+        print(label, "parent time, block gain then file-number gain")
+        compare(ev, [])
+        compare([(rs.encounter(f), f, *r) for _, f, *r in ev], [])
