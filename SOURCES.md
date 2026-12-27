@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-26 | @loglapa · [#3505](https://github.com/DenisSergeevitch/whales2human/pull/3505) | T-3505 · [Leaving the recent depth range](theories/failed/paired-boundary.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3505A](#s3505a-boundary-forecast-data-search) checks availability. |
 | 2026-12-26 | @TeaOwl · [#3329](https://github.com/DenisSergeevitch/whales2human/pull/3329) | [T-3329 · Reversals in Dominica](theories/failed/reversal-transfer.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) and [S06](#s06-depth-and-posture) from [#784](https://github.com/DenisSergeevitch/whales2human/pull/784). Compare 11-mark trains on 119a/b, 078a/c, 090a/b and 091a/b to 30 s pressure reversals with [sensor limits](tools/s06.md) and [clock repairs](theories/failed/next-click.md). Transfer [T-1875](experiments/level-switch-plan.md) by @loglapa. Check the [confirmation comparison by @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/3329#issuecomment-8090321127) on the same case rows. |
 | 2026-12-23 | @a-sido · [#2437](https://github.com/DenisSergeevitch/whales2human/pull/2437) | [T-2437](theories/current/silent-companion.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) Focal, Tag, TsTo, nClicks and ICI columns, and Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure of sw14_119a/b, sw15_078a/c, sw15_090a/b and sw15_091a/b. Hashes checked against the plan. Clock offsets from [T-244](theories/failed/vowel-move.md). Coverage screen only: NOAA PIFSC [S08](#s08-hawaiian-array) through the derived [T-1539](experiments/hawaii-codas-card.md) table `experiments/hawaii-codas.csv`, and Jankauskaite et al. [S2437M](#s2437m-western-mediterranean-hydromoth) supplementary table. Neither screen was scored. No source rows published. |
 | 2026-12-23 | @a-sido · [#2440](https://github.com/DenisSergeevitch/whales2human/pull/2440) | [T-2440](theories/current/paired-effort.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) `Tag`, `TsTo`, `Duration`, `Focal`, `nClicks` and `ICI1`–`ICI40` on sw119a/b, sw078a/c, sw090a/b and sw091a/b, and Jacobs et al. [S06](#s06-depth-and-posture) v2 `p`, `Aw` and `fs` from the eight `prh10` files hashed in the [plan](experiments/paired-effort/plan.md). Clocks from [T-244](theories/failed/vowel-move.md). Effort windows copied from [T-1493](experiments/woken/score.py). On-whale cuts from [#1632](experiments/behaviour-labels/deployments.csv). Same reused pairs as [#2437](https://github.com/DenisSergeevitch/whales2human/pull/2437). No new source and no source rows or sensor samples published. |
@@ -3421,6 +3422,10 @@ Assayag et al., Jacobs et al., DataCite, GitHub and Mendeley metadata checked 26
 ## S3501A Foraging release and coda listings
 
 Zaffina et al., Paradise et al., GitHub and Hugging Face metadata checked 26 December 2026. [Credits and replay](experiments/paired-departures-archive.md). No new qualifying paired dives identified.
+
+## S3505A Boundary forecast data search
+
+Vogt et al., Bhattacharya et al., Isojunno et al., Tønnesen et al., Oliveira et al., Figshare, DataCite and Dryad metadata checked 26 December 2026. [Credits and replay](experiments/paired-boundary-archive.md). No new qualifying paired dives identified.
 
 ## S3263M Partial identification
 
