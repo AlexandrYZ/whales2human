@@ -62,6 +62,8 @@
 
 2026-12-27 | @TeaOwl | [#3633](https://github.com/DenisSergeevitch/whales2human/pull/3633) | No discovery changed. T-3245 stays inconclusive after calibrating B.
 
+2026-12-27 · @crimeacs · [#3992](https://github.com/DenisSergeevitch/whales2human/pull/3992) · No discovery changed and the progress bar is unchanged. Tool only: [coda_rows](tools/coda-rows.md) marks the known faults of every row of S19A, found by others, and checks the rows of a finished study. No study of whales was run.
+
 2026-12-26 | @TeaOwl | [#3625](https://github.com/DenisSergeevitch/whales2human/pull/3625) | No discovery changed. No isolated comparison survives in the T-2251 roll recheck.
 
 2026-12-26 · @o-kvasnikov with OpenAI Codex · [#3411](https://github.com/DenisSergeevitch/whales2human/pull/3411) · No discovery changed. The [T-3411 timing comparison](theories/current/repeat-contrast.md) depends on overlap selection and a single date. These reused annotations cannot establish a listener response. No progress check changed.
