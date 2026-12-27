@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import csv
 import gzip
+import json
 import math
 import pathlib
 import sys
@@ -373,17 +374,18 @@ def test_10_verdicts_parity_blocked_dates_and_main_smoke() -> None:
     repo_root = EXP_DIR.parents[1]
     blk_path = EXP_DIR / "blocked_dates.tsv"
     sched_path = EXP_DIR / "schedule.tsv.gz"
-    if blk_path.is_file() and sched_path.is_file():
-        _, live_blk, _ = build_schedule.load_prior_exclusions(repo_root)
-        live_sub = {d: live_blk[d] for d in build_schedule.SCHEDULED_DEPS if d in live_blk}
-        frozen_blk = check.load_blocked(blk_path)
-        assert frozen_blk == live_sub, "Frozen blocked_dates.tsv drifted from upstream ledgers + t04_exclusions.tsv!"
-        assert score.load_blocked_dates(blk_path) == frozen_blk
-        with gzip.open(sched_path, "rt", encoding="utf-8", newline="") as f:
-            srows = list(csv.DictReader(f, delimiter="\t"))
-        assert len(srows) > 0
-        assert not any(r["date_utc"] in frozen_blk.get(r["deployment"], set()) for r in srows)
-        assert not any(r["deployment"] in ("phr_a_05", "kauai_a_01") for r in srows)
+    assert blk_path.is_file() and sched_path.is_file(), "Missing frozen blocked_dates.tsv or schedule.tsv.gz"
+    _, live_blk, _ = build_schedule.load_prior_exclusions(repo_root)
+    live_sub = {d: live_blk[d] for d in build_schedule.SCHEDULED_DEPS if d in live_blk}
+    frozen_blk = check.load_blocked(blk_path, verify_sha256=True)
+    assert frozen_blk == live_sub, "Frozen blocked_dates.tsv drifted from upstream ledgers + t04_exclusions.tsv!"
+    assert score.load_blocked_dates(blk_path, verify_sha256=True) == frozen_blk
+    assert pipeline.load_frozen_blocked_dates(blk_path, verify_sha256=True) == frozen_blk
+    with gzip.open(sched_path, "rt", encoding="utf-8", newline="") as f:
+        srows = list(csv.DictReader(f, delimiter="\t"))
+    assert len(srows) > 0
+    assert not any(r["date_utc"] in frozen_blk.get(r["deployment"], set()) for r in srows)
+    assert not any(r["deployment"] in ("phr_a_05", "kauai_a_01") for r in srows)
 
     base = {k: "" for k in pipeline.TRACK_FIELDS}
     r1 = {
@@ -438,12 +440,34 @@ def test_10_verdicts_parity_blocked_dates_and_main_smoke() -> None:
         mismatches = check.verify_against_summary(tp, res, pp, blocked_path=bp)
         assert not mismatches, f"Parity mismatch: {mismatches}"
 
-        # Stage-B error rate > 5% -> FAILED_CLOSED + parity between score.py and check.py
+        # Stage-B error rate > 5% -> FAILED_CLOSED + parity + check.main() returns 1
         pp_err = pathlib.Path(td) / "proc_err.tsv"
+        res_err_p = pathlib.Path(td) / "res_err.json"
         pipeline.write_tsv(pp_err, list(p_rows[0].keys()), [p_rows[0], {**p_rows[1], "error": "MemoryError: "}])
         res_err = score.score_files(tp, pp_err, blocked_path=bp)
         assert res_err["stage_b_failed_closed"] is True and res_err["stratum_a_verdict"] == "FAILED_CLOSED"
         assert not check.verify_against_summary(tp, res_err, pp_err, blocked_path=bp)
+        res_err_p.write_text(json.dumps(score.score_files(tp, pp_err)), encoding="utf-8")
+        orig_argv_c = sys.argv
+        sys.argv = ["check.py", str(tp), str(res_err_p), str(pp_err)]
+        try:
+            assert check.main() == 1
+        finally:
+            sys.argv = orig_argv_c
+
+        # Tampered or empty blocked_dates.tsv must fail loud
+        try:
+            check.load_blocked(bp, verify_sha256=True)
+            raise AssertionError("Expected ValueError on tampered blocked_dates SHA-256")
+        except ValueError:
+            pass
+        empty_bp = pathlib.Path(td) / "empty_blocked.tsv"
+        empty_bp.write_text("deployment\tdate_utc\n", encoding="utf-8")
+        try:
+            score.load_blocked_dates(empty_bp, verify_sha256=False)
+            raise AssertionError("Expected ValueError on empty blocked_dates.tsv")
+        except ValueError:
+            pass
 
         # Fail-closed check on missing processed.tsv or missing blocked_dates.tsv
         for bad_args in ((tp, res, pathlib.Path(td) / "missing.tsv", bp), (tp, res, pp, pathlib.Path(td) / "missing_blk.tsv")):

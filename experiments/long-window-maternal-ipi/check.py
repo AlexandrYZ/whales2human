@@ -12,6 +12,7 @@ direct_only_ab, frozen blocked_dates.tsv exclusions, and fail-closed Stage-B err
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import pathlib
 import random
@@ -159,16 +160,28 @@ def eff_date_week(row: dict) -> tuple[str, str]:
     return row["date_utc"], row["iso_week"]
 
 
-def load_blocked(path: pathlib.Path) -> dict[str, set[str]]:
+BLOCKED_DATES_SHA256 = "fbf8a2d6e73426a2bdd5450f0805c2b49f23f53497d800b9c9a3ca53ca57c470"
+
+
+def load_blocked(path: pathlib.Path, verify_sha256: bool = True) -> dict[str, set[str]]:
     if not path.is_file():
         raise FileNotFoundError(f"Missing frozen blocked_dates manifest: {path}")
+    if verify_sha256:
+        got = hashlib.sha256(path.read_bytes()).hexdigest()
+        if got != BLOCKED_DATES_SHA256:
+            raise ValueError(f"blocked_dates.tsv SHA-256 mismatch: got {got}, expected {BLOCKED_DATES_SHA256}")
     blocked: dict[str, set[str]] = {}
     with path.open(encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f, delimiter="\t"):
+        reader = csv.DictReader(f, delimiter="\t")
+        if not reader.fieldnames or not {"deployment", "date_utc"}.issubset(set(reader.fieldnames)):
+            raise ValueError(f"Invalid blocked_dates header in {path}: {reader.fieldnames}")
+        for row in reader:
             dep = row.get("deployment", "").strip()
             ds = row.get("date_utc", "").strip()
             if dep and ds:
                 blocked.setdefault(dep, set()).add(ds)
+    if not blocked:
+        raise ValueError(f"Empty blocked_dates manifest: {path}")
     return blocked
 
 
@@ -470,7 +483,7 @@ def verify_against_summary(
     with tracks_path.open(encoding="utf-8", newline="") as f:
         raw_tracks = list(csv.DictReader(f, delimiter="\t"))
     blk_p = blocked_path if blocked_path is not None else (pathlib.Path(__file__).resolve().parent / "blocked_dates.tsv")
-    blocked = load_blocked(blk_p)
+    blocked = load_blocked(blk_p, verify_sha256=(blocked_path is None))
     tracks = []
     n_excl_blk = 0
     for r in raw_tracks:
@@ -563,6 +576,9 @@ def main() -> int:
         print("CHECK FAIL:")
         for m in mm:
             print("  -", m)
+        return 1
+    if exp.get("stage_b_failed_closed"):
+        print("CHECK FAIL: stage_b_failed_closed (0 parity mismatches)")
         return 1
     print("CHECK PASS (0 mismatches)")
     return 0

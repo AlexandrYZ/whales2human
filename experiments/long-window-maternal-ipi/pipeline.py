@@ -128,17 +128,30 @@ TRACK_FIELDS = [
 _CEP_CACHE: dict[tuple[int, float, float, float], tuple[np.ndarray, int, np.ndarray, np.ndarray, np.ndarray, int, int]] = {}
 
 
-def load_frozen_blocked_dates(path: pathlib.Path) -> dict[str, set[str]]:
+BLOCKED_DATES_SHA256 = "fbf8a2d6e73426a2bdd5450f0805c2b49f23f53497d800b9c9a3ca53ca57c470"
+
+
+def load_frozen_blocked_dates(path: pathlib.Path, verify_sha256: bool = True) -> dict[str, set[str]]:
     """Fail-closed loader for frozen blocked_dates.tsv (deployment, date_utc)."""
     if not path.is_file():
         raise FileNotFoundError(f"Missing frozen blocked_dates manifest: {path}")
+    raw = path.read_bytes()
+    if verify_sha256:
+        got = hashlib.sha256(raw).hexdigest()
+        if got != BLOCKED_DATES_SHA256:
+            raise ValueError(f"blocked_dates.tsv SHA-256 mismatch: got {got}, expected {BLOCKED_DATES_SHA256}")
     blocked: dict[str, set[str]] = {}
     with path.open(encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f, delimiter="\t"):
+        reader = csv.DictReader(f, delimiter="\t")
+        if not reader.fieldnames or not {"deployment", "date_utc"}.issubset(set(reader.fieldnames)):
+            raise ValueError(f"Invalid blocked_dates header in {path}: {reader.fieldnames}")
+        for row in reader:
             dep = row.get("deployment", "").strip()
             ds = row.get("date_utc", "").strip()
             if dep and ds:
                 blocked.setdefault(dep, set()).add(ds)
+    if not blocked:
+        raise ValueError(f"Empty blocked_dates manifest: {path}")
     return blocked
 
 
@@ -1044,7 +1057,7 @@ def main() -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     blk_path = args.blocked_dates if args.blocked_dates is not None else (pathlib.Path(__file__).resolve().parent / "blocked_dates.tsv")
-    blocked_map = load_frozen_blocked_dates(blk_path)
+    blocked_map = load_frozen_blocked_dates(blk_path, verify_sha256=(args.blocked_dates is None))
 
     sched_opener = (
         (lambda p: gzip.open(p, "rt", encoding="utf-8", newline=""))
