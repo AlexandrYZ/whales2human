@@ -3127,6 +3127,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#2320](https://github.com/DenisSergeevitch/whales2human/pull/2320). No discovery changed. [T-2320](theories/failed/id-galleryjack.md) All 24 natural hits came from one name on February 18. The score gap is a matched-volume batch control. Gallery deletion leaves model weights fixed.*
 
+*Reviewed 2026-12-23 in [#2187](https://github.com/DenisSergeevitch/whales2human/pull/2187). No discovery changed. [T-2187](theories/failed/id-channelcheck.md) The 9.964-point gain missed the planned 10-point margin.*
+
 *Reviewed 2026-12-23 in [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802). No discovery changed. [T-1802](theories/failed/id-tailgate.md) Rejection changed with the calibration animals and failed on later absences.*
 
 *Reviewed 2026-12-23 in [#2167](https://github.com/DenisSergeevitch/whales2human/pull/2167). No discovery changed. [T-2167](theories/failed/id-partitionrisk.md) Remote missed both the error and false split limits.*

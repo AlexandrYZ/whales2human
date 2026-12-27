@@ -6167,6 +6167,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2165 · Assigning later marks when one track stops](id-partialstream.md)
 
+[T-2187 · Delay groups on disjoint hydrophone pairs](id-channelcheck.md)
+
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
 
 [T-2167 · Predicting which seven-mark partitions to trust](id-partitionrisk.md)
