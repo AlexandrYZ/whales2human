@@ -1,11 +1,11 @@
-"""Tell from the runs of again.py which commands say yes too often where no whale can have answered another.
+"""Tell from the runs of again.py which commands say yes too often when the partner's calls are moved.
 
   python3 -I experiments/no-answer/sort.py prints WORK LAID IDS.txt              after the stage `plain`: the commands that print a p or a range and open one of the two tables
   python3 -I experiments/no-answer/sort.py read WORK VALUES.csv                  every p and every range of a difference, on each table. Prints counts only
   python3 -I experiments/no-answer/sort.py screen VALUES.csv FLAGGED.txt YES.txt  the commands to run on fresh tables: flagged by the first eight, or with a published yes
   python3 -I experiments/no-answer/sort.py decide VALUES.csv DECIDED.csv         each value that depends, with its counts on the first and on the fresh tables. Also prints the commands for `all`
   python3 -I experiments/no-answer/sort.py sample VALUES.csv SAMPLE.txt          60 commands that were not flagged: those whose program and arguments have the smallest SHA-256
-  python3 -I experiments/no-answer/sort.py states WORK VALUES.csv IDS.txt        what became of the commands of IDS.txt on the tables without answers. Prints counts only
+  python3 -I experiments/no-answer/sort.py states WORK VALUES.csv IDS.txt        what became of the commands of IDS.txt on the moved tables. Prints counts only
 
 A p says yes at .05 or less, a range of a difference if it lies on one side of zero. A value depends on who answered whom if its line, or the one
 above or below it, is another one on at least two of the first tables, while a second run on the published tables prints them again. For a
@@ -115,10 +115,10 @@ def read(work, out):
                 if x[0] in new:
                     stands[x[0]] = stands.get(x[0], False) or x[10] != ""
                     count[{1: "values that depend", 0: "values that do not", "": "values whose line does not stand in most tables"}[x[10]]] += 1
-    for name, key in (("commands that ran on the published tables", "ran"), ("ran on tables without answers", "tables"), ("stopped on each of them", "stops"),
+    for name, key in (("commands that ran on the published tables", "ran"), ("ran on moved tables", "tables"), ("stopped on each of them", "stops"),
                       ("ran without their assert statements", "bare"), ("print a p or a range", "value")):
         print(sum(v[key] for v in seen.values()), name)
-    print(sum(v["value"] and v["tables"] for v in seen.values()), "print one and ran on tables without answers")
+    print(sum(v["value"] and v["tables"] for v in seen.values()), "print one and ran on moved tables")
     print(sum(not v for v in stands.values()), "of them are not judged: none of their lines stands on three quarters of the tables asked for")
     for name, n in count.items():
         print(n, name)

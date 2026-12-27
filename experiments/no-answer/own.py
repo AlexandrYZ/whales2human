@@ -1,4 +1,4 @@
-"""Does your own program find an answer where no whale can have answered? One command, before you believe its score.
+"""Does your own program still say yes when the partner's calls are moved? One command, before you believe its score.
 
   python3 experiments/no-answer/own.py [--world family] [--tables 20] [--first 29] [--jobs 4] D -- python3 -I experiments/mine/score.py D --more words
 
@@ -9,9 +9,13 @@ call in DominicaCodas.csv. For each p and each range of a difference that the pr
 yes. A fair comparison at 5% does so on about one of 20.
 
   --world family  the default: two whales share the family and that both call, but not the exchange
-  --world turned  they share the exchange, but not the moment. A yes here tells that they are in one exchange, not that one answers
+  --world turned  the calls are turned round inside their exchange, and many stay within a minute of their old time. A yes that stays here does
+                  not hang on the exact moment. It can still come from an answer that goes on for some calls
   --world all     they share only that both call in one exchange
   --first 29      the first table. The study itself has used 1 to 28
+
+A yes on many tables can also come from a real answer, if your program asks whether or when another whale called: beyond a window of about two
+seconds the moves do not break that link. left.csv says how much of it is left, by the length of the window (windows.py).
 
 If the program writes into the checkout, the runs go one after the other, and the files of the first run are put back at the end.
 Only the calls of S19A and S01 are moved. If your program also reads calls of other recordings (S04, S05, S62R), a value over both can say yes

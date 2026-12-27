@@ -1,4 +1,4 @@
-"""Which assert statements of the published programs fail on the tables without answers, and what do they ask for?
+"""Which assert statements of the published programs fail on the moved tables, and what do they ask for?
 
   python3 -I experiments/no-answer/asserts.py run WORK INPUTS LAID ASSERTS.csv [--jobs 3] [--only 0032,1054]
   python3 -I experiments/no-answer/asserts.py tables INPUTS LAID

@@ -1,4 +1,4 @@
-"""Run the published commands that read who called when in the Dominica exchanges again, on tables in which no whale can have answered another.
+"""Run the published commands that read who called when in the Dominica exchanges again, on tables in which the partner's calls have been moved.
 
   python3 -I experiments/no-answer/again.py list                                 the commands
   python3 -I experiments/no-answer/again.py inputs ORIGINALS INPUTS              the inputs under the names of inputs.csv, found in ORIGINALS by their SHA-256

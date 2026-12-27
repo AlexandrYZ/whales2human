@@ -1,24 +1,30 @@
-"""Write copies of the two tables of Dominica exchanges in which no whale can have answered another.
+"""Write copies of the two tables of Dominica exchanges in which the calls of every whale but the tag wearer have been moved.
 
   python3 tools/no_answer.py OUT RETAG.csv [DIALOGUES.csv] [DOMINICA.csv] [--world family] [--tables 20] [--first 1]
 
 RETAG.csv is S19A and DIALOGUES.csv is S01 (sperm-whale-dialogues.csv), both as published. OUT/family01/retag.csv,
 OUT/family01/sperm-whale-dialogues.csv and so on hold the same codas. The calls of the tag wearer stay where they are. Those of every other
-whale are moved, a whole voice at a time, so that whatever they answered was said at another time.
+whale are moved, a whole voice at a time.
 
 DOMINICA.csv is the other table of S01, DominicaCodas.csv. No call is moved in it. But many programs look up there, by its number, on which day
 a call of S19A was heard. In OUT/family01/DominicaCodas.csv a moved call has the day, the unit and the clan of its new place. Give it whenever
 your program reads that file.
 
   --world turned  the voice stays in its exchange and is turned round inside the time that it took. The two whales still share the
-                  exchange, its types, pace and noise, but not the moment
+                  exchange, its types, pace and noise, but not the exact moment. Many calls stay within a minute of their old time
   --world family  the voice takes the place of one from another exchange of the same family. It starts there within 6 s of its start, and
                   its pauses are drawn out or pressed together by up to a half so that it lasts as long
   --world all     the same with the exchanges of all families
   --world none    nothing is moved: this gives the published tables again, byte for byte
 
-Run your program on 20 of them before you look at its score. If it finds an answer in clearly more than one of twenty, it finds
-answers where there are none.
+Run your program on 20 of them before you look at its score. If it says yes on clearly more than one of twenty, its yes does not hang on
+what was moved. That alone does not show that no whale answered. How much of an answer is left depends on what your test asks
+(experiments/no-answer/left.csv, made by windows.py there):
+
+  what a call was like (type, tempo, rhythm)   next to nothing in `family` and `all`. In `turned` about half of the type within 10 s or more,
+                                               because a whale keeps its type for a while
+  whether or when another whale called         more than a quarter from 3 s on and about two thirds or more from 10 s on, in every world,
+                                               because a moved voice takes the place of another one
 """
 import csv
 import hashlib

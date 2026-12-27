@@ -1,4 +1,4 @@
-"""The claims that hold. For every command with a published yes that depends on who answered whom: on how many tables without answers is that value as strong as the published one?
+"""The claims that hold. For every command with a published yes that depends on who answered whom: on how many moved tables is that value as strong as the published one?
 
   python3 -I experiments/no-answer/claims.py DECIDED.csv [CLAIMS.csv]
 
@@ -10,6 +10,8 @@ published yes that the fewest tables match, counted in the world where more of t
   the exchange           5 of 20 (4 of 10) or more in `turned`, fewer in `family`
   the family or less     5 of 20 (4 of 10) or more in `family`
   not clear              anything between
+
+This says on which tables a value goes away. It does not say that no answer is in it: see windows.py for what the moves leave in place.
 """
 import csv
 import sys

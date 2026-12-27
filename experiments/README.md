@@ -7176,7 +7176,7 @@ The optional [encounter register](../tools/encounter-register.md) checks known o
 Programs that open S06 files can get them without their known errors from [s06.py](../tools/s06.md), also unchanged old ones.
 Questions about hunting whales at the 32 sea-floor recorders of ADEON and AEON need no sound: [who clicked when](../tools/whale-minutes.md) has the whales minute by minute.
 The optional [null bench](../tools/null-bench.md) measures how often a chance comparison finds something when nothing is there.
-**If your test asks what one whale off Dominica does after another one's coda** and reads S19A or S01, [own.py](no-answer/own.py) runs it on 20 tables in which nobody can have answered and counts how often it still says yes.
+**If your test asks what one whale off Dominica does after another one's coda** and reads S19A or S01, [own.py](no-answer/own.py) runs it on 20 tables in which the calls of the others have been moved and counts how often it still says yes.
 
 The optional [affected-studies lookup](../tools/affected.md) lists the studies that a dataset error may have touched.
 
@@ -62679,9 +62679,9 @@ Expect 269 pages listed, 261 by the opening and 8 by a link, at `a483215b1`. Tha
 
 In the table `scope` and `kinds` are the judgement of five agents, one per page. The lookup is `python3 -I tools/check_guide_numbers.py theories/current/chance-summary.md --all --chance`, with [the tool](../tools/guide-numbers.md) of [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796). The two attack reports are kept as written; their line numbers are those of the first draft.
 
-## T-3587 Tests that find an answer where none can be
+## T-3587 Tests that still say yes when the partner's calls are moved
 
-[Result](no-answer/README.md) · [plan](no-answer/plan.md) · [tables without answers](../tools/no_answer.py) · [runner](no-answer/again.py) · [which p and ranges count](no-answer/values.py) · [decision](no-answer/sort.py) · [what was read](no-answer/read.csv) · [every value](no-answer/decided.csv) · [your own program](no-answer/own.py)
+[Result](no-answer/README.md) · [plan](no-answer/plan.md) · [moved tables](../tools/no_answer.py) · [runner](no-answer/again.py) · [which p and ranges count](no-answer/values.py) · [decision](no-answer/sort.py) · [what was read](no-answer/read.csv) · [every value](no-answer/decided.csv) · [windows](no-answer/windows.csv) · [your own program](no-answer/own.py)
 
 **The answer from the counted values** needs no whale data and a few seconds. Python 3.11 or later, and a clone with the history: `read.py check` compares each sentence with its page as it stood at `bd0fae9077`.
 
@@ -62689,13 +62689,15 @@ In the table `scope` and `kinds` are the judgement of five agents, one per page.
 N=experiments/no-answer
 python3 -I $N/read.py check $N/decided.csv      # each line and each sentence of read.csv
 python3 -I $N/read.py answer $N/decided.csv     # the shares, by both sets of rules
-python3 -I $N/claims.py $N/decided.csv          # what each published yes needs
+python3 -I $N/claims.py $N/decided.csv          # on which tables each published yes goes away
+python3 -I $N/windows.py check $N/decided.csv   # the window of each command that says yes too often, against the line of its program
+python3 -I $N/windows.py count $N/decided.csv   # in how many of them no more than a quarter of an answer can be left
 python3 -I $N/test_sort.py                      # nine made-up commands with a known answer
 ```
 
-Expect `Each line stands in the output of its command and each sentence on its page` from the first, `So 312 of 468 (283 to 336)` with `turned: 77`, `family: 53` and `all: 51` from the second, `two whales: 125 commands on 68 pages. 63 the moment, 17 the exchange, 15 the family or less, 30 not clear` from the third, and nine lines without an error from the last.
+Expect `Each line stands in the output of its command and each sentence on its page` from the first, `So 312 of 468 (283 to 336)` with `turned: 77`, `family: 53` and `all: 51` from the second, `two whales: 125 commands on 68 pages. 63 the moment, 17 the exchange, 15 the family or less, 30 not clear` from the third, `99 rows for 95 commands, 62 programs read, 0 faults` from the fourth, 6 of 77, 30 of 53 and 31 of 51 from the fifth, and nine lines without an error from the last.
 
-**Your own program** on 20 tables without answers. D is a folder with S19A in it, and S01 if your program uses it, under any name. Your command comes after the two dashes. This one is [T-1560](../theories/current/agreement-scale.md):
+**Your own program** on 20 moved tables. D is a folder with S19A in it, and S01 if your program uses it, under any name. Your command comes after the two dashes. This one is [T-1560](../theories/current/agreement-scale.md):
 
 ```sh
 python3 experiments/no-answer/own.py "$D" -- python3 -O -I experiments/agreement_scale.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
@@ -62731,11 +62733,12 @@ python3 -I $N/asserts.py run $D/work $D/inputs $D/laid $D/asserts.csv           
 python3 -I $N/asserts.py tables $D/inputs $D/laid                                 # the form of the moved tables
 python3 -I $N/opens.py $D/work $D/inputs $D/decided.csv $D/opens.csv              # every file that a judged command opens
 python3 -I $N/apart.py $D/work $D/inputs $D/decided.csv $D/opens.csv $D/apart.csv # which values also rest on calls that no table moves
+python3 -I $N/windows.py measure $T $D/tables > $D/left.csv                       # how much of a link between two whales is left
 ```
 
 [stopped.csv](no-answer/stopped.csv) cannot be made again. It comes from runs of the runner before its repair, and we have kept only this table of them.
 
-[bench.py](no-answer/bench.py) and [shape.py](no-answer/shape.py) check the tables themselves ([plan](no-answer/plan.md#the-tables)). What was filled in by hand cannot be repeated by a program: the reading of the pages in [read.csv](no-answer/read.csv), which has a line and a sentence for each command, and the last columns of `asserts.csv`, `opens.csv` and `apart.csv`. One agent did it.
+[bench.py](no-answer/bench.py) and [shape.py](no-answer/shape.py) check the tables themselves ([plan](no-answer/plan.md#the-tables)). What was filled in by hand cannot be repeated by a program: the reading of the pages in [read.csv](no-answer/read.csv), which has a line and a sentence for each command, the windows in [windows.csv](no-answer/windows.csv), and the last columns of `asserts.csv`, `opens.csv` and `apart.csv`. One agent did it.
 
 ## Pace on the way up and down
 
