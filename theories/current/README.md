@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4165 · Within-whale deepest click depth vs. bottom-zone click fraction in S429C](s429c-bottom-click-fraction-vs-max-depth.md) · @kviz781 · [#4165](https://github.com/DenisSergeevitch/whales2human/pull/4165). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.3859`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Measure bottom-phase foraging fraction using a fixed absolute vertical band (e.g., within 100 m of max depth) on continuous-pressure DTAGs.
+
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.

@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4165 · Within-whale deepest click depth vs. bottom-zone click fraction in S429C (Exploratory)
+
+[Result](../theories/current/s429c-bottom-click-fraction-vs-max-depth.md) · [plan](s429c-bottom-click-fraction-vs-max-depth/plan.md) · [scorer](s429c-bottom-click-fraction-vs-max-depth/score.py) · [stdlib verifier](s429c-bottom-click-fraction-vs-max-depth/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-bottom-click-fraction-vs-max-depth/score.py --self-test
+python3 -I experiments/s429c-bottom-click-fraction-vs-max-depth/score.py --data-dir "$D" --json-out "$D/t4165.json"
+python3 -I experiments/s429c-bottom-click-fraction-vs-max-depth/check.py --data-dir "$D" --score-json "$D/t4165.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3859`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
