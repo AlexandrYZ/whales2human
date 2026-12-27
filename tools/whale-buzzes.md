@@ -57,7 +57,7 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 | Read before, both certain then: again | | | 28 of 30 | 28 of 30 |
 | Read before, neither certain then: now both | | | 1 of 30 | 3 of 30 |
 
-*The one empty moment that both call a buzz lies at a row of another beam, 11 degrees to the side, that both call a buzz as well. The rows that were read before are the same 30 and 30 in both columns: 26 of the 30 that were a buzz were certain for both readers all three times.*
+*The one empty moment that both call a buzz lies at a row of another beam, 11 degrees to the side, that both call a buzz as well. The rows that were read before are the same 30 and 30 in both columns: 26 of the 30 that were a buzz were certain for both readers all three times. The 200 empty moments are 198 different ones, the 240 beams 197.*
 
 *The heads link to the plans. `python3 experiments/whale-buzzes/check.py` counts the table, the readers and the two neighbours again, without the internet ([output](../experiments/whale-buzzes/check.txt)). The hours of the neighbours come from [whale-minutes](whale-minutes.md), so it needs the whole repository. What fainter whales lose is counted [on our branch](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/fainter.md).*
 
