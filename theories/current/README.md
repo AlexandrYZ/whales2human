@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3856 · Arrival order from earlier calls](arrival-order.md) · 72/101 orders resolved (49 earlier, 23 later), none reversed. A fixed clock resolved 87. With 2.5 s path allowance none resolved. Measure clock rate and direct propagation independently, then check held-out endings. @eugeneasib · [#3856](https://github.com/DenisSergeevitch/whales2human/pull/3856)
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
