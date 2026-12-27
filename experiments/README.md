@@ -61903,3 +61903,24 @@ python3 -I $E/review_fixes.py "${A[@]}" --out $E/review_fixes.txt
 python3 -I $E/second_review_fixes.py "${A[@]}" --out $E/second_review_fixes.txt
 ```
 
+## T-3472 · After a slow click at the surface, a male dives again sooner: not shown, on tags used before
+
+[#3472](https://github.com/DenisSergeevitch/whales2human/pull/3472) · [Page](../theories/failed/slow-click-surface-dive.md) · [Plan](slow-click-surface-dive/plan.md) · Programs: [rule and score](slow-click-surface-dive/rule.py), [surface moments](slow-click-surface-dive/surface.py), [deep version, development](slow-click-surface-dive/explore.py), [surface version, development and blind test counts](slow-click-surface-dive/explore_surface.py), [look without outcomes](slow-click-surface-dive/blind.py), [the one score](slow-click-surface-dive/test.py), [second program](slow-click-surface-dive/recount.py), [after the score](slow-click-surface-dive/after.py), [after the first review](slow-click-surface-dive/after_review.py) (its part 3 is wrong), [after the second review](slow-click-surface-dive/second_review.py)
+
+Same inputs and page files as T-2258 above (checksums in [inputs.sha256](slow-click-hunt-over/inputs.sha256)); the figure and page readers are by @ponikarovskii and imported from `slow-click-hunt-over`. Recordings used: development 28 tags of 2016, 2017, 2019 (S300F, S148M, S160W); test sw05_196a (2005-07-15), sw05_199a/b/c (2005-07-18), sw10_147a (2010-05-27), sw10_149a (2010-05-29), all six test whales already used by T-2258 and open [#3271](https://github.com/DenisSergeevitch/whales2human/pull/3271), sw05_199a/b/c also by T01; the development tags were used by T-2258, T-2212 and #3271, which had tried a surface slow click there. **All are spent for slow-click questions about the caller's next move** (list in open [#3274](https://github.com/DenisSergeevitch/whales2human/pull/3274)).
+
+```sh
+D=folder with thesis.pdf, p106.svg, Manuscript_mtab_etab.Rd, 2019.Rdata and pages/
+E=$PWD/experiments/slow-click-surface-dive
+python3 -I $E/explore.py --data $D --out explore.txt
+python3 -I $E/blind.py --data $D --out blind.txt
+python3 -I $E/explore_surface.py --data $D --out explore_surface.txt
+python3 -I $E/test.py --data $D --out test.txt
+python3 -I $E/recount.py --data $D --out recount.txt
+python3 -I $E/after.py --data $D --out after.txt
+python3 -I $E/after_review.py --data $D --out after_review.txt    # added after review, post hoc; part 3 is wrong, see the next one
+python3 -I $E/second_review.py --data $D --out second_review.txt  # added after a second review, post hoc
+```
+
+Expect [46 surfacings, 533 against 580.0 minutes, chance .1357, NOT HELD](slow-click-surface-dive/test.txt) and the same counts from the [second program](slow-click-surface-dive/recount.txt) (chance .1324, other random stream). second_review.py takes about a minute, the others less.
+
