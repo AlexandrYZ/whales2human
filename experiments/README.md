@@ -61846,6 +61846,18 @@ python3 -I $E/after_score.py
 
 Expect `all checks: PASS` and `nothing planted: CONFIRMED 0, REFUTED 20, INCONCLUSIVE 0` in the design run, `+3.500 m (95% -1.030 to +7.336)` and `Verdict by the frozen rule: REFUTED` in the score, and `167 of 167 numbers agree with results.json` with `PASS` from the second count. Fixed seeds, so all outputs repeat. The design run takes about two minutes, the others under half a minute each. In `results.json` the readings without a vote are the first item of the list `sensitivity`.
 
+### T-3627 · Cross-ocean coda click count (`m`) vs. relative duration variability
+
+[Result](../theories/failed/cross-ocean-coda-click-count-vs-tempo-cv.md) · [plan](cross-ocean-coda-click-count-vs-tempo-cv/plan.md) · [scorer](cross-ocean-coda-click-count-vs-tempo-cv/score.py) · [independent stdlib check](cross-ocean-coda-click-count-vs-tempo-cv/check.py). Reuses pinned `pacific_coda_data.csv`, `med.csv`, `DominicaCodas.csv` (`utf-8-sig`), and `S19A.csv` outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/cross-ocean-coda-click-count-vs-tempo-cv/score.py --self-test
+python3 -I experiments/cross-ocean-coda-click-count-vs-tempo-cv/score.py --data-dir "$D" --json-out "$D/t3627.json"
+python3 -I experiments/cross-ocean-coda-click-count-vs-tempo-cv/check.py --data-dir "$D" --score-json "$D/t3627.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`S02` `+0.2123`, `p = 0.0243`; `S782M` `+0.6009`, `p = 0.0156`; `S01` `+0.2507`, `p = 0.1875`), and `CHECK_PASS max_diff=3.123e-17`.
+
 ### T-3624 · S299R reliable RC fluke-stroke rate vs. click pace (`ICI_med`)
 
 [Result](../theories/failed/s299r-rc-fluke-rate-vs-click-pace.md) · [plan](s299r-rc-fluke-rate-vs-click-pace/plan.md) · [scorer](s299r-rc-fluke-rate-vs-click-pace/score.py) · [independent stdlib check](s299r-rc-fluke-rate-vs-click-pace/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
