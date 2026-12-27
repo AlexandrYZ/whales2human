@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4229 · After a companion coda, the third tagged whale did not close extra depth](third-listener-depth.md) | Date-mean excess −12.4 m; shifted coda times did as well (p = 0.85). On 31 March the third whale had already moved farther towards the caller before the coda. | Keep the third-tag clocks. Seek new synchronized pairs, not another cut of these trio dates. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3785 · Where prior speeds overlap](motion-support.md) | All gain came from outside the range of joint mixtures. | Test motion overlap before scoring. |
 | [T-3764 · Current and earlier timing](cue-split.md) | One omission reversed two of four contrasts. | Keep movement and model fits fixed. |

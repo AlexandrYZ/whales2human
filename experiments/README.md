@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-4229 · Third tagged whale after a companion coda](third-listener-depth/README.md) · [Plan](third-listener-depth/plan.md) · [Score](third-listener-depth/output.txt) · [Recount](third-listener-depth/recount-output.txt). On S19A and S06 expect 1,084 wearer Focal codas, 246 scored cues, primary −12.351068 and verdict `failed`.
+
 [T-3788 · Can one faulty hydrophone explain two apparent trains?](one-bad-ear/README.md) · [First plan](one-bad-ear/plan.md) · [Result](../theories/failed/one-bad-ear.md). Recompute the best local pair and count how many receiver lists must be set aside with a limited emission budget.
 
 **T-3730 · [Which returns change the forecast?](return-reuse/README.md)** · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · [Join and score](return-reuse/audit.py) · [Independent arithmetic](return-reuse/check.py) · [Recording index](return-reuse/views.md).
