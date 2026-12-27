@@ -88,6 +88,8 @@ starting, including windows when both or neither start.
 
 ## Traps, each met on several pages
 
+- **A forecast can point the wrong way about cause.** In [T-3775](dive-sign.md), the exact same call and dive records are compatible with a short hold, no effect or a short acceleration. Look for independent changes in transmission among verified emissions. A recorder missing a label cannot provide that comparison.
+
 - **It moved before the sound.** Look at the same time before the cue.
   Check descents too when scoring both directions. In [T-3357](gaps-before-climb.md#why-one-descent-mattered) (26 December), the strongest apparent success of a gap warning was a descent already under way. The whale went deeper in all 38 ten-second steps spanning the earlier comparison, the cue and the forecast.
 - **Two plots can come from the same sound.** In the [Ionian archive](ionian.md), 1,295 of 1,316 pairs show the same visible energy wherever the peak symbols leave it clear. Use the original recordings to check which whale made each click.
