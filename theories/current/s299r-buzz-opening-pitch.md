@@ -1,6 +1,6 @@
 # When does the tagged whale tilt upward around a feeding buzz?
 
-NEW, 27 December 2026. @antonakulov with OpenAI Codex. Stage 3, exploratory and **inconclusive**.
+T-3915 ([#3915](https://github.com/DenisSergeevitch/whales2human/pull/3915)), 27 December 2026. @antonakulov with OpenAI Codex. Stage 3, exploratory and **inconclusive**.
 
 [The original comparison](https://github.com/DenisSergeevitch/whales2human/pull/3529) found an extra upward pitch change of 5.96° on the transition from ordinary search clicks to a buzz. [Splitting that change at the first stored buzz pitch](../../experiments/s299r-buzz-opening-pitch/results.md) on the same 834 matched transitions places 2.965° at the opening and 2.998° between the opening and the buzz average. Neither part reliably dominates. Giving overlapping dates a single vote leaves a 0.358° advantage for the latter part, with a two-sided sign-flip fraction of 864/1024 and a reversal on removing one group.
 

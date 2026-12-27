@@ -2,7 +2,7 @@
 
 **Inconclusive on which part is larger.** In 834 matched transitions, the extra nose-up shift relative to ordinary search was **5.962°**. Of that, **2.965°** was present at the first recorded pitch of the buzz and **2.998°** separated that first pitch from the buzz mean. The latter exceeded the former by just **0.033°** with the original day weights. The sign can reverse when one recording group is removed. This reproduces the aggregate effect in [#3529](https://github.com/DenisSergeevitch/whales2human/pull/3529) and leaves its timing open.
 
-27 December 2026, NEW, @antonakulov with OpenAI Codex. [Frozen plan](plan.md) in `bf4e793fba170d879071ddc8c1b7fd34ebdc617f`. [Open question](../../theories/current/s299r-buzz-opening-pitch.md). Exploratory Stage 3 audit of spent recordings. No new encounters or translation milestone.
+27 December 2026, T-3915 ([#3915](https://github.com/DenisSergeevitch/whales2human/pull/3915)), @antonakulov with OpenAI Codex. [Frozen plan](plan.md) in `bf4e793fba170d879071ddc8c1b7fd34ebdc617f`. [Open question](../../theories/current/s299r-buzz-opening-pitch.md). Exploratory Stage 3 audit of spent recordings. No new encounters or translation milestone.
 
 ## What the comparison measures
 
