@@ -1,6 +1,6 @@
 # 973 ten-second windows pointed to 167 distinct pressure signals
 
-**None of the 254 earliest eligible decisions preceded a signal by ten seconds or less.** Taking another decision every second instead gave 973 positive windows. They shared just 167 signals, one per visit, or 5.83 windows per signal. The [registered threshold](https://github.com/eugeneasib/whales2human/blob/9aadb5988113b9a84a0d34da7288ec380f619ae7/experiments/departure-support/plan.md) of two held after every specified deletion.
+**None of the 254 earliest eligible decisions preceded a signal by ten seconds or less.** About two positives would be expected at the pooled rate. Taking another decision every second instead gave 973 positive windows. They shared just 167 signals, one per visit, or 5.83 windows per signal. The [registered threshold](https://github.com/eugeneasib/whales2human/blob/9aadb5988113b9a84a0d34da7288ec380f619ae7/experiments/departure-support/plan.md) of two held after every specified deletion.
 
 @eugeneasib with OpenAI Codex · exploratory study design · [code](check.py) · [tag counts and sensitivity checks](result.txt)
 
@@ -21,6 +21,8 @@ Of 272 visits, 268 lasted at least 60 seconds. On 263 we found a full minute at 
 - **Timing.** For 183 positive windows the signal used at least one bin already observed by the decision. The other 790 used only later bins and still represented all 167 signals. Of 254 eligible visits, 87 had no qualifying window with a signal and 130 had multiple such windows.
 - **Clustering.** The ratio ranged from 5.65 to 5.90 leaving out each of 11 blocks of nearby dates, and from 5.60 to 6.00 omitting each of 18 possible wearer groups. Unresolved wearers are treated as separate tags. All dates have been used before. An encounter can involve several visits or tags.
 - **Implication.** A fixed decision at the earliest qualifying minute gives no positive example at this horizon. Repeated decisions may capture later movement. Evaluate them by visit and held-out date, and report how often forecasts point to the same event.
+
+**Base rate, after [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3912#issuecomment-8122753017).** We recomputed an illustrative comparison from the 27 printed tag rows. Across all decisions, p = 973/124,414 = 0.782%. With 254 independent opportunities at that same rate, the expected count is 254p = 1.99 and the probability of zero is (1 − p)²⁵⁴ = 0.136. Using each tag’s rate and multiplying the zero probabilities over tags gives 2.10 expected and 0.121 for zero. The repeated windows overlap, visits cluster, and the earliest decisions need not have the pooled rate. This post hoc calculation explains why zero alone is weak evidence for a distinct early phase. It is not a significance test.
 
 ## Listing coverage at the earliest decision
 

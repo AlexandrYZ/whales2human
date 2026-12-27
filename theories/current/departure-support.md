@@ -8,6 +8,8 @@ Do overlapping decisions repeatedly count the same first downward pressure signa
 
 All 14 dates and 11 groups are spent. Of 254 earliest decisions 24 had listed onsets in both tables. There was no comparison of future movement by listing status. A pressure increase is a movement proxy. Every date is reused. A tag visit is not an independent encounter and missing annotations do not imply silence.
 
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3912#issuecomment-8122753017), the pooled 0.782% rate gives 1.99 expected positives and a probability of 0.136 for zero in 254 independent decisions. This post hoc illustration cannot establish that early visits are quieter.
+
 **Next check**
 
 Evaluate one fixed decision per visit at a longer prespecified horizon, with dates held out together and no acoustic outcomes.
