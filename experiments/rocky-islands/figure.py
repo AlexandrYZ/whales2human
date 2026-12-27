@@ -77,5 +77,5 @@ def judge(R, sonar, out, beside={}):
 
 
 if __name__ == "__main__":
-    R, out = load(sys.argv[1]), pathlib.Path(sys.argv[3]); out.mkdir(exist_ok=True); places(R, out); course(R, sys.argv[2], out); both(R, out)
+    R, out = load(sys.argv[1]), pathlib.Path(sys.argv[3]); out.mkdir(exist_ok=True); places(R, out); course(R, sys.argv[2], out); both(R, out, {"Wake east": (-9, 7), "PHR B north": (-9, 16)})
     if sys.argv[4:]: judge(R, sys.argv[4], out)
