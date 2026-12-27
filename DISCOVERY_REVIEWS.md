@@ -98,6 +98,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3554](https://github.com/DenisSergeevitch/whales2human/pull/3554) · No discovery changed. [T-3554](experiments/short-copy-power/README.md) These synthetic failures preclude interpreting cyclic ranks alone as evidence of a reflected copy in changing trains.
 
+2026-12-27 · @alitsvin · [#3824](https://github.com/DenisSergeevitch/whales2human/pull/3824) · No discovery changed. [T-3556 · Missing references](experiments/ipi-rivals/README.md) shows substitute selections despite a gain over shuffled blocks.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3556](https://github.com/DenisSergeevitch/whales2human/pull/3556) · No discovery changed. [T-3556](experiments/ipi-bandlimit/README.md) Only one Pacific rival pair. Neither spacing nor bandwidth establishes identity.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3538](https://github.com/DenisSergeevitch/whales2human/pull/3538) · No discovery changed. [T-3538](experiments/survey-repeats/README.md) This archive cannot corroborate a new target across both instruments. The EK80 coverage alone establishes no object identity. Updated 2026-12-27. The five original compressed survey files reproduce the same date limit.
