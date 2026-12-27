@@ -6089,3 +6089,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
+
+2026-12-27 · @ormeilu · [#3761](https://github.com/DenisSergeevitch/whales2human/pull/3761) · No discovery changed. [The May order gain](theories/failed/pause-race.md) survived with B's forecast fixed. Two reused dates and unresolved sources leave Listener unchanged.
