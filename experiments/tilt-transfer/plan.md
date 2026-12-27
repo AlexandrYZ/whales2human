@@ -136,3 +136,16 @@ last direct arrival. That needs localized A and B, onset bounds excluding
 a response already under way, continuous observation, and comparison
 with B's own tempo and movement, shared activity, A's gaps, level and
 angle. No inference about an absent response or progress check.
+
+### 27 December, after the primary score
+
+At nominal alignment agreement was 26/39. Matched swaps gave 90 vs
+100 right on 119 and 14 vs 20 on 091. All matched comparisons tied
+under the clock stress. The 3 dB screen removed no edge. To check for
+one influential event, delete each scored call with both views and
+all incident edges, report the range of the within-date right minus
+swap rate on the remaining edges. Separately require first frames of
+the **two different calls** to be within 15° and depths within 5 m
+on each tag at their respective floor ticks with no intervening
+posture repair jump (#3732 limits). Reuse the primary matched control
+otherwise. Neither diagnostic replaces the primary comparison.
