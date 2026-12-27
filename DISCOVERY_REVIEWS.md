@@ -2680,9 +2680,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2167](https://github.com/DenisSergeevitch/whales2human/pull/2167). No discovery changed. [T-2167](theories/failed/id-partitionrisk.md) Remote missed both the error and false split limits.*
 
-*Reviewed 2026-12-26 in [#3443](https://github.com/DenisSergeevitch/whales2human/pull/3443). Clean replay of #2247. No discovery changed. [T-2247](theories/failed/id-detecttransfer.md) The search knows the count and approximate endpoints. All S04 successes came from one date.*
-
-*Reviewed 2026-12-26 in [#3443](https://github.com/DenisSergeevitch/whales2human/pull/3443). Clean replay of #2248. No discovery changed. [T-2248](theories/failed/id-markcompetition.md) All 43 qualifying S04 hits came from one date. Unmarked impulses need not be noise.*
+*Reviewed 2026-12-26 by @alitsvin in [#3443](https://github.com/DenisSergeevitch/whales2human/pull/3443). No discovery changed. The replays of [T-2247](theories/failed/id-detecttransfer.md) and [T-2248](theories/failed/id-markcompetition.md) confirmed that peak losses persisted after excluding extra marks and all S04 successes came from one date.*
 
 *Reviewed 2026-12-23 in [#2196](https://github.com/DenisSergeevitch/whales2human/pull/2196). No discovery changed. [T-2196](theories/failed/id-trackrepeat.md) Eighth-mark availability excluded every S07 single-row error and the Remote gain depended on one file.*
 
