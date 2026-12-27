@@ -115,6 +115,9 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3377 · Fade warning](fade-warning/README.md) · [First plan](fade-warning/plan.md) · [Winter repeat](fade-warning/extension.md) · [Results](../theories/current/fade-warning.md)
 
+
+[T-3456 · None of 84 candidate boundaries in the first AMAR705 file gives a stable reference](ble-settling/README.md) · [Plan](ble-settling/plan.md) · [Output](ble-settling/result.txt). The best split reduces phase variability by 0.02673 against 0.10 required. Late low-band power still exceeds the references by 7.74 and 6.84 dB against a 3 dB allowance. Seven of 106 shifts do at least as well.
+
 [T-3109 · Offline control](multi-scene/README.md) · [Report](../theories/current/multi-scene.md)
 
 [T-3148 · Sixth click after another sixth](../theories/current/sixth-after-six.md#reproduce) · [Plan](sixth-after-six/plan.md). Rebuild 189 S19A returns and check all 35 continuations.
