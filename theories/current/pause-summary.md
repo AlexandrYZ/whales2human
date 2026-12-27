@@ -38,6 +38,7 @@ In 2014–2016 two of the three closer comparisons shrink the pause to 0.89, and
   - 2014–2016: +0.0014, and −0.0012 within the same spell of calling ([T-465](own-cycle.md));
   - 2018: +0.0072, positive on both dates (+0.0111 and +0.0024) ([T-516](may-own-cycle.md), [T-738](own-cycle-2018.md)). That is two dates only, and the cue needs the marked end of the other coda. A rule that used only clicks already heard lost on both dates;
   - both sets, with the rebound two to four seconds later: +0.003 (−0.006 to +0.014), and −0.0007 within the same spell. Fitted on 2014–2016 and scored on 2018: +0.0100, on dates that had been studied before ([T-949](catch-up-forecast.md)).
+  - [The timing audit](../failed/pause-prefix.md) reproduced that transfer. With provisional endings and running status, the extra clock helped on May 20 (+0.0162) and hurt on May 23 (−0.0062 nats per return).
 - **"The wearer holds back after every coda alike."** In 2014–2016 it is at 0.58 after codas near its own pulse interval and at 0.93 after the others ([T-1232](wrong-labels.md), p = 0.004).
 
 ## What is open
@@ -60,7 +61,7 @@ In 2014–2016 two of the three closer comparisons shrink the pause to 0.89, and
 
 ## Nearby questions
 
-- **Does a hunting whale stop clicking after another whale's coda?** Not seen. Off Hawaii there were 70 pauses in 448 cases, 1.1 points fewer than by habit ([T-2256](../failed/coda-hush.md)), off Dominica none in 34 ([T-2415](../failed/coda-echolocation-pause.md)). A reaction of one listener in ten could be missed.
+- **Does a hunting whale stop clicking after another whale's coda?** Not seen. Off Hawaii there were 70 pauses in 448 cases, 1.1 points fewer than by habit ([T-2256](../failed/coda-hush.md)), off Dominica none in 34 ([T-2415](../failed/coda-echolocation-pause.md)). Off Hawaii, at a 10% chance of a pause per pairing of a coda with a track, the [repeated checks](../../experiments/track-persistence/README.md) passed in 68 of 200 trials with fresh draws and 28 with a single draw per track. These are upper limits for the full test. They give no share of whales.
 - **Is there a coda after which the listener is silent for a minute?** No kind of coda foretold it ([T-1661](../failed/closing-word.md)). The same test notices people's goodbyes on the telephone in only 33 to 60 of 100 samples ([T-2499](goodbye-control.md)).
 - **Who calls next?** When less than a second lies between two listed codas, the next one is credited to another whale in 145 of 148 cases. From about 2.5 to 10 s the length of the gap tells nothing more ([T-1268](shared-pause.md)).
 
