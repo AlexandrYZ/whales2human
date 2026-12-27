@@ -27,7 +27,7 @@ With the programs of T-3821, unchanged ([two_numbers.py](../two-numbers/two_numb
 **What is different here.** All of it was set on known sound, before the new recordings were opened:
 
 - **The recordings** hold 200,000 samples a second. Each is 30 pieces of 75 s put together, and most recorders rested between some of them. The sound shows no gap, only the head of the file knows. [read_islands.py](read_islands.py) never reads across a rest and uses the true times. [islands.py](islands.py) sets the older programs to these recorders.
-- **The height of the hydrophone.** NOAA lists 10 m everywhere. The echoes say 14.5 m at Pearl and Hermes B (T-2959) and 12.5 m at Kona ([comment](https://github.com/DenisSergeevitch/whales2human/pull/2959#issuecomment-8073887561)). It has a part in the angle only ([recorders.csv](recorders.csv)).
+- **The height of the hydrophone** *([changed before the count](#note-the-hydrophones-hang-at-145-m))*. NOAA lists 10 m everywhere. The echoes say 14.5 m at Pearl and Hermes B (T-2959) and 12.5 m at Kona ([comment](https://github.com/DenisSergeevitch/whales2human/pull/2959#issuecomment-8073887561)). It has a part in the angle only ([recorders.csv](recorders.csv)).
 - **The depth of the water** has a part only in one rule: no whale swims faster than 4 m/s. NOAA's list is off by 230 to 480 m at three recorders, and by more than 100 m at three others. So we took the depth and the slope from soundings of ships within 250 m of the spot (where the ground lies, not how it answers). The known whales came out the same with both.
 - **What stays with the whale** is taken off as in T-3821, with a table from the known whales of these recorders ([leftover.csv](leftover.csv)).
 
@@ -161,3 +161,25 @@ About 24 hydrophones and 8 sites should have enough recordings. For the stretch 
     python3 sonar.py places sonar_files.csv > sonar.csv
     python3 verdict.py counted.csv sonar.csv > verdict.txt
     python3 beside_rules.py counted.csv known_counted.csv sonar.csv > beside_rules.txt
+
+## Note: the hydrophones hang at 14.5 m
+
+27 December 2026, 10:33 UTC. **Written while the new recordings were being read.** 79 of the 773 had been read by then. Of the new sound we knew only how many lines of clicks the program had followed in these, and no number of any echo.
+
+NOAA lists a height of 10 m for every hydrophone. The echo of a whale right overhead then comes 13.3 ms after the click, and none can come later. In the known sound the program finds later ones if it may look for them: up to 19.3 ms, at seven recorders besides those of Pearl and Hermes B ([heights.txt](heights.txt), [heights.py](heights.py)). Where the height is set too low, the true echo of a steep whale is forbidden, and the program follows something else or nothing.
+
+With 14.5 m, the height that T-2959 had found at Pearl and Hermes B, the ways of the 135 known whales collect the most of all heights, and at every place as much as with the best, to one point. **So every recorder gets 14.5 m** ([recorders.csv](recorders.csv)). An angle then means the same delay at every place: 22 degrees is 7.2 ms, and 6 ms is 18 degrees. Only the delay of the echo decided this, not how much comes back.
+
+**The known whales with it** ([known.txt](known.txt)): 50 count, in 27 recordings, instead of 48 in 23.
+
+| Place | Hydrophones | Recordings, whales | What comes back | The stretch |
+| --- | ---: | ---: | ---: | ---: |
+| Kona | 1 | 1, 3 | -9.3 dB | .91 |
+| Pearl and Hermes B, south | 1 | 8, 20 | -13.4 dB | .39 |
+| Saipan | 4 | 11, 17 | -15.9 to -25.5 dB | .15 to .58 |
+| Pearl and Hermes A | 1 | 2, 3 | -24.4 dB | .89 |
+| Wake, east | 1 | 5, 7 | -28.8 dB | .41 |
+
+What comes back now scatters between places by 6.2 dB (4.8 before), between hydrophones of one place by 0, between recordings by 3.4, between whales by 6.0. The split no longer turns round with the limit on the first return. The stretch still does not scatter between places. **How sure** ([power.txt](power.txt)): rule 1 finds places as far apart as they seem in 93 of 100 tries, half as far apart in 58, alike in 3. Rule 2 says yes in 99 of 100 if sonar and whales see the very same thing, in 61 if they agree by .75, in 6 if they have nothing to do with each other.
+
+**Nothing else is changed:** not the recordings, the limits, the rules, the judge or the order of work. The height has a part only in the last step of the reading, in which the way of the echo is looked for. That step is repeated for all recordings.
