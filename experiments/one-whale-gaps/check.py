@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T-9999, second program. Standard library, reads the tables itself, shares no code with score.py.
+"""T-4043, second program. Standard library, reads the tables itself, shares no code with score.py.
 
   python3 -I check.py DominicaCodas.csv      compares with result.txt next to it
 """

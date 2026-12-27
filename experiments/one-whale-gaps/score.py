@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T-9999: is the steadier last gap of Dominica's 1+1+3 codas there inside single whales? All rules are in plan.md.
+"""T-4043: is the steadier last gap of Dominica's 1+1+3 codas there inside single whales? All rules are in plan.md.
 
   score.py DominicaCodas.csv --power    made-up codas only. Prints no score of a named whale
   score.py DominicaCodas.csv --score    the real codas

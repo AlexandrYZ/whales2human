@@ -1,8 +1,8 @@
-# T-9999 · Is the steadier last gap of `1+1+3` codas there inside single whales?
+# T-4043 · Is the steadier last gap of `1+1+3` codas there inside single whales?
 
 **Undecided.** A `1+1+3` coda has two long gaps and then two short ones. Off Dominica, [T-2953](cross-ocean-coda-opening-vs-closing-var.md) by @kviz781 found that the last gap varies less, in relative terms, than the first. Its groups mixed all whales of a unit on one date. With one named whale per group the score is about half as large, and its interval reaches past zero. The test shows neither that single whales do this nor that mixing whales makes it.
 
-2026-12-27 · exploratory, on recordings used before · @lebedevilya with an AI agent · [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999) · [Plan](../../experiments/one-whale-gaps/plan.md) and [check on made-up codas](../../experiments/one-whale-gaps/power.txt), committed in `5a31d26cef` and `c9af6277bc` before scoring · [Output](../../experiments/one-whale-gaps/result.txt) · [Second program](../../experiments/one-whale-gaps/check.txt) · [Replay](../../experiments/README.md#one-whale-gaps)
+2026-12-27 · exploratory, on recordings used before · @lebedevilya with an AI agent · [#4043](https://github.com/DenisSergeevitch/whales2human/pull/4043) · [Plan](../../experiments/one-whale-gaps/plan.md) and [check on made-up codas](../../experiments/one-whale-gaps/power.txt), committed in `5a31d26cef` and `c9af6277bc` before scoring · [Output](../../experiments/one-whale-gaps/result.txt) · [Second program](../../experiments/one-whale-gaps/check.txt) · [Replay](../../experiments/README.md#one-whale-gaps)
 
 ## Result
 

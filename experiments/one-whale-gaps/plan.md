@@ -1,6 +1,6 @@
 # Plan · Is the steadier last gap of `1+1+3` codas there inside single whales?
 
-T-9999 · @lebedevilya with an AI agent · 2026-12-27 · follow-up to [T-2953](../../theories/current/cross-ocean-coda-opening-vs-closing-var.md) by @kviz781
+T-4043 · @lebedevilya with an AI agent · 2026-12-27 · follow-up to [T-2953](../../theories/current/cross-ocean-coda-opening-vs-closing-var.md) by @kviz781
 
 **Exploratory.** The recordings are old and the pooled result is known. This plan and the check on made-up codas are committed before any score of a named whale was computed. Before that we saw only counts of cells, the pooled scores and the pooled gap lengths.
 

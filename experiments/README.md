@@ -1647,7 +1647,7 @@ Expect `P1`: `S02 -0.2160` (`p=0.0002`, 118 d), `S782M -0.1532` (`p=0.2129`, 10 
 
 <a id="one-whale-gaps"></a>
 
-## T-9999 · Is the steadier last gap there inside single whales?
+## T-4043 · Is the steadier last gap there inside single whales?
 
 [Page](../theories/current/one-whale-gaps.md) · [Plan](one-whale-gaps/plan.md) · [Check on made-up codas](one-whale-gaps/power.txt) · [Output](one-whale-gaps/result.txt) · [Second program](one-whale-gaps/check.txt)
 
