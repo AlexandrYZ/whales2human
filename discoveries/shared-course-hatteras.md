@@ -72,6 +72,7 @@ The first three checks came after the score.
   The program draws one angle for each draw, the plan says one for each recorder. That way the reviewer finds 4.5%, still just under the limit of 5%.
   We had argued that a current would also carry whales of different days alike. **We withdraw that.** The model has one value a day, no tides and ends in 2015, so it knows nothing of a current that lasts some hours.
   **Added on 26 December 2026:** there is a [hint against a current that is the same every year](way-of-the-place.md#four-other-places). Whales of other deployments, 30 days apart or more, do not go the same way there, +0.005 (−0.049 to 0.116). That met the rule of a plan, but without any one of three of the four deployments, or without pairs of one calendar year, it would be undecided. A current of some hours or days stays the strongest rival.
+  **Added on 27 December 2026:** [measured water](../theories/current/hatteras-water.md) of the same hours, from a current meter 39 km away, does not carry the whales along: −0.27 (−0.50 to +0.01), where +1 is all with the water. By the rule of its plan this is undecided, because whales that all head into the current are not excluded. Water below 230 m was not measured.
 
 ## It lasts for hours, not only for the moment
 
