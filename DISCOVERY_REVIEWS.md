@@ -6643,3 +6643,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @ormeilu · [#3729](https://github.com/DenisSergeevitch/whales2human/pull/3729) · No discovery changed. [The next click after an outsider](theories/current/third-stop.md) has only one case with both controls on reused recordings. Source identities remain unresolved. No Listener or progress change.
 
 2026-12-27 · @v-boop-bop with OpenAI Codex · [#4053](https://github.com/DenisSergeevitch/whales2human/pull/4053) · No discovery changed. [T-3047 · Pause history](theories/current/third-entry.md#can-a-pause-forecast-travel-between-exchanges) reduced wait error within an exchange but the advantage failed with earlier exchanges. Reused recordings and uncertain sources leave the listener question open. No progress check changed.
+
+2026-12-27 · @loglapa · [#3733](https://github.com/DenisSergeevitch/whales2human/pull/3733) · No discovery changed. T-3733 · [Movement donors](theories/failed/motion-donor.md) found an advantage concentrated in one test case on spent dates.
+
