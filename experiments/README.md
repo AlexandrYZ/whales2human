@@ -62800,4 +62800,3 @@ python3 -I experiments/within-coda-ipi-drift/check.py --s19a "$D/S19A/dswp-2014-
 ```
 
 The first takes about a minute and prints the verdicts: Test 1 `MIXED`, 2a `NULL`, 2b `SUPPORTED`, 2c `NULL` for MAD and `MIXED` for CV. The second prints `CHECK PASS`. It recomputes counts and estimates and derives the verdicts from the stored values. It does not recompute p-values, bootstrap intervals or leave-one-out ranges.
-
