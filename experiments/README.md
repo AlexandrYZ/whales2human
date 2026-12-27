@@ -933,6 +933,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3205 · Peak buzz rate and next-pursuit effort](../theories/failed/next-pursuit-effort.md#replay-and-limit) · [Frozen plan](recheck-next-pursuit-effort/plan.md). On pinned S101B Data Sheet 1 expect 843 scores and mean squared errors of 0.134867 and 0.138622. The second replay verifies each opportunity and forecast independently.
 
+[T02 · Early turns after steady histories](../theories/current/steady-jazz.md#replay-and-limits) · [Plan](steady-jazz/plan.md). Five of five May returns were closer after shifting, but fixed pace gave 435 ms error vs 516 ms shifted. No remote pair qualified.
+
 [T-3207 · Adjacent gaps across paired coda views](../theories/current/interior-gap-covariance.md#replay-and-evidence-limits) · [Frozen plan](recheck-interior-gap-covariance/plan.md). Two replays reconstruct 243 links and compare the negative difference covariance against within-section rotations.
 
 [T-3447 · Middle-click order on two tags](../theories/current/middle-click-order.md) · [Frozen plan](middle-click-order/plan.md) · [Replay and credits](middle-click-order/README.md). With pinned S01, expect 246 linked codas, 68/68 agreements versus 36/68 for linear pace and one opposite order among 206 unused comparisons.
@@ -63712,6 +63714,59 @@ Clear denotes fewer than two intervening starts and interrupted denotes
 at least two. The subset command prints 16 and 52 cases. See the plan
 for the full definitions of pooled and false_boundary.
 
+
 ## Companion depth and next-hour GPS travel
 
 [T-3939](../theories/failed/companion-depth-travel.md) · [Plan](recheck-companion-depth-travel/plan.md) · [Results and replay](recheck-companion-depth-travel/README.md). Adding companion pressure raised median error from 0.260 to 0.293 m/s on 81 near cases. Run the scorer and independent checker with the two pinned input files in INPUT_DIR, as described in the results.
+
+## Training-date agreement
+
+[Results](../theories/failed/paired-transfer.md) · [Plan](paired-transfer-plan.md) · [Ten tables](paired-transfer-results/)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Seven hashes checked. Python 3.13.18,
+NumPy 2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_transfer.py
+python3 -I experiments/paired_transfer.py "$D" > transfer.jsonl
+python3 -I experiments/paired_transfer_subset.py < transfer.jsonl
+python3 -I experiments/paired_transfer_table.py transfer-tables < transfer.jsonl
+diff -ru experiments/paired-transfer-results transfer-tables
+```
+
+Expect 22 tests, 20,000 planted checks, 68 main cases and 999 rotations.
+ID 10375 gains 0.04658 m. Tables use five significant digits. Gains
+are reductions in absolute error from the recent speed projection in
+metres. zeros columns mark a zero correction slope for each held date.
+Clear means fewer than two intervening rows. The subset script uses
+ID 10375, printing 16 multiple and 52 other cases.
+
+## One call at a time
+
+[Plan](call-influence/plan.md) · [Results](../theories/failed/call-influence.md) · [Tables](call-influence/results/)
+
+From the repository root, use Python 3.13, NumPy and SciPy. D contains
+the [paired swing files](#paired-swing), the S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b in one external directory.
+Use a separate checkout of [the parent revision](https://github.com/loglapa/whales2human/commit/82903f2430d199c79752d89995fdff2a50acb379)
+to retain the original code and comparison tables. The script checks
+the five Python file hashes before loading. Use a fresh temporary output
+directory and keep it outside the repository.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../rowreset-parent 82903f2430d199c79752d89995fdff2a50acb379
+A=experiments/call-influence
+python3 -I "$A/audit.py" ../rowreset-parent/experiments/paired_rowreset.py "$D" ../influence-output
+python3 -I "$A/test_audit.py" ../influence-output
+diff -ru "$A/results" ../influence-output
+```
+
+Expect 68 cases, 112 pairs, 86 distinct sets, no unavailable deletions,
+471 supported survivors of both checks and three passing tests. The tables
+give gains in metres. fixed_n and refit_n count pairs yielding a gain
+≤1e−10 m even for forecasts already nonpositive. Pair names are S19A
+CSV line numbers on A and B. The diagnostic includes a full-panel row.
+
