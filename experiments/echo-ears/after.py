@@ -2,7 +2,7 @@
 """What the programs of the plan show on other sound, and why. All of it was done after the count, so it is exploratory.
 
     python3 after.py hear FOLDER       reads the sound of 25 March 2002: arrivals_several.csv and lines_several.csv
-    python3 after.py teams             the test against each of the four teams alone, and the teams against each other
+    python3 after.py teams             the test against each of the four teams alone, and the teams against each other; the rules with each team alone, and with the marks of the first team as the plan words it
     python3 after.py cuts              the count once more, with the second put back that the recording of microphone H lost: places_filled.csv
     python3 after.py wide              the usual way of the test, with the whole hump of each echo taken out
     python3 after.py third             the test with two microphones: does the third one, which had no part, hear the clicks and their echoes when the place asks for it?
@@ -68,6 +68,15 @@ def teams():
     R = [r for r in table(HERE / "places_test.csv") if r["microphones"] == "GHI" and r["east"]]; print("Three microphones, from each team:")
     for how in dict.fromkeys(r["how"] for r in R):
         Q = [(int(float(r["s"])), np.array([float(r["east"]), float(r["north"])]), r["off"]) for r in R if r["how"] == how]; print(f"  {how}: " + ", ".join(f"{k} " + far([np.hypot(*(p - place(t, k))) for t, p, _ in Q if place(t, k) is not None]) for k in names) + " | by the plan, minutes 10 to 15, 15 to 20, 20 to 25: " + ", ".join(far([float(o) for t, _, o in Q if a <= t < a + 300 and o]) for a in (600, 900, 1200)))
+    ways = {how: [(int(float(r["s"])), np.array([float(r["east"]), float(r["north"])])) for r in R if r["how"] == how] for how in dict.fromkeys(r["how"] for r in R)}; both = ("full sound, depth searched", "full sound, depth told"); word = lambda ok: "held" if ok else "NOT HELD"
+    def rules(judge):
+        d = {how: [np.hypot(*(p - judge(t))) for t, p in Q if judge(t) is not None] for how, Q in ways.items()}; m = {how: float(np.median(v)) for how, v in d.items()}; e, w, u = m["echoes as ears"], m["echoes as ears, mended numbers"], min(m[k] for k in both)
+        return f"1. {e:.1f} m, {word(e <= count.RIGHT)}; 2. the usual way {u:.0f} m, {u / e:.1f} times, {word(u >= count.WORSE * e)}; 3. with the mended numbers {w:.1f} m, {w / e:.2f} of it, {word(w <= count.BETTER * e)}", m, d
+    print("Rules 1 to 3 if one team alone is the judge:"); [print(f"  {k}: {rules(lambda t: place(t, k))[0]}") for k in names]
+    found = lambda t: next(((place(t + s, k), k, s) for k in ("white", "nosal") for s in (0, -5, 5) if place(t + s, k) is not None), (None, "", 0)); say, m, d = rules(lambda t: found(t)[0])
+    print("The plan takes a mark of White and others within 8 s of the moment. published.py wanted eight pixels of it. With the mark that stands in the row 5 s before or after:"); print("  moments that change: " + ", ".join(f"{t} s ({found(t)[1]}, {found(t)[2]:+d} s)" for t in moments if place(t, "white") is None and found(t)[1] == "white")); print("  " + say); print("  " + ", ".join(f"{how} {v:.0f} m" for how, v in m.items()))
+    for t in (895, 1195): print(f"  {t} s, echoes as ears: {next(np.hypot(*(p - found(t)[0])) for s, p in ways['echoes as ears'] if s == t):.0f} m")
+    print("Marks of each team that we could read, every 5 s of the 25 minutes, and at the 44 moments: " + ", ".join(f"{k} {sum(place(t, k) is not None for t in at)} and {sum(place(t, k) is not None for t in moments)}" for k in names))
 
 
 # ---------------------------------------------------------------- the second that H lost

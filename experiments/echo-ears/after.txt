@@ -74,6 +74,18 @@ Three microphones, from each team:
   echoes taken out, depth told: white 258 m (33), giraudet 235 m (4), morrissey 260 m (33), nosal 286 m (26) | by the plan, minutes 10 to 15, 15 to 20, 20 to 25: 257 m (12), 277 m (14), 258 m (9)
   echoes as ears: white 53 m (38), giraudet 40 m (4), morrissey 137 m (38), nosal 101 m (28) | by the plan, minutes 10 to 15, 15 to 20, 20 to 25: 55 m (15), 57 m (15), 34 m (10)
   echoes as ears, mended numbers: white 20 m (38), giraudet 37 m (4), morrissey 132 m (38), nosal 95 m (29) | by the plan, minutes 10 to 15, 15 to 20, 20 to 25: 20 m (15), 20 m (15), 23 m (11)
+Rules 1 to 3 if one team alone is the judge:
+  white: 1. 53.0 m, held; 2. the usual way 1262 m, 23.8 times, held; 3. with the mended numbers 20.2 m, 0.38 of it, held
+  giraudet: 1. 39.8 m, held; 2. the usual way 1337 m, 33.6 times, held; 3. with the mended numbers 37.4 m, 0.94 of it, NOT HELD
+  morrissey: 1. 136.5 m, NOT HELD; 2. the usual way 1244 m, 9.1 times, held; 3. with the mended numbers 131.9 m, 0.97 of it, NOT HELD
+  nosal: 1. 101.5 m, NOT HELD; 2. the usual way 1260 m, 12.4 times, held; 3. with the mended numbers 95.5 m, 0.94 of it, NOT HELD
+The plan takes a mark of White and others within 8 s of the moment. published.py wanted eight pixels of it. With the mark that stands in the row 5 s before or after:
+  moments that change: 895 s (white, -5 s), 1195 s (white, -5 s), 1415 s (white, -5 s)
+  1. 53.9 m, held; 2. the usual way 1262 m, 23.4 times, held; 3. with the mended numbers 20.9 m, 0.39 of it, held
+  full sound, depth searched 1262 m, full sound, depth told 1406 m, echoes taken out, depth searched 1174 m, echoes taken out, depth told 258 m, echoes as ears 54 m, echoes as ears, mended numbers 21 m
+  895 s, echoes as ears: 63 m
+  1195 s, echoes as ears: 86 m
+Marks of each team that we could read, every 5 s of the 25 minutes, and at the 44 moments: white 274 and 38, giraudet 47 and 4, morrissey 262 and 38, nosal 212 and 32
 
 $ python3 after.py cuts
 Every click of G around the place, and the arrivals at H less the time that the whale's place at 1,390 s gives, ms (12 or less from 0, −615 or −1,000 are marked)

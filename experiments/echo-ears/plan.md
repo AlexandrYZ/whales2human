@@ -106,3 +106,10 @@ python3 count.py hear FOLDER test && python3 count.py test > test.txt; python3 c
 ```
 
 FOLDER holds the files of [recordings.csv](recordings.csv), from the archive of NOAA (`gs://noaa-passive-bioacoustic/dclde/2005/dclde_2005/data`). Python 3.12, numpy, scipy, numba.
+
+*Note of 09:34 UTC, 27 December 2026, after the count, in answer to a [review](https://github.com/DenisSergeevitch/whales2human/pull/3786#pullrequestreview-6520359812) by @siriusfreak. No rule and no verdict changes. Four things above are wrong or left out.*
+
+1. *"Nobody measured anything in them" is wrong. On the same morning our T-3251 had practised on all 25 minutes at G, H and I. Its echo finder ran over them, and a first look had fitted places of the whale to echoes and arrival times every 10 s. The programs that place the whale here were made on minutes 0 to 10, and no number of them was set by the test minutes. But the echo finder comes from T-3251 with its numbers. So this is a test with rules fixed in advance, on sound that we knew ([what had been done](details.md#what-we-had-done-with-this-sound-before)).*
+2. *"On the map three teams lie within some 50 m of each other" is wrong for the moments of the test. The middle distances between two teams are 64 to 225 m. So rule 1, with its 100 m, and rule 3 hang on the team that judges. With White and others both hold. Rule 1 does not hold with Nosal and Frazer or with Morrissey and others alone, rule 3 with none of the other three. Rule 2 holds with each of the four ([how sure is the judge?](details.md#how-sure-is-the-judge)).*
+3. *The judge's marks "within 8 s of the moment": our reading of the figure wanted eight pixels of a mark, and this plan does not say so. Three moments therefore took the mark of the second team, 895, 1,195 and 1,415 s. With the first team's mark in the row 5 s before, the first two are 63 and 86 m off instead of 788 and 163, the third has no place with echoes as ears, and all four rules hold.*
+4. *The whale swims south, not north. The archive gives the north values with a minus sign, and we had left it away. No distance changes.*

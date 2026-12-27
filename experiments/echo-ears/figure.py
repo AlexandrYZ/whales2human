@@ -23,15 +23,16 @@ def microphone(a, name, east, north, dx=.17, dy=.02, ha="left", word=""): a.plot
 
 def test():
     R = [r for r in table(HERE / "places_test.csv") if r["microphones"] == "GHI"]; P, _ = count.judge(np.arange(600, 1481, 5.)); ways = {"full sound, depth searched": (ORANGE, "full sound, echoes left in"), "echoes taken out, depth told": (GREEN, "echoes taken out at each microphone (depth told)"), "echoes as ears": (BLUE, "echoes used as extra ears")}
-    f = plt.figure(figsize=(11.4, 6.1), facecolor="white"); a = f.add_axes([.06, .10, .41, .74]); b = f.add_axes([.575, .10, .405, .74]); a.plot(P[:, 0] / 1e3, P[:, 1] / 1e3, color="#c4c4c4", lw=9, solid_capstyle="round", zorder=1)
-    for how, (colour, _) in ways.items(): q = np.array([[float(r["s"]), float(r["east"]), float(r["north"]), float(r["off"] or "nan")] for r in R if r["how"] == how]); a.plot(q[:, 1] / 1e3, q[:, 2] / 1e3, "o", color=colour, ms=5.5, mec="white", mew=.7, zorder=3); b.plot(q[:, 0] / 60, q[:, 3], "o", color=colour, ms=6.5, mec="white", mew=.8, zorder=3)
-    for m in "GH": microphone(a, m, *count.MICROPHONES[m][2:4], word="microphone ")
-    microphone(a, "I", *count.MICROPHONES["I"][2:4], dx=0, dy=-.28, ha="center", word="microphone "); a.annotate("the way that four teams\npublished in 2006", (11.0, 16.35), (11.55, 17.25), color=SOFT, fontsize=9, arrowprops=dict(arrowstyle="-", color="#9c9c9c", lw=.8), va="center")
-    a.set(xlim=(8.2, 15.3), ylim=(11.3, 17.8), aspect="equal", xlabel="east, km", ylabel="north, km"); a.set_title("Seen from above", loc="left", fontsize=11.5, pad=9)
+    f = plt.figure(figsize=(11.4, 6.1), facecolor="white"); a = f.add_axes([.06, .10, .41, .74]); b = f.add_axes([.575, .10, .405, .74]); a.plot(P[:, 0] / 1e3, -P[:, 1] / 1e3, color="#c4c4c4", lw=9, solid_capstyle="round", zorder=1)          # the archive gives these north values with a minus, so the whale swims south
+    for how, (colour, _) in ways.items(): q = np.array([[float(r["s"]), float(r["east"]), float(r["north"]), float(r["off"] or "nan")] for r in R if r["how"] == how]); a.plot(q[:, 1] / 1e3, -q[:, 2] / 1e3, "o", color=colour, ms=5.5, mec="white", mew=.7, zorder=3); b.plot(q[:, 0] / 60, q[:, 3], "o", color=colour, ms=6.5, mec="white", mew=.8, zorder=3)
+    place = lambda m: (count.MICROPHONES[m][2], -count.MICROPHONES[m][3])
+    for m in "GH": microphone(a, m, *place(m), word="microphone ")
+    microphone(a, "I", *place("I"), dx=0, dy=.28, ha="center", word="microphone "); a.annotate("the judge: the way that White\nand others published in 2006", (10.75, -16.45), (11.35, -17.25), color=SOFT, fontsize=9, arrowprops=dict(arrowstyle="-", color="#9c9c9c", lw=.8), va="center")
+    a.set(xlim=(8.2, 15.3), ylim=(-17.8, -11.3), aspect="equal", xlabel="east, km", ylabel="north, km"); a.set_title("Seen from above", loc="left", fontsize=11.5, pad=9)
     b.set_yscale("log"); b.set_ylim(8, 4500); b.set_yticks([10, 30, 100, 300, 1000, 3000]); b.set_yticklabels(["10 m", "30", "100", "300", "1,000", "3,000"]); b.minorticks_off(); b.set_xlim(10, 25); b.set_xticks([10, 15, 20, 25]); b.set_xlabel("minute of the recording"); tidy(a, b)
     b.axvspan(23.27, 25, color="#f3f3f3", zorder=0); b.text(24.14, 12.6, "from here\n1 second\nof H is lost", ha="center", va="center", color=SOFT, fontsize=8)
     for x in (14.92, 19.92): b.axvline(x, color="#f0f0f0", lw=9, zorder=0)
-    b.text(17.42, 2850, "grey: gaps in the\npublished line", ha="center", va="center", color=SOFT, fontsize=8.5); b.set_title("Distance from the published way, every moment", loc="left", fontsize=11.5, pad=9)
+    b.text(17.42, 2850, "grey: gaps in our reading\nof the published line", ha="center", va="center", color=SOFT, fontsize=8.5); b.set_title("Distance from the published way, every moment", loc="left", fontsize=11.5, pad=9)
     f.legend([Line2D([], [], marker="o", ls="", color=c, ms=8, mec="white") for c, _ in ways.values()], [t for _, t in ways.values()], loc="upper left", bbox_to_anchor=(.052, .985), ncol=3, frameon=False, fontsize=10.5, handletextpad=.3, columnspacing=1.8); f.savefig(HERE / "test.png", dpi=170); plt.close(f)
 
 
