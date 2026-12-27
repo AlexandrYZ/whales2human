@@ -113,6 +113,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3378 · Count visible at entry](../theories/failed/count-at-entry.md#replay-and-limits) · [Plan](count-at-entry/plan.md). Expect 225 changes in 991 choices and −0.01720 bits from copying with 10% weight.
 
+[T-2862 · Forecast from 50 m](../theories/failed/descent-click-forecast.md#limits-and-replay) · [Plan](descent-click-forecast/plan.md) · [Output](descent-click-forecast/output.txt). Verify 86 descents on S06 and S429C. Expected Brier gains −.005902 raw and −.001910 after removing matches.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-3264 · Forecasting a third number](../theories/current/before-third.md) · [Replays and timing matches](before-third/README.md). A shorter gap gave 10 first entries in 730 forecasts against 9 in 738. The rule lost on held-out dates overall.

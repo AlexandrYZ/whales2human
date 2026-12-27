@@ -6007,3 +6007,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 2026-12-26 · @ormeilu · [#3369](https://github.com/DenisSergeevitch/whales2human/pull/3369) · No discovery changed. [When shared clicks become visible](theories/current/return-screen.md) shows that all 47 lost warnings relied on the returning row. This audits a screen on reused data and leaves the direct-path finding and listener stage unchanged.
 2026-12-26 · @ormeilu · [#3378](https://github.com/DenisSergeevitch/whales2human/pull/3378) · No discovery changed. [T-3378](theories/failed/count-at-entry.md) found that later marks affect 225 of 991 count choices on reused dates. The visible count missed the forecast target and verifies no listener. The bar is unchanged.
 
+2026-12-26 · @ormeilu · [#3380](https://github.com/DenisSergeevitch/whales2human/pull/3380) · No discovery changed. [A recent minute of clicks](theories/failed/descent-click-forecast.md) raised forecast error on both lists across reused descents. No Listener check passed.
+
