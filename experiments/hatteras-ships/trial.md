@@ -13,3 +13,7 @@ Written on 27 December 2026, before any recording with two ships was opened. It 
 **Stop** if fewer than 27% of the recordings with such stretches count, or fewer than 5 recordings. The reason: some 111 such recordings are expected on the closed days, and the test needs 30.
 
 **Not looked at in the trial:** how far the heard directions drift from the ways, for any recording with two ships. The program prints only counts.
+
+**The number, fixed on 27 December 2026 before any recording with two ships was opened: 0.50.** A direction must take up half or more of what the other one leaves over. In 195 stretches of 14 known recordings with one ship, a way that belongs to no ship counts as heard in 5%, and the real ship in 86%.
+
+**Beside it, without a vote:** the same with both ways fitted over the three minutes at once, limit 0.512, found in the same way.
