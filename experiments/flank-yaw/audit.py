@@ -132,6 +132,9 @@ def ships(recs, issues, cases):
                     delta = median(p[3] for p in r) - median(p[3] for p in l)
                     accepted[file, j] = delta
                     largest[file] = max(largest.get(file, 0), abs(delta))
+        if offset == 0 and "--cases" in sys.argv:
+            for (file, j), delta in accepted.items():
+                print("reference", *file, j, f"{delta:+.6f}")
         for c in cases:
             if all((c.file, j) in accepted for j in range(c.m - 1, c.m + 3)):
                 match[c].append(c.d / 10 - accepted[c.file, c.m + 2])
@@ -337,7 +340,7 @@ def show(name, cases, r):
         "loss p q rotated reverse",
         *(f"{score(cases, k):.6f}" for k in ("p", "q", "rotated", "reverse")),
         f"gain {score(cases, 'p') - score(cases, 'q'):+.6f} attainable {lo:+.6f} {hi:+.6f}",
-        f"delete high {min(omit):+.6f} {max(omit):+.6f}",
+        f"delete high {min(omit):+.6f} {max(omit):+.6f}" if len(blocks) > 1 else "",
     )
 
 
@@ -361,6 +364,19 @@ def stress(cases, r):
     print("pairs", len(pairs))
     crossing = next((i for i in range(101) if bounds(cases, i)[1] >= 0.01), None)
     print("first radius in tenths", crossing)
+    for radius in (0, crossing):
+        if radius is not None:
+            _, _, gains = bounds(cases, radius)
+            deleted = (
+                [(sum(gains) - x) / (len(gains) - 1) for x in gains]
+                if len(gains) > 1
+                else []
+            )
+            if deleted:
+                print(
+                    f"delete one block R {radius / 10} upper {min(deleted):+.6f} {max(deleted):+.6f}"
+                )
+
     for radius in sorted(
         {0, 1, 10, r} | ({crossing, crossing - 1} if crossing else set())
     ):
@@ -371,6 +387,8 @@ def stress(cases, r):
             sum(abs(c.d) < radius for c in cases),
             "pairs changing",
             sum(n > 1 for n in patterns),
+            "both individually reversible",
+            sum(max(abs(c.d) for c in pair) < radius for pair in pairs),
             "patterns",
             sum(patterns),
             "with slack",
