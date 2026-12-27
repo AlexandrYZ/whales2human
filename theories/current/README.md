@@ -18,6 +18,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[After a companion's coda, does the listener close the depth gap?](companion-coda-depth.md) On four spent Dominica pairs, 12 companion Focal codas had both whales at least 5 m deep and at least 10 m apart. None had 8 matched quiet controls. The floor asked for 20 scored cues. New paired dates with frequent like moments are needed.
+
 [T-3326 · Can two clicks arriving together look like a pause?](ble-missing-middle.md) Shortening peak spacing found both directions in 13/24 close pairs, up from one. With known midpoints and flanks a four-channel check flagged 84–99% of controlled overlaps on two test deployments. The natural gap test lacked six matches. Try fresh simultaneous recorders. [Would a returning echo fit?](../../experiments/ble-missing-middle/echoes.md) Five unique pairs changed order, conditional on their track assignments. [One close pair off Mauritius](../../experiments/ble-missing-middle/isolated.md) shows why the choice of peak matters.
 
 [T-3368 · Choosing a hunting depth by pace](pace-depth-choice.md) saved 0.375 m against pooling. Choosing the deeper track did better. Test new tagged trios in which the faster train is shallower.
