@@ -24,3 +24,7 @@ One Rust program. It says whether a call has an echo of its own, and where the w
 - Calls recorded at Blake Escarpment are left out until 28 December.
 
 What would count against the tool here: controls above 2%, or no more calls with an echo than the controls give.
+
+## Note after review, 27 December 2026
+
+The text above is left as it was. Because the three scores were known when it was committed, nobody can verify that their rules came first: read them as exploratory. What changed afterwards is in the [README](README.md#changed-after-the-plan).

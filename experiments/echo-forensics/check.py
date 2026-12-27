@@ -9,7 +9,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 calls = [r for r in csv.DictReader(open(HERE / "calls-with-echo.csv")) if r["delay_ms"]]
 sums = list(csv.DictReader(open(HERE / "collections.csv")))
-print("calls tested:", sum(int(r["tested"]) for r in sums), "with an echo:", len(calls))
+kinds = {k: sum(r["standing"].startswith(k) for r in calls) for k in ("fixed", "second", "collection failed")}
+print("calls tested:", sum(int(r["tested"]) for r in sums), "with an echo by the plan's rule:", kinds["fixed"], "| second rule:", kinds["second"], "| in a collection that failed its control:", kinds["collection failed"])
 clips = sorted((int(r["file"][4:]), float(r["delay_ms"])) for r in calls if r["file"].startswith("s07_") and r["collection"] == "Dominica clips")
 near = [i for i in range(len(clips) - 1) if clips[i + 1][0] - clips[i][0] <= 3]
 

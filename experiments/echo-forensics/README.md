@@ -1,29 +1,38 @@
-# T-3791 · echo-forensics: program, tests and tables
+# T-3791 · echo-forensics: program, checks and tables
 
-Result: [What one recorder can say about a whale from its echoes](../../theories/current/echo-forensics.md). [Plan](plan.md).
+Result: [What one recorder can say about a whale from its echoes](../../theories/current/echo-forensics.md). [Plan](plan.md). [How to use the program](how-to.md).
 
 ```sh
 python3 -I experiments/echo-forensics/check.py                       # recount the tables, standard library, 2 s
-cd experiments/echo-forensics/tool && cargo test --release           # 17 tests, Rust 1.80 or later
+cd experiments/echo-forensics/tool && cargo test --release && cargo build --release && cd ../../..   # Rust 1.80 or later
+python3 -I experiments/echo-forensics/replay.py experiments/echo-forensics/tool/target/release/echo-forensics   # every score, 1 min
 ```
-
-Expect `calls tested: 11774 with an echo: 34` and `neighbouring clips: 14 pairs, change 11.5 ms`.
 
 | File | What it is |
 | --- | --- |
-| [tool/](tool/README.md) | the program in Rust, and `water.py` for the speed of sound of a place and month |
-| [calls-with-echo.csv](calls-with-echo.csv) | the 34 calls, the 23 dropped as click tails and the 2 that were the next click. `order_in_file` is the place of the call in its file. `depth_if_wearer_m` holds only if the caller carried the recorder |
+| [tool/](tool/README.md) | the program in Rust, and `water.py`, which asks NOAA for the speed of sound of a place and month |
+| [replay.py](replay.py), [inputs/](inputs/) | the scores of the checks, and the tables they are made from |
+| [calls-with-echo.csv](calls-with-echo.csv) | the hits. `standing` says by which rule. `delay_as_recorder_depth_m` is the depth of the **recorder** that the delay would mean, not of the caller |
 | [collections.csv](collections.csv) | every collection: calls, controls, both rules |
-| [tests/](tests/) | the programs of the three tests (`real1*.py`, `real2.py`, `real3.py`), of the table of facts (`real4.py`) and of the last step |
+| [tests/](tests/) | the programs that made the tables from sound, to be read. They need recordings and local tables, so they cannot be run from here |
 
-The programs in `tests/` are published to be read. They need the recordings and intermediate tables, which are not here, so nobody can run them from this folder alone.
+## How the inputs were made
 
-## Added after the plan
+| Table | From | Steps |
+| --- | --- | --- |
+| `bahamas.csv`, 213 pieces | SMONACO, 25 March 2002, minutes 35 to 55; places by the tracker of @abarsegov | places fitted again from arrival differences alone with bent rays; per minute, whale and hydrophone, the clicks that also reach two others within 12 ms, 8 or more; `call` with 40 to 1,500 ms, 3 to 15 kHz, 200 draws ([real1.py](tests/real1.py)). Scored are pieces with p < .01. The range is widened by 5 m and 25 m. Hydrophone 3M is 1.4987 s late |
+| `landers.csv`, 45 tracks | SADEON, recorders AMAR705 and AMAR679, file names inside | echo tracks and mast angles as in [T-2800](../../theories/current/echo-direction.md); recorder at 700 m or deeper, 15 or more good pairs; medians of 10 s; files and recorder dates held by T-1545 left out |
+| `depth-meter.csv`, 89 calls | S07 clips joined to calls of `sw061b` with the depth of S06 at the call | `call` with 10 to 1,600 ms; controls 1.5 and 3 s away ([real3.py](tests/real3.py)). The limits differ from the search over all calls (40 to 1,500 ms, 4 s) |
+| `recorder-depth.csv`, 24 clips | the clips with an echo, S19A for time and caller | gaps within 2 ms, next best call 3 ms or more away, or alone by 50 ms; depth between the wearer's calls by a cubic step ([recorder_depth.py](tests/recorder_depth.py)) |
+| `water-*.txt` | [World Ocean Atlas 2023](../../SOURCES.md#swoa23-world-ocean-atlas-2023), decav91C0, 1 degree | `water.py`, speed by [Mackenzie (1981)](https://doi.org/10.1121/1.386920) |
 
-- The program looked for the median level around a delay. The first run over all calls was too slow and was stopped unread. It now takes the mean, and stops drawing when 40 draws did as well. That is why test 3 has two scores. The first one counts.
-- `steady=1` (forwards against backwards) was added in test 1, before its score, because the whale's own next click was taken for an echo.
-- Our working copies of 19 boat files had 1 to 148 s of silence in front ([clocks.py](tests/clocks.py)). The original files and the published times are right, and the final run reads the originals. In 8 clips we moved the times by 14 to 20 ms. A call now counts only if its clicks stand 6 dB over the background.
-- The second rule: the cut of a collection is the lowest score that moved clicks reach at most 5% as often as real ones, checked on freshly moved clicks. It was made after the first reading.
-- Hits at 40 to 45 ms were dropped after the last reading.
-- 174 more calls were tested after the first version of this page, when their sound was found on our disk. They gave 3 more echoes, all by the second rule and all in one tag recording. The first version said 11,342 calls and 32 echoes.
-- 258 more calls from reefs, Hawaii and towed recorders were tested on 27 December, from 96 public NOAA recordings, rules unchanged. No earlier answer moved. One new hit turned out to be the call's own next click. The check for that ([own_click.py](tests/own_click.py)) was made after seeing it and then used on all 36 hits: it took out that one and one earlier clip, `s07_809`, which had passed only the second rule.
+The neighbour count in `check.py` takes clips with an echo in order of number and compares each with the next one, if at most 3 numbers apart (14 pairs). All pairs up to 3 apart would be more.
+
+## Changed after the plan
+
+- The program took the median level around a delay, and now the mean, 100 times faster. Scores of the median version are withdrawn.
+- `steady=1` was added in check 1 before its score.
+- Hits at 40 to 45 ms were dropped after the last reading, the second rule was made after the first reading.
+- 19 boat files are read from the originals: our copies had 1 to 148 s of silence in front.
+- 27 December: 258 more calls from 96 public NOAA recordings, rules unchanged, no echo. The check for the call's own next click was made after a false hit there.
+- 27 December, after review: tracks on dates held by T-1545 removed, the caller's depth withdrawn, the skill turned into this folder's how-to, inputs and replay added. The figures for one Bahamas whale of 30 March (distance and water) are gone, because they cannot be replayed here.

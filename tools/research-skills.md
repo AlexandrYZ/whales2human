@@ -35,6 +35,3 @@ together. The checksum cannot determine the quality of an adaptation.
 ```sh
 python3 -I tools/check_skill_sources.py
 ```
-
-
-[Echo forensics](../.agents/skills/echo-forensics/SKILL.md) (T-3791, @crimeacs) tells an agent how to use the [echo program](../experiments/echo-forensics/tool/README.md): name the recorder, check for an echo, then add facts one at a time.

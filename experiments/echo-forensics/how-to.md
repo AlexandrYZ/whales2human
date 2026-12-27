@@ -1,10 +1,6 @@
----
-name: echo-forensics
-description: Use the echo-forensics program on underwater sound with sperm whale clicks or codas. Decide whether a sound is a click, an echo or a machine, whether a call has an echo of its own, and where the caller can have been (depth, distance) from echoes plus any other known facts. Use when someone asks "is this an echo", "how deep was this whale", "how far", "one whale or two", or before treating a late copy of a call as a second whale.
-license: MIT
----
+# How to use the echo program
 
-# Echo forensics
+Documentation of [the program](tool/README.md) of T-3791, for a person who wants to use it. Nothing here has to be run.
 
 An echo is a second look at the same whale. One echo gives one equation, and depth and distance are two unknowns. So the work is to find out what else is known. Never give a depth from an echo line alone.
 
@@ -12,8 +8,8 @@ An echo is a second look at the same whale. One echo gives one equation, and dep
 
 | Recorder | What the surface echo gives |
 | --- | --- |
-| On the calling whale (tag) | Its depth, directly: `tag` |
-| On another whale | Nothing safe. First make sure that the wearer is the caller |
+| On the calling whale (tag) | The depth of the tag, and so of the caller: `tag` |
+| On another whale | At most the depth of the TAG, and nothing about the caller. In 10 of 16 such clips the delay gave the depth of the tag within 3% |
 | On the seabed, depth known | A curve of places: `track`, then add a fact |
 | Near the surface (boat, towed) | An angle at best, no depth |
 | Place or depth unknown | Only whether there is an echo |
@@ -32,7 +28,7 @@ In: `id t1 t2 ...`. Out: `id p delay_ms strength_db limit_db click_db`.
 - Always run it again with `shift=-4` and `shift=4`. If more than 2% of those reach p < .01, do not use the collection.
 - Many calls: correct for many tests (5% false discovery) inside each collection.
 - Hits up to 45 ms, or at the edge of the search, are the click's own tail. Drop them.
-- Expect few. Of 11,774 calls 34 had an echo that stood out. A smooth change of delay from call to call is stronger evidence than one strong echo.
+- Expect few. Of 11,774 calls 19 had an echo by the rule of the plan. A smooth change of delay from call to call is stronger evidence than one strong echo.
 - No echo found is not "no echo". Say "undecided".
 
 For steady clicking use `verdict` on a table of clicks. "Undecided" is the normal answer with many whales.
@@ -43,9 +39,9 @@ For steady clicking use `verdict` on a table of clicks. "Undecided" is the norma
 
 Add facts in this order. The numbers are from real whales.
 
-1. **Water of the place and month**, always. One speed of sound misses distant echoes by 20 to 60 ms. With a known distance, depth was off by 88 m with one speed and 28 m with real water.
-2. **Angle of the click** (two microphones a known way apart): `angle=12:2`. Depth range from 770 m to 150 m.
-3. **Distance** (second recorder, ship, sighting): `range=2000:200`. Depth range from about 1,150 m to 80 m.
+1. **Water of the place and month**, always. One speed of sound misses distant echoes by 20 to 60 ms. 
+2. **Angle of the click** (two microphones a known way apart): `angle=12:2`. Depth range from 770 m to 110 m on 45 tracks.
+3. **Distance** (second recorder, ship, sighting): `range=2000:200`.
 4. **Usual depth of such whales**: `depth=700:250`. It narrows a lot, but it is a habit and not a measurement. Say so every time.
 5. **Seabed bounce**, only if its delay moves as the seabed map says. If moving it by 10 minutes fits as well, leave it out.
 6. **Seabed map**: matters for bounces. It does not give a direction.
@@ -59,5 +55,5 @@ Read `limits`. The 5/50/95% columns assume that all places are equally likely, a
 - Write the limits, the facts used and what each one rests on.
 - A late copy at a fixed delay is an echo until shown otherwise. Never count it as a second whale or as an answer.
 - Candidates stay candidates. This tool confirms no species and no call.
-- One depth does not show diving. That takes a trend over several calls of one whale.
+- A trend of the delay on a tag is the tag going down or up, whoever calls.
 - Report failed controls, and calls without an echo, beside the ones found.
