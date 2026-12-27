@@ -61780,3 +61780,34 @@ python3 -I experiments/hear-who-copies/drift_check.py "$D/S429C/clall.txt"      
 
 Expected: shared blocks 14 (090a/b) and 12 (119a/b), 0 on 078a/c and 078b/c; 446 and 471 shared clicks; 0 decided; `OVERALL: insufficient`. Since 26 December 2026 the saved `output.txt` and `output-e2.txt` leave out the block rows, which locate clicks and which `score.py` prints. From `second_review.py`: 180 and 111 covered blocks before the 078c clock break, `at least 917 of 75007 = 1.22%`, and 0 of 458 blocks at 50 m or more by the chain screen. `second_review.py` takes about a minute, the others a few seconds.
 
+
+## Splitting the timing contrast
+
+[T-3764 plan](cue-split/plan.md) · [Report](../theories/failed/cue-split.md) · [Tables](cue-split/results/)
+
+Use Python 3.13, NumPy and SciPy. D points to the external
+[paired swing](#paired-swing) directory with S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b. From the repository
+root use fresh sibling paths. The loader checks parent code and tables.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../split-fit 82903f2430d199c79752d89995fdff2a50acb379
+git fetch https://github.com/loglapa/whales2human.git fbc7e35446eefda4749b030e1a9ef6f5bca12893
+git worktree add --detach ../split-donors fbc7e35446eefda4749b030e1a9ef6f5bca12893
+A=experiments/cue-split
+M=../split-donors/experiments/motion-donor/run.py
+B=../split-fit/experiments/paired_rowreset.py
+python3 -I "$A/run.py" "$M" "$B" "$D" ../split-output
+python3 -I "$A/test_split.py" "$M" "$B" "$D" ../split-output
+diff -ru "$A/results" ../split-output
+```
+
+Expect four tests, ten 2,000-row batches and omit-2729.csv. Join global_id
+to the #3636 tables for component labels. Gains g0 to g7 are metres saved
+against continuing speed. Add 1 for authentic current timing, 2 for the
+reference and 4 for the weight. c_i_j is gj minus gi. A separate
+reconstruction from annotations and pressure used the four possible
+reference-weight products and weighted marginal differences instead of
+enumerating orders. All eight gains, three contributions and their
+date values and worst two-date current means agreed within 1e−10 m.
