@@ -11,6 +11,12 @@ rule remains retired. Its controls failed and
 [#3676](https://github.com/DenisSergeevitch/whales2human/pull/3676)
 found that changing the training loss erased the gain.
 
+Shifting the timing gave rule 2729 a gain of −5.38 mm. In a post hoc
+comparison of 900 supported four-second ascent rules, [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3688#issuecomment-8122930482)
+reported that the best shifted rule gained 29.49 mm on a single path.
+The rules share outcomes, so this comparison cannot establish that
+real timing helped.
+
 ## What a path requires
 
 Suppose a tag rises three centimetres between one depth reading and
