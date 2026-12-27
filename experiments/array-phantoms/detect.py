@@ -100,7 +100,7 @@ def pick(y, raw, p, cfg, key):
     return None
 
 
-def detect(path):
+def detect(path, band):
     cfg = config(path.stem)
     with sf.SoundFile(path) as f:
         for start in range(0, f.frames, 5*HZ):
@@ -109,7 +109,7 @@ def detect(path):
             f.seek(origin)
             raw = f.read(stop-origin)
             for key, channels in zip('AB', cfg[:2]):
-                y = {j: sosfiltfilt(BAND, raw[:, j]) for j in channels}
+                y = {j: sosfiltfilt(band, raw[:, j]) for j in channels}
                 for p, power in peaks(y[channels[0]], start-origin, start-origin+5*HZ):
                     t = p+origin
                     if HZ//10 <= t < f.frames-HZ//10:
@@ -117,25 +117,29 @@ def detect(path):
                 del y
 
 
+def measure(path, band=BAND):
+    rows = list(detect(path, band))
+    for key in 'AB':
+        candidates = sorted(((-v, t, r) for k, t, v, r in rows if k == key))
+        keep = {}
+        for _, t, row in candidates:
+            if all(abs(t-u) >= 15*MS for u in keep):
+                keep[t] = row
+        n = 0
+        for t, row in sorted(keep.items()):
+            if row is not None:
+                yield (key, t, *row)
+                n += 1
+        print(key, 'peaks, spaced, accepted', len(candidates), len(keep), n, flush=True)
+
+
 def write(folder, name):
     path = folder / (name+'.flac')
     check(path)
-    rows = list(detect(path))
     with path.with_suffix('.csv').open('w', newline='') as f:
         out = csv.writer(f)
         out.writerow(('set', 't', 'l1', 'l2', 'd', 'margin'))
-        for key in 'AB':
-            candidates = sorted(((-v, t, r) for k, t, v, r in rows if k == key))
-            keep = {}
-            for _, t, row in candidates:
-                if all(abs(t-u) >= 15*MS for u in keep):
-                    keep[t] = row
-            n = 0
-            for t, row in sorted(keep.items()):
-                if row is not None:
-                    out.writerow((key, t, *row))
-                    n += 1
-            print(key, 'peaks, spaced, accepted', len(candidates), len(keep), n, flush=True)
+        out.writerows(measure(path))
 
 
 if __name__ == '__main__':
