@@ -6075,6 +6075,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @ormeilu · [#3380](https://github.com/DenisSergeevitch/whales2human/pull/3380) · No discovery changed. [A recent minute of clicks](theories/failed/descent-click-forecast.md) raised forecast error on both lists across reused descents. No Listener check passed.
 
+2026-12-27 · @ormeilu · [#3753](https://github.com/DenisSergeevitch/whales2human/pull/3753) · No discovery changed. [T-3753](theories/current/three-tag-history.md) found no pair of independently attributed senders for one recipient and no earlier photo encounter of all three. Assigning missing senders could reverse the forecast on the same seven comparisons. No Listener check changed.
+
 2026-12-26 · @ormeilu · [#3382](https://github.com/DenisSergeevitch/whales2human/pull/3382) · No discovery changed. [The coda forecast](experiments/stroke-turnover/README.md) lost under both readings on shared moments. This measurement audit on reused dates leaves the listener check and progress bar unchanged.
 
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.

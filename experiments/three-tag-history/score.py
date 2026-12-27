@@ -5,7 +5,7 @@ import math
 import sys
 from collections import Counter, defaultdict
 from datetime import date
-from itertools import combinations, accumulate
+from itertools import accumulate, combinations, product
 from pathlib import Path
 
 import openpyxl
@@ -13,7 +13,7 @@ import openpyxl
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 import s06
 
-OFF = dict(a=0, b=1224.22, c=2466.84)
+OFF = {"a": 0, "b": 1224.22, "c": 2466.84}
 TAGS = "abc"
 LINKS = Path("tools/coda-pairs.csv")
 IDS = {5151: "a", 5133: "b", 6070: "c"}
@@ -109,7 +109,7 @@ def events(path):
     return rows, kept
 
 
-def pressure(paths, data_times):
+def pressure(paths, groups):
     data = {k: s06.loadmat(p, repair=["faults", "end"], variable_names=["p", "fs"],
                            squeeze_me=True) for k, p in zip(TAGS, paths, strict=True)}
 
@@ -118,8 +118,10 @@ def pressure(paths, data_times):
         return m["p"][math.floor((t - OFF[k]) * m["fs"])]
     for r in (2, 30):
         bounds = []
-        for i in range(1459, 1468):
-            t = data_times[i]
+        for group in groups.values():
+            if set(group) != {"b"}:
+                continue
+            t = group["b"][2][0]
             series = []
             for k, m in data.items():
                 lo = math.ceil((t - OFF[k] - r)*m["fs"])
@@ -181,6 +183,22 @@ def support(b, kept):
     return observed, guesses
 
 
+def assignments(guesses, edges, marks):
+    choices = {i: sorted(a for j, a, _ in guesses if i == j) for i in sorted(marks)}
+    print("  guessed endpoints, allowed tags and marked target",
+          [(i, "".join(tags), marks[i]) for i, tags in choices.items()])
+    print("  pairs", edges)
+    scores = defaultdict(list)
+    for labels in product(*choices.values()):
+        label = dict(zip(choices, labels))
+        diff = [marks[i]-marks[j] if label[i]=="b" else marks[j]-marks[i]
+                for i, j in edges if label[i] != label[j]]
+        scores[len(diff)].append(sum(diff))
+    n = max(scores)
+    print("  simultaneous pairs: assignments", {k: len(v) for k,v in sorted(scores.items())})
+    print("  maximum roster b minus c, numerator range", min(scores[n]), max(scores[n]), "of", n)
+
+
 def forecast(b, cues, rows, depths, leader, guesses):
     local = [(i, f, t) for i, (k, f, t, _) in rows.items() if k == b]
     rows_b = [v for _, f, v in local if f]
@@ -201,7 +219,8 @@ def forecast(b, cues, rows, depths, leader, guesses):
     print("  decisions including guesses" if guesses else "  decisions", dict(tally))
     scores = []
     observed = {i for i, _, _ in cues}
-    possible = {}
+    possible = set()
+    marks, edges = {}, []
     screened = Counter()
     for (i, a, t, age, d, move), (j, c, u, age2, e, move2) in combinations(roster, 2):
         if a == c or not close(t, u):
@@ -210,7 +229,7 @@ def forecast(b, cues, rows, depths, leader, guesses):
         if key in possible:
             continue
         cost = int(i not in observed) + int(j not in observed)
-        possible[key] = cost
+        possible.add(key)
         screened[cost, "prior"] += 1
         if abs(age-age2) > 2:
             continue
@@ -218,6 +237,10 @@ def forecast(b, cues, rows, depths, leader, guesses):
         if abs(d-e) > 5 or move != move2:
             continue
         screened[cost, "depth and motion"] += 1
+        if cost == 2:
+            edges.append(key)
+            for component, times in ((i, t), (j, u)):
+                marks[component] = int(any(times[2] < v[0] <= times[2]+5 for v in rows_b))
         if cost:
             if cost == 1:
                 print("  observed vs guessed", i, j,
@@ -229,6 +252,8 @@ def forecast(b, cues, rows, depths, leader, guesses):
             scores.append(hits if leader == a else hits[::-1])
     if guesses:
         print("  pairs by guesses after B checks", dict(screened))
+    if edges:
+        assignments(guesses, edges, marks)
     if scores:
         l, r = map(sum, zip(*scores))
         print("  lead, other, n, gain, reverse", l, r, len(scores),
@@ -241,7 +266,7 @@ if __name__ == "__main__":
     photos, audio, _, *mats = inputs(Path(sys.argv[1]))
     ranks = history(photos)
     data, groups = events(audio)
-    p = pressure(mats, {i: row[2][0] for i, row in data.items()})
+    p = pressure(mats, groups)
     third(data, groups, p)
     for recipient in TAGS:
         observed, guesses = support(recipient, groups)

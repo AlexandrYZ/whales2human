@@ -41,11 +41,11 @@ def attendance():
         print(filt, "trios", len(tri), "without cluster requirement",
               len(set.intersection(*(roster[filt, "attendance", i] for i in members))))
         for x, y in combinations(members, 2):
-            def common(kind):
-                return roster[filt, kind, x] & roster[filt, kind, y]
-            together = {k[:3] for k in common("cluster")}
+            common = {kind: roster[filt, kind, x] & roster[filt, kind, y]
+                      for kind in ("cluster", "meet", "attendance")}
+            together = {k[:3] for k in common["cluster"]}
             print(x, y, "shared clusters, meetings, attendance", len(together),
-                  len(common("meet")), len(common("attendance")), "in trio", len(together & tri))
+                  len(common["meet"]), len(common["attendance"]), "in trio", len(together & tri))
 
 
 attendance()
@@ -82,7 +82,7 @@ for n in tag:
     t = [ticks[i][0] for i in part]
     if min(t) < 2498*U or max(t) >= 18800*U or max(t)-min(t) > 200000:
         continue
-    if len(set(tag[i] for i in part)) != len(part):
+    if len({tag[i] for i in part}) != len(part):
         continue
     if any(len(ticks[i]) < 3 or min(b-a for a, b in zip(ticks[i], ticks[i][1:])) < 15000
            for i in part):
@@ -180,6 +180,57 @@ for b in range(3):
                 close[key] = min(rank, close.get(key, rank))
         print("stage", stage, "pairs", len(pairs), "rhythm", len(close),
               "by cost", sorted(Counter(v[0] for v in close.values()).items()))
+        if stage == 2:
+            # Both openings must actually appear on B. Recount all possible
+            # senders before assigning any labels to a surviving graph.
+            credited = {line for _, line, cost in left+right if not cost}
+            usable = {}
+            for _, line, cost in left+right:
+                if cost & 1:
+                    continue
+                t, _, issue = ticks[line][:3]
+                prior = history(t, starts)
+                if prior is None or any(t-2000 <= q <= issue for i in ticks
+                                         if tag[i] == b and i != line for q in ticks[i]):
+                    continue
+                d = pressure(b, t)[0]
+                before = pressure(b, t-5*U)[0]
+                usable[line] = t-prior, d, (d>before, d<before)
+            graph = defaultdict(set)
+            for _, _, l, r in close.values():
+                if l not in usable or r not in usable:
+                    continue
+                age, h, direction = usable[l]
+                age2, h2, direction2 = usable[r]
+                if abs(age-age2) <= 2*U and abs(h-h2) <= 5 and direction == direction2:
+                    assert l not in credited and r not in credited
+                    graph[l].add(r)
+                    graph[r].add(l)
+            if graph:
+                assert b == 0 and all(not adj[i] for i in graph)
+                colors = {}
+                extent = 0
+                pieces = 0
+                for seed in graph:
+                    if seed in colors:
+                        continue
+                    pieces += 1
+                    colors[seed] = 1
+                    stack = [seed]
+                    delta = 0
+                    while stack:
+                        i = stack.pop()
+                        cutoff = ticks[i][2]
+                        if any(cutoff < v[0] <= cutoff+5*U for v in starts):
+                            delta += colors[i] * len(graph[i])
+                        for j in graph[i]:
+                            if j not in colors:
+                                colors[j] = -colors[i]
+                                stack.append(j)
+                            assert colors[i] != colors[j]
+                    extent += abs(delta)
+                print("full graph nodes, edges, labelings and +/- numerator",
+                      len(graph), sum(map(len, graph.values()))//2, 2**pieces, extent)
         if stage == 1 and close:
             firsts = {ticks[v[j]][0] for v in close.values() for j in (2, 3)}
             print("distinct projected starts", len(firsts), "first own minus latest projected s",

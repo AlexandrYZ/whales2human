@@ -26,6 +26,7 @@ B 0 observed [1333, 1334, 1335]
 stage 0 pairs 0 rhythm 0 by cost []
 stage 1 pairs 72 rhythm 0 by cost []
 stage 2 pairs 3121 rhythm 317 by cost [(1, 6), (2, 311)]
+full graph nodes, edges, labelings and +/- numerator 10 7 16 1
 stage 3 pairs 3992 rhythm 373 by cost [(1, 6), (2, 313), (3, 54)]
 B 1 observed []
 stage 0 pairs 0 rhythm 0 by cost []
