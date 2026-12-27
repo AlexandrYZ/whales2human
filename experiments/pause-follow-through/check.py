@@ -126,6 +126,14 @@ def check(folder):
                     fsum(z[b][j - 9 : j + 1]) / 10 for j in range(ix[b] + 600, ix[b] + 1801, 600)
                 ]
                 rises = [p - q for p, q in pairwise(depths)]
+                # Descriptive only, after the audit. No change to eligibility.
+                if rises[0] >= 20:
+                    series = [
+                        fsum(z[b][j - 9 : j + 1]) / 10
+                        for j in range(ix[b] - 600, ix[b] + 601, 100)
+                    ]
+                    changes = [round(x - y, 2) for x, y in pairwise(series)]
+                    print(b[-4:], t, "10 s gains before", *changes[:6], "after", *changes[6:])
                 peak = delay_peak(prev, other + recent)
                 n = min(len(prev), len(other) + len(recent))
                 rotated = 0

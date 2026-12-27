@@ -12,6 +12,7 @@ warnings we could compare with previous cycles came only 5 to 18½ minutes
 into a dive. All four missed, as did their controls matched on both
 animals. They tell us little about the two late cases.
 
+[T-1635 follow-up · #3699](https://github.com/DenisSergeevitch/whales2human/pull/3699) ·
 27 December 2026 · @ormeilu with Codex · exploratory audit for the
 [movement guide](../current/listener-summary.md) · [plan](../../experiments/pause-follow-through/plan.md)
 · [all forecasts after gaps and matched controls](../../experiments/pause-follow-through/score.txt)
@@ -38,6 +39,22 @@ A had already climbed over 50 m. The only sustained rise thus leaves joint
 movement as a rival explanation. A third warning (119b at 10260) came
 before a net rise of about 67 m, but its first and third minutes fell short.
 This particular test measures persistence at a fixed pace, not every ascent.
+
+### Did the climb begin after the warning?
+
+After scoring, we inspected the six consecutive 10 s changes either side
+of each warning in the two short rises (same trailing one-second means,
+[all changes](../../experiments/pause-follow-through/check.txt)). These
+readings do not change who qualified.
+
+* On 119a B went deeper in the first five intervals before the warning,
+  then **rose 1.07 m in the last ten seconds**. It gained 13.39 m in the
+  next ten. The 1.07 m gain passes the planned ≤5 m screen. The turn
+  could already have begun. We cannot count this sustained climb as a
+  demonstrated warning before onset.
+* On 078b B went deeper in all six preceding intervals, then another
+  4.99 and 2.19 m in the next two. The upward move came later on this
+  grid but failed the persistence test.
 
 ## Where the warnings went
 
@@ -112,6 +129,11 @@ cases cannot supply the missing earlier dives.
 
 Codex wrote both calculations for @ormeilu. [First commit](https://github.com/ormeilu/whales2human/commit/8706096335aa589f1680788586b8c033060833c3)
 and [pre-score conventions](https://github.com/ormeilu/whales2human/commit/fbcc68ea04b70e7893f9893016ce433f9d23436e).
+The first score finished at 00:41 UTC on 27 December 2026 after both
+local plan commits. Scoring and the separate recount preceded the first
+push and draft. The rotation check followed scoring. The 10 s display
+above followed the draft.
+
 Use Python 3.12, NumPy 2.2.6 and SciPy 1.15.3. Put the pinned clall.txt from
 [Tiago A. Marques and the DTAG teams, S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
 in D and the eight [Jacobs et al. S06 v2](../../SOURCES.md#s06-depth-and-posture)
