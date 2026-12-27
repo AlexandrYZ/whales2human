@@ -47,6 +47,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy.md). Verify channel routing and repeat on documented spaced receivers.
 
+[T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms.md). Resolve the two empty groups and obtain independent field keys before comparing archives.
+
 [T-3564 · Moderate masking fell short of the observed duration gap](noise-shortening.md). Repeat with measured field noise and blind annotation of whole trains.
 
 [T-3562 · A timing cutoff separates every constructed archive label before listening](coda-transfer.md). Obtain independently labeled examples of both classes on one device within each archive.

@@ -40,6 +40,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-26 | @eugeneasib · [#3564](https://github.com/DenisSergeevitch/whales2human/pull/3564) | [T-3564](experiments/noise-shortening/README.md) | [S04](#s04-may-recordings) · [S62R](#s62r-remote-codas) · [S82R](#s82r-recording-identifiers) · [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive). Mix fixed sequences with two prior ship recordings and compare to an external noise-label association. |
 | 2026-12-26 | @eugeneasib · [#3567](https://github.com/DenisSergeevitch/whales2human/pull/3567) | [T-3567](experiments/stereo-copy/README.md) | [S04](#s04-may-recordings) · [S62R](#s62r-remote-codas) · [S06](#s06-depth-and-posture). Fit filters on background and compare later clicks with array and tag controls. |
 | 2026-12-26 | @eugeneasib · [#3568](https://github.com/DenisSergeevitch/whales2human/pull/3568) | [T-3568](experiments/path-overlap/README.md) | [S06](#s06-depth-and-posture). Use five minutes from deployment 1 for measured-path mixtures and natural overlaps. |
+| 2026-12-26 | @eugeneasib · [#3583](https://github.com/DenisSergeevitch/whales2human/pull/3583) | [T-3583](experiments/photo-forms/README.md) | [S02](#s02-pacific-codas) · [SCANTOR16](#scantor16-photo-group-repertoires). Audit table linkage and compare independent within-panel group rankings after removing frequent forms. |
 | 2026-12-26 | @eugeneasib · [#3569](https://github.com/DenisSergeevitch/whales2human/pull/3569) | [T-3569](experiments/spectrum-views/README.md) | [S06](#s06-depth-and-posture) · [S58B](#s58b-spectral-labels). Screen array timing before measuring peak frequency. The published categories motivated the proxy. |
 | 2026-12-26 | @eugeneasib · [#3570](https://github.com/DenisSergeevitch/whales2human/pull/3570) | [T-3570](experiments/spectrum-export/README.md) | [S58B](#s58b-spectral-labels) · [S19A](#s19a-retagged-deployment) · [S03](#s03-galapagos-codas). Train on Dominica and hold out the Galápagos annotation table, preserving within-coda controls. |
 | 2026-12-26 | @eugeneasib · [#3571](https://github.com/DenisSergeevitch/whales2human/pull/3571) | [T-3571](experiments/older-coda/README.md) | [S04](#s04-may-recordings) · [S62R](#s62r-remote-codas). Check the pinned 60-file subset and exclusions against the corpus descriptions in Sinha and Chavan (2026), then refit on whole held groups. |
@@ -3509,6 +3510,10 @@ Two NPLab public GitHub trees checked 26 December 2026. [Credits and replay](exp
 ## S3539A Dryad inventory
 
 32 Dryad records and 165 file entries checked 26 December 2026. [Credits and replay](experiments/paired-pooling-archive.md). No new qualifying paired dives identified.
+
+## SCANTOR16 Photo group repertoires
+
+Maurício Cantor, Hal Whitehead, Shane Gero and Luke Rendell, Data from Cultural turnover among Galápagos sperm whales, Dryad via [Zenodo v1](https://zenodo.org/records/5016564), 12 September 2016, CC0 1.0. Fig. 3a matrix and group identifiers, Fig. 3b frequencies. [Hashes](experiments/photo-forms/plan.md).
 
 ## S3488A Paired sound and movement search
 
