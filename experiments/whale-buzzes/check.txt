@@ -1,5 +1,5 @@
 2222 rows in 801 recordings of 22 recorders, 2018-11-07 to 2024-08-27
-A buzz for both readers: 824 rows, 807 sounds, 108 dates, 16 recorders. Firm: 361. With a whale 746, with its distance and depth 539
+A buzz for both readers: 824 rows, 807 sounds, 108 dates, 16 recorders. Firm: 361. With a whale 746, with its distance and depth 539, by its number in ../whale-minutes 647
 The other 1398 rows: none for both 405, perhaps for one or both 992, a buzz for one and none for the other 1. The same sound as one of the 807, in the beam of another whale: 24
 Place: rows, a buzz for both, firm, dates with one for both
    Blake Escarpment: 1611, 625, 272, 53
@@ -14,10 +14,11 @@ Place: rows, a buzz for both, firm, dates with one for both
    Gulf of Maine: Wilkinson Basin: 1, 0, 0, 0
    Charleston Bump: 1, 0, 0, 0
 The recording to hear: buzzes at 87.3, 140.0, 227.3 s, of two whales 1668 m apart
-Side by side at Blake Escarpment: 8.4 hours in which both recorded and whales are followed at both. The first has 24 buzzes for both readers, the second 20. 10 of the first are in the list of the second, 11 of the second in that of the first. With the clocks shifted by 10 to 60 s more, on average 0.1
+Side by side at Blake Escarpment: 8.4 hours in 145 pieces in which both recorded and whales are followed at both, 8.0 without 5 s at each end. There the first has 24 buzzes for both readers, the second 20. The same, one to one: 10 within 3 s, 8 within 2, 6 within 1, by dates {'2019-10-30': 5, '2019-10-31': 1, '2019-11-02': 3, '2019-11-05': 1}. With the clocks shifted by 10 to 60 s more, on average 0.1
 What the readers call a buzz, both of them
-   Gulf of Maine: rows of the rule 113 of 353, beams beside the whales 4 of 60, empty moments of loud whales 0 of 40, of faint whales 0 of 0, read before and a buzz then 0 of 0, read before and none then 0 of 0
-   South, with a neighbour: rows of the rule 225 of 386, beams beside the whales 9 of 60, empty moments of loud whales 1 of 40, of faint whales 0 of 0, read before and a buzz then 0 of 0, read before and none then 0 of 0
-   All others: rows of the rule 249 of 598, beams beside the whales 8 of 60, empty moments of loud whales 0 of 40, of faint whales 0 of 0, read before and a buzz then 28 of 30, read before and none then 1 of 30
-   Blake Escarpment, faint whales: rows of the rule 237 of 885, beams beside the whales 5 of 60, empty moments of loud whales 0 of 40, of faint whales 0 of 40, read before and a buzz then 28 of 30, read before and none then 3 of 30
+   Gulf of Maine: rows of the rule 113 of 353, beams beside the whales 4 of 60, empty moments of loud whales 0 of 40, of faint whales 0 of 0, read before, both certain then 0 of 0, neither certain then 0 of 0
+   South, with a neighbour: rows of the rule 225 of 386, beams beside the whales 9 of 60, empty moments of loud whales 1 of 40, of faint whales 0 of 0, read before, both certain then 0 of 0, neither certain then 0 of 0
+   All others: rows of the rule 249 of 598, beams beside the whales 8 of 60, empty moments of loud whales 0 of 40, of faint whales 0 of 0, read before, both certain then 28 of 30, neither certain then 1 of 30
+   Blake Escarpment, faint whales: rows of the rule 237 of 885, beams beside the whales 5 of 60, empty moments of loud whales 0 of 40, of faint whales 0 of 40, read before, both certain then 28 of 30, neither certain then 3 of 30
+Read again in two lots, the same 60 rows: of 30 certain for both before 26 are so both times, 4 once. The empty moments are 198 different ones, the beams beside the whales 197
 Rows whose two answers are not those in readers.csv: 0

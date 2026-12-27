@@ -32,6 +32,31 @@ def sounds(rows):
     return {root(r["buzz"]) for r in rows}
 
 
+def followed(recorder):
+    """recording -> the whales in ../whale-minutes. None if this recorder is not there"""
+    path = HERE.parent / "whale-minutes" / "whales" / f"{recorder}.csv.gz"
+    if not path.exists():
+        return None
+    out = collections.defaultdict(list)
+    with gzip.open(path, "rt") as f:
+        for w in csv.DictReader(f):
+            out[w["recording"]].append(w)
+    return out
+
+
+def number(r, whales):
+    """The number of its whale in ../whale-minutes: of the one on that side, or if this is only an echo or a second track, of the one it belongs to"""
+    if not r["whale"] or whales is None:
+        return ""
+    side, second = float(r["same_whale_as"] or r["whale"]), float(r["second_in_recording"])
+    if r["recorder"] == "AE22023-705":  # two hydrophones have changed places there. Here that is put right, there not
+        side = 90 - side
+    k = [w for w in whales[r["buzz"].split("_")[1]] if abs((float(w["bearing"]) - side + 180) % 360 - 180) < .15]
+    if len(k) > 1:
+        k = [w for w in k if float(w["first"]) - 30 <= second <= float(w["last"]) + 30]
+    return k[0]["whale"] if len(k) == 1 else ""
+
+
 buzzes, answers = table("buzzes.csv"), table("readers.csv")
 both = lambda r: r["reader_one"] + r["reader_two"] == "BB"
 yes = [r for r in buzzes if r["both_say_buzz"] == "yes"]
@@ -40,7 +65,9 @@ assert all((r["firm"] == "yes") == (both(r) and bool(r["whale"]) and r["usual_cl
 day = lambda r: (r["recorder"], r["start_utc"][:10])
 print(f"{len(buzzes)} rows in {len({r['recording'] for r in buzzes})} recordings of {len({r['recorder'] for r in buzzes})} recorders, {min(r['start_utc'] for r in buzzes)[:10]} to {max(r['start_utc'] for r in buzzes)[:10]}")
 print(f"A buzz for both readers: {len(yes)} rows, {len(sounds(yes))} sounds, {len({r['start_utc'][:10] for r in yes})} dates, {len({r['recorder'] for r in yes})} recorders. Firm: {sum(r['firm'] == 'yes' for r in yes)}. "
-      f"With a whale {sum(bool(r['whale']) for r in yes)}, with its distance and depth {sum(bool(r['whale_distance_m']) for r in yes)}")
+      f"With a whale {sum(bool(r['whale']) for r in yes)}, with its distance and depth {sum(bool(r['whale_distance_m']) for r in yes)}, by its number in ../whale-minutes {sum(bool(r['whale_number']) for r in yes)}")
+WHALES = {recorder: followed(recorder) for recorder in {r["recorder"] for r in buzzes}}
+assert all(r["whale_number"] == number(r, WHALES[r["recorder"]]) for r in buzzes)
 rest = [r for r in buzzes if not both(r)]
 said = collections.Counter("".join(sorted(r["reader_one"] + r["reader_two"])) for r in rest)
 print(f"The other {len(rest)} rows: none for both {said['NN']}, perhaps for one or both {said['PP'] + said['BP'] + said['NP']}, a buzz for one and none for the other {said['BN']}. "
@@ -72,11 +99,23 @@ for r in yes:
         taken.add(r["buzz"])
         t = seconds(r["buzz"].split("_")[1]) + float(r["buzz"].split("_")[2]) + CLOCK[r["recorder"]]
         if any(a + EDGE <= t <= b - EDGE for a, b in joint):
-            heard[r["recorder"]].append(t)
+            heard[r["recorder"]].append((t, r["start_utc"][:10]))
 one, two = heard.values()
-same = lambda k, other, off=0: sum(any(abs(t - q - off) < NEAR for q in other) for t in k)
-print(f"Side by side at Blake Escarpment: {sum(b - a for a, b in joint) / 3600:.1f} hours in which both recorded and whales are followed at both. The first has {len(one)} buzzes for both readers, the second {len(two)}. "
-      f"{same(one, two)} of the first are in the list of the second, {same(two, one)} of the second in that of the first. With the clocks shifted by 10 to 60 s more, on average {sum(same(one, two, s * o) for o in range(10, 61, 10) for s in (-1, 1)) / 12:.1f}")
+
+
+def pairs(off=0):
+    """The same sound in both lists, one to one, the nearest first: (s between them, date)"""
+    out, used = [], set()
+    for d, i, j in sorted((abs(t - q - off), i, j) for i, (t, _) in enumerate(one) for j, (q, _) in enumerate(two) if abs(t - q - off) < NEAR):
+        if ("one", i) not in used and ("two", j) not in used:
+            used |= {("one", i), ("two", j)}
+            out.append((d, one[i][1]))
+    return out
+
+
+print(f"Side by side at Blake Escarpment: {sum(b - a for a, b in joint) / 3600:.1f} hours in {len(joint)} pieces in which both recorded and whales are followed at both, {sum(max(b - a - 2 * EDGE, 0) for a, b in joint) / 3600:.1f} without {EDGE} s at each end. "
+      f"There the first has {len(one)} buzzes for both readers, the second {len(two)}. The same, one to one: {len(pairs())} within {NEAR} s, {sum(d < 2 for d, _ in pairs())} within 2, {sum(d < 1 for d, _ in pairs())} within 1, "
+      f"by dates {dict(sorted(collections.Counter(day for _, day in pairs()).items()))}. With the clocks shifted by 10 to 60 s more, on average {sum(len(pairs(s * o)) for o in range(10, 61, 10) for s in (-1, 1)) / 12:.1f}")
 print("What the readers call a buzz, both of them")
 found = collections.Counter()
 for lot, name in LOTS.items():
@@ -84,8 +123,15 @@ for lot, name in LOTS.items():
     assert sorted(int(r["picture"]) for r in k) == list(range(1, len(k) + 1))
     part = lambda f: (lambda v: f"{sum(map(both, v))} of {len(v)}")([r for r in k if f(r)])
     print(f"   {name}: rows of the rule {part(lambda r: r['kind'] == 'found')}, beams beside the whales {part(lambda r: r['kind'] == 'aside')}, empty moments of loud whales {part(lambda r: r['kind'] == 'none')}, of faint whales "
-          f"{part(lambda r: r['kind'] == 'faint')}, read before and a buzz then {part(lambda r: r['both_said_buzz_before'] == 'yes')}, read before and none then {part(lambda r: r['both_said_buzz_before'] == 'no')}")
+          f"{part(lambda r: r['kind'] == 'faint')}, read before, both certain then {part(lambda r: r['both_said_buzz_before'] == 'yes')}, neither certain then {part(lambda r: r['both_said_buzz_before'] == 'no')}")
     found[lot] = sum(r["kind"] == "found" for r in k)
+place = lambda r: (r["recorder"], r["recording"], r["bearing"], r["second"])
+again = collections.defaultdict(list)
+for r in answers:
+    if r["kind"] == "again":
+        again[r["both_said_buzz_before"], place(r)].append(both(r))
+print(f"Read again in two lots, the same {len(again)} rows: of {sum(w == 'yes' for w, _ in again)} certain for both before {sum(all(v) for (w, _), v in again.items() if w == 'yes')} are so both times, {sum(any(v) and not all(v) for (w, _), v in again.items() if w == 'yes')} once. "
+      f"The empty moments are {len({place(r) for r in answers if r['kind'] in ('none', 'faint')})} different ones, the beams beside the whales {len({place(r) for r in answers if r['kind'] == 'aside'})}")
 in_table = collections.Counter(r["lot"] for r in buzzes)
 assert in_table == found, (in_table, found)
 key = lambda r, second: (r["lot"], r["recorder"], r["recording"] if "/" not in r["recording"] else r["buzz"].split("_")[1], round(float(second), 1))
