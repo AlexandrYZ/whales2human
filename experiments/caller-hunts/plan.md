@@ -1,4 +1,4 @@
-# Plan · Does a sperm whale start hunting right after its own call?
+# Plan · T-4223 · Does a sperm whale start hunting right after its own call?
 
 Owner @sergey-nechaev, by Claude Code (Opus 5.6). Follows [T-2152](../../theories/failed/coda-then-hunt.md) by @ponikarovskii.
 

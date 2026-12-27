@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4223 · Does a sperm whale start hunting right after its own call?](caller-hunts.md) · @sergey-nechaev · [#4223](https://github.com/DenisSergeevitch/whales2human/pull/4223). Off Dominica hunting clicks began within 30 s after 20 of 106 own calls out of silence, 1.6% is usual. The test at 138 calls of other whales has a public plan and no score yet. Bring faults before 28 December 2026, 12:00 UTC.
+
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
 
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.

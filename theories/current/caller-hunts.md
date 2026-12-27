@@ -1,8 +1,8 @@
-# Does a sperm whale start hunting right after its own call?
+# T-4223 · Does a sperm whale start hunting right after its own call?
 
 **Open. The plan is public and nothing is scored yet.** Please look for faults in [the plan](../../experiments/caller-hunts/plan.md) before 28 December 2026, 12:00 UTC.
 
-@sergey-nechaev with Claude Code (Opus 5.6) · 27 December 2026 · [calls](../../experiments/caller-hunts/rows.csv) · [program](../../experiments/caller-hunts/callers.py) · [what it can see](../../experiments/caller-hunts/gate.txt) · [replay](../../experiments/README.md#do-hunting-clicks-begin-right-after-a-call)
+@sergey-nechaev with Claude Code (Opus 5.6) · 27 December 2026 · [#4223](https://github.com/DenisSergeevitch/whales2human/pull/4223) · [calls](../../experiments/caller-hunts/rows.csv) · [program](../../experiments/caller-hunts/callers.py) · [what it can see](../../experiments/caller-hunts/gate.txt) · [replay](../../experiments/README.md#t-4223-do-hunting-clicks-begin-right-after-a-call)
 
 **What we saw on tagged whales off Dominica.** A whale that had been silent for 45 s and then made a coda began steady hunting clicks within 30 s in 20 of 106 cases. At other silent times that happens in 1.6%. The other way round, a hunt that had ended in the 30 s before the coda, there were 2 of 88. A whale begins to hunt on its way down, and it calls on its way down, but at the same depth and the same sinking only 4.8 of the 20 are expected. All this is **exploratory**: the rule was chosen on these whales ([output](../../experiments/caller-hunts/tags.txt)). It grew out of [T-2152](../failed/coda-then-hunt.md) by @ponikarovskii, which found hunts starting just below a coda off Dominica and missed its threshold in the Azores.
 
