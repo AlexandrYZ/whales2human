@@ -1,4 +1,4 @@
-"""Recount nominal forecasts from short lists. Verify the fixed-b witness without optimization."""
+"""Recount nominal forecasts from short lists. Verify both histories without optimization."""
 
 import csv
 import runpy
@@ -17,7 +17,7 @@ slots = [
         (HERE.parent / "click-imprint/transmission_slots.csv").read_text().splitlines()
     )
 ]
-swaps = {
+continuations = {
     "b29",
     "a17",
     "b39",
@@ -29,6 +29,8 @@ swaps = {
     "a28",
     "b46",
     "a54",
+}
+common = {
     "a64",
     "a67",
     "b98",
@@ -48,12 +50,6 @@ names = {
     for s in "ab"
     for i, t in reversed(list(enumerate(series[s, "SC"], 1)))
 }
-source = {
-    k: ("b" if k[0] == "a" else "a") if name in swaps else k[0]
-    for k, name in names.items()
-    if 4346 <= k[1] < 79299.5
-}
-assert len(source) == 355 and swaps <= {names[k] for k in source}
 
 
 def point(s, t):
@@ -65,25 +61,40 @@ def point(s, t):
     return x, (1 - f) * zs[k] + f * zs[k + 1]
 
 
-for s in "ab":
-    times = []
-    for (rec, r), owner in source.items():
-        if s != owner:
-            continue
-        lo, hi = r - 5, r
-        receiver = point(rec, r)
-        for _ in range(40):
-            mid = (lo + hi) / 2
-            if dist(point(s, mid), receiver) > 1500 * (r - mid):
-                hi = mid
-            else:
-                lo = mid
-        assert abs(dist(point(s, lo), receiver) - 1500 * (r - lo)) < 1e-6
-        times.append(lo)
-    smallest = min(y - x for x, y in pairwise(sorted(times)))
-    assert round(smallest, 9) >= 2.2
-    print(s, len(times), "minimum gap", round(smallest, 6))
+def verify(swaps):
+    source = {
+        k: ("b" if k[0] == "a" else "a") if name in swaps else k[0]
+        for k, name in names.items()
+        if 4346 <= k[1] < 79299.5
+    }
+    assert len(source) == 355 and swaps <= {names[k] for k in source}
 
+    for s in "ab":
+        times = []
+        for (rec, r), owner in source.items():
+            if s != owner:
+                continue
+            lo, hi = r - 5, r
+            receiver = point(rec, r)
+            for _ in range(40):
+                mid = (lo + hi) / 2
+                if dist(point(s, mid), receiver) > 1500 * (r - mid):
+                    hi = mid
+                else:
+                    lo = mid
+            assert abs(dist(point(s, lo), receiver) - 1500 * (r - lo)) < 1e-6
+            times.append(lo)
+        smallest = min(y - x for x, y in pairwise(sorted(times)))
+        assert round(smallest, 9) >= 2.2
+        print(s, len(times), "minimum gap", round(smallest, 6))
+
+    return source
+
+
+print("fewest changes", len(common))
+listed = verify(common)
+print("same keep cue", len(common | continuations))
+source = verify(common | continuations)
 cases = hits = uses = 0
 raw = retained = Fraction()
 for a, b in ("ab", "ba"):
@@ -120,11 +131,13 @@ for a, b in ("ab", "ba"):
                 continue
             cases += 1
             uses += len(matches)
+            assert all(listed[b, x] == b for x in matches if x is not None)
             raw += Fraction(sum(x is not None for x in matches), len(matches))
             retained += Fraction(
                 sum(x is not None and source[b, x] == b for x in matches), len(matches)
             )
             if target is not None:
+                assert listed[a, cue] == a and listed[b, target] == b
                 assert source[a, cue] == source[b, target] == "b"
                 hits += 1
                 print(

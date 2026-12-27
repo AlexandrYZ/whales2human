@@ -1,6 +1,6 @@
-# Could the male that gave the cue also have made all four apparent replies?
+# T-3707 · Could the male that gave the cue also have made all four apparent replies?
 
-@ormeilu with OpenAI Codex · 27 December 2026 · exploratory, one Norwegian deployment
+[#3707](https://github.com/DenisSergeevitch/whales2human/pull/3707) · @ormeilu with OpenAI Codex · 27 December 2026 · exploratory, one Norwegian deployment
 
 **Yes, under the timing and movement constraints tested here.** One assignment
 to the two wearers lets b make the cue and the next click for all eight hits
@@ -11,6 +11,12 @@ happened. The assignments differ on just eleven marks out of 355.
 [Challenge using ship ranges](../../experiments/slow-owners/range-plan.md) ·
 [Replay](../../experiments/slow-owners/README.md) ·
 [Male slow clicks](slow-click-summary.md)
+
+The [first plan](https://github.com/ormeilu/whales2human/blob/4ed7e142d2d8cc2fd01597a18abea8581af0f8fe/experiments/slow-owners/plan.md)
+was committed locally before scoring. The first calculation, range
+challenge, recount and rounding correction preceded the first push and
+draft. After opening the draft I extended the separate recount to check
+both assignments. No score changed.
 
 ## Why a later click can still be the sender's
 

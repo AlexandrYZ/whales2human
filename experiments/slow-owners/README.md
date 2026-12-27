@@ -1,4 +1,6 @@
-# Rebuild the four apparent replies
+# T-3707 · Rebuild the four apparent replies
+
+[#3707](https://github.com/DenisSergeevitch/whales2human/pull/3707) · @ormeilu with OpenAI Codex
 
 [Result and interpretation](../../theories/current/slow-owners.md) ·
 [First plan](plan.md) · [Range challenge](range-plan.md)
@@ -43,9 +45,10 @@ the range. Starting with two opposite dictionaries gives the same
 changed one-based SC rank, in time order. Keep the list name elsewhere.
 Read “same keep cue” for the b-only explanation of all hits.
 [recount.py](recount.py) shares the input reader, scans windows directly
-and checks this nominal solution by bisection on moving paths without
-the optimizer. [Expected](recount.txt) are 204 and 151 emissions with
-minimum gaps 2.2 s on both, 86 decisions, 8 hits and 775 control uses.
+and checks both nominal assignments by bisection on moving paths without
+the optimizer. [Expected](recount.txt) are 205 and 150 emissions with
+12 changes, 204 and 151 with 23 changes. Both have minimum gaps of 2.2 s.
+The 86 decisions include 8 list hits and 775 control uses.
 
 **Correction after scoring.** The first implementation in b649e972ea
 subtracted floating-point seconds for a194–195, giving 2.199999999997
