@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3913 · Lag at a planted dive onset](dive-onset.md) · At 0.6 m/s and a 12° nose-down change, past-only pose lacked calibration on 58 of 239 visits. Pressure alone flagged 236 with median delay 2.8 s. Its ordering radius was 4.2 s. Test timing against independently observed starts and synchronized clocks. Treat pressure confirmation as a later stage until then. @eugeneasib · [#3913](https://github.com/DenisSergeevitch/whales2human/pull/3913)
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
