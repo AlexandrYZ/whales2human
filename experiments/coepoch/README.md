@@ -72,3 +72,10 @@ git diff --exit-code -- experiments/coepoch
 The [independent recount](ind.md) uses control-set intersections
 and decimal angles. It verified all 7,558 pace rows against the
 bearing tracks and reproduced both panels and the omission ranges.
+
+## Second extraction
+
+[Matching by track times alone](transfer.md) recovered measurable pulse
+spacings for five of 21 shared cases. Three still met both spacing tests
+at printed precision, two throughout the rounding intervals. Thirteen
+cases were outside catalogue coverage.
