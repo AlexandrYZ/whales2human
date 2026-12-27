@@ -20,7 +20,7 @@ animal, hearing, earlier silence, reaction or leadership.
 
 ## Inputs and clock
 
-Use the four [T-2986](../../tools/whale-minutes.md#the-tables)
+Use the four [T-2986](../../tools/whale-minutes.md#columns)
 **detection tables only** from @lemonleks's
 [release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes).
 Verify SHA-256 from [the earlier manifest](../coda-hunters/inputs.csv)
@@ -168,3 +168,17 @@ beats rotation at p<.025 and F saves positive error without each
 run. A failure of H makes attribution unresolved. M and R are
 diagnostics with no separate vote. None of these can revise
 a published numerical estimate from a different reconstruction.
+
+### Implementation note, 27 December 2026, before scoring
+
+Use the exact NumPy float32 release columns for loud, alike and
+seconds, cast to float64 for time arithmetic as in lander. Check
+the recording click count against the packed table. Use original
+zero-based indices in the filtered reconstructed list for IDs in
+the private ledger. Count case losses once by first failed step
+(assignment, pair count, movement), changed component pairs when
+either printed speed changes, tracks once per B and hunter,
+and ties for extreme examples by sorted deployment, timestamp
+and ID. Skip a diagnostic on an empty subset. Report sensitivity
+within this reconstruction even if rounded times do not match.
+No scores computed when this note was written.
