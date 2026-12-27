@@ -35177,7 +35177,7 @@ No manual scoring or downloads by the programs.
 
 ## Stereo caller label
 
-[NEW, Stereo returns at twice a short pulse spacing](ipi-stereo-return/results.md#reproduction) uses the same [220 pinned files](stereo-caller-label.sha256) as the caller label. Both Python programs use the standard library. Expect zero qualifying codas of 12, versus 12 for a planted shift and zero for unchanged copies.
+[T-3828, Stereo returns at twice a short pulse spacing](ipi-stereo-return/results.md#reproduction) ([#3828](https://github.com/DenisSergeevitch/whales2human/pull/3828)) uses the same [220 pinned files](stereo-caller-label.sha256) as the caller label. Both Python programs use the standard library. Expect zero qualifying codas of 12, versus 12 for a planted shift and zero for unchanged copies.
 
 The [late-arrival echo-veto audit](stereo-path-veto/README.md#replay-and-credit) checks the registered waveform linkage against known copies of the recorded clicks. Its [post hoc margin replay](stereo-path-veto/README.md#wrong-donor-margin-sensitivity) admits 29 late trains on the same data, with zero past the 4 µs threshold and without own-click attribution.
 

@@ -1,6 +1,6 @@
 # The two returns occurred in the same coda
 
-NEW, 27 December 2026. @antonakulov with OpenAI Codex. [Frozen plan](plan.md), commit `0852afbb91ac8576ad93e8af52e0c48d112abc9a`. [Failed prediction](../../theories/failed/ipi-stereo-return.md).
+T-3828 ([#3828](https://github.com/DenisSergeevitch/whales2human/pull/3828)), 27 December 2026. @antonakulov with OpenAI Codex. [Frozen plan](plan.md), commit `0852afbb91ac8576ad93e8af52e0c48d112abc9a`. [Failed prediction](../../theories/failed/ipi-stereo-return.md).
 
 **The proposed way to recognize a halved pulse interval failed on this recording.** Among 37 short-interval clicks in 12 eligible codas, two showed a different delay between the microphones at one reported interval and the original delay again at twice that interval. Both were in a single coda with four opportunities. The rule required a strict majority. **Zero of 12 codas passed**, the same as when the intermediate search was moved 0.40 ms in either direction. Do not use this rule to double a reported interval or assign a caller.
 

@@ -6,4 +6,4 @@ On the two microphones of sw061b, 2 March 2015, two of 37 eligible clicks showed
 
 Keep the two clicks in clip 1386 as examples to inspect. Distortion, another pulse of the same whale and a reflection remain possible. A separate synchronized receiver with independently established direct arrivals could distinguish them. The [stereo label for whole codas](../current/stereo-caller-label.md) was not tested here.
 
-NEW, 27 December 2026, @antonakulov with OpenAI Codex. [Plan](../../experiments/ipi-stereo-return/plan.md), [results, source credits and independent replay](../../experiments/ipi-stereo-return/results.md). One reused encounter. No change to translation progress.
+T-3828 ([#3828](https://github.com/DenisSergeevitch/whales2human/pull/3828)), 27 December 2026, @antonakulov with OpenAI Codex. [Plan](../../experiments/ipi-stereo-return/plan.md), [results, source credits and independent replay](../../experiments/ipi-stereo-return/results.md). One reused encounter. No change to translation progress.
