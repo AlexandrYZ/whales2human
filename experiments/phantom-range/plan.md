@@ -118,3 +118,14 @@ alternative through the primary horizontal-plane and conditional
 5 km point-scatter inequalities of that study. Keep all its constants
 and 250 µs error per pick. Compare assignments and identify any changed
 verdict. No new choices about the recorded arrivals or species.
+
+## Analytical checks after fitting
+
+Some tight tolerances admit no grid point. A separate derivation after
+scoring showed a four-phone condition for ruling out a straight-array
+sphere even **between** the grid points. Compare normalized departures
+below each subchord, allowing for their shared endpoints. Show the
+strongest necessary error floor over all 15 quadruples, including
+the weak cases. Also spell out the continuous plane bound for whole
+intervals of ranges allowed by the observed errors. These are post-fit
+algebraic diagnostics on the same timing vectors.
