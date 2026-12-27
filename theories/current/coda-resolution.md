@@ -4,7 +4,7 @@
 
 Can 16 coda-window pairs resolve an imposed common delay after one-to-one reassignment? At least one lag from 50 to 1,500 ms should reach 80% detection at no more than 5% false splits in every primary scenario.
 
-**Best worst-case detection was 73/222 (32.9%) at 1.05–1.30 s, with at most 10/222 null rejections. No tested lag passed.**
+**Refusals cap worst-case detection at 62.2% before any threshold is applied. The planned 80% was unattainable. The best minimum was 73/222 (32.9%) at 1.05–1.30 s, with at most 10/222 null rejections.**
 
 Use one known Norwegian encounter, including ambiguous reassignments and refusals. No independent click or behaviour annotations. Conditional power measures this particular matching rule only. Overlapping synthetic error blocks on one encounter are not separate whales. A delay can also reflect propagation or clock error.
 

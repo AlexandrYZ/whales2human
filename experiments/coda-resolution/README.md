@@ -1,8 +1,8 @@
-# Why a repeated delay disappears when the coda lists are matched again
+# Refusals cap worst-case detection of a repeated delay at 62.2%
 
 @eugeneasib with OpenAI Codex · exploratory simulation · 27 December 2026
 
-**No tested delay reached 80% detection while keeping false splits below 5% in the planned scenarios.** Even at the best lag magnitudes, 1.05 through 1.30 s on the 50 ms grid, the least favourable direction and clock offset gave only **73 detections in 222 simulations (32.88%)**. The prediction failed. A larger lag can move a candidate outside the matching window altogether.
+**Refusals alone put the planned 80% target out of reach.** Across the planned lag grid the worst-case detection rate can never exceed 62.2%, whatever the cutoff. At the chosen threshold the best minimum was 73/222 (32.88%) for lags of 1.05 through 1.30 s. Increasing the lag can put a candidate outside the matching window.
 
 [Plan before simulation](https://github.com/eugeneasib/whales2human/blob/685c8ab7f359ae8e23522c09503e69f7c07d51b8/experiments/coda-resolution/plan.md) · [All counts](result.txt) · [Code](check.py)
 
@@ -24,6 +24,23 @@ All 222 consecutive blocks of 16 errors within their sessions contributed, inclu
 For example, with a +1.05 s lag and +110 ms offset, 58 simulations had competing maximum assignments and 56 more retained fewer than 14 links. Of the remaining 108, five used at least one wrong link. The 73 rejections count even if a link was wrong. Counting only decisions would hide over half the trials. At 1.50 s, one direction and offset gave no rejections. Power need not increase with separation under a fixed matching rule.
 
 These are exact fractions over **overlapping** error blocks in one recording, without a claim of independent trials or a population confidence interval. There is no endpoint of the detection range to report at 80% on either grid. A perfectly synchronized copy is indistinguishable from one source in this model. Even a detectable common shift could be a systematic path or clock difference. The two lists must remain linked in a split. A real attribution test needs validated pulse times, independent clock error bounds and a separate way to identify each emitter.
+
+## What refusals alone cost
+
+Following [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3863#issuecomment-8122508351) we checked an upper bound at every lag. A detection requires an answer. The smallest detection fraction across signs and offsets cannot exceed the pooled answer fraction, `1 − total_abstain / over`. This bound ranges from **62.2% at 50 ms to 23.5% at 1,500 ms** with the planned offsets. With ±525 ms added, its maximum is 60.0%. At zero lag 83–86 of 222 blocks already give no answer on the primary grid.
+
+We reran the +1.05 s, +110 ms example by session at the same pooled 830 ms threshold. Each session contributes blocks from the original recording.
+
+| Ship session | Error MAD, ms | Blocks | Answered | Detected |
+|---|---:|---:|---:|---:|
+| 1 | 727 | 86 | 26 | 0 |
+| 2 | 70 | 71 | 44 | 44 |
+| 3 | 530 | 65 | 38 | 29 |
+| Total | | 222 | 108 | 73 |
+
+The quietest session supplies 44 of 73 detections. Conditioning on an answer gives 73/108 (67.6%). The planned rate remains 73/222. This result depends on the mix of ship errors supplied to matching.
+
+To run this post hoc check, add `--audit` after the inputs to `check.py` and omit output redirection and diff. The default output still matches [result.txt](result.txt).
 
 ## Replay and checks
 

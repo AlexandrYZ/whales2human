@@ -175,10 +175,11 @@ def run(a, b, blocks):
     starts = [x for x, _ in a]
 
     @functools.lru_cache(None)
-    def simulations(shift_ms):
+    def simulations(shift_ms, session=0):
         scores = []
         bad_duration = ambiguous = too_few = wrong = 0
-        for block in blocks:
+        rows = blocks if not session else blocks[(0,86,157)[session-1]:(86,157,222)[session-1]]
+        for block in rows:
             moved = b.copy()
             for (i, j), residual in zip(links, block, strict=True):
                 dt2 = residual + 2000*shift_ms
@@ -195,7 +196,7 @@ def run(a, b, blocks):
                 wrong += any(edge not in planted for edge in matched)
                 # Signed differences in twice the midpoint. Score in quarter-us.
                 scores.append(abs(twice_median([sum(moved[j])-sum(a[i]) for i, j in matched])))
-        assert len(scores) + bad_duration + ambiguous + too_few == len(blocks)
+        assert len(scores) + bad_duration + ambiguous + too_few == len(rows)
         return sorted(scores), bad_duration, ambiguous, too_few, wrong
 
     n = len(blocks)
@@ -218,10 +219,12 @@ def run(a, b, blocks):
         print("abs_lag_ms min_hits offset_ms signed_lag_ms invalid tied short wrong"
               " total_abstain total_wrong over min_percent")
         first, lost = None, []
+        ceilings = []
         for lag in range(50, 1501, 50):
             cells = [tally(o, h) for o in offsets for h in (-lag, lag)]
             worst = min(cells)
             refusals = sum(sum(row[3:6]) for row in cells)
+            ceilings.append(1 - refusals / (n*len(cells)))
             wrong = sum(row[-1] for row in cells)
             print(lag, *worst, refusals, wrong, n*len(cells), f"{100*worst[0]/n:.2f}")
             if 5*worst[0] >= 4*n:
@@ -229,6 +232,16 @@ def run(a, b, blocks):
             elif first is not None:
                 lost.append(lag)
         print(tag, "first_ms", first, "subsequent_losses_ms", lost)
+        if "--audit" in sys.argv:
+            print("post hoc", tag, "upper bound from pooled answer rates, min/max",
+                  round(min(ceilings), 6), round(max(ceilings), 6))
+            if tag == "primary":
+                for session in (1, 2, 3):
+                    # Same combined shift in the published +1050 ms, +110 ms example.
+                    scores, inv, amb, short, wrong = simulations(1160, session)
+                    hits = len(scores) - bisect.bisect_right(scores, limit)
+                    print("post hoc session", session, "blocks answered detected",
+                          len(scores)+inv+amb+short, len(scores), hits)
 
 
 if __name__ == "__main__":
