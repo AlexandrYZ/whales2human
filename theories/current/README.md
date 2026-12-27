@@ -707,7 +707,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T02 · Mariana delay](mariana.md) | The longer gap lost in one event. The second day could never meet the separation rule. Check identified animals. |
 | [T02 · A return on the fourth call](fourth-return.md) | Only one date permits a different number of returns after two distinct forms. Bring varied endings on five new dates with localized voices. |
 | [T-964 · Equal recording hours for quick openings](opening-effort.md) | Estimate independent-group yield, coverage and calibration on an unseen pilot. |
-| [T02 · Two listeners](two-listeners.md) | One later series was corroborated in 73 windows. None had noise labels on both tags. Seek synchronized recordings where the quieter side switches between two known wearers. |
+| [T02 · Two listeners](two-listeners.md) | One later series was corroborated in 73 windows. None had noise labels on both tags. [Earlier pulse spacing](../failed/prior-clarity.md) gave no within-excerpt side switch. Seek synchronized recordings where the quieter side switches between two known wearers. |
 | [T02 · Waiting for the last click](yield-turn.md) | Of 80 pairs due nearly together, 75 overlapped. Seek variable endings on independently localized pairs with complete coverage. |
 | [T02 · Movement before an exchange](pair-motion.md) | Both tags changed intensity together before 4 of 7 possible switches vs 6 earlier. Seek clean controls and independent caller locations on new dates. |
 | [T02 · Joint settling](joint-quiet.md) | Seek more synchronized pairs per date with known third callers. One April window supplies 25 of the 31.25 points above shifted controls. |

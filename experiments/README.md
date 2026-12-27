@@ -149,6 +149,9 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T02 · Reply shape after a returning role](../theories/failed/return-accent.md#replay-and-limits) · [Plan](return-accent/plan.md). Copying the earlier same-context shape won 15/42 vs recency. Equal-date gain was −0.00706.
 
 [T02 · Metronome on later dates](../theories/current/metronome-transfer.md#replay-and-limits) · [Plan](metronome-transfer/plan.md). No later complete trios. On 188 pair forecasts, shared loss .19295 vs separate .21159 and fixed .19449.
+
+[T02 · Earlier pulse spacing](../theories/failed/prior-clarity.md#replay) · [Plan](prior-clarity/plan.md). Check 38 S07 clips and 73 S19A paired windows. Expect lower contrast on both channels and zero reversals.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
