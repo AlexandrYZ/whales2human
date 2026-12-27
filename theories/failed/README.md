@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-NNNN · Neighbours turn at once to a whale that closes in on prey](turn-to-hunter.md) | No large, prompt turn in 808 cases, most of them over a kilometre apart. Not every quick run need be a buzz. | Ask it of pairs a few hundred metres apart. Keep the calm minutes and the planted turns. |
+| [T-4258 · Neighbours turn at once to a whale that closes in on prey](turn-to-hunter.md) | No large, prompt turn in 808 cases, most of them over a kilometre apart. Not every quick run need be a buzz. | Ask it of pairs a few hundred metres apart. Keep the calm minutes and the planted turns. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3829 · Later source disputes](prefix-veto.md) | Changing the cutoff also changed fitted forecasts. | Freeze source decisions as they happen. |
 | [T-3785 · Where prior speeds overlap](motion-support.md) | All gain came from outside the range of joint mixtures. | Test motion overlap before scoring. |
