@@ -3149,6 +3149,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-26 in [#3508](https://github.com/DenisSergeevitch/whales2human/pull/3508). No discovery changed. [T-3508](theories/failed/id-echotail.md) checks one held position on the [#2975](discoveries/distil-echoes.md) catalogue. The conditional comparison lacks matched controls and the detectors used full calls. No independent path or caller labels. Stage 1 stays unchanged. The [#3086 audit](experiments/id-echofresh.md) adds no independent confirmation.*
 
+*Reviewed 2026-12-26 by @alitsvin in [#3443](https://github.com/DenisSergeevitch/whales2human/pull/3443). No discovery changed. The replays of [T-2247](theories/failed/id-detecttransfer.md) and [T-2248](theories/failed/id-markcompetition.md) confirmed that peak losses persisted after excluding extra marks and all S04 successes came from one date.*
+
 *Reviewed 2026-12-23 in [#2196](https://github.com/DenisSergeevitch/whales2human/pull/2196). No discovery changed. [T-2196](theories/failed/id-trackrepeat.md) Eighth-mark availability excluded every S07 single-row error and the Remote gain depended on one file.*
 
 *Reviewed 2026-12-23 in [#2201](https://github.com/DenisSergeevitch/whales2human/pull/2201). No discovery changed. [T-2201](theories/failed/id-runtransfer.md) Removing one cluster erased the advantage over segment ranking on this single day.*
