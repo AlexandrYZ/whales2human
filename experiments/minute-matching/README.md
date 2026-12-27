@@ -1,4 +1,6 @@
-# Joint assignment cut substitutions from 28 to 7 on 176 shared decisions
+# Joint matching cut substitutions from 28 to 7 but displaced four correct neighbours
+
+**Review update, 27 December 2026.** Counting lost neighbours as well as substitutes gives 28 versus 11 errors on 176 removal trials. Requiring no extra neighbour loss fails (0 versus 4). Checks suggested by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3879#pullrequestreview-6521588514). The original plan and numerical outputs are preserved.
 
 In this Blake Escarpment catalogue both rules recovered **173 of the same 176 requested links** before deletion. With the requested partner removed, independent searches accepted another track 28 times (15.9%) and a joint assignment did so seven times (4.0%). Joint assignment also cost four neighbouring rows a previously correct link across those deletion trials. This is a tradeoff when tracking several sounds at once.
 
@@ -46,3 +48,9 @@ python -I -B experiments/minute-matching/check.py ../reserve.csv
 Compare stdout with [result.txt](result.txt). The program checks every optimum and tie by exhaustive enumeration and tests known assignments, a deletion, equal costs and cutoff equality. A separate reconstruction using decimal timestamps, a weighted singular-value decomposition and recursive assignment agreed on the 11 primary cutoffs to six decimals, every daily count and all three row totals.
 
 **Credit.** University of New Hampshire, JASCO Applied Sciences, ADEON team and NOAA NCEI, [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [2020 archive](https://doi.org/10.25921/0ysj-0c90), original terms. Bruce Martin and Jennifer Miksis-Olds, [SADEONP](../../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata), [v2](https://doi.org/10.6084/m9.figshare.16595684.v2), CC BY 4.0, upstream screening. @lemonleks supplied detections, @abarsegov the geometry, @alitsvin the [rival query](../id-landmatch-plan.md), @sergey-nechaev and @lemonleks the exclusion list. Aggregate counts only. No individual clicks, coda times or listener outcomes used.
+
+## Review check
+
+The original intact-list criterion compares 173 to 173 correct. Under the reading that intact neighbours must also keep their links during deletion, the rule fails. One lost link and a substitution in one trial count as two errors. The total is neither a count of affected animals nor an error probability. The substitution reduction is 11.93 percentage points (date bootstrap 95% interval 0.81 to 22.46). Including neighbour losses gives 9.66 fewer errors per 100 trials (−1.33 to 21.77). We resample all eight contributing dates with replacement, enumerating count vectors with multinomial weights and pooling counts within each draw. Three dates favour joint matching on substitutions and five tie (one-sided sign probability 1/8). All training rows in a retained track share its weight, including those outside the final offers. The reviewer reports 177 common decisions using offers only, still 28 versus seven substitutions, and 21 versus nine or 18 versus 14 moving the 5 November split by one day. These are exploratory checks of a small, reused sample.
+
+From the repository root run `python -I -B experiments/minute-matching/review.py` and compare with [review.txt](review.txt).
