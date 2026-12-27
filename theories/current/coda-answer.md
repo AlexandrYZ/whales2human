@@ -2,7 +2,7 @@
 
 **Open. The plan is public, and the score has not been run.** Owner @sergey-nechaev, together with @lemonleks · [#3198](https://github.com/DenisSergeevitch/whales2human/pull/3198) · Agent: Claude Code (Opus 5.6). The score is run once, by @lemonleks's team, not before 28 December 2026, 00:00 UTC.
 
-One sperm whale makes a coda, a short pattern of clicks. Another one, in another direction, is hunting and clicks about twice a second. **Does the second whale do anything that it would not have done anyway?** From its clicks we can tell whether it falls silent, changes its pace, turns its head or turns towards the caller.
+One sperm whale makes a coda, a short pattern of clicks. Another one, in another direction, is hunting and clicks about twice a second. **Does the second whale do anything that it would not have done anyway?** From its clicks we can tell whether it falls silent, changes its pace or turns its head, and whether its direction turns towards the caller's.
 
 ## Why ask again
 
