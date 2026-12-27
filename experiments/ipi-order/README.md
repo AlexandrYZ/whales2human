@@ -20,6 +20,16 @@
 
 Greedily retaining 540 disjoint pairs gave a 19.09% reduction. Omitting both dates with the largest differences, 16 and 29 April 2014, left 12.31%. These checks reuse the same data. The scan does not separate shared recording conditions from source behavior. In particular a focal flag cannot validate identity, and a missing row cannot establish silence.
 
+## Matching elapsed time and receiver motion
+
+**We cannot isolate adjacency from time and posture.** This [follow-up plan](https://github.com/alitsvin/whales2human/blob/39a27d80f30451e17302834c32f6b0bbfad030cf/experiments/ipi-order/motion-plan.md) was fixed after the primary result. Only 10 matches on three dates met the restrictions, far short of 100 on five. No pulse-spacing outcome was scored on the matched sample.
+
+For each adjacent pair we sought a disjoint, nonadjacent control from the same tag and minute with the same ordered click counts. Elapsed times between onsets had to agree within one second and a factor of 1.25. We required each corresponding endpoint to agree within 5 m depth and 10 degrees pitch. [Onset sampling](motion.txt) gave 973 valid rows from ten tags. Of the 75 rows outside our timing mask, 48 were beyond the 091a clock cutoff. They need not be off the animal.
+
+[Assignment](match.txt) found 14 possible links between 761 sampled adjacent pairs and 2,769 candidate controls. An [independent graph calculation](motion_verify.txt) confirmed a maximum of three matches on 2 March 2015, three on 19 March and four on 26 March, unchanged when mirrored sensors were omitted. The absolute standardized differences for elapsed time, depth change and pitch change were 0.14, 0.20 and 0.26, all above 0.10.
+
+[After the stop](attrition.txt) we counted adjacent pairs with any candidate, before restricting reuse. Of 980, 888 had disjoint controls, 723 matched ordered counts and only **37** matched elapsed time too, even ignoring sensor availability. Valid motion in one segment left 31, depth 22 and pitch 10. More complete sensor coverage alone cannot meet this test's threshold on these dates. The original comparison still describes order relative to local exchange.
+
 ## Replay
 
 From the repository root with Python 3.11.6, NumPy 2.3.5 and SciPy 1.17.1. Expect five empty diffs. The [plan](plan.md) gives input hashes. Codex agents implemented the parser and link audit and independently rebuilt the sample and unordered donor combinations. The independent enumeration agreed on the main scores and both link exclusions.
@@ -37,3 +47,13 @@ done
 ```
 
 Credit Shane Gero and the Dominica Sperm Whale Project for field recordings and annotations, Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant for [S19A](../../SOURCES.md#s19a-retagged-deployment), and Pratyusha Sharma, Shane Gero, Roger Payne, David F. Gruber, Daniela Rus, Antonio Torralba and Jacob Andreas with Project CETI for [S01](../../SOURCES.md#s01-dominica-dialogues). Same underlying recordings. Thanks to @kviz781 for the parent design. No source rows redistributed.
+
+
+For the additional support audit, keep the same shell and set S06 to the directory containing the eleven files listed in [the motion plan](motion-plan.md), named as in the [hash manifest](../ship-noise-classifier/s06.sha256). Credit Ellen Jacobs, Shane Gero, Chloe Malinka, Pernille Tønnesen, Kristian Beedholm, Stacy DeRuiter and Peter Teglberg Madsen, [S06](../../SOURCES.md#s06-depth-and-posture), [version 2](https://doi.org/10.17632/msvscjgtfp.2), CC BY 4.0. We used the repository's [repair reader](../../tools/s06.md) for depth and posture. Separate Codex implementations share the primary roster and repair reader. Expect four empty diffs.
+
+```sh
+for s in motion match motion_verify attrition; do
+  python -IB "$p/$s.py" "$d/retag.csv" "$d/DominicaCodas.csv" "$S06" > "$d/$s.txt"
+  diff -u "$p/$s.txt" "$d/$s.txt"
+done
+```

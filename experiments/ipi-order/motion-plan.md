@@ -9,3 +9,7 @@ For each primary movable adjacent pair take candidate controls in the same tag-d
 Before scoring require ≥100 matches across ≥5 dates and absolute standardized mean differences ≤0.10 on elapsed seconds, absolute depth change, absolute pitch change and each endpoint's number of valid IPI measurements. Pool matched pairs, divide mean differences by square root of average population variance, equal constants give zero and unequal constants infinity. Report eligibility losses and balance even on failure. Stop without matched IPI outcomes if any gate fails.
 
 Otherwise on matched edges compare observed absolute mean-IPI change against both the matched control and original local expectation. Require ≥5% reduction relative to controls, positive control minus observed after each date omission. Average pairs per tag, tags per date, then dates equally. Repeat excluding mirrored tags as sensitivity. No relaxation on failure.
+
+## After the support stop
+
+Diagnose attrition only. Count adjacent edges with at least one potential control after successively requiring disjoint nonadjacent pairs from the same minute with continuous P1 edges, matching ordered count, matching elapsed time, valid motion and a shared segment, matching depth and then pitch. The count before the sensor requirement is an upper bound even with more complete motion coverage. Do not compare IPI outcomes at any stage.

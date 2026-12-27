@@ -288,7 +288,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-26 · @weals-theater · [#3379](https://github.com/DenisSergeevitch/whales2human/pull/3379) · No discovery changed. [Smooth one-source examples](theories/current/smooth-source.md) fit selected marks with missing rays on a reused date. They leave caller counts open.
 
-2026-12-27 · @alitsvin with Codex · [#4095](https://github.com/DenisSergeevitch/whales2human/pull/4095) · No discovery changed. [T-4095](experiments/ipi-order/README.md) Adjacent mean pulse spacings differed by 40.63 microseconds against 50.24 under local exchange on 980 pairs over 13 dates. The recording channel and source remain confounded.
+2026-12-27 · @alitsvin with Codex · [#4095](https://github.com/DenisSergeevitch/whales2human/pull/4095) · No discovery changed. [T-4095](experiments/ipi-order/README.md) Adjacent mean pulse spacings differed by 40.63 microseconds against 50.24 under local exchange on 980 pairs over 13 dates. The recording channel and source remain confounded. A separate time and posture comparison lacked support.
 
 2026-12-27 · @alitsvin · [#3736](https://github.com/DenisSergeevitch/whales2human/pull/3736) · No discovery changed. [T-3321](experiments/ipi-trace/README.md) found no stable advantage of centred pulse order across date omissions. Time-linked events do not establish caller identity. [Opening agreement](experiments/ipi-trace/prefix.md) persisted after removing the reference.
 
