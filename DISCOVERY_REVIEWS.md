@@ -187,6 +187,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-25 in [#2906](https://github.com/DenisSergeevitch/whales2human/pull/2906). No discovery changed and the progress bar is unchanged. Added the failed prediction [Before a gale](theories/failed/before-gale.md): the planned vote over two records of the Gulf does not show fewer sperm whales in the three days before a gale. The two records disagree and the cause is open.*
 
+2026-12-27 · @eugeneasib with OpenAI Codex · [#3835](https://github.com/DenisSergeevitch/whales2human/pull/3835) · No discovery changed. [T-3835 · How often does the BLE label window end while audio continues?](theories/current/ble-label-coverage.md) The one-third fraction is set by the sampling design. Label expiry does not establish silence or reveal how many animals continued. HEAR stays at 3/4.
+
 2026-12-26 · [#3422](https://github.com/DenisSergeevitch/whales2human/pull/3422) · @eugeneasib with OpenAI Codex · No discovery changed. This is a two-file comparison on one known departure. It cannot establish a continuing orientation or identify a direct path. [T-3422 evidence](theories/current/ble-departure-heading.md).
 
 2026-12-25 · @loglapa · [#2913](https://github.com/DenisSergeevitch/whales2human/pull/2913) · No discovery changed. T-2913 · [Spacing at fixed sequence position](theories/failed/paired-spacing.md) lost to always adjusting. No progress check changed.

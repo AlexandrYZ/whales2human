@@ -2098,6 +2098,10 @@ CSV lines, ticks, flags, burst, depth run and direction, histories,
 forecasts, outcome and errors. The post hoc coverage check should
 report 52, 54, 27, 30 and 48 usable windows and 12 complete cases.
 
+## T-3835 · How often does the BLE label window end while audio continues?
+
+[Plan](ble-label-coverage/plan.md) · [Replay](ble-label-coverage/README.md) · [Result](../theories/current/ble-label-coverage.md)
+
 ## T-2728 · Joint cue controls
 
 [Result](../theories/current/joint-cue-controls.md) · [Plan](joint-cue-controls/plan.md) · [Inputs and commands](joint-cue-controls/README.md#replay)
