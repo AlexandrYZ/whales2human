@@ -40,7 +40,7 @@ python3 -I "$E/result.py" "$OUT/refits.csv"
 python3 -I "$E/explain.py" "$TABLES" "$OUT/detector"
 ```
 
-The first command checks nine boundary examples. [screen.py](screen.py) can also write a private `--cases NEW_CSV` for every screened opportunity. [refit.py](refit.py) recomputes the full detector, compares all unedited labels up to a bijection, and changes only membership in the post-deletion comparison. It keeps one original start and direction per case, using a separate deletion each time. File numbers for `--first` and `--last` are one-based and inclusive. `--work` is optional and writes intermediates locally for the [secondary trace](explain.txt). Only load intermediates you produced. Optional `python3 -I "$E/figure.py"` redraws [interval.png](interval.png) with Matplotlib 3.11.2.
+The first command checks ten boundary examples. [screen.py](screen.py) can also write a private `--cases NEW_CSV` for every screened opportunity. [refit.py](refit.py) recomputes the full detector, compares all unedited labels up to a bijection, and changes only membership in the post-deletion comparison. It keeps one original start and direction per case, using a separate deletion each time. File numbers for `--first` and `--last` are one-based and inclusive. `--work` is optional and writes intermediates locally for the [secondary trace](explain.txt). Only load intermediates you produced. Optional `python3 -I "$E/figure.py"` redraws [interval.png](interval.png) with Matplotlib 3.11.2.
 
 ## Independent verification
 
@@ -51,3 +51,16 @@ One repeat of the secondary trace emitted an invalid-value warning in the tracke
 ## Checks added after review
 
 Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3988#issuecomment-8122956853), run `python3 -I experiments/redraw-tracks/conditional.py` for [the additional output](conditional.txt). Within each original outcome, condition on its draw size and invert the same exact sampling distribution. The direction-specific upper endpoints are separate one-sided bounds. The upper bound on total losses follows from bounding additions alone. The comparisons were chosen after scoring. The original rules and outputs are unchanged.
+
+
+## All candidates inside the sampled files
+
+The [extra check](file-plan.md) used the same 46 detector matrices. With only the standard library, run `python3 -I experiments/redraw-tracks/files.py` to read the [file totals](file-results.csv) and the [histogram of file sizes and losses](file-counts.csv) and reproduce [files.txt](files.txt). To regenerate from the local detector matrices created above, use a new folder under OUT.
+
+```sh
+mkdir "$OUT/all-candidates"
+python3 -I "$E/screen.py" "$TABLES" --draw "$OUT/draw-check.csv" --cases "$OUT/cases.csv"
+python3 -I "$E/files.py" --tables "$TABLES" --cases "$OUT/cases.csv" --work "$OUT/detector" --output "$OUT/all-candidates"
+```
+
+The 214 decisions were independently checked. The tracker's numerical warning also appeared here. All input directions and products in 3,929 instrumented calls were finite. Using the other dot product described above changed 252 of 258,683,026 angular comparisons, with the same final file table. Two calculations of the bound on reversals agreed. Maximizing losses within the remaining 218 positions allowed 168 further losses. The reverse calculation, minimizing the number of positions for 169 further losses, needed 219. Adding the two observed reversals gives 170.

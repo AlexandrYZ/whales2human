@@ -7,6 +7,7 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from screen import Marks, thin, gap, vote, qualify, directions, measurement, sample
 from result import upper, changed
+from files import capacity_bound
 from refit import partition, marked
 
 
@@ -69,6 +70,14 @@ class Checks(unittest.TestCase):
         a=sample(fake)
         self.assertEqual(a,sample(fake[::-1]))
         self.assertEqual(len({r['index'] for r in a}),48)
+
+    def test_capacity(self):
+        files=[(1,1),(2,0),(3,2),(3,2),(6,6),(9,4)]
+        from collections import Counter
+        for cost in range(25):
+            exact=max(sum(l for m,l in choice) for n in range(7)
+                      for choice in combinations(files,n) if sum(m for m,l in choice)<=cost)
+            self.assertEqual(capacity_bound(Counter(files),cost),exact)
 
     def test_upper_bound(self):
         for size in range(1,10):

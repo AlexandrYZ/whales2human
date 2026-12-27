@@ -45,6 +45,12 @@ Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2huma
 
 Weighting the two sample rates by their respective class sizes gives **about 427 joint losses after refitting, 9.81% of all 4,347**, compared with 389 (8.95%) with frozen labels. A conservative one-sided 95% upper bound on the refitted total is 389 + 168 = 557 (12.81%), allowing no reversals. The estimate is not a count from refitting all 1,890 cases. Expanding the overall net change without conditioning on class sizes would give about 428. This is a [post-score split](../../experiments/redraw-tracks/conditional.txt) of the original sample.
 
+### Two reversals in the same files outside the draw
+
+After review we checked [the other candidates in the 46 files](../../experiments/redraw-tracks/file-plan.md) without obtaining any more sound. The original draw of 48 included only eight frozen losses. The **166 other cases** in those files included 34 more frozen losses. **Two of those 34 returned to retention** when redrawing the tracks. Both occurred at Jacksonville, on 9 November 2018 at second 390 of the 00:21:04 UTC file and 22 April 2019 at second 180 of the 23:41:04 UTC file. Eight further cases changed the other way.
+
+These 214 cases are not a simple random sample. A file with many possible cases had more chances to enter. Weighting sampled files by the inverse of their inclusion probabilities gives about **438 losses** after refitting, with one file alone contributing 16.55 estimated additions. A conservative file-based upper count of 170 reversals is *looser* than 120 above. More cases in the same files showed the phenomenon in both directions without settling its size. [Counts and weights](../../experiments/redraw-tracks/files.txt)
+
 ## What else changed?
 
 [After scoring](../../experiments/redraw-tracks/after.md) we checked the membership of the counts. Nine windows changed which surviving marks counted. Across those interventions 13 marks entered and four left. The earlier vote count changed in seven windows. Two refits changed the number of tracks, neither of them the switching case. Eleven edits changed some echo labels in the tracker. Freezing its echo exclusions gave the same single switch.
