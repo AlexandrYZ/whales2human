@@ -4,6 +4,8 @@
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
+2026-12-27 · @loglapa · [#3611](https://github.com/DenisSergeevitch/whales2human/pull/3611) · No discovery changed. T-3611 · [Placement of intervening clicks](theories/failed/paired-lateweight.md) lost to counting starts on reused dates. No progress check changed.
+
 2026-12-27 · @loglapa · [#3622](https://github.com/DenisSergeevitch/whales2human/pull/3622) · No discovery changed. T-3622 · [Spacing of intervening clicks](theories/failed/paired-gapbalance.md) lost to counting starts on reused dates. No progress check changed.
 
 2026-12-27 · @loglapa · [#3636](https://github.com/DenisSergeevitch/whales2human/pull/3636) · No discovery changed. T-3636 · [Intervening call boundaries](theories/failed/paired-rowreset.md) lost to counting starts on reused dates. No progress check changed.

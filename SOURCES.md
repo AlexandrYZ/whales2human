@@ -14,6 +14,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-26 | @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) | T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3572A](#s3572a-tag-archive-check) checks availability. |
 | 2026-12-27 | @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) | T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3597A](#s3597a-gulf-of-mexico-recording-search) checks availability. |
 | 2026-12-27 | @loglapa · [#3733](https://github.com/DenisSergeevitch/whales2human/pull/3733) | T-3733 · [Movement donors](theories/failed/motion-donor.md) | DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) annotations (terms unclear, link only) and Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure (CC BY 4.0), six tags on dates reused from #3688. Videsen et al. [S-VID](#s-vid-rhythm-of-slow-clicks) and Curé et al. [S2652C](#s2652c-scores-of-reactions-to-sonar) for availability only. |
+| 2026-12-27 | @loglapa · [#3611](https://github.com/DenisSergeevitch/whales2human/pull/3611) | T-3611 · [Placement of intervening clicks](theories/failed/paired-lateweight.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and clicks and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired pressure on six 2015 tags at ledger hashes and terms. [S3611A](#s3611a-recording-search) for availability. |
 | 2026-12-27 | @loglapa · [#3677](https://github.com/DenisSergeevitch/whales2human/pull/3677) | T-3677 · [Training-date agreement](theories/failed/paired-transfer.md) | Reuse DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) for matched timings and Jacobs et al. [S06](#s06-depth-and-posture) v2 repaired pressure on six 2015 tags at ledger hashes and terms. Recheck [S147C](#s147c-logger) for paired data only. |
 | 2026-12-27 | @loglapa · [#3678](https://github.com/DenisSergeevitch/whales2human/pull/3678) | T-3678 · [One call at a time](theories/failed/call-influence.md) | Rebuild [#3636](https://github.com/DenisSergeevitch/whales2human/pull/3636) using DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure, six tags under ledger hashes and terms. Rechecked [S-AZORES-ECHO](#s-azores-echo-surface-returns-and-pressure) metadata only. |
 | 2026-12-27 | @loglapa · [#3622](https://github.com/DenisSergeevitch/whales2human/pull/3622) | T-3622 · [Spacing of intervening clicks](theories/failed/paired-gapbalance.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and clicks and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired pressure on six 2015 tags at ledger hashes and terms. [S3622A](#s3622a-recording-search) for availability. |
@@ -13945,3 +13946,25 @@ For [T-3356](discoveries/whales-with-the-tide.md), fetched on 26 December 2026. 
 
 - **Used:** 194 daily files from `https://coast.noaa.gov/htdata/CMSP/AISDataHandler/`: every day from 1 June to 30 September 2022, and every third day from 1 June on of the same months of 2023 and 2024. Of 2024 ten of these files, all in June, were not there. From them the ships that passed the recorders of [S-AEON](#s-aeon-aeon-recordings) at the Northeast Channel.
 - **Kept here:** only where north is, [first](experiments/tide-north/north.txt) and [with more dates of 2022](experiments/tide-north/north-2022.txt). The program that finds it from the ships, and the positions relative to the recorders, are part of [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158).
+
+## S3611A Recording search
+
+27 December 2026. Hugging Face Hub, dataset file inventories only.
+No recordings reused from this search. Public metadata, underlying
+terms left with each repository. Query /api/datasets with limit 100
+and search DSWP, sperm whale, sperm-whale, physeter and dtag. Only
+DSWP returned matches. Compare sibling filenames via /api/datasets/{id}.
+
+- [orrp, DSWP](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be)
+  and [MoralityEQ, DSWP](https://huggingface.co/datasets/MoralityEQ/DSWP/tree/67e6eca484cf7a56518506e293f75bc1aafdba08)
+  share the same list of 1,501 WAV names, README and Git attributes.
+  No depth file listed. No inference of identical audio or new dates.
+- [Third name match](https://huggingface.co/datasets/yrewhtwejhtw/ds_wpxvvffj2z/tree/a33587184edeeebc883b75b1c33a9a6407a2afc7)
+  lists one training parquet and Git attributes. Relevance unresolved.
+- Rechecked [Martín López et al. (2021), Overall dynamic body acceleration](https://doi.org/10.5061/dryad.ns1rn8prc)
+  from [#3607](https://github.com/DenisSergeevitch/whales2human/pull/3607).
+  Dryad version 144413, file 1091209. The API and landing page downloads
+  returned HTTP 401 and 403 respectively. Contents remain unverified.
+
+None of these listings verifies simultaneous continuous sound and depth,
+identified callers and direct arrivals on paired tags across dives.
