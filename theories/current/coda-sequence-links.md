@@ -186,3 +186,5 @@ These tests identify no emitter, echo path, hearing or behavior.
 A [separate close-competitor check](../../experiments/id-linklag/near.md) used the #3643 clock fits without the chain constraint. Requiring four marks rejected all substitutes after removal but recovered only 26/33 close cases from B, below 80%.
 
 [Single-click deletion](../../experiments/id-linklag/drop.md) · #3923 · Aligning the clock check to shared marks after losing the opening recovered 296/366 in both directions. The improvement missed the planned threshold on 1 April. Only 273 pairs survived every deletion.
+
+[Bilateral losses](../../experiments/id-linklag/both.md) · #3923 · When recorders lost different marks, three shared clicks recovered about 82% of listed links. Reciprocal uniqueness still issued three substitutes for one query after partner removal.
