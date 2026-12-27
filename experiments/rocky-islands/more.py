@@ -43,7 +43,7 @@ def courses(R, f):
 
 if __name__ == "__main__":
     R = load(sys.argv[1]); M = {k: recordings(R, k) for k, _ in NUMBERS}; U = list(M["all_db"])
-    print("1. EVERY PLACE, the angle taken out; in brackets the range of the middle if the recordings are drawn again"); P = sorted({u[0] for u in U}, key=lambda p: -np.median([v for u, v in M["all_db"].items() if u[0] == p]))
+    print("1. EVERY PLACE, the angle taken out; in brackets the range of the middle if the recordings are drawn again"); P = sorted({u[0] for u in U}, key=lambda p: (-np.median([v for u, v in M["all_db"].items() if u[0] == p]), p))
     for p in P:
         S = [u for u in U if u[0] == p]; print(f"{p:12s} {len({u[1] for u in S})} hydrophones {len(S):3d} recordings {sum(r['place'] == p for r in R):3d} whales   " + "   ".join(span([M[k][u] for u in S]) for k in M))
         for h in sorted({u[1] for u in S}): Q = [u for u in S if u[1] == h]; print(f"   {h:9s}              {len(Q):3d} recordings   " + "   ".join(span([M[k][u] for u in Q]) for k in M))

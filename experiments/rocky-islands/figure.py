@@ -28,7 +28,7 @@ def middles(R, k):
 
 def places(R, out):
     """A column for each hydrophone, side by side for each place."""
-    M = {k: middles(R, k) for k in ("all_db", "stretch")}; U = {k: units(R, k) for k in M}; order = sorted({p for p, _ in M["all_db"]}, key=lambda p: -np.median([np.median(v) for (q, _), v in M["all_db"].items() if q == p])); f, A = plt.subplots(2, 1, figsize=(12.4, 7.4), sharex=True, facecolor="white"); f.subplots_adjust(.062, .1, .99, .845, hspace=.1)
+    M = {k: middles(R, k) for k in ("all_db", "stretch")}; U = {k: units(R, k) for k in M}; order = sorted({p for p, _ in M["all_db"]}, key=lambda p: (-np.median([np.median(v) for (q, _), v in M["all_db"].items() if q == p]), p)); f, A = plt.subplots(2, 1, figsize=(12.4, 7.4), sharex=True, facecolor="white"); f.subplots_adjust(.062, .1, .99, .845, hspace=.1)
     for a, k in zip(A, M):
         x = 0; ticks = []
         for p in order:

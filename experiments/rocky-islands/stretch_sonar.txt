@@ -34,15 +34,15 @@
    known and new together, places                                    +0.19 (0.6646, 8)       +0.60 (0.1323, 8)
 
 2. RIGHT AT EACH RECORDER, with 3 recordings or more. Strength from the beams around it, on the scale of the places. Recorders of one place are neighbours, and at Saipan three have the same listed position: this is no count of separate cases
-   new recordings                                                    +0.02 (0.9513, 14)      +0.69 (0.0075, 14)
-   new recordings, beams within 100 m                                +0.24 (0.5095, 10)      +0.73 (0.0209, 10)
-      recorders of one place alone, in the same order as the sonar: what comes back 8 of 12 pairs, chance 0.240; the stretch 8 of 12 pairs, chance 0.250
+   new recordings                                                    +0.02 (0.9511, 14)      +0.69 (0.0077, 14)
+   new recordings, beams within 100 m                                +0.24 (0.5091, 10)      +0.73 (0.0213, 10)
+      recorders of one place alone, in the same order as the sonar: what comes back 8 of 12 pairs, chance 0.241; the stretch 8 of 12 pairs, chance 0.242
    known recordings                                                  -0.77 (0.0532, 7)       +0.50 (0.2516, 7)
    known recordings, beams within 100 m                              -0.81 (0.0722, 6)       +0.67 (0.1611, 6)
       recorders of one place alone, in the same order as the sonar: what comes back 2 of 2 pairs, chance 0.330; the stretch 0 of 2 pairs, chance 1.000
-   both together                                                     -0.12 (0.6471, 16)      +0.77 (0.0007, 16)
-   both together, beams within 100 m                                 -0.03 (0.9378, 12)      +0.82 (0.0019, 12)
-      recorders of one place alone, in the same order as the sonar: what comes back 9 of 13 pairs, chance 0.177; the stretch 8 of 13 pairs, chance 0.321
+   both together                                                     -0.12 (0.6477, 16)      +0.77 (0.0008, 16)
+   both together, beams within 100 m                                 -0.03 (0.9353, 12)      +0.82 (0.0019, 12)
+      recorders of one place alone, in the same order as the sonar: what comes back 9 of 13 pairs, chance 0.178; the stretch 8 of 13 pairs, chance 0.325
 
    place         recorder      recordings   sonar, dB   what comes back, dB   the stretch
    Kauai         kauai_a_05             4       -34.2                 -35.1          0.07
@@ -51,8 +51,8 @@
    PHR B south   phr_b_15               6       -31.3                 -13.3          0.47
    PHR B south   phr_b_12               9       -30.8                 -12.6          0.47
    PHR B north   phr_b_08              10       -26.5                 -17.6          0.66
-   Saipan        saipan_a_06            5       -26.3                 -27.0          0.36
    Saipan        saipan_a_05           11       -26.3                 -18.2          0.56
+   Saipan        saipan_a_06            5       -26.3                 -27.0          0.36
    Saipan        saipan_a_07            5       -26.3                 -12.2          0.38
    Saipan        saipan_a_03            6       -26.2                 -14.4          0.32
    PHR B north   phr_b_10               7       -26.0                 -22.3          0.50

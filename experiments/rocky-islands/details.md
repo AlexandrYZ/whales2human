@@ -44,9 +44,9 @@ What stands behind the [page](../../theories/current/rocky-islands.md) and would
 | Pearl and Hermes B, north | 716 | 08 | 2014 to 2015 | 10, 15 | -17.6 dB | .66 | yes |
 | Wake, east | 599 | 03, 04 | 2011 to 2012 | 10, 12 | -22.6 dB | .60 | yes |
 | Samoa | 965 | 01 | 2023 | 1, 1 | -26.6 dB | .01 | no |
-| Howland | 675 | 01 | 2017 | 1, 1 | -32.1 dB | .09 | no |
 | Kauai | 564 | 01 | 2010 | 1, 1 | -15.0 dB | .75 | no |
 | Kauai | 736 | 05 | 2016 to 2017 | 4, 4 | -35.1 dB | .07 | yes |
+| Howland | 675 | 01 | 2017 | 1, 1 | -32.1 dB | .09 | no |
 
 Every whale stands in [whales.csv](whales.csv), and in [counted.csv](counted.csv) with the reason if it does not count. Its minutes are in [minutes.csv](minutes.csv), its echo in steps of .05 ms in [courses.csv](courses.csv), every recording with its SHA-256 in [recordings.csv](recordings.csv).
 
@@ -143,7 +143,7 @@ Weakest ground first:
 - The plan had named this count without a vote and without a direction, and we held four numbers against the sonar: the two, the first return and the late energy.
 - Six sites are few. All ways of counting share these sites and one sonar, so they are no separate proofs. That holds for the known recordings, too.
 - With some ways of counting little is left of it, and nothing if the angle of the beams is not taken off.
-- **It does not work inside a place.** The same files give the strength right at each recorder ([sonar_spots.csv](sonar_spots.csv), one more look after the count, below). Of 12 pairs of recorders at one place 8 stand in the sonar's order, by lot it would be 6 (chance .25). So anything else in which the islands differ could be behind it.
+- **It does not work inside a place.** The same files give the strength right at each recorder ([sonar_spots.csv](sonar_spots.csv), one more look after the count, below). Of 12 pairs of recorders at one place 8 stand in the sonar's order, by lot it would be 6 (chance .24). So anything else in which the islands differ could be behind it.
 
 | Place | Recorder | Recordings | Sonar within 250 m | What comes back | The stretch |
 | --- | --- | ---: | ---: | ---: | ---: |

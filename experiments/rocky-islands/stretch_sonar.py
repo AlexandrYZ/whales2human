@@ -43,7 +43,7 @@ def strengths(T, slope, more, sites=True, only=None):
 
 def held(J, G):
     """Rank correlation and its chance to either side."""
-    s = sorted(set(J) & set(G), key=J.get)
+    s = sorted(set(J) & set(G), key=lambda q: (J[q], q))
     if len(s) < 4: return "too few"
     x, y = np.array([J[q] for q in s]), np.array([G[q] for q in s]); r, p = orders(x, y); return f"{r:+.2f} ({min(1., 2 * min(p, orders(x, -y)[1])):.4f}, {len(s)})"
 
@@ -59,7 +59,7 @@ def within(J, G, home):
     s = sorted(set(J) & set(G)); P = np.array([home[d] for d in s]); x, y = np.array([J[d] for d in s]), np.array([G[d] for d in s]); a, b = np.nonzero(np.triu((P[:, None] == P[None]) & (np.abs(x[:, None] - x[None]) > .01), 1)); same = lambda y: int(((x[a] - x[b]) * (y[a] - y[b]) > 0).sum()); rng = np.random.default_rng(3); more = 0
     for _ in range(TRIES):
         z = y.copy()
-        for q in set(P): k = np.nonzero(P == q)[0]; z[k] = y[rng.permutation(k)]
+        for q in sorted(set(P)): k = np.nonzero(P == q)[0]; z[k] = y[rng.permutation(k)]
         more += same(z) >= same(y)
     return f"{same(y)} of {len(a)} pairs, chance {(more + 1) / (TRIES + 1):.3f}"
 
@@ -83,7 +83,7 @@ def main(known, files, spots, counted, *others):
     print("  The known recordings of T-2959 (another sound, the same places and the same sonar)"); row(f"known recordings alone, sites with {RECORDINGS} or more", J, numbers(K, "site", RECORDINGS)); row(f"known recordings alone, places with {RECORDINGS} or more", P, numbers(K, "place", RECORDINGS)); row("known and new together, sites", J, numbers(R + K, "site", PLACE)); row("known and new together, places", P, numbers(R + K, "place", PLACE))
     home = {r["deployment"]: r["place"] for r in R + K}; print(f"\n2. RIGHT AT EACH RECORDER, with {RECORDINGS} recordings or more. Strength from the beams around it, on the scale of the places. Recorders of one place are neighbours, and at Saipan three have the same listed position: this is no count of separate cases"); t = table(spots); S = strengths(t, slope, more, False); u = strengths(table(spots, 100), slope, more, False)
     for name, Q in (("new recordings", R), ("known recordings", K), ("both together", R + K)): V = numbers(Q, "deployment", RECORDINGS); row(name, S, V); row(name + ", beams within 100 m", u, V); print("      recorders of one place alone, in the same order as the sonar: " + "; ".join(f"{n} {within(S, V[k], home)}" for k, n in NUMBERS))
-    V = numbers(R, "deployment", RECORDINGS); n = {d: len({r["recording"] for r in R if r["deployment"] == d}) for d in V["stretch"]}; m = {k: np.median(column(R, k)) for k, _ in NUMBERS}; print("\n   place         recorder      recordings   sonar, dB   what comes back, dB   the stretch"); [print(f"   {home[d]:12s}  {d:12s}  {n[d]:10d}   {S[d]:9.1f}   {V['all_db'][d] + m['all_db']:19.1f}   {V['stretch'][d] + m['stretch']:11.2f}") for d in sorted(set(S) & set(n), key=S.get)]
+    V = numbers(R, "deployment", RECORDINGS); n = {d: len({r["recording"] for r in R if r["deployment"] == d}) for d in V["stretch"]}; m = {k: np.median(column(R, k)) for k, _ in NUMBERS}; print("\n   place         recorder      recordings   sonar, dB   what comes back, dB   the stretch"); [print(f"   {home[d]:12s}  {d:12s}  {n[d]:10d}   {S[d]:9.1f}   {V['all_db'][d] + m['all_db']:19.1f}   {V['stretch'][d] + m['stretch']:11.2f}") for d in sorted(set(S) & set(n), key=lambda d: (S[d], d))]
 
 
 if __name__ == "__main__": lists(*sys.argv[2:]) if sys.argv[1] == "lists" else main(*sys.argv[1:])
