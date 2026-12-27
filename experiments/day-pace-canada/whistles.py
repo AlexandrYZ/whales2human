@@ -23,9 +23,22 @@ CLEAR = 2  # hours to which the 95% range may reach towards the other answer
 WEEKS, CHANCE, DRAWS = 15, 0.01, 4000
 FIRM = ("world time", "local time", "neither")
 DARK = 45  # ink of a mark
-FIGURES = {"dolphins, figure 60": (70, 1484, None, {}), "pilot whales, figure 55": (66, 1430, None, {})}  # page, width, columns of the months, 24 h and 0 h of each station: from the grid alone, before any mark is read
+FIGURES = {  # page, width, lines of the months from September 2015, 24 h and 0 h of each station: from the grid alone, before any mark was read
+    "dolphins, figure 60": (70, 1484, [164, 223, 283, 342, 402, 463, 519, 580, 638, 699, 757, 818, 875, 929, 986, 1040, 1097, 1153, 1204, 1261, 1315, 1372, 1426],
+                            dict(stn13=(131, 174), stn14=(190, 233), stn15=(367, 410), stn16=(841, 883), stn17=(604, 647), stn19=(426, 469))),
+    "pilot whales, figure 55": (66, 1430, [156, 212, 271, 327, 385, 444, 499, 557, 614, 672, 729, 787, 842, 895, 949, 1002, 1056, 1111, 1160, 1215, 1268, 1322, 1375],
+                                dict(stn13=(123, 164), stn14=(180, 221), stn15=(294, 336), stn16=(694, 736), stn17=(522, 565), stn19=(351, 393)))}
 ROWS = np.array([v for v in np.arange(1, 23.01, 0.5) if abs(v - 12) > 1])
 FIT = np.linalg.pinv(np.c_[np.ones(len(ROWS)), np.cos(2 * np.pi * ROWS / 24), np.sin(2 * np.pi * ROWS / 24)])
+
+
+def picture(report, page, width):
+    """Ink of the marks. The red lines, where a recorder was put out or taken in, are no marks."""
+    import pypdf
+
+    image = next(m.image for m in pypdf.PdfReader(report).pages[page - 1].images if m.image.size[0] == width and m.image.mode == "RGBA")
+    rgb = np.asarray(image.convert("RGB")).astype(float)
+    return np.where(np.ptp(rgb, axis=2) > 30, 0, 255 - rgb.mean(2))
 
 
 def late(day, east):
@@ -81,11 +94,9 @@ def weeks_of(ink, top, bottom, months, first, station):
 
 
 def clicks(report):
-    import pypdf
-
     import clock
 
-    ink = clock.picture(pypdf.PdfReader(report), 71, 1484)
+    ink = picture(report, 71, 1484)
     return {s: weeks_of(ink, top, bottom, clock.MONTHS, clock.FIRST, s) for s, (top, bottom, _) in clock.DOLPHIN.items()}
 
 
@@ -132,14 +143,10 @@ def power(report):
 
 
 def whistles(report, hours):
-    import pypdf
-
     import clock
 
     for species, (page, width, months, panels) in FIGURES.items():
-        if not panels:
-            sys.exit("the grid of the figures is not filled in")
-        ink = clock.picture(pypdf.PdfReader(report), page, width)
+        ink = picture(report, page, width)
         weeks = {s: weeks_of(ink, *panels[s], months, clock.FIRST, s) for s in SURE + ASKED}
         print(species)
         if not hours:
