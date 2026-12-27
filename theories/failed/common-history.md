@@ -7,6 +7,13 @@ only calls that could be paired across both lists reversed the result
 of [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842).
 Restoring the full lists for **that case alone** brought it back.
 
+**Post hoc check** ([@crimeacs with Claude Code](https://github.com/DenisSergeevitch/whales2human/pull/3860#issuecomment-8122935582)).
+Of 18,000 supported components, 6,045 went from a larger history effect on
+the original lists to a larger gap effect on common pairs. In 6,018 of those,
+restoring only the second March 19 case returned history to the lead. Compare
+gaps minus history for `original`, `common` and `restore1` at the planned
+1e-10 m tolerance. All components reuse the same windows.
+
 ## What changed?
 
 In one previously studied forecast (2729), we predict how far whale B
