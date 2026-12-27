@@ -1,0 +1,34 @@
+# T-4179 · Tempo elasticity of opening vs. closing gaps in Dominica 1+1+3 codas (S01) (Exploratory)
+
+- **Status:** **Exploratory descriptive pattern on reused `S01` data** (Stage 2; fixed-coda-type rhythm pattern met `p < 0.01` across `P1` and `G1`–`G4` incl. social-unit clustering; zero listener or next-move claim)
+- **PR:** [#4179](https://github.com/DenisSergeevitch/whales2human/pull/4179)
+- **Frozen plan:** [`experiments/s01-113-opening-vs-closing-elasticity/plan.md`](../../experiments/s01-113-opening-vs-closing-elasticity/plan.md) (committed in `5ae410ba1` before scoring)
+- **Scorer & stdlib verifier:** [`score.py`](../../experiments/s01-113-opening-vs-closing-elasticity/score.py) · [`check.py`](../../experiments/s01-113-opening-vs-closing-elasticity/check.py) (`CHECK_PASS max_diff=1.110e-16`)
+- **Dataset & earlier looks:** Reused `S01` (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`, 8,719 codas; Sharma et al. 2024, Project CETI / Dominica Sperm Whale Project). Earlier looks: W01, W04, T-2631, T-3074, T-4080–T-4084, T-4126–T-4130, T-4158–T-4162.
+
+## Plain-language summary
+
+Within `1+1+3` codas (`nClicks == 5`, 4 positive intervals `ICI1..ICI4`) in reused `S01`, does total coda duration (`Duration`) predict the opening-to-closing interval ratio `ln((ICI1 + ICI2) / (ICI3 + ICI4))` within each recording date (testing whether tempo rubato stretches opening pauses proportionally to the closing burst)? Across `60` qualifying dates (`3553` `1+1+3` codas), `P1` is **`0.3435`** (`49/60` positive dates, `p = 0.0001`, 95% CI `[0.2335, 0.4501]`). Guards: `G1` `0.4783` (`U=41`, `p=0.0001`), `G2` `0.5384` (`U=11`, `p=0.0037`), `G3` `0.3435` (`U=60`, `p=0.0001`), `G4` `0.3109` (`U=60`, `p=0.0001`). Outcome: **`Exploratory`**.
+
+## Observed results vs. pre-registered guards
+
+| Spec | Units | Codas | `mean_stat` | `p_val` | Pos units | 95% boot CI |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **`P1`** (All `1+1+3` codas with 4 positive ICIs (`>= 6` codas/date).) | 60 | 3553 | `0.3435` | `0.0001` | `49/60` | `[0.2335, 0.4501]` |
+| **`G1`** (High-sample dates only (`>= 15` codas/date).) | 41 | 3368 | `0.4783` | `0.0001` | `37/41` | `[0.3693, 0.5779]` |
+| **`G2`** (Clustered by social `Unit` (mean of date correlations per `Unit`, excluding empty/`UNK`).) | 11 | 3589 | `0.5384` | `0.0037` | `10/11` | `[0.3131, 0.7192]` |
+| **`G3`** (Trimmed duration `0.5 <= Duration <= 2.0` s (`>= 6` codas/date).) | 60 | 3553 | `0.3435` | `0.0001` | `49/60` | `[0.2278, 0.4556]` |
+| **`G4`** (Outcome replaced by `ln(ICI1 / ICI4)` (`>= 6` codas/date).) | 60 | 3553 | `0.3109` | `0.0001` | `47/60` | `[0.2061, 0.4067]` |
+
+## Strongest competing explanation & next decisive test
+
+- **Strongest competing explanation:** Individual caller idiosyncrasies or social-unit dialects (`Unit` clustering tested in `G2`), or non-linear minimum-ICI floor in the fast closing burst.
+- **Next decisive test:** Test opening-vs-closing elasticity within single known callers (`IDN`) on independent Caribbean encounters.
+
+## Reproduction
+
+```bash
+python3 -I experiments/s01-113-opening-vs-closing-elasticity/score.py --self-test
+python3 -I experiments/s01-113-opening-vs-closing-elasticity/score.py --data-dir "$D" --json-out "$D/t4179.json"
+python3 -I experiments/s01-113-opening-vs-closing-elasticity/check.py --data-dir "$D" --score-json "$D/t4179.json"
+```
