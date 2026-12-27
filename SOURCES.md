@@ -3556,6 +3556,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-27 | @codeproger · [#3657](https://github.com/DenisSergeevitch/whales2human/pull/3657) | [T-3657 · Water at Cape Hatteras](theories/current/hatteras-water.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), no recording read again: the [tables](tools/whale-minutes.md) of [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) and the north of [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158), both by @lemonleks, for four deployments at Hatteras. New: hourly currents of [S3657A](#s3657a-peach-moorings-off-cape-hatteras) and [S3657B](#s3657b-maracoos-surface-currents) as two small tables, and [S3657C](#s3657c-doppio-ocean-model) by a download program only. |
 | 2026-12-26 | @dKosarevsky · [#3658](https://github.com/DenisSergeevitch/whales2human/pull/3658) | [T02](theories/current/trio-metronome.md) | Reuse [S01](#s01-dominica-dialogues) on seven development tags. Weight feasible trio orders by earlier return intervals. |
 | 2026-12-27 | @ormeilu with OpenAI Codex · [#3685](https://github.com/DenisSergeevitch/whales2human/pull/3685) | T02 · [Earlier pulse spacing](theories/failed/prior-clarity.md) | Reuse [S19A](#s19a-retagged-deployment) times, gaps, role, bout, REC and first three pulse intervals for #1063 windows and sw061b. Measure background and click power on 38 [S07](#s07-wham-clips) stereo clips using #748's sequence join and [#914's hashes](experiments/stereo-caller-label.sha256). DSWP recordings, Assayag et al. annotations, Paradise et al. release. No source rows or audio redistributed. |
+| 2026-12-27 | @codeproger · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) | [T-NNNN · Recording leads, second look](theories/current/independent-recording-leads.md#update-27-december-2026-galápagos-dropped-one-weak-lead-added) | No external data used: no recording, film, plot or table was opened. Read as text: the thesis [S-GAL23](#s-gal23-galapagos-thesis), the paper and supplement of [S2BM](#s2bm-bombyx), and the field report added to [S300E](#s300e-virginia-pair). File names only: the folders in [S2BM](#s2bm-bombyx) and [S785F](#s785f-mauritius-availability). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -7691,6 +7692,10 @@ for access only. DataCite and Zenodo searches for `pm25_127a`
 and `HDRVAPm155` returned no records. This search does not rule
 out an archive under other identifiers.
 
+Read on 27 December 2026 for [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN): the program's
+[field report of 10 May 2026](https://www.navymarinespeciesmonitoring.us/blog/macrocephalus-mothers-day-tradition),
+posted 27 May. Text only. It tells of one tag and links no data.
+
 ## S2696V Virginia days in 2022 and 2024
 
 Amy Engelhaupt, Jessica M. Aschettino and Dan Engelhaupt, two earlier
@@ -10704,6 +10709,13 @@ at 1.83 m spacing. We tested whether two fixed directions and a slow
 receiver turn allow the measured delays in [fixed directions](theories/current/rotation.md).
 No audio or per-pulse table included.
 
+Added 27 December 2026 for [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN): [Table S1](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM3_ESM.pdf)
+of the supplement (p. 1, same SHA-256 as above) gives the minutes
+recorded and paused in each session. The authors' laboratory keeps
+a [folder](https://cian.lis-lab.fr/pub/BOMBYX/) with 213 plots of
+bearing tracks, 2015 to 2018, in one ZIP. We read only the file names.
+We saw no licence there. Do not use the plots before the terms are known.
+
 ## S1082B IWC-SORP Acoustic Trends Blue/Fin library
 **Brian S. Miller, The IWC-SORP/SOOS Acoustic Trends Working Group, Naysa Balcazar, Sharon Nieukirk, Emmanuelle C. Leroy, Meghan Aulich, Fannie W. Shabangu, Robert P. Dziak, Won Sang Lee, Jong Kuk Hong and colleagues** (Australian Antarctic Data Centre / IWC-SORP).
 - **Dataset:** [An annotated library of underwater acoustic recordings for testing and training automated algorithms for detecting Antarctic blue and fin whale sounds](https://data.aad.gov.au/metadata/records/fulldisplay/AcousticTrends_BlueFinLibrary) (`AcousticTrends_BlueFinLibrary`, DOI [10.26179/5E6056035C01B](https://doi.org/10.26179/5E6056035C01B), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Annotated `<150 Hz` underwater acoustic library spanning `11` Southern Ocean site-year combinations (`2005–2017`) with Antarctic blue whale, fin whale, and ambient noise annotations.
@@ -10931,6 +10943,10 @@ terms only. The [archived notice](https://web.archive.org/web/20250209053318/htt
 reserves the original audiovisual material to Longitude and LIS CIAN
 and requires separate permission from F. Sarano and H. Glotin.
 No recordings or estimates used.
+
+Checked again on 27 December 2026 for [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN): the 36 films are
+now in [this folder](https://cian.lis-lab.fr/pub/videosuppmat_SR2024/),
+under the same terms. We read the notice, the file names and the lengths. No film was watched.
 
 ## SM18 Mauritius enrollment
 
@@ -11775,6 +11791,10 @@ accessed 2026-12-22.
 ## S1575G Galapagos 2023 video and acoustic field season
 
 Ana Eguiguren, David Gaspard, Christine M. K. Clarke and Hal Whitehead (2026), [Inferring sperm whale sex and developmental stage using aerial photogrammetry](https://doi.org/10.1038/s41598-026-46248-9), *Scientific Reports* 16, 17744. Published article open-access CC BY-NC-ND 4.0; analysis repository [version `65fcd390a0476c181f17991c82c34234969246f6`](https://github.com/anaeguiguren/SpermWhale_SexAge_Drone_VSC/tree/65fcd390a0476c181f17991c82c34234969246f6), no repository license displayed. The original team collected and annotated the field data; credits include the 2023 crew and Charles Darwin Foundation (study contribution 2819). Author-named public data repository has flight and selected snapshot metadata. Inspected `Data/Processed_Data/id_unpooled_clean_processed.csv`, `Data/Callibration_Data/Drone_Flights_Summary_2023.csv`, complete recursive tree, author README and script `Scripts/06_Visualize_Peduncle_Dive_Patterns.R`; checked aggregate coverage only. Eguiguren, Belén Gutierrez-Munizaga, Luke Rendell, Elizabeth Zwamborn and Whitehead, [ECS 2025 abstract BE-29](https://www.europeancetaceansociety.eu/sites/default/files/36_ECS_Azores_abstractbook_2025.pdf#page=293); Meghan Oliver with supervisors Hal Whitehead and Ana Eguiguren, [Cameron Conference 2025 abstract](https://cdn.dal.ca/content/dam/dalhousie/pdf/faculty/science/biology/Past_Cameron_Conference_pdfs/39th%20CameronConference%20Program.pdf#page=33). Published methods and abstract context only. Treat 2023 studies as potentially overlapping, not independent datasets. No media or rows reproduced; no caller or independent recipient movement/clock verified, no behavior score. Seek permission and linked originals.
+
+## S-GAL23 Galapagos thesis
+
+**Ana Eguiguren** (December 2026), [Sperm Whale Social Ethology from an Aerial Perspective](https://hdl.handle.net/10222/86515), PhD thesis, Dalhousie University. © Ana Eguiguren. PDF of 327 pages, SHA-256 `1bcfc751cc7d46d4a43e4a4f140a7c7c084bb5708c47a2556c4e016f54ffce2b`. Read for how sound and film of the 2023 season were made: pp. 116, 195 and 196 (PDF pp. 142, 221 and 222). Two short quotations, no data, figures or tables. Same field season as [S1575G](#s1575g-galapagos-2023-video-and-acoustic-field-season), [S1645E](#s1645e-galapagos-group-behaviour) and [S03](#s03-galapagos-codas).
 
 ## S-GOC Gulf of California depth tags
 
