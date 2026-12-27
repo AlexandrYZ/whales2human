@@ -46,6 +46,14 @@ We repeated the primary subtraction after each separate exclusion from the [faul
 
 All differences are percentage points. The subset checks use the same observations. These estimates give no rate of missed clicks. The next test needs continuous audio from an independently checked receiver. Reviewers should mark sound and recording coverage without access to the dive phase or the two lists.
 
+## Equal weight for each UTC group
+
+The primary result gives every tag equal weight, but four UTC groups contain multiple tags. In a frozen [public-summary audit](../../experiments/transit-dive-boundaries/public-group-audit-plan.md), we instead gave each of the 23 date groups one vote. The adjusted difference fell from **+17.00 to +13.22 percentage points**. The multi-tag weighting therefore added 3.78 points, but it did not determine the direction or the planned decision.
+
+Nineteen groups were positive and four negative; the median was +8.25 points. Deleting any one group left +11.65 to +14.22 points. An exact one-sided sign-flip test over all 8,388,608 assignments gave 619 at least as large as observed (`p = 0.0000738`). The four multi-tag groups had adjusted differences of +8.25, +22.78, +36.17 and +47.72 points.
+
+The [float calculation and independent integer recount](../../experiments/transit-dive-boundaries/public-group-audit-results.txt) agreed within (7.11 	imes 10^{-15}) percentage points. Both use only the published group summaries pinned by Git blob `1ebe912a0219538752612a45de8be3960ac3ec37); they cannot verify individual gaps. This is a robustness check on the same recordings, not a new encounter or replication.
+
 ## Public arithmetic check
 
 Run this from the repository root with Python 3.12. It uses the 23 date summaries and the number of tags per group. It reproduces the means and deletion range without the external files.
