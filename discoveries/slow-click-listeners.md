@@ -35,7 +35,7 @@ The intervals draw whole weeks. In made-up reactions, one listener in ten fallin
 
 ## Do they swim to him?
 
-The recorder follows a whale only by direction. That is enough: a whale that swims straight at the caller drifts round the recorder towards the caller's side, whatever the distances. [A second plan](../experiments/slow-listeners/steer-plan.md) was made on 2023 and frozen before the other years were looked at.
+The recorder follows a whale only by direction. Swimming straight towards the caller would shift the bearing towards his side. A bearing can also drift that way while the whale continues on its earlier course. [A second plan](../experiments/slow-listeners/steer-plan.md) was made on 2023 and frozen before the other years were looked at.
 
 | | Score | Cases |
 | --- | ---: | ---: |
@@ -44,6 +44,8 @@ The recorder follows a whale only by direction. That is enough: a whale that swi
 | Whales of other days instead | -0.01 | |
 
 The [original noisy simulation](../experiments/slow-listeners/steer-noise.txt) assigned drift towards the caller to a random 20% of pairs across **the entire track**, including time before the call. The interval was above zero in 253 of 300 trials (84%). With the same draws and a change starting only at the first click, it was above zero in 108 (36%). At a 10% assignment the counts were 94 and 36. [T-3626](../theories/current/steering-onset.md) also checked the full decision and refitted paths. These rates depend on how the change is imposed. They cannot tell how many whales turned.
+
+An [exploratory check of later bearings](../theories/current/steering-onset.md#recorded-bearings) gave −0.002 (−0.161 to +0.166) on 195 pairs with at least four window centres after the click. In 122 all centres were already later. Only 31 pairs had four complete later windows and two complete earlier ones. Their change in drift was −0.060°/min (−0.270 to +0.123). Both directions remain plausible.
 
 ## Tried to break it
 

@@ -1,6 +1,6 @@
 # A whole-track score can miss a turn after a slow click
 
-[T-3626](https://github.com/DenisSergeevitch/whales2human/pull/3626) · @Serouce · 26 December 2026 · exploratory audit of [T-2038](../../discoveries/slow-click-listeners.md)
+[T-3626](https://github.com/DenisSergeevitch/whales2human/pull/3626) · @Serouce · 26 December 2026, updated 27 December · exploratory audit of [T-2038](../../discoveries/slow-click-listeners.md)
 
 **The measured score stands. Its timing matters.** The original
 simulation gave a positive interval in **253 of 300 trials** when
@@ -8,6 +8,11 @@ it imposed a drift towards the caller on a random fifth of pairs.
 With the same draws, starting the change at the first recorded
 slow click gave **108 of 300**. Neither rate tells us how many
 whales turned.
+
+[What if we fit only the later bearings?](#what-if-we-fit-only-the-later-bearings)
+The recorded direction is close to zero, with wide uncertainty.
+Selecting tracks with enough coverage helps the simulation. The gain
+from refitting them depends on how the turn is defined.
 
 [First plan](../../experiments/steering-onset/plan.md) · [Replay and limitations](../../experiments/steering-onset/README.md) · [Slow-click guide](slow-click-summary.md)
 
@@ -74,6 +79,94 @@ at onset. Forcing 71 specifically *opposing* drifts to reverse gave
 uses hindsight. There is no universal detection rate for “one fifth
 react”. None of these simulations reruns click detection or track
 formation.
+
+## What if we fit only the later bearings?
+
+The [comment on behalf of @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/3626#issuecomment-8107690605)
+proposed keeping pairs with at least four bearing-window centres
+strictly after the first slow click. We recover the same 195 pairs
+on 173 local tracks, 150 bouts, 133 files, 79 dates and 40 weeks.
+Of the other 161 pairs, 102 have no later centre and 23, 14 and 22
+have just one, two and three. This is a selection made after the fact.
+
+### Recorded bearings
+
+A positive score means drift towards the caller's side. We fit a
+line to each later series and use the same normalized score as before.
+The intervals resample whole weeks. The last column compares the
+score to fits from similar bearings on other days.
+
+| Time span | Pairs | Score | 95% interval | Other-day p |
+| --- | ---: | ---: | ---: | ---: |
+| Whole track on the selected pairs | 195 | −0.012 | −0.199 to +0.182 | — |
+| Four or more later centres | 195 | **−0.002** | **−0.161 to +0.166** | 0.903 |
+| Four or more complete later windows | 175 | −0.021 | −0.186 to +0.161 | 0.687 |
+
+In 102 of the 195 pairs the first retained 60-second window overlaps
+the sound's onset. In 16 the last extends past the reported file end.
+The stricter row uses only windows fully inside the later recording,
+allowing for onset rounding. The two seasons give +0.049 and −0.054
+under the centre rule. Dropping one week at a time gives −0.030 to
++0.027. The planned evidence for a direction is absent.
+
+**Drifting after a sound and changing course at it are different
+questions.** In 122 of 195 pairs all centres already follow the click.
+Only 31 of the 175 stricter cases have two complete earlier windows too.
+On those 28 tracks in 19 weeks the mean change towards the caller
+was −0.060°/min (−0.270 to +0.123). That leaves both signs open.
+[T-2570](https://github.com/DenisSergeevitch/whales2human/pull/2570)
+uses a different before/after sample and horizon.
+[Plan](../../experiments/steering-onset/after-plan.md) ·
+[Counts](../../experiments/steering-onset/after.txt) ·
+[Recount](../../experiments/steering-onset/check_after.txt).
+
+### Why the simulation looks more sensitive
+
+In 1,000 new trials with 20% assigned a change at the first click,
+the original timed calculation gave **340** positive intervals.
+Just restricting it to the 195 pairs raised that to **510**. Scoring
+the later fits in their own units gave **631**, close to the review's
+63%. We got 31 at zero assignment and 899 at 30% (review about 4%
+and 92%). Our random draws and noise convention are explicit in the
+plan. Requiring separation from other days too gave 563 at 20%.
+
+Shorter fits can have different errors. A change measured in units
+of that error can therefore mean a different angular change. The
+primary test put the **same** change in degrees per minute into each
+pair of paths and refitted both. The whole fit detected 538 and
+the later fit 514. Only the later fit detected 84, only the whole
+fit 108. The difference was **−2.4 percentage points** (paired 95%
+simulation interval −5.1 to +0.3). It missed the planned ten-point
+gain. Keeping only the earliest qualifying bout on each track gave
+517 versus 471. The complete-window comparison gave 538 versus 485.
+
+Could taking the change from the whole fit favour it? We then
+[defined the target both ways](../../experiments/steering-onset/cross-plan.md).
+Here we cap the starting standardized magnitude at three.
+Each row gives both fits the same change on the same 195 pairs.
+
+| Target based on | Whole fit | Later fit | Later minus whole, percentage points |
+| --- | ---: | ---: | ---: |
+| Whole fit | 507 | 468 | −3.9 (−6.5 to −1.3) |
+| Later fit | 551 | 631 | +8.0 (+5.5 to +10.5) |
+
+The 122 pairs with all centres later receive identical changes under
+either definition. In the other 73, the median absolute change imposed
+rises from **0.152 to 0.235°/min**. The chosen target reverses the
+apparent advantage.
+
+Finally, take one pair per track and randomize sides together within
+a file. Add a fixed 0.5°/min towards that side on a random fifth of
+tracks, independent of fitted errors. The counts are **815 versus
+810** (difference −0.5 points, −2.7 to +1.7). At 0.25°/min they are
+470 versus 457. [These trials](../../experiments/steering-onset/cross.txt)
+hold track detection fixed. They describe particular imposed movements.
+They cannot give the fraction of whales that responded.
+
+On new recordings, specify the angular change and duration in advance,
+require coverage on both sides of a plausible arrival and follow the
+same individual even through silence. Compare its earlier motion and
+conditions shared with the caller.
 
 ## An exact ambiguity
 

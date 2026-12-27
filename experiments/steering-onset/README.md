@@ -18,6 +18,9 @@ python3 -I decisions.py "$D"
 python3 -I stress.py "$D"
 python3 -I verify.py "$D"
 python3 -I mirror.py "$D"
+python3 -I after.py "$D"
+python3 -I check_after.py "$D"
+python3 -I cross.py "$D"
 ~~~
 
 The second command stages eight published summaries, checking [all SHA-256 digests](inputs.sha256). For a standalone copy add `--download` to that command to allow missing tables from [the pinned GitHub revision](https://github.com/DenisSergeevitch/whales2human/tree/4f5ad7db28040a5a0b0ba26a8a57b484b000c187/experiments). Existing destination files must match. Individual decisions, pairs and date breakdowns go to decisions.csv, cases.csv and dates.csv in D. Different files at those paths stop the replay. No command modifies the source tables.
@@ -37,6 +40,8 @@ separately. Short hashes in the plans are from that local history.
 | Availability | [e344e0292](https://github.com/Serouce/whales2human/blob/e344e0292dce2832089873dce600bd698d5bbb5e/experiments/steering-onset/decision-plan.md) | After the two-criterion result |
 | Mirror | [88675e555](https://github.com/Serouce/whales2human/blob/88675e555939c91436443c23e96bfc34970dfa32/experiments/steering-onset/mirror-plan.md) | After seeing the simulation and coverage counts |
 | Model checks | [5e54a2883](https://github.com/Serouce/whales2human/blob/5e54a288391b3a1272c25e056e715a0fc99f1c17/experiments/steering-onset/stress-plan.md) | After the coverage result |
+| Four later centres | [4955e7cc1](https://github.com/Serouce/whales2human/blob/4955e7cc1b569f7d02c377eece2c45ee3e3f38a5/experiments/steering-onset/after-plan.md) | After the review's counts and simulated rates, before our observed later score and matched tests |
+| Both target scales | [043659e89](https://github.com/Serouce/whales2human/blob/043659e892beecb2675567207e3e7e98e0f1a155/experiments/steering-onset/cross-plan.md) | After seeing the paired 538 and 514, before crossing the targets or imposing fixed increments |
 
 GPT-6.3 Astra designed the simulations and wrote the separate
 [recount](verify.py). Codex reviewed the original program, replayed
@@ -109,6 +114,43 @@ passed both the sign and step checks. Of those, 29 increases become
 decreases and 27 decreases become increases. With the most represented
 week removed there are 50. This conditional construction does not
 recreate the beam assignment in [far.py](../adeon/far.py).
+
+## 27 December follow-up on later bearings
+
+The [suggestion on behalf of @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/3626#issuecomment-8107690605)
+gave the case counts and approximate interval rates. The exact draws
+were unavailable. Codex wrote the [plan](after-plan.md), the post-click
+fits and a second implementation of their main tests. These analyses
+reuse the published tables. The original plans and outcomes stand.
+
+* Compare [after.py](after.py) with [after.txt](after.txt). G requires
+  four centres after the first slow click. H requires four complete
+  later windows in the file. Expect 195 pairs in G and 175 in H,
+  later scores −0.001757 and −0.020863. Only 31 pairs in H support
+  the additional earlier contrast. In the first run a two-point
+  earlier line had a slope but its unused error calculation divided
+  by zero. Computing just the raw slopes there removed the warning
+  with identical results. No case was dropped.
+* At 20% assignment expect 510 and 631 positive intervals on G when
+  using each fit's standardized units, then 538 and 514 under the
+  primary common angular change. Of 39,021 assigned pair-trials,
+  1,430 triggered a step or bearing warning. Restoring those to
+  baseline gave 507 and 466. Dropping the busiest week gave 526
+  and 513. All counts include 1,000 trials with zero invalid.
+  In `two gates` the first column uses 4,000 week draws. The next
+  four split all trials into towards, away, small and open.
+* [check_after.py](check_after.py) reconstructs the roster from the
+  [separate reader](verify.py), fits the observed path and a unit change
+  and checks whole-week intervals, other-day ranks and paired changes.
+  Compare with [check_after.txt](check_after.txt). The two counts
+  1,806 and 1,374 are numerators including the observed case.
+* [cross.py](cross.py) follows the [crossed comparison](cross-plan.md).
+  The first two rows of [cross.txt](cross.txt) switch the units used
+  to set a capped target. The last three use one assignment per
+  local track, common side flips by file and a fixed increment in
+  degrees per minute. They have no added noise. The two regression
+  methods check each imposed change. The uncertainty in hit differences
+  describes simulation draws on these files only.
 
 ## Observations
 
