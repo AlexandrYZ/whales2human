@@ -16,7 +16,11 @@ Moving the pause cutoff from 2.0 to 2.2 seconds on S19A alone sends us back to [
 
 ## Evidence on shared rhythm
 
+[An unusually close match](record-match.md) changed eight of 64 choices between two personal clocks. Both changes with a candidate next came on 2 March. Even selecting from the caller's available shapes after seeing the answer could only tie recency, 18/64. Compare against recency as well as pace in independent localized trios.
+
 [Ordered coda prefixes](paired-ordered-prefix.md) gave four jointly credited next-wearer marks in seven issued opportunities, all from one reused encounter. The ordered and sorted rules agreed on all seven. Check independent pairing and cue disagreement before scoring the forecast. @SeiOkami [#3194](https://github.com/DenisSergeevitch/whales2human/pull/3194).
+
+[Double-turn rhythm](double-turn-rhythm.md) compared retaining the earlier opening with the same forecast using both recent openings. Three strict and seven wider returns could distinguish the two. Earlier weighting increased loss, and both comparisons missed the sample floor. @SeiOkami with Codex · [#3244](https://github.com/DenisSergeevitch/whales2human/pull/3244).
 
 [Time to the next marked start](../failed/next-marked-start.md) tested 182 waits on seven reused dates. With both opening shapes included, the original gap order (123) ranked first of six, 13.5 ms ahead of 213. With only timing, activity and the order cost, 213 beat 123. Timing and activity alone missed by 2.389 s versus 2.449 s for the training median and 2.630 s for the full model. The clock lost its small edge over the median when cases had equal weight. These marks do not establish replies. @ivanbaluta [#3783](https://github.com/DenisSergeevitch/whales2human/pull/3783).
 
