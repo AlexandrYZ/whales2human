@@ -14702,6 +14702,8 @@ IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 
 ## Slow clicks beside another whale
 
+[T-3655 clock audit](trio-click-clock/README.md) checks depth and regular-click boundaries on the Norwegian trio.
+
 [T-3652 earlier movement](slow-depth-controls/README.md) checks every maximum assignment of age and depth controls.
 
 [T-3649 regular-click endings in Norway](slow-search-end/README.md) matches prior runs by elapsed time.

@@ -127,6 +127,8 @@
 
 2026-12-26 · @alitsvin · [#3639](https://github.com/DenisSergeevitch/whales2human/pull/3639) · No discovery changed. [T-1627](experiments/id-clockloss.md) tests synthetic offset recovery under missing clicks and changing delay. The [exploratory repair](experiments/id-clockflex.md) and [date transfer](experiments/id-clocktransfer.md) test artificial insertions only. The [endpoint extension](experiments/id-clockseven.md) failed the ambiguity control. No real alignment was revised.
 
+2026-12-27 - @TeaOwl - [#3655](https://github.com/DenisSergeevitch/whales2human/pull/3655) - No discovery changed. [T-3655 Norwegian click clock](theories/current/trio-click-clock.md) leaves cross-tag arrival unresolved. Progress unchanged.
+
 2026-12-25 · @crimeacs · [#3120](https://github.com/DenisSergeevitch/whales2human/pull/3120), replaces [#3036](https://github.com/DenisSergeevitch/whales2human/pull/3036) · No discovery changed and the progress bar is unchanged. [Table of calls off Dominica labelled as diving or not](experiments/dive-call-labels/README.md), from recordings already behind [W02](discoveries/dive.md) and [T-1947](theories/current/way-down.md).
 
 2026-12-26 · @SeiOkami · [#3219](https://github.com/DenisSergeevitch/whales2human/pull/3219) · No discovery changed. [T-3219](theories/current/galapagos-photo-unit-transport.md) found two comparable target days on reused Galápagos records, both using the same donor pair. The photo-ID transfer comparison fell short of its coverage floor. The progress bar is unchanged.

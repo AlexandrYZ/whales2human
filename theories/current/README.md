@@ -148,6 +148,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3452 · Thirteen of 72 serial joins of slow-only halves triggered a two-pace flag](yukusam-splits.md). Test simultaneous sources with independently measured directions and known coverage.
 
+[T-3655 Norwegian click clock](trio-click-clock.md) finds agreement at regular train ends despite a depth mismatch. Check the direct arrival on 199c.
+
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
 [T-3359 · Shared hunting clicks and strokes](caller-controls.md) has nine close comparisons, even with flexible timing. New pairs need verified arrivals and stroke times during comparable searches.
