@@ -11,6 +11,18 @@ from returns import EDGES, FIRST, N, group, reckon, say
 LIMITS = {.04: 1, .08: 2, .15: 3, .30: 4}
 
 
+def uneven(near, days, one, a, b):
+    """The line of reckon() takes a returned pair to weigh as much in the ratio as any other pair of its class. Codex asked on #4020 what a pair that weighs k times as much does.
+    Here the share of returns in a class comes from the two samples alone. Likeness of other whales for k from a quarter to four"""
+    n, o, q = (x[0] / x[0].sum() for x in (near, days, one))
+    r = (n[:FIRST].sum() - o[:FIRST].sum()) / (q[:FIRST].sum() - o[:FIRST].sum())
+    p, y, w = r * q / (r * q + (1 - r) * o), a[0] / b[0], b[0]
+    for k in (.25, .5, 1, 2, 4):
+        z = p * k / (p * k + 1 - p)
+        X = np.column_stack([1 - z, z])
+        yield k, np.linalg.solve((X * w[:, None]).T @ X, (X * w[:, None]).T @ y)[0]
+
+
 def main():
     T = Halves(pace.TEST)
     s, d, m = np.log(T.sp), T.d, T.week.max() + 1
@@ -50,6 +62,9 @@ def main():
                 got += [x[3][0] for x in r[:3]]
                 print(f"    {sample:75s}" + "".join(f"  {l:.2f} ms {x[3][0]:4.0%}" for l, x in zip(LIMITS, r)) + f"   at 0.15 ms {say(r[2][3], True)}, other whales alike by {say(r[2][2])}")
         print(f"  over all choices with a limit of 0.15 ms or less: {min(got):.0%} to {max(got):.0%}")
+        for sample, q in (("one after the other", row[0]), ("overlapping", lap[0])):
+            print(f"  other whales alike, if a returned pair weighs k times as much as another one, one whale by trains {sample}: "
+                  + ", ".join(f"k {k:g} {v:+.2f}" for k, v in uneven(near, others["5 to 30 days apart"], q, a, b)))
         n, q = near[0] / near[0].sum(), row[0][0] / row[0][0].sum()
         top = min(n[k] / q[k] for k in range(N) if q[k] > 0)
         print(f"  with nothing assumed on other whales, trains one after the other as one whale: any share from 0 to {top:.0%} of all near pairs, 0 to {top * q[FIRST:].sum() / n[FIRST:].sum():.0%} of these")
