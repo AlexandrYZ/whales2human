@@ -154,3 +154,15 @@ print squared distances, and do not replace missing target outcomes.
 For the A-not-rising sensitivity restrict the primary comparisons to those
 issues (same references). Count a missing date as unsupported only if no
 comparison remains in that stress. Primary still needs three dates.
+
+### After the first score, 27 December
+
+One of the two rises persisted. Its copy veto just clears the rule (four
+cross differences over 18 marks on the shorter list), disappears at either
+clock shift, and then the same dive lacks a previous cycle. Challenge the
+veto alone without changing selection. Rotate B's marks in the same minute
+by each whole second 1 through 59, wrapping into (t−60,t]. Count rotations
+passing the identical screen for all ten issues. This checks how easily
+a dense or regular list trips it. These dependent shifts give no p-value.
+Also show whether each original issue has a previous B cycle before any
+exclusions, so a failed copy screen can be distinguished from absent history.
