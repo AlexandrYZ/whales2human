@@ -8,6 +8,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | --- | --- | --- |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3764 · Current and earlier timing](cue-split.md) | One omission reversed two of four contrasts. | Keep movement and model fits fixed. |
+| [T-3772 · Averaging borrowed calls](donor-order.md) | Choosing a single donor reversed the loss after omission. | Report the order of averaging. |
 | [T-3611 · Placement of intervening clicks](paired-lateweight.md) | Weighting late clicks lost to starts on the leading ascent forecast. | Match counts and vary placement. |
 | [Ascent loss](ascent-loss.md) | Training on absolute deviations erased the four-second ascent gain. | Check how often the speed forecast is already exact. |
 | [T-3688 · One depth path](path-check.md) | A single path retained most of the ascent gain. | Compare with signed steps and shifted timing. |
