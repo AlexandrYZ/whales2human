@@ -118,7 +118,7 @@ def direct(s,a):
     return tuple(map(gap,[narrow,track,wide]))
 
 
-def original(s,ref):
+def original(s,ref,*,noisy=False):
     """Optional comparison with the pinned #3198 methods under the time guard."""
     key='toy'
     z={'t/toy':s.t,'b/toy':s.b,'h/toy':np.zeros(len(s.t)),
@@ -131,7 +131,11 @@ def original(s,ref):
     for early,a in enumerate(STARTS):
         item,=r.look(390.,early)
         _,start,g,m,silence,*_=item
-        assert start==a and g[0]>1-1e-12 and m==1.
+        assert start==a
+        if noisy:
+            assert g[0]>np.cos(np.radians(1.))
+        else:
+            assert g[0]>1-1e-12 and m==1.
         flags=tuple(int(ref['silence'](r,k,r.clicks,g,m,a,a+1)>0) for k in ('plan','track','wide'))
         assert flags[0]==int(silence>0)
         out.append(flags)
