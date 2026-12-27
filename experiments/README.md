@@ -34,6 +34,8 @@
 
 [T02 · A third voice after a joint start](../theories/current/third-coda.md) · [Quick recount and full replay](third-coda/README.md) · [Timing](third-coda/three-way-results.md) · [Caller ambiguity](third-coda/caller-results.md) · [Selection](third-coda/choice-results.md)
 
+[T02 · The next gap after a late click](../theories/failed/late-flanks.md#replay-and-credit) · [Plan](late-flanks/plan.md) · [Forecast](late-flanks/run.py) · [Independent check](late-flanks/check.py). Pinned S19A CSV and bundled masks and links. Expect 197 forecasts, 146 scores and −1.184 ms saved versus −2.270 ms backwards.
+
 [T02 · Does a whale change a coda while making it?](../theories/current/coda-in-progress.md) · [Methods](coda-in-progress/README.md) · [First plan](coda-in-progress/plan.md) · [Screen future opportunities](coda-in-progress/opportunity-plan.md). The comparison of 102 pending gaps matched at the same age gives −0.52 ms.
 ## Fifth-click ending from four-gap share order
 

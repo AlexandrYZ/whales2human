@@ -110,9 +110,6 @@ for (tag, rec, bout), ev in events.items():
 expected = {}
 for line in report.read_text().splitlines():
     p = line.split()
-    if p[:2] == ['shift', '0']:
-        # Unscored rows precede the summary, scored rows follow.
-        continue
     if p[0] == 'sample':
         break
     if p[0] in ('case', 'unscored'):

@@ -248,9 +248,13 @@ if __name__ == '__main__':
         print('case', c['tag'], c['b'], c['j'], c['a'], c['k'],
               c['internal'], c['clean'], *(round(x, 6) for x in
               [c['X'], c['post'], c['pre'], c['repeat'], *c['leads']]))
-    print('sample issues B-rows groups own updated repeat pre updated-pre gain advantage')
+    print('sample scores B-rows groups own updated repeat pre updated-pre gain advantage')
     for tag in TAGS:
         show(tag, [c for c in rows if c['tag'] == tag])
+    print('improved, worse, tied', Counter(
+        'win' if c['post'] > c['X']/4 else 'loss' if c['post'] < c['X']/4 else 'tie'
+        for c in rows))
+    print('unique A rows', len({c['a'] for c in rows}))
     show('all', rows)
     show('internal', [c for c in rows if c['internal']])
     show('clean', [c for c in rows if c['clean']])
@@ -270,3 +274,13 @@ if __name__ == '__main__':
     for i, group in enumerate(metrics(rows), 1):
         print(group, *constraints(rows, .5)[2*i:2*i+2])
     print('robust ceiling, fraction', ceiling(rows))
+
+    # Diagnostic recorded after the separate checks. No change to forecasts.
+    subset = [c for c in rows if c['internal'] and c['clean']
+              and order(c['leads'][0]) == 'late' and order(c['leads'][3]) == 'prior']
+    for label, panel in [('history', [c for c in rows if c['j'] >= 4]),
+                         ('joint', subset),
+                         ('joint-history', [c for c in subset if c['j'] >= 4])]:
+        show(label, panel)
+        for omit in metrics(panel):
+            show(label+' minus '+omit, [c for c in panel if c['group'] != omit])

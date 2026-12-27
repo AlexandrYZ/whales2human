@@ -5974,3 +5974,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 
 2026-12-25 · [#2929](https://github.com/DenisSergeevitch/whales2human/pull/2929) · No discovery changed and the progress bar is unchanged. [Elapsed-time click-pace drift during bottom foraging](theories/failed/s429c-dive-bout-ici-drift.md): `NOT_SUPPORTED` on `117` listed `S429C` tags (`+0.0061`, `p_tag = 0.5342`, `p_shift = 0.5130`, reusing `T-2463`/`T-2677` tags); Stage 3 within-whale negative result with no listener claim.
+
+2026-12-27 · @ormeilu · [#3686](https://github.com/DenisSergeevitch/whales2human/pull/3686) · No discovery changed. [The next complete gap](theories/failed/late-flanks.md) was harder to predict with half the other voice’s delay. The screened gain reversed on group deletion. Reused timing labels leave the listener check open.
