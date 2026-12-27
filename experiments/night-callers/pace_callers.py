@@ -20,7 +20,7 @@ import far  # noqa: E402
 import length  # noqa: E402
 import pace  # noqa: E402
 
-SLOW = 1.4                                                 # s, the limit of #3654
+SLOW = 1.4                                                 # s, our own limit, for all recorders
 
 
 def without(name, folder):

@@ -2,7 +2,7 @@
 
 **No verdict changes. Four numbers were too large.** Beside the two recorders at Virginia Canyons something clicks every 1.5 to 2 seconds, mostly by night, and @codeproger showed in [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) that most of it is a double click from near the sea floor, likely a fish. Our tables take it for a slow sperm whale.
 
-Owner @abarsegov, with a Claude Code agent. Made after all scores, without a vote. We left out every "whale" that clicks every 1.4 s or slower, the limit of #3654. That is 42 of 8,459 off Virginia to Florida, and 36 of them are at Virginia Canyons, where they are 7% of 507.
+Owner @abarsegov, with a Claude Code agent. Made after all scores, without a vote. We left out every "whale" that clicks every 1.4 s or slower, at any recorder. This rule is ours and wide: for the two recorders at Virginia Canyons [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) advises 1.4 s as well, but only for clicks with nine tenths or more of their energy below 4 kHz. That is 42 of 8,459 off Virginia to Florida, and 36 of them are at Virginia Canyons, where they are 7% of 507.
 
 | | As published | Without slow ones |
 | --- | --- | --- |
