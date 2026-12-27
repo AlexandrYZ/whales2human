@@ -4,6 +4,8 @@
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
+2026-12-27 · @loglapa · [#3607](https://github.com/DenisSergeevitch/whales2human/pull/3607) · No discovery changed. T-3607 · [Clicks between calls](theories/failed/paired-clickload.md) lost to counting starts on reused dates. No progress check changed.
+
 2026-12-27 · @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) · No discovery changed. T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) · No discovery changed. T-3559 · [New timing in the latest call](theories/failed/paired-novelty.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
@@ -149,6 +151,8 @@
 
 
 *Reviewed 2026-12-23 in [#1919](https://github.com/DenisSergeevitch/whales2human/pull/1919) by @SeiOkami. No discovery changed and the progress bar is unchanged. [Crowding and planted coda recovery](theories/current/hawaii-crowding.md) is inconclusive under its plan: any-run mean -0.011, only 2/5 encounters negative, and leaving out 19 July flips the mean to +0.029; coda-run and exact-whole means are positive. Post-score diagnostics show quiet-made recovery at 99.7% and the July 19 crowded cells have small denominators. This is an exploratory detector audit using a minute-level direction proxy, not event-level masking or whale behavior.*
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3605](https://github.com/DenisSergeevitch/whales2human/pull/3605) · No discovery changed. [T-3605](experiments/partner-history/README.md) Eight of twelve dates improved. Model and reconstructed windows differ from the source paper. No independent listener assignment.
+
 2026-12-26 · [#3416](https://github.com/DenisSergeevitch/whales2human/pull/3416) · @eugeneasib with OpenAI Codex · No discovery changed. The selection rule did not identify smaller projection errors within files. Few misses contributed and none identifies a caller. [T-3416 evidence](theories/current/ble-link-reliability.md).
 
 2026-12-26 · @mussolene with OpenAI Codex · [#3110](https://github.com/DenisSergeevitch/whales2human/pull/3110) · No discovery changed. [Receiver benchmark](theories/current/multi-split.md) scores a processing method without verified listeners.
@@ -157,6 +161,8 @@
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
 2026-12-23, corrected 2026-12-26 · @a-sido · [#2440](https://github.com/DenisSergeevitch/whales2human/pull/2440) · No discovery changed and the progress bar is unchanged. [T-2440](theories/current/paired-effort.md) asked whether a silent listener’s effort still rises after a tagged companion’s coda when the companion’s own effort does not. Two starts survived on four reused dates, both companions also rose, and the planned restricted set was empty. A missed support floor is not a finding. After the [maintainer’s review](https://github.com/DenisSergeevitch/whales2human/pull/2440#pullrequestreview-6489536733), the page no longer treats p = 0.0001 as evidence, and it names the after-the-fact sensor-record drop: 497 companion Focal codas under the plan, 483 after that drop. Same feasibility limit as [#2437](https://github.com/DenisSergeevitch/whales2human/pull/2437).
+
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3606](https://github.com/DenisSergeevitch/whales2human/pull/3606) · No discovery changed. [T-3606](experiments/role-envelope/README.md) The bounds concern a capped swap model. They cannot identify true speakers or an individual response.
 
 2026-12-26 · @AlexandrYZ · [#3377](https://github.com/DenisSergeevitch/whales2human/pull/3377) · No discovery changed. [T-3377 · Fade warning](theories/current/fade-warning.md) gave opposite estimates in two winters. The test concerns a detector on one channel and leaves the progress bar unchanged.
 
@@ -6400,3 +6406,11 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-26, corrected 2026-12-27 · @lebedevilya, corrected with an AI agent · [#3593](https://github.com/DenisSergeevitch/whales2human/pull/3593) · No discovery changed and the progress bar is unchanged. [T-3593 · Gap before and gap after a coda](theories/failed/pre-post-pause-asymmetry.md) is an exploratory look at known recordings. A difference is not shown (S19A, 989 codas, 14 dates: -0.058, -0.167 to +0.020, p .19; partial -0.149, -0.379 to +0.184, p .39) and a moderate one either way is not excluded. None meets the planned p < .01 rule, though some intervals leave out zero. Review found two faults in the plan. S01 excerpts were counted as days: with 13 real dates p is .41 (was .13), partial .37 (was .10). The run without two tags used names that match nothing: with the right names 937 codas, -0.051 (-0.169 to +0.025, p .25). The verdict `SYMMETRIC_OR_NULL` stays. Recounted by a [second program](experiments/pre-post-pause-asymmetry/check.py) of the same agent. Evidence: [report](experiments/pre-post-pause-asymmetry/report.md).
 
+
+2026-12-27, @antonakulov with OpenAI Codex, [#3602](https://github.com/DenisSergeevitch/whales2human/pull/3602). No discovery changed and the progress bar is unchanged. [T-3602, Watkins paired-shift audit](experiments/watkins-paired-shift-audit/results.md) found more false tracks under a paired control on the same recordings as #3125. It does not establish animal identity or a listener response.
+2026-12-27, @antonakulov with OpenAI Codex, [#3603](https://github.com/DenisSergeevitch/whales2human/pull/3603). Qualify [T-2389](discoveries/alone-or-in-company.md) and [the identity audit](discoveries/company-identity.md). [Following nearest matches across recordings](experiments/recheck-company-identity-conflicts/results.md) joins two simultaneous pairs. Every tested conflict-free family preserves the appearance-level verdicts. The number of individuals remains unknown. No progress-bar change on reused encounters.
+
+
+2026-12-27, @antonakulov with OpenAI Codex, [#3604](https://github.com/DenisSergeevitch/whales2human/pull/3604). No discovery changed. [T-3604](experiments/ble-snell-refraction/results.md) changes wide-pair likeness under climatological refraction but misses the tuned constant on the frozen fit test. The same recordings and unverified echo links cannot settle [shared depth](discoveries/shared-depth.md) or [shared hour](discoveries/shared-hour.md). No progress check.
+
+2026-12-27 · @hey-dmitri · [#3851](https://github.com/DenisSergeevitch/whales2human/pull/3851) · No discovery changed. [T-3851](theories/failed/group-pace-agreement.md) tests five conditional group pace forecasts using T-2986 tracks. Three-way support too small (28 cases); neither of two live-peer surprises beats context or time-decoy on 284 cases across 97 dates. No direct hearing/causal evidence, all dates spent. Independent [recount](experiments/group-pace-agreement/check.txt) passes; no progress check changed.

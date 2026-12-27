@@ -104,7 +104,13 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap/README.md) · [Plan](path-overlap/plan.md) · [Output](path-overlap/result.txt). Timing split 234/240 two-train mixtures and 224/240 inverted copies. A waveform veto kept all 234 and stopped all 224 false splits.
 
 
+[T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history/README.md) · [Plan](partner-history/plan.md) · [Output](partner-history/result.txt). Ten partner labels changed equal-date scores by −0.00303 bits after shuffling, −0.00098 after removing shared histories and −0.00061 with whole dates held out.
+
+
 [T-3569 · None of 606 short consecutive triples had support on both other receivers](spectrum-views/README.md) · [Plan](spectrum-views/plan.md) · [Output](spectrum-views/result.txt). Allowing intervening peaks after the primary failure gave 17 matches among 91,254 candidates. Only 13 triples from two minutes could be scored.
+
+
+[T-3606 · A shared role assignment per scene still allows the partner gain to change sign](role-envelope/README.md) · [Plan](role-envelope/plan.md) · [Output](role-envelope/result.txt). On 1,209 common starts the coherent range is −0.011051 to +0.009520 bits versus −0.013949 to +0.012597 for independent changes per forecast.
 
 
 [T-3570 · The spectral prefix beats pace across oceans but loses to a simple repeat rule](spectrum-export/README.md) · [Plan](spectrum-export/plan.md) · [Output](spectrum-export/result.txt). Across 23 Galápagos dates and 1,615 target positions, equal-date log loss fell from 1.1143 to 0.6335 nats. A post hoc repeat rule scored 0.5012.
@@ -62706,6 +62712,10 @@ python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/reta
 
 [Coverage, source links and replay](recheck-adeon-new-track-directional-pace/README.md). The minute-table control paired three scorable newcomers with a false source, below the planned minimum of 15 encounters.
 
+- [T-3602, Watkins paired-shift audit](watkins-paired-shift-audit/results.md) — [Frozen plan](watkins-paired-shift-audit/plan.md). Matched intact-pair vs broken-pair null shifts on 25 Watkins groups (88.47 vs 14.61 false tracks/hr, +73.86 [+12.32, +147.89]).
+
+- [T-3604, stratified ADEON rays](ble-snell-refraction/results.md) — [Frozen plan](ble-snell-refraction/plan.md). Used 6,342 held track-minutes (.7923 deg Snell vs .7839 tuned and .9327 reversed; post-hoc range-depth confounding decomposition).
+
 ## T-3294 Can a turning recorder make whales share a course
 
 [Page](../theories/failed/recorder-turns.md) · [plan](recorder-turns/plan.md) · [program](recorder-turns/turns.py) · [after the score](recorder-turns/after.py)
@@ -63122,6 +63132,8 @@ python3 -I experiments/hear_new_survey_posthoc3.py --dominica $D/S01/DominicaCod
 
 Expect coverage 0.7588 (0.6998–0.8131) on 6,181 codas and 57 dates, random rhythm 0.0218 and `VERDICT BROKEN`; the recount prints `P1 False P2 True P3 True -> BROKEN`. The three post hoc outputs do not change the verdict. The last one runs `coda_1386.py` unchanged and prints `T-1386 gate: 4441 inside` (0.8097 of 5,485 rows, 0.7185 of all 6,181), the split by file name (0.7604 and 0.7586), the 2018 rows (0.8012), other radii, and the misses in two parts: 721 on duration, 675 on rhythm.
 
+- [T-3603, T-2389 identity chains](recheck-company-identity-conflicts/results.md) — [Frozen plan](recheck-company-identity-conflicts/plan.md). Two offline replays agree on seven minimum repairs and 378,307,260 allowed consistent assignments. Both appearance-level verdicts hold.
+
 ## T-3545 · Clans recorded at the same Pacific place
 
 [Page](../theories/current/pacific-character-displacement.md) · [report](pacific-character-displacement/report.md) · [plan](pacific-character-displacement/plan.md). Python 3.11 or later, nothing else. Keep `pacific_coda_data.csv` of [S02](../SOURCES.md#s02-pacific-codas) outside the repository. The programs check its SHA-256, except `added_check.py`.
@@ -63264,3 +63276,30 @@ python3 -I experiments/coda-transition-irreversibility/check.py --inputs-dir "$D
 
 The first command writes the planned numbers, the second adds the analyses made after scoring. Expect `Planned numbers agree: 4 hashes, 18 sets` with the planned verdict `PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV`, which is now invalid, one line for each added test, and `CHECK PASS`. The check needs 5 to 10 minutes.
 
+
+## Clicks between calls
+
+[T-3607 results](../theories/failed/paired-clickload.md) · [Frozen plan](paired-clickload-plan.md) · [Tables](paired-clickload-results/)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Seven hashes checked. Python 3.13.18,
+NumPy 2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_clickload.py
+python3 -I experiments/paired_clickload.py "$D" > clickload.jsonl
+python3 -I experiments/paired_clickload_table.py clickload-tables < clickload.jsonl
+diff -ru experiments/paired-clickload-results clickload-tables
+```
+
+Expect 17 tests, 20,000 planted checks, 68 main cases and 999 rotations.
+ID 2729 gains 0.02237 m. Tables use five significant digits. Gains
+are reductions in absolute error from projecting recent speed in metres.
+Clear denotes five clicks per start on average (including no starts),
+interrupted denotes every other case. Calls counts starts, count uses
+the click weight alone. See the plan for all controls and reruns.
+
+## T-3851 · Group pace agreement and local context
+
+[Result](../theories/failed/group-pace-agreement.md) · [Frozen trio plan](group-pace-agreement/plan.md) · [Follow-up frozen after trio score](group-pace-agreement/context-plan.md) · [Blob pins](group-pace-agreement/inputs.json) · [Primary summary](group-pace-agreement/summary.json) · [Context summary](group-pace-agreement/context-summary.json) · [Independent check](group-pace-agreement/check.txt). Run fetch.py, score.py, context_score.py and check.py with the pinned cache and exact commands on the report. Expect 62/28 and 544/284 issued/scored, 10 and 97 scored dates, all five gates false, RECOUNT PASS.

@@ -6,12 +6,14 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-3851 · Group pace agreement](group-pace-agreement.md) | Three live-trio rules under-supported, and two live-peer surprises lose to earlier-group context and historical decoy on 284 forecasts over 97 dates. | Fresh, verified trio tracks and receiver coverage; do not infer no response from missing marks. |
 | [T-3329 · Reversals in Dominica](reversal-transfer.md) | The T-1875 rule added four hits and 46 false alarms. At +2 s five turns already under way carried the gain. | Verify arrivals before the turn. |
 | [T-175 · Paired buzz gaps](paired-lull.md) | The 49 added cases reverse the gain after restoring missing starts. Excluding dives leaves the original result inconclusive. | Require verified arrivals and a recipient-only comparison on new pairs. |
 | [T-3099 · A short even row of clicks from one direction is a coda, so we can see how hunting whales react to codas on the sea floor](coda-listeners.md) | Not answered. The rule of the plan takes a short even row of clicks from one direction for a coda, and most of these rows are probably none: outside Blake Escarpment only 8% show the pulses of a sperm whale, against 36% of rows of as many hunting clicks (found by @sergey-nechaev, checked by us). As scored, in 61 of 445 pairs of a row and a hunting whale the whale fell silent at the row or within 4 s after it, 0.7 points fewer than at moved times (95% −4.2 to +2.8), and the time between their clicks changed by −0.8% (−3.1 to +1.4%, 90 bouts). | Prove the caller by its pulses, not only the hunters around it. The search, the moves, both programs and the tables of the score can be used again with proven codas. |
 | [T-3549 · Timing shared by two calls](paired-consensus.md) | The current call alone beat the best shared timing forecast. | Count how often the two signals agree. |
 | [T-3572 · Fading weight of the earlier call](paired-retention.md) | The leading prediction lost on April 1. | Check gains on each date against constant weights. |
 | [T-3597 · Intervening calls and movement](paired-interruption.md) | The leading prediction lost on April 1. | Separate calls with and without intervening annotations. |
+| [T-3607 · Clicks between calls](paired-clickload.md) | Individual clicks lost to starts on the leading ascent forecast. | Compare single starts with different click counts. |
 | [T-3559 · New timing in the latest call](paired-novelty.md) | The leading prediction lost on April 1. | Check both additions and losses. |
 | [T-3565 · Proportional timing change](paired-replacement.md) | The leading prediction lost on both larger dates. | Separate reversals from smaller changes. |
 | [T-3516 · Timing and activity interactions](paired-incremental.md) | None of 2,000 forecasts beat speed alone. | Retain the direct projection alongside fitted baselines. |
