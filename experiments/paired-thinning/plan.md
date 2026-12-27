@@ -2,6 +2,11 @@
 
 27 December 2026 · Performed by: @weals-theater with OpenAI Codex
 
+**Withdrawn before calculation.** See the [replacement](screen-plan.md)
+following the discovery of #2458 and #2568. This copy also describes the
+published boundary variable in words to omit the deployment identifier
+embedded in its name. The original decision rule is unchanged.
+
 ## What would distinguish a filter effect?
 
 Suppose A clicks in almost the same moments as B. Removing both marks
@@ -41,7 +46,7 @@ on every third click in the outcome bin. I have not run these controls.
 Use the [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
 table of Marques and the original tag teams, SHA-256
 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`.
-Read only PAIRS and SKIP_078C as literals from the published
+Read only PAIRS and the listed split boundary as literals from the published
 [T-2446 program](../search-irregularity-coupling/score.py), SHA-256
 `9cca54f5d35c43a79c3dd57bc6a02ce73247be7945b3bd5a0dd55d582fcf090c`
 after CRLF normalization. Do not execute it. For the split recording
