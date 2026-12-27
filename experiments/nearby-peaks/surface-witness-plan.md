@@ -57,3 +57,31 @@ tests a possible rounding effect only, not onset accuracy.
 The [sources and limits](surface-plan.md#checks-and-limits) are
 unchanged. Same 182 dates, same reused recordings, no new split or
 behavioral hypothesis. No audio acquired or classified.
+
+## Dated extension after the first constructions, 27 December
+
+Two of five cases admitted explicit positions using the original
+delays. Three searches failed. The two positions within a case can
+be far apart. A stronger rival requires **one stationary source**
+throughout that case. Try that in all five cases, keeping every
+threshold, row and clock in the test above. A single position must
+now reproduce all the chosen delays to ±2 ms and both directions
+per pair to 2°. Use the same file, one calibration, one allowed
+vertical and nominal speed and depth. A witness using no movement
+would make it unnecessary to assume a particular swimming speed.
+
+Separately, try to *prove* exclusions in the same five cases.
+Keep the entire original speed, receiver depth, angle, tilt and
+timing box. Transform the cone of possible direct rays to the
+corresponding cone of reflected rays. Test for a necessary
+intersection with the measured second cone. Permit arbitrary source
+depths below the surface for this exclusion. Test both calibrations.
+Use interval bounds for all axes in the tilt cap and all admissible
+delays. Also require the bisector to point above the horizontal
+allowing the stated ray errors. A reversal can be excluded only
+when every viable direct-first pairing fails. An inconclusive bound
+or failed fit is not an exclusion. Validate the algebra on generated
+sources and check explicit positions by distances, independently of
+the search. This is a post hoc refinement of the five cases only.
+Keep the original screen, all failed versions and the seasonal
+comparison unchanged.
