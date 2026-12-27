@@ -1,5 +1,23 @@
 # Reproduce the findings
 
+
+**T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
+
+```sh
+python3 -I experiments/s2760c-multisite-pilot-silence/recount.py \
+  experiments/s2760c-multisite-pilot-silence/results
+python3 -I experiments/s2760c-multisite-pilot-silence/make_chart.py \
+  experiments/s2760c-multisite-pilot-silence/results \
+  experiments/s2760c-multisite-pilot-silence/pilot-silence-result.png
+```
+
+Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]`), `Arm 2 NO SILENCE >= 15%` (`n=5,706`, `Δ_AB=-0.0593 [-0.1190, +0.0015]`), `33/33` strata exact, `RECOUNT: PASS`.
+
+
+[T-3448 · The BLE coda candidate list shares 33 of 190 file pairs and 12 of 15 dates](panel-overlap/README.md) · [Plan](panel-overlap/plan.md) · [Output](panel-overlap/result.txt). The full T-3198 candidate screen intersects 33/190 T-3063 file pairs by exact key, 176/190 by date and 182/190 with a one-day buffer. A year shift gives 0, 2 and 21. The register now has 76 keys on 17 dates.
+
+
+[T-3450 · Five complete windows arrive too late for 325 of 641 flank forecasts](prefix-replay/README.md) · [Plan](prefix-replay/plan.md) · [Output](prefix-replay/result.txt). At 325/641 issues across the 84-date panel at least one named source could not yet have supplied five closed windows. Even permitting unfinished windows leaves 225 too early. Of 151 scored issues clearing the necessary timing bound, motion alone gets 111 right versus 104 with neighbour pace.
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -22,15 +40,33 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-2934 · Hawaiian pulse spacing when rhythm favors the rival](recheck-hawaii-age-matched-pattern/README.md) · [Report](../theories/current/hawaii-age-matched-pattern.md). Expect 23/30 pulse choices versus 16/30 recency and insufficient field coverage.
 
+
+[T-3416 · Repeated selection and BLE projection errors](ble-link-reliability/README.md) · [Plan](ble-link-reliability/plan.md). Across 14 mixed pairs on four dates, both weighted miss rates were 8.33%. The predicted ten-point difference failed. Only two of 21 misses entered that comparison.
+
 [T-3222 · One forecast per preceding FORK start](../theories/current/cycle-gap.md) · [Four replays and source versions](cycle-gap/README.md). On two dates 174 cues give 153 decisions. Even a hindsight choice of common delay gains at most 25.3 ms on the first cues.
+
+
+[T-3417 · AR40 coverage of BLE paired minutes](ble-cruise-track/README.md) · [Plan](ble-cruise-track/plan.md). GNSS covered 405/570 minutes. Three adjacent minutes in one pair qualified. Of 141 contrasts, 122 had coverage and none qualified.
 
 [T-2389 · Lone controls shared by simultaneous hunters](../discoveries/company-identity.md) · [Plan](recheck-company-identity/plan.md). Two offline count replays and a post hoc score replay from pinned S-AEON derived tables. Expect 365 of 407 matches after abstention and both acoustic intervals within the original limits.
 
+
+[T-3418 · Full BLE recording coverage during departure](ble-ship-coverage/README.md) · [Plan](ble-ship-coverage/plan.md). 101 headers give 415.988 s recorded jointly in the study interval. Only one pair offers a qualifying minute. The extra 235.988 s outside the panel add none.
+
 [T-2399 · Return versus projected beat](../theories/failed/return-clock-profile.md#replay) · [Frozen plan](recheck-return-clock-profile/plan.md). On 497 marked returns, alignment by the marked start gains over the projected beat after the return, but the gain is larger before the return on later dates. Replay needs the pinned S19A CSV and ten S06 v2 MATs.
+
+
+[T-3420 · An early bearing check for BLE AMAR705](ble-departure-bearing/README.md) · [Plan](ble-departure-bearing/plan.md). Median error was 20.41° on 100 accepted five-second blocks, above 15°. The moving track beat a constant bearing by only 0.29°.
 
 [T-3237 · First or returning third number](../theories/current/first-or-back.md) · [Three replays](first-or-back/README.md). The short history ties the full block on FORK. Only four decisions outside FORK share a block with the other condition.
 
+
+[T-3422 · Testing an early BLE AMAR384 north on the next recording](ble-departure-heading/README.md) · [Plan](ble-departure-heading/plan.md). 45 calibration blocks gave a test median error of 0.87° on 107 blocks. The earlier published north did even better at 0.38°. Large centre or tilt changes can reverse the pass.
+
 [T-2930 · Forward pace forecast coverage](../theories/failed/forward-pace-file-coverage.md) · [Plan](recheck-forward-pace-file-coverage/plan.md) · Replay the pinned file inventories and pace decisions to find recording witnesses in 37/45 no-pace-row windows.
+
+
+[T-3423 · Earlier BLE models against the AR40 bearings](ble-departure-models/README.md) · [Plan](ble-departure-models/plan.md). The median error fell from 20.41° at the reported reference to 8.21° with the ship shift and 4.52° with the anchored projection. The required 5° advantage failed.
 
 [T-3133 · Delay paths within Hawaiian coda overlaps](../theories/current/overlap-local-delay.md#replay) · [Frozen plan](recheck-overlap-local-delay/plan.md). Replays eight passing pairs and three sparse abstentions from five pinned derived tables.
 
@@ -44,14 +80,26 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-3274 · Male slow clicks, question guide](../theories/current/slow-click-summary.md#new-calculation-the-20-seconds-after-the-second-slow-click) · [Plan](slow-click-guide/plan.md). It reads only committed tables, those of T-2038 in `slow-listeners/`, two of T-1439 and, for `supply.py` alone, those of T-2986 in `whale-minutes/`. `power.py` takes over a minute, the other seven together well under one. `python3 -I experiments/slow-click-guide/rate.py` is the planned score. Expect `E -0.106 [-0.202, -0.007] ... 1047 cases, 54 weeks` and the lines of [rate.txt](slow-click-guide/rate.txt). `check.py` (standard library) should print `E -0.1067`. `after.py`, `seeds.py`, `review.py`, `chance.py`, `power.py` and `supply.py` hold checks made after the score. `review.py` should print `E -0.038 [-0.126, +0.043]` against the earlier baseline, `chance.py` the lines of [chance.txt](slow-click-guide/chance.txt): both baselines by season with exact chance, bouts moved to other recordings, and the width of the range by the number of cases. `power.py` prints [power.txt](slow-click-guide/power.txt), how often a next test would decide by its size, and `supply.py` [supply.txt](slow-click-guide/supply.txt), 94 pairs of a slow-click beginning and another whale on 29 other deployments.
 
+
+[T-3451 · Four events and thirteen clicks can give zero or two five-click bouts](slow-units/README.md) · [Plan](slow-units/plan.md) · [Output](slow-units/result.txt). Two constructed allocations with identical totals and a fixed singleton start give zero and two qualifying events. Exact enumeration checks the full range.
+
 [T-3276 · Two codas at once on the remote recordings](hear-overlap-split/README.md) · [Result](../theories/failed/overlap-split.md) · [Plan](hear-overlap-split/plan.md) · [Output](hear-overlap-split/score.txt). Needs the 33 S62R sheets and WAVs. Expect (A) `-0.0108 [-0.0276, +0.0121]` FAIL and (B) `+0.7957 [+0.6422, +0.8490]` PASS. (B) re-checks [T-2163](id-blindpartition.md). At least two days, probably three, are in both halves, see [Dates](../theories/failed/overlap-split.md#what-was-tested).
 
+
+[T-3452 · Thirteen of 72 serial joins of slow-only halves triggered a two-pace flag](yukusam-splits/README.md) · [Plan](yukusam-splits/plan.md) · [Output](yukusam-splits/result.txt). Two successive slow-only halves raised the two-pace flag on 13/72 joins versus 7/72 in reverse search order. None of 540 halves supplied the planned clean transition comparison.
+
 [T02 · A third voice after a joint start](../theories/current/third-coda.md) · [Quick recount and full replay](third-coda/README.md) · [Timing](third-coda/three-way-results.md) · [Caller ambiguity](third-coda/caller-results.md) · [Selection](third-coda/choice-results.md)
+
+
+[T-3453 · Shared omissions let one source pass two grouping checks in 358 of 512 synthetic minutes](echo-dependence/README.md) · [Plan](echo-dependence/plan.md) · [Output](echo-dependence/result.txt). One simulated source with shared path omissions passes in 358/512 minutes versus 0/512 with both copies available and 511/512 for two sources.
 
 [T02 · Does a whale change a coda while making it?](../theories/current/coda-in-progress.md) · [Methods](coda-in-progress/README.md) · [First plan](coda-in-progress/plan.md) · [Screen future opportunities](coda-in-progress/opportunity-plan.md). The comparison of 102 pending gaps matched at the same age gives −0.52 ms.
 
 [T-3376 · Energy bin alignment](../theories/current/bin-origin.md#replay) · [Plan](bin-origin/plan.md) · [Results](bin-origin/results.txt). Run `python3 -I experiments/bin-origin/report.py` with NumPy. Expect 222 versus zero changed placements and +11.1062 points.
 ## Fifth-click ending from four-gap share order
+
+
+[T-3454 · Missing listings can reverse a five-point departure effect in a synthetic test](surface-coverage/README.md) · [Plan](surface-coverage/plan.md) · [Output](surface-coverage/result.txt). A simulated five-point fall in probability in every depth class becomes a 4.58-point increase with the T-1487 coverage pattern versus a 2.69-point fall with uniform losses.
 
 [T-2990 result](../theories/failed/fifth-click-ending.md) · [Frozen plan](fifth-click-ending/plan.md) · [Blind design check](fifth-click-ending/design.json) · [124-group summary](fifth-click-ending/groups.csv)
 
@@ -67,11 +115,23 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3377 · Fade warning](fade-warning/README.md) · [First plan](fade-warning/plan.md) · [Winter repeat](fade-warning/extension.md) · [Results](../theories/current/fade-warning.md)
 
+
+[T-3456 · None of 84 candidate boundaries in the first AMAR705 file gives a stable reference](ble-settling/README.md) · [Plan](ble-settling/plan.md) · [Output](ble-settling/result.txt). The best split reduces phase variability by 0.02673 against 0.10 required. Late low-band power still exceeds the references by 7.74 and 6.84 dB against a 3 dB allowance. Seven of 106 shifts do at least as well.
+
 [T-3109 · Offline control](multi-scene/README.md) · [Report](../theories/current/multi-scene.md)
+
+
+[T-3457 · No Knudsen product timestamps cover the first BLE overlap, even with a minute of padding](knudsen-clock/README.md) · [Plan](knudsen-clock/plan.md) · [Output](knudsen-clock/result.txt). The 207.996 s window lies inside a 2,233.920 s gap. Controls ten minutes earlier and later have 22 and zero product rows.
 
 [T-3148 · Sixth click after another sixth](../theories/current/sixth-after-six.md#reproduce) · [Plan](sixth-after-six/plan.md). Rebuild 189 S19A returns and check all 35 continuations.
 
+
+[T-3458 · No unique noise delay in 16 epochs on two late BLE dates](ble-clock-noise/README.md) · [Plan](ble-clock-noise/plan.md) · [Output](ble-clock-noise/result.txt). Zero of 16 epochs cleared the 1.10 peak ratio. The best ratio was 1.024. Eight beat a 12-hour decoy. Both planted drift cases recovered 16 of 16.
+
 [T-3252 · Search activity before a stroke decline](search-before-strokes/) · [Plan](search-before-strokes/plan.md) · [Result](../theories/failed/search-before-strokes.md) · [All decisions](search-before-strokes/output.txt)
+
+
+[T-3459 · A local water profile cuts later elevation error by 0.344°, below the 0.5° target](ble-profile/README.md) · [Plan](ble-profile/plan.md) · [Output](ble-profile/result.txt). Across 107 later blocks the calibrated error fell from 3.444° to 3.100°. A neighboring cast gave 3.308° and reversing the local profile gave 3.779°.
 
 [T-2960 · Norwegian dive boundaries](../theories/current/transit-dive-boundaries.md#sources-and-replay) · [Plan](transit-dive-boundaries/plan.md) · [Results](transit-dive-boundaries/results.txt). Rebuild 237 segments and 437 archive dives from S429C and S2648R. Expect ascent excesses of 18.03 and 20.64 percentage points. The [depth comparison](transit-dive-boundaries/depth-results.txt) gives 21.29 points on the same 437 dives.
 
@@ -82,6 +142,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 [T-3205 · Peak buzz rate and next-pursuit effort](../theories/failed/next-pursuit-effort.md#replay-and-limit) · [Frozen plan](recheck-next-pursuit-effort/plan.md). On pinned S101B Data Sheet 1 expect 843 scores and mean squared errors of 0.134867 and 0.138622. The second replay verifies each opportunity and forecast independently.
 
 [T-3207 · Adjacent gaps across paired coda views](../theories/current/interior-gap-covariance.md#replay-and-evidence-limits) · [Frozen plan](recheck-interior-gap-covariance/plan.md). Two replays reconstruct 243 links and compare the negative difference covariance against within-section rotations.
+
+[T-3447 · Middle-click order on two tags](../theories/current/middle-click-order.md) · [Frozen plan](middle-click-order/plan.md) · [Replay and credits](middle-click-order/README.md). With pinned S01, expect 246 linked codas, 68/68 agreements versus 36/68 for linear pace and one opposite order among 206 unused comparisons.
 
 [T-3208 · Stereo spectral tilt across marked clicks](../theories/current/stereo-tilt-locality.md#coverage-and-replay) · [Frozen plan](recheck-s07-interchannel-spectral-tilt-locality/plan.md). Replay and independently recount 836 matched next-click targets from 219 pinned S07 WAVs and S19A annotations.
 
@@ -174,6 +236,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-2862 · Shared starts and incomplete coverage](../theories/current/shared-start-bounds.md#replay) · [Plan](recheck-shared-start-bounds/plan.md) · [Aggregate output](recheck-shared-start-bounds/output.json). Rebuild 106 dives with S429C and the pinned dive and wear tables. Expect −9.50% to +10.09% with dive-specific retention and −21.57% to +19.50% after widening five rows for follow-up coverage.
 
+[T-3439 · Can three codas separate timings when each pair fails?](three-endings/README.md) · [Result](../theories/current/three-endings.md). 435 of 2,048 triples passed, all using one call. The remaining 3,011 gave 722 passes, four without it. All passes came from one date.
+
 [T-3375 · Locate the Norwegian buzz starts](buzz-key/README.md) · [Plan](buzz-key/plan.md) · [Result](../theories/current/buzz-key.md). Rebuild 6,190 event links, all 257 chart additions and the 1,121 paired windows of T-1286. Two further minutes depend on the count definition.
 
 [T-3100 · Calls behind both Dominica W01 scores](../theories/current/w01-coda-support.md#check-and-limits) · [Plan](recheck-w01-coda-support/plan.md). Replay pinned S01 and S19A dialogue CSVs with Python 3.11+. Expect 52/54 vs 32.67 and 49/51 vs 31.17 unrestricted, then zero matched release-only forecasts for either table.
@@ -209,6 +273,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 [T-3339 · Can a shortage of close clicks flag split trains?](../theories/current/split-timing.md) · [Replay](split-timing/README.md). Check whether a shortage of close approaches ranks pairs with similar array delays higher, and why a high score can be misleading.
 
 [T-3123 · One reference per click train](../theories/failed/one-use-pulse-matching.md#replay) · [Plan and four pinned inputs](recheck-one-use-pulse-matching/plan.md) · [Focal decisions](recheck-one-use-pulse-matching/decisions.csv). Both implementations recover a bound of 89 correct of 321 at the 10% false-acceptance limit, versus 85 with independent matching.
+
+[T-3449 · Can a better cue rescue the next-start benchmark?](turn-ceiling/README.md) · [Result](../theories/current/turn-ceiling.md). Five points failed. On 116 windows the equal-date ceiling is 2.56 points with randomization and 2.35 without. Two extra edits lower the first ceiling by exactly ten points.
 
 [T-2873 · Peak spacing in paired recordings](../theories/failed/peak-spacing.md#replay) · [Plan](peak-spacing/plan.md) · [Results](peak-spacing/results.txt). Recount the 46 pairs with NumPy. Expect +0.2178 points and `retire`.
 
@@ -558,6 +624,10 @@ grep -E '^(pooled |verdict)' "$D/spacing.txt"
 Expect five tests and first pooled row beginning `pooled 57 35 22 22 22 13`,
 then seven reruns and `verdict retire`.
 
+## T-3426 · Surface-ray difference from the two BLE recorders
+
+[Reproduction and credits](ble-ship-parallax/README.md) · [Plan](ble-ship-parallax/plan.md). The median components gave 278.36 m at 79.08°. Median error to the delay vector fitted on other dates was 97.23 m against a 75 m limit. The catalogue error was 208.70 m.
+
 ## T-3297 · Can one offset or linear drift reconcile the arrival times?
 
 [Plan](ble-clock-envelope/plan.md) · [Replay](ble-clock-envelope/README.md) · [Result](../theories/current/ble-clock-envelope.md)
@@ -582,6 +652,10 @@ deletion range −.008908 to .036294, ten reruns and
 `verdict inconclusive`. The two numbers per run are comparison
 count and accuracy gain, expressed as a fraction.
 
+## T-3427 · Three-dimensional AR40 check close to AMAR705
+
+[Reproduction and credits](ble-close-approach/README.md) · [Plan](ble-close-approach/plan.md). Over 59 blocks the 3D median error was 1.69° for the anchored projection and 4.99° for the ship shift. The 3° margin held at 7 s but failed at 17 s.
+
 ## T-3298 · Do the two November exceptions survive a search for alternative arrivals?
 
 [Plan](ble-november-aliases/plan.md) · [Replay](ble-november-aliases/README.md) · [Result](../theories/current/ble-november-aliases.md)
@@ -599,6 +673,10 @@ python3 -I experiments/s429c-ascent-descent-pause-asymmetry/check.py --data-dir 
 ```
 
 Expect `P1 | tags=105 dives=501 | d_tag=+0.0756 (pos=69/105) p_tag=0.0001`, equal-region `+0.1257` (`6/7`, `p_reg=0.0312`), `G1 +0.0733`, `G2 +0.0480`, `G3 +0.1011`, `VERDICT: TRANSIT_PAUSE_ASYMMETRIC`, and `check.py PASSED (max abs diff = 1.388e-17 < 1e-9)`.
+
+## T-3429 · Earlier ship bearings at BLE AMAR384
+
+[Reproduction and credits](ble-earlier-bearings/README.md) · [Plan](ble-earlier-bearings/plan.md). Historical north with dated tilt gave median file errors of 4.64° and 4.81° on 27 and 28 October. The dated tilt did not beat the other tilt on both dates.
 
 ## T-3299 · Which original links survive redetection, regrouping and partner selection?
 
@@ -618,6 +696,10 @@ python3 -I experiments/cross-ocean-coda-linear-vs-curved-contour/check.py --data
 
 Expect `P1_lin`: `S02 +0.0948` (`p=0.0001`), `S782M +0.1069` (`p=0.0098`), `S01 +0.0782` (`p=0.0001`), `S19A +0.0834` (`p=0.0244`); `G2_quad` null (`S02 -0.0095`, `S01 -0.0254`); `VERDICT: LINEAR_RAMP_DOMINANT`; and `check.py PASSED (max abs diff = 5.690e-16 < 1e-9)`.
 
+## T-3431 · Relative headings across the BLE tilt change
+
+[Reproduction and credits](ble-relative-heading/README.md) · [Plan](ble-relative-heading/plan.md). Mean errors were 3.33° on six early dates and 2.11° on three late dates. Shifted times produced no links. A narrower two-track comparison missed the planned margin.
+
 ## T-3300 · How often does a second choice change the stable pair?
 
 [Plan](ble-all-quartets/plan.md) · [Replay](ble-all-quartets/README.md) · [Result](../theories/current/ble-all-quartets.md)
@@ -636,6 +718,10 @@ python3 -I experiments/cross-ocean-coda-adjacent-gap-corr/check.py --data-dir "$
 
 Expect `P1`: `S02 +0.0899` (`p=0.0001`, 118 d), `S782M +0.1512` (`p=0.0039`, 10 d), `S01 +0.0870` (`p=0.0001`, 75 d), `S19A +0.1226` (`p=0.0010`, 13 d); positive across `G1` (`>50 ms`), `G2` (`even` and `uneven`), and `G3` (`m >= 5`); `VERDICT: CROSS_OCEAN_ADJACENT_COUPLING`; and `check.py PASSED (max abs diff = 4.163e-16 < 1e-9)`.
 
+## T-3433 · BLE separation from AR40 bearing lines with both heights free
+
+[Reproduction and credits](ble-bearing-fix/README.md) · [Plan](ble-bearing-fix/plan.md). The 278.02 m fit missed the delay vector by 73.51 m against a 75 m limit. Half fits moved the B height by 231 m. Reversing time still gave 273.77 m but implausible heights.
+
 ## T-3301 · Can one moving source generate two persistent timing links?
 
 [Plan](ble-image-source/plan.md) · [Replay](ble-image-source/README.md) · [Result](../theories/current/ble-image-source.md)
@@ -653,6 +739,10 @@ python3 -I experiments/cross-ocean-coda-opening-vs-closing-var/check.py --data-d
 ```
 
 Expect `P1`: `S02 -0.2160` (`p=0.0002`, 118 d), `S782M -0.1532` (`p=0.2129`, 10 d), `S01 -0.1614` (`p=0.0004`, 75 d), `S19A -0.0315` (`p=0.8633`, 13 d); `G3_even` flat (`S02 +0.0339`, `S01 -0.0424`); `G3_uneven` negative (`S02 -0.4058`, `S01 -0.2612`, `p=0.0001`); `VERDICT: PARTIAL_OR_MIXED`; and `check.py PASSED (max abs diff = 5.551e-17 < 1e-9)`.
+
+## T-3434 · A timing check from continuous BLE sound
+
+[Reproduction and credits](ble-ship-time/README.md) · [Plan](ble-ship-time/plan.md). Both 64 s epochs favoured the nominal half-second zone over a seven-second shift. Their winning scores were 2.735 and 5.550 times the runners-up. Both injected lags were detected.
 
 ## T-3303 · Can two local arrays fix a common 3D geometry for both tracks?
 
@@ -2533,6 +2623,18 @@ no trailing newline. Both programs should give SHA-256
 [Full audio replay](pace-on-new-nights/README.md) is optional. To
 redraw the [figure](pace-on-new-nights/distances.png) with Matplotlib
 (tested 3.11.2), run `python3 -I experiments/pace-on-new-nights/figure.py`.
+
+## One missed click and the delay between arrays
+
+[T-3440 report](../theories/current/lag-aliases.md) · [Plan and hashes](lag-aliases/plan.md) · [Replay and credits](lag-aliases/README.md) · [All ranked pairs](lag-aliases/cases.csv)
+
+```sh
+python3 -IB experiments/lag-aliases/audit.py
+python3 -IB experiments/lag-aliases/verify.py
+python3 -IB experiments/lag-aliases/coverage.py
+```
+
+Expect zero unstable links among 63 and eight, against 71/80 and 8/8 rival choices. The [additional screen](lag-aliases/coverage.md) finds two exceptions among 38 and none in one.
 
 ## What if both directions are wrong?
 
@@ -4712,6 +4814,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-2561 · Loudness of a clicking whale after another whale's coda](coda-loudness/README.md)
 
+[T-3435 · One time map for two close receivers](common-tag-clock/README.md) · [Result](../theories/current/common-tag-clock.md). Check a line fitted outside both coda windows, the constant-offset exclusion and three examples of smooth receiver motion.
+
 [T-2023 · Who dives first, and camera clocks for tag days](dive-order/README.md)
 
 [T-1427 · Weber's law in call timing](weber/README.md)
@@ -4739,6 +4843,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2215 · Optimal monotone abstention fell one hit short of 25% on the natural schedule](id-frontier.md)
 [T-1512 · When silence in a tag table means silence](covered/README.md)
+
+[T-3437 · Speed limits with free matching](clock-free-ray/README.md) · [Result](../theories/current/clock-free-ray.md). At ±0.5 ms the two speed floors are 5.362 and 20.591 m/s. At ±1 ms both admit 10 m/s even without omissions.
 
 [T-1621 · Rest in step](asleep/README.md)
 
@@ -4885,7 +4991,11 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1971 · Clicks in a hunt and the size of the whale](equal-clicks/README.md)
 
+[T-3444 · One schedule for the paired arrivals](emission-schedule/README.md) · [Result](../theories/current/emission-schedule.md). Verify timing ceilings before and after all 42 series omissions and recheck a published geometric example.
+
 [T-1985 · A long call to begin with](long-hello/README.md)
+
+[T-3445 · Which turn predictions survive disagreement?](turn-consensus/README.md) · [Result](../theories/current/turn-consensus.md). Always choosing the earlier position beats the gap rule by 19–32 hits in 116 windows. Separate decisions permit ten three-label windows, a coherent history at most eight.
 
 [T-1993 · Lying on a side to look sideways](roll-to-look/README.md)
 
@@ -5116,6 +5226,10 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2167 · Predicting which seven-mark partitions to trust](id-partitionrisk.md)
 
+[T-2190 · Peak substitution](id-intruder.md) · [T-2192 · Spectral check on nearby clicks](id-outsidemark.md)
+
+[T-2316 · A shorter exclusion loses marks under a fixed peak budget](id-guardcost.md)
+
 [T-2196 · Waiting for an eighth mark to check a partition](id-trackrepeat.md)
 
 [T-2201 · Disjoint alert review on the March tag recording](id-runtransfer.md)
@@ -5282,6 +5396,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2144 · Identical click windows under different names](id-sharedmarks.md)
 
+[T-2280 · The largest height gap recovered 87 of 139 counts on one stereo tag](id-taggrid.md)
+
 [T-1465 · Overlapping endings on May recordings](id-overlap.md)
 
 [T-1071 · Repeat speed after a gap](slower-retries.md)
@@ -5297,6 +5413,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2169 · Shared errors on a stereo tag](id-partitiontag.md)
 
 [T-2193 · One substituted pulse and the donor label](id-crossedmark.md)
+
+[T-2285 · The quieter row deficit persisted with level measured outside the search](id-heldlevel.md)
 
 [T-2228 · Joint spectral assignment improved complete sets but often linked missing peaks](id-pulseassign.md)
 
@@ -5688,6 +5806,10 @@ Expect 90 scored continuations on 28 dates, 195 triggers without a next
 mark, and a difference of -0.254594612 in equal-date absolute log error
 (halfway return minus immediate return). The independent check agrees
 on all 24,237 row decisions and 90 errors per model.
+
+## Does the next voice keep the old beat, or restart it?
+
+T02 · @ERuban · [#3432](https://github.com/DenisSergeevitch/whales2human/pull/3432) · [Plan](grid-or-reset/plan.md) · [Replay](grid-or-reset/README.md#how-to-check). With the two public CSV files of #1604, `csv_only.py` reproduces every line except May 2018 and one summary count: 318/386, 23/29 and 46/62. Expect 134 later returns and log losses of 4.088534 (own timing), 4.198187 (old beat) and 4.181504 bits (restart).
 
 ## Dates with paired catalogues
 
