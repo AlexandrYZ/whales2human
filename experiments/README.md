@@ -19805,6 +19805,8 @@ for how the original bouts were selected.
 
 ## Pair distance
 
+[Pulse classes and arrival bounds](pulse-path-bounds/README.md) on 1 April, with an independent linear program.
+
 [Reciprocal timing on the April pair](recheck-reciprocal-range/README.md) reconstructs the S19A links and compares local clock-canceling brackets with earlier reciprocal pairs.
 
 [T-297](../theories/current/pair-range.md) uses the
