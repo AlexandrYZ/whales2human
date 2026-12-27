@@ -12,6 +12,7 @@ This is the ledger for the work published here. The original researchers collect
 | --- | --- | --- | --- |
 | 2026-12-26 | @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) | T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3549A](#s3549a-figshare-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) | T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3572A](#s3572a-tag-archive-check) checks availability. |
+| 2026-12-27 | @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) | T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3597A](#s3597a-gulf-of-mexico-recording-search) checks availability. |
 | 2026-12-26 | @loglapa · [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) | T-3559 · [New timing in the latest call](theories/failed/paired-novelty.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3559A](#s3559a-hugging-face-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3565](https://github.com/DenisSergeevitch/whales2human/pull/3565) | T-3565 · [Proportional timing change](theories/failed/paired-replacement.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3565A](#s3565a-zenodo-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) | T-3516 · [Timing and activity interactions](theories/failed/paired-incremental.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3516A](#s3516a-delaware-archive-check) checks availability. |
@@ -3478,6 +3479,10 @@ For a new entry use the date, owner, linked PR number, experiment ID, linked sou
 ## S3572A Tag archive check
 
 23 DataCite records and two PANGAEA headers checked 26 December 2026. [Credits and replay](experiments/paired-retention-archive.md). No new qualifying paired dives identified.
+
+## S3597A Gulf of Mexico recording search
+
+23 DataCite records and seven GBIF media inventories checked 27 December 2026. [Credits and replay](experiments/paired-interruption-archive.md). No new qualifying paired dives identified.
 
 ## S3559A Hugging Face inventory
 
