@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-27 | @weals-theater · [#3922](https://github.com/DenisSergeevitch/whales2human/pull/3922) | [T-3922](theories/current/gulf-playback.md) | [S174G](#s174g-gulf-trio) WHOI and SWSS playback reports, [S429C](#s429c-click-times-of-tagged-sperm-whales) Marques and field teams, [S300C](#s300c-which-tags-overlapped) date check and [S2744W](#s2744w-swss-notes-made-from-the-ship) inventory. Counts and analytic bounds only. |
 | 2026-12-26 | @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) | T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3549A](#s3549a-figshare-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) | T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3572A](#s3572a-tag-archive-check) checks availability. |
 | 2026-12-27 | @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) | T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3597A](#s3597a-gulf-of-mexico-recording-search) checks availability. |
@@ -6118,6 +6119,8 @@ by delay. This check says nothing about later audio. No whale events
 scored. License fields were blank in the Figshare API. Link only.
 
 ## S174G Gulf trio
+
+**Additional use, [T-3922](theories/current/gulf-playback.md), 27 December 2026.** The Year 1 report below, §3.2 pp. 29, 33–34 and 38–39, §4.3.2 and §5.4 pp. 104–105, covers the 2002 coda trial, roster, controls and protocol. Patrick Miller, Peter Tyack and Mark Johnson, **Diving Behavior of D-Tagged Sperm Whales**, [22nd Gulf of Mexico Information Transfer Meeting](https://espis.boem.gov/final%20reports/3053.pdf#page=221), OCS Study MMS 2003-073, January 2003 meeting, published March 2004, pp. 213–214, PDF SHA-256 `574f9e671173d3052a39c9584cfc8742b6d22cbbe2e1312d558589485dc8c85f`, repeats the single trial. Credit WHOI and the SWSS field teams. Public reports, no redistribution assumed. Used as a cross-check and to select deployment identifiers for a duration stress test. No pages, audio or individual click marks copied.
 
 - **Ann E. Jochens and Douglas C. Biggs** (eds., 2003), [Sperm Whale
   Seismic Study in the Gulf of Mexico, Annual Report, Year 1](https://espis.boem.gov/final%20reports/3041.pdf),

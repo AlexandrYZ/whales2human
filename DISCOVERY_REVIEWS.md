@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @weals-theater · [#3922](https://github.com/DenisSergeevitch/whales2human/pull/3922) · No discovery changed. [T-3922](theories/current/gulf-playback.md) adds one reported Gulf playback to the coverage of #475. A tag recording and subsequent calling during surfacing do not establish a response.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
