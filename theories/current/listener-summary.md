@@ -26,6 +26,7 @@
 | | come nearer? | Not shown, one day. Closing in faster by more than about 0.09 m/s is excluded | [T-1710](../failed/come-closer.md) |
 | **clicks on the hunt** | follow its pace? | Not shown. At most about 5% of the change | [T-1171](side-by-side.md) |
 | | change its pace by more, in either direction, next minute? | None of three cues cut squared error by 5% across two Atlantic sites. Later cues did better in two of three comparisons on 497 cases. | [T-3091](../failed/pace-change-warning.md) |
+| | end its own hunt within ten minutes when the other speeds up? | The speedup saved 0.84% of the error against a 3% target at 708 forecast moments. The target tag's own history beat both models that used the two tags' histories. Only listed clicks were tested. | [T-3348](../failed/paired-hunt-pace.md) |
 | | turn with it? | No sign. Copying half of its turning or more is excluded, nearly all from one site | [T-2229](unseen-turns.md) |
 | | reduce tail strokes after clicks listed on both tags? | Open. On one Norwegian pair, strokes fell by 1.75 versus 2.25 at other breaks matched on search activity. None of 26 trains also had a close movement match under those rules. | [T-2612](../failed/shared-effort.md), [#2885](https://github.com/DenisSergeevitch/whales2human/pull/2885), [T-3252](../failed/search-before-strokes.md) |
 | **starts or stops clicking** | start or stop within a minute? | No sign. A habit above 3 in 100 is excluded, near companions not covered | [T-2069](../failed/start-stop.md) |
