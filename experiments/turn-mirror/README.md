@@ -113,6 +113,14 @@ set of scored endpoints, including matched histories and controls.
 
 [Counts by tag](support.txt). No vector was missing. The field
 elevation of −38° follows the [Dominica estimate](../../discoveries/compass-repair.md).
+
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/4007#issuecomment-8123220784),
+we recounted the `set` rows at −38° by tag. In panel 3, **19 of the
+25** passing sets came from 061b (19/116 there, **6/172** elsewhere).
+On 12 of 18 tags no set passed. In panel 1 the split was 39/122 on
+061b and 2/170 elsewhere. Even on 061b this checks only a necessary
+condition for the proposed motion.
+
 Different columns use different freedoms. Even the last one does not
 supply a trajectory. Rejections could reflect real acceleration,
 calibration, filtering or field changes. The low acceleration example
