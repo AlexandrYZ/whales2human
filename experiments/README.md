@@ -26057,6 +26057,10 @@ and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
 [Result](../theories/failed/buzz-side.md) · [Plan](buzz-side/plan.md)
 · [Inputs, environment and misses](buzz-side/README.md)
 
+The [training replay](buzz-side/training.md) compares the first 132 eligible
+windows of 2005 with every later block of that size. The third pair win
+depends on which block is left out.
+
 The [one-second replay](buzz-side/clock.md) adds S2648R event times.
 The corrected forecast passes on the same pairs for every fixed offset
 within ±1 s per tag. Seven individual shifts can reverse the decision.

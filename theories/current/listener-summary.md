@@ -82,7 +82,10 @@ Of 318 pages picked by topic and title and read in full, 303 ask the question at
 
 **Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived.
 
-**Which tag starts a feeding buzz?** The [Norwegian chart repair](../../experiments/buzz-marks/README.md)
+**Which tag starts a feeding buzz?** With restored marks the update
+beats shared context on three of four pairs. The third win depends
+on [which minutes of 2005 enter training](../../experiments/buzz-side/training.md).
+The [Norwegian chart repair](../../experiments/buzz-marks/README.md)
 changes at least one tag's latest cue or target in 116 of the 1,121
 paired windows in [T-1286](../failed/buzz-side.md). Including earlier
 history brings the count to 130.
