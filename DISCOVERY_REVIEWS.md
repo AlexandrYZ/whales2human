@@ -6697,3 +6697,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3761](https://github.com/DenisSergeevitch/whales2human/pull/3761) · No discovery changed. [The May order gain](theories/failed/pause-race.md) survived with B's forecast fixed. Two reused dates and unresolved sources leave Listener unchanged.
 
+2026-12-27 · @loglapa · [#3764](https://github.com/DenisSergeevitch/whales2human/pull/3764) · No discovery changed. T-3764 · [Splitting the timing contrast](theories/failed/cue-split.md) showed that current timing helped across all histories only before a planned omission.
+
