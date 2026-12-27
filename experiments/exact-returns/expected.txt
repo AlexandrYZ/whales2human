@@ -20,14 +20,19 @@ day   symbols  observed  expected   min   max   orders   excess without day
 joint histogram sha256 7562e1c52c494671fb674c5c672603fc6f7bb774b698cc2fe17065cb04f6ee24
 upper tail 0.061002638 power at double weight 0.610386023
 blocks: expected 55.000000 SD 2.182633 variable 9 range 46 63
+block upper tail 0.250088162
 S03 restored groups 15 symbols 228 triples 198 returns 61
 day or chain: expected 55.347414 SD 3.195801 variable 12
 possible range 36 77
+daily upper tail 0.054114603
 blocks: expected 58.666667 SD 2.306392 variable 10 range 49 68
+block upper tail 0.215640347
 S03 clean groups 14 symbols 208 triples 180 returns 56
 day or chain: expected 49.589636 SD 3.104986 variable 11
 possible range 31 69
+daily upper tail 0.028500249
 blocks: expected 53.000000 SD 2.003469 variable 9 range 46 60
+block upper tail 0.106626157
 S19A raw, on chosen tags, valid, focal 3933 3080 3068 1179
 S19A pooled strict groups 11 symbols 504 triples 482 returns 233
 day or chain: expected 193.606805 SD 6.152123 variable 10

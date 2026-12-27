@@ -54,6 +54,17 @@ possible and both give three returns.
 | Restore both dates removed by the earlier order screen | 61 / 198 | 55.35 | 3.20 |
 | Exclude short gaps and both sides of near duplicates | 56 / 180 | 49.59 | 3.10 |
 
+[After review](https://github.com/DenisSergeevitch/whales2human/pull/3807#issuecomment-8123102057)
+we reran all three S03 panels. @crimeacs found a missing comparison.
+The exact daily upper tail on the **cleaned** panel is **.028500**.
+Restoring the two screened dates instead of cleaning gives .054115.
+Keeping transitions inside blocks of ten as well gives .250088 on
+the primary panel, .215640 on the restored panel and **.106626**
+on the cleaned panel. The latter combination is a post hoc check.
+The cleaned result crosses .05 only under the daily comparison.
+Neither the primary rule nor the data exclusions have been changed.
+See the [expanded output](../../experiments/exact-returns/expected.txt).
+
 Omitting any day still leaves 4.07 to 5.80 more returns than expected.
 But the primary upper tail .0610 exceeds .05. Weight each compatible
 order twice as much per additional return and the planned rule detects

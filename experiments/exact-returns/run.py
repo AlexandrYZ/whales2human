@@ -36,11 +36,15 @@ def analyze(name, series, full=False, primary=False):
             print("joint histogram sha256", sha256(str(sorted(joint.items())).encode()).hexdigest())
             p, power = trails.test(joint, k)
             print(f"upper tail {float(p):.9f} power at double weight {float(power):.9f}")
+        else:
+            print(f"daily upper tail {float(trails.test(joint, k)[0]):.9f}")
     local = [trails.histogram(s, width=10) for s in series.values()]
     restricted = trails.combine(local)
     _, m, v = trails.moments(restricted)
     print(f"blocks: expected {float(m):.6f} SD {sqrt(v):.6f} variable {sum(len(h)>1 for h in local)}",
           "range", min(restricted), max(restricted))
+    if full:
+        print(f"block upper tail {float(trails.test(restricted, k)[0]):.9f}")
 
 
 if __name__ == "__main__":
