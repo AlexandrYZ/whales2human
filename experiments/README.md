@@ -63619,3 +63619,19 @@ Clear denotes fewer than two intervening starts and interrupted denotes
 at least two. The subset command prints 16 and 52 cases. See the plan
 for the full definitions of pooled and false_boundary.
 
+
+## Heard or not
+
+[T-3887](../theories/current/heard-or-not.md) · [Plan](heard-or-not/plan.md) · [Frame](heard-or-not/frame.csv) · [Codes of the first pass](heard-or-not/codes.csv) · [Added after the first score](heard-or-not/added.csv) · [Power](heard-or-not/power.txt)
+
+Python 3.11+, standard library, no download. The numbers were read from 288 pages of this repository by hand (a Claude agent). `--check` looks for each quote on its page as it stands now, so it can fail after a page is edited. The pages were read at `52c9d3dbc1`.
+
+```sh
+python3 -I experiments/heard-or-not/score.py --self-test
+python3 -I experiments/heard-or-not/score.py --corrected --check
+python3 -I experiments/heard-or-not/score.py
+python3 -I experiments/heard-or-not/score.py --corrected
+python3 -I experiments/heard-or-not/recount.py
+```
+
+Expect `faults: 0`. The first score gives 127 of 233 and 27 of 76 ([output](heard-or-not/output.txt)), the corrected one **136 of 248, 55.2% (48.5 to 62.2)** and **46 of 106, 43.9% (36.0 to 53.3)** ([output](heard-or-not/output-corrected.txt)). `recount.py` counts both again without shared code ([output](heard-or-not/recount.txt)).

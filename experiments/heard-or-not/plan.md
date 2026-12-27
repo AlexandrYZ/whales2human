@@ -84,6 +84,6 @@ The share of pages on which the real cue did better, an equal pair counting one 
 
 *27 December 2026.* The first score ([output.txt](output.txt)) used the codes of `754aed867`. Then the 40 pages were read again, as planned.
 
-1. **The first pass had missed comparisons.** In the 40 pages five printed ones had no row, and two rows took a number from a side check. A word search of all 288 pages for the missing kind followed, with rules 1 to 8 unchanged. It found 45 more. They stand in [added.csv](added.csv) with two replaced rows and one page set to `unclear`. **They were added with the first score known.** [codes.csv](codes.csv) is unchanged.
+1. **The first pass had missed comparisons.** In the 40 pages five printed ones had no row, and two rows took a number from a side check. A word search of all 288 pages for the missing kind followed, with rules 1 to 8 unchanged. With those five it gave 45 new rows. They stand in [added.csv](added.csv) with two replaced rows and one page set to `unclear`. **They were added with the first score known.** [codes.csv](codes.csv) is unchanged.
 2. `score.py --corrected` adds them ([output-corrected.txt](output-corrected.txt)). The rules of the vote are the same. Both scores are reported.
 3. [recount.py](recount.py) counts both votes without code from `score.py` ([recount.txt](recount.txt)). Its last lines, pages with a chance value against the others, were not planned.
