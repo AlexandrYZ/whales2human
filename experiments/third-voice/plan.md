@@ -143,3 +143,39 @@ errors, faint marks and masking can all change the labels. There
 are no guaranteed direct arrivals, verified three-way localization,
 movement or contact times. Check main counts and comparison by
 a second implementation. Next seek continuous localized trios.
+
+## 2026-12-27 · After scoring
+
+Of 54 entry ticks in 4,670, 27 were first appearances. The joint
+model gained one hit but lost .00000595 on squared loss. The
+within-block rank was .803 vs .802 for Separate. Four of five
+linked events had full history on the other view and all four
+were already active there. Two are the #3264 first entries and
+two are returns after a gap. The following checks are descriptive
+only and retain every primary forecast.
+
+* Could a simple timing cue do as well? Add the negative of
+  elapsed time since last start as a ranking score (shorter
+  predicts higher). Repeat the ranks using only negative seconds
+  containing an incumbent start, and separately only earlier
+  negative seconds in the same stratum. Give group sensitivities,
+  report comparison counts, and quantify what the additional
+  alarm changed. Count any incoming role tied with an incumbent
+  and multiple outside starts in one window.
+* For each link show previous onset of the matched label on
+  either recorder relative to its local issue time, and all
+  #3074 links joining starts in the two seven-second histories.
+  Compare time offsets of each prior link from that of the
+  target. When linked, check whether a preceding row and the
+  target have different roles on the first tag and equal roles
+  on the other. This cannot be repaired by renaming roles.
+  Count how many linked targets have this witness even requiring
+  four aligned clicks on both the prior and the target match
+  and relative onset lag disagreement <=5 ms (#3074 click
+  alignment tolerance used here as a descriptive filter).
+  Vary the second tag issue by ±200 ms, #3074's search allowance,
+  and check if at least one same-role **prior start** stays
+  inside the lookback for every shift. Exclude the matched
+  target itself. This tests history stability only, without
+  claiming the target stays ahead of every shifted issue or
+  proving the matching calls are the same acoustic event.
