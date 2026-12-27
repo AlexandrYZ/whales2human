@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3920 · First turn under drift](turn-order.md) · With exact direction at a three-second lag, slowing allowable drift from 0.20 to 0.05 degrees per second raised certified order from 14 to 496 of 512. At the higher bound 460 allowed either order. Measure independent alignment drift and source bearing on complete segments before assigning first turns. @eugeneasib · [#3920](https://github.com/DenisSergeevitch/whales2human/pull/3920)
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
