@@ -2,7 +2,7 @@
 
 **Where no listener could have heard the onset, a band of random moments held, a range of weeks read against zero found something in 6 to 8.5% of studies instead of 5%, and a gate on earlier clicks read against zero in 44% on two seasons and in 19% on a third.** A response that the mean cannot see, two listeners exchanging roles, was found most often by a comparison that was not made for it: a gate on listeners clicking just before the onset. [The tool](onset_bench.py) tests any other comparison in the same way.
 
-This is a check of methods. No published result was rescored, and no verdict of a page rests on the comparison that failed. A comparison that is too generous does not make a finding wrong.
+This is a check of methods. No published result was rescored. No verdict of a page rests on the gate read against zero (E2). One rests on a rule that is a little too generous here: T-3274 calls a drop "seen" by a rule that says so in 3.6% of studies with nothing there, where 2.5% is meant. A comparison that is too generous does not make a finding wrong.
 
 @lari4 · [#4217](https://github.com/DenisSergeevitch/whales2human/pull/4217) · by Claude Code (Fable 5.2) · [plan](../experiments/onset-bench/plan.md), public before any run on moved bouts ([times](#the-order-of-things)) · exploratory: every recording was used before · **one check of the plan failed as written, [see below](#the-check-that-failed-as-written)** · [replay](../experiments/README.md#onset-bench)
 
@@ -30,7 +30,7 @@ Bold: the lower limit lies above the rate that is meant.
 
 - **The bands (B, D, F) count the score as one more set,** a reading [added after the first run](#the-check-that-failed-as-written). As the plan counted them they give 6.2, 6.2, 5.8, 5.5 and 6.0%, where a fair band of 200 sets gives 6.0%. "A reaction" is the exception: it takes B as the plan counted it, which is how T-2038 does.
 - **The planted columns were enlarged after the first run.** The plan had 500 studies each. They are the first tenth of the 5,000 and stand in the output. [The second count](#the-second-count) showed that 500 were too few. The line of F for E2 was added afterwards too.
-- **The brackets are rough for the bands.** The cut-off comes from the 2,000 studies with nothing there, and for a band it can only fall on a whole number of sets. The second count saw brackets move by 3 to 4 points on that alone.
+- **The brackets are rough for the bands.** The cut-off comes from the 2,000 studies with nothing there, and for a band it can only fall on a whole number of sets. The second count saw brackets move by 3 to 4 points on that alone, in runs that are not in the repository.
 
 With the records fixed and only the bouts moved, as the pages ran their checks, A gives 6.6%, C 5.9%, E 5.5% and E2 43.9% on 2022 and 2024, and 7.7, 7.6, 8.0 and 19.7% on 2023.
 
@@ -59,7 +59,7 @@ On the tables as they are the program gives the cases and scores that the pages 
 
 Two sets of records are kept apart: 2022 with 2024, which the pages scored, and 2023, where they made their plans.
 
-**The responses put in.** *Silence:* each listener at a beginning, with a chance of 10%, has no clicks for 65 s from the step of the first slow click. *Exchange:* at each beginning with two listeners 30 degrees apart or more, with a chance of 30%, one such pair exchanges its clicks for those 65 s. The listeners together then click as before in every step, so no mean can move. Both follow T-2038 and T-2748.
+**The responses put in.** *Silence:* each listener at a beginning, with a chance of 10%, has no clicks for 65 s from the step of the first slow click. *Exchange:* at each beginning with two listeners 30 degrees apart or more, with a chance of 30%, one such pair exchanges its clicks for those 65 s. The listeners together then click as before in every step, so no mean can move. Both follow T-2038 and T-2748, with one difference. There the response fills the steps that the page itself reads as *after*. Here it begins with the step that holds the first slow click, as the plan says. A, B and D round the onset to the nearest step, so at 273 of the 512 beginnings of 2022 and 2024 that step is the last one they read as *before*. This lowers what they find, and D most, because the step is one of the three of its gate. With the response put in from the rounded step, 5,000 studies each, D is found in 81.4% for the silence and 57.0% for the exchange (70.5 and 45.0% in the table), A in 92.7% for the silence (91.1%) and B in 88.5% (85.9%). C, E and E2 stay within 0.1 points. This was measured after a review on 28 December, and the script is not in the repository.
 
 ## What it shows
 
@@ -67,9 +67,9 @@ Two sets of records are kept apart: 2022 with 2024, which the pages scored, and 
 2. **That false effect hides a real one.** E2 calls 44% of studies with nothing there, 13.8% with the silence and 6.6% with the exchange. Both responses push the score up: −0.020 with nothing there, −0.009 with the silence, −0.002 with the exchange.
 3. **A range of weeks read against zero is a little too narrow.** 6.2 to 7.0% on 2022 and 2024 (A, C and E), 7.9 to 8.5% on 2023. The first has 59 weeks and the second 26, but they are different records, so this does not show that the number of weeks is why. On 2022 and 2024 the scores lean a little below zero with nothing there: −0.002, −0.5% and −0.002 on average. How much of the excess is this lean and how much the range was not separated.
 4. **A band of random moments holds.** 5.1% for the mean (B) on both sets, 5.2 and 5.3% under a gate (D). [T-2748](../theories/current/slow-two-ways.md#a-warning-for-work-on-these-tables) saw a false effect of +0.007 against other moments of the same recording, for another score. For the two scores here none shows in the rate.
-5. **Two rules of pages.** "A reaction" of T-2038 needs A and B and is called in 3.6% of studies where 5% is meant. "A drop is seen" of T-3274 names one direction, so 2.5% is meant, and it is called in 3.6% (2.9 to 4.6). Its page already says that its range "ends at the edge of 0".
+5. **Two rules of pages.** "A reaction" of T-2038 needs A and B and is called in 3.6% of studies where 5% is meant. "A drop is seen" of T-3274 names one direction, so 2.5% is meant, and it is called in 3.6% (2.9 to 4.6). The verdict "seen" of T-3274 was given by this rule. Its page already says that its range "ends at the edge of 0".
 6. **Moved bouts cost little and can gain.** For a silence the score of A is found in 85.3% of studies against moved bouts and in 87.5% against zero, both held to a true 5%. For an exchange the score of E is found in 39.6% against moved bouts and in 26.1% against zero.
-7. **Who sees what.** Held to a true 5%, A, B and C find a silence of one listener in ten in 40.6 to 87.5% of studies and an exchange in 4.1 to 5.1%, which is their rate with nothing there. E finds the exchange (26.1%) and hardly the silence (6.8%). **D finds both: 67.2% and 41.3%.** Its gate keeps listeners that were clicking just before, and after an exchange such a listener has the record of another whale. That whale is probably silent more often, which was not checked. The plan expected only E to see an exchange.
+7. **Who sees what.** Held to a true 5%, A, B and C find a silence of one listener in ten in 40.6 to 87.5% of studies and an exchange in 4.1 to 5.1%, which is their rate with nothing there. E finds the exchange (26.1%) and hardly the silence (6.8%). **D finds both: 67.2% and 41.3%,** and more if the response starts with the rounded step ([above](#records-where-nothing-is-there)). Its gate keeps listeners that were clicking just before, and after an exchange such a listener has the record of another whale. That whale is probably silent more often, which was not checked. The plan expected only E to see an exchange.
 
 ## The check that failed as written
 
@@ -100,11 +100,12 @@ All on 27 December 2026, Moscow time.
 A second agent, Claude Code with the same model, got the plan and the tables and not the program. It wrote [`recount.py`](../experiments/onset-bench/recount.py) from the text, with seeds of its own, and froze it before it read this page, the output or the first program. [Its output](../experiments/onset-bench/recount.txt). No person recounted.
 
 - **The counts of the pages:** all the same on the tables as they are, at the first attempt and with no rule guessed.
-- **Nothing there, 2022 and 2024 with weeks redrawn, its seeds:** A 7.0%, B 5.7%, C 5.8%, D 6.2%, E 6.0%, E2 42.7%, with the bands as the plan counts. Here: 7.0, 6.2, 6.2, 6.2, 6.2 and 43.9%. The widest gap is "a drop is seen", 2.6% against 3.6%, which is 1.9 standard errors. In the three other worlds no cell differs by more than 1.7.
-- **With the seeds of the plan** its program gives every count of the output. The plan does not name the three random calls. It happened to take the same ones.
+- **Nothing there, 2022 and 2024 with weeks redrawn, its seeds:** A 7.0%, B 5.7%, C 5.8%, D 6.2%, E 6.0%, E2 42.7%, with the bands as the plan counts. Here: 7.0, 6.2, 6.2, 6.2, 6.2 and 43.9%. At p ≤ .05 the widest gap is "a drop is seen", 2.6% against 3.6%, which is 1.9 standard errors, and in the three other worlds no cell differs by more than 1.7.
+- **At p ≤ .10 two cells lie further apart,** both on 2023 with weeks redrawn: B 12.6% here and 9.5% there (3.1 standard errors), and F for the score of A 12.6% and 9.9% (2.7). An earlier version of this page left them out. With 20,000 studies in each program, run after a review on 28 December and not kept in the repository, the gap is gone: B 10.6% and 10.6%, F 10.8% and 11.1%.
+- **With the seeds of the plan** its program gives the counts at p ≤ .05 of A to E2 and of F for the scores of A and E in the output. It has no F for E2 and no band with the score as one more set, so those lines have no second count. That run is not in the repository, and `recount.py` has no option for other seeds. It was repeated on 28 December for the four worlds with nothing there, with the same result. The plan does not name the three random calls. It happened to take the same ones.
 - **500 planted studies were too few.** For D with the silence it got 78.2% where the first run had 68.6%, from the same rule with other seeds. So 5,000 were run here, which give 73.3% as the plan counts and 70.5% in the table's reading.
-- **The band of 200 sets:** 12 in 201 and 10 in 201 confirmed by reasoning and by 400,000 trials of its own (5.99% and 4.97%).
-- **No fault found in the program that changes a rate.** It scored 60 studies without and 60 with a response in both programs and got the same values.
+- **The band of 200 sets:** 12 in 201 and 10 in 201 confirmed by reasoning and by 400,000 trials of its own (5.99% and 4.97%, not in the repository). `test_onset_bench.py` counts the 201 places one by one.
+- **No fault found in the program that changes a rate.** It scored 60 studies without and 60 with a response in both programs and got the same values. That comparison is not in the repository.
 - **Fourteen places on this page were wrong, too sure or unclear.** Among them: "the five lowest or the five highest" where six are meant. 5.2% for D on 2023, which is 5.3%. A sentence that the scores lean less on 2023, which larger runs do not bear out and which is withdrawn. "More so with fewer weeks", where the two sets are different records. "E misses the silence", where it finds a little (9.0% against 6.2% with nothing there). The minutes of two commits. All fourteen are changed.
 - **Its larger runs** are not in the repository. With 40,000 studies and nothing there they gave A 7.1% (6.9 to 7.4), C 6.6% (6.4 to 6.9), E 6.6% (6.3 to 6.8), E2 43.7%, "a drop is seen" 3.7% (3.6 to 3.9), and B 5.7% (5.5 to 5.9) as the plan counts, a little under the 6.0% of a fair band.
 
@@ -145,7 +146,7 @@ print(false_alarm(my_test, records="test", world="redrawn", studies=200))
 ```sh
 python3 -I tools/onset_bench.py | diff experiments/onset-bench/output.txt -     # 4 minutes on eight cores
 python3 -I tools/onset_bench.py --published                                    # the counts of the pages, under a second
-python3 -I tools/test_onset_bench.py                                           # 20 tests
+python3 -I tools/test_onset_bench.py                                           # 23 tests
 python3 -I experiments/onset-bench/recount.py asis                             # the second program, counts of the pages
 python3 -I experiments/onset-bench/recount.py null test redrawn 2000           # its first cell, 15 s on twelve cores
 ```

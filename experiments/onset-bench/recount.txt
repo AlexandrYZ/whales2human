@@ -1,3 +1,59 @@
+== as is, test
+   A_cases                          1047
+   A_score                          -0.009949060808659663
+   A_sum                            -125
+   A_weeks                          54
+   C_cases                          1047
+   C_float_vs_exact_steps_differ    0
+   C_rule                           True
+   C_score                          -0.1028606498850011
+   D_n                              275
+   D_score                          0.7127272727272728
+   E2_cases                         514
+   E2_score                         -0.029182879377431907
+   E2_weeks                         47
+   E_beginnings_all                 275
+   E_beginnings_with_case           246
+   E_cases                          611
+   E_score                          -0.012411347517730497
+   E_sum                            -91
+   E_weeks                          47
+   beginnings_all                   512
+   beginnings_with_listener         449
+   groups                           [80, 281, 60, 194]
+   pA                               0.208
+   pC                               0.048
+   pE                               0.212
+   pE2                              0.008
+   weeks_with_listener              59
+== as is, dev
+   A_cases                          559
+   A_score                          -0.011329755515802028
+   A_sum                            -76
+   A_weeks                          25
+   C_cases                          559
+   C_float_vs_exact_steps_differ    0
+   C_rule                           False
+   C_score                          -0.002053414513936147
+   D_n                              150
+   D_score                          0.7866666666666666
+   E2_cases                         257
+   E2_score                         -0.005836575875486381
+   E2_weeks                         21
+   E_beginnings_all                 123
+   E_beginnings_with_case           117
+   E_cases                          311
+   E_score                          0.0037513397642015005
+   E_sum                            14
+   E_weeks                          21
+   beginnings_all                   229
+   beginnings_with_listener         210
+   groups                           [69, 206]
+   pA                               0.286
+   pC                               0.956
+   pE                               0.81
+   pE2                              0.716
+   weeks_with_listener              26
 == test-redrawn-null-2000: 2000 studies in 15 s
    mean cases A 1067.5, weeks A 55.5, cases E 588.7, cases E2 491.4, D listeners 281.8
    recordings that kept their own bouts: 0; largest m: 8

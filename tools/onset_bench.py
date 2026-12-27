@@ -19,6 +19,7 @@ Your own comparison:
 
     print(false_alarm(my_test, records="test", world="redrawn", studies=200))
 """
+import argparse
 import csv
 import hashlib
 import math
@@ -534,7 +535,8 @@ def false_alarm(test, records="test", world="redrawn", studies=200, seed=0, how=
 
 
 def published():
-    """The cases and scores of the pages on the tables as they are. Stops if one is not as published."""
+    """Whether the cases and scores of the pages come out on the tables as they are, for both sets, and the lines to print.
+    The 2023 line prints its published counts only if they do not come out."""
     ok, lines = True, []
     for records in RECORDS:
         recs = records_of(records)
@@ -549,8 +551,15 @@ def published():
             got = (r["cases A"], all_beginnings, r["weeks A"], round(r["score A"], 3), round(r["score C"], 3),
                    r["cases D"], round(r["score D"], 3), r["cases E"], r["beginnings E"], r["weeks E"], round(r["score E"], 4), r["cases E2"], round(r["score E2"], 4))
             want = (1047, 512, 54, -0.010, -0.103, 275, 0.713, 611, 246, 47, -0.0124, 514, -0.0292)
-            ok = got == want
-            lines.append(f"  published for the test set: {want}\n  here:                       {got}  {'the same' if ok else 'NOT THE SAME'}")
+            same = got == want
+            lines.append(f"  published for the test set: {want}\n  here:                       {got}  {'the same' if same else 'NOT THE SAME'}")
+        else:                       # T-2038 (development.txt, power.txt) and T-3274 (-0.2%)
+            got = (r["cases A"], all_beginnings, r["weeks A"], round(r["score A"], 4), round(r["score C"], 3))
+            want = (559, 229, 25, -0.0113, -0.002)
+            same = got == want
+            if not same:
+                lines.append(f"  published for the development set: {want}\n  here:                              {got}  NOT THE SAME")
+        ok = ok and same
     return ok, lines
 
 
@@ -596,18 +605,29 @@ def table(res, title):
         print(f"{NAMES[key]:49s}|{cell(sum(x <= 0.05 for x in p), n):>18s} |{cell(sum(x <= 0.10 for x in p), n):>18s} |", flush=True)
 
 
+def options(argv):
+    a = argparse.ArgumentParser(description="How often an onset comparison says 'found' when nothing is there.", allow_abbrev=False)
+    a.add_argument("--quick", action="store_true", help="a tenth of the studies")
+    a.add_argument("--published", action="store_true", help="only the counts of the pages on the tables as they are")
+    a.add_argument("--jobs", type=int, default=os.cpu_count(), help="processes to use (default: all cores)")
+    got = a.parse_args(argv)
+    if got.jobs < 1:
+        a.error("--jobs must be 1 or more")
+    return got
+
+
 def main(argv):
+    asked = options(argv)
     ok, lines = published()
     print("The tables as they are\n" + "\n".join(lines))
     if not ok:
         sys.exit("The counts of the pages do not come out. No table.")
     print("Added after the first run. Weeks with a listener, which are redrawn: "
           + ", ".join(f"{r} set {len({x.week for x in records_of(r).values() if x.steps})}" for r in RECORDS))
-    if "--published" in argv:
+    if asked.published:
         return
-    studies = 200 if "--quick" in argv else 2000
-    jobs = int(argv[argv.index("--jobs") + 1]) if "--jobs" in argv else os.cpu_count()
-    with Pool(jobs) as pool:
+    studies = 200 if asked.quick else 2000
+    with Pool(asked.jobs) as pool:
         none = {}
         for records in RECORDS:
             for world in WORLDS:

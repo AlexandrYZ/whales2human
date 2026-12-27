@@ -56649,12 +56649,12 @@ change, not to read the rates.
 python3 -I tools/onset_bench.py | diff experiments/onset-bench/output.txt -     # 4 minutes on eight cores, --jobs N for fewer
 python3 -I tools/onset_bench.py --published                                    # the counts of the pages on the tables as they are
 python3 -I tools/onset_bench.py --quick                                        # a tenth of the studies
-python3 -I tools/test_onset_bench.py                                           # 20 tests
+python3 -I tools/test_onset_bench.py                                           # 23 tests
 ~~~
 
 No output of `diff` means that every cell came out again. Seeds are fixed and the result does not depend on the number of processes. [The first run](onset-bench/output-first.txt) is kept as it came out, before the lines marked "Added after the first run" were printed. No manual steps.
 
-The second program was written by another agent from the plan and the tables alone. It has its own seeds, so expect [its output](onset-bench/recount.txt) and not that of the first. It does not check the tables, so run it after `--published`. It writes `out-*.json` beside itself, which are not kept. All seven runs take about a minute on twelve cores (`RECOUNT_PROCS` sets their number).
+The second program was written by another agent from the plan and the tables alone. It has its own seeds, so expect [its output](onset-bench/recount.txt), in the order of the commands below, and not that of the first. It does not check the tables, so run it after `--published`. It writes `out-*.json` beside itself, which are not kept. All seven runs take about a minute on twelve cores (`RECOUNT_PROCS` sets their number).
 
 ~~~sh
 python3 -I experiments/onset-bench/recount.py asis

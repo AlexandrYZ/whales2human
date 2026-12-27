@@ -3,6 +3,8 @@
     python3 -I tools/test_onset_bench.py
 
 The windows of every comparison are counted a second time, step by step, on made-up listeners and on the tables."""
+import contextlib
+import io
 import math
 import random
 import sys
@@ -113,11 +115,34 @@ class Ways(unittest.TestCase):
         self.assertEqual(ob.band_p((100, 10), sets), 1.0)
         self.assertEqual(ob.band_p((1, 2), [(1, 0)] * 200), 1.0)  # sets without cases speak for nobody
 
+    def test_band_with_the_score_as_one_more_set(self):
+        sets = [(k, 10) for k in range(200)]
+        for score, want in ((3, 10), (4, 12), (196, 10), (195, 12)):      # four sets at or beyond the score, or five
+            self.assertAlmostEqual(ob.band_one((score, 10), sets), want / 201)
+        self.assertEqual(ob.band_one((100, 10), sets), 1.0)
+        self.assertEqual(ob.band_one((1, 2), [(1, 0)] * 200), 1.0)
+        # a fair comparison: the score takes each of the 201 places once
+        places = [ob.band_one((2 * k - 1, 10), [(2 * j, 10) for j in range(200)]) <= 0.05 for k in range(201)]
+        self.assertEqual(sum(places), 10)
+        places = [ob.band_p((2 * k - 1, 10), [(2 * j, 10) for j in range(200)]) <= 0.05 for k in range(201)]
+        self.assertEqual(sum(places), 12)
+
     def test_limits_and_cut_off(self):
         low, high = ob.limits(100, 2000)
         self.assertTrue(0.040 < low < 0.042 and 0.060 < high < 0.061)
         none = [k / 100 for k in range(100)]                      # 0.00 to 0.99: six at or below .05
         self.assertEqual(ob.honest(none, [0.04, 0.05, 0.2]), 1 / 3)
+
+
+class Options(unittest.TestCase):
+    def test_options(self):
+        self.assertEqual(ob.options(["--jobs=4"]).jobs, 4)
+        self.assertEqual(ob.options(["--jobs", "4"]).jobs, 4)
+        self.assertEqual((ob.options([]).quick, ob.options([]).published), (False, False))
+        self.assertEqual((ob.options(["--quick"]).quick, ob.options(["--published"]).published), (True, True))
+        for wrong in (["--publish"], ["--jobs"], ["--jobs", "0"], ["quick"]):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                ob.options(wrong)
 
 
 class OnTheTables(unittest.TestCase):
@@ -128,6 +153,17 @@ class OnTheTables(unittest.TestCase):
     def test_the_pages_come_out(self):
         ok, lines = ob.published()
         self.assertTrue(ok, "\n".join(lines))
+
+    def test_a_changed_2023_count_is_seen(self):
+        rec = next(r for r in self.recs.values() if r.steps and ob.marks(r, r.seconds).at)
+        table = rec.table
+        rec.table = ob.Table(rec.steps + rec.steps[:1], rec.seconds)
+        try:
+            ok, lines = ob.published()
+        finally:
+            rec.table = table
+        self.assertFalse(ok)
+        self.assertIn("NOT THE SAME", lines[-1])
 
     def test_nobody_keeps_its_bouts_and_groups_hold(self):
         rings = ob.move(self.recs, random.Random(5))
@@ -166,6 +202,7 @@ class OnTheTables(unittest.TestCase):
         for how in ob.PLANT:
             study = ob.make_study(self.recs, random.Random(11), "fixed")
             before = {id(u): [s[:] for s in u.steps] for u in study.units}
+            tables = {name: [s[:] for s in r.steps] for name, r in self.recs.items()}
             ob.plant(study, how, random.Random(12), share=1.0)
             changed = 0
             for u in study.units:
@@ -181,8 +218,8 @@ class OnTheTables(unittest.TestCase):
                     for s in u.steps:
                         self.assertTrue(all(s[j] == 0 for j in allowed if j < len(s)))
             self.assertGreater(changed, 0)
-            for r in self.recs.values():                           # the tables themselves are never written to
-                self.assertTrue(all(len(s) in (59, 107) for s in r.steps))
+            for name, r in self.recs.items():                      # the tables themselves are never written to
+                self.assertEqual(r.steps, tables[name])
 
     def test_the_tables_stay_as_read(self):
         fresh = ob.read("development")
