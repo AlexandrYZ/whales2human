@@ -64823,5 +64823,6 @@ python3 -I $E/callers.py hosts 1 > hosts.csv && python3 -I $E/second.py $D hosts
 ```sh
 E=experiments/caller-hunts
 python3 -I $E/tags.py CODAS.csv clall.txt S06 | diff - $E/tags.txt && echo the same            # a quarter of a minute
+python3 -I $E/second_tags.py CODAS.csv clall.txt | diff - $E/second_tags.txt && echo the same  # ten seconds, no other packages
 python3 -I $E/false_rows.py clall.txt | diff - $E/false_rows.txt && echo the same              # a minute and a half
 ```

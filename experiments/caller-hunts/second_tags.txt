@@ -1,0 +1,5 @@
+115 calls of the wearers of 22 tags. A hunt begins within 30 s after | a hunt had ended within 30 s before
+the wearer's own calls                               20 of 106, usual 1.6% |  2 of  88, usual 1.3%
+  with no call of another whale within a minute       7 of  21, usual 2.1% |  2 of  16, usual 2.8%
+calls of other whales                                12 of  97, usual 1.5% |  1 of  86, usual 1.1%
+  with no call of the wearer within a minute          2 of  22, usual 1.3% |  1 of  21, usual 1.6%

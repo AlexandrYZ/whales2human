@@ -38,7 +38,7 @@ These whales have been looked at many times. Everything here is **exploratory**,
 | Of other whales, as heard by the tag | 12 of 97 (12.4%) | 1.5% | 1 of 86 (1.2%) | 1.1% |
 | … the wearer did not call within a minute | 2 of 22 (9.1%) | 1.3% | 1 of 21 (4.8%) | 1.6% |
 
-*Usual: the same calls moved by 1 to 10 minutes.*
+*Usual: the same calls moved by 1 to 10 minutes.* A [second program](second_tags.py) in plain loops, by the same agent, gives the same [sixteen numbers](second_tags.txt).
 
 - **It is quick.** From the end of the call to the first steady 15 s it takes 5 to 10 s in the middle half of the 20 cases. They come on 10 of the 14 dates, at most 4 on one.
 - **Depth alone does not explain it.** Whales call on the way down, and on the way down they begin to hunt. But at silent moments of the same depth (within 15 m) and the same sinking (within 0.3 m/s) 4.8 hunts would begin, not 20 (counted for the 99 calls with at least twenty such moments). All 20 calls but one were made at 100 m or deeper, all while sinking. After the 57 calls above 100 m of whales that were not sinking no hunt began.
@@ -93,7 +93,7 @@ The forecast fails unless the last line is reached. The page prints the share, t
 - **Nothing there:** the calls were laid into other recordings as they are, up to 24 times each. After 1.0% of those out of silence a hunt began by accident, and 1.2% stood just after one.
 - **Something there:** 1,063 calls were laid 3 to 15 s before a hunt that does begin in those recordings. The rules find 96% of these hunts.
 
-400 made-up studies each, with all readings:
+400 made-up studies each (seed 2152), with all readings. All 5,200 could be scored. The smallest effect that matters here is one call in ten, half of what the tags show: below that a call would say little about the caller.
 
 | Share of the calls laid just before a hunt | "The rule holds" | "At most half as often" | Another reading |
 | --- | ---: | ---: | ---: |
@@ -111,7 +111,7 @@ The calls of one recording stay together when they are laid into another. The pl
 
 ## What no result can settle
 
-- **Caller or companion.** The recorder knows a direction, not a whale. The table above says that both begin to hunt after calls.
+- **Caller or companion.** The recorder knows a direction, not a whale. The table above says that both begin to hunt after calls. What could tell them apart is the size of the whale: the time between the pulses inside a click, in the call and in the hunt ([T-3213](../../theories/current/blake-calls.md) has it for some calls). It needs the sound and will be tried on the hits only if the rule holds, as an exploratory step.
 - **The start of the dive.** Whales call before they part and go down, and then they hunt. Tags say that depth and sinking alone give a quarter of the effect. Here no depth is known. That the hunt begins within seconds, and the comparison with other minutes of the same recording, speak against a slow cause only.
 - **The first clicks of a hunt taken for a call.** The click lists of 118 tagged whales hold no codas, and still the softest rule of the search finds 17 rows just before one of 1,636 hunts, and 14 just after one ([program](false_rows.py), [output](false_rows.txt)). 15 and 10 of them are from Norway. In the Azores, the Gulf of Mexico, off Dominica and Delaware it is 0 and 3 of 1,090 hunts. So such rows stand after a hunt about as often as before it, and the last reading but one is there for them.
 - **Heard is not made.** A whale that turns its beam to the recorder begins to be heard. If it did so just after calling, that would look like a hunt.
@@ -120,3 +120,7 @@ The calls of one recording stay together when they are laid into another. The pl
 ## Afterwards
 
 Whatever comes out, the page gets the output as it is. If the rule holds, a rule written down in advance will have held on whales that were not used to choose it, in another sea, and we will ask the maintainer which check of the stage "Caller" that passes. If it fails, the page moves to the failed theories, and what is known off Dominica stays what it is: a pattern on a few tags.
+
+## Changes before the score
+
+- 27 December 2026, 21:10 UTC: added the second count of the tags, what could tell the caller from a companion, and the smallest effect that matters. No rule, count or program of the test changed.
