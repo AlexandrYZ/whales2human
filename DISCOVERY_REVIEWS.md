@@ -5875,6 +5875,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3351](https://github.com/DenisSergeevitch/whales2human/pull/3351) · No discovery changed. The [Azores comparison](theories/current/azores-decoys.md#corrected-azores-comparison) now favors the simultaneous tag in three experiments. The verdict stays inconclusive and progress is unchanged.
 
+2026-12-27 · [#3683](https://github.com/DenisSergeevitch/whales2human/pull/3683) · @dKosarevsky · No discovery changed. Two groups reached five scores and 18 late-entry outcomes remain unresolved. [Can the intervening start predict the overdue return?](theories/current/pending-beat.md) reuses known dates. A returned within a second on all ten selected in #3682 but in 5/13 scored cases already over half a second late when B started.
+
 2026-12-26 · [#3352](https://github.com/DenisSergeevitch/whales2human/pull/3352) · No discovery changed. [Eleven closure labels](theories/failed/third-depth.md#comparing-depths-at-the-same-instant) changed on simultaneous depths. The simple warning lost to local permutation. Progress unchanged.
 
 2026-12-26 · [#3355](https://github.com/DenisSergeevitch/whales2human/pull/3355) · No discovery changed. [Later weighting](theories/failed/buzz-ffi.md#does-later-feeding-carry-more-weight) raised turn forecast error relative to the fraction and reversal. Progress unchanged.

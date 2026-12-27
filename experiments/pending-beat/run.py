@@ -177,17 +177,76 @@ def report(label, rows, t):
           'omit', (min(omit), max(omit)) if omit else '-')
 
 
+def bin_wait(c, x, t):
+    y = t[c.a]-c.d-x
+    return 0 if y <= D('.15') else 1 if y <= 1 else 2
+
+
+def probability(label, rows, t):
+    values = defaultdict(list)
+    for c, x in rows:
+        def f(s):
+            return Z.cdf(log(float((c.p+x+s)/c.p))/.35)
+
+        r = (f(1)-f(0))/(f(10)-f(0))
+        hit = int(bin_wait(c, x, t)<2)
+        values[c.group].append(((hit-r)**2, (hit-2*r/(1+r))**2))
+    print('probability', label, Counter(bin_wait(c, x, t) for c, x in rows),
+          [mean(mean(v[j] for v in group) for group in values.values()) for j in (0, 1)] if rows else [])
+
+
+def audit(scored, paired, controls, issued, t):
+    # Descriptive comparison restricted to groups containing both offsets.
+    common = {c.group for c, x in scored if x>D('.5')} & {c.group for c, x in scored if x<=D('.5')}
+    for cut in (False, True):
+        sample = [(c, x) for c, x in scored if (x>D('.5')) == cut]
+        report('common groups '+str(cut), [z for z in sample if z[0].group in common], t)
+        n = sum((x>D('.5')) == cut for x in issued)
+        hit = sum(bin_wait(c, x, t)<2 for c, x in sample)
+        print('bounds', cut, n, hit, hit+n-len(sample))
+        if not cut:
+            report('early entry', sample, t)
+        probability('late' if cut else 'early', sample, t)
+    probability('all', scored, t)
+    for name, keep in [('150ms', lambda c, x: t[c.a]-t[c.b]>D('.15')),
+                       ('late', lambda c, x: x>D('.5'))]:
+        remaining = {c.group for c, x in scored if keep(c, x)}
+        report('same groups '+name, [z for z in scored if z[0].group in remaining], t)
+    for late in (False, True):
+        pairs = [(r, s) for r, s in zip(paired, controls) if not late or r[1]>D('.5')]
+        print('paired table', late, len({v.anchor for _, (v, x) in pairs}),
+              Counter((bin_wait(*r, t), bin_wait(*s, t)) for r, s in pairs))
+        for j, name in enumerate(('real', 'control')):
+            rows = [z[j] for z in pairs]
+            probability(name, rows, t)
+            if late:
+                report('late '+name, rows, t)
+        by = defaultdict(list)
+        for (c, x), (v, y) in pairs:
+            a, b = stats(c, x, t), stats(v, y, t)
+            by[c.group].append((a[0]-b[0], a[1]-b[1]))
+        for g in sorted(by):
+            rest = [r for k, r in by.items() if k != g]
+            if rest:
+                print('pair omit', g, [mean(mean(v[j] for v in r) for r in rest) for j in (0, 1)])
+
+
 def run(groups, t, role, bad):
     flow = Counter()
     beats = project(groups, t, role, bad, flow)
     scored, old, upper, disjoint, paired, controls = [], [], [], [], [], []
-    end = {}
+    end, issued = {}, []
     for c in sorted(beats, key=lambda v: (t.get(v.b, D('Infinity')), v.anchor)):
         status = issue(c, t, bad)
         flow[status] += 1
         if status != 'issued':
             continue
         x = t[c.b]-c.d
+        # Reconstruct the issue using only the prefix, keeping QC frozen.
+        key = c.key[:3]
+        prefix = {key: [j for j in groups[key] if t[j]<=t[c.b]]}
+        assert c._replace(a=None) in project(prefix, t, role, bad, Counter())
+        issued.append(x)
         result = outcome(c, x, t, bad)
         flow['A', result] += 1
         print('issue', c.key[0], c.anchor, c.b, c.a, x, result, c.steady, c.both,
@@ -216,11 +275,14 @@ def run(groups, t, role, bad):
                 controls.append((v, x))
         else:
             flow['no control'] += 1
+    audit(scored, paired, controls, issued, t)
     print('flow', len(beats), flow)
     print('caps and expected', sum(c.p/2-x<=1 for c, x in old), sum(old_probability(*z) for z in old))
     report('all', scored, t)
     for g in sorted({c.group for c, x in scored}):
-        report(g, [z for z in scored if z[0].group == g], t)
+        subset = [z for z in scored if z[0].group == g]
+        report(g, subset, t)
+        print('split', g, Counter((x>D('.5'), t[c.a]-t[c.b]<=1) for c, x in subset))
     report('already late', [(c, x) for c, x in scored if x>D('.5')], t)
     report('old', old, t)
     report('other', [z for z in scored if z not in old], t)
