@@ -75,6 +75,27 @@ def verdict(inside, outside, count):
     return 'reject' if inside > EPS or outside <= 0 else 'holds'
 
 
+def diagnostics(pred, scores, rows, groups):
+    zero = np.logical_and.reduce([pred[key][:, 728] == 0
+                                  for key in ('authentic', 'near', 'far')])
+    free = np.array([row['free_slack'] for row in rows])
+    weights = np.zeros(len(rows))
+    for day, idx in groups.items():
+        weights[idx] = 1 / (3 * len(idx))
+        inside = idx[free[idx] <= ZERO]
+        outside = idx[free[idx] > ZERO]
+        values = scores[outside]
+        print(day, 'triple zeros inside/outside', zero[inside].sum(), zero[outside].sum(),
+              'outside L +/-/0', (values > 0).sum(), (values < 0).sum(), (values == 0).sum(),
+              'outside mm', 1000 * weights[outside] @ values)
+    mm = 1000 * weights * scores
+    print('third 078 mm', mm[groups['078'][2]])
+    for tolerance in (ZERO, .0016, .0018, .002, .01, .02):
+        keep = free <= tolerance
+        print('free tolerance', tolerance, 'inside', keep.sum(),
+              'inside/outside mm', mm[keep].sum(), mm[~keep].sum())
+
+
 def main(order, cue, motion, fit, root, out):
     if sha256(order.read_bytes()).hexdigest() != ORDER:
         raise ValueError('Unexpected ORDER script')
@@ -98,6 +119,7 @@ def main(order, cue, motion, fit, root, out):
         print(day, 'free inside', sum(~masks[idx, 2]), '/', len(idx),
               PARTS, masks[idx].sum(axis=0))
 
+    ascent = []
     for n, table in enumerate(tables, 1):
         records = api['read'](table)
         ids = np.arange(2000*(n-1)+1, 2000*n+1)
@@ -121,6 +143,9 @@ def main(order, cue, motion, fit, root, out):
                 columns[prefix+key] = values
             if not prefix:
                 full = total
+                ascent.append(parts[:, 8::20])
+                if n == 2:
+                    diagnostics(pred, losses[:, 728], rows, groups)
             if n == 2:
                 inside = parts[:2, 728].sum()
                 outside = parts[2, 728]
@@ -132,6 +157,12 @@ def main(order, cue, motion, fit, root, out):
         columns['L'] = full
         donor['write'](out/table.name, [dict(zip(columns, row))
                                        for row in zip(*columns.values(), strict=True)])
+    parts = np.hstack(ascent)
+    inside = parts[:2].sum(axis=0)
+    positive = parts.sum(axis=0) > 0
+    holds = (inside <= EPS) & (parts[2] > 0)
+    print('4 s ascent exact inside zeros', (inside == 0).sum(), '/', inside.size,
+          'holds among positive', (holds & positive).sum(), '/', positive.sum())
 
 
 if __name__ == '__main__':

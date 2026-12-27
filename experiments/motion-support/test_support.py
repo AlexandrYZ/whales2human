@@ -9,6 +9,14 @@ audit = runpy.run_path(str(Path(__file__).with_name('run.py')))
 
 
 class SupportTests(unittest.TestCase):
+    def test_disjoint_ranges(self):
+        donors = np.repeat([[0.], [1.], [5.], [6.]], 4, axis=1)
+        dates = np.array([0, 0, 1, 1])
+        # Free mixtures bridge the gap at 2. Balanced mixtures start at 2.5.
+        for fixed, expected in [(False, 0.), (True, .5)]:
+            self.assertAlmostEqual(audit['slack']([2.]*4, donors, dates, fixed),
+                                   expected, places=9)
+
     def test_mixtures(self):
         donors = np.eye(4)
         dates = np.array([0, 0, 1, 1])
