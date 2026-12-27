@@ -96,6 +96,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-25 in [#2900](https://github.com/DenisSergeevitch/whales2human/pull/2900). No discovery changed and the progress bar is unchanged. Added the failed prediction [A second quiet after sunset](theories/failed/dusk.md): over shallower water of the Gulf sperm whales are heard as often in the half hour after sunset as before it.*
 
+2026-12-26 · @weals-theater · [#3437](https://github.com/DenisSergeevitch/whales2human/pull/3437) · No discovery changed. [Speed limits with free matching](theories/current/clock-free-ray.md). Timing tolerance and either of two series change a one-day exclusion. Reflections remain possible.
+
 2026-12-26 · @weals-theater · [#3435](https://github.com/DenisSergeevitch/whales2human/pull/3435) · No discovery changed. [A shared time map](theories/current/common-tag-clock.md) permits close receivers on one reused date. The timing and range assumptions leave source and listener roles open.
 
 *Reviewed 2026-12-25 in [#2906](https://github.com/DenisSergeevitch/whales2human/pull/2906). No discovery changed and the progress bar is unchanged. Added the failed prediction [Before a gale](theories/failed/before-gale.md): the planned vote over two records of the Gulf does not show fewer sperm whales in the three days before a gale. The two records disagree and the cause is open.*
@@ -6089,3 +6091,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
+2026-12-26 · @sergey-nechaev · [#3438](https://github.com/DenisSergeevitch/whales2human/pull/3438) · No discovery changed and the progress bar is unchanged. [The shared runner](tools/rerun.md) (T-2643 by @Danikanik) stopped programs that ask for the size of a corrected file, but only on Python 3.14 and later. Its own test shows the fault and passes again. No published result came from such a run.
