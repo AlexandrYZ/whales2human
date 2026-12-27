@@ -8,7 +8,7 @@
 
 ## Plain-language summary
 
-Along the sequential coda order within each recording date across four ocean catalogues (`S02`, `S782M` clean+deduped, `S01`, `S03`), does mean inter-click interval (`sum(ICIs) / len(ICIs)`) show positive lag-1 Spearman persistence above 200 within-date permutations? Excess lag-1 Spearman persistence above 200 within-date permutations: `S02` `0.3205` (`U=226`, `p=0.0001`), `S782M` `0.5086` (`U=80`, `p=0.0001`), `S01` `0.6215` (`U=95`, `p=0.0001`), `S03` `0.2293` (`U=23`, `p=0.0003`). Outcome: **`Exploratory`**.
+Along the **catalogue sequence order** (`coda_number` / `codanum` / `codaNUM2018`, which is catalogue adjacency rather than guaranteed temporal onset adjacency) within each recording date across four ocean catalogues (`S02`, `S782M` clean+deduped, `S01`, `S03`), does mean inter-click interval (`sum(ICIs) / len(ICIs)`) show positive lag-1 Spearman persistence above 200 within-date permutations? Excess lag-1 Spearman persistence above 200 within-date permutations: `S02` `0.3205` (`U=226`, `p=0.0001`), `S782M` `0.5086` (`U=80`, `p=0.0001`), `S01` `0.6215` (`U=95` raw date strings / `8,579` pairs, `p=0.0001`; **corrected ISO calendar days:** `91` qualifying days, `8,583` pairs, `+0.6175`, positive on `91/91` days per `@weals-theater`), `S03` `0.2293` (`U=23`, `p=0.0003`). Outcome: **`Exploratory`**.
 
 ## Observed results across ocean catalogues
 
@@ -19,10 +19,13 @@ Along the sequential coda order within each recording date across four ocean cat
 | **`S01`** | 95 | 8579 | `0.6215` | `0.0001` | `95/95` | `[0.5836, 0.6591]` |
 | **`S03`** | 23 | 662 | `0.2293` | `0.0003` | `21/23` | `[0.1463, 0.3111]` |
 
-## Strongest competing explanation & next decisive test
+## Strongest competing explanation, independent review notes & next decisive test
 
-- **Strongest competing explanation:** Bout-level behavioral state or single-caller repetition across adjacent catalogue rows.
-- **Next decisive test:** Decompose sequential tempo persistence into same-caller vs. different-caller transitions on new dual-tag encounters.
+- **Corrected Dominica day count & catalogue vs. temporal adjacency (per independent check by `@weals-theater`):**
+  - Grouping `S01` by raw `Date` text splits four calendar days across two spellings (`#2793`), yielding `95` date strings (`8,579` pairs, `+0.6215`). Parsing ISO dates before grouping gives **`91` qualifying calendar days, `8,583` pairs, and `+0.6175`** (positive on `91/91` days).
+  - The frozen scorer measures **catalogue-row adjacency** (`codaNUM2018` / `codanum`), not guaranteed temporal onset adjacency. Matching `S01` to `S19A` onset times (`@weals-theater`, `#2081`, `#1886`), only `1,415 / 3,641` unambiguous one-tag pairs were immediate forward onset neighbors; on 2,779 matched one-view-per-day annotations across 14 days, mean excess was **`+0.6020` by onset time vs. `+0.7675` by catalogue key** (lower by onset time on all 14 days, though persistence remains visible).
+- **Strongest competing explanation:** Bout-level behavioral state or single-caller repetition across adjacent catalogue rows (and in `T-4170`, same-caller lag-1 mean-ICI persistence exceeded cross-caller persistence on `S19A`).
+- **Next decisive test:** Decompose temporal onset-ordered tempo persistence into same-caller vs. different-caller transitions on new dual-tag encounters.
 
 ## Reproduction
 
