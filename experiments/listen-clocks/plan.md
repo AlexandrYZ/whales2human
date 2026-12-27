@@ -86,3 +86,21 @@ three separately tracked sperm whales gives zero eligible comparisons.
    No raw offset is identified by rounded, possibly corrected detection
    times alone. Echoes, clipping, missed detections and chance matches
    are unresolved even for a unique run.
+
+## 27 December 2026, after the seven-click result
+
+The first pass gave 212 vs 12, 143 starts already linked, and one empty
+daily intersection on 9 January. Freeze this additional challenge before
+reading eighth gaps. Keep every selected run, including the impossible
+match. For each, compare the next distinct gap on each receiver on that
+date, only if both exist and both pass [100,1000] ms. Use the same
+integer tolerance and report missing or out-of-range separately from
+misses. The reverse-order matches retain the chronologically next gaps
+too. For a second control on identical forward opportunities replace the
+next GC02 gap with the first GC02 gap of the matched run. Both controls
+can succeed for steady rhythms. Report the forward subset with **none**
+of its seven aligned pairs on the same published row separately.
+Report date totals and delete-one-date differences in hits against the
+second control. The next pulse may belong to another window or have
+affected uniqueness, so this is a continuity diagnostic, no holdout.
+It cannot rehabilitate the daily failures.
