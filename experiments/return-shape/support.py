@@ -45,6 +45,7 @@ def labels(path):
                 days[min(tags)] = r['date']
     assert len(days) == 11
     groups, bad = defaultdict(list), set()
+    gap_errors, missing_fields = set(), set()
     with path.open(encoding='utf-8-sig') as f:
         for line, r in enumerate(csv.DictReader(f), 2):
             tag = r['Tag']
@@ -55,13 +56,21 @@ def labels(path):
                 role, n = float(r['Whale']), int(r['nClicks'])
                 gaps = tuple(round(SEC*float(r[f'ICI{i}'])) for i in range(1,n))
                 times = tuple(accumulate(gaps, initial=round(SEC*float(r['TsTo']))))
+                if any(t <= 0 for t in gaps):
+                    gap_errors.add(key)
                 if (not key[1].strip() or not role.is_integer() or role <= 0 or n < 1
                         or float(r['Focal']) != int(role == 1) or any(t <= 0 for t in gaps)):
                     raise ValueError
-            except (ValueError, KeyError, OverflowError):
+            except KeyError:
+                missing_fields.add(key)
+                bad.add(key)
+                continue
+            except (ValueError, OverflowError):
                 bad.add(key)
                 continue
             groups[key].append(Call(line, int(role), r['decision_tree_coda_type'].strip(), gaps, times))
+    print('recordings, nonpositive gaps, missing fields', len(groups.keys() | bad),
+          len(gap_errors), len(missing_fields))
     return days, groups, bad
 
 

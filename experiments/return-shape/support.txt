@@ -1,3 +1,4 @@
+recordings, nonpositive gaps, missing fields 117 12 1
 recordings excluded 13
 screen triples repeat clean late exposed control
 2014-04-24 0 0 0 0 0 0

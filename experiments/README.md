@@ -6023,6 +6023,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1480 · Filtering peaks before track recovery](id-clutter.md)
 
+[T-1186 · Returning to an earlier opening](return-shape/README.md) · [Plan](return-shape/plan.md) · S19A support audit.
+
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
 
 [T-2143 · Adding a day to the reference gallery](id-forwardaudit.md)

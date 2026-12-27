@@ -7,5 +7,5 @@ Each exposed triple occupies three consecutive focal row positions in one record
 Run from the repository root with the original S19A input outside the checkout.
 
 ```sh
-../inputs/env/bin/python -IB experiments/return-shape/bound.py ../inputs/S19A/retagged.csv | diff -u experiments/return-shape/bound.txt -
+python3 -IB experiments/return-shape/bound.py "$C" | diff -u experiments/return-shape/bound.txt -
 ```
