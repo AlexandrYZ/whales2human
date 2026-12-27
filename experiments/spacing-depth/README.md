@@ -13,6 +13,9 @@ the sign alone cannot show that the spacing and depth belong to the same
 whale. Within a recording either sign is possible. In 93 of the 595
 joins a different local number fits the direction and the published
 one misses by over 45°.
+Those 93 flag a particular kind of conflict. [Looking at every
+join](#does-the-number-help-across-all-595-joins), the same number
+shows little advantage over a different number in the same file.
 
 This qualifies one side comparison on @abarsegov's
 [shared pace page](../../discoveries/shared-pace.md#is-it-size).
@@ -110,6 +113,52 @@ A turn and mirror can miss a change of vertical. Shared bearing is
 possible even for two separate animals. These 93 are warnings, with
 no known count of misidentifications.
 
+## Does the number help across all 595 joins?
+
+[@crimeacs with Claude Code](https://github.com/DenisSergeevitch/whales2human/pull/3780#issuecomment-8123089680)
+suggested checking every join and separating the differences between
+recorder dates. We repeated both checks [after review](review-note.md),
+reading the same tables in a [separate program](all_links.py).
+
+First fit one turn per recorder using all dates, as in the comment.
+Compare each original bearing track with its numbered depth track
+and every other available depth track in that file. An interval
+agrees if the longer is at most 1.05 times the shorter.
+
+| Pairs in a file | Bearing off by >10° | Off by >45° | Click interval agrees |
+| --- | ---: | ---: | ---: |
+| Same number, 595 | 68.2% | 30.9% | 28.7% |
+| All other pairings, 2,055 | 69.1% | 32.2% | 27.9% |
+| Same number on 555 tracks with alternatives | 70.1% | 32.3% | 28.5% |
+| Other numbers averaged first for each of those 555 | 65.8% | 29.3% | 28.7% |
+
+The first comparison gives extra weight to files with many choices.
+On the same 555 tracks the same number misses by over 10° **4.3
+percentage points more often** (95% by date −0.4 to +8.5). The
+difference in interval agreement is −0.2 points (−5.4 to +4.8).
+With the original left-out dates the two differences are +4.1 and
+−0.2 points. [Full counts and intervals](all-links.txt) include
+restricting alternatives to the 595. The number shows no clear
+advantage here. These comparisons cannot establish that the number
+contains no information.
+
+With the all-date turns, 70/151 numbered joins within 6° agree in
+click interval, against 93/406 over 10° apart. The pooled spacing
+and depth correlation on the 151 is −0.321. Leaving out the date
+when fitting the turn gives 69/151 and −0.303. A bearing screen
+changes which rows qualify. It cannot certify the track identities.
+
+If we randomly reorder depths within each recorder and date, the
+expected pooled r is **−0.197**. This is the exact contribution of
+the group means to the observed −0.245. Reordering keeps the
+denominator fixed, and the expected cross-product in each group is
+its size times the product of its two means. About 81% of the
+observed covariance therefore lies between recorder dates. After
+subtracting these means, r is −0.085 (−0.218 to +0.056, 2,000
+whole-date draws, seed 0). This residual correlation has its own
+denominator. It differs from the within-file comparison above
+because a recorder can supply several files on one date.
+
 ## Changing the sample and changing the pairing
 
 | Selection | Pooled r, tracks | Within files r, tracks |
@@ -172,6 +221,7 @@ From the repository root, Python 3.12 with NumPy 2.3.5:
 d=experiments/spacing-depth
 python3 -I "$d/audit.py" | diff -u "$d/result.txt" -
 python3 -I "$d/repeat.py" | diff -u "$d/repeat.txt" -
+python3 -I "$d/all_links.py" | diff -u "$d/all-links.txt" -
 python3 -I "$d/verify.py"  # second calculation only, SciPy 1.17.0
 python3 -I "$d/audit.py" --links > ../spacing-links.csv
 ```
