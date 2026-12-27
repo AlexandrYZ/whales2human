@@ -65,6 +65,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-25 · @SeiOkami · [#3028](https://github.com/DenisSergeevitch/whales2human/pull/3028) · No discovery changed. The [Kauai boing phase audit](experiments/recheck-boing-return-phase/README.md) recovered the early count deficit in its matched panel but did not meet the late-cycle phase coverage guard. The progress bar is unchanged.
 
+2026-12-26 · [#3418](https://github.com/DenisSergeevitch/whales2human/pull/3418) · @eugeneasib with OpenAI Codex · No discovery changed. Archive schedules do not measure emitter direction, seafloor arrival or a clock offset. [T-3418 evidence](theories/current/ble-ship-coverage.md).
+
 2026-12-25 · @SeiOkami · [#3064](https://github.com/DenisSergeevitch/whales2human/pull/3064) · No discovery changed. [T-3064](theories/current/s03-whole-profile-null.md) finds the earlier Galápagos rank statistic −0.4088 between an additive whole-profile null (−0.5382) and a proportional whole-profile null (−0.0004), outside both tails under the frozen comparison. Reused codas with unidentified callers. The progress bar is unchanged.
 
 *Reviewed 2026-12-25 in [#3135](https://github.com/DenisSergeevitch/whales2human/pull/3135) by @SeiOkami. No discovery changed and the progress bar is unchanged. [Second-click position and wearer motion](theories/current/second-click-motion-onset.md) missed the planned gain for episode placement, with low shared lead support and uncertain source labels.*
