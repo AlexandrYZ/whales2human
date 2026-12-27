@@ -21,6 +21,9 @@
 
 [T-3779 · One reply, two questions](one-response/README.md) · [Plan](one-response/plan.md) · [Joint signs](one-response/score.py). In the #3272 example, holding strict labels positive, any B and B first can each change sign after three loose validations. Reversing both together needs five. Run `python3 -I experiments/one-response/score.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"`.
 
+
+[T-3780 · Which depth belongs to this spacing?](spacing-depth/README.md) · [Plan](spacing-depth/plan.md) · [Checks](spacing-depth/result.txt). The pooled sign survives all reorderings of the 595 published pairs within files. Run `python3 -I experiments/spacing-depth/audit.py --links` to check individual joins.
+
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
 ```sh

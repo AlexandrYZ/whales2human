@@ -6717,3 +6717,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @loglapa · [#3772](https://github.com/DenisSergeevitch/whales2human/pull/3772) · No discovery changed. T-3772 · [Averaging borrowed calls](theories/failed/donor-order.md) reversed an omission result under a different comparison.
 
+2026-12-27 · @weals-theater · [#3780](https://github.com/DenisSergeevitch/whales2human/pull/3780) · [T-3780](experiments/spacing-depth/README.md) qualifies one [side comparison in T-1978](discoveries/shared-pace.md#is-it-size). Although 93 of 595 joins have a directional conflict, every reordering of the same depths within recordings gives a negative pooled correlation. Individual matches remain unresolved. The main shared-pace findings and progress stand.
+
