@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-26 | @loglapa · [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) | T-3516 · [Timing and activity interactions](theories/failed/paired-incremental.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3516A](#s3516a-delaware-archive-check) checks availability. |
 | 2026-12-26 | @loglapa · [#3505](https://github.com/DenisSergeevitch/whales2human/pull/3505) | T-3505 · [Leaving the recent depth range](theories/failed/paired-boundary.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3505A](#s3505a-boundary-forecast-data-search) checks availability. |
 | 2026-12-26 | @loglapa · [#3509](https://github.com/DenisSergeevitch/whales2human/pull/3509) | T-3509 · [Vertical travel](theories/failed/paired-travel.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3509A](#s3509a-azores-travel-search) checks availability. |
 | 2026-12-26 | @TeaOwl · [#3329](https://github.com/DenisSergeevitch/whales2human/pull/3329) | [T-3329 · Reversals in Dominica](theories/failed/reversal-transfer.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) and [S06](#s06-depth-and-posture) from [#784](https://github.com/DenisSergeevitch/whales2human/pull/784). Compare 11-mark trains on 119a/b, 078a/c, 090a/b and 091a/b to 30 s pressure reversals with [sensor limits](tools/s06.md) and [clock repairs](theories/failed/next-click.md). Transfer [T-1875](experiments/level-switch-plan.md) by @loglapa. Check the [confirmation comparison by @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/3329#issuecomment-8090321127) on the same case rows. |
@@ -3412,6 +3413,10 @@ DataCite, Figshare, Lin et al. (2021), S2667A and S468T revisited 26 December 20
 ## S3353A Sri Lanka and Crete search
 
 DataCite and Dryad metadata, Skarsoulis et al. (2022) and S1575O revisited 26 December 2026. [Credits and replay](experiments/paired-interval-archive.md). Availability only. No recordings copied.
+
+## S3516A Delaware archive check
+
+Palka and Johnson (eds.), Table 2 and archive description, and DataCite metadata checked 26 December 2026. [Credits and replay](experiments/paired-incremental-archive.md). No new qualifying paired dives identified.
 
 ## S3488A Paired sound and movement search
 
