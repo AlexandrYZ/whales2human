@@ -57640,6 +57640,26 @@ python3 -I experiments/off-whale-audit/offtimes.py "$D/S06" "$D/S429C/clall.txt"
 
 Expect a gain of −338.4413 and "refuted", a saving of −0.00136, and a table of the 25 off times beside two checks.
 
+## Which side at issue?
+
+[T-1474 audit](../theories/current/turn-mirror.md) · [Plan](turn-mirror/plan.md)
+· [Inputs and layout](#signed-bearing-overlap-turns). Same external `$D`
+below. Use Python 3.13.14 with NumPy 2.5.5 and SciPy 1.18.1 for the
+reference run. No manual classification. Both scripts check all 221 hashes.
+
+```sh
+python3 -IB experiments/turn-mirror/run.py "$D"
+python3 -IB experiments/turn-mirror/check.py "$D"
+```
+
+Expect 31 original pairs, seven failures at issue, five outside the
+delay envelope, fixed design rank one. Score columns give hits by side,
+mirror, prior turn, latest turn and agreement of side with prior.
+At +20 µs expect 2, 6, 5, 6, 1 on eight rows at five seconds.
+The checker uses the original FFT in place of the NumPy reconstruction,
+then a separate pressure fit and heading calculation. It shares the
+#2480 acoustic reader for the conditional forecasts.
+
 ## Signed-bearing overlap turns
 
 [Open theory and 18-archive audit](../theories/current/signed-bearing-overlap.md) · [Frozen plan](signed-bearing-overlap-plan.md) · [Scorer](signed_bearing_overlap.py) · [Independent checker](signed_bearing_overlap_check.py). Pure Python standard library only (no NumPy/SciPy). Place `S19A/dswp-2014-2016-retagged-maor-2025.csv`, `S06/sw15_061bprh10.mat` (SHA-256 `3d3e087e4a81676b1d643f9f92687da0fd6879458521642f6cadafb7111f8861`), and the 219 `S07` 120 kHz stereo WAVs `1204.wav`–`1422.wav` (all hashes pinned in [stereo-caller-label.sha256](stereo-caller-label.sha256)) under an external directory `$D` outside the repository.
