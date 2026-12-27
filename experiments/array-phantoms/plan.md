@@ -142,3 +142,14 @@ reflections, wrong peak choices, apparent paths changing faster
 than assumed, dolphins and detector selection are all alternatives.
 A third path need not be a third animal. Independently recount
 decisive waveform measurements and path bounds.
+
+## Before scoring · implementation details
+
+For block medians include every center in the unpadded block with a
+complete 150-sample patch, including at the file edges. Corrected
+an empty first-block median slice during setup and restarted. For the
+ambiguity test take the largest sampled correlation strictly outside
+±0.50 ms, even if it is on a shoulder. Ordering of the groups is by
+increasing median A delay. Report deletion bounds on each *unscaled*
+baseline separately. Use the actual B near times for the B test
+(a uniform shift cancels). A-only scans stop at finding three groups.
