@@ -5,6 +5,8 @@ from scipy.stats import spearmanr
 p = Path(sys.argv[1])
 if hashlib.sha256(p.read_bytes()).hexdigest() != '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856':
     raise ValueError('Unexpected S19A version')
+if hashlib.sha256(Path('tools/coda-pairs.csv').read_bytes()).hexdigest() != '61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b':
+    raise ValueError('Unexpected T-3074 register version')
 rows = dict(enumerate(csv.DictReader(p.open()), 2))
 mode = sys.argv[2]
 if mode not in ('raw', 'components', 'calendar'):

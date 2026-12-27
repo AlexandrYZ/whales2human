@@ -80,6 +80,10 @@ for mode in raw components calendar; do
 done
 ```
 
+Both recounts check the SHA-256 of the CSV and pair register.
+The edge check also requires 18 keys, 3,590 retained rows and 287
+direct links before normalization and 14, 3,185 and zero after it.
+
 Within each date, recording and bout, take adjacent starts with a
 positive gap up to five seconds after the earlier end. Compare Spearman
 correlations of successive values for equal versus unequal Whale labels.
