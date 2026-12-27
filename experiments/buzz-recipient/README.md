@@ -70,6 +70,11 @@ buzzes or calibrate the stroke detector in real time.
 
 ## Checks and exceptions
 
+[T-1286](../../theories/failed/buzz-side.md#what-did-the-update-add)
+already reported the full losses for H, F and D on the original flags
+(half the unrounded H − F gives −.006827 per recipient below), while
+this audit scores the corrected flags and compares F with G.
+
 | Alternative on the same recordings | Paired windows | H − F | C − F | G − F |
 | --- | ---: | ---: | ---: | ---: |
 | Repaired UTC | 1,121 | −.004000 | +.005662 | +.005182 |
