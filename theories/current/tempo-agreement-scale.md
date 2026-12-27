@@ -22,7 +22,8 @@ The program of this page again, with only the rhythm class changed. Exploratory,
 | Listed type, the even fives as one, *added after the others were seen* | +.029 (+.005 to +.050) | +.025 (−.005 to +.048) | +.012 (−.010 to +.028) | 30%, 7% | Tempo matching |
 
 - **"Tempo matching" is the name of a rule in our plan and not a finding.** The rule compares calls within 5 s with calls over 15 s apart. It cannot say that the first 5 s are special, nor that one whale matches the other.
-- **The episode shrinks more than the moment.** From the exchange to the rest of the day the step falls from +.129 to +.023 (−.003 to +.048) on S01 with the listed types, and from +.120 to +.039 (+.010 to +.066) on S19A. Most of that likeness was rhythm. That fits [T-1560](agreement-scale.md), where whales of one episode share the kind of call.
+- **Which step shrinks more also depends on the sorting.** The other step of this page goes from the episode to the rest of the day. With the listed types it shrinks more than the step within 5 s: from +.129 to +.023 (−.003 to +.048) on S01 and from +.120 to +.039 (+.010 to +.066) on S19A, that is by 82% and 68% against 27% and 59%. With the even fives as one it is the other way round on S19A: +.120 to +.083 (−31%) against +.069 to +.012 (−82%). So about half of the fall to +.039 comes only from splitting `5R` by duration. With the lower middle gap the step within 5 s loses 97% and 96% (S01, S19A), the episode step 76% and 56%.
+- **Shuffled calls:** p is .004 or less in all three columns, except with the lower middle gap (.898, .941 and .705) and with the even fives as one on S19A (.449).
 - **The circular shift below was not repeated.** It used the published class, so it shares the fault.
 
 Tests by others that bear on this page:

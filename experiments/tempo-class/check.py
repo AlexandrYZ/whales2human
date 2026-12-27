@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-T975 = {12: 2.1788, 13: 2.1604}  # t quantiles for 13 and 14 days
+T975 = {11: 2.2010, 12: 2.1788, 13: 2.1604}  # t quantiles for 12, 13 and 14 days
 CLASSES = ["mean_middle", "lower_middle", "upper_middle", "click_count", "listed_type", "listed_5R_as_one"]
 
 
@@ -78,28 +78,47 @@ def classes(rows, name):
     return out
 
 
-def pairs(rows, near, far, all_scales=False):
-    """i, j and weight, so that the step is the weighted sum of |z_i - z_j|. Also the day of each i."""
-    by, eps = defaultdict(list), defaultdict(set)
-    for i, r in enumerate(rows):
-        by[r["ep"]].append(i)
-        eps[r["day"]].add(r["ep"])
+def codes(values):
+    return np.unique([str(v) for v in values], return_inverse=True)[1]
+
+
+def pairs(rows, near, far, group, four_scales=False):
+    """i, j and weight, so that the step is the weighted sum of |z_i - z_j|. Also the calls of each day.
+
+    A call counts if it has a near and a far voice, and one over 15 s away. Only calls of one `group` are
+    compared. With four_scales it also needs a call in another episode of the day and one on another day.
+    """
+    t, end = np.array([r["t"] for r in rows]), np.array([r["t"] + r["gaps"].sum() for r in rows])
+    who, ep, day = (codes([r[k] for r in rows]) for k in ("who", "ep", "day"))
     I, J, Q, calls = [], [], [], Counter()
-    for idx in by.values():
-        idx = np.array(idx)
-        t, who = np.array([rows[i]["t"] for i in idx]), np.array([rows[i]["who"] for i in idx])
-        day = rows[idx[0]]["day"]
-        if all_scales and len(eps[day]) < 2:
+    for i, r in enumerate(rows):
+        dt = t[i] - t
+        other = (ep == ep[i]) & (who != who[i]) & (group == group[i])
+        A, B = (np.flatnonzero(other & w(dt, t[i] >= end)) for w in (near, far))
+        if not len(A) or not len(B) or not (other & (abs(dt) > 15)).any():
             continue
-        for a, i in enumerate(idx):
-            dt, other = t[a] - t, who != who[a]
-            A, B = idx[other & near(dt)], idx[other & far(dt)]
-            if len(A) and len(B):
-                calls[day] += 1
-                I += [i] * (len(A) + len(B))
-                J += [*A, *B]
-                Q += [-1 / len(A)] * len(A) + [1 / len(B)] * len(B)
+        if four_scales:
+            same, today = group == group[i], day == day[i]
+            if not (same & today & (ep != ep[i])).any() or not (same & ~today).any():
+                continue
+        calls[r["day"]] += 1
+        I += [i] * (len(A) + len(B))
+        J += [*A, *B]
+        Q += [-1 / len(A)] * len(A) + [1 / len(B)] * len(B)
     return np.array(I), np.array(J), np.array(Q), calls
+
+
+def wider(z, rows, P, group):
+    """Step from the episode to the rest of the day, and share of the first step in the whole."""
+    I, J, Q, calls = P
+    ep, day = (codes([r[k] for r in rows]) for k in ("ep", "day"))
+    far, dist, by = Q > 0, abs(Q) * abs(z[I] - z[J]), defaultdict(list)
+    near5, far15 = np.bincount(I, dist * ~far, len(z)), np.bincount(I, dist * far, len(z))
+    for i in np.unique(I):
+        d, same, today = abs(z - z[i]), group == group[i], day == day[i]
+        by[day[i]].append((near5[i], far15[i], d[same & today & (ep != ep[i])].mean(), d[same & ~today].mean()))
+    m, e, d, o = np.mean([np.mean(v, 0) for v in by.values()], 0)
+    return d - e, (e - m) / (o - m)
 
 
 def day_steps(z, rows, P):
@@ -110,11 +129,10 @@ def day_steps(z, rows, P):
     return s / [calls[d] for d in days]
 
 
-def shuffled(z, rows, P, rng, draws=999):
+def shuffled(z, rows, P, group, rng, draws=999):
     I, J, Q, calls = P
     w = Q / np.array([calls[rows[i]["day"]] for i in I]) / len(calls)
-    ids = {k: n for n, k in enumerate(dict.fromkeys((r["ep"], r["who"]) for r in rows))}
-    g = np.array([ids[r["ep"], r["who"]] for r in rows])
+    g = codes([(r["ep"], r["who"], k) for r, k in zip(rows, group)])
     home, out = np.argsort(g, kind="stable"), []
     for _ in range(draws):
         y = np.empty_like(z)
@@ -124,15 +142,20 @@ def shuffled(z, rows, P, rng, draws=999):
 
 
 def saved(path):
+    """(class, part, row) -> step, days above 0, days, calls, and for T-1866 step to the day and share."""
     out, name, part = {}, None, 0
     for line in path.read_text().splitlines():
         if re.match(r"[123]\. ", line):
             part = int(line[0])
         elif re.match(r"\w+: ", line):
             name = line.split(":")[0]
+        elif part == 1 and line.count("|") == 4 and " of " in line:
+            key, table = line.split("|")[0].split()
+            out[key, 1, table] = [int(n) for n in re.findall(r"\d+", line.split("|", 1)[1])]
         elif part > 1 and (m := re.match(r"  (.+?) +([+-]\d\.\d+) \[.*? (\d+)/(\d+) .*calls (\d+)", line)):
             key = " ".join(m[1].split())
-            out[name, part, key] = (float(m[2]), int(m[3]), int(m[4]), int(m[5]))
+            more = re.search(r"episode ([+-][\d.]+) .* moment ([\d.-]+)", line)
+            out[name, part, key] = [float(m[2]), int(m[3]), int(m[4]), int(m[5]), *map(float, more.groups() if more else ())]
     return out
 
 
@@ -148,50 +171,59 @@ def main():
         best = min(near, default=(1, 0))
         r["type"] = look[r["tag"], len(r["gaps"])][best[1]]["type"] if best[0] <= 0.002 else ""
 
-    far = lambda d: abs(d) > 15
-    five, wide = (lambda d: (d > 0) & (d <= 5)), (lambda d: (d > 5) & (d <= 15))
-    windows = {"W_0_5": (five, far), "W_5_15": (wide, far), "step_imm": None}
+    far, wide = (lambda d, over: abs(d) > 15), (lambda d, over: (d > 5) & (d <= 15))
+    five, late = (lambda d, over: (d > 0) & (d <= 5)), (lambda d, over: (d > 1) & (d <= 5))
+    ended = lambda d, over: (d > 0) & (d <= 5) & over  # the earlier call is over
+    windows = {"W_0_5": (five, far), "W_5_10": (lambda d, over: (d > 5) & (d <= 10), far),
+               "W_10_15": (lambda d, over: (d > 10) & (d <= 15), far), "W_5_15": (wide, far), "W_1_5": (late, far),
+               "W_0_5_postend": (ended, far), "step_imm": (five, wide), "step_imm_1_5": (late, wide),
+               "step_imm_postend": (ended, wide)}
     s01, s19a = keep_first(raw01, "rec"), keep_first(raw19, "tag")
     once = keep_first(s01, "day", other_tag=True)
-    sets = [(2, "S01", once), (2, "S19A", keep_first(s19a, "day", other_tag=True)),
-            (3, "S01", s01), (3, "S01 no tag copies", once), (3, "S19A", drop_both(raw19))]
+    sets = [(2, "S01", once), (2, "S19A", keep_first(s19a, "day", other_tag=True)), (3, "S01", s01),
+            (3, "S01 no tag copies", once), (3, "S19A", drop_both(raw19)), (3, "S01 pairs of one class", s01)]
     rng, bad = np.random.default_rng(1), 0
-    print("class            study  table and contrast        step   t interval over days    own p  days  calls")
+    print("class            study  table and contrast          step   t interval over days    own p  days  calls")
     for part, table, rows in sets:
-        for key in (windows if part == 2 else ["5 s"]):
-            P = pairs(rows, *(windows.get(key) or (five, wide if key == "step_imm" else far)), all_scales=part == 3)
-            if key == "step_imm":  # calls that also have a voice over 15 s away
-                has = set(pairs(rows, five, far)[0])
-                keep = np.array([i in has for i in P[0]])
-                days = Counter(rows[i]["day"] for i in set(P[0][keep]))
-                P = (P[0][keep], P[1][keep], P[2][keep], days)
+        x, one = np.log([r["gaps"].mean() for r in rows]), table.endswith("one class")
+        for key, (near, away) in windows.items() if part == 2 else [("5 s", (five, far))]:
+            P = None
             for name in CLASSES:
-                c = classes(rows, name)
-                x = np.log([r["gaps"].mean() for r in rows])
-                sums, n = defaultdict(float), Counter(c)
-                for k, v in zip(c, x):
-                    sums[k] += v
-                z = x - [sums[k] / n[k] for k in c]
+                c = codes(classes(rows, name))
+                group = c if one else np.zeros(len(rows), int)
+                if one or P is None:
+                    P = pairs(rows, near, away, group, four_scales=part == 3)
+                z = x if one else x - (np.bincount(c, x) / np.bincount(c))[c]
                 d = day_steps(z, rows, P)
                 s, half = d.mean(), T975[len(d) - 1] * d.std(ddof=1) / len(d) ** 0.5
-                null = shuffled(z, rows, P, rng)
+                null = shuffled(z, rows, P, group, rng)
                 mid = null.mean() if part == 2 else 0
                 p = (1 + (abs(null - mid) >= abs(s - mid) - 1e-12).sum()) / 1000
                 label = f"{table} {key}" if part == 2 else table
+                new, tail = [s, int((d > 0).sum()), len(d), sum(P[3].values())], ""
+                if part == 3:
+                    new += wider(z, rows, P, group)
+                    tail = f"  episode {new[4]:+.5f} share {new[5]:.3f}"
                 o = old[name, part, label]
-                calls = sum(P[3].values())
-                ok = abs(s - o[0]) <= 2e-5 and (int((d > 0).sum()), len(d), calls) == o[1:]
+                ok = len(o) == len(new) and new[1:4] == o[1:4] and all(
+                    abs(a - b) <= tol for a, b, tol in zip(new[:1] + new[4:], o[:1] + o[4:], (2e-5, 2e-5, 6e-4)))
                 bad += not ok
-                print(f"{name:16s} {'T-2068' if part == 2 else 'T-1866'} {label:20s} {s:+.5f} [{s - half:+.5f}, {s + half:+.5f}]  "
-                      f"{p:.3f}  {(d > 0).sum()}/{len(d)}  {calls}  {'agrees' if ok else 'DIFFERS ' + str(o)}")
-    print("\n1+1+3 and 5R rows in the class with most 5R rows")
+                print(f"{name:16s} {'T-2068' if part == 2 else 'T-1866'} {label:22s} {s:+.5f} [{s - half:+.5f}, {s + half:+.5f}]  "
+                      f"{p:.3f}  {new[1]}/{len(d)}  {new[3]}{tail}  {'agrees' if ok else 'DIFFERS ' + str(o)}")
+    print("\n1+1+3 and 5R rows in the class with most 5R rows, then in the class with most 1+1+3 rows")
     for part, table, rows in sets[:2]:
         for name in CLASSES:
             by = defaultdict(Counter)
             for r, k in zip(rows, classes(rows, name)):
                 by[k]["5R" if re.fullmatch("5R[123]", r["type"]) else r["type"]] += 1
-            top = max(by.values(), key=lambda q: q["5R"])
-            print(f"{name:16s} {table:5s} {top['1+1+3']} and {top['5R']}")
+            every = sum(by.values(), Counter())
+            new = [len(rows), every[""]]
+            for t in ("5R", "1+1+3"):
+                top = max(by.values(), key=lambda q: q[t])
+                new += [top["1+1+3"], every["1+1+3"], top["5R"], every["5R"]]
+            ok = new == old[name, 1, table]
+            bad += not ok
+            print(f"{name:16s} {table:5s} {new[2]} and {new[4]}, {new[6]} and {new[8]}  {'agrees' if ok else 'DIFFERS'}")
     print("\nALL AGREE" if not bad else f"\n{bad} DIFFER")
     return bad > 0
 

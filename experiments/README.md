@@ -58961,7 +58961,7 @@ Follow-up to [T-1866](../theories/current/tempo-agreement-scale.md) scoring lag 
 
 ## Tempo with other rhythm classes
 
-Correction of the two sections on [T-1866](../theories/current/tempo-agreement-scale.md) and [T-2068](../theories/current/tempo-agreement-windows.md#correction-27-december-2026-the-rhythm-class-decides-the-size) · [plan](tempo-class/plan.md) · [#4054](https://github.com/DenisSergeevitch/whales2human/pull/4054). `score.py` imports both old programs, changes only the rhythm class and uses the standard library. `check.py` reads the tables by itself, has its own shuffles and needs NumPy. Set `D` to a folder with the tables of [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment). `score.py` refuses other files.
+Correction of the two sections on [T-1866](../theories/current/tempo-agreement-scale.md) and [T-2068](../theories/current/tempo-agreement-windows.md#correction-27-december-2026-the-rhythm-class-decides-the-size) · [plan](tempo-class/plan.md) · [#4054](https://github.com/DenisSergeevitch/whales2human/pull/4054). `score.py` imports both old programs, changes only the rhythm class and uses the standard library. `check.py` reads the tables by itself and needs NumPy. It compares every step, the counts of days and calls, the episode steps and shares of T-1866 and the class counts with `output.txt`. Its p values come from its own shuffles and its ranges are t intervals, so the bands from drawn days are not compared. Set `D` to a folder with the tables of [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment). `score.py` refuses other files.
 
 ```sh
 E=experiments/tempo-class
@@ -58971,7 +58971,7 @@ python3 -I $E/score.py "$A" "$B" | diff - $E/output.txt
 python3 -I $E/check.py "$A" "$B" | diff - $E/check.txt
 ```
 
-Expect no difference. The class `mean_middle` gives the published numbers of both pages, such as +0.05228 for `S01 W_0_5` and +0.04781 for T-1866. `listed_type` gives +0.03381 and +0.03470. The check ends with `ALL AGREE`. On eight cores busy with other work the first took 8 to 20 minutes and the second 2 to 3.
+Expect no difference. The class `mean_middle` gives the published numbers of both pages, such as +0.05228 for `S01 W_0_5` and +0.04781 for T-1866. `listed_type` gives +0.03381 and +0.03470. The check ends with `ALL AGREE`. On eight cores busy with other work the first took 8 to 20 minutes and the second about 5.
 
 ## Accent inside one clan
 
