@@ -18917,6 +18917,24 @@ Arrays count crossings after rest through issue and the three peak
 rules in cue order. Expect three partner crossings, one triple
 (row 2422), 0.310 expected nearby and 1.404 matching activity.
 
+## Paired pressure at three openings
+
+[Plan](opening-depth-plan.md) · [Report](../theories/current/opening-depth.md).
+Set D outside the checkout. Use [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [S06](../SOURCES.md#s06-depth-and-posture) v2 sw15_090aprh10.mat
+and sw15_090bprh10.mat. From the root with Python 3.14.7, numpy 2.5.5
+and scipy 1.18.1 run
+
+~~~sh
+python -I experiments/opening-depth.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+~~~
+
+Hashes checked. No manual steps. Expect 38, 9 and 51 candidates.
+Cue output gives absolute gap change, signed gaps, signed crossing
+seconds (negative for ascent, zero for no crossing), prior 4 and 20 s
+changes and next 20 s changes. Positive depth change means descent.
+History rows give depth, 4 and 20 s speeds and capped annotation gap.
+
 ## Partner call and fluke strokes
 ## W03 voice check
 ## Reply direction
