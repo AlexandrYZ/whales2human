@@ -173,6 +173,33 @@ Summary gains include the seven reruns and individual omissions.
 
 
 
+## Paired coordination
+
+[T-3497 results](../theories/failed/paired-coordination.md) · [Plan](paired-coordination-plan.md) · [Source screen](paired-coordination-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Seven hashes checked. Python 3.13.18,
+NumPy 2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_coordination.py
+python3 -I experiments/paired_coordination.py "$D" > coordination.jsonl
+python3 -I experiments/paired_coordination_table.py < coordination.jsonl > coordination.csv
+cmp coordination.csv experiments/paired-coordination-results.csv
+```
+
+Expect five tests, 200 planted checks, 81 main cases, 999 joint rotations,
+171 retirements and 29 inconclusive results. Cycle 31 gains 0.008865 m.
+The CSV reports errors and gains in metres to ten significant digits.
+Controls, dates, tags, omissions, earlier, equal_call and reruns give gains
+over each run's persistence. Minus and plus move B by half a second,
+s_minus and s_plus move A. A swaps gap source, tight narrows the clock
+limit, spacing doubles separation, low and high change shrinkage.
+Best and worst identify tag and CSV line on each side. The JSONL keeps
+the full precision audit including link exclusions, windows and fold fits.
+
+
 [T-3376 · Energy bin alignment](../theories/current/bin-origin.md#replay) · [Plan](bin-origin/plan.md) · [Results](bin-origin/results.txt). Run `python3 -I experiments/bin-origin/report.py` with NumPy. Expect 222 versus zero changed placements and +11.1062 points.
 
 ## Paired products
