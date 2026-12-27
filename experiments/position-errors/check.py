@@ -7,7 +7,6 @@ from pathlib import Path
 from statistics import median
 
 import numpy as np
-import soundfile as sf
 from scipy import signal
 
 HERE = Path(__file__).resolve().parent
@@ -32,6 +31,7 @@ def sources(folder, manifest):
 
 
 def background(path):
+    import soundfile as sf
     with sf.SoundFile(path) as f:
         x = f.read(20 * f.samplerate, always_2d=True)[:, 0]
         y = signal.resample_poly(x, 16000, f.samplerate)
@@ -49,7 +49,7 @@ def passes(x):
     return (ref > 0) & (energies[:, 13:17].max(axis=1) > 4 * ref)
 
 
-def scenes(y, mixed):
+def scenes(y, mixed, short_gap=102):
     scale = np.median(bins(y))
     assert len(y) == 320000 and scale > 0
     j = np.arange(-24, 25)
@@ -60,7 +60,7 @@ def scenes(y, mixed):
             for extra in (0, 2):
                 gaps = [36 + 4*(k-9)] * (k+n+extra-1)
                 if mixed and not extra:
-                    gaps[k-2] = 114 if (k+n) % 2 else 102
+                    gaps[k-2] = 114 if (k+n) % 2 else short_gap
                 times = start + np.cumsum([0] + gaps)
                 # Nonoverlapping 30 ms neighborhoods, one copy per pulse.
                 windows = y[16 * times[:, None] + np.arange(-240, 240)]
@@ -190,11 +190,39 @@ def print_table(blocks, panel):
                 print(block, arm, *(fmt(c[k]) for k in keys.split()))
 
 
+def template_sensitivity():
+    """Post hoc control. Apply identical synthetic missingness to either gap."""
+    rng = np.random.default_rng(3909)
+    masks = rng.random((600, 416)) < 22451/24960
+    print("gap_ms targets drop4 shift (loss per original target)")
+    for gap in (102, 104):
+        full = [row for row, _, _ in scenes(np.ones(320000), True, gap)]
+        lengths = list(map(len, full))
+        assert sum(lengths) == masks.shape[1]
+        totals = Counter()
+        for mask in masks:
+            available = iter(mask)
+            seen = [{i: t for i, t in x.items() if next(available)} for x in full]
+            original, edges = match(seen, lengths)
+            totals["targets"] += original["match"]
+            for arm in ("drop4", "shift"):
+                rows = [marks(arm, x, y) for x, y in zip(full, seen)]
+                _, new = match(rows, lengths)
+                totals[arm] += compare(edges, new)["loss"]
+        print(gap, totals["targets"],
+              *(fmt(totals[a]/totals["targets"]) for a in ("drop4", "shift")))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path, help="Flat directory of 60 audio files")
+    parser.add_argument("--templates", action="store_true")
+    parser.add_argument("folder", type=Path, nargs="?", help="Flat directory of 60 audio files")
     parser.add_argument("manifest", type=Path, nargs="?", default=HERE.parent)
     opt = parser.parse_args()
+    if opt.templates:
+        return template_sensitivity()
+    if opt.folder is None:
+        parser.error("provide folder or --templates")
     blocks = {b: defaultdict(Counter) for b in BLOCKS}
     for block, path in sources(opt.folder, opt.manifest):
         replay(path, blocks[block])

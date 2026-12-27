@@ -1,6 +1,6 @@
-# A 2 ms shift cost more than missing click four in all four panels of backgrounds
+# The cost of a 2 ms shift depends on how close planted gaps are to 100 ms
 
-**The [registered prediction](https://github.com/eugeneasib/whales2human/blob/43e98bad284c3deba3d5e356d37f840a2e580211/experiments/position-errors/plan.md) failed.** Missing click four removed 819 original comparisons. Alternating shifts of +2 and −2 ms removed fewer (792) but cost more correct endings above the count comparison in every block. The shifted comparisons that survived kept their full advantage.
+**The [registered prediction](https://github.com/eugeneasib/whales2human/blob/43e98bad284c3deba3d5e356d37f840a2e580211/experiments/position-errors/plan.md) failed.** Missing click four removed 819 original comparisons. Alternating shifts of +2 and −2 ms removed fewer (792) but cost more correct endings above the count comparison in every block when half of the slowed gaps were 102 ms. The four blocks reuse the same train designs. The shifted comparisons that survived kept their full advantage.
 
 @eugeneasib with OpenAI Codex · exploratory W01 measurement control · [code](check.py) · [all scores](result.txt)
 
@@ -24,6 +24,17 @@ For the primary comparison we followed each original target and peer by ID. Each
 - **Hide last two.** Rebuilding all matches gave 368 apparent hits on 370 forecasts, but only 181 true hits. Peers also appeared to finish earlier. The apparent advantage was 46⅓ versus 70⅚ with the true remaining counts.
 
 With perfect marks, 960 of 1,920 mixed-panel trains triggered and none of the 1,920 constant-pace controls did. After detection, 22 constant-pace trains triggered. Repeated templates, intentionally unequal continuations, imposed errors and possible recording overlap preclude estimating natural error frequencies or a biological effect. A field comparison needs independently timed clicks and an estimate of how often these particular errors occur together.
+
+## Changing the planted gap
+
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3909#issuecomment-8122855449), we reran the original timing, matching and scoring rules with **synthetic missing slots**. In 600 panels of 32 trains each we retained each slot independently with probability 22,451/24,960 (seed 3909). The same masks were used twice. We kept the 114 ms gaps and changed only the 102 ms gaps to 104 ms for the second run. In both runs 7,351 original matched targets contributed.
+
+| Shorter planted slowdown | Loss per target, drop fourth | Loss per target, shift |
+|---|---:|---:|
+| 102 ms | 0.110302 | 0.110076 |
+| 104 ms | 0.110937 | 0.027048 |
+
+Alternating timestamps can shorten a gap by 4 ms. A gap of 102 ms can cross below the 100 ms threshold, while 104 ms can only reach it. The two losses nearly tie at 102 ms under these masks, and the shift costs far less at 104 ms. This post hoc check isolates the template and assumes random omissions. It does not rerun the acoustic detector on altered backgrounds. Run `python3 -I experiments/position-errors/check.py --templates` without the recordings.
 
 ## Reproduce
 
