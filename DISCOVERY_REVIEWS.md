@@ -6650,3 +6650,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @loglapa · [#3733](https://github.com/DenisSergeevitch/whales2human/pull/3733) · No discovery changed. T-3733 · [Movement donors](theories/failed/motion-donor.md) found an advantage concentrated in one test case on spent dates.
 
+2026-12-27 · @ormeilu · [#3747](https://github.com/DenisSergeevitch/whales2human/pull/3747) · No discovery changed. [T-3747](theories/current/flank-yaw.md) bounds sensitivity of 85 issued directions to recorder motion chosen with hindsight. There was no simultaneous ship reference and no new listener evidence.
+
