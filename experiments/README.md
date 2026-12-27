@@ -178,6 +178,15 @@ python3 -I experiments/s09-poly-gaze/calibrate.py --mode score \
   --summary experiments/s09-poly-gaze/results/summary.json \
   --out-json experiments/s09-poly-gaze/results/calibration.json
 ```
+[T-297 · Two compasses](../theories/current/inward-heading.md#replay) · [Plan](inward-heading/plan.md) · [Shared clock](inward-heading/clock.md). Expect opposite horizontal projections in all six windows with repeat delays and three without repeats.
+
+
+[T-3716 · Return to search after a chase](../theories/failed/search-after-chase.md#replay) · [Plan](search-after-chase/plan.md). Rebuild 400 forecasts and 227 graded returns from S299R.
+
+```sh
+python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
+```
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -1206,6 +1215,28 @@ Expect `P1 | tags=67 dives=693 | b_tag=-0.0102 (33/67) p_tag=0.7611 p_sh=0.8044 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
 [T-3211 · Past buzz adjacency and next marked minutes](../theories/failed/norwegian-buzz-adjacency.md) · [Frozen plan](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/plan.md) · [Scorer](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/score.py) · [Independent check](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/check.py). Pinned S23 input. Expect 660 windows in seven groups and MAE 0.613034 vs 0.617446.
+
+## Time to the top metre
+
+[T01 · Result](../theories/failed/ascent-clock.md) · [Plan](ascent-clock/plan.md)
+· [Follow-up](ascent-clock/checks.md). Python 3.14.6, NumPy 2.5.5,
+SciPy 1.18.1. Use [S19A](../SOURCES.md#s19a-retagged-deployment)
+`$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and eight
+[Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture)
+`$D/S06/swYY_TAGprh10.mat` files, YY 14 for 119a/b and 15 for
+078a/c, 090a/b and 091a/b. See [download instructions](#heard-coda-and-surfacing).
+The program checks [all nine pins](heard-coda-surfacing.sha256).
+
+~~~sh
+python3 -I experiments/ascent-clock/score.py "$D"
+~~~
+
+Expect no unlisted links. At shift zero the two `all` rows give
+date code, issues, shortened, visits, distinct visits, then errors
+for B, paired, adjusted, always and reverse. Expect 119 5 3 0 0
+and 090 19 12 15 3, overall gain −1.81359 s. Each case prints
+the two source lines, issue in ns, forecast vector and outcome,
+with crossing ticks at 10 Hz. No manual classification.
 
 ## External prefix shape and surfacing
 
@@ -63398,6 +63429,8 @@ Pass the pinned S19A table and directory of 12 S06 v2 files. Expect 13 nominal p
 python -I -B experiments/recheck-descent-pause-resumption/score.py /path/to/retag.csv /path/to/S06
 python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/retag.csv /path/to/S06
 ```
+
+[T-3214 follow-up · Recovery during an existing pause](../theories/current/pause-age.md#attribution-limits-and-replay) · [Plan](pause-age/plan.md). With the same files expect four first decisions, one match, and zero recoveries on both sides.
 
 ## T-3234 · Newly detected regular-click tracks
 
