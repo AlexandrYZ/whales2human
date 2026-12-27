@@ -79,3 +79,5 @@ The text above is as it was before the score.
 - **Water of the model at 500 m as the mover** was tried only after the score ([output](worlds-after.txt)). The planned score would seldom see it.
 - **Where the made whales of A5OE stood in time:** the plan does not say it. This mooring has no hour in common with the whales, so each encounter was moved as a whole to a random hour when both moorings measured, and its later hours were counted modulo 240.
 - **The limits lie around 0,** but the usual flow alone gives these whales −0.15. The writer of the [second program](recount.py) found this.
+- **The made whales had no usual way.** The real ones drift as if they head west. Made whales that lean west as much lie above 0 less often: 20 to 38% for a quarter and 52 to 87% for a half, in place of the 85 to 96% and 99 to 100% above ([output](doubts.txt), water of A5OE at 200 m). So "would not be missed" was too strong. None of these worlds, with a quarter or a half, scores as low as the real whales.
+- **The water at A6 comes some hours early.** It agrees with A5OE at 200 m by 0.82 at the same hour and by 0.94 when A6 is read 12 hours before ([output](doubts.txt)).

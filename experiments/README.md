@@ -61245,6 +61245,7 @@ python3 water.py worlds 200     # worlds.txt, made-up whales
 python3 water.py score          # score.txt, the planned score
 python3 water.py looks WORK     # looks.txt, no vote. WORK holds the model, leave it out if you have none
 python3 after.py                # after.txt, made after the score
+python3 doubts.py               # doubts.txt, made after the score, no vote: usual way, hours between the places, seasons
 python3 recount.py ../.. looks  # recount.txt, second program
 python3 test_fetch.py           # offline tests of the downloads
 ```
