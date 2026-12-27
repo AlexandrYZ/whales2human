@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+**T-3930 · Local hunting phases** · @eugeneasib · [#3930](https://github.com/DenisSergeevitch/whales2human/pull/3930) · Gain was +0.000628 nats on 1,652 typed pairs, positive for 12/20 individuals. Six of 199 shuffled gains matched or exceeded it (adjusted 0.035). Without final targets the gain was −0.000004 on 1,527 pairs. [Report and replay](tactic-phase/README.md) · [Plan](tactic-phase/plan.md) · [Output](tactic-phase/result.txt).
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
