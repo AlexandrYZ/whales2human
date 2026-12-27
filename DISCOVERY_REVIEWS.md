@@ -5974,3 +5974,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 
 2026-12-25 · [#2929](https://github.com/DenisSergeevitch/whales2human/pull/2929) · No discovery changed and the progress bar is unchanged. [Elapsed-time click-pace drift during bottom foraging](theories/failed/s429c-dive-bout-ici-drift.md): `NOT_SUPPORTED` on `117` listed `S429C` tags (`+0.0061`, `p_tag = 0.5342`, `p_shift = 0.5130`, reusing `T-2463`/`T-2677` tags); Stage 3 within-whale negative result with no listener claim.
+
+2026-12-27 · @ormeilu · [#3689](https://github.com/DenisSergeevitch/whales2human/pull/3689) · No discovery changed. [Adding a hunting train](theories/current/near-train.md) can erase a credit at 13°. It tests a measurement step behind an exploratory lead. Neither the published company score nor a listener check changes.
