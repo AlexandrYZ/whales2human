@@ -53,7 +53,45 @@ def split(gaps, rows):
     return None
 
 
+def test_bridges(joins, ref, book):
+    results = defaultdict(list)
+    counts = Counter()
+    for a, b in joins:
+        if len(a.times)!=4:
+            continue
+        def accepts(pause):
+            return book(a.gaps+(pause,), 3).full>=2
+
+        # Test each lower endpoint until two reference dates overlap.
+        bounds = [(d, max(40000, 3*y[3]), min(4000000, 5*y[3])) for d, y in ref[5]
+                  if all(inside(u, v) for u, v in zip(a.gaps, y))]
+        counts['possible'] += any(len({d for d, lo, hi in bounds if lo<=s<=hi})>=2
+                                  for _, s, _ in bounds)
+        pause = b.start-a.times[-1]
+        hit = accepts(pause)
+        if hit:
+            counts['hits'] += 1
+            counts['delayed'] += pause>150000
+            counts['both intact'] += all(book(r.gaps, 0).full>=2 for r in (a, b))
+            print('tail', a.block[0], a.line, b.line, pause)
+        choices = [(u, v) for u, v in joins if u!=a and a.block==u.block
+                   and (a.role, b.role)==(u.role, v.role)]
+        for label, pool in (
+                ('all', choices),
+                ('same B size', [(u,v) for u,v in choices if len(b.times)==len(v.times)]),
+                ('same A size', [(u,v) for u,v in choices if len(a.times)==len(u.times)]),
+                ('past', [(u,v) for u,v in choices if v.start<a.start])):
+            if pool:
+                expected = sum(accepts(v.start-u.times[-1]) for u, v in pool)/len(pool)
+                results[label].append((a.group, hit, expected))
+    print('tail totals', counts)
+    for label, cells in results.items():
+        print('pause', label, len(cells), len({d for d,h,p in cells}),
+              sum(h for d,h,p in cells), sum(p for d,h,p in cells))
+
+
 def audit(blocks, bad, ref, book, omit=(), names=None):
+    joins = []
     prefixes = defaultdict(list)
     best, counts = [], Counter()
     shortest = 100
@@ -68,6 +106,7 @@ def audit(blocks, bad, ref, book, omit=(), names=None):
             t = a.times+b.times
             if not 10000<=b.start-a.times[-1]<=10**6:
                 continue
+            joins.append((a, b))
             k = 5-len(a.times)
             if 1<=k<=len(b.times):
                 head = a.gaps+(b.start-a.times[-1],)
@@ -108,6 +147,7 @@ def audit(blocks, bad, ref, book, omit=(), names=None):
             if donors:
                 hits = sum(book(x[:cut+1]+r.gaps, cut).scaled>=2 for r in donors)
                 scaled_null.append((a.group, book(x, cut).scaled>=2, hits/len(donors)))
+    test_bridges(joins, ref, book)
     for k, cases in prefixes.items():
         print('five', k, len(cases), sum(v[2] for v in cases), sum(v[3] for v in cases))
         for past in (False, True):

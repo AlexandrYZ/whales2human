@@ -144,6 +144,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-3420 · An early bearing check for BLE AMAR705](ble-departure-bearing/README.md) · [Plan](ble-departure-bearing/plan.md). Median error was 20.41° on 100 accepted five-second blocks, above 15°. The moving track beat a constant bearing by only 0.29°.
 
+[T02 · Can two roles complete one familiar rhythm?](../theories/current/finish-for-me.md#replay-and-limits) · [Plan](finish-for-me/plan.md). No full match in 177 S19A or 24 May joins. Both parts fit separately in 161 and 19.
+
 [T-3237 · First or returning third number](../theories/current/first-or-back.md) · [Three replays](first-or-back/README.md). The short history ties the full block on FORK. Only four decisions outside FORK share a block with the other condition.
 
 
