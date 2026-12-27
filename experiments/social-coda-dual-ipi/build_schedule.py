@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""Build deterministic, zero-leakage blind schedule.tsv from NOAA GCS metadata only (zero audio read)."""
+from __future__ import annotations
+
+import csv
+import json
+import pathlib
+import re
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+BUCKET_API = "https://storage.googleapis.com/storage/v1/b/noaa-passive-bioacoustic/o"
+BUCKET_PUB = "https://storage.googleapis.com/noaa-passive-bioacoustic/"
+STAMP_RE = re.compile(r"_(\d{6}|\d{8})_(\d{6})")
+
+# Prior-study overlap ledgers inside this repository
+PRIOR_RECORDING_CSVS = [
+    "experiments/deep-callers/recordings.csv",
+    "experiments/who-calls-next/recordings.csv",
+    "experiments/echo-tells-who/recordings.csv",
+    "experiments/own-clicks/recordings.csv",
+]
+
+# Stratum A: 100% virgin deployments (zero files in T-2994/T-3086/T-3247/T-3250/T-3412)
+STRATUM_A_PIPAN = [
+    ("equator_a_01", "pifsc/audio/pipan_200/equator_a/pipan_equator_a_01_200/", 240),
+    ("kingman_a_01", "pifsc/audio/pipan_200/kingman_a/pipan_kingman_a_01_200/", 240),
+    ("palmyra_ns_07", "pifsc/audio/pipan_200/palmyra_ns/pipan_palmyra_ns_07_200/", 180),
+    ("palmyra_ns_08", "pifsc/audio/pipan_200/palmyra_ns/pipan_palmyra_ns_08_200/", 120),
+    ("palmyra_ns_09", "pifsc/audio/pipan_200/palmyra_ns/pipan_palmyra_ns_09_200/", 180),
+    ("palmyra_ns_10", "pifsc/audio/pipan_200/palmyra_ns/pipan_palmyra_ns_10_200/", 180),
+    ("palmyra_wt_03", "pifsc/audio/pipan_200/palmyra_wt/pipan_palmyra_wt_03_200/", 120),
+    ("palmyra_wt_05", "pifsc/audio/pipan_200/palmyra_wt/pipan_palmyra_wt_05_200/", 120),
+    ("palmyra_wt_06", "pifsc/audio/pipan_200/palmyra_wt/pipan_palmyra_wt_06_200/", 120),
+    ("tinian_a_07", "pifsc/audio/pipan_200/tinian_a/pipan_tinian_a_07_200/", 180),
+    ("wake_s_03", "pifsc/audio/pipan_200/wake_s/pipan_wake_s_03_200/", 120),
+    ("wake_s_05", "pifsc/audio/pipan_200/wake_s/pipan_wake_s_05_200/", 120),
+    ("ladd_d_03", "pifsc/audio/pipan_200/ladd_d/pipan_ladd_d_03_200/", 180),
+]
+
+STRATUM_A_DCLDE = [
+    ("gofmx-dt_08", "GoM", "dclde/2018/audio/dclde_2018_gofmx-dt_08_", 240, 20.0),
+    ("hat-a_04", "Atlantic", "dclde/2018/audio/dclde_2018_hat-a_04_", 240, 20.0),
+    ("jax-d_11", "Atlantic", "dclde/2018/audio/dclde_2018_jax-d_11_", 120, 20.0),
+]
+
+# Stratum B: duty-cycled PIPAN_200 deployments (excluding +-1 day around any prior-study file)
+STRATUM_B_PIPAN = [
+    ("phr_b_08", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_08_200/", 180),
+    ("phr_b_09", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_09_200/", 180),
+    ("phr_b_10", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_10_200/", 180),
+    ("phr_b_11", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_11_200/", 180),
+    ("phr_b_12", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_12_200/", 180),
+    ("phr_a_01", "pifsc/audio/pipan_200/phr_a/pipan_phr_a_01_200/", 180),
+    ("phr_a_02", "pifsc/audio/pipan_200/phr_a/pipan_phr_a_02_200/", 180),
+    ("kauai_a_05", "pifsc/audio/pipan_200/kauai_a/pipan_kauai_a_05_200/", 240),
+    ("saipan_a_03", "pifsc/audio/pipan_200/saipan_a/pipan_saipan_a_03_200/", 180),
+    ("saipan_a_05", "pifsc/audio/pipan_200/saipan_a/pipan_saipan_a_05_200/", 180),
+    ("saipan_a_06", "pifsc/audio/pipan_200/saipan_a/pipan_saipan_a_06_200/", 180),
+    ("saipan_a_07", "pifsc/audio/pipan_200/saipan_a/pipan_saipan_a_07_200/", 180),
+]
+
+# Stratum C: exploratory bridge on the 3 reused T-2994 level-caller exchange recordings
+STRATUM_C_FILES = [
+    ("phr_b_13", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_13_200/audio/PHR_B_13_200603_054500.x.flac", 990.0, 10.0),
+    ("phr_b_13", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_13_200/audio/PHR_B_13_200607_214615.x.flac", 990.0, 10.0),
+    ("phr_b_16", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_16_200/audio/PHR_B_16_240315_144230.x.flac", 1163.0, 10.0),
+]
+
+FIELDS = [
+    "stratum", "basin", "deployment", "z_h_m", "h_bot_m", "iso_week", "date_utc",
+    "file_name", "gcs_object", "size_bytes", "gcs_md5", "h_bot_source",
+]
+
+
+def get_json(url: str) -> dict:
+    req = urllib.request.Request(url, headers={"User-Agent": "whales2human-t04-schedule/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        if resp.status != 200:
+            raise RuntimeError(f"HTTP {resp.status} for {url}")
+        return json.load(resp)
+
+
+def list_objects(prefix: str) -> list[dict]:
+    items: list[dict] = []
+    page: str | None = None
+    while True:
+        params = {"prefix": prefix, "maxResults": "1000", "fields": "items(name,size,md5Hash),nextPageToken"}
+        if page:
+            params["pageToken"] = page
+        data = get_json(BUCKET_API + "?" + urllib.parse.urlencode(params))
+        items.extend(data.get("items", []))
+        page = data.get("nextPageToken")
+        if not page:
+            break
+    if not items:
+        raise RuntimeError(f"Empty GCS listing for prefix: {prefix}")
+    return items
+
+
+def list_prefixes(prefix: str) -> list[str]:
+    params = {"prefix": prefix, "delimiter": "/", "fields": "prefixes"}
+    data = get_json(BUCKET_API + "?" + urllib.parse.urlencode(params))
+    prefs = data.get("prefixes", [])
+    if not prefs:
+        raise RuntimeError(f"No GCS prefixes under: {prefix}")
+    return prefs
+
+
+def parse_stamp_date(name: str) -> tuple[str, str]:
+    matches = STAMP_RE.findall(name.rsplit("/", 1)[-1])
+    if not matches:
+        raise ValueError(f"Cannot parse date timestamp from {name}")
+    date_part, _hh = matches[-1]
+    full_date = date_part if len(date_part) == 8 else "20" + date_part
+    dt = datetime.strptime(full_date, "%Y%m%d").replace(tzinfo=timezone.utc)
+    iso_y, iso_w, _ = dt.isocalendar()
+    return dt.strftime("%Y-%m-%d"), f"{iso_y}-W{iso_w:02d}"
+
+
+def evenly_spaced(items: list[dict], cap: int) -> list[dict]:
+    if len(items) <= cap:
+        return items
+    if cap <= 0:
+        return []
+    idxs = [round(i * (len(items) - 1) / (cap - 1)) for i in range(cap)] if cap > 1 else [0]
+    seen: set[int] = set()
+    out = []
+    for idx in idxs:
+        if idx not in seen:
+            seen.add(idx)
+            out.append(items[idx])
+    return out
+
+
+def fetch_depth_meta(dep_prefix: str, default_h_bot: float | None = None) -> tuple[float, float, str]:
+    meta_items = [it for it in list_objects(dep_prefix + "metadata/") if it["name"].endswith(".json")]
+    if not meta_items:
+        raise RuntimeError(f"No metadata JSON under {dep_prefix}metadata/")
+    mj = get_json(BUCKET_PUB + urllib.parse.quote(meta_items[0]["name"]))
+    dep = mj.get("DEPLOYMENT", {})
+    raw_z = dep.get("DEPLOY_INSTRUMENT_DEPTH")
+    if raw_z in (None, ""):
+        raise RuntimeError(f"Missing DEPLOY_INSTRUMENT_DEPTH in {meta_items[0]['name']}")
+    z_h = abs(float(raw_z))
+    raw_bot = dep.get("DEPLOY_BOTTOM_DEPTH")
+    if raw_bot not in (None, ""):
+        h_bot = abs(float(raw_bot)) - z_h
+        if not (1.0 <= h_bot <= 50.0):
+            raise RuntimeError(f"Unexpected h_bot={h_bot} in {meta_items[0]['name']}")
+        return z_h, h_bot, "metadata_json"
+    if default_h_bot is None:
+        raise RuntimeError(f"Missing DEPLOY_BOTTOM_DEPTH in {meta_items[0]['name']}")
+    return z_h, default_h_bot, "conservative_default_20m"
+
+
+def load_prior_exclusions(repo_root: pathlib.Path) -> tuple[set[str], dict[str, set[str]]]:
+    used_basenames: set[str] = set()
+    blocked_dates: dict[str, set[str]] = {}
+    for rel in PRIOR_RECORDING_CSVS:
+        path = repo_root / rel
+        if not path.is_file():
+            raise RuntimeError(f"Missing prior overlap ledger: {path}")
+        with path.open(newline="") as f:
+            for row in csv.DictReader(f):
+                dep = row.get("deployment", "").strip()
+                fn = row.get("file", "").strip()
+                if not fn:
+                    continue
+                base = fn.rsplit("/", 1)[-1]
+                used_basenames.add(base)
+                if dep:
+                    d_str, _ = parse_stamp_date(base)
+                    d0 = datetime.strptime(d_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                    s = blocked_dates.setdefault(dep, set())
+                    for delta in (-1, 0, 1):
+                        s.add((d0 + timedelta(days=delta)).strftime("%Y-%m-%d"))
+    return used_basenames, blocked_dates
+
+
+def build(out_path: pathlib.Path, repo_root: pathlib.Path) -> None:
+    used_basenames, blocked_dates = load_prior_exclusions(repo_root)
+    rows: list[dict] = []
+
+    def add_pipan(stratum: str, dep: str, dep_prefix: str, cap: int, exclude_dates: bool) -> None:
+        z_h, h_bot, src = fetch_depth_meta(dep_prefix)
+        flacs = [it for it in list_objects(dep_prefix + "audio/") if it["name"].endswith(".flac")]
+        flacs.sort(key=lambda it: it["name"])
+        kept = []
+        skipped_bad_ts = 0
+        skipped_overlap = 0
+        for it in flacs:
+            base = it["name"].rsplit("/", 1)[-1]
+            # Known bad Palmyra_NS_07 timestamps (SOURCES.md)
+            if "Palmyra_NS_07_000101_" in base:
+                skipped_bad_ts += 1
+                continue
+            d_str, wk = parse_stamp_date(base)
+            if d_str.startswith("2000-01-01"):
+                skipped_bad_ts += 1
+                continue
+            if stratum == "A" and base in used_basenames:
+                raise RuntimeError(f"Stratum A overlap violation: {base}")
+            if exclude_dates and (base in used_basenames or d_str in blocked_dates.get(dep, set())):
+                skipped_overlap += 1
+                continue
+            kept.append((it, base, d_str, wk))
+        chosen = evenly_spaced(kept, cap)
+        print(
+            f"[Stratum {stratum}] {dep:16s} z_h={z_h:6.1f} h_bot={h_bot:4.1f} "
+            f"total={len(flacs):5d} bad_ts={skipped_bad_ts} excl_overlap={skipped_overlap:3d} selected={len(chosen):3d}",
+            flush=True,
+        )
+        for it, base, d_str, wk in chosen:
+            rows.append({
+                "stratum": stratum,
+                "basin": "Pacific",
+                "deployment": dep,
+                "z_h_m": f"{z_h:.1f}",
+                "h_bot_m": f"{h_bot:.1f}",
+                "iso_week": wk,
+                "date_utc": d_str,
+                "file_name": base,
+                "gcs_object": it["name"],
+                "size_bytes": str(int(it["size"])),
+                "gcs_md5": it["md5Hash"],
+                "h_bot_source": src,
+            })
+
+    for dep, pref, cap in STRATUM_A_PIPAN:
+        if dep in blocked_dates:
+            raise RuntimeError(f"Stratum A deployment {dep} appears in prior-study ledger!")
+        add_pipan("A", dep, pref, cap, exclude_dates=False)
+
+    all_dclde = list_prefixes("dclde/2018/audio/")
+    for dep, basin, match_pref, cap, def_h_bot in STRATUM_A_DCLDE:
+        folders = sorted(p for p in all_dclde if p.startswith(match_pref) and p.endswith("_hf/"))
+        if not folders:
+            raise RuntimeError(f"No DCLDE HF folders matching {match_pref}")
+        z_h, h_bot, src = fetch_depth_meta(folders[0], default_h_bot=def_h_bot)
+        flacs = []
+        for fld in folders:
+            flacs.extend(it for it in list_objects(fld + "audio/") if it["name"].endswith(".flac"))
+        flacs.sort(key=lambda it: it["name"])
+        chosen = evenly_spaced(flacs, cap)
+        print(
+            f"[Stratum A] {dep:16s} z_h={z_h:6.1f} h_bot={h_bot:4.1f} ({src}) "
+            f"folders={len(folders)} total={len(flacs):5d} selected={len(chosen):3d}",
+            flush=True,
+        )
+        for it in chosen:
+            base = it["name"].rsplit("/", 1)[-1]
+            if base in used_basenames:
+                raise RuntimeError(f"Stratum A DCLDE overlap violation: {base}")
+            d_str, wk = parse_stamp_date(base)
+            rows.append({
+                "stratum": "A",
+                "basin": basin,
+                "deployment": dep,
+                "z_h_m": f"{z_h:.1f}",
+                "h_bot_m": f"{h_bot:.1f}",
+                "iso_week": wk,
+                "date_utc": d_str,
+                "file_name": base,
+                "gcs_object": it["name"],
+                "size_bytes": str(int(it["size"])),
+                "gcs_md5": it["md5Hash"],
+                "h_bot_source": src,
+            })
+
+    for dep, pref, cap in STRATUM_B_PIPAN:
+        add_pipan("B", dep, pref, cap, exclude_dates=True)
+
+    for dep, obj, z_h, h_bot in STRATUM_C_FILES:
+        meta = get_json(BUCKET_API + "/" + urllib.parse.quote(obj, safe=""))
+        base = obj.rsplit("/", 1)[-1]
+        d_str, wk = parse_stamp_date(base)
+        rows.append({
+            "stratum": "C",
+            "basin": "Pacific",
+            "deployment": dep,
+            "z_h_m": f"{z_h:.1f}",
+            "h_bot_m": f"{h_bot:.1f}",
+            "iso_week": wk,
+            "date_utc": d_str,
+            "file_name": base,
+            "gcs_object": obj,
+            "size_bytes": str(int(meta["size"])),
+            "gcs_md5": meta["md5Hash"],
+            "h_bot_source": "metadata_json_t2994",
+        })
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+    counts = {s: sum(1 for r in rows if r["stratum"] == s) for s in ("A", "B", "C")}
+    print(f"Wrote {len(rows)} rows to {out_path} (A={counts['A']}, B={counts['B']}, C={counts['C']})")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: build_schedule.py <out_schedule.tsv>")
+    build(pathlib.Path(sys.argv[1]), pathlib.Path(__file__).resolve().parents[2])
