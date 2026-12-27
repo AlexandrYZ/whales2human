@@ -1,5 +1,17 @@
 # Reproduce the findings
 
+
+**T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
+
+```sh
+python3 -I experiments/s2760c-multisite-pilot-silence/recount.py \
+  experiments/s2760c-multisite-pilot-silence/results
+python3 -I experiments/s2760c-multisite-pilot-silence/make_chart.py \
+  experiments/s2760c-multisite-pilot-silence/results \
+  experiments/s2760c-multisite-pilot-silence/pilot-silence-result.png
+```
+
+Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]`), `Arm 2 NO SILENCE >= 15%` (`n=5,706`, `Δ_AB=-0.0593 [-0.1190, +0.0015]`), `33/33` strata exact, `RECOUNT: PASS`.
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
