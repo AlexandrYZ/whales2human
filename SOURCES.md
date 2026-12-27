@@ -14,6 +14,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-26 | @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) | T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3572A](#s3572a-tag-archive-check) checks availability. |
 | 2026-12-27 | @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) | T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3597A](#s3597a-gulf-of-mexico-recording-search) checks availability. |
 | 2026-12-27 | @loglapa · [#3622](https://github.com/DenisSergeevitch/whales2human/pull/3622) | T-3622 · [Spacing of intervening clicks](theories/failed/paired-gapbalance.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and clicks and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired pressure on six 2015 tags at ledger hashes and terms. [S3622A](#s3622a-recording-search) for availability. |
+| 2026-12-27 | @loglapa · [#3636](https://github.com/DenisSergeevitch/whales2human/pull/3636) | T-3636 · [Intervening call boundaries](theories/failed/paired-rowreset.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and clicks and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired pressure on six 2015 tags at ledger hashes and terms. [S3636A](#s3636a-recording-search) for availability. |
 | 2026-12-27 | @loglapa · [#3607](https://github.com/DenisSergeevitch/whales2human/pull/3607) | T-3607 · [Clicks between calls](theories/failed/paired-clickload.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and clicks and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired pressure on six 2015 tags at ledger hashes and terms. [S3607A](#s3607a-recording-search) for availability. |
 | 2026-12-26 | @loglapa · [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) | T-3559 · [New timing in the latest call](theories/failed/paired-novelty.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3559A](#s3559a-hugging-face-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3565](https://github.com/DenisSergeevitch/whales2human/pull/3565) | T-3565 · [Proportional timing change](theories/failed/paired-replacement.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3565A](#s3565a-zenodo-inventory) checks availability. |
@@ -13669,3 +13670,15 @@ Separately screened Jankauskaite et al. (2025),
 [Multi-platform deployments of low-cost devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717).
 The species table assigns 58.3 minutes of sperm whale recordings
 to fishing operations and boat surveys. No paired tag evidence.
+
+## S3636A Recording search
+
+27 December 2026 · Rechecked [crimeacs, OpenWhale (2026)](https://huggingface.co/datasets/crimeacs/OpenWhale/tree/06890fc613b48a71504716828c049d33b1219523)
+following [#2176](https://github.com/DenisSergeevitch/whales2human/pull/2176).
+Availability only. Inspect the [dataset inventory](https://huggingface.co/api/datasets/crimeacs/OpenWhale)
+and versioned card. Of 581 files, 260 are FLAC and 25 Parquet. The
+sperm_codas_audio collection contains 180 short excerpts of 3.2 s
+each. The listing does not establish continuous paired recordings,
+synchronized pressure and verified arrivals over multiple dives.
+No data downloaded for scoring or redistributed. Original terms apply.
+

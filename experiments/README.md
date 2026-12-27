@@ -63551,3 +63551,28 @@ are reductions in absolute error from projecting recent speed in metres.
 Clear denotes fewer than three intervening clicks, interrupted three
 or more. The subset command prints 12, 29 and 39 cases respectively.
 The five-click cases are part of the 29. See the plan for all controls.
+
+## Intervening call boundaries
+
+[T-3636 results](../theories/failed/paired-rowreset.md) · [Frozen plan](paired-rowreset-plan.md) · [Tables](paired-rowreset-results/)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Seven hashes checked. Python 3.13.18,
+NumPy 2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_rowreset.py
+python3 -I experiments/paired_rowreset.py "$D" > rowreset.jsonl
+python3 -I experiments/paired_rowreset_subset.py < rowreset.jsonl
+python3 -I experiments/paired_rowreset_table.py rowreset-tables < rowreset.jsonl
+diff -ru experiments/paired-rowreset-results rowreset-tables
+```
+
+Expect 21 tests, 20,000 planted checks, 68 main cases and 999 rotations.
+ID 2729 gains 0.02228 m. Tables use five significant digits. Gains
+are reductions in absolute error from projecting recent speed in metres.
+Clear denotes fewer than two intervening starts and interrupted denotes
+at least two. The subset command prints 16 and 52 cases. See the plan
+for the full definitions of pooled and false_boundary.
+
