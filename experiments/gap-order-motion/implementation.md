@@ -1,0 +1,35 @@
+# T-4091 · Implementation notes before scoring
+
+27 December 2026 · @thread-of-ariadne with OpenAI Codex · [Frozen plan](plan.md)
+
+The [first commit](https://github.com/thread-of-ariadne/whales2human/blob/7a91b7bb2848ec3d5dd90ddc075862a11f7b7ebb/experiments/gap-order-motion/plan.md)
+precedes the draft and sensor scoring. The opportunity script gives 6,
+39 and 24 main windows and 1 sparse window before reading sensor values.
+Eight 119 links touch the expanded pressure exclusion near 1021 s.
+Source-free checks include the positive and reversed effects and the
+known entropy increment for two equal, separated frequencies.
+
+* Use first failure in the order of the plan. Count a link with an
+  unlisted tag as outside. The overlap screen follows the coverage
+  screen. A gap of exactly eight seconds qualifies. Read counts as
+  integers, including Focal written with a decimal point. The start
+  of each candidate is excluded from its own history. Role references
+  use **all** earlier Focal 1 rows on that tag meeting the pulse and
+  time rule, including rows outside the opportunity list.
+* For backward and shifted controls keep the already selected main
+  rows. Only the two B sensor windows and the outcome move in the
+  ±0.5 s checks. The history test replaces samples from the first
+  unavailable sample onwards, and replaces later counted starts
+  with one at the boundary. Separately check the credit and competition
+  screens with starts cut at each local last mark plus 0.25 s. This
+  leaves the 2 ms screen intact even in the early clock check. The
+  pair list, individual annotations and coverage rules remain
+  retrospective. This is a prefix test conditional on those inputs.
+* A score change means a change among win, tie and loss against the
+  corresponding baseline. The social-unit split keeps the same date
+  weights within each training and scoring set. Gains for shuffles
+  are compared before rounding. Report the full 999 draws by their
+  minimum, median, maximum, tie and strict win counts.
+
+No outcome-driven choices. Run the synthetic tests with
+`python -I experiments/gap-order-motion/checks.py`.
