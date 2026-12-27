@@ -63,6 +63,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3560 · None of 17 shortlisted minutes clears the gain seen for a single reflected source](two-path-audit.md). Seek independent path labels or a calibrated third perspective before assigning sources.
 
+[T-3589 · The second channel adds no midpoint hits in ten gaps left quiet on the first](missed-alternates.md). Validate weak-click sensitivity on independently marked intervals before interpreting long gaps.
+
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit.md). Use independently assigned sources and run detection separately at both rates.
 
 [T-3554 · A shared frequency sweep fools the pooled copy test](short-copy-power.md). Preserve the shared frequency trajectory and rotate only the residuals.
