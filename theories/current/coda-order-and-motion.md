@@ -153,6 +153,18 @@ Disturbances confined to the replaced samples cannot supply that
 remaining difference. Longer disturbances, selection, prior motion
 or missed clicks might. This is still retrospective.
 
+The interpolation test has its own counterexample. In a [later
+diagnostic](../../experiments/stroke-clock/delay-plan.md) we put a
+unit impulse one second after every listed wearer click, leaving the
+mask in place. **With no swimming motion**, the wearer residual is
++.09146 and the gap +.13640. Both exceed both interpolated sensor
+scores and stay positive under every group omission. Moving impulses
+one second earlier gives +.12590 and +.11267. With no shift, both
+are zero. Thus even passing the two checks together need not imply
+coordination with a swimming cycle. This says nothing about whether
+such a disturbance actually occurs or has that size. Normalizing a
+trace without background noise gives even small impulses full weight.
+
 ## Why the same control cannot simply be used for a forecast
 
 As [@abarsegov pointed out](https://github.com/DenisSergeevitch/whales2human/pull/3809#issuecomment-8114863554),

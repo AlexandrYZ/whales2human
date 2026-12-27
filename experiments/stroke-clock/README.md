@@ -147,3 +147,13 @@ original score. For the added comparison, a first parse stopped on a
 blank role outside the selected tags. We use the reviewer's test of
 whether the printed role equals 1.0. The anchor list is deliberately
 unfiltered, as in that test. No change to the original rosters.
+
+One more [post hoc comparison](delay-plan.md) after the first
+instrument checks displaces the impulses by one second. A second
+Codex agent saved the protocol locally before computing these scores
+and used direct pair sums and a separate parser. The present replay
+uses the sum-vector calculation. The local plan was added to this
+branch together with the results. The last three rows in
+[artifact.txt](artifact.txt) give the residuals and gaps. Each is
+preceded by the two unadjusted scores on that interpolated trace.
+All three comparisons and the mask size matched the other calculation.

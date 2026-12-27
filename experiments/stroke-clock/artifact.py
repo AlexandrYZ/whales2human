@@ -14,7 +14,7 @@ sc = lib["sc"]
 fmt = lib["fmt"]
 
 
-def traces(rows, n, fs):
+def traces(rows, n, fs, shift=0):
     pulse = np.zeros((n, 1))
     all_clicks = np.zeros((n, 1))
     mask = np.zeros(n, bool)
@@ -30,6 +30,7 @@ def traces(rows, n, fs):
         mask[max(0, a):max(0, b+1)] = True
         if row["Focal"] == "1.0":
             for j, t in enumerate(x):
+                t += shift
                 if 0 <= t*D(str(fs)) < n:
                     i = sc["nearest"](t, fs)
                     if i < n:
@@ -96,26 +97,35 @@ def calculate(path, folder):
         angle = np.arange(n)*(2*np.pi/(fs*5))
         steady = np.stack((np.cos(angle), np.sin(angle), np.zeros(n)), axis=1)
         a, b = raw["A"], raw["M"]
-        report = []
-        for x in [a, b, start, clicks, fill(a, mask), fill(b, mask), steady, fill(steady, mask)]:
+        late = traces(rows[tag], n, fs, 1)[1]
+        early = traces(rows[tag], n, fs, -1)[1]
+        report, observed = [], []
+        for x in [a, b, start, clicks, fill(a, mask), fill(b, mask), steady, fill(steady, mask),
+                  fill(late, mask), fill(early, mask), fill(clicks, mask)]:
+            actual = defaultdict(list)
             assert np.isfinite(x[used]).all()
             z = lib["phases"](x, fs)
             role = defaultdict(list)
             for r, t in blocks:
                 d = lib["scores"](x, z, fs, t)
+                actual[r].append(d[0])
                 role[r].append(d[0]-d[1:].mean())
+            observed.append([np.mean(actual[r]) for r in [1, 0]])
             own, other = (np.mean(role[r]) for r in (1, 0))
             report.append([own, other, own-other])
         name = {"091a":"090a", "134a":"133a"}.get(tag, tag)
-        groups[name].append(report)
+        groups[name].append([a+b for a, b in zip(report, observed)])
         print(tag, int((used & mask).sum()), int(used.sum()), fmt(np.array(report)[:, 2]))
     w = np.array([np.mean(g, axis=0) for g in groups.values()])
     print("groups, masked, total, fraction", len(w), removed, total, f"{removed/total:.6f}")
     assert len(w) == 11
-    for j, label in enumerate(("A", "M", "pulse", "clicks", "fill-A", "fill-M", "wave", "fill-wave")):
-        a = w[:, j, :]
+    for j, label in enumerate(("A", "M", "pulse", "clicks", "fill-A", "fill-M", "wave", "fill-wave",
+                               "fill-late", "fill-early", "fill-immediate")):
+        a = w[:, j, :3]
+        if j >= 8:
+            print(label, "observed D wearer, other", fmt(w[:, j, 3:].mean(0)))
         print(label, fmt(a.mean(0)), "omissions", lib["limits"](a))
-    np.testing.assert_allclose(w[:, :2, :].mean(0),
+    np.testing.assert_allclose(w[:, :2, :3].mean(0),
                                [[.06093, .00477, .05616], [.07607, -.01183, .08790]],
                                atol=5e-6, rtol=0)
 
