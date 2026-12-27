@@ -44,6 +44,7 @@ A place in the sea has three numbers. Three microphones that know only straight 
 
 - **The judge is no tag on the whale.** Four teams found the way in the same recordings, and they differ. We are 53 m from the first in our plan, and 40, 101 and 137 m from the others. With one of the last two alone as the judge rule 1 would have missed its 100 m. The full sound is 1,240 m or more from each ([team by team](../experiments/echo-ears/details.md#every-moment)).
 - **We had seen the published way before.** The program does not get it.
+- **The mended numbers help the place, not the steps.** @abarsegov [counted our table again](https://github.com/DenisSergeevitch/whales2human/pull/3786#issuecomment-8113251751), with the same 54 and 21 m. From one minute to the next the whale moves 97 m on the published way. Echoes as ears miss such a step by 12 m, with the mended numbers by 14 m. And if the published way as a whole lay 16 m aside in the worst direction, rule 3 would not hold ([output](../experiments/echo-ears/after.txt)).
 - **It is one whale that clicks alone,** the easy case. Its moments hang together, so we give no limits of error.
 - **The usual way is not always so far off.** In ten minutes of practice it was 22 m off with the microphones H, I and J, and 734 to 1,026 m with the other sets of three. Echoes as ears: 15 to 136 m ([every set](../experiments/echo-ears/plan.md#what-practice-says)). For the test the archive has only G, H and I.
 
@@ -65,11 +66,11 @@ On 25 March 2002 five microphones there recorded several whales for 20 minutes. 
 
 Where the Toulon team shows its track number 2, from 688 to 947 s, we find no whale. **It is whale 1 once more.** The team used the microphones A, B, C and F. Of the 48 mixtures of straight clicks and echoes that the whales of that time make at these four, one gives the differences of time of that track to 14 ms: **the echo of whale 1 at A, with its straight clicks at B, C and F.** The next one is 144 ms off. Taken for four straight clicks that mixture gives a smooth way, 17 m beside the published track.
 
-**The microphone that was not asked knows nothing of it.** At E each of the 298 clicks should come 307 ms after that of whale 1. E hears something then in 3 of 100 cases, less than beside that time (12).
+**Nothing there clicks on its own.** If a whale did, B would hear clicks that are not those of whale 1, and A, C and F would hear them at the differences of time that the place asks for. Of the 285 other things that B hears, 3 fit two of these microphones or more, and by chance 4 do. For whales 1, 2 and 3 at their own places it is 108 of 234, 63 of 88 and 33 of 59. @lwroo [asked for this](https://github.com/DenisSergeevitch/whales2human/pull/3786#issuecomment-8113211195) and found a slip in our first check ([both](../experiments/echo-ears/details.md#the-second-track-of-the-toulon-team)).
 
 A US Navy report of 2010 counts four whales in this sound, too. We have not found it said that this track is an echo, and we have not asked the team. The lone circles in the picture, two false tracks of the usual way, are whale 1 as well. The finding of T-1254 does not rest on them ([details](../experiments/echo-ears/details.md#the-second-track-of-the-toulon-team)).
 
-**So a smooth track is no proof of a whale.** Four microphones give three differences of time, and a place has three numbers. So every mixture fits some place exactly, and it moves as smoothly as the whale does. What proves a whale is an ear that had no part in placing it.
+**So a smooth track is no proof of a whale.** Four microphones give three differences of time, and a place has three numbers. So every mixture fits some place exactly, and it moves as smoothly as the whale does. What speaks for a whale is an ear that had no part in placing it, or clicks of its own.
 
 ## Where it stops
 
