@@ -11,12 +11,29 @@ import numpy as np  # noqa: E402
 HYD = np.array([[0, 0, 2.175], [-0.70, 0.71, 1.175], [0, 0, 1.175], [0.70, 0.71, 1.175]])   # A, B, C, D
 
 
-def use():
-    """Puts this build into the program for the landers."""
+def use(depth, late=300e-6):
+    """Puts this build into the program for the landers, for water of `depth` metres and clocks up to `late` seconds apart."""
     L.VERT = HYD - HYD.mean(0)
     L.DELTA = np.array([L.VERT[j] - L.VERT[i] for i, j in L.PAIRS])
     L.PINV = np.linalg.pinv(L.DELTA)
-    return dict(maxlag=17, h=64)                                             # 1.42 m are 15 samples of 1/16000 s
+    L.cand = lambda t, az, el, maxlag, daz, mind: echoes(t, az, el, daz, mind, depth)
+    return dict(maxlag=int(np.ceil((1.42 / L.C + 2 * late) * L.FS)) + 2, h=64)   # 1.42 m are 15 samples of 1/16000 s
+
+
+_cand = L.cand
+
+
+def echoes(t, az, el, daz, mind, depth):
+    """Pairs of a click and its surface echo. In deep water the echo comes after the whale's next clicks (up to 2 depth / C later),
+    so the delay has to agree with the one that the two elevations imply in flat water."""
+    i, j = _cand(t, az, el, 2 * depth / L.C, daz, mind)
+    if not len(i):
+        return i, j
+    a, b = np.tan(np.radians(el[i])), np.tan(np.radians(el[j]))
+    r = 2 * depth / np.maximum(a + b, 1e-3)
+    want = (np.hypot(r, r * b) - np.hypot(r, r * a)) / L.C
+    ok = abs(t[j] - t[i] - want) < 0.05 + 0.08 * want
+    return i[ok], j[ok]
 
 
 def shift(x, late):
