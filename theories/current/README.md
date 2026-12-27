@@ -632,6 +632,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
 | [T02 · Near-minimal a/i pairs](minimal-vowels.md) | Seek non-overlapping calls with the same gaps and posture, plus an independently recorded listener. |
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
+| [T-3608 · What would a listener need to tell an *a* coda from an *i* coda?](coda-two-listeners.md) | Sound of FORK's tag sw085a: are at least two thirds of the shallow *a* codas written `I`? For listeners: a reaction to a change between codas of equal balance. |
 | [T-2776 · Click letters](click-letters.md) | New calls of Scar on three dates beside other whales of similar size: are at least 80% of the clicks letter I? |
 | [T-1137 · First vertical burst](first-burst.md) | Check whether the nearer companion moves first with independently timed direct arrivals. |
 | [T-1152 · ADEON onsets](adeon-onsets.md) · @weals-theater [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) | Additional independent dates with stable paired directions and continuous coverage after a speed-up. Only two exposed outcomes could be scored. |
