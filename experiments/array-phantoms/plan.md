@@ -153,3 +153,35 @@ ambiguity test take the largest sampled correlation strictly outside
 increasing median A delay. Report deletion bounds on each *unscaled*
 baseline separately. Use the actual B near times for the B test
 (a uniform shift cancels). A-only scans stop at finding three groups.
+
+## After scoring · distinguish overlap from a moving-path test
+
+The first run also stopped on a channel indexing error. Index the
+per-channel arrays separately. No detector thresholds changed.
+The full pass found two intervals in the first minute and none at
+any shifted position. The 57 s window needs 4 and 3 deletions.
+Independent calculations highlighted three marks in 45.374 ms and
+a possible unlisted extension at 44.526104 s. The following descriptive
+checks were motivated by those results.
+
+For each representative, report the common span on A and every
+single deletion erasing positive intersection, keeping the remaining
+groups fixed. Rerun the path bounds without that mark. Print the
+three-mark set giving the tightest rate on each baseline. For a
+broad conditional direct-path check, assume uniform still water,
+sound speed ≥1450 m/s, source and both receiver speeds ≤15 m/s.
+Use the upward-rounded 42.25 ms/s bound derived on the result page.
+Allow an extra ±1 ms per near peak, so the pairwise lag error budget
+increases by 0.0845 ms. Test ±0.15 and ±0.30 ms lag error. Report
+all single deletions that erase the contradiction on each baseline.
+Also count the maximum number of disjoint conflict triples common
+to both baselines at 6 and 12 ms/s under primary lag error with
+exact near times. Enumerate disjoint choices exhaustively.
+
+For context compare every retained A/B link to each of the five
+earlier sets plus row 419 immediately preceding the early triple.
+Rebuild starts and cumulative gaps from the catalogue as in #2924.
+Compare B near time within 3 ms, B delay within 0.25 ms, with the
+integer clock from the table above. Show ambiguous cases and misses.
+This locates the measured paths relative to prior marks. These
+matches did not select the windows.

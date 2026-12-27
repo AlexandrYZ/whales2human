@@ -59,7 +59,7 @@ def peaks(y, left, right):
 def match(y, raw, p, a, ch, span):
     # Median over the same neighborhood for short and long comparisons.
     radius, half = 31*MS, 400
-    wave = y[ch, p-radius-half:p+radius+half]
+    wave = y[ch][p-radius-half:p+radius+half]
     power = energy(wave, 2*half)
     begin = radius-span
     patch = wave[begin:radius+span+2*half]
@@ -78,8 +78,8 @@ def match(y, raw, p, a, ch, span):
 def pick(y, raw, p, cfg, key):
     channels, (b, f, side), ratio, limit = cfg
     near, j, k = channels if key == 'A' else (b, f, side)
-    template = y[near, p-400:p+400]
-    base = energy(y[near, p-15900:p+15900], 800)
+    template = y[near][p-400:p+400]
+    base = energy(y[near][p-15900:p+15900], 800)
     if base[15500] < 10**.6*np.median(base) or np.max(abs(raw[p-400:p+400, near])) >= 32767/32768:
         return None
     first = match(y, raw, p, template, j, 31*MS)
