@@ -5,8 +5,8 @@ audit of [T-737](../../theories/current/wearer-join.md) and the
 [all-click follow-up](../join-eligibility/README.md).
 [Plan](plan.md) at cf3faeacc · [Scores](output.txt) · [Checks](verification.txt)
 
-**The forecast lost its advantage when we had to keep predicting
-during the second it took to learn who clicked.** On 1,308 marked
+**With a one-second assumed delay in role labels, the pooled
+restart did not improve the model with recent click activity.** On 1,308 marked
 returns, recent click counts and timing scored −4.323577 nats per
 return. Adding a restart after a one-second gap gave −4.323618.
 The planned positive warning failed. The difference was small enough
@@ -16,8 +16,8 @@ A stronger result concerns the comparison itself. With exactly the
 same 1,304 returns and model weights, the gain changed from **+0.00640
 to −0.02526** simply by putting back competitors whose wearer had
 already clicked but whose latest label was still pending. That
-reversal with fixed weights survives arbitrary omissions of the
-competitors flagged for possible missing coverage below.
+reversal also holds on the 1,295 events with firmer coverage
+for every subset of the uncertain competitors described below.
 
 ## Why a test without recent voice labels can still use them
 
@@ -93,7 +93,9 @@ a restart. Against history alone P gained +0.002238 with a negative
 coefficient in **every** fold. Treating all recent clicks as A while
 keeping earlier labels for the gap check lost 0.000040 against K.
 Supplying both models the true expiry bit restored +0.005875, an
-advantage that requires hindsight here.
+advantage that requires hindsight here. The immediate and delayed
+comparisons differ in their baseline, cue, folds and competitors.
+Their difference cannot isolate the effect of a label delay.
 
 **Correction.** The first sensitivity used the first tag with an
 event and got −0.000510 on 1,065 events. The plan requires the first
@@ -125,8 +127,9 @@ Among reversals after trimming uncertain entries and with at least
 one flagged start among the new rivals, the largest loss came at
 sw119a line 3588 (header 1).
 A rival's wearer had already started at line 3574, **51.492 ms**
-before its comparison time. Its pooled restart could still count as
-a warning. Restoring rivals with hidden starts changed this event's
+before its comparison time. This rival had a positive pooled restart
+bit, not necessarily due to that particular start. Restoring the
+whole class of rivals with hidden starts changed this event's
 gain from +0.09529 to −0.13282.
 
 For the 1,277 surviving events after two seconds every restored rival
