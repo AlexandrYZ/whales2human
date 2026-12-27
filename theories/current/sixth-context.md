@@ -46,3 +46,32 @@ Rows give tag, three locators and long A and B flags before the tables. The same
 No April 2014 pairs. Only March 26 distinguishes the predictions (one-sided date sign tail .5, unchanged without March 2). Without March 26 every pair ties. On that date B row 1804 reached six after A row 1802, while B row 1791 stopped at five after A row 1790. Their five-click spans differed by just 11.25 ms, yet individual gap differences summed to 65.28 ms. Matching on span alone changed one pair on March 2 and left the table unchanged.
 
 Run `python3 -I experiments/sixth-after-six/rhythm.py "$CSV"` with the same input. Each block gives tag, B lines after long and short cues, distance in seconds and both outcomes. A second scan of sorted edges checks reciprocal choices. This small selected subset cannot resolve whether A influenced B, including effects already present in the opening.
+
+## Could matching on B's opening hide alignment?
+
+[Plans](../../experiments/sixth-after-six/conditional-plan.md) 1f99a7b9 and f90d52fa62. On the same days as [#3773](../failed/rhythm-at-fixed-count.md), compare all four gap shares of five-click B calls with those of the intervening A opening. The control swaps in other A calls of the same count from the same section. Positive values mean the actual A opening was closer than the swaps, in millionths of squared Euclidean distance. Compare B before A with B after A. Earlier similarity can arise from shared rhythm or A following B.
+
+Of 189 triples, 110 met the five-click and interval rules. Eighteen had no swap in their group, leaving 92. Each date gets equal weight.
+
+| Date | Returns | Before | After | Change |
+|---|---:|---:|---:|---:|
+|2014-04-16|2|1273|−545|−1818|
+|2014-04-24|4|−21|−92|−71|
+|2014-04-29|2|−366|419|784|
+|2015-03-02|43|449|1121|672|
+|2015-03-19|12|−385|−1261|−876|
+|2015-03-26|20|564|2265|1701|
+|2015-03-31|9|187|−150|−337|
+|Mean| |243.15|250.85|7.69|
+
+Only 3/7 dates improved (one-sided sign tail .7734). Without March 2 the mean change was −103. Rows 1171/1172/1175 moved away (−6620), while 1227/1228/1229 moved closer (+4736). Scores use unrounded inputs. The prediction failed both checks. Conditioning on completed counts limits this to a retrospective test of alignment. It cannot rule out influence on count or tempo.
+
+## Which pairs survive a change of records?
+
+Exclude any triple touching either side of a [T-3074 cross-tag link](../../tools/coda-pairs.md) before regrouping. This deliberately drops even the first view. Of 174 remaining triples, 98 qualify for the opening check and 86 have swaps. April 29 drops out. Change is −131 across six dates (2/6 positive). The joint-sixth result remains inconclusive at 6 vs 4.63 expected, tail .1474.
+
+The reciprocal comparison now has **two** discordant pairs among seven, both favoring long A (date tail .25). On March 19, line 1387 loses its close match 1380 because cue 1379 also appears on another tag at 1485. The ledger flags a repeated click in 1379. Both annotations still reach six. Rematching to 1392 increases total gap difference from 43 to 157 ms. This extra contrast comes from a poorer match on existing recordings.
+
+Deleting each original triple separately while holding all other triples fixed leaves the net advantage at one in 186/189 runs. Dropping B line 384 or 1380 raises it to two. Dropping 1804 alone erases it. Dropping 1791 allows rematching. These overlapping runs measure sensitivity only. New localized encounters must supply multiple close comparisons on different days before a single pair can carry less weight.
+
+Run `python3 -I experiments/sixth-after-six/opening.py "$CSV" --rows` on the same input. It runs both samples and the deletion check. Opening rows give previous B, A, returning B and unscaled change. Exact rational dot products independently check the distance arithmetic. The deletion check uses both reciprocal choices and a sorted edge scan.

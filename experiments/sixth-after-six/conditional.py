@@ -31,6 +31,14 @@ bad = {i for rows in by_day.values() for tag, i, g in rows
        for other, _, h in rows if tag != other and
        max(abs(a-b) for a, b in zip(g, h)) < D('.002')}
 
+def flagged_lines():
+    ledger = Path(__file__).resolve().parents[2] / "tools/coda-pairs.csv"
+    with ledger.open() as f:
+        return {int(row[key]) for row in csv.DictReader(f) if row["table"] == "S19A"
+                for key in ("line", "other_line")}
+
+
+exclude = flagged_lines() if "--screen" in sys.argv else set()
 events = []
 for (tag, rec), rows in groups.items():
     focal = sorted(r for r in rows if r[-1])
@@ -40,6 +48,8 @@ for (tag, rec), rows in groups.items():
         cues = [(e, j, m) for s, j, e, m, b in rows if not b and left < s and e < start]
         if cues:
             _, j, m = max(cues)
+            if exclude.intersection((prev, j, i)):
+                continue
             events.append((tag, rec, count, m >= 6, n >= 6))
             if '--rows' in sys.argv:
                 print(tag, prev, j, i, int(m >= 6), int(n >= 6))
