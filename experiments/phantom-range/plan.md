@@ -97,3 +97,24 @@ alternative geometry with unknown bearings, without asserting a real
 bend. Check recovery on ideal spheres, plane rejection when detectable
 and an endfire failure. Independently reconstruct picks and bounds.
 Replay from the repository root with Python and a fresh external cache.
+
+## After the first scores on 27 December
+
+At 50 µs the inherited second mark admits a short path and excludes
+5 km, but moving to a single reference shifts phones 2, 3 and 4 by
+92, 90 and 92 µs. A 10 km fit then needs only 13 µs. An inspection of
+the phone 5 cosine at the inherited centers showed negative values
+there for these three channels. Report those values. Is this reversal
+special to choosing phone 5? Use each of the six phones as the reference
+in turn. Keep that phone at its **inherited** center, align the other
+five to it within the same ±250 µs and use the same cuts and gates.
+Score every passing set, flag any skipped set. Report the largest
+absolute change of any pairwise delay across references and each set's
+plane, 200 m and 10 km errors at 1500 m/s. Keep the 50 µs comparison
+as a sensitivity check only. No independence between the six controls.
+
+Since #4218 uses the inherited centers, also propagate the phone 5
+alternative through the primary horizontal-plane and conditional
+5 km point-scatter inequalities of that study. Keep all its constants
+and 250 µs error per pick. Compare assignments and identify any changed
+verdict. No new choices about the recorded arrivals or species.
