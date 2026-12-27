@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4124 · Within-whale deepest listed click depth vs. final-click depth fraction (z_last / max_seg_z) in S429C](s429c-final-click-depth-fraction-vs-max-depth.md) · @kviz781 · [#4124](https://github.com/DenisSergeevitch/whales2human/pull/4124). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.3321`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test absolute cessation depth `z_last` vs. `max_dive_z` on continuous-pressure DTAGs with independent surface-to-surface dive boundaries.
+
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
