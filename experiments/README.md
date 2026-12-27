@@ -63486,6 +63486,10 @@ python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/reta
 
 - [T-3604, stratified ADEON rays](ble-snell-refraction/results.md) — [Frozen plan](ble-snell-refraction/plan.md). Used 6,342 held track-minutes (.7923 deg Snell vs .7839 tuned and .9327 reversed; post-hoc range-depth confounding decomposition).
 
+## T-3742 · Can one train pass for two?
+
+[BLE705 minute scan, intermittent copies and forecast checks](intermittent-path/README.md) · [Failure and depth coverage](../theories/failed/intermittent-path.md).
+
 ## T-3294 Can a turning recorder make whales share a course
 
 [Page](../theories/failed/recorder-turns.md) · [plan](recorder-turns/plan.md) · [program](recorder-turns/turns.py) · [after the score](recorder-turns/after.py) · [the turn counted once](recorder-turns/once.py)
