@@ -63614,6 +63614,40 @@ python3 -I experiments/hear-who-copies/drift_check.py "$D/S429C/clall.txt"      
 
 Expected: shared blocks 14 (090a/b) and 12 (119a/b), 0 on 078a/c and 078b/c; 446 and 471 shared clicks; 0 decided; `OVERALL: insufficient`. Since 26 December 2026 the saved `output.txt` and `output-e2.txt` leave out the block rows, which locate clicks and which `score.py` prints. From `second_review.py`: 180 and 111 covered blocks before the 078c clock break, `at least 917 of 75007 = 1.22%`, and 0 of 458 blocks at 50 m or more by the chain screen. `second_review.py` takes about a minute, the others a few seconds.
 
+## Who clicks every 1.5 to 2 seconds at Virginia Canyons
+
+[Page](../theories/current/virginia-ticks.md), [plan](virginia-ticks/plan.md), [second program](virginia-ticks/second/README.md), [third program](virginia-ticks/third/README.md) for the echo from above. `CLICKS` is a folder with the click tables of [T-2986](../tools/whale-minutes.md) (names and SHA-256 in [`inputs.csv`](virginia-ticks/inputs.csv)), `OUT` and `SOUND` are empty folders outside the repository. Python 3.11 with numpy, scipy, numba, soundfile, pyarrow and matplotlib. The sound is 16 GB.
+
+```sh
+cd experiments/virginia-ticks
+for s in virginia listed pilot north sperm; do python3 ticks.py pick $s CLICKS OUT; python3 ticks.py sound $s OUT SOUND; python3 ticks.py measure $s CLICKS OUT SOUND; done
+python3 ticks.py power OUT                              # results/controls.txt, after the lines that measure prints for north, pilot and sperm
+python3 ticks.py tables OUT                             # results/tables.txt
+python3 ticks.py stay OUT                               # results/stay.txt: TEST A: IT MOVES LIKE THE WHALES
+python3 ticks.py score OUT                              # results/score.txt: slow trains: clear pulses in 76 of 80 (95%), 80 days
+python3 ticks.py twins OUT                              # results/twins.txt: TEST C: ONE KIND OF DOUBLE CLICK MAKES MOST OF THEM
+python3 after.py shape CLICKS OUT SOUND virginia,listed
+python3 after.py read OUT; python3 after.py echo OUT    # results/after.txt, not planned
+python3 after.py fresh OUT                              # the recordings of test D
+python3 ticks.py sound fresh OUT SOUND; python3 ticks.py measure fresh CLICKS OUT SOUND; python3 after.py shape CLICKS OUT SOUND fresh
+python3 after.py floor OUT fresh                        # results/floor.txt: TEST D: THE CALLERS SIT CLOSE, ON OR NEAR THE FLOOR
+python3 after.py night OUT                              # results/night.txt
+python3 after.py rest OUT                               # results/rest.txt, what the amendments promised beside the tests
+python3 after.py labels OUT                             # results/labels.txt
+python3 later.py nights OUT; python3 later.py hours OUT; python3 later.py rows OUT; python3 later.py pitch OUT SOUND CLICKS Audio_2.WAV Audio_3.WAV; python3 later.py gap OUT; python3 later.py window OUT CLICKS SOUND; python3 later.py pair CLICKS SOUND; python3 later.py cases NEXT CLICKS SOUND OUT/double-clicks.csv    # results/later.txt, NEXT is experiments/next-way-elsewhere of #3642
+python3 wide.py OUT WIDE                                # results/wide.txt, 16 minutes at 512 kHz
+python3 chorus.py Audio_1.WAV Audio_2.WAV Audio_3.WAV   # results/chorus.txt, sound of S671Z
+python3 draw.py OUT virginia-ticks.png
+```
+
+**Without the sound,** in seconds: `gzip -dc results/trains.csv.gz > OUT/virginia-all.csv; cp results/*-measured.csv OUT`. Then `power`, `tables`, `stay`, `score` and `twins` of `ticks.py`, `night`, `rest` and `labels` of `after.py` and `nights`, `hours`, `rows` and `gap` of `later.py` run as above.
+
+**Columns.** All values are ours, from the sound or from the click tables of T-2986. One row is one train.
+
+- [`trains.csv.gz`](virginia-ticks/results/trains.csv.gz), all 3,742 trains of the two recorders: `recorder`, `recording` (its start in UTC), `first` and `last` (half minutes of the recording), `bearing` and `height` (degrees round the recorder without north, and above its horizon), `interval` (middle one, seconds), `share` (neighbouring intervals that differ by less than a fifth), `uneven` (how much an interval differs from the one before, % of the middle one), `clicks`, `loud` (dB over the background), `khz` (centre of the spectrum).
+- `*-measured.csv`, the trains whose sound we measured: [Virginia Canyons](virginia-ticks/results/virginia-measured.csv), [listed by T-3642](virginia-ticks/results/listed-measured.csv), [test D](virginia-ticks/results/fresh-measured.csv), and the controls: [days of pilot whales](virginia-ticks/results/pilot-measured.csv), [days of sperm whales](virginia-ticks/results/sperm-measured.csv), [Northeast Channel](virginia-ticks/results/north-measured.csv). Besides the columns above: `role` and `mate` (which set, and which trains belong together), `use` (clicks used for the pulses), `spacing`, `peak`, `clear` (spacing of the pulses in ms, strength and yes or no by the rule of T-1978), `spacing_first` and `spacing_second` (each half of the train), `twin`, `twin_ms`, `third` (test C: likeness of the second beat, its delay, likeness of a third), `halfway` (dB by which the middle between two clicks stands out, `halved` the same with every other click left out), `spread_ms` (ms round an even beat), `fastest`, `early`, `late` (middle interval of the fastest half minute and of each half), `copy` (share of clicks that repeat another train).
+- [`listed.csv`](virginia-ticks/listed.csv): the recordings of `odd-trains.csv` in T-3642. [`closed-days.csv`](virginia-ticks/closed-days.csv): dates that @yesetsissenov keeps closed in [#1863](https://github.com/DenisSergeevitch/whales2human/pull/1863), left out here.
+
 ## Caller click ascent
 [Result](../theories/failed/click-pace-climb.md) · [Plan](caller-click-ascent/plan.md) · [Clock check](caller-click-ascent/clock_check.txt) · [Development run](caller-click-ascent/dev.txt) · [Held-out output](caller-click-ascent/result.txt) · [Recount](caller-click-ascent/recount.txt). Post hoc: [first checks](caller-click-ascent/robust.txt) · [after the first review](caller-click-ascent/review_checks.txt) · [after the second review](caller-click-ascent/climb_checks.txt) · [scorer with `sw16_134a` put back](caller-click-ascent/result_with_134a.txt).
 Set `D` to the data folder. It needs `clall.txt` (SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`) and `ListOfTagsUsed.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) in `$D/S429C`, and the prh files of [S06](../SOURCES.md#s06-depth-and-posture) in `$D/S06`. `score.py` also reads a checksum list there. The first command makes it from [inputs.sha256](inputs.sha256). Python 3 with NumPy, SciPy and pandas.
