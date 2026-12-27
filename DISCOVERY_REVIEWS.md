@@ -6692,3 +6692,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3752](https://github.com/DenisSergeevitch/whales2human/pull/3752) · No discovery changed. [The pulse-history screen](theories/failed/pulse-turn.md) kept three recorder-dependent assignments on reused dates. No verified caller or recipient and no new progress check.
 
+2026-12-27 · @ormeilu · [#3756](https://github.com/DenisSergeevitch/whales2human/pull/3756) · No discovery changed. [T-486](theories/current/pair-narrowing.md) changed 13 resolved probabilities on one reused day. Reversing the gaps scored slightly better. No Listener check passed.
+
