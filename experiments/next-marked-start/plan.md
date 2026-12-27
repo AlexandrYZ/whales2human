@@ -1,4 +1,4 @@
-# Does matching the last opening predict a quicker return?
+# Does matching the last opening predict an earlier listed start?
 
 27 December 2026 - @ivanbaluta - exploratory plan before scoring
 
@@ -59,14 +59,18 @@ input rows. No untouched encounters, reservation, later dates or tuning.
 Use [T-3092's reader](../count-roles/audit.py). Header is line 1.
 Within tag and REC restore sw061b00 sections by unique S01 REC at the
 same decimal TsTo. Order by TsTo then line. B is Focal 1.0, other is
-0.0 and may pool animals. Use Python floats in seconds. An opening needs
-three initial gaps each at least .015 s to screen tiny intervals.
-Click four is the start plus their sum.
+0.0 and may pool animals. Use Python floats in seconds. As clarified
+after review below, read n = int(float(nClicks)) and ICI1 through
+ICI min(n - 1, 40) in order, treating a blank as zero. Do not skip
+invalid gaps or infer them from Duration. An opening needs the first
+three gaps, each at least .015 s. Click four is the start plus their sum.
 
 1. For every B start P require an immediately previous B start I
    with 0 < H = P start - I start <= 30 s, then a valid P opening.
-2. Of other-role starts strictly after P's fourth, use the first to reach
-   click four by P start + 30 s. Break fourth-time ties by smaller line.
+2. **Screen before selecting.** Among other-role starts strictly after
+   P's fourth, first require a valid opening as defined above. Among those
+   reaching click four by P start + 30 s choose the earliest fourth mark.
+   Break fourth-time ties by smaller line.
    Call that opening A, its fourth time t. Abstain if none. Cancel if
    the next B start Q has happened by t, including equality. Never replace
    A with a later cue. The 30 s scale follows the local history in #3773.
@@ -74,7 +78,8 @@ Click four is the start plus their sum.
    Score Q start - t when a Q is listed within 30 s after t. Count absent
    and later Q separately. Neither is evidence of silence. Report each
    first loss, including no I and no A, and each issued row with --cases.
-   A fourth mark need not be a final mark.
+   The fourth mark may be A's last. We do not use an end indicator or
+   wait to see whether A continues. There is no arrival-time correction.
 
 ## Models and controls
 
@@ -103,7 +108,9 @@ or distances.
 Use ridge as in T-545 with fixed shrinkage and balanced dates. Give each
 training date equal total weight and each row on it equal weight, total
 one. Center features and target on training weighted means. Divide each
-feature by its training population standard deviation, replacing features
+feature by its **weighted** training population standard deviation
+`sqrt(sum(w * (value - weighted_mean)^2))` with the same weights as
+the fit, replacing features
 with SD <= 1e-12 by zero on both sides. Minimize weighted mean squared
 log1p error plus 0.1 times the sum of squared slopes. This fixed penalty
 keeps correlated predictors finite even on small folds. Free intercept.
@@ -114,8 +121,10 @@ Convert back with expm1, clipping to [0,30] seconds.
 Primary error is mean absolute error in seconds within each held-out
 date, then averaged equally across contributing dates. Report each date,
 case wins/losses/ties against base (within 1e-9 s is tied), the fitted D
-sign on each fold, the median wait of the training rows as a simple
-control and the six alignment errors. Show the scored section, row and
+sign on each fold and the six alignment errors. The constant for one
+held date is the unweighted median of all scored waits in seconds on
+the other dates, averaging both middle waits for even counts. Neither
+training nor testing uses missing or late starts. Show the section, row and
 prefix counts. Repeat with each date entirely removed, refitting all
 folds to measure leverage. With fewer than two dates report no score.
 
@@ -127,7 +136,8 @@ in all primary folds, an advantage over base after each date removal and
 on both checks below. Insufficient dates, a tie with another alignment
 or failed guards after passing the margins leave specificity unresolved.
 
-Keep primary held-out forecasts fixed for two further checks.
+Keep primary held-out forecasts fixed for two separate checks. Start
+each check from all scored cases. Do not apply one after the other.
 
 - Greedily keep disjoint I,P,A,Q rows in t then A-line order within date.
 - Apply a strict screen to all four calls. First failures in order are
@@ -135,7 +145,10 @@ Keep primary held-out forecasts fixed for two further checks.
   selected tag flag minus 30 s,
   S3092L link, disputed B per T-3092, full calls not strictly separated
   in I,P,A,Q order, another other-role start strictly between A and Q.
-  End = start plus all gaps. Disputes compare equal-count, equal-length
+  For complete calls (all n - 1 gaps present and positive), end = start
+  plus all gaps. Otherwise the reader uses start + Duration for the
+  recorded end and the strict screen excludes the call. An S3092L link
+  means either line or other_line of an S19A pair. Disputes compare equal-count, equal-length
   B rows across tags that day with every gap difference below .002 s.
   Full endings and later marks are never forecast features.
 
@@ -152,7 +165,7 @@ movement, attachment, direct paths, sampling and filtering delay, drift
 and arrival times at B remain unresolved. Abstain on physical order.
 
 Use Python 3.12, standard library. Run
-`python -I experiments/reply-timing/run.py DATA --cases` with the three
+`python -I experiments/next-marked-start/run.py DATA --cases` with the three
 files above. Check the cutoff by removing later marks. Independently
 rebuild the cases and forecast errors from source before reporting.
 
@@ -175,3 +188,37 @@ release flag. Check two explanations without changing the verdict.
 Both are descriptive checks on outcomes we have seen.
 The wording above was clarified after scoring. A four-click opening
 can be the entire call. No ending label is needed to make the forecast.
+
+## Clarifications after review - 27 December 2026
+
+[Review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3783#pullrequestreview-6520610399)
+identified ambiguities. The [original plan](https://github.com/ivanbaluta/whales2human/blob/d93775898db1c34d4a9b28e592d1fb373d43d7e8/experiments/reply-timing/plan.md)
+said "We use no final A gap or fixed two-second response label".
+This was inaccurate for a four-click A. The first clarification came
+after scoring. The parsing, selection order, weighted SD, median and
+parallel screens specified above describe the original program at
+`eb1599e26`. The earlier commits remain available. The plan preceded
+the first scoring commit by 113 seconds. The two diagnostic checks were
+planned 9 seconds after that commit. These are exploratory reanalyses.
+
+Additional checks below reproduce the review on known outcomes.
+They cannot change the original decision.
+
+- Drop scored cases with exactly four A clicks and refit on the rest.
+  This uses the final count retrospectively. Separately, allow any
+  candidate with three recorded gaps into the fourth-time ordering,
+  then abstain if the selected opening fails the .015 s check. Do not
+  fall back to a later candidate. Rebuild issues and refit.
+- Pool absolute errors per case as a contrast to equal dates. Count Q
+  before A's listed end, waits under .5 s and other-role starts strictly
+  between A's start and Q, also between the forecast and Q. Report the
+  intersection of the two fixed screens and the date of release exclusions.
+- Compare the original weighted scale with an unweighted population SD
+  around each column's ordinary mean, retaining weighted centering and
+  fit, also without 2 March. Vary the penalty separately over 0, .01,
+  .1, .3, .5, 1, 3 and 10. Do not select a new penalty.
+- Report the 24 April contribution to the equal-date gap, zero costs,
+  and a descriptive fit and score on the same 182 cases at penalty .1.
+  Show the range of 1 / sum(w²) across training folds. Compute Spearman
+  correlations of original cost and wait within dates with variation in
+  both, averaging tied ranks. Weight correlations by their case counts.

@@ -1,18 +1,19 @@
-# Does a similar opening predict a quicker return?
+# Does a similar opening predict an earlier listed start?
 
 27 December 2026 - @ivanbaluta - [T02 / #3783](https://github.com/DenisSergeevitch/whales2human/pull/3783)
 
-**Retire this forecast.** The actual order of the gaps did best among
-six ways to pair two openings. But on 182 recorded returns a simpler
-forecast using timing and recent activity missed by **2.389 seconds**
-on average. The forecast with aligned openings missed by **2.630 seconds**.
-These numbers measure prediction error. They do not measure how long a
-whale normally waits.
+**Retire this forecast.** On 182 marked starts, the forecast with
+aligned openings missed by **2.630 seconds**. Timing and activity alone
+missed by **2.389 seconds**, only 59 ms better than predicting the
+training median for every case on a held-out date. That small advantage
+reversed when each case got the same weight. None of these forecasts
+shows a consistent, meaningful gain over the median.
 
 ## What was available at the fourth click?
 
 B made two calls, I then P. After the fourth click of P, a different
-role started a call A. As soon as one such A reached four clicks, we
+role started a call A. We screened for three gaps of at least 15 ms
+before choosing the earliest eligible fourth mark. At that mark we
 predicted how long until B's next marked start Q. We made at most one
 forecast per P. A might still be calling when B starts. We cannot tell
 whether the return was a reply.
@@ -121,12 +122,12 @@ rows above use the original predictions, without refitting.
 ## Reproduce
 
 Put [the three pinned files](../../experiments/count-roles/plan.md#inputs-and-split)
-in DATA. See [plan and thresholds](../../experiments/reply-timing/plan.md).
+in DATA. See [plan and thresholds](../../experiments/next-marked-start/plan.md).
 Run with Python 3.12 and its standard library.
 
 ```sh
-python -I experiments/reply-timing/run.py DATA --cases
-python -I experiments/reply-timing/check.py DATA
+python -I experiments/next-marked-start/run.py DATA --cases
+python -I experiments/next-marked-start/check.py DATA
 ```
 
 Expect `all 182 7 2.4486495 2.3893886 2.6750291 2.6304451`.

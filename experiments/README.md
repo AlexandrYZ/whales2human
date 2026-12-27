@@ -25712,15 +25712,15 @@ inventory supplies no model inputs.
 
 ## T02 - Opening gap order and time to the next start
 
-[#3783](https://github.com/DenisSergeevitch/whales2human/pull/3783) - [Results](../theories/failed/reply-timing.md) - [Plan](reply-timing/plan.md).
+[#3783](https://github.com/DenisSergeevitch/whales2human/pull/3783) - [Results](../theories/failed/next-marked-start.md) - [Plan](next-marked-start/plan.md).
 Use Python 3.12 and [the three pinned CSVs](count-roles/plan.md#inputs-and-split)
 under DATA. Expect 209 forecasts, 182 scored on seven dates and mean
 absolute error 2.630 s with aligned gaps versus 2.389 s with timing
 and activity alone.
 
 ```sh
-python3 -I experiments/reply-timing/run.py DATA --cases
-python3 -I experiments/reply-timing/check.py DATA
+python3 -I experiments/next-marked-start/run.py DATA --cases
+python3 -I experiments/next-marked-start/check.py DATA
 ```
 
 ## Which gap came last?
