@@ -759,6 +759,10 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-2984 · Cross-ocean lag-1 coda tempo autocorrelation (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-tempo-lag1-autocorr/plan.md) · [`score.py`](cross-ocean-coda-tempo-lag1-autocorr/score.py) · [`check.py`](cross-ocean-coda-tempo-lag1-autocorr/check.py) · [Report](../theories/current/cross-ocean-coda-tempo-lag1-autocorr.md).
 
+## T-3540 · Which clocks preserve tempo persistence?
+
+[T-3540 · Which clocks preserve tempo persistence?](tempo-merge/README.md) · [Plan](tempo-merge/plan.md) · Run `python3 -I experiments/tempo-merge/run.py R.csv C.csv PRIVATE_DIR` and `check.py` with the same inputs. See the report for fixed-bin and uncertain-time witnesses.
+
 ## Within-whale dive duration vs. bottom-phase click pace (`S429C`)
 
 [T-2973 result](../theories/failed/s429c-dive-duration-vs-bottom-pace.md) · [Frozen plan](s429c-dive-duration-vs-bottom-pace/plan.md)
