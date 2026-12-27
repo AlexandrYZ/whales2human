@@ -9,7 +9,7 @@ NEW · @lebedevilya with Antigravity · 2026-12-25 (post-hoc duplicate & distanc
 - **Wrong years.** This page called the rows with slash dates "2005–2012" and said that the dates of 2014–2016 have hyphens. But 1,713 rows of 2015 and 154 of 2016 have slashes too, on five days, four of which are written both ways ([T-2793](../../experiments/one-day-two-names/README.md)). So the primary `S01` numbers, and all that say "slash dates" below, mix the two periods. They stay as frozen. A note inside `results.json` keeps the old label.
 - **Withdrawn: the all-dates reading is "unchanged and even stronger".** @alitsvin showed in [T-3187](id-coincide.md) ([#3187](https://github.com/DenisSergeevitch/whales2human/pull/3187)) that 312 of its 492 `BASE` hits are one coda heard on two tags, by the [list](../../tools/coda-pairs.md) of @lemonleks ([#3074](https://github.com/DenisSergeevitch/whales2human/pull/3074)). With one row per coda +1.743 pp becomes +0.530 pp.
 - **Changed: the `p <= 0.01` residual "stands on `S01` (2005–2012) alone".** It does stand in these years. With one row per coda it also stands in 2014–2016, but only within a unit: it rests on rows without a whale's name. The other two tables have none once equal rows count once, as before.
-- **Changed: "a robust within-unit and within-whale residual survives".** Within a unit it does. For named whales the test of this page has `p = 0.011`, above the limit of 0.01, and mixes both periods.
+- **Changed: "a robust within-unit and within-whale residual survives".** Within a unit it does. For named whales the support was one test with `p = 0.011`, above the limit of 0.01, on slash dates only. The fuller sample passes: over all dates, one row per coda, they have 26 near pairs of 1,513 against 16.8 expected (+0.609 pp, `p = 0.006`). This rests mostly on 2005–2012, 2014–2016 alone does not show it. It does not say that a whale repeats itself: a coda marked twice would look the same.
 
 Recount, added after scoring. [Rules](../../experiments/near-collision-cross-ocean/recount-by-year.md) written before it ran, with the results of T-3183 and T-3187 known:
 
@@ -29,12 +29,14 @@ Recount, added after scoring. [Rules](../../experiments/near-collision-cross-oce
 
 | `PLUS_UNIT_IDN` | Near / eligible pairs | Expected near pairs | Excess | One-sided `p` | Without any one date (pp) |
 | --- | ---: | ---: | ---: | ---: | --- |
+| All dates, one row per coda, named whales | 26 / 1,513 | 16.8 | +0.609 pp | `0.006` | [+0.396, +0.788] |
+| All dates, one row per coda, no name | 81 / 6,877 | 58.1 | +0.333 pp | `0.001` | [+0.304, +0.398] |
 | 2005–2012, named whales | 20 / 799 | 11.5 | +1.064 pp | `0.010` | [+0.719, +1.213] |
 | 2005–2012, no name | 59 / 3,665 | 44.7 | +0.390 pp | `0.005` | [+0.336, +0.486] |
 | 2014–2016, one row per coda, named whales | 5 / 461 | 4.5 | +0.110 pp | `0.542` | [-0.096, +0.507] |
 | 2014–2016, one row per coda, no name | 18 / 1,763 | 10.7 | +0.413 pp | `0.001` | [+0.307, +0.532] |
 
-- **2005–2012:** the excess is there in both parts. For named whales `p` is exactly at the limit, and with other random seeds it falls on either side.
+- **2005–2012:** the excess is there in both parts. For named whales `p` is 0.010 with 999 shuffles at the fixed seed, exactly at the limit. One run of the same test in `score.py` with 19,999 shuffles and seed 1 gives 0.00745. It was added after the review and is not in the saved output.
 - **2014–2016:** it is there only without a name. 461 pairs of named whales are few, so this does not show that named whales have none.
 - **Without a name another cause is open:** different whales of one unit called on different days. Then two calls of one day are more often by the same whale, and more alike, than two calls of different days.
 

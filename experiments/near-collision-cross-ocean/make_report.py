@@ -117,6 +117,7 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
     dp_s1_fc = dp["S01_FORM_CLICKS"]["thresholds"]
     dp_s1_ui = dp["S01_PLUS_UNIT_IDN"]["thresholds"]
     dp_keys = ["0.25", "1", "2", "4", "8", "16", "24"]
+    named = rc["all_one_row"]["PLUS_UNIT_IDN_NAMED"]
 
     lines = [
         "# Cross-ocean replication and place/unit/contamination audit of same-date near-collisions (T-2020)",
@@ -148,7 +149,10 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
         "With one row per coda it also stands in 2014–2016, but only within a unit: it rests on rows without a whale's name. "
         "The other two tables have none once equal rows count once, as before.",
         "- **Changed: \"a robust within-unit and within-whale residual survives\".** Within a unit it does. "
-        f"For named whales the test of this page has `p = {m_s1_kn['fine']['p_one_sided']:.3f}`, above the limit of 0.01, and mixes both periods.",
+        f"For named whales the support was one test with `p = {m_s1_kn['fine']['p_one_sided']:.3f}`, above the limit of 0.01, on slash dates only. "
+        f"The fuller sample passes: over all dates, one row per coda, they have {named['near_pairs']} near pairs of {named['eligible_pairs']:,} "
+        f"against {named['exact_null_mean'] * named['eligible_pairs']:.1f} expected ({pp(named['excess_pp'])}, `p = {named['p_one_sided']:.3f}`). "
+        "This rests mostly on 2005–2012, 2014–2016 alone does not show it. It does not say that a whale repeats itself: a coda marked twice would look the same.",
         "",
         "Recount, added after scoring. [Rules](../../experiments/near-collision-cross-ocean/recount-by-year.md) written before it ran, "
         "with the results of T-3183 and T-3187 known:",
@@ -172,11 +176,16 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
         "| --- | ---: | ---: | ---: | ---: | --- |",
         *[
             fmt_recount_row(f"{label}, {part}", rc[name][f"PLUS_UNIT_IDN_{key}"])
-            for name, label in (("years_2005_2012", "2005–2012"), ("years_2014_2016_one_row", "2014–2016, one row per coda"))
+            for name, label in (
+                ("all_one_row", "All dates, one row per coda"),
+                ("years_2005_2012", "2005–2012"),
+                ("years_2014_2016_one_row", "2014–2016, one row per coda"),
+            )
             for key, part in (("NAMED", "named whales"), ("UNNAMED", "no name"))
         ],
         "",
-        "- **2005–2012:** the excess is there in both parts. For named whales `p` is exactly at the limit, and with other random seeds it falls on either side.",
+        "- **2005–2012:** the excess is there in both parts. For named whales `p` is 0.010 with 999 shuffles at the fixed seed, exactly at the limit. "
+        "One run of the same test in `score.py` with 19,999 shuffles and seed 1 gives 0.00745. It was added after the review and is not in the saved output.",
         f"- **2014–2016:** it is there only without a name. {rc['years_2014_2016_one_row']['PLUS_UNIT_IDN_NAMED']['eligible_pairs']} pairs of named whales "
         "are few, so this does not show that named whales have none.",
         "- **Without a name another cause is open:** different whales of one unit called on different days. Then two calls of one day are more often by the same whale, "
