@@ -169,3 +169,33 @@ would be removed by the shared-mark rule. For prefix-only
 screening of the main sample, B2 still has to precede t.
 Use the S19A hash above and #493's S04 manifests. Independent
 checks cover primary eligibility and losses, not new labels.
+
+## 2026-12-27 · After the primary run
+
+Entry vs Reply gave 94.753 vs 103.232 ms on 241 and 97.493
+vs 98.658 on 22. Only 23 and three B starts followed A2.
+Prefix-only screening reduced the S19A loss difference to
+.759 ms. A one-mark prefix caused an empty-minimum exception
+in that check. Using the equivalent all-gaps predicate fixed
+it without changing any main scores.
+
+1. Split into B2 before A2, A2 between B1 and B2, and B1
+   after A2 (report ties separately). Repeat the ordering
+   with 10 ms clearance each side of A2. Give the margin
+   before A2 in examples, without a direct-arrival claim.
+   Report wins and losses and give the main scores dropping
+   groups with fewer than five scored rows.
+2. On each S19A or May panel allow a single hindsight blend
+   (1-w) Entry + w Reply of the two predicted times, w in
+   [0,1]. Check endpoints and every target crossing of either
+   coordinate. Do the same against the all-A baseline. Also
+   try weights 0,.01,...,1 on the squared log B-gap term in
+   neighbour distance itself (others fixed), minimizing mean
+   timing error separately on each panel. Give the best
+   gain over zero, breaking ties by smaller weight. These are
+   optimistic sensitivity checks, never a new forecast.
+3. Compare strict and prefix-only training on identical
+   queries in their intersection. Give the prefix fit on
+   prefix-only additions separately and counts going each
+   way. For the primary fits also report signed differences
+   by A line, enough to see the largest win and loss.
