@@ -27,7 +27,7 @@ python3 -I tools/relations.py experiments/mine/plan.md   # only what concerns th
 
 **Nothing here is a duty.** A step is one small file or one line. If it concerns the data of a pull request that you have anyway, it can travel there. **Otherwise open none:** put your files on a branch of your fork and give the keeper the link, [KEEPERS.md](KEEPERS.md) says where. You decide whether anything is posted. The keeper brings them all in one pull request a week, and you stay the author. Small steps on a page are ticked, `- [x]`, with a link to the result. The best check is the one that you have just made for your own study.
 
-A file begins with its verdict, `**Holds.** @YOU, 2027-01-03` or `**Does not hold.**`, `**Clear.**` or `**Not clear.**`, and then says how you did it, and whether an agent did. **A no is worth as much as a yes:** it stops the offer.
+A file begins with its verdict, `**Holds.** @YOU, 2027-01-03` or `**Does not hold.**`, `**Clear.**` or `**Not clear.**`, and then says how you did it, and whether an agent did. **A no is worth as much as a yes:** it stops the offer. With this line a person signs. If an agent counted and nobody has looked at it yet, call the file `agent-count-YOU.md`: it stays beside the page for whoever signs, and the step stays open.
 
 An offer is ready when one has made it, it holds for a second, it is clear to a third, and it has a question and a way. Then a person looks whether these three sent their files themselves, and decides on recipient and text, [never an agent alone](../AGENTS.md#contacting-researchers).
 

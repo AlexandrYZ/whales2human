@@ -1,4 +1,4 @@
-**Holds.** @sergey-nechaev, 2026-12-27
+*Counted again by an agent on behalf of @sergey-nechaev, 2026-12-27. The numbers held. No person has reviewed it yet, so the step `check` of the page stays open.*
 
 His agent did it, Claude Code, on his behalf, and he has not reviewed it. The list of pairs is his own, so by our rule somebody else still has to check this page. What he counted again are the numbers of @lemonleks: rows, groups and dialects. [His comment](https://github.com/DenisSergeevitch/whales2human/pull/4023#issuecomment-8125574042), brought here by the keeper @lemonleks. In his words:
 

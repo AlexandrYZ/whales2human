@@ -22,7 +22,7 @@ The join checks every shared minute for the two affected tags. It finds **257** 
 
 ## Only these two tags?
 
-As far as anybody can see, yes. @sergey-nechaev [looked at the others](https://github.com/DenisSergeevitch/whales2human/pull/4023#issuecomment-8125574042), and we got the same numbers in a second way.
+As far as anybody can see, yes. An agent on behalf of @sergey-nechaev, who has not reviewed it, [looked at the others](https://github.com/DenisSergeevitch/whales2human/pull/4023#issuecomment-8125574042), and we got the same numbers in a second way.
 
 - The two releases share eight tags. In `245a`, `259a` and `259b` every minute agrees.
 - In `241a`, `254a` and `255c` some minutes differ, but as many one way as the other: 23 and 19, 81 and 79, 18 and 20. The two tables cut their minutes at other seconds. Every buzz minute of one table has one in the other within a minute.
@@ -31,7 +31,7 @@ As far as anybody can see, yes. @sergey-nechaev [looked at the others](https://g
 
 ## Small steps for others
 
-- [ ] 15 min: Run `python compare.py Supplementary_data.Rdata mtabs.rd` with `pyreadr` and `pandas`. Compare its 257 lines with the 17 plot windows. The counts were [counted again](buzz-minutes/check-sergey-nechaev.md) with another program.
+- [ ] 15 min: Run `python compare.py Supplementary_data.Rdata mtabs.rd` with `pyreadr` and `pandas`. Compare its 257 lines with the 17 plot windows. An agent [counted the numbers again](buzz-minutes/agent-count-sergey-nechaev.md) with another program.
 - [ ] 30 min: Compare the original R buzz fits with the [plot repair](../../experiments/buzz-marks/plots.py), holding states fixed. Label this a sensitivity check, not a reconstruction.
 
 ## What is not sure
