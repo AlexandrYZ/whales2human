@@ -52,6 +52,8 @@ used `isolated` for both a flag and a control outcome. Suffix control
 headings with `_result` so named readers can distinguish them.
 These are a reader and an export fix. The original 69-case gain
 was −0.391% with 10 wins, 45 ties and 14 losses.
+The rerun reproduced all original numeric rows and the entire score
+report. The only change in the table was the header.
 
 ### After scoring · Can the baseline already encode order?
 
