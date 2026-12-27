@@ -77,6 +77,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2960 · Gaps within archive dives](transit-dive-boundaries.md) compares 437 Norwegian dives with 237 ten-minute segments. Continuous audio and measured strokes could distinguish silent glides from missed detections.
 
+[T-3452 · Thirteen of 72 serial joins of slow-only halves triggered a two-pace flag](yukusam-splits.md). Test simultaneous sources with independently measured directions and known coverage.
+
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
 [T-3359 · Shared hunting clicks and strokes](caller-controls.md) has nine close comparisons, even with flexible timing. New pairs need verified arrivals and stroke times during comparable searches.

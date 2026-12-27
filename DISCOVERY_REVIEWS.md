@@ -219,6 +219,8 @@ Reviewed 2026-12-26 in [#3299](https://github.com/DenisSergeevitch/whales2human/
 
 Reviewed 2026-12-26 in [#3300](https://github.com/DenisSergeevitch/whales2human/pull/3300) by @eugeneasib. No discovery changed. [T-3300 · How often does a second choice change the stable pair?](theories/current/ble-all-quartets.md) The 27 possible positives count a search across alternatives and cannot replace the planned 17. HEAR stays at 3/4.
 
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3452](https://github.com/DenisSergeevitch/whales2human/pull/3452) · No discovery changed. [T-3452](experiments/yukusam-splits/README.md) An algorithmic counterexample on one recording date. The field account does not guarantee a lone animal and two rates cannot count callers.
+
 2026-12-25 · @loglapa · [#2958](https://github.com/DenisSergeevitch/whales2human/pull/2958) · No discovery changed. T-2958 · [Loss of progress within listener tag](theories/failed/paired-within.md) lost to movement history. No progress check changed.
 
 2026-12-24 · @loglapa · [#2658](https://github.com/DenisSergeevitch/whales2human/pull/2658) · No discovery changed. T-2658 · [Stretched middle and brief slowdown](theories/failed/paired-minimum.md) raised error in both duration groups. No progress check changed.
