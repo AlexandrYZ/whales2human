@@ -313,3 +313,8 @@ recovered 12 of 13 confirmed overlaps but split four singles incorrectly.
 A minimum-gap screen gave 10 exact decisions in 11 on confirmed views
 and 30 in 97 across all scorable held views. The larger comparison
 includes reference rows without cross-tag confirmation.
+
+[Checking the proposed split on a second tag](../../experiments/over-pulse/peer.md)
+left seven reciprocal pairs under the minimum-gap rule. In five the
+split matched both annotations. In two it matched only one. At every
+fixed peer in these seven pairs the timing test admitted all legal splits.

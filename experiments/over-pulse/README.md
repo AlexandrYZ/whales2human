@@ -34,6 +34,10 @@ The row annotations supply the click times and pulse columns. Cross-tag agreemen
 
 [Returning single and sequential controls](blind.md) gave timing 12 exact decisions out of 17 issued. Requiring a short gap gave 10/11, falling to 30/97 when all scorable held views were included. The broader comparison relies on unconfirmed annotations.
 
+## Does the peer confirm the split?
+
+[Second-tag timing support](peer.md) left 13/15 exact shortest-gap decisions. Requiring partition agreement retained 12/14. For each of those 14 fixed peers, all 451 legal splits fit the arrival times.
+
 ## Replay
 
 Python 3.11, NumPy 2.3.5 and pandas 2.3.3. Set S to the external path of [the original CSV](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv). The [#3479 reader](../hear-overlap-crossview/run.py) verifies the hash. Credit the Dominica Sperm Whale Project, Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant for [S19A](../../SOURCES.md#s19a-retagged-deployment), and @aklto for the reference clusters. Terms for the table are unclear. Only aggregate counts included.
