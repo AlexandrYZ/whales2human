@@ -2,6 +2,8 @@
 
 Reads both tables on its own, fits a regression with one column per panel, and shuffles with another seed.
 Compares with the saved shared-year.txt and stops on a difference.
+Tested: slopes, shared-year p, the three clustered intervals. Not tested: p with calendar years, p with panels chosen
+again, the numbers of orders, the shares past the old 5% limit, and the old p and intervals.
 Usage:
     python check_shared_year.py pacific_coda_data.csv DominicaCodas.csv shared-year.txt
 """
