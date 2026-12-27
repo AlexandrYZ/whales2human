@@ -95,3 +95,13 @@ The museum also holds each of these tapes as two stereo files: `C12` (channels 1
 Both tapes are ordered on their 60.6 kHz files, at scale 1.000 and p = 0.005 (90009: chain 216.0 against at most 101.9; 90033: 215.3 against at most 110.7). **No hit is placed.** 19900339 has two fits in a window of 741.7 s, where 9.3 % of foreign codas fit as well. 19900686 has none. One peer, 19900356, is placed. As note 5 fixed, no clip was cut and nothing was counted.
 
 Five of the 26 codas of 90033 that are anchored both on channel 4 alone and on all four channels start 0.70–0.78 s earlier in the second run. They may be a coda and its echo. A rule that treats two fits at such a distance as one coda was considered and not applied here, because it would be written after seeing which hits have two fits.
+
+## Dated note 7, 2026-12-27, after the maintainer's review
+
+No rule, search or count was changed. Three things on the [result page](../theories/current/w04-recount.md#placed-by-order-on-the-tape-and-counted-blind) were corrected.
+
+- **Two clocks, no echo.** The echo explanation in note 6 is withdrawn. Channels 3–4 lag channels 1–2 by a growing offset on 90009, 90033 and 90040. The five starts that moved by 0.70–0.78 s on 90033 are the same codas on the other clock. [`w04_order_clocks.py`](w04_order_clocks.py) measures the offsets on the anchored codas ([output](w04-order-align-clocks.txt)).
+- **Start times.** `w04-order-align-anchors.csv` keeps its first five columns unchanged and gains `file`, `clock`, `other_file` and `other_start_s`.
+- **Blind count.** The conclusion is limited to the number of clicks. Both count sheets and the counters' method notes are now in [`w04-order-align-counts/`](w04-order-align-counts/), and the scores have the clip name.
+
+**Now seen.** The times and channels of the two fits of 19900668 and 19900339 were read for this check. Any search with aligned clocks is therefore post hoc.

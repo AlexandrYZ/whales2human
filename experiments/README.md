@@ -50760,7 +50760,13 @@ done; wait
 
 The self-test takes half a minute and ends in `Self-test passed`. Each tape takes 15 to 90 seconds. The lines equal those in [`w04-order-align.txt`](w04-order-align.txt). A tape is read from the first folder that has it, so 90009 and 90033 come from their 60.6 kHz files, whose lines are the last block of the output. Without `w04-order-align-peaks-c`, 90033 gives the earlier run on channel 4. With only `w04-master-recount-peaks`, both tapes give the failed 192 kHz result. The `C12` and `C34` files were split with [`w04_split_stereo.py`](w04_split_stereo.py). The anchors together are [`w04-order-align-anchors.csv`](w04-order-align-anchors.csv). The peaks of 90007, 90008 and 90011, which did not pass, need the audio ([above](#w04-on-the-museum-master-tapes)).
 
-Cutting the clips needs the audio (`--tapes 81031 81032 84015 90039 --clip-plan --masters "$D/S63M" --clips … --key …`) and gives new random clip names each time. [`w04_order_score.py`](w04_order_score.py) scored the counts. [`w04-order-align-scores.csv`](w04-order-align-scores.csv) lists every clip's coda, file, start time, both counts and verdict. The counts themselves (SHA-256 `20f74779…65e5` and `78222c4e…382d`) and the key stay outside the repository with the clips.
+Cutting the clips needs the audio (`--tapes 81031 81032 84015 90039 --clip-plan --masters "$D/S63M" --clips … --key …`) and gives new random clip names each time. [`w04_order_score.py`](w04_order_score.py) scored the counts. [`w04-order-align-scores.csv`](w04-order-align-scores.csv) lists every clip's name, coda, file, start time, both counts and verdict. The two [count sheets](w04-order-align-counts/) are published as filed. The clips stay outside the repository.
+
+The channel, clock and second start time in the anchors file, and the [offsets between channels](w04-order-align-clocks.txt), come from [`w04_order_clocks.py`](w04_order_clocks.py). It takes a few seconds:
+
+```sh
+python3 -I experiments/w04_order_clocks.py "$D/S28V/rsos211737_si_002.xlsx"
+```
 
 ## Moving whole call sequences
 
