@@ -169,6 +169,18 @@ Seen of 2024 so far are counts only, no drift. What is written here does not tou
 
 - They come from the clicks. Every click has to cross the known array with the speed of sound, from wherever it comes. A wrong clock moves the centre of that sphere.
 - Tried on six days of 2022: one set of three numbers fits 99.3% of 3,681 clicks, and those of single days agree with it.
-- Tried on 2021 with clocks spoiled on purpose by up to 0.7 ms ([program](apart.py), [output](apart.txt)): in stretches of a day or more the bearings come back to 0.1 to 0.2 degrees in the middle, nine of ten to 0.3, the worst to 1.6. The height over the bottom is less sure, up to 8 degrees off. The question needs bearings only, and an error that stays the same for days makes no drift. (The first version of this line spoke of 29 stretches and of 0.5 degrees at the worst. It was a smaller trial, of 27.)
+- Tried on 2021 with clocks spoiled on purpose by up to 0.7 ms ([program](apart.py), [output](apart.txt)): in stretches of a day or more the bearings come back to 0.1 to 0.2 degrees in the middle, nine of ten to 0.3, the worst to 1.6. The height over the bottom is less sure, up to 8 degrees off. The question needs bearings only. That an error which stays the same for days makes no drift, as this line said at first, [is wrong but nearly true](#added-2136-utc-after-a-review-by-codex-and-before-any-score). (The first version of this line spoke of 29 stretches and of 0.5 degrees at the worst. It was a smaller trial, of 27.)
 - Tried from the sound: 16 sets of 2021 with their beginnings cut off give 10,240 clicks where the files as they are give 10,255, and their bearings differ by 0.24 degrees.
 - **Rule:** a stretch is used if the sets read from it have at least 300 clean clicks. Others are left out. The numbers are found from the clicks alone, before any whale is followed: from 16 sets of the stretch, from up to 64 if these have too few clicks.
+
+## Added 21:36 UTC, after a review by Codex and before any score
+
+Of 2024 only counts are known: 40 of 52 weeks, 30 runs of dates with pairs, 357 pairs of 213 whales. Of the recovered sets no whale has been followed.
+
+Codex read `apart.py` and [named two points](https://github.com/abarsegov/whales2human/blob/32a3dce2c83/inbox/codex-notes.md). Both are right.
+
+1. **The sets read for the clocks were not spread evenly.** Of 31 sets only the first 16 were taken, and a second pass could reach more than 64. Now 64 are spread evenly from the first to the last set of a stretch, and the 16 evenly over these. The reading had begun with the old choice and was started again. `read` in `clocks.csv` tells the number for each stretch.
+2. **"An error that stays the same makes no drift" was wrong.** A clock error moves a bearing by more when the whale is high over the array than when it is low, so a whale that rises or sinks gets a false drift. How much? The clocks of all of 2021 were spoiled anew for stretches of one and of three days, found again, and every whale was followed again, for eight divisions of the year ([output](apart.txt)):
+   - The drift of a whale changes by 0.002 to 0.005 degrees a minute in the middle, where the usual drift is 0.105. Correlation with the drift before 0.98 to 0.99.
+   - **The score of the year moves from +0.158 to between +0.148 and +0.187, on average by +0.007.** The errors of two whales heard at once, by themselves, add +0.01 to +0.04. So a score that is made by the recovered sets and is smaller than about 0.05 could come from the clocks.
+- **New without a vote:** the score of the sets that start together alone, and that of the recovered ones alone. If only the recovered ones carry a score that passes, the text says that the clocks are not excluded.
