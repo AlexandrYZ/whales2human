@@ -83,7 +83,7 @@ def panel(day, data, links):
     valid.sort(key=lambda a: (a[1][0], a[0]))
     anchors = valid[:4]
     losses["anchors"] += len(anchors)
-    targets = []
+    targets, local_checks = [], []
     for i, x, y in valid[4:]:
         b = next_line.get(i)
         if any(x[0] <= xx[-1] or y[0] <= yy[-1] for _, xx, yy in anchors):
@@ -104,11 +104,15 @@ def panel(day, data, links):
                 losses["shared-mark"] += 1
             else:
                 targets.append((y[-1], start[b], x[-1]))
+                # Post hoc. Use the local onset and the remote click span.
+                guess = x[0] + y[-1] - y[0]
+                local_checks.append((abs(guess - x[-1]), abs(guess - start[b]),
+                                     (guess - start[b]) * (x[-1] - start[b]) > 0))
     assert sum(losses.values()) + len(targets) == len(candidates)
     print(day, "links", len(candidates), "eligible", len(targets),
           "calibration=" + ("available" if len(anchors) == 4 else "too-few-anchors"),
           " ".join(f"{k}={n}" for k, n in sorted(losses.items())))
-    return [(y[0], x[0] - y[0]) for _, x, y in anchors], targets
+    return [(y[0], x[0] - y[0]) for _, x, y in anchors], targets, local_checks
 
 
 def vertices(obs, width, rate):
@@ -183,7 +187,15 @@ def main():
     rows = dict(enumerate(load(sys.argv[1], TABLE), 2))
     links = load(sys.argv[2], PAIRS)
     print("Disposition (first failing check)")
-    panels = {d: panel(d, rows, links) for d in DAYS}
+    all_panels = {d: panel(d, rows, links) for d in DAYS}
+    panels = {day: values[:2] for day, values in all_panels.items()}
+    if "--audit" in sys.argv:
+        rows = [test for _, _, tests in all_panels.values() for test in tests]
+        errors, gaps, correct = zip(*rows)
+        print("post hoc local onset + remote span: n, decided at 10ms, right among decided, median and max error ms",
+              len(rows), sum(d > F(1, 100) for d in gaps),
+              sum(c and d > F(1, 100) for _, d, c in rows),
+              float(median(errors)*1000), float(max(errors)*1000))
     print("Each extremum agrees with independent elimination of the offset.")
     print("d_ms ppm panel N certified early late overlap infeasible wrong miss max_miss_ms direct_early point_wrong point_ties")
     for budget, rate in itertools.product(BUDGETS_MS, (0, 20)):

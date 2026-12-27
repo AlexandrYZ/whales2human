@@ -4,7 +4,7 @@
 
 How many local end/start orders survive a common uncertain clock fit to earlier starts? At a 200 ms path allowance and up to 20 ppm drift, expect at least one definite earlier ending with no reversed decisions.
 
-**72/101 orders resolved (49 earlier, 23 later), none reversed. A fixed clock resolved 87. With 2.5 s path allowance none resolved.**
+**The clock resolved 72/101 orders (49 earlier, 23 later), none reversed. A post hoc comparison using local onset and remote duration resolved 101/101. Selection already requires agreement across clicks.**
 
 The clock uses earlier linked starts only. Retrospective selection and role labels do not identify either whale. Two of four candidate dates supplied the 101 cases. Excluding the March 31 and April 1 group leaves 9/12 definite decisions. These are conditional recorder orders on reused material. A correct side need not imply an accurate timestamp or arrival at a listener.
 
