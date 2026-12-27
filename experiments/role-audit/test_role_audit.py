@@ -1,0 +1,184 @@
+"""Data-free tests, including deliberate corruptions of the public witnesses."""
+
+import json
+import random
+import sys
+import tempfile
+import unittest
+from fractions import Fraction as F
+from itertools import combinations
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check
+from graph import edges_of, load_graph, minimal
+from panel import select
+from replay import fresh, verify_result
+from score import B, CUT, T, Call, copied, windows
+from stream import Score, check_coverage, edits, face
+
+
+HERE = Path(__file__).resolve().parent
+
+
+class Certificates(unittest.TestCase):
+    def setUp(self):
+        self.g, self.p = load_graph()
+
+    def test_exact_risks(self):
+        result = check.check(self.g, self.p)
+        self.assertEqual(result, json.loads((HERE / "expected.json").read_text())["risk"])
+        risks = list(map(F, result["risk_by_cap"]))
+        # A second reading of the three active lines, with no common solver.
+        expected = [
+            F(50 - k, 50) if k <= 25 else F(101 - 2 * k, 102) if k <= 37 else F(51 - k, 53)
+            for k in range(52)
+        ]
+        self.assertEqual(risks, expected)
+        self.assertEqual(result["risk32_min5_min0"]["equal_and_ten"], ["11/15", 80, 80])
+        self.assertEqual(result["triage"], "89/91")
+
+    def test_correlated_misses(self):
+        r = F(2, 53)
+        cap = F(check.tolerance({49: r, 50: F(1, 53), 51: F(0)})["49"])
+        self.assertEqual(cap, F(13, 1020))
+        self.assertEqual(cap + (1 - cap) * r, F(1, 20))
+        self.assertGreater(F(2, 100) + F(98, 100) * r, F(1, 20))
+
+    def test_attack_graph(self):
+        self.g["edges"].append(self.g["edges"][-1])
+        with self.assertRaisesRegex(ValueError, "minimal graph"):
+            edges_of(self.g)
+
+    def test_missing_failure(self):
+        edge = next(b for b in self.p["blocks"] if len(b) == 2)
+        events = set(edges_of(self.g)) - {tuple(edge)}
+        with self.assertRaisesRegex(ValueError, "missing failure"):
+            check.packing(self.p["blocks"], events)
+
+    def test_repeated_block(self):
+        self.p["blocks"].append(self.p["blocks"][0])
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            check.check(self.g, self.p)
+
+    def test_broken_lottery(self):
+        self.p["design"] = [self.p["design"][0]] * 15
+        with self.assertRaisesRegex(ValueError, "balanced upper"):
+            check.check(self.g, self.p)
+
+    def test_k4_lower(self):
+        self.assertEqual(
+            check.packing([[0, 1, 2, 3]], set(combinations(range(4), 2))), (F(5, 2), F(3))
+        )
+
+    def test_bad_weights(self):
+        with self.assertRaisesRegex(ValueError, "probabilities"):
+            check.exact_risk(1, [(F(1, 2), ())], [0], {(0,)}, 1)
+
+    def test_supersets(self):
+        self.assertEqual(minimal([(0,), (0, 1), (1, 2)]), ({0}, {(1, 2)}))
+        with self.assertRaisesRegex(ValueError, "passing original"):
+            minimal({()})
+
+    def test_blind_panel(self):
+        groups = dict(enumerate(self.g["group"]))
+        next_id = len(groups)
+        for c, num in enumerate(self.g["sizes"]):
+            for _ in range(num - self.g["group"].count(c)):
+                groups[next_id] = c
+                next_id += 1
+        for size in (51, 80):
+            selection, core = select(
+                groups, list(range(next_id)), self.p, size, random.Random(12)
+            )
+            self.assertEqual(len(set(selection)), size)
+            self.assertTrue(core <= set(selection))
+            self.assertTrue(all(core.intersection(e) for e in edges_of(self.g)))
+            if size == 80:
+                self.assertEqual(
+                    [sum(groups[v] == c for v in selection) for c in range(4)], [20] * 4
+                )
+
+
+def call(idx, w, s):
+    return Call(idx, w, (s, s + T // 5, s + T // 2))
+
+
+class Scoring(unittest.TestCase):
+    def setUp(self):
+        self.c = call(0, False, T)
+        self.w = call(1, True, 3 * T)
+        self.u = 4 * T + T // 5
+
+    def first(self, rows, flips=()):
+        return next((r for r in windows(rows, flips) if r[0] == 1), None)
+
+    def test_edit_generator_consumed_once(self):
+        self.assertEqual(list(edits(i for i in (2, 1))), [(), (1,), (2,), (1, 2)])
+        self.assertEqual(sum(1 for _ in edits(iter(range(399)))), 79801)
+
+    def test_issue_boundary(self):
+        self.assertIsNone(self.first([self.c, self.w, call(2, False, self.u)]))
+        self.assertEqual(self.first([self.c, self.w, call(2, False, self.u + 1)])[1], self.u)
+
+    def test_no_lookahead_and_deadline(self):
+        answers = [
+            self.first([self.c, self.w, call(2, True, self.u + 3 * T + dt)])
+            for dt in (-1, 0, 1)
+        ]
+        self.assertEqual(len({x[:3] for x in answers}), 1)
+        self.assertEqual([x[3:] for x in answers], [(1, False), (1, True), (0, True)])
+
+    def test_intervening_c(self):
+        self.assertEqual(
+            self.first([self.c, self.w, call(2, False, self.u + 1), call(3, True, 6 * T)])[3], 1
+        )
+
+    def test_near_tie(self):
+        self.assertIsNotNone(self.first([call(0, False, 3 * T - T // 100), self.w]))
+        self.assertIsNone(self.first([self.c, call(2, False, 3 * T - T // 100 + 1), self.w]))
+
+    def test_duplicate_prefix(self):
+        other = call(2, False, self.w.start + T // 20)
+        self.assertTrue(copied(self.w, other, self.w.start + T))
+        self.assertIsNone(self.first([self.c, self.w, other]))
+
+    def test_latest_opener(self):
+        self.assertIsNone(self.first([self.c, self.w, call(2, True, self.w.start + T)]))
+
+    def test_unscored_clip_can_appear(self):
+        rows = [call(0, True, T), self.w, call(2, True, 7 * T)]
+        self.assertFalse(list(windows(rows)))
+        self.assertEqual(self.first(rows, (0,))[3], 1)
+
+    def test_zero_covered_day_guard(self):
+        names = ["sw140a", "sw140b", "sw143a"]
+        with self.assertRaisesRegex(ValueError, "empty-day"):
+            check_coverage(names, dict.fromkeys(names, True))
+
+    def test_pair_not_sum_of_single_edits(self):
+        rec = "sw140a"
+        clips = {rec: [self.c, self.w]}
+        ok = Score(1, 0, CUT)
+        lose = Score(1, 0, CUT - 1)
+        states = {(rec, e): (lose if len(e) == 2 else ok, ok) for e in edits(range(2))}
+        _, (listed, file, both) = face(clips, states)
+        self.assertEqual(listed, {(0, 1)})
+        self.assertFalse(file)
+        self.assertEqual(both, listed)
+        self.assertEqual(CUT * 200, B * B)
+
+    def test_drift_in_nested_result(self):
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            verify_result({"risk": {"n": 49}}, {"risk": {"n": 48}, "insertions": {}}, False)
+
+    def test_never_overwrite_or_write_in_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            for path in [HERE / "new-results", data, data / "results"]:
+                with self.assertRaisesRegex(ValueError, "fresh output"):
+                    fresh(path, data)
+
+
+if __name__ == "__main__":
+    unittest.main()
