@@ -4580,6 +4580,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-2372 · Roll and rhythm](roll-and-rhythm/README.md)
 
+[T-3381 · Timing a slowdown across widths](width-guard/README.md) reproduces both T-429 selections and checks why just 1 of 14,593 pairs can separate the timings. [Exact interval proof](width-guard/obstruction.md).
+
 [T-3372 · Does slowing follow the last click?](../theories/current/end-swap.md) · [Replay](end-swap/README.md). Swap durations while keeping onsets fixed. A three-second planted dip reverses a two-second timing contrast.
 
 [T-1388 · The last gap of a call](last-gap/README.md)
