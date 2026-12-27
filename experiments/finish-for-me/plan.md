@@ -151,3 +151,37 @@ unmarked attempts, single clicks, silence or other possible
 meanings. Replay from root with python3 -I
 experiments/finish-for-me/run.py DATA where DATA contains S01,
 S19A and S04 in the pinned manifest layout.
+
+## 2026-12-27 · After primary scoring
+
+S01 matches were 0/177 and 0/24. Two 5+5 pairs passed after
+rescaling, two other pairs passed with the bridge free.
+None of the 201 joins had fewer than seven clicks. To see
+what this can exclude, keep the same pairs and library.
+
+- For each row meeting the interior rule, its possible bridge
+  is [.75,1.25] times its reference bridge. Find the closest
+  bridge to the actual one in the intersection for any two
+  reference rows on distinct dates. Also require a *common*
+  multiplier across two dates for the scaled test. Each row
+  allows [max(observed/reference)/1.25,
+  min(observed/reference)/.75]. Choose the feasible multiplier
+  closest to 1. Count scaled matches among the same substitutions.
+  Report recognition of A and B as intact patterns in their own
+  right, plus the same-length positive controls. No claims about
+  clock error or travel distance.
+- For each join permit one extra mark (remove each observed
+  click in turn with at least two left per role) or one missed
+  interior click (split any one observed gap into two parts
+  of >=10 ms, including the bridge). For a split, intersect
+  both reference gap tolerances with the observed total and
+  the minimum gap. Require the same edit position and same
+  split for two reference dates. Keep fixed labels and all
+  other times. Check each option separately for allowed
+  combined lengths 4–10 after editing. No retesting screens.
+- Measure the minimum symmetric relative tolerance for any
+  same-length S01 example on two dates, i.e. for each date
+  minimize max |observed/reference−1| over rows, then take
+  the second smallest date minimum. Report best case per
+  source. Count shortest row and joined lengths. Individual
+  examples and these challenges remain descriptive.
