@@ -42,6 +42,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3223 · Blue whale call marks and next lunges](blue-whale-call-mark-lunge.md) found zero eligible forecasts on the reused pair. Synchronized tags with verified arrivals, calibrated depth and sufficient marks during feeding would make the comparison possible.
 
+[T-3417 · AR40 coverage of BLE paired minutes](ble-cruise-track.md) · @eugeneasib · [#3417](https://github.com/DenisSergeevitch/whales2human/pull/3417). GNSS covered 405/570 minutes. Three adjacent minutes in one pair qualified. Of 141 contrasts, 122 had coverage and none qualified. Check the complete recording inventory during the departure.
+
 [T-3221 · Address and recency in AMI](ami-address-switch.md) compares first speakers when two rules nominate different people. Cue-time address evidence and clear timing at the act boundary are open.
 
 [T-3216 · Pair order after a third role enters](pair-order-restoration.md) found two clean pair returns and no resolved disagreement with the two roles' own clocks. Continuous coverage with three identified callers is needed.
