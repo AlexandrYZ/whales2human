@@ -18,6 +18,7 @@ import sys
 from collections import Counter
 
 NUMBER = re.compile(r"(?<![\w.])[-+−]?(?:\d+(?:,\d{3})+(?:\.\d+)?|\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?(?![\w])")
+GLUED = re.compile(r"(?<![\w.])(?:(x)\d+(?:\.\d+)?|\d+(?:\.\d+)?(s))(?![\w])")     # x1.25 and 14.53s: a number too, when two lines are compared by their words
 SIDE = r"(?:upper|lower|one[- ]sided|two[- ]sided|exact|sign|rotation|shift|shuffled?|permutation|left|right)"
 WORD = rf"(?:p|p[-_ ]?val(?:ue)?s?|p_[a-z_]+|[a-z_]+_p|{SIDE}[-_ ]tail|tail(?=\s*[=:]))"
 LABEL = re.compile(rf"(?i)(?:^|[^a-z_])(?P<word>{WORD})(?![a-z_])[^a-z0-9<≤>]{{0,6}}(?:[a-z][a-z-]*[^a-z0-9<≤>]{{0,3}}){{0,3}}[^a-z0-9<≤>]{{0,4}}$")
@@ -67,7 +68,7 @@ def of_text(text):
         if not line.strip():
             head = None
             continue
-        words = re.sub(r"([\[(]) ", r"\1", re.sub(r"\s+", " ", NUMBER.sub("#", line))).strip()
+        words = re.sub(r"([\[(]) ", r"\1", re.sub(r"\s+", " ", NUMBER.sub("#", GLUED.sub(r"\1#\2", line)))).strip()
         seen[words] += 1
         near = "\n".join(x.strip()[:400] for x in lines[max(0, n - 1):n + 2])
         shown = lambda a, b: line.strip() if len(line) < 220 else "… " + line[max(0, a - 140):b + 40].strip()

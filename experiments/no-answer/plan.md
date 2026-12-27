@@ -122,3 +122,6 @@ I expect more than one in ten commands about two whales to be flagged in `family
   - The first eight tables had the same slip. Their three quarters are now taken of all 16 that were asked for, not of those on which the command ends well.
   - One command of more than 25 s halves the fresh tables for its whole block. The rule above speaks of the program alone.
   - [test_sort.py](test_sort.py) puts seven made-up commands with a known answer through it. Before, four of them came out wrong.
+- **27 December 2026, 04:06 UTC: a line is known again although a number in it is glued to a letter.** The first eight tables were nearly done. We had read no p and no range from them, only the words of the lines.
+  - `values.py` puts a # for every number, so that a line has the same name on every table. It left `x1.25` and `14.53s` as they were. A line with a multiple or with the running time in it then had another name on each table, and its command would have counted as *not judged*.
+  - Now both get the #. On the published table all 765 commands give the same values as before. 13 commands get other names, and lines of seven are now found on more tables, for example all six of `woken/score.py` on all 16 instead of none.

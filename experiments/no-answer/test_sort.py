@@ -1,4 +1,5 @@
-"""Do the limits of sort.py go by the tables that were asked for? Seven made-up commands with a known answer. No whale data.
+"""Do the limits of sort.py go by the tables that were asked for, and does it know a line again when a time or a multiple in it changes? Seven
+made-up commands with a known answer. No whale data.
 
   python3 -I experiments/no-answer/test_sort.py
 """
@@ -17,7 +18,7 @@ CASES = {1: (20, 10, 4, 16, "too few"), 2: (20, 11, 4, 16, "too few"), 3: (20, 1
 
 
 def run(p, code=0, line=True):
-    return [dict(code=code, out=f"answers against chance p = {p}\n" if line else "nothing\n", err="", files={}, args="", sec=1)]
+    return [dict(code=code, out=f"answers x{1 + p:.2f} against chance (1000 draws, {3 + p:.2f}s) p = {p}\n" if line else "nothing\n", err="", files={}, args="", sec=1)]
 
 
 def made(asked, stands, yes, well):
