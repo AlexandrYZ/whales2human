@@ -79,3 +79,7 @@ bearing tracks and reproduced both panels and the omission ranges.
 spacings for five of 21 shared cases. Three still met both spacing tests
 at printed precision, two throughout the rounding intervals. Thirteen
 cases were outside catalogue coverage.
+
+[Follow-up on click delays](lag.md) found a selection problem. The
+catalogue filters delayed copies before export. A negative result on
+the surviving pairs cannot resolve the echo alternative.
