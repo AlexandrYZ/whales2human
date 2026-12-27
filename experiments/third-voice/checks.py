@@ -49,6 +49,42 @@ def links(blocks, rows):
     print('stable', sorted(stable), 'four-click witness', sorted(supported))
 
 
+def common(rows, blocks, alarms, p, reference):
+    pool = defaultdict(list)
+    for i, q in enumerate(rows):
+        if not q.target:
+            active = any(q.t <= m.t < q.t+T for m in blocks[q.key])
+            pool[q.key, q.pair, q.prior is not None].append((i, active))
+    values = defaultdict(list)
+    for i, q in enumerate(rows):
+        if not q.target:
+            continue
+        ids = pool[q.key, q.pair, q.prior is not None]
+        if any(active for _, active in ids):
+            parts = [reference[i, 4]]
+            for flag in (True, False):
+                dif = [p[i, 4]-p[j, 4] for j, active in ids if active == flag]
+                if dif:
+                    parts.append(np.mean([1 if d > 1e-12 else 0 if d < -1e-12 else .5 for d in dif]))
+            values[q.group].append(parts)
+    for n in (2, 3):
+        data = [[v[:n] for v in group if len(v) >= n] for group in values.values()]
+        daily = [np.mean(day, axis=0) for day in data if day]
+        print('common', sum(map(len, data)), len(daily), np.mean(daily, axis=0))
+    print('blocks', len({q.key for q in rows}), 'positive blocks', len({q.key for q in rows if q.target}))
+    for omit in (False, True):
+        for prior in (False, True):
+            ids = [i for i, q in enumerate(rows) if (q.prior is not None) == prior
+                   and not (omit and q.group == '061')]
+            print('omit061', omit, 'prior', prior,
+                  Counter((rows[i].kind, int(alarms[i, 4])) for i in ids))
+    for alarm in (True, False):
+        group = [q for i, q in enumerate(rows) if q.target and alarms[i, 4] == alarm]
+        lags = [(q.target.t-q.t)/T for q in group]
+        print('alarm', alarm, 'intervening', sum(q.intervening for q in group),
+              'lead range', min(lags), max(lags))
+
+
 def timing(blocks, rows, prob, alarms, reference):
     # Rank by the same scores with different comparison seconds.
     values = np.column_stack([prob[:, [2, 3, 4]], [-np.expm1(q.x[8]) for q in rows]])
@@ -66,6 +102,7 @@ def timing(blocks, rows, prob, alarms, reference):
             print('change', q.key, q.t/T, q.target.line if q.target else '-',
                   'Separate Joint', alarms[i, 3:5], prob[i, 3:5])
     print('counts', counts)
+    common(rows, blocks, alarms, prob, reference)
     for mode in ('all', 'incumbent', 'earlier'):
         by = defaultdict(list)
         pairs = 0

@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 import csv
 from decimal import Decimal
 from hashlib import sha256
-from itertools import accumulate, combinations
+from itertools import accumulate, combinations, pairwise
 from math import log1p
 from pathlib import Path
 from statistics import median
@@ -67,7 +67,7 @@ def read(root, source):
 def clock(times):
     if not times:
         return 0, np.zeros(10)
-    gaps = [b-a for a, b in zip(times[-4:], times[-3:])] if len(times) >= 4 else list(np.diff(times))
+    gaps = [b-a for a, b in pairwise(times[-4:])]
     period = median(gaps) / T if gaps else 4.4
     return period, np.exp(-2 * (OFFSETS - times[-1] / T - period)**2)
 
@@ -92,6 +92,7 @@ def prefix(rows, t):
     other = [m for m in outside if m.t >= t - 30*T]
     prior = outside[-1].role if outside else None
     age = (t-other[-1].t) / T if other else 30
+    # 0..7 history, 8..10 pooled activity, 11..20 separate roles, 21..22 products.
     x = [log1p(v) for v in ((t-past[0].t)/T, len(recent), sum(map(len, hist.values())),
                              len(other), len({m.role for m in other}), age)]
     x.extend([int(bool(outside)), clock(hist[prior])[1].mean()])
@@ -105,6 +106,7 @@ def prefix(rows, t):
                   log1p(period), int(len(hist[r]) >= 2), peak.mean()])
     u, v = peaks
     x.extend([(u*v).mean(), (u*v[::-1]).mean()])
+    assert len(x) == 23
     return pair, prior, tuple(x)
 
 
@@ -281,6 +283,7 @@ def main(root):
     tags = {min(k[0] for k in blocks if k[0][2:5] == day) for day in {k[0][2:5] for k in blocks}}
     panel('one', [q for q in scored if q.key[0] in tags])
     panel('offset', [q for q in issues(blocks, T//2) if not q.edge])
+    # Features 14 and 19 mark measured periods for A and B.
     panel('two', [q for q in scored if q.x[14] and q.x[19]])
     panel('strict', [q for q in scored if q.group not in ('061', '119', '090')
                      and q.key[0] not in ('sw078c', 'sw133b') and not q.weak])
