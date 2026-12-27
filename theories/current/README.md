@@ -791,7 +791,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-39 · Fourth click and turns](fourth-turn.md) | New paired tags with strong and weak accelerations at similar opening durations. See the [deployment audit](paired-records.md) before combining records. |
 | [T-225 · Count repetition after overlap](overlap-repeat.md) | The [matching audit](repeat-bounds.md) shows why new dates are needed. Test disjoint windows with validated caller labels on independent encounters. |
 | [T-58 · Spectrum and the next voice](spectral-entry.md) | A new pair with both roles measured and independently assigned spectral categories. See [the outcome-selection and date-provenance audit](spectral-selection.md). |
-| [T-392 · Extra clicks](extra-click.md) | Test whether adding one click to a repeated rhythm predicts the tagged whale switching between prompt and later starts on new dates. |
+| [T-392 · Extra clicks](extra-click.md) | [One late return in 12 warnings](extra-deadline.md) on local roles. On new paired tags, record whether an extra click arrives before the other whale starts or passes its own deadline. |
 | [T-126 · Codas and first clicks](coda-sonar.md) | Uncut audio with time origins and separately identified whales. |
 | [T-319 · Interior click spacing](interference.md) | Check near-coincident clicks on synchronized audio with blind labels before testing for spacing on new dates. |
 | [T-129 · Overlap boundaries](overlap-boundaries.md) | Check which directed starts persist with independent localization and blind segmentation. |
