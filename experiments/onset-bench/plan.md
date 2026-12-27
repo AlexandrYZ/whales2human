@@ -131,3 +131,16 @@ Standard library only. The output goes to `experiments/onset-bench/output.txt`, 
 ## Notes after this plan
 
 Rules settled while coding are added here with a date, before the first run on moved bouts.
+
+**27 December 2026, with the program written and before any run on moved bouts.**
+
+1. **The first check came out.** On the tables as they are the program gives the cases and scores of the pages: A 1,047 cases at 512 beginnings in 54 weeks, −0.0099. C −0.1029. D 275 listeners, 0.7127. E 611 cases at 246 beginnings in 47 weeks, −0.0124. E2 514 cases, −0.0292. For 2023 it gives 559 cases at 229 beginnings, −0.0113, and C −0.0021, as their pages print. "512 beginnings" counts every beginning, with a listener or not. "246" counts those of E with a case.
+2. **B and D read the same 200 sets of random moments.** One time for each beginning serves both. The pages drew them apart.
+3. **C sums over the listeners of a recording first.** Its score is a ratio of sums over cases, so nothing changes.
+4. **Ties count against a finding.** A draw of weeks at exactly 0, or in C with both sides equal, counts on both sides. So does a set of D or F that has no case.
+5. **Weeks of a range** are the weeks of the study that hold a case of that comparison. A week drawn twice is two weeks.
+6. **Order inside a study.** One `random.Random(seed)`: the shuffle of every group, the weeks, the plant, 200 sets of random moments, 200 new shuffles for F. Units run by drawn week, then by name. Beginnings run by `begin`.
+7. **Order inside a plant.** Silence: one `random()` for each listener in the order of the table, at each beginning. Exchange: where the recording has a pair, `random()`, then `randrange` over the pairs in the order of the table, and the pair exchanges if the first number is below 0.30. A later beginning of the same recording is planted on top of an earlier one. Steps past the end of the recording are left out.
+8. **F moves the bouts of the whole set anew** and reads them on the records of the study, planted or not.
+9. **"A true 5%"** is the largest p among the studies without an effect of the same world at which at most 5% of them are found.
+10. **`--quick`** runs 200 studies without an effect and 50 planted. The table of the page is the full run.
