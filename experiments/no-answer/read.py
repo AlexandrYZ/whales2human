@@ -21,7 +21,8 @@ lines of the pages quote for a yes about two whales. Three of its rows turned ou
   verdict    the sentence with the conclusion
   cause      a sentence which says that something both whales share could make such a value without an answer. Empty if there is none
 
-A value is set aside if its own line does not move with the tables, or if its command or its line is named as one that they cannot judge.
+A value is set aside if its own line does not move with the tables, if it also rests on calls of other lists that no table moves (apart.csv, `yes`), or if its
+command or its line is named as one that the tables cannot judge.
 A command goes by the first of the classes below that one of its other values has.
 """
 import csv
@@ -36,6 +37,7 @@ AT = "bd0fae90772fff66ca955740cedc45b7b5ca9f1c"                      # the pages
 CLASSES = ["two whales", "the exchange", "one whale", "on purpose", "no test"]
 ASIDE = "set aside"
 TWO = CLASSES[0]
+KEY = ("id", "file", "which", "place", "line")                         # what tells the values of DECIDED.csv apart
 
 
 def load(path, aside=True):
@@ -43,8 +45,9 @@ def load(path, aside=True):
     for row in csv.DictReader(open(HERE / "read.csv", newline="", encoding="utf-8")):
         row["but"] = [tuple(x.split(" => ")) for x in row["but"].split(" ; ") if x]
         read[row["id"]] = row
-    found = {}
+    found, apart = {}, {tuple(r[c] for c in KEY): r["rests"] for r in csv.DictReader(open(HERE / "apart.csv", newline="", encoding="utf-8"))}
     for v in csv.DictReader(open(path, newline="", encoding="utf-8")):
+        v["apart"] = apart.get(tuple(v[c] for c in KEY)) == "yes"
         v["first"] = int(v["first_family"]), int(v["first_turned"])
         v["flagged"], v["moves"], v["often"], v["few"] = max(v["first"]) >= 3, v["moves"] == "1", v["too_often_in"].split(), v["too_few_tables_in"].split()
         v["about"] = about(read[v["id"]], v, aside) if v["id"] in read else None
@@ -62,7 +65,7 @@ def quoted(found):
 
 
 def about(row, v, aside=True):
-    if aside and (row["aside"] or not v["moves"]):
+    if aside and (row["aside"] or not v["moves"] or v["apart"]):
         return ASIDE
     text = f"{v['which']} {v['place']} | {v['line']}"
     return next((name for pattern, name in row["but"] if re.search(pattern, text) and (aside or name != ASIDE)), row["about"])
@@ -118,7 +121,7 @@ def check(path):
         vs = [v for k in ids for v in found[k] if v["flagged"] or kind != "flagged"]
         print(f"{len(ids)} {words}:", ", ".join(f"{by[name]} {name}" for name in [*CLASSES, ASIDE] if by[name]))
         print(f"  {len(vs)} of their values" + (" are flagged" if kind == "flagged" else " depend") + f", {sum(v['about'] == ASIDE for v in vs)} of them set aside:"
-              f" {sum(not v['moves'] for v in vs)} because their line stays the same, the others by name")
+              f" {sum(not v['moves'] for v in vs)} because their line stays the same, {sum(v['moves'] and v['apart'] for v in vs)} because calls are in it that no table moves, the others by name")
         said = Counter(read[k]["concludes"] for k in ids if read[k]["concludes"])
         print("  the pages of the commands about two whales say", ", ".join(f"{n} {name}" for name, n in said.most_common()) + ".",
               sum(bool(read[k]["cause"]) for k in ids if read[k]["concludes"]), "of these name something shared")
@@ -126,6 +129,9 @@ def check(path):
               if not v or v["published_yes"] != "1" or not v["moves"] or row["claim"] not in page(row["page"])]
     if {row["page"] for row, _ in quoted(found)} != {row["page"] for row in read.values() if row["concludes"] == "yes"}:
         wrong.append("yes.csv does not hold each page that concludes yes")
+    values = {tuple(v[c] for c in KEY) for vs in found.values() for v in vs}
+    wrong += [f"apart.csv, {r['id']}: not filled in, or no such value: {r['line']}" for r in csv.DictReader(open(HERE / "apart.csv", newline="", encoding="utf-8"))
+              if (r["id"] in read) != (r["rests"] in ("yes", "no")) or tuple(r[c] for c in KEY) not in values]
     print(*wrong, sep="\n") if wrong else print("Each line stands in the output of its command and each sentence on its page")
     return len(wrong)
 

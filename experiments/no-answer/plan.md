@@ -191,3 +191,15 @@ I expect more than one in ten commands about two whales to be flagged in `family
   - [opens.py](opens.py) ran the 460 judged commands once more on the published tables and wrote down each file they open. In [opens.csv](opens.csv) the last column says for each list of single calls how it is joined to the two tables. No further list is joined by the number of the row.
   - **New:** 3041 takes the ship noise at the time of each call from such a list, by the number of the call. In `family` and `all` a moved call so keeps the noise of its old moment. It is not judged there. In `turned` a call stays within its exchange, and it is judged as before.
   - The counts of the last note stay the same. One more command is not judged in each of these two worlds.
+- **27 December, 11:00 UTC: calls that no table moves. The first eight tables with the right days have run, and none of their results has been looked at.**
+  - **The gap.** Some commands pool the calls of S19A and S01 with those of other recordings, which no table moves: May 2018 (S04), the birth (S05), CETI (S62R) and other seas. A yes of such a value can come from a real answer there. I had meant to name this as a limit. [opens.csv](opens.csv) shows that 67 of the 460 commands open such a list. Ten of them are about two whales and had said yes too often, and I knew that when I made this rule.
+  - **New rule.** [apart.py](apart.py) ran the 67 once more on the published S19A and S01, with half of the other calls taken out. A value that is then another one rests on them too and is set aside. The last column of [apart.csv](apart.csv) says so for each value of the 42 commands that were read. I filled it by hand, because a few values change only with their random draws, and some programs stop at the halved lists.
+  - It sets aside 300 values of 32 commands. Fourteen commands have no other value about two whales: six of the flagged ones, four of the 60 drawn and four with a published yes.
+  - Say yes too often, still on the tables with the old days:
+
+    | | Out of about | `turned` | `family` | `all` |
+    | --- | ---: | ---: | ---: | ---: |
+    | As in the last two notes | 331 | 84, 25% | 53, 16% | 53, 16% |
+    | Without the values that rest on calls which no table moves | 309 | 77, 25% | 49, 16% | 49, 16% |
+
+  - **The rerun was stopped once.** I had started it with a time limit of 60 s for a command, not with the 120 s of the earlier runs. After 31 of the 73 blocks I stopped it and went on with 120 s. In these 31 no command that ends well on the published tables was cut off on a moved one.

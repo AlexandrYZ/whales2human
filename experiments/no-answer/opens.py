@@ -100,7 +100,7 @@ def run(work, inputs, decided, out, jobs, only):
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["where", "file", "commands", "ids", "joined"])
         for (where, x), ids in sorted(files.items()):
-            w.writerow([where, x, len(ids), " ".join(map(str, sorted(ids))) if len(ids) <= 30 else "", old.get((where, x), "")])
+            w.writerow([where, x, len(ids), " ".join(map(str, sorted(ids))) if len(ids) <= 50 else "", old.get((where, x), "")])
     print(len(count), "commands ended as before,", len(bad), "did not.", len(files), "files")
 
 

@@ -14,6 +14,8 @@ yes. A fair comparison at 5% does so on about one of 20.
   --first 29      the first table. The study itself has used 1 to 28
 
 If the program writes into the checkout, the runs go one after the other, and the files of the first run are put back at the end.
+Only the calls of S19A and S01 are moved. If your program also reads calls of other recordings (S04, S05, S62R), a value over both can say yes
+because of these. Run it without them, or let it print a value for each source.
 Asserts on a published number stop a program on a changed table. Leave them out for this, with python3 -O or a flag of your own.
 """
 import hashlib

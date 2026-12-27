@@ -5,6 +5,7 @@
   python3 -I experiments/no-answer/sort.py screen VALUES.csv FLAGGED.txt YES.txt  the commands to run on fresh tables: flagged by the first eight, or with a published yes
   python3 -I experiments/no-answer/sort.py decide VALUES.csv DECIDED.csv         each value that depends, with its counts on the first and on the fresh tables. Also prints the commands for `all`
   python3 -I experiments/no-answer/sort.py sample VALUES.csv SAMPLE.txt          60 commands that were not flagged: those whose program and arguments have the smallest SHA-256
+  python3 -I experiments/no-answer/sort.py states WORK VALUES.csv IDS.txt        what became of the commands of IDS.txt on the tables without answers. Prints counts only
 
 A p says yes at .05 or less, a range of a difference if it lies on one side of zero. A value depends on who answered whom if its line, or the one
 above or below it, is another one on at least two of the first tables, while a second run on the published tables prints them again. For a
@@ -168,6 +169,27 @@ def sample(path, out):
     print(len(rest), "commands with a value that depends, none of them flagged.", min(60, len(rest)), "drawn")
 
 
+def states(work, path, ids):
+    """Each command counts where it first ends well on the published tables."""
+    ids, seen, count, lines = {int(x) for x in Path(ids).read_text().split()}, set(), Counter(), {}
+    for r in csv.DictReader(open(path, newline="")):
+        lines.setdefault(int(r["id"]), set()).add(r["depends"])
+    for f in sorted(Path(work, "runs").glob("*.gz")):
+        d = json.load(gzip.open(f, "rt"))
+        for k, (s, r) in enumerate(zip(d["steps"], d["passes"]["plain"])):
+            if s["id"] not in ids - seen or r["code"] != 0:
+                continue
+            seen.add(s["id"])
+            have = lines.get(s["id"])
+            if not any(p[k]["code"] == 0 for name, p in d["passes"].items() if name not in ("plain", "again")):
+                count["stop on every table"] += 1
+            elif not have:
+                count["print only ranges that never go below zero"] += 1
+            else:
+                count["have a value that depends" if "1" in have else "have none that depends" if "0" in have else "are not judged: no line stands on three quarters of the tables"] += 1
+    print(len(seen), "commands:", *(f"\n  {n} {name}" for name, n in count.most_common()))
+
+
 def decide(path, out):
     often, few = {w: set() for w in FRESH}, {w: set() for w in FRESH}
     with open(out, "w", newline="") as f:
@@ -202,7 +224,7 @@ def decide(path, out):
 if __name__ == "__main__":
     if sys.argv[1:] == ["--help"]:
         print(__doc__)
-    elif len(sys.argv) in (4, 5) and sys.argv[1] in ("prints", "read", "screen", "decide", "sample") and len(sys.argv) == 4 + (sys.argv[1] in ("prints", "screen")):
-        dict(prints=prints, read=read, screen=screen, decide=decide, sample=sample)[sys.argv[1]](*sys.argv[2:])
+    elif len(sys.argv) in (4, 5) and sys.argv[1] in ("prints", "read", "screen", "decide", "sample", "states") and len(sys.argv) == 4 + (sys.argv[1] in ("prints", "screen", "states")):
+        dict(prints=prints, read=read, screen=screen, decide=decide, sample=sample, states=states)[sys.argv[1]](*sys.argv[2:])
     else:
         sys.exit(__doc__)
