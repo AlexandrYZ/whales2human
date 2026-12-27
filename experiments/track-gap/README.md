@@ -20,14 +20,22 @@ on reused recordings. In a separate [post hoc check](forecast.md), the forecast 
 from 12.37% to 1.73% on the same later tracks. Neither test tells us
 whether one animal heard another.
 
+**After review.** @abarsegov supplied [estimates near the
+ends](review.md). They give a different picture for our example.
+The estimated distance across the gap is 3,586 m, but the
+two ends of the later track itself are 3,732 m apart. The latter
+exceeds even a check allowing two extra kilometres for error.
+Which positions are reliable remains open. The original
+comparison below uses only the earlier summaries.
+
 ## How a single track can pass
 
 [The original code](../depth-ahead/ahead.py) requires a gap g of
 60 to just under 2,700 seconds and horizontal distance greater than
 2.5g + 300 metres. [Its input](../depth-ahead/whales.py) uses the median
 horizontal range and circular mean bearing of clicks paired with echoes.
-The first and last times cover all clicks of the track. The positions
-at those two times are missing.
+The first and last times cover all clicks of the track. The
+original summary lacks the positions at those two times.
 
 Imagine one animal moving straight away from the recorder at 2.2 m per second of arrival time (at most 2.204 m/s of emission time).
 Hear it evenly from second 0 to 230 and again from 290 to 520. Its
@@ -63,7 +71,8 @@ Uniform arrivals each second give 232 and 179 samples and
 [reproduce both summaries](example.txt). The construction assumes a
 speed limit only and permits abrupt turns. It does not recover actual
 clicks, echo assignments, acceleration or the output of the detector.
-The printed summaries allow this path. They do not establish it.
+The original printed summaries allow this path. The [later
+estimates](review.md#what-changed) do not fit it.
 
 ## A sufficient condition for separation
 
@@ -232,8 +241,9 @@ radius 1 and bearing 80° and 19 at radius 0.01 and −80°, has length
 
 [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
 is from the University of New Hampshire and JASCO Applied Sciences
-via NOAA NCEI. We use only @abarsegov's tables. No new sound or external
-records were added.
+via NOAA NCEI. The original scores below use only @abarsegov's
+two tables of track summaries. The [follow-up](review.md#replay)
+also uses their estimates near the ends of those same tracks.
 
 From the repository root with Python 3.12 and NumPy 2.3.5:
 
@@ -255,7 +265,8 @@ in metres. Positive means the distance exceeds the stated threshold.
 and QR fits. It recovered all three primary scores and limits on the
 same tables. This checks arithmetic only.
 
-For a direct test retain positions, click times and uncertainty at the
-two ends of the gap. Without them the distance test is conditional on
-motion and error assumptions. Neither a shared prey layer nor a returning
-animal has been excluded as a general explanation of the association.
+For a direct test validate the positions and timing at both ends
+of the gap against independent tracks with known errors. The
+distance test remains conditional on motion and error assumptions.
+Neither a shared prey layer nor a returning animal has been
+excluded as a general explanation of the association.

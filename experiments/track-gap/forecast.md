@@ -15,6 +15,13 @@ changed distances, time gaps, noise, shared prey, the loss of repeated
 observations of one whale, or several of these. The distance rule
 cannot distinguish those explanations.
 
+**After review.** [@abarsegov's alternative check](review.md#a-different-way-to-remove-returns)
+lets each track participate in at most one return, even across
+its two roles. The smallest numerical gain is then 5.589% on
+the 362 common targets but 0.019% on all 634. That restriction
+and dropping every partner lacking a distance guarantee answer
+different questions.
+
 ## Keep the later track fixed
 
 Follow [@abarsegov’s forecast](../depth-ahead/ahead.py).
