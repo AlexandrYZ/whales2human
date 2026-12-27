@@ -61,7 +61,6 @@ def run(root, folder):
 
 if __name__ == '__main__':
     root = Path(sys.argv[1]).resolve()
-    sys.path.insert(0,str(root.parent/'landers3536/lib'))
     results = list(run(root,Path(sys.argv[2]).resolve() if len(sys.argv)>2 else HERE))
     with (HERE/'lagplant.csv').open('w',newline='') as f:
         out = csv.DictWriter(f, fieldnames=results[0],lineterminator='\n')
