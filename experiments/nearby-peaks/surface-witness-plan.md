@@ -85,3 +85,35 @@ sources and check explicit positions by distances, independently of
 the search. This is a post hoc refinement of the five cases only.
 Keep the original screen, all failed versions and the seasonal
 comparison unchanged.
+
+## Timing stress after the detector test, 27 December
+
+We now know that neither original reversal survives disjoint
+pairing, even with all released neighbours under 25 ms in those
+two cases. Five paired aligned cases passed the first screen, two
+admitted stationary constructions and the fixed-gap pulse test
+failed in both. Extending the all-neighbour check to **every**
+original-grid case may expose new reversals elsewhere. Expect at
+least one such example. This is an exploratory stress test.
+
+Keep the same strict score and fixed centres. Permit a removed
+strict peak to match any distinct surviving peak in the recording
+under 400 ticks away, no direction cut. First permit only strict
+partners, then every released row before quality and caller gates.
+Allow either peak to survive where both are strict. Count reversals
+from nonzero to opposite nonzero and individually impossible primary
+losses, as in [the original check](surface-plan.md). List each new
+reversal, minimum removals and a pairing that does it.
+
+For the **two original examples only**, also lift the 400-tick
+limit. What is the smallest possible largest gap in a set of
+disjoint pairs that reverses the sign? Keep every released peak as
+a possible partner on either side. All removals are still strict.
+Test inclusive integer gaps and verify the first success and
+failure one sample below it. Compare this minimum with the most
+generous flat surface delay in the same box, twice (nominal receiver
+depth + 5 m) divided by 1,450 m/s, plus 2 ms. This follows by
+reflecting the receiver and using the triangle inequality, whatever
+the source depth. A gap small enough for that bound establishes
+only timing compatibility. No claim of shared origin, new encounter
+or validation of the two constructed positions.
