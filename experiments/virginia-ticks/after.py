@@ -107,9 +107,11 @@ def night(out):
     every = [r["recording"] for n in ticks.SETS["virginia"] for r in csv.DictReader(gzip.open(ticks.MINUTES / f"recordings/{n}.csv.gz", "rt")) if "03" <= r["recording"][4:6] <= "07"]; low = np.array([sun(r) < -0.8 for r in every]); hour = np.array([int(r[9:11]) for r in every])
     print(f"{len(every)} recordings of the tables from March to July: {low.mean():.1%} with the sun below the horizon")
     slow = collections.Counter(int(r["recording"][9:11]) for r in rows if ticks.SLOW[0] <= r["interval"] < ticks.SLOW[1]); print("slow trains per 100 recordings of March to July by hour UTC:", " ".join(f"{h}:{100 * slow[h] / max((hour == h).sum(), 1):.0f}" for h in range(24)))
+    winter = [0, 0]
     for n in ticks.SETS["virginia"]:
         heard = collections.Counter(r["recording"][:6] for r in csv.DictReader(gzip.open(ticks.MINUTES / f"recordings/{n}.csv.gz", "rt")) if r["recording"][9:11] < "11"); found = collections.Counter(r["recording"][:6] for r in rows if r["recorder"] == n and ticks.SLOW[0] <= r["interval"] < ticks.SLOW[1] and r["recording"][9:11] < "11")
-        print(f"{n}, slow trains per 100 recordings from 0 to 11 UTC, by month (recordings): " + ", ".join(f"{m[:4]}-{m[4:]} {100 * found[m] / heard[m]:.0f} ({heard[m]})" for m in sorted(heard)))
+        print(f"{n}, slow trains per 100 recordings from 0 to 11 UTC, by month (recordings): " + ", ".join(f"{m[:4]}-{m[4:]} {100 * found[m] / heard[m]:.0f} ({heard[m]})" for m in sorted(heard))); cold = [m for m in heard if m[4:] in ("11", "12", "01", "02")]; winter[0] += sum(found[m] for m in cold); winter[1] += sum(heard[m] for m in cold)
+    print(f"both, November to February: slow trains {winter[0]} in {winter[1]} recordings from 0 to 11 UTC")
 
 
 def rest(out):
