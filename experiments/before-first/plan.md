@@ -153,3 +153,33 @@ This placebo can see future ticks. No randomization p-value.
 Verify the selection, fit and swaps separately. Reproduce case
 level predictions after removing future starts and inserting a
 start at issue. Revisit only with new localized recordings.
+
+## 2026-12-27 · After the primary comparison
+
+The first run used a nine-class loss helper with a four-bin input
+and stopped at the shape check. Corrected to a four-class indicator
+without changing any rules. Full gained 0.715% and five exact
+alarms in S19A, but lost 0.220% and one exact alarm in May.
+Conditional timing loss on real switches went down in both.
+An independent Newton fit matched the primary comparisons.
+Describe that divergence without changing the decision above.
+
+1. Decompose First minus Full squared error exactly. Average
+   2(Full−First) on the true class (zero on non-switches), less
+   Full minus First squared norms. Separate the contribution from
+   switches and other ticks to the total using the original date
+   weights. Also give tick-pooled loss, number of alarm bin changes
+   and outcomes on those changes. Report the single largest gain
+   and loss by tick and one corrected and one spoiled alarm.
+2. Do the probabilities distinguish earlier from later entries in
+   the same exchange context? Only for description, pair **real**
+   switches from the same REC, ordered prior labels and same order
+   of future roles, with different answer bins. For each unordered
+   pair score whether the conditional expected bin index given
+   that order ranks the earlier bin first (ties within 1e−12 give
+   half). Give pairs, unique ticks, sections and dates, pooled
+   scores and equal-date means among supported dates, as well as
+   range dropping a supported date. Compare First, Second and Full.
+   A constant timing distribution would score half. These pairs
+   can reuse starts and need not be independent. No refit or new
+   success gate, no inference about hearing.
