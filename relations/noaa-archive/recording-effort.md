@@ -18,9 +18,9 @@
 | Offered | |
 | Came of it | |
 
-**At Wilmington it is always the last file of the hour.** All 430 begin at 53 minutes and 59 seconds. That is 5% of the 8,352 files of this slot. They come in every month and at every hour of the day, mostly alone. The 41,765 files of the other five slots all have sound: each is 20 MB or larger, a silent one is 0.1 MB.
+**At Wilmington it is always the last file of the hour.** All 430 begin at 53 minutes and 59 seconds. That is 5% of the 8,352 files of this slot. They come in every month and at every hour of the day, mostly alone. None of the 41,765 files of the other five slots is silent from beginning to end: each is 20 MB or larger, a silent one is 0.1 MB.
 
-**How the list was made:** [a program](recording-effort/scan.py) that needs only `ffmpeg` goes through all 34 folders at 512 kHz in about ten minutes and writes it. Of 1,437,261 FLAC files 473 are smaller than 1 MB. It decodes these: 447 hold one value throughout, 22 have flat stretches, 4 have none ([output with every folder](recording-effort/scan.txt)). Four of the folders hold WAV files only, where a silent file is as large as any other. No two of those 160,533 have the same checksum, as silent ones of one length would.
+**How the list was made:** [a program](recording-effort/scan.py) that needs only `ffmpeg` goes through all 34 folders at 512 kHz in about ten minutes and writes it. Of 1,437,261 FLAC files 473 are smaller than 1 MB. It decodes these: 447 hold one value throughout, 22 have flat stretches, 4 have none ([output with every folder](recording-effort/scan.txt)). **Four of the folders hold WAV files only, 160,533 of them, and these are not tested.** A silent WAV file is as large as any other.
 
 ## Small steps for others
 

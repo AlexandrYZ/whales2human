@@ -3,7 +3,7 @@
 Usage: python3 scan.py files-without-sound.csv > scan.txt
 Needs ffmpeg and nothing else. A minute of sound takes 20 MB or more here, so only files under 1 MB are opened.
 A tenth of a second (51,200 samples) is flat if all its samples are the same. The rest at the end of a file is not counted.
-A silent WAV file is as large as any other. Of folders that hold only WAV the checksums are compared: silent files of one length share theirs.
+Folders that hold only WAV are named and not tested: there a silent file is as large as any other.
 """
 
 import collections
@@ -20,14 +20,14 @@ SMALL, RATE, TENTH = 1_000_000, 512_000, 51_200
 
 
 def listed(prefix, **more):
-    """All folders and all (name, size, checksum) under a prefix"""
+    """All folders and all (name, size) under a prefix"""
     folders, files, token = [], [], {}
     while True:
-        query = urllib.parse.urlencode({"prefix": prefix, "maxResults": 1000, "fields": "prefixes,items(name,size,md5Hash,crc32c),nextPageToken", **more, **token})
+        query = urllib.parse.urlencode({"prefix": prefix, "maxResults": 1000, "fields": "prefixes,items(name,size),nextPageToken", **more, **token})
         with urllib.request.urlopen(f"https://storage.googleapis.com/storage/v1/b/{BUCKET}/o?{query}", timeout=120) as page:
             page = json.load(page)
         folders += page.get("prefixes", [])
-        files += [(f["name"], int(f["size"]), f.get("md5Hash", f["crc32c"])) for f in page.get("items", [])]
+        files += [(f["name"], int(f["size"])) for f in page.get("items", [])]
         if "nextPageToken" not in page:
             return folders, files
         token = {"pageToken": page["nextPageToken"]}
@@ -55,14 +55,13 @@ def main(path):
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         found = {d: files for d, (_, files) in zip(folders, pool.map(listed, folders))}
         files = {d: [f for f in found[d] if f[0].endswith(".flac")] for d in folders}
-        small = [name for d in folders for name, size, _ in files[d] if size < SMALL]
+        small = [name for d in folders for name, size in files[d] if size < SMALL]
         seen = dict(zip(small, pool.map(look, small)))
     print("folder, recordings, under 1 MB, one value throughout, some flat tenths")
     for d in folders:
-        here = [seen[name] for name, size, _ in files[d] if size < SMALL]
+        here = [seen[name] for name, size in files[d] if size < SMALL]
         if not files[d]:
-            sums = [f[2] for f in found[d] if f[0].endswith(".wav")]
-            print(f"{d}, only WAV: {len(sums)}, of which {len(sums) - len(set(sums))} have the checksum of another")
+            print(f"{d}, only WAV, not tested: {sum(f[0].endswith('.wav') for f in found[d])}")
             continue
         print(f"{d}, {len(files[d])}, {len(here)}, {sum(s[4] for s in here)}, {sum(s[2] > 0 and not s[4] for s in here)}")
     whole = [s for s in seen.values() if s[4]]
