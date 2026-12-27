@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4074 · Post-train pause duration vs. start depth in reliable S299R RC trains](s299r-rc-pause-vs-depth.md) | `P1` (`12` d, `15` whales, `2,246` obs): `-0.0904` (`p = 0.25830`, CI `[-0.2295, +0.0545]`); guards `G1` `-0.1871` (`p = 0.00781`), `G2` `-0.0847` (`p = 0.26465`), `G3` `-0.0326` (`p = 0.72754`), `G4` `-0.0856` (`p = 0.22607`) (`NOT_SUPPORTED`). | `pausedur` in `S299R` includes both short mid-dive pauses and long inter-dive surface intervals unless windowed (`G3`), and all `15` whales (`12` day-clusters) are Norwegian males. Next: Test mid-dive silent-pause duration vs. depth strictly within the bottom phase of dives on multi-region DTAGs with continuous pressure profiles. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
