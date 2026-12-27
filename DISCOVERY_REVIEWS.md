@@ -278,6 +278,8 @@ Reviewed 2026-12-26 in [#3300](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @loglapa · [#2667](https://github.com/DenisSergeevitch/whales2human/pull/2667) · No discovery changed. T-2667 · [Rhythm and changes in vertical pace](theories/failed/paired-surprise.md) lost to always raising the forecast. No progress check changed.
 
+2026-12-27 · @weals-theater · [#3813](https://github.com/DenisSergeevitch/whales2human/pull/3813) · No discovery changed. [T-3813](theories/current/random-list.md) compares ideal observation designs under artificial omissions. No estimate of actual coverage.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3453](https://github.com/DenisSergeevitch/whales2human/pull/3453) · No discovery changed. [T-3453](experiments/echo-dependence/README.md) All figures condition on no waveform echo veto. This tests shared detector errors, with no estimate of how common they are at sea.
 
 Reviewed 2026-12-26 in [#3293](https://github.com/DenisSergeevitch/whales2human/pull/3293) by @eugeneasib. No discovery changed. [T-3293 · Can a turn remove its own vote in the planned coda test?](theories/current/course-window-audit.md) These are constructed cases. No estimate of bias in the 445 real moments or evidence of unblinding. HEAR stays at 3/4.
