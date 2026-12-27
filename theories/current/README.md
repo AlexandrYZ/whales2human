@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3878 · A fifth Bahamas hydrophone](bahamas-pairs.md) · One of 177 queries gave a unique pair. E supplied 19 queries against a minimum of 20. With equal receiver weights the fitted site scored 0.3774% against 1.4300% at the best shift. Controlled removal gave 50.2005% unique substitutes against 0.4732% across shifts. Use independently labelled direct arrivals and reflections with a known source clock to separate errors in detection from errors in path assignment. @eugeneasib · [#3878](https://github.com/DenisSergeevitch/whales2human/pull/3878)
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
