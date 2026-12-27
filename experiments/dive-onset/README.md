@@ -17,7 +17,21 @@ We imposed a 0.6 m/s depth increase and a 12° nose-down change over the first s
 
 The primary rule estimates a forward axis from earlier steep ascents and descents in raw tag acceleration and centres pitch on the recent shallow baseline. It lacked usable calibration for 58 visits. Its 177 confirmations gave 176 order reversals against the +1 s sound. The retrospective comparator uses published pitch and [T-2647 orientation repairs](../../discoveries/drifting-posture.md). The speed rule compares the last second with the preceding three.
 
-**The primary past-only pose rule failed the ten-second requirement.** We took the nearest-rank 95th percentile of absolute timing errors across all 239 trials, counting missing decisions as infinite, and added one second of assumed clock uncertainty. An unbounded radius means there were too few decisions to achieve 95% coverage. For pressure alone the simulated radius was 4.2 s. Treat order within that distance of confirmation as unresolved under this setting. Omitting each date group gave 4.1–4.2 s. These are conditional simulation results, with no measured bound on the actual clocks.
+**The primary past-only pose rule failed the ten-second requirement.** We took the nearest-rank 95th percentile of absolute timing errors across all 239 trials, counting missing decisions as infinite, and added one second of assumed clock uncertainty. An unbounded radius means there were too few decisions to achieve 95% coverage. For pressure alone the simulated radius was 4.2 s with an instantaneous step to full descent speed. Treat order within that distance of confirmation as unresolved under this setting. Omitting each date group gave 4.1–4.2 s. These are conditional simulation results, with no measured bound on the actual clocks.
+
+## Gradual starts on flat water
+
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3913#issuecomment-8122754383), we changed the speed profile in a post hoc control. From 1 m depth at rest, speed rises linearly to 0.6 m/s over the stated time, then stays there. We integrated speed to depth and ran the same pressure scan. Run `python -I experiments/dive-onset/check.py --ramp` without any recordings.
+
+| Seconds to full speed | First pressure confirmation |
+|---:|---:|
+| 0 | 2.7 s |
+| 2 | 3.8 s |
+| 5 | 6.0 s |
+| 8 | 8.4 s |
+| 10 | None by +10 s |
+
+At constant 0.6 m/s the 1.5 m threshold alone takes 2.5 s, and the trailing median adds 0.2 s on flat water. That explains much of the ordering against a sound placed at +1 s. The 4.2 s radius does not transfer to arbitrary onset profiles. No ramp was fitted to an animal.
 
 ## What breaks the ordering?
 

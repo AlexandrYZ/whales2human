@@ -142,6 +142,18 @@ def controls():
     assert scan(flat+1,None,flat,flat)[0] is None
 
 
+def gradual_controls():
+    """Post hoc speed ramps on noiseless flat traces, pressure gate only."""
+    t = np.maximum(TICK/10, 0)
+    zero = np.zeros_like(t)
+    print("ramp_s pressure_flag_s")
+    for ramp in (0, 2, 5, 8, 10):
+        depth = .6*t if not ramp else .6*np.where(
+            t < ramp, t*t/(2*ramp), t-ramp/2)
+        when = scan(1+depth, zero, zero, zero)[2]
+        print(ramp, when/10 if when != inf else "no flag by +10 s")
+
+
 def q95(x):
     return sorted(x)[ceil(.95*len(x))-1] if x else inf
 
@@ -208,4 +220,8 @@ def audit(folder, parent):
 
 
 if __name__ == "__main__":
-    audit(Path(sys.argv[1]),Path(sys.argv[2]))
+    if sys.argv[1:] == ["--ramp"]:
+        controls()
+        gradual_controls()
+    else:
+        audit(Path(sys.argv[1]),Path(sys.argv[2]))
