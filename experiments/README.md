@@ -1,4 +1,7 @@
 # Reproduce the findings
+
+[T02 · Earlier pulse spacing](../theories/failed/prior-clarity.md#replay) · [Plan](prior-clarity/plan.md). Check 38 S07 clips and 73 S19A paired windows. Expect lower contrast on both channels and zero reversals.
+
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 [T-3343 · Listener sign test under incomplete coverage](listener-sign-coverage/README.md) · [Frozen plan](listener-sign-coverage/plan.md). Exact synthetic replay. Expect 39 recruits for the one-encounter deletion rule at 75% scoreability and a 75% positive-sign alternative.

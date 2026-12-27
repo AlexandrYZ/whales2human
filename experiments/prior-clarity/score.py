@@ -6,7 +6,7 @@ import runpy
 import sys
 from collections import Counter, defaultdict
 from decimal import Decimal as D
-from itertools import accumulate, pairwise
+from itertools import accumulate, combinations, pairwise
 from math import log10
 from pathlib import Path
 from statistics import mean, median
@@ -190,6 +190,12 @@ paired(False)
 paired(True)
 
 
+def offsets(m):
+    return list(range(38400, 57600, 1200)) + [
+        59760 + round((t - m.onset) * 120000) for t in clicks(m)[:3]
+    ]
+
+
 def levels(m, path):
     import wave
     from struct import iter_unpack
@@ -203,9 +209,7 @@ def levels(m, path):
         ) or abs(n - 120000 * (1 + D(table[m.line]["Duration"]))) > 2:
             raise ValueError(path.name)
         channels = zip(*iter_unpack("<hh", f.readframes(n)))
-    starts = list(range(38400, 57600, 1200)) + [
-        59760 + round((t - m.onset) * 120000) for t in clicks(m)[:3]
-    ]
+    starts = offsets(m)
     values = []
     for channel in channels:
         powers = []
@@ -228,8 +232,8 @@ def differences(group, shift):
     labels = [r[1] for r in group]
     shifted = labels[shift:] + labels[:shift]
     return [
-        median(v for v, l in zip(col, shifted) if l)
-        - median(v for v, l in zip(col, shifted) if not l)
+        median(v for v, label in zip(col, shifted) if label)
+        - median(v for v, label in zip(col, shifted) if not label)
         for col in zip(*(row[2] for row in group))
     ]
 
@@ -239,7 +243,12 @@ def show(name, vec):
 
 
 def audio():
-    recs = defaultdict(list)
+    recs, roles = defaultdict(list), defaultdict(list)
+    windows = []
+
+    def role(m):
+        return (m.rec, table[m.line]["Bout"], table[m.line]["Whale"])
+
     rejected = Counter()
     for m, path in inputs(False):
         v = levels(m, path)
@@ -247,8 +256,25 @@ def audio():
         if v is None:
             rejected[prior] += 1
         else:
-            recs[m.rec].append(((m.onset, m.line), prior, v))
+            info = ((m.onset, m.line), prior, v)
+            recs[m.rec].append(info)
+            if role(m) == role(history[m]):
+                roles[role(m)].append(info)
+            windows.append([m.onset * 120000 + t for t in offsets(m)])
+    print(
+        "overlapping clip pairs",
+        sum(
+            any(abs(a - b) < 1200 for a in x for b in y)
+            for x, y in combinations(windows, 2)
+        ),
+    )
     print("rail/zero", rejected, "B1, contrast1, B2, contrast2")
+    summarize(recs)
+    print("post hoc: within local role")
+    summarize(roles)
+
+
+def summarize(recs):
     observed, rotated = {}, []
     for rec, group in sorted(recs.items()):
         group.sort()
@@ -271,7 +297,7 @@ def audio():
     if len(observed) > 1:
         for rec in observed:
             show(
-                "without " + rec,
+                "without " + str(rec),
                 map(mean, zip(*(v for k, v in observed.items() if k != rec))),
             )
 
