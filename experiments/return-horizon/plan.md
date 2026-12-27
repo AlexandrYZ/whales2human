@@ -231,3 +231,27 @@ Compare eligibility independently with the published readers and check
 the fitted forecasts in R. Keep private recordings, intermediate tables
 and the listening key out of the submission. Record any further departures
 from this plan with their reasons.
+
+## Review follow-up, 27 December 2026
+
+After the first public results, [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3814#issuecomment-8123614007)
+independently recovered 923 decisions and the eight three-second Self
+and Activity losses. On a 0.1 s and quarter-weight search, removing
+sw143a clip 7 raised the four-group Self gain to at least 0.0073.
+Our original omission table covered only the May Shape comparison.
+This is a post-score sensitivity check. Keep the full-sample decision.
+
+Remove the clip **only from evaluation**. Leave all five earlier-only
+fits, time boundaries, coverage rules and groups intact. Reoptimize
+against Self and Activity on the exact states, then score each feasible
+rule again after restoring the clip, without changing its weights.
+Also repeat the Self comparison separately after removing each of the
+ten scored S19A dates, each of the 13 May clips with eligible decisions
+(including clip 7), and each of the 52 individual 2016 decisions in
+calendar row order (one-based). The four May clips with no decisions
+have no effect on this fixed table. An omitted early date still trains
+later forecasts here, unlike the three-second refits above. If a
+removal clears 0.005, check it on just the 151 deadlines 0, 0.1, …,
+15 s, still allowing any probability blend and distribution over
+deadlines. This isolates the time restriction. No change to the
+earlier detection, training or stopping rules.
