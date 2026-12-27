@@ -103,7 +103,8 @@ def verify_fit(data, mode):
             high = max(high, np.max(np.abs(deltas[1]-deltas[0])))
             total[~train, i] = deltas[1]
     assert high <= 1e-7
-    print(f'Checked {mode} on {len(data)} returns, max log-p difference {high:.2g}, '
+    label = '250 ms' if mode == run.DELAY else mode
+    print(f'Checked {label} on {len(data)} returns, max log-p difference {high:.2g}, '
           f'gain {np.diff(total).mean():+.8f}')
     return models
 
@@ -144,6 +145,8 @@ def main(root):
                 verify_fit(batch, 'omit')
             verify_fit(batch, run.DELAY)
             verify_fit(batch, 'shift')
+        if not screen:
+            verify_fit(run.design(co, complete_only=True), run.DELAY)
 
 
 if __name__ == '__main__':

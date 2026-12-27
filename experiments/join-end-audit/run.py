@@ -1,6 +1,5 @@
 """T-737 information audit on fixed annotated waits. See plan.md."""
 from bisect import bisect_left
-from collections import defaultdict
 import csv
 from dataclasses import dataclass
 from hashlib import sha256
@@ -106,12 +105,13 @@ def cohort(root, screened=False, verbose=True):
     return waits, sets, history
 
 
-def design(co):
+def design(co, complete_only=False):
     waits, sets, history = co
     # The range search only skips rows having no mark in [t-60,t).
     index = {}
     for tag, (_, rows) in history.items():
-        seq = sorted((r['clicks'] for r in rows), key=lambda c: c[0])
+        seq = sorted((r['clicks'] for r in rows if r['complete'] or not complete_only),
+                     key=lambda c: c[0])
         index[tag] = ([c[0] for c in seq], max((c[-1]-c[0] for c in seq), default=0), seq)
     data = []
     for i, risk, elapsed in sets:
@@ -129,7 +129,11 @@ def design(co):
             age, count = prefix(t, streams)
             cut = [x[:bisect_left(x, t)] for x in streams]
             assert prefix(t, cut) == (age, count) == prefix(t, [x+[t] for x in cut] + [[t]])
-            assert s.strict[-1][0] == int(any(x[0] >= t-U for x in cut))
+            # The last diagnostic restricts only which rows supply ends.
+            # In every arm the cue uses all A onsets, even if incomplete.
+            first = bisect_left(lists['ons'], t-U)
+            last = bisect_left(lists['ons'], t)
+            assert s.strict[-1][0] == int(first < last)
             s.ages.append(age)
             s.older.append(count)
         data.append(s)
@@ -212,6 +216,11 @@ def score(data, mode, models, title):
           f'gain {g.mean():+.8f} equal-day {np.mean(list(per.values())):+.8f} '
           f'win/tie/loss {sum(g>1e-10)}/{sum(abs(g)<=1e-10)}/{sum(g< -1e-10)} '
           f'worst {w.tag} {w.origin}->{w.target} {min(g):+.8f}')
+    if '--cases' in sys.argv and title == 'refit .25':
+        print('case tag origin target cue whole_end prefix_end log_base log_full delta')
+        for s, p, delta in zip(data, scores, g):
+            print('case', s.tag, s.origin, s.target, *s.strict[0][:2], int(s.ages[0] > DELAY),
+                  f'{p[0]:+.10f} {p[1]:+.10f} {delta:+.10f}')
     return g
 
 
@@ -348,12 +357,18 @@ def analyse(data, full=True):
 
 def main(root):
     same_past()
-    data = design(cohort(root))
+    co = cohort(root)
+    data = design(co)
     margin = analyse(data)
     print('\nWithout March 2')
     reduced = analyse([s for s in data if s.date != LARGEST])
     print('\nAdditional duplicate and shared-click screens')
     analyse(design(cohort(root, screened=True)), full=False)
+    print('\nPost hoc: supply provisional ends only from rows classified complete')
+    print('Incomplete A rows:', sum(not r['complete'] for _, rows in co[2].values() for r in rows))
+    restricted = design(co, complete_only=True)
+    changes(restricted)
+    score(restricted, DELAY, folds(restricted, DELAY), 'complete only')
     gate = min(margin, reduced)
     print('Decision:', 'pass' if gate > 1e-9 else 'fail' if gate < -1e-9 else 'inconclusive')
 
