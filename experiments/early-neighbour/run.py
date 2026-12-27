@@ -137,21 +137,23 @@ def compare(raw, stamp, a, x, y, kind, audit=None):
     return ("same", values) if match(t, x) and match(b, y) else ("other", None)
 
 
-def stress(d, stamp, a, rec, train, audit=None):
+def stress(d, stamp, a, rec, train, audit=None, slopes=(None, 0, .002)):
     direct = d[np.isin(d[:, 0], train)]
     up = listen.array(SITE, stamp)["up"]
-    for slope in (None, 0, .002):
+    for slope in slopes:
         sample = direct
         if slope is not None:
             echo = direct[direct[:, 0] >= 60 * a].copy()
-            echo[:, 0] += .25 + slope * (echo[:, 0] - 60 * a)
+            elapsed = echo[:, 0] - 60 * a
+            drift = .002 * np.minimum(elapsed, 60 - elapsed) if slope == "bend" else slope * elapsed
+            echo[:, 0] += .25 + drift
             echo[:, 2:5] = echo[:, 2:5] @ (2 * np.outer(up, up) - np.eye(3))
             sample = np.vstack((direct, echo[echo[:, 0] < int(rec["seconds"])]))
             sample = sample[np.argsort(sample[:, 0], kind="stable")]
         n, _, pairs = detect(sample, stamp, a, audit)
         tracks, rows, _, _ = rebuild(sample, stamp, int(rec["seconds"]), a)
         choice = score.extract(rec, tracks, rows, False, Counter())
-        yield n, len(pairs), choice["a"] if choice else None
+        yield n, pairs, choice["a"] if choice else None
 
 
 def main(path, audit=None):
@@ -179,7 +181,7 @@ def main(path, audit=None):
             if losses:
                 gains[group].append(np.array(losses))
         summary.append((stamp[:8], group, bool(values), all(s == "same" for s in states), ref["y"] is not None))
-        trials = list(stress(d, stamp, a, rec, train, audit))
+        trials = [(n, len(pairs), m) for n, pairs, m in stress(d, stamp, a, rec, train, audit)]
         print("  single", *(f"{n}/{k}/{m if m is not None else '-'}" for n, k, m in trials))
         for kind, (n, k, m) in zip(("alone", "fixed", "drifting"), trials):
             flags[kind, "support"] += n > 0
