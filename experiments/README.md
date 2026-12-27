@@ -1654,6 +1654,8 @@ deletion range −.008908 to .036294, ten reruns and
 `verdict inconclusive`. The two numbers per run are comparison
 count and accuracy gain, expressed as a fraction.
 
+**T-4194 · Bearing calibration across dates** · @eugeneasib with OpenAI Codex · [#4194](https://github.com/DenisSergeevitch/whales2human/pull/4194) · The adaptive rule recovered 64/131 links against 70 at 2.5° and 73 at 7.5°. Substitutions after deletion were 7, 11 and 12 respectively. Each made three intact errors. [Report and replay](bearing-transfer/README.md) · [Plan](bearing-transfer/plan.md) · [Output](bearing-transfer/result.txt).
+
 ## T-3427 · Three-dimensional AR40 check close to AMAR705
 
 [Reproduction and credits](ble-close-approach/README.md) · [Plan](ble-close-approach/plan.md). Over 59 blocks the 3D median error was 1.69° for the anchored projection and 4.99° for the ship shift. The 3° margin held at 7 s but failed at 17 s.
@@ -62209,6 +62211,15 @@ python3 -W error -B experiments/slow_cue_forecast_check.py "$D" /tmp/slow-cue-fo
 ```
 
 Expect 354 training and 666 test cases, 53 test weeks; 24.707% vs 24.534% MAE, +0.173 points, failure. All 199 placebo gains and 300 synthetic decisions independently reproduced, 0/20/99 plants pass by effect level. Cutoff guard alters 921 of 1,020 targets without changing any selected case or feature. Small platform round-off allowed.
+
+## T-3760 · Within-type tempo changes
+
+[Result and replay](../theories/current/stretch-change.md#replay) · [Plan](stretch-change/plan.md) · [Date scores and misses](stretch-change/results.txt). From the repository root with the pinned S19A table under `$D`, expect 403 returns on 14 dates and fresh, older and repeat errors 31.4682, 33.1260 and 30.2598.
+
+```sh
+python3 -I experiments/stretch-change/score.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/stretch-change/recount.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
 
 ## T-2861 Opposite-sign tempo calibration
 
