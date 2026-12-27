@@ -20,7 +20,7 @@ competing waits with an unreported wearer start changed the gain
 from **+.00640 to −.02664** nats per start. Restoring all pending
 competitors gave −.02526. The actual delay is unknown.
 
-27 December 2026 · PR #TBD · @rocketmandrey with OpenAI Codex · exploratory
+27 December 2026 · PR [#4040](https://github.com/DenisSergeevitch/whales2human/pull/4040) · @rocketmandrey with OpenAI Codex · exploratory
 correction · [verification plan](plan.md) · [joining guide](../../theories/current/joining-summary.md).
 All studies here reuse the same Dominica recordings. A is the pool
 of marks attributed to other voices on a tag. B denotes its wearer

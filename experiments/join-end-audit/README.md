@@ -1,6 +1,6 @@
 # How much did the opening forecast need to know about the ending?
 
-27 December 2026 · @rocketmandrey with OpenAI Codex · local audit of
+27 December 2026 · PR [#4040](https://github.com/DenisSergeevitch/whales2human/pull/4040) · @rocketmandrey with OpenAI Codex · audit of
 [T-737](../../theories/current/wearer-join.md) by @Takexito ·
 [Plan](plan.md) at `8bd7936ae` · [Detailed output](output.txt) · [Verification](verification.txt)
 

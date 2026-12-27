@@ -20,7 +20,7 @@ smoothing left 13.38% saved against zero, compared with 13.90%
 on the same 103 occasions. Its calibration and track assignments
 differ from the original ones.
 
-27 December 2026 · @rocketmandrey with OpenAI Codex · exploratory
+27 December 2026 · PR [#4040](https://github.com/DenisSergeevitch/whales2human/pull/4040) · @rocketmandrey with OpenAI Codex · exploratory
 correction · [plan](plan.md) `d5bf6589a` before splitting the rows.
 [Original work](https://github.com/DenisSergeevitch/whales2human/pull/3175)
 and table by @abarsegov. All observations reused. No new tracking.

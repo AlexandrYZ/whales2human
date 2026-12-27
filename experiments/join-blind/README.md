@@ -1,6 +1,6 @@
 # The recent restart mattered less once the wearer's label arrived late
 
-27 December 2026 · @rocketmandrey with OpenAI Codex · local exploratory
+27 December 2026 · PR [#4040](https://github.com/DenisSergeevitch/whales2human/pull/4040) · @rocketmandrey with OpenAI Codex · exploratory
 audit of [T-737](../../theories/current/wearer-join.md) and the
 [all-click follow-up](../join-eligibility/README.md).
 [Plan](plan.md) at cf3faeacc · [Scores](output.txt) · [Checks](verification.txt)

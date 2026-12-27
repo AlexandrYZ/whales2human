@@ -1,6 +1,6 @@
 # Does the opening gain require choosing the waits in hindsight?
 
-27 December 2026 · @rocketmandrey with OpenAI Codex · exploratory local audit
+27 December 2026 · PR [#4040](https://github.com/DenisSergeevitch/whales2human/pull/4040) · @rocketmandrey with OpenAI Codex · exploratory audit
 of [T-737](../../theories/current/wearer-join.md) · [Plan](plan.md)
 at `ede8f9502` · [Replay output](output.txt) · [Checks](verification.txt)
 

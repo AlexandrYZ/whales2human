@@ -7,7 +7,7 @@ against zero velocity, compared with **13.90%** using the full
 tracks on the same 103 occasions. The common course survives the
 [planned test](plan.md). Whether a newcomer follows a hunter remains open.
 
-27 December 2026 · @rocketmandrey with OpenAI Codex · exploratory
+27 December 2026 · PR [#4040](https://github.com/DenisSergeevitch/whales2human/pull/4040) · @rocketmandrey with OpenAI Codex · exploratory
 audit of [T-3175](../../discoveries/newcomer-course.md#what-the-earlier-window-shows)
 by @abarsegov. Plan `66ff28107` before opening the detection tables.
 [Coverage](counts.txt) recorded at `72af71d59` before scoring.
