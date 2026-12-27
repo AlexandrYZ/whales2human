@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4069 · Post-buzz vs. pre-buzz reliable RC train duration in S299R](s299r-post-buzz-rc-duration-vs-pre-buzz.md) | `P1` (`10` d, `12` whales, `495` obs): `+0.1749` (`p = 0.32422`, CI `[-0.1659, +0.4437]`); guards `G1` `+0.3617` (`p = 0.00781`), `G2` `+0.3332` (`p = 0.03906`), `G3` `+0.1723` (`p = 0.33008`), `G4` `+0.1393` (`p = 0.35742`) (`NOT_SUPPORTED`). | Requires a reliable `RC` train within `60 s` on both sides of a buzz (excluding dive-ending buzzes), and all whales are Norwegian males (`S299R`). Next: Compare post-buzz vs. pre-buzz search-train durations on pelagic multi-region DTAGs with continuous dive-phase labels. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |

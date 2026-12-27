@@ -6654,3 +6654,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
+
+2026-12-27 · @kviz781 · [#4069](https://github.com/DenisSergeevitch/whales2human/pull/4069) · No discovery changed and the progress bar is unchanged. [T-4069 · Post-buzz vs. pre-buzz reliable RC train duration in S299R](theories/failed/s299r-post-buzz-rc-duration-vs-pre-buzz.md): `NOT_SUPPORTED` (`P1` `+0.1749`, exact `p_day = 0.32422`, `10` day-clusters; stdlib `check.py` max diff `5.551e-17`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
