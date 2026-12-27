@@ -103,6 +103,9 @@ def copies_section(cop: dict) -> list[str]:
                     f"{fmt_signed(s['delta_mae'])} {fmt_ci(s['delta_mae_ci95'])} | {fmt_signed(s['beta'])} {fmt_ci(s['beta_ci95'])} |"
                 )
     early = read["once"]["subsets"]["S01_NAMED_2005_2012"]
+    lost, april = ([cop["s19a_dates"][k][d] for k in ("once", "whole_list")] for d in ("2014-04-29", "2015-04-01"))
+    tempo = [read[k]["subsets"]["S19A_FOCAL_BY_IDN_TYPE"] for k in ("once", "whole_list")]
+    assert april[0]["scored"] == april[1]["scored"] and lost[1]["scored"] == 0 and lost[0]["gain"] > tempo[0]["delta_mae"]
     lines += [
         "",
         "In every row `p_null` is 0.0050, the smallest value that 199 shuffles can give. `S19A_FOCAL_NO_SW133B` equals the first subset in each reading. "
@@ -118,10 +121,18 @@ def copies_section(cop: dict) -> list[str]:
         "@aklto [had found](cross-view-callers.md) such codas in `S19A`. So a copy never stood twice for the same whale. "
         "Leaving out both rows changes little. The clan subsets do not look at the whale, so there the "
         f"{read['published']['subsets']['S01_EC1_BY_TYPE']['rows'] - read['once']['subsets']['S01_EC1_BY_TYPE']['rows']} repeats did count twice.",
-        "- **The larger gains under \"whole list\" are no better result.** That reading also drops codas that stood once, and with them the date 29 April 2014.",
-        "- **Why so little moves.** The two rows of a pair have the same date. A copy was never used to forecast its twin, and every date counts the same.",
+        "- **The larger gain under \"whole list\" is no better forecast.** That reading also drops codas that stood once. "
+        f"In `S19A` the error with the opening tempo stays the same ({fmt_unsigned(tempo[0]['mae_1'], 4)} and {fmt_unsigned(tempo[1]['mae_1'], 4)}), "
+        f"but the plain average gets worse ({fmt_unsigned(tempo[0]['mae_0'], 4)} to {fmt_unsigned(tempo[1]['mae_0'], 4)}). "
+        f"Most of the rise comes from one date, 1 April 2015: {fmt_signed(april[0]['gain'], 3)} becomes {fmt_signed(april[1]['gain'], 3)} on the same {april[1]['scored']} codas. "
+        "For 13 of them the average now rests on 2 codas instead of 19, because 17 codas of 29 April 2014 are gone. "
+        f"That date keeps {lost[1]['rows']} of its {lost[0]['rows']} rows, but none of them can be scored any more. "
+        "Its own gain was above the mean, so not scoring it lowers the gain.",
+        "- **Why so little moves.** The two rows of a pair have the same date, so a copy was never used to forecast its twin. "
+        "In the gain every date counts the same, however many rows it has. The slope pools all rows, so there copies do add weight.",
         f"- **2005 to 2012.** {early['dates_won']} of {early['dates_scored']} dates gain, and {early['cells_positive']} of {early['cells']} cells with 10 or more codas "
-        f"slope upward. The slope is lower than in the full subsets. No date is shared with `S19A`, but the place is the same and {one['whales_in_both']} of the "
+        f"slope upward. With the last gaps shuffled the gain still averages {fmt_signed(early['null_mean'], 4)}, "
+        f"so about {fmt_signed(early['delta_mae'] - early['null_mean'], 3)} of it goes beyond the shuffle. The slope is lower than in the full subsets. No date is shared with `S19A`, but the place is the same and {one['whales_in_both']} of the "
         f"{one['whales_s01_2005_2012']} whales also occur in `S19A`. We chose this split knowing the result, so it is support from older recordings and not a planned test.",
         "- **Not covered.** The list reaches only the tags of 2014 to 2016. For the older rows we have no clock times, so repeats among them cannot be checked this way.",
         "",
@@ -356,7 +367,7 @@ def render(res: dict, cop: dict) -> str:
         "**Counterexample note:** In `S19A_FOCAL_BY_IDN_TYPE`, the steepest negative slopes occur in `5R1` cells "
         "(`5720|5R1`, `5987|5R1`, `5560|5R1`), whereas `1+1+3` cells show consistently strong positive slopes "
         "(`+0.45` to `+1.73`). Similar type-specific heterogeneity appears in `S01_NAMED_BY_IDN_TYPE` (`36/47` cells "
-        "positive; `11/47` negative). Thus, the pooled `beta ≈ 0.56–0.61` is an average over genuinely heterogeneous "
+        "positive; `11/47` negative). Thus, the pooled `beta ≈ 0.55–0.61` is an average over genuinely heterogeneous "
         "coda-type and individual slopes, not a universal constant."
     )
     lines.append("")
@@ -391,7 +402,7 @@ def render(res: dict, cop: dict) -> str:
         "the adjacent penultimate gap `ICI_{m-1}`, (c) conditioning on matched `(IDN, coda_type)` within identified single "
         "whales, and (d) guarding against date clustering and, in `S19A` only, against cross-tag duplicates (*corrected 27 December 2026*: "
         "the first version claimed this for both tables, [section 7](#7-codas-recorded-by-two-tags-counted-once-27-december-2026) now does it for `S01` too), opening tempo positively predicts the "
-        "closing gap out-of-sample across held-out dates in both Dominica catalogues (`beta ≈ 0.56–0.61`, `p_null = 0.0050`)."
+        "closing gap out-of-sample across held-out dates in both Dominica catalogues (`beta ≈ 0.55–0.61`, `p_null = 0.0050`)."
     )
     lines.append(
         "2. **What it does NOT establish:** Because `m = nClicks − 1` and coda types are known only after the coda ends, "

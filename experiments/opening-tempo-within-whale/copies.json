@@ -28,11 +28,35 @@
  "one_body": {
   "s19a_rows": 1288,
   "same_coda_and_whale_in_s01_named": 1220,
-  "s01_named_rows_2014_2016": 1276,
   "s01_named_rows_2005_2012": 1506,
-  "whales_s19a": 14,
   "whales_s01_2005_2012": 24,
   "whales_in_both": 7
+ },
+ "s19a_dates": {
+  "once": {
+   "2014-04-29": {
+    "rows": 74,
+    "scored": 17,
+    "gain": 0.091642
+   },
+   "2015-04-01": {
+    "rows": 96,
+    "scored": 48,
+    "gain": 0.002139
+   }
+  },
+  "whole_list": {
+   "2014-04-29": {
+    "rows": 57,
+    "scored": 0,
+    "gain": null
+   },
+   "2015-04-01": {
+    "rows": 65,
+    "scored": 48,
+    "gain": 0.051482
+   }
+  }
  },
  "readings": {
   "published": {

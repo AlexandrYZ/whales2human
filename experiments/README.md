@@ -63294,7 +63294,7 @@ python3 -I experiments/opening-tempo-within-whale/render_report.py
 git diff --exit-code experiments/opening-tempo-within-whale/copies.json theories/current/opening-tempo-within-whale.md
 ```
 
-Expect `REPLICATED_BOTH` three times, `S01_NAMED_BY_IDN_TYPE` under `once` with 2,732 rows and a gain of +0.043422, `CHECK PASS` with 253 values, and no difference at the end.
+Expect `REPLICATED_BOTH` three times, `S01_NAMED_BY_IDN_TYPE` under `once` with 2,732 rows and a gain of +0.043422, `CHECK PASS` with 292 values, and no difference at the end.
 
 ## T-3170 Who makes the rows that look like codas
 

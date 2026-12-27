@@ -17,32 +17,32 @@ import coda_pairs  # noqa: E402
 import score  # noqa: E402
 
 LAST_EARLY_YEAR = "2012"
+DATES = "2014-04-29", "2015-04-01"  # looked at after the score: what moves the gain of `whole_list` in S19A
 
 
 def line(row):
     return row.row_idx + 1  # the list counts the header as line 1
 
 
+def pairs_here(rows, table):
+    """The pairs of the list with both rows among these"""
+    here = {line(r) for r in rows}
+    return [p for p in coda_pairs.listed(table) if {p["line"], p["other_line"]} <= here]
+
+
 def leave_out(rows, table, reading, both=False):
     """The rows without copies. `once`: only pairs with both rows here. `whole_list`: every pair of the list"""
-    here = {line(r) for r in rows}
-    pairs = [
-        p
-        for p in coda_pairs.listed(table)
-        if reading == "whole_list" or (p["line"] in here and p["other_line"] in here)
-    ]
+    pairs = pairs_here(rows, table) if reading == "once" else coda_pairs.listed(table)
     out = {n for p in pairs for n in ((p["line"], p["other_line"]) if both else (coda_pairs.behind(p),))}
     return [r for r in rows if line(r) not in out]
 
 
-def choose(reading, s19a, s19a_no133b, s01):
+def choose(reading, s19a, s01):
     """The rows of every subset under one reading"""
     if reading == "published":
         one, both, _ = score.dedup_s19a_cross_tag(s19a)
-        no133b = score.dedup_s19a_cross_tag(s19a_no133b)[0]
     else:
         one, both = (leave_out(s19a, "S19A", reading, b) for b in (False, True))
-        no133b = leave_out(s19a_no133b, "S19A", reading)
     named = [r for r in s01 if r.idn > 0]
     clans = {c: [r for r in s01 if r.clan == c] for c in ("EC1", "EC2")}
     if reading != "published":
@@ -52,7 +52,7 @@ def choose(reading, s19a, s19a_no133b, s01):
     subsets = {
         "S19A_FOCAL_BY_IDN_TYPE": [r for r in one if r.idn > 0],
         "S19A_FOCAL_DROP_BOTH_DUPS": [r for r in both if r.idn > 0],
-        "S19A_FOCAL_NO_SW133B": [r for r in no133b if r.idn > 0],
+        "S19A_FOCAL_NO_SW133B": [r for r in one if r.idn > 0 and r.tag.lower() != "sw133b"],  # no such row is the wearer's
         "S01_NAMED_BY_IDN_TYPE": named,
         "S01_EC1_BY_TYPE": clans["EC1"],
         "S01_EC2_BY_TYPE": clans["EC2"],
@@ -93,15 +93,21 @@ def main():
             raise SystemExit(f"{path.name} is not the pinned version of {key}")
 
     s19a = score.load_s19a(args.s19a_csv)[0]
-    s19a_no133b = score.load_s19a(args.s19a_csv, exclude_tag_lower="sw133b")[0]
     s01 = score.load_s01(args.s01_csv)[0]
     old = json.loads((HERE / "results.json").read_text(encoding="utf-8"))["subsets"]
 
-    readings = {}
+    readings, by_date = {}, {}
     for reading in ("published", "once", "whole_list"):
         full = {}
-        for name, rows in choose(reading, s19a, s19a_no133b, s01).items():
+        for name, rows in choose(reading, s19a, s01).items():
             cell = (lambda r: r.coda_type) if name.endswith("_BY_TYPE") else (lambda r: f"{r.idn}|{r.coda_type}")
+            if name == "S19A_FOCAL_BY_IDN_TYPE" and reading != "published":
+                days = score.evaluate_lodo([(r.date, cell(r), r.x_open, r.y_close) for r in rows])["per_date"]
+                days = {q["date"]: (q["n_scored"], round(q["delta_mae"], 6)) for q in days}
+                by_date[reading] = {
+                    d: dict(zip(("rows", "scored", "gain"), (sum(r.date == d for r in rows), *days.get(d, (0, None)))))
+                    for d in DATES
+                }
             full[name] = score.analyze_subset(name, "", "", "", rows, cell)
             if reading == "published" and name in old:  # the frozen scorer still gives the published numbers
                 for key in ("n_rows", "lodo_delta_mae", "pooled_beta"):
@@ -130,7 +136,7 @@ def main():
             },
         }
 
-    subsets = choose("published", s19a, s19a_no133b, s01)
+    subsets = choose("published", s19a, s01)
     named = subsets["S01_NAMED_BY_IDN_TYPE"]
     counts = {}
     for name, table, rows in (
@@ -140,7 +146,7 @@ def main():
         ("S01_EC2_BY_TYPE", "DominicaCodas", subsets["S01_EC2_BY_TYPE"]),
     ):
         whale = {line(r): r.idn for r in rows}
-        pairs = [p for p in coda_pairs.listed(table) if p["line"] in whale and p["other_line"] in whale]
+        pairs = pairs_here(rows, table)
         counts[name] = {
             "rows": len(rows),
             "to_leave_out_by_the_list": len(coda_pairs.second(table) & set(whale)),
@@ -153,12 +159,11 @@ def main():
         "one_body": {
             "s19a_rows": len(s19a_rows),
             "same_coda_and_whale_in_s01_named": shared_rows(args.s19a_csv, args.s01_csv, s19a_rows, named),
-            "s01_named_rows_2014_2016": sum(r.date[:4] > LAST_EARLY_YEAR for r in named),
             "s01_named_rows_2005_2012": sum(r.date[:4] <= LAST_EARLY_YEAR for r in named),
-            "whales_s19a": len({r.idn for r in s19a_rows}),
             "whales_s01_2005_2012": len({r.idn for r in named if r.date[:4] <= LAST_EARLY_YEAR}),
             "whales_in_both": len({r.idn for r in s19a_rows} & {r.idn for r in named if r.date[:4] <= LAST_EARLY_YEAR}),
         },
+        "s19a_dates": by_date,
         "readings": readings,
     }
     args.out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
