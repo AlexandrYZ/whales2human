@@ -59232,6 +59232,15 @@ python -I experiments/recheck-slow-click-mask/check.py
 
 Expect the original off-mask excess +0.272817, and on the same 15,704 focal intervals +0.262868 before and +0.384280 after screening the references. The independent recount verifies the shared paired difference −0.121412 and its week SE 0.071360.
 
+## T-2827 hunting phase after a blank second
+
+[Plan and input hashes](slow-phase/plan.md) · [Results](slow-phase/README.md) · [Expected output](slow-phase/output.txt). Python 3.11+ standard library with the three checked-in T-2827 timing exports. Both programs find 162 matches, 110 complete triples in each arm on common support and −1.3211 ms paired gain. The planted shift gives +0.0790 ms.
+
+```sh
+python3 -I experiments/slow-phase/score.py
+python3 -I experiments/slow-phase/check.py
+```
+
 ## T-2827 detection loss by slow-tick provenance
 
 [#3218](https://github.com/DenisSergeevitch/whales2human/pull/3218) · [Result](../theories/current/slow-click-beat.md#does-the-detection-loss-depend-on-which-slow-ticks-are-backed-by-marks) · [Plan](recheck-slow-click-recorder-loss/plan.md) · [Expected output](recheck-slow-click-recorder-loss/score.json)
