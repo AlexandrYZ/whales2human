@@ -133,3 +133,11 @@ Written 27 December 2026, 16:21 UTC. The first half above is unchanged.
 ## If it holds
 
 It says that whales heard at once off Canada tend to go one way, as off the eastern United States. It does not say that they follow each other, and nothing about a single click.
+
+## Added 16:24 UTC, while the first weeks of 2024 are being read
+
+No count and no drift of 2024 has been seen. One more check without a vote, made on the development half:
+
+- **Do two whales tremble together?** ([`jitter.py`](jitter.py)) The steady drift and bend are taken out of each track. What is left are steps of 0.1 to 0.2 degrees from one half minute to the next. A frame that shakes or water that bends the sound would give them to two whales at once. At Barkley in 2021 they share nothing: correlation +0.001 (-0.052 to +0.030), 195 pairs ([output](jitter-development.txt)). A common trembling of 0.1 degrees, planted, gives +0.18, one of 0.05 gives +0.06, which this check could just miss.
+- The same is given for each place of 2024. **If the correlation is clearly above 0 at a place** (whole dates drawn again, 2.5% end above 0), the text says that there the picture moves, and the score is given also without that place.
+- It does not see a turn or a bend that goes on evenly for ten minutes. For that there are the compasses and the whales on opposite sides.
