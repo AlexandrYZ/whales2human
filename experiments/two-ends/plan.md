@@ -35,3 +35,15 @@ Without a vote: the published rule, the 518 pairs within reach, the simple bound
 - 46 days are worth 3.9 equal ones, because two days in September 2018 hold most of the whales. Intervals from so few are too narrow. They are given as in the first plan and not better.
 - A track that jumps from one whale to another, or a place more than 300 m wrong, can still pass.
 - Likeness of depth is a shared situation. Nothing here shows that a whale listens.
+
+## Outcome of the first score, 08:05 UTC
+
+**Stands by the rule above** ([output](score.txt)): likeness +0.27 (0.18 to 0.40), +0.28 (0.11 to 0.44) and +0.22 (0.15 to 0.45), forecast +11.5% (2.6 to 19.8) on 582 later whales. **But the rule itself does not keep its word.** [`one_whale.py`](one_whale.py), written after the score, cuts a silence out of single tracks and asks the rule whether the two parts are one whale. In the test seasons it says two in **9.8%** of 674 tracks with 1 to 2 minutes cut out, 5.9% with 2 to 4 and 4.6% with 4 to 8 ([output](one-whale.txt)). All of these are farther than 2 km away, where distances jump. Nearer it never errs, in 338 tracks. In the development seasons it errs in 1.5% and less.
+
+# Second step, written 08:07 UTC before its score
+
+- **Spare way by distance:** what calls one whale two in 1% of single tracks. Nearer than 2 km 300 m, up to 2.5 km 450, up to 3 km 1,100, up to 3.5 km 1,650, up to 4 km 2,000 m in the test seasons. In the development seasons 300, 300, 400, 400 and 650 m. The larger of the two whales' counts. Taken from tracks alone, no depth of another whale was looked at.
+- Left are 1,437 pairs, 380 later whales on 36 days worth 3.2 equal ones ([counts](sure-count.txt)).
+- The same four scores and the same verdict. **It is a weak test:** with a likeness of 0.62 all four hold in 32% of draws, with 0.35 in 6%, with none in 0 of 200 ([output](sure-power.txt)). So if it does not stand, that is no sign of absence, and the page will say *not decided*, not *gone*. The first score had been seen, also that it weakens with 600 and 1,000 m to spare.
+- **Without a vote, because the question arose there:** the same four on the development seasons, 1,005 later whales on 56 days worth 22.7 equal ones. The multiple of their forecast is learned on the test seasons then.
+- **Without a vote:** how many returning whales could be among the pairs of the first score at most, if every pair that fails the rule were one whale, and what is left if the pairs nearest to the limit are taken for them.
