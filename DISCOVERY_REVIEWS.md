@@ -4,6 +4,8 @@
 
 2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. [Late queries](experiments/nor-control/coverage.md) lacked documented overlap. No caller assigned.
 
+2026-12-27 · @weals-theater with OpenAI Codex · [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) · No discovery changed. [T-3794](theories/failed/moving-bottom.md) reproduces the [T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412) counts. Motion can fool the disjoint estimator on controlled inputs with assigned onsets. No field misclassification or progress change.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
@@ -5158,6 +5160,8 @@ Reviewed 2026-12-25 in [#3054](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-20 in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155), author @siriusfreak. No discovery changed. A [dive-anchored count](theories/failed/dive-anchored.md) found no more voices before dives than at matched surface time.*
 
 2026-12-22 · [#1705](https://github.com/DenisSergeevitch/whales2human/pull/1705) · No discovery changed and the progress bar is unchanged. The lead of the heard coda in [T-865](theories/current/lead-placebo.md), an exploratory result outside the discovery table, is [fragile](theories/current/lead-placebo-interval.md): its range widens from 1.12–2.19 to a sensitivity range of 1.02–2.39, which is not calibrated to 95%. The frozen verdict is kept as scored.
+
+2026-12-27 · @weals-theater with OpenAI Codex · [#3792](https://github.com/DenisSergeevitch/whales2human/pull/3792) · No discovery changed. [T-3792](theories/current/mirrored-risk.md) shows why a lead over a future cue can survive time reversal. The timing association stands. This is a check of a comparison on reused dates, with no new listener forecast.
 2026-12-23 · [#1824](https://github.com/DenisSergeevitch/whales2human/pull/1824) · No discovery changed. [Two starts before the wearer joins](theories/failed/two-before.md) excludes a simple surface return under stated budgets, but two outside callers remain unassigned on one reused date.
 
 *Reviewed 2026-12-23 in [#1797](https://github.com/DenisSergeevitch/whales2human/pull/1797). No discovery changed. The [Off-beat audit](theories/failed/off-beat-audit.md) found no extra timing gain beyond recent activity. Its masking comparison covered none of the exposed events. The reused dates leave listener direction open and the progress bar unchanged.*
