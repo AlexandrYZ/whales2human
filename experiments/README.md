@@ -9206,6 +9206,12 @@ change counts, then use a past-only count with S06 movement and S19A
 checks. The [independent calculation](extra-click/check.py) should
 recover all 232 scored and 58 withheld decisions.
 
+[T-392 · B’s own deadline](../theories/current/extra-deadline.md#replay-and-limits)
+· [Plan](extra-deadline/plan.md). With the pinned S19A CSV,
+`python3 -I experiments/extra-deadline/score.py CSV --rows` and
+`python3 -I experiments/extra-deadline/check.py CSV` give 1/12 late
+versus 81/427 and Brier .133955 rising to .134413.
+
 ## T-1217 · Opening change and vertical speed
 
 [Evidence](../theories/failed/opening-vertical-speed.md) · [Plan](opening-vertical-speed-plan.md) · [Dates](opening-vertical-speed.csv) · [Replay](opening-vertical-speed.py)

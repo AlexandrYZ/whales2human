@@ -6051,3 +6051,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
+2026-12-27 · @ormeilu · [#3731](https://github.com/DenisSergeevitch/whales2human/pull/3731) · No discovery changed. [T-392](theories/current/extra-deadline.md) found one late return in 12 warnings on reused recordings. Five groups had both conditions, below the planned six. Listener stays open.
