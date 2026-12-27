@@ -4,20 +4,37 @@
 
 2026-12-26 · @SeiOkami with Codex · [#3241](https://github.com/DenisSergeevitch/whales2human/pull/3241) · [T-1889](../../theories/current/double-jolt.md) · [Frozen plan](plan.md) · [Implementation](implementation.md)
 
-## Coverage and controls
+## Real double gaps
 
-| Spent date | Double gaps on A | B coverage missing | Covered, no unique flank link | Linked | Bridge | Displaced middle hits / shifts | Known calibration centres |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2014-04-29 | 3 | 1 | 2 | 0 | 0 | 0/0 | 794 |
-| 2015-03-02 | 12 | 0 | 12 | 0 | 0 | 0/0 | 675 |
-| 2015-03-19 | 4 | 2 | 2 | 0 | 0 | 0/0 | 0 |
-| 2015-03-31 | 8 | 1 | 6 | 1 | 1 | 0/8 | 794 |
-| 2015-04-01 | 10 | 2 | 6 | 2 | 1 | 0/16 | 868 |
-| Total | 37 | 6 | 28 | 3 | 2 | 0/24 | 3,131 |
+The post hoc review expands the reporting of the same score on the five previously used dates. The [frozen plan](plan.md), masks, link criteria and decision thresholds are unchanged. All 37 candidates passed the A coverage mask. The three linked gaps all had eight usable shifts.
+
+| Spent date | Double gaps on A | B coverage missing | Covered, no flank link | Unique flank link | Linked, empty B middle | Linked, off-pace B mark | Linked, bridge | Displaced hits / usable shifts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-29 | 3 | 1 | 2 | 0 | 0 | 0 | 0 | 0/0 |
+| 2015-03-02 | 12 | 0 | 12 | 0 | 0 | 0 | 0 | 0/0 |
+| 2015-03-19 | 4 | 2 | 2 | 0 | 0 | 0 | 0 | 0/0 |
+| 2015-03-31 | 8 | 1 | 6 | 1 | 0 | 0 | 1 | 0/8 |
+| 2015-04-01 | 10 | 2 | 6 | 2 | 0 | 1 | 1 | 0/16 |
+| Total | 37 | 6 | 28 | 3 | 0 | 1 | 2 | 0/24 |
+
+There were zero ambiguous flank links and zero duplicate real candidates. Only a unique pair of flank blocks defines the B interval in which an empty middle could be counted. None of the three linked real intervals had an empty B middle.
 
 The matched average contrast was +75 percentage points when each contributing date counted alike. Leaving out either gave +50 or +100 points. Pooling the two neighbouring dates gave +66.7 points in a single group. The shifts reuse the same three opportunities. They do not supply 24 independent tests. The minimum of three real bridges was unmet, as was the 20-opportunity threshold for retiring the prediction. The broader prediction remains unresolved. The preregistered gate for measuring motion stayed closed and no acceleration outcome was read.
 
-The shared-train calibration passed within selected catalogue overlap. There were 124,811 directional candidate windows. The wear and pressure masks excluded 560 on A and 28,219 more on B. Another 92,895 had no link and four had ambiguous links. Two linked candidates had no labelable centre. The remaining 3,131 known centres were all recovered when hidden only on A, against 0/3,131 when hidden on both views. No flank link changed after double deletion. The displaced middles passed on 1,122/24,860 shifts, or 4.51% averaging within each centre first. Omitting any one contributing date left 100% single-view recovery, zero double-deletion recovery and 4.34–4.66% displaced positives. Pooling 31 March/1 April and omitting that group left 1,469 centres and 4.48% displaced positives.
+## Calibration before and after selecting known centres
+
+The starting population is directional nine-mark windows with regular flanks and a marked A centre that splits the interval into two beats. Each row accounts for all starting windows with mutually exclusive losses through centre selection. A known centre requires a unique link and a paced B middle aligned with the A centre under the median flank delay. The stricter full delay envelope is applied when scoring recovery.
+
+| Spent date | Starting windows | A mask failed | B mask failed after A passed | No link with both masks passed | Ambiguous links | Unique link without a labelable centre | Known centres | Recovered after A-only deletion | Recovered after both deletions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-29 | 29,403 | 217 | 4,615 | 23,777 | 0 | 0 | 794 | 794 | 0 |
+| 2015-03-02 | 23,479 | 173 | 4,197 | 18,430 | 4 | 0 | 675 | 675 | 0 |
+| 2015-03-19 | 19,991 | 9 | 11,015 | 8,967 | 0 | 0 | 0 | 0 | 0 |
+| 2015-03-31 | 25,381 | 0 | 3,815 | 20,771 | 0 | 1 | 794 | 794 | 0 |
+| 2015-04-01 | 26,557 | 161 | 4,577 | 20,950 | 0 | 1 | 868 | 868 | 0 |
+| Total | 124,811 | 560 | 28,219 | 92,895 | 4 | 2 | 3,131 | 3,131 | 0 |
+
+Both masks passed for 96,032 windows. Only 3,133 had a unique flank link, and 3,131 had a known centre on both tags (2.51% of starting windows). In that selected panel, A-only deletion recovered 3,131/3,131, and deleting the B centre as well yielded 0/3,131 recoveries. All 3,131 retained the same linked flanks after double deletion. Every selected centre had at least four usable shifts. The displaced middles passed on 1,122/24,860 shifts, or 4.51% averaging within each centre first. Omitting any one contributing date left 100% single-view recovery, zero double-deletion recovery and 4.34–4.66% displaced positives. Pooling 31 March/1 April and omitting that group left 1,469 centres and 4.48% displaced positives.
 
 A bridge supports continuity of a labelled train under the two-flank and clock assumptions. The unsuccessful gap on 1 April had a candidate middle outside the required beat spacing. The remainder are unobserved for this comparison. A different emitter, an echo or label artefacts may still mimic a middle, and the catalogue does not establish audibility or receipt by either animal. There is no estimate of how often all emitted search clicks were recovered. For a listener test, mark direct arrivals in synchronized waveforms independently of movement and establish the emitter before timing any response.
 
@@ -30,4 +47,8 @@ python -I -X utf8 experiments/recheck-shared-search-gap/score.py CLALL WEAR S06_
 python -I -X utf8 experiments/recheck-shared-search-gap/check.py CLALL WEAR S06_DIR S06_SECOND_DIR --compare PRIVATE_CASES.json
 ```
 
-The second program rebuilt the complete candidate list, both flanks, the decision for each middle, the planted controls and every shift vote from the original inputs. Both replays agreed on every case and all summaries. The private case list includes failures, ambiguous cases and uncovered candidates, located by zero-based sorted mark rank and direction. No source rows, absolute times or sensor traces are published.
+### Independent recount
+
+Both commands were rerun for the review using the same pinned inputs. The [checker](check.py) shares input parsing and summary formatting with the [scorer](score.py). It independently rebuilds the full candidate list with scalar pace tests, checks the pressure samples directly and uses a separate flank walk. It compares coverage, links, middle decisions, deletion outcomes and shift votes for every case.
+
+The expected checker message is `Independent case comparison matched.` The replay matched all 37 real rows and 124,811 directional calibration rows, including every preselection loss in the tables above. It reproduced two real bridges, one linked off-pace middle, zero linked empty middles and zero hits in 24 real shifts. The calibration passed within the known-centre panel and the planned direct gate stayed closed. The two programs check reproducibility on the same encounters. The private case list includes failures, ambiguous cases and uncovered candidates, located by zero-based sorted mark rank and direction. Only aggregate results and methods are published.
