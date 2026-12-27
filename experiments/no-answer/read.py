@@ -5,8 +5,10 @@
                                                                 Then the same by the earlier rules, which set nothing aside and count any flagged value of the command
 
 DECIDED.csv comes from `sort.py decide`. read.csv has a row for each command that the first tables flag (set `flagged`), for each of the 60 others that were drawn
-(`drawn`), and for each other command with a published yes that depends on who answered whom (`yes`, only for claims.py). yes.csv names the values that the first
-lines of the pages quote for a yes about two whales. Three of its rows turned out to be about one whale (read.csv) and count for nothing. The columns of read.csv:
+(`drawn`), and for each other command with a published yes that depends on who answered whom (`yes`, only for claims.py). Four more commands stopped on every table of
+other exchanges until a moved call got the day of its new place. They came after the draw and are not flagged, so all four are read (`new`). yes.csv names the values
+that the first lines of the pages quote for a yes about two whales. Three of its rows turned out to be about one whale (read.csv) and count for nothing. The columns
+of read.csv:
 
   about      what its values are about
   but        patterns for the lines that are about something else, `pattern => class`. A pattern is looked for in "NUMBER PLACE | LINE".
@@ -95,10 +97,10 @@ def check(path):
     read, found = load(path)
     wrong = []
     flagged = {k for k, vs in found.items() if any(v["flagged"] for v in vs)}
-    kept = {kind: {k for k, row in read.items() if row["set"] == kind} for kind in ("flagged", "drawn", "yes")}
-    if kept["flagged"] != flagged or len(kept["drawn"]) != 60:
-        wrong.append("read.csv does not hold each flagged command and 60 others")
-    if kept["yes"] != {k for k, vs in found.items() if any(v["published_yes"] == "1" and v["moves"] for v in vs)} - flagged - kept["drawn"]:
+    kept = {kind: {k for k, row in read.items() if row["set"] == kind} for kind in ("flagged", "drawn", "new", "yes")}
+    if kept["flagged"] != flagged or len(kept["drawn"]) != 60 or len(kept["new"]) != 4:
+        wrong.append("read.csv does not hold each flagged command, 60 others and the four that came later")
+    if kept["yes"] != {k for k, vs in found.items() if any(v["published_yes"] == "1" and v["moves"] for v in vs)} - flagged - kept["drawn"] - kept["new"]:
         wrong.append("read.csv does not hold each other command with a published yes")
     text = {row["page"]: page(row["page"]) for row in read.values()}
     for k, row in read.items():
@@ -115,7 +117,8 @@ def check(path):
         if row["about"] not in CLASSES or two != (row["concludes"] in ("yes", "no", "open")) or two != bool(row["verdict"]) or (row["concludes"] == "yes") != (row["also"] in ("yes", "no")):
             wrong.append(f"{k}: a field is missing or too many")
         wrong += [f"{k}: not on {row['page']}: {row[f]}" for f in ("verdict", "cause") if row[f] not in text[row["page"]]]
-    for kind, words in (("flagged", "commands that the first tables flag"), ("drawn", "commands drawn from the rest"), ("yes", "other commands with a published yes")):
+    for kind, words in (("flagged", "commands that the first tables flag"), ("drawn", "commands drawn from the rest"),
+                        ("new", "commands that came after the draw"), ("yes", "other commands with a published yes")):
         ids = [k for k, row in read.items() if row["set"] == kind]
         by = Counter(goes_by(found[k]) for k in ids)
         vs = [v for k in ids for v in found[k] if v["flagged"] or kind != "flagged"]
@@ -147,14 +150,15 @@ def share(path, now):
     if not any(int(v["family_asked"]) + int(v["turned_asked"]) for vs in found.values() for v in vs):
         sys.exit("DECIDED.csv holds no fresh table")
     flagged = [k for k, row in read.items() if row["set"] == "flagged"]
-    drawn = [k for k, row in read.items() if row["set"] == "drawn"]
+    drawn, new = ([k for k, row in read.items() if row["set"] == kind] for kind in ("drawn", "new"))
     if not now:
         found |= {k: [v for v in found[k] if v["flagged"]] for k in flagged}
     two = [k for k in flagged if goes_by(found[k]) == TWO]
-    n, rest = sum(goes_by(found[k]) == TWO for k in drawn), len(found) - len(flagged)
+    n, m, rest = sum(goes_by(found[k]) == TWO for k in drawn), sum(goes_by(found[k]) == TWO for k in new), len(found) - len(flagged) - len(new)
     low, high = wilson(n, len(drawn))
-    whole, least, most = (len(two) + rest * x for x in (n / len(drawn), low, high))
-    print(f"About two whales: {len(two)} of the {len(flagged)} flagged commands and {n} of the {len(drawn)} drawn from the other {rest}. So {whole:.0f} of {len(found)} ({least:.0f} to {most:.0f})")
+    whole, least, most = (len(two) + m + rest * x for x in (n / len(drawn), low, high))
+    print(f"About two whales: {len(two)} of the {len(flagged)} flagged commands, {m} of the {len(new)} that came later and {n} of the {len(drawn)} drawn from the other {rest}."
+          f" So {whole:.0f} of {len(found)} ({least:.0f} to {most:.0f})")
     pages = {read[k]["page"] for k in two}
     for world in ("family", "turned", "all"):
         often, few = ([k for k in two if any(world in v[column] for v in found[k] if v["about"] == TWO or not now)] for column in ("often", "few"))

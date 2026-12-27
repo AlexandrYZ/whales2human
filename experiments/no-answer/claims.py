@@ -60,7 +60,7 @@ def main(decided, out=None):
         if some:
             tell(name or "all", some)
     for said in ("yes", "open", "no"):
-        tell(f"two whales, their pages conclude {said}", [r for r in rows if r["concludes"] == said])
+        tell(f"two whales, their pages conclude {said}", [r for r in rows if r["about"] == read.TWO and r["concludes"] == said])
     print("\nThe values that the first lines of a page quote for a yes about two whales (yes.csv):")
     for row, v in read.quoted(found):
         told = ", ".join(f"{w}: yes on {v[f'{w}_yes']}, as strong on {v[f'{w}_as_strong']} of {v[f'{w}_asked']}" for w in (*WORLDS, "all") if int(v[f"{w}_asked"]))

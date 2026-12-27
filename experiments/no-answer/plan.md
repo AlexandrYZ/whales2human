@@ -203,3 +203,21 @@ I expect more than one in ten commands about two whales to be flagged in `family
     | Without the values that rest on calls which no table moves | 309 | 77, 25% | 49, 16% | 49, 16% |
 
   - **The rerun was stopped once.** I had started it with a time limit of 60 s for a command, not with the 120 s of the earlier runs. After 31 of the 73 blocks I stopped it and went on with 120 s. In these 31 no command that ends well on the published tables was cut off on a moved one.
+- **27 December, 13:50 UTC: all tables with the right days have run. These are the final counts.**
+  - **3041 is judged again.** I had taken it out of `family` and `all`, because it joins the ship noise by the number of a call. [The maintainer joined the two lists](https://github.com/DenisSergeevitch/whales2human/pull/3587#pullrequestreview-6521015926) and found every noise label on a call of the tag wearer. That is right. 1,369 of the 1,375 labelled calls are in S19A, all with `Focal` 1, and none of them differs in any of the 76 tables. My rule had not looked at whose calls the list holds. 3041 says yes on 3 of 20 tables in `family` and on 2 in `turned`, so not too often. It has a published yes and counts among the claims.
+  - **The other lists joined by the number of a call stay as they were.** Three of them give the sound of the call itself (`codamd.csv`, `codasp.csv`, `clickspec.csv`), which goes with the call. 2268 compares tag, recording and time of each call with two older lists and stops at the moved ones.
+  - **The screen.** With the right days 468 commands depend on who answered whom, eight more: 2051, 3200, 3201, 3476 and 3686 to 3689. Before, they had stopped on the tables of `family` and `all`. 228 commands are flagged, nine more: 2333, 3476, 3653, 3655, 3658, 3659, 3686, 3688 and 3689. No command lost its flag.
+  - **How I read the thirteen that are new to the list.** By the same rules, after their counts on the first eight tables and before any fresh table was opened. The 60 others had been drawn before, so I read all four that came in without a flag (2051, 3200, 3201 and 3687, `new` in [read.csv](read.csv)) and count them apart from the draw. Seven of the thirteen are about two whales, all on pages that conclude *no* or *open*. In five both whales wear a tag, so they are set aside. 3476 prints bounds over all choices of the wearer, which is no test.
+  - **Assert statements.** Five more blocks now run without them, 37 in all. [asserts.csv](asserts.csv) has 637 conditions. All hold on the published tables and 129 fail on a moved one: 90 compare with a published number or a stored result, 18 belong to the program's own arithmetic or to a second program, 21 ask something of the input. Four programs had asked for the year of a recording. This holds now, in 278 too. It is judged again, but its values rest on calls that no table moves, so it stays set aside.
+  - **One program can no longer be judged by its check of the input:** 3476 to 3481 cut the calls of sw061b into three recordings by their place in the list, and that place changes. Only 3476 prints a range.
+  - **The fresh tables were stopped once,** at 11:08 UTC after 6 of 29 blocks, by a guard that keeps space free on our disk. At 11:11 the same command went on with the other blocks.
+  - **Three rows of the discovery table, not two.** The note of 06:58 UTC missed one. "Three tags point the wrong way" links [stillness](../../theories/current/stillness.md), which holds a counted command too (3178). Now a program goes through all links of the table.
+  - **The counts,** commands about two whales that say yes too often:
+
+    | | Out of about | `turned` | `family` | `all` |
+    | --- | ---: | ---: | ---: | ---: |
+    | As in the last note | 309 | 77, 25% | 49, 16% | 49, 16% |
+    | **With the right days, final** | **312** | **77, 25%** | **53, 17%** | **51, 16%** |
+    | The same runs by the rules of 05:06 UTC | 338 | 102, 30% | 83, 25% | 70, 21% |
+
+    New in `family` are 3653, 3655, 3658 and 3659, all on [voice-reply](../../theories/failed/voice-reply.md), which had failed. None went out. In `all` 3658 and 3659 are new. 3653 and 3655 cannot be judged there, because their lines stand on 14 of 20 tables.

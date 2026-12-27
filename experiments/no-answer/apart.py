@@ -5,7 +5,8 @@
 no_answer.py moves the calls of S19A and S01. Some commands also read calls of other recordings: S04, S05, S62R, S02, S03 and S782M, marked
 `apart` in OPENS.csv (see opens.py). Each command of DECIDED.csv that opens one of them runs once more on the published S19A and S01, with
 half of the calls taken out of the others: every second sheet is a copy of the sheet before it, and a table in one file loses every second row.
-APART.csv gets a row for each value of DECIDED.csv that is another one then, or whose line is gone. The last column was filled by hand:
+APART.csv gets a row for each value of DECIDED.csv that is another one then, or whose line is gone. The last column was filled by hand, for the commands
+that read.csv holds:
 
   yes    the value is worked out from these calls too, or from them alone
   no     it changes for another reason, such as chance numbers that are drawn in another order
