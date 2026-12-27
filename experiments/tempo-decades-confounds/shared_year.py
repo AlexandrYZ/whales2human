@@ -1,6 +1,7 @@
 """Years shuffled once per clan or unit, for the ten rows of T-1854. See shared-year-plan.md.
 
-Standard library only (Python 3.11+). Rows, panels and slopes come from score.py.
+Standard library only (Python 3.11+). Rows and slopes come from score.py.
+Panels are built again here, and their number and slope are checked against score.analyze_panels.
 Usage:
     python3 -I experiments/tempo-decades-confounds/shared_year.py \
         "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"
@@ -39,15 +40,11 @@ def spans(years, least):
 
 def slope(panels, new=None, least=None):
     """Within-panel slope per decade. new(panel) gives the map from real to shuffled years."""
-    num = den = 0.0
-    for k, pts in panels.items():
-        xs = [new(k)[y] / 10 for y, _ in pts] if new else [y / 10 for y, _ in pts]
-        if least and not spans([10 * x for x in xs], least - 1e-6):
-            continue
-        mx, my = sum(xs) / len(xs), sum(v for _, v in pts) / len(pts)
-        num += sum((x - mx) * (v - my) for x, (_, v) in zip(xs, pts))
-        den += sum((x - mx) ** 2 for x in xs)
-    return num / den if den > 1e-12 else 0.0
+    if new:
+        panels = {k: [(new(k)[y], v) for y, v in pts] for k, pts in panels.items()}
+    if least:
+        panels = {k: v for k, v in panels.items() if spans([y for y, _ in v], least)}
+    return score.fe_decade_slope(panels)
 
 
 def shared(panels, group, least=None):

@@ -33,12 +33,12 @@ First version. For rows with `coda_type` the p values and intervals here are too
 | Panel definition | Panels | Panel-years | Years | Mean `% / decade` [OLS 95% CI] (perm `p`) | Median `% / decade` (perm `p`) | Leave-one-clan-out range |
 | --- | ---: | ---: | --- | --- | --- | --- |
 | `(clan)` | 7 | 60 | 1978–2017 | `−4.51%` `[−9.26%, +0.48%]` (`0.062`) | `−2.50%` (`0.411`) | `[−6.75%, −2.29%]` |
-| `(clan, coda_type)` | 277 | 1,530 | 1978–2017 | `−3.04%` `[−4.31%, −1.75%]` (`0.001`, shared years `0.019`) | `−2.91%` (`0.001`, shared years `0.027`) | `[−3.54%, −2.47%]` |
+| `(clan, coda_type)` | 277 | 1,530 | 1978–2017 | `−3.04%` `[−4.31%, −1.75%]` (`0.001`) | `−2.91%` (`0.001`) | `[−3.54%, −2.47%]` |
 | `(clan, loc)` (**`GAL` only**) | 5 | 22 | 1978–2014 | **`+1.28%`** `[−5.17%, +8.18%]` (`0.715`) | `+3.09%` (`0.556`) | `[−0.66%, +5.27%]` |
-| **`(clan, loc, coda_type)` (`GAL` only)** | **106** | **400** | **1978–2014** | **`+1.28%` `[−0.78%, +3.38%]` (`0.295`, shared years `0.397`)** | **`+1.31%` (`0.303`, shared years `0.379`)** | **`[+0.11%, +5.73%]`** |
-| Same `GAL` rows without `loc`: `(clan, coda_type)` | 106 | 400 | 1978–2014 | `+1.28%` `[−0.78%, +3.38%]` (`0.295`, shared years `0.397`) | `+1.31%` (`0.303`, shared years `0.379`) | `[+0.11%, +5.73%]` |
-| Post-2000 `(clan, coda_type)` | 145 | 683 | 2000–2014 | `−4.02%` `[−7.20%, −0.73%]` (`0.011`, shared years `0.227`) | `−3.58%` (`0.036`, shared years `0.296`) | `[−4.58%, −2.17%]` |
-| Post-2000 `(clan, loc, coda_type)` | 13 | 39 | 2000–2014 | `−6.99%` `[−19.47%, +7.44%]` (`0.314`, shared years `0.667`) | `−5.93%` (`0.413`, shared years `0.667`) | n/a (1 clan) |
+| **`(clan, loc, coda_type)` (`GAL` only)** | **106** | **400** | **1978–2014** | **`+1.28%` `[−0.78%, +3.38%]` (`0.295`)** | **`+1.31%` (`0.303`)** | **`[+0.11%, +5.73%]`** |
+| Same `GAL` rows without `loc`: `(clan, coda_type)` | 106 | 400 | 1978–2014 | `+1.28%` `[−0.78%, +3.38%]` (`0.295`) | `+1.31%` (`0.303`) | `[+0.11%, +5.73%]` |
+| Post-2000 `(clan, coda_type)` | 145 | 683 | 2000–2014 | `−4.02%` `[−7.20%, −0.73%]` (`0.011`) | `−3.58%` (`0.036`) | `[−4.58%, −2.17%]` |
+| Post-2000 `(clan, loc, coda_type)` | 13 | 39 | 2000–2014 | `−6.99%` `[−19.47%, +7.44%]` (`0.314`) | `−5.93%` (`0.413`) | n/a (1 clan) |
 
 Leave-one-clan-out on `GAL` `(clan, loc, coda_type)`: `FP +0.77%`, `PO +1.35%`, `REG +0.87%`, `RI +0.11%`, `SH +5.73%`. Because every qualifying `(clan, loc)` and `(clan, loc, coda_type)` panel is from `GAL`, the same-row comparison without `loc` is identical (`+1.28%`); `S02` lacks enough repeat multi-year visits outside `GAL` to separate region confounding from `GAL`-specific variation, and the 5 `(clan, loc)` panels (22 clan-years, `t`-interval `−5.7%` to `+8.8%`) do not exclude `−4%/decade`.
 
@@ -50,7 +50,7 @@ First version. The p values and the interval of the last row are corrected [abov
 | --- | ---: | ---: | --- | --- | --- | --- |
 | `1+1+3` pooled | 1 | 8 | 2005–2016 | `+10.46%` `[−4.39%, +27.62%]` (`0.227`) | `+17.77%` (`0.238`) | n/a |
 | **`(Unit)` on `1+1+3`** | **5** | **22** | **2005–2016** | **`+13.28%` `[−5.91%, +36.38%]` (`0.184`)** | **`+22.48%` (`0.099`)** | **`[+8.68%, +19.39%]`** |
-| `(Unit, CodaType)` | 43 | 165 | 2005–2016 | `+13.27%` `[+3.86%, +23.54%]` (`0.005`, shared years `0.079`) | `+15.19%` (`0.005`, shared years `0.036`) | `[+6.02%, +19.79%]` |
+| `(Unit, CodaType)` | 43 | 165 | 2005–2016 | `+13.27%` `[+3.86%, +23.54%]` (`0.005`) | `+15.19%` (`0.005`) | `[+6.02%, +19.79%]` |
 
 Leave-one-unit-out on `(Unit)` for `1+1+3`: `A +11.47%`, `F +13.78%`, `J +13.42%`, `N +19.39%`, `U +8.68%`. On `(Unit, CodaType)`: `A +19.79%`, `F +6.02%`, `J +18.75%`, `N +12.48%`, `U +10.64%`.
 
