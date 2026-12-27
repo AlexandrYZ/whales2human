@@ -204,6 +204,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-2862 · Shared starts and incomplete coverage](../theories/current/shared-start-bounds.md#replay) · [Plan](recheck-shared-start-bounds/plan.md) · [Aggregate output](recheck-shared-start-bounds/output.json). Rebuild 106 dives with S429C and the pinned dive and wear tables. Expect −9.50% to +10.09% with dive-specific retention and −21.57% to +19.50% after widening five rows for follow-up coverage.
 
+[T-3439 · Can three codas separate timings when each pair fails?](three-endings/README.md) · [Result](../theories/current/three-endings.md). 435 of 2,048 triples passed, all using one call. The remaining 3,011 gave 722 passes, four without it. All passes came from one date.
+
 [T-3375 · Locate the Norwegian buzz starts](buzz-key/README.md) · [Plan](buzz-key/plan.md) · [Result](../theories/current/buzz-key.md). Rebuild 6,190 event links, all 257 chart additions and the 1,121 paired windows of T-1286. Two further minutes depend on the count definition.
 
 [T-3100 · Calls behind both Dominica W01 scores](../theories/current/w01-coda-support.md#check-and-limits) · [Plan](recheck-w01-coda-support/plan.md). Replay pinned S01 and S19A dialogue CSVs with Python 3.11+. Expect 52/54 vs 32.67 and 49/51 vs 31.17 unrestricted, then zero matched release-only forecasts for either table.
@@ -2585,6 +2587,18 @@ no trailing newline. Both programs should give SHA-256
 [Full audio replay](pace-on-new-nights/README.md) is optional. To
 redraw the [figure](pace-on-new-nights/distances.png) with Matplotlib
 (tested 3.11.2), run `python3 -I experiments/pace-on-new-nights/figure.py`.
+
+## One missed click and the delay between arrays
+
+[T-3440 report](../theories/current/lag-aliases.md) · [Plan and hashes](lag-aliases/plan.md) · [Replay and credits](lag-aliases/README.md) · [All ranked pairs](lag-aliases/cases.csv)
+
+```sh
+python3 -IB experiments/lag-aliases/audit.py
+python3 -IB experiments/lag-aliases/verify.py
+python3 -IB experiments/lag-aliases/coverage.py
+```
+
+Expect zero unstable links among 63 and eight, against 71/80 and 8/8 rival choices. The [additional screen](lag-aliases/coverage.md) finds two exceptions among 38 and none in one.
 
 ## What if both directions are wrong?
 
