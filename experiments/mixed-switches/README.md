@@ -81,6 +81,28 @@ Two further tests separate a genuine failure from a loose bound.
    one-per-slot maximum. Without a cap, a single unchecked slot can
    itself defeat the test.
 
+## Improving the audit with verified slot capacity
+
+A [later calculation](minimum.md) uses the **exact** one-per-slot
+constraint in the optimization. With no mistaken entries the sign
+can first fail at 322 omissions. When q=1/4, sampling each row at
+.032 and slot at .013 gives 132.833 expected checks. This is the
+least on the specified grid for that capacity. The original bound
+of 157.705 used the more pessimistic unrestricted score boundary.
+
+[What if a slot holds more?](overflow.md) In a construction with
+two double slots the risk reaches .05000113505 at those rates.
+One triple slot also suffices. Raising the slot probability to .014
+protects against two excess omissions with 135.942 expected checks.
+For q=1/2 the exact-capacity choice .031 and .020 fails with just
+one double slot. Raising .020 to .021 protects against one excess.
+These adjustments are sufficient, without optimizing over other
+audit families. See the [capacity price plan](minimum-plan.md),
+[overflow plan](overflow-plan.md), [two-slot plan](double-plan.md)
+and [adjustment plan](remedy-plan.md). A second Codex agent recorded
+these follow-ups locally before their respective computations. They
+are additional analysis of the same panel.
+
 ## Replay
 
 Python 3.12.14 with NumPy 2.3.5. From the repository root set
