@@ -13,6 +13,7 @@ Owner @abarsegov, with a Claude Code agent. **Opened so far: the Barkley node, A
 - **Whales:** `seek.py` listened to five minutes every three hours. Rows of clicks like those of a sperm whale in 201 of 1,758 files on 93 dates, in every month ([table](seek-BACNH-2021.csv)). An earlier version of this page said 208, a wrong count. Ships and dolphins look alike to a simple finder, so rows of clicks are compared with rows that chance makes, and clicks louder above 8 kHz are left out.
 - **Whales heard at once at Barkley in 2021** ([output](development.txt)): 145 whales in pairs on 18 runs of dates drift alike by +0.16, half as much as in the Atlantic. No verdict, this half is for the settings. It comes from whales on the same side of the recorder. The few on opposite sides do not show a common way over the ground. The frame does not turn with them ([output](compass-development.txt)).
 - **Neither the frame nor the water moves the picture within minutes** ([`jitter.py`](jitter.py), [output](jitter-development.txt)). Take the steady drift out, and the bearings of two whales heard at once share nothing of their small steps, +0.001 (-0.052 to +0.030). A common trembling of 0.1 degrees would show.
+- **Files of 2022 and 2023 that start apart can be used.** In these years most sets of four do not begin together, but each hydrophone keeps its own beginning for days. The clicks tell the three missing numbers ([`apart.py`](apart.py), [output](apart.txt)): bearings come back to 0.1 to 0.2 degrees in the middle. That opens 15,177 sets near whales beside the 7,414 that start together.
 - **Beside Clayoquot Slope,** 3.7 km away, an instrument measures the current from the sea floor upwards.
 
 ```sh
@@ -24,6 +25,7 @@ python3 hear.py detect work/bac21 seek-BACNH-2021.csv 8
 python3 together.py track work/bac21 && python3 together.py count work/bac21
 python3 together.py write dev.csv.gz work/bac21 && python3 together.py score dev.csv.gz
 python3 power.py work/bac21 && python3 spread.py work/bac21 && python3 seams.py work/bac21
+# files that start apart: python3 apart.py index BACNH 2022-01-01 2023-01-01 work/2022a, then clocks and detect, see apart.py
 # the test year: python3 hear.py index PLACE 2024-01-01 2025-01-01 work/t24/PLACE for the four places, then
 python3 weeks.py read work/t24 8
 bash evaluate.sh work/t24 work/result work/current BACNH CQSH CBCH KEMFH      # once, after the reading. current: files of water.py get
