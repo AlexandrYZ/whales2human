@@ -1350,6 +1350,10 @@ python -I experiments/recheck-hunt-gap-timing/score.py "$D/clall.txt"
 python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
 ~~~
 
+## T-4059 Return timing and turning
+
+[Plan](return-latency-turn/plan.md) · [Inputs and replay](return-latency-turn/README.md) · [Independent check](return-latency-turn/audit.txt) · [Result](../theories/failed/return-latency-turn.md). On 263 Norwegian forecasts, adding the timing of A’s return to regular clicks raised squared error for B’s next turn from 2054.49 to 2122.32.
+
 ## Paired acceleration
 
 [Plan](paired-effort-plan.md) · [Results](../theories/failed/paired-effort.md).
