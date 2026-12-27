@@ -39,19 +39,23 @@ def excluded(u, v, up, lag, depth, error):
     return residual > allowance + 1e-12
 
 
-def geometry(f, i, j):
+def frames(f):
     year = int(f.day[:4])
     rec, = [r for r in rows(MINUTES / "recorders.csv") if r["recorder"] == str(year)]
     assert rec["lean"] == "0" and float(rec["depth_m"]) == {2022: 244, 2024: 239}[year]
     up = unit(np.array(json.loads((SLOW / "array.json").read_text())[str(year)]["up"]))
     # Invert the linear projection before normalizing. The discarded scale cancels.
     raw = unit(f.h @ np.linalg.inv(calibration(year)[0]))
+    return float(rec["depth_m"]), ((f.h, up), (raw, np.array([0., 0., 1.])))
+
+
+def geometry(f, i, j):
+    depth, choices = frames(f)
     lag = (f.tick[j] - f.tick[i]) / 16000
-    choices = ((f.h, up), (raw, np.array([0., 0., 1.])))
     out = {}
     for error in ERRORS:
         for tag, a, b in (("forward", i, j), ("reverse", j, i)):
-            flags = [excluded(h[a], h[b], k, lag, float(rec["depth_m"]), error)
+            flags = [excluded(h[a], h[b], k, lag, depth, error)
                      for h, k in choices]
             out[error, tag] = flags[0] & flags[1]
     return out
