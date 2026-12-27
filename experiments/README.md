@@ -3135,6 +3135,34 @@ python3 -I experiments/coda-contour-contagion/check.py --data-dir "$D" --compare
 
 Expect `VERDICT (per-tag modal-date rule): SUPPORTED_EXPLORATORY` (409 clean triples across 12 dates, 483 unscreened, 660 duplicate rows flagged; LODO MSE `0.144323 -> 0.135023`, `ΔMSE = +0.009301`, `+6.44%`, exact *p* = 0.01221, 12/12 positive folds, 1,000-perm *p*_shift = 0.0020; matched future placebo `+2.50%` vs past `+7.11%`), `VERDICT (literal row-by-row S01 date rule): INCONCLUSIVE` (371 triples across 12 dates, `+4.97%`, exact *p* = 0.04248), post hoc coda-type control `+5.11%` alone (*p* = 0.0037), `+0.98%` for `s_A` beyond type (*p* = 0.3149), and `−1.59%` within same-type triples (*p* = 0.9932), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
 
+## Four-gap timing
+
+[Result](../theories/failed/four-gap-alternation.md) · [Plan](four-gap-alternation/plan.md)
+· [Partial copying](four-gap-alternation/partial-copy.md) · [Scorer](four-gap-alternation/score.py)
+
+From the repository root with Python 3.11 and NumPy (tested with
+3.11.16 and 2.4.6). Use Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment)
+and Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues).
+Keep the input CSVs and detailed output outside the checkout.
+The reader checks both SHA-256 digests and performs the section join.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL 'https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv' -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fsSL 'https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv' -o "$D/sperm-whale-dialogues.csv"
+python3 -I experiments/four-gap-alternation/score.py "$D" > "$D/four-gap.txt"
+grep -E '^(screen |primary |winning_dates |both_signs |mix all )' "$D/four-gap.txt"
+```
+
+Expect 124 issued and 75 scored over 11 dates. Mean squared error
+rises from .013032 to .013446 (gain −3.18%). Two cases on one date
+support the same-type sign comparison. Partial copy .009092 versus
+repetition .009209. In each `case` line the date and S19A cue and
+target lines precede the onset margin, observed q, baseline, full
+forecast and outcome. Each `mix_date` line gives the run, date,
+case count, two training weights, then errors for repetition, partial
+copying, shrinkage toward the training mean and full copying.
+
 ## T-2434 · Third-click forecast of the partner's late contour
 
 [Result](../theories/failed/third-click-partner-late-contour.md) · [Plan](recheck-third-click-partner-late-contour/plan.md) · [Scorer](recheck-third-click-partner-late-contour/score.py) · [Independent checker](recheck-third-click-partner-late-contour/check.py). Use the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV and [S01](../SOURCES.md#s01-dominica-dialogues) dialogues CSV as external inputs. The scorer uses NumPy. The checker uses the standard library and optionally accepts the scorer's private case CSV as its third positional argument.
