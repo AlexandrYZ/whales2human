@@ -5,9 +5,10 @@
 Performed by: @weals-theater (with OpenAI Codex)
 
 **Do not join the new depths to the old click intervals by track number
-alone.** At Blake Escarpment, in 25 of 769 such joins the two tracks
-point more than 45° apart even after allowing for the recorder's changed
-orientation. A different number fits the direction and shares at least
+alone.** At Blake Escarpment, **198 of 769** such joins disagree in
+bearing by more than 10° and **96 by more than 45°** even after
+allowing for the recorder's changed orientation. In **25 of those 96**
+a different number uniquely fits the direction and shares at least
 two minutes. The two runs also give a separate measure of click timing.
 Where it is available it is closer for the alternative in **23 of 23**
 comparisons. These are checks on the same recordings.
@@ -64,7 +65,8 @@ The number and pace do not choose a match.
   In 25 of these 41 the original number misses the arc by over 45°.
   They span 19 recordings on 10 dates. Four rows form two reciprocal
   swaps. Omitting any date leaves 21 to 25. We expected at least two
-  dates. We cannot infer how many of the 587 are wrong.
+  dates. Of the 587 without a unique eligible partner, 157 have a
+  same-number gap over 10° and 71 over 45°. See the review check below.
 - For 23 of those 25, all three standardized pace values are readable.
   Median absolute gap to the new value is 0.4887 at the old number and
   0.0441 for the alternative. This quantity uses steady intervals and
@@ -91,6 +93,35 @@ this requires **R ≤ 0.344**, even allowing 0.01° difference from rounding.
 A diffuse mean can do this. We cannot measure R from these summaries.
 Smoothing changes, new click membership, splitting a track and elevations
 outside the assumed range can also defeat this argument.
+
+## Review check across all 769 joins
+
+[@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3778#issuecomment-8123091128)
+pointed out that the planned count of 25 requires a plausible substitute.
+We repeated the wider check after review. Both bearing calculations agree.
+The 198 and 96 in the opening include cases without a substitute.
+
+| Minimum gap under the same number | Standardized pace differs by less than 0.1 |
+| --- | ---: |
+| Through 10° | 400/527 (75.9%) |
+| Over 10° through 45° | 7/93 (7.5%) |
+| Over 45° | 6/87 (6.9%) |
+| All other old numbers in the same file | 346/2,462 (14.1%) |
+
+Both pace values are available for 707 of 769. Including exactly 0.1
+adds one to the first numerator. The last row counts comparisons,
+with several possible per track. Poor agreement extends beyond the
+25. A fraction of wrong assignments would require knowing how often
+unmatched true and false pairs resemble one another. Selected matches
+and other numbers may give different rates, and both measurements
+use the same sound.
+
+Removing same-number gaps over 10° after the other-day exclusion
+leaves 1,412 tracks and a contrast of +0.01197, compared with +0.02019.
+The original 4,000 date draws give a 95% interval from −0.02486 to
++0.05714. The review gives −0.0288 to +0.0566. The point estimates
+agree to four places and both intervals include zero.
+Run `python3 -I experiments/track-numbers/all_joins.py` from the root.
 
 ## How much does it matter for the pace comparison?
 

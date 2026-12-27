@@ -55,7 +55,7 @@ Expect +0.308 (+0.151 to +0.466) on 91 days in `depth-equal-days.txt`, +0.530 an
 
 Tables of other pages that rest on this lander, corrected here for range (#2272) and vertical. `rescore.sh` writes them. `later-forecasts.csv` and the output `group-course.txt` come from `season_tables.py later`, which it runs last.
 
-**Joining to older tables.** These tracks were followed and numbered again. In [T-3778](../../theories/current/track-numbers.md), 25 of 769 joins to old pace rows by file and number alone have a bearing conflict and a different candidate. For a comparison within one track, derive both measures from the same run.
+**Joining to older tables.** These tracks were followed and numbered again. In [T-3778](../../theories/current/track-numbers.md), 96 of 769 joins to old pace rows by file and number alone have a bearing conflict over 45°. For 25 of these a different candidate fits. For a comparison within one track, derive both measures from the same run.
 
 | In `tables/` | In place of |
 | --- | --- |
