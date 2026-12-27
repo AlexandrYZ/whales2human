@@ -5475,6 +5475,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-3496 · An absence cutoff reduced false assignments but lost complete blocks on repeat dates](id-daygate.md)
 
+[T-3508 · A three-click delay held on the fourth in 15 of 16 Pacific pairs and 36 of 37 Gulf pairs](id-echotail.md)
+
 [T-2196 · Waiting for an eighth mark to check a partition](id-trackrepeat.md)
 
 [T-2201 · Disjoint alert review on the March tag recording](id-runtransfer.md)
