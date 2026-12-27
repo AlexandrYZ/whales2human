@@ -123,3 +123,26 @@ candidate. Do not interpret missing observations. Reconstruct
 from the CSV by a separate scan with numerical integration or
 CDF bisection. Run python3 -I experiments/pending-beat/run.py
 ../metronome19.csv from the repository root.
+
+## 2026-12-27 · After the primary scores
+
+Observed 25/38 within one second, 5/13 when already late, and
+13/20 vs 7/20 on matched rows. Removing waits <=150 ms cost
+three date groups and reversed the small overall gain.
+
+- Separate waits (0,.15], (.15,1] and (1,10] without changing
+  denominators. Compare the same 20 pairs, including directions
+  of disagreement, distinct control anchors, already-late pairs
+  and omissions. Report the other 25 cases with x<=.5.
+- Distinguish date mix from deleting cases by comparing all
+  scores on the groups left after each timing screen with that
+  screen. Also show paired gains for the already-late cases.
+- A timing score can miss a change in the chance of a quick
+  return. Compare squared error of the within-one probability
+  (own conditional mass r, doubled 2r/(1+r)) for the main and
+  late rows and controls. No change to decision thresholds.
+- Bound raw within-one counts if every unresolved A were
+  recoverable as a wait within ten seconds, at either extreme.
+  No assumption of silence. Validate that censoring starts after
+  each B leaves projections and forecasts intact (quality flags
+  held fixed).
