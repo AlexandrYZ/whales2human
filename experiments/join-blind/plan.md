@@ -160,3 +160,27 @@ by a second method. Keep disagreements and failed tests. Run from
 the root with thread limits, external data directory D,
 `python3 -I experiments/join-blind/run.py "$D"` and
 `python3 -I experiments/join-blind/check.py "$D"`.
+
+## Implementation correction and post hoc diagnostic, 27 December
+
+The first run used the first tag **with an event** on each date for
+one sensitivity. It included 1,065 events and gave −0.00050976
+nats against K, versus −0.00043257 for D. The plan says first tag
+**with a B click**, even if it has no event. Restore that rule
+and name the affected date. The original run is retained in scratch.
+
+The planned live forecast failed (−0.00004144 versus K), but on
+1,304 survivor events deleting expired alternatives improved it
+from −0.02526283 to +0.00639626 with survivor fits fixed. Before
+further checks, ask whether restoring only alternatives containing
+a **B start**, as opposed to B clicks in a running series, suffices
+to flip the sign. On common survivor events, partition expired rivals
+by having any B start in [c,t) versus none. Restore each class alone
+and both together using the same survivor fits. Count each class
+including repeats. Compare also no terminal uncertainty, restricting
+events and rivals to t within the anchor segment as defined above.
+Include cases at e>2 separately. A positive gain after restoring
+only the class containing a B start would contradict the proposed
+explanation for the reversal. Repeat without 2 March by leaving its
+test scores out, with the original fits. No attempt to detect those
+starts from the sound. These are retrospective diagnostics.
