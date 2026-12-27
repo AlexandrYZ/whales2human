@@ -58,4 +58,4 @@ if __name__ == "__main__":
     say("buoy N01, the two recorders of the test", theirs, two)
     print("\n".join("   " + q for q in say("buoy N01, all three", theirs, sys.argv[1:])))
     for name, tide in json.loads((HERE / "buoy-depths.json").read_text()).items():
-        say(f"buoy N01 at {name}, our fit, the two of the test", tide, two)
+        print("\n".join("   " + q for q in say(f"buoy N01 at {name}, our fit, the two of the test", tide, two)))

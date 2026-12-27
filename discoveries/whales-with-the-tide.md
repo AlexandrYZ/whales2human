@@ -36,7 +36,7 @@ Whales that are heard together and drift alike seem to keep company. Here the wa
 
 - **All three recorders hear the world mirrored,** as the ships show: their bearings run anticlockwise. Our tables did not say so
 - **`2023` lies turned by about 95 degrees against the two others.** Each with its own north, the whales of all three come out within 34 degrees of each other
-- **At `2023` alone whales and current differ by more than chance, if one takes the current from the model,** by 7 to 68 degrees. With [the tide that was measured](#with-a-tide-that-was-measured) they do not (+8, from -19 to +36), and a second model [fits better there](#after-the-score-no-vote) as well
+- **At `2023` alone whales and current differ by more than chance, if one takes the current from the model,** by 7 to 68 degrees. With [the tide that was measured](#with-a-tide-that-was-measured) that hangs on the depth: they do with the currents at 10 and 26 m, and not from 50 m down. A second model [fits better there](#after-the-score-no-vote) than the first
 - **`2022` had too few ships for the test.** So we turned the question round. [Before we searched 81 more dates](https://github.com/lemonleks/whales2human/blob/9816d0f5c4/experiments/tide-north/plan.md) for ships, its whales had to say where north lies. We published -168, still with the wrong axes. All ships together gave the -142 of the table, 27 degrees off, and 45 were allowed. Worked out again with the right axes, after the ships were known, the same whales say -136. The new dates alone give -141, from nine other ships ([output](../experiments/tide-north/north-2022.txt))
 - **That was not wholly blind.** Two ships of the first dates had hinted at -152, but only with a clock that is wrong by eight minutes. We had written this down with the forecast
 
@@ -72,18 +72,18 @@ Before, it was +7 and -24, -8 degrees on average (-34 to +18), and -27 at `2022`
 
 **The answer stays the same. How far whales and current are apart hangs on the tide that one takes.** Buoy N01 of the University of Maine lay 7 km from the recorders until 2021 and measured the current down to 102 m ([source](../SOURCES.md#s-gomofs-tides-in-the-gulf-of-maine)). At every depth the rule of the plan gives the same verdict:
 
-| Tide | Off at `2023` | Off at `2024` | Mean of the test | Flows most along |
+| Tide | Off at `2023`, with its own range | Off at `2024` | Mean of the test | Flows most along |
 | --- | ---: | ---: | ---: | ---: |
-| **Model, 100 to 200 m, as planned** | +39 | +8 | **+24** (-3 to +50) | 122 degrees |
-| Buoy, 10 m | +55 | +20 | +37 (+8 to +66) | 117 |
-| Buoy, 26 m | +40 | +5 | +23 (-5 to +52) | 123 |
-| Buoy, 50 m | +28 | -3 | +13 (-13 to +39) | 129 |
-| Buoy, 74 m | +28 | -1 | +13 (-12 to +39) | 130 |
-| Buoy, 98 and 102 m | +8 | -19 | -5 (-28 to +20) | 139 |
+| **Model, 100 to 200 m, as planned** | +39 (+7 to +68) | +8 | **+24** (-3 to +50) | 122 degrees |
+| Buoy, 10 m | +55 (+18 to +86) | +20 | +37 (+8 to +66) | 117 |
+| Buoy, 26 m | +40 (+5 to +72) | +5 | +23 (-5 to +52) | 123 |
+| Buoy, 50 m | +28 (-3 to +58) | -3 | +13 (-13 to +39) | 129 |
+| Buoy, 74 m | +28 (-3 to +57) | -1 | +13 (-12 to +39) | 130 |
+| Buoy, 98 and 102 m | +8 (-19 to +36) | -19 | -5 (-28 to +20) | 139 |
 
 - **From the model to the deepest currents of the buoy each recorder moves by 24 to 31 degrees,** the mean by 29. That is as much as half the width of a range, and no range here holds it. There the tide also peaks half an hour earlier than in the model
 - **With these deepest currents none of the three recorders is off by more than chance** (`2022` is at -19, too). It does not show that the buoy fits better: they may lie at the end of the reach of its instrument, and the recorders lay deeper than all of them
-- **Who did it.** An agent [fitted the constants](https://github.com/DenisSergeevitch/whales2human/pull/3410#issuecomment-8108385398) for 98 and 102 m on behalf of @sergey-nechaev and says that he had not reviewed them. We fitted the raw currents again and get the same to the fourth decimal. @siriusfreak, with Claude Opus 5.5, [did so before us](https://github.com/DenisSergeevitch/whales2human/pull/4068), counted the score again with programs of their own, and asked for the depths ([program](../experiments/tide-north/buoy.py), [output](../experiments/tide-north/buoy.txt), [constants](../experiments/tide-north/buoy-depths.json))
+- **Who did it.** An agent [fitted the constants](https://github.com/DenisSergeevitch/whales2human/pull/3410#issuecomment-8108385398) for 98 and 102 m on behalf of @sergey-nechaev and says that he had not reviewed them. We fitted the raw currents again. Our constants agree with his within 0.0002 m/s, and the rounded offsets and the verdict are the same. @siriusfreak, with Claude Opus 5.5, [did so before us](https://github.com/DenisSergeevitch/whales2human/pull/4068), counted the score again with programs of their own, and asked for the depths ([program](../experiments/tide-north/buoy.py), [output](../experiments/tide-north/buoy.txt), [constants](../experiments/tide-north/buoy-depths.json))
 
 ## What this does not say
 
