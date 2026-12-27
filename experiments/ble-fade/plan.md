@@ -120,3 +120,14 @@ Six reused dates permit at most a local measurement test. Give date
 counts and leave-one-date range. One surviving case can challenge one
 skip. Losing Oct 31 removes case 7. Run python3 -I experiments/ble-fade/run.py
 DATA and independently recompute the primary counts.
+
+## Implementation note · 27 December 2026 before scoring
+
+[Slice manifest](pcm.txt) gives SHA-256, file and half-open sample bounds,
+interleaved little-endian signed 32-bit words with the 24 bits left aligned.
+The day digest is the #3725 version 9a61e5c8…4d308. Use all finite labelled
+marks as defined above, check against the published subsequent counts.
+The cue includes exactly 250 ms, excludes equality with B. Clip screen on
+actual unmodified 48-sample winning cuts. Synthetic sums stay floating point.
+A label match takes precedence over any other catalogue mark within 32
+samples. Hold back the beam explanation throughout, even if a series passes.
