@@ -658,6 +658,10 @@ python3 -I experiments/cross-ocean-coda-linear-vs-curved-contour/check.py --data
 
 Expect `P1_lin`: `S02 +0.0948` (`p=0.0001`), `S782M +0.1069` (`p=0.0098`), `S01 +0.0782` (`p=0.0001`), `S19A +0.0834` (`p=0.0244`); `G2_quad` null (`S02 -0.0095`, `S01 -0.0254`); `VERDICT: LINEAR_RAMP_DOMINANT`; and `check.py PASSED (max abs diff = 5.690e-16 < 1e-9)`.
 
+## T-3431 · Relative headings across the BLE tilt change
+
+[Reproduction and credits](ble-relative-heading/README.md) · [Plan](ble-relative-heading/plan.md). Mean errors were 3.33° on six early dates and 2.11° on three late dates. Shifted times produced no links. A narrower two-track comparison missed the planned margin.
+
 ## T-3300 · How often does a second choice change the stable pair?
 
 [Plan](ble-all-quartets/plan.md) · [Replay](ble-all-quartets/README.md) · [Result](../theories/current/ble-all-quartets.md)

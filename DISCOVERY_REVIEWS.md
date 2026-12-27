@@ -157,6 +157,8 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · [#3332](https://github.com/DenisSergeevitch/whales2human/pull/3332) · No discovery changed. [Can spacing supply a missing arrival time?](theories/current/hidden-arrival.md) compares lag forecasts on known pairs. Failure to beat the second most recent lag gives no new attribution. No change to progress.
 
+2026-12-26 · [#3431](https://github.com/DenisSergeevitch/whales2human/pull/3431) · @eugeneasib with OpenAI Codex · No discovery changed. An angular check on selected shared tracks can constrain relative yaw. Ranges and directions depend on the paths and array calibration. [T-3431 evidence](theories/current/ble-relative-heading.md).
+
 2026-12-25 · @SeiOkami · [#3080](https://github.com/DenisSergeevitch/whales2human/pull/3080) · No discovery changed and the progress bar is unchanged. [T-3080](theories/failed/first-pooled-click.md) tested first pooled clicks on reused S09 track proxies. The advantage of 56.27% vs the clock at 43.73% across six disagreement dates reverses without January 1 or with one query per click.
 
 2026-12-25 · @Serouce · [#2956](https://github.com/DenisSergeevitch/whales2human/pull/2956) · No discovery changed. [T-2956](theories/current/pace-on-new-nights.md) checked the combination from [#2942](https://github.com/DenisSergeevitch/whales2human/pull/2942) on other dates. Eight links fell below the planned 30 and pace alone tied the combination. [T-2686](discoveries/who-clicks.md) used a different comparison.
