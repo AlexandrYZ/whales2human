@@ -39,7 +39,7 @@ We first saw it after the score. Then we wrote down where it must lie and tested
 
 **Could the double click be a sperm whale after all?** Not one near the floor beside the recorder: these clicks are only 3 to 4 dB louder than the usual ones, and a sperm whale within 40 m would be far louder. The slow clicks of males have longer gaps, mostly over 4 s.
 
-**We found no machine that fits.** The intervals vary by 3 to 4%. Of the 285 slow trains whose sound we measured one keeps a steady beat. It ticks at exactly 3.000 s, the pace of the echosounder on the same frame, and comes from 59° below. So the rule does find machines with a steady beat. Something loose that knocks unevenly would pass it. But it would hardly keep to the night and to spring, sound the same at two spots 4 km apart, and change the gap between its two beats together with its pace.
+**We found no machine that fits.** The intervals vary by 3 to 4%. Of the 285 slow trains whose sound we measured one keeps a steady beat. It ticks at exactly 3.000 s, the pace of the echosounder on the same frame, and comes from 59° below. So the rule does find machines with a steady beat. Something loose that knocks unevenly would pass it. But it would hardly keep to the night and to spring, sound the same at two spots 4 km apart, and have a longer gap between its two beats in slower trains.
 
 **Season.** From November to February the trains are almost missing: 1 in 1,542 recordings of the tables from 0 to 11 UTC. They come from March on. Per recording they are as common in early July 2019 and on three days of October 2019 as in May. In 2020 they nearly stop in early June, from 41 per 100 recordings in May to 4 in June. So the season was not the same in both years, or not at both spots.
 
@@ -56,7 +56,9 @@ Zhang and Katsnelson describe [a chorus on the outer shelf off New Jersey](https
 
 Our plan asked whether the clicks show the regular pulses of a sperm whale's head. The rule only asks for a constant gap. Two equal beats have one too, so it takes this caller for a whale. We saw this in two trains of the list and said so [in public](https://github.com/DenisSergeevitch/whales2human/blob/441963a088/experiments/virginia-ticks/plan.md#amendment-3-27-december-2026-before-the-planned-score-and-before-the-drawn-recordings-were-opened) before the 80 recordings were opened.
 
-A sperm whale's click is a row of fading pulses. Here there are two and no third, on 133 days, and the sound is lower. The gap alone would not tell: it is 4.5 ms in the middle for usual trains here. It is not quite fixed either and grows with the interval: at VAC2019-510 it runs from 4.2 to 4.9 ms ([output](../../experiments/virginia-ticks/results/after.txt)). Larger or colder animals might do that.
+A sperm whale's click is a row of fading pulses. Here there are two and no third, on 133 days, and the sound is lower. The gap alone would not tell: it is 4.5 ms in the middle for usual trains here. It is not quite fixed either: at VAC2019-510 it runs from 4.2 to 4.9 ms ([output](../../experiments/virginia-ticks/results/after.txt)).
+
+**Slower trains have a longer gap** (seen after the score, counted for each recorder because @crimeacs asked, with thanks). The rank correlation of gap and interval is +0.34 (0.13 to 0.51) at VAC2018-510 and +0.75 (0.64 to 0.84) at VAC2019-510. For the pulses of usual trains it is +0.10 (−0.16 to +0.32) and +0.23 (0.03 to 0.43), so only at VAC2019-510 is it clearly stronger. Inside a single train we do not see it: at VAC2019-510 the gap stays the same when the pace changes by some 6% between the halves, at VAC2018-510 the count is too loose to tell ([output](../../experiments/virginia-ticks/results/later.txt)). So the gap seems to go with the caller or the day and not with the pace itself. The head of a whale would do that too, so this speaks neither for a whale nor against one. The reason is unknown.
 
 The share of sperm whales by our formula is 1.41 (1.21 to 1.71). A share above 1 is a sign that the formula does not fit, not a strong yes.
 
@@ -85,6 +87,8 @@ Without the double clicks 11 of the 80 trains are left, and 4 with the earlier w
 
 **Two records can tell whether it calls all summer.** VAC2019-510 ran on into July 2020, and almost none of that has been listened to. VAC2018-506 listened from June to November 2018. Its sound ends at 4 kHz and its directions are lost from 26 June on, so the test must look for the double click on one hydrophone and needs its own false rate first. If it is the New Jersey caller, the double click should be there every night in July and August and gone by day. If it is missing, the two are not the same or do not keep the same season.
 
+**Do gap and pace follow the temperature at the floor?** This idea of @crimeacs needs no new sound: many fish call more slowly in colder water. The [echosounders](../../SOURCES.md#sadeone-adeon-echosounders) on the same landers have a thermometer, and their files cover the hours of all 238 double trains we measured. We read only the names of the files, no temperature.
+
 To learn who it is, somebody needs a recording of a known fish. A first candidate from the literature is the fawn cusk-eel (*Lepophidium profundorum*), a bottom fish of the outer shelf with [strong sound muscles](https://doi.org/10.1098/rsbl.2008.0383). We found no recording of its voice.
 
 ## How it was checked
@@ -97,7 +101,7 @@ A [third program](../../experiments/virginia-ticks/third/README.md) counted the 
 
 Four more agents tried to break this page. One of them ran most of the commands from a clean copy and got the same files. They found the window that begins too late, the callers that come back, the choice of recordings behind the tables and several sentences that said too much. We counted their findings again with [our own program](../../experiments/virginia-ticks/later.py).
 
-Two checks came before ours: @abarsegov with OpenAI Codex had found [no missed clicks in the lists and no precise clock](https://github.com/DenisSergeevitch/whales2human/pull/3642#issuecomment-8104456340) and asked for a look at the sound itself. There it is much the same: something as loud as a lost click stands halfway in 9 of 80 slow trains (5 by the second program) and in 6 of 149 usual ones, and one slow train keeps an even beat.
+@crimeacs counted the shares of the double click again from our tables, with a program of their own, and got the same. Two checks came before ours: @abarsegov with OpenAI Codex had found [no missed clicks in the lists and no precise clock](https://github.com/DenisSergeevitch/whales2human/pull/3642#issuecomment-8104456340) and asked for a look at the sound itself. There it is much the same: something as loud as a lost click stands halfway in 9 of 80 slow trains (5 by the second program) and in 6 of 149 usual ones, and one slow train keeps an even beat.
 
 ## Data and thanks
 

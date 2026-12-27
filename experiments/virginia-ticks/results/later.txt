@@ -110,6 +110,13 @@ early echoes, loudest 5 ms from 15 to 60 ms after the click
   double with the earlier window only: 33 trains, -32.2 dB (middle train), above -20 dB in 0
   double with neither: 14 trains, -18.1 dB (middle train), above -20 dB in 7
 
+VAC2018-510 double clicks, gap and interval: 112 trains of 67 days, rank correlation +0.34 (+0.13 to +0.51), without the day of the year +0.34
+VAC2018-510 usual trains with clear pulses, their spacing and interval: 67 trains of 27 days, rank correlation +0.10 (-0.16 to +0.32), without the day of the year +0.15
+  slope of the logarithms of gap on interval: between trains +0.18 (+0.08 to +0.27), between the halves of a train +0.03 (-0.05 to +0.14). In 63 trains the halves differ in pace by over 3%, 6.2% in the middle, and in gap by 0.4%
+VAC2019-510 double clicks, gap and interval: 126 trains of 66 days, rank correlation +0.75 (+0.64 to +0.84), without the day of the year +0.72
+VAC2019-510 usual trains with clear pulses, their spacing and interval: 96 trains of 37 days, rank correlation +0.23 (+0.03 to +0.43), without the day of the year +0.28
+  slope of the logarithms of gap on interval: between trains +0.47 (+0.40 to +0.53), between the halves of a train +0.00 (-0.02 to +0.04). In 47 trains the halves differ in pace by over 3%, 5.7% in the middle, and in gap by 0.5%
+
 VAC2019-510 20200408T040213Z, the clicks 20 dB or more over the background after 175 s from two directions, chosen by eye
   bearing -48, height -17 degrees: 166 clicks from 175 to 470 s, one every 1.71 s, second beat 0.40 after 3.94 ms, double, with the earlier window 0.41, double
   bearing -152, height -5 degrees: 108 clicks from 311 to 513 s, one every 1.75 s, second beat 0.44 after 4.19 ms, double, with the earlier window 0.46, double

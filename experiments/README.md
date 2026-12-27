@@ -61226,13 +61226,13 @@ python3 after.py floor OUT fresh                        # results/floor.txt: TES
 python3 after.py night OUT                              # results/night.txt
 python3 after.py rest OUT                               # results/rest.txt, what the amendments promised beside the tests
 python3 after.py labels OUT                             # results/labels.txt
-python3 later.py nights OUT; python3 later.py hours OUT; python3 later.py rows OUT; python3 later.py pitch OUT SOUND CLICKS Audio_2.WAV Audio_3.WAV; python3 later.py window OUT CLICKS SOUND; python3 later.py pair CLICKS SOUND; python3 later.py cases NEXT CLICKS SOUND NEXT/double-clicks.csv    # results/later.txt, NEXT is experiments/next-way-elsewhere of #3642
+python3 later.py nights OUT; python3 later.py hours OUT; python3 later.py rows OUT; python3 later.py pitch OUT SOUND CLICKS Audio_2.WAV Audio_3.WAV; python3 later.py gap OUT; python3 later.py window OUT CLICKS SOUND; python3 later.py pair CLICKS SOUND; python3 later.py cases NEXT CLICKS SOUND NEXT/double-clicks.csv    # results/later.txt, NEXT is experiments/next-way-elsewhere of #3642
 python3 wide.py OUT WIDE                                # results/wide.txt, 16 minutes at 512 kHz
 python3 chorus.py Audio_1.WAV Audio_2.WAV Audio_3.WAV   # results/chorus.txt, sound of S671Z
 python3 draw.py OUT virginia-ticks.png
 ```
 
-**Without the sound,** in seconds: `gzip -dc results/trains.csv.gz > OUT/virginia-all.csv; cp results/*-measured.csv OUT`. Then `power`, `tables`, `stay`, `score` and `twins` of `ticks.py`, `night`, `rest` and `labels` of `after.py` and `nights`, `hours` and `rows` of `later.py` run as above.
+**Without the sound,** in seconds: `gzip -dc results/trains.csv.gz > OUT/virginia-all.csv; cp results/*-measured.csv OUT`. Then `power`, `tables`, `stay`, `score` and `twins` of `ticks.py`, `night`, `rest` and `labels` of `after.py` and `nights`, `hours`, `rows` and `gap` of `later.py` run as above.
 
 **Columns.** All values are ours, from the sound or from the click tables of T-2986. One row is one train.
 

@@ -5,6 +5,7 @@
   later.py hours OUT             how much of the night and of the day is in the click tables at all, and the share of the night without that choice
   later.py rows OUT              which rows of the table rule were heard, and the days that lose the mark "sperm"
   later.py window OUT CLICKS SOUND    the rule of test C on every measured train with a window that begins earlier, and the early echoes
+  later.py gap OUT               does the gap of the double click go with the pace? For each recorder, as @crimeacs asked in #3654, and inside single trains
   later.py pair CLICKS SOUND     two callers of one recording that @abarsegov asked about in #3654: the double click in both, and are they two?
   later.py cases NEXT CLICKS SOUND [TABLE.csv]    are the slow trains in the forecasts of T-3642 the double click, and its slope without those; NEXT is experiments/next-way-elsewhere of #3642
   later.py pitch OUT SOUND CLICKS AUDIO_2 AUDIO_3    the sound from 100 Hz on, single clicks under the rule of test C, and the chorus the same way"""
@@ -123,6 +124,26 @@ def window(out, clicks, sound):
     for g, v in groups.items(): v = np.array(list(v.values())); print(f"  {g}: {len(v)} trains, {np.median(v):.1f} dB (middle train), above -20 dB in {(v > -20).sum()}")
 
 
+def gap(out, draws=4000):
+    ranks = lambda v: np.unique(v, return_inverse=True, return_counts=True)[1:]; rng = np.random.default_rng(11)
+    def rank(v): i, n = ranks(v); return (np.cumsum(n) - (n - 1) / 2)[i]
+    link = lambda z: np.corrcoef(rank(z[:, 0]), rank(z[:, 1]))[0, 1]; slope = lambda z: np.polyfit(z[:, 0], z[:, 1], 1)[0]; through = lambda z: z[:, 0] @ z[:, 1] / (z[:, 0] @ z[:, 0])
+    def season(z):
+        q = np.column_stack([rank(z[:, i]) for i in range(3)]); a = np.column_stack([np.ones(len(q)), q[:, 2], q[:, 2] ** 2]); return np.corrcoef((q[:, :2] - a @ np.linalg.lstsq(a, q[:, :2], rcond=None)[0]).T)[0, 1]
+    def days(x, values, f):
+        by = collections.defaultdict(list)
+        for r in x: by[r["recording"][:8]].append(values(r))
+        g = [np.array(by[d], float) for d in sorted(by)]; b = [f(np.concatenate([g[i] for i in rng.integers(len(g), size=len(g))])) for _ in range(draws)]; z = np.concatenate(g)
+        return z, len(g), f"{f(z):+.2f} ({np.percentile(b, 2.5):+.2f} to {np.percentile(b, 97.5):+.2f})"
+    have = {(r["recorder"], r["recording"], r["first"], r["last"], r["bearing"]): r for name in ("virginia", "listed", "fresh") for r in ticks.read(pathlib.Path(out) / f"{name}-measured.csv")}
+    for n in VAC:
+        x = [r for r in have.values() if r["recorder"] == n]; double = [r for r in x if r["role"] != "usual" and ticks.double(r)]; clear = [r for r in x if r["role"] == "usual" and r["clear"]]
+        for name, y, ms in (("double clicks, gap and interval", double, "twin_ms"), ("usual trains with clear pulses, their spacing and interval", clear, "spacing")):
+            z, d, text = days(y, lambda r: (r["interval"], r[ms], datetime.datetime.strptime(r["recording"][:8], "%Y%m%d").timetuple().tm_yday), link); print(f"{n} {name}: {len(z)} trains of {d} days, rank correlation {text}, without the day of the year {season(z):+.2f}")
+        between = days(double, lambda r: (np.log(r["interval"]), np.log(r["spacing"])), slope)[2]; z, _, inside = days(double, lambda r: (np.log(r["late"] / r["early"]), np.log(r["spacing_second"] / r["spacing_first"])), through); m = abs(z[:, 0]) > 0.03
+        print(f"  slope of the logarithms of gap on interval: between trains {between}, between the halves of a train {inside}. In {m.sum()} trains the halves differ in pace by over 3%, {np.median(abs(z[m, 0])):.1%} in the middle, and in gap by {np.median(abs(z[m, 1])):.1%}")
+
+
 def pair(clicks, sound, n="VAC2019-510", rec="20200408T040213Z", at=((-48, 8), (-152, 12))):
     import soundfile
     ticks.fetch("pair", {(n, rec)}, sound); x, _ = soundfile.read(pathlib.Path(sound) / f"{n}.{rec}.flac", dtype="float32", always_2d=True); y = ticks.filtered(x.T, ticks.BANDS["high"][0]); both = []
@@ -226,4 +247,4 @@ def pitch(out, sound, clicks, *chorus):
         show(f"New Jersey, {pathlib.Path(path).name}, loud pulses", [look(x, rate, find_peaks(e, height=8 * np.median(e), distance=320)[0] / ticks.FS)])
 
 
-if __name__ == "__main__": {"nights": nights, "hours": hours, "rows": rows, "window": window, "pair": pair, "cases": cases, "pitch": pitch}[sys.argv[1]](*sys.argv[2:])
+if __name__ == "__main__": {"nights": nights, "hours": hours, "rows": rows, "window": window, "gap": gap, "pair": pair, "cases": cases, "pitch": pitch}[sys.argv[1]](*sys.argv[2:])
