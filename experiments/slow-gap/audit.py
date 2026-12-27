@@ -205,6 +205,7 @@ def tail(values):
 def report(results, minimum):
     print("minimum", minimum, "marks each")
     counts, dates, weeks = Counter(), defaultdict(set), {}
+    history_counts = Counter()
     for key, pairs in sorted(results.items()):
         selected = [(k, a, b, r) for k, (a, b, r) in sorted(pairs.items())
                     if min(len(a), len(b)) >= minimum]
@@ -212,11 +213,14 @@ def report(results, minimum):
         for k, a, b, r in selected:
             alternatives[k[:3]].append(r)
         counts["angles"] += len(selected)
-        seen = set()
+        seen, prefixes = set(), set()
         for k, a, b, r in selected:
             abstain = r["issue"]
             result = r["outcome"]
-            # Keep distinct outcomes from sector choices, never count duplicate grids.
+            if (a, b) not in prefixes:
+                prefixes.add((a, b))
+                history_counts[abstain, r["sign"] if abstain != "ordinary" else "0"] += 1
+            # Keep different continuations visible separately.
             tag = (a, b, tuple(r.items()))
             if tag in seen:
                 continue
@@ -241,7 +245,10 @@ def report(results, minimum):
                   "A", fmt([x.t for x in a]), "B", fmt([x.t for x in b]),
                   "next", fmt(r["target"]), "pred", fmt(r["pred"]),
                   "errors", fmt(r["early"]), fmt(r["late"]), "robust", robust)
-    print("counts", sorted(counts.items()), "dates", sorted((k, len(v)) for k,v in dates.items()))
+        if prefixes:
+            print(key, "prefixes", len(prefixes), "with continuations", len(seen))
+    print("prefixes", sum(history_counts.values()), sorted(history_counts.items()))
+    print("with continuations", sorted(counts.items()), "dates", sorted((k, len(v)) for k, v in dates.items()))
     scored = [(datetime.strptime(d, "%Y%m%d").strftime("%G-%V"), v)
               for d, v in weeks.items() if v is not None]
     if scored:
