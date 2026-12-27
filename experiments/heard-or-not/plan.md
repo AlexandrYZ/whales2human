@@ -79,3 +79,11 @@ The share of pages on which the real cue did better, an equal pair counting one 
 5. Where a page corrects its data, the corrected number counts. Two pages are `unclear`: rank-spacing prints its stand-in only with withdrawn distances, and rate-direction tests its stand-in on the opposite rule.
 6. The lines of `frame.py --show` cut sentences and miss some table columns. From page 49 on the reader used a view by whole sentences, and for every page without a comparison a word search of the full page. This found about a dozen more comparisons.
 7. **A wrong number above:** 266 of the 288 pages use the Dominica tags of 2014 to 2016 or the Norwegian tags, not 253. The 13 pages that use both were left out.
+
+## Notes added after the score
+
+*27 December 2026.* The first score ([output.txt](output.txt)) used the codes of `754aed867`. Then the 40 pages were read again, as planned.
+
+1. **The first pass had missed comparisons.** In the 40 pages five printed ones had no row, and two rows took a number from a side check. A word search of all 288 pages for the missing kind followed, with rules 1 to 8 unchanged. It found 45 more. They stand in [added.csv](added.csv) with two replaced rows and one page set to `unclear`. **They were added with the first score known.** [codes.csv](codes.csv) is unchanged.
+2. `score.py --corrected` adds them ([output-corrected.txt](output-corrected.txt)). The rules of the vote are the same. Both scores are reported.
+3. [recount.py](recount.py) counts both votes without code from `score.py` ([recount.txt](recount.txt)). Its last lines, pages with a chance value against the others, were not planned.

@@ -3,6 +3,7 @@
 python3 -I experiments/heard-or-not/score.py --self-test
 python3 -I experiments/heard-or-not/score.py --check      quotes stand on the pages, numbers stand in the quotes
 python3 -I experiments/heard-or-not/score.py              the two votes and the named checks
+python3 -I experiments/heard-or-not/score.py --corrected  the same with added.csv, written after the first score
 """
 import csv
 import random
@@ -70,10 +71,17 @@ def flat(s):
     return re.sub(r"\s+", " ", re.sub(r"\]\([^)]*\)", "]", s)).strip()
 
 
-def load(name="codes.csv"):
+def corrected():
+    """codes.csv with the rows of added.csv, which replace a row of the same page and type, and a page's `nothing`."""
+    new = list(csv.DictReader((HERE / "added.csv").open()))
+    gone = {(r["page"], r["type"]) for r in new} | {(r["page"], "nothing") for r in new}
+    return [r for r in csv.DictReader((HERE / "codes.csv").open()) if (r["page"], r["type"]) not in gone] + new
+
+
+def load():
     pages = {r["page"]: r for r in csv.DictReader((HERE / "frame.csv").open())}
     rows = []
-    for r in csv.DictReader((HERE / name).open()):
+    for r in corrected() if "--corrected" in sys.argv else csv.DictReader((HERE / "codes.csv").open()):
         r.update({k: pages[r["page"]][k] for k in ("owner", "recordings", "cue")})
         if r["better"] in ("higher", "lower"):
             r["x"] = ahead(r)
