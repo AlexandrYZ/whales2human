@@ -132,3 +132,48 @@ a single recorder cannot rule out echoes, aspect-dependent errors
 or mixed series. Similar-sized whales also share pulse spacings.
 The next decisive observation is independent bearings and direct
 waveforms for the same clicks. No forecast or absent response is tested.
+
+## 27 December 2026 · After the primary score
+
+One target passed the gap test (859–861), none also had three
+returning profiles. The shorter profiles included suspiciously low
+readings and one median fell in an empty gap. Of 74 control groups,
+12 had a robust pass. Two examples stand out. 2168/2455 with
+2169/2456 gives a larger robust gap than the target. 2045/2330
+with 2046/2331 passes even the stricter match with all readings above
+2.72 ms. A second calculation found no other listed overlaps there.
+Check these examples directly and test two objections.
+
+1. Can changing recorders alone explain the counterexamples?
+   On a **single** tag take every ordered pair of distinct rows
+   with a positive raw overlap in the same Tag/REC/Bout. Both must
+   be eligible for main profiles. Deliberately split the first row
+   into original odd and even click positions, preserving the original
+   1 ms screen (including all other rows), gaps and readings. Keep
+   the second row intact. Require at least three valid readings
+   per resulting series and a positive three-way overlap from first
+   to last retained valid reading in each. Test intact and robust
+   gaps above 0.10 ms exactly as before. List counts by day, both
+   target tags, widest robust example (smallest ordered line pair
+   on ties), and after removing both ends of each retained span for
+   timing only, requiring positive common time still. Repeat the
+   main comparison on pairs with no third original row on that tag
+   intersecting the union in positive time, no shared marks within
+   1 ms on either row and all raw gaps at least 15 ms. Check the
+   two example pairs of links above for additional rows on either
+   tag and maximum corresponding raw gap difference. A constructed
+   split shows what misgrouping could do, not how often it happens.
+2. Is an apparent profile actually represented in its row?
+   Count readings within 0.05 ms inclusive of that row's median
+   (compare [#3546](../../theories/current/within-coda-ipi-drift.md)).
+   As a separate diagnostic require at least three such readings
+   per profile in addition to the original robust test. Recount
+   on targets, raw overlaps, cross-tag and synthetic controls.
+   Report both before and after counts as in the main plan for
+   robust raw triples, including those outside the four targets.
+   Check the largest robust margin across all control omissions
+   and count how many meet or exceed the one passing target.
+   Where relevant, repeat with both links usual and all retained
+   readings above 2.72 ms, and no extra overlapping row on either
+   receiver. Conditions fixed before these further counts. No
+   substitution of another case into the original four.
