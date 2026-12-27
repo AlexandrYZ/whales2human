@@ -88,6 +88,8 @@ starting, including windows when both or neither start.
 
 ## Traps, each met on several pages
 
+- **A missing coda mark can leave movement fully observed.** In [T-3737](../failed/listing-motion.md) all 83 unmatched marks had pressure through 330 s. No sustained dive began in 120 s after these or the 225 matched marks. The two tables cannot count calls missing from both.
+
 - **It moved before the sound.** Look at the same time before the cue.
   Check descents too when scoring both directions. In [T-3357](gaps-before-climb.md#why-one-descent-mattered) (26 December), the strongest apparent success of a gap warning was a descent already under way. The whale went deeper in all 38 ten-second steps spanning the earlier comparison, the cue and the forecast.
 - **Two plots can come from the same sound.** In the [Ionian archive](ionian.md), 1,295 of 1,316 pairs show the same visible energy wherever the peak symbols leave it clear. Use the original recordings to check which whale made each click.
