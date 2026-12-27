@@ -83,6 +83,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound.md). Pair the direction and timing at each arrival and independently constrain its range.
 
+[T-3600 · A range rule overpredicts preserved intervals on hidden array channels](audible-listeners.md). Calibrate channels and test verified codas over new paths before counting listeners.
+
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict.md). Bound how much path curvature or changed direction estimates could explain.
 
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation.md). Measure clock and directional errors on one continuous track before choosing between lengths.
