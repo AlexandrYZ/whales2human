@@ -1,7 +1,7 @@
 """Check using explicit omission choices, forward propagation and dynamic programming."""
 
 from fractions import Fraction as F
-from itertools import combinations, product
+from itertools import combinations, combinations_with_replacement, product
 
 D = F(".005")
 
@@ -27,7 +27,11 @@ def extend(box, candidate):
         if here > limit:
             return None
         result.append((here, limit))
-    return result
+    # Equally feasible boxes with redundant upper bounds should coalesce.
+    for i in range(len(result) - 2, -1, -1):
+        low, high = result[i]
+        result[i] = (low, min(high, result[i + 1][1] - D))
+    return tuple(result)
 
 
 def fixed(rows, length, width, raw=False):
@@ -92,19 +96,35 @@ def independent(rows, width):
     """Minimum over all previous possible cuts. Costs in order J,N,E,P."""
     from_cost = [[0, 0, 0, 0]]
     result = dict(B=0, jumps=0, interior_fail=0, all_fail=0)
+    options = [{n: list(locations(row, n, width)) for n in (len(row), len(row) + 1)}
+               for row in rows]
     cache = {}
 
     def pair(i, j):
         if (i, j) not in cache:
-            cache[i, j] = cases([rows[i], rows[j]], width)[0]
+            cache[i, j] = any(extend(a, b) is not None
+                              for n in options[i].keys() & options[j].keys()
+                              for a in options[i][n] for b in options[j][n])
         return cache[i, j]
 
     for end in range(1, len(rows) + 1):
         best = [v + 1 for v in from_cost[-1]]
+        possible = options[end - 1]
+        n = len(rows[end - 1])
+        same_length = True
         for start in range(end - 2, -1, -1):
             if not all(pair(start, j) for j in range(start + 1, end)):
                 break
-            flags = cases(rows[start:end], width) + (True,)
+            combined = {}
+            for length in possible.keys() & options[start].keys():
+                states = {box for old in possible[length] for new in options[start][length]
+                          if (box := extend(old, new)) is not None}
+                if states:
+                    combined[length] = states
+            possible = combined
+            same_length &= len(rows[start]) == n
+            flags = (bool(possible), same_length and n in possible,
+                     same_length and n + 1 in possible, True)
             for m, fits in enumerate(flags):
                 if fits:
                     best[m] = min(best[m], from_cost[start][m] + 1)
@@ -136,7 +156,6 @@ def synthetic(model):
                     assert last_edge(a, b, width) == model.edge(a, b, width)
                     edges += 1
         # Every multiset of three rows in a reduced alphabet, including ties.
-        from itertools import combinations_with_replacement
         for rows in combinations_with_replacement(alphabet, 3):
             expected = cases(rows, width, raw=True)
             found = tuple(model.witness(rows, width, m) is not None for m in "JNE")

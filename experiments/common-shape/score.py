@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from fractions import Fraction as F
+from itertools import combinations, product
 from pathlib import Path
 import sys
 
@@ -34,6 +35,28 @@ def example(rows, width):
     return best
 
 
+def explain(blocks, day, keys):
+    """Post hoc. In the reported obstruction, find a failing triple if present."""
+    by_id = {i: y for unit, rows in blocks if day == unit for i, y in rows}
+    width = F(".02")
+    for triple in combinations(keys, 3):
+        if shape.witness([by_id[i] for i in triple], width) is not None:
+            continue
+        print("Triple with no common fit", triple)
+        for i, j in combinations(triple, 2):
+            rows = by_id[i], by_id[j]
+            for length in shape.possible_lengths(rows):
+                options = []
+                for row in rows:
+                    boxes = list(verify.locations(row, length, width))
+                    ids = [None] if length == len(row) else range(1, length - 1)
+                    options.append(list(zip(ids, boxes)))
+                holes = [(a, b) for (a, x), (b, y) in product(*options)
+                         if verify.extend(x, y) is not None]
+                print(f"pair={i},{j} length={length} allowed_omissions={holes}")
+        break
+
+
 def report(source, path):
     blocks, n, dropped = sources.data(source, path)
     print(f"\n{source} input={n} dropped={dropped}")
@@ -61,6 +84,8 @@ def report(source, path):
                                if d not in ("sw061b", "sw119a", "sw090a+091a")), Counter())
             print("reduced", values(sensitivity))
         if width == F(".02"):
+            if first is not None:
+                explain(blocks, *first)
             for day in sorted(totals):
                 print(day, values(totals[day]))
 

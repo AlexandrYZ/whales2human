@@ -1,7 +1,6 @@
 """Exact common-template test. A row is a tuple of positions from 0 to 1."""
 
 from fractions import Fraction as F
-from itertools import accumulate
 
 D = F(1, 200)
 WIDTHS = (F(1, 100), F(1, 50), F(1, 20))
