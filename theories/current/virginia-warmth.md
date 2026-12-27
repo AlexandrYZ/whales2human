@@ -2,7 +2,7 @@
 
 **Verdict by the plan: it follows. The warmer the water at the floor, the closer together are the two beats of the click, 4.7% per degree (3.9 to 5.5%).** It holds at both recorders and also among callers of one place. The sound muscles of fish change by 3 to 5.5% per degree. A whale keeps its own temperature, and we would not expect its clicks to follow the water. So this speaks against a sperm whale and for an animal as warm as the water around it, unless other animals take over the same places when the water gets warmer. Which animal it is, nobody has seen.
 
-**It also foretold a summer nobody had measured.** From the temperature alone we said beforehand how the gap would change in July and August 2018. **The change holds:** −4.3% per degree (−5.6 to −3.0), foretold −4.7%. **The level does not:** the gap was 2.1% longer than foretold, 2% was allowed. Afterwards we found at least two callers there at the same time, each with its own gap. In both groups the gap follows the water. [More below](#the-forecast-for-the-summer-of-2018).
+**It also foretold a summer nobody had measured.** From the temperature alone we said beforehand how the gap would change in July and August 2018. **The change holds:** −4.3% per degree (−5.6 to −3.0), foretold −4.7%. **The level does not:** the gap was 2.1% longer than foretold, 2% was allowed. Afterwards we saw two sets of gaps there, often at the same time, most likely from at least two callers. In both sets the gap follows the water. [More below](#the-forecast-for-the-summer-of-2018).
 
 @codeproger with Claude Code (Claude Opus 5.6) · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) · the idea is @crimeacs's, asked in [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) · [plan, public before any temperature was read](https://github.com/codeproger/whales2human/blob/5ef467aa5ecb4213f12214360749bbea6f021b2a/experiments/virginia-warmth/plan.md) · [forecast, public before any gap of that summer was measured](https://github.com/codeproger/whales2human/blob/10e84f751cd6c2093f4dc6a9f50294e94b2fe647/experiments/virginia-warmth/forecast-plan.md)
 
@@ -45,22 +45,28 @@ Told beside it, without a vote: with the temperature the forecast misses a night
 
 A [second program](../../experiments/virginia-warmth/second_forecast.py), written by another agent from the text of the plan, finds the same clicks, rows and gaps in all 1,682 recordings and gives the same verdicts ([first](../../experiments/virginia-warmth/results/forecast-score.txt), [second](../../experiments/virginia-warmth/results/forecast-second.txt), [every recording](../../experiments/virginia-warmth/results/new-pieces.csv)). We read 12 files of the thermometer and 16 recordings again from the archive, and all agree with our tables ([thermometer](../../experiments/virginia-warmth/results/forecast-sample-heads.csv), [sound](../../experiments/virginia-warmth/results/forecast-sample-sound.csv), with SHA-256).
 
-### After the score: at least two callers, each with its own gap
+**With a stricter row the verdicts are the same.** The maintainer found that the program for [the nights of that summer](virginia-summer.md) let a distance count as one step or as two, and this plan took over that rule in words. Counted once more with the rule of the nights, without a vote: 784 recordings, −4.3% per degree (−5.6 to −3.1), the nights 2.04% above the line, in the score 2.07% ([output](../../experiments/virginia-warmth/results/forecast-strict.txt)). The 618 recordings with a row that the plan quotes from the nights are 620 now.
+
+### Seen after the score: two sets of gaps, often at once
 
 This was not foretold and changes no verdict. We saw it while looking for the reason why the level missed ([program](../../experiments/virginia-warmth/two_gaps.py), [output](../../experiments/virginia-warmth/results/two-gaps.txt)).
 
 ![Two panels. Left: the 771 recordings of the summer lie along two lines, one from about 4.5 to 3.9 ms, the other from about 4.9 to 4.1 ms between 9.7 and 13.2 °C. Right: one recording of 12 August 2018. A row of clicks with a gap of 4.4 ms runs for more than three minutes, and during it a second row with 4.65 ms. Other double clicks lie near 4.8 ms.](../../experiments/virginia-warmth/virginia-two-gaps.png)
 
-- **Two lines, not one.** At the same temperature the gaps lie in two heaps 6% apart, 4.28 and 4.56 ms at 11 °C, about half of the recordings in each. One heap would give such a hollow in fewer than 1 of 1,000 tries, and in 1 of 100 with a single recording from each night. The foretold 4.35 ms lies between them.
-- **Both follow the water.** With two lines whose slopes are left free the gap changes by −4.3% per degree (−5.0 to −3.8) in the one and by −5.2% (−6.2 to −4.8) in the other. So the link does not come from one group replacing the other when the water warms.
-- **Both sound at once.** In 18 recordings a row of each gap runs at the same time for 15 s or more ([list](../../experiments/virginia-warmth/results/two-gaps-both.csv)). With the gaps dealt out anew among the clicks of each recording that happens in 0.1. In the time they share 173 of 188 clicks of the one come within 1.2 s of a click of the other. One caller clicks every 1.4 s or slower. The delay between the two wanders, so it is no echo either.
-- **The measure does not make them.** The second beat could be upside down, that would move our gap by half a swing of the sound, and half a swing is 6% too. But the groups are also there when we use the envelope alone, which does not see the sign: 5.9% apart, 6.7% above 2.4 kHz. Below 2.4 kHz it is 4.3%, and the hollow is almost gone there.
-- **The mixture changed at the end of July.** Until 26 July 20% of the recordings belong to the longer gap, from 27 July on 85%. Both are there before and after ([output](../../experiments/virginia-warmth/results/forecast-after.txt)).
-- **Spring 2019 had one heap** at the same spot, 4.37 ms at 11 °C, between the two of the summer. Spring 2020, 4 km away, scatters more, but we cannot part it.
+- **Two lines, not one.** At the same temperature the gaps lie in two heaps 6% apart, 4.28 and 4.56 ms at 11 °C, about half of the recordings in each. With one recording drawn from each night, one heap would give such a hollow in 1 of 100 tries. With all recordings it is fewer than 1 in 1,000, but those of one night are not independent. The foretold 4.35 ms lies between the two.
+- **Both follow the water.** With two lines whose slopes are left free the gap changes by −4.3% per degree (−5.0 to −3.8) in the one and by −5.2% (−6.2 to −4.8) in the other. So the link does not come from one set replacing the other when the water warms.
+- **Both sound at once.** In 18 recordings a row of each gap runs at the same time for 15 s or more. With the gaps dealt out anew among the clicks of each recording that happens in 0.1. In the time they share 173 of 188 clicks of the one come within 1.2 s of a click of the other, and by our rule one caller clicks every 1.4 s or slower. The delay between the two wanders, so it is no echo either. Most likely these are at least two callers. We read the 18 recordings again from the archive and found the same 36 rows ([names, SHA-256 and the time of every click](../../experiments/virginia-warmth/results/two-gaps-sample.csv), [summary](../../experiments/virginia-warmth/results/two-gaps-both.csv)).
+- **The measure does not make them.** A second beat turned upside down would move our gap by half a swing of the sound, and that is 6% too ([output](../../experiments/virginia-warmth/results/two-gaps-sample.txt)). But the sets are also there when we use the envelope alone, which does not see the sign: 5.9% apart, 6.7% above 2.4 kHz. Below 2.4 kHz it is 4.3%, and the hollow between them is gone there.
+- **The mixture changed at the end of July.** Until 26 July 20% of the recordings lie nearer to the longer gap, from 27 July on 85%. Both are there before and after.
+- **Spring 2019 shows one heap** at the same spot, 4.37 ms at 11 °C, between the two of the summer. Spring 2020, 4 km away, scatters more, but we cannot part it.
 
-The second agent asked the same questions with [its own program](../../experiments/virginia-warmth/second_two_gaps.py) before it had seen our answers. It found the same two groups, −4.9% (−5.2 to −3.8) and −5.7% (−6.6 to −4.8) per degree, and 19 recordings with both at once ([output](../../experiments/virginia-warmth/results/second-two-gaps.txt)).
+A second agent asked the same questions with [its own program](../../experiments/virginia-warmth/second_two_gaps.py) before it had seen our answers. It found the same two sets, −4.9% (−5.2 to −3.8) and −5.7% (−6.6 to −4.8) per degree, and 19 recordings with both at once ([output](../../experiments/virginia-warmth/results/second-two-gaps.txt)).
 
-**The time matters here too.** The link is strongest with the temperature at the time of the call, −4.3%. With that of an hour before or after it is −3.7 and −3.8%, 6 to 24 hours away −2.3 to −3.2%.
+**What we do not know:** whether they are two animals, two kinds, or a small and a large one of the same kind. From one hydrophone we cannot tell.
+
+**The pace goes the same way again.** The clicks of a row follow each other faster by 10.0% per degree (6.4 to 13.7%), in the springs it was 9.8%. This was not foretold.
+
+**The time matters here too.** The link is strongest with the temperature at the time of the call, −4.3%. With that of an hour before or after it is −3.7 and −3.8%, 6 to 24 hours away −2.3 to −3.2% ([output](../../experiments/virginia-warmth/results/forecast-after.txt)).
 
 ## Tried after the score
 
@@ -79,7 +85,7 @@ These are looks at the springs of 2019 and 2020. We looked for what could fool u
 ## What it does not show
 
 - **Not which animal.** Crabs and squid are as warm as the water too. A change of 4.7% per degree fits a sound made by muscle, it does not prove one.
-- **Other animals may take over.** Animals with a shorter gap could come when the water gets warm, even to the same place. The best test is one animal within one night, and we have too few cases for it: 32 pairs of trains from one direction, about an hour apart, give −2.6% (−5.1 to +0.7). This fits the whole link and also no link. Trains from different directions in one night give −4.4% (−6.9 to −2.6, 193 pairs on 47 nights), but those are different callers. In the summer of 2018 the two groups of gaps each follow the water. That speaks against it, but a group may still be more than one animal.
+- **Other animals may take over.** Animals with a shorter gap could come when the water gets warm, even to the same place. The best test is one animal within one night, and we have too few cases for it: 32 pairs of trains from one direction, about an hour apart, give −2.6% (−5.1 to +0.7). This fits the whole link and also no link. Trains from different directions in one night give −4.4% (−6.9 to −2.6, 193 pairs on 47 nights), but those are different callers. In the summer of 2018 the two sets of gaps each follow the water. That speaks against it, but a set may still be more than one animal.
 - **Something else in the water.** Currents or another water mass come and go with the temperature. We cannot tell them apart.
 - **Two spots, 4 km apart.** The summer of 2018 is new clicks from an old spot. Whether the same holds elsewhere, we do not know.
 
@@ -89,7 +95,7 @@ These are looks at the springs of 2019 and 2020. We looked for what could fool u
 
 ## Next test
 
-**Two gaps in another season.** VAC2018-506 lay there until 12 November 2018. Foretell beforehand, for September to November: two groups, 4.28 and 4.56 ms at 11 °C, each with its own change per degree. If they are two animals or two kinds that stay, both lines come back. If new animals come and go, other lines appear. We have not looked at these gaps.
+**Two sets of gaps in another season.** VAC2018-506 lay there until 12 November 2018, and we have not looked at the gaps after 31 August. Foretell for September and October, in a plan made public first: at the same temperature the gaps lie in two heaps 5 to 7% apart, and in each the gap falls by at least 2.3% per degree. It fails if there is one heap, if the heaps lie nearer or further apart, or if one of them does not follow the water. One heap would mean that the second set was a guest of that summer. If the water changes too little in those months to see 2.3% per degree, the test must wait for another year. That can be counted beforehand without looking at a gap.
 
 **One animal through one night.** A caller seems to keep its own gap for minutes, so the gap itself may tell who calls. Follow one row, or one direction where there are directions, for hours while the water warms or cools by a degree or more. If its own gap follows, no other animal has to come in.
 
@@ -113,10 +119,14 @@ python3 second_forecast.py measure PIECES OUT.csv
 python3 second_forecast.py score OUT.csv results
 python3 forecast_after.py                  # results/forecast-after.txt
 python3 forecast_after.py virginia-forecast.png
-python3 two_gaps.py hear PIECES SAVED.npz
-python3 two_gaps.py tell SAVED.npz         # results/two-gaps.txt, two-gaps-both.csv
-python3 two_gaps.py draw SAVED.npz virginia-two-gaps.png
+python3 forecast_strict.py PIECES SOUND    # results/forecast-strict.txt
+python3 two_gaps.py tell                   # results/two-gaps.txt, needs no sound
+python3 two_gaps.py sample                 # the 18 recordings with both rows, from the archive
+python3 two_gaps.py draw virginia-two-gaps.png
+python3 two_gaps.py hear PIECES            # results/two-gaps-pulses.csv.gz
+python3 second_two_gaps.py pulses PIECES SAVED.npz
+python3 second_two_gaps.py tell results/new-pieces.csv SAVED.npz results
 python3 forecast_sample.py                 # 28 files from the archives
 ```
 
-`TRAINS` is the folder [`results` of T-3654](https://github.com/codeproger/whales2human/tree/5ebd77f29bbbdd277fecef6c0a768eace6be0dd4/experiments/virginia-ticks/results). `PIECES` holds hydrophone 1 of the first 297 s of the recordings in [the list of the summer plan](../../experiments/virginia-summer/recordings.csv.gz), set `night`, VAC2018-506, at 8 kHz as `VAC2018-506.TIME.flac`. Python 3 with numpy, the forecast needs scipy, numba and soundfile too, the figures matplotlib.
+`TRAINS` is the folder [`results` of T-3654](https://github.com/codeproger/whales2human/tree/5ebd77f29bbbdd277fecef6c0a768eace6be0dd4/experiments/virginia-ticks/results). `PIECES` holds hydrophone 1 of the first 297 s of the recordings in [the list of the summer plan](../../experiments/virginia-summer/recordings.csv.gz), set `night`, VAC2018-506, at 8 kHz as `VAC2018-506.TIME.flac`. `SOUND` holds the recordings opened for T-3654. Python 3 with numpy, the forecast needs scipy, numba and soundfile too, the figures matplotlib.

@@ -8,7 +8,7 @@ the change
   rows of 12 to 14: -5.30% per degree (-6.71 to -3.88), 173 pieces on 56 nights
   inside one night, each night less its mean: -3.74% per degree (-5.30 to -2.17), 771 pieces on 62 nights
   the means of the nights only: -4.47% per degree (-5.86 to -3.09), 771 pieces on 62 nights
-  the step of the row instead of the gap: -8.09% per degree (-11.82 to -4.36), 588 pieces on 62 nights
+  the step of the row instead of the gap: -10.05% per degree (-13.72 to -6.38), 584 pieces on 62 nights
 the slope with the temperature read some hours too early or too late, % per degree
   -48 h -1.7, -24 h -2.6, -12 h -2.3, -6 h -2.6, -3 h -2.7, -2 h -3.0, -1 h -3.7, +0 h -4.3, +1 h -3.8, +2 h -3.2, +3 h -3.1, +6 h -3.2, +12 h -2.6, +24 h -2.9, +48 h -2.0
 the level, how far above the foretold line
