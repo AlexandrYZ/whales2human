@@ -179,3 +179,17 @@ only and retain every primary forecast.
   target itself. This tests history stability only, without
   claiming the target stays ahead of every shifted issue or
   proving the matching calls are the same acoustic event.
+
+## 2026-12-27 · Same positives for the timing comparison
+
+The all-control and incumbent-only ranks were .803 and .577
+but covered 53 vs 40 positives. Compare all, incumbent-start and
+no-start negative controls on identical positives where all
+three are available. Also give all-control ranks on the exact
+40 for comparison. No new forecasts. Joint sounded on 24/27
+returns versus 8/27 first appearances. Break these counts and
+all opportunities down by the ever-seen-outside flag known at
+issue, also without 061b using the original predictions. Show
+how many correct alarms had an incumbent intervene. These are
+descriptions of selection and exposure, not a cue for the next
+caller. Report blocks, lead ranges and outcomes by alarm.
