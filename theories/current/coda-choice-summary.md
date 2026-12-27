@@ -51,3 +51,5 @@ Before scoring, fix the cutoff, compare B’s recent calls and shared activity w
 ## Coverage and credit
 
 This [question guide](https://github.com/DenisSergeevitch/whales2human/issues/2704) covers selected comparisons and their follow-ups through [24 December 2026](https://github.com/DenisSergeevitch/whales2human/tree/a4695c747b63d5530f92eff06a000cdc70bfe797), with the limit on T-1443 updated in [#2875](https://github.com/DenisSergeevitch/whales2human/pull/2875). It adds no new score. The linked studies credit their contributors. Many of the same Dominica Sperm Whale Project and Project CETI recordings appear in [Sharma et al.](../../SOURCES.md#s01-dominica-dialogues) and [Assayag et al.](../../SOURCES.md#s19a-retagged-deployment). [Jacobs et al.](../../SOURCES.md#s06-depth-and-posture) supplied movement data and [Gubnitsky et al.](../../SOURCES.md#s04-may-recordings) the May material. Check [overlap](../../SOURCES.md#which-recordings-overlap) before treating two results as independent.
+
+[Conditioning on recording and previous count](sixth-context.md) leaves only five groups in which the number of joint sixths can change.

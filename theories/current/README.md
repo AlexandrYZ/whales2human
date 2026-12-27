@@ -1335,3 +1335,5 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-3671 · The quiet of slow minke whales follows the arrival of a neighbour's call](minke-arrival.md) | Exploratory follow-up of [T-2687](boing-answer.md) on the same rows. Seen over the whole table, not shown within single calls. The rule unchanged on boings of other years, or the sound of the quiet moments. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
+
+[Sixth-click context](sixth-context.md) · @Grigory1606 · T02 · PR_PENDING · Five groups can change the match count.
