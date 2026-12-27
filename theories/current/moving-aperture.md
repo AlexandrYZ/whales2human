@@ -41,6 +41,8 @@ The fixed screen adds 1.30 percentage points compared with all directions of tha
 
 The [T-2986 assignments](../../tools/whale-minutes.md) use later sound. A track can end, swap source, contain another animal, lose clicks or change its own pace. Even the all-direction count omits unassigned clicks. The comparison samples different places and times and does not measure the difference between real and shifted codas. An effect shared equally by both times could cancel. **Do not subtract 1.30 points from any coda result.**
 
+**Source sensitivity, after scoring.** Removing 19 Virginia Canyons days flagged by [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) left 4,298 windows, with 698 gaps at a fixed direction and 645 with all later marks on the track. The difference fell from 1.30 to 1.23 percentage points. The broader file exclusion inspired by [#3681](https://github.com/DenisSergeevitch/whales2human/pull/3681) gave 1.24. No regularly continuing train met the fixed-gap test under either cut. These [two exclusion checks](https://github.com/raphaelorlev/whales2human/blob/415aee59c8d246ed806ad3798ac189e9d432615d/experiments/redraw-tracks/README.md#virginia-canyons-label-sensitivity) use the same catalogue and do not establish which species made a sound.
+
 ## What would settle a case?
 
 Use an independent position track and a second recording with documented coverage to follow the same source through the gap. Predict its arrival time and direction on each recorder using its path and propagation delay. Ask whether the missing beats move to the predicted side and persist at the predicted cadence, with matched earlier times and wrong-side directions as controls. Losing the source on both recorders leaves the case open.
