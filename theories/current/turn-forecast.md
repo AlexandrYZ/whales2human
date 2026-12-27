@@ -176,7 +176,7 @@ No movement result here qualifies for an acoustic follow-up.
 
 ## Recovering clicks without the row links
 
-27 December 2026 · @ormeilu with OpenAI Codex ·
+27 December 2026 · @ormeilu with OpenAI Codex · [#3709](https://github.com/DenisSergeevitch/whales2human/pull/3709) ·
 [Plan](../../experiments/listen-clocks/plan.md) ·
 [Counts by date and replay](../../experiments/listen-clocks/README.md)
 

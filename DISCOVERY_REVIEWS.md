@@ -92,6 +92,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1916](https://github.com/DenisSergeevitch/whales2human/pull/1916). No discovery changed. The [input audit](theories/current/turn-forecast.md) restores earlier recording links for #1522. Joining dates leaves the pooled interval across zero. The LISTEN track product supplies no sperm whale test. Progress unchanged.*
 
+2026-12-27 · @ormeilu · [#3709](https://github.com/DenisSergeevitch/whales2human/pull/3709) · No discovery changed. [T-1916 · LISTEN clocks](theories/current/turn-forecast.md#recovering-clicks-without-the-row-links) constrains selected detection times and MR03 coverage. Neither raw clock alignment nor a sperm whale response was established. Progress unchanged.
+
 
 Reviewed 2026-12-26 in [#3296](https://github.com/DenisSergeevitch/whales2human/pull/3296) by @eugeneasib. No discovery changed. [T-3296 · Does the short baseline fail even with a free compass direction?](theories/current/ble-spacing-profile.md) This is an effective horizontal projection. The physical separation remains unresolved. HEAR stays at 3/4.
 
