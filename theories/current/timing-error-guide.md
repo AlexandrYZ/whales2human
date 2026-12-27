@@ -2,11 +2,11 @@
 
 @lebedevilya with an AI agent · [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999) · 27 December 2026, `main` at `6ad8f8c69` · A guide to 8 pages. No new scoring and no new result. **The author of this guide also wrote five of the eight pages.**
 
-**Neither rule is shown to hold everywhere.** Four-click codas are closer to fixed milliseconds in the Pacific and the Mediterranean. As marked, so are the even codas of 5 to 10 clicks from one Pacific clan and from Dominica. For the other codas it is undecided. In most of the larger tables a middle rule fits better than both: a longer gap has a larger error, but less than in proportion.
+**Neither rule is shown to hold everywhere.** Four-click codas are closer to fixed milliseconds in the Pacific and the Mediterranean. So are the even codas of 5 to 10 clicks from one Pacific clan and from Dominica, as long as no marking error is taken out ("as marked" below). For the other codas it is undecided. In most of the larger tables a middle rule fits better than both: a longer gap has a larger error, but less than in proportion.
 
 **This describes the marks in the tables, not yet the whale.** In even codas the error from marking the clicks may be nearly as large as the whole scatter. For the Pacific and the Mediterranean nobody has measured it.
 
-A **coda** is a short pattern of clicks. A **gap** is the time between two clicks. It is **even** if all its gaps are about equally long. The **scatter** is how far the gaps of similar codas from one day stray from their average, after the speed of each coda is taken out. If a gap twice as long has the same scatter, the error is fixed in milliseconds (ms). If it has twice the scatter, the error is a fixed percentage.
+A **coda** is a short pattern of clicks. A **gap** is the time between two clicks. A coda is **even** if all its gaps are about equally long. The **scatter** is how far the gaps of similar codas from one day stray from their average, after the speed of each coda is taken out. If a gap twice as long has the same scatter, the error is fixed in milliseconds (ms). If it has twice the scatter, the error is a fixed percentage.
 
 ## The numbers
 
@@ -17,7 +17,7 @@ Brackets give the 95% range. The pages use two measures:
 
 | Codas | Calls, dates | Result | Reading | What it leaves open |
 | --- | --- | --- | --- | --- |
-| **Pacific, 4 clicks**, seven clans ([T-3184](weber-4click-audit.md)) | 2,576, 104 | Score +0.227 (+0.131 to +0.356) | Closer to ms | Uneven codas carry it: +0.295 (+0.180 to +0.433). Even ones lean to percent, −0.132 (−0.257 to −0.006), but undecided without the coarsely timed rows: −0.072 (−0.167 to +0.021) |
+| **Pacific, 4 clicks**, seven clans ([T-3184](weber-4click-audit.md)) | 2,576, 104 | Score +0.227 (+0.131 to +0.356) | Closer to ms. A planned test, passed | Uneven codas carry it: +0.295 (+0.180 to +0.433). Even ones lean to percent, −0.132 (−0.257 to −0.006), but undecided without the coarsely timed rows: −0.072 (−0.167 to +0.021) |
 | **Mediterranean, 4 clicks** ([T-2124](weber-mediterranean.md)) | 2,820, 77 | Score +0.348 (+0.217 to +0.537) | Closer to ms | Split off after scoring. The planned table of 4 to 10 clicks gave +0.236 (+0.126 to +0.378). Without one date, 2006-08-09, four clicks give +0.271 (+0.193 to +0.352) |
 | **Pacific, 5 to 10 clicks, even** ([T-1427](weber.md)) | 6,391, 63 | Slope +0.26 (−0.14 to +0.44) as marked | Closer to ms as marked. Its planned verdict is **open** | With 2.8 ms of marking error taken out +0.71 (−0.37 to +1.25). One clan, Regular, gives 6,147 of the calls. Without it +0.63 (+0.12 to +1.17) as marked |
 | **Dominica, 5 to 10 clicks, even** ([T-1427](weber.md)) | 1,288, 24 | Slope +0.28 (+0.08 to +0.40) as marked | Between, closer to ms as marked | With marking error taken out +0.58 (+0.15 to +0.90), between the two |
@@ -33,7 +33,7 @@ Brackets give the 95% range. The pages use two measures:
 
 ## Read this before you quote a row
 
-- **"Closer to ms" does not mean fixed ms.** A slope fitted between the two rules gives 0.27 for four clicks in the Pacific ([T-3184](weber-4click-audit.md)), 0.36 in the Mediterranean ([T-2124](weber-mediterranean.md)) and 0.49 for the six clans ([T-1843](../failed/weber-all-clans.md)). Each fits better than both rules, but the pages give no range for that gain. In the Regular clan it adds nothing ([T-1843](../failed/weber-all-clans.md)).
+- **"Closer to ms" does not mean fixed ms.** A slope fitted between the two rules gives 0.27 for four clicks in the Pacific ([T-3184](weber-4click-audit.md)), 0.36 in the Mediterranean ([T-2124](weber-mediterranean.md)) and 0.49 for the six clans ([T-1843](../failed/weber-all-clans.md)). Each fits better than both rules, but the pages give no range for that gain. For all codas of the Regular clan together it adds nothing ([T-1843](../failed/weber-all-clans.md)).
 - **The rows mix rhythms.** Our four pages with a score (T-1843, T-2124, T-2841, T-3184) use one size of error for all groups of codas together. So a loose rhythm with short gaps beside a tight one with long gaps can look like a rule about gaps. [T-1130](coda-1130.md) turned round once this was evened out. None of our four pages did that for the score. In the four-click Pacific codas the six clans together score +0.230, more than any of them alone, at most +0.168 ([T-3184](weber-4click-audit.md)).
 - **Inside one rhythm the pages disagree.**
   - In uneven Pacific codas the longer gaps have more scatter, slope +0.528 (+0.451 to +0.613). That is neither rule ([T-1843](../failed/weber-all-clans.md)).
@@ -47,14 +47,14 @@ Brackets give the 95% range. The pages use two measures:
 - **How large they are is known in one place.** Codas marked on two tags off Dominica give 2.8 ms per click, or 7.4 ms with the worst 5% of gaps ([T-1374](inner-clock.md)).
 - **Even codas: enough to hide the answer.** Such marks alone would give about 5 ms, where the scatter is about 7 ms in the Pacific ([T-1427](weber.md)).
 - **Four-click codas: not in the simple form.** Suppose the whale errs by one fixed percentage and all marks are equally rough. To reach our scores the marks would need 8 ms per click in the Mediterranean and 11 ms in the Pacific, or 6 and 10 ms if very short gaps are allowed. Even then the scatter sits in the wrong gaps. A pure fixed-ms error does not fit either, less clearly so in the Pacific. A few large slips, mixed rhythms or marks that are rougher in some gaps were not tested ([T-3616](marking-error-4click.md)).
-- **Rounding to 1 ms is small.** It adds .3 to .4 ms ([T-1427](weber.md)). If every rounding error of the Mediterranean four-click codas fell in the worst way, the score could lie anywhere from −0.100 to +0.959. No tested case turned it round ([#3052](weber-mediterranean.md#millisecond-timestamp-error-bounds)).
-- **Coarse rows.** 2,276 Pacific rows were timed in steps of 12.5 ms ([T-3399](../../experiments/pacific-steps/README.md)). Without them no reading in the table changes, except that the lean of the even four-click codas becomes undecided ([T-3184](weber-4click-audit.md#timing-grid-sensitivity-added-after-scoring)). The 17 even groups outside the Regular clan are unstable: −.70 without the coarse rows, +.12 without other days ([list](../../experiments/pacific-steps/read.csv)).
+- **Rounding to 1 ms is usually small.** It adds .3 to .4 ms ([T-1427](weber.md)). If all rounding errors of the Mediterranean four-click codas worked together, the score could lie anywhere from −0.100 to +0.959. No tested case turned it round ([#3052](weber-mediterranean.md#millisecond-timestamp-error-bounds)).
+- **Coarse rows.** 2,276 Pacific rows were timed in steps of 12.5 ms ([T-3399](../../experiments/pacific-steps/README.md)). That study found no verdict that hangs on them. In the table above only the lean of the even four-click codas becomes undecided ([T-3184](weber-4click-audit.md#timing-grid-sensitivity-added-after-scoring)). The 17 even groups outside the Regular clan are unstable: −.70 without the coarse rows, +.12 without other days ([list](../../experiments/pacific-steps/read.csv)).
 
 ## The rows are not independent
 
 | Recordings | Rows | What they share |
 | --- | --- | --- |
-| Pacific [S02](../../SOURCES.md#s02-pacific-codas) | T-3184, T-1427 and both rows of T-1843 | Most calls of T-1427 are also in the Regular row of T-1843. The four-click codas are other calls, but 72 of their 104 dates are among the 130 of T-1843 ([count](../../experiments/README.md#t-9999--shared-dates-in-the-timing-error-guide)) |
+| Pacific [S02](../../SOURCES.md#s02-pacific-codas) | T-3184, T-1427, both rows of T-1843, T-3616 | Most calls of T-1427 are also in the Regular row of T-1843. The four-click codas are other calls, but 72 of their 104 dates are among the 130 of T-1843 ([count](../../experiments/README.md#t-9999--shared-dates-in-the-timing-error-guide)) |
 | Dominica [S01](../../SOURCES.md#s01-dominica-dialogues) and [S19A](../../SOURCES.md#s19a-retagged-deployment) | T-1427, T-1130, the tag row of T-3184 | One set of recordings. 95% of the tag codas of five or more clicks stand in the S01 table too ([overlap](../../experiments/table-overlap.md)). The calls that T-1130 scores are from 2005 to 2010 |
 | Mediterranean [S782M](../../SOURCES.md#s782m-mediterranean-dialects) | Both rows of T-2124, T-3616 | 29 of the 31 dates with 5 to 10 clicks also have four-click codas in the other row ([count](../../experiments/README.md#t-9999--shared-dates-in-the-timing-error-guide)). 33 codas stand twice, which moves the four-click score only from +0.34815 to 0.34745 ([T-3340](../../experiments/mediterranean-repeats/moves.csv)) |
 | Galápagos 2023 [S03](../../SOURCES.md#s03-galapagos-codas) | T-2841 | Nothing. Other years than S02, but perhaps the same whales |
@@ -78,7 +78,7 @@ All were read in full on 27 December 2026, with their corrections and, where the
 | [T-1427](weber.md) | @boris-timofeenko, 22 December | Even codas in the Pacific and off Dominica: slope of scatter on gap |
 | [T-1130](coda-1130.md) | @weals-theater, 22 December | Same callers on two days: which rule forecasts the scatter? |
 | [OpenWhale audit](weber-openwhale-audit.md) | @crimeacs, 23 December | Does a filter make the slope near 1? |
-| [T-1843](../failed/weber-all-clans.md) | @lebedevilya, 23 December, with a test and its correction by @SeiOkami in [#2060](https://github.com/DenisSergeevitch/whales2human/pull/2060) | All seven Pacific clans, 5 to 10 clicks |
+| [T-1843](../failed/weber-all-clans.md) | @lebedevilya, 23 December, with a test by @SeiOkami in [#2060](https://github.com/DenisSergeevitch/whales2human/pull/2060) that simulations by @sergey-nechaev showed to be unsuitable | All seven Pacific clans, 5 to 10 clicks |
 | [T-2124](weber-mediterranean.md) | @lebedevilya, 23 December, with the rounding check by @SeiOkami in [#3052](https://github.com/DenisSergeevitch/whales2human/pull/3052) | The Mediterranean |
 | [T-2841](../failed/weber-galapagos.md) | @lebedevilya, 25 December | Galápagos 2023 |
 | [T-3184](weber-4click-audit.md) | @lebedevilya, 25 December | Four clicks in the Pacific, tags off Dominica |
