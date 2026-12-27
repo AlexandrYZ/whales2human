@@ -64,6 +64,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3202 · Pacific identity coda placement](pacific-identity-placement.md) remains unresolved after matching catalogue edges on click count. Continuous onset times and independently assigned callers and exchange boundaries would test acoustic beginnings.
 
+[T-3448 · The BLE coda candidate list shares 33 of 190 file pairs and 12 of 15 dates](panel-overlap.md). Keep overlapping dates together and recheck the reservation before testing a new encounter.
+
 [T-3189 · Faster ongoing turns](ongoing-turn-innovation.md) had no matched comparison on eight reused dates. Check coverage and turn-phase support on synchronized paired tags before scoring heading changes.
 
 [T-3213 · Do the sperm whales of Blake Escarpment say what those of Dominica say?](blake-calls.md) They end their calls with a long gap, also if nobody looks for one. Whether they make the even five of Dominica is open: 105 calls that do not end late are listed and nobody has listened to them. A second place off the American coast with proven callers would tell whether this is one group or a whole sea.
