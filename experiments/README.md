@@ -1704,6 +1704,10 @@ python3 -I experiments/s299r-sea-state-click-pace/check.py --data-dir "$D" --sco
 
 Expect `VERDICT: NOT_SUPPORTED`, `2,241` strictly pre-exposure deduplicated trains (`12` day-clusters), `P1: ln(ICI_med) ~ SeaState` `rel=-1.653%` (`p_cl=0.0215`, `p_pm=0.6786`), `S1` Swell `-2.159%`, `S2` duration `-0.375%`, and `check.py PASSED` (`4` evaluations, max abs diff `1.066e-14 < 1e-9`).
 
+## T-3617 · Does the November shift survive changing the calibration model?
+
+[Plan](ble-motion-sensitivity/plan.md) · [Replay](ble-motion-sensitivity/README.md) · [Result](../theories/current/ble-motion-sensitivity.md)
+
 ## T-2931 · Scaling of relative coda duration variability with click count across 3 oceans
 
 [Results](../theories/current/cross-ocean-coda-duration-cv.md) · [Plan](cross-ocean-coda-duration-cv/plan.md) · [Scorer](cross-ocean-coda-duration-cv/score.py) · [Independent stdlib check](cross-ocean-coda-duration-cv/check.py) · [Post-hoc permuted-gap shuffle](cross-ocean-coda-duration-cv/shuffle.py) · [Post-hoc variance ratio](cross-ocean-coda-duration-cv/variance_ratio.py).
