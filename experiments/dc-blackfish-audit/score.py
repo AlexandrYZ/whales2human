@@ -13,9 +13,11 @@ of post-freeze diagnostics and plan deviations:
          Astra recon_pub / <20 m restoration counterexample, and corrected wild true-BF onsets
          with behavioral placebo and whale-clustered 95% CIs
   - C3: S148M Isojunno et al. (2020) 2005-2017 GMOO_tsince onset timing audit (all + null-prev)
-  - C4: Repo-wide binary-patched S160W replay across 7 unmodified predictive scripts (8 CLI modes
-        + strict-coverage diagnostic scoring) + T-401 pairwise agreement + T-2611 future-peek audit
-        (exact 450 s bound + exact 200-row sample overlap on the 3 scripts T-2611 tested)
+  - C4: Repo-wide deterministic DW_2h-patched S160W replay across 7 merged predictive scripts (8 CLI
+        modes: untouched original scripts on R0_published, temporary variant-pinned copies verified
+        against replay-checksums.tsv on R1-R3 with no hashlib override, plus in-memory strict-coverage
+        diagnostic scoring) + T-401 pairwise agreement + T-2611 future-peek audit (exact 450 s bound
+        + exact 200-row sample overlap on the 3 scripts T-2611 tested)
 
 Zero source rows, click timestamps, coordinates, or verbatim auditor notes are emitted to JSON.
 """
@@ -36,6 +38,7 @@ import subprocess
 import sys
 import tempfile
 import warnings
+import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -2253,61 +2256,132 @@ def run_test_c3(audit: pd.DataFrame, s148_path: Path) -> dict:
     }
 
 
+REPLAY_CHECKSUMS_PATH = Path(__file__).resolve().parent / "replay-checksums.tsv"
+
 # =============================================================================
 # TEST C4: REPO-WIDE BINARY-PATCHED S160W REPLAY + T-2611 FUTURE-PEEK AUDIT
 # =============================================================================
 
-def patch_s160w_dw2h(orig_rdata_path: Path, new_dw2h: np.ndarray, out_path: Path) -> str:
-    """Create a temporary gzipped RDX3 S160W file replacing ONLY the 17,710-int32 DW_2h vector."""
+def deterministic_gzip_stored(data: bytes) -> bytes:
+    """Write a byte-deterministic RFC 1952 / RFC 1951 stored-block gzip stream (mtime=0, OS=255).
+
+    Uses uncompressed (type-0) deflate blocks so output bytes and SHA-256 digests are invariant
+    across zlib implementations, Python versions, operating systems, and wall-clock time.
+    """
+    out = bytearray(b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\xff")
+    n = len(data)
+    if n == 0:
+        out.extend(b"\x01\x00\x00\xff\xff")
+    else:
+        for off in range(0, n, 65535):
+            chunk = data[off : off + 65535]
+            clen = len(chunk)
+            out.append(1 if off + clen == n else 0)
+            out.extend(struct.pack("<HH", clen, clen ^ 0xFFFF))
+            out.extend(chunk)
+    out.extend(struct.pack("<II", zlib.crc32(data) & 0xFFFFFFFF, n & 0xFFFFFFFF))
+    return bytes(out)
+
+
+def load_replay_checksums(path: Path = REPLAY_CHECKSUMS_PATH) -> dict[str, dict]:
+    """Read separately documented per-variant SHA-256 checksums for S160W C4 replays."""
+    if not path.exists():
+        raise FileNotFoundError(f"Missing replay checksum manifest: {path}")
+    pins: dict[str, dict] = {}
+    with path.open("r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        for row in reader:
+            v = row["variant"].strip()
+            sha = row["sha256"].strip().lower()
+            raw_sha = row["raw_rdx3_sha256"].strip().lower()
+            nbytes = int(row["bytes"])
+            assert re.fullmatch(r"[0-9a-f]{64}", sha), f"Invalid sha256 for {v}: {sha}"
+            assert re.fullmatch(r"[0-9a-f]{64}", raw_sha), f"Invalid raw_rdx3_sha256 for {v}: {raw_sha}"
+            pins[v] = {
+                "filename": row["filename"].strip(),
+                "sha256": sha,
+                "raw_rdx3_sha256": raw_sha,
+                "bytes": nbytes,
+                "description": row["description"].strip(),
+            }
+    expected_variants = {"R0_published", "R1_nodc_causal", "R2_truebf_causal", "R3_zero"}
+    assert set(pins.keys()) == expected_variants, f"Unexpected replay variants: {sorted(pins.keys())}"
+    assert pins["R0_published"]["sha256"] == PINNED_SHA256["Supplementary_data.Rdata"]
+    assert len({p["sha256"] for p in pins.values()}) == len(expected_variants), "Duplicate replay SHA-256s"
+    return pins
+
+
+def patch_s160w_dw2h(orig_rdata_path: Path, new_dw2h: np.ndarray, out_path: Path) -> tuple[str, str]:
+    """Create a deterministic stored-gzip RDX3 S160W file replacing ONLY the 17,710-int32 DW_2h vector."""
     raw = gzip.decompress(orig_rdata_path.read_bytes())
     orig_dw = np.asarray(rdata.read_rda(orig_rdata_path)["mtab"]["DW_2h"], dtype=">i4").tobytes()
-    assert raw.count(orig_dw) == 1, "Expected unique byte occurrence of DW_2h vector in S160W"
+    if raw.count(orig_dw) != 1:
+        raise AssertionError("Expected unique byte occurrence of DW_2h vector in S160W")
     off = raw.find(orig_dw)
     new_bytes = np.asarray(new_dw2h, dtype=">i4").tobytes()
-    assert len(new_bytes) == len(orig_dw)
+    if len(new_bytes) != len(orig_dw):
+        raise AssertionError("Patched DW_2h byte length mismatch")
     patched_raw = raw[:off] + new_bytes + raw[off + len(orig_dw) :]
-    gz_bytes = gzip.compress(patched_raw, compresslevel=6)
+    gz_bytes = deterministic_gzip_stored(patched_raw)
     out_path.write_bytes(gz_bytes)
-    return hashlib.sha256(gz_bytes).hexdigest()
+    disk_bytes = out_path.read_bytes()
+    if gzip.decompress(disk_bytes) != patched_raw:
+        raise AssertionError(f"Stored-gzip roundtrip verification failed for {out_path}")
+    return sha256_file(out_path), hashlib.sha256(patched_raw).hexdigest()
 
 
-def run_repo_script(
-    repo_root: Path, script_rel: str, script_args: list[str], patched_path: Path | None = None, orig_sha: str | None = None
-) -> tuple[int, str, str]:
-    """Run an unmodified whales2human script. If patched_path is given, override ONLY the SHA-256 of that temp file."""
-    script_path = repo_root / script_rel
-    if patched_path is None:
-        cmd = [sys.executable, "-B", str(script_path), *script_args]
-    else:
-        patched_sha = sha256_file(patched_path)
-        wrapper = f"""
-import hashlib, runpy, sys
-_ORIG = hashlib.sha256
-_PATCHED_SHA = {patched_sha!r}
-_SPOOF_SHA = {orig_sha!r}
-class _Wrap:
-    def __init__(self, h): self._h = h
-    def update(self, b): self._h.update(b)
-    def hexdigest(self):
-        d = self._h.hexdigest()
-        return _SPOOF_SHA if d == _PATCHED_SHA else d
-    def digest(self): return self._h.digest()
-def _sha256(data=b"", *a, **k):
-    return _Wrap(_ORIG(data, *a, **k))
-hashlib.sha256 = _sha256
-sys.argv = [{str(script_path)!r}] + {script_args!r}
-sys.path.insert(0, {str(script_path.parent)!r})
-runpy.run_path({str(script_path)!r}, run_name="__main__")
-"""
-        cmd = [sys.executable, "-c", wrapper]
+def stage_replay_scripts(repo_root: Path, orig_sha: str, variant_sha: str, stage_dir: Path) -> dict[str, Path]:
+    """Stage temporary copies of the 7 replayed scripts (+ buzz_rdx.py) pinned explicitly to `variant_sha`.
+
+    Preserves the original repo scripts on disk untouched and avoids any hashlib override: each
+    staged script executes its real SHA-256 check against `variant_sha` (distinct from `orig_sha`).
+    """
+    if variant_sha == orig_sha:
+        raise AssertionError("Refusing to stage replay scripts with unchanged original SHA-256")
+    stage_dir.mkdir(parents=True, exist_ok=True)
+    exp_dir = repo_root / "experiments"
+
+    def _copy_with_pin(name: str, old_hex: str, new_hex: str) -> Path:
+        src = (exp_dir / name).read_text(encoding="utf-8")
+        if src.count(old_hex) != 1:
+            raise AssertionError(f"Expected unique occurrence of {old_hex} in experiments/{name}")
+        dst = stage_dir / name
+        dst.write_text(src.replace(old_hex, new_hex, 1), encoding="utf-8")
+        return dst
+
+    staged: dict[str, Path] = {}
+    for name in ("delayed_buzz.py", "buzz_recency.py", "buzz_layer.py", "stroke_dip.py"):
+        staged[f"experiments/{name}"] = _copy_with_pin(name, orig_sha, variant_sha)
+
+    # Scripts sharing buzz_rdx.py: pin buzz_rdx.py to variant_sha, copy buzz_time_direction.py and
+    # buzz_package_repeat.py verbatim, and update only PINS["buzz_rdx.py"] in buzz_issue_gates.py
+    orig_rdx_sha = sha256_file(exp_dir / "buzz_rdx.py")
+    staged_rdx = _copy_with_pin("buzz_rdx.py", orig_sha, variant_sha)
+    staged_rdx_sha = sha256_file(staged_rdx)
+    if staged_rdx_sha == orig_rdx_sha:
+        raise AssertionError("Staged buzz_rdx.py SHA-256 did not change")
+
+    for name in ("buzz_time_direction.py", "buzz_package_repeat.py"):
+        dst = stage_dir / name
+        dst.write_bytes((exp_dir / name).read_bytes())
+        staged[f"experiments/{name}"] = dst
+
+    staged["experiments/buzz_issue_gates.py"] = _copy_with_pin("buzz_issue_gates.py", orig_rdx_sha, staged_rdx_sha)
+    return staged
+
+
+def run_repo_script(repo_root: Path, script_path: Path, script_args: list[str]) -> tuple[int, str, str]:
+    """Run a script directly in a clean subprocess without any hashlib or checksum override."""
+    cmd = [sys.executable, "-B", str(script_path), *script_args]
     env = os.environ.copy()
+    env.pop("PYTHONOPTIMIZE", None)
     env["OPENBLAS_NUM_THREADS"] = "1"
     proc = subprocess.run(cmd, cwd=str(repo_root), capture_output=True, text=True, env=env, timeout=180)
     return proc.returncode, proc.stdout, proc.stderr
 
 
 def parse_script_metrics(name: str, out: str) -> dict:
-    """Extract canonical scalar summary metrics from each unmodified script's stdout (zero source rows)."""
+    """Extract canonical scalar summary metrics from each replayed script's stdout (zero source rows)."""
     m: dict = {}
     lines = out.splitlines()
     if name == "delayed_buzz":
@@ -2575,7 +2649,7 @@ def audit_t2611_future_peeks(audit: pd.DataFrame, s160_raw: dict, repo_root: Pat
         td_p = Path(td)
 
         # 1. delayed_buzz.py (T-95/#160) — TESTED by T-2611 (adapter 11)
-        rc, out, err = run_repo_script(repo_root, "experiments/delayed_buzz.py", [str(orig_rdata), "--transfer", "--details"])
+        rc, out, err = run_repo_script(repo_root, repo_root / "experiments/delayed_buzz.py", [str(orig_rdata), "--transfer", "--details"])
         assert rc == 0, err
         db_pairs = []
         pos_to_tag_local = {}
@@ -2598,7 +2672,7 @@ def audit_t2611_future_peeks(audit: pd.DataFrame, s160_raw: dict, repo_root: Pat
 
         # 2. buzz_recency.py (T-95/#374) — TESTED by T-2611 (adapter 73)
         rec_csv = td_p / "recency.csv"
-        rc, out, err = run_repo_script(repo_root, "experiments/buzz_recency.py", [str(orig_rdata), "--rows", str(rec_csv)])
+        rc, out, err = run_repo_script(repo_root, repo_root / "experiments/buzz_recency.py", [str(orig_rdata), "--rows", str(rec_csv)])
         assert rc == 0, err
         key_to_pos = {(r.ind.removeprefix("sw19_"), int(round(r.dt * 10))): int(r.pos_id) for r in s160.itertuples(index=False)}
         rec_df = pd.read_csv(rec_csv)
@@ -2615,7 +2689,7 @@ def audit_t2611_future_peeks(audit: pd.DataFrame, s160_raw: dict, repo_root: Pat
         program_leaks["buzz_recency (T-95/#374)"] = summarize_leaks(rows_br, dw2h_prev1_pos, leaked_by_pos, True, br_sample)
 
         # 3. buzz_layer.py (T-163) — NOT tested by T-2611
-        rc, out, err = run_repo_script(repo_root, "experiments/buzz_layer.py", [str(orig_rdata), "--details"])
+        rc, out, err = run_repo_script(repo_root, repo_root / "experiments/buzz_layer.py", [str(orig_rdata), "--details"])
         assert rc == 0, err
         lines = out.splitlines()
         hdr_idx = next(idx for idx, l in enumerate(lines) if l.startswith("group,b,i,"))
@@ -2625,7 +2699,7 @@ def audit_t2611_future_peeks(audit: pd.DataFrame, s160_raw: dict, repo_root: Pat
         program_leaks["buzz_layer (T-163)"] = summarize_leaks(rows_bl, dw2h_prev1_rname, leaked_by_rname, False)
 
         # 4. stroke_dip.py (T-228) — TESTED by T-2611 (adapter 31)
-        rc, out, err = run_repo_script(repo_root, "experiments/stroke_dip.py", [str(orig_rdata), "--pairs", "--details"])
+        rc, out, err = run_repo_script(repo_root, repo_root / "experiments/stroke_dip.py", [str(orig_rdata), "--pairs", "--details"])
         assert rc == 0, err
         rows_sd = []
         sd_pairs = []
@@ -2643,14 +2717,14 @@ def audit_t2611_future_peeks(audit: pd.DataFrame, s160_raw: dict, repo_root: Pat
 
         # 5. buzz_time_direction.py (T01/#1038) — NOT tested by T-2611
         btd_csv = td_p / "btd.csv"
-        rc, out, err = run_repo_script(repo_root, "experiments/buzz_time_direction.py", [str(orig_rdata), "--events", str(btd_csv)])
+        rc, out, err = run_repo_script(repo_root, repo_root / "experiments/buzz_time_direction.py", [str(orig_rdata), "--events", str(btd_csv)])
         assert rc == 0, err
         rows_btd = [int(x) for x in pd.read_csv(btd_csv)["Brow"].tolist()]
         program_leaks["buzz_time_direction (T01/#1038)"] = summarize_leaks(rows_btd, dw2h_prev1_rname, leaked_by_rname, False)
 
         # 6. buzz_issue_gates.py (T01/#1296) — NOT tested by T-2611; filter out 1 censored issued row (y is NaN -> 1,766 scored!)
         big_csv = td_p / "big.csv"
-        rc, out, err = run_repo_script(repo_root, "experiments/buzz_issue_gates.py", [str(orig_rdata), "--details", str(big_csv)])
+        rc, out, err = run_repo_script(repo_root, repo_root / "experiments/buzz_issue_gates.py", [str(orig_rdata), "--details", str(big_csv)])
         assert rc == 0, err
         big_df = pd.read_csv(big_csv)
         big_scored = big_df[pd.notna(big_df["y"])]
@@ -2659,7 +2733,7 @@ def audit_t2611_future_peeks(audit: pd.DataFrame, s160_raw: dict, repo_root: Pat
 
         # 7. buzz_package_repeat.py (T01/#1495) — NOT tested by T-2611
         bpr_csv = td_p / "bpr.csv"
-        rc, out, err = run_repo_script(repo_root, "experiments/buzz_package_repeat.py", [str(orig_rdata), "--details", str(bpr_csv)])
+        rc, out, err = run_repo_script(repo_root, repo_root / "experiments/buzz_package_repeat.py", [str(orig_rdata), "--details", str(bpr_csv)])
         assert rc == 0, err
         rows_bpr = [int(x) for x in pd.read_csv(bpr_csv)["b_first"].tolist()]
         program_leaks["buzz_package_repeat (T01/#1495)"] = summarize_leaks(rows_bpr, dw2h_prev1_rname, leaked_by_rname, False)
@@ -2677,6 +2751,13 @@ def audit_t2611_future_peeks(audit: pd.DataFrame, s160_raw: dict, repo_root: Pat
 def run_test_c4(audit: pd.DataFrame, s160_raw: dict, orig_rdata: Path, repo_root: Path) -> dict:
     df = build_s160w_repaired_columns(audit, s160_raw["mtab"])
     orig_sha = PINNED_SHA256["Supplementary_data.Rdata"]
+    replay_pins = load_replay_checksums()
+
+    orig_bytes = orig_rdata.read_bytes()
+    orig_raw_sha = hashlib.sha256(gzip.decompress(orig_bytes)).hexdigest()
+    assert hashlib.sha256(orig_bytes).hexdigest() == replay_pins["R0_published"]["sha256"]
+    assert orig_raw_sha == replay_pins["R0_published"]["raw_rdx3_sha256"]
+    assert len(orig_bytes) == replay_pins["R0_published"]["bytes"]
 
     variants = {
         "R0_published": None,
@@ -2687,43 +2768,95 @@ def run_test_c4(audit: pd.DataFrame, s160_raw: dict, orig_rdata: Path, repo_root
 
     replays = {}
     strict_btd_diag = {}
+    verified_replay_checksums = {
+        "R0_published": {
+            "filename": replay_pins["R0_published"]["filename"],
+            "sha256": replay_pins["R0_published"]["sha256"],
+            "raw_rdx3_sha256": orig_raw_sha,
+            "bytes": len(orig_bytes),
+        }
+    }
     with tempfile.TemporaryDirectory() as td:
         td_p = Path(td)
         var_paths = {"R0_published": orig_rdata}
+        staged_scripts: dict[str, dict[str, Path]] = {}
         for vname, vec in variants.items():
             if vec is not None:
-                vp = td_p / f"S160W_{vname}.Rdata"
-                patch_s160w_dw2h(orig_rdata, vec, vp)
+                pin = replay_pins[vname]
+                vp = td_p / pin["filename"]
+                gz_sha, raw_sha = patch_s160w_dw2h(orig_rdata, vec, vp)
+                if gz_sha != pin["sha256"] or raw_sha != pin["raw_rdx3_sha256"] or vp.stat().st_size != pin["bytes"]:
+                    raise ValueError(
+                        f"Replay input checksum mismatch for {vname}: "
+                        f"got ({gz_sha}, {raw_sha}, {vp.stat().st_size}), "
+                        f"expected ({pin['sha256']}, {pin['raw_rdx3_sha256']}, {pin['bytes']})"
+                    )
                 var_paths[vname] = vp
+                staged_scripts[vname] = stage_replay_scripts(repo_root, orig_sha, gz_sha, td_p / f"scripts_{vname}")
+                verified_replay_checksums[vname] = {
+                    "filename": pin["filename"],
+                    "sha256": gz_sha,
+                    "raw_rdx3_sha256": raw_sha,
+                    "bytes": vp.stat().st_size,
+                }
 
         scripts = [
-            ("delayed_buzz", "experiments/delayed_buzz.py", lambda p, o: [str(p), "--transfer"]),
-            ("buzz_recency", "experiments/buzz_recency.py", lambda p, o: [str(p)]),
-            ("buzz_layer", "experiments/buzz_layer.py", lambda p, o: [str(p)]),
-            ("stroke_dip", "experiments/stroke_dip.py", lambda p, o: [str(p), "--pairs"]),
-            ("buzz_time_direction", "experiments/buzz_time_direction.py", lambda p, o: [str(p), "--events", str(o)]),
-            ("buzz_time_direction_strict", "experiments/buzz_time_direction.py", lambda p, o: [str(p), "--strict-coverage", "--events", str(o)]),
-            ("buzz_issue_gates", "experiments/buzz_issue_gates.py", lambda p, o: [str(p), "--details", str(o)]),
-            ("buzz_package_repeat", "experiments/buzz_package_repeat.py", lambda p, o: [str(p), "--details", str(o)]),
+            ("delayed_buzz", "experiments/delayed_buzz.py", lambda p, o: [str(p), "--transfer"], "Check the supplementary release"),
+            ("buzz_recency", "experiments/buzz_recency.py", lambda p, o: [str(p)], "Supplementary_data.Rdata"),
+            ("buzz_layer", "experiments/buzz_layer.py", lambda p, o: [str(p)], "Supplementary_data.Rdata"),
+            ("stroke_dip", "experiments/stroke_dip.py", lambda p, o: [str(p), "--pairs"], "Unexpected supplementary file"),
+            ("buzz_time_direction", "experiments/buzz_time_direction.py", lambda p, o: [str(p), "--events", str(o)], "hashlib.sha256(raw).hexdigest()"),
+            ("buzz_time_direction_strict", "experiments/buzz_time_direction.py", lambda p, o: [str(p), "--strict-coverage", "--events", str(o)], "hashlib.sha256(raw).hexdigest()"),
+            ("buzz_issue_gates", "experiments/buzz_issue_gates.py", lambda p, o: [str(p), "--details", str(o)], "hashlib.sha256(raw).hexdigest()"),
+            ("buzz_package_repeat", "experiments/buzz_package_repeat.py", lambda p, o: [str(p), "--details", str(o)], "hashlib.sha256(raw).hexdigest()"),
         ]
 
-        for sname, srel, arg_fn in scripts:
+        # Full negative verification across all 7 unique scripts:
+        #   (a) untouched original scripts reject modified R1 input with rc==1 and expected SHA error,
+        #   (b) R1-pinned copies reject original R0 input with rc==1 and expected SHA error,
+        #   (c) R1-pinned copies reject distinct modified R2 input with rc==1 and expected SHA error.
+        neg_checked = set()
+        n_neg_orig_vs_r1 = 0
+        n_neg_r1_vs_r0 = 0
+        n_neg_r1_vs_r2 = 0
+        for sname, srel, arg_fn, err_token in scripts:
+            if srel in neg_checked:
+                continue
+            neg_checked.add(srel)
+            neg_out = td_p / f"neg_{sname}.csv"
+            for label, script_p, bad_in in (
+                ("orig_vs_R1", repo_root / srel, var_paths["R1_nodc_causal"]),
+                ("R1_vs_R0", staged_scripts["R1_nodc_causal"][srel], orig_rdata),
+                ("R1_vs_R2", staged_scripts["R1_nodc_causal"][srel], var_paths["R2_truebf_causal"]),
+            ):
+                rc_neg, _, err_neg = run_repo_script(repo_root, script_p, arg_fn(bad_in, neg_out))
+                if rc_neg != 1 or err_token not in err_neg:
+                    raise AssertionError(
+                        f"Negative SHA check {label} failed on {srel}: rc={rc_neg}, expected token={err_token!r}, stderr={err_neg!r}"
+                    )
+            n_neg_orig_vs_r1 += 1
+            n_neg_r1_vs_r0 += 1
+            n_neg_r1_vs_r2 += 1
+
+        for sname, srel, arg_fn, _ in scripts:
             replays[sname] = {}
             for vname, vp in var_paths.items():
                 tmp_out = td_p / f"{sname}_{vname}.csv"
-                rc, out, err = run_repo_script(
-                    repo_root,
-                    srel,
-                    arg_fn(vp, tmp_out),
-                    patched_path=None if vname == "R0_published" else vp,
-                    orig_sha=orig_sha,
-                )
+                script_to_run = (repo_root / srel) if vname == "R0_published" else staged_scripts[vname][srel]
+                actual_disk_sha = sha256_file(vp)
+                if actual_disk_sha != verified_replay_checksums[vname]["sha256"]:
+                    raise AssertionError(f"On-disk SHA-256 drift for {vp}")
+                rc, out, err = run_repo_script(repo_root, script_to_run, arg_fn(vp, tmp_out))
                 if rc != 0:
-                    raise RuntimeError(f"Unmodified script {sname} failed on {vname} (rc={rc}): {err}")
+                    raise RuntimeError(f"Replay script {sname} failed on {vname} (rc={rc}): {err}")
                 metrics = parse_script_metrics(sname, out)
                 if vname == "R0_published":
                     _verify_r0_baseline(sname, metrics)
-                replays[sname][vname] = {"returncode": rc, "metrics": metrics}
+                replays[sname][vname] = {
+                    "returncode": rc,
+                    "input_sha256": actual_disk_sha,
+                    "metrics": metrics,
+                }
 
         for vname, vec in variants.items():
             strict_btd_diag[vname] = _diagnostic_score_strict_btd(repo_root, orig_rdata, vec)
@@ -2776,9 +2909,17 @@ def run_test_c4(audit: pd.DataFrame, s160_raw: dict, orig_rdata: Path, repo_root
     t2611_peeks = audit_t2611_future_peeks(audit, s160_raw, repo_root, orig_rdata)
 
     return {
-        "n_unmodified_scripts_replayed": 7,
+        "n_scripts_replayed": 7,
         "n_cli_modes_replayed": 8,
         "r0_pinned_baselines_verified": True,
+        "replay_input_checksums": verified_replay_checksums,
+        "replay_checksum_verification": {
+            "manifest": "experiments/dc-blackfish-audit/replay-checksums.tsv",
+            "hashlib_override_removed": True,
+            "n_orig_scripts_rejected_r1_with_sha_error": n_neg_orig_vs_r1,
+            "n_r1_scripts_rejected_r0_with_sha_error": n_neg_r1_vs_r0,
+            "n_r1_scripts_rejected_r2_with_sha_error": n_neg_r1_vs_r2,
+        },
         "replays": replays,
         "t1038_strict_coverage_diagnostic_scoring": strict_btd_diag,
         "t401_pair_dw2h": t401_table,
@@ -2887,7 +3028,16 @@ def run_self_test() -> None:
         assert len(ext_aud) == 1602 + 37663
         assert len(ext_mt["mtab"]) == 28358 and len(ext_dt["dtab"]) == 704 and len(ext_dt["base"]) == 363
 
-    print("SELF-TEST PASSED: sign-flip, double-click ICI, 450 s causal bound, order-invariant symGLM, rank-aware OLS, duplicate shift & extract loader.")
+    # 7. Deterministic stored-gzip writer + replay-checksums.tsv schema & distinct-hash invariant
+    payload = b"RDX3\nX\n" + bytes(range(256)) * 600
+    gz1 = deterministic_gzip_stored(payload)
+    gz2 = deterministic_gzip_stored(payload)
+    assert gz1 == gz2 and gzip.decompress(gz1) == payload
+    if REPLAY_CHECKSUMS_PATH.exists():
+        rpins = load_replay_checksums(REPLAY_CHECKSUMS_PATH)
+        assert len(rpins) == 4 and rpins["R0_published"]["sha256"] != rpins["R1_nodc_causal"]["sha256"]
+
+    print("SELF-TEST PASSED: sign-flip, double-click ICI, 450 s causal bound, order-invariant symGLM, rank-aware OLS, duplicate shift, extract loader & deterministic replay checksums.")
 
 
 def main() -> None:

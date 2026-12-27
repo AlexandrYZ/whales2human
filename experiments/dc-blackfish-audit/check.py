@@ -22,8 +22,10 @@ plus the 5 committed extract files when OSF files are absent), rejects NaN/Inf a
   - C3: all S148M GMOO_tsince resets (63/64 all, 9/10 null-prev, true-BF-only, per-tag, classification)
   - C4: exact 450 s S160W future leaks, all 11 T-401 pairs x 4 variants, T01/#1038 default
         eligibility/leaks, and full pure-stdlib T01/#1038 --strict-coverage ridge regression + pass_rule verdicts
-On the 8x4 unmodified-script CLI replay summaries, verifies rc==0, non-empty metrics, pinned R0
-baselines, and T-2611 program leak counts / 200-row sample overlap schema.
+On the 8x4 CLI replay summaries (untouched scripts on R0_published; temporary variant-pinned copies
+on R1-R3), independently reconstructs all three deterministic stored-gzip replay inputs to verify
+their exact SHA-256 digests against `replay-checksums.tsv` and `results.json`, and checks rc==0,
+non-empty metrics, pinned R0 baselines, and T-2611 program leak counts / 200-row sample overlap schema.
 """
 
 from __future__ import annotations
@@ -38,6 +40,7 @@ import math
 import re
 import struct
 import sys
+import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -2945,13 +2948,84 @@ def verify_all(inputs_root: Path, results_path: Path) -> None:
                 assert_close(f"C4 T01/#1038 strict diag {vname}.{fk}", diag_got[fk], diag_exp[fk], 2e-5)
             assert_eq(f"C4 T01/#1038 strict diag {vname}.verdict", diag_got["verdict"], diag_exp["verdict"])
 
-    # Verify all 8 x 4 replay exit codes + R0 pinned baselines + by_program schema/T-2611 scope
+    # Verify deterministic stored-gzip replay inputs against replay-checksums.tsv and results.json
+    replay_manifest_path = Path(__file__).resolve().parent / "replay-checksums.tsv"
+    assert replay_manifest_path.exists(), f"Missing replay checksum manifest: {replay_manifest_path}"
+    manifest_pins: dict[str, dict] = {}
+    with replay_manifest_path.open("r", encoding="utf-8", newline="") as mf:
+        for row in csv.DictReader(mf, delimiter="\t"):
+            manifest_pins[row["variant"].strip()] = {
+                "filename": row["filename"].strip(),
+                "sha256": row["sha256"].strip().lower(),
+                "raw_rdx3_sha256": row["raw_rdx3_sha256"].strip().lower(),
+                "bytes": int(row["bytes"]),
+            }
+    assert_eq("C4 replay manifest variants", sorted(manifest_pins.keys()), ["R0_published", "R1_nodc_causal", "R2_truebf_causal", "R3_zero"])
+    assert_eq("C4 replay manifest distinct hashes", len({v["sha256"] for v in manifest_pins.values()}), 4)
+
+    def _det_gz_pure(data: bytes) -> bytes:
+        out = bytearray(b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\xff")
+        n_b = len(data)
+        if n_b == 0:
+            out.extend(b"\x01\x00\x00\xff\xff")
+        else:
+            for off_b in range(0, n_b, 65535):
+                ch = data[off_b : off_b + 65535]
+                cl = len(ch)
+                out.append(1 if off_b + cl == n_b else 0)
+                out.extend(struct.pack("<HH", cl, cl ^ 0xFFFF))
+                out.extend(ch)
+        out.extend(struct.pack("<II", zlib.crc32(data) & 0xFFFFFFFF, n_b & 0xFFFFFFFF))
+        return bytes(out)
+
+    orig_s160_bytes = paths["Supplementary_data.Rdata"].read_bytes()
+    orig_s160_raw = gzip.decompress(orig_s160_bytes)
+    orig_dw_bytes = struct.pack(f">{n160}i", *s160_flags["DW_2h_pub"])
+    assert orig_s160_raw.count(orig_dw_bytes) == 1, "Expected unique DW_2h int32 vector in S160W RDX3"
+    dw_off = orig_s160_raw.find(orig_dw_bytes)
+
+    expected_replay_meta: dict[str, dict] = {
+        "R0_published": {
+            "filename": "Supplementary_data.Rdata",
+            "sha256": hashlib.sha256(orig_s160_bytes).hexdigest(),
+            "raw_rdx3_sha256": hashlib.sha256(orig_s160_raw).hexdigest(),
+            "bytes": len(orig_s160_bytes),
+        }
+    }
+    for vname, fname, fvec in [
+        ("R1_nodc_causal", "S160W_R1_nodc_causal.Rdata", s160_flags["DW_2h_nodc_causal"]),
+        ("R2_truebf_causal", "S160W_R2_truebf_causal.Rdata", s160_flags["DW_2h_truebf_causal"]),
+        ("R3_zero", "S160W_R3_zero.Rdata", zero_flag),
+    ]:
+        patched_raw = orig_s160_raw[:dw_off] + struct.pack(f">{n160}i", *fvec) + orig_s160_raw[dw_off + len(orig_dw_bytes) :]
+        patched_gz = _det_gz_pure(patched_raw)
+        assert gzip.decompress(patched_gz) == patched_raw, f"Stored-gzip roundtrip failed for {vname}"
+        expected_replay_meta[vname] = {
+            "filename": fname,
+            "sha256": hashlib.sha256(patched_gz).hexdigest(),
+            "raw_rdx3_sha256": hashlib.sha256(patched_raw).hexdigest(),
+            "bytes": len(patched_gz),
+        }
+
+    res_replay_meta = c4["replay_input_checksums"]
+    for vname, comp in expected_replay_meta.items():
+        for k in ("filename", "sha256", "raw_rdx3_sha256", "bytes"):
+            assert_eq(f"C4 manifest.{vname}.{k}", comp[k], manifest_pins[vname][k])
+            assert_eq(f"C4 results.{vname}.{k}", comp[k], res_replay_meta[vname][k])
+    ver_flags = c4["replay_checksum_verification"]
+    assert_eq("C4 hashlib_override_removed", ver_flags["hashlib_override_removed"], True)
+    assert_eq("C4 n_orig_rejected_r1", ver_flags["n_orig_scripts_rejected_r1_with_sha_error"], 7)
+    assert_eq("C4 n_r1_rejected_r0", ver_flags["n_r1_scripts_rejected_r0_with_sha_error"], 7)
+    assert_eq("C4 n_r1_rejected_r2", ver_flags["n_r1_scripts_rejected_r2_with_sha_error"], 7)
+
+    # Verify all 8 x 4 replay exit codes + input SHA-256 + R0 pinned baselines + by_program schema/T-2611 scope
     expected_replays = sorted(PINNED_R0_BASELINES.keys())
     assert_eq("C4 replay keys", sorted(c4["replays"].keys()), expected_replays)
     for sname in expected_replays:
         for vname in ("R0_published", "R1_nodc_causal", "R2_truebf_causal", "R3_zero"):
             rec = c4["replays"][sname][vname]
             assert_eq(f"C4.{sname}.{vname}.rc", rec["returncode"], 0)
+            assert_eq(f"C4.{sname}.{vname}.input_sha256", rec["input_sha256"], expected_replay_meta[vname]["sha256"])
             assert len(rec["metrics"]) > 0, f"Empty metrics for {sname}.{vname}"
             if vname == "R0_published":
                 for k, exp_v in PINNED_R0_BASELINES[sname].items():
@@ -3095,6 +3169,15 @@ def run_self_test() -> None:
         assert_eq("self_test.extract_mtab_len", len(read_csv_gz_cols(ext_dir / "s2648r_mtabs_c2b.csv.gz", {"ind", "Session"})["ind"]), 28358)
         assert_eq("self_test.extract_dtab_len", len(read_csv_gz_cols(ext_dir / "s2648r_dtab_c2b.csv.gz", {"ind"})["ind"]), 704)
         assert_eq("self_test.extract_base_len", len(read_csv_gz_cols(ext_dir / "s2648r_base_c2b.csv.gz", {"ind"})["ind"]), 363)
+
+    replay_manifest = Path(__file__).resolve().parent / "replay-checksums.tsv"
+    if replay_manifest.exists():
+        with replay_manifest.open("r", encoding="utf-8", newline="") as mf:
+            mrows = list(csv.DictReader(mf, delimiter="\t"))
+        assert_eq("self_test.replay_manifest_len", len(mrows), 4)
+        assert_eq("self_test.replay_manifest_distinct", len({r["sha256"] for r in mrows}), 4)
+        by_v = {r["variant"]: r for r in mrows}
+        assert_eq("self_test.replay_manifest_r0", by_v["R0_published"]["sha256"], EXPECTED_SHA256["Supplementary_data.Rdata"])
 
     print("CHECK.PY PURE-STDLIB SELF-TEST PASSED.")
 

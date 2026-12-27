@@ -1,6 +1,6 @@
 # Norwegian 3S `dc`-as-blackfish & `-7.5 min` look-ahead audit
 
-[Discovery report](../../discoveries/double-clicks-as-blackfish.md) · [Frozen plan (`aa8daf4db`)](plan.md) · [Credited CC BY 4.0 `S2648R` extract](extract/README.md) · [Pinned inputs](inputs.sha256) · [Primary scorer](score.py) · [Independent pure-stdlib verifier](check.py) · [Derived summary](results.json)
+[Discovery report](../../discoveries/double-clicks-as-blackfish.md) · [Frozen plan (`aa8daf4db`)](plan.md) · [Credited CC BY 4.0 `S2648R` extract](extract/README.md) · [Pinned upstream inputs](inputs.sha256) · [Derived replay checksums](replay-checksums.tsv) · [Primary scorer](score.py) · [Independent pure-stdlib verifier](check.py) · [Derived summary](results.json)
 
 ## Inputs & credited CC BY 4.0 `S2648R` extract
 
@@ -13,6 +13,21 @@ Place the three non-OSF upstream files under a local folder `$DATA` (in `S160W/`
 For **[S2648R](../../SOURCES.md#s2648r-norwegian-sound-intervals)** (`experiment_clean.RData`, `mtabs.rd`, `dtabs.rd`; Burslem, Miller & Isojunno 2026, OSF `g698z`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), both `score.py` and `check.py` support **two identical modes**:
 1. **Default (no OSF download required):** If all three raw `S2648R` `.RData`/`.rd` files are absent from `$DATA`, both scripts automatically load and SHA-256-verify the credited CC BY 4.0 extract committed in [`extract/`](extract/README.md) (`DW`/`DW?` rows, `RC`/`BUZZ` rows, and C2b columns of `mtabs.rd`/`dtabs.rd`; no `Lat`/`Lon` columns, derived `Bathy`/`ts_solno` covariates retained). Providing a partial subset of raw `S2648R` files raises an explicit error.
 2. **Full raw OSF mode:** If all three raw files (`S2648R/experiment_clean.RData`, `mtabs.rd`, `dtabs.rd`) are placed in `$DATA`, both scripts verify their pinned SHA-256 digests in [`inputs.sha256`](inputs.sha256) and read them directly, and `check.py` additionally verifies exact cell-by-cell parity between the raw OSF tables and the five committed extract files. Both modes produce byte-identical `results.json`.
+
+## C4 replay input verification (no checksum override)
+
+Original repository scripts in `experiments/` and their `S160W` SHA-256 checks (`aba021b7…`) remain completely untouched:
+- On **`R0_published`**, `score.py` runs all `7` untouched repository scripts (`8` CLI modes) directly against the pinned `Supplementary_data.Rdata` and confirms every published baseline.
+- On **`R1_nodc_causal`**, **`R2_truebf_causal`**, and **`R3_zero`**, `score.py` writes deterministic RFC-1952/1951 stored-gzip RDX3 copies (replacing only the `17,710`-element big-endian `int32` `DW_2h` vector), verifies each on-disk replay file's SHA-256, raw RDX3 SHA-256, and byte size against the separately documented digests in [`replay-checksums.tsv`](replay-checksums.tsv), and runs temporary copies of the scripts in a temporary directory with **no `hashlib.sha256` override**: `delayed_buzz.py`, `buzz_recency.py`, `buzz_layer.py`, `stroke_dip.py`, and shared reader `buzz_rdx.py` have only their expected `S160W` SHA-256 literal set to that variant's documented checksum, `buzz_time_direction.py` and `buzz_package_repeat.py` are copied byte-for-byte unchanged, and `buzz_issue_gates.py` updates only `PINS["buzz_rdx.py"]` to the staged `buzz_rdx.py` digest. (The post-hoc `--strict-coverage` diagnostic scorer `_diagnostic_score_strict_btd` reads `R0` and swaps `DW_2h` in memory; `check.py` recomputes it independently in pure stdlib.)
+- Negative checks inside `score.py` verify across **all `7` scripts** that untouched repository scripts reject modified `R1` (`rc = 1` with each script's SHA error), and that `R1`-pinned copies reject both unmodified `R0` and distinct modified `R2` (`rc = 1` with the same SHA error; `PYTHONOPTIMIZE` is cleared in child environments so `buzz_rdx.py`'s `assert` always runs).
+- Pure-stdlib `check.py` independently reconstructs all three deterministic stored-gzip replay files from raw `Supplementary_data.Rdata` + `S2648R` (checking gzip round-trip parity) and verifies exact SHA-256 parity against both `replay-checksums.tsv` and `results.json`.
+
+| Replay variant | Filename | Actual file SHA-256 (`replay-checksums.tsv`) | Raw RDX3 SHA-256 | Bytes |
+| --- | --- | --- | --- | ---: |
+| `R0_published` | `Supplementary_data.Rdata` | `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8` | `2f298b1cfcd96dd4d00dc170835cf9f1d5cfbb3797619e2ce8c4ac5beeb3f77c` | `331,837` |
+| `R1_nodc_causal` | `S160W_R1_nodc_causal.Rdata` | `5fc42ec0dcaeec6964ed3c309d2e211913641a331a1f9d1ae5dc366b471a84ca` | `b38b234c3097a78a0b09e5d1dd0a5068bb41d9a14d332b1a4a56d2d8357e386c` | `2,693,476` |
+| `R2_truebf_causal` | `S160W_R2_truebf_causal.Rdata` | `f5da38c93896358792ea6dc77850098fdae1ccf6d88bfe6c3ee38831012d9825` | `d44deeb1c24c8cb0845138dfdc72157b7bbaf9f7d1acc4e97d54425564108b24` | `2,693,476` |
+| `R3_zero` | `S160W_R3_zero.Rdata` | `c43039e705ac6ebdfba42bf146396813a4b80c74c43542bb14b95e7f0c72f782` | `5afb22473ba567173021e9b7ab3ec7b7e34a12cc21511114c109ee12d4bf5bab` | `2,693,476` |
 
 ## Offline self-tests (no external data required)
 
