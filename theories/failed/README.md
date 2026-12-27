@@ -1635,3 +1635,5 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 [T-3276 · Two codas at once on the remote recordings](overlap-split.md): a rhythm tracker reproduced 434 of 925 held-out S62R codas against 444 for a gap threshold. In a re-check of [T-2163](../current/id-blindpartition.md), level or spectrum separates 92% of interleaved listed pairs, against 13% of odd/even halves of single codas and 24% when those are split in the pairs' click order.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
+[T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
+
