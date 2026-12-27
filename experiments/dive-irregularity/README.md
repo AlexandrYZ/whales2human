@@ -1,8 +1,8 @@
-# The next-minute buzz gain reverses when segment counts must fit one duration
+# The small next-minute buzz gain is unstable across tags
 
 @eugeneasib with OpenAI Codex · [Registered plan](https://github.com/eugeneasib/whales2human/blob/b1801e306fed72839d5144629b1a46735d16d1b9/experiments/dive-irregularity/plan.md) · [Code](check.py) · [Every tag and calibration bin](result.txt)
 
-**Leave vertical velocity variance out of the proposed forecast for now.** Adding it to depth, depth change, recent buzz counts and elapsed time lowered the average Brier score by 0.00051949. Eight of twelve held-out tags improved. The advantage persisted when the published clock had to agree with file order from the start of the dive. It reversed on the smaller set that also had a common duration consistent with segment counts. The registered rule required a positive gain on both checks.
+**Leave vertical velocity variance out of the proposed forecast for now.** Adding it to depth, depth change, recent buzz counts and elapsed time lowered the average Brier score by 0.00051949. Eight of twelve held-out tags improved. The ordered sample still showed a gain across all twelve tags. Restricting that same comparison to the nine tags in the duration screen already gave a small loss before applying the duration rule. The registered rule required a positive gain on both checks.
 
 ## What the forecast knew
 
@@ -22,6 +22,18 @@ Of 4,904 candidate minutes, 419 lacked a unique preceding or following minute on
 Gains use unrounded scores. For the last two rows we rescored the primary predictions without refitting. We first required an uninterrupted minute sequence in original file order from the first 60 s stamp through C. Then we required some positive integer duration D for which every available width w has floor(D/w) segments. This follows the [authors' discarded-tail convention](https://doi.org/10.1186/s40462-023-00393-2). The [dive alignment audit](https://github.com/eugeneasib/whales2human/blob/50a4be582009c4b92583b7c5509b6d8c84529c46/experiments/azores-joins/README.md) found conflicts between widths. Missing windows or differing origins can break this check. No data from another release enter the forecast.
 
 The small strict subset has uneven support. Tag 3 contributes a single negative case. Tag 12 has 34 windows and the largest deterioration, 0.01948627. A change in which dives and tags remain can change the result. The reversal does not identify a timing error or a behavioral mechanism.
+
+## Holding the tag set fixed
+
+After [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3929#issuecomment-8122865250), we recalculated the means of the printed per-tag gains on the nine tags left by the final screen, without changing the original training fits. Each step uses the windows eligible at that step.
+
+| Step | All available tags | Same nine tags |
+|---|---:|---:|
+| Primary | +0.000519 | +0.000040 |
+| Unbroken order | +0.000413 | −0.000323 |
+| Also one duration | −0.001528 | −0.001528 |
+
+The excluded tags (1, 2 and 10) all showed positive gains under the order rule. Without tag 12 the duration-screen gain on the remaining eight is +0.000716, with three of eight improving. Weighting all 4,485 primary windows equally gives +0.000009. The change in tags and the influence of a single tag limit the interpretation of the sign reversal. These post hoc summaries from [the printed rows](result.txt) leave the planned failure in place.
 
 ## Calibration
 
