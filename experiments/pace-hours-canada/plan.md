@@ -59,3 +59,12 @@ A second idea, whether a male's own earlier pace foretells it better than anothe
 ## Note added 27 December, before any scoring
 
 Station 17's presence list has one day marked 1 whose date is written `NA` (the source ledger records it). `scan.py` stopped on that row before reading any recording of the station. The day is now left out, since no file can be matched to it. Station 17 is read after station 19, with the same rules. No pace of any station had been compared when this was written.
+
+## Counts and power, 27 December, before the score
+
+All eight stations were read with no download or decoding error. The output of `score.py table`, `count` and `power` is in [`count-power.txt`](count-power.txt): 57,161 trains of 25 clicks or more, 44,406 clean, 19,788 with a clear spacing; 44,857 pairs of different whales 0.5 to 3.1 h apart in 566 weeks. No likeness of any real pace has been computed.
+
+- **Power.** With no likeness put in, A passes in 1% of runs and B in 2%. A share of the hours of 0.05 gives A +0.03, the size of less than a quarter of the Gulf's +0.15, and A and B pass in every run.
+- **A share of the week alone** (0.05) makes A pass in every run and B in 56%. A yes on B therefore does not rule out a slow difference between weeks.
+- **Station 17** holds 21,993 of the 44,857 pairs (49%). The score prints each deployment.
+- `trains.csv.gz` is 1.6 MB, over the repository's 1 MiB limit, and is not committed. SHA-256 of the file scored: `5f35cacc5c8ac171981ca2bafa80a5318e78a6cd6c593529d774ed621225f6b0`.
