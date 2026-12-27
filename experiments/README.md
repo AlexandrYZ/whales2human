@@ -38148,6 +38148,13 @@ if the second input is supplied. These 2019 dates have been examined.
 
 ## Remote shortage
 
+[Can short calls be lost after another call ends?](remote-phase/README.md) · [Plan](remote-phase/plan.md) · [Report](../theories/current/remote-phase.md). Blind insertion in 98 pairs of competing pauses and a check of the forecast on 173 real returns. Use the 16 [S62R](../SOURCES.md#s62r-remote-codas) WAV and XLS pairs listed in the plan under `$D/Remote/`.
+
+```sh
+python3 -I experiments/remote-phase/run.py "$D"
+python3 -I experiments/remote-phase/check.py "$D"
+```
+
 [Paired split comparison](remote-reply-gap/split-results.md) · [replay](remote-reply-gap/replay.py) · [plan](remote-reply-gap/split-plan.md) · [48 control grades](remote-reply-blind/README.md#reproduce-the-grades). Varying only the 13 joint candidates gives 0/8,192 losses on T-1056’s split and 578 on conservative blocks. Keeping all 13 and varying 12 others gives 695/4,096 and 3,128/4,096 losses respectively.
 
 [One omitted start](remote-reply-gap/priority.md) · [plan](remote-reply-gap/priority-plan.md) · [replay](remote-reply-gap/priority.py). Without ID 19, omitting one joint start at a time gives 17 losses on both splits among 26,624 choices. Every one includes ID 21.
