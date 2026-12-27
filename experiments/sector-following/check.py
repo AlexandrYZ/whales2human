@@ -19,7 +19,7 @@ def noise(r):
                 rng.randrange(2)) for k in range(-8, 80)}
 
 
-def generate(step, scene, draws, paused):
+def generate(step, scene, draws, paused, crossing=68):
     seeds = [(k, step*k+draws[k][0]) for k in range(-8, 0)]
     ticks = []
     for k in range(80):
@@ -32,7 +32,7 @@ def generate(step, scene, draws, paused):
             else:
                 peaks.append((x+ea, "A"))
         if scene == "cross":
-            peaks.append((68*step+(68-k)*(U//4)+eb, "B"))
+            peaks.append((crossing*step+(crossing-k)*(U//4)+eb, "B"))
         ticks.append(peaks[::-1] if reverse else peaks)
     return seeds, ticks
 
@@ -164,6 +164,40 @@ def controls():
     assert choose([3*U+1], (0, 1), 3) is None
 
 
+def review():
+    """Vary crossings and noise after scoring. ideal3 knows the true bearing of A."""
+    print("cross_s noise_x rule n false missed capture active_A_only resumed_A_only resumed_B_only")
+    for sec, scale in [(20, 1), (26, 1), (34, 1), (46, 1), (52, 1), (34, 3)]:
+        rows = defaultdict(Counter)
+        for rep in range(64):
+            draws = {k: (ea*scale, eb*scale, rev) for k, (ea, eb, rev) in noise(rep).items()}
+            for step in STEPS:
+                seeds, active = generate(step, "cross", draws, False, 2*sec)
+                _, silent = generate(step, "cross", draws, True, 2*sec)
+                for rule in (*RULES, "ideal3"):
+                    def pick(ticks):
+                        if rule != "ideal3":
+                            return selected(seeds, ticks, rule)
+                        picked = []
+                        for k, tick in enumerate(ticks):
+                            j = choose([x for x, _ in tick], (step*k, 1), 3)
+                            picked.append(None if j is None else tick[j][1])
+                        return picked
+                    go, stop = pick(active), pick(silent)
+                    rows[rule].update(n=1, false=int(not any(go[SCORE])),
+                                      missed=int(any(stop[SCORE])), capture=int("B" in go[SCORE]),
+                                      uninterrupted=int(go[76:] == ["A"]*4),
+                                      resumed=int(stop[76:] == ["A"]*4),
+                                      lost=int(stop[76:] == ["B"]*4))
+        for rule, row in rows.items():
+            print(sec, scale, rule, *(row[x] for x in
+                  ("n", "false", "missed", "capture", "uninterrupted", "resumed", "lost")))
+
+
 if __name__ == "__main__":
+    import sys
     controls()
-    report(run())
+    if sys.argv[1:] == ["--review"]:
+        review()
+    else:
+        report(run())
