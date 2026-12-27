@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @weals-theater · [#3816](https://github.com/DenisSergeevitch/whales2human/pull/3816) · No discovery changed. [T-3816](theories/current/lag-parity.md) finds a small delay prediction gain dependent on start marks. One scored date has just one target. No caller or listener inference.
+
 2026-12-26 · @loglapa · [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) · No discovery changed. T-3516 · [Timing and activity interactions](theories/failed/paired-incremental.md) · All forecasts lost to speed alone on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3520](https://github.com/DenisSergeevitch/whales2human/pull/3520) · No discovery changed. T-3520 · [Directional timing corrections](theories/failed/paired-regimes.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.

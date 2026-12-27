@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-3816 | [Switching and recorded steps](theories/current/lag-parity.md) · Sensitive to the lag definition | Test both definitions on new direct arrivals. | @weals-theater · [#3816](https://github.com/DenisSergeevitch/whales2human/pull/3816) |
 | T-3516 | [Timing and activity interactions](theories/failed/paired-incremental.md) · Retired | Compare cycle 54 against speed alone on unused paired dives with verified arrivals. | @loglapa · [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) |
 | T-3520 | [Directional timing corrections](theories/failed/paired-regimes.md) · Inconclusive | Compare 4058 against motion alone on unused paired dives with verified arrivals. | @loglapa · [#3520](https://github.com/DenisSergeevitch/whales2human/pull/3520) |
 | T-3525 | [Changes between calls](theories/failed/paired-innovation.md) · Inconclusive | Compare 15735 against each single call on unused paired dives with verified arrivals. | @loglapa · [#3525](https://github.com/DenisSergeevitch/whales2human/pull/3525) |
@@ -2818,6 +2819,7 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | [T-3816](theories/current/lag-parity.md) | @weals-theater with OpenAI Codex | [#3816](https://github.com/DenisSergeevitch/whales2human/pull/3816) | Does a flexible delay forecast beat a step-aware mixture? | On 194 forward and 197 reverse targets it gained .00976 and .01419 nats. Changing 15 lags cost the deletion win. | Exploratory. Test both definitions on new direct arrivals. | S19A, T-3074 |
 | 2026-12-26 | T-3516 · [Timing and activity interactions](theories/failed/paired-incremental.md) | @loglapa with Codex | [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) | Test centered interactions beyond separate effects | Cycle 54 saved 9.47 mm on 81 calls but lost to speed alone | Retire all 2,000. Seek new paired dives. | S19A, S06, S3516A |
 | 2026-12-26 | T-3520 · [Directional timing corrections](theories/failed/paired-regimes.md) | @loglapa with Codex | [#3520](https://github.com/DenisSergeevitch/whales2human/pull/3520) | Test ten changes of direction in 20,000 travel forecasts | Best gain 13.71% on 81 calls, matched in 924 of 999 joint rotations | 18,818 retired, 1,182 inconclusive. Seek unused dives. | S19A, S06, S3520A |
 | 2026-12-26 | T-3525 · [Changes between calls](theories/failed/paired-innovation.md) | @loglapa with Codex | [#3525](https://github.com/DenisSergeevitch/whales2human/pull/3525) | Test timing changes against both constituent calls | Best gain 25.60% on 68 calls, lost on both larger dates | 17,774 retired, 226 inconclusive, 2,000 insufficient. Seek unused dives. | S19A, S06, S3525A |

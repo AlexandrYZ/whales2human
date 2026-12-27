@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3816 · Switching and recorded steps](../theories/current/lag-parity.md) · [Plan](lag-parity/plan.md) · [Replay](lag-parity/README.md). Count steps over intervening positions and test sensitivity to which marks correspond.
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
