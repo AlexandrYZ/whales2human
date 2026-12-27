@@ -50,7 +50,9 @@ The observed score here stays +0.343 ms², below every 2.2 ms simulation under e
 
 27 December 2026 · [#3811](https://github.com/DenisSergeevitch/whales2human/pull/3811) · [Plan](../../experiments/heard-click/clocks-plan.md), public before these sets were made · [Every set](../../experiments/heard-click/results/clocks.tsv) · [Counts](../../experiments/heard-click/results/clocks.txt)
 
-The formula of our plan took a listener that knows its neighbour's cycle, and @raphaelorlev showed that the limit hangs on this. So we planted pushes for five ways of keeping time and counted. **A push would have shown if at most 3 of 64 planted sets come out as low as the real whales.** The limit is the smallest push that passes, in steps of 0.1 ms. The sets are thinned to as many pair-minutes as the real whales have.
+The formula of our plan took a listener that knows its neighbour's cycle, and @raphaelorlev showed that the limit hangs on this. So we planted pushes for five ways of keeping time and counted. **A push would have shown if at most 3 of 64 planted sets come out as low as the real whales.** The limit is the smallest push that passes, in steps of 0.1 ms.
+
+**The sets are a little smaller than the real sample.** In every recording they are thinned to the number of pair-minutes that the real whales have there. Where a set holds fewer, nothing can be added. So they reach 10,497 to 10,730 pair-minutes against 10,981 if every neighbour pushes, and 5,989 to 6,141 against 6,489 if only the nearest does. The limits hold for sets of that size ([noted](../../experiments/heard-click/clocks-plan.md#changes) as a deviation from the plan).
 
 | The listening whale goes by | If every neighbour pushes | If only the nearest one does |
 | --- | --- | --- |
@@ -65,7 +67,7 @@ The formula of our plan took a listener that knows its neighbour's cycle, and @r
 - **`marks` is the only one of the five that goes by nothing but clicks already heard.** The others get help from our fit, which has seen the whole recording. Without the later marks `beats` would have no phase at 27% of its moments, `gaps` at 18% and `kept` at 15% ([count](../../experiments/heard-click/results/ahead.txt), [why](../../experiments/heard-click/clocks-plan.md#changes)). So their limits are rather too low for a whale that has only its ears. [#3817](https://github.com/DenisSergeevitch/whales2human/pull/3817) by @raphaelorlev tests a fit that ends at the moment of hearing and has no result yet.
 - **But `marks` hears worse than a whale should.** Our list comes from one recorder on the sea floor. 35% of its marks are strays, and 13% of the beats are missing. Nobody knows how a whale keeps time, and it may do it in none of these ways.
 - **The formula gave 1.25 and 1.54 ms,** and it should give less than the true push in at most about 3 of 64 sets. At the limits above it does so in 0 (`completed`, 1.0 ms), 1 (`beats`, 1.2 ms), 8 (`kept`, 1.4 ms), 10 (`gaps`, 1.4 ms), 64 (`marks`, 2.1 ms) if every neighbour pushes, and in 0 (`completed`, 1.4 ms), 2 (`beats`, 1.5 ms), 7 (`kept`, 1.8 ms), 8 (`gaps`, 1.8 ms), 57 (`marks`, 2.4 ms) if only the nearest does. So it holds for a listener that knows the running cycle and is of no use for `marks`.
-- **The thinning matters little.** Without it a smaller push would pass in 3 of the ten cases: 1.8 ms for `marks`, 1.7 ms for `gaps` with the nearest, 2.3 ms for `marks` with the nearest.
+- **What the size of the sets does.** Without the thinning they are larger than the real sample, 13,190 to 13,818 pair-minutes, and 6,983 to 7,310 for the nearest. Then seven of the ten limits stay where they are, and a smaller push passes in three: 1.8 ms for `marks`, 1.7 ms for `gaps` with the nearest, 2.3 ms for `marks` with the nearest.
 - **A limit is good to about 0.1 ms,** and all sets share the whales of four recorders at one place.
 - The real whales were not scored again. Nothing here is evidence for or against a push.
 

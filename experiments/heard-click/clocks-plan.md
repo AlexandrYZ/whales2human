@@ -26,7 +26,7 @@ Everything else is as in [T-3145's plan](plan.md): whales of other dates beside 
 ## Rules
 
 1. **Sets.** Seeds 351600 to 351663, 64 sets, the same whales side by side for every clock and push. The program is [`clocks.py`](clocks.py).
-2. **As many pair-minutes as the real whales.** Sets of strangers hold about 13,400 pair-minutes, the real one 10,981. So a set is thinned in every recording to the number of the real whales there. Which pair-minutes stay is drawn once for each set. We also give the count without this.
+2. **As many pair-minutes as the real whales.** Sets of strangers hold about 13,400 pair-minutes, the real one 10,981. So a set is thinned in every recording to the number of the real whales there. Which pair-minutes stay is drawn once for each set. We also give the count without this. ([Not quite reached](#changes), noted on 27 December.)
 3. **As low as the real whales** means an estimate of +0.343 ms² or less if every whale pushes, and of +0.303 ms² or less if only the nearest does ([score](results/score.txt)).
 4. **A push passes** if at most 3 of its 64 sets come out as low (4.7%).
 5. **The limit of a clock** is the smallest push that passes, in steps of 0.1 ms, if all larger ones that were tried pass too. We begin at the push where we expect the limit and go down until one fails, or up until one passes.
@@ -77,6 +77,8 @@ They used the seeds 351400 to 351463 and 351500 to 351531. `clocks.py` gives the
 - **The example of the review,** by [`ahead.py`](ahead.py): marks at every second from 0 to 7, then one at 9.0. The fit puts a beat at 8.0, so at 8.05 s `beats` has a phase of 0.05. If the later mark comes at 9.2, that beat lies at 8.1, and at 8.05 s `beats` has no phase. Up to that moment both trains sound the same.
 - **How often this happens.** For each of the 2,971 whales with a known place we drew ten moments and made every clock twice, from the whole train and from the marks up to that moment ([output](results/ahead.txt)). Of the phases in `beats` 27% are there only because of later marks, in `kept` 15%, in `gaps` 18%, in `marks` none. Half of them in `beats` come from a beat that our list lacks, which the fit puts between the marks on both sides. Nearly all others come from young runs: the fit needs three alike gaps to begin a run of beats, and then counts it from its first mark. Where both have a phase, it differs by more than a hundredth of a cycle in about 1%.
 - **What follows.** The limits of `completed`, `beats`, `kept` and `gaps` are for a listener that our fit helps. For one that has only what it has heard they are rather too low, and these sets do not tell by how much. [#3817](https://github.com/DenisSergeevitch/whales2human/pull/3817) by @raphaelorlev plans to test a fit that ends at the moment of hearing.
+
+**27 December 2026, 09:41 UTC: rule 2 was not quite kept.** After a [third review](https://github.com/DenisSergeevitch/whales2human/pull/3811#pullrequestreview-6520437200). The thinning takes pair-minutes away where a recording has more than its real whales, and it cannot add any where a recording has fewer. So the sets are smaller than the real sample ([column 12](results/clocks.tsv)): 10,497 to 10,730 pair-minutes instead of 10,981 if every whale pushes, 2 to 4% fewer, and 5,989 to 6,141 instead of 6,489 for the nearest, 5 to 8% fewer. The limits hold for sets of that size. All sets were done and read when this was written, and none was made again.
 
 ## Commands
 
