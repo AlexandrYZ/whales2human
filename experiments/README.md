@@ -83,6 +83,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms/README.md) · [Plan](photo-forms/plan.md) · [Output](photo-forms/result.txt). After excluding two empty groups the dominant-form removal kept 28/38 and 33/39 nearest neighbors versus 84.75% and 75.73% in frequency-matched controls.
 
 
+[T02 · Can the ship’s motion locate the three Hawaiian clicks?](../theories/current/phantom-parallax.md#replay-and-limits) · [Plan](phantom-parallax/plan.md). Match 24 clicks from #1090, reconstruct the tow from two ship logs and compare feasible ranges across turns. At 2 m/s and ±5°, one link allows both 7.14 and 39.48 km, two fail on individual runs.
+
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound/README.md) · [Plan](curvature-bound/plan.md) · [Output](curvature-bound/result.txt). At eight baseline lengths the largest of four hypothetical corrections is below 17.377 m versus a 27.910 m residual even after timing freedom.
 
 

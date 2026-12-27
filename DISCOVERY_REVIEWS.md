@@ -6732,6 +6732,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @loglapa · [#3676](https://github.com/DenisSergeevitch/whales2human/pull/3676) · No discovery changed. [Ascent loss](theories/failed/ascent-loss.md) shows that the apparent ascent gain in #3636 disappears under absolute loss.
 2026-12-27 · @loglapa · [#3688](https://github.com/DenisSergeevitch/whales2human/pull/3688) · No discovery changed. T-3688 · [One depth path](theories/failed/path-check.md) retained a gain on reused dates without changing the negative verdict of #3636.
 
+2026-12-27 · @dKosarevsky · [#4243](https://github.com/DenisSergeevitch/whales2human/pull/4243) · No discovery changed. The [ship-motion test](theories/current/phantom-parallax.md) adds navigation coverage but individual range depends on which runs are linked, the motion budget and the assumed bearing error. The earlier group-level result stands.
+
 2026-12-27 · @ormeilu · [#3749](https://github.com/DenisSergeevitch/whales2human/pull/3749) · No discovery changed. [T-651 · Order at click three](theories/current/bend-order.md) found five worse forecasts on reused dates. The table cannot score two-click stops or establish a listener.
 
 2026-12-27 · @ormeilu · [#3752](https://github.com/DenisSergeevitch/whales2human/pull/3752) · No discovery changed. [The pulse-history screen](theories/failed/pulse-turn.md) kept three recorder-dependent assignments on reused dates. No verified caller or recipient and no new progress check.
