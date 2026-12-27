@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4090 · Last vs. first mid-segment click-bout pace ln(ICI_last / ICI_first) in S429C
+
+[Result](../theories/current/s429c-first-vs-last-bout-pace.md) · [plan](s429c-first-vs-last-bout-pace/plan.md) · [scorer](s429c-first-vs-last-bout-pace/score.py) · [independent stdlib check](s429c-first-vs-last-bout-pace/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-first-vs-last-bout-pace/score.py --self-test
+python3 -I experiments/s429c-first-vs-last-bout-pace/score.py --data-dir "$D" --json-out "$D/t4090.json"
+python3 -I experiments/s429c-first-vs-last-bout-pace/check.py --data-dir "$D" --score-json "$D/t4090.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `-0.4145`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
