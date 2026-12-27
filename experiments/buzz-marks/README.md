@@ -116,6 +116,30 @@ A list without a buzz also shows a gap in the clicks there, so a hunt can pass f
 - **On the 27 confirmed lists 12 of the 28 can be scored.** Nine keep their word and three do not: T-1926, T-1833 and the forecast of T-1767. In one of the nine a headline number falls: in [T-1930](../../theories/current/strangers.md), @Danikanik, strangers whose hunts are scattered at random pass for partners in 18% of tries instead of 52%. It should be 5%. The other 16 name lists that are gone, need pairs that are gone, or study whales off Dominica, where no list could be compared. [decisions.csv](decisions.csv) has each.
 - **The forecast of T-1767 passes, and complete lists are not the reason.** It passes too on 39 of the 40 lists off Norway, short ones included and only sw19_243a left out: +.108 (+.091 to +.128), a gain in 87% of tags. So it seems to be the one sea. The alarm before a pause is right in 10% of cases, against 2.5% without lateness and 1% by chance. For 31 of these 39 its program knows no place, so a season can stand on both sides. With whole seasons held out it is +.132 (+.107 to +.150) on the 27 and +.116 (+.102 to +.127) on the 39. Its page had said that a model learned in one sea does not fit every other. We found this after the score, so it needs a test on whales that nobody has used yet. It is a forecast of the whale's own next pause and says nothing about listening.
 
+### Which lists hold the clicks of buzzes at all
+
+*Added on 27 December 2026 after two studies had stumbled over it. A description, no plan and no score.*
+
+**In 88 of the 118 listed tags a buzz is a gap in the clicks, in 29 it is a burst of them.** We call five or more gaps in a row under 0.2 s a buzz. In the 88 at most 3% of the clicks stand in one, in the 29 it is 10 to 77%. One list, sw21_209a, lies between with 9%. [holds.csv](holds.csv) has a row for each list, by [holds.py](holds.py).
+
+| Sea | Lists | Hold the clicks of buzzes |
+| --- | ---: | ---: |
+| Norway | 9 | 8 |
+| Mediterranean | 8 | 7 |
+| Kaikōura | 6 | 5 |
+| Dominica | 32 | 5 |
+| Azores | 30 | 4, and the one between |
+| Gulf of Mexico | 26 | 0 |
+| Delaware | 7 | 0 |
+| Tags that met sonar, not in the authors' list | 32 | 29, and one between |
+
+So whoever compares two lists, and even more two seas, compares two ways of listing as well. Two open studies show what that does:
+
+- **It turned the sign of a depth.** The clicks of buzzes lie 71 m deeper than the others of their dive. So gaps in the clicks came out 27 m deeper than the mean of the dive in the lists without them and 27 m shallower in those with them. Measured from the other clicks alone, the 27 m shallower become 3 m deeper ([#3619](https://github.com/DenisSergeevitch/whales2human/pull/3619#pullrequestreview-6519935944)).
+- **It hid a change of pace.** At equal length a deeper dive holds fewer hunting clicks, −0.18 (p = .0006) without the clicks of buzzes and −0.03 (p = .67) with them ([#3629](https://github.com/DenisSergeevitch/whales2human/pull/3629#pullrequestreview-6519949601)).
+
+**What to do:** take these clicks out first, then give the result for both kinds of lists. In the 88 a gap may be a buzz. In the 29 it is a silence only where the list is complete. That is known of six, sw05_196a, sw09_153a, sw10_150a, sw16_131a, sw16_134a and sw19_253b. sw10_147a is short, and the other 22 could not be compared.
+
 ## How close the others are
 
 The other 89 studies on S160W keep their word, and we found no sentence on their pages that falls: 87 with other numbers, two with the same. So do 18 of the 28 on S429C with other numbers, and three with the same output. [decisions.csv](decisions.csv) has a row for each: what its rule asks, the word on the page, the word now and what moved.

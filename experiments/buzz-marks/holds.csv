@@ -1,0 +1,151 @@
+recording,place,clicks,buzzes,share_in_buzzes,the_list
+pm10_211b,Azores,44449,13,0.017,leaves them out
+pm10_222a,Azores,18802,6,0.015,leaves them out
+pm10_222b,Azores,30004,10,0.008,leaves them out
+pm10_226a,Azores,53124,5,0.001,leaves them out
+pm10_227b,Azores,1169,0,0.000,leaves them out
+pm10_228a,Azores,51366,13,0.005,leaves them out
+pm10_228b,Azores,39821,13,0.016,leaves them out
+pm10_230a,Azores,47084,0,0.000,leaves them out
+pm13_050a,Kaikoura,4838,0,0.000,leaves them out
+pm13_051a,Kaikoura,10866,20,0.102,holds them
+pm13_056a,Kaikoura,40608,169,0.340,holds them
+pm13_057a,Kaikoura,9281,15,0.106,holds them
+pm13_061a,Kaikoura,30064,74,0.465,holds them
+pm13_061b,Kaikoura,22397,96,0.311,holds them
+sw01_200a,GoM,26431,0,0.000,leaves them out
+sw01_204a,GoM,20332,4,0.005,leaves them out
+sw01_208b,GoM,2935,0,0.000,leaves them out
+sw01_209c,GoM,14452,0,0.000,leaves them out
+sw01_265a,Mediterranean,8632,6,0.005,leaves them out
+sw02_235c,GoM,6278,0,0.000,leaves them out
+sw02_237a,GoM,7642,0,0.000,leaves them out
+sw02_238a,GoM,18138,0,0.000,leaves them out
+sw02_238b,GoM,8929,0,0.000,leaves them out
+sw02_239a,GoM,55641,14,0.005,leaves them out
+sw02_239b,GoM,3946,0,0.000,leaves them out
+sw02_240a,GoM,3092,0,0.000,leaves them out
+sw02_240c,GoM,21241,1,0.001,leaves them out
+sw02_248a,GoM,4436,0,0.000,leaves them out
+sw02_249a,GoM,7820,0,0.000,leaves them out
+sw02_253a,GoM,14507,0,0.000,leaves them out
+sw02_254a,GoM,48449,3,0.001,leaves them out
+sw02_254b,GoM,35533,9,0.002,leaves them out
+sw02_254c,GoM,44602,3,0.001,leaves them out
+sw03_156a,GoM,22733,0,0.000,leaves them out
+sw03_162a,GoM,4221,0,0.000,leaves them out
+sw03_163a,GoM,2895,0,0.000,leaves them out
+sw03_164a,GoM,49082,0,0.000,leaves them out
+sw03_165a,GoM,50517,10,0.002,leaves them out
+sw03_165b,GoM,81535,26,0.003,leaves them out
+sw03_167a,GoM,7744,0,0.000,leaves them out
+sw03_173b,GoM,4050,1,0.012,leaves them out
+sw03_197a,Delaware,5637,0,0.000,leaves them out
+sw03_197b,Delaware,3710,0,0.000,leaves them out
+sw03_201b,Delaware,6026,0,0.000,leaves them out
+sw03_202a,Delaware,2385,0,0.000,leaves them out
+sw03_206a,Delaware,15597,2,0.003,leaves them out
+sw03_206c,Delaware,9287,0,0.000,leaves them out
+sw03_207a,Delaware,16041,1,0.001,leaves them out
+sw03_247a,Mediterranean,15831,46,0.508,holds them
+sw03_249a,Mediterranean,17074,51,0.597,holds them
+sw03_249b,Mediterranean,3276,7,0.669,holds them
+sw03_249c,Mediterranean,77071,171,0.615,holds them
+sw03_253a,Mediterranean,35132,262,0.297,holds them
+sw03_253b,Mediterranean,55756,368,0.224,holds them
+sw03_253c,Mediterranean,30184,212,0.307,holds them
+sw05_196a,Norway,156410,178,0.658,holds them
+sw05_199a,"not listed, sonar",7252,33,0.040,leaves them out
+sw05_199b,"not listed, sonar",22212,74,0.027,leaves them out
+sw05_199c,"not listed, sonar",28882,441,0.265,holds them
+sw08_152a,"not listed, sonar",27340,39,0.327,holds them
+sw09_141a,"not listed, sonar",43436,120,0.110,holds them
+sw09_142a,"not listed, sonar",56979,84,0.633,holds them
+sw09_153a,Norway,70410,81,0.542,holds them
+sw09_160a,"not listed, sonar",140211,268,0.692,holds them
+sw10_147a,Norway,35366,118,0.159,holds them
+sw10_149a,Norway,48411,79,0.028,leaves them out
+sw10_150a,Norway,142731,281,0.761,holds them
+sw14_092a,Dominica,8038,0,0.000,leaves them out
+sw14_106a,Dominica,22859,0,0.000,leaves them out
+sw14_106b,Dominica,27494,2,0.002,leaves them out
+sw14_114a,Dominica,26031,0,0.000,leaves them out
+sw14_114b,Dominica,30547,2,0.001,leaves them out
+sw14_119a,Dominica,34648,0,0.000,leaves them out
+sw14_119b,Dominica,23139,1,0.000,leaves them out
+sw15_061a,Dominica,17618,2,0.001,leaves them out
+sw15_061b,Dominica,22812,0,0.000,leaves them out
+sw15_061c,Dominica,24058,1,0.000,leaves them out
+sw15_078a,Dominica,33511,0,0.000,leaves them out
+sw15_078b,Dominica,12204,0,0.000,leaves them out
+sw15_078c,Dominica,29918,0,0.000,leaves them out
+sw15_078d,Dominica,98329,1,0.000,leaves them out
+sw15_085a,Dominica,22510,0,0.000,leaves them out
+sw15_090a,Dominica,28071,2,0.001,leaves them out
+sw15_090b,Dominica,25531,0,0.000,leaves them out
+sw15_090c,Dominica,20387,0,0.000,leaves them out
+sw15_091a,Dominica,25788,0,0.000,leaves them out
+sw15_091b,Dominica,24453,0,0.000,leaves them out
+sw15_097a,Dominica,25715,0,0.000,leaves them out
+sw15_100a,Dominica,11118,0,0.000,leaves them out
+sw15_100b,Dominica,28462,0,0.000,leaves them out
+sw16_103a,Dominica,23476,0,0.000,leaves them out
+sw16_115b,Dominica,4645,0,0.000,leaves them out
+sw16_126a,"not listed, sonar",230656,1197,0.646,holds them
+sw16_130a,"not listed, sonar",68534,346,0.399,holds them
+sw16_131a,Norway,61767,359,0.499,holds them
+sw16_133a,Dominica,29543,0,0.000,leaves them out
+sw16_134a,Norway,44246,119,0.765,holds them
+sw16_134ad,Dominica,16025,1,0.000,leaves them out
+sw16_134b,"not listed, sonar",114090,446,0.588,holds them
+sw16_135a,"not listed, sonar",98641,313,0.393,holds them
+sw16_136a,"not listed, sonar",101915,564,0.494,holds them
+sw17_119c,Dominica,25861,47,0.560,holds them
+sw17_180a,"not listed, sonar",170263,399,0.633,holds them
+sw17_182a,"not listed, sonar",143245,391,0.636,holds them
+sw17_182b,"not listed, sonar",71430,96,0.507,holds them
+sw17_184a,"not listed, sonar",160803,178,0.752,holds them
+sw17_186a,"not listed, sonar",78438,475,0.167,holds them
+sw17_186b,"not listed, sonar",88235,275,0.572,holds them
+sw17_188a,"not listed, sonar",161431,671,0.689,holds them
+sw17_191a,"not listed, sonar",187500,339,0.742,holds them
+sw18_083a,Dominica,52396,133,0.436,holds them
+sw18_140a,Dominica,73166,214,0.467,holds them
+sw18_140b,Dominica,64724,177,0.451,holds them
+sw18_143a,Dominica,60522,142,0.352,holds them
+sw18_267a,Azores,4362,1,0.002,leaves them out
+sw18_281a,Azores,3450,4,0.016,leaves them out
+sw18_292a,Azores,13247,9,0.020,leaves them out
+sw19_088a,Azores,69386,11,0.001,leaves them out
+sw19_137a,Azores,28911,6,0.004,leaves them out
+sw19_158a,Azores,39725,15,0.014,leaves them out
+sw19_160a,Azores,110529,16,0.004,leaves them out
+sw19_163a,Azores,66256,25,0.009,leaves them out
+sw19_241a,"not listed, sonar",168025,665,0.578,holds them
+sw19_241b,"not listed, sonar",91942,540,0.244,holds them
+sw19_243a,"not listed, sonar",135228,1169,0.588,holds them
+sw19_245a,"not listed, sonar",63166,402,0.355,holds them
+sw19_248a,"not listed, sonar",31985,54,0.075,between
+sw19_248b,"not listed, sonar",261046,916,0.714,holds them
+sw19_250a,"not listed, sonar",205778,587,0.703,holds them
+sw19_253b,Norway,81280,374,0.628,holds them
+sw19_253c,"not listed, sonar",133409,393,0.589,holds them
+sw19_254a,"not listed, sonar",213017,600,0.661,holds them
+sw19_255b,"not listed, sonar",130500,406,0.648,holds them
+sw19_255c,"not listed, sonar",105481,1600,0.713,holds them
+sw19_259a,Norway,54580,194,0.661,holds them
+sw19_259b,"not listed, sonar",155863,932,0.585,holds them
+sw20_161a,Azores,68008,11,0.008,leaves them out
+sw20_184a,Azores,26136,7,0.005,leaves them out
+sw20_189a,Azores,9340,15,0.030,leaves them out
+sw20_191a,Azores,378,0,0.000,leaves them out
+sw20_192a,Azores,32122,4,0.002,leaves them out
+sw20_225a,Azores,40560,18,0.011,leaves them out
+sw21_196a,Azores,94028,138,0.423,holds them
+sw21_209a,Azores,45933,42,0.087,between
+sw21_211a,Azores,106667,372,0.551,holds them
+sw21_215a,Azores,55700,87,0.315,holds them
+sw21_215b,Azores,28300,32,0.032,leaves them out
+sw21_221a,Azores,38959,16,0.124,holds them
+sw21_230a,Azores,27436,27,0.027,leaves them out
+sw21_242a,Azores,11999,8,0.008,leaves them out
