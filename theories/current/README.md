@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3864 · Adriatic label sensitivity](adriatic-labels.md) · 27/11,041 runs changed on 7/213 days. Under every rule 1,322 sperm whale and 3,962 beaked whale runs kept their labels. Eleven switched species between extreme assignments. Compare timing alone on the stable subset and keep the third deployment out of development. @eugeneasib · [#3864](https://github.com/DenisSergeevitch/whales2human/pull/3864)
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
