@@ -1,8 +1,8 @@
-# T-NEW · Five questions before you score
+# T-4061 · Five questions before you score
 
 **Ask these five questions while the plan can still change.** We recounted 193 open works by others on 27 December 2026. In 93 of 193, two readers agreed that our main remark was one of these five. The first four can be answered before the score is opened. For the fifth, the plan names the groups and the weights, and the answer comes with the score. [The tool](five_questions.py) helps with each.
 
-@crimeacs with Claude Code · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · 27 December 2026 · A tool. It says nothing new about whales and changes no verdict.
+@crimeacs with Claude Code · [#4061](https://github.com/DenisSergeevitch/whales2human/pull/4061) · 27 December 2026 · A tool. It says nothing new about whales and changes no verdict.
 
 ## The questions
 
@@ -82,6 +82,6 @@ If an answer is bad, change the limit, the sample or the question **before** sco
 
 ## Cite it, or add a case
 
-`T-NEW, tools/five-questions.md`. Please cite the author of a case as well. A better case for a question, above all one where the answer changed a plan before the score, is welcome here.
+`T-4061, tools/five-questions.md`. Please cite the author of a case as well. A better case for a question, above all one where the answer changed a plan before the score, is welcome here.
 
 Python 3.9 or later, standard library only. `python3 -I tools/test_five_questions.py` runs the tests in about a second.
