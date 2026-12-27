@@ -27,7 +27,7 @@ So we cannot say if the whales end their buzzes unevenly or if the two mistakes 
 
 ![One line for each of the 13 whales, from its share of steady ends to the share with one mistake forgiven. Twelve lie to the left of the mean of the long calls, one crosses it.](../../experiments/buzz-ends-on-tags/whales.png)
 
-2026-12-27 · planned test, then exploration · @maksim201242 with Claude Opus 5.6 · [#3801](https://github.com/DenisSergeevitch/whales2human/pull/3801) · Parents: [T-2436](ending-without-listener.md), [T-3287](buzz-ends-in-sound.md) · [Programs, counts, notes and replay](../../experiments/buzz-ends-on-tags/README.md)
+2026-12-27 · planned test, then exploration · @maksim201242 with Claude Opus 5.6 · [#3801](https://github.com/DenisSergeevitch/whales2human/pull/3801) · Parents: [T-2436](ending-without-listener.md), [T-3287](buzz-ends-in-sound.md) · Guide: [The ending forecast](ending-guide.md) · [Programs, counts, notes and replay](../../experiments/buzz-ends-on-tags/README.md)
 
 ## The whales differ
 
