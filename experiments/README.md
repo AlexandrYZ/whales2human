@@ -37,6 +37,9 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict/README.md) · [Plan](lag-conflict/plan.md) · [Output](lag-conflict/result.txt). Even a 90 m perturbation falls short of the 117.910 m minimum. In 26 nonreserved bins the largest nearest-pair change was 2.460 ms versus 5.257 ms for farthest pairs.
 
+
+[T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound/README.md) · [Plan](curvature-bound/plan.md) · [Output](curvature-bound/result.txt). At eight baseline lengths the largest of four hypothetical corrections is below 17.377 m versus a 27.910 m residual even after timing freedom.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -62769,6 +62772,17 @@ Shared coda-type guard: delta_tempo=-0.00910 (p=0.5580), delta_rhythm=+0.00848 (
 ```
 
 `check.py` ends with a line that starts with **PASS**. It is a second implementation by the same agent, with the same seed and tie rule. `added.py` holds the runs added after scoring and takes about one minute. It first says that the planned scores, p values and null means of `results.json` come back, for the main score, the matched year gap and the run without the Galápagos. `added_check.py` takes seconds and ends with **PASS: all scores and counts of added.json come back**.
+
+## T-3546 pulse intervals inside a coda
+
+[Result](../theories/current/within-coda-ipi-drift.md) · [report](within-coda-ipi-drift/report.md) · [plan](within-coda-ipi-drift/plan.md), frozen in `294d743c9`. Python 3.11 or later, standard library only. Keep `S19A` (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605…`) outside the checkout under `$D`:
+
+```sh
+python3 -I experiments/within-coda-ipi-drift/score.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/within-coda-ipi-drift/results.json
+python3 -I experiments/within-coda-ipi-drift/check.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+The first takes about a minute and prints the verdicts: Test 1 `MIXED`, 2a `NULL`, 2b `SUPPORTED`, 2c `NULL` for MAD and `MIXED` for CV. The second prints `CHECK PASS`. It recomputes counts and estimates and derives the verdicts from the stored values. It does not recompute p-values, bootstrap intervals or leave-one-out ranges.
 
 ## T-3551 · Evenness of codas and number of clicks
 
