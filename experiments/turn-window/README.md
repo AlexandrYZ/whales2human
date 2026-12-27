@@ -4,13 +4,29 @@
 
 From the repository root run `python3 -I experiments/turn-window/check.py` with standard Python. This recomputes 24 pooled errors from the two rounded group means in [scores.csv](scores.csv), checks the [rotation grid](rotations.csv) and reports combined minus visual error. Expected differences in order: +0.00681, -0.00137, -0.00510, +0.00467 and 37 of 51 other alignments no worse. The group sizes for the two single raters are 17 plus 5 and 15 plus 6. This public check verifies summary arithmetic only.
 
-## Scope of replay
+## Refit from all 35 anchors
 
-The original run used SciPy BFGS. Codex reran the local audio extraction and scoring and matched all five generated tables byte for byte. [refit.py](refit.py) independently solves the logistic fits by Newton updates with explicit pseudo-observations. It matched all 24 original pooled scores within 0.000006 and the rotation count. It reuses the same visual judgments and peak detector. No independent reproduction of the observations.
+Run `python3 -I experiments/turn-window/refit.py` with NumPy and SciPy.
+No download or media access is required. [anchors.csv](anchors.csv) gives
+our own derived observations, including the 18 excluded windows.
+Read the fields as text before converting numbers.
 
-For a custodian with permitted inputs, `python3 -I experiments/turn-window/refit.py SHEETS MEDIA` checks the audio features and prints the refit. Omit MEDIA to refit existing features only. Python 3.14.3, NumPy 2.4.2, SciPy 1.17.1 and FFmpeg 8.1.2 used locally. MEDIA holds the audio inputs under the names in the digest list. SHEETS contains two UTF-8 CSVs with one row per anchor in the plan:
+* D identifiers give upload seconds. M identifiers give clip numbers, each at video second 4. The source and time fields specify the audio file and seconds on its clock.
+* A and B indicate prior motion, overlap describes the silhouettes at the anchor. judge1 and judge2 rate a new turn by B within four seconds. Values are 1 for yes, 0 for no and ? for unknown. These are Codex ratings of silent frames. No independent human validation.
+* The flag records disputed roles or weak evidence. The primary decision checks roles first (7), unknown outcome next (10), then definite disagreement (1). Weak predictors remain in the main fit. See the [plan](plan.md) for all four selection rules.
+* The rotation index starts at zero within each group after primary exclusions. Sort by source and numeric time. A shift of one sends the last audio feature pair to the first retained row. Empty indices are excluded from rotations.
+* n25 and n80 count received peaks in three seconds at each minimum spacing in milliseconds. last25 and last80 count the subset in the final second.
 
-* episodes69.csv has id (D plus anchor seconds or M plus scene number), A, B, overlap, judge1, judge2 (each 0, 1 or ?), flag (roles for disputed roles, otherwise empty or weak).
-* audio69.csv has id, source (audio basename), time (anchor on that clock in seconds to six decimals), n25, last25, n80, last80 (whole-window and last-second counts by spacing). D uses main.mp4. For M use the three WAVs in time order. Clip aliases 1 to 9 follow the original scene numbers. Alignment maximized absolute normalized cross-correlation of channel zero at 48 kHz, bandpass 3 to 16 kHz. Within-clip checks differed by up to one 48 kHz sample. This does not bound image lag.
+The script derives inclusion and order again, trains on one recording group and scores the other in both directions. It checks all 24 sets of pooled and group losses against [scores.csv](scores.csv) and all 52 alignments against [rotations.csv](rotations.csv). Expect 13 D and 4 M windows with two turns each. Visual and combined pooled scores are 0.2571621 and 0.2639716. Four misses, five false alarms, 37 of 51 other shifts no worse.
 
-The local sheets, original media and rendered video annotations are excluded. [S130](../../SOURCES.md#s130-mauritius-sparring) has unresolved video reuse terms as noted in [#2717](../../theories/current/mauritius-optical-coverage.md). [S3401D](../../SOURCES.md#s3401d-dominica-surface-video) is a compressed public upload with no separate licence verified. Only original methods, input fingerprints and aggregate model diagnostics are supplied. Without the private sheets a reader cannot reconstruct the exact ratings from this PR. No new download or redistribution is requested.
+The original SciPy BFGS run and this Newton fit use the same observations. On replay the original five output tables matched byte for byte. Newton checks absolute errors within 0.000006 for five-decimal scores and 0.000002 for six-decimal rotations. These are numerical tolerances selected after comparing solvers. The largest rotation discrepancy was about 0.00000135.
+
+## Optional input verification
+
+With authorized local copies, append SHEETS to compare the shared fields of
+episodes69.csv and audio69.csv, then optionally MEDIA to recompute peak
+counts from the files listed in [inputs.sha256](inputs.sha256).
+Media access is needed to reassess the observations. See the credits and
+reuse limits for [S130](../../SOURCES.md#s130-mauritius-sparring) and
+[S3401D](../../SOURCES.md#s3401d-dominica-surface-video).
+No footage, waveforms or third-party labels are included.
