@@ -1,0 +1,104 @@
+# Could a surface return make the third Hawaiian path?
+
+[T02](../../theories/current/shared-rhythm.md) · @dKosarevsky with Codex ·
+27 December 2026 · exploratory audit of a known minute
+
+[#3908](https://github.com/DenisSergeevitch/whales2human/pull/3908)
+found three arrivals within 45.374 ms on 19 July 2017, but its
+peak picker enforces a 15 ms gap. [#4039](https://github.com/DenisSergeevitch/whales2human/pull/4039)
+could not tell two of them apart by internal spacing. In that same
+minute [#1758](../prefix-geometry.md) checked another set of
+arrivals, [#2686](../who-clicks/codas_echo.py) used measured depth
+to study internal pulses, and [#3800](https://github.com/DenisSergeevitch/whales2human/pull/3800)
+tests timing copies in selected lists. Here test whether any critical
+pair fits one emission at the logged depths and whether a masked
+direct arrival on a rival path is visible *before* peak picking.
+This can narrow one physical alternative. No listener test, species
+or individual identification, independent encounter or progress check.
+
+## Inputs already seen
+
+One reused [S08](../../SOURCES.md#s08-hawaiian-array) block, NOAA PIFSC
+HICEAS 1706 Sette, DCLDE 2022 release. Detections 59 and 60 overlap,
+including rough-toothed dolphins. All views share the same emissions.
+[Archive metadata](https://www.soest.hawaii.edu/ore/dclde/dataset/).
+Times, spectra, catalogue matches, pulse spacings, broad depth range,
+depths near the triple and the simple depth bound are known. No
+reserved sample. This plan fixes tolerances and the raw search.
+
+| View | Time UTC and use | SHA-256 |
+| --- | --- | --- |
+| 1706_20170719_004046_861.flac | 00:40:46.861, 60 s, all six 500 kHz channels, PCM16 | d6aa4d1a59d6a85b56dd614fe906b9cfc8798fae9b5cea145563c48f79a0dbda |
+| DCLDE_SetteArrayDepth.csv | Same minute, UTC second, InlineDepth (phones 0–2) and EndDepth (3–5) as cluster proxies | da68f6be018922bca7fb89643a2c19aff61c371fd1436429f4fbcc15d33f44df |
+
+Use [#3908](https://github.com/dKosarevsky/whales2human/tree/455637ea02ac822515ec08ae82dd8256a151d32c/experiments/array-phantoms)
+unchanged at 2.5–15 kHz. Recheck each phone's level and rails before
+scoring given the [July faults](../../theories/current/hawaii-center.md).
+Use the same zero-shift links and the same two 2 s windows starting
+at 43.25 and 57 s (5/4/3 and 6/5/6 marks). Use each channel's own
+matched center, based on the near peak plus its integer lag. No
+clock joining for audio. No inference from clipping or missing marks.
+
+## Same emission, direct and once reflected
+
+Lock the three peaks at 58.241314, 58.271170 and 58.286688 s on phone
+5. Test all three pairs on all six phones. Under a flat stationary
+surface, straight paths, constant speed c ≥1450 m/s, receiver speed
+U ≤10 m/s and depth h at direct reception, the extra path cannot
+exceed twice h plus receiver motion during the delay. Mirror the
+receiver at the direct time, then use the triangle inequality.
+Thus the measured gap must be ≤ 2h/(c−U) + 2e, with e the error
+per center. No range, emission depth or synchronization across
+receivers needed for this necessary condition. See [#1758](../prefix-geometry.md)
+for speed and timing assumptions.
+
+Use the maximum depth of each cluster in the nearest UTC second
+to the earlier phone-5 mark and one second either side. Require all
+three readings. Add 1 m and use e = 0.25 ms. Reject an assignment
+if even one phone contradicts it. Report separately how many phones
+do, the minimum additional depth needed and the largest e allowing
+a contradiction. Show e = 0, 0.25, 0.5, 1, 2 ms and depth allowances
+0, 1, 2 and 3 m, also replacing the local maxima by maxima over
+the minute. Test all cross-group pairs within both windows as context.
+Increasing error or depth can make a pair undecided, never confirm it.
+
+## A direct arrival the peak picker could have lost
+
+Use each of the 29 marks as a possible echo. For each rival group
+in its window take the closest mark in phone-5 time (earliest tie).
+It supplies a candidate set of relative direct delays to phone 5.
+For a trial earlier direct time, each echo gap is the common phone-5
+gap plus the echo's relative lag minus that rival's relative lag.
+Allow the front triplet a common ±0.15 ms adjustment. Keep every
+channel gap between 1.6 ms (no overlapping cuts) and the primary
+bound above, using the echo's local depth window. Search every
+integer sample. Count empty searches explicitly. This is a template
+for a rival direction, not a reconstruction of a moving source.
+
+Filter seconds 42–60 forward and back with #3908's Butterworth
+filter. Compare each 1.6 ms cut with the earlier cut on the same
+channel using negative signed cosine (an ideal pressure inversion).
+Require earlier RMS at least half the target's or score −1 on that
+phone. Take median per triplet, then the smaller end score. Maximize
+over legal offsets, earliest gap ties. Require ≥0.50, matching the
+parent similarity cutoff. Report each critical trial and results by
+group and direction. Include same-sign scores. For controls displace
+only the predicted earlier front times by −100, −80, −60, −40,
++40, +60, +80, +100 ms, leaving the search grid unchanged. Count
+a mark once if either rival passes. Compare with all eight controls.
+Require at least three marks in the same ordered pair of groups
+and more than every shift for a repeated candidate. Repeated pulse
+structure and nearby calls can also produce matches.
+
+To measure sensitivity plant a negative copy of each filtered cut
+in the real preceding waveform at the midpoint (round down) of the
+legal common-gap interval with zero adjustment. Skip infeasible cases.
+Use gains 1, 0.5, and 1 with alternating −24/+24 microseconds of
+channel timing error starting negative on channel 0. Require disjoint
+cuts and legal physical gaps after jitter. Rerun the same search,
+count recovery within 0.10 ms of the planted phone-5 gap on both
+ends (including the fitted front adjustment, relative to nominal).
+These are ideal digital copies including noise. Report failures
+rather than fitting a new cutoff. A miss cannot exclude weak, rough,
+distorted, out-of-grid or unobserved paths. Independently recount
+the decisive timing and matched-filter comparisons.
