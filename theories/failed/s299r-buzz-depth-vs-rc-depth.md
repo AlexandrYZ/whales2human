@@ -1,4 +1,4 @@
-# T-3634 · Explicitly labeled `S299R` buzzes are `+54 m` deeper than regular clicks overall, but not deeper within the `>= 200 m` foraging layer
+# T-3634 · Explicitly labeled `S299R` buzzes are `+54 m` deeper than regular clicks overall, but miss the `>= 200 m` guard (`NOT_SUPPORTED`)
 
 - **Verdict:** `NOT_SUPPORTED` (Stage 3; individual foraging depth stratification; zero listener or social-call claim; reused recordings; passes `P1`, `G2`, `G3`, `G4` at `p < 0.006`, fails deep-layer `G1 >= 200 m` at `p = 0.6563`)
 - **PR:** [#3634](https://github.com/DenisSergeevitch/whales2human/pull/3634)
@@ -8,7 +8,7 @@
 
 ## Plain-language summary
 
-In `T-3619`, unlabeled `5–20 s` silent gaps in Norwegian `S429C` tags averaged `-53.0 m` shallower than usual-click mean depth, raising the question whether Norwegian buzzes are genuinely shallower or whether unlabeled gaps were confounded by shallow non-buzz pauses. Using **explicitly labeled** `BUZZ` vs. reliable `RC` trains before the first active sonar in Norwegian `S299R` (`12` day-clusters, `15` whales, `1,074` buzzes, `3,172` `RC` trains), the sign flips completely: buzzes occur **`+53.63 m` deeper** than reliable `RC` trains (`11/12` day-clusters positive, exact `p_day = 0.00586`, 95% CI `[+25.04, +76.41]`), holding strictly before the first `NS` ship approach (`G2`: `+64.78 m`, `12/12` pos, `p = 0.00049`), under medians (`G3`: `+55.86 m`, `p = 0.00146`), and across all `BP` rows (`G4`: `+56.60 m`, `p = 0.00537`). **However, within the deep foraging layer itself (`G1`, `depth_first >= 200 m`, `12` days, `14` whales, `815` buzzes vs. `2,017` `RC` trains), the offset drops to `+8.44 m` (`7/12` pos, exact `p_day = 0.6563`, 95% CI `[-24.40, +31.65]`)**, failing the frozen `G1 < 0.01` gate (`NOT_SUPPORTED`). Thus, Norwegian buzzes are deeper than `RC` overall primarily because whales start search-clicking during shallow descent (`< 200 m`), while *inside* the `>= 200 m` layer buzzes and search clicks share essentially the same depth.
+Unlike `T-3619` (which compared unlabeled `5–20 s` click-list gaps to within-dive mean click depth in `S429C` and found `-53.0 m` in Norway), here we run a **between-train** depth contrast on **explicitly labeled** `BUZZ` vs. reliable `RC` trains before the first active sonar in Norwegian `S299R` (`12` day-clusters, `15` whales, `1,074` buzzes, `3,172` `RC` trains). Across all depths, labeled buzzes occur **`+53.63 m` deeper** than reliable `RC` trains (`11/12` day-clusters positive, exact `p_day = 0.00586`, 95% CI `[+25.04, +76.41]`), holding strictly before the first `NS` ship approach (`G2`: `+64.78 m`, `12/12` pos, `p = 0.00049`), under medians (`G3`: `+55.86 m`, `p = 0.00146`), and across all `BP` rows (`G4`: `+56.60 m`, `p = 0.00537`). **However, above the `200 m` depth threshold (`G1`, `depth_first >= 200 m`, `12` days, `14` whales, `815` buzzes vs. `2,017` `RC` trains), the contrast drops to `+8.44 m` (`7/12` pos, exact `p_day = 0.6563`, 95% CI `[-24.40, +31.65]`)**, failing the frozen `G1 < 0.01` gate (`NOT_SUPPORTED`). This wide deep-layer interval (`-24.40` to `+31.65 m`) does not establish equivalent depths, and while shallow descent clicking is one hypothesis for why the all-depth contrast exceeds the `>= 200 m` contrast, the `< 200 m` cutoff alone does not isolate descent (`425` of `1,154` reliable pre-sonar `RC` trains starting `< 200 m` ended shallower still).
 
 ## Observed results vs. pre-registered guards
 
@@ -22,8 +22,8 @@ In `T-3619`, unlabeled `5–20 s` silent gaps in Norwegian `S429C` tags averaged
 
 ## Strongest limitation & next decisive test
 
-- **Strongest limitation:** `S299R` pools `BUZZ` and `RC` trains across dives within each whale rather than pairing them within individual dives, and covers `15` Norwegian males (`12` day-clusters).
-- **Next decisive test:** Compute within-dive `mean(depth | BUZZ) - mean(depth | bottom RC)` on multi-region DTAGs with explicit buzz labels and dive IDs to test whether prey capture sits deeper than search clicking *within* the bottom phase of individual dives.
+- **Strongest limitation:** This is a between-train contrast pooling `BUZZ` and `RC` trains across dives within each whale (distinct from the within-dive gap comparison in `T-3619`); the `depth_first >= 200 m` cutoff does not isolate descent (`425/1,154` shallow-start `RC` trains end shallower still), and the `G1` 95% CI (`[-24.40, +31.65 m]`) is too wide across `12` Norwegian day-clusters to establish equivalent depths.
+- **Next decisive test:** Compute within-dive `mean(depth_BUZZ) - mean(depth_bottom_RC)` on multi-region DTAGs with explicit buzz labels and dive IDs to test whether prey capture sits deeper than search clicking *within* the bottom phase of individual dives.
 
 ## Reproduction
 
