@@ -150,3 +150,27 @@ A recorder on a ship hears no caller at the floor. By our rule its quiet nights 
 At the time of this note the program had begun to hear the set "night", with VAC2019-510 first. It writes its table when a set is complete, and none had been written. This note was committed before any was opened.
 
 *Corrected the same day, still before any result was seen:* the range of the temperature after the lifting, the minute of its readings (47 past the hour, not the full hour), and the hour at which the file sizes settle. So the recorder was lifted after 16:47 UTC, by the file sizes probably before 17:02. The limit of 16:40 stays, it leaves out one recording too many rather than one too few.
+
+## Correction, 27 December 2026, after the score
+
+@DenisSergeevitch found in the [review of #3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) that `summer.py` did not keep to point 5 of [the rule](#the-rule). The plan is right, the program was wrong:
+
+- **One step or two.** One pulse may be missing between two others, so a distance of 2.8 to 3.1 s can be one step or two. The program did not remember which of the two it had taken. In one row the same distance could be two steps towards the pulse before and one step towards the pulse after.
+- **12% of what.** The plan says "within 12% of the one before". The program took 12% of the later step.
+
+`row_by_plan` in [`summer.py`](summer.py) now does what the plan says. On 400 made-up series of pulses it gives the same length as the second program and as a plain search through all rows, where the first rule gave a longer row in 46 and a shorter one in 27 ([output](results/row-check.txt)). All 3,484 recordings were counted again. The double clicks in them did not change, only the rows:
+
+| | First count | By the plan | Second program |
+| --- | ---: | ---: | ---: |
+| Gate: false rows in 820 recordings | 0 | 0 | 0 |
+| Gate: planted callers of 60 clicks found at 18 dB, made-up / real | 98% / 90% | 98% / 90% | 98% |
+| **Nights with the double click, of 24** | 17 | **15** | 15, the same nights |
+| Recordings with a row in these 24 nights, of 492 | 126 | 125 | 125 |
+| All night recordings with a row, of 1,682 | 618 | 620 | 626 |
+| Day recordings with a row, of 224 | 0 | 0 | 0 |
+
+The verdict is the same, "between". 16 recordings lost their row and 18 got one. 20 August fell from 4 to 3 recordings with a row, of 20, and 25 August from 3 to 2, of 16. On the recordings opened for T-3654, where the rule was chosen, one of 96 by day now has a row, before it was none. The first outputs are kept in [`results/either-step`](results/either-step).
+
+The second program had this right from the start. Its two nights fewer were the sign, and we took them for small differences in finding the double clicks.
+
+The forecast in [`forecast-plan.md`](../virginia-warmth/forecast-plan.md) uses the first rule. Its text allows both points, and it stays as it was published.
