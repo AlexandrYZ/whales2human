@@ -5,7 +5,7 @@ track supplied earlier and recent movement to the exploratory
 [pooled course in T-1522](../../discoveries/group-keeps-course.md).
 The minimum comes from 18 forecast times in five recordings on
 10 September and 6 October 2018. The two parts use different minute
-indices. A track contributing twice need not have twice the influence.
+indices. A second contribution does not imply twice the influence.
 The exact effect on the published coefficient is unknown.
 The [planned tests](../adeon/season-plan.md) did not use this pool.
 
@@ -16,18 +16,18 @@ number of forecasts at each time but omits the target track indices.
 [The other tables](../adeon/heading_tables.py#L34-L45) give eligible
 pairs and minutes with finite speed. At minute k, a track contributes
 to the earlier part if it has at least two such minutes with index
-below k−4 in this recording. Older recordings can only add terms.
-The [code](../adeon/season_checks.py#L32-L47) also includes every
+below k−4 in this recording. At minutes 2 and 4 there can be no
+earlier part from the same file. Older recordings can only add terms.
+The [code](../adeon/season_checks.py#L33-L48) also includes every
 eligible neighbour with two usable minutes in the recent four.
 [Each part](../adeon/heading.py#L57-L61) is [divided by its own
 minute count](../adeon/earlier.py#L20-L25).
 
 For each recording and forecast time, try all sets of target tracks
-with as many members as there are forecasts.
-Each target must have a recent neighbour, and must itself have
-a recent fit. A target necessarily has a neighbour in both periods
-if either of these conditions holds. Track numbers are local to a
-recording. They do not establish individual identities.
+with as many members as there are forecasts. Track numbers are
+local to a recording. Each target must have a recent fit and a
+neighbour with a recent fit. The following conditions each force
+a neighbour to contribute in both periods.
 
 * Every eligible neighbour supplied earlier minutes.
 * An eligible neighbour supplied earlier minutes and is itself
@@ -44,8 +44,9 @@ the other. Either way at least one forecast has a repeated track.
 
 ## Replay
 
-From the repository root with Python 3 and the three original
-tables at 5b9dbeb7d. No sound or third-party packages are needed.
+Run from the repository root with Python 3. The script checks the
+three original tables against b4fde0c60. No audio or extra packages
+are needed.
 
 ```sh
 python3 -IB - <<'PY'
@@ -104,8 +105,9 @@ Expected output
 study](https://github.com/DenisSergeevitch/whales2human/pull/1522)
 and tables by @abarsegov. [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive),
 UNH and JASCO Applied Sciences, 2020, NOAA NCEI. Same Blake Escarpment
-recordings. The original check (plan e8dd3971d) enumerated possible
-recent contributors instead of targets and gave the same minimum.
+recordings. The original check under plan e8dd3971d enumerated
+possible recent contributors. It gave the same minimum. This counts
+forecast rows. The number of individual whales is unknown.
 
 For the reconstruction mentioned on the result page, see the
 [missing earlier files](../../theories/current/turn-forecast.md)
