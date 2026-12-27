@@ -58,14 +58,48 @@ def tags(root):
         yield name, sheet['date'], rows, invalid, name in may.DISPUTED
 
 
+def filtered(path):
+    """Same odd padding and two passes as #1056, in blocks to bound RAM."""
+    import numpy as np
+    import soundfile as sf
+    from scipy.signal import butter, sosfilt, sosfilt_zi
+    block = 262144
+    with sf.SoundFile(path) as f:
+        rate = f.samplerate
+        sos = butter(4, (2000, 24000), btype='bandpass', fs=rate, output='sos')
+        pad = 3*(2*len(sos)+1)
+        data = np.empty(len(f)+2*pad)
+        start = pad
+        for part in f.blocks(blocksize=block, always_2d=True):
+            data[start:start+len(part)] = part.mean(axis=1)
+            start += len(part)
+    x = data[pad:-pad]
+    data[:pad] = 2*x[0]-x[1:pad+1][::-1]
+    data[-pad:] = 2*x[-1]-x[-pad-1:-1][::-1]
+    for view in (data, data[::-1]):
+        state = sosfilt_zi(sos)*view[0]
+        for j in range(0, len(view), block):
+            part = view[j:j+block]
+            result, state = sosfilt(sos, part, zi=state)
+            part[:] = result
+    return x, rate
+
+
 def hydrophones(root):
     valid, dup, unordered = w04.build(root/'Remote')
-    keep = {(r['file'], r['row']+1) for r in valid}
+    keep = {(r['file'], r['row']) for r in valid}
+    sheets = defaultdict(list)
+    for name, row, clicks in w04.read_rows(root/'Remote'):
+        sheets[name].append((row, clicks))
     print('remote kept, duplicate, reordered exclusions', len(keep), len(dup), len(unordered))
     manifest = remote.manifest('paired-opening.sha256')
     for name in sorted(p[7:-4] for p in manifest if p.endswith('.xls')):
-        raw = remote.recording(root, name, manifest, 1)
-        codas = [c for c in raw if (name, c['row']) in keep]
+        wave = 'Remote/'+name+'.WAV'
+        y, rate = filtered(remote.checked(root/wave, manifest[wave]))
+        raw = sheets[name]
+        codas = [remote.coda(y, rate, times, row=r+1, times=times)
+                 for r, times in raw if (name, r) in keep]
+        del y
         centers = [x for x, _ in remote.listeners(codas)]
         rows = []
         for c in codas:
@@ -135,9 +169,9 @@ def eligible(seq, bad, flow):
                 yield 'long', *args
 
 
-def endpoint(seq, i, role, bad, start=None):
+def endpoint(seq, i, role, bad):
     j = next((k for k in range(i+1, len(seq)) if seq[k].role == role), None)
-    if j is None or seq[j].t-seq[i if start is None else start].t > 10:
+    if j is None or seq[j].t-seq[i].t > 10:
         return 'missing'
     return 'flagged' if seq[j] in bad else j
 
