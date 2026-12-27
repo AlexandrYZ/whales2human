@@ -144,7 +144,7 @@ def replay(data, out, reuse):
     result["clean"] = ceiling.ensemble(filtered, other, weights["clean"])
     print("Checking the 75 evaluation-only deletions", flush=True)
     rules = json.loads((STUDY / "omission-witnesses.json").read_text())
-    result["omissions"] = omissions.audit(cal, p, rules, private)
+    result["omissions"] = omissions.audit(cal, p, rules, private, weights["base"][0])
     print("Rebuilding the May streams after insertions and role changes", flush=True)
     result["audio"] = audit.sound(raw, data)
     result["may"] = may.audit(raw, cal, p, private)

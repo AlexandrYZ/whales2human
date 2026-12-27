@@ -2,9 +2,9 @@
 
 T-3814 · 27 December 2026 · [#3814](https://github.com/DenisSergeevitch/whales2human/pull/3814) · @astandrik with OpenAI Codex · exploratory
 
-**On the full sample even choosing the deadline after seeing the
-answers left these five forecasts short. Removing one May clip
-reversed that verdict against the wearer's history.** We asked whether the animal wearing a recorder would
+**On the full sample the five forecasts fell short even when we
+chose the deadline after seeing the answers. Removing one May clip
+and choosing again reversed that verdict against the wearer's history.** We asked whether the animal wearing a recorder would
 start another coda, a short series of clicks. We gave the forecasts
 every deadline from now to 15 seconds ahead and let them combine their
 probabilities differently at each deadline. The same rule had to help
@@ -125,9 +125,11 @@ four-group mixture, only 18 are covered and only one has a W return.
 Gains over Self are +0.009085 in 2015, +0.009085 in 2016, +0.015908
 on 20 May and +0.020995 on 23 May. Restore the clip without changing
 a single weight and 23 May falls to **−0.001349**. This last number
-scores that same rule. The first row of the table optimizes again
-on all the data. Even without the clip the best gain over Activity
-stays below 0.005.
+scores that same rule. In the other direction, take the original
+full-sample rule and remove clip 7 without choosing new weights.
+Its gain on 23 May improves to +0.013711, but its worst group still
+gains only +0.004452. The reversal needs a different rule. Even
+without the clip the best gain over Activity stays below 0.005.
 
 We also repeated the reviewer's other score deletions. On a 0.1 s
 grid only clip 7 crosses the target. Allowing every deadline adds

@@ -73,7 +73,7 @@ def checked(raw, rule, ref=0):
     return bound
 
 
-def audit(c, p, rules, private):
+def audit(c, p, rules, private, full_rule):
     cases = exclusions(c)
     require(
         len(cases) == 75 and len(cases[SEVEN]) == 24 and (c.panels == 3).sum() == 43,
@@ -100,6 +100,8 @@ def audit(c, p, rules, private):
         grid_bounds[name] = checked(raw[grid], rules[name + "-grid"])
         if name == SEVEN:
             back, _, _ = realized(c, p, rule, [])
+            original, _, _ = realized(c, p, full_rule, ids)
+            require(full_rule["ref"] == 0, "expected the original Self witness")
             require(gains[:3] == back[:3], "restoration changed other groups")
             restore = dict(
                 retained=int((c.panels == 3).sum() - len(ids)),
@@ -107,6 +109,7 @@ def audit(c, p, rules, private):
                 positives=positives,
                 gains=list(map(float, gains)),
                 same_rule_restored=list(map(float, back)),
+                original_rule_without_clip=list(map(float, original)),
                 activity=checked(raw, rules["clip7-activity"], 1),
             )
     required = set(cases) | {"clip7-activity"} | {k + "-grid" for k in grid_bounds}
