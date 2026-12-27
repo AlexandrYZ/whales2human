@@ -59391,6 +59391,10 @@ python3 -I $E/reply.py "$D/r"
 `worlds` and `realworlds` take a few minutes on four cores, `reply.py` about two minutes, the rest a few seconds. Expected output is in `worlds.txt`, `counts.txt`,
 `realworlds.txt`, `score.txt`, `after.txt`, `review.txt` and `reply.txt`. Expect `PRIMARY ... B  112  expected   87.4  excess +14.3 points ... p 0.001108`.
 
+## T-3802 · Neighbouring hunts
+
+[Result](../theories/current/buzz-neighbours.md) · [Plan](buzz-neighbours/plan.md) · [Post hoc challenges](buzz-neighbours/challenge-plan.md) · [Replay and method](buzz-neighbours/README.md) · [#3802](https://github.com/DenisSergeevitch/whales2human/pull/3802). Standard Python on the S590Z graph and event labels. Exact comparison with all orders preserving each dive’s label counts and unknown slots.
+
 ## T-2663 Size of a playback test
 
 [Result](../theories/current/playback-size.md) · [plan](playback-size/plan.md) · [program](playback-size/plays.py), [output](playback-size/output.txt), [made-up whales](playback-size/made-up.txt), [hours and plays a day](playback-size/structure.txt), [families in a year](playback-size/families.txt) · [after the tables](playback-size/after.py), [output](playback-size/after.txt) · [second program](playback-size/check.py), [output](playback-size/check.txt) · [reviewer's program](playback-size/review_check.py), [output](playback-size/review_check.txt). Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
