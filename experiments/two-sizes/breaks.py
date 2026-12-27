@@ -4,17 +4,11 @@
 
 Harder rules for "different", the same hour of other days, whales that most likely came back, and the earlier whale as a forecast."""
 import csv
-import sys
-from pathlib import Path
 
 import numpy as np
 
 import sizes as Z
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "two-ends")]
-from again import ROWS as ENDS, SURE
-from again import A
-
-SEASONS = A.SEASONS
+from both_ends import ENDS, SEASONS, SURE
 
 TAB = "ranged.csv"
 

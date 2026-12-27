@@ -1,8 +1,8 @@
-# T-3834 · Told apart by their size, an earlier whale foretells the next one's depth and course, not its click pace
+# T-3834 · Told apart by their size, an earlier whale foretells the next one's depth, likely its course, not its click pace
 
 [#3834](https://github.com/DenisSergeevitch/whales2human/pull/3834) · owner @abarsegov, with a Claude Code agent. 27 December 2026. [Plan in two steps](plan.md), each public before its score. **A second look at recordings used before, so exploratory.**
 
-**Two whales of different size, heard 1 to 45 minutes apart, hunt at a like depth and swim a like course. A like click pace is not shown.**
+**Two whales of different size, heard 1 to 45 minutes apart, hunt at a like depth. That is firm. They likely swim a like course too: it passed the planned test, but [one later check](#one-whale-swimming-on) leaves a doubt. A like click pace is not shown.**
 
 [Two ends](../two-ends/README.md) asked whether the "next" whale could be the first one again, and judged by distance. Distances jump. Here the whales are told apart by their bodies. A sperm whale's click is a row of pulses, and the gap between them grows with the head.
 
@@ -17,6 +17,13 @@ Likeness is 0 for strangers and 1 for the same. Whole runs of dates turned round
 **As a forecast** the earlier whales of other size take **20%** (8 to 33%) off the squared error for the depth of the next one and 8% (0.5 to 18%) for its course. For the pace 2% (-6 to 7%) ([output](breaks.txt)). Forecasts had no vote. The slope comes from other runs of dates, but "usual for the recorder" was taken from all of them.
 
 This is no sign that whales listen to each other. Food, water or company that all whales of a place share would do the same.
+
+## What was known
+
+- **Heard at once,** whales of different size share a depth here, +0.56 (0.39 to 0.69) ([T-2559](../../discoveries/shared-depth-elsewhere.md)). New is the next whale, minutes later.
+- **Course by size, in the Gulf of Maine:** +0.27 and +0.21, each open for want of weeks ([T-2311](../../discoveries/own-course.md)).
+- **Pace by size, in the Gulf of Maine:** whales share one, but the other whale adds nothing to the own past ([T-2310](../../discoveries/own-pace.md)).
+- The spacings of [T-1857](../adeon-spacing/README.md) from the same recorders had served to tell who clicks ([T-2226](../../theories/current/id-echoretrieve.md), [T-2241](../../theories/failed/id-angularcollision.md)). We measured our own.
 
 ## How
 
@@ -43,6 +50,20 @@ All after the scores, no vote ([output](breaks.txt)).
 - **Another whale tells about as much as what is most likely the same one.** If returning whales made the result, the last row would be far higher than the first table.
 - **Part of the depth may be the time of day.** Whales of other days at the same hour give up to +0.12.
 - **Weak spot:** whales of one size more than 60 degrees apart are not alike, +0.09 (-0.11 to 0.34) in depth and -0.04 (-0.30 to 0.37) in course. They are 174 and 110 whales. Whales of different size as far apart are, +0.25 (0.13 to 0.37) and +0.32 (0.10 to 0.59).
+
+### One whale swimming on
+
+This check had once taken all the gain from [our own forecast of the course](../../discoveries/whales-or-instruments.md). One whale that swims on is heard next ahead of the place where it was last heard. A later whale **behind** that place is another one, unless the first turned back ([`behind.py`](behind.py), [output](behind.txt)).
+
+| Different size, 5 to 90 degrees to the side | Depth | Course | Click pace |
+| --- | ---: | ---: | ---: |
+| Ahead | +0.51 (0.34 to 0.63) | +0.36 (0.16 to 0.55) | +0.18 (0.06 to 0.35) |
+| **Behind** | **+0.39 (0.29 to 0.47)** | **+0.26 (0.00 to 0.44)** | +0.06 (-0.08 to 0.23) |
+| Dates turned round as high, behind | none of 20,000 | 4.4% | 22% |
+
+- **The depth stands.** Different size and behind, that is another whale by two marks that share nothing.
+- **The course gets weaker and touches 0,** with 197 later whales.
+- **More pairs are ahead than behind,** 412 to 291. A company that moves on does that. So does one whale read as two. If all the surplus were such whales, they would be 17% of the pairs, not the 7% we allowed. Exact copies would then add 0.17 at most. The planned interval for the course begins at 0.20, just above.
 
 **How long it lasts** ([scores](ranged-score.txt), [longer](breaks.txt)):
 
