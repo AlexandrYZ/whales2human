@@ -231,6 +231,15 @@ def challenge(pairs, complete):
               [float(mean(r[j].errors()[k] for r in complete)) for j in range(2)] if complete else [],
               sum(a.errors()[k]<b.errors()[k] for a, b in complete),
               (float(min(omit)), float(max(omit))) if omit else '-')
+    def intervals(z):
+        return set(zip(z.lines, z.lines[1:]))
+
+    for name, subset in (
+        ('distinct gaps', [(a, b) for a, b in complete if intervals(a).isdisjoint(intervals(b))]),
+        ('distinct lines', [(a, b) for a, b in complete if set(a.lines).isdisjoint(b.lines)]),
+        ('distinct windows', [(a, b) for a, b in complete if t[a.lines[2]]<b.start or t[b.lines[2]]<a.start])):
+        by = summarize(subset, lambda r: (*r[0].errors(), *r[1].errors()))
+        print(name, len(subset), len(by), avg(by))
     change = [(b.errors()[1]-a.errors()[1])-(b.errors()[0]-a.errors()[0]) for a, b in complete]
     print('gain fell', sum(v<0 for v in change), float(mean(change)) if change else '-')
 

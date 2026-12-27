@@ -167,3 +167,15 @@ two paths. On complete triples count a repeated adjacent pair of
 lines across sides. Recompute the two gaps after excluding such
 pairs, then excluding any shared outcome line, and finally
 requiring disjoint windows from issue through A3 within pairs.
+
+## 2026-12-27 · Can another control avoid the overlap?
+
+All ten nearest complete triples shared an outcome line. Search
+the full original early control pools after scoring, requiring
+complete triples on both sides and disjoint closed issue-to-A3
+windows within the pair. Report all candidates, the nearest by
+the original rule per entry and the maximum number of pairs
+whose windows are also disjoint across pairs. Enumerate subsets
+within blocks. For the primary two-start paths repeat with A2
+as the endpoint. Availability here uses future marks, so this
+is a support check only. Repeat on the ties-only screen.
