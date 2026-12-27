@@ -136,7 +136,8 @@ if __name__ == "__main__":
     if "--check" in sys.argv:
         sys.exit(bool(check(rows)))
     scored = [r for r in rows if "x" in r]
-    H, U = ([r for r in scored if r["type"] == t] for t in ("displaced", "unheard"))
+    every = [r for r in scored if r["sub"] == "all"]   # plan.md, note of 27 December, rule 1: no vote
+    H, U = ([r for r in scored if r["type"] == t and r["sub"] != "all"] for t in ("displaced", "unheard"))
     read = {r["page"] for r in rows}
     print(f"pages in the frame {len(pages)}, coded {len(read)}, with a scored comparison {len({r['page'] for r in scored})}")
     print("types", dict(Counter(r["type"] for r in rows)), "no direction", sum(r["better"] == "none" for r in rows))
@@ -144,6 +145,7 @@ if __name__ == "__main__":
     print(line("VOTE 2, real against unheard cue", U))
     both = {r["page"] for r in H} & {r["page"] for r in U}
     print("\nNo vote")
+    print(line("Vote 1 with the unmatched contrasts added", H + every))
     print(line("Vote 1 on pages with both", [r for r in H if r["page"] in both]))
     print(line("Vote 2 on pages with both", [r for r in U if r["page"] in both]))
     t = Counter(((next(r["x"] for r in H if r["page"] == p)), next(r["x"] for r in U if r["page"] == p)) for p in both)

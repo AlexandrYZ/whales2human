@@ -67,3 +67,15 @@ The share of pages on which the real cue did better, an equal pair counting one 
 - **What I know already:** I have read T-2703, T-2970, T-2818, T-1309 and T-2678. They mention some of these comparisons, for example sudden moves .348 after against .361 before, and a next hunt that told more than the last (T-1369). I expect Vote 2 not to be ahead.
 
 **Named checks, no vote:** both votes on pages that have both comparisons, each `sub`, recording and cue apart, without the owner with most pages, without equal pairs, control named in the plan.
+
+## Notes added after coding, before the score
+
+*27 December 2026. All 288 pages are coded in [codes.csv](codes.csv). No share has been worked out yet, but the reader has seen every pair of numbers.* The text above is unchanged. These rules were settled while reading:
+
+1. **Moments without the cue.** Rule 3 allows *matched or random* moments. Some pages print only a contrast between all moments with the cue and all moments without. That is neither, so it gets `sub` = `all` and **no vote**. It is used only where the page prints no other displaced stand-in. Matched or random moments get `sub` = `moment`, apart from `time`. [score.py](score.py) was changed for this and shows vote 1 with `all` added.
+2. A table with an overall or equal-weight row is read there, else in its first row.
+3. "N of M shifts did at least as well" is read as the chance value N/M, with .5 for no difference. If the page prints only the difference between real and stand-in, the stand-in is 0.
+4. A two-sided chance value is not used. A comparison with another kind of cue (slow for fast opening, long for short buzz) is not eligible.
+5. Where a page corrects its data, the corrected number counts. Two pages are `unclear`: rank-spacing prints its stand-in only with withdrawn distances, and rate-direction tests its stand-in on the opposite rule.
+6. The lines of `frame.py --show` cut sentences and miss some table columns. From page 49 on the reader used a view by whole sentences, and for every page without a comparison a word search of the full page. This found about a dozen more comparisons.
+7. **A wrong number above:** 266 of the 288 pages use the Dominica tags of 2014 to 2016 or the Norwegian tags, not 253. The 13 pages that use both were left out.
