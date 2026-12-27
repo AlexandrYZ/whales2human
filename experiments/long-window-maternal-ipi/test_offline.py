@@ -16,7 +16,7 @@ Covers all pre-scoring invariants:
 9. Echo-free dense-click negative control -> 0 tracks.
 10. decide_verdict branches (incl. UNDECIDED on weak T-3794, FAILED_CLOSED on >5% errors,
     equal_encounter_rate & n_encounters gates), score.py vs stdlib check.py parity, frozen
-    blocked_dates.tsv vs live 24-ledger + T04 manifest parity, schedule zero-leak check, and
+    blocked_dates.tsv SHA-256 + T04 ±1 day coverage + schedule zero-leak check, and
     end-to-end mocked pipeline.main() Stage-A + Stage-B smoke test.
 """
 from __future__ import annotations
