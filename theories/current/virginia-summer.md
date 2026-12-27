@@ -67,6 +67,6 @@ We had taken the dates from the names of the files and had not read the archive'
 
 ## Next test
 
-**The same sets of gaps in September and October 2018?** That is the [next test](virginia-warmth.md#next-test) with these recordings. To learn who it is, somebody needs a recording of a known fish with this sound.
+**A mark of the caller beside the gap.** With the gap alone [another season would not settle](virginia-warmth.md#next-test) whether the same callers are back. To learn who it is, somebody needs a recording of a known fish with this sound.
 
 Sound: [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO, kept by NOAA. Click tables: @lemonleks, [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986). Chorus: Zhang and Katsnelson 2021. No sound is published here.
