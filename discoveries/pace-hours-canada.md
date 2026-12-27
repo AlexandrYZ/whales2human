@@ -77,7 +77,7 @@ Chosen after the score, none votes ([program](../experiments/pace-hours-canada/a
 
 **Before you repeat it from the sound:** the chosen files add up to 2.4 TB, and reading them took about a day on a 100 Mbit line. The committed table of trains replays A, B, C and the checks without any sound.
 
-The committed table `clear-trains.csv.gz` has SHA-256 `a0cbb036d43407d423218cb950f0feb8206fab4b03dd94fc28235656ee8a4fee`.
+The committed table `clear-trains.csv.gz` has SHA-256 `a0cbb036d43407d423218cb950f0feb8206fab4b03dd94fc28235656ee8a4fee`. Added after @DenisSergeevitch's review: `clean-trains.csv.gz` (recorder, hour and pace of all 44,406 clean trains, SHA-256 `dc8f888fab2b47df3691eaba3c0afd9d3e32879f94eaafbe6064923749c08203`), so that D, between stations, is scored again without the sound. All lines of `score.txt` come out the same.
 
 Earlier pages here worked on clicks or their spacing at some of the same stations: [T-2184 and T-2565](air-guns.md), [T-2865](../theories/current/went-quiet.md), [T-3377](../theories/current/fade-warning.md) and [T-3581](../theories/failed/alternating-level.md). None compared pace likeness, and the plan did not list them. T-2865 notes that the lists of days with sperm whales are unreliable on days with sonar.
 
