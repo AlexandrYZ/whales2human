@@ -2,7 +2,7 @@
 
 You hear one sperm whale hunt. What can you say about the next minutes of another one near it, of which you know nothing?
 
-**How deep it will be, a little.** The clicks of one whale take away **21%** (7 to 35) of the squared error in the forecast of another's depth. The typical miss falls from 202 to 179 m.
+**How deep it will be, a little.** The clicks of one whale take away **21%** (8 to 35) of the squared error in the forecast of another's depth. The typical miss falls from 202 to 179 m.
 
 **Its way, its pace and its dives, no.** For the sideways speed it is +1.4% (-2.6 to +5.9), for the click pace +0.5% (-3.4 to +4.2), for the speed up or down -1.6% (-5.7 to +1.6).
 
@@ -128,7 +128,7 @@ Made after the score ([output](../experiments/forecast/depth.txt), [more](../exp
 
 - **That whales do not listen.** Only the last minutes were used, for four behaviours of whales that hunt. A reaction within seconds, a rare one, or one to a certain kind of sound would not show.
 - **Why they are alike in depth.** One layer of food would do it, and we saw no contact.
-- **A second place for the depth.** 3,445 of the 3,447 forecasts come from Blake Escarpment, off Florida. The pace comes from many places. Tags point the same way without this measure: four whales of one group in the Gulf of California [hunted nearer in depth in the same dive](../theories/current/same-depth-again.md) than in dives beside it (@Danikanik), and pairs taken as companions [drifted in depth together](../theories/current/shared-layer.md), undecided against whales apart (@katymyk).
+- **A second place for the depth.** 3,437 of the 3,439 forecasts come from Blake Escarpment, off Florida. The pace comes from many places. Tags point the same way without this measure: four whales of one group in the Gulf of California [hunted nearer in depth in the same dive](../theories/current/same-depth-again.md) than in dives beside it (@Danikanik), and pairs taken as companions [drifted in depth together](../theories/current/shared-layer.md), undecided against whales apart (@katymyk).
 - **Independent proof.** The depth line uses the whole track to smooth the distance, so the own past may look a little too good.
 
 **What would refute it:** a forecast, fixed in advance, that takes away more than a twentieth of the error in a hunting whale's next minutes with the help of another whale's clicks, beside its own last two minutes with its speed.
