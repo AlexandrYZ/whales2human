@@ -62898,3 +62898,4 @@ python3 -I experiments/pre-post-pause-asymmetry/render_report.py
 ```
 
 `score.py` checks the SHA-256 of S19A (`17b37605…`) and of the S01 dialogues (`1856c8bf…`) and writes `results.json`. `check.py` is a second program of the same agent. It computes every value of `results.json` again and compares them all. `render_report.py` writes the report and the summary page. Expected: verdict `SYMMETRIC_OR_NULL`, `PASS: every value of results.json came out again (23 runs, ...)`, and with `--self-test` `1890 single changes were all noticed`. Each of the first two takes under a minute.
+
