@@ -28,7 +28,7 @@ For each type, the mean over its calls of the log distance to the k-th nearest c
 Equal-size samples, log of the root mean square distance between pairs in 10 calls drawn without replacement, mean of 50 draws:
 
 3. Inside each true type. This needs the labels. It is the control: it must give zero with equal spread.
-4. Inside regions found without labels, radius 0.05 and 0.10. Take the call with the most unused calls within the radius. These calls are one region. Remove them and repeat while a region has 15 or more calls. The usage of a region is its number of calls.
+4. Inside regions found without labels, radius 0.05 and 0.10. Take the call with the most unused calls within the radius. These calls are one region. Remove them and repeat while a region has 15 or more calls. The usage of a region is its number of calls. *Note of 2026-12-28, after the run, found in review:* the program takes only calls that are still unused as the centre of a region. This text does not say so. The other reading, any call as centre, is given in the [report](report.md#correction-of-the-next-step-2026-12-27). Neither works.
 
 ## Score
 

@@ -454,7 +454,9 @@ def build_experiment_report(data: dict, added: dict, sim: dict) -> str:
         f"and that is the usage itself. We made up calls with the real numbers of calls and clicks of the {sim['types']} types in the {sim['groups']} groups, "
         f"and gave all types the same true spread. The right answer is then zero. The distance to the 10th nearest call gave a mean correlation of "
         f"{span([r['mean_r'] for r in k10_equal])}, and all {sim['sets']} sets at each spread looked like clear proof that common types are tighter. "
-        f"When we made common types truly looser, it still said tighter ({span([r['mean_r'] for r in k10_looser])})."
+        f"When we made common types truly looser, about 1.4 times the spread for four times the calls, it still said tighter ({span([r['mean_r'] for r in k10_looser])}). "
+        "A much stronger effect can turn the sign: with twice the spread for four times the calls, k = 3 and k = 10 gave about +0.4, k = 30 stayed negative. "
+        "This was found in review and is not in the saved output."
     )
     lines.append("")
     lines.extend(sim_lines(sim))
@@ -470,7 +472,9 @@ def build_experiment_report(data: dict, added: dict, sim: dict) -> str:
     lines.append(
         "- **Regions instead of types do not work either.** They err in the other direction, probably because a region with many calls more often holds parts of several types. "
         f"Radius 0.05 gave {span([r05['0.035']])} at a true spread of 0.035, but {r05['0.02']:+.2f} and {r05['0.055']:+.2f} at the two spreads beside it. "
-        "One good value at a spread that nobody knows in advance is no working measure."
+        "One good value at a spread that nobody knows in advance is no working measure. "
+        "The program lets only calls that are still unused be the centre of a region, which the plan did not say. With any call as centre, radius 0.05 gave about -0.08 instead at 0.035, "
+        "and at every spread together -0.08 to +0.14 with 15 to 43 false alarms, so it fails there too (run in review, not in the saved output)."
     )
     lines.append(
         "- **Only equal samples of 10 calls inside the true types worked.** This is the idea of the T-3550 score. It needs type borders that do not come from the timing itself. "
@@ -495,8 +499,7 @@ def build_experiment_report(data: dict, added: dict, sim: dict) -> str:
     lines.append("")
     lines.append(
         "Program [knn_sim.py](knn_sim.py), output [knn_sim.json](knn_sim.json). Plan and program were committed before the scoring run. "
-        "While coding we saw one timing trial on one made-up group, and to save time we then limited each type to 200 calls whose neighbours are looked up (noted in the plan). "
-        "A rough first simulation of ours had already shown the fault of the nearest-call distance, so that part is no surprise result."
+        "What we had seen before is in the plan."
     )
     lines.append("")
     lines.append("## Reproduce & Verify")
@@ -536,8 +539,7 @@ def build_experiment_report(data: dict, added: dict, sim: dict) -> str:
     )
     lines.append("")
     lines.append(
-        "Check of the next step, needs NumPy: `python3 -B experiments/frequency-precision-law/knn_sim.py` with the same three files as `--s02`, `--s782m` and `--s01`, "
-        "and `--out experiments/frequency-precision-law/knn_sim.json`."
+        "The check of the next step needs NumPy. [Command](../README.md#t-3550-correction--can-the-distance-to-the-nearest-calls-replace-type-labels)."
     )
     lines.append("")
     lines.append(
