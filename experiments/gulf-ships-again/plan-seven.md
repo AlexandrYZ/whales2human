@@ -59,7 +59,9 @@ That recorders stand still, or that a turn makes no part of the likeness. Ships 
 
 ## Outcome
 
-Scored once on 27 December 2026, after this plan was public in `2cf5acbcb5` ([output](seven-score.txt)). By the table both readings say "a turn alone does not make it". **We withdraw that. The test counts the turn twice, which favours the claim. Put right, ships leave it open for all 154 whales, and for the Gulf a turn stays possible.**
+Scored once on 27 December 2026, after this plan was public in `2cf5acbcb5` ([output](seven-score.txt)). By the table both readings say "a turn alone does not make it". **We withdraw that. The test counts the turn twice, which favours the claim. Put right, and with recorders that turn as fast as all that ships leave over, as the plan takes it, ships leave it open for all 154 whales, and for the Gulf a turn stays possible.** If they turn half as fast, all 154 hold, and the Gulf is at the limit.
+
+Names: this is the fifth plan on the [page of T-3175](../../discoveries/newcomer-course.md#could-the-recorders-turn). What we call the fifth plan above, `plan-turns-on.md`, is the second there.
 
 | Strangers as much alike as the whales in | Own time | Days drawn again, 95% below | Highest of 210 to 330 s | Days drawn again, highest |
 | --- | ---: | ---: | ---: | ---: |
@@ -73,11 +75,14 @@ Scored once on 27 December 2026, after this plan was public in `2cf5acbcb5` ([ou
 
 This correction was made after the score and has no vote of its own. It can only take a verdict back, and that is what we use it for.
 
-- **How much of it is a turn?** All of the above takes everything that ships leave over as a turn. If it is half, all 154 are reached in 0.8 to 1.3% and the Gulf in 2.2 to 3.2%, days not drawn again. We have no measurement of the share.
+- **How fast do recorders turn?** Nobody has measured it. The table takes all that ships leave over, and [that is the fastest turn that fits](how-much.txt): hunters in the Gulf are heard to drift by 0.68 degrees a minute, 0.31 of that are errors of measuring, and ships leave over 0.60. A turn fits up to 1.02 times that (0.72 to 1.27), so almost nothing is left for the hunters' own swimming.
+- **Half as fast,** at all times of the rule: all 154 whales are reached in 1.1% at most, with days drawn again 2.3%, the Gulf in 3.3 and 6.3%. Both hold.
+- **Another way to make the own part smaller is harder on us.** [`how_much.py`](how_much.py) keeps the size that the likeness sees, drift over error and cut at 3. As fast as ships leave over, all 154 are reached in 4.5% at own time and 8.4% at 330 s, the Gulf in 14.7 and 23.5%. The verdicts are the same. Half as fast, all 154 hold (1.7 and 3.7% at most), and the Gulf just fails (5.7 and 11.6%).
+- **`plan-turns-on.md` in its own units,** single whales and passages, with its own ships at 360 s: 0.6% (3.3% when passages are drawn again) as planned, 2.3% (15.3%) with the turn counted once, 0.6% (1.7%) if it is half as fast. Its limits were 2.5% (5%), so the second of them fails with the fastest turn. At 180 s it holds in each way.
 - **Each recording has its own turn here.** With one turn for a whole encounter, counted once, it is 8.6% for all and 19.5% for the Gulf.
 - **Much rests on one place.** Without the 25 whales of Jordan Basin in 2023 the likeness is +0.25, reached in 2.4% without a turn and in 10.2% with one counted once. Fewer whales are a part of that.
 - **The Gulf sat on the limit even as planned.** With other seeds the highest of the draws at 330 s is 9.2 to 10.6%.
 - **Southern ships** do not show a turn that goes on, +0.01 (-0.29 to 0.33) at 240 s, those of the Gulf do, +0.41 (0.21 to 0.58) ([output](seven-look.txt), with the other looks named above).
-- **Recounted by two more agents of ours,** whose programs are not kept here. One rebuilt the planned test from the words of this plan alone and agrees with the first two rows. The one that found the error put it right with a program of its own and gets the same two verdicts. No person has recounted it.
+- **Recounted by three more agents of ours,** whose programs are not kept here. One rebuilt the planned test from the words of this plan alone and agrees with the first two rows. The one that found the error put it right with a program of its own, and a third checked the correction in three other ways. All get the same two verdicts. No person has recounted it.
 
 **Two sentences above are wrong.** "No ship could bring that below 5%", of the 71 whales further south: a turn that does not last adds noise and would bring it to 4.9 or 4.7%, as our own output says. So a pass there would have meant nothing. And the table of power does not say how often a likeness made by a turn is let through. It says what other ships would have given for the same whales, with 1,500 tries and 40 draws in place of 20,000 and 400.

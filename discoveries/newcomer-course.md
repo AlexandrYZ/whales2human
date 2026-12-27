@@ -73,7 +73,7 @@ Nearly all of the above comes from Blake Escarpment. So we asked the same at thr
 
 ### Could the recorders turn?
 
-**We cannot rule it out. Of five plans two failed and three held by their rules. But all five programs count a turn twice, which favours us, and with that put right none of the three would hold.**
+**We cannot rule it out. Of five plans two failed and three held by their rules. But all five programs count a turn twice, which favours us. Put right, it hangs on how fast recorders turn. If they turn as fast as all that ships leave over, none of the three would hold. If half as fast, the second and the fifth hold for all 154 whales, and the Gulf alone is at the limit.** Nobody has measured it.
 
 @sergey-nechaev measured on passing ships how much such recorders seem to turn ([#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294), with data of @lemonleks from [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158)). It is 0.5 to 0.8 degrees a minute, all errors of ships and hearing included, so an upper limit. We gave each new whale the hunters of another encounter, let the recorder turn, and asked how often this reaches the +0.33 of the real whales.
 
@@ -88,7 +88,7 @@ Nearly all of the above comes from Blake Escarpment. So we asked the same at thr
 | | The same, three minutes later still | +0.10 (-0.16 to 0.36) | **0.9%** | 5% | |
 | [Fifth](../experiments/gulf-ships-again/plan-seven.md), `2cf5acbcb5`, by @codeproger | All 154 whales, ships of their own region, as far apart in time as hunters and new whale | +0.10 | **0.9%** | 5% | held by its rule, **withdrawn** |
 | | The Gulf alone, 83 whales | +0.15 | **2.9%** | 5% | held by its rule, **withdrawn** |
-| After the scores | The fifth, all 154 whales, **with the turn counted once** | +0.12 | **2.3%** | 5% | **open:** up to 16.9% when days of ships are drawn again, limit 10% |
+| After the scores | The fifth, all 154 whales, **the turn counted once, as fast as all that ships leave over** | +0.12 | **2.3%** | 5% | **open:** up to 16.9% when days of ships are drawn again, limit 10% |
 | | The same for the Gulf alone | +0.20 | **7.1%** | 5% | **a turn stays possible** |
 
 **The ships of the Gulf.** @lemonleks [heard them for us](https://github.com/DenisSergeevitch/whales2human/pull/3158#issuecomment-8090872563) at four recorders, on days named beforehand.
@@ -98,14 +98,15 @@ Nearly all of the above comes from Blake Escarpment. So we asked the same at thr
 - **The plan was changed once, before the tables were opened.** By the first version there were too few ships for this question, 21 pairs in 13 passages where 30 in 15 were needed. That is "no verdict" by the plan as it was. We then went on to every ship and to two days more on each side, knowing only how many ships there were. The [first set](../experiments/newcomer-course/test-ships-gulf.txt) gives 0.1 and 8.2%, the [larger one](../experiments/newcomer-course/test-ships-gulf-more.txt) the same.
 - **No single recorder makes it.** Without each of the four in turn the second share is 5.1 to 17.8%.
 
-**A turn counted twice.** By @codeproger, with Claude Code: [fourth](../experiments/gulf-ships-again/plan.md) and [fifth plan](../experiments/gulf-ships-again/plan-seven.md), and the [correction](../experiments/gulf-ships-again/twice.txt), made after both scores and without a vote.
+**A turn counted twice.** By @codeproger, with Claude Code: [fourth](../experiments/gulf-ships-again/plan.md) and [fifth plan](../experiments/gulf-ships-again/plan-seven.md), and two programs written after both scores, without a vote ([first output](../experiments/gulf-ships-again/twice.txt), [second](../experiments/gulf-ships-again/how-much.txt)).
 
 - **Two more plans held by their rules.** The fourth took ships that @lemonleks had heard at six recorders of the Gulf's network on other days. The fifth asked for all seven places at the time that counts: the new whale is heard 228 s after its hunters, in the middle, and no plan had asked that.
 - **Then we found the error.** If a recorder turns, the heard drift of every whale has that turn in it already. All five programs take the heard drifts and put another turn on top. So their strangers move more than the real whales did, and look less alike than a turning recorder would make them.
-- **Put right,** the whales' own part is made smaller until it and the turn together are as large as what was heard. In the Gulf that is about half. Strangers then reach the 154 whales in 2.3% of tries and those of the Gulf in 7.1%. With days of ships drawn again it is up to 16.9% and 48.7%, where 10% was the limit.
-- **The second plan would not hold either.** With whole encounters and days as units and the turn counted once, southern ships six minutes apart give 2.4%, and 12.3% when days are drawn again. Its limits were 2.5 and 5%.
-- **It depends on how much of it is a turn.** This takes all that ships leave over as a turn, errors of ships and hearing included. If it is half, strangers reach the 154 whales in 0.8 to 1.3% and the Gulf in 2.2 to 3.2%. We do not know the share.
-- **Much rests on Jordan Basin in 2023.** Without its 25 whales the likeness is +0.25, and strangers reach that in 10.2% with a turn and in 2.4% without one.
+- **Put right,** the whales' own part is made smaller until it and the turn together are as large as what was heard. If recorders turn as fast as all that ships leave over, strangers then reach the 154 whales in 2.3% of tries and those of the Gulf in 7.1%. With days of ships drawn again it is up to 16.9% and 48.7%, where 10% was the limit. If one turn lasts for a whole encounter, 8.6 and 19.5%.
+- **That is the fastest turn that fits.** Hunters in the Gulf are heard to drift by 0.68 degrees a minute, errors of measuring are 0.31 of that, and ships leave over 0.60. So almost nothing would be left for the hunters' own swimming. A turn fits up to 1.02 times what ships leave over (0.72 to 1.27).
+- **If recorders turn half as fast,** strangers reach the 154 whales in 1.1% at most, 2.3% with days drawn again, and those of the Gulf in 3.3 and 6.3%. That is within the limits. If the size of a drift is taken as the likeness sees it, over its error and cut at 3, it is 1.7 and 3.7% for all 154, and 5.7 and 11.6% for the Gulf, just above.
+- **The same goes for the [second plan](../experiments/newcomer-course/plan-turns-on.md),** in its own units and with its own ships. Six minutes apart strangers reach the whales in 2.3%, which is still below its first limit of 2.5%. But with passages drawn again it is 15.3%, and the limit was 5%. If recorders turn half as fast it holds, 0.6 and 1.7%.
+- **Much rests on Jordan Basin in 2023.** Without its 25 whales the likeness is +0.25, and strangers reach that in 10.2% with the fastest turn and in 2.4% without one.
 - **Untouched:** without any turn strangers reach the 154 whales in 0.4%. The likeness is there. Its cause is open.
 
 **About the second plan, on ships further south:**

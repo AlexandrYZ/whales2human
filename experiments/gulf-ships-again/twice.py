@@ -12,7 +12,7 @@ E, TIMES, PARTS = V.E, V.TIMES, (0.25, 0.5, 0.75, 1.0)
 
 
 class Once(V.Seven):
-    """as Seven, with the turn counted once. part: how much of what ships leave over is a turn"""
+    """as Seven, with the turn counted once. part: how fast recorders turn, against what ships leave over"""
 
     def __init__(self):
         super().__init__()
@@ -67,15 +67,19 @@ def job(what):
         d = [share(S, (V.again(P[0], rng), V.again(P[1], rng)), arg, 1.0, 1000, rng, keep)[0] for _ in range(300)]
         return f"    {'own time' if arg is None else f'{arg} s':9s} strangers {m:+.2f}, as high as the whales in {a:.1%}, days drawn again 95% below {np.percentile(d, 95):.1%}" + (f". Own part of hunters and new whales, Gulf {c[0][0]:.2f} {c[0][1]:.2f}, south {c[1][0]:.2f} {c[1][1]:.2f}" if arg is None else "")
     if kind == "part":
-        return f"    a turn is {arg:.0%} of it: " + ", ".join(f"{'own time' if g is None else f'{g} s'} {share(S, P, g, arg, 20000, rng, keep)[0]:.1%}" for g in (None, 240, 330))
+        out = []
+        for g in (None, 240, 330):
+            d = [share(S, (V.again(P[0], rng), V.again(P[1], rng)), g, arg, 1000, rng, keep)[0] for _ in range(150)]
+            out.append(f"{'own time' if g is None else f'{g} s'} {share(S, P, g, arg, 20000, rng, keep)[0]:.1%} ({np.percentile(d, 95):.1%})")
+        return f"    turns {arg:.0%} as fast as ships leave over, in brackets 95% of the draws of days: " + ", ".join(out)
     if kind == "ships":
         ships, times = {"southern ships for all whales, as the second plan of the page": ((P[1], P[1]), (180, 360)), "new ships of the Gulf only, as the first plan here": ((NEW, P[1]), (180, 360, None))}[arg]
         out = []
         for g in times:
-            for once in (False, True):
-                a = share(S, ships, g, 1.0, 20000, rng, keep, once)[0]
-                d = [share(S, (x, x if ships[0] is ships[1] else P[1]), g, 1.0, 1000, rng, keep, once)[0] for x in (V.again(ships[0], rng) for _ in range(150))]
-                out.append(f"{'own time' if g is None else f'{g} s'} counted {'once' if once else 'twice'} {a:.1%} ({np.percentile(d, 95):.1%})")
+            for once, part in ((False, 1.0), (True, 1.0), (True, 0.5)):
+                a = share(S, ships, g, part, 20000, rng, keep, once)[0]
+                d = [share(S, (x, x if ships[0] is ships[1] else P[1]), g, part, 1000, rng, keep, once)[0] for x in (V.again(ships[0], rng) for _ in range(150))]
+                out.append(f"{'own time' if g is None else f'{g} s'} counted {'once' if once else 'twice'}{'' if part == 1 else ', half as fast,'} {a:.1%} ({np.percentile(d, 95):.1%})")
         return f"    {arg}, in brackets 95% of the draws of days: " + ", ".join(out)
     if kind == "together":
         return "    one turn for a whole encounter, own time: " + ", ".join(f"{t} {share(S, P, None, 1.0, 20000, rng, keep, o, True)[0]:.1%}" for t, o in (("counted twice", False), ("once", True)))

@@ -69,7 +69,7 @@ So a turn that lasts as the first 20 pairs show it would not slip through, and s
 
 ## Outcome
 
-Scored once on 27 December 2026, after the plan was public in `16d8af9d7d`. By the first line of the table a turn alone does not make it. **We withdraw that.** This test, like those before it, counts the turn twice, which favours the claim ([why](plan-seven.md#outcome)). Counted once, with whole encounters and days as units, the new ships reach the whales in 5.5% (180 s) and 3.5% (360 s), and in 17.3 and 19.5% when days are drawn again ([output](twice.txt)). So a turn stays possible. What follows is the score as it was planned.
+Scored once on 27 December 2026, after the plan was public in `16d8af9d7d`. By the first line of the table a turn alone does not make it. **We withdraw that.** This test, like those before it, counts the turn twice, which favours the claim ([why](plan-seven.md#outcome)). Counted once, with whole encounters and days as units, the new ships reach the whales in 5.5% (180 s) and 3.5% (360 s), and in 17.3 and 17.4% when days are drawn again, if recorders turn as fast as all that ships leave over ([output](twice.txt)). If half as fast, 1.8 and 1.4%, days drawn again 3.4 and 3.2%. Nobody has measured it, so a turn stays possible. What follows is the score as it was planned.
 
 | Strangers as much alike as the 83 whales in | 180 s apart | Passages drawn again, 95% below | 360 s apart | Drawn again |
 | --- | ---: | ---: | ---: | ---: |
