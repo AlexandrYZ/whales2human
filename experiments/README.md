@@ -1,5 +1,25 @@
 # Reproduce the findings
 
+<a id="second-click-lag"></a>
+
+**T02 · Second click lag** (@ivanbaluta)
+
+[T02 result](../theories/failed/second-click-lag.md) -
+[Plan, dates and input hashes](second-click-lag/plan.md) -
+[Post-score bound](second-click-lag/strength-plan.md).
+Use Python 3.12 and the standard library. Put the [two pinned tables](count-roles/plan.md#inputs-and-split)
+`retag.csv` and `dialogues.csv` in DATA outside the repository.
+
+```sh
+python3 -I experiments/second-click-lag/run.py --simulate
+python3 -I experiments/second-click-lag/run.py DATA
+```
+
+Expect 4, 52 and 122 passes in 200 simulated panels per setting.
+The analysis checks both hashes, 112 time cutoffs and the exact loss at
+the planned correction. The primary mean absolute errors in milliseconds
+are 25.011010, 28.306604 and 47.548859 on 92 cases in eight groups.
+The best common correction to history is zero.
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 

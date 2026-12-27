@@ -304,6 +304,51 @@ def show(label, scores):
     print(f"{label:13} {n:3} {len(scores):2} {p:10.6f} {h:10.6f} {c:10.6f} {h-c:+10.6f}")
 
 
+def strength(cases):
+    """Best possible fixed coefficient, allowing even the test data to choose it."""
+    from fractions import Fraction as F
+
+    links = neighbors(cases)
+    lookup = {c.issue.line: c for c in cases}
+    sizes = Counter(c.issue.group for c in cases)
+    baseline = means(evaluate(cases, links))
+    minima = {}
+    for model in ("history", "repeat"):
+        terms = []
+        knots = {F(0), F(1)}
+        for c in cases:
+            i = c.issue
+            train = [lookup[n] for n in links[i.line]]
+            anchor = F(i.p)
+            if model == "history":
+                anchor += median(F(j.y - j.issue.p) for j in train)
+            delta = F(i.lag) - median(F(j.issue.lag) for j in train)
+            y = F(c.y)
+            terms.append((anchor, delta, y, sizes[i.group]))
+            if delta:
+                for v in (0, y, 1000):
+                    k = (anchor - v) / delta
+                    if 0 < k < 1:
+                        knots.add(k)
+
+        def loss(k):
+            return sum(abs(clip(h - k*d) - y) / n for h, d, y, n in terms) / len(sizes)
+
+        # An affine piece between neighboring knots has its minimum at an end.
+        best, k = min((loss(k), k) for k in knots)
+        zero, quarter = loss(F(0)), loss(F(1, 4))
+        assert abs(float(zero) - baseline[1 if model == "history" else 0]) < 1e-9
+        if model == "history":
+            assert abs(float(quarter) - baseline[2]) < 1e-9
+        print(f"{model} n={len(cases)} knots={len(knots)} zero={float(zero):.6f} "
+              f"quarter={float(quarter):.6f} best={float(best):.6f} k={k} "
+              f"gain={float(100*(1-best/zero)):.4f}%")
+        minima[model] = (zero, best)
+    floor = min(v[0] for v in minima.values()) * F(95, 100)
+    print(f"must reach {float(floor):.6f} ms, passes:",
+          {model: best <= floor for model, (_, best) in minima.items()})
+
+
 def analyze(root):
     broad, primary, first = collect(root)
     print("sample          n  g     repeat    history   catch-up       gain (ms)")
@@ -321,6 +366,14 @@ def analyze(root):
     flips = sum(sum(a*b for a, b in zip(signs, effects)) >= sum(effects)
                 for signs in product((-1, 1), repeat=len(effects)))
     print("both margins", passed, "group wins", wins, "flips", flips, "/", 2**len(full))
+    errors = [r for rows in full.values() for r in rows]
+    print("row weights (ms): %.6f %.6f %.6f" % tuple(map(fmean, zip(*errors))))
+    print("row wins over history", sum(c < h for _, h, c in errors),
+          "ties", sum(c == h for _, h, c in errors))
+    # Within March 2, index the primary cases in the order they were emitted.
+    march = [(h - c, j) for j, (_, h, c) in enumerate(full["061"], 1)]
+    for gain, j in (min(march), max(march)):
+        print(f"March 2 case {j} change in accuracy {gain:+.3f} ms")
     closer = ties = reversals = 0
     sep = defaultdict(list)
     for c in primary:
@@ -338,6 +391,10 @@ def analyze(root):
         print("real and swapped (ms): %.6f %.6f" % means(matched)[1:])
     else:
         print("no matched pairs")
+
+    print("Post-score bounds")
+    strength(primary)
+    strength([c for c in primary if c.issue.group != "061"])
 
 
 if __name__ == "__main__":
