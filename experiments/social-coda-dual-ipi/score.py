@@ -110,13 +110,48 @@ def _candidate_heights(row: dict) -> list[float]:
     return [float(row["h_bot_m"])]
 
 
-def _candidate_shifts(row: dict) -> list[float]:
+def _exact_seabed_e_lag(l_d_ms: float, dt_ms: float, z_h: float, h_bot: float) -> float | None:
+    """Exact stationary hard-bottom seabed bounce echo lag for (l_d_ms, dt_ms, z_h, h_bot)."""
+    a = M_PER_MS * l_d_ms
+    s = M_PER_MS * dt_ms
+    if not (0.0 < a < 2.0 * h_bot and 0.0 < s < 2.0 * z_h):
+        return None
+    z = (2.0 * h_bot * (z_h + h_bot) / a - 0.5 * a + 0.5 * s) / (2.0 * z_h / s + 2.0 * h_bot / a)
+    d = 2.0 * z_h * z / s - 0.5 * s
+    if z <= 0.0 or z >= z_h or d <= abs(z_h - z):
+        return None
+    r2 = d * d - (z_h - z) ** 2
+    if r2 < 0.0:
+        return None
+    e = math.sqrt(r2 + (z_h + z) ** 2)
+    eb = math.sqrt(r2 + (z_h + 2.0 * h_bot + z) ** 2)
+    return (eb - e) / M_PER_MS
+
+
+def exact_seabed_e_interval(row: dict, l_d_ms: float) -> tuple[float, float] | None:
+    """Exact stationary seabed echo lag interval across [h_lo, h_hi] for the row's mooring uncertainty."""
     z_h = _f(row, "z_h_m")
     dt_med = _f(row, "dt_med_ms")
-    if z_h is not None and z_h > 0.0 and dt_med is not None:
-        return [(2.0 * h / z_h) * dt_med for h in _candidate_heights(row)]
-    bs = _f(row, "bot_shift_pred_ms")
-    return [bs] if bs is not None else [0.0]
+    if z_h is None or z_h <= 0.0 or dt_med is None or dt_med <= 0.0:
+        bs = _f(row, "bot_shift_pred_ms")
+        return (l_d_ms + bs, l_d_ms + bs) if bs is not None else None
+    hs_ends = _candidate_heights(row)
+    h_lo, h_hi = min(hs_ends), max(hs_ends)
+    hs = [h_lo] if h_hi <= h_lo else [h_lo + (h_hi - h_lo) * i / 16.0 for i in range(17)]
+    vals = [v for h in hs if (v := _exact_seabed_e_lag(l_d_ms, dt_med, z_h, h)) is not None]
+    return (min(vals), max(vals)) if vals else None
+
+
+def _eff_date_week(row: dict) -> tuple[str, str]:
+    b = row.get("block_utc", "")
+    if b and b != "unknown" and len(b) >= 10:
+        try:
+            dt = datetime.strptime(b[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            iy, iw, _ = dt.isocalendar()
+            return b[:10], f"{iy}-W{iw:02d}"
+        except ValueError:
+            pass
+    return row["date_utc"], row["iso_week"]
 
 
 def t3794_verdict(row: dict, h_bot_override: float | None = None, stress: bool = False) -> dict:
@@ -141,17 +176,17 @@ def echo_outcome(row: dict, d1: float, d2: float) -> str:
         all4 = [d1, d2, float(e1), float(e2)]
         if round(max(all4) - min(all4), 6) <= MATCH_TOL_MS:
             return "matched_4h"
-    cand_shifts = _candidate_shifts(row)
-    if c1 and round(abs(float(e1) - d1), 6) > MATCH_TOL_MS and any(round(abs(float(e1) - (d1 + bs)), 6) <= SEABED_SHIFT_TOL_MS for bs in cand_shifts):
+    iv1 = exact_seabed_e_interval(row, d1)
+    iv2 = exact_seabed_e_interval(row, d2)
+    if c1 and iv1 is not None and round(abs(float(e1) - d1), 6) > MATCH_TOL_MS and round(iv1[0] - SEABED_SHIFT_TOL_MS, 6) <= float(e1) <= round(iv1[1] + SEABED_SHIFT_TOL_MS, 6):
         return "shifted_seabed"
-    if c2 and round(abs(float(e2) - d2), 6) > MATCH_TOL_MS and any(round(abs(float(e2) - (d2 + bs)), 6) <= SEABED_SHIFT_TOL_MS for bs in cand_shifts):
+    if c2 and iv2 is not None and round(abs(float(e2) - d2), 6) > MATCH_TOL_MS and round(iv2[0] - SEABED_SHIFT_TOL_MS, 6) <= float(e2) <= round(iv2[1] + SEABED_SHIFT_TOL_MS, 6):
         return "shifted_seabed"
     sh1, sh2 = _f(row, "e1_shift_d1_q") or 0.0, _f(row, "e2_shift_d2_q") or 0.0
-    if any(bs > SEABED_SHIFT_TOL_MS for bs in cand_shifts):
-        if sh1 >= Q_PRIMARY and (e1 is None or round(abs(float(e1) - d1), 6) > MATCH_TOL_MS):
-            return "shifted_seabed"
-        if sh2 >= Q_PRIMARY and (e2 is None or round(abs(float(e2) - d2), 6) > MATCH_TOL_MS):
-            return "shifted_seabed"
+    if iv1 is not None and round(iv1[1] - d1, 6) > SEABED_SHIFT_TOL_MS and sh1 >= Q_PRIMARY and (e1 is None or round(abs(float(e1) - d1), 6) > MATCH_TOL_MS):
+        return "shifted_seabed"
+    if iv2 is not None and round(iv2[1] - d2, 6) > SEABED_SHIFT_TOL_MS and sh2 >= Q_PRIMARY and (e2 is None or round(abs(float(e2) - d2), 6) > MATCH_TOL_MS):
+        return "shifted_seabed"
     if c1 or c2:
         vals = [d1, d2] + ([float(e1)] if c1 else []) + ([float(e2)] if c2 else [])
         if round(max(vals) - min(vals), 6) > MATCH_TOL_MS:
@@ -236,12 +271,13 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
     )
 
     def loo_range(key: str) -> list[float] | None:
-        groups = sorted({r[key] for r, _, _, _ in e_clear})
+        key_fn = (lambda r: _eff_date_week(r)[0]) if key == "date_utc" else (lambda r: r[key])
+        groups = sorted({key_fn(r) for r, _, _, _ in e_clear})
         if len(groups) < 2:
             return None
         rates = []
         for g in groups:
-            sub = [x for x in e_clear if x[0][key] != g]
+            sub = [x for x in e_clear if key_fn(x[0]) != g]
             if sub:
                 rates.append(sum(1 for x in sub if x[3] == "matched_4h") / float(len(sub)))
         return [round(min(rates), 4), round(max(rates), 4)]
@@ -254,7 +290,7 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
         e1, e2 = _f(r, "e1_ipi_ms"), _f(r, "e2_ipi_ms")
         qe1, qe2 = _f(r, "e1_q") or 0.0, _f(r, "e2_q") or 0.0
         if e1 is not None and e2 is not None and min(qe1, qe2) >= Q_PRIMARY and _non_edge([e1, e2]):
-            e_pool.append((r["iso_week"], d1, d2, e1, e2))
+            e_pool.append((_eff_date_week(r)[1], d1, d2, e1, e2))
     for w1, d1, d2, _, _ in e_pool:
         for w2, _, _, e1, e2 in e_pool:
             if w1 == w2:
@@ -322,8 +358,8 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
         "rate_among_e_clear": round(rate_e, 6),
         "rate_among_all_direct": round(rate_all, 6),
         "n_encounters": count_encounters(e_rows),
-        "n_dates": len({r["date_utc"] for r in e_rows}),
-        "n_weeks": len({r["iso_week"] for r in e_rows}),
+        "n_dates": len({_eff_date_week(r)[0] for r in e_rows}),
+        "n_weeks": len({_eff_date_week(r)[1] for r in e_rows}),
         "n_deployments": len({r["deployment"] for r in e_rows}),
         "loo_date": loo_range("date_utc"),
         "loo_deployment": loo_range("deployment"),
@@ -380,13 +416,13 @@ def direct_only_audit(rows: list[dict]) -> dict:
             continue
         pairs += 1
         d_mid = 0.5 * (d1 + d2)
-        cand_shifts = _candidate_shifts(r)
+        iv = exact_seabed_e_interval(r, d_mid)
         clr = [(float(v), _f(r, f"{k}_q") or 0.0) for k in ("e1", "e2") if (v := _f(r, f"{k}_ipi_ms")) is not None and (_f(r, f"{k}_q") or 0.0) >= Q_DIRECT_AUDIT]
         if clr:
             echo_clear += 1
             if any(round(abs(v - d_mid), 6) <= MATCH_TOL_MS for v, _ in clr):
                 echo_agrees += 1
-            elif any(round(abs(v - (d_mid + bs)), 6) <= SEABED_SHIFT_TOL_MS for v, _ in clr for bs in cand_shifts):
+            elif iv is not None and any(round(iv[0] - SEABED_SHIFT_TOL_MS, 6) <= v <= round(iv[1] + SEABED_SHIFT_TOL_MS, 6) for v, _ in clr):
                 echo_shifted += 1
     return {"direct_low_pairs": pairs, "with_clear_echo": echo_clear, "echo_agrees": echo_agrees, "echo_shifted": echo_shifted}
 
@@ -437,15 +473,49 @@ def summarize_bridge(rows: list[dict]) -> dict:
     return exchanges
 
 
-def score_files(tracks_path: pathlib.Path, bridge_path: pathlib.Path | None = None, proc_path: pathlib.Path | None = None) -> dict:
+def _load_blocked_dates(repo_root: pathlib.Path | None) -> dict[str, set[str]]:
+    if repo_root is None or not (repo_root / "experiments/who-calls-next/stretches.csv").is_file():
+        return {}
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import build_schedule
+    _u, blocked, _bg = build_schedule.load_prior_exclusions(repo_root)
+    return blocked
+
+
+def score_files(
+    tracks_path: pathlib.Path,
+    bridge_path: pathlib.Path | None = None,
+    proc_path: pathlib.Path | None = None,
+    repo_root: pathlib.Path | None = None,
+) -> dict:
     with tracks_path.open(newline="") as f:
-        tracks = list(csv.DictReader(f, delimiter="\t"))
-    bridge = list(csv.DictReader(bridge_path.open(newline=""), delimiter="\t")) if bridge_path and bridge_path.is_file() else []
+        raw_tracks = list(csv.DictReader(f, delimiter="\t"))
+    blocked = _load_blocked_dates(repo_root if repo_root is not None else pathlib.Path(__file__).resolve().parents[2])
+    tracks = []
+    n_excl_blk = 0
+    for r in raw_tracks:
+        if r["stratum"] in ("A", "B") and blocked:
+            bdate, _ = _eff_date_week(r)
+            if bdate in blocked.get(r["deployment"], set()):
+                n_excl_blk += 1
+                continue
+        tracks.append(r)
+
+    bridge = []
+    if bridge_path is not None:
+        if not bridge_path.is_file():
+            raise FileNotFoundError(f"Missing bridge file: {bridge_path}")
+        with bridge_path.open(newline="") as f:
+            bridge = list(csv.DictReader(f, delimiter="\t"))
+    n_proc = 0
     n_b_err = 0
     n_c_err = 0
-    if proc_path and proc_path.is_file():
+    if proc_path is not None:
+        if not proc_path.is_file():
+            raise FileNotFoundError(f"Missing processed file: {proc_path}")
         with proc_path.open(newline="") as f:
             proc_rows = list(csv.DictReader(f, delimiter="\t"))
+        n_proc = len(proc_rows)
         n_b_err = sum(1 for r in proc_rows if r.get("error"))
         n_c_err = sum(1 for r in proc_rows if r.get("stratum") == "C" and r.get("error"))
 
@@ -461,7 +531,11 @@ def score_files(tracks_path: pathlib.Path, bridge_path: pathlib.Path | None = No
     noise_ab = noise_control_summary(sab_soc)
     return {
         "n_tracks_total": len(tracks),
-        "processed_checked": bool(proc_path and proc_path.is_file()),
+        "n_tracks_raw": len(raw_tracks),
+        "n_excluded_block_utc_overlap": n_excl_blk,
+        "n_processed_files": n_proc,
+        "n_bridge_calls": len(bridge),
+        "processed_checked": proc_path is not None,
         "n_stage_b_errors": n_b_err,
         "n_stratum_c_errors": n_c_err,
         "class_counts": out_classes,

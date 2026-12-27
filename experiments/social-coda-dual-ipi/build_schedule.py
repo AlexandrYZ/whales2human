@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import gzip
 import json
 import pathlib
 import re
@@ -389,7 +390,8 @@ def build(out_path: pathlib.Path, repo_root: pathlib.Path) -> None:
         })
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with out_path.open("w", newline="") as f:
+    opener = (lambda p: gzip.open(p, "wt", encoding="utf-8", newline="")) if out_path.suffix == ".gz" else (lambda p: p.open("w", encoding="utf-8", newline=""))
+    with opener(out_path) as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)

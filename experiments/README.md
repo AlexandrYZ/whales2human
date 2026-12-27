@@ -14,7 +14,7 @@ python3 -I experiments/social-coda-dual-ipi/check.py \
   experiments/social-coda-dual-ipi/results/processed.tsv
 ```
 
-Expect: `CHECK PASS (0 mismatches)`, `stratum_a_verdict = UNDERPOWERED`, `stratum_ab_verdict = UNDERPOWERED`, `0` Stage-B/C errors across `120` full files (`361` tracks, `11` bridge calls).
+Expect: `CHECK PASS (0 mismatches)`, `stratum_a_verdict = UNDERPOWERED`, `stratum_ab_verdict = UNDERPOWERED`, `0` Stage-B/C errors across `120` full files (`360` clean / `361` raw tracks after excluding `1` duty-cycled `block_utc` overlap, `11` exact-click bridge calls).
 
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):

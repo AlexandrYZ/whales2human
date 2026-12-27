@@ -13,9 +13,10 @@ import csv
 import json
 import pathlib
 import random
+import re
 import sys
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, getcontext
 
 getcontext().prec = 42
@@ -111,13 +112,123 @@ def cand_heights(row: dict) -> list[Decimal]:
     return [D(row["h_bot_m"])]
 
 
-def cand_shifts(row: dict) -> list[Decimal]:
-    H = dec(row, "z_h_m")
-    S = dec(row, "dt_med_ms")
-    if H is not None and H > D(0) and S is not None:
-        return [(D(2) * h / H) * S for h in cand_heights(row)]
-    bs = dec(row, "bot_shift_pred_ms")
-    return [bs] if bs is not None else [D(0)]
+def exact_seabed_e_dec(ld: Decimal, dt: Decimal, H: Decimal, h: Decimal) -> Decimal | None:
+    """Independent 42-digit Decimal exact stationary seabed bounce echo lag."""
+    a, s = M * ld, M * dt
+    if not (D(0) < a < D(2) * h and D(0) < s < D(2) * H):
+        return None
+    z = (D(2) * h * (H + h) / a - a / D(2) + s / D(2)) / (D(2) * H / s + D(2) * h / a)
+    d = D(2) * H * z / s - s / D(2)
+    if z <= D(0) or z >= H or d <= abs(H - z):
+        return None
+    r2 = d * d - (H - z) * (H - z)
+    if r2 < D(0):
+        return None
+    e = (r2 + (H + z) * (H + z)).sqrt()
+    eb = (r2 + (H + D(2) * h + z) * (H + D(2) * h + z)).sqrt()
+    return (eb - e) / M
+
+
+def exact_seabed_interval_dec(row: dict, ld: Decimal) -> tuple[Decimal, Decimal] | None:
+    H, S = dec(row, "z_h_m"), dec(row, "dt_med_ms")
+    if H is None or H <= D(0) or S is None or S <= D(0):
+        bs = dec(row, "bot_shift_pred_ms")
+        return (ld + bs, ld + bs) if bs is not None else None
+    hs_ends = cand_heights(row)
+    h_lo, h_hi = min(hs_ends), max(hs_ends)
+    hs = [h_lo] if h_hi <= h_lo else [h_lo + (h_hi - h_lo) * D(i) / D(16) for i in range(17)]
+    vals = [v for h in hs if (v := exact_seabed_e_dec(ld, S, H, h)) is not None]
+    return (min(vals), max(vals)) if vals else None
+
+
+def eff_date_week(row: dict) -> tuple[str, str]:
+    b = row.get("block_utc", "")
+    if b and b != "unknown" and len(b) >= 10:
+        try:
+            dt = datetime.strptime(b[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            iy, iw, _ = dt.isocalendar()
+            return b[:10], f"{iy}-W{iw:02d}"
+        except ValueError:
+            pass
+    return row["date_utc"], row["iso_week"]
+
+
+def load_blocked_dates_independent(repo_root: pathlib.Path) -> dict[str, set[str]]:
+    """Pure-stdlib independent loader of prior-study +-1 day blocked dates (zero imports from build_schedule)."""
+    st_path = repo_root / "experiments/who-calls-next/stretches.csv"
+    if not st_path.is_file():
+        return {}
+    blocked: dict[str, set[str]] = {}
+    stamp_re = re.compile(r"_(\d{6}|\d{8})_(\d{6})")
+    short_map = {"equator": "equator_a", "kingman": "kingman_a", "kauai": "kauai_a", "saipan": "saipan_a", "tinian": "tinian_a", "wake": "wake_s", "ladd": "ladd_d"}
+
+    def norm_dep(raw: str) -> str:
+        b = raw.rsplit("/", 1)[-1].lower()
+        if b.startswith("pipan_"):
+            b = b[6:]
+        m = re.match(r"^(equator_a|kingman_a|palmyra_ns|palmyra_wt|tinian_a|wake_s|ladd_d|phr_a|phr_b|kauai_a|saipan_a|hawaii_k)_(\d{2})", b)
+        if m:
+            return f"{m.group(1)}_{m.group(2)}"
+        m2 = re.match(r"^(equator|kingman|kauai|saipan|tinian|wake|ladd)_(\d{2})(?:$|_)", b)
+        if m2:
+            return f"{short_map[m2.group(1)]}_{m2.group(2)}"
+        if b.startswith("gofmx_dt08"):
+            return "gofmx-dt_08"
+        if b.startswith("hat04a") or b.startswith("hat_a_04"):
+            return "hat-a_04"
+        if b.startswith("jax11d") or b.startswith("jax_d_11"):
+            return "jax-d_11"
+        return ""
+
+    def blk(dep: str, dstr: str) -> None:
+        if not dep:
+            return
+        d0 = datetime.strptime(dstr, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        s = blocked.setdefault(dep, set())
+        for dl in (-1, 0, 1):
+            s.add((d0 + timedelta(days=dl)).strftime("%Y-%m-%d"))
+
+    for rel in (
+        "experiments/deep-callers/recordings.csv", "experiments/who-calls-next/recordings.csv",
+        "experiments/echo-tells-who/recordings.csv", "experiments/own-clicks/recordings.csv",
+        "experiments/seabed-copy/recordings.csv", "experiments/pacific-fast-start/seabed-echo.csv",
+        "experiments/weber-openwhale/openwhale_5_10_even_candidates.csv",
+        "experiments/pacific-fast-start/recordings.csv", "experiments/pacific-pace-hour/files.csv",
+        "experiments/quake-silence/files.csv",
+    ):
+        with (repo_root / rel).open(newline="") as f:
+            for row in csv.DictReader(f):
+                fn = (row.get("file") or row.get("recording") or row.get("name") or "").strip()
+                if not fn:
+                    continue
+                base = fn.rsplit("/", 1)[-1]
+                dep = row.get("deployment", "").strip() or norm_dep(base)
+                ms = stamp_re.findall(base)
+                if dep and ms:
+                    dp = ms[-1][0]
+                    fd = dp if len(dp) == 8 else "20" + dp
+                    blk(dep, f"{fd[:4]}-{fd[4:6]}-{fd[6:8]}")
+    with st_path.open(newline="") as f:
+        for row in csv.DictReader(f):
+            dep, st = row.get("deployment", "").strip(), row.get("file", "").strip()
+            if dep and len(st) >= 8 and st[:8].isdigit():
+                blk(dep, f"{st[:4]}-{st[4:6]}-{st[6:8]}")
+    for rel, dc, uc in (
+        ("experiments/pacific-pace-hour/pieces.csv", "deployment", "utc"),
+        ("experiments/pacific-pace-hour/second.csv", "deployment", "utc"),
+        ("experiments/pacific-fast-start/minutes.csv", "recorder", "utc"),
+        ("experiments/pacific-fast-start/calls.csv", "recorder", "utc"),
+        ("experiments/pacific-fast-start/calls_weak.csv", "recorder", "utc"),
+        ("experiments/pacific-fast-start/surface.csv", "recorder", "utc"),
+    ):
+        with (repo_root / rel).open(newline="") as f:
+            for row in csv.DictReader(f):
+                dep, u = norm_dep(row.get(dc, "").strip()), row.get(uc, "").strip()
+                if not dep or not u:
+                    continue
+                ds = u[:10] if (len(u) >= 10 and u[4] == "-") else datetime.fromtimestamp(float(u), tz=timezone.utc).strftime("%Y-%m-%d")
+                blk(dep, ds)
+    return blocked
 
 
 def check_t3794(row: dict, h_override: Decimal | None, stress: bool) -> dict:
@@ -139,16 +250,16 @@ def outcome(row: dict, d1: Decimal, d2: Decimal) -> str:
         vals = [d1, d2, e1, e2]
         if max(vals) - min(vals) <= TOL:
             return "matched_4h"
-    cs = cand_shifts(row)
-    if c1 and abs(e1 - d1) > TOL and any(abs(e1 - (d1 + bs)) <= SHIFT_TOL for bs in cs):
+    iv1 = exact_seabed_interval_dec(row, d1)
+    iv2 = exact_seabed_interval_dec(row, d2)
+    if c1 and iv1 is not None and abs(e1 - d1) > TOL and (iv1[0] - SHIFT_TOL <= e1 <= iv1[1] + SHIFT_TOL):
         return "shifted_seabed"
-    if c2 and abs(e2 - d2) > TOL and any(abs(e2 - (d2 + bs)) <= SHIFT_TOL for bs in cs):
+    if c2 and iv2 is not None and abs(e2 - d2) > TOL and (iv2[0] - SHIFT_TOL <= e2 <= iv2[1] + SHIFT_TOL):
         return "shifted_seabed"
-    if any(bs > SHIFT_TOL for bs in cs):
-        if (dec(row, "e1_shift_d1_q") or D(0)) >= Q_MIN and (e1 is None or abs(e1 - d1) > TOL):
-            return "shifted_seabed"
-        if (dec(row, "e2_shift_d2_q") or D(0)) >= Q_MIN and (e2 is None or abs(e2 - d2) > TOL):
-            return "shifted_seabed"
+    if iv1 is not None and (iv1[1] - d1) > SHIFT_TOL and (dec(row, "e1_shift_d1_q") or D(0)) >= Q_MIN and (e1 is None or abs(e1 - d1) > TOL):
+        return "shifted_seabed"
+    if iv2 is not None and (iv2[1] - d2) > SHIFT_TOL and (dec(row, "e2_shift_d2_q") or D(0)) >= Q_MIN and (e2 is None or abs(e2 - d2) > TOL):
+        return "shifted_seabed"
     if c1 or c2:
         vals = [d1, d2] + ([e1] if c1 else []) + ([e2] if c2 else [])
         return "disagreed_other" if (max(vals) - min(vals) > TOL) else "partial_agree"
@@ -199,12 +310,13 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
     ra_ = (nm / float(nd)) if nd else 0.0
 
     def loo_rng(key: str) -> list[float] | None:
-        grps = sorted({r[key] for r in ec})
+        kfn = (lambda r: eff_date_week(r)[0]) if key == "date_utc" else (lambda r: r[key])
+        grps = sorted({kfn(r) for r in ec})
         if len(grps) < 2:
             return None
         rs = []
         for g in grps:
-            sub = [o for r, o in ec_pairs if r[key] != g]
+            sub = [o for r, o in ec_pairs if kfn(r) != g]
             if sub:
                 rs.append(sum(1 for o in sub if o == "matched_4h") / float(len(sub)))
         return [round(min(rs), 4), round(max(rs), 4)]
@@ -223,7 +335,7 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
     for r, d1, d2, _ in coh:
         e1, e2 = dec(r, "e1_ipi_ms"), dec(r, "e2_ipi_ms")
         if e1 is not None and e2 is not None and min(dec(r, "e1_q") or D(0), dec(r, "e2_q") or D(0)) >= Q_MIN and non_edge([e1, e2]):
-            pool.append((r["iso_week"], d1, d2, e1, e2))
+            pool.append((eff_date_week(r)[1], d1, d2, e1, e2))
     dec_n = dec_h = 0
     for w1, d1, d2, _, _ in pool:
         for w2, _, _, e1, e2 in pool:
@@ -289,8 +401,8 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
         "rate_among_e_clear": round(re_, 6),
         "rate_among_all_direct": round(ra_, 6),
         "n_encounters": count_enc(ec),
-        "n_dates": len({r["date_utc"] for r in ec}),
-        "n_weeks": len({r["iso_week"] for r in ec}),
+        "n_dates": len({eff_date_week(r)[0] for r in ec}),
+        "n_weeks": len({eff_date_week(r)[1] for r in ec}),
         "n_deployments": len({r["deployment"] for r in ec}),
         "loo_date": loo_rng("date_utc"),
         "loo_deployment": loo_rng("deployment"),
@@ -346,13 +458,13 @@ def verify_direct_only(rows: list[dict]) -> dict:
             continue
         p += 1
         dm = (d1 + d2) / D(2)
-        cs = cand_shifts(r)
+        iv = exact_seabed_interval_dec(r, dm)
         clr = [v for k in ("e1", "e2") if (v := dec(r, f"{k}_ipi_ms")) is not None and (dec(r, f"{k}_q") or D(0)) >= Q_DIR]
         if clr:
             ec += 1
             if any(abs(v - dm) <= TOL for v in clr):
                 ea += 1
-            elif any(abs(v - (dm + bs)) <= SHIFT_TOL for v in clr for bs in cs):
+            elif iv is not None and any(iv[0] - SHIFT_TOL <= v <= iv[1] + SHIFT_TOL for v in clr):
                 es += 1
     return {"direct_low_pairs": p, "with_clear_echo": ec, "echo_agrees": ea, "echo_shifted": es}
 
@@ -396,10 +508,32 @@ def verify_bridge(rows: list[dict]) -> dict:
 
 
 def verify_against_summary(
-    tracks_path: pathlib.Path, bridge_path: pathlib.Path | None, expected: dict, proc_path: pathlib.Path | None = None
+    tracks_path: pathlib.Path,
+    bridge_path: pathlib.Path | None,
+    expected: dict,
+    proc_path: pathlib.Path | None = None,
+    repo_root: pathlib.Path | None = None,
 ) -> list[str]:
-    tracks = list(csv.DictReader(tracks_path.open(newline=""), delimiter="\t"))
-    bridge = list(csv.DictReader(bridge_path.open(newline=""), delimiter="\t")) if bridge_path and bridge_path.is_file() else []
+    if not tracks_path.is_file():
+        raise FileNotFoundError(f"Missing tracks file: {tracks_path}")
+    raw_tracks = list(csv.DictReader(tracks_path.open(newline=""), delimiter="\t"))
+    blocked = load_blocked_dates_independent(repo_root if repo_root is not None else pathlib.Path(__file__).resolve().parents[2])
+    tracks = []
+    n_excl_blk = 0
+    for r in raw_tracks:
+        if r["stratum"] in ("A", "B") and blocked:
+            bdate, _ = eff_date_week(r)
+            if bdate in blocked.get(r["deployment"], set()):
+                n_excl_blk += 1
+                continue
+        tracks.append(r)
+
+    bridge = []
+    if bridge_path is not None:
+        if not bridge_path.is_file():
+            raise FileNotFoundError(f"Missing bridge file: {bridge_path}")
+        bridge = list(csv.DictReader(bridge_path.open(newline=""), delimiter="\t"))
+
     sa_soc = [r for r in tracks if r["stratum"] == "A" and r["track_class"] == "social"]
     sab_soc = [r for r in tracks if r["stratum"] in ("A", "B") and r["track_class"] == "social"]
     sab_for = [r for r in tracks if r["stratum"] in ("A", "B") and r["track_class"] == "foraging"]
@@ -420,17 +554,27 @@ def verify_against_summary(
         "direct_only_ab": verify_direct_only(sab_all),
     }
     mismatches: list[str] = []
-    if len(tracks) != expected.get("n_tracks_total"):
-        mismatches.append(f"n_tracks_total: check={len(tracks)} score={expected.get('n_tracks_total')}")
+    for k, v in (
+        ("n_tracks_total", len(tracks)),
+        ("n_tracks_raw", len(raw_tracks)),
+        ("n_excluded_block_utc_overlap", n_excl_blk),
+        ("n_bridge_calls", len(bridge)),
+    ):
+        if v != expected.get(k):
+            mismatches.append(f"{k}: check={v} score={expected.get(k)}")
     exp_cls = {f"{s}:{c}": n for (s, c), n in sorted(Counter((r["stratum"], r["track_class"]) for r in tracks).items())}
     if exp_cls != expected.get("class_counts"):
         mismatches.append(f"class_counts: check={exp_cls} score={expected.get('class_counts')}")
-    if proc_path and proc_path.is_file():
+    if proc_path is not None:
+        if not proc_path.is_file():
+            raise FileNotFoundError(f"Missing processed file: {proc_path}")
         prows = list(csv.DictReader(proc_path.open(newline=""), delimiter="\t"))
         nb = sum(1 for r in prows if r.get("error"))
         nc = sum(1 for r in prows if r.get("stratum") == "C" and r.get("error"))
         if expected.get("processed_checked") is not True:
             mismatches.append(f"processed_checked: check=True score={expected.get('processed_checked')}")
+        if len(prows) != expected.get("n_processed_files"):
+            mismatches.append(f"n_processed_files: check={len(prows)} score={expected.get('n_processed_files')}")
         if nb != expected.get("n_stage_b_errors"):
             mismatches.append(f"n_stage_b_errors: check={nb} score={expected.get('n_stage_b_errors')}")
         if nc != expected.get("n_stratum_c_errors"):
@@ -447,8 +591,12 @@ def verify_against_summary(
     for vk, gv in (("stratum_a_verdict", verify_verdict(a_low, nz_a)), ("stratum_ab_verdict", verify_verdict(ab_low, nz_ab))):
         if gv != expected.get(vk):
             mismatches.append(f"{vk}: check={gv} score={expected.get(vk)}")
-    for ex_id, got in verify_bridge(bridge).items():
-        exp = expected["stratum_c_bridge"].get(ex_id, {})
+    got_bridge = verify_bridge(bridge)
+    exp_bridge = expected.get("stratum_c_bridge", {})
+    if set(got_bridge.keys()) != set(exp_bridge.keys()):
+        mismatches.append(f"bridge.keys: check={sorted(got_bridge.keys())} score={sorted(exp_bridge.keys())}")
+    for ex_id, got in got_bridge.items():
+        exp = exp_bridge.get(ex_id, {})
         for k, v in got.items():
             if v != exp.get(k):
                 mismatches.append(f"bridge.{ex_id}.{k}: check={v} score={exp.get(k)}")

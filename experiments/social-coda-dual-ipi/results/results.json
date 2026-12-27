@@ -5,7 +5,7 @@
     "A:social": 17,
     "B:foraging": 36,
     "B:mixed": 53,
-    "B:social": 47,
+    "B:social": 46,
     "C:foraging": 11,
     "C:mixed": 50,
     "C:social": 9
@@ -16,9 +16,13 @@
     "echo_shifted": 0,
     "with_clear_echo": 15
   },
+  "n_bridge_calls": 11,
+  "n_excluded_block_utc_overlap": 1,
+  "n_processed_files": 120,
   "n_stage_b_errors": 0,
   "n_stratum_c_errors": 0,
-  "n_tracks_total": 361,
+  "n_tracks_raw": 361,
+  "n_tracks_total": 360,
   "noise_a_social": {
     "clear_4h": 0,
     "low_match_4h": 0,
@@ -29,7 +33,7 @@
     "clear_4h": 0,
     "low_match_4h": 0,
     "match_4h": 0,
-    "tested_4h": 28
+    "tested_4h": 27
   },
   "processed_checked": true,
   "stratum_a_social_high": {

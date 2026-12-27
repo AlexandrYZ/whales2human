@@ -10,6 +10,7 @@ import argparse
 import base64
 import concurrent.futures
 import csv
+import gzip
 import hashlib
 import math
 import pathlib
@@ -106,19 +107,19 @@ NOISE_GUARD_POST_S = 0.045
 BOT_SHIFT_TOL_MS = 0.50
 STAGE_B_MAX_ERR_FRAC = 0.05
 
-# Exact T-2994 level-caller exchanges (experiments/deep-callers/every-deep-caller.csv)
+# Exact T-2994 level-caller exchanges (every-deep-caller.csv + exact click gaps from who-calls-next/calls.csv)
 BRIDGE_CALLS = [
-    ("PHR_B_13_200603_054500.x.flac", "enc32_20200603_0558", 834.7672, 227.0, "level"),
-    ("PHR_B_13_200603_054500.x.flac", "enc32_20200603_0558", 854.0570, 227.0, "level"),
-    ("PHR_B_13_200603_054500.x.flac", "enc32_20200603_0558", 892.7896, 224.0, "level"),
-    ("PHR_B_13_200603_054500.x.flac", "enc32_20200603_0558", 900.8727, 217.0, "cannot_tell"),
-    ("PHR_B_13_200603_054500.x.flac", "enc32_20200603_0558", 906.9058, 226.0, "level"),
-    ("PHR_B_13_200607_214615.x.flac", "enc33_20200607_2146", 15.3206, 143.0, "level"),
-    ("PHR_B_13_200607_214615.x.flac", "enc33_20200607_2146", 24.6944, 143.0, "level"),
-    ("PHR_B_16_240315_144230.x.flac", "enc51_20240315_1517", 2073.0827, 155.0, "level"),
-    ("PHR_B_16_240315_144230.x.flac", "enc51_20240315_1517", 2074.7542, 155.0, "level"),
-    ("PHR_B_16_240315_144230.x.flac", "enc51_20240315_1517", 2181.0738, 162.0, "level"),
-    ("PHR_B_16_240315_144230.x.flac", "enc51_20240315_1517", 2184.3944, 165.0, "level"),
+    ("PHR_B_13_200603_054500.x.flac", "enc32_20200603_0558", 834.7672, 227.0, "level", (92.1, 92.4, 113.4, 136.0, 147.2)),
+    ("PHR_B_13_200603_054500.x.flac", "enc32_20200603_0558", 854.0570, 227.0, "level", (106.9, 116.1, 141.2, 149.9, 215.7)),
+    ("PHR_B_13_200603_054500.x.flac", "enc32_20200603_0558", 892.7896, 224.0, "level", (164.7, 104.4, 145.2, 230.7, 290.9)),
+    ("PHR_B_13_200603_054500.x.flac", "enc32_20200603_0558", 900.8727, 217.0, "cannot_tell", (120.3, 124.8, 120.2, 145.8, 212.6)),
+    ("PHR_B_13_200603_054500.x.flac", "enc32_20200603_0558", 906.9058, 226.0, "level", (42.0, 49.8, 61.8, 112.3, 217.0, 293.3)),
+    ("PHR_B_13_200607_214615.x.flac", "enc33_20200607_2146", 15.3206, 143.0, "level", (49.3, 45.4, 49.1, 60.7, 65.2, 160.7, 102.2)),
+    ("PHR_B_13_200607_214615.x.flac", "enc33_20200607_2146", 24.6944, 143.0, "level", (59.9, 62.4, 72.2, 77.2, 77.8, 80.5)),
+    ("PHR_B_16_240315_144230.x.flac", "enc51_20240315_1517", 2073.0827, 155.0, "level", (177.1, 178.2, 191.2, 250.9)),
+    ("PHR_B_16_240315_144230.x.flac", "enc51_20240315_1517", 2074.7542, 155.0, "level", (56.1, 69.9, 135.0, 170.8, 171.7, 181.4)),
+    ("PHR_B_16_240315_144230.x.flac", "enc51_20240315_1517", 2181.0738, 162.0, "level", (96.5, 156.5, 184.8, 199.6)),
+    ("PHR_B_16_240315_144230.x.flac", "enc51_20240315_1517", 2184.3944, 165.0, "level", (40.6, 54.9, 115.2, 163.8, 169.3, 238.8)),
 ]
 
 TRACK_FIELDS = [
@@ -603,12 +604,38 @@ def pick_clean_noise_times(times_s: np.ndarray, all_clicks_s: np.ndarray, seg_du
     return np.asarray(out, dtype=np.float64)
 
 
-def candidate_heights(h_bot: float, h_bot_source: str) -> list[float]:
+def candidate_height_range(h_bot: float, h_bot_source: str) -> tuple[float, float]:
     if h_bot_source == "dclde_dual_10_20m":
-        return [10.0, 20.0]
+        return 10.0, 20.0
     if h_bot_source == "phrb_dual_10_14.5m":
-        return [10.0, 14.5]
-    return [float(h_bot)]
+        return 10.0, 14.5
+    return float(h_bot), float(h_bot)
+
+
+def exact_seabed_e_lag(l_d_ms: float, dt_ms: float, z_h: float, h_bot: float) -> float | None:
+    """Exact stationary hard-bottom seabed bounce echo lag for (l_d_ms, dt_ms, z_h, h_bot)."""
+    a = 1.5 * l_d_ms
+    s = 1.5 * dt_ms
+    if not (0.0 < a < 2.0 * h_bot and 0.0 < s < 2.0 * z_h):
+        return None
+    z = (2.0 * h_bot * (z_h + h_bot) / a - 0.5 * a + 0.5 * s) / (2.0 * z_h / s + 2.0 * h_bot / a)
+    d = 2.0 * z_h * z / s - 0.5 * s
+    if z <= 0.0 or z >= z_h or d <= abs(z_h - z):
+        return None
+    r2 = d * d - (z_h - z) ** 2
+    if r2 < 0.0:
+        return None
+    e = math.sqrt(r2 + (z_h + z) ** 2)
+    eb = math.sqrt(r2 + (z_h + 2.0 * h_bot + z) ** 2)
+    return (eb - e) / 1.5
+
+
+def exact_seabed_e_interval(l_d_ms: float, dt_ms: float, z_h: float, h_lo: float, h_hi: float) -> tuple[float, float] | None:
+    hs = [h_lo] if h_hi <= h_lo else [h_lo + (h_hi - h_lo) * i / 16.0 for i in range(17)]
+    vals = [v for h in hs if (v := exact_seabed_e_lag(l_d_ms, dt_ms, z_h, h)) is not None]
+    if not vals:
+        return None
+    return min(vals), max(vals)
 
 
 def coherent_cepstrum(
@@ -618,7 +645,7 @@ def coherent_cepstrum(
     band_hz: tuple[float, float] = IPI_BAND_PRIMARY,
     post_s: float = CUT_POST_S,
     min_cuts: int = MIN_CLEAN_CUTS,
-    probe_lag_ms: float | list[float] | None = None,
+    probe_lag_ms: float | list[float] | tuple[float, float] | None = None,
 ) -> tuple[float, float, float, float, int]:
     """Return (ipi_ms, qual, p2_ratio, probe_q_at_shift, n_cuts)."""
     taper, nfft, band, lag, wave, n_pre, n_post = _get_cep_tables(sr, band_hz[0], band_hz[1], post_s)
@@ -661,21 +688,29 @@ def coherent_cepstrum(
 
     probe_q = float("nan")
     if probe_lag_ms is not None:
-        pl_list = probe_lag_ms if isinstance(probe_lag_ms, list) else [probe_lag_ms]
-        best_pq = -1.0
-        for pl in pl_list:
-            if not (math.isfinite(pl) and pl <= 20.0):
-                continue
-            pm = np.abs(lag - pl) <= BOT_SHIFT_TOL_MS
-            if np.any(pm):
-                # Exclude the full +-BOT_SHIFT_TOL_MS probe window and +-IPI_EXCL_MS around primary ipi
-                p_far = (np.abs(lag - pl) > BOT_SHIFT_TOL_MS) & (np.abs(lag - ipi) > IPI_EXCL_MS)
-                p_floor = max(float(q_curve[in_r & p_far].max()) if np.any(in_r & p_far) else 1.0, 3.0)
-                pq = float(q_curve[pm].max() / p_floor)
-                if pq > best_pq:
-                    best_pq = pq
-        if best_pq >= 0.0:
-            probe_q = best_pq
+        if isinstance(probe_lag_ms, tuple) and len(probe_lag_ms) == 2:
+            lo_p, hi_p = float(probe_lag_ms[0]), float(probe_lag_ms[1])
+            if math.isfinite(lo_p) and math.isfinite(hi_p) and lo_p <= 20.0:
+                pm = (lag >= lo_p - BOT_SHIFT_TOL_MS) & (lag <= min(20.0, hi_p + BOT_SHIFT_TOL_MS))
+                if np.any(pm):
+                    p_far = ((lag < lo_p - BOT_SHIFT_TOL_MS) | (lag > hi_p + BOT_SHIFT_TOL_MS)) & (np.abs(lag - ipi) > IPI_EXCL_MS)
+                    p_floor = max(float(q_curve[in_r & p_far].max()) if np.any(in_r & p_far) else 1.0, 3.0)
+                    probe_q = float(q_curve[pm].max() / p_floor)
+        else:
+            pl_list = probe_lag_ms if isinstance(probe_lag_ms, list) else [probe_lag_ms]
+            best_pq = -1.0
+            for pl in pl_list:
+                if not (math.isfinite(pl) and pl <= 20.0):
+                    continue
+                pm = np.abs(lag - pl) <= BOT_SHIFT_TOL_MS
+                if np.any(pm):
+                    p_far = (np.abs(lag - pl) > BOT_SHIFT_TOL_MS) & (np.abs(lag - ipi) > IPI_EXCL_MS)
+                    p_floor = max(float(q_curve[in_r & p_far].max()) if np.any(in_r & p_far) else 1.0, 3.0)
+                    pq = float(q_curve[pm].max() / p_floor)
+                    if pq > best_pq:
+                        best_pq = pq
+            if best_pq >= 0.0:
+                probe_q = best_pq
     return ipi, qual, p2_ratio, probe_q, len(cuts)
 
 
@@ -695,16 +730,16 @@ def analyze_block(x: np.ndarray, sr: int, z_h: float, h_bot: float, meta: dict, 
         td2 = t[di[nh:]]
         te1 = t[ei[:nh]]
         te2 = t[ei[nh:]]
-        cand_hs = candidate_heights(h_bot, meta.get("h_bot_source", "metadata_json"))
-        cand_shifts = [(2.0 * ch / z_h) * tr["dt_med_ms"] for ch in cand_hs]
-        bot_shift = max(cand_shifts)
-
+        h_lo, h_hi = candidate_height_range(h_bot, meta.get("h_bot_source", "metadata_json"))
         d1_i, d1_q, d1_p2, _, d1_n = coherent_cepstrum(td1, x, sr)
         d2_i, d2_q, d2_p2, _, d2_n = coherent_cepstrum(td2, x, sr)
-        p1 = [d1_i + bs for bs in cand_shifts if bs > BOT_SHIFT_TOL_MS] if math.isfinite(d1_i) else None
-        p2 = [d2_i + bs for bs in cand_shifts if bs > BOT_SHIFT_TOL_MS] if math.isfinite(d2_i) else None
-        e1_i, e1_q, e1_p2, e1_shq, e1_n = coherent_cepstrum(te1, x, sr, probe_lag_ms=p1 or None)
-        e2_i, e2_q, e2_p2, e2_shq, e2_n = coherent_cepstrum(te2, x, sr, probe_lag_ms=p2 or None)
+        iv1 = exact_seabed_e_interval(d1_i, tr["dt_med_ms"], z_h, h_lo, h_hi) if math.isfinite(d1_i) else None
+        iv2 = exact_seabed_e_interval(d2_i, tr["dt_med_ms"], z_h, h_lo, h_hi) if math.isfinite(d2_i) else None
+        p1 = iv1 if (iv1 is not None and iv1[1] - d1_i > BOT_SHIFT_TOL_MS) else None
+        p2 = iv2 if (iv2 is not None and iv2[1] - d2_i > BOT_SHIFT_TOL_MS) else None
+        bot_shift = (iv1[1] - d1_i) if (iv1 is not None and math.isfinite(d1_i)) else (2.0 * h_hi / z_h) * tr["dt_med_ms"]
+        e1_i, e1_q, e1_p2, e1_shq, e1_n = coherent_cepstrum(te1, x, sr, probe_lag_ms=p1)
+        e2_i, e2_q, e2_p2, e2_shq, e2_n = coherent_cepstrum(te2, x, sr, probe_lag_ms=p2)
 
         d1_ai, d1_aq, _, _, _ = coherent_cepstrum(td1, x, sr, IPI_BAND_ALT)
         d2_ai, d2_aq, _, _, _ = coherent_cepstrum(td2, x, sr, IPI_BAND_ALT)
@@ -760,15 +795,24 @@ def analyze_block(x: np.ndarray, sr: int, z_h: float, h_bot: float, meta: dict, 
     return rows
 
 
-def extract_bridge_calls(flac_path: pathlib.Path, sha256_hex: str, z_h: float, h_bot: float) -> list[dict]:
-    """Targeted single-coda extractor for Stratum C T-2994 level-caller exchanges (exploratory)."""
-    targets = [c for c in BRIDGE_CALLS if c[0] == flac_path.name]
+def extract_bridge_calls(
+    flac_path: pathlib.Path, sha256_hex: str, z_h: float, h_bot: float,
+    calls: list[tuple] | None = None,
+) -> list[dict]:
+    """Targeted single-coda extractor for Stratum C T-2994 level-caller exchanges (exploratory).
+
+    Uses exact click times (start + cumulative gaps from who-calls-next/calls.csv), snapped one-to-one
+    within +-5 ms to detected direct clicks, and strictly disjoint surface-echo clicks at echo_ms +- 4 ms.
+    """
+    src_calls = BRIDGE_CALLS if calls is None else calls
+    targets = [c for c in src_calls if c[0] == flac_path.name]
     if not targets:
         return []
     blocks = parse_harp_blocks(flac_path)
     out: list[dict] = []
-    for fname, ex_id, call_s, echo_ms, way in targets:
-        match_blk = next(((s0, s1, sr) for s0, s1, _iso, sr in blocks if s0 <= call_s < s1), None)
+    for fname, ex_id, call_s, echo_ms, way, gaps_ms in targets:
+        coda_dur_s = sum(gaps_ms) / 1000.0
+        match_blk = next(((s0, s1, sr) for s0, s1, _iso, sr in blocks if s0 <= call_s and (call_s + coda_dur_s + echo_ms / 1000.0) < s1), None)
         if match_blk is None:
             out.append({
                 "file_name": fname, "file_sha256": sha256_hex, "exchange_id": ex_id,
@@ -783,41 +827,53 @@ def extract_bridge_calls(flac_path: pathlib.Path, sha256_hex: str, z_h: float, h
             continue
         bs0, bs1, sr = match_blk
         w0 = max(bs0, call_s - 0.5)
-        w1 = min(bs1, call_s + 2.5 + echo_ms / 1000.0)
+        w1 = min(bs1, call_s + coda_dur_s + 0.8 + echo_ms / 1000.0)
         x, sr_r = sf.read(str(flac_path), start=int(round(w0 * sr)), stop=int(round(w1 * sr)), dtype="float64")
         if x.ndim > 1:
             x = x[:, 0]
         t, snr = detect_clicks(x, int(sr_r))
-        # Direct coda clicks in [call_s - 0.05, call_s + 1.50] relative to w0 with SNR >= 14 dB
-        d_mask = (t >= (call_s - w0 - 0.05)) & (t <= (call_s - w0 + 1.50)) & (snr >= 14.0)
-        td_raw = t[d_mask]
-        # Pair direct clicks with echo clicks near echo_ms +- 4.0 ms
+        # Exact expected coda click times relative to w0 (strictly 1-to-1 snapped within +-5 ms)
+        exp_t = [call_s - w0]
+        for g_ms in gaps_ms:
+            exp_t.append(exp_t[-1] + g_ms / 1000.0)
+        dir_idxs: list[int] = []
+        used_dir: set[int] = set()
+        for te in exp_t:
+            l = np.searchsorted(t, te - 0.005)
+            r = np.searchsorted(t, te + 0.005)
+            cands = [j for j in range(l, r) if j not in used_dir and snr[j] >= 8.0]
+            if cands:
+                j = min(cands, key=lambda jj: abs(t[jj] - te))
+                dir_idxs.append(j)
+                used_dir.add(j)
+        # Pair each direct click with a STRICTLY DISJOINT echo click near echo_ms +- 4.0 ms
         td_p, te_p = [], []
         used_e: set[int] = set()
-        for tc in td_raw:
+        for j_d in dir_idxs:
+            tc = float(t[j_d])
             l = np.searchsorted(t, tc + (echo_ms - 4.0) / 1000.0)
             r = np.searchsorted(t, tc + (echo_ms + 4.0) / 1000.0)
-            cands = [j for j in range(l, r) if j not in used_e and snr[j] >= 8.0]
+            cands = [j for j in range(l, r) if j not in used_dir and j not in used_e and snr[j] >= 8.0]
             if cands:
                 j = min(cands, key=lambda jj: abs((t[jj] - tc) * 1000.0 - echo_ms))
-                td_p.append(float(tc))
+                td_p.append(tc)
                 te_p.append(float(t[j]))
                 used_e.add(j)
         td_c = np.asarray(td_p, dtype=np.float64)
         te_c = np.asarray(te_p, dtype=np.float64)
-        cand_hs = sorted({10.0, float(h_bot)})
-        cand_shifts = [(2.0 * ch / z_h) * echo_ms for ch in cand_hs]
-        bot_shift = max(cand_shifts)
+        h_lo, h_hi = min(10.0, float(h_bot)), max(10.0, float(h_bot))
         di, dq, dp2, _, nd = coherent_cepstrum(td_c, x, int(sr_r), min_cuts=MIN_CLEAN_CUTS_BRIDGE)
-        probe = [di + bs for bs in cand_shifts if bs > BOT_SHIFT_TOL_MS] if math.isfinite(di) else None
-        ei, eq, ep2, eshq, ne = coherent_cepstrum(te_c, x, int(sr_r), min_cuts=MIN_CLEAN_CUTS_BRIDGE, probe_lag_ms=probe or None)
+        iv = exact_seabed_e_interval(di, echo_ms, z_h, h_lo, h_hi) if math.isfinite(di) else None
+        probe = iv if (iv is not None and iv[1] - di > BOT_SHIFT_TOL_MS) else None
+        bot_shift = (iv[1] - di) if (iv is not None and math.isfinite(di)) else (2.0 * h_hi / z_h) * echo_ms
+        ei, eq, ep2, eshq, ne = coherent_cepstrum(te_c, x, int(sr_r), min_cuts=MIN_CLEAN_CUTS_BRIDGE, probe_lag_ms=probe)
         dsi, dsq, _, _, _ = coherent_cepstrum(td_c, x, int(sr_r), IPI_BAND_PRIMARY, CUT_POST_SHORT_S, MIN_CLEAN_CUTS_BRIDGE)
         esi, esq, _, _, _ = coherent_cepstrum(te_c, x, int(sr_r), IPI_BAND_PRIMARY, CUT_POST_SHORT_S, MIN_CLEAN_CUTS_BRIDGE)
         out.append({
             "file_name": fname, "file_sha256": sha256_hex, "exchange_id": ex_id,
             "call_start_s": _fmt(call_s, 4), "echo_ms_t2994": _fmt(echo_ms, 1), "way_t2994": way,
             "z_h_m": _fmt(z_h, 1), "h_bot_m": _fmt(h_bot, 1), "bot_shift_pred_ms": _fmt(bot_shift),
-            "n_dir_raw": len(td_raw), "n_dir_clean": nd, "n_echo_clean": ne,
+            "n_dir_raw": len(dir_idxs), "n_dir_clean": nd, "n_echo_clean": ne,
             "dir_ipi_ms": _fmt(di), "dir_q": _fmt(dq), "dir_p2_ratio": _fmt(dp2),
             "echo_ipi_ms": _fmt(ei), "echo_q": _fmt(eq), "echo_p2_ratio": _fmt(ep2),
             "echo_shift_q": _fmt(eshq), "dir_s9_ms": _fmt(dsi), "dir_s9_q": _fmt(dsq),
@@ -829,7 +885,7 @@ def extract_bridge_calls(flac_path: pathlib.Path, sha256_hex: str, z_h: float, h
 def process_local_flac(
     flac_path: pathlib.Path, stratum: str, basin: str, deployment: str,
     iso_week: str, date_utc: str, z_h: float, h_bot: float, sha256_hex: str,
-    h_bot_source: str = "metadata_json",
+    h_bot_source: str = "metadata_json", blocked_dates: set[str] | None = None,
 ) -> tuple[list[dict], int]:
     blocks = parse_harp_blocks(flac_path)
     meta = {
@@ -844,6 +900,8 @@ def process_local_flac(
     }
     all_rows: list[dict] = []
     for bi, (s0, s1, iso, sr) in enumerate(blocks):
+        if stratum in ("A", "B") and blocked_dates and len(iso) >= 10 and iso[:10] in blocked_dates:
+            continue
         x, sr_r = sf.read(str(flac_path), start=int(round(s0 * sr)), stop=int(round(s1 * sr)), dtype="float64")
         if x.ndim > 1:
             x = x[:, 0]
@@ -988,8 +1046,8 @@ def download_and_verify(obj_name: str, expected_size: int, expected_md5_b64: str
     raise RuntimeError("unreachable")
 
 
-def _stage_b_worker(task: tuple[dict, str]) -> tuple[dict, list[dict], list[dict]]:
-    row, tmp_dir = task
+def _stage_b_worker(task: tuple[dict, str, set[str]]) -> tuple[dict, list[dict], list[dict]]:
+    row, tmp_dir, dep_blocked = task
     dst = pathlib.Path(tmp_dir) / row["file_name"]
     t0 = time.time()
     try:
@@ -998,6 +1056,7 @@ def _stage_b_worker(task: tuple[dict, str]) -> tuple[dict, list[dict], list[dict
             dst, row["stratum"], row["basin"], row["deployment"], row["iso_week"],
             row["date_utc"], float(row["z_h_m"]), float(row["h_bot_m"]), sha,
             h_bot_source=row.get("h_bot_source", "metadata_json"),
+            blocked_dates=dep_blocked,
         )
         bridge = extract_bridge_calls(dst, sha, float(row["z_h_m"]), float(row["h_bot_m"])) if row["stratum"] == "C" else []
         proc = {
@@ -1038,7 +1097,8 @@ def main() -> int:
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
-    with args.schedule.open(newline="") as f:
+    sched_opener = (lambda p: gzip.open(p, "rt", encoding="utf-8", newline="")) if args.schedule.suffix == ".gz" else (lambda p: p.open(encoding="utf-8", newline=""))
+    with sched_opener(args.schedule) as f:
         sched = list(csv.DictReader(f, delimiter="\t"))
     ab_sched = [r for r in sched if r["stratum"] in ("A", "B")]
     c_sched = [r for r in sched if r["stratum"] == "C"]
@@ -1058,8 +1118,8 @@ def main() -> int:
                 hits += 1
             if done % 200 == 0 or done == len(ab_sched):
                 print(f"  Stage A {done}/{len(ab_sched)} hits={hits} errs={errs} ({time.time() - t0:.1f}s)", flush=True)
-    s_fields = list(ab_sched[0].keys()) + ["screen_dur_s", "screen_sw_clicks", "screen_fast_gaps", "screen_pass", "screen_err"]
-    write_tsv(screen_path, s_fields, screen_rows)
+    s_fields = ["stratum", "deployment", "file_name", "screen_dur_s", "screen_sw_clicks", "screen_fast_gaps", "screen_pass", "screen_err"]
+    write_tsv(screen_path, s_fields, [{k: r[k] for k in s_fields} for r in screen_rows])
     if ab_sched and errs / float(len(ab_sched)) > STAGE_A_MAX_ERR_FRAC:
         raise RuntimeError(f"Stage A failed closed: {errs}/{len(ab_sched)} errors exceed {STAGE_A_MAX_ERR_FRAC:.0%}")
 
@@ -1072,9 +1132,15 @@ def main() -> int:
     proc_rows: list[dict] = []
     track_rows: list[dict] = []
     bridge_rows: list[dict] = []
+    blocked_map: dict[str, set[str]] = {}
+    repo_root = pathlib.Path(__file__).resolve().parents[2]
+    if (repo_root / "experiments/who-calls-next/stretches.csv").is_file():
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        import build_schedule
+        _u, blocked_map, _bg = build_schedule.load_prior_exclusions(repo_root)
     with tempfile.TemporaryDirectory(prefix="w2h_t04_") as tmp_dir:
         with concurrent.futures.ProcessPoolExecutor(max_workers=args.proc_workers) as ex:
-            tasks = [(r, tmp_dir) for r in selected]
+            tasks = [(r, tmp_dir, blocked_map.get(r["deployment"], set())) for r in selected]
             for done, (pr, trs, brs) in enumerate(ex.map(_stage_b_worker, tasks), 1):
                 proc_rows.append(pr)
                 track_rows.extend(trs)

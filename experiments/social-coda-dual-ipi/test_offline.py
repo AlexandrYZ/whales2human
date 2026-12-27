@@ -111,7 +111,27 @@ def test_2_stationary_seabed_bounce_shifted_outcome() -> None:
     tr = rows[0]
     out = score.echo_outcome(tr, float(tr["d1_ipi_ms"]), float(tr["d2_ipi_ms"]))
     assert out == "shifted_seabed", f"Expected shifted_seabed, got {out} ({tr['d1_ipi_ms']}, {tr['e1_ipi_ms']}, bs={tr['bot_shift_pred_ms']})"
-    print("PASS test_2_stationary_seabed_bounce_shifted_outcome", tr["d1_ipi_ms"], tr["e1_ipi_ms"], "bs=", tr["bot_shift_pred_ms"])
+
+    # Large-dt non-grazing stationary bounce (z_h=1082, h=10, r=2447, z=517 -> dt=274.5 ms, D~3.05, E~7.32; linear approx misses at 8.12!)
+    buf2 = rng.normal(0.0, 0.002, 50 * SR)
+    emit2 = _coda_emits(6, 8, start_s=3.0, gap_s=0.195, pause_s=6.0)
+    _add_click_train(buf2, emit2, np.full(len(emit2), 2447.0), np.full(len(emit2), 517.0), z_h=1082.0, h_bot=10.0, ipi_ms=None, add_seabed=True, seabed_amp=0.65)
+    rows2 = pipeline.analyze_block(buf2, SR, 1082.0, 10.0, meta, 0, "2026-01-01T00:00:00Z")
+    tr2 = next((r for r in rows2 if abs(float(r["dt_med_ms"]) - 274.5) < 5.0), None)
+    assert tr2 is not None, f"Expected large-dt (274.5 ms) stationary seabed track, got {[r['dt_med_ms'] for r in rows2]}"
+    assert score.echo_outcome(tr2, float(tr2["d1_ipi_ms"]), float(tr2["d2_ipi_ms"])) == "shifted_seabed", tr2
+    assert check.outcome(tr2, check.D(tr2["d1_ipi_ms"]), check.D(tr2["d2_ipi_ms"])) == "shifted_seabed", tr2
+
+    # Intermediate h=15 m inside DCLDE [10, 20] m interval (z_h=1189, dt=140 ms) MUST also be caught
+    e15 = pipeline.exact_seabed_e_lag(3.0, 140.0, 1189.0, 15.0)
+    assert e15 is not None
+    row15 = {
+        "z_h_m": "1189.0", "h_bot_m": "20.0", "h_bot_source": "dclde_dual_10_20m", "dt_med_ms": "140.0",
+        "e1_ipi_ms": f"{e15:.3f}", "e1_q": "4.0", "e2_ipi_ms": f"{e15:.3f}", "e2_q": "4.0",
+    }
+    assert score.echo_outcome(row15, 3.0, 3.0) == "shifted_seabed"
+    assert check.outcome(row15, check.D("3.0"), check.D("3.0")) == "shifted_seabed"
+    print("PASS test_2_stationary_seabed_bounce_shifted_outcome", tr["d1_ipi_ms"], tr["e1_ipi_ms"], "large_dt:", tr2["d1_ipi_ms"], tr2["e1_ipi_ms"])
 
 
 def test_3_t3794_moving_bottom_and_dual_hbot() -> None:
@@ -141,7 +161,10 @@ def test_3_t3794_moving_bottom_and_dual_hbot() -> None:
         "d1_ipi_ms": f"{d1:.3f}", "d1_q": f"{dq1:.3f}", "d2_ipi_ms": f"{d2:.3f}", "d2_q": f"{dq2:.3f}",
         "e1_ipi_ms": f"{e1:.3f}", "e1_q": f"{eq1:.3f}", "e2_ipi_ms": f"{e2:.3f}", "e2_q": f"{eq2:.3f}",
     }
-    assert score.t3794_verdict(row) == check.check_t3794(row, None, False)
+    v_line54 = score.t3794_verdict(row)
+    assert v_line54 == check.check_t3794(row, None, False)
+    # Planted moving seabed bounce (PR #3794 Line 54) MUST NOT be excluded by t3794_verdict!
+    assert v_line54["union_same_half"] is False and v_line54["abstain"] is False, v_line54
     # Dual h_bot DCLDE test: h=20 excludes, h=10 does NOT -> combined MUST be False!
     dclde_row = {
         "z_h_m": "1189.0", "h_bot_m": "20.0", "h_bot_source": "dclde_dual_10_20m", "dur_s": "80.0",
@@ -156,8 +179,10 @@ def test_3_t3794_moving_bottom_and_dual_hbot() -> None:
     # Dual h_bot PHR B test (seabed-copy/region.py:13 -> 14.5 m vs metadata 10 m)
     phrb_row = {**dclde_row, "z_h_m": "935.0", "h_bot_m": "14.5", "h_bot_source": "phrb_dual_10_14.5m", "dt_med_ms": "79.0"}
     assert score.t3794_verdict(phrb_row) == check.check_t3794(phrb_row, None, False)
-    # PHR B seabed shift at h=14.5 m (2*14.5/935*79 = 2.45 ms) vs h=10 m (1.69 ms): e1=5.05 MUST be shifted_seabed!
-    phrb_shift = {**phrb_row, "e1_ipi_ms": "5.050", "e1_q": "4.0", "e2_ipi_ms": "5.050", "e2_q": "4.0"}
+    # PHR B exact seabed shift at h=14.5 m (dt=79 ms, z_h=935 m, D=2.60) MUST be shifted_seabed!
+    e_phrb = pipeline.exact_seabed_e_lag(2.60, 79.0, 935.0, 14.5)
+    assert e_phrb is not None
+    phrb_shift = {**phrb_row, "e1_ipi_ms": f"{e_phrb:.3f}", "e1_q": "4.0", "e2_ipi_ms": f"{e_phrb:.3f}", "e2_q": "4.0"}
     assert score.echo_outcome(phrb_shift, 2.60, 2.60) == "shifted_seabed"
     assert check.outcome(phrb_shift, check.D("2.60"), check.D("2.60")) == "shifted_seabed"
     # Planted <3.74 ms moving-source seabed bounce at h_bot=10 m
@@ -169,11 +194,19 @@ def test_3_t3794_moving_bottom_and_dual_hbot() -> None:
     td_s = emit_s + np.hypot(r_s, 990.0 - z_s) / C
     te_s = emit_s + np.hypot(r_s, 990.0 + z_s) / C
     nh_s = len(emit_s) // 2
-    sd1, _, _, _, _ = pipeline.coherent_cepstrum(td_s[:nh_s], buf_s, SR)
-    sd2, _, _, _, _ = pipeline.coherent_cepstrum(td_s[nh_s:], buf_s, SR)
-    se1, _, _, _, _ = pipeline.coherent_cepstrum(te_s[:nh_s], buf_s, SR)
-    se2, _, _, _, _ = pipeline.coherent_cepstrum(te_s[nh_s:], buf_s, SR)
+    sd1, sq1, _, _, _ = pipeline.coherent_cepstrum(td_s[:nh_s], buf_s, SR)
+    sd2, sq2, _, _, _ = pipeline.coherent_cepstrum(td_s[nh_s:], buf_s, SR)
+    se1, eqs1, _, _, _ = pipeline.coherent_cepstrum(te_s[:nh_s], buf_s, SR)
+    se2, eqs2, _, _, _ = pipeline.coherent_cepstrum(te_s[nh_s:], buf_s, SR)
     assert max(sd1, sd2, se1, se2) - min(sd1, sd2, se1, se2) > 0.5
+    dt_s_ms = (te_s - td_s) * 1000.0
+    row_s = {
+        "z_h_m": "990.0", "h_bot_m": "10.0", "h_bot_source": "metadata_json", "dur_s": f"{td_s[-1]-td_s[0]:.2f}",
+        "dt_med_ms": f"{np.median(dt_s_ms):.2f}", "dt_drift_ms": f"{np.ptp(dt_s_ms):.2f}",
+        "d1_ipi_ms": f"{sd1:.3f}", "d1_q": f"{sq1:.3f}", "d2_ipi_ms": f"{sd2:.3f}", "d2_q": f"{sq2:.3f}",
+        "e1_ipi_ms": f"{se1:.3f}", "e1_q": f"{eqs1:.3f}", "e2_ipi_ms": f"{se2:.3f}", "e2_q": f"{eqs2:.3f}",
+    }
+    assert score.t3794_verdict(row_s)["union_same_half"] is False, score.t3794_verdict(row_s)
     print("PASS test_3_t3794_moving_bottom_and_dual_hbot", f"low=({sd1:.2f},{sd2:.2f},{se1:.2f},{se2:.2f})")
 
 
@@ -205,27 +238,45 @@ def test_5_harp_rest_split_and_valid_flac_without_harp() -> None:
 
 
 def test_6_t2994_two_whales_one_depth() -> None:
+    """Exercise pipeline.extract_bridge_calls directly on two exact codas + bystander clicks."""
     rng = np.random.default_rng(6)
-    buf = rng.normal(0.0, 0.001, 40 * SR)
+    buf = rng.normal(0.0, 0.001, 25 * SR)
     z_h, h_bot = 990.0, 10.0
-    e_a = _coda_emits(1, 8, start_s=4.0, gap_s=0.095, pause_s=0.0)
-    e_b = _coda_emits(1, 8, start_s=12.0, gap_s=0.095, pause_s=0.0)
+    gaps_a = (95.0, 95.0, 95.0, 95.0, 95.0, 95.0)
+    gaps_b = (95.0, 95.0, 95.0, 95.0, 95.0, 95.0)
+    e_a = np.array([4.0 + sum(gaps_a[:i]) / 1000.0 for i in range(len(gaps_a) + 1)], dtype=np.float64)
+    e_b = np.array([12.0 + sum(gaps_b[:i]) / 1000.0 for i in range(len(gaps_b) + 1)], dtype=np.float64)
     r_val = 2000.0
     z_val = 225.0 * 1.5 * 0.5 * math.sqrt(1.0 + (r_val ** 2) / (z_h ** 2 - (225.0 * 1.5 / 2.0) ** 2))
     _add_click_train(buf, e_a, np.full(len(e_a), r_val), np.full(len(e_a), z_val), z_h, h_bot, 2.60, False)
     _add_click_train(buf, e_b, np.full(len(e_b), r_val), np.full(len(e_b), z_val), z_h, h_bot, 4.10, False)
-    dt_s = (math.hypot(r_val, z_h + z_val) - math.hypot(r_val, z_h - z_val)) / C
+    # Add bystander clicks inside [4.0, 5.5] s that MUST NOT inflate n_dir_clean above 7!
+    pulse = _ricker()
+    for t_extra in (4.04, 4.92, 5.15, 5.35):
+        _add_pulse(buf, t_extra, 0.5, pulse)
+    dt_ms = (math.hypot(r_val, z_h + z_val) - math.hypot(r_val, z_h - z_val)) / 1.5
     d_off = math.hypot(r_val, z_h - z_val) / C
-    res = []
-    for em in (e_a, e_b):
-        td = em + d_off
-        te = td + dt_s
-        di, dq, _, _, _ = pipeline.coherent_cepstrum(td, buf, SR, min_cuts=5)
-        ei, eq, _, _, _ = pipeline.coherent_cepstrum(te, buf, SR, min_cuts=5)
-        assert min(dq, eq) >= 2.0 and abs(di - ei) <= 0.15
-        res.append(0.5 * (di + ei))
-    assert abs(res[0] - res[1]) >= 0.30
-    print("PASS test_6_t2994_two_whales_one_depth", [round(x, 3) for x in res])
+    with tempfile.TemporaryDirectory() as td:
+        fp = pathlib.Path(td) / "syn_bridge.flac"
+        sf.write(str(fp), np.clip(buf, -0.99, 0.99).astype(np.float32), SR, format="FLAC")
+        orig_parse = pipeline.parse_harp_blocks
+        pipeline.parse_harp_blocks = lambda _p: [(0.0, 25.0, "2020-06-03T05:45:00Z", SR)]
+        try:
+            syn_calls = [
+                ("syn_bridge.flac", "ex_syn", float(e_a[0] + d_off), dt_ms, "level", gaps_a),
+                ("syn_bridge.flac", "ex_syn", float(e_b[0] + d_off), dt_ms, "level", gaps_b),
+            ]
+            rows = pipeline.extract_bridge_calls(fp, "sha", z_h, h_bot, calls=syn_calls)
+        finally:
+            pipeline.parse_harp_blocks = orig_parse
+    assert len(rows) == 2
+    for row in rows:
+        assert int(row["n_dir_raw"]) <= 7 and int(row["n_dir_clean"]) <= 7, row
+        assert float(row["dir_q"]) >= 2.0 and float(row["echo_q"]) >= 2.0, row
+        assert abs(float(row["dir_ipi_ms"]) - float(row["echo_ipi_ms"])) <= 0.15, row
+    ipis = [0.5 * (float(r["dir_ipi_ms"]) + float(r["echo_ipi_ms"])) for r in rows]
+    assert abs(ipis[0] - ipis[1]) >= 0.30, ipis
+    print("PASS test_6_t2994_two_whales_one_depth", [round(x, 3) for x in ipis], "clean:", [r["n_dir_clean"] for r in rows])
 
 
 def test_7_burst_mask_fast_coda_echo_seabed() -> None:
@@ -304,7 +355,7 @@ def test_8_verdicts_and_score_check_parity() -> None:
         pipeline.write_tsv(tp, pipeline.TRACK_FIELDS, [r1, r2, r_fuzzy_shift, r_partial, r_spread, r_bdry, r3])
         pipeline.write_tsv(bp, pipeline.BRIDGE_FIELDS, b_rows)
         pipeline.write_tsv(pp, ["stratum", "deployment", "file_name", "file_sha256", "n_blocks", "n_tracks", "error"], p_rows)
-        res = score.score_files(tp, bp, pp)
+        res = score.score_files(tp, bp, pp, repo_root=pathlib.Path(td))
         al = res["stratum_a_social_low"]
         assert al["n_direct_cohort"] == 5 and al["n_e_clear"] == 4 and al["matched_4h"] == 1 and al["shifted_seabed"] == 2 and al["disagreed_other"] == 1 and al["partial_agree"] == 1, al
         assert abs(al["rate_among_e_clear"] - 0.25) < 1e-6
@@ -313,9 +364,35 @@ def test_8_verdicts_and_score_check_parity() -> None:
         assert res["noise_a_social"]["tested_4h"] == 6
         assert res["n_stage_b_errors"] == 1 and res["n_stratum_c_errors"] == 0 and res["processed_checked"] is True
         assert res["stratum_c_bridge"]["ex1"]["distinct_pairs_ge_030"] == 1
-        mismatches = check.verify_against_summary(tp, bp, res, pp)
+        mismatches = check.verify_against_summary(tp, bp, res, pp, repo_root=pathlib.Path(td))
         assert not mismatches, f"Parity mismatch: {mismatches}"
+        # check.py MUST fail closed if a supplied file path is missing!
+        try:
+            check.verify_against_summary(tp, pathlib.Path(td) / "missing_bridge.tsv", res, pp, repo_root=pathlib.Path(td))
+            raise AssertionError("Expected FileNotFoundError on missing bridge path")
+        except FileNotFoundError:
+            pass
     print("PASS test_8_verdicts_and_score_check_parity")
+
+
+def test_9_dense_codas_without_echo_negative_control() -> None:
+    """Negative control: rapid social codas with ZERO surface echoes MUST produce 0 echo tracks."""
+    rng = np.random.default_rng(9)
+    buf = rng.normal(0.0, 0.002, 55 * SR)
+    pulse = _ricker()
+    # Irregular social codas (no constant surface echo)
+    t_cur = 3.0
+    for c_idx in range(10):
+        gaps = [0.065 + 0.015 * ((k + c_idx) % 4) for k in range(7)]
+        tc = t_cur
+        for g in [0.0] + gaps:
+            tc += g
+            _add_pulse(buf, tc, 0.15, pulse)
+        t_cur = tc + 3.5
+    t, snr = pipeline.detect_clicks(buf, SR)
+    tracks = pipeline.find_echo_tracks(t, snr, 55.0, z_h=990.0)
+    assert len(tracks) == 0, f"Expected 0 tracks without surface echo, got {len(tracks)}: {tracks}"
+    print("PASS test_9_dense_codas_without_echo_negative_control")
 
 
 if __name__ == "__main__":
@@ -327,4 +404,5 @@ if __name__ == "__main__":
     test_6_t2994_two_whales_one_depth()
     test_7_burst_mask_fast_coda_echo_seabed()
     test_8_verdicts_and_score_check_parity()
-    print("ALL 8 OFFLINE TESTS PASSED")
+    test_9_dense_codas_without_echo_negative_control()
+    print("ALL 9 OFFLINE TESTS PASSED")
