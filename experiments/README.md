@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4088 · Post-peak vs. pre-peak listed click count per deep >120 s segment in S429C
+
+[Result](../theories/failed/s429c-ascent-vs-descent-click-count.md) · [plan](s429c-ascent-vs-descent-click-count/plan.md) · [scorer](s429c-ascent-vs-descent-click-count/score.py) · [independent stdlib check](s429c-ascent-vs-descent-click-count/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-ascent-vs-descent-click-count/score.py --self-test
+python3 -I experiments/s429c-ascent-vs-descent-click-count/score.py --data-dir "$D" --json-out "$D/t4088.json"
+python3 -I experiments/s429c-ascent-vs-descent-click-count/check.py --data-dir "$D" --score-json "$D/t4088.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.2544`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.

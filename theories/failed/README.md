@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4088 · Post-peak vs. pre-peak listed click count per deep >120 s segment in S429C](s429c-ascent-vs-descent-click-count.md) | `P1` (`94` tags, `851` obs): `-0.2544` (`p = 0.0001`); guards `G1` `+0.1066` (`p = 0.0369`), `G2` `-0.2751` (`p = 0.0001`), `G3` `-0.2650` (`p = 0.0001`), `G4` `-0.2134` (`p = 0.0002`) (`NOT_SUPPORTED`). | Click depths alone cannot establish the true physical dive peak or tag detachment (`T-3521`), and `G1` directly tests whether any click-count shortfall persists once both legs are cut at the same depth threshold. Next: Compare pre-peak and post-peak click counts using continuous pressure-sensor dive peaks and verified surface crossings. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
