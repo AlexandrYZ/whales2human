@@ -128,6 +128,9 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-2251 | Isolating one coda in the roll comparison](roll-context/README.md) | [Replay](roll-context/README.md#replay)
 
+
+[T-3245 | Calibrating drift before adding the opposite track](drift-confidence/README.md#scope-and-replay)
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
