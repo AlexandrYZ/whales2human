@@ -1,5 +1,5 @@
-"""Do the limits of sort.py go by the tables that were asked for, and does it know a line again when a time, a multiple or the verdict in it changes?
-Seven made-up commands with a known answer. No whale data.
+"""Do the limits of sort.py go by the tables that were asked for, does it know a line again when a time, a multiple or the verdict in it changes,
+and does it tell a line that stays from one that moves? Nine made-up commands with a known answer. No whale data.
 
   python3 -I experiments/no-answer/test_sort.py
 """
@@ -15,6 +15,8 @@ SORT = Path(__file__).resolve().parent / "sort.py"
 # fresh tables asked for in each world, on how many the line stands, on how many of these it says yes, on how many of the first 16 the command ends well
 CASES = {1: (20, 10, 4, 16, "too few"), 2: (20, 11, 4, 16, "too few"), 3: (20, 15, 5, 16, "too often"), 4: (10, 8, 4, 16, "too often"),
          5: (10, 7, 4, 16, "too few"), 6: (20, 20, 4, 16, "no"), 7: (20, 20, 9, 6, "not judged by the first eight")}
+# a p that never changes, in a line that does not either while the one above it does, and in a line with another number that changes
+STAYS = {8: ("{0} pairs\nother recordings p = 0.012\n", "0"), 9: ("6 of 6 dates up, {0} pairs, p = 0.031\n", "1")}
 
 
 def says(p):
@@ -25,6 +27,11 @@ def says(p):
 
 def run(p, code=0, line=True):
     return [dict(code=code, out=says(p) if line else "nothing\n", err="", files={}, args="", sec=1)]
+
+
+def write(work, k, passes):
+    with gzip.open(work / "runs" / f"{k:04d}.gz", "wt") as f:
+        json.dump(dict(page="made-up.md", line=1, steps=[dict(id=k, program=f"made-up-{k}.py")], passes=passes), f)
 
 
 def made(asked, stands, yes, well):
@@ -42,13 +49,20 @@ def main():
         work = Path(folder)
         (work / "runs").mkdir()
         for k, (*case, _) in CASES.items():
-            with gzip.open(work / "runs" / f"{k:04d}.gz", "wt") as f:
-                json.dump(dict(page="made-up.md", line=1, steps=[dict(id=k, program=f"made-up-{k}.py")], passes=made(*case)), f)
+            write(work, k, made(*case))
+        for k, (text, _) in STAYS.items():
+            tables = ["plain", "again"] + [f"{world}{n:02d}" for world in ("family", "turned") for n in range(1, 9)]
+            write(work, k, {t: [dict(run(.5)[0], out=text.format(40 + max(0, i - 1)))] for i, t in enumerate(tables)})
         for step in (["read", work, work / "values.csv"], ["decide", work / "values.csv", work / "decided.csv"]):
             subprocess.run([sys.executable, "-I", str(SORT), *map(str, step)], check=True, capture_output=True)
         with open(work / "decided.csv", newline="") as f:
-            got = {int(r["id"]): "too often" if r["too_often_in"] else "too few" if r["too_few_tables_in"] else "no" for r in csv.DictReader(f)}
+            rows = {int(r["id"]): r for r in csv.DictReader(f)}
+    got = {k: "too often" if r["too_often_in"] else "too few" if r["too_few_tables_in"] else "no" for k, r in rows.items()}
     wrong = 0
+    for k, (text, right) in STAYS.items():
+        found = rows[k]["moves"]
+        wrong += found != right
+        print(f"{text.format('N')!r}: {'its line moves' if found == '1' else 'set aside'}" + ("" if found == right else ", should be the other"))
     for k, (asked, stands, yes, well, right) in CASES.items():
         found = got.get(k, "not judged by the first eight")
         wrong += found != right

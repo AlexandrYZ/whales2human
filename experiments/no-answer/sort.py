@@ -2,13 +2,14 @@
 
   python3 -I experiments/no-answer/sort.py read WORK VALUES.csv                  every p and every range of a difference, on each table. Prints counts only
   python3 -I experiments/no-answer/sort.py screen VALUES.csv FLAGGED.txt YES.txt  the commands to run on fresh tables: flagged by the first eight, or with a published yes
-  python3 -I experiments/no-answer/sort.py decide VALUES.csv DECIDED.csv         each p and range with its count on the fresh tables. Also prints the commands for `all`
+  python3 -I experiments/no-answer/sort.py decide VALUES.csv DECIDED.csv         each value that depends, with its counts on the first and on the fresh tables. Also prints the commands for `all`
   python3 -I experiments/no-answer/sort.py sample VALUES.csv SAMPLE.txt          60 commands that were not flagged: those whose program and arguments have the smallest SHA-256
 
 A p says yes at .05 or less, a range of a difference if it lies on one side of zero. A value depends on who answered whom if its line, or the one
 above or below it, is another one on at least two of the first tables, while a second run on the published tables prints them again. For a
 program that prints something else each time, a number of the line has to move by more than three times what it moves by itself.
 Its line has to stand on three quarters of the tables that were asked for. A table on which the command stops counts as asked for.
+A value moves if a number in its own line is another one on at least two of the first tables. The others are set aside (read.py).
 """
 import csv
 import gzip
@@ -28,7 +29,8 @@ csv.field_size_limit(10 ** 9)
 FIRST = {world: [f"{world}{n:02d}" for n in range(1, 9)] for world in ("family", "turned")}
 FRESH = {"family": [f"family{n:02d}" for n in range(9, 29)], "turned": [f"turned{n:02d}" for n in range(9, 29)], "all": [f"all{n:02d}" for n in range(1, 21)]}
 LEAST = {20: (15, 5), 10: (8, 4)}                                  # fresh tables asked for: so many have to print the line, so many yeses are too many
-HEAD = "id program arguments page file words which place kind line depends published again tables asked".split()
+HEAD = "id program arguments page file words which place kind line depends moves published again tables asked".split()
+OWN = "id file which place line moves published".split()           # what decide writes of a value itself
 
 
 def numbers(line):
@@ -44,6 +46,14 @@ def depends(plain, again, others):
         c = numbers(x[2])
         count += len(c) == len(a) == len(b) and any(None not in (u, v, w) and abs(w - u) > 3 * abs(v - u) + 1e-9 for u, v, w in zip(a, b, c))
     return count >= 2
+
+
+def moves(plain, again, others):
+    """Is a number in the line of the value itself another one on two tables or more? `depends` also goes by the lines around it."""
+    a = numbers(plain[2])
+    if again is None or numbers(again[2]) == a:
+        return sum(numbers(x[2]) != a for x in others) >= 2
+    return depends(plain, again, others)
 
 
 def block(path):
@@ -68,8 +78,8 @@ def block(path):
                 continue                                           # never below zero and never with a sign: no difference
             whole = sum(t in use for t in first) >= .75 * len(first)
             more = got.get("again", ({},))[0].get(key)
-            dep = "" if not whole else int(depends(found[key], more, [use[t] for t in first if t in use]))
-            out.append([s["id"], s["program"], r["args"], d["page"], key[0], str(key[1])[:200], key[2], key[3], kind, line, dep, json.dumps(value),
+            dep, own = ("", "") if not whole else (int(f(found[key], more, [use[t] for t in first if t in use])) for f in (depends, moves))
+            out.append([s["id"], s["program"], r["args"], d["page"], key[0], str(key[1])[:200], key[2], key[3], kind, line, dep, own, json.dumps(value),
                         json.dumps(more[1]) if more else "", json.dumps({t: v[1] for t, v in use.items()}), asked])
     return out, sums
 
@@ -98,7 +108,8 @@ def read(work, out):
 
 def rows(path):
     for r in csv.DictReader(open(path, newline="")):
-        r["tables"], r["published"], r["depends"], r["asked"] = json.loads(r["tables"]), json.loads(r["published"]), r["depends"] == "1", json.loads(r["asked"])
+        r["tables"], r["published"], r["asked"] = (json.loads(r[k]) for k in ("tables", "published", "asked"))
+        r["depends"], r["moves"] = r["depends"] == "1", r["moves"] == "1"
         yield r
 
 
@@ -144,9 +155,9 @@ def decide(path, out):
     often, few = {w: set() for w in FRESH}, {w: set() for w in FRESH}
     with open(out, "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow("id program arguments page kind line published published_yes".split() + [f"{world}_{x}" for world in FRESH for x in ("yes", "tables", "asked", "as_strong")] + ["too_often_in", "too_few_tables_in"])
+        w.writerow(OWN + ["published_yes"] + [f"first_{world}" for world in FIRST] + [f"{world}_{x}" for world in FRESH for x in ("yes", "tables", "asked", "as_strong")] + ["too_often_in", "too_few_tables_in"])
         for r in rows(path):
-            if not r["depends"] or not any(t in r["tables"] for names in FRESH.values() for t in names):
+            if not r["depends"]:
                 continue
             line, where, lack = [], [], []
             for world, names in FRESH.items():
@@ -163,7 +174,8 @@ def decide(path, out):
                     elif yes >= many:
                         where.append(world)
                         often[world].add(r["id"])
-            w.writerow([r[k] for k in ("id", "program", "arguments", "page", "kind", "line")] + [json.dumps(r["published"]), int(values.yes(r["kind"], r["published"])), *line, " ".join(where), " ".join(lack)])
+            own = [r["id"], r["file"], r["which"], r["place"], " ".join(r["line"].split()), int(r["moves"]), json.dumps(r["published"])]
+            w.writerow([*own, int(values.yes(r["kind"], r["published"])), *(count(r, names)[0] for names in FIRST.values()), *line, " ".join(where), " ".join(lack)])
     for world, ids in often.items():
         print(len(ids), "commands say yes too often in", world)
         print(" ", len(few[world] - ids), "more are not judged there: a flagged value stands on too few of the tables asked for")
