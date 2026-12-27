@@ -1,8 +1,10 @@
 # What changed when we restored the missing buzzes?
 
-[T-442](../../theories/failed/buzz-layer.md) · @ormeilu with OpenAI Codex · 27 December 2026 · [Exploratory plan](plan.md)
+[T-442](../../theories/failed/buzz-layer.md) · @ormeilu with OpenAI Codex · 27 December 2026 · [#3698](https://github.com/DenisSergeevitch/whales2human/pull/3698) · [Exploratory plan](plan.md)
 
 **Correcting the test records alone reverses the comparison with the recipient's own history.** Correcting only the training records does not. On earlier recordings where we could verify regular search clicking, the small advantage depended on one pair with only two starts. That falls below our minimum. T-442 remains retired.
+
+The [plan](https://github.com/ormeilu/whales2human/commit/4e669dfaef4ceac308b7e58069caf1070266be4b) and [programs](https://github.com/ormeilu/whales2human/commit/c7cedf29fee2fe50a850a29c34107fc0de7c4452) were committed locally before scoring. The branch and draft went public after scoring.
 
 ## During search
 
