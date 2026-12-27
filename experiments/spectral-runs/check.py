@@ -272,7 +272,34 @@ def main(folder):
             print(source, "training", name, "gain", f"{b-r:+.7f}")
 
 
+def review(folder):
+    """Exploratory persistence benchmark learned on the other ocean."""
+    (d, first, _), (g, second, _) = collections(folder)
+    for source, target, train, test in [(d, g, first, second), (g, d, second, first)]:
+        counts = Counter(v.outcome for v in train)
+        prob = counts[REPEAT] / (counts[REPEAT] + counts[SWITCH])
+        model = fit(train)
+
+        def add_comparison(cell, run):
+            base, split, _ = model(cell, run)
+            return base, split, (base[0], 1-prob)
+
+        print(source, "to", target, "repeat rate", f"{prob:.7f}")
+        print("metric run_loss learned_loss wins dates omission_min/max_run_minus_learned")
+        for name, daily in zip(METRICS, score_sets(test)):
+            if name not in ("full", "change"):
+                continue
+            run, learned = [daily_scores(add_comparison, name, daily, j) for j in (1, 2)]
+            gaps = [run[k]-learned[k] for k in daily]
+            leave = [fmean(gaps[:i]+gaps[i+1:]) for i in range(len(gaps))]
+            print(name, f"{fmean(run.values()):.7f}", f"{fmean(learned.values()):.7f}",
+                  sum(g < 0 for g in gaps), len(gaps), f"{min(leave):+.7f}", f"{max(leave):+.7f}")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("python -I -B experiments/spectral-runs/check.py INPUT_DIR")
-    main(Path(sys.argv[1]))
+    if sys.argv[2:] == ["--review"]:
+        review(Path(sys.argv[1]))
+    elif len(sys.argv) == 2:
+        main(Path(sys.argv[1]))
+    else:
+        raise SystemExit("python -I -B experiments/spectral-runs/check.py INPUT_DIR [--review]")

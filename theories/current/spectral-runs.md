@@ -8,6 +8,8 @@ Does run length improve prediction beyond the last letter, pace and position in 
 
 4,895 positions in 1,244 Dominica codas and 2,293 positions in 681 Galápagos codas. Eight and four eligible prefixes respectively lacked known outcomes. Reused catalogue letters and timing, without listener, behaviour or meaning claims. The released letters may depend on annotation and end effects. S03 has no independent click count. Prefix consistency of a precomputed Dominica spectrum does not verify real-time availability.
 
+**After review.** The fixed 75% rule had already been scored on the Galápagos dates. A repeat rate learned solely from the training ocean also beat the run model both ways, including every date omission.
+
 **Next check**
 
 Evaluate frozen persistence and run forecasts with independent endpoint marks and spectral labels computed at a documented time from new audio.
