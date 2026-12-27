@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-4219 · Companion coda and depth gap on three other pairs](companion-depth-other-pairs/README.md) · [Plan](companion-depth-other-pairs/plan.md) · [Score](companion-depth-other-pairs/output.txt) · [Recount](companion-depth-other-pairs/recount-output.txt). On S19A and S06 expect 194 wearer Focal codas, 57 gap-pass cues and 0 scored cues. Verdict `inconclusive`.
+
 **T-3730 · [Which returns change the forecast?](return-reuse/README.md)** · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · [Join and score](return-reuse/audit.py) · [Independent arithmetic](return-reuse/check.py) · [Recording index](return-reuse/views.md).
 
 [T-3757 · Short returns](short-path/README.md) · S04 audio and worksheets, delayed paths, matched substitutions and second-click errors.
@@ -26,6 +28,9 @@
 
 
 [T-3781 · Passing the same depth twice](../theories/failed/depth-return.md) · [Plan](depth-return/plan.md) · [By date](depth-return/daily.csv). Run `python3 -I experiments/depth-return/returns.py` from the root and [repeat separately](depth-return/check.py). The upward difference across 405 returns falls short of the planned threshold.
+
+
+[T-3784 · Could it be the same whale?](track-gap/README.md) · [Plan](track-gap/plan.md) · [Scores](track-gap/result.txt). From the repository root, `python3 -I experiments/track-gap/check.py --pairs` exports the distance margin for each of the 3,081 original pairs. [One path](track-gap/example.py) can fit both summaries of a pair at under 2.44 m/s. [Follow-up checks](track-gap/review.md#replay) reproduce the 518 links lost under a rule using end estimates and the 5.589% and 0.019% minima under disjoint removals.
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
@@ -64814,4 +64819,32 @@ reconstruction used pressure and annotations, recomputed donor ranks
 and calculated the average absolute error as the larger of the distance
 to the midpoint and half the prediction spread. All ten numeric contrasts
 agreed within 1e−10 m on every row.
+
+
+## Interpolating four prior speeds
+
+[T-3785 plan](motion-support/plan.md) · [Report](../theories/failed/motion-support.md) · [Tables](motion-support/results/)
+
+Use Python 3.13, NumPy and SciPy. Set D to the external directory of
+[paired swing inputs](#paired-swing) with S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b. From the repository root
+use fresh sibling paths. The loaders verify code and table hashes.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379 fbc7e35446eefda4749b030e1a9ef6f5bca12893 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884 68b1b2a562dafff47cc44e65eba8400f7d283c33
+git worktree add --detach ../support-order 68b1b2a562dafff47cc44e65eba8400f7d283c33
+git worktree add --detach ../support-fit 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../support-motion fbc7e35446eefda4749b030e1a9ef6f5bca12893
+git worktree add --detach ../support-cue 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884
+A=experiments/motion-support
+C=../support-cue/experiments/cue-split/run.py
+M=../support-motion/experiments/motion-donor/run.py
+B=../support-fit/experiments/paired_rowreset.py
+python3 -I "$A/run.py" ../support-order/experiments/donor-order/run.py "$C" "$M" "$B" "$D" ../support-output
+python3 -I "$A/test_support.py"
+diff -ru "$A/results" ../support-output
+```
+
+Expect four tests, printed post hoc checks by date and speed tolerance, support.csv and ten 2,000-row tables. Slacks are in m/s. Contributions in metres add to L from #3772. The omit columns remove one score only. See the report for the post-score check.
+
 

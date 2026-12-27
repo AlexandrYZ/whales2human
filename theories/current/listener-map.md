@@ -37,6 +37,8 @@ These are individual 95% intervals. With one common limit for all 27 cells, @aba
 
 The open cells are the caller's own coda (deeper; towards) and another whale's coda (towards). For "clicking now", "began to click within 5 min", "a pause" and "faster clicks", all three measures stay within 8 m without any one date. For the other five cues the limit reaches 10–37 m in at least one measure (widest for codas), so those lean on single dates. A second program gives p = .38 for these 27 cells and 25 of 27 within 10 m.
 
+**Note, 27 December 2026.** [T-4219](companion-depth-other-pairs.md) took the frozen matched test of another whale's coda towards the caller's depth to 106a/b, 114a/b and 100a/b. 57 cues passed the 10 m gap, and none had 8 matched quiet controls. The cell stays open.
+
 ## The verdict that failed
 
 The largest cell said that a whale at the surface stays there in the five minutes after a companion begins to click: 3 departures against 15.8 forecast. **13.1 of those 15.8 come from two rests on 2 March 2015.** Without that date it is 3 against 2.7 (p = .13).

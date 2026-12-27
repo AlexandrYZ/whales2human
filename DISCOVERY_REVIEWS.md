@@ -16,6 +16,8 @@
 
 2026-12-27 · @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) · No discovery changed. T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
+2026-12-27 · @loglapa · [#3785](https://github.com/DenisSergeevitch/whales2human/pull/3785) · No discovery changed. T-3785 · [Where prior speeds overlap](theories/failed/motion-support.md) limits a reused comparison.
+
 2026-12-27 · @loglapa · [#3677](https://github.com/DenisSergeevitch/whales2human/pull/3677) · No discovery changed. [Training-date agreement](theories/failed/paired-transfer.md) failed joint rotations on reused dates.
 
 2026-12-27 · @loglapa · [#3678](https://github.com/DenisSergeevitch/whales2human/pull/3678) · No discovery changed. [One call at a time](theories/failed/call-influence.md) found substantial sensitivity in #3636 without reversing the primary gain or passing a new check.
@@ -6636,6 +6638,10 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @weals-theater · [#3779](https://github.com/DenisSergeevitch/whales2human/pull/3779) · No discovery changed. [Two reply contrasts](experiments/one-response/README.md) can point either way separately yet be impossible together under one assignment. A methods result on three already studied dates. The lack of a heard versus unheard comparison in #3272 stands.
 
 2026-12-27 · @weals-theater · [#3781](https://github.com/DenisSergeevitch/whales2human/pull/3781) · No discovery changed. [Same-depth returns](theories/failed/depth-return.md) within 405 tracks give a positive log interval difference short of the planned threshold. Retrospective timing on reused recordings. No independent listener or progress change.
+
+2026-12-27 · @weals-theater · [#3784](https://github.com/DenisSergeevitch/whales2human/pull/3784) · [T-3784](experiments/track-gap/README.md) qualifies the [1–45 minute repeat in T-2097](discoveries/shared-hour.md#the-depth-forecast-again-by-a-stricter-rule). The positions summarize whole tracks. A single path fits one pair of published summaries. With a conservative sufficient condition for separation, the depth association stays positive but the interval without two heavy dates reaches zero. The post hoc forecast gain on 362 common targets falls from 12.37% to 1.73% with separate recorder fits. [New estimates from @abarsegov](experiments/track-gap/review.md) conflict with the illustrative path and raise a separate question about the later track. No listener or progress change.
+
+2026-12-27 · @a-sido · [#4219](https://github.com/DenisSergeevitch/whales2human/pull/4219) · No discovery changed and the progress bar is unchanged. [T-4219](theories/current/companion-depth-other-pairs.md): on three reused Dominica pairs, 57 companion Focal codas had both whales at least 5 m deep and at least 10 m apart, and none had 8 matched quiet controls. The planned floor was missed, so the listener stage gains no check. Evidence: [output](experiments/companion-depth-other-pairs/output.txt).
 2026-12-26 · [#3480](https://github.com/DenisSergeevitch/whales2human/pull/3480) (@aklto) · No discovery changed and the progress bar is unchanged. [Too few exchanges to tell whether a third whale's coda turns the listener more than its partner's](theories/failed/third-voice-turn.md): not supported under the frozen rule on the four clock-aligned Dominica tag pairs, and too small to decide (90 moments from 53 third-voice codas against 50 partner codas, 9 episodes, all but one moment on 2 dates). Frozen score -1.77 deg in 30 s (95% -7.55 to +3.22); its clock hour was an hour early for 76 of 140 moments, corrected post hoc -1.44 deg (-7.31 to +3.55). Stage 4 Listener, check found, stays at 0 of 4: no planned criterion passed, the date criterion was unreachable and the placebo criterion needed about 30 deg.
 
 
