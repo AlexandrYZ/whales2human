@@ -65,6 +65,8 @@ def main():
         for sample, q in (("one after the other", row[0]), ("overlapping", lap[0])):
             print(f"  other whales alike, if a returned pair weighs k times as much as another one, one whale by trains {sample}: "
                   + ", ".join(f"k {k:g} {v:+.2f}" for k, v in uneven(near, others["5 to 30 days apart"], q, a, b)))
+        A, same = a[0, FIRST:].sum() / b[0, FIRST:].sum(), a[0, :FIRST].sum() / b[0, :FIRST].sum()
+        print(f"  if other whales were not alike at all, a returned one among these pairs would have to be alike by {A / max(got):+.2f} (largest share) or more. Pairs less than 0.15 ms apart are alike by {same:+.2f}")
         n, q = near[0] / near[0].sum(), row[0][0] / row[0][0].sum()
         top = min(n[k] / q[k] for k in range(N) if q[k] > 0)
         print(f"  with nothing assumed on other whales, trains one after the other as one whale: any share from 0 to {top:.0%} of all near pairs, 0 to {top * q[FIRST:].sum() / n[FIRST:].sum():.0%} of these")

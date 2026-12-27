@@ -12,6 +12,7 @@ All trains: one whale heard again among the 3250 pairs 0.15 ms or more apart, by
   over all choices with a limit of 0.15 ms or less: 17% to 52%
   other whales alike, if a returned pair weighs k times as much as another one, one whale by trains one after the other: k 0.25 +0.12, k 0.5 +0.10, k 1 +0.08, k 2 +0.04, k 4 -0.04
   other whales alike, if a returned pair weighs k times as much as another one, one whale by trains overlapping: k 0.25 +0.13, k 0.5 +0.12, k 1 +0.11, k 2 +0.09, k 4 +0.05
+  if other whales were not alike at all, a returned one among these pairs would have to be alike by +0.30 (largest share) or more. Pairs less than 0.15 ms apart are alike by +0.22
   with nothing assumed on other whales, trains one after the other as one whale: any share from 0 to 71% of all near pairs, 0 to 55% of these
   pairs 0.3 ms or more apart, no reckoning: 1859 pairs, alike by +0.14 (+0.04 to +0.24)
   pairs 0.6 ms or more apart, no reckoning: 1135 pairs, alike by +0.12 (-0.00 to +0.25)
@@ -30,6 +31,7 @@ Clear spacing only: one whale heard again among the 510 pairs 0.15 ms or more ap
   over all choices with a limit of 0.15 ms or less: 9% to 27%
   other whales alike, if a returned pair weighs k times as much as another one, one whale by trains one after the other: k 0.25 +0.23, k 0.5 +0.22, k 1 +0.22, k 2 +0.21, k 4 +0.20
   other whales alike, if a returned pair weighs k times as much as another one, one whale by trains overlapping: k 0.25 +0.23, k 0.5 +0.23, k 1 +0.23, k 2 +0.22, k 4 +0.20
+  if other whales were not alike at all, a returned one among these pairs would have to be alike by +0.94 (largest share) or more. Pairs less than 0.15 ms apart are alike by +0.31
   with nothing assumed on other whales, trains one after the other as one whale: any share from 0 to 59% of all near pairs, 0 to 30% of these
   pairs 0.3 ms or more apart, no reckoning: 305 pairs, alike by +0.21 (+0.04 to +0.36)
   pairs 0.6 ms or more apart, no reckoning: 185 pairs, alike by +0.20 (+0.02 to +0.36)
