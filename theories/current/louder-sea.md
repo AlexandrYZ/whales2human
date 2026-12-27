@@ -1,6 +1,6 @@
 # T-NNNN · How many hunts of sperm whales does a louder sea hide from us?
 
-**About half for 3 decibels. We made recordings of sperm whales fainter against the sea and counted their buzzes again from the beginning, the quick clicks of a whale that closes in on prey. With the whales 3 dB fainter the count falls to 55% at Blake Escarpment (47 to 64%) and to 47% at Jordan Basin (32 to 62%).** Three decibels more are twice the energy of the noise. So a count of hunts at a fixed recorder can fall by nearly half while the whales hunt as before.
+**About half for 3 decibels. We made recordings of sperm whales fainter against the sea and counted their buzzes again from the beginning, the quick clicks of a whale that closes in on prey. With the whales 3 dB fainter the count falls to 55% at Blake Escarpment (48 to 63%), 210 for 381, and to 47% at Jordan Basin (32 to 62%), 50 for 106.** Three decibels more are twice the energy of the noise. So a count of hunts at a fixed recorder can fall by nearly half while the whales hunt as before.
 
 **That faint whales hunt less we do not see.** A real faint one is heard to buzz 0.96 times for one of a louder whale made as faint (0.71 to 1.50). By our rule that speaks against a twofold difference. A smaller one can hide in it, and at like depth it leans to more, not to less.
 
@@ -24,7 +24,7 @@ We took 263 recordings with a loud whale, turned them down by 3, 6, 9 and 12 dB,
 | 11 to 13 dB, 125 | 39% | 12% | 3% | 2% |
 | under 11 dB, 47 | 4% | 4% | 0% | 0% |
 
-*The first row counts what is found in the copies, new ones too. Of the 316 themselves 48% are found again at 3 dB less. Less is lost in an hour of following, because a whale that is too faint is no longer followed, and its hours are gone too. The 316 lie in minutes in which a whale was followed and its loudness is known. All 381 of these recordings give the same: 55, 30, 11 and 6%. This table was made after the planned count.*
+*The first row counts what is found in the copies, new ones too. Of the 316 themselves 48% are found again at 3 dB less. Less is lost in an hour of following, because a whale that is too faint is no longer followed, and its hours are gone too. The 316 lie in minutes in which a whale was followed and its loudness is known. All 381 buzzes in these recordings give nearly the same: 55, 30, 11 and 6%. This table was made after the planned count.*
 
 ## Do faint whales hunt less?
 
@@ -36,14 +36,15 @@ That was the question of the plan. Whales that are faint for us are seldom heard
 | Other recordings as the real ones, and copies only of whales that were loud themselves | 0.77 (0.53 to 1.42) |
 | The same, only real ones of dates without a counted minute of the originals, 40 buzzes | 1.25 (0.50 to 2.92) |
 | The same, and without the first and last date of every recording that was copied, 34 buzzes | 1.15 (0.35 to 2.82) |
-| Like depth of the whale as well, only minutes in which it is known | 1.44 (1.06 to 2.44) |
-| The same minutes, whatever the depth | 0.99 (0.69 to 1.65) |
+| Like depth of the whale as well, unknown depth as a class of its own | 1.32 (1.02 to 2.01) |
+| Like depth, only minutes in which it is known, *looked at later* | 1.44 (1.06 to 2.44) |
+| The same minutes, whatever the depth, *looked at later* | 0.99 (0.69 to 1.65) |
 | Without copies to which a recording with quick clicks of its own was added | 0.91 (0.66 to 1.46) |
 | All rows of our rule, whatever the readers say | 1.29 (1.03 to 1.77) |
 
-*The depth is unknown in 51% of the real minutes and in 22% of the copies. With the unknown as a class of its own it is 1.32 (1.02 to 2.01). Other dates are not surely other whales.*
+*The rows under the first were planned as looks without a verdict, but for the two marked ones and the dates of the copied recordings. The depth is unknown in 51% of the real minutes and in 22% of the copies. Other dates are not surely other whales.*
 
-**What would tell against hearing alone:** a range that lies wholly beside 1 in the planned comparison, with more recordings or at another place. Two of the looks above do, and both say that real faint whales are heard to buzz more often, not less. We had not planned them, and at like depth the range reaches beyond twice as often.
+**What would tell against hearing alone:** a range that lies wholly beside 1 in the planned comparison, with more recordings or at another place. Two of the planned looks do, like depth and all rows of the rule, and both say that real faint whales are heard to buzz more often, not less. At like depth the range reaches to twice as often. They had no verdict in the plan, and here they get none.
 
 ## At another place: again half, but our forecast failed
 
