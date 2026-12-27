@@ -62450,6 +62450,10 @@ python -IB experiments/recheck-echo-speed/tighten.py
 python -IB experiments/recheck-echo-speed/tighten_check.py
 ```
 
+## T-2946 · Within-block stereo-delay forecast
+
+[Experiment and replay](recheck-local-stereo-rotation/README.md) · [Frozen plan](recheck-local-stereo-rotation/plan.md) · [Result](../theories/failed/local-stereo-rotation.md). The frozen rotation projection slightly improved the average errors on 99 retrospective and 32 earlier-only codas. Both gains reversed when omitting the same block. The original projection is a separate sensitivity. One reused sw061b deployment.
+
 ## T-2805 Chance summary
 
 [T-2805](../theories/current/chance-summary.md) · [Plan](chance-summary/plan.md) · [Table of the 269 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt). Python 3.11 or later, no packages, no input outside this repository
