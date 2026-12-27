@@ -24,7 +24,7 @@ By the ways of the ships 18 recordings on 10 of the 21 days have such stretches.
 
 The number 0.50 lets a way of no ship pass in 5.1%, a hair more than the 5% of the rule. That is 10 of 195 tries, 65 stretches with three made-up ways each ([program](limit.py), written down after the trial, [output](results/limit.txt)). A higher number would only let fewer recordings pass, so the outcome stays.
 
-The rule is commit [bb79c055df](https://github.com/DenisSergeevitch/whales2human/commit/bb79c055df), the number and the program [4bdee5f473](https://github.com/DenisSergeevitch/whales2human/commit/4bdee5f473), both before the run. The outcome came with [54abd35a52](https://github.com/DenisSergeevitch/whales2human/commit/54abd35a52).
+The rule is commit [bb79c055df](https://github.com/DenisSergeevitch/whales2human/commit/bb79c055df), the number and the program [4bdee5f473](https://github.com/DenisSergeevitch/whales2human/commit/4bdee5f473), both before the run. The outcome came with [54abd35a52](https://github.com/DenisSergeevitch/whales2human/commit/54abd35a52). At that time these commits were only on our own computer. They became public together with this pull request, so the rule was written before the run but not published before it.
 
 ## What single ships can still tell here
 
