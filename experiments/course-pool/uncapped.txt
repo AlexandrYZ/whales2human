@@ -1,0 +1,2 @@
+16 days {'recordings': 62, 'issues': 197, 'rows': 432, 'lo': 32, 'hi': 281, 'weak': 0, 'cap': 281, 'forced_issues': 18, 'fallback': 0, 'fallback_rows': 0, 'brute': 92, 'early_rows': 140}
+16 days {'recordings': 61, 'issues': 196, 'rows': 435, 'lo': 32, 'hi': 283, 'weak': 0, 'cap': 283, 'forced_issues': 18, 'fallback': 0, 'fallback_rows': 0, 'brute': 91, 'early_rows': 142}

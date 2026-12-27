@@ -2,6 +2,7 @@
 
 Run python3 -IB experiments/course-pool/verify.py from the repository.
 Use --issues to print each recording/time bound in addition to daily totals.
+Use --uncapped for the post hoc check without a size fallback.
 Reads only the pinned inputs. No primary counting or scoring code imported.
 """
 from collections import Counter, defaultdict
@@ -71,7 +72,7 @@ def subsets(values):
         yield from combinations(values, size)
 
 
-def bounds(adj, early, r):
+def bounds(adj, early, r, *, uncapped=False):
     """Return (relaxed topology, incident edges only) intervals."""
     vertices = set(adj)
     assert 1 <= r <= len(vertices) and all(adj.values())
@@ -79,7 +80,7 @@ def bounds(adj, early, r):
     # All vertices active simultaneously attains this upper bound.
     high = min(r, sum(bool(a & early) for a in adj.values()))
     loose = (weak_low, high)
-    if len(vertices) > 18 or weak_low == high:
+    if (len(vertices) > 18 and not uncapped) or weak_low == high:
         return loose, loose
 
     # Hold any possible focal roster fixed. Activating every non-early
@@ -131,7 +132,7 @@ def toys():
     print('exhaustive toy checks', n)
 
 
-def audit(tables, prefix, details):
+def audit(tables, prefix, details, uncapped=False):
     graphs = defaultdict(lambda: defaultdict(set))
     for pair in tables['season-pairs.csv']:
         adj = graphs[pair['recording']]
@@ -161,7 +162,7 @@ def audit(tables, prefix, details):
         adj = graphs[rec]
         early = {i for i, w in windows[rec].items()
                  if len(w) >= 2 and 60 * (sorted(w)[1] + 5) <= t}
-        (lo, hi), (weak, cap) = bounds(adj, early, r)
+        (lo, hi), (weak, cap) = bounds(adj, early, r, uncapped=uncapped)
         small = len(adj) <= 8
         if small:
             assert brute(adj, early, r) == (lo, hi)
@@ -173,7 +174,8 @@ def audit(tables, prefix, details):
         recordings[day].add(rec)
         by_day[day].update(recordings=0, issues=1, rows=r, lo=lo, hi=hi,
                            weak=weak, cap=cap, forced_issues=int(lo > 0),
-                           fallback=int(len(adj) > 18), fallback_rows=r if len(adj) > 18 else 0,
+                           fallback=int(len(adj) > 18 and not uncapped),
+                           fallback_rows=r if len(adj) > 18 and not uncapped else 0,
                            brute=int(small),
                            early_rows=r if t <= 240 else 0)
         if details:
@@ -195,4 +197,4 @@ if __name__ == '__main__':
     reproduce(inputs)
     toys()
     for folder in ('', 'corrected/'):
-        audit(inputs, folder, '--issues' in sys.argv)
+        audit(inputs, folder, '--issues' in sys.argv, '--uncapped' in sys.argv)
