@@ -31,6 +31,7 @@
 | | change its pace by more, in either direction, next minute? | None of three cues cut squared error by 5% across two Atlantic sites. Later cues did better in two of three comparisons on 497 cases. | [T-3091](../failed/pace-change-warning.md) |
 | | end its own hunt within ten minutes when the other speeds up? | The speedup saved 0.84% of the error against a 3% target at 708 forecast moments. The target tag's own history beat both models that used the two tags' histories. Only listed clicks were tested. | [T-3348](../failed/paired-hunt-pace.md) |
 | | turn with it? | No sign. Copying half of its turning or more is excluded, nearly all from one site | [T-2229](unseen-turns.md) |
+| | drift toward the side where clicks speed up? | The pace cue hurt both a [later-file forecast](../failed/faster-side.md) and a within-file one. In the latter, motion gave 208 correct sides in 304 and pace plus motion gave 194. Another 337 lacked a scorable direction. Adding 14 candidate directions from individual clicks left the loss in place. Two [elevation forecasts](../../experiments/flank-pace/elevation.md) were inconclusive on 160 measured changes. | [T-2444](../failed/faster-side.md), [T-3419](../failed/flank-pace.md) |
 | | reduce tail strokes after clicks listed on both tags? | Open. On one Norwegian pair, strokes fell by 1.75 versus 2.25 at other breaks matched on search activity. None of 26 trains also had a close movement match under those rules. | [T-2612](../failed/shared-effort.md), [#2885](https://github.com/DenisSergeevitch/whales2human/pull/2885), [T-3252](../failed/search-before-strokes.md) |
 | | start a click train on descent? | On 86 descents, adding a recent minute of clicks to both depth tracks raised error from .2547 to .2606. Removing matching runs still left error higher. Only five recent and earlier indicators differed. | [T-2862 forecast](../failed/descent-click-forecast.md) |
 | **starts or stops clicking** | start or stop within a minute? | No sign. A habit above 3 in 100 is excluded, near companions not covered | [T-2069](../failed/start-stop.md) |
@@ -57,6 +58,8 @@ On the reused T-2911 click records, the retrospective hunt-start flag gave 16 hi
 On 93 cases with both earlier and later matches, the other track helped estimate the past more than the future. [Removing the earlier match from local history](../failed/pace-time-direction.md) slightly widened the gap (1.011 to 1.084 points). The matches still depend on which tracks were heard again.
 
 [Forward pace follow-up](../failed/forward-pace-file-coverage.md). The published recording manifests attest a file start in 37 of 45 forecast windows with no later pace row. Sampled files alone cannot show whether the proposed listener continued hunting.
+
+**26 December.** [T-3333](../failed/pace-coverage.md) found that even perfect forecasts on all 165 checks could not outweigh the worst case for the 221 gaps. A second reading supplied four candidate checks. Both new wins came from one follow-up file. The test leaves open a small contribution from another whale.
 
 
 ## How much a "no" is worth
