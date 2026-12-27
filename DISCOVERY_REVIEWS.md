@@ -6748,6 +6748,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @weals-theater · [#3780](https://github.com/DenisSergeevitch/whales2human/pull/3780) · [T-3780](experiments/spacing-depth/README.md) qualifies one [side comparison in T-1978](discoveries/shared-pace.md#is-it-size). Although 93 of 595 joins have a directional conflict, every reordering of the same depths within recordings gives a negative pooled correlation. Individual matches remain unresolved. The main shared-pace findings and progress stand.
 
-2026-12-27 · @levdikpavel · [#3795](https://github.com/DenisSergeevitch/whales2human/pull/3795) · No discovery changed. [Four click tracks](theories/failed/pair-drift.md) raised forecast error by 2.8% on reused dates. A failed prediction of later relative bearings leaves the simultaneous [shared course](discoveries/shared-course.md) result and progress bar unchanged.
-
 2026-12-27 · @weals-theater · [#3778](https://github.com/DenisSergeevitch/whales2human/pull/3778) · No discovery changed. [T-3778](theories/current/track-numbers.md) reproduced the planned T-2991 score. Its later check needs track matching on current releases. This is a measurement audit on reused recordings. No progress change.
+
+2026-12-27 · @levdikpavel · [#3795](https://github.com/DenisSergeevitch/whales2human/pull/3795) · No discovery changed. [Four click tracks](theories/failed/pair-drift.md) raised forecast error by 2.8% on reused dates. A failed prediction of later relative bearings leaves the simultaneous [shared course](discoveries/shared-course.md) result and progress bar unchanged.
