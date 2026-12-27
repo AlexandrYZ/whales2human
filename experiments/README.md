@@ -55,6 +55,9 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3560 · None of 17 shortlisted minutes clears the gain seen for a single reflected source](two-path-audit/README.md) · [Plan](two-path-audit/plan.md) · [Output](two-path-audit/result.txt). Three of 14 scored minutes win the raw two-trajectory comparison. Zero clear the false-win margin, versus three of 97 scored comparison minutes at 280 m.
 
+
+[T-3561 · Eight usable joint file pairs yield no eligible short run for confirmation](dual-confirm/README.md) · [Plan](dual-confirm/plan.md) · [Output](dual-confirm/result.txt). Eight of 95 joint pairs passed recording filters. No qualifying A run reached B. Planted five- and eight-click examples recovered in 7/8 and 6/8 pairs.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
