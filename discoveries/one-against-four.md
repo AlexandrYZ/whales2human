@@ -1,6 +1,6 @@
-# NEW · One microphone against four: our echo tools find whales, take their echoes out and tell their distance, the waves miss their mark
+# T-4255 · One microphone against four: our echo tools find whales, take their echoes out and tell their distance, the waves miss their mark
 
-28 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../experiments/one-against-four/plan.md) · [Details](../experiments/one-against-four/details.md) · [Replay](../experiments/README.md#one-microphone-against-four)
+28 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#4255](https://github.com/DenisSergeevitch/whales2human/pull/4255) · [Plan](../experiments/one-against-four/plan.md) · [Details](../experiments/one-against-four/details.md) · [Replay](../experiments/README.md#one-microphone-against-four)
 
 **Our echo tools hear a single microphone. [At the islands of the Pacific](echo-steps.md) nobody could say of a single click whether it really was an echo. On the slope of the US Atlantic each recorder has four microphones, and together they tell where every click comes from. So our tools listened to one of them, and the four together judged the result, click by click. All settings were locked in public before we opened the 305 recordings. Finding, taking out and distance hold. So does cleaning all four microphones. The waves miss their mark.**
 

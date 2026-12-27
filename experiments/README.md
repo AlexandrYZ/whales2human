@@ -357,6 +357,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 [T02 · The gap after another voice's first click](foreign-click/README.md) · [Plan](foreign-click/plan.md) · [Score](foreign-click/score.txt) · [Paired rows and conflicting credits](foreign-click/README.md#one-coda-two-tags) · [#3506](https://github.com/DenisSergeevitch/whales2human/pull/3506)
 
 
+[T02 · Can the other role help keep pace?](../theories/current/keep-beat.md#replay-and-limits) · [Plan](keep-beat/plan.md). In 14 pairs the first full interval was closer to prior pace nine times. All ten longer comparisons shared an outcome line.
+
 [T-3453 · Testing whether two simulated paths fit one train](echo-chain/README.md) · [Plan](echo-chain/plan.md)
 
 [T-3453 · Shared omissions let one source pass two grouping checks in 358 of 512 synthetic minutes](echo-dependence/README.md) · [Plan](echo-dependence/plan.md) · [Output](echo-dependence/result.txt). One simulated source with shared path omissions passes in 358/512 minutes versus 0/512 with both copies available and 511/512 for two sources.
@@ -1902,6 +1904,10 @@ T-2847 · [#2847](https://github.com/DenisSergeevitch/whales2human/pull/2847) ·
 ## T-3558 · Later windows in the pace calibration
 
 [Plan](pace-gate/plan.md) · [Synthetic examples](../theories/current/pace-gate.md) · [Pinned replay](pace-gate/README.md). Run `python3 -I experiments/pace-gate/check.py` with Python 3.11+ and the standard library. Expect changes to the post sum (−0.182322), earlier sum (+0.182322) and post count (−1) where the shortcut gives zero. No recordings required.
+
+## T-3826 · Turning up the sound or the list
+
+[Plan](reheard-level/plan.md) · [Replay](reheard-level/README.md) · [Result](../theories/failed/reheard-level.md). Run `python3 -I experiments/reheard-level/report.py` with NumPy for the saved results. Expect +0.443942 dB over 24 pairs. No audio needed for this step.
 
 ## T-2743 · Within-whale Lombard effect in regular search-click level (S299R)
 
