@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 import tempfile
 
+import duckdb
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
@@ -30,7 +31,7 @@ def array(year, lander):
     arms = np.array([float(row[k])/100 for k in ("x_cm", "y_cm", "up_cm")])
     r = (lander.VERT[[1, 3, 0]] - lander.VERT[2]) / arms[:, None]
     old = json.loads((CSV / "array.json").read_text())[str(year)]
-    return np.linalg.solve(r.T, np.array(old["T"]).T), np.array(old["up"])
+    return np.linalg.solve(r.T, np.array(old["T"]).T), np.array(old["up"]), r
 
 
 def agreement(f, t, az, rows):
@@ -67,7 +68,7 @@ def compare_bits(pairs):
 
 def convert(files, folder, lander, counts, pairs):
     year = files[0].year
-    matrix, up = array(year, lander)
+    matrix, up, _ = array(year, lander)
     a, b = AXES[year]
     old = defaultdict(list)
     for r in table(year, "listeners"):
@@ -93,7 +94,47 @@ def convert(files, folder, lander, counts, pairs):
                 yield f, t[ok], az[ok]
 
 
-def examples(data, old, audio, slow):
+def precision(folder, f, d, lander):
+    """Do the two versions actually start with the same usable peaks?"""
+    q = duckdb.execute("""
+        SELECT second, loud, alike, x, y, up, loud > 11.8 AS strong, alike > .4 AS clear
+        FROM read_parquet(?) WHERE recording = ? ORDER BY second
+    """, [str(folder / f"{f.year}.parquet"), f.stamp]).fetchnumpy()
+    matrix, up, r = array(f.year, lander)
+    v = np.column_stack([q[k] for k in ("x", "y", "up")])
+    component = d[:, 2:5].astype(float) @ r.T
+    if len(d) != len(v):
+        print("different row counts", len(d), len(v))
+        return
+    bad = [int((q["second"] != d[:, 0]).sum()),
+           int((q["loud"] != d[:, 1].round(1)).sum()),
+           int((q["alike"] != d[:, 7].round(2)).sum()),
+           int(np.any(v != component.round(3).astype("f4"), axis=1).sum())]
+    print("mismatched seconds / loud / alike / vector", *bad)
+    if any(bad) or f.stamp != "20221017T062110Z":
+        return
+    native = json.loads((CSV / "array.json").read_text())[str(f.year)]["T"]
+    print("original precision loud / alike / vector, kept, widths (-, zero, +, missing)")
+    for i, j, k in product(range(2), repeat=3):
+        w = d[:, 2:5].astype(float) @ np.array(native).T if k else v.astype(float) @ matrix
+        norm = np.linalg.norm(w, axis=1)
+        ok = (d[:, 1] > 11.8 if i else q["strong"]) & (d[:, 7] > .4 if j else q["clear"])
+        ok &= abs(norm-1) < .12
+        az = lander.azel(w / norm[:, None], up)[0]
+        ok &= (distance(az[:, None], f.callers, 1) > 15).all(1)
+        if (i, j, k) == (0, 1, 0):
+            dropped = ok & ~q["clear"]
+            print("within this screen, original alike > .4 but released .40",
+                  int((dropped & (q["alike"] == np.float32(.4))).sum()))
+        out = sweep(f, d[ok, 0].astype(float), az[ok], UNIT)
+        assert out.nearby.shape[1:] == (1, 1)
+        delta = out.nearby[1::2, 0, 0]
+        width = np.diff(np.r_[out.key[::2]//2, UNIT])
+        print(i, j, k, int(ok.sum()), *(width[mask].sum() for mask in
+              (delta < 0, delta == 0, (delta > 0) & (delta != MISSING), delta == MISSING)))
+
+
+def examples(data, old, audio, slow, folder):
     first = 0
     for f, t, az in data:
         out = sweep(f, t, az, UNIT)
@@ -108,7 +149,8 @@ def examples(data, old, audio, slow):
         print("earlier" if f.stamp in old else "additional", f.stamp, len(cases), flush=True)
         if audio is None:
             continue
-        u, angle, literal = from_audio(f, audio, slow)
+        u, angle, literal, d = from_audio(f, audio, slow)
+        precision(folder, f, d, slow.lander)
         for j, k in cases:
             print("listener/start", j+1, k+1, "previous case", (j, k) in old.get(f.stamp, []))
             print("transformed")
@@ -139,7 +181,7 @@ def main(folder, audio):
     report("transformed", panels, UNIT)
     old = {f.stamp: list(map(tuple, cases)) for f, _, _, cases in selected(folder)}
     for data in by_year:
-        examples(data, old, audio, slow)
+        examples(data, old, audio, slow, folder)
 
 
 if __name__ == "__main__":

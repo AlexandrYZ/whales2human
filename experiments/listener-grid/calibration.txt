@@ -36,6 +36,7 @@ earlier 20220825T220110Z 1
 published / sound / identical direction and full bin row 4 4 4
 usable, directed, outside caller exclusion 1081 1042 1014
 original detector reproduces printed begins and bearings True
+mismatched seconds / loud / alike / vector 0 0 0 0
 listener/start 3 1 previous case True
 transformed
 widths in microdegrees (-, zero, +, missing) 713797 128431 157772 0 always matched True
@@ -50,6 +51,7 @@ earlier 20220927T160110Z 2
 published / sound / identical direction and full bin row 2 2 2
 usable, directed, outside caller exclusion 1411 1355 1308
 original detector reproduces printed begins and bearings True
+mismatched seconds / loud / alike / vector 0 0 0 0
 listener/start 1 1 previous case True
 transformed
 widths in microdegrees (-, zero, +, missing) 0 0 1000000 0 always matched True
@@ -66,6 +68,7 @@ earlier 20221011T200110Z 1
 published / sound / identical direction and full bin row 3 3 3
 usable, directed, outside caller exclusion 1598 1536 1524
 original detector reproduces printed begins and bearings True
+mismatched seconds / loud / alike / vector 0 0 0 0
 listener/start 2 1 previous case True
 transformed
 widths in microdegrees (-, zero, +, missing) 728242 271758 0 0 always matched True
@@ -76,6 +79,17 @@ additional 20221017T062110Z 1
 published / sound / identical direction and full bin row 1 1 1
 usable, directed, outside caller exclusion 456 296 84
 original detector reproduces printed begins and bearings True
+mismatched seconds / loud / alike / vector 0 0 0 0
+original precision loud / alike / vector, kept, widths (-, zero, +, missing)
+0 0 0 81 861672 0 138328 0
+0 0 1 81 809241 0 190759 0
+within this screen, original alike > .4 but released .40 3
+0 1 0 84 861672 138328 0 0
+0 1 1 84 809241 190759 0 0
+1 0 0 81 861672 0 138328 0
+1 0 1 81 809241 0 190759 0
+1 1 0 84 861672 138328 0 0
+1 1 1 84 809241 190759 0 0
 listener/start 1 1 previous case False
 transformed
 widths in microdegrees (-, zero, +, missing) 861672 0 138328 0 always matched True
@@ -87,6 +101,7 @@ additional 20240812T012124Z 1
 published / sound / identical direction and full bin row 5 5 5
 usable, directed, outside caller exclusion 745 716 662
 original detector reproduces printed begins and bearings True
+mismatched seconds / loud / alike / vector 0 0 0 0
 listener/start 1 1 previous case False
 transformed
 widths in microdegrees (-, zero, +, missing) 918231 0 81769 0 always matched True
@@ -101,6 +116,7 @@ additional 20240812T110124Z 1
 published / sound / identical direction and full bin row 3 3 3
 usable, directed, outside caller exclusion 454 443 373
 original detector reproduces printed begins and bearings True
+mismatched seconds / loud / alike / vector 0 0 0 0
 listener/start 1 1 previous case False
 transformed
 widths in microdegrees (-, zero, +, missing) 152168 18307 829525 0 always matched True

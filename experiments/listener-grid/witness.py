@@ -88,7 +88,7 @@ def from_audio(f, audio, slow):
         print("unrounded phase", f"{phase:.7f}", "same in-window peaks",
               np.array_equal(x, np.sort(expected)), "active", *bins(x, split))
 
-    return t[keep], az[keep], literal
+    return t[keep], az[keep], literal, peaks
 
 
 def detail(f, t, az, j, k, literal=None):
@@ -145,7 +145,7 @@ def main(folder, audio):
     slow = detector()
     for f, t, az, cases in selected(folder):
         print(f.stamp, "released peaks after screens", len(t), flush=True)
-        u, angle, literal = from_audio(f, audio, slow)
+        u, angle, literal, _ = from_audio(f, audio, slow)
         for j, k in cases:
             print("published listener and eligible start, one-based", j+1, k+1)
             print("release")
