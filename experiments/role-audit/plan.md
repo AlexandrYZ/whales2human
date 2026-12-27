@@ -193,3 +193,17 @@ combine the two days. Recheck each selected triple on the full edited
 stream. Each disjoint triple adds one to the necessary zero-risk budget
 and 0.95 to the expected-cost lower bound at 5%. Report a lower bound
 only. Do not treat a stacking of hypothetical edits as observed errors.
+
+### 27 December · after the exact-answer result
+
+A [two-shift inspection example](https://www.alphaxiv.org/abs/2612.two-shift-robot-audit-sampling?utm_source=alphaxiv-mcp&utm_medium=mcp)
+prompted a separate sensitivity to review errors. The formula is already
+known. For each fixed failing assignment and list hitting it, suppose
+the probability that all discrepancies escape the reviewer is at most
+ε, including correlated misses. A missed list can always pass. Thus the
+worst risk can reach ε + (1−ε)r, by a single blind spot affecting the
+whole review. This is a stronger error model than independently missing
+each error. Compute the maximum ε still guaranteeing 5% at budgets
+49, 50 and 51 for unrestricted lists and for lists retaining all ten
+goals. This is a design constraint. No human recognition rate or
+independent-noise assumption enters the primary result.
