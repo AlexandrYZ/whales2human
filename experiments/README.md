@@ -1392,6 +1392,8 @@ python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
 
 ## Paired acceleration
 
+[Signed-step audit](../theories/failed/paired-effort-bound.md) · [Plan](paired-effort-bound-plan.md). Run `python3 -I experiments/paired-effort-bound.py` with Python 3.11+ and the committed #3404 report at 27cff6c5a4. No download needed. Expect six contrasts and upper bounds of about 0.63264% and 0.63689%.
+
 [Plan](paired-effort-plan.md) · [Results](../theories/failed/paired-effort.md).
 Set D to an external directory containing [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals)
 v1 and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) 0a36e4c.
