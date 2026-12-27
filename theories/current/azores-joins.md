@@ -8,6 +8,8 @@ Do the same dives pair up in every ordered alignment with the fewest omissions? 
 
 Twelve of 56 equal-number links still violate the depth bound after rounding. Only the 7 June 2019 pair 2 / 2 was forced in every specification. Its rate fits only with a retained partial window. [Pérez-Jorge et al.](https://doi.org/10.1186/s40462-023-00393-2) report dropping incomplete windows. Neither forced pair fits that convention under a common duration. No outcomes transferred. Matching dates and header positions cannot confirm identity. The second release lacks dive-level start times and durations. Different segment widths reuse the same records.
 
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3925#issuecomment-8122863950), simulations of unrelated tables with whole dives 300 m deeper on average gave 56.91 matches and 0.89 forced pairs. A post hoc 30 m cap reduced the mean to 10.13 matches. The simulated depth differences are assumptions.
+
 **Next check**
 
 Obtain verified deployment and dive keys with per-dive start and end times before transferring outcomes.

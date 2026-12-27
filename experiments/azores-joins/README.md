@@ -2,7 +2,7 @@
 
 @eugeneasib with OpenAI Codex · [Committed plan](https://github.com/eugeneasib/whales2human/blob/cbfe9e9598e2422b48eea62d1886c235b5b52515/experiments/azores-joins/plan.md) · [Program](check.py) · [Local dive numbers and counts](result.txt)
 
-**Keep the releases separate.** On six candidate deployments, 102 dives represented by segments and 57 whole dives allow at most 56 simultaneous matches. Minimizing skipped dives still leaves 46 segment dives and one whole dive unmatched. Only 2/56 matches (3.57%) occur in every optimum for their deployment. A stricter check of duration assumptions retains one of these two. Neither match has independent timing confirmation.
+**Keep the releases separate.** On six candidate deployments, 102 dives represented by segments and 57 whole dives allow at most 56 simultaneous matches. Minimizing skipped dives still leaves 46 segment dives and one whole dive unmatched. Only 2/56 matches (3.57%) occur in every optimum for their deployment. A stricter check of duration assumptions retains one of these two. Neither match has independent timing confirmation. Even unrelated simulated tables can admit 56 matches because the depth check has no upper limit on the difference.
 
 ## Minimum omissions
 
@@ -20,6 +20,18 @@ For each candidate pair, the largest 30 s mean depth, allowing 0.0005 m downward
 | 2019-06-12 | 17 / 8 | 8 | 9 / 0 | 13,023 | 63 | None |
 
 Separately, matching on equal dive numbers produced 56 comparisons. As in [T-39](../../theories/current/paired-records.md), 12 violate the depth bound. Rounding resolves none. Exact printed depths, rounding each value separately and using all four widths jointly each yield the same candidate links as the primary rule. Meeting the bound cannot prove that the measurements refer to the same dive.
+
+## Could unrelated tables give this many matches?
+
+After [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3925#issuecomment-8122863950) we simulated 100 panels per condition, each with the six observed pairs of table sizes. Each segment dive had a latent maximum drawn independently from a normal distribution (mean 900 m, standard deviation 150 m). Its largest mean was 0–20 m shallower, uniformly. Linked whole dives were a random subset of those maxima in order. For unrelated tables we drew new independent maxima with mean 1,050 or 1,200 m and the same spread. For each panel we compared the one-sided depth rule with a second rule allowing a maximum **at most 30 m deeper** than the largest segment mean. Synthetic values were unrounded. The reported values are means over panels.
+
+| Whole dives | Matched | Forced | Matched with 30 m cap | Forced with cap |
+|---|---:|---:|---:|---:|
+| Linked | 57.00 | 24.36 | 57.00 | 52.34 |
+| Unrelated, 150 m deeper on average | 54.84 | 6.27 | 17.29 | 8.89 |
+| Unrelated, 300 m deeper on average | 56.91 | 0.89 | 10.13 | 5.66 |
+
+These post hoc depths and the cap are assumptions. The cap exceeds the 20 m difference built into linked pairs. Its success there gives no reason to impose the cap on real dives. This control shows why maximum match count alone cannot validate shared dives. Run `python -I experiments/azores-joins/check.py --simulate` without the two tables. For each condition the first panel was also checked with the original chain-count algorithm.
 
 ## Do the segment counts fit one duration?
 

@@ -6,7 +6,6 @@ from decimal import Decimal
 from itertools import combinations, pairwise, product
 from pathlib import Path
 
-read_release = runpy.run_path("experiments/paired-records/audit.py")["read_release"]
 DEPTH = "Dive depth [m]"
 MAXIMUM = "DMD [m]"
 WIDTHS = (30, 60, 180, 300)
@@ -187,10 +186,58 @@ def validate(frozen, tolerance):
         print(name, counts[name])
 
 
+def sensitivity():
+    """Post hoc synthetic depths at the six observed deployment sizes."""
+    import random
+    rng = random.Random(3925)
+    sizes = [(9, 3), (24, 17), (15, 5), (8, 5), (29, 19), (17, 8)]
+
+    def count(a, b, cap):
+        # Common pairs across all optimal prefixes. Tie means intersection.
+        dp = [(0, set()) for _ in range(len(b)+1)]
+        for i, x in enumerate(a):
+            prev, dp = dp, [(0, set())]
+            for j, y in enumerate(b):
+                options = [prev[j+1], dp[j]]
+                if 0 <= y-x <= cap:
+                    k, forced = prev[j]
+                    options.append((k+1, forced | {(i, j)}))
+                best_k = max(k for k, _ in options)
+                dp.append((best_k, set.intersection(*(f for k, f in options if k == best_k))))
+        k, common = dp[-1]
+        return k, len(common)
+
+    print("synthetic relation cap_m mean_matched mean_forced (100 panels)")
+    for mode in ("linked", "unrelated+150", "unrelated+300"):
+        totals = {float("inf"): Counter(), 30: Counter()}
+        for _ in range(100):
+            for n, m in sizes:
+                depths = [rng.gauss(900, 150) for _ in range(n)]
+                a = [x-rng.uniform(0, 20) for x in depths]
+                if mode == "linked":
+                    b = [depths[i] for i in sorted(rng.sample(range(n), m))]
+                else:
+                    b = [rng.gauss(900+int(mode.split("+")[1]), 150) for _ in range(m)]
+                for cap, sums in totals.items():
+                    k, f = count(a, b, cap)
+                    if _ == 0:
+                        edges = {(i, j) for i, x in enumerate(a) for j, y in enumerate(b)
+                                 if 0 <= y-x <= cap}
+                        lengths, ways = chains(edges, 1), chains(edges, -1)
+                        kk, nn = best(lengths.values())
+                        ff = sum(lengths[e][0]+ways[e][0]-1 == kk and
+                                 lengths[e][1]*ways[e][1] == nn for e in edges)
+                        assert (k, f) == (kk, ff)
+                    sums.update(matched=k, forced=f)
+        for cap, sums in totals.items():
+            print(mode, cap, sums["matched"]/100, sums["forced"]/100)
+
+
 def main(folder):
     require(solve([], [], set()) == (0, 1, set(), set()))
     ties = {(1, 1), (2, 1), (3, 2)}
     require(solve([1, 2, 3], [1, 2], ties) == (2, 2, ties, {(3, 2)}))
+    read_release = runpy.run_path("experiments/paired-records/audit.py")["read_release"]
     seg = read_release(folder / "964726.tab")
     dives = read_release(folder / "968456.tab")
     pairs = [(a, b) for a, b in product(seg.values(), dives.values())
@@ -209,5 +256,12 @@ def main(folder):
 
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
-    p.add_argument("folder", type=Path)
-    main(p.parse_args().folder)
+    p.add_argument("folder", type=Path, nargs="?")
+    p.add_argument("--simulate", action="store_true")
+    args = p.parse_args()
+    if args.simulate:
+        sensitivity()
+    elif args.folder is not None:
+        main(args.folder)
+    else:
+        p.error("provide folder or --simulate")
