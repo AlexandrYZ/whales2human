@@ -210,6 +210,11 @@ python3 -I experiments/chase-side/check.py ../Supplement_data.csv
 Expect 4/9 and 9/12 graded, pair error 32.29867° and 69.07846°, site error 32.29867° and 65.74513°. The independent recount gives the same earlier ordinary side on 9/9 and 12/12. Keys refer to the first CSV column. Positive gain means less absolute error.
 
 
+
+## T02 · Pulse history and recorder rotation
+
+[#3752](https://github.com/DenisSergeevitch/whales2human/pull/3752) · [Plan](pulse-turn/plan.md) · [Inputs, command and results](../theories/failed/pulse-turn.md#replay) · [Program](pulse-turn/replay.py). Expect 24 paired cases and three changes against two.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -1391,6 +1396,8 @@ python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
 ~~~
 
 ## Paired acceleration
+
+[Signed-step audit](../theories/failed/paired-effort-bound.md) · [Plan](paired-effort-bound-plan.md). Run `python3 -I experiments/paired-effort-bound.py` with Python 3.11+ and the committed #3404 report at 27cff6c5a4. No download needed. Expect six contrasts and upper bounds of about 0.63264% and 0.63689%.
 
 [Plan](paired-effort-plan.md) · [Results](../theories/failed/paired-effort.md).
 Set D to an external directory containing [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals)
@@ -3061,6 +3068,15 @@ python3 -I experiments/arrival-budget/recount.py
 ## T-2691 · Known caller and the next dive
 
 [T-2691 known-caller dive](known-caller-dive/plan.md) · Forecast plan only. No candidate data or replay yet. Test whether a known caller's coda predicts fewer sustained dives within 120 s. Before held-out scoring require ≥80% power for Q = 0.50 (matched ratio divided by the mean of eight shifted ratios) and ≤5% false support under a predictive null. A gradual pre-dive fade can predict dives too. Report it alongside a simulated hold without using either to infer a response.
+
+## T-3753 · Earlier companions and a marked return
+
+[Plan](three-tag-history/plan.md) · [Result and inputs](../theories/current/three-tag-history.md#replay) · [Counts](three-tag-history/output.txt) · [Check](three-tag-history/recount.txt). Expect 148 groups, nine candidate links and no observed two-sender comparison. Requires the pinned S19A and S1645B tables and three S06 pressure files.
+
+```sh
+python3 -I experiments/three-tag-history/score.py DATA
+python3 -I experiments/three-tag-history/check.py DATA
+```
 
 ## T-2924 · How many distinct delay paths survive a simultaneous coda screen off Hawaii?
 
@@ -45294,6 +45310,8 @@ A and B source rows, outcome, onset, second, fifth and rotated classes
 bits in printed subset order from future through isolated, and losses
 in header order. Compare a shift only on cases with a donor.
 
+[At click three](../theories/current/bend-order.md#replay) · [Plan](bend-order/plan.md) · [Score](bend-order/score.py) · [Independent count](bend-order/check.py). On the same pinned S19A file expect 51 early and 15 later pairs. All five changes raise loss.
+
 ## T-1119 Pulse measurement controls
 
 [Report](../theories/failed/coda-1119.md) · [Plan](spectrum-controls-plan.md). [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Use the 27 launch FLAC and XLS pairs from May 20 and 23, 2018 checked against inputs.sha256 and may-audio.sha256, first worksheets. Separate data terms unclear. Keep inputs outside Git. No source files redistributed.
@@ -53836,6 +53854,25 @@ python3 -I experiments/buzz-priority/check.py "$D/clall.txt"
 
 Expect 29 scored of 30 issued, 20.6689 m first against 20.2134 m pooled, and 26 prior controls. The best possible mixture saved 0.5459 m on nine shallower-first scores.
 
+## First buzz beyond the other tag's range
+
+[T-2061 · Report](../theories/failed/buzz-frontier.md) · [Plan](buzz-frontier/plan.md) · [All issues](buzz-frontier/output.txt) · [Independent check](buzz-frontier/check.txt).
+
+From the repository root with Python 3.14.6, rdata 1.0.0, NumPy 2.5.5 and pandas 3.1.2.
+Set `D` to an external directory containing [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+`clall.txt` and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) `Supplementary_data.Rdata`.
+The scorer checks [both digests](towards-buzz/inputs.sha256) and initial windows. R time class warnings leave numeric seconds.
+The independent check uses the click file and frozen windows, then compares with the committed output. No manual labels.
+
+```sh
+python3 -I experiments/buzz-frontier/score.py "$D"
+python3 -I experiments/buzz-frontier/check.py "$D"
+```
+
+Expect 26/37 primary targets, 246.7631 vs 50.5633 m. Keys give day code, A then B suffix, zero-based A hunt start index and 50 m band.
+Outcome numbers are zero-based B mark indices after screening. All six columns are absolute errors in metres.
+The checker verifies 68, 70 and 73 issues and prints the [post hoc bounds and timing check](buzz-frontier/challenge.md).
+
 ## Which companion buzzed?
 
 [T-2061 · simultaneous alternative](../theories/failed/buzz-depth-decoy.md) · [Plan](buzz-depth-decoy/plan.md) · [Output](buzz-depth-decoy/output.txt) · [Independent recount](buzz-depth-decoy/check.txt).
@@ -61615,7 +61652,7 @@ Expect `start kept 14 of 17` and `READING: USABLE` for `83031_34`, and the files
 
 [Result](buzz-marks/README.md) · [Plan](buzz-marks/plan.md) · [All commands](buzz-marks/commands.csv) · [Deciding numbers](buzz-marks/decisions.csv) · [Recordings](buzz-marks/recordings.csv) · [Expected output](buzz-marks/output.txt).
 
-Finds the marks of feeding that [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) lost and the short click lists of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), and writes repaired copies. `PLOTS.pdf` is Appendix B of [S300F](../SOURCES.md#s300f-norwegian-depth-plots). `$D` holds `Supplementary_data.Rdata` (S160W), `Manuscript_mtab_etab.Rd` ([S148M](../SOURCES.md#s148m-norwegian-minute-records)), `S101B.zip` ([S101B](../SOURCES.md#s101b-buzz-tables)) and `clall.txt` (S429C). All five are checked by SHA-256. Needs NumPy and rdata, for the first command PyMuPDF too. The first command takes a minute and a half, the others a minute or less.
+Finds the marks of feeding that [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) lost and the short click lists of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), and writes repaired copies. `PLOTS.pdf` is Appendix B of [S300F](../SOURCES.md#s300f-norwegian-depth-plots). `$D` holds `Supplementary_data.Rdata` (S160W), `Manuscript_mtab_etab.Rd` ([S148M](../SOURCES.md#s148m-norwegian-minute-records)), `S101B.zip` ([S101B](../SOURCES.md#s101b-buzz-tables)) and `clall.txt` (S429C). All five are checked by SHA-256. Needs NumPy and rdata, for the first command PyMuPDF too. `holds.py` and `azores.py` need pandas, `ListOfTagsUsed.txt` (S429C) and `azores.tab`, the text export of [S340A](../SOURCES.md#s340a-azores-dive-segments). The first command takes a minute and a half, the others a minute or less.
 
 ```sh
 B=experiments/buzz-marks
@@ -61625,6 +61662,8 @@ python3 -I $B/plots.py repair "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/M
 python3 -I $B/lists.py compare "$D/clall.txt" "$D/S101B.zip" "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd"   # 13 of 40 lists are short, 27 are confirmed
 python3 -I $B/lists.py same "$D/clall.txt"                # every list with every other: 90.7% of the clicks of sw19_243a are on the list of sw19_241a
 python3 -I $B/lists.py clean "$D/clall.txt" "$D/cleaned"  # the archive without that list, without the 13 short ones, and of the 27 confirmed ones
+python3 -I $B/holds.py "$D/clall.txt" "$D/ListOfTagsUsed.txt" "$D/holds.csv"   # rapid runs hold less than 5% of the clicks in 88 of 118 lists, 10% or more in 29 (holds.txt)
+python3 -I $B/azores.py "$D/clall.txt" "$D/azores.tab" "$D/azores.csv"   # six lists hold 82 rapid runs where 845 buzzes were counted (azores.txt)
 python3 -I $B/reach.py BUZZ_pres $B/commands.csv          # 305 programs reach the marks, each has its row
 python3 -I $B/reach.py clall $B/commands.csv              # 547 programs reach the click archive, each has its row
 python3 -I $B/whole.py "$D"                                # T-2061 without the 13 short lists: p .075, .82 and .36
