@@ -6011,3 +6011,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @ormeilu · [#3380](https://github.com/DenisSergeevitch/whales2human/pull/3380) · No discovery changed. [A recent minute of clicks](theories/failed/descent-click-forecast.md) raised forecast error on both lists across reused descents. No Listener check passed.
 
+2026-12-26 · @ormeilu · [#3382](https://github.com/DenisSergeevitch/whales2human/pull/3382) · No discovery changed. [The coda forecast](experiments/stroke-turnover/README.md) lost under both readings on shared moments. This measurement audit on reused dates leaves the listener check and progress bar unchanged.
+
