@@ -22,7 +22,7 @@ Outputs: [pace and course](pace_callers.txt), [company](crowd_callers.txt).
 
 - **One pair** in the recording `AMAR510.20200408T040213Z` makes the change in the shared pace. Two callers, 101 degrees apart, click every 1.69 and 1.74 s, three times as slowly as the usual whale. Days on which both are far from the usual pace weigh more in our score. @codeproger has since measured them: [both make the double click](https://github.com/DenisSergeevitch/whales2human/pull/3654#issuecomment-8107813226), and they are two callers, not one and its echo. So our likest pair is no pair of whales.
 - **Their "body length" is none.** The 3.9 and 4.2 ms that we read as the spacing of pulses in these two is the gap between the two beats. That is why the test with body length taken out moves most.
-- **They are mostly alone.** 35 of the 42 have no other whale in the recording. So lone "whales" looked slow.
+- **They are mostly alone.** 35 of the 42 have no other track in the recording, 31 of the 36 at Virginia Canyons and 4 of the 6 elsewhere. The other five at Virginia Canyons are two in one recording and three in another. So lone "whales" looked slow. (An earlier version of [clicks and company](../../discoveries/crowd-pace.md) called all 36 lone. @DenisSergeevitch counted them and found the mistake.)
 
 ## What this does not show
 

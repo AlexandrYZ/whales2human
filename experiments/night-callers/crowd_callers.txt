@@ -1,5 +1,8 @@
 whales that click every 1.4 s or slower: {'hatAMAR381': 1, 'hatAMAR509': 1, 'wilAMAR379': 1, 'bleAMAR384': 1, 'bleAMAR705': 1, 'hatAMAR378': 1, 'vacAMAR510': 36}
 of these with no other in the recording: 35 of 42
+  at Virginia canyons: 31 of 36
+  elsewhere: 4 of 6
+Virginia canyons, slow ones that are not alone, tracks in their recording: [('AMAR510.20200404T072211Z', 2), ('AMAR510.20200404T072211Z', 2), ('AMAR510.20200408T040213Z', 3), ('AMAR510.20200408T040213Z', 3), ('AMAR510.20200408T040213Z', 3)]
 all, as published                                    -2.3% (-3.6 to -1.2), 8459 whales, 714 days
       only even tracks, as whale and as company      -2.6% (-4.0 to -1.3), 7193 whales, 694 days
 without slow ones                                    -2.1% (-3.4 to -1.0), 8417 whales, 699 days

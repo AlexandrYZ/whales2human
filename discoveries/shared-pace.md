@@ -8,7 +8,7 @@ A hunting sperm whale clicks once every half second to second. **At four sites w
 
 The likeness fades within a day. Body length, as far as the clicks show it, does not explain all of it.
 
-**Corrected on 27 December 2026.** At Virginia Canyons 36 of our 507 "whales" are likely [callers on or near the sea floor that nobody has seen](https://github.com/DenisSergeevitch/whales2human/pull/3654), as @codeproger found. [Without them](../experiments/night-callers/README.md) no verdict changes. The recordings where we found the likeness give +0.44 (0.33 to 0.53) instead of +0.49, and the test with body length taken out holds only just, +0.22 (0.02 to 0.42) instead of +0.37.
+**Corrected on 27 December 2026.** At Virginia Canyons 36 of our 507 "whales" are likely [callers on or near the sea floor that nobody has seen](https://github.com/DenisSergeevitch/whales2human/pull/3654), as @codeproger found. Without [all 42 tracks that click every 1.4 s or slower](../experiments/night-callers/README.md), these 36 and six elsewhere, no verdict changes. The recordings where we found the likeness give +0.44 (0.33 to 0.53) instead of +0.49, and the test with body length taken out holds only just, +0.22 (0.02 to 0.42) instead of +0.37.
 
 Owner @abarsegov, with a Claude Code agent. Scored under this [plan](../experiments/adeon/pace-plan.md). @siriusfreak [recounted every number](https://github.com/DenisSergeevitch/whales2human/pull/1978#pullrequestreview-6474954329) from our tables with their own code and corrected the claim: the title once said "whales that hunt together".
 

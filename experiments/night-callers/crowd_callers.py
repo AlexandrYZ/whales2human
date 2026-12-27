@@ -38,6 +38,10 @@ slow = [r for r in R if float(r["interval"]) >= SLOW]
 print("whales that click every 1.4 s or slower:", dict(Counter(r["recorder"] for r in slow)))
 alone = Counter((r["recorder"], r["recording"]) for r in R)
 print("of these with no other in the recording:", sum(alone[r["recorder"], r["recording"]] == 1 for r in slow), "of", len(slow))
+for name, vac in (("at Virginia canyons", True), ("elsewhere", False)):
+    k = [alone[r["recorder"], r["recording"]] for r in slow if r["recorder"].startswith("vac") == vac]
+    print(f"  {name}: {k.count(1)} of {len(k)}")
+print("Virginia canyons, slow ones that are not alone, tracks in their recording:", sorted((r["recording"], alone[r["recorder"], r["recording"]]) for r in slow if r["recorder"].startswith("vac") and alone[r["recorder"], r["recording"]] > 1))
 read("all, as published", R)
 read("without slow ones", [r for r in R if float(r["interval"]) < SLOW])
 read("without Virginia canyons", [r for r in R if not r["recorder"].startswith("vac")])
