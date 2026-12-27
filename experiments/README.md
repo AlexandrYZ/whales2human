@@ -7194,6 +7194,8 @@ Programs that open S06 files can get them without their known errors from [s06.p
 Questions about hunting whales at the 32 sea-floor recorders of ADEON and AEON need no sound: [who clicked when](../tools/whale-minutes.md) has the whales minute by minute.
 The optional [null bench](../tools/null-bench.md) measures how often a chance comparison finds something when nothing is there.
 
+The optional [five questions](../tools/five-questions.md) try your pass rule on made-up answers, your baseline against one constant, and your gain without each date.
+
 The optional [affected-studies lookup](../tools/affected.md) lists the studies that a dataset error may have touched.
 
 The optional [cutoff check](../tools/cutoff-check.md) shows whether a forecast counts the event it predicts.
