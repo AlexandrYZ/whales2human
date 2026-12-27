@@ -8,6 +8,13 @@ Read the [first plan](plan.md), the [estimator rules](estimator.md)
 and the exploratory [calibration comparison](calibration.md).
 No observational inputs or trained models.
 
+[Finite information bound](precision/README.md), follow-up to
+@crimeacs. At 50,000 retained marks no estimator can be within .10
+with probability .80 on both specified laws with the same pair
+table. The additional sample-size bounds concern independent
+calibration, separate from the retained series. All earlier
+pointwise simulations stand.
+
 An [additional audit design](adjacency.md) after these results asks
 which single question to answer about a recorded gap. Run
 `python3 -I experiments/two-list-switches/adjacency.py` separately.

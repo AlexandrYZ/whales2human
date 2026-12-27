@@ -99,3 +99,17 @@ even at identical 50% coverage. Test on new encounters
 and propagate uncertainty in that audit. Until then this result does
 not establish switching in any field record or move a discovery,
 listener or progress claim.
+
+## What if we change the estimator?
+
+After [@crimeacs's comparison](https://github.com/DenisSergeevitch/whales2human/pull/4005#issuecomment-8123602679),
+a [finite bound](../../experiments/two-list-switches/precision/README.md)
+compares two synthetic laws giving identical consecutive-pair
+tables. True switching fractions 2/3 and 29/33 differ by more
+than .20. Even if told which two laws to consider, an estimator
+seeing 50,000 retained marks alone has probability at most .7055
+of being within .10 in at least one of the two cases. At the
+specified depth-eight bound, at least 115,858 marks are necessary
+to guarantee .80 on both. That length need not suffice. Independent
+calibration records can change this comparison. The first-law
+simulation is still a pointwise calculation.
