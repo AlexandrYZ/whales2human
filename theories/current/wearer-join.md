@@ -245,8 +245,12 @@ with recent pooled activity. In a **post hoc comparison** under
 the same assumed one-second delay, we held weights and 1,304 starts
 fixed. Restoring only competing waits with an unreported wearer
 start changed the gain from +.00640 to −.02664 nats per start.
-Restoring all pending competitors gave −.02526. These tests cannot
-decide whether a listener reacts to an arrival.
+Restoring all pending competitors gave −.02526.
+[In a follow-up, @abarsegov reported](https://github.com/DenisSergeevitch/whales2human/pull/4040#issuecomment-8125551011)
+that varying only which waits remained pending on these same 1,304
+starts first reversed the gain near 375 ms, with two brief recoveries
+before it stayed negative from 378.1 ms through one second.
+These tests cannot decide whether a listener reacts to an arrival.
 
 ## Next decisive test
 

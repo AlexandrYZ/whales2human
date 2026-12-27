@@ -138,8 +138,11 @@ times D. Negative contributions remain in the sums.
 Using only earlier pairs to smooth hunter positions left most
 of the agreement intact in this reconstruction. The original
 120 have different track assignments and a different calibration.
-Their exact change is unknown. An exact replay still needs the
-[original inputs and agreement checks](../newcomer-cutoff/README.md#what-an-exact-replay-requires).
+[The original author, @abarsegov, reports](https://github.com/DenisSergeevitch/whales2human/pull/4040#issuecomment-8125244619)
+losing 3 of 120 forecasts after rebuilding from earlier clicks,
+versus 24 of 105 here. The reason for the difference is unknown.
+See the [original-track results](../../discoveries/newcomer-course.md#what-the-earlier-window-shows)
+and [requirements for independent replay](../newcomer-cutoff/README.md#what-an-exact-replay-requires).
 
 Even R retains the retrospective list of hunters, the 30 s
 survival rule, the separation test against B's fitted first 150 s

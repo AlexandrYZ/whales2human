@@ -10,8 +10,10 @@ using clicks on either side of each measurement.
 **Correct the availability claim.** [T-3175](../../discoveries/newcomer-course.md)
 fits hunter velocity to times before the newcomer first appears.
 A later click can change the position assigned to an earlier time.
-We reproduced that mechanism on artificial data. We have not
-established how much it changed the published velocities.
+We reproduced that mechanism on artificial data. In a subsequent
+[replay on the original tracks](https://github.com/DenisSergeevitch/whales2human/pull/4040#issuecomment-8125244619),
+@abarsegov reported that both planned verdicts held after rebuilding
+hunter tracks from earlier clicks alone.
 
 A [later reconstruction from individual detections](../newcomer-prefix/README.md)
 found changes in all 198 final windows and none of 110 earlier

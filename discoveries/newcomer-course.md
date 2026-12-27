@@ -170,8 +170,26 @@ do not guarantee earlier information. [Echo processing](../experiments/adeon/ech
 smooths bearings and elevations across 15 paired clicks and delays
 across five, then interpolates over gaps. Changing only later bearings
 in [an artificial track](../experiments/newcomer-cutoff/same_past.txt)
-changed the printed earlier speed. Its effect on the original 120
-velocities remains unknown.
+changed the printed earlier speed.
+
+**Both planned verdicts stand on the original recordings.**
+These results were [reported by the original author, @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4040#issuecomment-8125244619),
+who retained the original tracks and clicks. The newcomer shared
+the hunters' course. The test still ruled out an average approach
+towards them of 0.30 m/s or more.
+
+| Hunter estimates | Newcomers with estimates | Course slope (interval) | Error saved on all 120 |
+| --- | ---: | ---: | ---: |
+| As published | 120 | +0.94 (0.76 to 1.28) | 14.5% |
+| Later clicks removed before smoothing | 119 | +0.95 (0.76 to 1.28) | 14.5% |
+| Tracks built from earlier clicks only | 117 | +0.93 (0.72 to 1.28) | 13.9% |
+
+The author kept the 2018–2019 slope fixed for the error comparison
+and used zero velocity for missing forecasts. In the last row,
+speed towards the hunters was −0.06 m/s (widened interval −0.32
+to +0.16). The retrospective selection of whales, the newcomer's
+fitted bearing and the calibration of the array from the whole
+deployment still prevent a claim of a live forecast.
 
 The [paired audit](../experiments/newcomer-cutoff/README.md)
 reproduced +0.94 on all 120. For 68 newcomers on 14 dates we
@@ -189,32 +207,20 @@ The earlier association persists without it. Both windows use
 the original smoothed tracks. This supports a common direction
 among the selected tracks.
 
-A [separate reconstruction](../experiments/newcomer-prefix/README.md)
-used [T-2986](../tools/whale-minutes.md) detections in all 77 test
-recordings. Both the [vertical and the hydrophone arm lengths](../experiments/whale-minutes/place.py#L125-L198)
-were estimated across each deployment, including later recordings.
-This reconstruction gave 105 newcomers. Only 77 matched the original
-120 by rounded start and duration. On the same 103 scoreable
-occasions, removing later arrivals before smoothing changed the
-speed in all 198 final hunter windows and none of 110 earlier
-windows. Error saved against zero went from 13.90% to 13.38%
-(−0.52 points, run resampling range −0.80 to −0.03).
-[September](../experiments/newcomer-prefix/september.txt) supplied
-44 of 103 cases and 22% of the net saving after the cut.
-It also supplied 52% of the increase in error due to that cut.
+**Secondary check.** Our [separate reconstruction](../experiments/newcomer-prefix/README.md)
+used [T-2986](../tools/whale-minutes.md) detections from the same
+77 recordings, with [vertical and hydrophone arm lengths](../experiments/whale-minutes/place.py#L125-L198)
+estimated across each deployment. Removing later arrivals before
+smoothing reduced the saving from 13.90% to 13.38% on 103 matched
+cases. [September](../experiments/newcomer-prefix/september.txt)
+supplied 44 of 103 cases and 22% of the saving after the cut.
 
-Rebuilding hunter tracks from earlier detections **lost 24 of
-105 forecasts**. On the 81 complete cases the saving was 15.32%
-against 15.62% using their full tracks. September accounted for
-33 of the 81 and 30% of the net saving after rebuilding. Counting
-the missing forecasts as zero velocity in a post hoc check gave
-**12.08% saved on all 105, against 14.27% using full tracks**.
-Here each encounter's share of the saving is its weighted error
-reduction against zero divided by the total reduction, including
-losses.
-The course survives that check. The roster still depends on
-later observations, including the newcomer's fitted bearing.
-Availability at the first click and any role of listening remain open.
+Rebuilding from earlier detections lost **24 of 105** forecasts
+in our reconstruction and **3 of 120** in the author's replay.
+Only 77 of our 105 matched an original case by rounded start and
+duration. The reason for the difference in losses is unknown.
+With zero velocity for missing forecasts, our saving fell from
+14.27% to 12.08% on all 105. Neither analysis establishes that a whale followed a sound.
 
 ## Next test
 
