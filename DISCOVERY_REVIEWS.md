@@ -3432,6 +3432,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 in [#1073](https://github.com/DenisSergeevitch/whales2human/pull/1073). No discovery changed. [T-1073](theories/failed/click-accent.md) found a fragile within-coda association and no reliable timing cue.*
 
+*Reviewed 2026-12-23 on [#2325](https://github.com/DenisSergeevitch/whales2human/pull/2325). No discovery changed. [Ahead or behind](theories/failed/ahead-or-behind.md): of two hunting whales one ahead of the other, neither is shown to take up the click pace of its companion within three minutes, 0.00 (-0.06 to +0.06). Taking over 15% is excluded under the planned weighting only, not with every day alike. Nor does a newcomer clearly take up the pace of the whale heard first, +0.03 (-0.05 to +0.08). With a third season the dive test of @Anarh2404 ([#2295](https://github.com/DenisSergeevitch/whales2human/pull/2295)) goes from undetermined to not shown, +0.06 (-0.12 to +0.37), copying of half excluded. The progress bar is unchanged.*
+
 *Reviewed 2026-12-23 in [#2189](https://github.com/DenisSergeevitch/whales2human/pull/2189). No discovery changed. [T-2189](theories/current/id-arraycontrol.md) The peak advantage passed, but July 4 alone reached 82.353% after the peak.*
 
 *Reviewed 2026-12-24 in [#2583](https://github.com/DenisSergeevitch/whales2human/pull/2583) (@eugeneasib), revised after review. No discovery changed. [T-2583](theories/current/close-delay-pairs.md) Delay gave 22 correct, 9 tied and 1 wrong on 32 pairs. All nine ties were on 20 June. Nominal scores were 85.63% vs 70.00% for level across four dates (date sign-flip p = 0.25). Passing the plan required half credit for ties.*
