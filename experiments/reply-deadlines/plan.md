@@ -128,3 +128,15 @@ unknown because no continuous detection or listener assignment is assured.
 Replay with Python, NumPy and SciPy from the root using
 `python3 -I experiments/reply-deadlines/score.py D` where D has S19A and
 S06. Independently rebuild the disagreements and loss contrast.
+
+### Implementation note, 2026-12-27 before scoring
+
+The inventory includes nClicks 54 with only 40 ICI fields. Treat any
+unreconstructible row as invalid in step 1. In step 3 a start still
+counts and in the click audit use only available positive intervals up
+to the first missing or nonpositive one. Count B in X only in this Bout.
+Use the same [t−30,t) history validity check in the lead control.
+For a REC edge search the entire tag. In the deadline insertion test
+keep A and its timers fixed and insert an extra B onset. At a tie it
+must count for both timers. The 3 s comparison uses the R and H models'
+same X and adds 5 degrees for a 3 s miss. Use full-precision floats.
