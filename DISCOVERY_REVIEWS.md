@@ -50,6 +50,8 @@
 
 2026-12-26 · @loglapa · [#3509](https://github.com/DenisSergeevitch/whales2human/pull/3509) · No discovery changed. T-3509 · [Vertical travel](theories/failed/paired-travel.md) · No candidate passed timing rotations on three reused dates. No progress check changed.
 
+2026-12-26 · @crimeacs · [#3770](https://github.com/DenisSergeevitch/whales2human/pull/3770) · No discovery changed and the progress bar is unchanged. [T-3770 · Click by click](theories/failed/click-by-click.md) finds no following of the other whale's later gaps on 202 gaps of other days than [T-2332](theories/failed/tempo-news.md) used. Following of .2 or less is not excluded. How much of the shared tempo is the dive stays undecided.
+
 2026-12-27 · @ormeilu · [#3714](https://github.com/DenisSergeevitch/whales2human/pull/3714) · No discovery changed. [T01 · Time to the top metre](theories/failed/ascent-clock.md) increased error and all four unflagged adjustments referred to one visit on one spent date. No Listener check passed.
 
 2026-12-26 · @AlexandrYZ · [#3374](https://github.com/DenisSergeevitch/whales2human/pull/3374) · No discovery changed. [T-3374](theories/failed/monterey-ping.md) found one click mark at 596 scheduled pulses in largely quiet recordings. This detector check leaves the busy-minute question open.
@@ -6687,7 +6689,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
 2026-12-25 · @kviz781 · [#2972](https://github.com/DenisSergeevitch/whales2human/pull/2972) · No discovery changed and the progress bar is unchanged. [T-2972](theories/current/s429c-ascent-descent-click-jitter.md) finds `TRANSIT_JITTER_ASYMMETRIC` across 107 listed `S429C` tags on 83 recording days (602 dives): ascending transit clicks show higher consecutive-triple relative jitter than descending clicks (`+0.1014` SD, `p_tag = 0.0045`, `6/7` regions; `G1` mid-water `+0.1372`, `G2` `MAD` `+0.3416`, `95/107` pos); after-score (frozen eligibility) `P1` misses `0.01` by day (`+0.0953`, `p = 0.0126`, `G1` `82` d / `G2` `83` d hold), seconds-scale `SD` reverses (`-0.1203`), and pace-matched `SD` stays positive (`+0.3333`). Stage 3 single-whale test; no listener claim.
-
 
 2026-12-27 · @loglapa · [#3676](https://github.com/DenisSergeevitch/whales2human/pull/3676) · No discovery changed. [Ascent loss](theories/failed/ascent-loss.md) shows that the apparent ascent gain in #3636 disappears under absolute loss.
 2026-12-27 · @loglapa · [#3688](https://github.com/DenisSergeevitch/whales2human/pull/3688) · No discovery changed. T-3688 · [One depth path](theories/failed/path-check.md) retained a gain on reused dates without changing the negative verdict of #3636.
