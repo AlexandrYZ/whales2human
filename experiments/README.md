@@ -5970,6 +5970,18 @@ python3 -IB experiments/dip-lag/run.py "$D"
 python3 -IB experiments/dip-lag/check.py "$D"
 ```
 
+## T-3799 · How much of a turn do two sensors determine?
+
+[Result](../theories/current/magnetic-twist.md) · [Plan](magnetic-twist/plan.md) · [Proof](magnetic-twist/geometry.md) · [Input and replay guide](magnetic-twist/README.md).
+Use NumPy and SciPy. D holds s.csv from S19A and the S06 folder in the T-429 manifest.
+Expect 87 of 456 comparisons reversible at 0.010 g.
+
+```sh
+python3 -I experiments/magnetic-twist/example.py
+python3 -I experiments/magnetic-twist/score.py "$D"
+python3 -I experiments/magnetic-twist/check.py "$D"
+```
+
 ## Complementary rhythms
 
 [T02 · #1253](../theories/failed/complementary.md) · [Plan and diagnostic](complementary/plan.md).
