@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4082 · Final single-step contrast ln(ICI_m / ICI_{m-1}) in regular (even) codas across three oceans](cross-ocean-coda-penultimate-vs-final-ici.md) | Three-ocean `P1`: S02: +0.0389 (p=0.0008), S782M: +0.1352 (p=0.5000), S01: -0.0081 (p=0.3877) (`NOT_SUPPORTED` under three-ocean `p < 0.01` gate across `P1`/`G1`/`G2`). | Final-step contours differ by regional dialect (`T-3513`), and `S01`/`S02`/`S782M` pool multiple unlocalized callers per day. Next: Compare single-caller final-step contours within matched coda types across dialects on new deployments. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |

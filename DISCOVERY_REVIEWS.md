@@ -6654,3 +6654,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
+
+2026-12-27 · @kviz781 · [#4082](https://github.com/DenisSergeevitch/whales2human/pull/4082) · No discovery changed and the progress bar is unchanged. [T-4082 · Final single-step contrast ln(ICI_m / ICI_{m-1}) in regular (even) codas across three oceans](theories/failed/cross-ocean-coda-penultimate-vs-final-ici.md): `NOT_SUPPORTED` (S02: +0.0389 (p=0.0008), S782M: +0.1352 (p=0.5000), S01: -0.0081 (p=0.3877); stdlib `check.py` max diff `6.939e-18`). Reused `S02`/`S782M`/`S01`/`S19A`; Stage 2, zero listener claim.
