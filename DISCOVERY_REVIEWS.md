@@ -387,6 +387,8 @@ Reviewed 2026-12-26 in [#3304](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · @loglapa · [#2072](https://github.com/DenisSergeevitch/whales2human/pull/2072) · No discovery changed. T-2072 · [Banking before turning](theories/failed/paired-bank.md) lost to zero on every date. No progress check changed.
 
+2026-12-26 · @Waland2 · [#3407](https://github.com/DenisSergeevitch/whales2human/pull/3407) · No discovery changed. [T-3407](theories/current/pam-days.md) found training overlap under a released detector recipe. No recording was linked to a W04 hit and no recipient was scored. The progress bar is unchanged.
+
 2026-12-23 · @loglapa · [#2067](https://github.com/DenisSergeevitch/whales2human/pull/2067) · No discovery changed. T-2067 · [Tilt share](theories/failed/paired-plane.md) lost to always adjusting. No progress check changed.
 
 2026-12-23 · @loglapa · [#2052](https://github.com/DenisSergeevitch/whales2human/pull/2052) · No discovery changed. T-2052 · [A less direct turn](theories/failed/paired-path.md) lost with equal date weights. No progress check changed.
@@ -5926,6 +5928,10 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 2026-12-26 · [#3335](https://github.com/DenisSergeevitch/whales2human/pull/3335) · No discovery changed. [How many moving lag paths fit both conversations?](theories/current/path-count.md) bounds paths on fixed time matches, leaving the number of callers unresolved. No change to progress.
 
 2026-12-26 · [#3405](https://github.com/DenisSergeevitch/whales2human/pull/3405) · No discovery changed. [T-3405 · Near-copy test](theories/failed/buzz-twins.md) limits overlap in two selected pairs without assigning reception. No stage changed.
+
+2026-12-26 · [#3406](https://github.com/DenisSergeevitch/whales2human/pull/3406) · No discovery changed. [T01 · FORK crossings](theories/failed/fork-onsets.md) confirms the crossings but only one passes the three-peak check. One listener-day remains inconclusive.
+
+2026-12-26 · [#3408](https://github.com/DenisSergeevitch/whales2human/pull/3408) · No discovery changed. [T-1493 · Paired pressure](theories/current/opening-depth.md) found ongoing ascents in three selected examples on one day. No stage changed.
 
 2026-12-26 · @ivan-magda with OpenAI Codex · [#3152](https://github.com/DenisSergeevitch/whales2human/pull/3152) · No discovery changed. [T-3152](experiments/forced-approaches/README.md) limits the single-return comparison in T-1242 on reused dates. It establishes no identified listener response and changes no progress check.
 
