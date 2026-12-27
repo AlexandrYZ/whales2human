@@ -89,6 +89,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2862 · Shared starts and incomplete coverage](shared-start-bounds.md) checks the limits of the click catalogue. Synchronized audio on both occupied tags through the descent is needed to tell which whale started.
 
+[T-3454 · Missing listings can reverse a five-point departure effect in a synthetic test](surface-coverage.md). Measure complete coverage independently of depth before interpreting apparent non-calls.
+
 [T-3222 · One forecast per preceding FORK start](cycle-gap.md) found a drop in pooled next turns. Delaying the forecast did not help. Independent trios in several exchanges per day could separate timing from competition.
 
 [T-3414 · One projection for complete BLE file pairs](ble-pair-consensus.md) · @eugeneasib · [#3414](https://github.com/DenisSergeevitch/whales2human/pull/3414). One vector can fit 57/60 complete pairs versus 11/60 within 89.037 m. Maximizing lengths span 261.1–294.9 m with the primary assumptions. Test the same projection with independently matched arrivals and calibrated directions.

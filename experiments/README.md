@@ -98,6 +98,9 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 [T-3376 · Energy bin alignment](../theories/current/bin-origin.md#replay) · [Plan](bin-origin/plan.md) · [Results](bin-origin/results.txt). Run `python3 -I experiments/bin-origin/report.py` with NumPy. Expect 222 versus zero changed placements and +11.1062 points.
 ## Fifth-click ending from four-gap share order
 
+
+[T-3454 · Missing listings can reverse a five-point departure effect in a synthetic test](surface-coverage/README.md) · [Plan](surface-coverage/plan.md) · [Output](surface-coverage/result.txt). A simulated five-point fall in probability in every depth class becomes a 4.58-point increase with the T-1487 coverage pattern versus a 2.69-point fall with uniform losses.
+
 [T-2990 result](../theories/failed/fifth-click-ending.md) · [Frozen plan](fifth-click-ending/plan.md) · [Blind design check](fifth-click-ending/design.json) · [124-group summary](fifth-click-ending/groups.csv)
 
 Place `rsos211737_si_002.xlsx` ([S28V](../SOURCES.md#s28v-caribbean-repertoires)), `s782m_codas.csv` ([S782M](../SOURCES.md#s782m-mediterranean-dialects)), and `codasp.galapagos.20260423.csv` ([S03](../SOURCES.md#s03-galapagos-codas)) in external directory `$D` outside the repository checkout; SHA-256 checksums in [fifth-click-ending.sha256](fifth-click-ending/fifth-click-ending.sha256) are verified automatically before scoring. Python 3.11+ standard library (optional int64 NumPy acceleration verified bit-identical in `--self-test`; `recount.py` is pure stdlib using `xml.sax` and `fractions.Fraction`).

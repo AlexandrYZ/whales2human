@@ -249,6 +249,8 @@ Reviewed 2026-12-26 in [#3293](https://github.com/DenisSergeevitch/whales2human/
 
 
 
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3454](https://github.com/DenisSergeevitch/whales2human/pull/3454) · No discovery changed. [T-3454](experiments/surface-coverage/README.md) Only synthetic departures are tested. The published shallow coverage margins do not establish a reaction.
+
 2026-12-26 · [#3237](https://github.com/DenisSergeevitch/whales2human/pull/3237) · No discovery changed. [First or returning third number](theories/current/first-or-back.md) found no gain over the short rule on FORK. One decision elsewhere supplies the full advantage in two blocks from one date. No independent trio verification or progress change.
 
 *Reviewed 2026-12-24 in [#2498](https://github.com/DenisSergeevitch/whales2human/pull/2498). No discovery changed and the progress bar is unchanged. [The beat of resting humpbacks](theories/current/hump-heart.md): a planned prediction about the heartbeat of [T-1773](theories/current/sleeping-heart.md) held in another kind of whale. No call between whales.*
