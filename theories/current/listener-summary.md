@@ -58,6 +58,8 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 [Forward pace follow-up](../failed/forward-pace-file-coverage.md). The published recording manifests attest a file start in 37 of 45 forecast windows with no later pace row. Sampled files alone cannot show whether the proposed listener continued hunting.
 
+**26 December.** [T-3333](../failed/pace-coverage.md) found that even perfect forecasts on all 165 checks could not outweigh the worst case for the 221 gaps. A second reading supplied four candidate checks. Both new wins came from one follow-up file. The test leaves open a small contribution from another whale.
+
 
 ## How much a "no" is worth
 
