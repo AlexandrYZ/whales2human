@@ -54,7 +54,7 @@ Prioritize (1) the 1991 tape 91003/transponder join, since it is the only new le
 
 ## Update, 27 December 2026: Galápagos dropped, one weak lead added
 
-@codeproger with Claude Code · [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012) · Texts and file lists only. In review, the header and three rows of one BOMBYX table were read to learn its columns. Nothing was counted from it. No recording, film or plot was opened, and no outcome was seen.
+@codeproger with Claude Code · [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012) · Texts and file lists only. In review, the header and three rows of one BOMBYX table were read to learn its columns. Nothing was counted from it. No recording or film was opened. Sound plots of Ocean Networks Canada loaded by themselves beside a file list; nothing was read from them. No outcome was seen.
 
 **Galápagos 2023 is no longer a priority.** It stood second here for film with sound that shows who called. The author of the season's thesis says there is none: "while we collected acoustic recordings along with drone footage, our recording system was not set to distinguish between individuals" ([Eguiguren 2026](https://hdl.handle.net/10222/86515), p. 196, PDF p. 222). The sentence is about the data of the whole thesis, which names one system only, a towed hydrophone with two elements (p. 116). Telling individuals apart in the film "was not feasible for me in most cases" (p. 195). [Credit](../../SOURCES.md#s-gal23-galapagos-thesis).
 
@@ -77,8 +77,9 @@ Prioritize (1) the 1991 tape 91003/transponder join, since it is the only new le
 - NOAA sound archive: `aeon`, `mbarc_flip`, `dclde` 2005, 2013 and 2027, `listen`, `swfsc/audio/sbplayback`. Also the KM3NeT data portal.
 - ALOHA, off Hawaii: no. It has [two hydrophones, 1 m apart](https://doi.org/10.1121/1.4755024) (as of 2012).
 - LoVe, off Norway: unknown, unlikely. Its hydrophones stand on [separate stations across the shelf and slope](https://doi.org/10.1121/1.5136604). We found no work that follows one whale across them.
+- Ocean Networks Canada, off Vancouver Island: **possible lead**. It has a box of four hydrophones at each of four stations, and its [portal](https://data.oceannetworks.ca/SearchHydrophoneData) lists sound files from all four at once, without pauses, on the two days we looked at (15 November 2025 and 27 December 2026, until 14:45 UTC). Its own data are [CC BY 4.0](https://www.oceannetworks.ca/data/data-policy/). Whether two sperm whales are ever heard there at once is unknown, and a silent listener would stay unseen.
 
-**Not checked:** Ocean Networks Canada, sabiod.lis-lab.fr (no answer), most other folders of cian.lis-lab.fr. Its `CODAS` folder refuses access.
+**Not checked:** sabiod.lis-lab.fr (no answer), most other folders of cian.lis-lab.fr. Its `CODAS` folder refuses access.
 
 ## Added lead: Galápagos 2023 group-follow aerial recordings
 
