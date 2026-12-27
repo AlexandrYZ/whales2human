@@ -6730,3 +6730,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @weals-theater · [#3780](https://github.com/DenisSergeevitch/whales2human/pull/3780) · [T-3780](experiments/spacing-depth/README.md) qualifies one [side comparison in T-1978](discoveries/shared-pace.md#is-it-size). Although 93 of 595 joins have a directional conflict, every reordering of the same depths within recordings gives a negative pooled correlation. Individual matches remain unresolved. The main shared-pace findings and progress stand.
 
+2026-12-28 · @weals-theater · [#4224](https://github.com/DenisSergeevitch/whales2human/pull/4224) · [T-4224](experiments/slot-coverage/README.md) · No discovery changed. The six qualified marks cannot force clustered omissions on the tested gaps. One possible block join depends on clock continuity across files. These reused recordings cannot bound shared misses or establish a response.
