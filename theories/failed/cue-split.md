@@ -40,6 +40,11 @@ the speed forecast already made zero error. All three dates were used
 previously. The omission removes a test score only. That case can still
 enter training or supply borrowed timing.
 
+In a post hoc comparison, [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3764#issuecomment-8122931762)
+reported that 115 of the 133 supported components with a combined
+advantage at least as large as rule 2729’s passed both checks.
+Passing both was therefore common in this group.
+
 ## Counterexample
 
 The table gives the benefit of restoring just the current call under
