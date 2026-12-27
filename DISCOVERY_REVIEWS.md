@@ -6045,3 +6045,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
+2026-12-27 · @ormeilu · [#3721](https://github.com/DenisSergeevitch/whales2human/pull/3721) · No discovery changed. [T-2251](experiments/roll-return/README.md) had one matched pair following recent wearer calls on both sides. The same forecast gain occurred before the marks. No new encounter or Listener check.
