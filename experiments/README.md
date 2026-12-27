@@ -6220,6 +6220,10 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2248 · Removing windows with extra worksheet marks did not restore peak recovery](id-markcompetition.md)
 
+[T-2262 · The largest height gap often recovered the count but overcounted Remote](id-gapcount.md)
+
+[T-2268 · A half-second shift changed recovery of 530 Remote and 152 S04 marks](id-gridphase.md)
+
 [T-2196 · Waiting for an eighth mark to check a partition](id-trackrepeat.md)
 
 [T-2201 · Disjoint alert review on the March tag recording](id-runtransfer.md)
