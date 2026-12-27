@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4083 · Interior interval-to-interval step drift in regular (even) codas across three oceans](cross-ocean-coda-interior-step-asymmetry.md) | Three-ocean `P1`: S02: -0.0055 (p=0.4754), S782M: +0.1039 (p=0.5000), S01: -0.1506 (p=0.0001) (`NOT_SUPPORTED` under three-ocean `p < 0.01` gate across `P1`/`G1`/`G2`). | Requires `m >= 4` (`>= 5` clicks) so shorter codas are excluded, and `S01`/`S02`/`S782M` pool multiple unlocalized callers per day. Next: Test interior step drift within single localized callers on `>= 6`-click regular codas across multiple oceans. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
