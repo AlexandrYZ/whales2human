@@ -58469,6 +58469,7 @@ python3 -I $E/more.py $D your-work-folder # 45 minutes, more.txt: other lists, l
 python3 -I $E/unseen.py rehearse $D      # a minute, unseen.txt: the moments that somebody had looked at apart from the others
 python3 -I $E/aside.py planted $D        # half a minute, the first part of aside.txt: silent, or gone to the side?
 python3 -I $E/aside.py rehearse $D       # two minutes, its second part
+python3 -I $E/neighbour.py $D            # half a minute, neighbour.txt: can a neighbour's clicks fill a real pause?
 ```
 
 Expect `Moved moments only. 129 recordings, 445 rows, 27 encounters`. No manual step. `answer.py list` makes the rows with a slow end again and `rows.py` adds those found without asking for a rhythm. The lists that they need are named in [inputs.csv](coda-answer/inputs.csv), with [seconds.csv](coda-answer/seconds.csv).
