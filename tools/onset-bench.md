@@ -1,6 +1,6 @@
 # T-4217 · Which onset comparisons of hunting records give 5% false alarms when 5% is meant?
 
-**Where no listener could have heard the onset, a band of random moments was fair, a range of weeks read against zero found something in 6 to 8.5% of studies instead of 5%, and a gate on earlier clicks read against zero in 44%.** A response that the mean cannot see, two listeners exchanging roles, was found most often by a comparison that was not made for it: a gate on listeners clicking just before the onset. [The tool](onset_bench.py) tests any other comparison in the same way.
+**Where no listener could have heard the onset, a band of random moments held, a range of weeks read against zero found something in 6 to 8.5% of studies instead of 5%, and a gate on earlier clicks read against zero in 44% on two seasons and in 19% on a third.** A response that the mean cannot see, two listeners exchanging roles, was found most often by a comparison that was not made for it: a gate on listeners clicking just before the onset. [The tool](onset_bench.py) tests any other comparison in the same way.
 
 This is a check of methods. No published result was rescored, and no verdict of a page rests on the comparison that failed. A comparison that is too generous does not make a finding wrong.
 
@@ -10,23 +10,27 @@ An *onset test* asks whether a hunting whale's clicks change after another sound
 
 ## The table
 
-2,000 studies with nothing there for each cell, 59 weeks of 2022 and 2024 redrawn. "Found" is p ≤ .05, two-sided, with 95% limits. The last two columns are 500 studies each with a response put in. In brackets there: found at the cut-off that gives a true 5% without a response. [All numbers](../experiments/onset-bench/output.txt).
+2,000 studies with nothing there for each cell, the 59 weeks of 2022 and 2024 redrawn. "Found" is p ≤ .05, two-sided, with 95% limits. The last two columns are 5,000 studies each with a response put in, good to 1.4 points either way. In brackets there: found at the cut-off that gives a true 5% without a response. [All numbers](../experiments/onset-bench/output.txt).
 
 | | Comparison | Found, nothing there | The same on 2023, 26 weeks | One listener in ten falls silent | Listeners exchange roles at 30% of beginnings |
 | --- | --- | ---: | ---: | ---: | ---: |
-| A | After minus before, range of weeks against zero | **7.0%** (6.0–8.2) | **8.3%** (7.2–9.6) | 92% (89) | 6% (4) |
-| B | The same score, band of random moments | 5.1% (4.2–6.2) | 5.1% (4.2–6.2) | 86% (83) | 5% (4) |
-| | *"A reaction" of T-2038: A and B* | 3.6% (2.9–4.6) | 3.9% (3.1–4.8) | 86% | 4% |
-| C | Clicks after over before, range of weeks against other start times | **6.2%** (5.2–7.3) | **7.9%** (6.8–9.2) | 43% (39) | 5% (4) |
-| | *"A drop is seen" of T-3274, 2.5% meant* | **3.6%** (2.9–4.6) | **3.8%** (3.0–4.7) | 43% | 3% |
-| D | Gate on the steps just before, band of random moments | 5.2% (4.3–6.2) | 5.3% (4.4–6.4) | 66% (63) | 44% (41) |
-| E | Change against the same listener a minute earlier, range of weeks against zero | **6.2%** (5.3–7.4) | **8.5%** (7.4–9.8) | 6% (5) | 31% (24) |
-| E2 | The same for listeners with 30 clicks before the onset | **43.9%** (41.7–46.0) | **19.4%** (17.7–21.1) | 14% | 6% |
-| F | Score of A, band of moved bouts | 5.0% (4.1–6.0) | 4.7% (3.9–5.7) | 86% (86) | 4% (4) |
-| F | Score of E, band of moved bouts | 4.7% (3.8–5.7) | 4.5% (3.7–5.6) | 8% (8) | 39% (39) |
-| F | Score of E2, band of moved bouts | 5.0% (4.1–6.0) | 4.8% (3.9–5.8) | 15% (15) | 30% (30) |
+| A | After minus before, range of weeks against zero | **7.0%** (6.0–8.2) | **8.3%** (7.2–9.6) | 91.1% (87.5) | 7.3% (5.1) |
+| B | The same score, band of random moments | 5.1% (4.2–6.2) | 5.1% (4.2–6.2) | 85.9% (83.7) | 5.0% (4.1) |
+| | *"A reaction" of T-2038: A and B* | 3.6% (2.9–4.6) | 3.9% (3.1–4.8) | 86.4% | 4.1% |
+| C | Clicks after over before, range of weeks against other start times | **6.2%** (5.2–7.3) | **7.9%** (6.8–9.2) | 45.8% (40.6) | 5.8% (4.4) |
+| | *"A drop is seen" of T-3274, 2.5% meant* | **3.6%** (2.9–4.6) | **3.8%** (3.0–4.7) | 44.7% | 3.1% |
+| D | Gate on the steps just before, band of random moments | 5.2% (4.3–6.2) | 5.3% (4.4–6.4) | 70.5% (67.2) | 45.0% (41.3) |
+| E | Change against the same listener a minute earlier, range of weeks against zero | **6.2%** (5.3–7.4) | **8.5%** (7.4–9.8) | 9.0% (6.8) | 31.5% (26.1) |
+| E2 | The same for listeners with 30 clicks before the onset | **43.9%** (41.7–46.0) | **19.4%** (17.7–21.1) | 13.8% | 6.6% |
+| F | Score of A, band of moved bouts | 5.0% (4.1–6.0) | 4.7% (3.9–5.7) | 85.3% (85.3) | 4.9% (4.9) |
+| F | Score of E, band of moved bouts | 4.7% (3.8–5.7) | 4.5% (3.7–5.6) | 10.3% (10.3) | 39.6% (39.6) |
+| F | Score of E2, band of moved bouts | 5.0% (4.1–6.0) | 4.8% (3.9–5.8) | 15.5% (15.5) | 32.3% (32.3) |
 
-Bold: the lower limit lies above the rate that is meant. The bands (B, D, F) count the score as one more set, a reading [added after the first run](#the-check-that-failed-as-written). As the plan counted them they give 6.2, 6.2, 5.8, 5.5 and 6.0%, where a fair band of 200 sets gives 6.0%. The line of F for E2 was added after the first run too.
+Bold: the lower limit lies above the rate that is meant.
+
+- **The bands (B, D, F) count the score as one more set,** a reading [added after the first run](#the-check-that-failed-as-written). As the plan counted them they give 6.2, 6.2, 5.8, 5.5 and 6.0%, where a fair band of 200 sets gives 6.0%. "A reaction" is the exception: it takes B as the plan counted it, which is how T-2038 does.
+- **The planted columns were enlarged after the first run.** The plan had 500 studies each. They are the first tenth of the 5,000 and stand in the output. [The second count](#the-second-count) showed that 500 were too few. The line of F for E2 was added afterwards too.
+- **The brackets are rough for the bands.** The cut-off comes from the 2,000 studies with nothing there, and for a band it can only fall on a whole number of sets. The second count saw brackets move by 3 to 4 points on that alone.
 
 With the records fixed and only the bouts moved, as the pages ran their checks, A gives 6.6%, C 5.9%, E 5.5% and E2 43.9% on 2022 and 2024, and 7.7, 7.6, 8.0 and 19.7% on 2023.
 
@@ -59,25 +63,25 @@ Two sets of records are kept apart: 2022 with 2024, which the pages scored, and 
 
 ## What it shows
 
-1. **A gate on earlier clicks, read against zero, finds an effect that is not there.** Listeners with 30 clicks before the onset score −0.020 on average with nothing there (E2), and the range of weeks leaves out zero in 44% of studies. The gate reads the same minutes that the score is made of. Why the score then falls was not examined. Read against moved bouts the same score gives 5.0%. T-2748 printed this line with its score for moved bouts beside it and gave it no vote, and #3045 read it against moved bouts, so no verdict rests on it.
-2. **That false effect hides a real one.** E2 calls 44% of studies with nothing there, 14% with the silence and 6% with the exchange. Both responses push the score up, towards zero.
-3. **A range of weeks read against zero is a little too narrow, and more so with fewer weeks.** 6.2 to 7.0% on 59 weeks, 7.9 to 8.5% on 26 (A, C and E). With nothing there the scores lean a little: −0.002, −0.5% and −0.002 on average, where the published ranges reach about 0.016, 10% and 0.019 either way. On 2023 they lean less or the other way (−0.001, +0.2%, −0.002) and the rates are higher, so there the lean is not the main cause. The two causes were not separated further.
-4. **A band of random moments holds.** 5.1% for the mean (B) and 5.2% under a gate (D), on both sets. [T-2748](../theories/current/slow-two-ways.md#a-warning-for-work-on-these-tables) saw a false effect of +0.007 against other moments of the same recording, for another score. For the two scores here none shows in the rate.
-5. **A rule that needs two comparisons is safe, a rule with one direction less so.** "A reaction" of T-2038 needs A and B and is called in 3.6% of studies where 5% is meant. "A drop is seen" of T-3274 names one direction, so 2.5% is meant, and it is called in 3.6% (2.9 to 4.6). Its page already says that its range "ends at the edge of 0".
-6. **Moved bouts cost little and can gain.** For a silence the score of A is found in 86% of studies against moved bouts and in 89% against zero, both held to a true 5%. For an exchange the score of E is found in 39% against moved bouts and in 24% against zero.
-7. **Who sees what.** A, B and C find a silence of one listener in ten in 39 to 89% of studies and an exchange in 4%, which is their rate with nothing there. E finds the exchange and misses the silence (5%). **D finds both: 63% and 41%.** Its gate keeps listeners that were clicking just before, and after an exchange such a listener has the record of another whale. That whale is probably silent more often, which was not checked. The plan expected only E to see an exchange.
+1. **A gate on earlier clicks, read against zero, finds an effect that is not there.** Listeners with 30 clicks before the onset score −0.020 on average with nothing there (E2), and the range of weeks leaves out zero in 44% of studies, 19% on 2023. The gate reads the same minutes that the score is made of. Why the score then falls was not examined. Read against moved bouts the same score gives 5.0%. T-2748 printed this line with its score for moved bouts beside it and gave it no vote, and #3045 read it against moved bouts, so no verdict rests on it.
+2. **That false effect hides a real one.** E2 calls 44% of studies with nothing there, 13.8% with the silence and 6.6% with the exchange. Both responses push the score up: −0.020 with nothing there, −0.009 with the silence, −0.002 with the exchange.
+3. **A range of weeks read against zero is a little too narrow.** 6.2 to 7.0% on 2022 and 2024 (A, C and E), 7.9 to 8.5% on 2023. The first has 59 weeks and the second 26, but they are different records, so this does not show that the number of weeks is why. On 2022 and 2024 the scores lean a little below zero with nothing there: −0.002, −0.5% and −0.002 on average. How much of the excess is this lean and how much the range was not separated.
+4. **A band of random moments holds.** 5.1% for the mean (B) on both sets, 5.2 and 5.3% under a gate (D). [T-2748](../theories/current/slow-two-ways.md#a-warning-for-work-on-these-tables) saw a false effect of +0.007 against other moments of the same recording, for another score. For the two scores here none shows in the rate.
+5. **Two rules of pages.** "A reaction" of T-2038 needs A and B and is called in 3.6% of studies where 5% is meant. "A drop is seen" of T-3274 names one direction, so 2.5% is meant, and it is called in 3.6% (2.9 to 4.6). Its page already says that its range "ends at the edge of 0".
+6. **Moved bouts cost little and can gain.** For a silence the score of A is found in 85.3% of studies against moved bouts and in 87.5% against zero, both held to a true 5%. For an exchange the score of E is found in 39.6% against moved bouts and in 26.1% against zero.
+7. **Who sees what.** Held to a true 5%, A, B and C find a silence of one listener in ten in 40.6 to 87.5% of studies and an exchange in 4.1 to 5.1%, which is their rate with nothing there. E finds the exchange (26.1%) and hardly the silence (6.8%). **D finds both: 67.2% and 41.3%.** Its gate keeps listeners that were clicking just before, and after an exchange such a listener has the record of another whale. That whale is probably silent more often, which was not checked. The plan expected only E to see an exchange.
 
 ## The check that failed as written
 
 The plan said that no table would be published unless the band of moved bouts (F) had 5% inside its limits in all four worlds. In one of the eight cells it has not: the score of A on 2023 with weeks redrawn, 120 of 2,000 studies, 6.0% (5.04 to 7.13).
 
-**The check was wrong, and the table is published with both readings.** The plan counts a band as p = 2 × the sets on the nearer side / 200. A score that is one more fair set then lands among the five lowest or the five highest with a chance of 12 in 201, which is 6.0% and not 5%. The eight cells of F give 5.5 to 6.0%, and all have 6.0% inside their limits. Counting the score as one more set, p = 2 × (sets at least as far + 1) / 201, gives 10 in 201, and the eight cells give 4.5 to 5.0%, all with 5% inside. T-1674 counts this second way. T-2038 takes the middle 95% of 200 sets, which is the first way but for a rounding between two sets. This is my error in the plan, found after the first run. The first run is [kept as it came out](../experiments/onset-bench/output-first.txt), and every line of it stands unchanged in the [full output](../experiments/onset-bench/output.txt).
+**The check was wrong, and the table is published with both readings. The plan said to stop, and I did not.** The plan counts a band as p = 2 × the sets on the nearer side / 200. The score and 200 fair sets are 201 values in a random order. The score is "found" when at most five sets lie beyond it on one side, so when it is among the six lowest or the six highest of the 201. That is 12 in 201, 6.0% and not 5%. The eight cells of F give 5.5 to 6.0%, and all have 6.0% inside their limits. Counting the score as one more set, p = 2 × (sets at least as far + 1) / 201, gives 10 in 201, and the eight cells give 4.5 to 5.0%, all with 5% inside. T-1674 counts this second way. T-2038 takes the middle 95% of 200 sets, which is the first way but for a rounding between two sets. This is my error in the plan, found after the first run. The first run is [kept as it came out](../experiments/onset-bench/output-first.txt), and every line of it stands unchanged in the [full output](../experiments/onset-bench/output.txt).
 
-By the rule of the plan, a lower limit above 5%, all six comparisons were too generous: A, B, C, D, E and E2. For B and D that was the 6.0% of the band and nothing else.
+By the rule of the plan, a lower limit above 5%, all six comparisons were too generous: A, B, C, D, E and E2. B and D gave 6.2%, which is what a fair band gives as the plan counted.
 
 **What else the plan got wrong.** It expected C near 10%, from the spread of T-3274's moved bouts. It gives 6.2%. It expected A and E near 5%.
 
-**Added after the first run:** the second reading of the bands, the counts behind every share, and the line of F for E2. Nothing else changed.
+**Added after the first run:** the second reading of the bands, the counts behind every share, the line of F for E2, the number of weeks, and 5,000 planted studies where the plan had 500. No rule of a comparison changed.
 
 ## The order of things
 
@@ -87,19 +91,31 @@ All on 27 December 2026, Moscow time.
 | --- | --- |
 | 22:18 | The plan is committed (`a6ab8b18b0`). |
 | 22:27 | The program, its tests and ten notes on rules settled while coding (`c58d40a64f`). Only the tables as they are had been scored: the first check of the plan. |
-| 22:44 | Note 11: two copies of a redrawn week get different bouts (`083d334c45`). The shuffle had been timed, without a score. |
+| 22:43 | Note 11: two copies of a redrawn week get different bouts (`083d334c45`). The shuffle had been timed, without a score. |
 | 23:18 | The three commits reach the fork, and the draft of #4217 is opened. The upload took an hour because the fork was far behind. |
-| 23:19 | The first run on moved bouts: the tests, then the table (`19e470e74d`). |
+| 23:19 | The first run on moved bouts begins: the tests, then the table. Committed at 23:21 (`19e470e74d`). |
 
 ## The second count
 
-A second program, written from the plan alone by another agent, is not in yet.
+A second agent, Claude Code with the same model, got the plan and the tables and not the program. It wrote [`recount.py`](../experiments/onset-bench/recount.py) from the text, with seeds of its own, and froze it before it read this page, the output or the first program. [Its output](../experiments/onset-bench/recount.txt). No person recounted.
+
+- **The counts of the pages:** all the same on the tables as they are, at the first attempt and with no rule guessed.
+- **Nothing there, 2022 and 2024 with weeks redrawn, its seeds:** A 7.0%, B 5.7%, C 5.8%, D 6.2%, E 6.0%, E2 42.7%, with the bands as the plan counts. Here: 7.0, 6.2, 6.2, 6.2, 6.2 and 43.9%. The widest gap is "a drop is seen", 2.6% against 3.6%, which is 1.9 standard errors. In the three other worlds no cell differs by more than 1.7.
+- **With the seeds of the plan** its program gives every count of the output. The plan does not name the three random calls. It happened to take the same ones.
+- **500 planted studies were too few.** For D with the silence it got 78.2% where the first run had 68.6%, from the same rule with other seeds. So 5,000 were run here, which give 73.3% as the plan counts and 70.5% in the table's reading.
+- **The band of 200 sets:** 12 in 201 and 10 in 201 confirmed by reasoning and by 400,000 trials of its own (5.99% and 4.97%).
+- **No fault found in the program that changes a rate.** It scored 60 studies without and 60 with a response in both programs and got the same values.
+- **Fourteen places on this page were wrong, too sure or unclear.** Among them: "the five lowest or the five highest" where six are meant. 5.2% for D on 2023, which is 5.3%. A sentence that the scores lean less on 2023, which larger runs do not bear out and which is withdrawn. "More so with fewer weeks", where the two sets are different records. "E misses the silence", where it finds a little (9.0% against 6.2% with nothing there). The minutes of two commits. All fourteen are changed.
+- **Its larger runs** are not in the repository. With 40,000 studies and nothing there they gave A 7.1% (6.9 to 7.4), C 6.6% (6.4 to 6.9), E 6.6% (6.3 to 6.8), E2 43.7%, "a drop is seen" 3.7% (3.6 to 3.9), and B 5.7% (5.5 to 5.9) as the plan counts, a little under the 6.0% of a fair band.
+
+`recount.py` does not check the SHA-256 of the tables, so run it after `onset_bench.py --published` on the same folder. It writes its p values as `out-*.json` beside itself. They are not kept.
 
 ## Limits
 
 - **Moved bouts share nothing with the listeners.** No hour, noise or company in common. A real beginning has all three, so real false alarms can be higher. A world where listeners and caller share a state and nobody responds was not made.
 - **One place and one kind of record.** Northeast Channel, one detector, 5-s steps, recordings of 5 and 9 minutes. Tags, towed arrays and single click times were not measured.
 - **Weeks redrawn come from the weeks we have,** 59 and 26. The studies of one cell share records, so the limits cover the number of studies and not the choice of recordings.
+- **With weeks redrawn the same bouts can sit on two recordings of a study.** The second count found that for 41.7% of the recordings in 300 studies, by a check of its own that is not in the repository. What it does to a rate was not measured. With fixed records it cannot happen, and the rates there are close.
 - **1,000 draws of weeks,** where the pages take 4,000.
 - **The responses are the strongest of their kind.** A whole minute of silence, a whole minute exchanged. A listener is chosen from its whole recording, and a silenced one stays in the study. [#3151](https://github.com/DenisSergeevitch/whales2human/pull/3151) found that 37 of 1,047 would drop out.
 - **The full rule of T-2748 was not run again.** Its page measured it: "more change" in 6 of 500 sets of moved bouts.
@@ -127,9 +143,11 @@ print(false_alarm(my_test, records="test", world="redrawn", studies=200))
 ## Repeat it
 
 ```sh
-python3 -I tools/onset_bench.py | diff experiments/onset-bench/output.txt -     # 75 s on eight cores
+python3 -I tools/onset_bench.py | diff experiments/onset-bench/output.txt -     # 4 minutes on eight cores
 python3 -I tools/onset_bench.py --published                                    # the counts of the pages, under a second
 python3 -I tools/test_onset_bench.py                                           # 20 tests
+python3 -I experiments/onset-bench/recount.py asis                             # the second program, counts of the pages
+python3 -I experiments/onset-bench/recount.py null test redrawn 2000           # its first cell, 15 s on twelve cores
 ```
 
 Standard library only, tested with Python 3.13. Seeds are fixed, and the output does not depend on the number of processes. The tables are checked by SHA-256 before anything runs.

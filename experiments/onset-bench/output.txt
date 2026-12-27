@@ -3,6 +3,7 @@ The tables as they are
   published for the test set: (1047, 512, 54, -0.01, -0.103, 275, 0.713, 611, 246, 47, -0.0124, 514, -0.0292)
   here:                       (1047, 512, 54, -0.01, -0.103, 275, 0.713, 611, 246, 47, -0.0124, 514, -0.0292)  the same
   development: A 559 cases at 229 beginnings in 25 weeks, score -0.0113. C E -0.0021. D 150 listeners, 0.7867. E 311 cases at 117 beginnings in 21 weeks, score +0.0038. E2 257 cases, -0.0058
+Added after the first run. Weeks with a listener, which are redrawn: test set 59, development set 26
 
 Nothing there: test set, fixed records, 2000 studies
 per cent (95% limits)                            |          p <= .05 |          p <= .10 | mean score
@@ -123,3 +124,41 @@ F  score of A, the score as one more set         |               4.4 |          
 F  score of E, the score as one more set         |              38.8 |              38.8
 F  score of E2 against moved bouts               |              33.4 |              30.2
 F  score of E2, the score as one more set        |              30.2 |              30.2
+
+Added after the first run. Planted, silence at 10%: test set, weeks redrawn, 5000 studies
+per cent (95% limits)                            | found at p <= .05 | found at a true 5% | mean score
+A  after minus before, against zero              |  91.1 (90.2-91.8) |              87.5 | -0.0281
+B  against random moments                        |  87.7 (86.7-88.6) |              83.7 |
+   rule of T-2038, 'a reaction' (A and B)        |  86.4 (85.4-87.3) |
+C  clicks after over before, other start times   |  45.8 (44.4-47.2) |              40.6 | -0.1026
+   rule of T-3274, 'a drop is seen'              |  44.7 (43.4-46.1) |
+D  gate on the steps before, random moments      |  73.3 (72.0-74.5) |              67.2 | +0.6966
+E  the same listener a minute earlier            |   9.0 ( 8.2- 9.8) |               6.8 | +0.0054
+E2 the same, 30 clicks before the onset          |  13.8 (12.9-14.8) |    -              | -0.0092
+F  score of A against moved bouts                |  87.3 (86.3-88.2) |              85.3 |
+F  score of E against moved bouts                |  12.0 (11.1-12.9) |              10.3 |
+B  with the score as one more set                |  85.9 (84.9-86.8) |              83.7 |
+D  with the score as one more set                |  70.5 (69.2-71.7) |              67.2 |
+F  score of A, the score as one more set         |  85.3 (84.3-86.2) |              85.3 |
+F  score of E, the score as one more set         |  10.3 ( 9.5-11.2) |              10.3 |
+F  score of E2 against moved bouts               |  17.4 (16.4-18.5) |              15.5 |
+F  score of E2, the score as one more set        |  15.5 (14.5-16.5) |              15.5 |
+
+Added after the first run. Planted, exchange at 30%: test set, weeks redrawn, 5000 studies
+per cent (95% limits)                            | found at p <= .05 | found at a true 5% | mean score
+A  after minus before, against zero              |   7.3 ( 6.6- 8.0) |               5.1 | -0.0024
+B  against random moments                        |   6.0 ( 5.4- 6.7) |               4.1 |
+   rule of T-2038, 'a reaction' (A and B)        |   4.1 ( 3.5- 4.6) |
+C  clicks after over before, other start times   |   5.8 ( 5.2- 6.5) |               4.4 | -0.0049
+   rule of T-3274, 'a drop is seen'              |   3.1 ( 2.7- 3.6) |
+D  gate on the steps before, random moments      |  48.7 (47.3-50.1) |              41.3 | +0.7147
+E  the same listener a minute earlier            |  31.5 (30.2-32.8) |              26.1 | +0.0157
+E2 the same, 30 clicks before the onset          |   6.6 ( 5.9- 7.3) |    -              | -0.0024
+F  score of A against moved bouts                |   6.0 ( 5.4- 6.7) |               4.9 |
+F  score of E against moved bouts                |  42.4 (41.0-43.8) |              39.6 |
+B  with the score as one more set                |   5.0 ( 4.4- 5.6) |               4.1 |
+D  with the score as one more set                |  45.0 (43.6-46.4) |              41.3 |
+F  score of A, the score as one more set         |   4.9 ( 4.4- 5.6) |               4.9 |
+F  score of E, the score as one more set         |  39.6 (38.3-41.0) |              39.6 |
+F  score of E2 against moved bouts               |  35.1 (33.8-36.5) |              32.3 |
+F  score of E2, the score as one more set        |  32.3 (31.1-33.6) |              32.3 |

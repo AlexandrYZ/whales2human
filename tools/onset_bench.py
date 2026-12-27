@@ -1,6 +1,6 @@
 """How often does an onset comparison of hunting records say "found" when nothing is there?
 
-    python3 -I tools/onset_bench.py                 the table, 2,000 studies a world (70 s on eight cores)
+    python3 -I tools/onset_bench.py                 the table, 2,000 studies a world (about four minutes on eight cores)
     python3 -I tools/onset_bench.py --quick         a tenth of the studies
     python3 -I tools/onset_bench.py --published     only the counts of the pages on the tables as they are
     python3 -I tools/onset_bench.py --jobs 4        processes to use (default: all cores)
@@ -601,6 +601,8 @@ def main(argv):
     print("The tables as they are\n" + "\n".join(lines))
     if not ok:
         sys.exit("The counts of the pages do not come out. No table.")
+    print("Added after the first run. Weeks with a listener, which are redrawn: "
+          + ", ".join(f"{r} set {len({x.week for x in records_of(r).values() if x.steps})}" for r in RECORDS))
     if "--published" in argv:
         return
     studies = 200 if "--quick" in argv else 2000
@@ -625,6 +627,18 @@ def main(argv):
             for key in LATER:
                 h = honest([r[key] for r in base], [r[key] for r in res])
                 print(f"{NAMES[key]:49s}|{100 * sum(r[key] <= 0.05 for r in res) / len(res):18.1f} |" + ("    -" if h is None else f"{100 * h:18.1f}"), flush=True)
+        # Added after the first run: ten times as many planted studies, the first tenth being those above
+        for how in PLANT:
+            res = run("test", "redrawn", how, range(10000, 10000 + 10 * (studies // 4)), pool)
+            n = len(res)
+            print(f"\nAdded after the first run. Planted, {how} at {PLANT[how]:.0%}: test set, weeks redrawn, {n} studies\n"
+                  f"{'per cent (95% limits)':49s}| found at p <= .05 | found at a true 5% | mean score")
+            for key in KEYS + LATER:
+                h = honest([r[key] for r in base], [r[key] for r in res])
+                mean = f" {sum(r['score ' + key] for r in res) / n:+.4f}" if "score " + key in res[0] else ""
+                print(f"{NAMES[key]:49s}|{cell(sum(r[key] <= 0.05 for r in res), n):>18s} |" + ("    -              " if h is None else f"{100 * h:18.1f} ") + "|" + mean, flush=True)
+                if "rule " + key in res[0]:
+                    print(f"{NAMES['rule ' + key]:49s}|{cell(sum(r['rule ' + key] for r in res), n):>18s} |")
 
 
 if __name__ == "__main__":
