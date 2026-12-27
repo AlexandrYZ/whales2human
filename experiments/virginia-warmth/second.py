@@ -28,7 +28,7 @@ def load(trains, floor):
         rows = np.array(sorted((hours(start, '%Y%m%dT%H%M%SZ') + first / 120, bearing, *values)
                                for (recorder, start, first, bearing), values in seen.items()
                                if recorder == name and year + '03' <= start[:6] <= year + '07'))
-        water = np.array(sorted((hours(row['hour'], '%Y%m%d%H'), float(row['celsius']))
+        water = np.array(sorted((hours(row['hour'], '%Y%m%d%H') + int(row['minute']) / 60, float(row['celsius']))
                                 for row in DictReader(open(f'{floor}/{name}-floor.csv'))))
         time, night = rows[:, 0], np.floor(rows[:, 0] / 24).astype(int)
         apart, turn = night - night[:, None], np.abs((rows[:, 1] - rows[:, 1:2] + 180) % 360 - 180)
