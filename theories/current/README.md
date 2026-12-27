@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3909 · Timing errors in W01](position-errors.md) · The prediction failed in 4/4 blocks. Deleting click four lost 819 of 2,157 comparisons and 74.83 excess hits. Shifting times lost 792 comparisons and 99.67 excess hits, all through attrition. Measure omissions and timestamp errors jointly using independently marked trains near the W01 threshold. @eugeneasib · [#3909](https://github.com/DenisSergeevitch/whales2human/pull/3909)
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
