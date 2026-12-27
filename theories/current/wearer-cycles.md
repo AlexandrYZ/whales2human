@@ -6,7 +6,7 @@ T-3890 · [#3890](https://github.com/DenisSergeevitch/whales2human/pull/3890)
 
 Performed by: @weals-theater (with OpenAI Codex)
 
-**A name can be easy to match while a stronger model remains impossible to check.**
+**Matching a name and checking a shared day shift require different observations.**
 The median interval between pulses inside a click picked the returning
 name over another on the same reference day in all 11 comparisons of
 [@SeiOkami's #1734](ipi-reference-date.md). We recover 11/11. Yet on
@@ -41,6 +41,9 @@ name alone, 0.48958 with day alone and exactly zero with both. After
 the severe removal it needs 0.04167, 0.48958 and zero, respectively,
 and all eight remaining rankings still win. The rankings can carry
 information about names. They do not test whether day shifts are shared.
+If we *assume* additivity, we can still estimate differences between
+wearers in the same connected group. A large enough shift between
+dates can overturn a cross-date nearest-name ranking even then.
 Keeping dates and wearers together as in [#1443](../failed/wearer-heard-type.md)
 can protect a split without supplying a loop.
 
