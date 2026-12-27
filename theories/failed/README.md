@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4076 · Click count per reliable regular search train vs. start depth in S299R](s299r-rc-click-count-vs-depth.md) | `P1` (`12` d, `15` whales, `3,172` obs): `-0.3151` (`p = 0.00049`, CI `[-0.4128, -0.2266]`); guards `G1` `-0.2157` (`p = 0.01270`), `G2` `-0.3060` (`p = 0.00049`), `G3` `-0.3461` (`p = 0.00049`), `G4` `-0.3148` (`p = 0.00049`) (`NOT_SUPPORTED`). | All `15` whales (`12` day-clusters) are Norwegian males, and `depth_first` mixes between-dive depth differences with within-dive variation (leaving their relative balance open, as in `T-3632`). Next: Test click count per regular search train vs. depth separately within bottom phases on multi-region pelagic DTAGs. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |

@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4076 · Click count per reliable regular search train vs. start depth in S299R
+
+[Result](../theories/failed/s299r-rc-click-count-vs-depth.md) · [plan](s299r-rc-click-count-vs-depth/plan.md) · [scorer](s299r-rc-click-count-vs-depth/score.py) · [independent stdlib check](s299r-rc-click-count-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-rc-click-count-vs-depth/score.py --self-test
+python3 -I experiments/s299r-rc-click-count-vs-depth/score.py --data-dir "$D" --json-out "$D/t4076.json"
+python3 -I experiments/s299r-rc-click-count-vs-depth/check.py --data-dir "$D" --score-json "$D/t4076.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.3151`, `p_day = 0.00049`), and `CHECK_PASS max_diff=5.551e-17`.
