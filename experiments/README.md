@@ -48686,6 +48686,8 @@ The two lines with `CROSS` leave out the nine recordings that could not be read 
 **From the recordings.** `air_gun_pause.py scan test`, then `heard`, `deaf` and `verdict`, streams 756 GB from NOAA and keeps none of it. We ran all of it once on GitHub's runners with public logs: [test](https://github.com/lemonleks/whales2human/actions/runs/51528805195), [second program](https://github.com/lemonleks/whales2human/actions/runs/51548691352), [its score of our clicks](https://github.com/lemonleks/whales2human/actions/runs/51562080730). `listing.py` lists the recordings with their MD5 ([output](air-gun-pause/listing.txt)).
 ## A pause after a coda
 
+[T-3823 · A moving source leaves a fixed listening direction](moving-aperture/README.md) · [Plan](moving-aperture/plan.md) · [Result](../theories/current/moving-aperture.md). Run `python3 -I experiments/moving-aperture/toy.py` with NumPy. Only the central time flags on 279/2,005 paths with every click present.
+
 [Plan](coda-hush/plan.md) · [scorer](coda-hush/score.py) · [second count](coda-hush/check.py) · [checks after the score](coda-hush/after.py) · [checks after review](coda-hush/after_review.py) · recorded [gate](coda-hush/gate.txt), [score](coda-hush/output.txt), [count](coda-hush/check.txt) [checks](coda-hush/after.txt) and [review checks](coda-hush/after-review-output.txt) · [result](../theories/failed/coda-hush.md).
 
 **From this repository alone.** No audio and no download. Needs numpy and scipy (tested with Python 3.13.18, numpy 2.5.3 and scipy 1.18.1 on Linux; the processes need `fork`). With `D` an absolute path outside the repository:
