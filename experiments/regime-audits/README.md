@@ -42,6 +42,17 @@ answer is 20 and the restricted interval is 22 to 24.
   seven marks even with every gap checked, [another construction](minors.md)
   and [the spacing restriction](mark-spacing.md).
 
+## When the checker makes mistakes
+
+[Follow-up proof](noise.md) · [Plan and timing](noise-plan.md) ·
+[Exact checks](noise.py) · [Output](noise.txt)
+
+With a common informative error channel and independent repeat
+answers, the same worst-case budgets hold. Reserve some windows
+for calibration. In the worst case the same gap must allow three
+answers, or two if errors are symmetric. Unknown error can hide a
+weak sign even if every gap can be checked once.
+
 ## Assumptions that do the work
 
 * One binary stationary Markov chain per window, with transition
@@ -110,6 +121,7 @@ python -BI "$D/length.py"
 python -BI "$D/minors.py"
 python -BI "$D/trace.py"
 python -BI "$D/literal.py"
+python -BI "$D/noise.py"
 ```
 
 Codex developed the construction and implementations for
