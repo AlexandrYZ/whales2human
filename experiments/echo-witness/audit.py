@@ -2,7 +2,6 @@
 
 import csv
 import hashlib
-import sys
 from collections import Counter
 from pathlib import Path
 
@@ -209,11 +208,13 @@ def attempt(y, centers):
     return dict(row, error=int(np.max(abs(actual - oracle))))
 
 
-def challenge(y, donors, file):
+def challenge(y, donors, file, bottom):
     depths = np.array([90, 65, 115, 15])
     for i in range(180):
-        x, z = 150 + 30 * (i % 3), 160 + 30 * ((i // 3) % 3)
-        ranges = np.hypot(x, np.array([[z], [-z]]) - depths)
+        x = 150 + 30 * (i % 3)
+        z = (165 + 5 * ((i // 3) % 3)) if bottom else (160 + 30 * ((i // 3) % 3))
+        image = 520 - z if bottom else -z
+        ranges = np.hypot(x, np.array([[z], [image]]) - depths)
         ms = (ranges - ranges[0, 0]) / 1.5
         if not 70 <= ms[1, 0] <= 100:
             yield {"file": file, "i": i, "kind": "background", "status": "geometry"}
@@ -234,7 +235,10 @@ def challenge(y, donors, file):
                 for path, pulse in enumerate((first, late)):
                     for ch, k in enumerate(centers[path]):
                         gain = (
-                            (1, -0.68)[path] * level * ranges[0, 0] / ranges[path, ch]
+                            (1, 0.32 if bottom else -0.68)[path]
+                            * level
+                            * ranges[0, 0]
+                            / ranges[path, ch]
                         )
                         trial[ch, k - 48 : k + 48] += gain * pulse
                 yield dict(
@@ -245,7 +249,7 @@ def challenge(y, donors, file):
                 )
 
 
-def main(folder, output):
+def main(folder, output, bottom):
     rows = []
     for file in (3, 9):
         raw = read(folder, file)
@@ -253,7 +257,9 @@ def main(folder, output):
         donors = list(templates(read(folder, 12 - file), 12 - file))
         print("donors", 12 - file, len(donors))
         rows.extend(field(y, raw, file))
-        rows.extend(challenge(y, donors, file))
+        rows.extend(challenge(y, donors, file, bottom))
+    for row in rows:
+        row["path"] = "bottom" if bottom else "surface"
     with output.open("w") as stream:
         writer = csv.DictWriter(stream, sorted(set().union(*(r.keys() for r in rows))))
         writer.writeheader()
@@ -261,4 +267,10 @@ def main(folder, output):
 
 
 if __name__ == "__main__":
-    main(*(Path(x) for x in sys.argv[1:]))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--bottom", action="store_true")
+    main(**vars(parser.parse_args()))

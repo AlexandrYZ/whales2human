@@ -105,17 +105,36 @@ def report(rows):
                 "miss" if t is a else "false echo",
                 *[j for j in joint if t[j]["W"] == wrong],
             )
-        for k in "GWR":
-            m = 1 - total([a[j] for j in joint], k) / len(joint)
-            f = total([b[j] for j in joint], k) / len(joint)
-            n = len(field)
+        comparisons = [(k, joint, field) for k in "GWR"]
+        if rows[0]["path"] == "bottom":
+            comparisons.append(
+                (
+                    "W",
+                    [j for j in joint if a[j]["G"] == b[j]["G"] == "1"],
+                    [r for r in field if r["G"] == "1"],
+                )
+            )
+        for k, selected, events in comparisons:
+            if events is not field:
+                print(
+                    "  conditional G",
+                    len(selected),
+                    "W copy/other",
+                    *[total([t[j] for j in selected], k) for t in (a, b)],
+                )
+            if len(selected) < 20:
+                print("  insufficient support", len(selected))
+                continue
+            m = 1 - total([a[j] for j in selected], k) / len(selected)
+            f = total([b[j] for j in selected], k) / len(selected)
+            n = len(events)
             print(
                 " ",
                 k,
                 "BA",
                 round(1 - (m + f) / 2, 4),
                 "observed",
-                total(field, k),
+                total(events, k),
                 "range",
                 *[round(x * n, 2) for x in sorted([1 - m, f])],
             )

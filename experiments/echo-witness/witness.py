@@ -44,10 +44,11 @@ def rebuild(r, witness, ref, templates):
     clip = witness[t - 7200 : t + 8160].copy()
     level = np.median(abs(ref[t - 4800 : t])) * 60
     x = (150, 180, 210)[i % 3]
-    z = (160, 190, 220)[(i % 9) // 3]
+    bottom = r["path"] == "bottom"
+    z = ((165, 170, 175) if bottom else (160, 190, 220))[(i % 9) // 3]
     length = math.hypot(x, z - 90)
-    for sign, gain in [(1, 1), (-1, -0.68)]:
-        path = math.hypot(x, z * sign - 15)
+    for sign, gain in [(1, 1), (-1, 0.32 if bottom else -0.68)]:
+        path = math.hypot(x, (520 - z if bottom and sign < 0 else z * sign) - 15)
         k = 7200 + round(32 * (path - length))
         index = i
         if sign < 0 and r["kind"].endswith("other"):
