@@ -76,7 +76,8 @@ def rotations(f):
     active = [v for v in mixed if f["gate"][v].any()]
     print("runs total nontrivial mixed movable positions gated", len(pieces),
           sum(len(v) > 1 for v in pieces), len(mixed), len(active),
-          sum(map(len, mixed)), sum(f["gate"][v].sum() for v in mixed))
+          sum(map(len, mixed)), sum(f["gate"][v].sum() for v in mixed),
+          "gated_recent", sum((f["gate"][v] & r[v]).sum() for v in mixed))
     l = losses(f)
     value = weights(f["g"]) * (l[:, 2] - l[:, 5])
     rng = np.random.default_rng(20261227)
@@ -178,6 +179,30 @@ def changed(f, other):
           sum(x[k].events != y[k].events for k in common))
 
 
+def audit(f, close):
+    """Sensitivity checks on existing forecasts. See audit.md."""
+    print("after scoring")
+    bounds = [ceiling(take(f, f["g"] == g))[2] for g in np.unique(f["g"])]
+    base = weights(f["g"]) @ losses(f)[:, 2]
+    print("group ceiling gain and percent", *np.round([np.mean(bounds),
+                                                        100 * np.mean(bounds) / base], 8))
+    t = np.array([c.t for c in close["case"]])
+    left = [gain(take(close, t != u)) for u in np.unique(t)]
+    print("241 times first last omit_min omit_max", len(set(t)), t.min(), t.max(),
+          *np.round([min(left), max(left)], 8))
+    sign = np.sign(f["arc"])
+    still = sign * [c.last_turn for c in f["case"]] <= 0
+    prior = sign * np.array([c.before for c in f["case"]], float)
+    for name, mask in (("no_turn", still), ("include_ungated", still | ~f["gate"]),
+                       ("before_start", prior <= 0)):
+        sub = take(f, mask)
+        show(name, sub)
+        g = sub["g"]
+        wins = sum(gain(take(sub, g == x)) > 0 for x in np.unique(g))
+        left = [gain(take(sub, g != x)) for x in np.unique(g)]
+        print("wins omit_min omit_max", wins, *np.round([min(left), max(left)], 8))
+
+
 def main(data, path):
     tracks, elapsed, marks = archive(data / "experiment_clean.RData")
     plots, passed = close_pair(data / "appendix-b.pdf", tracks, marks)
@@ -230,6 +255,7 @@ def main(data, path):
         print("exploratory lead")
     else:
         print("inconclusive")
+    audit(f, close)
 
 
 if __name__ == "__main__":

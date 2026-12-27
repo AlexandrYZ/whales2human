@@ -156,6 +156,22 @@ def wrap(angle):
     return (angle + np.pi) % (2 * np.pi) - np.pi
 
 
+def onset_check(page, marks):
+    """After the score. Compare the blue symbols from T-2964 with the event clock."""
+    centers = []
+    for path in page.get_drawings():
+        color, r = path["fill"], path["rect"]
+        if path["type"] != "f" or not color or color[2] <= .9 or max(color[:2]) >= .1:
+            continue
+        if 4 < r.width < 14 and 4 < r.height < 14 and 390.25 <= (r.y0+r.y1)/2 <= 547.5:
+            centers.append(SPAN * ((r.x0+r.x1)/2 - 69.171) / (744.485 - 69.171))
+    times = np.sort([x for x in centers if 0 <= x < SPAN])
+    start = marks[:, 0] - LEFT
+    expected = np.sort(start[(start >= 0) & (start < SPAN)])
+    print("onsets page", page.number + 1, len(times), len(expected), "max_gap_ms",
+          round(float(max(abs(times - expected))), 4) if len(times) == len(expected) else "unmatched")
+
+
 def close_pair(path, native, marks):
     a = native["241a"]
     window = (a.end - MIN >= LEFT) & (a.end <= LEFT + SPAN)
@@ -164,6 +180,8 @@ def close_pair(path, native, marks):
     with pymupdf.open(checked(path, PLOTS)) as pdf:
         drawn = minutes(traces(pdf[183], True), a.end)
         lines = traces(pdf[196], False)
+        onset_check(pdf[183], a.buzz)
+        onset_check(pdf[196], marks)
     native_a = np.array([a.h, a.p, a.z])
     ok = np.isfinite(drawn).all(axis=0) & np.isfinite(native_a).all(axis=0)
     dh, dp, dz = (drawn - native_a)[:, ok]
