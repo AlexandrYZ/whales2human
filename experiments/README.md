@@ -20,6 +20,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 
 [T-3450 · Five complete windows arrive too late for 325 of 641 flank forecasts](prefix-replay/README.md) · [Plan](prefix-replay/plan.md) · [Output](prefix-replay/result.txt). At 325/641 issues across the 84-date panel at least one named source could not yet have supplied five closed windows. Even permitting unfinished windows leaves 225 too early. Of 151 scored issues clearing the necessary timing bound, motion alone gets 111 right versus 104 with neighbour pace.
+
+[S09 biometric rival-size ("IFF") yielding and asymmetric pace/level](s09-iff-rival-size/plan.md) · [Report](../theories/failed/s09-iff-rival-size.md) · [Summary JSON](s09-iff-rival-size/results/summary.json) · [Recount](s09-iff-rival-size/results/recount.txt) · [Chart](s09-iff-rival-size/iff-result.png). Offline replay on pinned `T-2686` tables (`voices.csv.gz` + `delays.csv.gz`, `< 5 s`, zero downloads). Both co-primary arms: `FAILED (well-powered null)`; `recount.py`: `PASS (26/26)`.
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -200,6 +202,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 [T-1443 · Three-way wearer-form audit](recheck-wearer-repertoire/README.md) · [Frozen plan](recheck-wearer-repertoire/plan.md) · Reconstruct the original 145 corrected returns and the only eligible three-way comparison with two standard-library replays.
 
 [T-1443 · Earlier own transitions](recheck-wearer-predecessor-form/README.md) · [Frozen plan](recheck-wearer-predecessor-form/plan.md) · Replay the 145 corrected returns. Ten forecasts differ from the intervening form and the unordered repertoire, zero from repeating the last form.
+
+[T-1443 · Type matches at fixed length](type-at-length/README.md) · [Plan](type-at-length/plan.md) · Two calculations from S19A give 79 matches under every rearrangement that preserves tag, prior type and both lengths.
 
 [T01 · Two recent hunting depths](../theories/current/recent-buzz-layer.md#replay-and-evidence-limits) · [Plan](recheck-recent-buzz-layer/plan.md). Replay on pinned S160W. Expect 281 issues, 278 scores and only five band hits that can change cue under the local control.
 
@@ -4798,6 +4802,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1493 · A silent listener after a silence is broken](woken/README.md)
 
+[T-2440 · Paired effort after a companion coda](paired-effort/README.md)
+
 [T-1493 · Pressure before a marked reply](before-answer/README.md)
 
 [T-2375 · Reply matching and turn continuation](route-vote/README.md)
@@ -6921,6 +6927,20 @@ python -IB experiments/w03_delayed_pick.py /path/to/sperm-whale-dialogues.csv --
 ```
 
 Expect two scored pairs and agreement in all 5,298 candidate comparisons. With free groupings, 2/4 direct fits allow B1 at or after A2 for rows 1784/1785. The original grouping takes a 44.65160 ms correction of A2 to tie. For 1917/1918, 0/4 direct fits and 0/1,260 candidates in each of the single late-pick families allow the order. Add the `--details` option to list all rejected assignments.
+
+## W03 surface reflections
+
+[Plan](w03-surface/plan.md) · [Inputs and verification](w03-surface/README.md) · [Result](../discoveries/paired-starts.md#could-surface-echoes-hide-the-first-gap).
+
+With SciPy and z3-solver, place the pinned S01 dialogue CSV and S06 v2
+sw15_085aprh10.mat in the respective S01 and S06 folders under D.
+
+```sh
+python -I experiments/w03-surface/score.py "$D" --check
+```
+
+Expect 2/2 pairs and exact checks passed. With free assignment the
+required delays are 0 and 57 ms against ceilings of 13.46 and 17.18 ms.
 
 ## W03 partially shared marks
 
@@ -17648,6 +17668,27 @@ A rises, prior slowdowns and MAE for repeat, B alone, B plus A,
 unconditional extra reduction and rotated A. Expect 33, 8 and 15
 primary trials with increased error on all three dates. The best
 in-sample multiplier is 1, .935 and 1 respectively.
+
+## Click pace by day
+
+[Page](../discoveries/pace-by-day.md), [plan](daylight/plan.md), [plan for the depth](daylight/depth-plan.md). **Without the audio**, three minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/daylight
+python3 daylight.py 2022
+python3 daylight.py test
+python3 daylight.py after
+python3 coast.py
+python3 own.py
+python3 depth.py score depth.csv ble
+python3 depth.py score depth.csv sav wil
+python3 depth.py score range-fix/depth.csv sav wil
+python3 figure.py daylight.png
+```
+
+The second command is the planned test. Expect **-9% (-13% to -4%)** for the Northeast Channel, held, -4% (-12% to +5%) inside the Gulf of Maine, -4% (-6% to -2%) off Virginia to Florida and +14% (-5% to +33%) in the Pacific ([output](daylight/test.txt)). The sixth is the planned test of the depth, +2 m (-93 to +50), not confirmed. `python3 callers.py` leaves out the night callers of Virginia Canyons: expect -4% (-6% to -2%), and -1% (-4% to +2%) with every day once ([output](daylight/callers.txt)).
+
+The paces come from the tables in `aeon/` and `adeon/`, `pacific.csv` from [#1979](https://github.com/DenisSergeevitch/whales2human/pull/1979). `depth.py make` needs the tracks and `moves.py` of [#2097](https://github.com/DenisSergeevitch/whales2human/pull/2097). No step needs a manual decision.
 
 ## Search gaps and feeding
 
@@ -57303,6 +57344,12 @@ python -I experiments/identity_near_check.py "$D/pacific_coda_data.csv" "$D/Figu
 
 Expect **r −0.499, one-sided 0.0409, two-sided 0.0720**, **1.41% near and 1.95% far, one-sided p 0.2167** and **difference −0.422, one-sided 0.0911**. The second program also prints 1.68% and 1.45% with every repertoire counted once, and 26 of 32 types that meet the rule. `--power` finds a halving in 67% of worlds. It takes about three minutes, the rest up to a minute each.
 
+## T-2437 Silent companion coda
+
+[Result](../theories/current/silent-companion.md) · [Plan](silent-companion/plan.md) · [Replay](silent-companion/README.md) · [Output](silent-companion/output.txt) · [Recount](silent-companion/recount-output.txt) · [Checks](silent-companion/checks-output.txt)
+
+Needs the pinned S19A CSV and eight S06 v2 pressure files outside the checkout. Expect 1 matched cue, 0 departures, 2 control uses, `D 0.000000`, verdict `inconclusive`.
+
 ## Tilt after a break in search clicks
 
 [T-429 · #2413](../theories/failed/restart-tilt.md) · [Plan](restart-tilt-plan.md) · [Program](restart_tilt.py)
@@ -61982,4 +62029,66 @@ python3 -I $E/posthoc_catalogue.py --raw RAW --records $D/datacite-residual/reco
 ```
 
 Expect 657 records, 144 already seen, 513 residual, 111 candidates and 37 strict candidates (on 2026-12-26). For Eistla's own calls to Balder, expect a best match of 4 against a null 99th percentile of 9, and `codetection_shown: false` for every pair. The hand screen of the 37 records is a manual step, recorded in [hand-screen.tsv](datacite_residual/hand-screen.tsv). From the post hoc scripts expect 476 records not screened (402 and 74), 72 of the 144 already-seen records named only in saved replies that are not public (57 of them in no file of the four branches either, and a residual of 585 with the repository alone), 20 records added by plural phrases, recall `5 of 5` and, for Thora's depth, 60,516 disagreements that all go when negative depths are set to 0. `summary.json` still says `missing` for Zenodo 7991775, because the frozen script looks for a DOI that DataCite does not have.
+
+## Two codas at once on two tags
+
+[T-3479 · overlap-two-tags](../theories/current/overlap-two-tags.md) · [Plan](hear-overlap-crossview/plan.md). Python 3.13, NumPy, pandas. Save [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/S19A.csv` outside this checkout. The program checks its SHA-256 (`17b37605…9856`). No manual step.
+
+```sh
+python3 -I experiments/hear-overlap-crossview/run.py "$D/S19A.csv" --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/check.py "$D/S19A.csv" experiments/hear-overlap-crossview/out/results.txt --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/posthoc.py "$D/S19A.csv" --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/shared.py "$D/S19A.csv" experiments/hear-overlap-crossview/out/split_rows.tsv --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/run.py "$D/S19A.csv" --dup-fix --out experiments/hear-overlap-crossview/out/dupfix
+python3 -I experiments/hear-overlap-crossview/reviewfix.py "$D/S19A.csv" --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/rejudge.py "$D/S19A.csv" --out experiments/hear-overlap-crossview/out
+python3 -I experiments/hear-overlap-crossview/recheck.py "$D/S19A.csv" experiments/hear-overlap-crossview/out/rejudge.txt --out experiments/hear-overlap-crossview/out
+```
+
+Expect `held all n 260 tracker 232 gap 217`, `held overlapping n 13 tracker 2` and `VERDICT UNINFORMATIVE`, then `agreement with results.txt: PASS`. The commands after `check.py` are post hoc checks. The dup-fix run gives `held overlapping n 15 tracker 3` and the same verdict. `rejudge.py` gives `held rejudged | 28/81 0.346 | 31/248 0.125 | 0.2207 [0.1212, 0.3092] 10 5`, and `recheck.py`, which does not use `run.py` or `rejudge.py`, ends with `agreement with rejudge.txt: PASS`. `reviewfix.txt` keeps the withdrawn reading (`held overlapping 64 16 0.250` under R5) and gives `13 form 7 distinct moments`. The whole list takes under a minute. `run.py` also writes `clusters.tsv` into the output folder. It repeats S19A start times, and the dataset terms are unclear, so it is not committed (`.gitignore`) and no other program reads it.
+
+## Third voice turn
+
+[Plan](third-voice-turn/plan.md) · [scorer](third_voice_turn.py) · [separate recount and post hoc fates](third_voice_turn_check.py) · [result](../theories/failed/third-voice-turn.md) · [cue census](third-voice-turn/census.txt) · [expected output](third-voice-turn/output.txt) · [recount output](third-voice-turn/check-output.txt) · [corrections, post hoc](third_voice_turn_corrected.py) ([output](third-voice-turn/corrected-output.txt)).
+
+Needs the [S19A](../SOURCES.md#s19a-retagged-deployment) table and the [S06](../SOURCES.md#s06-depth-and-posture) prh10 files of 119a/b, 078a/c, 090a/b and 091a/b, read through `tools/s06.py` (all repairs on). The scorer checks every file against [inputs.sha256](inputs.sha256). Python 3, numpy, scipy, pandas. Each script writes its own output file.
+
+```sh
+python3 -I experiments/third_voice_turn.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" --census --out experiments/third-voice-turn/census.txt
+python3 -I experiments/third_voice_turn.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" --out experiments/third-voice-turn/output.txt
+python3 -I experiments/third_voice_turn_check.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" --out experiments/third-voice-turn/check-output.txt
+```
+
+Expect 806 heard codas (162 partner, 214 third, 430 without a copy under the 2 ms rule, which the outputs call "listener tag only (caller unknown)"; 184 of them are on both tags, see below), 140 moments used (90 third, from 53 codas) in 9 episodes, `F -1.77 deg [-7.55, +3.22]`, `D -8.11 [-29.59, +2.54]`, pooled held-out error `955.12 -> 980.67`, `VERDICT: NOT SUPPORTED`. The recount gives 139 moments (plan-text span rule) and the same F, P and D.
+
+Post hoc, after the pre-publication review ([script](third_voice_turn_posthoc.py), [output](third-voice-turn/posthoc-output.txt)):
+
+```sh
+python3 -I experiments/third_voice_turn_posthoc.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" --out experiments/third-voice-turn/posthoc-output.txt
+```
+
+Expect hashes `True (9 files)`, held-out `955.12 -> 980.67`, `0` dropped resamples, listener effects `F -0.42 [-7.70, +4.01]`, without sw15_090a `F +0.30`, and 0 moments near a record skip.
+
+Corrections of 26 December 2026, post hoc, after the independent review ([script](third_voice_turn_corrected.py), [output](third-voice-turn/corrected-output.txt), about half a minute). It imports the frozen scorer unchanged:
+
+```sh
+python3 -I experiments/third_voice_turn_corrected.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" --out experiments/third-voice-turn/corrected-output.txt
+```
+
+Expect 184 of the 430 codas on both tags (53 the partner's), 90 moments from 53 codas, and with the clock hour corrected for 76 of 140 moments `F -1.44 [-7.31, +3.55]`, `P +6.23 [+0.98, +22.01]`, `D -7.67 [-29.73, +1.84]`, held-out `1927.52 -> 2022.27`. The scores above and the frozen verdict use the hour as written.
+
+## Foreign-type take-up
+
+[Result](../theories/failed/foreign-type.md), a re-check of [T-1443](../theories/failed/wearer-heard-type.md) · [Plan](listener-foreign-type/plan.md) · [Program](listener-foreign-type/score.py)
+
+Put the [S19A](../SOURCES.md#s19a-retagged-deployment) table `dswp-2014-2016-retagged-maor-2025.csv` in an external folder `$D`. Python 3 standard library only; the program checks the SHA-256.
+
+~~~sh
+python3 -I experiments/listener-foreign-type/score.py --data "$D/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/listener-foreign-type/results.txt --posthoc experiments/listener-foreign-type/posthoc.txt --review experiments/listener-foreign-type/review.txt
+python3 -I experiments/listener-foreign-type/check.py --data "$D/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/listener-foreign-type/check.txt
+python3 -I experiments/listener-foreign-type/limits.py --data "$D/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/listener-foreign-type/limits.txt
+python3 -I experiments/listener-foreign-type/recount.py --data "$D/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/listener-foreign-type/recount.txt
+~~~
+
+Expect `PRIMARY: N=75 informative on 11 dates; adoptions M=1; expected E=2.176` and `FOUND: NOT PASSED`. `posthoc.txt` holds the checks added after the score, `review.txt` those added after the branch review. `check.py` is the separately written recount of the score. `limits.py` (about 8 s) is post hoc: cases recorded after the tag left the whale, codas credited twice, which take-up rates the counts exclude, and power. `recount.py` counts `review.txt` and `limits.txt` again and ends with `lines not found in the saved files: 0`. No manual step. Every S19A date has been used before, so this is exploratory.
 
