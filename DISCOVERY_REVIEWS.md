@@ -123,6 +123,8 @@
 
 2026-12-27 @TeaOwl [#3666](https://github.com/DenisSergeevitch/whales2human/pull/3666) No discovery changed. [Pacific order](experiments/pacific-order/) checks the same five minutes.
 
+2026-12-27 · @ormeilu · [#3699](https://github.com/DenisSergeevitch/whales2human/pull/3699) · No discovery changed. [Only one of two rises](theories/failed/pause-follow-through.md) persisted for three minutes. Neither late warning had a previous full dive on B. Reused dates and uncertain sources leave the Listener stage unchanged.
+
 2026-12-26 · @mussolene with OpenAI Codex · [#3109](https://github.com/DenisSergeevitch/whales2human/pull/3109) · No discovery changed. [Offline control](theories/current/multi-scene.md) scores a processing method without verified listeners.
 
 2026-12-26 · @alitsvin · [#3536](https://github.com/DenisSergeevitch/whales2human/pull/3536) · No discovery changed. [T-3536](theories/failed/id-landmatch.md) tests rejection on previously linked tracks. Matched clicks enter both windows. No independent caller labels or progress change. [Separate lists](experiments/id-landcal.md) still share detections with their timing labels. [Later clicks](experiments/id-landforward.md) test persistence conditional on the original axes. [Competing delays](experiments/id-landexchange.md) persisted on shared marks. [Filtering](experiments/id-landfilter.md) and [reverse choice](experiments/id-landback.md) used the same selected targets. Updated 27 December 2026.
@@ -2050,6 +2052,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-21 in [PR #441](https://github.com/DenisSergeevitch/whales2human/pull/441). No discovery changed. The [hourly forecast](theories/failed/adrift-hours.md) improved in three cases where regular encounters had already ended before the slow marks. No listener or other progress check passed.*
 
 *Reviewed 2026-12-21 in [#442](https://github.com/DenisSergeevitch/whales2human/pull/442). No discovery changed. The [depth-weighted buzz forecast](theories/failed/buzz-layer.md) recovered only part of the paired model’s error increase. [Review checks](experiments/buzz-layer/README.md#review-checks) on the same pairs found no reliable gain over B alone. No listener check passed.*
+
+2026-12-27 · [#3698](https://github.com/DenisSergeevitch/whales2human/pull/3698) · No discovery changed. [T-442's repaired test comparison](experiments/buzz-search-state/README.md) reverses against B alone, but the earlier search advantage rests on one pair with two starts. Reused dates without confirmed arrivals leave the listener stage unchanged.
 
 *Reviewed 2026-12-21 in [PR #448](https://github.com/DenisSergeevitch/whales2human/pull/448). No discovery changed. The [interleaved forecast](theories/failed/interleaved-start.md) lost on both May dates and on eight of nine later S19A openings. The early advantage over Last was uncertain. No progress check passed.*
 
@@ -6180,6 +6184,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @ivan-magda · [#3157](https://github.com/DenisSergeevitch/whales2human/pull/3157) · No discovery changed. [Five opposing targets](theories/failed/buzz-depth-decoy.md) on a reused date tie choosing the deeper whale. This limits two exploratory directions in T-2061 and leaves the progress bar unchanged.
 
+2026-12-27 · @ormeilu · [#3696](https://github.com/DenisSergeevitch/whales2human/pull/3696) · No discovery changed. [Two recent buzzes](theories/current/buzz-priority.md) on the same Mediterranean trio gave only three different forecasts when the first mark was shallower. All three lost to averaging. One reused encounter without measured arrivals leaves the listener stage unchanged.
+
 2026-12-26 · @ivan-magda · [#3149](https://github.com/DenisSergeevitch/whales2human/pull/3149) · No discovery changed. The [T-3149 audit](experiments/shared-gap-accounting/README.md) traces most of T-2679's small gain to forecasts where deleting shared marks changes both gap measurements. A [refit counting newly starting gaps](experiments/shared-gap-accounting/starts.txt) on the same eight dates leaves the listener prediction unsupported and the progress bar unchanged.
 
 2026-12-26 · @ivan-magda · [#3153](https://github.com/DenisSergeevitch/whales2human/pull/3153) · No discovery changed. [T-2930 · Earlier pace in the average](theories/failed/pace-time-direction.md) rules out one explanation of a timing control on reused tracks. The [earlier pace finding](discoveries/own-pace.md) and the retired forecast stand. No progress check changed.
@@ -6450,6 +6456,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-26 · @Waland2 · [#3330](https://github.com/DenisSergeevitch/whales2human/pull/3330) · No discovery changed. The [clock audit](theories/failed/onset-phase.md) limits a post hoc timing score on reused dates. A future mark scored as well on average. No listener check passed.
 2026-12-26 · [#3348](https://github.com/DenisSergeevitch/whales2human/pull/3348) · @Waland2 · No discovery changed. The [paired hunt forecast](theories/failed/paired-hunt-pace.md) saved 0.84% of the rival's error against 3% required on reused dates. The click lists cannot establish reception. No progress check changed.
 2026-12-26 · @ormeilu · [#3368](https://github.com/DenisSergeevitch/whales2human/pull/3368) · No discovery changed. [T-3368 · Choosing a hunting depth by pace](theories/current/pace-depth-choice.md) saved 0.375 m against a 1 m target and lost to choosing the deeper track on reused observations. Shared depth and the progress bar stand.
+
+2026-12-27 · @ormeilu · [#3697](https://github.com/DenisSergeevitch/whales2human/pull/3697) · No discovery changed. [T-3697 · Drift relative to a third track](theories/current/relative-drift.md) has no paired follow-up that passes the separation screen. The Listener stage stays unchanged.
 
 2026-12-26 · @sergey-nechaev · [#3331](https://github.com/DenisSergeevitch/whales2human/pull/3331) · No discovery changed and the progress bar is unchanged. A tool: [`tools/s06.py`](tools/s06.md#the-posture-only-on-request) can now put right the posture that drifts on S06 tags ([T-2647](discoveries/drifting-posture.md)), only on request. If nobody asks, `s06.notes(m)` says where it is wrong, and old programs that run through the reader get that on stderr. No number made with the reader changes.
 2026-12-26 · @EugenDeSavoyen · [#3557](https://github.com/DenisSergeevitch/whales2human/pull/3557) · T-3557 qualified [the search click trace](discoveries/click-imprint.md#what-moved). With the same weights, [shifting acceleration magnitude](theories/failed/clicks-without-direction.md#does-the-full-reading-use-the-timing-of-both-parts) reduced gap-order accuracy from 65.26% to 58.95%. Shifting direction gave 54.43%. Magnitude alone missed both thresholds. Same recordings, no independent caller or listener evidence. No progress check changed.
