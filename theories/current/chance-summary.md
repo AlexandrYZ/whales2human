@@ -42,8 +42,9 @@ That last page says it does not show that the effects are absent. A later note o
 
 - **Redraw the days, not the pieces inside them.** For one coefficient a range over 52 segments was −.062 to +.157. Over the seven dates that hold them it is −.071 to +.321, post hoc and rough ([T-161](../failed/turn-length.md)).
 - **A range that ends near its limit can turn on the draw.** With 200 other draws one program on minke whales said "undecided" 105 times and "no reaction of a tenth" 95 times ([T-2687](boing-answer.md)). Elsewhere 135 of 200 seeds, tried afterwards, put the upper limit below the cutoff, and at 200,000 draws all five seeds did ([W01](w01-prefix-rise.md)). More draws settle this, not another seed.
-- **If one empty draw withholds a ratio interval, more draws can make withholding nearly certain.** On one [pair of tags](own-tag-reply.md), one of 27 exchange draws lost the denominator in each affected window. In [two constructed dive panels](../../experiments/empty-draw/README.md), the same individual ratios gave 80.71% versus 27.64% chance of keeping every denominator over 9,999 paired draws. [Count jointly](../../experiments/empty-draw/score.py) on development before calibrating. This check cannot certify power.
+- **If one empty draw withholds a ratio interval, more draws can make withholding nearly certain.** On one [pair of tags](own-tag-reply.md), one of 27 exchange draws lost the denominator in each affected window. In [constructed dive panels](../../experiments/empty-draw/README.md), keeping every denominator through 9,999 paired draws had an 80.71% versus 65.14% chance when all eleven support counts matched post hoc. The planned comparison matched ten and gave 80.71% versus 27.64%. [Count jointly](../../experiments/empty-draw/score.py) on development before calibrating. This check cannot certify power.
 - **A band of shuffles is no confidence interval** ([T-1685](contrast.md)), and a power figure is no limit. "Rules out 30%" was read off one. A direct limit, made later, let the sentence stand ([T-1443](../failed/wearer-heard-type.md)).
+- **A sensitive test can still give a limit that is too low.** With a [2.2 ms shift timed from past clicks](../../experiments/heard-prefix/README.md), the all-pairs score reached uncorrected p ≤ .05 in 63 of 64 simulations but its upper limit missed the known size in all 64. With the completed-cycle model the limit covered it in all 64.
 
 ## Could the test have seen it?
 
@@ -72,9 +73,11 @@ That last page says it does not show that the effects are absent. A later note o
 ## Before you score
 
 1. Run your whole rule on worlds without an effect that keep each animal's own rhythm and the gaps in the record. [The null bench](../../tools/null-bench.md) does part of this for exchanges of codas. Its whales share no mood, noise or company, so real false alarms can be higher.
-2. Print where the shuffled values lie, and how many cases the shuffle can change.
+2. Print where the shuffled values lie, and how many cases the shuffle can change. Count separately the cases in groups whose **score** can change. In the [T02 return forecast](../../experiments/target-clock-bouts/README.md), 24 of 103 tempo flags could move within conversations. Two could only swap between returns that were both early, leaving the score fixed.
 3. Plant the effect in the raw record, all cases together, and pass it through every step. Say [what the study could detect](../../.agents/skills/autoresearch/references/commands/classic.md#what-could-this-study-detect) before the score.
+   In [54 clips combined in pairs](../../discoveries/six-in-mixtures.md), scattering the observed losses at random underestimated the number of intact six-click runs. For tests that require several earlier marks in a row, check losses by level above background too.
 4. Name the unit and fix its weight in the plan. Print the score with one vote per date or animal and with one vote per case, and say how much the largest unit carries.
+   Several overlapping histories can change with one mark. In [a Hatteras mixture](../failed/weaker-arrivals.md#what-a-recovered-peak-can-cost), five inserted peaks interrupted 17 six-click histories. Count newly broken ones alongside those recovered.
 5. Call a range calibrated only if you measured how often it holds the truth.
 
 ## How this page was made

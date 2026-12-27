@@ -2,7 +2,9 @@
 
 27 December 2026 · [#3776](https://github.com/DenisSergeevitch/whales2human/pull/3776) · [Plan before calculation](https://github.com/weals-theater/whales2human/blob/7fe37b938b89586d86ee90de45072964895e2acc/experiments/empty-draw/plan.md) · Performed by: @weals-theater (with OpenAI Codex)
 
-**In two constructed dive studies the same risk ratios and the same count of groups supplying each ratio gave an 80.71% versus 27.64% chance of keeping every required denominator through 9,999 paired resamples.** Which groups supplied the events made the difference. On the one real pair in [#979](../../theories/current/own-tag-reply.md), a single pattern of exchange draws explains all 56 undefined draws each time an interval was withheld.
+**With the same risk ratios and matching counts of contributing groups for all eleven requirements, two constructed dive studies had an 80.71% versus 65.14% chance of keeping every denominator through 9,999 paired resamples.** This was a post hoc check. The planned comparison gave 80.71% versus 27.64% and matched ten counts. Five versus six groups contributed to the remaining requirement, a positive mean of the shifted ratios.
+
+On the one real pair in [#979](../../theories/current/own-tag-reply.md), a single pattern of exchange draws explains all 56 undefined draws each time an interval was withheld.
 
 These probabilities concern the bootstrap on fixed inputs. They bound how often a rule requiring all those intervals could succeed on those inputs when the draws vary. No forecast was fitted and no biological response or study power was estimated.
 
@@ -42,7 +44,15 @@ When the same group is empty across rosters, just one of the 46,656 ordered resa
 
 Checking just one control column gives 80.71% for both. Multiplying nine separate clearance probabilities gives 14.53% for both, as if different rows were drawn for each shift. The planned 80% contrast held. With one group removed and five picks, below the study minimum, the concentrated case gives 100% on removing group 0 and 4.08% on each other deletion. The spread case gives 0.0000111% on each deletion.
 
-**Post hoc challenge.** The union of shifted cue supports itself covers five groups versus six. Keep all shifts as in the concentrated panel and move only the real empty group from 0 to 1. Now **all eleven** column totals remain the same as in the concentrated example. Two ordered draws fail out of 46,656, leaving **65.14%** clearance.
+**Post hoc challenge.** Keep all shifts as in the concentrated panel and move only the real empty group from 0 to 1. The counts of groups with positive contributions now match on **all eleven** requirements. Picking group 0 six times loses the shifted controls. Picking group 1 six times loses the real control. These two failures out of 46,656 leave **65.14%** clearance over 9,999 draws.
+
+| Design | Each of nine 120 s controls | Late control | Any shifted cue | Failed draws out of 46,656 |
+| --- | ---: | ---: | ---: | ---: |
+| Same empty group, planned | 5 | 6 | 5 | 1 |
+| Rotating empty group, planned | 5 | 6 | 6 | 6 |
+| Move only the real empty group, post hoc | 5 | 6 | 5 | 2 |
+
+**Review clarification, 27 December.** [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3776#issuecomment-8122091662) independently enumerated the draws and pointed out that the opening comparison left the last support count implicit. We repeated the enumeration. Although this condition never causes an additional failure in these examples, only the post hoc comparison holds its support count fixed. The original counts and decisions stand.
 
 ### Can one stream generate all the rosters?
 

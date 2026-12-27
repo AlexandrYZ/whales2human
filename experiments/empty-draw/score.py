@@ -87,6 +87,9 @@ def panel(spread, swap=False):
 
 
 def demo():
+    def sizes(rows):
+        return [sum(x > 0 for x in col) for col in zip(*rows)]
+
     m, B = 6, 9999
     n = m ** m
     for name, spread in (("concentrated", False), ("spread", True)):
@@ -98,6 +101,8 @@ def demo():
         late = Fraction(sum(r[3] for r in data), sum(r[2] for r in data))
         print(name, "ratios", *ratios, "Q", q, "late", late)
         rows = [requirements(b, a, l) for b, a, l, _ in data]
+        assert sizes(rows) == [5]*9 + [6, 6 if spread else 5]
+        print("positive groups per requirement", sizes(rows))
         g = covered(rows)
         print(f"bad {n-g}/{n}  clears 80% ceiling screen {at_least_80(g, n, B)}")
         for draws in (1, 100, 1000, B, 100000):
@@ -110,9 +115,7 @@ def demo():
     print(f"nine independent control columns {all_clear(n-1,n,9*B):.10f}")
     a, b = [[requirements(c, x, l) for c, x, l, _ in panel(False, move)]
             for move in (False, True)]
-    def sizes(rows):
-        return [sum(x > 0 for x in col) for col in zip(*rows)]
-    assert sizes(a) == sizes(b)
+    assert sizes(a) == sizes(b) == [5]*9 + [6, 5]
     print("post hoc real swap", sizes(b), "bad", n - covered(b),
           "of", n, "clear", f"{all_clear(covered(b), n, B):.10f}")
     for m in (6, 8, 10, 12, 16, 24, 32, 64):
