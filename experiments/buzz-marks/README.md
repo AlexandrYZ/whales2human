@@ -118,7 +118,7 @@ A list without a buzz also shows a gap in the clicks there, so a hunt can pass f
 
 ### How much of each list stands in rapid runs
 
-*Added on 27 December 2026 after two studies had stumbled over it, and corrected the same day after a [review](https://github.com/DenisSergeevitch/whales2human/pull/3718#pullrequestreview-6520174575): the groups are named by what was measured, and what it means for buzzes is said only of lists that were checked. A description, no plan and no score.*
+*Added on 27 December 2026 after two studies had stumbled over it, and corrected the same day after [two](https://github.com/DenisSergeevitch/whales2human/pull/3718#pullrequestreview-6520174575) [reviews](https://github.com/DenisSergeevitch/whales2human/pull/3718#pullrequestreview-6520376304): the groups are named by what was measured, what it means for buzzes is said only of lists that were checked, and a gap is called a gap in the listed clicks, not a silence. A description, no plan and no score.*
 
 **In 88 of the 118 listed tags less than 5% of the clicks stand in rapid runs, in 29 it is 10% or more.** A rapid run is five or more gaps in a row under 0.2 s, as in a buzz. The shares go up to 3% in the 88 and up to 77% in the 29. One list, sw21_209a, lies between with 9%. [holds.csv](holds.csv) has a row for each list, by [holds.py](holds.py).
 
@@ -144,14 +144,16 @@ A list without a buzz also shows a gap in the clicks there, so a hunt can pass f
 
 So all seven of the 88 that could be checked lack most of the buzzes. For the other 81 nobody knows.
 
-**Nor is a gap a buzz.** For the six Azores lists we laid the half minutes of S340A over the clicks by depth ([azores.py](azores.py), [output](azores.txt), [rows](azores.csv)). A silence of 5 s or more touches 376 of 534 half minutes with a counted buzz, and 912 of 2,609 others of the hunt. But of 990 silences of 5 to 20 s only 298 (30%) lie in a half minute with a buzz, where chance gives 17%. If the half minutes are moved by 30 s or more, 24% or less are left, so they lie in the right place.
+**A gap in the listed clicks does not prove a buzz.** For the six Azores lists we laid the half minutes of S340A over the clicks by depth ([azores.py](azores.py), [output](azores.txt), [rows](azores.csv)). A gap of 5 s or more touches 376 of 534 half minutes with a counted buzz, and 912 of 2,609 others of the hunt. But of 990 gaps of 5 to 20 s only 298 (30%) lie in a half minute with a buzz, where chance gives 17%. If the half minutes are moved by 30 s or more, 24% or less are left, so they lie in the right place.
+
+**Nor does it prove that the whale was silent, on any list.** Three of the six lists that hold most of the marked buzzes miss some of them: sw10_150a 21 of 187, sw05_196a 7 of 139, sw16_131a 1 of 42 ([recordings.csv](recordings.csv)). And marked buzzes say nothing about single clicks that a list may lack.
 
 A comparison of two lists, and even more of two seas, can therefore be one of rapid runs. Two open studies show what that does:
 
 - **It turned the sign of a depth.** The clicks in rapid runs lie 71 m deeper than the others of their dive. So gaps in the clicks came out 27 m deeper than the mean of the dive in the lists below 10%, and 27 m shallower in the lists with 10% or more. Measured from the other clicks alone, the 27 m shallower become 3 m deeper ([#3619](https://github.com/DenisSergeevitch/whales2human/pull/3619#pullrequestreview-6519935944)).
 - **It hid a change of pace.** At equal length a deeper dive holds fewer clicks, −0.18 (p = .0006) without those in rapid runs and −0.03 (p = .67) with them ([#3629](https://github.com/DenisSergeevitch/whales2human/pull/3629#pullrequestreview-6519949601)).
 
-**What to do:** take the clicks in rapid runs out first, then give the result for each group. Read a gap as a silence of the whale only on a list that was checked and holds the marked buzzes: sw05_196a, sw09_153a, sw10_150a, sw16_131a, sw16_134a and sw19_253b of the 118. Do not read it as a buzz.
+**What to do:** take the clicks in rapid runs out first, then give the result for each group. Call a gap a gap in the listed clicks, on every list. Whoever wants to say that the whale was silent in a given interval, or that it buzzed, needs evidence from that interval that does not come from the list, such as the sound itself or what a person marked there.
 
 The six lists off the Azores are short by our own line above, too, so it is 19 of 46. We did not score the 28 studies again without them. The runs on the 27 confirmed lists leave them out.
 

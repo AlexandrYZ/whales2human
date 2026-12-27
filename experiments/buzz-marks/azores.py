@@ -20,7 +20,7 @@ TABLE = "48c17b4e8dc413f1158f98934f13f17986e67b4586e1002bf1a426cf0bfbbd54"
 PAIRS = {"2018_11": "sw18_292a", "2019_12": "sw19_088a", "2019_5": "sw19_137a", "2019_6": "sw19_158a", "2019_7": "sw19_160a", "2019_8": "sw19_163a"}
 LONG, FAST = 5, .2                       # as in holds.py
 COLUMNS = ("recording", "buzzes_counted", "rapid_runs", "halves_with_buzz", "placed", "touch_run", "touch_run_10s_margin", "other_halves", "other_touch_run",
-           "silence_5s_with_buzz", "silence_5s_other", "gaps_5_to_20s", "gaps_in_halves_with_buzz")
+           "gap_5s_with_buzz", "gap_5s_other", "gaps_5_to_20s", "gaps_in_halves_with_buzz")
 SHIFTS = (-120, -60, -30, -20, -10, 0, 10, 20, 30, 60, 120)
 
 
@@ -80,8 +80,8 @@ def main(clicks, table, write=None):
         hunt = near & ((g.phase == "Bottom").to_numpy() | buzz)
         hit = {m: np.array([((r[:, 0] < x + 30 + m) & (r[:, 1] > x - m)).any() for x in at]) for m in (0, 10)}
         i, k = np.clip(np.searchsorted(t, at) - 1, 0, None), np.clip(np.searchsorted(t, at + 30), None, len(t) - 1)
-        quiet = np.array([np.diff(t[p:q + 1]).max(initial=0) for p, q in zip(i, k)])           # the longest silence that touches the half minute
-        gap = np.flatnonzero((np.diff(t) >= 5) & (np.diff(t) <= 20))                           # silences of 5 to 20 s, by their middle
+        quiet = np.array([np.diff(t[p:q + 1]).max(initial=0) for p, q in zip(i, k)])           # the longest gap that touches the half minute
+        gap = np.flatnonzero((np.diff(t) >= 5) & (np.diff(t) <= 20))                           # gaps of 5 to 20 s, by their middle
         mid = (t[gap] + t[gap + 1]) / 2
         for shift in SHIFTS:
             inside = [w[0] for w in (np.flatnonzero(hunt & (at + shift <= m) & (m < at + shift + 30)) for m in mid) if len(w)]
@@ -91,11 +91,11 @@ def main(clicks, table, write=None):
         out.append((int(g.buzzes.sum()), len(r), int(buzz.sum()), int((buzz & near).sum()), *(int((buzz & near & hit[m]).sum()) for m in (0, 10)), int((hunt & ~buzz).sum()), int((hunt & ~buzz & hit[0]).sum()),
                     int((buzz & near & (quiet >= 5)).sum()), int((hunt & ~buzz & (quiet >= 5)).sum()), *gaps))
         x = out[-1]
-        print(f"{tag}: {x[0]} buzzes counted, {x[1]} rapid runs on the list. {x[3]} of {x[2]} half minutes with a buzz placed, {x[4]} of them touch a rapid run ({x[5]} with 10 s more on both sides), {x[8]} a silence of 5 s or more. "
-              f"{x[6]} others of the hunt: {x[7]} and {x[9]}. Silences of 5 to 20 s: {x[10]}, {x[11]} of them in a half minute with a buzz. Depths differ by {np.nanmedian(off):.0f} m in the middle")
+        print(f"{tag}: {x[0]} buzzes counted, {x[1]} rapid runs on the list. {x[3]} of {x[2]} half minutes with a buzz placed, {x[4]} of them touch a rapid run ({x[5]} with 10 s more on both sides), {x[8]} a gap of 5 s or more. "
+              f"{x[6]} others of the hunt: {x[7]} and {x[9]}. Gaps of 5 to 20 s: {x[10]}, {x[11]} of them in a half minute with a buzz. Depths differ by {np.nanmedian(off):.0f} m in the middle")
     s = np.sum(out, axis=0)
-    print(f"all six: {s[0]} buzzes counted, {s[1]} rapid runs. With a buzz {s[4]} of {s[3]} half minutes touch a rapid run ({s[5]} with the margin), without one {s[7]} of {s[6]}. Silence of 5 s or more: {s[8]} of {s[3]} and {s[9]} of {s[6]}")
-    print(f"silences of 5 to 20 s in the hunt: {s[10]}, {s[11]} of them ({s[11] / s[10]:.0%}) in a half minute with a buzz, which are {s[3] / (s[3] + s[6]):.0%} of the half minutes")
+    print(f"all six: {s[0]} buzzes counted, {s[1]} rapid runs. With a buzz {s[4]} of {s[3]} half minutes touch a rapid run ({s[5]} with the margin), without one {s[7]} of {s[6]}. Gap of 5 s or more: {s[8]} of {s[3]} and {s[9]} of {s[6]}")
+    print(f"gaps of 5 to 20 s in the hunt: {s[10]}, {s[11]} of them ({s[11] / s[10]:.0%}) in a half minute with a buzz, which are {s[3] / (s[3] + s[6]):.0%} of the half minutes")
     print("the same share with the table moved by some seconds:", ", ".join(f"{k:+d} s {b / n:.0%}" for k, (n, b) in moved.items()))
     if write:
         with open(write, "w", newline="") as f:
