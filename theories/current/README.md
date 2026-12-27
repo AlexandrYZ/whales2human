@@ -19,7 +19,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-3944 · Does a sperm whale begin to click when it becomes audible?](already-clicking.md) · @codeproger · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944). Before about half of 841 beginnings at one recorder a faint train is already there, by its rhythm mostly the same whale. [A list](../../experiments/turn-to-starter/results/marks.csv) marks each of 1,272. Try the same search at a second recorder.
+[T-3944 · Does a sperm whale begin to click when it becomes audible?](already-clicking.md) · @codeproger · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944). Before about half of 841 beginnings at one recorder a faint train is already there, by our counts more than half of them the same whale. [A list](../../experiments/turn-to-starter/results/marks.csv) marks each of 1,272. Try the same search at a second recorder.
 
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 

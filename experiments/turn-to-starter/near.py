@@ -43,6 +43,8 @@ def tell(folder):
             print(f"   {what} degrees to the side {100 * back(every):.1f}% ({ci(back)}) of {n[k].sum():.0f}" + (f". Without as many others {100 * rest(every):.0f}% ({ci(rest)})" if some is COUNT else ""))
         def same(d): d = d[k[d]]; h = d[f[d] > 0]; return f[d].mean() * (np.nanmean(x[h]) - np.nanmean(s[h])) / (np.nanmean(l[d]) - np.nanmean(s[h]))
         print(f"   by rhythm, all finds times the share that is the same whale: {100 * same(every):.0f}% ({ci(same)})")
+        h = np.flatnonzero(k & (f > 0)); only = lambda d: same(d) / f[d[k[d]]].mean()
+        print(f"   of these finds alone, the same whale by rhythm: {100 * only(every):.0f}% ({ci(only)}), read in {np.sum(~np.isnan(x[h]))} of {len(h)}. Score {np.nanmean(x[h]):+.2f}, loud train moved {np.nanmean(s[h]):+.2f}, cut {np.nanmean(l[k]):+.2f}")
 
 
 if __name__ == "__main__":

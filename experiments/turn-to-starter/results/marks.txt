@@ -16,4 +16,5 @@ even weeks: 841, a faint train before 468
    the same round the mean direction: 140, a faint train before 34
    with a followed whale nearby: 306, a faint train before 134
    without one: 535, a faint train before 334
+nothing found, at most 3 clicks before, not after a noise, 18 dB or louder: 185. 60 to 120 s before: 104 with at most 3 clicks, 53 with 4 or more, 40 of them with 10 or more, 28 not recorded
 rhythm_goes_on: {'yes': 332, 'unclear': 176, 'no': 139, 'empty': 625}

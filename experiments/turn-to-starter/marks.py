@@ -20,7 +20,7 @@ if __name__ == "__main__":
         for r in rows(HERE / f"results/{half}/beginnings.csv.gz"):
             if r["turned"] != "0": continue
             k = known[key(r)]; b = float(k["begin"]); t, u = C[k["recording"]]; q = (t >= b - 60.005) & (t < b - .005)          # the time is rounded to 0.01 s, the first click itself does not count
-            T.append({"recording": r["recording"], "weeks": half, **{c: k[c] for c in ("begin", "bearing", "height", "pace", "loud", "listeners")}, "clicks_before": int((angle(u[q], unit(float(k["bearing"]), float(k["height"]))) < 6).sum()), "clicks_before_first": int(k["before60"]), "after_noise": "yes" if noise[key(r)] else "no",
+            T.append({"recording": r["recording"], "weeks": half, **{c: k[c] for c in ("begin", "bearing", "height", "pace", "loud", "listeners")}, "clicks_before": int((angle(u[q], unit(float(k["bearing"]), float(k["height"]))) < 6).sum()), "clicks_before_first": int(k["before60"]), "clicks_60_to_120": int(k["before120"]) - int(k["before60"]) if int(k["before120"]) >= 0 else "", "after_noise": "yes" if noise[key(r)] else "no",
                       "faint_train_before": "yes" if found(r) else "no", "score": r["score"], "degrees_off": r["off"], "rhythm_goes_on": {"1": "yes", "0": "unclear", "-1": "no", "": ""}[rhythm[key(r)]]})
     T.sort(key=lambda r: (r["recording"], float(r["begin"])))
     with open(sys.argv[2], "w", newline="") as f: w = csv.DictWriter(f, T[0], lineterminator="\n"); w.writeheader(); w.writerows(T)
@@ -30,4 +30,6 @@ if __name__ == "__main__":
         say("   nothing found, at most 3 clicks before, not after a noise, 13.8 dB or louder", [r for r in R if r["faint_train_before"] == "no" and r["clicks_before"] <= 3 and r["after_noise"] == "no" and float(r["loud"]) >= 13.8])
         say("   the rule without the sound, no click before round the first click, 18 dB or louder", [r for r in R if r["clicks_before_first"] == 0 and float(r["loud"]) >= 18]); say("   the same round the mean direction", [r for r in R if r["clicks_before"] == 0 and float(r["loud"]) >= 18])
         say("   with a followed whale nearby", [r for r in R if int(r["listeners"]) > 0]); say("   without one", [r for r in R if int(r["listeners"]) == 0])
+    U = [r for r in T if r["faint_train_before"] == "no" and r["after_noise"] == "no" and r["clicks_before"] <= 3 and float(r["loud"]) >= 18]; k = [r["clicks_60_to_120"] for r in U if r["clicks_60_to_120"] != ""]
+    print(f"nothing found, at most 3 clicks before, not after a noise, 18 dB or louder: {len(U)}. 60 to 120 s before: {sum(q <= 3 for q in k)} with at most 3 clicks, {sum(q > 3 for q in k)} with 4 or more, {sum(q >= 10 for q in k)} of them with 10 or more, {len(U) - len(k)} not recorded")
     print("rhythm_goes_on:", {v or "empty": sum(r["rhythm_goes_on"] == v for r in T) for v in ("yes", "unclear", "no", "")})

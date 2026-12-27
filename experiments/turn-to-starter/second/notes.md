@@ -1,7 +1,7 @@
 # The second program
 
 Written on 27 December 2026 by another agent from [`method.md`](../method.md) alone. It had the lists of beginnings, hosts and donors, the cut sound and the click file, and of the shared programs only those that tell the array and read the tables. It did not see
-`gate.py`, `train.py`, `beside.py`, `other.py`, `inside.py` or any of their results. [`second.py`](second.py) is the program, [`report.txt`](report.txt) its numbers, [`doubts.py`](doubts.py) and [`doubts.txt`](doubts.txt) its look at weak points.
+`gate.py`, `train.py`, `beside.py`, `other.py`, `inside.py` or any of their results. [`second.py`](second.py) is the program, [`report.txt`](report.txt) its numbers, [`doubts.py`](doubts.py), [`doubts2.py`](doubts2.py) and [`loudness.py`](loudness.py) its look at weak points, each with its output beside it.
 The comparison below was made by the first author.
 
 | | First program, odd and even weeks | Second program |
@@ -31,5 +31,5 @@ The second program found these gaps in `method.md`. They stay in the text as the
 - **Silence.** Where a recording had not begun or had ended the sound is zero, and the text does not say that nothing counts there. The second program first took the rounding noise of the filter for clicks, left it out and searched those pieces again (`silence.json`). No count above changed.
 - **"Not after a noise"** in the output on the rhythm compares these beginnings with the cut trains of all. The second program compares them with their own: 82% instead of 95% on the odd weeks, 70% instead of 77% on the even ones.
 - **The clicks before.** The rule allows 3 clicks within 6 degrees of the *first click*, the search looks in the *mean direction* of the minute after it. Round that, 23 and 97 beginnings have more than 3, up to 69. Without them the share without the false finds is 50 and 49%.
-- **The weight of the last faint clicks.** The loud trains that stand for the same whale lose clicks above some 30 dB, because their rest is loud too. With the clicks of the tables instead of linked trains the same whale would score 0.68 and 0.72, and the share would be 55 and 54%. We had tried and left this
+- **The weight of the last faint clicks.** The loud trains that stand for the same whale lose clicks, above 30 dB four of five ([output](loudness.txt)), because the rest is loud there too. With the clicks of the tables instead of linked trains the same whale would score 0.68 and 0.72, and the share would be 55 and 54% ([output](doubts2.txt)). We had tried and left this
   ([gate.md](../gate.md)): faint trains are linked trains and miss clicks as well. The check on trains of real whales made faint gives +0.29 and +0.39 for the same whale ([known.py](../known.py)), near the 0.35 of the odd weeks used here and far from 0.68.

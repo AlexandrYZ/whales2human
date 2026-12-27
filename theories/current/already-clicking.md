@@ -1,8 +1,8 @@
 # T-3944 · Does a sperm whale begin to click when it becomes audible? Before about half of such beginnings a faint train is already there
 
-**Often it has been clicking before, too faintly for the tables.** Before about half of the beginnings at one recorder a faint train of clicks already comes from the same side, more than other whales nearby would explain. By its rhythm it is mostly the same whale, though [one of our counts](#is-it-the-same-whale) speaks against that. [T-2069](../failed/start-stop.md) already said that most starts are whales that turn towards the recorder or away from it. New here is a check of each beginning in the sound itself, and [a list of 1,272 beginnings](../../experiments/turn-to-starter/results/marks.csv) with a mark for each.
+**Often it has been clicking before, too faintly for the tables.** Before about half of the beginnings at one recorder a faint train of clicks already comes from the same side, more than other whales nearby would explain. More than half of these trains, by our counts, are [the same whale](#is-it-the-same-whale): 75% by the rhythm, some 55% by two stricter counts. [T-2069](../failed/start-stop.md) already said that most starts are whales that turn towards the recorder or away from it. New here is a check of each beginning in the sound itself, and [a list of 1,272 beginnings](../../experiments/turn-to-starter/results/marks.csv) with a mark for each.
 
-**So "a whale begins to click" should not be read from a click table alone.** Whoever asks what other whales do at that moment asks, about half the time, about a moment at which nothing began. We wanted to ask that ourselves, whether hunting whales turn towards a neighbour that begins. [Too few real beginnings are left for it](#the-test-we-did-not-run), and we did not run that test.
+**So "a whale begins to click" should not be read from a click table alone.** Whoever asks what other whales do at that moment asks, in some 42 to 48% of cases, about a whale that already clicked faintly in the minute before. We wanted to ask that ourselves, whether hunting whales turn towards a neighbour that begins. [Too few beginnings stay clean for it](#the-test-we-did-not-run), and we did not run that test.
 
 @codeproger with Claude Code (Claude Opus 5.6) · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944) · [plan with two dated amendments](../../experiments/turn-to-starter/gate.md) · [the whole method in words](../../experiments/turn-to-starter/method.md) · [replay](../../experiments/README.md#does-a-sperm-whale-begin-to-click-when-it-becomes-audible) · stage `SENDER` · exploratory
 
@@ -26,29 +26,37 @@ For each one we added up the four hydrophones in the direction of the whale and 
 | A faint train before, from within 5 degrees | 56% (52 to 59) | **56% (49 to 60)** |
 | Less what is found 45 degrees and more to the side, as first planned | 50% (47 to 54) | **51% (44 to 56)** |
 | Less what is found 12 and 16 degrees to the side, [amended](../../experiments/turn-to-starter/gate.md#second-amendment-of-27-december-2026-after-the-even-weeks-were-read) after the 56% were known | 48% (44 to 52) | **48% (41 to 54)** |
-| Of the faint trains, the same whale by its rhythm | 89% (75 to 111) | **74% (62 to 91)** |
+| Of the trains found, the same whale by its rhythm, where it can be read | 81% (61 to 103) | **75% (62 to 93)** |
 
 Intervals are 95% over whole weeks. A share can come out above 100% because it is the ratio of two estimates. Within 3 degrees a faint train lies before 39% of the even beginnings, within 8 degrees before 70%.
 
 **Two ways of taking off the others give about the same.** The first counts what the search finds in directions right beside the beginning, where another whale of the same group could be. That leaves 48%. The rhythm needs no such background: 56% times the share whose rhythm fits the same whale is 42% (34 to 51), on the odd weeks 45% (33 to 59). Both start from the same finds.
 
-**The louder the beginner, the more often it is real.** Of the beginnings under 14 dB three in four have a faint train before, of those of 22 dB and more one in four, not many more than the 15% beside them. A loud whale that had been clicking all along would have been heard before.
+**48% is rather the upper side.** Nearer than 12 degrees the background cannot be measured, and it rises slowly towards the whale, on the even weeks from 11.7% at 30 degrees to 14.5% at 12 ([output](../../experiments/turn-to-starter/results/even/near.txt)).
+
+**The louder the beginner, the less often a faint train is found before it.** Under 14 dB it is 74% (66 to 81), at 22 dB and more 25% (19 to 30). That is still more than the 15% beside them.
 
 **An empty table is no silence.** 411 of the even beginnings have not one click of the tables within 6 degrees in the minute before. A faint train still lies before 43% of them. In directions just as empty, 45 degrees and more to the side, it is 10%.
 
 ## Is it the same whale?
 
-**Mostly yes, by the rhythm: 74% (62 to 91) of the faint trains on the even weeks.** The same whale clicks on in its own step, so its first loud click falls a whole number of steps after the last faint one. Another whale may begin at any moment. We compared the real beginnings with loud trains moved in time, which stand for another whale, and with loud trains cut in two, which stand for the same.
+**By the rhythm 75% (62 to 93) of the trains on the even weeks are, 81% (61 to 103) on the odd ones.** The same whale clicks on in its own step, so its first loud click falls a whole number of steps after the last faint one. Another whale may begin at any moment. We compared the beginnings with loud trains moved in time, which stand for another whale, and with loud trains cut in two, which stand for the same. The rhythm can be read in 362 of the 468 trains of the even weeks and in 198 of the 240 of the odd ones. That the others are alike is our assumption.
 
-**But the rhythm sees only the last seconds.** If another whale clicked for most of the minute and the beginner only for the last 3 s, our count would call 85 to 94% of such cases the same whale. A [second look](../../experiments/turn-to-starter/results/even/inside.txt) asks whether the last 10 s go on in the rhythm of the 50 s before, and finds the same whale in 100% (89 to 119). It could be asked for 274 of the 448 trains. It does not fully close the gap, because the last 10 s may themselves be mostly the other whale's.
+**With a stricter yardstick it is 54 and 55%.** The [second program](#a-second-program) also asked what the same whale would score if no click of its loud train were missed, by the clicks of the tables alone: +0.72 and +0.68 instead of +0.47 and +0.35 ([output](../../experiments/turn-to-starter/second/doubts2.txt)). We think that too strict, because a faint train does miss clicks. But **the careful reading is: more than half of them.**
 
-**Tested where the answer is known.** The agent that reviewed this work turned loud whales down until they were as faint as the trains in question, on the odd weeks. The score was +0.29 and +0.39 for the same whale and −0.11 and −0.17 for another one, at two loudnesses. Our stand-ins had +0.35 and −0.18, much the same. Faint trains found 12 to 20 degrees beside a beginner, other whales or false finds, have −0.18 with its loud clicks. Those from its own direction have +0.25. With these yardsticks the same whale makes 78% (50 to 101) on the odd weeks ([output](../../experiments/turn-to-starter/results/odd/known.txt), [beside](../../experiments/turn-to-starter/results/odd/around.txt)). The two programs are the reviewer's, [`known.py`](../../experiments/turn-to-starter/known.py) and [`around.py`](../../experiments/turn-to-starter/around.py). The search and the score in them are ours, so they check the method and are no second search.
+**The rhythm sees only the last seconds.** If another whale clicked for most of the minute and the beginner only for the last 3 s, our count would call 85 to 94% of such cases the same whale. A [second look](../../experiments/turn-to-starter/results/even/inside.txt) asks whether the last 10 s go on in the rhythm of the 50 s before, and finds the same whale in 100% (89 to 119). It could be asked for 274 of the 448 trains. It does not fully close the gap, because the last 10 s may themselves be mostly the other whale's.
 
-**One count speaks against it.** If the faint whale were another one, it should click on between the clicks of the beginner. By that count 44% (17 to 62) of the faint trains do, on the odd weeks 45% (26 to 59). That would leave 56% for the same whale. We trust it less, because the search "finds" such a second train also after 31% of the beginnings that had no faint train at all, on the odd weeks after 40%.
+**One count speaks against it.** If the faint whale were another one, it should click on between the clicks of the beginner. By that count 44% (17 to 62) of the faint trains do, on the odd weeks 45% (26 to 59). That would leave 56% for the same whale. We trust it less, because the search "finds" such a second train also after 31% of the beginnings that had no faint train at all, on the odd weeks after 40%. This version was not tried on a known answer.
+
+**The rhythm was tried where the answer is known.** The agent that reviewed this work turned loud whales down until they were as faint as the trains in question, on the odd weeks. The score was +0.29 and +0.39 for the same whale and −0.11 and −0.17 for another one, at two loudnesses. Our stand-ins had +0.35 and −0.18, much the same. Faint trains found 12 to 20 degrees beside a beginner, other whales or false finds, have −0.18 with its loud clicks. Those from its own direction have +0.25. With these yardsticks the same whale makes 78% (50 to 101) on the odd weeks ([output](../../experiments/turn-to-starter/results/odd/known.txt), [beside](../../experiments/turn-to-starter/results/odd/around.txt)). The two programs are the reviewer's, [`known.py`](../../experiments/turn-to-starter/known.py) and [`around.py`](../../experiments/turn-to-starter/around.py). The search and the score in them are ours, so they check the method and are no second search.
+
+**As planned, the count also took trains heard only in the last 10 s.** So counted it is 74% (62 to 91) on the even weeks, foretold were 70% or more, and 89% (75 to 111) on the odd ones ([output](../../experiments/turn-to-starter/results/even/other.txt)). The two halves differ almost only in the yardstick: the score of the beginnings is +0.31 and +0.29, that of the cut loud trains +0.47 and +0.35.
 
 ## How to use it
 
-**Take [the list](../../experiments/turn-to-starter/results/marks.csv) if you need real beginnings at this recorder.** Take rows with `faint_train_before` = no, `after_noise` = no, `clicks_before` of 3 or less, and `loud` of 18 dB or more. That leaves 185 of 1,272. By our estimate 12 to 16% of these had still clicked before, too faintly for our search too. Between 13.8 and 16 dB it would be 80%.
+**For beginnings after two quiet minutes take [the list](../../experiments/turn-to-starter/results/marks.csv).** Take rows with `faint_train_before` = no, `after_noise` = no, `loud` of 18 dB or more, and 3 or less in both `clicks_before` and `clicks_60_to_120`. That leaves **104 of 1,272**. The last condition matters most: without it there are 185, and 53 of them had 4 clicks or more from that side one to two minutes before, 40 of these 10 or more. For 28 that minute was not recorded ([output](../../experiments/turn-to-starter/results/marks.txt)).
+
+**Even these are not proven beginnings.** The minute from 120 to 60 s before was looked at in the tables only, not in the sound. And a model from whales that were followed says that at 18 dB and more some 7 to 21% of those with nothing found still clicked, too faintly for our search too: 16 and 12% on the even weeks for 18 to 22 dB and for more, 21 and 7% on the odd ones. Between 13.8 and 16 dB it would be 80 and 60%.
 
 | Column | Meaning |
 | --- | --- |
@@ -58,6 +66,7 @@ Intervals are 95% over whole weeks. A share can come out above 100% because it i
 | `listeners` | other whales that were followed at that moment, 15 degrees or more away |
 | `clicks_before` | clicks of the tables within 6 degrees of that direction in the 60 s before |
 | `clicks_before_first` | the same within 6 degrees of the first click instead, as the rule for a beginning asks. Never more than 3 |
+| `clicks_60_to_120` | clicks of the tables within 6 degrees of the first click, 60 to 120 s before. Empty if the recording begins later |
 | `after_noise` | `yes` if a noise ended just then (10 of the 59 s before were 6 dB louder) |
 | `faint_train_before` | `yes` if the score is 3.6 or more and the train points at most 5 degrees away |
 | `score`, `degrees_off` | how strong the best train is, and by how many degrees it points elsewhere |
@@ -71,25 +80,25 @@ Intervals are 95% over whole weeks. A share can come out above 100% because it i
 
 ## The test we did not run
 
-Our [plan](../../experiments/turn-to-starter/gate.md) wanted to know first whether enough real beginnings are left to ask if hunting whales turn towards a neighbour that begins. It set three conditions before the sound was opened. The search passed two, and the third failed: with 38% of the clean beginnings still false, the 1,158 listeners are worth 447, and 910 were needed ([output](../../experiments/turn-to-starter/results/even/tell.txt)). Counting one vote for each listener gives 699, also too few ([output](../../experiments/turn-to-starter/results/even/beside.txt)). So no course of any whale was read.
+Our [plan](../../experiments/turn-to-starter/gate.md) wanted to know first whether enough clean beginnings are left to ask if hunting whales turn towards a neighbour that begins. It set three conditions before the sound was opened. The search passed two, and the third failed. By our model 38% of the beginners that pass as clean had still clicked before, so the 1,158 listeners are worth 447, and 910 were needed ([output](../../experiments/turn-to-starter/results/even/tell.txt)). Counting one vote for each listener gives 699, also too few ([output](../../experiments/turn-to-starter/results/even/beside.txt)). So no course of any whale was read.
 
 ## A second program
 
-Another agent wrote a [second program](../../experiments/turn-to-starter/second/second.py) from the [method in words](../../experiments/turn-to-starter/method.md), without seeing ours or its numbers. It gives the same 1,272 beginnings and the same shares: a faint train before 240 and 467 of them (ours 240 and 468), the same whale in 88% (76 to 107) and 74% (60 to 93). We followed every single difference to its cause. All come from places where the text can be read in two ways, or from rounding: one beginning hangs on a click exactly 4 degrees away, and by either reading there are 431 in the odd weeks and no faint train before this one ([notes](../../experiments/turn-to-starter/second/notes.md)).
+Another agent wrote a [second program](../../experiments/turn-to-starter/second/second.py) from the [method in words](../../experiments/turn-to-starter/method.md), without seeing ours or its numbers. It gives the same 1,272 beginnings and the same shares: a faint train before 240 and 467 of them (ours 240 and 468), the same whale in 88% (76 to 107) and 74% (60 to 93) where ours, counted as planned, has 89% and 74%. We followed every single difference to its cause. All come from places where the text can be read in two ways, or from rounding: one beginning hangs on a click exactly 4 degrees away, and by either reading there are 431 in the odd weeks and no faint train before this one ([notes](../../experiments/turn-to-starter/second/notes.md)).
 
 The method was put into words only after the score. Until then the search stood in the programs alone, which were public before.
 
 ## Limits
 
 - **One recorder, one year.** We have not looked at any other place.
-- **"Not found" does not mean "began".** The search misses four of five trains 9 dB below the tables. And of 245 clean beginnings of the even weeks 90 have four clicks or more from that side one to two minutes before. Such a whale may only have paused.
+- **"Not found" does not mean "began".** The search misses four of five trains 9 dB below the tables. And whales pause: a third of the loud beginnings with nothing found had clicked from that side one to two minutes before ([above](#how-to-use-it)).
 - **The false finds are an average.** They come from directions that hold almost no click of the tables. Where such a direction holds 1 to 3 clicks, a train is found in 30% on the even weeks and 42% on the odd ones. Compared at equal numbers of clicks the share would be some 43 and 39% instead of 51 and 50%, from few cases ([output](../../experiments/turn-to-starter/second/doubts.txt)).
-- **120 of the 1,272 are no beginnings even by the tables.** They have more than 3 clicks round their mean direction in the minute before, because our rule looked round the first click only. Without them the share is 49% instead of 51% on the even weeks, and still 50% on the odd ones.
+- **120 of the 1,272 are no beginnings even by the tables.** They have more than 3 clicks round their mean direction in the minute before, because our rule looked round the first click only. Without them the share is 49% instead of 51% on the even weeks, and still 50% on the odd ones ([output](../../experiments/turn-to-starter/second/doubts2.txt)).
 - **Beginnings with a followed whale nearby are different.** On the even weeks a faint train lies before 44% of them, and before 62% of those without one. They may be real more often, or the neighbour's clicks may hide the train.
 - **After a noise** the rhythm says 77% for the even beginnings that do not follow one if they are compared with all cut trains, and 70% if compared with their own.
 
 ## Next test
 
-**The same search at a second recorder.** If half of the beginnings are false there too, the rougher rule without the sound could be used for all 33 deployments of the tables. A test of turning needs about twice as many real beginnings as this recorder has.
+**The same search at a second recorder.** If a faint train lies before about half of them there too, and as rarely before the loud ones, the rougher rule without the sound could be tried on all 32 deployments of the tables. A test of turning needs about twice as many clean beginnings as this recorder has.
 
 Sound: [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO, kept by NOAA. Single clicks: @lemonleks, [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986). No sound is published here.

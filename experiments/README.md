@@ -63722,8 +63722,8 @@ for the full definitions of pooled and false_boundary.
 cd "$(git rev-parse --show-toplevel)"; P=experiments/turn-to-starter; R=$P/results/even
 python3 $P/gate.py tell $R $P/begin.csv.gz          # A 85%, B 9%, a faint train before 56% (49 to 60), N (1 - d)2 = 447
 python3 $P/beside.py tell $R                        # 51% (44 to 56) without the false finds, noise, 3 and 8 degrees, listeners
-python3 $P/near.py tell $R                          # the background 12 and 16 degrees beside
-python3 $P/other.py tell $R                         # the same whale 74% (62 to 91), and the count that speaks against it
+python3 $P/near.py tell $R                          # 48% (41 to 54) less the background 12 and 16 degrees beside, the same whale 75% (62 to 93)
+python3 $P/other.py tell $R                         # the same whale as planned 74% (62 to 91), and the count that speaks against it
 python3 $P/inside.py tell $R                        # 100% (89 to 119)
 ```
 
