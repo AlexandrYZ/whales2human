@@ -7,6 +7,13 @@ from the recipient alone still gave lower error on three pairs. Even
 giving each pair its best possible weight on the cue left the average
 error higher.
 
+Thanks to [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3917#issuecomment-8123239732)
+for suggesting this post hoc breakdown. Moving from H to C, which
+already includes the partner's earlier buzz starts, increased loss
+by .009662 nats per recipient on average (all four pairs worsened),
+then adding the latest partner flag in F recovered .005662
+(three pairs improved).
+
 [T-1286 · #3917](https://github.com/DenisSergeevitch/whales2human/pull/3917)
 · @rocketmandrey with OpenAI Codex · 27 December 2026 · exploratory
 · [Plan](../../experiments/buzz-recipient/plan.md)
@@ -71,6 +78,16 @@ Dropping any pair left F behind H by .001001 to .005882. The middle
 +.000498 for H minus F. These are sensitivity checks on four reused
 encounters. The overlapping minutes cannot supply thousands of
 independent trials.
+
+[@valeriyischenko](https://github.com/DenisSergeevitch/whales2human/pull/3917#issuecomment-8122736156)
+reproduced the losses and reported a training sensitivity check.
+We verified it on the same recordings. After eligibility screening,
+we removed both directions if either tag had `UPAS_tsince == 0`
+in [S148M](../../SOURCES.md#s148m-norwegian-minute-records) anywhere
+from k−6 through k. This removed the first 132 eligible windows on
+199a/b. Refitting on 597 windows and keeping all 1,121 test windows
+fixed left F behind H on **all four pairs** (.535688 vs .527724,
+H − F = −.007963 nats per recipient from unrounded losses).
 
 ## What did the other tag add?
 
