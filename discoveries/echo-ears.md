@@ -1,6 +1,6 @@
-# NEW · With echoes as extra ears three microphones place a hunting whale 54 m from its published way, without them 1,262 m (planned test, one whale)
+# T-3786 · With echoes as extra ears three microphones place a hunting whale 54 m from its published way, without them 1,262 m (planned test, one whale)
 
-26 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../experiments/echo-ears/plan.md) · [Details](../experiments/echo-ears/details.md) · [Replay](../experiments/README.md#every-microphone-has-two-ears)
+26 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#3786](https://github.com/DenisSergeevitch/whales2human/pull/3786) · [Plan](../experiments/echo-ears/plan.md) · [Details](../experiments/echo-ears/details.md) · [Replay](../experiments/README.md#every-microphone-has-two-ears)
 
 **Near the sea floor a microphone hears each click of a whale twice: straight, and a moment later by way of the surface. A program that takes the echo for a click puts the whale in a wrong place. We found the echoes at each microphone and tried both: take them out, or use them as a second ear. Using them is better. In a planned test on 15 minutes of sound from the Bahamas three microphones placed a hunting sperm whale 54 m from its published way. With the full sound they were 1,262 m off, with the echoes taken out and the depth told 258 m.**
 

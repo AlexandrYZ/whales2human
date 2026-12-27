@@ -172,7 +172,7 @@ using any sound label**. Planting a 10° turn raised that gain to 148.10.
 No inference that the animals were silent. Interpolated, retrospectively
 linked tracks can already contain information about later movement.
 The second of the five tracks is probably no whale but an echo of the first
-([NEW](../../discoveries/echo-ears.md#the-whale-that-is-not-there)), so some of
+([T-3786](../../discoveries/echo-ears.md#the-whale-that-is-not-there)), so some of
 these neighbours were not there. We have not counted again without it.
 
 Reflecting the horizontal coordinates preserved the scores. Applying a
