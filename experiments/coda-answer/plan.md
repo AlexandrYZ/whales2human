@@ -277,7 +277,9 @@ What each way takes for a silence, at 200 moves of each recording ([output](asid
 - It stays in neither: they went to the side, and the page does not call it a silence.
 - It stays in one: the page says that we cannot tell.
 
-**How often is that right?** We took each of the 200 moves for the score and kept those with a change as large as 2.5 SD of the moves. Where whales had fallen silent, 170 moves, the change stayed in both ways at 151, in one at 19 and in neither at none. Where they clicked on from aside, 168 moves, it stayed in both at 9, in one at 20 and in neither at 139. So "fell silent" would be wrong for about one in twenty such changes, and "went to the side" for none of these.
+**How often is that right?** We took each of the 200 moves for the score and kept those with a change as large as 2.5 SD of the moves. Where whales had fallen silent, 170 moves, the change stayed in both ways at 151, in one at 19 and in neither at none. Where they clicked on from aside, 168 moves, it stayed in both at 9, in one at 20 and in neither at 139. So in this simulation whales that went aside pass for silent ones at 9 of 168 moves, about one in twenty, and no real silence was taken for a step aside.
+
+**That is not how often "fell silent" would be wrong in the real recordings.** Here both were planted equally often, and 9 of the 160 changes that stay in both ways come from whales that went aside. If going aside were five times as likely an answer as falling silent, it would be 45 of 196. How likely either is we do not know, so the result page will give the rates of the simulation and no such share. *(Put right at 10:03 UTC on 27 December, after a [remark by the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/3198#pullrequestreview-6520559656). Before, "one in twenty" was said of the changes. The rule above, the programs and the limits are the same.)*
 
 ## What no result can settle
 
