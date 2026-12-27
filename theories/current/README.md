@@ -71,17 +71,31 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3554 · A shared frequency sweep fools the pooled copy test](short-copy-power.md). Preserve the shared frequency trajectory and rotate only the residuals.
 
+[T-3596 · Overlapping Norwegian tags leave just seven distant minutes with two eligible trains](norway-overlap.md). Verify clocks and obtain matched near and far intervals across independent pairs.
+
 [T-3553 · Perfect echo matching still leaves most simulated lengths ambiguous](echo-transfer.md). Combine independent bearings with verified direct and reflected arrivals.
+
+[T-3598 · A fitted delay cannot reliably assign competing click lists to tags](tag-motion-clicks.md). Repeat with independent source labels and new encounters.
 
 [T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo.md). Seek independent direct and reflected arrival labels before range inference.
 
+[T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
+
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound.md). Pair the direction and timing at each arrival and independently constrain its range.
+
+[T-3600 · A range rule overpredicts preserved intervals on hidden array channels](audible-listeners.md). Calibrate channels and test verified codas over new paths before counting listeners.
 
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict.md). Bound how much path curvature or changed direction estimates could explain.
 
+[T-3601 · Seventeen fresh dates would be too few in four simulated response tests](encounter-power.md). Verify independent encounter coverage and rerun the design with measured error rates before any confirmatory test.
+
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation.md). Measure clock and directional errors on one continuous track before choosing between lengths.
 
+[T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history.md). Bound the same forecast under coherent alternative role maps.
+
 [T-3537 · Two days of joint BLE recording yield no nearby AIS track](ble-ais-overlap.md). Seek offshore tracking that actually covers the joint minutes before holding out a new passage.
+
+[T-3606 · A shared role assignment per scene still allows the partner gain to change sign](role-envelope.md). Obtain independent role annotations before scoring partner history on new encounters.
 
 [T-3314 · The sounder mark at Blake Escarpment](ble-recovery-marks.md) · @eugeneasib · [#3314](https://github.com/DenisSergeevitch/whales2human/pull/3314). The 2019 entries differ by 0.738 m. From the 2018 estimate to the mark it is 24.427 m, versus 24.935 m to the new estimate. Neither assignment identifies two positions. Seek time-stamped ranges and release IDs for both landers during the overlap.
 
@@ -618,6 +632,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
 | [T02 · Near-minimal a/i pairs](minimal-vowels.md) | Seek non-overlapping calls with the same gaps and posture, plus an independently recorded listener. |
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
+| [T-3608 · What would a listener need to tell an *a* coda from an *i* coda?](coda-two-listeners.md) | Sound of FORK's tag sw085a: are at least two thirds of the shallow *a* codas written `I`? For listeners: a reaction to a change between codas of equal balance. |
 | [T-2776 · Click letters](click-letters.md) | New calls of Scar on three dates beside other whales of similar size: are at least 80% of the clicks letter I? |
 | [T-1137 · First vertical burst](first-burst.md) | Check whether the nearer companion moves first with independently timed direct arrivals. |
 | [T-1152 · ADEON onsets](adeon-onsets.md) · @weals-theater [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) | Additional independent dates with stable paired directions and continuous coverage after a speed-up. Only two exposed outcomes could be scored. |
@@ -910,7 +925,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-2817 · What tells a sperm whale's own next move?](own-move-summary.md) | Start here before you test if a sound foretells a move: 148 pages on one. What the whale's own depth, motion, clicks, earlier dives and the clock already tell about 13 kinds of moves, three simple rivals that a cue has to beat, and one yardstick for the forecasts of different pages. No new result. |
 | [T-916 · First gaps and acceleration](step-radius.md) | The 1.25% timing gain remains uncertain. Test new dates with assigned sources and synchronized tags. The ratio alone has no unique interpretation. |
 | [T02 · First mark from earlier calls](first-mark-history.md) | Which of two parallel peak sequences agrees with an independent direct arrival? |
-| [T-921 · Alternate tags and acceleration](motion-context.md) | The first gap improved error 0.28% across six alternate dates. Three other forecasts lost. Seek new dates and flexible span controls. |
+| [T-921 · Alternate tags and acceleration](motion-context.md) | Retired in [#3595](../../experiments/first-gap-correction/README.md). On alternate tags the first gap loses to history under revised posture. |
 | [T-922 · Neighboring voices](role-history.md) | Training medians beat three forecasts after every date omission. Seek assigned roles and additional events for the five sparse tests. |
 | [T-929 · Catch-up](catch-up.md) | Exploratory, on reused recordings: after another whale's coda ends, the wearer's starts dip for 2 s, then exceed its own rhythm 3–4 s after the end. Whether the withheld starts return, and who sets the timing, is unresolved. Freeze the rule for new tags, and test whether the restart is timed from the coda's end or its start. |
 | [T-138 · Where the reply gap starts](reply-gap-anchor.md) | A shortage, then an excess at 2.5–3.5 s, held in the pooled data on three other dates. Without two disputed sheets one date shows no excess. Independently assigned callers on new dates could show which voice follows. |
@@ -918,7 +933,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-2970 · Do listener tests pass more often than luck?](more-than-luck.md) | By p alone yes: 12 of 69 planned tests, luck gives 2.6. Only 5 met their whole rule, which is not shown to be more than luck. None held up as hearing, and leads about a coda or a buzz passed 0 of 5 tests on new recordings. Set your own pass beside this count. |
 | [T-934 · Paired forecast limits](paired-gates.md) | Measure whether two frozen forecasts differ enough on new encounters before revealing answers. |
 | [T-935 · Role history and horizon](role-horizon.md) | Three spectral forecasts lose to zero change. Seek new dates with consecutive pulse triples and more label events for the five open tests. |
-| [T-936 · Gap position and acceleration](motion-transfer-test.md) | The first gap beat unordered timing on only one of two omitted dates. Add new dates with synchronized motion and identified roles. |
+| [T-936 · Gap position and acceleration](motion-transfer-test.md) | Retired in [#3595](../../experiments/first-gap-correction/README.md). The first gap loses to unordered timing under revised posture. The separate May panel remains too small. |
 | [T-946 · Other numbered roles](role-transfer.md) | Pooling additional roles makes two forecasts testable and both lose to constants. Seek independent dates for the five sparse role 2 forecasts. |
 | [T-949 · Catch-up forecast](catch-up-forecast.md) | The catch-up shape gained only +0.003 nats per start on held-out dates (weak or mixed; exploratory). Within activity clusters −0.0007, a sign set by one tag-date. Freeze the score for new tags with same-cluster risk sets co-primary. |
 | [T-961 · Local contrasts](local-contrasts.md) | None of seven forecasts allows both cue and outcome to differ within the same recording on five dates without row reuse. Seek independent recordings with repeated opportunities. |
