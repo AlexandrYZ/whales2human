@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3806 · Post-bout angular recipient coverage](../theories/current/slow-angular-paired-response.md) · [Plan](slow-angular-paired-response/plan.md) · [Output](slow-angular-paired-response/result.json) · [Independent check](slow-angular-paired-response/check.txt). Standard library: `python3 -I experiments/slow-angular-paired-response/score.py experiments/slow-listeners > /tmp/t3806-result.json`; `python3 -I experiments/slow-angular-paired-response/check.py experiments/slow-listeners /tmp/t3806-result.json`. Expect 8 primary-season pairs / 7 weeks, all five coverage-inconclusive; 1 late pair; independent recount agrees.
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 
