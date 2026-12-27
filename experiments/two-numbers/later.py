@@ -11,7 +11,7 @@ It reads whales.csv, courses.csv, beside.csv, earlier.csv, earlier_courses.csv, 
  6. Box RH405 at a third place, from hours read after the count. Are these whales at all, or ships?
  7. New and earlier recordings together, unit recorder
  8. Distance and depth of the whale   9. Just before the ground can answer   10. The angle taken out in other ways   11. A very simple second measure
-12. Every recording far from the middle of its place
+12. Every recording far from the middle of its place   13. Tracks that could be one animal twice
 """
 import csv, itertools, re, sys
 from collections import Counter, defaultdict
@@ -90,3 +90,7 @@ if __name__ == "__main__":
         A = [R[j] for j in i]; word = "own second pulse in the window" if np.mean([r["in_window"] >= 1 / 3 for r in A]) >= .5 else "nothing found on the way, below -35 dB" if np.median([r["all_db"] for r in A]) < -35 else "one whale only" if len(A) == 1 else "no reason seen"; why[word] += 1
         print(f"   {q:9s} {u[2:]:27s} {x[0]:+6.1f} dB {x[1]:+.2f}  {word:40s} " + "  ".join(f"[{r['delay_ms']:.1f} ms, pulse {r['pulse_ms']:.1f}, {r['in_window']:.1f}, {r['all_db']:.0f}/{r['stretch']:.2f}, {r['minutes']:.0f} min, {r['score']:.0f}]" for r in A))
     print(f"   {sum(why.values())} of {len(G)} recordings: " + ", ".join(f"{b} {a}" for a, b in why.most_common()))
+    print("\n13. TRACKS THAT COULD BE ONE ANIMAL TWICE: one recording, minutes that touch, first returns within 8 of 100 of each other"); near = lambda a, b: a["recording"] == b["recording"] and abs(a["minute"] - b["minute"]) < (a["minutes"] + b["minutes"]) / 4 + 1 and abs(a["delay_ms"] / b["delay_ms"] - 1) < .08; B = []
+    for r in sorted(R, key=lambda r: (r["recording"], r["minute"])):
+        g = next((g for g in B if any(near(r, q) for q in g)), None); B.append([r]) if g is None else g.append(r)
+    T = [g[0] | {k: float(np.mean([r[k] for r in g])) for k in ("angle", "all_db", "stretch", "late_db", "first_db")} for g in B]; print(f"   {len(R)} tracks, {len(T)} if these are one animal each. Each counted once: {line(T)}")
