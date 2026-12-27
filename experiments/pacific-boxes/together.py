@@ -82,9 +82,9 @@ def tracks(d, cal):
         else:
             out.append([(s, b)])
     out = [np.array(w) for w in out if len(w) >= far.LENGTH]
-    twice = set()
+    own = [clicks(t, az, w) for w in out]
+    twice = {i for i, q in enumerate(own) if machine(q)}
     if len(out) > 1:
-        own = [clicks(t, az, w) for w in out]
         for i in range(len(out)):
             for j in range(i):
                 if echo(own[i], own[j]):
@@ -97,6 +97,18 @@ def clicks(t, az, w):
     m = (t > w[0, 0] - far.WINDOW / 2) & (t < w[-1, 0] + far.WINDOW / 2)
     t = np.sort(t[m][abs(far.turn(az[m] - np.interp(t[m], w[:, 0], w[:, 1]))) < HALF])
     return t[np.r_[True, np.diff(t) > 0.12]] if len(t) else t
+
+
+def machine(t, spread=0.01):
+    """Intervals alike to 1% in at least half of the minutes: no whale clicks like that. Holes are passed over, intervals farther than a fifth from the middle one do not count"""
+    yes = n = 0
+    for s in np.arange(t[0], t[-1], 60.0) if len(t) else ():
+        d = np.diff(t[(t >= s) & (t < s + 60)])
+        d = d[abs(d / np.median(d) - 1) < 0.2] if len(d) else d
+        if len(d) >= far.STEADY:
+            n += 1
+            yes += 1.48 * np.median(abs(d - np.median(d))) < spread * np.median(d)
+    return n > 0 and yes >= n / 2
 
 
 def echo(a, b, most=8.0, width=0.02, share=0.4):
@@ -136,7 +148,7 @@ def track(work, jobs):
         r = list(pool.imap_unordered(one, [(k, parts, cal) for k, parts in todo], chunksize=8))
     got = {k: v for k, (v, _) in r if v}
     pickle.dump(dict(place=place, cal=cal, files=dict(sorted(got.items())), heard=len(todo)), open(work / "together.pkl", "wb"))
-    print(place, len(todo), "stretches of ten minutes,", f"{cal['on_ellipsoid']:.1%} of {cal['clicks']} loud clicks fit the array. Shape {np.round(cal['T'], 3).tolist()}, vertical {np.round(cal['up'], 3).tolist()}, echo delays off by {cal['delay_error'] * 1e3:.0f} ms, {sum(n for _, (_, n) in r)} tracks left out as echoes of another")
+    print(place, len(todo), "stretches of ten minutes,", f"{cal['on_ellipsoid']:.1%} of {cal['clicks']} loud clicks fit the array. Shape {np.round(cal['T'], 3).tolist()}, vertical {np.round(cal['up'], 3).tolist()}, echo delays off by {cal['delay_error'] * 1e3:.0f} ms, {sum(n for _, (_, n) in r)} tracks left out as machines or as echoes of another")
 
 
 def name(place, stem):
