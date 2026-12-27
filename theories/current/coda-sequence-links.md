@@ -1,16 +1,18 @@
-# Three substitute links disappear when the calls must stay in order
+# Call order keeps 330 of 366 links when one click mark can differ
 
-[T-3651](https://github.com/DenisSergeevitch/whales2human/pull/3651) · @Serouce · 26 December 2026 · exploratory measurement audit
+[T-3651](https://github.com/DenisSergeevitch/whales2human/pull/3651) · @Serouce · 26 December 2026, updated 27 December · exploratory measurement audit
 
-**On three dates, the order of calls resolved all three alternatives
-that passed a one-millisecond timing test.** Of 366 pairs on the
-[reference list](../../tools/coda-pairs.md), only 274 passed that test.
-Order kept all 274. It cannot bring back the other 92. At two milliseconds
-one missing row could force a substitute.
+**Allow one of five click times to disagree and 57 of the 92 missing
+links pass.** Keeping the calls in order then gives 330 compulsory
+[reference pairs](../../tools/coda-pairs.md), up from 274. When we
+remove a partner, a substitute is possible for four queries per
+direction. The rule only issues pairs shared by every best solution,
+so it abstains in all four. **A second missing row can force a swap.**
 
-[Plan](../../experiments/coda-sequence-links/plan.md) ·
-[Results](../../experiments/coda-sequence-links/result.txt) ·
+[Original plan](../../experiments/coda-sequence-links/plan.md) ·
+[Original counts](../../experiments/coda-sequence-links/result.txt) ·
 [Recount](../../experiments/coda-sequence-links/recount.txt) ·
+[Four-mark test](#what-if-one-click-was-marked-differently) ·
 [Replay and credit](../../experiments/coda-sequence-links/README.md)
 
 ## The same call or a similar one?
@@ -67,7 +69,7 @@ challenges arise on just one day. Two are opposite cross-links between
 the same two references, 18.641 seconds apart on B in the same recording
 section. The third is across sections, about 119 minutes apart.
 
-## How much missing context matters?
+## How much missing context matters under the four-gap rule?
 
 After seeing the above result I [specified a stronger check](../../experiments/coda-sequence-links/loss-plan.md).
 The table gives **minimum numbers of whole rows** deleted anywhere
@@ -90,7 +92,7 @@ attain [all six bounds](../../experiments/coda-sequence-links/loss.txt).
 This says nothing about insertions, changed click marks or natural
 rates of missing calls.
 
-## Where the protection ends
+## Widening all four gaps to 2 ms
 
 At **2 ms** the same rule kept 284 of 286 eligible references.
 Two unlisted alternatives can also belong to an optimal assignment.
@@ -99,9 +101,80 @@ Deleting one A row forces the 1.4975 ms alternative on 31 March
 alternative on 1 April (about 4.14 hours apart). A one-to-one
 assignment can appear unambiguous precisely because a row is missing.
 
-The labels use clocks and click agreement. They are imperfect and
-partly related to the test. No emitter, hearing, echo path or listener
-behavior is identified. [T-3074](../../tools/coda-pairs.md) remains
-the broader reference for these data. To test the rule elsewhere,
-use independently marked events on synchronized recordings, hide
-the common clock, and retain overlaps, omissions and reversed arrivals.
+## What if one click was marked differently?
+
+A shift of one interior click changes **two** adjacent gaps. The
+[review for @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3651#pullrequestreview-6518885666)
+suggested comparing click times directly. Subtract corresponding
+times on the two tags. Leave out the same position on both. The
+remaining four differences must span at most 1 ms for at least one
+choice of position. Keep the original start order throughout.
+[Plan](../../experiments/coda-sequence-links/four-marks-plan.md) ·
+[Counts](../../experiments/coda-sequence-links/four_marks.txt).
+
+| Rule | Pass out of 366 | Required by order | Nearest after loss A→B / B→A | Possible by order | Forced by order |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Four gaps at 1 ms | 274 | 274 | 3 / 3 | 0 / 0 | 0 / 0 |
+| Four gaps at 2 ms | 286 | 284 | 23 / 21 | 3 / 2 | 1 / 1 |
+| Four of five times at 1 ms | 331 | **330** | 27 / 25 | **4 / 4** | **0 / 0** |
+
+The last three columns count queries out of 366 in each direction,
+each with its own partner removed. Possible includes forced. The
+review's counts repeat. All 57 newly admitted references are required.
+One formerly required link on 1 April now competes with two unlisted
+links for the same place. That is why the net gain is 56. The three
+dates retain 76/86, 195/216 and 59/64. All challenges are in the
+2015 encounter. Reversing B leaves one required reference and forces
+six unlisted links even with all rows present. The 15 ms floor changes
+nothing.
+
+Only 12 of the original 92 misses pass the wider gap test. Each of
+the 57 has just one position that can be omitted, with 23, 8, 8, 9
+and 9 cases in order. This is compatible with one displaced mark.
+[Other sound paths or different marking](shared-rhythm.md#could-one-displaced-click-explain-the-disagreement-between-tags)
+could produce the same pattern.
+
+### How soon can a substitute become compulsory?
+
+Across **all 930 single-row deletions**, no unlisted link is forced
+anywhere. After removing a reference partner and any one other row,
+substitution becomes possible for six queries A→B and four B→A,
+and compulsory for four each. These are counts of vulnerable queries,
+not loss probabilities. For example, on 31 March a rival at 0.5776 ms
+is optional after one loss. Removing its own partner leaves the
+maximum at 194 yet forces that rival. Restricting the second loss to
+the rival's partner forces three of 24 eligible alternatives each way.
+The earlier eight-loss bound applies only to four gaps at 1 ms.
+
+### Does the choice of clock matter?
+
+[An independent calculation](../../experiments/coda-sequence-links/mark_check.txt)
+orders the rows by each click in turn. Clicks 1, 2, 3 and 5 give
+the same 330 required links. Click 4 gives **326**. Two pairs of
+codas reverse order between devices even without unlisted rivals.
+In each pair one reference only passes by omitting click 4.
+
+| Date | Fourth clicks apart on A | Same signed separation on B |
+| --- | ---: | ---: |
+| 29 April 2014 | +15.5012 ms | −0.0059 ms |
+| 31 March 2015 | +4.5540 ms | −0.0033 ms |
+
+The starts lie on a 0.1 ms grid. If they were rounded to nearest,
+shifting one start on B in each pair by just +11.8 and +6.6 microseconds
+would restore all 330 without changing start order. This
+[post hoc check](../../experiments/coda-sequence-links/mark-check-plan.md)
+shows why the printed separations cannot settle physical arrival order.
+
+## A rule to fix before the next recordings
+
+Use four of five at 1 ms, first-click order and abstention on ties.
+Keep the four-gap test as comparator. Mark events blind on synchronized
+recordings of new encounters, hide the common clock during matching
+and score against independent labels. Include overlaps, reversed
+arrivals and one and two missing copies. Report optional swaps too.
+
+[S01](../../SOURCES.md#s01-dominica-dialogues) and the
+[T-3074 list](../../tools/coda-pairs.md) cover two reused encounters.
+The list itself uses clocks and partial click agreement, so higher
+retention is partly expected. An unlisted link need not be wrong.
+These tests identify no emitter, echo path, hearing or behavior.

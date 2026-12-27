@@ -75,6 +75,50 @@ newly computed counts to saved totals. [test_matching.py](test_matching.py)
 exhausts small graphs, including tied start times. [loss.py](loss.py)
 checks the lower bounds and deletions with both ordered algorithms.
 
+## 27 December follow-up on one displaced mark
+
+The [review on behalf of @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3651#pullrequestreview-6518885666)
+supplied the four-of-five rule and the expected 331 passes, 330 required
+links, 27 nearest A→B substitutes and zero forced after one loss. The
+[plan](four-marks-plan.md) at [adab98f57](https://github.com/Serouce/whales2human/blob/adab98f574d4c78bc577107fa28c5d8ef363cfd3/experiments/coda-sequence-links/four-marks-plan.md)
+preceded our replay of that rule and the new tests of possible
+substitutions and second losses. Use the same S01 file from the root.
+
+```sh
+python3 -I experiments/coda-sequence-links/test_four_marks.py
+python3 -I experiments/coda-sequence-links/four_marks.py "$S"
+python3 -I experiments/coda-sequence-links/mark_check.py "$S"
+```
+
+Expect 625 shift profiles and 1,024 small graph and order cases, then
+[four_marks.txt](four_marks.txt) and [mark_check.txt](mark_check.txt).
+In the first output `refF` and `refP` count mandatory and possible
+reference links. `other` counts unlisted links. After hiding a partner,
+`may must` count queries with a possible and a compulsory substitute.
+`pairP pairF` count alternatives after removing their own partner too.
+Only the four-mark rule has `anyP anyF`, counting queries for which
+some second deletion works. Each direction has 366 queries. A possible
+link need not be issued.
+
+After seeing those results we recorded a [second plan](mark-check-plan.md)
+at [c2ef5b8ee](https://github.com/Serouce/whales2human/blob/c2ef5b8ee55f13a3e035d030241d948b9a84b602/experiments/coda-sequence-links/mark-check-plan.md). Its [recount](mark_check.py)
+uses the fraction reader from check.py, integer times, sorted shifts
+and a second way to test deletions. Compare the longest chains
+containing and avoiding each alternative. Removing one row shortens
+a constrained maximum by one exactly when every maximizing chain uses
+that row. The program tests this on 18,432 small graph cases with one
+edge and one lost row specified. In the real data `lostRows` counts
+distinct deleted rows affecting any unlisted link, `edges` counts
+distinct such links and `query` counts the original partner tests.
+P includes F throughout. The last four columns for clock 1 match
+the two directions of `anyP anyF`.
+
+After seeing 326 required links on clock 4 we added the explanation
+at [c22b42202](https://github.com/Serouce/whales2human/blob/c22b42202bb791d83183e5cf99345a57cd53ee99/experiments/coda-sequence-links/mark-check-plan.md), then the rounding example
+at [63085b1dc](https://github.com/Serouce/whales2human/blob/63085b1dc844d5fe66913e82e53f9b198cb78d08/experiments/coda-sequence-links/mark-check-plan.md). Both are post hoc. A separate
+Terra calculation also checked the new 330 and the four possible,
+zero compulsory substitutions per direction after one loss.
+
 ## Credit and limits
 
 @Serouce is the accountable owner. Codex drafted the design and analyses.
