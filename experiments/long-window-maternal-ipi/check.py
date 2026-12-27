@@ -3,10 +3,11 @@
 or build_schedule.py).
 
 Recomputes direct-path-selected cohorts, 5-outcome partitions under exact stationary seabed
-geometry in 42-digit Decimal, PR #3794 half-plane feasibility bounds (dual h_bot for PHR B
-{10, 14.5} m + {10, 20} m sensitivity), week-aware permutation p-values, encounter counts,
-LOO date/deployment ranges, long-window/no-ladd/signflip subgroups, p2_both_ge2, class_counts,
-alt/s9 sensitivities, verdicts, non-vacuous noise controls, direct_only_ab, and processed errors.
+geometry in 42-digit Decimal, PR #3794 half-plane feasibility bounds (full-track AND standalone
+Half-1 / Half-2 across candidate heights; dual {10, 14.5} m on PHR B + {10, 20} m sensitivity),
+equal-encounter rate, week-aware permutation p-values, LOO ranges, long-window/no-ladd/signflip
+subgroups, p2_both_ge2, class_counts, alt/s9 sensitivities, verdicts, non-vacuous noise controls,
+direct_only_ab, frozen blocked_dates.tsv exclusions, and fail-closed Stage-B error gating.
 """
 from __future__ import annotations
 
@@ -14,10 +15,9 @@ import csv
 import json
 import pathlib
 import random
-import re
 import sys
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from decimal import Decimal, getcontext
 
 getcontext().prec = 42
@@ -36,6 +36,7 @@ SHIFT_TOL = D("0.50")
 ENC_GAP_S = 21600.0
 PERM_DRAWS = 2000
 PERM_SEED = 404
+ERR_MAX_FRAC = 0.05
 
 
 def dec(row: dict, col: str) -> Decimal | None:
@@ -89,10 +90,10 @@ def _t3794_h(row: dict, h: Decimal, stress: bool) -> dict:
     o2 = min(qd2, qe1) if (d2 is not None and e1 is not None) else D(-1)
     ld, le = (d1, e2) if o1 >= o2 else (d2, e1)
     if ld is None or le is None:
-        return {"abstain": True, "median": False, "range": False, "union_same_half": False}
+        return {"abstain": True, "median": False, "range": False, "full_union": False, "union_same_half": False}
     main = pair_bound(ld, le, H, h, T, S, W, stress)
     if main is None:
-        return {"abstain": True, "median": False, "range": False, "union_same_half": False}
+        return {"abstain": True, "median": False, "range": False, "full_union": False, "union_same_half": False}
     med, rng, _need, L = main
     same = D(0)
     for li, qi, lj, qj in ((d1, qd1, e1, qe1), (d2, qd2, e2, qe2)):
@@ -100,15 +101,21 @@ def _t3794_h(row: dict, h: Decimal, stress: bool) -> dict:
             sh = pair_bound(li, lj, H, h, T, S, W, stress)
             if sh is not None:
                 same += sh[2]
-    return {"abstain": False, "median": med, "range": rng, "union_same_half": rng or same > L + EPS}
+    full_u = rng or same > L + EPS
+    half_excl = False
+    for hk, li, qi, lj, qj in (("h1", d1, qd1, e1, qe1), ("h2", d2, qd2, e2, qe2)):
+        hd, hs, hw = dec(row, f"{hk}_dur_s"), dec(row, f"{hk}_dt_med_ms"), dec(row, f"{hk}_dt_drift_ms")
+        if hd is not None and hs is not None and hw is not None and li is not None and lj is not None and min(qi, qj) >= Q_MIN:
+            hb = pair_bound(li, lj, H, h, hd, hs, hw, stress)
+            if hb is not None and hb[1]:
+                half_excl = True
+    return {"abstain": False, "median": med, "range": rng, "full_union": full_u, "union_same_half": full_u or half_excl}
 
 
 def cand_heights(row: dict) -> list[Decimal]:
     src = row.get("h_bot_source", "metadata_json")
     if src == "phrb_dual_10_14.5m":
         return [D(10), D("14.5")]
-    if src == "dclde_dual_10_20m":
-        return [D(10), D(20)]
     return [D(row["h_bot_m"])]
 
 
@@ -152,136 +159,16 @@ def eff_date_week(row: dict) -> tuple[str, str]:
     return row["date_utc"], row["iso_week"]
 
 
-def load_blocked_dates_independent(
-    repo_root: pathlib.Path,
-    t04_excl_path: pathlib.Path | None = None,
-) -> dict[str, set[str]]:
-    """Pure-stdlib independent loader of prior-study + T04 PR #4172 +-1 day blocked dates."""
+def load_blocked(path: pathlib.Path) -> dict[str, set[str]]:
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing frozen blocked_dates manifest: {path}")
     blocked: dict[str, set[str]] = {}
-    stamp_re = re.compile(r"_(\d{6}|\d{8})_(\d{6})")
-    short_map = {
-        "amsam": "amsam_a", "crosssm": "cross_a", "cross": "cross_a",
-        "equator": "equator_a", "hawaii": "hawaii_k", "howland": "howland_a",
-        "kingman": "kingman_a", "kauai": "kauai_a", "saipan": "saipan_a",
-        "tinian": "tinian_a", "wake": "wake_s", "ladd": "ladd_d",
-    }
-
-    def norm_dep(raw: str) -> str:
-        b = raw.rsplit("/", 1)[-1].lower()
-        if b.startswith("pipan_"):
-            b = b[6:]
-        m = re.match(
-            r"^(amsam_a|cross_a|equator_a|howland_a|kingman_a|palmyra_ns|palmyra_wt|tinian_a|wake_s|ladd_d|ladd_s|phr_a|phr_b|kauai_a|saipan_a|hawaii_k)_(\d{2})",
-            b,
-        )
-        if m:
-            return f"{m.group(1)}_{m.group(2)}"
-        m_l = re.match(r"^laddsm_([ds])_(\d{2})(?:$|_)", b)
-        if m_l:
-            return f"ladd_{m_l.group(1)}_{m_l.group(2)}"
-        m2 = re.match(r"^(amsam|crosssm|cross|equator|hawaii|howland|kingman|kauai|saipan|tinian|wake|ladd)_(\d{2})(?:$|_)", b)
-        if m2:
-            return f"{short_map[m2.group(1)]}_{m2.group(2)}"
-        return ""
-
-    def blk(dep: str, dstr: str) -> None:
-        if not dep or not dstr:
-            return
-        d0 = datetime.strptime(dstr, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-        s = blocked.setdefault(dep, set())
-        for dl in (-1, 0, 1):
-            s.add((d0 + timedelta(days=dl)).strftime("%Y-%m-%d"))
-
-    has_repo_ledgers = (repo_root / "experiments/who-calls-next/stretches.csv").is_file()
-    if has_repo_ledgers:
-        for rel in (
-            "experiments/deep-callers/recordings.csv",
-            "experiments/deep-callers/samoa/recordings.csv",
-            "experiments/who-calls-next/recordings.csv",
-            "experiments/echo-tells-who/recordings.csv",
-            "experiments/own-clicks/recordings.csv",
-            "experiments/seabed-copy/recordings.csv",
-            "experiments/distil-echoes/recordings.csv",
-            "experiments/distil-echoes/pacific_calls.csv",
-            "experiments/pacific-fast-start/seabed-echo.csv",
-            "experiments/weber-openwhale/openwhale_5_10_even_candidates.csv",
-            "experiments/pacific-fast-start/recordings.csv",
-            "experiments/pacific-pace-hour/files.csv",
-            "experiments/quake-silence/files.csv",
-        ):
-            p = repo_root / rel
-            if not p.is_file():
-                raise FileNotFoundError(f"Missing required overlap ledger: {p}")
-            with p.open(encoding="utf-8", newline="") as f:
-                for row in csv.DictReader(f):
-                    fn = (row.get("file") or row.get("recording") or row.get("name") or "").strip()
-                    if not fn:
-                        continue
-                    base = fn.rsplit("/", 1)[-1]
-                    dep = norm_dep(row.get("deployment", "").strip()) or norm_dep(row.get("recorder", "").strip()) or norm_dep(base)
-                    ms = stamp_re.findall(base)
-                    if dep and ms:
-                        dp = ms[-1][0]
-                        fd = dp if len(dp) == 8 else "20" + dp
-                        blk(dep, f"{fd[:4]}-{fd[4:6]}-{fd[6:8]}")
-
-        for rel in (
-            "experiments/who-calls-next/stretches.csv",
-            "experiments/who-calls-next/mended-stretches.csv",
-            "experiments/who-calls-next/voices-samoa.csv",
-        ):
-            p = repo_root / rel
-            if not p.is_file():
-                raise FileNotFoundError(f"Missing required stretch ledger: {p}")
-            with p.open(encoding="utf-8", newline="") as f:
-                for row in csv.DictReader(f):
-                    dep, st = norm_dep(row.get("deployment", "").strip()), row.get("file", "").strip()
-                    if dep and len(st) >= 8 and st[:8].isdigit():
-                        blk(dep, f"{st[:4]}-{st[4:6]}-{st[6:8]}")
-
-        for rel, dc, uc in (
-            ("experiments/pacific-pace-hour/pieces.csv", "deployment", "utc"),
-            ("experiments/pacific-pace-hour/second.csv", "deployment", "utc"),
-            ("experiments/pacific-fast-start/minutes.csv", "recorder", "utc"),
-            ("experiments/pacific-fast-start/calls.csv", "recorder", "utc"),
-            ("experiments/pacific-fast-start/calls_weak.csv", "recorder", "utc"),
-            ("experiments/pacific-fast-start/surface.csv", "recorder", "utc"),
-            ("experiments/quake-silence/files.csv", "deployment", "utc"),
-            ("experiments/quake-silence/files.csv", "deployment", "moment0"),
-        ):
-            p = repo_root / rel
-            if not p.is_file():
-                raise FileNotFoundError(f"Missing required event ledger: {p}")
-            with p.open(encoding="utf-8", newline="") as f:
-                for row in csv.DictReader(f):
-                    dep, u = norm_dep(row.get(dc, "").strip()), row.get(uc, "").strip()
-                    if not dep or not u:
-                        continue
-                    ds = u[:10] if (len(u) >= 10 and u[4] == "-") else datetime.fromtimestamp(float(u), tz=timezone.utc).strftime("%Y-%m-%d")
-                    blk(dep, ds)
-
-        for rel in ("experiments/peak-spacing/files.csv", "experiments/bin-origin/files.csv"):
-            p = repo_root / rel
-            if not p.is_file():
-                raise FileNotFoundError(f"Missing required background ledger: {p}")
-            with p.open(encoding="utf-8", newline="") as f:
-                for row in csv.DictReader(f):
-                    obj = row.get("object", "").strip()
-                    dep = norm_dep(obj.rsplit("/", 1)[-1]) if obj else ""
-                    ds = row.get("date", "").strip()
-                    if dep and len(ds) >= 10 and ds[4] == "-":
-                        blk(dep, ds[:10])
-
-    t04_p = t04_excl_path if t04_excl_path is not None else (pathlib.Path(__file__).resolve().parent / "t04_exclusions.tsv")
-    if has_repo_ledgers or t04_excl_path is not None:
-        if not t04_p.is_file():
-            raise FileNotFoundError(f"Missing T04 exclusion manifest: {t04_p}")
-        with t04_p.open(encoding="utf-8", newline="") as f:
-            for row in csv.DictReader(f, delimiter="\t"):
-                dep = norm_dep(row.get("deployment", "").strip()) or row.get("deployment", "").strip()
-                ds = row.get("date_utc", "").strip()
-                if dep and ds:
-                    blk(dep, ds)
+    with path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            dep = row.get("deployment", "").strip()
+            ds = row.get("date_utc", "").strip()
+            if dep and ds:
+                blocked.setdefault(dep, set()).add(ds)
     return blocked
 
 
@@ -297,6 +184,7 @@ def check_t3794(row: dict, h_override: Decimal | list[Decimal] | None, stress: b
         "abstain": any(v["abstain"] for v in vs),
         "median": all(v["median"] for v in vs),
         "range": all(v["range"] for v in vs),
+        "full_union": all(v["full_union"] for v in vs),
         "union_same_half": all(v["union_same_half"] for v in vs),
     }
 
@@ -325,20 +213,28 @@ def outcome(row: dict, d1: Decimal, d2: Decimal) -> str:
     return "echo_unclear"
 
 
-def count_enc(rows: list[dict]) -> int:
-    by_dep: dict[str, list[float]] = {}
-    for r in rows:
+def enc_stats(pairs: list[tuple[dict, str]]) -> tuple[int, float]:
+    if not pairs:
+        return 0, 0.0
+    by_dep: dict[str, list[tuple[float, str]]] = {}
+    for r, o in pairs:
         b = r.get("block_utc", "")
         if b and b != "unknown":
             ts = datetime.strptime(b, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp() + float(r.get("track_start_s") or 0.0)
         else:
             ts = datetime.strptime(r["date_utc"], "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp() + float(r.get("track_start_s") or 0.0)
-        by_dep.setdefault(r["deployment"], []).append(ts)
-    tot = 0
+        by_dep.setdefault(r["deployment"], []).append((ts, o))
+    rates = []
     for lst in by_dep.values():
-        lst.sort()
-        tot += 1 + sum(1 for i in range(1, len(lst)) if lst[i] - lst[i - 1] > ENC_GAP_S)
-    return tot
+        lst.sort(key=lambda x: x[0])
+        grp = [lst[0][1]]
+        for i in range(1, len(lst)):
+            if lst[i][0] - lst[i - 1][0] > ENC_GAP_S:
+                rates.append(sum(1 for x in grp if x == "matched_4h") / float(len(grp)))
+                grp = []
+            grp.append(lst[i][1])
+        rates.append(sum(1 for x in grp if x == "matched_4h") / float(len(grp)))
+    return len(rates), sum(rates) / float(len(rates))
 
 
 def sens_ok(row: dict, tag: str) -> bool:
@@ -367,6 +263,7 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
     nd, ne, nm = len(coh), len(ec), len(mt)
     re_ = (nm / float(ne)) if ne else 0.0
     ra_ = (nm / float(nd)) if nd else 0.0
+    n_enc, eq_enc = enc_stats(ec_pairs)
 
     def loo_rng(key: str) -> list[float] | None:
         kfn = (lambda r: eff_date_week(r)[0]) if key == "date_utc" else (lambda r: r[key])
@@ -470,8 +367,9 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
         "partial_agree": oc["partial_agree"],
         "echo_unclear": oc["echo_unclear"],
         "rate_among_e_clear": round(re_, 6),
+        "equal_encounter_rate": round(eq_enc, 6),
         "rate_among_all_direct": round(ra_, 6),
-        "n_encounters": count_enc(ec),
+        "n_encounters": n_enc,
         "n_dates": len({eff_date_week(r)[0] for r in ec}),
         "n_weeks": len({eff_date_week(r)[1] for r in ec}),
         "n_deployments": len({r["deployment"] for r in ec}),
@@ -485,6 +383,7 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
         "perm_p": perm_p,
         "t3794_nom_median_excl": sum(1 for x in tn if x["median"]),
         "t3794_nom_range_excl": sum(1 for x in tn if x["range"]),
+        "t3794_full_union_excl": sum(1 for x in tn if x["full_union"]),
         "t3794_nom_union_excl": sum(1 for x in tn if x["union_same_half"]),
         "t3794_nom_abstain": sum(1 for x in tn if x["abstain"]),
         "t3794_h10_union_excl": sum(1 for x in t10 if x["union_same_half"]),
@@ -543,17 +442,19 @@ def verify_direct_only(rows: list[dict]) -> dict:
     return {"direct_low_pairs": p, "with_clear_echo": ec, "echo_agrees": ea, "echo_shifted": es}
 
 
-def verify_verdict(st: dict, nz: dict) -> str:
+def verify_verdict(st: dict, nz: dict, failed_closed: bool = False) -> str:
+    if failed_closed:
+        return "FAILED_CLOSED"
     n, m = st["n_e_clear"], st["matched_4h"]
-    if n < 10 or st["n_dates"] < 4:
+    if n < 10 or st["n_dates"] < 4 or st["n_encounters"] < 4:
         return "UNDERPOWERED"
     rate = st["rate_among_e_clear"]
-    tf = (st["t3794_nom_union_excl"] / float(m)) if m > 0 else 0.0
-    if rate < 0.50 or st["shifted_seabed"] > m or (m > 0 and tf < 0.50):
+    if rate < 0.50 or st["shifted_seabed"] > m:
         return "REFUTED"
+    tf = (st["t3794_nom_union_excl"] / float(m)) if m > 0 else 0.0
     nok = st["tested_4h_matched"] >= max(1, m // 2) and nz["low_match_4h"] == 0 and (nz["clear_4h"] == 0 or nz["match_4h"] / float(nz["clear_4h"]) <= 0.05)
     dok = st["decoy_n"] > 0 and st["excess_pp"] is not None and st["excess_pp"] >= 25.0 and st["perm_p"] is not None and st["perm_p"] <= 0.01
-    if st["n_deployments"] >= 2 and rate >= 0.75 and dok and st["shifted_seabed"] == 0 and m > 0 and tf >= 0.75 and nok:
+    if st["n_deployments"] >= 2 and rate >= 0.75 and st["equal_encounter_rate"] >= 0.75 and dok and st["shifted_seabed"] == 0 and m > 0 and tf >= 0.75 and nok:
         return "CONFIRMED"
     return "UNDECIDED"
 
@@ -562,24 +463,41 @@ def verify_against_summary(
     tracks_path: pathlib.Path,
     expected: dict,
     proc_path: pathlib.Path | None = None,
-    repo_root: pathlib.Path | None = None,
-    t04_excl_path: pathlib.Path | None = None,
+    blocked_path: pathlib.Path | None = None,
 ) -> list[str]:
     if not tracks_path.is_file():
         raise FileNotFoundError(f"Missing tracks file: {tracks_path}")
     with tracks_path.open(encoding="utf-8", newline="") as f:
         raw_tracks = list(csv.DictReader(f, delimiter="\t"))
-    eff_root = repo_root if repo_root is not None else pathlib.Path(__file__).resolve().parents[2]
-    blocked = load_blocked_dates_independent(eff_root, t04_excl_path=t04_excl_path)
+    blk_p = blocked_path if blocked_path is not None else (pathlib.Path(__file__).resolve().parent / "blocked_dates.tsv")
+    blocked = load_blocked(blk_p)
     tracks = []
     n_excl_blk = 0
     for r in raw_tracks:
-        if r["stratum"] in ("A", "B") and blocked:
+        if r["stratum"] in ("A", "B"):
             bdate, _ = eff_date_week(r)
             if bdate in blocked.get(r["deployment"], set()):
                 n_excl_blk += 1
                 continue
         tracks.append(r)
+
+    failed_closed = False
+    mismatches: list[str] = []
+    if proc_path is not None:
+        if not proc_path.is_file():
+            raise FileNotFoundError(f"Missing processed file: {proc_path}")
+        with proc_path.open(encoding="utf-8", newline="") as f:
+            prows = list(csv.DictReader(f, delimiter="\t"))
+        nb = sum(1 for r in prows if r.get("error"))
+        failed_closed = len(prows) > 0 and (nb / float(len(prows)) > ERR_MAX_FRAC)
+        for k, v in (
+            ("processed_checked", True),
+            ("n_processed_files", len(prows)),
+            ("n_stage_b_errors", nb),
+            ("stage_b_failed_closed", failed_closed),
+        ):
+            if v != expected.get(k):
+                mismatches.append(f"{k}: check={v} score={expected.get(k)}")
 
     sa_fm = [r for r in tracks if r["stratum"] == "A" and r["track_class"] in ("foraging", "mixed")]
     sab_fm = [r for r in tracks if r["stratum"] in ("A", "B") and r["track_class"] in ("foraging", "mixed")]
@@ -606,7 +524,6 @@ def verify_against_summary(
         "noise_ab_fm": nz_ab,
         "direct_only_ab": verify_direct_only(sab_fm),
     }
-    mismatches: list[str] = []
     for k, v in (
         ("n_tracks_total", len(tracks)),
         ("n_tracks_raw", len(raw_tracks)),
@@ -617,18 +534,6 @@ def verify_against_summary(
     exp_cls = {f"{s}:{c}": n for (s, c), n in sorted(Counter((r["stratum"], r["track_class"]) for r in tracks).items())}
     if exp_cls != expected.get("class_counts"):
         mismatches.append(f"class_counts: check={exp_cls} score={expected.get('class_counts')}")
-    if proc_path is not None:
-        if not proc_path.is_file():
-            raise FileNotFoundError(f"Missing processed file: {proc_path}")
-        with proc_path.open(encoding="utf-8", newline="") as f:
-            prows = list(csv.DictReader(f, delimiter="\t"))
-        nb = sum(1 for r in prows if r.get("error"))
-        if expected.get("processed_checked") is not True:
-            mismatches.append(f"processed_checked: check=True score={expected.get('processed_checked')}")
-        if len(prows) != expected.get("n_processed_files"):
-            mismatches.append(f"n_processed_files: check={len(prows)} score={expected.get('n_processed_files')}")
-        if nb != expected.get("n_stage_b_errors"):
-            mismatches.append(f"n_stage_b_errors: check={nb} score={expected.get('n_stage_b_errors')}")
     for sec, got in checks.items():
         exp = expected[sec]
         for k, v in got.items():
@@ -638,7 +543,10 @@ def verify_against_summary(
                     mismatches.append(f"{sec}.{k}: check={v} score={ev}")
             elif v != ev:
                 mismatches.append(f"{sec}.{k}: check={v} score={ev}")
-    for vk, gv in (("stratum_a_verdict", verify_verdict(a_low, nz_a)), ("stratum_ab_verdict", verify_verdict(ab_low, nz_ab))):
+    for vk, gv in (
+        ("stratum_a_verdict", verify_verdict(a_low, nz_a, failed_closed)),
+        ("stratum_ab_verdict", verify_verdict(ab_low, nz_ab, failed_closed)),
+    ):
         if gv != expected.get(vk):
             mismatches.append(f"{vk}: check={gv} score={expected.get(vk)}")
     return mismatches

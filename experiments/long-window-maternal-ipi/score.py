@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Score T261227-b201 outputs using direct-path-only cohort selection on isolated foraging/mixed
 tracks (<=300 s untruncated), five mutually exclusive echo outcomes under exact stationary seabed
-geometry over [h_lo, h_hi], PR #3794 moving-bottom G(d,R,r) exclusion (dual h_bot for PHR B
-{10, 14.5} m + {10, 20} m sensitivity), week-aware permutation p-value, encounter/date/deployment
-breakdowns, long-window (>=120 s, >=180 s, n_pairs>=80) and no-ladd / sign-flip sensitivities,
-non-vacuous quiet-window noise controls, and @crimeacs q>=1.5 audit.
+geometry over [h_lo, h_hi], PR #3794 moving-bottom G(d,R,r) exclusion (evaluating both full-track
+and standalone Half-1 / Half-2 bounds across candidate heights; dual {10, 14.5} m on PHR B +
+{10, 20} m sensitivity), equal-encounter rate, week-aware permutation p-value, long-window
+(>=120 s, >=180 s, n_pairs>=80), no-ladd, and sign-flip sensitivities, non-vacuous quiet-window
+noise controls, @crimeacs q>=1.5 audit, and fail-closed Stage-B error gating.
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ SEABED_SHIFT_TOL_MS = 0.50
 ENC_GAP_S = 6.0 * 3600.0
 PERM_DRAWS = 2000
 PERM_SEED = 404
+STAGE_B_MAX_ERR_FRAC = 0.05
 C_WATER = 1500.0
 M_PER_MS = C_WATER / 1000.0
 EPS = 1e-6
@@ -87,10 +89,10 @@ def _t3794_at_height(row: dict, h_bot: float, stress: bool = False) -> dict:
     o2 = min(qd2, qe1) if (d2 is not None and e1 is not None) else -1.0
     ld, le = (d1, e2) if o1 >= o2 else (d2, e1)
     if ld is None or le is None:
-        return {"abstain": True, "median": False, "range": False, "union_same_half": False}
+        return {"abstain": True, "median": False, "range": False, "full_union": False, "union_same_half": False}
     main = _pair_motion_limits(ld, le, z_h, h_bot, dur_s, dt_med, dt_drift, v_max, tol_ms, pad_s)
     if main is None:
-        return {"abstain": True, "median": False, "range": False, "union_same_half": False}
+        return {"abstain": True, "median": False, "range": False, "full_union": False, "union_same_half": False}
     med_rej, both_rej, _rad, budget = main
     same_sum = 0.0
     for li, qi, lj, qj in ((d1, qd1, e1, qe1), (d2, qd2, e2, qe2)):
@@ -98,15 +100,32 @@ def _t3794_at_height(row: dict, h_bot: float, stress: bool = False) -> dict:
             sh = _pair_motion_limits(li, lj, z_h, h_bot, dur_s, dt_med, dt_drift, v_max, tol_ms, pad_s)
             if sh is not None:
                 same_sum += sh[2]
-    return {"abstain": False, "median": med_rej, "range": both_rej, "union_same_half": both_rej or (same_sum > budget + EPS)}
+    full_union = both_rej or (same_sum > budget + EPS)
+
+    # Standalone per-half bounds (D1 vs E1 over Half-1 dur/dt/drift; D2 vs E2 over Half-2 dur/dt/drift).
+    # Any valid moving-bottom trajectory over [0, T] must also satisfy both half sub-intervals.
+    half_excl = False
+    for hk, li, qi, lj, qj in (("h1", d1, qd1, e1, qe1), ("h2", d2, qd2, e2, qe2)):
+        hd = _f(row, f"{hk}_dur_s")
+        hs = _f(row, f"{hk}_dt_med_ms")
+        hw = _f(row, f"{hk}_dt_drift_ms")
+        if hd is not None and hs is not None and hw is not None and li is not None and lj is not None and min(qi, qj) >= Q_PRIMARY:
+            hb = _pair_motion_limits(li, lj, z_h, h_bot, hd, hs, hw, v_max, tol_ms, pad_s)
+            if hb is not None and hb[1]:
+                half_excl = True
+    return {
+        "abstain": False,
+        "median": med_rej,
+        "range": both_rej,
+        "full_union": full_union,
+        "union_same_half": full_union or half_excl,
+    }
 
 
 def _candidate_heights(row: dict) -> list[float]:
     src = row.get("h_bot_source", "metadata_json")
     if src == "phrb_dual_10_14.5m":
         return [10.0, 14.5]
-    if src == "dclde_dual_10_20m":
-        return [10.0, 20.0]
     return [float(row["h_bot_m"])]
 
 
@@ -127,13 +146,13 @@ def _exact_seabed_e_lag(l_d_ms: float, dt_ms: float, z_h: float, h_bot: float) -
     return (eb - e) / M_PER_MS
 
 
-def exact_seabed_e_interval(row: dict, l_d_ms: float, heights_override: list[float] | None = None) -> tuple[float, float] | None:
+def exact_seabed_e_interval(row: dict, l_d_ms: float) -> tuple[float, float] | None:
     z_h = _f(row, "z_h_m")
     dt_med = _f(row, "dt_med_ms")
     if z_h is None or z_h <= 0.0 or dt_med is None or dt_med <= 0.0:
         bs = _f(row, "bot_shift_pred_ms")
         return (l_d_ms + bs, l_d_ms + bs) if bs is not None else None
-    hs_ends = heights_override if heights_override is not None else _candidate_heights(row)
+    hs_ends = _candidate_heights(row)
     h_lo, h_hi = min(hs_ends), max(hs_ends)
     hs = [h_lo] if h_hi <= h_lo else [h_lo + (h_hi - h_lo) * i / 16.0 for i in range(17)]
     vals = [v for h in hs if (v := _exact_seabed_e_lag(l_d_ms, dt_med, z_h, h)) is not None]
@@ -165,6 +184,7 @@ def t3794_verdict(row: dict, h_bot_override: float | list[float] | None = None, 
         "abstain": any(v["abstain"] for v in vs),
         "median": all(v["median"] for v in vs),
         "range": all(v["range"] for v in vs),
+        "full_union": all(v["full_union"] for v in vs),
         "union_same_half": all(v["union_same_half"] for v in vs),
     }
 
@@ -211,18 +231,24 @@ def _row_ts(row: dict) -> float:
     return ts + float(row.get("track_start_s") or 0.0)
 
 
-def count_encounters(rows: list[dict]) -> int:
-    by_dep: dict[str, list[float]] = {}
-    for r in rows:
-        by_dep.setdefault(r["deployment"], []).append(_row_ts(r))
-    total = 0
-    for ts_list in by_dep.values():
-        ts_list.sort()
-        total += 1
-        for i in range(1, len(ts_list)):
-            if ts_list[i] - ts_list[i - 1] > ENC_GAP_S:
-                total += 1
-    return total
+def encounter_stats(items: list[tuple[dict, str]]) -> tuple[int, float]:
+    """Return (n_encounters, equal_encounter_match_rate) using 6 h gap per deployment."""
+    if not items:
+        return 0, 0.0
+    by_dep: dict[str, list[tuple[float, str]]] = {}
+    for r, out in items:
+        by_dep.setdefault(r["deployment"], []).append((_row_ts(r), out))
+    enc_rates: list[float] = []
+    for lst in by_dep.values():
+        lst.sort(key=lambda x: x[0])
+        grp = [lst[0][1]]
+        for i in range(1, len(lst)):
+            if lst[i][0] - lst[i - 1][0] > ENC_GAP_S:
+                enc_rates.append(sum(1 for o in grp if o == "matched_4h") / float(len(grp)))
+                grp = []
+            grp.append(lst[i][1])
+        enc_rates.append(sum(1 for o in grp if o == "matched_4h") / float(len(grp)))
+    return len(enc_rates), sum(enc_rates) / float(len(enc_rates))
 
 
 def _sens_match(row: dict, prefix: str) -> bool:
@@ -257,6 +283,7 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
     n_e_clear = len(e_clear)
     rate_e = (n_matched / float(n_e_clear)) if n_e_clear else 0.0
     rate_all = (n_matched / float(n_dir)) if n_dir else 0.0
+    n_enc, eq_enc_rate = encounter_stats([(r, o) for r, _, _, o in e_clear])
 
     t_nom = [t3794_verdict(r, stress=False) for r, _, _ in matched]
     t_h10 = [t3794_verdict(r, h_bot_override=10.0, stress=False) for r, _, _ in matched]
@@ -367,8 +394,9 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
         "partial_agree": oc["partial_agree"],
         "echo_unclear": oc["echo_unclear"],
         "rate_among_e_clear": round(rate_e, 6),
+        "equal_encounter_rate": round(eq_enc_rate, 6),
         "rate_among_all_direct": round(rate_all, 6),
-        "n_encounters": count_encounters(e_rows),
+        "n_encounters": n_enc,
         "n_dates": len({_eff_date_week(r)[0] for r in e_rows}),
         "n_weeks": len({_eff_date_week(r)[1] for r in e_rows}),
         "n_deployments": len({r["deployment"] for r in e_rows}),
@@ -382,6 +410,7 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
         "perm_p": perm_p,
         "t3794_nom_median_excl": sum(1 for x in t_nom if x["median"]),
         "t3794_nom_range_excl": sum(1 for x in t_nom if x["range"]),
+        "t3794_full_union_excl": sum(1 for x in t_nom if x["full_union"]),
         "t3794_nom_union_excl": sum(1 for x in t_nom if x["union_same_half"]),
         "t3794_nom_abstain": sum(1 for x in t_nom if x["abstain"]),
         "t3794_h10_union_excl": sum(1 for x in t_h10 if x["union_same_half"]),
@@ -441,64 +470,65 @@ def direct_only_audit(rows: list[dict]) -> dict:
     return {"direct_low_pairs": pairs, "with_clear_echo": echo_clear, "echo_agrees": echo_agrees, "echo_shifted": echo_shifted}
 
 
-def decide_verdict(stats: dict, noise: dict) -> str:
+def decide_verdict(stats: dict, noise: dict, stage_b_failed_closed: bool = False) -> str:
+    if stage_b_failed_closed:
+        return "FAILED_CLOSED"
     n = stats["n_e_clear"]
     m = stats["matched_4h"]
-    if n < 10 or stats["n_dates"] < 4:
+    if n < 10 or stats["n_dates"] < 4 or stats["n_encounters"] < 4:
         return "UNDERPOWERED"
     rate = stats["rate_among_e_clear"]
-    t_frac = (stats["t3794_nom_union_excl"] / float(m)) if m > 0 else 0.0
-    if rate < 0.50 or stats["shifted_seabed"] > m or (m > 0 and t_frac < 0.50):
+    # Direct refutation ONLY (rate < 50% or stationary seabed shifts outnumber matches).
+    # Insufficient T-3794 geometric exclusion is inconclusive (UNDECIDED), never REFUTED.
+    if rate < 0.50 or stats["shifted_seabed"] > m:
         return "REFUTED"
+    t_frac = (stats["t3794_nom_union_excl"] / float(m)) if m > 0 else 0.0
     noise_ok = (
         stats["tested_4h_matched"] >= max(1, m // 2)
         and noise["low_match_4h"] == 0
         and (noise["clear_4h"] == 0 or noise["match_4h"] / float(noise["clear_4h"]) <= 0.05)
     )
     decoy_ok = stats["decoy_n"] > 0 and stats["excess_pp"] is not None and stats["excess_pp"] >= 25.0 and stats["perm_p"] is not None and stats["perm_p"] <= 0.01
-    if stats["n_deployments"] >= 2 and rate >= 0.75 and decoy_ok and stats["shifted_seabed"] == 0 and m > 0 and t_frac >= 0.75 and noise_ok:
+    if (
+        stats["n_deployments"] >= 2
+        and rate >= 0.75
+        and stats["equal_encounter_rate"] >= 0.75
+        and decoy_ok
+        and stats["shifted_seabed"] == 0
+        and m > 0
+        and t_frac >= 0.75
+        and noise_ok
+    ):
         return "CONFIRMED"
     return "UNDECIDED"
 
 
-def _load_blocked_dates(repo_root: pathlib.Path | None, t04_excl_path: pathlib.Path | None = None) -> dict[str, set[str]]:
-    if repo_root is None or not (repo_root / "experiments/who-calls-next/stretches.csv").is_file():
-        if t04_excl_path is not None and t04_excl_path.is_file():
-            sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-            import build_schedule
-            from datetime import timedelta
-            blocked: dict[str, set[str]] = {}
-            with t04_excl_path.open(encoding="utf-8", newline="") as f:
-                for row in csv.DictReader(f, delimiter="\t"):
-                    dep = build_schedule.norm_dep_from_name(row.get("deployment", "").strip()) or row.get("deployment", "").strip()
-                    d_str = row.get("date_utc", "").strip()
-                    if dep and d_str:
-                        d0 = datetime.strptime(d_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-                        s = blocked.setdefault(dep, set())
-                        for dl in (-1, 0, 1):
-                            s.add((d0 + timedelta(days=dl)).strftime("%Y-%m-%d"))
-            return blocked
-        return {}
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-    import build_schedule
-    _u, blocked, _bg = build_schedule.load_prior_exclusions(repo_root, t04_excl_path=t04_excl_path)
+def load_blocked_dates(path: pathlib.Path) -> dict[str, set[str]]:
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing frozen blocked_dates manifest: {path}")
+    blocked: dict[str, set[str]] = {}
+    with path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            dep = row.get("deployment", "").strip()
+            ds = row.get("date_utc", "").strip()
+            if dep and ds:
+                blocked.setdefault(dep, set()).add(ds)
     return blocked
 
 
 def score_files(
     tracks_path: pathlib.Path,
     proc_path: pathlib.Path | None = None,
-    repo_root: pathlib.Path | None = None,
-    t04_excl_path: pathlib.Path | None = None,
+    blocked_path: pathlib.Path | None = None,
 ) -> dict:
     with tracks_path.open(encoding="utf-8", newline="") as f:
         raw_tracks = list(csv.DictReader(f, delimiter="\t"))
-    eff_root = repo_root if repo_root is not None else pathlib.Path(__file__).resolve().parents[2]
-    blocked = _load_blocked_dates(eff_root, t04_excl_path=t04_excl_path)
+    blk_p = blocked_path if blocked_path is not None else (pathlib.Path(__file__).resolve().parent / "blocked_dates.tsv")
+    blocked = load_blocked_dates(blk_p)
     tracks = []
     n_excl_blk = 0
     for r in raw_tracks:
-        if r["stratum"] in ("A", "B") and blocked:
+        if r["stratum"] in ("A", "B"):
             bdate, _ = _eff_date_week(r)
             if bdate in blocked.get(r["deployment"], set()):
                 n_excl_blk += 1
@@ -507,6 +537,7 @@ def score_files(
 
     n_proc = 0
     n_b_err = 0
+    stage_b_failed = False
     if proc_path is not None:
         if not proc_path.is_file():
             raise FileNotFoundError(f"Missing processed file: {proc_path}")
@@ -514,6 +545,7 @@ def score_files(
             proc_rows = list(csv.DictReader(f, delimiter="\t"))
         n_proc = len(proc_rows)
         n_b_err = sum(1 for r in proc_rows if r.get("error"))
+        stage_b_failed = n_proc > 0 and (n_b_err / float(n_proc) > STAGE_B_MAX_ERR_FRAC)
 
     out_classes = {f"{s}:{c}": n for (s, c), n in sorted(Counter((r["stratum"], r["track_class"]) for r in tracks).items())}
     sa_fm = [r for r in tracks if r["stratum"] == "A" and r["track_class"] in ("foraging", "mixed")]
@@ -533,13 +565,14 @@ def score_files(
         "n_processed_files": n_proc,
         "processed_checked": proc_path is not None,
         "n_stage_b_errors": n_b_err,
+        "stage_b_failed_closed": stage_b_failed,
         "class_counts": out_classes,
         "stratum_a_fm_low": a_low,
         "stratum_a_fm_high": summarize_group(sa_fm, False),
-        "stratum_a_verdict": decide_verdict(a_low, noise_a),
+        "stratum_a_verdict": decide_verdict(a_low, noise_a, stage_b_failed),
         "stratum_ab_fm_low": ab_low,
         "stratum_ab_fm_high": summarize_group(sab_fm, False),
-        "stratum_ab_verdict": decide_verdict(ab_low, noise_ab),
+        "stratum_ab_verdict": decide_verdict(ab_low, noise_ab, stage_b_failed),
         "stratum_ab_fm_low_long120": summarize_group([r for r in sab_fm if (_f(r, "dur_s") or 0.0) >= 120.0], True),
         "stratum_ab_fm_low_long180": summarize_group([r for r in sab_fm if (_f(r, "dur_s") or 0.0) >= 180.0], True),
         "stratum_ab_fm_low_npairs80": summarize_group([r for r in sab_fm if int(float(r.get("n_pairs") or 0)) >= 80], True),
@@ -561,7 +594,7 @@ def main() -> int:
     proc_p = pathlib.Path(sys.argv[2]) if len(sys.argv) == 3 else None
     res = score_files(tracks_p, proc_p)
     print(json.dumps(res, indent=2, sort_keys=True))
-    return 0
+    return 1 if res["stage_b_failed_closed"] else 0
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build deterministic, zero-leakage blind schedule.tsv.gz from NOAA GCS metadata only (zero audio read).
+"""Build deterministic, zero-leakage blind schedule.tsv.gz and frozen blocked_dates.tsv from NOAA
+GCS metadata only (zero audio read).
 
 Excludes +-1 day around every prior repository ledger (200 kHz and 10 kHz event UTCs) PLUS all
 T04 (PR #4172, commit d976ad150d) Stage-B files and decoded block_utc dates in t04_exclusions.tsv.
@@ -8,6 +9,8 @@ from __future__ import annotations
 
 import csv
 import gzip
+import hashlib
+import io
 import json
 import pathlib
 import re
@@ -59,7 +62,8 @@ PIPAN10_EVENT_CSVS = [
 ]
 
 # Stratum A: Primary Blind deep PIPAN_200 deployments (z_h >= 690 m, 300 s continuous bursts;
-# zero prior 200 kHz coda/IPI studies; +-1 day excluded from all ledgers & T04 PR #4172)
+# zero prior 200 kHz social-coda or dual-path IPI studies; +-1 day excluded from all 24 repo ledgers
+# incl. 4 seabed-copy files on equator_a_01/tinian_a_07/wake_s_05, plus T04 PR #4172)
 STRATUM_A_PIPAN = [
     ("ladd_d_03", "pifsc/audio/pipan_200/ladd_d/pipan_ladd_d_03_200/", 360),
     ("palmyra_ns_07", "pifsc/audio/pipan_200/palmyra_ns/pipan_palmyra_ns_07_200/", 300),
@@ -74,8 +78,8 @@ STRATUM_A_PIPAN = [
 ]
 
 # Stratum B: Secondary Blind deep PIPAN_200 deployments (z_h >= 590 m, 300 s continuous bursts;
-# unused dates of partially-touched deployments; +-1 day excluded from all ledgers & T04 PR #4172;
-# includes fresh deployments never scanned in T04: howland_a_01, phr_a_05, kauai_a_01)
+# unused dates of partially-touched deployments; +-1 day excluded from all 24 repo ledgers & T04;
+# phr_a_05 & kauai_a_01 excluded due to documented <4 kHz click-like dropout fault in SOURCES.md)
 STRATUM_B_PIPAN = [
     ("howland_a_01", "pifsc/audio/pipan_200/howland_a/pipan_howland_a_01_200/", 300),
     ("phr_b_08", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_08_200/", 240),
@@ -84,11 +88,11 @@ STRATUM_B_PIPAN = [
     ("phr_b_11", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_11_200/", 300),
     ("phr_b_12", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_12_200/", 300),
     ("phr_a_01", "pifsc/audio/pipan_200/phr_a/pipan_phr_a_01_200/", 240),
-    ("phr_a_05", "pifsc/audio/pipan_200/phr_a/pipan_phr_a_05_200/", 240),
     ("saipan_a_03", "pifsc/audio/pipan_200/saipan_a/pipan_saipan_a_03_200/", 300),
     ("saipan_a_05", "pifsc/audio/pipan_200/saipan_a/pipan_saipan_a_05_200/", 240),
-    ("kauai_a_01", "pifsc/audio/pipan_200/kauai_a/pipan_kauai_a_01_200/", 240),
 ]
+
+SCHEDULED_DEPS = {d for d, _, _ in STRATUM_A_PIPAN} | {d for d, _, _ in STRATUM_B_PIPAN}
 
 FIELDS = [
     "stratum", "basin", "deployment", "z_h_m", "h_bot_m", "iso_week", "date_utc",
@@ -169,7 +173,7 @@ def fetch_depth_meta(dep_prefix: str, dep_name: str) -> tuple[float, float, str]
 
 
 def norm_dep_from_name(raw_name: str) -> str:
-    """Normalize PIPAN filenames or recorder/deployment IDs (e.g. pipan_wake_05, howland_01, Kauai_A_01_...)."""
+    """Normalize PIPAN filenames or recorder/deployment IDs."""
     base = raw_name.rsplit("/", 1)[-1].lower()
     if base.startswith("pipan_"):
         base = base[6:]
@@ -219,7 +223,7 @@ def load_prior_exclusions(
     repo_root: pathlib.Path,
     t04_excl_path: pathlib.Path | None = None,
 ) -> tuple[set[str], dict[str, set[str]], set[str]]:
-    """Load +-1 day blocked dates and exact filenames across ALL upstream ledgers AND T04 PR #4172."""
+    """Load +-1 day blocked dates and exact filenames across ALL 24 upstream ledgers AND T04 PR #4172."""
     used_basenames: set[str] = set()
     blocked_dates: dict[str, set[str]] = {}
     bg_objects: set[str] = set()
@@ -322,7 +326,22 @@ def load_prior_exclusions(
     return used_basenames, blocked_dates, bg_objects
 
 
-def build(out_path: pathlib.Path, repo_root: pathlib.Path) -> None:
+def write_blocked_dates(path: pathlib.Path, blocked_dates: dict[str, set[str]], deps: set[str] | None = None) -> int:
+    """Write deterministic frozen blocked_dates.tsv consumed by pipeline.py, score.py, and check.py."""
+    rows = []
+    for dep in sorted(blocked_dates):
+        if deps is not None and dep not in deps:
+            continue
+        for d_str in sorted(blocked_dates[dep]):
+            rows.append({"deployment": dep, "date_utc": d_str})
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["deployment", "date_utc"], delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    return len(rows)
+
+
+def build(out_path: pathlib.Path, repo_root: pathlib.Path, blocked_out: pathlib.Path | None = None) -> None:
     used_basenames, blocked_dates, bg_objects = load_prior_exclusions(repo_root)
     rows: list[dict] = []
 
@@ -375,21 +394,32 @@ def build(out_path: pathlib.Path, repo_root: pathlib.Path) -> None:
         add_pipan("B", dep, pref, cap)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    opener = (
-        (lambda p: gzip.open(p, "wt", encoding="utf-8", newline=""))
-        if out_path.suffix == ".gz"
-        else (lambda p: p.open("w", encoding="utf-8", newline=""))
-    )
-    with opener(out_path) as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS, delimiter="\t", lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=FIELDS, delimiter="\t", lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    raw_bytes = buf.getvalue().encode("utf-8")
+    raw_sha = hashlib.sha256(raw_bytes).hexdigest()
+
+    if out_path.suffix == ".gz":
+        with out_path.open("wb") as raw_f:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=raw_f, mtime=0) as gz:
+                gz.write(raw_bytes)
+    else:
+        out_path.write_bytes(raw_bytes)
+    file_sha = hashlib.sha256(out_path.read_bytes()).hexdigest()
+
+    blk_path = blocked_out if blocked_out is not None else (out_path.parent / "blocked_dates.tsv")
+    n_blk = write_blocked_dates(blk_path, blocked_dates, deps=SCHEDULED_DEPS)
+    blk_sha = hashlib.sha256(blk_path.read_bytes()).hexdigest()
 
     counts = {s: sum(1 for r in rows if r["stratum"] == s) for s in ("A", "B")}
-    print(f"Wrote {len(rows)} rows to {out_path} (A={counts['A']}, B={counts['B']})")
+    print(f"Wrote {len(rows)} rows to {out_path} (A={counts['A']}, B={counts['B']}, raw_sha256={raw_sha}, file_sha256={file_sha})")
+    print(f"Wrote {n_blk} frozen blocked (deployment, date_utc) rows to {blk_path} (sha256={blk_sha})")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: build_schedule.py <out_schedule.tsv[.gz]>")
-    build(pathlib.Path(sys.argv[1]), pathlib.Path(__file__).resolve().parents[2])
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("Usage: build_schedule.py <out_schedule.tsv[.gz]> [blocked_dates.tsv]")
+    blk_p = pathlib.Path(sys.argv[2]) if len(sys.argv) == 3 else None
+    build(pathlib.Path(sys.argv[1]), pathlib.Path(__file__).resolve().parents[2], blocked_out=blk_p)

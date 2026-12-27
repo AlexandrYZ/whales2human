@@ -17,7 +17,6 @@ import math
 import pathlib
 import struct
 import subprocess
-import sys
 import tempfile
 import time
 import urllib.parse
@@ -82,7 +81,7 @@ TRACK_CHAIN_MAX = 0.20
 ROUGH_HALF_WIN_S = 10.0
 ROUGH_MAX_S = 0.0007
 DEDUP_DT_MS = 10.0
-DEDUP_GAP_S = 15.0
+DEDUP_GAP_S = 20.0                 # aligned with GROW_GAP_MAX_S
 
 CUT_PRE_S = 0.002
 CUT_POST_S = 0.020
@@ -110,6 +109,8 @@ TRACK_FIELDS = [
     "block_idx", "block_utc", "track_idx", "track_start_s", "track_end_s", "track_class",
     "z_h_m", "h_bot_m", "h_bot_source", "n_pairs", "dur_s", "med_ici_s", "fast_gap_frac",
     "dt_med_ms", "dt_drift_ms", "rough_ms",
+    "h1_dur_s", "h1_dt_med_ms", "h1_dt_drift_ms",
+    "h2_dur_s", "h2_dt_med_ms", "h2_dt_drift_ms",
     "snr_dir_med_db", "snr_echo_med_db", "dsnr_swing_db", "dsnr_sign_flip",
     "bot_shift_pred_ms",
     "d1_n", "d1_ipi_ms", "d1_q", "d1_p2_ratio",
@@ -125,6 +126,20 @@ TRACK_FIELDS = [
 ]
 
 _CEP_CACHE: dict[tuple[int, float, float, float], tuple[np.ndarray, int, np.ndarray, np.ndarray, np.ndarray, int, int]] = {}
+
+
+def load_frozen_blocked_dates(path: pathlib.Path) -> dict[str, set[str]]:
+    """Fail-closed loader for frozen blocked_dates.tsv (deployment, date_utc)."""
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing frozen blocked_dates manifest: {path}")
+    blocked: dict[str, set[str]] = {}
+    with path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            dep = row.get("deployment", "").strip()
+            ds = row.get("date_utc", "").strip()
+            if dep and ds:
+                blocked.setdefault(dep, set()).add(ds)
+    return blocked
 
 
 def _get_cep_tables(sr: int, f_lo: float, f_hi: float, post_s: float):
@@ -549,6 +564,9 @@ def find_echo_tracks(t: np.ndarray, snr: np.ndarray, seg_dur: float, z_h: float)
         if rough > ROUGH_MAX_S:
             continue
         used_clicks |= set(di.tolist()) | set(ei.tolist())
+        nh = len(di) // 2
+        d_h1, d_h2 = d_vec[:nh], d_vec[nh:]
+        t_h1, t_h2 = t_dir[:nh], t_dir[nh:]
         dsnr = snr[di] - snr[ei]
         dsnr_sm = median_filter(dsnr, size=5)
         raw_tracks.append({
@@ -564,6 +582,12 @@ def find_echo_tracks(t: np.ndarray, snr: np.ndarray, seg_dur: float, z_h: float)
             "dt_med_ms": dt_med * 1000.0,
             "dt_drift_ms": float(np.ptp(median_filter(d_vec, size=5)) * 1000.0),
             "rough_ms": rough * 1000.0,
+            "h1_dur_s": float(t_h1[-1] - t_h1[0]),
+            "h1_dt_med_ms": float(np.median(d_h1) * 1000.0),
+            "h1_dt_drift_ms": float(np.ptp(median_filter(d_h1, size=5)) * 1000.0),
+            "h2_dur_s": float(t_h2[-1] - t_h2[0]),
+            "h2_dt_med_ms": float(np.median(d_h2) * 1000.0),
+            "h2_dt_drift_ms": float(np.ptp(median_filter(d_h2, size=5)) * 1000.0),
             "snr_dir_med_db": float(np.median(snr[di])),
             "snr_echo_med_db": float(np.median(snr[ei])),
             "dsnr_swing_db": float(np.ptp(dsnr_sm)),
@@ -603,8 +627,6 @@ def pick_clean_noise_times(times_s: np.ndarray, all_clicks_s: np.ndarray, seg_du
 def candidate_height_range(h_bot: float, h_bot_source: str) -> tuple[float, float]:
     if h_bot_source == "phrb_dual_10_14.5m":
         return 10.0, 14.5
-    if h_bot_source == "dclde_dual_10_20m":
-        return 10.0, 20.0
     return float(h_bot), float(h_bot)
 
 
@@ -755,6 +777,12 @@ def analyze_block(x: np.ndarray, sr: int, z_h: float, h_bot: float, meta: dict, 
             "dt_med_ms": _fmt(tr["dt_med_ms"], 2),
             "dt_drift_ms": _fmt(tr["dt_drift_ms"], 2),
             "rough_ms": _fmt(tr["rough_ms"], 3),
+            "h1_dur_s": _fmt(tr["h1_dur_s"], 2),
+            "h1_dt_med_ms": _fmt(tr["h1_dt_med_ms"], 2),
+            "h1_dt_drift_ms": _fmt(tr["h1_dt_drift_ms"], 2),
+            "h2_dur_s": _fmt(tr["h2_dur_s"], 2),
+            "h2_dt_med_ms": _fmt(tr["h2_dt_med_ms"], 2),
+            "h2_dt_drift_ms": _fmt(tr["h2_dt_drift_ms"], 2),
             "snr_dir_med_db": _fmt(tr["snr_dir_med_db"], 2),
             "snr_echo_med_db": _fmt(tr["snr_echo_med_db"], 2),
             "dsnr_swing_db": _fmt(tr["dsnr_swing_db"], 2),
@@ -826,7 +854,7 @@ def stage_a_screen_one(row: dict) -> dict:
             err = ""
             break
         except Exception as exc:
-            err = str(exc)
+            err = f"{type(exc).__name__}: {exc}"
             time.sleep(1.5 * (attempt + 1))
     if not blob:
         return {**row, "screen_dur_s": "0.00", "screen_sw_clicks": "0", "screen_pass": "0", "screen_err": err or "empty_body"}
@@ -987,7 +1015,8 @@ def _stage_b_worker(task: tuple[dict, str, set[str]]) -> tuple[dict, list[dict]]
             "iso_week": row["iso_week"], "date_utc": row["date_utc"], "file_name": row["file_name"],
             "gcs_object": row["gcs_object"], "size_bytes": "0", "gcs_md5": row["gcs_md5"],
             "file_sha256": "", "n_blocks": "0", "n_blocks_skipped": "0",
-            "n_tracks": "0", "elapsed_s": f"{time.time() - t0:.1f}", "error": str(exc),
+            "n_tracks": "0", "elapsed_s": f"{time.time() - t0:.1f}",
+            "error": f"{type(exc).__name__}: {exc}",
         }
         return proc, []
     finally:
@@ -996,20 +1025,26 @@ def _stage_b_worker(task: tuple[dict, str, set[str]]) -> tuple[dict, list[dict]]
 
 
 def write_tsv(path: pathlib.Path, fieldnames: list[str], rows: list[dict]) -> None:
-    with path.open("w", encoding="utf-8", newline="") as f:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with tmp.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames, delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+    tmp.replace(path)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Frozen T261227-b201 long-window <3.74 ms dual-path IPI pipeline")
     ap.add_argument("--schedule", type=pathlib.Path, required=True)
     ap.add_argument("--out-dir", type=pathlib.Path, required=True)
+    ap.add_argument("--blocked-dates", type=pathlib.Path, default=None)
     ap.add_argument("--screen-workers", type=int, default=16)
     ap.add_argument("--proc-workers", type=int, default=4)
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
+
+    blk_path = args.blocked_dates if args.blocked_dates is not None else (pathlib.Path(__file__).resolve().parent / "blocked_dates.tsv")
+    blocked_map = load_frozen_blocked_dates(blk_path)
 
     sched_opener = (
         (lambda p: gzip.open(p, "rt", encoding="utf-8", newline=""))
@@ -1019,28 +1054,30 @@ def main() -> int:
     with sched_opener(args.schedule) as f:
         sched = list(csv.DictReader(f, delimiter="\t"))
 
-    blocked_map: dict[str, set[str]] = {}
-    repo_root = pathlib.Path(__file__).resolve().parents[2]
-    if sched:
-        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-        import build_schedule
-        _u, blocked_map, _bg = build_schedule.load_prior_exclusions(repo_root)
-
     screen_path = args.out_dir / "screen.tsv"
     print(f"[Stage A] Screening {len(sched)} Stratum A/B files ({args.screen_workers} threads)...", flush=True)
     t0 = time.time()
     screen_rows: list[dict] = []
     hits = 0
     errs = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.screen_workers) as ex:
-        for done, res in enumerate(ex.map(stage_a_screen_one, sched), 1):
+    if args.screen_workers <= 1:
+        seq = (stage_a_screen_one(r) for r in sched)
+        for done, res in enumerate(seq, 1):
             screen_rows.append(res)
             if res["screen_err"]:
                 errs += 1
             elif int(res["screen_pass"]) == 1:
                 hits += 1
-            if done % 200 == 0 or done == len(sched):
-                print(f"  Stage A {done}/{len(sched)} hits={hits} errs={errs} ({time.time() - t0:.1f}s)", flush=True)
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.screen_workers) as ex:
+            for done, res in enumerate(ex.map(stage_a_screen_one, sched), 1):
+                screen_rows.append(res)
+                if res["screen_err"]:
+                    errs += 1
+                elif int(res["screen_pass"]) == 1:
+                    hits += 1
+                if done % 200 == 0 or done == len(sched):
+                    print(f"  Stage A {done}/{len(sched)} hits={hits} errs={errs} ({time.time() - t0:.1f}s)", flush=True)
     s_fields = ["stratum", "deployment", "file_name", "screen_dur_s", "screen_sw_clicks", "screen_pass", "screen_err"]
     write_tsv(screen_path, s_fields, [{k: r[k] for k in s_fields} for r in screen_rows])
     if sched and errs / float(len(sched)) > STAGE_A_MAX_ERR_FRAC:
@@ -1056,9 +1093,10 @@ def main() -> int:
     proc_rows: list[dict] = []
     track_rows: list[dict] = []
     with tempfile.TemporaryDirectory(prefix="w2h_b201_") as tmp_dir:
-        with concurrent.futures.ProcessPoolExecutor(max_workers=args.proc_workers) as ex:
-            tasks = [(r, tmp_dir, blocked_map.get(r["deployment"], set())) for r in selected]
-            for done, (pr, trs) in enumerate(ex.map(_stage_b_worker, tasks), 1):
+        tasks = [(r, tmp_dir, blocked_map.get(r["deployment"], set())) for r in selected]
+        if args.proc_workers <= 1:
+            results_iter = (_stage_b_worker(t_item) for t_item in tasks)
+            for done, (pr, trs) in enumerate(results_iter, 1):
                 proc_rows.append(pr)
                 track_rows.extend(trs)
                 print(
@@ -1066,12 +1104,21 @@ def main() -> int:
                     f"{pr['n_tracks']} tracks (skip_blk={pr['n_blocks_skipped']}, {pr['elapsed_s']}s) {pr['error']}",
                     flush=True,
                 )
-                if done % 5 == 0 or done == len(selected):
-                    write_tsv(args.out_dir / "processed.tsv", proc_fields, proc_rows)
-                    write_tsv(args.out_dir / "tracks.tsv", TRACK_FIELDS, track_rows)
-    if not selected:
-        write_tsv(args.out_dir / "processed.tsv", proc_fields, proc_rows)
-        write_tsv(args.out_dir / "tracks.tsv", TRACK_FIELDS, track_rows)
+        else:
+            with concurrent.futures.ProcessPoolExecutor(max_workers=args.proc_workers) as ex:
+                for done, (pr, trs) in enumerate(ex.map(_stage_b_worker, tasks), 1):
+                    proc_rows.append(pr)
+                    track_rows.extend(trs)
+                    print(
+                        f"  [Stage B {done}/{len(selected)}] {pr['stratum']} {pr['deployment']} {pr['file_name']} -> "
+                        f"{pr['n_tracks']} tracks (skip_blk={pr['n_blocks_skipped']}, {pr['elapsed_s']}s) {pr['error']}",
+                        flush=True,
+                    )
+                    if done % 5 == 0 or done == len(selected):
+                        write_tsv(args.out_dir / "processed.tsv", proc_fields, proc_rows)
+                        write_tsv(args.out_dir / "tracks.tsv", TRACK_FIELDS, track_rows)
+    write_tsv(args.out_dir / "processed.tsv", proc_fields, proc_rows)
+    write_tsv(args.out_dir / "tracks.tsv", TRACK_FIELDS, track_rows)
     n_b_err = sum(1 for r in proc_rows if r["error"])
     print(f"[Stage B] Done: {len(proc_rows)} files ({n_b_err} errors), {len(track_rows)} tracks", flush=True)
     if proc_rows and n_b_err / float(len(proc_rows)) > STAGE_B_MAX_ERR_FRAC:

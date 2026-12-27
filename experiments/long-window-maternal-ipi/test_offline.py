@@ -2,23 +2,27 @@
 """Offline synthetic unit tests for T261227-b201 (zero network access).
 
 Covers all pre-scoring invariants:
-1. Long-window (200 s, >150 pairs) genuine <3.74 ms foraging track: untruncated >150 s growth,
+1. Long-window (200 s, >150 pairs) genuine <3.74 ms foraging track: untruncated >180 s growth,
    4-half matched_4h, p2>=2, PR #3794 nominal + stress exclusion, quiet-window noise match==0.
 2. Stationary hard-bottom seabed bounce (@crimeacs, grazing dt=80 ms & large-dt 274.5 ms, plus
    intermediate h=12.25 m inside PHR B [10, 14.5] m) -> shifted_seabed on score.py & check.py.
-3. Moving-source single-pulse seabed bounce (PR #3794 Line 54 + <3.74 ms moving bounce) & dual
-   h_bot (PHR B {10, 14.5} m and {10, 20} m sensitivity) verified NOT excluded.
+3. Moving-source single-pulse seabed bounce (PR #3794 Line 54 + <3.74 ms moving bounce), dual
+   h_bot (PHR B {10, 14.5} m), AND diving-whale (z: 200->440 m over 240 s) half-window T-3794 check.
 4. float64 chunk-local energy spike immunity (1e7 spike before 20 dB clicks).
 5. Global cross-10s-seam refractory guard (two clicks 10 ms apart across t=10.0 s keep louder only).
 6. HARP rest-gap splitting (>0.05 s), headerless FLAC fail-closed check, and block_utc overlap skip.
-7. Burst-mask kills HARP 12 ms disk bursts while preserving 60 ms coda + 35 ms echo + 10.9 ms seabed.
+7. Burst-mask kills HARP 12 ms disk bursts while preserving clicks + echoes + seabed bounce.
 8. select_stage_b lifts 6-file cap (selects >6 files up to 30/dep) with week -> date priority.
 9. Echo-free dense-click negative control -> 0 tracks.
-10. decide_verdict branches, score.py vs stdlib check.py parity (incl. long120/180/npairs80/no_ladd/
-    signflip/dual_10_20 + t04_exclusions.tsv blocking + fail-closed missing file), & main() smoke test.
+10. decide_verdict branches (incl. UNDECIDED on weak T-3794, FAILED_CLOSED on >5% errors,
+    equal_encounter_rate & n_encounters gates), score.py vs stdlib check.py parity, frozen
+    blocked_dates.tsv vs live 24-ledger + T04 manifest parity, schedule zero-leak check, and
+    end-to-end mocked pipeline.main() Stage-A + Stage-B smoke test.
 """
 from __future__ import annotations
 
+import csv
+import gzip
 import math
 import pathlib
 import sys
@@ -27,7 +31,9 @@ import tempfile
 import numpy as np
 import soundfile as sf
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+EXP_DIR = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(EXP_DIR))
+import build_schedule
 import check
 import pipeline
 import score
@@ -72,9 +78,7 @@ def _add_click_train(
 
 def test_1_long_window_maternal_foraging_and_quiet_noise() -> None:
     rng = np.random.default_rng(101)
-    dur_blk = 220
-    buf = rng.normal(0.0, 0.002, dur_blk * SR)
-    # 200 s foraging train at ~0.85 s jittered ICI (~220 clicks) -> >= 100 cuts per chronological half
+    buf = rng.normal(0.0, 0.002, 220 * SR)
     gaps = rng.uniform(0.75, 0.95, 220)
     emit = 5.0 + np.cumsum(gaps)
     emit = emit[emit < 208.0]
@@ -91,6 +95,7 @@ def test_1_long_window_maternal_foraging_and_quiet_noise() -> None:
     tr = fm[0]
     assert float(tr["dur_s"]) >= 180.0, f"Track was truncated below 180 s: dur={tr['dur_s']}"
     assert int(tr["n_pairs"]) >= 160 and int(tr["d1_n"]) >= 80 and int(tr["e2_n"]) >= 80, tr
+    assert float(tr["h1_dur_s"]) >= 80.0 and float(tr["h2_dur_s"]) >= 80.0, tr
     vals = [float(tr[f"{k}_ipi_ms"]) for k in ("d1", "d2", "e1", "e2")]
     qs = [float(tr[f"{k}_q"]) for k in ("d1", "d2", "e1", "e2")]
     assert min(qs) >= 2.0 and max(vals) < 3.74 and (max(vals) - min(vals)) <= 0.15, (vals, qs)
@@ -106,7 +111,6 @@ def test_1_long_window_maternal_foraging_and_quiet_noise() -> None:
 
 def test_2_stationary_seabed_bounce_shifted_outcome() -> None:
     rng = np.random.default_rng(102)
-    # Case A: grazing stationary seabed bounce (z_h=990, h=10, r=4150, z=190 -> dt~80 ms, D~2.7 ms)
     buf = rng.normal(0.0, 0.002, 70 * SR)
     emit = 3.0 + np.cumsum(rng.uniform(0.75, 0.95, 70))
     emit = emit[emit < 64.0]
@@ -121,7 +125,6 @@ def test_2_stationary_seabed_bounce_shifted_outcome() -> None:
     assert score.echo_outcome(tr, float(tr["d1_ipi_ms"]), float(tr["d2_ipi_ms"])) == "shifted_seabed", tr
     assert check.outcome(tr, check.D(tr["d1_ipi_ms"]), check.D(tr["d2_ipi_ms"])) == "shifted_seabed", tr
 
-    # Case B: large-dt stationary bounce (z_h=1082, h=10, r=2447, z=517 -> dt=274.5 ms, D~3.05, E~7.32; linear misses!)
     buf2 = rng.normal(0.0, 0.002, 70 * SR)
     emit2 = 3.0 + np.cumsum(rng.uniform(0.75, 0.95, 70))
     emit2 = emit2[emit2 < 64.0]
@@ -132,7 +135,6 @@ def test_2_stationary_seabed_bounce_shifted_outcome() -> None:
     assert score.echo_outcome(tr2, float(tr2["d1_ipi_ms"]), float(tr2["d2_ipi_ms"])) == "shifted_seabed", tr2
     assert check.outcome(tr2, check.D(tr2["d1_ipi_ms"]), check.D(tr2["d2_ipi_ms"])) == "shifted_seabed", tr2
 
-    # Case C: intermediate h=12.25 m inside PHR B [10, 14.5] m continuous interval MUST be caught
     e12 = pipeline.exact_seabed_e_lag(3.0, 180.0, 935.0, 12.25)
     assert e12 is not None
     row12 = {
@@ -144,7 +146,8 @@ def test_2_stationary_seabed_bounce_shifted_outcome() -> None:
     print("PASS test_2_stationary_seabed_bounce_shifted_outcome", tr["d1_ipi_ms"], tr["e1_ipi_ms"], "large_dt:", tr2["d1_ipi_ms"], tr2["e1_ipi_ms"])
 
 
-def test_3_t3794_moving_bottom_and_dual_hbot() -> None:
+def test_3_t3794_moving_bottom_dual_hbot_and_diving_whale() -> None:
+    # A. PR #3794 Line 54 planted moving-bottom counterexample MUST NOT be excluded even with per-half bounds!
     z_h, h_bot, n, T = 1280.0, 20.0, 138, 112.62
     k = n // 4 + 1
     frac = np.clip((np.arange(n) - (k - 1)) / (n - 2 * k + 1), 0.0, 1.0)
@@ -168,6 +171,8 @@ def test_3_t3794_moving_bottom_and_dual_hbot() -> None:
     row = {
         "z_h_m": str(z_h), "h_bot_m": str(h_bot), "h_bot_source": "metadata_json", "dur_s": str(T),
         "dt_med_ms": f"{np.median(dt_ms):.2f}", "dt_drift_ms": f"{np.ptp(dt_ms):.2f}",
+        "h1_dur_s": f"{t_dir[nh-1]-t_dir[0]:.2f}", "h1_dt_med_ms": f"{np.median(dt_ms[:nh]):.2f}", "h1_dt_drift_ms": f"{np.ptp(dt_ms[:nh]):.2f}",
+        "h2_dur_s": f"{t_dir[-1]-t_dir[nh]:.2f}", "h2_dt_med_ms": f"{np.median(dt_ms[nh:]):.2f}", "h2_dt_drift_ms": f"{np.ptp(dt_ms[nh:]):.2f}",
         "d1_ipi_ms": f"{d1:.3f}", "d1_q": f"{dq1:.3f}", "d2_ipi_ms": f"{d2:.3f}", "d2_q": f"{dq2:.3f}",
         "e1_ipi_ms": f"{e1:.3f}", "e1_q": f"{eq1:.3f}", "e2_ipi_ms": f"{e2:.3f}", "e2_q": f"{eq2:.3f}",
     }
@@ -175,10 +180,36 @@ def test_3_t3794_moving_bottom_and_dual_hbot() -> None:
     assert v_line54 == check.check_t3794(row, None, False)
     assert v_line54["union_same_half"] is False and v_line54["abstain"] is False, v_line54
 
-    # Dual h_bot PHR B test: h=14.5 excludes, h=10 does NOT -> combined MUST be False!
+    # B. Diving whale (z: 200->440 m at 1 m/s over 240 s, r=1400 m, z_h=1082, h=10, true IPI=3.10 ms):
+    # Full-track T-3794 weakens on large drift (189 ms), while per-half standalone T-3794 excludes it!
+    rng = np.random.default_rng(103)
+    buf_d = rng.normal(0.0, 0.002, 260 * SR)
+    emit_d = 5.0 + np.cumsum(rng.uniform(0.80, 0.95, 270))
+    emit_d = emit_d[emit_d < 245.0]
+    z_d = 200.0 + (emit_d - emit_d[0]) * 1.0  # 1 m/s descent: 200 -> ~440 m
+    r_d = np.full(len(emit_d), 1400.0)
+    _add_click_train(buf_d, emit_d, r_d, z_d, z_h=1082.0, h_bot=10.0, ipi_ms=3.10, add_seabed=False)
+    meta_d = {
+        "stratum": "A", "basin": "Pacific", "deployment": "ladd_d_03", "iso_week": "2026-W01",
+        "date_utc": "2026-01-01", "file_name": "syn_dive", "file_sha256": "dive", "h_bot_source": "metadata_json",
+    }
+    rows_d = pipeline.analyze_block(buf_d, SR, 1082.0, 10.0, meta_d, 0, "2026-01-01T00:00:00Z")
+    assert rows_d, "Expected diving-whale track"
+    tr_d = rows_d[0]
+    assert float(tr_d["dur_s"]) >= 200.0 and float(tr_d["dt_drift_ms"]) >= 150.0, tr_d
+    assert score.echo_outcome(tr_d, float(tr_d["d1_ipi_ms"]), float(tr_d["d2_ipi_ms"])) == "matched_4h"
+    vd_nom = score.t3794_verdict(tr_d, stress=False)
+    vd_str = score.t3794_verdict(tr_d, stress=True)
+    assert vd_nom == check.check_t3794(tr_d, None, False)
+    assert vd_str == check.check_t3794(tr_d, None, True)
+    assert vd_nom["full_union"] is False and vd_nom["union_same_half"] is True and vd_str["union_same_half"] is True, (vd_nom, vd_str)
+
+    # C. Dual h_bot PHR B test: h=14.5 excludes, h=10 does NOT -> combined MUST be False!
     phrb_row = {
         "z_h_m": "1090.0", "h_bot_m": "14.5", "h_bot_source": "phrb_dual_10_14.5m", "dur_s": "240.0",
-        "dt_med_ms": "80.0", "dt_drift_ms": "5.0",
+        "dt_med_ms": "60.0", "dt_drift_ms": "5.0",
+        "h1_dur_s": "120.0", "h1_dt_med_ms": "60.0", "h1_dt_drift_ms": "2.5",
+        "h2_dur_s": "120.0", "h2_dt_med_ms": "60.0", "h2_dt_drift_ms": "2.5",
         "d1_ipi_ms": "3.100", "d1_q": "5.0", "d2_ipi_ms": "3.100", "d2_q": "5.0",
         "e1_ipi_ms": "3.100", "e1_q": "5.0", "e2_ipi_ms": "3.100", "e2_q": "5.0",
     }
@@ -187,8 +218,7 @@ def test_3_t3794_moving_bottom_and_dual_hbot() -> None:
     assert score.t3794_verdict(phrb_row)["union_same_half"] is False
     assert check.check_t3794(phrb_row, None, False)["union_same_half"] is False
 
-    # Planted <3.74 ms moving-source seabed bounce at h_bot=10 m
-    rng = np.random.default_rng(103)
+    # D. Planted <3.74 ms moving-source seabed bounce at h_bot=10 m MUST remain NOT excluded
     emit_s = 2.0 + np.cumsum(rng.uniform(0.7, 0.9, 60))
     r_s = np.linspace(3800.0, 4250.0, len(emit_s))
     z_s = np.full(len(emit_s), 210.0)
@@ -206,11 +236,13 @@ def test_3_t3794_moving_bottom_and_dual_hbot() -> None:
     row_s = {
         "z_h_m": "990.0", "h_bot_m": "10.0", "h_bot_source": "metadata_json", "dur_s": f"{td_s[-1]-td_s[0]:.2f}",
         "dt_med_ms": f"{np.median(dt_s_ms):.2f}", "dt_drift_ms": f"{np.ptp(dt_s_ms):.2f}",
+        "h1_dur_s": f"{td_s[nh_s-1]-td_s[0]:.2f}", "h1_dt_med_ms": f"{np.median(dt_s_ms[:nh_s]):.2f}", "h1_dt_drift_ms": f"{np.ptp(dt_s_ms[:nh_s]):.2f}",
+        "h2_dur_s": f"{td_s[-1]-td_s[nh_s]:.2f}", "h2_dt_med_ms": f"{np.median(dt_s_ms[nh_s:]):.2f}", "h2_dt_drift_ms": f"{np.ptp(dt_s_ms[nh_s:]):.2f}",
         "d1_ipi_ms": f"{sd1:.3f}", "d1_q": f"{sq1:.3f}", "d2_ipi_ms": f"{sd2:.3f}", "d2_q": f"{sq2:.3f}",
         "e1_ipi_ms": f"{se1:.3f}", "e1_q": f"{eqs1:.3f}", "e2_ipi_ms": f"{se2:.3f}", "e2_q": f"{eqs2:.3f}",
     }
     assert score.t3794_verdict(row_s)["union_same_half"] is False
-    print("PASS test_3_t3794_moving_bottom_and_dual_hbot", f"low=({sd1:.2f},{sd2:.2f},{se1:.2f},{se2:.2f})")
+    print("PASS test_3_t3794_moving_bottom_dual_hbot_and_diving_whale", f"dive_dur={tr_d['dur_s']}s drift={tr_d['dt_drift_ms']}ms")
 
 
 def test_4_float64_spike_immunity() -> None:
@@ -227,7 +259,6 @@ def test_4_float64_spike_immunity() -> None:
 
 
 def test_5_global_cross_seam_refractory() -> None:
-    """Two clicks 10 ms apart straddling the 10.000 s sub-block seam MUST keep only the louder peak."""
     rng = np.random.default_rng(105)
     buf = rng.normal(0.0, 0.001, 20 * SR)
     pulse = _ricker()
@@ -285,7 +316,6 @@ def test_7_burst_mask_preserves_clicks_and_echoes() -> None:
 
 
 def test_8_select_stage_b_lifts_6_file_cap() -> None:
-    # 20 passing files in one deployment across 4 weeks and 12 dates -> MUST select all 20 (>6 cap!)
     rows = []
     for i in range(20):
         day = 1 + (i % 12)
@@ -298,7 +328,6 @@ def test_8_select_stage_b_lifts_6_file_cap() -> None:
         })
     sel = pipeline.select_stage_b(rows)
     assert len(sel) == 20, f"Expected 20 (>6 cap), got {len(sel)}"
-    # First 4 picks must hit all 4 distinct ISO weeks; first 12 picks must hit all 12 distinct dates
     assert len({r["iso_week"] for r in sel[:4]}) == 4
     assert len({r["date_utc"] for r in sel[:12]}) == 12
     print("PASS test_8_select_stage_b_lifts_6_file_cap")
@@ -322,18 +351,39 @@ def test_9_dense_clicks_without_echo_negative_control() -> None:
     print("PASS test_9_dense_clicks_without_echo_negative_control")
 
 
-def test_10_verdicts_parity_t04_exclusion_and_main_smoke() -> None:
+def test_10_verdicts_parity_blocked_dates_and_main_smoke() -> None:
     nz_ok = {"tested_4h": 10, "clear_4h": 1, "match_4h": 0, "low_match_4h": 0}
     st_base = {
         "n_e_clear": 12, "matched_4h": 10, "shifted_seabed": 0, "rate_among_e_clear": 10.0 / 12.0,
-        "n_dates": 5, "n_deployments": 2, "decoy_n": 20, "excess_pp": 40.0, "perm_p": 0.002,
-        "t3794_nom_union_excl": 10, "tested_4h_matched": 8,
+        "equal_encounter_rate": 0.85, "n_encounters": 5, "n_dates": 5, "n_deployments": 2,
+        "decoy_n": 20, "excess_pp": 40.0, "perm_p": 0.002, "t3794_nom_union_excl": 10, "tested_4h_matched": 8,
     }
     assert score.decide_verdict(st_base, nz_ok) == "CONFIRMED"
+    assert score.decide_verdict(st_base, nz_ok, stage_b_failed_closed=True) == "FAILED_CLOSED"
     assert score.decide_verdict({**st_base, "tested_4h_matched": 0}, nz_ok) == "UNDECIDED"
     assert score.decide_verdict({**st_base, "n_deployments": 1}, nz_ok) == "UNDECIDED"
-    assert score.decide_verdict({**st_base, "t3794_nom_union_excl": 2}, nz_ok) == "REFUTED"
+    assert score.decide_verdict({**st_base, "equal_encounter_rate": 0.70}, nz_ok) == "UNDECIDED"
+    # Weak T-3794 exclusion MUST be UNDECIDED, NEVER REFUTED!
+    assert score.decide_verdict({**st_base, "t3794_nom_union_excl": 2}, nz_ok) == "UNDECIDED"
+    assert score.decide_verdict({**st_base, "rate_among_e_clear": 0.40}, nz_ok) == "REFUTED"
     assert score.decide_verdict({**st_base, "n_e_clear": 9}, nz_ok) == "UNDERPOWERED"
+    assert score.decide_verdict({**st_base, "n_encounters": 3}, nz_ok) == "UNDERPOWERED"
+
+    # Verify frozen blocked_dates.tsv matches live 24-ledger + T04 manifest AND 0 schedule leaks
+    repo_root = EXP_DIR.parents[1]
+    blk_path = EXP_DIR / "blocked_dates.tsv"
+    sched_path = EXP_DIR / "schedule.tsv.gz"
+    if blk_path.is_file() and sched_path.is_file():
+        _, live_blk, _ = build_schedule.load_prior_exclusions(repo_root)
+        live_sub = {d: live_blk[d] for d in build_schedule.SCHEDULED_DEPS if d in live_blk}
+        frozen_blk = check.load_blocked(blk_path)
+        assert frozen_blk == live_sub, "Frozen blocked_dates.tsv drifted from upstream ledgers + t04_exclusions.tsv!"
+        assert score.load_blocked_dates(blk_path) == frozen_blk
+        with gzip.open(sched_path, "rt", encoding="utf-8", newline="") as f:
+            srows = list(csv.DictReader(f, delimiter="\t"))
+        assert len(srows) > 0
+        assert not any(r["date_utc"] in frozen_blk.get(r["deployment"], set()) for r in srows)
+        assert not any(r["deployment"] in ("phr_a_05", "kauai_a_01") for r in srows)
 
     base = {k: "" for k in pipeline.TRACK_FIELDS}
     r1 = {
@@ -341,7 +391,9 @@ def test_10_verdicts_parity_t04_exclusion_and_main_smoke() -> None:
         "iso_week": "2009-W25", "date_utc": "2009-06-18", "block_utc": "2009-06-18T00:00:00Z",
         "track_start_s": "10.0", "track_class": "foraging", "z_h_m": "1082.0", "h_bot_m": "10.0",
         "h_bot_source": "metadata_json", "n_pairs": "120", "dur_s": "195.0", "dt_med_ms": "220.0",
-        "dt_drift_ms": "4.0", "dsnr_sign_flip": "1", "bot_shift_pred_ms": "4.000",
+        "dt_drift_ms": "4.0", "h1_dur_s": "97.0", "h1_dt_med_ms": "220.0", "h1_dt_drift_ms": "2.0",
+        "h2_dur_s": "97.0", "h2_dt_med_ms": "220.0", "h2_dt_drift_ms": "2.0",
+        "dsnr_sign_flip": "1", "bot_shift_pred_ms": "4.000",
         "d1_ipi_ms": "3.100", "d1_q": "4.0", "d1_p2_ratio": "3.0",
         "d2_ipi_ms": "3.120", "d2_q": "4.2", "d2_p2_ratio": "2.8",
         "e1_ipi_ms": "3.140", "e1_q": "3.9", "e1_p2_ratio": "2.5", "e1_shift_d1_q": "0.5",
@@ -355,68 +407,87 @@ def test_10_verdicts_parity_t04_exclusion_and_main_smoke() -> None:
         "noise_e1_n": "20", "noise_e1_ms": "5.020", "noise_e1_q": "2.5",
         "noise_e2_n": "20", "noise_e2_ms": "5.030", "noise_e2_q": "2.5",
     }
-    # Second deployment (non-ladd) matched mixed track
     r2 = {**r1, "stratum": "B", "deployment": "phr_b_11", "z_h_m": "590.0", "h_bot_m": "14.5", "h_bot_source": "phrb_dual_10_14.5m", "track_class": "mixed", "iso_week": "2017-W44", "date_utc": "2017-11-02", "block_utc": "2017-11-02T01:00:00Z", "n_pairs": "85", "dur_s": "140.0"}
-    # Shifted seabed row at exact lag
     e_sh = pipeline.exact_seabed_e_lag(3.10, 220.0, 1082.0, 10.0)
     assert e_sh is not None
     r3 = {**r1, "iso_week": "2009-W26", "date_utc": "2009-06-25", "block_utc": "2009-06-25T00:00:00Z", "e1_ipi_ms": f"{e_sh:.3f}", "e2_ipi_ms": f"{e_sh:.3f}"}
-    # T04-excluded date (ladd_d_03 2009-05-29 +-1d -> 2009-05-30 MUST be excluded by t04_exclusions.tsv!)
+    # T04-excluded date (ladd_d_03 2009-05-29 +-1d -> 2009-05-30 MUST be excluded!)
     r_t04 = {**r1, "iso_week": "2009-W22", "date_utc": "2009-05-30", "block_utc": "2009-05-30T00:00:00Z"}
 
     p_rows = [
         {"stratum": "A", "deployment": "ladd_d_03", "file_name": "f1", "file_sha256": "s1", "n_blocks": "8", "n_blocks_skipped": "0", "n_tracks": "3", "error": ""},
         {"stratum": "B", "deployment": "phr_b_11", "file_name": "f2", "file_sha256": "s2", "n_blocks": "8", "n_blocks_skipped": "0", "n_tracks": "1", "error": ""},
     ]
-    t04_manifest = pathlib.Path(__file__).resolve().parent / "t04_exclusions.tsv"
     with tempfile.TemporaryDirectory() as td:
         tp = pathlib.Path(td) / "tracks.tsv"
         pp = pathlib.Path(td) / "processed.tsv"
+        bp = pathlib.Path(td) / "blocked.tsv"
+        bp.write_text("deployment\tdate_utc\nladd_d_03\t2009-05-30\n", encoding="utf-8")
         pipeline.write_tsv(tp, pipeline.TRACK_FIELDS, [r1, r2, r3, r_t04])
         pipeline.write_tsv(pp, list(p_rows[0].keys()), p_rows)
-        res = score.score_files(tp, pp, repo_root=pathlib.Path(td), t04_excl_path=t04_manifest)
+        res = score.score_files(tp, pp, blocked_path=bp)
         assert res["n_excluded_block_utc_overlap"] == 1 and res["n_tracks_total"] == 3, res
         ab = res["stratum_ab_fm_low"]
         assert ab["n_direct_cohort"] == 3 and ab["n_e_clear"] == 3 and ab["matched_4h"] == 2 and ab["shifted_seabed"] == 1, ab
-        assert ab["t3794_dual_10_20_union_excl"] == 2
+        assert ab["t3794_dual_10_20_union_excl"] == 2 and abs(ab["equal_encounter_rate"] - 2.0 / 3.0) < 1e-6
         assert res["stratum_ab_fm_low_long180"]["matched_4h"] == 1
         assert res["stratum_ab_fm_low_long120"]["matched_4h"] == 2
         assert res["stratum_ab_fm_low_npairs80"]["matched_4h"] == 2
         assert res["stratum_ab_fm_low_no_ladd"]["matched_4h"] == 1
         assert res["stratum_ab_fm_low_signflip"]["matched_4h"] == 2
-        mismatches = check.verify_against_summary(tp, res, pp, repo_root=pathlib.Path(td), t04_excl_path=t04_manifest)
+        mismatches = check.verify_against_summary(tp, res, pp, blocked_path=bp)
         assert not mismatches, f"Parity mismatch: {mismatches}"
 
-        # Fail-closed check on missing processed file
-        try:
-            check.verify_against_summary(tp, res, pathlib.Path(td) / "missing.tsv", repo_root=pathlib.Path(td), t04_excl_path=t04_manifest)
-            raise AssertionError("Expected FileNotFoundError on missing processed.tsv")
-        except FileNotFoundError:
-            pass
+        # Stage-B error rate > 5% -> FAILED_CLOSED + parity between score.py and check.py
+        pp_err = pathlib.Path(td) / "proc_err.tsv"
+        pipeline.write_tsv(pp_err, list(p_rows[0].keys()), [p_rows[0], {**p_rows[1], "error": "MemoryError: "}])
+        res_err = score.score_files(tp, pp_err, blocked_path=bp)
+        assert res_err["stage_b_failed_closed"] is True and res_err["stratum_a_verdict"] == "FAILED_CLOSED"
+        assert not check.verify_against_summary(tp, res_err, pp_err, blocked_path=bp)
 
-        # pipeline.main() smoke test on empty schedule
-        sched = pathlib.Path(td) / "empty.tsv"
+        # Fail-closed check on missing processed.tsv or missing blocked_dates.tsv
+        for bad_args in ((tp, res, pathlib.Path(td) / "missing.tsv", bp), (tp, res, pp, pathlib.Path(td) / "missing_blk.tsv")):
+            try:
+                check.verify_against_summary(*bad_args)
+                raise AssertionError(f"Expected FileNotFoundError for {bad_args}")
+            except FileNotFoundError:
+                pass
+
+        # End-to-end mocked pipeline.main() smoke test exercising BOTH Stage A and Stage B!
+        sched = pathlib.Path(td) / "one.tsv"
         out_dir = pathlib.Path(td) / "out"
-        sched.write_text("stratum\tbasin\tdeployment\tz_h_m\th_bot_m\tiso_week\tdate_utc\tfile_name\tgcs_object\tsize_bytes\tgcs_md5\th_bot_source\n", encoding="utf-8")
+        sched.write_text(
+            "stratum\tbasin\tdeployment\tz_h_m\th_bot_m\tiso_week\tdate_utc\tfile_name\tgcs_object\tsize_bytes\tgcs_md5\th_bot_source\n"
+            "A\tPacific\tladd_d_03\t1082.0\t10.0\t2009-W25\t2009-06-18\tf1.x.flac\tobj/f1\t100\tmd5\tmetadata_json\n",
+            encoding="utf-8",
+        )
         orig_argv = sys.argv
-        sys.argv = ["pipeline.py", "--schedule", str(sched), "--out-dir", str(out_dir)]
+        orig_sa, orig_dl, orig_pl = pipeline.stage_a_screen_one, pipeline.download_and_verify, pipeline.process_local_flac
+        pipeline.stage_a_screen_one = lambda row: {**row, "screen_dur_s": "30.00", "screen_sw_clicks": "25", "screen_pass": "1", "screen_err": ""}
+        pipeline.download_and_verify = lambda obj, sz, md5, dst: (dst.write_bytes(b"ok"), ("sha_mock", 2))[1]
+        pipeline.process_local_flac = lambda *a, **kw: ([r1], 8, 0)
+        sys.argv = ["pipeline.py", "--schedule", str(sched), "--out-dir", str(out_dir), "--blocked-dates", str(bp), "--screen-workers", "1", "--proc-workers", "1"]
         try:
             rc = pipeline.main()
         finally:
             sys.argv = orig_argv
+            pipeline.stage_a_screen_one, pipeline.download_and_verify, pipeline.process_local_flac = orig_sa, orig_dl, orig_pl
         assert rc == 0 and (out_dir / "screen.tsv").is_file() and (out_dir / "processed.tsv").is_file() and (out_dir / "tracks.tsv").is_file()
-    print("PASS test_10_verdicts_parity_t04_exclusion_and_main_smoke")
+        smoke_res = score.score_files(out_dir / "tracks.tsv", out_dir / "processed.tsv", blocked_path=bp)
+        assert smoke_res["n_processed_files"] == 1 and smoke_res["n_tracks_total"] == 1
+        assert not check.verify_against_summary(out_dir / "tracks.tsv", smoke_res, out_dir / "processed.tsv", blocked_path=bp)
+    print("PASS test_10_verdicts_parity_blocked_dates_and_main_smoke")
 
 
 if __name__ == "__main__":
     test_1_long_window_maternal_foraging_and_quiet_noise()
     test_2_stationary_seabed_bounce_shifted_outcome()
-    test_3_t3794_moving_bottom_and_dual_hbot()
+    test_3_t3794_moving_bottom_dual_hbot_and_diving_whale()
     test_4_float64_spike_immunity()
     test_5_global_cross_seam_refractory()
     test_6_harp_rest_split_headerless_fail_closed_and_block_utc_skip()
     test_7_burst_mask_preserves_clicks_and_echoes()
     test_8_select_stage_b_lifts_6_file_cap()
     test_9_dense_clicks_without_echo_negative_control()
-    test_10_verdicts_parity_t04_exclusion_and_main_smoke()
+    test_10_verdicts_parity_blocked_dates_and_main_smoke()
     print("ALL 10 OFFLINE TESTS PASSED")
