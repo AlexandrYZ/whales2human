@@ -10914,6 +10914,8 @@ marks with best constant delays of −510 and +10 µs.
 
 ## Pacific arrival test
 
+[Withholding phone 3 and checking realized order](pacific-order/) on the July development minutes.
+
 [Plan](pacific-arrival-plan.md) · [analysis](pacific_arrival.py) · [results](../theories/current/pacific-arrival.md).
 Use [S08](../SOURCES.md#s08-hawaiian-array). Set `D` to an empty
 directory outside this checkout. The sample uses about 5.2 GiB.

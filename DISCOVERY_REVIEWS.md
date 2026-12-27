@@ -117,6 +117,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3588](https://github.com/DenisSergeevitch/whales2human/pull/3588) · No discovery changed. [T-3588](experiments/bearing-neighbors/README.md) No overlap with the 39 slow-click series. Model ambiguity is not an estimate of true animal separation.
 
+2026-12-27 @TeaOwl [#3666](https://github.com/DenisSergeevitch/whales2human/pull/3666) No discovery changed. [Pacific order](experiments/pacific-order/) checks the same five minutes.
+
 2026-12-26 · @mussolene with OpenAI Codex · [#3109](https://github.com/DenisSergeevitch/whales2human/pull/3109) · No discovery changed. [Offline control](theories/current/multi-scene.md) scores a processing method without verified listeners.
 
 2026-12-26 · @alitsvin · [#3536](https://github.com/DenisSergeevitch/whales2human/pull/3536) · No discovery changed. [T-3536](theories/failed/id-landmatch.md) tests rejection on previously linked tracks. Matched clicks enter both windows. No independent caller labels or progress change. [Separate lists](experiments/id-landcal.md) still share detections with their timing labels. [Later clicks](experiments/id-landforward.md) test persistence conditional on the original axes. [Competing delays](experiments/id-landexchange.md) persisted on shared marks. [Filtering](experiments/id-landfilter.md) and [reverse choice](experiments/id-landback.md) used the same selected targets. Updated 27 December 2026.
