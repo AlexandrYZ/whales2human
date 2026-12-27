@@ -42,3 +42,18 @@ counts. No best order selected. Check the deletion identity on
 small graphs with ties. Run `python3 -I mark_check.py S01.csv`.
 This is a finite deletion audit. It cannot identify the physical
 arrival or show which annotation, if any, was wrong.
+
+## 27 December, after the clock check at 1fef54f9a
+
+The fourth click gave 326 required references instead of 330. To
+explain the difference, compare clock one to clock four only. Enumerate
+unordered pairs among the 331 passing references on the same date. Mark
+each pair incompatible when their two inter-row time differences have
+opposite signs or include zero on that clock. Orient by the first
+row on A using start then source line, report only relative separations
+on A and B and the date, and distinguish ties from reversals. Count
+which incompatible endpoints lose compulsory status in the whole
+fourth-clock graph. Recompute with passing references only to separate
+a conflict between recorded orders from competition by unlisted rows.
+Record how many lost required links are accounted for and any residual.
+This post-result explanation uses no new gate or tuning.
