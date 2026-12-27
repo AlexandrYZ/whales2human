@@ -68,3 +68,13 @@ All eight stations were read with no download or decoding error. The output of `
 - **A share of the week alone** (0.05) makes A pass in every run and B in 56%. A yes on B therefore does not rule out a slow difference between weeks.
 - **Station 17** holds 21,993 of the 44,857 pairs (49%). The score prints each deployment.
 - `trains.csv.gz` is 1.6 MB, over the repository's 1 MiB limit, and is not committed. SHA-256 of the file scored: `5f35cacc5c8ac171981ca2bafa80a5318e78a6cd6c593529d774ed621225f6b0`.
+
+## Note added 27 December, after the score, on review by @siriusfreak
+
+The method as run, where the text above is short. Nothing was changed.
+
+- **Chains** (`rock250.py`): a link joins clicks 0.30 to 2.2 s apart whose levels differ by 7 dB or less; a step is kept if the log of the interval changes by less than 0.13, scored 1 - 3 times that change - level difference/20; a single missed click (interval near twice or half, within 0.091) is scored 0.1 - 3 times the misfit. The best chain is taken, then the next among the unused clicks, up to six of 14 or more. Files with over 3,000 clicks give no trains. Pace is the median interval; jitter the median change of log interval among intervals below 1.5 times the median.
+- **Whitened:** the power spectrum of each click window is divided by its running mean over 118 bins of 16,384, kept from 4 to 24 kHz, less its mean there; the envelope of its inverse transform, lags 0 to 9.5 ms, over the band power.
+- **Hours apart:** lower bound included, upper excluded. Start times are rounded to 0.0001 h in the table, which decides a few pairs lying exactly 24 or 72 h apart (353,371 pairs; another program got 353,379).
+- **Unlike the Gulf:** clear spacings from 2.2 to 9.0 ms (there 2.2 to 7.0); one recording per 20 minutes.
+
