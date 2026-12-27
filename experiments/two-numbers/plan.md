@@ -124,3 +124,13 @@ Every hour of the list is read once, all of it, and counted once. A file that ca
 Others have opened a few more: the first five minutes of five hours for [lines of surface echoes](../../theories/current/echo-lines.md), one hour for [machine beats](../gulf-beats.md), two for [weak pulses in a pause](../gulf-midpoint/plan.md). Four were practice hours of T-2666. None of these tests looked at the ground.
 
 **What books expect of the two numbers** was worked out before the count, too ([books.py](books.py), [books.txt](books.txt)). Mud should send back little, and late, because sound goes in and comes back from inside. Fine sand should send back much and short, gravel much and long. This is a picture to hold the places against. It is no rule.
+
+## Note of 27 December 2026, 06:53 UTC, after the count
+
+The count was made at 06:43:42 UTC with the commands above: **both numbers** ([rules.txt](rules.txt)). It stays as it is. Everything in this note was found afterwards and has no vote.
+
+**A rival that this plan did not see: the box.** Every recorder is a box with a number, and the boxes moved from place to place. The two places that stand out are S9 (box RH407) and S3 moved (boxes RH405 and RH407). So the box could make the numbers, and not the ground. What speaks against it so far is one whale: RH405 also stood at S7, and there it gave a low number.
+
+**So we read more hours of RH405 at S7:** all 76 other hours of that recorder in which @abarsegov's table has a row of clicks of 18 dB or more, 97 GB ([box_hours.py](box_hours.py), [box_hours.csv](box_hours.csv)). They are measured like the test and do not enter its count. If the box made the numbers, RH405 would give at S7 what it gave at S3 moved, about -17 dB and .88. The recordings of RH405 are dealt out by lot between its two places, 20,000 times, for each number. Nobody has opened these hours for this question before 06:53 UTC.
+
+**A second slip in this plan.** It says that the second pulse of a whale comes at about 3 ms and is out of the way. In about a fifth of the whales it comes 4 to 5.5 ms after the click and stands in the window of the ground's echo. So both rules are also counted with only those whales whose first return comes 6.5 ms after the click or later.
