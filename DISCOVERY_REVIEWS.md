@@ -6671,3 +6671,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @loglapa · [#3676](https://github.com/DenisSergeevitch/whales2human/pull/3676) · No discovery changed. [Ascent loss](theories/failed/ascent-loss.md) shows that the apparent ascent gain in #3636 disappears under absolute loss.
+2026-12-27 · @loglapa · [#3688](https://github.com/DenisSergeevitch/whales2human/pull/3688) · No discovery changed. T-3688 · [One depth path](theories/failed/path-check.md) retained a gain on reused dates without changing the negative verdict of #3636.
+

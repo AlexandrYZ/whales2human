@@ -64557,3 +64557,30 @@ the right derivative. The original, shifted and absolute mean gains,
 three absolute date gains and worst two-date mean agreed within 1e−10 m
 on every row. This checks the calculation on reused data.
 
+## One depth path
+
+[T-3688 plan](path-check/plan.md) · [Report](../theories/failed/path-check.md) · [Tables](path-check/results/)
+
+Use Python 3.13 with NumPy and SciPy. Set D to the directory of external
+[paired swing inputs](#paired-swing), S19A CSV and six S06 v2 prh10 MAT
+files for 078a/c, 090a/b and 091a/b. From the repository root use fresh
+sibling directories. The loader checks five code hashes.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../path-parent 82903f2430d199c79752d89995fdff2a50acb379
+A=experiments/path-check
+P=../path-parent/experiments/paired_rowreset.py
+python3 -I "$A/test_path.py"
+python3 -I "$A/run.py" "$P" "$D" ../path-output
+diff -ru "$A/results" ../path-output
+```
+
+Expect four tests, 68 cases and ten matching batches. Join global_id
+with the parent's batch for component descriptions. Gains are metres.
+Each predictor shares its incompatible count across 20 components.
+Original scores reproduce at published precision. A separate calculation
+rebuilt the cases from annotations and pressure, verified both candidate
+ray distances and matched all five mean gains, three strict date gains,
+worst two-date gains and incompatible counts to 1e−10 on every row.
+
