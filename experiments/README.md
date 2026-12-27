@@ -1,4 +1,7 @@
 # Reproduce the findings
+
+[T-3725 · Two recorders and a missing direction](ble-angle-loss/README.md) · [Plan](ble-angle-loss/plan.md). Rebuild 409 pairs and check the next ten seconds in 48 disagreements.
+
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 [T-3362 · Random second review for unresolved encounter signs](listener-random-audit/README.md) · [Frozen plan](listener-random-audit/plan.md). Exact synthetic replay. At 75% sign-independent coverage, expect 83.29% power with up to ten reviews versus 10.01% without.
