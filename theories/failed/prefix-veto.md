@@ -40,8 +40,16 @@ error in mm, averaged within date and then equally across dates.
 
 The largest change to an original forecast was 0.482 mm. Adding April
 cases changed training for the March folds. The April gain stayed zero.
-The effect on average error was tiny. This comparison does not isolate
+For 2729 the effect on average error was tiny. This comparison does not isolate
 the value of timing beyond all other aspects of movement.
+
+In a [post hoc check](https://github.com/DenisSergeevitch/whales2human/pull/3829#issuecomment-8122933069),
+@crimeacs reported the following results.
+Even the smallest maximum shift across the 20,000 rows exceeded the
+planned 1e-10 m limit. Refitting alone changed the sign of the gain for
+557 components on the original cases. Among supported rows, the
+absolute change in gain reached 40.6 mm, compared with 0.049 mm for
+2729.
 
 ## Checks and limits
 
