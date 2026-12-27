@@ -8,6 +8,8 @@ Does forecast 2729 beat speed persistence and borrowed current timing after join
 
 The extra fault mask removed no row. With six rises excluded, original timing beat speed persistence by 0.019652 m and borrowed timing by 0.030318 m. Restricting to represented movements erased both gains through selection alone. All three dates are spent. A zero tie without positive ascent cannot test performance on a climb. Slower prior rises can escape the screen.
 
+After [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3918#issuecomment-8122757310), a date-table check shows why only three forecasts could move. The held-out 31 March model had unchanged training, and 1 April forecasts stayed at zero. The three 19 March cases supplied 94.1% of each equal-date gain after filtering.
+
 **Next check**
 
 Test independently identified climbs with comparable prior movement across dates before revisiting the forecast.

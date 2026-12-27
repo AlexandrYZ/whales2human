@@ -1,4 +1,4 @@
-# Filtering six rises on 31 March changes three forecasts on 19 March
+# Three 19 March cases carry most of the ascent gain after filtering ongoing rises
 
 The historical four-second ascent advantage still appears after removing six ongoing rises. Restricting the comparison to movements represented in training leaves **16 cases with zero measured upward travel**. All forecasts give zero there. The [planned](plan.md) advantage fails the joint screen. These cases offer no test of accuracy on an actual climb.
 
@@ -15,6 +15,8 @@ F adds a fault and gap mask after the historical pressure repairs. A excludes B 
 | M, FM, AM or FAM | 0, 4, 12 | 0 | 0 | 0 | 0 |
 
 F removed no additional case. All six exclusions under A were on 31 March 2015. Rescoring the original forecasts on the 62 survivors raised actual MAE by 0.000282 m. Refitting added 0.000349 m, changing only the three 19 March forecasts. Composition alone would have **increased** the gain over borrowed timing by 0.000458 m. Updating fits and donors reduced that gain by 0.001706 m on the same rows. With 19 March omitted from scoring, the two gains after A fell to 0.001748 and 0.002705 m.
+
+**Why only three forecasts changed.** Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3918#issuecomment-8122757310), we checked the date rows. The 35 surviving 31 March cases were scored using other dates, whose training data were unchanged. All 24 forecasts on 1 April remained zero after refitting. That left only the three 19 March cases to change. After A those three supply 94.1% of each equal-date gain, computed as the 19 March gain divided by the sum of the three date gains. Weighting by the 3, 35 and 24 cases instead gives gains of 0.004657 m and 0.007193 m. This post hoc weighting keeps the signs but reduces both magnitudes.
 
 The 16 supported cases from [3785](https://github.com/DenisSergeevitch/whales2human/pull/3785) survive all screens. The entire drop to zero gain follows from which cases remain. Both held dates separately give ties. This differs from the [history edit on 70 rows](https://github.com/DenisSergeevitch/whales2human/pull/3897). The original retrospective links and references are fixed here. The rise rule can miss slower climbs. The test reuses all three dates and cannot verify a caller, arrival, listener, movement onset or response. Keep the forecast retired.
 
