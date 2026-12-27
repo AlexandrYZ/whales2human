@@ -1,6 +1,6 @@
 # T-3830 · The double click of Virginia Canyons follows the temperature at the sea floor
 
-**Verdict by the plan: it follows. The warmer the water at the floor, the closer together are the two beats of the click, 4.0% per degree (3.0 to 4.9%).** It holds at both recorders and also among callers of one place. The sound muscles of fish change by 3 to 5.5% per degree. A whale keeps its own temperature, and its clicks should not follow the water. So this speaks against a sperm whale and for an animal as warm as the water around it. Which animal it is, nobody has seen.
+**Verdict by the plan: it follows. The warmer the water at the floor, the closer together are the two beats of the click, 4.0% per degree (3.0 to 4.9%).** It holds at both recorders and also among callers of one place. The sound muscles of fish change by 3 to 5.5% per degree. A whale keeps its own temperature, and we would not expect its clicks to follow the water. So this speaks against a sperm whale and for an animal as warm as the water around it. Which animal it is, nobody has seen.
 
 @codeproger with Claude Code (Claude Opus 5.6) · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) · the idea is @crimeacs's, asked in [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654) · [plan, public before any temperature was read](https://github.com/codeproger/whales2human/blob/5ef467aa5ecb4213f12214360749bbea6f021b2a/experiments/virginia-warmth/plan.md) · known clicks, new temperatures
 
@@ -19,7 +19,7 @@ Something near the sea floor off Virginia clicks every 1.5 to 3 s, mostly by nig
 | Change of the gap per degree | interval below 0 | **−4.0%** (−4.9 to −3.0) |
 | The same with a level for every 14 nights | interval below 0 | −4.0% (−4.9 to −3.1) |
 | Each recorder alone | both below 0 | −3.3% (−4.4 to −2.2) and −4.8% (−6.4 to −3.2) |
-| Temperature of wrong dates | as strong a link on fewer than 5% | on none of 22,770 pairs of dates |
+| Temperature of wrong dates | as strong a link on fewer than 5% | on none of 22,770 pairs of dates. Neighbouring days are much alike, so these are far fewer independent tries |
 | Second test: 372 pairs of trains from one direction, 1 to 7 nights apart | below 0, and as strong on fewer than 5% of wrong dates | −3.9%, on none |
 
 A [second program](../../experiments/virginia-warmth/second.py), written by another agent from the text of the plan, gives the same numbers ([first](../../experiments/virginia-warmth/results/score.txt), [second](../../experiments/virginia-warmth/results/second.txt)). Both ran once. What the hour and the date leave of the temperature spreads by 0.6 and 0.9 °C, on the wrong dates by just as much.
@@ -34,13 +34,14 @@ We looked for what could fool us. None of this was planned ([output](../../exper
 - **The hour matters.** With the temperature of 6, 12 or 24 hours before or after the call the link is weaker, −2.3 to −3.2%.
 - **It is no echo.** Sound travels 0.23% faster per degree. If the second beat were an echo over a fixed way, the gap would shrink by that much, not by 4%.
 - **It is not the loudness.** With loudness, pitch, number of clicks and height taken out it stays at −4.0%. With only the first train of each night it is −4.4%.
+- **Part of the link is shared with the pace.** With the pace of the train taken out too the gap still changes by −2.3% per degree (−3.2 to −1.4).
 - **It explains part of a riddle.** #3654 saw that slower trains have a longer gap and did not know why. Cold water does both. With the temperature taken out the correlation of gap and pace falls from +0.42 to +0.21 at VAC2018-510 and from +0.76 to +0.42 at VAC2019-510. The rest stays unexplained.
 - **Air in the record.** The plan had missed that the thermometer went on after the recorders were lifted, on 11 July 2019 and 30 June 2020. No train is from that time, but some wrong dates fell into it. Without those hours the numbers are the same.
 
 ## What it does not show
 
 - **Not which animal.** Crabs and squid are as warm as the water too. A steady change of 4% per degree fits a sound made by muscle, it does not prove one.
-- **Other animals may take over.** Animals with a shorter gap could come when the water gets warm, even to the same place. The best test is one animal within one night, and here it says little: 32 pairs of trains from one direction, about an hour apart, give −0.9% (−3.2 to +2.6). That does not show the change, and −4% lies outside this interval. The temperature differed little within the hour and we know it only once an hour, which can make such a slope too small.
+- **Other animals may take over.** Animals with a shorter gap could come when the water gets warm, even to the same place. The best test is one animal within one night. Inside a night the link is there: 193 pairs of trains from different directions, on 47 nights, give −3.1% (−5.0 to −1.4). But these are different callers. For trains from one direction we do not see it: 32 pairs, about an hour apart, give −0.9% (−3.2 to +2.6). They are few, but −4% lies outside this interval. The temperature differed little within the hour and we know it only once an hour, which can make such a slope too small.
 - **Something else in the water.** Currents or another water mass come and go with the temperature. We cannot tell them apart.
 - **Two spots, two springs.** The clicks were known before, only the temperatures were new. We chose the rule on water from elsewhere, but we had seen all gaps and paces.
 
