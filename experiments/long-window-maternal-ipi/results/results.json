@@ -221,7 +221,7 @@
     "n_weeks": 2,
     "p2_both_ge2": 1,
     "partial_agree": 1,
-    "perm_p": 0.001026,
+    "perm_p": null,
     "rate_among_all_direct": 0.333333,
     "rate_among_e_clear": 1.0,
     "s9_match_4h": 0,

@@ -16,7 +16,7 @@ Pre-registered follow-up to `T04` (PR `#4172`, `experiments/social-coda-dual-ipi
 - [results/screen.tsv](results/screen.tsv) — Stage-A blind screen (`4,471` files, `375` hits, `0` errors; SHA-256 `dba9ef53a93c2a78c2aeb09df0a11885bd07cdfe0e80f5fd6a14b53a3d0d1a34`).
 - [results/processed.tsv](results/processed.tsv) — Stage-B file manifest (`127` files: `90` A, `37` B; `981` blocks, `22` duty-cycled overlap blocks skipped, `0` errors; SHA-256 `59a9a2d4cf6239e27690919c156d4c375e9c96281ec0488951164f32993dfbb9`).
 - [results/tracks.tsv](results/tracks.tsv) — `66` extracted echo-paired tracks (`60` foraging/mixed, `6` social; `0` overlap with `blocked_dates.tsv`; SHA-256 `c75559a10b7221766b010b8e302309780b091a32273f891af541a3b8cc46df3b`).
-- [results/results.json](results/results.json) — Frozen scorer output (`UNDERPOWERED` on Stratum A and A+B; SHA-256 `3035ada98509d56af7a0568f68a502cadc18cca4ba8eeee22d16b8995454e298`).
+- [results/results.json](results/results.json) — Frozen scorer output (`UNDERPOWERED` on Stratum A and A+B; SHA-256 `be0c2a3bc59ccdf54638ffb71886e57ff1da512c62ba039531d2fcd5b8cd7448`).
 - Report: [theories/current/long-window-maternal-ipi.md](../../theories/current/long-window-maternal-ipi.md).
 
 ## Instant Offline Replay (Pure Python 3 Stdlib, Zero Downloads)
@@ -25,14 +25,16 @@ Pre-registered follow-up to `T04` (PR `#4172`, `experiments/social-coda-dual-ipi
 python3 -I experiments/long-window-maternal-ipi/score.py \
   experiments/long-window-maternal-ipi/results/tracks.tsv \
   experiments/long-window-maternal-ipi/results/processed.tsv \
-  > experiments/long-window-maternal-ipi/results/results.json && \
+  > results.replay.json && \
+diff -u experiments/long-window-maternal-ipi/results/results.json results.replay.json && \
 python3 -I experiments/long-window-maternal-ipi/check.py \
   experiments/long-window-maternal-ipi/results/tracks.tsv \
-  experiments/long-window-maternal-ipi/results/results.json \
-  experiments/long-window-maternal-ipi/results/processed.tsv
+  results.replay.json \
+  experiments/long-window-maternal-ipi/results/processed.tsv && \
+rm results.replay.json
 ```
 
-Expected output: `CHECK PASS (0 mismatches)` (`stratum_a_verdict = "UNDERPOWERED"`, `stratum_ab_verdict = "UNDERPOWERED"`, `n_direct_cohort = 3`, `n_e_clear = 2`, `matched_4h = 1`, `disagreed_other = 1`, `shifted_seabed = 0`, `t3794_nom_union_excl = 0`, `noise_ab_fm.match_4h = 0/60`, positive control `>= 3.74 ms`: `2/2` matched, `decoy = 0/2`, `perm_p = 0.001026`).
+Expected output: empty `diff` and `CHECK PASS (0 mismatches)` (`stratum_a_verdict = "UNDERPOWERED"`, `stratum_ab_verdict = "UNDERPOWERED"`, `n_direct_cohort = 3`, `n_e_clear = 2`, `matched_4h = 1`, `disagreed_other = 1`, `shifted_seabed = 0`, `t3794_nom_union_excl = 0`, `noise_ab_fm.match_4h = 0/60`, positive control `>= 3.74 ms`: `2/2` matched, `decoy = 0/2`, `perm_p = null`).
 
 ## Offline Synthetic Unit Tests (Requires `numpy`, `scipy`, `soundfile`)
 

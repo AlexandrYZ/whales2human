@@ -333,28 +333,21 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
     decoy_rate = (decoy_hit / float(decoy_n)) if decoy_n else 0.0
 
     perm_p: float | None = None
-    if len({x[0] for x in e_pool}) >= 2 and n_e_clear > 0:
+    if len(e_pool) >= 4 and len({x[0] for x in e_pool}) >= 2 and n_e_clear > 0:
         rng = random.Random(PERM_SEED)
         ge = 0
-        valid = 0
         idxs = list(range(len(e_pool)))
         for _ in range(PERM_DRAWS):
             perm = idxs[:]
             rng.shuffle(perm)
-            dn = 0
             dh = 0
             for i, j in enumerate(perm):
-                if e_pool[i][0] == e_pool[j][0]:
-                    continue
-                dn += 1
                 comb = (e_pool[i][1], e_pool[i][2], e_pool[j][3], e_pool[j][4])
                 if round(max(comb) - min(comb), 6) <= MATCH_TOL_MS:
                     dh += 1
-            if dn > 0:
-                valid += 1
-                if dh / float(dn) >= rate_e - 1e-12:
-                    ge += 1
-        perm_p = round((1 + ge) / float(1 + valid), 6) if valid else None
+            if dh / float(len(e_pool)) >= rate_e - 1e-12:
+                ge += 1
+        perm_p = round((1 + ge) / float(1 + PERM_DRAWS), 6)
 
     c2_n = 0
     c2_hit = 0
@@ -558,7 +551,35 @@ def score_files(
             proc_rows = list(csv.DictReader(f, delimiter="\t"))
         n_proc = len(proc_rows)
         n_b_err = sum(1 for r in proc_rows if r.get("error"))
-        stage_b_failed = n_proc > 0 and (n_b_err / float(n_proc) > STAGE_B_MAX_ERR_FRAC)
+        proc_keys = [(r.get("stratum", ""), r.get("deployment", ""), r.get("file_name", "")) for r in proc_rows]
+        sum_tracks = sum(int(r.get("n_tracks") or 0) for r in proc_rows)
+        stage_b_failed = (
+            n_proc == 0
+            or (n_b_err / float(n_proc) > STAGE_B_MAX_ERR_FRAC)
+            or len(set(proc_keys)) != n_proc
+            or sum_tracks != len(raw_tracks)
+        )
+        screen_p = proc_path.parent / "screen.tsv"
+        if not stage_b_failed and screen_p.is_file():
+            with screen_p.open(encoding="utf-8", newline="") as f:
+                srows = list(csv.DictReader(f, delimiter="\t"))
+            s_err = sum(1 for r in srows if r.get("screen_err"))
+            if not srows or (s_err / float(len(srows)) > STAGE_B_MAX_ERR_FRAC):
+                stage_b_failed = True
+            else:
+                hits_set = {
+                    (r.get("stratum", ""), r.get("deployment", ""), r.get("file_name", ""))
+                    for r in srows
+                    if not r.get("screen_err") and int(r.get("screen_pass") or 0) == 1
+                }
+                if not set(proc_keys).issubset(hits_set):
+                    stage_b_failed = True
+                for st in ("A", "B"):
+                    dep_hits = Counter(dep for s, dep, _ in hits_set if s == st)
+                    exp_n = min(90, sum(min(30, c) for c in dep_hits.values()))
+                    got_n = sum(1 for s, _, _ in proc_keys if s == st)
+                    if got_n != exp_n:
+                        stage_b_failed = True
 
     out_classes = {f"{s}:{c}": n for (s, c), n in sorted(Counter((r["stratum"], r["track_class"]) for r in tracks).items())}
     sa_fm = [r for r in tracks if r["stratum"] == "A" and r["track_class"] in ("foraging", "mixed")]

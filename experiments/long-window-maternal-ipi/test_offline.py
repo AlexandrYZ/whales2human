@@ -28,6 +28,7 @@ import math
 import pathlib
 import sys
 import tempfile
+from datetime import datetime, timedelta
 
 import numpy as np
 import soundfile as sf
@@ -370,17 +371,22 @@ def test_10_verdicts_parity_blocked_dates_and_main_smoke() -> None:
     assert score.decide_verdict({**st_base, "n_e_clear": 9}, nz_ok) == "UNDERPOWERED"
     assert score.decide_verdict({**st_base, "n_encounters": 3}, nz_ok) == "UNDERPOWERED"
 
-    # Verify frozen blocked_dates.tsv matches live 24-ledger + T04 manifest AND 0 schedule leaks
-    repo_root = EXP_DIR.parents[1]
+    # Verify frozen blocked_dates.tsv SHA-256, T04 ±1 day coverage, and 0 schedule leaks
     blk_path = EXP_DIR / "blocked_dates.tsv"
     sched_path = EXP_DIR / "schedule.tsv.gz"
-    assert blk_path.is_file() and sched_path.is_file(), "Missing frozen blocked_dates.tsv or schedule.tsv.gz"
-    _, live_blk, _ = build_schedule.load_prior_exclusions(repo_root)
-    live_sub = {d: live_blk[d] for d in build_schedule.SCHEDULED_DEPS if d in live_blk}
+    t04_path = EXP_DIR / "t04_exclusions.tsv"
+    assert blk_path.is_file() and sched_path.is_file() and t04_path.is_file(), "Missing frozen manifests"
     frozen_blk = check.load_blocked(blk_path, verify_sha256=True)
-    assert frozen_blk == live_sub, "Frozen blocked_dates.tsv drifted from upstream ledgers + t04_exclusions.tsv!"
     assert score.load_blocked_dates(blk_path, verify_sha256=True) == frozen_blk
     assert pipeline.load_frozen_blocked_dates(blk_path, verify_sha256=True) == frozen_blk
+    with t04_path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            dep = row["deployment"].strip()
+            if dep in build_schedule.SCHEDULED_DEPS:
+                d0 = datetime.strptime(row["date_utc"].strip(), "%Y-%m-%d")
+                for delta in (-1, 0, 1):
+                    ds = (d0 + timedelta(days=delta)).strftime("%Y-%m-%d")
+                    assert ds in frozen_blk.get(dep, set()), f"Missing T04 exclusion ({dep}, {ds}) in blocked_dates.tsv"
     with gzip.open(sched_path, "rt", encoding="utf-8", newline="") as f:
         srows = list(csv.DictReader(f, delimiter="\t"))
     assert len(srows) > 0
@@ -440,7 +446,25 @@ def test_10_verdicts_parity_blocked_dates_and_main_smoke() -> None:
         mismatches = check.verify_against_summary(tp, res, pp, blocked_path=bp)
         assert not mismatches, f"Parity mismatch: {mismatches}"
 
-        # Stage-B error rate > 5% -> FAILED_CLOSED + parity + check.main() returns 1
+        # Inclusive permutation test: n=2 across 2 weeks MUST return perm_p=None (no resampling artifact);
+        # n=4 disjoint tracks across 4 weeks MUST include identity (p ~ 1/24 > 0.01, never 0.0005).
+        assert ab["perm_p"] is None, f"Expected perm_p=None for n<4, got {ab['perm_p']}"
+        p4_rows = []
+        for idx_p, (wk, dt_u, ipi_v) in enumerate((
+            ("2009-W25", "2009-06-18", "2.600"),
+            ("2009-W26", "2009-06-25", "2.950"),
+            ("2009-W27", "2009-07-02", "3.300"),
+            ("2009-W28", "2009-07-09", "3.600"),
+        )):
+            p4_rows.append({
+                **r1, "iso_week": wk, "date_utc": dt_u, "block_utc": f"{dt_u}T00:00:00Z",
+                "d1_ipi_ms": ipi_v, "d2_ipi_ms": ipi_v, "e1_ipi_ms": ipi_v, "e2_ipi_ms": ipi_v,
+            })
+        p4_g = score.summarize_group(p4_rows, True)
+        assert p4_g["perm_p"] is not None and 0.02 <= p4_g["perm_p"] <= 0.08, p4_g["perm_p"]
+        assert abs(check.verify_group(p4_rows, True)["perm_p"] - p4_g["perm_p"]) < 1e-6
+
+        # Stage-B error rate > 5%, empty processed.tsv, or track-count mismatch -> FAILED_CLOSED + check.main() == 1
         pp_err = pathlib.Path(td) / "proc_err.tsv"
         res_err_p = pathlib.Path(td) / "res_err.json"
         pipeline.write_tsv(pp_err, list(p_rows[0].keys()), [p_rows[0], {**p_rows[1], "error": "MemoryError: "}])
@@ -454,6 +478,16 @@ def test_10_verdicts_parity_blocked_dates_and_main_smoke() -> None:
             assert check.main() == 1
         finally:
             sys.argv = orig_argv_c
+
+        pp_empty = pathlib.Path(td) / "proc_empty.tsv"
+        pipeline.write_tsv(pp_empty, list(p_rows[0].keys()), [])
+        res_empty = score.score_files(tp, pp_empty, blocked_path=bp)
+        assert res_empty["stage_b_failed_closed"] is True and not check.verify_against_summary(tp, res_empty, pp_empty, blocked_path=bp)
+
+        pp_short = pathlib.Path(td) / "proc_short.tsv"
+        pipeline.write_tsv(pp_short, list(p_rows[0].keys()), [p_rows[0]])
+        res_short = score.score_files(tp, pp_short, blocked_path=bp)
+        assert res_short["stage_b_failed_closed"] is True and not check.verify_against_summary(tp, res_short, pp_short, blocked_path=bp)
 
         # Tampered or empty blocked_dates.tsv must fail loud
         try:

@@ -316,26 +316,21 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
     dr = (dec_h / float(dec_n)) if dec_n else 0.0
 
     perm_p = None
-    if len({x[0] for x in pool}) >= 2 and ne > 0:
+    if len(pool) >= 4 and len({x[0] for x in pool}) >= 2 and ne > 0:
         rng = random.Random(PERM_SEED)
-        ge = valid = 0
+        ge = 0
         idxs = list(range(len(pool)))
         for _ in range(PERM_DRAWS):
             perm = idxs[:]
             rng.shuffle(perm)
-            dn = dh = 0
+            dh = 0
             for i, j in enumerate(perm):
-                if pool[i][0] == pool[j][0]:
-                    continue
-                dn += 1
                 comb = (pool[i][1], pool[i][2], pool[j][3], pool[j][4])
                 if max(comb) - min(comb) <= TOL:
                     dh += 1
-            if dn > 0:
-                valid += 1
-                if dh / float(dn) >= re_ - 1e-12:
-                    ge += 1
-        perm_p = round((1 + ge) / float(1 + valid), 6) if valid else None
+            if dh / float(len(pool)) >= re_ - 1e-12:
+                ge += 1
+        perm_p = round((1 + ge) / float(1 + PERM_DRAWS), 6)
 
     c2_n = c2_h = 0
     for r in rows:
@@ -502,7 +497,33 @@ def verify_against_summary(
         with proc_path.open(encoding="utf-8", newline="") as f:
             prows = list(csv.DictReader(f, delimiter="\t"))
         nb = sum(1 for r in prows if r.get("error"))
-        failed_closed = len(prows) > 0 and (nb / float(len(prows)) > ERR_MAX_FRAC)
+        pkeys = [(r.get("stratum", ""), r.get("deployment", ""), r.get("file_name", "")) for r in prows]
+        sum_trk = sum(int(r.get("n_tracks") or 0) for r in prows)
+        failed_closed = (
+            len(prows) == 0
+            or (nb / float(len(prows)) > ERR_MAX_FRAC)
+            or len(set(pkeys)) != len(prows)
+            or sum_trk != len(raw_tracks)
+        )
+        screen_p = proc_path.parent / "screen.tsv"
+        if not failed_closed and screen_p.is_file():
+            with screen_p.open(encoding="utf-8", newline="") as f:
+                srows = list(csv.DictReader(f, delimiter="\t"))
+            serr = sum(1 for r in srows if r.get("screen_err"))
+            if not srows or (serr / float(len(srows)) > ERR_MAX_FRAC):
+                failed_closed = True
+            else:
+                hset = {
+                    (r.get("stratum", ""), r.get("deployment", ""), r.get("file_name", ""))
+                    for r in srows
+                    if not r.get("screen_err") and int(r.get("screen_pass") or 0) == 1
+                }
+                if not set(pkeys).issubset(hset):
+                    failed_closed = True
+                for st in ("A", "B"):
+                    dh = Counter(dep for s, dep, _ in hset if s == st)
+                    if sum(1 for s, _, _ in pkeys if s == st) != min(90, sum(min(30, c) for c in dh.values())):
+                        failed_closed = True
         for k, v in (
             ("processed_checked", True),
             ("n_processed_files", len(prows)),
