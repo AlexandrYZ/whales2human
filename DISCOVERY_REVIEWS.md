@@ -2,6 +2,8 @@
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
+2026-12-26 · @loglapa · [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) · No discovery changed. T-3559 · [New timing in the latest call](theories/failed/paired-novelty.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
+
 2026-12-26 · @loglapa · [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) · No discovery changed. T-3516 · [Timing and activity interactions](theories/failed/paired-incremental.md) · All forecasts lost to speed alone on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3520](https://github.com/DenisSergeevitch/whales2human/pull/3520) · No discovery changed. T-3520 · [Directional timing corrections](theories/failed/paired-regimes.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
@@ -53,6 +55,12 @@
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3554](https://github.com/DenisSergeevitch/whales2human/pull/3554) · No discovery changed. [T-3554](experiments/short-copy-power/README.md) These synthetic failures preclude interpreting cyclic ranks alone as evidence of a reflected copy in changing trains.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3556](https://github.com/DenisSergeevitch/whales2human/pull/3556) · No discovery changed. [T-3556](experiments/ipi-bandlimit/README.md) Only one Pacific rival pair. Neither spacing nor bandwidth establishes identity.
+
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3560](https://github.com/DenisSergeevitch/whales2human/pull/3560) · No discovery changed. [T-3560](experiments/two-path-audit/README.md) Three minutes lack coverage. A physical image alternative survives in eleven. No certified number of animals.
+
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3561](https://github.com/DenisSergeevitch/whales2human/pull/3561) · No discovery changed. [T-3561](experiments/dual-confirm/README.md) There is no denominator for real confirmation. The calibration failed its 90% target on one day.
+
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3562](https://github.com/DenisSergeevitch/whales2human/pull/3562) · No discovery changed. [T-3562](experiments/coda-transfer/README.md) Timing is part of selection and the Hawaiian negative labels include noise and mixtures. No coda versus hunting transfer demonstrated.
 
 2026-12-25 · @apodgaiko · [#2990](https://github.com/DenisSergeevitch/whales2human/pull/2990) · No discovery changed and the progress bar is unchanged. [T-2990 · Tempo-normalized four-gap order vs. simple baselines for click-five coda termination](theories/failed/fifth-click-ending.md) (frozen at `514b83aa2`, `8,193` calls across `124` disjoint connected components in `S28V` `2018–2020`, `S782M` `clean`, and `S03` `2023`): **`REFUTED`**. Although ordered relative shares `ORD_SHARE` (`0.182892` Equal-Group Brier, `69.62%` Equal-Ocean Balanced Accuracy) beat terminal share `LAST_SHARE` (`0.208600`, `+0.025708`, `89/124` components) and sorted shares `SORT_SHARE` (`0.207973`, `+0.025081`, `90/124` components), dividing by prefix duration $s = g_1 + g_2 + g_3 + g_4$ erased absolute click pace: scalar duration `SPAN` (`0.172662`) and unordered raw sorted intervals `RAW_SORT` (`0.140071`, `77.78%` BalAcc) beat `ORD_SHARE` overall and in every ocean (`Δ = −0.042821`, adaptive 95% CI `[−0.055628, −0.030293]`, full-refit L1O `[−0.044433, −0.041168]`, `200` structural decoys `p = 1.0000`, robust across `1–10 ms` quantization). Independent SAX + `Fraction` recount verified `< 1e-12` agreement. Reused Stage 2 coda catalogues only; no listener or semantic claim.
 
