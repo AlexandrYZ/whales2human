@@ -24,6 +24,7 @@ curl -fLsS --retry 2 'https://osf.io/download/6ac6e69e73f202a07cf7ce6f/?version=
 "$P" -I experiments/buzz-recipient/score.py "$D" --details "$D/cases.csv"
 "$P" -I experiments/buzz-recipient/check.py "$D" "$D/cases.csv"
 "$P" -I experiments/buzz-recipient/weight.py "$D"
+"$P" -I experiments/buzz-recipient/training.py "$D"
 ```
 
 Expect **RETIRE**, 729 training and 1,121 evaluation windows. H/C/F/G
@@ -103,6 +104,26 @@ scalar search reproduced the [convex minima](weight.py) to six decimals.
 An earlier environment with NumPy 2.2.6 reported matrix multiplication
 warnings on macOS. The pinned environment reproduced the scores without
 those warnings. The sensitivity runs use the main implementation alone.
+
+## Training sensitivity
+
+[training.py](training.py) repeats the post hoc check suggested by
+[@valeriyischenko](https://github.com/DenisSergeevitch/whales2human/pull/3917#issuecomment-8122736156).
+After the usual screening it matches each target minute k to its
+original [S148M](../../SOURCES.md#s148m-norwegian-minute-records)
+row. Drop both directions if either tag has `UPAS_tsince == 0`
+anywhere from k−6 through k inclusive. This excludes the first 132
+eligible windows of 199a/b (419 to 287) and none on the other tags.
+Refit on 597 windows instead of 729. Keep the same 1,121 corrected
+test windows and give each test pair equal weight.
+
+The [output](training.txt) gives losses in nats per recipient and
+their differences for both fits. On the smaller training set F loses
+to H on all four pairs (.535688 against .527724 overall). C combines
+the partner's depth, depth changes, strokes and earlier starts with
+the pair's depth gap and timing offset. The [model definitions](plan.md#two-competing-updates)
+explain why C − H cannot isolate any one input. This check reuses
+the original encounters.
 
 ## Credit and limits
 

@@ -8,11 +8,11 @@ giving each pair its best possible weight on the cue left the average
 error higher.
 
 Thanks to [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3917#issuecomment-8123239732)
-for suggesting this post hoc breakdown. Moving from H to C, which
-already includes the partner's earlier buzz starts, increased loss
-by .009662 nats per recipient on average (all four pairs worsened),
-then adding the latest partner flag in F recovered .005662
-(three pairs improved).
+for suggesting this [post hoc breakdown](../../experiments/buzz-recipient/training.txt).
+Moving from H to C added the partner's movement, earlier buzz starts
+and shared context together and increased loss by .009662 nats per
+recipient on average (all four pairs worsened). Adding the latest
+partner flag in F recovered .005662 (three pairs improved).
 
 [T-1286 · #3917](https://github.com/DenisSergeevitch/whales2human/pull/3917)
 · @rocketmandrey with OpenAI Codex · 27 December 2026 · exploratory
@@ -40,7 +40,11 @@ for each tag separately in a 60-second window, issuing both forecasts
 with just one positive tag, **317 with neither and 248 with both**.
 
 * H uses the recipient's recent starts, depth, movement and strokes.
-* C adds the partner's movement, earlier starts and shared context.
+* C adds the partner's boundary depth, one- and five-minute depth
+  changes, latest and five-minute mean stroke counts, the sum of
+  buzz flags from k−6 through k−3 and the flag at k−3. It also
+  adds the absolute depth gap and the signed difference in boundary
+  times (recipient minus partner). Here k is the target minute.
 * F raises C's odds after a start in the partner's last completed
   minute and lowers them after a zero. The size depends on how
   surprising that flag was given C's inputs.
@@ -81,7 +85,7 @@ independent trials.
 
 [@valeriyischenko](https://github.com/DenisSergeevitch/whales2human/pull/3917#issuecomment-8122736156)
 reproduced the losses and reported a training sensitivity check.
-We verified it on the same recordings. After eligibility screening,
+We [verified it](../../experiments/buzz-recipient/README.md#training-sensitivity) on the same recordings. After eligibility screening,
 we removed both directions if either tag had `UPAS_tsince == 0`
 in [S148M](../../SOURCES.md#s148m-norwegian-minute-records) anywhere
 from k−6 through k. This removed the first 132 eligible windows on
