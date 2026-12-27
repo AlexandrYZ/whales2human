@@ -2,7 +2,7 @@
 
 NEW · @lebedevilya with Antigravity · 2026-12-25 (post-hoc duplicate & distance-profile audit added after scoring, 2026-12-26; [corrected 2026-12-27](#correction-27-december-2026))
 
-**Verdict:** `REPLICATED_WITH_RESIDUAL` under the frozen rule (2/3 corpora replicate at `BASE`: `S782M` = True, `S01` = True, `S03` = False), **but post-hoc duplicate auditing shows the `p <= 0.01` residual under finest conditioning stands on `S01` alone, in its years 2005–2012 and again in 2014–2016, within a unit only (for named whales it rests on one whale, 5562):** once the 19 exact-duplicate Balearic rows in `S782M` count once (`equal_rows_once`, added after scoring), `S782M_PLUS_LOC_UNIT` drops to +0.549 pp (`p = 0.019 > 0.01`, and +0.336 pp, `p = 0.092` at `<= 0.25 ms` dedup), leaving **no robust `S782M` residual at `p <= 0.01`**; meanwhile `S01_PLUS_UNIT_IDN` remains significant under both exact-row (+0.361 pp, `p = 0.001`) and `<= 0.25 ms` (+0.330 pp, `p = 0.002`) deduplication.
+**Verdict:** `REPLICATED_WITH_RESIDUAL` under the frozen rule (2/3 corpora replicate at `BASE`: `S782M` = True, `S01` = True, `S03` = False), **but post-hoc duplicate auditing shows the `p <= 0.01` residual under finest conditioning stands on `S01` alone, in its years 2005–2012 and again in 2014–2016, within a unit only (for named whales it rests on one whale, 5562, in 2005–2012, and is not shown in 2014–2016):** once the 19 exact-duplicate Balearic rows in `S782M` count once (`equal_rows_once`, added after scoring), `S782M_PLUS_LOC_UNIT` drops to +0.549 pp (`p = 0.019 > 0.01`, and +0.336 pp, `p = 0.092` at `<= 0.25 ms` dedup), leaving **no robust `S782M` residual at `p <= 0.01`**; meanwhile `S01_PLUS_UNIT_IDN` remains significant under both exact-row (+0.361 pp, `p = 0.001`) and `<= 0.25 ms` (+0.330 pp, `p = 0.002`) deduplication.
 
 ## Correction, 27 December 2026
 
@@ -50,7 +50,7 @@ Recount, added after scoring. [Rules](../../experiments/near-collision-cross-oce
 | Without 4 March 2010 | 23 against 16.6 expected, `p = 0.043` | 17 against 11.3 expected, `p = 0.046` |
 | Without any one of the other whales | `p` 0.005 to 0.011 | `p` 0.005 to 0.013 |
 
-5562 has 10 of the 26 near pairs. Without it the count is still above the expected one, but it does not pass the limit of 0.01, and neither does it without one of the two days. The last column of the table above shows only that the excess stays positive.
+5562 has 10 of the 26 near pairs. Without it the count is still above the expected one, but it does not pass the limit of 0.01, and neither does it without one of the two days. These two days move `p` most. Over all dates some other single days or whales also lift it above 0.01, at most to 0.026, but only without 5562 is it above 0.1. @crimeacs also found that with a limit of 10 ms the excess stays without 5562 (`p = 0.0005`), so this holds for the 2 ms rule. We got the same. The 0.026 and the 10 ms result come from checks during the review and are not in the saved output. The last column of the table above shows only that the excess stays positive.
 
 **How to read the counts.** The two periods do not add up to the counts for all dates (`BASE` 96 and 45, not 143). Panels are built anew for each period and need two dates in it. For the same reason the rules say 97 for 2005–2012, counted in the panels of all dates. An excess in points depends on how the pairs are spread over groups and dates, so do not compare the periods by it.
 

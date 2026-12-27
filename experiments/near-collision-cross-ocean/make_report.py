@@ -132,7 +132,7 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
         f"**Verdict:** `{vs['verdict']}` under the frozen rule ({vs['replicated_count']}/3 corpora replicate at `BASE`: "
         f"`S782M` = {vs['base_replications']['S782M']}, `S01` = {vs['base_replications']['S01']}, "
         f"`S03` = {vs['base_replications']['S03']}), **but post-hoc duplicate auditing shows the `p <= 0.01` residual "
-        f"under finest conditioning stands on `S01` alone, in its years 2005–2012 and again in 2014–2016, within a unit only (for named whales it rests on one whale, 5562):** once the {inv['exact_duplicate_rows']} exact-duplicate "
+        f"under finest conditioning stands on `S01` alone, in its years 2005–2012 and again in 2014–2016, within a unit only (for named whales it rests on one whale, 5562, in 2005–2012, and is not shown in 2014–2016):** once the {inv['exact_duplicate_rows']} exact-duplicate "
         f"Balearic rows in `S782M` count once (`equal_rows_once`, added after scoring), `S782M_PLUS_LOC_UNIT` drops to "
         f"{pp(d7_lu_eq['excess_pp'])} (`p = {d7_lu_eq['p_one_sided']:.3f} > 0.01`, and {pp(d7_lu_025['excess_pp'])}, "
         f"`p = {d7_lu_025['p_one_sided']:.3f}` at `<= 0.25 ms` dedup), leaving **no robust `S782M` residual at `p <= 0.01`**; "
@@ -218,7 +218,7 @@ def render(data: dict[str, Any], rc: dict[str, Any]) -> str:
         ],
         "",
         f"5562 has {less['nothing']['near_pairs'] - less['whale 5562']['near_pairs']} of the {less['nothing']['near_pairs']} near pairs. "
-        "Without it the count is still above the expected one, but it does not pass the limit of 0.01, and neither does it without one of the two days. "
+        "Without it the count is still above the expected one, but it does not pass the limit of 0.01, and neither does it without one of the two days. These two days move `p` most. Over all dates some other single days or whales also lift it above 0.01, at most to 0.026, but only without 5562 is it above 0.1. @crimeacs also found that with a limit of 10 ms the excess stays without 5562 (`p = 0.0005`), so this holds for the 2 ms rule. We got the same. The 0.026 and the 10 ms result come from checks during the review and are not in the saved output. "
         "The last column of the table above shows only that the excess stays positive.",
         "",
         "**How to read the counts.** The two periods do not add up to the counts for all dates (`BASE` 96 and 45, not 143). Panels are built anew for each period "
