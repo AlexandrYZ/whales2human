@@ -61871,3 +61871,29 @@ python3 -I $E/climb_checks.py --data "$D" --out $E/climb_checks.txt --out134 $E/
 
 Expect 94 development and 42 held-out dives, cue `C2_pace` (+0.00012), held-out gain `+0.00110`, bootstrap `+0.00048 to +0.00157` and `VERDICT: HELD` in `result.txt`. In `climb_checks.txt` expect 77.8% of the held-out event rows already climbing, 90.8% of the gain from rows already climbing, `+0.00001` on rows not yet climbing, and `VERDICT: NOT HELD (inconclusive)` with the tag put back. `robust.py` takes several minutes, the others under a minute each. No manual step. The held-out dates are reused (see [Which recordings count](#which-recordings-count)).
 
+## Own coda in a deep pause and the restart of search clicks
+
+[Result](../theories/current/caller-pause-resume.md) · [Plan](caller-pause-resume/plan.md) · [Scorer](caller-pause-resume/score.py) · [Second program](caller-pause-resume/second.py) · [Post hoc description](caller-pause-resume/posthoc.py)
+
+Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment), [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and the [S06](../SOURCES.md#s06-depth-and-posture) prh files. The program opens and lists all 27 prh files and uses the 22 of tags with `Focal` values in S19A. All are kept outside the repository, and their checksums are in [inputs.sha256](caller-pause-resume/inputs.sha256), written by `checksums.py`. Depth is read through [tools/s06.py](../tools/s06.md) with the `faults` and `end` repairs. Python 3.13 with NumPy, SciPy and pandas (pandas only in the second program). Set `D` to the data folder.
+
+```bash
+E=experiments/caller-pause-resume
+(cd "$D" && shasum -a 256 -c -) < $E/inputs.sha256
+A=(--repo . --s06 "$D/S06" --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --clall "$D/S429C/clall.txt")   # bash or zsh
+python3 -I $E/score.py "${A[@]}" --out $E/score.txt
+python3 -I $E/posthoc.py "${A[@]}" --out $E/posthoc.txt
+```
+
+Expect `GATE: FAILED -> inconclusive`, `G (nats, full - rival, all later rows) = -5.3065`, rotation `p = 0.8382` and `VERDICT: INCONCLUSIVE (gate)`. Each run takes under half a minute, and no step is manual. `posthoc.py` prints counts only. Per-coda rows are withheld, because they would locate single clicks of S429C.
+
+**Post hoc after review.** `second.py` now has a tighter solver tolerance and writes `second_review.txt` (`G later -5.3065`, with pause episodes and restarts at other times). `second.txt` holds the output of the first version (`G later -5.2976`). `review_fixes.py` writes `review_fixes.txt`: bout counts, sensitivities, a 60 s horizon and skipped rows.
+
+`second_review_fixes.py` writes `second_review_fixes.txt`: the clock of sw15_091a, the planned score on the corrected clock, where own codas lie in the dive, codas and clicks listed on two tags, and short gaps. Expect `G -5.3365` under `corrected clock` and `0` codas that meet the proposed next rule. It takes the clocks and `shared()` from [next_click.py](next_click.py) (T-429).
+
+```bash
+python3 -I $E/second.py . "$D/S06" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S429C/clall.txt" $E/second_review.txt
+python3 -I $E/review_fixes.py "${A[@]}" --out $E/review_fixes.txt
+python3 -I $E/second_review_fixes.py "${A[@]}" --out $E/second_review_fixes.txt
+```
+
