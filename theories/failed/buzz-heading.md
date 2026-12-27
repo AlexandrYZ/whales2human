@@ -61,6 +61,14 @@ each group pick its own best step after seeing all the answers saved
 at most 0.61% overall. The latter is a [hindsight check](../../experiments/buzz-heading/audit.md).
 Both limits depend on the fitted Context forecast and the angle gate.
 
+**Did the fitted model hide a useful turn?** In [a follow-up by
+@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/3943#issuecomment-8121065880),
+the 10° step starts directly from B's last heading. We
+[reproduced the comparison](../../experiments/buzz-heading/audit.md#rechecking-the-strongest-baseline)
+on the same 204 minutes. Loss rose from .32776 to .33705 (+2.83%).
+The mean miss rose from 39.11° to 40.17°. Both clock shifts also
+favored holding course.
+
 For example, after a buzz on 182a the prediction for 182b went
 from 155° to 145°. The next minute averaged 238°. On 259a after
 a buzz on 259b the prediction went from 322° to 332° and the next

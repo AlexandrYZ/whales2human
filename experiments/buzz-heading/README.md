@@ -39,7 +39,9 @@ later buzz ends and inserts a buzz starting at t. All 12,227 main
 and 538 plot decisions, including abstentions, stay the same. Changing
 the answers in one group leaves that group's forecasts unchanged.
 A complex least-squares fit with extra penalty rows checks both
-regressions. Expect `T-3943 checks passed`.
+regressions. This command also reproduces [@abarsegov’s direct
+step from B’s last heading](audit.md#rechecking-the-strongest-baseline)
+on the main groups. Expect `T-3943 checks passed`.
 
 ## What was observed
 

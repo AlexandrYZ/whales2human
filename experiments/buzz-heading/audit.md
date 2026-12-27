@@ -127,3 +127,21 @@ and common-step ceiling. Check the two A clock shifts (±15 s) with
 rebuilt windows. Exclude 241 throughout this reproduction. A match
 checks the calculation on reused data. Leave the primary decision
 unchanged and flag any disagreement.
+
+**Matched.** [checks.py](checks.py) reads the same deployments and
+computes this comparison without fitting. A separate local recount
+from the second implementation of the eligibility rules agreed.
+The 92 recent and 59 older adjustments gave the following losses.
+
+| A clock | Graded | Hold course | Recent | Older | Either | Recent cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Archive | 204 | .327760 | .337049 | .325332 | .334621 | 2.83% |
+| −15 s | 205 | .319339 | .329929 | .319812 | .330402 | 3.32% |
+| +15 s | 208 | .363865 | .366445 | .359616 | .362197 | 0.71% |
+
+On the archive clock C = .297603059 and S = −.027454421.
+Every fixed step toward A above 0° through 20° therefore lost
+on this gate too. This ceiling applies to the unshifted cases.
+The mean absolute miss rose from 39.11° to 40.17°. The earlier
+window gave a small advantage over holding course on the archive
+clock. It predicted no improvement on the −15 s clock.

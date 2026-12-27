@@ -59,6 +59,32 @@ def fit_checks(rows, f):
     print("seven isolated fits and complex regressions agree")
 
 
+def from_last_heading(tracks, shift):
+    """Reproduce @abarsegov's stronger comparison on the six main groups (audit.md)."""
+    pairs = [(c, y) for c, status, y, _ in collect(tracks, shift=shift) if status == "graded"]
+    cases, y = zip(*pairs)
+    group = np.array([c.group for c in cases])
+    recent = np.array([c.recent for c in cases])
+    arc = wrap(np.array([c.h_a - c.h_b for c in cases]))
+    turn = np.array(y) - [c.h_b for c in cases]
+    gate = (20 * DEG <= abs(arc)) & (abs(arc) <= 160 * DEG)
+    step = 10 * DEG * np.sign(arc) * gate
+    error = np.array([turn, turn - step * recent, turn - step * ~recent, turn - step])
+    w = weights(group)
+    loss = (1 - np.cos(error)) @ w
+    cost = 100 * (loss[1] / loss[0] - 1)
+    print("from last heading", shift, len(cases), "updates", sum(gate & recent),
+          sum(gate & ~recent), "loss", *np.round(loss, 8), "cost_pct", round(float(cost), 5))
+    if not shift:
+        selected = w * gate * recent
+        c = selected @ np.cos(turn)
+        s = selected @ (np.sin(turn) * np.sign(arc))
+        print("direct C S", *np.round([c, s], 9), "degrees", *np.round(abs(wrap(error)) @ w / DEG, 5))
+        assert c > 0 and s < 0 and (gate & recent).sum() == 92
+        np.testing.assert_allclose(loss, [.327760, .337049, .325332, .334621], rtol=0, atol=5e-7)
+    return cost
+
+
 def main(data):
     tracks, _, marks = archive(data / "experiment_clean.RData")
     plots, passed = close_pair(data / "appendix-b.pdf", tracks, marks)
@@ -82,6 +108,8 @@ def main(data):
     np.testing.assert_allclose(weights(f["g"]) @ l, [
         .32775992, .35013454, .36493087, .37132273, .36005801, .36644987], rtol=0, atol=6e-9)
     assert rotations(f) == 789
+    costs = [from_last_heading(tracks, t) for t in (0, -15000, 15000)]
+    np.testing.assert_allclose(costs, [2.83, 3.32, .71], rtol=0, atol=.005)
     print("T-3943 checks passed")
 
 
