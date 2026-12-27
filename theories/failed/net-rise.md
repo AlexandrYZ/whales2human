@@ -32,6 +32,12 @@ at 31.565 and 5.178 mm. All four planned net gains exceeded 1e-10 m.
 
 ## Why this does not establish a response
 
+The same whale can occur across the training and test dates. The [wearer audit](../../experiments/tag-names/names.txt)
+assigns 5151 to both 078a and 090b. [#3928](https://github.com/DenisSergeevitch/whales2human/pull/3928)
+groups March 31 and April 1 together. Holding out that whole block
+would leave only one training date, insufficient for two donors.
+These dependencies came up in review. We kept the frozen split.
+
 Three windows carry a third of the weight. March 19 dominates and
 April 1 contributes nothing. As [#3918](https://github.com/DenisSergeevitch/whales2human/pull/3918)
 notes, rises can already be underway. Changing the endpoint leaves
