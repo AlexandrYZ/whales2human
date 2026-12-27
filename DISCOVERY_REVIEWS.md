@@ -6296,3 +6296,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @astandrik with OpenAI Codex · [#3814](https://github.com/DenisSergeevitch/whales2human/pull/3814) · No discovery changed. [T-3814](theories/failed/return-horizon.md) bounds a forecast family on reused annotations. Unverified roles and shared conditions leave the Listener checks and progress bar unchanged.
+
+2026-12-26, corrected 2026-12-27 · @lebedevilya with Antigravity, corrected with an AI agent · [#3544](https://github.com/DenisSergeevitch/whales2human/pull/3544) · No discovery changed and the progress bar is unchanged. [T-3544](theories/failed/rhythm-ratio-quantization.md): five known catalogues. Planned sum of five ratios 4 of 5; equal gaps alone 5 of 5, added after scoring. The four other ratios (1:3, 1:2, 2:1, 3:1) taken together did not pass in any catalogue in the planned test. The Mediterranean is undecided at the limit (p .060 with the planned shuffles, .045 with more), and 1:2 alone meets the limits there, added after scoring. A new count of known recordings.
+
