@@ -76,7 +76,7 @@ For the calls of humpback whales [Helble and others 2013](https://doi.org/10.112
 - **The readers** judged 1,000 pictures. Of 30 rows that both had called a buzz before they called 29 one again, of 30 of which neither had been certain 1, of 80 empty moments none, of 60 beams beside the whales 4. 19 of those 30 were originals of copies in the same lot, which a reader could have noticed. In the lot of Jordan Basin there was none, and it was 30 of 30
 - **Another model counted the planned question again** from the words of the plan and the tables alone: 0.96 (0.72 to 1.42) ([program](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/recount/fainter.py))
 - **With nothing taken the whole chain gives the first tables again,** for 12 recordings, minute by minute and row by row
-- **The noise of the copies** is within 0.3 dB of the original in the middle, 1 dB at most. Against the seconds around it a buzz lost 3.2 dB in the middle where we took 3, nine in ten 2.3 to 4.3
+- **The noise of the copies** differs from that of the originals by 0.3 dB in the middle and 1 dB at most. Against the seconds around it a buzz lost 3.2 dB in the middle where we took 3, nine in ten 2.3 to 4.3
 - **A first run was broken** and thrown away before anybody had looked: each copy had been made of the copy before it. This and three more mendings stand in the plan with their times
 
 ## What it does not say
