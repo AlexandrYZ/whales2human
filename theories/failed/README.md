@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4046 · Rise in individual seconds](rise-steps.md) | First second lost despite four-step mean gains. | Verify sources and arrivals on fresh paired dives. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
 | [T-3622 · Spacing of intervening clicks](paired-gapbalance.md) | Weighting even spacing lost to starts on the leading ascent forecast. | Match counts and vary placement. |
