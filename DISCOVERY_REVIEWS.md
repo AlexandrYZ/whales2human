@@ -78,6 +78,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3570](https://github.com/DenisSergeevitch/whales2human/pull/3570) · No discovery changed. [T-3570](experiments/spectrum-export/README.md) The ordered-prefix comparison passed for released annotations. Real-time label availability and an advantage over persistence remain unverified.
 
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3585](https://github.com/DenisSergeevitch/whales2human/pull/3585) · No discovery changed. [T-3585](experiments/isolated-start/README.md) The correction is post hoc. Assignment bounds span zero. Isolated detections cannot be attributed to the same animal.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3571](https://github.com/DenisSergeevitch/whales2human/pull/3571) · No discovery changed. [T-3571](experiments/older-coda/README.md) The largest group lost 0.2070 bits. The count proxy does not test learned acoustic categories or identify callers.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3573](https://github.com/DenisSergeevitch/whales2human/pull/3573) · No discovery changed. [T-3573](experiments/coda-background/README.md) Adjacent samples may contain click tails and shared channel effects. No evidence of memory or source identity.
