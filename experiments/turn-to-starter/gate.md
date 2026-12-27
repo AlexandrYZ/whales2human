@@ -84,7 +84,7 @@ New is a check in the sound and a mark for each beginning.
 
 **A noise that ends looks like a beginning.** Once an hour something hums at this recorder for 64 to 82 s (40 s in one faint case), with sharp edges and lines at 3.3, 3.8 and 5 kHz. It stood out by 6 dB in 24 of 76 recordings of that part of the hour, from
 November 2018 to September 2019 ([list](results/hum.csv), [`hum.py`](hum.py)). It began at 51:42 past the hour on 7 November 2018 and ever later, at 52:38 on 24 September 2019, as from another instrument with a clock of its own.
-Which one is not known. The hum lifts the threshold, and when it stops several whales "begin" at once. A beginning counts as *after a noise* if 10 of the 59 s before were 6 dB louder than the second of the beginning
+Which one is not known. *(Added on 27 December 2026: when this was written no program printed the three lines. Now [`hum.py lines`](hum.py) does. They stand out in 22, 22 and 19 of the 24 recordings, [output](results/hum-lines.txt).)* The hum lifts the threshold, and when it stops several whales "begin" at once. A beginning counts as *after a noise* if 10 of the 59 s before were 6 dB louder than the second of the beginning
 (the reviewer's rule, taken as it came): 94 of 431.
 
 **Condition C.** The text counts every beginning once, and so does the program: N (1 − d)² = 609 and N (1 − d) = 879 on the odd weeks. The test would need listeners, and beginnings with a listener less often have a faint train before them (45% against 65%, without noise). They may be real more often, or the listener's clicks may hide the train.

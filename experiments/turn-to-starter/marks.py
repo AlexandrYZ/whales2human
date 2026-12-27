@@ -1,6 +1,7 @@
 """Every beginning of BLE2018-384 with a mark: a faint train before it or not. From the results of gate.py, beside.py and other.py and the single clicks of T-2986, no sound needed. Run from the root of the repository
 
-    python3 marks.py CLICKS OUT.csv"""
+    python3 marks.py CLICKS OUT.csv
+    python3 marks.py chance            from results/marks.csv alone: how easy was it to foretell less than 35% for the rule without the sound?"""
 import csv, pathlib, sys
 import numpy as np
 sys.path[:0] = [str(pathlib.Path(__file__).parent)]
@@ -13,7 +14,15 @@ key = lambda r: (r["recording"], round(float(r["begin"]), 2))
 known = {key(r): r for r in rows(HERE / "begin.csv.gz") if r["recorder"] == NAME}
 
 
+def chance(times=20000):
+    rng, R = np.random.default_rng(35), [r for r in rows(HERE / "results/marks.csv") if r["weeks"] == "odd" and float(r["loud"]) >= 18]
+    for name, column in (("round the first click", "clicks_before_first"), ("round the mean direction", "clicks_before")):
+        x = np.array([r["faint_train_before"] == "yes" for r in R if r[column] == "0"])
+        print(f"odd weeks, no click before {name}, 18 dB or louder: {len(x)}, a faint train before {x.mean():.0%}. Drawn again {times} times: less than 35% in {np.mean(rng.choice(x, (times, len(x))).mean(1) < .35):.1%}")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "chance": sys.exit(chance())
     T, C = [], {n: (t, u) for n, t, u, *_ in recordings(pathlib.Path(sys.argv[1]), NAME)}
     for half in ("odd", "even"):
         noise = {key(r): int(r["noisy_s"]) >= 10 for r in rows(HERE / f"results/{half}/beside.csv.gz")}; rhythm = {key(r): r["rhythm"] for r in rows(HERE / f"results/{half}/rhythm.csv.gz")}

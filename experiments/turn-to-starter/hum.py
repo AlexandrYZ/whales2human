@@ -1,9 +1,10 @@
 """How often does the hum of BLE2018-384 occur? 72 recordings that begin in minute 46 of an hour, spread evenly over the deployment, and one hour in full on four days. Reads the public archive, some 1.4 GB, keeps nothing.
 
-    python3 hum.py OUT.csv JOBS"""
+    python3 hum.py OUT.csv JOBS
+    python3 hum.py lines JOBS          the recordings of results/hum.csv that have the hum again, some 0.4 GB: at which frequencies does it stand out?"""
 import csv, io, multiprocessing, pathlib, sys
 import numpy as np, soundfile
-from scipy.signal import spectrogram
+from scipy.signal import find_peaks, spectrogram, welch
 sys.path[:0] = [str(pathlib.Path(__file__).parent), "experiments/adeon", "experiments/start-stop"]
 import gate, lander
 
@@ -19,9 +20,23 @@ def one(a):
     return dict(recording=n, seconds=round(len(x) / fs), hum_s=round(best[0] * s) if best[0] * s >= 20 else 0, begins=clock(best[1] * s) if best[0] * s >= 20 else "", ends=clock((best[1] + best[0]) * s) if best[0] * s >= 20 else "", louder_db=round(best[2], 1) if best[0] * s >= 20 else "")
 
 
+def lines(a):
+    """frequencies in kHz at which the spectrum of the hum, without 3 s at each end, has a peak 6 dB or more above that of the 55 s before it. Lines are 0.1 kHz apart or more"""
+    r, name = a; x, fs = soundfile.read(io.BytesIO(lander.fetch(name)), dtype="float32", always_2d=True); n = r["recording"]; start = int(n[11:13]) * 60 + int(n[13:15])
+    b, e = (int(r[k][:2]) * 60 + int(r[k][3:]) - start for k in ("begins", "ends")); power = lambda y: welch(y, fs, nperseg=4096, average="median")
+    f, p = power(x[(b + 3) * fs:(e - 3) * fs, 0]); d = 10 * np.log10(p / power(x[max(b - 60, 0) * fs:(b - 5) * fs, 0])[1]); k = find_peaks(d, height=6, prominence=4, distance=int(.1e3 / fs * 4096))[0]
+    return n, [(f[i] / 1000, d[i]) for i in k]
+
+
 if __name__ == "__main__":
     import inputs
-    F = {k.split(".")[1]: sorted(v, key=lambda f: not f[0].endswith(".flac"))[0][0] for k, v in inputs.listing(gate.SOUND).items() if "." in k}; names = sorted(F); m46 = [n for n in names if n[11:13] == "46"]
+    F = {k.split(".")[1]: sorted(v, key=lambda f: not f[0].endswith(".flac"))[0][0] for k, v in inputs.listing(gate.SOUND).items() if "." in k}
+    if sys.argv[1] == "lines":
+        with multiprocessing.Pool(int(sys.argv[2])) as p: R = p.map(lines, [(r, F[r["recording"]]) for r in gate.rows(pathlib.Path(__file__).parent / "results/hum.csv") if r["hum_s"] != "0"], chunksize=1)
+        for lo, hi in ((1.0, 1.2), (3.2, 3.3), (3.75, 3.9), (4.95, 5.1)): print(f"a line between {lo} and {hi} kHz: {sum(any(lo <= f <= hi for f, _ in q) for _, q in R)} of {len(R)} recordings")
+        for n, q in R: print(n, ", ".join(f"{f:.2f} kHz {d:.0f} dB" for f, d in q))
+        sys.exit()
+    names = sorted(F); m46 = [n for n in names if n[11:13] == "46"]
     todo = [m46[i] for i in np.linspace(0, len(m46) - 1, 72).astype(int)]; other = [n for i in np.linspace(50, len(names) - 50, 4).astype(int) for n in names[i:i + 3]]; todo = sorted({*todo, *other})
     with multiprocessing.Pool(int(sys.argv[2])) as p: R = p.map(one, [(n, F[n]) for n in todo], chunksize=1)
     with open(sys.argv[1], "w", newline="") as f: w = csv.DictWriter(f, R[0], lineterminator="\n"); w.writeheader(); w.writerows(R)
