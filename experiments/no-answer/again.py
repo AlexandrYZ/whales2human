@@ -14,7 +14,8 @@ pages what to fill in for a variable. The stages, one after the other in the sam
   fresh    the next twenty tables of `family` and `turned`, for the commands whose numbers stand in FILE
   all      twenty tables of `all`, for the commands whose numbers stand in FILE
 
-For a block with a program that needs over 25 s, `fresh` and `all` take ten tables of each world.
+Only the commands whose numbers stand in FILE run on other tables, with those that make something for them. If one of these needs over
+25 s, `fresh` and `all` take ten tables of each world.
 """
 import csv
 import gzip
@@ -132,35 +133,142 @@ class Bare(names_again.OneCore):
     """The same program without its assert statements, where one of them only says that this is not the published table."""
     on = threading.local()
 
-    def __init__(self, command, **k):
-        at = next((n for n, a in enumerate(command) if a == "-P"), None)
-        super().__init__(command[:at] + ["-O"] + command[at:] if at and getattr(self.on, "now", False) else command, **k)
+    def __init__(self, command, env=None, **k):
+        super().__init__(command, env={**env, "NO_ASSERTS": "1"} if env and getattr(self.on, "now", False) else env, **k)
+
+
+def drop_asserts():
+    """Leave the assert statements out when a program of this checkout is compiled. `python -O` does the same, but two dozen programs refuse it."""
+    import ast
+    import builtins
+    real, here = builtins.compile, os.path.realpath(os.getcwd()) + os.sep
+
+    class Drop(ast.NodeTransformer):
+        def visit_Assert(self, node):
+            return ast.copy_location(ast.Pass(), node)
+
+    def without(source, filename, mode, flags=0, dont_inherit=False, optimize=-1, **k):
+        name = os.fsdecode(filename) if isinstance(filename, (str, bytes, os.PathLike)) else ""
+        if mode == "exec" and not flags and name.endswith(".py") and os.path.realpath(name).startswith(here) and not isinstance(source, ast.AST):
+            source = Drop().visit(real(source, filename, mode, ast.PyCF_ONLY_AST, dont_inherit))
+        return real(source, filename, mode, flags, dont_inherit, optimize, **k)
+
+    builtins.compile = without
 
 
 SCREEN = [f"{world}{n:02d}" for n in range(1, 9) for world in ("family", "turned")]
 LATER = {"fresh": [f"{world}{n:02d}" for n in range(9, 29) for world in ("family", "turned")], "all": [f"all{n:02d}" for n in range(1, 21)]}
 
 
-def block(home, work, names, steps, changed, limit, before, stage):
+def taken(steps):
+    """The steps that rerun.run_block runs, in its order."""
+    todo = []
+    for s in reversed(steps):
+        if s["id"] is not None or any(rerun.tail(s) & rerun.tail(t) for t in todo if t["id"] is not None) or any(t["stdin"] == "|" for t in todo[-1:]):
+            todo.append(s)
+    return todo[::-1]
+
+
+def needed(todo, plain, wanted):
+    """The wanted steps, and those that wrote a file or a line that one of them reads. A step that is given the whole folder can read all that is in it."""
+    keep = {k for k, s in enumerate(todo) if s["id"] in wanted}
+    for k in reversed(range(len(todo))):
+        if k in keep:
+            folder = any(a.startswith("$O") and not Path(a).suffix for a in re.sub(r"--[\w-]+=", "", plain[k]["args"]).split())
+            keep |= set(plain[k]["first"]) | {j for j in range(k) if folder and plain[j]["files"] or rerun.tail(todo[k]) & {Path(f).name for f in plain[j]["files"]}}
+    return keep
+
+
+def find(base, *what):
+    return subprocess.run(["/usr/bin/find", str(base), *what], capture_output=True, text=True, check=True).stdout.splitlines()
+
+
+class Quick:
+    """The module os for rerun.py. It looks for the files that a step has written with `find`: eight threads of one Python wait for each other."""
+    def __getattr__(self, name):
+        return getattr(os, name)
+
+    @staticmethod
+    def walk(base, **k):
+        start = getattr(Spare.on, "start", None)
+        if k or start is None:
+            return os.walk(base, **k)
+        new = find(base, "!", "-type", "d", "-newerct", time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(start - 2)))
+        return [(os.path.dirname(f), [], [os.path.basename(f)]) for f in new if not os.path.isdir(f)]
+
+
+def tidy(repo, first, known={}):
+    """rerun.once takes away the files that a program has left in the checkout. This takes away the folders: a later program could stop at them."""
+    if first not in known:
+        known[first] = {f[len(str(first)):] for f in find(first, "-type", "d")}
+    for f in find(repo, "-type", "d"):
+        if f[len(str(repo)):] not in known[first]:
+            shutil.rmtree(f, ignore_errors=True)
+
+
+class Spare:
+    """Steps that no wanted command needs are not run again on other tables."""
+    on, once = threading.local(), staticmethod(rerun.once)
+
+    @classmethod
+    def step(cls, s, name, home, work, *a):
+        old = getattr(cls.on, "steps", {}).get(id(s))
+        if old is None:
+            cls.on.start = time.time()
+            try:
+                return cls.once(s, name, home, work, *a)
+            finally:
+                tidy(home / "repo", work / "repo")
+        if set(cls.on.passes) == {"plain"}:                        # the published table again, without assert statements
+            return dict(old), ""
+        return dict(code="spared", sec=0, out="", err="", files={}, opened=[], other=False, args=old["args"]), ""
+
+
+rerun.once = Spare.step
+
+
+def block(home, work, names, steps, changed, limit, before, stage, wanted):
     """The runs of one block that a stage asks for. A program whose assert statement refuses another table is run without its assert statements,
     on the published table too."""
     passes = before["passes"]
-    go = lambda which: rerun.run_block(home, work, names, steps, {k: changed[k] for k in which}, limit, passes)
+
+    def go(which):
+        had = set(passes)
+        now = rerun.run_block(home, work, names, steps, {k: changed[k] for k in which}, limit, passes)
+        lost = [r for name in passes if name not in had for k, r in enumerate(passes[name]) if passes["plain"][k]["code"] == 0 != r["code"]
+                and (name == "again" and r["code"] != "spared" or r["code"] == "stdin" or re.search(r"No such file|FileNotFound|\$O/", r["err"]))]
+        if lost and getattr(Spare.on, "steps", None):              # it needs something of a spared step after all: then all steps
+            Spare.on.steps = {}
+            for name in set(passes) - had:
+                del passes[name]
+            now = rerun.run_block(home, work, names, steps, {k: changed[k] for k in which}, limit, passes)
+        return now
+
+    Spare.on.steps, Spare.on.passes = {}, passes
     now, files = go([]), set(changed[SCREEN[0]])
     if stage == "plain" or not any(rerun.reached(passes["plain"], k, files) for k in range(len(passes["plain"]))):
         return now
+    todo, plain = taken(steps), passes["plain"]
+    if [s["program"] for s in todo] != [s["program"] for s in now["steps"]]:
+        raise ValueError("other steps than those of rerun.run_block")
+    keep = needed(todo, plain, wanted)
+    Spare.on.steps = {id(s): plain[k] for k, s in enumerate(todo) if k not in keep}
     try:
         Bare.on.now = before.get("bare", False)
         if stage in LATER:
-            return go(LATER[stage][:len(LATER[stage]) // 2] if any(r["sec"] > 25 for r in passes["plain"]) else LATER[stage])
+            return go(LATER[stage][:len(LATER[stage]) // 2] if any(plain[k]["sec"] > 25 for k in keep) else LATER[stage])
         now = go(SCREEN[:2])
         if any(r["code"] == 0 != q["code"] and "AssertionError" in q["err"] for k in SCREEN[:2] for r, q in zip(passes["plain"], passes[k])):
-            Bare.on.now = True
+            first, Bare.on.now = dict(passes), True
             passes.clear()
             now = go(SCREEN[:2])
+            if any(first["plain"][k]["code"] == 0 != passes["plain"][k]["code"] for k in keep):       # it does not run without them
+                Bare.on.now = False
+                passes.clear()
+                passes.update(first)
         return go(SCREEN) if any(says(passes, k) for k in SCREEN[:2]) else now
     finally:
-        now["bare"], Bare.on.now = getattr(Bare.on, "now", False), False
+        now["bare"], Bare.on.now, Spare.on.steps = getattr(Bare.on, "now", False), False, {}
 
 
 def results(s, k, a):
@@ -199,6 +307,7 @@ def blocks():
 def run(work, inputs, tables, jobs, limit, stage, only):
     every, number = blocks()
     work.mkdir(parents=True, exist_ok=True)
+    rerun.os = Quick()                                             # here and not at the top: rerun.child changes os.stat
     place, changed = rerun.trees(inputs, {t.name: t for t in sorted(tables.iterdir())}, work)
     names = {}
     for f in sorted(place["plain"].rglob("*"), key=lambda p: (len(p.parts), p)):
@@ -241,7 +350,7 @@ def run(work, inputs, tables, jobs, limit, stage, only):
                 continue
             start = time.time()
             try:
-                now = block(home, work, names, steps, changed, limit, before, stage)
+                now = block(home, work, names, steps, changed, limit, before, stage, {k for k in ids if ran.get(k, n) == n})
             except Exception as e:                                 # one odd block must not stop the others
                 print("block", n, page, line, repr(e)[:300], flush=True)
                 continue
@@ -267,6 +376,8 @@ def run(work, inputs, tables, jobs, limit, stage, only):
 
 def main():
     if sys.argv[1:2] == ["--child"]:
+        if os.environ.pop("NO_ASSERTS", ""):
+            drop_asserts()
         return names_again.child()
     words, option = sys.argv[1:], {"--jobs": "4", "--limit": "60", "--only": ""}
     if words == ["--help"]:

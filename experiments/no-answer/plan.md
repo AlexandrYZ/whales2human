@@ -112,3 +112,7 @@ I expect more than one in ten commands about two whales to be flagged in `family
   - **Older revisions.** Some programs compare with an older state of the repository. They can now read its history, and write nothing there.
   - **A longer limit.** On tables without answers a command gets 120 s instead of 60 s. Several run side by side, and the load of the computer should not decide which table counts.
   - **The 60 commands of the denominator** are drawn by `sort.py sample`: the smallest SHA-256 of program and arguments with one space between them.
+- **27 December 2026, 00:10 UTC: three repairs of [again.py](again.py) before the first count.** Still no p and no range from a table without answers had been looked at.
+  - **Only what a command needs is run with it.** Of a block, `again.py` now runs the commands that go on and the steps that wrote something for them. The others have no p and no range, or do not open the tables. Ten commands of nine blocks gave the same output as with the whole block, on every table.
+  - **Assert statements are left out when a program is compiled**, not with `python -O`. 28 of the 603 programs look whether asserts are on, and those that insist would have been lost.
+  - **Folders that a program leaves in the checkout are taken away after each step**, as its files were before. A second run could stop at them.
