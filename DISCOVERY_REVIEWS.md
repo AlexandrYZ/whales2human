@@ -6287,4 +6287,3 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-26 · [#3502](https://github.com/DenisSergeevitch/whales2human/pull/3502) · @lebedevilya · No discovery changed. Labels from random centroids pass T-2018's test on S02 in 20 of 20 runs in each of three distance spaces, so a pass alone cannot separate whale-specific forms from grouping by shape. T-2018's numbers are reproduced and stand. No new encounters. [T-3502 evidence](theories/current/t2018-circularity.md).
 
 2026-12-26 · @lebedevilya · [#3532](https://github.com/DenisSergeevitch/whales2human/pull/3532) · No discovery changed and the progress bar is unchanged. [T-3532](tools/whale-checks.md) makes the offline skill check look at all eight bundled skills instead of two.
-
