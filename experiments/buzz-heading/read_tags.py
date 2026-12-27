@@ -102,6 +102,11 @@ def archive(path):
         native[key] = Track(t, h[m], p[m], z[m], audit[m] == 1,
                             session[m] == "Baseline", sonar[m], marks)
         other = origin[0] + seconds[r]
+        if key.startswith("199"):
+            print("last BUZZ end h", key,
+                  round(float(max(seconds[r] + duration[r]) / 3600), 5))
+            if key == "199c":
+                print("event 3301 elapsed s", seconds[3300])
         alternate[key] = replace(native[key], buzz=np.column_stack(
             (ms(other), ms(other + duration[r]), r + 1)))
         print("input", key, len(t), len(r), "max_clock_gap_s",

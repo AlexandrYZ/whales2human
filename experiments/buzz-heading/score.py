@@ -99,7 +99,8 @@ def timing(f):
     sign = np.sign(f["arc"])
     underway = sign * [c.last_turn for c in cases] > 0
     before = sign * np.array([c.before for c in cases], float)
-    overlap = np.array([c.overlap for c in cases])
+    overlap = np.array([len(c.overlap) for c in cases])
+    print("B overlapping ends, distinct", len({e for c in cases for e in c.overlap}))
     show("target_pitch", take(f, abs(f["pitch"]) <= 60 * DEG))
     show("no_prior_turn", take(f, ~underway))
     show("single_in_5", take(f, [c.total == 1 for c in cases]))
@@ -149,7 +150,7 @@ def save(path, f):
             writer.writerow([c.a, c.b, c.t, int(c.recent), f["y"][i] / DEG,
                              *list(f["pred"][i] / DEG), f["status"][i], int(f["gate"][i]),
                              " ".join(map(str, c.events)), c.age, c.h_a / DEG, c.last_turn / DEG,
-                             None if c.before is None else c.before / DEG, c.overlap, c.total,
+                             None if c.before is None else c.before / DEG, len(c.overlap), c.total,
                              f["pitch"][i] / DEG, improvement[i]])
 
 
@@ -256,6 +257,13 @@ def main(data, path):
     else:
         print("inconclusive")
     audit(f, close)
+    # Field notes in audit.md. Repeat with new fits, distinct from fixed omissions.
+    for group in groups:
+        if group != "199":  # no199 was a planned sensitivity above
+            show("no" + group, graded([row for row in rows if row[0].group != group]))
+    trimmed = [row for row in rows if 3301 not in row[0].events]
+    assert len(trimmed) == len(rows) - 1
+    show("nominal_199c", graded(trimmed))
 
 
 if __name__ == "__main__":

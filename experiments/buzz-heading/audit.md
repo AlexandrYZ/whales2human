@@ -6,7 +6,8 @@ The 10° step lost on 204 graded minutes in six groups. Context loss
 was .364931 and Recent .371323. Even the best common step saved
 zero. Straight did better than either (.327760). Yet the separate
 pair 241 went the other way (.310045 to .300715 on 26 minutes).
-So did the 114 main rows without a last turn toward A. The original
+So did the 114 main rows whose last turn did not
+share the sign of the proposed step. The original
 decision stands. These are checks on the same scores with the answers
 known. There is no new forecast or reservation.
 
@@ -53,7 +54,7 @@ fill in the depth panel as in [T-2964](https://github.com/DenisSergeevitch/whale
 with the panel and clock from [plot.md](plot.md). A common source for
 the symbols and event table would give just this agreement.
 
-| Keep turns away from A or no turn | Recent / all | Straight | Own | Context | Recent | Always | Groups helped | Gain omitting one group |
+| Keep opposite or zero signed turns | Recent / all | Straight | Own | Context | Recent | Always | Groups helped | Gain omitting one group |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Last turn, sign before gate | 63 / 114 | .3022 | .3456 | .3501 | .3460 | .3443 | 3 | −.00136 to .00936 |
 | Also keep all outside gate | 75 / 133 | .3030 | .3438 | .3540 | .3500 | .3483 | 3 | −.00155 to .00853 |
@@ -72,15 +73,39 @@ Table 1 reports a rounded 13.1 h with both sound and motion for
 199c. Applied continuously from 16:57:12 minus the known two-hour
 offset, that reaches 04:03:12 the next day on the archive clock.
 One selection with 199c as A, event 3301 at the 04:16:47.2 issue,
-is later. It has a timed mark and measured motion. The table gives
-a duration, so a continuous cutoff is only one possible reading.
-Repeat the fit removing that issue.
+is later. It has a timed mark and measured motion. Section 2.2 says
+the sensors could keep recording after the audio stopped. Repeat
+the fit removing that issue.
 
 Group 259 is the largest and the only one with a gain.
 [S164F](../../SOURCES.md#s164f-double-deployments) Table 3.8 prints
-a release for 259b earlier on the same day than attachment. The
-listed duration spans midnight and Table 3.4 continues on the next
-date. Use the archive clock as planned. To check dependence on this
+a release at 08:57 for 259b on its attachment date, before tag-on
+at 10:28:45. Moving the release to the next day would give about
+22.47 h, still short of the printed 23.54 h. Table 3.4 continues
+on the next date. The last listed BUZZ start on 259b (event 53,560)
+also falls on 17 September at 08:48 UTC. We cannot assign an exact
+release from this.
+Use the archive clock as planned. To check dependence on this
 and every other group, repeat the full fitting loop after removing
 each group in turn. The original omissions held the forecasts fixed.
 The no-199 refit was in the original plan.
+
+Removing event 3301's issue left 203 grades. Loss went from
+.367305 to .373442, a cost of 1.67%. Removing 259 left 142 grades
+and a cost of 1.66%. Every refit still lost.
+
+On rechecking the file, event 3301 starts at elapsed second 47,916
+(13.31 h). Even after accounting for the two-hour offset, the last
+BUZZ ends on 199a, b and c are about 18.02, 13.77 and 13.39 h from
+the respective origins. The article gives 17.7, 13.6 and 13.1 h.
+These sources disagree beyond rounding. We cannot independently
+verify that late mark. The no-199 fit avoids the entire issue.
+
+| Omit before fitting | Cases | Context | Recent | Cost |
+| --- | ---: | ---: | ---: | ---: |
+| 182 | 160 | .359271 | .363773 | 1.25% |
+| 186 | 184 | .444518 | .448127 | 0.81% |
+| 199 | 178 | .375094 | .380624 | 1.47% |
+| 244/245 | 161 | .420803 | .423604 | 0.67% |
+| 255 | 195 | .319760 | .327280 | 2.35% |
+| 259 | 142 | .333875 | .339404 | 1.66% |

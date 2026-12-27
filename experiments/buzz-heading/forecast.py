@@ -21,7 +21,7 @@ class Issue:
     events: tuple
     age: int
     total: int
-    overlap: int
+    overlap: tuple
     last_turn: float
     before: float | None
     h_a: float
@@ -97,7 +97,7 @@ def issue(group, pair, a, b, i):
     if k >= 1 and np.isfinite(B.h[k-1:k+1]).all():
         before = wrap(B.h[k] - B.h[k-1])
     return Issue(group, a, b, t, bool(recent.any()), tuple(chosen[:, 2]),
-                 t - chosen[:, 1].max(), total, overlaps.sum(),
+                 t - chosen[:, 1].max(), total, tuple(past[overlaps, 2]),
                  wrap(B.h[i] - B.h[i-1]), before, A.h[j], B.h[i], own, context)
 
 
