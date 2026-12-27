@@ -1158,6 +1158,8 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-3495 · One moving source on all 70 positive credits](attached-source/README.md) · [Result](../theories/current/attached-source.md). Bound future tag separation and replay five examples with one constant source displacement.
 
+[T-3726 · A fourth microphone](echo-witness/README.md) · [Report](../theories/failed/echo-witness.md) · [Matched injections](echo-witness/results.txt)
+
 [T-2813 · Last hunting buzz opening (T-2660 cross-ocean replication)](../theories/failed/last-buzz-opening.md) · [Plan](last-buzz-opening/plan.md) · [Results JSON](last-buzz-opening/results.json) · [Check](last-buzz-opening/check.py) (zero `S590Z` overlap; `FAIL` on `open_gap_15`, pure-Python verifier `PASS max_err=4.547e-13`).
 
 [T-3345 · Can a single path catch up without fixed links?](../theories/current/free-path.md) · [Replay](free-path/README.md). Allow every click to change partners and compare the best count with and without the unused marks.
@@ -49184,6 +49186,8 @@ retains all 1,788 primary and three separate forecasts.
 ## Side by side
 
 [T-1171 pace cutoff audit](../theories/failed/pace-cutoff.md#replay) · [Plan](pace-cutoff/plan.md) · [#3363](https://github.com/DenisSergeevitch/whales2human/pull/3363). Two calculations find 6,269 of 7,492 rows change when future clicks are removed. Replay from the same track table.
+
+[T-1171 weak clicks](../theories/failed/pace-noise.md#limits-and-replay) · [Plan](pace-noise/plan.md) · [#3728](https://github.com/DenisSergeevitch/whales2human/pull/3728). Recount the joint contribution of weak detections offline. Three NOAA minutes support a separate injection control.
 
 [Plan](beat-pace-plan.md) · [scorer](beat_pace.py) · [followed tracks as text](beat-pace-trains.txt) and their [reader](beat_trains.py) · [independent recount](beat_pace_check.py) · [control and post hoc checks](beat_pace_posthoc.py) · [click tables](beat_clicks.py) · [recorded outputs](beat-pace-checks.md) · [result](../theories/current/side-by-side.md).
 
