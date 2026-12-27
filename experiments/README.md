@@ -1390,6 +1390,10 @@ per-call columns and the summary header for the aggregate rows.
 
 [T-3138 · Fourth-channel timing on Watkins tapes](id-bandcopy-master.md) · [Open question](../theories/current/id-masterpeak.md)
 
+## Blake Escarpment return directions
+
+[T-3536 · Reciprocal search and controls](id-landback.md#replay) on the same two instruments.
+
 ## Blake Escarpment track coverage
 
 [T-3139 · Close bearings on two recorders](id-bandnull-approach.md) · [Open question](../theories/current/id-bleclose.md)
