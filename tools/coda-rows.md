@@ -16,11 +16,11 @@ python3 -I tools/coda_rows.py audit S19A.csv my-lines.csv
 
 For the 251 pairs of our [T-3770](https://github.com/DenisSergeevitch/whales2human/pull/3770) it [prints](../experiments/coda-rows/t3770-part-b.txt):
 
-| | Pairs | What it means |
+| | Count | What it means |
 | --- | ---: | --- |
-| no role | **11** | nobody says who the wearer was. We had taken the later coda. @DenisSergeevitch found these in review, before this tool existed |
-| counted twice | **2** | both rows of one coda are in the study. Nobody had seen that |
-| clock jump | 2 | rows after a jump of the clock on `sw091a`. No harm here, since we compare within one tag |
+| no role | **11** pairs | nobody says who the wearer was. We had taken the later coda. @DenisSergeevitch found these in review, before this tool existed |
+| counted twice | **2** codas | both rows of a coda are in the study: one pair of codas stands there twice, once from each tag. We had missed that |
+| clock jump | 2 pairs | rows after a jump of the clock on `sw091a`. No harm here, since we compare within one tag |
 | two wearers, zero gap, shared click | 0 | |
 
 Without the 11 the slope goes from +.454 to +.437, and one verdict changes. Leaving out the pair that repeats an earlier one changes nothing.
