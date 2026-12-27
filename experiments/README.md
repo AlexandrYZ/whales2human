@@ -1,4 +1,10 @@
 # Reproduce the findings
+
+## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
+
+[Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
+Check why excluding overlaps reverses the estimate across 647 pairs and why a fixed three-second comparison of 100 repeats remains inconclusive.
+
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 [T-3362 · Random second review for unresolved encounter signs](listener-random-audit/README.md) · [Frozen plan](listener-random-audit/plan.md). Exact synthetic replay. At 75% sign-independent coverage, expect 83.29% power with up to ten reviews versus 10.01% without.
@@ -61381,6 +61387,8 @@ and stale cue flags, braking, turn underway, reversal, four prior
 depths (−60, −30, −5, 0 s) and next travel in the prior direction.
 Fixed sample suppresses the extra risk during ongoing turns.
 ## T-3112 · A neighbour falls silent
+
+For the [Blake week audit](../theories/failed/silent-neighbour.md#does-one-busy-week-explain-the-blake-estimate), run `python3 -I experiments/silent-neighbour/blake.py` with Python 3.11 or later. It checks both published summaries by SHA-256. Expect 27 single and 351 paired deletions, minimum paired estimate +0.016210 and equal-week estimate +0.003375. No download needed.
 
 [Result](../theories/failed/silent-neighbour.md) · [plan](silent-neighbour/plan.md) · [program](silent-neighbour/silent.py) · [second program](silent-neighbour/second.py) · [what it can find, corrected](silent-neighbour/power.py) · [what a silence means on tags](silent-neighbour/tags.py) · [looks after the score](silent-neighbour/after.py) · [recordings left out](silent-neighbour/left-out.csv) · [recordings scored before by others](silent-neighbour/seen.csv) · [silences whose sound we looked at](silent-neighbour/results/loudest.csv) · [outputs](silent-neighbour/results)
 
