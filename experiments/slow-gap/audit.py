@@ -22,7 +22,7 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
-def files(root):
+def files(root, decimals=False):
     for line in (HERE / "inputs.sha256").read_text().splitlines():
         digest, name = line.split()
         with ((root if name.endswith(".parquet") else HERE) / name).open("rb") as f:
@@ -42,6 +42,8 @@ def files(root):
         """, [str(root / (year + ".parquet")), keys]).fetchall()
         clicks = defaultdict(list)
         for key, t, angle, loud, low, echo, x, y, z, alike in data:
+            if decimals:
+                loud, low, alike = round(loud, 1), round(low, 2), round(alike, 2)
             if loud > 11.8 and alike > .4 and abs(hypot(x, y, z) - 1) < .12:
                 clicks[key].append((t, angle, loud, low, echo))
         for key in keys:
@@ -258,9 +260,10 @@ def report(results, minimum):
 
 
 if __name__ == "__main__":
+    decimals = "--decimal" in sys.argv
     results = {}
     total = checks = 0
-    for key, kind, length, clicks in files(Path(sys.argv[1])):
+    for key, kind, length, clicks in files(Path(sys.argv[1]), decimals):
         if clicks is None:
             print(key, "excluded", kind)
             continue
@@ -270,5 +273,5 @@ if __name__ == "__main__":
         total += len(clicks)
         print(key, kind, length, len(clicks), len(pairs), n)
     print("files", len(results), "clicks", total, "prefix checks", checks)
-    for size in (4, 5, 3):
+    for size in ((4,) if decimals else (4, 5, 3)):
         report(results, size)

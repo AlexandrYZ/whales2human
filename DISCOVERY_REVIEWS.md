@@ -6048,3 +6048,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
+
+2026-12-27 · @ormeilu · [#3727](https://github.com/DenisSergeevitch/whales2human/pull/3727) · No discovery changed. The [T-2619 gap audit](experiments/slow-gap/README.md) found one forecast on reused recordings with uncertain attribution. It missed by 443 ms against 82 ms on own pace and leaves the separate question of starts open.
