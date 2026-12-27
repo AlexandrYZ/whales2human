@@ -879,6 +879,8 @@ eight sensitivity runs, date and tag gains and examples.
 
 ## Fifth-click ending from four-gap share order
 
+[T02 · Early and late turns](../theories/current/offbeat-reply.md#replay-and-limits) · [Plan](offbeat-reply/plan.md). Following half the shift raised partner error from 1.072 to 1.272 s on 96 cases. Only eight matched histories were steady.
+
 
 [T-3454 · Missing listings can reverse a five-point departure effect in a synthetic test](surface-coverage/README.md) · [Plan](surface-coverage/plan.md) · [Output](surface-coverage/result.txt). A simulated five-point fall in probability in every depth class becomes a 4.58-point increase with the T-1487 coverage pattern versus a 2.69-point fall with uniform losses.
 
