@@ -204,3 +204,9 @@ second pass in [#3813](https://github.com/DenisSergeevitch/whales2human/pull/381
 checking adjacency alone leaves the role error unresolved. A
 separate verifier and a model for its errors would be needed in real
 recordings.
+
+## A later check of reporting memory
+
+[Conditional comparison and power](diagnostic.md) tests a
+different implication of the independent-step model. It includes
+a failed prediction. [Local plans and chronology](diagnostic-plan.md).

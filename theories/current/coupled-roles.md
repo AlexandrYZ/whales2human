@@ -71,6 +71,19 @@ only known to be between 4% and 6%, even an unlimited number of
 repeat checks alone can be ambiguous. Keep both kinds of pair when
 calibration is uncertain.
 
+## A different question for the earlier role
+
+A [later check of the model](../../experiments/coupled-roles/diagnostic.md)
+asks whether the first verified role screens off the next assigned
+role from the current assignment. Given the first true role, the
+two current assignments should give the same distribution of the
+next recorded mark under the two-state model with independent
+reporting across steps given the true chain. In both examples here
+the two next-mark probabilities differ by 36/1069. The discrepancy
+can reject that assumption set. It cannot say which of the two
+memory mechanisms generated the data. A third role or biased
+verification could produce a failure too.
+
 The next field question is whether a separate, synchronized system
 can verify adjacency and late source role without relying on the
 same cue. Measure its errors across neighboring events. Costs and
