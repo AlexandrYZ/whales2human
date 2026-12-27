@@ -4,7 +4,7 @@
   forecast_after.py                results/forecast-after.txt
   forecast_after.py FIGURE.png     draws the figure (needs matplotlib)
 
-Whether the two groups of gaps it finds are two callers is asked in two_gaps.py."""
+How many sets of gaps there are, and whether they sound at once, is asked in gap_sets.py."""
 import csv
 import datetime
 import sys
@@ -19,7 +19,7 @@ import warmth
 def by_night(v, night): return np.array([v[night == n].mean() for n in np.unique(night)])
 
 
-UPPER = 0.02         # where this look parts the two groups of gaps
+UPPER = 0.02         # where this look parts the longer gaps from the others
 
 
 def cut(s, k): return {n: np.asarray(v)[k] for n, v in s.items()}
@@ -80,6 +80,8 @@ if __name__ == "__main__":
     for tag, k in ((f"before {name(best)}", n < best), ("from then on", n >= best)): say(f"change {tag}", cut(s, k), c[k]); say("  inside one night", cut(s, k), (c - mean(c))[k], (s["gap"] - mean(s["gap"]))[k])
     print("pieces by how far they lie from the foretold line, %\n  " + " " * 24 + " ".join(f"{b:+4d}" for b in range(-5, 9)))
     for a, b in ((0, best), (best, best + 1), (best + 2, best + 9), (best + 9, m)): h = np.bincount(np.clip(np.round(100 * e[(n >= a) & (n < b)]).astype(int) + 5, 0, 13), minlength=14); print(f"  {name(a) + ' to ' + name(b - 1):24s}" + " ".join(f"{x:4d}" for x in h))
-    up = e > UPPER; print(f"two groups: {(~up).sum()} pieces lie up to {100 * UPPER:.0f}% above the line, {100 * np.median(e[~up]):+.1f}% in the middle, {up.sum()} above that, {100 * np.median(e[up]):+.1f}% in the middle. Nights with at least 2 pieces of each: {sum(min(up[n == i].sum(), (~up)[n == i].sum()) > 1 for i in np.unique(n))}")
-    for tag, q in (("spring of 2019, the same spot", f.SAME), ("spring of 2020, 4 km away", "VAC2019-510")):
-        old = f.table(f.OUT / "known-pieces.csv", q); w = 100 * (old["gap"] - line - f.SLOPE * (np.interp(old["t"], *after.water(f.OUT)[q]) - f.WARM)); print(f"  {tag}, 10/25/50/75/90% of {len(w)} pieces: " + " ".join(f"{x:+.1f}" for x in np.percentile(w, (10, 25, 50, 75, 90))))
+    up = e > UPPER; print("the warm end and the cold end, 1 to 26 July: recordings more than 2% above the line " + ", ".join(f"{(up & k).sum()} of {k.sum()} {w}" for w, k in (("below 11.75 degrees", (n < best) & (c < 11.75)), ("from 11.75 to 12.75", (n < best) & (c >= 11.75) & (c < 12.75)), ("above", (n < best) & (c >= 12.75)))))
+    X = warmth.season(s); d = c - f.WARM; both = np.c_[X, up]; b1, e1 = f.slope(s["gap"], c, both, n); print(f"those above 2% and the others each at its own level, hour and date taken out: {after.text(b1, e1)}"); print("  the warm and the cold half in the same way: " + ", ".join(after.text(*f.slope(s["gap"][k], c[k], both[k], n[k])) for k in (warm, ~warm))); bend, eb = f.slope(s["gap"], (c - c.mean()) ** 2, np.c_[X, d], n); print(f"does the line bend? Square of the temperature beside the line: {100 * bend:+.1f}% per degree squared ({100 * (bend - eb):+.1f} to {100 * (bend + eb):+.1f})")
+    old = f.table(f.OUT / "known-pieces.csv", f.SAME); w = np.interp(old["t"], *after.water(f.OUT)[f.SAME]); known = old["gap"] - f.SLOPE * (w - f.WARM); new = s["gap"] - f.SLOPE * d
+    print(f"the plan takes the spring's level over recordings and the summer's over nights. Both over nights: {100 * (by_night(new, n).mean() - by_night(known, old['night']).mean()):+.2f}%, both over recordings: {100 * (new.mean() - known.mean()):+.2f}%")
+    first, second = ({r["recording"]: (int(r["double"]), max(int(r["row"]), 1), float(r["gap"] or 0)) for r in csv.DictReader(open(f.OUT / k))} for k in ("new-pieces.csv", "new-pieces-second.csv")); print(f"the table of the second program: {len(second)} recordings, {sum(first[r] != second[r] for r in first)} with another number of double pulses, row or gap (a row of 0 or 1 click is the same)")

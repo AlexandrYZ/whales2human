@@ -1,0 +1,35 @@
+summer 2018: 1909 rows of 8 clicks or more in 744 of 771 recordings, 28223 clicks
+  rows of 20 clicks or more: 338, they last 52 s in the middle, the longest 237 s, and the gap scatters by 0.4% inside a row
+how many sets? Lines with one slope for all. Weeks left out: log likelihood of each week by the lines of the others, higher is better
+  1: weeks left out -5404, -4.9% per degree, scatter 3.8%, gaps at 11 degrees 4.39 ms (100%)
+  2: weeks left out -4844, -4.8% per degree, scatter 1.4%, gaps at 11 degrees 4.26 ms (58%), 4.58 ms (42%)
+  3: weeks left out -4684, -5.0% per degree, scatter 1.0%, gaps at 11 degrees 4.25 ms (52%), 4.42 ms (11%), 4.60 ms (37%)
+  4: weeks left out -4641, -5.1% per degree, scatter 0.9%, gaps at 11 degrees 4.26 ms (51%), 4.43 ms (11%), 4.60 ms (37%), 4.84 ms (1%)
+  5: weeks left out -4570, -5.1% per degree, scatter 0.8%, gaps at 11 degrees 4.26 ms (51%), 4.41 ms (9%), 4.53 ms (9%), 4.61 ms (30%), 4.85 ms (1%)
+  6: weeks left out -4545, -5.1% per degree, scatter 0.7%, gaps at 11 degrees 4.16 ms (1%), 4.26 ms (50%), 4.41 ms (9%), 4.53 ms (10%), 4.62 ms (29%), 4.85 ms (1%)
+three sets, each with its own slope, weeks drawn again 200 times: -5.1% (-5.3 to -4.8), -6.4% (-6.8 to -4.8), -5.0% (-5.5 to -4.6)
+  they lie 3.9 and 3.9% apart, the outer two 7.8%
+  each set at its own level, hour and date taken out: -5.12% per degree (-5.30 to -4.93)
+clicks in rows by how far the row lies from the foretold line, % (lower end of each half)
+                      -6.0 -5.5 -5.0 -4.5 -4.0 -3.5 -3.0 -2.5 -2.0 -1.5 -1.0 -0.5  0.0  0.5  1.0  1.5  2.0  2.5  3.0  3.5  4.0  4.5  5.0  5.5  6.0  6.5  7.0  7.5
+  1 to 20 July           8   62   59  187  369  646 1951 3163 2588 1337  307  114   94  133    8    0   10   12   13   37  169  498  982  684  158   57   23    0
+  21 to 24 July          0    8    0  176  370  677 1003  319  109   11    9   26  195  581  488  185   42   37   10   53   84  164  288   86   11   16    0    0
+  25 July to 4 August   34    9   16   10  127   93  532  347  160   95   96   52   23   79   88   12    0    9   83   80  149  167  263  256   98   86   29    0
+  5 to 31 August        12    9   61   85  143  202  288  253  125  165   20    0   12    0   41   44  110  203  347  632  566  582  487  627  762  450  129   81
+the envelope alone: distance of the first and of the third set from the middle one, %
+  1200 to 3700 Hz: -3.5 and +5.2. Weeks left out with 1, 2, 3 sets of these gaps: -5602, -5117, -5110
+  1200 to 2400 Hz: -2.8 and +4.7. Weeks left out with 1, 2, 3 sets of these gaps: -5611, -5563, -5516
+  2400 to 3700 Hz: -5.1 and +5.3. Weeks left out with 1, 2, 3 sets of these gaps: -6123, -5956, -5927
+two rows with gaps 2.5% or more apart at once for 15 s or more: in 64 of 771 recordings, on 25 nights. With the gaps dealt out anew among the clicks of each recording: 0.1, at most 1 in 20 tries. Three at once: 1 (20180812T052044Z)
+  two rows at once with gaps less than 1% apart: in 25 recordings on 17 nights. So one set can hold more than one caller
+  an echo would come at one delay. The best delay (30 ms wide) holds 177 of 881 clicks, by chance 154 (95% up to 162)
+  do the steps of the two rows change together? Correlation +0.04 over 382 steps. If one caller clicked twice in each round, the same count gives +0.55
+the springs, from the recordings opened for T-3654
+  spring 2019, the same spot: 1243 rows
+    1: weeks left out -3299, 4.37 ms (100%)
+    2: weeks left out -3294, 4.25 ms (48%), 4.47 ms (52%)
+    3: weeks left out -3287, 4.11 ms (7%), 4.28 ms (49%), 4.50 ms (44%)
+  spring 2020, 4 km away: 1197 rows
+    1: weeks left out -3672, 4.49 ms (100%)
+    2: weeks left out -3677, 4.49 ms (100%), 5.89 ms (0%)
+    3: weeks left out -3690, 4.34 ms (49%), 4.63 ms (50%), 5.88 ms (0%)

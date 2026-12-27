@@ -30,6 +30,9 @@ pieces by how far they lie from the foretold line, %
   27 July to 27 July         0    0    0    0    0    0    1    0    0    4    7    2    0    0
   29 July to 4 August        0    0    2    7    7    3    1    4    6    9   13    7    3    0
   5 August to 31 August      0    1    2    4   12    5    4    5   32   71   66   41    8    3
-two groups: 413 pieces lie up to 2% above the line, -1.6% in the middle, 358 above that, +4.6% in the middle. Nights with at least 2 pieces of each: 28
-  spring of 2019, the same spot, 10/25/50/75/90% of 141 pieces: -2.0 -0.8 +0.1 +1.2 +2.5
-  spring of 2020, 4 km away, 10/25/50/75/90% of 151 pieces: -0.5 +1.5 +3.4 +6.0 +10.1
+the warm end and the cold end, 1 to 26 July: recordings more than 2% above the line 5 of 145 below 11.75 degrees, 32 of 228 from 11.75 to 12.75, 41 of 65 above
+those above 2% and the others each at its own level, hour and date taken out: -4.73% per degree (-5.17 to -4.30)
+  the warm and the cold half in the same way: -3.71% per degree (-4.05 to -3.38), -5.46% per degree (-5.67 to -5.25)
+does the line bend? Square of the temperature beside the line: +1.2% per degree squared (+0.6 to +1.9)
+the plan takes the spring's level over recordings and the summer's over nights. Both over nights: +1.88%, both over recordings: +1.48%
+the table of the second program: 1682 recordings, 0 with another number of double pulses, row or gap (a row of 0 or 1 click is the same)
