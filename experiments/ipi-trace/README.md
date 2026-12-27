@@ -90,3 +90,10 @@ git diff --exit-code -- experiments/ipi-trace
 The [independent replay](ind.md) reproduced the primary comparisons
 and omissions. A separate distance-matrix check reproduced all counts
 with and without target deletion across all five held dates.
+
+## What if timing already narrows the search?
+
+[Three-click search](prefix.md) left 451 ambiguous queries. Timing
+and pulse spacing agreed 214 times. Removing the linked candidate
+still gave 206 agreements, close to the 206.74 expected by shuffling.
+All 13 timing errors rescued by pulse spacing came from one date.
