@@ -46,7 +46,7 @@ def get_icis(row: dict, m: int) -> list[float] | None:
     return out
 
 
-def get_ipis(row: dict, nc: int) -> tuple[float | None, float | None]:
+def get_ipis(row: dict, nc: int, max_ipi: float | None = None, min_ipi: float = 0.0) -> tuple[float | None, float | None]:
     vals = []
     ipi1 = None
     for k in range(1, min(nc, 40) + 1):
@@ -57,14 +57,14 @@ def get_ipis(row: dict, nc: int) -> tuple[float | None, float | None]:
             x = float(v)
         except ValueError:
             continue
-        if math.isfinite(x) and x > 0.0:
+        if math.isfinite(x) and x > min_ipi and (max_ipi is None or x < max_ipi):
             vals.append(x)
             if k == 1:
                 ipi1 = x
     return ((sum(vals) / len(vals)) if vals else None), ipi1
 
 
-def load_s19a(data_dir: Path) -> list[tuple[str, str, str, int, list[float], float, float | None]]:
+def load_s19a(data_dir: Path, max_ipi: float | None = None, min_ipi: float = 0.0) -> list[tuple[str, str, str, int, list[float], float, float | None]]:
     n2d: dict[str, str] = {}
     with (data_dir / "DominicaCodas.csv").open("r", encoding="utf-8-sig", errors="replace", newline="") as f:
         for r in csv.DictReader(f):
@@ -94,7 +94,7 @@ def load_s19a(data_dir: Path) -> list[tuple[str, str, str, int, list[float], flo
             ic = get_icis(r, m)
             if not ic:
                 continue
-            mipi, ipi1 = get_ipis(r, nc)
+            mipi, ipi1 = get_ipis(r, nc, max_ipi=max_ipi, min_ipi=min_ipi)
             if mipi is None:
                 continue
             dt = n2d.get(cn)
@@ -207,22 +207,27 @@ def main() -> int:
     args = ap.parse_args()
 
     scored = json.loads(args.score_json.read_text(encoding="utf-8"))
-    rows = load_s19a(args.data_dir)
+    panels = [
+        ("results", load_s19a(args.data_dir)),
+        ("results_no_65535", load_s19a(args.data_dir, max_ipi=65535.0)),
+        ("results_2_to_9ms", load_s19a(args.data_dir, min_ipi=2.0, max_ipi=9.000001)),
+    ]
     max_diff = 0.0
-    for spec in ["P1", "G1", "G2", "G3", "G4"]:
-        days, tags, cells, codas, mean_stat, p_day, pos_days = eval_spec(rows, spec)
-        ref = scored["results"][spec]
-        assert days == ref["days"], (spec, days, ref["days"])
-        assert tags == ref["tags"], (spec, tags, ref["tags"])
-        assert cells == ref["cells"], (spec, cells, ref["cells"])
-        assert codas == ref["codas"], (spec, codas, ref["codas"])
-        assert pos_days == ref["pos_days"], (spec, pos_days, ref["pos_days"])
-        if mean_stat is None:
-            assert ref["mean_stat"] is None
-        else:
-            diff = max(abs(mean_stat - ref["mean_stat"]), abs(p_day - ref["p_day"]))
-            max_diff = max(max_diff, diff)
-            assert diff < 1e-9, (spec, mean_stat, ref["mean_stat"], p_day, ref["p_day"])
+    for key, rows in panels:
+        for spec in ["P1", "G1", "G2", "G3", "G4"]:
+            days, tags, cells, codas, mean_stat, p_day, pos_days = eval_spec(rows, spec)
+            ref = scored[key][spec]
+            assert days == ref["days"], (key, spec, days, ref["days"])
+            assert tags == ref["tags"], (key, spec, tags, ref["tags"])
+            assert cells == ref["cells"], (key, spec, cells, ref["cells"])
+            assert codas == ref["codas"], (key, spec, codas, ref["codas"])
+            assert pos_days == ref["pos_days"], (key, spec, pos_days, ref["pos_days"])
+            if mean_stat is None:
+                assert ref["mean_stat"] is None
+            else:
+                diff = max(abs(mean_stat - ref["mean_stat"]), abs(p_day - ref["p_day"]))
+                max_diff = max(max_diff, diff)
+                assert diff < 1e-9, (key, spec, mean_stat, ref["mean_stat"], p_day, ref["p_day"])
     print(f"CHECK_PASS max_diff={max_diff:.3e}")
     return 0
 

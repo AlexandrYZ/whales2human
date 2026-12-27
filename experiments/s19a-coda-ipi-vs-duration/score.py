@@ -68,7 +68,7 @@ def extract_icis(row: dict, m: int) -> list[float] | None:
     return out
 
 
-def extract_ipis(row: dict, n_clicks: int) -> tuple[float | None, float | None]:
+def extract_ipis(row: dict, n_clicks: int, max_ipi: float | None = None, min_ipi: float = 0.0) -> tuple[float | None, float | None]:
     vals = []
     ipi1 = None
     for k in range(1, min(n_clicks, 40) + 1):
@@ -79,7 +79,7 @@ def extract_ipis(row: dict, n_clicks: int) -> tuple[float | None, float | None]:
             x = float(v)
         except ValueError:
             continue
-        if math.isfinite(x) and x > 0.0:
+        if math.isfinite(x) and x > min_ipi and (max_ipi is None or x < max_ipi):
             vals.append(x)
             if k == 1:
                 ipi1 = x
@@ -87,7 +87,7 @@ def extract_ipis(row: dict, n_clicks: int) -> tuple[float | None, float | None]:
     return mean_ipi, ipi1
 
 
-def load_s19a(data_dir: Path) -> list[tuple[str, str, str, int, list[float], float, float | None]]:
+def load_s19a(data_dir: Path, max_ipi: float | None = None, min_ipi: float = 0.0) -> list[tuple[str, str, str, int, list[float], float, float | None]]:
     n2d: dict[str, str] = {}
     with (data_dir / "DominicaCodas.csv").open("r", encoding="utf-8-sig", errors="replace", newline="") as f:
         for r in csv.DictReader(f):
@@ -119,7 +119,7 @@ def load_s19a(data_dir: Path) -> list[tuple[str, str, str, int, list[float], flo
             ic = extract_icis(r, m)
             if not ic:
                 continue
-            mean_ipi, ipi1 = extract_ipis(r, nc)
+            mean_ipi, ipi1 = extract_ipis(r, nc, max_ipi=max_ipi, min_ipi=min_ipi)
             if mean_ipi is None:
                 continue
             dt = n2d.get(cn)
@@ -293,10 +293,20 @@ def main() -> int:
             raise ValueError(f"SHA256 mismatch for {fname}: got {got}, expected {expected}")
 
     rows = load_s19a(args.data_dir)
+    rows_no_65535 = load_s19a(args.data_dir, max_ipi=65535.0)
+    rows_2_to_9 = load_s19a(args.data_dir, min_ipi=2.0, max_ipi=9.000001)
     specs = ["P1", "G1", "G2", "G3", "G4"]
-    out: dict = {"seed": SEED, "focal_ipi_codas": len(rows), "results": {}}
+    out: dict = {
+        "seed": SEED,
+        "focal_ipi_codas": len(rows),
+        "results": {},
+        "results_no_65535": {},
+        "results_2_to_9ms": {},
+    }
     for idx, spec in enumerate(specs):
         out["results"][spec] = evaluate_spec(rows, spec, SEED + idx * 100)
+        out["results_no_65535"][spec] = evaluate_spec(rows_no_65535, spec, SEED + idx * 100)
+        out["results_2_to_9ms"][spec] = evaluate_spec(rows_2_to_9, spec, SEED + idx * 100)
 
     p1 = out["results"]["P1"]
     gate = [out["results"][s] for s in ("P1", "G2", "G3", "G4")]

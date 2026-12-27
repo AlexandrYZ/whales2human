@@ -1,29 +1,31 @@
-# T-3635 · Click inter-pulse interval (`IPI`) shows no detectable coupling to coda duration within single-wearer `S19A` cells (`13` days, `19` tags)
+# T-3635 · Click inter-pulse interval (`IPI`) shows no common-direction coupling to coda duration across days in single-wearer `S19A` cells (`13` days, `19` tags)
 
-- **Verdict:** `NOT_SUPPORTED` (Stage 2; no tempo–IPI coupling shown, consistent with `IPI` acting as a tempo-invariant anatomical marker; zero listener claim; reused recordings)
+- **Verdict:** `NOT_SUPPORTED` (Stage 2; no common direction across days; links inside single cells exist in both directions and are far below `1%` for a `10%` duration change; zero listener claim; reused recordings)
 - **PR:** [#3635](https://github.com/DenisSergeevitch/whales2human/pull/3635)
 - **Frozen plan:** [`experiments/s19a-coda-ipi-vs-duration/plan.md`](../../experiments/s19a-coda-ipi-vs-duration/plan.md) (committed in `90d13248c` before scoring)
-- **Scorer & independent verifier:** [`score.py`](../../experiments/s19a-coda-ipi-vs-duration/score.py) · [`check.py`](../../experiments/s19a-coda-ipi-vs-duration/check.py) (pure Python stdlib, max diff `7.105e-15`)
-- **Datasets:** Reused `S19A` (`S19A.csv`, `Focal in {"1", "1.0"}`, `1,312` deduplicated focal codas with valid positive `IPI`, cross-tag duplicates within `(date, m)` at `<= 0.002 s` excluded on both copies) with recording dates resolved via `S01` (`DominicaCodas.csv` opened with `encoding="utf-8-sig"`); credits Sharma et al. and the Dominica Sperm Whale Project.
+- **Scorer & independent verifier:** [`score.py`](../../experiments/s19a-coda-ipi-vs-duration/score.py) · [`check.py`](../../experiments/s19a-coda-ipi-vs-duration/check.py) (pure Python stdlib, max diff `7.105e-15` across both the literal planned run and the `65535`-excluded / `2–9 ms` checks)
+- **Datasets:** Reused `S19A` (`S19A.csv`, `Focal in {"1", "1.0"}`, `1,312` deduplicated focal codas with positive `IPI`, cross-tag duplicates within `(date, m)` at `<= 0.002 s` excluded on both copies; credits Maor Assayag, Shane Gero, Orr Paradise, and Roee Diamant) with recording dates resolved via `S01` (`DominicaCodas.csv` opened with `encoding="utf-8-sig"`; credits Sharma et al., Gero et al., and the Dominica Sperm Whale Project).
 
 ## Plain-language summary
 
-Within a single whale's repeated renditions of the same coda type on the same day (`(date, Tag, guy_coda_type, m)`, `n >= 10` codas), does click inter-pulse interval (`mean_IPI`, the acoustic head-length proxy used in `T-2641`) shift systematically with coda duration (`ln(Duration)`)? **No (`NOT_SUPPORTED`).** Across `13` recording days (`19` tags, `28` cells, `1,048` focal codas), within-cell Spearman `rho(ln(Duration), mean_IPI)` averages **`+0.0441`** (`8/13` days positive, exact two-sided `p_day = 0.6860`, 95% CI `[-0.1551, +0.2433]`). Every pre-registered guard is likewise null: `even` codas (`G1`, `7` d: `+0.1067`, `p = 0.5000`), `min(ICI) > 50 ms` (`G2`, `13` d: `+0.0404`, `p = 0.7109`), first-click `IPI1` only (`G3`, `13` d: `+0.0910`, `p = 0.3955`), and OLS slope (`G4`: `+12.03 ms`, `p = 0.8066`). No tempo–IPI coupling was shown, consistent with `IPI` behaving as a tempo-invariant anatomical ruler within single-wearer codas.
+Within a single whale's repeated renditions of the same coda type on the same day (`(date, Tag, guy_coda_type, m)`, `n >= 10` codas), does click inter-pulse interval (`mean_IPI`, the acoustic head-length proxy used in `T-2641`) shift in a common direction with coda duration (`ln(Duration)`)? **No (`NOT_SUPPORTED`).** Under the literal planned run (`IPI > 0`, `13` recording days, `19` tags, `28` cells, `1,048` focal codas), within-cell Spearman `rho(ln(Duration), mean_IPI)` averages **`+0.0441`** (`8/13` days positive, exact two-sided `p_day = 0.6860`, 95% CI `[-0.1551, +0.2433]`), and all pre-registered guards are null.
 
-## Observed results vs. pre-registered guards
+**Missing-value filler code `65535` & physical interpretation (added after review by `@crimeacs` and `@DenisSergeevitch`):** `S19A.csv` stores `65535` as a missing-value filler code in `IPI1`–`IPI40` (`110` rows across roles; in our scored focal cells, line `2245` in `sw090a` `1+1+3` has `IPI1 = 65535` alongside four `~3.4 ms` intervals, inflating that coda's literal `mean_IPI` to `13,109.71 ms` and distorting the literal `G4` OLS slope to `+12.0257 ms`). Excluding `65535` in both `score.py` and `check.py` leaves the primary rank result unchanged (**`P1 = +0.0438`**, `p_day = 0.6875`, `G3` `1,047` codas `+0.0909`, `p = 0.3955`) while correcting `G4` to a physically meaningful **`-0.5876 ms`** per log-duration unit (`p_day = 0.3538`, 95% CI `[-1.7521, +0.1328]`; restricting to `2–9 ms` gives `P1 = +0.1038`, `p = 0.3425`, `G4 = -0.4378 ms`, `p = 0.7480`). Moreover, `@crimeacs`'s exploratory within-cell check shows that the near-zero day mean masks opposite-sign correlations inside individual cells (`9/28` cells at `p < 0.05`: `6` up, `3` down, e.g., `sw085a` `1+1+3` `+0.57` vs. `sw061b` `1+1+3` `-0.24`, much of which tracks slow within-recording drift), with magnitude far below `1%` (`~0.1–0.2%`) for a `10%` change in coda duration. Thus, rather than claiming `IPI` is strictly "tempo-invariant," the data show **no common direction across days; links inside single cells exist in both directions and are far below `1%` for a `10%` duration change**.
 
-| Spec | Metric | Days | Tags | Cells | Codas | `mean_stat` | Exact `p_day` | Pos days | 95% day-boot CI |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1` (`mean_IPI`, all types)** | Spearman `rho` | 13 | 19 | 28 | 1,048 | `+0.0441` | `0.6860` | `8/13` | `[-0.1551, +0.2433]` |
-| **`G1` (`even` codas subset)** | Spearman `rho` | 7 | 9 | 10 | 225 | `+0.1067` | `0.5000` | `5/7` | `[-0.0937, +0.3483]` |
-| **`G2` (`min(ICI) > 50 ms`)** | Spearman `rho` | 13 | 19 | 27 | 1,036 | `+0.0404` | `0.7109` | `8/13` | `[-0.1573, +0.2487]` |
-| **`G3` (`IPI1` first click only)** | Spearman `rho` | 13 | 19 | 28 | 1,048 | `+0.0910` | `0.3955` | `7/13` | `[-0.0912, +0.2921]` |
-| **`G4` (OLS `mean_IPI ~ ln(Dur)`)** | Slope (ms) | 13 | 19 | 28 | 1,048 | `+12.0257` | `0.8066` | `8/13` | `[-1.5193, +37.7852]` |
+## Observed results: literal planned run vs. valid-interval checks (`65535` excluded & `2–9 ms`)
+
+| Spec | Metric | Units (d / tags / cells) | Literal planned (`IPI > 0`) | Valid intervals (`65535` excluded) | Physical range (`2–9 ms`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`P1` (`mean_IPI`, all types)** | Spearman `rho` | 13 / 19 / 28 | `+0.0441` (`p = 0.6860`, `1,048` codas) | **`+0.0438`** (`p = 0.6875`, `1,048` codas, CI `[-0.1551, +0.2430]`) | `+0.1038` (`p = 0.3425`, `1,039` codas) |
+| **`G1` (`even` codas subset)** | Spearman `rho` | 7 / 9 / 10 | `+0.1067` (`p = 0.5000`, `225` codas) | `+0.1067` (`p = 0.5000`, `225` codas) | `+0.1445` (`p = 0.2344`, `224` codas) |
+| **`G2` (`min(ICI) > 50 ms`)** | Spearman `rho` | 13 / 19 / 27 | `+0.0404` (`p = 0.7109`, `1,036` codas) | `+0.0402` (`p = 0.7126`, `1,036` codas) | `+0.1002` (`p = 0.3586`, `1,027` codas) |
+| **`G3` (`IPI1` first click only)** | Spearman `rho` | 13 / 19 / 28 | `+0.0910` (`p = 0.3955`, `1,048` codas) | `+0.0909` (`p = 0.3955`, `1,047` codas) | `+0.1316` (`p = 0.2246`, `1,030` codas) |
+| **`G4` (OLS `mean_IPI ~ ln(Dur)`)** | Slope (ms) | 13 / 19 / 28 | `+12.0257` (`p = 0.8066`, distorted by `65535`) | **`-0.5876`** (`p = 0.3538`, `7/13` pos, CI `[-1.7521, +0.1328]`) | `-0.4378` (`p = 0.7480`, `1,039` codas) |
 
 ## Strongest limitation & next decisive test
 
-- **Strongest limitation:** `S19A` provides only `13` qualifying focal recording days (`28` cells) from Dominica, so the 95% CI `[-0.16, +0.24]` cannot rule out weak tempo–IPI coupling (`|rho| < 0.20`), and off-axis tag-to-head geometry can add IPI measurement noise.
-- **Next decisive test:** Measure on-axis raw-audio click IPIs across rapid vs. slow codas on calibrated multi-hydrophone array recordings (`>= 30` encounters) to tighten the upper bound on any tempo-dependent IPI drift.
+- **Strongest limitation:** `S19A` provides only `13` qualifying focal recording days (`28` cells) from Dominica, within-cell correlations exist in both directions (partly driven by slow recording drift), and `IPI1`–`IPI40` contain the `65535` missing-value code (now documented in `SOURCES.md` `S19A` "Before use").
+- **Next decisive test:** Measure on-axis raw-audio click IPIs across rapid vs. slow codas on calibrated multi-hydrophone array recordings (`>= 30` encounters), detrending slow within-encounter drift and filtering missing-value codes a priori.
 
 ## Reproduction
 
