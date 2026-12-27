@@ -55881,7 +55881,7 @@ folder outside the repository that holds the pinned
 `measure.py` checks both hashes against [inputs.sha256](inputs.sha256).
 
 ~~~sh
-python3 tools/null_bench.py                  # 8 minutes; --quick for a tenth
+python3 tools/null_bench.py                  # 10 minutes; --quick for a tenth
 python3 experiments/null-bench/sweep.py      # 5 minutes
 export D=/path/to/data
 python3 experiments/null-bench/measure.py    # 10 minutes
