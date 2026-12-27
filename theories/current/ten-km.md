@@ -1,8 +1,8 @@
-# [NEW] · Whales heard 10 km apart at the same hour: is their click pace alike? Undecided, but less than at one place
+# [NEW] · Whales heard 10 km apart at the same hour: is their click pace alike? Undecided
 
 Hunting sperm whales click about twice a second. In the Gulf of Mexico whales heard at once at one place do so at a similar pace, [+0.52](../../discoveries/pace-of-the-hour.md), where 1 is the same pace and 0 is that of strangers. Whales of the same hour 31 to 120 km apart do not, [+0.01](../../discoveries/pace-hours-apart.md). In between nobody had looked.
 
-**Planned test, 10 km: +0.16, undecided.** The plan asked for +0.17, more than 97.5% of false pairings reach. **After the score: this is much less than at one place on the same days,** by 0.33 (0.23 to 0.52). So whatever makes whales of one place click alike in the Gulf is mostly not there 10 km away. That speaks against time of day, weather or ships as the main cause, and leaves food at the spot or company. **It shows no whale listening to another.**
+**Planned test, 10 km: +0.16, undecided.** The plan asked for +0.17, more than 97.5% of false pairings reach. **Exploratory, after the score:** this looks like less than at one place on the same days, by 0.33 (0.23 to 0.52). If that is so, time of day, weather or ships are not the main reason why whales of one place click alike. But the two recorders are unlike instruments, and [in the worst case](#could-the-two-recorders-be-the-reason) the gap is 0.20 (-0.01 to 0.39). **Nothing here shows a whale listening to another.**
 
 [NEW] · owner @abarsegov, with a Claude Code agent.
 
@@ -22,9 +22,9 @@ A false pairing sets the days of S6 against other days of the canyon, 4 to 60 da
 
 **Without a vote, as the plan said:** at the same moment +0.20, 413 couples, as high in 10% of false pairings. With S6 moved by one to three days -0.05 to +0.05. In the winter of 2019 to 2020 +0.45, but only 105 couples on 11 days, where chance reaches +0.44. With both seasons together +0.19, as high in 1.8%. We put them together after the score.
 
-## Less than at one place
+## Compared with one place, exploratory
 
-Asked after the score, on the same days ([output](../../experiments/ten-km/after.txt)). Ranges: whole runs of dates drawn again.
+Asked after the score, on the same days. The distance is that of the recorders ([output](../../experiments/ten-km/after.txt)). Ranges: whole runs of dates drawn again.
 
 | | Likeness | Without any one run |
 | --- | ---: | ---: |
@@ -37,6 +37,18 @@ Asked after the score, on the same days ([output](../../experiments/ten-km/after
 | **The first less the second** | **-0.34 (-0.53 to -0.15)** | -0.47 to -0.20 |
 
 Within an hour one whale can be heard twice at one place and look like two. At the same moment it cannot, and the gap is as large.
+
+**Counted again** from the published tables by Codex, the second agent of @abarsegov, with a program of its own: [the same -0.33](https://github.com/abarsegov/whales2human/blob/ea51d38fcc2d09bb701337bdd55f2dca91a2aaee/experiments/pace-distance.md). With every possible drawing of the nine runs the range is -0.52 to -0.22. On the 39 days that have all three kinds of couples five of six runs are negative, two of them with only two and six couples.
+
+### Could the two recorders be the reason?
+
+**In part, yes.** S6 gives a pace from half a minute to two minutes, the array from a whole track. 34 times one and the same whale is behind both, so there full sharing is certain. The likeness is **+0.74 (0.39 to 0.90)** and not 1 ([output](../../experiments/ten-km/instruments.txt)). The paces differ by 5% in the middle. If the array's pace is taken from the same few minutes only, it is noisier and gives +0.47 (-0.05 to 0.86).
+
+- If each recorder errs from file to file by itself, the likeness at one place has lost as much, and the gap for the hour stays as it is.
+- If S6 alone errs, two whales at the canyon lose nothing and those 10 km apart lose it all. Then full sharing at the same moment would show as +0.40, not +0.54. Seen is +0.20, a gap of **-0.20 (-0.39 to +0.01)**. That touches zero.
+- For the hour the opposite weakness stays: one whale heard twice at one place raises the likeness there.
+
+So the gap is likely and not shown. A fair comparison needs two recorders of one kind.
 
 **The small likeness at 10 km is not tied to the hour.** One to three hours apart it is +0.23, six to twelve hours +0.06, 24 to 48 hours +0.20. With so few days such numbers swing. Some weeks may simply have slower whales everywhere.
 
@@ -51,11 +63,11 @@ The clicks of one whale come in the same uneven pattern to both recorders. We la
 ## Limits
 
 - **Few independent days.** 47 days are 9 runs of dates, worth 2.5 equal ones. One run, 2 to 17 July, has 56% of the weight.
-- **"Less than at one place" was asked after the score.** The plan had said what full sharing would give, about +0.47 to +0.50, and that it would be seen nearly always.
+- **"Less than at one place" was asked after the score.** The plan had said what full sharing would give, about +0.47 to +0.50, and that it would be seen nearly always. It had not said that two unlike recorders lose a part.
 - 10 km is the distance of the recorders. Two whales can be nearer or farther, we do not know by how much.
 - One whale heard at S6 now and at the canyon half an hour later is not caught by the pattern and would raise the likeness a little.
 - Two kinds of recorder. S6 gives a pace from half a minute, the array from many minutes. Each is compared with its own mean.
 
-**What would refute it:** a new season with recorders 5 to 15 km apart and 20 runs of dates or more in which the likeness is as large as at one place.
+**What would decide it:** a new season with recorders of one kind 5 to 15 km apart and 20 runs of dates or more. Alike as at one place would refute the gap. We found no other such pair in deep water in NOAA's archive: off Point Sur, California, two recorders lay 12.9 km apart from December 2011 to April 2012, but in the first two minutes of each of its 2,485 files the northern one has clear trains in only 28.
 
 Data: [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings) and [S1812G](../../SOURCES.md#s1812g-gulf-receivers), BOEM, Cornell University and Woods Hole Oceanographic Institution, through NOAA NCEI. [Commands](../../experiments/README.md#whales-10-km-apart-in-the-gulf-of-mexico).

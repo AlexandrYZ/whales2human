@@ -42915,6 +42915,7 @@ Expect identical pair rows. Fields give unit, IDs, first and last dates, length,
 cd experiments/ten-km
 python3 tenkm.py score     # the planned test. Expect LIKENESS +0.164 and UNDECIDED
 python3 after.py           # after the score. Expect 10 km less one place -0.33 and -0.34
+python3 instruments.py     # one whale at both recorders. Expect +0.74, and a worst case of -0.20 (-0.39 to +0.01)
 python3 figure.py
 ```
 
