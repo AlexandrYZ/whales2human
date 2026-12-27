@@ -969,6 +969,8 @@ per-call columns and the summary header for the aggregate rows.
 
 ## Watkins fourth-channel check
 
+[T-3461 · Different sources with identical arrival times](direct-worlds/README.md) · [Result](../theories/current/direct-worlds.md). Direct-path exclusions and exact geometric examples with the same receiver motion and emissions.
+
 [T-3138 · Fourth-channel timing on Watkins tapes](id-bandcopy-master.md) · [Open question](../theories/current/id-masterpeak.md)
 
 ## Blake Escarpment track coverage
@@ -1197,6 +1199,8 @@ each scenario is the earlier target. Training columns 2 and 3 refer
 to actual and cyclically shifted flags respectively.
 
 ## Vocal preferences
+
+[T-3462 · Can dependence alone change who goes next?](race-ranks/README.md) · [Result](../theories/current/race-ranks.md). The planned 64-bin fit missed by 0.185 points. A finer asymmetric law fits 98/262 and 323/544. Every symmetric law misses the joined rate by at least 9.25 points.
 
 [T-2736 · Returning callers](../theories/current/vocal-preferences.md) · [Plan](vocal-preferences/plan.md) · [Additional checks](vocal-preferences/checks.md)
 
