@@ -1,0 +1,27 @@
+115 calls of the wearers of 22 tags
+                                                    a hunt begins within 30 s after    | a hunt had ended within 30 s before
+the wearer's own calls                                20 of 106 = 18.9%  usual 1.6% |   2 of  88 = 2.3%  usual 1.3%
+  with no call of another whale within a minute        7 of  21 = 33.3%  usual 2.1% |   2 of  16 = 12.5%  usual 2.8%
+calls of other whales                                 12 of  97 = 12.4%  usual 1.5% |   1 of  86 = 1.2%  usual 1.1%
+  with no call of the wearer within a minute           2 of  22 =  9.1%  usual 1.3% |   1 of  21 = 4.8%  usual 1.6%
+
+dates with a hunt right after a call: 10 of 14 and at most 4 on one
+seconds from the call to the first steady 15 s, quartiles: [ 5.  8. 10.]
+
+104 calls out of silence with a depth, 27533 silent moments
+  above 100 m       sinking faster than 0.5 m/s   after a call   1 of   5, at silent moments   2.1%
+  above 100 m       not                           after a call   0 of  57, at silent moments   0.0%
+  100 to 200 m      sinking faster than 0.5 m/s   after a call  11 of  20, at silent moments  12.7%
+  100 to 200 m      not                           after a call   0 of   5, at silent moments   0.0%
+  200 m and deeper  sinking faster than 0.5 m/s   after a call   8 of  12, at silent moments  38.9%
+  200 m and deeper  not                           after a call   0 of   5, at silent moments   2.2%
+beside silent moments of the same depth within 15 m and the same sinking within 0.3 m/s: 99 calls, a hunt begins after 20, expected 4.8
+
+The 138 calls of the test exchanged for moments of these whales, 400 made-up studies each
+the wearer's own calls                      100% heard: seen 19.2%, usual 4.4%, more by 14.8%, in 9 of 10 studies 9.8% to 19.8% | the rule of Dominica holds here 99%, calls stand beside hunts, before or after we cannot tell 1%
+the wearer's own calls                       50% heard: seen  9.4%, usual 2.0%, more by  7.4%, in 9 of 10 studies 4.0% to 11.3% | the rule of Dominica holds here 87%, calls stand beside hunts, before or after we cannot tell 9%, it hangs on one encounter 2%, not shown for callers with pulses alone 2%, at most half the excess of Dominica 0%, the rule of Dominica holds here, with at most half the excess 0%
+the wearer's own calls                       25% heard: seen  4.7%, usual 0.9%, more by  3.8%, in 9 of 10 studies 1.3% to 6.4% | the rule of Dominica holds here 37%, calls stand beside hunts, before or after we cannot tell 29%, it hangs on one encounter 13%, at most half the excess of Dominica 8%, the rule of Dominica holds here, with at most half the excess 8%, not shown for callers with pulses alone 6%
+calls of other whales                        50% heard: seen  6.2%, usual 1.8%, more by  4.4%, in 9 of 10 studies 1.5% to 7.5% | the rule of Dominica holds here 56%, it hangs on one encounter 20%, at most half the excess of Dominica 13%, calls stand beside hunts, before or after we cannot tell 6%, not shown for callers with pulses alone 3%, the rule of Dominica holds here, with at most half the excess 2%, cannot tell 0%
+silent moments, same depth and sinking      100% heard: seen  4.4%, usual 3.1%, more by  1.3%, in 9 of 10 studies -1.3% to 4.2% | at most half the excess of Dominica 85%, it hangs on one encounter 8%, the rule of Dominica holds here 3%, cannot tell 3%, not shown for callers with pulses alone 0%
+silent moments, same depth and sinking       50% heard: seen  2.3%, usual 1.4%, more by  0.8%, in 9 of 10 studies -1.1% to 3.1% | at most half the excess of Dominica 85%, it hangs on one encounter 10%, the rule of Dominica holds here, with at most half the excess 2%, the rule of Dominica holds here 2%, not shown for callers with pulses alone 0%
+any silent moments                          100% heard: seen  1.7%, usual 1.2%, more by  0.5%, in 9 of 10 studies -1.0% to 2.2% | at most half the excess of Dominica 90%, it hangs on one encounter 8%, the rule of Dominica holds here, with at most half the excess 2%, not shown for callers with pulses alone 0%, calls stand beside hunts, before or after we cannot tell 0%

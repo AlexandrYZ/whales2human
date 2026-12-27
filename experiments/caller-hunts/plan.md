@@ -73,12 +73,12 @@ Angles are between directions in space, given by `bearing` and `height`. *a* is 
 | | Reading |
 | --- | --- |
 | Fewer than 60 calls out of silence, or fewer than 12 encounters with one | **too few calls** |
-| *p* > .05, and the interval ends below 8.7 points more than usual, half of what the tags show | **at most half as often as off Dominica** |
+| *p* > .05, and the interval ends below 8.7 points more than usual, half of what the tags show | **at most half the excess of Dominica** |
 | *p* > .05 otherwise | **cannot tell** |
 | *p* > .05 without the encounter that has most hunts | **it hangs on one encounter** |
 | *p* > .05 for callers with pulses alone | **not shown for callers with pulses alone** |
 | *p* > .05 for more begin than end | **calls stand beside hunts, before or after we cannot tell** |
-| None of these | **the rule of Dominica holds here,** with "at most half as often" if the interval ends below 8.7 points |
+| None of these | **the rule of Dominica holds here,** "with at most half the excess" if the interval ends below 8.7 points |
 
 The forecast fails unless the last line is reached. The page prints the share, the usual share and the interval beside every reading.
 
@@ -93,9 +93,9 @@ The forecast fails unless the last line is reached. The page prints the share, t
 - **Nothing there:** the calls were laid into other recordings as they are, up to 24 times each. After 1.0% of those out of silence a hunt began by accident, and 1.2% stood just after one.
 - **Something there:** 1,063 calls were laid 3 to 15 s before a hunt that does begin in those recordings. The rules find 96% of these hunts.
 
-400 made-up studies each (seed 2152), with all readings. All 5,200 could be scored. The smallest effect that matters here is one call in ten, half of what the tags show: below that a call would say little about the caller.
+400 made-up studies each (seed 2152), with all readings. None failed to be scored. The smallest effect that matters here is one call in ten, half of what the tags show: below that a call would say little about the caller.
 
-| Share of the calls laid just before a hunt | "The rule holds" | "At most half as often" | Another reading |
+| Share of the calls laid just before a hunt | "The rule holds" | "At most half the excess" | Another reading |
 | --- | ---: | ---: | ---: |
 | 0 | 0% | 98% | 2% |
 | 5%, a quarter of Dominica | 42% | 15% | 43% |
@@ -109,10 +109,26 @@ The forecast fails unless the last line is reached. The page prints the share, t
 
 The calls of one recording stay together when they are laid into another. The planted ones are spread evenly over the encounters: if only some groups of whales did it, more would be missed. [Rehearsed](rehearsal.txt) 200 times with every recording of a call exchanged for one without, the whole score never said that the rule holds, and *p* was .05 or less in 10.
 
+**The caller is simply there.** At other times often no whale lies in that direction, and then the usual share is low for that reason alone. So we also laid calls at silent moments of whales that hunt at another time of the same recording. After 18.3% of these calls a hunt begins within 30 s, and before 23.3% one had ended, though the call says nothing. But the moved calls see the same whale, so the usual share rises with the share seen. When a quarter, half, three quarters or all of the calls are made like this, "the rule holds" comes up in 0.2, 0, 0 and 0% of the studies. If all these calls lie somewhere before the whale's first hunt of the recording, it is 7.2, 8.5, 0.8 and 0%.
+
+**If whales there do as those off Dominica.** For [this table](laid.txt) each of the 138 calls was exchanged for a moment of a tagged whale, with what that whale did around it, cut to the length of the recording ([program](tags.py), last part).
+
+| The callers do as tagged whales at … | Heard by the recorder | A hunt begins | Usual | More by, in 9 of 10 studies | "The rule holds" |
+| --- | --- | ---: | ---: | ---: | ---: |
+| their own calls | all | 19.2% | 4.4% | 9.8 to 19.8 points | **99%** |
+| | half | 9.4% | 2.0% | 4.0 to 11.3 | **87%** |
+| | a quarter | 4.7% | 0.9% | 1.3 to 6.4 | 45% |
+| calls of others | half | 6.2% | 1.8% | 1.5 to 7.5 | 58% |
+| **silent moments of the same depth and sinking** | all | 4.4% | 3.1% | −1.3 to 4.2 | **3%** |
+| | half | 2.3% | 1.4% | −1.1 to 3.1 | 4% |
+| any silent moments | all | 1.7% | 1.2% | −1.0 to 2.2 | 2% |
+
+So depth and sinking alone seldom pass for the rule, because the moved calls lie on the same way down. Every call was drawn by itself. Real callers of one encounter share their mood, so the real chances are lower than in this table. **If the rule holds with an excess of 4.2 points or less, the same sentence says that depth and sinking alone reach as much in one study of twenty.**
+
 ## What no result can settle
 
-- **Caller or companion.** The recorder knows a direction, not a whale. The table above says that both begin to hunt after calls. What could tell them apart is the size of the whale: the time between the pulses inside a click, in the call and in the hunt ([T-3213](../../theories/current/blake-calls.md) has it for some calls). It needs the sound and will be tried on the hits only if the rule holds, as an exploratory step.
-- **The start of the dive.** Whales call before they part and go down, and then they hunt. Tags say that depth and sinking alone give a quarter of the effect. Here no depth is known. That the hunt begins within seconds, and the comparison with other minutes of the same recording, speak against a slow cause only.
+- **Caller or companion.** The recorder knows a direction, not a whale. On the tags both begin to hunt after calls. What could tell them apart is the size of the whale: the time between the pulses inside a click, in the call and in the hunt ([T-3213](../../theories/current/blake-calls.md) has it for some calls). It needs the sound and will be tried on the hits only if the rule holds, as an exploratory step.
+- **What else comes with a call.** Whales call before they part and go down, and then they hunt. The way down alone is no good rival ([see above](#what-could-this-study-detect)). But the call may mark the last moment together, or a companion may leave, and here neither depth nor company is known.
 - **The first clicks of a hunt taken for a call.** The click lists of 118 tagged whales hold no codas, and still the softest rule of the search finds 17 rows just before one of 1,636 hunts, and 14 just after one ([program](false_rows.py), [output](false_rows.txt)). 15 and 10 of them are from Norway. In the Azores, the Gulf of Mexico, off Dominica and Delaware it is 0 and 3 of 1,090 hunts. So such rows stand after a hunt about as often as before it, and the last reading but one is there for them.
 - **Heard is not made.** A whale that turns its beam to the recorder begins to be heard. If it did so just after calling, that would look like a hunt.
 - **Cause.** A coda and a hunt that follow each other may both come from a third thing, such as the companions leaving.
@@ -124,3 +140,4 @@ Whatever comes out, the page gets the output as it is. If the rule holds, a rule
 ## Changes before the score
 
 - 27 December 2026, 21:10 UTC: added the second count of the tags, what could tell the caller from a companion, and the smallest effect that matters. No rule, count or program of the test changed.
+- 27 December 2026, 21:20 UTC: the gate now also tries callers that are simply there, and callers that do as the tagged whales. Both use only recordings without a call and the tags. New is one duty: what the page says if the excess is 4.2 points or less. The reading "at most half as often" is now named "at most half the excess", which is how it has always been computed: a caller that is there anyway raises the share seen and the usual one alike. No rule, limit or count of the test changed.

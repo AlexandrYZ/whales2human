@@ -116,11 +116,11 @@ def judge(true, moved, group, rng):
 def reading(r, pulses):
     """The first that applies."""
     if r["silent"] < FEW[0] or r["encounters"] < FEW[1]: return "too few calls"
-    if r["p"] > LEVEL: return "at most half as often as off Dominica" if r["high"] < HALF else "cannot tell"
+    if r["p"] > LEVEL: return "at most half the excess of Dominica" if r["high"] < HALF else "cannot tell"
     if r["alone"] > LEVEL: return "it hangs on one encounter"
     if pulses["p"] > LEVEL: return "not shown for callers with pulses alone"
     if r["more"] > LEVEL: return "calls stand beside hunts, before or after we cannot tell"
-    return "the rule of Dominica holds here" + (", at most half as often" if r["high"] < HALF else "")
+    return "the rule of Dominica holds here" + (", with at most half the excess" if r["high"] < HALF else "")
 
 
 def ask(true, moved, B, rng): return judge(true, moved, number(b["encounter"] for b in B), rng)
@@ -153,8 +153,9 @@ def turn(u, degrees, rng):
 
 
 def work(job):
-    """One lot of recordings without calls. The calls of a recording are laid into them as they are, and calls of their lengths just before a hunt that begins there or just after one that ends."""
-    folder, name, long, todo, lengths, seed = job; rng = np.random.default_rng(seed); C = clicks(folder, name, sorted(long)); out = []
+    """One lot of recordings without calls. The calls of a recording are laid into them as they are, and calls of their lengths just before a hunt that begins there or just after one that ends.
+    Two more for a whale that is simply there: at any moment at which it does not hunt, and at any moment before its first hunt."""
+    folder, name, long, todo, lengths, seed = job; rng, other = np.random.default_rng(seed), np.random.default_rng([*seed, 1]); C = clicks(folder, name, sorted(long)); out = []
     for rec, (t, v, w) in C.items():
         end = long[rec]; out += [("none", g, [(steady(t, v, b["u"], end), {**b, "end": end}) for b in B]) for g, B in todo.get(rec, ())]; whales = [k for k in np.unique(w[w >= 0]) if (w == k).sum() >= 60]
         for kind in ("begins", "ends"):
@@ -163,6 +164,11 @@ def work(job):
                 for x in rng.choice(lengths, 4) if len(f) else ():
                     a = f[0] - rng.uniform(*WAIT) - x if kind == "begins" else f[-1] + rule.SPAN + rng.uniform(*WAIT); b = dict(a=a, z=a + x, end=end)
                     if has_room(b): out.append((kind, None, [(steady(t, v, turn(g, rng.uniform(0, 4), rng), end), b)]))
+                if len(f) and (f[0] >= rule.SILENT + rule.APART or f[-1] + rule.SPAN + rule.SILENT + rule.APART <= end):
+                    for x in other.choice(lengths, 4):
+                        a = other.uniform(rule.SILENT, max(end - rule.SILENT - x, rule.SILENT + 1)); b = dict(a=a, z=a + x, end=end)
+                        if has_room(b) and not ((f + rule.SPAN > a - rule.APART) & (f < a + x + rule.APART)).any():
+                            y = [(steady(t, v, turn(g, other.uniform(0, 4), other), end), b)]; out.append(("there", None, y)); out += [("before", None, y)] if a < f[0] else []
     return out
 
 
@@ -174,25 +180,34 @@ def gate(folder):
             if key[0] == name: [todo[n].append((g, [B[i] for i in ids])) for n in there]
         for part in (sorted(F[name])[k:k + 25] for k in range(0, len(F[name]), 25)): jobs.append((folder, name, {n: F[name][n] for n in part}, {n: todo[n] for n in part if n in todo}, lengths, [SEED, len(jobs)]))
     with concurrent.futures.ProcessPoolExecutor(4) as pool: got = [x for part in pool.map(work, jobs) for x in part]
-    none, laid = collections.defaultdict(list), {"begins": [], "ends": []}
+    none, laid = collections.defaultdict(list), collections.defaultdict(list)
     for kind, g, q in got: none[g].append(q) if kind == "none" else laid[kind].extend(q)
     answers = lambda q: np.array([beside(f, b["a"], b["z"] - b["a"])[0] for f, b in q], float); x = answers([y for some in none.values() for q in some for y in q]).sum(0)
     print(f"{len(B)} calls of {len(H)} recordings laid into recordings without a call ({sum(len(f) for f in F.values())} there are), each up to {PLACES} times:"
           f"\n  a hunt begins within 30 s after {x[2]:.0f} of {x[1]:.0f} out of silence ({x[2] / x[1]:.1%}), had ended within 30 s before {x[4]:.0f} of {x[3]:.0f} ({x[4] / x[3]:.1%})")
     for kind, j in (("begins", 1), ("ends", 3)): n = answers(laid[kind]); print(f"  calls laid beside a hunt that {kind}: {len(n)}, silent on the other side {n[:, j].mean():.0%}, and then the hunt is found {n[:, j + 1].sum() / n[:, j].sum():.0%}")
-    print(f"\n{TRIES} made-up studies each. Begins, ends: share of the calls that are laid just before a hunt that begins, or just after one that ends")
-    for some, begins, ends in [(0, b, e) for b, e in ((0, 0), (.03, 0), (.05, 0), (.075, 0), (.10, 0), (.15, 0), (.19, .02), (.10, .10), (.19, .19))] + [(80, b, 0) for b in (0, .05, .10, .19)]:
-        said = collections.Counter(); seen = []
+    def studies(words, seed, kinds, some=0):
+        """kinds: the share of the calls that are taken from each kind of the laid ones."""
+        said, seen, top = collections.Counter(), [], np.cumsum(list(kinds.values()))
         for k in range(TRIES):
-            r = np.random.default_rng([SEED, k, some, int(1000 * begins), int(1000 * ends)]); f, b, same = [], [], []
+            r = np.random.default_rng([SEED, k, *seed]); f, b, same = [], [], []
             for g, (key, ids, _) in enumerate(H):
                 for i, y in zip(ids, none[g][r.integers(len(none[g]))]):
-                    d = r.random(); kind = "begins" if d < begins else "ends" if d < begins + ends else ""
+                    d = r.random(); kind = next((q for q, x in zip(kinds, top) if d < x), "")
                     if kind: y = laid[kind][r.integers(len(laid[kind]))]
                     f.append(y[0]); b.append({**B[i], **{q: y[1][q] for q in ("a", "z", "end")}}); same.append(f"{g} {i if kind else ''}")
             if some: keep = np.sort(r.permutation(len(b))[:some]); f, b, same = ([x[i] for i in keep] for x in (f, b, same))
             x, y = answer(*mover(f, b, number(same)), b, r); said[reading(x, y)] += 1; seen.append((x["silent"], x["share"], x["usual"]))
-        s = np.mean(seen, 0); print(f"  {f'{some} calls, ' if some else ''}begins {begins:.1%} ends {ends:.1%}: {s[0]:.0f} out of silence, seen {s[1]:.1%}, usual {s[2]:.1%} | " + ", ".join(f"{w} {c / TRIES:.1%}" for w, c in said.most_common()), flush=True)
+        s = np.mean(seen, 0); print(f"  {words}: {s[0]:.0f} out of silence, seen {s[1]:.1%}, usual {s[2]:.1%} | " + ", ".join(f"{w} {c / TRIES:.1%}" for w, c in said.most_common()), flush=True)
+
+    print(f"\n{TRIES} made-up studies each. Begins, ends: share of the calls that are laid just before a hunt that begins, or just after one that ends")
+    for some, begins, ends in [(0, b, e) for b, e in ((0, 0), (.03, 0), (.05, 0), (.075, 0), (.10, 0), (.15, 0), (.19, .02), (.10, .10), (.19, .19))] + [(80, b, 0) for b in (0, .05, .10, .19)]:
+        studies(f"{f'{some} calls, ' if some else ''}begins {begins:.1%} ends {ends:.1%}", (some, int(1000 * begins), int(1000 * ends)), {"begins": begins, "ends": ends}, some)
+    n = {k: answers(laid[k]).sum(0) for k in ("there", "before")}
+    print(f"\nThe caller is simply there: a whale that hunts at another time of the recording, and its call says nothing. {TRIES} made-up studies each")
+    for kind, words in (("there", "it calls at any moment at which it does not hunt"), ("before", "it calls at any moment before its first hunt of the recording")):
+        print(f" {words}. {n[kind][0]:.0f} such calls: a hunt begins within 30 s after {n[kind][2] / n[kind][1]:.1%} of those out of silence, had ended within 30 s before {n[kind][4] / max(n[kind][3], 1):.1%}")
+        for q, share in enumerate((.25, .5, .75, 1)): studies(f"{share:.0%} of the calls", (0, 0, 0, q, len(kind)), {kind: share})
 
 
 # ------------------------------------------------------------------ score

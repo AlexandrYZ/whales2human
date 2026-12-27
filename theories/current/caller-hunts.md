@@ -8,6 +8,6 @@
 
 **The test.** 138 calls at Blake Escarpment, off the south-eastern United States, heard from the sea floor between 2018 and 2020: other whales, another sea, another instrument. Do steady clicks begin from the direction of the call 2 to 30 s after it, more often than at other silent moments of the same recording, and more often than a hunt ends just before a call?
 
-**What it can tell.** If one call in ten were followed by a hunt, half of what the tags show, the test says "the rule holds" in 93 of 100 made-up studies. With nothing there it never said so in 400. A recorder knows directions only, so a "yes" may come from the caller or from a whale beside it.
+**What it can tell.** We put the tagged whales in the place of the callers, with what they did around their calls. The test then says "the rule holds" in 99 of 100 made-up studies if the recorder hears all of them, in 87 if it hears half and in 45 if it hears a quarter. If only depth and sinking mattered, it would say so in 3. With nothing there it never did in 400. A recorder knows directions only, so a "yes" may come from the caller or from a whale beside it.
 
 **When.** The same calls are asked by [T-3198](https://github.com/DenisSergeevitch/whales2human/pull/3198), about other whales. Nobody opens the clicks beside them before that score is public. Then this one runs once.

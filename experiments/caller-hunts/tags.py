@@ -1,8 +1,9 @@
 """Where the rule comes from: tagged whales off Dominica. Does a hunt begin within 30 s after the wearer's own call? Counts only.
 
-python3 tags.py CODAS.csv CLICKS.txt S06_FOLDER       codas of S19A, clicks of S429C, depths of S06"""
+python3 tags.py CODAS.csv CLICKS.txt S06_FOLDER       codas of S19A, clicks of S429C, depths of S06
+python3 tags.py CODAS.csv CLICKS.txt S06_FOLDER laid  what the test at Blake Escarpment would say if the callers there did as these whales, and if only depth and sinking mattered"""
 import collections, csv, pathlib, re, sys
-if "--help" in sys.argv or len(sys.argv) != 4: print(__doc__); raise SystemExit
+if "--help" in sys.argv or len(sys.argv) not in (4, 5): print(__doc__); raise SystemExit
 import numpy as np
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parents[2] / "tools")]
 import s06
@@ -66,10 +67,10 @@ def way(tag, s):
     s, p = int(s), depth[tag]; return (p[s], (p[s] - p[s - 10]) / 10) if 10 <= s < len(p) else (np.nan, np.nan)
 
 
-def quiet(tag):
+def quiet(tag, seconds=False):
     """Every fifth second without steady clicks for 45 s and without an own call for a minute, between the first and the last listed call: depth, sinking, does a hunt begin?"""
     lo, hi = min(a for a, _, _ in codas[tag]), max(a for a, _, _ in codas[tag]); s = np.arange(np.ceil(lo), hi, 5.0); x = beside(flag[tag], s, 0)
-    ok = x[:, 1] & np.array([not any(a - 5 < q < z + BOUT for a, z in own[tag]) for q in s], bool); return [(*way(tag, q), b) for q, b in zip(s[ok], x[ok, 2])]
+    ok = x[:, 1] & np.array([not any(a - 5 < q < z + BOUT for a, z in own[tag]) for q in s], bool); return s[ok] if seconds else [(*way(tag, q), b) for q, b in zip(s[ok], x[ok, 2])]
 
 
 still = np.array([r for t in sorted(own) for r in quiet(t)]); mine = np.array([(*way(t, z), x[2]) for (t, a, z), x in zip(calls, on) if x[1]]); mine = mine[np.isfinite(mine[:, 0])]
@@ -79,3 +80,31 @@ for name, a, b in (("above 100 m", -9, 100), ("100 to 200 m", 100, 200), ("200 m
         i, j = ((x[:, 0] >= a) & (x[:, 0] < b) & (x[:, 1] >= lo) & (x[:, 1] < hi) for x in (mine, still)); print(f"  {name:18s}{how:30s}after a call {mine[i, 2].sum():3.0f} of {i.sum():3d}, at silent moments {still[j, 2].mean():6.1%}")
 like = [(m[2], still[j, 2].mean()) for m in mine if (j := (abs(still[:, 0] - m[0]) < 15) & (abs(still[:, 1] - m[1]) < .3)).sum() >= 20]
 print(f"beside silent moments of the same depth within 15 m and the same sinking within 0.3 m/s: {len(like)} calls, a hunt begins after {sum(a for a, _ in like):.0f}, expected {sum(b for _, b in like):.1f}")
+
+
+# ------------------------------------------------------------------ and what would the test at Blake Escarpment say?
+def laid(name, draw, heard, tries=400):
+    """Every call of the test is exchanged for a moment of a tagged whale, with what that whale did around it, cut at random to the length of the recording, 45 s or more on both sides. `heard`: the share of the callers whose clicks reach the recorder."""
+    said, more = collections.Counter(), []
+    for k in range(tries):
+        rng, f, b = np.random.default_rng([callers.SEED, k, int(100 * heard), len(name)]), [], []
+        for q in asked:
+            n = int(q["end"]) - SPAN + 1
+            while True:
+                tag, a, z = draw(rng); start = int(np.floor(a - rng.uniform(SILENT, max(q["end"] - SILENT - (z - a), SILENT + 1)))); x = dict(a=a - start, z=z - start)
+                if start >= 0 and start + n <= len(flag[tag]) and callers.has_room({**x, "end": q["end"]}): break
+            f.append(flag[tag][start:start + n] if rng.random() < heard else np.zeros(n, bool)); b.append({**q, **x})
+        r, pulses = callers.answer(*callers.mover(f, b, np.arange(len(b))), b, rng); said[callers.reading(r, pulses)] += 1; more.append((r["share"], r["usual"], r["share"] - r["usual"]))
+    m = np.array(more); print(f"{name:44s}{heard:4.0%} heard: seen {m[:, 0].mean():5.1%}, usual {m[:, 1].mean():4.1%}, more by {m[:, 2].mean():5.1%}, in 9 of 10 studies {np.percentile(m[:, 2], 5):.1%} to {np.percentile(m[:, 2], 95):.1%} | " + ", ".join(f"{w} {c / tries:.0%}" for w, c in said.most_common()), flush=True)
+
+
+if len(sys.argv) == 5:
+    import callers
+    asked = [b for b in callers.calls() if callers.has_room(b)]; print(f"\nThe {len(asked)} calls of the test exchanged for moments of these whales, 400 made-up studies each")
+    moments = [(tag, s, *r) for tag in sorted(own) for s, r in zip(quiet(tag, True), quiet(tag))]; D = np.array([m[2:4] for m in moments])
+    alike = [(z - a, np.flatnonzero((abs(D[:, 0] - d) < 15) & (abs(D[:, 1] - v) < .3))) for (t, a, z), x in zip(calls, on) if x[1] for d, v in [way(t, z)] if np.isfinite(d)]; alike = [(n, j) for n, j in alike if len(j) >= 20]
+    def same_depth(rng): n, j = alike[rng.integers(len(alike))]; tag, s = moments[j[rng.integers(len(j))]][:2]; return tag, s - n, s
+    for heard in (1, .5, .25): laid("the wearer's own calls", lambda rng: calls[rng.integers(len(calls))], heard)
+    laid("calls of other whales", lambda rng: others[rng.integers(len(others))], .5)
+    for heard in (1, .5): laid("silent moments, same depth and sinking", same_depth, heard)
+    laid("any silent moments", lambda rng: (lambda m: (m[0], m[1], m[1]))(moments[rng.integers(len(moments))]), 1)
