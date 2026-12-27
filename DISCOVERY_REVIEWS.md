@@ -6638,3 +6638,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3726](https://github.com/DenisSergeevitch/whales2human/pull/3726) · No discovery changed. [T-3726 · A fourth microphone](theories/failed/echo-witness.md) missed 149/154 distorted copies. One reused S06 date without verified sources cannot settle a listener forecast. No progress change.
 
+2026-12-27 · @ormeilu · [#3729](https://github.com/DenisSergeevitch/whales2human/pull/3729) · No discovery changed. [The next click after an outsider](theories/current/third-stop.md) has only one case with both controls on reused recordings. Source identities remain unresolved. No Listener or progress change.
+
