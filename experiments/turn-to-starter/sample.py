@@ -10,7 +10,7 @@ sys.path[:0] = [str(pathlib.Path(__file__).parent)]
 import gate, lander, train
 from train import FS
 from gate import rows, unit
-from share import HERE, found, key, known
+from marks import HERE, found, key, known
 import inputs
 
 SEED = 3830

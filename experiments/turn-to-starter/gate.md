@@ -125,3 +125,21 @@ The share that is the same whale is (score − moved) / (cut − moved), with in
 **Added after 48109be531 was public and before any of these programs ran on the even weeks.** The case called "not excluded" above can be looked at. [`inside.py`](inside.py) links the faint train of the 50 s that the gate searches
 and that of the last 10 s apart, and asks by the same score whether the second goes on in the rhythm of the first. The loud train cut 40 s after the beginning is the same whale. On the odd weeks 138 can be read, and the share is
 96% (73 to 122) ([output](results/odd/inside.txt)). In 63 more the last 10 s hold fewer than 7 clicks, and in 33 the parts lie more than 4 steps apart. **On the even weeks I expect 70% or more, and the lower end above 50%.**
+
+## Second amendment of 27 December 2026, after the even weeks were read
+
+**What the even weeks gave first,** each program run once: A 85%, B 9%, N (1 − d)² = 447, so C and the gate fail and no test of turning follows. A faint train lies before 56% (49 to 60) of the beginnings. All forecasts above came true
+([gate](results/even/tell.txt), [beside](results/even/beside.txt), [same whale](results/even/other.txt), [inside](results/even/inside.txt)). None of this changes any more.
+
+**The background was taken too far away.** The share "without the false finds" subtracts what is found 45 degrees and more to the side. Whales keep company, so another faint one is more likely right beside the beginner. The reviewer of this gate
+measured that on the odd weeks, without having seen the even output, and gave this rule:
+
+- For each beginning the same search (50 s, pace, score of 3.6, 5 degrees) is asked in four more directions at the same height, 12 and 16 degrees to the left and to the right along the arc: the bearing turns by 2 asin(sin(δ/2) / cos(height)).
+  Nearer than 10 degrees the 5 degrees around both directions would touch.
+- A direction is skipped if more than 3 clicks of the tables lie within 6 degrees of it in the 60 s before the beginning, the condition under which the beginnings themselves were taken.
+- b is the share found in all these directions together. **The share is (found − b) / (1 − b).** Weeks are drawn whole, beginnings and directions together. 20 and 30 degrees are told beside it.
+
+I wrote [`near.py`](near.py) from this text without seeing the reviewer's program. Both give the same on the odd weeks: b = 14.8% (10 to 18) of 1,394 directions, and **48% (44 to 52)** of the beginnings have a faint train that the background
+does not explain ([output](results/odd/near.txt)). It was 50% before. b falls slowly with distance: 15, 14, 13 and 11% at 12, 16, 20 and 30 degrees.
+
+**Now the even weeks, once.** I expect a share between 40 and 56%. The forecast is an easy one: the 56% found there are known, only b is not. The page will give both corrections side by side, the first one first.

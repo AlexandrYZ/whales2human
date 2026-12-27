@@ -1,0 +1,28 @@
+all, 431: a faint train before 56%
+   12 and 16 degrees to the side 14.8% (10 to 18) of 1394. Without as many others 48% (44 to 52)
+   12 degrees to the side 15.4% (11 to 19) of 695
+   16 degrees to the side 14.3% (10 to 18) of 699
+   20 degrees to the side 13.2% (9 to 16) of 712
+   30 degrees to the side 11.2% (7 to 14) of 776
+   by rhythm, all finds times the share that is the same whale: 45% (33 to 59)
+not after a noise, 337: a faint train before 59%
+   12 and 16 degrees to the side 15.5% (10 to 20) of 1038. Without as many others 52% (46 to 58)
+   12 degrees to the side 16.1% (11 to 20) of 515
+   16 degrees to the side 14.9% (10 to 19) of 523
+   20 degrees to the side 12.7% (9 to 16) of 537
+   30 degrees to the side 11.4% (6 to 16) of 594
+   by rhythm, all finds times the share that is the same whale: 42% (34 to 56)
+at most 5 clicks from all sides, 129: a faint train before 48%
+   12 and 16 degrees to the side 8.3% (4 to 13) of 509. Without as many others 43% (33 to 53)
+   12 degrees to the side 9.0% (5 to 13) of 255
+   16 degrees to the side 7.5% (2 to 13) of 254
+   20 degrees to the side 9.0% (4 to 14) of 256
+   30 degrees to the side 8.9% (5 to 12) of 258
+   by rhythm, all finds times the share that is the same whale: 61% (28 to 104)
+the same, not after a noise, 59: a faint train before 59%
+   12 and 16 degrees to the side 5.1% (2 to 10) of 234. Without as many others 57% (32 to 78)
+   12 degrees to the side 6.0% (3 to 10) of 117
+   16 degrees to the side 4.3% (1 to 10) of 117
+   20 degrees to the side 2.5% (0 to 7) of 118
+   30 degrees to the side 4.2% (1 to 8) of 118
+   by rhythm, all finds times the share that is the same whale: 59% (19 to 120)
