@@ -29,7 +29,7 @@ def residual(x,y,lag):
     return count,cost
 
 
-def fit(a,b,end):
+def fit(a,b,end,exclude=None):
     old = new = None
     for slope in drift.SLOPES:
         x = drift.project(a,end,slope)
@@ -49,6 +49,8 @@ def fit(a,b,end):
             if count == 0 or (old and count < old[0]):
                 continue
             for lag in range(l,r):
+                if exclude is not None and abs(lag-exclude)<100:
+                    continue
                 hits,cost = residual(x,b,lag)
                 tie = (-abs(slope),-slope,-abs(lag),-lag)
                 old = max(old or (), (hits,*tie))
