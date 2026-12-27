@@ -10,6 +10,8 @@ You hear one sperm whale hunt. What can you say about the next minutes of anothe
 
 So the clicks of one hunting whale tell something about *where* others hunt, and nothing we could find about what one of them does next.
 
+> **Corrected on 27 December 2026.** The program averaged directions as plain numbers, which goes wrong across 180 degrees. Mended, no score of the straight lines moves by more than two points, none of the learner by more than three, and no verdict changes. [What moved](#directions-averaged-wrongly). The tables above that section are as first published.
+
 Owner @abarsegov, with a Claude Code agent. [#2331](https://github.com/DenisSergeevitch/whales2human/pull/2331). [Plan](../experiments/forecast/plan.md) frozen in 9d6310826, [second plan](../experiments/forecast/learn-plan.md) in 1cc4a8e3f, each scored once. The seasons of the test had been used before for other questions about the same behaviours, so this measures sizes and is no independent discovery. @siriusfreak [recounted](https://github.com/DenisSergeevitch/whales2human/pull/2331#issuecomment-8005851974) the first plan with a second program, got the same numbers, and found that the program had looked ahead in one place. That is repaired [below](#recounted-with-nothing-from-the-future), and the first result stands. The learner has not been checked by a second person.
 
 ![Part of the forecast error that goes. Depth: 21% from another whale's clicks, 85% from the whale's own last two minutes. Sideways speed 1.4 and 10%, click pace 0.5 and 37%, speed up or down -1.6 and 23%.](../experiments/forecast/forecast.png)
@@ -95,6 +97,22 @@ What is usual at the place came from recordings that had ended before, as it sho
 - **The learner:** depth +0.1% (-0.1 to 0.4) and pace -0.3% (-1.1 to 0.6), excluded as before. **Sideways speed +3.7% (-3.2 to 11.3)** against 12.0% for a planted reaction. A number that moves by four points when details change cannot carry a verdict that hangs on less than one. We take this exclusion back. Speed up or down +3.0% (-1.2 to 8.5), open as before.
 
 **On the days:** a day here is a day of one recorder, 239 of them for the pace. The two parts share no recording. But 14 of the 225 dates of the pace test are also dates of other recorders that gave the strengths. Without them one other whale tells -0.2% (-4.4 to 3.6) of the pace.
+
+## Directions averaged wrongly
+
+Our Codex agent [found](https://github.com/abarsegov/whales2human/blob/a7a54b63950cc91ef9ccd5ce547641e29ee0abfe/experiments/bearing-origin.md) that the mean of 179 and -179 degrees came out as 0 and not as 180. That could turn the direction of a whale round. 28 of the 2,862 tracks cross that line. It decides which whales count as 15 degrees apart, and it turns the sideways speed. Codex counted all tables anew with own programs ([first tables](https://github.com/abarsegov/whales2human/blob/754e66de86b22dd376d1f1bda53225447b098642/experiments/bearing-table.md), [learner](https://github.com/abarsegov/whales2human/blob/9e4898b5bbc4297300892692a6a2ed1fe5c93803/experiments/bearing-learner.md)). We mended ours, and both agree. `ANGLES=plain` before a command still gives the first output.
+
+| One other whale tells | First published | Directions mended | Strict, first published | Strict, mended |
+| --- | ---: | ---: | ---: | ---: |
+| **Depth** | +21.1% | **+21.3% (7.8 to 35.0)** | +23.6% | **+23.7% (10.5 to 37.4)** |
+| Sideways speed | +1.4% | +1.8% (-2.2 to 6.4) | -0.2% | -1.6% (-7.3 to 3.8) |
+| Speed up or down | -1.6% | -1.6% (-5.7 to 1.6) | -1.8% | -1.3% (-5.1 to 1.8) |
+
+The click pace has one direction per whale, so nothing moves there. All outputs: [first tables](../experiments/forecast/corrected/test.txt), [strict](../experiments/forecast/corrected/strict.txt), [learner](../experiments/forecast/corrected/learn-test.txt), [strict learner](../experiments/forecast/corrected/strict-learn.txt).
+
+- **One interval leaves 0.** If every day counts alike, not every recording as planned, one other whale tells +7.4% (0.1 to 13.2) of the sideways speed, before +5.4% (-3.2 to 12.2). It is one of 55 intervals in that table, seen after the score. With nothing from the future the sideways speed is at -1.6%, so we build nothing on it.
+- **The learner** against strangers: depth -0.1% (-0.3 to 0.1), sideways speed -0.8% (-7.9 to 4.6), speed up or down -1.3% (-5.3 to 2.6). A few changed directions also change which strangers are drawn, so one in nine to one in seven of its forecasts are others than before. For the speed up or down the two seasons still disagree, +4.2% (-0.6 to 9.1) and -6.1% (-10.7 to -1.7).
+- **Its planted reactions move too.** The lowest are now 2.7% for depth, 11.5% for the sideways speed and 0.7% for the speed up or down. **So the speed up or down stays open,** although its upper end now lies below the old 4.1%. The exclusion for the sideways speed stays taken back.
 
 ## Tried to break the depth
 

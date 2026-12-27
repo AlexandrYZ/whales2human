@@ -5,9 +5,12 @@
     python3 forecast.py test            the planned score, once: coefficients of the development seasons on all other seasons
 
 Forecast at minute m of a recording from minutes m-2 and m-1, of minutes m+1 and m+2. Skill is the share of the squared error that goes when the
-forecast is made, against naming what is usual at the place: 1 is a perfect forecast, 0 no help, below 0 harm."""
+forecast is made, against naming what is usual at the place: 1 is a perfect forecast, 0 no help, below 0 harm.
+
+Corrected on 27 December 2026: bearings on both sides of 180 degrees were averaged as plain numbers. The outputs as first published are made with ANGLES=plain."""
 import csv
 import gzip
+import os
 import sys
 from pathlib import Path
 
@@ -22,10 +25,25 @@ FILES = {"development": (("2018-2019",), ("adeon-2018-2020", "northeast-2022")),
 WHO = ("another whale", "all the others", "its own", "its own and another's", "a whale of the hour", "a whale of another day")
 BOTH = WHO[3]
 REPS = 4000
+PLAIN = os.environ.get("ANGLES") == "plain"
 
 
 def turn(x):
     return (x + 180) % 360 - 180
+
+
+def unroll(b):
+    """bearings of one track without the jump at 180 degrees: the circle is cut where the track has its largest gap, so plain means and medians are right"""
+    b = b.copy()
+    for x in b:
+        k = np.flatnonzero(np.isfinite(x))
+        if len(k) > 1 and np.ptp(x[k]) > 180:
+            s = np.sort(x[k])
+            gap = np.diff(np.r_[s, s[0] + 360])
+            n = int(np.argmax(gap))
+            if n < len(s) - 1:
+                x[k[x[k] <= s[n]]] += 360
+    return b
 
 
 def stamp(names):
@@ -58,7 +76,7 @@ def table(kind, name):
         if m < 30 and x[kind]:
             v[i, m], b[i, m], e[i, m] = float(x[kind]), float(x["bearing"]), float(x["error"] or 0) if kind == "side" else 0
     site = {(x["recording"], x["whale"]): x["site"] for x in r}
-    return v, b, e, np.array([k[0] for k in key]), np.array([site[k] + k[0].split(".")[0] for k in key])
+    return v, b if PLAIN else unroll(b), e, np.array([k[0] for k in key]), np.array([site[k] + k[0].split(".")[0] for k in key])
 
 
 def window(v, a, b):
