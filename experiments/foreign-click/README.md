@@ -19,7 +19,9 @@ T02 · follow-up to [A coda in progress](../../theories/current/coda-in-progress
 | Tags 2014-16, 11 days | 78 | +0.6% | −0.1% | **+0.7%** (−2.9 to +5.3) | .65 |
 | Birth 2023, 17 recordings of one encounter | 291 | +0.1% | −1.1% | **+1.2%** (−0.6 to +3.0) | .13 |
 
-Each gap is compared with the same gap in quiet calls of that day that are alike in all other gaps. In simulations a change of 5% was found in 97% of tries on tags and in all on the birth recording, one of 3% in 68% and 93%.
+We compare the two gaps with their counterparts in quiet calls matched on the remaining gaps within day or recording. Changes are 100 times a natural-log difference, approximately percent for small changes.
+
+The [simulation](supply.txt) kept the selected cases fixed and added a shift to noise sampled from quiet calls. At a two-sided threshold of .05, a shift of +5 log points was detected in 97% of tag trials and 100% of birth trials; +3 in 68% and 93%. These are separate detection rates, **not** the chance of passing the joint decision rule in the plan.
 
 ## Two effects that did not hold
 
@@ -58,6 +60,14 @@ All exclusions below are post hoc. They remove rows from eligibility as B **and 
 The [original exclusions](once.txt) both go beyond conflicting credits. The discard list removes one row per pair by T-3074's rule, not always the later row. It removes 51 focal rows from two-credit pairs and 70 singly credited rows. The 69-case comparison drops **all** paired rows, including all 220 singly credited ones.
 
 The [narrow check](#recount-the-credits) keeps the same 78 case keys on 11 days. The matched gap residuals change for three cases because the quiet pool changes. The range still extends above +5%, so the planned question remains open.
+
+## What changes when we repeat selection?
+
+**Moving the clicks.** @abarsegov shifted the marked times before selection. We reproduced all eight changes in the estimate, including their signs. For a single gap on tags, planting −5 or +5 log points moved the estimate by −5.848 or +4.256. Each edit dropped one case and admitted seven through the 3 ms shared-mark rule. On the 77 cases retained in each comparison, the changes were exactly −5 and +5. This checks the estimate, not the detection rates above.[1]
+
+**Checking a second tag.** In 9 of 78 scored cases both calls had counterparts on the same second tag. We confirmed @abarsegov's count: seven matched within 2 ms on B’s three intervals around entry and A’s first two. Six of those seven came from 31 March 2015. All nine matched within 5 ms and retained the same entry gap and 20 ms margin. We did not require B to be focal on the second tag. The links already favour similar timing. They cannot establish accuracy for all 78 cases or tell us what B heard.[2]
+
+**The other 69 cases** had no listed counterpart for either call. We [compared their keys](#recount-the-credits) with the broad exclusion above: same B, incoming call and gap in every case. Keeping the original quiet matches gives **+0.85** log points. Removing paired rows from the quiet pool as well changes three comparisons and gives **+1.27**. Neither check adds a new encounter or settles the 5% question.
 
 ## What this cannot show
 
@@ -117,7 +127,23 @@ before = selected(calls)
 after = selected(once["unfocal"](calls, conflict))
 print(len(before), len(after), len(before.keys() ^ after.keys()))
 print(sum(before[k] != after[k] for k in before.keys() & after.keys()))
+
+# Same cases? Compare the original residuals with a new quiet pool.
+unlinked = {key: v for key, v in before.items()
+            if key[0] + 2 not in paired and key[2] + 2 not in paired}
+rebuilt = selected(once["unfocal"](calls, paired))
+assert unlinked.keys() == rebuilt.keys()
+day = {c.row: c.day for c in calls}
+print(len(unlinked), sum(unlinked[k] != rebuilt[k] for k in unlinked))
+for subset in (unlinked, rebuilt):
+    rows = [(day[b], x - y) for (b, _, _), (x, y) in subset.items()]
+    print(f"{100 * entry['total'](rows):+.2f}")
 PY
 ```
 
-Expect `1412 322 51 102 220`, then `51 70`. The score line gives 78 cases, +0.89%. The last two lines give `78 78 0` (no changed keys) and `3` (changed residual pairs).
+Expect `1412 322 51 102 220`, then `51 70`. The score line gives 78 cases, +0.89%. The narrow check gives `78 78 0` (no changed keys) and `3` (changed residual pairs). Then `69 3` counts unlinked cases and changed residual pairs after rematching. The last two lines give `+0.85` and `+1.27` log points.
+
+## Sources
+
+[1] https://github.com/abarsegov/whales2human/blob/ea8eb68300cfc5bf84efd79fe2497eb5c4982768/experiments/shifted-marks.md
+[2] https://github.com/abarsegov/whales2human/blob/f3d6454b110d83f0839430fc44826d83d2bfba6a/experiments/observed-entry.md
