@@ -6077,3 +6077,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
+
+2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.

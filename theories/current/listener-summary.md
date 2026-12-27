@@ -25,6 +25,7 @@
 | **catches prey (buzz)** | make any next move? | Not shown. p = .30 in 2019 with clocks corrected, .13 in 2005 (.40 counting three tests) | [T-1655](../failed/buzz-next-move.md) |
 | | head for that depth within a minute? | Not supported. +0.15 m (−1.47 to +1.76), 1,307 buzzes, some perhaps out of earshot. On the Mediterranean trio, [choosing deeper](../failed/buzz-depth-decoy.md) tied the buzzer on all five opposing choices. | [T-2061](../failed/towards-buzz.md) |
 | | come nearer? | Not shown, one day. Closing in faster by more than about 0.09 m/s is excluded | [T-1710](../failed/come-closer.md) |
+| | turn toward the buzz site after its own chase? | Open. In 21 forecasts the previous ordinary train always lay on the same side. Only 13 next heading steps could be scored. | [T-3748](chase-side.md) |
 | **clicks on the hunt** | follow its pace? | Not shown. At most about 5% of the change | [T-1171](side-by-side.md) |
 | | change its pace by more, in either direction, next minute? | None of three cues cut squared error by 5% across two Atlantic sites. Later cues did better in two of three comparisons on 497 cases. | [T-3091](../failed/pace-change-warning.md) |
 | | end its own hunt within ten minutes when the other speeds up? | The speedup saved 0.84% of the error against a 3% target at 708 forecast moments. The target tag's own history beat both models that used the two tags' histories. Only listed clicks were tested. | [T-3348](../failed/paired-hunt-pace.md) |
