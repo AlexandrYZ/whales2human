@@ -60095,7 +60095,7 @@ Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: und
 ## T-3245 Across the recorder
 
 [Result](../theories/current/opposite-drift.md) · [Plan and dates](opposite-drift/plan.md)
-· [Additional checks](opposite-drift/checks.md) · [Input hashes](opposite-drift/inputs.sha256)
+· [Additional checks](opposite-drift/checks.md) · [Original input hashes](opposite-drift/inputs.sha256) · [T-3158 pair of metadata replacements](opposite-drift/metadata-3158.sha256)
 
 From the repository root, CPython 3.11 standard library, no manual
 selection or audio. The scorer verifies the 66 pinned files in
