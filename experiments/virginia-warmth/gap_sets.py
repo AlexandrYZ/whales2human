@@ -57,13 +57,13 @@ def read(path):
 # ---- rows of one gap
 
 @njit(cache=True)
-def longest(t, g):
+def longest(t, g, alike):
     """Places of the clicks of the longest row"""
     n = len(t); length = np.zeros((n, n, 3), np.int16); before = np.full((n, n, 3), -1, np.int32); top, end = 0, (0, 0, 0)
     for j in range(n):
         for i in range(j - 1, -1, -1):
             if t[j] - t[i] > 6.2: break
-            if abs(g[j] - g[i]) >= ALIKE: continue
+            if abs(g[j] - g[i]) >= alike: continue
             for m in (1, 2):
                 s = (t[j] - t[i]) / m
                 if s < 1.4 or s > 3.1: continue
@@ -81,10 +81,10 @@ def longest(t, g):
     return np.array(out[::-1])
 
 
-def rows(p):
+def rows(p, alike=ALIKE):
     left, out = np.arange(len(p)), []
     while len(left) >= LEAST:
-        k = longest(p[left, 0], 100 * np.log(p[left, 1]))
+        k = longest(p[left, 0], 100 * np.log(p[left, 1]), alike)
         if len(k) < LEAST: break
         out.append(left[k]); left = np.delete(left, k)
     return out
@@ -100,12 +100,25 @@ def at_once(p, found, alike=False):
     return out
 
 
-def table(pulses, recorder, water, months):
+def halfway(t, a, b, shift=0.0):
+    """Do two rows with alike steps sit halfway between each other? One caller faster than 1.4 s, whose clicks the rule deals out in turn to two rows, looks like that"""
+    t, u = t[a], t[b] + shift; s, e = max(t[0], u[0]), min(t[-1], u[-1]); middle = lambda d: np.median(d[d < 1.5 * np.median(d)]); one, two = middle(np.diff(t)), middle(np.diff(u)); u = u[(u > t[0]) & (u < t[-1]) & (u >= s) & (u <= e)]
+    if len(u) < 3 or abs(np.log(one / two)) >= 0.06: return False
+    z = np.exp(2j * np.pi * (u - t[np.searchsorted(t, u) - 1]) / one).mean(); return bool(abs(z) > 0.75 and abs(abs(np.angle(z)) / 2 / np.pi - 0.5) < 0.12)
+
+
+def one_delay(t, a, b, rng):
+    """Clicks of the first row that the best delay to the second (30 ms wide) holds, how many there are, and the first number for delays at random, 200 times"""
+    s, e = max(t[a[0]], t[b[0]]), min(t[a[-1]], t[b[-1]]); u = t[a][(t[a] >= s) & (t[a] <= e)]; most = lambda d: max(((d >= c - 1e-9) & (d <= c + 0.030)).sum() for c in d)
+    step = np.median(np.diff(t[b])); late = (t[b][np.minimum(np.searchsorted(t[b], u), len(b) - 1)] - u).clip(0) % step; return most(late), len(u), np.array([most(rng.uniform(0, step, len(u))) for _ in range(200)])
+
+
+def table(pulses, recorder, water, months, alike=ALIKE):
     """All rows: night, degrees above 11, 100 times the log of the gap, clicks, seconds, recording, scatter of the gap in it, and the gaps by the envelope"""
     names = sorted(r for n, r in pulses if n == recorder and months[0] <= r[4:6] <= months[1]); s = f.at(names); x = np.interp(s["t"], *water) - f.WARM; out = []
     for i, r in enumerate(names):
         p = pulses[recorder, r]
-        for k in rows(p): out.append([s["night"][i], x[i], 100 * np.log(np.median(p[k, 1])), len(k), np.ptp(p[k, 0]), i, 100 * np.log(p[k, 1]).std(), *100 * np.log(np.median(p[k, 2:], 0))])
+        for k in rows(p, alike): out.append([s["night"][i], x[i], 100 * np.log(np.median(p[k, 1])), len(k), np.ptp(p[k, 0]), i, 100 * np.log(p[k, 1]).std(), *100 * np.log(np.median(p[k, 2:], 0))])
     return np.array(out), names
 
 
@@ -130,17 +143,50 @@ def fit(x, y, sets, own=False, tries=8, turns=300, near=None):
 def likelihood(q, x, y): return np.log((q[3] * np.exp(-0.5 * ((y[:, None] - q[1] - x[:, None] * q[2]) / q[4]) ** 2) / q[4] / np.sqrt(2 * np.pi) + 1e-6).sum(1)).sum()
 
 
-def left_out(x, y, week, sets, near):
-    """How well the lines from the other weeks foretell each week: the sum of the log likelihoods"""
-    return sum(likelihood(fit(x[week != w], y[week != w], sets, near=near), x[week == w], y[week == w]) for w in np.unique(week))
+def by_week(x, y, week, sets, near):
+    """How well the lines from the other weeks foretell each week: its log likelihood"""
+    return np.array([likelihood(fit(x[week != w], y[week != w], sets, near=near), x[week == w], y[week == w]) for w in np.unique(week)])
+
+
+def left_out(*a): return by_week(*a).sum()
+
+
+# ---- the rows divided into sets by the gap alone, then the slope in %
+
+def in_bands(x, y, night, width=0.3):
+    """Three sets in each band of temperature with 20 rows or more; the slope inside band and set"""
+    band = np.floor((x - x.min()) / width).astype(int); many = np.bincount(band)[band] >= 20; part = np.zeros(len(x), int)
+    for v in np.unique(band[many]): k = band == v; _, m, _, w, s = fit(np.zeros(k.sum()), y[k], 3); part[k] = 3 * v + (np.log(w) - 0.5 * ((y[k, None] - m) / s) ** 2).argmax(1)
+    own = np.eye(part.max() + 1)[part[many]]; return f.slope(y[many] / 100, x[many], own[:, own.any(0)], night[many])
+
+
+def in_nights(x, y, night, step=1.5):
+    """Each night cut wherever no gap lies for `step` %; the slope inside night and part"""
+    part, n = np.zeros(len(x), int), 0
+    for v in np.unique(night): k = np.flatnonzero(night == v); k = k[np.argsort(y[k])]; part[k] = n + np.r_[0, np.cumsum(np.diff(y[k]) > step)]; n = part.max() + 1
+    return f.slope(y / 100, x, np.eye(n)[part], night)
+
+
+def by_hollow(x, y, night):
+    """Each night of 12 rows or more cut in two at its widest hollow, 4 rows or more on each side; the nights where the sides lie 5% apart or more: night, temperature and gap of the shorter side, the same of the longer"""
+    out = []
+    for v in np.unique(night):
+        k = np.flatnonzero(night == v); z = np.sort(y[k])
+        if len(z) < 12: continue
+        i = 3 + np.diff(z)[3:-3].argmax(); low, high = k[y[k] <= z[i]], k[y[k] > z[i]]
+        if np.median(y[high]) - np.median(y[low]) >= 5: out.append((v, np.median(x[low]), np.median(y[low]), v, np.median(x[high]), np.median(y[high])))
+    return np.array(out).reshape(-1, 2, 3)
+
+
+def line(v): return np.polyfit(v[:, 1], v[:, 2], 1)[0]
 
 
 def weeks(night): return (np.asarray(night) + 3) // 7
 
 
-def steps_of(a, b, s, e, tied=False):
-    """Steps of the first row while both sound, and the step of the second around the same moment, each less its own straight line. `tied` puts the first row, half a step later, in place of the second: one caller who clicks twice in each round"""
-    if tied: b = a + 0.5 * np.median(np.diff(a))
+def steps_of(a, b, s, e, tied=None):
+    """Steps of the first row while both sound, and the step of the second around the same moment, each less its own straight line. `tied` puts a click after each of the first row in place of the second row: one caller who clicks twice in each round. The scatter of the round falls to its two halves alike and independently, or with `tied` = 0 the second click comes half a step later to the dot"""
+    if tied is not None: d = np.diff(a); step = np.median(d); u = np.where(d < 1.3 * step, d - d[d < 1.3 * step].mean(), 0); b = a + 0.5 * step + (0 if tied == 0 else np.r_[0.5 * u, 0] + 0.5 * u[d < 1.3 * step].std() * tied.normal(size=len(a)))
     out = []
     for u, v in zip(a[:-1], a[1:]):
         k = np.searchsorted(b, (u + v) / 2)
@@ -157,12 +203,21 @@ def tell():
     for k in range(1, 7):
         q[k] = fit(x, y, k, tries=40); out = left_out(x, y, week, k, q[k])
         print(f"  {k}: weeks left out {out:.0f}, {q[k][2][0]:+.1f}% per degree, scatter {q[k][4]:.1f}%, gaps at {f.WARM:.0f} degrees " + ", ".join(f"{np.exp(m / 100):.2f} ms ({w:.0%})" for m, w in zip(q[k][1], q[k][3])))
+    gain = lambda a, b: " ".join(f"{v:.0f}" for v in by_week(x, y, week, b, q[b]) - by_week(x, y, week, a, q[a])); print(f"  gain week by week: two over one {gain(1, 2)}; three over two {gain(2, 3)}; five over three {gain(3, 5)}")
+    _, m, b, w, s = q[3]; which = (np.log(w) - 0.5 * ((y[:, None] - m - x[:, None] * b) / s) ** 2).argmax(1); four = (night >= 20) & (night < 24); dist = np.diff(m); print(f"the three sets lie {dist[0]:.1f} and {dist[1]:.1f}% apart, the outer two {dist.sum():.1f}%")
+    print(f"  the middle one holds {(which[four] == 1).sum()} of {four.sum()} rows on 21 to 24 July, in {len(set(a[four & (which == 1), 5]))} recordings, and {(which[~four] == 1).sum()} of {(~four).sum()} on all other nights. Nights with two rows or more of both outer sets: {sum(min((which[night == v] == 0).sum(), (which[night == v] == 2).sum()) > 1 for v in np.unique(night))} of {len(np.unique(night))}")
+    for k in (1, 2, 3): v = fit(x[~four], y[~four], k, tries=40); print(f"  without 21 to 24 July, {k}: weeks left out {left_out(x[~four], y[~four], week[~four], k, v):.0f}, " + ", ".join(f"{np.exp(g / 100):.2f} ms ({u:.0%})" for g, u in zip(v[1], v[3])))
     own = fit(x, y, 3, own=True, near=q[3]); got = []
-    for _ in range(200): k = np.concatenate([np.flatnonzero(week == w) for w in rng.choice(np.unique(week), len(np.unique(week)))]); got.append(fit(x[k], y[k], 3, own=True, near=own)[2])
-    low, high = np.percentile(got, (2.5, 97.5), 0); print("three sets, each with its own slope, weeks drawn again 200 times: " + ", ".join(f"{b:+.1f}% ({l:.1f} to {h:.1f})" for b, l, h in zip(own[2], low, high)))
-    _, m, b, w, s = q[3]; which = (np.log(w) - 0.5 * ((y[:, None] - m - x[:, None] * b) / s) ** 2).argmax(1); dist = np.diff(m); print(f"  they lie {dist[0]:.1f} and {dist[1]:.1f}% apart, the outer two {dist.sum():.1f}%")
+    for _ in range(200): k = np.concatenate([np.flatnonzero(week == v) for v in rng.choice(np.unique(week), len(np.unique(week)))]); got.append(fit(x[k], y[k], 3, own=True, near=own)[2])
+    low, high = np.percentile(got, (2.5, 97.5), 0); print("each of the three with its own slope, weeks drawn again 200 times: " + ", ".join(f"{b:+.1f}% ({l:.1f} to {h:.1f})" for b, l, h in zip(own[2], low, high)))
     z = dict(night=night, hour=f.at(names)["hour"][a[:, 5].astype(int)]); print(f"  each set at its own level, hour and date taken out: {after.text(*f.slope((y - m[which]) / 100, x, warmth.season(z), night))}")
-    line = 100 * f.forecast()[0]; e = y - line - 100 * f.SLOPE * x; edge = np.arange(-6, 8.01, 0.5); print("clicks in rows by how far the row lies from the foretold line, % (lower end of each half)\n" + " " * 22 + " ".join(f"{v:4.1f}" for v in edge[:-1]))
+    print("is the slope put in by the division into sets? Divided by the gap alone, without any line. In brackets what the same count finds in 20 made-up summers, the same rows at three gaps that stand still, and at three that move by -5% per degree")
+    made = {c: [m[which] + c * x + rng.normal(0, s, len(x)) for _ in range(20)] for c in (0, -5)}; told = lambda count: "; ".join(f"{np.median(v):+.1f}" + f" ({min(v):.1f} to {max(v):.1f})" for v in ([count(z) for z in made[c]] for c in (0, -5)))
+    v = by_hollow(x, y, night); again = [[line(v[k, i]) for i in (0, 1)] for k in rng.integers(0, len(v), (2000, len(v)))]; low, high = np.percentile(again, (2.5, 97.5), 0)
+    for i, side in enumerate(("shorter", "longer")): print(f"  each night cut in two at its widest hollow, {len(v)} nights, the {side} side from night to night: {line(v[:, i]):+.1f}% per degree ({low[i]:.1f} to {high[i]:.1f}) [{told(lambda z: line(by_hollow(x, z, night)[:, i]))}]")
+    print(f"  bands of 0.3 degrees, three sets in each, inside band and set: {after.text(*in_bands(x, y, night))} [{told(lambda z: 100 * in_bands(x, z, night)[0])}]")
+    print(f"  each night cut where no gap lies for 1.5%, inside night and part: {after.text(*in_nights(x, y, night))} [{told(lambda z: 100 * in_nights(x, z, night)[0])}]")
+    e = y - 100 * f.forecast()[0] - 100 * f.SLOPE * x; edge = np.arange(-6, 8.01, 0.5); print("clicks in rows by how far the row lies from the foretold line, % (lower end of each half)\n" + " " * 22 + " ".join(f"{v:4.1f}" for v in edge[:-1]))
     for tag, u, v in (("1 to 20 July", 0, 20), ("21 to 24 July", 20, 24), ("25 July to 4 August", 24, 35), ("5 to 31 August", 35, 62)): k = (night >= u) & (night < v); print(f"  {tag:20s}" + " ".join(f"{n:4.0f}" for n in np.histogram(e[k], edge, weights=clicks[k])[0]))
     print("the envelope alone: distance of the first and of the third set from the middle one, %")
     for j, band in enumerate(BANDS): g = a[:, 7 + j] - x * b[0]; v = [np.median(g[which == k]) for k in range(3)]; print(f"  {band[0]} to {band[1]} Hz: {v[0] - v[1]:+.1f} and {v[2] - v[1]:+.1f}. Weeks left out with 1, 2, 3 sets of these gaps: " + ", ".join(f"{left_out(x, a[:, 7 + j], week, k, fit(x, a[:, 7 + j], k, tries=40)):.0f}" for k in (1, 2, 3)))
@@ -174,15 +229,35 @@ def tell():
         dealt.append(n)
     three = [r for r, v in both.items() if any(len({k.tobytes() for q in c for k in q}) == 3 and min(pulses[f.NEW, r][k[-1], 0] for q in c for k in q) - max(pulses[f.NEW, r][k[0], 0] for q in c for k in q) >= TOGETHER for c in itertools.combinations(v, 3))]
     print(f"two rows with gaps {APART}% or more apart at once for {TOGETHER:.0f} s or more: in {len(both)} of {len(names)} recordings, on {len({when[r] for r in both})} nights. With the gaps dealt out anew among the clicks of each recording: {np.mean(dealt):.1f}, at most {max(dealt)} in 20 tries. Three at once: {len(three)} ({', '.join(three)})")
-    same = [r for r, v in found.items() if at_once(pulses[f.NEW, r], v, True)]; print(f"  two rows at once with gaps less than 1% apart: in {len(same)} recordings on {len({when[r] for r in same})} nights. So one set can hold more than one caller")
-    real, tied, shared, clicks_, chance = [], [], 0, 0, 0
+    times = lambda r: pulses[f.NEW, r][:, 0]; same = {r: v for r, p in found.items() if (v := at_once(pulses[f.NEW, r], p, True))}
+    for tag, group in ((f"gaps {APART}% or more apart", both), ("gaps less than 1% apart", same)):
+        each = [(r, a, b) for r, v in group.items() for a, b in v]; half = [halfway(times(r), a, b) for r, a, b in each]; luck = np.mean([sum(halfway(times(r), a, b, rng.uniform(0, 3)) for r, a, b in each) for _ in range(200)]); rest = set(group) - {r for (r, *_), h in zip(each, half) if h}
+        got = [one_delay(times(r), a, b, rng) for r, a, b in each]; print(f"  {tag}: {len(each)} pairs of rows in {len(group)} recordings. With alike steps and halfway between each other, as one caller faster than 1.4 s would look: {sum(half)} pairs, {luck:.1f} if one row is moved by a time at random. Recordings without such a pair: {len(rest)}, on {len({when[r] for r in rest})} nights")
+        print("    those halfway, middle steps of the two rows in s: " + ", ".join(f"{r} {np.median(np.diff(times(r)[a])):.2f} and {np.median(np.diff(times(r)[b])):.2f}" for (r, a, b), h in zip(each, half) if h))
+        for name, k in (("all pairs", np.ones(len(each), bool)), ("without those halfway", ~np.array(half))): v = [g for g, ok in zip(got, k) if ok]; c = sum(g[2] for g in v); print(f"    an echo would come at one delay. {name}: the best delay (30 ms wide) holds {sum(g[0] for g in v)} of {sum(g[1] for g in v)} clicks, delays at random {c.mean():.0f} (95% up to {np.quantile(c, 0.95):.0f}). It holds 90% of the clicks in {sum(g[0] >= 0.9 * g[1] for g in v)} pairs")
+    real, tied = [], []
     for r, v in both.items():
-        t = pulses[f.NEW, r][:, 0]
-        for i, j in v:
-            s, e = max(t[i[0]], t[j[0]]), min(t[i[-1]], t[j[-1]]); real.append(steps_of(t[i], t[j], s, e)); tied.append(steps_of(t[i], t[j], s, e, True)); u = t[i][(t[i] >= s) & (t[i] <= e)]; most = lambda d: max(((d >= c - 1e-9) & (d <= c + 0.030)).sum() for c in d)
-            step = np.median(np.diff(t[j])); late = lambda q: (t[j][np.minimum(np.searchsorted(t[j], q), len(j) - 1)] - q).clip(0) % step; shared += most(late(u)); clicks_ += len(u); chance = chance + np.array([most(rng.uniform(0, step, len(u))) for _ in range(200)])
-    real, tied = np.concatenate(real), np.concatenate(tied); print(f"  an echo would come at one delay. The best delay (30 ms wide) holds {shared} of {clicks_} clicks, by chance {chance.mean():.0f} (95% up to {np.quantile(chance, 0.95):.0f})")
-    print(f"  do the steps of the two rows change together? Correlation {np.corrcoef(real.T)[0, 1]:+.2f} over {len(real)} steps. If one caller clicked twice in each round, the same count gives {np.corrcoef(tied.T)[0, 1]:+.2f}")
+        t = times(r)
+        for i, j in v: s, e = max(t[i[0]], t[j[0]]), min(t[i[-1]], t[j[-1]]); real.append(steps_of(t[i], t[j], s, e)); tied.append([steps_of(t[i], t[j], s, e, 0)] + [steps_of(t[i], t[j], s, e, rng) for _ in range(200)])
+    real = np.concatenate(real); tied = [np.corrcoef(np.concatenate(v).T)[0, 1] for v in zip(*tied)]; print(f"  do the steps of the two rows change together? Correlation {np.corrcoef(real.T)[0, 1]:+.2f} over {len(real)} steps. If one caller clicked twice in each round, the same count gives {tied[0]:+.2f} with the second click always half a step later, and {np.median(tied[1:]):+.2f} ({min(tied[1:]):.2f} to {max(tied[1:]):.2f} in 200 tries) with the scatter of the round shared by its two halves")
+
+    print("does the choice of rows make the sets, or two rows at once, by itself?"); beat = {r: longest(times(r), np.zeros(len(times(r))), ALIKE) for r in names}; warm = dict(zip(names, np.interp(f.at(names)["t"], *f.summer_water()) - f.WARM))
+    print(f"  only the clicks of the longest row by its beat, whatever their gaps: two rows at once in {sum(bool(at_once(p, rows(p))) for p in (pulses[f.NEW, r][beat[r]] for r in names))} recordings")
+    for scatter, wild in ((0.4, 0.1), (1.5, 0.2), (4.0, 0.0)):
+        n = 0
+        for r in names: e = rng.normal(0, scatter, len(beat[r])); w = rng.random(len(e)) < wild; e[w] = rng.uniform(-8, 8, w.sum()); c = np.c_[times(r)[beat[r]], 4.4 * np.exp(e / 100)]; n += bool(at_once(c, rows(c)))
+        print(f"  the same clicks from one made-up caller, gap scattered by {scatter}%, {wild:.0%} of the clicks up to 8% off: two rows at once in {n}")
+    for tag, share in (("each row", False), ("all rows of a night", True)):
+        got = []
+        for _ in range(5):
+            fake = {}; nightly = {n: rng.normal(0, q[1][4]) for n in set(when.values())}
+            for r in names:
+                p = pulses[f.NEW, r].copy()
+                for k in found[r]: p[k, 1] *= np.exp((q[1][1][0] + q[1][2][0] * warm[r] + (nightly[when[r]] if share else rng.normal(0, q[1][4]))) / 100) / np.median(p[k, 1])
+                fake[f.NEW, r] = p
+            c, _ = table(fake, f.NEW, f.summer_water(), ("07", "09")); v = [left_out(c[:, 1], c[:, 2], weeks(c[:, 0]), k, fit(c[:, 1], c[:, 2], k, tries=12)) for k in (1, 2, 3)]; got.append((v[1] - v[0], v[2] - v[0]))
+        print(f"  one broad set put in, {q[1][4]:.1f}% wide, one draw for {tag}, 5 tries: weeks left out change by {min(g[0] for g in got):.0f} to {max(g[0] for g in got):.0f} with two sets, by {min(g[1] for g in got):.0f} to {max(g[1] for g in got):.0f} with three")
+    for alike in (1.0, 1.5, 3.0, 5.0): c, _ = table(pulses, f.NEW, f.summer_water(), ("07", "09"), alike); v = fit(c[:, 1], c[:, 2], 3, tries=40); print(f"  gap allowed to change by {alike}% from click to click: {len(c)} rows, three sets at " + ", ".join(f"{np.exp(m / 100):.2f} ms ({w:.0%})" for m, w in zip(v[1], v[3])) + f", two rows at once in {sum(bool(at_once(p, rows(p, alike))) for p in (pulses[f.NEW, r] for r in names))} recordings")
 
     print("the springs, from the recordings opened for T-3654"); old, water = read(SPRING), after.water(f.OUT)
     for tag, n in SPRINGS.items():
@@ -209,8 +284,8 @@ def draw(target):
     COLOURS, INK, SOFT = ("#2a78d6", "#1baf7a", "#eb6834"), "#1a1a1a", "#666666"
     plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": SOFT, "axes.edgecolor": "#cccccc", "axes.spines.top": False, "axes.spines.right": False, "axes.titlelocation": "left", "axes.titlesize": 11})
     pulses = read(SUMMER); a, names = table(pulses, f.NEW, f.summer_water(), ("07", "09")); x, y = a[:, 1], a[:, 2]; _, m, b, w, s = fit(x, y, 3); belongs = lambda x, y: (np.log(w) - 0.5 * ((y[:, None] - m - np.reshape(x, (-1, 1)) * b) / s) ** 2).argmax(1); which = belongs(x, y); fig, (l, r) = plt.subplots(1, 2, figsize=(12, 4.6), width_ratios=(1, 1.4)); u = np.linspace(x.min(), x.max(), 50)
-    for k, c in enumerate(COLOURS): l.scatter(x[which == k] + f.WARM, np.exp(y[which == k] / 100), s=9, color=c, alpha=0.5, lw=0); l.plot(u + f.WARM, np.exp((m[k] + b[k] * u) / 100), color=INK, lw=1.5)
-    l.set(title=f"All {len(a):,} rows of the summer", xlabel="temperature at the sea floor, °C", ylabel="gap between the two beats, ms"); p = pulses[f.NEW, EXAMPLE]; here = x[a[:, 5] == names.index(EXAMPLE)][0]; r.scatter(p[:, 0], p[:, 1], s=12, color="#c4c4c4", lw=0, label="double clicks in no row")
+    for k, c in enumerate(COLOURS): l.scatter(x[which == k] + f.WARM, np.exp(y[which == k] / 100), s=9, color=c, alpha=0.5, lw=0, label=("shorter set", "between them, mostly 21 to 24 July", "longer set")[k]); l.plot(u + f.WARM, np.exp((m[k] + b[k] * u) / 100), color=INK, lw=1.5, ls=("-", ":", "-")[k])
+    l.set(title=f"All {len(a):,} rows of the summer", xlabel="temperature at the sea floor, °C", ylabel="gap between the two beats, ms"); l.legend(frameon=False, fontsize=9, loc="lower left", markerscale=2); p = pulses[f.NEW, EXAMPLE]; here = x[a[:, 5] == names.index(EXAMPLE)][0]; r.scatter(p[:, 0], p[:, 1], s=12, color="#c4c4c4", lw=0, label="double clicks in no row")
     for q in sorted(rows(p), key=lambda q: np.median(p[q, 1])): c = COLOURS[belongs(np.array([here]), np.array([100 * np.log(np.median(p[q, 1]))]))[0]]; r.plot(p[q, 0], p[q, 1], "o-", ms=4.5, lw=0.8, color=c, mec="white", mew=0.4, label=f"{np.median(p[q, 1]):.2f} ms, {len(q)} clicks, one every {np.median(np.diff(p[q, 0])):.2f} s")
     r.set(title="One recording, 12 August 2018, 05:20 UTC: its rows", xlabel="seconds", ylabel="gap between the two beats, ms", ylim=(4.2, 5.25)); r.legend(frameon=False, fontsize=9, loc="upper right", ncols=2); plt.tight_layout(); plt.savefig(target, dpi=110)
 
