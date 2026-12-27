@@ -83,6 +83,14 @@ The unit matters. A pair tells us whether one particular earlier train could hav
 
 Data from Tiago A. Marques and the original multi-site tag teams, including DSWP, SWSS and 3S, via [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). The [Gulf timing](../../SOURCES.md#s174g-gulf-trio) and [Norway exposure note](../../SOURCES.md#s164f-double-deployments) are inherited. No new pressure or audio was read.
 
+### A warning without selecting B's next train
+
+On the same Gulf trio, [waiting for ten marks](../failed/gulf-warning.md)
+gave two sustained crossings in eleven warnings, against two in ten
+after delaying the warnings by two minutes. One original hit was already
+moving down, the other also followed a warning from the companion's
+descent alone. This leaves the retrospective order above intact.
+
 ## What would settle it
 
 On new synchronized tags with sound and pressure, count each recipient departure once. While the second whale is still at the surface, use its preceding motion and the first whale’s dive time as the baseline. Then find when the second whale turned down, and whether that follows the first click it could hear or the first whale's own departure. The two differ by the minutes the first whale swims before it clicks.
