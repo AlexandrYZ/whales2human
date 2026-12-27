@@ -262,11 +262,11 @@ def test_8_verdicts_and_score_check_parity() -> None:
     st_base = {
         "n_e_clear": 12, "matched_4h": 10, "shifted_seabed": 0, "rate_among_e_clear": 10.0 / 12.0,
         "n_dates": 5, "n_deployments": 2, "decoy_n": 20, "excess_pp": 40.0, "perm_p": 0.002,
-        "t3794_nom_union_excl": 10,
+        "t3794_nom_union_excl": 10, "tested_4h_matched": 8,
     }
     assert score.decide_verdict(st_base, nz_ok) == "CONFIRMED"
-    # Vacuous noise control (tested_4h < max(1, m//2)) MUST block CONFIRMED
-    assert score.decide_verdict(st_base, {"tested_4h": 0, "clear_4h": 0, "match_4h": 0, "low_match_4h": 0}) == "UNDECIDED"
+    # Vacuous noise control on matched tracks (tested_4h_matched < max(1, m//2)) MUST block CONFIRMED even if other tracks had noise cuts
+    assert score.decide_verdict({**st_base, "tested_4h_matched": 0}, nz_ok) == "UNDECIDED"
     assert score.decide_verdict({**st_base, "t3794_nom_union_excl": 2}, nz_ok) == "REFUTED"
     assert score.decide_verdict({**st_base, "t3794_nom_union_excl": 6}, nz_ok) == "UNDECIDED"
     assert score.decide_verdict({**st_base, "matched_4h": 6, "shifted_seabed": 6, "rate_among_e_clear": 0.5}, nz_ok) == "UNDECIDED"
@@ -282,11 +282,14 @@ def test_8_verdicts_and_score_check_parity() -> None:
     r_fuzzy_shift = {**r1, "deployment": "d2", "iso_week": "2020-W02", "date_utc": "2020-01-10", "block_utc": "2020-01-10T00:00:00Z", "dt_med_ms": "79.0", "bot_shift_pred_ms": "1.596", "e1_ipi_ms": "5.000", "e1_q": "1.1", "e1_shift_d1_q": "3.2", "e2_ipi_ms": "5.020", "e2_q": "1.2", "e2_shift_d2_q": "2.9"}
     # Partial agree (E1 clear and matches D, E2 unclear) MUST be partial_agree and excluded from n_e_clear!
     r_partial = {**r1, "deployment": "d1", "iso_week": "2020-W01", "date_utc": "2020-01-03", "block_utc": "2020-01-03T00:00:00Z", "e2_q": "1.3"}
+    # Two-half spread > 0.15 ms (D=2.60/2.60, E1=2.50, E2=2.70 -> spread 0.20) MUST be disagreed_other!
+    r_spread = {**r1, "deployment": "d1", "iso_week": "2020-W01", "date_utc": "2020-01-04", "block_utc": "2020-01-04T00:00:00Z", "d1_ipi_ms": "2.600", "d2_ipi_ms": "2.600", "e1_ipi_ms": "2.500", "e2_ipi_ms": "2.700"}
     # Edge-pinned row MUST be excluded
     r3 = {**r1, "iso_week": "2020-W03", "date_utc": "2020-01-16", "block_utc": "2020-01-16T00:00:00Z", "d1_ipi_ms": "2.200", "d2_ipi_ms": "2.200", "e1_ipi_ms": "2.200", "e2_ipi_ms": "2.200"}
+    # Exact 4.000 vs 4.300 boundary tests float vs Decimal parity in Stratum C bridge
     b_rows = [
-        {"file_name": "f", "file_sha256": "s", "exchange_id": "ex1", "call_start_s": "10.0", "echo_ms_t2994": "225.0", "way_t2994": "level", "z_h_m": "990.0", "h_bot_m": "14.5", "bot_shift_pred_ms": "6.59", "n_dir_raw": "8", "n_dir_clean": "8", "n_echo_clean": "8", "dir_ipi_ms": "2.600", "dir_q": "3.5", "dir_p2_ratio": "2.5", "echo_ipi_ms": "2.620", "echo_q": "3.2", "echo_p2_ratio": "2.3", "echo_shift_q": "0.5", "dir_s9_ms": "", "dir_s9_q": "0.0", "echo_s9_ms": "", "echo_s9_q": "0.0", "error": ""},
-        {"file_name": "f", "file_sha256": "s", "exchange_id": "ex1", "call_start_s": "25.0", "echo_ms_t2994": "225.0", "way_t2994": "level", "z_h_m": "990.0", "h_bot_m": "14.5", "bot_shift_pred_ms": "6.59", "n_dir_raw": "8", "n_dir_clean": "8", "n_echo_clean": "8", "dir_ipi_ms": "4.100", "dir_q": "3.8", "dir_p2_ratio": "3.0", "echo_ipi_ms": "4.120", "echo_q": "3.4", "echo_p2_ratio": "2.8", "echo_shift_q": "0.3", "dir_s9_ms": "", "dir_s9_q": "0.0", "echo_s9_ms": "", "echo_s9_q": "0.0", "error": ""},
+        {"file_name": "f", "file_sha256": "s", "exchange_id": "ex1", "call_start_s": "10.0", "echo_ms_t2994": "225.0", "way_t2994": "level", "z_h_m": "990.0", "h_bot_m": "14.5", "bot_shift_pred_ms": "6.59", "n_dir_raw": "8", "n_dir_clean": "8", "n_echo_clean": "8", "dir_ipi_ms": "4.000", "dir_q": "3.5", "dir_p2_ratio": "2.5", "echo_ipi_ms": "4.000", "echo_q": "3.2", "echo_p2_ratio": "2.3", "echo_shift_q": "0.5", "dir_s9_ms": "", "dir_s9_q": "0.0", "echo_s9_ms": "", "echo_s9_q": "0.0", "error": ""},
+        {"file_name": "f", "file_sha256": "s", "exchange_id": "ex1", "call_start_s": "25.0", "echo_ms_t2994": "225.0", "way_t2994": "level", "z_h_m": "990.0", "h_bot_m": "14.5", "bot_shift_pred_ms": "6.59", "n_dir_raw": "8", "n_dir_clean": "8", "n_echo_clean": "8", "dir_ipi_ms": "4.300", "dir_q": "3.8", "dir_p2_ratio": "3.0", "echo_ipi_ms": "4.300", "echo_q": "3.4", "echo_p2_ratio": "2.8", "echo_shift_q": "0.3", "dir_s9_ms": "", "dir_s9_q": "0.0", "echo_s9_ms": "", "echo_s9_q": "0.0", "error": ""},
     ]
     p_rows = [
         {"stratum": "A", "deployment": "d1", "file_name": "f1", "file_sha256": "s1", "n_blocks": "1", "n_tracks": "4", "error": ""},
@@ -296,15 +299,16 @@ def test_8_verdicts_and_score_check_parity() -> None:
         tp = pathlib.Path(td) / "tracks.tsv"
         bp = pathlib.Path(td) / "bridge.tsv"
         pp = pathlib.Path(td) / "processed.tsv"
-        pipeline.write_tsv(tp, pipeline.TRACK_FIELDS, [r1, r2, r_fuzzy_shift, r_partial, r3])
+        pipeline.write_tsv(tp, pipeline.TRACK_FIELDS, [r1, r2, r_fuzzy_shift, r_partial, r_spread, r3])
         pipeline.write_tsv(bp, pipeline.BRIDGE_FIELDS, b_rows)
         pipeline.write_tsv(pp, ["stratum", "deployment", "file_name", "file_sha256", "n_blocks", "n_tracks", "error"], p_rows)
         res = score.score_files(tp, bp, pp)
         al = res["stratum_a_social_low"]
-        assert al["n_direct_cohort"] == 4 and al["n_e_clear"] == 3 and al["matched_4h"] == 1 and al["shifted_seabed"] == 2 and al["partial_agree"] == 1, al
-        assert abs(al["rate_among_e_clear"] - (1.0 / 3.0)) < 1e-6
+        assert al["n_direct_cohort"] == 5 and al["n_e_clear"] == 4 and al["matched_4h"] == 1 and al["shifted_seabed"] == 2 and al["disagreed_other"] == 1 and al["partial_agree"] == 1, al
+        assert abs(al["rate_among_e_clear"] - 0.25) < 1e-6
+        assert al["tested_4h_matched"] == 1
         assert al["alt_match_4h"] == 1 and al["s9_match_4h"] == 1
-        assert res["noise_a_social"]["tested_4h"] == 5
+        assert res["noise_a_social"]["tested_4h"] == 6
         assert res["n_stage_b_errors"] == 1 and res["n_stratum_c_errors"] == 0 and res["processed_checked"] is True
         assert res["stratum_c_bridge"]["ex1"]["distinct_pairs_ge_030"] == 1
         mismatches = check.verify_against_summary(tp, bp, res, pp)

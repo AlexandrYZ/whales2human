@@ -230,6 +230,10 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
         if max(_f(r, "d1_p2_ratio") or 0.0, _f(r, "d2_p2_ratio") or 0.0) >= 2.0
         and max(_f(r, "e1_p2_ratio") or 0.0, _f(r, "e2_p2_ratio") or 0.0) >= 2.0
     )
+    tested_4h_matched = sum(
+        1 for r, _, _ in matched
+        if min(int(float(r.get(f"noise_{k}_n") or 0)) for k in ("d1", "d2", "e1", "e2")) >= MIN_CUTS
+    )
 
     def loo_range(key: str) -> list[float] | None:
         groups = sorted({r[key] for r, _, _, _ in e_clear})
@@ -336,6 +340,7 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
         "t3794_h20_union_excl": sum(1 for x in t_h20 if x["union_same_half"]),
         "t3794_stress_union_excl": sum(1 for x in t_str if x["union_same_half"]),
         "p2_both_ge2": p2_ok,
+        "tested_4h_matched": tested_4h_matched,
         "alt_match_4h": sum(1 for r, _, _ in matched if _sens_match(r, "alt")),
         "s9_match_4h": sum(1 for r, _, _ in matched if _sens_match(r, "s9")),
         "compat_2h_clear": c2_n,
@@ -396,7 +401,7 @@ def decide_verdict(stats: dict, noise: dict) -> str:
     if rate < 0.50 or stats["shifted_seabed"] > m or (m > 0 and t_frac < 0.50):
         return "REFUTED"
     noise_ok = (
-        noise["tested_4h"] >= max(1, m // 2)
+        stats["tested_4h_matched"] >= max(1, m // 2)
         and noise["low_match_4h"] == 0
         and (noise["clear_4h"] == 0 or noise["match_4h"] / float(noise["clear_4h"]) <= 0.05)
     )
@@ -420,8 +425,8 @@ def summarize_bridge(rows: list[dict]) -> dict:
             dq, eq = _f(r, "dir_q") or 0.0, _f(r, "echo_q") or 0.0
             if di is not None and ei is not None and min(dq, eq) >= Q_PRIMARY and _non_edge([di, ei]) and abs(di - ei) <= MATCH_TOL_MS:
                 verified.append((float(r["call_start_s"]), 0.5 * (di + ei)))
-        distinct_pairs = sum(1 for i in range(len(verified)) for j in range(i + 1, len(verified)) if abs(verified[i][1] - verified[j][1]) >= BRIDGE_DIFF_MS)
-        matching_pairs = sum(1 for i in range(len(verified)) for j in range(i + 1, len(verified)) if abs(verified[i][1] - verified[j][1]) <= MATCH_TOL_MS)
+        distinct_pairs = sum(1 for i in range(len(verified)) for j in range(i + 1, len(verified)) if round(abs(verified[i][1] - verified[j][1]), 6) >= BRIDGE_DIFF_MS)
+        matching_pairs = sum(1 for i in range(len(verified)) for j in range(i + 1, len(verified)) if round(abs(verified[i][1] - verified[j][1]), 6) <= MATCH_TOL_MS)
         exchanges[ex_id] = {
             "n_calls": len(grp),
             "n_verified_dual": len(verified),

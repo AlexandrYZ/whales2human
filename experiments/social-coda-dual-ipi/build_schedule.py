@@ -34,6 +34,14 @@ PIPAN10_OVERLAP_CSVS = [
     "experiments/pacific-pace-hour/files.csv",
     "experiments/quake-silence/files.csv",
 ]
+PIPAN10_EVENT_CSVS = [
+    ("experiments/pacific-pace-hour/pieces.csv", "deployment", "utc"),
+    ("experiments/pacific-pace-hour/second.csv", "deployment", "utc"),
+    ("experiments/pacific-fast-start/minutes.csv", "recorder", "utc"),
+    ("experiments/pacific-fast-start/calls.csv", "recorder", "utc"),
+    ("experiments/pacific-fast-start/calls_weak.csv", "recorder", "utc"),
+    ("experiments/pacific-fast-start/surface.csv", "recorder", "utc"),
+]
 
 # Stratum A: Primary Blind (zero overlap with prior IPI/coda studies; +-1 day date exclusion on all whale ledgers)
 STRATUM_A_PIPAN = [
@@ -172,10 +180,34 @@ def fetch_depth_meta(dep_prefix: str, dep_name: str, default_h_bot: float | None
 
 
 def _norm_dep_from_name(raw_name: str) -> str:
-    """Normalize PIPAN 10 kHz / 200 kHz filenames (e.g. Kauai_A_05_... or PHR_B_08_...) to deployment id."""
+    """Normalize PIPAN filenames or recorder/deployment IDs (e.g. pipan_wake_05, equator_01, Kauai_A_05_...)."""
     base = raw_name.rsplit("/", 1)[-1].lower()
+    if base.startswith("pipan_"):
+        base = base[6:]
     m = re.match(r"^(equator_a|kingman_a|palmyra_ns|palmyra_wt|tinian_a|wake_s|ladd_d|phr_a|phr_b|kauai_a|saipan_a|hawaii_k)_(\d{2})", base)
-    return f"{m.group(1)}_{m.group(2)}" if m else ""
+    if m:
+        return f"{m.group(1)}_{m.group(2)}"
+    short_map = {
+        "equator": "equator_a", "kingman": "kingman_a", "kauai": "kauai_a",
+        "saipan": "saipan_a", "tinian": "tinian_a", "wake": "wake_s", "ladd": "ladd_d",
+    }
+    m2 = re.match(r"^(equator|kingman|kauai|saipan|tinian|wake|ladd)_(\d{2})(?:$|_)", base)
+    if m2:
+        return f"{short_map[m2.group(1)]}_{m2.group(2)}"
+    return ""
+
+
+def _parse_event_utc_date(raw_utc: str) -> str | None:
+    s = raw_utc.strip()
+    if not s:
+        return None
+    if len(s) >= 10 and s[4] == "-" and s[7] == "-":
+        return s[:10]
+    try:
+        ts = float(s)
+        return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
+    except ValueError:
+        return None
 
 
 def load_prior_exclusions(repo_root: pathlib.Path) -> tuple[set[str], dict[str, set[str]], set[str]]:
@@ -230,6 +262,19 @@ def load_prior_exclusions(repo_root: pathlib.Path) -> tuple[set[str], dict[str, 
                     continue
                 d_str, _ = parse_stamp_date(fn)
                 _block(dep, d_str)
+
+    for rel, dep_col, utc_col in PIPAN10_EVENT_CSVS:
+        path = repo_root / rel
+        if not path.is_file():
+            raise RuntimeError(f"Missing PIPAN-10 event ledger: {path}")
+        with path.open(newline="") as f:
+            for row in csv.DictReader(f):
+                dep = _norm_dep_from_name(row.get(dep_col, "").strip())
+                if not dep:
+                    continue
+                d_str = _parse_event_utc_date(row.get(utc_col, ""))
+                if d_str:
+                    _block(dep, d_str)
 
     for rel in BACKGROUND_FILES_CSVS:
         path = repo_root / rel

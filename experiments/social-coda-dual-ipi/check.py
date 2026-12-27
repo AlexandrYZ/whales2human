@@ -214,6 +214,10 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
         if max(dec(r, "d1_p2_ratio") or D(0), dec(r, "d2_p2_ratio") or D(0)) >= Q_MIN
         and max(dec(r, "e1_p2_ratio") or D(0), dec(r, "e2_p2_ratio") or D(0)) >= Q_MIN
     )
+    tst_m = sum(
+        1 for r, _, _ in mt
+        if min(int(float(r.get(f"noise_{k}_n") or 0)) for k in ("d1", "d2", "e1", "e2")) >= MIN_CUTS
+    )
 
     pool = []
     for r, d1, d2, _ in coh:
@@ -303,6 +307,7 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
         "t3794_h20_union_excl": sum(1 for x in t20 if x["union_same_half"]),
         "t3794_stress_union_excl": sum(1 for x in ts if x["union_same_half"]),
         "p2_both_ge2": p2_ok,
+        "tested_4h_matched": tst_m,
         "alt_match_4h": sum(1 for r, _, _ in mt if sens_ok(r, "alt")),
         "s9_match_4h": sum(1 for r, _, _ in mt if sens_ok(r, "s9")),
         "compat_2h_clear": c2_n,
@@ -360,7 +365,7 @@ def verify_verdict(st: dict, nz: dict) -> str:
     tf = (st["t3794_nom_union_excl"] / float(m)) if m > 0 else 0.0
     if rate < 0.50 or st["shifted_seabed"] > m or (m > 0 and tf < 0.50):
         return "REFUTED"
-    nok = nz["tested_4h"] >= max(1, m // 2) and nz["low_match_4h"] == 0 and (nz["clear_4h"] == 0 or nz["match_4h"] / float(nz["clear_4h"]) <= 0.05)
+    nok = st["tested_4h_matched"] >= max(1, m // 2) and nz["low_match_4h"] == 0 and (nz["clear_4h"] == 0 or nz["match_4h"] / float(nz["clear_4h"]) <= 0.05)
     dok = st["decoy_n"] > 0 and st["excess_pp"] is not None and st["excess_pp"] >= 25.0 and st["perm_p"] is not None and st["perm_p"] <= 0.01
     if st["n_deployments"] >= 2 and rate >= 0.75 and dok and st["shifted_seabed"] == 0 and m > 0 and tf >= 0.75 and nok:
         return "CONFIRMED"
