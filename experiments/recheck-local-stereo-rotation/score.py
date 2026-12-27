@@ -148,7 +148,8 @@ def main():
     parser = cli(__doc__)
     parser.add_argument("--cases", type=Path, help="Optional private diagnostics output")
     args = parser.parse_args()
-    recs, calls, ends, counts = load(args.s07_dir, args.retag_csv, args.s06_mat)
+    recs, calls, ends, counts = load(
+        args.s07_dir, args.retag_csv, args.s06_mat, variant=args.projection)
     groups = defaultdict(list)
     for call in calls:
         groups[call.rec].append(call)
@@ -162,6 +163,7 @@ def main():
                    for offset, cases in shifts.items()}
     paired, pair_misses = pairs(recs, groups)
     output = {
+        "projection": args.projection,
         "input_counts": counts,
         "primary_flow": primary_counts,
         "primary": summarize(block_errors(primary, True)),

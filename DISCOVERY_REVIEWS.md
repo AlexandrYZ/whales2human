@@ -5301,7 +5301,7 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3105](https://github.com/DenisSergeevitch/whales2human/pull/3105) · No discovery changed and the progress bar is unchanged. [T-3105](theories/failed/slow-click-activity-clustering.md) tested whether completed slow-click cadence adds information on the arrangement of later detections at fixed activity count. Brier loss was 0.255313 with prior activity and context and 0.260500 adding the acoustic cue on 337 informative windows from spent recordings.
 
-2026-12-25 · @SeiOkami · [#3129](https://github.com/DenisSergeevitch/whales2human/pull/3129) · No discovery changed. [T-2946 · Within-block stereo delay](theories/failed/local-stereo-rotation.md) found greater error with the rotation correction in both calibration panels on one reused deployment. The progress bar is unchanged.
+2026-12-25 · @SeiOkami · [#3129](https://github.com/DenisSergeevitch/whales2human/pull/3129) · No discovery changed. [T-2946 · Within-block stereo delay](theories/failed/local-stereo-rotation.md) corrects the rotation projection. Both panels show a small average gain that reverses when the same block is omitted, so the frozen success rule fails on the reused deployment. The progress bar is unchanged.
 
 2026-12-24 · [#2690](https://github.com/DenisSergeevitch/whales2human/pull/2690) · **No discovery changed.** Three rows of the [current theories index](theories/current/README.md) had extra columns that GitHub does not show. Separators and escapes were repaired; no wording changed.
 

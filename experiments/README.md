@@ -57984,7 +57984,7 @@ Expect 213 old and 199 same-window positives across 5,618 windows, and paired cl
 
 ## T-2946 · Within-block stereo-delay forecast
 
-[Experiment and replay](recheck-local-stereo-rotation/README.md) · [Frozen plan](recheck-local-stereo-rotation/plan.md) · [Result](../theories/failed/local-stereo-rotation.md). The previous delay beat the aligned and displaced rotation predictions on 99 focal codas. Earlier-only calibration also lost on its 32 eligible codas. One reused sw061b deployment.
+[Experiment and replay](recheck-local-stereo-rotation/README.md) · [Frozen plan](recheck-local-stereo-rotation/plan.md) · [Result](../theories/failed/local-stereo-rotation.md). The frozen rotation projection slightly improved the average errors on 99 retrospective and 32 earlier-only codas. Both gains reversed when omitting the same block. The original projection is a separate sensitivity. One reused sw061b deployment.
 
 ## T-2805 Chance summary
 

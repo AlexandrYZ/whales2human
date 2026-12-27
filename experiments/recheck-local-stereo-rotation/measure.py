@@ -41,6 +41,8 @@ def cli(description):
     parser.add_argument("s07_dir", type=Path)
     parser.add_argument("retag_csv", type=Path)
     parser.add_argument("s06_mat", type=Path)
+    parser.add_argument("--projection", choices=("frozen", "legacy"), default="frozen",
+                        help="Frozen plan projection or the original implementation sensitivity")
     return parser
 
 
@@ -89,17 +91,23 @@ def unit(vector):
     return vector / length
 
 
-def projection(motion, sample):
+def basis(acceleration, magnetic):
+    forward = unit(acceleration)
+    side = unit(np.cross(acceleration, magnetic))
+    return np.column_stack((forward, side, np.cross(forward, side)))
+
+
+def projection(motion, sample, variant="frozen"):
     if sample < 0 or sample >= len(motion["A"]):
         return None
     try:
-        body_forward = unit(motion["Aw"][sample])
-        tag_side = unit(np.cross(motion["A"][sample], motion["M"][sample]))
-        unit(np.cross(motion["Aw"][sample], motion["Mw"][sample]))
-        unit(motion["A"][sample])
+        tag = basis(motion["A"][sample], motion["M"][sample])
+        wearer = basis(motion["Aw"][sample], motion["Mw"][sample])
     except ValueError:
         return None
-    return float(body_forward @ tag_side)
+    if variant == "legacy":
+        return float(wearer[:, 0] @ tag[:, 1])  # (W.T @ T)[0, 1]
+    return float((wearer @ tag.T)[0, 1])
 
 
 def best_delay(segment):
@@ -146,7 +154,8 @@ def extract(pcm, times, competing, audit, delay_method):
     return np.median(accepted, axis=0) if len(accepted) >= 3 else None
 
 
-def load(audio, retag, mat, delay_method=best_delay):
+def load(audio, retag, mat, delay_method=best_delay,
+         projection_method=projection, variant="frozen"):
     verify_inputs(audio, retag, mat)
     motion = loadmat(mat, variable_names=["A", "M", "Aw", "Mw", "fs"])
     if motion["fs"].item() != 10:
@@ -186,7 +195,7 @@ def load(audio, retag, mat, delay_method=best_delay):
             exclusions["under_three_clicks"] += 1
             continue
         k = int(10 * start)
-        pose = {shift: projection(motion, k + shift) for shift in (-1, 0, 1)}
+        pose = {shift: projection_method(motion, k + shift, variant) for shift in (-1, 0, 1)}
         if pose[0] is None:
             exclusions["invalid_frame"] += 1
             continue
