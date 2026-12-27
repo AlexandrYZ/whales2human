@@ -518,6 +518,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @loglapa · [#2052](https://github.com/DenisSergeevitch/whales2human/pull/2052) | T-2052 · [A less direct turn](theories/failed/paired-path.md) | Reuse DSWP recordings via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gaps and Jacobs et al. [S06](#s06-depth-and-posture) v2 for heading, pitch and depth groups on six 2015 tags at ledger hashes and terms. [S2052H](#s2052h-dswp-listing-comparison) compares [S07](#s07-wham-clips) with a second listing. |
 | 2026-12-23 | @loglapa · [#2067](https://github.com/DenisSergeevitch/whales2human/pull/2067) | T-2067 · [Tilt share](theories/failed/paired-plane.md) | Reuse DSWP recordings via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gaps and Jacobs et al. [S06](#s06-depth-and-posture) v2 for heading, pitch and depth groups on six 2015 tags at ledger hashes and terms. [S2067D](#s2067d-dryad-tag-inventory) checks availability. |
 | 2026-12-23 | @loglapa · [#2072](https://github.com/DenisSergeevitch/whales2human/pull/2072) | T-2072 · [Banking before turning](theories/failed/paired-bank.md) | Reuse DSWP recordings via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gaps and Jacobs et al. [S06](#s06-depth-and-posture) v2 for heading, pitch, roll and depth groups on six 2015 tags at ledger hashes and terms. [S2072Z](#s2072z-zenodo-tag-inventory) checks availability. |
+| 2026-12-26 | @Waland2 · [#3400](https://github.com/DenisSergeevitch/whales2human/pull/3400) | [T-3400 · Ionian click plots and track hours](theories/current/ionian.md) | [S3400C](#s3400c-ionian-pulse-spacing-plots) display labels, image pairs, load records, chart and published sample totals. [S3400M](#s3400m-ionian-track-examples) figure clocks and assignment limits. Public derivatives only. |
 | 2026-12-23 | @loglapa · [#2079](https://github.com/DenisSergeevitch/whales2human/pull/2079) | T-2079 · [Quick repeats and smooth motion](theories/current/paired-smooth.md) | Reuse DSWP recordings via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gaps and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth groups on six 2015 tags at ledger hashes and terms. [S2079F](#s2079f-figshare-tag-inventory) checks availability. |
 | 2026-12-24 | @ormeilu · [#2402](https://github.com/DenisSergeevitch/whales2human/pull/2402) | [T-474 · Faster calling and the next 20 seconds](theories/failed/eight-onsets.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) onsets and roles with Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure on ten tags. Check depth change after eight codas and prior speed. SHA-256 verified. No raw data included. |
 | 2026-12-24 | @ormeilu · [#2404](https://github.com/DenisSergeevitch/whales2human/pull/2404) | [T-2404 · Are click starts and depth crossings interchangeable?](theories/failed/dive-order.md) | Reuse the Marques supplement [S429C](#s429c-click-times-of-tagged-sperm-whales) for runs, Jacobs et al. [S06](#s06-depth-and-posture) v2 for pressure and @yesetsissenov’s [S1639B](#s1639b-wear-intervals-for-surface-crossings) for wear on five Dominica dates. Verified [SHA-256 pins](experiments/click-descent-lag/plan.md). No source rows included. |
@@ -2994,6 +2995,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @loglapa [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611) | [T-1611](theories/failed/received-dive.md) | Reuse Burslem et al. [S117A](#s117a-azores-audit) Case 1 v1 as in #117 and #113. Join nonfocal coda starts to filmed travel and dive annotations for whale 3 and inspect soundtrack peaks. No separate license identified. Aggregate results only. |
 | 2026-12-22 | @vezmenov · [#1639](https://github.com/DenisSergeevitch/whales2human/pull/1639) | [T-1639 · The first shallow crossing](theories/current/first-under.md) | [S06](#s06-depth-and-posture) and [S1639B](#s1639b-wear-intervals-for-surface-crossings). Use depth and wear masks on day 078, 090 and 100 a/b of 2015. Apply the clocks from #1621. |
 | 2026-12-22 | @loglapa · [#1659](https://github.com/DenisSergeevitch/whales2human/pull/1659) | [T-1659 · Buzz duration and further descent](theories/current/dive-floor.md) | Reuse [S101B](#s101b-buzz-tables) btab start, duration and buzztype, [S148M](#s148m-norwegian-minute-records) mtab clocks, depth_first and nBUZZ, [S299R](#s299r-regular-search-trains) BUZZ starts, durations and audit methods. [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) via existing deployment and sonar cutoffs. All seven 199/182/186 views. Derived forecast errors only. Reused internal T-401 and T-1230 screens for proximity and alternatives. |
+| 2026-12-26 | @TeaOwl [#3403](https://github.com/DenisSergeevitch/whales2human/pull/3403) | [T-1659 · 2019 descent](theories/failed/dive-floor19.md) | Reuse [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments), [S2648R](#s2648r-norwegian-sound-intervals) after [#300](theories/failed/buzz-ffi.md) and [#2648](experiments/click-imprint/intervals.md). Join baseline depth to completed BUZZ intervals for a five-minute forecast. Credit Wensveen et al., Kvadsheim, Lam, 3S field and annotation teams and Burslem, Miller and Isojunno for the OSF tables. Local use only. |
 | 2026-12-22 | @Danikanik · [#1667](https://github.com/DenisSergeevitch/whales2human/pull/1667) | [Listener map](theories/current/listener-map.md) | Reuse S06 pressure of 13 tags (CC BY 4.0). The own forecast of departures and turns (`own.json`) was fitted on ten tags of [S-GOC](#s-goc-gulf-of-california-depth-tags) (Irvine et al. 2019, CC0) in #1577. S429C click times and S19A codas are link only: totals, no single times. Hashes in [inputs.sha256](experiments/listener-map/inputs.sha256). |
 | 2026-12-23 | @eugeneasib with OpenAI Codex · [#2340](https://github.com/DenisSergeevitch/whales2human/pull/2340) | T-2340 · [A family of listener forecasts](tools/listener-family.md) | No external recordings or data. Invented counts only. Extends the [steward rehearsal](tools/blinded-pilot.md) and [encounter register](tools/encounter-register.md) with a family-level decision. [Holm (1979) and references](tools/listener-family.md#references). |
 | 2026-12-24 | @DenisSergeevitch · [#2693](https://github.com/DenisSergeevitch/whales2human/pull/2693) | [T-2693](.agents/skills/autoresearch/references/commands/classic.md#what-could-this-study-detect) | Updated Udit Goenka’s bundled [S12](#s12-autoresearch) adaptation and linked K-Dense’s [S146K](#s146k-research-skills) guide, both MIT. Reused only @Danikanik’s [#1667 summary](theories/current/listener-map.md#what-new-recordings-must-bring) and [simulation output](experiments/listener-map/plan-output.txt) (S06, S-GOC, S429C, S19A). Linked @storozhukkk’s [#1994 coverage audit](theories/failed/content-loss.md) and @eugeneasib’s [#2340 synthetic example](tools/listener-family.md). No new external material or raw data used. Original terms unchanged. |
@@ -3402,6 +3404,39 @@ Dryad public dataset metadata, 23 December 2026. [Researchers, titles, eight DOI
 ## S2072Z Zenodo tag inventory
 
 Zenodo public dataset metadata, 23 December 2026. [Researchers, deposit links, query and replay](experiments/paired-bank-archive.md). Availability only. No recordings copied.
+
+## S3400C Ionian pulse spacing plots
+
+**Francesco Caruso, Virginia Sciacca, Giorgio Bellia, Emilio De Domenico,
+Giuseppina Larosa, Elena Papale, Carmelo Pellegrino, Sara Pulvirenti,
+Giorgio Riccobene, Francesco Simeone, Fabrizio Speziale, Salvatore Viola
+and Gianni Pavan** (2015), [Size Distribution of Sperm Whales Acoustically
+Identified during Long Term Deep-Sea Monitoring in the Ionian Sea](https://doi.org/10.1371/journal.pone.0144503)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
+and [accompanying dataset, Zenodo 33202 v1](https://doi.org/10.5281/zenodo.33202)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+Credit the NEMO-OνDE and INFN-LNS teams for collection and the authors
+for detection, manual review and plots. After the
+[S2072Z metadata screen](#s2072z-zenodo-tag-inventory), T-3400
+read the full `NEMO-OvDE_Dataset.zip` (MD5 `65f527d79490aece2235f2412ab060b4`),
+7,974 PNGs and three text logs, plus the paper's methods, Fig. 7,
+Table 1 and totals. [Hashes, downloads and transformation](experiments/ionian/README.md).
+The indexes and comparisons are our derivatives. No audio or plots redistributed.
+
+## S3400M Ionian track examples
+
+**Letizia Stella Di Mauro, Dídac Diego-Tortosa, Virginia Sciacca, Giorgio
+Riccobene and Salvatore Viola** (2025), [Acoustic Tracking of Sperm Whales
+(*Physeter macrocephalus*) in the Central Mediterranean Sea Using the
+NEMO-OνDE Deep-Sea Observatory](https://doi.org/10.3390/jmse13040682),
+JMSE 13(4), 682 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+Extend [S1346A](#s1346a-additional-tracking-source-screen) with the published
+PDF at the [pinned hash](experiments/ionian/audit.py), methods and
+manually read figure clocks (5, 6, 11 and 12). Credit INFN-LNS and CNR-ISP,
+Di Mauro and Viola for tracking software, Di Mauro and Sciacca for
+validation and Diego-Tortosa for visualization. Same station recordings
+as the earlier work may underlie the plots. The paper refers readers to
+the authors for data. No request made, no trajectory files or positions used.
 
 ## S2958A Arctic station and specimen search
 
