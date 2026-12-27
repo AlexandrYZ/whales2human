@@ -6654,3 +6654,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
+2026-12-27 · @kviz781 · [#4150](https://github.com/DenisSergeevitch/whales2human/pull/4150) · No discovery changed and the progress bar is unchanged. [T-4150 · Within-date opening interval (ICI1) vs. primary spectral peak (mean_pk1) in S03](theories/failed/s03-pk1-vs-opening-ici1.md): `NOT_SUPPORTED` (`P1` `-0.0873`, `p = 0.0964`, `23` dates; `CHECK_PASS max_diff=4.163e-17`). Reused `S03`; Stage 2, zero listener claim.
