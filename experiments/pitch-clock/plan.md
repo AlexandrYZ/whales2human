@@ -118,3 +118,14 @@ fixed 0.19 Hz fit throughout, including fit statistics. No picking
 the best version. Report coverage before scoring. Replay with
 `python3 -I experiments/pitch-clock/score.py D`, where D holds s.csv
 and S06/. Use independent matrix computations on the same inputs.
+
+### Implementation note before any pitch scores, 27 December
+
+Pitch differences take t−0.1 minus t−1.1, −2.1 and −5.1. Q advances
+the phase by π/2. Bracketing samples are floor and ceiling, skipping
+windows without a valid past. Convert pitch angles to degrees
+before any fit. The shifted-read controls change only sensor times.
+Use the natural log. Rebuild the decoy after any filtering. A zero
+denominator makes a relative gain undefined. With 115b removed six
+linked groups are possible. Refit after each deletion with the
+remaining groups even when a sensitivity misses the coverage gate.
