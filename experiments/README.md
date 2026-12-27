@@ -42890,11 +42890,13 @@ python3 gulf-ships-again/seven.py look                                        # 
 python3 gulf-ships-again/twice.py                                             # two minutes, the turn counted once
 python3 gulf-ships-again/how_much.py                                          # two minutes, how much that hangs on the size of the turn and on the units
 python3 gulf-ships-again/made_up.py                                           # three minutes, made-up seasons with nothing but a turn
+python3 gulf-ships-again/same_step.py passage old.csv                         # three minutes, one_passage.py with the turn counted once
+python3 gulf-ships-again/same_step.py steady                                  # seconds, allowed.py for T-2233 with the turn counted once
 ```
 
 Expect for reading 1 twice `A TURN ALONE DOES NOT MAKE IT`, and for reading 2 twice `A TURN STAYS POSSIBLE` ([new ships](gulf-ships-again/score-new.txt), [new and old](gulf-ships-again/score-joined.txt)), the [recount](gulf-ships-again/recount.txt), the [planned tries to break it](gulf-ships-again/breaks.txt) and the [times between](gulf-ships-again/between.txt). Made before the score: `recount.py power old.csv` ([output](gulf-ships-again/power.txt)) and `new_ships.py planted` ([output](gulf-ships-again/planted.txt)), two minutes each.
 
-The second plan gives twice `A TURN ALONE DOES NOT MAKE IT` ([output](gulf-ships-again/seven-score.txt)), the [looks without a vote](gulf-ships-again/seven-look.txt), and with the turn counted once [this](gulf-ships-again/twice.txt) and [this](gulf-ships-again/how-much.txt). How often the corrected test denies a turn that is there: [made-up seasons](gulf-ships-again/made-up.txt). Made before its score: `seven.py before` ([output](gulf-ships-again/seven-before.txt)) and `seven.py power` ([output](gulf-ships-again/seven-power.txt), some minutes).
+The second plan gives twice `A TURN ALONE DOES NOT MAKE IT` ([output](gulf-ships-again/seven-score.txt)), the [looks without a vote](gulf-ships-again/seven-look.txt), and with the turn counted once [this](gulf-ships-again/twice.txt) and [this](gulf-ships-again/how-much.txt). How often the corrected test denies a turn that is there: [made-up seasons](gulf-ships-again/made-up.txt). Two older checks with the turn counted once: [without one passage](gulf-ships-again/same-step-passage.txt), [steady turns](gulf-ships-again/same-step-steady.txt). Made before its score: `seven.py before` ([output](gulf-ships-again/seven-before.txt)) and `seven.py power` ([output](gulf-ships-again/seven-power.txt), some minutes).
 
 ## May deadline
 
