@@ -62901,6 +62901,17 @@ python3 $E/figure.py
 
 Expect `all: 10,981 pair-minutes, +0.343 ms2, SD by chance 0.267, p 0.1038`. Each line of [gate.csv](heard-click/results/gate.csv) names its push, its seed and its set. A push of 2.2 ms made at the whale is planted as 2.06, because the sound keeps 0.88 of a squared push.
 
+## NEW Which track stays nearest at Blake Escarpment?
+
+[Result](nearest-shift/results.md), [plan and five input hashes](nearest-shift/plan.md), [exact counts](nearest-shift/summary.txt). Follow-up to [T-3145](../theories/failed/heard-click.md). Python 3.11+, standard library, offline.
+
+```sh
+python3 -I -B experiments/nearest-shift/analyze.py
+python3 -I -B experiments/nearest-shift/recount.py
+```
+
+Both outputs match summary.txt. On 2,886 decisions with alternatives, separate versus shared horizontal range errors of ±15% displaced the nearest track 8.49 to 8.57 percentage points more often. The 10-point prediction failed.
+
 ## Opening-tempo to closing-gap scaling within identified whales and matched coda types
 
 [Plan](opening-tempo-within-whale/plan.md) (frozen at `77f848578`) · [Results](../theories/current/opening-tempo-within-whale.md) · [JSON](opening-tempo-within-whale/results.json). Standard library only (Python 3.11+). Keep [S19A](../SOURCES.md#s19a-retagged-deployment) (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`) and [S01](../SOURCES.md#s01-dominica-dialogues) (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`) outside the checkout.

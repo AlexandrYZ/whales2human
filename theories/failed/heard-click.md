@@ -45,6 +45,10 @@ In 64 new sets of tracks from different days the original model's upper limit co
 
 The observed score here stays +0.343 ms², below every 2.2 ms simulation under either rule. These checks qualify the size limit. They give no new evidence of a response and no new limit on actual whales.
 
+## Which neighbour stays nearest?
+
+27 December 2026, NEW, @antonakulov with OpenAI Codex. The [range sensitivity check](../../experiments/nearest-shift/results.md) kept the scored candidates fixed. Only 2,886 of the 6,489 B-minutes had more than one candidate. With a horizontal range change of ±15% per track for the whole recording, the nearest changed 8.49 to 8.57 percentage points more often on average than with a shared change. The planned 10-point contrast failed. Actual range errors remain unmeasured here. Neither the response score nor its calibration was recomputed.
+
 ## What this cannot say
 
 - **Only the next click.** Pace, depth, course and pauses are other questions. "Not seen" does not mean that whales do not listen to each other.
