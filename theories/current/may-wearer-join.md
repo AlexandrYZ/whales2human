@@ -216,7 +216,10 @@ compares complete click sequences across tags, and the [interval builder](../../
 requires follow-up beyond the origin. As in the [2014–2016 audit](../../experiments/join-correction/README.md#same-history-different-input),
 the [ending controls](../../experiments/may_wearer_join.py#L275-L299)
 use completed annotations. A later click can change whether the
-last visible click counts as an end. The May 2018 results describe
+last visible click counts as an end. In T-737's 2014–2016 recordings,
+the strict check found [two examples among 959 wearer starts](../../experiments/join-correction/ending.txt#L7).
+This is not an exhaustive count of inputs affected by later clicks.
+The May 2018 results describe
 an association in the annotations. **We did not rescore the 2018
 data for this correction.**
 
