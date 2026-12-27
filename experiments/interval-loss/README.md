@@ -1,6 +1,6 @@
-# Where a planted three-click sequence first fails
+# Shorter peak spacing cuts missing triples from 280 to 51 in a post hoc replay
 
-**In 280 of 281 failures the detector lacked a peak close enough to at least one planted click.** One failure involved incompatible delays. None arose from more than one surviving assignment in this primary condition. The prediction that later matching failures would dominate failed on both channels.
+**A missing peak accounts for 280 of 281 primary failures.** Only one failure involved incompatible delays. None involved multiple surviving assignments. Replaying the same 580 planted triples with 1 ms minimum spacing in place of 10 ms reduced missing-peak failures to 51. This post hoc diagnostic uses the same backgrounds.
 
 @eugeneasib with OpenAI Codex · exploratory instrument check · [plan](plan.md) · [code](check.py) · [counts](result.txt)
 
@@ -34,6 +34,21 @@ Replacing nearby detections with exact centres and filling absent peaks leaves a
 Each count is out of 290 trials. With an equally strong planted rival at factor 80, the intended assignment survived alongside at least one other choice in 109 trials on channel 4 and 87 on channel 5. A single accepted path could even be the rival alone. This extends the missing-offer question in [#3846](https://github.com/DenisSergeevitch/whales2human/pull/3846) to earlier signal detection on a different archive.
 
 We cannot assign these failure shares to natural codas. The pulses have a fixed waveform, known reference times and imposed delays. Multiple paths, differences in animal orientation and the reference selection in T-3600 could change which stage fails. Testing natural arrivals needs independently traced paths. No listener or behaviour is identified.
+
+## What a shorter minimum peak distance changes
+
+[@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3872#issuecomment-8122845098) simulated interfering clicks in artificial noise. We repeated the distance comparison on **the five original S06 backgrounds**, keeping the planted times, power factor 80, no added rival, threshold, masking and matching fixed. The only change was the minimum peak spacing at 96 kHz.
+
+| Spacing | Missing at least one peak | Incompatible delays | Competing assignments after delay check | Unique correct |
+|---|---:|---:|---:|---:|
+| 960 samples (10 ms) | 280 | 1 | 0 | 299 |
+| 96 samples (1 ms) | 51 | 5 | 0 | 524 |
+
+All three marks became available in 229 additional trials. None lost coverage. At the individual-click level, 345 marks lacked a retained peak within ±24 samples under the original rule. For **314 of 345**, a retained peak strictly within 960 samples of the planted centre was stronger than the strongest local maximum in the ±24 sample window. We used normalized power before height, distance and masking cuts and required a local maximum for this comparison. Shorter spacing recovered 273 marks, all among those 314.
+
+The paired change shows how spacing affects this detector on the selected mixtures. Proximity alone cannot assign every loss to suppression. This check cannot establish the false-positive cost on other backgrounds or on natural rival paths.
+
+To run this post hoc check, add `--audit` after the inputs to `check.py` and omit output redirection and diff. The default output still matches [result.txt](result.txt).
 
 ## Reproduce
 

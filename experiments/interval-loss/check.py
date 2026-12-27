@@ -50,9 +50,9 @@ def half_seconds(y):
     return z
 
 
-def detect(y, z):
+def detect(y, z, distance=960):
     floor = np.interp(np.arange(len(y)), np.arange(120)*48000+24000, z)
-    peaks = signal.find_peaks(y/floor, height=20, distance=960)[0]
+    peaks = signal.find_peaks(y/floor, height=20, distance=distance)[0]
     phase = peaks % FS
     return peaks[(peaks >= 4800) & (len(y)-peaks >= 4800) &
                  (np.minimum(phase, FS-phase) >= 288)]
@@ -133,6 +133,47 @@ def trial(raw, scale):
         yield q, arm, np.stack([rows[quiet].sum(axis=0), rows[~quiet].sum(axis=0)])
 
 
+def suppression(folder):
+    """Post hoc check requested in review. Do not tune on the resulting counts."""
+    unit = np.zeros(4096)
+    unit[2048+J] = PULSE
+    scale = power(unit).max()
+    print("q80, intended alone. Missing marks can share a trial.")
+    print("file ch n misses960 misses96 correct960 correct96 competing96 "
+          "missing_marks960 near_stronger restored96 restored_stronger missing_triples_saved new_losses")
+    summary = []
+    for m, data in files(folder):
+        for channel in (4, 5):
+            stream = signal.resample_poly(data[:, channel-1].astype(float)/32768, 1, 3)
+            baseline = np.median(half_seconds(power(stream)))
+            stream[TRUE[:, :, None]+J] += PULSE*np.sqrt(80*baseline/scale)
+            y = power(stream)
+            z = half_seconds(y)
+            old, new = detect(y, z), detect(y, z, 96)
+            a, b = score(old, True), score(new, True)
+            ratio = y/np.interp(np.arange(len(y)), np.arange(120)*48000+24000, z)
+            # All maxima before distance and masking, including below threshold.
+            maxima = signal.find_peaks(ratio)[0]
+            missing = near = restored = both = 0
+            for t in TRUE.ravel():
+                if np.any(abs(old-t) <= 24):
+                    continue
+                missing += 1
+                local = maxima[abs(maxima-t) <= 24]
+                strongest = ratio[local].max(initial=0)
+                stronger = bool(len(local) and np.any(ratio[old[abs(old-t) < 960]] > strongest))
+                back = bool(np.any(abs(new-t) <= 24))
+                near += stronger
+                restored += back
+                both += stronger and back
+            row = [len(a), a[:,1].sum(), b[:,1].sum(), a[:,4].sum(), b[:,4].sum(),
+                   b[:,3].sum(), missing, near, restored, both,
+                   (a[:,1] > b[:,1]).sum(), (a[:,1] < b[:,1]).sum()]
+            print(m, channel, *row)
+            summary.append(row)
+    print("total *", *np.sum(summary, axis=0))
+
+
 def tests():
     t = REF[0]
     truth = TRUE[0]
@@ -179,4 +220,7 @@ def main(folder):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    if sys.argv[2:] == ["--audit"]:
+        suppression(Path(sys.argv[1]))
+    else:
+        main(Path(sys.argv[1]))

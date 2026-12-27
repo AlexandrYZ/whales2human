@@ -4,7 +4,7 @@
 
 Does matching account for more misses than peak detection on planted triples? If matching dominates, more failures should occur after all three peaks pass the timing tolerance than before.
 
-**280 of 281 primary misses lacked at least one peak within tolerance. With a rival present, 60/290 and 52/290 trials on channels 4 and 5 produced unique wrong assignments.**
+**280/281 primary misses lacked a peak. On the same planted trials, reducing peak distance from 960 to 96 samples post hoc cut missing triples to 51/580 and raised unique correct triples from 299 to 524.**
 
 At power ratio 80 without a rival, channel 4 lost 130 at detection and one at delay matching. Channel 5 lost 150 at detection. With exact peaks, 285 and 288 of 290 triples survived. Planted pulses in five previously used minutes have known times. The breakdown does not identify the cause of losses for natural trains.
 
