@@ -61827,6 +61827,19 @@ python3 -I $E/after_score.py
 
 Expect `all checks: PASS` and `nothing planted: CONFIRMED 0, REFUTED 20, INCONCLUSIVE 0` in the design run, `+3.500 m (95% -1.030 to +7.336)` and `Verdict by the frozen rule: REFUTED` in the score, and `167 of 167 numbers agree with results.json` with `PASS` from the second count. Fixed seeds, so all outputs repeat. The design run takes about two minutes, the others under half a minute each. In `results.json` the readings without a vote are the first item of the list `sensitivity`.
 
+### T-3630 · S429C consecutive deep-dive acoustic duration autocorrelation
+
+[Result](../theories/failed/s429c-consecutive-dive-dur-autocorr.md) · [plan](s429c-consecutive-dive-dur-autocorr/plan.md) · [scorer](s429c-consecutive-dive-dur-autocorr/score.py) · [independent stdlib check](s429c-consecutive-dive-dur-autocorr/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-consecutive-dive-dur-autocorr/score.py --self-test
+python3 -I experiments/s429c-consecutive-dive-dur-autocorr/score.py --data-dir "$D" --json-out "$D/t3630.json"
+python3 -I experiments/s429c-consecutive-dive-dur-autocorr/check.py --data-dir "$D" --score-json "$D/t3630.json"
+python3 -I experiments/s429c-consecutive-dive-dur-autocorr/posthoc_perm_bias.py --data-dir "$D"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0696`, `p = 0.1858`; `G4` depth-residualized `+0.0223`, `p = 0.6600`), and `CHECK_PASS max_diff=1.388e-17`.
+
 ### T-3627 · Cross-ocean coda click count (`m`) vs. relative duration variability
 
 [Result](../theories/failed/cross-ocean-coda-click-count-vs-tempo-cv.md) · [plan](cross-ocean-coda-click-count-vs-tempo-cv/plan.md) · [scorer](cross-ocean-coda-click-count-vs-tempo-cv/score.py) · [independent stdlib check](cross-ocean-coda-click-count-vs-tempo-cv/check.py). Reuses pinned `pacific_coda_data.csv`, `med.csv`, `DominicaCodas.csv` (`utf-8-sig`), and `S19A.csv` outside the repository (SHA-256 verified).
