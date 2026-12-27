@@ -35193,6 +35193,17 @@ of repeated vectors gives 36 code-days, 83.20% vs 68.75%. No manual steps.
 
 ## Disjoint ending comparisons
 
+[T-3827, W01 single-use audit](w01-single-use/results.md) by @antonakulov ([#3827](https://github.com/DenisSergeevitch/whales2human/pull/3827)).
+[Plan](w01-single-use/plan.md), [input retrieval and replay](w01-single-use/results.md#replay-and-provenance)
+and [expected output](w01-single-use/audit.txt). With the pinned S01 and
+S19A files under D, both standard-library programs give +3 to +11 in
+26 disjoint pairs common to both tables after the full view screen.
+
+```sh
+python3 -I experiments/w01-single-use/analyze.py "$D"
+python3 -I experiments/w01-single-use/recount.py "$D"
+```
+
 [T-843](../theories/current/disjoint-peers.md) · Use the [S01 download](#start-with-one-file).
 Requires SciPy with `optimize.milp`. Tested on Python 3.12.16 and SciPy 1.17.0.
 
