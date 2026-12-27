@@ -109,3 +109,20 @@ keeping earliest d per block then d strictly after the last
 retained target (tie by cue line). No iid tests. Check counts
 and losses by a second scan and CDF bisection. Run from root
 with python3 -I experiments/late-turn/run.py ../metronome19.csv.
+
+## 2026-12-27 · After scoring
+
+Observed 10 B starts before A in 38, eight replacing targets on
+the 36 common cases. The half shift lost 243 ms at d and 195 ms
+at A. To check whether these losses hinge on choosing one half,
+give the best hindsight gain over own for any single fraction
+from 0 to 1, clipping at the same deadline. For each panel
+evaluate endpoints, target crossings and upper clipping points
+(piecewise linear mean absolute loss, as in the
+[#3672 review](https://github.com/DenisSergeevitch/whales2human/pull/3672#issuecomment-8106922610)).
+Repeat on common and replaced, live >150 ms, steady and ties
+only. Count how many earlier B starts are already in the first
+0.5 s after d, before a delay above threshold is established.
+Give examples and audit each change in residual sign. Show
+unweighted losses as a concentration check. These diagnostics
+cannot rescue the registered rule.
