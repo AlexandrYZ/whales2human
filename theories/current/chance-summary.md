@@ -8,7 +8,7 @@
 
 ## Which comparison are you planning?
 
-Each row is a way a comparison misled, or was shown to be able to mislead. About half of the numbers are rates from studies in which no whale could mind another: simulated ones, or real whales that never met set side by side. The others come from the recordings. *Found* and *false alarm* mean p ≤ .05. *Passed*, *support* and *said yes* mean the page's own rule. A few pages are about other animals and say so.
+Each row is a way a comparison misled, or was shown to be able to mislead. In the last row a planned check caught it in time. About half of the numbers are rates from studies in which no whale could mind another: simulated ones, or real whales that never met set side by side. The others come from the recordings. *Found* and *false alarm* mean p ≤ .05. *Passed*, *support* and *said yes* mean the page's own rule. A few pages are about other animals and say so.
 
 | If you plan to … | What happened here | What the page did or proposes |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ Some tests kept their power when checked. One noticed frogs that time their call
 
 ## Before you score
 
-1. Run your whole rule on worlds without an effect that keep each animal's own rhythm and the gaps in the record. [The null bench](../../tools/null-bench.md) does part of this for exchanges of codas. Its whales share no mood, noise or company, so real false alarms can be higher. For seven tests of whales heard less after something comes, a second bench moved the arrivals to dates when nobody came ([T-2798](../failed/nobody-came.md)). No program made a sizeable loss by itself, the planned verdict is "mixed", and three of the seven were not yet confirmed by a second count. The bench itself leaned for one program: moved events must meet exactly the condition of the comparison times, and be few enough to leave those times as they were.
+1. Run your whole rule on worlds without an effect that keep each animal's own rhythm and the gaps in the record. [The null bench](../../tools/null-bench.md) does part of this for exchanges of codas. Its whales share no mood, noise or company, so real false alarms can be higher. For seven tests of whales heard less after something comes, a second bench moved the arrivals to dates when nobody came ([T-2798](../failed/nobody-came.md)). No program made a sizeable loss by itself, the planned verdict is "mixed", and three of the seven were not yet confirmed by a second count. The bench itself leaned a little for one program: moved events must meet exactly the condition of the comparison times, and be few enough to leave those times as they were.
 2. Print where the shuffled values lie, and how many cases the shuffle can change. Count separately the cases in groups whose **score** can change. In the [T02 return forecast](../../experiments/target-clock-bouts/README.md), 24 of 103 tempo flags could move within conversations. Two could only swap between returns that were both early, leaving the score fixed.
 3. Plant the effect in the raw record, all cases together, and pass it through every step. Say [what the study could detect](../../.agents/skills/autoresearch/references/commands/classic.md#what-could-this-study-detect) before the score.
    In [36 clips combined in pairs](../../discoveries/six-in-mixtures.md), scattering the observed losses at random underestimated the number of intact six-click runs. For tests that require several earlier marks in a row, check losses by level above background too.
