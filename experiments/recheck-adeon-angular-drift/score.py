@@ -197,8 +197,24 @@ def hier_weights(keys):
     ])
 
 
+def pair_key(row):
+    return tuple(sorted(row[3:5]))
+
+
 def pair_training_weights(rows):
-    return hier_weights([(row[0], row[1:3], row[3:5]) for row in rows])
+    return hier_weights([(row[0], row[1:3], pair_key(row)) for row in rows])
+
+
+def check_pair_weights(rows):
+    recording = [row for row in rows if row[1:3] == ("705", "20200317T151956Z")]
+    counts = Counter(pair_key(row) for row in recording)
+    assert counts == {(0, 2): 3, (1, 2): 3, (1, 3): 2}, counts
+    swapped = [(*row[:3], row[4], row[3], row[5]) if i % 2 else row
+               for i, row in enumerate(recording)]
+    expected = [1 / (3 * counts[pair_key(row)]) for row in recording]
+    for sample in (recording, swapped):
+        np.testing.assert_allclose(pair_training_weights(sample), expected, rtol=0, atol=1e-12)
+    print("Pair weights: AMAR705.20200317T151956Z has three equal totals (3, 3, 2 windows)")
 
 
 def full_rank(design, w, rank):
@@ -409,7 +425,7 @@ def summarize(rows, losses, by_day=False):
         by_unit[stamp[:8] if by_day else block].append(i)
     result = {}
     for unit, indices in sorted(by_unit.items()):
-        keys = [(rows[i][1:3], rows[i][3:5]) for i in indices]
+        keys = [(rows[i][1:3], pair_key(rows[i])) for i in indices]
         average = hier_weights(keys) @ np.array([losses[i] for i in indices])
         result[unit] = average
     return result
@@ -530,29 +546,27 @@ def score_models(rows, windows, fit, missed):
                 and all(x is not None and improvement(x, reverse) > 0 for x in sensitivities)):
             favorable.append(name)
     print("Verdict:", " and ".join(favorable) if favorable else "unresolved")
-    march = [row for row in rows if not row[2].startswith("20200317")]
-    march_windows = {
-        (serial, stamp, window, whale): windows[serial, stamp, window, whale]
-        for _, serial, stamp, first, second, window in march
-        for whale in (first, second)
-    }
-    _, march_losses, _ = real_score(
-        march, march_windows, folds(march, march_windows), "Post hoc: drop 17 March 2020",
-    )
-    print(len(march_losses), "scored pair-windows in",
-          len(summarize(march, march_losses)), "blocks after deletion")
+    for dates, label in (
+        ({"20200317"}, "17 March 2020"),
+        ({"20200317", "20200503"}, "17 March and 3 May 2020"),
+    ):
+        retained = [row for row in rows if row[1] != "705" or row[2][:8] not in dates]
+        reduced_fit = folds(retained, windows)
+        _, reduced_losses, _ = real_score(retained, windows, reduced_fit, f"Post hoc: drop {label}")
+        n_removed = sum(rows[i][1] == "705" and rows[i][2][:8] in dates for i in loss_cases)
+        n_supported = sum(len(test) for _, test, *_ in reduced_fit[0].values())
+        n_blocks = len({block for block, _ in reduced_fit[0]})
+        print(n_removed, "originally scored pair-windows removed.",
+              n_supported, "supported pair-windows in", n_blocks, "blocks.",
+              len(reduced_losses), "pair-windows scored after deletion.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("misses", nargs="?", type=Path)
     args = parser.parse_args()
-    toy = [(0, 1), (0, 1), (0, 2), (1, 2)]
-    toy_rows = [("block", "device", "recording", a, b, i)
-                for i, (a, b) in enumerate(toy)]
-    np.testing.assert_allclose(pair_training_weights(toy_rows),
-                               [1 / 6, 1 / 6, 1 / 3, 1 / 3], rtol=0, atol=1e-12)
     rows, windows, counts, missed = select()
+    check_pair_weights(rows)
     fit = folds(rows, windows)
     ready, failed = fit[:2]
     describe(rows, counts, ready, failed)

@@ -135,6 +135,14 @@ def weights(keys):
     ])
 
 
+def pair_key(row):
+    return frozenset(row[3:5])
+
+
+def training_product_weights(rows):
+    return weights([(row[0], row[1:3], pair_key(row)) for row in rows])
+
+
 def supported(array, weight):
     weighted = array * np.sqrt(weight[:, None])
     norms = np.sqrt((weighted ** 2).sum(axis=0))
@@ -167,7 +175,7 @@ def build(rows, values):
             unique[left[i]] = unique[right[i]] = rows[i][:3]
         seen = sorted(unique)
         m_weight = weights([unique[k] for k in seen])
-        p_weight = weights([(rows[i][0], rows[i][1:3], rows[i][3:5]) for i in train])
+        p_weight = training_product_weights(rows[i] for i in train)
         if not supported(means[seen], m_weight) or not supported(
             np.c_[np.ones(len(train)), products[train]], p_weight
         ):
@@ -216,7 +224,7 @@ def losses(rows, source, observed):
         for i, ea, eb in zip(test, (actual[test] - a) ** 2, (actual[test] - b) ** 2):
             by_block[rows[i][0]][i] = (ea, eb)
     return np.stack([
-        weights([(rows[i][1:3], rows[i][3:5]) for i in sorted(cases)]) @ np.array([cases[i] for i in sorted(cases)])
+        weights([(rows[i][1:3], pair_key(rows[i])) for i in sorted(cases)]) @ np.array([cases[i] for i in sorted(cases)])
         for _, cases in sorted(by_block.items())
     ])
 
@@ -252,18 +260,23 @@ def recovery(rows, source):
     return recovery_counts
 
 
-def check_pair_weights():
-    # One first whale has two partners and the other has one.
-    # The first pair also has twice as many windows as either other pair.
-    pairs = [(0, 1), (0, 1), (0, 2), (1, 2)]
-    w = weights([("block", ("device", "record"), pair) for pair in pairs])
-    np.testing.assert_allclose(w, [1 / 6, 1 / 6, 1 / 3, 1 / 3], rtol=0, atol=1e-12)
-    print("Pair weights: three equal totals with unequal partner and window counts")
+def check_pair_weights(rows):
+    recording = [row for row in rows if row[1:3] == ("705", "20200317T151956Z")]
+    groups = (frozenset((0, 2)), frozenset((1, 2)), frozenset((1, 3)))
+    assert Counter(map(pair_key, recording)) == dict(zip(groups, (3, 3, 2)))
+    swapped = [(*row[:3], row[4], row[3], row[5]) if i % 2 else row
+               for i, row in enumerate(recording)]
+    original = training_product_weights(recording)
+    np.testing.assert_allclose(training_product_weights(swapped), original, rtol=0, atol=1e-12)
+    totals = [sum(w for row, w in zip(recording, original) if pair_key(row) == pair)
+              for pair in groups]
+    np.testing.assert_allclose(totals, [1 / 3] * 3, rtol=0, atol=1e-12)
+    print("Independent pair weights: AMAR705.20200317T151956Z has three equal totals (3, 3, 2 windows)")
 
 
 def main():
-    check_pair_weights()
     rows, values = select()
+    check_pair_weights(rows)
     source = build(rows, values)
     scored = [i for _, test, *_ in source[-1] for i in test]
     eligible_counts = Counter(row[1] for row in rows)
@@ -279,17 +292,21 @@ def main():
     print(f"Independent recovery: translation {plants[0]}/200; angular {plants[1]}/200")
     assert plants == [97, 130], plants
 
-    retained = [row for row in rows if not row[2].startswith("20200317")]
-    keys = {
-        (serial, stamp, window, whale)
-        for _, serial, stamp, first, second, window in retained
-        for whale in (first, second)
-    }
-    reduced = build(retained, {key: values[key] for key in keys})
-    assert (sum(len(test) for _, test, *_ in reduced[-1]), len(reduced[-1])) == (74, 9)
-    a, b = losses(retained, reduced, reduced[1]).mean(axis=0)
-    np.testing.assert_allclose([a, b], [1.34166538, 1.37488018], rtol=0, atol=2e-6)
-    print(f"Independent post hoc deletion: angular {a:.8f}, translation {b:.8f} (74 windows, 9 blocks)")
+    for dates, label, expected_support, expected_losses in (
+        ({"20200317"}, "17 March 2020", (8, 74, 9), (1.34166538, 1.37488018)),
+        ({"20200317", "20200503"}, "17 March and 3 May 2020", (12, 70, 8),
+         (1.62142376, 1.91893369)),
+    ):
+        retained = [row for row in rows if row[1] != "705" or row[2][:8] not in dates]
+        removed = sum(rows[i][1] == "705" and rows[i][2][:8] in dates for i in scored)
+        reduced = build(retained, values)
+        tests = [i for _, test, *_ in reduced[-1] for i in test]
+        blocks = len({retained[i][0] for i in tests})
+        assert (removed, len(tests), blocks) == expected_support, (removed, len(tests), blocks)
+        a, b = losses(retained, reduced, reduced[1]).mean(axis=0)
+        np.testing.assert_allclose([a, b], expected_losses, rtol=0, atol=2e-6)
+        print(f"Independent post hoc deletion of {label}: angular {a:.8f}, translation {b:.8f}"
+              f" ({removed} removed, {len(tests)} windows, {blocks} blocks)")
 
 
 if __name__ == "__main__":
