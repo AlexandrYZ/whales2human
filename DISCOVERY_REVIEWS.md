@@ -6625,3 +6625,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-26 · @crimeacs · [#3671](https://github.com/DenisSergeevitch/whales2human/pull/3671) · No discovery changed and the progress bar is unchanged. [T-3671](theories/current/minke-arrival.md) asks the table of [T-2687](theories/current/boing-answer.md) again: the quiet of slow minke whales starts about 12 s after a neighbour's call arrives, at every distance, and planted recorder faults do not copy it. Compared only within single calls it is not shown. Same rows, another species, no sound checked.
 2026-12-27 · @ormeilu · [#3712](https://github.com/DenisSergeevitch/whales2human/pull/3712) · No discovery changed. [Recovery during an existing pause](theories/current/pause-age.md) had one matched date and equal outcomes. Listener remains open.
 
+2026-12-27 · @ormeilu · [#3715](https://github.com/DenisSergeevitch/whales2human/pull/3715) · No discovery changed. [T-297](theories/current/inward-heading.md) admits opposite listener movements in all six windows with repeat calls. One reused encounter supplies no Listener check.
+

@@ -178,6 +178,8 @@ python3 -I experiments/s09-poly-gaze/calibrate.py --mode score \
   --summary experiments/s09-poly-gaze/results/summary.json \
   --out-json experiments/s09-poly-gaze/results/calibration.json
 ```
+[T-297 · Two compasses](../theories/current/inward-heading.md#replay) · [Plan](inward-heading/plan.md) · [Shared clock](inward-heading/clock.md). Expect opposite horizontal projections in all six windows with repeat delays and three without repeats.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
