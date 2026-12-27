@@ -30,3 +30,26 @@ Also challenge fitting and testing on the same channels.
 3. Independently recompute timing, scores, clusters and levels on the
    original windows. Report individual failures. Keep the case 7 comparison
    separate. A surviving series is evidence of acoustic continuity only.
+
+## File boundary check · 27 December after guard.txt
+
+Sixteen of 18 deficit tracks ran out of assignment time within one
+second of issue, 118/141 beats past the limit. Check whether this applies
+to **every** track in a file, irrespective of how a path ended. Contrast
+all 11 one-sided pairs to all 12 two-sided and one neither from the same
+published #3725 table (all outcomes visible, exploratory, including
+uncertain November 11 for this table only). Map each corrected minute
+to its unique containing file per device from the T-3326 pinned recordings
+tables, same offsets, require 70 s covered. For each device compare the
+largest last centre of any T-2986 whale in that file plus 30 s to the
+end of follow-up. Count pairs with less than ten seconds left at cutoff.
+This is the maximum observed label support, not a sensor coverage test.
+
+On the ten raw file pairs also count constant one-second channel blocks
+over the ten seconds after cutoff, on the grid starting at each local
+cutoff. Report all four flat together and any proper subset separately.
+This only tests sustained digital dropouts. Report the range of changes
+in background (median norm of consecutive, non-overlapping differenced
+48-sample cuts in the ten seconds after versus before cutoff, start
+at the left end of each ten seconds and drop the remainder, pool all
+four channels, 20 log10). Retain brief masking as a rival.
