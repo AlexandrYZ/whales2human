@@ -9,3 +9,13 @@ error. Check endpoints and all casewise zero-error breakpoints inside the
 interval, choosing the smallest minimizer. Repeat without each date.
 This is a ceiling for one shared adjustment on these rows. It cannot
 establish a gain on new data or rescue the frozen forecast.
+
+## Timing audit after the weight check
+
+The planned movement screen ends five seconds after A completes the
+ten gaps. Before interpreting the two nominal wins, for each compute B's
+progress toward X in the minute ending strictly before the **first**
+click of A's train. Use last marks strictly before both endpoints, same B
+hunt as the forecast, ≤10 s stale or abstain. Report reduction in absolute
+distance to X, also moving that window ±10 s on B while retaining the two
+nominal examples. This checks order only on the proposed clocks.
