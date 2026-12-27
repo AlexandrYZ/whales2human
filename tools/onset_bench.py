@@ -536,7 +536,7 @@ def false_alarm(test, records="test", world="redrawn", studies=200, seed=0, how=
 
 def published():
     """Whether the cases and scores of the pages come out on the tables as they are, for both sets, and the lines to print.
-    The 2023 line prints its published counts only if they do not come out."""
+    The 2023 line prints its published counts only if they do not come out. D is not compared there: no page prints it for 2023 alone."""
     ok, lines = True, []
     for records in RECORDS:
         recs = records_of(records)
@@ -553,9 +553,10 @@ def published():
             want = (1047, 512, 54, -0.010, -0.103, 275, 0.713, 611, 246, 47, -0.0124, 514, -0.0292)
             same = got == want
             lines.append(f"  published for the test set: {want}\n  here:                       {got}  {'the same' if same else 'NOT THE SAME'}")
-        else:                       # T-2038 (development.txt, power.txt) and T-3274 (-0.2%)
-            got = (r["cases A"], all_beginnings, r["weeks A"], round(r["score A"], 4), round(r["score C"], 3))
-            want = (559, 229, 25, -0.0113, -0.002)
+        else:                       # A: slow-listeners/development.txt and power.txt. C: T-3274, -0.2%. E and E2: slow-two-ways/development.txt
+            got = (r["cases A"], all_beginnings, r["weeks A"], round(r["score A"], 4), round(r["score C"], 3), r["cases E"], r["beginnings E"],
+                   r["weeks E"], round(r["score E"], 4), r["cases E2"], r["beginnings E2"], r["weeks E2"], round(r["score E2"], 4))
+            want = (559, 229, 25, -0.0113, -0.002, 311, 117, 21, 0.0038, 257, 113, 21, -0.0058)
             same = got == want
             if not same:
                 lines.append(f"  published for the development set: {want}\n  here:                              {got}  NOT THE SAME")

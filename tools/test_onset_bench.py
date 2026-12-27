@@ -155,15 +155,20 @@ class OnTheTables(unittest.TestCase):
         self.assertTrue(ok, "\n".join(lines))
 
     def test_a_changed_2023_count_is_seen(self):
-        rec = next(r for r in self.recs.values() if r.steps and ob.marks(r, r.seconds).at)
-        table = rec.table
-        rec.table = ob.Table(rec.steps + rec.steps[:1], rec.seconds)
-        try:
-            ok, lines = ob.published()
-        finally:
-            rec.table = table
-        self.assertFalse(ok)
-        self.assertIn("NOT THE SAME", lines[-1])
+        """One listener more in one sum at a time, so that each comparison is seen on its own"""
+        rec = next(r for r in self.recs.values() if r.steps and ob.marks(r, r.seconds).late
+                   and r.table.enough[ob.marks(r, r.seconds).late[0]])
+        m = ob.marks(rec, rec.seconds)
+        for part, at, by in (("change", m.at[0], 1), ("four", m.after[0], 200), ("ways", m.late[0], 1), ("ways2", m.late[0], 1), ("enough", m.late[0], 1)):
+            values = getattr(rec.table, part)
+            values[at] += by
+            try:
+                ok, lines = ob.published()
+            finally:
+                values[at] -= by
+            self.assertFalse(ok, part)
+            self.assertIn("NOT THE SAME", lines[-1])
+        self.assertTrue(ob.published()[0])
 
     def test_nobody_keeps_its_bouts_and_groups_hold(self):
         rings = ob.move(self.recs, random.Random(5))
