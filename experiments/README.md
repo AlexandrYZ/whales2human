@@ -63837,6 +63837,7 @@ Expect `45 usable stretches, root mean square 1.00` for Hatteras, and `as high a
 
 ```sh
 cd experiments/hatteras-ships
+python3 blocks.py              # seconds, Python alone: both ships in the same blocks in 8 of 36 stretches, 4 of 14 recordings, with 0.52 in 4 and 3
 python3 bar.py fair 1000       # half an hour or more, four processes: a turn cannot be ruled out from 0.31 to 0.40 on
 python3 bar.py need 20000      # four minutes: with 5% for every way, 0.39 to 0.48 by the root mean square, 0.32 to 0.42 by the middle size
 python3 bar.py passages        # a minute: 0.36 left over, 43% of it from one passage, 0.28 without it
@@ -63844,13 +63845,16 @@ python3 bar.py spread          # seconds
 python3 bar.py halves          # seconds
 ```
 
-**With the sound,** 1.5 GB from the NOAA archive, each file checked against its MD5, and 6 GB of ship positions that pass through. `WORK` and `SOUND` are empty folders outside the repository:
+**With the sound,** 1.6 GB from the NOAA archive, each file checked against its MD5 ([links and SHA-256](hatteras-ships/results/sound-files.csv)), and 6 GB of ship positions that pass through. `WORK` and `SOUND` are empty folders outside the repository:
 
 ```sh
 python3 ../whale-minutes/ships.py days WORK $(python3 -c "import trial; print(*trial.known())")
-python3 trial.py WORK SOUND    # results/trial.txt: 8 of 36 stretches, 4 of 14 recordings
-python3 limit.py WORK SOUND    # results/limit.txt: 0.50 lets 5.1% of the ways of no ship pass, and the ship in 86%
+python3 trial.py WORK SOUND    # writes results/trial-blocks.csv: 8 of 36 stretches, 4 of 14 recordings
+python3 limit.py WORK SOUND    # writes results/limit-blocks.csv, prints results/limit.txt: 0.50 lets 5.1% of the ways of no ship pass, and the ship in 86%
+python3 sources.py WORK SOUND  # writes results/sound-files.csv
 ```
+
+`results/trial.txt` is the output of the first `trial.py`, which counted each ship by itself ([corrected](hatteras-ships/trial.md#correction-28-december-2026-the-same-twelve-blocks)).
 
 ## First buzz
 
