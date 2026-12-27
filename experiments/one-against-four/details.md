@@ -26,6 +26,19 @@ At Charleston Bump, Hatteras and Jacksonville a handful of clean recordings stan
 - **Crowds:** the more whales at once, the fewer single echoes leave the list, 42, 31 and 19 of 100 with one, two or three, four or more whales.
 - **What one microphone misses:** of the minutes in which a whale has 8 to 14 clicks with an echo it finds 20 of 100, with 60 or more 48. With a delay of 26 to 50 ms 23, from 200 ms on 45. 197 whale-minutes with a delay under 26 ms are not counted at all, because our finder starts at 25 ms.
 
+## The distance without help
+
+[blind.txt](blind.txt), counted after a check by @abarsegov, no vote. The strongest line of one microphone in each minute, chosen before looking at the four.
+
+| | New sound | Known sound |
+| --- | --- | --- |
+| with help, as in the plan | +.67 (+.49 to +.77), 155 whales | +.52 (+.34 to +.69), 149 |
+| the delay of the four, no line of ours | +.67 (+.49 to +.77) | +.53 (+.35 to +.69) |
+| without help, minutes with one whale | +.40 (+.11 to +.60), 79 whales | +.27 (-.36 to +.73), 19 |
+| without help, minutes with one whale or more | +.55 (+.32 to +.66), 159 whales | +.26 (-.03 to +.50), 100 |
+
+By place, one whale: Blake +.16 (43 whales), Savannah +.75 (25), Wilmington +.67 (11). "The right whale" means that the delays agree within 4 ms. A line of another whale that the four did not follow counts as wrong, too.
+
 ## The waves
 
 | Tail of the echo against | New, 57 days | Known, 35 days | Both, 92 days |
