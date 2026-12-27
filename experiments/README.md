@@ -64209,6 +64209,8 @@ Expect 657 records, 144 already seen, 513 residual, 111 candidates and 37 strict
 
 ## Two codas at once on two tags
 
+[T-3479 · Pulse spacing versus timing on two overlapping rows](over-pulse/README.md) · [Plan](over-pulse/plan.md)
+
 [T-3479 · overlap-two-tags](../theories/current/overlap-two-tags.md) · [Plan](hear-overlap-crossview/plan.md). Python 3.13, NumPy, pandas. Save [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/S19A.csv` outside this checkout. The program checks its SHA-256 (`17b37605…9856`). No manual step.
 
 ```sh
