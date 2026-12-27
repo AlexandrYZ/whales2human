@@ -1,6 +1,6 @@
 # Reproduce the findings
 
-[T-4240 · Fixed copying weights](../theories/failed/copy-weight.md) · [Plan](count-at-entry/weight-plan.md)
+[T-4240 · Fixed copying weights](../theories/failed/copy-weight.md) · [Plan](count-at-entry/weight-plan.md) · [Context test](count-at-entry/context-plan.md)
 
 [T-3794 · Motion and apparent pulse spacing](moving-bottom/README.md) · [First plan](moving-bottom/plan.md) · [Result](../theories/failed/moving-bottom.md). Test if motion could let a bottom reflection imitate stable pulse spacing and check the estimator with synthetic controls.
 

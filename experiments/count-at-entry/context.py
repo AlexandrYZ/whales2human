@@ -28,6 +28,7 @@ class Case:
         return self.tag[:3]
 
 
+selected = {}
 cases = []
 totals = Counter()
 for (tag, rec), (own, _, clicks) in src["groups"].items():
@@ -48,6 +49,7 @@ for (tag, rec), (own, _, clicks) in src["groups"].items():
         recent = t-cue[0] <= cue[0]-left
         key = ("stable" if stable else "other") + ("-recent" if recent else "-early")
         y = src["classes"][q]
+        selected[q] = cue[1]
         cases.append(Case(tag, rec, q, key, past[-1], cue[2], y,
                           (1+past.count(y))/(6+len(past))))
 assert sum(totals.values()) == 991 and len(cases) == 547
@@ -146,9 +148,26 @@ for rows in sections.values():
         last = {m.row:m for m in stream if m.focal and t-60 <= m.start and m.time < t}
         ordered = sorted(last.values(),key=lambda m:(m.start,m.row))
         stable = len(ordered)>1 and ordered[-2].label == p.label
+        assert selected[q.row] == a.row
         check[q.row] = (stable,2*a.time >= t+p.time,p.label,a.label,q.label,
                         (h[q.label]+1)/(h.total()+6))
 assert check == {r.line:(r.context.startswith("stable"),r.context.endswith("recent"),
                          r.previous,r.cue,r.target,r.history) for r in cases}
 assert all(abs(a-b)<1e-12 for a,b in zip(main,evaluate(days,direct=True)))
 print("verified",len(check))
+
+# Post hoc only. No fitted forecast receives a final A class.
+diagnostic = defaultdict(Counter)
+for r in cases:
+    final = src["classes"][selected[r.line]]
+    if final != r.cue:
+        assert ticks[selected[r.line]][-1] >= ticks[r.line][0]
+    visible_hit = r.cue == r.target
+    final_hit = final == r.target
+    for date in (r.day, "all"):
+        diagnostic[date,r.context.split("-")[1]].update(
+            n=1, changed=int(final != r.cue), visible=int(visible_hit),
+            final=int(final_hit), gained=int(final_hit and not visible_hit),
+            lost=int(visible_hit and not final_hit))
+for key, counts in sorted(diagnostic.items()):
+    print(*key, dict(counts))

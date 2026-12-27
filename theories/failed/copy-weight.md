@@ -34,3 +34,38 @@ Use Python 3.11+ and the three pinned downloads in [T-3092's input list](../../e
     python3 -I experiments/count-at-entry/weight_check.py DATA
 
 The first command verifies the two CSV digests. Rows show tag, previous B, A, returning B, A class, outcome and baseline probability. Date outputs give returns, hits, misses, gain at .1, training weight, training gain, upper bound and held-out gain. A .001 grid confirms the maximum. The second command was added after scoring to check the arithmetic independently using T-3378's floating-clock stream. Its reader also verifies @lemonleks's pinned T-3074 pairs.csv but does not filter on it. Expect 991 and .94503709. No scoring rules changed.
+
+## Does context rescue the forecast?
+
+[Exploratory plan](../../experiments/count-at-entry/context-plan.md) 12680ce7e1, after the fixed-weight results. We tested timing and repetition on those same seven days. The last visible A click is recent if it falls at or after the midpoint between B's previous last visible click and B's return. Stable means B's two latest earlier starts in the past minute have the same visible count class. Other includes insufficient history.
+
+**The context rule lost .015575 bits per return against an own-history forecast given the same contexts.** It also lost to a shared copying weight (−.004832) and displaced A classes (−.013028). Positive gains on three dates fell short of the planned overall +.02. These differences measure predictive performance in annotated exchanges, with no test of whether an identified whale heard a call.
+
+On each six-day training set we fit the weight for repeating B versus recent frequencies per context, then fit how much to copy A. We tested on the remaining day. No-cue returns (444) contribute zero gain. Displacement averages all cyclic shifts within test tag, section, context and previous class. Only 278 of 547 cues could change class under a shift. Of those, 59 were early, where the model sometimes used A. So the control has limited leverage.
+
+| Context | Visible matches / cues | Copy weights across folds | Mean bits gained per cued return |
+|---|---:|---:|---:|
+| Other, early | 33/62 | 0–.45 | −.13282 |
+| Other, recent | 13/80 | 0 | 0 |
+| Stable, early | 100/146 | 0–.15 | −.03343 |
+| Stable, recent | 50/259 | 0 | 0 |
+
+Neither recent group used A in any fold. The predicted advantage for recent cues without established repetition did not emerge. A zero weight leaves the test prediction unchanged. It does not show that the animals ignored the call.
+
+| Held-out day | Context gain per return | Visible recent matches | Same A line, final matches |
+|---|---:|---:|---:|
+|2014-04-16|−.09245|3/18|1/18|
+|2014-04-24|−.00293|4/4|4/4|
+|2014-04-29|+.00182|3/8|7/8|
+|2015-03-02|−.02207|25/187|106/187|
+|2015-03-19|−.00909|9/36|26/36|
+|2015-03-26|+.00822|10/47|38/47|
+|2015-03-31|+.00748|9/39|36/39|
+
+Refitting after each day deletion gave −.02100 to −.00417 bits, including −.02100 without March 2. Pooling returns gave −.01323. Keeping the original half/half baseline gave −.01719 with context weights. On B line 3308 the model put .45 on eight or more and B repeated four, losing .8625 bits. On 1876 it put .15 on five and B changed from six to five, gaining .9819 bits.
+
+### Why do recent cues seem to match less often?
+
+After seeing the raw contrast, we [specified a diagnostic](../../experiments/count-at-entry/context-plan.md#28-december-2026--post-hoc-diagnostic) in e498641515. Keep the chosen A row fixed, then reveal its full class **only for this retrospective check**. Early agreement stays 133/208 (63.9%). Recent agreement rises from 63/339 (18.6%) to 218/339 (64.3%). Of 220 recent class changes, 158 create matches and three remove them. All 220 have a recorded A mark at or after B's onset. No early class changes. This near equality is pooled and varies by day. Neither final count agreement nor the timing split establishes copying. The final count can include events after B already began.
+
+Run `python3 -I experiments/count-at-entry/context.py DATA --rows` with the same three files. The script prints fitted weights, B lines, classes, baseline probabilities, gains, daily comparisons (context, shared, shifted), deletion checks and the diagnostic. A separate floating-clock stream verifies all 547 selected cue lines, contexts, classes and history probabilities. Direct mixture scoring checks the log-ratio optimization. Future labels enter no fitted feature. The next comparison needs independently bounded and localized calls with more early cue variation across days.
