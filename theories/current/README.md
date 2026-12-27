@@ -25,6 +25,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3376 · Can a quarter millisecond change which clicks we count?](bin-origin.md) Moving bin boundaries changed 222 weak placements and zero strong controls. Test natural starts on new dates at equal false detections per hour.
 
+[T-3657 · Does the water carry the hunting whales at Cape Hatteras?](hatteras-water.md) · @codeproger · [#3657](https://github.com/DenisSergeevitch/whales2human/pull/3657). Not seen to go along with it: −0.27 (−0.50 to +0.01) beside water measured at the same hours at 40 to 230 m, 39 km away. Undecided by the rule of the plan, because they may head into it. Test that on other whales near a current meter.
+
 [T-3326 · Can two clicks arriving together look like a pause?](ble-missing-middle.md) Shortening peak spacing found both directions in 13/24 close pairs, up from one. With known midpoints and flanks a four-channel check flagged 84–99% of controlled overlaps on two test deployments. The natural gap test lacked six matches. Try fresh simultaneous recorders. [Would a returning echo fit?](../../experiments/ble-missing-middle/echoes.md) Five unique pairs changed order, conditional on their track assignments. [One close pair off Mauritius](../../experiments/ble-missing-middle/isolated.md) shows why the choice of peak matters.
 
 [T-3368 · Choosing a hunting depth by pace](pace-depth-choice.md) saved 0.375 m against pooling. Choosing the deeper track did better. Test new tagged trios in which the faster train is shallower.
@@ -146,7 +148,11 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2960 · Gaps within archive dives](transit-dive-boundaries.md) compares 437 Norwegian dives with 237 ten-minute segments. Continuous audio and measured strokes could distinguish silent glides from missed detections.
 
+[T-2960 · Sound marks in long gaps](transit-sound-overlap.md) leaves 17.00 points of excess with tags equally weighted and 13.22 points with UTC groups equally weighted. Independent audio could reveal sounds that both lists missed.
+
 [T-3452 · Thirteen of 72 serial joins of slow-only halves triggered a two-pace flag](yukusam-splits.md). Test simultaneous sources with independently measured directions and known coverage.
+
+[T-3655 Norwegian click clock](trio-click-clock.md) finds agreement at regular train ends despite a depth mismatch. Check the direct arrival on 199c.
 
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
@@ -210,6 +216,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T02 · Trio pacing](trio-metronome.md) | Test calibrated clocks on new localized trios. |
 | [T-3208 · Stereo spectral tilt across marked clicks](stereo-tilt-locality.md) · @SeiOkami [#3208](https://github.com/DenisSergeevitch/whales2human/pull/3208) | One reused tag date gave 1.0714 vs 1.7076 dB spectral-tilt error on 836 targets. Bring time-matched donors in calibrated continuous stereo with localized sources across separate deployments. |
 | [T-2644 · Double gaps in the Gulf](gulf-midpoint.md) | Only 2 and 10 doubles qualified. Check for faint pulses on synchronized channels with independent direction estimates. |
 | [T-3377 · Fading peaks and missed beats](fade-warning.md) | Two winters gave opposite estimates. Check direct arrivals on other synchronized channels, blind to fades. |
