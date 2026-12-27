@@ -109,13 +109,25 @@ def events(path):
     return rows, kept
 
 
-def pressure(paths):
+def pressure(paths, data_times):
     data = {k: s06.loadmat(p, repair=["faults", "end"], variable_names=["p", "fs"],
                            squeeze_me=True) for k, p in zip(TAGS, paths, strict=True)}
 
     def at(k, t):
         m = data[k]
         return m["p"][math.floor((t - OFF[k]) * m["fs"])]
+    for r in (2, 30):
+        bounds = []
+        for i in range(1459, 1468):
+            t = data_times[i]
+            series = []
+            for k, m in data.items():
+                lo = math.ceil((t - OFF[k] - r)*m["fs"])
+                hi = math.floor((t - OFF[k] + r)*m["fs"])
+                series.append(m["p"][lo:hi+1])
+            gap = min(series[0].min(), series[2].min()) - series[1].max()
+            bounds.append(round(float((gap-20)/1550 - 10/1450 - .010), 4))
+        print("  pressure delay bounds", r, bounds)
     return at
 
 
@@ -164,13 +176,16 @@ def support(b, kept):
                 cost, _, _, _, _, m, n = min(near)
                 counts[cost, *sorted([m or "-", n or "-"])] += 1
         print("  through", allowed[-1] or "observed", dict(counts))
-    return [(i, a, t) for i in options for a, t, m in options[i] if not m]
+    observed = [(i, a, t) for i in options for a, t, m in options[i] if not m]
+    guesses = [(i, a, t) for i in options for a, t, m in options[i] if m == "A"]
+    return observed, guesses
 
 
-def forecast(b, cues, rows, depths, leader):
+def forecast(b, cues, rows, depths, leader, guesses):
     local = [(i, f, t) for i, (k, f, t, _) in rows.items() if k == b]
+    rows_b = [v for _, f, v in local if f]
     roster, tally = [], Counter()
-    for i, a, t in cues:
+    for i, a, t in cues + guesses:
         if any(u is not t and any(t[0] - .002 <= s <= t[2] for s in u)
                for _, _, u in local):
             tally["overlap"] += 1
@@ -183,16 +198,37 @@ def forecast(b, cues, rows, depths, leader):
         change = d - depths(b, t[0]-5)
         roster.append((i, a, t, min(prior)[0], d, int(change > 0)-int(change < 0)))
         tally["retained "+a] += 1
-    print("  decisions", dict(tally))
+    print("  decisions including guesses" if guesses else "  decisions", dict(tally))
     scores = []
+    observed = {i for i, _, _ in cues}
+    possible = {}
+    screened = Counter()
     for (i, a, t, age, d, move), (j, c, u, age2, e, move2) in combinations(roster, 2):
-        if (a == c or not close(t, u) or abs(age-age2) > 2
-                or abs(d-e) > 5 or move != move2):
+        if a == c or not close(t, u):
+            continue
+        key = tuple(sorted((i, j)))
+        if key in possible:
+            continue
+        cost = int(i not in observed) + int(j not in observed)
+        possible[key] = cost
+        screened[cost, "prior"] += 1
+        if abs(age-age2) > 2:
+            continue
+        screened[cost, "age"] += 1
+        if abs(d-e) > 5 or move != move2:
+            continue
+        screened[cost, "depth and motion"] += 1
+        if cost:
+            if cost == 1:
+                print("  observed vs guessed", i, j,
+                      [any(x[2] < v[0] <= x[2]+5 for v in rows_b) for x in (t, u)])
             continue
         print("  matched", i, j)
         if leader:
             hits = [any(f and x[2] < v[0] <= x[2]+5 for _, f, v in local) for x in (t, u)]
             scores.append(hits if leader == a else hits[::-1])
+    if guesses:
+        print("  pairs by guesses after B checks", dict(screened))
     if scores:
         l, r = map(sum, zip(*scores))
         print("  lead, other, n, gain, reverse", l, r, len(scores),
@@ -205,8 +241,9 @@ if __name__ == "__main__":
     photos, audio, _, *mats = inputs(Path(sys.argv[1]))
     ranks = history(photos)
     data, groups = events(audio)
-    p = pressure(mats)
+    p = pressure(mats, {i: row[2][0] for i, row in data.items()})
     third(data, groups, p)
     for recipient in TAGS:
-        observed = support(recipient, groups)
-        forecast(recipient, observed, data, p, ranks.get(recipient))
+        observed, guesses = support(recipient, groups)
+        forecast(recipient, observed, data, p, ranks.get(recipient), [])
+        forecast(recipient, observed, data, p, ranks.get(recipient), guesses)

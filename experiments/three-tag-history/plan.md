@@ -50,3 +50,7 @@ The planned counts are preserved in output.txt. DAL yielded no common trio, and 
 ## 27 December · after the independent recount
 
 The first run gave 43 pairs with one missing sender view and an observed link (6 on a, 37 on c). To challenge that possibility, keep every B opening observed, allow the same missing-sender assignments as above and reapply the B overlap, prior, depth and motion screens to both sides. Count distinct pairs first with one guessed attribution then also with both guessed. Compare the number of marked starts over five seconds by actual vs guessed attribution only for survivors with one guess. Do not rank unknown histories. Separately verify the nine pressure bounds with the repaired series. No new biological score.
+
+## 27 December · seven pairs after two guesses
+
+After seeing seven double-guess survivors on a and no single-guess survivor, check what the seven constrain. List their endpoints and five-second marked outcomes. Assign each distinct component once to one of its possible absent senders, exhaust all such assignments, retain pairs with different senders and report the maximum simultaneous count. At that count report the range of b minus c marked return rates. This diagnostic can establish ambiguity, never a familiarity effect. The original prediction still abstains.
