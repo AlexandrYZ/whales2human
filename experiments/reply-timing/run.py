@@ -1,0 +1,249 @@
+"""At the other role's fourth click, estimate seconds to B's next listed start."""
+
+import argparse
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from itertools import permutations
+from math import expm1, log1p, sqrt
+from pathlib import Path
+from runpy import run_path
+from statistics import fmean, median
+
+# T-3092 checks three hashes, restores sections and groups views by date.
+source = run_path(str(Path(__file__).resolve().parents[1] / "count-roles" / "audit.py"))
+DAY, DATES = source["DAY"], source["DATES"]
+ORDERS = tuple(permutations(range(3)))
+MODELS = ("median", "clock", "base", *("".join(str(i + 1) for i in o) for o in ORDERS))
+
+
+def span(call):
+    gaps = call.gaps[:3]
+    if len(gaps) == 3 and min(gaps) >= .015:
+        return sum(gaps)
+
+
+def distance(p, a):
+    return sum(abs(u - v) for u, v in zip(p, a)) / 2
+
+
+def features(i, p, a, t, group):
+    h, age = p.start - i.start, t - p.start
+    counts = Counter(x.focal for x in group if t - 30 <= x.start <= t)
+    times = (h, age, max(0, h - age), counts[True], counts[False], span(p), span(a))
+    u, v = [tuple(g / span(x) for g in x.gaps[:3]) for x in (p, a)]
+    unordered = distance(sorted(u), sorted(v))
+    base = (*map(log1p, times), *u[:2], *v[:2], unordered)
+    # Only change the correspondence between positions, never the clock.
+    costs = tuple(distance(u, (v[j] for j in order)) - unordered for order in ORDERS)
+    return base, costs
+
+
+def issue(i, p, group):
+    if not i:
+        return "no_I"
+    if not 0 < p.start - i.start <= 30:
+        return "history"
+    width = span(p)
+    if width is None:
+        return "P"
+    openings = []
+    for x in group:
+        if not x.focal and p.start + width < x.start <= p.start + 30:
+            length = span(x)
+            if length is not None and x.start + length <= p.start + 30:
+                openings.append((x.start + length, x.row, x))
+    if not openings:
+        return "no_A"
+    t, _, a = min(openings)
+    if any(x.focal and (x.start, x.row) > (p.start, p.row) and x.start <= t for x in group):
+        return "B_already_started"
+    return a, t, *features(i, p, a, t, group)
+
+
+def screen(i, p, a, q, group, linked, disputed):
+    calls = i, p, a, q
+    if not all(x.complete and x.gaps and min(x.gaps) >= .015 for x in calls):
+        return "gaps"
+    if any(x.end >= DATES[DAY[p.tag]][2] - 30 for x in calls):
+        return "release"
+    if any(x.row in linked for x in calls):
+        return "link"
+    if any(x.row in disputed for x in (i, p, q)):
+        return "dispute"
+    if i.end >= p.start or p.end >= a.start or a.end >= q.start:
+        return "overlap"
+    if any(not x.focal and a.start < x.start < q.start for x in group):
+        return "intervening"
+    return "keep"
+
+
+@dataclass(frozen=True)
+class Case:
+    day: str
+    section: str
+    lines: tuple
+    t: float
+    base: tuple
+    costs: tuple
+    wait: float | None
+    flag: str
+
+
+def sections(calls):
+    groups = defaultdict(list)
+    for x in calls:
+        if x.tag == DATES[DAY[x.tag]][1]:
+            groups[x.tag, x.section].append(x)
+    return groups
+
+
+def collect(root):
+    calls, linked = source["read"](root)
+    disputed = source["disputes"](calls)
+    groups = sections(calls)
+    losses, issued = Counter(), []
+    for group in groups.values():
+        own = sorted((x for x in group if x.focal), key=lambda x: (x.start, x.row))
+        for j, p in enumerate(own):
+            i = own[j - 1] if j else None
+            result = issue(i, p, group)
+            if isinstance(result, str):
+                losses[result] += 1
+                continue
+            a, t, base, costs = result
+            q = own[j + 1] if j + 1 < len(own) else None
+            wait = None
+            if q is None:
+                flag = "absent"
+            elif q.start - t > 30:
+                flag = "late"
+            else:
+                wait = q.start - t
+                flag = screen(i, p, a, q, group, linked, disputed)
+            lines = (i.row, p.row, a.row, q.row if q else "-")
+            issued.append(Case(DAY[p.tag], p.section, lines, t, base, costs, wait, flag))
+    print("labelled, selected, sections, B starts:", len(calls), sum(map(len, groups.values())),
+          len(groups), losses.total() + len(issued))
+    print("losses", dict(losses), "issued", len(issued), dict(Counter(x.flag for x in issued)))
+    return sorted(issued, key=lambda x: (x.day, x.t, x.lines[2]))
+
+
+def dot(x, y):
+    return sum(a * b for a, b in zip(x, y))
+
+
+def solve(matrix, rhs):
+    """Cholesky solve for the small positive definite ridge system."""
+    lower, z = [], []
+    for j, row in enumerate(matrix):
+        v = []
+        for k, prev in enumerate(lower):
+            v.append((row[k] - dot(v, prev)) / prev[k])
+        diag = sqrt(row[j] - dot(v, v))
+        z.append((rhs[j] - dot(v, z)) / diag)
+        lower.append(v + [diag])
+    out = [0.] * len(z)
+    for j in reversed(range(len(z))):
+        tail = sum(lower[k][j] * out[k] for k in range(j + 1, len(z)))
+        out[j] = (z[j] - tail) / lower[j][j]
+    return out
+
+
+def fit(train, test, model):
+    def inputs(x):
+        if model == "clock":
+            return x.base[:5]
+        if model == "base":
+            return x.base
+        return (*x.base, x.costs[MODELS.index(model) - 3])
+
+    counts = Counter(x.day for x in train)
+    weights = [1 / (len(counts) * counts[x.day]) for x in train]
+    cols = list(zip(*(inputs(x) for x in train)))
+    means = [dot(weights, col) for col in cols]
+    scales = [sqrt(dot(weights, [(v - m) ** 2 for v in col])) for col, m in zip(cols, means)]
+
+    def standard(x):
+        return [(v - m) / s if s > 1e-12 else 0 for v, m, s in zip(inputs(x), means, scales)]
+
+    y = [log1p(x.wait) for x in train]
+    intercept = dot(weights, y)
+    z = list(zip(*(standard(x) for x in train)))
+    weighted = [[a * b for a, b in zip(col, weights)] for col in z]
+    matrix = [[dot(w, col) + (.1 if j == k else 0) for k, col in enumerate(z)]
+              for j, w in enumerate(weighted)]
+    coef = solve(matrix, [dot(w, [v - intercept for v in y]) for w in weighted])
+    predictions = [expm1(max(0, min(log1p(30), intercept + dot(standard(x), coef)))) for x in test]
+    return predictions, coef[-1]
+
+
+def predict(cases, models=MODELS):
+    result, slopes = {}, {}
+    for day in sorted({x.day for x in cases}):
+        train = [x for x in cases if x.day != day]
+        test = [x for x in cases if x.day == day]
+        if not train:
+            continue
+        columns = []
+        for model in models:
+            if model == "median":
+                values = [median(x.wait for x in train)] * len(test)
+            else:
+                values, slope = fit(train, test, model)
+                if model == "123":
+                    slopes[day] = slope
+            columns.append(values)
+        result.update(zip(test, zip(*columns)))
+    return result, slopes
+
+
+def report(name, preds):
+    if not preds:
+        print(name, "empty")
+        return
+    errors = defaultdict(list)
+    for x, row in preds.items():
+        errors[x.day].append([abs(v - x.wait) for v in row])
+    daily = [list(map(fmean, zip(*rows))) for rows in errors.values()]
+    print(name, len(preds), len(daily), *(f"{fmean(col):.7f}" for col in zip(*daily)))
+
+
+def main(root, show):
+    issued = collect(root)
+    cases = [x for x in issued if x.wait is not None]
+    print("scored sections, rows, distinct prefix clicks:", len({(x.day, x.section) for x in cases}),
+          len({r for x in cases for r in x.lines}), 4 * len({r for x in cases for r in x.lines[1:3]}))
+    preds, slopes = predict(cases)
+    print("sample n dates MAE(s)", *MODELS)
+    report("all", preds)
+    for day in DATES:
+        report(day, {x: v for x, v in preds.items() if x.day == day})
+    print("aligned slopes", {day: round(v, 7) for day, v in slopes.items()})
+    gains = [abs(v[2] - x.wait) - abs(v[3] - x.wait) for x, v in preds.items()]
+    print("aligned vs base W/L/T", sum(g > 1e-9 for g in gains), sum(g < -1e-9 for g in gains),
+          sum(abs(g) <= 1e-9 for g in gains))
+    used, disjoint = set(), {}
+    for x, v in preds.items():
+        if used.isdisjoint(x.lines):
+            used.update(x.lines)
+            disjoint[x] = v
+    report("disjoint", disjoint)
+    report("strict", {x: v for x, v in preds.items() if x.flag == "keep"})
+    print("refit n dates MAE(s) base 123")
+    for day in slopes:
+        smaller, _ = predict([x for x in cases if x.day != day], ("base", "123"))
+        report("omit " + day, smaller)
+    if show:
+        print("date I P A Q flag time cost wait", *MODELS)
+        for x in issued:
+            print(x.day, *x.lines, x.flag, f"{x.t:.6f}", f"{x.costs[0]:.7f}",
+                  "-" if x.wait is None else f"{x.wait:.6f}",
+                  *(f"{v:.7f}" for v in preds.get(x, ())))
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("root", type=Path)
+    cli.add_argument("--cases", action="store_true")
+    args = cli.parse_args()
+    main(args.root, args.cases)
