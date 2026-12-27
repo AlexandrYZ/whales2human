@@ -288,6 +288,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-26 · @weals-theater · [#3379](https://github.com/DenisSergeevitch/whales2human/pull/3379) · No discovery changed. [Smooth one-source examples](theories/current/smooth-source.md) fit selected marks with missing rays on a reused date. They leave caller counts open.
 
+2026-12-27 · @alitsvin · [#3736](https://github.com/DenisSergeevitch/whales2human/pull/3736) · No discovery changed. [T-3321](experiments/ipi-trace/README.md) found no stable advantage of centred pulse order across date omissions. Time-linked events do not establish caller identity. [Opening agreement](experiments/ipi-trace/prefix.md) persisted after removing the reference.
+
 2026-12-26 · [#3321](https://github.com/DenisSergeevitch/whales2human/pull/3321) · No discovery changed. [Cross-view pulse profiles](theories/current/paired-profiles.md) can improve prediction on one reused date without identifying another caller. No change to progress.
 
 *Reviewed 2026-12-24 in [#2573](https://github.com/DenisSergeevitch/whales2human/pull/2573). No discovery changed and the progress bar is unchanged. [Do humpback whales answer each other?](theories/failed/hump-answer.md): a planned vote passed, the planned claim is withdrawn and the callers are unresolved, since loudness is a poor sign of the caller when whales are close.*
