@@ -8939,6 +8939,27 @@ total 1338 1 14/144 85/1194 0.05385592 0.05383498 +0.00002094 pooled 0.05385592 
 
 Expect 20 paired sixths vs 20.80367 under local rotations. The movement audit leaves 342 pairs including May and gives +0.00016573. Use `--details` to trace each forecast by recording and source row (header is row 1), including binary marks, both probabilities, gain and flags for early availability, later coverage and nearby clicks. No manual scoring is required.
 
+### Sixth click sensitivity
+
+[T-38 follow-up](../theories/failed/sixth-click.md#how-sensitive-was-the-sixth-click-forecast) · [Plan and dated addendum](sixth-sensitivity-plan.md) · [Scorer](sixth_sensitivity.py) · [Independent check](sixth_sensitivity_check.py)
+
+Use the [Sixth click](#sixth-click) environment above with just the S01 dialogues CSV and 27 S04 workbooks under `$D`. The loader checks [input hashes](inputs.sha256). The four release exclusions come from the earlier audit. There is no new movement or birth analysis. From the repository root run
+
+```sh
+P="$D/sixth-env/bin/python"
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+"$P" -I -B -m unittest discover -s experiments -p 'test_sixth_sensitivity.py'
+out=$(mktemp -d)
+"$P" -I -B experiments/sixth_sensitivity.py "$D" > "$out/main.txt"
+"$P" -I -B experiments/sixth_sensitivity_check.py "$D" --all-max > "$out/check.txt"
+diff -u experiments/sixth-sensitivity.txt "$out/main.txt"
+diff -u experiments/sixth-sensitivity-check.txt "$out/check.txt"
+```
+
+Expect eight synthetic tests and the [main](sixth-sensitivity.txt) and [check](sixth-sensitivity-check.txt) outputs. The independent count cutoff is 24, rising to 25 with a shared percentile per date. For weights 1, 2, 4 and maximum, `means` gives expected paired counts and `pass` gives probabilities of reaching that row's cutoff. `block_cut_size` uses the independent cutoff under uniform shifts. At maximum pairing, expect 0, 1,157, 399 and 1,743 of 2,000 draws to meet all three forecast conditions on the full, release-screened, six-date and post hoc eight-date samples respectively.
+
+Both programs use [sixth.py](sixth.py) for the sample and features. The second builds the count distributions by a different method and solves the logistic fits by iterative least squares. Omit `--all-max` for the count checks, recorded scores and first maximum draw only.
+
 ## Nonlinear corrections to the third-click forecast
 
 [Result](../theories/failed/third-shape.md) · [Plan](third-shape/plan.md) · [Derivation and replay](third-shape/method.md#reproduction)
