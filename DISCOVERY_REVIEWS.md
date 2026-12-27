@@ -6055,3 +6055,4 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
+2026-12-27 · @ormeilu · [#3740](https://github.com/DenisSergeevitch/whales2human/pull/3740) · No discovery changed. [Two CalCOFI sightings](theories/failed/calcofi-clock.md) fit a file after reported reception ended. No visual sequence supported a listener forecast.
