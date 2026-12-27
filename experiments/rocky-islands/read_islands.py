@@ -2,6 +2,7 @@
 """Reads whole recordings of the Pacific. What is kept of every whale and every minute is the same as in ../two-numbers/read_hours.py, and so are the steps.
 
     python3 read_islands.py hours.csv SETS [PROCESSES]        -> SETS/<recording>.pkl and .json; what is there already is not read again
+    KEEP_CLICKS=1 python3 read_islands.py ...                 keeps the clicks as well (.npz, about 50 MB each), for laid_in_here.py
 
 One thing differs. A recording is 30 pieces of 75 s put together, and most of these recorders rested between some of them. The sound shows no gap. Only the head of the file knows when each piece began (../deep-callers/rests.py).
 Here no sound is read across a rest, and every time is the true time since the start of the recording. So a whale is not followed across a rest as if there were none.
@@ -50,7 +51,7 @@ def one(j):
     try:
         data, got, sha = rh.fetch(name, size); note.update(md5=got, sha256=sha, md5_right=got == md5); R, n, rests, at, top = listen(name, size, data); del data
         note.update(seconds=round(n, 2), rests=rests, clicks=len(at), loudest=round(float(top.max()), 4) if len(top) else 0., full=int((top >= rh.FULL).sum()))
-        with tempfile.TemporaryDirectory(dir=out) as d: kept = pathlib.Path(d) / (stem + ".npz"); np.savez(kept, n=len(R), **{f"{q}{i}": v for i, x in enumerate(R) for q, v in x.items()}); del R; X, rate = minutes(kept)
+        with tempfile.TemporaryDirectory(dir=out) as d: kept = pathlib.Path(d) / (stem + ".npz"); np.savez(kept, n=len(R), **{f"{q}{i}": v for i, x in enumerate(R) for q, v in x.items()}); del R; X, rate = minutes(kept); os.environ.get("KEEP_CLICKS") and kept.rename(out / kept.name)
         D = axis(rate)[2]; place, depth = region.place(stem + ".npz"), region.depth(stem + ".npz"); W = []
         for i, c in enumerate(chains(X)): M = [rh.one_minute(X[q], rate, at, top) for q in c]; W.append(dict(follow(M, depth, region.mic(place), D), place=place, file=stem, whale=i, rate=rate, M=M))
         pickle.dump(W, open(out / (stem + ".pkl"), "wb")); note.update(minutes=len(X), whales=len(W), followed=sum(q["score"] >= 2 and q["tries"] < 3 for q in W))

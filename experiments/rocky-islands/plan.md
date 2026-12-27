@@ -242,3 +242,11 @@ The archive keeps a summary beside each sonar file (`.inf`, public bucket `noaa-
 Tried on made-up files of both kinds, over eight places: the strengths come back within .8 dB. The reader was also tried on two real files from elsewhere, a raw one off Seattle from the test files of [Kluster](https://github.com/noaa-ocs-hydrography/kluster) and a processed one of the Okeanos Explorer near Kwajalein from those of [gsfpy](https://github.com/UKHO/gsfpy). Positions and depths make sense. Neither has a part in the test.
 
 Nothing else is changed in rule 2.
+
+## Note: two more controls
+
+27 December 2026, 11:30 UTC, before the count. The first list is read, 773 recordings, every checksum as the archive gives it. The second is being read.
+
+- **[beside_rules.py](beside_rules.py) takes two more things out in part 6:** the delay of the whale's own second pulse, which grows with its size, and the delay of its echo off the sea surface, which grows with its depth. If bigger or deeper whales visited some places more often, the numbers could differ for that reason. No vote.
+- [read_islands.py](read_islands.py) can keep the sound around each click, for [laid_in_here.py](laid_in_here.py). Tried on two known recordings, all else that it writes stays the same.
+- [judge.csv](judge.csv) says for every sonar file how many beams hold a depth and how many a strength, as the archive counts them.
