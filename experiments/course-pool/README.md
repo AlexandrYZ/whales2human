@@ -117,12 +117,12 @@ and the interval over runs of consecutive dates in f64a91721.
 ## Which course is shared?
 
 This separate sensitivity check keeps the repeated contributions in
-place. In [T-2289](../pooled-course-power.md) by @Anarh2404, half
-the simulated link came directly from current neighbours. The rest
+place. In the half-strength simulation of [T-2289](../pooled-course-power.md)
+by @Anarh2404, half the link came directly from current neighbours. The rest
 came from the pool, which includes those same neighbours. The
 [published 94.4%](../pooled-course-power.txt#L16) reproduces. If the
 background instead comes entirely from earlier movement, the same
-test can miss a large direct term even with perfect measurement.
+test can miss a large direct term even assuming perfect measurement.
 
 | Background at half strength | Original 1,297 rows | After removing overlap with own movement |
 |---|---:|---:|
@@ -131,7 +131,7 @@ test can miss a large direct term even with perfect measurement.
 
 We used 10,000 paired simulations and 2,000 shared resamples of
 54 station-days instead of 1,000 simulations and 400 resamples.
-The first column uses the unrounded observed correlation for
+Both columns use the unrounded observed correlation for
 calibration. With both backgrounds the recipient's own movement proved
 too predictive. Its fitted slope, 1 in the observations, averaged
 1.27 and 1.37. In a second check we removed the part predicted by
