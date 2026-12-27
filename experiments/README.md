@@ -43749,6 +43749,8 @@ A and B source rows, outcome, onset, second, fifth and rotated classes
 bits in printed subset order from future through isolated, and losses
 in header order. Compare a shift only on cases with a donor.
 
+[At click three](../theories/current/bend-order.md#replay) · [Plan](bend-order/plan.md) · [Score](bend-order/score.py) · [Independent count](bend-order/check.py). On the same pinned S19A file expect 51 early and 15 later pairs. All five changes raise loss.
+
 ## T-1119 Pulse measurement controls
 
 [Report](../theories/failed/coda-1119.md) · [Plan](spectrum-controls-plan.md). [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Use the 27 launch FLAC and XLS pairs from May 20 and 23, 2018 checked against inputs.sha256 and may-audio.sha256, first worksheets. Separate data terms unclear. Keep inputs outside Git. No source files redistributed.
