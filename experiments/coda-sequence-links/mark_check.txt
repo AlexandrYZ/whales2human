@@ -14,3 +14,9 @@ Same required references and one-loss query counts as click one: True
 Same required references and one-loss query counts as click one: False
 5/all 330 2 0 222 0 6 0 4 0 4 0
 Same required references and one-loss query counts as click one: True
+Clock four: inter-row separations in ms, by date (first A/B, fourth A/B)
+119 +39.600000 +40.400000 +15.501200 -0.005900 first OK reversal
+119 lost, gained, lost touching conflict, lost still required without rivals: 2 0 2 0
+090 +66.300000 +66.400000 +4.554000 -0.003300 first OK reversal
+090 lost, gained, lost touching conflict, lost still required without rivals: 2 0 2 0
+091 lost, gained, lost touching conflict, lost still required without rivals: 0 0 0 0

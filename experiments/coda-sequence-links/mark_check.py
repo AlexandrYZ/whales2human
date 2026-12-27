@@ -1,7 +1,7 @@
 """Independently recount the four-mark graph and certify every single row loss."""
 import csv
 from fractions import Fraction
-from itertools import accumulate, product
+from itertools import accumulate, combinations, product
 from pathlib import Path
 import sys
 
@@ -113,6 +113,29 @@ def count(edges,ref,t,second):
     return ref & fixed,data
 
 
+def explain(days):
+    print("Clock four: inter-row separations in ms, by date (first A/B, fourth A/B)")
+    for name,ref,edges,times in days:
+        at = lambda k: {i:marks[k] for i,marks in times.items()}
+        before = grid(edges,at(0))[1] & ref
+        after = grid(edges,at(3))[1] & ref
+        lost,conflicts = before-after,set()
+        passed = sorted(edges & ref,key=lambda e:(times[e[0]][0],e[0]))
+        for e,f in combinations(passed,2):
+            shifts = [(times[y][k]-times[x][k]) for k in (0,3) for x,y in zip(e,f)]
+            a,b,c,d = shifts
+            if a*b>0 and c*d>0:
+                continue
+            print(name,*(f"{v*1000/UNIT:+.6f}" for v in shifts),
+                  "first conflict" if a*b<=0 else "first OK",
+                  "tie" if c*d==0 else "reversal" if c*d<0 else "fourth OK")
+            if c*d<=0:
+                conflicts.update((e,f))
+        alone = grid(set(passed),at(3))[1]
+        print(name,"lost, gained, lost touching conflict, lost still required without rivals:",
+              len(lost),len(after-before),len(lost & conflicts),len(lost & alone))
+
+
 def main(path):
     small()
     with path.open(encoding="utf-8-sig",newline="") as f:
@@ -139,6 +162,7 @@ def main(path):
             initial = retained,total[7:11]
         print("Same required references and one-loss query counts as click one:",
               initial==(retained,total[7:11]))
+    explain(days)
 
 
 if __name__ == "__main__":
