@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-
+- [T-4127 · Length-normalized opening interval share vs. click count across four ocean catalogues](cross-ocean-coda-first-ici-share-vs-nclicks.md) · @kviz781 · [#4127](https://github.com/DenisSergeevitch/whales2human/pull/4127) (`NOT_SUPPORTED` across `S02`/`S782M`/`S01`/`S03`).
