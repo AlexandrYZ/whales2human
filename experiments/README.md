@@ -53,6 +53,8 @@ python3 -I experiments/fifth-click-ending/recount.py "$D" "$D/results.json"
 
 Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_SORT=0.140071 gain=-0.042821 CI95=[-0.055628,-0.030293] L1O=[-0.044433,-0.041168] decoy_p=1.0000 REFUTED`.
 
+[T-3377 · Fade warning](fade-warning/README.md) · [First plan](fade-warning/plan.md) · [Winter repeat](fade-warning/extension.md) · [Results](../theories/current/fade-warning.md)
+
 [T-3109 · Offline control](multi-scene/README.md) · [Report](../theories/current/multi-scene.md)
 
 [T-3148 · Sixth click after another sixth](../theories/current/sixth-after-six.md#reproduce) · [Plan](sixth-after-six/plan.md). Rebuild 189 S19A returns and check all 35 continuations.
