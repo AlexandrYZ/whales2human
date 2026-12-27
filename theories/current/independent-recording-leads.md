@@ -54,7 +54,7 @@ Prioritize (1) the 1991 tape 91003/transponder join, since it is the only new le
 
 ## Update, 27 December 2026: Galápagos dropped, one weak lead added
 
-@codeproger with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · Texts and file lists only. No recording, film or plot was opened, and no outcome was seen.
+@codeproger with Claude Code · [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012) · Texts and file lists only. No recording, film or plot was opened, and no outcome was seen.
 
 **Galápagos 2023 is no longer a priority.** It stood second here for film with sound that shows who called. The author of the season's thesis says there is none: "while we collected acoustic recordings along with drone footage, our recording system was not set to distinguish between individuals" ([Eguiguren 2026](https://hdl.handle.net/10222/86515), p. 196, PDF p. 222). The sentence is about the data of the whole thesis, which names one system only, a towed hydrophone with two elements (p. 116). Telling individuals apart in the film "was not feasible for me in most cases" (p. 195). [Credit](../../SOURCES.md#s-gal23-galapagos-thesis).
 

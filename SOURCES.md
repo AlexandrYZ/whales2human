@@ -3556,7 +3556,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-27 | @codeproger · [#3657](https://github.com/DenisSergeevitch/whales2human/pull/3657) | [T-3657 · Water at Cape Hatteras](theories/current/hatteras-water.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), no recording read again: the [tables](tools/whale-minutes.md) of [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) and the north of [#3158](https://github.com/DenisSergeevitch/whales2human/pull/3158), both by @lemonleks, for four deployments at Hatteras. New: hourly currents of [S3657A](#s3657a-peach-moorings-off-cape-hatteras) and [S3657B](#s3657b-maracoos-surface-currents) as two small tables, and [S3657C](#s3657c-doppio-ocean-model) by a download program only. |
 | 2026-12-26 | @dKosarevsky · [#3658](https://github.com/DenisSergeevitch/whales2human/pull/3658) | [T02](theories/current/trio-metronome.md) | Reuse [S01](#s01-dominica-dialogues) on seven development tags. Weight feasible trio orders by earlier return intervals. |
 | 2026-12-27 | @ormeilu with OpenAI Codex · [#3685](https://github.com/DenisSergeevitch/whales2human/pull/3685) | T02 · [Earlier pulse spacing](theories/failed/prior-clarity.md) | Reuse [S19A](#s19a-retagged-deployment) times, gaps, role, bout, REC and first three pulse intervals for #1063 windows and sw061b. Measure background and click power on 38 [S07](#s07-wham-clips) stereo clips using #748's sequence join and [#914's hashes](experiments/stereo-caller-label.sha256). DSWP recordings, Assayag et al. annotations, Paradise et al. release. No source rows or audio redistributed. |
-| 2026-12-27 | @codeproger · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) | [T-NNNN · Recording leads, second look](theories/current/independent-recording-leads.md#update-27-december-2026-galápagos-dropped-one-weak-lead-added) | No external data used: no recording, film, plot or table was opened. Read as text: the thesis [S-GAL23](#s-gal23-galapagos-thesis), the paper and supplement of [S2BM](#s2bm-bombyx), and the field report added to [S300E](#s300e-virginia-pair). File names only: the folders in [S2BM](#s2bm-bombyx) and [S785F](#s785f-mauritius-availability). |
+| 2026-12-27 | @codeproger · [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012) | [T-4012 · Recording leads, second look](theories/current/independent-recording-leads.md#update-27-december-2026-galápagos-dropped-one-weak-lead-added) | No external data used: no recording, film, plot or table was opened. Read as text: the thesis [S-GAL23](#s-gal23-galapagos-thesis), the paper and supplement of [S2BM](#s2bm-bombyx), and the field report added to [S300E](#s300e-virginia-pair). File names only: the folders in [S2BM](#s2bm-bombyx) and [S785F](#s785f-mauritius-availability). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -7692,7 +7692,7 @@ for access only. DataCite and Zenodo searches for `pm25_127a`
 and `HDRVAPm155` returned no records. This search does not rule
 out an archive under other identifiers.
 
-Read on 27 December 2026 for [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN): the program's
+Read on 27 December 2026 for [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012): the program's
 [field report of 10 May 2026](https://www.navymarinespeciesmonitoring.us/blog/macrocephalus-mothers-day-tradition),
 posted 27 May. Text only. It tells of one tag and links no data.
 
@@ -10709,7 +10709,7 @@ at 1.83 m spacing. We tested whether two fixed directions and a slow
 receiver turn allow the measured delays in [fixed directions](theories/current/rotation.md).
 No audio or per-pulse table included.
 
-Added 27 December 2026 for [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN): [Table S1](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM3_ESM.pdf)
+Added 27 December 2026 for [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012): [Table S1](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM3_ESM.pdf)
 of the supplement (p. 1, same SHA-256 as above) gives the minutes
 recorded and paused in each session. The authors' laboratory keeps
 a [folder](https://cian.lis-lab.fr/pub/BOMBYX/) with 213 plots of
@@ -10944,7 +10944,7 @@ reserves the original audiovisual material to Longitude and LIS CIAN
 and requires separate permission from F. Sarano and H. Glotin.
 No recordings or estimates used.
 
-Checked again on 27 December 2026 for [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN): the 36 films are
+Checked again on 27 December 2026 for [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012): the 36 films are
 now in [this folder](https://cian.lis-lab.fr/pub/videosuppmat_SR2024/),
 under the same terms. We read the notice, the file names and the lengths. No film was watched.
 
