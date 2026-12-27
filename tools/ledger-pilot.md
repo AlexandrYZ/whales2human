@@ -1,6 +1,6 @@
 # Per-PR ledger fragment pilot, PR audit, conflict preflight and resolver
 
-T-1292 · [#1292](https://github.com/DenisSergeevitch/whales2human/pull/1292) · T-1379 · [#1379](https://github.com/DenisSergeevitch/whales2human/pull/1379) · T-3499 · [#3499](https://github.com/DenisSergeevitch/whales2human/pull/3499) · Addresses [#434](https://github.com/DenisSergeevitch/whales2human/issues/434) · @lebedevilya with Antigravity · 2026-12-22 (T-3499: with an AI agent · 2026-12-26). Conflicts beside a changed row and `--pages` in `resolve`: PRLINK · @sergey-nechaev with Claude Code · 2026-12-27
+T-1292 · [#1292](https://github.com/DenisSergeevitch/whales2human/pull/1292) · T-1379 · [#1379](https://github.com/DenisSergeevitch/whales2human/pull/1379) · T-3499 · [#3499](https://github.com/DenisSergeevitch/whales2human/pull/3499) · Addresses [#434](https://github.com/DenisSergeevitch/whales2human/issues/434) · @lebedevilya with Antigravity · 2026-12-22 (T-3499: with an AI agent · 2026-12-26). Conflicts beside a changed row and `--pages` in `resolve`: [#4196](https://github.com/DenisSergeevitch/whales2human/pull/4196) · @sergey-nechaev with Claude Code · 2026-12-27
 
 ## Problem
 
