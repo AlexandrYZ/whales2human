@@ -197,6 +197,35 @@ def report(label, cases):
     return scores[1]-scores[0]
 
 
+def diagnostics(cases, paired):
+    print("After scoring: groups / unique rows / clicks")
+    used = {u for c in cases for u in (c.f.g, c.f.h, c.f.a, c.f.q, c.f.p, c.target) if u}
+    print(len({c.group for c in used}), len(used), sum(len(c.marks) for c in used))
+    with_g = {c.f.a.tag for c in cases if c.f.g}
+    without_g = {c.f.a.tag for c in cases if not c.f.g}
+    common = with_g & without_g
+    print("common dates", sorted(common))
+    report("G present", [c for c in cases if c.f.a.tag in common and c.f.g])
+    report("G missing", [c for c in cases if c.f.a.tag in common and not c.f.g])
+    for label, pairs in (("x", [(c.f.h, c.f.a) for c in cases]),
+                         ("y", [(c.f.p, c.target) for c in cases])):
+        support = Counter()
+        for u, v in pairs:
+            changed = swap(paired, u, v)
+            if changed is None:
+                continue
+            support[u.tag] += 1
+            if sign(changed) != sign(v.change(u)):
+                print(label, "switch", u.line, v.line, "%.4f %.4f" % (v.change(u), changed))
+        print(label, dict(support))
+    c = max(cases, key=lambda row: row.errors[0] - row.errors[2])
+    f = c.f
+    print("worst vs repeat Q P G H A return", f.q.line, f.p.line, f.g.line if f.g else "-",
+          f.h.line, f.a.line, c.target.line)
+    print("x y fresh old", "%.4f %.4f %.4f %.4f" %
+          (f.a.change(f.h), c.target.change(f.p), *f.predict()[:2]))
+
+
 def run(path):
     calls = {i: read(i, r) for i, r in enumerate(rows(path, SOURCE), 2)}
     paired, bad = views(calls)
@@ -260,7 +289,7 @@ def run(path):
         if c.errors[0] > c.errors[1]:
             print(f.q.line, f.p.line, f.g.line if f.g else "-", f.h.line, f.a.line,
                   c.target.line, "%.4f %.4f" % c.errors[:2])
-    return cases
+    diagnostics(cases, paired)
 
 
 if __name__ == "__main__":
