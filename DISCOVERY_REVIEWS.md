@@ -40,6 +40,8 @@
 
 
 *Reviewed 2026-12-23 in [#1919](https://github.com/DenisSergeevitch/whales2human/pull/1919) by @SeiOkami. No discovery changed and the progress bar is unchanged. [Crowding and planted coda recovery](theories/current/hawaii-crowding.md) is inconclusive under its plan: any-run mean -0.011, only 2/5 encounters negative, and leaving out 19 July flips the mean to +0.029; coda-run and exact-whole means are positive. Post-score diagnostics show quiet-made recovery at 99.7% and the July 19 crowded cells have small denominators. This is an exploratory detector audit using a minute-level direction proxy, not event-level masking or whale behavior.*
+2026-12-26 · [#3416](https://github.com/DenisSergeevitch/whales2human/pull/3416) · @eugeneasib with OpenAI Codex · No discovery changed. The selection rule did not identify smaller projection errors within files. Few misses contributed and none identifies a caller. [T-3416 evidence](theories/current/ble-link-reliability.md).
+
 2026-12-26 · @mussolene with OpenAI Codex · [#3110](https://github.com/DenisSergeevitch/whales2human/pull/3110) · No discovery changed. [Receiver benchmark](theories/current/multi-split.md) scores a processing method without verified listeners.
 
 
@@ -567,6 +569,8 @@ Reviewed 2026-12-26 in [#3246](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-23 in [#1833](https://github.com/DenisSergeevitch/whales2human/pull/1833). No discovery changed and the progress bar is unchanged. [The beat of hunting clicks through a silence](theories/failed/silent-beat.md): no kept beat found, and only one kept nearly always is excluded.*
 
 2026-12-24 · @SeiOkami · [#2453](https://github.com/DenisSergeevitch/whales2human/pull/2453) · No discovery changed. [Pacific catalogue order](experiments/pacific-release-order/README.md) found zero predecessor changes on 8,233 anchors when both exports use the same linked rows. With S02 rows omitted there were two changes. The result concerns the two catalogue orders.
+
+2026-12-26 · [#3415](https://github.com/DenisSergeevitch/whales2human/pull/3415) · @eugeneasib with OpenAI Codex · No discovery changed. The selected paths are unverified. The contradiction survives changing the time aggregation and supplies no animal assignment. [T-3415 evidence](theories/current/ble-bin-geometry.md).
 
 2026-12-26 · @alitsvin · [#3187](https://github.com/DenisSergeevitch/whales2human/pull/3187) · No discovery changed. [T-3187](theories/current/id-coincide.md) · The all-dates Dominica comparison includes 312 linked matches. Earlier dates rarely yield a name.
 

@@ -38,6 +38,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T01 · Prefix shape and surfacing](external-prefix-surfacing.md) had two dates supporting both cue classes and both outcomes. Verify arrivals and measure prior movement on additional encounters.
 
+[T-3416 · Repeated selection and BLE projection errors](ble-link-reliability.md) · @eugeneasib · [#3416](https://github.com/DenisSergeevitch/whales2human/pull/3416). Across 14 mixed pairs on four dates, both weighted miss rates were 8.33%. The predicted ten-point difference failed. Only two of 21 misses entered that comparison. Compare paths on files with an independent timing reference.
+
 [T-3223 · Blue whale call marks and next lunges](blue-whale-call-mark-lunge.md) found zero eligible forecasts on the reused pair. Synchronized tags with verified arrivals, calibrated depth and sufficient marks during feeding would make the comparison possible.
 
 [T-3221 · Address and recency in AMI](ami-address-switch.md) compares first speakers when two rules nominate different people. Cue-time address evidence and clear timing at the act boundary are open.
@@ -74,6 +76,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3375 · Which minutes have a listed buzz?](buzz-key.md) checks the 257 Norwegian repairs on the event clock. Resolve two 243a count discrepancies before using these zeros.
 
 [T-3386 · Natural click recovery](natural-bins.md) found 262 versus 257 marks at equal unmatched counts. One PASCAL date passed clock checks. Obtain new independently timed, exhaustively marked recordings.
+
+[T-3415 · Time-matched BLE directions and delays](ble-bin-geometry.md) · @eugeneasib · [#3415](https://github.com/DenisSergeevitch/whales2human/pull/3415). None of 120 choices of ten-second intervals fit a shared height difference within 14 m. Minimum excess is 144.82 m beyond the 15 m timing allowance. Check individual arrivals against independently timed direct paths.
 
 [T-3020 · Does the tag wearer start when the next click is overdue?](overdue-entry.md) had eight starts across 249 opportunities. Documented coverage and positively bracketed starts on separate tags would resolve the timing test.
 
