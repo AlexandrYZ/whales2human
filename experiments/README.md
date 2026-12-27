@@ -60139,6 +60139,20 @@ The first 120 MB of an original file are enough. For `80670GOMEX01_197K_S01_RH40
 
 `python3 -I check.py` needs no sound. It works out the marks from the [480 stretched scores a band](gulf-beats/chance.csv) and every count again: 34 recordings with a beat, 28 without the open ones. With the sound, `beat.py --chance FILE...` makes those scores and `beat.py --halves FILE...` the [scores of each half](gulf-beats/halves.csv).
 
+## Pace by day off eastern Canada
+
+[Result](../theories/failed/day-pace-canada.md) · [plan](day-pace-canada/plan.md) · [scorer](day-pace-canada/day_pace.py), [score](day-pace-canada/score.txt), [counts before it](day-pace-canada/schedule.txt), [trial with paces dealt out](day-pace-canada/trial.txt) · [checks and power before the score](day-pace-canada/before.py), [output](day-pace-canada/before.txt) · [noise](day-pace-canada/background.py), [output](day-pace-canada/background.txt) · [clocks](day-pace-canada/clock.py), [output](day-pace-canada/clock.txt) · [after the score](day-pace-canada/after.py), [output](day-pace-canada/after.txt).
+
+Python 3.11 or later with numpy, scipy and numba. Put the 40 tables into `TABLES/test` and `TABLES/development` as the [plan](day-pace-canada/plan.md#run) says and compare them with [inputs.sha256](day-pace-canada/inputs.sha256).
+
+```sh
+E=experiments/day-pace-canada
+python3 -I $E/day_pace.py score TABLES
+python3 -I $E/after.py TABLES
+```
+
+Expect `MAIN  six stations  interval by day against evening -1% (-2% to +1%), log -0.009 (-0.025 to +0.005), 6381 whales by day, 3893 in the evening, 239 weeks` and `-> NO`. About five minutes each on two processes, fixed seeds, no manual step.
+
 ## T-2636 Pace by day in the Pacific
 
 [Result](../theories/failed/pacific-pace-hour.md) · [plan](pacific-pace-hour/plan.md) · [sound reader](pacific-pace-hour/sound.py), [tables](pacific-pace-hour/tables.py) · [scorer](pacific-pace-hour/score.py), [output](pacific-pace-hour/score.txt), [made-up whales](pacific-pace-hour/worlds.txt), [counts before the score](pacific-pace-hour/supply.txt) · [planted clicks](pacific-pace-hour/plant.py), [output](pacific-pace-hour/plant.txt) · [after the score](pacific-pace-hour/after.py), [output](pacific-pace-hour/after.txt) · [second measure](pacific-pace-hour/second.py), [output](pacific-pace-hour/second.txt) · [second count](pacific-pace-hour/recount.py), [output](pacific-pace-hour/recount.txt) · [review](pacific-pace-hour/check.py), [output](pacific-pace-hour/check.txt), [on random sounds](pacific-pace-hour/check_noise.py), [output](pacific-pace-hour/check_noise.txt).
