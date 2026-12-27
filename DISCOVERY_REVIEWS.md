@@ -169,6 +169,8 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3080](https://github.com/DenisSergeevitch/whales2human/pull/3080) · No discovery changed and the progress bar is unchanged. [T-3080](theories/failed/first-pooled-click.md) tested first pooled clicks on reused S09 track proxies. The advantage of 56.27% vs the clock at 43.73% across six disagreement dates reverses without January 1 or with one query per click.
 
+2026-12-27 · @alitsvin · [#3777](https://github.com/DenisSergeevitch/whales2human/pull/3777) · No discovery changed. [T-3465](experiments/caller-loss/README.md) tests unavailable judgments on the same turn windows. No new caller labels.
+
 2026-12-26 · @weals-theater · [#3465](https://github.com/DenisSergeevitch/whales2human/pull/3465) · No discovery changed. [How many same-caller checks settle a turn score?](theories/current/caller-checks.md). Prices are conditional on the link and repair model. No new verified identities, listener result or progress change.
 
 2026-12-25 · @Serouce · [#2956](https://github.com/DenisSergeevitch/whales2human/pull/2956) · No discovery changed. [T-2956](theories/current/pace-on-new-nights.md) checked the combination from [#2942](https://github.com/DenisSergeevitch/whales2human/pull/2942) on other dates. Eight links fell below the planned 30 and pace alone tied the combination. [T-2686](discoveries/who-clicks.md) used a different comparison.
