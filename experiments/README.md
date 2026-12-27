@@ -201,6 +201,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-1443 · Earlier own transitions](recheck-wearer-predecessor-form/README.md) · [Frozen plan](recheck-wearer-predecessor-form/plan.md) · Replay the 145 corrected returns. Ten forecasts differ from the intervening form and the unordered repertoire, zero from repeating the last form.
 
+[T-1443 · Type matches at fixed length](type-at-length/README.md) · [Plan](type-at-length/plan.md) · Two calculations from S19A give 79 matches under every rearrangement that preserves tag, prior type and both lengths.
+
 [T01 · Two recent hunting depths](../theories/current/recent-buzz-layer.md#replay-and-evidence-limits) · [Plan](recheck-recent-buzz-layer/plan.md). Replay on pinned S160W. Expect 281 issues, 278 scores and only five band hits that can change cue under the local control.
 
 [T-3365 · Within-hunt warning](../theories/failed/within-hunt-warning.md#accounting-and-replay) · [Plan](within-hunt-warning/plan.md) · [Output](within-hunt-warning/output.txt). Rebuild 777 paired forecasts from S429C and check the within-run saving by pairwise differences.
@@ -57750,6 +57752,15 @@ found 5/52 vs 0.95202 and recovered 10/171.
 
 ## T-2506 Called over
 
+[Immediate-stop audit](../theories/failed/pending-stop.md) · [plan](pending-stop/plan.md).
+With the S19A file listed below, Python 3.12 standard library only.
+Expect 1/16 in the earlier check and 0/19 on 2,205 prefix decisions.
+
+```sh
+python3 -I experiments/pending-stop/audit.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/pending-stop/check.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
 [Result](../theories/failed/called-over.md) · [plan](called-over/plan.md) · [program](called-over/score.py), [output](called-over/output.txt), [made-up copies](called-over/worlds.txt) · [after the score](called-over/posthoc.py), [output](called-over/posthoc.txt) · [second count](called-over/recount.py), [output](called-over/recount.txt) · [review](called-over/check.py), [output](called-over/check.txt) · [bunched reactions](called-over/check_clustered.py), [output](called-over/check_clustered.txt) · before a rounding fix: [output](called-over/output-before-fix.txt), [copies](called-over/worlds-before-fix.txt).
 
 Python 3.11 or newer with `xlrd==2.0.2`, and `numpy` for the second count. Nothing is fetched. `$D` holds, under these names:
@@ -61631,6 +61642,7 @@ python3 $E/tags.py clall.txt $D
 The download takes a minute or two, `power.py` about three minutes with six processes, everything else under half a minute each. Expect `any silence       2109 listeners, 153 weeks: +0.0128 (95% -0.0173 to +0.0429), p 0.339`, and from `power.py` [this](silent-neighbour/results/power.txt), `any silence       kept to the end      0%: 1  2%: 9  4%: 25  6%: 61  8%: 85  10%: 96  15%: 100   adds 0.57`. What `silent.py gate` and the second part of `after.py` say about planted turns [is too good](../theories/failed/silent-neighbour.md#what-the-first-version-got-wrong).
 
 [T-3409 · Replay three channels in Mauritius scene 6](late-field/README.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Check the delay window and its failure later on the same recorder.
+[T-3401 · Check the visible turn forecast](turn-window/README.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Refit both held-out groups from 35 public anchors.
 ## T-3145 A neighbour's click arrives
 
 [Result](../theories/failed/heard-click.md) · [plan](heard-click/plan.md) · [program](heard-click/heard.py) · [second program](heard-click/second.py) · [attempts to fool it](heard-click/attack.py) · [like beats, made after the score](heard-click/bands.py) · [picture](heard-click/figure.py) · [recordings left out](heard-click/left-out.csv) · [outputs](heard-click/results)
