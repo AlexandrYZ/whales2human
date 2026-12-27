@@ -130,3 +130,12 @@ movement and shared setting. No absence of response can be inferred.
 Replay with `python -IB experiments/vowel-views/score.py D` using one
 subfolder per source ID above. Independently recount predictions and
 matches from the pinned files.
+
+### 27 December, before the first score
+
+Parsing stopped at S19A line 396 on 061b. It has 54 clicks and the
+table only supplies 40 interval fields. As in [#58](../spectral_entry.py)
+read at most 40 gaps. Reject an overlength series and exclude training
+calls with intervals touching its entire TsTo through TsTo + Duration
+span expanded by 2 ms at each end. This is the only overlength or
+missing-gap row on these tags. No scores printed or calculated.
