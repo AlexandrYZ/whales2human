@@ -20,7 +20,7 @@ Python reads it with `gzip` and `csv`, a spreadsheet after unpacking. [`table.py
 | Column | What it is |
 | --- | --- |
 | `tag` | name of the tag, for example `sw19_255b` |
-| `start_utc` | first second of the minute, UTC. The minutes of two tags begin at different seconds. On five tags rows are missing, up to 162 in a row, so join by time and not by row number |
+| `start_utc` | first second of the minute, UTC. The minutes of two tags begin at different seconds. On five tags rows are missing, up to 162 in a row, so join by time and not by row number. The first row is 2 to 171 minutes after the tag went on (median 32), because the authors begin later |
 | `heading_deg` | where the whale points: 0 north, 90 east, 180 south, 270 west ([which north](#how-we-checked-it), point 4). Mean over 60 seconds, taken on the circle, to one decimal. 360.0 is north too, rounded up from 359.95 or more |
 | `pitch_deg` | how steeply it points, up is positive. Not the plain mean: the authors double the angle, take the mean on the circle and halve it. A whale that points steeply up and steeply down within one minute gets a steep value and not a flat one |
 | `least_depth_m` | least depth in the minute. Empty for `sw19_255d`, whose [depth sensor failed](../../tools/known-faults.csv) |

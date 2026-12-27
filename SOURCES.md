@@ -7216,7 +7216,8 @@ and indsummary Start_UTC as a check. Compare regular-click intervals with
 2019 encounter as [S160W](#s160w-norway-2019-paired-tags),
 [S164F](#s164f-double-deployments) and [S300F](#s300f-norwegian-depth-plots).
 
-The [page on the headings](theories/current/norway-heading.md) (@codeproger)
+The [page on the headings](theories/current/norway-heading.md) (@codeproger,
+[#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847), 27 December 2026)
 reads from mtab_all Deploy, datetime, sfromtot, tagstart_str, tagon,
 depth_mean, depth_min, depth_max, head_mean, pitch_mean, Session, UPAS,
 SON, DW_pres, nBUZZ, CODA, Lat, Lon, Vis_lat and Vis_lon, and from the 5 Hz frame of
@@ -7229,7 +7230,8 @@ offset 2666801, and Vis_time of mtab_all. Only times of pings are printed.
 2016 the authors say that the magnetometer failed, for sw17_184a it is
 inferred. The headings of sw17_182a and b are most likely about 5.5
 degrees too high (turned clockwise).
-[headings.csv.gz](experiments/tagged-course/norway/headings.csv.gz) is an
+[headings.csv.gz](experiments/tagged-course/norway/headings.csv.gz)
+([#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847), 27 December 2026) is an
 adaptation under the same CC BY 4.0: tag, minute, heading, pitch, least
 depth and session of all 42 tags, with a mark for sonar and one for use.
 No positions included.
@@ -8734,7 +8736,8 @@ for the [source ID](https://github.com/lazarevtill/whales2human/blob/0fd913c352c
 plot approach and [motion check](https://github.com/lazarevtill/whales2human/blob/0fd913c352c41213177e4bdf8ed40b2f8da14e8c/experiments/buzz-ffi-plan.md).
 New extraction and forecast windows on overlapping recordings.
 
-The [page on the headings](theories/current/norway-heading.md) (@codeproger)
+The [page on the headings](theories/current/norway-heading.md) (@codeproger,
+[#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847), 27 December 2026)
 reads the lines of heading, pitch and depth of sw19_241b (PDF page 197)
 and sw19_250a (258, 260, 263, 266) with [drawn.py](experiments/tagged-course/norway/drawn.py),
 and pages 184, 220, 242, 300, 313, 320 and 333, whose tags also have a
@@ -10925,7 +10928,8 @@ models at the estimated positions of Norwegian trains in 2017. Accessed
   [ppigrf 2.2.0](https://pypi.org/project/ppigrf/2.2.0/) (MIT),
   `IGRF14.shc` SHA-256 `717f6dce821a8f2bfcc6a77f79cc227ba91f61aeb458d5433e8c72450d48f8e0`.
 
-The [page on the headings](theories/current/norway-heading.md) (@codeproger)
+The [page on the headings](theories/current/norway-heading.md) (@codeproger,
+[#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847), 27 December 2026)
 uses IGRF-14 through ppigrf 2.2.0 for the declination at the middle place
 and first day of 22 tags of 2017 and 2019. No places are printed.
 
