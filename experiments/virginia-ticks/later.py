@@ -2,9 +2,10 @@
 """Counted after the page had been read by reviewers. Nothing here was planned.
 
   later.py nights OUT            do trains of different nights come from one direction?
-  later.py hours                 how much of the night and of the day is in the click tables at all
+  later.py hours OUT             how much of the night and of the day is in the click tables at all, and the share of the night without that choice
   later.py rows OUT              which rows of the table rule were heard, and the days that lose the mark "sperm"
-  later.py others OUT CLICKS SOUND    the slow trains that fail the rule of test C: again with an earlier window, and their early echoes
+  later.py window OUT CLICKS SOUND    the rule of test C on every measured train with a window that begins earlier, and the early echoes
+  later.py pair CLICKS SOUND     two callers of one recording that @abarsegov asked about in #3654: the double click in both, and are they two?
   later.py cases NEXT CLICKS SOUND [TABLE.csv]    are the slow trains in the forecasts of T-3642 the double click, and its slope without those; NEXT is experiments/next-way-elsewhere of #3642
   later.py pitch OUT SOUND CLICKS AUDIO_2 AUDIO_3    the sound from 100 Hz on, single clicks under the rule of test C, and the chorus the same way"""
 import collections
@@ -51,13 +52,20 @@ def nights(out, near=5, apart=7, draws=2000):
         print(f"{rec}, {datetime.date.fromordinal(start)} and 14 nights more, direction {way % 360}: {k} of {n} slow trains, on {inside} of the {sum(bool(B.get(d)) for d in span)} nights with any; usual trains {sum(abs(ticks.turn(x, way)) <= near for x in u)} of {len(u)}")
 
 
-def hours():
-    made, heard, month = collections.Counter(), collections.Counter(), collections.defaultdict(lambda: [0, 0])
+def hours(out):
+    dark = lambda rec: after.sun(rec) < -0.8; spring = lambda t: "03" <= t[4:6] <= "07"; per = collections.defaultdict(lambda: np.zeros((3, 2))); month = collections.defaultdict(lambda: [0, 0])     # a day: recordings made, listened to, slow trains; by day and by night
     for n in VAC:
         for r in csv.DictReader(gzip.open(ticks.MINUTES / f"hours/{n}.csv.gz", "rt")):
-            dark = after.sun(r["hour"] + "3000Z", 0) < -0.8; a, b = int(r["recordings"]), int(r["listened"]); month[n, r["hour"][:6]][0] += a; month[n, r["hour"][:6]][1] += b
-            if "03" <= r["hour"][4:6] <= "07": made[dark] += a; heard[dark] += b
-    print(f"March to July: {sum(made.values())} recordings made, {made[True] / sum(made.values()):.0%} of them by night. {sum(heard.values())} in the tables, {heard[True] / sum(heard.values()):.0%} by night: {heard[True] / made[True]:.0%} of the night recordings and {heard[False] / made[False]:.0%} of the day recordings")
+            month[n, r["hour"][:6]][0] += int(r["recordings"]); month[n, r["hour"][:6]][1] += int(r["listened"])
+            for m in ("01", "21", "41") if spring(r["hour"]) else (): per[n, r["hour"][:8]][0, int(dark(f"{r['hour']}{m}30Z"))] += int(r["recordings"]) / 3      # one begins every 20 minutes
+        for r in csv.DictReader(gzip.open(ticks.MINUTES / f"recordings/{n}.csv.gz", "rt")):
+            if spring(r["recording"]): per[n, r["recording"][:8]][1, int(dark(r["recording"]))] += 1
+    for r in ticks.read(pathlib.Path(out) / "virginia-all.csv"):
+        if ticks.SLOW[0] <= r["interval"] < ticks.SLOW[1] and spring(r["recording"]): per[r["recorder"], r["recording"][:8]][2, int(dark(r["recording"]))] += 1
+    for names in (VAC[:1], VAC[1:], VAC):
+        d = np.array([v for k, v in sorted(per.items()) if k[0] in names]); s = d.sum(0); rate = s[2] / s[1]; q = d[np.random.default_rng(7).integers(len(d), size=(2000, len(d)))].sum(1); q = q[:, 2] / q[:, 1]; low, high = np.percentile(q[:, 1] / q[:, 0], (2.5, 97.5)); alike = rate * s[0]
+        print(f"{' and '.join(names)}, March to July: {s[0].sum():.0f} recordings made, {s[0, 1] / s[0].sum():.0%} by night. In the tables {s[1, 1] / s[0, 1]:.0%} of those of the night and {s[1, 0] / s[0, 0]:.0%} of those of the day")
+        print(f"  {s[2].sum():.0f} slow trains, {s[2, 1] / s[2].sum():.0%} by night. A recording of the night holds {rate[1] / rate[0]:.1f} times as many as one of the day ({low:.1f} to {high:.1f}, days drawn again). With all recordings listened to alike it would be {alike[1] / alike.sum():.0%} by night")
     for n in VAC: print(f"{n}, in the tables of all made, by month: " + ", ".join(f"{m[:4]}-{m[4:]} {b}/{a}" for (k, m), (a, b) in sorted(month.items()) if k == n))
 
 
@@ -87,25 +95,42 @@ def rule(y, t, lead=32):
 
 def again(job):
     import soundfile
-    folder, name, rec, times = job; x, _ = soundfile.read(pathlib.Path(folder) / f"{name}.{rec}.flac", dtype="float32", always_2d=True); y = ticks.filtered(x.T, ticks.BANDS["high"][0]); return [rule(y, t, EARLY)[2] for t in times]
+    folder, (name, rec), end, c, want = job; x, _ = soundfile.read(pathlib.Path(folder) / f"{name}.{rec}.flac", dtype="float32", always_2d=True); y = ticks.filtered(x.T, ticks.BANDS["high"][0]); out = {}
+    for v, t in ticks.trains(end, c):
+        k = name, rec, v["first"], v["last"], v["bearing"]
+        if k in want: out[k] = ticks.twin(y, t, EARLY)
+    return out
 
 
-def others(out, clicks, sound):
-    name = lambda r: (r["recorder"], r["recording"], int(r["first"]), int(r["last"]), r["bearing"]); slow, early = {}, {}
-    for f in ("virginia", "listed", "fresh"): slow.update({name(r): ticks.double(r) for r in ticks.read(pathlib.Path(out) / f"{f}-measured.csv") if r["role"] != "usual"})
-    fail = {k for k, d in slow.items() if not d}; want = {k[:2] for k in fail}; jobs = []
-    for n in VAC:
-        for rec, end, c in ticks.tables(clicks, n):
-            if (n, rec) in want: jobs.append(([k for v, _ in ticks.trains(end, c) for k in [(n, rec, v["first"], v["last"], v["bearing"])] if k in fail], (sound, n, rec, [t for v, t in ticks.trains(end, c) if (n, rec, v["first"], v["last"], v["bearing"]) in fail])))
-    with ProcessPoolExecutor(4) as pool:
-        for (names, _), got in zip(jobs, pool.map(again, [j for _, j in jobs])): early.update(zip(names, got))
-    print(f"{len(slow)} different slow trains measured, {len(fail)} fail test C. With the window begun 10 ms before the click, not 2, {sum(early.values())} of {len(early)} of these pass")
+def window(out, clicks, sound):
+    name = lambda r: (r["recorder"], r["recording"], int(r["first"]), int(r["last"]), r["bearing"]); passes = lambda v: ticks.double(dict(twin=v[0], third=v[2])); sets = {}; early = {}; by = collections.defaultdict(set)
+    for f in ("virginia", "listed", "fresh", "north", "pilot", "sperm"):
+        for r in ticks.read(pathlib.Path(out) / f"{f}-measured.csv"): sets.setdefault((f, r["role"], "1.5 to 2 s" if r["interval"] <= 2 else "2 to 3 s") if r["role"] == "slow" and f == "virginia" else (f, r["role"]), []).append(r); by[r["recorder"], r["recording"]].add(name(r))
+    jobs = [(sound, (n, rec), end, c, by[n, rec]) for n in sorted({k[0] for k in by}) for rec, end, c in ticks.tables(clicks, n) if (n, rec) in by]
+    with ProcessPoolExecutor(5) as pool:
+        for got in pool.map(again, jobs, chunksize=4): early.update(got)
+    print("the rule of test C as it is, and with its window begun 10 ms before the click, not 2")
+    for k, v in sets.items(): print(f"  {', '.join(dict.fromkeys(k))}: {sum(map(ticks.double, v))} and {sum(passes(early[name(r)]) for r in v)} of {len(v)}")
+    slow = {name(r): r for k, v in sets.items() if k[0] in ("virginia", "listed", "fresh") and k[1] != "usual" for r in v}; fail = {k: r for k, r in slow.items() if not ticks.double(r)}; more = {k for k in fail if passes(early[k])}
+    print(f"{len(slow)} different slow trains measured at Virginia Canyons, {len(fail)} fail the rule as it is, {len(more)} of these pass with the earlier window. All {len(fail)}: second beat and delay as it is, then with the earlier window")
+    for k, r in sorted(fail.items()): print(f"  {k[0]} {k[1]} from {k[4]:.0f}: {r['twin']:.3f} {r['twin_ms']:.2f} ms, {early[k][0]:.3f} {early[k][1]:.2f} ms {'double' if k in more else 'no'}")
     groups = collections.defaultdict(dict)
     for r in (r for s in ("virginia,listed", "fresh") for r in after.load(out, s)):
-        k = name(r); g = ("usual" if r["role"] == "usual" else "double by test C" if slow[k] else "double with the earlier window only" if early[k] else "double with neither")
+        k = name(r); g = "usual" if r["role"] == "usual" else "double by the rule as it is" if k not in fail else "double with the earlier window only" if k in more else "double with neither"
         e = np.convolve(r["after"], np.ones(80) / 80, "valid")[3200 + 240:3200 + 960 - 80]
         if r["role"] != "usual" or not ticks.double(r): groups[g][k] = 10 * np.log10(max(e.max(), 1e-5))
-    for g, v in groups.items(): v = np.array(list(v.values())); print(f"  {g}: {len(v)} trains, loudest 5 ms from 15 to 60 ms after the click {np.median(v):.1f} dB (middle train), above -20 dB in {(v > -20).sum()}")
+    print("early echoes, loudest 5 ms from 15 to 60 ms after the click")
+    for g, v in groups.items(): v = np.array(list(v.values())); print(f"  {g}: {len(v)} trains, {np.median(v):.1f} dB (middle train), above -20 dB in {(v > -20).sum()}")
+
+
+def pair(clicks, sound, n="VAC2019-510", rec="20200408T040213Z", at=((-48, 8), (-152, 12))):
+    import soundfile
+    ticks.fetch("pair", {(n, rec)}, sound); x, _ = soundfile.read(pathlib.Path(sound) / f"{n}.{rec}.flac", dtype="float32", always_2d=True); y = ticks.filtered(x.T, ticks.BANDS["high"][0]); both = []
+    c = next(c for r, _, c in ticks.tables(clicks, n) if r == rec); late = c["second"] > 175; print(f"{n} {rec}, the clicks 20 dB or more over the background after 175 s from two directions, chosen by eye")
+    for middle, wide in at:
+        k = np.flatnonzero(late & (abs(ticks.turn(c["bearing"], middle)) <= wide) & (c["loud"] >= 20)); k = k[ticks.beat(c["second"][k], c["loud"][k])]; t = c["second"][k]; a, b = rule(y, t), rule(y, t, EARLY); both.append(t)
+        print(f"  bearing {middle}, height {np.median(c['height'][k]):.0f} degrees: {len(t)} clicks from {t[0]:.0f} to {t[-1]:.0f} s, one every {ticks.steps(np.diff(t))[0]:.2f} s, second beat {a[0]:.2f} after {a[1]:.2f} ms, {'double' if a[2] else 'no'}, with the earlier window {b[0]:.2f}, {'double' if b[2] else 'no'}")
+    a, b = both; b = b[(b >= a[0]) & (b <= a[-1])]; lag = np.array([a[np.argmin(abs(a - s))] - s for s in b]); print(f"  from a click of the second to the nearest one of the first, 10/25/50/75/90% of {len(b)}: {'/'.join(f'{v:+.2f}' for v in np.percentile(lag, (10, 25, 50, 75, 90)))} s. An echo would keep one delay")
 
 
 def scored(folder):
@@ -201,4 +226,4 @@ def pitch(out, sound, clicks, *chorus):
         show(f"New Jersey, {pathlib.Path(path).name}, loud pulses", [look(x, rate, find_peaks(e, height=8 * np.median(e), distance=320)[0] / ticks.FS)])
 
 
-if __name__ == "__main__": {"nights": nights, "hours": hours, "rows": rows, "others": others, "cases": cases, "pitch": pitch}[sys.argv[1]](*sys.argv[2:])
+if __name__ == "__main__": {"nights": nights, "hours": hours, "rows": rows, "window": window, "pair": pair, "cases": cases, "pitch": pitch}[sys.argv[1]](*sys.argv[2:])

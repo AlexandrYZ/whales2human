@@ -178,7 +178,7 @@ A second program, written by another agent from this text, found what the text h
 - **The tracker is not quite "unchanged".** T-3642 counts only intervals under 3 s, our program those under 6 s, so that slow trains are not cut off. With 3 s the tables hold 876 slow trains instead of 790, and 558 instead of 460 up to 2.0 s. The gap between the usual and the slow ones is there with both.
 - **The highest false rate in [`score.txt`](results/score.txt) is too high.** The program left out the rule that usual trains must be clearer than those of others in 97.5% of the draws. With it the planned verdict holds up to 62%, not 72%.
 - **A share above 1 is no strong yes.** It means that the slow trains are no mixture of usual trains and trains of others, as the formula takes for granted.
-- **Test C counts too few.** Our window begins 2 ms before the listed time of a click. Sometimes that time is the second beat. With 4 ms 71 of 80 are double, with 10 ms 74 of 80. In the controls it stays at 0.
+- **Test C counts too few.** Our window begins 2 ms before the listed time of a click. Sometimes that time is the second beat. With 4 ms 71 of 80 are double, with 10 ms 74 of 80, and 76 by our own program ([`later.txt`](results/later.txt)). In the controls it stays at 0.
 - **Test A depends on how chance is counted.** Of eight readings of the text three give "moves like the whales", four "open" and one "sits still".
 - **Question 2 depends on the mean:** −1.5% (−5.7 to +3.0) with logarithms as in our program, −4% (−6 to −2) with medians. For a double click it means nothing.
 - **Trains slower than about 2.5 s are hard to find,** because the tracker asks for 10 clicks in each half minute.
