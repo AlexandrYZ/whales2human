@@ -19,6 +19,29 @@ No inference about a field recording follows from the numerical bound.
 [Sign proof](proof.md) · [Unavoidable ambiguities](events.md) ·
 [Using the scorer](adaptive.md) · [Power](power.md)
 
+## Shortest window at the minimum check budget
+
+**Added after publication.** With at most r≥2 distinct visible values
+of λ, the least worst-case number of checks is n=2r−1. At that
+budget the shortest universally sufficient fixed window contains
+**3n+5 = 6r+2 retained marks**. This assumes only internal gaps can
+be inspected, no outside history is supplied and arbitrarily many
+regimes may share a value. The proof concerns exact population laws.
+
+For two values, **14 marks** suffice and 13 can fail. The earlier
+19-mark procedure still gives much smaller score bounds. If the
+checked gaps cannot share endpoints, the bounds become 4n+2 to
+5n−1. They agree for three checks. For five, the unrestricted
+answer is 20 and the restricted interval is 22 to 24.
+
+* [Follow-up plan](length-plan.md), [general proof](sharp.md),
+  [planned check](general-plan.md) and [full expansion](literal.md).
+  The lower bound is existential. The finite computations test the
+  upper constructions.
+* [Two-level proof](length.md) including a pair agreeing through
+  seven marks even with every gap checked, [another construction](minors.md)
+  and [the spacing restriction](mark-spacing.md).
+
 ## Assumptions that do the work
 
 * One binary stationary Markov chain per window, with transition
@@ -53,7 +76,7 @@ No inference about a field recording follows from the numerical bound.
 | Two visible λ values per mixture | A uses −1/32 and 1/16. B uses 1/64 and 5/32. The determinant after normalizing by m₀² is −1/262144 in A and 5/1048576 in B. Three visible values already allow a mixed-sign population with a positive determinant. |
 | [Independent expansion](events.txt) | All 468 moment equalities hold across 117 constructed laws counting repeated entries. Includes asymmetric effects, invisible marks and zero retained eigenvalue. |
 | [Audit budget](budget-plan.md) and [output](budget.txt) | At most r visible levels need 2r−1 checks in the worst case for r≥2. No finite universal number without a bound. Matching examples checked for r=2,…,8. |
-| [Post hoc span check](span.md) | At least 4r−2 marks can be necessary even with all gaps checked. The general construction uses up to 10r−1. This gap is open. |
+| [Post hoc span check](span.md) | At least 4r−2 marks can be necessary even with all gaps checked. The general construction uses up to 10r−1. The later proof above closes the general question. |
 | [Choosing checks from marks](selection-plan.md) | Two methods agree on 99.03225% savings for the third moment alone in A and B. [Exact path calculation](selection.txt) and [all words](allwords.txt). |
 | [Adaptive design](adaptive-plan.md) | Get four signed scores from one window. The [full enumeration](joint.txt) found 0.0221088514 checks on average in these laws, missing the prediction below 0.02. |
 | [Conditional information](power-plan.md) | Even a different estimator faces a severe limit. The [initial calculation](power.txt) gave 84,057,030,004 necessary windows. A [separate check and refinement](strength/README.md) raises the bound. |
@@ -83,6 +106,10 @@ python -BI "$D/allwords.py"
 python -BI "$D/joint.py"
 python -BI "$D/power.py"
 python -BI "$D/strength/verify.py"
+python -BI "$D/length.py"
+python -BI "$D/minors.py"
+python -BI "$D/trace.py"
+python -BI "$D/literal.py"
 ```
 
 Codex developed the construction and implementations for

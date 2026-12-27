@@ -28,7 +28,8 @@ which pair to read next. Signed products of pair differences cancel a
 recording effect while keeping information about actual switching.
 
 The sign of interest is the expectation of changes minus the random
-order baseline 2ab/n on fixed true blocks. It links the [realized
+order baseline 2ab/n on fixed, unselected true blocks of at least three
+starts. It links the [realized
 score](https://github.com/DenisSergeevitch/whales2human/pull/3974)
 to [missed starts](https://github.com/DenisSergeevitch/whales2human/pull/4005)
 under a constant binary Markov regime within each window. See the
@@ -38,6 +39,17 @@ the regime. If there are at most r visible values, 2r−1 checks are
 enough in the population law and sometimes necessary for r≥2.
 With no limit on r there is no universal finite budget. An indefinite
 moment matrix still suffices as a one-sided certificate of coexistence.
+
+## How long must the window be?
+
+The [length proof](../../experiments/regime-audits/sharp.md) after
+the original study gives a sharp worst-case length of 6r+2 retained
+marks at that minimum check budget. Fourteen marks suffice for two
+distinct visible values. Thirteen can fail even with every choice
+of three checks available across windows. This presumes that only
+internal gaps can be inspected and that multiple regimes may share
+each switching value. A shorter design can have much larger sampling
+error. Six marks separate the particular example above.
 
 ## What changes in practice
 
