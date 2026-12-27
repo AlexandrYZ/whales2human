@@ -10,6 +10,7 @@
 20191105T180618Z bend 105/105/105 counts 105 105 constant/best 0.183 0.543
 runs 90
 links 132
+old negative lags 353
 (None, 'support') 9
 (None, 'full') 0
 (0, 'support') 9
@@ -17,7 +18,7 @@ links 132
 (0.002, 'support') 9
 (0.002, 'full') 6
 ('bend', 'support') 9
-('bend', 'full') 4
+('bend', 'full') 0
 (0.002, 'issued') 4
 (0.002, 'vetoed') 4
 ('bend', 'issued') 3

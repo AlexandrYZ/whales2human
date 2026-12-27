@@ -55,6 +55,8 @@ def detect(raw, stamp, a, audit=None):
     residents = [k for k in tracks if score.covered(tracks, rows, k, p, a)
                  and all(float(rows[k, m]["loud"]) >= 15 for m in (p - 1, p, a))]
     cal = listen.array(SITE, stamp) | {"T": np.eye(3)}
+    if not residents:
+        return 0, 0, []
     clean = d[~np.isin(d[:, 0], listen.echoes(d, cal))]
     clean, u = listen.lander.directions(clean, cal)
     ok = clean[:, 8] < 4.6
@@ -118,10 +120,10 @@ def variant(d, c, kind):
     return out[out[:, 0] < c]
 
 
-def compare(raw, stamp, a, x, y, kind, audit=None):
+def compare(raw, stamp, a, x, y, kind):
     c = (a + 1) * 60
     d = variant(raw, c, kind)
-    n, links, pairs = detect(d, stamp, a, audit)
+    n, links, pairs = detect(d, stamp, a)
     if kind == "base":
         altered = np.zeros((1, raw.shape[1]), raw.dtype)
         altered[0, 0] = c
@@ -145,7 +147,7 @@ def stress(d, stamp, a, rec, train, audit=None, slopes=(None, 0, .002)):
         if slope is not None:
             echo = direct[direct[:, 0] >= 60 * a].copy()
             elapsed = echo[:, 0] - 60 * a
-            drift = .002 * np.minimum(elapsed, 60 - elapsed) if slope == "bend" else slope * elapsed
+            drift = .002 * np.maximum(0, np.minimum(elapsed, 60 - elapsed)) if slope == "bend" else slope * elapsed
             echo[:, 0] += .25 + drift
             echo[:, 2:5] = echo[:, 2:5] @ (2 * np.outer(up, up) - np.eye(3))
             sample = np.vstack((direct, echo[echo[:, 0] < int(rec["seconds"])]))
@@ -156,7 +158,7 @@ def stress(d, stamp, a, rec, train, audit=None, slopes=(None, 0, .002)):
         yield n, pairs, choice["a"] if choice else None
 
 
-def main(path, audit=None):
+def main(path):
     gains, summary, flags = defaultdict(list), [], Counter()
     for stamp, group, cont, a, rec, d, ref, f, x, y, train in inputs(path):
         c = 60 * (a + 1)
@@ -164,7 +166,7 @@ def main(path, audit=None):
         old = score.extract(rec, tracks, {k: v for k, v in rows.items() if k[1] <= a}, cont, Counter())
         kept = bool(old and old["a"] == a and (cont or tracks[old["source"]]["first"] == f)
                     and majority(x, times[old["source"]]) and majority(y, times[old["recipient"]]))
-        results = [compare(d, stamp, a, x, y, k, audit) for k in ("base", "gap", "grid")]
+        results = [compare(d, stamp, a, x, y, k) for k in ("base", "gap", "grid")]
         states = [r[0] for r in results]
         print(stamp, group, "continuing" if cont else "new", a, ref["status"],
               "old", int(kept), "delay", "-" if cont else f + 150 - c, *states)
@@ -174,14 +176,12 @@ def main(path, audit=None):
         if values:
             predictions, losses = forecasts(values, ref["y"])
             target = math.exp(ref["y"]) if losses else None
-            if audit:
-                audit(values, target, predictions)
             print("  ms", *(round(v * 1000) for v in values), "->",
                   *(f"{v * 1000:.3f}" for v in predictions), "target", round(target * 1000) if target else "-")
             if losses:
                 gains[group].append(np.array(losses))
         summary.append((stamp[:8], group, bool(values), all(s == "same" for s in states), ref["y"] is not None))
-        trials = [(n, len(pairs), m) for n, pairs, m in stress(d, stamp, a, rec, train, audit)]
+        trials = [(n, len(pairs), m) for n, pairs, m in stress(d, stamp, a, rec, train)]
         print("  single", *(f"{n}/{k}/{m if m is not None else '-'}" for n, k, m in trials))
         for kind, (n, k, m) in zip(("alone", "fixed", "drifting"), trials):
             flags[kind, "support"] += n > 0

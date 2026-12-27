@@ -93,6 +93,7 @@ def check(path):
                 assert np.allclose(abs(logs - ref["y"]), losses, atol=1e-12, rtol=0)
         if cont:
             continue
+        counts["old negative lags"] += int(np.sum(train > 60 * a + 185))
         slopes = (None, 0, .002, "bend")
         for slope, (n, pairs, minute) in zip(slopes, run.stress(d, stamp, a, rec, train, verify, slopes)):
             counts[slope, "support"] += n > 0
