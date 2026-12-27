@@ -58452,3 +58452,14 @@ python3 -I $E/comeback.py worlds null 200 7   # also residents, place, names 200
 Expect `same file as in the plan`, then `near 0.332, far 0.126` with `VERDICT days: yes` and `near 0.222, far 0.092` with `VERDICT years: yes`. The score takes a minute or two, the made-up seas hours. No manual step.
 
 **One line changed after the score.** A loop over a set ran in another order each time, so `score.txt` cannot be repeated to the last digit. The program now sorts it and gives `score_again.txt`, which differs by at most 0.003 in some ranges and one mean. `worlds.txt` was made before that change and was not run again.
+
+## T-748 · First-click stereo phase
+
+[Result](../theories/current/s07-forward-first-click-cross-phase-attribution.md) · [Plan](recheck-s07-forward-first-click-cross-phase-attribution/plan.md) · [Analysis](recheck-s07-forward-first-click-cross-phase-attribution/README.md).
+
+Use Python 3.11+, NumPy, SciPy and scikit-learn with the pinned S07 WAV directory, S19A CSV and local private cases JSON. See the analysis for input details. Expect 122 later starts, Brier 0.20412 versus 0.20930 and two strict pairs. Run from the repository root.
+
+```sh
+python -I -B -X utf8 experiments/recheck-s07-forward-first-click-cross-phase-attribution/score.py WAV_DIR RETAG_CSV PRIVATE_CASES_JSON
+python -I -B -X utf8 experiments/recheck-s07-forward-first-click-cross-phase-attribution/check.py WAV_DIR RETAG_CSV PRIVATE_CASES_JSON
+```
