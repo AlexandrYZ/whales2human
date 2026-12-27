@@ -129,6 +129,16 @@ def main(may, remote, wavs, table, out):
         merged[row.file, row.line, row.q, row.p, row.rival, row.r] = row.test
     assert len(merged) == len(frame)
     print('strict only', sorted(set(exact)-set(merged)), 'tolerance only', sorted(set(merged)-set(exact)))
+    assert {k for k in exact if exact[k] == 'inside'} == {k for k in merged if merged[k] == 'inside'}
+    assert set(exact)-set(merged) == {('CETI23-222', 31, 7, 1, 30, 1)}
+    assert set(merged)-set(exact) == {('CETI23-222', 30, 1, 5, 31, 7)}
+    remote = frame[(frame.archive == 'S62R') & (frame.test == 'boundary')].copy()
+    sheet = files['CETI23-222']
+    q, p, r = [sheet[l]['marks'][j-1]['tilt'] for l, j in ((31, 7), (31, 1), (30, 1))]
+    idx = (remote.file == 'CETI23-222') & (remote.line == 30) & (remote.rival == 31)
+    assert idx.sum() == 1
+    remote.loc[idx, ['tilt_own', 'tilt_other']] = [abs(p-q), abs(r-q)]
+    print('strict remote boundary gain', (remote.tilt_other-remote.tilt_own).groupby(remote.file).mean().mean())
     for label, sample in frame[~frame.file.str.startswith('sw140a')].groupby(['archive', 'test']):
         keys = ['file', 'line'] if label[1] == 'inside' else ['file']
         score = sample.groupby(keys)[['tilt_own', 'tilt_other']].mean().groupby(level=0).mean().mean()
@@ -140,7 +150,7 @@ def main(may, remote, wavs, table, out):
             y = files[x.file][x.rival]['marks'][x.r-1]['level']
             q = a[x.q-1]['level']
             levels.append(abs(a[x.p-1]['level']-q) < abs(y-q))
-        both = sum(winning & levels)
+        both = sum(winning & np.array(levels))
         worst = sample.loc[(sample.tilt_own-sample.tilt_other).idxmax()]
         print(label, len(sample), 'gain', round(gain, 5), 'both, tilt only, level only, neither',
               both, sum(winning)-both, sum(levels)-both, len(sample)-sum(winning)-sum(levels)+both,
