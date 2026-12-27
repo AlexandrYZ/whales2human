@@ -5,11 +5,12 @@
 · [Protocol](../../experiments/alternation-cost/plan.md)
 · [Method and replay](../../experiments/alternation-cost/README.md)
 
-**Five changes to 455 paired delays remove every apparent violation
-of strict alternation in a bounded-drift test.** A check on the clicks
-inside the series identifies all five without looking at their size as
-delay outliers. The within-series check was designed *after* locating
-the influential pairs. It is a diagnostic on reused annotations.
+**With one delay per linked series, five changes among 455 delays
+remove every apparent violation of strict alternation at bounded drift.**
+A check on the clicks inside the series flags 15 links, including
+all five. This check was designed *after* locating the influential
+pairs. The same 1 ms error allowance fails when applied to individual
+clicks. These are diagnostics on reused annotations.
 
 ## Why a single mark matters
 
@@ -93,6 +94,35 @@ including all four original positives. Keeping the original value for
 ties and unscored pairs yields 41. Using only the 15 replacements yields
 39. One previously feasible one-curve block fails on rebuilt medians.
 [Transitions, ties and unscored case](../../experiments/alternation-cost/anchor.txt).
+
+## Does the same error allowance cover every click?
+
+**No.** After the median test we required *all* matched clicks within
+a linked series to follow its assigned path. The path alternates
+between series. It stays the same within a series. Each click uses
+its own midpoint time. The unscored link keeps its place unconstrained.
+
+In the initial check, **46 of 454 scored links fail even alone** at
+1 ms error and 6 ms/s drift, under every maximum matching. Three
+are among the five influential links. These failures account for
+all 20 incompatible blocks. Discarding alternation between series
+cannot fix them. Keeping only the first matched delay per link,
+including when ordered on that matched pulse, again permits all 45.
+
+[After recording this pilot](../../experiments/alternation-cost/pulses-plan.md),
+we allowed 2.5 ms per click. This covers each 5 ms matching strip
+separately. Whether it would also work *between* series was open.
+All 45 blocks now admit strict alternation under every matching
+choice. One curve fits 42 blocks for some choice and 40 for all.
+
+The smallest allowance for strict alternation over the whole panel
+is **2.29753055 ms**, even under the worst matching choices. A further
+[check of that bound](../../experiments/alternation-cost/pulses.txt)
+found a single link in block 20 already requires this much by itself.
+Thus at this drift limit, alternating between series adds nothing
+to the worst required tolerance across the panel. This equality need
+not hold within each block. The number is an arithmetic threshold
+on reused annotations, without any calibration of sensor error.
 
 ## Does that undo the forecasting result?
 

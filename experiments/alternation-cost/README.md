@@ -3,6 +3,7 @@
 [Result](../../theories/current/alternation-cost.md) ·
 [First plan](plan.md) · [Single-row check](influence-plan.md) ·
 [Within-series check](anchor-plan.md) · [Score transfer](forecast-plan.md)
+· [Individual clicks](pulses-plan.md)
 
 Performed by: @weals-theater with OpenAI Codex. The first plan was
 committed before scoring. Each supplement followed the preceding results.
@@ -32,6 +33,7 @@ python3 -I "$E/check.py" "$D" | diff -u "$E/check.txt" -
 python3 -I "$E/repair.py" "$D" | diff -u "$E/repairs.txt" -
 python3 -I "$E/anchor.py" "$D" | diff -u "$E/anchor.txt" -
 python3 -I "$E/transfer.py" "$D" | diff -u "$E/transfer.txt" -
+python3 -I "$E/pulses.py" "$D" | diff -u "$E/pulses.txt" -
 ```
 
 Optional numerical cross-check with NumPy 2.3.5. Review and save
@@ -123,6 +125,22 @@ edges. Use an error estimate obtained independently of the run.
   and Cartesian products over median choices confirmed the 45/45,
   40/45 and 41/45 counts. These are independent calculations on the
   same data. The commands above reproduce the findings without that agent.
+* pulses.py independently enumerates the maximum matchings using
+  integer ticks. It prunes a partial alignment when its spread already
+  exceeds 5 ms or too few clicks remain to reach the best known count.
+  For each combination of alignments it applies the pairwise test above
+  to *all* matched delays on a path. Path membership is fixed by each
+  series' position in the original block. For each phase separately,
+  sort individual clicks by their own midpoint, including interleaving
+  between series. A second check propagates feasible intervals at the
+  exact required allowance and one tick below it if positive. Times
+  are sums of tag seconds times 10¹⁸, so twice the midpoint in those
+  units. Delays are differences in ms times 10¹⁸. One budget tick
+  corresponds to 0.5 × 10⁻¹⁸ ms of E. The first-match checks take only
+  one delay per series and include all matching choices. Moving to that
+  pulse's midpoint also reorders series, with the unscored series at
+  its original midpoint. It still occupies a position but
+  contributes no lag constraint. [Counts and exact limits](pulses.txt).
 * transfer.py sums probability by the most recent visit to the other
   state. It compares Flexible with One, Alternation, Reset, an equal
   prior mixture of the first two and of all three, in that order.
