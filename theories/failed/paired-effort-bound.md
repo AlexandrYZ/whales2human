@@ -24,6 +24,21 @@ The first term is largest when the sign matches d. The second peaks at t = 1/2 b
 
 Average the six bounds equally. The absolute contrasts average 0.000639. Allow one millionth per contrast for rounding the two printed losses. The mean c is log(1.05)² times the published 0.152435799. Adding half a unit in its final decimal place and dividing the resulting mean c by four contributes less than 0.000090718. Even dividing by the rounded-down history floor of 0.11550316 gives less than 0.633%. A separate integer transcription using log(1.05) < 1/20 and 0.1524357995 < 0.153 gives the looser ceiling 17655/2772076, below 0.637%.
 
+## How much does choosing the direction buy?
+
+In an [exploratory review check by @crimeacs with Claude Code](https://github.com/DenisSergeevitch/whales2human/pull/3738#issuecomment-8123284932), suppose each date has the same mean squared cue residual, 0.152435799. The [parent report](paired-effort.md) gives only the average. Its [script](../../experiments/paired-effort.py) prints individual values when run on the source data. We used only the report.
+
+| Choice in hindsight | Saving over history |
+| --- | ---: |
+| Signed, original cap, any distribution of c across dates | <0.633% |
+| Signed, original cap, equal c | 0.353% |
+| Nonnegative, original cap, equal c | 0.346% |
+| Signed, no cap, equal c | 0.735% |
+
+Only the first row is a rounding-safe bound. For the other rows we used the printed values and maximized each quadratic at (d + c)/(2c), clipping to the allowed range. Divide total gain by total history loss. A separate grid check from −10 to 10 by 0.001 reproduced all three percentages to three decimals.
+
+With equal c and the cap, choosing the sign adds just 0.007 percentage points. **1 July 2017 supplies 94.9% of the signed gain.** Dropping that date from both sums without refitting leaves a 0.023% saving. Unequal residuals could change these figures, especially without the cap.
+
 ## Limits
 
 These are upper bounds on the same sample. No date was reserved for selecting a multiplier. We read the parent results before planning and did not rebuild the tag timelines. The bound leaves larger steps, within-date variation and different history models open. The constant stroke column, possible shared prey and uncertain sound arrivals still prevent a listener interpretation. The [movement guide](../current/README.md) calls for independent stroke information. On fresh paired records, verify arrivals and strokes and choose any context rule before seeing outcomes.

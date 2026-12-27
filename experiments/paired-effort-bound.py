@@ -35,3 +35,18 @@ numerator = sum(abs(a - b) + 1 for a, b in pairs)
 denominator = sum(a for a, _ in pairs) - 3
 bound = (numerator + 6 * 10**6 * Fraction(153, 1000 * 400 * 4)) / denominator
 print("Rational ceiling (fraction of history)", bound, "or", float(100 * bound), "%")
+
+# Exploratory scenario proposed by @crimeacs. The report gives only the mean.
+c = D("1.05").ln() ** 2 * curve
+for label, limits in [("signed", (-1, 1)), ("nonnegative", (0, 1)), ("free", None)]:
+    savings = []
+    for d in gains:
+        t = (d + c) / (2 * c)
+        if limits:
+            t = min(limits[1], max(limits[0], t))
+        savings.append(t * d + (t - t * t) * c)
+    print(label, "saving (%)", 100 * sum(savings) / sum(history))
+    if label == "signed":
+        print("1 July share (%)", 100 * savings[1] / sum(savings))
+        print("omit 1 July (%)", 100 * (sum(savings) - savings[1]) /
+              (sum(history) - history[1]))
