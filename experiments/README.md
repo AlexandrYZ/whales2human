@@ -62837,3 +62837,16 @@ python3 -I experiments/within-coda-ipi-drift/check.py --s19a "$D/S19A/dswp-2014-
 ```
 
 The first takes about a minute and prints the verdicts: Test 1 `MIXED`, 2a `NULL`, 2b `SUPPORTED`, 2c `NULL` for MAD and `MIXED` for CV. The second prints `CHECK PASS`. It recomputes counts and estimates and derives the verdicts from the stored values. It does not recompute p-values, bootstrap intervals or leave-one-out ranges.
+
+## T-3550 · Usage frequency vs. within-type timing precision across three oceans (`S02`, `S782M`, `S01`)
+
+Pre-registered plan: [`experiments/frequency-precision-law/plan.md`](frequency-precision-law/plan.md) (frozen in `ab3f1f050`). Full report: [`experiments/frequency-precision-law/report.md`](frequency-precision-law/report.md). Summary note: [`theories/failed/frequency-precision-law.md`](../theories/failed/frequency-precision-law.md).
+
+```sh
+python3 -I experiments/frequency-precision-law/score.py --s02 "$D/S02/pacific_coda_data.csv" --s782m "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --s01 "$D/S01/DominicaCodas.csv" --out experiments/frequency-precision-law/results.json
+python3 -I experiments/frequency-precision-law/check.py --s02 "$D/S02/pacific_coda_data.csv" --s782m "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --s01 "$D/S01/DominicaCodas.csv" --results experiments/frequency-precision-law/results.json
+python3 -I experiments/frequency-precision-law/score.py --s02 "$D/S02/pacific_coda_data.csv" --s782m "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --s01 "$D/S01/DominicaCodas.csv" --added experiments/frequency-precision-law/results.json --out experiments/frequency-precision-law/added.json
+python3 -I experiments/frequency-precision-law/render_report.py
+```
+
+Expect `CHECK PASS` and verdict `NULL_OR_MIXED` across 11 cohorts (34,131 kept calls, 262 eligible types). `check.py` imports nothing from `score.py`. It was changed on 2026-12-27 and then passed on all three files. Without the `S01` file, `--without-s01` gives `PARTIAL CHECK PASS`.
