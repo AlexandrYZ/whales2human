@@ -6654,3 +6654,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
+
+2026-12-27 · @kviz781 · [#4080](https://github.com/DenisSergeevitch/whales2human/pull/4080) · No discovery changed and the progress bar is unchanged. [T-4080 · Edge concentration of the longest interval in regular (even) codas across three oceans](theories/failed/cross-ocean-coda-max-ici-position.md): `NOT_SUPPORTED` (S02: +0.2137 (p=0.0001), S782M: +0.3750 (p=0.5000), S01: +0.1289 (p=0.0001); stdlib `check.py` max diff `2.776e-17`). Reused `S02`/`S782M`/`S01`/`S19A`; Stage 2, zero listener claim.
