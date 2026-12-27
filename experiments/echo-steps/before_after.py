@@ -48,13 +48,13 @@ def look(j):
 
 
 def main():
-    D = {q[0]: q[1:] for q in get_context("fork").Pool(PROCESSES).imap_unordered(look, chosen().items())}; P = [p for p in c.ORDER if p in D]; m = 5; rows = -(-len(P) // m); f, X = plt.subplots(2 * rows, m, figsize=(12.6, .5 + 3.9 * rows), sharey=True, squeeze=False, facecolor="white"); f.subplots_adjust(.055, .065, .99, .94, wspace=.06, hspace=.34)
-    for a in X.flat: a.axis("off")
+    D = {q[0]: q[1:] for q in get_context("fork").Pool(PROCESSES).imap_unordered(look, chosen().items())}; P = [p for p in c.ORDER if p in D]; m = 5; rows = -(-len(P) // m); H = .55 + 4.2 * rows; f = plt.figure(figsize=(12.6, H), facecolor="white"); G = f.add_gridspec(rows, m, left=.055, right=.99, bottom=.5 / H, top=1 - .5 / H, wspace=.07, hspace=.27)
     for i, p in enumerate(P):
-        k, n, gone, A, B = D[p]; top = max(.35, float(np.percentile(A[25:], 99.7)))
-        for a, M, word in ((X[2 * (i // m), i % m], A, "before"), (X[2 * (i // m) + 1, i % m], B, f"after: {gone} of {n} lines gone")): a.axis("on"); a.imshow(M, origin="upper", aspect="auto", extent=[0, M.shape[1] * l.COLUMN / 60, l.FAR, 0], cmap=RAMP, vmin=0, vmax=top, interpolation="nearest"); a.tick_params(length=2); a.set_title(word, loc="left", fontsize=9, color="#666666", pad=3)
-        X[2 * (i // m), i % m].text(0, 1.13, NAMES.get(p, p), transform=X[2 * (i // m), i % m].transAxes, fontsize=10, weight="bold", va="bottom"); X[2 * (i // m) + 1, i % m].set_xlabel("minutes"); print(p, k, n, "lines,", gone, "gone")
-    for r in range(2 * rows): X[r, 0].set_ylabel("ms after the click")
+        k, n, gone, A, B = D[p]; top = max(.35, float(np.percentile(A[25:], 99.7))); g = G[i // m, i % m].subgridspec(2, 1, hspace=.17); X = [f.add_subplot(g[j]) for j in (0, 1)]; print(p, k, n, "lines,", gone, "gone")
+        for a, M, word in ((X[0], A, "before"), (X[1], B, f"after: {gone} of {n} lines gone")):
+            a.imshow(M, origin="upper", aspect="auto", extent=[0, M.shape[1] * l.COLUMN / 60, l.FAR, 0], cmap=RAMP, vmin=0, vmax=top, interpolation="nearest"); a.set_title(word, loc="left", fontsize=9, color="#666666", pad=3); a.tick_params(length=2, labelbottom=a is X[1], labelleft=i % m == 0)
+            if i % m == 0: a.set_ylabel("ms after the click")
+        X[0].text(0, 1.13, NAMES.get(p, p), transform=X[0].transAxes, fontsize=10, weight="bold", va="bottom"); X[1].set_xlabel("minutes")
     f.savefig(OUT, dpi=170)
 
 
