@@ -162,4 +162,4 @@ depths and the published map from Marques and the tag teams
 
 ## Recorded orientation on the published direct paths
 
-[Follow-up #3796](../../experiments/body-axis/README.md) keeps the example receiver tracks and substitutes a forward proxy from tag A for the fixed world direction. At most 40 of 70 marks clear a necessary check together. Other receiver paths and the original construction remain open and valid respectively.
+[Follow-up #3796](../../experiments/body-axis/README.md) keeps the example receiver tracks and substitutes a forward proxy from tag A for the fixed world direction. At most 40 of 70 marks clear a necessary check together. With [free receiver paths](../../experiments/body-axis/free.md), the proxy cannot maintain the example spacing under the same pressure and timing assumptions. Eight consecutive triples also violate the relative acceleration bound for those prescribed vectors. The world-fixed construction remains valid.
