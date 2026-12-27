@@ -6654,3 +6654,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
+2026-12-27 · @kviz781 · [#4152](https://github.com/DenisSergeevitch/whales2human/pull/4152) · No discovery changed and the progress bar is unchanged. [T-4152 · Within-date first-peak dispersion ratio of 'a'-vowel vs. 'i'-vowel codas in S03](theories/failed/s03-a-vs-i-pk1-dispersion.md): `NOT_SUPPORTED` (`P1` `-1.3456`, `p = 0.0006`, `14` dates; `CHECK_PASS max_diff=2.220e-16`). Reused `S03`; Stage 2, zero listener claim.
