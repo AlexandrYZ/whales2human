@@ -105,9 +105,14 @@ No training or holdout. Preliminary annotation counts removed two
 poorly represented contrasts before freezing. No later rule changes.
 
 Using [T-2670](paired-context.md), of 245 matches, 107 failed role
-checks, four were disputed and 11 had other click counts. All 123
-passed flag and sensor checks. Spacing removed 42 overlapping targets
-per listener tag. Another mark began in 65 of 81 retained windows.
+checks, four were disputed and 11 had other click counts.
+Of 123 pairs, one failed the timing check before spacing. For S19A
+lines 2663 and 2733 the even minus odd gap sum was +0.0002249 s
+and −0.0002251 s respectively, giving opposite E flags. All 122
+remaining pairs passed depth checks. Spacing removed 41 overlaps.
+This corrects the earlier attribution of all 42 exclusions to spacing
+after the maintainer's review. The 81 forecasts and scores stand.
+Another mark began in 65 of 81 retained windows.
 Retrospective wearer credit and compatible nonfocal marks cannot
 establish identity, direct arrival, hearing or causality.
 
