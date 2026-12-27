@@ -4,6 +4,7 @@ import csv
 import gzip
 import hashlib
 import math
+import random
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -91,6 +92,27 @@ def check_clicks(folder, rec, local, first, gaps, pin):
             else:
                 assert abs(float(r[k]) - x) < 1e-10, (rec, keys, k)
 
+    return heights
+
+
+def reversed_vote(r, heights, gaps, angles):
+    keys = slots(r)
+    a0, a1 = [(r["file"], r["A"], t) for f, w, t in keys[-2:]]
+    if any(
+        k not in heights or k not in angles or gaps.get(k, 0) <= 0
+        for k in keys + [a0, a1]
+    ):
+        return None
+    d0, d1 = [
+        (angles[x] - angles[z] + 1800) % 3600 - 1800
+        for x, z in zip((a0, a1), keys[-2:])
+    ]
+    if d0 * d1 <= 0 or min(abs(d0), abs(d1)) < 150 or max(abs(d0), abs(d1)) > 1650:
+        return None
+    gap = round(heights[a0] - heights[keys[-2]], 2)
+    tempo = math.log(gaps[a1] / gaps[a0], 1.10)
+    return 0.2 * max(-1, min(1, tempo)) * max(-1, min(1, gap / 2))
+
 
 def load(folder):
     verify(
@@ -129,15 +151,19 @@ def load(folder):
         first = {
             (x["recording"], x["whale"]): int(x["first"]) for x in tables["whales"]
         }
-        gaps, whole = {}, {}
+        gaps, whole, angles = {}, {}, {}
         for x in tables["minutes"]:
             key = x["recording"], x["whale"], int(x["minute"])
+            if int(x["clicks"]) >= 12 and x["bearing"]:
+                angles[key] = round(10 * float(x["bearing"]))
             if x["interval"]:
                 gaps[key] = round(1000 * float(x["interval"]))
             if int(x["clicks"]) >= 12 and x["height"]:
                 whole[key] = int(x["height"])
         if folder:
-            check_clicks(folder, rec, local, first, gaps, hashes[rec + ".parquet"])
+            heights = check_clicks(
+                folder, rec, local, first, gaps, hashes[rec + ".parquet"]
+            )
         for r in local:
             if r["base"]:
                 for k in ["dA", "dB", "L", "hB", "cA", "cB", "base", "level", "motion"]:
@@ -147,6 +173,8 @@ def load(folder):
                     assert abs(r[rule] - r["base"] - vote(r, rule)) < 1e-10
             if r["status"] == "scored":
                 r["y"] = float(r["y"])
+                if folder:
+                    r["back"] = reversed_vote(r, heights, gaps, angles)
                 h = [whole.get(k) for k in slots(r)]
                 if None not in h:
                     other = dict(r, **features(h))
@@ -169,6 +197,24 @@ def weighted(rows, fn):
     return math.fsum(
         fn(r) / by_day[r["file"][:8]] / nd[r["block"]] for r in rows
     ) / len(nd)
+
+
+def interval(name, rows, measure):
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r["block"]].append(r)
+    if not groups:
+        print(name, "no support")
+        return
+    g = [weighted(groups[b], measure) for b in sorted(groups)]
+    rng = random.Random(3419)
+    samples = sorted(math.fsum(rng.choices(g, k=len(g))) / len(g) for _ in range(9999))
+    print(
+        name,
+        len(rows),
+        len(g),
+        *(f"{x:+.8f}" for x in (math.fsum(g) / len(g), samples[124], samples[9874])),
+    )
 
 
 def report(rows, common, rule):
@@ -231,6 +277,48 @@ def report(rows, common, rule):
             f"{b:+.8f}",
             f"{a - b:+.8f}",
         )
+
+    if rule != "level":
+        return
+    print("level contrast n blocks gain lo hi")
+
+    def swap(r):
+        return gain(r) - gain(r, pace=r["cB"])
+
+    distinct = [r for r in rows if r["distinct"] == "1"]
+    interval("zero", rows, gain)
+    interval("swap", rows, swap)
+    interval("level_alone", rows, lambda r: gain(r) - gain(r, pace=1))
+    interval("distinct_zero", distinct, gain)
+    interval("distinct_swap", distinct, swap)
+    interval(
+        "varied_timing",
+        [r for r in rotated if r["varied"]],
+        lambda r: gain(r) - r["alt"],
+    )
+    if "back" in rows[0]:
+        timed = [r for r in rows if r["back"] is not None]
+
+        def reverse(r):
+            return r["back"] * (-2 * r["dB"] - r["back"])
+
+        interval("forward", timed, gain)
+        interval("backward", timed, reverse)
+        interval("difference", timed, lambda r: gain(r) - reverse(r))
+        for r in timed:
+            if gain(r) < 0 < reverse(r):
+                print(
+                    "reverse wins",
+                    r["rec"],
+                    r["file"],
+                    r["m"],
+                    r["B"],
+                    *(
+                        f"{v:+.6f}"
+                        for v in (vote(r, "level"), r["y"], r["back"], -r["dB"])
+                    ),
+                )
+                break
 
 
 if __name__ == "__main__":

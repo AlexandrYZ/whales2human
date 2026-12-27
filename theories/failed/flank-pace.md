@@ -79,6 +79,10 @@ The distinction matters. If we keep the 14 as found and impute outcomes to **all
 
 [Replay the click search and exact bounds](../../experiments/flank-pace/recovery.md) · [all paths](../../experiments/flank-pace/paths.csv) · [block comparisons](../../experiments/flank-pace/recovery.txt) · [independent calculation](../../experiments/flank-pace/recovery-check.txt). A second program filtered the same detections again and reproduced all 641 straight path decisions. Neither method observes B when it stops clicking.
 
+## Does elevation tell a different story?
+
+A [separate comparison on these same recordings](../../experiments/flank-pace/elevation.md) asks whether faster clicks favour movement toward the neighbour's last angle above the horizon or copying its rise or fall. Both rules were inconclusive on 160 measured changes. In a later check the first cue reduced error by 4.1% over no change. It lost on the 76 cases measurable in both time directions and on the 49 with distinct pulse spacings. The original bearing forecast stays retired.
+
 ## Sources and replay
 
 These are reused, retrospectively selected recordings. [T-2986](../../tools/whale-minutes.md) by @lemonleks, using @abarsegov's tracking methods, derives directions and intervals from the University of New Hampshire and JASCO Applied Sciences archives at NOAA NCEI, [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [S-AEON](../../SOURCES.md#s-aeon-aeon-recordings). See the archive entries for their respective terms. We used the class in the day table, not the hourly species marks. [Input hashes](../../experiments/flank-pace/inputs.csv) also cover @sergey-nechaev's exclusion list. The [plan](../../experiments/flank-pace/plan.md) lists the development dates from @yesetsissenov's #1863. No new audio, fine timing or locations are distributed.
