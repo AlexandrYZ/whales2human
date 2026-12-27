@@ -180,6 +180,10 @@ No movement result here qualifies for an acoustic follow-up.
 [Plan](../../experiments/listen-clocks/plan.md) ·
 [Counts by date and replay](../../experiments/listen-clocks/README.md)
 
+Both counts ran locally before the first push and draft. The plan was
+committed before matching and the next-gap extension after matching
+but before checking the next gap.
+
 **Some timing survives in the GC14 detections. Neither pair of raw clocks
 is verified.** On the same [beaked whale recordings](../../SOURCES.md#s1916g-listen-tracking-arrays)
 as above, we discarded the row links and looked for the same six gaps
