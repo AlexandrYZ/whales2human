@@ -142,3 +142,23 @@ Replay from root with Python 3.12 and NumPy 2.3.5:
 `python3 -I experiments/pace-memory/score.py` (optional `--cases`)
 and `python3 -I experiments/pace-memory/check.py` for an independent
 reconstruction of full forecasts. No manual decisions.
+
+### 27 December, after the first score
+
+The [draft](https://github.com/DenisSergeevitch/whales2human/pull/3766)
+lost 0.064549% on 1,882 outcomes but gained 0.021311% on 1,329 of
+them without changing any measurements. The separate reconstruction
+agrees on all five full errors. Keep the decision. Two descriptive
+checks to interpret that sign change and the time control, no refitting:
+
+1. Drop each single scored B time in turn, recompute its date's mean,
+   then average dates. Report the range of gains for full, common and
+   strong. This measures leverage, not independent sampling.
+2. On the same 1,882 outcomes compare Scene with H replaced by C alone
+   and with H replaced by the mean of C and the recent band, leaving
+   M intact. Also give the median and maximum age of O and count O
+   exactly 720 s back. Earlier individual tracks might mostly represent
+   the edge of the window.
+
+Run the same two commands. The first commit with code preserves the
+original output. No change to eligibility, thresholds or interpretation.
