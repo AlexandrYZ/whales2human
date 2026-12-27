@@ -38,4 +38,25 @@ check. Keep the same baseline and three-admission witness. Repeat
 Count how often each passes and how often that pair changes the
 decision. Check again with one million draws at seed 0. These are
 diagnostics of numerical precision. The original seed and number
-of draws remain the only ones for the minimum-cost statement.
+of draws remain the only ones for that minimum-cost statement.
+
+## Minimum under the full weekly law, 27 December
+
+After seeing the three-peak witness give a 2.754% exact lower tail,
+ask separately for the cheapest 2022 filling with both exact tail
+masses below 1/40. This new, exploratory criterion removes the
+random number generator. The upper tail was already below 1/40
+for all fillings. All have the same 30 supported weeks and meet
+the sample size rule. Check point support too. In each week keep
+the greatest lower margin 12N + 25D at each minimum cost, dropping
+it if a cheaper option does at least as well. All retained margins
+can only improve on baseline, so the point stays strictly above
+−4, and every point for this year is below +4.
+
+Enumerate the remaining combinations by total cost. Enclose the
+nonpositive tail by propagating probability in units of 2⁻⁵⁶,
+rounding each bin down at every draw. Add one unit per computed
+bin per step for an upper bound on accumulated loss. Confirm
+any boundary-straddling result and the first success by exact
+integer counts. Report all cheaper combinations exhausted.
+This is a sensitivity of a detector decision on the same year.
