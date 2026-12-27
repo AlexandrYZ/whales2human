@@ -25,6 +25,13 @@ all 37 15 37 0 0 0
 2015-03-19 0 0 0 0 0 0
 2015-03-31 22 7 22 0 0 0
 2015-04-01 7 3 7 0 0 0
+E and R by date: neither rise_only end_only both
+2014-04-29 29 6 0 19
+2015-03-02 40 2 1 20
+2015-03-19 13 0 0 1
+2015-03-31 80 22 0 38
+2015-04-01 36 7 0 26
+Rise only without prior step 11 without wide match 28
 selection -1 3276 A_activity=888 A_pace=1 A_pressure=10 A_unbracketed=111 B_activity=25 B_climbing=884 B_pace=3 B_pressure=32 copy=34 kept+=391 kept-=397 no_trigger=208 separation=235 short+=24 short-=33
 Selection -1 788 outside=454 scored+=171 scored-=163
 selection 1 3276 A_activity=899 A_pressure=10 A_unbracketed=113 B_activity=25 B_climbing=884 B_pace=3 B_pressure=32 copy=30 kept+=384 kept-=402 no_trigger=208 separation=224 short+=26 short-=36

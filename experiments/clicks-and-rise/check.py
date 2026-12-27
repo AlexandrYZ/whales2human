@@ -34,6 +34,17 @@ def after(cases, tags):
         print(day, len(group), len({c.key[:2] for c in group}), bins[2], bins[1], bins[0], empty)
 
 
+def cross_tab(cases):
+    # Descriptive tabulation after the checks, no new selection or fitting.
+    print('E and R by date: neither rise_only end_only both')
+    for date in DATES.values():
+        counts = Counter((c.row.y, c.rise) for c in cases if c.day == date)
+        print(date, counts[0, 0], counts[0, 1], counts[1, 0], counts[1, 1])
+    rows = [c for c in cases if c.rise and not c.row.y]
+    print('Rise only without prior step', sum(c.quiet for c in rows),
+          'without wide match', sum(not c.row.wide_copy for c in rows))
+
+
 def predict(cases):
     groups = np.array([c.row.block for c in cases])
     y = np.array([c.rise for c in cases])
@@ -70,6 +81,7 @@ def run(data):
         cases = link(tags, rows, end.forecasts(rows)[0], traces, sign)
         if sign == 0:
             after(cases, tags)
+            cross_tab(cases)
         models[label] = predict(cases)
     base = models['base']
     print('sample n Own +recent +older saving_vs_Own misses(3)')
