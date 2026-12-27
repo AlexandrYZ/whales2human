@@ -24,7 +24,13 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-2934 · Hawaiian pulse spacing when rhythm favors the rival](recheck-hawaii-age-matched-pattern/README.md) · [Report](../theories/current/hawaii-age-matched-pattern.md). Expect 23/30 pulse choices versus 16/30 recency and insufficient field coverage.
 
+
+[T-3416 · Repeated selection and BLE projection errors](ble-link-reliability/README.md) · [Plan](ble-link-reliability/plan.md). Across 14 mixed pairs on four dates, both weighted miss rates were 8.33%. The predicted ten-point difference failed. Only two of 21 misses entered that comparison.
+
 [T-3222 · One forecast per preceding FORK start](../theories/current/cycle-gap.md) · [Four replays and source versions](cycle-gap/README.md). On two dates 174 cues give 153 decisions. Even a hindsight choice of common delay gains at most 25.3 ms on the first cues.
+
+
+[T-3417 · AR40 coverage of BLE paired minutes](ble-cruise-track/README.md) · [Plan](ble-cruise-track/plan.md). GNSS covered 405/570 minutes. Three adjacent minutes in one pair qualified. Of 141 contrasts, 122 had coverage and none qualified.
 
 [T-2389 · Lone controls shared by simultaneous hunters](../discoveries/company-identity.md) · [Plan](recheck-company-identity/plan.md). Two offline count replays and a post hoc score replay from pinned S-AEON derived tables. Expect 365 of 407 matches after abstention and both acoustic intervals within the original limits.
 
