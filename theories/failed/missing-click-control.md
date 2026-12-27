@@ -20,7 +20,7 @@ One gap, 091a number 6480, had no such match. **53 remained** on 11 dates in nin
 | Middle of all eligible ordinary gaps | 29.59% |
 | Middle of the single ordinary gap selected by T-1889 | 19.38% |
 
-**The choice of neighbour mattered.** The original comparison on this common set gave a 26.54 point difference. Averaging over the possible ordinary neighbours reduced it by 10.21 points. Moving to the hidden-mark controls changed it by only another +0.24 points. Within those controls, being on the beat rather than between beats gave −1.92 points. The obvious timing mismatch alone explains little here.
+**The choice of neighbour mattered.** The original comparison gave a 26.11 point difference on all 54 pairs and 26.54 on the 53 with matches. Averaging over the possible ordinary neighbours reduced the latter by 10.21 points. Moving to the hidden-mark controls changed it by only another +0.24 points. Within those controls, peaks were 1.92 points less common on the beat than between beats. The timing mismatch alone explains little here.
 
 The difference against hidden marks, **+16.58 points**, passed the planned minimum of five. Three seconds earlier it was −4.51. Dropping one group left +9.46 to +22.31. Taking only the nearest hidden control gave +16.70. Moving both measurements one sample earlier or later gave +11.25 and +11.47. By raw case weight there were 22 peaks in 53 (41.51%) against a mean 30.24%. On 106b, gap 2398 peaked against 5/16 hidden controls. Gap 20983 did not, against 43/129.
 
@@ -40,7 +40,7 @@ The midpoint missed its target of beating the average of both sides by five poin
 
 The previous checks used the far end of each gap. We [then asked](../../experiments/missing-click-control/return-plan.md) a narrower question from [@khakhulin's #832](missed-search-beat.md). After **1.6 usual periods** with no new mark, will the very next mark land between 1.8 and 2.2 periods? Start again from the entire list, without requiring steady clicks afterwards. Check for a peak near the expected first beat relative to one and two seconds **earlier**. The latest sensor sample used was at least 141 ms before the decision on the file clock.
 
-There were **473 returns in 4,781 delays** across 13 dates. With a peak, 195/1,420 returned. Without one, 278/3,361 did. These raw rates mix different tags and phases of a dive. To test what the peak added, withhold each of 11 groups in turn. Use each tag's earlier completed delays, recent rhythm, activity, depth, depth change and previous movement in the baseline.
+There were **473 returns in 4,781 delays** across 13 dates. With a peak, 195/1,420 returned (13.73%). Without one, 278/3,361 did (8.27%). These raw rates mix different tags and phases of a dive. We withheld each of 11 groups in turn. The baseline uses each tag's earlier completed delays, recent rhythm, activity, depth, depth change and previous movement. We scored the probability assigned to the actual outcome. A confident mistake costs more than a hesitant one.
 
 | Forecast | Mean log loss in nats, lower is better |
 | --- | ---: |
@@ -52,7 +52,7 @@ There were **473 returns in 4,781 delays** across 13 dates. With a peak, 195/1,4
 
 All 11 fits gave the peak a positive coefficient. It helped in **7 of 11** scored groups. Gains stayed positive on dropping one group, yet 521 of 2,048 sign flips did at least as well. These flips are sensitivity checks. The fits share training groups. Weighting individual delays equally would give 0.002000, twice the target. The preselected equal-group score determines the verdict.
 
-On **2 March 2015** only 10/64 delays with a peak returned, against 34/186 without. At 061b mark 8668 the next click returned on beat two despite no peak. Adding that information raised the loss from 2.769 to 3.082. [Every date and the largest errors](../../experiments/missing-click-control/return_test.txt)
+On **2 March 2015** only 10/64 delays with a peak returned, against 34/186 without. After 061b mark 8668 the next entry landed on beat two despite no peak. Giving the model the peak indicator raised the loss from 2.769 to 3.082. [Every date and the largest errors](../../experiments/missing-click-control/return_test.txt)
 
 [After scoring](../../experiments/missing-click-control/influence.txt), omitting each group from training as well as scoring left gains of 0.000360 to 0.002090. Replacing just the expected-beat height with the one three seconds earlier while keeping both reference heights fixed **increased** loss by 0.000446. The recent sample may carry information. The gain still missed the agreed margin.
 
