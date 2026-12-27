@@ -64409,4 +64409,4 @@ columns matched to 1e−10. This checks arithmetic on the same dates.
 
 ## Alignment of predicted rises
 
-[T-4079 plan](rise-alignment/plan.md) · [Replay](rise-alignment/README.md) · [Report](../theories/failed/rise-alignment.md). Permute rises in #4046.
+[T-4079 plan](rise-alignment/plan.md) · [Replay](rise-alignment/README.md) · [Report](../theories/current/rise-alignment.md). Permute rises in #4046.

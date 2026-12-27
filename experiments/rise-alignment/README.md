@@ -1,6 +1,6 @@
 # Reproduce the alignment audit
 
-[T-4079 plan](plan.md) · [Report](../../theories/failed/rise-alignment.md) · [Tables](results/)
+[T-4079 plan](plan.md) · [Report](../../theories/current/rise-alignment.md) · [Tables](results/)
 
 Use Python 3.13, NumPy and SciPy. Set D to the external directory of
 [paired swing inputs](../README.md#paired-swing) with S19A CSV and six S06 v2

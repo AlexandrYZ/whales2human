@@ -11,7 +11,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Do whales start codas together? | [Joint starts](joining-summary.md) |
 | Can the pace of clicks tell when a coda will end (W01)? | [The ending forecast](ending-guide.md) |
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
-| Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) |
+| Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) and [alignment of predicted rises](rise-alignment.md) |
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
 | Does a male's slow click tell anything about other whales, or about his own next move? | [Male slow clicks](slow-click-summary.md) |
 

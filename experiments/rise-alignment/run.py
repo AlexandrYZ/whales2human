@@ -78,6 +78,15 @@ def main(steps, rise, order, cue, motion, fit, root, out):
         delta = original - random
         if api['PRIMARY'] in ids:
             i = np.flatnonzero(ids == api['PRIMARY'])[0] // 5
+            # Post hoc influence check requested in review. No refit or change to the decision.
+            ordered = np.stack(api['contrasts'](*paths), axis=-1)
+            case = (ordered[:, i, :4] - shuffled(paths, 4)[:, i]).mean(axis=1)
+            march = case[groups['078']]
+            rest = np.stack([case[groups[d]].mean(0) for d in ('090', '091')])
+            print('Post hoc omit March 19 scores 2 and 3 (m)', (march[0] + rest.sum(0)) / 3)
+            print('Post hoc omit March 19 (m)', rest.mean(0))
+            print('March 31 nonzero', (abs(case[groups['090']]) > 1e-10).sum(0))
+            print('Speed step maximum range (m)', np.ptp(paths[1][..., :4], axis=-1).max())
             report(step, api, original[i], random[i],
                    summaries(daily[:, i]) - random_daily[:, i], support.reshape(100, 5)[i])
         rows = [dict(global_id=int(gid), **dict(zip(step['KEYS'], row.tolist())), support=bool(ok))
