@@ -57,4 +57,4 @@ Noticed here, not tested. If whales come and go at random and are heard alike ei
 - **A better matching of echoes** may be tried on these recordings only against the later distance of the same whale. The tide and the pairs have been looked at.
 - **Whether whales leave more often** needs a new season, with loudness as the first measure.
 
-The [common course inside the Gulf](../../discoveries/gulf-course.md) stands as it was, with the same open question: a recorder that turns is unlikely, and not ruled out.
+The [common course inside the Gulf](../../discoveries/gulf-course.md) stands as it was, with the same open question: a recorder that turns is not ruled out. How unlikely it is, is [counted again](https://github.com/DenisSergeevitch/whales2human/pull/3687).
