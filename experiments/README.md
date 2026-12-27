@@ -64819,6 +64819,32 @@ to the midpoint and half the prediction spread. All ten numeric contrasts
 agreed within 1e−10 m on every row.
 
 
+## Interpolating four prior speeds
+
+[T-3785 plan](motion-support/plan.md) · [Report](../theories/failed/motion-support.md) · [Tables](motion-support/results/)
+
+Use Python 3.13, NumPy and SciPy. Set D to the external directory of
+[paired swing inputs](#paired-swing) with S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b. From the repository root
+use fresh sibling paths. The loaders verify code and table hashes.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379 fbc7e35446eefda4749b030e1a9ef6f5bca12893 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884 68b1b2a562dafff47cc44e65eba8400f7d283c33
+git worktree add --detach ../support-order 68b1b2a562dafff47cc44e65eba8400f7d283c33
+git worktree add --detach ../support-fit 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../support-motion fbc7e35446eefda4749b030e1a9ef6f5bca12893
+git worktree add --detach ../support-cue 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884
+A=experiments/motion-support
+C=../support-cue/experiments/cue-split/run.py
+M=../support-motion/experiments/motion-donor/run.py
+B=../support-fit/experiments/paired_rowreset.py
+python3 -I "$A/run.py" ../support-order/experiments/donor-order/run.py "$C" "$M" "$B" "$D" ../support-output
+python3 -I "$A/test_support.py"
+diff -ru "$A/results" ../support-output
+```
+
+Expect four tests, printed post hoc checks by date and speed tolerance, support.csv and ten 2,000-row tables. Slacks are in m/s. Contributions in metres add to L from #3772. The omit columns remove one score only. See the report for the post-score check.
+
 ## S19A calendar patches
 
 [T-4220 audit and replay](s19a-calendar-patches/README.md) · [Plan](s19a-calendar-patches/plan.md) · [Ten patches](s19a-calendar-patches/patches/).
