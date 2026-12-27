@@ -1023,6 +1023,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3243 · Relative position before a turn](../theories/current/front-rank-turn-lag.md#replay) · [Plan](recheck-front-rank-turn-lag/plan.md). Rebuild 90 eligible GPS hours and 18 role-matched hours from pinned S-GOC inputs. Independently check the four matched hours with the same origins and roles at all three clocks. Calibrate simultaneous, common-location and planted delayed turns on the observed GPS schedules.
 
+[T02 · Double-turn rhythm](../theories/current/double-turn-rhythm.md#replay-and-scope) · [Frozen plan](recheck-double-turn-rhythm/plan.md). Replay pinned S01 and expect 55 strict and 71 wider issues, with 3 and 7 distinguishable scored extra turns.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-3264 · Forecasting a third number](../theories/current/before-third.md) · [Replays and timing matches](before-third/README.md). A shorter gap gave 10 first entries in 730 forecasts against 9 in 738. The rule lost on held-out dates overall.
@@ -53405,6 +53407,10 @@ python -I experiments/content_route_split_audit.py --archive "$MAPTASK_ZIP"
 
 The command checks the archive hash and prints aggregate route, landmark, dialogue and vocabulary overlap. The 20-run vocabulary filter retains 255 of 256 speaker-side files and all 128 dialogues, with 64 included dialogues on each side of every split.
 
+## T-3253 Map Task question pause order
+
+[Result](../theories/failed/hcrc-question-gap-order.md) · [Frozen plan](recheck-hcrc-question-gap-order/plan.md) · [Replay](../theories/failed/hcrc-question-gap-order.md#replay-and-independent-check). Reuses the pinned S1533M annotation ZIP. The primary score compares affirmative and negative replies within a directly linked question game. The second implementation reconstructs issue-time exclusions, linked-answer coverage and linked cases from the annotation XML and refits the forecast. Generate the case file outside the checkout.
+
 ## T-2073 spatial-word role control
 
 [Result](../theories/failed/spatial-word-transfer.md) · [Plan](spatial-word-role-plan.md) · Reuses HCRC Map Task [S1533M](../SOURCES.md#s1533m-map-task-dialogues), annotations v2.2, SHA-256 `d6126b417d111233806c6319b0c3fbddf58fa0ccb9c80405ba87f760b9504416`, CC BY-SA 4.0. Keep the archive outside the checkout; the scorer prints aggregate counts only.
@@ -64040,6 +64046,32 @@ Expect 68 cases, 112 pairs, 86 distinct sets, no unavailable deletions,
 give gains in metres. fixed_n and refit_n count pairs yielding a gain
 ≤1e−10 m even for forecasts already nonpositive. Pair names are S19A
 CSV line numbers on A and B. The diagnostic includes a full-panel row.
+
+## T-3333 Could the pace forecast ever have passed?
+
+[Result](../theories/failed/pace-coverage.md) ·
+[Plan](pace-coverage/plan.md) · [Replay and inputs](pace-coverage/README.md).
+Use Python 3.11 or 3.12 and the published summaries in this checkout.
+
+Run from the repository root with the plan commit's base in local git
+history. A later table changed nine dolphin fields at a different
+recorder. To retain the reviewed hashes, restore the [pinned day table](https://github.com/DenisSergeevitch/whales2human/blob/a2aac97bdf342700b94b5f4587fc325d2dbad2a6/experiments/whale-minutes/days.csv)
+only in a temporary copy. The 495 day labels on the four deployments
+used here are unchanged.
+
+```sh
+D="$(mktemp -d)"
+cp -R experiments/pace-coverage experiments/forward-pace experiments/aeon experiments/who experiments/whale-minutes "$D/"
+git show a2aac97bdf342700b94b5f4587fc325d2dbad2a6:experiments/whale-minutes/days.csv > "$D/whale-minutes/days.csv"
+cd "$D/pace-coverage"
+python3 -IB test.py
+python3 -IB coverage.py "$D/out"
+python3 -IB audit.py "$D/out" > "$D/out/audit.txt"
+diff -ru results "$D/out"
+```
+
+Expect six tests and no differences. Even granting all 14 possible
+extra matches, the best lower bound on the 386 issues was −0.419.
 
 
 ## Splitting the timing contrast

@@ -168,6 +168,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3453 · Shared omissions let one source pass two grouping checks in 358 of 512 synthetic minutes](echo-dependence.md). Measure the waveform screen on independently labelled reflections.
 
+[T02 · Double-turn rhythm](double-turn-rhythm.md) needs more distinguishable next openings after an extra marked turn and independent attribution for both sources.
+
 [T-2862 · Shared starts and incomplete coverage](shared-start-bounds.md) checks the limits of the click catalogue. Synchronized audio on both occupied tags through the descent is needed to tell which whale started.
 
 [T-3454 · Missing listings can reverse a five-point departure effect in a synthetic test](surface-coverage.md). Measure complete coverage independently of depth before interpreting apparent non-calls.
