@@ -3412,6 +3412,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#2323](https://github.com/DenisSergeevitch/whales2human/pull/2323). No discovery changed. [T-2323](theories/current/id-hydroweak.md) June is sensitive to requiring all four shifts. This is a measurement check on paired recordings without verified sources.*
 
+2026-12-26 · @alitsvin · [#3446](https://github.com/DenisSergeevitch/whales2human/pull/3446) · No discovery changed. The [T-2284 recovery gap](experiments/id-rolecoverage.md) and [T-2288 peak ranks](experiments/id-roleloss.md) reproduced on one deployment. Recorded level varied with role, and neither analysis independently verified the caller.
+
 *Reviewed 2026-12-22 in [#1411](https://github.com/DenisSergeevitch/whales2human/pull/1411). No discovery changed. [T-1411](theories/current/id-block.md) Logistic gain over timing was positive on three of four dates. A descriptive 95% interval includes zero.*
 
 *Reviewed 2026-12-22 in [#1072](https://github.com/DenisSergeevitch/whales2human/pull/1072). No discovery changed. [T-1072](theories/current/head-hold.md) found no matched posture comparison and cannot establish a timing effect.*
