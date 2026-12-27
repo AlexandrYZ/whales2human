@@ -181,21 +181,37 @@ from four to two minutes before the first click gave a slope of
 coefficient the two forecasts saved 12.87% and 12.46% of weighted
 squared error against zero velocity. The difference, near minus
 earlier, was −0.41 percentage points (run resampling range −19.27
-to +3.69). One September encounter supplies 41 of the 68.
+to +3.69). One encounter on 9–11 September 2018 supplies
+41 of the 68, accounting for 34% of the net error saved in the
+earlier window and 57% in the nearer one. On the original 120,
+the same encounter supplies 50 cases and 30% of the net saving.
 The earlier association persists without it. Both windows use
 the original smoothed tracks. This supports a common direction
 among the selected tracks.
 
 A [separate reconstruction](../experiments/newcomer-prefix/README.md)
 used [T-2986](../tools/whale-minutes.md) detections in all 77 test
-recordings. It gave 105 newcomers. Only 77 matched the original
+recordings. Both the [vertical and the hydrophone arm lengths](../experiments/whale-minutes/place.py#L125-L198)
+were estimated across each deployment, including later recordings.
+This reconstruction gave 105 newcomers. Only 77 matched the original
 120 by rounded start and duration. On the same 103 scoreable
 occasions, removing later arrivals before smoothing changed the
 speed in all 198 final hunter windows and none of 110 earlier
 windows. Error saved against zero went from 13.90% to 13.38%
-(−0.52 points, run resampling range −0.80 to −0.03). Rebuilding
-hunter tracks from earlier detections left 81 complete cases,
-with 15.32% saved against 15.62% using their full tracks.
+(−0.52 points, run resampling range −0.80 to −0.03).
+[September](../experiments/newcomer-prefix/september.txt) supplied
+44 of 103 cases and 22% of the net saving after the cut.
+It also supplied 52% of the increase in error due to that cut.
+
+Rebuilding hunter tracks from earlier detections **lost 24 of
+105 forecasts**. On the 81 complete cases the saving was 15.32%
+against 15.62% using their full tracks. September accounted for
+33 of the 81 and 30% of the net saving after rebuilding. Counting
+the missing forecasts as zero velocity in a post hoc check gave
+**12.08% saved on all 105, against 14.27% using full tracks**.
+Here each encounter's share of the saving is its weighted error
+reduction against zero divided by the total reduction, including
+losses.
 The course survives that check. The roster still depends on
 later observations, including the newcomer's fitted bearing.
 Availability at the first click and any role of listening remain open.

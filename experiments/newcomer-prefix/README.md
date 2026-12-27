@@ -31,7 +31,10 @@ We could recover the **recordings** exactly by timestamp. We could
 not recover the original calibration. The release rounds the
 components to .001 and omits the [residual needed to fit the
 array](../adeon/lander.py#L213-L224). We used T-2986 geometry
-throughout, including 868 m at Blake as in T-3175. For the AMAR705
+throughout, including 868 m at Blake as in T-3175.
+The [vertical and arm lengths](../whale-minutes/place.py#L125-L198)
+draw on detections from across the deployment. Even R therefore
+inherits calibration information unavailable at the first arrival. For the AMAR705
 depth discrepancy see [the 900 m check in another study](../adeon/from-sound/README.md#with-the-lander-at-900-m).
 The planned file length screen uses the T-2986 count of finite
 noise bins plus one as a proxy for the original noise array length.
@@ -118,6 +121,18 @@ saved. Of the 2.19 points lost, 1.95 come from missed coverage
 and 0.24 from the changed forecasts on the retained cases. This
 arithmetic uses the original total zero loss, 319.042, throughout.
 
+**September contribution, calculated afterwards.** The [breakdown](september.txt)
+separates the share of weighted error saved against zero from
+the share of the change between methods. In the primary F group,
+9–11 September 2018 contributed 44/103 occasions, 46.53% of the
+zero loss and 9.250493 of 41.949726 saved (22.05%). It accounts
+for 0.845586 of the 1.635048 extra loss after cutting (51.72%).
+On retracking 33/81 gave 30.15% of the saving. For the original
+120 cases the same run gave 30.07% of the saving. N and D in
+the output refer to the slope numerator and denominator. Each
+saving is twice the fixed coefficient times N less its square
+times D. Negative contributions remain in the sums.
+
 ## What the comparison can establish
 
 Using only earlier pairs to smooth hunter positions left most
@@ -161,6 +176,7 @@ python3 -IB "$E/availability.py" "$D/times.csv"
 python3 -IB "$E/witness.py" "$D" "$D/estimates.csv"
 python3 -IB "$E/score.py" "$D/estimates.csv"
 python3 -IB "$E/check.py" "$D/estimates.csv"
+python3 -IB "$E/september.py" "$D/estimates.csv"
 ```
 
 [All results by day and omission](score.txt). The [second score
