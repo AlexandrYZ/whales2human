@@ -14,6 +14,8 @@ Pre-registered engineering and method-validation study evaluating:
 
 ## Replay Commands (from repository root)
 
+Run the offline downloader tests with `python3 -I experiments/watkins-joint4-tracker/test_fetch_inputs.py` (standard library only).
+
 Keep `$D` outside the checkout; never commit S63W audio files.
 
 ```sh
