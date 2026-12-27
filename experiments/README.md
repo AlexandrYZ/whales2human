@@ -4877,6 +4877,7 @@ python3 -I experiments/floor-dip/check.py "$S04"
 Across 30 returns on five later dates the update reduced absolute error by 9.34% versus two-opening history but increased it by 0.15% versus emphasizing the latest opening. The rule required a 5% reduction against both. See the report for inputs and expected counts.
 
 ```sh
+# Python 3.11 or newer, with xlrd
 python3 -I experiments/later-returns/run.py "$D"
 python3 -I experiments/later-returns/check.py "$D"
 ```
@@ -7068,9 +7069,9 @@ for c in 04fccc0f81 3892684dae 66fb4328eb; do
 done
 ```
 
-Expect three passing tests, then eight, then no line from the loop: every row of the three older lists is still in today's list. The first test adds two unrelated rows and each program goes on to its first missing data file. It then changes, removes or repeats a row in use, and each program must stop with the matching message.
+Expect three passing tests, then eight, then no line from the loop: every row of the three older lists is still in today's list. The first test adds two unrelated rows. Each program gets past the check, and all but the pulse-swap reader go on to their first missing data file. It then changes, removes or repeats a row in use, and each program must stop with the matching message.
 
-**Not replayed:** no field score was computed again. The S04 recordings and the S62R recordings were not at hand. The two later-returns programs were run on the real S01 and S19A tables with a stand-in for the worksheet reader, up to the first missing S04 worksheet. No rule, score or verdict changes.
+**Not replayed:** no field score was computed again. The S04, S06 and S62R recordings were not at hand. The two later-returns programs were run on the real S01 and S19A tables with a stand-in for the worksheet reader, up to the first missing S04 worksheet. No rule, score or verdict changes.
 
 ## T-1891 · Does an outside opening forecast movement along a single axis?
 
