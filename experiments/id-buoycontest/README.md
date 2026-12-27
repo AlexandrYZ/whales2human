@@ -45,3 +45,7 @@ git diff --exit-code -- "$p/shift.csv"
 ```
 
 [Primary code](score.py) · [Output](result.txt) · [S09](../../SOURCES.md#s09-whalesonic), Jörg Rychen et al., WhaleSonic team, ETH Zürich, [Norwegian hydrophone array recordings](https://doi.org/10.3929/ethz-b-000722140), CC BY 4.0. Reused @meowfield's #1469 derived timing and geometry and @eugeneasib's #3588 grid. Added synthetic competition and removal. Only aggregates released.
+
+## Follow-up with a reciprocal veto
+
+[Requiring the delay to fit only one track](dual.md) reduced wrong assignments after removal from 152 to 10 when all rows remained. With one rival row also missing, the expected count rose to 97. This fails the added control.
