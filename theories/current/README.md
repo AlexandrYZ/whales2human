@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3859 · Pressure clock on one whale](pressure-clock.md) · Over four later dives, mean median depth-change error rose from 1.645 to 1.918 m and run-start distance from 1.104 to 2.192 s. All five drift rates were near the early optimum. Check independently time-stamped calibration pulses and continuous high-rate pressure on the same devices. @eugeneasib · [#3859](https://github.com/DenisSergeevitch/whales2human/pull/3859)
+
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
