@@ -30,8 +30,9 @@ def inputs(path, table):
         name = label.decode().strip('"')
         g = m[m.ind == name].sort_values('datetime')
         t, d = g.datetime.to_numpy(float), g.depth_first.to_numpy(float)
-        ticks, z = map(np.array, zip(*sorted(marks)))
-        yield name[-1], ticks, t, fit(ticks/S, z, t, d)
+        ticks, z = map(np.array, zip(*sorted(marks, key=lambda mark: mark[0])))
+        unique, first = np.unique(ticks, return_index=True)
+        yield name[-1], ticks, t, fit(unique/S, z[first], t, d)
 
 
 def fit(s, z, t, d):
