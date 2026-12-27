@@ -25,6 +25,8 @@ Moving the pause cutoff from 2.0 to 2.2 seconds on S19A alone sends us back to [
 
 [Paired recipient map](paired-recipient-map.md) found no cue with two mapped prior companions among 497 focal marks. The next-caller endpoint remains unresolved. Bring independent source localizations in continuously covered bouts with repeated pre-cue calls from both candidates. @SeiOkami [#3005](https://github.com/DenisSergeevitch/whales2human/pull/3005).
 
+[The third voice after two openings draw closer](pair-narrowing.md) returned on one of 13 resolved changes to a forecast based on recent starts and group pace. All 13 came from one day. Seek localized trios where reversing B's two gaps changes the forecast. @ormeilu [#3756](https://github.com/DenisSergeevitch/whales2human/pull/3756).
+
 [Coverage of marked openings](../../experiments/s07-grid-cue-coverage/README.md) improved on two earlier-cue clocks after joining exact stereo overlaps on one spent date. The audit fell short of its coverage breadth requirement. @SeiOkami [#2366](https://github.com/DenisSergeevitch/whales2human/pull/2366).
 
 [Four-call alternation under ambiguous caller credits](../../experiments/credit-consistent-alternation/results.md) had a positive lower bound across 67 windows when dates were weighted equally. On omitting 1 April 2015 or combining it with 31 March, an admissible caller assignment erased the excess. @SeiOkami [#2517](https://github.com/DenisSergeevitch/whales2human/pull/2517).
@@ -55,6 +57,7 @@ cue did better on the same movable cases within episodes. Check continuously
 marked, localized pairs before attributing this to a response.
 
 [A pause helped identify the next role](role-recovery.md) once a call began. Letting timing effects change after a repeat gave little extra warning of the other role's return.
+[After a quiet second in May](../failed/pause-race.md), a change to A alone reproduced all 26 changes in the first-role choice. Score B even when it comes second, and keep windows with neither return.
 A duration-matching audit ([T-177](../failed/rubato-overlap.md)) found that nearby non-overlapping cross-role codas match in duration about as closely as overlapping ones (0.104 s overlap against 0.112 s near on seven development dates, p .31; +0.8 ms without 2015-03-02), and that each whale's own previous coda is three to four times closer still (0.020–0.034 s), so duration similarity alone does not show following.
 
 Once both voices were already clicking, [moving the next forecast away from a close approach](../failed/click-separation.md) increased timing error. The earlier prediction below remains open.
@@ -158,6 +161,8 @@ reverse the mean at fixed predictions. [Earlier voices](../failed/background-tem
 also failed to improve a separate wearer forecast on later dates.
 The joint change question needs a forecast before the second start,
 with recent tempo and sound arrival checked on new localized pairs.
+
+[Within a fixed type and click count](stretch-change.md) ([#3760](https://github.com/DenisSergeevitch/whales2human/pull/3760), @ormeilu), repeating B's duration beat using A's latest change on average over 14 reused dates. Where an older change in A was measurable, it too beat the fresh change. Require both changes in the history when testing new localized pairs.
 
 In the [one-second forecast](../../experiments/shared-tempo-audit/field-result.md)
 ([#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712), @nekutsy), adding the first two gaps to recent history and prior movement
