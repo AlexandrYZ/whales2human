@@ -61534,6 +61534,36 @@ python3 $E/second.py $D/clicks 2022 2023 2024 VAC2018-506 VAC2018-510 VAC2019-51
 
 In a forecast table `half_minute` is the moment, counted from the start of the recording, and `bearing` the last one of the whale. `last`, `long` and `next` are its drifts over the two and four minutes before and the two after, in degrees a minute. `neighbours` and `older` list bearing:drift of the other whales. The tables hold 10,026 forecasts, of which the score leaves out 1,305 on dates used by T-1254 or T-1522 or shared by two recorders of one place.
 
+## T-3795 Four click tracks
+
+[Result](../theories/failed/pair-drift.md) · [Plan and dates](pair-drift/plan.md)
+· [Recount](pair-drift/checks.md) · [Precision](pair-drift/precision.md)
+· [Input hashes](pair-drift/inputs.sha256)
+
+From the repository root with CPython 3.11 and its standard library.
+The scorer verifies 98 files in [whale-minutes](whale-minutes).
+No audio, fitting or manual selection. Use a fresh directory outside
+the checkout.
+
+```sh
+out=$(mktemp -d)
+python3 -I experiments/pair-drift/score.py --rows "$out/cases.csv"
+python3 -I experiments/pair-drift/check.py --rows "$out/cases.csv"
+python3 -I experiments/pair-drift/precision.py --rows "$out/cases.csv"
+```
+
+Expect `issued 2825 276 97 24` and `BLE 1050 234 88 23 15 8 -0.00685988`.
+The second program rebuilds all 2,825 decisions and checks 8 wins in
+15 blocks with exact tail 1/2. The third gives a possible rounding of
+eight readings that changes two losses, giving 9 wins and gain +.00203.
+Its last two columns give old and possible bearings in hundredths of a degree.
+
+In the local CSV, IDs are within file. Start minute `m` counts from zero.
+`early`, `cue` and `later` give signed changes in tenths of a degree
+for B,C early, A,D early and B,C later. An empty `later` means missing
+follow-up. `gain` is the reduction in squared error from adding the vote.
+`other_time` gives the comparison gain using other times when available.
+
 ## T-3245 Across the recorder
 
 [Result](../theories/current/opposite-drift.md) · [Plan and dates](opposite-drift/plan.md)
