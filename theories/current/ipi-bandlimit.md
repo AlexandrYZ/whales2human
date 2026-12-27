@@ -11,3 +11,5 @@ Only one Pacific rival pair. Neither spacing nor bandwidth establishes identity.
 ## What would change the answer?
 
 Use independently assigned sources and run detection separately at both rates.
+
+[Overlap audit](../../experiments/ipi-rivals/README.md#could-the-substitute-be-another-part-of-the-same-dive). Only one substitution forces overlapping track spans by duration. Other tracks may represent a later stretch of the same dive.

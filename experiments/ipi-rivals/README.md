@@ -33,11 +33,21 @@ Removing the reference can turn a tie between two acceptable continuations into 
 
 The primary rule needs 90% precision, 25% coverage and no more than 10% substitutes. A result above a shuffled comparison cannot replace those checks. A stronger test needs independently localized sources with simultaneous receiver coverage and natural missing continuations.
 
+## Could the substitute be another part of the same dive?
+
+**Only one of the 165 substitutions has track spans that must overlap by duration.** The 165 decisions involve 81 distinct unordered track pairs. The one duration-confirmed substitution was also among the 47 wrong decisions with the original continuation present. In the full candidate pool, only one of 150 unordered pairs necessarily overlaps. It accounts for four directed queries, two paths from each track.
+
+[Plan for this post-score audit](overlap-plan.md) · [Code](overlap.py) · [Counts by ocean](overlap.txt). Following [section 14 of the upstream audit](../dual-viewpoint-ipi/posthoc.txt), compare the sum of track durations with the 300-second recording block. Increasing the cutoff to 300.01 seconds to allow for rounding leaves the count unchanged. This establishes overlap of first-to-last click spans on the recording clock, not simultaneous clicks or overlap of the selected halves. Shorter totals leave overlap unknown.
+
+A separate delay check flags 66 substitutions whose median delays differ by more than the sum of both reported delay ranges. None also passes the duration check. The [pipeline](../dual-viewpoint-ipi/pipeline.py) computes the range after a five-sample median filter, so it need not bound every individual delay. We cannot count assignments to other tracks as assignments to other animals. A second implementation reproduced the counts. Thanks to @rskvazh, @abarsegov and @mussolene for the upstream comparison.
+
 ## Replay and credit
 
-Use Python 3.11 from the repository root. Download only the [derived table at 90d024d](https://github.com/rskvazh/whales2human/blob/90d024d76f7b3b361cedeeb68627d0bda4b1a15f/experiments/dual-viewpoint-ipi/full-tracks.tsv) outside the repository. Set D to its directory. The programs check the LF-normalized digest from #3556. The CSVs should remain unchanged.
+Use Python 3.11 from the repository root. The [upstream derived table](../dual-viewpoint-ipi/full-tracks.tsv) now ships with the repository and matches the [original pinned version](plan.md) after newline normalization. The programs check the LF-normalized digest from #3556. The CSVs should remain unchanged.
 
 ```sh
+D=experiments/dual-viewpoint-ipi
+python3 -IB experiments/ipi-rivals/overlap.py "$D/full-tracks.tsv" | cmp - experiments/ipi-rivals/overlap.txt
 for check in retrieve double chance pick frontier
 do
   python3 -IB "experiments/ipi-rivals/$check.py" "$D/full-tracks.tsv" || exit 1
