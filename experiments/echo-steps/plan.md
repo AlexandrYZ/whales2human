@@ -107,3 +107,22 @@ After the count nothing is changed. What we look at afterwards is called explora
 ## Commands
 
 [run.sh](run.sh) holds every command in order. The counts are made once by [count_steps.py](count_steps.py), and once more by [recount_steps.py](recount_steps.py), which shares no line with it.
+
+## Notes after the plan went online
+
+*Note of 17:36 UTC, 27 December 2026. The 297 recordings, the 528 stretches and the 50 recordings by lot are read and their tables are made. No count has been made and no weather fetched.*
+
+**The 528 stretches hold no call.** The table of calls came out empty. The program is right: in a known stretch (`phr_a_04`, 18 June 2011) it still finds the 28 calls and their echoes. Our choice was wrong. For [T-3086](../../theories/current/who-calls-next.md) we had read these very stretches at full quality on 25 December and found that the poorer copies had been mistaken there ([its list](../who-calls-next/stretches.csv)). The recordings in which it did find calls are on our lists of read sound, so [choose.py](choose.py) left them out. What remained were the mistakes of the copies. We had searched all tables for the names of our recordings. In that table the recorder and the time stand in two columns, and the search passed over it.
+
+**So two sentences above are wrong.**
+
+- "The stretches with calls lie in recordings that were never read." All 528 had been read, in search of calls.
+- "No other table of this project ... names a chosen recording as read at full quality." The list of T-3086 names four of the 297 recordings and two of the 50 by lot, four minutes of each, read in search of calls. It found none there. [T-2994](../../theories/current/deep-callers.md) had looked for calls in four pieces of 18 seconds of every recording of its recorders, so also in 18 of the 297 and in 7 of the 50.
+
+We have now searched all 32,978 files of the project and the files of the 553 open pull requests by the time stamp alone. Nothing else at full quality turned up. That nobody had looked at an echo in the 297 and the 50 recordings stays true.
+
+**What changes: only the list of stretches with calls, for step 2.** [choose_calls.py](choose_calls.py) takes every stretch of four minutes within half an hour of a call that T-3086 had found, at the ten recorders where a look at the pictures had confirmed its calls, and leaves out every recording that the remover had met. That gives [stretches2.csv](stretches2.csv): 587 stretches of 103 recordings, 44 encounters, at Kona, Kauai, Pearl and Hermes A and B north, and Saipan. They hold 189 known calls, and by the older tables 37 of them have a sure echo. 216 of the stretches had been read by T-3086, 262 lie in recordings of which another part had been read, and 109 in recordings that nobody had opened. Programs, settings, limits and verdicts stay as they are. The 528 stretches stay in the tables.
+
+**So the test on calls is no test on new sound.** The remover has never met these recordings. But we knew the calls and the delays of their echoes. For the lines of hunting whales, and for all other steps, the sound is as new as the plan says.
+
+**One recording cannot be read.** `Saipan_A_06_150529_004945` holds one and the same value for 150 seconds, and our reader stops there, twice. It is left out. 296 remain.

@@ -11,6 +11,8 @@ set -e; S=$1; P=${PYTHON:-python3}; export OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTE
 # after it
 $P read_steps.py hours hours.csv "$S/new" 4
 $P read_steps.py calls stretches.csv "$S/new" 4
+# these stretches held no call, so there is a second list (plan.md, note of 27 December):  $P choose_calls.py stretches2.csv
+$P read_steps.py calls stretches2.csv "$S/new" 4
 $P read_steps.py hours lot.csv "$S/lot" 4
 $P read_steps.py tables "$S/new" new
 $P read_steps.py tables "$S/lot" lot
