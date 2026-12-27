@@ -3,21 +3,28 @@
 [Report](../../theories/failed/turn-context.md) · [Plan](plan.md) · [Source ledger](../../SOURCES.md#s3424v-turn-videos)
 
 From the repository root run `python3 -I experiments/turn-context/check.py`.
-Python standard library only. The [public table](counts.csv) contains
-our upload totals. Expect 26 blocks, 9 kept, 0 turns. Above 20 for
-25, 80, 120 ms and the copy screen, respectively, expect 10/3, 5/1,
-0/0 and 0/0 (all/kept). The error counts follow because every retained
-outcome was zero. This checks arithmetic only.
+Only the standard library is needed. The input is [blocks.csv](blocks.csv).
+The script reconstructs the eight-second grid, checks both ratings against
+each decision, recounts the flags and compares each upload with [counts.csv](counts.csv).
+It prints all five primary warnings including the four excluded ones.
 
-With the original local sheets, pass their directory as one argument.
-The independent tally uses id (video ID) and time (anchor, whole seconds).
-In observations.csv, rater1 and rater2 encode A before, B before and B
-after as three characters each (0, 1, ? or - for unavailable). The
-decision column says include for retained rows. In this sample the two
-A-before zeros and agreement on a known B outcome recover exactly the
-eligible set after manual review. A new review must also check continuity.
-In new.csv use shift 0 and n25, n80, n120. In echoes.csv use suspect
-and retained for the 80 ms peaks. We do not distribute individual ratings.
+* id and time are the upload ID and anchor in seconds. Preserve leading zeros in both ratings and the copy mask.
+* Each rating gives A before, B before and B after, in that order. 1 means a turn, 0 no turn, ? uncertain and - unavailable. Both A-before ratings must be zero with an agreed definite B outcome. B-before disagreement alone did not exclude a block.
+* decision records the manual review. include retains the block. cut marks an edit, single a missing pair, partial an incomplete view, identity a disputed neighbour, continuation ongoing movement, movingA a prior turn by A, unclearA uncertain prior motion and unclearTurn an unresolved outcome. These recorded reasons require visual review to reassess. In these data the rating rule reproduces all 17 exclusions.
+* n25, n80 and n120 are peak counts by minimum spacing in milliseconds. copy_mask is in chronological n80 order. Each 1 flags a possible copy and each 0 retains a peak. The two totals are suspect and retained. The screen does not identify physical echoes.
+
+Expect 26 blocks, 9 kept, 0 agreed turns among them. Above 20 peaks for
+25, 80, 120 ms and the copy screen respectively expect 10/3, 5/1,
+0/0 and 0/0 (all/kept). The sole retained warning is xMW8qHca56c
+at 132 s. Both observers scored no new turn. Of 21 peaks, 8 were
+flagged, leaving 13. The two prior B ratings differ here.
+
+Passing a directory of original observations.csv, new.csv and echoes.csv
+also checks the corresponding local columns at zero shift. We regenerated
+the peak-level flags from fresh WebM downloads on 27 December 2026.
+The container hashes differed from the originals. All 75 peak-count rows
+including time shifts and all 26 original copy summaries matched exactly.
+The original sheets did not store the positions of individual flags.
 
 ## Manual and signal checks
 

@@ -3331,8 +3331,8 @@ nine exports from 4 May 2023 and channel zero of three WAVs. See the
 [pinned digests](https://github.com/mussolene/whales2human/blob/12440e8fc172e4f2767ea7f9d6f9e175fc329d7c/experiments/turn-window/inputs.sha256).
 We masked the video legend and colour cues for the movement screen.
 No author label tables were used. Camera timing and edits are unverified.
-No separate media redistribution permission verified. Only original summaries
-and code are shared. [Methods](experiments/turn-context/README.md).
+No separate media redistribution permission verified. We share our own derived ratings, counts, copy flags
+and code. No media or external label sheets are included. [Methods](experiments/turn-context/README.md).
 
 Reading only, no data extracted for scoring. Riley Paige Macgregor,
 [Using Personality Traits to Predict Pectoral Fin Contact Initiation Role in Bottlenose Dolphins](https://aquila.usm.edu/masters_theses/593/),
