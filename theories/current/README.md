@@ -87,6 +87,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict.md). Bound how much path curvature or changed direction estimates could explain.
 
+[T-3601 · Seventeen fresh dates would be too few in four simulated response tests](encounter-power.md). Verify independent encounter coverage and rerun the design with measured error rates before any confirmatory test.
+
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation.md). Measure clock and directional errors on one continuous track before choosing between lengths.
 
 [T-3537 · Two days of joint BLE recording yield no nearby AIS track](ble-ais-overlap.md). Seek offshore tracking that actually covers the joint minutes before holding out a new passage.

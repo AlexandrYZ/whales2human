@@ -140,6 +140,8 @@
 
 2026-12-26 · @loglapa · [#3336](https://github.com/DenisSergeevitch/whales2human/pull/3336) · No discovery changed. T-3336 · [One forecast per call](theories/failed/paired-once.md) lost to persistence under equal date weights. No progress check changed.
 
+2026-12-26 · @eugeneasib with OpenAI Codex · [#3601](https://github.com/DenisSergeevitch/whales2human/pull/3601) · No discovery changed. [T-3601](experiments/encounter-power/README.md) These are model-specific design calculations with 20 additional training dates. They provide no biological response estimate.
+
 2026-12-26 · @loglapa · [#3346](https://github.com/DenisSergeevitch/whales2human/pull/3346) · No discovery changed. T-3346 · [Depth range after a stretched ending](theories/failed/paired-range.md) lost to both movement histories. No progress check changed.
 
 2026-12-26 · @loglapa · [#3353](https://github.com/DenisSergeevitch/whales2human/pull/3353) · No discovery changed. T-3353 · [Warning of large movement errors](theories/failed/paired-interval.md) lost to blanket widening. No progress check changed.
