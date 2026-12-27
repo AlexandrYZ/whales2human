@@ -3,6 +3,14 @@
 27 December 2026 · @Serouce · exploratory measurement audit of
 [T-2038](../slow-listeners/plan.md) on reused files
 
+> **Correction after scoring, 27 December 2026.** The
+> [original plan](https://github.com/Serouce/whales2human/blob/0db04766fe31437213656eb2a54dbd4d2f6cdc63/experiments/nearby-peaks/plan.md)
+> misdescribed the earlier September example below. Deleting either
+> tick 3,922,594 or 3,922,724 leaves the grid rise at 5 → 6. It
+> erases the **aligned fall**, 6 → 5 becoming 5 → 5. Both the earlier
+> check and the [new replay](result.txt) give these counts. Only this
+> note was added to the plan. No rule or prediction changed.
+
 Two peaks can turn on a five-second bin. They can also help select
 a direction anywhere in the recording, even outside that minute.
 [The caller finder groups arrivals. The listener finder counts peaks.](../slow-listeners/slow.py)
