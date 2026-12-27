@@ -63,7 +63,7 @@ We had taken the dates from the names of the files and had not read the archive'
 - 25 to 30 recordings a night are no independent samples, and neither are neighbouring nights. The plan has no error bar for the share of nights.
 - In the plan "53 slow trains" of July 2019 are counted in [our own table](https://github.com/codeproger/whales2human/blob/f824556242cb133d906d36fd9a8b24762cad92d8/experiments/virginia-ticks/results/trains.csv.gz) of T-3654, not in the rows of T-2986, which hold 3.
 
-**The gaps between the two beats of these nights** were measured only after a [forecast](../../experiments/virginia-warmth/forecast-plan.md) of them from the temperature was public. The change with the temperature came true, the level missed by a little ([result](virginia-warmth.md#the-forecast-for-the-summer-of-2018)). The column `gap` stays empty in the tables of the nights, the gaps are in [their own table](../../experiments/virginia-warmth/results/new-pieces.csv).
+**The gaps between the two beats of these nights** were looked at only after a [forecast](../../experiments/virginia-warmth/forecast-plan.md) of them from the temperature was public. The change with the temperature came true, the level missed by a little ([result](virginia-warmth.md#the-forecast-for-the-summer-of-2018)). The column `gap` stays empty in the tables of the nights, the gaps are in [their own table](../../experiments/virginia-warmth/results/new-pieces.csv).
 
 ## Next test
 
