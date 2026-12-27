@@ -88,7 +88,7 @@ def audit(rows, marks):
     return np.asarray(early)
 
 
-def diagnostics(rows, raw, y, alarm, correct, order, exact, avg):
+def diagnostics(rows, marks, raw, y, alarm, correct, order, exact, avg):
     """Post-score decomposition and within-excerpt ranking on real switches."""
     ix = np.arange(len(y))
     full = raw['Full']
@@ -109,6 +109,21 @@ def diagnostics(rows, raw, y, alarm, correct, order, exact, avg):
         e = rows[i]
         print('extreme', e.rec, e.time / old.T, e.lines, y[i], gain[i],
               'true mass', first[i, y[i]], full[i, y[i]])
+
+    starts = {(m.section, m.line): round(m.start * old.T) for m, _ in marks}
+    offsets = np.array([(starts[e.rec, e.lines[1]] - e.time) / old.T if e.y else np.nan
+                        for e in rows])
+    centres = np.arange(1, 5) / 2
+    errors = np.array([1000 * abs(timing(raw[k])[ix, order] @ centres - offsets)
+                       for k in ('First', 'Second', 'Full')])
+    dates = np.array([e.date for e in rows])
+    for name, mask in [('right-order', correct), ('switch', y > 0)]:
+        days = np.unique(dates[mask])
+        omissions = [avg(errors[0] - errors[2], mask & (dates != d))
+                     for d in days] if len(days) > 1 else [np.nan]
+        print('ms', name, sum(mask), len(days), 'pooled', errors[:, mask].mean(axis=1),
+              'date', [float(avg(v, mask)) for v in errors],
+              'omit', min(omissions), max(omissions))
 
     strata = defaultdict(list)
     for i, e in enumerate(rows):
@@ -205,7 +220,7 @@ def evaluate(label, rows, model, marks, join=False, detail=False):
               sum(exact['First'] & m), sum(exact['Full'] & m),
               *[round(losses[k][m].mean(), 7) for k in ('Pooled', 'First', 'Full')])
     if detail:
-        diagnostics(rows, raw, y, alarm, correct, order, exact, avg)
+        diagnostics(rows, marks, raw, y, alarm, correct, order, exact, avg)
         for i, e in enumerate(rows):
             if alarm[i] or yes[i]:
                 print('case', e.rec, e.time / old.T, e.lines, e.y, 'alarm', int(alarm[i]),
