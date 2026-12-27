@@ -76,6 +76,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3569](https://github.com/DenisSergeevitch/whales2human/pull/3569) · No discovery changed. [T-3569](experiments/spectrum-views/README.md) Removing one minute erased the apparent spectral advantage. No S58B category assigned.
 
+2026-12-27 · @alitsvin · [#3841](https://github.com/DenisSergeevitch/whales2human/pull/3841) · No discovery changed. [T-3570 · Swapped continuations](experiments/id-letterjoin/README.md) exceeded the false alarm ceiling in both exports. No independent caller test.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3570](https://github.com/DenisSergeevitch/whales2human/pull/3570) · No discovery changed. [T-3570](experiments/spectrum-export/README.md) The ordered-prefix comparison passed for released annotations. Real-time label availability and an advantage over persistence remain unverified.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3585](https://github.com/DenisSergeevitch/whales2human/pull/3585) · No discovery changed. [T-3585](experiments/isolated-start/README.md) The correction is post hoc. Assignment bounds span zero. Isolated detections cannot be attributed to the same animal.
