@@ -13,6 +13,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-26 | @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) | T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3549A](#s3549a-figshare-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) | T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3572A](#s3572a-tag-archive-check) checks availability. |
 | 2026-12-27 | @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) | T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3597A](#s3597a-gulf-of-mexico-recording-search) checks availability. |
+| 2026-12-27 | @loglapa · [#3607](https://github.com/DenisSergeevitch/whales2human/pull/3607) | T-3607 · [Clicks between calls](theories/failed/paired-clickload.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and clicks and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired pressure on six 2015 tags at ledger hashes and terms. [S3607A](#s3607a-recording-search) for availability. |
 | 2026-12-26 | @loglapa · [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) | T-3559 · [New timing in the latest call](theories/failed/paired-novelty.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3559A](#s3559a-hugging-face-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3565](https://github.com/DenisSergeevitch/whales2human/pull/3565) | T-3565 · [Proportional timing change](theories/failed/paired-replacement.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3565A](#s3565a-zenodo-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) | T-3516 · [Timing and activity interactions](theories/failed/paired-incremental.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3516A](#s3516a-delaware-archive-check) checks availability. |
@@ -13581,4 +13582,34 @@ Reagan, Boyer, García, Locarnini, Baranova, Bouchard, Cross, Mishonov, Paver, S
 ## SHYCOM93 GOFS 3.1 analysis
 
 HYCOM Consortium and US Navy Fleet Numerical Meteorology and Oceanography Center, [GOFS 3.1 analysis](https://www.hycom.org/dataserver/gofs-3pt1/analysis), GLBv0.08 and GLBy0.08 expt_93.0 ts3z, 2018-2020. [Public release, distribution unlimited](https://tds.hycom.org/thredds/dodsC/GLBy0.08/expt_93.0/ts3z/2019.das). T-3604 used seven [pinned ASCII subsets](experiments/ble-snell-refraction/inputs.tsv) for daily surface minus 500 m Mackenzie speed at BLE/SAV, no redistribution. Accessed 2026-12-26 UTC. Separate from SHYCOM reanalysis ending 2015.
+
+## S3607A Recording search
+
+DataCite Commons metadata (CC0), Dryad and Figshare file listings checked
+27 December 2026. Availability only. No data from these deposits scored
+or redistributed. Original terms at each DOI. Query [DataCite](https://api.datacite.org/dois)
+with page size 1000 and the following query.
+
+```
+("sperm whale" OR "sperm whales" OR "Physeter macrocephalus") AND (DTAG OR DTAGs OR "suction cup" OR "animal-borne" OR biologging OR "acoustic tag" OR "acoustic tags") AND types.resourceTypeGeneral:Dataset
+```
+
+Ten records including duplicate views. PANGAEA lists tabular data,
+the Gulf survey has occurrence records. Dryad API v2 version 144413
+lists a ZIP without verified paired coverage (contents unresolved),
+72320 lists scripts and sw17_196a MATs only, 25758 a state CSV.
+Figshare article 21355338 versions 1 and 2 list a CSV each.
+No manifest established continuous sound and depth with verified
+callers and arrivals on two tags across multiple dives.
+
+- Silva, Mariana P et al. (2024) · [Foraging data to model energy acquisition and requirements of sperm whales (Physeter macrocephalus) to understand energy-mediated responses to changes in prey structure](https://doi.org/10.1594/pangaea.968456) · 10.1594/pangaea.968456
+- Pérez-Jorge, Sergi et al. (2024) · [Dive metrics of sperm whales collected between 2017 and 2019 off the Azores, Portugal](https://doi.org/10.1594/pangaea.964726) · 10.1594/pangaea.964726
+- Martín López, Lucía Martina et al. (2021) · [Data from: Overall dynamic body acceleration measures activity differently on large vs small aquatic animals](https://doi.org/10.5061/dryad.ns1rn8prc) · 10.5061/dryad.ns1rn8prc
+- Tonnesen, Pernille et al. (2020) · [The long-range echo scene of the sperm whale biosonar](https://doi.org/10.5061/dryad.tqjq2bvwg) · 10.5061/dryad.tqjq2bvwg
+- Isojunno, Saana et al. (2015) · [Data from: Sperm whales reduce foraging effort during exposure to 1-2 kHz sonar and killer whale sounds](https://doi.org/10.5061/dryad.241m4) · 10.5061/dryad.241m4
+- Garrison, Lance et al. (2025) · [Gomex Sperm Whale Survey 2000](https://doi.org/10.15468/3u6f5p) · 10.15468/3u6f5p
+- Garrison, Lance et al. (2025) · [Gomex Sperm Whale Survey 2000](https://doi.org/10.82144/a75a0355) · 10.82144/a75a0355
+- Oliveira, Cláudia et al. (2022) · [Exposure to whale watching vessels affects dive ascents and resting behavior in sperm whales](https://doi.org/10.6084/m9.figshare.21355338.v1) · 10.6084/m9.figshare.21355338.v1
+- Oliveira, Cláudia et al. (2022) · [Exposure to whale watching vessels affects dive ascents and resting behavior in sperm whales](https://doi.org/10.6084/m9.figshare.21355338.v2) · 10.6084/m9.figshare.21355338.v2
+- Oliveira, Cláudia et al. (2022) · [Exposure to whale watching vessels affects dive ascents and resting behavior in sperm whales](https://doi.org/10.6084/m9.figshare.21355338) · 10.6084/m9.figshare.21355338
 

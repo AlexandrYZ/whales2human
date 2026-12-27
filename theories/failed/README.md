@@ -12,6 +12,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-3549 · Timing shared by two calls](paired-consensus.md) | The current call alone beat the best shared timing forecast. | Count how often the two signals agree. |
 | [T-3572 · Fading weight of the earlier call](paired-retention.md) | The leading prediction lost on April 1. | Check gains on each date against constant weights. |
 | [T-3597 · Intervening calls and movement](paired-interruption.md) | The leading prediction lost on April 1. | Separate calls with and without intervening annotations. |
+| [T-3607 · Clicks between calls](paired-clickload.md) | Individual clicks lost to starts on the leading ascent forecast. | Compare single starts with different click counts. |
 | [T-3559 · New timing in the latest call](paired-novelty.md) | The leading prediction lost on April 1. | Check both additions and losses. |
 | [T-3565 · Proportional timing change](paired-replacement.md) | The leading prediction lost on both larger dates. | Separate reversals from smaller changes. |
 | [T-3516 · Timing and activity interactions](paired-incremental.md) | None of 2,000 forecasts beat speed alone. | Retain the direct projection alongside fitted baselines. |
