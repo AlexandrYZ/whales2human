@@ -62147,3 +62147,17 @@ python3 -I $E/posthoc_recount.py "$D" --out $E/posthoc_recount.txt  # post hoc
 
 Expect 574 development, 157 later and 109 S04 targets, `e = +0.0090`, S04 gain `-0.00300` nats (clip bootstrap `[-0.00698, -0.00034]`), permutation p 0.734. Post hoc: `e` is `-0.0020` without the seven triples with a type change between the two past codas and `-0.0869` with all three codas of one type; S04 gain `-0.00072` without two codas; `144144` placements of the nine disputed rows, `-0.00323` to `-0.00305`. Each script takes seconds. No manual step.
 
+## Hear · held re-check on 2019–2020 Caribbean rows
+
+[Result](hear-new-survey/README.md) · [Plan](hear-new-survey/plan.md) (committed before its templates met a test coda). Templates frozen on 2005–2012 [S01](../SOURCES.md#s01-dominica-dialogues) catalogue codas are applied to the unlabelled 2019–2020 [S28V](../SOURCES.md#s28v-caribbean-repertoires) codas. [T-1386](#coda-1386) had already put the same rows through a similar gate. Set `D` to the data folder.
+
+```sh
+python3 -I experiments/hear_new_survey.py --dominica $D/S01/DominicaCodas.csv --s28v $D/S28V/rsos211737_si_002.xlsx --out experiments/hear-new-survey/result.txt
+python3 -I experiments/hear_new_survey_check.py --dominica $D/S01/DominicaCodas.csv --s28v $D/S28V/rsos211737_si_002.xlsx --out experiments/hear-new-survey/check.txt
+python3 -I experiments/hear_new_survey_posthoc.py --dominica $D/S01/DominicaCodas.csv --s28v $D/S28V/rsos211737_si_002.xlsx --out experiments/hear-new-survey/posthoc.txt
+python3 -I experiments/hear_new_survey_posthoc2.py --dominica $D/S01/DominicaCodas.csv --s28v $D/S28V/rsos211737_si_002.xlsx --out experiments/hear-new-survey/posthoc2.txt
+python3 -I experiments/hear_new_survey_posthoc3.py --dominica $D/S01/DominicaCodas.csv --s28v $D/S28V/rsos211737_si_002.xlsx --out experiments/hear-new-survey/posthoc3.txt
+```
+
+Expect coverage 0.7588 (0.6998–0.8131) on 6,181 codas and 57 dates, random rhythm 0.0218 and `VERDICT BROKEN`; the recount prints `P1 False P2 True P3 True -> BROKEN`. The three post hoc outputs do not change the verdict. The last one runs `coda_1386.py` unchanged and prints `T-1386 gate: 4441 inside` (0.8097 of 5,485 rows, 0.7185 of all 6,181), the split by file name (0.7604 and 0.7586), the 2018 rows (0.8012), other radii, and the misses in two parts: 721 on duration, 675 on rhythm.
+
