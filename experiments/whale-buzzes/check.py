@@ -1,9 +1,12 @@
-"""Counts everything that ../../tools/whale-buzzes.md says, from buzzes.csv and readers.csv alone: python3 check.py"""
+"""Counts the table, the readers and the two neighbours of ../../tools/whale-buzzes.md again: python3 check.py
+
+From buzzes.csv and readers.csv, and for the hours of the neighbours from ../whale-minutes. What a buzz loses when it is fainter is counted elsewhere, the page has the link"""
 
 import collections
 import csv
 import datetime as dt
 import gzip
+import math
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -44,6 +47,9 @@ for r in buzzes:
     places[r["place"]].append(r)
 for name, k in sorted(places.items(), key=lambda p: -sum(map(both, p[1]))):
     print(f"   {name}: {len(k)}, {sum(map(both, k))}, {sum(r['firm'] == 'yes' for r in k)}, {len({r['start_utc'][:10] for r in k if both(r)})}")
+EXAMPLE = [r for r in yes if "20190208T062618Z" in r["buzz"]]
+(m, a), (n, b) = {(float(r["whale_distance_m"]), float(r["whale"])) for r in EXAMPLE}
+print(f"The recording to hear: buzzes at {', '.join(r['second_in_recording'] for r in EXAMPLE)} s, of two whales {math.sqrt(m * m + n * n - 2 * m * n * math.cos(math.radians(a - b))):.0f} m apart")
 FIRST, SECOND = "BLE2018-384", "BLE2019-705"  # side by side at Blake Escarpment in autumn 2019. The clock of the first is 51 s ahead
 CLOCK, NEAR, EDGE = {FIRST: -51, SECOND: 0}, 3, 5  # s
 seconds = lambda stamp: (dt.datetime.strptime(stamp, "%Y%m%dT%H%M%SZ") - dt.datetime(2018, 1, 1)).total_seconds()

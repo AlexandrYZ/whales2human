@@ -15,7 +15,7 @@ pip install numpy soundfile matplotlib
 python3 hunt.py BLE2018-384_20190208T062618Z_227.34_-52.1
 ```
 
-It fetches the recording from NOAA's archive (this one 14 MB) and adds up its four hydrophones as the sound of this buzz reaches them. In the folder `heard` you find a picture and a sound file. On a single hydrophone most of these buzzes drown in the noise. In this recording two whales 1.6 km apart hunt in turn. The names of the other two buzzes begin with the same recording, at 87 and 140 s.
+It fetches the recording from NOAA's archive (this one 14 MB) and adds up its four hydrophones as the sound of this buzz reaches them. In the folder `heard` you find a picture and a sound file. On a single hydrophone most of these buzzes drown in the noise. In this recording two whales about 1.7 km apart hunt in turn. The names of the other two buzzes begin with the same recording, at 87 and 140 s.
 
 ## What it is good for
 
@@ -55,7 +55,7 @@ It fetches the recording from NOAA's archive (this one 14 MB) and adds up its fo
 | Read before, a buzz then: again | | | 28 of 30 | 28 of 30 |
 | Read before, none then: now one | | | 1 of 30 | 3 of 30 |
 
-*The heads link to the plans. `python3 check.py` counts every number of this page from the two tables, without the internet ([output](../experiments/whale-buzzes/check.txt)).*
+*The heads link to the plans. `python3 experiments/whale-buzzes/check.py` counts the table, the readers and the two neighbours again, without the internet ([output](../experiments/whale-buzzes/check.txt)). The hours of the neighbours come from [whale-minutes](whale-minutes.md), so it needs the whole repository. What fainter whales lose is counted [on our branch](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/fainter.md).*
 
 ## Columns
 
