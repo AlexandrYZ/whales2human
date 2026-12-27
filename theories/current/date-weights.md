@@ -1,5 +1,7 @@
 # T-2251 · Two broad listener tests, with each date weighted by what it can tell
 
+[Follow-up to the roll recheck](../../experiments/roll-context/README.md) (#3625). Other codas were marked in 115 of 118 measurement spans. Excluding earlier neighbors alone leaves no comparison of both types within a caller role and bout. The question remains open.
+
 **In the 2014–2016 recordings, knowing what the other whales just did helps to forecast *when* a tagged whale calls next: +0.07 bits per gap on all 14 dates
 (95% +0.02 to +0.12). On the seven dates of T-866 alone the interval includes zero. The clearest part is that whales start together. *Which* coda it heard does
 not measurably help, and we can now say how large an effect could still hide.** For movement a sharper question leads back to a faint lead that T-1079 had already
