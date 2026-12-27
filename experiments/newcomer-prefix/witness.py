@@ -1,10 +1,10 @@
-"""Check H and F in the first independently qualifying recording per deployment.
+"""Check H and F in all 77 original recordings.
 
 python -IB witness.py TABLE_FOLDER PRIVATE_MOVEMENT_CSV
 
 Share only the checked recording iterator and track construction up to raw
 echo residuals with the reconstruction. Select recordings before opening
-the CSV. Compare every slot including newcomers and all earlier empty files.
+the CSV. Compare every slot including newcomers and all empty files.
 """
 import ast
 import csv
@@ -119,20 +119,16 @@ def recording(d, up, depth, low):
 def verify(folder, private):
     expected, checked, chosen = {}, set(), {}
     for dep, stamp, run, d, up, depth, low in files(folder):
-        if dep in chosen:
-            continue
         file = str(dep), str(stamp)
         if file in checked:
             raise ValueError(f"duplicate recording {file}")
         checked.add(file)
         rows = recording(d, up, depth, low)
         if rows:
-            chosen[dep] = rows
+            chosen.setdefault(dep, []).extend(rows)
             for slot, row in rows.items():
                 expected[file + (str(stamp)[:8], str(run)) + slot] = row
-            if len(chosen) == 4:
-                break
-    if len(chosen) != 4:
+    if len(checked) != 77 or len(chosen) != 4:
         raise ValueError(f"missing qualifying deployment, found {sorted(chosen)}")
 
     actual = {}
