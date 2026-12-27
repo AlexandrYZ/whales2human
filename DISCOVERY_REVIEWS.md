@@ -6709,6 +6709,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3761](https://github.com/DenisSergeevitch/whales2human/pull/3761) · No discovery changed. [The May order gain](theories/failed/pause-race.md) survived with B's forecast fixed. Two reused dates and unresolved sources leave Listener unchanged.
 
+2026-12-27 · @dKosarevsky · [#4218](https://github.com/DenisSergeevitch/whales2human/pull/4218) · No discovery changed. The [bottom echo test](theories/current/phantom-bottom.md) rules out a horizontal plane for three pairs at one timing tolerance on a reused minute. Point scattering and the caller count remain unresolved.
+
 2026-12-27 · @loglapa · [#3764](https://github.com/DenisSergeevitch/whales2human/pull/3764) · No discovery changed. T-3764 · [Splitting the timing contrast](theories/failed/cue-split.md) showed that current timing helped across all histories only before a planned omission.
 
 2026-12-27 · @ormeilu with OpenAI Codex · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · No discovery changed. [The shared returns](experiments/return-reuse/README.md) explain the scope of a subgroup gain on spent recordings. No independent listener check.
