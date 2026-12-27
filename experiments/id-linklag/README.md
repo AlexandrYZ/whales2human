@@ -49,3 +49,5 @@ git diff --exit-code -- "$p/all.csv"
 ## Nearby competitors
 
 A [separate retrieval test](near.md) uses the printed #3643 clock fits to find competitors within 100 ms. Four-mark agreement recovered 27/33 and 26/33 close cases. The reverse direction missed the 80% target. No substitute was issued when the designated partner was removed.
+
+[Single-click deletion](drop.md) · #3923 · Aligning the clock check to shared marks after losing the opening recovered 296/366 in both directions. The improvement missed the planned threshold on 1 April. Only 273 pairs survived every deletion.
