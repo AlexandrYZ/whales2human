@@ -2,6 +2,7 @@
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 import csv
+import gc
 from datetime import datetime
 from fractions import Fraction
 from hashlib import sha256
@@ -173,6 +174,7 @@ def refit(data, models, verify_bounds, daily=False):
         for group in sorted(set(groups)):
             train = groups != group
             beta = solve(X[train.repeat(sizes)], sizes[train])
+            gc.collect()  # release previous solver callbacks and their design matrices
             coefs[name, group] = beta
             for i in np.flatnonzero(~train):
                 new = lp(data[i].x[:,cols] @ beta)
@@ -193,19 +195,38 @@ def refit(data, models, verify_bounds, daily=False):
     return coefs
 
 
-def restoration(data, coefs):
+def restoration(data, coefs, source):
     vals = []
+    bounds = defaultdict(list)
     for s in data:
         if s.x[0,16]:
             continue
         a = s.x[:,:12] @ coefs['K',s.group]
         b = s.x[:,:13] @ coefs['KP',s.group]
         order = [2 if row[18] else 1 if row[16] else 0 for row in s.x]
-        diffs = []
+        diffs, limits = [], []
         for mask in [(0,), (0,2), (0,1), (0,1,2)]:
             use = [i for i, code in enumerate(order) if code in mask]
             diffs.append(lp(b[use])-lp(a[use]))
+            if not s.x[0,17]:
+                limits.append(interval(a[use],b[use],s.x[use,17].astype(bool)))
+        if s.line == 3588:
+            assert s.tag == 'sw119a'
+            _, _, _, lines = source[s.tag]
+            onset, = [t for t, line in lines.items() if line == 3574]
+            assert any(0 < (v+s.e-onset) < SEC and abs((v+s.e-onset)/SEC-.051492)<.0000005
+                       and row[12] and row[18] and not row[17]
+                       for v, row in zip(s.anchors, s.x))
+            print('trimmed example validated', s.tag, 3588, 3574,
+                  *(f'{v[1]:+.8f}' for v in limits[:2]))
         vals.append(diffs)
+        if limits:
+            for omit in range(1 + (s.date != '2015-03-02')):
+                for long in range(1 + (s.e > 2*SEC)):
+                    bounds[omit,long].append(limits)
+    for key, matrix in sorted(bounds.items()):
+        print('independent bounds', *key,
+              *(f'{v[0]:+.8f}/{v[2]:+.8f}' for v in np.mean(matrix,axis=0)))
     print('survivor, add start, add continuation, add both',
           *(f'{x:+.8f}' for x in np.mean(vals, axis=0)))
 
@@ -227,7 +248,7 @@ def main(d):
     refit([s for s in data if first[s.date]==s.tag], models, True)
     survivors = run.survivors(data, instant)
     fits = refit(survivors, {'K': K,'KP': K+[12]}, False)
-    restoration(data, fits)
+    restoration(data, fits, source)
 
 
 if __name__ == '__main__':

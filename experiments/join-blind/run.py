@@ -156,7 +156,7 @@ def predictors(a, b, u, live):
     return row
 
 
-def panel(root, live, first=None):
+def panel(root, live, first=None, locators=None):
     data = []
     stats = Counter()
     delay = int(live)*S
@@ -164,6 +164,8 @@ def panel(root, live, first=None):
         if b and first is not None:
             first.setdefault(EXPECTED[tag], tag)
         onsets = sorted(starts)
+        if locators is not None:
+            locators[tag] = starts
         row = predictors(a, b, u, live)
         life = [y-x+delay for x, y in zip(b, b[1:])] + [60*S]
         for t in sorted(starts):
@@ -314,9 +316,11 @@ def censor(data, out):
           *(f'{v:+.8f}' for v in np.mean(limits, axis=0)))
 
 
-def restore(live, fits):
+def restore(live, fits, locators):
     """Post hoc separation of the hidden B marks using survivor fits."""
     scores = defaultdict(list)
+    bounds = defaultdict(list)
+    examples = []
     for s in live:
         if s.x[0,EXPIRED]:
             continue
@@ -332,6 +336,16 @@ def restore(live, fits):
             masks = [~expired, ~expired | started, ~started, np.ones(len(a), bool)]
             row = [sum(good & started), sum(good & expired & ~started)]
             row += [logp(b[good & m])-logp(a[good & m]) for m in masks]
+            if trim:
+                limit = [region(a[m], b[m], ~good[m]) for m in masks]
+                # Illustrate a reversal on covered entries with the biggest loss.
+                rivals = np.flatnonzero(good & started & (s.x[:,P] == 1))
+                if len(rivals) and row[2] > 0 > row[3]:
+                    j = rivals[np.argmax(b[rivals])]
+                    t = s.anchors[j]+s.e
+                    other = min(x for x in locators[s.tag] if t-S <= x < t)
+                    examples.append((row[3]-row[2], s.tag, s.line,
+                                     locators[s.tag][other], (t-other)/S, *row[2:4]))
             for omit in [False, True]:
                 if omit and s.date == MARCH:
                     continue
@@ -339,18 +353,29 @@ def restore(live, fits):
                     if long and s.e <= 2*S:
                         continue
                     scores[omit, long, trim].append(row)
+                    if trim:
+                        bounds[omit, long].append(limit)
     print('omitMarch e>2 trim n nStart nContinuation gain: none start continuation both')
     for key, matrix in sorted(scores.items()):
         m = np.array(matrix)
         print(*map(int, key), len(m), *m[:,:2].sum(0).astype(int),
               *(f'{g:+.8f}' for g in m[:,2:].mean(0)))
 
+    if examples:
+        _, tag, actual, alternative, age, before, after = min(examples)
+        print('trimmed example, target, expired B line, seconds before rival comparison, gains',
+              tag, actual, alternative, f'{age:.6f} {before:+.8f} {after:+.8f}')
+    print('bounds by omitMarch e>2, min/max: none start continuation both')
+    for key, vals in sorted(bounds.items()):
+        print(*map(int,key), *(f'{g[0]:+.8f}/{g[2]:+.8f}' for g in np.mean(vals,axis=0)))
+
 
 def main(root):
     first = {}
     original = panel(root, False, first)
     replay(original)
-    live = panel(root, True)
+    locators = {}
+    live = panel(root, True, locators=locators)
     roster(live)
     subset = survivors(live, original)
     print('survivors', len(subset), sum(len(s.x) for s in subset))
@@ -365,7 +390,7 @@ def main(root):
     print(f'restore competitors frozen {np.mean(changes):+.8f}')
     print('First B tags', first)
     print('No scores on first B tag', sorted(set(first.values())-{s.tag for s in live}))
-    restore(live, surv)
+    restore(live, surv, locators)
     tests = []
     for title, data in [('all', live), ('without March 2', [s for s in live if s.date != MARCH]),
                         ('first B tag', [s for s in live if first[s.date] == s.tag])]:
