@@ -412,6 +412,10 @@ The JSON lines include each fold's coefficients, call keys, forecasts,
 losses, exclusions, membership changes, rotations and summaries.
 
 
+## T-3835 · How often does the BLE label window end while audio continues?
+
+[Plan](ble-label-coverage/plan.md) · [Replay](ble-label-coverage/README.md) · [Result](../theories/current/ble-label-coverage.md) Review update. All 98 pairs with measured arrival offsets still lack ten seconds of possible AMAR705 labels. The label ceiling precedes the cutoff in 66, versus 70 with a 51 s offset.
+
 ## Paired panel
 
 [T-3488 results](../theories/failed/paired-panel.md) · [Frozen plan](paired-panel-plan.md) · [Archive screen](paired-panel-archive.md)
