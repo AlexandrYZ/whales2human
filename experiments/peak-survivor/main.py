@@ -13,7 +13,7 @@ DATA = HERE.parent/'who-clicks'
 p = runpy.run_path(str(HERE.parent/'peak-restarts/audit.py'))
 
 
-def records(detail=False):
+def records(detail=False,close_only=False):
     export = p['Exports'](None,None)
     with redirect_stdout(io.StringIO()):
         minutes,_ = p['load'](DATA,export)
@@ -22,7 +22,7 @@ def records(detail=False):
     level = {i:Decimal(row['level']) for i,row in enumerate(p['read'](DATA,'voices'),2)}
     for t,site,key,targets in events:
         rows = list(p['coverage'](t,'M',targets))
-        if {arm for _,arm,_,_ in rows}!={'C','W'}:
+        if {arm for _,arm,_,_ in rows}!=({'C'} if close_only else {'C','W'}):
             continue
         a,b,i,j = key
         local = anchor[a][i-1]<anchor[b][j-1]
