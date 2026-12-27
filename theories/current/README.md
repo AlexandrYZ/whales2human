@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
+
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
@@ -214,7 +216,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3018 · Early and late coda tilt](disjoint-coda-tilt.md) needs independently marked prefixes and continuous follow-up. The Pacific positive prediction failed, and the Mediterranean and Dominica matched comparisons remain open.
 
-[T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. The S2648R mtab_all stroke column is constant. Use independent stroke measures.
+[T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. At the planned magnitude or smaller, [choosing the sign and size by date](../failed/paired-effort-bound.md) cannot reach 1% saving. The S2648R mtab_all stroke column is constant. Use independent stroke measures.
 
 [T-3459 · A local water profile cuts later elevation error by 0.344°, below the 0.5° target](ble-profile.md). Test a simultaneous profile against independently timed emissions.
 
@@ -809,6 +811,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-212 · Five clicks on two tags](stretch.md) | Check timing against measured separation, then predict the recipient's turn on new dates. |
 | [T02 · Three-role order](three-role-order.md) | Test repeated order against individual pace with three independent caller tracks and complete annotation. |
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
+| [T-3753 · Two earlier companions](three-tag-history.md) | Nine links on three tags gave no comparison between two senders for one recipient. Require earlier photo encounters of the full trio and continuous localized calls. |
 | [T-3047 · When a third number appears](third-entry.md) | Identify both partners on the same exchanges. Only two first appearances on FORK were strictly third and both came during its own call. [One four-second score depends on call boundaries](third-entry.md#could-the-same-clicks-count-as-another-start) on a different tag. |
 | [T-3584 · Can a boundary change both sides?](coupled-labels.md) · @weals-theater [#3584](https://github.com/DenisSergeevitch/whales2human/pull/3584) | Two labels change on different cues. Requiring three clicks per new piece keeps the sign under any wearer splits. Test blind boundaries. |
 | [T02 · A third coda after two near starts](third-coda.md) | Seek a verified third caller, both direct arrivals and comparable opportunities for its next coda. The count contrast reversed on the one date with returns under both timings. |
