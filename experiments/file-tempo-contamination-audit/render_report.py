@@ -31,7 +31,7 @@ def points(val: float, digits: int = 1) -> str:
 def seas_section(seas: dict) -> list[str]:
     names = {
         "main": "**Both filters**",
-        "without_date_in_both_seas": "Without the one date recorded in both seas",
+        "without_date_in_both_seas": "Without the two dates recorded in both seas",
         "second_copies_out": "Only second copies of double rows left out ([T-3340](../../experiments/mediterranean-repeats/README.md))",
         "no_filter": "All calls, no filter",
     }
@@ -54,6 +54,7 @@ def seas_section(seas: dict) -> list[str]:
         "## Do the two seas differ?",
         "",
         "Added on 27 December 2026, after the results above were known, so exploratory. "
+        "The plan was committed before these programs ran, but a rough result for equal dates was already known. "
         "[Plan](../../experiments/file-tempo-contamination-audit/seas-plan.md) · "
         "[program](../../experiments/file-tempo-contamination-audit/seas.py) · "
         "[output](../../experiments/file-tempo-contamination-audit/seas.json) · "
@@ -61,11 +62,7 @@ def seas_section(seas: dict) -> list[str]:
         "@sergey-nechaev had [tested equal dates in review](https://github.com/DenisSergeevitch/whales2human/pull/3185#issuecomment-8095428863) "
         "and proposed softer wording.",
         "",
-        f"**Neither measure shows a difference.** With equal dates the Balearic value is {100 * eq['difference']:.1f} points higher "
-        f"(95% range {points(eq['difference_range'][0])} to {points(eq['difference_range'][1])}, p = {pval(eq['p_seas_shuffled'])}). "
-        f"Pooled it is {100 * po['difference']:.1f} points higher ({points(po['difference_range'][0])} to "
-        f"{points(po['difference_range'][1])}, p = {pval(po['p_seas_shuffled'])}). "
-        "The ranges are wide, so a large difference is not excluded either.",
+        "**Neither measure shows a difference, and the ranges are too wide to exclude a large one.**",
         "",
         "| Calls and measure | Dates, Balearic / Hellenic | Balearic | Hellenic | Difference, points | 95% range | p, sea names shuffled over dates | p, files shuffled inside visits |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -75,7 +72,10 @@ def seas_section(seas: dict) -> list[str]:
         f"of the seas anew to the dates, {seas['draws']:,} times. Both p values are two-sided.",
         f"- **The last column asks less.** It keeps the recorded dates and shuffles only the files, {seas['file_draws']:,} times. "
         f"There the pooled gap is larger than chance usually gives (p = {pval(po['p_files_shuffled'])}). So these recordings may differ, "
-        f"which does not show that other dates would. Without the one date recorded in both seas it is p = {pval(po_shared['p_files_shuffled'])}.",
+        f"which does not show that other dates would. Without the two dates recorded in both seas it is p = {pval(po_shared['p_files_shuffled'])}.",
+        "- **Corrected on 27 December 2026 after review.** The plan leaves out every date recorded in both seas. Our first run left out only "
+        "23 July 2006, the one date with comparisons in both, and kept 24 July 2006. It gave +18.22 points with equal dates (p = 0.1250, files 0.0955) "
+        "and +10.45 pooled (p = 0.1751, files 0.0590).",
         f"- **Single dates weigh much in the pooled value.** The largest date gives {main['largest_date']['BAL']} of {main['comparisons']['BAL']} Balearic "
         f"and {main['largest_date']['HEL']} of {main['comparisons']['HEL']} Hellenic comparisons. With dates drawn again the pooled "
         f"agreement is {fmt_range(*po['BAL_range'])} in the Balearic and {fmt_range(*po['HEL_range'])} in the Hellenic calls. "
@@ -108,7 +108,7 @@ def render(data: dict, seas: dict) -> str:
     plan_sha = data["frozen_plan_commit"]
     plan_short = plan_sha[:9]
     main = seas["runs"]["main"]
-    above = main["score_above_half"]
+    above = {sea: f"{v:+.0f}".replace("-", "−") for sea, v in main["score_above_half"].items()}
     unfiltered = seas["runs"]["no_filter"]["equal_dates"]
     he_sd = (he["perm_equal_date_null_mean"] - he["equal_date_mean"]) / he["perm_equal_date_null_sd"]
 
@@ -160,7 +160,7 @@ def render(data: dict, seas: dict) -> str:
         f"(p = {pval(main['equal_dates']['p_seas_shuffled'])}) and {points(main['pooled']['difference'])} points pooled "
         f"(p = {pval(main['pooled']['p_seas_shuffled'])}). The numbers and the frozen verdict stay. "
         "@sergey-nechaev [pointed this out](https://github.com/DenisSergeevitch/whales2human/pull/3185#issuecomment-8095428863). "
-        "How much of the fall under the filters comes from lost comparisons is another question, studied by @weals-theater in "
+        "How much of the fall under the filters comes from lost comparisons is another question, first measured by @sergey-nechaev in the same comment and studied by @weals-theater in "
         "[#3810](https://github.com/DenisSergeevitch/whales2human/pull/3810) (open).",
         "",
         f"We audited [T-1882](file-tempo.md) on [S782M](../../SOURCES.md#s782m-mediterranean-dialects) "
@@ -182,7 +182,7 @@ def render(data: dict, seas: dict) -> str:
         "",
         f"However, the effect does not collapse uniformly to chance: **pooled agreement** under `CLEAN_AND_CONF80` "
         f"rises to **{pct(pr['pooled_mean'])}** (`{pr['agree']}/{pr['type_pairs']}`, permutation `p = {pval(pr['perm_pooled_p'])}`), "
-        f"and by count that surplus lies in the Balearic calls (`{points(above['BAL'] / 100, 0)}` above half, Hellenic `{points(above['HEL'] / 100, 0)}`). "
+        f"and by count that surplus lies in the Balearic calls (`{above['BAL']}` above half, Hellenic `{above['HEL']}`). "
         f"A difference between the two seas is [not shown](#do-the-two-seas-differ). In the Balearic subset (`BAL_CLEAN_CONF80`, `{ba['dates']}` dates, "
         f"`{ba['file_pairs']}` file pairs, `{ba['type_pairs']}` type pairs), agreement is **{pct(ba['equal_date_mean'])}** "
         f"equal-date (`p = {pval(ba['perm_equal_date_p'])}`) and **{pct(ba['pooled_mean'])}** pooled (`p = {pval(ba['perm_pooled_p'])}`). "
@@ -243,10 +243,12 @@ def render(data: dict, seas: dict) -> str:
         f"`{pct(cl['pooled_mean'])}` (`p = {pval(cl['perm_pooled_p'])}`). Removing low-confidence type assignments alone "
         f"(`CONF80_ONLY`) drops equal-date agreement to `{pct(c8['equal_date_mean'])}` (`p = {pval(c8['perm_equal_date_p'])}`) "
         f"while raising pooled agreement to `{pct(c8['pooled_mean'])}` (`p = {pval(c8['perm_pooled_p'])}`). Applying both "
-        f"gates together (`CLEAN_AND_CONF80`) exposes that `T-1882`'s equal-date result depended on contaminated or "
-        f"low-confidence calls (`BAL` goes from `{pct(unfiltered['BAL'])}` to `{pct(ba['equal_date_mean'])}`, `HEL` from "
-        f"`{pct(unfiltered['HEL'])}` to `{pct(he['equal_date_mean'])}`, and whether the two falls differ was not tested), "
-        f"whereas the residual pooled signal (`{pct(pr['pooled_mean'])}`, `p = {pval(pr['perm_pooled_p'])}`) is found in the "
+        f"gates together (`CLEAN_AND_CONF80`) leaves `T-1882`'s equal-date agreement lower than with contaminated or "
+        f"low-confidence calls included (`BAL` goes from `{pct(unfiltered['BAL'])}` to `{pct(ba['equal_date_mean'])}`, `HEL` from "
+        f"`{pct(unfiltered['HEL'])}` to `{pct(he['equal_date_mean'])}`, and whether the two falls differ was not tested). "
+        "Part of the fall comes from having fewer calls: @sergey-nechaev [removed as many calls at random](https://github.com/DenisSergeevitch/whales2human/pull/3185#issuecomment-8095428863) "
+        "and got 59.4% on average, about 5 of the 12 points. "
+        f"The residual pooled signal (`{pct(pr['pooled_mean'])}`, `p = {pval(pr['perm_pooled_p'])}`) is found in the "
         f"Balearic recordings and not detected in the Hellenic ones (`{ba['file_pairs']}` of `{pr['file_pairs']}` file pairs; `{pct(ba['pooled_mean'])}` pooled, "
         f"`p = {pval(ba['perm_pooled_p'])}`).",
         "",

@@ -47,12 +47,9 @@ def ends(draws):
 
 def by_unit(calls):
     """{sea: {date: (date mean, summed score, comparisons)}}"""
-    groups = {}
-    for c in calls:
-        groups.setdefault((c["loc"], c["day"]), []).append(c)
     out = {sea: {} for sea in SEAS}
-    for (sea, day), some in sorted(groups.items()):
-        r = score.evaluate_subset(some, guard=False)
+    for sea, day in sorted({(c["loc"], c["day"]) for c in calls}):
+        r = score.evaluate_subset([c for c in calls if (c["loc"], c["day"]) == (sea, day)], guard=False)
         if r["dates"]:
             out[sea][day] = (r["equal_date_mean"], r["agree"] + r["tie"] / 2, r["type_pairs"])
     return out
@@ -76,12 +73,13 @@ def file_shuffle(calls):
     return out
 
 
-def compare(calls, without_shared=False):
+def in_both(calls):
+    """Dates with calls from both seas, whether or not they give a comparison."""
+    return set.intersection(*({c["day"] for c in calls if c["loc"] == sea} for sea in SEAS))
+
+
+def compare(calls):
     dates = by_unit(calls)
-    shared = sorted(dates["BAL"].keys() & dates["HEL"].keys())
-    if without_shared:
-        calls = [c for c in calls if c["day"] not in shared]
-        dates = by_unit(calls)
     bal, hel = (list(dates[sea].values()) for sea in SEAS)
     seen, both = gaps(bal, hel), bal + hel
 
@@ -98,7 +96,7 @@ def compare(calls, without_shared=False):
     files = file_shuffle(calls)
     left_out = [gaps(bal[:i] + bal[i + 1:], hel) for i in range(len(bal))] + [gaps(bal, hel[:i] + hel[i + 1:]) for i in range(len(hel))]
 
-    out = {"dates": {"BAL": len(bal), "HEL": len(hel), "in_both": 0 if without_shared else len(shared)},
+    out = {"dates": {"BAL": len(bal), "HEL": len(hel), "in_both": len(in_both(calls))},
            "comparisons": {"BAL": sum(u[2] for u in bal), "HEL": sum(u[2] for u in hel)},
            "score_above_half": {s: sum(u[1] - u[2] / 2 for u in x) for s, x in zip(SEAS, (bal, hel))},
            "largest_date": {s: max(u[2] for u in x) for s, x in zip(SEAS, (bal, hel))}}
@@ -131,10 +129,12 @@ def main():
         score.EXPECTED_SHA256 = hashlib.sha256(single.read_bytes()).hexdigest()
         once, _ = score.load_deduplicated_calls(single)
 
+    clean = gate(calls)
+    shared = in_both(clean)
     result = {"input_sha256": hashlib.sha256(args.table.read_bytes()).hexdigest(),
               "draws": DRAWS, "file_draws": FILE_DRAWS, "seed": SEED,
-              "runs": {"main": compare(gate(calls)),
-                       "without_date_in_both_seas": compare(gate(calls), without_shared=True),
+              "runs": {"main": compare(clean),
+                       "without_date_in_both_seas": compare([c for c in clean if c["day"] not in shared]),
                        "second_copies_out": compare(gate(once)),
                        "no_filter": compare(calls)}}
     if args.json_out:

@@ -113,8 +113,7 @@ def main():
     assert saved["input_sha256"] == SHA
     rows, once = read(path), read(path, SECOND)
     good = [r for r in rows if r[-1]]
-    used = {sea: {v[1] for v, kinds in table(good).items() if v[0] == sea and units({v: kinds})[sea]} for sea in ("BAL", "HEL")}
-    shared = used["BAL"] & used["HEL"]
+    shared = {r[1] for r in good if r[0] == "BAL"} & {r[1] for r in good if r[0] == "HEL"}
     runs = {"main": good, "without_date_in_both_seas": [r for r in good if r[1] not in shared],
             "second_copies_out": [r for r in once if r[-1]], "no_filter": rows}
     assert runs.keys() == saved["runs"].keys()
