@@ -119,3 +119,32 @@ counts separately from source rows. Run
 python3 -I experiments/steady-jazz/run.py DATA
 where DATA contains S04 and Remote. Only aggregate findings and
 row locators may be shared.
+
+## 2026-12-27 · May checks after seeing five wins
+
+All five scored steady cues were early. Follow beat own in five
+of five but lost to the fixed clock in the date average. The
+only late cue lacked a timely B. Two windows overlap. No changes
+to selection. Make three descriptive challenges.
+
+1. Does the size matter? Compare the observed loss to all 5!
+   permutations of the signed e values across these five cases,
+   weighting dates equally. Include identity and ties. No claim
+   of exchangeability. Also try subtracting the same half-second
+   from every own forecast (floor 0), using B's last interval
+   alone as the lognormal median, and applying e/2 to the fixed
+   forecast. Count wins, show pooled and equal-date errors. Drop
+   each file, then take disjoint cues per clip in time order
+   (next A strictly after prior retained B target).
+2. If the single missing B were known somewhere in (0,10] s,
+   bound follow gain vs own and fixed by evaluating the date
+   averages at 0, 10 and all predictions for that cue. This is
+   an envelope over one hypothetical annotation, no imputation.
+3. For the four contributing S04 FLACs in [may-audio](../may-audio.sha256)
+   use #1056's same pulse estimator and reliability threshold.
+   For each case take all A and B history rows, cue A and target
+   B. Check whether each role has >=3 reliable estimates including
+   its endpoint, all within 0.05 ms of its own median and medians
+   >=0.10 ms apart. This stress test is not a validated identity
+   screen ([#748](../../theories/current/audio-ipi.md)). Report
+   failures without removing them. No change to decision.
