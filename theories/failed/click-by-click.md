@@ -22,7 +22,7 @@ We had seen the pattern on the 2014-2016 tags. There our first rule failed its o
 | --- | ---: | ---: | ---: |
 | **New days, later gaps** | 69 of 82 | 202 | **−.080** (−.232 to +.074) |
 | with a fairer band for 11 units | | | −.299 to +.124 |
-| May 2018 alone, 2 tags | 26 | 72 | −.271 |
+| 20 May 2018 alone, 2 tags | 26 | 72 | −.271 |
 | 2022-2023 alone | 56 | 130 | −.030 (−.271 to +.141) |
 | 2014-2016, seen before | 277 | 709 | −.005 (−.060 to +.041) |
 
@@ -49,8 +49,8 @@ The frozen rule says **mostly not the dive**. **We do not keep that verdict.** T
 
 An agent wrote [a second program](../../experiments/click-by-click/check.py) from the plan's text alone, without our program or results ([output](../../experiments/click-by-click/check.txt)).
 
-- **Part A agrees.** The same 202 gaps in 69 pairs and the same slope before the comparison (−.007). Its own random draws give an excess of −.103 (−.285 to +.085), and −.074 with 200 draws instead of 20. The verdict holds under all seven other readings of the text that it tried.
-- **Part B agrees once a gap in the plan is known.** On `sw133` the other whale's `Focal` is blank in 11 pairs, and the plan does not say if a blank counts as the other whale. We counted it, the second program did not: 240 pairs, 9 dates, +.437 and +.385 with motion. Our program gives the same two figures without that date. There the verdict is undecided even with the frozen band.
+- **Part A agrees.** The same 202 gaps in 69 pairs and the same slope before the comparison (−.007). Its own random draws give an excess of −.103 (−.285 to +.085), and −.074 with 200 draws instead of 20. The verdict holds under the seven other readings of the text that it tried.
+- **Part B agrees once a gap in the plan is known.** On `sw133` the other whale's `Focal` is blank in 11 pairs, and the plan does not say if a blank counts as the other whale. We counted it, the second program did not: 240 pairs, 9 dates, +.437 and +.385 with motion. Our program gives the same two figures without that date. There the verdict flips with the random seed, so it was never a stable one.
 
 ## What this leaves
 
@@ -61,7 +61,10 @@ An agent wrote [a second program](../../experiments/click-by-click/check.py) fro
 ## Limits
 
 - The 2018 and 2022-2023 days are other days, not untouched ones: this repository used them for other questions. 69 of the 82 pairs are `1+1+3`.
-- The 2022-2023 sheets name no caller. There the comparison codas may include B's own, which pushes the excess down. In May 2018 the callers are named, but there are two tags.
+- **Both callers are named in only 12 of the 82 new pairs**, too few to score alone (−.008 on 36 gaps). The 2022-2023 sheets name none, and 14 of the 26 pairs of May 2018 lack one. There the comparison codas may include B's own, which can push the excess down. The slope before the comparison does not depend on that, and is −.007.
+- All pairs of May 2018 come from two tags of one day, 20 May. The sheets of 23 May gave none.
+- The excess moves with the 20 random draws, from −.09 to −.04 over 12 seeds of the second program.
+- In 13% of the rows B's gap had begun before A's was over. Without them the second program gives −.145 (−.309 to +.049).
 - The other whale's depth is unknown in part B. Two coarse measures of one whale are not the whole dive.
 - A constant delay is taken as an echo and left out. A whale that copied exactly at a constant delay would be left out with it (4 pairs).
 
