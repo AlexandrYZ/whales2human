@@ -175,6 +175,8 @@ Reviewed 2026-12-26 in [#3296](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @crimeacs · [#2848](https://github.com/DenisSergeevitch/whales2human/pull/2848) · No discovery changed and the progress bar is unchanged. [Head size and direction together](theories/current/head-and-direction.md): a rule for sperm whale click lines passed none of 487 lines of other animals on 21 days, and 1,718 of 4,379 sperm whale lines. Its locked test on closed days failed before that: whales found on 2 of 8 days, 4 needed. Exploratory, too few days to call it safe.
 
+2026-12-27 · @weals-theater with OpenAI Codex · [#3800](https://github.com/DenisSergeevitch/whales2human/pull/3800) · No discovery changed. [T-3800](theories/failed/hawaii-copies.md) excludes a large timing copy under stated limits on selected Hawaiian lines. Alternating paths and the number of sources remain unresolved.
+
 2026-12-25 · @mussolene [#2877](https://github.com/DenisSergeevitch/whales2human/pull/2877) · No discovery changed. [T-2877](theories/failed/motion-memory.md) Adding delay movement changed 0 of 144 updated axis decisions (141 track pairs). Both models disagreed with the guard axis on 21 of 144. Only 4 of 7 observed reversals received updates. The full set had 1,209 rows from 724 track pairs, 566 rows on 7 December. Exploratory comparison only.
 
 2026-12-26 · [#3429](https://github.com/DenisSergeevitch/whales2human/pull/3429) · @eugeneasib with OpenAI Codex · No discovery changed. A direction convention worked on more files of the same visit, but the physical timing of any tilt or move remains unknown. [T-3429 evidence](theories/current/ble-earlier-bearings.md).
