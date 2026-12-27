@@ -32,7 +32,7 @@ def fmt_ci(ci: list[float], digits: int = 6) -> str:
     return f"[{fmt_signed(ci[0], digits)}, {fmt_signed(ci[1], digits)}]"
 
 
-PR_COPIES = "[#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999)"
+PR_COPIES = "[#4027](https://github.com/DenisSergeevitch/whales2human/pull/4027)"
 LIST_LINK = "[list of such pairs](../../tools/coda-pairs.md) by @lemonleks (T-3074)"
 
 
