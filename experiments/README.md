@@ -54,7 +54,13 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-3237 · First or returning third number](../theories/current/first-or-back.md) · [Three replays](first-or-back/README.md). The short history ties the full block on FORK. Only four decisions outside FORK share a block with the other condition.
 
+
+[T-3422 · Testing an early BLE AMAR384 north on the next recording](ble-departure-heading/README.md) · [Plan](ble-departure-heading/plan.md). 45 calibration blocks gave a test median error of 0.87° on 107 blocks. The earlier published north did even better at 0.38°. Large centre or tilt changes can reverse the pass.
+
 [T-2930 · Forward pace forecast coverage](../theories/failed/forward-pace-file-coverage.md) · [Plan](recheck-forward-pace-file-coverage/plan.md) · Replay the pinned file inventories and pace decisions to find recording witnesses in 37/45 no-pace-row windows.
+
+
+[T-3423 · Earlier BLE models against the AR40 bearings](ble-departure-models/README.md) · [Plan](ble-departure-models/plan.md). The median error fell from 20.41° at the reported reference to 8.21° with the ship shift and 4.52° with the anchored projection. The required 5° advantage failed.
 
 [T-3133 · Delay paths within Hawaiian coda overlaps](../theories/current/overlap-local-delay.md#replay) · [Frozen plan](recheck-overlap-local-delay/plan.md). Replays eight passing pairs and three sparse abstentions from five pinned derived tables.
 

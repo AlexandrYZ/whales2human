@@ -98,6 +98,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-25 in [#2906](https://github.com/DenisSergeevitch/whales2human/pull/2906). No discovery changed and the progress bar is unchanged. Added the failed prediction [Before a gale](theories/failed/before-gale.md): the planned vote over two records of the Gulf does not show fewer sperm whales in the three days before a gale. The two records disagree and the cause is open.*
 
+2026-12-26 · [#3422](https://github.com/DenisSergeevitch/whales2human/pull/3422) · @eugeneasib with OpenAI Codex · No discovery changed. This is a two-file comparison on one known departure. It cannot establish a continuing orientation or identify a direct path. [T-3422 evidence](theories/current/ble-departure-heading.md).
+
 2026-12-25 · @loglapa · [#2913](https://github.com/DenisSergeevitch/whales2human/pull/2913) · No discovery changed. T-2913 · [Spacing at fixed sequence position](theories/failed/paired-spacing.md) lost to always adjusting. No progress check changed.
 
 *Reviewed 2026-12-25 in [#2866](https://github.com/DenisSergeevitch/whales2human/pull/2866). No discovery changed and the progress bar is unchanged. Added the failed prediction [Thunder by the second](theories/failed/thunder-second.md): no average fall of clicks over all flashes in the 20 seconds after one. A brief fall after a first flash stays open, and the thunder is not measurable at the bottom.*
@@ -117,6 +119,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-26 · [#3264](https://github.com/DenisSergeevitch/whales2human/pull/3264) · No discovery changed. [Forecasting a third number](theories/current/before-third.md) found no warning gain in S19A. Two matching four-start sequences disagree about a third number. Caller identity remains unresolved and no progress check changes.
 
 *Reviewed 2026-12-24 in [#2474](https://github.com/DenisSergeevitch/whales2human/pull/2474). No discovery changed and the progress bar is unchanged. [Resting humpbacks and the magnetic field](theories/failed/rest-compass.md): a planned test failed. No call between whales.*
+
+2026-12-26 · [#3423](https://github.com/DenisSergeevitch/whales2human/pull/3423) · @eugeneasib with OpenAI Codex · No discovery changed. One reused departure and uncertain bottom references do not establish receiver locations or a behaviour prediction. [T-3423 evidence](theories/current/ble-departure-models.md).
 
 2026-12-25 · @loglapa · [#2915](https://github.com/DenisSergeevitch/whales2human/pull/2915) · No discovery changed. T-2915 · [Current listener movement](theories/failed/paired-recent.md) beat the caller adjustment. No progress check changed.
 
