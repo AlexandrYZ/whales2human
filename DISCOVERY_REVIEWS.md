@@ -3429,7 +3429,7 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-23 in [#2277](https://github.com/DenisSergeevitch/whales2human/pull/2277). No discovery changed. [T-2277](theories/current/id-activitymemory.md) Temporal structure in annotation or recording can explain this association. No evidence of behavioral direction or memory.*
 
 *Reviewed 2026-12-23 in [#2324](https://github.com/DenisSergeevitch/whales2human/pull/2324). No discovery changed. [T-2324](theories/current/id-weakarray.md) Only seven cases had no nearby channel 2 peak. These measurements do not identify a source.*
-2026-12-27 · @alitsvin · [#3970](https://github.com/DenisSergeevitch/whales2human/pull/3970) · No discovery changed. [T-3645 · Disjoint histories](experiments/id-weakspan/README.md) improved on the stronger side only. No verified caller labels.
+2026-12-27 · @alitsvin · [#3970](https://github.com/DenisSergeevitch/whales2human/pull/3970) · No discovery changed. [T-3645 · Disjoint histories](experiments/id-weakspan/README.md) improved on the stronger side only. No verified caller labels. [Isolated support](experiments/id-weakspan/trace.md) shares reference detections.
 
 2026-12-26 · @raphaelorlev with OpenAI Codex · [#3645](https://github.com/DenisSergeevitch/whales2human/pull/3645) · No discovery changed. [Selecting weak arrivals](theories/failed/weaker-arrivals.md) by recent direction failed the equal-count comparison. An exclusion rule gave a positive mean but missed its all-pairs criterion. Neither affects translation progress.
 

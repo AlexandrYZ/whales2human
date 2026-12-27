@@ -40,3 +40,5 @@ done
 ~~~
 
 The extractor calls the parent detector, records clean masks during scoring and checks the published counts. The scoring scripts use only the standard library. No manual assignment or retraining.
+
+[Tracing weak additions](trace.md) · The second clip had 37 of 40 possible restorations before ranking. Reversing the mix order left the results unchanged.
