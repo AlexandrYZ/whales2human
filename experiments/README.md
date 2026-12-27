@@ -62102,3 +62102,29 @@ python3 -I experiments/listener-foreign-type/recount.py --data "$D/dswp-2014-201
 
 Expect `PRIMARY: N=75 informative on 11 dates; adoptions M=1; expected E=2.176` and `FOUND: NOT PASSED`. `posthoc.txt` holds the checks added after the score, `review.txt` those added after the branch review. `check.py` is the separately written recount of the score. `limits.py` (about 8 s) is post hoc: cases recorded after the tag left the whale, codas credited twice, which take-up rates the counts exclude, and power. `recount.py` counts `review.txt` and `limits.txt` again and ends with `lines not found in the saved files: 0`. No manual step. Every S19A date has been used before, so this is exploratory.
 
+
+## Interpolating four prior speeds
+
+[T-3785 plan](motion-support/plan.md) · [Report](../theories/failed/motion-support.md) · [Tables](motion-support/results/)
+
+Use Python 3.13, NumPy and SciPy. Set D to the external directory of
+[paired swing inputs](#paired-swing) with S19A CSV and six S06 v2
+prh10 MAT files for 078a/c, 090a/b and 091a/b. From the repository root
+use fresh sibling paths. The loaders verify code and table hashes.
+
+```sh
+git fetch https://github.com/loglapa/whales2human.git 82903f2430d199c79752d89995fdff2a50acb379 fbc7e35446eefda4749b030e1a9ef6f5bca12893 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884 68b1b2a562dafff47cc44e65eba8400f7d283c33
+git worktree add --detach ../support-order 68b1b2a562dafff47cc44e65eba8400f7d283c33
+git worktree add --detach ../support-fit 82903f2430d199c79752d89995fdff2a50acb379
+git worktree add --detach ../support-motion fbc7e35446eefda4749b030e1a9ef6f5bca12893
+git worktree add --detach ../support-cue 3cc1eb0aa27a06dcd48ad5d36e18a2ca3a6b6884
+A=experiments/motion-support
+C=../support-cue/experiments/cue-split/run.py
+M=../support-motion/experiments/motion-donor/run.py
+B=../support-fit/experiments/paired_rowreset.py
+python3 -I "$A/run.py" ../support-order/experiments/donor-order/run.py "$C" "$M" "$B" "$D" ../support-output
+python3 -I "$A/test_support.py"
+diff -ru "$A/results" ../support-output
+```
+
+Expect three tests, support.csv and ten 2,000-row tables. Slacks are in m/s. Contributions in metres add to L from #3772. The omit columns remove one score only. See the report for the post-score check.
