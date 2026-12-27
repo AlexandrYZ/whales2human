@@ -11,6 +11,8 @@ at `056d2da9ed` · [all errors and clock changes](../../experiments/buzz-priorit
 · [independent recount](../../experiments/buzz-priority/check.txt)
 · [movement guide](listener-summary.md).
 
+27 December 2026 · [#3696](https://github.com/DenisSergeevitch/whales2human/pull/3696). The local plan commit preceded scoring. Both the score and the independent check preceded the first push and draft.
+
 ## When depth and order disagree
 
 In [#3157](../failed/buzz-depth-decoy.md) the deeper companion had the
