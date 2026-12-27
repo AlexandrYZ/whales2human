@@ -15,7 +15,8 @@ Python 3.11 or later with NumPy and SciPy. `drawn.py` and `north.py` also need P
 - `S06` is the folder with the `prh` files of [S06](../../../SOURCES.md#s06-depth-and-posture), version 2.
 
 ```sh
-python3 table.py RDATA headings.csv.gz        # the table and its counts
+python3 table.py RDATA NEW.csv.gz             # makes headings.csv.gz again beside it, and its counts
+cmp NEW.csv.gz headings.csv.gz                # no difference
 python3 table.py RDATA fine                   # how the mean of a minute is made
 python3 table.py RDATA minutes.npz            # the columns that the next programs need
 python3 drawn.py PDF minutes.npz TABLE.npz    # adds sw19_241b and sw19_250a from the drawings
@@ -28,7 +29,7 @@ python3 clocks.py RDATA                       # can the clocks of two tags diffe
 python3 second.py TABLE.npz --limits --whole  # minutes and limits by a second program, written from the plan alone
 ```
 
-The test, and what was counted after it. It can be counted from `headings.csv.gz` too, with one thing that is not in it: the 30 minutes after tagging run from the time when the last tag of the day went on (`tagstart_str` plus `tagon` in the source), 14:57:12 UTC on 18 July 2005, 08:34:18 on 12 September and 10:28:47 on 16 September 2019, and not from the first row of its record.
+The test, and what was counted after it. It can be counted from `headings.csv.gz` too, with one thing that is not in it: the 30 minutes after tagging run from the time when the last tag of the day went on (`tagstart_str` plus `tagon` in the source), 14:57:12 UTC on 18 July 2005, 08:34:18 on 12 September and 10:28:47 on 16 September 2019, and not from the first row of its record. Two whales are joined by the start of a row rounded to the whole minute, and the hour after a sonar is counted in these whole minutes.
 
 ```sh
 python3 norway.py score TABLE.npz             # +.109, needed +.227 -> unclear

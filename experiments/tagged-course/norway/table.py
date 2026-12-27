@@ -1,9 +1,10 @@
 """Write the minute table of S2648R (Pipeline/experiment_clean.RData, OSF g698z, CC BY 4.0, SHA-256 22da2fa0fb7addd25370766265a278a475922f5265cd5bf8181d16ace4602bd9) as npz.
 
-    python3 table.py RDATA headings.csv.gz   the small table: tag, minute, heading, sonar, usable
+    python3 table.py RDATA NEW.csv.gz   headings.csv.gz, the small table: tag, minute, heading, sonar, usable
     python3 table.py RDATA out.npz   the columns that norway.py and drawn.py need
     python3 table.py RDATA fine      its mean heading against the 5 Hz record of the one whale that has both"""
 import csv
+import datetime
 import gzip
 import hashlib
 import io
@@ -101,6 +102,10 @@ def small(m, path):
         print(f"usable {u}:", sum(v == u for v in kind.values()), "tags,", sum(kind[t] == u for t in m["Deploy"]), "minutes")
     gaps = {str(t): [int(x) for x in np.round(np.diff(m["datetime"][m["Deploy"] == t]) / 60 - 1) if x > 0] for t in kind}
     print("minutes missing between rows:", {t: g for t, g in gaps.items() if g})
+    first = {t: np.flatnonzero(m["Deploy"] == t)[0] for t in kind}
+    on = lambda k: datetime.datetime.strptime(m["tagstart_str"][k] + " +0000", "%d-%b-%Y %H:%M:%S %z").timestamp() + m["tagon"][k]
+    wait = [(m["datetime"][k] - on(k)) / 60 for k in first.values()]
+    print(f"first row after the tag went on (tagstart_str plus tagon): {min(wait):.0f} to {max(wait):.0f} minutes, median {np.median(wait):.0f}, {len(wait)} tags")
     print("in the same source table: buzzes counted in", int((m["nBUZZ"] > 0).sum()), "minutes, CODA above zero in", int((m["CODA"] > 0).sum()), "minutes of", len(set(m["Deploy"][m["CODA"] > 0])), "tags, largest value", np.nanmax(m["CODA"]))
     print("Baseline:", int((m["Session"] == "Baseline").sum()), "minutes,", sum(base.values()), "with a mark of a sonar:", base, "| TSF and TSS:", test, "minutes")
 

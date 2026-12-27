@@ -1,9 +1,10 @@
-$ python3 table.py RDATA headings.csv.gz
+$ python3 table.py RDATA NEW.csv.gz
 37301 minutes of 42 tags, 2424295 bytes unpacked, SHA-256 of the unpacked text 759b90a05fb4c393dcf5ebcf8b8eb325101daeb7a522a095c399a3ea87901ba1
 usable yes: 25 tags, 23279 minutes
 usable care: 9 tags, 7563 minutes
 usable no: 8 tags, 6459 minutes
 minutes missing between rows: {'sw09_142a': [89], 'sw09_160a': [108], 'sw10_149a': [16, 162], 'sw10_150a': [16, 98], 'sw17_188a': [1]}
+first row after the tag went on (tagstart_str plus tagon): 2 to 171 minutes, median 32, 42 tags
 in the same source table: buzzes counted in 7265 minutes, CODA above zero in 82 minutes of 19 tags, largest value 32.50200343132019
 Baseline: 18951 minutes, 715 with a mark of a sonar: {'sw05_199a': 256, 'sw05_199b': 213, 'sw05_199c': 228, 'sw17_182a': 9, 'sw19_244a': 1, 'sw19_250b': 3, 'sw19_255b': 3, 'sw19_255c': 2} | TSF and TSS: 24 minutes
 
