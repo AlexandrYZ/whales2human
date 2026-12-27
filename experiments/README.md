@@ -328,6 +328,48 @@ Best and worst identify tag and CSV line on each side. The JSONL keeps
 the full precision audit including link exclusions, windows and fold fits.
 
 
+## Timing shared by two calls
+
+[T-3549 results](../theories/failed/paired-consensus.md) · [Plan](paired-consensus-plan.md) · [Figshare search](paired-consensus-archive.md) · [Ten tables](paired-consensus-results/)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Seven hashes checked. Python 3.13.18,
+NumPy 2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_consensus.py
+python3 -I experiments/paired_consensus.py "$D" > consensus.jsonl
+python3 -I experiments/paired_consensus_table.py consensus-tables < consensus.jsonl
+python3 -I experiments/paired_consensus_overlap.py < consensus.jsonl
+diff -ru experiments/paired-consensus-results consensus-tables
+```
+
+Expect fourteen tests, 20,000 planted checks, 68 main cases, 999 shared
+rotations and 20,000 summaries (17,971 retire, 29 inconclusive,
+2,000 insufficient).
+Global ID 4178 gains 0.03866 m. Tables use five significant digits.
+MAE and gains are in metres. H is preceding travel, K extrapolates
+acceleration, unsigned drops the sign, m drops timing and x drops
+magnitude. Current and reference use just the indicated call.
+Size uses the absolute change. Change retains timing direction, rate divides that by onset separation,
+pace uses reciprocal separation alone. Negative, zero and positive
+refer to signed timing changes. Gains within each group weight calls
+equally and are blank for empty groups.
+Average uses the mean of both measurements and stronger keeps the one
+with larger absolute value. Geometric and harmonic replace the minimum
+on nonzero agreements with those respective means.
+Margin is gain over the better single call. Single_dates counts dates
+beating both single calls. Recent limits the preceding gap to 30 seconds. Dates, earlier window, equal calls and reruns give gains
+over the corresponding speed projection. Minus/plus move B by half a
+second and s_minus/s_plus move A. A swaps gap source, tight narrows
+clock tolerance, spacing doubles separation, low/high change shrinkage.
+Relative is the proportional gain. Rotation compares with all 20,000,
+batch_rotation with just that batch. JSONL retains per-case gains in
+main case order, fits, tag and omitted-date gains and the ten maxima
+at each rotation. Use global_id across files and cycle within each.
+
+
 [T-3376 · Energy bin alignment](../theories/current/bin-origin.md#replay) · [Plan](bin-origin/plan.md) · [Results](bin-origin/results.txt). Run `python3 -I experiments/bin-origin/report.py` with NumPy. Expect 222 versus zero changed placements and +11.1062 points.
 
 ## Averaging two calls
@@ -62772,6 +62814,18 @@ Shared coda-type guard: delta_tempo=-0.00910 (p=0.5580), delta_rhythm=+0.00848 (
 ```
 
 `check.py` ends with a line that starts with **PASS**. It is a second implementation by the same agent, with the same seed and tie rule. `added.py` holds the runs added after scoring and takes about one minute. It first says that the planned scores, p values and null means of `results.json` come back, for the main score, the matched year gap and the run without the Galápagos. `added_check.py` takes seconds and ends with **PASS: all scores and counts of added.json come back**.
+
+## T-3548 · Vowel switches inside codas and gap length
+
+[Page with results and corrections](../theories/failed/s03-vowel-switch-gaps.md) · [plan](s03-vowel-switch-gaps/plan.md), frozen in `7ca2402b9` · @lebedevilya with Antigravity, corrected with an AI agent · [#3548](https://github.com/DenisSergeevitch/whales2human/pull/3548). Follow-up to [T-692](../theories/current/hinge.md). Python 3.11+, standard library only, with `codasp.galapagos.20260423.csv` from [S03](../SOURCES.md#s03-galapagos-codas) (SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`).
+
+```sh
+python3 -I experiments/s03-vowel-switch-gaps/score.py --s03 "$D/S03/codasp.galapagos.20260423.csv" --out experiments/s03-vowel-switch-gaps/results.json
+python3 -I experiments/s03-vowel-switch-gaps/check.py --s03 "$D/S03/codasp.galapagos.20260423.csv"
+python3 -I experiments/s03-vowel-switch-gaps/render_report.py
+```
+
+Expect `CHECK PASS (codas=303, dates=23, gap_duration=NULL, edge_localization=NULL)`.
 
 ## T-3546 pulse intervals inside a coda
 
