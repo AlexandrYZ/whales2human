@@ -13563,6 +13563,12 @@ Joseph Warren (chief scientist), Jennifer Miksis-Olds, Carmen Lawrence (lander s
 
 The other group reuses [S130](#s130-mauritius-sparring), 4 May 2023, by Lara Berkenbaum, Hervé Glotin, François Sarano, Walter M. X. Zimmer, Véronique Sarano, Olivier Adam and Pascale Giraudet. Filming teams include Longitude 181, Un Océan De Vie and Label Bleu Productions. All nine [videos](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/03_videos/) in scene order and channel zero of three [raw WAV files](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/01_data/raw_audio/) at 256 kHz. Video reuse terms remain unclear. We share our own derived ratings and peak counts for all 35 anchors. No media or external label sheets are included.
 
+## SADRIA Southern Adriatic click detections
+
+Alexandra Nathalie Constaratas, Draško Holcer, Özlem Özgöbek and Ana Širović (2025), [Replication Data for Acoustic occurrence of deep-diving cetaceans in the southern Adriatic Sea](https://doi.org/10.18710/38HOYX), DataverseNO v1.0, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Credit the deployment, processing and annotation teams in the [article](https://doi.org/10.1111/mms.13204) and [deposit README](https://dataverse.no/api/access/datafile/234037). RenatBogdanov [reported the archive](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8011212523). The [earlier join](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8117332359) inspected aggregate label counts.
+
+ADRIA_JD_01 and 02 are two periods at one station. The SPICE detections and manual labels refer to the same events. TPWS MTT gives detection start times and annot gives time and species codes. Missing labels do not identify negatives. File IDs 206690 and 206691 for annotations, 206689 and 206688 for TPWS. [Pinned SHA-256 values for these annotations and time vectors](https://github.com/eugeneasib/whales2human/blob/b9bde06347a437ac1d841ff81195b156bf1914a6/experiments/adriatic-labels/plan.md). The release does not identify a conversational partner.
+
 ## S-MBARC-ONSLOW MBARC Onslow Bay
 
 Scripps Institution of Oceanography, UC San Diego, MBARC. [MBARC Onslow Bay Raw Audio](https://doi.org/10.25921/14f0-7752), NOAA NCEI (2026). John A. Hildebrand and Sean Wiggins, Andrew Read at Duke, U.S. Navy LMR, NAVFAC and USFFC. One HARP file from 22 October 2011. [Hashes and use](experiments/ipi-bandlimit/plan.md). NOAA NCEI archive terms.
@@ -13571,9 +13577,3 @@ Scripps Institution of Oceanography, UC San Diego, MBARC. [MBARC Onslow Bay Raw 
 
 Scripps Institution of Oceanography, UC San Diego, MBARC. [MBARC_SOCAL Raw Audio Data](https://doi.org/10.25921/p4z2-1q82), NOAA NCEI (2026). John A. Hildebrand, Sean Wiggins, Simone Baumann-Pickering and Kait Frasier. One HARP file from 4 December 2008. [Hashes and use](experiments/ipi-bandlimit/plan.md). NOAA NCEI archive terms.
 
-
-## SADRIA Southern Adriatic click detections
-
-Alexandra Nathalie Constaratas, Draško Holcer, Özlem Özgöbek and Ana Širović (2025), [Replication Data for Acoustic occurrence of deep-diving cetaceans in the southern Adriatic Sea](https://doi.org/10.18710/38HOYX), DataverseNO v1.0, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Credit the deployment, processing and annotation teams in the [article](https://doi.org/10.1111/mms.13204) and [deposit README](https://dataverse.no/api/access/datafile/234037). RenatBogdanov [reported the archive](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8011212523). The [earlier join](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8117332359) inspected aggregate label counts.
-
-ADRIA_JD_01 and 02 are two periods at one station. The SPICE detections and manual labels refer to the same events. TPWS MTT gives detection start times and annot gives time and species codes. Missing labels do not identify negatives. File IDs 206690 and 206691 for annotations, 206689 and 206688 for TPWS. [Pinned SHA-256 values for these annotations and time vectors](https://github.com/eugeneasib/whales2human/blob/b9bde06347a437ac1d841ff81195b156bf1914a6/experiments/adriatic-labels/plan.md). The release does not identify a conversational partner.
