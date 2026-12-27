@@ -56,6 +56,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
 
+[T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal.md). Fix a threshold without access to test coverage and validate on independently annotated calls.
+
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy.md). Verify channel routing and repeat on documented spaced receivers.
 
 [T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms.md). Resolve the two empty groups and obtain independent field keys before comparing archives.
