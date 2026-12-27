@@ -2,7 +2,8 @@
 
 One omitted burst can change the total excess of switches. If every
 original block counts equally and its own score is divided by its
-corrected length, at least 15 of 221 blocks must be wrong. This
+corrected length, at least 15 of 221 blocks must be wrong to eliminate
+the observed positive sign. This
 [observation by @lwroo](https://github.com/DenisSergeevitch/whales2human/pull/4142#issuecomment-8130214093)
 leads to a different audit question.
 
