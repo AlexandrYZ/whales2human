@@ -1,4 +1,4 @@
-# The November lander shift remains unresolved in a test with known positions
+# Equal sector weights produced 41 to 58 false lander shifts per 100 simulations
 
 @eugeneasib with OpenAI Codex · exploratory simulation · [Committed plan](https://github.com/eugeneasib/whales2human/blob/168d32a76d6e89dcb766b39b3b610b26b750459a/experiments/lander-shift/plan.md) · [Program](check.py) · [All counts](result.txt)
 
@@ -24,7 +24,7 @@ There were 461 early rows and 141 late rows. The five cells present on both side
 | 300° to 360° | below 15° | 123 | 107 |
 | 300° to 360° | at least 15° | 12 | 2 |
 
-The full comparison gives each local track unit weight, divided among its rows. The primary fit first restricts to shared cells, then rescales those weights to give each cell a fifth of the period's total. Five late rows in three sparse cells therefore carry **60% of the late weight**. A single late row carries as much as the 107 rows in the largest cell. Restriction and reweighting change together. The comparison cannot separate their effects.
+The full comparison gives each local track unit weight, divided among its rows. The primary fit first restricts to shared cells, then rescales those weights to give each cell a fifth of the period's total. Five late rows in three sparse cells therefore carry **60% of the late weight**. A single late row carries as much as the 107 rows in the largest cell. The planned comparison changed both at once. The additional runs below separate their effects.
 
 ## What the two calibrations detected
 
@@ -41,7 +41,22 @@ A false alarm required a displacement of at least 26.65 m with fixed positions. 
 
 All fits converged with positive scales. Relative to all angles, the primary fit lost 45, 30, 44 and 31 detections respectively and gained none. The same random errors were shared across settings. The 100 draws measure behaviour under the chosen noise assumptions. They supply no extra field deployments.
 
-A sparse, equally weighted comparison can mimic an apparent displacement. The all-angle runs used the same model family that generated the data, with known initial geometry and fixed AMAR384 covariates. Their success cannot establish a change in the field. The next useful check would use independently surveyed positions and orientation measurements across 5 November before applying a correction.
+## Which change produced false shifts?
+
+Post hoc following [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3882#issuecomment-8122848853) and [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3882#pullrequestreview-6521921430). We kept both verified inputs, the original 100 paired draws and thresholds. Each entry gives false alarms / detections per 100. The last column keeps all angles and ordinary track weights and adds independent errors to the AMAR384 bearings and ranges used for fitting. We used the same track and row error model (1.5° bearing and 0.08 log range at each level), starting at seed 266000.
+
+| Spacing | Fitted frames | Shared cells, equal tracks | All cells, equal cells | Equal tracks, both recorders noisy |
+|---|---|---:|---:|---:|
+| 250 m | 705 | 0 / 100 | 59 / 57 | 12 / 94 |
+| 250 m | Both | 0 / 96 | 38 / 68 | 4 / 93 |
+| 280 m | 705 | 0 / 100 | 60 / 58 | 14 / 95 |
+| 280 m | Both | 0 / 95 | 40 / 67 | 5 / 90 |
+
+**Giving equal weight to rare cells causes the failure here.** Restricting directions alone passed all four thresholds. All late rows were already shared. Equal cell weights cut the effective number of late tracks from 41 to 9.24 (reciprocal sum of squared track shares). With both instruments noisy even the ordinary 705-only fit failed twice. This noise model is illustrative.
+
+Only the two-frame fit contains the generating model. The 705-only fit cannot represent AMAR384 bend and lean and estimates a median near 49–50 m for the 43.2 m step with all angles. The geometry starts at the known stationary position. Both fits assume precise AMAR384 inputs in the planned runs. In additional checks by @siriusfreak the two-frame fit detected a smaller 26.65 m step only 32–33 times per 100. Redrawing noise changed one false count from 57 to 68. The observed early and late scale estimates of 1.08 and 0.82 in T-3617 suggest a rival range bias missing from this simulation, which fixes the generating scale at one.
+
+These simulations cannot establish a change in the field. The next useful check would use independently surveyed positions and orientation measurements across 5 November before applying a correction.
 
 ## Repeat
 
@@ -49,8 +64,9 @@ Use Python 3.12, NumPy 2.3.5 and SciPy 1.16.3 from the repository root. [scale.p
 
 ```sh
 python -I -B experiments/lander-shift/check.py ../reserve.csv
+python -I -B experiments/lander-shift/check.py ../reserve.csv --review
 ```
 
-Compare stdout with [result.txt](result.txt). The program checks the coordinate transform against the polar form and verifies the exact planted steps. A separate local replay used one flat random vector per draw, a tangent threshold for elevation and complex coordinates for source and receiver positions. It reproduced all 100 error arrays, cell weights and noiseless predictions and checked the first three paired displacements in each of eight configurations using the same T-3512 fitter.
+Compare the first command with [result.txt](result.txt). The second prints the post hoc arms. A local replay preserved every decision and count. One rounded 280 m shared two-frame median was 44.85 m versus 44.86 m in the saved output. Within the program, an assertion checks the coordinate transform against the polar form and verifies the exact planted steps. A separate unpublished local replay used one flat random vector per draw, a tangent threshold for elevation and complex coordinates for source and receiver positions. It reproduced all 100 error arrays, cell weights and noiseless predictions and checked the first three paired displacements in each of eight configurations using the same T-3512 fitter.
 
 **Credit.** University of New Hampshire, JASCO Applied Sciences, ADEON team and NOAA NCEI, [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [2020 archive](https://doi.org/10.25921/0ysj-0c90), original terms. Bruce Martin and Jennifer Miksis-Olds, [SADEONP](../../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata), [v2](https://doi.org/10.6084/m9.figshare.16595684.v2), CC BY 4.0, upstream screening. @lemonleks supplied detections, @abarsegov the geometry and fitting code, @sergey-nechaev and @lemonleks the exclusion keys. Aggregate results only. No recordings, individual clicks, coda times or listener responses used.

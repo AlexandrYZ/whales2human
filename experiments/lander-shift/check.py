@@ -106,11 +106,11 @@ def parameters(length, late, move):
     return np.r_[vector, 0., psi, 1., .9, 1.1, .4, .8, 1.2, -1.2, .1, -.8, 1.1, -.4]
 
 
-def errors(t):
+def errors(t, seed=166000):
     n, nt, npair = len(t.a), t.track.max()+1, t.pair.max()+1
     out = []
     for i in range(N):
-        normal = np.random.default_rng(166000+i).standard_normal
+        normal = np.random.default_rng(seed+i).standard_normal
         a = 1.5*(normal(nt)[t.track]+normal(n))
         factor = np.exp(.08*(normal(nt)[t.track]+normal(n)))
         dt = .003*normal(n)+.3*normal(npair)[t.pair]
@@ -141,7 +141,7 @@ def estimate(model, x0, subset):
     return position(fit.x)
 
 
-def experiment(t, noise, mask, balance, length, model):
+def experiment(t, noise, mask, balance, length, model, noise384=None):
     estimates = []
     for late, step in [(False, False), (True, False), (True, True)]:
         take = mask & (t.late == late)
@@ -151,7 +151,10 @@ def experiment(t, noise, mask, balance, length, model):
         x0 = parameters(length, late, False)[:15 if model == PARENT.HOW else 9]
         x0[5:] = 0
         points = []
-        for da, factor, offset in noise[:, :, take]:
+        for i, (da, factor, offset) in enumerate(noise[:, :, take]):
+            if noise384 is not None:
+                panel.a1 = t.a[take] + noise384[i, 0, take]
+                panel.r1 = t.r[take] * noise384[i, 1, take]
             panel.a2, panel.r2, panel.dt = a+da, r*factor, dt+offset
             points.append(estimate(model, x0, panel))
         estimates.append(np.array(points))
@@ -201,7 +204,34 @@ def main(path):
         print("screen result", "passes" if passed else "unresolved")
 
 
+def review(path):
+    """Post hoc. Separate weighting from support and perturb the measured side."""
+    t = read(path)
+    draws = errors(t)
+    extra = errors(t, 266000)
+    full, shared = coverage(t, 0)
+    print("late tracks, effective tracks, largest row share")
+    for balance in (False, True):
+        mask = shared & t.late
+        w = subset(t, mask, balance).w
+        w /= w.sum()
+        shares = np.bincount(t.track[mask], weights=w)
+        print(balance, np.count_nonzero(shares), round(1 / (shares @ shares), 2), w.max())
+    for length in (250, 280):
+        for name, model in zip(("single", "both"), MODELS):
+            for label, mask, balance, noise384 in [
+                ("shared-equal-tracks", shared, False, None),
+                ("all-equal-cells", full, True, None),
+                ("both-noisy-equal-tracks", full, False, extra),
+            ]:
+                print(length, name, label)
+                describe(experiment(t, draws, mask, balance, length, model, noise384))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("run with assertions enabled")
-    main(Path(sys.argv[1]))
+    if sys.argv[2:] == ["--review"]:
+        review(Path(sys.argv[1]))
+    else:
+        main(Path(sys.argv[1]))
