@@ -142,7 +142,7 @@ No count and no drift of 2024 has been seen. One more check without a vote, made
 - The same is given for each place of 2024. **If the correlation is clearly above 0 at a place** (whole dates drawn again, 2.5% end above 0), the text says that there the picture moves, and the score is given also without that place.
 - It does not see a turn or a bend that goes on evenly for ten minutes. For that there are the compasses and the whales on opposite sides.
 
-## Added 17:35 UTC, after 8 of the 52 weeks
+## Added 17:33 UTC, after 8 of the 52 weeks
 
 Seen so far are counts only: 261 tracks in 160 recordings, 8 runs of dates with pairs, 75 pairs of 47 whales, 55 of them in one run. No drift.
 
