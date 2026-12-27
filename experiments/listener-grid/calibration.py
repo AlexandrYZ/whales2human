@@ -37,6 +37,7 @@ def agreement(f, t, az, rows):
     # Number nearby, same signed change when nearby, exact centre,
     # and exact centre with all activity bits reproduced.
     result = np.zeros(4, int)
+    bits = np.full(f.printed.shape[:2], -1)  # -1 missing, 0 different, 1 identical
     for i, members in regroup(t, az, 0, UNIT):
         for j in np.flatnonzero(distance(f.original, i, 1) <= 6):
             hist = np.bincount((t[members]/5).astype(int), minlength=f.starts.max()+12)
@@ -45,12 +46,26 @@ def agreement(f, t, az, rows):
                 active = hist[sl] >= 2
                 change = int(active[12:].sum()) - int(active[:12].sum())
                 same = i == f.original[j]
+                assert bits[j, k] == -1
+                bits[j, k] = np.array_equal(active, rows[j][sl])
                 result += [1, change == f.printed[j, k, 1] - f.printed[j, k, 0],
-                           same, same and np.array_equal(active, rows[j][sl])]
-    return result
+                           same, same and bits[j, k]]
+    return result, bits.ravel()
 
 
-def convert(files, folder, lander, counts):
+def compare_bits(pairs):
+    week, a, b = np.array(pairs).T
+    print("nearby activity bits without requiring the same centre")
+    for label, keep in [("all", week > 0), ("both found", (a >= 0) & (b >= 0))]:
+        old, new = (a[keep] == 1).astype(int), (b[keep] == 1).astype(int)
+        diff = new - old
+        gain = np.array([diff[week[keep] == w].sum() for w in np.unique(week[keep])])
+        print(label, "cases and equal old/new", len(diff), old.sum(), new.sum())
+        for name, x in [("cases", diff), ("weeks", gain)]:
+            print(name, "gain loss tie", (x > 0).sum(), (x < 0).sum(), (x == 0).sum())
+
+
+def convert(files, folder, lander, counts, pairs):
     year = files[0].year
     matrix, up = array(year, lander)
     a, b = AXES[year]
@@ -69,8 +84,12 @@ def convert(files, folder, lander, counts):
         for i, j in product(range(2), repeat=2):
             az = angles[i]
             ok = gates[j] & (distance(az[:, None], f.callers, 1) > 15).all(1)
-            counts[i, j] += agreement(f, t[ok], az[ok], old[f.stamp])
+            row, bits = agreement(f, t[ok], az[ok], old[f.stamp])
+            counts[i, j] += row
+            if (i, j) == (0, 0):
+                initial = bits
             if (i, j) == (1, 1):
+                pairs.extend((f.week, a, b) for a, b in zip(initial, bits))
                 yield f, t[ok], az[ok]
 
 
@@ -107,15 +126,16 @@ def main(folder, audio):
         assert hashlib.sha256(data).hexdigest() == sha
     slow = detector()
     counts = np.zeros((2, 2, 4), int)
-    panels, by_year = [], []
+    panels, by_year, pairs = [], [], []
     for year in AXES:
         files = calendar(year)
-        data = list(convert(files, folder, slow.lander, counts))
+        data = list(convert(files, folder, slow.lander, counts, pairs))
         by_year.append(data)
         panels.append(scan(files, folder, UNIT, False, True, reader=lambda *_: data))
     print("change angles / length, nearby, same signed change, exact centre, also all bits")
     for i, j in product(range(2), repeat=2):
         print(i, j, *counts[i, j])
+    compare_bits(pairs)
     report("transformed", panels, UNIT)
     old = {f.stamp: list(map(tuple, cases)) for f, _, _, cases in selected(folder)}
     for data in by_year:
