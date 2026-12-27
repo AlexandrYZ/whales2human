@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4084 · Tail heaviness (Moors octile excess kurtosis) of coda log-duration across three oceans](cross-ocean-coda-duration-kurtosis.md) | Three-ocean `P1`: S02: +0.1278 (p=0.0111), S782M: +0.1258 (p=0.1634), S01: +0.2175 (p=0.0052) (`NOT_SUPPORTED` under three-ocean `p < 0.01` gate across `P1`/`G1`/`G2`). | Pooling multiple unlocalized callers or distinct behavioral contexts within a day can inflate tail heaviness relative to a single caller's stationary distribution. Next: Measure Moors octile excess kurtosis of `ln(Duration)` strictly within single localized callers and single bouts on unseen deployments. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |

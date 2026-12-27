@@ -6654,3 +6654,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
+
+2026-12-27 · @kviz781 · [#4084](https://github.com/DenisSergeevitch/whales2human/pull/4084) · No discovery changed and the progress bar is unchanged. [T-4084 · Tail heaviness (Moors octile excess kurtosis) of coda log-duration across three oceans](theories/failed/cross-ocean-coda-duration-kurtosis.md): `NOT_SUPPORTED` (S02: +0.1278 (p=0.0111), S782M: +0.1258 (p=0.1634), S01: +0.2175 (p=0.0052); stdlib `check.py` max diff `4.163e-17`). Reused `S02`/`S782M`/`S01`/`S19A`; Stage 2, zero listener claim.

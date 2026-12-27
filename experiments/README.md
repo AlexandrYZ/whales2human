@@ -64349,3 +64349,15 @@ selected donors with Euclidean distances, fitted training slopes by
 summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
+
+### T-4084 · Tail heaviness (Moors octile excess kurtosis) of coda log-duration across three oceans
+
+[Result](../theories/failed/cross-ocean-coda-duration-kurtosis.md) · [plan](cross-ocean-coda-duration-kurtosis/plan.md) · [scorer](cross-ocean-coda-duration-kurtosis/score.py) · [independent stdlib check](cross-ocean-coda-duration-kurtosis/check.py). Reuses pinned `S02`, `S782M` (`clean`), `S01` (`utf-8-sig`), and overlapping `S19A` outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/cross-ocean-coda-duration-kurtosis/score.py --self-test
+python3 -I experiments/cross-ocean-coda-duration-kurtosis/score.py --data-dir "$D" --json-out "$D/t4084.json"
+python3 -I experiments/cross-ocean-coda-duration-kurtosis/check.py --data-dir "$D" --score-json "$D/t4084.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=4.163e-17`.
