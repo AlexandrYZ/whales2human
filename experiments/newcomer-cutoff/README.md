@@ -134,33 +134,11 @@ Their bearing must be separated from the newcomer's **fitted first
 also uses later information. These conditions define a retrospective
 sample. They would not be known at a first-click deadline.
 
-## Would a few audio files settle this?
+## What an exact replay requires
 
-**No download.** The [size ledger](volume.txt) joins all 147
-distinct development and test recording starts uniquely to the
-[T-1523 catalogue](../dive-starts/recordings.csv) by recorder,
-date and printed hour since 2018-01-01 UTC. The figures count
-compressed bytes once per archive object, including all four
-separate channels in the first season. Checksums in that ledger
-identify the inputs. We did not verify the sound itself.
-
-| Target recordings only | Newcomers | Starts | FLAC objects | Bytes |
-|---|---:|---:|---:|---:|
-| Published test | 120 | 77 | 185 | 2,565,877,553 |
-| Matched test | 68 | 40 | 112 | 1,691,971,979 |
-| Matched, 9–11 September run | 41 | 19 | 76 | 1,000,886,008 |
-| Matched outside that run | 27 | 21 | 36 | 691,085,971 |
-| Matched on 6 July 2020 alone | 6 | 6 | 6 | 141,626,542 |
-
-The last row is a **post hoc logistics example**. That date has
-the most paired cases outside the September run. The first paired
-date of each contributing test deployment together costs
-645,435,135 bytes. These sizes omit wider calibration. The
-[deployment fit](../adeon/scan.py#L151-L174) uses detection
-tables across recordings and refines the vertical twice. As a
-reference, the scan inventory for ble705 alone lists 1,784 starts
-and 38.05 GB. This is neither a minimum cost nor a guarantee of
-exact reconstruction. The published [calibration file](../adeon/calibration.json)
+The [deployment fit](../adeon/scan.py#L151-L174) uses detection
+tables across recordings and refines the vertical twice.
+The published [calibration file](../adeon/calibration.json)
 is documented for [a different calculation](../adeon/far.py#L44-L52)
 using a horizon plane. We could not verify its equivalence to the
 scan fit. The development recorder ble384 also used [dated
@@ -169,7 +147,7 @@ verticals](../adeon/lander-moved.md#L166).
 The [minute project export](../whale-minutes/tables.py#L136-L158)
 rounds angles and carries an echo flag. It cannot supply the
 original unrounded direct-to-echo correspondence, raw delays,
-and track masks. Rebuilding tracks from six files with another
+and track masks. Rebuilding tracks with another
 calibration would mix changes in membership with changes in
 smoothing. The exact comparison requires these steps.
 
@@ -190,40 +168,6 @@ smoothing. The exact comparison requires these steps.
    fixed in advance, and eligibility independent of later survival
    and B's future bearing. A conditional refit cannot establish it.
 
-## How large a change would matter?
-
-This [post hoc calculation](size-plan.md) asks about the point
-estimates only. Keep the newcomers, their velocities, the fitted
-coefficient and all eligibility decisions fixed. Let each estimated
-common hunter velocity move independently, even in a direction
-chosen from B's outcome. Measure the change by the root mean square
-over the two components of affected forecasts, with the same
-newcomer weights as for the squared error. The unit is m/s of
-hunter velocity before applying the coefficient.
-
-| Which estimates can change | Cases | Minimum to zero the slope | Minimum to lose the savings |
-|---|---:|---:|---:|
-| All original | 120 | 0.159 | 0.110 |
-| September run only | 50 | 0.374 | 0.243 |
-| Outside September run only | 70 | 0.280 | 0.193 |
-| 6 July 2020 only | 11 | 2.256 | 1.072 |
-| All paired, both windows pooled | 68 | 0.192 | 0.137 |
-| 6 July only within that paired sample | 6 | 4.276 | 1.548 |
-
-Each column describes a different worst direction. For the original
-120, a change of less than 0.110 m/s in this norm cannot erase the
-point saving under those assumptions. A change of that size need
-not be attainable by filtering or have the adverse direction.
-The [full bounds](size.txt) do not estimate the real correction
-or protect its rotation p-value. The synthetic examples above are
-single-track speeds, on a different scale. A partial replay can
-measure a change locally but cannot certify the unaudited dates.
-
-[One calculation](size.py) constructs the limiting changes and
-checks the score at 99% and 100% of each. A [second](size_check.py)
-uses local coordinates, an augmented least squares fit and
-bisection. All 16 bounds agree to eight decimals.
-
 ## Reproduce
 
 Python 3.12.16 and NumPy 2.3.5 from the repository root, one BLAS
@@ -238,9 +182,6 @@ export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -IB experiments/newcomer-cutoff/compare.py
 python3 -IB experiments/newcomer-cutoff/check.py
 python3 -IB experiments/newcomer-cutoff/same_past.py
-python3 -IB experiments/newcomer-cutoff/volume.py
-python3 -IB experiments/newcomer-cutoff/size.py
-python3 -IB experiments/newcomer-cutoff/size_check.py
 ```
 
 Codex wrote the paired analysis. A separate agent independently
@@ -248,4 +189,4 @@ implemented the [check](check.py) from the plan before seeing
 the new results. Counts, slopes, fixed savings, rotations and
 intervals agree to rounding. The [mechanism check](same_past.py)
 isolates reviewed functions in three pinned source files without
-loading saved tracks. [Volume](volume.py) needs no audio access.
+loading saved tracks.

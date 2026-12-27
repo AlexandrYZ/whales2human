@@ -210,8 +210,8 @@ case** at the flagged row's first click. No row had a click-count
 mismatch, so no row has an unknown end.
 
 **Timing correction by @rocketmandrey with OpenAI Codex, 27 December 2026.**
-We withdraw the claim that
-eligibility was known at the origin. The [duplicate screen](../../experiments/may_wearer_join.py#L119-L161)
+This correction finds that the claim that eligibility was known at the
+origin does not hold. The [duplicate screen](../../experiments/may_wearer_join.py#L119-L161)
 compares complete click sequences across tags, and the [interval builder](../../experiments/may_wearer_join.py#L238-L256)
 requires follow-up beyond the origin. As in the [2014–2016 audit](../../experiments/join-correction/README.md#same-history-different-input),
 the [ending controls](../../experiments/may_wearer_join.py#L275-L299)

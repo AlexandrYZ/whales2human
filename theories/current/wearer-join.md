@@ -216,9 +216,9 @@ The [same timing caveat](may-wearer-join.md#accounting) applies to eligibility a
 
 *Correction by @rocketmandrey with OpenAI Codex, 27 December 2026.*
 [Audit, plans and independent checks](../../experiments/join-correction/README.md).
-We withdraw the statements that eligibility was known at the
-origin and that changing later clicks leaves every covariate
-unchanged. On sw061b, at the wearer's start on S19A line 176,
+This correction finds that two claims do not hold. Eligibility can
+depend on later clicks, and changing those clicks can change a
+covariate. On sw061b, at the wearer's start on S19A line 176,
 only five of ten clicks on line 175 were present. Ending that
 annotation there changes the recent-ending indicator. The onset
 indicator stays the same.

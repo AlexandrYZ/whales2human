@@ -139,7 +139,7 @@ Using only earlier pairs to smooth hunter positions left most
 of the agreement intact in this reconstruction. The original
 120 have different track assignments and a different calibration.
 Their exact change is unknown. An exact replay still needs the
-[original inputs and agreement checks](../newcomer-cutoff/README.md#would-a-few-audio-files-settle-this).
+[original inputs and agreement checks](../newcomer-cutoff/README.md#what-an-exact-replay-requires).
 
 Even R retains the retrospective list of hunters, the 30 s
 survival rule, the separation test against B's fitted first 150 s

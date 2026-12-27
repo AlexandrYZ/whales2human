@@ -140,7 +140,7 @@ entirely above zero with every run deletion positive, symmetrically
 for early. Treat all else as unresolved. These new guards are
 exploratory, with no reclassification of the original planned test.
 
-## Separate mechanism and feasibility checks
+## Separate mechanism check
 
 Build a synthetic same-past example through the published centred
 angle filter and movement fit. Hold eligibility, range, times and
@@ -148,29 +148,8 @@ all earlier clicks fixed. Change only later angles and check whether
 the printed pre-cutoff velocity changes. A changed result contradicts
 a universal guarantee, without counting affected real rows.
 
-Before any acquisition, map the printed recording hours to unique
-station and recorder starts by the [reader](../adeon/heading.py#L64-L78),
-hours since 2018-01-01 UTC rounded to four decimals. Sum sizes of
-all channels once per recording from [T-1523](../dive-starts/recordings.csv)
-SHA-256 `a9a69d44b38319fc5532dfd813c3f4357f77772ec9bd398707ddb0f8aafe69af`.
-Report missing or ambiguous links. Estimate bytes for paired test
-dates, the busiest cluster and other dates separately. Distinguish
-raw audio from the intermediate detections, calibration, echo
-arrivals, track identities and choices needed to hold the cohort
-fixed. Do not download. State what a prefix-only refit could
-resolve given the actually available inputs. Verify key scores
-in a second implementation from the table before reporting.
-
-### After scoring · scope of the audio estimate
-
-The first estimate at `6d749b578` covers the recordings containing
-the targets. [scan.py](../adeon/scan.py#L151-L174) fits the array
-using detections from across a deployment. Before estimating the
-additional cost, sum the size of all entries per contributing
-deployment in the same T-1523 manifest. Use this only as a reference
-budget for replaying the listed scan, not as proof that these were
-the exact calibration inputs or that every listed file is needed.
-As an illustration of a smaller check, compare the first paired
-test date of each contributing deployment and the test date with
-most paired newcomers outside the September run, breaking ties
-by earliest date. No new scores or downloads.
+Distinguish raw audio from the intermediate detections, calibration,
+echo arrivals, track identities and choices needed to hold the cohort
+fixed. Do not download. State what a prefix-only refit could resolve
+given the actually available inputs. Verify key scores in a second
+implementation from the table before reporting.
