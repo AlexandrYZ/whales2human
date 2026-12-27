@@ -4,9 +4,11 @@
 
 Given a precomputed click spectrum, does a peak rule recover the released letter before later spectra arrive? Require no revisions, at least 95% equal-date agreement on nonterminal positions and a lower interior error than repeating the preceding letter after every date omission.
 
-**Later spectra revised none of 6,456 letters. The rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition.**
+**Later spectra revised none of 6,456 letters. The planned rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition.**
 
 Use 1,236 complete codas on 14 Dominica dates. An artificial shared maximum changed 116 letters. The replay cannot establish real-time availability or transfer to Galápagos. The input is already spectral power. The reported waveform window extends roughly 1.5 ms beyond the click peak. Timing of detection and extraction remains unverified.
+
+**After review.** The planned rule retained 98.24% nonterminal agreement. Post hoc, six bins instead of seven corrected all 120 disagreements with zero new errors across 6,456 released spectra. Real-time availability remains untested.
 
 **Next check**
 

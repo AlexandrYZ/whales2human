@@ -17,7 +17,20 @@ We truncated each coda after each successive spectrum, before calculating a heig
 | Interior, current spectrum | 77/3,984 | 1.93% | 1.64% |
 | Interior, repeat previous released letter | 344/3,984 | 8.63% | 9.34% |
 
-Interior positions exclude both endpoints, so the repeat rule has an earlier letter to use. Its equal-date error exceeded the spectral rule's by 7.69 percentage points and by 7.09 to 8.29 after dropping each date in turn. The planned conditions passed. We made no adjustments to explain the remaining 120 differences. Peak selection conventions or differences between exports could matter.
+Interior positions exclude both endpoints, so the repeat rule has an earlier letter to use. Its equal-date error exceeded the spectral rule's by 7.69 percentage points and by 7.09 to 8.29 after dropping each date in turn. The planned conditions passed. The primary result above uses the original threshold throughout.
+
+## What accounts for the 120 differences?
+
+After scoring, [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3900#issuecomment-8122851083) noticed that some released endpoint peaks are only six bins apart. The spectrum grid advances by 234.375 Hz. Passing 1,500 / 234.375 = 6.4 to SciPy requires integer indices at least seven bins apart (1,640.625 Hz). We reran the same 1,236 codas with a minimum distance of six bins (1,406.25 Hz), keeping the frequency band and peak heights unchanged.
+
+| Position | Spectra | Planned errors | Six-bin errors |
+|---|---:|---:|---:|
+| First | 1,236 | 27 | 0 |
+| Interior | 3,984 | 77 | 0 |
+| Final | 1,236 | 16 | 0 |
+| Total | 6,456 | 120 | 0 |
+
+**The six-bin rule matched all 6,456 exported letters, correcting all 120 disagreements without introducing any new ones.** A separate local calculation using decimal power values, the strongest eligible local maximum and the distance to other qualifying peaks reproduced both error totals. The six-bin check was chosen after seeing discrepancies on the same export. Agreement cannot establish which implementation the authors used, performance on fresh recordings, online timing or meaning.
 
 **What would a dependence on later clicks look like?** In an artificial control we used the largest in-band value over the available coda to set the threshold for every click. Of 6,456 initial letters, 116 changed by the end. Of those, 68 settled one click later, 24 after two, 16 after three, six after four, one after five and one after eight. This is a deliberately introduced dependence. We have no evidence that the authors used this shared maximum.
 
@@ -41,6 +54,7 @@ curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relation
 curl -fsSL https://osf.io/download/eqvt5/ -o "$d/clickspec.csv"
 python -I -B experiments/early-spectrum/check.py "$d" > "$d/replay.txt"
 diff -u experiments/early-spectrum/result.txt "$d/replay.txt"
+python -I -B experiments/early-spectrum/check.py "$d" --review
 ```
 
 [The script](check.py) checks all four hashes. A separate local verification joined from the tag table, found local maxima with decimal arithmetic, applied the frequency separation in descending peak order and scanned each suffix for stability. It reproduced the classifications, delays and omitted-date gains with and without second views. Codex prepared the protocol, code, checks and report.

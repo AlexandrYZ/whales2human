@@ -96,8 +96,8 @@ def select(tables, restore):
     return result
 
 
-def letter(power, high):
-    idx = find_peaks(power, height=0.25*high, distance=DISTANCE)[0]
+def letter(power, high, distance=DISTANCE):
+    idx = find_peaks(power, height=0.25*high, distance=distance)[0]
     return "i" if len(idx) >= 2 else "a"
 
 
@@ -184,5 +184,33 @@ def main(folder):
                 decision(tables)
 
 
+def review(folder):
+    """Same primary rows. Keep the published distance and add a six-bin sensitivity."""
+    codas = select(load(folder), False)
+    counts = defaultdict(Counter)
+    day_errors = defaultdict(Counter)
+    for date, _, labels, power in codas:
+        for j, (row, expected) in enumerate(zip(power[:, BAND], labels)):
+            high = row.max()
+            fixed, six = letter(row, high), letter(row, high, 6)
+            if j < len(labels)-1:
+                day_errors[date].update(n=1, fixed=int(fixed != expected), six=int(six != expected))
+            where = "first" if j == 0 else "last" if j == len(labels)-1 else "middle"
+            for key in ("all", where):
+                counts[key].update(n=1, fixed=int(fixed != expected), six=int(six != expected),
+                                   stay=int(fixed != expected and six != expected),
+                                   new=int(fixed == expected and six != expected))
+    print("position n planned_errors six_errors still_wrong newly_wrong")
+    for key in ("first", "middle", "last", "all"):
+        c = counts[key]
+        assert c["six"] == c["stay"] + c["new"]
+        print(key, *(c[x] for x in ("n", "fixed", "six", "stay", "new")))
+    print("equal-date nonterminal errors (%)", *(f"{100*float(avg(day_errors, k)):.5f}"
+                                                  for k in ("fixed", "six")))
+
+
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    if sys.argv[2:] == ["--review"]:
+        review(Path(sys.argv[1]))
+    else:
+        main(Path(sys.argv[1]))
