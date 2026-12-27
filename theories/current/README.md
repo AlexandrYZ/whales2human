@@ -67,6 +67,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit.md). Use independently assigned sources and run detection separately at both rates.
 
+[T-3590 · A common prey layer improves prediction between independent simulated hunters](prey-layer-control.md). Test real paired encounters with an independent measure of the prey field.
+
 [T-3554 · A shared frequency sweep fools the pooled copy test](short-copy-power.md). Preserve the shared frequency trajectory and rotate only the residuals.
 
 [T-3553 · Perfect echo matching still leaves most simulated lengths ambiguous](echo-transfer.md). Combine independent bearings with verified direct and reflected arrivals.
