@@ -47,25 +47,47 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy.md). Verify channel routing and repeat on documented spaced receivers.
 
+[T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms.md). Resolve the two empty groups and obtain independent field keys before comparing archives.
+
 [T-3564 · Moderate masking fell short of the observed duration gap](noise-shortening.md). Repeat with measured field noise and blind annotation of whole trains.
+
+[T-3585 · Counting isolated sounds before hunting trains can change the sign](isolated-start.md). Test isolated sounds with independently resolved tracks and orientation.
 
 [T-3562 · A timing cutoff separates every constructed archive label before listening](coda-transfer.md). Obtain independently labeled examples of both classes on one device within each archive.
 
+[T-3586 · Counting within-event gaps as pauses can reverse a planted effect](pause-bias.md). Separate adjustment gaps from the event definition and verify detection coverage before fitting.
+
 [T-3561 · Eight usable joint file pairs yield no eligible short run for confirmation](dual-confirm.md). Check the second-recorder procedure on independently labeled events with measured visibility.
+
+[T-3588 · Similar bearings leave large uncertainty in horizontal range](bearing-neighbors.md). Test synchronous localizations during a slow-click series with calibrated timing.
 
 [T-3560 · None of 17 shortlisted minutes clears the gain seen for a single reflected source](two-path-audit.md). Seek independent path labels or a calibrated third perspective before assigning sources.
 
+[T-3589 · The second channel adds no midpoint hits in ten gaps left quiet on the first](missed-alternates.md). Validate weak-click sensitivity on independently marked intervals before interpreting long gaps.
+
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit.md). Use independently assigned sources and run detection separately at both rates.
+
+[T-3590 · A common prey layer improves prediction between independent simulated hunters](prey-layer-control.md). Test real paired encounters with an independent measure of the prey field.
 
 [T-3554 · A shared frequency sweep fools the pooled copy test](short-copy-power.md). Preserve the shared frequency trajectory and rotate only the residuals.
 
+[T-3596 · Overlapping Norwegian tags leave just seven distant minutes with two eligible trains](norway-overlap.md). Verify clocks and obtain matched near and far intervals across independent pairs.
+
 [T-3553 · Perfect echo matching still leaves most simulated lengths ambiguous](echo-transfer.md). Combine independent bearings with verified direct and reflected arrivals.
+
+[T-3598 · A fitted delay cannot reliably assign competing click lists to tags](tag-motion-clicks.md). Repeat with independent source labels and new encounters.
 
 [T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo.md). Seek independent direct and reflected arrival labels before range inference.
 
+[T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
+
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound.md). Pair the direction and timing at each arrival and independently constrain its range.
 
+[T-3600 · A range rule overpredicts preserved intervals on hidden array channels](audible-listeners.md). Calibrate channels and test verified codas over new paths before counting listeners.
+
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict.md). Bound how much path curvature or changed direction estimates could explain.
+
+[T-3601 · Seventeen fresh dates would be too few in four simulated response tests](encounter-power.md). Verify independent encounter coverage and rerun the design with measured error rates before any confirmatory test.
 
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation.md). Measure clock and directional errors on one continuous track before choosing between lengths.
 
@@ -723,6 +745,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T02 · Three-role order](three-role-order.md) | Test repeated order against individual pace with three independent caller tracks and complete annotation. |
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
 | [T-3047 · When a third number appears](third-entry.md) | Identify both partners on the same exchanges. Only two first appearances on FORK were strictly third and both came during its own call. [One four-second score depends on call boundaries](third-entry.md#could-the-same-clicks-count-as-another-start) on a different tag. |
+| [T-3584 · Can a boundary change both sides?](coupled-labels.md) · @weals-theater [#3584](https://github.com/DenisSergeevitch/whales2human/pull/3584) | Two labels change on different cues. Requiring three clicks per new piece keeps the sign under any wearer splits. Test blind boundaries. |
 | [T02 · A third coda after two near starts](third-coda.md) | Seek a verified third caller, both direct arrivals and comparable opportunities for its next coda. The count contrast reversed on the one date with returns under both timings. |
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
 | [T02 · Pooled clicks](click-restart.md) · @ivan-magda [#3159](https://github.com/DenisSergeevitch/whales2human/pull/3159) | A gap rule kept the marked-start gain. All nine disagreements at actual returns came on one day. Check new voices entering over ongoing clicks with synchronized tags. |
@@ -897,7 +920,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-2817 · What tells a sperm whale's own next move?](own-move-summary.md) | Start here before you test if a sound foretells a move: 148 pages on one. What the whale's own depth, motion, clicks, earlier dives and the clock already tell about 13 kinds of moves, three simple rivals that a cue has to beat, and one yardstick for the forecasts of different pages. No new result. |
 | [T-916 · First gaps and acceleration](step-radius.md) | The 1.25% timing gain remains uncertain. Test new dates with assigned sources and synchronized tags. The ratio alone has no unique interpretation. |
 | [T02 · First mark from earlier calls](first-mark-history.md) | Which of two parallel peak sequences agrees with an independent direct arrival? |
-| [T-921 · Alternate tags and acceleration](motion-context.md) | The first gap improved error 0.28% across six alternate dates. Three other forecasts lost. Seek new dates and flexible span controls. |
+| [T-921 · Alternate tags and acceleration](motion-context.md) | Retired in [#3595](../../experiments/first-gap-correction/README.md). On alternate tags the first gap loses to history under revised posture. |
 | [T-922 · Neighboring voices](role-history.md) | Training medians beat three forecasts after every date omission. Seek assigned roles and additional events for the five sparse tests. |
 | [T-929 · Catch-up](catch-up.md) | Exploratory, on reused recordings: after another whale's coda ends, the wearer's starts dip for 2 s, then exceed its own rhythm 3–4 s after the end. Whether the withheld starts return, and who sets the timing, is unresolved. Freeze the rule for new tags, and test whether the restart is timed from the coda's end or its start. |
 | [T-138 · Where the reply gap starts](reply-gap-anchor.md) | A shortage, then an excess at 2.5–3.5 s, held in the pooled data on three other dates. Without two disputed sheets one date shows no excess. Independently assigned callers on new dates could show which voice follows. |
@@ -905,7 +928,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-2970 · Do listener tests pass more often than luck?](more-than-luck.md) | By p alone yes: 12 of 69 planned tests, luck gives 2.6. Only 5 met their whole rule, which is not shown to be more than luck. None held up as hearing, and leads about a coda or a buzz passed 0 of 5 tests on new recordings. Set your own pass beside this count. |
 | [T-934 · Paired forecast limits](paired-gates.md) | Measure whether two frozen forecasts differ enough on new encounters before revealing answers. |
 | [T-935 · Role history and horizon](role-horizon.md) | Three spectral forecasts lose to zero change. Seek new dates with consecutive pulse triples and more label events for the five open tests. |
-| [T-936 · Gap position and acceleration](motion-transfer-test.md) | The first gap beat unordered timing on only one of two omitted dates. Add new dates with synchronized motion and identified roles. |
+| [T-936 · Gap position and acceleration](motion-transfer-test.md) | Retired in [#3595](../../experiments/first-gap-correction/README.md). The first gap loses to unordered timing under revised posture. The separate May panel remains too small. |
 | [T-946 · Other numbered roles](role-transfer.md) | Pooling additional roles makes two forecasts testable and both lose to constants. Seek independent dates for the five sparse role 2 forecasts. |
 | [T-949 · Catch-up forecast](catch-up-forecast.md) | The catch-up shape gained only +0.003 nats per start on held-out dates (weak or mixed; exploratory). Within activity clusters −0.0007, a sign set by one tag-date. Freeze the score for new tags with same-cluster risk sets co-primary. |
 | [T-961 · Local contrasts](local-contrasts.md) | None of seven forecasts allows both cue and outcome to differ within the same recording on five dates without row reuse. Seek independent recordings with repeated opportunities. |
