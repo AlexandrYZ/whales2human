@@ -160,3 +160,16 @@ Python 3.12 with NumPy and SciPy. No manual scoring steps.
 ## What this cannot show
 
 That the third whale heard the coda. That Focal names the animal. A word or a translation. A causal effect of the sound. Independence from earlier uses of these three dates. A confirmation of #4057 or #4219. Silence of 061a, 061c or 090c.
+
+## Dated notes before scoring
+
+27 December 2026, after the plan commit and before any listener depth change of this study. Rules settled while writing the programs:
+
+- Helper clocks used only for the double-credit drop, copied from [unanswered_turn.py](../unanswered_turn.py): `t_078a = t_078c + 2466.838` and `t_090a = t_090b + 1449.715`. The 078a/078b and 078b/078c clocks already in the table then agree with 078a/c to 0.004 s.
+- Focal caller: `Focal` equals `1`, `1.0`, `"1"` or `"1.0"`.
+- A record starts at 0. A record ends at `(n − 1) / fs` of the repaired file.
+- Overlap on the listener clock: latest of the two wear starts and the two record starts, earliest of the two wear ends and the two record ends, after mapping the caller window onto the listener clock. The circular shift is drawn on the caller clock over that same overlap mapped back. Only wearer Focal rows of the caller whose start lies inside that caller-clock overlap are moved. Start and Duration move together. Each direction draws one shift uniform in `[0, overlap length)` from one NumPy Generator seeded `20261227`, directions in the order 061b→061a, 061b→061c, 078a→078b, 078c→078b, 090a→090c, 090b→090c.
+- If no cue is scored, the primary statistic and the shift p are undefined and the verdict is inconclusive. The 999 shifts still run only when the observed scored set is non-empty.
+- A shift that scores no cue is counted as not ≥ the observed statistic. The output reports how many such shifts occurred.
+- Wear remains half-open: `on_whale_s ≤ t < off_whale_s`.
+- Clock check moves only the six listener mappings in the table, each by its own bound.
