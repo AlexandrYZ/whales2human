@@ -190,3 +190,4 @@ What comes back now scatters between places by 6.2 dB (4.8 before), between hydr
 
 - **The control at 14.5 to 19 ms** was to be a window in which the ground can no longer answer. With a hydrophone at 14.5 m it can answer there, up to 19.3 ms. So [beside_rules.py](beside_rules.py) takes this control only from whales whose first return comes before 12 ms.
 - **[more.py](more.py)** writes the lists for the page: every place with its range, the scatter in its parts, every recording far from its place. It has no vote.
+- **Added 10:39 UTC (126 read):** [sonar.py](sonar.py) now writes the strength of the ground within 100 m and within 500 m of the recorder as well, because the spot of a recorder is known to 100 or 200 m only. They have no vote. Rule 2 takes 250 m, and there the program gives the same numbers as before on the made-up files. No sonar file has been opened.

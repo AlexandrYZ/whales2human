@@ -2,7 +2,7 @@
 """The judge of rule 2: how strongly the ground answers a ship's sonar at each place.
 
     python3 sonar.py judge.csv recorders.csv FOLDER > sonar_files.csv        reads (and fetches, if they are not in FOLDER yet) the files that judge.csv lists. Nothing but Python's own library is needed
-    python3 sonar.py places sonar_files.csv > sonar.csv        one strength a place
+    python3 sonar.py places sonar_files.csv [250] > sonar.csv        one strength a place
 
 A multibeam sonar sends a fan of sound across the ship's way and stores for each beam where it met the ground and how strong the answer was (here at 30 kHz: EM300 of the Hi'ialakai, EM302 of the Okeanos Explorer).
 The files are in the Generic Sensor Format (GSF, .mb121). Of each ping we take the position, the heading, and of each beam depth, distance across and along the ship's way and the strength (mean amplitude, in dB, as the sonar stored it).
@@ -11,11 +11,12 @@ The files are in the Generic Sensor Format (GSF, .mb121). Of each ping we take t
 3. By Lambert's law a rough ground answers with the square of the cosine of this angle. Many sonars take that off by themselves as they record. So it is not assumed here but measured: the beams of a place in a file are put into steps of 5 degrees, each worth the middle of its beams (10 or more), and for each ship one line in 20 log10(cos angle) is laid through all of them, every place in every file at a level of its own (least squares). A slope of 1 is Lambert's law untouched, 0 says that the sonar has taken it off.
 4. The strength of a place in one file is its level on that line at 45 degrees, from 50 beams or more. That of one ship is the middle of its files.
 5. The two ships are set to one scale at the places that both passed (Howland and Tinian): the mean of the differences is taken off the Okeanos Explorer. A place that both passed gets the mean of both.
+The table of the files holds the same for beams within 100 m and within 500 m. They have no vote: rule 2 takes 250 m.
 """
-import csv, gzip, math, os, struct, sys, urllib.request
+import csv, gzip, itertools, math, os, struct, sys, urllib.request
 from statistics import median
 
-NEAR, LOW, HIGH, LEAST, STEP = 250., 20, 65, 50, 10
+NEAR, LOW, HIGH, LEAST, STEP = (250, 100, 500), 20, 65, 50, 10
 TIE = {"Tinian": [(15.04, 145.7563)]}                                               # recorder tinian_a_07. No sound of it is in the test, it only sets the two ships to one scale
 FIELDS = {1: ("depth", "u"), 2: ("across", "i"), 3: ("along", "i"), 5: ("angle", "i"), 6: ("calibrated", "i"), 7: ("relative", "u"), 16: ("flags", "u"), 4: ("time", "u")}
 
@@ -58,7 +59,7 @@ def plane(P):
 
 
 def one(path, spots):
-    """All soundings of a file near each place: east, north, depth, beam as a direction, strengths."""
+    """All soundings of a file near each place: east, north, depth, beam as a direction, strengths, distance from the recorder."""
     out = {p: [] for p in spots}
     with (gzip.open if open(path, "rb").read(2) == b"\x1f\x8b" else open)(path, "rb") as f:
         for lon, lat, heading, A in pings(f):
@@ -68,7 +69,7 @@ def one(path, spots):
                 for i, (z, y) in enumerate(zip(A["depth"], A["across"])):
                     if not z or int(A.get("flags", [0] * len(A["depth"]))[i]) & 1: continue
                     x = A["along"][i] if "along" in A else 0.; e, n = x * s + y * c, x * c - y * s; far = [math.hypot((((lon - b + 180) % 360) - 180) * 111320 * math.cos(math.radians(a)) + e, (lat - a) * 110574 + n) for a, b in S]
-                    if min(far) <= NEAR: k = far.index(min(far)); a, b = S[k]; out[place].append(((((lon - S[0][1] + 180) % 360) - 180) * 111320 * math.cos(math.radians(S[0][0])) + e, (lat - S[0][0]) * 110574 + n, z, e, n, A["calibrated"][i] if "calibrated" in A else math.nan, A["relative"][i] if "relative" in A else math.nan))
+                    if min(far) <= max(NEAR): out[place].append(((((lon - S[0][1] + 180) % 360) - 180) * 111320 * math.cos(math.radians(S[0][0])) + e, (lat - S[0][0]) * 110574 + n, z, e, n, A["calibrated"][i] if "calibrated" in A else math.nan, A["relative"][i] if "relative" in A else math.nan, min(far)))
     return out
 
 
@@ -79,15 +80,16 @@ def fetch(url, folder):
 
 
 def files(judge, recorders, folder):
-    spots = {}; [spots.setdefault(r["place"], []).append((float(r["lat"]), float(r["lon"]))) for r in csv.DictReader(open(recorders))]; spots |= TIE; o = csv.writer(sys.stdout, lineterminator="\n"); o.writerow("ship file place beams depth_m slope beams_20_65 calibrated_or_relative".split() + [f"{q}_{a}" for a in range(0, 75, 5) for q in ("db", "beams")])
+    spots = {}; [spots.setdefault(r["place"], []).append((float(r["lat"]), float(r["lon"]))) for r in csv.DictReader(open(recorders))]; spots |= TIE; o = csv.writer(sys.stdout, lineterminator="\n"); o.writerow("ship file near_m place beams depth_m slope beams_20_65 calibrated_or_relative".split() + [f"{q}_{a}" for a in range(0, 75, 5) for q in ("db", "beams")])
     for r in csv.DictReader(open(judge)):
-        for place, P in one(fetch(r["link"], folder), {p: spots[p] for p in r["places"].split("; ")}).items():
-            if len(P) < LEAST: o.writerow([r["ship"], r["file"], place, len(P)]); continue
+        for (place, Q), near in itertools.product(one(fetch(r["link"], folder), {p: spots[p] for p in r["places"].split("; ")}).items(), NEAR):
+            P = [q for q in Q if q[7] <= near]
+            if len(P) < LEAST: o.writerow([r["ship"], r["file"], near, place, len(P)]); continue
             a, b, c = plane(P); up = (a, b, 1.); size = math.sqrt(a * a + b * b + 1); kind = 5 if sum(q[5] == q[5] for q in P) else 6; B = {}
             for q in P:
                 d = math.sqrt(q[3] ** 2 + q[4] ** 2 + q[2] ** 2); t = math.degrees(math.acos(min(1., abs(-q[3] * up[0] - q[4] * up[1] + q[2]) / d / size))); v = q[kind]
                 if v == v: B.setdefault(int(t // 5) * 5, []).append(v)
-            o.writerow([r["ship"], r["file"], place, len(P), round(c), f"{math.degrees(math.atan(math.hypot(a, b))):.1f}", sum(len(v) for k, v in B.items() if LOW <= k < HIGH), ("calibrated", "relative")[kind - 5]] + [x for k in range(0, 75, 5) for x in ((f"{median(B[k]):.2f}", len(B[k])) if k in B else ("", ""))]); sys.stdout.flush()
+            o.writerow([r["ship"], r["file"], near, place, len(P), round(c), f"{math.degrees(math.atan(math.hypot(a, b))):.1f}", sum(len(v) for k, v in B.items() if LOW <= k < HIGH), ("calibrated", "relative")[kind - 5]] + [x for k in range(0, 75, 5) for x in ((f"{median(B[k]):.2f}", len(B[k])) if k in B else ("", ""))]); sys.stdout.flush()
 
 
 def lines(R):
@@ -101,10 +103,10 @@ def lines(R):
     return slope, {k: mean([y - slope[k[0]] * x for x, y in v]) for k, v in G.items()}
 
 
-def places(table):
-    slope, L = lines([r for r in csv.DictReader(open(table)) if r.get("beams_20_65")]); S = {}; [S.setdefault((p, s), []).append(v) for (s, p, _), v in L.items()]; S = {k: median(v) for k, v in S.items()}; P = sorted({p for p, _ in S}); a, b = "Hi'ialakai", "Okeanos Explorer"
+def places(table, near=NEAR[0]):
+    slope, L = lines([r for r in csv.DictReader(open(table)) if r.get("beams_20_65") and int(r["near_m"]) == int(near)]); S = {}; [S.setdefault((p, s), []).append(v) for (s, p, _), v in L.items()]; S = {k: median(v) for k, v in S.items()}; P = sorted({p for p, _ in S}); a, b = "Hi'ialakai", "Okeanos Explorer"
     both = [S[p, b] - S[p, a] for p in P if (p, a) in S and (p, b) in S]; off = sum(both) / len(both) if both else 0.; o = csv.writer(sys.stdout, lineterminator="\n"); o.writerow("place strength_db hiialakai_db okeanos_db okeanos_more_db hiialakai_slope okeanos_slope".split())
     for p in P: v = [S[p, s] - o_ for s, o_ in ((a, 0.), (b, off)) if (p, s) in S]; o.writerow([p, f"{sum(v) / len(v):.2f}", *(f"{S[p, s]:.2f}" if (p, s) in S else "" for s in (a, b)), f"{off:.2f}", *(f"{slope[s]:.2f}" if s in slope else "" for s in (a, b))])
 
 
-if __name__ == "__main__": places(sys.argv[2]) if sys.argv[1] == "places" else files(*sys.argv[1:4])
+if __name__ == "__main__": places(*sys.argv[2:4]) if sys.argv[1] == "places" else files(*sys.argv[1:4])
