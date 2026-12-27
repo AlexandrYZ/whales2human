@@ -116,3 +116,18 @@ on this reused record. No coefficients estimated or thresholds tuned.
 Python 3.14 and pypdf 6.4.0, from the repository root:
 
     python3 -I experiments/gulf-warning/score.py ../clall.txt ../latte.pdf
+
+### 27 December, implementation details before scoring
+
+Start all depth histories at 55200 s. Grid times are multiples of
+three. For each of the ten A marks count one match if any listed
+B mark meets the inclusive tolerance, allowing reuse. This is a
+veto, not source identification. Keep unshifted membership for B
+too. The delayed rule uses tenth + allowance +120 s even in stresses.
+In the movement veto rerun, a vetoed one-time trigger expires. Later
+triggers may still ring. Count a hit against the first qualifying block
+and count repeated (B, crossing tick) credits within each policy.
+Show the first-mark comparator only on the nominal run. Check prefix
+invariance for prospective rules only. Scheduled descent and sound
+both require a second tag, with no restriction on which companion
+triggers first. A and B here denote list and depth roles.
