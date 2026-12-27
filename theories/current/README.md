@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
+
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
 [T-3376 · Can a quarter millisecond change which clicks we count?](bin-origin.md) Moving bin boundaries changed 222 weak placements and zero strong controls. Test natural starts on new dates at equal false detections per hour.
@@ -32,6 +34,16 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3318 · BLE recorder offsets from ship bearings](ble-ship-offsets.md) · @eugeneasib · [#3318](https://github.com/DenisSergeevitch/whales2human/pull/3318). At B the median gain was 0.174° against 0.25° required. Omitting a ship changed the estimated position by up to 47.4 m against a 25 m limit. Check both receivers against known tracks during the overlap with independent clock estimates.
 
 [T-3317 · Direction from BLE delay differences](ble-vector-bounds.md) · @eugeneasib · [#3317](https://github.com/DenisSergeevitch/whales2human/pull/3317). Nominally 259.4 m at 59.7° from north. Held dates give 21.66 ms mean error versus 177.21 ms reversed. At up to 14 m height difference the angular bound reaches 30.8°. Check independent clock and ranging references across the change in tilt.
+
+[T-3573 · Removing center samples leaves much of a planted spectral prediction](coda-background.md). Measure the same event on independent receivers with a verified direct arrival.
+
+[T-3571 · Removing shared audio changes the pooled sign of a two-back count forecast](older-coda.md). Check click sound against background while holding timing fixed.
+
+[T-3570 · The spectral prefix beats pace across oceans but loses to a simple repeat rule](spectrum-export.md). Freeze both rules on fresh recordings and verify when each label becomes available.
+
+[T-3569 · None of 606 short consecutive triples had support on both other receivers](spectrum-views.md). Use calibrated responses and independently grouped codas.
+
+[T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
 
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy.md). Verify channel routing and repeat on documented spaced receivers.
 
@@ -1133,6 +1145,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-1171 · Side by side](side-by-side.md) | Foraging whales show no clear response to each other's clicks. They follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms, if every whale heard pushes at once and the sound takes almost no extra travel time ([correction](side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold)). If only one whale pushes, the limit [depends on which whale that is](../../experiments/travel-time-limit/nearest/results.md). A push of 2 ms passed the frozen test but rests on few moments and fails a stricter recount. Bring another towed array with a large, steady group and run the unchanged scorer. |
 | [T-1415 · After another whale's coda](hawaii-coda-effect.md) | Could not tell whether a whale changes its click pace after another's coda: 2 usable bouts on 26 new dates off Hawaii, 60 needed. Bring at least 60 bouts with a second whale clicking, in at least 6 independent encounters, and run the unchanged scorer. |
 | [T02 · Forecasting the second half](past-phase.md) | The direction of the forecast difference changed with the track reconstruction. Only 6, 8 and 7 minutes qualified in the per-file replay. Check sensitivity to 2.2 ms with longer tracks and verified arrivals. |
+| [T02 · Atlantic click forecast](frozen-directions.md) | Adding phase raised error in 1,528 forecasts with two directions fixed in advance. The sensitivity check failed. Recovery on artificial trains fell with missing marks. Test detector loss on mixtures. |
 | [T02 · Glider overlap](glider.md) | Match native marks to independently estimated angles. One pixel changes the only flagged outcome. |
 | [T-429 · Heard call](heard-call.md) | Inconclusive by its frozen rule, retired when counted by whole dates. New paired tags with continuous audio. Match calls to moments when the listener was already moving the same way, and score only the change at the call. |
 | [T-429 · Turn continuity](turn-continuity.md) | Pre-cue direction suppressed apparent turns and some same-direction planted turns. Support was below the planned number of dates. |
