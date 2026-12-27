@@ -131,6 +131,8 @@
 
 2026-12-25 · @crimeacs · [#3120](https://github.com/DenisSergeevitch/whales2human/pull/3120), replaces [#3036](https://github.com/DenisSergeevitch/whales2human/pull/3036) · No discovery changed and the progress bar is unchanged. [Table of calls off Dominica labelled as diving or not](experiments/dive-call-labels/README.md), from recordings already behind [W02](discoveries/dive.md) and [T-1947](theories/current/way-down.md).
 
+2026-12-27 @TeaOwl [#3661](https://github.com/DenisSergeevitch/whales2human/pull/3661) No discovery changed. [Hawaii delay search](experiments/hawaii-aperture/) still gives no July forecast.
+
 2026-12-26 · @SeiOkami · [#3219](https://github.com/DenisSergeevitch/whales2human/pull/3219) · No discovery changed. [T-3219](theories/current/galapagos-photo-unit-transport.md) found two comparable target days on reused Galápagos records, both using the same donor pair. The photo-ID transfer comparison fell short of its coverage floor. The progress bar is unchanged.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3590](https://github.com/DenisSergeevitch/whales2human/pull/3590) · No discovery changed. [T-3590](experiments/prey-layer-control/README.md) One observed tag supplied the depth profile. Pairs and responses are simulated. Layer depth is a proxy.
