@@ -110,8 +110,13 @@ Prior outcomes known. Keep simultaneous views including S01 together.
 Dates can share individuals. No independent replication.
 
 Using [T-2670](paired-context.md), 245 matches lost 107 to roles,
-four to disputed attribution and 11 to other click counts. All 123
-passed flag and sensor checks. Spacing excluded 42 overlapping targets.
+four to disputed attribution and 11 to other click counts.
+Of 123 pairs, one failed the timing check before spacing. For S19A
+lines 2663 and 2733 the even minus odd gap sum was +0.0002249 s
+and −0.0002251 s respectively, giving opposite E flags. All 122
+remaining pairs passed depth checks. Spacing removed 41 overlaps.
+This corrects the earlier attribution of all 42 exclusions to spacing
+after the maintainer's review. The 81 forecasts and scores stand.
 Another mark started in 65 of 81 retained windows. Wearer credit and
 a compatible nonfocal mark cannot verify caller, arrival, hearing or
 causal order.
