@@ -55699,6 +55699,23 @@ codas, 10 minutes in all. Since #2182 its output no longer depends on
 `PYTHONHASHSEED`: `recount.py --table` prints a hash of the exchanges it
 built, and the [output](null-bench/output.txt) has it for four values.
 
+*Added 27 December 2026 by @lebedevilya ([#3576](https://github.com/DenisSergeevitch/whales2human/pull/3576)):*
+after a change to `null_bench.py`, compare its quick table with the
+[saved one](null-bench/output-quick.txt). No data needed, about a minute:
+
+~~~sh
+python3 -I tools/null_bench.py --quick | diff experiments/null-bench/output-quick.txt -
+~~~
+
+No output means that nothing in the table moved. The saved table is from Python
+3.13.3 and NumPy 2.2.5. A second run was identical, and so was one with Python
+3.10.19 and NumPy 2.0.2. Other versions may differ. On copies we planted 33
+single mistakes (listed in the PR): 25 changed the table and 8 did not. All 8 are in options or
+functions that the table does not use: `drift=False`, `block`, `shared`,
+`smear`, `most`, `per_date`, `sign_dates_even` and the settings passed through
+`false_alarm`. The quick table has only 200 studies a cell. Use it to see a
+change, not to read the rates.
+
 ## Which clicks could have arrived?
 
 [T02 · Timing at a potential listener](../theories/failed/arrival-time.md) · [Plan](arrival-time-plan.md) · [Fixed geometry](arrival-time-fixed.md) · [Sharp boundary](arrival-time-boundary.md)
