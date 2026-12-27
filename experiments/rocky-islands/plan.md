@@ -1,0 +1,163 @@
+# Plan: two numbers for the ground at rocky islands
+
+27 December 2026, 10:26 UTC · @Tenischev with Claude Code (Claude Opus 5.6) · written before any echo was measured in the 773 recordings of the test
+
+## The question
+
+A microphone 10 m above the sea floor hears each click of a sperm whale twice within some thousandths of a second (ms): straight, and off the ground. In [T-3821](../../discoveries/two-numbers.md) we took two numbers from the second sound, as @Tenischev had proposed:
+
+1. **What comes back.** How much of the click does the ground send back?
+2. **The stretch.** How much longer does the ground make the click?
+
+In the Gulf of Mexico recordings of one place were more alike than recordings of different places, for both numbers. **Two things stayed open:**
+
+- **Is it the place or the recorder?** The two places that stood out had shared a recorder, and with the recorder as the unit nothing was shown.
+- **Do the numbers say anything about the ground?** No place there is known as anything but mud.
+
+The Pacific islands of NOAA's network can answer both. They are old volcanoes, with rock, rubble and patches of sediment. At most of them recorders stood at the same spot one after the other, for up to 11 years. And nine hydrophones stood at two or three of the places. Ships have passed over these spots with a sonar that measures how strongly the ground answers.
+
+**So we ask: 1. Does a place give the same numbers when another hydrophone listens? 2. Does more of a whale's click come back where a ship's sonar hears a stronger ground?**
+
+If both hold, a ship's map could tell in advance what the ground does to the sound at a new microphone. No whale behavior is forecast here.
+
+## How the two numbers are measured
+
+With the programs of T-3821, unchanged ([two_numbers.py](../two-numbers/two_numbers.py), [the method in words](../two-numbers/plan.md#how-the-two-numbers-are-measured)). In short: the clicks of one whale are found by their echo off the sea surface. The echo off the ground is followed through its minutes. The minutes are laid over each other at the first return. *What comes back* is the energy from .2 ms before the first return to 2.2 ms after it, in decibels of the click's own. *The stretch* is the share of it that comes later than .15 ms after the first return.
+
+**What is different here.** All of it was set on known sound, before the new recordings were opened:
+
+- **The recordings** hold 200,000 samples a second. Each is 30 pieces of 75 s put together, and most recorders rested between some of them. The sound shows no gap, only the head of the file knows. [read_islands.py](read_islands.py) never reads across a rest and uses the true times. [islands.py](islands.py) sets the older programs to these recorders.
+- **The height of the hydrophone.** NOAA lists 10 m everywhere. The echoes say 14.5 m at Pearl and Hermes B (T-2959) and 12.5 m at Kona ([comment](https://github.com/DenisSergeevitch/whales2human/pull/2959#issuecomment-8073887561)). It has a part in the angle only ([recorders.csv](recorders.csv)).
+- **The depth of the water** has a part only in one rule: no whale swims faster than 4 m/s. NOAA's list is off by 230 to 480 m at three recorders, and by more than 100 m at three others. So we took the depth and the slope from soundings of ships within 250 m of the spot (where the ground lies, not how it answers). The known whales came out the same with both.
+- **What stays with the whale** is taken off as in T-3821, with a table from the known whales of these recorders ([leftover.csv](leftover.csv)).
+
+**Which whales count** ([who_counts.py](who_counts.py)). The choice is sharper than in T-3821, because we know its traps now:
+
+| Limit | Why |
+| --- | --- |
+| Only minutes whose *first return* comes 6 ms after the click or later. In addition the echo that is followed, the strongest return, stands at 22 degrees or steeper, as in T-3821 | The whale's own second pulse comes 3 to 5 ms after the click. It stood in the window of 54 of 249 whales of T-3821. With a hydrophone at 10 m a first return at 6 ms is an angle of 27 degrees |
+| Three such minutes or more. Their mean, each weighted by one over its noise squared | as in T-3821 |
+| Noise of -30 dB of the click or less | It asks the noise alone and never the echo, so it cannot choose strong or weak echoes. It is wider than in T-3821 (-36 dB), because at rock the noise grows with the echo |
+| At most 5 of 100 clicks cut off at the end of the recorder's scale | as in T-3821. A cut click makes its echo look strong |
+| The delay of the echo off the surface moves by 3 of 100 or more, and no other line of echoes in the recording stands at a whole multiple of it | A ship's propeller keeps its beat and makes such lines |
+
+Every whale stands in the table, also those that do not count, with the reason.
+
+## What we saw on known sound
+
+**102 recordings of [T-2959](../../theories/current/seabed-copy.md) from these recorders are known** ([known.csv](known.csv)). We read them again from beginning to end with the programs of this test. 23 of them hold 48 whales that count ([known_counted.csv](known_counted.csv), [known.txt](known.txt)):
+
+| Place | Hydrophones | Recordings, whales | What comes back | The stretch | In plain words |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Kona | 1 | 2, 5 | -7.8 dB | .59 | a sixth of the click, most of it late |
+| Pearl and Hermes B, south | 1 | 8, 20 | -13.4 dB | .39 | a 22nd, less than half of it late |
+| Saipan | 4 | 8, 16 | -13.7 to -15.9 dB | .16 to .62 | a 23rd to a 39th, for all four hydrophones |
+| Pearl and Hermes A | 1 | 1, 2 | -22.3 dB | .87 | a 170th, from one recording |
+| Wake, east | 1 | 4, 5 | -27.8 dB | .39 | a 600th |
+
+**What we did with this sound before the rules were written, all of it exploratory:**
+
+- **Limits.** For the first return none, 5, 6 and 6.5 ms, and whales whose second pulse stands outside of the window. For the noise -36, -33, -30, -27 and -24 dB, none, and *10 dB under the echo*. Of 63 whales the limit of 6 ms takes 10 away, that of -30 dB another 2, and 3 look like ships. With every limit Kona, Saipan and Pearl and Hermes B send back more than Pearl and Hermes A and Wake east. One whale at Wake west, 1 km from Wake east, sends back as much as those at Kona, but its first return comes before 6 ms, so it does not count.
+- **The scatter in four parts** ([power.txt](power.txt)): what comes back scatters between places by 4.8 dB, between hydrophones of one place by 0, between recordings by 5.3 and between whales of one recording by 5.6. The stretch does not scatter between places at all (0), between recordings by .16, between whales by .25. **The split between places and hydrophones is weak:** it hangs on Saipan, the only place with more than one hydrophone. With a limit of 5 ms it turns round (0 dB for places, 3.9 for hydrophones).
+- **An older reading of the same sound** with the reader of T-2959, 82 whales: Kona -9 dB, Pearl and Hermes B -14, Saipan -14.5, Pearl and Hermes A -18, Wake -24 to -26, Kauai -13.5 from a single whale.
+- **Against the sonar.** After T-2959 we had looked at maps of the sonar's strength at four sites: at Kauai and Kona the spot is stronger than nine and eight tenths of the ground around it at like depth, at Pearl and Hermes A and B only than four and three tenths ([spot.csv](../seabed-copy/spot.csv)). Held against the known sound these four are in no order at all (rank correlation 0). The map of Pearl and Hermes comes from the same survey as the judge of rule 2.
+- **How loud a recording must be.** Of the 45 with 60 or more loud clicks in the first look 16 hold a whale that counts, of the 40 with 20 to 59 seven, of the 17 with fewer none.
+
+## The new sound
+
+NOAA Pacific Islands Fisheries Science Center, Pacific Islands Passive Acoustic Network ([doi:10.25921/69ge-bc95](https://doi.org/10.25921/69ge-bc95)). **773 recordings, 239 GB, from 43 recorders with 31 hydrophones at 10 places** ([hours.csv](hours.csv), [hours.txt](hours.txt)).
+
+1. **A first look for loud whales** ([first_look.py](first_look.py), [looked.csv.gz](looked.csv.gz)): 114,138 of the 219,565 recordings, four pieces of about 18 s each or one of about 9 s. It counts the clicks of 28 dB or more over the noise and nothing else. Files under 30 MB hold silence and are not read. No echo is measured in it.
+2. **The choice** ([choose_hours.py](choose_hours.py)): five loud clicks or more in four pieces, or two in one. Made between the first and the last day of the recorder on the ground. Two days or more from every recording that we had opened at this place before. At each place every hydrophone gives up to 30, those with the most loud clicks first, each a day or more from the others. Where a place then has fewer than 60, its hydrophones give more in turn, until it has them or nothing is left.
+
+**What we had done with sound of these recorders before.** 649 recordings at full quality, for [T-2959](../../theories/current/seabed-copy.md), [T-2975](../../discoveries/distil-echoes.md), [T-2994](../deep-callers/plan.md), [T-3086](../who-calls-next/plan.md), [T-3247](../../theories/failed/echo-tells-who.md) and [T-3250](../../discoveries/own-clicks.md). All of them and the two days around each are left out. In [T-2639](../../theories/current/pacific-fast-start.md) we had also read copies at 10,000 samples a second for calls and for echoes off the surface. No echo off the ground was measured in them, so these are not kept away from: 267 of the 773 recordings lie less than two days from one.
+
+## Rule 1: the place, whichever hydrophone
+
+**Unit: one hydrophone at one place,** the middle of its recordings, three or more. A recording is worth the middle of its whales. If a hydrophone stood at a place for several years, that is one unit. The angle is taken out first, by one curve for all whales (second degree in its sine, least squares), as in T-3821.
+
+**The count** ([verdict.py](verdict.py)), at the places with two or more such hydrophones: the units are ranked by the number, and the sum of squares of the ranks between places is divided by that within them. Then the places are dealt out by lot among the units, 20,000 times. *Chance* is the share of lots that do as well.
+
+**The answer is "both numbers", "one number" or "not shown".** Both: one chance is .025 or less, the other .05 or less. One: its chance is .025 or less. There is no other way to a yes. With fewer than ten such hydrophones or fewer than four such places it is **undecided.**
+
+**Our own bet:** what comes back will hold, the stretch will not. On the known sound the places scatter in the first number and not at all in the second.
+
+## Rule 2: the ship's sonar as the judge
+
+**The judge.** A multibeam sonar sends a fan of sound across the ship's way and stores how strongly the ground answers in each beam. Rock and rubble answer strongly, soft mud weakly. [judge.csv](judge.csv) lists 20 files of two NOAA ships that passed over our places, both with sonars at 30 kHz: the Hi'ialakai (EM300, 2005 to 2007) and the Okeanos Explorer (EM302, 2016 and 2017). We chose the files by where the ships passed and at what angle. No strength was read for that. The older ship passed Kona, Pearl and Hermes, Wake and Howland, the newer one Saipan, Samoa, Kauai and Howland.
+
+[sonar.py](sonar.py) reads them:
+
+1. Taken are beams that hit the ground within 250 m of a recorder of the place and are not marked as unusable.
+2. A plane is laid through these soundings. The angle between a beam and the upright on this plane has to be 20 to 65 degrees.
+3. By Lambert's law a rough ground answers with the square of the cosine of this angle. Many sonars take that off by themselves as they record. So we do not assume it, we measure it: the beams of a place in one file are put into steps of 5 degrees (10 beams or more, their middle), and one line in 20 log10(cos angle) is laid through all steps of a ship, each place in each file at a level of its own.
+4. The strength of a place in one file is its level on this line at 45 degrees, from 50 beams or more. That of one ship is the middle of its files.
+5. The two sonars are set to one scale at the places that both passed, Howland and Tinian (no sound of Tinian is in the test): the mean of the differences is taken off the newer ship. A place that both passed gets the mean of both.
+
+Tried on made-up files over eight places, with Lambert's law left in and taken off: the program gives the strengths back within .7 dB.
+
+**The order of work.** First every number of every whale goes online ([counted.csv](counted.csv)). Only then the sonar files are opened.
+
+**Unit: one site,** the middle of its recordings, five or more, with the angle taken out as above. Places less than 3 km from each other are one site: Pearl and Hermes B north and south, Wake east and west. The strength of a site is the mean of its places.
+
+**The count.** Rank correlation between the strength of the ground and what comes back. *Chance* is the share of all orders of the sites in which it is as high or higher. **Yes: .05 or less. Fewer than six sites: undecided.** With eight sites a yes needs a correlation of .64 or more.
+
+**Our own bet: not shown.** The four sites that we can guess already are in no order. And the judge looks at another thing: the sonar sees patches of 10 to 30 m, in sound that goes back where it came from. The whale's echo comes from the ground within some 20 m of the microphone and goes forward. The spot of a recorder is known to 100 or 200 m only.
+
+## Beside the rules, without a vote
+
+1. **The recorder's own part.** How far apart are one hydrophone at two places, two hydrophones at one place, and two that share nothing?
+2. Rule 1 with the recording as the unit, as in T-3821, and with every single recorder as a unit.
+3. Do the known recordings foretell the order of the places in the new ones?
+4. Every place left out once, and every two places.
+5. The late energy alone (from .35 ms on), the first return alone, and the stretch against the sonar.
+6. Noise and loudness taken out as well. The depth of the water and the slope of the ground against both numbers.
+7. The whales of T-3821 and these side by side.
+
+## What else could make places look alike or different
+
+| Rival | What we do about it |
+| --- | --- |
+| The hydrophone | It is the unit. The same hydrophone at another place is the control |
+| The kind of recorder and its anchor | They changed over the years at each place. The same types stood at several islands. If the anchor sent sound back, it would do so everywhere |
+| The angle | taken out first |
+| Noise and loudness | both taken out as well, and the count is repeated. The same window at 14.5 to 19 ms, where the ground of the spot no longer answers, is read as well |
+| Few animals at one place | Hydrophones at one place listened in different years. Recordings are at least a day apart |
+| Ships | left out by rule, and counted |
+| A steep slope sends the echo elsewhere | Slopes are 0 to 25 degrees. The echo that is followed is the real one, wherever it comes from. The slope is held against both numbers |
+| Stretched echoes are harder to follow | They are missed more often at every place (54 of 120 found against 101 of 120 sharp ones, T-3821). That makes places look more alike |
+| One odd place | Each is left out once, and every two. If a yes hangs on them, the page says so |
+
+## How sure, and when to stop
+
+**How sure.** 400 made-up tests with the scatter of the known whales, for the recordings of this list ([power.txt](power.txt)):
+
+| If in truth | a yes comes in |
+| --- | ---: |
+| the places lie as far apart as they seem (4.8 dB) | 74 of 100, rule 1 for what comes back |
+| they lie half as far apart | 25 |
+| all places are alike | 2 |
+| all places are alike and the hydrophones differ | 3 |
+| the sonar and the whales see the very same thing | 94 of 100, rule 2 |
+| they agree by a correlation of .75 | 53 |
+| they have nothing to do with each other | 5 |
+
+About 24 hydrophones and 8 sites should have enough recordings. For the stretch no yes is to be expected, because on known sound the places do not differ in it. **So a "not shown" does not say that all places are alike, and rule 2 cannot say that the sonar is useless.** The scatter itself is known from 48 whales only.
+
+**When to stop.** Every recording of the list is read once, all of it, and counted once. A file that cannot be read after three tries is named and left out, and so is a sonar file that is no longer there or holds no strength. No recording and no sonar file is added. If a program fails and has to be mended, the page says what was changed and when. All whales and all numbers go on the page or beside it, whatever they say.
+
+## Commands
+
+    python3 first_look.py FILES.csv LOOKED.csv 30 [once]
+    python3 choose_hours.py join looked.csv.gz LOOKED.csv [...]
+    python3 choose_hours.py looked.csv.gz hours.csv > hours.txt
+    python3 power.py known_counted.csv known.csv hours.csv > power.txt
+    python3 read_islands.py hours.csv SETS 4
+    python3 islands.py ../two-numbers/two_numbers.py whales.csv courses.csv SETS/*.pkl
+    python3 islands.py ../two-numbers/two_numbers.py minutes minutes.csv SETS/*.pkl
+    python3 islands.py ../two-numbers/beside.py beside.csv SETS/*.pkl
+    python3 who_counts.py whales.csv minutes.csv beside.csv counted.csv
+    python3 sonar.py judge.csv recorders.csv FOLDER > sonar_files.csv
+    python3 sonar.py places sonar_files.csv > sonar.csv
+    python3 verdict.py counted.csv sonar.csv > verdict.txt
+    python3 beside_rules.py counted.csv known_counted.csv sonar.csv > beside_rules.txt

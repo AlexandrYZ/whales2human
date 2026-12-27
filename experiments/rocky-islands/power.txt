@@ -1,0 +1,19 @@
+known: 48 whales that count in 23 of 102 recordings. To be read: 773 recordings of 31 hydrophones at 10 places
+
+what comes back: scatter between places 4.81, hydrophones of one place 0.00, recordings of one hydrophone 5.35, whales of one recording 5.65
+   rule 1, places as far apart as they seem: a chance of .025 or less in 74 of 100 tries (24 hydrophones)
+   rule 1, half as far apart: a chance of .025 or less in 25 of 100 tries (24 hydrophones)
+   rule 1, as far apart, and hydrophones half as much: a chance of .025 or less in 64 of 100 tries (24 hydrophones)
+   rule 1, all places alike: a chance of .025 or less in 2 of 100 tries (24 hydrophones)
+   rule 1, all places alike, hydrophones as far apart as places seem: a chance of .025 or less in 3 of 100 tries (24 hydrophones)
+   rule 2, sonar and true worth agree by 1.00 (correlation): yes in 94 of 100 tries (8 sites)
+   rule 2, sonar and true worth agree by 0.90 (correlation): yes in 79 of 100 tries (8 sites)
+   rule 2, sonar and true worth agree by 0.75 (correlation): yes in 53 of 100 tries (8 sites)
+   rule 2, sonar and true worth agree by 0.50 (correlation): yes in 24 of 100 tries (8 sites)
+   rule 2, sonar and true worth agree by 0.00 (correlation): yes in 5 of 100 tries (8 sites)
+the stretch: scatter between places 0.00, hydrophones of one place 0.00, recordings of one hydrophone 0.16, whales of one recording 0.25
+   rule 1, places as far apart as they seem: a chance of .025 or less in 2 of 100 tries (23 hydrophones)
+   rule 1, half as far apart: a chance of .025 or less in 3 of 100 tries (24 hydrophones)
+   rule 1, as far apart, and hydrophones half as much: a chance of .025 or less in 3 of 100 tries (24 hydrophones)
+   rule 1, all places alike: a chance of .025 or less in 2 of 100 tries (23 hydrophones)
+   rule 1, all places alike, hydrophones as far apart as places seem: a chance of .025 or less in 4 of 100 tries (24 hydrophones)
