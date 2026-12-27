@@ -24,6 +24,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 
 [T-3500 · Does a next-mark rule survive date recalibration?](mark-odds/README.md) · [Result](../theories/current/mark-odds.md). 93 of 249 joined marks versus 136.03 expected. The fixed-clock rule passed but lost to separate date shifts in hindsight. All-start training failed to halve its log gain.
+
+[T-3507 · First vs. final interval variability in regular (`even`) codas (`S02`, `S01`, `S782M`, `S19A`)](cross-ocean-even-coda-first-vs-last-var/plan.md) · [`score.py`](cross-ocean-even-coda-first-vs-last-var/score.py) · [`check.py`](cross-ocean-even-coda-first-vs-last-var/check.py) · [Report](../theories/failed/cross-ocean-even-coda-first-vs-last-var.md).
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -95,6 +97,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 [T-3452 · Thirteen of 72 serial joins of slow-only halves triggered a two-pace flag](yukusam-splits/README.md) · [Plan](yukusam-splits/plan.md) · [Output](yukusam-splits/result.txt). Two successive slow-only halves raised the two-pace flag on 13/72 joins versus 7/72 in reverse search order. None of 540 halves supplied the planned clean transition comparison.
 
 [T02 · A third voice after a joint start](../theories/current/third-coda.md) · [Quick recount and full replay](third-coda/README.md) · [Timing](third-coda/three-way-results.md) · [Caller ambiguity](third-coda/caller-results.md) · [Selection](third-coda/choice-results.md)
+
+[T02 · The gap after another voice's first click](foreign-click/README.md) · [Plan](foreign-click/plan.md) · [Score](foreign-click/score.txt) · [Paired rows and conflicting credits](foreign-click/README.md#one-coda-two-tags) · [#3506](https://github.com/DenisSergeevitch/whales2human/pull/3506)
 
 
 [T-3453 · Shared omissions let one source pass two grouping checks in 358 of 512 synthetic minutes](echo-dependence/README.md) · [Plan](echo-dependence/plan.md) · [Output](echo-dependence/result.txt). One simulated source with shared path omissions passes in 358/512 minutes versus 0/512 with both copies available and 511/512 for two sources.
@@ -222,6 +226,33 @@ Expect five tests, 2,000 planted checks, 81 main cases, 999 joint rotations,
 1,873 retirements and 127 inconclusive results. Cycle 1570 gains 0.006595 m.
 The CSV reports errors and gains in metres to ten significant digits.
 Controls, dates, tags, omissions, earlier, equal_call and reruns give gains
+over each run's blended baseline. Minus and plus move B by half a second,
+s_minus and s_plus move A. A swaps gap source, tight narrows the clock
+limit, spacing doubles separation, low and high change shrinkage.
+Best and worst identify tag and CSV line on each side. The JSONL keeps
+the full precision audit including link exclusions, windows and fold fits.
+
+
+## Paired boundary
+
+[T-3505 results](../theories/failed/paired-boundary.md) · [Plan](paired-boundary-plan.md) · [Source screen](paired-boundary-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Seven hashes checked. Python 3.13.18,
+NumPy 2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_boundary.py
+python3 -I experiments/paired_boundary.py "$D" > boundary.jsonl
+python3 -I experiments/paired_boundary_table.py < boundary.jsonl > boundary.csv
+cmp boundary.csv experiments/paired-boundary-results.csv
+```
+
+Expect six tests, 2,000 planted checks, 81 main cases, 999 joint rotations,
+2,000 retirements. Cycle 520 gains 0.006343 over the blend.
+The CSV reports Brier scores and gains to ten significant digits.
+Events are positive outcomes by date. Controls, dates, tags, omissions, earlier, equal_call and reruns give gains
 over each run's blended baseline. Minus and plus move B by half a second,
 s_minus and s_plus move A. A swaps gap source, tight narrows the clock
 limit, spacing doubles separation, low and high change shrinkage.
@@ -5443,6 +5474,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-3464 · Middle-click timing accepted 52 substitutes after 136 deletions](id-midordercheck.md)
 
 [T-3496 · An absence cutoff reduced false assignments but lost complete blocks on repeat dates](id-daygate.md)
+
+[T-3508 · A three-click delay held on the fourth in 15 of 16 Pacific pairs and 36 of 37 Gulf pairs](id-echotail.md)
 
 [T-2196 · Waiting for an eighth mark to check a partition](id-trackrepeat.md)
 
