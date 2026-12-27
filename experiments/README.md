@@ -54891,6 +54891,7 @@ Expect `PLANNED T-2757, a ship comes, hours +1 to +4: fewer, perhaps hidden. sco
 python3 -I experiments/s429c-dive-click-count-vs-max-depth/score.py --self-test
 python3 -I experiments/s429c-dive-click-count-vs-max-depth/score.py --data-dir "$D" --json-out "$D/t3629.json"
 python3 -I experiments/s429c-dive-click-count-vs-max-depth/check.py --data-dir "$D" --score-json "$D/t3629.json"
+python3 -I experiments/s429c-dive-click-count-vs-max-depth/posthoc_buzz_count.py --data-dir "$D"
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0716`, `p = 0.1620`; `G1` `-0.0319`, `p = 0.6696`), and `CHECK_PASS max_diff=5.265e-13`.
