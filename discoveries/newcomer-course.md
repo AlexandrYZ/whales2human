@@ -184,7 +184,7 @@ The newcomer's velocity is explained by two things at once: the common way, and 
 
 Tags with a compass on two whales of a group, one that dives while the other hunts: does the course of the dive follow the partner's *change* of course made since both were last at the surface? Only that would part following from an old agreement.
 
-The open tags we know, from Dominica, Norway and the Gulf of California, cannot answer this. There are few such moments, on few days. And in nearly all of them the diver had itself hunted since both were last up, so it may have turned together with the group and not after the partner. It takes new recordings, of a whale that stays up while its partner hunts and turns.
+The recording to look for: the diver stays near the surface while its partner hunts and turns. If the diver was hunting in that time too, both may have turned with the group, and not one after the other.
 
 ## Replay
 
