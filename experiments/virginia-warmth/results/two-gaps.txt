@@ -1,0 +1,19 @@
+summer 2018, 771 pieces. Lines with free slopes, no season taken out
+  one: 4.43 ms at 11 degrees, -5.3% per degree, 100% of the pieces, scatter 3.1%
+  two: 4.28 ms at 11 degrees, -4.3% per degree, 51% of the pieces, 4.56 ms at 11 degrees, -5.2% per degree, 49% of the pieces, scatter 1.2%, log likelihood better by 225
+  slopes with whole weeks drawn again, 200 times, 95%: -5.0 to -3.8 and -6.2 to -4.8
+  719 pieces belong to one line with more than 90%. Among them the slope as in the plan, hour and date taken out:
+    shorter gap: -4.55% per degree (-4.98 to -4.13), 365 pieces on 48 nights
+    longer gap: -5.36% per degree (-5.66 to -5.06), 354 pieces on 56 nights
+  nearer to the line of the longer gap: 20% of the pieces of 1 to 26 July, 85% of those from 27 July on
+is there a hollow between the two? Distance from a line with the mean slope of the two, Silverman's test for one heap
+  summer 2018: 771 pieces, chance of such a hollow with one heap 0.000, with one piece drawn from each of 62 nights 0.010 in the middle of 20 draws. Two lines better than one by 224.6: 4.28 ms at 11 degrees, -4.3% per degree, 51% of the pieces, 4.56 ms at 11 degrees, -5.2% per degree, 49% of the pieces, scatter 1.2%
+  spring 2019, the same spot: 141 pieces, chance of such a hollow with one heap 0.036, with one piece drawn from each of 73 nights 0.143 in the middle of 20 draws. Two lines better than one by 19.4: 4.01 ms at 11 degrees, -11.5% per degree, 3% of the pieces, 4.37 ms at 11 degrees, -4.8% per degree, 97% of the pieces, scatter 1.8%
+  spring 2020, 4 km away: 151 pieces, chance of such a hollow with one heap 0.020, with one piece drawn from each of 73 nights 0.305 in the middle of 20 draws. Two lines better than one by 3.2: 4.36 ms at 11 degrees, +0.5% per degree, 7% of the pieces, 4.55 ms at 11 degrees, -5.9% per degree, 93% of the pieces, scatter 3.6%
+the envelope alone, in three bands: middle gap of the pieces of each line, less what the temperature explains
+  1200 to 3700 Hz: 4.27 and 4.53 ms, 5.9% apart
+  1200 to 2400 Hz: 4.33 and 4.52 ms, 4.3% apart
+  2400 to 3700 Hz: 4.21 and 4.50 ms, 6.7% apart
+two rows at once, each of 8 clicks or more within 2% of its line, together for 15 s or more: in 18 recordings. With the gaps dealt out anew among the clicks of each recording 0.1 (at most 1 in 100 tries)
+  in the time they share 173 of 188 clicks of the shorter gap have one of the longer gap less than 1.2 s away. One caller leaves 1.4 s or more
+  the delay from one to the other wanders by 0.42 to 2.54 s (10 to 90%), 1.56 in the middle. An echo would keep it

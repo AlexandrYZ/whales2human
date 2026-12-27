@@ -3,12 +3,11 @@
 
   forecast_after.py                results/forecast-after.txt
   forecast_after.py FIGURE.png     draws the figure (needs matplotlib)
-  forecast_after.py sound PIECES   results/forecast-after-sound.txt: are the two groups of gaps made by our measure?"""
+
+Whether the two groups of gaps it finds are two callers is asked in two_gaps.py."""
 import csv
 import datetime
-import pathlib
 import sys
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
@@ -20,7 +19,7 @@ import warmth
 def by_night(v, night): return np.array([v[night == n].mean() for n in np.unique(night)])
 
 
-UPPER, GROUPS = 0.02, 0.06         # where we part the two groups of gaps, and how far apart they lie
+UPPER = 0.02         # where this look parts the two groups of gaps
 
 
 def cut(s, k): return {n: np.asarray(v)[k] for n, v in s.items()}
@@ -49,24 +48,6 @@ def level_error(v, block=7):
     return np.median(got)
 
 
-def single_pulses(path):
-    """Gap of one piece by the plan and by the envelope alone, the middle frequency of its double pulses, and how many of them have its gap or one 6% shorter or longer"""
-    import soundfile
-    import summer
-    from scipy.signal import hilbert
-    x, rate = soundfile.read(path, dtype="float32", always_2d=True); x = x[:, 0]; y, _, _ = summer.heard(x, rate); d = f.gaps(x, rate); g = d[:, 1] / np.median(d[:, 1])
-    power = abs(np.fft.rfft(np.stack([y[i - 80:i + 140] for i in np.round(d[:, 0] * summer.FS).astype(int)]) * np.r_[np.hanning(16)[:8], np.ones(196), np.hanning(32)[16:]], 1024, axis=1)) ** 2
-    ms = np.arange(1000) / (summer.FS * f.FINE) * 1000; low, high = np.searchsorted(ms, (2.8, 6.6)); swing = abs(hilbert(np.fft.irfft(power, 1024 * f.FINE, axis=1)[:, :1000], axis=1)); q = power.sum(0)
-    return np.median(d[:, 1]), np.median(ms[low + swing[:, low:high].argmax(1)]), (q * np.fft.rfftfreq(1024, 1 / summer.FS)).sum() / q.sum(), *[(abs(np.log(g) - off) < 0.02).mean() for off in (-GROUPS, 0, GROUPS)]
-
-
-def sound(s, c, line, folder):
-    with ProcessPoolExecutor(4) as pool: a = np.array(list(pool.map(single_pulses, [pathlib.Path(folder) / f"{f.NEW}.{r}.flac" for r in s["recordings"]], chunksize=8)))
-    told = line + f.SLOPE * (c - f.WARM); up = s["gap"] - told > UPPER; print("pieces by how far they lie from the foretold line, %\n  " + " " * 24 + " ".join(f"{b:+4d}" for b in range(-5, 9)))
-    for tag, v in (("by the plan", a[:, 0]), ("by the envelope alone", a[:, 1])): h = np.bincount(np.clip(np.round(100 * (np.log(v) - told)).astype(int) + 5, 0, 13), minlength=14); print(f"  {tag:24s}" + " ".join(f"{x:4d}" for x in h))
-    for tag, k in ((f"pieces up to {100 * UPPER:.0f}% above the line", ~up), ("the others", up)): m = np.median(a[k], 0); print(f"  {tag}: {k.sum()}, one swing of the sound is {100000 / m[2] / m[0]:.0f}% of the gap. Of the double pulses {m[4]:.0%} have the gap of the piece, {m[3]:.0%} one {100 * GROUPS:.0f}% shorter, {m[5]:.0%} one {100 * GROUPS:.0f}% longer (each within 2%)")
-
-
 def draw(s, c, line, target):
     import matplotlib
     matplotlib.use("Agg")
@@ -84,7 +65,6 @@ def draw(s, c, line, target):
 
 if __name__ == "__main__":
     s = f.table(f.OUT / "new-pieces.csv", f.NEW, ("07", "09")); series = f.summer_water(); c = np.interp(s["t"], *series); line, _ = f.forecast(); n = s["night"]; long = {r["recording"]: int(r["row"]) for r in csv.DictReader(open(f.OUT / "new-pieces.csv"))}
-    if sys.argv[1:2] == ["sound"]: sys.exit(sound(s, c, line, sys.argv[2]))
     if len(sys.argv) > 1: sys.exit(draw(s, c, line, sys.argv[1]))
     early, warm, rows = n < 31, c > np.median(c), np.array([long[r] for r in s["recordings"]]); mean = lambda v: np.array([v[n == i].mean() for i in n])
     print("the change"); say("all", s, c)
