@@ -87,18 +87,20 @@ We also moved the cue among nearby minutes while holding fixed the
 recipient's own latest flag, the partner's preceding flag and all
 forecast inputs except the cue. Of 2,242 predictions, 1,935 could
 see both flag values. F beat the average shifted loss by .004673.
-Averaging shifted **probabilities** before scoring reduced this to
-.002123. Moving the right clock 15 seconds later reversed this last
+Averaging shifted **probabilities** before scoring removed
+.002550 of that gain, leaving .002123. Moving the right clock 15 seconds later reversed this last
 difference (−.000770). These shifts can use future marks and break
 histories across forecasts. They diagnose timing, with no chance
 probability attached.
 
-The recipient was already more active before the partner's cue.
-Pooling minutes with a partner start versus a zero, the earlier
-nonoverlapping comparison gives 520/1,045 vs 511/1,197 (49.8% vs
+Pooling minutes with a partner start versus a zero, the recipient
+was already more active before the cue. The earlier nonoverlapping
+comparison gives 520/1,045 vs 511/1,197 (49.8% vs
 42.7%). During the hidden minute it is 506/1,045 vs 540/1,197
 (the staggered bins can overlap the cue). At target it is 521/1,045 vs 531/1,197 (49.9% vs 44.4%).
-Shared prey, stage of the dive and persistent activity remain plausible.
+The earlier difference goes the other way on 255b/c (103/257 vs
+152/261). Shared prey, stage of the dive and persistent activity
+remain plausible.
 
 ## Could changing the weight rescue F?
 
