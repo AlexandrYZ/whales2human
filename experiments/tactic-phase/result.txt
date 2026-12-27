@@ -58,3 +58,7 @@ positive individuals 12 of 20
 shuffled gains min mean max -0.001436414 -0.000440012 0.001686337
 at least observed 6 of 199, adjusted fraction 0.035
 PASS
+post hoc omit final: shuffled gains min mean max -0.001784286 -0.000428747 0.003498425
+at least observed 31 of 199, adjusted fraction 0.16
+all gain minus own null 0.001068350 pair-weighted gain -0.000273951
+omit final gain minus own null 0.000424344 pair-weighted gain -0.000526041

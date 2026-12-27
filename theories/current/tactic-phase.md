@@ -8,6 +8,8 @@ At the next listed buzz start, does knowing the previous A/B type help predict t
 
 Leave one individual and all its dives out at a time. No identities linked between releases and no inference of prey capture, memory or communication. The primary threshold passed, but internal persistence is unresolved. Labels use a classifier fitted across held-out and later dives. Project CETI 2024 lacks matching labels and clock fields.
 
+Following [@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3930#issuecomment-8122866527), the same 199 local shuffles were refitted without final targets. The internal mean under shuffling was −0.000429 nats, with 31/199 gains at least as high as observed (adjusted 0.160). This post hoc comparison leaves internal persistence unresolved.
+
 **Next check**
 
 Test a frozen labeling rule on new dives, with an independent measure of ascent phase and internal targets separated from endpoints.

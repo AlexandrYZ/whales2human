@@ -183,9 +183,10 @@ def main(events, ceti):
     folds = list(prepare(x, owners))
     g = report("primary", list(losses(z, e, folds, True)))
     rest = ~final
-    report("omit final", list(losses(z, e[rest], list(prepare(x[rest], owners[rest])), True)))
+    reduced_folds = list(prepare(x[rest], owners[rest]))
+    reduced = report("omit final", list(losses(z, e[rest], reduced_folds, True)))
     rng = np.random.Generator(np.random.PCG64(187))
-    ref = []
+    ref, internal = [], []
     flat = np.concatenate(cells)
     limits = np.cumsum([0] + list(map(len, cells)))[:-1]
     counts = np.add.reduceat(z[flat], limits)
@@ -196,11 +197,24 @@ def main(events, ceti):
         assert np.array_equal(trial < 0, z < 0)
         assert np.array_equal(np.add.reduceat(trial[flat], limits), counts)
         ref.append(np.mean([r[-1] for r in losses(trial, e, folds)]))
+        # After review: same shuffles, restricted targets and fresh fits.
+        internal.append(np.mean([r[-1] for r in losses(trial, e[rest], reduced_folds)]))
     k = sum(v >= g.mean() for v in ref)
     print("\nshuffled gains min mean max", *(f"{s:.9f}" for s in (min(ref), np.mean(ref), max(ref))))
     print("at least observed", k, "of 199, adjusted fraction", (k+1)/200)
     passed = g.mean() > 0 and g.sum() > g.max() and (g > 0).mean() > .5 and (k+1)/200 <= .05
     print("ABSTAIN" if len(g) < 10 or support < 2 else "PASS" if passed else "FAIL")
+
+    j = sum(v >= reduced.mean() for v in internal)
+    print("post hoc omit final: shuffled gains min mean max",
+          *(f"{s:.9f}" for s in (min(internal), np.mean(internal), max(internal))))
+    print("at least observed", j, "of 199, adjusted fraction", (j+1)/200)
+    for label, obs, null, subset in (
+        ("all", g, ref, owners), ("omit final", reduced, internal, owners[rest])
+    ):
+        _, weights = np.unique(subset, return_counts=True)
+        print(label, "gain minus own null", f"{obs.mean()-np.mean(null):.9f}",
+              "pair-weighted gain", f"{np.average(obs, weights=weights):.9f}")
 
 
 if __name__ == "__main__":
