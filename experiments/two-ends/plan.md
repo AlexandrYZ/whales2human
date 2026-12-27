@@ -47,3 +47,17 @@ Without a vote: the published rule, the 518 pairs within reach, the simple bound
 - The same four scores and the same verdict. **It is a weak test:** with a likeness of 0.62 all four hold in 32% of draws, with 0.35 in 6%, with none in 0 of 200 ([output](sure-power.txt)). So if it does not stand, that is no sign of absence, and the page will say *not decided*, not *gone*. The first score had been seen, also that it weakens with 600 and 1,000 m to spare.
 - **Without a vote, because the question arose there:** the same four on the development seasons, 1,005 later whales on 56 days worth 22.7 equal ones. The multiple of their forecast is learned on the test seasons then.
 - **Without a vote:** how many returning whales could be among the pairs of the first score at most, if every pair that fails the rule were one whale, and what is left if the pairs nearest to the limit are taken for them.
+
+## Outcome of the second score, 08:07 UTC
+
+**Stands, with a rule that calls one whale two in 1% only** ([output](sure.txt)): likeness +0.26 (0.17 to 0.46), +0.33 (0.06 to 0.55) without the two heavy days, +0.26 (0.19 to 0.54) less hour and place, forecast +9.2% (1.9 to 22.1) on 380 later whales. Without a vote: development seasons +0.34 (0.22 to 0.46), forecast +13.3% (5.1 to 21.7) on 1,005 later whales and 56 days. Both whales nearer than 2 km, where the rule never errs, +0.43 (0.26 to 0.65), 139 pairs on 21 days. [A second program](recount.py) gives the [same numbers](recount.txt).
+
+**But the older rows of the page do not have this protection.** The first forecast of T-2097 also gives numbers for whales "too far away to be the same one": course -11%, depth -9%, pace -7% of the squared error. There the rule was 2 m/s from the start of one recording to the start of the other, and no room for wrong distances. With room for both, [8, 10 and 92 whales are left](hour-tables.txt) and nothing can be said.
+
+# Third step, written 08:10 UTC before its score: pace and course by the same rule
+
+- The rule of the second step, silence 1 to 45 minutes. **Pace:** logarithm of the middle steady interval, freed of distance and bearing recorder by recorder. **Course:** sideways speed, two whales compared by the cosine of the angle between their bearings.
+- The test seasons alone are hopeless: 197 and 175 later whales on days worth 2.2 and 2.4 equal ones ([counts](more-count.txt)). All of these recordings were scored for pace and course before. **So all seasons count together, and it is a second look, no test on new whales.**
+- **Stands:** likeness above 0 with the lower end of its interval, days drawn anew, for all days and without 10 and 11 September 2018. Otherwise **not decided**, and the page says that a returning whale is not ruled out for that measure.
+- Shown beside it: whole days turned round at random, the first two rules, season by season, and forecasts.
+- For the pace a returning whale is the strongest rival, because a whale keeps its own pace. For the course as well.
