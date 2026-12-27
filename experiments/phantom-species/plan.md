@@ -126,3 +126,18 @@ minute. There is no sample of independently identified whales
 for a classifier accuracy estimate. Independently recompute the
 critical features. No inference of species, interaction or caller
 count from failure to detect the upper band.
+
+## Implementation details before spectral scoring
+
+To check the workbook with whole-second precision, start a second
+before the integer filename time and finish 62 seconds after it.
+This encloses the 60 s file with fractional suffix and 1 s guards.
+No label near an edge. Reject a group if fewer than three scores
+remain before omission. Compare high and low detections using A
+scaled delay, testing all paired low marks before spectral clipping.
+The co-detection count is how many low marks have a match, shifting
+high times only, no wrap. Report shift counts in order −90, −60,
+−35, +35, +60, +90 ms. Reference deletions recompute the primary gate
+one minute at a time without substituting new references. Diagnostic
+features use the same 6 dB gate as the primary. Use the same signed
+16-bit PCM scale for every spectral calculation.
