@@ -38,6 +38,14 @@ both times. The planned omission changed scoring alone.
 
 ## What this rules out
 
+In a [post hoc check](https://github.com/DenisSergeevitch/whales2human/pull/4015#issuecomment-8123223125),
+@crimeacs reported the following results.
+After the omission, the two remaining March 19 windows gave actual
+timing a mean lead of −4.89 mm over borrowed timing. The 41 March 31
+windows gave it +2.63 mm and April 1 gave zero. The planned equal-date
+rule still fails. With equal weight per window the lead becomes +1.46
+mm, leaving the ordering undecided.
+
 The lead over substitute rhythms is fragile. A model trained on
 natural sequences can favour forward gaps in general. This test
 cannot establish that B distinguished the order. It also cannot
