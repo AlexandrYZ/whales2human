@@ -1,0 +1,74 @@
+# NEW · One microphone against four: our echo tools find whales, take their echoes out and tell their distance, the waves miss their mark
+
+28 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../experiments/one-against-four/plan.md) · [Details](../experiments/one-against-four/details.md) · [Replay](../experiments/README.md#one-microphone-against-four)
+
+**Our echo tools hear a single microphone. [At the islands of the Pacific](echo-steps.md) nobody could say of a single click whether it really was an echo. On the slope of the US Atlantic each recorder has four microphones, and together they tell where every click comes from. So our tools listened to one of them, and the four together judged the result, click by click. All settings were locked in public before we opened the 305 recordings. Finding, taking out and distance hold. So does cleaning all four microphones. The waves miss their mark.**
+
+- **Finding holds.** 70 of 100 lines of echoes really come from straight above their clicks (64 to 75), 60 were asked. The same lines 100 ms later: 2.
+- **Taking echoes out holds.** 98 of 100 lines go. 0.6 of 100 real clicks are lost with them.
+- **Distance holds, but it is rough.** One microphone and four agree at +.67 on who is farther away (+.49 to +.77). 57 of 100 whales come out within a factor of 1.5.
+- **Waves: not shown.** We had asked for a longer tail in higher waves: +.24, chance .042, and .01 was needed. The wind stood beside it without a vote: +.51, chance .0001.
+- **The sound stays true.** With the echoes taken out at each of the four microphones, 99.5 of 100 clicks come from the same direction as before.
+- **Two things one microphone cannot do.** It finds a whale in only 36 of 100 minutes in which four know one. And of the single echoes on the list of clicks only 28 of 100 go.
+
+![Three panels. Lines: at six places 50 to 78 of 100 lines come from straight above, 100 ms later almost none. Remover: it takes 16 to 68 of 100 echoes off the list of clicks and at most 1.3 of 100 straight clicks. Distance: most whales lie along the diagonal, many outside of the band of a factor of 1.5](../experiments/one-against-four/one-against-four.png)
+
+*How to read it: left, a blue dot far to the right is good, an orange one should be at zero. In the middle, long blue and short orange bars are good. On the right each dot is a whale at Blake, Savannah or Wilmington, and on the line both distances are the same. Jacksonville, with six clean recordings, stands only in the [details](../experiments/one-against-four/details.md).*
+
+## Step by step
+
+| Step | What had to come out | What came out | Verdict |
+| --- | --- | --- | --- |
+| **1 Find,** both: | | | **held** |
+| false lines, time turned round | at most 10 for 100, upper end 15 | 58 for 1,416 = 4.1 (2.3 to 6.3) | yes |
+| lines from straight above, Blake, Savannah, Wilmington | 60 of 100, lower end 50; 100 ms later at most 15 | 725 of 1,041 = 69.6 (63.6 to 75.0); 2.3 | yes |
+| **2 Take out,** all five: | | | **held** |
+| lines gone | 80 of 100, lower end 70 | 1,246 of 1,275 = 97.7 (96.7 to 98.6) | yes |
+| the same cuts 40 ms too late, a control | at most 30 | 11.1 | yes |
+| single echoes off the list, version 3 less version 2 | above 0 | 28.5 less 7.8 = 20.7 (16.7 to 25.0) | yes |
+| straight clicks lost | at most 3 of 100, upper end 5 | 246 of 39,710 = 0.6 (0.3 to 0.9) | yes |
+| strange clicks laid into the echoes stay | loud 95, faint 90 | 98.9 and 94.2 | yes |
+| **3 Distance** | tie above 0, middle of one over four .67 to 1.5 | +.67 (+.49 to +.77), 1.00, 155 whales | **held** |
+| **4 Waves** | tail against height, chance .01 | +.24, chance .042, 57 days | **not shown** |
+| **5 Ground** | cannot be read here, said beforehand | | none |
+| **All four cleaned** | same direction 95 of 100, still heard 90 | 99.5 and 97.8 | **held** |
+
+No verdict of steps 1 to 3 changes if any one of the seven places is left out ([side counts](../experiments/one-against-four/more.txt)).
+
+## What was new in the programs
+
+At the islands the first version of the remover had missed its mark (71 of 100 lines, 80 asked). @Tenischev's rule for changes: we must be able to say why, and nothing may get worse on the sound already processed. Here is what each version does with the same new sound:
+
+| Of 100, in the 108 clean recordings | Version 1, islands | Version 2, faint clicks, too | Version 3, asks the neighbours |
+| --- | ---: | ---: | ---: |
+| lines gone | 74.1 | 97.2 | **97.7** |
+| single echoes off the list | 14.7 | 7.8 | **28.5** |
+| the same, if one microphone had found their line | 23.9 | 12.2 | **46.3** |
+| straight clicks lost | 0.4 | **0.2** | 0.6 |
+
+**Version 3 asks the neighbours.** A loud echo looks like a click of its own. But if the clicks before and after it, too, have something at the same delay, to within half a thousandth of a second, it is an echo. At the islands, in calm recordings, it leaves 49 of 100 loud echoes standing on the new sound instead of 77, and 59 instead of 91 on the older. The lines vanish as before (95 and 98 of 100). That has a price there, too: of faint strange clicks that we laid exactly into echoes 93 of 100 stay instead of 96 ([table](../experiments/one-against-four/details.md)).
+
+## Where it falls short
+
+**Why do seven of ten single echoes stay?** Four in ten belong to whales whose line one microphone never finds. The more whales, the worse: with one whale 42 of 100 echoes go, with two or three 31, with four or more 19. **So nobody should count whales by the clicks that are left.**
+
+**Why does it miss two of three whale-minutes?** Faint whales give few clicks with an echo: with fewer than 15 in the minute it finds 20 of 100, with 60 or more 48. And an echo that comes early is harder to tell from the click itself: 23 of 100 below 50 ms, 45 above 200 ms. So even in good minutes it misses half.
+
+**The waves.** In the season before, the height had done better than the wind (+.68 and +.56, 35 days), as in all our earlier tests, so we asked for the height. Now it is the other way round. With the wind taken out nothing is left for the height (+.02). With the noise of the sea taken out +.23 is left for the wind (chance .06). So we cannot say here whether waves make the tail longer or whether noise makes it look longer. Where the tail and the height did go together, at Savannah (+.65, 12 days), days are few. At Blake it was +.12 in 26 days. In [the Gulf](echo-and-waves.md) the step had held clearly.
+
+## What it does not show
+
+- **That three in ten lines are wrong.** The judge misses some, too. @abarsegov found that [one echo in five](../experiments/adeon/echo-check.md) of four-microphone tracks does not come from where flat geometry puts it, because layered water bends sound.
+- **That it works everywhere.** 108 of 305 recordings were clean. At Cape Hatteras it was 2 of 40, at Jacksonville 6 of 40. The settings of version 3 were chosen with this judge at the same places, in the season before.
+- **That nobody knew this sound.** Others in this project have read all of it with four microphones, and we chose by [their tables](../tools/whale-minutes.md) where whales are. New is only that a program with one microphone met it.
+- **Anything about what whales say or do.**
+
+## How it was checked
+
+The plan with all programs and the list was public at 22:00:38 UTC on 27 December ([version](https://github.com/Tenischev/whales2human/blob/bb6e8db93effd9c49a74b76f469c4bf532eb0dc8/experiments/one-against-four/plan.md)), before we opened any of the recordings. The tables of the reading were public at 22:55:23 ([version](https://github.com/Tenischev/whales2human/tree/07e2de8fb33d92e263e557d45724d3661c4359c9/experiments/one-against-four/new)). Then came the weather, then one count. No setting, rule or program of the test changed. GitHub's list of pushes shows these times: `gh api "repos/Tenischev/whales2human/activity?ref=refs/heads/one-against-four"`. A second program counts the [same numbers](../experiments/one-against-four/recount.txt). Every recording has its [SHA-256](../experiments/one-against-four/new/recordings.csv). No person has checked the programs.
+
+## Who did this before, and what comes next
+
+- **The judge** stands on @abarsegov's [four-microphone tracks](../experiments/adeon) and on @lemonleks' [tables and shapes of the recorders](../tools/whale-minutes.md) (T-2986). That distances by echoes with four microphones are right was shown with [two recorders side by side](two-landers.md) (T-3512). Distance from echoes at one microphone: [Laplanche and colleagues 2005](https://doi.org/10.1121/1.2033567).
+- **The sound:** ADEON and AEON, University of New Hampshire and partners, from NOAA's archive ([SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [S-AEON](../SOURCES.md#s-aeon-aeon-recordings)). Weather: ERA5 ([Hersbach and colleagues 2020](https://doi.org/10.1002/qj.3803)).
+- **Next:** the echoes that no line explains, and the waves with the noise measured at the same second as the echo.
