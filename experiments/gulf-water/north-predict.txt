@@ -33,3 +33,11 @@ GoMOFS, fields files, at the recorder itself, sense the other one
     2022 AMAR511: NORTH AT -152 if the tide carries the whales, +28 if they go against it. 95% of draws of weeks within 37 degrees. Bearings of T-2986 grow ANTICLOCKWISE. 2203 whales
     2023 AMAR700: NORTH AT -91 if the tide carries the whales, +89 if they go against it. 95% of draws of weeks within 27 degrees. Bearings of T-2986 grow ANTICLOCKWISE. 2123 whales
     2024 AMAR370: NORTH AT -160 if the tide carries the whales, +20 if they go against it. 95% of draws of weeks within 52 degrees. Bearings of T-2986 grow ANTICLOCKWISE. 1436 whales
+measured, buoy N01, 98 to 102 m, sense as in our fit
+    2022 AMAR511: NORTH AT -24 if the tide carries the whales, +156 if they go against it. 95% of draws of weeks within 35 degrees. Bearings of T-2986 grow clockwise. 2203 whales
+    2023 AMAR700: NORTH AT +58 if the tide carries the whales, -122 if they go against it. 95% of draws of weeks within 21 degrees. Bearings of T-2986 grow clockwise. 2123 whales
+    2024 AMAR370: NORTH AT -27 if the tide carries the whales, +153 if they go against it. 95% of draws of weeks within 31 degrees. Bearings of T-2986 grow clockwise. 1436 whales
+measured, buoy N01, 98 to 102 m, sense the other one
+    2022 AMAR511: NORTH AT -117 if the tide carries the whales, +63 if they go against it. 95% of draws of weeks within 37 degrees. Bearings of T-2986 grow ANTICLOCKWISE. 2203 whales
+    2023 AMAR700: NORTH AT -53 if the tide carries the whales, +127 if they go against it. 95% of draws of weeks within 28 degrees. Bearings of T-2986 grow ANTICLOCKWISE. 2123 whales
+    2024 AMAR370: NORTH AT -117 if the tide carries the whales, +63 if they go against it. 95% of draws of weeks within 42 degrees. Bearings of T-2986 grow ANTICLOCKWISE. 1436 whales

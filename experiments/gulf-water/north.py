@@ -26,6 +26,7 @@ AS_SCORED = "--as-scored" in sys.argv                          # the tide with t
 MODELS = {"GoMOFS, 100 to 200 m": "tides.json" if AS_SCORED else "tides-true.json", "NECOFS, middle water": "tides-necofs.json", "NECOFS, near the floor": "tides-necofs-bottom.json"}
 if not AS_SCORED:
     MODELS["GoMOFS, fields files, at the recorder itself"] = "tides-fields.json"
+    MODELS["measured, buoy N01, 98 to 102 m"] = "tides-buoy-n01.json"      # fitted by @sergey-nechaev, comment on #3410, 27 December 2026
 REPS = 2000
 
 

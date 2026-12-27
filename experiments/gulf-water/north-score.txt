@@ -18,3 +18,8 @@ GoMOFS, fields files, at the recorder itself, no vote
     2023: whales carried by the tide say -91, ships +327, apart +58
     2024: whales carried by the tide say -160, ships +233, apart +33
     MEAN COSINE +0.76, limit 0.797: NEITHER
+measured, buoy N01, 98 to 102 m, no vote
+    2022: whales carried by the tide say -117, ships +232, apart -12
+    2023: whales carried by the tide say -53, ships +327, apart +19
+    2024: whales carried by the tide say -117, ships +233, apart -10
+    MEAN COSINE +0.97, limit 0.797: CARRIED BY THE TIDE
