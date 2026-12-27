@@ -68,6 +68,9 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit/README.md) · [Plan](ipi-bandlimit/plan.md) · [Output](ipi-bandlimit/result.txt). At 16 kHz, 33/64 own and 13/28 rival pairs matched versus 37/64 and 17/28 in the wider band. The narrowband advantage changes sign when dropping a block.
 
 
+[T-3590 · A common prey layer improves prediction between independent simulated hunters](prey-layer-control/README.md) · [Plan](prey-layer-control/plan.md) · [Output](prey-layer-control/result.txt). With no response planted, the common layer gave 1.484 s and 2.228 m gains. Exact layer adjustment gave −0.002 s and −0.002 m. Noisy adjustment left 0.563 s and 0.843 m.
+
+
 [T-3560 · None of 17 shortlisted minutes clears the gain seen for a single reflected source](two-path-audit/README.md) · [Plan](two-path-audit/plan.md) · [Output](two-path-audit/result.txt). Three of 14 scored minutes win the raw two-trajectory comparison. Zero clear the false-win margin, versus three of 97 scored comparison minutes at 280 m.
 
 
