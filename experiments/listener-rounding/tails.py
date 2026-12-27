@@ -142,18 +142,29 @@ def exact_minimum(table):
                 choices.append(best)
         reduced.append(choices)
     assert sum(margin(r[0]) for r in reduced) > 0
-    exhausted = []
+    exhausted, prior = [], Fraction(1)
     for cost in range(1 + sum(r[-1].cost for r in reduced)):
-        tried = 0
+        tried, best_upper, candidates = 0, Fraction(1), []
         for choice in allocations(reduced, cost):
             tried += 1
             m = [margin(s) for s in choice if s.n]
             lo, hi = enclosure(m)
-            if 40*lo >= 1:
-                continue
-            p = tail(m)
-            assert lo <= p <= hi
-            if 40*p < 1:
-                return exhausted, choice
+            if 40*lo < 1:
+                p = tail(m)
+                assert lo <= p <= hi
+                if 40*p < 1:
+                    return exhausted, choice
+            # Keep every possible minimizer at an exhausted cost. Weekly
+            # permutations give identical laws. Count all surviving ties.
+            if lo <= best_upper:
+                candidates.append((lo, tuple(sorted(m))))
+                best_upper = min(best_upper, hi)
+        if tried:
+            contenders = {m for lo, m in candidates if lo <= best_upper}
+            best = min(map(tail, contenders))
+            assert 40*best >= 1
+            prior = min(best, prior)
+            print("cost", cost, "best exact lower tail % at or below cost",
+                  f"{float(100*prior):.9f}")
         exhausted.append(tried)
     return exhausted, None

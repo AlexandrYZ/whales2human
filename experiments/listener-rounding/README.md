@@ -120,8 +120,9 @@ A different cost, reference or detector can give another answer.
   At one million draws both versions fail. The exact lower tail
   moves from 3.083% to 2.754%, still above 2.5%.
 * **2022 without random draws.** A different set of five admissions
-  brings the exact lower tail to 2.4934%. No cheaper set passes.
-  The search excluded 5,746 remaining combinations costing zero to
+  brings the exact lower tail to 2.4934%. The best attainable with
+  four or fewer is 2.5824%, still above 2.5%. The search excluded
+  5,746 remaining combinations costing zero to
   four after removing dominated weekly choices. This is a different
   diagnostic from the frozen 4,000-draw decision. The two minima
   should not be interchanged.
