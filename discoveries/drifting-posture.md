@@ -108,6 +108,13 @@ We take the nose from dives. So a stay after the first begins only where its fir
 
 **Was the tag in one of these two places?** A calm whale at the surface lies level. In 19 of the 21 gaps the two readings, 10° wider on each side, hold the level for 85% of the calm time or more. In the other two the tag sat in a third place, and `tilt` gives nothing: 090a from 33,079 to 33,596 s (0%) and 115a from 3,329 to 7,168 s (41%). Three seconds before the dive both readings point 5° down or more in 18 of the 19, so these dives can be used. The other is 061c before 3,682 s, where the two noses lie 150° apart.
 
+**How much does this check prove?** *Added on 27 December 2026, after @crimeacs [had counted it](https://github.com/DenisSergeevitch/whales2human/pull/3765#issuecomment-8123095450).* Two noses far apart hold the level easily. A tag in any place at all would pass in 7.9 of the 21 gaps. 19 passed, so for the gaps as a whole the check stands. For three of them it says little:
+
+- **061c from 3,163 s:** the noses lie 150° apart, and 97% of all places would pass. Do not use `tilt` there.
+- **114b from 21,962 s and 061b from 13,990 s:** neither reading alone is within 10° of level (+12° and −44°, −11° and +12°). The tag may just as well have sat between the two places. `tilt` allows for that: where both noses point down, so does every nose on the short way between them.
+
+[Program](../experiments/nose-axis/chance.py), which needs no recordings · [Output](../experiments/nose-axis/chance.txt)
+
 **The new stay cannot simply begin earlier.** In the last three minutes of a gap the nose of the stay after lies nearer to level in 11, and that of the stay before in 10.
 
 **The surface also speaks for the noses,** which come from dives alone: in 37 of 41 stays with calm time at the surface the middle of it lies within 10° of level. The other four are 106b from 19,904 s (−20°), 078b from 642 s (−10°), and 133b from 2,343 s (−34°) and from 4,615 s (+11°). **Do not use the pitch of these noses at the surface.** On 078b and in the later part of 133b `put_right` leaves the published pitch.
