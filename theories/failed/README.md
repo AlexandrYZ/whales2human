@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-
+- [T-4212 · Depth-matched, buzz-free (>0.50 s) last vs. first click-bout pace in S429C](s429c-depth-matched-first-vs-last-bout-gt05.md) · @kviz781 · [#4212](https://github.com/DenisSergeevitch/whales2human/pull/4212) (`P1 = -0.0049`, `p = 1.0000`, `NOT_SUPPORTED`, reused `S429C`).
