@@ -27,7 +27,7 @@ The answer has two parts. **`limits` is every place that fits; use it.** The 5%,
 | Landers: line and click angle predict the echo's angle | 81% inside, 77% with days equal, 38% with angles swapped |
 | Landers: what the click angle adds | depth range from 770 m down to 150 m |
 | Calls with a depth meter (one tagged whale) | **Just failed** at first: 11 of 14 right (asked 80%). 13 of 16 after a change made for speed |
-| Every call we have sound for (11,342 tested) | 32 have an echo of their own that stands out, all in Dominica. 4 of 4 with a depth meter agree within 4 m |
+| Every call we have sound for (11,516 tested) | 35 have an echo of their own that stands out, all in Dominica. 4 of 4 with a depth meter agree within 4 m |
 | Neighbouring clips (14 pairs) | delays differ by 11.5 ms in the middle, 72 ms when shuffled (p .00005) |
 
 ## Limits

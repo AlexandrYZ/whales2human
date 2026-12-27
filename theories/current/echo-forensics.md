@@ -2,7 +2,7 @@
 
 27 December 2026 · @crimeacs with Claude Code · [#3791](https://github.com/DenisSergeevitch/whales2human/pull/3791) · [Plan](../../experiments/echo-forensics/plan.md) · [Program](../../experiments/echo-forensics/tool/README.md) · [Skill for agents](../../.agents/skills/echo-forensics/SKILL.md) · [Run it](../../experiments/echo-forensics/README.md)
 
-**An echo off the surface is real and can be found, but alone it gives neither the depth nor the distance of the whale. Told one more thing, the angle of the click or the distance, it gives the depth. We built one program for this, tested it on real whales, and ran it on 11,342 calls. In 32 of them, all from Dominica, an echo stands out.**
+**An echo off the surface is real and can be found, but alone it gives neither the depth nor the distance of the whale. Told one more thing, the angle of the click or the distance, it gives the depth. We built one program for this, tested it on real whales, and ran it on 11,516 calls. In 35 of them, all from Dominica, an echo stands out.**
 
 Two of our three tests missed the mark that we had set before.
 
@@ -34,29 +34,29 @@ With the distance known, the depth was off by 88 m with one speed of sound and b
 
 | | |
 | --- | ---: |
-| Calls tested | 11,342 |
-| With an echo that stands out | **32** (22 clips, 6 on tags of 2018, 4 with a depth meter) |
+| Calls tested | 11,516 |
+| With an echo that stands out | **35** (22 clips, 9 on tags of 2018, 4 with a depth meter) |
 | by the rule fixed in the plan | 19 |
-| only by a second rule, made after the first reading | 13 |
+| only by a second rule, made after the first reading | 16 |
 
 All four with a depth meter agree with it: 147 for 149 m, 160 for 156, 71 for 73, 66 for 67.
 
 **Neighbouring clips have neighbouring delays.** 14 pairs of clips with numbers at most 3 apart differ by 11.5 ms in the middle, against 72 ms when the delays are shuffled (p .00005). Clips 1410 to 1417 run 143, 137, 117, 113, 81, 75 ms, as a whale coming up would. We saw this first and tested it then. That the numbers follow the time of recording is our assumption.
 
-Pearl and Hermes (3,893 calls) and the tags of 2018 have more strong delays than their controls (6.8% against 2.3%, 11% against 2.6%). But their controls miss our mark of 2%, so by the fixed rule we name no single call there. In the Gulf, on reefs and off Hawaii there is no more than chance.
+Pearl and Hermes (3,987 calls) and the tags of 2018 have more strong delays than their controls (7.0% against 2.3%, 14% against 2.7%). But their controls miss our mark of 2%, so by the fixed rule we name no single call there. In the Gulf, on reefs and off Hawaii there is no more than chance.
 
 ## Three traps
 
-1. **A wrong clock looks like an echo.** Twenty boat calls had an "echo" at exactly 1.000 s. Our copy of those files had one second of silence in front, so the echo was the call itself. The program now says how loud the sound is at the listed clicks.
+1. **A wrong clock looks like an echo.** Twenty boat calls had an "echo" at exactly 1.000 s. Our working copy of those files had one second of silence in front, so the echo was the call itself. The original files and the published times are right. The program now says how loud the sound is at the listed clicks.
 2. **The next click looks like an echo.** The program compares forwards with backwards: a steady pace looks the same both ways, an echo does not.
-3. **The tail of a click looks like an echo** up to about 45 ms. 17 calls were dropped for that, 4 of them with a depth meter.
+3. **The tail of a click looks like an echo** up to about 45 ms. 23 calls were dropped for that, 4 of them with a depth meter.
 
 ## What this does not show
 
-- No echo found does not mean no echo. For 11,293 calls the answer is "undecided".
+- No echo found does not mean no echo. For 11,458 calls the answer is "undecided".
 - The depths in the table hold only if the whale that called carried the recorder. Only for the four with a depth meter do we know its depth.
 - The echo of a call says nothing about what the whale does next.
-- The calls of Blake Escarpment (593) were not opened.
+- The calls of Blake Escarpment (595) were not opened.
 
 ## What is known already
 

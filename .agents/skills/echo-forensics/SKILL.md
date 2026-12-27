@@ -24,14 +24,14 @@ An echo is a second look at the same whale. One echo gives one equation, and dep
 
 In: `id t1 t2 ...`. Out: `id p delay_ms strength_db limit_db click_db`.
 
-- **Look at `click_db` first.** Under 6 the listed clicks are not in this sound: wrong file, wrong clock or a trimmed copy. We nearly reported 20 echoes at exactly 1.000 s that were the calls themselves, one second late.
+- **Look at `click_db` first.** Under 6 the listed clicks are not in this sound: wrong file, wrong clock or a trimmed copy. We nearly reported 20 echoes at exactly 1.000 s that were the calls themselves: our working copy had a second of silence in front. The original files and the published times were right.
 - The same round delay in every call is a fault of the file or a machine, not water.
 - `upto`: a little over 2 x recorder depth / 1.5, in ms.
 - Always `steady=1`. Without it the whale's own next click can pass for an echo.
 - Always run it again with `shift=-4` and `shift=4`. If more than 2% of those reach p < .01, do not use the collection.
 - Many calls: correct for many tests (5% false discovery) inside each collection.
 - Hits up to 45 ms, or at the edge of the search, are the click's own tail. Drop them.
-- Expect few. Of 11,342 calls 32 had an echo that stood out. A smooth change of delay from call to call is stronger evidence than one strong echo.
+- Expect few. Of 11,516 calls 35 had an echo that stood out. A smooth change of delay from call to call is stronger evidence than one strong echo.
 - No echo found is not "no echo". Say "undecided".
 
 For steady clicking use `verdict` on a table of clicks. "Undecided" is the normal answer with many whales.
