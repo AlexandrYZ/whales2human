@@ -149,6 +149,8 @@ This is a calculation check on the same data, not a replication.
 
 The unchanged model was frozen again and scored on the S04 May 2018 tags (different dates, recordings and annotation release; wearer identity was not checked, so they may include whales also tagged in 2014–2016; *corrected after review*: an earlier version said "different whales"): see [the holdout page](may-wearer-join.md). The wearer started a coda in the second after a non-wearer coda's first click at about 2.1× the rate of other moments at equal own elapsed time, but without the near-coincident (0–0.2 s) excess seen here. Details, the independent checker and the limits are on that page.
 
+The [same timing caveat](may-wearer-join.md#accounting) applies to eligibility and ending controls. This correction did not rescore the 2018 data.
+
 ## Third-party checks (not recomputed here)
 
 - [@weals-theater in #740](https://github.com/DenisSergeevitch/whales2human/pull/740) independently reproduced O 262 of 959 starts against E_own 135.90, HR 2.538 and held-out gain +0.06543 nats per start.
@@ -231,15 +233,20 @@ still assume marked roles and use the original waits. The HR of
 Allowing waits after every wearer click changes the question.
 With immediate role labels a restart of other clicks gains
 +.08126 over history, or +.04398 excluding other rows that share
-clicks with the wearer. With a one-second assumed label delay
+clicks with the wearer. Assuming a one-second delay in role labels,
 the pooled restart gains −.000041 against recent pooled activity.
 This changes the cue, baseline, split and competing waits too, so
-it cannot isolate the effect of delay. In a separate fixed-weight
-check on 1,304 identical starts, restoring
-competitors whose wearer had already started but whose label was
-pending changes +.00640 to −.02664. Restoring all pending competitors
-gives −.02526. The real delay is unknown. These tests cannot decide
-whether a listener reacts to an arrival.
+it cannot isolate the effect of delay. The real delay is unknown.
+
+@weals-theater [already showed in #740](onset-direction.md#a-reversal-on-the-same-812-starts)
+that changing comparison times alone could reverse the advantage
+of earlier over later onsets. Here we compare a pooled restart
+with recent pooled activity. In a **post hoc comparison** under
+the same assumed one-second delay, we held weights and 1,304 starts
+fixed. Restoring only competing waits with an unreported wearer
+start changed the gain from +.00640 to −.02664 nats per start.
+Restoring all pending competitors gave −.02526. These tests cannot
+decide whether a listener reacts to an arrival.
 
 ## Next decisive test
 

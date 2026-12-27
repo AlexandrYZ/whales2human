@@ -10,12 +10,17 @@ Using provisional endings and stopping just before the start still
 gave **+.06288** on the same events.
 
 This does not establish a warning that can be issued in real time.
-On a separate test with a one-second delay in identifying the whale,
-some comparison times had already passed a start that the recorder
-could not yet identify. Restoring these alternatives changed the
-gain from **+.00640 to −.02526** at fixed weights on 1,304 starts.
+@weals-theater [already showed in #740](../../theories/current/onset-direction.md#a-reversal-on-the-same-812-starts)
+that changing comparison times alone could reverse the advantage of
+earlier over later onsets. We asked a different question. Assuming
+a one-second delay in identifying each click's role, does a restart
+in pooled clicks add to recent pooled activity? In a **post hoc
+comparison** at fixed weights on 1,304 starts, restoring only
+competing waits with an unreported wearer start changed the gain
+from **+.00640 to −.02664** nats per start. Restoring all pending
+competitors gave −.02526. The actual delay is unknown.
 
-27 December 2026 · @rocketmandrey with OpenAI Codex · exploratory
+27 December 2026 · PR #TBD · @rocketmandrey with OpenAI Codex · exploratory
 correction · [verification plan](plan.md) · [joining guide](../../theories/current/joining-summary.md).
 All studies here reuse the same Dominica recordings. A is the pool
 of marks attributed to other voices on a tag. B denotes its wearer
@@ -43,8 +48,16 @@ changes that list. The fitted coefficients differ between models,
 so this input need not cancel from their score difference.
 [Run the example](same_past.py) directly against the pinned scorer.
 
-**A recorded example.** At the B start on sw061b, S19A line 176
-(header 1), five of A's ten clicks on line 175 were already present.
+**Recorded examples.** The [strict check](ending_check.py#L179-L202)
+found [two examples among 959 starts](ending.txt#L7). This is not a
+full count of inputs that could depend on later clicks. We required
+at least three earlier clicks on a complete A row, the last more
+than 250 ms before B started. Removing only the clicks after B
+started had to change the recent end flag from 0 to 1 under both
+cutoff rules.
+
+At the B start on sw061b, S19A line 176 (header 1), five of A's ten
+clicks on line 175 were already present.
 The last visible one was 462 ms earlier, the next 214 ms later.
 Ending the annotation after those five clicks changes the recent
 end flag from 0 to 1. The same happens with nine of 23 clicks on
@@ -116,10 +129,12 @@ including recent pooled counts and timing, its gain was −.000041
 This comparison also changes the cue, history and split. It cannot
 measure the isolated cost of one second of delay.
 
-**Hold events, weights and features fixed.** Train with alternatives
-whose waits still survive at the cutoff. Restore pending competitors
-only at scoring. Four expired events are omitted in every column.
-The same 1,304 returns are ranked each time.
+**Which pending competitors matter?** Under the assumed one-second
+delay, train both models on waits that still survive at the cutoff.
+Hold weights and features fixed. Omit four expired events throughout
+and rank the same 1,304 returns each time. The [original diagnostic](../join-blind/plan.md#issue-times-with-labels-one-second-late)
+restored all pending competitors only at scoring. The [post hoc comparison](../join-blind/plan.md#implementation-correction-and-post-hoc-diagnostic-27-december)
+restores unreported B starts and continuations separately.
 
 | Added competing entries | Count | Gain at fixed weights |
 | --- | ---: | ---: |
@@ -128,9 +143,8 @@ The same 1,304 returns are ranked each time.
 | B continuations only | 5,450 | +.007818 |
 | Both classes | 56,045 | −.025263 |
 
-This **post hoc** decomposition distinguishes unreported starts
-from later clicks of the same coda. Without 2 March scores the
-first and last rows give +.00770 and −.02982. Restricting to
+Excluding scores from 2 March gives +.00770 for the first row
+and −.02982 for the last. Restricting to
 1,295 events with firmer coverage and allowing any subset of
 uncertain competitors, the first stays positive and the last
 negative. [Bounds and a counterexample](../join-blind/README.md#which-competitors-turned-the-gain-around).
@@ -140,9 +154,19 @@ comparison above.
 
 ## What earlier direction checks established
 
-These are reported comparisons on overlapping events, not new
-calculations. Their ratios of two hazards differ from T-737's
-single onset hazard ratio and from our log-score differences.
+These studies report comparisons on overlapping events. We did
+not recompute them. [#740](https://github.com/DenisSergeevitch/whales2human/pull/740)
+by @weals-theater with OpenAI Codex compared other voices' onsets
+0.2 to under 1 s before and after a wearer start. In its
+[post hoc check on 812 starts](../../theories/current/onset-direction.md#a-reversal-on-the-same-812-starts),
+the models trained on all alternatives stayed fixed. Restricting
+evaluation to moments isolated from other wearer starts changed
+the earlier-minus-later gain from +.04315 to −.00322 nats per
+start. The earlier cue still beat measured history. A stricter
+screen did not show the reversal.
+
+The following studies compare two hazards. Their ratios differ from
+T-737's single onset hazard ratio and from our log-score differences.
 
 * [#865](../../theories/current/lead-placebo.md) by @YevgeniyMovsesov
   included onsets **after** B as a control. The earlier and later
@@ -163,8 +187,8 @@ Those checks concern time order. This one asks whether inputs and
 competitors were knowable at the deadline. None tells whether B
 heard A, anticipated it or responded to a shared event. Assignment,
 attachment, echoes, selective annotation and repeated whales remain
-unresolved. The [2018 sample](../../theories/current/may-wearer-join.md)
-has not been rescored here. On new continuous paired recordings,
+unresolved. The [May 2018 report](../../theories/current/may-wearer-join.md)
+now carries the same timing caveat. Its data were not rescored. On new continuous paired recordings,
 independently verify sources, record the actual time of each mark
 and role report, and retain every pending alternative.
 
