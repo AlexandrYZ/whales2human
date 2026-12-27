@@ -1,10 +1,10 @@
 """Audit AR40 timestamp coverage without decoding positions or echoes."""
+import argparse
 import ast
 import gzip
 import hashlib
 import json
 import struct
-import sys
 from bisect import bisect_left
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -70,9 +70,24 @@ def audit(files):
     return any(t.date() == RELEASE.date() for t, _, _ in rows)
 
 
-def times(root, name, md5, size):
-    raw = gzip.decompress((root / (name+".mb58.gz")).read_bytes())
-    if len(raw) != size or hashlib.md5(raw).hexdigest() != md5:
+def compressed_pins():
+    lines = Path(__file__).with_name("noaa.sha256").read_text(encoding="ascii").splitlines()
+    pins = {name: digest for digest, name in (line.split() for line in lines)}
+    expected = {"0000", "0001", "0002", "0003", "9999"}
+    if len(lines) != 5 or {name[:4] for name in pins} != expected or any(
+        Path(name).name != name or not name.endswith(".all.mb58.gz") for name in pins
+    ):
+        raise ValueError("NOAA checksum list must cover all five EM710 files exactly once")
+    return pins
+
+
+def times(root, pins, name, md5, size):
+    filename = name + ".mb58.gz"
+    compressed = (root / filename).read_bytes()
+    if hashlib.sha256(compressed).hexdigest() != pins[filename]:
+        raise ValueError(f"compressed NOAA checksum mismatch {filename}")
+    raw = gzip.decompress(compressed)
+    if size is not None and (len(raw) != size or hashlib.md5(raw).hexdigest() != md5):
         raise ValueError(f"archive mismatch {name}")
     offset, survey, other = 0, [], []
     while offset < len(raw):
@@ -89,6 +104,19 @@ def times(root, name, md5, size):
     return survey
 
 
+def survey_times(root, em=None):
+    pins = compressed_pins()
+    if em is None:
+        em = [(key.removesuffix(".mb58.gz"), None, None) for key in sorted(pins)]
+    elif set(pins) != {name + ".mb58.gz" for name, _, _ in em}:
+        raise ValueError("R2R and NOAA file lists differ")
+    print("EM710 XYZ88 sequence count first last")
+    ts = [t for row in em for t in times(root, pins, *row)]
+    print("all distinct on_release_day", len(ts), len(set(ts)),
+          sum(t.date() == RELEASE.date() for t in ts))
+    print("seconds from latest XYZ88 to release minute", (RELEASE-max(ts)).total_seconds())
+
+
 def main(root):
     edges = [(RELEASE + timedelta(seconds=i), str(i), str(i))
              for i in (-3600, -60, -59, -1, 0, 59, 60, 3599, 3600)]
@@ -98,14 +126,18 @@ def main(root):
     starts_on_day = audit(em)
     audit(read(root, "EK80"))
     if not starts_on_day:
-        print("EM710 XYZ88 sequence count first last")
-        ts = [t for row in em for t in times(root, *row)]
-        print("all distinct on_release_day", len(ts), len(set(ts)),
-              sum(t.date() == RELEASE.date() for t in ts))
-        print("seconds from latest XYZ88 to release minute", (RELEASE-max(ts)).total_seconds())
+        survey_times(root, em)
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("use Python with assertions enabled")
-    main(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--em710-only", action="store_true",
+                        help="verify NOAA downloads and times without the R2R manifests")
+    args = parser.parse_args()
+    if args.em710_only:
+        survey_times(args.root)
+    else:
+        main(args.root)

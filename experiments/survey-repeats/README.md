@@ -24,27 +24,37 @@ The same ship and cruise supply all three clock windows. These counts exhaust th
 
 ## Replay
 
-From the repository root with a POSIX shell, curl and Python 3.12, keep the downloads outside the checkout. The program pins each manifest by SHA-256 of sorted row arrays serialized as compact JSON and compares uncompressed file sizes and MD5s to those manifests. The NOAA files are compressed containers of the original R2R bytes.
+From the repository root with a POSIX shell, curl and Python 3.12, keep the downloads outside the checkout. The program pins each manifest by SHA-256 of sorted row arrays serialized as compact JSON and compares uncompressed file sizes and MD5s to those manifests. A replay update on 27 December 2026 adds [SHA-256 checksums for the five NOAA downloads](noaa.sha256), including the temporary file 9999. These digests cover the compressed bytes as served, before decompression. `check.py` requires exactly one digest per EM710 file and checks it before unpacking the file. Recompression can change this digest even if the survey itself stays the same.
 
 ```sh
 set -eu
 d=$(mktemp -d)
 p=experiments/survey-repeats
-for id in 136186 136461
-do
-    curl -fsSL "https://www.rvdata.us/search/fileset/file-manifest/$id" -o "$d/files$id.html"
-done
 u=https://data.ngdc.noaa.gov/platforms/ocean/ships/neil_armstrong/AR40/multibeam/data/version1/MB/em710
 for stem in 0000_20191021_161630_Armstrong 0001_20191021_161931_Armstrong 0002_20191021_164930_Armstrong 0003_20191021_171931_Armstrong 9999_191021161917_tmp
 do
     f=$stem.all.mb58.gz
     curl -fsSL --retry 3 "$u/$f" -o "$d/$f"
 done
+python3 -I "$p/check.py" "$d" --em710-only > "$d/em710"
+sed -n '/^EM710 XYZ88 sequence/,$p' "$p/result.txt" > "$d/expected"
+diff -u "$d/expected" "$d/em710"
+```
+
+This block checks the five compressed files, the 3,939 XYZ timestamps against their range-angle counterparts and the survey endpoints. It runs even if the R2R site is offline. To add the two R2R inventory checks, the file-size and MD5 comparison after decompression, and all EK80 counts, continue in the same shell. Both diffs should be empty.
+
+```sh
+for id in 136186 136461
+do
+    curl -fsSL --retry 3 "https://www.rvdata.us/search/fileset/file-manifest/$id" -o "$d/files$id.html"
+done
 python3 -I "$p/check.py" "$d" > "$d/out"
 diff -u "$p/result.txt" "$d/out"
 ```
 
-Codex implemented the comparison and checked synthetic edge times. Early download attempts failed or left incomplete streams. All five complete files passed the manifest checks. A separate local implementation read EK80 names by regular expression and counted integer seconds from the boundary. It reproduced all 12 window counts. Searching independently for framed EM710 seabed image headers (Y) and reading only their dates and times recovered the same counts and endpoints for each file and 3,939 distinct times in total. The [NOAA inventory](https://service.rvdata.us/data/cruise/AR40/fileset/136186) likewise reports 3,939 records. These checks share the original survey.
+To check the five downloads separately on a system with GNU coreutils, run `pins=$(pwd)/$p/noaa.sha256` and then `(cd "$d" && sha256sum -c "$pins")` from the same shell. Expect five OK lines.
+
+Codex implemented the comparison and checked synthetic edge times. Early download attempts failed or left incomplete streams. In the original 26 December run, all five complete files passed the manifest checks. A separate local implementation read EK80 names by regular expression and counted integer seconds from the boundary. It reproduced all 12 window counts. Searching independently for framed EM710 seabed image headers (Y) and reading only their dates and times recovered the same counts and endpoints for each file and 3,939 distinct times in total. The [NOAA inventory](https://service.rvdata.us/data/cruise/AR40/fileset/136186) likewise reports 3,939 records. These checks share the original survey.
 
 ## Sources
 
