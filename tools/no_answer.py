@@ -1,10 +1,14 @@
 """Write copies of the two tables of Dominica exchanges in which no whale can have answered another.
 
-  python3 tools/no_answer.py OUT RETAG.csv [DIALOGUES.csv] [--world family] [--tables 20] [--first 1]
+  python3 tools/no_answer.py OUT RETAG.csv [DIALOGUES.csv] [DOMINICA.csv] [--world family] [--tables 20] [--first 1]
 
 RETAG.csv is S19A and DIALOGUES.csv is S01 (sperm-whale-dialogues.csv), both as published. OUT/family01/retag.csv,
 OUT/family01/sperm-whale-dialogues.csv and so on hold the same codas. The calls of the tag wearer stay where they are. Those of every other
 whale are moved, a whole voice at a time, so that whatever they answered was said at another time.
+
+DOMINICA.csv is the other table of S01, DominicaCodas.csv. No call is moved in it. But many programs look up there, by its number, on which day
+a call of S19A was heard. In OUT/family01/DominicaCodas.csv a moved call has the day, the unit and the clan of its new place. Give it whenever
+your program reads that file.
 
   --world turned  the voice stays in its exchange and is turned round inside the time that it took. The two whales still share the
                   exchange, its types, pace and noise, but not the moment
@@ -27,6 +31,8 @@ from pathlib import Path
 
 RETAG = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 DIALOGUES = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
+DOMINICA = "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"
+NAMES = {RETAG: "retag.csv", DIALOGUES: "sperm-whale-dialogues.csv", DOMINICA: "DominicaCodas.csv"}
 PAUSE = 15.0          # s from start to start: a longer one ends an exchange
 JITTER = 6.0          # s either way
 LEAST = 4.0           # s that a voice is turned by at least: from one coda of a whale to its next it is usually four
@@ -241,6 +247,22 @@ def put(row, k, value):
         row[k] = repr(round(value, 6))
 
 
+def days(retag, dominica, found):
+    """DominicaCodas.csv with the day, the unit and the clan of its new place for each coda of S19A that went to another recording."""
+    head, rows, _ = dominica
+    col, number = {n.lstrip("\ufeff"): k for k, n in enumerate(head)}, retag[0].index("codaNUM2018")
+    rows, line, place = [list(r) for r in rows], {r[col["codaNUM2018"]]: n for n, r in enumerate(rows)}, {}
+    for r in retag[1]:                                             # all numbered calls of one tag have the same four entries
+        if r[number] in line:
+            place.setdefault(r[retag[0].index("Tag")], dominica[1][line[r[number]]])
+    for c in found:
+        n = line.get(retag[1][c.rows["retag"]][number]) if "retag" in c.rows else None
+        if n is not None and c.new != c.at and c.place["tag"] != c.tag:
+            for name in ("Date", "Clan", "Unit", "UnitNum"):
+                rows[n][col[name]] = place[c.place["tag"]][col[name]]
+    return head, rows
+
+
 def tables(retag, dialogues, found):
     """Both tables with the codas in their new places."""
     out = {}
@@ -302,16 +324,22 @@ def main():
         if k in words[:-1]:
             i = words.index(k)
             option[k], words = words[i + 1], words[:i] + words[i + 2:]
-    if len(words) not in (2, 3) or option["--world"] not in ("turned", "family", "all", "none"):
+    if len(words) not in (2, 3, 4) or option["--world"] not in ("turned", "family", "all", "none"):
         sys.exit(__doc__)
     retag = table(words[1], RETAG)
-    dialogues = table(words[2], DIALOGUES) if len(words) == 3 else None
+    more = {hashlib.sha256(Path(w).read_bytes()).hexdigest(): w for w in words[2:]}
+    if not more.keys() <= {DIALOGUES, DOMINICA}:
+        sys.exit("Only the two published tables of S01 can follow S19A: sperm-whale-dialogues.csv and DominicaCodas.csv")
+    dialogues, dominica = (table(more[sha], sha) if sha in more else None for sha in (DIALOGUES, DOMINICA))
     found, world = codas(retag, dialogues), option["--world"]
     for seed in range(int(option["--first"]), int(option["--first"]) + int(option["--tables"])):
         move(found, world, seed, families(retag))
-        for kind, (head, rows) in tables(retag, dialogues, found).items():
-            old = retag if kind == "retag" else dialogues
-            write(Path(words[0], f"{world}{seed:02d}", "retag.csv" if kind == "retag" else "sperm-whale-dialogues.csv"), head, rows, old[2])
+        new = tables(retag, dialogues, found)
+        if dominica:
+            new["dominica"] = days(retag, dominica, found)
+        for kind, (head, rows) in new.items():
+            sha, old = dict(retag=(RETAG, retag), dialogues=(DIALOGUES, dialogues), dominica=(DOMINICA, dominica))[kind]
+            write(Path(words[0], f"{world}{seed:02d}", NAMES[sha]), head, rows, old[2])
 
 
 if __name__ == "__main__":

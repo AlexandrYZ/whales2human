@@ -1,5 +1,6 @@
 """Tell from the runs of again.py which commands say yes too often where no whale can have answered another.
 
+  python3 -I experiments/no-answer/sort.py prints WORK LAID IDS.txt              after the stage `plain`: the commands that print a p or a range and open one of the two tables
   python3 -I experiments/no-answer/sort.py read WORK VALUES.csv                  every p and every range of a difference, on each table. Prints counts only
   python3 -I experiments/no-answer/sort.py screen VALUES.csv FLAGGED.txt YES.txt  the commands to run on fresh tables: flagged by the first eight, or with a published yes
   python3 -I experiments/no-answer/sort.py decide VALUES.csv DECIDED.csv         each value that depends, with its counts on the first and on the fresh tables. Also prints the commands for `all`
@@ -82,6 +83,22 @@ def block(path):
             out.append([s["id"], s["program"], r["args"], d["page"], key[0], str(key[1])[:200], key[2], key[3], kind, line, dep, own, json.dumps(value),
                         json.dumps(more[1]) if more else "", json.dumps({t: v[1] for t, v in use.items()}), asked])
     return out, sums
+
+
+def prints(work, laid, out):
+    """The commands that end well on the published tables and print a p or a range, if they or an earlier command of their block open one of the two tables."""
+    names, seen, ids = {str(f.relative_to(Path(laid, "family01"))) for f in Path(laid, "family01").rglob("*") if f.is_file()}, set(), set()
+    for path in sorted(Path(work, "runs").glob("*.gz")):
+        d, opened = json.load(gzip.open(path, "rt")), False
+        for s, r in zip(d["steps"], d["passes"]["plain"]):
+            opened |= bool(names & set(r["opened"]))
+            if s["id"] is None or r["code"] != 0 or s["id"] in seen:
+                continue
+            seen.add(s["id"])
+            if opened and values.of({"": r["out"], **r["files"]})[0]:
+                ids.add(s["id"])
+    Path(out).write_text("".join(f"{k}\n" for k in sorted(ids)))
+    print(len(seen), "commands end well on the published tables.", len(ids), "of them print a p or a range and stand in a block that opens one of the two tables")
 
 
 def read(work, out):
@@ -185,7 +202,7 @@ def decide(path, out):
 if __name__ == "__main__":
     if sys.argv[1:] == ["--help"]:
         print(__doc__)
-    elif len(sys.argv) in (4, 5) and sys.argv[1] in ("read", "screen", "decide", "sample") and len(sys.argv) == 4 + (sys.argv[1] == "screen"):
-        dict(read=read, screen=screen, decide=decide, sample=sample)[sys.argv[1]](*sys.argv[2:])
+    elif len(sys.argv) in (4, 5) and sys.argv[1] in ("prints", "read", "screen", "decide", "sample") and len(sys.argv) == 4 + (sys.argv[1] in ("prints", "screen")):
+        dict(prints=prints, read=read, screen=screen, decide=decide, sample=sample)[sys.argv[1]](*sys.argv[2:])
     else:
         sys.exit(__doc__)

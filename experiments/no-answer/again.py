@@ -61,7 +61,8 @@ names_again.WORDS.update({"DIALOGUES.csv": DIALOG, "DIALOGUES_CSV": DIALOG, "S01
                           "../s19a-audit.csv": RETAG, "../S04": "$D/S04", "~/whales-data/S04": "$D/S04", "../behaviour-labels/deployments.csv": WORN,
                           **{x: "$D/clall.txt" for x in ("../private/clall.txt", "D/clall.txt", "DATA/clall.txt")}})
 NEW = re.compile(r"(?:\.\./private|/private|PRIVATE)/.+|(?:PRIVATE|LOCAL)_CASES[._]\w+")   # a file that the program makes itself
-HASHES = {"17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856": "retag.csv", "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2": "sperm-whale-dialogues.csv"}
+HASHES = {"17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856": "retag.csv", "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2": "sperm-whale-dialogues.csv",
+          "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45": "DominicaCodas.csv"}
 TABLE = r"S19A|s19a|[Rr]etag|RETAG|dswp-2014|sperm-whale-dialogues|\bS01\b|DIALOG|dialogues"
 TIME = r"TsTo"
 OWN = "tools/rerun.py", "one-day-two-names", "pacific-steps", "no-answer", "no_answer", "slow-click-rest", "slow-click-surfacing", "slow-click-hunt-over"  # the last three belong to tests on other tables that wait

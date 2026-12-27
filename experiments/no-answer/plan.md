@@ -163,3 +163,27 @@ I expect more than one in ten commands about two whales to be flagged in `family
   - **The repair.** `again.py` now keeps this in the file of the block. Three of the 15 blocks, taken through all stages from the beginning, no longer stop at an assert. All 15 are run again on the same fresh tables. No other block, no rule and no table changes.
   - The 18 are 228, 278, 390, 406, 416, 419, 420, 634, 650, 898, 1204, 1206, 1424, 1823, 1870, 2268, 2847 and 3758 in [read.csv](read.csv). Ten of them are about two whales. Three belong to [coda-delay](../../theories/failed/coda-delay.md), one of the ten pages that conclude yes.
   - The result page will give the counts before and after.
+- **27 December, 10:26 UTC: checks of the input, a second reading, and tables to be run again. All of it came after the counts were seen,** those of `all` too.
+  - **The question.** `again.py` switches off all assert statements of 32 blocks. [The maintainer asked](https://github.com/DenisSergeevitch/whales2human/pull/3587#pullrequestreview-6520222962) which of them check the input and not a published total. [asserts.py](asserts.py) ran these blocks again on the published tables and on one table of each world, and wrote down each condition. All 568 hold on the published tables, 123 fail on a moved one. Read by hand, 84 of these compare with a published number or a stored result, 17 belong to the program's own arithmetic or to a second program, and 22 ask something of the input ([asserts.csv](asserts.csv)).
+  - **The 18 commands of the last note** ([stopped.csv](stopped.csv)). Twelve had stopped at a published number, a stored result or a difference between two programs. Six had stopped at a check of the input: 228, 278, 1204, 1424, 2268 and 3758.
+    - The three of coda-delay are among the twelve. Their program wants 3,776 calls whose side is known, and `family` has 3,744 to 3,783. It also wants 3,933 rows and a side for each call outside sw133b. Both hold in all 76 moved tables ([asserts.txt](asserts.txt)).
+    - 1424 stops because in `family` one to four of the 3,933 calls carry the number 1 of the tag wearer and are another whale's by the column `Focal`. This is a slip of [no_answer.py](../../tools/no_answer.py): it takes a voice for another whale's when all its codas stand in S01 only. The tables stay as they are, because all runs would have to be done again.
+  - **New rule: a table that fails a command's own check of its input counts as one on which the command stops.** So 278 and 1424 are not judged in `family` and `all`.
+  - **New: lists by row number.** The rows of a moved table are sorted anew. Six commands take something for each call from a second list by the number of the row (5, 228, 1817, 1819, 1823, 3758), so they give it to another call. 2268 joins such a list by the number of the call and then compares the old times. All seven are set aside in every world.
+  - **New: two tag wearers.** 1204 and 1206 ask what one tag wearer does after a call of another. The calls and movements of both stay where they are, so these tables cannot judge it. Set aside.
+  - **Corrected: calls whoever makes them.** By the rule of 05:06 UTC they belong to *one whale*. I had counted 831, 832 and some values of 644, 645, 826, 2982, 2987, 2993 and 2994 as *two whales*, although the wearer's own calls are among them, and those stay where they are. So three rows of [yes.csv](yes.csv) are about one whale too, and `claims.py` leaves them out. For this I went through all commands about two whales, also those that never say yes too often.
+  - **The counts so far,** commands about two whales that say yes too often:
+
+    | | `turned` | `family` | `all` |
+    | --- | ---: | ---: | ---: |
+    | Before the repair of the runner (08:06) | 88, 26% | 56, 16% | not read |
+    | After it | 89, 26% | 59, 17% | 57, 17% |
+    | With the checks of the input | 89, 26% | 57, 17% | 56, 16% |
+    | With the other changes above | 84, 25% | 53, 16% | 53, 16% |
+    | The same runs by the rules of 05:06 UTC | 99, 30% | 76, 23% | 65, 20% |
+
+    The first three rows are shares of about 340 commands, the last two of about 330. The first reading is in git: `git show c4be3d2248:experiments/no-answer/read.csv`.
+  - **Still to be run: the day of a call.** The failed check of 278 led to a fault in the tables that hardly any program checks. Many look up the day of a call by its number in the other table of S01, `DominicaCodas.csv`. A call that moves keeps its number, so they got the day on which it was really made. In `family` this is wrong for 948 to 1,098 of 3,774 calls, in `all` for 1,890 to 2,095, in `turned` for none.
+    - `no_answer.py` now writes this table too, with the day, the unit and the clan of the new place. The two other tables stay the same, byte for byte.
+    - 112 of the 775 commands open it, in 71 blocks, and in two more blocks an earlier step does. All tables of `family` and `all` are run again for these 73 blocks, the first eight too. The new runs replace the old ones, whatever they say. No result of them has been looked at.
+    - If the screen now flags other commands, I read them by the same rules. 278 is then judged again, if its check holds.

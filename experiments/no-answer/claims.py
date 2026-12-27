@@ -64,7 +64,8 @@ def main(decided, out=None):
     print("\nThe values that the first lines of a page quote for a yes about two whales (yes.csv):")
     for row, v in read.quoted(found):
         told = ", ".join(f"{w}: yes on {v[f'{w}_yes']}, as strong on {v[f'{w}_as_strong']} of {v[f'{w}_asked']}" for w in (*WORLDS, "all") if int(v[f"{w}_asked"]))
-        print(f"  {row['page']}, command {row['id']}: {needs(v) if judged(v) else 'not judged'}. {told}. {row['line'][:110]}")
+        kind = "" if v["about"] == read.TWO else f"about {v['about']}, not counted here. "
+        print(f"  {row['page']}, command {row['id']}: {kind}{needs(v) if judged(v) else 'not judged'}. {told}. {row['line'][:110]}")
 
 
 def tell(name, rows):

@@ -6,12 +6,13 @@
 
 DECIDED.csv comes from `sort.py decide`. read.csv has a row for each command that the first tables flag (set `flagged`), for each of the 60 others that were drawn
 (`drawn`), and for each other command with a published yes that depends on who answered whom (`yes`, only for claims.py). yes.csv names the values that the first
-lines of the pages quote for a yes about two whales. The columns of read.csv:
+lines of the pages quote for a yes about two whales. Three of its rows turned out to be about one whale (read.csv) and count for nothing. The columns of read.csv:
 
   about      what its values are about
   but        patterns for the lines that are about something else, `pattern => class`. A pattern is looked for in "NUMBER PLACE | LINE".
              NUMBER tells equal lines apart, PLACE says whether it is a p or a range and where it stands in the line
   aside      why the moved tables cannot judge this command
+  unfit      the worlds whose tables fail a check that the program makes of its own input (asserts.csv). There it counts as a command that stops
   page       two whales: the page that explains the program. Else the page on which the command stands
   concludes  yes, no or open: what this page says to the question of the line
   also       for a yes: does another comparison on the page, one that is not flagged, carry it too?
@@ -47,6 +48,8 @@ def load(path, aside=True):
         v["first"] = int(v["first_family"]), int(v["first_turned"])
         v["flagged"], v["moves"], v["often"], v["few"] = max(v["first"]) >= 3, v["moves"] == "1", v["too_often_in"].split(), v["too_few_tables_in"].split()
         v["about"] = about(read[v["id"]], v, aside) if v["id"] in read else None
+        v["unfit"] = [w for w in v["often"] if v["id"] in read and w in read[v["id"]]["unfit"].split()] if aside else []
+        v["often"], v["few"] = [w for w in v["often"] if w not in v["unfit"]], v["few"] + v["unfit"]
         found.setdefault(v["id"], []).append(v)
     return read, found
 
