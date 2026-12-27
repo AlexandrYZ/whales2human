@@ -31,6 +31,12 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3537 · Two days of joint BLE recording yield no nearby AIS track](ble-ais-overlap/README.md) · [Plan](ble-ais-overlap/plan.md) · [Output](ble-ais-overlap/result.txt). The 288 headers give 95 pairs and 285 disjoint minutes under all three clock settings. Neither daily archive had a point within 10 km among 15,076,481 AIS rows.
 
+
+[T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation/README.md) · [Plan](ship-separation/plan.md) · [Output](ship-separation/result.txt). Two sight lines admit identical delays. At three horizontal directions spaced 60° apart the tightest ideal error ceiling across six pairs is 1.705 ms.
+
+
+[T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict/README.md) · [Plan](lag-conflict/plan.md) · [Output](lag-conflict/result.txt). Even a 90 m perturbation falls short of the 117.910 m minimum. In 26 nonreserved bins the largest nearest-pair change was 2.460 ms versus 5.257 ms for farthest pairs.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
@@ -62542,6 +62548,34 @@ python3 -I $E/climb_checks.py --data "$D" --out $E/climb_checks.txt --out134 $E/
 
 Expect 94 development and 42 held-out dives, cue `C2_pace` (+0.00012), held-out gain `+0.00110`, bootstrap `+0.00048 to +0.00157` and `VERDICT: HELD` in `result.txt`. In `climb_checks.txt` expect 77.8% of the held-out event rows already climbing, 90.8% of the gain from rows already climbing, `+0.00001` on rows not yet climbing, and `VERDICT: NOT HELD (inconclusive)` with the tag put back. `robust.py` takes several minutes, the others under a minute each. No manual step. The held-out dates are reused (see [Which recordings count](#which-recordings-count)).
 
+## T-3544 · Do neighbouring gaps in codas stand in simple ratios?
+
+[Plan](rhythm-ratio-quantization/plan.md), frozen in `73216c615` · [Result](../theories/failed/rhythm-ratio-quantization.md) · [Planned numbers](rhythm-ratio-quantization/results.json) · [Numbers added after scoring](rhythm-ratio-quantization/after_scoring.json)
+
+Python 3.11+, standard library only. Place the five verified CSVs (`S02`, `S782M`, `S01`, `S03`, `S19A`) under `$INPUTS_DIR` outside the repository. Both scripts verify the SHA-256 checksums first. `check.py` imports nothing from `score.py`.
+
+```sh
+python3 -I experiments/rhythm-ratio-quantization/score.py \
+  --inputs-dir "$INPUTS_DIR" \
+  --out experiments/rhythm-ratio-quantization/results.json
+python3 -I experiments/rhythm-ratio-quantization/check.py \
+  --inputs-dir "$INPUTS_DIR" \
+  --results experiments/rhythm-ratio-quantization/results.json
+```
+
+Expect `VERDICT: ISOCHRONY_ONLY (H1 pass 4/5: ['S02', 'S782M', 'S01', 'S19A']; H2 pass 0/5: [])` and `CHECK PASS: 5/5 datasets, all compared values within 1e-11`. For the numbers added after scoring:
+
+```sh
+python3 -I experiments/rhythm-ratio-quantization/score.py --after \
+  --inputs-dir "$INPUTS_DIR" \
+  --out experiments/rhythm-ratio-quantization/after_scoring.json
+python3 -I experiments/rhythm-ratio-quantization/check.py \
+  --inputs-dir "$INPUTS_DIR" \
+  --after experiments/rhythm-ratio-quantization/after_scoring.json
+```
+
+Expect `CHECK PASS (added after scoring)`.
+
 ## Own coda in a deep pause and the restart of search clicks
 
 [Result](../theories/current/caller-pause-resume.md) · [Plan](caller-pause-resume/plan.md) · [Scorer](caller-pause-resume/score.py) · [Second program](caller-pause-resume/second.py) · [Post hoc description](caller-pause-resume/posthoc.py)
@@ -62712,6 +62746,29 @@ python3 -I experiments/hear_new_survey_posthoc3.py --dominica $D/S01/DominicaCod
 ```
 
 Expect coverage 0.7588 (0.6998–0.8131) on 6,181 codas and 57 dates, random rhythm 0.0218 and `VERDICT BROKEN`; the recount prints `P1 False P2 True P3 True -> BROKEN`. The three post hoc outputs do not change the verdict. The last one runs `coda_1386.py` unchanged and prints `T-1386 gate: 4441 inside` (0.8097 of 5,485 rows, 0.7185 of all 6,181), the split by file name (0.7604 and 0.7586), the 2018 rows (0.8012), other radii, and the misses in two parts: 721 on duration, 675 on rhythm.
+
+## T-3545 · Clans recorded at the same Pacific place
+
+[Page](../theories/current/pacific-character-displacement.md) · [report](pacific-character-displacement/report.md) · [plan](pacific-character-displacement/plan.md). Python 3.11 or later, nothing else. Keep `pacific_coda_data.csv` of [S02](../SOURCES.md#s02-pacific-codas) outside the repository. The programs check its SHA-256, except `added_check.py`.
+
+```sh
+python3 -I experiments/pacific-character-displacement/score.py --s02 "$D/S02/pacific_coda_data.csv" --out experiments/pacific-character-displacement/results.json
+python3 -I experiments/pacific-character-displacement/check.py --s02 "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/pacific-character-displacement/added.py --s02 "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/pacific-character-displacement/added_check.py "$D/S02/pacific_coda_data.csv"
+```
+
+`score.py` can take more than 20 minutes on a busy computer, and `check.py` does the same work again. Expect from `score.py`:
+
+```text
+Verdict: NULL_OR_MIXED (supporting: [])
+Primary: delta_tempo=-0.06244 (p=0.1420), delta_rhythm=-0.01497 (p=0.1080), strata=95
+Year-matched: delta_tempo=-0.00503 (p=0.9540), delta_rhythm=+0.00443 (p=0.7810), matched=9155/10670
+GAL-excluded: delta_tempo=-0.19111 (p=0.0040), delta_rhythm=-0.01886 (p=0.2200), strata=51
+Shared coda-type guard: delta_tempo=-0.00910 (p=0.5580), delta_rhythm=+0.00848 (p=0.0950), types=33, strata=201
+```
+
+`check.py` ends with a line that starts with **PASS**. It is a second implementation by the same agent, with the same seed and tie rule. `added.py` holds the runs added after scoring and takes about one minute. It first says that the planned scores, p values and null means of `results.json` come back, for the main score, the matched year gap and the run without the Galápagos. `added_check.py` takes seconds and ends with **PASS: all scores and counts of added.json come back**.
 
 ## T-3577 · Bout length and coda duration
 
