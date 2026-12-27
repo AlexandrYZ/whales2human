@@ -185,3 +185,24 @@ Compare B near time within 3 ms, B delay within 0.25 ms, with the
 integer clock from the table above. Show ambiguous cases and misses.
 This locates the measured paths relative to prior marks. These
 matches did not select the windows.
+
+## After the speed check · competing waveform readings
+
+At 42.25 ms/s both baselines reject two paths only because of the
+same three marks. At ±0.30 ms only A does. Test the vulnerability
+of this particular witness, holding fixed the three reference cuts
+picked on each side. For each of its three pairs, allow any samples
+on both full ±31 ms signed correlation curves of that long baseline.
+Require score ≥0.50 and lags compatible at 42.25 ms/s with ±1 ms
+near error, ±0.15 or ±0.30 ms lag error. Minimize the larger of the
+two score losses relative to the global maxima. Report the easiest
+pair on each side, even if the choices disagree. Ignore other
+channel, rail and level requirements here, favoring a two-path
+explanation. This tests the three-mark obstruction only.
+
+As a separate sensitivity to [#2940's bands](../hawaii-twelve-marks/plan.md)
+repeat both detection and the full two-path calculation at 2–18
+and 4–15 kHz on the **first** July minute, looking specifically
+at the two chosen windows starting at 43.25 and 57 s. Report
+linked totals, all triples there and losses or abstentions. No
+replacement windows or changes to the first score.
