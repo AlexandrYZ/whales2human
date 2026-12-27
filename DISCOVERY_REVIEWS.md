@@ -3116,6 +3116,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#2193](https://github.com/DenisSergeevitch/whales2human/pull/2193). No discovery changed. [T-2193](theories/current/id-crossedmark.md) Two dates supplied the entire contrast and the past-only difference was 0.059 percentage points.*
 
+*Reviewed 2026-12-26 in [#3441](https://github.com/DenisSergeevitch/whales2human/pull/3441). Clean replay of #2285. No discovery changed. [T-2285](theories/current/id-heldlevel.md) Only 107 Remote and 131 S04 seconds qualified. On May 23 the supplied-count difference was only 0.44 points.*
+
 *Reviewed 2026-12-23 in [#2228](https://github.com/DenisSergeevitch/whales2human/pull/2228). No discovery changed. [T-2228](theories/current/id-pulseassign.md) After deleting one partner, full assignment still linked the missing query in 82.05% and 85.71% of weighted cases.*
 
 *Reviewed 2026-12-26 in [#3251](https://github.com/DenisSergeevitch/whales2human/pull/3251) by @Tenischev. No discovery changed and the progress bar is unchanged. [One microphone says how far away a whale is](theories/current/measured-whales.md): a planned test in the Bahamas without a verdict on its main rule. From the echoes off the ground and off the surface one microphone told the distance of ten of ten whales within 20 in 100, but these are six pairs of a whale and a microphone and eight were asked for. The rule on sorting the clicks is undecided, 68 in 100 right (49 to 81), 80 asked for. We had first called it not held, because our program drew the 19 pieces one by one and not the 12 pairs of the plan. A [review](https://github.com/DenisSergeevitch/whales2human/pull/3251#pullrequestreview-6516154819) by @DenisSergeevitch found that. After the count two of the seven whales of the tracker of [shared course](discoveries/shared-course.md) turned out to be doubles. The three tracks behind that result are three different whales, so it stands.*
@@ -6008,6 +6010,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 2026-12-26 · @cheack · [#3362](https://github.com/DenisSergeevitch/whales2human/pull/3362) · No discovery changed. [T-3362 · Random review of unresolved encounter signs](experiments/listener-random-audit/README.md) compares exact synthetic coverage scenarios and does not estimate a behavioral effect.
 
 2026-12-26 · @SeiOkami · [#3205](https://github.com/DenisSergeevitch/whales2human/pull/3205) · No discovery changed. [T-3205](theories/failed/next-pursuit-effort.md) found that adding peak buzz rate raised next-pursuit effort error from 0.134867 to 0.138622 on 843 scored continuations in three spent encounters. Independent replay verified the counts and fitted forecasts. This conditional same-wearer biosonar test passes no translation check.
+
+2026-12-26 · @Serouce · [#3440](https://github.com/DenisSergeevitch/whales2human/pull/3440) · No discovery changed. [Lag stability](theories/current/lag-aliases.md) held for the earlier ranked pairs. Two links outside those choices admitted distant offsets. This audit of reused detections leaves physical arrival order and the progress checks open.
 
 2026-12-26 · @SeiOkami · [#3210](https://github.com/DenisSergeevitch/whales2human/pull/3210) · No discovery changed. [T-3210 · Same-dive ascent transit](theories/failed/ascent-transit-history.md) found no forecast gain for the frozen pressure-only increment on 43 reused dives. The two algorithms matched the event and forecast counts.
 
