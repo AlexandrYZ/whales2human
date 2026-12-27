@@ -1,4 +1,6 @@
 # Reproduce the findings
+[T-1635 follow-up · Did both rises continue?](../theories/failed/pause-follow-through.md#replay) · [Plan](pause-follow-through/plan.md) · [Output](pause-follow-through/score.txt) · [Recount](pause-follow-through/check.txt). Ten warnings, two short rises and one sustained rise on the four reused dates.
+
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 [T-3343 · Listener sign test under incomplete coverage](listener-sign-coverage/README.md) · [Frozen plan](listener-sign-coverage/plan.md). Exact synthetic replay. Expect 39 recruits for the one-encounter deletion rule at 75% scoreability and a 75% positive-sign alternative.

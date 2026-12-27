@@ -1,0 +1,11 @@
+119b 10260 age/left 1650 None peak/shorter 5 49 copy False rotations 0 steps 17.57 30.66 18.66
+119b 24180 age/left 480 2940.0 peak/shorter 5 66 copy False rotations 0 steps -65.79 -63.77 9.75
+119a 6690 age/left 2250 None peak/shorter 4 18 copy True rotations 7 steps 72.93 86.05 92.73
+061c 11760 age/left 630 2070.0 peak/shorter 4 51 copy False rotations 0 steps -38.86 -57.42 -101.14
+078b 11790 age/left 960 None peak/shorter 5 60 copy False rotations 0 steps -25.38 18.29 13.75
+078b 12870 age/left 2040 None peak/shorter 3 21 copy False rotations 0 steps 35.3 5.31 -9.54
+078b 18690 age/left 1110 1785.0 peak/shorter 3 39 copy False rotations 0 steps -28.71 21.07 3.3
+078a 13530 age/left 870 1800 peak/shorter 4 20 copy True rotations 12 steps 11.52 14.73 2.69
+090b 30060 age/left 240 2610 peak/shorter 13 13 copy True rotations 20 steps -60.41 -55.99 -31.52
+090a 30120 age/left 300 2880 peak/shorter 1 26 copy False rotations 0 steps -51.77 -30.28 -15.95
+covered cues, short, sustained 10 2 1
