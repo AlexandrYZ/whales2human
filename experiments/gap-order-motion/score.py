@@ -56,7 +56,7 @@ def save(path, primary, sparse, controls):
         w = csv.writer(file, lineterminator="\n")
         w.writerow(["day", "line_A", "line_B", "stricter", "isolated", "cue_A", "cue_B",
                     "H", "persist", "B_only", "joint", "order", "unrestricted",
-                    "joint_sqerr", "order_sqerr", "outcome", *by_line])
+                    "joint_sqerr", "order_sqerr", "outcome", *(k + "_result" for k in by_line)])
         for p in primary + sparse:
             r = p.row
             a, b = r.event.a, r.event.b

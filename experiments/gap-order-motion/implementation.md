@@ -42,3 +42,34 @@ outcome. Restacking the prefix changed a historical entropy from
 replacing the future. Require identical input samples and start counts
 and agreement within 1e−12 absolute for the six floating summaries.
 Only the check changed. No eligibility rule, feature or score changed.
+
+### After the first complete forecast
+
+The independent reader at `6f47fef1d` stopped before opening S19A.
+Two manifest paths end in the same filename with the **same hash**.
+Match the planned `S19A/` path explicitly. The exported table also
+used `isolated` for both a flag and a control outcome. Suffix control
+headings with `_result` so named readers can distinguish them.
+These are a reader and an export fix. The original 69-case gain
+was −0.391% with 10 wins, 45 ties and 14 losses.
+
+### After scoring · Can the baseline already encode order?
+
+The exported rows show 63 of 69 main codas have five clicks. This
+suggests a serious objection to the negative result. Given four gaps,
+the total, SD and two endpoints leave at most the two orders of the
+middle pair. The T-653 opening asymmetry often selects between them.
+Thus a linear model can already see hints of order. An added column
+may test a change of representation more than new information.
+
+Before calculating this diagnostic, freeze one challenge to the
+negative reading. Count five-click cases where swapping the middle
+two gaps changes the opening asymmetry by more than 1e−10. Then remove
+**all three position-specific inputs** (first and last normalized
+gaps and opening asymmetry) from both sides, keeping both histories,
+depth, count, tempo and both measures of dispersion. Repeat the same
+positive-slope forecast, dates, weights and losses on the same 69,
+including a per-date breakdown. Compare the gain to 5%, descriptively.
+This is a post hoc sensitivity check. Even a gain cannot replace
+the first result or identify a response. Do not select among further
+feature sets.
