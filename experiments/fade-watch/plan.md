@@ -37,3 +37,7 @@ Even two unanimous block signs give 1/4 one-sided under independent fair signs, 
 
     python3 -I experiments/fade-watch/watch.py DATA
     python3 -I experiments/fade-watch/check.py DATA
+
+### Implementation details before scoring · 27 December
+
+Treat a stay beginning after a measured ≥10 second as observed even if that earlier excursion was brief. Use exact double seconds, closed comparisons for ±1 s, age and control limits. In a tie on end take the first source row. Require R pressure coverage only as above, bound marks by deployment rather than pressure faults. Count rows in each table separately, never add them as calls. G against staying gains G positives minus G negatives. A missing class makes its risk unavailable. Reclassification changes one forecast at a time (arbitrary subset for the multiple bound), no independence assumption. Apply the 2 s guard by ignoring ends ≤t−298 for the veto only. At the pre-start and issue checks require all six B pressure samples. For tilt use the recorded forward vector as printed, without renormalizing it. If an unknown alone could change an accuracy decision, give both answers. Earlier controls get the same outcome rule, never select on its availability.
