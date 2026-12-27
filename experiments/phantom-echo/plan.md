@@ -130,3 +130,41 @@ scores. Report ≥0.50 hits. As a sensitivity check, allow a separate
 ±0.50 ms optimum on each phone before taking end medians. These
 are similarity checks, not physically feasible assignments for all
 30 pairings. No new threshold, species or count claim.
+
+## 27 December 2026 · replication note after scoring
+
+These are the unchanged detection and grouping rules in the
+[pinned #3908 implementation](https://github.com/dKosarevsky/whales2human/tree/455637ea02ac822515ec08ae82dd8256a151d32c/experiments/array-phantoms).
+This note makes the inherited constants explicit. No picks or
+results changed. The [initial plan](https://github.com/dKosarevsky/whales2human/blob/cf0ba534c45569834b38c47b41dbde147ccc12fb/experiments/phantom-echo/plan.md)
+predates this note and the additional diagnostics.
+
+- In 5 s blocks with up to 100 ms padding on each side, run a
+  fourth-order Butterworth bandpass (2.5–15 kHz, second-order
+  sections) forward and back. On phone 5 for A or 3 for B, find
+  peaks of 150-sample sliding energy, at least ten times the
+  block median and ≥15 ms apart. Keep centers inside the block
+  excluding 100 ms at both file edges. Enforce the spacing again
+  across blocks in descending energy order, before rejecting weak
+  matches. Earlier times win ties here.
+- Use an 800-sample cut centered at each peak. For A match it on
+  0 and 1, for B on 2 and 4. Maximize signed cosine within ±31 ms
+  (±1.2 ms for phone 4), earliest tie. Require both scores ≥0.50
+  and all three cut energies ≥6 dB above their respective medians
+  over centers within ±31 ms of the near peak. Exclude cuts reaching
+  absolute PCM 32767 or above.
+- Write the two lags per set in ms, other phone minus near phone.
+  Use R = −37.96. For A divide each lag to phone j by
+  1 + (j − 4)/R. Require each absolute result ≤24.271 ms and a
+  difference ≤0.15 ms. The A delay is their mean. The B delay
+  is the lag to 2, absolute value ≤24.271 ms. Require the lag to
+  4 within 0.10 ms of the B delay divided by R.
+- Keep mutually unique A,B pairs whose delays agree within
+  0.20 ms and whose near times agree within 1 ms after subtracting
+  twice the A delay divided by R from the A time. Use A times in
+  the two fixed half-open windows. Group A delays by complete
+  linkage at 0.25 ms. Keep groups of ≥3 with medians separated by
+  ≥1 ms and a strictly positive common first-to-last time span.
+  In each window one such triple remains, indexed by increasing
+  median delay. Shift controls in the raw search use the inverted
+  polarity only. The upright check uses the unshifted recording.

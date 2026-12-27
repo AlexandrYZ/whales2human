@@ -1,7 +1,8 @@
 # Can the sea surface explain three arrivals in 45 ms?
 
 [T02 · Shared rhythm](shared-rhythm.md) · [Joining guide](joining-summary.md) ·
-@dKosarevsky with Codex · 27 December 2026 · exploratory on a reused minute
+@dKosarevsky with Codex · [#4058](https://github.com/DenisSergeevitch/whales2human/pull/4058)
+· 27 December 2026 · exploratory on a reused minute
 
 **A simple surface reflection fits none of the three pairs under
 the local depth assumptions.** The closest pair can escape the
@@ -78,9 +79,9 @@ mark supplies relative delays between phones. Search every possible
 sample gap from 1.6 ms to the local ceiling on each phone while
 keeping that delay pattern, allowing a further ±0.15 ms between ends.
 Compare filtered 1.6 ms waveforms with their polarity reversed as
-for an ideal surface return. Each phone needs earlier root mean
-square amplitude at least half the target's. Require median signed
-cosine ≥0.50 on both ends. See the [complete rule](../../experiments/phantom-echo/plan.md).
+for an ideal surface return. Score a phone −1 if the earlier root
+mean square amplitude is less than half the target's. Require median
+signed cosine ≥0.50 on each end, so two of three phones suffice. See the [complete rule](../../experiments/phantom-echo/plan.md).
 
 | Possible echo → direct direction | Legal / tried | Found | Planted copy recovered, full / half / full with jitter |
 | --- | ---: | ---: | ---: |
@@ -95,8 +96,8 @@ cosine ≥0.50 on both ends. See the [complete rule](../../experiments/phantom-e
 | 57 s, 3 → 2 | 6/6 | 0 | 6 / 5 / 6 |
 
 There were **41 eligible searches on 24 marks**. All 41 failed
-the amplitude test. No hit of either polarity, none at any of eight
-front-end shifts, no repeated direction. Adding an inverted filtered
+the amplitude test. Neither polarity gave a hit. All eight shifts of the front
+triplet gave zero inverted hits. No direction repeated. Adding an inverted filtered
 copy to the preceding audio recovered 41/41 at equal amplitude,
 34/41 at half amplitude and 41/41 at equal amplitude with alternating
 ±24 microseconds timing error. All six critical trials recovered
