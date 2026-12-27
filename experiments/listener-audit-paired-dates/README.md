@@ -1,4 +1,4 @@
-# Paired signs can break the listener audit's 5% calibration
+# T-4253 · Paired signs can break the listener audit's 5% calibration
 
 If 40 encounter signs come in 20 perfectly concordant independent pairs, the [T-3771](https://github.com/DenisSergeevitch/whales2human/pull/3771) threshold of 27 passes under a fair null **5.765915%** of the time with complete, accurate first-pass coverage. With independent encounter signs it passes **1.923865%** of the time. The paired counterexample requires zero missing signs and zero review errors.
 

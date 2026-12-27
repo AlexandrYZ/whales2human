@@ -64971,3 +64971,5 @@ diff -ru "$A/results" ../support-output
 ```
 
 Expect four tests, printed post hoc checks by date and speed tolerance, support.csv and ten 2,000-row tables. Slacks are in m/s. Contributions in metres add to L from #3772. The omit columns remove one score only. See the report for the post-score check.
+
+- [T-4253 · Paired signs in the listener audit](listener-audit-paired-dates/README.md) compares exact null passage under independent and paired encounter signs.
