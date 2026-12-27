@@ -141,3 +141,45 @@ high times only, no wrap. Report shift counts in order −90, −60,
 one minute at a time without substituting new references. Diagnostic
 features use the same 6 dB gate as the primary. Use the same signed
 16-bit PCM scale for every spectral calculation.
+
+## 27 December · after the target, before full control scores
+
+There were 148 low links and zero high links in the mixed minute.
+The six selected groups' upper excess medians (smaller end) ranged
+from −1.69 to +0.43 dB, yet primary scores differed by over 8 dB.
+Some control detection counts are also known. Check if upper
+energy is necessary for the apparent separation. Set upper excess
+to zero on **every channel** before scoring (keep the same low
+excess). Repeat the original summaries, ranks and gate. Also give
+the count reaching +6 dB upper excess at both ends, with the six
+control cuts each taking a turn as the center. For those rotations
+take the median of the six remaining powers including the original
+center. Repeat on the separately detected upper links at their own
+peak times as a sensitivity check. No new classifier.
+
+Use a separate diagnostic for the 17 arrivals in the later interval.
+Can the other marks in the same delay group predict a spacing
+**inside** the omitted click on both array ends? Timing and earlier
+[#3322](../descent-coordination/hawaii-blind-plan.md) pulse analyses
+on overlapping marks are known. Withhold each click in turn and,
+separately, all three #3908 pivots at once. Use raw PCM at measured
+centers on all channels. For each click and phone compute normalized
+autocorrelation as in [the earlier implementation](../descent-coordination/hawaii_positions.py).
+Use a 12 ms segment from −1 to +11 ms, right end excluded, Tukey
+window alpha .20, FFT length 16384, preserve 3–15 kHz inclusive,
+inverse transform squared magnitudes and divide by zero lag.
+Keep lags 0 to 6000 samples inclusive. Average signed curves over
+all phones of an end and over the reference marks, pad 1000 zeros
+on each side and take absolute Hilbert envelope. Independently
+at each end find the maximum from 2.5 through 6.5 ms, earliest
+ties. Apply the same rule to the omitted mark alone. Reject
+clipped or incomplete patches.
+
+A match needs all four estimates (reference and omitted at both
+ends) to span ≤0.10 ms, no common-center slack. Compare to the
+other two groups' reference peaks on each omission. Report the two
+rival comparisons separately per click, also count unique matches
+and repeats within the three pivots. For the simultaneous omission,
+score all six assignments of the three clicks to the three references
+by number of matches, higher better. Use this to test specificity
+of a pulse spacing, never species identity. No tuning or new dates.
