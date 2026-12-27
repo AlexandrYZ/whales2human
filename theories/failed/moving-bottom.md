@@ -71,6 +71,16 @@ the two chosen endpoint spacings, number of pairs, duration, median
 surface delay and smoothed delay range. They occupy four files
 on four dates. Four are from a single file on 18 August 2008.
 No trajectory of this prescribed form worked in the Atlantic.
+**The motion is deliberately uneven.** As specified in the
+[original construction](../../experiments/moving-bottom/plan.md#constructive-countercheck),
+the source stays still for the first and last floor(n/4)+1 emissions
+at the respective endpoints. It moves between them over the middle
+part only. This protects both halves' median delays. The speed bound
+places no limit on acceleration. The examples do not establish
+agreement at steady speed or for a smooth, measured dive.
+[@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3794#issuecomment-8123070544)
+pointed out this dependence and compared steady paths at the same
+endpoints after seeing the examples.
 
 We then wrote a [forward test](../../experiments/moving-bottom/forward-plan.md)
 on the seven deliberately selected examples. We synthesized one
