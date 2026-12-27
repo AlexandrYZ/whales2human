@@ -6466,6 +6466,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-26 · @ormeilu · [#3378](https://github.com/DenisSergeevitch/whales2human/pull/3378) · No discovery changed. [T-3378](theories/failed/count-at-entry.md) found that later marks affect 225 of 991 count choices on reused dates. The visible count missed the forecast target and verifies no listener. The bar is unchanged.
 
 2026-12-26 · @ormeilu · [#3380](https://github.com/DenisSergeevitch/whales2human/pull/3380) · No discovery changed. [A recent minute of clicks](theories/failed/descent-click-forecast.md) raised forecast error on both lists across reused descents. No Listener check passed.
+2026-12-27 · @ormeilu · [#3685](https://github.com/DenisSergeevitch/whales2human/pull/3685) · No discovery changed. [Earlier pulse spacing](theories/failed/prior-clarity.md) failed as a proxy for masking on one tag and never switched the favored side within paired excerpts. The Listener stage remains open.
 
 2026-12-26 · @ormeilu · [#3382](https://github.com/DenisSergeevitch/whales2human/pull/3382) · No discovery changed. [The coda forecast](experiments/stroke-turnover/README.md) lost under both readings on shared moments. This measurement audit on reused dates leaves the listener check and progress bar unchanged.
 
