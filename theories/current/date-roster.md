@@ -8,6 +8,8 @@ Does date transfer cost more for pulse and timing than for the background? Requi
 
 One test observation per name per cell. Both training menus have one example per candidate. Equal date weight. No network retraining or claims about other collections. Small rosters and residual pulses in the background prevent attribution to voice. This is a different mapping and metric from DCCE.
 
+**After review.** Uniform guessing averages 41.67%. Across dates the joint score fell to 29.17% and background to 41.67%. Ten queries cannot resolve a difference between these drops.
+
 **Next check**
 
 Collect comparable multi-date rosters of independently verified individuals across recording conditions.

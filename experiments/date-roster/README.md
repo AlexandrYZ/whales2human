@@ -1,12 +1,12 @@
-# Both the pulse model and the background lose 29.17 points across dates
+# Cross-date accuracy stayed at or below the 41.67% guessing rate
 
-**Ten matched queries remain from 409 timing-supported clips.** On these four dates, accuracy fell from 58.33% to 29.17% for intervals with pulse features. Using just the masked remainder, it fell from 70.83% to 41.67%. Equal drops fail the prediction that the joint features lose more. Neither comparison identifies a change in a whale's voice.
+**Ten matched queries remain from 409 timing-supported clips.** On these four dates, accuracy fell from 58.33% to 29.17% for intervals with pulse features. Using just the masked remainder, it fell from 70.83% to 41.67%. Uniform guessing averages 41.67%. These data cannot distinguish the two drops. The prediction that joint features lose more failed. Neither comparison identifies a change in a whale's voice.
 
 27 December 2026 · @eugeneasib with OpenAI Codex · [protocol](https://github.com/eugeneasib/whales2human/blob/5048b7ed864f9964028b92f21c99ba196cb96046/experiments/date-roster/plan.md) · [code](check.py) · [support, scores and omissions](result.txt)
 
 ## How much of the roster crosses a date?
 
-Start with the 409 A and F clips from the alternative T-1011 mapping that passed the [5 ms check](https://github.com/DenisSergeevitch/whales2human/pull/3896) and the [complete-window rule](https://github.com/DenisSergeevitch/whales2human/pull/3898). No D clip qualified. The [published DCCE study](https://arxiv.org/pdf/2610.29101) used a different file mapping, roster, model and metric. Its reported F1 gap is motivation only.
+Start with the 409 A and F clips from the alternative T-1011 mapping that passed the [5 ms check](https://github.com/DenisSergeevitch/whales2human/pull/3896) and the [complete-window rule](https://github.com/DenisSergeevitch/whales2human/pull/3898). The alternative map contains no D row. The [published DCCE study](https://arxiv.org/pdf/2610.29101) used a different file mapping, roster, model and metric. Its reported F1 gap is motivation only.
 
 A strict-peak search proposed multichannel offsets. Verifying at least 50 ms of identical nonconstant PCM connected 104 clip pairs. Collapse each connected component and any shared catalogue line, retaining one file per component. No component here joined different dates. The 315 components include 252 with a single usable positive identity and a type.
 
@@ -29,8 +29,12 @@ For each eligible name choose a single test file. Train on a different file of e
 | Intervals | 45.83% | 29.17% | 16.67 pp | −11.11 to 33.33 pp |
 | Intervals and core | 58.33% | 29.17% | 29.17 pp | 16.67 to 38.89 pp |
 | Background | 70.83% | 41.67% | 29.17 pp | 16.67 to 44.44 pp |
+| Uniform guessing, expected | 41.67% | 41.67% | 0 pp | 0 to 0 pp |
 
-Only 23 January, 2, 3 and 17 February 2005 contribute. Dropping 2 February gives a larger background drop than joint drop. Dropping 17 February reverses that order. Dates can share training files across separate comparisons. Precision here is limited by four small menus. A new study needs overlapping known individuals and recording conditions across independent days.
+Only 23 January, 2, 3 and 17 February 2005 contribute. Their menus contain three, two, three and two names. The mean of the four reciprocal menu sizes is 41.67%. Each query moves the average by 8.33 or 12.50 percentage points. Correct predictions fell from six to three out of ten for the joint features and from seven to four for background.
+
+After [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3899#issuecomment-8122850049) we enumerated independent uniform guesses for each query. For a menu of n names take a binomial count with n trials and success probability 1/n, divide by n and average the four dates equally. The probability of reaching the same-date score or higher was 0.175 for joint features and 0.046 for background. Subtracting an independent second draw gives a probability of 0.114 of a drop of at least 29.17 points (unrounded 7/24) for either. This illustration ignores dependencies between queries and training files. It provides a reference scale only.
+Dropping 2 February gives a larger background drop than joint drop. Dropping 17 February reverses that order. Dates can share training files across separate comparisons. Precision here is limited by four small menus. A new study needs overlapping known individuals and recording conditions across independent days.
 
 ## Replay
 
