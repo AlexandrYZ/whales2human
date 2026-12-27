@@ -108,3 +108,18 @@ voice in file order, regardless of when it last called.
 to both programs after seeing the results. The mean scores agree to
 within 1e−12 in [all 105 comparisons](compare.txt). This checks code
 agreement independently of the Monte Carlo uncertainty above.
+
+## Does the counterexample survive the fitted statistic?
+
+**Post hoc**, using a [local plan](fitted-plan.md) written after the
+simple example, before fitting the synthetic cases. Run
+`python3 -IB "$E/fitted.py"` from the same directory. No data needed.
+[This enumeration](fitted.py) calls the original #1752 logistic fit on
+all 256 choices of the free starts in four artificial files. Each has
+one fixed anchor. Even giving the anchors extra calls so that every fit
+has full rank leaves the [same result](fitted.txt). The pattern with
+all four 010 sequences has tail 1/81 excluding zero, 1/16 with all cuts,
+and 1 after conditioning on counts. The first comparison rejects 16
+of 256 equally likely cases at .05. The others reject none. This proves
+a failure is possible for the fitted statistic on this layout. It does
+not estimate an error rate for the recordings.

@@ -61,6 +61,11 @@ roles may reflect where an excerpt begins. Neither identifies an
 initiator. Choosing the anchor after looking at the scores would
 let us choose which side of .05 to report.
 
+In four [artificial files with independent starts](../../experiments/switch-cuts/README.md#does-the-counterexample-survive-the-fitted-statistic),
+excluding zero rejects 16 of 256 equally likely cases at .05, even
+with the original refitted statistic (post hoc). This is a possible
+failure on that layout. It gives no false alarm rate for real calls.
+
 ## Where the signal sits
 
 On 2 March 2015 the score is −.00245 over 1,133 pairs. Dropping
