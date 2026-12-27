@@ -1040,6 +1040,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3220 · Which tag first records reduced stroking after a feeding buzz?](../theories/failed/paired-buzz-first-stroke-drop.md#replay-and-evidence-limits) · [Frozen plan](recheck-paired-buzz-first-stroke-drop/plan.md). Replay 184 forecasts on two spent Norway pairs and the four-pair false-zero sensitivities from three pinned inputs.
 
+[T-3465 · One coda unavailable](caller-loss/README.md) · [Plan](caller-loss/plan.md). Up to three scores can change together.
+
 [T-3465 · How many same-caller checks settle a turn score?](caller-checks/README.md) · [Result](../theories/current/caller-checks.md). With two extra edits above the cheapest repair, 188 fixed questions fall to exactly 122 adaptive ones. One possible wrong answer raises the fixed cost to 549.
 
 [T-3221 · AMI next speaker](recheck-ami-address-switch-recency-floor-choice/README.md#coverage-and-replay) · [Plan](recheck-ami-address-switch-recency-floor-choice/plan.md). Two readers recover 42 addressed and seven recent first starters across 73 scored disagreements.
