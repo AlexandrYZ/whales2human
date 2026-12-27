@@ -37,6 +37,8 @@
 | **makes slow clicks** (males) | hunt less in the next minute? | No average change, 1,047 cases. [Simulated pauses](../../experiments/slow-silence-selection/README.md) put 37 cases below the required click count. With [individual click times](../../experiments/slow-silence-selection/README.md#individual-clicks), the detector lost 47 of 1,018 matched cases for a minute of silence and 329 for silence to file end | [T-2038](../../discoveries/slow-click-listeners.md) |
 | **any of nine cues** | shift by 10 m on average, when deep? | Excluded in 24 of 27 pairs of cue and move, in 16 if one limit must hold for all. Codas partly open. A single 10 m descent was planted for one cue only, a companion that starts to click again: found in 10 to 79 of 200 trials, and in 6 to 10 with nothing planted | [T-1667](listener-map.md), [T-1791](restart-dose.md) |
 
+**Next pursuit depth.** On five other pairs outside the Mediterranean trio, [the first buzz beyond B’s range](../failed/buzz-frontier.md) beat B’s visited edge twice in 26 forecasts. Both approaches began before the rapid clicks on the proposed clocks. Look for arrivals while B is moving away.
+
 **Buzz depth, 26 December 2026.** In the [within-hunt audit of T-2061](../../experiments/buzz-hunt-control/README.md), the three directions selected for apparent approaches kept +3.86 to +6.99 m at the same depth order. Matching hunt phase reduced all three. They share two recipients on two reused dates. The next test needs measured arrivals and the recipient's pursuit history.
 
 ## What does recur: companions hunt at the same times

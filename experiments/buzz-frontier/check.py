@@ -111,6 +111,18 @@ def recalculate(a, b, label, shift):
             answer = "early"
         else:
             values = tuple(v - b.z[answer] for v in (x, e, h, a.z[m], d, trend))
+            if shift == 0 and outer and abs(values[0]) < abs(values[1]):
+                progress = []
+                for lag in (-10, 0, 10):
+                    stop = a.t[i - 10] + lag * S
+                    marks = []
+                    for tick in (stop - 60 * S, stop):
+                        index = bisect_left(b.t, tick) - 1
+                        if index < r or tick - b.t[index] > 10 * S:
+                            break
+                        marks.append(abs(x - b.z[index]))
+                    progress.append(f"{marks[0] - marks[1]:.4f}" if len(marks) == 2 else "unknown")
+                print(key, "pre-start progress (-10,0,+10 s)", *progress)
         record = [int(outer), int(full), int(away), answer]
         errors = [f"{abs(v):.4f}" for v in values] or ["-"]
         yield key, list(map(str, record)) + errors, values if outer else ()
