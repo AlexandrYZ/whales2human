@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4077 · Within-coda click IPI dispersion (CV) vs. coda duration in single-wearer S19A cells](s19a-coda-ipi-cv-vs-duration.md) | `P1` (`13` d, `19` tags, `1,032` obs): `+0.0708` (`p = 0.26294`); guards `G1` `+0.1037` (`p = 0.39062`), `G2` `+0.0691` (`p = 0.28491`), `G3` `+0.0777` (`p = 0.17480`), `G4` `+0.0538` (`p = 0.44702`) (`NOT_SUPPORTED`). | `S19A` provides only `13` qualifying focal recording days from Dominica, and within-coda IPI scatter combines biological pulse variation with off-axis tag-to-head geometry and IPI-extractor noise. Next: Measure within-coda click IPI dispersion on calibrated on-axis multi-hydrophone arrays (`>= 30` encounters). |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |

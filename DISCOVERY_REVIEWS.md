@@ -6654,3 +6654,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
+
+2026-12-27 · @kviz781 · [#4077](https://github.com/DenisSergeevitch/whales2human/pull/4077) · No discovery changed and the progress bar is unchanged. [T-4077 · Within-coda click IPI dispersion (CV) vs. coda duration in single-wearer S19A cells](theories/failed/s19a-coda-ipi-cv-vs-duration.md): `NOT_SUPPORTED` (`P1` `+0.0708`, `p_day = 0.26294`, `13` days; stdlib `check.py` max diff `1.388e-17`). Reused `S19A`/`S01`; Stage 2, zero listener claim.
