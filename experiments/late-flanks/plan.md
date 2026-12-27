@@ -23,3 +23,7 @@ Average within B row then within group then equally over groups. Save baseline m
 At most eleven groups. With six independent, nonzero, symmetric group contrasts the smallest one-sided tail is 1/64, after losing one 1/32, after two 1/16. Exact chance of six positive signs at hypothetical .8 per group is .262144. These are design limits, not power for a 1 ms effect. Detection, true attribution, repeated wearers and target loss are unknown. This audit tests whether the forecast even beats its backwards copy on marked gaps. No exclusion of biological effects, unseen test or progress check.
 
 Replay with Python standard library, `python3 -I experiments/late-flanks/run.py "$CSV"` and separate `check.py` on the same input. No unpublished data in git.
+
+## 27 December, after the first score
+
+The half step cost 1.18374 ms overall but saved 0.53945 ms in the direct-order subset and 0.20704 ms on the full-row screen. The backwards comparison often starts from click one with no current gap yet. Keep every result above. Before combining these checks, ask whether the apparent gain is present on **internal, clean, ordered** cases together, then on that intersection with j ≥4 so both flanks have at least one preceding gap. Use the same forecasts, weights, half step, direct bounds and each group deletion, no refitting. Report separately the original j ≥4 panel. Diagnostic only. The independent program already checked two single-deletion upper bounds after the main run.
