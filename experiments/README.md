@@ -1,4 +1,10 @@
 # Reproduce the findings
+
+## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
+
+[Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
+Check why excluding overlaps reverses the estimate across 647 pairs and why a fixed three-second comparison of 100 repeats remains inconclusive.
+
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 [T-3362 · Random second review for unresolved encounter signs](listener-random-audit/README.md) · [Frozen plan](listener-random-audit/plan.md). Exact synthetic replay. At 75% sign-independent coverage, expect 83.29% power with up to ten reviews versus 10.01% without.
@@ -61382,6 +61388,8 @@ depths (−60, −30, −5, 0 s) and next travel in the prior direction.
 Fixed sample suppresses the extra risk during ongoing turns.
 ## T-3112 · A neighbour falls silent
 
+For the [Blake week audit](../theories/failed/silent-neighbour.md#does-one-busy-week-explain-the-blake-estimate), run `python3 -I experiments/silent-neighbour/blake.py` with Python 3.11 or later. It checks both published summaries by SHA-256. Expect 27 single and 351 paired deletions, minimum paired estimate +0.016210 and equal-week estimate +0.003375. No download needed.
+
 [Result](../theories/failed/silent-neighbour.md) · [plan](silent-neighbour/plan.md) · [program](silent-neighbour/silent.py) · [second program](silent-neighbour/second.py) · [what it can find, corrected](silent-neighbour/power.py) · [what a silence means on tags](silent-neighbour/tags.py) · [looks after the score](silent-neighbour/after.py) · [recordings left out](silent-neighbour/left-out.csv) · [recordings scored before by others](silent-neighbour/seen.csv) · [silences whose sound we looked at](silent-neighbour/results/loudest.csv) · [outputs](silent-neighbour/results)
 
 Python 3 with numpy, scipy and duckdb. The first command downloads the tables of [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) into a folder of yours, about 820 MB, and checks them against [inputs.csv](silent-neighbour/inputs.csv). Without `--keep` it removes the large ones again, but the second program needs them. `clall.txt` is the click list of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
@@ -61400,6 +61408,7 @@ python3 $E/tags.py clall.txt $D
 
 The download takes a minute or two, `power.py` about three minutes with six processes, everything else under half a minute each. Expect `any silence       2109 listeners, 153 weeks: +0.0128 (95% -0.0173 to +0.0429), p 0.339`, and from `power.py` [this](silent-neighbour/results/power.txt), `any silence       kept to the end      0%: 1  2%: 9  4%: 25  6%: 61  8%: 85  10%: 96  15%: 100   adds 0.57`. What `silent.py gate` and the second part of `after.py` say about planted turns [is too good](../theories/failed/silent-neighbour.md#what-the-first-version-got-wrong).
 
+[T-3409 · Replay three channels in Mauritius scene 6](late-field/README.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Check the delay window and its failure later on the same recorder.
 ## T-3145 A neighbour's click arrives
 
 [Result](../theories/failed/heard-click.md) · [plan](heard-click/plan.md) · [program](heard-click/heard.py) · [second program](heard-click/second.py) · [attempts to fool it](heard-click/attack.py) · [like beats, made after the score](heard-click/bands.py) · [picture](heard-click/figure.py) · [recordings left out](heard-click/left-out.csv) · [outputs](heard-click/results)
