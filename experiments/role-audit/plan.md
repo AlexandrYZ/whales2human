@@ -179,3 +179,17 @@ from the repository root, with new output directories outside it,
 are `python3 -ISB experiments/role-audit/check.py` and
 `python3 -IB experiments/role-audit/replay.py --data "$DATA" --out "$OUT"`
 with `--insertions` for the last stress.
+
+### 27 December · after the first three-error challenge
+
+The prespecified check found a failing triple outside the disjoint
+two-error blocks on 20 May. Before counting further triples, extend the
+lower bound as follows. For each day and coverage end separately, keep
+the cheapest remaining singleton change in margin in each clip. Take the
+three smallest, breaking ties by clip name and sheet order. If they
+overturn the day, remove these three vertices and repeat. Otherwise stop.
+Use the longer of the two lists for each day (last mark on ties), and
+combine the two days. Recheck each selected triple on the full edited
+stream. Each disjoint triple adds one to the necessary zero-risk budget
+and 0.95 to the expected-cost lower bound at 5%. Report a lower bound
+only. Do not treat a stacking of hypothetical edits as observed errors.
