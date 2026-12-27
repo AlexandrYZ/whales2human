@@ -74,3 +74,12 @@ Off the southeastern United States whales that are surely two, heard 1 to 45 min
 Both questions use the same test whales. If both hold for the course, that is one finding seen twice and not two.
 
 **Added at 08:25 UTC, still blind.** At Blake a harder rule, by the bearing alone, left only the depth sure ([output](https://github.com/abarsegov/whales2human/blob/5fdb7e600db/experiments/two-ends/broken.txt)). So here the same rule of [`broken.py`](https://github.com/abarsegov/whales2human/blob/5fdb7e600db/experiments/two-ends/broken.py) stands beside each vote. "Surely two whales" is written only for a measure that passes by both. If it passes by the first alone, the text says that a whale that came back is not ruled out.
+
+## Added 08:48 UTC, still blind: whales told apart by body size
+
+Nothing of these recordings has been seen yet, not even their sampling rate. In the Atlantic a rule without distances turned out the better one ([two sizes](https://github.com/abarsegov/whales2human/blob/claude/two-ends/experiments/two-sizes/README.md), after this plan was begun): two whales are different if the gap between the pulses in their clicks differs by more than 0.3 ms.
+
+- If the sound reaches 7.5 kHz or more, the second question is **also** asked by that rule, waits 1 to 45 minutes, measures in the order course, depth, pace. Same program, `sizes.py`, same sizes of clear peaks, nothing refitted.
+- First on single tracks: how often the two halves differ by more than 0.3 ms. The room for whales that came back is the share of returning pairs times that rate, over the share of pairs of different size. The whole interval has to lie above it, and turned runs of dates come as high in at most 2.5%, with and without the heaviest run.
+- Expected from the Atlantic: course and depth pass, the pace does not. **A pass here is a repeat in another ocean, a miss with 16 runs or more counts against us.**
+- "Surely two" is written for a measure if it passes by the size rule, or by both distance rules above.
