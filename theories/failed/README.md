@@ -11,6 +11,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-3622 · Spacing of intervening clicks](paired-gapbalance.md) | Weighting even spacing lost to starts on the leading ascent forecast. | Match counts and vary placement. |
 | [T-3636 · Intervening call boundaries](paired-rowreset.md) | Resetting at each call lost to pooling on the leading ascent forecast. | Verify boundaries on new dives. |
 | [T02 · Earlier steady pulses signal less masking](prior-clarity.md) | Next click contrast fell by 5.13 and 6.85 dB on one tag. No switch of the favored side in 73 two-tag windows. | Measure both local backgrounds and verify the next starter separately. |
+| [T02 · The next gap after a late click](late-flanks.md) | Adding half the delay cost 1.184 ms on 146 intervals. | Compare with the last gap completed before the deadline on new localized pairs. |
 | [T-3329 · Reversals in Dominica](reversal-transfer.md) | The T-1875 rule added four hits and 46 false alarms. At +2 s five turns already under way carried the gain. | Verify arrivals before the turn. |
 | [T-175 · Paired buzz gaps](paired-lull.md) | The 49 added cases reverse the gain after restoring missing starts. Excluding dives leaves the original result inconclusive. | Require verified arrivals and a recipient-only comparison on new pairs. |
 | [T-1265 extra retracing](buzz-backtrack.md) | 1.70 vs 2.41 m in two minutes | Check the difference before the signal. |
