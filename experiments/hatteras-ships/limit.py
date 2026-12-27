@@ -52,13 +52,13 @@ def main(work, folder):
     with Pool(4) as pool:
         out = pool.map(ask, jobs, chunksize=1)
     f = np.array([x for s, _ in out for x in s])
-    print(f"{len(jobs)} recordings, {len(f)} stretches of 12 blocks. Heard in {trial.NEED} of 12 blocks or more:")
+    print(f"{len(jobs)} recordings, {len(f) // 3} stretches of 12 blocks, each asked with three made-up ways. Heard in {trial.NEED} of 12 blocks or more:")
     for q in (0.45, 0.48, 0.50, 0.52, 0.55, 0.60):
         ship, none = (((f[:, :, k + 2] > q) & (abs(f[:, :, k]) < H.EDGE)).sum(1) >= trial.NEED for k in (0, 1))
         print(f"   adds more than {q:.2f}: a way of no ship {none.mean():.1%}, the ship {ship.mean():.0%}")
     g = np.array([x for _, s in out for x in s])
     top = np.percentile(g[:, 1], 95)
-    print(f"over three minutes at once, {len(g)} stretches: 95% of the ways of no ship add less than {top:.3f}, the ship adds more in {np.mean(g[:, 0] > top):.0%}")
+    print(f"over three minutes at once, {len(g) // 3} stretches, each with three made-up ways: 95% of the ways of no ship add less than {top:.3f}, the ship adds more in {np.mean(g[:, 0] > top):.0%}")
 
 
 if __name__ == "__main__":

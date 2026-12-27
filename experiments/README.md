@@ -63155,15 +63155,15 @@ Expect `45 usable stretches, root mean square 1.00` for Hatteras, and `as high a
 
 ## Two ships at once off Cape Hatteras
 
-[Rule, outcome and numbers](hatteras-ships/trial.md) · [hearing two ships](hatteras-ships/hear.py) · [the limit](hatteras-ships/limit.py) and [the trial](hatteras-ships/trial.py) · [how large a turn is enough](hatteras-ships/bar.py). It belongs to [T-3294](../theories/failed/recorder-turns.md). Python 3.11 or later with numpy, scipy, numba and soundfile.
+[Rule, outcome and numbers](hatteras-ships/trial.md) · [hearing two ships](hatteras-ships/hear.py) · [the limit](hatteras-ships/limit.py) and [the trial](hatteras-ships/trial.py) · [how large a turn cannot be ruled out](hatteras-ships/bar.py). It belongs to [T-3294](../theories/failed/recorder-turns.md). Python 3.11 or later with numpy, scipy, numba and soundfile.
 
 **Without the sound,** from published tables. Each output stands in `results/` under the same name:
 
 ```sh
 cd experiments/hatteras-ships
-python3 bar.py need 20000      # four minutes: 0.39 to 0.48 by the root mean square, 0.32 to 0.42 by the middle size
-python3 bar.py fair 1000       # a quarter of an hour or more, four processes: denied in 7.0 to 14.7% and 5.1 to 10.3%
-python3 bar.py passages        # a minute
+python3 bar.py fair 1000       # half an hour or more, four processes: a turn cannot be ruled out from 0.31 to 0.40 on
+python3 bar.py need 20000      # four minutes: with 5% for every way, 0.39 to 0.48 by the root mean square, 0.32 to 0.42 by the middle size
+python3 bar.py passages        # a minute: 0.36 left over, 43% of it from one passage, 0.28 without it
 python3 bar.py spread          # seconds
 python3 bar.py halves          # seconds
 ```

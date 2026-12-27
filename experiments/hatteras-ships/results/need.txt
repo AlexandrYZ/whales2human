@@ -11,3 +11,6 @@ turns ships  | one stranger , own drift by each        | 0.25:  0.3% 0.30:  0.6%
 turns ships  | two strangers, own drift by mean square | 0.25:  0.5% 0.30:  1.0% 0.36:  2.5% 0.40:  4.4% 0.45:  8.2% 0.50: 14.1% 0.55: 22.9% 0.60: 35.9% 0.70: 68.9% 0.80: 95.9% | 5% at 0.41
 turns ships  | two strangers, own drift by middle      | 0.25:  0.8% 0.30:  2.0% 0.36:  5.7% 0.40: 11.2% 0.45: 21.8% 0.50: 36.5% 0.55: 54.2% 0.60: 72.6% 0.70: 95.1% 0.80: 99.8% | 5% at 0.35
 turns ships  | two strangers, own drift by each        | 0.25:  0.5% 0.30:  1.1% 0.36:  2.8% 0.40:  4.7% 0.45:  8.2% 0.50: 14.7% 0.55: 21.9% 0.60: 33.3% 0.70: 62.4% 0.80: 90.1% | 5% at 0.40
+own drift by mean square: a turn of 0.39 to 0.48 makes the score in 5% of the tries
+own drift by middle: a turn of 0.32 to 0.42 makes the score in 5% of the tries
+own drift by each: a turn of 0.39 to 0.46 makes the score in 5% of the tries

@@ -1,7 +1,7 @@
 """How much must HAT2018-381 turn to make the shared course of T-1976 alone? No new ship was heard for it
 
     python3 bar.py need [TIMES]        made-up seasons in which whales share nothing but a turn: how often do they reach that score?
-    python3 bar.py fair [SEASONS]      which way of counting denies a turn that is there in 5% of made-up seasons, as it should?
+    python3 bar.py fair [SEASONS]      how often does each way of counting deny a turn that is there? And from which size on can a turn not be ruled out, if each way denies a true one in 5%?
     python3 bar.py spread              do the strangers drift as fast as the whales of the real pairs?
     python3 bar.py passages            how many new passages of single ships would show that the turn is smaller than a given one?
     python3 bar.py halves              what the known ships leave over, by every second direction alone: is it the scatter of single directions?
@@ -29,6 +29,7 @@ import turns as T  # noqa: E402
 EAR, NAME, LIMIT = "AMAR381", "HAT2018-381", 0.05
 WAYS = [(way, kind) for way in ("one", "both") for kind in ("mean square", "middle", "each")]
 SIZES = (0.25, 0.30, 0.36, 0.40, 0.45, 0.50, 0.55, 0.60, 0.70, 0.80)
+TRUE = (0.27, 0.30, 0.33, 0.36, 0.40, 0.45, 0.55)           # turns of the made-up seasons in fair
 
 
 class Season(once.Season):
@@ -58,16 +59,19 @@ def shape():
     return np.r_[x, -x] / T.rms(x)
 
 
-def passages(seasons=2000, again=1000):
-    """New passages are drawn from the known ones. The upper end is the 95th of 100 when they are drawn once more"""
+def passages(worlds=400, seasons=60, again=300):
+    """New passages from the same source as the known ones. The 14 known are only a draw from it, so they are drawn once more first. The upper end is the 95th of 100 when the new ones are drawn again"""
     rng, p = np.random.default_rng(145), known()
     square, n = np.array([x @ x for x in p]), np.array([len(x) for x in p])
     size = lambda i: np.sqrt(square[i].sum(-1) / n[i].sum(-1))
-    print(f"{NAME}: {len(p)} known passages, {n.sum()} stretches, left over {size(np.arange(len(p))):.2f}, upper end {np.percentile(size(rng.integers(len(p), size=(20000, len(p)))), 95):.2f}")
-    for scale in (1.0, 0.8, 0.6):
-        for many in (15, 30, 45, 75, 150):
-            top = np.array([np.percentile(size(i[rng.integers(many, size=(again, many))]), 95) for i in rng.integers(len(p), size=(seasons, many))]) * scale
-            print(f"new ones leave {scale * size(np.arange(len(p))):.2f}, {many:3d} passages | upper end below " + ", ".join(f"{bar:.2f}: {np.mean(top < bar):4.0%}" for bar in (0.32, 0.35, 0.39, 0.42, 0.45, 0.48)), flush=True)
+    every, top = np.arange(len(p)), int(square.argmax())
+    print(f"{NAME}: {len(p)} known passages, {n.sum()} stretches, left over {size(every):.2f}. One passage gives {square[top] / square.sum():.0%} of the sum of squares, without it {size(np.delete(every, top)):.2f}")
+    for many in (30, 75, 150):
+        ends = []
+        for _ in range(worlds):
+            new = rng.integers(len(p), size=len(p))[rng.integers(len(p), size=(seasons, many))]
+            ends += [np.percentile(size(i[rng.integers(many, size=(again, many))]), 95) for i in new]
+        print(f"{many:3d} new passages | chance that the upper end is below " + ", ".join(f"{bar:.2f}: {np.mean(np.array(ends) < bar):.0%}" for bar in (0.32, 0.35, 0.38, 0.41)), flush=True)
 
 
 def own(drift, size, kind, unit, rng):
@@ -95,7 +99,7 @@ def own(drift, size, kind, unit, rng):
 
 
 def halves():
-    """The published passages again. Scatter differs between the odd and the even directions, all that lasts for minutes is in both"""
+    """The published passages again. Scatter differs between the odd and the even directions, all that lasts longer than the step between them is in both"""
     passes = T.load(HERE.parent / "whale-minutes")[NAME]
     v, ships, left = T.fit(passes)
     good = [p for p, r in zip(passes, left) if np.median(abs(r)) < T.MISS]
@@ -147,37 +151,55 @@ def share(s, x, y, size, way, kind, unit, rng):
 
 def fair(made=1000, tries=300):
     """Made-up seasons with a turn of known size and nothing else in common. A fair way of counting denies that turn in 5% of them"""
-    print(f"{made} seasons, {tries} tries each. How often is the turn denied, though it is all there is? 5% is fair, chance alone gives {5 - 196 * np.sqrt(0.0475 / made):.1f} to {5 + 196 * np.sqrt(0.0475 / made):.1f}%")
+    s, rng = Season(), np.random.default_rng(3158)
+    x, y = (s.draw(np.full((20000, len(s.pairs)), side), 20000, rng) for side in (1, 0))
+    parts = 20
+    print(f"{made} seasons for each size and shape, {tries} tries each. In half of them the own drift is made by mean square, in the other half by each. Fair is 5%, chance alone gives {5 - 196 * np.sqrt(0.0475 / made):.1f} to {5 + 196 * np.sqrt(0.0475 / made):.1f}%")
     with Pool(4) as pool:
-        rows = []
-        for line, denied in pool.imap(denials, [(size, truth, made, tries) for size in (0.30, 0.36, 0.45, 0.55) for truth in ("mean square", "each")]):
-            rows.append(denied)
-            print(line, flush=True)
-    for kind in dict.fromkeys(k for _, k in WAYS):
-        some = [d[i] for d in rows for i, w in enumerate(WAYS) if w[1] == kind]
-        print(f"own drift by {kind}: denied in {min(some):.1%} to {max(some):.1%}")
+        for name, unit in UNITS().items():
+            jobs = [(size, name, part, made // parts, tries) for size in TRUE for part in range(parts)]
+            got = np.concatenate(pool.map(season, jobs, chunksize=1)).reshape(len(TRUE), -1, len(WAYS))
+            for k, (way, kind) in enumerate(WAYS):
+                real = np.array([share(s, x, y, size, way, kind, unit, rng) for size in TRUE])
+                again = [crossing(real, np.percentile(got[:, rng.integers(got.shape[1], size=got.shape[1]), k], 100 * LIMIT, axis=1)) for _ in range(1000)]
+                limit = np.percentile(got[:, :, k], 100 * LIMIT, axis=1)
+                print(f"turns {name:6s} | {'one stranger ' if way == 'one' else 'two strangers'}, own drift by {kind:11s} | a true turn denied " + " ".join(f"{q:.2f}: {v:5.1%}" for q, v in zip(TRUE, (got[:, :, k] < LIMIT).mean(1)))
+                      + " | limit for 5% " + " ".join(f"{v:.1%}" for v in limit) + f" | with it a turn cannot be ruled out from {crossing(real, limit):.2f} on, {np.percentile(again, 2.5):.2f} to {np.percentile(again, 97.5):.2f}", flush=True)
 
 
-def denials(job):
-    size, truth, made, tries = job
-    s, unit = Season(), np.random.default_rng(3158).normal(size=20000)
+def UNITS():
+    return {"normal": np.random.default_rng(3158).normal(size=20000), "ships": shape()}
+
+
+def crossing(real, limit):
+    """The size from which on the real pairs are no longer below the limit"""
+    gap = real - limit
+    i = int(np.argmax(gap > 0))
+    if gap[i] <= 0:
+        return np.inf
+    return TRUE[0] if i == 0 else TRUE[i - 1] + (TRUE[i] - TRUE[i - 1]) * -gap[i - 1] / (gap[i] - gap[i - 1])
+
+
+def season(job):
+    """Made-up seasons, and for each how often a turn of the true size makes its score, by all ways"""
+    size, name, part, made, tries = job
+    s, unit = Season(), UNITS()[name]
     n = len(s.pairs)
-    rng, denied = np.random.default_rng((3294, round(size * 100))), np.zeros(len(WAYS))
+    rng, out = np.random.default_rng((3294, round(size * 100), len(name), part)), []
     for _ in range(made):
         a, b = (s.draw(np.full((tries + 1, n), side), tries + 1, rng) for side in (1, 0))
         rate = size * rng.choice(unit, len(s.recordings))
         for q in (a, b):                                                # every whale of the season, strangers too, has the turn of its own recording in it
             turned = np.where(np.isnan(q[:, :, 4]), 0, np.nan_to_num(q[:, :, 4])).astype(int)
-            q[:, :, 2] = own(q[:, :, 2], size, truth, unit, rng) + rate[turned]
+            q[:, :, 2] = own(q[:, :, 2], size, ("mean square", "each")[part % 2], unit, rng) + rate[turned]
         first, second = a[0, :, 2:4].copy(), b[0, :, 2:4].copy()          # the pairs of this season: strangers of each other
         first[:, 0] += rate[s.of] - rate[np.nan_to_num(a[0, :, 4]).astype(int)]
         second[:, 0] += rate[s.of] - rate[np.nan_to_num(b[0, :, 4]).astype(int)]
         s.score = float(s.scores(first[None, :, 0], first[None, :, 1], second[None, :, 0], second[None, :, 1])[0])
         x, y = a[1:], b[1:]
         x[:, :, :2], y[:, :, :2] = second, first                          # x holds strangers near the first whale, beside the second one, and y the other way round
-        denied += [share(s, x, y, size, way, kind, unit, rng) < LIMIT for way, kind in WAYS]
-    line = f"turns of {size:.2f}, own drift made by {truth:11s} | " + ", ".join(f"{'one stranger' if way == 'one' else 'two strangers'}, {kind} {d / made:.1%}" for (way, kind), d in zip(WAYS, denied))
-    return line, denied / made
+        out.append([share(s, x, y, size, way, kind, unit, rng) for way, kind in WAYS])
+    return np.array(out)
 
 
 def need(times=20000):
@@ -193,7 +215,7 @@ def need(times=20000):
             print(f"turns {name:6s} | {'one stranger ' if way == 'one' else 'two strangers'}, own drift by {kind:11s} | " + " ".join(f"{q:.2f}: {v:5.1%}" for q, v in zip(SIZES, out)) + f" | {LIMIT:.0%} at {at:.2f}", flush=True)
             bars[kind].append(at)
     for kind, b in bars.items():
-        print(f"own drift by {kind}: a turn of {min(b):.2f} to {max(b):.2f} is enough for {LIMIT:.0%}")
+        print(f"own drift by {kind}: a turn of {min(b):.2f} to {max(b):.2f} makes the score in {LIMIT:.0%} of the tries")
 
 
 if __name__ == "__main__":
