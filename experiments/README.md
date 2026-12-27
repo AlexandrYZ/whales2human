@@ -20,6 +20,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3450 · Five complete windows arrive too late for 325 of 641 flank forecasts](prefix-replay/README.md) · [Plan](prefix-replay/plan.md) · [Output](prefix-replay/result.txt). At 325/641 issues across the 84-date panel at least one named source could not yet have supplied five closed windows. Even permitting unfinished windows leaves 225 too early. Of 151 scored issues clearing the necessary timing bound, motion alone gets 111 right versus 104 with neighbour pace.
 
 [S09 biometric rival-size ("IFF") yielding and asymmetric pace/level](s09-iff-rival-size/plan.md) · [Report](../theories/failed/s09-iff-rival-size.md) · [Summary JSON](s09-iff-rival-size/results/summary.json) · [Recount](s09-iff-rival-size/results/recount.txt) · [Chart](s09-iff-rival-size/iff-result.png). Offline replay on pinned `T-2686` tables (`voices.csv.gz` + `delays.csv.gz`, `< 5 s`, zero downloads). Both co-primary arms: `FAILED (well-powered null)`; `recount.py`: `PASS (26/26)`.
+[T-3424 · Count visible turn opportunities](turn-context/README.md) · [#3424](https://github.com/DenisSergeevitch/whales2human/pull/3424) · Standard library recount from 26 public blocks.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
