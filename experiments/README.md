@@ -61822,6 +61822,18 @@ python3 -I $E/after_score.py
 
 Expect `all checks: PASS` and `nothing planted: CONFIRMED 0, REFUTED 20, INCONCLUSIVE 0` in the design run, `+3.500 m (95% -1.030 to +7.336)` and `Verdict by the frozen rule: REFUTED` in the score, and `167 of 167 numbers agree with results.json` with `PASS` from the second count. Fixed seeds, so all outputs repeat. The design run takes about two minutes, the others under half a minute each. In `results.json` the readings without a vote are the first item of the list `sensitivity`.
 
+### T-3623 · S299R foraging buzz duration vs. body acceleration (`odba_rms`)
+
+[Result](../theories/failed/s299r-buzz-duration-vs-odba.md) · [plan](s299r-buzz-duration-vs-odba/plan.md) · [scorer](s299r-buzz-duration-vs-odba/score.py) · [independent stdlib check](s299r-buzz-duration-vs-odba/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-duration-vs-odba/score.py --self-test
+python3 -I experiments/s299r-buzz-duration-vs-odba/score.py --data-dir "$D" --json-out "$D/t3623.json"
+python3 -I experiments/s299r-buzz-duration-vs-odba/check.py --data-dir "$D" --score-json "$D/t3623.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.2137`, `p = 0.00488`; `G1` deep `>= 200 m` `+0.0841`, `p = 0.3447`), and `CHECK_PASS max_diff=9.770e-15`.
+
 ### T-3621 · S429C acoustic dive duration vs. subsequent inter-dive recovery gap
 
 [Result](../theories/failed/s429c-inter-dive-surface-vs-dive-dur.md) · [plan](s429c-inter-dive-surface-vs-dive-dur/plan.md) · [scorer](s429c-inter-dive-surface-vs-dive-dur/score.py) · [independent stdlib check](s429c-inter-dive-surface-vs-dive-dur/check.py) · [post-hoc transit check](s429c-inter-dive-surface-vs-dive-dur/posthoc_transit.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
