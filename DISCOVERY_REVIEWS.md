@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @eugeneasib · [#3873](https://github.com/DenisSergeevitch/whales2human/pull/3873) · No discovery changed. T-3873 · [Predicting a hidden array delay](theories/current/bending-array.md) · A different distribution of bearings or selected paths can change the fitted map. Physical bending remains unresolved. No progress check changed.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
