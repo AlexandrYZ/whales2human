@@ -54,7 +54,7 @@ Swimming level also changes the delay. We placed the same dives .5 to 15 km from
 
 ## On far microphones: not confirmed
 
-[#PRN](https://github.com/DenisSergeevitch/whales2human/pull/PRN) · @crimeacs with Claude Code · 27 December 2026 · **exploratory** · [Rules and tables](../../experiments/echo-direction/far/README.md) · [Recount](../../experiments/echo-direction/far/check.py)
+[#4010](https://github.com/DenisSergeevitch/whales2human/pull/4010) · @crimeacs with Claude Code · 27 December 2026 · **exploratory** · [Rules and tables](../../experiments/echo-direction/far/README.md) · [Recount](../../experiments/echo-direction/far/check.py)
 
 We tried the reading on microphones far from the whale. **It did not reach the 90% that we had asked for, at either place.** That does not disprove it.
 
@@ -71,7 +71,7 @@ We tried the reading on microphones far from the whale. **It did not reach the 9
 
 Of 184 echo lines 100 are too early for a seabed route, and 95 of these drift steadily: 45 growing, 50 shrinking, on 36 days. These are **predicted** directions. No one saw the animals or identified them, and we know no true direction to compare with.
 
-**Corrected on 27 December ([#PRN](https://github.com/DenisSergeevitch/whales2human/pull/PRN)): the check below says nothing about the route.** We had written that it speaks against surface echoes. It cannot see them. At the Bahamas, at the delay which the place of the whale predicts, 51% of the echoes were upside down (49 to 52%), and 50% at delays moved away. On the landers it was 48% (42 to 52%) in 49 tracks whose angle fits the surface. Planted copies gave 95%. So it finds perfect copies and misses real echoes. @Tenischev had already found that [the sign cannot be read in the Gulf](../../discoveries/echo-and-waves.md#why-ask), and that on average these echoes do meet the surface. The directions stay unconfirmed, for the reason in the section above. The first text:
+**Corrected on 27 December ([#4010](https://github.com/DenisSergeevitch/whales2human/pull/4010)): the check below says nothing about the route.** We had written that it speaks against surface echoes. It cannot see them. At the Bahamas, at the delay which the place of the whale predicts, 51% of the echoes were upside down (49 to 52%), and 50% at delays moved away. On the landers it was 48% (42 to 52%) in 49 tracks whose angle fits the surface. Planted copies gave 95%. So it finds perfect copies and misses real echoes. @Tenischev had already found that [the sign cannot be read in the Gulf](../../discoveries/echo-and-waves.md#why-ask), and that on average these echoes do meet the surface. The directions stay unconfirmed, for the reason in the section above. The first text:
 
 > **One check speaks against them.** An echo off the surface should be upside down. In [T-2730](https://github.com/DenisSergeevitch/whales2human/blob/aad1ed40c2b647d974a597e3138040792d7ec298/theories/current/echo-lines.md#where-the-matches-can-be-trusted), where these lines come from, 51% of the echoes were upside down in equally quiet stretches with loud clicks. Chance gives 50%, and planted copies gave 99.6%. So it is not confirmed that these are surface echoes. If they are not, the directions mean nothing.
 
