@@ -7,8 +7,8 @@ if hashlib.sha256(p.read_bytes()).hexdigest() != '17b37605e56a21fb96bff301a2d43c
     raise ValueError('Unexpected S19A version')
 if hashlib.sha256(Path('tools/coda-pairs.csv').read_bytes()).hexdigest() != '61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b':
     raise ValueError('Unexpected T-3074 register version')
-rows = dict(enumerate(csv.DictReader(p.open()), 2))
-pairs = [(int(r['line']), int(r['other_line']), int(r['part'])) for r in csv.DictReader(open('tools/coda-pairs.csv')) if r['table'] == 'S19A']
+rows = dict(enumerate(csv.DictReader(p.open(encoding='utf-8', newline='')), 2))
+pairs = [(int(r['line']), int(r['other_line']), int(r['part'])) for r in csv.DictReader(open('tools/coda-pairs.csv', encoding='utf-8', newline='')) if r['table'] == 'S19A']
 for calendar in (False, True):
     by = defaultdict(list)
     for i, r in rows.items():

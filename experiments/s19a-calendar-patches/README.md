@@ -13,6 +13,15 @@ counting keeps 3,185 and leaves **zero direct links**. Two sets of
 retained rows still share an excluded neighbour. An indirect link
 alone does not show that those marks are identical.
 
+On 2 March both spellings pick sw061b. That day changes weight.
+Only three dates select two tags. Zero surviving direct links follows
+from keeping one tag per day because the register compares tags within
+days. The register omits unaligned pairs. Its 287 links are a lower
+bound on overlap, and the zero cannot establish complete deduplication.
+These replacements cover the two month names in this pinned file only.
+For new versions use the [shared normalizer](../../tools/check_corpus_hygiene.py)
+and recheck the vocabulary and checksum.
+
 ## Patches for open branches
 
 Each patch changes the date key before tag counting in both score.py
@@ -104,6 +113,42 @@ again from all rows. It changes both the tags and the weights of days.
 
 Original means match the five reports to four decimals. Calendar
 selection changes 2,192 pairs to 1,989 (2,056 to 1,881 for click
-count). All five signs survive. We did not recompute significance,
-guard tests or the five IPI studies. These shared annotations give no
+count). All five signs survive. Equal start times retain input order. In a review of #4220,
+@siriusfreak found that reversing ties changed the #4170 calendar
+mean from 0.4907 to 0.4895. These shared annotations give no
 independent evidence of caller identity, reception or later movement.
+
+## Four exact guard comparisons cross 0.01
+
+Following the independent review by @siriusfreak, we checked G3
+(second call labelled Focal) and G4 (at least four clicks in both).
+For each guard enumerate all sign assignments to eligible daily
+differences. Count the fraction whose absolute mean reaches the
+observed absolute mean within 1e-15. These retrospective checks
+use the same dates and do not replace the original scoring rule.
+
+```sh
+for mode in raw calendar; do
+    for guard in G3 G4; do
+        python3 -I "$A/check.py" "$S" "$mode" "$guard"
+    done
+done
+```
+
+| PR | Guard | Exact p before → after | Original scorer p before → after |
+|---|---|---:|---:|
+| #4168 | G3 | 0.0059 → 0.0156 | 0.0055 → 0.0173 |
+| #4170 | G3 | 0.0039 → 0.0156 | 0.0042 → 0.0138 |
+| #4173 | G3 | 0.0029 → 0.0117 | 0.0033 → 0.0099 |
+| #4173 | G4 | 0.0058 → 0.0277 | 0.0063 → 0.0297 |
+
+To reproduce the last column, run each pinned adjacent-call score.py
+with NumPy 2.5.5 and `--data-dir "$DATA" --json-out "$OUT"` in
+separate clean copies before and after applying the patch. Place the
+pinned CSV at `$DATA/S19A.csv`. Use distinct output paths. The
+10,000 random sign draws with the original seeds put #4173 G3 just
+below 0.01, while all 512 assignments give 6/512. Only three guards
+cross in the sampled runs. #4169 G3 stays below (exact 0.0039 → 0.0078).
+All five adjacent-call verdicts remain NOT_SUPPORTED. G1 has three
+days in both selections and needs six. The five IPI studies still
+need rescoring. Coordinate adoption with the target owner before use.

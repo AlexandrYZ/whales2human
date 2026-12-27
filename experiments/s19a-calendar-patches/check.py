@@ -7,7 +7,7 @@ if hashlib.sha256(p.read_bytes()).hexdigest() != '17b37605e56a21fb96bff301a2d43c
     raise ValueError('Unexpected S19A version')
 if hashlib.sha256(Path('tools/coda-pairs.csv').read_bytes()).hexdigest() != '61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b':
     raise ValueError('Unexpected T-3074 register version')
-rows = dict(enumerate(csv.DictReader(p.open()), 2))
+rows = dict(enumerate(csv.DictReader(p.open(encoding='utf-8', newline='')), 2))
 mode = sys.argv[2]
 if mode not in ('raw', 'components', 'calendar'):
     raise ValueError('Unknown selection method')
@@ -29,7 +29,7 @@ def root(i):
         i = parent[i]
     return i
 behind = set()
-for r in csv.DictReader(open('tools/coda-pairs.csv')):
+for r in csv.DictReader(open('tools/coda-pairs.csv', encoding='utf-8', newline='')):
     if r['table'] == 'S19A':
         behind.add(int(r['click_twice'] or max(int(r['line']), int(r['other_line']))))
     if r['table'] == 'S19A':
@@ -61,6 +61,18 @@ def metrics(r):
     v = float(r['Duration'])
     g = [x for j in range(1, 41) if (x := val(r['ICI' + str(j)])) and x > 0]
     return (v, n if n >= 3 else None, v / (n - 1) if n >= 3 else None, g[0] if g else None, g[-1] if g else None)
+guard = sys.argv[3] if len(sys.argv) == 4 else None
+if guard not in (None, 'G3', 'G4') or len(sys.argv) > 4:
+    raise ValueError('Optional guard must be G3 or G4')
+
+def exact_p(values):
+    # Enumerate both signs for every day in this pinned sample.
+    totals = [0.0]
+    for value in values:
+        totals = [t + sign * value for t in totals for sign in (-1, 1)]
+    cutoff = abs(sum(values)) - 1e-15 * len(values)
+    return sum(abs(t) >= cutoff for t in totals) / len(totals)
+
 pairs = []
 for (d, rec, b), seq in groups.items():
     prev = None
@@ -70,7 +82,9 @@ for (d, rec, b), seq in groups.items():
             continue
         if prev:
             last, j, u = prev
-            if 0 < t - last <= 5:
+            eligible = (guard != 'G3' or val(r['Focal']) == 1) and (
+                guard != 'G4' or all((val(rows[q]['nClicks']) or 0) >= 4 for q in (i, j)))
+            if 0 < t - last <= 5 and eligible:
                 pairs.append((d, rows[j]['Whale'] == r['Whale'], metrics(rows[j]), metrics(r), pos - u))
         prev = (t + float(r['Duration']), i, pos)
 print('pairs, skipped', len(pairs), sum((s > 1 for *_, s in pairs)))
@@ -92,3 +106,5 @@ for k, n in enumerate([4168, 4169, 4170, 4171, 4173]):
                 v.append(z)
                 total += len(a) + len(b)
         print(n, 'strict' if strict else 'primary', len(v), total, statistics.mean(v) if v else None)
+        if guard and v:
+            print(n, guard, 'exact two-sided p', exact_p(v))
