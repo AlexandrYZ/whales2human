@@ -12,6 +12,8 @@
 
 2026-12-27 · @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) · No discovery changed. T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
+2026-12-27 · @loglapa · [#3677](https://github.com/DenisSergeevitch/whales2human/pull/3677) · No discovery changed. [Training-date agreement](theories/failed/paired-transfer.md) failed joint rotations on reused dates.
+
 2026-12-26 · @loglapa · [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) · No discovery changed. T-3559 · [New timing in the latest call](theories/failed/paired-novelty.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3565](https://github.com/DenisSergeevitch/whales2human/pull/3565) · No discovery changed. T-3565 · [Proportional timing change](theories/failed/paired-replacement.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
