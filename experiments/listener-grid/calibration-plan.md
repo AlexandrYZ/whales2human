@@ -68,3 +68,24 @@ or losses. This lets even a different adjustment of the direction
 label in every case explain a match within that range. Also report
 the comparison restricted to cases matched by both methods. No
 change to the planned score.
+
+### Added on 27 December at 09:02 UTC
+
+One of the four reversals in the transformed search, on 17 October
+2022, failed on sound. Check the inputs to explain this particular
+failure. In each of the six recordings compare the usable peaks with
+the released rows in time order. Recreate the fields in
+[every_click](../whale-minutes/tables.py) from the original usable
+float32 rows. Use seconds as given, loud to one decimal, alike to
+two, and the three components obtained with R to three, stored as
+float32. Report exact equality and any mismatch. No retiming.
+
+If all these fields agree in the October recording, try all eight
+combinations of released and original precision there. Switch the
+loud, alike and three-component inputs separately. Use the exact
+DuckDB gates on released values and the original detector gates on
+the other values. The original vectors are T applied directly to
+the unrounded detector components stored as float32. Use the same
+caller exclusion, one-millionth degree sweep and the previously
+selected case. Report widths for all signs. This is a diagnostic
+of one known failure. No change to the counts or case selection.
