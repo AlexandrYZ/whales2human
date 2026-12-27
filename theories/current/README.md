@@ -6,6 +6,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 
 | What do you want to predict? | Read first |
 | --- | --- |
+| Does faster clicking precede vertical braking rather than reversal? [Faster clicking during a pursuit and vertical braking](own-buzz-braking.md) · [#3964](https://github.com/DenisSergeevitch/whales2human/pull/3964) | |
 | When can we trust the first click of a coda? | [Finding the start of a coda](start-detection-guide.md) · [#2883](https://github.com/DenisSergeevitch/whales2human/pull/2883) |
 | Does a whale pause after another whale finishes a coda? | [The pause after a call](pause-summary.md) |
 | Do whales start codas together? | [Joint starts](joining-summary.md) |
