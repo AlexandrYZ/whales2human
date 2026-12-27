@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import rdata
+from scipy.optimize import minimize_scalar
 
 ROOT = Path(__file__).resolve().parents[1]
 FIT = runpy.run_path(str(ROOT / "buzz-side/check.py"))
@@ -30,7 +31,7 @@ def repaired(folder):
         fix = np.isin(tag.row, rows.to_numpy(int))
         if fix.sum() != len(rows) or (tag.mark[fix] != 0).any():
             raise ValueError(f"Misplaced chart repair on {name}")
-        tag.mark[fix] = 1
+        tag.mark = np.where(fix, 1., tag.mark)
     return tags
 
 
@@ -88,6 +89,26 @@ def compare(path, keys, x, y, p, shifted):
     print("Matched paired targets", len(keys), "max difference", abs(values[:, 4:] - expected).max())
 
 
+def verify_bound(keys, y, p, u):
+    """Check weight.py by scalar search on probabilities from the second fit."""
+    own, context, _, direct = p.transpose(1, 0, 2)
+    pair = np.array([key[0] for key in keys])
+    groups = [pair == k for k in FIT["TEST"]]
+
+    def best(masks):
+        def objective(b):
+            per_row = loss(adjust(context, b*u/np.log(1.5)), y)
+            return np.mean([per_row[mask].mean() for mask in masks])
+        result = minimize_scalar(objective, bounds=(0., 3.), method="bounded")
+        if not result.success or not 0.001 < result.x < 2.999:
+            raise ArithmeticError("Check search range")
+        return result.fun
+
+    separate = [best([mask]) for mask in groups]
+    print("Minimum losses, common and separate", best(groups), np.mean(separate))
+    print("H-D", [float((loss(own, y)-loss(direct, y))[mask].mean()) for mask in groups])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
@@ -96,9 +117,10 @@ def main():
     tags = repaired(args.folder)
     train, test = (FIT["samples"](tags, FIT[k]) for k in ("TRAIN", "TEST"))
     keys, x, y, _ = test
-    p, _ = FIT["forecast"](train, test)  # T-1286 least squares fit
+    p, u = FIT["forecast"](train, test)  # T-1286 least squares fit
     if not ((p > 0) & (p < 1)).all():
         raise ArithmeticError("Invalid fitted probability")
+    verify_bound(keys, y, p, u)
     f = p[:, 2]
     p[:, 3] = adjust(f, 1 - x.sum(axis=1, keepdims=True))  # replace D by G
     shifted = rotate(tags, keys, x, y, f)
