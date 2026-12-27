@@ -240,6 +240,12 @@ def summarize(table):
         print(690+30*i, contrasts(rows-table[:, i])[0])
     n = table[:, :, 0, :5].sum(-1)
     support = np.all(n.sum(1) >= 20) and np.all((n > 0).sum(1) >= 4)
+    if "--audit" in sys.argv:
+        unique = table[:, :, 0, 5]
+        print("post hoc P planted unique A B C E F", *unique.sum(1))
+        print("post hoc blocks with planted unique", *(unique > 0).sum(1))
+        meets = np.all(unique.sum(1) >= 20) and np.all((unique > 0).sum(1) >= 4)
+        print("post hoc support if P must be recoverable", bool(meets))
     print("queries A B C E F", *n.sum(1))
     print("blocks with queries", *(n > 0).sum(1))
     print("verdict", ("pass" if better else "unresolved") if support else "insufficient support")
@@ -254,6 +260,16 @@ def main(folder):
     for stream, blocks in zip(peaks, locked):
         rows.append([score_block(stream/SEC, block) for block in blocks])
     summarize(np.array(rows))
+    if "--audit" in sys.argv:
+        print("post hoc P single-path detections and mean across shifted timings")
+        print("hidden D mean_D R mean_R")
+        for name, stream, blocks in zip(NAMES, peaks, locked):
+            obs = stream/SEC
+            pred = np.concatenate(blocks)[:, 0, :]
+            times = pred[:, None, :] + SHIFTS[None, :, None]/1000
+            hit = np.searchsorted(obs, times + WINDOW, side="right") > np.searchsorted(obs, times - WINDOW)
+            total = hit.sum(axis=0)
+            print(name, total[0, 0], total[1:, 0].mean(), total[0, 1], total[1:, 1].mean())
 
 
 if __name__ == "__main__":

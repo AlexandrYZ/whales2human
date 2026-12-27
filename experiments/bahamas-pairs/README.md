@@ -1,12 +1,12 @@
-# One of 177 queries had a unique pair on a hidden Bahamas hydrophone
+# Withhold judgment on the Bahamas path. One pair in 177 queries, 69 recoverable in a control
 
 @eugeneasib with OpenAI Codex · exploratory instrument test · [Committed plan](https://github.com/eugeneasib/whales2human/blob/464180997b13ab64f60756a45922ca8f68c30c7c/experiments/bahamas-pairs/plan.md) · [Code](check.py) · [All counts](result.txt)
 
-**The disputed path remains unresolved.** We required at least 20 queries on each receiver. E supplied 19. Even descriptively, shifting the predictions by 600 ms gave more unique matches than the fitted times. In controlled mixtures, removing the correct candidate often left a unique wrong one.
+**Withhold judgment.** E provided only 19 of the required 20 queries. Of 177 overlapping queries, one had a unique observed pair. In a separate insertion control only 69 yielded a unique answer for P even with its exact pair supplied. The five receiver rotations reuse peaks from one encounter.
 
 ## What the fifth receiver could distinguish
 
-On recordings from 25 March 2002, [#3786](https://github.com/DenisSergeevitch/whales2human/pull/3786) reconstructed something close to the second Toulon track by treating one reflection and three direct arrivals as four direct arrivals. Its planned localization test concerned 30 March. The multi-whale encounter on the 25th was already familiar through [T-1254](../adeon/bahamas.py), [#3251](https://github.com/DenisSergeevitch/whales2human/pull/3251), [#3313](https://github.com/DenisSergeevitch/whales2human/pull/3313) and [#3552](../autec-echo/README.md). Here we predict **both peaks of a single event** on the omitted receiver. No [Toulon track](../../SOURCES.md#s185b-bahamas-tracks) or prior reconstruction enters the fit.
+On recordings from 25 March 2002, [#3786](https://github.com/DenisSergeevitch/whales2human/pull/3786) proposes that treating one reflection and three direct arrivals as four direct arrivals can mimic the second Toulon track. This remains a hypothesis. Its planned localization test concerned 30 March. The multi-whale encounter on the 25th was already familiar through [T-1254](../adeon/bahamas.py), [#3251](https://github.com/DenisSergeevitch/whales2human/pull/3251), [#3313](https://github.com/DenisSergeevitch/whales2human/pull/3313) and [#3552](../autec-echo/README.md). Here we predict **both peaks of a single event** on the omitted receiver. No [Toulon track](../../SOURCES.md#s185b-bahamas-tracks) or prior reconstruction enters the fit.
 
 In each of eight 30 s blocks from 690 to 930 s, four receivers supplied peak differences. We chose the site P with the most timing support in a grid search. To construct rival G, we took P's predicted surface reflection at A and predicted direct arrivals at B,C,F and fitted them as direct arrivals from one site. This uses model times even when one of those four receivers is hidden. E has a special role since its times never define the mixture.
 
@@ -20,7 +20,7 @@ For each retained anchor we predicted the direct arrival and surface reflection 
 | E | 353 | 5 | 4 | 19 | 0 | 0 | 19 |
 | F | 353 | 7 | 5 | 25 | 0 | 0 | 25 |
 
-Seven of 40 fits exceeded the 25 ms residual limit. Five further blocks had no anchor supported by two other inputs. No unshifted query had multiple pairs or both candidates. With receivers weighted equally, P scored 0.3774% against 1.4300% for its best shift. On E the two sites each scored zero against a best shifted P of 5.2632%. Omitting 810–840 s removed the sole unique assignment. No single omission gave P a strict lead over all its shifts.
+Seven of 40 fits exceeded the 25 ms residual limit. Five further blocks had no anchor supported by two other inputs. No unshifted query had multiple pairs or both candidates. With receivers weighted equally, P scored 0.3774% against 1.4300% for its best shift. The +600 ms comparison is two unique queries (A 1/53, E 1/19) against one unshifted (A 1/53). On E both sites scored zero and one shifted hit alone gives 5.2632%. Omitting 810–840 s removed the sole unique assignment. No single omission gave P a strict lead over all its shifts.
 
 ## Leave out the correct choice
 
@@ -34,6 +34,30 @@ Following the question in [#3669](https://github.com/DenisSergeevitch/whales2hum
 These are equal-receiver means. Pooling the two directions gave **50.2005% substitutions** against 0.4732% averaged over 20 shifts of the surviving prediction. On C the other model passed uniquely in 33/35 trials in each direction after removal. A shared timing prediction can make a wrong model look unique when the correct one is missing. The shifted controls measure chance timing under these displacements. They do not reproduce the shared geometry. Recovery columns in [result.txt](result.txt) repeat the fixed unshifted baseline alongside each removal control.
 
 These queries reuse peaks and blocks in one encounter. A stationary site in a block can blend different whales, and a fixed sound speed, motion, clock offsets or missed reflections can all spoil paired predictions. P was selected for timing support and could change animals between blocks. No whale identity, true source count or listener response follows. An independent source clock and labelled direct and reflected peaks on every receiver would allow a test that separates missed detections from incorrect paths.
+
+## What can distinguish the two paths?
+
+Following [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3878#issuecomment-8122846281) and [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3878#pullrequestreview-6522016995) we counted queries that recovered the exact P insertion uniquely with both models offered. We also scored the direct (D) and reflected (R) predictions separately on the original hidden streams. Single-path counts require any peak within ±15 ms. The adjacent decimals are means over the 20 shifts, using the same fitted sites and queries.
+
+| Hidden | Unique P insertions / queries | Blocks with such a recovery | D hits / shift mean | R hits / shift mean |
+|---|---:|---:|---:|---:|
+| A | 32/53 | 7 | 5 / 5.45 | 4 / 4.95 |
+| B | 14/45 | 2 | 1 / 1.05 | 16 / 1.15 |
+| C | 2/35 | 1 | 2 / 0.90 | 1 / 0.75 |
+| E | 15/19 | 3 | 0 / 1.45 | 0 / 1.20 |
+| F | 6/25 | 2 | 0 / 0.85 | 2 / 0.65 |
+
+Applying the support rule to recoverable insertions after scoring leaves **only A** with at least 20 such queries in at least four blocks. The 69 recoveries depend on the displaced background and exact planted times. These are diagnostic counts, not a revised primary denominator. On B the reflected prediction often has a nearby peak while the direct one rarely does. Check direct and reflected predictions separately on new blocks before comparing paths.
+
+**G has zero residual degrees of freedom.** Four predicted arrivals determine three coordinates and an emission offset. The second reviewer found G at the 100 m depth bound in 40/40 fits and P there in 16/40. Relaxing the depth bounds in that review gave exact fits at depths from −14 to −1,185 m, above the surface. The 25 ms residual check measures the cost of the allowed geometry. It provides no independent validation of G.
+
+On B, C and F the direct times used to construct G already come from P. Recovery and substitution therefore overlap strongly in timing. On C the 2 unique P recoveries and 33 substitutes after removing P illustrate this. The 50.2005% versus 0.4732% contrast largely reflects a dependence absent from shifted predictions. A and E avoid that particular shared direct-time constraint.
+
+### Implementation details recorded after scoring, 27 December 2026
+
+The horizontal exclusion removes distances **strictly below 300 m**. Observed differences in ticks are rounded to nearest millisecond, ties to even, after subtraction. The second reviewer reports that inclusive exclusion gave 176 queries and rounding each peak first gave 171. Both alternatives still lacked support.
+
+To run this post hoc check, add `--audit` after the inputs to `check.py` and omit output redirection and diff. The default output still matches [result.txt](result.txt).
 
 ## Repeat
 

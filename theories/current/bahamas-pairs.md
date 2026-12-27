@@ -4,9 +4,9 @@
 
 Can direct and reflected arrivals at a hidden receiver distinguish the strongest fitted site from a rival built with a reflection at A? The fitted site must beat its rival and all timing shifts overall and on E, with no excess substitutions when the generating model is removed.
 
-**One of 177 queries gave a unique pair. E supplied 19 queries against a minimum of 20. With equal receiver weights the fitted site scored 0.3774% against 1.4300% at the best shift. Controlled removal gave 50.2005% unique substitutes against 0.4732% across shifts.**
+**Withhold judgment. E supplied 19/20 required queries. One of 177 queries gave a unique pair and 69 recovered an exact P insertion uniquely. G has zero residual degrees of freedom. Shared geometry largely explains the substitution contrast.**
 
-Ten WAV files cover A, B, C, E and F. Queries share peaks. No S185B data or earlier tracks enter the fit. The second track remains unresolved. Insufficient support on E. The four-minute sample comes from one previously studied encounter. Sites can follow different whales between blocks.
+Ten WAV files cover A, B, C, E and F. Queries share peaks. No S185B data or earlier tracks enter the fit. Support on E is insufficient to judge the second track. The four-minute sample comes from one previously studied encounter. Sites can follow different whales between blocks.
 
 **Next check**
 
