@@ -1,6 +1,6 @@
-# NEW · All five echo steps at new recordings of Pacific islands: finding, distance and waves hold, taking out falls short, the ground stays open
+# T-4244 · All five echo steps at new recordings of Pacific islands: finding, distance and waves hold, taking out falls short, the ground stays open
 
-28 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../experiments/echo-steps/plan.md) · [Details](../experiments/echo-steps/details.md) · [Replay](../experiments/README.md#all-five-echo-steps-at-new-recordings)
+28 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#4244](https://github.com/DenisSergeevitch/whales2human/pull/4244) · [Plan](../experiments/echo-steps/plan.md) · [Details](../experiments/echo-steps/details.md) · [Replay](../experiments/README.md#all-five-echo-steps-at-new-recordings)
 
 **A single microphone near the sea floor hears each click of a sperm whale several times: straight, off the sea surface and off the ground. On these echoes we have built five steps. They find a whale, take its echoes out of the sound, tell how far away it is, how rough the sea is, and what the ground gives back. @Tenischev asked whether they are robust or have to be tuned further, and for a test of all five at new recordings. So we locked every setting in public and only then read 296 recordings, 184 hours, from ten places at islands of the Pacific, and 587 stretches with calls. Three steps hold. One passes five of its six rules and misses the first. One stays undecided, because there was too little to compare.**
 
