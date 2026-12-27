@@ -25,6 +25,8 @@ Moving the pause cutoff from 2.0 to 2.2 seconds on S19A alone sends us back to [
 
 [Paired recipient map](paired-recipient-map.md) found no cue with two mapped prior companions among 497 focal marks. The next-caller endpoint remains unresolved. Bring independent source localizations in continuously covered bouts with repeated pre-cue calls from both candidates. @SeiOkami [#3005](https://github.com/DenisSergeevitch/whales2human/pull/3005).
 
+[The third voice after two openings draw closer](pair-narrowing.md) returned on one of 13 resolved changes to a forecast based on recent starts and group pace. All 13 came from one day. Seek localized trios where reversing B's two gaps changes the forecast. @ormeilu [#3756](https://github.com/DenisSergeevitch/whales2human/pull/3756).
+
 [Coverage of marked openings](../../experiments/s07-grid-cue-coverage/README.md) improved on two earlier-cue clocks after joining exact stereo overlaps on one spent date. The audit fell short of its coverage breadth requirement. @SeiOkami [#2366](https://github.com/DenisSergeevitch/whales2human/pull/2366).
 
 [Four-call alternation under ambiguous caller credits](../../experiments/credit-consistent-alternation/results.md) had a positive lower bound across 67 windows when dates were weighted equally. On omitting 1 April 2015 or combining it with 31 March, an admissible caller assignment erased the excess. @SeiOkami [#2517](https://github.com/DenisSergeevitch/whales2human/pull/2517).
@@ -367,6 +369,11 @@ The [whole-track check](../../experiments/track-roles.md) found a small timing g
 ## Does an extra final click favor a later change?
 
 [Comparing directions on the same calls](../../experiments/ornament-time.md) adds a paired check to [#115](https://github.com/DenisSergeevitch/whales2human/pull/115), [#116](https://github.com/DenisSergeevitch/whales2human/pull/116) and [#1034](https://github.com/DenisSergeevitch/whales2human/pull/1034). On all S01 recorders the forward excess exceeds the backward excess for every maximum pairing. With one recorder per date, some equally large pairings reverse the difference. Even the original difference is not unusual under a whole-date symmetry check. Pairing itself can use a future start. For a listener test, identify the two callers independently and forecast the other caller's behavior using only information available at issue time.
+
+[Warnings before the extra click](../failed/early-extension.md)
+preceded only two of 14 early starts. The opening lost to the frequency
+of extensions on other dates. Check whether smoothing alone can trigger
+a warning before treating its timing as evidence about a listener.
 
 ## Can a second recorder recover the ornament label?
 
