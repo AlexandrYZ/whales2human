@@ -1,5 +1,6 @@
 """Compare K, a delayed K and a prefix fit on the already published K draws."""
 from argparse import ArgumentParser
+from collections import defaultdict
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
@@ -70,11 +71,46 @@ def score(h,rows,seed):
     return int(n),float(e),float(sd),float(p)
 
 
+def position(point,bearing,parent):
+    # A Python float can round the multiplication to float32 before the
+    # vector is created. The original reader uses a NumPy float64 range.
+    distance = np.float64(point[1]) if parent else float(point[1])
+    return np.array([distance*np.cos(bearing),distance*np.sin(bearing),float(point[2])])
+
+
+def parent_positions(h,raw,loader):
+    """Recover the exact scalar representation of the published clock table."""
+    delta=[]
+    for station in h.RECORDERS:
+        tracks={(rec,key):a for where,rec,w in raw if where==station for key,a in w.items()}
+        metadata=defaultdict(list)
+        for r in loader.rows(loader.TABLES/'minutes'/(station+'.csv.gz')):
+            k=r['recording'],int(r['whale'])
+            if k in tracks and r['range'] and r['depth']:
+                metadata[k].append((int(r['minute']),float(r['range']),float(r['depth'])))
+        for key,a in tracks.items():
+            for m in a.at:
+                point=min(metadata[key],key=lambda row:(abs(row[0]-m),row[0]))
+                if abs(point[0]-m)!=a.age[m] or a.age[m]>h.OLD:
+                    raise ValueError('Unexpected minute')
+                before=position(point,a.bearing[m],False)
+                np.testing.assert_array_equal(before,a.at[m])
+                after=position(point,a.bearing[m],True)
+                delta.append(np.linalg.norm(after-before))
+                a.at[m]=after
+                a.age[m]=np.float64(a.age[m])
+    print('position count, median and maximum difference (m)',
+          len(delta),np.median(delta),max(delta),file=sys.stderr,flush=True)
+
+
 def replay(args):
     if not 351600<=args.first<=args.last<=351663 or args.source is None:
         raise ValueError('Supply the original clock table and planned seeds')
     known=source(args.source)
-    h,raw=reader().inputs(args.tables)
+    loader=reader()
+    h,raw=loader.inputs(args.tables)
+    if not args.as_read:
+        parent_positions(h,raw,loader)
     sample=[(station,name,{np.int64(k):a for k,a in w.items()}) for station,name,w in raw]
     rho,quota=h.hang(sample),caps()
     if args.cache:
@@ -152,6 +188,7 @@ if __name__=='__main__':
     p.add_argument('--tables',type=Path,help='to simulate, give the external Parquet directory')
     p.add_argument('--source',type=Path,help='the original external clocks.tsv for verification')
     p.add_argument('--cache',type=Path)
+    p.add_argument('--as-read',action='store_true',help='reproduce the initial range precision check')
     p.add_argument('--first',type=int,default=351600)
     p.add_argument('--last',type=int,default=351663)
     p.add_argument('--input',type=Path,default=Path(__file__).with_name('published.csv'))

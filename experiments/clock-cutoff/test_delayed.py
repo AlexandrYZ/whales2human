@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from published import delayed, fitted, Clock, Delayed, reader
+from published import delayed, fitted, Clock, Delayed, reader, position
 
 
 class Waiting(unittest.TestCase):
@@ -32,6 +32,15 @@ class Waiting(unittest.TestCase):
                     expected=None
             self.assertEqual(d.phase(u),expected)
         return k,d
+
+    def test_numpy_position_matrix(self):
+        b=np.full(30,37.,dtype='f4')
+        a=np.angle(np.exp(1j*np.radians(b)).mean())
+        row=(3,1234.56,200.)
+        p=np.asarray([row],float)[0]
+        expected=[p[1]*np.cos(a),p[1]*np.sin(a),p[2]]
+        np.testing.assert_array_equal(position(row,a,True),expected)
+        self.assertGreater(np.linalg.norm(position(row,a,False)-expected),1e-6)
 
     def test_first_four(self):
         k,d=self.compare(np.array([0,.5,1,1.5,2.]))
