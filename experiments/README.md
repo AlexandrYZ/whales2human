@@ -61822,6 +61822,18 @@ python3 -I $E/after_score.py
 
 Expect `all checks: PASS` and `nothing planted: CONFIRMED 0, REFUTED 20, INCONCLUSIVE 0` in the design run, `+3.500 m (95% -1.030 to +7.336)` and `Verdict by the frozen rule: REFUTED` in the score, and `167 of 167 numbers agree with results.json` with `PASS` from the second count. Fixed seeds, so all outputs repeat. The design run takes about two minutes, the others under half a minute each. In `results.json` the readings without a vote are the first item of the list `sensitivity`.
 
+### T-3624 · S299R reliable RC fluke-stroke rate vs. click pace (`ICI_med`)
+
+[Result](../theories/failed/s299r-rc-fluke-rate-vs-click-pace.md) · [plan](s299r-rc-fluke-rate-vs-click-pace/plan.md) · [scorer](s299r-rc-fluke-rate-vs-click-pace/score.py) · [independent stdlib check](s299r-rc-fluke-rate-vs-click-pace/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-rc-fluke-rate-vs-click-pace/score.py --self-test
+python3 -I experiments/s299r-rc-fluke-rate-vs-click-pace/score.py --data-dir "$D" --json-out "$D/t3624.json"
+python3 -I experiments/s299r-rc-fluke-rate-vs-click-pace/check.py --data-dir "$D" --score-json "$D/t3624.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1096`, `p = 0.01172`; `G1` deep `>= 200 m` `-0.0137`, `p = 0.5854`), and `CHECK_PASS max_diff=5.551e-16`.
+
 ### T-3623 · S299R foraging buzz duration vs. body acceleration (`odba_rms`)
 
 [Result](../theories/failed/s299r-buzz-duration-vs-odba.md) · [plan](s299r-buzz-duration-vs-odba/plan.md) · [scorer](s299r-buzz-duration-vs-odba/score.py) · [independent stdlib check](s299r-buzz-duration-vs-odba/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
