@@ -2588,6 +2588,18 @@ no trailing newline. Both programs should give SHA-256
 redraw the [figure](pace-on-new-nights/distances.png) with Matplotlib
 (tested 3.11.2), run `python3 -I experiments/pace-on-new-nights/figure.py`.
 
+## One missed click and the delay between arrays
+
+[T-3440 report](../theories/current/lag-aliases.md) · [Plan and hashes](lag-aliases/plan.md) · [Replay and credits](lag-aliases/README.md) · [All ranked pairs](lag-aliases/cases.csv)
+
+```sh
+python3 -IB experiments/lag-aliases/audit.py
+python3 -IB experiments/lag-aliases/verify.py
+python3 -IB experiments/lag-aliases/coverage.py
+```
+
+Expect zero unstable links among 63 and eight, against 71/80 and 8/8 rival choices. The [additional screen](lag-aliases/coverage.md) finds two exceptions among 38 and none in one.
+
 ## What if both directions are wrong?
 
 [T-2933](../theories/failed/missing-candidate.md) ·
