@@ -84,7 +84,7 @@ NOAA Pacific Islands Fisheries Science Center, Pacific Islands Passive Acoustic 
 
 ## Rule 2: the ship's sonar as the judge
 
-**The judge.** A multibeam sonar sends a fan of sound across the ship's way and stores how strongly the ground answers in each beam. Rock and rubble answer strongly, soft mud weakly. [judge.csv](judge.csv) lists 20 files of two NOAA ships that passed over our places, both with sonars at 30 kHz: the Hi'ialakai (EM300, 2005 to 2007) and the Okeanos Explorer (EM302, 2016 and 2017). We chose the files by where the ships passed and at what angle. No strength was read for that. The older ship passed Kona, Pearl and Hermes, Wake and Howland, the newer one Saipan, Samoa, Kauai and Howland.
+**The judge.** A multibeam sonar sends a fan of sound across the ship's way and stores how strongly the ground answers in each beam. Rock and rubble answer strongly, soft mud weakly. [judge.csv](judge.csv) lists 20 files of two NOAA ships that passed over our places, both with sonars at 30 kHz: the Hi'ialakai (EM300, 2005 to 2007) and the Okeanos Explorer (EM302, 2016 and 2017). We chose the files by where the ships passed and at what angle. No strength was read for that. *([Three files were swapped before the count](#note-three-sonar-files-held-no-strength).)* The older ship passed Kona, Pearl and Hermes, Wake and Howland, the newer one Saipan, Samoa, Kauai and Howland.
 
 [sonar.py](sonar.py) reads them:
 
@@ -228,3 +228,17 @@ Of the 102 known recordings this rule takes 53. The program follows a line in 35
     python3 second_look.py join all.csv second_hours.csv counted.csv counted_first.csv
     python3 verdict.py counted.csv sonar.csv > verdict.txt
     python3 verdict.py counted_first.csv sonar.csv > verdict_first.txt
+
+## Note: three sonar files held no strength
+
+27 December 2026, 11:17 UTC, before the count, with 625 of the 773 recordings read and no sonar file opened.
+
+The archive keeps a summary beside each sonar file (`.inf`, public bucket `noaa-dcdb-bathymetry-pds`). It counts the beams that hold a depth and those that hold a strength. We should have looked there before. **The three files of the Okeanos Explorer from 2016 (EX1605L1 and EX1605L3) hold no strength at all.** Saipan would have been without a judge. We read only these counts, no strength.
+
+**So these three are swapped for the raw files of the same passes,** which hold a strength for every beam ([judge.csv](judge.csv)). Ship, sonar, passes and places are the same, and it stays at 20 files. [sonar.py](sonar.py) can read raw files now.
+
+**One thing follows for step 5 of the judge.** We do not know whether the strengths in the raw files of 2016 and those in the processed files of 2017 were treated alike. So they count as two sonars. Each has its own line for the angle, and each is set to the scale of the Hi'ialakai at the one place that both passed, 2016 at Tinian and 2017 at Howland. Before, both had one scale from the mean of these two places.
+
+Tried on made-up files of both kinds, over eight places: the strengths come back within .8 dB. The reader was also tried on two real files from elsewhere, a raw one off Seattle from the test files of [Kluster](https://github.com/noaa-ocs-hydrography/kluster) and a processed one of the Okeanos Explorer near Kwajalein from those of [gsfpy](https://github.com/UKHO/gsfpy). Positions and depths make sense. Neither has a part in the test.
+
+Nothing else is changed in rule 2.

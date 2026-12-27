@@ -5,15 +5,16 @@
     python3 sonar.py places sonar_files.csv [250] > sonar.csv        one strength a place
 
 A multibeam sonar sends a fan of sound across the ship's way and stores for each beam where it met the ground and how strong the answer was (here at 30 kHz: EM300 of the Hi'ialakai, EM302 of the Okeanos Explorer).
-The files are in the Generic Sensor Format (GSF, .mb121). Of each ping we take the position, the heading, and of each beam depth, distance across and along the ship's way and the strength (mean amplitude, in dB, as the sonar stored it).
+Most files are in the Generic Sensor Format (GSF, .mb121). Of each ping we take the position, the heading, and of each beam depth, distance across and along the ship's way and the strength (mean amplitude, in dB, as the sonar stored it).
+The three of 2016 are raw files of the sonar (Kongsberg .all, .mb58), because the GSF files of these passes hold no strength. There the soundings stand in the datagrams X (XYZ 88) and the position, twice a second or so, in the datagrams P. A ping gets the place between the two positions around it.
 1. Taken are beams that hit the ground within 250 m of a recorder of the place and are not marked as unusable.
 2. A plane is laid through these soundings. The angle that counts is the one between the beam and the upright on that plane, 20 to 65 degrees. Straight down the answer is a mirror's, at the edge of the fan it is weak.
 3. By Lambert's law a rough ground answers with the square of the cosine of this angle. Many sonars take that off by themselves as they record. So it is not assumed here but measured: the beams of a place in a file are put into steps of 5 degrees, each worth the middle of its beams (10 or more), and for each ship one line in 20 log10(cos angle) is laid through all of them, every place in every file at a level of its own (least squares). A slope of 1 is Lambert's law untouched, 0 says that the sonar has taken it off.
 4. The strength of a place in one file is its level on that line at 45 degrees, from 50 beams or more. That of one ship is the middle of its files.
-5. The two ships are set to one scale at the places that both passed (Howland and Tinian): the mean of the differences is taken off the Okeanos Explorer. A place that both passed gets the mean of both.
+5. The raw files of 2016 and the GSF files of 2017 count as two sonars, because we do not know whether their strengths were treated alike. Each of them is set to the scale of the Hi'ialakai at the place that both passed, 2016 at Tinian and 2017 at Howland: the difference there is taken off. A place that two passed gets the mean of both.
 The table of the files holds the same for beams within 100 m and within 500 m. They have no vote: rule 2 takes 250 m.
 """
-import csv, gzip, itertools, math, os, struct, sys, urllib.request
+import csv, datetime, gzip, itertools, math, os, struct, sys, urllib.request
 from statistics import median
 
 NEAR, LOW, HIGH, LEAST, STEP = (250, 100, 500), 20, 65, 50, 10
@@ -47,6 +48,21 @@ def pings(f):
         if not bad & 1 and n and "depth" in A and "across" in A: yield lon / 1e7, lat / 1e7, heading, A
 
 
+def raw(f):
+    """The same from a raw file. A ping waits until the next position is there."""
+    P, wait = [], []
+
+    def place(t, last=False):
+        while wait and (last or wait[0][0] <= t): q, heading, A = wait.pop(0); (a, x, y), (b, u, v) = P[0], P[-1]; w = min(1., max(0., (q - a) / (b - a))) if b > a else 1.; yield x + w * (u - x), y + w * (v - y), heading, A
+    while len(h := f.read(4)) == 4:
+        d = f.read(struct.unpack("<I", h)[0])
+        if len(d) < 16 or d[0] != 2: break
+        day, ms = struct.unpack("<II", d[4:12]); t = datetime.date(day // 10000, day // 100 % 100, day % 100).toordinal() * 86400 + ms / 1e3
+        if d[1] == 0x50 and d[32] & 0x80: lat, lon = struct.unpack("<ii", d[16:24]); P = P[-1:] + [(t, lon / 1e7, lat / 2e7)]; yield from place(t)                        # the position system in use
+        if d[1] == 0x58: heading, n = struct.unpack("<H", d[16:18])[0] / 100, struct.unpack("<H", d[24:26])[0]; B = list(zip(*struct.iter_unpack("<fffHBbBbh", d[36:36 + 20 * n]))); wait.append((t, heading, dict(depth=B[0], across=B[1], along=B[2], flags=[int(i > 127 or c < 0) for i, c in zip(B[6], B[7])], relative=[v / 10 for v in B[8]])))
+    if P: yield from place(0., True)
+
+
 def plane(P):
     """Least squares: depth = a east + b north + c."""
     n = len(P); s = lambda f: sum(map(f, P)); M = [[s(lambda q: q[0] * q[0]), s(lambda q: q[0] * q[1]), s(lambda q: q[0])], [0, s(lambda q: q[1] * q[1]), s(lambda q: q[1])], [0, 0, n]]; M[1][0], M[2][0], M[2][1] = M[0][1], M[0][2], M[1][2]; y = [s(lambda q: q[0] * q[2]), s(lambda q: q[1] * q[2]), s(lambda q: q[2])]
@@ -62,7 +78,7 @@ def one(path, spots):
     """All soundings of a file near each place: east, north, depth, beam as a direction, strengths, distance from the recorder."""
     out = {p: [] for p in spots}
     with (gzip.open if open(path, "rb").read(2) == b"\x1f\x8b" else open)(path, "rb") as f:
-        for lon, lat, heading, A in pings(f):
+        for lon, lat, heading, A in (raw if ".all" in os.path.basename(path) else pings)(f):
             c, s = math.cos(math.radians(heading)), math.sin(math.radians(heading))
             for place, S in spots.items():
                 if min(abs(lat - y) for y, _ in S) > .06: continue
@@ -104,9 +120,10 @@ def lines(R):
 
 
 def places(table, near=NEAR[0]):
-    slope, L = lines([r for r in csv.DictReader(open(table)) if r.get("beams_20_65") and int(r["near_m"]) == int(near)]); S = {}; [S.setdefault((p, s), []).append(v) for (s, p, _), v in L.items()]; S = {k: median(v) for k, v in S.items()}; P = sorted({p for p, _ in S}); a, b = "Hi'ialakai", "Okeanos Explorer"
-    both = [S[p, b] - S[p, a] for p in P if (p, a) in S and (p, b) in S]; off = sum(both) / len(both) if both else 0.; o = csv.writer(sys.stdout, lineterminator="\n"); o.writerow("place strength_db hiialakai_db okeanos_db okeanos_more_db hiialakai_slope okeanos_slope".split())
-    for p in P: v = [S[p, s] - o_ for s, o_ in ((a, 0.), (b, off)) if (p, s) in S]; o.writerow([p, f"{sum(v) / len(v):.2f}", *(f"{S[p, s]:.2f}" if (p, s) in S else "" for s in (a, b)), f"{off:.2f}", *(f"{slope[s]:.2f}" if s in slope else "" for s in (a, b))])
+    slope, L = lines([r for r in csv.DictReader(open(table)) if r.get("beams_20_65") and int(r["near_m"]) == int(near)]); S = {}; [S.setdefault((p, s), []).append(v) for (s, p, _), v in L.items()]; S = {k: median(v) for k, v in S.items()}; P = sorted({p for p, _ in S}); first = "Hi'ialakai"; ships = [first] + sorted({s for _, s in S} - {first}); off = {}
+    for s in ships: d = [S[p, s] - S[p, first] for p in P if (p, s) in S and (p, first) in S]; off[s] = sum(d) / len(d) if d else 0.
+    o = csv.writer(sys.stdout, lineterminator="\n"); name = lambda s: s.lower().replace("'", "").replace(" explorer", "").replace(" ", "_"); o.writerow(["place", "strength_db"] + [name(s) + k for k in ("_db", "_more_db", "_slope") for s in ships])
+    for p in P: v = [S[p, s] - off[s] for s in ships if (p, s) in S]; o.writerow([p, f"{sum(v) / len(v):.2f}"] + [f"{S[p, s]:.2f}" if (p, s) in S else "" for s in ships] + [f"{off[s]:.2f}" for s in ships] + [f"{slope[s]:.2f}" if s in slope else "" for s in ships])
 
 
 if __name__ == "__main__": places(*sys.argv[2:4]) if sys.argv[1] == "places" else files(*sys.argv[1:4])
