@@ -121,7 +121,10 @@ detector on truncated audio or why follow-up was missing.
 Rebuilding the [19 summaries](portable.md#rebuild-the-summary)
 from the previously verified development cache gave identical bytes.
 [A direct fit](pacific/test.py) and the table replay agree on all
-daily errors to 1e−8. The gain is scene MAE minus updated MAE,
+daily errors to 1e−8. The reader checks all 24 daily MAEs against
+the direct output rounded to eight decimals and checks both exact
+counts of improving draws. These reference values enter only the
+checks, never the fit. The gain is scene MAE minus updated MAE,
 averaged equally over recording dates. See [daily gains and original
 scores](../../theories/failed/two-directions.md#same-hawaiian-histories-two-atlantic-training-sets).
 The catalogue update beats 1 of 16 date sign patterns and the

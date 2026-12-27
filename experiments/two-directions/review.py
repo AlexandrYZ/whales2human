@@ -84,7 +84,25 @@ def merged(rows):
     assert len(errors) == 130 and np.max(errors) < 1e-8
 
 
-def leverage(data, rows):
+# Fixed regression checks from pacific/test.py on the original Atlantic rows.
+# Columns are persistence, scene and updated scene, in chronological order.
+DIRECT = {
+    "catalogue": [
+        [.13607287, .11550330, .11557404],
+        [.03157539, .04458030, .04618802],
+        [.05269523, .05431025, .05491597],
+        [.06363083, .07168401, .07217868],
+    ],
+    "past": [
+        [.13607287, .13332827, .13196500],
+        [.03157539, .02991287, .02893224],
+        [.05269523, .05860584, .05764191],
+        [.06363083, .06801263, .06796013],
+    ],
+}
+
+
+def leverage(name, data, rows):
     days = np.array([r["event"] for r in rows])
     tracks = np.array([f'{r["event"]}/{r["first"][0]:.5f}' for r in rows])
     model = portable.fit(data, np.ones((1, len(data[0]))), data[0].sum())
@@ -100,6 +118,7 @@ def leverage(data, rows):
         part = losses[days == day]
         daily.append(part.mean(0))
         print(day, len(part), "carry scene update", daily[-1].round(9))
+    np.testing.assert_allclose(daily, DIRECT[name], rtol=0, atol=1e-8)
     overall = np.mean(daily, axis=0)
     print("date MAE", overall.round(9))
     for label, keys in [("day", days), ("B track", tracks)]:
@@ -127,6 +146,6 @@ if __name__ == "__main__":
     for name, groups in json.loads(path.read_text()).items():
         print(name)
         data = portable.recover(groups)
-        leverage(data, rows)
+        leverage(name, data, rows)
         counts = portable.replay(data, rows, None)
         assert counts == draws[name]
