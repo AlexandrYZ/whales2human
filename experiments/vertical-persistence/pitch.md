@@ -102,3 +102,81 @@ with any matched split changes from 21 to 28, those with smaller
 forward error after a listing from 31 to 43 and those with a
 negative after-minus-before contrast from 49 to 52. Phases reuse
 the same dives. See [the corrected result](../../theories/failed/vertical-persistence.md).
+
+## How surprising is zero?
+
+Post hoc, 27 December 2026. Credit to [@sergey-nechaev's review](https://github.com/DenisSergeevitch/whales2human/pull/3945#pullrequestreview-6521458587)
+for this question, calculation and the numbers below. Same data.
+The original one-to-one matches above remain the primary comparison.
+
+For each listed minute with at least one permitted control, let q be
+the fraction of **all** its permitted controls that split. Weight listed
+minutes equally. The review reports 17 such minutes before repair
+(sum of q about 0.66) and 19 after (0.64). Draw one control uniformly
+for each, independently, allowing the same control to serve again.
+The product of (1 − q) gives about 51% and 52% respectively for
+no split. This is an illustration of the available comparisons.
+It is neither the probability that calls have no effect nor a test
+of the original assignment. Shared controls, dives and time can
+make independent draws a poor model for actual whale behaviour.
+
+**Separate checks from summaries.** At equal risk 0.64/19 the chance
+of zero is (1 − 0.64/19)^19 = 0.52151. Equal risk maximizes that
+product for a fixed sum. The sum alone cannot recover the product.
+Even allowing dependence, a sum rounding to 0.64 implies a
+probability of zero of at least 0.355 by the union bound, **if**
+those empirical risks are the marginals. That bound alone rules
+out a 5% lower-tail rejection based on zero in this reference model.
+
+For the original matched comparison there are only three dates with
+pairs (9, 9, 1). An exact nonrandomized sign test flipping entire dates
+has only eight assignments. Even three nonzero contrasts all pointing
+toward protection cannot yield a one-sided tail below 1/8, or a
+two-sided tail below 2/8. At 5% such a test has zero power with
+these dates, whatever the effect. In fact only March 2 has a nonzero
+contrast. Four assignments tie or beat the observed direction, all
+eight tie in magnitude. No inference of absence follows.
+
+**Replay from the same inputs.** The independent checks above use
+summary numbers. I could not rerun the all-controls calculation from
+S06 in this review pass. To check the review figures at source, run
+the following from the repository root with the same D. It uses the
+original distance rule on physical differences and counts each
+eligible control once per listed minute.
+
+```bash
+python -I -B - "$D" <<'PY'
+import sys
+from fractions import Fraction
+from functools import partial
+from math import prod
+from pathlib import Path
+root = Path.cwd()
+sys.path[:0] = [str(root / "experiments/vertical-persistence"), str(root / "tools")]
+import s06
+from score import lm, result
+
+for repair in ((), ("posture",)):
+    lm.sensor.cache_clear()
+    lm.loadmat = partial(s06.loadmat, repair=repair)
+    rows, _ = result(Path(sys.argv[1]), root)
+    near = [r for r in rows if r["primary"] and r["near"]]
+    q = []
+    for a in near:
+        if not a["mark"]:
+            continue
+        n = k = 0
+        for b in near:
+            if b["mark"] or b["a"] != a["a"] or abs(a["t"] - b["t"]) < 120:
+                continue
+            d2 = sum(((float(a[tag][j]) - float(b[tag][j])) / scale)**2
+                     for tag in ("x", "y")
+                     for j, scale in enumerate((10, .25, 10, 10)))
+            if d2 <= 8 * 1.5**2:
+                n += 1
+                k += int(b["out"]["near"])
+        if n:
+            q.append(Fraction(k, n))
+    print(repair, len(q), float(sum(q)), float(prod(1 - x for x in q)))
+PY
+```

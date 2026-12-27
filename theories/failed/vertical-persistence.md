@@ -11,6 +11,12 @@ minute later? With a recent coda listing the answer was yes **0/41**
 times, without one **37/311**. Match their prior motion on the same
 date and the numbers become **0/19 with a listing and 1/19 without**.
 
+There was little opportunity to see a difference. Using all eligible
+controls for each of the 19 listed minutes, [the reviewer](https://github.com/DenisSergeevitch/whales2human/pull/3945#pullrequestreview-6521458587)
+estimated 0.64 splits. Under independent draws with replacement,
+zero would occur about 52% of the time. [What that assumes and
+what three dates can show](../../experiments/vertical-persistence/pitch.md#how-surprising-is-zero).
+
 **Correction, 27 December 2026 · [#3945](https://github.com/DenisSergeevitch/whales2human/pull/3945).**
 @sergey-nechaev [reported](https://github.com/DenisSergeevitch/whales2human/pull/2034#issuecomment-8044416469)
 that correcting [pitch drift](../../discoveries/drifting-posture.md)
