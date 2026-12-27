@@ -179,4 +179,4 @@ and if both runs as published agree. Tables with more than 80 rows and lines tha
 
 A number that only moves is not listed. We do not say of the new side that it is right: a number that turns round was weak.
 
-**Not blind.** The runs have been going since the night, and we have read the lines of about 390 commands before we wrote this.
+**Not blind.** The runs have been going since the night, and we have read the lines of about 360 commands before we wrote this.
