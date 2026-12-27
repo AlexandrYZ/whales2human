@@ -250,12 +250,13 @@ def test_6_t2994_two_whales_one_depth() -> None:
     z_val = 225.0 * 1.5 * 0.5 * math.sqrt(1.0 + (r_val ** 2) / (z_h ** 2 - (225.0 * 1.5 / 2.0) ** 2))
     _add_click_train(buf, e_a, np.full(len(e_a), r_val), np.full(len(e_a), z_val), z_h, h_bot, 2.60, False)
     _add_click_train(buf, e_b, np.full(len(e_b), r_val), np.full(len(e_b), z_val), z_h, h_bot, 4.10, False)
-    # Add bystander clicks inside [4.0, 5.5] s that MUST NOT inflate n_dir_clean above 7!
-    pulse = _ricker()
-    for t_extra in (4.04, 4.92, 5.15, 5.35):
-        _add_pulse(buf, t_extra, 0.5, pulse)
     dt_ms = (math.hypot(r_val, z_h + z_val) - math.hypot(r_val, z_h - z_val)) / 1.5
     d_off = math.hypot(r_val, z_h - z_val) / C
+    # Add bystander clicks INSIDE the coda [t0, t0+0.9 s] (between coda clicks) that MUST NOT inflate n_dir_clean above 7!
+    pulse = _ricker()
+    t0_a = float(e_a[0] + d_off)
+    for dt_extra in (0.045, 0.140, 0.330, 0.620):
+        _add_pulse(buf, t0_a + dt_extra, 0.5, pulse)
     with tempfile.TemporaryDirectory() as td:
         fp = pathlib.Path(td) / "syn_bridge.flac"
         sf.write(str(fp), np.clip(buf, -0.99, 0.99).astype(np.float32), SR, format="FLAC")
@@ -395,6 +396,22 @@ def test_9_dense_codas_without_echo_negative_control() -> None:
     print("PASS test_9_dense_codas_without_echo_negative_control")
 
 
+def test_10_pipeline_main_smoke() -> None:
+    """Smoke-test pipeline.main() end-to-end on a header-only schedule (catches import/CLI wiring bugs)."""
+    with tempfile.TemporaryDirectory() as td:
+        sched = pathlib.Path(td) / "empty.tsv"
+        out_dir = pathlib.Path(td) / "out"
+        sched.write_text("stratum\tbasin\tdeployment\tz_h_m\th_bot_m\tiso_week\tdate_utc\tfile_name\tgcs_object\tsize_bytes\tgcs_md5\th_bot_source\n", encoding="utf-8")
+        orig_argv = sys.argv
+        sys.argv = ["pipeline.py", "--schedule", str(sched), "--out-dir", str(out_dir)]
+        try:
+            rc = pipeline.main()
+        finally:
+            sys.argv = orig_argv
+        assert rc == 0 and (out_dir / "screen.tsv").is_file(), rc
+    print("PASS test_10_pipeline_main_smoke")
+
+
 if __name__ == "__main__":
     test_1_genuine_maternal_social_coda_and_quiet_noise()
     test_2_stationary_seabed_bounce_shifted_outcome()
@@ -405,4 +422,5 @@ if __name__ == "__main__":
     test_7_burst_mask_fast_coda_echo_seabed()
     test_8_verdicts_and_score_check_parity()
     test_9_dense_codas_without_echo_negative_control()
-    print("ALL 9 OFFLINE TESTS PASSED")
+    test_10_pipeline_main_smoke()
+    print("ALL 10 OFFLINE TESTS PASSED")
