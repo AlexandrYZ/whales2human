@@ -66,8 +66,9 @@ Every whale stands in [whales.csv](whales.csv), and in [counted.csv](counted.csv
 | Two recordings are enough for a hydrophone, 16 at 5 | .10 | .0075 | after the count |
 | New and known recordings together, 13 at 4 | .29 | .039 | after the count. Enough hydrophones and places, and still no yes, which takes .025 for one number and .05 for the other |
 | Angle not taken out | .40 | .029 | |
-| Noise taken out, too | .043 | .51 | |
-| Noise and loudness taken out, too | .024 | .51 | |
+| Noise taken out, too | .043 | .51 | two hydrophones at one place then differ by 3.9 dB and .12, two with nothing in common by 5.4 dB and .15 |
+| Noise and loudness taken out, too | .024 | .51 | 3.0 dB and .12 at one place, 5.3 dB and .15 with nothing in common |
+| The same with new and known recordings together, 13 at 4 | .016 | .22 | one number would pass, the other not, so no yes by the rule ([noise_out.txt](noise_out.txt)) |
 | Size of the whale (its own second pulse) taken out, too | .12 | .13 | |
 | Depth of the whale (its echo off the surface) taken out, too | .41 | .11 | |
 | All of these taken out | .082 | .37 | |
@@ -173,11 +174,14 @@ This we asked after the count ([mooring.py](mooring.py), [mooring.txt](mooring.t
 | All recordings | +.51 (chance .041) | **+.88 (.0001)** |
 | Ten days or more between the halves | +.66 (.009) | +.84 (.0003) |
 | Only the first whale of each recording | +.52 (.038) | +.46 (.059) |
+| Noise and loudness taken out | +.59 (.019) | +.87 (.0001) |
 | The window at the strongest return | +.37 (.11) | +.64 (.010) |
 | Whales heard for five windows in a row, 8 hydrophones | +.33 (.21) | +.76 (.018) |
 | Known recordings against new ones, 7 hydrophones | +.71 (.044) | +.71 (.044) |
 
 *How to read it: +1 is the same row, 0 no likeness at all. Chance is the share of all orders that are as much alike.*
+
+**The noise of a hydrophone stays the same, too,** +.87 between the halves, and both numbers grow with it: +.57 for what comes back (chance .028) and +.68 for the stretch (.006) over 15 hydrophones. So part of what a hydrophone keeps could be its noise. The row with noise and loudness taken out says that most of it is not ([noise_out.py](noise_out.py), [noise_out.txt](noise_out.txt)).
 
 **Hydrophones at one place differ.** If the recordings are dealt out by lot among the hydrophones of their place, they rarely differ as much (chance .0009 for what comes back, .005 for the stretch, with one recording in ten days .004 and .022). With the window at the strongest return the stretch does not show it (.17).
 
@@ -335,3 +339,7 @@ The plan was public at 10:26:09 UTC on 27 December, before the first new recordi
 **The count under each older reading stands beside the main one:** the first list alone ([verdict_first.txt](verdict_first.txt)), whales of five windows ([verdict_five.txt](verdict_five.txt)), and everything as the plan first stood ([verdict_firstplan.txt](verdict_firstplan.txt), 109 whales in 67 recordings). The first rule is undecided in all of them. **The second rule has its six sites only in the main count.** In the others it has five, four and four sites, and would have been undecided. So we owe its answer to the changes.
 
 **Slips that made these changes necessary.** We had chosen by loud clicks, and at Hawaii dolphins make most of them. We had checked that the links to the sonar files answer, not that the files hold a strength. We had taken over a limit of an older program without a test. And we had believed the listed height of the hydrophones, although our own T-2959 had found another one at Pearl and Hermes B.
+
+## After the pull request was open
+
+**27 December, 14:20 UTC, a comment of @crimeacs.** The table of the whales gives the same results with another program: 237 whales, .22 and .11, +.26, +.94, and the halves +.51 and +.88. But the page said that nothing leans to a yes, and the rows with the noise taken out stood only here. Now they stand on the page, with the distances between the hydrophones and with the noise itself in halves. [noise_out.py](noise_out.py) counts all of it. No verdict changed.
