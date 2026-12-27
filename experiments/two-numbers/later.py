@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Asked after the count, so nothing here has a vote (notes of 27 December in plan.md): python3 later.py > later.txt
 
-It reads whales.csv, courses.csv, beside.csv, earlier.csv, earlier_courses.csv, hours.csv, box_whales.csv and box_beside.csv in this folder. It takes about half a minute.
+It reads whales.csv, courses.csv, minutes.csv, beside.csv, earlier.csv, earlier_courses.csv, hours.csv, box_whales.csv and box_beside.csv in this folder. It takes about half a minute.
 
  1. The whale's own second pulse: how often does it stand in the window, and do the rules hold without it?
  2. The places, with only those whales whose first return comes 6.5 ms after the click or later
@@ -12,6 +12,7 @@ It reads whales.csv, courses.csv, beside.csv, earlier.csv, earlier_courses.csv, 
  7. New and earlier recordings together, unit recorder
  8. Distance and depth of the whale   9. Just before the ground can answer   10. The angle taken out in other ways   11. A very simple second measure
 12. Every recording far from the middle of its place   13. Tracks that could be one animal twice
+14. The cut at 22 degrees: the delay that is followed, and the first return (asked in the review of T-3821)
 """
 import csv, itertools, re, sys
 from collections import Counter, defaultdict
@@ -94,3 +95,12 @@ if __name__ == "__main__":
     for r in sorted(R, key=lambda r: (r["recording"], r["minute"])):
         g = next((g for g in B if any(near(r, q) for q in g)), None); B.append([r]) if g is None else g.append(r)
     T = [g[0] | {k: float(np.mean([r[k] for r in g])) for k in ("angle", "all_db", "stretch", "late_db", "first_db")} for g in B]; print(f"   {len(R)} tracks, {len(T)} if these are one animal each. Each counted once: {line(T)}")
+    print("\n14. THE CUT AT 22 DEGREES. It asks the delay that is followed, that of the strongest return (followed_ms). The numbers and the angle that is taken out begin at the first return (delay_ms), which can come earlier"); low = [r for r in R if r["angle"] < 22]; part = [1 - r["delay_ms"] / r["followed_ms"] for r in low]
+    print(f"   followed delay: {min(r['followed_ms'] for r in R):.2f} ms or later in every whale. First return: {len(low)} of {len(R)} whales come below 22 degrees, {min(r['angle'] for r in low):.1f} to {max(r['angle'] for r in low):.1f}, that is {min(r['delay_ms'] for r in low):.2f} to {max(r['delay_ms'] for r in low):.2f} ms. It lies {np.quantile(part, .25):.0%} to {np.quantile(part, .75):.0%} before the followed delay in the middle half of them. In {sum(r['in_window'] >= 1 / 3 for r in low)} of the {len(low)} the own second pulse stands in the window, in {sum(r['in_window'] >= 1 / 3 for r in R) - sum(r['in_window'] >= 1 / 3 for r in low)} of the others\n   of these {len(low)}: " + ", ".join(f"{q} {n} of {sum(r['place'] == q for r in R)}" for q, n in sorted(Counter(r["place"] for r in low).items())))
+    T = [r for r in R if r["angle"] >= 22]; print(f"   first return at 22 degrees or steeper: {len(T)} whales, {recordings(T)} recordings: {line(T)}"); show(T)
+    for away in (("S3 moved",), ("S9",), ("S3 moved", "S9")): V = [r for r in T if r["place"] not in away]; print(f"      without {' and '.join(away)}: {len(V)} whales, {recordings(V)} recordings: {line(V, MAIN)}")
+    M = defaultdict(list); [M[r["recording"], int(r["whale"])].append([float(r[k]) for k in ("first_ms", "energy", "late", "noise", "used")]) for r in csv.DictReader(open(HERE / "minutes.csv"))]; V = []
+    for r in R:
+        m = np.array(M[r["recording"], int(r["whale"])]); reach = 2e3 * region.mic(r["place"]) / 1500; m = m[(m[:, 0] >= reach * np.sin(np.radians(22))) & (m[:, 4] > 0)]
+        if len(m) >= 3: q = m[:, 3] ** -2; a, b = (q @ m[:, 1:3]) / q.sum(); V.append(r | dict(angle=float(np.degrees(np.arcsin(min(1, np.median(m[:, 0]) / reach)))), all_db=10 * np.log10(max(a, 1.6e-4)), stretch=float(np.clip(b / max(a, 3.2e-4), 0, 1))))
+    print(f"   the cut made with the first return in every single minute, three minutes or more left: {len(V)} whales, {recordings(V)} recordings: {line(V, MAIN)}"); T = [r | dict(angle=r["followed_angle"]) for r in R]; print(f"   all {len(R)} whales, but the angle of the followed delay taken out: {line(T, MAIN)}")

@@ -140,3 +140,21 @@ chance that the places differ, 20,000 lots, so .00005 is none of them
 
 13. TRACKS THAT COULD BE ONE ANIMAL TWICE: one recording, minutes that touch, first returns within 8 of 100 of each other
    249 tracks, 229 if these are one animal each. Each counted once: what comes back 0.00005, the stretch 0.00005, late energy 0.00005, first return alone 0.06500
+
+14. THE CUT AT 22 DEGREES. It asks the delay that is followed, that of the strongest return (followed_ms). The numbers and the angle that is taken out begin at the first return (delay_ms), which can come earlier
+   followed delay: 5.03 ms or later in every whale. First return: 58 of 249 whales come below 22 degrees, 14.8 to 21.9, that is 3.41 to 4.97 ms. It lies 24% to 32% before the followed delay in the middle half of them. In 41 of the 58 the own second pulse stands in the window, in 13 of the others
+   of these 58: S1 12 of 32, S1 moved 3 of 28, S3 6 of 8, S3 moved 15 of 47, S6 5 of 11, S7 2 of 8, S9 13 of 38, S9 moved 2 of 77
+   first return at 22 degrees or steeper: 191 whales, 80 recordings: what comes back 0.00010, the stretch 0.00015, late energy 0.00005, first return alone 0.22569
+   S1          8 recordings  20 whales    -23.4 dB (-34.9 to -21.6)   0.56 (0.30 to 0.81)
+   S1 moved   13 recordings  25 whales    -23.6 dB (-27.5 to -22.4)   0.53 (0.42 to 0.67)
+   S3          2 recordings   2 whales    -28.8 dB (-31.0 to -26.7)   0.80 (0.58 to 1.03)
+   S3 moved   16 recordings  32 whales    -18.3 dB (-19.7 to -16.9)   0.87 (0.85 to 0.91)
+   S6          4 recordings   6 whales    -28.6 dB (-34.7 to -23.2)   0.40 (0.36 to 0.87)
+   S7          3 recordings   6 whales    -24.5 dB (-29.9 to -19.0)   0.87 (0.46 to 0.88)
+   S9         12 recordings  25 whales    -18.5 dB (-23.2 to -17.4)   0.91 (0.62 to 0.93)
+   S9 moved   22 recordings  75 whales    -23.6 dB (-24.8 to -22.7)   0.65 (0.50 to 0.72)
+      without S3 moved: 159 whales, 64 recordings: what comes back 0.03850, the stretch 0.07130
+      without S9: 166 whales, 68 recordings: what comes back 0.00015, the stretch 0.00010
+      without S3 moved and S9: 134 whales, 52 recordings: what comes back 0.70681, the stretch 0.43313
+   the cut made with the first return in every single minute, three minutes or more left: 196 whales, 82 recordings: what comes back 0.00005, the stretch 0.00025
+   all 249 whales, but the angle of the followed delay taken out: what comes back 0.00005, the stretch 0.00005

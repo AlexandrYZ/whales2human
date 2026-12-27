@@ -142,3 +142,9 @@ The 76 hours of box RH405 at S7 were read by 07:06 UTC, every checksum right ([b
 **But 18 of the 23 lines are probably no whales. They are like the propeller of a ship.** The program finds a whale by a line of echoes off the sea surface, and the delay of such a line changes as the whale swims. Here the lines stand still or lie at one, two, three, four and five times one beat, 6 to 10 beats in a second. The test itself has 5 lines of 249 that stand as still and none at multiples. Without those 5 both rules hold as before. We had not thought of ships in this plan.
 
 So these hours say that the box alone does not make a click long. They do not compare whales with whales, and the page says so.
+
+## Note of 27 December 2026, 09:04 UTC, after the review
+
+@DenisSergeevitch asked which delay makes the cut at 22 degrees. **The plan did not name it, and it should have.** The cut asks the delay that the program follows, that of the strongest return. The two numbers and the angle that is taken out begin at the first return, which can come up to a third earlier. So 58 of the 249 whales have a first return before 5 ms and stand below 22 degrees in the table. The sentence above, that the ground answers 5 ms after the click or later, is right for the followed delay only.
+
+Counted without them, 191 whales: .0001 for what comes back and .00015 for the stretch. Without S3 moved as well: .039 and .071 ([details](details.md#the-cut-at-22-degrees)). The count of the plan stays as it was made.

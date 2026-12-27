@@ -83,6 +83,31 @@ So we counted again without them:
 
 *The last row shows the worst of the four other limits.* S3 drops out wholly with a late first return: all its whales have their own pulse near.
 
+## The cut at 22 degrees
+
+@DenisSergeevitch asked in review which delay decides it. Two are in use, and the first version of this page did not say so:
+
+| Delay | What it is | What it decides | In [whales.csv](whales.csv) |
+| --- | --- | --- | --- |
+| **followed** | the strongest return of the minute, the way that the program follows | the cut: only minutes with 5.0 ms or more, which is 22 degrees for a microphone 10 m above the ground, and three or more of them | `followed_ms`, `followed_angle` |
+| **first return** | the earliest clear return once all minutes lie over each other. It comes at the same time or up to a third earlier, by one factor for all minutes of a whale | where the window of both numbers begins, and the angle that the count takes out | `delay_ms`, `angle` |
+
+**After the shift to the first return 58 of the 249 whales lie below 22 degrees,** at 14.8 to 21.9, with 3.41 to 4.97 ms: 15 at S3 moved, 13 at S9, 12 at S1, 6 at S3, 5 at S6, 3 at S1 moved, 2 each at S7 and S9 moved. So the plan's sentence that the ground answers at 5 ms or later holds for the followed delay only. This matters, because the whale's own second pulse comes there: it stands in the window in 41 of these 58 and in 13 of the other 191.
+
+| Which whales | Whales, recordings | What comes back | The stretch |
+| --- | ---: | ---: | ---: |
+| As counted, the cut asks the followed delay | 249, 97 | .00005 | .00005 |
+| **The first return at 22 degrees or steeper** | 191, 80 | **.0001** | **.00015** |
+| The same without S9 | 166, 68 | .00015 | .0001 |
+| The same without S3 moved | 159, 64 | .039 | .071 |
+| The same without both | 134, 52 | .71 | .43 |
+| The cut asks the first return of every single minute, three or more left | 196, 82 | .00005 | .00025 |
+| All whales, but the angle of the followed delay is taken out | 249, 97 | .00005 | .00005 |
+
+**The answer stays, and it gets narrower:** with the stricter cut the yes needs S3 moved, while with all whales it stands without any one place ([later.txt](later.txt), part 14).
+
+**Every minute behind the two numbers** is in [minutes.csv](minutes.csv), 1,798 minutes of the 264 whales that could be measured (@lwroo asked for it): both delays, the delay of the echo off the surface, the drift within the minute, whether the cut let it in, and what comes back in this minute alone. The mean of a whale's minutes, each weighted by 1 / noise squared, gives its two numbers.
+
 ## The box of the recorder
 
 Each recorder is a box with a number, and the boxes moved from place to place. S9 had box RH407, S3 moved had RH405 and then RH407. So the two places that stand out share a box. **Could the box make the numbers?** The plan did not ask this. We saw it after the count.
