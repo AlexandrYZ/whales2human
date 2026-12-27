@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 FS = 250000
 TEST = 4, 5, 6, 13, 15, 16, 17, 19
 NEAR, FAR, LATER = (0.5, 3.1), 0.15, (24.0, 72.0)         # hours apart; ms of difference in spacing; hours apart for the comparison
+FULL = HERE / "trains.csv.gz"
 COLUMNS = "recorder file hour start end clicks pace jitter level meanwhile all_clicks noise spacing peak second".split()
 
 
@@ -85,7 +86,8 @@ def sums(prefix):
 
 class Trains:
     def __init__(self, recorders=None, sized=True):
-        R = list(csv.DictReader(gzip.open(HERE / "trains.csv.gz", "rt")))
+        # added after the score: without the full table (over 1 MiB, not committed) read the committed trains with a clear spacing
+        R = list(csv.DictReader(gzip.open(HERE / ("trains.csv.gz" if FULL.exists() else "clear-trains.csv.gz"), "rt")))
         d = {k: np.array([r[k] if k in ("recorder", "file") else float(r[k]) for r in R]) for k in COLUMNS}
         ok = (d["jitter"] < 0.045) & (d["pace"] < 1.2)
         if sized:
@@ -159,7 +161,7 @@ def say(name, r):
 def count():
     T, U = Trains(), Trains(sized=False)
     n, l = T.pairs(NEAR, FAR), T.pairs(LATER, FAR)
-    print(f"{len(U.y)} clean trains, {len(T.y)} with a clear spacing")
+    print(f"{len(U.y) if FULL.exists() else '(full table absent)'} clean trains, {len(T.y)} with a clear spacing")
     print(f"different whales 0.5 to 3.1 h apart: {len(n[0])} pairs, {len(set(n[0]) | set(n[1]))} trains, {len(set(T.week[n[0]]))} weeks; 1 to 3 days apart: {len(l[0])} pairs")
     if len(n[0]):
         w = np.bincount(T.week[n[0]])
@@ -176,7 +178,7 @@ def score():
     U = Trains(sized=False)
     u = U.usual(U.y)
     d = None
-    if len(set(U.place)) > 1:
+    if FULL.exists() and len(set(U.place)) > 1:        # D needs the trains without a clear spacing too
         i, j = U.pairs((-0.5, 0.5), elsewhere=True)
         if (i < j).any():
             d = say("D  other stations within half an hour, any size", like(U, u, (i[i < j], j[i < j])))
