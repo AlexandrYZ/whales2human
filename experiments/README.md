@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+**T-3925 · Azores dive matching** · @eugeneasib · [#3925](https://github.com/DenisSergeevitch/whales2human/pull/3925) · Only 2 of 56 links are forced by order and depth. Neither fits common durations with incomplete windows discarded as published. Keeping the last partial window permits one of them. [Report and replay](azores-joins/README.md) · [Plan](azores-joins/plan.md) · [Output](azores-joins/result.txt).
+
 
 **T-3421 · Multi-site pilot-whale silence and spatial placebo (`S2760C`)** (`@kirill-developer`, [#3421](https://github.com/DenisSergeevitch/whales2human/pull/3421)) · [Result](../theories/failed/s2760c-multisite-pilot-silence.md) · [Frozen plan](s2760c-multisite-pilot-silence/plan.md) · [Checksums](s2760c-multisite-pilot-silence/inputs.sha256) · [Recount](s2760c-multisite-pilot-silence/results/recount.txt) · [Chart](s2760c-multisite-pilot-silence/pilot-silence-result.png). Instant offline recount & chart (`~3.6 MB` exported tables, zero downloads):
 

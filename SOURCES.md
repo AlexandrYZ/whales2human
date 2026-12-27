@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-27 | @eugeneasib · [#3925](https://github.com/DenisSergeevitch/whales2human/pull/3925) | T-3925 · [Azores dive matching](theories/current/azores-joins.md) | [S340A](#s340a-azores-dive-segments), [S-PAIR-RECORDS](#s-pair-records-deployment-inventories), [SAZORESRATE](#sazoresrate-azores-hourly-exposure-assumptions) · Reuse T-39 event matches and hashes for the two Azores PANGAEA releases. Allow skips on both sides. Hold buzz counts and rates out of matching. |
 | 2026-12-26 | @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) | T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3549A](#s3549a-figshare-inventory) checks availability. |
 | 2026-12-26 | @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) | T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3572A](#s3572a-tag-archive-check) checks availability. |
 | 2026-12-27 | @loglapa · [#3597](https://github.com/DenisSergeevitch/whales2human/pull/3597) | T-3597 · [Intervening calls and movement](theories/failed/paired-interruption.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S3597A](#s3597a-gulf-of-mexico-recording-search) checks availability. |
@@ -13561,6 +13562,10 @@ Joseph Warren (chief scientist), Jennifer Miksis-Olds, Carmen Lawrence (lander s
 [Juan-Carlos Martinez, Dominica](https://www.youtube.com/watch?v=RHSquCtlg8A). The title gives 19 February 2022. Filming date and camera latency unverified. T-3401 uses the compressed 640 by 360 upload with stereo 44.1 kHz AAC for visual windows and scene sound. No separate redistribution licence verified. See the [input digests](experiments/turn-window/inputs.sha256) for main.mp4 and all reused Mauritius inputs.
 
 The other group reuses [S130](#s130-mauritius-sparring), 4 May 2023, by Lara Berkenbaum, Hervé Glotin, François Sarano, Walter M. X. Zimmer, Véronique Sarano, Olivier Adam and Pascale Giraudet. Filming teams include Longitude 181, Un Océan De Vie and Label Bleu Productions. All nine [videos](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/03_videos/) in scene order and channel zero of three [raw WAV files](https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/01_data/raw_audio/) at 256 kHz. Video reuse terms remain unclear. We share our own derived ratings and peak counts for all 35 anchors. No media or external label sheets are included.
+
+## SAZORESRATE Azores hourly exposure assumptions
+
+M. P. Silva, C. Oliveira, R. Prieto, M. A. Silva, L. New and S. Pérez-Jorge (2024), [Bioenergetic modelling of a marine top predator’s responses to changes in prey structure](https://doi.org/10.1002/ece3.11135), Ecology and Evolution 14, e11135, CC BY. Methods context only. The initial post-tagging exclusion limits interpretation of rate comparisons across the two PANGAEA releases listed in S-PAIR-RECORDS.
 
 ## S-MBARC-ONSLOW MBARC Onslow Bay
 
