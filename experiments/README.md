@@ -64036,6 +64036,7 @@ OMP_NUM_THREADS=1 python3 score.py count
 OMP_NUM_THREADS=1 python3 score.py power
 OMP_NUM_THREADS=1 python3 score.py score
 OMP_NUM_THREADS=1 python3 after.py
+OMP_NUM_THREADS=1 python3 day.py
 ```
 
 Expected: A +0.23 (+0.20 to +0.25), B +0.15, C +0.14, as in `score.txt`; D and the clean-train count need the full table. From the sound (2.4 TB listed, about a day on a 100 Mbit line; numpy, scipy, numba, ffmpeg, curl), with the station presence lists of the detections collection in `pres/`:
