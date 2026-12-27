@@ -1905,6 +1905,10 @@ T-2847 · [#2847](https://github.com/DenisSergeevitch/whales2human/pull/2847) ·
 
 [Plan](pace-gate/plan.md) · [Synthetic examples](../theories/current/pace-gate.md) · [Pinned replay](pace-gate/README.md). Run `python3 -I experiments/pace-gate/check.py` with Python 3.11+ and the standard library. Expect changes to the post sum (−0.182322), earlier sum (+0.182322) and post count (−1) where the shortcut gives zero. No recordings required.
 
+## T-3826 · Turning up the sound or the list
+
+[Plan](reheard-level/plan.md) · [Replay](reheard-level/README.md) · [Result](../theories/failed/reheard-level.md). Run `python3 -I experiments/reheard-level/report.py` with NumPy for the saved results. Expect +0.443942 dB over 24 pairs. No audio needed for this step.
+
 ## T-2743 · Within-whale Lombard effect in regular search-click level (S299R)
 
 [Results](../theories/failed/s299r-lombard-click-level.md) · [Plan](s299r-lombard-click-level/plan.md) · [Scorer](s299r-lombard-click-level/score.py) · [Independent stdlib check](s299r-lombard-click-level/check.py).
