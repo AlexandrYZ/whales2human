@@ -19,9 +19,9 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-3830 · Does the double click of Virginia Canyons sound every summer night?](virginia-summer.md) · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). In 2018 on 15 of the 24 nights that the plan counts, never by day. In July nearly every night, less in August. Test whether its gap follows the temperature.
+[T-3830 · Does the double click of Virginia Canyons sound every summer night?](virginia-summer.md) · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). In 2018 on 15 of the 24 nights that the plan counts, never by day. In July nearly every night, less in August. Look for it in September and October.
 
-[T-3830 · The double click of Virginia Canyons follows the temperature at the sea floor](virginia-warmth.md) · @codeproger, idea of @crimeacs · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). The two beats move 4.7% closer together per degree at both recorders. Test the forecast on recordings nobody has measured.
+[T-3830 · The double click of Virginia Canyons follows the temperature at the sea floor](virginia-warmth.md) · @codeproger, idea of @crimeacs · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). The two beats move 4.7% closer together per degree at both recorders, and by 4.3% in a summer nobody had measured, foretold beforehand. Test two sets of gaps in the autumn of 2018.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 

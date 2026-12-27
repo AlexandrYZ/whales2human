@@ -63,10 +63,10 @@ We had taken the dates from the names of the files and had not read the archive'
 - 25 to 30 recordings a night are no independent samples, and neither are neighbouring nights. The plan has no error bar for the share of nights.
 - In the plan "53 slow trains" of July 2019 are counted in [our own table](https://github.com/codeproger/whales2human/blob/f824556242cb133d906d36fd9a8b24762cad92d8/experiments/virginia-ticks/results/trains.csv.gz) of T-3654, not in the rows of T-2986, which hold 3.
 
-**The gaps between the two beats are not published yet, and we have not looked at them.** The column `gap` is empty in the tables of the nights. The temperature test foretells how that gap changes with the water, and these nights are to test it on clicks nobody has measured. Its plan has to be public first.
+**The gaps between the two beats of these nights** were measured only after a [forecast](../../experiments/virginia-warmth/forecast-plan.md) of them from the temperature was public. The change with the temperature came true, the level missed by a little ([result](virginia-warmth.md#the-forecast-for-the-summer-of-2018)). The column `gap` stays empty in the tables of the nights, the gaps are in [their own table](../../experiments/virginia-warmth/results/new-pieces.csv).
 
 ## Next test
 
-**Does the gap of 2018 follow the temperature as foretold?** To learn who it is, somebody needs a recording of a known fish with this sound.
+**Two sets of gaps in September and October 2018?** That is the [next test](virginia-warmth.md#next-test) with these recordings. To learn who it is, somebody needs a recording of a known fish with this sound.
 
 Sound: [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO, kept by NOAA. Click tables: @lemonleks, [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986). Chorus: Zhang and Katsnelson 2021. No sound is published here.
