@@ -102,6 +102,10 @@ def recount(r, w, t):
     if not pairs:
         return
     pair = sorted(pairs[0])
+    if sys.argv[3:] == ["--guard"]:
+        for side in (a, b):
+            for k, times in side.items():
+                side[k] = times[: bisect_left(times, t - 32000)]
     cross = {
         (i, j): d
         for i, u in a.items()

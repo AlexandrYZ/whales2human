@@ -2,7 +2,7 @@
 
 [Result and example](../../theories/failed/joint-gap-witness.md) · [Plan](plan.md) · [Raw counts](result.txt) · [Later timing check](guard.md) · [Recount](guard.txt)
 
-Use the repository root, full Git history including `a2aac97bd`, Python 3.12 and the two T-2986 Parquets. The first commit [5dcad8750a](https://github.com/ormeilu/whales2human/commit/5dcad8750ac1089885d43ec9eb36c04b535c01b7) fixes all scores. The first run stopped at the changed day-table hash. [1a66396655](https://github.com/ormeilu/whales2human/commit/1a66396655) recorded the input repair before scoring. The program checks [all seven pins](../ble-missing-middle/plan.md#sha-256), the current day digest and equality of all rows for the two receivers across the change. [f584b6f2ad](https://github.com/ormeilu/whales2human/commit/f584b6f2ad) records the first score and the plan for the later clock check. No scoring threshold changed.
+Use the repository root, full Git history including `a2aac97bd`, Python 3.12 and the two T-2986 Parquets. The first commit [5dcad8750a](https://github.com/ormeilu/whales2human/commit/5dcad8750ac1089885d43ec9eb36c04b535c01b7) fixes all scores. The first run stopped at the changed day-table hash. [1a66396655](https://github.com/ormeilu/whales2human/commit/1a66396655) recorded the input repair before scoring. The program checks [all seven pins](../ble-missing-middle/plan.md#sha-256), the current day digest and equality of all rows for the two receivers across the change. [f584b6f2ad](https://github.com/ormeilu/whales2human/commit/f584b6f2ad) records the first score and the plan for the later clock check. The primary rule stayed fixed. [b14db8a8ad](https://github.com/ormeilu/whales2human/commit/b14db8a8ad) adds a separate two-second guard before refitting links. To check the 107 affected plants, count nonempty pause fields with either delay below zero in cases.tsv.
 
 ## Replay
 
@@ -27,9 +27,13 @@ p=experiments/paired-blackouts
 diff -u "$p/result.txt" "$d/score.txt"
 "$py" -I "$p/check.py" "$d" "$d/cases.tsv" > "$d/check.txt"
 diff -u "$p/guard.txt" "$d/check.txt"
+"$py" -I "$p/score.py" "$d" "$d/trim.tsv" --guard > "$d/trim.txt"
+"$py" -I "$p/check.py" "$d" "$d/trim.tsv" --guard > "$d/trim-check.txt"
+diff -u "$p/trim.txt" "$d/trim.txt"
+diff -u "$p/trim-check.txt" "$d/trim-check.txt"
 ```
 
-Both diffs should be empty. No manual annotation. The local TSV lists every linked decision, including misses. Minute numbers start at zero on recorder 384. Links give 705 IDs and delays in samples in ascending 384 ID order. Bins mark pace below 0.7 seconds and age below half a cycle. Match gives the other issue second. Four bits in each outcome show gap with returns, third direction, second receiver and both checks. Empty plant columns denote ineligible windows.
+All four diffs should be empty. No manual annotation. The local TSV lists every linked decision, including misses. Minute numbers start at zero on recorder 384. Links give 705 IDs and delays in samples in ascending 384 ID order. Bins mark pace below 0.7 seconds and age below half a cycle. Match gives the other issue second. Four bits in each outcome show gap with returns, third direction, second receiver and both checks. Empty plant columns denote ineligible windows.
 
 [score.py](score.py) reuses the verified T-3326 reader, bearing difference and clock. [check.py](check.py) reads the Parquets separately, rebuilds candidate pairs and delays with binary searches, checks every linked decision, match and outcome against the TSV and runs the later clock test on the unedited marks. They share source labels and clock assumptions. This is a calculation check on spent encounters.
 

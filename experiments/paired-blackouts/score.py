@@ -54,7 +54,11 @@ def choose(r, w, t):
         ids = tuple(sorted((x, y)))
         cue = other(past[0], ids, ends, t - H, t)
         a, b = [
-            {k: np.array([m.t for m in v], dtype=np.int64) for k, v in tracks.items() if len(v) >= 12}
+            {
+                k: np.array([m.t for m in v if m.t < t - LINK_GUARD], dtype=np.int64)
+                for k, v in tracks.items()
+                if len(v) >= 12
+            }
             for tracks in past
         ]
         links = [(i, j, lag) for i in a for j in b if (lag := base["clock"](a[i], b[j])) is not None]
@@ -285,6 +289,7 @@ def report(rows):
 
 
 if __name__ == "__main__":
+    LINK_GUARD = 2 * H if sys.argv[3:] == ["--guard"] else 0
     rows = list(panel(Path(sys.argv[1])))
     report(rows)
     if len(sys.argv) > 2 and rows:
