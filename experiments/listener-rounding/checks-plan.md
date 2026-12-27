@@ -25,3 +25,31 @@ ranges above. For each baseline reversal distinguish identical
 new centres from a shift within the matching radius. Count those
 where none and all give the same nonzero sign separately. These
 are diagnostics of the same search, with no new biological test.
+
+## The exact resampling law, later on 27 December
+
+Added after scoring the 4,000-draw analyses and testing the fragile
+2022 example with other seeds. The primary procedure stays fixed.
+This extra check asks whether the *underlying distribution* of the
+weekly bootstrap puts less than 2.5% at or beyond each four-point
+boundary for every admissible filling. It eliminates simulation
+error for that question, leaving all sampling assumptions intact.
+
+Within each attainable set of k supported weeks, all k^k ordered
+samples of k weeks with replacement are equally likely. A draw
+reaches −4 or lower exactly when the sum of 12N + 25D is nonpositive.
+For +4 or higher use 12N − 25D. For each tail minimize its margin
+in every week separately. A single such filling minimizes that
+sum simultaneously for every possible draw. Thus its tail mass
+is the largest possible. Maximize each weekly margin for the
+smallest possible mass. Check both supported sets when applicable.
+
+Count the nonpositive sums exactly, by k repeated convolutions of
+the integer margin frequencies. Compare 40 times the count with
+k^k. Report equality separately. Tabulate the pooled and seasonal
+worst tails, the dominant-week omission and the two fixed 2022
+examples (none and the three-admission witness). Check against
+small exhaustive products and a separate computation. A tail
+probability here concerns resampling this finite table of weeks.
+It is neither a probability that an admission is right nor the
+probability that a whale responded.
