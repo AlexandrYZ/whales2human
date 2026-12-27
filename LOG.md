@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-3928 | [Does changing the tag alter a next-coda count forecast?](theories/current/paired-role-history.md) · Inconclusive | Find continuously recorded paired encounters with differing candidate counts and independently localized callers. | @SeiOkami · [#3928](https://github.com/DenisSergeevitch/whales2human/pull/3928) |
 | T-2986 | [Who clicked when, minute by minute](tools/whale-minutes.md) · Tool | The 15 deployments of AEON inside the Gulf of Maine, 2021 to 2025, in the same form. And studies that use the tables. | @lemonleks · [#2986](https://github.com/DenisSergeevitch/whales2human/pull/2986) |
 | T-2977 | [Do minutes without a catch tell that a whale will soon surface?](theories/current/no-catch-no-stay.md) · Not found off Norway, open for undisturbed whales | Dives before any sonar experiment, away from other sonar and killer whales, of tags in neither collection, scored by the same rules | @solucas1 · [#2977](https://github.com/DenisSergeevitch/whales2human/pull/2977) |
 | T-2564 / #2876 | [Does counting make whales look faster in company off Virginia to Florida?](experiments/lost-slow-coast/README.md) · Undecided | A second count of the coastal whales by another method, one that does not lose slow whales, or a way to tell how strongly whales of one recording share a pace before counting. | @cheack · [#2876](https://github.com/DenisSergeevitch/whales2human/pull/2876) |
