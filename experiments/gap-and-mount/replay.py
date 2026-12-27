@@ -7,7 +7,8 @@ import sys
 
 def main(cian, dominica, azores):
     for directory, tasks in [(cian, ["audio", "check_audio", "brackets"]),
-                             (dominica, ["tags", "check_tags", "before", "check_before"]),
+                             (dominica, ["tags", "check_tags", "before", "check_before",
+                                         "support", "check_support"]),
                              (azores, ["azores", "check_azores"]), (None, ["weight"])]:
         for name in tasks:
             path = Path(__file__).with_name(name+".py")
