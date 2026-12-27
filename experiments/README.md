@@ -7883,7 +7883,7 @@ The script rotates outcomes cyclically within each recording, preserving their o
 
 ## W03 public paired starts without copies
 
-[Result](../discoveries/paired-starts.md#public-label-population-check) · [plan](paired-starts-copies/plan.md) · [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999). A recount of [#1258](w03-public-labels-funnels-part1.md) with the [list of copies](../tools/coda-pairs.md) of #3074. `$D/S01` holds the two pinned [S01](../SOURCES.md#s01-dominica-dialogues) files. Python 3.11 or later, standard library only.
+[Result](../discoveries/paired-starts.md#public-label-population-check) · [plan](paired-starts-copies/plan.md) · [#4038](https://github.com/DenisSergeevitch/whales2human/pull/4038). A recount of [#1258](w03-public-labels-funnels-part1.md) with the [list of copies](../tools/coda-pairs.md) of #3074. `$D/S01` holds the two pinned [S01](../SOURCES.md#s01-dominica-dialogues) files. Python 3.11 or later, standard library only.
 
 ```sh
 python3 -I experiments/paired-starts-copies/copies.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
