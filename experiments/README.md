@@ -57450,6 +57450,10 @@ python3 experiments/heard-company/few.py "$D/Blainvilles_per_min.xlsx"
 
 Expect [output.txt](heard-company/output.txt), [check.txt](heard-company/check.txt), [power.txt](heard-company/power.txt) and [few.txt](heard-company/few.txt). The score takes about half a minute, `--power` about five minutes. `heard.py` stops if the file differs from [the checksum](heard-company/inputs.sha256).
 
+## T-2797 Matched narwhal approach and departure
+
+[Result](../theories/current/narwhal-range-matched-recovery.md) · [plan](recheck-narwhal-range-matched-departure-recovery/plan.md) · [replay](recheck-narwhal-range-matched-departure-recovery/README.md). Run score.py and check.py with the S2797N source text as shown in the replay instructions. The 67 pairs cover four periods, below the five-period floor.
+
 ## T-2797 Would our rules notice narwhals near a ship
 
 [Result](../theories/current/narwhal-control.md) · [plan](narwhal-control/plan.md) · [program](narwhal-control/notice.py), [counts](narwhal-control/results/count.txt), [made-up records](narwhal-control/results/trials.txt), [score](narwhal-control/results/score.txt) · [after the score](narwhal-control/after.py), [output](narwhal-control/results/after.txt) · [second count](narwhal-control/check.py), [output](narwhal-control/results/check.txt) · [reviewer's count](narwhal-control/review_check.py), [output](narwhal-control/results/review_check.txt) · [after the review](narwhal-control/corrections.py), [output](narwhal-control/results/corrections.txt) · [checksums](narwhal-control/inputs.sha256). Python with NumPy.
