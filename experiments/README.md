@@ -62773,6 +62773,18 @@ Shared coda-type guard: delta_tempo=-0.00910 (p=0.5580), delta_rhythm=+0.00848 (
 
 `check.py` ends with a line that starts with **PASS**. It is a second implementation by the same agent, with the same seed and tie rule. `added.py` holds the runs added after scoring and takes about one minute. It first says that the planned scores, p values and null means of `results.json` come back, for the main score, the matched year gap and the run without the Galápagos. `added_check.py` takes seconds and ends with **PASS: all scores and counts of added.json come back**.
 
+## T-3548 · Vowel switches inside codas and gap length
+
+[Page with results and corrections](../theories/failed/s03-vowel-switch-gaps.md) · [plan](s03-vowel-switch-gaps/plan.md), frozen in `7ca2402b9` · @lebedevilya with Antigravity, corrected with an AI agent · [#3548](https://github.com/DenisSergeevitch/whales2human/pull/3548). Follow-up to [T-692](../theories/current/hinge.md). Python 3.11+, standard library only, with `codasp.galapagos.20260423.csv` from [S03](../SOURCES.md#s03-galapagos-codas) (SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`).
+
+```sh
+python3 -I experiments/s03-vowel-switch-gaps/score.py --s03 "$D/S03/codasp.galapagos.20260423.csv" --out experiments/s03-vowel-switch-gaps/results.json
+python3 -I experiments/s03-vowel-switch-gaps/check.py --s03 "$D/S03/codasp.galapagos.20260423.csv"
+python3 -I experiments/s03-vowel-switch-gaps/render_report.py
+```
+
+Expect `CHECK PASS (codas=303, dates=23, gap_duration=NULL, edge_localization=NULL)`.
+
 ## T-3546 pulse intervals inside a coda
 
 [Result](../theories/current/within-coda-ipi-drift.md) · [report](within-coda-ipi-drift/report.md) · [plan](within-coda-ipi-drift/plan.md), frozen in `294d743c9`. Python 3.11 or later, standard library only. Keep `S19A` (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605…`) outside the checkout under `$D`:
