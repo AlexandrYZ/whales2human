@@ -42907,6 +42907,19 @@ grep '^transfer ' "$D/counts.log"
 
 Expect identical pair rows. Fields give unit, IDs, first and last dates, length, two types, four sample sizes by day then ID, twice the ordering score, survival of every deletion and strict opposition. Expect 11 pairs, 9 robust orders, 7 strict oppositions and one later J pair appearing in both views. Only the main calculation does the exploratory permutations. The permuted rows give ordering, calculation, draw count, mean and count at least as high as observed. Use the fraction rows (22 and 17 of 999). The float rows reproduce the first submission (21 and 16).
 
+## Whales 10 km apart in the Gulf of Mexico
+
+[Page](../theories/current/ten-km.md) · [Plan](ten-km/plan.md). Without the audio, one minute with Python 3.11, numpy and matplotlib (`both.py` also needs numba):
+
+```sh
+cd experiments/ten-km
+python3 tenkm.py score     # the planned test. Expect LIKENESS +0.164 and UNDECIDED
+python3 after.py           # after the score. Expect 10 km less one place -0.33 and -0.34
+python3 figure.py
+```
+
+`couples.csv` says which train of S6 and which whale of the canyon are one whale, `clocks.csv` has the matches that tie the clocks. To make them again one needs the click times of both recorders, from `deep-gulf/scan.py` (S6, deployment 1) and `gulf-pace/scan.py` (canyon 2018), some hundreds of GB streamed and not kept. Then `both.py clocks`, `both.py couples` and `codas.py` as their first lines say, ten minutes on four cores. Expect 114 of 138 matches on the line, 41 couples that are one whale, and no coda of S6 at the canyon.
+
 ## The pace of the hour
 
 [Page](../discoveries/pace-of-the-hour.md). Plans: [first](gulf-pace/plan.md), [second](gulf-pace/plan-more.md), [time of day](gulf-pace/plan-day.md), [ships and air guns](gulf-pace/plan-sound.md). Without the audio, two minutes with Python 3.11, numpy, numba and matplotlib:

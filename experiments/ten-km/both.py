@@ -1,6 +1,6 @@
 """One whale at two recorders 10 km apart, told by the pattern of its clicks. No pace is compared here.
 
-    python3 both.py clocks  ROCK SHRU...           how far do the clocks differ? Every train of S6 on all clicks of the canyon, delays up to 130 s
+    python3 both.py clocks  ROCK SHRU... OUT.csv   how far do the clocks differ? Every train of S6 on all clicks of the canyon, delays up to 130 s
     python3 both.py couples ROCK SHRU... OUT.csv   every train with every whale followed at the canyon at that moment: one whale or two?
 
 ROCK: folder of ../deep-gulf/scan.py for one deployment. SHRU: folders of ../gulf-pace/scan.py. Both hold click times made from the sound."""
@@ -149,10 +149,11 @@ if __name__ == "__main__":
     what, rock, *rest = sys.argv[1:]
     P = sorted(glob.glob(rock + "/*.pkl"))
     if what == "clocks":
-        setup(rest)
+        setup(rest[:-1])
         with Pool(4) as pool:
             R = [r for q in pool.imap(clock, P) for r in q]
-        g = np.array([(r[5], r[4]) for r in R if r[2] >= 1.35 * r[3] and r[2] >= r[3] + 5])
+        every, R = len(R), [r for r in R if r[2] >= 1.35 * r[3] and r[2] >= r[3] + 5]
+        g = np.array([(r[5], r[4]) for r in R])
         fits = []
         for a in np.arange(-1.5, 0.5, 0.01):
             for b in np.arange(0, 120, 1.0):
@@ -160,15 +161,19 @@ if __name__ == "__main__":
                 fits.append((int((e < 8).sum()), -e[e < 8].mean() if (e < 8).any() else -9, a, b))
         n, _, a, b = max(fits)                                    # most trains within 8 s, among these the closest line
         near = abs(g[:, 1] - a * g[:, 0] - b) < 8
-        print(f"{len(R)} trains, {len(g)} with a clear pattern at the canyon. Best line {b:.0f} s {a:+.2f} s a day from 22 May 2018")
+        print(f"{every} trains, {len(g)} with a clear pattern at the canyon. Best line {b:.0f} s {a:+.2f} s a day from 22 May 2018")
         print(f"within 8 s of the line {near.sum()}, by chance {(~near).sum() * 16 / 244:.1f}")
+        with open(rest[-1], "w", newline="") as f:
+            f = csv.writer(f, lineterminator="\n")
+            f.writerow(["file", "clicks", "met", "elsewhere", "delay", "day", "near"])
+            f.writerows((r[0], r[1], r[2], r[3], f"{r[4]:.2f}", f"{r[5]:.3f}", int(k)) for r, k in zip(R, near))
     else:
         setup(rest[:-1])
         WHALES = whales()
         with Pool(4) as pool:
             R = [r for q in pool.imap(couple, P) for r in q]
         with open(rest[-1], "w", newline="") as f:
-            f = csv.writer(f)
+            f = csv.writer(f, lineterminator="\n")
             f.writerow(["file", "start", "clicks", "table", "whale", "there", "met", "jittered", "delay", "one"])
             f.writerows(R)
         print(f"{len(R)} couples of {len({r[:2] for r in R})} trains and {len({r[3:5] for r in R})} whales, {sum(r[-1] for r in R)} are one whale, in {len({r[:2] for r in R if r[-1]})} trains")
