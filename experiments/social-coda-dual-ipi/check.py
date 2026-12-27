@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Independent Python 3 stdlib verifier for T04 (zero imports from pipeline.py or score.py).
 
-Recomputes direct-path-selected cohorts, 4-outcome partitions, PR #3794 half-plane feasibility
-bounds in 42-digit Decimal (dual h_bot in {10,20} m for DCLDE), week-aware permutation p-values,
-encounter counts, alt/s9 sensitivities, verdicts, noise controls, direct_only_ab, and Stratum C.
+Recomputes direct-path-selected cohorts, 5-outcome partitions, PR #3794 half-plane feasibility
+bounds in 42-digit Decimal (dual h_bot for DCLDE {10,20} m and PHR B {10,14.5} m), week-aware
+permutation p-values, encounter counts, LOO date/deployment ranges, p2_both_ge2, class_counts,
+alt/s9 sensitivities, verdicts, non-vacuous noise controls, direct_only_ab, processed errors,
+and Stratum C.
 """
 from __future__ import annotations
 
@@ -23,6 +25,7 @@ C = D("1500")
 M = D("1.5")
 Q_MIN = D("2")
 Q_DIR = D("1.5")
+MIN_CUTS = 8
 TOL = D("0.15")
 LOW = D("3.74")
 EDGE_LO = D("2.24")
@@ -99,18 +102,32 @@ def _t3794_h(row: dict, h: Decimal, stress: bool) -> dict:
     return {"abstain": False, "median": med, "range": rng, "union_same_half": rng or same > L + EPS}
 
 
+def cand_heights(row: dict) -> list[Decimal]:
+    src = row.get("h_bot_source", "metadata_json")
+    if src == "dclde_dual_10_20m":
+        return [D(10), D(20)]
+    if src == "phrb_dual_10_14.5m":
+        return [D(10), D("14.5")]
+    return [D(row["h_bot_m"])]
+
+
+def cand_shifts(row: dict) -> list[Decimal]:
+    H = dec(row, "z_h_m")
+    S = dec(row, "dt_med_ms")
+    if H is not None and H > D(0) and S is not None:
+        return [(D(2) * h / H) * S for h in cand_heights(row)]
+    bs = dec(row, "bot_shift_pred_ms")
+    return [bs] if bs is not None else [D(0)]
+
+
 def check_t3794(row: dict, h_override: Decimal | None, stress: bool) -> dict:
-    if h_override is not None:
-        return _t3794_h(row, h_override, stress)
-    if row.get("h_bot_source", "metadata_json") == "metadata_json":
-        return _t3794_h(row, D(row["h_bot_m"]), stress)
-    a = _t3794_h(row, D(10), stress)
-    b = _t3794_h(row, D(20), stress)
+    hs = [h_override] if h_override is not None else cand_heights(row)
+    vs = [_t3794_h(row, h, stress) for h in hs]
     return {
-        "abstain": a["abstain"] or b["abstain"],
-        "median": a["median"] and b["median"],
-        "range": a["range"] and b["range"],
-        "union_same_half": a["union_same_half"] and b["union_same_half"],
+        "abstain": any(v["abstain"] for v in vs),
+        "median": all(v["median"] for v in vs),
+        "range": all(v["range"] for v in vs),
+        "union_same_half": all(v["union_same_half"] for v in vs),
     }
 
 
@@ -122,17 +139,20 @@ def outcome(row: dict, d1: Decimal, d2: Decimal) -> str:
         vals = [d1, d2, e1, e2]
         if max(vals) - min(vals) <= TOL:
             return "matched_4h"
-    bs = dec(row, "bot_shift_pred_ms") or D(0)
-    if c1 and abs(e1 - (d1 + bs)) <= SHIFT_TOL and abs(e1 - d1) > TOL:
+    cs = cand_shifts(row)
+    if c1 and abs(e1 - d1) > TOL and any(abs(e1 - (d1 + bs)) <= SHIFT_TOL for bs in cs):
         return "shifted_seabed"
-    if c2 and abs(e2 - (d2 + bs)) <= SHIFT_TOL and abs(e2 - d2) > TOL:
+    if c2 and abs(e2 - d2) > TOL and any(abs(e2 - (d2 + bs)) <= SHIFT_TOL for bs in cs):
         return "shifted_seabed"
-    if bs > SHIFT_TOL:
-        if c1 and abs(e1 - d1) > TOL and (dec(row, "e1_shift_d1_q") or D(0)) >= Q_MIN:
+    if any(bs > SHIFT_TOL for bs in cs):
+        if (dec(row, "e1_shift_d1_q") or D(0)) >= Q_MIN and (e1 is None or abs(e1 - d1) > TOL):
             return "shifted_seabed"
-        if c2 and abs(e2 - d2) > TOL and (dec(row, "e2_shift_d2_q") or D(0)) >= Q_MIN:
+        if (dec(row, "e2_shift_d2_q") or D(0)) >= Q_MIN and (e2 is None or abs(e2 - d2) > TOL):
             return "shifted_seabed"
-    return "disagreed_other" if (c1 or c2) else "echo_unclear"
+    if c1 or c2:
+        vals = [d1, d2] + ([e1] if c1 else []) + ([e2] if c2 else [])
+        return "disagreed_other" if (max(vals) - min(vals) > TOL) else "partial_agree"
+    return "echo_unclear"
 
 
 def count_enc(rows: list[dict]) -> int:
@@ -172,10 +192,28 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
         coh.append((r, d1, d2, outcome(r, d1, d2)))
     oc = Counter(o for _, _, _, o in coh)
     mt = [(r, d1, d2) for r, d1, d2, o in coh if o == "matched_4h"]
-    ec = [r for r, _, _, o in coh if o != "echo_unclear"]
+    ec_pairs = [(r, o) for r, _, _, o in coh if o not in ("echo_unclear", "partial_agree")]
+    ec = [r for r, _ in ec_pairs]
     nd, ne, nm = len(coh), len(ec), len(mt)
     re_ = (nm / float(ne)) if ne else 0.0
     ra_ = (nm / float(nd)) if nd else 0.0
+
+    def loo_rng(key: str) -> list[float] | None:
+        grps = sorted({r[key] for r in ec})
+        if len(grps) < 2:
+            return None
+        rs = []
+        for g in grps:
+            sub = [o for r, o in ec_pairs if r[key] != g]
+            if sub:
+                rs.append(sum(1 for o in sub if o == "matched_4h") / float(len(sub)))
+        return [round(min(rs), 4), round(max(rs), 4)]
+
+    p2_ok = sum(
+        1 for r, _, _ in mt
+        if max(dec(r, "d1_p2_ratio") or D(0), dec(r, "d2_p2_ratio") or D(0)) >= Q_MIN
+        and max(dec(r, "e1_p2_ratio") or D(0), dec(r, "e2_p2_ratio") or D(0)) >= Q_MIN
+    )
 
     pool = []
     for r, d1, d2, _ in coh:
@@ -242,6 +280,7 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
         "matched_4h": nm,
         "shifted_seabed": oc["shifted_seabed"],
         "disagreed_other": oc["disagreed_other"],
+        "partial_agree": oc["partial_agree"],
         "echo_unclear": oc["echo_unclear"],
         "rate_among_e_clear": round(re_, 6),
         "rate_among_all_direct": round(ra_, 6),
@@ -249,8 +288,11 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
         "n_dates": len({r["date_utc"] for r in ec}),
         "n_weeks": len({r["iso_week"] for r in ec}),
         "n_deployments": len({r["deployment"] for r in ec}),
+        "loo_date": loo_rng("date_utc"),
+        "loo_deployment": loo_rng("deployment"),
         "decoy_hit": dec_h,
         "decoy_n": dec_n,
+        "decoy_rate": round(dr, 6),
         "excess_pp": round((re_ - dr) * 100.0, 2) if ne and dec_n else None,
         "perm_p": perm_p,
         "t3794_nom_median_excl": sum(1 for x in tn if x["median"]),
@@ -260,6 +302,7 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
         "t3794_h10_union_excl": sum(1 for x in t10 if x["union_same_half"]),
         "t3794_h20_union_excl": sum(1 for x in t20 if x["union_same_half"]),
         "t3794_stress_union_excl": sum(1 for x in ts if x["union_same_half"]),
+        "p2_both_ge2": p2_ok,
         "alt_match_4h": sum(1 for r, _, _ in mt if sens_ok(r, "alt")),
         "s9_match_4h": sum(1 for r, _, _ in mt if sens_ok(r, "s9")),
         "compat_2h_clear": c2_n,
@@ -268,8 +311,11 @@ def verify_group(rows: list[dict], low_only: bool) -> dict:
 
 
 def verify_noise(rows: list[dict]) -> dict:
-    clr = mt = low_mt = 0
+    tst = clr = mt = low_mt = 0
     for r in rows:
+        ns = [int(float(r.get(f"noise_{k}_n") or 0)) for k in ("d1", "d2", "e1", "e2")]
+        if min(ns) >= MIN_CUTS:
+            tst += 1
         vs = [dec(r, f"noise_{k}_ms") for k in ("d1", "d2", "e1", "e2")]
         qs = [dec(r, f"noise_{k}_q") or D(0) for k in ("d1", "d2", "e1", "e2")]
         if any(v is None for v in vs) or min(qs) < Q_MIN:
@@ -282,7 +328,7 @@ def verify_noise(rows: list[dict]) -> dict:
             mt += 1
             if max(dvs) < LOW:
                 low_mt += 1
-    return {"clear_4h": clr, "match_4h": mt, "low_match_4h": low_mt}
+    return {"tested_4h": tst, "clear_4h": clr, "match_4h": mt, "low_match_4h": low_mt}
 
 
 def verify_direct_only(rows: list[dict]) -> dict:
@@ -295,13 +341,13 @@ def verify_direct_only(rows: list[dict]) -> dict:
             continue
         p += 1
         dm = (d1 + d2) / D(2)
-        bs = dec(r, "bot_shift_pred_ms") or D(0)
+        cs = cand_shifts(r)
         clr = [v for k in ("e1", "e2") if (v := dec(r, f"{k}_ipi_ms")) is not None and (dec(r, f"{k}_q") or D(0)) >= Q_DIR]
         if clr:
             ec += 1
             if any(abs(v - dm) <= TOL for v in clr):
                 ea += 1
-            elif any(abs(v - (dm + bs)) <= SHIFT_TOL for v in clr):
+            elif any(abs(v - (dm + bs)) <= SHIFT_TOL for v in clr for bs in cs):
                 es += 1
     return {"direct_low_pairs": p, "with_clear_echo": ec, "echo_agrees": ea, "echo_shifted": es}
 
@@ -314,7 +360,7 @@ def verify_verdict(st: dict, nz: dict) -> str:
     tf = (st["t3794_nom_union_excl"] / float(m)) if m > 0 else 0.0
     if rate < 0.50 or st["shifted_seabed"] > m or (m > 0 and tf < 0.50):
         return "REFUTED"
-    nok = nz["low_match_4h"] == 0 and (nz["clear_4h"] == 0 or nz["match_4h"] / float(nz["clear_4h"]) <= 0.05)
+    nok = nz["tested_4h"] >= max(1, m // 2) and nz["low_match_4h"] == 0 and (nz["clear_4h"] == 0 or nz["match_4h"] / float(nz["clear_4h"]) <= 0.05)
     dok = st["decoy_n"] > 0 and st["excess_pp"] is not None and st["excess_pp"] >= 25.0 and st["perm_p"] is not None and st["perm_p"] <= 0.01
     if st["n_deployments"] >= 2 and rate >= 0.75 and dok and st["shifted_seabed"] == 0 and m > 0 and tf >= 0.75 and nok:
         return "CONFIRMED"
@@ -344,7 +390,9 @@ def verify_bridge(rows: list[dict]) -> dict:
     return out
 
 
-def verify_against_summary(tracks_path: pathlib.Path, bridge_path: pathlib.Path | None, expected: dict) -> list[str]:
+def verify_against_summary(
+    tracks_path: pathlib.Path, bridge_path: pathlib.Path | None, expected: dict, proc_path: pathlib.Path | None = None
+) -> list[str]:
     tracks = list(csv.DictReader(tracks_path.open(newline=""), delimiter="\t"))
     bridge = list(csv.DictReader(bridge_path.open(newline=""), delimiter="\t")) if bridge_path and bridge_path.is_file() else []
     sa_soc = [r for r in tracks if r["stratum"] == "A" and r["track_class"] == "social"]
@@ -367,6 +415,21 @@ def verify_against_summary(tracks_path: pathlib.Path, bridge_path: pathlib.Path 
         "direct_only_ab": verify_direct_only(sab_all),
     }
     mismatches: list[str] = []
+    if len(tracks) != expected.get("n_tracks_total"):
+        mismatches.append(f"n_tracks_total: check={len(tracks)} score={expected.get('n_tracks_total')}")
+    exp_cls = {f"{s}:{c}": n for (s, c), n in sorted(Counter((r["stratum"], r["track_class"]) for r in tracks).items())}
+    if exp_cls != expected.get("class_counts"):
+        mismatches.append(f"class_counts: check={exp_cls} score={expected.get('class_counts')}")
+    if proc_path and proc_path.is_file():
+        prows = list(csv.DictReader(proc_path.open(newline=""), delimiter="\t"))
+        nb = sum(1 for r in prows if r.get("error"))
+        nc = sum(1 for r in prows if r.get("stratum") == "C" and r.get("error"))
+        if expected.get("processed_checked") is not True:
+            mismatches.append(f"processed_checked: check=True score={expected.get('processed_checked')}")
+        if nb != expected.get("n_stage_b_errors"):
+            mismatches.append(f"n_stage_b_errors: check={nb} score={expected.get('n_stage_b_errors')}")
+        if nc != expected.get("n_stratum_c_errors"):
+            mismatches.append(f"n_stratum_c_errors: check={nc} score={expected.get('n_stratum_c_errors')}")
     for sec, got in checks.items():
         exp = expected[sec]
         for k, v in got.items():
@@ -388,12 +451,13 @@ def verify_against_summary(tracks_path: pathlib.Path, bridge_path: pathlib.Path 
 
 
 def main() -> int:
-    if len(sys.argv) not in (3, 4):
-        raise SystemExit("Usage: check.py <tracks.tsv> <score_output.json> [bridge_calls.tsv]")
+    if len(sys.argv) not in (3, 4, 5):
+        raise SystemExit("Usage: check.py <tracks.tsv> <score_output.json> [bridge_calls.tsv] [processed.tsv]")
     tracks_p = pathlib.Path(sys.argv[1])
     exp = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
-    bridge_p = pathlib.Path(sys.argv[3]) if len(sys.argv) == 4 else None
-    mm = verify_against_summary(tracks_p, bridge_p, exp)
+    bridge_p = pathlib.Path(sys.argv[3]) if len(sys.argv) >= 4 else None
+    proc_p = pathlib.Path(sys.argv[4]) if len(sys.argv) == 5 else None
+    mm = verify_against_summary(tracks_p, bridge_p, exp, proc_p)
     if mm:
         print("CHECK FAIL:")
         for m in mm:

@@ -144,7 +144,7 @@ def test_3_t3794_moving_bottom_and_dual_hbot() -> None:
     assert score.t3794_verdict(row) == check.check_t3794(row, None, False)
     # Dual h_bot DCLDE test: h=20 excludes, h=10 does NOT -> combined MUST be False!
     dclde_row = {
-        "z_h_m": "1189.0", "h_bot_m": "20.0", "h_bot_source": "conservative_default_20m", "dur_s": "80.0",
+        "z_h_m": "1189.0", "h_bot_m": "20.0", "h_bot_source": "dclde_dual_10_20m", "dur_s": "80.0",
         "dt_med_ms": "40.0", "dt_drift_ms": "1.0",
         "d1_ipi_ms": "2.600", "d1_q": "5.0", "d2_ipi_ms": "2.600", "d2_q": "5.0",
         "e1_ipi_ms": "2.600", "e1_q": "5.0", "e2_ipi_ms": "2.600", "e2_q": "5.0",
@@ -153,6 +153,13 @@ def test_3_t3794_moving_bottom_and_dual_hbot() -> None:
     assert score.t3794_verdict(dclde_row, h_bot_override=10.0)["union_same_half"] is False
     assert score.t3794_verdict(dclde_row)["union_same_half"] is False
     assert check.check_t3794(dclde_row, None, False)["union_same_half"] is False
+    # Dual h_bot PHR B test (seabed-copy/region.py:13 -> 14.5 m vs metadata 10 m)
+    phrb_row = {**dclde_row, "z_h_m": "935.0", "h_bot_m": "14.5", "h_bot_source": "phrb_dual_10_14.5m", "dt_med_ms": "79.0"}
+    assert score.t3794_verdict(phrb_row) == check.check_t3794(phrb_row, None, False)
+    # PHR B seabed shift at h=14.5 m (2*14.5/935*79 = 2.45 ms) vs h=10 m (1.69 ms): e1=5.05 MUST be shifted_seabed!
+    phrb_shift = {**phrb_row, "e1_ipi_ms": "5.050", "e1_q": "4.0", "e2_ipi_ms": "5.050", "e2_q": "4.0"}
+    assert score.echo_outcome(phrb_shift, 2.60, 2.60) == "shifted_seabed"
+    assert check.outcome(phrb_shift, check.D("2.60"), check.D("2.60")) == "shifted_seabed"
     # Planted <3.74 ms moving-source seabed bounce at h_bot=10 m
     emit_s = _coda_emits(6, 8, start_s=2.0, gap_s=0.085, pause_s=6.0)
     r_s = np.linspace(3800.0, 4250.0, len(emit_s))
@@ -223,61 +230,84 @@ def test_6_t2994_two_whales_one_depth() -> None:
 
 def test_7_burst_mask_fast_coda_echo_seabed() -> None:
     rng = np.random.default_rng(7)
-    sig = rng.normal(0.0, 0.001, 20 * SR)
+    sig = rng.normal(0.0, 0.001, 25 * SR)
     pulse = _ricker()
-    # HARP 12 ms disk burst (6 peaks, 5 consecutive gaps <= 20 ms) MUST be masked
+    # HARP 12 ms disk burst (6 peaks, 5 consecutive gaps <= 16 ms) MUST be masked
     for k in range(6):
         _add_pulse(sig, 3.0 + k * 0.012, 0.08, pulse)
     # Fast 60 ms coda + 35 ms surface echo + 10.9 ms seabed bounce MUST survive
-    coda_t = [10.0 + k * 0.060 for k in range(8)]
-    for tc in coda_t:
+    coda_a = [10.0 + k * 0.060 for k in range(8)]
+    for tc in coda_a:
         _add_pulse(sig, tc, 0.08, pulse)
         _add_pulse(sig, tc + 0.0109, 0.05, pulse)
         _add_pulse(sig, tc + 0.035, -0.06, pulse)
+    # Fast 60 ms coda + 90 ms surface echo + 10.9 ms seabed bounce (interleaved 10.9/19.1 ms gaps!) MUST survive
+    coda_b = [16.0 + k * 0.060 for k in range(8)]
+    for tc in coda_b:
+        _add_pulse(sig, tc, 0.08, pulse)
+        _add_pulse(sig, tc + 0.0109, 0.05, pulse)
+        _add_pulse(sig, tc + 0.090, -0.06, pulse)
+        _add_pulse(sig, tc + 0.1009, -0.04, pulse)
     td, _ = pipeline.detect_clicks(sig, SR)
     assert not np.any((td >= 2.8) & (td <= 3.3)), f"HARP burst leaked: {td}"
-    kept = [tc for tc in coda_t if np.any(np.abs(td - tc) <= 0.004)]
-    assert len(kept) == len(coda_t), f"Burst mask ate 60 ms coda+echo+seabed: {len(kept)}/{len(coda_t)}"
+    kept_a = [tc for tc in coda_a if np.any(np.abs(td - tc) <= 0.004)]
+    kept_b = [tc for tc in coda_b if np.any(np.abs(td - tc) <= 0.004)]
+    assert len(kept_a) == len(coda_a), f"Burst mask ate 60/35 ms coda: {len(kept_a)}/{len(coda_a)}"
+    assert len(kept_b) == len(coda_b), f"Burst mask ate 60/90 ms coda: {len(kept_b)}/{len(coda_b)}"
     print("PASS test_7_burst_mask_fast_coda_echo_seabed")
 
 
 def test_8_verdicts_and_score_check_parity() -> None:
-    nz_ok = {"clear_4h": 1, "match_4h": 0, "low_match_4h": 0}
+    nz_ok = {"tested_4h": 10, "clear_4h": 1, "match_4h": 0, "low_match_4h": 0}
     st_base = {
         "n_e_clear": 12, "matched_4h": 10, "shifted_seabed": 0, "rate_among_e_clear": 10.0 / 12.0,
         "n_dates": 5, "n_deployments": 2, "decoy_n": 20, "excess_pp": 40.0, "perm_p": 0.002,
         "t3794_nom_union_excl": 10,
     }
     assert score.decide_verdict(st_base, nz_ok) == "CONFIRMED"
+    # Vacuous noise control (tested_4h < max(1, m//2)) MUST block CONFIRMED
+    assert score.decide_verdict(st_base, {"tested_4h": 0, "clear_4h": 0, "match_4h": 0, "low_match_4h": 0}) == "UNDECIDED"
     assert score.decide_verdict({**st_base, "t3794_nom_union_excl": 2}, nz_ok) == "REFUTED"
     assert score.decide_verdict({**st_base, "t3794_nom_union_excl": 6}, nz_ok) == "UNDECIDED"
     assert score.decide_verdict({**st_base, "matched_4h": 6, "shifted_seabed": 6, "rate_among_e_clear": 0.5}, nz_ok) == "UNDECIDED"
     assert score.decide_verdict({**st_base, "matched_4h": 5, "shifted_seabed": 6, "rate_among_e_clear": 0.5}, nz_ok) == "REFUTED"
     assert score.decide_verdict({**st_base, "n_e_clear": 9}, nz_ok) == "UNDERPOWERED"
-    assert score.decide_verdict(st_base, {"clear_4h": 1, "match_4h": 1, "low_match_4h": 1}) == "UNDECIDED"
+    assert score.decide_verdict(st_base, {"tested_4h": 10, "clear_4h": 1, "match_4h": 1, "low_match_4h": 1}) == "UNDECIDED"
 
     base = {k: "" for k in pipeline.TRACK_FIELDS}
-    r1 = {**base, "stratum": "A", "basin": "Pacific", "deployment": "d1", "iso_week": "2020-W01", "date_utc": "2020-01-02", "block_utc": "2020-01-02T00:00:00Z", "track_start_s": "10.0", "track_class": "social", "z_h_m": "990.0", "h_bot_m": "10.0", "h_bot_source": "metadata_json", "dur_s": "40.0", "dt_med_ms": "150.0", "dt_drift_ms": "1.0", "bot_shift_pred_ms": "3.030", "d1_ipi_ms": "2.600", "d1_q": "4.0", "d1_p2_ratio": "3.0", "d2_ipi_ms": "2.620", "d2_q": "4.2", "d2_p2_ratio": "2.8", "e1_ipi_ms": "2.640", "e1_q": "3.9", "e1_p2_ratio": "2.5", "e1_shift_d1_q": "0.5", "e2_ipi_ms": "2.610", "e2_q": "3.8", "e2_p2_ratio": "2.7", "e2_shift_d2_q": "0.4", "d1_alt_ms": "2.600", "d1_alt_q": "3.5", "d2_alt_ms": "2.610", "d2_alt_q": "3.5", "e1_alt_ms": "2.620", "e1_alt_q": "3.5", "e2_alt_ms": "2.630", "e2_alt_q": "3.5", "d1_s9_ms": "2.600", "d1_s9_q": "3.0", "d2_s9_ms": "2.610", "d2_s9_q": "3.0", "e1_s9_ms": "2.620", "e1_s9_q": "3.0", "e2_s9_ms": "2.630", "e2_s9_q": "3.0", "noise_d1_ms": "5.000", "noise_d1_q": "2.5", "noise_d2_ms": "5.010", "noise_d2_q": "2.5", "noise_e1_ms": "5.020", "noise_e1_q": "2.5", "noise_e2_ms": "5.030", "noise_e2_q": "2.5"}
+    r1 = {**base, "stratum": "A", "basin": "Pacific", "deployment": "d1", "iso_week": "2020-W01", "date_utc": "2020-01-02", "block_utc": "2020-01-02T00:00:00Z", "track_start_s": "10.0", "track_class": "social", "z_h_m": "990.0", "h_bot_m": "10.0", "h_bot_source": "metadata_json", "dur_s": "40.0", "dt_med_ms": "150.0", "dt_drift_ms": "1.0", "bot_shift_pred_ms": "3.030", "d1_ipi_ms": "2.600", "d1_q": "4.0", "d1_p2_ratio": "3.0", "d2_ipi_ms": "2.620", "d2_q": "4.2", "d2_p2_ratio": "2.8", "e1_ipi_ms": "2.640", "e1_q": "3.9", "e1_p2_ratio": "2.5", "e1_shift_d1_q": "0.5", "e2_ipi_ms": "2.610", "e2_q": "3.8", "e2_p2_ratio": "2.7", "e2_shift_d2_q": "0.4", "d1_alt_ms": "2.600", "d1_alt_q": "3.5", "d2_alt_ms": "2.610", "d2_alt_q": "3.5", "e1_alt_ms": "2.620", "e1_alt_q": "3.5", "e2_alt_ms": "2.630", "e2_alt_q": "3.5", "d1_s9_ms": "2.600", "d1_s9_q": "3.0", "d2_s9_ms": "2.610", "d2_s9_q": "3.0", "e1_s9_ms": "2.620", "e1_s9_q": "3.0", "e2_s9_ms": "2.630", "e2_s9_q": "3.0", "noise_d1_n": "10", "noise_d1_ms": "5.000", "noise_d1_q": "2.5", "noise_d2_n": "10", "noise_d2_ms": "5.010", "noise_d2_q": "2.5", "noise_e1_n": "10", "noise_e1_ms": "5.020", "noise_e1_q": "2.5", "noise_e2_n": "10", "noise_e2_ms": "5.030", "noise_e2_q": "2.5"}
     # Shifted seabed row MUST stay in direct cohort denominator (D=2.60, E=5.60)
     r2 = {**r1, "deployment": "d2", "iso_week": "2020-W02", "date_utc": "2020-01-09", "block_utc": "2020-01-09T00:00:00Z", "e1_ipi_ms": "5.600", "e2_ipi_ms": "5.620"}
+    # Fuzzy echo (q=1.1 < 2.0) with real whale IPI at 5.0 ms and strong seabed shift probe e1_shift_d1_q=3.2 MUST be shifted_seabed!
+    r_fuzzy_shift = {**r1, "deployment": "d2", "iso_week": "2020-W02", "date_utc": "2020-01-10", "block_utc": "2020-01-10T00:00:00Z", "dt_med_ms": "79.0", "bot_shift_pred_ms": "1.596", "e1_ipi_ms": "5.000", "e1_q": "1.1", "e1_shift_d1_q": "3.2", "e2_ipi_ms": "5.020", "e2_q": "1.2", "e2_shift_d2_q": "2.9"}
+    # Partial agree (E1 clear and matches D, E2 unclear) MUST be partial_agree and excluded from n_e_clear!
+    r_partial = {**r1, "deployment": "d1", "iso_week": "2020-W01", "date_utc": "2020-01-03", "block_utc": "2020-01-03T00:00:00Z", "e2_q": "1.3"}
     # Edge-pinned row MUST be excluded
     r3 = {**r1, "iso_week": "2020-W03", "date_utc": "2020-01-16", "block_utc": "2020-01-16T00:00:00Z", "d1_ipi_ms": "2.200", "d2_ipi_ms": "2.200", "e1_ipi_ms": "2.200", "e2_ipi_ms": "2.200"}
     b_rows = [
-        {"file_name": "f", "file_sha256": "s", "exchange_id": "ex1", "call_start_s": "10.0", "echo_ms_t2994": "225.0", "way_t2994": "level", "z_h_m": "990.0", "h_bot_m": "10.0", "bot_shift_pred_ms": "4.5", "n_dir_raw": "8", "n_dir_clean": "8", "n_echo_clean": "8", "dir_ipi_ms": "2.600", "dir_q": "3.5", "dir_p2_ratio": "2.5", "echo_ipi_ms": "2.620", "echo_q": "3.2", "echo_p2_ratio": "2.3", "echo_shift_q": "0.5", "dir_s9_ms": "", "dir_s9_q": "0.0", "echo_s9_ms": "", "echo_s9_q": "0.0", "error": ""},
-        {"file_name": "f", "file_sha256": "s", "exchange_id": "ex1", "call_start_s": "25.0", "echo_ms_t2994": "225.0", "way_t2994": "level", "z_h_m": "990.0", "h_bot_m": "10.0", "bot_shift_pred_ms": "4.5", "n_dir_raw": "8", "n_dir_clean": "8", "n_echo_clean": "8", "dir_ipi_ms": "4.100", "dir_q": "3.8", "dir_p2_ratio": "3.0", "echo_ipi_ms": "4.120", "echo_q": "3.4", "echo_p2_ratio": "2.8", "echo_shift_q": "0.3", "dir_s9_ms": "", "dir_s9_q": "0.0", "echo_s9_ms": "", "echo_s9_q": "0.0", "error": ""},
+        {"file_name": "f", "file_sha256": "s", "exchange_id": "ex1", "call_start_s": "10.0", "echo_ms_t2994": "225.0", "way_t2994": "level", "z_h_m": "990.0", "h_bot_m": "14.5", "bot_shift_pred_ms": "6.59", "n_dir_raw": "8", "n_dir_clean": "8", "n_echo_clean": "8", "dir_ipi_ms": "2.600", "dir_q": "3.5", "dir_p2_ratio": "2.5", "echo_ipi_ms": "2.620", "echo_q": "3.2", "echo_p2_ratio": "2.3", "echo_shift_q": "0.5", "dir_s9_ms": "", "dir_s9_q": "0.0", "echo_s9_ms": "", "echo_s9_q": "0.0", "error": ""},
+        {"file_name": "f", "file_sha256": "s", "exchange_id": "ex1", "call_start_s": "25.0", "echo_ms_t2994": "225.0", "way_t2994": "level", "z_h_m": "990.0", "h_bot_m": "14.5", "bot_shift_pred_ms": "6.59", "n_dir_raw": "8", "n_dir_clean": "8", "n_echo_clean": "8", "dir_ipi_ms": "4.100", "dir_q": "3.8", "dir_p2_ratio": "3.0", "echo_ipi_ms": "4.120", "echo_q": "3.4", "echo_p2_ratio": "2.8", "echo_shift_q": "0.3", "dir_s9_ms": "", "dir_s9_q": "0.0", "echo_s9_ms": "", "echo_s9_q": "0.0", "error": ""},
+    ]
+    p_rows = [
+        {"stratum": "A", "deployment": "d1", "file_name": "f1", "file_sha256": "s1", "n_blocks": "1", "n_tracks": "4", "error": ""},
+        {"stratum": "B", "deployment": "d2", "file_name": "f2", "file_sha256": "", "n_blocks": "0", "n_tracks": "0", "error": "http_500"},
     ]
     with tempfile.TemporaryDirectory() as td:
         tp = pathlib.Path(td) / "tracks.tsv"
         bp = pathlib.Path(td) / "bridge.tsv"
-        pipeline.write_tsv(tp, pipeline.TRACK_FIELDS, [r1, r2, r3])
+        pp = pathlib.Path(td) / "processed.tsv"
+        pipeline.write_tsv(tp, pipeline.TRACK_FIELDS, [r1, r2, r_fuzzy_shift, r_partial, r3])
         pipeline.write_tsv(bp, pipeline.BRIDGE_FIELDS, b_rows)
-        res = score.score_files(tp, bp)
+        pipeline.write_tsv(pp, ["stratum", "deployment", "file_name", "file_sha256", "n_blocks", "n_tracks", "error"], p_rows)
+        res = score.score_files(tp, bp, pp)
         al = res["stratum_a_social_low"]
-        assert al["n_direct_cohort"] == 2 and al["matched_4h"] == 1 and al["shifted_seabed"] == 1, al
-        assert abs(al["rate_among_e_clear"] - 0.5) < 1e-6
+        assert al["n_direct_cohort"] == 4 and al["n_e_clear"] == 3 and al["matched_4h"] == 1 and al["shifted_seabed"] == 2 and al["partial_agree"] == 1, al
+        assert abs(al["rate_among_e_clear"] - (1.0 / 3.0)) < 1e-6
         assert al["alt_match_4h"] == 1 and al["s9_match_4h"] == 1
+        assert res["noise_a_social"]["tested_4h"] == 5
+        assert res["n_stage_b_errors"] == 1 and res["n_stratum_c_errors"] == 0 and res["processed_checked"] is True
         assert res["stratum_c_bridge"]["ex1"]["distinct_pairs_ge_030"] == 1
-        mismatches = check.verify_against_summary(tp, bp, res)
+        mismatches = check.verify_against_summary(tp, bp, res, pp)
         assert not mismatches, f"Parity mismatch: {mismatches}"
     print("PASS test_8_verdicts_and_score_check_parity")
 

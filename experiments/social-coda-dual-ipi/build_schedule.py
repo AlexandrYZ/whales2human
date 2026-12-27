@@ -21,11 +21,21 @@ PRIOR_RECORDING_CSVS = [
     "experiments/who-calls-next/recordings.csv",
     "experiments/echo-tells-who/recordings.csv",
     "experiments/own-clicks/recordings.csv",
+    "experiments/seabed-copy/recordings.csv",
+    "experiments/pacific-fast-start/seabed-echo.csv",
 ]
 STRETCHES_CSV = "experiments/who-calls-next/stretches.csv"
-PEAK_SPACING_CSV = "experiments/peak-spacing/files.csv"
+BACKGROUND_FILES_CSVS = [
+    "experiments/peak-spacing/files.csv",
+    "experiments/bin-origin/files.csv",
+]
+PIPAN10_OVERLAP_CSVS = [
+    "experiments/pacific-fast-start/recordings.csv",
+    "experiments/pacific-pace-hour/files.csv",
+    "experiments/quake-silence/files.csv",
+]
 
-# Stratum A: 100% virgin deployments (zero files in T-2994/T-3086/T-3247/T-3250/T-3412)
+# Stratum A: Primary Blind (zero overlap with prior IPI/coda studies; +-1 day date exclusion on all whale ledgers)
 STRATUM_A_PIPAN = [
     ("equator_a_01", "pifsc/audio/pipan_200/equator_a/pipan_equator_a_01_200/", 240),
     ("kingman_a_01", "pifsc/audio/pipan_200/kingman_a/pipan_kingman_a_01_200/", 240),
@@ -65,10 +75,11 @@ STRATUM_B_PIPAN = [
 ]
 
 # Stratum C: exploratory bridge on the 3 reused T-2994 level-caller exchange recordings
+# PHR B uses 14.5 m per experiments/seabed-copy/region.py:13 (dual {10, 14.5} m scored)
 STRATUM_C_FILES = [
-    ("phr_b_13", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_13_200/audio/PHR_B_13_200603_054500.x.flac", 990.0, 10.0),
-    ("phr_b_13", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_13_200/audio/PHR_B_13_200607_214615.x.flac", 990.0, 10.0),
-    ("phr_b_16", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_16_200/audio/PHR_B_16_240315_144230.x.flac", 1163.0, 10.0),
+    ("phr_b_13", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_13_200/audio/PHR_B_13_200603_054500.x.flac", 990.0, 14.5),
+    ("phr_b_13", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_13_200/audio/PHR_B_13_200607_214615.x.flac", 990.0, 14.5),
+    ("phr_b_16", "pifsc/audio/pipan_200/phr_b/pipan_phr_b_16_200/audio/PHR_B_16_240315_144230.x.flac", 1163.0, 14.5),
 ]
 
 FIELDS = [
@@ -122,7 +133,7 @@ def parse_stamp_date(name: str) -> tuple[str, str]:
     return dt.strftime("%Y-%m-%d"), f"{iso_y}-W{iso_w:02d}"
 
 
-def evenly_spaced(items: list[dict], cap: int) -> list[dict]:
+def evenly_spaced(items: list, cap: int) -> list:
     if len(items) <= cap:
         return items
     if cap <= 0:
@@ -137,7 +148,7 @@ def evenly_spaced(items: list[dict], cap: int) -> list[dict]:
     return out
 
 
-def fetch_depth_meta(dep_prefix: str, default_h_bot: float | None = None) -> tuple[float, float, str]:
+def fetch_depth_meta(dep_prefix: str, dep_name: str, default_h_bot: float | None = None) -> tuple[float, float, str]:
     meta_items = [it for it in list_objects(dep_prefix + "metadata/") if it["name"].endswith(".json")]
     if not meta_items:
         raise RuntimeError(f"No metadata JSON under {dep_prefix}metadata/")
@@ -147,6 +158,8 @@ def fetch_depth_meta(dep_prefix: str, default_h_bot: float | None = None) -> tup
     if raw_z in (None, ""):
         raise RuntimeError(f"Missing DEPLOY_INSTRUMENT_DEPTH in {meta_items[0]['name']}")
     z_h = abs(float(raw_z))
+    if dep_name.startswith("phr_b_"):
+        return z_h, 14.5, "phrb_dual_10_14.5m"
     raw_bot = dep.get("DEPLOY_BOTTOM_DEPTH")
     if raw_bot not in (None, ""):
         h_bot = abs(float(raw_bot)) - z_h
@@ -155,12 +168,21 @@ def fetch_depth_meta(dep_prefix: str, default_h_bot: float | None = None) -> tup
         return z_h, h_bot, "metadata_json"
     if default_h_bot is None:
         raise RuntimeError(f"Missing DEPLOY_BOTTOM_DEPTH in {meta_items[0]['name']}")
-    return z_h, default_h_bot, "conservative_default_20m"
+    return z_h, default_h_bot, "dclde_dual_10_20m"
+
+
+def _norm_dep_from_name(raw_name: str) -> str:
+    """Normalize PIPAN 10 kHz / 200 kHz filenames (e.g. Kauai_A_05_... or PHR_B_08_...) to deployment id."""
+    base = raw_name.rsplit("/", 1)[-1].lower()
+    m = re.match(r"^(equator_a|kingman_a|palmyra_ns|palmyra_wt|tinian_a|wake_s|ladd_d|phr_a|phr_b|kauai_a|saipan_a|hawaii_k)_(\d{2})", base)
+    return f"{m.group(1)}_{m.group(2)}" if m else ""
 
 
 def load_prior_exclusions(repo_root: pathlib.Path) -> tuple[set[str], dict[str, set[str]], set[str]]:
     used_basenames: set[str] = set()
     blocked_dates: dict[str, set[str]] = {}
+    bg_objects: set[str] = set()
+
     def _block(dep: str, date_str: str) -> None:
         if not dep:
             return
@@ -176,15 +198,14 @@ def load_prior_exclusions(repo_root: pathlib.Path) -> tuple[set[str], dict[str, 
         with path.open(newline="") as f:
             for row in csv.DictReader(f):
                 dep = row.get("deployment", "").strip()
-                fn = row.get("file", "").strip()
+                fn = (row.get("file", "") or row.get("recording", "")).strip()
                 if not fn:
                     continue
                 base = fn.rsplit("/", 1)[-1]
                 used_basenames.add(base)
                 d_str, _ = parse_stamp_date(base)
-                _block(dep, d_str)
+                _block(dep or _norm_dep_from_name(base), d_str)
 
-    # Also exclude every file and +-1 day read in T-3086's stretches.csv (even zero-call stretches)
     st_path = repo_root / STRETCHES_CSV
     if not st_path.is_file():
         raise RuntimeError(f"Missing stretches overlap ledger: {st_path}")
@@ -193,29 +214,42 @@ def load_prior_exclusions(repo_root: pathlib.Path) -> tuple[set[str], dict[str, 
             dep = row.get("deployment", "").strip()
             stamp = row.get("file", "").strip()
             if dep and len(stamp) >= 8 and stamp[:8].isdigit():
-                d_str = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}"
+                _block(dep, f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}")
+
+    for rel in PIPAN10_OVERLAP_CSVS:
+        path = repo_root / rel
+        if not path.is_file():
+            raise RuntimeError(f"Missing PIPAN-10 overlap ledger: {path}")
+        with path.open(newline="") as f:
+            for row in csv.DictReader(f):
+                fn = (row.get("file", "") or row.get("name", "") or row.get("recording", "")).strip()
+                if not fn:
+                    continue
+                dep = _norm_dep_from_name(fn)
+                if not dep:
+                    continue
+                d_str, _ = parse_stamp_date(fn)
                 _block(dep, d_str)
 
-    # Exclude exact objects listed in peak-spacing/files.csv (DCLDE 2018 background-noise files)
-    ps_objects: set[str] = set()
-    ps_path = repo_root / PEAK_SPACING_CSV
-    if not ps_path.is_file():
-        raise RuntimeError(f"Missing peak-spacing overlap ledger: {ps_path}")
-    with ps_path.open(newline="") as f:
-        for row in csv.DictReader(f):
-            obj = row.get("object", "").strip()
-            if obj:
-                ps_objects.add(obj)
-                used_basenames.add(obj.rsplit("/", 1)[-1])
-    return used_basenames, blocked_dates, ps_objects
+    for rel in BACKGROUND_FILES_CSVS:
+        path = repo_root / rel
+        if not path.is_file():
+            raise RuntimeError(f"Missing background-files overlap ledger: {path}")
+        with path.open(newline="") as f:
+            for row in csv.DictReader(f):
+                obj = row.get("object", "").strip()
+                if obj:
+                    bg_objects.add(obj)
+                    used_basenames.add(obj.rsplit("/", 1)[-1])
+    return used_basenames, blocked_dates, bg_objects
 
 
 def build(out_path: pathlib.Path, repo_root: pathlib.Path) -> None:
-    used_basenames, blocked_dates, ps_objects = load_prior_exclusions(repo_root)
+    used_basenames, blocked_dates, bg_objects = load_prior_exclusions(repo_root)
     rows: list[dict] = []
 
-    def add_pipan(stratum: str, dep: str, dep_prefix: str, cap: int, exclude_dates: bool) -> None:
-        z_h, h_bot, src = fetch_depth_meta(dep_prefix)
+    def add_pipan(stratum: str, dep: str, dep_prefix: str, cap: int) -> None:
+        z_h, h_bot, src = fetch_depth_meta(dep_prefix, dep)
         flacs = [it for it in list_objects(dep_prefix + "audio/") if it["name"].endswith(".flac")]
         flacs.sort(key=lambda it: it["name"])
         kept = []
@@ -223,7 +257,6 @@ def build(out_path: pathlib.Path, repo_root: pathlib.Path) -> None:
         skipped_overlap = 0
         for it in flacs:
             base = it["name"].rsplit("/", 1)[-1]
-            # Known bad Palmyra_NS_07 timestamps (SOURCES.md)
             if "Palmyra_NS_07_000101_" in base:
                 skipped_bad_ts += 1
                 continue
@@ -231,96 +264,66 @@ def build(out_path: pathlib.Path, repo_root: pathlib.Path) -> None:
             if d_str.startswith("2000-01-01"):
                 skipped_bad_ts += 1
                 continue
-            if stratum == "A" and base in used_basenames:
-                raise RuntimeError(f"Stratum A overlap violation: {base}")
-            if exclude_dates and (base in used_basenames or d_str in blocked_dates.get(dep, set())):
+            if base in used_basenames or d_str in blocked_dates.get(dep, set()):
                 skipped_overlap += 1
                 continue
             kept.append((it, base, d_str, wk))
         chosen = evenly_spaced(kept, cap)
         print(
-            f"[Stratum {stratum}] {dep:16s} z_h={z_h:6.1f} h_bot={h_bot:4.1f} "
-            f"total={len(flacs):5d} bad_ts={skipped_bad_ts} excl_overlap={skipped_overlap:3d} selected={len(chosen):3d}",
+            f"[Stratum {stratum}] {dep:16s} z_h={z_h:6.1f} h_bot={h_bot:4.1f} ({src}) "
+            f"total={len(flacs):5d} bad_ts={skipped_bad_ts} excl_overlap={skipped_overlap:4d} selected={len(chosen):3d}",
             flush=True,
         )
         for it, base, d_str, wk in chosen:
             rows.append({
-                "stratum": stratum,
-                "basin": "Pacific",
-                "deployment": dep,
-                "z_h_m": f"{z_h:.1f}",
-                "h_bot_m": f"{h_bot:.1f}",
-                "iso_week": wk,
-                "date_utc": d_str,
-                "file_name": base,
-                "gcs_object": it["name"],
-                "size_bytes": str(int(it["size"])),
-                "gcs_md5": it["md5Hash"],
-                "h_bot_source": src,
+                "stratum": stratum, "basin": "Pacific", "deployment": dep,
+                "z_h_m": f"{z_h:.1f}", "h_bot_m": f"{h_bot:.1f}", "iso_week": wk, "date_utc": d_str,
+                "file_name": base, "gcs_object": it["name"], "size_bytes": str(int(it["size"])),
+                "gcs_md5": it["md5Hash"], "h_bot_source": src,
             })
 
     for dep, pref, cap in STRATUM_A_PIPAN:
-        if dep in blocked_dates:
-            raise RuntimeError(f"Stratum A deployment {dep} appears in prior-study ledger!")
-        add_pipan("A", dep, pref, cap, exclude_dates=False)
+        add_pipan("A", dep, pref, cap)
 
     all_dclde = list_prefixes("dclde/2018/audio/")
     for dep, basin, match_pref, cap, def_h_bot in STRATUM_A_DCLDE:
         folders = sorted(p for p in all_dclde if p.startswith(match_pref) and p.endswith("_hf/"))
         if not folders:
             raise RuntimeError(f"No DCLDE HF folders matching {match_pref}")
-        z_h, h_bot, src = fetch_depth_meta(folders[0], default_h_bot=def_h_bot)
+        z_h, h_bot, src = fetch_depth_meta(folders[0], dep, default_h_bot=def_h_bot)
         flacs_all = []
         for fld in folders:
             flacs_all.extend(it for it in list_objects(fld + "audio/") if it["name"].endswith(".flac"))
-        flacs = [it for it in flacs_all if it["name"] not in ps_objects and it["name"].rsplit("/", 1)[-1] not in used_basenames]
+        flacs = [it for it in flacs_all if it["name"] not in bg_objects and it["name"].rsplit("/", 1)[-1] not in used_basenames]
         flacs.sort(key=lambda it: it["name"])
         chosen = evenly_spaced(flacs, cap)
         print(
             f"[Stratum A] {dep:16s} z_h={z_h:6.1f} h_bot={h_bot:4.1f} ({src}) "
-            f"folders={len(folders)} total={len(flacs_all):5d} excl_ps={len(flacs_all)-len(flacs):2d} selected={len(chosen):3d}",
+            f"folders={len(folders)} total={len(flacs_all):5d} excl_bg={len(flacs_all)-len(flacs):2d} selected={len(chosen):3d}",
             flush=True,
         )
         for it in chosen:
             base = it["name"].rsplit("/", 1)[-1]
-            if base in used_basenames:
-                raise RuntimeError(f"Stratum A DCLDE overlap violation: {base}")
             d_str, wk = parse_stamp_date(base)
             rows.append({
-                "stratum": "A",
-                "basin": basin,
-                "deployment": dep,
-                "z_h_m": f"{z_h:.1f}",
-                "h_bot_m": f"{h_bot:.1f}",
-                "iso_week": wk,
-                "date_utc": d_str,
-                "file_name": base,
-                "gcs_object": it["name"],
-                "size_bytes": str(int(it["size"])),
-                "gcs_md5": it["md5Hash"],
-                "h_bot_source": src,
+                "stratum": "A", "basin": basin, "deployment": dep,
+                "z_h_m": f"{z_h:.1f}", "h_bot_m": f"{h_bot:.1f}", "iso_week": wk, "date_utc": d_str,
+                "file_name": base, "gcs_object": it["name"], "size_bytes": str(int(it["size"])),
+                "gcs_md5": it["md5Hash"], "h_bot_source": src,
             })
 
     for dep, pref, cap in STRATUM_B_PIPAN:
-        add_pipan("B", dep, pref, cap, exclude_dates=True)
+        add_pipan("B", dep, pref, cap)
 
     for dep, obj, z_h, h_bot in STRATUM_C_FILES:
         meta = get_json(BUCKET_API + "/" + urllib.parse.quote(obj, safe=""))
         base = obj.rsplit("/", 1)[-1]
         d_str, wk = parse_stamp_date(base)
         rows.append({
-            "stratum": "C",
-            "basin": "Pacific",
-            "deployment": dep,
-            "z_h_m": f"{z_h:.1f}",
-            "h_bot_m": f"{h_bot:.1f}",
-            "iso_week": wk,
-            "date_utc": d_str,
-            "file_name": base,
-            "gcs_object": obj,
-            "size_bytes": str(int(meta["size"])),
-            "gcs_md5": meta["md5Hash"],
-            "h_bot_source": "metadata_json_t2994",
+            "stratum": "C", "basin": "Pacific", "deployment": dep,
+            "z_h_m": f"{z_h:.1f}", "h_bot_m": f"{h_bot:.1f}", "iso_week": wk, "date_utc": d_str,
+            "file_name": base, "gcs_object": obj, "size_bytes": str(int(meta["size"])),
+            "gcs_md5": meta["md5Hash"], "h_bot_source": "phrb_dual_10_14.5m",
         })
 
     out_path.parent.mkdir(parents=True, exist_ok=True)

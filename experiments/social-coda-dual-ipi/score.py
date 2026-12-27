@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Score T04 (Track B.2) outputs using direct-path-only cohort selection, four mutually exclusive
-echo outcomes, PR #3794 moving-bottom G(d,R,r) exclusion (dual h_bot in {10,20} m for DCLDE),
-week-aware permutation p-value, encounter/date/deployment breakdowns, alt/s9 sensitivities,
-quiet-window noise controls, @crimeacs q>=1.5 audit, and Stratum C T-2994 exchange comparisons.
+"""Score T04 (Track B.2) outputs using direct-path-only cohort selection, five mutually exclusive
+echo outcomes, PR #3794 moving-bottom G(d,R,r) exclusion (dual h_bot for DCLDE {10,20} m and
+PHR B {10,14.5} m), week-aware permutation p-value, encounter/date/deployment breakdowns,
+alt/s9 sensitivities, non-vacuous quiet-window noise controls, @crimeacs q>=1.5 audit, and
+Stratum C T-2994 exchange comparisons.
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ from datetime import datetime, timezone
 
 Q_PRIMARY = 2.0
 Q_DIRECT_AUDIT = 1.5
+MIN_CUTS = 8
 MATCH_TOL_MS = 0.15
 LOW_CUT_MS = 3.74
 EDGE_LO_MS = 2.24
@@ -99,25 +101,38 @@ def _t3794_at_height(row: dict, h_bot: float, stress: bool = False) -> dict:
     return {"abstain": False, "median": med_rej, "range": both_rej, "union_same_half": both_rej or (same_sum > budget + EPS)}
 
 
-def t3794_verdict(row: dict, h_bot_override: float | None = None, stress: bool = False) -> dict:
-    """For non-metadata_json rows (e.g. DCLDE 2018), require exclusion at BOTH h_bot=10 m and h_bot=20 m."""
-    if h_bot_override is not None:
-        return _t3794_at_height(row, float(h_bot_override), stress=stress)
+def _candidate_heights(row: dict) -> list[float]:
     src = row.get("h_bot_source", "metadata_json")
-    if src == "metadata_json":
-        return _t3794_at_height(row, float(row["h_bot_m"]), stress=stress)
-    v10 = _t3794_at_height(row, 10.0, stress=stress)
-    v20 = _t3794_at_height(row, 20.0, stress=stress)
+    if src == "dclde_dual_10_20m":
+        return [10.0, 20.0]
+    if src == "phrb_dual_10_14.5m":
+        return [10.0, 14.5]
+    return [float(row["h_bot_m"])]
+
+
+def _candidate_shifts(row: dict) -> list[float]:
+    z_h = _f(row, "z_h_m")
+    dt_med = _f(row, "dt_med_ms")
+    if z_h is not None and z_h > 0.0 and dt_med is not None:
+        return [(2.0 * h / z_h) * dt_med for h in _candidate_heights(row)]
+    bs = _f(row, "bot_shift_pred_ms")
+    return [bs] if bs is not None else [0.0]
+
+
+def t3794_verdict(row: dict, h_bot_override: float | None = None, stress: bool = False) -> dict:
+    """Require T-3794 exclusion across ALL candidate mooring heights (dual for DCLDE and PHR B)."""
+    heights = [float(h_bot_override)] if h_bot_override is not None else _candidate_heights(row)
+    vs = [_t3794_at_height(row, h, stress=stress) for h in heights]
     return {
-        "abstain": v10["abstain"] or v20["abstain"],
-        "median": v10["median"] and v20["median"],
-        "range": v10["range"] and v20["range"],
-        "union_same_half": v10["union_same_half"] and v20["union_same_half"],
+        "abstain": any(v["abstain"] for v in vs),
+        "median": all(v["median"] for v in vs),
+        "range": all(v["range"] for v in vs),
+        "union_same_half": all(v["union_same_half"] for v in vs),
     }
 
 
 def echo_outcome(row: dict, d1: float, d2: float) -> str:
-    """Mutually exclusive echo outcome for a track already selected on direct path (D1, D2)."""
+    """Five mutually exclusive echo outcomes for a track already selected on direct path (D1, D2)."""
     e1, e2 = _f(row, "e1_ipi_ms"), _f(row, "e2_ipi_ms")
     qe1, qe2 = _f(row, "e1_q") or 0.0, _f(row, "e2_q") or 0.0
     c1 = e1 is not None and qe1 >= Q_PRIMARY and _non_edge([e1])
@@ -126,19 +141,22 @@ def echo_outcome(row: dict, d1: float, d2: float) -> str:
         all4 = [d1, d2, float(e1), float(e2)]
         if max(all4) - min(all4) <= MATCH_TOL_MS:
             return "matched_4h"
-    bs = _f(row, "bot_shift_pred_ms") or 0.0
-    if c1 and abs(float(e1) - (d1 + bs)) <= SEABED_SHIFT_TOL_MS and abs(float(e1) - d1) > MATCH_TOL_MS:
+    cand_shifts = _candidate_shifts(row)
+    if c1 and abs(float(e1) - d1) > MATCH_TOL_MS and any(abs(float(e1) - (d1 + bs)) <= SEABED_SHIFT_TOL_MS for bs in cand_shifts):
         return "shifted_seabed"
-    if c2 and abs(float(e2) - (d2 + bs)) <= SEABED_SHIFT_TOL_MS and abs(float(e2) - d2) > MATCH_TOL_MS:
+    if c2 and abs(float(e2) - d2) > MATCH_TOL_MS and any(abs(float(e2) - (d2 + bs)) <= SEABED_SHIFT_TOL_MS for bs in cand_shifts):
         return "shifted_seabed"
     sh1, sh2 = _f(row, "e1_shift_d1_q") or 0.0, _f(row, "e2_shift_d2_q") or 0.0
-    if bs > SEABED_SHIFT_TOL_MS:
-        if c1 and abs(float(e1) - d1) > MATCH_TOL_MS and sh1 >= Q_PRIMARY:
+    if any(bs > SEABED_SHIFT_TOL_MS for bs in cand_shifts):
+        if sh1 >= Q_PRIMARY and (e1 is None or abs(float(e1) - d1) > MATCH_TOL_MS):
             return "shifted_seabed"
-        if c2 and abs(float(e2) - d2) > MATCH_TOL_MS and sh2 >= Q_PRIMARY:
+        if sh2 >= Q_PRIMARY and (e2 is None or abs(float(e2) - d2) > MATCH_TOL_MS):
             return "shifted_seabed"
     if c1 or c2:
-        return "disagreed_other"
+        vals = [d1, d2] + ([float(e1)] if c1 else []) + ([float(e2)] if c2 else [])
+        if max(vals) - min(vals) > MATCH_TOL_MS:
+            return "disagreed_other"
+        return "partial_agree"
     return "echo_unclear"
 
 
@@ -196,7 +214,7 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
     n_dir = len(cohort)
     oc = Counter(out for _, _, _, out in cohort)
     matched = [(r, d1, d2) for r, d1, d2, out in cohort if out == "matched_4h"]
-    e_clear = [(r, d1, d2, out) for r, d1, d2, out in cohort if out != "echo_unclear"]
+    e_clear = [(r, d1, d2, out) for r, d1, d2, out in cohort if out not in ("echo_unclear", "partial_agree")]
     n_matched = len(matched)
     n_e_clear = len(e_clear)
     rate_e = (n_matched / float(n_e_clear)) if n_e_clear else 0.0
@@ -295,6 +313,7 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
         "matched_4h": n_matched,
         "shifted_seabed": oc["shifted_seabed"],
         "disagreed_other": oc["disagreed_other"],
+        "partial_agree": oc["partial_agree"],
         "echo_unclear": oc["echo_unclear"],
         "rate_among_e_clear": round(rate_e, 6),
         "rate_among_all_direct": round(rate_all, 6),
@@ -325,8 +344,11 @@ def summarize_group(rows: list[dict], low_only: bool) -> dict:
 
 
 def noise_control_summary(rows: list[dict]) -> dict:
-    clear_4h = match_4h = low_match_4h = 0
+    tested_4h = clear_4h = match_4h = low_match_4h = 0
     for r in rows:
+        ns = [int(float(r.get(f"noise_{k}_n") or 0)) for k in ("d1", "d2", "e1", "e2")]
+        if min(ns) >= MIN_CUTS:
+            tested_4h += 1
         vals = [_f(r, f"noise_{k}_ms") for k in ("d1", "d2", "e1", "e2")]
         qs = [_f(r, f"noise_{k}_q") or 0.0 for k in ("d1", "d2", "e1", "e2")]
         if any(v is None for v in vals) or min(qs) < Q_PRIMARY:
@@ -339,7 +361,7 @@ def noise_control_summary(rows: list[dict]) -> dict:
             match_4h += 1
             if max(fvals) < LOW_CUT_MS:
                 low_match_4h += 1
-    return {"clear_4h": clear_4h, "match_4h": match_4h, "low_match_4h": low_match_4h}
+    return {"tested_4h": tested_4h, "clear_4h": clear_4h, "match_4h": match_4h, "low_match_4h": low_match_4h}
 
 
 def direct_only_audit(rows: list[dict]) -> dict:
@@ -353,13 +375,13 @@ def direct_only_audit(rows: list[dict]) -> dict:
             continue
         pairs += 1
         d_mid = 0.5 * (d1 + d2)
-        bs = _f(r, "bot_shift_pred_ms") or 0.0
+        cand_shifts = _candidate_shifts(r)
         clr = [(float(v), _f(r, f"{k}_q") or 0.0) for k in ("e1", "e2") if (v := _f(r, f"{k}_ipi_ms")) is not None and (_f(r, f"{k}_q") or 0.0) >= Q_DIRECT_AUDIT]
         if clr:
             echo_clear += 1
             if any(abs(v - d_mid) <= MATCH_TOL_MS for v, _ in clr):
                 echo_agrees += 1
-            elif any(abs(v - (d_mid + bs)) <= SEABED_SHIFT_TOL_MS for v, _ in clr):
+            elif any(abs(v - (d_mid + bs)) <= SEABED_SHIFT_TOL_MS for v, _ in clr for bs in cand_shifts):
                 echo_shifted += 1
     return {"direct_low_pairs": pairs, "with_clear_echo": echo_clear, "echo_agrees": echo_agrees, "echo_shifted": echo_shifted}
 
@@ -373,7 +395,11 @@ def decide_verdict(stats: dict, noise: dict) -> str:
     t_frac = (stats["t3794_nom_union_excl"] / float(m)) if m > 0 else 0.0
     if rate < 0.50 or stats["shifted_seabed"] > m or (m > 0 and t_frac < 0.50):
         return "REFUTED"
-    noise_ok = noise["low_match_4h"] == 0 and (noise["clear_4h"] == 0 or noise["match_4h"] / float(noise["clear_4h"]) <= 0.05)
+    noise_ok = (
+        noise["tested_4h"] >= max(1, m // 2)
+        and noise["low_match_4h"] == 0
+        and (noise["clear_4h"] == 0 or noise["match_4h"] / float(noise["clear_4h"]) <= 0.05)
+    )
     decoy_ok = stats["decoy_n"] > 0 and stats["excess_pp"] is not None and stats["excess_pp"] >= 25.0 and stats["perm_p"] is not None and stats["perm_p"] <= 0.01
     if stats["n_deployments"] >= 2 and rate >= 0.75 and decoy_ok and stats["shifted_seabed"] == 0 and m > 0 and t_frac >= 0.75 and noise_ok:
         return "CONFIRMED"
@@ -430,6 +456,7 @@ def score_files(tracks_path: pathlib.Path, bridge_path: pathlib.Path | None = No
     noise_ab = noise_control_summary(sab_soc)
     return {
         "n_tracks_total": len(tracks),
+        "processed_checked": bool(proc_path and proc_path.is_file()),
         "n_stage_b_errors": n_b_err,
         "n_stratum_c_errors": n_c_err,
         "class_counts": out_classes,

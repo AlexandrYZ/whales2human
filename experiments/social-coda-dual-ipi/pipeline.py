@@ -54,7 +54,7 @@ ANCHOR_MIN_SNR_DB = 12.0
 CLICK_MIN_DIST_S = 0.024
 BURST_SNR_DB = 11.0
 BURST_DIST_S = 0.008
-BURST_MAX_GAP_S = 0.020
+BURST_MAX_GAP_S = 0.016
 BURST_MIN_RUN = 5
 BURST_MASK_HALF_S = 0.30
 
@@ -134,8 +134,8 @@ TRACK_FIELDS = [
     "e1_alt_ms", "e1_alt_q", "e2_alt_ms", "e2_alt_q",
     "d1_s9_ms", "d1_s9_q", "d2_s9_ms", "d2_s9_q",
     "e1_s9_ms", "e1_s9_q", "e2_s9_ms", "e2_s9_q",
-    "noise_d1_ms", "noise_d1_q", "noise_d2_ms", "noise_d2_q",
-    "noise_e1_ms", "noise_e1_q", "noise_e2_ms", "noise_e2_q",
+    "noise_d1_n", "noise_d1_ms", "noise_d1_q", "noise_d2_n", "noise_d2_ms", "noise_d2_q",
+    "noise_e1_n", "noise_e1_ms", "noise_e1_q", "noise_e2_n", "noise_e2_ms", "noise_e2_q",
 ]
 
 BRIDGE_FIELDS = [
@@ -603,6 +603,14 @@ def pick_clean_noise_times(times_s: np.ndarray, all_clicks_s: np.ndarray, seg_du
     return np.asarray(out, dtype=np.float64)
 
 
+def candidate_heights(h_bot: float, h_bot_source: str) -> list[float]:
+    if h_bot_source == "dclde_dual_10_20m":
+        return [10.0, 20.0]
+    if h_bot_source == "phrb_dual_10_14.5m":
+        return [10.0, 14.5]
+    return [float(h_bot)]
+
+
 def coherent_cepstrum(
     times_s: np.ndarray,
     x_seg: np.ndarray,
@@ -610,7 +618,7 @@ def coherent_cepstrum(
     band_hz: tuple[float, float] = IPI_BAND_PRIMARY,
     post_s: float = CUT_POST_S,
     min_cuts: int = MIN_CLEAN_CUTS,
-    probe_lag_ms: float | None = None,
+    probe_lag_ms: float | list[float] | None = None,
 ) -> tuple[float, float, float, float, int]:
     """Return (ipi_ms, qual, p2_ratio, probe_q_at_shift, n_cuts)."""
     taper, nfft, band, lag, wave, n_pre, n_post = _get_cep_tables(sr, band_hz[0], band_hz[1], post_s)
@@ -652,13 +660,22 @@ def coherent_cepstrum(
     p2_ratio = float(q_curve[p2_mask].max() / q_med) if (2.0 * ipi <= 20.0 and np.any(p2_mask)) else float("nan")
 
     probe_q = float("nan")
-    if probe_lag_ms is not None and math.isfinite(probe_lag_ms) and probe_lag_ms <= 20.0 and abs(probe_lag_ms - ipi) > IPI_EXCL_MS:
-        pm = np.abs(lag - probe_lag_ms) <= BOT_SHIFT_TOL_MS
-        if np.any(pm):
-            # Exclude both the probe lag and the echo's own primary peak from rival floor
-            p_far = (np.abs(lag - probe_lag_ms) > IPI_EXCL_MS) & (np.abs(lag - ipi) > IPI_EXCL_MS)
-            p_floor = max(float(q_curve[in_r & p_far].max()) if np.any(in_r & p_far) else 1.0, 3.0)
-            probe_q = float(q_curve[pm].max() / p_floor)
+    if probe_lag_ms is not None:
+        pl_list = probe_lag_ms if isinstance(probe_lag_ms, list) else [probe_lag_ms]
+        best_pq = -1.0
+        for pl in pl_list:
+            if not (math.isfinite(pl) and pl <= 20.0):
+                continue
+            pm = np.abs(lag - pl) <= BOT_SHIFT_TOL_MS
+            if np.any(pm):
+                # Exclude the full +-BOT_SHIFT_TOL_MS probe window and +-IPI_EXCL_MS around primary ipi
+                p_far = (np.abs(lag - pl) > BOT_SHIFT_TOL_MS) & (np.abs(lag - ipi) > IPI_EXCL_MS)
+                p_floor = max(float(q_curve[in_r & p_far].max()) if np.any(in_r & p_far) else 1.0, 3.0)
+                pq = float(q_curve[pm].max() / p_floor)
+                if pq > best_pq:
+                    best_pq = pq
+        if best_pq >= 0.0:
+            probe_q = best_pq
     return ipi, qual, p2_ratio, probe_q, len(cuts)
 
 
@@ -678,14 +695,16 @@ def analyze_block(x: np.ndarray, sr: int, z_h: float, h_bot: float, meta: dict, 
         td2 = t[di[nh:]]
         te1 = t[ei[:nh]]
         te2 = t[ei[nh:]]
-        bot_shift = (2.0 * h_bot / z_h) * tr["dt_med_ms"]
+        cand_hs = candidate_heights(h_bot, meta.get("h_bot_source", "metadata_json"))
+        cand_shifts = [(2.0 * ch / z_h) * tr["dt_med_ms"] for ch in cand_hs]
+        bot_shift = max(cand_shifts)
 
         d1_i, d1_q, d1_p2, _, d1_n = coherent_cepstrum(td1, x, sr)
         d2_i, d2_q, d2_p2, _, d2_n = coherent_cepstrum(td2, x, sr)
-        p1 = d1_i + bot_shift if math.isfinite(d1_i) else None
-        p2 = d2_i + bot_shift if math.isfinite(d2_i) else None
-        e1_i, e1_q, e1_p2, e1_shq, e1_n = coherent_cepstrum(te1, x, sr, probe_lag_ms=p1)
-        e2_i, e2_q, e2_p2, e2_shq, e2_n = coherent_cepstrum(te2, x, sr, probe_lag_ms=p2)
+        p1 = [d1_i + bs for bs in cand_shifts if bs > BOT_SHIFT_TOL_MS] if math.isfinite(d1_i) else None
+        p2 = [d2_i + bs for bs in cand_shifts if bs > BOT_SHIFT_TOL_MS] if math.isfinite(d2_i) else None
+        e1_i, e1_q, e1_p2, e1_shq, e1_n = coherent_cepstrum(te1, x, sr, probe_lag_ms=p1 or None)
+        e2_i, e2_q, e2_p2, e2_shq, e2_n = coherent_cepstrum(te2, x, sr, probe_lag_ms=p2 or None)
 
         d1_ai, d1_aq, _, _, _ = coherent_cepstrum(td1, x, sr, IPI_BAND_ALT)
         d2_ai, d2_aq, _, _, _ = coherent_cepstrum(td2, x, sr, IPI_BAND_ALT)
@@ -697,10 +716,10 @@ def analyze_block(x: np.ndarray, sr: int, z_h: float, h_bot: float, meta: dict, 
         e1_si, e1_sq, _, _, _ = coherent_cepstrum(te1, x, sr, IPI_BAND_PRIMARY, CUT_POST_SHORT_S)
         e2_si, e2_sq, _, _, _ = coherent_cepstrum(te2, x, sr, IPI_BAND_PRIMARY, CUT_POST_SHORT_S)
 
-        nd1_i, nd1_q, _, _, _ = coherent_cepstrum(pick_clean_noise_times(td1, t, dur_s), x, sr)
-        nd2_i, nd2_q, _, _, _ = coherent_cepstrum(pick_clean_noise_times(td2, t, dur_s), x, sr)
-        ne1_i, ne1_q, _, _, _ = coherent_cepstrum(pick_clean_noise_times(te1, t, dur_s), x, sr)
-        ne2_i, ne2_q, _, _, _ = coherent_cepstrum(pick_clean_noise_times(te2, t, dur_s), x, sr)
+        nd1_i, nd1_q, _, _, nd1_n = coherent_cepstrum(pick_clean_noise_times(td1, t, dur_s), x, sr)
+        nd2_i, nd2_q, _, _, nd2_n = coherent_cepstrum(pick_clean_noise_times(td2, t, dur_s), x, sr)
+        ne1_i, ne1_q, _, _, ne1_n = coherent_cepstrum(pick_clean_noise_times(te1, t, dur_s), x, sr)
+        ne2_i, ne2_q, _, _, ne2_n = coherent_cepstrum(pick_clean_noise_times(te2, t, dur_s), x, sr)
 
         rows.append({
             **meta,
@@ -733,10 +752,10 @@ def analyze_block(x: np.ndarray, sr: int, z_h: float, h_bot: float, meta: dict, 
             "d2_s9_ms": _fmt(d2_si), "d2_s9_q": _fmt(d2_sq),
             "e1_s9_ms": _fmt(e1_si), "e1_s9_q": _fmt(e1_sq),
             "e2_s9_ms": _fmt(e2_si), "e2_s9_q": _fmt(e2_sq),
-            "noise_d1_ms": _fmt(nd1_i), "noise_d1_q": _fmt(nd1_q),
-            "noise_d2_ms": _fmt(nd2_i), "noise_d2_q": _fmt(nd2_q),
-            "noise_e1_ms": _fmt(ne1_i), "noise_e1_q": _fmt(ne1_q),
-            "noise_e2_ms": _fmt(ne2_i), "noise_e2_q": _fmt(ne2_q),
+            "noise_d1_n": nd1_n, "noise_d1_ms": _fmt(nd1_i), "noise_d1_q": _fmt(nd1_q),
+            "noise_d2_n": nd2_n, "noise_d2_ms": _fmt(nd2_i), "noise_d2_q": _fmt(nd2_q),
+            "noise_e1_n": ne1_n, "noise_e1_ms": _fmt(ne1_i), "noise_e1_q": _fmt(ne1_q),
+            "noise_e2_n": ne2_n, "noise_e2_ms": _fmt(ne2_i), "noise_e2_q": _fmt(ne2_q),
         })
     return rows
 
@@ -786,10 +805,12 @@ def extract_bridge_calls(flac_path: pathlib.Path, sha256_hex: str, z_h: float, h
                 used_e.add(j)
         td_c = np.asarray(td_p, dtype=np.float64)
         te_c = np.asarray(te_p, dtype=np.float64)
-        bot_shift = (2.0 * h_bot / z_h) * echo_ms
+        cand_hs = sorted({10.0, float(h_bot)})
+        cand_shifts = [(2.0 * ch / z_h) * echo_ms for ch in cand_hs]
+        bot_shift = max(cand_shifts)
         di, dq, dp2, _, nd = coherent_cepstrum(td_c, x, int(sr_r), min_cuts=MIN_CLEAN_CUTS_BRIDGE)
-        probe = di + bot_shift if math.isfinite(di) else None
-        ei, eq, ep2, eshq, ne = coherent_cepstrum(te_c, x, int(sr_r), min_cuts=MIN_CLEAN_CUTS_BRIDGE, probe_lag_ms=probe)
+        probe = [di + bs for bs in cand_shifts if bs > BOT_SHIFT_TOL_MS] if math.isfinite(di) else None
+        ei, eq, ep2, eshq, ne = coherent_cepstrum(te_c, x, int(sr_r), min_cuts=MIN_CLEAN_CUTS_BRIDGE, probe_lag_ms=probe or None)
         dsi, dsq, _, _, _ = coherent_cepstrum(td_c, x, int(sr_r), IPI_BAND_PRIMARY, CUT_POST_SHORT_S, MIN_CLEAN_CUTS_BRIDGE)
         esi, esq, _, _, _ = coherent_cepstrum(te_c, x, int(sr_r), IPI_BAND_PRIMARY, CUT_POST_SHORT_S, MIN_CLEAN_CUTS_BRIDGE)
         out.append({
