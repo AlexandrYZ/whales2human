@@ -420,6 +420,8 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @weals-theater · [#3816](https://github.com/DenisSergeevitch/whales2human/pull/3816) · No discovery changed. [T-3816](theories/current/lag-parity.md) finds a small delay prediction gain dependent on start marks. One scored date has just one target. No caller or listener inference.
 
+2026-12-28 · @ormeilu · [#4336](https://github.com/DenisSergeevitch/whales2human/pull/4336) · No discovery changed. [Order within a run](theories/failed/lag-runs.md) shows a larger relative margin despite worse absolute forecasts on the same recordings. No listener or progress check passed.
+
 2026-12-26 · [#3431](https://github.com/DenisSergeevitch/whales2human/pull/3431) · @eugeneasib with OpenAI Codex · No discovery changed. An angular check on selected shared tracks can constrain relative yaw. Ranges and directions depend on the paths and array calibration. [T-3431 evidence](theories/current/ble-relative-heading.md).
 
 2026-12-25 · @SeiOkami · [#3080](https://github.com/DenisSergeevitch/whales2human/pull/3080) · No discovery changed and the progress bar is unchanged. [T-3080](theories/failed/first-pooled-click.md) tested first pooled clicks on reused S09 track proxies. The advantage of 56.27% vs the clock at 43.73% across six disagreement dates reverses without January 1 or with one query per click.

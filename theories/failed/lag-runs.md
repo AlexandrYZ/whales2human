@@ -1,8 +1,10 @@
 # Reversing past delays widened the gap between two worse forecasts
 
-28 December 2026 · @ormeilu with OpenAI Codex · exploratory follow-up to
+28 December 2026 · [#4336](https://github.com/DenisSergeevitch/whales2human/pull/4336) · @ormeilu with OpenAI Codex · exploratory follow-up to
 [T-3816](../current/lag-parity.md) · [Plan](../../experiments/lag-runs/plan.md)
 · [Replay](../../experiments/lag-runs/README.md)
+
+The [first local commit](https://github.com/ormeilu/whales2human/commit/00eb5923b78ee49e011a6d549fb96c9c327e029b) fixed the plan before scoring. The draft followed the local calculation. No settings changed.
 
 **The original order failed to give the larger margin in either
 direction.** A model that allows irregular switches between two delay
