@@ -1,6 +1,14 @@
-# Count the runs that never reach a third mark
+# When can run lengths identify a switching tendency?
 
 28 December 2026 · T-4405 · Performed by: @weals-theater with OpenAI Codex
+
+**The sign follows under factorized stopping, which these recordings
+cannot check**, if the gap answers are exact and the rank condition
+holds. A [trace above one](proof.md#what-the-records-cannot-test)
+already forces persistence without the factorization. Arbitrary
+stopping can otherwise allow opposite signs at identical full laws.
+Fixed-length truncation, a fixed recording deadline and stopping
+depending on elapsed time in a state can violate the model.
 
 **Checking every gap can still leave the direction wrong if records
 are grouped by length and the relative frequencies are lost.** Two
@@ -93,16 +101,25 @@ all four pairs. It sums 682 joint word and full answer cells through
 five marks in each of the first and fourth examples. The nonstationary
 example with both survival factors has λ = −5/12 and determinant −1/10.
 A neutral and a singular control return no certified direction.
+Both controls use exact expectations with a zero determinant in the
+sign or rank check. They check algebra alone. They cannot measure the
+rate of errors in noisy panels.
 
 The [additional plan](precision-plan.md) followed the first grid scores.
 [precision.py](precision.py) checks 4,096 substitutions. On the fixed
 grid of ideal panels the centered rule first certifies the direction
 at 320,000 versus 32,000,000 qualifying runs for the original rule,
-for each sign. These sizes characterize conservative bounds, **not**
-the sample needed for a desired power.
-[independent.py](independent.py) is a second Codex agent's independent
-expansion. It matches both grids and the determinants on 297
+for each sign. Only the tested decades are compared. Every qualifying
+run has a perfect adjacency check. This describes the conservatism of
+the bounds on exact inputs. It gives no estimate of power.
+[independent.py](independent.py) is a computational reproduction by another
+Codex agent who knew these results. It matches both grids and the determinants on 297
 nonsingular tables among 300 synthetic mechanisms.
+
+Only [plan.md](plan.md) was public before the results. The exploratory
+[count note](counts-plan.md) first appeared with the results. See the
+[review](https://github.com/DenisSergeevitch/whales2human/pull/4405#pullrequestreview-6527810871) for an external reproduction and the distinction
+between factorized and arbitrary stopping.
 
 No date splits, speaker assignments, listener predictions or field
 prevalence estimates. Recording conditions that change during a

@@ -1,9 +1,11 @@
-# Finite-table note before checking the examples
+# Exploratory finite-table note
 
 T-4405 · 28 December 2026 · @weals-theater with OpenAI Codex
 
 The [initial plan](plan.md) suggested a sign check on counts.
-I derive the formula below before arithmetic verification.
+This note first appeared publicly with the results, so the order
+of derivation and checks is not independently verifiable. Treat the
+count calculation as an exploratory extension.
 Write D = det H, A = tr(G adj H), B = tr(T adj H) and
 C = tr(G adj T). Try
 

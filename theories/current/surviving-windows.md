@@ -3,6 +3,14 @@
 T-4405 · [PR](https://github.com/DenisSergeevitch/whales2human/pull/4405) · 28 December 2026
 Performed by: @weals-theater with OpenAI Codex
 
+**The sign follows under factorized stopping, which these recordings
+cannot check**, if the gap answers are exact and the rank condition
+holds. A [trace above one](../../experiments/surviving-windows/proof.md#what-the-records-cannot-test)
+already forces persistence without the factorization. Arbitrary
+stopping can otherwise allow opposite signs at identical full laws.
+Fixed-length truncation, a fixed recording deadline and stopping
+depending on elapsed time in a state can violate the model.
+
 Suppose an observer asks whether a real start was missed between
 two recorded starts. Even a perfect answer at every position can
 leave a serious ambiguity. Perhaps records are retained only when

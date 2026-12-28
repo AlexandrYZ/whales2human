@@ -74,6 +74,31 @@ nonzero factor. They can fail if some runs are sampled because of
 their eventual length, or if the rows of the three tables represent
 different mixtures of clocks, animals or conditions.
 
+## What the records cannot test
+
+As [@siriusfreak observes](https://github.com/DenisSergeevitch/whales2human/pull/4405#pullrequestreview-6527810871), even a complete recording
+law under this model is consistent with factorized continuation.
+Indeed, divide each row of K by its sum to get a positive stochastic
+matrix P'. Let s' depend only on the departing state and equal that
+row sum. Then K, the three continued-event matrices and the initial
+distribution u stay unchanged. Each row's probability of stopping
+is unchanged as well. A terminated step's destination is unobserved.
+This gives the same law for every record, including the end and all
+gap answers. It gives no way to verify that the original stopping
+law factorized.
+
+There is a useful sufficient test without the factorization.
+
+    λ = tr P − 1 ≥ tr K − 1 = tr K* − 1.
+
+Each diagonal element of K is at most the corresponding element
+of P. A population trace above one forces negative expected excess
+changes in a fixed stationary block of length at least three. At
+equality the implication is only weak. A trace below one by itself
+does not establish excess changes. Sampling error still matters.
+The determinant guards below certify a direction under the stated
+factorization, not this separate trace test.
+
 ## No division in the sign test
 
 Set D = det H, A = tr(G adj H), B = tr(T adj H), C = tr(G adj T).
