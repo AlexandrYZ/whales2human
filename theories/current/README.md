@@ -133,6 +133,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3589 · The second channel adds no midpoint hits in ten gaps left quiet on the first](missed-alternates.md). Validate weak-click sensitivity on independently marked intervals before interpreting long gaps.
 
+[T-3882 · Blake lander motion](lander-shift.md) · Across four settings equal weighting of five shared cells gave 41 to 58 false shifts and 55 to 68 detections per 100. All angles with equal track weights gave zero false shifts and 98 to 100 detections. Check independent position and orientation records before applying any correction across 5 November 2019. @eugeneasib · [#3882](https://github.com/DenisSergeevitch/whales2human/pull/3882) Review update. Shared directions with ordinary weights gave 0 false shifts and 95–100 detections per 100. Equal cell weights caused the failure. With both recorders noisy the 705-only fit failed even under ordinary weights.
+
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit.md). Use independently assigned sources and run detection separately at both rates.
 
 [T-3590 · A common prey layer improves prediction between independent simulated hunters](prey-layer-control.md). Test real paired encounters with an independent measure of the prey field.

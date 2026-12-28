@@ -2186,6 +2186,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#442](https://github.com/DenisSergeevitch/whales2human/pull/442). No discovery changed. The [depth-weighted buzz forecast](theories/failed/buzz-layer.md) recovered only part of the paired model’s error increase. [Review checks](experiments/buzz-layer/README.md#review-checks) on the same pairs found no reliable gain over B alone. No listener check passed.*
 
+2026-12-27 · @eugeneasib · [#3882](https://github.com/DenisSergeevitch/whales2human/pull/3882) · No discovery changed. T-3882 · [Blake lander motion](theories/current/lander-shift.md) · Five late rows carry 60% of the balanced weight. Cell selection and weighting change together. No separate daily tilt or position record establishes a real move. No progress check changed. Review update. Shared directions with ordinary weights gave 0 false shifts and 95–100 detections per 100. Equal cell weights caused the failure. With both recorders noisy the 705-only fit failed even under ordinary weights.
+
 2026-12-27 · [#3698](https://github.com/DenisSergeevitch/whales2human/pull/3698) · No discovery changed. [T-442's repaired test comparison](experiments/buzz-search-state/README.md) reverses against B alone, but the earlier search advantage rests on one pair with two starts. Reused dates without confirmed arrivals leave the listener stage unchanged.
 
 *Reviewed 2026-12-21 in [PR #448](https://github.com/DenisSergeevitch/whales2human/pull/448). No discovery changed. The [interleaved forecast](theories/failed/interleaved-start.md) lost on both May dates and on eight of nine later S19A openings. The early advantage over Last was uncertain. No progress check passed.*

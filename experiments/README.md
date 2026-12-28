@@ -1387,6 +1387,8 @@ Expect both frozen gates `FAIL` on `reused_s63w` and combined evaluation (`Witne
 
 [T-3540 · Which clocks preserve tempo persistence?](tempo-merge/README.md) · [Plan](tempo-merge/plan.md) · Run `python3 -I experiments/tempo-merge/run.py R.csv C.csv PRIVATE_DIR` and `check.py` with the same inputs. See the report for fixed-bin and uncertain-time witnesses.
 
+**T-3882 · Blake lander motion** · @eugeneasib · [#3882](https://github.com/DenisSergeevitch/whales2human/pull/3882) · Across four settings equal weighting of five shared cells gave 41 to 58 false shifts and 55 to 68 detections per 100. All angles with equal track weights gave zero false shifts and 98 to 100 detections. [Report and replay](lander-shift/README.md) · [Plan](lander-shift/plan.md) · [Output](lander-shift/result.txt). Review update. Shared directions with ordinary weights gave 0 false shifts and 95–100 detections per 100. Equal cell weights caused the failure. With both recorders noisy the 705-only fit failed even under ordinary weights.
+
 ## Within-whale dive duration vs. bottom-phase click pace (`S429C`)
 
 [T-2973 result](../theories/failed/s429c-dive-duration-vs-bottom-pace.md) · [Frozen plan](s429c-dive-duration-vs-bottom-pace/plan.md)
