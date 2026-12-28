@@ -4,6 +4,7 @@
 #   Rscript run.R draws DAILY 1 200    those of Hawaii without four other stretches of the same lengths, one line for each draw
 #   Rscript run.R variables DAILY 1 200    after the count: the variables, days averaged and deviance of all seven in the same draws
 #   Rscript run.R recorders DAILY      without the days of days.csv and without each recorder in turn, the five classes with ENSO
+#   Rscript run.R mended DAILY         all 14 from days-mended.csv, without the days nobody labelled. Then the direction off Hawaii, also without Hawaii 10
 # DAILY is the folder with Hawaii_counts_finalData.csv and Manawai_counts_finalData.csv (doi 10.5061/dryad.3n5tb2rq4)
 source("models.R")
 a <- commandArgs(TRUE)
@@ -13,17 +14,17 @@ listed <- function(d) {
   paste(as.integer(gsub("\\D", "", d$dep)), as.Date(d$day - 719529, origin = "1970-01-01")) %in% paste(x$deployment, x$date)
 }
 
-enso <- function(r) { # detections at an ENSO index of -2 over those at +2, the other variables at their means, with 95% interval
+enso <- function(r, end = 2) { # detections at an ENSO index of -end over those at +end, the other variables at their means, with 95% interval
   if (is.null(r) || !any(grepl("enso", rownames(r$table)))) return(NULL)
   at <- as.data.frame(t(colMeans(r$means[, VARS])))[c(1, 1), ]
-  at$enso <- c(-2, 2)
+  at$enso <- c(-end, end)
   x <- predict(r$final, at, type = "lpmatrix")
   x <- x[1, ] - x[2, ]
   exp(sum(x * coef(r$final)) + c(0, -1.96, 1.96) * sqrt(drop(t(x) %*% vcov(r$final) %*% x)))
 }
-line <- function(r) {
-  e <- enso(r)
-  paste0(text(r), if (!is.null(e)) sprintf(" | at ENSO -2 over +2: %.2f (%.2f to %.2f)", e[1], e[2], e[3]))
+line <- function(r, end = 2) {
+  e <- enso(r, end)
+  paste0(text(r), if (!is.null(e)) sprintf(" | at ENSO -%d over +%d: %.2f (%.2f to %.2f)", end, end, e[1], e[2], e[3]))
 }
 
 if (a[1] == "control") {
@@ -36,6 +37,15 @@ if (a[1] == "without") {
   d <- read("Hawaii")
   d <- d[!listed(d), ]
   for (k in names(CLASSES)) cat("Hawaii ", k, ": ", line(suppressWarnings(model(d, CLASSES[[k]]))), "\n", sep = "")
+}
+if (a[1] == "mended") {
+  d <- read.csv("days-mended.csv")
+  d <- d[d$labels == "ok", ]
+  for (site in c("Hawaii", "Manawai")) for (k in names(CLASSES)) cat(site, " ", k, ": ", line(suppressWarnings(model(d[d$site == site, ], CLASSES[[k]]))), "\n", sep = "")
+  for (n in c("all recorders", "without Hawaii 10")) {
+    h <- d[d$site == "Hawaii" & (n == "all recorders" | d$dep != "HAWAII10"), ]
+    for (k in c("Sb", "Gm", "Md", "Zc", "Ko")) cat("Hawaii, ", n, ", ", k, ": ", line(suppressWarnings(model(h, CLASSES[[k]])), 1), "\n", sep = "")
+  }
 }
 if (a[1] == "recorders") {
   d <- read("Hawaii")

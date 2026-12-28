@@ -58,3 +58,17 @@ The 148 days stay out. Each of the 18 recorders is left out in turn, with the sa
 - Otherwise: in part
 
 If it hangs on Hawaii 10, this does not say that La Niña did nothing. It says that one winter at one recorder is all we have of a strong one.
+
+## Third question, added at 17:25 UTC after the second count and before its own
+
+Second count, 17:17 UTC: whichever recorder is left out, ENSO stays in four or five of the five models ([recorders.txt](recorders.txt)). So it does not hang on one recorder.
+
+We then looked at the direction, which was not planned. The paper says that off Hawaii rough-toothed dolphins, pilot whales, Blainville's and Cuvier's beaked whales are heard more when the index is negative. Without Hawaii 10 this held for Blainville's beaked whale and turned round for rough-toothed dolphin and Cuvier's beaked whale. On the way we saw that Hawaii 10 has 16 days with a positive index in the middle of La Niña.
+
+**The index of 16 to 31 December is of another year** ([mend.py](mend.py), [mend.txt](mend.txt)). An ENSO value stands for December and January together, and both files hold it from 16 December to 15 January. In the file for Hawaii these December days have the value of the January before: on 16 December 2010 it is +0.93 instead of −1.83. That is so in all seven Decembers, 105 days. At Manawai ENSO is right, and PDO is that of the December after, in all five Decembers, 80 days. On all other days the files agree with the series of NOAA to 0.12. [days-mended.csv](days-mended.csv) has the right values, taken from the same files.
+
+**What do the 14 models say with the index of the right year, and without the 148 days?** The same steps, nothing else changed.
+
+- **Hawaii:** the rule of the first question. Four or five of the five classes keep ENSO: it stands. Three: in part. Two or fewer: it does not
+- **Manawai:** the paper has PDO in all seven models. Six or seven keep it: it stands. Four or five: in part. Fewer: it does not
+- **The direction off Hawaii** for the four classes, between an index of −1 and +1, once with all recorders and once without Hawaii 10. "More when negative" is shown if the 95% interval of the ratio lies above 1, the opposite if it lies below 1, otherwise it is open. We have seen this with the wrong index, so it is no blind test
