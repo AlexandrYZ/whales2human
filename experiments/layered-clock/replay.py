@@ -104,6 +104,8 @@ def run(parent, cache, out, network=False, detail=False, lean=None, timing_only=
     ]:
         step(name, *paths, out / target)
         same(target, out / target)
+    step("selection", deps, data, wave, out / "selection.json", *(["--verify"] if detail else []))
+    same("selection.json", out / "selection.json")
     if detail:
         step("check_audio", deps, data, wave)
         step("check_angle", deps, data, wave)
