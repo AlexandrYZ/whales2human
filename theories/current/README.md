@@ -434,6 +434,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4241 · A faster control grid cannot rescue the depth-gap test](quiet-support.md) · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241). Only nine cues can have any match across the clock range. The test requires 20 with eight each.
+
 [T-4239 · What can one matched arrival tell us?](near-tag.md) In a specified geometry three extra receivers can identify range for a sufficiently close source without knowing the common speed. Test timing, location error and whether the same direct pulse was matched.
 
 [T-4238 · The break may be a missing start](rebuild-runs.md) At 28 bad listed rows, 117 missed starts can erase the positive excess if ten-second boundaries are recomputed. Verify timing and coverage at the breaks.
