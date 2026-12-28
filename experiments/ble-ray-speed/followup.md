@@ -40,3 +40,18 @@ Report maximum speed and errors. Grid failure cannot exclude a path.
 
 Keep the stationary count separately. Repeat all positive certificates
 by direct Cartesian substitution. Use `python3 -I experiments/ble-ray-speed/arc.py DATA_DIR`.
+
+## Height audit, after constructing the paths
+
+The unrestricted primary solutions close all 12 open units but inspection
+found 15 of the 51 constructions below B. Keep the scores. For clarity,
+count the original stationary and arc solutions with any vertex below B
+or above 868 m relative to B (also report 900 m). Recheck the primary
+solution in a hypothetical water column entirely above B. Flag a unit
+impossible there if a measured elevation is strictly below −3°.
+For solutions below B try only the same construction with the mean
+direction raised to the horizontal at unchanged azimuth. Test the
+constant witness at the original midpoint radius first, then the
+original arc search at the floor. Retain the same timing and angular
+checks throughout. Count any unresolved cases. No measured local bottom
+or depth follows. This is a post hoc assumption check.
