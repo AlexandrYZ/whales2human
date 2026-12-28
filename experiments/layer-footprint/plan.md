@@ -104,3 +104,13 @@ by deployment and after removing the busiest UTC date for histories
 No interpretation of an absent response or power estimate, no discovery
 check. Reproduce from the root with python3 -I experiments/layer-footprint/audit.py
 and python3 -I experiments/layer-footprint/check.py.
+
+### 2026-12-28 · after seeing the schedule count
+
+The five nominal matches occupy two HAT hours. Check those hours only
+against the two en615 files in T-2135's manifest. Verify full SHA-256,
+require 240 equal blocks with the declared AZFP header dates in order,
+report first and last header times and count histories bracketed on the
+file clocks. Inspect ping spacing and frequency fields. This is a
+post-hoc check of positive schedule matches, no search for new matches
+or clock calibration. Keep the nominal result regardless.
