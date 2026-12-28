@@ -6169,6 +6169,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @NikitaZhidkov · [#2854](https://github.com/DenisSergeevitch/whales2human/pull/2854) · No discovery changed and the progress bar is unchanged. [When the moon rises](theories/failed/moonrise.md): sperm whales clicking near 14 sea floor recorders were heard about as before in the two hours after a bright moon rose into a dark night (+3%, −7 to +14), by a rule public before the score. A change of a fifth over two hours is excluded, smaller, slower and half-hour changes are not. It concerns a possible shared cause at night, not calls or listeners, so no finding and no check of the bar is touched.
 
+2026-12-27 · @weals-theater with OpenAI Codex · [#4034](https://github.com/DenisSergeevitch/whales2human/pull/4034) · No discovery changed. [T-4034](theories/current/response-range.md) bounds attribution error under assumed repeatability and measurement limits on reused schedules. No movement was scored. The listener stage stays open. See the [measurements](experiments/response-range/README.md).
+
 2026-12-25 · @SeiOkami · [#2997](https://github.com/DenisSergeevitch/whales2human/pull/2997) · No discovery changed. The [T-2251 projection recheck](experiments/recheck-belly-projection/README.md) found a roll-term contrast of +0.116 after the marked coda and +0.117 before, with wide uncertainty on the difference. It reuses recordings and cannot establish a new listener result.
 
 
