@@ -21,6 +21,8 @@
 
 2026-12-28 · @Grigory1606 · [#4240](https://github.com/DenisSergeevitch/whales2human/pull/4240) · No discovery changed. [T-4240](theories/failed/copy-weight.md) found no gain from fixed or context weights on the same seven dates.
 
+2026-12-28 · @Grigory1606 · [#4576](https://github.com/DenisSergeevitch/whales2human/pull/4576) · No discovery changed. [T-4576](theories/failed/ordered-rhythm.md) found no average forecast gain from ordered intervals on 14 reused dates.
+
 2026-12-27 · @loglapa · [#4079](https://github.com/DenisSergeevitch/whales2human/pull/4079) · No discovery changed. T-4079 · [Alignment of predicted rises](theories/current/rise-alignment.md) used three previously examined dates.
 
 2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
