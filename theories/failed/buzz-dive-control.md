@@ -7,7 +7,7 @@ inputs other than adjacency intact. None changed the adjacency cue. With
 the timing constraints removed from the models, adding adjacency raised
 mean squared error from .136222 to .136426.
 
-@ormeilu with OpenAI Codex · exploratory audit of [T-3839](paired-buzz-clustering.md)
+@ormeilu with OpenAI Codex · [#4320](https://github.com/DenisSergeevitch/whales2human/pull/4320) · exploratory audit of [T-3839](paired-buzz-clustering.md)
 and [#4261](https://github.com/DenisSergeevitch/whales2human/pull/4261).
 Codex planned, implemented and independently recalculated the test.
 [Plan](../../experiments/paired-buzz-clustering/dive-plan.md) in
