@@ -1,68 +1,73 @@
-# Second plan: are the waiting times of the rules long enough for sperm whales?
+# Second plan: is half an hour of silence enough to say that no sperm whale is there?
 
-*Written on 28 December 2026 after the [first count](plan.md) and before this one, by an agent (Claude Code).*
+*Written on 28 December 2026 after the [first count](plan.md), by an agent (Claude Code). A [first version](https://github.com/lemonleks/whales2human/blob/6a30762e72/experiments/after-last-click/plan-rules.md) was public at 06:09 UTC. A reviewer (GPT-6.3 Astra) read it with the program, before any count, and found faults. This version answers them. [What changed](#what-changed-before-the-count).*
 
 ## Why a second count
 
-A reviewer (GPT-6.3 Astra, asked by us) counted our first table again and got the same numbers. Then it broke the method behind them. We had guessed the time at the surface from the length of a silence. Off Dominica that agrees with measured depth. **Off Norway it does not:** on nine tags 30 minutes cover 87% of the time above 15 m by measured depth, and 58% by our guess. So the first table must not be used for places without depth, and we had written that it may be. The reviewer also found a silence off the Azores that hides a deep dive.
+The reviewer had counted our first table again and got the same numbers. Then it broke the method behind them: we had guessed the time at the surface from the length of a silence. Off Dominica that agrees with measured depth. **Off Norway it does not:** on nine tags 30 minutes cover 87% of the time above 15 m by measured depth, and 58% by our guess. So the first table must not be used for places without depth. This plan guesses no depth.
 
-It named the rules that already work with such a waiting time. They ask something simpler than we did, and it needs no guess about depth.
+It also named rules that already wait for silence. They ask something simpler.
 
 ## The rules
 
 | Rule | What it says |
 | --- | --- |
-| United States, seismic surveys in the Gulf of Mexico, [50 CFR 217.184](https://www.law.cornell.edu/cfr/text/50/217.184) (b)(5)(vii) | At night the airguns may start "if appropriate acoustic monitoring has occurred with no detections of a marine mammal other than delphinids in the 30 minutes prior to beginning ramp-up" |
-| The same, (b)(6)(viii) | After a shutdown they may start again after "a 30-minute clearance period with no further detection of the marine mammal(s)" |
-| United Kingdom, seismic surveys, [JNCC 2017](https://data.jncc.gov.uk/data/e2a46de5-43d4-43f0-b296-c62134397ce4/jncc-guidelines-seismicsurvey-aug2017-web.pdf#page=14) | 60 minutes of watching before the start where it is deeper than 200 m, and 20 minutes from the last detection |
+| United States, seismic surveys in the Gulf of Mexico, [50 CFR 217.184](https://www.law.cornell.edu/cfr/text/50/217.184) (b)(5)(vii) | At night and in poor visibility the airguns may start "if appropriate acoustic monitoring has occurred with no detections of a marine mammal other than delphinids in the 30 minutes prior to beginning ramp-up" |
+| The same, (b)(6)(viii) | After a shutdown they may start again when the animal was seen to leave, or after "a 30-minute clearance period with no further detection" |
+| United Kingdom, seismic surveys, [JNCC 2017](https://data.jncc.gov.uk/data/e2a46de5-43d4-43f0-b296-c62134397ce4/jncc-guidelines-seismicsurvey-aug2017-web.pdf#page=14) | A search of 60 minutes before the start where it is deeper than 200 m, and "a minimum of a 20-minute delay from the time of the last detection" |
 | Ship warnings in the Hellenic Trench, [2022](https://doi.org/10.3389/fmars.2022.873888) | No time stated |
+
+**It has happened.** In an experiment in the Gulf in 2003 a tagged whale "rested motionless and silently within a body length of the water surface throughout pre-exposure, ramp-up and full-array conditions" ([Miller and others 2009](https://doi.org/10.1016/j.dsr.2009.02.008), Fig. 2, `sw03_173b`). It rested for 265 minutes. How common that is, one whale does not tell.
 
 ## Questions
 
-1. **A watch.** A whale is there all the time. Of all watches of 30 or 60 minutes, in what share does it not click once?
-2. **A delay.** The whale has stopped clicking. How often is it still silent after 20 or 30 minutes?
-3. **A ship.** What share of the time at the surface comes within so many minutes of the last click, from measured depth in two seas?
-4. **Can a better short way replace depth where nobody published it?**
+1. **A watch.** The whale is there all the time and we ask at a random moment. How often has it not clicked for the last 30 or 60 minutes?
+2. **A delay.** It has stopped clicking. How often is it still silent after 20 or 30 minutes?
+3. **A ship.** What share of the time above 15 m comes within so many minutes of the last click? Only from measured depth, off Dominica and off Norway
+
+**What the answer is not.** It is the chance of no listed click, given that the whale is there. It is not the chance that a whale is there, given silence. It is no clearance of a zone and no safe waiting time.
 
 ## Data
 
-- [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales): click times of 150 tags. The 118 tags of its list are used, and all from Norway that have a depth record
-- The same source, `data_4_article_clickrates_deep_dive.rda`: for every deep dive with the rest after it (a dive cycle) its length and its number of regular clicks, not its time
-- [S148M](../../SOURCES.md#s148m-norwegian-minute-records): 28 tags off Norway, 2005 to 2017. For each minute the depth and how long the whale clicked, marked by the field team. CC BY 4.0
-- [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags): depth each minute of 14 tags off Norway, 2019, that have click times
+- [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales): click times of the 118 tags that its authors use. They mark none of them as exposed to sonar. From the same source `data_4_article_clickrates_deep_dive.rda`: for every deep dive with the rest after it (a dive cycle) its length and its number of regular clicks, but not its time
+- [S148M](../../SOURCES.md#s148m-norwegian-minute-records), CC BY 4.0, and [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags): 40 tags off Norway, 2005 to 2019, with the depth once a minute and the minutes in which the field team marked clicks
 - [S06](../../SOURCES.md#s06-depth-and-posture) and [S19A](../../SOURCES.md#s19a-retagged-deployment): depth and calls off Dominica
 
-S429C and S160W name no licence. Stored here are lengths of silences and of records, no time of any click.
+S429C and S160W name no licence. Stored here is one row for each tag: minutes, and numbers of silences. No time of any click.
 
 ## Rules of the count
 
-1. A silence is a gap of six minutes or more between two clicks of one tag, as before
-2. **Holes in the table.** The dive cycles are laid along the click times where their numbers of clicks fit best. This works on all 118 tags, with 0.6% of the clicks in a wrong cycle in the middle and 5.7% at most. A cycle with less than a tenth of its tag's usual number of clicks is a hole, and so is the hour in which `pm10_230a` recorded no sound ([Oliveira 2016](https://www.marinebioacoustics.com/files/2016/Oliveira_etal_2016.pdf), Fig. 2). A silence that shares more than five minutes with a hole is left out, and the record is cut there: 17 of 1,617. Beside it stands the count with nothing left out
-3. **Off Norway** a minute counts as clicking if the click table or the field team says so. Minutes of which neither knows are holes
-4. **A watch** may begin at any second from the first to the last listed click. The share is the sum of (silence minus watch) over the sum of (record minus watch), from zero up. Silences before the first and after the last click are lost, so the share is rather too small
-5. **A delay:** of all silences of six minutes or more, the share that is longer
-6. **Measured depth:** seconds (Dominica) or minute marks (Norway) above 15 m, from the first click until the tag or the sound ends, by the time since the last click
-7. **The better short way.** The whale comes up from the depth of its last click and goes down to the depth of its first at two steady speeds, and what is left of the silence it spends at the surface. The speeds are the middle ones off Dominica. If off Norway this comes within 5 points of measured depth at 20, 30 and 60 minutes, it is used for the other places. If not, we give no number for them
-8. Ranges of 95%: whole days drawn anew, 2,000 times, because two tags of one day may sit on one whale or on whales that rest together
+1. **A watch.** Moments stand every ten seconds from one hour after the first listed click to the last. At each we ask for the time since the last click. So watches of 20, 30, 45 and 60 minutes are read at the same moments. Longer ones, up to three hours, start three hours after the first click
+2. **Holes in the table.** The dive cycles are laid along the click times where their numbers of clicks fit best (summed difference 0.6% of all clicks in the middle, 5.7% at most). A cycle with less than a tenth of its tag's usual number of clicks is a hole: the whale may have hunted in silence, or somebody did not mark its clicks. We cannot say which, so it does not count for silence. The hour in which `pm10_230a` recorded no sound ([Oliveira 2016](https://www.marinebioacoustics.com/files/2016/Oliveira_etal_2016.pdf#page=4)) is a hole too. A moment counts if at most five minutes since the last click lie in a hole
+3. **A delay:** silences of six minutes or more that ended with a click, and how many of them are longer
+4. **Measured depth:** seconds (Dominica) or minute marks (Norway) above 15 m, by the time since the last click. Off Norway the field team's minutes are added to the click table, because three lists of 2005 lack much
+5. **Two Norwegian records are left out:** `sw19_243a`, whose click list is [a copy of another](../buzz-marks/README.md#the-click-lists-of-s429c), and `sw19_248a`, the second tag on the whale of `248b`
+6. **Ranges of 95%** come from drawing blocks anew, 2,000 times. Tags of one place whose days follow each other are one block, because they may sit on whales that rest together. With five blocks or fewer there is no range. For 30 minutes we also leave out one block after the other
+7. The Gulf is the row for the American rule. Around Britain there are mostly males, so Norway is the row for the British one
 
 ## Forecast
 
-**We expect that for the males off Norway 30 minutes cover 90% of the time above 15 m.** It is the forecast of the first plan, now on the 33 tags that nobody has counted for this. It holds if the whole range is 90% or more, and fails if it is under 90%.
+**Undisturbed males off Norway: 30 minutes cover 90% of their time above 15 m.** This is the forecast of the first plan on 22 tags that nobody has counted for it, in 15 blocks that share no day with the nine of the reviewer, before the first sonar run or playback. It holds if the whole range is 90% or more, and fails if it is under 90%.
 
-For questions 1 and 2 there is no forecast, because we have seen too much. From the first count we know how long the silences are: where there are groups of females 30% last longer than 20 minutes and 13% longer than 30, for grown males 10 and 6%.
-
-**A check from outside.** [Fais and others 2016](https://doi.org/10.1371/journal.pone.0150660) worked out from seven of these tags off the Azores that a survey ship misses 8% of the whales on its line because they are silent for the whole 43 minutes. We give our share for the same seven tags and 43 minutes.
+**For questions 1 and 2 there is no forecast, because we have seen too much.** From the first count we know the lengths of the silences: where there are groups of females 30% last longer than 20 minutes and 13% longer than 30, for grown males 10 and 6%.
 
 ## Beside it
 
-Each place. Without the first hour of each tag. Norway before the first sonar run or playback. Depth limits of 10 and 20 m. Off Dominica: if the listener also hears every call listed on the tag, or the clicks of the other whales that wore tags at the time.
+- With nothing left out as a hole. Without the first hour of each whale with a tag. The Gulf without the eight whales of the airgun experiments, the longest silences may be theirs. The Azores without two tags whose sound files had errors. Off Norway 31 more tags that met sonar
+- **Does the group give the whale away?** Off Dominica, at the same moments: its clicks, or also every call listed on its tag. And its clicks, or those of any whale that wore a tag at the time, on five days
+- The seven whales off the Azores from which [Fais and others 2016](https://doi.org/10.1371/journal.pone.0150660) worked out that a survey ship misses 8%, because a whale can be silent for the whole 43 minutes in which it could be heard. It is another calculation on the same animals, so no check from outside
 
 ## What it will not tell
 
-- **It is one whale.** In a group others may click. Only Dominica can say a little about that
-- **Listed is not heard.** The tag sits on the whale. From some kilometres a towed line of hydrophones hears less, so a real watch misses more
+- **It is one whale.** In a group others may click. Only five days off Dominica can say a little about that
+- **Listed is not heard.** The tag sits on the whale. From some kilometres a towed line of hydrophones hears less
+- **Silences before the first and after the last listed click are lost,** the one of `sw03_173b` among them. That can make our share too small or too large
 - **The rules do not lean on listening alone.** By day people look as well, and the American rule allows a start at night only where it cannot be avoided
-- Whether a whale at the surface close to airguns or in front of a ship comes to harm
+- Whether a whale near airguns or in front of a ship comes to harm
 - Tags are not animals. People tag where whales are easy to reach, in good weather
 
-The program was run on made-up whales whose answer is known ([output](rules-made.txt)), and on the real tables only to see whether they fit together. It printed no length of any silence.
+## What changed before the count
+
+The first version asked for each length of watch at other moments, rounded silences to a tenth of a minute, took the copied list of `243a` as a whale of its own, compared companions over different hours, and drew single days anew although whales stay together for longer. It also wanted to mend the guess of the time at the surface. That is gone.
+
+The program was run on made-up whales whose answer is known ([output](rules-made.txt)), and on the real tables only to see whether they fit together ([output](rules-check.txt)). It printed no length of any silence.
