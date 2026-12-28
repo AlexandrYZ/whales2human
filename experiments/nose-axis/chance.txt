@@ -28,5 +28,5 @@ tags lying anywhere would pass in 7.9, 4 to 12 in 95 of 100 such sets, and in 19
 tags slipped by 10 degrees would pass in 21.0, and in 19 or more with p = 1
 tags slipped by 15 degrees would pass in 15.3, and in 19 or more with p = 0.05
 tags slipped by 20 degrees would pass in 13.3, and in 19 or more with p = 0.005
-tags slipped by 30 degrees would pass in 10.7, and in 19 or more with p = 9e-05
-tags slipped by 45 degrees would pass in 8.1, and in 19 or more with p = 4e-07
+tags slipped by 30 degrees would pass in 10.6, and in 19 or more with p = 8e-05
+tags slipped by 45 degrees would pass in 8.1, and in 19 or more with p = 3e-07

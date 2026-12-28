@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-HERE, WIDE, STEPS, GRID = Path(__file__).resolve().parent, np.sin(np.radians(10)), 200_000, 400
+HERE, WIDE, STEPS = Path(__file__).resolve().parent, np.sin(np.radians(10)), 200_000
 
 
 def anywhere(apart):
@@ -26,12 +26,14 @@ def anywhere(apart):
 
 def slipped(apart, by):
     """The same for a tag that has slipped from one of the two places, so that straight up has moved by so many degrees."""
-    around, to = np.meshgrid(*[(np.arange(GRID) + .5) / GRID * 2 * np.pi] * 2)
+    to = (np.arange(STEPS) + .5) / STEPS * 2 * np.pi                            # the side to which it has slipped
     turn, apart = np.radians(by), np.radians(apart)
     first = np.sin(turn) * np.cos(to)                                           # sine of the reading of the nose of that place
-    second = np.cos(apart) * first + np.sin(apart) * (np.cos(turn) * np.cos(around) - np.sin(turn) * np.sin(to) * np.sin(around))
-    limit = WIDE + 1e-9                                                         # a slip of just 10 degrees passes
-    return 1 - float(np.mean((np.minimum(first, second) > limit) | (np.maximum(first, second) < -limit)))
+    middle = np.cos(apart) * first                                              # that of the other nose lies on a circle round this, wherever the whale rolls
+    reach = np.sin(apart) * np.sqrt(np.cos(turn) ** 2 + (np.sin(turn) * np.sin(to)) ** 2)
+    above = np.arccos(np.clip((WIDE - middle) / reach, -1, 1)) / np.pi          # share of the circle on which it reads more than 10 degrees up
+    below = np.arccos(np.clip((WIDE + middle) / reach, -1, 1)) / np.pi          # and more than 10 degrees down
+    return 1 - float(np.mean(np.where(first > WIDE, above, 0) + np.where(first < -WIDE, below, 0)))
 
 
 def add(shares):
