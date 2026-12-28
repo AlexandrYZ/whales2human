@@ -37,20 +37,23 @@ def years(k):
     return k
 
 
-def months(bins):
-    d = pd.read_csv(bins)
+def months(*bins, clicks=CLICKS, name="months.csv"):
+    """More than one table: a piece counts if one of them has enough clicks"""
+    d = pd.read_csv(bins[0])
+    for f in bins[1:]:
+        d[list(COLUMNS)] = np.maximum(d[list(COLUMNS)], pd.read_csv(f)[list(COLUMNS)])
     day = pd.to_datetime(d.Bin, format="%d-%b-%Y %H:%M:%S").dt.normalize()
     out = []
     for column, place in COLUMNS.items():
-        g = d[column].groupby(day).agg(pieces="count", heard=lambda x: (x >= CLICKS).sum())
+        g = d[column].groupby(day).agg(pieces="count", heard=lambda x: (x >= clicks).sum())
         g = g[g.pieces == PIECES]
         g = g[g.index >= MOVED] if column == "HAT" else g
         m = g.groupby(g.index.to_period("M")).agg(days=("pieces", "size"), index=("heard", lambda x: x.mean() / PIECES), by_day=("heard", lambda x: (x > 0).mean())).rename_axis("month").reset_index()
         out.append(years(m[m.days >= DAYS].assign(place=place)))
-    pd.concat(out)[["place", "month", "year", "days", "index", "by_day"]].round(6).to_csv(HERE / "months.csv", index=False)
+    pd.concat(out)[["place", "month", "year", "days", "index", "by_day"]].round(6).to_csv(HERE / name, index=False)
 
 
-def maps(folder):
+def maps(folder, name="maps.csv"):
     import rasterio
     from rasterio.warp import transform
 
@@ -59,7 +62,7 @@ def maps(folder):
     for month in range(1, 13):
         read = {}
         for kind in ("density", "5_percent", "95_percent"):
-            with rasterio.open(next(pathlib.Path(folder).glob(f"*_v8.1_{kind}_month{month:02d}.img"))) as r:
+            with rasterio.open(next(pathlib.Path(folder).glob(f"*_v[0-9]*_{kind}_month{month:02d}.img"))) as r:
                 read[kind], back, crs = r.read(1, masked=True), ~r.transform, r.crs
         a = read["density"]
         x, y = transform("EPSG:4326", crs, p.longitude.tolist(), p.latitude.tolist())
@@ -69,12 +72,12 @@ def maps(folder):
             far = np.hypot(column + 0.5 - c, row + 0.5 - w) * 5  # km, cells of 5 km
             near = {name: (far == far.min()) if km == 0 else far <= km for name, km in RADII.items()}
             out.append((p.place[i], p.region[i], month, *(float(a[n].mean()) for n in near.values()), *(float(read[k][near["km10"]].mean()) for k in ("5_percent", "95_percent")), int((near["km10"] & ~np.ma.getmaskarray(a)).sum())))
-    pd.DataFrame(out, columns=["place", "region", "month", *RADII, "low10", "high10", "cells10"]).round(6).to_csv(HERE / "maps.csv", index=False)
+    pd.DataFrame(out, columns=["place", "region", "month", *RADII, "low10", "high10", "cells10"]).round(6).to_csv(HERE / name, index=False)
 
 
-def load(index="index", radius="km10", least=2):
+def load(index="index", radius="km10", least=2, tables=("months.csv", "maps.csv")):
     """heard: place -> year -> twelve values, January first. density: place -> twelve values. region: place -> region"""
-    k, d = pd.read_csv(HERE / "months.csv").query("year >= 0"), pd.read_csv(HERE / "maps.csv")
+    k, d = pd.read_csv(HERE / tables[0]).query("year >= 0"), pd.read_csv(HERE / tables[1])
     k["m"] = k.month.str[5:].astype(int)
     heard = {p: {y: g.sort_values("m")[index].to_numpy() for y, g in x.groupby("year")} for p, x in k.groupby("place", sort=False)}
     heard = {p: v for p, v in heard.items() if len(v) >= least}
@@ -186,13 +189,18 @@ def spring():
               + f"   month of most: heard {top(h)}, map {top(d)}, month of fewest on the map {top(-d)}")
     north = [p for p in heard if region[p] == "north"]
     print(f"   north: {sum(ratios(a)['spring'] > 1 for p in north for a in heard[p].values())} of {sum(len(heard[p]) for p in north)} years with more than the mean heard in spring, {sum(ratios(density[p])['spring'] < 1 for p in north)} of {len(north)} places with less than the mean on the map")
+    k = pd.read_csv(HERE / "months.csv").set_index(["place", "month"])["index"]
+    whole = [(p, y, k[p].reindex([str(m) for m in pd.period_range(f"{y}-06", f"{y + 1}-05", freq="M")])) for p in north for y in (2016, 2017, 2018)]
+    whole = [(p, y, x[-3:].mean() / x.mean()) for p, y, x in whole if x.notna().all()]  # a year from June to May, its spring in one piece
+    print("   north, spring in one piece, whole years from June to May: " + ", ".join(f"{p} {y + 1} {v:.2f}" for p, y, v in whole) + f". More than the mean in {sum(v > 1 for _, _, v in whole)} of {len(whole)}")
     some = {p: y for p, y in heard.items() if len(y) > 1}
     for r in dict.fromkeys(region[p] for p in some):
         moved = [np.mean([np.mean([rho(a, np.roll(density[p], -s)) for a in some[p].values()]) for p in some if region[p] == r]) for s in range(12)]
         print(f"   {r:<7}the map earlier by 0 to 11 months, places with two years or more: " + " ".join(f"{x:+.2f}" for x in moved))
     print("THE RANGE THAT THE MAP GIVES ITSELF: whales per 100 km2 within 10 km, 5% and 95%, means over the cells")
     for p in north:
-        print(f"   {p:<21} " + "   ".join(f"{s} {mean(density[p], s):.2f} ({mean(wide['low10'][p], s):.2f} to {mean(wide['high10'][p], s):.2f})" for s in SEASONS))
+        print(f"   {p:<21} " + "   ".join(f"{s} {mean(density[p], s):.2f} ({mean(wide['low10'][p], s):.2f} to {mean(wide['high10'][p], s):.2f})" for s in SEASONS)
+              + f"   upper layer of spring over the lower one of summer by {mean(wide['high10'][p], 'spring') - mean(wide['low10'][p], 'summer'):+.2f}")
 
 
 def made():

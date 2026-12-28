@@ -335,7 +335,7 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 ## T-4485 Density map and spring
 
-[Page](../theories/current/maps-when.md). In `maps-when`: `python3 when.py score` counts the planned test from [months.csv](maps-when/months.csv) and [maps.csv](maps-when/maps.csv) with numpy and pandas ([output](maps-when/when.txt)), `python3 when.py spring` prints the look afterwards ([output](maps-when/spring.txt)), `python3 when.py made` tries the rule on made-up coasts. `months` and `maps` make the two tables from the open files that the [plan](maps-when/plan.md) names.
+[Page](../theories/current/maps-when.md). In `maps-when`: `python3 when.py score` counts the planned test from [months.csv](maps-when/months.csv) and [maps.csv](maps-when/maps.csv) with numpy and pandas ([output](maps-when/when.txt)), `python3 when.py spring` prints the look afterwards ([output](maps-when/spring.txt)), `python3 older.py score` the same for older reports on these recorders ([output](maps-when/older.txt)), `python3 when.py made` tries the rule on made-up coasts. `months` and `maps` make the two tables from the open files that the [plan](maps-when/plan.md) names.
 
 ## T-4016 · Two overlapping rhythms
 
