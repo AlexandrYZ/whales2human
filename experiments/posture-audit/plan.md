@@ -192,3 +192,17 @@ The words "neither is more than twice the other" came a minute later. A trial on
 **Two commands had not run.** `commands.csv` held a wrong folder for 1143, now corrected, and 7000 wanted three reports and a table under a name that we had not laid out. [inputs.csv](inputs.csv) has them now. Both run now, so all 667 have a second run. The list has 668: for 2017 the audit never wrote down a command.
 
 **Read a second time, 04:45 to 05:00 UTC.** At first we had taken one or two sentences of a page and left others. So we went through every sentence that shows a number of the list again, and 35 more came into `sentences.csv`. One of them, on [the even pitch](../../theories/failed/even-pitch.md), is from the lines that a command prints more than 12 times and from the longer tables. `lines.py` leaves these out, so we searched them once with a copy without that limit. A cell of a table that holds only a number is not in `sentences.csv`. It stands in `lines.csv`.
+
+## A second round, 28 December 2026, 17:05 UTC: programs that came to main after the first list
+
+The first list is of 24 December. On `main` commit `b7f50416eb` the same rules of [choose.py](choose.py) find 1,101 programs that are not on it. We look at 167 of them, and we chose them before we ran any.
+
+**Which programs.** Those that are not on the first list, have `pitch`, `head`, `roll`, `Aw` or `Mw` in quotes and name `loadmat`, `whosmat`, `prh1`, `S06` or `s06`. That gives 112. And 55 that import or start one of these from the same folder. A program that names the repair (`posture`, `put_right`, `tilt(`, `nose-axis`) is left out, because its author knew. [later.py](later.py) makes the list. A program that gets an angle from another folder is not on it, and we say so in the result.
+
+**Runs.** The commands on the pages, as in the first round: once with the angles as published and once put right. A program that reads `roll`, `Aw` or `Mw` gets the whole posture, the others a new pitch and heading. The depth stays as each program takes it. No network, no writing outside a folder of its own.
+
+**What counts.** Only a command whose run with the published angles gives the numbers of its page. For each study we give the number that decides by its own rule, before and after, or say that the study has no rule. A verdict changes if that number falls on the other side of its limit. Beside it we list the sentences of the page that no longer hold, found by [lines.py](lines.py) and read by hand. If a verdict or a sentence changes, we tell the owner first and then add a dated note to the page.
+
+**Already seen.** T-2642 made us look: we ran three of its programs and those of [#4492](https://github.com/DenisSergeevitch/whales2human/pull/4492) an hour ago, both ways. Its verdict holds, the upper limit goes from 3.45 to 3.37. And we know from their pages that T-2868 and T-3260 were already run with the repair by their authors or reviewers.
+
+**Guess.** At most two verdicts change. Most of these studies failed or were left open, and the drift adds noise more often than it makes an effect.
