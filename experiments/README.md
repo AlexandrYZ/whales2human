@@ -54,6 +54,18 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-3747 · Recorder drift and two-track forecasts](../theories/current/flank-yaw.md#replay) · [Plan](flank-yaw/plan.md) · [Audit](flank-yaw/audit.py) · [Independent count](flank-yaw/check.py). On 85 measured directions the first error cap allowing +0.010 on the 0.1° grid was 0.5° per minute.
 
+**T04 (Track B.2) · `< 3.74 ms` Social-coda dual-path IPI & `T-2994` bridge (`SPIPAN200`, `S2873D`)** (`@rskvazh`, [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172)) · [Result](../theories/current/social-coda-dual-ipi.md) · [Replay](social-coda-dual-ipi/README.md) · [Frozen plan](social-coda-dual-ipi/plan.md) · [Results JSON](social-coda-dual-ipi/results/results.json). Instant pure-stdlib replay & independent 42-digit `Decimal` verification (`< 2 s`, zero downloads):
+
+```sh
+python3 -I experiments/social-coda-dual-ipi/check.py \
+  experiments/social-coda-dual-ipi/results/tracks.tsv \
+  experiments/social-coda-dual-ipi/results/results.json \
+  experiments/social-coda-dual-ipi/results/bridge_calls.tsv \
+  experiments/social-coda-dual-ipi/results/processed.tsv
+```
+
+Expect: `CHECK PASS (0 mismatches)`, `stratum_a_verdict = UNDERPOWERED`, `stratum_ab_verdict = UNDERPOWERED`, `0` Stage-B/C errors across `120` full files (`360` clean / `361` raw tracks after excluding `1` duty-cycled `block_utc` overlap, `11` exact-click bridge calls).
+
 **T02 · Who breaks a pause in May?** [Replay and independent recount](pause-race/README.md) · [Retired forecast](../theories/failed/pause-race.md). On 147 audio-covered windows race loss fell .007631 but any-B loss fell only .001697 against .003710 with displaced endings.
 
 
@@ -1397,6 +1409,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-3100 · Calls behind both Dominica W01 scores](../theories/current/w01-coda-support.md#check-and-limits) · [Plan](recheck-w01-coda-support/plan.md). Replay pinned S01 and S19A dialogue CSVs with Python 3.11+. Expect 52/54 vs 32.67 and 49/51 vs 31.17 unrestricted, then zero matched release-only forecasts for either table.
 
+[T-4095 · Pulse spacing within a minute](ipi-order/README.md) · [Plan](ipi-order/plan.md) · Adjacent mean pulse spacings differed by 40.63 microseconds against 50.24 under local exchange on 980 pairs over 13 dates.
+
 [T-3321 · Predict the other tag’s pulse spacing](../theories/current/paired-profiles.md) · [Replay](paired-profiles/README.md). Compare one to three IPI profiles fitted on earlier series with a continuous correction.
 
 [T-3103 · When a companion's recorded hunt is identifiable](../theories/failed/long-stay-cue-availability.md#replay) · Replay on pinned S429C clall.txt. Expect 16 vs 9.96 first-click hits and 6 vs 5.53 prefix-confirmed hits across 69 rows. The review replay checks all ten lost-hit lead times, the focal depth range, the original one-minute exclusion and both 95% encounter ranges.
@@ -1698,6 +1712,10 @@ python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
 
 **T-3900 · When a spectral letter settles** · @eugeneasib · [#3900](https://github.com/DenisSergeevitch/whales2human/pull/3900) · Later spectra revised none of 6,456 letters. The rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition. [Report and replay](early-spectrum/README.md) · [Plan](early-spectrum/plan.md) · [Output](early-spectrum/result.txt). Review update. The planned rule retained 98.24% nonterminal agreement. Post hoc, six bins instead of seven corrected all 120 disagreements with zero new errors across 6,456 released spectra. Real-time availability remains untested.
 
+## T-4059 Return timing and turning
+
+[Plan](return-latency-turn/plan.md) · [Inputs and replay](return-latency-turn/README.md) · [Independent check](return-latency-turn/audit.txt) · [Result](../theories/failed/return-latency-turn.md). On 263 Norwegian forecasts, adding the timing of A’s return to regular clicks raised squared error for B’s next turn from 2054.49 to 2122.32.
+
 ## Paired acceleration
 
 [Signed-step audit](../theories/failed/paired-effort-bound.md) · [Plan](paired-effort-bound-plan.md). Run `python3 -I experiments/paired-effort-bound.py` with Python 3.11+ and the committed #3404 report at 27cff6c5a4. No download needed. Expect six contrasts and upper bounds of about 0.63264% and 0.63689%.
@@ -1723,6 +1741,8 @@ linear and quadratic coefficients for change in loss. The optional check
 prints matching grid and stroke counts, then two paired comparisons.
 
 **T-3902 · Spectral runs across oceans** · @eugeneasib · [#3902](https://github.com/DenisSergeevitch/whales2human/pull/3902) · Full gain was −0.1168 nats on 23 Galápagos dates and +0.0385 on 14 Dominica dates. At actual changes the gains were −0.0542 and −0.0788. Fixed 75% repetition beat the run model both ways. [Report and replay](spectral-runs/README.md) · [Plan](spectral-runs/plan.md) · [Output](spectral-runs/result.txt). Review update. The fixed 75% rule had already been scored on the Galápagos dates. A repeat rate learned solely from the training ocean also beat the run model both ways, including every date omission.
+
+**T-4194 · Bearing calibration across dates** · @eugeneasib with OpenAI Codex · [#4194](https://github.com/DenisSergeevitch/whales2human/pull/4194) · The adaptive rule recovered 64/131 links against 70 at 2.5° and 73 at 7.5°. Substitutions after deletion were 7, 11 and 12 respectively. Each made three intact errors. [Report and replay](bearing-transfer/README.md) · [Plan](bearing-transfer/plan.md) · [Output](bearing-transfer/result.txt).
 
 ## Paired pursuit and stroke-drop order
 
@@ -3272,6 +3292,22 @@ python -I experiments/recheck-spectral-annotation-portability/check.py RETAG_CSV
 ~~~
 
 Both report 873 eligible cues, 660 with shared section support, 169 portable cues out of 177 clean with a target in S19A, and eight unresolved. The independent recount also reports the four changes of selected annotated start outside the clean subset. For private case-by-case verification, add the scorer's `--cases PATH` and the checker's `--compare-cases PATH` using the same external output path. Both scripts accept `--self-test` for synthetic checks. Verified with Python 3.11.9.
+
+## Gap order and movement
+
+[T-4091 result](../theories/failed/gap-order-motion.md) · [Plan](gap-order-motion/plan.md) · [Inputs and replay](gap-order-motion/README.md) · [All windows](gap-order-motion/events.csv)
+
+From the repository root with NumPy and SciPy, set `D` to an external
+directory containing the pinned S19A table and eight S06 v2 MAT files.
+
+```sh
+python -I experiments/gap-order-motion/score.py "$D" --events "$D/gap-order-events.csv"
+python -I experiments/gap-order-motion/recount.py "$D" "$D/gap-order-events.csv"
+```
+
+On 69 main windows, expect equal-date MSE 0.023184 without gap order
+and 0.023275 with it. The second program checks these and one sparse
+window from the same raw files.
 
 ## Paired quiet
 
@@ -45573,6 +45609,9 @@ python3 pace.py score
 python3 pace.py summer
 python3 after.py
 python3 repeat.py
+python3 returns.py
+python3 returns.py made
+python3 returns_range.py                       # 17% to 52% by the sample that stands for one whale
 python3 elsewhere.py
 python3 figure.py
 python3 recount.py trains.csv.gz dep02_s1 dep02_s3 dep02_s6 dep02_s7 dep02_s9_2 dep03_s1 dep03_s3 dep03_s6 dep03_s7 dep03_s9 dep04_s3 dep04_s6 dep04_s7 dep04_s9
@@ -61599,6 +61638,50 @@ The first 120 MB of an original file are enough. For `80670GOMEX01_197K_S01_RH40
 
 `python3 -I check.py` needs no sound. It works out the marks from the [480 stretched scores a band](gulf-beats/chance.csv) and every count again: 34 recordings with a beat, 28 without the open ones. With the sound, `beat.py --chance FILE...` makes those scores and `beat.py --halves FILE...` the [scores of each half](gulf-beats/halves.csv).
 
+## Pace by day off eastern Canada
+
+[Result](../theories/failed/day-pace-canada.md) · [plan](day-pace-canada/plan.md) · [scorer](day-pace-canada/day_pace.py), [score](day-pace-canada/score.txt), [counts before it](day-pace-canada/schedule.txt), [trial with paces dealt out](day-pace-canada/trial.txt) · [checks and power before the score](day-pace-canada/before.py), [output](day-pace-canada/before.txt) · [noise](day-pace-canada/background.py), [output](day-pace-canada/background.txt) · [clocks](day-pace-canada/clock.py), [output](day-pace-canada/clock.txt) · [whistles for the clocks](day-pace-canada/whistles.py), [rule](day-pace-canada/whistles-plan.md), [trial before](day-pace-canada/whistles-before.txt), [output](day-pace-canada/whistles.txt) · [after the score](day-pace-canada/after.py), [output](day-pace-canada/after.txt) · [second program](day-pace-canada/second.py), its [score](day-pace-canada/second-score.txt) and [spread of the stations](day-pace-canada/second-spread.txt).
+
+Python 3.11 or later with numpy, scipy and numba. Put the 40 tables into `TABLES/test` and `TABLES/development` as the [plan](day-pace-canada/plan.md#run) says and compare them with [inputs.sha256](day-pace-canada/inputs.sha256).
+
+```sh
+E=experiments/day-pace-canada
+python3 -I $E/day_pace.py score TABLES
+python3 -I $E/after.py TABLES
+python3 -I $E/second.py score TABLES
+python3 -I $E/second.py spread TABLES
+python3 -I $E/whistles.py count REPORT.pdf
+python3 -I $E/whistles.py read REPORT.pdf
+```
+
+Expect `MAIN  six stations  interval by day against evening -1% (-2% to +1%), log -0.009 (-0.025 to +0.005), 6381 whales by day, 3893 in the evening, 239 weeks` and `-> NO`. About five minutes each on two processes, fixed seeds, no manual step. The whistles need the [report](https://www.esrfunds.org/sites/esrf/files/2023-03/esrf215_delarue_j_et_al.pdf) only, with pypdf and pillow, and take seconds. They stop at both kinds of animals: `the known clocks do not come out: stop, the other stations are not read`. The trial before was made before the red lines of the figures were left out, which takes one week from station 20.
+
+**Without a download.** [recordings.csv.gz](day-pace-canada/recordings.csv.gz) (0.9 MB) has one row for each of the 104,063 recordings, by day and by night. The [recount](day-pace-canada/recount.py) needs this table and numpy:
+
+```sh
+E=experiments/day-pace-canada
+python3 -I $E/recount.py
+python3 -I $E/recount.py weeks
+python3 -I $E/recount.py score
+```
+
+The first gives [recount.txt](day-pace-canada/recount.txt) in some 15 seconds: expect `lower end             -0.024880 -0.007244 for company -0.003200 for noise = -0.035323` and `line of 5%            -0.035627, room +0.000304 -> no`. The second gives the [sums of every week](day-pace-canada/recount-weeks.csv). Either range follows from them: draw the weeks with `numpy.random.default_rng(0).integers(n, size=(4000, n))` in the order of the file. The third runs the unchanged scorer on the table and prints [score.txt](day-pace-canada/score.txt) without its first line. [table.py](day-pace-canada/table.py) makes the table from the 40 parts in some four minutes.
+
+| Column | Meaning |
+| --- | --- |
+| `recording` | name of the file in the archive, with the start in world time. The [list of @lemonleks](https://github.com/lemonleks/whales2human/releases/download/air-gun-pause-tables/recordings.csv.gz) has the folder and MD5 of each |
+| `station`, `deployment` | recorder, and the number of its device |
+| `week` | whole weeks from 1 January 2016, 00:00 world time, to the middle of the recording (339 s after its start). Below 0 in 2015 |
+| `solar_hour` | mean solar time of the middle, rounded. The programs work it out from the name and the longitude |
+| `shots` | air-gun shots found. From 8 on the recording is not free of them |
+| `unreadable` | 1 if the recording could not be read or is under 600 s |
+| `whale_minutes` | pieces of 61.4 s with a whale, of eleven |
+| `steady` | steady intervals in them. This and the next two only with a whale in 3 or more and fewer than 8 shots |
+| `pace` | middle of the logarithms of the steady intervals in seconds, all digits |
+| `loudness` | middle height of the whale's clicks over the background, dB |
+| `asked_minutes`, `second_minutes` | pieces searched for a second whale, and those in which one was noticed. Only with a clear row of 20 shots or more and a whale in 3 or more, because only there the tables keep every peak |
+| `use` | `pace`: counts for the pace. `second whale`: counts for company. `no`: for neither, and the first reason. The two counts take all hours, because the usual pace needs them. By day is 6 to 15 h, evening 18 to 24 h |
+
 ## T-2636 Pace by day in the Pacific
 
 [Result](../theories/failed/pacific-pace-hour.md) · [plan](pacific-pace-hour/plan.md) · [sound reader](pacific-pace-hour/sound.py), [tables](pacific-pace-hour/tables.py) · [scorer](pacific-pace-hour/score.py), [output](pacific-pace-hour/score.txt), [made-up whales](pacific-pace-hour/worlds.txt), [counts before the score](pacific-pace-hour/supply.txt) · [planted clicks](pacific-pace-hour/plant.py), [output](pacific-pace-hour/plant.txt) · [after the score](pacific-pace-hour/after.py), [output](pacific-pace-hour/after.txt) · [second measure](pacific-pace-hour/second.py), [output](pacific-pace-hour/second.txt) · [second count](pacific-pace-hour/recount.py), [output](pacific-pace-hour/recount.txt) · [review](pacific-pace-hour/check.py), [output](pacific-pace-hour/check.txt), [on random sounds](pacific-pace-hour/check_noise.py), [output](pacific-pace-hour/check_noise.txt).
@@ -63403,6 +63486,17 @@ Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, 
 ## T-3315 How many distinct answers can a form test use?
 
 [Decision](../theories/failed/choice-information.md) · [Plan](choice-information/plan.md) · [Reproduction and versions](choice-information/README.md) · [Odds proof](choice-information/bounds.md) · [Blind rechecks](choice-information/followup.md). The [count screen](choice-information/gate.py) accepts a single approved upper count without reading any forms. Numerical certificates run without field inputs. Rebuilding the schedules additionally needs S19A and S04.
+
+## T-4097 How many source labels should we check?
+
+[Result](../theories/current/role-audit.md) · [Plan](role-audit/plan.md) · [Proof](role-audit/bounds.md) · [Source replay and blind panel](role-audit/README.md). From the root, Python 3.12 standard library only for the graph.
+
+```sh
+python3 -ISB experiments/role-audit/check.py
+python3 -ISB experiments/role-audit/sensitivity.py
+```
+
+For both coverage rules, free choice, fixed training, at most two wrong roles in 399, no missing starts and exact answers, expect 49 checks at 5% worst-case risk and 51 at zero. The optional [timing screen](role-audit/README.md#sensitivity-to-new-w-conflicts) restricts the assignments and gives 35 at zero.
 
 ## T-3793 · A two-block vocal-choice test
 
@@ -66151,3 +66245,257 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Rise in individual seconds
 
 [T-4046 plan](rise-steps/plan.md) · [Replay](rise-steps/README.md) · [Report](../theories/failed/rise-steps.md). Score one-second rises in #3937.
+
+### T-4062 · Buzz vs. preceding RC fluke-stroke rate in S299R
+
+[Result](../theories/failed/s299r-buzz-fluke-rate-vs-rc-fluke-rate.md) · [plan](s299r-buzz-fluke-rate-vs-rc-fluke-rate/plan.md) · [scorer](s299r-buzz-fluke-rate-vs-rc-fluke-rate/score.py) · [independent stdlib check](s299r-buzz-fluke-rate-vs-rc-fluke-rate/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-fluke-rate-vs-rc-fluke-rate/score.py --self-test
+python3 -I experiments/s299r-buzz-fluke-rate-vs-rc-fluke-rate/score.py --data-dir "$D" --json-out "$D/t4062.json"
+python3 -I experiments/s299r-buzz-fluke-rate-vs-rc-fluke-rate/check.py --data-dir "$D" --score-json "$D/t4062.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0110`, `p_day = 0.02100`), and `CHECK_PASS max_diff=5.204e-18`.
+
+### T-4063 · Within-train pitch shift during reliable regular search-click trains in S299R
+
+[Result](../theories/failed/s299r-rc-pitch-change-within-train.md) · [plan](s299r-rc-pitch-change-within-train/plan.md) · [scorer](s299r-rc-pitch-change-within-train/score.py) · [independent stdlib check](s299r-rc-pitch-change-within-train/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-rc-pitch-change-within-train/score.py --self-test
+python3 -I experiments/s299r-rc-pitch-change-within-train/score.py --data-dir "$D" --json-out "$D/t4063.json"
+python3 -I experiments/s299r-rc-pitch-change-within-train/check.py --data-dir "$D" --score-json "$D/t4063.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0478`, `p_day = 0.00146`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4064 · Within-buzz pitch shift (pitch_mean - pitch_first) in S299R
+
+[Result](../theories/current/s299r-buzz-pitch-change-within-train.md) · [plan](s299r-buzz-pitch-change-within-train/plan.md) · [scorer](s299r-buzz-pitch-change-within-train/score.py) · [independent stdlib check](s299r-buzz-pitch-change-within-train/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-pitch-change-within-train/score.py --self-test
+python3 -I experiments/s299r-buzz-pitch-change-within-train/score.py --data-dir "$D" --json-out "$D/t4064.json"
+python3 -I experiments/s299r-buzz-pitch-change-within-train/check.py --data-dir "$D" --score-json "$D/t4064.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.1491`, `p_day = 0.00049`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4065 · Net vertical displacement rate during buzzes vs. preceding RC trains in S299R
+
+[Result](../theories/failed/s299r-buzz-vs-rc-vertical-excursion.md) · [plan](s299r-buzz-vs-rc-vertical-excursion/plan.md) · [scorer](s299r-buzz-vs-rc-vertical-excursion/score.py) · [independent stdlib check](s299r-buzz-vs-rc-vertical-excursion/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-vs-rc-vertical-excursion/score.py --self-test
+python3 -I experiments/s299r-buzz-vs-rc-vertical-excursion/score.py --data-dir "$D" --json-out "$D/t4065.json"
+python3 -I experiments/s299r-buzz-vs-rc-vertical-excursion/check.py --data-dir "$D" --score-json "$D/t4065.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0054`, `p_day = 0.79883`), and `CHECK_PASS max_diff=3.469e-18`.
+
+### T-4067 · Ambient/flow noise level (rms1_25) vs. regular click pace (ICI_med) in S299R
+
+[Result](../theories/failed/s299r-rc-noise-vs-click-pace.md) · [plan](s299r-rc-noise-vs-click-pace/plan.md) · [scorer](s299r-rc-noise-vs-click-pace/score.py) · [independent stdlib check](s299r-rc-noise-vs-click-pace/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-rc-noise-vs-click-pace/score.py --self-test
+python3 -I experiments/s299r-rc-noise-vs-click-pace/score.py --data-dir "$D" --json-out "$D/t4067.json"
+python3 -I experiments/s299r-rc-noise-vs-click-pace/check.py --data-dir "$D" --score-json "$D/t4067.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1172`, `p_day = 0.00732`), and `CHECK_PASS max_diff=4.664e-16`.
+
+### T-4069 · Post-buzz vs. pre-buzz reliable RC train duration in S299R
+
+[Result](../theories/failed/s299r-post-buzz-rc-duration-vs-pre-buzz.md) · [plan](s299r-post-buzz-rc-duration-vs-pre-buzz/plan.md) · [scorer](s299r-post-buzz-rc-duration-vs-pre-buzz/score.py) · [independent stdlib check](s299r-post-buzz-rc-duration-vs-pre-buzz/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-post-buzz-rc-duration-vs-pre-buzz/score.py --self-test
+python3 -I experiments/s299r-post-buzz-rc-duration-vs-pre-buzz/score.py --data-dir "$D" --json-out "$D/t4069.json"
+python3 -I experiments/s299r-post-buzz-rc-duration-vs-pre-buzz/check.py --data-dir "$D" --score-json "$D/t4069.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.1749`, `p_day = 0.32422`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4070 · Post-buzz vs. pre-buzz reliable RC median click pace (ICI_med) in S299R
+
+[Result](../theories/failed/s299r-post-buzz-rc-pace-vs-pre-buzz.md) · [plan](s299r-post-buzz-rc-pace-vs-pre-buzz/plan.md) · [scorer](s299r-post-buzz-rc-pace-vs-pre-buzz/score.py) · [independent stdlib check](s299r-post-buzz-rc-pace-vs-pre-buzz/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-post-buzz-rc-pace-vs-pre-buzz/score.py --self-test
+python3 -I experiments/s299r-post-buzz-rc-pace-vs-pre-buzz/score.py --data-dir "$D" --json-out "$D/t4070.json"
+python3 -I experiments/s299r-post-buzz-rc-pace-vs-pre-buzz/check.py --data-dir "$D" --score-json "$D/t4070.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1056`, `p_day = 0.23438`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4071 · Foraging buzz duration vs. preceding reliable RC train duration in S299R
+
+[Result](../theories/failed/s299r-buzz-duration-vs-preceding-rc-dur.md) · [plan](s299r-buzz-duration-vs-preceding-rc-dur/plan.md) · [scorer](s299r-buzz-duration-vs-preceding-rc-dur/score.py) · [independent stdlib check](s299r-buzz-duration-vs-preceding-rc-dur/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-duration-vs-preceding-rc-dur/score.py --self-test
+python3 -I experiments/s299r-buzz-duration-vs-preceding-rc-dur/score.py --data-dir "$D" --json-out "$D/t4071.json"
+python3 -I experiments/s299r-buzz-duration-vs-preceding-rc-dur/check.py --data-dir "$D" --score-json "$D/t4071.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0931`, `p_day = 0.06396`), and `CHECK_PASS max_diff=4.163e-17`.
+
+### T-4072 · Dynamic body acceleration (odba_rms) vs. start depth in reliable S299R RC trains
+
+[Result](../theories/failed/s299r-rc-odba-vs-depth.md) · [plan](s299r-rc-odba-vs-depth/plan.md) · [scorer](s299r-rc-odba-vs-depth/score.py) · [independent stdlib check](s299r-rc-odba-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-rc-odba-vs-depth/score.py --self-test
+python3 -I experiments/s299r-rc-odba-vs-depth/score.py --data-dir "$D" --json-out "$D/t4072.json"
+python3 -I experiments/s299r-rc-odba-vs-depth/check.py --data-dir "$D" --score-json "$D/t4072.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.2707`, `p_day = 0.00098`), and `CHECK_PASS max_diff=0.000e+00`.
+
+### T-4073 · Foraging buzz body acceleration (odba_rms) vs. start depth in S299R
+
+[Result](../theories/failed/s299r-buzz-odba-vs-depth.md) · [plan](s299r-buzz-odba-vs-depth/plan.md) · [scorer](s299r-buzz-odba-vs-depth/score.py) · [independent stdlib check](s299r-buzz-odba-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-odba-vs-depth/score.py --self-test
+python3 -I experiments/s299r-buzz-odba-vs-depth/score.py --data-dir "$D" --json-out "$D/t4073.json"
+python3 -I experiments/s299r-buzz-odba-vs-depth/check.py --data-dir "$D" --score-json "$D/t4073.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0191`, `p_day = 0.83008`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4074 · Post-train pause duration vs. start depth in reliable S299R RC trains
+
+[Result](../theories/failed/s299r-rc-pause-vs-depth.md) · [plan](s299r-rc-pause-vs-depth/plan.md) · [scorer](s299r-rc-pause-vs-depth/score.py) · [independent stdlib check](s299r-rc-pause-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-rc-pause-vs-depth/score.py --self-test
+python3 -I experiments/s299r-rc-pause-vs-depth/score.py --data-dir "$D" --json-out "$D/t4074.json"
+python3 -I experiments/s299r-rc-pause-vs-depth/check.py --data-dir "$D" --score-json "$D/t4074.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0904`, `p_day = 0.25830`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4076 · Click count per reliable regular search train vs. start depth in S299R
+
+[Result](../theories/failed/s299r-rc-click-count-vs-depth.md) · [plan](s299r-rc-click-count-vs-depth/plan.md) · [scorer](s299r-rc-click-count-vs-depth/score.py) · [independent stdlib check](s299r-rc-click-count-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-rc-click-count-vs-depth/score.py --self-test
+python3 -I experiments/s299r-rc-click-count-vs-depth/score.py --data-dir "$D" --json-out "$D/t4076.json"
+python3 -I experiments/s299r-rc-click-count-vs-depth/check.py --data-dir "$D" --score-json "$D/t4076.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.3151`, `p_day = 0.00049`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4086 · Mean listed click rate vs. active clicking duration per >120 s segment in S429C
+
+[Result](../theories/failed/s429c-segment-click-rate-vs-duration.md) · [plan](s429c-segment-click-rate-vs-duration/plan.md) · [scorer](s429c-segment-click-rate-vs-duration/score.py) · [independent stdlib check](s429c-segment-click-rate-vs-duration/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-segment-click-rate-vs-duration/score.py --self-test
+python3 -I experiments/s429c-segment-click-rate-vs-duration/score.py --data-dir "$D" --json-out "$D/t4086.json"
+python3 -I experiments/s429c-segment-click-rate-vs-duration/check.py --data-dir "$D" --score-json "$D/t4086.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0618`, `p = 0.1906`), and `CHECK_PASS max_diff=2.082e-17`.
+
+### T-4087 · Permutation-referenced lag-1 autocorrelation of deepest listed click depth per segment in S429C
+
+[Result](../theories/current/s429c-segment-max-depth-lag1-perm.md) · [plan](s429c-segment-max-depth-lag1-perm/plan.md) · [scorer](s429c-segment-max-depth-lag1-perm/score.py) · [independent stdlib check](s429c-segment-max-depth-lag1-perm/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-segment-max-depth-lag1-perm/score.py --self-test
+python3 -I experiments/s429c-segment-max-depth-lag1-perm/score.py --data-dir "$D" --json-out "$D/t4087.json"
+python3 -I experiments/s429c-segment-max-depth-lag1-perm/check.py --data-dir "$D" --score-json "$D/t4087.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.3650`, `p = 0.0005`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4088 · Post-peak vs. pre-peak listed click count per deep >120 s segment in S429C
+
+[Result](../theories/failed/s429c-ascent-vs-descent-click-count.md) · [plan](s429c-ascent-vs-descent-click-count/plan.md) · [scorer](s429c-ascent-vs-descent-click-count/score.py) · [independent stdlib check](s429c-ascent-vs-descent-click-count/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-ascent-vs-descent-click-count/score.py --self-test
+python3 -I experiments/s429c-ascent-vs-descent-click-count/score.py --data-dir "$D" --json-out "$D/t4088.json"
+python3 -I experiments/s429c-ascent-vs-descent-click-count/check.py --data-dir "$D" --score-json "$D/t4088.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.2544`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4089 · Within-segment click-pace spread IQR(ln ICI) vs. deepest listed click depth in S429C
+
+[Result](../theories/current/s429c-segment-ici-iqr-vs-max-depth.md) · [plan](s429c-segment-ici-iqr-vs-max-depth/plan.md) · [scorer](s429c-segment-ici-iqr-vs-max-depth/score.py) · [independent stdlib check](s429c-segment-ici-iqr-vs-max-depth/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-segment-ici-iqr-vs-max-depth/score.py --self-test
+python3 -I experiments/s429c-segment-ici-iqr-vs-max-depth/score.py --data-dir "$D" --json-out "$D/t4089.json"
+python3 -I experiments/s429c-segment-ici-iqr-vs-max-depth/check.py --data-dir "$D" --score-json "$D/t4089.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.2276`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4090 · Last vs. first click-bout pace ln(ICI_last / ICI_first) in S429C (Exploratory)
+
+[Result](../theories/current/s429c-first-vs-last-bout-pace.md) · [plan](s429c-first-vs-last-bout-pace/plan.md) · [scorer](s429c-first-vs-last-bout-pace/score.py) · [stdlib arithmetic check](s429c-first-vs-last-bout-pace/check.py) · [post-hoc depth-matching diagnostics](s429c-first-vs-last-bout-pace/posthoc_depth_match.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified; no separate license identified; local analysis only). Note: `check.py` shares `score.py`'s loader and filters (verifies arithmetic, not plan compliance; plan-vs-code discrepancies and depth-matched null are documented in the result page).
+
+```bash
+python3 -I experiments/s429c-first-vs-last-bout-pace/score.py --self-test
+python3 -I experiments/s429c-first-vs-last-bout-pace/score.py --data-dir "$D" --json-out "$D/t4090.json"
+python3 -I experiments/s429c-first-vs-last-bout-pace/check.py --data-dir "$D" --score-json "$D/t4090.json"
+python3 -I experiments/s429c-first-vs-last-bout-pace/posthoc_depth_match.py --data-dir "$D"
+```
+
+Expect `SELF_TEST_PASS`, `P1` `-0.4145` (`p = 0.0001`), `CHECK_PASS max_diff=5.551e-17`, and depth-matched `|dz| < 25 m` `+0.0010` (`p = 0.9902`).
+
+### T-4107 · Within-date per-coda vowel mismatch fraction (mismatchpct) vs. click count in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-mismatch-rate-vs-click-count.md) · [plan](s03-mismatch-rate-vs-click-count/plan.md) · [scorer](s03-mismatch-rate-vs-click-count/score.py) · [stdlib verifier](s03-mismatch-rate-vs-click-count/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-mismatch-rate-vs-click-count/score.py --self-test
+python3 -I experiments/s03-mismatch-rate-vs-click-count/score.py --data-dir "$D" --json-out "$D/t4107.json"
+python3 -I experiments/s03-mismatch-rate-vs-click-count/check.py --data-dir "$D" --score-json "$D/t4107.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1436`, `p = 0.0052`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4119 · Paired buzz vs. preceding regular-click peak level (zpeak0_buzz - zpeak0_rc) in S299R (Exploratory)
+
+[Result](../theories/current/s299r-buzz-zpeak-vs-rc-zpeak.md) · [plan](s299r-buzz-zpeak-vs-rc-zpeak/plan.md) · [scorer](s299r-buzz-zpeak-vs-rc-zpeak/score.py) · [stdlib verifier](s299r-buzz-zpeak-vs-rc-zpeak/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-buzz-zpeak-vs-rc-zpeak/score.py --self-test
+python3 -I experiments/s299r-buzz-zpeak-vs-rc-zpeak/score.py --data-dir "$D" --json-out "$D/t4119.json"
+python3 -I experiments/s299r-buzz-zpeak-vs-rc-zpeak/check.py --data-dir "$D" --score-json "$D/t4119.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-14.4351`, `p = 0.0002`), and `CHECK_PASS max_diff=3.553e-15`.
+
+### T-4124 · Within-whale deepest listed click depth vs. final-click depth fraction (z_last / max_seg_z) in S429C (Exploratory)
+
+[Result](../theories/current/s429c-final-click-depth-fraction-vs-max-depth.md) · [plan](s429c-final-click-depth-fraction-vs-max-depth/plan.md) · [scorer](s429c-final-click-depth-fraction-vs-max-depth/score.py) · [stdlib verifier](s429c-final-click-depth-fraction-vs-max-depth/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-final-click-depth-fraction-vs-max-depth/score.py --self-test
+python3 -I experiments/s429c-final-click-depth-fraction-vs-max-depth/score.py --data-dir "$D" --json-out "$D/t4124.json"
+python3 -I experiments/s429c-final-click-depth-fraction-vs-max-depth/check.py --data-dir "$D" --score-json "$D/t4124.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3321`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4193 · Within-date coda duration vs. interval CV across Mediterranean BAL and HEL (S782M) (Exploratory)
+
+[Result](../theories/current/s782m-ici-cv-vs-duration.md) · [plan](s782m-ici-cv-vs-duration/plan.md) · [scorer](s782m-ici-cv-vs-duration/score.py) · [stdlib verifier](s782m-ici-cv-vs-duration/check.py). Reuses pinned `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`, `clean`, 33 `T-3340` duplicates excluded) outside the repository.
+
+```bash
+python3 -I experiments/s782m-ici-cv-vs-duration/score.py --self-test
+python3 -I experiments/s782m-ici-cv-vs-duration/score.py --data-dir "$D" --json-out "$D/t4193.json"
+python3 -I experiments/s782m-ici-cv-vs-duration/check.py --data-dir "$D" --score-json "$D/t4193.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3139`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
+
