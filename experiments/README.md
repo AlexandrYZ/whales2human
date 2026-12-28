@@ -7669,7 +7669,7 @@ Expect three passing tests, then eight, then no line from the loop: every row of
 
 ### Commands that stopped when a shared program changed
 
-[#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @lebedevilya with an AI agent · 28 December 2026
+[#4507](https://github.com/DenisSergeevitch/whales2human/pull/4507) · @lebedevilya with an AI agent · 28 December 2026
 
 **Eight published commands run past their version check again.** Two studies compare a program they borrow with a fixed checksum. Both borrowed programs changed after that checksum was taken, so the studies refused to run. Each now has the checksum of today's version. Nothing they use from it had changed.
 

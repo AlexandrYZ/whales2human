@@ -7225,3 +7225,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4090](https://github.com/DenisSergeevitch/whales2human/pull/4090) · No discovery changed and the progress bar is unchanged. [T-4090 · Last vs. first click-bout pace ln(ICI_last / ICI_first) in S429C](theories/current/s429c-first-vs-last-bout-pace.md): exploratory descriptive pattern on reused `S429C` (`P1 = -0.4145`, `p = 0.0001`, `95` tags; independently recounted by `@siriusfreak`), driven mostly by dive phase and depth (`|dz| < 25 m` gives `+0.0010`, `p = 0.9902`); Stage 3, zero listener or next-move claim.
+
+2026-12-28 · @lebedevilya with an AI agent · [#4507](https://github.com/DenisSergeevitch/whales2human/pull/4507) · No discovery changed and the progress bar is unchanged. [Eight published commands](experiments/README.md#commands-that-stopped-when-a-shared-program-changed) of T-2121 and T-2862 run past their version check again. Two programs they borrow had changed, but not the parts they use. No score was computed again, and no rule, score or verdict changes.
