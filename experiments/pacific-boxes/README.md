@@ -33,6 +33,7 @@ bash evaluate.sh work/t24 work/result work/current BACNH CQSH CBCH KEMFH      # 
 python3 after.py tracks-2024.csv.gz && python3 split.py tracks-2024.csv.gz && python3 split_atlantic.py
 python3 carried.py tracks-2024.csv.gz work/current 93              # CQSH, frame 93 degrees
 python3 water_runs.py tracks-2024.csv.gz work/current 93
+python3 alone.py tracks-2024.csv.gz work/current 93
 python3 sides.py work/t24/BACNH work/t24/CQSH work/t24/CBCH work/t24/KEMFH
 ```
 
