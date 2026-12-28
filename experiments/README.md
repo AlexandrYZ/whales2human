@@ -64360,4 +64360,4 @@ python3 -I experiments/s02-final-step-ratio-vs-duration/score.py --data-dir "$D"
 python3 -I experiments/s02-final-step-ratio-vs-duration/check.py --data-dir "$D" --score-json "$D/t4188.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0851`, `p = 0.0014`), and `CHECK_PASS max_diff=6.939e-18`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0882`, `p = 0.0010`), and `CHECK_PASS max_diff=6.939e-18`.
