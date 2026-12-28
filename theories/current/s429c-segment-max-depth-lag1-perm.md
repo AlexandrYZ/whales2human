@@ -25,6 +25,10 @@ Across consecutive deep `> 120 s`-delimited click segments (`>= 6` pairs/tag, `1
 - **Strongest limitation:** Segmenting `clall.txt` by `> 120 s` gaps can split a single dive (`T-3524`), and nonlinear bathymetric or water-mass drift along a whale's track can still induce positive lag-1 depth similarity beyond linear detrending (`G4`).
 - **Next decisive test:** Test lag-1 maximum dive depth persistence on multi-day pressure-sensor tags while controlling for local seafloor bathymetry.
 
+
+
+**Implementation thresholds and exploratory `> 420 s` pause sensitivity (@sergey-nechaev):** Note that `score.py` additionally requires each segment to contain `>= 30` clicks and span `>= 300 s` (without those two code-level thresholds, the plan text alone gives `55` tags, `564` pairs, `+0.321`, same verdict). As an exploratory check against within-dive splitting at `120 s`, raising the inter-segment pause threshold to `> 420 s` preserves the positive autocorrelation (`P1 = +0.388`, `55` tags, `546` pairs; `G2 = +0.346`, `43` days; `G4 = +0.242`, CI `[0.15, 0.33]`).
+
 ## Reproduction
 
 ```bash
