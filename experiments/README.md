@@ -65989,3 +65989,8 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Reversal test for selected forecast 2729
 
 [T-4015 plan](rise-order/plan.md) · [Replay](rise-order/README.md) · [Report](../theories/failed/rise-order.md). 2729 failed the four-second net rise rule after one score omission.
+
+## Order within a pair of gaps
+
+[T-4024 plan](gap-halves/plan.md) · [Replay](gap-halves/README.md) · [Report](../theories/failed/gap-halves.md). Separate order and position in #4015.
+
