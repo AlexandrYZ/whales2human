@@ -1444,6 +1444,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 [T-3540 · Role changes on the tempo roster](role-jump/README.md) · [Plan](role-jump/plan.md)
 
 [T-4014 · Timing on paired tags](earlier-tag/README.md) · [Result](../theories/failed/earlier-tag.md) · [#4014](https://github.com/DenisSergeevitch/whales2human/pull/4014). Test relative vibration on linked triples and bound the effect of choosing a different reference click per call. Python, S06 and S19A.
+[T-4544 · Discovery evidence cards](discovery-evidence-cards/README.md) · [Scope](discovery-evidence-cards/plan.md) · [#4544](https://github.com/DenisSergeevitch/whales2human/pull/4544). Review one claim, proposed grouping, caveat and next check per report. Export the cards and compare paired source flags.
+
 ## T-3412 · Dual-viewpoint sperm whale pulse spacing across two oceans (`S-MBARC-ONSLOW`, `S-MBARC-PS`, `S-MBARC-SOCAL`)
 
 [Discovery page](../discoveries/dual-viewpoint-ipi.md) · [Replay README](dual-viewpoint-ipi/README.md) · [Frozen plan](dual-viewpoint-ipi/plan.md) (`1728be289`) · [Wave 2 plan](dual-viewpoint-ipi/wave2/plan-wave2.md) (`f098f6032`) · [Wave 3 plan](dual-viewpoint-ipi/wave3/plan-wave3.md) (`f0a21c072`) · [Post-hoc audit](dual-viewpoint-ipi/posthoc.txt).
