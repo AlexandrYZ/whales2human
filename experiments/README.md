@@ -64360,4 +64360,4 @@ python3 -I experiments/s782m-4click-final-pause-elasticity/score.py --data-dir "
 python3 -I experiments/s782m-4click-final-pause-elasticity/check.py --data-dir "$D" --score-json "$D/t4190.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1089`, `p = 0.0815`), and `CHECK_PASS max_diff=5.551e-17`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1088`, `p = 0.0819`), and `CHECK_PASS max_diff=5.551e-17`.
