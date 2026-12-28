@@ -5,6 +5,8 @@ import hashlib
 import importlib.util
 import sys
 from collections import Counter, defaultdict
+from itertools import combinations
+from math import comb
 from pathlib import Path
 from statistics import median
 
@@ -42,8 +44,17 @@ def inputs():
 
 
 def coverage(yaw, cases):
-    masks = {"none": set(), "steady": set(), "both": set(), "any": set()}
+    masks = {
+        "none": set(),
+        "outside": set(),
+        "steady": set(),
+        "both": set(),
+        "any": set(),
+    }
     counts = Counter()
+    used = defaultdict(set)
+    for c in cases:
+        used[c.file].update((c.a, c.b))
     for rec, batch in sorted(yaw.groups(cases, lambda c: c.file[0]).items()):
         tracks = defaultdict(set)
         good = defaultdict(dict)
@@ -58,7 +69,12 @@ def coverage(yaw, cases):
             l, r = (good[stamp, c.m + i] for i in (2, 3))
             common = others & l.keys() & r.keys()
             steady = {i for i in common if abs(yaw.change(l[i], r[i])) <= 4}
-            for name, ids in (("any", others), ("both", common), ("steady", steady)):
+            for name, ids in (
+                ("any", others),
+                ("both", common),
+                ("steady", steady),
+                ("outside", steady - used[c.file]),
+            ):
                 if ids:
                     counts[name] += 1
                     masks[name].add(c.file)
@@ -86,13 +102,13 @@ def coverage(yaw, cases):
 
 def contributions(yaw, cases, radius):
     blocks = yaw.groups(cases, lambda c: c.block)
-    for block, batch in blocks.items():
+    for batch in blocks.values():
         days = yaw.groups(batch, lambda c: c.file[1][:8])
         for day in days.values():
             n = len(blocks) * len(days) * len(day)
             for file, rows in yaw.groups(day, lambda c: c.file).items():
 
-                def score(rate):
+                def score(rate, rows=rows, n=n):
                     return sum(c.gain(c.d > rate) for c in rows) / n
 
                 gains = [score(rate) for rate in yaw.offsets(rows, radius)]
@@ -103,8 +119,33 @@ def upper(values, covered, choice):
     return sum(v[choice if k in covered else 2] for k, v in values.items())
 
 
+def sensitivity(yaw, cases, masks):
+    base = dict(contributions(yaw, cases, 5))
+    possible = sum(v[2] for v in base.values())
+    differences = [hi - zero for _, zero, hi in base.values() if hi > zero]
+    inert = len(base) - len(differences)
+    k = len(masks["steady"])
+    below = sum(
+        comb(inert, k - i)
+        for i in range(k + 1)
+        for subset in combinations(differences, i)
+        if possible - sum(subset) < 0.010
+    )
+    print("subsets below", below, "of", comb(len(base), k))
+    for name in ("steady", "outside"):
+        files = masks[name]
+        previous = {}
+        for radius in range(6):
+            limits = dict(contributions(yaw, cases, radius))
+            gains = {f: limits[f][2] if f in files else v[2] for f, v in base.items()}
+            changes = [f for f, v in gains.items() if v > previous.get(f, v)]
+            print(name, radius / 10, f"{sum(gains.values()):+.6f}", changes)
+            previous = gains
+
+
 def forecast(yaw, cases):
     masks = coverage(yaw, cases)
+    sensitivity(yaw, cases, masks)
     yaw.show("panel", cases, 5)
     for radius in (4, 5, 20):
         data = dict(contributions(yaw, cases, radius))
@@ -196,7 +237,7 @@ def ships(yaw, recs, issues):
                     continue
                 start = l[0][2] + l[0][3]
 
-                def heard(row):
+                def heard(row, start=start):
                     return yaw.wrap(row[2] + row[3] - start)
 
                 raw = median(map(heard, r)) - median(map(heard, l))
