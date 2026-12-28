@@ -4,18 +4,19 @@
 
 @sergey-nechaev with @lemonleks · [#3198](https://github.com/DenisSergeevitch/whales2human/pull/3198) · Agent: Claude Code (Opus 5.6)
 
-One sperm whale makes a coda, a short pattern of clicks. Another one, in another direction, is hunting and clicks about twice a second. **Does the second whale do anything that it would not have done anyway?** We asked at 445 codas or coda-like rows in 129 recordings from Blake Escarpment, off the south-eastern United States. For chance the codas of each recording move together to other times, 999 times.
+One sperm whale makes a coda, a short pattern of clicks. Another one, in another direction, is hunting and clicks about twice a second. **Does the second whale do anything that it would not have done anyway?** We asked at 445 codas or coda-like rows in 129 recordings from Blake Escarpment, off the south-eastern United States. For chance the codas of each recording move together to other times, 999 times. The [guide to listener tests](../current/listener-summary.md) puts the result beside the others.
 
 ## What came out
 
 | After another whale's coda | Cases | Encounters | More than usual (95%) | Usual | *p* | corrected | By the plan |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **Silent** for 4 s or more | 402 | 17 | +1.2 in 100 listeners (−7.8 to +10.2) | 16.7 | .523 | .523 | cannot tell |
+| **Silent** for 4 s or more | 402 | 17 | +1.2 in 100 cases (−7.8 to +10.2) | 16.7 | .523 | .523 | cannot tell |
 | **Pace,** time between clicks | 69 | 15 | +3.1% (+0.2 to +6.0) | −0.9% | .016 | .064 | cannot tell |
 | **Head,** change of loudness | 364 | 17 | −0.15 dB (−0.42 to +0.12) | 2.44 dB | .234 | .468 | no change larger than 15 in 100 listeners by 10 dB, all rows together |
 | **Course** towards the caller | 127 | 18 | +0.07 (−0.03 to +0.17) | 0.01 | .148 | .444 | no change larger than 40 in 100 whales, all rows together |
 
-- **Silent:** 72 of 402 listeners stopped for 4 s or more, 17.9 in 100. The range holds no change and also one listener in ten.
+- **What a case is:** one listener at one coda, so one whale can stand there several times. For the pace it is one bout of codas, its listeners averaged, and for the course one whale in one recording.
+- **Silent:** in 72 of 402 cases, 17.9 in 100, the clicks from the listener's direction were gone for 4 s or more. The range holds no change and also one listener in ten.
 - **Pace:** alone it has *p* = .016, but four questions were asked. Corrected for that it is no proof ([more](#the-pace-for-whoever-asks-next)). Percent here are hundredths of a logarithm, so 6.0 is a real 6.2%.
 - **Head:** if 15 in 100 listeners became 10 dB louder or fainter, as when a whale turns its narrow beam, we would say "no change" by mistake in 1 to 2% of tries. If only those answer whose answer reaches the recorder last, in 11%.
 - **Course:** a whale that turns straight to the caller and keeps on scores 0.95. If 40 in 100 did, we would say "no change" by mistake in 1% of tries. The course is a direction as heard at the recorder. It does not say whether a whale came nearer.
@@ -70,7 +71,7 @@ Four of the 37 *p* in the [score](../../experiments/coda-answer/scored/answer.tx
 
 ## The pace, for whoever asks next
 
-**One number stands out, and it is a lead, not a finding.** In the 15 s after a coda that begins a bout, listeners clicked 2.2% slower than in the 15 s before it. Usually they click 0.9% faster. It is not there before the coda, and without any one encounter +2.4% or more is left.
+**One number stands out, and it is a lead, not a finding.** In the 15 s after a coda that begins a bout, listeners clicked 2.2% slower than in the 15 s before it. Usually they click 0.9% faster. Without any one encounter +2.4% or more is left. Before the coda we measured −0.9% (−3.6 to +1.8), so a change that had already begun is not ruled out.
 
 Against it:
 
@@ -79,14 +80,14 @@ Against it:
 - The +3.5% at the new moments is no second proof, because 54 of the 69 cases lie there. At those 140 s or more from every moment looked at before it is +2.4%, *p* = .103.
 - A change that both whales share within the last half minute looks the same.
 
-**Asked before, at tagged whales off Dominica:** after 34 codas of others they clicked 2.6% slower than at matched moments, one-sided *p* = .297. Where depth, speed and pace all matched, after 24 codas, they clicked 0.8% faster ([T-2415](coda-echolocation-pause.md) by @kviz781). That neither supports the lead nor speaks against it.
+**Asked before at two other places, and neither shows it.** At tagged whales off Dominica: after 34 codas of others they clicked 2.6% slower than at matched moments, one-sided *p* = .297. Where depth, speed and pace all matched, after 24 codas, they clicked 0.8% faster ([T-2415](coda-echolocation-pause.md) by @kviz781). Off Hawaii: −0.2% (−3.1 to +2.7) in 77 bouts on four dates, but the method was built on these dates, so it is no test ([T-1415](../current/hawaii-coda-effect.md) by @yesetsissenov). The three measure the pace in different ways and cannot be put into one number. The other two neither support the lead nor speak against it.
 
 It needs other calls. The list at Blake Escarpment is used up.
 
 ## What this can and cannot say
 
 - **How much it could see,** in 200 tries each: one listener in ten who falls silent 72%, one in seven 96%. All clicking 10% slower 76%. One in ten by 10 dB 68%. 40 of 100 whales who turn 90%. If whales answer only the first coda of a bout, one in ten who falls silent 16%.
-- **Listeners near the caller.** @lemonleks split them by a rule that was public before. Those nearer than 2 km show no answer either, and only a strong one could have shown ([#4260](https://github.com/DenisSergeevitch/whales2human/pull/4260)). Whether a listener heard the coda we do not know.
+- **Listeners near the caller.** @lemonleks split them by a rule that was public before. Those nearer than 2 km show no answer either. That is weak evidence: with one in ten of them made silent, the range left out zero in 25% of 200 tries ([#4260](https://github.com/DenisSergeevitch/whales2human/pull/4260)). Whether a listener heard the coda we do not know.
 - **A silence is a direction without clicks.** The whale may have turned its beam away or swum aside. Counted with all later clicks of its track the excess is +1.3 in 100 (−7.1 to +9.8), with all within 10 degrees +0.3 (−4.9 to +5.5) ([output](../../experiments/coda-answer/scored/aside.txt)).
 - **Whales that drop out.** 118 of 534 whales, 22%, had no place a minute after the coda, so their course has no vote. Usually it is 19%.
 - **Codas that the search missed** may lie at the moments we compare with. The search finds 46 of 100 added codas again.
@@ -98,7 +99,7 @@ It needs other calls. The list at Blake Escarpment is used up.
 
 ## Who did what
 
-@lemonleks's team ran the score once and published it as it came. A second program, written for them by GPT-6.3 Astra from the words of the plan alone, gives the same in all 73 lines that both print. We ran the three side counts of the plan once each. After that we ran both programs again on our own computer and got the same, byte for byte ([all outputs](../../experiments/coda-answer/scored/README.md)).
+@lemonleks's team ran the score once and published it as it came. A second program, written for them by GPT-6.3 Astra from the words of the plan alone, gives the same in all 73 lines that both print. We ran the three side counts of the plan once each. After that we ran both programs again on our own computer and got the same, byte for byte ([all outputs](../../experiments/coda-answer/scored/README.md)). @lemonleks then held this page against the outputs and asked for four more careful sentences, which are in it.
 
 @abarsegov, @astandrik, @eugeneasib, @GusevV1987, @lwroo, @raphaelorlev, @solucas1 and the maintainer found faults or gaps in the plan before the score. It is better for each of them ([list](../../experiments/coda-answer/plan.md#changes-since-the-plan-is-public)).
 
