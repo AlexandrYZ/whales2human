@@ -73,7 +73,7 @@ So the codas are real, and some may be the wearer's, calling near its own loose 
 | As published | 275 on 13 dates | 2 of 8 | 57.1, 56.9, 56.0, **26.1 ms** | inconclusive |
 | **Without the 25** | 270 on 13 dates | 6 of 10, on two dates | 70.4, 71.5, 70.6, **30.1 ms** | **the forecast fails** |
 
-Five cases of 16 April go, and the models fitted without them oppose each other more often on 2 March 2015. Repeating the last gap is better by 40 ms, before by 31, so the title of the page, "did not improve", stands and is now also the planned verdict. The three ways of changing the rows give the same numbers, and so does ending the whole tag. The [second program](../recheck-fresh-stale-opening-gap/check.py) of the study confirms all 270 cases.
+Five cases of 16 April go, and the models fitted without them oppose each other more often on 2 March 2015. Repeating the last gap is better by 40 ms, before by 31, so the title of the page, "did not improve", stands and is now also the planned verdict. Another label, no rows and the whole tag ended give the same numbers. The [second program](../recheck-fresh-stale-opening-gap/check.py) of the study confirms all 270 cases.
 
 ## Eight results chosen by hand
 
