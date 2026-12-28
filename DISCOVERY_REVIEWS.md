@@ -189,6 +189,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3564](https://github.com/DenisSergeevitch/whales2human/pull/3564) · No discovery changed. [T-3564](experiments/noise-shortening/README.md) This timing-informed detector and vessel-noise proxy do not identify a behavioral cause.
 
+2026-12-27 · @alitsvin with Codex · [#4045](https://github.com/DenisSergeevitch/whales2human/pull/4045) · No discovery changed. [T-3578](experiments/first-archive/README.md) Scaling by type spread raised mean false acceptance from 9.17% to 20.44% on 90 first records. Familiar coverage rose from 56.53% to 72.00%. The archive uses timing-derived labels.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3578](https://github.com/DenisSergeevitch/whales2human/pull/3578) · No discovery changed. [T-3578](experiments/type-refusal/README.md) No catalogue passed all requirements. Coverage matching uses evaluation distributions. Updated 2026-12-27. The comparison by coda and label separation is exploratory. The original decision stands.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3567](https://github.com/DenisSergeevitch/whales2human/pull/3567) · No discovery changed. [T-3567](experiments/stereo-copy/README.md) A silent S06 control channel blocked the full comparison. The channel 1 to 3 check is exploratory. No independent second observation established.
