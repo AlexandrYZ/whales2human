@@ -52,10 +52,11 @@ def load_s02(data_dir: Path) -> list[dict]:
             clan = (r.get("clan_name") or "").strip()
             dt = (r.get("date") or "").strip()
             loc = (r.get("loc") or "").strip()
-            if clan not in CLANS or not dt:
+            if clan not in CLANS or not dt or len(dt) < 8:
                 continue
-            icis = [v for k in range(1, 26) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
-            if len(icis) >= 3:
+            nc = pfloat(r.get("nclicks"))
+            icis = [v for k in range(1, 31) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
+            if len(icis) >= 3 and (nc is None or int(round(nc)) == len(icis) + 1):
                 rows.append({"date": dt, "loc": loc, "clan": clan, "icis": icis, "dur": sum(icis)})
     assert len(rows) > 0
     return rows
@@ -110,32 +111,33 @@ def coda_xy(icis, dur):
 
 def evaluate_spec(rows, spec: str, seed: int) -> dict:
     min_n = 20 if spec == "G1" else 6
-    by_d = defaultdict(list)
-    date_loc = {}
+    by_k = defaultdict(list)
     for r in rows:
         if spec == "G3" and r["clan"] != "REG":
             continue
         if spec == "G4" and r["clan"] != "SH":
             continue
+        if spec == "G2" and not r["loc"]:
+            continue
         xy = coda_xy(r["icis"], r["dur"])
         if xy is not None:
-            by_d[r["date"]].append(xy)
-            date_loc[r["date"]] = r["loc"]
+            key = (r["loc"], r["date"]) if spec == "G2" else r["date"]
+            by_k[key].append(xy)
     dvals, n_items = {}, 0
-    for dt in sorted(by_d):
-        arr = by_d[dt]
+    by_l = defaultdict(list)
+    for k in sorted(by_k):
+        arr = by_k[k]
         if len(arr) < min_n:
             continue
         rho = spearman_rho([a[0] for a in arr], [a[1] for a in arr])
         if rho is not None:
-            dvals[dt] = rho
             n_items += len(arr)
+            if spec == "G2":
+                by_l[k[0]].append(rho)
+            else:
+                dvals[k] = rho
     if spec == "G2":
-        by_l = defaultdict(list)
-        for dt, v in dvals.items():
-            if date_loc.get(dt):
-                by_l[date_loc[dt]].append(v)
-        dvals = {k: float(np.mean(vs)) for k, vs in by_l.items()}
+        dvals = {loc: float(np.mean(vs)) for loc, vs in by_l.items()}
     return unit_stats(dvals, n_items, seed)
 
 def self_test() -> None:

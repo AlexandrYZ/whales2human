@@ -63,31 +63,33 @@ def coda_xy(icis, dur):
 
 def eval_spec_py(rows, spec):
     min_n = 20 if spec == "G1" else 6
-    by_d, date_loc = defaultdict(list), {}
+    by_k = defaultdict(list)
     for r in rows:
         if spec == "G3" and r["clan"] != "REG":
             continue
         if spec == "G4" and r["clan"] != "SH":
             continue
+        if spec == "G2" and not r["loc"]:
+            continue
         xy = coda_xy(r["icis"], r["dur"])
         if xy is not None:
-            by_d[r["date"]].append(xy)
-            date_loc[r["date"]] = r["loc"]
+            key = (r["loc"], r["date"]) if spec == "G2" else r["date"]
+            by_k[key].append(xy)
     dvals, n_items = {}, 0
-    for dt in sorted(by_d):
-        arr = by_d[dt]
+    by_l = defaultdict(list)
+    for k in sorted(by_k):
+        arr = by_k[k]
         if len(arr) < min_n:
             continue
         rho = spearman_py([a[0] for a in arr], [a[1] for a in arr])
         if rho is not None:
-            dvals[dt] = rho
             n_items += len(arr)
+            if spec == "G2":
+                by_l[k[0]].append(rho)
+            else:
+                dvals[k] = rho
     if spec == "G2":
-        by_l = defaultdict(list)
-        for dt, v in dvals.items():
-            if date_loc.get(dt):
-                by_l[date_loc[dt]].append(v)
-        dvals = {k: sum(vs) / len(vs) for k, vs in by_l.items()}
+        dvals = {loc: sum(vs) / len(vs) for loc, vs in by_l.items()}
     vals = [dvals[k] for k in sorted(dvals)]
     return len(vals), n_items, (sum(vals) / len(vals) if vals else None)
 
@@ -103,10 +105,11 @@ def main():
             clan = (r.get("clan_name") or "").strip()
             dt = (r.get("date") or "").strip()
             loc = (r.get("loc") or "").strip()
-            if clan not in CLANS or not dt:
+            if clan not in CLANS or not dt or len(dt) < 8:
                 continue
-            icis = [v for k in range(1, 26) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
-            if len(icis) >= 3:
+            nc = pfloat(r.get("nclicks"))
+            icis = [v for k in range(1, 31) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
+            if len(icis) >= 3 and (nc is None or int(round(nc)) == len(icis) + 1):
                 rows.append({"date": dt, "loc": loc, "clan": clan, "icis": icis, "dur": sum(icis)})
     scored = json.loads(args.score_json.read_text(encoding="utf-8"))["results"]
     max_diff = 0.0
