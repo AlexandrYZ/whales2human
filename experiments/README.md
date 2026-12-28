@@ -49942,6 +49942,8 @@ retains all 1,788 primary and three separate forecasts.
 
 [T-1171 weak clicks](../theories/failed/pace-noise.md#limits-and-replay) · [Plan](pace-noise/plan.md) · [#3728](https://github.com/DenisSergeevitch/whales2human/pull/3728). Recount the joint contribution of weak detections offline. Three NOAA minutes support a separate injection control.
 
+[T-1171 · Choosing one direction](../theories/failed/pace-memory.md#replay) · [Plan](pace-memory/plan.md) · [#3766](https://github.com/DenisSergeevitch/whales2human/pull/3766). Replay the 1,882 forecasts against earlier tracks with `python3 -I experiments/pace-memory/score.py` (NumPy 2.3.5) and `python3 -I experiments/pace-memory/check.py`. Expect −0.064549% saved against shared history.
+
 [Plan](beat-pace-plan.md) · [scorer](beat_pace.py) · [followed tracks as text](beat-pace-trains.txt) and their [reader](beat_trains.py) · [independent recount](beat_pace_check.py) · [control and post hoc checks](beat_pace_posthoc.py) · [click tables](beat_clicks.py) · [recorded outputs](beat-pace-checks.md) · [result](../theories/current/side-by-side.md).
 
 The [changing-delay audit](../theories/failed/moving-search-copy.md) uses those followed tracks to test a delayed-copy explanation. Run `python -I experiments/moving-search-copy/score.py` from the repository root. No real pair passed the [planned screen](moving-search-copy/plan.md) in 1,049 covered minutes. The October control fell one recovery short, so the test is inconclusive.
