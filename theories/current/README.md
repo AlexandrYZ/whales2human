@@ -224,6 +224,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3585 · Counting isolated sounds before hunting trains can change the sign](isolated-start.md). Test isolated sounds with independently resolved tracks and orientation. [Matched gaps](../../experiments/isolated-ray/README.md) leave one angular discrepancy in 38 high-quality pairs.
 
+[T-4427 · When can we predict a secondary peak?](secondary-arrivals.md) · Matching peaks occurred in 286/657 short forecasts vs 4 and 4 at shifted times. A rapid train fits two apparent echoes in a selected recording. [#4427](https://github.com/DenisSergeevitch/whales2human/pull/4427)
+
 [T-3875 · Early pairs and late echoes](echo-filter.md) · The filter found 210/348 copies and rejected 18/348 distinct trains as echoes. Correlation found 60 copies and rejected 50 distinct trains. No tested condition met both limits. Measure naturally reflected and independently emitted pulses with external timing before vetoing a second path. @eugeneasib · [#3875](https://github.com/DenisSergeevitch/whales2human/pull/3875) Review update. No planned condition reached 80% recall. The primary filter found 210/348 copies and called 18/348 distinct trains echoes. Interleaving frequencies post hoc raised recall to 256/348 (73.6%), still short. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3875#pullrequestreview-6521544270).
 
 [T-3562 · A timing cutoff separates every constructed archive label before listening](coda-transfer.md). Obtain independently labeled examples of both classes on one device within each archive.
