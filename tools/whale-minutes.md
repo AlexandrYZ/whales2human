@@ -29,6 +29,8 @@ whales["day"] = whales.recording.str[:8]                    # the UTC day on whi
 whales = whales.merge(days[["recorder", "day", "kind"]], how="left", on=["recorder", "day"], validate="many_to_one")
 whales = whales.merge(fits, how="left", on=["recorder", "recording"], validate="many_to_one")
 double = whales.recorder.isin(["VAC2018-510", "VAC2019-510"]) & (whales.interval >= 1.4) & (whales.low >= 0.9)   # 47 rows
+share = whales[~double].groupby(["recorder", "day"]).pulses.transform(lambda x: x.notna().mean())
+whales.loc[share.index[(whales.kind[share.index] == "sperm") & (share < 0.15)], "kind"] = ""   # 3 rows of 19 days that were `sperm` by these clicks alone
 likely = whales[(whales.kind != "other") & (whales.fit >= 70) & ~double]                 # 15,527 of 15,832 rows
 paced = likely[likely.uneven.between(0.5, 10, inclusive="left") & (likely.steady >= 60)]   # 13,341 rows
 ```
