@@ -6,6 +6,8 @@
 
 Both questions can pass under shared phase without a response. Failure of the tests or a small shared-phase bound would undermine the example. [T-4223](https://github.com/DenisSergeevitch/whales2human/pull/4223) by @sergey-nechaev at 45f431d0. Public method and timing code with artificial times only. No SADEON data.
 
+**Follow-up from T-4223.** In [@sergey-nechaev’s simulations](https://github.com/DenisSergeevitch/whales2human/pull/4500#pullrequestreview-6530402655), one shared-rank arrangement gave 5.8% for question 1 and 3.1% for both questions. As [the author clarified](https://github.com/DenisSergeevitch/whales2human/pull/4500#issuecomment-8160659855), maximizing the variance of a sum need not maximize the chance of crossing both thresholds. Those rates describe particular simulated schedules. They provide no upper bound and use a different design from the ten encounters here.
+
 ## Next check
 
 Count encounters with usable reverse controls and check whether file shifts preserve within-encounter timing. Keep the original result and label any new analysis separately. See [Movement and hunting](listener-summary.md) and [Chance, ranges and power](chance-summary.md) for the wider questions.

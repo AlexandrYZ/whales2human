@@ -139,8 +139,6 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
 
-[T-4500 · Shared timing within encounters](shared-hunt-phase.md) · With ten independent synthetic encounters and four files apiece, one event passing both questions has probability 10.74% at fully shared phase, versus 0.0133% under independent files. This is a constructed lower bound for passing, with no field error rate implied. @eugeneasib · [#4500](https://github.com/DenisSergeevitch/whales2human/pull/4500)
-
 [T-3864 · Adriatic label sensitivity](adriatic-labels.md) · 27/11,041 runs changed on 7/213 days. Under every rule 1,322 sperm whale and 3,962 beaked whale runs kept their labels. Eleven switched species between extreme assignments. Compare timing alone on the stable subset and keep the third deployment out of development. @eugeneasib · [#3864](https://github.com/DenisSergeevitch/whales2human/pull/3864) Review update. At 1.5 s, cleaning changes 27/50 runs with repeated times (54%) and 27/11,041 overall (0.245%). Changes occur on seven of the ten days with repeats. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3864#issuecomment-8122511026).
 
 [T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal.md). [Earlier calibration](../../experiments/first-archive/README.md) missed 80% familiar coverage. Check coverage on independently annotated future calls at returning sites.
@@ -148,6 +146,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3865 · Coda timing on Adriatic runs](adriatic-rhythm.md) · Forward timing hits fell from 5,755/144,755 runs overall to 0/426 sperm whale and 0/1,897 beaked whale runs with stable labels. One stable run passed backwards. Verify the timing hits on independently reviewed windows with coverage and direction evidence. @eugeneasib · [#3865](https://github.com/DenisSergeevitch/whales2human/pull/3865) Review update. No forward hits in 426 stable sperm whale runs. A reviewer found 50/759 eligible Mediterranean codas passed and 3,517 four-click codas were ineligible. Zero hits cannot establish absence. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3865#issuecomment-8122843931).
 
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy.md). Verify channel routing and repeat on documented spaced receivers.
+
+[T-4500 · Shared timing within encounters](shared-hunt-phase.md) · With ten independent synthetic encounters and four files apiece, one event passing both questions has probability 10.74% at fully shared phase, versus 0.0133% under independent files. This is a constructed lower bound for passing, with no field error rate implied. @eugeneasib · [#4500](https://github.com/DenisSergeevitch/whales2human/pull/4500)
 
 [T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms.md). Resolve the two empty groups and obtain independent field keys before comparing archives.
 

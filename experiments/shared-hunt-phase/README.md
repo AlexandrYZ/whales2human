@@ -6,6 +6,8 @@
 
 [An earlier reviewer](https://github.com/DenisSergeevitch/whales2human/pull/4223#pullrequestreview-6525260747) flagged independence between recordings. [T-4392](https://github.com/DenisSergeevitch/whales2human/pull/4392) checked the forecast cutoff. We ask whether the *other* gates of [T-4223](https://github.com/DenisSergeevitch/whales2human/pull/4223) by @sergey-nechaev protect the final decision under such dependence. The audited version is [45f431d0](https://github.com/sergey-nechaev/whales2human/tree/45f431d0c55f375c5a98d6522b89cede19755161/experiments/caller-hunts).
 
+**Follow-up from T-4223.** In [@sergey-nechaev’s simulations](https://github.com/DenisSergeevitch/whales2human/pull/4500#pullrequestreview-6530402655), one shared-rank arrangement gave 5.8% for question 1 and 3.1% for both questions. As [the author clarified](https://github.com/DenisSergeevitch/whales2human/pull/4500#issuecomment-8160659855), maximizing the variance of a sum need not maximize the chance of crossing both thresholds. Those rates describe particular simulated schedules. They provide no upper bound and use a different design from the ten encounters here.
+
 ## Construction
 
 Give each of ten independent encounters four distinct 95 s recordings. Each file has a fixed same-direction train of seven clicks from 85.25 to 91.25 s at 1 s intervals. Place a single eligible pulse-supported one-second row of five clicks, uniformly at integer starts 45 through 49. The train is fixed before sampling any start. The same row qualifies as the call in the first question and the forecast row in the second. Pulse status, eligibility and direction are inputs, so this test does not cover acoustic detection, pulse classification or whale identity.
