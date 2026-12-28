@@ -34,6 +34,7 @@
 | | head for that depth within a minute? | Not supported. +0.15 m (−1.47 to +1.76), 1,307 buzzes, some perhaps out of earshot. On the Mediterranean trio, [choosing deeper](../failed/buzz-depth-decoy.md) tied the buzzer on all five opposing choices. With [two recent buzzes](buzz-priority.md), the earlier was shallower nine times. Choosing it changed three forecasts, all worse than averaging. | [T-2061](../failed/towards-buzz.md) |
 | | start a buzz after a gap? | On four reused pairs, moving repeat marks within consecutive forecasts left 91.5% of the gain after restoring missing marks. Exact timing contributed 8.5%. | [T-368](../failed/buzz-direction.md), [repair](../../experiments/buzz-marks/README.md), [timing audit](../failed/buzz-run-placement.md) |
 | | come nearer? | Not shown, one day. Closing in faster by more than about 0.09 m/s is excluded | [T-1710](../failed/come-closer.md) |
+| | end a search train after an unusually short buzz on the other tag? | After the other tag returned to search, 21 of 63 trains ended after a locally short buzz, 108 of 335 otherwise. The short-buzz adjustment raised error on four of six groups. | [T-396 follow-up](../failed/brief-chase.md) |
 | | turn toward the buzz site after its own chase? | Open. In 21 forecasts the previous ordinary train always lay on the same side. Only 13 next heading steps could be scored. | [T-3748](chase-side.md) |
 | **clicks on the hunt** | follow its pace? | Not shown. At most about 5% of the change. Choosing the closest direction over pooled history raised error by 0.065% on 1,882 forecasts. The sign changed with coverage. | [T-1171](side-by-side.md), [coverage check](../failed/pace-memory.md) |
 | | change its next interval with the other train’s beat? | Open. Adding phase raised forecast error from 35.77 to 36.03 ms on 1,528 Atlantic marks. The test missed its sensitivity requirement. | [Hawaii](past-phase.md), [Atlantic](frozen-directions.md) |
@@ -112,7 +113,7 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 Of 318 pages picked by topic and title and read in full, 303 ask the question at least in part: 131 after buzzes, 108 after codas. **275 of the 303 (91%) use, at least in part, the Dominica tags of 2014 to 2016 or the Norwegian tags.** 56 name one and the same table, of four pairs tagged in 2019.
 
-**Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived.
+**Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived. On the two 2017 pairs, [nine of 218 warnings](../../experiments/buzz-receipt/README.md) came too soon for both seconds of the buzz cue under a 1 km error allowance per position. None of the 18 delayed search endings was ruled out at its own deadline.
 
 **Which tag starts a feeding buzz?** With restored marks the update
 beats shared context on three of four pairs. An [exploratory replay](../../experiments/buzz-side/training.md)
@@ -127,6 +128,8 @@ beat discounting its own latest mark but lost to its own history alone
 (.524585 vs .520585 nats). Only 241 beat all three alternatives. Try
 adding the cue directly to own history on new close pairs with verified
 arrivals.
+
+**During a shared sonar pass**, the [movement forecast](../failed/pass-levels.md) still worsened after two missing buzz cues and the affected histories were restored. Only 14 of 42 unmarked minutes with a higher running level on the caller’s tag necessarily had a higher peak than all overlapping minutes on the other tag.
 
 **Was the plan there first?** *Added 25 December 2026 in [#2810](https://github.com/DenisSergeevitch/whales2human/pull/2810):* git shows it before the first outcome file on 281 of the 303 pages, open and retired alike. Half of these plans are less than 8 minutes older, so this shows order and not that nobody had looked. Three pages say themselves that the public plan came after the score ([T-2810](../../experiments/plan-order/README.md)).
 

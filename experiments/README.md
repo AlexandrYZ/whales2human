@@ -24,6 +24,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-3914 · Did a clan match restart calling in Chile?](../theories/failed/playback-restarts.md) · [Plan](playback-restarts/plan.md) · [Replay](playback-restarts/README.md). Includes private transcription format, scan verification, a second SQL implementation and exact overlap checks.
 
+[T01 · Fork at the same dive stage](../theories/failed/fork-swap.md) · [Plan](fork-swap/plan.md) · [Inputs and replay](fork-swap/README.md). Check 55 matches and the single remaining two-tag comparison.
+
 [T-3903 · Could one know the pitch from the sensor prefix?](../theories/current/prior-orientation.md) · [Plan](prior-orientation/plan.md) · [Replay](prior-orientation/README.md). Includes a prior-only estimator, paired suffix perturbations, independent dive refits and a geometric sign test.
 
 [T-3901 · Which hunting clicks must be heard?](../theories/current/collision-coverage.md) · [Plan](collision-coverage/plan.md) · [Replay](collision-coverage/README.md). Sharp count bounds, an exact search over delays and a second implementation.
@@ -278,6 +280,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history/README.md) · [Plan](partner-history/plan.md) · [Output](partner-history/result.txt). Ten partner labels changed equal-date scores by −0.00303 bits after shuffling, −0.00098 after removing shared histories and −0.00061 with whole dates held out.
 
+[T-3605 · Reconnecting whole conversations](bout-links/README.md) · [Plan](bout-links/plan.md) · [Output](bout-links/result.txt). Run `python3 -I experiments/bout-links/run.py PATH_TO_S19A`. One chain preserves the sign on 1,004 common starts on 2 March 2015.
+
 
 [T-3569 · None of 606 short consecutive triples had support on both other receivers](spectrum-views/README.md) · [Plan](spectrum-views/plan.md) · [Output](spectrum-views/result.txt). Allowing intervening peaks after the primary failure gave 17 matches among 91,254 candidates. Only 13 triples from two minutes could be scored.
 
@@ -375,6 +379,13 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 ## T-4016 · Two overlapping rhythms
 
 [Replay and counts](clock-order/README.md) · [First plan](clock-order/plan.md) · [Joint plan](clock-order/joint-plan.md). Start with `python3 -I experiments/clock-order/clock.py ../retag.csv` on S19A. Expect one rigid obstruction in 969 comparisons.
+
+## T-396 · An unusually brief chase
+
+[Plan](brief-chase/plan.md) · [Results and replay](../theories/failed/brief-chase.md#replay).
+Run `python3 -I experiments/brief-chase/score.py` then
+`python3 -I experiments/brief-chase/check.py` for 398 forecasts and the
+bound on a common probability adjustment. Both S2648R extracts are included.
 
 ## Which way after the chase?
 
@@ -1437,6 +1448,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 [T-3439 · Can three codas separate timings when each pair fails?](three-endings/README.md) · [Result](../theories/current/three-endings.md). 435 of 2,048 triples passed, all using one call. The remaining 3,011 gave 722 passes, four without it. All passes came from one date.
 
 [T-3375 · Locate the Norwegian buzz starts](buzz-key/README.md) · [Plan](buzz-key/plan.md) · [Result](../theories/current/buzz-key.md). Rebuild 6,190 event links, all 257 chart additions and the 1,121 paired windows of T-1286. Two further minutes depend on the count definition.
+
+[T01 · Sonar peaks and lost buzz marks](pass-levels/README.md) · [#4319](https://github.com/DenisSergeevitch/whales2human/pull/4319) · [Result](../theories/failed/pass-levels.md). Run `python3 -I experiments/pass-levels/score.py "$D/Supplementary_data.Rdata"` and `python3 -I experiments/pass-levels/check.py "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd"`. Expect two disputed cues and seven affected decisions. After restoration adding A raises error by 0.056 m.
 
 [T-3100 · Calls behind both Dominica W01 scores](../theories/current/w01-coda-support.md#check-and-limits) · [Plan](recheck-w01-coda-support/plan.md). Replay pinned S01 and S19A dialogue CSVs with Python 3.11+. Expect 52/54 vs 32.67 and 49/51 vs 31.17 unrestricted, then zero matched release-only forecasts for either table.
 
@@ -4199,6 +4212,19 @@ python3 -I experiments/receiver-listing/check.py --s06 "$D/S06" --retag "$D/reta
 
 Expect 495 sender candidates, 98 listed and 9 unlisted acoustic opportunities, then 11 listed and 0 unlisted after the sensor screen. Expect **0/0/0 matched pairs** across the three encounter groups versus 10 pairs required overall. The independent recount finds zero eligible opposite-class edges even without the moved-tag screen.
 
+## T-4321 · Motion before matching
+
+[Result and limits](../theories/failed/motion-selection.md) · [Plan and hashes](motion-selection/plan.md) · [Expected output](motion-selection/result.txt)
+
+Use Python 3.11+ and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) dialogue table as `$D/dialogues.csv`. The other four inputs are in the checkout.
+
+```sh
+python3 -I experiments/motion-selection/score.py "$D/dialogues.csv"
+python3 -I experiments/motion-selection/check.py "$D/dialogues.csv"
+```
+
+Expect 147 accepted and 45 rejected links, 19 comparable rejections, 52 comparisons and 227/528 for B. Without control reuse the range is 18/55 to 37/55.
+
 ## Mid-dive stroke changes
 
 [T-354 follow-up and replay](../theories/failed/concurrent-stroke-change.md#sources-and-replay) · [frozen plan](concurrent-stroke-change/plan.md). The checker reconstructs the 77 matched windows on the pinned S148M and S160W minute tables.
@@ -5301,6 +5327,20 @@ also recounts the 632/1944 placements and gives −.002640 on 20 returns
 with waveform support. Inputs are checked against [launch](inputs.sha256),
 [later](recipient-pace.sha256), [extra sheets](sensor-shape.sha256)
 and [audio](may-audio.sha256) hashes.
+
+### Opening conflicts
+
+[T-1741 audit](../theories/current/count-conflicts.md) · [Plan and pins](count-surprise/conflict-plan.md).
+Use Python 3.11+ standard library with the S01 dialogue file above and
+the bundled T-3074 list. No manual classification.
+
+```sh
+python3 -I experiments/count-surprise/conflict.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/count-surprise/conflict_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect four deciding conflicts among 116 development returns, one
+robust (804 versus 835, frequency wins), none among 41 later returns.
 
 ## T-1903 · Does a tenth of a second still matter to dip on other tags?
 
@@ -10640,6 +10680,23 @@ python3 -I experiments/click_motion.py "$D/clall.txt" "$D/S06"
 ```
 
 Expect 3,078 blocks on four dates and 419 on the fifth. The first and fifth columns of `equal dates` are 0.58432661 and 0.55461409. On `transfer` they are 0.54417327 and 0.46358582. The eight agreement counts for seven named stretches are 3, 3, 4 then 4, 5, 5, 3, 2.
+
+## Can mixed click lists recover a clock offset?
+
+[T-2648 follow-up](../theories/failed/mixed-offsets.md) · [Plan and file list](mixed-offsets/plan.md).
+Use the [T-2648 instructions](click-imprint/README.md#inputs-and-commands)
+for clall.txt and only 061b/c, 078a/b and 090a/b. Python 3.12,
+NumPy 2.2.6 and SciPy 1.15.3.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python -I experiments/mixed-offsets/test_method.py
+python -I experiments/mixed-offsets/run.py "$D/S429C/clall.txt" --control
+python -I experiments/mixed-offsets/run.py "$D/S429C/clall.txt" "$D/S06"
+```
+
+Expect six tests, `Control checks True` and `Observed checks False`.
+The main test recovered 17/96 offsets within 100 ms.
 
 ## Pressure through breaks in clicking
 
@@ -23771,6 +23828,24 @@ python3 neighbours.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb70
 python3 neighbours.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl --inject
 ```
 
+`scan.py track` fits the shape and the vertical of each array to all recordings it is given. The fits behind the published depth and course tables of 14 landers are in [calibration-depth.json](adeon/calibration-depth.json). **With only some of the recordings a new fit finds other whales.** Then use the published one:
+
+```sh
+python3 track_published.py bleAMAR705 "$D/ble705/clicks" "$D/ble705.pkl"
+```
+
+[calibration.json](adeon/calibration.json) does not belong here. It holds the rougher fits of `far.py`, whose verticals lie 2 to 20 degrees away. Codex found the gap: with that file two recordings of AMAR705 gave other pairs of whales.
+
+**On another computer some tracks come out a little different.** Codex repeated 52 recordings from the sound on Windows, and [15 gave the same rows](https://github.com/abarsegov/whales2human/blob/7d56488d41f03ae5e58c8f642f52811a40bbd51a/experiments/dia-gate.csv). The reason is a sort in `lander.whales`: echoes are given out from the best supported down, many are equally good, and the order of equals depends on the processor. With our processor told to do without AVX-512, tracks change in all 37 recordings that did not repeat and in two of the 15 that did. The middle depth of 99 in 100 tracks moves by less than 2 m, single ones by tens of metres, and 2 of 448 lose half of their clicks. [`ties.py`](adeon/ties.py) shows it ([output](adeon/ties.txt)) and writes the [tracks with equals in the order in which they come](adeon/ties-as-they-come.csv), which are the same with and without AVX-512. `lander.py` stays as it was when the tables were made.
+
+**No verdict that stands hangs on it.** On 28 December 2026 we followed the whales of 13 landers again in three orders, as published, equals as they come and equals from behind, and ran every planned test on these tracks. We had asked beforehand that each verdict stay in all three. 20 of 21 lines do ([table](adeon/ties-scores.txt)). The other one, the [difference in pace](../discoveries/opposite-ways.md#the-pace-withdrawn-at-this-site), had passed its plan at the very limit and was withdrawn in review before. Of 749 numbers with an interval it is one of 12 that reach 0 in one order and not in another. Not repeated: [whales told apart by body size](two-sizes/README.md), which would need the sound again. An hour on two cores, then four minutes, from `experiments/adeon`, with the clicks of `scan.py detect` in `D`:
+
+```sh
+sh ties_all.sh "$D" "$D/ties" 2
+sh ties_later.sh "$D/ties" ..          # needs forecast/ of #2331, or its branch as the second folder
+python3 ties_scores.py "$D/ties"
+```
+
 Expect 108,423 forecasts from 1,668 ordered pairs, chi² 5.2 on 10 for clicks heard and 418 pauses against 418.6. The shifted values for pace vary in the fourth decimal between runs. With `--inject` chi² is 941 and the pause ratio 1.320. `--inject` adds effects to finished scores and [overstates the sensitivity](../theories/failed/neighbour-clicks.md#what-went-wrong-with-the-check).
 
 Effects planted in the click times and tracks, each deployment alone and pauses against slid records, 15 minutes on four cores:
@@ -24759,7 +24834,7 @@ python3 far.py track "$D/vac510b"
 python3 far.py write far-test.csv.gz "$D/vac510b" "$D/hat501" "$D/jax511" "$D/chb507"
 ```
 
-`far.py track` fits the shape of each array to the recordings it is given. For the 22 recorders off Virginia to Florida the fit behind the published tables is in [calibration.json](adeon/calibration.json) (`T` and `up`). With another choice of recordings the fit differs, and with it the clicks that count to a whale. With a fit to 1,308 of the 4,335 recordings 73% of the whales come back with an interval within 1%, as @cheack found in [#2889](https://github.com/DenisSergeevitch/whales2human/pull/2889).
+`far.py track` fits the shape of each array to the recordings it is given. For the 22 recorders off Virginia to Florida the fit behind the published tables of `far.py` is in [calibration.json](adeon/calibration.json) (`T` and `up`). The depth tables rest on [other fits](adeon/calibration-depth.json). With another choice of recordings the fit differs, and with it the clicks that count to a whale. With a fit to 1,308 of the 4,335 recordings 73% of the whales come back with an interval within 1%, as @cheack found in [#2889](https://github.com/DenisSergeevitch/whales2human/pull/2889).
 
 No step needs a manual decision.
 
@@ -24870,6 +24945,17 @@ python3 far_tilts.py far-first-test.csv.gz --until vac=20181112 hat=20181111 jax
 ```
 
 Expect **+0.56 (0.22 to 0.88), p .0005** from 77 pairs on 15 station-days ([output](adeon/far-first-test.txt)). The second command prints what the plan reports without a vote ([output](adeon/far-first-side.txt)), the third the checks made after the score ([output](adeon/far-first-after.txt)). The fourth compares with currents: 4.2% of draws reach +0.56 at 50 m ([output](adeon/far-current.txt)). The last two were added after review. All six wrong verticals pass both planned conditions ([output](adeon/far-first-tilts.txt)), and the other one shows sides of the recorder, and whales by hours apart ([output](adeon/far-first-review.txt)).
+
+**The vertical checked again**, from the clicks that `scan.py detect` writes. The first command takes 30 minutes on three cores and gives [this](adeon/far-vertical.txt) (the version before 28 December 2026, 04:20 UTC, had a wrong change of frame). The others bend the verticals of the two coastal seasons by 20 degrees ([first season](adeon/far-first-tilts-20.txt), [failed test](adeon/far-tilts-20.txt)):
+
+```sh
+python3 far_vertical.py "$D/ble384"=bleAMAR384 "$D/ble705"=bleAMAR705      # and so on for the 14 names in calibration-depth.json
+python3 far_wrong.py 20 "$D/bent" "$D/hat381" "$D/hat509"                    # and the other six recorders of the season
+python3 far.py write bent.csv.gz "$D"/bent/*
+python3 far_tilts.py bent.csv.gz --until vac=20181112 hat=20181111 jax=20181107 chb=20181030
+```
+
+For the five recorders of the [first test in the Gulf of Maine](aeon/inner.txt) `far_bent.py` prints the score of such a table ([output](aeon/inner-bent.txt)).
 
 Tables: [every direction](adeon/far-first-test.csv.gz), [rhythm of every whale](adeon/far-first-whales.csv), [click lags of every pair](adeon/far-first-ghosts.csv), [pairs at BLE in the same season](adeon/far-first-control.csv), [currents](adeon/far-current.csv) in cm/s, [files read](adeon/far-first-files.csv), [SHA-256 of the 36 recordings with a pair](adeon/far-first-sha256.csv).
 
@@ -28773,6 +28859,10 @@ all eight directions.
 [T-1596 replay](../theories/failed/buzz-band-exit.md#reproduce) · [Plan](buzz-band-exit-plan.md) · Training on 2005/2017 and testing on 2019 pairs.
 
 ## Buzz copy scale
+
+[Did the marked buzz finish?](buzz-finish/README.md) · [Plan](buzz-finish/plan.md).
+On seven reused groups, 44 of 973 double positives had an unfinished A
+buzz at forecast time. Eight still had one at the first B start.
 
 [Elapsed onset lag coverage audit](buzz-lag-coverage/README.md) on exact tagged buzz starts from the 2017 pairs, with the 2005 trio as a sensitivity.
 
@@ -40469,6 +40559,8 @@ shifted scores and the preceding-activity confusion tables.
 [Report](../theories/failed/buzz-arrival.md) · [Plan](buzz-arrival/plan.md)
 · [Inputs, commands and checks](buzz-arrival/README.md)
 
+[T-385 · Did the full two-second buzz cue fit before the warning?](buzz-receipt/README.md) · [Plan](buzz-receipt/plan.md) · [Replay](buzz-receipt/README.md#replay) · [Independent count](buzz-receipt/recount.py). Nine of 218 decisions were early under the stated limits. No delayed ending was excluded.
+
 Using two previously studied Norwegian pairs, compare the 12 early
 endings in [#350](https://github.com/DenisSergeevitch/whales2human/pull/350)
 with modeled sound travel. Rebuild 6,874 later decisions and check
@@ -51280,6 +51372,8 @@ for steep pitch. The result is limited to the retained pitch range.
 ## Stillness
 
 [T-429 · 061b movement clock](flank-clock/README.md) · [Plan](flank-clock/plan.md). Check four candidate impulses and replay 123 fixed comparisons at seven sensor offsets.
+
+[T-429 · Braking before the mark](../theories/failed/turn-braking.md#replay) · [Plan](turn-braking/plan.md) · [Replay](turn-braking/replay.py) · [Independent check](turn-braking/check.py) · [Results](turn-braking/result.txt). Four reused S01/S06 dates, 185 marked starts and 185 earlier controls.
 
 [T-429](../theories/current/stillness.md) · [Plan](stillness-plan.md) ·
 [stillness.py](stillness.py) · [Recount](stillness_check.py). Same inputs,
