@@ -86,7 +86,7 @@ def lists(folder, day, offsets, pin):
         sum(map(len, marks.values())),
         sum(map(len, runs.values())),
     )
-    return marks, depths, runs
+    return marks, depths, runs, raw
 
 
 def copies(u, v):
@@ -101,7 +101,7 @@ def copies(u, v):
                 break
 
 
-def onset(tag, run, offset, parts, wear, field):
+def onset(tag, run, offset, parts, wear, field, last=False):
     def time(s):
         return (
             offset + int(s) + (11.23 if tag == "sw15_091a" and int(s) >= 6432.4 else 0)
@@ -118,6 +118,8 @@ def onset(tag, run, offset, parts, wear, field):
             for i, r in enumerate(rr)
             if r[field] == "ascent" and (not i or rr[i - 1][field] != "ascent")
         ]
+        if last:
+            up = up[-1:]
         if len(up) != 1:
             return None
         x = time(up[0]["start_s"])
@@ -177,7 +179,7 @@ def stress(xs, ys, d):
     return answers.pop() if len(answers) == 1 else "uncertain"
 
 
-def run(folder):
+def run(folder, extra):
     pins = ROOT / "hunt-design/pins.tsv"
     verify(pins, "3125101ee9421ffe1ec8e4601b8c7b3a8087fa73c7d469c9ca8d4e05bb0bc6c3")
     ranges = {r["datekey"]: r for r in rows(pins, "\t")}
@@ -196,7 +198,7 @@ def run(folder):
     results = []
     for day, (offsets, groups, targets) in DAYS.items():
         off = dict(zip(ranges[day]["suffixes"], offsets, strict=True))
-        marks, z, runs = lists(folder, day, off, ranges[day])
+        marks, z, runs, raw = lists(folder, day, off, ranges[day])
         flagged = defaultdict(set)
         for group in groups:
             for a, b in product(group, repeat=2):
@@ -226,7 +228,7 @@ def run(folder):
                 print(name, "shared end")
                 continue
 
-            def shifts(k, r):
+            def shifts(k, r, day=day, off=off, c=c):
                 values = [
                     onset(day + k, r, off[k], parts[day + k], wear[day + k], f)
                     for f in ("phase_b", "phase")
@@ -263,10 +265,53 @@ def run(folder):
             }
             if x is not None and y is not None:
                 stats.update(advance=order(x + 600, y + 600), known=480.2 < y < x)
+            if extra:
+                final = []
+                for tag, span in [(a, u), (b, v)]:
+                    moment = onset(
+                        day + tag,
+                        span,
+                        off[tag],
+                        parts[day + tag],
+                        wear[day + tag],
+                        "phase_b",
+                        last=True,
+                    )
+                    final.append(None if moment is None else moment - c)
+                print(
+                    " final",
+                    *[None if m is None else round(m, 2) for m in final],
+                    order(*final),
+                )
+                stats["final"] = order(*final)
+                if day == "sw15_061":
+                    print(" raw after C", sum(c < t + off[a] < c + 480 for t in raw[a]))
+                    for tag, shift in [(a, 0), (b, -3), (b, 0), (b, 3)]:
+                        bins = []
+                        for left in range(-60, 0, 10):
+                            vals = [
+                                v
+                                for t, v in zip(marks[tag], z[tag])
+                                if c + left <= t + shift < c + left + 10
+                                and t + shift + 0.2 < c
+                                and isfinite(v)
+                            ]
+                            bins.append(median(vals) if len(vals) >= 3 else None)
+                        print(
+                            " drops",
+                            tag,
+                            shift,
+                            *[
+                                None if None in (l, r) else round(l - r, 2)
+                                for l, r in pairwise(bins)
+                            ],
+                        )
             results.append((day, start, stats))
-    for k in ("depth", "pitch", "stress3", "stress30", "advance", "known"):
+    for k in ("depth", "pitch", "stress3", "stress30", "advance", "known", "final"):
+        if k == "final" and not extra:
+            continue
 
-        def count(drop="", strict=False):
+        def count(drop="", strict=False, k=k):
             return Counter(
                 s.get(k, "NA")
                 for day, start, s in results
@@ -284,4 +329,4 @@ def run(folder):
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]))
+    run(Path(sys.argv[1]), "--checks" in sys.argv)
