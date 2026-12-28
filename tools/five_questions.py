@@ -62,6 +62,16 @@ def finite(name, values):
         raise ValueError(f"{name}: every number must be finite, found nan or infinity")
 
 
+def chances(name, values):
+    """Refuse a chance outside 0 to 1. Log loss clips its forecast, so 5 would count as nearly certain."""
+    if not all(0 <= v <= 1 for v in values):
+        raise ValueError(f"{name}: log loss needs forecasts from 0 to 1")
+
+
+def sign(x):
+    return (x > 0) - (x < 0)
+
+
 def loss(outcome, forecast, kind):
     if kind == "square":
         d = outcome - forecast
@@ -85,6 +95,8 @@ def constant(rows, kind="square"):
     finite("baseline", (b for v in groups.values() for _, b in v if b is not None))
     if kind == "log" and any(y not in (0, 1) for v in groups.values() for y, _ in v):
         raise ValueError("log loss needs outcomes 0 and 1")
+    if kind == "log":
+        chances("baseline", (b for v in groups.values() for _, b in v if b is not None))
     total, count = sum(y for v in groups.values() for y, _ in v), sum(map(len, groups.values()))
     con, base = [], []
     for v in groups.values():
@@ -103,7 +115,8 @@ def carried(gains):
     """Question 5. gains: (group, gain of one case), above 0 if the cue helped.
 
     Returns the mean over cases, the mean over groups, the same two with each group left out, and
-    the groups that turn the sign of either mean when they are left out."""
+    the groups without which either mean has another sign. A tie, exactly 0, is a sign of its own:
+    a tie that stays a tie is no change, a gain that becomes a tie is one."""
     groups = {}
     for g, x in gains:
         groups.setdefault(g, []).append(float(x))
@@ -113,19 +126,31 @@ def carried(gains):
 
     def both(names):
         v = [groups[g] for g in names]
-        return sum(map(sum, v)) / sum(map(len, v)), sum(sum(x) / len(x) for x in v) / len(v)
+        # fsum, since .1 + .2 - .1 - .2 is not 0 with sum, and a tie would get a sign
+        return math.fsum(x for g in v for x in g) / sum(map(len, v)), math.fsum(math.fsum(x) / len(x) for x in v) / len(v)
 
-    full = both(groups)
-    out = {g: both([h for h in groups if h != g]) for g in groups}
-    flips = [g for g, v in out.items() if v[0] * full[0] <= 0 or v[1] * full[1] <= 0]
+    try:
+        full = both(groups)
+        out = {g: both([h for h in groups if h != g]) for g in groups}
+    except OverflowError:
+        raise ValueError("mean gain: the gains are too large to add up") from None
+    finite("mean gain", (x for v in (full, *out.values()) for x in v))
+    flips = [g for g, v in out.items() if (sign(v[0]), sign(v[1])) != (sign(full[0]), sign(full[1]))]
     return {"cases": full[0], "groups": full[1], "without": out, "flips": flips, "n": {g: len(v) for g, v in groups.items()}}
 
 
 def show_carried(r):
     print(f"5  gain, every case equal {r['cases']:+.4f}, every group equal {r['groups']:+.4f}")
+    full = sign(r["cases"]), sign(r["groups"])
     for g, (a, b) in r["without"].items():
-        print(f"     without {g} (n = {r['n'][g]}): {a:+.4f}, {b:+.4f}{'   the sign turns' if g in r['flips'] else ''}")
-    if r["cases"] * r["groups"] <= 0:
+        tie = any(x != y and 0 in (x, y) for x, y in zip(full, (sign(a), sign(b))))
+        note = "" if g not in r["flips"] else "   the sign changes to or from a tie" if tie else "   the sign turns"
+        print(f"     without {g} (n = {r['n'][g]}): {a:+.4f}, {b:+.4f}{note}")
+    if full == (0, 0):
+        print("   A tie with both weightings: the cue neither helped nor hurt.")
+    elif 0 in full:
+        print("   One weighting gives a tie, the other does not. Say in the plan which one counts.")
+    elif full[0] != full[1]:
         print("   The two weightings disagree in sign. Say in the plan which one counts.")
     print("   One group decides the sign: " + ", ".join(map(str, r["flips"])) if r["flips"] else "   No single group decides the sign.")
 
@@ -136,14 +161,21 @@ def rows_command(path, kind):
     need = {"group", "outcome", "baseline"} - set(table[0] if table else ())
     if need:
         raise SystemExit(f"{path}: no rows, or a column is missing: {', '.join(sorted(need))}")
-    r = constant([(t["group"], float(t["outcome"]), float(t["baseline"])) for t in table], kind)
+    rows = [(t["group"], float(t["outcome"]), float(t["baseline"])) for t in table]
+    r, gain = constant(rows, kind), None
+    if "cue" in table[0]:  # everything is checked and counted before the first line is printed
+        cue = [float(t["cue"]) for t in table]
+        finite("cue", cue)
+        if kind == "log":
+            chances("cue", cue)
+        gain = carried([(g, loss(y, b, kind) - loss(y, c, kind)) for (g, y, b), c in zip(rows, cue)])
     print(f"4  {kind} loss, lower is better    every case equal   every group equal")
     for name in ("constant", "baseline"):
         print(f"     {name:<27}{r[name][0]:16.4f}{r[name][1]:20.4f}")
     worse = [w for w, c, b in zip(("cases", "groups"), r["constant"], r["baseline"]) if b >= c]
     print(f"   The baseline is no better than one constant number ({' and '.join(worse)} equal)." if worse else "   The baseline beats one constant number.")
-    if "cue" in table[0]:
-        show_carried(carried((t["group"], loss(float(t["outcome"]), float(t["baseline"]), kind) - loss(float(t["outcome"]), float(t["cue"]), kind)) for t in table))
+    if gain:
+        show_carried(gain)
     else:
         print("5  no column cue, so nothing is said about the gain")
 

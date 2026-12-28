@@ -99,6 +99,25 @@ class Carried(unittest.TestCase):
         self.assertEqual(r["without"]["a"], (-2, -2))
         self.assertEqual(sorted(r["flips"]), ["a", "b"])
 
+    def test_refuses_means_that_overflow(self):
+        for rows in ([("a", 1e308), ("a", 1e308), ("b", 1)], [("a", 1e308), ("b", 1e308), ("c", -1e308), ("d", -1e308)]):
+            try:
+                r = q.carried(rows)
+            except ValueError:
+                continue
+            self.assertTrue(all(math.isfinite(x) for v in (r["without"].values()) for x in v))
+        with self.assertRaises(ValueError):
+            q.carried([("a", 1e308), ("a", 1e308), ("b", 1)])
+
+    def test_ties(self):
+        self.assertEqual(q.carried([("a", 0), ("b", 0)])["flips"], [])
+        r = q.carried([("a", .1), ("a", .2), ("b", -.1), ("b", -.2), ("c", 0)])  # a tie that sum() misses
+        self.assertEqual((r["cases"], r["groups"], sorted(r["flips"])), (0, 0, ["a", "b"]))
+        self.assertEqual(q.carried([("a", 1), ("b", 0)])["flips"], ["a"])  # a gain that becomes a tie
+
+    def test_tiny_gains_keep_their_sign(self):
+        self.assertEqual(q.carried([(g, 1e-200) for g in "abc"])["flips"], [])  # a product of two would be 0
+
     def test_steady_gain(self):
         self.assertEqual(q.carried([(g, 1) for g in "abc"])["flips"], [])
 
@@ -123,6 +142,30 @@ class Shell(unittest.TestCase):
             self.assertIn("finite", r.stderr)
             p.write_text("group,outcome\na,1\n")
             self.assertIn("baseline", self.run_it("rows", str(p)).stderr)
+
+    def test_rows_refuses_a_bad_cue_before_any_verdict(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "t.csv"
+            for up, down, args in (("inf", "-inf", ["--log"]), ("inf", "-inf", []), ("nan", ".5", ["--log"]), ("5", "-3", ["--log"])):
+                p.write_text(f"group,outcome,baseline,cue\na,1,.5,{up}\nb,0,.5,{down}\n")
+                r = self.run_it("rows", str(p), *args)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertEqual(r.stdout, "")
+                self.assertIn("cue", r.stderr)
+            p.write_text("group,outcome,baseline\na,1,5\nb,0,.5\n")
+            self.assertIn("baseline", self.run_it("rows", str(p), "--log").stderr)
+
+    def test_rows_reports_a_tie(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "t.csv"
+            p.write_text("group,outcome,baseline,cue\na,1,.5,.5\nb,0,.5,.5\n")
+            for args in ([], ["--log"]):
+                r = self.run_it("rows", str(p), *args)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertIn("A tie with both weightings", r.stdout)
+                self.assertIn("No single group decides the sign.", r.stdout)
+                self.assertNotIn("disagree", r.stdout)
+                self.assertNotIn("sign turns", r.stdout)
 
     def test_page_shows_what_the_program_prints(self):
         out = io.StringIO()
