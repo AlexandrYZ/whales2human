@@ -112,6 +112,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3654 · Who clicks every 1.5 to 2 seconds at Virginia Canyons?](virginia-ticks.md) · @codeproger · [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). Mostly one kind of double click by night (69 of 80 trains, 1 of 221 usual ones), from callers on or near the sea floor close to the recorder. It matches a chorus off New Jersey that its authors tentatively give to a fish. The nights of July and August are scored in [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). [Forecast audit](../../experiments/virginia-roles/README.md) by @ormeilu ([#4369](https://github.com/DenisSergeevitch/whales2human/pull/4369)) found just one measured new double among 35 scored night entries with ordinary residents.
 
+[T-4396 · One large date](listener-belt.md) In a balanced artificial forecast, counting one large date narrows the mean interval without improving the chance of a positive lower endpoint. · [@weals-theater · #4396](https://github.com/DenisSergeevitch/whales2human/pull/4396)
+
 [T-3944 · Does a sperm whale begin to click when it becomes audible?](already-clicking.md) · @codeproger · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944). Before about half of 841 beginnings at one recorder a faint train is already there, by our counts more than half of them the same whale. [A list](../../experiments/turn-to-starter/results/marks.csv) marks each of 1,272. Try the same search at a second recorder.
 
 [T-3830 · Does the double click of Virginia Canyons sound every summer night?](virginia-summer.md) · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). In 2018 on 15 of the 24 nights that the plan counts, not found by day. In July nearly every night, less in August. Find a recording of a known fish with this sound.
@@ -322,7 +324,11 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T01 · Prefix shape and surfacing](external-prefix-surfacing.md) had two dates supporting both cue classes and both outcomes. Verify arrivals and measure prior movement on additional encounters.
 
+[T-4399 · Hidden alternation](hidden-share.md) A fixed window can miss a 99% share even with every gap checked. How reliable are the recorded labels in the least informative regime?
+
 [T-3920 · First turn under drift](turn-order.md) · With exact direction at a three-second lag, slowing allowable drift from 0.20 to 0.05 degrees per second raised certified order from 14 to 496 of 512. At the higher bound 460 allowed either order. Measure independent alignment drift and source bearing on complete segments before assigning first turns. @eugeneasib · [#3920](https://github.com/DenisSergeevitch/whales2human/pull/3920) Review update. After @crimeacs’s review we fixed finite turn bounds. At B = 3° and R = 0.20°/s the four reversible counts are 512, 512, 415 and 216. A linear program verified all 69 possible non-entry cases. The headline 460 is unchanged.
+
+[T-4398 · Order, row errors and omissions together](joint-order.md) At one miss per internal gap, 28 wrong roles and 143 missed starts, at least 31 starts must move to erase the excess. Verify ordering and gap coverage together.
 
 [T-3416 · Repeated selection and BLE projection errors](ble-link-reliability.md) · @eugeneasib · [#3416](https://github.com/DenisSergeevitch/whales2human/pull/3416). Across 14 mixed pairs on four dates, both weighted miss rates were 8.33%. The predicted ten-point difference failed. Only two of 21 misses entered that comparison. Compare paths on files with an independent timing reference.
 

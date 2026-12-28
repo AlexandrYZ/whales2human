@@ -12236,6 +12236,20 @@ echo band. Both programs check the paper hash. Tick calibrations and
 the ends of connector lines were read from the drawing and are fixed
 in code. No manual click selection or audio required.
 
+## Three hours of calibration on two tags on one whale
+
+[T-1514 follow-up](one-whale-clock/README.md) · [Plan](one-whale-clock/plan.md).
+Use Python 3.12, standard library, and only [S429C clall.txt](click-imprint/README.md#inputs-and-commands)
+in D outside the checkout.
+
+```sh
+python -I experiments/one-whale-clock/test_method.py &&
+python -I experiments/one-whale-clock/run.py "$D/S429C/clall.txt"
+```
+
+Expect eight tests, 205 early and 411 late pairs in the first run,
+and `Gain rule pass` in all three runs.
+
 ## Two tags on one whale
 
 [Source check](../theories/failed/two-tags.md) · [Plan](two-tags-plan.md) ·
@@ -13834,6 +13848,33 @@ check](second_balance.py) gives sets, cue hits, control hits and
 gain. Expect 12 and 3 distinct late controls. Under fixed totals
 and independent doubled odds the chance of both gains being
 positive is .39096.
+
+## A beat in the ADEON sound
+
+[Page](../discoveries/sounder-beat.md) · [Plan](sounder-beat/plan.md) · Output: [the count](sounder-beat/count.txt), [a second program](sounder-beat/second.txt), [a line for each recorder](sounder-beat/after.txt), [the recordings of the rule](sounder-beat/practice.txt), [the effect on echo lines](sounder-beat/effect.txt) · Tables with SHA-256: [the test](sounder-beat/heard.csv), [the rule](sounder-beat/practice_heard.csv), [the Gulf of Maine](sounder-beat/maine.csv), [settings of the sounder](sounder-beat/sounder.csv)
+
+**The counts need no sound,** only Python 3.12 and NumPy (seconds):
+
+```sh
+cd experiments/sounder-beat; D=$(mktemp -d)
+python3 count.py test.csv heard.csv > "$D/count.txt"
+python3 count.py practice.csv practice_heard.csv > "$D/practice.txt"
+python3 after.py > "$D/after.txt"
+for f in count.txt practice.txt after.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
+```
+
+Expected: 3 lines that end in "is the same".
+
+**From the sound,** with soundfile, too. `$OUT` is an empty folder outside the repository. The 425 recordings took us three minutes on four processor cores, the search one more.
+
+```sh
+python3 pings.py test.csv "$OUT/test"; python3 pings.py beats "$OUT/test" "$OUT/heard.csv"; cmp "$OUT/heard.csv" heard.csv
+python3 second.py "$OUT/test" heard.csv | cmp - second.txt
+python3 pings.py practice.csv "$OUT/rule"; python3 pings.py beats "$OUT/rule" "$OUT/practice_heard.csv"; cmp "$OUT/practice_heard.csv" practice_heard.csv
+python3 maine.py maine_list.csv "$OUT/maine" | cmp - maine.csv
+```
+
+`effect.py` reads tables of two public branches: `known/lines.csv` and `new/lines.csv` of [one-against-four](https://github.com/Tenischev/whales2human/tree/one-against-four/experiments/one-against-four), and `new/atlantic-lines.csv.gz` of [echo-version-4](https://github.com/Tenischev/whales2human/tree/echo-version-4/experiments/echo-version-4). `figure.py` draws the picture and needs Matplotlib.
 
 ## Paired swing
 
@@ -42578,6 +42619,25 @@ largest excess loss over matching, date, file line including header,
 outcome and both forecasts. Expect no Both events in any external
 archive and two Tolerance events across the three. The second command
 checks all 27 rows for the nine transfers including noGAL.
+
+## Can two Gulf tag alignments predict the third?
+
+[T-996 follow-up](../theories/failed/gulf-triangle.md) · [Plan](gulf-triangle/plan.md)
+· [Input and coverage check](gulf-triangle/README.md).
+Use only the [S429C click list](click-imprint/README.md#inputs-and-commands)
+outside the checkout. Python 3.12 and NumPy 2.2.6.
+
+```sh
+python -I experiments/gulf-triangle/test_method.py &&
+python -I experiments/gulf-triangle/run.py --control &&
+python -I experiments/gulf-triangle/run.py "$D/S429C/clall.txt" &&
+python -I experiments/gulf-triangle/review.py "$D/S429C/clall.txt"
+```
+
+Expect twelve tests and four artificial recoveries. The original
+`Decision shift won` marks a failed selection. No rotation qualified.
+The [local comparison](../theories/failed/gulf-triangle.md#how-often-would-arbitrary-offsets-do-as-well)
+uses 236, 220 and 110 early offsets at 6 s spacing.
 
 ## Gulf tag depth clock
 
