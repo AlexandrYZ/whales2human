@@ -58,6 +58,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-3788 · Can one faulty hydrophone explain two apparent trains?](one-bad-ear/README.md) · [First plan](one-bad-ear/plan.md) · [Result](../theories/failed/one-bad-ear.md). Recompute the best local pair and count how many receiver lists must be set aside with a limited emission budget.
 
+[T-3326 · A fourth hydrophone and a possible return](ble-folded-returns/README.md) · [Plan](ble-folded-returns/plan.md) · [All decisions](ble-folded-returns/result.txt). Replay 22 matched comparisons on three Blake dates. Expect 20 two-track and 12 possible-return mixtures to pass both ways.
+
 **T-3730 · [Which returns change the forecast?](return-reuse/README.md)** · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · [Join and score](return-reuse/audit.py) · [Independent arithmetic](return-reuse/check.py) · [Recording index](return-reuse/views.md).
 
 [T-3757 · Short returns](short-path/README.md) · S04 audio and worksheets, delayed paths, matched substitutions and second-click errors.
@@ -278,6 +280,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap/README.md) · [Plan](path-overlap/plan.md) · [Output](path-overlap/result.txt). Timing split 234/240 two-train mixtures and 224/240 inverted copies. A waveform veto kept all 234 and stopped all 224 false splits.
+
+[T-3568 · Forecasting a second path](echo-reply/README.md) · [Plan](echo-reply/plan.md) · [Counts](echo-reply/result.txt) · [Recount](echo-reply/order.txt). One whale supplied 54/95 hits against 22/95. No matched comparison on the second date.
 
 
 [T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history/README.md) · [Plan](partner-history/plan.md) · [Output](partner-history/result.txt). Ten partner labels changed equal-date scores by −0.00303 bits after shuffling, −0.00098 after removing shared histories and −0.00061 with whole dates held out.
@@ -513,6 +517,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 [T-3813 · Inspect events or complete gaps?](random-list/README.md) · [Plan](random-list/plan.md) · [Proof](random-list/proof.md) · [Finding](../theories/current/random-list.md). Exact variances for independent event, complete gap and two-stage inspection with artificial omissions on S19A.
 
 [T02 · Does a whale change a coda while making it?](../theories/current/coda-in-progress.md) · [Methods](coda-in-progress/README.md) · [First plan](coda-in-progress/plan.md) · [Screen future opportunities](coda-in-progress/opportunity-plan.md). The comparison of 102 pending gaps matched at the same age gives −0.52 ms.
+
+[T02 · The one possible stop](stop-witness/README.md) · Run `python3 -I experiments/stop-witness/audit.py` from the root. Expect 46.5383 ms maximum gap difference, 1 ending against 1 expected in 23 sets matched on history and no second-tag pair for any of the four cases behind the direct bound.
 ## Paired residual
 
 [T-3492 results](../theories/failed/paired-residual.md) · [Frozen plan](paired-residual-plan.md) · [Atlantic screen](paired-residual-archive.md)
@@ -3594,6 +3600,8 @@ checks the overlap sample, recalculates chance after removal and
 refits the simulated answerers after merging rows. [Result](../theories/current/second-voice.md#the-116-pairs-in-the-timing-test).
 
 [An onset-anchored missed-click echo](recheck-onset-anchored-echo/README.md) tests later positive marks in the same 116 pairs. The report links the frozen plan and both replays.
+
+[T-2357 · Stereo at the two ends](../theories/failed/join-endpoints.md#replay) · [Plan](join-endpoints/plan.md) · [Output](join-endpoints/results.txt). Use `python3 -I experiments/join-endpoints/audit.py --list` for the 40 S07 clips. Expect 8/10 vs 3/10 passes and 15/18 partial copies falsely split.
 
 [Result](../theories/current/second-voice.md) · [plan](second-voice/plan.md) · [program](second-voice/second_voice.py), [score](second-voice/output.txt), [made-up worlds](second-voice/synth.txt) · [our second count](second-voice/check.py), [output](second-voice/check.txt) · after the score: [direction and marks](second-voice/after.py), [output](second-voice/after.txt), [pulse interval from the sound](second-voice/after2.py), [output](second-voice/after2.txt) · [review by a second agent](second-voice/review_check.py), [output](second-voice/review_check.txt).
 
@@ -20957,6 +20965,17 @@ python3 -I experiments/next_role_recount.py "$D/S01.csv" "$D/S19A.csv" --diagnos
 The first two commands after downloading score the next role. Expect history → cue Brier .230754 → .231428 over 1,384 cases, and .262224 → .264149 on 44 more. Eighty forecasts can be scored on both recorders, with 74 agreeing B targets. The primary program prints each tag, current A, prior A, latest B and successor lines, outcome, cue sign, clean flag, rotated sign, count/history/cue probabilities and gain. The independent check prints the same locators, outcome and sign followed by the pace sign, clean flag, history and cue probabilities and gain. See the report for exclusions and date deletion.
 
 The last two commands audit recorded series. Expect 225 initial links, 186 usable pairs, RR/RS/SR/SS = 122/2/4/58. Of 64 with any switch, 37 agree on both the switch and next train. The primary program prints date, A and B anchors, A and B successors, flags and first disagreement. The independent decimal recount prints A anchor, A successor, B anchor, B successor, flags and first disagreement. Its “ok” means “match”. CSV line numbers include the header. The two audit programs use the same data, with no manual assignments. The optional post hoc check finds six of 20 gap discrepancies consistent with changing one interior click.
+
+## Next switches across exports
+
+[T02 · Four next-turn disagreements](../theories/failed/dialogue-switch.md) · [Plan and follow-up checks](dialogue-switch/plan.md). Use Python 3.10+ and the two CSV downloads in [Next role agreement](#next-role-agreement). The first program verifies both digests. The second reconstructs links by scanning all start pairs.
+
+```sh
+python3 -I experiments/dialogue-switch/audit.py "$D/S01.csv" "$D/S19A.csv"
+python3 -I experiments/dialogue-switch/recount.py "$D/S01.csv" "$D/S19A.csv"
+```
+
+Expect 3,712 common trains, 2,457 mapped returns and 60 new pairs. All four switch discrepancies occur on the native lists. The recount prints S01 origins 186, 869, 1907 and 2113. The audit prints switch flags in order of common destination, native next row, joined fragments and then removal of one-sided starts.
 
 ## Fixed starts
 
@@ -39611,6 +39630,14 @@ if the second input is supplied. These 2019 dates have been examined.
 
 ## Remote shortage
 
+[Matched recovery outside ongoing calls](remote-matched/README.md) · [Plan](remote-matched/plan.md) · [Report](../theories/current/remote-matched.md). Python 3.11+ with the [printed counts](remote-phase/output.txt) alone. Expect 61–64 intact pairs, 21,632 B10 hit tables and opposite gains with identical pooled counts.
+
+```sh
+python3 -I experiments/remote-matched/bounds.py
+python3 -I experiments/remote-matched/check.py
+python3 -I experiments/remote-matched/witness.py
+```
+
 [Can short calls be lost after another call ends?](remote-phase/README.md) · [Plan](remote-phase/plan.md) · [Report](../theories/current/remote-phase.md). Blind insertion in 98 pairs of competing pauses and a check of the forecast on 173 real returns. Use the 16 [S62R](../SOURCES.md#s62r-remote-codas) WAV and XLS pairs listed in the plan under `$D/Remote/`.
 
 ```sh
@@ -40472,6 +40499,8 @@ Expect the synthetic self-test to pass, then **47 exchanges on 7 dates**, the pr
 
 [Plan](count-clock-screen/plan.md) · [Inputs and replay](count-clock-screen/README.md) · [Report](../theories/current/historical-count-clock.md).
 Eleven recordings on eight dates could supply alternatives under ideal ordering. No verified sequence recovered.
+
+[One missing offset](count-fragment-order/README.md) · [Plan](count-fragment-order/plan.md) · [#4342](https://github.com/DenisSergeevitch/whales2human/pull/4342). Replay the pair order and six candidate insertions on the retained 23 January 2005 recording.
 
 ## T-1242 · Gradual count convergence
 
@@ -50562,6 +50591,8 @@ result was known.
 
 [Script](vertical_line.py) · [recorded outputs](vertical-line-checks.md) · [result](../theories/current/vertical-line.md).
 
+For the [early cable pulse test](cable-phase/README.md), only file 005 is needed. Run `python3 -I experiments/cable-phase/check.py "$WAV"` with its path. All nine phase comparisons still pass a second away. Sounds between pulses prefer the released second 78/81 times.
+
 Put the 30 `mergedwav` files of the [vertical array](#vertical-array) (5.15 GB) into `$D/S06V`, with `D` an absolute path outside the repository. From the repository root:
 
 ```sh
@@ -59116,6 +59147,12 @@ crossing at file second 17404.6. 32 of the 37 windows overlap the screened
 openings of [#2](../theories/current/one-minute-departure.md). The check prints
 `OK: independent recount agrees on every decisive count.`
 
+## W01 with one warning per B interval
+
+[Plan](w01-entry/plan.md) · [Results and commands](../theories/failed/w01-entry.md#replay).
+On S19A both programs recover 20 distinct starts, eight hits for W01 and
+13 at click nine. The independent recount lists every winning click.
+
 ## W01 closing cue and the next start
 
 [T-463](../theories/failed/w01-listener-start.md) uses the
@@ -66057,6 +66094,8 @@ python3 -I experiments/listener-foreign-type/recount.py --data "$D/dswp-2014-201
 ~~~
 
 Expect `PRIMARY: N=75 informative on 11 dates; adoptions M=1; expected E=2.176` and `FOUND: NOT PASSED`. `posthoc.txt` holds the checks added after the score, `review.txt` those added after the branch review. `check.py` is the separately written recount of the score. `limits.py` (about 8 s) is post hoc: cases recorded after the tag left the whale, codas credited twice, which take-up rates the counts exclude, and power. `recount.py` counts `review.txt` and `limits.txt` again and ends with `lines not found in the saved files: 0`. No manual step. Every S19A date has been used before, so this is exploratory.
+
+[#4340](https://github.com/DenisSergeevitch/whales2human/pull/4340) · [Earlier B and third-role histories](foreign-history/README.md#replay) · [Plan](foreign-history/plan.md) · [Counts](foreign-history/result.txt). The separate SQLite recount confirms earlier B marks in three of four matches.
 
 ## Own tempo momentum
 

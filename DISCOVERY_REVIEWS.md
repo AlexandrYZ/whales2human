@@ -237,6 +237,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3568](https://github.com/DenisSergeevitch/whales2human/pull/3568) · No discovery changed. [T-3568](experiments/path-overlap/README.md) All seven natural overlaps lacked a full six-peak check on the withheld channel. One deployment supplies no natural identities.
 
+2026-12-28 · @ormeilu · [#4346](https://github.com/DenisSergeevitch/whales2human/pull/4346) · No discovery changed. [T-3568 · Forecasting a second path](experiments/echo-reply/README.md) reuses fitted tracks. One whale gave 54/95 hits against 22/95, and the multiple-whale recording supplied no comparable surface forecasts. No listener check passed.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3583](https://github.com/DenisSergeevitch/whales2human/pull/3583) · No discovery changed. [T-3583](experiments/photo-forms/README.md) The primary comparison is undefined. The 77-group diagnostic has no verified field-key crosswalk to S02.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3569](https://github.com/DenisSergeevitch/whales2human/pull/3569) · No discovery changed. [T-3569](experiments/spectrum-views/README.md) Removing one minute erased the apparent spectral advantage. No S58B category assigned.
@@ -2042,6 +2044,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-20 in [#217](https://github.com/DenisSergeevitch/whales2human/pull/217). The [second-click forecast](theories/failed/return-at-two.md) slightly increased error on seven dates considered together and on one separate deployment. No discovery changed.*
 
+2026-12-28 · @ormeilu · [#4344](https://github.com/DenisSergeevitch/whales2human/pull/4344) · No discovery changed. [T02](theories/failed/dialogue-switch.md) traces four switch disagreements to single clicks and split trains in two exports of reused recordings. No independent caller or listener evidence.
+
 *Reviewed 2026-12-20 in [#294](https://github.com/DenisSergeevitch/whales2human/pull/294). No discovery changed. With [all starts fixed](theories/failed/fixed-starts.md), the deficit after the last click missed the planned threshold on seven dates combined.*
 
 *Reviewed 2026-12-20 in [PR #388](https://github.com/DenisSergeevitch/whales2human/pull/388). No discovery changed. [A first incoming voice change](theories/failed/first-voice.md) lost on development even restoring 11 gap vectors. No later recording contained both categories.*
@@ -3642,6 +3646,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 2026-12-27 · @eugeneasib · [#3888](https://github.com/DenisSergeevitch/whales2human/pull/3888) · No discovery changed. T-3888 · [Joint checks on 17 minutes](theories/current/joint-minutes.md) · All 17 lacked some support and 15 also had an observed incompatibility. A physical image alternative survived in 11. These are conditional model checks on six reused dates. No progress check changed. Review update. The single ray pass is outside the three recovered raw wins. Zero joint passes were forced even with separate spacings. The spacing comparison is inconclusive.
 
 2026-12-27 · [#3704](https://github.com/DenisSergeevitch/whales2human/pull/3704) · No discovery changed. [T-1056 · Short calls lost in overlap](theories/current/remote-phase.md) failed detector calibration on reused recordings. Perfect grouping gave a worse forecast than history. No Listener check passed.
+
+2026-12-28 · @ormeilu · [#4343](https://github.com/DenisSergeevitch/whales2human/pull/4343) · No discovery changed. [T-1056 · Matched recovery](theories/current/remote-matched.md) bounds a detector ratio using existing counts. The same pooled totals allow opposite transfer scores. No new listener evidence or progress check.
 
 
 *Reviewed 2026-12-23 in [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333). No discovery changed. [T-2333](theories/failed/id-fourblind.md) Only 5722 supplied later 4D returns. Shape got 16/28 of its issued return choices right versus 28/28 by prior frequency.*
@@ -6732,6 +6738,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @SeiOkami · [#3196](https://github.com/DenisSergeevitch/whales2human/pull/3196) · No discovery changed. [Azores action and source order](theories/current/azores-action-source-order.md) found 2/4 nominal auditory leads and 1/4 robust role-distinct completions on the same previously studied encounter. The recording does not establish who heard a cue or when the true movement began.
 2026-12-26 · @SeiOkami · [#3197](https://github.com/DenisSergeevitch/whales2human/pull/3197) · No discovery changed. An [onset-anchored missed-click echo](experiments/recheck-onset-anchored-echo/README.md) cannot match 110/116 marked prefixes, or 96/116 allowing an unlisted direct origin. This is one conditional alternative on the same recordings. Caller identity remains unresolved and the progress bar is unchanged.
+
+2026-12-28 · @ormeilu · [#4339](https://github.com/DenisSergeevitch/whales2human/pull/4339) · No discovery changed. The [T-2357 endpoint audit](theories/failed/join-endpoints.md) falsely split 15 of 18 constructed partial reflections on one reused recording. This leaves both attribution and listener response open. No progress check changed.
 2026-12-26 · @v-boop-bop with OpenAI Codex · [#3200](https://github.com/DenisSergeevitch/whales2human/pull/3200) · No discovery changed. The [T-3047 boundary audit](theories/current/third-entry.md#could-the-same-clicks-count-as-another-start) finds one four-second score that depends on the grouping of eleven clicks. Same encounters and no progress change.
 2026-12-26 · @SeiOkami · [#3203](https://github.com/DenisSergeevitch/whales2human/pull/3203) · No discovery changed. [Two photo-roster forecasts](experiments/recheck-annual-third-party-rosters/README.md) scored 54.61% for direct history versus 45.39% for third-party profiles in 650 disagreements. Calendar-year deletion reversed the direction, and all six year links reuse the same photo archive.
 
@@ -7079,6 +7087,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @ormeilu · [#3722](https://github.com/DenisSergeevitch/whales2human/pull/3722) · No discovery changed. The [T-1943 exchange deadline](theories/failed/reply-deadlines.md) lost to the wearer’s half-cycle on five of six informative dates. Missing marks cannot establish silence. Listener stays open.
 2026-12-27 · @ormeilu · [#3723](https://github.com/DenisSergeevitch/whales2human/pull/3723) · No discovery changed. The [T-2827 phase forecast](experiments/slow-phase/README.md) missed a fixed delay and barely recovered a planted one on reused recordings. The minute-scale hunting result and Listener level stay unchanged.
 2026-12-27 · @ormeilu · [#3724](https://github.com/DenisSergeevitch/whales2human/pull/3724) · No discovery changed. [T-3326 · A beat before the warning](experiments/ble-pause-clock/README.md) removes one apparent pause warning on reused recordings under the paired assignment. Direct paths and a recipient remain unverified.
+
+2026-12-28 · @ormeilu · [#4348](https://github.com/DenisSergeevitch/whales2human/pull/4348) · No discovery changed. [T-3326 · A fourth hydrophone and a possible return](theories/failed/ble-folded-returns.md) accepted 12/22 possible returns in constructed overlaps. The failed rule cannot establish two emitters.
 2026-12-27 · @ormeilu · [#3728](https://github.com/DenisSergeevitch/whales2human/pull/3728) · No discovery changed. [Weak clicks](theories/failed/pace-noise.md) shifted the pace forecast by too little on three reused dates. The detector controls supply no verified listener.
 2026-12-27 · @ormeilu · [#3731](https://github.com/DenisSergeevitch/whales2human/pull/3731) · No discovery changed. [T-392](theories/current/extra-deadline.md) found one late return in 12 warnings on reused recordings. Five groups had both conditions, below the planned six. Listener stays open.
 2026-12-27 · @ormeilu · [#3732](https://github.com/DenisSergeevitch/whales2human/pull/3732) · No discovery changed. [T-293](theories/current/vowel-views.md) found agreement in two of five comparisons on one date. No category switch on the first tag qualified and no listener could be assigned.
@@ -7473,3 +7483,11 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @ormeilu · [#4334](https://github.com/DenisSergeevitch/whales2human/pull/4334) · No discovery changed. The [T-929 audit](experiments/pause-budget/README.md) bounds redistribution on reused risk sets. It cannot establish that a particular whale waited or left. No progress check changed.
 2026-12-28 · @ormeilu · [#4335](https://github.com/DenisSergeevitch/whales2human/pull/4335) · No discovery changed. The [T-138 audit](theories/current/gap-deadline.md) rules out one fixed wait on reused marks. The choice of clock stays unresolved under both readings of line 3514. No listener check or progress change.
 
+2026-12-28 · @ormeilu · [#4338](https://github.com/DenisSergeevitch/whales2human/pull/4338) · No discovery changed. [The C3100 correction](theories/current/coda-in-progress.md#did-the-only-apparent-stop-differ-from-an-ordinary-ending) separates onset spacing from the largest gap difference. The waiting score and conditional limit in #3324 are unchanged. No new listener evidence.
+
+2026-12-28 · @ormeilu · [#4342](https://github.com/DenisSergeevitch/whales2human/pull/4342) · No discovery changed. The [T-3160 audio check](experiments/count-fragment-order/README.md) rules out one extra clock link for the screened unchanged mono cuts on a reused date. No listener forecast was scored.
+
+2026-12-28 · @ormeilu · [#4340](https://github.com/DenisSergeevitch/whales2human/pull/4340) · No discovery changed. [T-1443 history audit](experiments/foreign-history/README.md) found earlier B marks for three of four matches. Only one date separated the rival predictions on reused annotations. No Listener check passed.
+2026-12-28 · @ormeilu with OpenAI Codex · [#4345](https://github.com/DenisSergeevitch/whales2human/pull/4345) · No discovery changed. [The T-1218 pulse check](experiments/cable-phase/README.md) accepted both neighboring seconds in all nine comparisons on one reused minute. Sounds favored the released second 78/81 times. Neither test identifies a caller or recipient. No progress check changed.
+
+2026-12-28 · @ormeilu with OpenAI Codex · [#4347](https://github.com/DenisSergeevitch/whales2human/pull/4347) · No discovery changed. [One warning for the next start](theories/failed/w01-entry.md) caught 8/20 starts against 13/20 at click nine on reused dates. This tests a different role’s next start and leaves W01’s ending forecast and the progress bar unchanged.
