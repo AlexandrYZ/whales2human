@@ -18,6 +18,20 @@ Both models used the current state code, its five-minute history, median depth, 
 
 The plan required a gain of at least 0.005 and a positive gain after dropping any one year. Omission gains ranged from −0.002443 to −0.000555. Omitting 2010, the largest year by minutes, gave −0.000568. The exact upper-tail year sign-flip fraction was 13/16, a descriptive check on four reused years. At the 0.5 threshold the models missed 499 and 496 outcomes, respectively. The added term changed 27 classifications, correcting 15 missed transitions and introducing 12 false alarms. The primary Brier comparison scores the probabilities.
 
+### Post hoc constant forecast
+
+The [review by @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3967#issuecomment-8123278712) prompted a constant comparator. For each held-out year, its probability is the mean change rate of the other three years, weighting years equally. The Brier losses are
+
+| Year | Constant | Without age | With age |
+| --- | ---: | ---: | ---: |
+| 2005 | 0.108541 | 0.094889 | 0.093409 |
+| 2008 | 0.097131 | 0.086364 | 0.085365 |
+| 2009 | 0.095111 | 0.106699 | 0.110881 |
+| 2010 | 0.123972 | 0.121075 | 0.125220 |
+| Equal-year mean | 0.106189 | 0.102257 | 0.103719 |
+
+The baseline gains 0.003932 over the constant overall, but both fitted models lose to the constant in 2009. This limits the inference about age in that year. The registered comparison remains unchanged. After generating the private ledger with the replay command below, run `python -I -X utf8 experiments/recheck-s23-state-dwell-hazard-baseline-and-sonar-interior/constant_check.py path/to/private-cases.json`.
+
 ## Common support and exclusions
 
 | Year | Eligible Baseline | Eligible sonar | Supported Baseline | Supported sonar |
