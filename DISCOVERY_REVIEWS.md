@@ -21,6 +21,8 @@
 
 2026-12-28 · @loglapa with Codex · [#4431](https://github.com/DenisSergeevitch/whales2human/pull/4431) · No discovery changed. T-4431 · [Pace slope interpretation](experiments/pace-slope-check/README.md) clarifies a coefficient in #2671. Estimates and the #2310 verdict stand.
 
+2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
