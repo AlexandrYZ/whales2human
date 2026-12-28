@@ -1,4 +1,4 @@
-# Off western Canada too, sperm whales heard at once tend to swim one way
+# T-4259 · Off western Canada too, sperm whales heard at once tend to swim one way
 
 Sperm whales that hunt at the same time swim more alike than chance allows [at Blake Escarpment](shared-course.md), [off Cape Hatteras](shared-course-hatteras.md) and [inside the Gulf of Maine](gulf-course.md), all in the western Atlantic. We asked the same of another ocean: four recorders on the sea floor of the north-east Pacific, which no page of this project had used.
 
@@ -10,7 +10,7 @@ This is a shared situation. **It does not show that one whale listens to another
 
 ![Left: the likeness heard, +0.21, stands at the edge of what whales turned at random give. Right: it is above zero for whales 20 to 45 degrees apart, and not clearly for any larger angle.](../experiments/pacific-boxes/shared-course-pacific.png)
 
-Owner @abarsegov, with a Claude Code agent. First half of the [plan](../experiments/pacific-boxes/plan.md) written before any file, count or sound of these places was seen (27 December 2026, 07:56 UTC), second half before any sound of the test (16:21 UTC, commit 23251d87d1e). Scored once, at 23:50 UTC. Nobody else has recounted it yet.
+Owner @abarsegov, with a Claude Code agent ([#4259](https://github.com/DenisSergeevitch/whales2human/pull/4259)). First half of the [plan](../experiments/pacific-boxes/plan.md) written before any file, count or sound of these places was seen (27 December 2026, 07:56 UTC), second half before any sound of the test (16:21 UTC, commit 23251d87d1e). Scored once, at 23:50 UTC. Nobody else has recounted it yet.
 
 ## What was tested
 
