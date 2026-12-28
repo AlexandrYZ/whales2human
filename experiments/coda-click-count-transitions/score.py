@@ -14,6 +14,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import pathlib
 import random
 import sys
@@ -820,7 +821,7 @@ def main() -> None:
     parser.add_argument(
         "--data-dir",
         type=pathlib.Path,
-        default=pathlib.Path("/home/antigravity/whales2human-inputs"),
+        default=pathlib.Path(os.environ.get("WHALES2HUMAN_INPUTS", str(pathlib.Path.home() / "whales2human-inputs"))),
         help="Root directory containing S19A/, S782M/, S02/ inputs.",
     )
     parser.add_argument(

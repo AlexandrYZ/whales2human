@@ -14,7 +14,7 @@ When a sperm whale switches coda click count ($n_t \neq n_{t+1}$) within a conti
 
 ## 2. Inputs and Pinned SHA-256 Hashes
 
-All inputs reside outside the repository under `$D` (`/home/antigravity/whales2human-inputs/`) and are verified by SHA-256 before scoring:
+All inputs reside outside the repository under `$D` and are verified by SHA-256 before scoring:
 
 | Role | Source ID | File | SHA-256 |
 | --- | --- | --- | --- |
