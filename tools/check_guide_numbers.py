@@ -160,6 +160,11 @@ def one_line(name: str) -> str:
     return "".join(c if c.isprintable() else c.encode("unicode_escape", "backslashreplace").decode("ascii") for c in name)
 
 
+def printed_path(path: Path, root: Path) -> str:
+    """A file as the report names it: its path from the root, or its name alone when it lies outside."""
+    return one_line(path.relative_to(root).as_posix() if path.is_relative_to(root) else path.name)
+
+
 def slug(heading: str) -> str:
     """The anchor GitHub gives a heading."""
     heading = LINK.sub(lambda m: m.group(1), heading)
@@ -256,7 +261,7 @@ def check_page(page: Path, sources: Sources) -> dict:
     """Look up the numbers of one guide. Returns counts and the findings, in page order."""
     root = sources.root
     page = page.resolve()
-    rel = lambda p: one_line(p.relative_to(root).as_posix() if p.is_relative_to(root) else p.name)
+    rel = lambda p: printed_path(p, root)
     counts = dict.fromkeys(("lines", "looked_up", "exact", "rounded", "missing", "dates", "unlinked",
                             "links", "bad_links", "unread", "ledgers"), 0)
     findings: list[dict] = []
@@ -564,7 +569,7 @@ def main(argv: list[str] | None = None) -> int:
     rows, gone = [], set()
     if args.accepted:
         at = (args.list or root / ACCEPTED).resolve()
-        name = at.relative_to(root).as_posix() if at.is_relative_to(root) else at.name
+        name = printed_path(at, root)
         rows = load_accepted(at, name)
     pages = [p.resolve() for p in args.pages]
     named = bool(pages)

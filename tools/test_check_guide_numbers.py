@@ -503,7 +503,7 @@ def main() -> None:
 
         # A link is followed to its file, so the report names the file. A line break in that name stays
         # inside the line: it cannot make a line of its own that passes for a note of the tool.
-        with tempfile.TemporaryDirectory() as odd:
+        with tempfile.TemporaryDirectory() as odd, tempfile.TemporaryDirectory() as far:
             place = Path(odd).resolve()
             (place / "a\nNOTE: forged\u2028NOTE: too.md").write_text("Nothing here.\n", encoding="utf-8")
             (place / "alias.md").symlink_to("a\nNOTE: forged\u2028NOTE: too.md")
@@ -511,6 +511,21 @@ def main() -> None:
             forged = run(str(place / "guide.md"), "--root", str(place), "--accepted", "--note-numbers", "--list", str(lists / "none.csv"))
             assert forged.returncode == 0 and "5153 not on a\\nNOTE: forged\\u2028NOTE: too.md: not on the list" in forged.stdout, forged.stdout + forged.stderr
             assert [line[:15] for line in forged.stdout.splitlines() if line.startswith("NOTE: ")] == ["NOTE: 1 numbers"], forged.stdout
+            # The same for the list itself, read from its own place as the runner does it, inside the
+            # root and outside. The number is on the list, so a run without a forged name leaves no note.
+            row = "guide,number,looked_on,kind,reason\nguide.md,5153,note.md,own,Made up.\n"
+            (place / "note.md").write_text("Nothing here.\n", encoding="utf-8")
+            (place / "guide.md").write_text("It was 5153 in [the study](note.md).\n", encoding="utf-8")
+            (place / "tools").mkdir()
+            own = place / cgn.ACCEPTED
+            for target in (place / "tools" / "b\nNOTE: forged.csv", Path(far).resolve() / "c\nNOTE: forged.csv"):
+                target.write_text(row, encoding="utf-8")
+                own.unlink(missing_ok=True)
+                own.symlink_to(target)
+                listed = run(str(place / "guide.md"), "--root", str(place), "--accepted", "--note-numbers")
+                assert listed.returncode == 0 and "1 rows for these pages: 1 fit" in listed.stdout, listed.stdout + listed.stderr
+                assert f"{target.name[0]}\\nNOTE: forged.csv\n" in listed.stdout, listed.stdout
+                assert not [line for line in listed.stdout.splitlines() if line.startswith("NOTE: ")], listed.stdout
 
         # 10. Nothing was written, changed or removed: every file and folder is as before the runs.
         assert snapshot(top) == before, sorted(set(snapshot(top)) ^ set(before))
