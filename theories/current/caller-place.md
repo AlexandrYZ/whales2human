@@ -73,9 +73,21 @@ At the same two recorders 242 rows like a coda show no clear pulses. T-3198 leav
 - **Whom a call is meant for,** and whether a hunting whale 2 km away hears it.
 - **One place,** and only hours around hunting clicks.
 
-## For the score of T-3198
+## Near and far listeners of T-3198
 
-It comes on 28 December 2026. [How we will then split its listeners](../../experiments/caller-place/plan.md#after-the-score-of-t-3198-whatever-it-says) into those nearer than 2 km to the caller and the others is public now, with [the distances](../../experiments/caller-place/near.csv). They cover 248 of the 445 calls asked there, because only some hunting whales have a depth. It has no vote.
+T-3198 was [scored once on 28 December 2026](https://github.com/DenisSergeevitch/whales2human/pull/3198#issuecomment-8134098674): no answer of a hunting whale to a call is shown. By [a rule that was public before](../../experiments/caller-place/plan.md#after-the-score-of-t-3198-whatever-it-says) we split its listeners by their distance from the caller, once and without a vote ([output](../../experiments/caller-place/near-far.txt), [program](https://github.com/lemonleks/whales2human/tree/298ad713dfc3b8eea5aa1d991bdf51012d6885d5/experiments/coda-answer/scored/second/split.py)):
+
+| After another whale's call, seen less the usual (95%) | Nearer than 2 km | Farther |
+| --- | ---: | ---: |
+| Listeners that stop being heard where they were | +6.7 in 100 (−9.1 to +22.6) | −1.4 in 100 (−8.5 to +5.7) |
+| | 100 cases, 11 encounters | 126 cases, 10 encounters |
+| How much their loudness changes | −0.45 dB (−1.01 to +0.12) | +0.10 dB (−0.39 to +0.59) |
+| | 93 cases, 10 encounters | 118 cases, 10 encounters |
+
+**No answer is shown near the caller either.** All four ranges hold zero, and whether near and far differ was not tested. Only a strong answer could show: when one in ten near listeners was made to fall silent, the range left out zero in 25% of 200 tries, as the rule said before.
+
+- **Four in ten cases drop out:** in the first line 166 match no whale with a place and 10 have no distance, in the second 144 and 9. The distances take the caller as 20 m deep. [They](../../experiments/caller-place/near.csv) cover 228 of the 445 calls asked, because only some hunting whales have a depth. *(Corrected on 28 December 2026: here stood 248. For 20 of these no distance is known.)*
+- **"Near" means near and to the side.** T-3198 asks no whale less than 15 degrees from the caller. Of the 437 pairs under 2 km 117 (27%) are closer in direction than that, so this tells little about the closest neighbours
 
 ## How it went
 
