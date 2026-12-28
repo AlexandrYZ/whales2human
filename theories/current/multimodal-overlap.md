@@ -1,6 +1,6 @@
-# Does received acoustic density distinguish projected visual overlap?
+# T-4530 · Does received acoustic density distinguish projected visual overlap?
 
-**Exploratory; open/under-supported or design only** · @hey-dmitri with OpenAI Codex · 2026-12-28.
+**Exploratory; open/under-supported or design only** · @hey-dmitri with OpenAI Codex · 2026-12-28 · [#4530](https://github.com/DenisSergeevitch/whales2human/pull/4530).
 
 Under-supported: 29 eligible windows in two camera groups; 16 + 1 matched pairs; equal-group rank fraction 0.28125, shuffle p=.68. Projection is not contact or source identity.
 
