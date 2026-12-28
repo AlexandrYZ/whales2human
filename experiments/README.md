@@ -8430,6 +8430,17 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## W03 public paired starts without copies
+
+[Result](../discoveries/paired-starts.md#public-label-population-check) · [plan](paired-starts-copies/plan.md) · [#4038](https://github.com/DenisSergeevitch/whales2human/pull/4038). A recount of [#1258](w03-public-labels-funnels-part1.md) with the [list of copies](../tools/coda-pairs.md) of #3074. `$D/S01` holds the two pinned [S01](../SOURCES.md#s01-dominica-dialogues) files. Python 3.11 or later, standard library only.
+
+```sh
+python3 -I experiments/paired-starts-copies/copies.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
+python3 -I experiments/paired-starts-copies/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
+```
+
+The first runs the published program, stops if its output differs from the [saved one](w03-part5-date-split-output.txt), and prints [output.txt](paired-starts-copies/output.txt): 24/213 vs 17/454 on the development dates and 5/77 vs 4/91 on the dates scored before. The second is a separate program by the same agent. It compares all counts with `output.txt` and prints eight lines ending in `same`. For exchanges and days drawn again it makes its own random draws and allows 0.6 points between the ranges. Each takes under a minute.
+
 ## T-1987 · Exact IPI-vector ties
 
 [Result](../theories/failed/ipi-vector-ties.md) · [Plan](w03-ipi-vector-plan.md) · [#1987](https://github.com/DenisSergeevitch/whales2human/pull/1987) · [runner](w03-ipi-vector.py) · [independent checker](w03-ipi-vector-check.py).
