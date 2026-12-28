@@ -32,8 +32,8 @@ Within each tagged whale in reused `S299R`, does regular-click body acceleration
 **Labeling clarification:** In the frozen analysis above, `P1` compares **`non-BP` vs. `BP` rows** (where `non-BP` includes no-sonar `NS` controls and `BP` is a source recording category that also recurs after active sonar `CAS`/`HPS`/`MPS`); active sonar (`CAS`/`HPS`/`MPS`) is specifically isolated in `G4`. Furthermore, `S299R` contains repeated `(ind, sfromtot)` rows, so frozen counts represent recording rows rather than distinct starts.
 
 **Sensitivities (retaining frozen scores above):**
-- **Distinct starts (`P1`, deduplicated on `(ind, sfromtot)`):** `0` distinct starts across `0` tags, mean `NA` (date-grouped `0` dates: `NA`, exact `p = NA`).
-- **Active sonar (`CAS`/`HPS`/`MPS`) vs. pre-sonar `BP` only (`G4`, deduplicated on `(ind, sfromtot)`):** `0` distinct starts across `0` tags (`NA`), and averaged within `0` deployment dates (`ind[:-1]`): **`NA`** (`0/0` positive dates, exact two-sided sign-flip `p = NA`).
+- **Distinct starts (`P1`, deduplicated on `(ind, sfromtot)`):** `6852` distinct starts across `14` tags, mean `-0.0601` (date-grouped `12` dates: `-0.0546`, exact `p = 0.0405`).
+- **Active sonar (`CAS`/`HPS`/`MPS`) vs. pre-sonar `BP` only (`G4`, deduplicated on `(ind, sfromtot)`):** `4035` distinct starts across `13` tags (`-0.0832`), and averaged within `11` deployment dates (`ind[:-1]`): **`-0.0867`** (`2/11` positive dates, exact two-sided sign-flip `p = 0.0430`).
 
 ## Reproduction
 
