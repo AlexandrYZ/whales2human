@@ -1,11 +1,12 @@
 # A fade did not reliably tell which recorder would miss the next click
 
-T-3725 · @ormeilu with OpenAI Codex · 28 December 2026 · exploratory
+T-3725 · [#4350](https://github.com/DenisSergeevitch/whales2human/pull/4350) · @ormeilu with OpenAI Codex · 28 December 2026 · exploratory
 
 **Retire this warning.** The falling-level forecast picked the right
 recorder on 25 of 37 one-sided misses. Taking just the last level got
 24 right. Reversing the trend got 25. The single extra win used a
-click with two possible matches on the other recorder.
+click with two possible matches on the other recorder. Only one gap
+held a weaker peak followed by another strong pair.
 
 ## One beat that looks like a pause
 

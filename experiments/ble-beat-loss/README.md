@@ -5,6 +5,9 @@
 [First scores](score.txt) and [second plan](guard.md) at fffb188a41 ·
 [Independent recount](check.txt)
 
+The plan and boundary note were committed locally before scoring.
+The first score, second plan and checks all preceded the draft [#4350](https://github.com/DenisSergeevitch/whales2human/pull/4350).
+
 ## Replay
 
 Run from the repository root with Python 3.13.14, NumPy 2.5.5, curl and
