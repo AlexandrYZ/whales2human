@@ -254,26 +254,51 @@ establishes hearing, intent, yielding or meaning.
 
 27 December 2026 · @v-boop-bop with OpenAI Codex · [#4053](https://github.com/DenisSergeevitch/whales2human/pull/4053) · [Exploratory method](../../experiments/third-entry/pause-plan.md) · [Replay and sources](../../experiments/third-entry/README.md#replaying-the-pause-forecast)
 
-**Matching the elapsed pause helped predict the next listed click within the current exchange. The advantage failed with earlier exchanges on the same recorder.** This is a check on the wearer's own pace. The outside onset sets the clock. Neither forecast uses the sound of the incoming coda.
+**The current pause forecast gained most on 27 short gaps where the annotated coda did not continue.** It did slightly worse on the 127 continuations. Neither of the two largest dates showed an overall gain. With earlier exchanges, a benefit remains unproven.
 
-At each repeated outside label, take the time since the most recent wearer click. Find up to five past clicks followed by at least that much uninterrupted time and a full four seconds of follow-up after that point. Average their remaining waits, capping each at four seconds. Compare with starting the clock immediately at each past click. A continuation counts. This avoids the particular coda split in [#3200](https://github.com/DenisSergeevitch/whales2human/pull/3200), although missed clicks or role changes can still alter the result.
+Updated 28 December UTC after [@siriusfreak’s independent recount](https://github.com/DenisSergeevitch/whales2human/pull/4053#pullrequestreview-6523497725). The review identified the short gaps and large dates. The [extension](../../experiments/third-entry/continuation-plan.md) checks the grouping directly. All observations are reused.
+
+At an outside onset, measure time since the last listed wearer click. Match that elapsed pause after up to five earlier wearer clicks with full follow-up. Compare with starting the clock at those historical clicks without requiring the pause. The rule can select different examples. Forecast the average remaining wait, capped at four seconds. An ongoing coda counts. The outside onset sets the clock and neither rule uses the incoming sound. [#3200](https://github.com/DenisSergeevitch/whales2human/pull/3200) shows why grouping matters.
+
+### Short pauses and continuing codas
+
+Of 154 cues less than half a second after a wearer click, 127 had another click from that same annotated row after the cue. In all 127 cases it was also the very next wearer click. The other 27 account for the improvement in this band. The table gives mean absolute wait errors in seconds with each cue weighted equally. The last column sums individual error differences. Negative values favor matching.
+
+| Time since last click | Same row continues | Cues | Match pause | Ignore pause | Total difference |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Under 0.5 s | Yes | 127 | 0.773 | 0.682 | +11.52 s |
+| Under 0.5 s | No | 27 | 0.872 | 2.717 | −49.83 s |
+| 0.5 to under 1.5 s | No | 10 | 0.995 | 2.224 | −12.29 s |
+| At least 1.5 s | No | 102 | 1.250 | 1.022 | +23.34 s |
+| All | Both | 266 | 0.974 | 1.077 | −27.26 s |
+
+The 27 cases come from six dates. They contribute −0.142 s of the −0.174 s difference under the original date weights. The 127 continuations contribute +0.004 s. Even on the ten dates with both kinds of case, matching did worse for continuations (0.710 vs 0.677 s) and better for all other cues (0.957 vs 1.318 s).
+
+After seeing that split, I removed the 27 cases. On the remaining 239 the date-weighted advantage shrank to 0.025 s and the pooled comparison reversed (0.986 vs 0.891 s). Fourteen of the 27 had no click listed by four seconds. The other 13 still accounted for 19.62 s less pooled absolute error. With 11-second spacing just nine of the 27 remain. **We only know whether a row continues after looking ahead.** This is an explanation of the errors, unusable as a selection rule at prediction time. A row ending can reflect annotation or missed clicks.
 
 ### The same 266 repeat cues
 
-Mean absolute wait error in seconds, each recording date weighted equally. The ranges show the change with pause matching after omitting one date at a time. Negative values favor matching.
+The original date-weighted result survives every single date omission. The two largest dates together contain 144 of 266 cues (54%). March 2 was nearly tied and March 26 favored ignoring the pause. Smaller dates carry more weight per cue when dates count equally.
 
-| Examples available before the cue | Match pause | Ignore pause | Change across omissions |
-| --- | ---: | ---: | ---: |
-| Current exchange | 0.912 | 1.086 | −0.217 to −0.125 |
-| Earlier completed exchanges | 1.181 | 1.142 | −0.011 to +0.091 |
+| History and weighting | Cues | Match pause | Ignore pause | Difference |
+| --- | ---: | ---: | ---: | ---: |
+| Current, equal dates | 266 | 0.912 | 1.086 | −0.174 s |
+| Current, equal cues | 266 | 0.974 | 1.077 | −0.102 s |
+| March 2, 2015 | 92 | 1.129 | 1.124 | +0.004 s |
+| March 26, 2015 | 52 | 1.162 | 0.910 | +0.252 s |
+| Remaining nine dates, equal dates | 122 | 0.860 | 1.101 | −0.241 s |
+| Earlier exchanges, equal dates | 266 | 1.181 | 1.142 | +0.038 s |
+| Earlier exchanges, equal cues | 266 | 1.292 | 1.119 | +0.173 s |
 
-Start outside the seven paired blocks below. Of 397 repeats, 16 lacked a known original return outcome, one had incomplete intervals and 34 lacked current examples. Of the remaining 346, 77 lacked a usable earlier block and three more lacked an earlier pause match. The 266 common targets span 69 blocks, 16 tags and 11 dates. March 26, 2015 is a counterexample even locally. Matching raised error from 0.910 to 1.162 s.
+Differences use unrounded values. Omitting one date at a time gave −0.217 to −0.125 s locally and −0.011 to +0.091 s with earlier examples. Resampling whole dates gave descriptive 95% bootstrap intervals of −0.328 to −0.028 s and −0.116 to +0.191 s respectively. The earlier rule missed the original criterion. Eleven reused dates cannot establish absence of transfer. [Scores and date checks](../../experiments/third-entry/continuation.txt)
 
-Earlier examples are also older. Within the same exchange, 107 cues allowed two sets of five examples with no overlap between sets of follow-up windows. Recent versus older error was 0.772 versus 0.866 s with pause matching and 0.832 versus 0.818 s without it. Exchange context and recency remain confounded in the main comparison.
+The 397 candidate repeats outside the seven paired blocks precede the outcome screen. Sixteen lacked a known original return outcome, one had incomplete intervals and 34 lacked current examples. Of the 346 left, 77 lacked a usable earlier block and three more lacked an earlier pause match. The 266 common targets span 69 blocks, 16 tags and 11 dates. Thirty-nine waits without a listed click by four seconds count as four seconds.
 
-The earlier pause forecasts used 513 distinct clicks 1,314 times. Of 266 forecasts, 245 shared a reference click. Spacing targets by at least 11 seconds retained 135 cases. The earlier rule still missed by 1.155 versus 1.097 s. Spacing cannot make the histories independent.
+Two simple benchmarks gave larger equal-date errors. Subtracting the elapsed age from the zero-age mean and flooring at zero gave 1.203 s. Using the latest eligible zero-age example gave 1.803 s. Within the same exchange, 107 cues allowed two sets of five examples with separated follow-up windows. Newer vs older errors were 0.772 vs 0.866 s matching age and 0.832 vs 0.818 s ignoring it. Recency and exchange context remain confounded across blocks.
 
-**A different question gives a different result.** For whether a click was listed by four seconds, the current pause rule had lower Brier error on all 346 repeats (0.107 versus 0.118). Keeping all 332 cues on the 11 comparison dates already reversed this (0.115 versus 0.111). On the 266 shared cues the scores were 0.148 versus 0.138. The date change removes April 24 in both 2014 and 2016. Equal date weighting gave four cues on April 24, 2016 as much weight as 105 on March 2, 2015. See the [date and pooled results](../../experiments/third-entry/pause.txt).
+The earlier pause forecasts used 513 distinct clicks 1,314 times. Of 266 forecasts, 245 shared a reference click. Spacing targets by at least 11 seconds retained 135 cases. The earlier rule still missed by 1.155 vs 1.097 s. Spacing cannot make the histories independent.
+
+**Predicting whether a click was listed by four seconds** gave lower current Brier error with pause matching on 346 repeats (0.107 vs 0.118). On all 332 cues from the 11 retained dates the ranking flipped (0.115 vs 0.111). The 266 matched cases gave 0.148 vs 0.138. In the full sample four cues on April 24, 2016 carried the same date weight as 105 on March 2, 2015. March 2 has 105 cues in both the 346 and 332 sets and 92 in the 266. [Original results](../../experiments/third-entry/pause.txt)
 
 ### The separate first-label comparison
 

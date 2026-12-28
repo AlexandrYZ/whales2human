@@ -24,3 +24,9 @@ Compare absolute errors of predicted average wait, first averaging within date a
 Separately compare the 69 first/repeat cases, retaining blocks with both arms after requiring all four predictions. Average first minus repeat click rates within block with weights first count × repeat count / block total. Compare observed with predicted differences. Do not estimate a listener effect or interpret a small forecast gap as evidence of no response.
 
 All dates are reused. In 2014 use April 16, 24 and 29. In 2015 use March 2, 19, 26 and 31 and April 1, 7 and 10. In 2016 use April 24 and May 12 and 13. Dates come from the deployment year and day number. The seven paired blocks use March 2, 19 and 26 and April 10, 2015. No parameters fitted across dates or independent test encounters. No reserved recordings.
+
+## Clarifications after review, 28 December 2026 UTC
+
+The [original plan](https://github.com/v-boop-bop/whales2human/blob/83573e3dc00cc5fd115c9a98b77afd12458ec819/experiments/third-entry/pause-plan.md) and scoring code are preserved. Count the 397 repeat candidates outside the paired blocks before screening outcomes. An incomplete focal row has a missing, blank or nonpositive ICI among the first nClicks−1 intervals. A window with no listed click in (t,t+4] scores a four-second wait and a zero indicator. Drop abstentions from each comparison and score its rules on exactly the same eligible cues. For the recency check a point means u+a. Take five older examples per rule, each with u+a+4 at or before the earliest of the five newer points. Both rules must have both sets.
+
+See the [review extension](continuation-plan.md). After scoring that extension, I also checked the effect of excluding the 27 short noncontinuations, the split by listed click, the two largest dates and spacing inside those 27. These are post hoc checks.
