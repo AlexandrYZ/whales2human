@@ -23,6 +23,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-3895 · One clock per tag in a shifted comparison](../theories/current/clock-couplings.md) · [Plan](clock-couplings/plan.md) · [Replay](clock-couplings/README.md). Rebuild 22 directional measurements. Solve for spread and tail limits over 27,936 closing triples and check them independently.
 
+[T-4497 · Three distinct labels and a hidden sign](three-roles/README.md) · [Plan](three-roles/plan.md) · [Proof](three-roles/proof.md) · [One-cell check](three-roles/cell.md). Reversible alternatives and a uniform sufficient margin.
+
 [T-3891 · Which voice stays fixed?](../theories/current/switch-cuts.md) · [Plan](switch-cuts/plan.md) · [Replay](switch-cuts/README.md). Includes an exact four-ring example, uniform cuts conditional on change counts and an independent reconstruction.
 
 [T-3890 · Testing personal timing against a shared day shift](../theories/current/wearer-cycles.md) · [Plan](wearer-cycles/plan.md) · [Replay](wearer-cycles/README.md). Check the design by graph cycles and independently by matrix rank. Bound worst cell errors with exact cycles and by linear programming.
