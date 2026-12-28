@@ -256,6 +256,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3590 · A common prey layer improves prediction between independent simulated hunters](prey-layer-control/README.md) · [Plan](prey-layer-control/plan.md) · [Output](prey-layer-control/result.txt). With no response planted, the common layer gave 1.484 s and 2.228 m gains. Exact layer adjustment gave −0.002 s and −0.002 m. Noisy adjustment left 0.563 s and 0.843 m.
 
+[T-3590 · Did the sonar point at both tracks?](layer-footprint/README.md) · [#4374](https://github.com/DenisSergeevitch/whales2human/pull/4374) · [Plan](layer-footprint/plan.md) · [Output](layer-footprint/output.txt) · [Independent count](layer-footprint/check.txt). Run `python3 -I experiments/layer-footprint/audit.py` and `python3 -I experiments/layer-footprint/check.py`. Expect 0/894 histories within 6°, nearest 34°.
+
 
 [T-3560 · None of 17 shortlisted minutes clears the gain seen for a single reflected source](two-path-audit/README.md) · [Plan](two-path-audit/plan.md) · [Output](two-path-audit/result.txt). Three of 14 scored minutes win the raw two-trajectory comparison. Zero clear the false-win margin, versus three of 97 scored comparison minutes at 280 m.
 
