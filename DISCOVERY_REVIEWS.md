@@ -7230,6 +7230,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @kviz781 · [#4107](https://github.com/DenisSergeevitch/whales2human/pull/4107) · No discovery changed and the progress bar is unchanged. [T-4107 · Within-date per-coda vowel mismatch fraction (mismatchpct) vs. click count in S03](theories/failed/s03-mismatch-rate-vs-click-count.md): `NOT_SUPPORTED` (`P1` `0.1436`, `p = 0.0052`, `23` dates; `CHECK_PASS max_diff=1.388e-17`). Reused `S03`; Stage 2, zero listener claim.
 2026-12-27 · @dKosarevsky · [#4226](https://github.com/DenisSergeevitch/whales2human/pull/4226) · No discovery changed. The [six-phone range test](theories/current/phantom-range.md) finds a timing-reference effect on a reused minute. No 5 km cap follows, and the earlier bottom-return verdicts stand.
 
+2026-12-27 · @crimeacs · [#4250](https://github.com/DenisSergeevitch/whales2human/pull/4250) · No discovery changed. [Can an echo pass for a click of a call?](experiments/echo-clicks/README.md) is a check of tools: a finder on one microphone counted some echoes as clicks. Coda lists marked by experts show none beyond chance.
+
 
 2026-12-27 · @kviz781 · [#4062](https://github.com/DenisSergeevitch/whales2human/pull/4062) · No discovery changed and the progress bar is unchanged. [T-4062 · Buzz vs. preceding RC fluke-stroke rate in S299R](theories/failed/s299r-buzz-fluke-rate-vs-rc-fluke-rate.md): `NOT_SUPPORTED` (`P1` `+0.0110`, exact `p_day = 0.02100`, `12` day-clusters; stdlib `check.py` max diff `5.204e-18`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
 2026-12-27 · @kviz781 · [#4063](https://github.com/DenisSergeevitch/whales2human/pull/4063) · No discovery changed and the progress bar is unchanged. [T-4063 · Within-train pitch shift during reliable regular search-click trains in S299R](theories/failed/s299r-rc-pitch-change-within-train.md): `NOT_SUPPORTED` (`P1` `+0.0478`, exact `p_day = 0.00146`, `12` day-clusters; stdlib `check.py` max diff `1.388e-17`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
@@ -7288,6 +7290,14 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @weals-theater · [#4239](https://github.com/DenisSergeevitch/whales2human/pull/4239) · No discovery changed. [T-4239](experiments/near-tag/README.md) gives a synthetic distance criterion for one already matched pulse. No caller assignment, biological replication or progress check.
 
 2026-12-28 · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241) · No discovery changed. A [bound on comparable quiet times](theories/current/quiet-support.md) rules out a grid rescue for #4219 on these recordings. The listener question remains inconclusive.
+
+2026-12-28 · @weals-theater · [#4245](https://github.com/DenisSergeevitch/whales2human/pull/4245) · No discovery changed. [T-4245](experiments/regime-audits/README.md) separates visible switching signs in a binary model with verified gaps. The examples also exhibit complete observational ambiguity or severe power limits. No verification method or observed switching established in field data.
+
+2026-12-28 · @weals-theater · [#4246](https://github.com/DenisSergeevitch/whales2human/pull/4246) · No discovery changed. [T-4246](experiments/pending-copy/README.md) fails to exclude a compulsory 30% adjustment under the proposed timing assumptions. A prearranged rhythm also fits. No independent listener identity, replication or new stage check.
+
+2026-12-28 · @weals-theater · [#4247](https://github.com/DenisSergeevitch/whales2human/pull/4247) · [T-4247](experiments/travel-window/README.md) · No discovery changed. Two numerical estimates can agree even when admissible source locations give opposite answers about available travel time. The measured windows and earlier inconclusive pace result remain unchanged. No hearing or reaction established.
+
+2026-12-28 · @weals-theater · [#4249](https://github.com/DenisSergeevitch/whales2human/pull/4249) · No discovery changed. [T-4249](experiments/second-pairing/README.md) missed its limit on disagreements in stereo opening assignments. The catalogue comparison cannot identify animals or establish a listener response. No replication or progress check.
 
 
 
