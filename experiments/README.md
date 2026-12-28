@@ -1666,6 +1666,8 @@ python3 -I experiments/s299r-buzz-duration-vs-depth/check.py --data-dir "$D" --s
 
 Expect `P1 | cl=12 tags=13 buzz=893 | b_bar=+0.1055 (6/12) p_cl=0.8306 p_sh=0.6567`, `G1 -1.3003 (p_cl=0.1172)`, `G2 -0.0375`, `G3 +0.1769`, `VERDICT: NOT_SUPPORTED`, and `check.py PASSED (max abs diff = 2.220e-16 < 1e-9)`.
 
+**T-3909 · Timing errors in W01** · @eugeneasib · [#3909](https://github.com/DenisSergeevitch/whales2human/pull/3909) · The prediction failed in 4/4 blocks. Deleting click four lost 819 of 2,157 comparisons and 74.83 excess hits. Shifting times lost 792 comparisons and 99.67 excess hits, all through attrition. [Report and replay](position-errors/README.md) · [Plan](position-errors/plan.md) · [Output](position-errors/result.txt). Review update. Half the planted slowdowns were 102 ms. After @crimeacs’s review, the shift loss fell from 0.1101 to 0.0270 at 104 ms in a separate synthetic mask test. The four blocks share templates.
+
 ## Dive-to-dive persistence in foraging depth and bottom-phase click pace (`S429C`)
 
 [T-2961 result](../theories/current/s429c-dive-depth-sequence-autocorr.md) · [Frozen plan](s429c-dive-depth-sequence-autocorr/plan.md)
