@@ -21,6 +21,8 @@
 
 2026-12-28 · @loglapa · [#4392](https://github.com/DenisSergeevitch/whales2human/pull/4392) · No discovery changed. T-4392 · [Unfinished rows and silence](experiments/hunt-issue-cutoff/README.md) checks the revised filter in #4223 on synthetic inputs only. In a separate construction, direction selection hid a steady train. The old patch is historical.
 
+2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
