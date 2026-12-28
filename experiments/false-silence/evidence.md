@@ -24,7 +24,7 @@ A mark is one class in one hour. Of 24 columns 15 have marks at exactly the hour
 
 **The sound agrees with the labels** ([clicks.py](clicks.py), [clicks.txt](clicks.txt)). The files of the labels give the time of every click. We drew ten moved hours of each class at random, among those with sound at both times in [NOAA's archive](https://doi.org/10.25921/69ge-bc95), and took the densest ten seconds of each. Of 3,183 clicks that both pieces of sound cover, 77% have a sharp sound at the time of the label and 6% at the time of the table, by class 68 to 90% against 5 to 8%. In 49 of the 50 hours there are more at the time of the label. This tests the clock and not which animal clicked.
 
-**The author's own daily counts agree** ([daily.txt](daily.txt)). The data of [the later study on climate](https://doi.org/10.1038/s43247-023-01088-7), released in October 2023, have the same classes by day ([Dryad 10.5061/dryad.3n5tb2rq4](https://doi.org/10.5061/dryad.3n5tb2rq4)). On 976 days and classes the released and the mended hours differ in heard or not heard. The daily counts agree with the mended ones on 966 of them. So the slip seems to be in the released hourly file alone.
+**The author's own daily counts come out of the mended hours** ([daily.txt](daily.txt)). The data of [the later study on climate](https://doi.org/10.1038/s43247-023-01088-7), released in October 2023, have the same classes by day ([Dryad 10.5061/dryad.3n5tb2rq4](https://doi.org/10.5061/dryad.3n5tb2rq4)): 3,387 days off Hawaii Island and Manawai, eight classes, 27,096 numbers. We summed the hours by day of Hawaiian time. From the mended hours 766 numbers came out different, and all of them for one reason. In the later half of ten recorders the daily file has the hour after midnight in the day before, perhaps by the rounding of the clock. With that hour counted the same way **not one of the 27,096 differs**. From the released hours 1,126 do. So the author had the hours right, and the slip is in the released hourly file alone.
 
 **The sun agrees too.** [T-2808](../../theories/current/table-clocks.md) by @NikitaZhidkov read the clock of this table from the classes that click at night. It found 9.80 hours behind universal time and called it Hawaiian time, 10 hours behind. Two of its columns had slipped. Mended, its program says 9.97 ([sun.txt](sun.txt)).
 
@@ -60,6 +60,10 @@ Together 5,171 hours. The next longest run off Hawaii Island and Kauai has 79 ro
 
 In the [list](silences.csv) "documented" means that the author, the archive or a second table says so, "labels" that no label of any class is there, "candidate" that we have the tables alone. The last three lines are from the [Gulf of Mexico](gulf.md).
 
+## Hours without a recording
+
+[gaps.py](gaps.py) looks for pauses of an hour or longer in the sound of NOAA's archive, by the names of the files and the recorder's own list of blocks ([gaps.csv](gaps.csv)). 338 hours of the table lie in such pauses and have no label: 157 of Hawaii 17 in June and July 2014, 129 of Hawaii 8 in the winter of 2010, 26 of Hawaii 5 in March 2009, and a few of four others. The table has zeros there. In four pauses there are labels in several hours ([mended.txt](mended.txt)), so the author had sound that the archive does not have. We left these as they are. Shorter pauses we did not look for: Hawaii 5 and 8 have many.
+
 ## Three recorders with few labels
 
 [shares.txt](shares.txt) has the share of hours with each class for each recorder, from the mended table. Hawaii 25 (May to July 2017) has some class in 3.5% of its hours, the others of the place in 22 to 59%. Manawai 11 and 12 (August 2017 to June 2019) have 5.9 and 8.0%, the others 23 to 39%. It is so for all common classes at once: stenellids are in 2% of the hours of Hawaii 25 and in 15 to 51% elsewhere. One place does not lose all its species at once between two deployments, so we think of the recorder or the search and not of the animals. Table S1.1 of the paper does not have these three, nor Hawaii 2, 3, 13, 14 and 15. For Hawaii 25 the [schedule of 2022](https://doi.org/10.1371/journal.pone.0266424.s001) notes an irregular duty cycle, through a "system malfunction". The author's [dissertation](https://www.cetus.ucsd.edu/docs/dissertations/ZiegenhornPhD2022.pdf#page=148) says that part of the Manawai series was left out "due to low detections, which were presumed to be due to equipment errors". It names no recorder. Manawai 11 and 12 are the two that are missing afterwards.
@@ -85,7 +89,8 @@ python3 labels.py get LABELS             # makes the folder LABELS with the time
 python3 columns.py check LABELS TABLES
 python3 columns.py mended LABELS TABLES  # writes hawaii-hours.csv.gz
 python3 columns.py effect LABELS TABLES
-python3 columns.py daily DAILY
+python3 columns.py daily DAILY            # the folder with the author's two daily files
+python3 gaps.py
 python3 noaa.py
 python3 columns.py copy LABELS TABLES COPY
 python3 sun.py TABLES COPY

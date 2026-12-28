@@ -18,6 +18,7 @@ from hawaii import DEPLOYMENTS, FEW, HERE, KINDS, MENDED, rows, silent, table
 from labels import LETTERS, files, starts
 
 SLIPPED = ["Pc", "Sb", "Tt_Pe", "Zc", "Ko"]  # at Hawaii all five, at Manawai Pc and Ko
+LATE = {"Hawaii": [5, 6, 10, 17, 19, 23, 27, 29, 30], "Manawai": [9]}  # found by trying: in the later half of these the daily file has the hour from midnight on in the day before
 CLASS = {"Pc": "3", "Sb": "4", "Gm": "5_6", "Tt_Pe": "9", "Md": "1", "Zc": "2", "St": "7_8", "Ko": "10"}
 PAPER = {  # hours with the kind that went into the models of the paper of 2023, its Table 3
     "Hawaii": dict(Pc="141", Sb="1036", Gm="3843", Tt_Pe="678", Md="1836", Zc="234", St="17509", Ko="1612"),
@@ -79,6 +80,15 @@ def mended(folder, tables):
     for (site, n), g in pd.read_csv(HERE / "noaa.csv", parse_dates=["utc_from"]).groupby(["site", "deployment"]):
         x = (a.site == site) & (a.deployment == n)
         a.loc[x, "noaa"] = g.noaa.to_numpy()[np.maximum(np.searchsorted(g.utc_from, a.utc[x], side="right") - 1, 0)]
+    have = files(folder)
+    for g in pd.read_csv(HERE / "gaps.csv", parse_dates=["from_utc", "to_utc"]).itertuples():
+        s = pd.DatetimeIndex(np.concatenate([starts(f) for (n, _), f in have.items() if n == f"{LETTERS[g.site]}{g.deployment:02d}"]))
+        labelled = s[(s >= g.from_utc) & (s < g.to_utc)].floor("h").unique()
+        if len(labelled) > 1:
+            print(f"   {g.site} {g.deployment}, {g.from_utc} to {g.to_utc}: labels in {len(labelled)} hours, so there was sound that the archive does not have")
+            continue
+        x = (a.site == g.site) & (a.deployment == g.deployment) & (a.utc >= g.from_utc) & (a.utc + pd.Timedelta("1h") <= g.to_utc)
+        a.loc[x & ~a.utc.isin(labelled), "effort"] = "no recording"
     a = a[["site", "deployment", "utc", "effort", "noaa", *KINDS, *(f"{k}_as_released" for k in SLIPPED)]]
     assert not a.isna().any(axis=None)
     a.to_csv(MENDED, index=False, date_format="%Y-%m-%d %H:%M", float_format="%g", compression={"method": "gzip", "mtime": 0})
@@ -86,20 +96,27 @@ def mended(folder, tables):
 
 
 def daily(folder):
-    """on the days and classes on which the two versions of the hours differ in heard or not heard"""
+    """the author's daily counts against the hours summed by day of Hawaiian time, cell by cell"""
     hours = pd.read_csv(MENDED, parse_dates=["utc"])
-    hours["day"] = (hours.utc - pd.Timedelta("10h")).dt.normalize()
-    for site in ("Hawaii", "Manawai"):
+    total = {}
+    for site, late in LATE.items():
         d = pd.read_csv(pathlib.Path(folder) / f"{site}_counts_finalData.csv")
         d["day"], d["deployment"] = pd.Timestamp("1970-01-01") + pd.to_timedelta(d.day - 719529, unit="D"), d.dep.str.extract(r"(\d+)")[0].astype(int)
-        heard = (hours[hours.site == site].groupby(["deployment", "day"])[[*SLIPPED, *(f"{k}_as_released" for k in SLIPPED)]].max() > 0).reset_index()
-        d = d.merge(heard, on=["deployment", "day"], how="left", validate="1:1")
-        x = pd.concat([pd.DataFrame({"author": d[f"class{CLASS[k]}"] > 0, "mended": d[k], "released": d[f"{k}_as_released"]}) for k in SLIPPED])
-        assert not x.isna().any(axis=None)
-        x = x[x.mended != x.released]
-        print(
-            f"{site}: {len(d)} days. The versions differ on {len(x)} days and classes. The author's daily counts agree with the mended on {(x.author == x.mended).sum()}, with the released on {(x.author == x.released).sum()}"
-        )
+        d.loc[(site == "Hawaii") & d.day.between("2014-03-24", "2014-04-03"), "deployment"] = 17  # the file says 16, the counts are those of 17
+        h = hours[hours.site == site].copy()
+        h[[f"{k}_as_released" for k in KINDS if k not in SLIPPED]] = h[[k for k in KINDS if k not in SLIPPED]]
+        local = h.utc - pd.Timedelta("10h")
+        middle = local.groupby(h.deployment).transform(lambda x: x.min() + (x.max() - x.min()) / 2)
+        back = h.deployment.isin(late) & (local.dt.hour == 0) & (local > middle)
+        for name, day in (("by the clock", local.dt.normalize()), ("with that hour counted to the day before", (local - pd.to_timedelta(back.astype(int), unit="h")).dt.normalize())):
+            s = h.groupby(["deployment", day.rename("day")])[[*KINDS, *(f"{k}_as_released" for k in KINDS)]].sum().reset_index()
+            m = d.merge(s, on=["deployment", "day"], how="left", validate="1:1")
+            for table_, tail in (("mended", ""), ("released", "_as_released")):
+                x, y = m[[f"class{CLASS[k]}" for k in KINDS]].to_numpy(), m[[k + tail for k in KINDS]].to_numpy()
+                assert not np.isnan(y).any()
+                total[name, table_] = total.get((name, table_), 0) + np.array([x.size, (np.abs(x - y) > 0.05).sum(), ((x > 0) != (y > 0)).sum()])
+    for (name, table_), (n, count, heard) in total.items():
+        print(f"{table_:8} hours, {name}: of {n} days and classes {count} have another count, {heard} differ in heard or not heard")
 
 
 def copy(folder, tables, out):

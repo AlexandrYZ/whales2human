@@ -4,8 +4,8 @@
 
 [S2808H](../../SOURCES.md#s2808h-hawaiian-clicks-by-the-hour) by Morgan Ziegenhorn tells in which recorded hours of 2008 to 2019 eight classes of dolphins and whales were heard at Hawaii Island, Kauai and Manawai (Pearl and Hermes Reef). It is an open table that others can count with. We laid it on the labels from which it was made, which are open too, and found four things to know before counting:
 
-1. **Five of eight columns for Hawaii Island, and two for Manawai, stand partly at the wrong hours.** Off Hawaii Island 1,229 of 4,638 marks in these columns have no label. They belong 54 days to almost four years away, most of them at another hour of the day. The daily counts that the author released in 2023 have them where they belong
-2. **Eight runs of 11 to 46 days have no label of any class, not even of noise,** and the table is almost entirely zero there. Do not take them for silence
+1. **Five of eight columns for Hawaii Island, and two for Manawai, stand partly at the wrong hours.** Off Hawaii Island 1,229 of 4,638 marks in these columns have no label. They belong 54 days to almost four years away, most of them at another hour of the day. Summed by day, the mended hours give the daily counts that the author released in 2023, all 27,096 of them
+2. **Eight runs of 11 to 46 days have no label of any class, not even of noise,** and the table is almost entirely zero there. Do not take them for silence. In 338 more hours the recorder had stopped
 3. **Three recorders have marks in only 4 to 8% of their hours,** all others in 22 to 59%: Hawaii 25, whose recording was irregular through a malfunction, and Manawai 11 and 12. The author left them out of the later papers. With them dolphins off Manawai seem to vanish after 2017
 4. The table is in Hawaiian time, ten hours behind universal time
 
@@ -29,8 +29,8 @@ heard.groupby(local.dt.hour).mean()  # share of the recorded hours in which each
 | --- | --- |
 | `site`, `deployment` | The place and the number of the recorder's deployment |
 | `utc` | The hour in universal time |
-| `effort` | **"ok"**: labels go on around the hour, use it as listening effort. **"no labels"**: the eight runs. **"few labels"**: the three recorders. An hour that stands twice in the released table is "ok" once |
-| `noaa` | What NOAA's archive says of the sound: "good", "compromised" (gaps, or strumming below 1 kHz), "unusable". "not rated": Hawaii 18, 19, 20 and 25, whose sound at 200 kHz is not in the archive. 29 "ok" hours are unusable |
+| `effort` | **"ok"**: labels go on around the hour, use it as listening effort. **"no labels"**: the eight runs. **"few labels"**: the three recorders. **"no recording"**: 338 hours of seven recorders without any sound. An hour that stands twice in the released table is "ok" once |
+| `noaa` | What NOAA's archive says of the sound: "good", "compromised" (gaps, or strumming below 1 kHz), "unusable". "not rated": Hawaii 18, 19, 20 and 25, whose sound at 200 kHz is not in the archive. 20 "ok" hours are unusable |
 | `Pc`, `Sb` | False killer whale, rough-toothed dolphin |
 | `Gm`, `St` | Short-finned pilot whale, stenellids (spinner, spotted and striped dolphins) |
 | `Tt_Pe`, `Md` | Bottlenose dolphin with melon-headed whale, Blainville's beaked whale |

@@ -103,7 +103,7 @@ def changes(folder):
 
 def shares(_):
     m = pd.read_csv(MENDED)
-    m = m[m.effort != "no labels"]
+    m = m[~m.effort.isin(["no labels", "no recording"])]
     heard = m[list(KINDS)] > 0
     s = (100 * heard.assign(any=heard.any(axis=1)).groupby([m.site, m.deployment]).mean()).round(1)
     s.insert(0, "hours", m.groupby(["site", "deployment"]).size())
