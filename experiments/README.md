@@ -3264,6 +3264,10 @@ Run `python3 -I experiments/dive-risk/check.py` with NumPy and SciPy.
 Expect `clock OK` and 17 versus 470 alarms on the same constructed
 surface observations. Replaying T-1577 finds 457 pending moments.
 
+[Paired pressure and sustained pitch](crossing-pressure/README.md) · [Plan](crossing-pressure/plan.md) · [#3735](https://github.com/DenisSergeevitch/whales2human/pull/3735).
+Run `python3 -I experiments/crossing-pressure/check.py "$D"` on the full Dominica reissue inputs.
+Expect 5 supported, 7 failed and 18 unresolved shallow windows, including 0, 3 and 1 after exclusively non-focal marks.
+
 ## T-3000 · Equal weight for each return period
 
 [Result](../theories/failed/return-period-weights.md) · [plan](recheck-return-period-weights/plan.md) · [inputs and replay](recheck-return-period-weights/README.md#replay)
