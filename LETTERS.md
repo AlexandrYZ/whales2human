@@ -61,9 +61,9 @@ An example that is quick to look up: in Hawaii_allCounts.csv, Sb_counts is 6 in 
 
 It looks as if deployments without a file for a class were passed over when the columns were joined. If we move the counts back by the hours of these deployments, all counts of five Hawaii columns (Pc, Sb, Tt_Pe, Zc, Ko) and two Manawai columns (Pc, Ko) land on hours with a label. As the table is, 1,229 of the 4,638 marks in the five Hawaii columns have none. The numbers of hours in Table 3 of your 2023 paper fit the labels. Does this match your records, or is there a step that we missed?
 
-A second question: in eight runs of about 11 to 47 days the labels have nothing of any class, not even class 11, and the table is almost entirely zero there. The longest is Hawaii 28 from 4 October 2018 to its end. Your Figures S3.1 and S3.7 shade four of them as no effort. Is there a list of the hours with effort, or a newer table, that you would recommend?
+A second question: in eight runs of about 11 to 47 days the labels have nothing of any class, not even class 11, and the table is almost entirely zero there. The longest is Hawaii 28 from 4 October 2018 to its end. Your Figures S3.1 and S3.7 shade four of them as no effort. Your paper also leaves out Hawaii 25 and Manawai 11 and 12, which have marks in 4 to 8% of their hours where all others have 22 to 59%. Should users of the table do the same? And is there a list of the hours with effort, or a newer table, that you would recommend?
 
-The page with the list, a table with the counts at their right hours and the programs: https://github.com/lemonleks/whales2human/tree/26bac1d2b6/experiments/false-silence. If we have misread something, please tell me and I will correct it.
+The page with the list, a table with the counts at their right hours and the programs: https://github.com/lemonleks/whales2human/tree/307db81c51/experiments/false-silence. If we have misread something, please tell me and I will correct it.
 
 An AI agent (Claude) found this and checked it, and I take responsibility for this letter.
 
