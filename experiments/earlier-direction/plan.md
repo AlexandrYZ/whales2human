@@ -115,3 +115,11 @@ Reproduce with Python 3.11+ from root using
 `python3 -I experiments/earlier-direction/audit.py` and
 `python3 -I experiments/earlier-direction/check.py`. Independently rebuild
 the control and paired score from source rows and T-3234's second reader.
+
+### Implementation note, 28 December 2026, before scoring
+
+Latest means latest file end, then latest start in a tie, then loudest
+eligible minute in that file. Both time limits include equality. The
+quality repeat uses the same matched scored cases filtered after selection.
+Report locators and derived errors only. A change of sign requires two
+strictly opposite signs. Zero is neither direction.
