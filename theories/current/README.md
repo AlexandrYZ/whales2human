@@ -63,6 +63,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4095 · Pulse spacing within a minute](ipi-order.md). Recorded spacing is more similar than under a within-minute exchange. Adjacency cannot be separated from elapsed time.
 
+[T-4584 · Which stage loses a synthetic exchange?](ocean-replay.md) · @eugeneasib · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584) · A known outage can be bridged, but the samples need not identify a listener.
+
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.
 
 [T-3791 · What one recorder can say about a whale from its echoes](echo-forensics.md) Exploratory tool. An echo alone gives neither depth nor distance, and on a tag it gives the depth only if the tagged whale calls. Repeat the depth rule on another tagged whale.

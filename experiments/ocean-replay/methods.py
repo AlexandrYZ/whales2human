@@ -66,16 +66,38 @@ def station(audio, p):
     return int(possible[0]) if len(possible) == 1 else -1
 
 
-def decode(audio, peaks):
+def outages(audio):
+    """Midpoints of exact 10 ms all-channel digital dropouts, detected from samples."""
+    silent = np.all(audio == 0., axis=0)
+    edges = np.diff(np.r_[False, silent, False].astype(int))
+    starts = np.flatnonzero(edges == 1)
+    ends = np.flatnonzero(edges == -1)
+    return (starts[ends - starts == 480] + 240).tolist()
+
+
+def decode(audio, peaks, policy="original"):
     """Return candidate links only. Station numbers are not individual IDs."""
     calls = []
+    mask = outages(audio) if policy == "masked" else []
     labels = [station(audio, p) for p in peaks]
     for role in (0, 1):
         active = []
+        bridged = False
         for p, label in zip(peaks, labels):
             if label != role or (active and p - active[-1] < 1680):
                 continue
             if active and p - active[-1] > 3840:
+                last = active[-1]
+                if policy == "wide" and p - last <= 6336:
+                    active.append(p)
+                    continue
+                if (not bridged and 4224 <= p - last <= 6336 and
+                        any(2064 <= mid-last <= 3216 and 2064 <= p-mid <= 3216
+                            for mid in mask)):
+                    active.append(p)
+                    bridged = True
+                    continue
+                bridged = False
                 if len(active) >= 3:
                     calls.append(dict(source=role, clicks=active))
                 active = []
