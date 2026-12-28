@@ -80,7 +80,7 @@ def allowed(m, near):
     return not any(x.line != m.line and abs(m.t - x.t) <= F(1, 1000) for x in near)
 
 
-def read(data, show=False):
+def read(data, show=False, rejected=None):
     first, second = inputs(data, TABLES)
     table = {j: r for j, r in enumerate(records(first), 2) if r["Tag"] in TAGS}
     clicks = {j: marks(r, j, TAGS.index(r["Tag"])) for j, r in table.items()}
@@ -122,10 +122,13 @@ def read(data, show=False):
             if count[x] != 1 or count[y] != 1:
                 continue
             total += 1
-            if not (isolated(x) and isolated(y)):
-                continue
             assert F(table[j]["Focal"]) != 1
-            out.append(Pair(x, y, F(table[i]["Focal"]) == 1))
+            pair = Pair(x, y, F(table[i]["Focal"]) == 1)
+            if not (isolated(x) and isolated(y)):
+                if rejected is not None:
+                    rejected.append(pair)
+                continue
+            out.append(pair)
     assert total == 238 and len(out) == 226 and len({p.a.line for p in out}) == 42
     assert sum(p.credited for p in out) == 70 and len({p.a.line for p in out if p.credited}) == 16
     assert {q.a.line for q in out if q.a.line == 2186} == {2186}

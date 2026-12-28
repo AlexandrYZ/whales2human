@@ -157,14 +157,16 @@ class Tracks:
         return (a - (high - gap) / (2 * C), a - (low - gap) / (2 * C)), low - abs(gap)
 
 
-def verify(pairs, pressure, source, shift=F(0), omit139=False, show=False):
+def verify(pairs, pressure, source, shift=F(0), omit139=False, show=False, extra=()):
     if not __debug__:
         raise RuntimeError("Run without -O")
     assert F(source.get("b_shift_us", 0)) / MICRO == shift
     track = Tracks(source, pressure, shift)
     times = []
     checks = [[], []]
-    for j, p in enumerate(pairs):
+    combined = [*pairs, *extra]
+    assert len({p.a for p in combined}) == len({p.b for p in combined}) == len(combined)
+    for j, p in enumerate(combined):
         if j == 139 and omit139:
             assert not p.credited and p.a.line == 2186 and p.b.line == 2473
             continue
@@ -172,7 +174,8 @@ def verify(pairs, pressure, source, shift=F(0), omit139=False, show=False):
         checks[int(p.credited)].append(margin)
         times.append(interval)
     times.sort()
-    assert len(times) == 226 - int(omit139) and len(checks[1]) == 70
+    assert len(times) == 226 - int(omit139) + len(extra)
+    assert len(checks[1]) == 70 + sum(x.credited for x in extra)
     assert times[0][0] >= track.first * track.h and times[-1][1] < (track.last + 1) * track.h
     gap = min(b[0] - a[1] for a, b in itertools.pairwise(times))
     assert gap > 0, "distinct"
