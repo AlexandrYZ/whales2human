@@ -30,6 +30,8 @@
 
 2026-12-27, @antonakulov with OpenAI Codex, [#3911](https://github.com/DenisSergeevitch/whales2human/pull/3911). No discovery changed. [Level-based opening detection](experiments/s04-s62r-causal-first-click/results.md) exceeded the pause rule's unmatched count on May 23 even after a clipping veto and missed more starts on Remote. HEAR stays at 3/4.
 
+2026-12-27 · @weals-theater · [#3914](https://github.com/DenisSergeevitch/whales2human/pull/3914) · No discovery changed. [T-3914](theories/failed/playback-restarts.md) finds no consistent restart advantage in the same Chile playbacks as #475. No individual recipient or independent confirmation.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
@@ -6566,6 +6568,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 2026-12-26 · [#3347](https://github.com/DenisSergeevitch/whales2human/pull/3347) · No discovery changed. The [stroke forecast](theories/current/stroke-restart.md#corrected-stroke-forecast) has higher error after repair. Only one pair meets the coverage rule. Progress unchanged.
 
 2026-12-26 · [#3351](https://github.com/DenisSergeevitch/whales2human/pull/3351) · No discovery changed. The [Azores comparison](theories/current/azores-decoys.md#corrected-azores-comparison) now favors the simultaneous tag in three experiments. The verdict stays inconclusive and progress is unchanged.
+
+2026-12-27 · @eugeneasib · [#3913](https://github.com/DenisSergeevitch/whales2human/pull/3913) · No discovery changed. T-3913 · [Lag at a planted dive onset](theories/current/dive-onset.md) · Artificial starts lie inside selected shallow minutes. At 0.3 m/s no rule gave a finite 95% radius. No actual calls or natural movement onsets were scored. No progress check changed. Review update. After @crimeacs’s review, flat-water pressure delay rose from 2.7 s for an instant start to 6 s for a five-second ramp. A ten-second ramp missed the window. The 4.2 s radius is conditional.
 
 2026-12-27 · [#3683](https://github.com/DenisSergeevitch/whales2human/pull/3683) · @dKosarevsky · No discovery changed. Two groups reached five scores and 18 late-entry outcomes remain unresolved. [Can the intervening start predict the overdue return?](theories/current/pending-beat.md) reuses known dates. A returned within a second on all ten selected in #3682 but in 5/13 scored cases already over half a second late when B started.
 
