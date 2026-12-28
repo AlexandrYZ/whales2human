@@ -141,13 +141,17 @@ Thank you for making the daily detection tables, the audits and the code behind 
 
 My question: were the tables of 2016 made with the same Raven settings as those of the other years?
 
-Two files made us ask. In MARS-20151231T000000Z-16kHz.wav.Table01.txt the begin times are multiples of 26 samples apart (1.625 ms) and the shortest detection is 8.125 ms, as in Table S3. In MARS-20160101T000000Z-16kHz.wav.Table01.txt the step is 128 samples (8 ms) and the shortest detection is 8 ms. All 347 tables of 2016 are like the second file, and all 2,293 others like the first. The line "1/4/4 frames" at the head of presence.R would fit the tables of 2016.
+Two files made us ask. In MARS-20151231T000000Z-16kHz.wav.Table01.txt the begin times are multiples of 26 samples apart (1.625 ms) and the shortest detection is 8.125 ms, as in Table S3. In MARS-20160101T000000Z-16kHz.wav.Table01.txt the step is 128 samples (8 ms) and the shortest detection is 8 ms. All 347 tables of 2016 are like the second file, and all 2,293 others like the first.
+
+The settings of Table S3 give exactly the steps of 2016 if the spectrogram has windows of 256 samples with 50% overlap, instead of 512 with 95%. Before version 1.6.5 the batch detection of Raven Pro took windows of 256 if no view had been set. Could that be what happened?
 
 It may matter for Fig. 3A, where 2016 has whales on 63% of the days and the other years on 39 to 50%. Is there an export of 2016 with the settings of Table S3?
 
 We are counting 2016 again from the open sound, with a copy of the detector that gives the same detections as your tables, and will tell you what comes out, whichever way it goes. The plan and the program: https://github.com/lemonleks/whales2human/tree/ffe1a37015/experiments/monterey-2016
 
 The difference between winter and summer does not hang on 2016: without that year it is a little larger.
+
+One small thing beside it: presence.R has the longitude -121.1868, and the paper 122° 11.21' W. The days with whales do not depend on it, but 6,992 of the 770,517 clicks change between day, twilight and night.
 
 If we have misread something, please tell me and I will correct it.
 
