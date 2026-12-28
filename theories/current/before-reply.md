@@ -57,9 +57,19 @@ The 12 refer to 12 different A marks in nine recordings on six dates, three case
 
 We tried to build the proposed positions rather than relying on a contradiction in an empty model. For **11 of 12** examples a stationary B, the measured mean A direction and one earlier direct and reflected pair fit at both 868 and 900 m receiver depth. On 10 April 2019 the mean A direction pointed 2.76° below horizontal. A [separate attempt](../../experiments/before-reply/witness-plan.md) at +0.5° fits within 4.18° of all three readings. This shows a feasible configuration within the error budget. The true elevation remains unknown.
 
-Each earlier pair was tried separately. A single trajectory fitting them all was never required. Conversely, put B nearby and allow every earlier pair to belong to another source. The same two central bearings and timing allow a reply in all 12. At 413.30 s the near-source construction leaves **114 ms** to react. [Positions and counterexamples](../../experiments/before-reply/positions.csv).
+The original position check tried each earlier pair separately. The timing bound requires only one correct link. Conversely, put B nearby and allow every earlier pair to belong to another source. The same two central bearings and timing allow a reply in all 12. At 413.30 s the near-source construction leaves **114 ms** to react. [Positions and counterexamples](../../experiments/before-reply/positions.csv).
 
 The broader 20 include an earlier unlisted peak in B, a plausible reflected A, an echo-flagged B and a B mark that the six waveform settings could not recover. A systematic path mistake is more dangerous than independent detection errors.
+
+### Can one path fit all the earlier pairs?
+
+[@abarsegov independently replayed the audit](https://github.com/DenisSergeevitch/whales2human/pull/4400#issuecomment-8141886850) and asked a stronger question. Could one source account for **every** earlier pair and the later B pulse? In [that test](https://github.com/abarsegov/whales2human/blob/842d84852f4d52e1dd193e1a145eff2d34bba7e4/experiments/joint-echoes.md) B moves vertically at a fixed horizontal position. Each echo delay determines a height. The time available for motion is the interval between emissions, corrected for the different distances to the recorder.
+
+We [recomputed the paths](../../experiments/before-reply/README.md#joint-path-check) from the same recordings. With a 20 m/s speed limit, **6 of 12** windows fit in full at both receiver depths (868 and 900 m), spanning four dates. Three are from 6 July 2020. Leave out that date and the count falls to 3 of 9 on three dates. At 5 m/s only `test 6` and `test 146` fit in full. A strict majority of pairs fits in every window at each depth and speed, possibly with different subsets.
+
+How much does the observed order matter? Keeping the endpoints and direct arrival times fixed, @abarsegov shuffled the interior delays together with their directions. We also found six full windows in **88 of 199** draws at 20 m/s. We then counted the possible orders exactly for those six observed fits. **Four accept every interior order** at that speed.
+
+At 413.30 s (`test 146`), all eight pairs fit even at 5 m/s. Yet 280 of 720 orders work at 5 m/s and all 720 work at 20 m/s. At 229.19 s in the same file (`test 143`), at most 10 of 13 pairs fit together. These are useful contrasts for a blind check on another receiver. A fit alone cannot tell us who clicked. Failure to fit all pairs does not invalidate the timing bound, which needs just one correctly linked pair under its other assumptions. The order counts describe selected trains on the same recordings, without an assumption of independent encounters.
 
 ## Did the other rhythm improve a forecast?
 

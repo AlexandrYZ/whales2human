@@ -95,6 +95,41 @@ Expect four signatures per module and both negative control suites. [SweepGuard]
 
 The original [plan](plan.md) was written after inspecting the recordings. We first looked only after +1.25 s and found that a click at +1.808 s on 4 July was already the fourth B mark. A simple geometric screen was sensitive to the assumed speed profile. We retained the failed prediction and moved the audit to the first recorded pulse. The current-echo method found ten conditional exclusions. The earlier-pair method, waveform challenges and combined stresses were developed on these same recordings. The [additional position test](witness-plan.md) preserves the failed mean-elevation case. The precision of a matched peak does not resolve when behavior began.
 
+## Joint path check
+
+Post-review extension. @abarsegov with Codex defined the [test](https://github.com/abarsegov/whales2human/blob/ee4baa2752e57b35dc6320c9bce416b8a584bac8/experiments/joint-echoes-plan.md), [replayed the original study and reported joint fits](https://github.com/abarsegov/whales2human/blob/842d84852f4d52e1dd193e1a145eff2d34bba7e4/experiments/joint-echoes.md) on the same recordings. Our [second implementation](joint.py) reuses the T-4400 measurement functions. It needs only the pinned T-4400 inputs and environment above. No code or outputs from the other fork are runtime inputs.
+
+```sh
+"$PY" -IB "$D/test_joint.py"
+"$PY" -IB "$D/joint.py" "$WORK/data"
+```
+
+Expect four synthetic tests and a printed table. Compare the first 15 columns with the [reference rows](https://github.com/abarsegov/whales2human/blob/842d84852f4d52e1dd193e1a145eff2d34bba7e4/experiments/brg-counts.csv) and the summaries with the [dated controls](https://github.com/abarsegov/whales2human/blob/842d84852f4d52e1dd193e1a145eff2d34bba7e4/experiments/brg-outcome.txt). Leave assertions on. The replay checks the directions, time bounds, ordered triplets and individual position counts for all 218 earlier pairs in 12 windows, nine files and six dates. A uses the original 500 m convention including the declared alternative for 10 April.
+
+* **One path per window and receiver depth.** Assume a flat surface and a uniform sound speed of 1,500 m/s. Hold B at one radius (5 to 10,000 m by 5 m) and one azimuth. Bisect height above the recorder to match each delay. Require both rays to be within 5° of all three respective readings, contracting the caps by 10⁻⁸ degrees for rounding. Hold the last chosen position through the later B pulse and check its three directions too. Join successive heights at positive emission intervals with the stated speed limit. There is no extra movement allowance and no bound on acceleration.
+* **Allowing omissions.** A longest path ignoring the shared azimuth gives an upper bound on every prefix. Search backwards from eligible final pairs, intersecting angular intervals and dropping prefixes that cannot improve the current length. Check each of the 48 resulting paths again with closed-form heights, scalar dot products and corrected emission times. A strict majority at each depth may use different pairs.
+* **Order control.** Keep the first and last pairs fixed. At the original direct times, permute each interior delay together with its six direction readings. Use NumPy `default_rng(440028)` once, 199 draws per window in (phase, integer index) order, reusing them across speeds and depths. Check all geometrically admissible radii.
+
+| Speed limit | Full windows at both depths | Dates | Majority | Pairs retained at 868 / 900 m | Draws at least as high as observed |
+|---|---:|---:|---:|---:|---:|
+| 20 m/s | 6/12 | 4 | 12/12 | 198 / 198 | 88/199 |
+| 5 m/s | 2/12 | 2 | 12/12 | 179 / 178 | 21/199 |
+
+**Additional count after seeing the review.** For the six complete fits at 20 m/s only, count all labelled interior orders that fit at both depths. Include the observed order in the denominator. At 5 m/s only the first two rows admit the observed order. A large count can coexist with failure of that particular order.
+
+| Window | All orders | Pass at 20 m/s | Pass at 5 m/s |
+|---|---:|---:|---:|
+| test 6 | 362,880 | 362,880 | 8,902 |
+| test 146 | 720 | 720 | 280 |
+| test 157 | 39,916,800 | 27,336,960 | 77,312 |
+| test 163 | 5,040 | 5,040 | 432 |
+| test 176 | 6,227,020,800 | 6,227,020,800 | 1,079,707,584 |
+| train 60 | 6,227,020,800 | 4,782,889,440 | 137,869 |
+
+For a complete set the angular intersection is unchanged by these permutations. At speed `V`, the required direct arrival gap for a transition is `|Δheight|/V + Δslant/1500`, with the slant change taken in travel order. For each depth the code verifies on the grid that the smallest **geometrically feasible** radius minimizes this gap for every ordered pair. Thus one radius per depth suffices for all transitions of any complete order. Use the larger requirement across depths. Count continuations by the last package and the set still unused, with the next gap determined by the set size. For `test 146` and `test 163` the code also checks every permutation directly over the full feasible grid.
+
+These counts are exact for the computed grid and fixed endpoints. They measure how strongly this construction constrains order in already selected trains. They give no probability of shared identity. No window is added to or removed from the original audit or forecast.
+
 ## Related work
 
 | Earlier work | Difference here |
