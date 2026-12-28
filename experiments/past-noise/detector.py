@@ -60,7 +60,9 @@ def calibration(row):
     return {"T": (lander.VERT[ends] - lander.VERT[corner]) / arms[:, None]}
 
 
-def detect(wave, cal, rule):
+def detect(wave, cal, rule, pad=0):
+    if pad:
+        wave = np.pad(wave, ((0, 0), (pad, 0)))
     # Replacing nf in place changes both the initial gate and the reported SNR.
     def gate(e, nf, thr, mind):
         nf[:] = history(nf, rule)
@@ -73,7 +75,7 @@ def detect(wave, cal, rule):
     finally:
         lander._band, lander._energy, lander._pick = old
     d, u = lander.directions(lander.usable(d).astype("f4"), cal, 11.8)
-    times = np.rint(d[:, 0].astype(float)*FS).astype(int) - 4*FS
+    times = np.rint(d[:, 0].astype(float)*FS).astype(int) - 4*FS - pad
     keep = (times >= 0) & (times < 120*FS) & (d[:, 8] < 4.6)
     return (times[keep], u[keep]), np.median(noise[4:124])
 
