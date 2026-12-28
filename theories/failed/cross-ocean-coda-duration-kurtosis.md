@@ -36,13 +36,13 @@ Within `(date, group, coda_type, m)` cells (`n >= 20`, `m >= 2`) across three in
 
 ## Dominica (`S01`) Single-View Sensitivity (`tools/coda-pairs.csv`)
 
-The frozen `S01` results above are **recording-row counts** (which retain both views of dual-tag calls listed in `tools/coda-pairs.csv`). Retaining the frozen recording-row scores intact and re-evaluating `S01` after keeping one view per linked pair in `tools/coda-pairs.csv` (dropping the later-listed line before applying the cell threshold) yields:
+The frozen `S01` results above are **recording-row counts** (which retain both views of dual-tag calls listed in `tools/coda-pairs.csv`). Using sorted ISO dates, `10,000` sign-flip draws, and the exact original `S01` seeds from `score.py` (`P1`: `202612490`, `G1`: `202612500`, `G2`: `202612510`), re-evaluating `S01` after keeping one view per linked pair in `tools/coda-pairs.csv` (dropping the later-listed line before applying the cell threshold; note this drops line 7560 when its linked line 7501 has 4 clicks) yields:
 
 | `S01` Spec | Frozen (recording rows) | Frozen Mean (`p`) | Single-View (`n` rows, days) | Single-View Mean (`p`, pos days) |
 | --- | ---: | ---: | ---: | ---: |
-| `P1` | 5904 | +0.2175 (0.00630) | 5497 (50 d) | +0.2115 (0.00790, 30/50) |
-| `G1` | 5811 | +0.2303 (0.00240) | 5404 (50 d) | +0.2243 (0.00350, 30/50) |
-| `G2` | 5204 | +0.1078 (0.17388) | 4848 (39 d) | +0.1043 (0.18668, 21/39) |
+| `P1` | 5904 | +0.2175 (0.00520) | 5497 (50 d) | +0.2115 (0.00580, 30/50) |
+| `G1` | 5811 | +0.2303 (0.00300) | 5404 (50 d) | +0.2243 (0.00350, 30/50) |
+| `G2` | 5204 | +0.1078 (0.17568) | 4848 (39 d) | +0.1043 (0.18848, 21/39) |
 
 
 **Interval-sum duration note:** `evaluate_table` computes log-duration from the sum of recorded intervals `sum(ic)` rather than the separate Mediterranean `duration` column (using the `med.csv` `duration` column yields `+0.1255` with `16` positive days vs. `+0.1258` with `15` positive days; same negative cross-ocean verdict).
