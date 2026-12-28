@@ -32,17 +32,23 @@ Each score represents one receiver and late peak. A score needs at least two can
 
 **The joint rule failed.** Both dates met the planned coverage. Dropping each five-minute block in turn left joint behind local by 5–20 matches on the 25th and 76–102 on the 30th. Moving every calibrated offset by −10 or +10 ms gave 85 or 80 matches on the 25th and 203 or 205 on the 30th. Every rotation beat the actual votes on the 30th. G alone contributed 67 of the 112 lost matches that day. On the 25th, E and F favored voting. There is only one encounter per condition. Removing either date leaves the other with the same direction of difference.
 
+**Disagreements.** On 25 March the methods picked different peaks 143 times. In those cases the echo line agreed with local history 47 times, with the votes 29 times and with neither 67 times. On 30 March the 125 disagreements split 118, 6 and 1 respectively. This accounts for both differences in total matches. Where the methods agreed they were both consistent with the line in 60 of 149 and 191 of 224 cases respectively.
+
 For an order change we require a strictly intervening peak, counted once even if there are several. On the 25th, local agreed with the reference in 27 of the 77 order changes, joint in 20, neither in 30. On the 30th local agreed in all 44. If we deliberately remove the reference candidate, local and joint substitutes cross another peak in 170 and 177 of 292 cases on the 25th, 143 and 174 of 349 on the 30th. This deletes an option after detection, without removing any waveform.
 
 **After scoring**, we asked whether the losing choice could point to a different click. Among 203 joint misses on the 25th, 95 lay within 4 ms of another listed direct time only, 38 near a predicted return only, 11 near both and 59 near neither. On the 30th these counts were 17, 91, 2 and 42 of 152. This uses all lines on that microphone, including predicted returns without a matched direct peak. Both a competing click and a repeated reflection remain plausible.
 
 ## What this leaves open
 
+[A parallel study](https://github.com/DenisSergeevitch/whales2human/pull/4346) on the same recordings forecasts a later arrival from fitted tracks. Our audit works backwards from an observed peak without those tracks. Both studies reuse T-3786 and cannot supply independent replication.
+
 The judge and local history both reward repeated local delays. A shared bias can explain agreement. T-3786 supplies no independent path labels. Neither [T-3878](../bahamas-pairs/README.md)'s withheld receiver nor the [track segment check](https://github.com/DenisSergeevitch/whales2human/pull/4230) establishes each peak's source. Filtering, missed weak peaks, masking, clock drift and a moving animal can defeat any constant offset. Even a true arrival at H cannot say when a second animal heard it. See the [listener guide](../../theories/current/listener-summary.md).
 
 A decisive test needs independent source times and direct and reflected arrivals on synchronized receivers, with ambiguous and missed emissions retained. For a response forecast we would also need the recipient's track, prior movement and shared conditions before the first possible cue. No new encounter, recipient or behavioural forecast here.
 
 ## Repeat offline
+
+The [first plan](https://github.com/ormeilu/whales2human/blob/4b7165048a874c74e30d1a09a02be8cdeaf58871/experiments/first-arrival-order/plan.md) was committed locally before scoring. The analysis and recount were completed before opening the draft.
 
 From the repository root with Python 3.11 or later, standard library only, assertions enabled:
 
