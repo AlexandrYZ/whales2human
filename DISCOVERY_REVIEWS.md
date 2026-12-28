@@ -1766,6 +1766,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-20 in [#359](https://github.com/DenisSergeevitch/whales2human/pull/359). No discovery changed. [The delayed-start test](theories/failed/recipient-clock.md) reproduced the timing peak, but knowing the actual last click worsened forecasts on all three later dates.*
 
+2026-12-28 · @ormeilu · [#4379](https://github.com/DenisSergeevitch/whales2human/pull/4379) · No discovery changed. The [first-return audit](theories/failed/first-return-mask.md) found that joining the ends hid part of the shortage on reused dates. It leaves the later-date forecast and the progress bar unchanged.
+
 *Reviewed 2026-12-21 on [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254). **One finding added**: [hunting whales tend to share a course](discoveries/shared-course.md). It held in a later season, nearly all of it at one site, and three whales in the Bahamas agree. On 2026-12-22 we corrected the forecast. It looked a few seconds ahead, and without that its gain is 4.8% (-0.3 to 8.2) instead of 7.3%. The shared course held, the forecast is not confirmed. The progress bar stays where it is, because a shared course is a shared situation and passes no check at the listener stage.*
 
 *Reviewed 2026-12-25 in [#2812](https://github.com/DenisSergeevitch/whales2human/pull/2812) by @gulldan. No discovery changed. A [second emitter](theories/current/second-emitter.md) can match a return on a compact array at the tested timing precision. No existing source assignment is overturned. No progress check changed.*

@@ -8,10 +8,13 @@ only the comparisons that looked from the end back to the beginning
 started gave 139.07. These are counts of annotations. They cannot say
 which animal adjusted.
 
-@ormeilu with OpenAI Codex · exploratory audit of @khakhulin's
+@ormeilu with OpenAI Codex · [#4379](https://github.com/DenisSergeevitch/whales2human/pull/4379) · exploratory audit of @khakhulin's
 [#359](recipient-clock.md) · [plan](../../experiments/first-return-mask/plan.md)
 at `3666e27eea` · [shared rhythm](../current/shared-rhythm.md) ·
 [pause guide](../current/pause-summary.md)
+
+The plan was committed locally before scoring. The primary calculation
+and the independent recount both finished before the draft PR opened.
 
 ## Why a made-up gap can hide a shortage
 
