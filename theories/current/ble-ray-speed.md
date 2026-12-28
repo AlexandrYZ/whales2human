@@ -1,6 +1,6 @@
 # Can one source get from click to click in time?
 
-[T-3543](lag-conflict.md) follow-up · @ormeilu with Codex · 28 December 2026
+[T-3543](lag-conflict.md) follow-up · [#4355](https://github.com/DenisSergeevitch/whales2human/pull/4355) · @ormeilu with Codex · 28 December 2026
 · [Plan](../../experiments/ble-ray-speed/plan.md) · [Evidence and replay](../../experiments/ble-ray-speed/README.md)
 
 **All 51 short sequences admit continuous movement at up to 5 m/s**

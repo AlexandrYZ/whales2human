@@ -1,6 +1,6 @@
 # A continuous source can fit each of 51 short Blake sequences
 
-[T-3543](../lag-conflict/README.md) follow-up · 28 December 2026 · @ormeilu
+[T-3543](../lag-conflict/README.md) follow-up · [#4355](https://github.com/DenisSergeevitch/whales2human/pull/4355) · 28 December 2026 · @ormeilu
 with Codex · exploratory HEAR audit · [first plan](plan.md) ·
 [original scores](result.txt) · [later checks](followup.md) ·
 [paths and counterexamples](arc.txt)
