@@ -35,8 +35,18 @@ def two_minutes(c, names, curve):
     return out
 
 
-def parts(dev, test, how):
-    a, b = H.fit(dev, 3), H.fit(dev, 4)
+def fit_as_scored(dev, at, how):
+    """the coefficient fitted with the weights of the score, not with every recording alike"""
+    if how == "forecast":
+        w = np.ones(len(dev))
+    else:
+        g = np.unique([x[0 if how == "recording" else 1] for x in dev], return_inverse=True)[1]
+        w = 1 / np.bincount(g)[g]
+    return sum(k * np.mean(x[at]) * x[2] for k, x in zip(w, dev)) / sum(k * np.mean(x[at] ** 2) for k, x in zip(w, dev))
+
+
+def parts(dev, test, how, refit=False):
+    a, b = (fit_as_scored(dev, at, how) for at in (3, 4)) if refit else (H.fit(dev, 3), H.fit(dev, 4))
     day = np.unique([x[1] for x in test], return_inverse=True)[1]
     if how == "forecast":
         w = np.ones(len(test))
@@ -59,6 +69,8 @@ for label, c in (("A. depth as published", None), ("B. distance taken out", curv
     dev, test = (H.cases(F.FILES[k][0], c) for k in ("development", "test"))
     for how in ("recording", "forecast", "day"):
         say(f"companion more than earlier, every {how} alike", parts(dev, test, how))
+    for how in ("forecast", "day"):
+        say(f"every {how} alike, coefficients fitted the same way", parts(dev, test, how, refit=True))
     S = parts(dev, test, "recording")
     left = [100 * (t[2] - t[1]) / t[0] for t in (S.sum(0) - x for x in S)]
     print(f"  one day left out: {min(left):+.1f}% to {max(left):+.1f}%")

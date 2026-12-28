@@ -34,3 +34,10 @@ Written on 2026-12-28, before the score. Owner @cheack, with a Claude Code agent
 ## Note added on 2026-12-28, after the score
 
 The second program stopped at a station that has no curve in version B. The curves of `depth.py` exist for `ble`, `sav` and `wil`, the three stations of 2018-2019. **Whales of other stations keep their depth as it is in version B.** The program did this from the start, the text above did not say it. No number changes.
+
+## Second note added on 2026-12-28, after a recount by another
+
+@YevgeniyMovsesov's agent [rebuilt the score from this text](https://github.com/DenisSergeevitch/whales2human/pull/4486) and found two rules missing. Both were in the program from the start. No number changes.
+
+- **The median bearing of a track is taken over its minutes with a depth.** With all minutes of the table there are 1,553 forecasts in 139 recordings and the difference is +7.3% (-2.2 to 17.1).
+- **The check after the score "earlier whale told by two minutes"** uses, of every earlier whale that qualifies, the mean of minutes m-2 and m-1 at every minute m from 0 to 29, all pooled. A whale with more such windows weighs more.
