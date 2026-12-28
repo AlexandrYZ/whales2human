@@ -24,3 +24,20 @@ Check the lower bounds independently with arithmetic on necessary
 intervals or by enumerating the choices of long picks and orders,
 and verify each sufficient example by squared range. No interpretation
 of the absence of a behavioral response. Same command as the plan.
+
+## Second follow-up, 28 December 2026
+
+The shared-path calculation closed 1917/1918 fixed at five, retained
+two free and left 3–5 ordered (2–5 wide). The ordered lower-bound
+solver showed an A4 surface opportunity at rank 6 following three bottom
+marks. The original witness family excluded surface picks. Test that
+specific mechanism as a post hoc construction. Same primary and wide
+ceilings. Rotate the 30 m and 7.5 m offsets to point straight down from
+a recorder 12 m deep, retaining common horizontal motion perpendicular
+to those offsets and the same sound speed. Use a flat bottom 84 m below
+A (112 ms excess) and one surface A4 (16 ms excess). Use A ranks
+1,3,5,6,8 and B the complement. Adjust marked A2 and A4 by −2 ms, A3
+and B1 by +2 ms, keep the rest nominal. Verify the same inequalities and
+every path. Failure leaves the previous bracket. This uses only the depth
+ceiling, not a reconstruction of actual pressure. No search for the real
+bottom. Independently recheck wide ordered k < 2 as well.

@@ -24,12 +24,15 @@ def split(times):
     yield 5 * sum(gaps[:2]) >= 7 * sum(gaps[2:])
 
 
-def solve(marks, fixed, surface=None):
+def solve(marks, fixed, surface=None, *, ordered=False, coupled=False):
     """With a surface bound, relax geometry. Without it, construct one exact layout."""
     s = z.Solver()
     direct = z.RealVector("direct", 10)
     bottom = z.BoolVector("bottom", 10)
     ranks = z.IntVector("rank", 10)
+    if ordered:
+        for train in (ranks[:5], ranks[5:]):
+            s.add(*[a < b for a, b in pairwise(train)])
     delay = z.Real("delay")
     if surface is None:
         # A to recorder takes 20 ms, A to B 15 and B to recorder 5.
@@ -38,11 +41,13 @@ def solve(marks, fixed, surface=None):
         s.add(direct[1] < direct[5], delay > 0, *[z.Not(b) for b in bottom[5:]])
     else:
         emission = z.RealVector("emission", 10)
+        reflected = z.RealVector("reflected", 10)
         s.add(direct[1] <= direct[5])
         for i in (0, 1, 2, 3, 5, 6, 7, 8):
             g = emission[i + 1] - emission[i]
-            gap = direct[i + 1] - direct[i]
-            s.add(1460 * gap >= 1440 * g, 1440 * gap <= 1460 * g)
+            for path in ([direct, reflected] if coupled else [direct]):
+                gap = path[i + 1] - path[i]
+                s.add(1460 * gap >= 1440 * g, 1440 * gap <= 1460 * g)
     s.add(*split(emission[:5]), *split(emission[5:]), z.Distinct(ranks))
     for i, d in enumerate(direct):
         if surface is None:
@@ -51,6 +56,8 @@ def solve(marks, fixed, surface=None):
             extra = z.Real(f"extra{i}")
             s.add(extra >= 0, z.Or(bottom[i], extra <= surface))
             picked = d + extra
+            if coupled:
+                s.add(reflected[i] >= d, z.Implies(bottom[i], picked == reflected[i]))
         choices = range(10) if fixed is None else [fixed[i]]
         s.add(z.Or([z.And(ranks[i] == j, picked >= marks[j] - 2,
                           picked <= marks[j] + 2) for j in choices]))
@@ -110,11 +117,16 @@ def main(path):
         control = [marks[i] for i in fixed]
         assert all(split(control[:5])) and all(split(control[5:]))
         print(row, "histories", *histories, "direct control B1-A2 ms", float(control[5]-control[1]))
-        for assignment in (fixed, None):
-            lower = [solve(marks, assignment, limit)[0] for limit in (normal, wide)]
-            fit = solve(marks, assignment)
-            assert lower[1] <= lower[0] <= fit[0]
-            print("fixed" if assignment else "free", "lower (primary, wide)", *lower, "upper", fit[0])
+        for name, assignment in (("fixed", fixed), ("ordered", None), ("free", None)):
+            ordered = name == "ordered"
+            lower = [solve(marks, assignment, limit, ordered=ordered, coupled=c)[0]
+                     for c in (False, True) for limit in (normal, wide)]
+            fit = solve(marks, assignment, ordered=ordered)
+            assert lower[1] <= lower[0] <= lower[2] <= fit[0]
+            assert lower[1] <= lower[3] <= lower[2]
+            if ordered:
+                assert all(sorted(t) == t for t in (fit[1][:5], fit[1][5:]))
+            print(name, "lower (primary, wide)", *lower[:2], "coupled", *lower[2:], "upper", fit[0])
             verify(marks, assignment, fit, h)
     print(f"{len(cases)}/2 scored, 0 after dropping 2015-03-26")
 
