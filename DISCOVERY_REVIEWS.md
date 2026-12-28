@@ -7034,6 +7034,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3693](https://github.com/DenisSergeevitch/whales2human/pull/3693) · No discovery changed. [T-297 · Which side adds inward speed?](theories/failed/which-side.md) lost to previous motion on one reused day (3/9 versus 6/9). No three-dimensional winner is forced, so the Listener stage stays unchanged.
 
+2026-12-27 · @ormeilu · [#3735](https://github.com/DenisSergeevitch/whales2human/pull/3735) · No discovery changed. The [T-2863 audit](experiments/crossing-pressure/) found no confirmed pair of pressure and tilt checks after exclusively non-focal marks. The second tag can itself be moving. These reused dates leave the listener question open.
 
 2026-12-27 · @ormeilu · [#3692](https://github.com/DenisSergeevitch/whales2human/pull/3692) · No discovery changed. In [T-1362 · Which tag crossed first?](theories/current/left-before-click.md#did-the-later-list-belong-to-the-later-diver) both apparent reversals lose a secure first-mark order under ±5 s. These reused profiles cannot establish a listener response.
 2026-12-27 · @ormeilu · [#3700](https://github.com/DenisSergeevitch/whales2human/pull/3700) · No discovery changed. [T-3700](experiments/track-at-issue/README.md) checks when offline track assignments become available. The cutoff removed nine verified newcomer forecasts. No recipient behaviour was scored.
