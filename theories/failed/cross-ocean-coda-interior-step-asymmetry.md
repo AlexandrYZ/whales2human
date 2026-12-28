@@ -32,6 +32,19 @@ Excluding both opening (`ICI_1`) and closing (`ICI_m`) intervals in regular (`ev
 - **Strongest limitation:** Requires `m >= 4` (`>= 5` clicks) so shorter codas are excluded, and `S01`/`S02`/`S782M` pool multiple unlocalized callers per day.
 - **Next decisive test:** Test interior step drift within single localized callers on `>= 6`-click regular codas across multiple oceans.
 
+
+
+## Dominica (`S01`) Single-View Sensitivity (`tools/coda-pairs.csv`)
+
+The frozen `S01` results above are **recording-row counts** (which retain both views of dual-tag calls listed in `tools/coda-pairs.csv`). Retaining the frozen recording-row scores intact and re-evaluating `S01` after keeping one view per linked pair in `tools/coda-pairs.csv` (dropping the later-listed line before applying the cell threshold) yields:
+
+| `S01` Spec | Frozen (recording rows) | Frozen Mean (`p`) | Single-View (`n` rows, days) | Single-View Mean (`p`, pos days) |
+| --- | ---: | ---: | ---: | ---: |
+| `P1` | 2050 | -0.1506 (0.00010) | 1950 (47 d) | -0.1504 (0.00010, 6/47) |
+| `G1` | 2022 | -0.1522 (0.00010) | 1922 (46 d) | -0.1521 (0.00010, 6/46) |
+| `G2` | 1331 | -0.0792 (0.00010) | 1231 (25 d) | -0.0789 (0.00010, 6/25) |
+
+
 ## Reproduction
 
 ```bash
