@@ -207,6 +207,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3547](https://github.com/DenisSergeevitch/whales2human/pull/3547) · No discovery changed. [T-3547](experiments/curvature-bound/README.md) The true ranges are unknown and unmatched directional means and delay medians need an additional error term.
 
+2026-12-28 · @ormeilu · [#4356](https://github.com/DenisSergeevitch/whales2human/pull/4356) · No discovery changed. T-3552 · [First arrival and peak order](experiments/first-arrival-order/README.md). Both dates favored local history against a reference derived from the same sound. No independent path or listener was identified.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3552](https://github.com/DenisSergeevitch/whales2human/pull/3552) · No discovery changed. [T-3552](experiments/autec-echo/README.md) A wrong shift beats the prediction on both dates. Recurrent gaps are not verified echoes.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3553](https://github.com/DenisSergeevitch/whales2human/pull/3553) · No discovery changed. [T-3553](experiments/echo-transfer/README.md) No condition met 80%. Perfect assignments on idealized paths do not establish the field geometry.
