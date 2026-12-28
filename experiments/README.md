@@ -396,6 +396,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-4595 Sperm whales and the life above them, day by day
+
+[Page](whales-and-food/README.md), [days](whales-and-food/days.csv), [hours](whales-and-food/hours.csv.gz). `python3 whales-and-food/make.py FOLDER check` makes both again from the four files of [Zenodo 24044208](https://doi.org/10.5281/zenodo.24044208), some seconds. Needs numpy, pandas, scipy.
+
 ## T-4016 · Two overlapping rhythms
 
 [Replay and counts](clock-order/README.md) · [First plan](clock-order/plan.md) · [Joint plan](clock-order/joint-plan.md). Start with `python3 -I experiments/clock-order/clock.py ../retag.csv` on S19A. Expect one rigid obstruction in 969 comparisons.

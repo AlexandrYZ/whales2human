@@ -1,6 +1,6 @@
 # Sperm whales and the life above them, day by day for a year
 
-28 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Data for others to use. We have not studied anything with it.
+28 December 2026, @lemonleks, [#4595](https://github.com/DenisSergeevitch/whales2human/pull/4595). Data for others to use. We have not studied anything with it.
 
 For 386 days a mooring off southern California did three things at once. A recorder listened to whales, an echosounder measured the life in the upper 500 m, and other instruments measured the water. **Simone Baumann-Pickering and colleagues** released the data on 7 November 2026 ([Zenodo](https://doi.org/10.5281/zenodo.24044208), CC BY 4.0) as MATLAB files. We turned the main parts into two plain tables and changed no value beyond rounding:
 
