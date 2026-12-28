@@ -7330,3 +7330,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288) · No discovery changed. [T01 departure calibration](theories/failed/departure-calibration.md) audits a score on the two known dives from #172. Tempo lost to prior motion. No listener or progress check passed.
 
+2026-12-28 · @lebedevilya · [NEW] · No discovery changed and the progress bar is unchanged. [Coda-type novelty timing across oceans](theories/failed/coda-type-novelty-timing.md) ran a pre-registered exploratory reanalysis of familiar public catalogues `S19A` and `S782M` and scored `HETEROGENEOUS_OR_NULL` (A1 tempo `-0.02467` `p=0.1664` vs `+0.00100` `p=0.8691`; A1 rhythm deviation `+0.00803` `p=0.0010` in Dominica vs `+0.00206` `p=0.0855` in Mediterranean). No stage check moved.
+

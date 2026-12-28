@@ -66649,3 +66649,15 @@ python3 -I experiments/s782m-ici-cv-vs-duration/check.py --data-dir "$D" --score
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3139`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
+### Coda-type novelty timing across oceans (`S19A`, `S782M`) (Exploratory)
+
+[Result](../theories/failed/coda-type-novelty-timing.md) · [plan](coda-type-novelty-timing/plan.md) · [report](coda-type-novelty-timing/report.md) · [scorer](coda-type-novelty-timing/score.py) · [stdlib verifier](coda-type-novelty-timing/check.py). Reuses pinned `S19A` (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, `Focal == 1`, `tools/coda-pairs.csv` deduplicated) and `S782M` (SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`, `clean`, exact-duplicate Balearic rows removed) outside the repository.
+
+```bash
+python3 -I experiments/coda-type-novelty-timing/score.py --self-test
+python3 -I experiments/coda-type-novelty-timing/score.py --data-dir "$WHALES2HUMAN_INPUTS"
+python3 -I experiments/coda-type-novelty-timing/check.py --data-dir "$WHALES2HUMAN_INPUTS"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: HETEROGENEOUS_OR_NULL`, and `CHECK_PASS max_diff=1.388e-17 verdict=HETEROGENEOUS_OR_NULL`.
+
