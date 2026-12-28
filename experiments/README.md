@@ -2958,6 +2958,17 @@ python3 -I experiments/next_rhythm_selection.py "$D/clall.txt"
 
 Expect 5,000 replay rows (+0.497489% error saved), 1,136 restored (+0.821059%, 5/7 groups), 6,136 combined (+0.563476%) and 7,802 with original histories (richer comparison −0.014870%). Both clock stresses reverse the restored gain. The later matched comparison on 6,051 gives +0.550598% for current and +0.664332% for earlier A.
 
+## Does a later click screen select pressure responses?
+
+[Result](../theories/failed/search-pressure-selection.md) · [Report](recheck-search-response-pressure-selection/README.md) · [Frozen plan](recheck-search-response-pressure-selection/plan.md)
+
+With Python 3.11+, NumPy and SciPy, supply the pinned source directory outside the checkout. Run from the repository root.
+
+    python -I -X utf8 experiments/recheck-search-response-pressure-selection/score.py INPUT_DIR
+    python -I -X utf8 experiments/recheck-search-response-pressure-selection/check.py INPUT_DIR
+
+Expect 1,143 of 1,903 pressure responses retained and +0.055588 pp selection shift. See the report for private case checks and input versions.
+
 ## Availability of the next rhythm target
 
 [Result](../theories/failed/next-rhythm-availability.md) · [Frozen plan](recheck-next-rhythm-availability/plan.md) · [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)

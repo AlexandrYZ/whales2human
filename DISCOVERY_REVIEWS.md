@@ -6976,6 +6976,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-26 · [#3658](https://github.com/DenisSergeevitch/whales2human/pull/3658) · No discovery changed. [Trio pacing](theories/current/trio-metronome.md) reuses known dates. 16 repeats versus 8.92 uniform, 10.91 separate and 11.61 shared.
 
+2026-12-27 · @SeiOkami with OpenAI Codex · [#3940](https://github.com/DenisSergeevitch/whales2human/pull/3940) · No discovery changed. The [T-472 selection audit](experiments/recheck-search-response-pressure-selection/README.md) found a +0.056-point shift after screening 760 of 1,903 known pressure responses, below the +1-point criterion. The progress bar is unchanged.
+
 2026-12-27 · @SeiOkami · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) · No discovery changed. [Projected pair motion](theories/current/mauritius-relative-motion.md) found zero matched comparisons after screening 27/422 short and 2/54 ordinary anchors. The coverage audit describes selection of pre-existing image positions in one spent encounter. The progress bar is unchanged.
 
 2026-12-27 · @sergey-nechaev · [#3680](https://github.com/DenisSergeevitch/whales2human/pull/3680) · No discovery changed and the progress bar is unchanged. [Can a turning recorder make whales share a course?](theories/failed/recorder-turns.md) had counted a turn twice, as @codeproger found in [#3667](https://github.com/DenisSergeevitch/whales2human/pull/3667). Counted once, ships rule a turn out in no season by our plan. We withdraw the sentence of 26 December that a turn alone does not make the score at Virginia Canyons in 2019-2020: it does in 76% of tries, or in none by a rule that came after the score. No README row says that ships rule a turn out.
