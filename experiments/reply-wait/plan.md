@@ -145,3 +145,19 @@ compares who calls next after a joint start and [T-3006](../../theories/failed/r
 changes adjacency. None of these is this no-hearing construction
 with both T-124 directions and re-screening. None makes the tags
 here independent observations of identifiable listeners.
+
+### Implementation note, 28 December, after the original replay only
+
+The original replay gives 421 close O of 2,193 on qualifying dates
+(446 of 2,353 on all dates). Compare that 421/2193 to the simulated
+share on dates eligible before deletion. For calibration blocks only,
+estimate each endpoint over all O (no date threshold). For each panel
+rebuild the eligible dates after the cut. Use empirical order statistics
+as above per finite column. Drop invalid log draws. Require positive
+observed and expected counts both ways and at least one valid draw
+for A. Zero observed with positive expectation is a defined ratio
+of zero, even if its log contrast is undefined. Show how many panels
+had both ratios and how many had a log contrast. Compare to the
+replay including its re-screening (8 dates), without rounding.
+Neither synthetic block size nor the number of simulated dates is
+an estimate of biological sample size.
