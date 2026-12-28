@@ -3066,6 +3066,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#843](https://github.com/DenisSergeevitch/whales2human/pull/843). No discovery changed. [T-843](theories/current/disjoint-peers.md) finds a positive W01 ending contrast without reusing calls on the same Dominica development dates.*
 
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4537](https://github.com/DenisSergeevitch/whales2human/pull/4537) · No discovery changed. T-4537 · [Whole-date sensitivity of W01](experiments/w01-date-deletions/README.md) · At least six of 28 Pacific dates must be deleted to permit a tie at maximum single use. With the 10 ms prior-gap match, either of two single dates suffices. The thresholds depend on panel and weighting. Dates need not be independent encounters. No progress check changed.
+
 *Reviewed 2026-12-24 in [#2656](https://github.com/DenisSergeevitch/whales2human/pull/2656) by @d0kukin. Qualified W01 in the discovery table. [Disjoint Pacific comparisons](discoveries/closing-disjoint.md) retain 6 to 10 extra hits in 71 pairs, with 18 of 28 dates forced to tie. A reanalysis of these dates adds no progress check.*
 
 *Reviewed 2026-12-21 in [#846](https://github.com/DenisSergeevitch/whales2human/pull/846). No discovery changed. [T-846](theories/failed/code-spread.md) lost to pooled history on known type and code combinations, without identifying a listener.*
