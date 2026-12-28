@@ -9,7 +9,7 @@ were all positive. The small number and the incomplete match matter.
 On T-3834's own roster, where no match is needed, 50 pairs on
 14 dates remained and the interval again stayed above zero.
 
-Local audit by @rocketmandrey with Codex, 28 December 2026.
+Checked by @rocketmandrey with OpenAI Codex, 28 December 2026.
 Both studies by @abarsegov, following the challenge by @weals-theater
 in [#3784](https://github.com/DenisSergeevitch/whales2human/pull/3784).
 Same [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)

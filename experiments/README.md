@@ -35231,6 +35231,8 @@ calls. Use a fresh details path for each run.
 
 ## Must whales swim the same way to be alike?
 
+[T-2158 · Check at both ends of the tracks](opposite-ends/README.md) · [Plan](opposite-ends/plan.md) · [Date counts](opposite-ends/score.txt). Thirteen linked pairs pass the new distance check, five without the two busiest dates.
+
 [Page](../discoveries/opposite-ways.md), [plan](moves-together/company-plan.md). **Without the audio**, four minutes with Python 3.11, numpy and matplotlib:
 
 ```sh
