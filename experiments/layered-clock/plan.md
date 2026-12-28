@@ -56,3 +56,7 @@ Treat a surviving exclusion as a conditional veto of this exposure. Count failur
 ## Synthetic check before scoring
 
 The first invented 435 ms pair, with sources 1700 m apart and four buoys on the coordinate axes, did **not** yield a veto although the supplied truth precludes a response. This is a missed exclusion. It did not reject any admissible trial. Keep that failure for both uniform and two-layer water. After seeing it we tried displaced receivers with the same emissions and retained a detectable oblique layout as a positive control. This is a demonstration, not a sensitivity estimate. No change to the solver, panel or forecast. For synthetic boundary checks we use 64 deterministic layouts (seed 44004535), including an exact Snell calculation at one interface and both directions.
+
+## Audit of the first run
+
+The first run at fd988332ac reported 44 retained in the primary test and then stopped on a control assertion for the sorting stress. That assertion required even noncausal fits to remain feasible with sorted local assignments. On these controls the input orders differ across buoys, so sorting changes the row association that the original example fits. Of 267 fitted pairs, eight became incompatible in this check and two in its surface version. All these incompatibilities were outside the primary 47. All 48 examples explicitly admitting a reply still had that direction open or too few usable receivers. Count incompatible sorted rows separately as abstentions and keep the original guard elsewhere. The primary rule and timings are unchanged.

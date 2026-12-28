@@ -77,10 +77,13 @@ def describe(rows,indices):
                 without_largest_date=len(indices)-max(day.values(),default=0))
 
 
-def admissible(row,flags,sorted_marks=False):
+def admissible(row,flags,sorted_marks=False,changed=False):
     if row.feasible is None:
         return
     if "inconsistent" in flags:
+        # Sorting across mixed orders changes the mapping of the observed rows.
+        if sorted_marks and changed and not any(row.feasible):
+            return
         raise ValueError("Lost an explicit two-point example")
     for i,valid in enumerate(row.feasible):
         if valid and flags[0 if sorted_marks else i] not in ("skip","open"):
@@ -104,17 +107,24 @@ def study(rows):
     primary=set()
     for name,model in CHECKS.items():
         hits=set()
-        skipped=0
+        skipped=incompatible=0
         for i in sorted(fits):
             f=rows[i].score(model)
-            admissible(rows[i],f,model.sorted_marks)
+            changed=False
+            if model.sorted_marks:
+                from layer import measurements
+                v=rows[i]
+                _,_,_,keep=measurements(model,v.positions,v.motion,v.times,ALL)
+                changed=len({v.times[1][j]>v.times[0][j] for j in keep})==2
+            admissible(rows[i],f,model.sorted_marks,changed)
+            incompatible+=int("inconsistent" in f)
             skipped+=int("skip" in f)
             if veto(f):
                 hits.add(i)
         if name=="primary":
             primary=hits
         result[name]=dict(parent=describe(rows,hits & parent),strict=len(hits & common),
-                          extra=len((hits&common)-parent),fits=len(hits),skip=skipped,
+                          extra=len((hits&common)-parent),fits=len(hits),skip=skipped,incompatible=incompatible,
                           non_reused=describe(rows,hits & parent & clean),
                           retained=len(hits & parent & primary))
         print(name,'parent',len(parent&hits),'common',len(common&hits),'fit',len(fits&hits),flush=True)
