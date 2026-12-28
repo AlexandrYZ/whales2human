@@ -7,7 +7,7 @@ reading of a disputed row. By then 45 of 47 early starts counted only from
 the end have happened. All 46 starts counted only from the beginning
 are still ahead. A rule that varies its wait could do better.
 
-@ormeilu with OpenAI Codex · 28 December 2026 · exploratory audit of
+@ormeilu with OpenAI Codex · 28 December 2026 · [#4335](https://github.com/DenisSergeevitch/whales2human/pull/4335) · exploratory audit of
 [@Linklow's first comparison](reply-gap-anchor.md) · [pause guide](pause-summary.md)
 · [plan](../../experiments/gap-deadline/plan.md) · [post hoc check](../../experiments/gap-deadline/sensitivity.md)
 
