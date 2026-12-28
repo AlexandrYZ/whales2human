@@ -127,7 +127,7 @@ Then "slower" could be the caller's own doing. One microphone cannot rule that o
 
 ## What the answer would mean
 
-**Slower, and more than before it:** the lead of T-3198 holds in a second sea. After a call, other whales click more slowly than their own last clicks foretell. It would not show that they heard this call, that it was meant for them or that it was the cause. And it would need one more test: the 73 encounters that @Tenischev has read since for [T-4386](https://github.com/DenisSergeevitch/whales2human/pull/4386) are not among ours, and we leave them closed for that.
+**Slower, and more than before it:** the lead of T-3198 holds in a second sea. After a call, other whales click more slowly than their own last clicks foretell. It would not show that they heard this call, that it was meant for them or that it was the cause. And it would need one more test: the 73 encounters that @Tenischev has read since for [T-4386](https://github.com/DenisSergeevitch/whales2human/pull/4386) are not among ours, and we leave them closed for that. [How it will be counted](#the-second-count-fixed-now) is fixed now.
 
 **No slowing shown:** the lead is not borne out here, and the page says how small a slowing is still possible.
 
@@ -135,6 +135,18 @@ Two more limits:
 
 - **Rows are not whales.** The echo of a whale off the sea surface can make a second row. So a call has one number, however many rows it has.
 - **The whales hear calls that the program misses,** and some may be too far from the caller to hear it at all. Both make an answer look smaller.
+
+## The second count, fixed now
+
+*Added 28 December 2026, 11:20 UTC, before any sound after a call was read.* If the word is one of the two that begin with "slower after a call", we count once more in a pull request of its own, on calls that had no part in this count. If the word is "no slowing shown", these encounters stay closed for another question.
+
+- **Calls.** They come from the tables of T-4386 at [b434a9d6a8](https://github.com/Tenischev/whales2human/tree/b434a9d6a87993ba5bdb3c01bacbc6aaf0997548/experiments/group-turns). Calls less than 6 hours apart at one recorder are one encounter, and we take the 73 whose call stands in `new/encounters.csv`. Of these the calls that begin a bout (120 s or more without a call of `calls.csv` before), without those struck out in `looks.csv` and those whose first click comes before second 40 of its file or whose last one comes after second 3,575. At most five of each encounter are drawn by the lot of rule 1, encounters in order of deployment and time. That gives **161 calls in 71 encounters**, [listed here](second-calls.csv). The nearest one is 6.7 hours from a call of the first count at the same recorder.
+- **The rest as here:** rules 2 to 9 and the same programs. Nothing is tuned on these encounters. The calls whose clicks are struck (rule 2) are those of `calls.csv`. One thing differs: nobody has checked that an echo line of a hunting whale leads up to these calls, so fewer of them may have a listener.
+- **The word** is "held" if the chances of *A*, of *A* − *B* and of *A* − *B′* are .05 or less, each of them. Otherwise it is "not held", with the 95% limits of *A* and whether 1.5% or 3% is ruled out.
+- **Without a vote:** the 55 encounters that share no date with the first count at any recorder, by the clock of the call. And the lines of rule 11.
+- **What it can see** ([output](second-power.txt)). In 1,000 made-up counts each, "held" comes out in 2.6% with no effect, in 20% if all listeners slow down by 1%, in 37% at 1.5% and in 82% at 3%. *A* alone reaches .05 in 4.5, 40, 71 and 99%. That is with listeners at 71% of the calls, as here. With listeners at half of them, 3% is held in 76%.
+
+Program: [second_calls.py](second_calls.py). It reads names, places and clock times only.
 
 ## Changes before the score
 
@@ -160,6 +172,8 @@ The calls, the listeners and the rehearsal came out the same once more.
 
 - **104 of the 198 calls with a listener have never been looked at,** 103 of them in the training encounters of T-2886. The other 94 were shown as pictures without place and date, and kept (lists of [T-2886](../after-a-call/looks.csv) and of the [first](../gulf-mended/gulf-fast-start/looks.csv) and [second](../gulf-mended/gulf-fast-start/whole-looks.csv) round of T-2871). In these three lists 59 of 557 were struck out. So about eleven of the 104 may be no calls. A group of clicks that is no call tells the whales nothing, so such cases make a true slowing look smaller. A new line without a vote counts only the calls that somebody has looked at.
 - **The two minutes without a call before each of ours were searched.** The second round of T-2871 read every minute from an hour before the first call of an encounter to an hour after its last one, 5,275 stretches of four minutes, and none failed ([plan](../gulf-fast-start/plan-whole.md)). Its program misses calls, though. So it means: none that it found.
+
+*11:20 UTC.* Nothing in this count has changed. We have written down [how a second one will be done](#the-second-count-fixed-now), so that the answer tonight cannot shape it.
 
 ## When
 
