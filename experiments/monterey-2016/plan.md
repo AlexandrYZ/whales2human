@@ -79,6 +79,6 @@ Not that the main result of the paper is wrong: whales were heard more in winter
 
 ## Added 28 December, 22:41 UTC: rows by chance
 
-We tried [a viewer](look.py) on a day of the proof, 13 July 2018, which has whales by a single row. The row stands among sounds of dolphins, and we could see no clicks of a sperm whale in it. Where finds are dense, six distances in a row can be alike by chance, and 2016 has three to five times as many finds as other years.
+We tried [a viewer](look.py) on a day of the proof, 13 July 2018, which has whales by a single row. The row stands among sounds of dolphins, and we could see no clicks of a sperm whale in it. With the settings of 2016 the same half minute has 61 finds in place of 40, and no row. Where finds are dense, six distances in a row can be alike by chance, and 2016 has three to five times as many finds as other years.
 
 So we ask this too, of the tables alone and before we have looked: **how many days would have whales by chance?** [`chance.py`](chance.py) moves every find of a day by a random time of up to half a second to either side, 20 times, and applies the authors' rule each time. The finds stay as dense as they were, and nothing regular is left. We tell the share of days with a row, year by year, for all days and for those without whales as published. It is not part of the rule above, and we tell it whatever comes out. The days on which whales click are denser, so for them the number is too high.

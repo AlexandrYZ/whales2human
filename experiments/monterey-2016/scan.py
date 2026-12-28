@@ -5,10 +5,11 @@
 OUT/DAY.npz holds the finds and the noise of both. It shows no counts. Stopped and started again it goes on with the days that are missing.
 """
 
+import http.client
 import pathlib
 import sys
+import threading
 import time
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import Pool
 
@@ -17,19 +18,28 @@ import numpy as np
 import detector as d
 
 URL = "https://pacific-sound-16khz.s3.us-west-2.amazonaws.com/{0}/{1}/MARS-{0}{1}{2}T000000Z-16kHz.wav"
-PIECE = 3 * 4_000_000  # bytes, whole samples of 24 bits
-STREAMS = 12
+PIECE = 3 * 1_000_000  # bytes, whole samples of 24 bits
+STREAMS, AHEAD = 12, 48  # pieces that come at once, and that may wait for a slow one before them
+LINE = threading.local()
 
 
 def fetch(url, a, z):
-    for wait in (2, 5, 15, 60, 300, 900, 0):
-        try:
-            r = urllib.request.urlopen(urllib.request.Request(url, headers={"Range": f"bytes={a}-{z}"}), timeout=120).read()
-            if len(r) == z - a + 1:
-                return r
-        except OSError:
-            pass
+    """Each thread keeps its connection, a new one for every piece is half as fast. One that says nothing for 5 s is given up: the whole day waits for it"""
+    host, path = url.split("/", 3)[2:]
+    for wait in (0, 0, 2, 5, 15, 60, 300, 900):
         time.sleep(wait)
+        try:
+            if not getattr(LINE, "open", None):
+                LINE.open = http.client.HTTPSConnection(host, timeout=5)
+            LINE.open.request("GET", "/" + path, headers={"Range": f"bytes={a}-{z}"})
+            r = LINE.open.getresponse()
+            raw = r.read()
+            if r.status == 206 and len(raw) == z - a + 1:
+                return raw
+        except (OSError, http.client.HTTPException):
+            pass
+        LINE.open.close()
+        LINE.open = None
     raise RuntimeError(f"no sound: {url} {a}")
 
 
@@ -63,7 +73,7 @@ def one(day):
     todo, ahead, began, got = list(range(at, at + size, PIECE)), [], time.time(), 0
     with ThreadPoolExecutor(STREAMS) as pool:
         while todo or ahead:
-            while todo and len(ahead) < STREAMS:
+            while todo and len(ahead) < AHEAD:
                 a = todo.pop(0)
                 ahead.append(pool.submit(fetch, url, a, min(a + PIECE, at + size) - 1))
             raw = ahead.pop(0).result()

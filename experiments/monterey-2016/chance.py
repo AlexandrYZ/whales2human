@@ -19,6 +19,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 TIMES, SHIFT = 20, 0.5
 
 
+def tables(path):
+    global TABLES  # each process opens the archive for itself
+    TABLES = c.Tables(path)
+
+
 def one(day):
     k = d.OLD if day[:4] == "2016" else d.NEW
     t = d.begin(np.sort(TABLES.finds(day, k)[0]), k)
@@ -27,8 +32,8 @@ def one(day):
 
 
 if __name__ == "__main__":
-    TABLES = c.Tables(sys.argv[1])
-    with Pool(int(sys.argv[3]) if len(sys.argv) > 3 else 4) as pool:
+    tables(sys.argv[1])
+    with Pool(int(sys.argv[3]) if len(sys.argv) > 3 else 4, tables, sys.argv[1:2]) as pool:
         q = pd.DataFrame(pool.imap(one, sorted(TABLES.names), chunksize=20), columns=["date", "finds", "by_chance"]).set_index("date")
     q["published"] = pd.read_csv(pathlib.Path(sys.argv[2]) / "presence.csv").set_index("date").yn
     q.to_csv(HERE / "chance.csv")
