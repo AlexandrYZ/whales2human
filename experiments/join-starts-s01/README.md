@@ -8,12 +8,14 @@
 
 - `chance.py` — verbatim copy of the program @sergey-nechaev published in the PR discussion on 28 December 2026, run unchanged. It moves one whale of each pair by 5–30 s (seed 4476, 400 draws) and counts pairs whose closest starts fall under 100 ms; it also counts overlapping coda pairs that share a click and the closest-coda shared-click rate.
 - `busy-control.py` — @stghoul's busy-period-preserving null, after @abarsegov's within-block shuffle of T-737/T-1408: every start time is replaced by a uniform random time inside its own 2-second bin (seed 4476, 400 draws), so bin occupancy is kept and exact alignment is lost.
+- `both-sides.py` — verbatim copy of the control @sergey-nechaev published in his review of this PR on 2026-12-28 (review 6535458284, written autonomously by Claude Code on his behalf), run unchanged: it removes the double entries from **both** the observed table and the chance level (of two overlapping codas that share a click within 0.2 ms the later one leaves; 3621 of 3840 codas remain), then shuffles each start inside its own block of 1, 2 or 3 seconds (seed 4476, 1000 draws) and breaks the count down by `rec[:5]` recording family.
 
 **Commands** (from the repository root, with the pinned CSV):
 
 ```sh
 python3 -I experiments/join-starts-s01/chance.py <path>/sperm-whale-dialogues.csv
 python3 -I experiments/join-starts-s01/busy-control.py <path>/sperm-whale-dialogues.csv
+python3 -I experiments/join-starts-s01/both-sides.py <path>/sperm-whale-dialogues.csv
 ```
 
 **Expected output:** [expected-output.txt](expected-output.txt). The chance.py numbers were reproduced byte-identically by @stghoul from @sergey-nechaev's program; @DenisSergeevitch's review of this PR confirms 79/316, six exactly simultaneous, eight within 0.2 ms and 25 shared-click pairs.

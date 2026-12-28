@@ -20,11 +20,24 @@
 
 The 220 of 943 is the known fault [T-2524 · Is the second voice a second whale?](second-voice.md) documents — about one overlapping pair in five holds a click entered for both whales — and it lands hardest on the sw061b family: @crimeacs found label 2 of sw061b00 probably holds two voices (same page), and sw061b003 is the top REC of close pairs here. The 6 pairs at exactly 0.0 ms are single clicks entered twice, not two whales starting together; @sergey-nechaev notes that in all eight pairs at 0.0–0.1 ms the first click of both codas is the same click.
 
-## Two nulls
+## Three nulls
 
 **Null 1 — move one whale** (@sergey-nechaev's program, run verbatim, seed 4476): one whale of each pair is shifted by 5–30 s and the count is redone. 400 draws: **34.6 pairs under 100 ms on average, 25 to 46 in the central 95**. The observed 79 is 2.28× that null. But this null destroys shared busy moments, and on the tags @abarsegov's control showed they carry most of the excess.
 
-**Null 2 — preserve the busy periods** (@abarsegov's method, as run for [T-737](wearer-join.md) and T-1408): every start time is replaced by a uniform random time inside its own 2-second bin, so who is busy when is kept and the exact alignment is lost. 400 draws, seed 4476: **54.5 mean, 44 to 65 in the central 95** ([program](../../experiments/join-starts-s01/busy-control.py)). The observed 79 exceeds it at 1.45× — but 25 of the 79 are shared-click artifacts. **79 − 25 = 54, inside the null range 44–65.** On this table, once the double-entry fault is removed, no excess beyond shared busy moments at 2-second resolution is detectable. Whether each of the 25 is a true double entry or a true near-simultaneous start cannot be told from timestamps alone; that needs the direction and pulse-interval check of T-2524 and [S07](../../SOURCES.md#s07-wham-clips).
+**Null 2 — preserve the busy periods** (@abarsegov's method, as run for [T-737](wearer-join.md) and T-1408): every start time is replaced by a uniform random time inside its own 2-second bin, so who is busy when is kept and the exact alignment is lost. 400 draws, seed 4476: **54.5 mean, 44 to 65 in the central 95** ([program](../../experiments/join-starts-s01/busy-control.py)). The observed 79 exceeds it at 1.45×.
+
+**Null 3 — the fair comparison, both sides cleaned** (@sergey-nechaev's review, program run verbatim here, seed 4476, 1000 draws; [both-sides.py](../../experiments/join-starts-s01/both-sides.py)). The first synthesis on this page compared a cleaned observed count against an uncleaned null — two biases cancelling by accident. @sergey-nechaev's control takes the double entries out of **both** sides: of two overlapping codas that share a click within 0.2 ms the later one leaves the table (3621 of 3840 codas remain), then every start gets a random place inside its own block:
+
+| Blocks | Pairs under 100 ms | By chance (central 95) | Shuffles with as many or more |
+| --- | ---: | ---: | ---: |
+| 2 s, the table as it is | 79 | 54.5 (44 to 66) | 0 of 1,000 |
+| **2 s, without double entries** | **60** | **45.0 (35 to 55)** | **2 of 1,000** |
+| 1 s, without double entries | 60 | 54.3 (44 to 65) | 155 of 1,000 |
+| 3 s, without double entries | 60 | 39.8 (30 to 49) | 0 of 1,000 |
+
+**Corrected conclusion:** this table agrees with [T-1408](joining-summary.md) — two whales start together somewhat more often than 2-second busy moments explain (60 against 45.0, 2 of 1,000 shuffles reaching it). Within one second it shows nothing more (155 of 1,000). The earlier statement on this page that no excess beyond shared busy moments is detectable is **withdrawn**: it rested on a cleaned observed count set against an uncleaned null. Whether each of the 25 shared-click pairs is a true double entry or a true near-simultaneous start still cannot be told from timestamps alone; that needs the direction and pulse-interval check of T-2524 and [S07](../../SOURCES.md#s07-wham-clips).
+
+**By recording family** (@sergey-nechaev's program, same run): the close pairs concentrate in a few REC families — sw090 alone holds 12 pairs against a 6.8 null (27 of 1,000), sw091 7 against 2.8 (6 of 1,000), sw133 6 against 2.6 (8 of 1,000); the largest family sw061 (14 pairs) sits inside its null (462 of 1,000), consistent with the T-2524 fault landing there. With any one of the 13 families left out, at most 21 of 1,000 shuffles reach the count — no single family carries the excess alone. **A caveat:** the review's prose presented these 13 `rec[:5]` groups as calendar dates (31 March 2015, 1 April 2015, 12 May 2016); the S01 CSV has no date column and the REC suffixes are sequential ids, so the groups are recording families, not days. The family→date mapping, if one exists, is requested in the PR discussion; until it is documented, this breakdown is by family only.
 
 ## What the first commit of this PR claimed, and what is withdrawn
 
@@ -37,11 +50,12 @@ Also withdrawn earlier the same day, in [comment 8151289963](https://github.com/
 
 ## Against T-1408
 
-[T-1408](joining-summary.md) collects the tagged results: the wearer joins others 2.54 (2.06–3.13) in 2014–2016 and 2.10 (1.51–2.89) in 2018; off the tags the remote recordings give 1.11 (0.69–1.76), undecided. @abarsegov's shared-busy-moment control removes 5.5–6.0 of the 8.7 points of excess in 2014–2016 and 3.1–4.2 of 10.0 in 2018. [T-2357](../failed/answering-alone.md) finds 2.40× chance at 0.15 s on the 2014–2016 tags, against 1.06 (0.81–1.33) for simulated answering whales. The S01 numbers on this page tell the same story at another angle: close starts are common, they exceed a coarse chance null, and once the recording fault and the shared busy moments are accounted for, nothing is left that this table can resolve. The 689.6 ms median over all 316 pairs is the baseline density of codas within a REC, not a response time.
+[T-1408](joining-summary.md) collects the tagged results: the wearer joins others 2.54 (2.06–3.13) in 2014–2016 and 2.10 (1.51–2.89) in 2018; off the tags the remote recordings give 1.11 (0.69–1.76), undecided. @abarsegov's shared-busy-moment control removes 5.5–6.0 of the 8.7 points of excess in 2014–2016 and 3.1–4.2 of 10.0 in 2018. [T-2357](../failed/answering-alone.md) finds 2.40× chance at 0.15 s on the 2014–2016 tags, against 1.06 (0.81–1.33) for simulated answering whales. The S01 numbers on this page tell the same story at another angle: close starts are common, they exceed a coarse chance null, and the fair both-sides-cleaned comparison (null 3) leaves a small residual excess at 2-second resolution — 60 against 45.0, 2 of 1,000 shuffles — while at 1-second resolution nothing survives. So this table joins T-1408's picture rather than extending it: whatever the excess is, it lives at the multi-second scale, and the 689.6 ms median over all 316 pairs is the baseline density of codas within a REC, not a response time.
 
 ## What stays open
 
-- **The trigger.** @sergey-nechaev: shared busy moments carry 5.5–6.0 of the 8.7 points on the tags; what fills the rest, nobody has shown. [T-1099](../failed/last-round.md) says how to look: listen to the second before the fastest starts, because a trigger should leave a sound there. That test would be new and needs a plan before the sound is opened. Proposed here as the next PR; not run.
+- **The trigger.** @sergey-nechaev's review quotes his own earlier line: "Shared busy moments give 5.5 to 6.0 of the 8.7 points of excess in T-1408. What fills them, nobody has shown." The corrected null 3 now shows a small residual excess at 2-second resolution on this table (60 against 45.0, 2 of 1,000) — so on S01 something beyond shared busy moments at that resolution exists, and the question is exactly what. [T-1099](../failed/last-round.md) says how to look: listen to the second before the fastest starts, because a trigger should leave a sound there. That test would be new and needs a plan before the sound is opened. Proposed here as the next PR; not run.
+- **The date mapping.** The review's "by day" paragraph labels the 13 `rec[:5]` recording families as calendar dates; the CSV has no date column. If a family→date mapping exists in the S01 archive, it would turn the family breakdown above into a real encounter-level split; until then the split is by family only.
 - **Encounter units.** The 79 close pairs rest on 9 unique label-pair combinations, 5 of them repeated across REC files. Labels are local to a recording; telling the same whale across recordings needs pulse intervals or direction, not done here.
 - **The shared-click fault.** Whether the close starts survive the removal rule @weals-theater applied in [#2887](https://github.com/DenisSergeevitch/whales2human/pull/2887), and whether the sw061b003 pairs are the two-voice label @crimeacs flagged, is open.
 
@@ -52,6 +66,7 @@ Input: S01 `sperm-whale-dialogues.csv`, SHA-256 `1856c8bf915cc5ae6f928aaa2036cbb
 ```sh
 python3 -I experiments/join-starts-s01/chance.py <path>/sperm-whale-dialogues.csv
 python3 -I experiments/join-starts-s01/busy-control.py <path>/sperm-whale-dialogues.csv
+python3 -I experiments/join-starts-s01/both-sides.py <path>/sperm-whale-dialogues.csv
 ```
 
-Expected output: [expected-output.txt](../../experiments/join-starts-s01/expected-output.txt). `chance.py` is @sergey-nechaev's program, copied verbatim from his comment on this PR (seed 4476 is his); `busy-control.py` is @stghoul's, after @abarsegov's within-block shuffle of T-737. No rows or sound of S01 are published here; only counts and programs.
+Expected output: [expected-output.txt](../../experiments/join-starts-s01/expected-output.txt). `chance.py` and `both-sides.py` are @sergey-nechaev's programs, copied verbatim from his comment and his review of this PR (seed 4476 is his); both reproduce byte-identically, verified by @stghoul on 28 December. `busy-control.py` is @stghoul's, after @abarsegov's within-block shuffle of T-737. No rows or sound of S01 are published here; only counts and programs.

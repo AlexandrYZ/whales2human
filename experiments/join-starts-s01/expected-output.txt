@@ -16,3 +16,35 @@ median closest-start delay over all 316 pairs: 689.6 ms (average of the two midd
 REC files holding at least one close pair: 68 of 219; most: sw061b003 (5), sw061b002_14375 (4), sw100b003 (2), sw078a001_3209 (2), sw085a002_9376 (2)
 unique label-pair combinations behind the 79: 9; of them 5 appear in more than one REC file
 closest starts at exactly 0.0 ms: 6; within 0.2 ms: 8
+$ python3 -I experiments/join-starts-s01/both-sides.py sperm-whale-dialogues.csv
+the table as it is, blocks of 2 s: 79 pairs, by chance 54.5 (44 to 66), as many or more in 0 of 1000
+3621 of 3840 codas are left without the double entries
+without them, blocks of 1 s: 60 pairs, by chance 54.3 (44 to 65), as many or more in 155 of 1000
+without them, blocks of 3 s: 60 pairs, by chance 39.8 (30 to 49), as many or more in 0 of 1000
+without them, blocks of 2 s: 60 pairs, by chance 45.0 (35 to 55), as many or more in 2 of 1000
+    sw061 alone: 14 pairs, by chance 13.3 (9 to 18), as many or more in 462 of 1000
+    without sw061: 46 pairs, by chance 31.7 (23 to 41), as many or more in 1 of 1000
+    sw078 alone: 4 pairs, by chance 3.7 (1 to 7), as many or more in 523 of 1000
+    without sw078: 56 pairs, by chance 41.3 (32 to 51), as many or more in 2 of 1000
+    sw085 alone: 5 pairs, by chance 6.5 (3 to 10), as many or more in 840 of 1000
+    without sw085: 55 pairs, by chance 38.5 (30 to 48), as many or more in 1 of 1000
+    sw090 alone: 12 pairs, by chance 6.8 (3 to 12), as many or more in 27 of 1000
+    without sw090: 48 pairs, by chance 38.2 (29 to 47), as many or more in 16 of 1000
+    sw091 alone: 7 pairs, by chance 2.8 (0 to 6), as many or more in 6 of 1000
+    without sw091: 53 pairs, by chance 42.2 (33 to 52), as many or more in 21 of 1000
+    sw097 alone: 1 pairs, by chance 0.4 (0 to 2), as many or more in 408 of 1000
+    without sw097: 59 pairs, by chance 44.6 (35 to 54), as many or more in 2 of 1000
+    sw100 alone: 4 pairs, by chance 2.7 (0 to 5), as many or more in 241 of 1000
+    without sw100: 56 pairs, by chance 42.3 (33 to 52), as many or more in 7 of 1000
+    sw106 alone: 4 pairs, by chance 3.1 (1 to 6), as many or more in 364 of 1000
+    without sw106: 56 pairs, by chance 41.9 (33 to 52), as many or more in 5 of 1000
+    sw114 alone: 0 pairs, by chance 0.7 (0 to 2), as many or more in 1000 of 1000
+    without sw114: 60 pairs, by chance 44.3 (35 to 54), as many or more in 1 of 1000
+    sw115 alone: 0 pairs, by chance 0.6 (0 to 2), as many or more in 1000 of 1000
+    without sw115: 60 pairs, by chance 44.4 (35 to 54), as many or more in 1 of 1000
+    sw119 alone: 2 pairs, by chance 1.1 (0 to 3), as many or more in 318 of 1000
+    without sw119: 58 pairs, by chance 43.9 (34 to 54), as many or more in 3 of 1000
+    sw133 alone: 6 pairs, by chance 2.6 (1 to 5), as many or more in 8 of 1000
+    without sw133: 54 pairs, by chance 42.4 (33 to 52), as many or more in 12 of 1000
+    sw134 alone: 1 pairs, by chance 0.5 (0 to 2), as many or more in 437 of 1000
+    without sw134: 59 pairs, by chance 44.5 (35 to 55), as many or more in 3 of 1000
