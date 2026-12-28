@@ -24262,7 +24262,7 @@ python3 far_tilts.py far-first-test.csv.gz --until vac=20181112 hat=20181111 jax
 
 Expect **+0.56 (0.22 to 0.88), p .0005** from 77 pairs on 15 station-days ([output](adeon/far-first-test.txt)). The second command prints what the plan reports without a vote ([output](adeon/far-first-side.txt)), the third the checks made after the score ([output](adeon/far-first-after.txt)). The fourth compares with currents: 4.2% of draws reach +0.56 at 50 m ([output](adeon/far-current.txt)). The last two were added after review. All six wrong verticals pass both planned conditions ([output](adeon/far-first-tilts.txt)), and the other one shows sides of the recorder, and whales by hours apart ([output](adeon/far-first-review.txt)).
 
-**The vertical checked again**, from the clicks that `scan.py detect` writes. The first command takes 30 minutes on three cores and gives [this](adeon/far-vertical.txt). The others bend the verticals of the two coastal seasons by 20 degrees ([first season](adeon/far-first-tilts-20.txt), [failed test](adeon/far-tilts-20.txt)):
+**The vertical checked again**, from the clicks that `scan.py detect` writes. The first command takes 30 minutes on three cores and gives [this](adeon/far-vertical.txt) (the version before 28 December 2026, 04:20 UTC, had a wrong change of frame). The others bend the verticals of the two coastal seasons by 20 degrees ([first season](adeon/far-first-tilts-20.txt), [failed test](adeon/far-tilts-20.txt)):
 
 ```sh
 python3 far_vertical.py "$D/ble384"=bleAMAR384 "$D/ble705"=bleAMAR705      # and so on for the 14 names in calibration-depth.json
