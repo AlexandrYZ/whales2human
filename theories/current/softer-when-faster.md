@@ -33,7 +33,7 @@ Each track was cut into half minutes. In each we took the usual time between cli
 - **[#2963](s299r-rc-source-level-vs-pace.md) had found the same sign on tags off Norway,** 2.5 dB (1.0 to 4.0), undecided, and asks for other whales outside Norway. Here are some, by another measurement. A tag moves with the whale, but it hears the first click of a train from beside the beam, and the beam can change its shape. Ours is not the calibrated repeat that the page asks for
 - **From how far a whale is heard.** In the model of [Solsona-Berga 2024](https://doi.org/10.3354/meps14693) 1 dB more in the strength of the clicks means that 17 to 19% more of them are detected. We found nothing in it that lets the strength go with the pace inside one class of whales. Our levels at the recorder, from loud tracks alone, cannot supply that. They say that the two should be measured together
 
-Whether it plays a part in [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256), where faint large whales click fast, a slope from inside tracks cannot say.
+**It is far too small to explain [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256).** There large whales at the entrance of the Gulf click every 0.52 s if we hear them faintly and every 0.89 s if we hear them loud. Inside a track a large whale there shortens the gap by 4% (1 to 7) when it is 10 dB fainter, looked at afterwards, the trial recorder included. So that difference lies between the tracks and not in what one whale does while it fades.
 
 ## What can still be wrong
 
@@ -54,7 +54,7 @@ Recorders some kilometres apart hear a whale from different sides. If the level 
 cd experiments/softer-when-faster      # numpy and pandas, no sound
 python3 softer.py score                # 15 s
 python3 echoes.py slope
-python3 after.py height
+python3 after.py height                # and size, fade
 ```
 
 Sources: S-AEON and SADEON (University of New Hampshire, JASCO, kept by NOAA). The clicks are in [this release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes).

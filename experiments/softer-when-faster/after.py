@@ -2,6 +2,7 @@
 
     python3 after.py height               does the slope hang on how high above the horizon a whale is heard, and on how deep it is (tools/whale-minutes.md)?
     python3 after.py size                 how much of the ups and downs of the level goes with pace
+    python3 after.py fade                 does a whale click faster while it grows faint?
     python3 after.py pull CLICKS          take every second click away from half of the half minutes: soft ones drop out. How much slope does that alone make?"""
 
 import sys
@@ -41,6 +42,19 @@ def size():
     print(f"level round its straight line: sd {(k.yy.sum() / k.n.sum()) ** 0.5:.1f} dB. Of its square {k.xy.sum() ** 2 / k.xx.sum() / k.yy.sum():.1%} goes with pace")
     one = k.groupby(S.weeks(k))[["xy", "xx"]].sum()
     print(f"weeks with 3 tracks or more and a slope above zero: {((one.xy > 0) & (S.weeks(k).value_counts() >= 3)).sum()} of {(S.weeks(k).value_counts() >= 3).sum()}")
+
+
+def fade():
+    """The other way round: by how much is the gap shorter when a whale is 10 dB fainter than elsewhere in its track?"""
+    rng = np.random.default_rng(1)
+    t = pd.read_csv(S.HERE / "blocks.csv.gz", dtype={"recorder": str})
+    k = S.tracks(S.counted(t)).merge(S.whales()[[*KEY, "height", "pulses"]].query("abs(height) <= 10"), on=KEY)
+    e = k[k.recorder.isin(["2022", "2023", "2024"]) & (k.pulses >= 5)]
+    for name, q in (("the 18 recorders", k[k.recorder != S.TRIAL]), ("large whales at the entrance of the Gulf of Maine, with the trial recorder", e), ("the same without it", e[e.recorder != S.TRIAL])):
+        g = q.groupby(S.weeks(q))[["xy", "yy"]].sum().to_numpy()
+        b = g[rng.integers(len(g), size=(10000, len(g)))].sum(1)
+        s = [100 * (2 ** (-10 * x) - 1) for x in (g[:, 0].sum() / g[:, 1].sum(), *np.percentile(b[:, 0] / b[:, 1], [97.5, 2.5]))]
+        print(f"10 dB fainter inside a track, {name}: gap {s[0]:+.1f}% ({s[1]:+.1f} to {s[2]:+.1f}), {len(q)} tracks in {len(g)} weeks")
 
 
 def pull(clicks, draws=200):
@@ -83,8 +97,8 @@ def pull(clicks, draws=200):
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    if step in ("height", "size") and not rest:
-        {"height": height, "size": size}[step]()
+    if step in ("height", "size", "fade") and not rest:
+        {"height": height, "size": size, "fade": fade}[step]()
     elif step == "pull" and len(rest) == 1:
         pull(*rest)
     else:

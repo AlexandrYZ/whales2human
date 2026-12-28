@@ -24,4 +24,7 @@
 1183 tracks, slowest over fastest half minute: middle 1.42 times, twice or more in 127
 level round its straight line: sd 3.0 dB. Of its square 0.9% goes with pace
 weeks with 3 tracks or more and a slope above zero: 56 of 84
+10 dB fainter inside a track, the 18 recorders: gap -3.8% (-5.4 to -2.4), 1183 tracks in 170 weeks
+10 dB fainter inside a track, large whales at the entrance of the Gulf of Maine, with the trial recorder: gap -3.6% (-6.7 to -0.7), 134 tracks in 48 weeks
+10 dB fainter inside a track, the same without it: gap -4.3% (-8.7 to -0.1), 82 tracks in 29 weeks
 half minutes that still count with every second click gone: 82%. Slope that this alone makes: +0.23 dB (+0.08 to +0.40, 200 draws)
