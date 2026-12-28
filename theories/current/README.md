@@ -55,6 +55,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
 
+[T-4440 · A third recorder inside a shared gap](third-witness.md) Five clicks on a third list cannot match any listed click on either of the first two within the clock bound. No deliberate shared erasure has both strict endpoints. Check the interior and empty gaps independently. · [@weals-theater · #4440](https://github.com/DenisSergeevitch/whales2human/pull/4440)
+
 [T-3725 · When one recorder misses a direction](ble-angle-loss.md) Both trains continued with matching times in 9/24 active cases. Seek the missing ≤13° versus ≥21° geometry on synchronized arrays.
 
 [T-3654 · Who clicks every 1.5 to 2 seconds at Virginia Canyons?](virginia-ticks.md) · @codeproger · [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). Mostly one kind of double click by night (69 of 80 trains, 1 of 221 usual ones), from callers on or near the sea floor close to the recorder. It matches a chorus off New Jersey that its authors tentatively give to a fish. The nights of July and August are scored in [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830).

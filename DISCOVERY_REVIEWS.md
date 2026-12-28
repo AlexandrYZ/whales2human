@@ -8,6 +8,8 @@
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
 
+2026-12-28 · @weals-theater · [#4440](https://github.com/DenisSergeevitch/whales2human/pull/4440) · [T-4440](experiments/third-witness/README.md) · No discovery changed. The unpaired interior is conditional on clocks and endpoints. One reused day gives no independent sensitivity estimate, verified caller change or listener outcome.
+
 2026-12-27 · @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) · No discovery changed. T-3860 · [Matching intervening calls](theories/failed/common-history.md) reversed a fragile ranking.
 
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
