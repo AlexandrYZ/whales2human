@@ -38,9 +38,13 @@ def shared(rows, times):
     bad = set()
     for seq in by_tag.values():
         seq.sort()
-        for (t, i), (u, j) in zip(seq, seq[1:]):
-            if i != j and u - t <= MS:
-                bad.update(((i, t), (j, u)))
+        for k, (t, i) in enumerate(seq):
+            for m in range(k+1, len(seq)):
+                u, j = seq[m]
+                if u-t > MS:
+                    break
+                if i != j:
+                    bad.update(((i, t), (j, u)))
     return bad
 
 
@@ -200,6 +204,12 @@ def aggregate(items, pooled=False):
     return best[0], max(v for k, v in best.items() if k is not None), best[None]
 
 
+def guess(u, v):
+    """Position at V click two. Ignore any subsequent marks."""
+    first, second = u[1]-u[0], v[1]-v[0]
+    return int(second > first) - int(second < first)
+
+
 def prepare(path):
     with TemporaryDirectory() as folder:
         tmp = Path(folder)
@@ -220,6 +230,10 @@ def prepare(path):
         graphs = {mode: conflicts(series, mode) for mode in MODES}
         queries, clean = {}, {}
         for j, cue in windows.issues(candidates).items():
+            for u, v, w in zip(*links[j-2:j+1]):
+                assert guess(times[u], times[v]) == cue
+                assert guess(times[u][:2], times[v][:2]) == cue
+                assert times[v][1] < times[w][0]
             control = 1
             if j >= 3:
                 t, u = (times[links[k][0]] for k in (j-3, j-2))
@@ -244,22 +258,24 @@ def prepare(path):
             print('conflict', links[i], links[j], 'same', left[i] == left[j],
                   right[i] == right[j], 'adjacent', j == i+1, 'touches W lines', touched,
                   'survives', [m for m in MODES[2:] if (i, j) in graphs[m]])
-        blocks.append((day, links[0][0], left, right, graphs, queries, clean))
+        timed = {j: v for j, v in queries.items() if all(series[j-2:j+1])}
+        blocks.append((day, links[0][0], left, right, graphs,
+                       {'all': queries, 'clean': clean, 'timed': timed}))
     for day, c in counts.items():
         print(day, dict(c))
     return blocks
 
 
-def run(blocks, mode, clean=False):
+def run(blocks, mode, panel='all'):
     tables = defaultdict(list)
     cost = Counter()
-    for day, start, left, right, graphs, all_q, clean_q in blocks:
-        q = tuple((clean_q if clean else all_q).items())
+    for day, start, left, right, graphs, panels in blocks:
+        q = tuple(panels[panel].items())
         for axis, sign in product(range(3), (-1, 1)):
             minimum, results = optimize(left, right, graphs[mode], q, axis, sign)
             tables[axis, sign].append((day, len(q), start, results))
         cost[day] += minimum
-    print('\n', mode, 'clean' if clean else 'all', 'edits', sum(cost.values()), dict(cost))
+    print('\n' + mode, panel, 'edits', sum(cost.values()), dict(cost))
     print('percentage points: min/max vs U,V,T at minimum, +2, unrestricted')
     groups = {'equal': set(), 'pool': set(), **{'omit'+d: {d} for d in cost},
               'adjacent': {'sw090', 'sw091'}, 'singletons': {'sw078', 'sw133'},
@@ -270,12 +286,12 @@ def run(blocks, mode, clean=False):
             out = aggregate([item for item in items if item[0] not in omit], name == 'pool')
             if not out:
                 break
-            outputs.append([100*sign*float(v[0]) for v in out])
+            outputs.append([float(100*sign*v[0]) for v in out])
             if name == 'equal' and (axis, sign) == (0, 1):
                 u, v, history = out[1]
                 print('best +2 vs U and paired gain vs V', u, v)
                 print('extra edits at block starts', [(s, k) for s, k, _ in history if k])
-                if mode == 'primary' and not clean:
+                if mode == 'primary' and panel == 'all':
                     print('witness (first left line : integer, earliest bit lowest)')
                     print(' '.join(f'{s}:{bits}' for s, _, bits in history))
         if outputs:
@@ -286,4 +302,6 @@ if __name__ == '__main__':
     data = prepare(Path(sys.argv[1]))
     for variant in MODES:
         run(data, variant)
-    run(data, 'primary', True)
+    run(data, 'primary', 'clean')
+    for variant in ('none', 'primary'):
+        run(data, variant, 'timed')
