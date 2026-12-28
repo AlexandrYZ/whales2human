@@ -156,12 +156,41 @@ class Scoring(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "empty-day"):
             check_coverage(names, dict.fromkeys(names, True))
 
+    def test_empty_day_is_not_an_exact_tie(self):
+        clips = {"sw140a": [self.c, self.w], "sw143a": [call(2, True, 6 * T)]}
+        tie = Score(1, 0, CUT)
+        states = {
+            (rec, e): (tie, tie)
+            for rec, rows in clips.items()
+            for e in edits(r.index for r in rows)
+        }
+        states["sw140a", (0,)] = (Score(), tie)
+        states["sw140a", (0, 1)] = (tie, Score())
+        _, (listed, file, both) = face(clips, states)
+        self.assertEqual(listed, {(0,), (0, 2)})
+        self.assertEqual(file, {(0, 1)})
+        self.assertEqual(both, listed | file)
+        self.assertNotIn((), both)
+
+    def test_empty_clip_can_leave_a_covered_day(self):
+        clips = {"sw140a": [self.c], "sw140b": [self.w], "sw143a": [call(2, True, T)]}
+        tie = Score(1, 0, CUT)
+        states = {
+            (rec, e): (tie, tie)
+            for rec, rows in clips.items()
+            for e in edits(r.index for r in rows)
+        }
+        states["sw140a", (0,)] = (Score(), tie)
+        states["sw140b", (1,)] = (Score(), tie)
+        self.assertEqual(face(clips, states)[1], [{(0, 1)}, set(), {(0, 1)}])
+
     def test_pair_not_sum_of_single_edits(self):
         rec = "sw140a"
-        clips = {rec: [self.c, self.w]}
+        clips = {rec: [self.c, self.w], "sw143a": [call(2, True, 6 * T)]}
         ok = Score(1, 0, CUT)
         lose = Score(1, 0, CUT - 1)
         states = {(rec, e): (lose if len(e) == 2 else ok, ok) for e in edits(range(2))}
+        states.update({("sw143a", e): (ok, ok) for e in edits([2])})
         _, (listed, file, both) = face(clips, states)
         self.assertEqual(listed, {(0, 1)})
         self.assertFalse(file)

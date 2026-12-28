@@ -110,11 +110,14 @@ def face(clips, scores):
             touched[idx[i]].append(i)
         for j, fail in enumerate(families):
             margins = [sums[d, j].margin for d in DAYS]
+            covered = [sums[d, j].n for d in DAYS]
             for rec, part in touched.items():
-                margins[groups[part[0]] // 2] += (
-                    scores[rec, tuple(part)][j].margin - scores[rec, ()][j].margin
-                )
-            if min(margins) < 0:
+                i = groups[part[0]] // 2
+                before, after = scores[rec, ()][j], scores[rec, tuple(part)][j]
+                margins[i] += after.margin - before.margin
+                covered[i] += after.n - before.n
+            # Zero margin passes only when the day's mean gain is defined.
+            if min(covered) == 0 or min(margins) < 0:
                 fail.add(flips)
     return groups, [*families, families[0] | families[1]]
 
