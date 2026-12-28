@@ -75,15 +75,27 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3570 · The spectral prefix beats pace across oceans but loses to a simple repeat rule](spectrum-export.md). Freeze both rules on fresh recordings and verify when each label becomes available.
 
+[T-3857 · Motion on the sample grid](motion-phase.md) · 605/1,082 correct on 541 paired windows. Equal-date accuracy was 56.30% against 50.17% for grid-preserving shifts and 54.79% for equal synthetic impulses. Compare independently attributed clicks on new recordings with different sample rates. @eugeneasib · [#3857](https://github.com/DenisSergeevitch/whales2human/pull/3857) Review update. Four dates leave the 1.51-point lead over equal impulses undecided (approximate paired 95% interval −26.2 to +29.3 points). Neither control comparison excludes zero. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3857#issuecomment-8122503296).
+
 [T-3538 · All 3,939 EM710 survey records predate the release by nearly a week](survey-repeats.md). Check repeat swath coverage and resolution in EK80 before scoring any targets.
+
+[T-3859 · Pressure clock on one whale](pressure-clock.md) · Over four later dives, mean median depth-change error rose from 1.645 to 1.918 m and run-start distance from 1.104 to 2.192 s. All five drift rates were near the early optimum. Check independently time-stamped calibration pulses and continuous high-rate pressure on the same devices. @eugeneasib · [#3859](https://github.com/DenisSergeevitch/whales2human/pull/3859) Review update. Pressure selected the opposite direction to E5 and T-3596. At −1 s and −10 ppm a post hoc replay gives 11–22 ms late run-start medians. The pressure-only prediction failed. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3859#issuecomment-8122504909).
 
 [T-3569 · None of 606 short consecutive triples had support on both other receivers](spectrum-views.md). Use calibrated responses and independently grouped codas.
 
+[T-3861 · Range at the first mark](click-range.md) · All 273 starts in 7/7 bins retained the floor at 6 m/s relative speed, 1 s timing uncertainty and zero range error. Allowing 0.5 km range error left 236/273. Use simultaneous independent range fixes at train starts to test the assumed uncertainty. @eugeneasib · [#3861](https://github.com/DenisSergeevitch/whales2human/pull/3861) Review update. The seven minute bounds guarantee all 273 primary passes before any click timing is used. With 500 m range uncertainty, 236/273 starts retain the four-kilometre floor. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3861#issuecomment-8122506522).
+
 [T-3542 · First crossings find more hidden arrivals with loud copies but fail the full test](ble-first-crossing.md). Calibrate all three methods with independently timed broadband pulses.
+
+[T-3863 · Resolution after rematching](coda-resolution.md) · Best worst-case detection was 73/222 (32.9%) at 1.05–1.30 s, with at most 10/222 null rejections. No tested lag passed. Obtain independently timed direct paths and caller labels for overlapping codas. @eugeneasib · [#3863](https://github.com/DenisSergeevitch/whales2human/pull/3863) Review update. Refusals cap worst-case detection at 62.2%. At +1.05 s lag and +110 ms offset, the three sessions contribute 0, 44 and 29 hits among 26, 44 and 38 answers. The denominator stays 222. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3863#issuecomment-8122508351).
 
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
 
+[T-3864 · Adriatic label sensitivity](adriatic-labels.md) · 27/11,041 runs changed on 7/213 days. Under every rule 1,322 sperm whale and 3,962 beaked whale runs kept their labels. Eleven switched species between extreme assignments. Compare timing alone on the stable subset and keep the third deployment out of development. @eugeneasib · [#3864](https://github.com/DenisSergeevitch/whales2human/pull/3864) Review update. At 1.5 s, cleaning changes 27/50 runs with repeated times (54%) and 27/11,041 overall (0.245%). Changes occur on seven of the ten days with repeats. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3864#issuecomment-8122511026).
+
 [T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal.md). Fix a threshold without access to test coverage and validate on independently annotated calls.
+
+[T-3865 · Coda timing on Adriatic runs](adriatic-rhythm.md) · Forward timing hits fell from 5,755/144,755 runs overall to 0/426 sperm whale and 0/1,897 beaked whale runs with stable labels. One stable run passed backwards. Verify the timing hits on independently reviewed windows with coverage and direction evidence. @eugeneasib · [#3865](https://github.com/DenisSergeevitch/whales2human/pull/3865) Review update. No forward hits in 426 stable sperm whale runs. A reviewer found 50/759 eligible Mediterranean codas passed and 3,517 four-click codas were ineligible. Zero hits cannot establish absence. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3865#issuecomment-8122843931).
 
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy.md). Verify channel routing and repeat on documented spaced receivers.
 
