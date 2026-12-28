@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-28 · @loglapa · [#4392](https://github.com/DenisSergeevitch/whales2human/pull/4392) · No discovery changed. T-4223 · [Issue-time silence](experiments/hunt-issue-cutoff/README.md) corrects a future-dependent eligibility test on synthetic inputs.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
