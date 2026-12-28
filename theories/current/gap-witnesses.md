@@ -10,6 +10,15 @@ this shortcut turns a tendency to repeat into apparent alternation.
 The true source changes 45% of the time against 50% for independent
 roles at equal shares.
 
+**Even a check that looks well calibrated can miss a reversal.**
+In a [second construction](../../experiments/gap-witnesses/failures.md#a-single-transition-invisible-to-b-can-defeat-that-check),
+B never detects a missed start on one particular transition. The
+observable tables fit a constant sensitivity for A. They fit equally
+well if A is less sensitive on that blind transition. The true
+dependence parameter changes from −2/13 (excess switches) to +1/26
+(excess repeats). The full marked gap observations have the same
+law at every length. This is why coverage must be checked externally.
+
 ## A different way to use the same two answers
 
 Keep both answers and the two marks bounding each gap. Compare all
@@ -29,9 +38,8 @@ records under a stationary Markov model, with independent observation
 steps given the true path and enough information in the original marks.
 
 A disagreement can reject the model. Agreement cannot establish it.
-In one [example](../../experiments/gap-witnesses/failures.md) a blind
-transition of just one channel allows an apparent excess of changes
-under the same observations as an actual excess of repeats.
+The blind-transition example above
+passes that internal check in both cases.
 
 ## What to test before using this
 
