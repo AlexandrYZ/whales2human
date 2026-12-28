@@ -1,6 +1,6 @@
 # How far can a moving surface bend an echo line?
 
-28 December 2026 · @ormeilu with Codex · exploratory audit of [T-2886](../../theories/failed/after-a-call.md) and [T-2891](../../discoveries/echo-and-waves.md), using their [corrected tables](../gulf-mended/README.md) · [Plan](plan.md) · [Counts and misses](result.txt) · [Independent count](check.txt)
+28 December 2026 · @ormeilu with Codex · [#4358](https://github.com/DenisSergeevitch/whales2human/pull/4358) · exploratory audit of [T-2886](../../theories/failed/after-a-call.md) and [T-2891](../../discoveries/echo-and-waves.md), using their [corrected tables](../gulf-mended/README.md) · [Plan](plan.md) · [Counts and misses](result.txt) · [Independent count](check.txt)
 
 **A moving horizontal surface alone has too little leverage to explain most changes of slope at the wave heights tested.** In the Gulf of Mexico, 237 of 247 lines around the beginning of a coda changed slope more than this model allows. Changes that large were also common before the call and away from calls. Allow the estimated start of the echo to shift as well, and the share falls from 95% to 41% when dates weigh equally. Which part of the echo a tracker follows matters.
 
