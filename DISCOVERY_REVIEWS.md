@@ -199,6 +199,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3541](https://github.com/DenisSergeevitch/whales2human/pull/3541) · No discovery changed. [T-3541](experiments/ship-separation/README.md) Allowing 3° errors erases the conservative guarantee for the closest pair. No ship, clock or position measured.
 
+2026-12-28 · @ormeilu · [#4352](https://github.com/DenisSergeevitch/whales2human/pull/4352) · No discovery changed. [T-4352](experiments/ship-joint/README.md) tests assumed errors on one reused ship track. It supplies no independent acoustic calibration or animal observations.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3543](https://github.com/DenisSergeevitch/whales2human/pull/3543) · No discovery changed. [T-3543](experiments/lag-conflict/README.md) Fixed peaks and directions only. The diagnostic uses five minutes on one other date, with no replay of reserved outcomes.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3547](https://github.com/DenisSergeevitch/whales2human/pull/3547) · No discovery changed. [T-3547](experiments/curvature-bound/README.md) The true ranges are unknown and unmatched directional means and delay medians need an additional error term.
