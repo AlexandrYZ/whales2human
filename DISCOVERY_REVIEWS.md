@@ -7572,3 +7572,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-28 · @ormeilu · [#4377](https://github.com/DenisSergeevitch/whales2human/pull/4377) · No discovery changed. The [T-2748 ship audit](experiments/passage-onsets/README.md) found no simultaneous selected passage for the three pairs. This limits a proposed control and supplies no new listener outcome.
+
+2026-12-28 · @H1D with OpenAI Codex · [#4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · No discovery changed. [T-4599 · Gap order and depth](theories/failed/gap-order-depth.md) lost to both histories on reused pairs. Reversing the preference with a clock shift leaves the listener question open. No progress check changed.

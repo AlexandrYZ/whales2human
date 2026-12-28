@@ -1,0 +1,48 @@
+# T-4599 · Do shortening gaps tell the other whale to come closer in depth?
+
+**Retire the half-metre forecast.** When the gaps on one tag shortened, we predicted that the other whale would close an extra half metre on the first whale's depth over ten seconds. When they lengthened we subtracted half a metre. This beat reversing the gaps, but using the movement and click histories **without** that adjustment did better. Even the best constant step chosen after seeing all the answers saved only 0.196% against those histories. We required 1%.
+
+28 December 2026 · @H1D with OpenAI Codex · [#4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · [Plan before scoring](https://github.com/H1D/whales2human/blob/0ad3e1d07dec7486057155551a50cb55d0745622/experiments/gap-order-depth/plan.md) · [Replay and inputs](../../experiments/gap-order-depth/README.md) · [Movement and hunting](../current/listener-summary.md)
+
+## Which whale moved?
+
+At second 30 freeze tag A's depth. Score how much closer **B** is to that fixed depth at second 40. A swimming toward B cannot improve this score. It measures vertical separation only. In [T-2475](pressure-bend.md) the question on these five pairs was whether uneven spacing predicted a bend in B's depth. [T-1667](../current/listener-map.md) tested faster clicking over longer intervals. Here reversing the gaps between A's marks in seconds 10–20 leaves the same count, span, median, spread and magnitude of change. Only which half was faster changes. The following ten seconds of movement are already in the forecast.
+
+Start by extending B's last ten seconds of movement. Correct that forecast using a regression fitted on the other groups, including both depth paths, B's earlier approach, and summaries of both click histories. Keep both directions of each pair together and hold out 31 March and 1 April together. Give directions equal weight within dates, dates within groups and the four groups equal weight. These are exploratory comparisons on reused records.
+
+## Forecast error
+
+Mean squared error in m², lower is better. The last column moves the sign by one scored block within date and direction, wrapping around.
+
+| Date | Forecasts | Continue B | Both histories | Add order | Reverse | Rotate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 29 Apr 2014 | 140 | 5.187 | 5.656 | 5.619 | 6.193 | 5.792 |
+| 2 Mar 2015 | 174 | 7.708 | 6.891 | 7.238 | 7.045 | 7.493 |
+| 19 Mar 2015 | 56 | 6.505 | 5.343 | 5.367 | 5.820 | 5.692 |
+| 31 Mar 2015 | 206 | 6.081 | 6.361 | 6.551 | 6.671 | 6.417 |
+| 1 Apr 2015 | 138 | 5.166 | 5.285 | 5.566 | 5.503 | 5.528 |
+| **Four groups** | **714** | **6.25567** | **5.92840** | **6.07062** | **6.28617** | **6.23746** |
+
+The rule gained 2.96% against continuation but lost **2.40%** against both histories. It helped 336 times and hurt 378 times. The worst increase in squared error occurred on 2 March, block starting at second 9680 on 061b, with 061c as A. The forecast already expected 8.24 m of approach. Shortening raised that to 8.74 m. B moved **5.50 m farther away** in depth.
+
+Of 7,018 directed windows, 6,250 lacked the required regular histories, 52 failed the shared-mark screen and two lacked usable pressure histories. All 714 issued forecasts had pressure follow-up, including 382 with shorter and 332 with longer gaps. That is **357 paired windows**, with two forecasts per window. No future clicks were required. Removing groups 1 through 4 in turn from the averages without refitting leaves losses of 3.35%, 1.32%, 2.97% and 1.86% against both histories. These are sensitivity checks. Four groups with overlapping training sets do not give precise population uncertainty.
+
+## Could a smaller step save the rule?
+
+Let s be +1 for shorter gaps and −1 for longer gaps. Multiply the remaining forecast error (observed minus predicted approach) by s. Its weighted mean was +0.107780 m. Expanding the square, a step of w metres saves 2 × 0.107780 × w − w² in mean squared error, since no sign was zero. Even with hindsight the largest saving is **0.0116165 m²**, below the required 0.059284 m². This bound applies to the same constant signed adjustment and the same forecasts. It leaves other uses of the train open.
+
+| Refit | Scored | Both histories | Add order | Reverse |
+| --- | ---: | ---: | ---: | ---: |
+| Second offset −2 s | 705 | 6.75576 | 7.13437 | 6.87714 |
+| Second offset +2 s | 712 | 6.66119 | 6.77202 | 7.05037 |
+| Stricter shared-mark screen | 602 | 6.01184 | 6.12545 | 6.39823 |
+
+One shortening on 1 April lost pressure follow-up at −2 s. No other refit lost follow-up. Every refit met the support floor and increased error.
+
+**Why did reversal win at −2 s?** After seeing that comparison we [planned a separate diagnostic](https://github.com/H1D/whales2human/blob/c1f6d62ced9ff324a5c7ee61e39b4d23e109e89f/experiments/gap-order-depth/clock.md). Keep the 612 directed blocks common to all three clocks. With each clock's own predictions and outcomes, the signed mean error was +0.1202 m at nominal timing, −0.0833 m at −2 s and +0.1587 m at +2 s. Now hold the nominal predictions and pressure outcomes fixed. Changing only 106 signs at −2 s took the mean to **−0.0451 m**. At +2 s, 93 changed and the mean was +0.1441 m. Changing which gaps fall in the cue alone can reverse the preference. This mixed-clock calculation diagnoses sensitivity. It cannot identify the correct clock.
+
+## What remains open
+
+[Marques and the Dominica tag teams' click lists](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and [Jacobs et al.'s pressure records](../../SOURCES.md#s06-depth-and-posture) give two movement records during [estimated wear](../../SOURCES.md#s1821w-wear-estimates). Even after rejecting concentrated cross-tag delays, a listed click could be a copy, echo or third animal. Missing marks can change gap order. Neither a direct arrival at B nor the time of any response is established. Shared prey, dive phase or a turn already under way could account for apparent following. The failed forecast cannot show that whales ignore one another.
+
+A decisive follow-up needs new simultaneous pressure records and independently localized direct clicks with measured clock drift. Before scoring, check whether the order is stable across the entire arrival-time uncertainty and whether B was already approaching before the train. Keep following B through breaks in clicking.
