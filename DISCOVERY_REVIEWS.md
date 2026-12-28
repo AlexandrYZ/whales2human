@@ -2,6 +2,8 @@
 
 # Discovery review history
 
+2026-12-28 · @weals-theater · [#4420](https://github.com/DenisSergeevitch/whales2human/pull/4420) · [T-4420](experiments/audit-packets/README.md) · No discovery changed. This measures a proposed audit's error risk conditional on unverified coverage and sensitivity assumptions. The reused binary roles leave true voices, natural timing and listener behavior open.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.

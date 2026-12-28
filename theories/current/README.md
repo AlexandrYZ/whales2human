@@ -364,6 +364,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4420 · When can the packet review stop?](audit-packets.md) The conditional 80% sensitivity assumption controls false certification after repeated looks. Preassigned answers with only 80% marginal sensitivity can give 29.96% risk.
+
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T02 · Trio pacing](trio-metronome.md) | Test calibrated clocks on new localized trios. |
