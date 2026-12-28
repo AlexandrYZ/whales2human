@@ -26,4 +26,23 @@
 
 **Cannot tell: +0.3 dB (-0.3 to +0.9),** 804 tracks of 23 tags. The other widths and floors of the beam give 0.2 to 0.4. It hangs on where the beam goes: 10 degrees above the axis of the body it is +1.2 (0.6 to 1.7), 10 degrees below -0.8 (-1.4 to -0.2). The males off Norway: +1.0 (-0.1 to +2.6).
 
-**The width in this plan was our own reckoning, not theirs.** We could open only the summary of [Zimmer and others 2005](https://www.marinebioacoustics.com/files/2005/Zimmer_et_al_2005c.pdf#page=9) then. In the paper the piston has a radius of 0.55 m, so it is 1.1 m wide, at 13 kHz. And the main axis is "aligned forward near an azimuth of 0° and an elevation of 0° with respect to the whale's body". With that width and no tilt, counted after we had seen the answer: **+0.35 dB (0.0 to 0.7) off Dominica,** which would be "less than half", and +0.5 (-0.2 to +1.5) for the males off Norway.
+**Three things in this plan were wrong or missing.** An adviser (GPT-6.3 Astra) found the second and the third.
+
+1. *The width of the beam* was our own reckoning. We could open only the summary of [Zimmer and others 2005](https://www.marinebioacoustics.com/files/2005/Zimmer_et_al_2005c.pdf#page=9) then. In the paper the piston has a radius of 0.55 m, so it is 1.1 m wide, at 13 kHz. And the main axis is "aligned forward near an azimuth of 0° and an elevation of 0° with respect to the whale's body". So 1.1 m and no tilt
+2. *The height of the recorder.* The plan has it level with the whale. Ours hear the whales of the count from 4 degrees above the horizon in the middle, so they lie below them. With angles drawn from our tracks pointing alone makes **+0.7 dB (0.2 to 1.3)** with the width of the plan and **+0.6 (0.3 to 0.9)** with that of the paper. Off Norway it is +0.9 (-0.1 to +2.3) and +0.5 (-0.2 to +1.4). All counted after we had seen the first answer. So it may be half of our number, or more
+3. *23 tags are not 23 whales.* The focal calls of [S19A](../../SOURCES.md#s19a-retagged-deployment) name the wearers of 19 of them, 13 whales. The other four are not known, so it is at most 17
+
+## Second question, written on 28 December 2026 before its count: and the echo?
+
+**The idea.** The click that we hear goes down from the whale, by 8 degrees in the middle. Its echo off the surface has left the whale upward, by 26. If a whale only points elsewhere when it is fast, the two should not go the same way: recorders 4 and 8 degrees *above* the whale would hear hardly any fall, or the opposite (0.0 and -0.4 dB in the output of the first question). A click that is softer falls on both ways alike.
+
+**The count.** As in the first question, with the beam of the paper. Each track and side gets the angles of click and echo and the loudness of one of our 664 tracks with echoes within 10 degrees of the horizon, drawn at random. The echo is weaker by its angle, by its longer way and by 3 dB at the surface. A click counts if it and its echo both stand 11.8 dB or more over the background, a half minute if it has eight of these, a track if it has five half minutes. The number is again dB for twice the time between clicks. Ranges: weeks drawn anew for what we heard, whales for what pointing makes.
+
+| Answer | If |
+| --- | --- |
+| Pointing alone cannot make what we heard | for the echo, heard less pointing is above zero with its whole 95% range |
+| Cannot tell | anything else |
+
+**Beside it:** the same for the click and for the click less its echo, the width of the first plan, and 15 and 30 dB less to all sides.
+
+**This one is not blind.** We know what we heard ([echoes.txt](echoes.txt): the click +1.15, its echo +0.80, the one less the other +0.27), and what pointing makes for recorders 4 and 8 degrees above. For the angles of the echoes, 26 degrees in the middle, we have looked at nothing.

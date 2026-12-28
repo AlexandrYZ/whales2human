@@ -1,7 +1,8 @@
 """A look after the count: does the echo off the surface fall with the click itself? The one leaves the whale upward, the other downward or level. If a whale only pointed down when it clicks
 fast, the click would lose little or nothing at the recorder and the echo much. If it clicks softer, both lose alike (or if it turns sideways, that this cannot tell)
 
-    python3 echoes.py pairs OUT CLICKS echoes.csv.gz      from what ../whale-minutes/listen.py keeps: for each half minute that counts the middle level of the clicks with an echo and of their echoes
+    python3 echoes.py pairs OUT CLICKS echoes.csv.gz      from what ../whale-minutes/listen.py keeps: for each half minute that counts the middle level of the clicks with an echo and of their echoes, and
+                                                  how many degrees above the horizon the two come in (down, up)
     python3 echoes.py slope                        both against pace, as in the first reading
 
 The first step needs scipy and numba too, and takes some minutes"""
@@ -27,20 +28,21 @@ def one(job):
     cal = listen.array(recorder, recording)
     d = place.clicks(path)
     at, power = d[:, 0].astype(float), d[:, 1].astype(float) + d[:, 5]
-    found = [(t.astype(float), delay) for t, *_, delay in place.echoes(d, cal)] if len(d) else []
+    height = lambda u: np.degrees(np.arcsin(np.clip(u @ cal["up"], -1, 1)))
+    found = [(t.astype(float), delay, height(a), height(b)) for t, a, b, delay in place.echoes(d, cal)] if len(d) else []
     if not found:
         return []
-    t, delay = (np.concatenate([f[i] for f in found]) for i in (0, 1))
+    t, delay, down, up = (np.concatenate([f[i] for f in found]) for i in range(4))
     t, i = np.unique(t, return_index=True)
     near = lambda x: np.clip(np.searchsorted(at, x - 0.002), 0, len(at) - 1)
-    own, echo = power[near(t)], power[near(t + delay[i])]
+    own, echo, down, up = power[near(t)], power[near(t + delay[i])], down[i], up[i]
     rows = []
     for whale, clicks, halves in tracks:
         k = np.isin(np.round(t, 3), np.round(clicks, 3))
         for h in halves:
             q = k & (t >= clicks[0] + h * S.HALF) & (t < clicks[0] + (h + 1) * S.HALF)
             if q.sum() >= PAIRS:
-                rows.append((recorder, recording, whale, h, q.sum(), np.median(own[q]), np.median(echo[q]), np.median(own[q] - echo[q])))
+                rows.append((recorder, recording, whale, h, q.sum(), np.median(own[q]), np.median(echo[q]), np.median(own[q] - echo[q]), np.median(down[q]), np.median(up[q])))
     return rows
 
 
@@ -56,7 +58,7 @@ def pairs(out, target):
             jobs.append((glob.glob(f"{out[0]}/{recorder}/*.{recording}.npz")[0], recorder, recording, [(w, own[recording, w], q.half.tolist()) for w, q in k.groupby("whale")]))
     with multiprocessing.Pool(6) as pool:
         rows = [x for y in pool.imap(one, jobs, chunksize=4) for x in y]
-    e = pd.DataFrame(rows, columns=[*KEY, "half", "pairs", "click", "echo", "less"]).round(2)
+    e = pd.DataFrame(rows, columns=[*KEY, "half", "pairs", "click", "echo", "less", "down", "up"]).round(2)
     with gzip.GzipFile(target, "wb", mtime=0) as g:
         g.write(e.to_csv(index=False).encode())
     print(len(e), "half minutes of", e.groupby(KEY).ngroups, "tracks")

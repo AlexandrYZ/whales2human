@@ -2,6 +2,7 @@
 
     python3 pointing.py made                       made-up whales: pointing without a tie to pace, and with one
     python3 pointing.py score CLICKS S06 NORWAY    tags off Dominica (click times of S429C, posture of S06) and off Norway (S299R). None of the three is in this repository
+    python3 pointing.py echo CLICKS S06            the second question: and the echo off the surface?
 
 Needs numpy, pandas and scipy"""
 
@@ -17,9 +18,11 @@ from scipy.special import j1
 DOMINICA = ["sw14_106a", "sw14_106b", "sw14_114a", "sw14_114b", "sw14_119a", "sw14_119b", "sw15_061a", "sw15_061b", "sw15_061c", "sw15_078a", "sw15_078b", "sw15_078c", "sw15_085a", "sw15_090a",
             "sw15_090b", "sw15_090c", "sw15_091a", "sw15_091b", "sw15_097a", "sw15_100a", "sw15_100b", "sw16_103a", "sw16_133a"]
 NORWAY = ["sw17_180a", "sw17_182a", "sw17_182b", "sw17_186a", "sw17_186b", "sw17_188a", "sw17_191a"]  # with a heading of the whale itself (SOURCES.md, S299R)
+# who wore them, by the focal calls of S19A. The other four are not known
+WHALE = {"sw15_061b": 5586, "sw15_078a": 5151, "sw15_078b": 5133, "sw15_078c": 6070, "sw15_085a": 5151, "sw15_090a": 5560, "sw15_090b": 5151, "sw15_091a": 5759, "sw15_091b": 5726, "sw15_097a": 5759,
+         "sw15_100a": 5981, "sw15_100b": 5979, "sw14_106a": 5720, "sw14_106b": 5719, "sw14_114a": 5979, "sw14_114b": 5987, "sw14_119a": 6052, "sw14_119b": 5759, "sw16_133a": 5987}
 TRACK, LOUD = 420.0, 0.28  # s, and the share of tracks with a pace in five half minutes that reach 20 dB at the 18 recorders
 SIDES = np.radians(np.arange(0, 360, 10))
-TOWARD = np.stack([np.cos(SIDES), np.sin(SIDES), 0 * SIDES])  # recorders at the horizon
 
 
 def beam(wide=0.77, floor=-24.0):
@@ -94,12 +97,21 @@ def norway(path):
     return out
 
 
-def sums(found, level, rng, tilt):
+def heights():
+    """From how far below the whale the 18 recorders hear the tracks of the count, degrees. Upside down: a whale 4 degrees above the horizon of the recorder has the recorder 4 degrees below its own"""
+    t = S.counted(pd.read_csv(S.HERE / "blocks.csv.gz", dtype={"recorder": str}))
+    k = S.tracks(t[t.recorder != S.TRIAL]).merge(S.whales()[["recorder", "recording", "whale", "height"]], on=["recorder", "recording", "whale"])
+    return -k.height[k.height.abs() <= S.LEVEL].to_numpy(float)
+
+
+def sums(found, level, rng, tilt, below):
     """For each track and each side of a recorder: how loud it is there, and the products of what is left of level and gap once a straight line in time is off"""
     out = [np.zeros((0, 3))]
     for rows in found:
         h, x = np.array([r[0] for r in rows], float), np.array([r[1] for r in rows])
-        y = np.stack([np.median(level(axis(p + tilt, a) @ TOWARD), 0) for _, _, p, a in rows])  # half minutes by sides
+        up = np.radians(rng.choice(below, len(SIDES)))
+        toward = np.stack([np.cos(up) * np.cos(SIDES), np.cos(up) * np.sin(SIDES), np.sin(up)])
+        y = np.stack([np.median(level(axis(p + tilt, a) @ toward), 0) for _, _, p, a in rows])  # half minutes by sides
         q = np.linalg.qr(np.c_[np.ones(len(h)), h])[0]
         x, e = x - q @ (q.T @ x), y - q @ (q.T @ y)
         far = 10 * np.sqrt(rng.uniform(0.01, 1, (20, len(SIDES))))  # km, 1 to 10, as many as there is area
@@ -108,9 +120,9 @@ def sums(found, level, rng, tilt):
     return np.concatenate(out)
 
 
-def score(by_tag, level, name, tilt=0.0):
+def score(by_tag, level, name, tilt=0.0, below=(0.0,)):
     rng = np.random.default_rng(1)
-    s = [sums(found, level, rng, tilt) for found in by_tag.values()]
+    s = [sums(found, level, rng, tilt, np.array(below)) for found in by_tag.values()]
     line = np.quantile(np.concatenate(s)[:, 0], 1 - LOUD)
     g = np.array([v[v[:, 0] >= line][:, 1:].sum(0) for v in s])
     b = g[rng.integers(len(g), size=(10000, len(g)))].sum(1)
@@ -130,9 +142,80 @@ def main(path, folder, table):
         score(a, beam(), f"  the beam {abs(tilt)} degrees {'below' if tilt < 0 else 'above'} the axis of the body", np.radians(tilt))
     males = norway(table)
     score(males, beam(), "  males off Norway, train by train")
-    print("after the count: the width that Zimmer and others 2005 fitted, 1.1 m")
+    print("after the count: the beam that Zimmer and others 2005 fitted, 1.1 m wide")
     score(a, beam(1.1), "  Dominica")
     score(males, beam(1.1), "  males off Norway, train by train")
+    print("after the count: recorders as far below the whale as ours, not at its own height")
+    h = heights()
+    print(f"  middle {np.median(h):+.1f} degrees, half of them {np.percentile(h, 25):+.1f} to {np.percentile(h, 75):+.1f}")
+    for wide in (0.77, 1.1):
+        score(a, beam(wide), f"  Dominica, {wide} m", below=h)
+        score(males, beam(wide), f"  males off Norway, {wide} m", below=h)
+    for e in (-8, -4, 4, 8):
+        score(a, beam(1.1), f"  Dominica, 1.1 m, all recorders {abs(e)} degrees {'below' if e < 0 else 'above'} the whale", below=[e])
+
+
+def heard():
+    """The tracks within 10 degrees of the horizon with echoes, as in echoes.py: the products of level and gap for the click, its echo and the first less the second, and the angles and loudness of each"""
+    e = pd.read_csv(S.HERE / "echoes.csv.gz", dtype={"recorder": str})
+    key = ["recorder", "recording", "whale"]
+    t = S.counted(pd.read_csv(S.HERE / "blocks.csv.gz", dtype={"recorder": str})).merge(e, on=[*key, "half"])
+    w = S.whales()
+    t = t.merge(w[w.height.abs() <= S.LEVEL][key])
+    k = {c: S.tracks(t.assign(level=t[c])) for c in ("click", "echo", "less")}
+    angles = k["click"][key].merge(t.groupby(key)[["down", "up", "over"]].median().reset_index())[["down", "up", "over"]].to_numpy()
+    return k, angles
+
+
+def pair(rows, level, angles, rng):
+    """For each side of a recorder: is the track loud, and the products for the click, the echo and the first less the second, over the clicks whose echo is heard too"""
+    down, up, over = angles[rng.integers(len(angles), size=len(SIDES))].T
+    way = lambda e: np.stack([np.cos(np.radians(e)) * np.cos(SIDES), np.cos(np.radians(e)) * np.sin(SIDES), np.sin(np.radians(e))])
+    a, b = [level(axis(p, h) @ way(-down)) for _, _, p, h in rows], [level(axis(p, h) @ way(up)) for _, _, p, h in rows]
+    usual = np.median(np.concatenate(a), 0)
+    base = over - usual  # so loud is the click over the background
+    lost = 20 * np.log10(np.cos(np.radians(down)) / np.cos(np.radians(up))) + 3  # the longer way, and the surface
+    both = [(x + base > 11.8) & (y + base - lost > 11.8) for x, y in zip(a, b)]
+    far = 10 * np.sqrt(rng.uniform(0.01, 1, len(SIDES)))
+    h, gap = np.array([r[0] for r in rows], float), np.array([r[1] for r in rows])
+    out = np.full((len(SIDES), 5), np.nan)
+    out[:, 0] = usual - 20 * np.log10(far) - 0.35 * far
+    for j in range(len(SIDES)):
+        ok = [i for i in range(len(rows)) if both[i][:, j].sum() >= 8]
+        if len(ok) >= S.LEAST:
+            y = np.array([[np.median(v[both[i][:, j]]) for v in (a[i][:, j], b[i][:, j], a[i][:, j] - b[i][:, j])] for i in ok])
+            q = np.linalg.qr(np.c_[np.ones(len(ok)), h[ok]])[0]
+            x = gap[ok] - q @ (q.T @ gap[ok])
+            out[j, 1:] = *((y - q @ (q.T @ y)).T @ x), x @ x
+    return out
+
+
+def echo(path, folder):
+    rng = np.random.default_rng(1)
+    k, angles = heard()
+    print(f"{len(angles)} tracks with echoes. The click comes from {np.median(angles[:, 0]):.0f} degrees above the horizon in the middle, its echo from {np.median(angles[:, 1]):.0f}")
+    by_tag = dominica(path, folder)
+    names = ("the click", "its echo off the surface", "the click less its echo")
+    for wide, floor in ((1.1, -24), (0.77, -24), (1.1, -15), (1.1, -30)):
+        level = beam(wide, floor)
+        s = {tag: np.concatenate([pair(rows, level, angles, rng) for rows in found for _ in range(3)]) for tag, found in by_tag.items()}
+        line = np.quantile(np.concatenate(list(s.values()))[:, 0], 1 - LOUD)
+        g = {}
+        for tag, v in s.items():
+            v = v[(v[:, 0] >= line) & np.isfinite(v[:, 1])][:, 1:].sum(0)
+            g[WHALE.get(tag, tag)] = g.get(WHALE.get(tag, tag), 0) + v
+        g = np.array(list(g.values()))
+        b = g[rng.integers(len(g), size=(10000, len(g)))].sum(1)
+        print(f"a beam {wide} m wide, {floor} dB to all sides, {len(g)} whales at most")
+        for i, (name, c) in enumerate(zip(names, ("click", "echo", "less"))):
+            o = k[c].groupby(S.weeks(k[c]))[["xy", "xx"]].sum().to_numpy()
+            d = o[rng.integers(len(o), size=(10000, len(o)))].sum(1)
+            seen, alone = o[:, 0].sum() / o[:, 1].sum(), g[:, i].sum() / g[:, 3].sum()
+            low, high = np.percentile(b[:, i] / b[:, 3], [2.5, 97.5])
+            more = np.percentile(d[:, 0] / d[:, 1] - b[:, i] / b[:, 3], [2.5, 97.5])
+            print(f"  {name}: heard {seen:+.2f} dB, pointing alone {alone:+.2f} ({low:+.2f} to {high:+.2f}), heard less pointing {seen - alone:+.2f} ({more[0]:+.2f} to {more[1]:+.2f})")
+            if wide == 1.1 and floor == -24 and c == "echo":
+                print("  ANSWER:", "pointing alone cannot make what we heard" if more[0] > 0 else "cannot tell")
 
 
 def made():
@@ -151,4 +234,11 @@ def made():
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    made() if step == "made" and not rest else main(*rest) if step == "score" and len(rest) == 3 else sys.exit(__doc__)
+    if step == "made" and not rest:
+        made()
+    elif step == "score" and len(rest) == 3:
+        main(*rest)
+    elif step == "echo" and len(rest) == 2:
+        echo(*rest)
+    else:
+        sys.exit(__doc__)
