@@ -12,6 +12,7 @@ a factor of two in the best exponential rate proved here.
 [Plan](plan.md) · [Proof and algorithm](proof.md) ·
 [Preset depths](fixed.md) · [Arbitrary tail limits](weights.md) ·
 [Worst variance and cost](worst.md) ·
+[Independent votes of varying accuracy](varying.md) ·
 [Short protocol](../../theories/current/random-reviews.md)
 
 ## What is assumed
