@@ -1405,12 +1405,6 @@ python3 -I experiments/s429c-ascent-descent-click-jitter/check.py --data-dir "$D
 
 Expect `P1 | tags=107 dives=602 | d_tag=+0.1014 (69/107) p_tag=0.0045` (`6/7` regions), `G1 +0.1372 (p=0.0006)`, `G2 MAD +0.3416 (95/107, p=0.0001)`, `G3 +0.1531`, `VERDICT: TRANSIT_JITTER_ASYMMETRIC`, and `check.py PASSED (max abs diff = 2.776e-17 < 1e-9)`.
 
-## Shallow return order
-
-[T01 · Result and replay](../theories/failed/ascent-order.md#reproduce) · [Plan and pairs](ascent-order/plan.md).
-With the pinned S429C table and 14 S06 v2 files run `python3 -I experiments/ascent-order/score.py "$D"`.
-Expect 22 forecasts, 18 scored orders and 17 correct from motion.
-
 ## Time to the top metre
 
 [T01 · Result](../theories/failed/ascent-clock.md) · [Plan](ascent-clock/plan.md)
@@ -1585,6 +1579,12 @@ python3 -I experiments/s299r-rc-source-level-vs-pace/check.py --data-dir "$D" --
 ```
 
 Expect `P1 | cl=11 tags=12 tr=2214 | b_bar=+3.5568 dB (10/11) p_cl=0.0059 p_sh=0.0020`, `G1 +3.1401 dB (7/10, p_cl=0.0801)`, `G2 +5.1850 dB (11/11)`, `G3 +4.5519 dB (10/12)`, `G4 +3.1007 dB`, `VERDICT: INCONCLUSIVE`, and `check.py PASSED (max abs diff = 1.479e-13 < 1e-9)`.
+
+## Shallow return order
+
+[T01 · Result and replay](../theories/failed/ascent-order.md#reproduce) · [Plan and pairs](ascent-order/plan.md).
+With the pinned S429C table and 14 S06 v2 files run `python3 -I experiments/ascent-order/score.py "$D"`.
+Expect 22 forecasts, 18 scored orders and 17 correct from motion.
 
 ## Feeding-buzz duration vs. capture depth (`S299R`)
 

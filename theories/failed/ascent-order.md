@@ -6,7 +6,7 @@
 
 [T-2509](../current/known-ascent.md) found A already shallow when four eight-minute warnings became available. Here A and B still had to be below 10 m and both rising. We waited 30 seconds from the eighth regular mark on A, cancelling if another mark appeared, then allowed ten seconds for clock uncertainty. At every eligible decision we truncated the list and inserted another mark. A mark at exactly 30 s cancelled the break. One microsecond later it left the break in place, even though we had yet to issue. The forecast used no later clicks. We extrapolated each tag's previous minute of vertical travel at constant speed. Arrival meant one second at or above the 10 m line in the next 15 minutes. This tests a pressure crossing, not breathing or leadership within a group.
 
-[The concurrent prior-motion audit](https://github.com/DenisSergeevitch/whales2human/pull/4301) uses the same March 2 recordings with 061c as A and 061b as B. It asks when an ascent began. We use both directions and predict which tag first reaches 10 m. These are overlapping observations.
+[The earlier 30-second test](pause-follow-through.md) required B to have risen at most 5 m in the previous minute. Here both tags must have risen more than 5 m. We reuse dates including 29 April 2014 and 19 March 2015 to ask about order during ascent. [The concurrent prior-motion audit](https://github.com/DenisSergeevitch/whales2human/pull/4301) uses the same March 2 recordings with 061c as A and 061b as B. It asks when an ascent began. We use both directions and predict which tag first reaches 10 m. These are overlapping observations.
 
 ## The only reversal
 
