@@ -7093,6 +7093,10 @@ T02 · @ERuban · [#3432](https://github.com/DenisSergeevitch/whales2human/pull/
 
 [T-1889 · Can the second catalogue cover the movement test?](id-centre-bridgeaudit/README.md) · [Interpretation](../theories/current/double-jolt.md)
 
+## T-3845 · Movement at an overdue beat
+
+[Interpretation](../theories/failed/missing-click-control.md) · [Inputs and six replay commands](missing-click-control/README.md) · [First plan](missing-click-control/plan.md) · [Forecast](missing-click-control/return_test.txt). Rebuild 54 pairs from T-1889, compare 53 to local trains with one hidden mark, then predict the next entry on 4,781 delays. The gain of 0.000952 nat missed 0.001.
+
 ## T-1889 · Is movement unusually rough at the missing beat in a search train?
 
 [Result and input versions](../theories/current/double-jolt.md) · [Plan](double-jolt/plan.md) · [Analysis](double-jolt/run.py) · [Check](double-jolt/check.py)
