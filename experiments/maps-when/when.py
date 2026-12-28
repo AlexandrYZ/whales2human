@@ -41,7 +41,9 @@ def months(*bins, clicks=CLICKS, name="months.csv"):
     """More than one table: a piece counts if one of them has enough clicks"""
     d = pd.read_csv(bins[0])
     for f in bins[1:]:
-        d[list(COLUMNS)] = np.maximum(d[list(COLUMNS)], pd.read_csv(f)[list(COLUMNS)])
+        e = pd.read_csv(f)
+        assert (e.Bin == d.Bin).all() and (e[list(COLUMNS)].isna() == d[list(COLUMNS)].isna()).all(axis=None)
+        d[list(COLUMNS)] = np.maximum(d[list(COLUMNS)], e[list(COLUMNS)])
     day = pd.to_datetime(d.Bin, format="%d-%b-%Y %H:%M:%S").dt.normalize()
     out = []
     for column, place in COLUMNS.items():
@@ -96,7 +98,7 @@ def timing(heard, density, region):
     part = {r: np.mean([density[p] / density[p].mean() for p in heard if region[p] == r], 0) for r in dict.fromkeys(region[p] for p in heard)}
     out = []
     for p, ys in heard.items():
-        common = np.mean([v for r, v in part.items() if r != region[p]], 0)
+        common = np.mean([v for r, v in part.items() if r != region[p]], 0) if len(part) > 1 else np.ones(12)  # one region alone has no other
         for y, a in ys.items():
             rest = [b for z, b in ys.items() if z != y]
             out.append((region[p], p, y, rho(a, density[p]), rho(a, np.mean(rest, 0)) if rest else np.nan, rho(a, common)))
