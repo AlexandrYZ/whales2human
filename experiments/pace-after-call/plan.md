@@ -93,6 +93,13 @@ All of this was tried at the places without a call ([output](rehearse.txt)).
 - If nothing happens, a slowing by 3% is ruled out in all of these studies, and one by 1.5% in 83 of 100.
 - The calls of one encounter were drawn one by one. If they share a mood, the real chances are somewhat lower.
 
+**How it was tried** (*written out at 10:01 UTC*).
+
+- *Planted whales.* 257 of our 370 listeners have 14 steps or more and a roughness of .06 or less (262 by the rounded numbers of the [list](listeners.csv)). At each of the 280 places, twice, we added one of them, drawn by lot from another encounter, with the times, levels and shapes of its own clicks. After its last click it goes back over its own steps and then forth again, so its pace stays what it was. Behind the place every step is longer by 1, 1.5, 3 or 6%. A click is left out where a louder one lies within 4 ms. The whale is found if half of the clicks of a listener or more are its own.
+- *Strange calls.* 5 to 8 clicks, 60 to 300 ms apart, with the shape and level of a loud click from the same sound (24 dB or more), at random from .5 to 15 s behind the place.
+- *Shaken clicks.* Every click is moved by a normal draw with a spread of .1 s, three lots.
+- *Made-up studies.* Changes are drawn from the 170 at the places without a call, less their mean. A call gets what the count reads for the slowing, less half of the change drawn for the place before it, plus .87 of a new draw: the 15 s before the call are in both, once as "before" and once as "after". 15% of the calls with a listener lose all of them, as happened here. Each study has 10,000 draws for the chances and 1,000 for the limits.
+
 ## Is the caller among the listeners?
 
 Then "slower" could be the caller's own doing. One microphone cannot rule that out, but tags can say how often it happens. Off Dominica, of 69 calls that tagged whales made themselves after two minutes without one, a single one came from a whale with 7 listed clicks or more in the 15 s before, and that whale had stopped clicking more than 2 s before its call ([own_calls.py](own_calls.py), 16 tags, only the time before the calls was read). So by rule 6 none of the 69 callers would be a listener.
@@ -119,6 +126,8 @@ Two more limits:
 - the cut of T-3198 in place of ours: changes beyond ±.3 are left out and all others count in full. That is closer to the measure that gave the lead, and it would show a few whales that slow down a lot, which our cut makes small.
 
 Where nobody called, the last one gives −0.4% (−1.8 to +1.1), so it can see 3% as well.
+
+*10:01 UTC.* The rehearsal is [written out](#what-could-it-see). Nothing in it has changed.
 
 ## When
 
