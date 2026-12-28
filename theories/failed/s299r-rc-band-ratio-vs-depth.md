@@ -25,6 +25,14 @@ Within baseline (`ExposureType == 'BP'`) regular click (`RC`) trains in reused `
 - **Strongest competing explanation:** Depth-dependent ambient sea-surface noise attenuation in the lower frequency band (`rms1_25`) or tag hydrodynamic flow noise varying with depth.
 - **Next decisive test:** Compare click spectral tilt against depth after subtracting silent-pause ambient noise in each band on independent DTAG recordings.
 
+
+
+## `BP` Row-Label Clarification & Deduplicated Pre-Sonar Date-Grouped Sensitivity
+
+**Labeling clarification:** In `S299R`, `ExposureType == 'BP'` is a row-level recording category that also recurs **after** a tag's first active sonar exposure (`CAS`/`HPS`/`MPS`), and the table contains repeated `(ind, sfromtot)` entries (e.g., `sw16_134b` at `7955.6 s`). The frozen scores above are therefore reported as all-`BP` row summaries. 
+
+**Deduplicated pre-sonar sensitivity (one row per `(ind, sfromtot)` strictly before each tag's first `CAS`/`HPS`/`MPS`, with same-day tags grouped by deployment date `ind[:-1]`):** `3622` distinct trains across `15` tags (`tag mean = -0.0718`) and `12` deployment dates: **`-0.0947`** (`4/12` positive dates, exact two-sided sign-flip `p = 0.0786`).
+
 ## Reproduction
 
 ```bash
