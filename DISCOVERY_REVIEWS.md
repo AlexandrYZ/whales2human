@@ -7220,3 +7220,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4088](https://github.com/DenisSergeevitch/whales2human/pull/4088) · No discovery changed and the progress bar is unchanged. [T-4088 · Post-peak vs. pre-peak listed click count per deep >120 s segment in S429C](theories/failed/s429c-ascent-vs-descent-click-count.md): `NOT_SUPPORTED` (`P1` `-0.2544`, `p = 0.0001`, `94` tags; stdlib `check.py` max diff `5.551e-17`). Reused `S429C`; Stage 3, zero listener claim.
+2026-12-27 · @kviz781 · [#4089](https://github.com/DenisSergeevitch/whales2human/pull/4089) · No discovery changed and the progress bar is unchanged. [T-4089 · Within-segment click-pace spread IQR(ln ICI) vs. deepest listed click depth in S429C](theories/current/s429c-segment-ici-iqr-vs-max-depth.md): `SUPPORTED` (`P1` `+0.2276`, `p = 0.0001`, `70` tags; stdlib `check.py` max diff `5.551e-17`). Reused `S429C`; Stage 3, zero listener claim.
+

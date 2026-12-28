@@ -66381,3 +66381,15 @@ python3 -I experiments/s429c-ascent-vs-descent-click-count/check.py --data-dir "
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.2544`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
+### T-4089 · Within-segment click-pace spread IQR(ln ICI) vs. deepest listed click depth in S429C
+
+[Result](../theories/current/s429c-segment-ici-iqr-vs-max-depth.md) · [plan](s429c-segment-ici-iqr-vs-max-depth/plan.md) · [scorer](s429c-segment-ici-iqr-vs-max-depth/score.py) · [independent stdlib check](s429c-segment-ici-iqr-vs-max-depth/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-segment-ici-iqr-vs-max-depth/score.py --self-test
+python3 -I experiments/s429c-segment-ici-iqr-vs-max-depth/score.py --data-dir "$D" --json-out "$D/t4089.json"
+python3 -I experiments/s429c-segment-ici-iqr-vs-max-depth/check.py --data-dir "$D" --score-json "$D/t4089.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.2276`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
+
