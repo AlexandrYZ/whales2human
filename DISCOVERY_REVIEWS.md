@@ -7380,3 +7380,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4078](https://github.com/DenisSergeevitch/whales2human/pull/4078) · No discovery changed and the progress bar is unchanged. [T-4078 · Short-timescale lag-1 autocorrelation of click IPI in chronological focal-labeled (`Focal == 1`; caller identity open) S19A sequences](theories/current/s19a-coda-ipi-lag1-autocorr.md): `SUPPORTED` (`P1` `+0.5567`, `p_day = 0.00050`, `13` days; stdlib `check.py` max diff `1.110e-16`). Reused `S19A`/`S01`; Stage 2, zero listener claim.
+2026-12-27 · @kviz781 · [#4080](https://github.com/DenisSergeevitch/whales2human/pull/4080) · No discovery changed and the progress bar is unchanged. [T-4080 · Edge concentration of the longest interval in regular (even) codas across three oceans](theories/failed/cross-ocean-coda-max-ici-position.md): `NOT_SUPPORTED` (S02: +0.2137 (p=0.0001), S782M: +0.3750 (p=0.5000), S01: +0.1289 (p=0.0001); stdlib `check.py` max diff `2.776e-17`). Reused `S02`/`S782M`/`S01`/`S19A`; Stage 2, zero listener claim.
+
