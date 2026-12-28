@@ -12,7 +12,7 @@ BASE=281.
 C=1500.
 
 
-def find(gaps,angles,mode):
+def find(gaps,angles,mode,bounded=False,ear=0):
     # Axis from the first emission point (0,0,0) to the second (s,0,0).
     # At each sensor the data fix the two distances up to (s,d).
     # d is the signed time between the emissions times c.
@@ -26,21 +26,28 @@ def find(gaps,angles,mode):
         length=np.geomspace(1.,20000.,880)
         # Prefer a strictly earlier arrival with scope for a real reaction.
         delay=np.r_[-np.arange(14.95,0.,-.1),np.arange(0.,15.01,.10)]
+        if ear:
+            delay=np.linspace(0.,14.99+ear/1.5,256)
         d=mode*(length-delay[:,None]*1.5)
     ok=np.ones_like(d,dtype=bool)
     legs=[]
+    quality=np.full_like(d,np.inf)
     for t,g in zip(theta,offsets,strict=True):
         difference=d-g
         ok &= abs(difference)<length
         pq=np.maximum(0.,(length**2-difference**2)/(4*np.sin(t/2)**2))
         total=np.sqrt(difference**2+4*pq)
+        quality=np.minimum(quality,(total-abs(difference))/2)
+        if bounded:
+            ok &= ((total+abs(difference))/2<=4999.99) & (length > 20)
         x=(length**2+difference*total)/(2*length)
         legs.append((x,pq*np.sin(t)/length))
     (a,b),(x,y)=legs
     ok &= ((a-x)**2+(b-y)**2<BASE**2)&((a-x)**2+(b+y)**2>BASE**2)
     if not ok.any():
         return None
-    j,k=np.unravel_index(ok.argmax(),ok.shape)
+    winner=np.argmax(np.where(ok,quality,-1)) if bounded else ok.argmax()
+    j,k=np.unravel_index(winner,ok.shape)
     lens=float(length[k])
     delta=float(d[j,k])
     m,n,r,s=map(float,(a[j,k],x[j,k],b[j,k],y[j,k]))
@@ -55,7 +62,10 @@ def find(gaps,angles,mode):
     if mode=='far':
         assert lens-abs(delta)>20.3+.015*C
     else:
-        assert abs(lens-mode*delta)<=.015*C+1e-6
+        assert abs(lens-mode*delta)<=.015*C+ear+1e-6
+        if ear:
+            w["ear_toward"]=min(ear,max(0.,lens-mode*delta-0.01499*C))
+            assert abs(lens-w["ear_toward"]-mode*delta)<.015*C
     return w
 
 
