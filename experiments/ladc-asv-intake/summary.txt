@@ -1,0 +1,46 @@
+zip asv2015 a7d521302c818f3fd8ddbb8161e76fbfc7681b545f09408506210670797011b5
+zip asv2017 e88a7b29f069b47d82272c648e3b04d9977b91c0c175ae5fc9c74ef70a6616a5
+zip vis2015 9f6dd7584a96a6b673f194a8f0d42023787fc43a8dcd76d3112bb93dd2304453
+zip vis2017 b2a5d733140699f1195c7c5feab3c06435aa3c04cb28527e3daac14ece325cad
+asv2015 wav files 1450
+asv2015 CE files 151 bytes 242033133636 hours_if_stereo 33.62 hours_if_mono 67.23 tiny_under_100000 0
+asv2015 CE 2015-06-24 13
+asv2015 CE 2015-06-25 51
+asv2015 CE 2015-06-26 52
+asv2015 CE 2015-06-27 35
+asv2015 CW files 1299 bytes 1137531901892 hours_if_stereo 157.99 hours_if_mono 315.98 tiny_under_100000 0
+asv2015 CW 2015-06-24 68
+asv2015 CW 2015-06-25 238
+asv2015 CW 2015-06-26 210
+asv2015 CW 2015-06-27 173
+asv2015 CW 2015-06-28 170
+asv2015 CW 2015-06-29 169
+asv2015 CW 2015-06-30 168
+asv2015 CW 2015-07-01 103
+asv2017 wav files 941
+asv2017 CW files 941 bytes 1214969887408 hours_if_stereo 168.75 hours_if_mono 337.49 tiny_under_100000 1
+asv2017 CW 2017-06-09 59
+asv2017 CW 2017-06-10 125
+asv2017 CW 2017-06-11 126
+asv2017 CW 2017-06-12 130
+asv2017 CW 2017-06-13 134
+asv2017 CW 2017-06-14 143
+asv2017 CW 2017-06-15 123
+asv2017 CW 2017-06-16 101
+vis2015 encounters 7 sperm_whale 4 sperm_with_fluke_out_dive 1 sperm_cue_vocal_or_hydrophone 1
+vis2015 species AS 1
+vis2015 species SP 4
+vis2015 species UD 1
+vis2015 species Unid 1
+vis2015 sperm_whale 2015-06-25 1
+vis2015 sperm_whale 2015-06-27 3
+vis2017 encounters 28 sperm_whale 12 sperm_with_fluke_out_dive 7 sperm_cue_vocal_or_hydrophone 0
+vis2017 species PD 2
+vis2017 species PD/BND 1
+vis2017 species SF 2
+vis2017 species SP 12
+vis2017 species UD 7
+vis2017 species UW 4
+vis2017 sperm_whale 2017-06-09 6
+vis2017 sperm_whale 2017-06-12 4
+vis2017 sperm_whale 2017-06-16 2
