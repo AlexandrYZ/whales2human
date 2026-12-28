@@ -41,7 +41,24 @@ On tags, just 63 distinct calls supplied the 78 sham entries. Omitting 24 April 
 | Tags | 74 | 22 | 27 | 13 | 6 days |
 | Birth | 264 | 90 | 95 | 47 | 1 encounter |
 
-Removing 26 March 2015 leaves seven pairs on five dates: even unanimous signs could not give a two-sided tail below 0.0625. [Every omission](rehearsal.txt). The primary S62R transfer requires at least 20 pairs over seven documented dates. The 33 [remote sheets](https://drive.google.com/drive/folders/1NJU28rnhKiCd9mpvk9QwfXN3_TN_geH9) were not available locally: **not scored, eligibility unknown**. [#3276](../../theories/failed/overlap-split.md) counts different pairs, after different audio filters. An anonymous remote-clock contrast cannot identify a listener even on a pass. A behavioral test needs new synchronized encounters, localized sources, verified arrivals, and independent annotation of missed clicks.
+Removing 26 March 2015 leaves seven pairs on five dates: even unanimous signs could not give a two-sided tail below 0.0625. [Every omission](rehearsal.txt).
+
+### S62R transfer: one pair on a documented date
+
+**Stop at counts, as planned.** The contributor provided the original [Haifa annotations](https://drive.google.com/drive/folders/1NJU28rnhKiCd9mpvk9QwfXN3_TN_geH9). All 33 XLS files matched the pinned SHA-256 values before parsing. This is a new analysis here, not unused recordings: [#3276](../../theories/failed/overlap-split.md) used other overlap definitions on these files. The local plan `8b6fb3f76` and counter `c105d9f2a` were unchanged. Of 1,184 rows with 6,221 marks, 1,099 survived the primary duplicate screen. The sheets do not certify who called or heard whom. We use [documented dates](../reply-profile-plan.md) for 13 files spanning nine dates, not a date guessed from each file name.
+
+For a five-click row B, the incoming row A must start between clicks 2 and 3 or between 3 and 4. Each comparison requires two separate episodes, one of each kind. Swapping the entire incoming patterns must move the occupied gap on both B rows, keep the incoming pattern in its original gap number and pass the same timing, collision and copy checks. No pairing across recordings.
+
+| Primary screen | Files | Entries in gaps 2 / 3 | Within-file ceiling | Opposite-slot combinations | Within 120 s | Feasible disjoint pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| Documented dates only | 13 | 12 / 1 | 1 | 10 | 8 | **1** |
+| All files, including those without dates | 33 | 36 / 13 | 11 | 49 | 36 | **4** |
+
+There are 49 eligible **episodes** across all files. The 49 candidate **combinations** is a coincidentally equal number: combinations reuse episodes. Only `CETI22-027`, 9 July 2022, contributes a dated pair; omit it and none remain. `CETI23-203`, `CETI23-222` and `CETI23-223` contribute one each without verified dates. All four pairs occupy just two descriptive file blocks, not two proven independent encounters. Removing only exact within-file copies kept 1,106 rows and gave the same counts. The requirement was 20 disjoint pairs on at least seven documented dates. No gap contrast, direction or p-value was computed. The best-tail column in [remote.txt](remote.txt) is a mathematical lower bound, not an observed p-value.
+
+**Why more dates for these same files would not suffice.** For the 49 retained episodes, summing the smaller slot count per file gives at most 11 disjoint pairs *before* proximity and swap checks. Even allowing cross-file pairing would give at most 13, because every pair consumes a gap-3 entry. Conversely, with current date evidence and even the raw rows, ignoring all filters except the five-click target, distinct rows and the incoming slot, only two dated files on two days (`CETI22-027`, `CETI23-225`) contain both kinds. These are [post hoc design bounds](remote-bound.md), not relaxed tests. The missing evidence is more separately timed overlaps of both kinds on additional known days. For a listener claim they must also identify independent sources and arrivals.
+
+[Second count](remote-check.txt): the same analyst read first sheets by column instead of row with the same XLS library, compared every mark and retained locator, rebuilt eligibility from the entrant, compared edge keys and checked per-file maxima by exhaustive subsets. Agreement is a software check, not replication. No audio or worksheet is bundled.
 
 ## Reproduce
 
@@ -55,8 +72,10 @@ python3 -I -B audit.py rehearsal "$RETAG" "$BIRTH"   # rehearsal.txt
 python3 -I -B scatter.py "$RETAG" "$BIRTH"           # scatter.txt
 python3 -I -B weights.py "$RETAG" "$BIRTH"           # weights.txt
 python3 -I -B recount.py "$RETAG" "$BIRTH"           # recount.txt
-# Only with the original 33 files; keep output private if the gate passes:
-python3 -I -B audit.py remote "$HAIFA_ZIP_OR_DIRECTORY"
+# S62R only: Python and xlrd, plus the zip containing the 33 original XLS files.
+python3 -I -B test_remote_check.py
+python3 -I -B audit.py remote "$HAIFA_ZIP"        # remote.txt
+python3 -I -B remote_check.py "$HAIFA_ZIP"        # remote-check.txt
 ```
 
 `RETAG` is the DSWP retagged CSV from Assayag, Gero, Paradise and Diamant ([S19A](../../SOURCES.md#s19a-retagged-deployment)); `BIRTH` is the **first supplementary XLSX**, not CSV, from Aluma et al., Project CETI, DSWP and Haifa ([S05](../../SOURCES.md#s05-birth-encounter), 8 July 2023). Exact hashes in [entry.py](../foreign-click/entry.py), reused unchanged, and [paired-opening.sha256](../paired-opening.sha256) for [S62R](../../SOURCES.md#s62r-remote-codas). [T-3074](../../tools/coda-pairs.md) supplies cross-view links. See the source ledger for credits, licenses and limitations; link only. `--detail` after the two scatter inputs prints private row diagnostics; indices are those of the parent reader. No manual case selection.
