@@ -4,6 +4,8 @@
 
 28 December 2026 · @ormeilu with OpenAI Codex · exploratory methods audit · [first plan](https://github.com/ormeilu/whales2human/blob/1843dab05f5f63b4b8d36106879f0b7992a96967/experiments/depth-followup/plan.md) · [range pins, timing and later sensitivity](plan.md) · [movement guide](../../theories/current/listener-summary.md) · [chance guide](../../theories/current/chance-summary.md)
 
+[#4297](https://github.com/DenisSergeevitch/whales2human/pull/4297) · The plan and implementation details were committed locally before scoring. The draft followed the calculations and independent recount. Complete follow-up among matched windows cannot rule out selection bias.
+
 ## Why a missing control matters
 
 [T-2691](../../theories/current/known-caller-dive.md) asks if a known caller's coda predicts fewer sustained dives by a listener over the next 120 seconds. [T-3695](../arrival-budget/plan.md) simulated a simpler version. At matched rests it predicts .5r after a coda and r at a quiet control, against .75r for both. The risk scale r reflects prior movement and companion activity. We ask how well these fixed predictions would score on **all issued pairs**, even if tracking failed on one side.
