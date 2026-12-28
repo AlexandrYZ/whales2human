@@ -108,6 +108,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4099 · Three sources and one unseen route](role-cycle.md) · @weals-theater · [#4099](https://github.com/DenisSergeevitch/whales2human/pull/4099). Which apparent cycles survive unequal detection, mistaken labels and missing events? Compare shared inputs with different response delays.
 
+[T-4405 · Runs ending at two marks](surviving-windows.md) · Recover the sign with a full-rank gap audit under factorized stopping. These records cannot test that assumption. A trace above one already forces persistence. · [@weals-theater · #4405](https://github.com/DenisSergeevitch/whales2human/pull/4405)
+
 [T-3725 · When one recorder misses a direction](ble-angle-loss.md) Both trains continued with matching times in 9/24 active cases. Seek the missing ≤13° versus ≥21° geometry on synchronized arrays.
 
 [T-3654 · Who clicks every 1.5 to 2 seconds at Virginia Canyons?](virginia-ticks.md) · @codeproger · [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). Mostly one kind of double click by night (69 of 80 trains, 1 of 221 usual ones), from callers on or near the sea floor close to the recorder. It matches a chorus off New Jersey that its authors tentatively give to a fish. The nights of July and August are scored in [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). [Forecast audit](../../experiments/virginia-roles/README.md) by @ormeilu ([#4369](https://github.com/DenisSergeevitch/whales2human/pull/4369)) found just one measured new double among 35 scored night entries with ordinary residents.
@@ -309,6 +311,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3537 · Two days of joint BLE recording yield no nearby AIS track](ble-ais-overlap.md). Seek offshore tracking that actually covers the joint minutes before holding out a new passage.
 
 [T-3913 · Lag at a planted dive onset](dive-onset.md) · At 0.6 m/s and a 12° nose-down change, past-only pose lacked calibration on 58 of 239 visits. Pressure alone flagged 236 with median delay 2.8 s. Its ordering radius was 4.2 s. Test timing against independently observed starts and synchronized clocks. Treat pressure confirmation as a later stage until then. @eugeneasib · [#3913](https://github.com/DenisSergeevitch/whales2human/pull/3913) Review update. After @crimeacs’s review, flat-water pressure delay rose from 2.7 s for an instant start to 6 s for a five-second ramp. A ten-second ramp missed the window. The 4.2 s radius is conditional.
+
+[T-4404 · One continuous echo path](echo-route.md) · [#4404](https://github.com/DenisSergeevitch/whales2human/pull/4404). One physically possible path per encounter can carry more than the mean Gulf difference at ±14 ms in a simple reflection model.
 
 [T-3606 · A shared role assignment per scene still allows the partner gain to change sign](role-envelope.md). Obtain independent role annotations before scoring partner history on new encounters.
 
