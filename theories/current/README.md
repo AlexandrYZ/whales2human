@@ -69,6 +69,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3806 · Which marked hunting direction changes after a slow-click bout?](slow-angular-paired-response.md) · @hey-dmitri · [#3806](https://github.com/DenisSergeevitch/whales2human/pull/3806) · Eight matched pairs on seven weeks; five tests inconclusive. The later clear-bout design has at most 16 prefix-compatible recordings. Seek fresh verified receivers.
 
 [T-4103 · Can two close clicks come from one source?](ray-direction.md) · @weals-theater · [#4103](https://github.com/DenisSergeevitch/whales2human/pull/4103). Which apparent exchanges can a single source and missed paths explain at all four buoys?
+[T-4120 · Selection among constructed mergers](selective-merges.md) · @weals-theater · [#4120](https://github.com/DenisSergeevitch/whales2human/pull/4120). Which marked sevens come from a single source? Check complete lengths before comparing repeated endings.
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
 
 [T-4097 · Which voices should we verify?](role-audit.md) · @astandrik · [#4097](https://github.com/DenisSergeevitch/whales2human/pull/4097). [T-3814](../failed/return-horizon.md) already flagged a clip with zero forecasts. [Which pairs of changes matter](role-audit.md#which-role-changes-count) depends on the timing assumptions.
