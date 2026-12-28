@@ -67125,3 +67125,5 @@ python3 -I experiments/s429c-bottom-regular-ici-vs-duration/check.py --data-dir 
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0827`, `p = 0.0760`), and `CHECK_PASS max_diff=2.776e-17`.
 
+
+[T-4476 · Do two whales start codas together on the Dominica codas table?](../theories/current/synchronous-whale-responses.md) · @stghoul with OpenCode · [#4476](https://github.com/DenisSergeevitch/whales2human/pull/4476) · [Programs](join-starts-s01/README.md) · [Expected output](join-starts-s01/expected-output.txt). Standard-library recount of [S01](../SOURCES.md#s01-dominica-dialogues) as a check of [T-1408](../theories/current/joining-summary.md): 79 of 316 label pairs under 100 ms; two nulls bracket the excess (34.6 mean from a 5–30 s shift of one whale, 54.5 from a uniform-within-2 s-bin shuffle preserving busy periods); removing the 25 pairs that share a click within 0.2 ms (the [T-2524](../theories/current/second-voice.md) fault) leaves 54, inside the bin-null range 44–65. @sergey-nechaev's chance.py run verbatim reproduces his numbers exactly.
