@@ -4,6 +4,7 @@
 
 The D numbers are local row keys. Each heading links to the full report.
 The inputs apply to the selected result. Grouping and next checks are recommendations.
+The [review correction](README.md#the-ship-calibration-in-d47) adds one input to D47.
 
 ## D01 · [Closing slowdown](../../discoveries/closing.md)
 
@@ -423,9 +424,9 @@ At two receivers the planned comparison with tidal direction gave an average off
 
 At the Gulf entrance the three corrected compass discrepancies were 15, 49 and 21 degrees.
 
-- **Inputs** [S-AEON](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/SOURCES.md#L12264) · [S-GOMOFS](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/SOURCES.md#L11032) · [Summary](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/README.md#L112) · [Use log](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/SOURCES.md#L3243)
+- **Inputs** [S-AEON](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/SOURCES.md#L12264) · [S-GOMOFS](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/SOURCES.md#L11032) · [S3356A](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/SOURCES.md#L14672) · [Summary](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/README.md#L112) · [Use log](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/SOURCES.md#L3243)
 - **Grouping** Keep each ship calibration with its acoustic series and tide fit.
-- **Caution** This comparison reuses the ships and recordings of D46. Inside the Gulf, currents remain a plausible explanation.
+- **Caution** Added S3356A after review. The [same ships](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/discoveries/gulf-water.md#L25) provided north for both D46 and D47. Both use the same recordings. Inside the Gulf, currents remain a plausible explanation.
 - **Next check** Use independently surveyed headings and current profiles on new deployments.
 
 ## D48 · [Forecasting depth](../../discoveries/neighbour-forecast.md)

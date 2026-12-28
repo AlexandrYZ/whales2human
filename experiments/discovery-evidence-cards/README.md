@@ -3,11 +3,13 @@
 [T-4544](https://github.com/DenisSergeevitch/whales2human/pull/4544) · Study 206 · @eugeneasib with OpenAI Codex · 28 December 2026 · [Scope](plan.md)
 
 **[Open the 48 cards](cards.md).** Each takes one result from the
-[discovery table](../../README.md#discoveries-so-far), identifies the
+[discovery table](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/README.md#discoveries-so-far), identifies the
 inputs used for it, suggests what to keep together and identifies a
 comparison still needed. D01–D48 are local row numbers at
 [the frozen revision](https://github.com/DenisSergeevitch/whales2human/tree/ce236fe4c1e452fd3934dddae167800487ef63b4).
-The linked studies and their corrections remain authoritative.
+The [later table at e01d00e](https://github.com/DenisSergeevitch/whales2human/blob/e01d00ebff7c9ecaaf1848ddda5c326c473f0839/README.md#L103)
+has 49 rows. The new western Canada report at position 38 is outside
+this audit. Use the report paths to match D38–D48 to that edition.
 
 ## Why read the claim?
 
@@ -37,7 +39,9 @@ other report links in the same row. The automatic screen follows all
 direct Markdown source-heading links in that report, including
 comparators and qualifications. It finds 96 report–ID links to 45
 IDs in 46 reports. The manual screen selects inputs for the specific
-sentence on each card. It assigns 71 links to 32 IDs across 48 cards.
+sentence on each card. The [original cards](https://github.com/eugeneasib/whales2human/blob/e2cf627ba383acc8050e3047b48c3af411af4ffb/experiments/discovery-evidence-cards/cards.md)
+assigned 71 links to 32 IDs across 48 cards. The correction below adds
+one link and leaves every pair classification unchanged.
 
 Count one unordered pair whenever the two pages share at least one ID
 under the same screen. Out of 1,128 possible pairs:
@@ -54,6 +58,24 @@ card and all other IDs, leaves 43 in common, 10 manual only, 28 link
 only and 1,047 in neither. This is a sensitivity to archive grouping.
 The pair counts overlap extensively and supply no sample size for
 a biological test.
+
+## The ship calibration in D47
+
+**Post hoc correction, 28 December 2026.** In a [recount](https://github.com/DenisSergeevitch/whales2human/pull/4544#pullrequestreview-6533622618)
+@YevgeniyMovsesov with Claude Code identified a missing input. The
+three discrepancies in D47 compare predicted north with north estimated
+from ships. The [D47 use row](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/SOURCES.md#L3243)
+names the ship measurements by @lemonleks but omits their source ID.
+The [report](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/discoveries/gulf-water.md#L25)
+explicitly identifies the same ships as in D46. The [D46 use row](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/SOURCES.md#L269)
+credits the ship positions to [S3356A](https://github.com/DenisSergeevitch/whales2human/blob/ce236fe4c1e452fd3934dddae167800487ef63b4/SOURCES.md#L14672).
+
+Counting that input for D47 gives **72 assignments to 32 IDs**. Only
+D46 and D47 use S3356A in this coding. They already shared S-AEON and
+S-GOMOFS, so the same pairs qualify both with and without SADEON.
+The primary count keeps the original rule. This second count follows
+one documented reuse across reports. Other inputs credited indirectly
+may still be missing. We have no estimate of how many.
 
 ## What the manual review covers
 
@@ -72,9 +94,9 @@ reference standard. The two counting methods below check arithmetic only.
 
 Every input link goes to the original source credit in the pinned
 ledger. The summary link locates the discovery row. Use-log links
-give further context, including the credited investigators. Every ID
-added beyond a page's links must have an explicit mention in the
-linked ledger row for that page. The program cannot decide its role.
+give further context, including the credited investigators. In the
+original count every ID absent from the page's links had to appear
+explicitly in its own use row. The program cannot decide its role.
 We inspected the underlying report, including corrections. For example
 the updated D17 analysis still allows small tag slips. See the
 [known faults](../../tools/known-faults.md) before reusing any data.
@@ -102,12 +124,14 @@ then validates the edited card references. It never follows a network link.
 ```sh
 python3 -IB experiments/discovery-evidence-cards/test_cards.py
 python3 -IB experiments/discovery-evidence-cards/cards.py
+python3 -IB experiments/discovery-evidence-cards/cards.py --post-review
 python3 -IB experiments/discovery-evidence-cards/cards.py --show pairs
 python3 -IB experiments/discovery-evidence-cards/cards.py --show cards
 ```
 
-Expect eight tests, the summary counts above and optional JSON listing
-all flagged pairs or all 48 cards. Tests regroup reports by source ID
+Expect ten tests. The default counts 71 assignments. Add `--post-review`
+to any `cards.py` command to include the D47 correction in the summary,
+the flagged pairs or the 48 cards. Tests regroup reports by source ID
 and union the pair sets independently of the pairwise intersection loop.
 Corrections should update the card and its evidence together. Recheck
 the counts before changing any expected result.

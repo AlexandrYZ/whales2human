@@ -51,6 +51,30 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual([(r["a"], r["b"], r["linked"], r["selected"]) for r in rows],
                          [("D19", "D31", ["S06"], ["S19A"])])
 
+    def test_ship_calibration_after_review(self):
+        revised = api["checked_cards"](self.text, *self.snapshot, post_review=True)
+        self.assertEqual([k for k in revised if revised[k] != self.cards[k]], ["D47"])
+        self.assertEqual(self.cards["D47"]["selected"], ["S-AEON", "S-GOMOFS"])
+        self.assertEqual(revised["D47"]["selected"], ["S-AEON", "S-GOMOFS", "S3356A"])
+        result = api["audit"](revised)
+        m = result["metrics"]["selected"]
+        self.assertEqual((m["distinct"], m["assignments"], m["counts"]["S3356A"]), (32, 72, 2))
+        self.assertEqual(result["omitted_id"], "SADEON")
+        for skip, field in [(None, "pairs"), ("SADEON", "without_dominant_id")]:
+            self.assertEqual(result[field], api["compare"](self.cards, skip)["counts"])
+            for key in ("linked", "selected"):
+                self.assertEqual(inverse(revised, key, skip), inverse(self.cards, key, skip))
+
+    def test_ship_input_needs_cross_report_evidence(self):
+        paths, ledger, reports = self.snapshot
+        path = "discoveries/gulf-water.md"
+        broken = {**reports, path: reports[path].replace("The ships are the same in both", "")}
+        with self.assertRaisesRegex(ValueError, "D47"):
+            api["checked_cards"](self.text, paths, ledger, broken, post_review=True)
+        no_credit = [s.replace("[S3356A]", "ships") for s in ledger]
+        with self.assertRaisesRegex(ValueError, "D46"):
+            api["checked_cards"](self.text, paths, no_credit, reports, post_review=True)
+
     def test_source_role(self):
         self.assertEqual(self.cards["D13"]["linked"], ["S397G"])
         self.assertEqual(self.cards["D13"]["selected"], ["SRHGOM"])

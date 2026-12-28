@@ -58,7 +58,7 @@ def source_links(ledger):
     return slugs
 
 
-def checked_cards(content, paths, ledger, reports):
+def checked_cards(content, paths, ledger, reports, *, post_review=False):
     slugs = source_links(ledger)
     blocks = content.split("\n## ")[1:]
     require(len(blocks) == len(paths), "Missing or extra card")
@@ -92,8 +92,20 @@ def checked_cards(content, paths, ledger, reports):
         require(selected, f"No selected data for {key}")
         linked = {slugs.get(unquote(x)) for x in REF.findall(reports[path])}
         require(None not in linked, f"Unresolved source anchor for {key}")
+        if key == "D47":
+            # The report identifies D46's ships. Only D46's use row names the ID.
+            require(path == "discoveries/gulf-water.md"
+                    and out["D46"]["report"] == "discoveries/whales-with-the-tide.md"
+                    and "S3356A" in out["D46"]["selected"] and "S3356A" in selected
+                    and work and "Three norths from passing ships" in work[4]
+                    and "The ships are the same in both" in reports[path]
+                    and "/pull/3356)" in reports[path], "Missing D47 ship evidence")
+            # Apply the original same-page rule to every other input in both runs.
+            selected.remove("S3356A")
         for source in selected - linked:
             require(work and f"[{source}]" in work[4], f"Missing use-log evidence for {key} {source}")
+        if key == "D47" and post_review:
+            selected.add("S3356A")
         out[key] = dict(report=path, claim=lines[1], grouping=fields["Grouping"],
                         caution=fields["Caution"], next_check=fields["Next check"],
                         selected=sorted(selected), linked=sorted(linked))
@@ -131,11 +143,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, help="Directory containing the pinned versions instead of Git")
     parser.add_argument("--show", choices=["summary", "cards", "pairs"], default="summary")
+    parser.add_argument("--post-review", action="store_true",
+                        help="Include the ship calibration S3356A for D47, added after review")
     args = parser.parse_args()
     try:
-        cards = checked_cards(CARDS.read_text(encoding="utf-8"), *snapshot(args.snapshot))
+        cards = checked_cards(CARDS.read_text(encoding="utf-8"), *snapshot(args.snapshot),
+                              post_review=args.post_review)
         result = {"cards": lambda: cards, "summary": lambda: audit(cards),
                   "pairs": lambda: compare(cards)["pairs"]}[args.show]()
+        if args.show == "summary":
+            result["input_rule"] = "D47 ship calibration included" if args.post_review else "original"
         print(json.dumps(result, indent=2, sort_keys=True, ensure_ascii=False))
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
