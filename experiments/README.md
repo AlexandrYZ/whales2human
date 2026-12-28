@@ -2107,6 +2107,8 @@ Expect `P1 | tags=105 dives=501 | d_tag=+0.0756 (pos=69/105) p_tag=0.0001`, equa
 
 [Reproduction and credits](ble-earlier-bearings/README.md) · [Plan](ble-earlier-bearings/plan.md). Historical north with dated tilt gave median file errors of 4.64° and 4.81° on 27 and 28 October. The dated tilt did not beat the other tilt on both dates.
 
+**T-3866 · Later Adriatic species labels** · @eugeneasib · [#3866](https://github.com/DenisSergeevitch/whales2human/pull/3866) · Mean recall rose from 40% to 92.5% on 21 decisions. All 111 eligible sperm whale runs belonged to one group, so its omission removes that class. Adding level yielded 42.5%. [Report and replay](adriatic-transfer/README.md) · [Plan](adriatic-transfer/plan.md) · [Output](adriatic-transfer/result.txt). Review update. On 28 December we recovered the original 206694 SHA-256 and all 25/35/21 zero-based column lists. The replay matched result.txt byte for byte, including all feature hashes and the single test group.
+
 ## T-3299 · Which original links survive redetection, regrouping and partner selection?
 
 [Plan](ble-link-crosswalk/plan.md) · [Replay](ble-link-crosswalk/README.md) · [Result](../theories/current/ble-link-crosswalk.md)

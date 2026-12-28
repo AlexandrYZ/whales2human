@@ -311,6 +311,8 @@
 
 2026-12-27 · [#3932](https://github.com/DenisSergeevitch/whales2human/pull/3932) · @SeiOkami with Codex · No discovery changed. [T-3932](theories/failed/heard-gains-vertical-drift.md) found no forecast gain from newly audible neighbours on eight reused Blainville's beaked whale dates. Planned calibration recovered a 10 m effect in 56% of trials.
 
+2026-12-27 · @eugeneasib · [#3866](https://github.com/DenisSergeevitch/whales2human/pull/3866) · No discovery changed. T-3866 · [Later Adriatic species labels](theories/current/adriatic-transfer.md) · The day interval is unidentified. Manual labels already used timing and spectral evidence. This one-station result cannot establish independent species accuracy. No progress check changed. Review update. On 28 December we recovered the original 206694 SHA-256 and all 25/35/21 zero-based column lists. The replay matched result.txt byte for byte, including all feature hashes and the single test group.
+
 2026-12-27 · [#3933](https://github.com/DenisSergeevitch/whales2human/pull/3933) · @SeiOkami with Codex · No discovery changed. [Course audit](experiments/recheck-s2746d-neighbour-slap-course-deflection/README.md) found zero matched cases among ten eligible cue windows. Duplicate calibration had both controls on five bins over two dates, below the registered minimum. The response remains unresolved.
 
 2026-12-27 · [#3934](https://github.com/DenisSergeevitch/whales2human/pull/3934) · @SeiOkami with Codex · No discovery changed. The [staggered LOS comparison](experiments/recheck-narwhal-staggered-visibility-lead/README.md) found +9.03 versus +2.35 points across 13 reused onsets in six periods. Sparse clock matches and geometric LOS limit interpretation.
