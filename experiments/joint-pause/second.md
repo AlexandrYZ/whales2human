@@ -34,6 +34,17 @@ most 0.25 seconds. Each BUZZ overlap must exceed one microsecond.
 We keep every positive finite interval with a finite start and that
 exact label. Consecutive buzzes count for coverage.
 
+## The two tags separately
+
+Following the [review](https://github.com/DenisSergeevitch/whales2human/pull/4100#pullrequestreview-6529778422)
+we counted each tag separately in clock-table order. At zero shift
+the first tag has BUZZ overlap on 28 of 29 windows with a rapid triple
+and 0 of 18 without. The second has 19 of 19 and 3 of 28. At −0.25 s
+the first 0 of 18 becomes 1 of 18. No other cell changes at either
+shift. These are two views of the same encounter. To reproduce with
+the inputs below, run `python3 -IB experiments/joint-pause/per_tag.py "$OSF" "$CLALL"`.
+The output order is tag, triple absent/present, BUZZ absent/present.
+
 ## Could pooling the two tags explain the difference?
 
 **No. The difference must hold within each tag.** This is a deduction

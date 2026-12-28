@@ -50,6 +50,21 @@ the 2019 encounter alone from the held scores reversed the sign.
 Refitting without it gave −0.042 per thousand, with four returns in
 just eight paired gaps. The two operations ask different questions.
 
+## How often could this threshold be met?
+
+In a [conditional calculation after review](../../experiments/joint-pause/threshold.md),
+55 joint gaps contribute only 1.77% of the score's weight. Even
+if the proposed update were correct, redrawing returns independently
+at those fitted probabilities gives an average gain of +0.134 per
+1,000. About 0.072% clear +1 per 1,000. The full rule cannot pass
+with these fixed opportunities because it requires 60 gaps.
+No estimate of power on unused recordings follows.
+
+The [plan's shared-train screen](../../experiments/joint-pause/plan.md)
+compares the first mark of one five-mark run with the first mark of
+the other. The 2.5 s limit applies to that difference between lists.
+The four corresponding gaps must each agree to within 2 ms.
+
 ## Why the outcome stays open
 
 The [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
