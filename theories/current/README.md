@@ -71,6 +71,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3571 · Removing shared audio changes the pooled sign of a two-back count forecast](older-coda.md). Check click sound against background while holding timing fixed.
 
+[T-3856 · Arrival order from earlier calls](arrival-order.md) · 72/101 orders resolved (49 earlier, 23 later), none reversed. A fixed clock resolved 87. With 2.5 s path allowance none resolved. Measure clock rate and direct propagation independently, then check held-out endings. @eugeneasib · [#3856](https://github.com/DenisSergeevitch/whales2human/pull/3856) Review update. The planned clock resolved 72/101. Adding remote duration to local onset resolved 101/101 at ±10 ms after selection for aligned clicks. This checks the clock conditional on matching. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3856#issuecomment-8121857015).
+
 [T-3570 · The spectral prefix beats pace across oceans but loses to a simple repeat rule](spectrum-export.md). Freeze both rules on fresh recordings and verify when each label becomes available.
 
 [T-3538 · All 3,939 EM710 survey records predate the release by nearly a week](survey-repeats.md). Check repeat swath coverage and resolution in EK80 before scoring any targets.
