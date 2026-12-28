@@ -60594,6 +60594,10 @@ python3 -I experiments/dolphin-buttons/after_reviews.py "$D/table.csv"         #
 
 `score.py` stops if the SHA-256 of the table differs. Expect `Q1 same block | 3.14 | 1.87 to 5.29`, `Q3 success against near miss | 2.02 | 1.23 to 3.34` and `VERDICT yes`. The second row of the score, `Q2 | 1.92`, is reported but its reading is withdrawn. Fixed seeds, no manual step.
 
+## Dolphin whistle-count transfer
+
+[T-2537](../theories/current/dolphin-whistle-count-transfer.md) - [#3949](https://github.com/DenisSergeevitch/whales2human/pull/3949) - [plan](recheck-dolphin-whistle-dose-transfer/plan.md) - [results and replay](recheck-dolphin-whistle-dose-transfer/README.md). Both directions had slightly greater loss with the count on close finishes. The female pair supplied one of three required dates with different positive counts.
+
 ## Dolphin whistle exposure
 
 [T-2537 follow-up](../theories/current/dolphin-buttons.md#does-less-time-explain-the-counts) · [#3038](https://github.com/DenisSergeevitch/whales2human/pull/3038) · [plan](recheck-dolphin-whistle-exposure/plan.md) · [scorer](recheck-dolphin-whistle-exposure/score.py) · [independent SQL and polynomial check](recheck-dolphin-whistle-exposure/check.py). Use Python 3.11 or newer and the unmodified [S2537K](../SOURCES.md#s2537k-dolphin-button-trials) CSV saved outside the repository.

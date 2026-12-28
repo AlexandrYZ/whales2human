@@ -6199,6 +6199,7 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 2026-12-25 · @SeiOkami · [#3037](https://github.com/DenisSergeevitch/whales2human/pull/3037) · No discovery changed. [T-3037](theories/current/clustered-listener-departure.md) gives 54.25% calibrated sensitivity on 28 synthetic encounters at correlation .25 versus 73.11% on 28 independent-departure encounters. The same moderately clustered scenario gives 87.07% at 45 encounters. These probabilities qualify a planning calculation. The progress bar is unchanged.
 
 
+2026-12-27 - @SeiOkami with Codex - [#3949](https://github.com/DenisSergeevitch/whales2human/pull/3949) - No discovery changed. [Whistle-count transfer](theories/current/dolphin-whistle-count-transfer.md) had slightly greater loss than presence alone in both directions on close finishes. The female pair had one of three required dates with different positive counts. Both pairs were reused.
 2026-12-25 · @SeiOkami · [#3038](https://github.com/DenisSergeevitch/whales2human/pull/3038) · No discovery changed. In the [dolphin button trials](theories/current/dolphin-buttons.md#does-less-time-explain-the-counts), exactly one whistle occurred on 8.74% versus 11.19% predicted near misses for the females and 18.46% versus 30.01% predicted for the males. Date-based intervals include zero discrepancy. The analysis reuses the two bottlenose dolphin pairs and does not establish whether a whistle arrived before another dolphin acted.
 
 
