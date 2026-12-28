@@ -76,7 +76,7 @@ If only *A* − *B′* fails, the page says that missing clicks may explain what
 
 With each word we say whether a slowing by 3% or by 1.5% is ruled out: whether the upper limit of *A* lies below what this count reads when all listeners slow down by so much, .017 and .009 ([below](#what-could-it-see)).
 
-**11. Without a vote:** how many listeners are lost after the calls and at the places without one. Calls with fast clicks and slower ones apart. The count without the encounter that weighs most. And a second way that needs no rows: in the 15 s before and the 15 s after we take the times between all clicks that make a pair by rule 4, are alike by .6 or more and at most 2.2 s apart (8 clicks and 10 pairs at least on each side). We sort their ln into bins of .005 from ln 0.3 to ln 2.7, each with its likeness less .6 as weight, smooth them (a bell of .02), take off the mean of the 81 bins around, and look for the shift of up to .3 at which the two sides fit best. Four more lines were added later, see [changes](#changes-before-the-score).
+**11. Without a vote:** how many listeners are lost after the calls and at the places without one. Calls with fast clicks and slower ones apart. The count without the encounter that weighs most. And a second way that needs no rows: in the 15 s before and the 15 s after we take the times between all clicks that make a pair by rule 4, are alike by .6 or more and at most 2.2 s apart (8 clicks and 10 pairs at least on each side). We sort their ln into bins of .005 from ln 0.3 to ln 2.7, each with its likeness less .6 as weight, smooth them (a bell of .02), take off the mean of the 81 bins around, and look for the shift of up to .3 at which the two sides fit best. Five more lines were added later, see [changes](#changes-before-the-score).
 
 **12. A second program,** [second.py](second.py), was written from this text and shares no code with [pace.py](pace.py). It starts from the same clicks. It finds the same 370 listeners, and at the places without a call the same 357 listeners and the same mean at 170 calls. It will count the calls too. If the two disagree, the page says so first. We have tried both programs on the whole count with stand-ins: behind every call we put the clicks before it once more, in mirrored order, and made them 3 dB fainter. All 1,084 listeners came out the same, and so did *x* and the three means. With the same clicks not made fainter 1,082 of the 1,084 did. At one call two rows of mirrored clicks are worth exactly the same there, each program takes the other one, and the next two listeners differ.
 
@@ -155,6 +155,11 @@ Where nobody called, the last one gives −0.4% (−1.8 to +1.1), so it can see 
 - rule 2 names the version of the click finder.
 
 The calls, the listeners and the rehearsal came out the same once more.
+
+*11:03 UTC.* No rule that decides the words has changed. In [#4386](https://github.com/DenisSergeevitch/whales2human/pull/4386) the maintainer pointed out that some of the chosen calls had never been looked at, and that a silence before a call may be claimed only where the sound was searched without a gap. We checked both here.
+
+- **104 of the 198 calls with a listener have never been looked at,** 103 of them in the training encounters of T-2886. The other 94 were shown as pictures without place and date, and kept (lists of [T-2886](../after-a-call/looks.csv) and of the [first](../gulf-mended/gulf-fast-start/looks.csv) and [second](../gulf-mended/gulf-fast-start/whole-looks.csv) round of T-2871). In these three lists 59 of 557 were struck out. So about eleven of the 104 may be no calls. A group of clicks that is no call tells the whales nothing, so such cases make a true slowing look smaller. A new line without a vote counts only the calls that somebody has looked at.
+- **The two minutes without a call before each of ours were searched.** The second round of T-2871 read every minute from an hour before the first call of an encounter to an hour after its last one, 5,275 stretches of four minutes, and none failed ([plan](../gulf-fast-start/plan-whole.md)). Its program misses calls, though. So it means: none that it found.
 
 ## When
 

@@ -390,6 +390,7 @@ def again():
     own = {(r["deployment"], r["call"]) for r in table("gulf-mended/after-a-call/listeners.csv") if r["what"] == "bout" and r["own_ms"]}; k = np.array([x[1:3] in own for x in keys]); tell(f"without the {k.sum()} calls at which T-2886 follows an echo line that is the caller's own", np.where(k, np.nan, a), np.where(k, np.nan, b), e)
     tell(f"encounters less than {STAY} h apart at one recorder taken as one", a, b, stays(keys)); tell(f"with the cut of T-3198: changes beyond +-{WIDE} left out, smaller ones in full", get("call", wide), get("none", wide), e)
     loud = lambda q: mean([r for r in q if r["listener"] != "" and not low(r)]); tell(f"listeners of {LOUD:g} dB or more only", get("call", loud), get("none", loud), e)
+    eye = {r["call"] for name in ("after-a-call/looks.csv", "gulf-mended/gulf-fast-start/looks.csv", "gulf-mended/gulf-fast-start/whole-looks.csv") for r in table(name) if r["eye"] == "call"}; k = np.array([x[2] in eye for x in keys]); tell(f"only the {k.sum()} calls that somebody has looked at and kept", np.where(k, a, np.nan), np.where(k, b, np.nan), e)
 
 
 if __name__ == "__main__":
