@@ -58455,9 +58455,9 @@ Expect `same file as in the plan`, then `near 0.332, far 0.126` with `VERDICT da
 
 ## T-3198 What does a hunting whale do after a coda
 
-[Page](../theories/current/coda-answer.md) · [plan](coda-answer/plan.md) · [rows](coda-answer/rows.csv) · [program](coda-answer/answer.py) · [list](coda-answer/rows.py) by @lemonleks · [inputs with SHA-256](coda-answer/inputs.csv) · [what it can find](coda-answer/gate.txt) and [more of it](coda-answer/more.txt) · [rehearsal](coda-answer/rehearsal.txt)
+[Result](../theories/failed/coda-answer.md) · [plan](coda-answer/plan.md) · [rows](coda-answer/rows.csv) · [program](coda-answer/answer.py) · [list](coda-answer/rows.py) by @lemonleks · [inputs with SHA-256](coda-answer/inputs.csv) · [what it can find](coda-answer/gate.txt) and [more of it](coda-answer/more.txt) · [rehearsal](coda-answer/rehearsal.txt) · [outputs of the score](coda-answer/scored/README.md)
 
-**Not scored yet.** Please do not run `score`: @lemonleks's team does that once, not before 28 December 2026, 00:00 UTC. The steps below look at nothing within 20 s of a true moment. Python 3.9 or later with numpy, scipy and duckdb. 222 MB of click tables are fetched into your folder.
+**Scored once,** on 28 December 2026 by @lemonleks's team. The first steps look at nothing within 20 s of a true moment. The [last ones](#t-3198-the-score-again) repeat the score. Python 3.9 or later with numpy, scipy and duckdb. 222 MB of click tables are fetched into your folder.
 
 ```sh
 E=experiments/coda-answer; D=your-folder
@@ -58473,3 +58473,16 @@ python3 -I $E/neighbour.py $D            # half a minute, neighbour.txt: can a n
 ```
 
 Expect `Moved moments only. 129 recordings, 445 rows, 27 encounters`. No manual step. `answer.py list` makes the rows with a slow end again and `rows.py` adds those found without asking for a rhythm. The lists that they need are named in [inputs.csv](coda-answer/inputs.csv), with [seconds.csv](coda-answer/seconds.csv).
+
+### T-3198 the score again
+
+```sh
+E=experiments/coda-answer; D=your-folder          # the folder made by fetch
+python3 -I $E/answer.py score $D                  # a minute: scored/answer.txt
+python3 -I $E/same_rows.py score $D               # a minute: scored/same_rows.txt
+python3 -I $E/unseen.py score $D                  # a minute: scored/unseen.txt
+python3 -I $E/aside.py score $D                   # a minute: scored/aside.txt
+PLAN=$E DATA=$D python3 -I $E/scored/second.py real # two minutes, needs numba too: scored/second.txt
+```
+
+Each prints its file in [scored](coda-answer/scored/README.md), byte for byte. `answer.py score` also writes `score-listeners.csv` and `score-courses.csv` beside itself, equal to those in `scored`. `second.py` leaves its counts, 17 MB, in `scored/real-counts.npz`.
