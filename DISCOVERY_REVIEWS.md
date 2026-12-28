@@ -7283,3 +7283,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4239](https://github.com/DenisSergeevitch/whales2human/pull/4239) · No discovery changed. [T-4239](experiments/near-tag/README.md) gives a synthetic distance criterion for one already matched pulse. No caller assignment, biological replication or progress check.
 
+2026-12-28 · @lemonleks · [#4536](https://github.com/DenisSergeevitch/whales2human/pull/4536) · No discovery changed and the progress bar is unchanged. A proposal: [one log of letters to scientists](LETTERS.md) and one person who sends them. It claims nothing about whales, and nobody outside was written to.
