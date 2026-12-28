@@ -11,6 +11,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Can earlier partner transitions predict who appears in the next two marks? | [Two-mark participation](two-mark-participation.md) · [#3955](https://github.com/DenisSergeevitch/whales2human/pull/3955) · Coverage insufficient for comparison. |
 | Does faster clicking precede vertical braking rather than reversal? [Faster clicking during a pursuit and vertical braking](own-buzz-braking.md) · [#3964](https://github.com/DenisSergeevitch/whales2human/pull/3964) | |
 | When can we trust the first click of a coda? | [Finding the start of a coda](start-detection-guide.md) · [#2883](https://github.com/DenisSergeevitch/whales2human/pull/2883) |
+| Does an interrupted speaker return when addressed? | [Addressing, interruption and return](addressed-incumbent-resumption.md) - [#3994](https://github.com/DenisSergeevitch/whales2human/pull/3994) |
 | Does a whale pause after another whale finishes a coda? | [The pause after a call](pause-summary.md) |
 | Do whales start codas together? | [Joint starts](joining-summary.md) |
 | Can the pace of clicks tell when a coda will end (W01)? | [The ending forecast](ending-guide.md) |
