@@ -366,6 +366,10 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-3787 · Can changing pace beat a fixed partner?](pace-crossover.md) Only 34 of 743 trios distinguish choosing by pace from fixed preferences. Check for repeated switches before scoring new recordings.
+
+[T-3778 · Does the number still identify the track after recalibration?](track-numbers.md) Of 769 joins 96 miss by over 45°. In 25 of these another number fits the bearing and shares two minutes. Compute pace and depth from the same tracks.
+
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T02 · Trio pacing](trio-metronome.md) | Test calibrated clocks on new localized trios. |
@@ -1487,5 +1491,6 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-3546 · Do the pulse intervals inside a coda drift, and when do they scatter?](within-coda-ipi-drift.md) · @lebedevilya · [#3546](https://github.com/DenisSergeevitch/whales2human/pull/3546) | Exploratory recheck of [T-295](ntp-rangefinder-controls.md) and [T03](closing-voice.md) on known dates. In codas labelled as the wearer the interval falls a very small amount: 801 codas fall, 514 rise (added after scoring). The planned test is `MIXED`, the cause open. Codas labelled as another whale scatter more, MAD 2.0 times by the median and 4.1 times by the mean, consistent with a measurement effect. Next: measure the intervals from the sound, with known click order, on new tags. |
 | [T-3616 · Marking error in 4-click codas](marking-error-4click.md) | Exploratory. If the whale's error were a fixed percentage, the usual marking error of 2.8 ms per click could not give our fixed-ms scores. In the Mediterranean 8 ms as planned, 6 ms with short gaps allowed (7 and 5 ms without 2006-08-09) reaches them, in the Pacific 11 ms as planned, 10 ms with short gaps allowed (12 and 10 ms without the coarsely timed rows), but with the scatter in the wrong gaps. So this simple mix does not describe the calls. Next: mark 100 Mediterranean codas twice from the sound. |
 | [T-3671 · The quiet of slow minke whales follows the arrival of a neighbour's call](minke-arrival.md) | Exploratory follow-up of [T-2687](boing-answer.md) on the same rows. Seen over the whole table, not shown within single calls. The rule unchanged on boings of other years, or the sound of the quiet moments. |
+| [T-3775 · The same calls and dives can hide opposite responses](dive-sign.md) | Identical probabilities for 23,700 possible records in four synthetic models. Look for variation in transmission independent of departure among comparable emitted calls. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
