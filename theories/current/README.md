@@ -455,6 +455,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4278 · Can a changing delay explain why rhythms diverge?](variable-latency.md) Three observations together exclude a slowly varying response time under compulsory half adjustment. Each two still fit.
+
 [T-4277 · Pace after a loudness cut](pace-loss.md) On planted tracks, a change in which levels go with which recordings can erase the difference in retention even at fixed donor and level frequencies.
 
 [T-4275 · Switching between occupied intervals](role-intervals.md) Forbidding two simultaneous calls in one role removes 47% of the excess. Check the residual against individual pauses with independent voice assignments.
