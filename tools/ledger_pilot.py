@@ -1,14 +1,17 @@
-"""Pilot per-PR ledger fragments and read-only merge-conflict preflight (#434).
+"""Pilot per-PR ledger fragments, PR hygiene audit, conflict preflight and conflict resolver (#434).
 
 Standard library only (Python 3.11+). Designed to eliminate repeated append-only
-merge conflicts in DISCOVERY_REVIEWS.md, LOG.md and SOURCES.md while preserving
-a single readable combined history (same generated-block pattern as
+merge conflicts in DISCOVERY_REVIEWS.md, LOG.md, SOURCES.md,
+theories/failed/README.md, and experiments/README.md while preserving a single
+readable combined history (same generated-block pattern as
 assets/progress_bar.py).
 
 Subcommands:
-    validate  Validate per-PR fragments under records/{reviews,log,sources}/<PR>.md
-    build     Deterministically compile fragments into marked ledger blocks (--check for CI)
-    preflight Read-only merge simulation against base ref + conflict classification
+    validate  Validate per-PR fragments under records/{reviews,log,sources,failed,experiments}/<PR>.md
+    build     Deterministically compile fragments into marked ledger/index blocks (--check for CI)
+    preflight Read-only merge simulation against base ref + branch-only drift check
+    audit     Read-only PR hygiene check (required ledger rows, column counts, placement, local links)
+    resolve   Combine both sides' added lines in shared ledgers during a conflicted merge
 """
 from __future__ import annotations
 
@@ -16,11 +19,37 @@ import argparse
 import re
 import subprocess
 import sys
+import tempfile
+from collections import Counter
 from pathlib import Path
 
 PR_FILE_RE = re.compile(r"^(\d+)\.md$")
 DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 OWNER_RE = re.compile(r"@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?")
+INLINE_LINK_RE = re.compile(r"\]\(([^)]+)\)")
+REF_DEF_RE = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)", re.MULTILINE)
+
+
+def extract_markdown_targets(text: str) -> list[str]:
+    """Extract link destinations from inline links (stripping titles/anchors) and ref definitions."""
+    cleaned = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+    cleaned = re.sub(r"`[^`]*`", "", cleaned)
+    targets: list[str] = []
+    for raw in INLINE_LINK_RE.findall(cleaned):
+        dest = raw.strip()
+        if dest.startswith("<"):
+            end = dest.find(">")
+            dest = dest[1:end] if end != -1 else dest[1:]
+        else:
+            dest = dest.split()[0] if dest.split() else ""
+        dest = dest.split("#", 1)[0].strip()
+        if dest:
+            targets.append(dest)
+    for raw in REF_DEF_RE.findall(cleaned):
+        dest = raw.strip().strip("<>").split("#", 1)[0].strip()
+        if dest:
+            targets.append(dest)
+    return targets
 
 SHARED_LEDGERS = frozenset({
     "DISCOVERY_REVIEWS.md",
@@ -31,12 +60,17 @@ SHARED_LEDGERS = frozenset({
     "theories/failed/README.md",
 })
 
+FRAGMENT_KINDS = ("reviews", "log", "sources", "failed", "experiments")
+
 TABLE_SPECS = {
     "log": {
         "target": "LOG.md",
         "start": "<!-- ledger-pilot:log:start -->",
         "end": "<!-- ledger-pilot:log:end -->",
         "columns": 8,
+        "require_date": True,
+        "require_owner": True,
+        "require_pr_ref": True,
         "heading": "### Compiled contribution entries",
         "header": "| Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |\n| --- | --- | --- | --- | --- | --- | --- | --- |",
         "insert_before_markers": (),
@@ -46,6 +80,9 @@ TABLE_SPECS = {
         "start": "<!-- ledger-pilot:sources:start -->",
         "end": "<!-- ledger-pilot:sources:end -->",
         "columns": 4,
+        "require_date": True,
+        "require_owner": True,
+        "require_pr_ref": True,
         "heading": "### Compiled source-use entries",
         "header": "| Date | Owner and PR | Work | Sources and use |\n| --- | --- | --- | --- |",
         "insert_before_markers": ("For a new entry use the date,", "## Which recordings overlap"),
@@ -55,6 +92,33 @@ TABLE_SPECS = {
         "start": "<!-- ledger-pilot:reviews:start -->",
         "end": "<!-- ledger-pilot:reviews:end -->",
         "columns": None,
+        "require_date": True,
+        "require_owner": False,
+        "require_pr_ref": True,
+        "heading": None,
+        "header": None,
+        "insert_before_markers": (),
+    },
+    "failed": {
+        "target": "theories/failed/README.md",
+        "start": "<!-- ledger-pilot:failed:start -->",
+        "end": "<!-- ledger-pilot:failed:end -->",
+        "columns": 3,
+        "require_date": False,
+        "require_owner": False,
+        "require_pr_ref": False,
+        "heading": "### Compiled failed-theory entries",
+        "header": "| Claim we set aside | What defeated it | What to preserve |\n| --- | --- | --- |",
+        "insert_before_markers": ("[Live questions](../current/)",),
+    },
+    "experiments": {
+        "target": "experiments/README.md",
+        "start": "<!-- ledger-pilot:experiments:start -->",
+        "end": "<!-- ledger-pilot:experiments:end -->",
+        "columns": None,
+        "require_date": False,
+        "require_owner": False,
+        "require_pr_ref": True,
         "heading": None,
         "header": None,
         "insert_before_markers": (),
@@ -104,20 +168,21 @@ def discover_fragments(records_dir: Path, kind: str) -> list[tuple[int, Path]]:
 
 
 def validate_fragment(kind: str, pr_num: int, path: Path) -> list[str]:
+    spec = TABLE_SPECS[kind]
     errors: list[str] = []
     text = path.read_text(encoding="utf-8").strip()
     if not text:
         return [f"{path}: empty fragment"]
-    if not DATE_RE.search(text):
+    if spec["require_date"] and not DATE_RE.search(text):
         errors.append(f"{path}: missing YYYY-MM-DD date")
     pr_url_token = f"/pull/{pr_num}"
     pr_short_token = f"#{pr_num}"
-    if pr_url_token not in text and pr_short_token not in text:
+    if spec["require_pr_ref"] and pr_url_token not in text and pr_short_token not in text:
         errors.append(f"{path}: missing PR reference (#{pr_num} or /pull/{pr_num})")
-    if kind in ("log", "sources") and not OWNER_RE.search(text):
+    if spec["require_owner"] and not OWNER_RE.search(text):
         errors.append(f"{path}: missing @owner handle")
 
-    expected_cols = TABLE_SPECS[kind]["columns"]
+    expected_cols = spec["columns"]
     if expected_cols is not None:
         lines = [ln for ln in text.splitlines() if ln.strip()]
         if len(lines) != 1 or not (lines[0].strip().startswith("|") and lines[0].strip().endswith("|")):
@@ -128,13 +193,17 @@ def validate_fragment(kind: str, pr_num: int, path: Path) -> list[str]:
                 errors.append(
                     f"{path}: expected {expected_cols} columns for {kind} table, got {len(cells)}"
                 )
+    elif kind == "experiments":
+        first = text.splitlines()[0].strip()
+        if not first.startswith("## "):
+            errors.append(f"{path}: experiments fragment must start with a '## ' section heading")
     return errors
 
 
 def cmd_validate(root: Path, records_dir: Path) -> int:
     all_errors: list[str] = []
     total = 0
-    for kind in ("reviews", "log", "sources"):
+    for kind in FRAGMENT_KINDS:
         try:
             frags = discover_fragments(records_dir, kind)
         except ValueError as exc:
@@ -156,7 +225,7 @@ def compile_block(kind: str, fragments: list[tuple[int, Path]]) -> str:
     start_marker = spec["start"]
     end_marker = spec["end"]
     body_parts = [path.read_text(encoding="utf-8").strip() for _, path in fragments]
-    if kind == "reviews":
+    if spec["columns"] is None:
         body = "\n\n".join(body_parts)
         return f"{start_marker}\n{body}\n{end_marker}" if body else f"{start_marker}\n{end_marker}"
     rows = "\n".join(body_parts)
@@ -200,7 +269,7 @@ def cmd_build(root: Path, records_dir: Path, check_only: bool) -> int:
     if cmd_validate(root, records_dir) != 0:
         return 1
     changed: list[str] = []
-    for kind in ("reviews", "log", "sources"):
+    for kind in FRAGMENT_KINDS:
         frags = discover_fragments(records_dir, kind)
         if not frags:
             continue
@@ -252,7 +321,6 @@ def branch_non_ledger_blobs(root: Path, base: str, tip: str) -> dict[str, str]:
         i += 2
         if not meta or not path or path in SHARED_LEDGERS:
             continue
-        # meta format: ":oldmode newmode oldsha newsha status"
         parts = meta.lstrip(":").split()
         new_sha = parts[3]
         status = parts[4]
@@ -308,21 +376,489 @@ def cmd_preflight(root: Path, base: str, head: str, prior_head: str | None) -> i
     return 1 if conflicts else 0
 
 
+REVIEW_DATE_LINE_RE = re.compile(
+    r"^\s*(?:[-*]\s*)?(?:\*\s*)?(?:Reviewed\s+)?\d{4}-\d{2}-\d{2}\b"
+)
+ANY_PR_REF_RE = re.compile(
+    r"\[(?:PR\s*)?#(\d+)\]\([^)]+/pull/\1\b[^)]*\)|https?://github\.com/[^\s)]+/pull/(\d+)\b|\[(?:PR\s*)?#(\d+)\]|(?<![\w/])#(\d+)\b"
+)
+
+
+def leading_review_pr(line: str) -> int | None:
+    """Return the first PR number on a dated DISCOVERY_REVIEWS line, or None."""
+    if not REVIEW_DATE_LINE_RE.match(line):
+        return None
+    m = ANY_PR_REF_RE.search(line)
+    if not m:
+        return None
+    for grp in m.groups():
+        if grp is not None:
+            return int(grp)
+    return None
+
+
+def is_gfm_separator(line: str, expected_cols: int) -> bool:
+    """Return True if line is a GFM table separator row with expected_cols columns."""
+    sep_cols = split_markdown_row(line)
+    return len(sep_cols) == expected_cols and all(re.fullmatch(r":?-{3,}:?", c) for c in sep_cols)
+
+
+def is_in_valid_gfm_table(lines: list[str], row_idx: int, expected_cols: int) -> bool:
+    """Walk up contiguous pipe lines from row_idx and require a GFM header + separator with expected_cols."""
+    top = row_idx
+    while top > 0 and lines[top - 1].strip().startswith("|"):
+        top -= 1
+    if row_idx < top + 2:
+        return False
+    hdr_cols = split_markdown_row(lines[top])
+    if len(hdr_cols) != expected_cols:
+        return False
+    return is_gfm_separator(lines[top + 1], expected_cols)
+
+
+def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
+    """Read-only PR hygiene audit for required ledger rows, column counts, placement, and optional local links."""
+    errors: list[str] = []
+    pr_url = f"/pull/{pr_num}"
+    pr_pat = re.compile(rf"(?:/pull/{pr_num}\b|\[#{pr_num}\]|\[PR #{pr_num}\]|(?<![\w/])#{pr_num}\b)")
+
+    merge_base: str | None = None
+    if base:
+        mb = run_git(root, ["merge-base", base, "HEAD"])
+        if mb.returncode != 0:
+            errors.append(f"could not resolve --base ref '{base}': {mb.stderr.strip()}")
+        else:
+            merge_base = mb.stdout.strip()
+
+    # 1. DISCOVERY_REVIEWS.md (match only the leading PR link of a review entry, not later citations)
+    dr_path = root / "DISCOVERY_REVIEWS.md"
+    if not dr_path.exists():
+        errors.append("DISCOVERY_REVIEWS.md missing")
+    else:
+        dr_hits = []
+        for ln in dr_path.read_text(encoding="utf-8").splitlines():
+            if leading_review_pr(ln) == pr_num:
+                dr_hits.append(ln)
+        if len(dr_hits) != 1:
+            errors.append(f"DISCOVERY_REVIEWS.md: expected 1 entry led by PR #{pr_num}, found {len(dr_hits)}")
+
+    # 2. LOG.md (match PR column 4 only in Contributions table, require 8 columns & valid GFM table block;
+    #    also validate any Open tracks row for this PR if present)
+    t_pat = re.compile(rf"\bT-{pr_num}\b")
+    log_path = root / "LOG.md"
+    if not log_path.exists():
+        errors.append("LOG.md missing")
+    else:
+        log_txt = log_path.read_text(encoding="utf-8")
+        contrib_idx = log_txt.find("## Contributions")
+        open_idx = log_txt.find("## Open tracks")
+        if open_idx != -1 and contrib_idx != -1 and open_idx < contrib_idx:
+            open_lines = log_txt[open_idx:contrib_idx].splitlines()
+            for oidx, oln in enumerate(open_lines):
+                if not oln.strip().startswith("|"):
+                    continue
+                ocols = split_markdown_row(oln)
+                matched = (
+                    (len(ocols) >= 1 and t_pat.search(ocols[0]))
+                    or (len(ocols) >= 4 and pr_pat.search(ocols[3]))
+                    or (len(ocols) != 4 and (t_pat.search(oln) or pr_pat.search(oln)))
+                )
+                if not matched:
+                    continue
+                if len(ocols) != 4:
+                    errors.append(f"LOG.md: Open tracks row for PR #{pr_num} has {len(ocols)} columns (expected 4)")
+                if not is_in_valid_gfm_table(open_lines, oidx, 4):
+                    errors.append(f"LOG.md: Open tracks row for PR #{pr_num} is detached from the table (block has no 4-column GFM header/separator)")
+        contrib_txt = log_txt[contrib_idx:] if contrib_idx != -1 else log_txt
+        contrib_lines = contrib_txt.splitlines()
+        log_rows = []
+        for idx, ln in enumerate(contrib_lines):
+            if not ln.strip().startswith("|"):
+                continue
+            cols = split_markdown_row(ln)
+            if len(cols) >= 4 and pr_pat.search(cols[3]):
+                log_rows.append((idx, cols))
+        if len(log_rows) != 1:
+            errors.append(f"LOG.md: expected 1 Contributions row with PR #{pr_num} in the PR column, found {len(log_rows)}")
+        else:
+            row_idx, row_cols = log_rows[0]
+            if len(row_cols) != 8:
+                errors.append(f"LOG.md: PR #{pr_num} row has {len(row_cols)} columns (expected 8)")
+            if not is_in_valid_gfm_table(contrib_lines, row_idx, 8):
+                errors.append(f"LOG.md: PR #{pr_num} row is detached from the table (block has no 8-column GFM header/separator)")
+
+    # 3. SOURCES.md (match Owner and PR column 2 only inside ## Use log, require 4 columns & valid GFM table block)
+    src_path = root / "SOURCES.md"
+    if not src_path.exists():
+        errors.append("SOURCES.md missing")
+    else:
+        src_txt = src_path.read_text(encoding="utf-8")
+        ov_idx = src_txt.find("## Which recordings overlap")
+        use_log_txt = src_txt[:ov_idx] if ov_idx != -1 else src_txt
+        use_log_lines = use_log_txt.splitlines()
+        src_rows = []
+        for idx, ln in enumerate(use_log_lines):
+            if not ln.strip().startswith("|"):
+                continue
+            cols = split_markdown_row(ln)
+            if len(cols) >= 2 and pr_pat.search(cols[1]):
+                src_rows.append((idx, cols))
+        if len(src_rows) != 1:
+            errors.append(f"SOURCES.md: expected 1 Use log row with PR #{pr_num} in Owner and PR column before '## Which recordings overlap', found {len(src_rows)}")
+        else:
+            row_idx, row_cols = src_rows[0]
+            if len(row_cols) != 4:
+                errors.append(f"SOURCES.md: PR #{pr_num} row has {len(row_cols)} columns (expected 4)")
+            if not is_in_valid_gfm_table(use_log_lines, row_idx, 4):
+                errors.append(f"SOURCES.md: PR #{pr_num} row is detached from the table (block has no 4-column GFM header/separator)")
+
+    # 4. If base is supplied, check branch-changed non-ledger Markdown files for broken local links
+    #    and validate every pipe row in any modified index table (failed, current, discoveries)
+    index_table_cols = {
+        "theories/failed/README.md": 3,
+        "theories/current/README.md": 2,
+        "discoveries/README.md": 4,
+    }
+    if merge_base:
+        diff = run_git(root, ["diff", "--name-only", merge_base, "HEAD"])
+        if diff.returncode != 0:
+            errors.append(f"git diff against '{base}' failed: {diff.stderr.strip()}")
+        else:
+            changed_files = [ln.strip() for ln in diff.stdout.splitlines() if ln.strip()]
+            for rel in changed_files:
+                if rel in index_table_cols:
+                    expected_cols = index_table_cols[rel]
+                    flines = (root / rel).read_text(encoding="utf-8").splitlines()
+                    fidx = 0
+                    while fidx < len(flines):
+                        if not flines[fidx].strip().startswith("|"):
+                            fidx += 1
+                            continue
+                        b_start = fidx
+                        while fidx < len(flines) and flines[fidx].strip().startswith("|"):
+                            fidx += 1
+                        b_end = fidx
+                        has_valid_header = (
+                            b_end - b_start >= 2
+                            and len(split_markdown_row(flines[b_start])) == expected_cols
+                            and is_gfm_separator(flines[b_start + 1], expected_cols)
+                        )
+                        if not has_valid_header:
+                            for ridx in range(b_start, b_end):
+                                cols = split_markdown_row(flines[ridx])
+                                if len(cols) != expected_cols:
+                                    errors.append(f"{rel}: line {ridx + 1} has {len(cols)} columns (expected {expected_cols})")
+                                errors.append(f"{rel}: line {ridx + 1} row is detached from the table (block has no {expected_cols}-column GFM header/separator)")
+                        else:
+                            for ridx in range(b_start + 2, b_end):
+                                cols = split_markdown_row(flines[ridx])
+                                if len(cols) != expected_cols:
+                                    errors.append(f"{rel}: line {ridx + 1} has {len(cols)} columns (expected {expected_cols})")
+                if rel in SHARED_LEDGERS or not rel.endswith(".md"):
+                    continue
+                md_path = root / rel
+                if not md_path.exists():
+                    continue
+                for target in extract_markdown_targets(md_path.read_text(encoding="utf-8")):
+                    if target.startswith(("http://", "https://", "mailto:")):
+                        continue
+                    resolved = (md_path.parent / target).resolve()
+                    if not resolved.is_relative_to(root) or not resolved.exists():
+                        errors.append(f"{rel}: broken relative link '{target}'")
+
+    if errors:
+        for err in errors:
+            print(f"AUDIT FAIL: {err}", file=sys.stderr)
+        return 1
+    if base:
+        print(f"AUDIT PASS: PR #{pr_num} ledger entries, column counts, placement, and local links OK.")
+    else:
+        print(f"AUDIT PASS: PR #{pr_num} ledger entries, column counts, and placement OK (local link scan skipped; pass --base to enable).")
+    return 0
+
+
+def _scan_table_lines(label: str, lines: list[str], expected_cols: int, line_offset: int = 0) -> tuple[int, list[str]]:
+    """Validate every pipe block and data row in lines against expected_cols."""
+    errors: list[str] = []
+    data_rows = 0
+    valid_tables = 0
+    idx = 0
+    while idx < len(lines):
+        if not lines[idx].strip().startswith("|"):
+            idx += 1
+            continue
+        b_start = idx
+        while idx < len(lines) and lines[idx].strip().startswith("|"):
+            idx += 1
+        b_end = idx
+        has_hdr = (
+            b_end - b_start >= 2
+            and len(split_markdown_row(lines[b_start])) == expected_cols
+            and is_gfm_separator(lines[b_start + 1], expected_cols)
+        )
+        if not has_hdr:
+            for ridx in range(b_start, b_end):
+                cols = split_markdown_row(lines[ridx])
+                if len(cols) != expected_cols:
+                    errors.append(f"{label}: line {line_offset + ridx + 1} has {len(cols)} columns (expected {expected_cols})")
+                errors.append(
+                    f"{label}: line {line_offset + ridx + 1} row is detached from the table "
+                    f"(block has no {expected_cols}-column GFM header/separator)"
+                )
+        else:
+            valid_tables += 1
+            for ridx in range(b_start + 2, b_end):
+                data_rows += 1
+                cols = split_markdown_row(lines[ridx])
+                if len(cols) != expected_cols:
+                    errors.append(f"{label}: line {line_offset + ridx + 1} has {len(cols)} columns (expected {expected_cols})")
+    if valid_tables == 0:
+        errors.append(f"{label}: no valid {expected_cols}-column GFM table (header + separator) found")
+    return data_rows, errors
+
+
+def cmd_check_tables(root: Path, only: str | None = None) -> int:
+    """Read-only repo-wide GFM table audit across all 5 shared ledger and index files."""
+    checks: list[tuple[str, str, int]] = [
+        ("discoveries/README.md", "full", 4),
+        ("theories/current/README.md", "full", 2),
+        ("theories/failed/README.md", "full", 3),
+        ("LOG.md", "open_tracks", 4),
+        ("LOG.md", "contributions", 8),
+        ("SOURCES.md", "use_log", 4),
+    ]
+    selected = [c for c in checks if not only or only in c[0] or only in c[1]]
+    if not selected:
+        print(f"TABLES FAIL: no shared tables match --only {only!r}", file=sys.stderr)
+        return 2
+
+    errors: list[str] = []
+    total_rows = 0
+    for rel, section, exp_cols in selected:
+        p = root / rel
+        if not p.exists():
+            errors.append(f"{rel}: file missing")
+            continue
+        txt = p.read_text(encoding="utf-8")
+        all_lines = txt.splitlines()
+        if section == "full":
+            n_rows, errs = _scan_table_lines(rel, all_lines, exp_cols, 0)
+        elif section == "open_tracks":
+            oi = next((i for i, ln in enumerate(all_lines) if ln.startswith("## Open tracks")), None)
+            li = next((i for i, ln in enumerate(all_lines) if ln.startswith("## Launch") or ln.startswith("## Contributions")), len(all_lines))
+            if oi is None:
+                errors.append("LOG.md: missing '## Open tracks' heading")
+                continue
+            n_rows, errs = _scan_table_lines("LOG.md (Open tracks)", all_lines[oi:li], exp_cols, oi)
+        elif section == "contributions":
+            ci = next((i for i, ln in enumerate(all_lines) if ln.startswith("## Contributions")), None)
+            if ci is None:
+                errors.append("LOG.md: missing '## Contributions' heading")
+                continue
+            n_rows, errs = _scan_table_lines("LOG.md (Contributions)", all_lines[ci:], exp_cols, ci)
+        elif section == "use_log":
+            ov = next((i for i, ln in enumerate(all_lines) if ln.startswith("## Which recordings overlap")), len(all_lines))
+            n_rows, errs = _scan_table_lines("SOURCES.md (Use log)", all_lines[:ov], exp_cols, 0)
+        else:
+            continue
+        total_rows += n_rows
+        errors.extend(errs)
+
+    if errors:
+        for err in errors:
+            print(f"TABLES FAIL: {err}", file=sys.stderr)
+        return 1
+    print(f"TABLES PASS: {len(selected)} shared table(s) ({total_rows} data rows) valid and contiguous.")
+    return 0
+
+
+def entry_key(rel: str, line: str) -> str | None:
+    """Return the PR, track, source, linked page or section heading a shared-ledger line is filed under, or None."""
+    if rel == "DISCOVERY_REVIEWS.md":
+        pr = leading_review_pr(line)
+        return f"PR #{pr}" if pr else None
+    cells = split_markdown_row(line)
+    pr_col = {"LOG.md": 3, "SOURCES.md": 1}.get(rel)
+    if rel == "LOG.md" and len(cells) == 4:
+        pr_col = None  # An Open tracks row is filed under its track.
+    if pr_col is not None and len(cells) > pr_col:
+        m = ANY_PR_REF_RE.search(cells[pr_col])
+        return f"PR #{next(filter(None, m.groups()))}" if m else None
+    heading = line.startswith("## ")
+    if heading or cells:
+        source = heading and rel == "SOURCES.md"
+        m = re.search(r"\bS\d\w*" if source else r"\bT-\d+\b", line if heading else cells[0])
+        if m:
+            return m.group()
+    if cells and (m := INLINE_LINK_RE.search(cells[0])):
+        return m.group(1)
+    return line.strip() if heading else None
+
+
+def lines_under_headings(text: str) -> list[tuple[tuple[str, ...], str]]:
+    """Return each non-blank line with its heading path; level 1 is ignored because shell comments look like it."""
+    path: tuple[str, ...] = ()
+    found = []
+    for line in filter(str.strip, text.split("\n")):
+        if re.match(r"#{2,6} ", line):
+            path = (*(h for h in path if h.index(" ") < line.index(" ")), line)
+        found.append((path, line))
+    return found
+
+
+def join_additions(first: list[str], second: list[str]) -> list[str]:
+    """Put second after first, or raise ValueError if that would break a table."""
+    while first and not first[-1].strip():
+        first = first[:-1]
+    while second and not second[0].strip():
+        second = second[1:]
+    if not second:
+        return first + [""]
+    own_header = len(second) > 1 and is_gfm_separator(second[1], len(split_markdown_row(second[0])))
+    if not second[0].startswith("|") or own_header:
+        return first + [""] + second
+    if not first or not first[-1].startswith("|"):
+        raise ValueError("combining would detach a table row")
+    if len(split_markdown_row(first[-1])) != len(split_markdown_row(second[0])):
+        raise ValueError("combining would join table rows of different widths")
+    return first + second
+
+
+def combine_additions(rel: str, base: str, main: str, branch: str) -> str:
+    """Three-way merge keeping main's lines, then the branch's; raise ValueError unless both only add lines there."""
+    base, main, branch = (t if not t or t.endswith("\n") else t + "\n" for t in (base, main, branch))
+    size = 1 + max(len(ln) for t in (base, main, branch) for ln in t.split("\n"))  # No line can look like a marker.
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, text in (("base", base), ("main", main), ("branch", branch)):
+            (Path(tmp) / name).write_bytes(text.encode("utf-8"))
+        res = subprocess.run(
+            ["git", "merge-file", "-p", "--diff3", f"--marker-size={size}", "main", "base", "branch"],
+            cwd=tmp, capture_output=True, check=False,
+        )
+    if not 0 <= res.returncode <= 127:
+        raise ValueError(f"git merge-file failed: {res.stderr.decode().strip()}")
+    merged: list[str] = []
+    hunk: list[list[str]] = []
+    conflicting: set[str] = set()
+    for line in res.stdout.decode("utf-8").split("\n"):
+        if not line.startswith(tuple(mark * size for mark in "<|=>")):
+            (hunk[-1] if hunk else merged).append(line)
+        elif line[0] != "<|=>"[len(hunk)]:
+            raise ValueError("conflict markers out of order")
+        elif line[0] != ">":
+            hunk.append([])
+        else:
+            first, replaced, second = hunk
+            changed = [ln for ln in replaced if ln.strip()]
+            if changed:
+                raise ValueError(f"a side changed or removed existing lines, starting at: {changed[0][:80]!r}")
+            merged += join_additions(first, second)
+            conflicting.update(first, second)
+            hunk = []
+    if hunk:
+        raise ValueError("unfinished conflict section")
+    text = "\n".join(merged)
+    base_lines = Counter(base.split("\n"))
+    main_keys, branch_keys, text_keys = (
+        Counter(entry_key(rel, ln) for ln in (Counter(t.split("\n")) - base_lines).elements())
+        for t in (main, branch, text)
+    )
+    doubled = sorted(k for k, n in text_keys.items() if k and n > max(main_keys[k], branch_keys[k]))
+    if doubled:
+        raise ValueError(f"both sides added or edited the entry for {', '.join(doubled)}")
+    sides = set(lines_under_headings(main) + lines_under_headings(branch))
+    for path, line in lines_under_headings(text):
+        # Headings from outside the conflicts are ignored: a side may have renamed one or put one above a whole table.
+        if (path, line) not in sides and not conflicting.isdisjoint(path):
+            raise ValueError(f"combining would move {line[:80]!r} under {' > '.join(path)[:80]!r}")
+    return text
+
+
+def cmd_resolve(root: Path, into_main: bool) -> int:
+    """Combine and stage added lines in every conflicted shared ledger, or change nothing; then check all tables."""
+    if run_git(root, ["rev-parse", "-q", "--verify", "MERGE_HEAD"]).returncode != 0:
+        print("RESOLVE REFUSED: no merge in progress", file=sys.stderr)
+        return 1
+    stages: dict[str, dict[str, str]] = {}
+    irregular: set[str] = set()
+    for entry in run_git(root, ["ls-files", "-u", "-z"]).stdout.split("\0")[:-1]:
+        meta, rel = entry.split("\t", 1)
+        mode, oid, stage = meta.split()
+        stages.setdefault(rel, {})[stage] = oid
+        path = root / rel
+        if not mode.startswith("100") or path.resolve() != path or not path.is_file():
+            irregular.add(rel)
+
+    errors: list[str] = []
+    resolved: dict[str, str] = {}
+    for rel, oids in stages.items():
+        if rel not in SHARED_LEDGERS:
+            errors.append(f"{rel}: not a shared ledger")
+        elif len(oids) != 3:
+            errors.append(f"{rel}: added or deleted on one side")
+        elif rel in irregular:
+            errors.append(f"{rel}: not a regular file, or in a linked folder")
+        else:
+            base, main, branch = (
+                subprocess.run(
+                    ["git", "-C", str(root), "cat-file", "blob", oids[s]], capture_output=True, check=True
+                ).stdout.decode("utf-8")
+                for s in ("123" if into_main else "132")
+            )
+            try:
+                resolved[rel] = combine_additions(rel, base, main, branch)
+            except ValueError as exc:
+                errors.append(f"{rel}: {exc}")
+    if errors:
+        for err in errors:
+            print(f"RESOLVE REFUSED: {err}", file=sys.stderr)
+        return 1
+
+    before: dict[str, bytes] = {}
+    try:
+        for rel in resolved:
+            before[rel] = (root / rel).read_bytes()
+        for rel, text in resolved.items():
+            (root / rel).write_bytes(text.encode("utf-8"))
+        add = run_git(root, ["add", "--", *resolved])
+        if add.returncode != 0:
+            raise OSError(add.stderr.strip())
+    except OSError as exc:
+        for rel, data in before.items():
+            if (root / rel).read_bytes() != data:
+                (root / rel).write_bytes(data)
+        print(f"ERROR: nothing resolved, files restored: {exc}", file=sys.stderr)
+        return 2
+    for rel in resolved:
+        print(f"RESOLVED: {rel}")
+    return cmd_check_tables(root)
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Per-PR ledger fragment pilot and read-only conflict preflight.")
+    parser = argparse.ArgumentParser(description="Per-PR ledger fragment pilot, PR audit, conflict preflight and conflict resolver.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--records-dir", type=Path, default=None)
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("validate", help="Validate per-PR ledger fragments.")
+    sub.add_parser("validate", help="Validate per-PR ledger/index fragments.")
 
-    p_build = sub.add_parser("build", help="Compile per-PR fragments into combined ledgers.")
-    p_build.add_argument("--check", action="store_true", help="Exit nonzero if ledgers are out of sync.")
+    p_build = sub.add_parser("build", help="Compile per-PR fragments into combined ledgers and indexes.")
+    p_build.add_argument("--check", action="store_true", help="Exit nonzero if compiled files are out of sync.")
 
     p_pre = sub.add_parser("preflight", help="Simulate merging base into head without touching working tree.")
     p_pre.add_argument("--base", default="main")
     p_pre.add_argument("--head", default="HEAD")
     p_pre.add_argument("--prior-head", default=None, help="Verify branch non-ledger files are byte-identical to this ref.")
+
+    p_aud = sub.add_parser("audit", help="Read-only PR hygiene check for ledger rows, column counts, placement, and local links.")
+    p_aud.add_argument("--pr", type=int, required=True, help="Pull request number to audit.")
+    p_aud.add_argument("--base", default=None, help="Optional base ref to check branch Markdown links and index tables.")
+
+    p_tbl = sub.add_parser("check-tables", help="Read-only repo-wide GFM table audit across all 5 shared ledger/index files.")
+    p_tbl.add_argument("--only", default=None, help="Optional substring filter on filename or section name.")
+
+    p_res = sub.add_parser("resolve", help="During a conflicted merge, combine and stage both sides' added ledger lines; never commits.")
+    p_res.add_argument("--into-main", action="store_true", help="The merge brings a PR into main, not main into a PR branch.")
 
     args = parser.parse_args()
     root = args.root.resolve()
@@ -334,6 +870,12 @@ def main() -> int:
         return cmd_build(root, records_dir, check_only=args.check)
     if args.cmd == "preflight":
         return cmd_preflight(root, args.base, args.head, args.prior_head)
+    if args.cmd == "audit":
+        return cmd_audit(root, args.pr, args.base)
+    if args.cmd == "check-tables":
+        return cmd_check_tables(root, args.only)
+    if args.cmd == "resolve":
+        return cmd_resolve(root, args.into_main)
     return 2
 
 

@@ -57,7 +57,9 @@ So 248 supports an error of two to three seconds on leaving the surface. For 250
 
 ## The Dominica departures with this error
 
-Twelve pairs of departures within a minute of each other, on four dates.
+Twelve pairs of departures within a minute of each other, on four dates: 29 April 2014, 2 March, 31 March and 1 April 2015.
+
+**Dates and encounters** (*added 2026-12-22 in [#1744](https://github.com/DenisSergeevitch/whales2human/pull/1744)*). The four dates need not be four separate meetings. With dates less than 4 days apart joined, 31 March and 1 April count as one, which leaves three. This is a cautious rule on the calendar, not a record of who was met: on 31 March the [S01](../../SOURCES.md#s01-dominica-dialogues) catalogue names units F and U, on 1 April unit S. No number on this page counts dates.
 
 | | Above 10 m | Above 2 m |
 | --- | ---: | ---: |
@@ -96,3 +98,7 @@ One pair of tags on one whale with depth ten times a second. If they agree withi
 
 **Sources.** [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) and [S164F](../../SOURCES.md#s164f-double-deployments) (Wensveen, Kvadsheim and the 3S teams), [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) (Marques et al. and the tag teams, no licence: counts, clocks and medians only),
 [S06](../../SOURCES.md#s06-depth-and-posture) (Jacobs et al., CC BY 4.0), [S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag et al.). Earlier checks on the same two whales: [two tags](../failed/two-tags.md), [T-554](../failed/two-depth.md), [T-429](../failed/thirty-checks.md).
+
+## Can click order find the double deployment without a clock?
+
+[The bilateral search](../../experiments/nor-control/README.md) missed 248, with zero matches in 1,615 late groups from 248b. After excluding a suspected partial copy, only two different wearers passed. A shared sequence can warn of dependence. [Depth alignment](../../experiments/nor-control/coverage.md) placed every late 248b query over three hours beyond the last 248a minute. This check leaves the depth lags above unchanged.
