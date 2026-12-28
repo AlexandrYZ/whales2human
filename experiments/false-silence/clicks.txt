@@ -1,0 +1,30 @@
+   H15 label 2013-09-27 16 h, table 2013-08-04 13 h (H15): found 282 of 358 clicks at the time of the label, 18 of 304 at that of the table
+   H30 label 2019-08-10 06 h, table 2016-07-15 09 h (H23): found 117 of 118 clicks at the time of the label, 3 of 68 at that of the table
+   H30 label 2019-08-04 05 h, table 2016-07-09 08 h (H23): found 38 of 40 clicks at the time of the label, 1 of 54 at that of the table
+   H15 label 2013-10-02 03 h, table 2013-08-09 00 h (H15): found 178 of 207 clicks at the time of the label, 9 of 163 at that of the table
+   H15 label 2013-08-29 18 h, table 2013-07-06 15 h (H15): found 80 of 84 clicks at the time of the label, 2 of 82 at that of the table
+false killer whale: 695 of 807 (86%) at the time of the label, 33 of 671 (5%) at that of the table
+   H29 label 2018-11-27 07 h, table 2018-02-17 13 h (H27): found 223 of 247 clicks at the time of the label, 20 of 343 at that of the table
+   H29 label 2019-01-30 07 h, table 2018-04-22 13 h (H27): found 98 of 105 clicks at the time of the label, 6 of 104 at that of the table
+   H29 label 2018-11-27 08 h, table 2018-02-17 14 h (H27): found 241 of 271 clicks at the time of the label, 10 of 260 at that of the table
+   H27 label 2018-02-11 08 h, table 2017-12-02 11 h (H27): found 160 of 162 clicks at the time of the label, 8 of 193 at that of the table
+   H29 label 2019-01-30 06 h, table 2018-04-22 12 h (H27): found 104 of 114 clicks at the time of the label, 4 of 71 at that of the table
+rough-toothed dolphin: 826 of 899 (92%) at the time of the label, 48 of 971 (5%) at that of the table
+   H29 label 2019-01-10 06 h, table 2018-04-02 12 h (H27): found 422 of 567 clicks at the time of the label, 26 of 504 at that of the table
+   H26 label 2017-10-16 15 h, table 2017-08-06 18 h (H26): found 484 of 574 clicks at the time of the label, 29 of 502 at that of the table
+   H29 label 2019-03-19 14 h, table 2019-01-07 17 h (H29): found 319 of 624 clicks at the time of the label, 36 of 669 at that of the table
+   H27 label 2018-03-22 08 h, table 2018-01-10 11 h (H27): found 390 of 507 clicks at the time of the label, 27 of 564 at that of the table
+   H26 label 2017-10-16 14 h, table 2017-08-06 17 h (H26): found 140 of 578 clicks at the time of the label, 38 of 566 at that of the table
+bottlenose dolphin and melon-headed whale: 1755 of 2850 (62%) at the time of the label, 156 of 2805 (6%) at that of the table
+   H29 label 2019-03-14 16 h, table 2018-02-25 01 h (H27): found 37 of 53 clicks at the time of the label, 1 of 43 at that of the table
+   H29 label 2019-03-14 15 h, table 2018-02-25 00 h (H27): found 34 of 45 clicks at the time of the label, 6 of 44 at that of the table
+   H22 label 2015-12-01 01 h, table 2018-09-04 23 h (H28): found 21 of 22 clicks at the time of the label, 1 of 30 at that of the table
+   H26 label 2017-09-26 08 h, table 2016-08-20 22 h (H23): found 20 of 20 clicks at the time of the label, 1 of 22 at that of the table
+   H26 label 2017-09-23 08 h, table 2016-08-17 22 h (H23): found 13 of 161 clicks at the time of the label, 14 of 191 at that of the table
+goose-beaked whale: 125 of 301 (42%) at the time of the label, 23 of 330 (7%) at that of the table
+   H29 label 2018-12-26 12 h, table 2018-03-18 18 h (H27): found 84 of 87 clicks at the time of the label, 1 of 100 at that of the table
+   H27 label 2018-04-25 00 h, table 2018-02-13 03 h (H27): found 213 of 552 clicks at the time of the label, 28 of 503 at that of the table
+   H29 label 2018-12-26 17 h, table 2018-03-18 23 h (H27): found 77 of 81 clicks at the time of the label, 5 of 80 at that of the table
+   H29 label 2019-03-05 20 h, table 2018-12-24 23 h (H29): found 71 of 130 clicks at the time of the label, 6 of 130 at that of the table
+   H26 label 2017-10-02 22 h, table 2017-07-24 01 h (H26): found 115 of 116 clicks at the time of the label, 0 of 83 at that of the table
+Kogia: 560 of 966 (58%) at the time of the label, 40 of 896 (4%) at that of the table

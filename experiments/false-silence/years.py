@@ -3,6 +3,7 @@
   python3 years.py bars TABLES     which hours stand behind Figure 9 of Ziegenhorn and others 2023, by the height of its bars
   python3 years.py made TABLES     made-up tables without any quiet year: do the empty weeks make one, and does leaving them out mend it?
   python3 years.py score TABLES    the plan's second question
+  python3 years.py again TABLES    the same with the right hours of the five columns that slipped (right-hours.csv). Not planned
 
 figure9.csv holds the height of the bars in pixels, summed over the eight panels of the figure."""
 
@@ -142,8 +143,18 @@ def made(folder, tables=60):
         )
 
 
-def score(folder):
-    d = hours(folder)
+def mend(d):
+    """the five columns that slipped, from the labels"""
+    r = pd.read_csv(HERE / "right-hours.csv", parse_dates=["utc"])
+    r = r[(r.site == "Hawaii") & ~((r.deployment == 16) & (r.utc >= "2014-03-23 18:00"))]
+    for k, g in r.groupby("kind"):
+        d[f"{k}_counts"] = d.t.map(g.set_index("utc").labels).fillna(0)
+    d["any"] = d[[f"{k}_counts" for k in KINDS]].sum(axis=1) > 0
+    return d
+
+
+def score(folder, right=False):
+    d = mend(hours(folder)) if right else hours(folder)
     marks = {k: (d[f"{k}_counts"] > 0).to_numpy() for k in KINDS}
     rng = np.random.default_rng(20261228)
     o = paired(d, marks, list(KINDS), rng)
@@ -182,4 +193,4 @@ def score(folder):
 
 
 if __name__ == "__main__":
-    {"bars": bars, "made": made, "score": score}[sys.argv[1]](sys.argv[2])
+    {"bars": bars, "made": made, "score": score, "again": lambda folder: score(folder, True)}[sys.argv[1]](sys.argv[2])

@@ -78,3 +78,14 @@ For each stretch we take the share of its days with a label of class 11, and the
 | at least half of the share on other days | **The weeks were searched.** The zeros are what the search gave, whatever the reason. A candidate then loses its ground and is taken off the list |
 | less than a tenth of it | **No trace of a search.** Nothing of any class, not even noise, tells that these weeks were looked through |
 | between | We cannot tell |
+
+### Outcome of the addendum
+
+Counted once at 15:31:41 UTC on 28 December 2026 ([output](labels.txt)). **No trace of a search in all seven stretches.** The share of days with class 11 is 0 to 9% in them and 96 to 100% on the other days. So the three candidates of the Hawaiian table keep their place, now with the labels as evidence. The [calendar of all deployments](searched.csv) was made afterwards.
+
+### Not planned: five columns have slipped
+
+While we compared the hours of the table with those of the labels, five columns for Hawaii Island and two for Manawai did not fit. [The page](README.md#five-columns-have-slipped) tells what we found. It touches both counts of this plan:
+
+- **The second question** was counted on slipped columns. With the right hours ([output](again.txt)) four of the ten named cases have a D below zero with the whole range instead of three, and without the empty weeks seven instead of five. The answer by the rule stays as it was: we do not have the pattern of the paper on the table as it stands. The later count is not a planned one
+- **The first question** used marked and unmarked hours of all kinds together. We did not count it again, since its control had failed

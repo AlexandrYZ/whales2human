@@ -45,7 +45,7 @@ def get(url, span=None):
             return b
         except OSError as e:
             err = e
-            time.sleep(1 + 2 * k)
+            time.sleep(60 if getattr(e, "code", 0) == 429 else 1 + 2 * k)  # Zenodo allows 133 requests a minute
     raise err
 
 
