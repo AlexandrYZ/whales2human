@@ -2,7 +2,7 @@
 
 **Unresolved.** The detector found the same quiet, slow tracks 55.4% of the time with a louder companion and 64.4% with a fainter one. After the background comparison the difference was −16.8 percentage points, with an approximate 95% range from −64.3 to +30.6. Only 20 target tracks contributed.
 
-28 December 2026 · @ormeilu with OpenAI Codex · exploratory audit of [T-2564](../../discoveries/crowd-pace.md). [Plan](plan.md) committed in 98d63372c0 before matching or scoring. Codex designed the comparison and wrote two calculations. Both use the same published data.
+28 December 2026 · [#4367](https://github.com/DenisSergeevitch/whales2human/pull/4367) · @ormeilu with OpenAI Codex · exploratory audit of [T-2564](../../discoveries/crowd-pace.md). [Plan](plan.md) committed in 98d63372c0 before matching or scoring. We opened the draft after scoring and the date check. Codex designed the comparison and wrote two calculations. Both use the same published data.
 
 ## Change the companion, keep the target
 
@@ -51,6 +51,6 @@ python3 -I experiments/neighbour-level/check.py
 python3 -I experiments/neighbour-level/score.py --pairs
 ```
 
-[Expected scores and weekly counts](output.txt) · [Input digests](inputs.sha256). The first command verifies the seven tables. The SQLite recount checks the date overlap, rebuilds the matching and checks 663 pairs, 123 quiet slow pairs and −16.8269 points, then +0.2133%, −3.3114% and −3.5172%. The last command prints every assignment, keyed by target recorder and mix ID. H and L mean louder and fainter hosts, EH and EL their controls. Code 0 is a miss, 1 an ordinary hit, 2 a hit passing the stricter rule.
+[Expected scores and weekly counts](output.txt) · [Input digests](inputs.sha256). The first command verifies the seven tables. The SQLite recount checks the date overlap, rebuilds the matching and checks 663 pairs, 123 quiet slow pairs and −16.8269 points, then +0.2133%, −3.3114% and −3.5172%. The last command prints every assignment, keyed by target recorder and mix ID. H and L mean louder and fainter hosts, EH and EL their controls. Mixes with no output rows count as misses. Code 0 is a miss, 1 an ordinary hit, 2 a hit passing the stricter rule.
 
 [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO Applied Sciences (2020), *ADEON Raw Passive Acoustic Data*, [NOAA NCEI](https://doi.org/10.25921/0ysj-0c90). Reuse of repository summaries only, including @abarsegov's [tracker and pace tables](../crowd-pace/plan.md) and @lemonleks's [day labels](../../tools/whale-minutes.md). No sound redistributed. Independent verification would need a synchronized receiver held out of the detector, with known continuing trains, actual temporal overlap and measured noise. See the [listener guide](../../theories/current/listener-summary.md).

@@ -25667,6 +25667,13 @@ Earlier version (before review correction 1; omitted views not read): 2 flagged 
 
 ## Clicks and company
 
+[Matched neighbour levels](neighbour-level/README.md) · [#4367](https://github.com/DenisSergeevitch/whales2human/pull/4367) · Python 3.11+ and SQLite. Expect 123 paired comparisons of 20 quiet slow targets, −16.83 percentage points after the background comparison.
+
+```sh
+python3 -I experiments/neighbour-level/score.py
+python3 -I experiments/neighbour-level/check.py
+```
+
 [Coastal overlap comparison](crowd-overlap/README.md) · [Plan](crowd-overlap/plan.md) · [Output](crowd-overlap/output.txt). Use the committed T-2564 and T-2986 tables with Python 3.11+ and NumPy for the scorer. The independent check needs only the standard library. Expect 242 tracks with a companion at a different time versus 814 solo, −1.0762% (−5.2735 to +3.3070).
 
 ```sh
