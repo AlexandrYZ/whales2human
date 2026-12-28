@@ -65469,3 +65469,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Net rise after a call
 
 [T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
+
+## Does another whale call soon after a diving call?
+
+[T-4416](../theories/failed/diving-answer.md) · [plan](diving-answer/plan.md). `python3 -I experiments/diving-answer/answer.py TABLE experiments/galapagos-ocean/extensions/dominica/retag_context.csv` with the table of S19A. Expect −.023 and +.173 on 12 whales.
