@@ -87,6 +87,7 @@ That last page says it does not show that the effects are absent. A later note o
    Several overlapping histories can change with one mark. In [a Hatteras mixture](../failed/weaker-arrivals.md#what-a-recovered-peak-can-cost), five inserted peaks interrupted 17 six-click histories. Count newly broken ones alongside those recovered.
    A later example, [T-3810](tempo-support.md), shows how to check a filter. Score just the remaining comparisons with their **original** measurements before changing any measurements. This accounted for 8.66 of the 12.25 points lost by date.
 5. Call a range calibrated only if you measured how often it holds the truth.
+6. If a role decides whether to issue a forecast, also check clips with no original forecasts. [One reassignment added four windows](role-audit.md#how-one-label-changes-who-enters). The risk of missing a score reversal in an audit differs from the power to detect an effect.
 
 ## How this page was made
 
