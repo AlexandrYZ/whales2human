@@ -1,6 +1,6 @@
 # The same role numbers give four different next turns
 
-[T02](../current/shared-rhythm.md) · 28 December 2026 · @ormeilu with OpenAI Codex · exploratory audit · [plan and dated checks](../../experiments/dialogue-switch/plan.md)
+[T02](../current/shared-rhythm.md) · [#4344](https://github.com/DenisSergeevitch/whales2human/pull/4344) · 28 December 2026 · @ormeilu with OpenAI Codex · exploratory audit · [plan and dated checks](../../experiments/dialogue-switch/plan.md)
 
 On 13 reused dates, the two exports agreed on the local role number of **all 3,712 matched click trains**. Yet after two roles had been matched, **4 of 2,517** next steps changed between a repeat and a switch. Three differences came from one-click marks. In the fourth, two series had been split around a third.
 
@@ -28,7 +28,7 @@ All 46 intervals with intervening rows remain in the denominator. Between the an
 
 ## Could a role change hide in the labels?
 
-The [original plan](../../experiments/dialogue-switch/plan.md) compared Sharma et al., CETI and DSWP [S01 dialogues](../../SOURCES.md#s01-dominica-dialogues) with Assayag et al. [S19A](../../SOURCES.md#s19a-retagged-deployment) on the same tag. [#217](next-role-agreement.md) compared switches across tags and rechecked selected rows in S19A. [#711](../current/role-renaming.md) checked S81A against S19A. Here the label map uses only past whole links within each continuous run of marks, resetting at section or [conversation](../current/one-name.md) changes and breaks over eight seconds.
+The [original plan](https://github.com/ormeilu/whales2human/blob/fdab6248255eb37f62e762fa552dc784f692ea15/experiments/dialogue-switch/plan.md) was committed locally before scoring. The draft opened after the recount. We compared Sharma et al., CETI and DSWP [S01 dialogues](../../SOURCES.md#s01-dominica-dialogues) with Assayag et al. [S19A](../../SOURCES.md#s19a-retagged-deployment) on the same tag. [#217](next-role-agreement.md) compared switches across tags and rechecked selected rows in S19A. [#711](../current/role-renaming.md) checked S81A against S19A. Here the label map uses only past whole links within each continuous run of marks, resetting at section or [conversation](../current/one-name.md) changes and breaks over eight seconds.
 
 Of 3,840 and 3,799 rows on shared tags, 128 and 87 lacked whole links, including 14 incomplete S19A vectors. We retained their starts. A first read encountered a 54-click row above the schema limit. We [clarified this before matching](../../experiments/dialogue-switch/plan.md). Displacing S19A by either one second gave zero links. Across the two lists 22 S19A rows had unique S01 decompositions with 23 extra pieces, none in reverse.
 
