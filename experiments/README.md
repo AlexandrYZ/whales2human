@@ -65316,3 +65316,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 [T-3860 plan](common-history/plan.md) · [Replay](common-history/README.md) · [Report](../theories/failed/common-history.md). Compare local and paired histories in #3842.
 
+
+## Where history changes errors
+
+[T-3897 plan](history-transfer/plan.md) · [Replay](history-transfer/README.md) · [Report](../theories/failed/history-transfer.md). Separate input and training changes in #3860.
