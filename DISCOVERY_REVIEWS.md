@@ -465,6 +465,8 @@ Reviewed 2026-12-26 in [#3300](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @loglapa · [#2658](https://github.com/DenisSergeevitch/whales2human/pull/2658) · No discovery changed. T-2658 · [Stretched middle and brief slowdown](theories/failed/paired-minimum.md) raised error in both duration groups. No progress check changed.
 
+2026-12-28 · @ormeilu · [#4289](https://github.com/DenisSergeevitch/whales2human/pull/4289) · No discovery changed. The [T-300 correction](experiments/profile-wear/README.md) identifies the June profiles and fixes one Mediterranean tag serial. No new synchronized encounter or progress check.
+
 2026-12-26 · @weals-theater · [#3439](https://github.com/DenisSergeevitch/whales2human/pull/3439) · No discovery changed. [Can three codas separate timings when each pair fails?](theories/current/three-endings.md). This is a measurement result. The original sample could supply just one disjoint triple. The listener question stays open and no progress check changes.
 
 

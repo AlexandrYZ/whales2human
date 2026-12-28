@@ -2264,6 +2264,13 @@ seven reruns and `verdict retire`. The last line gives calls with later
 starts and counts of adjustments on both sides, at calls alone and
 earlier alone (`98 26 43 21`).
 
+## Woods Hole profile links
+
+[T-300 correction](profile-wear/README.md) · [Plan](profile-wear/plan.md)
+· [Get the metadata and repeat](profile-wear/README.md#repeat-the-catalogue-correction).
+Expect 37 handles and ten dates with different devices. Four of the
+original seven have a nominal overlap.
+
 ## Paired minimum
 
 [T-2658 result](../theories/failed/paired-minimum.md) · [Frozen plan](paired-minimum-plan.md) · [Gulf archive replay](paired-minimum-archive.md)
