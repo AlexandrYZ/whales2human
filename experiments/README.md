@@ -1365,6 +1365,8 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-2984 · Cross-ocean lag-1 coda tempo autocorrelation (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-tempo-lag1-autocorr/plan.md) · [`score.py`](cross-ocean-coda-tempo-lag1-autocorr/score.py) · [`check.py`](cross-ocean-coda-tempo-lag1-autocorr/check.py) · [Report](../theories/current/cross-ocean-coda-tempo-lag1-autocorr.md).
 
+**T-3880 · Tracking a moving direction** · @eugeneasib · [#3880](https://github.com/DenisSergeevitch/whales2human/pull/3880) · The moving sector gave zero false pauses in 2,048 continuous trials. It captured a neighbour in 420 of 512 continuous crossings and missed all 512 planted pauses during crossings. [Report and replay](sector-following/README.md) · [Plan](sector-following/plan.md) · [Output](sector-following/result.txt). Review update. The crossing fell inside every planted pause in T-3880. Even the true bearing missed 512/512. After resumption the moving sector kept B in all 512. Varying crossing time changed this result. The frozen comparison failed.
+
 ## T-3125 -- Watkins 4-channel physical duplicate witness (v2) and joint 4-channel 3D TDOA tracker benchmark
 
 [Report](../theories/failed/watkins-joint4-tracker.md), [Frozen plan](watkins-joint4-tracker/plan.md), [README](watkins-joint4-tracker/README.md), [Frozen result](watkins-joint4-tracker/result.txt), and [Blind recount](watkins-joint4-tracker/recount.txt).

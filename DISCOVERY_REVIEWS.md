@@ -1921,6 +1921,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-20 in [#76](https://github.com/DenisSergeevitch/whales2human/pull/76), author @siriusfreak. No discovery changed. The [partner-stroke test](theories/current/partner-fluke.md) was inconclusive, with 5 of the 15 required calls.*
 
+2026-12-27 · @eugeneasib · [#3880](https://github.com/DenisSergeevitch/whales2human/pull/3880) · No discovery changed. T-3880 · [Tracking a moving direction](theories/current/sector-following.md) · The two published BLE angular changes set simulation scales. Repeated noise sequences and chosen paths cannot estimate a field error rate. No progress check changed. Review update. The crossing fell inside every planted pause in T-3880. Even the true bearing missed 512/512. After resumption the moving sector kept B in all 512. Varying crossing time changed this result. The frozen comparison failed.
+
 2026-12-27 · @ormeilu · [#3702](https://github.com/DenisSergeevitch/whales2human/pull/3702) · No discovery changed. [Return to cycling](theories/failed/glide-return.md) reproduces the three surface crossings, but all five windows already show repeated motion. The lone comparison cannot establish a listener response.
 
 *Reviewed 2026-12-20 in [#77](https://github.com/DenisSergeevitch/whales2human/pull/77), author @siriusfreak. No discovery changed. A [voice check](discoveries/paired-starts.md#voice-check) finds that neither of W03's two decisive March pairs meets the echo criterion, and one stays ambiguous by voice. W03's wording is unchanged.*
