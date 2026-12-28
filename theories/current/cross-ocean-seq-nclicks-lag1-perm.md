@@ -16,13 +16,17 @@ Along the sequential coda order within each recording date across four ocean cat
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | **`S02`** | 221 | 23716 | `0.2841` | `0.0001` | `198/221` | `[0.2542, 0.3145]` |
 | **`S782M`** | 72 | 4486 | `0.3466` | `0.0001` | `66/72` | `[0.2906, 0.4044]` |
-| **`S01`** | 84 | 8367 | `0.6912` | `0.0001` | `84/84` | `[0.6448, 0.7380]` |
+| **`S01`** | 80 | 8371 | `0.6992` | `0.0001` | `80/80` | `[0.6482, 0.7451]` |
 | **`S03`** | 23 | 662 | `0.3066` | `0.0001` | `22/23` | `[0.2236, 0.3928]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Bout-level repetition of dominant coda types by the same caller or clan.
 - **Next decisive test:** Test lag-1 click-count persistence strictly across distinct callers on independent paired deployments.
+
+
+
+**Interval range, ordering fallback, complete-date, and `S01` one-copy sensitivities:** Both `score.py` and `check.py` read all recorded intervals (`ICI1`–`ICI30`) and normalize `/` and `-` date separators in `S01` (`80` calendar dates, `8371` pairs, `S01 = 0.6992`, `p = 0.0001`). In `S02`, nonnumeric `coda_number` entries (e.g., `WatGal001`) fall back to file order, and the year-only date key `1992` groups `36` rows; restricting `S02` to complete dates gives `220` dates and `0.2815` (`p = 0.0001`). Keeping one copy per linked `S01` call in `tools/coda-pairs.csv` (`445` later-listed duplicate rows dropped) yields `S01 = 0.7010` across `7926` pairs (`80` dates, `p = 0.0001`). Because catalogue IDs and file order do not independently verify acoustic onset sequence, all findings are strictly bounded to catalogue adjacency.
 
 ## Reproduction
 

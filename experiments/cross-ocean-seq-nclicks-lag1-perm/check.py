@@ -74,7 +74,9 @@ def main():
                     if cn is not None and int(round(cn)) in MED_DUPS:
                         continue
                 dt = (r.get(dcol) or "").strip()
-                icis = [v for k in range(1, 26) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
+                if key == "S01":
+                    dt = dt.replace("-", "/")
+                icis = [v for k in range(1, 31) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
                 if not dt or len(icis) < 2:
                     continue
                 ord_v = pfloat(r.get(ocol))
