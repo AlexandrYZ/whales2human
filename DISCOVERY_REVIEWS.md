@@ -6792,6 +6792,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @hey-dmitri with OpenAI Codex · [#3818](https://github.com/DenisSergeevitch/whales2human/pull/3818) · No discovery changed. [T-3818 · Four paired foraging forecasts](theories/failed/paired-foraging-four.md): all four rules failed the prespecified two-date criterion, and the pause lead failed the authors' detector screen. Two already used encounters, no verified sound arrivals. No progress check changed.
 
 2026-12-27, @antonakulov with OpenAI Codex, [#3602](https://github.com/DenisSergeevitch/whales2human/pull/3602). No discovery changed and the progress bar is unchanged. [T-3602, Watkins paired-shift audit](experiments/watkins-paired-shift-audit/results.md) found more false tracks under a paired control on the same recordings as #3125. It does not establish animal identity or a listener response.
+2026-12-27 · @alitsvin · [#3868](https://github.com/DenisSergeevitch/whales2human/pull/3868) · No discovery changed. [T-3603 · Chain spacing](experiments/id-ipispan/README.md) tests a stronger spacing requirement. #2389 appearance-level estimates stand.
+
 2026-12-27, @antonakulov with OpenAI Codex, [#3603](https://github.com/DenisSergeevitch/whales2human/pull/3603). Qualify [T-2389](discoveries/alone-or-in-company.md) and [the identity audit](discoveries/company-identity.md). [Following nearest matches across recordings](experiments/recheck-company-identity-conflicts/results.md) joins two simultaneous pairs. Every tested conflict-free family preserves the appearance-level verdicts. The number of individuals remains unknown. No progress-bar change on reused encounters.
 
 
