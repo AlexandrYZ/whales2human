@@ -26621,6 +26621,11 @@ and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
 
 ## T-1286 Which tag starts a feeding buzz?
 
+[Absolute forecast](buzz-recipient/README.md) · [#3917](https://github.com/DenisSergeevitch/whales2human/pull/3917) · [Result](../theories/failed/buzz-recipient.md).
+On the same 1,121 windows the partner update lost to own history by
+.004000 nats per recipient. Rebuild from archived times and check with
+the chart keys and explicit rotations.
+
 [Result](../theories/failed/buzz-side.md) · [Plan](buzz-side/plan.md)
 · [Inputs, environment and misses](buzz-side/README.md)
 
