@@ -1,0 +1,18 @@
+$ python3 -I experiments/join-starts-s01/chance.py sperm-whale-dialogues.csv
+316 pairs, 79 under 100 ms
+one whale moved: 34.6 on average, 25 to 46 in 95 of 100
+943 pairs of overlapping codas, 220 of them hold one and the same click
+closest codas of the pairs under 100 ms: 25 hold one and the same click, 8 of them the first one
+
+$ python3 -I experiments/join-starts-s01/busy-control.py sperm-whale-dialogues.csv
+observed: 79
+uniform-within-2s-bin: 54.5 mean, 44 to 65 in 95 of 400
+
+$ sha256sum sperm-whale-dialogues.csv
+1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2
+
+Extra counts by @stghoul (inline scripts, not the two programs above):
+median closest-start delay over all 316 pairs: 689.6 ms (average of the two middle values, 688.9 and 690.4 ms)
+REC files holding at least one close pair: 68 of 219; most: sw061b003 (5), sw061b002_14375 (4), sw100b003 (2), sw078a001_3209 (2), sw085a002_9376 (2)
+unique label-pair combinations behind the 79: 9; of them 5 appear in more than one REC file
+closest starts at exactly 0.0 ms: 6; within 0.2 ms: 8
