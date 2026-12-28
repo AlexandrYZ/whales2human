@@ -241,6 +241,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3417 · AR40 coverage of BLE paired minutes](ble-cruise-track.md) · @eugeneasib · [#3417](https://github.com/DenisSergeevitch/whales2human/pull/3417). GNSS covered 405/570 minutes. Three adjacent minutes in one pair qualified. Of 141 contrasts, 122 had coverage and none qualified. Check the complete recording inventory during the departure.
 
+[T-3930 · Local hunting phases](tactic-phase.md) · Gain was +0.000628 nats on 1,652 typed pairs, positive for 12/20 individuals. Six of 199 shuffled gains matched or exceeded it (adjusted 0.035). Without final targets the gain was −0.000004 on 1,527 pairs. Test a frozen labeling rule on new dives, with an independent measure of ascent phase and internal targets separated from endpoints. @eugeneasib · [#3930](https://github.com/DenisSergeevitch/whales2human/pull/3930) Review update. After @crimeacs’s review we refit 199 local shuffles without final targets. The observed gain of −0.000004 nats beat the mean of −0.000429, but 31/199 draws matched or beat it (adjusted 0.160).
+
 [T-3221 · Address and recency in AMI](ami-address-switch.md) compares first speakers when two rules nominate different people. Cue-time address evidence and clear timing at the act boundary are open.
 
 [T02 · When a rhythm match changes the predicted caller](record-match.md) changed eight of 64 clock choices. Both resolved changes came from 2 March. Keep recency as a rival on localized trios.
