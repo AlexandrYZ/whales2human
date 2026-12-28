@@ -1253,6 +1253,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-3375 · Locate the Norwegian buzz starts](buzz-key/README.md) · [Plan](buzz-key/plan.md) · [Result](../theories/current/buzz-key.md). Rebuild 6,190 event links, all 257 chart additions and the 1,121 paired windows of T-1286. Two further minutes depend on the count definition.
 
+[T01 · Sonar peaks and lost buzz marks](pass-levels/README.md) · [#4319](https://github.com/DenisSergeevitch/whales2human/pull/4319) · [Result](../theories/failed/pass-levels.md). Run `python3 -I experiments/pass-levels/score.py "$D/Supplementary_data.Rdata"` and `python3 -I experiments/pass-levels/check.py "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd"`. Expect two disputed cues and seven affected decisions. After restoration adding A raises error by 0.056 m.
+
 [T-3100 · Calls behind both Dominica W01 scores](../theories/current/w01-coda-support.md#check-and-limits) · [Plan](recheck-w01-coda-support/plan.md). Replay pinned S01 and S19A dialogue CSVs with Python 3.11+. Expect 52/54 vs 32.67 and 49/51 vs 31.17 unrestricted, then zero matched release-only forecasts for either table.
 
 [T-3321 · Predict the other tag’s pulse spacing](../theories/current/paired-profiles.md) · [Replay](paired-profiles/README.md). Compare one to three IPI profiles fitted on earlier series with a continuous correction.

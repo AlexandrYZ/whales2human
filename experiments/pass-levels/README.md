@@ -8,6 +8,10 @@
 wrote both reconstructions and compared them with the
 [original forecast](https://github.com/DenisSergeevitch/whales2human/pull/3980).
 The two plans were committed at `fa5bf3ab12` and `9ae0a2c06a`.
+The first preceded the exposure audit. The second followed the two
+unexpected discrepancies and preceded refitting. Both calculations
+and the independent check were completed locally before opening
+[#4319](https://github.com/DenisSergeevitch/whales2human/pull/4319).
 
 Use Python 3.12.13 with rdata 1.1.0, pandas 3.1.2 and NumPy 2.5.5.
 Keep the two original files outside the repository. Set D to their

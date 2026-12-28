@@ -101,6 +101,8 @@ still leaves the choice between responding to a partner's buzz and
 discounting one's own. Score a named recipient's absolute chance of
 starting, including windows when both or neither start.
 
+**During a shared sonar pass**, the [movement forecast](../failed/pass-levels.md) still worsened after two missing buzz cues and the affected histories were restored. Only 14 of 42 unmarked minutes with a higher running level on the caller’s tag necessarily had a higher peak than all overlapping minutes on the other tag.
+
 **Was the plan there first?** *Added 25 December 2026 in [#2810](https://github.com/DenisSergeevitch/whales2human/pull/2810):* git shows it before the first outcome file on 281 of the 303 pages, open and retired alike. Half of these plans are less than 8 minutes older, so this shows order and not that nobody had looked. Three pages say themselves that the public plan came after the score ([T-2810](../../experiments/plan-order/README.md)).
 
 ## Traps, each met on several pages

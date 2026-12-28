@@ -1,14 +1,14 @@
 # Which whale had the louder sonar minute?
 
-T01 · @ormeilu with OpenAI Codex · 28 December 2026 · exploratory
+T01 · [#4319](https://github.com/DenisSergeevitch/whales2human/pull/4319) · @ormeilu with OpenAI Codex · 28 December 2026 · exploratory
 [Movement guide](../current/listener-summary.md) · [Plan](../../experiments/pass-levels/plan.md)
 · [Recount and replay](../../experiments/pass-levels/README.md)
 
 **Two zeros in the other whale's cue column have feeding buzz starts
 in the event list. Putting the missing marks back still leaves the
-movement forecast worse.** Both zeros came from a tag with a weaker
-or equal peak than the maximum over the covering minutes on the second
-tag. A rule looking for louder sonar on the first tag would miss both.
+movement forecast worse.** In both cases the sonar peak on A could
+not exceed the largest peak over the covering minutes on B. A rule
+looking for louder sonar on the first tag would miss both.
 
 ## Which marks slipped through?
 
@@ -25,8 +25,10 @@ for sw19_244a. The [dive list of #2964](../../experiments/buzz-marks/output.txt)
 also shows partly marked dives with losses as late as 02:30 the next
 day. Using the [event keys of #3375](../current/buzz-key.md), two
 of 93 zero cues in the 2019 forecasts contain listed starts, at the
-23:21 and 02:30 minutes on 244a. Both are after that cutoff. All 33
-positive cues agree. Seven of 126 forecasts use at least one disputed
+23:21 and 02:30 minutes on 244a. Both are after that cutoff. They
+are the fifth slot in pass one and sixth in pass two with 244a as A,
+counting excluded slots ([recount](../../experiments/pass-levels/check.txt)).
+All 33 positive cues agree. Seven of 126 forecasts use at least one disputed
 flag in the two three-minute histories including the cues. All seven
 belong to 244a/245a. Shifting the event list forward one minute raises
 cue disagreements from 2 to 30. The exports may share annotations.
