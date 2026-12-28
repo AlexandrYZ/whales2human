@@ -100,3 +100,27 @@ pair here. This can change the reannotation target, no listener check.
 Run with Python 3.11+, xlrd 2.0.2, numpy and soundfile from the root:
 
     python3 -I experiments/missing-prior/audit.py "$D/S04"
+
+## 28 December · after the first screen, no returns
+
+The 100 brackets failed even with arbitrary inserted B fives. On
+inspection rows 47 and 48 start within 49. Check why this matters
+under role errors. Use a second implementation counting strictly
+shorter and longer opposite shapes around each middle duration and
+list every other start from row 49 start through issue. Recompute the
+peak totals by scalar arithmetic. Report distances to both ends of
+the **call** and halve the smaller distance as a strict displacement
+bound per timestamp to keep each start inside. Check the original
+±1 ms challenge (twice that for a difference and four times for
+a difference in durations, ten times for the classification margin).
+
+As a separate upper bound allow any listed five, even a B, to stand
+for A, ignoring history, masks and peaks. Keep only fives with no
+other listed start from first click through issue inclusive and issue
+before clip end. Drop no competing start for its role or size. Count
+ties and brackets, list the number of originally B rows required
+among the three or two selected calls. This bound can reject but
+cannot validate a relabeling. As a positive control on the original
+roles artificially remove row 47, 48, or both, and repeat the loose
+insertion test. List the minimum number of insertions and one witness
+if possible. No edit to the source sheet or inferred correction.
