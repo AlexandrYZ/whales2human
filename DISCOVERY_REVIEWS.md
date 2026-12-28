@@ -7198,3 +7198,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4067](https://github.com/DenisSergeevitch/whales2human/pull/4067) · No discovery changed and the progress bar is unchanged. [T-4067 · Ambient/flow noise level (rms1_25) vs. regular click pace (ICI_med) in S299R](theories/failed/s299r-rc-noise-vs-click-pace.md): `NOT_SUPPORTED` (`P1` `-0.1172`, exact `p_day = 0.00732`, `12` day-clusters; stdlib `check.py` max diff `4.664e-16`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
+2026-12-27 · @kviz781 · [#4069](https://github.com/DenisSergeevitch/whales2human/pull/4069) · No discovery changed and the progress bar is unchanged. [T-4069 · Post-buzz vs. pre-buzz reliable RC train duration in S299R](theories/failed/s299r-post-buzz-rc-duration-vs-pre-buzz.md): `NOT_SUPPORTED` (`P1` `+0.1749`, exact `p_day = 0.32422`, `10` day-clusters; stdlib `check.py` max diff `5.551e-17`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
+

@@ -66258,3 +66258,15 @@ python3 -I experiments/s299r-rc-noise-vs-click-pace/check.py --data-dir "$D" --s
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1172`, `p_day = 0.00732`), and `CHECK_PASS max_diff=4.664e-16`.
 
+### T-4069 · Post-buzz vs. pre-buzz reliable RC train duration in S299R
+
+[Result](../theories/failed/s299r-post-buzz-rc-duration-vs-pre-buzz.md) · [plan](s299r-post-buzz-rc-duration-vs-pre-buzz/plan.md) · [scorer](s299r-post-buzz-rc-duration-vs-pre-buzz/score.py) · [independent stdlib check](s299r-post-buzz-rc-duration-vs-pre-buzz/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-post-buzz-rc-duration-vs-pre-buzz/score.py --self-test
+python3 -I experiments/s299r-post-buzz-rc-duration-vs-pre-buzz/score.py --data-dir "$D" --json-out "$D/t4069.json"
+python3 -I experiments/s299r-post-buzz-rc-duration-vs-pre-buzz/check.py --data-dir "$D" --score-json "$D/t4069.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.1749`, `p_day = 0.32422`), and `CHECK_PASS max_diff=5.551e-17`.
+
