@@ -6963,6 +6963,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · [#3884](https://github.com/DenisSergeevitch/whales2human/pull/3884) · @dKosarevsky · No discovery changed. The decisive click has no verified stereo view. [Which click matters most for the March 2 trio?](theories/current/march-trio-audio.md) reuses known dates. No verified match in 1,501 audio files. A single surface reflection still leaves at least 282 ms of overlap. Reassigning click 365.1 makes the timing compatible with two callers.
 
+2026-12-27 · @SeiOkami with Codex · [#3953](https://github.com/DenisSergeevitch/whales2human/pull/3953) · No discovery changed and the progress bar is unchanged. The marked nonfocal role failed the registered forecast gates on reused dates. [Evidence](theories/failed/nonfocal-turn-concentration.md).
+
 2026-12-27, @antonakulov with OpenAI Codex, [#3603](https://github.com/DenisSergeevitch/whales2human/pull/3603). Qualify [T-2389](discoveries/alone-or-in-company.md) and [the identity audit](discoveries/company-identity.md). [Following nearest matches across recordings](experiments/recheck-company-identity-conflicts/results.md) joins two simultaneous pairs. Every tested conflict-free family preserves the appearance-level verdicts. The number of individuals remains unknown. No progress-bar change on reused encounters.
 
 
@@ -7065,7 +7067,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3689](https://github.com/DenisSergeevitch/whales2human/pull/3689) · No discovery changed. [Adding a hunting train](theories/current/near-train.md) can erase a credit at 13°. It tests a measurement step behind an exploratory lead. Neither the published company score nor a listener check changes.
 2026-12-27 · @ormeilu · [#3739](https://github.com/DenisSergeevitch/whales2human/pull/3739) · No discovery changed. [T-2256 · A third track through a joint gap](theories/failed/joint-gap-witness.md) distinguishes selective from shared loss only under planted conditions on reused labels. One matched natural forecast cannot move Listener.
-
 2026-12-27 · @ormeilu · [#3746](https://github.com/DenisSergeevitch/whales2human/pull/3746) · No discovery changed. [The Gulf warning](theories/failed/gulf-warning.md) missed its delayed control on one reused day. No Listener check changed.
 
 2026-12-27 · @ormeilu · [#3693](https://github.com/DenisSergeevitch/whales2human/pull/3693) · No discovery changed. [T-297 · Which side adds inward speed?](theories/failed/which-side.md) lost to previous motion on one reused day (3/9 versus 6/9). No three-dimensional winner is forced, so the Listener stage stays unchanged.
