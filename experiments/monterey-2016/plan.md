@@ -1,0 +1,70 @@
+# Plan: does 2016 keep the largest share of days with sperm whales off Monterey if all years are counted alike?
+
+28 December 2026, @lemonleks. This plan is public before the sound of 2016 is counted again.
+
+[Oestreich and others 2024](https://doi.org/10.1186/s40462-024-00500-x) listened to 2,640 days of MBARI's hydrophone off Monterey, August 2015 to December 2022. They write that sperm whales "were most often detected in the CCCS during 2016", a year of a marine heatwave and a strong El Niño, and see in it that the whales can answer to a changed ocean. On 63% of the days of 2016 they were heard, on 39 to 50% in the other years.
+
+**All 347 days of 2016, and no others, were made with other settings of the detector.** We ask on how many days of 2016 whales are heard with the settings of the other years.
+
+## What we know before the count
+
+From the authors' own [tables of finds for each day](https://doi.org/10.5281/zenodo.7860426), without any sound:
+
+| | 2016 | August to December 2015, and 2017 to 2022 |
+| --- | ---: | ---: |
+| Days | 347 of 347 | 2,293 of 2,293 |
+| Step from one window to the next | 128 samples (8 ms) | 26 samples (1.6 ms) |
+| Shortest and longest find | 1 and 4 steps, 8 and 32 ms | 5 and 20 steps, 8.125 and 32.5 ms |
+| Finds on a day, median | 14,899 | 3,072 to 6,969 by year |
+
+- Table S3 of the paper names one detector, that of the other years: windows of 512 samples, 95% overlap. The paper, its supplement and the README do not say that 2016 is different. The head of the authors' `presence.R` still names "1/4/4 frames"
+- The change comes on 1 January 2016 and goes after 31 December 2016. The hydrophone was replaced on 13 June 2017, so that is not the reason. The sound files of 2016 have the same form as all others
+- **Which way it works we do not know.** The settings of 2016 give more finds. That can make more rows of clicks, but also break them, because a row counts only if nothing lies between its clicks
+- The step alone does little: with the times of the other years put on the coarse step, their rule gains five days and loses three (worked out by GPT-6.3 Astra, which reviews this work)
+- **On the same hydrophone and the same days of the calendar,** August to December 2015 and January to May 2017 beside 2016, both with 23 recorded hours or more: whales on 160 of 245 days in 2016 and on 117 of 245 in the other two years
+
+## The copy of the detector
+
+The detector is the "band limited energy detector" of Raven Pro. What its settings leave open we read off the authors' tables and nine pieces of 20 minutes: which bins are added up, that the noise is one number for about every two seconds, from which window it is taken, and that Raven seems to work in single precision. [`detector.py`](detector.py) then gave all 16,554 finds with the same start and length. On two whole days on which we tried the program, 10 February 2016 and 18 February 2018, it gave all 6,981 and all 135.
+
+**The proof** is on days on which it has not been tried, each with the settings that the authors used:
+- Seven hard days, picked by GPT-6.3 Astra from the tables: 3 and 4 August 2015, 3 May and 20 September 2016, 25 January and 11 March 2017, 13 July 2018. Some have whales by a single row
+- 10 days drawn at random from August 2015 to May 2017 without 2016, and 10 from July 2017 to 10 December 2018. Later days are [reserved](../monterey-accuracy-reserved.csv) for other tests
+- Every day of 2016 with its own settings, and 120 days of other years with theirs, 60 of each hydrophone
+
+A day agrees if at least 99.9% of the finds are the same in both directions, start and length, and the yes or no is the same. **We go on only if all of the 27 days agree.** Of 2016 at most 1% of the days may differ, and we name each. The lists are drawn: [`days-proof.txt`](days-proof.txt), [`days-2016.txt`](days-2016.txt), [`days-other.txt`](days-other.txt).
+
+## The count
+
+All 347 days of 2016, whole, with the settings of the other years and the authors' own rule (a row of six equal distances, `presence.R`). We leave nothing out, a day that is only partly recorded stays a day, as in the paper.
+
+**1. The place of 2016.** The next largest share is that of 2018, 178 of 357 days, 49.86%. As many would be 173 of 347.
+- **177 days or more:** 2016 keeps the largest share
+- **170 or fewer:** it does not
+- **171 to 176:** too close to call, because three days read wrongly would change the answer
+
+**2. How much of the lead is left where it can be compared best:** on the 245 pairs of days above. As published 2016 leads by 43 days.
+
+The program writes the new finds into files and shows nothing of them until every day is there and the proof holds.
+
+## Told beside it, not decisive
+
+- How many days change from yes to no and from no to yes, and what the lost rows look like
+- The authors looked through 12 days of 2016 by eye and ear and heard whales on five. The published yes and no agree with them on all 12. Do those with the settings of the other years?
+- The other way round: the settings of 2016 on the 120 days of other years
+- January against July, and their Figure 6 for California, with 2016 counted alike. The season does not hang on 2016: without that year January and July lie 32 points apart instead of 28
+- Rows on 25 to 28 July 2016 that repeat every half second, noted in [an earlier card](../monterey-accuracy-card.md) as probably a machine
+
+## What could mislead
+
+- **Fewer days with whales need not mean fewer whales.** The settings of 2016 may hear whales that the others miss. We compare years counted alike, not detectors with the truth
+- **The two hydrophones are different instruments.** MBARI's own notes put their sensitivity about 8.6 dB apart near 2.7 kHz. A constant factor does not matter to this detector, but the noise of the instrument itself does. The authors' file of noise begins in July 2017, so the first one was never compared. Therefore the pairs on the same hydrophone
+- Whether each row is a whale we do not check
+
+## What we have seen of these data
+
+All 2,640 tables were read for their steps, numbers of finds, and yes or no. Three of the nine pieces lie in visits that are reserved for tests of pace and accuracy (24 February 2019, 3 November 2021, 27 February 2022). There we used the times of the finds in the first 20 minutes and looked at no pace. No day of 2016 has been run with the settings of the other years, and no other day with those of 2016.
+
+## What we will not claim
+
+Not that the main result of the paper is wrong: whales were heard more in winter than in summer in the other years too. Not why 2016 was made differently, only the authors can say. A letter with that one question goes into [the log of letters](https://github.com/DenisSergeevitch/whales2human/pull/4536), and the maintainer decides.
