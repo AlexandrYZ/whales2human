@@ -19,7 +19,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-4162 · Permutation-referenced lag-1 closing interval (ICI_last) persistence across four ocean catalogues](cross-ocean-seq-ici-last-lag1-perm.md) · @kviz781 · [#4162](https://github.com/DenisSergeevitch/whales2human/pull/4162). Exploratory cross-ocean lag-1 persistence (`S02` `0.2639`, `S782M` `0.3775`, `S01` `0.5059`, `S03` `0.2219`, all `p < 0.01`). Next: Compare closing-interval lag-1 persistence within vs. across callers on independent paired recordings.
+[T-4162 · Permutation-referenced lag-1 closing interval (ICI_last) persistence across four ocean catalogues](cross-ocean-seq-ici-last-lag1-perm.md) · @kviz781 · [#4162](https://github.com/DenisSergeevitch/whales2human/pull/4162). Exploratory cross-ocean lag-1 persistence (`S02` `0.2639`, `S782M` `0.3775`, `S01` `0.4976`, `S03` `0.2219`, all `p < 0.01`). Next: Compare closing-interval lag-1 persistence within vs. across callers on independent paired recordings.
 
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
