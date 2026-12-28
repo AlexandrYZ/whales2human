@@ -1255,6 +1255,12 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T02 · Opening shape during a reply](recheck-s01-fresh-opening-shape/README.md) · [Plan](recheck-s01-fresh-opening-shape/plan.md). Replay with Python 3.11+, NumPy and the pinned S01 CSV using the score.py and check.py commands in the analysis. Expect 307 primary pairs and 49 distinguishable predictions.
 
+[T-3964 · Faster clicking during a pursuit and vertical braking](recheck-s101b-own-buzz-braking/README.md) · [Frozen plan](recheck-s101b-own-buzz-braking/plan.md) · [Result](../theories/current/own-buzz-braking.md). Replay score.py and check.py with the pinned S101B archive as described in the result.
+
+[T-3956 · Regional rhythm at fixed type](recheck-s782m-shared-type-regional-rhythm-block-transfer/README.md) · [Frozen plan](recheck-s782m-shared-type-regional-rhythm-block-transfer/plan.md) · [Theory](../theories/current/mediterranean-regional-rhythm.md). Replay the score and independent check with pinned S782M CSV outside the checkout. Expect 3 scorable pairs of 5, and visit error 0.07602 vs 0.09635 on 19 date pairs.
+
+[T-3955 · Two-mark participation](recheck-s01-two-mark-participation/README.md) · [Frozen plan](recheck-s01-two-mark-participation/plan.md) · [#3955](https://github.com/DenisSergeevitch/whales2human/pull/3955). Run the two Python replays with pinned S01 and S19A CSVs. Expect 14 issued windows, nine resolved pairs and zero evaluated dates.
+
 [T-3942 · Coda form coverage](recheck-tempo-shape-architecture-transfer/README.md) · [Plan](recheck-tempo-shape-architecture-transfer/plan.md) · [Result](../theories/current/coda-form-coverage.md). Replay score.py and check.py with the three pinned CSVs in the order given in the experiment README. No uneven form met common support.
 
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
@@ -2063,6 +2069,10 @@ T-2847 · [#2847](https://github.com/DenisSergeevitch/whales2human/pull/2847) ·
 ## T-3293 · Can a turn remove its own vote in the planned coda test?
 
 [Plan](course-window-audit/plan.md) · [Replay](course-window-audit/README.md) · [Result](../theories/current/course-window-audit.md)
+
+## T-3948 · A stationary neighbour can fill a pause
+
+[Plan](late-track/plan.md) · [Replay](late-track/README.md) · [Result](../theories/current/late-track.md). Run `python3 -I experiments/late-track/test.py --example` with NumPy, SciPy and Numba. Expect the central gap flags to change from 110 to 100 when six later arrivals enter the catalogue.
 
 ## T-3558 · Later windows in the pace calibration
 
@@ -6853,6 +6863,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1073 · Spectrum before a longer gap](click-accent.md)
 
 [T-2324 · Waveform agreement in gaps between track marks](id-weakarray.md)
+
+[T-3645 · Disjoint histories](id-weakspan/README.md) · [Plan](id-weakspan/plan.md) · Six later mixtures, four deployments. [Peak tracing](id-weakspan/trace.md)
 
 [T-3645 · Selecting weak arrivals](weaker-arrivals/README.md) · [Decision](../theories/failed/weaker-arrivals.md). Recompute from the counts with `python3 -I experiments/weaker-arrivals/report.py` and `python3 -I experiments/weaker-arrivals/held.py --summary` (NumPy).
 
@@ -51933,6 +51945,7 @@ Expect 8,359 linked rows and 8,233 comparable predecessor positions on 126 dates
 
 ## Do associated units grow alike
 
+[T-3957 · Coda recurrence and later photo ID](recheck-photo-coda-recurrence/README.md) · [Frozen plan](recheck-photo-coda-recurrence/plan.md). Replay score.py and check.py with the three pinned inputs as shown in the audit. Expect one primary and nine wider mixed forward dates; no Brier fit.
 [Annual co-photography follow-up](annual-photo-dyads/README.md) with replay and independent recount. It tests individual co-photography recurrence after conditioning on monthly sighting margins and encounter roster sizes.
 
 [Direct pair history versus third-party profiles](recheck-annual-third-party-rosters/README.md) compares the same two candidates on disagreement cases drawn from those year links. The registered weighted result was 54.61% versus 45.39%, with the direction unresolved. [Replay and independent check](recheck-annual-third-party-rosters/README.md#replay-and-independent-check).
