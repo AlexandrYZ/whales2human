@@ -54,6 +54,18 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-3747 · Recorder drift and two-track forecasts](../theories/current/flank-yaw.md#replay) · [Plan](flank-yaw/plan.md) · [Audit](flank-yaw/audit.py) · [Independent count](flank-yaw/check.py). On 85 measured directions the first error cap allowing +0.010 on the 0.1° grid was 0.5° per minute.
 
+**T04 (Track B.2) · `< 3.74 ms` Social-coda dual-path IPI & `T-2994` bridge (`SPIPAN200`, `S2873D`)** (`@rskvazh`, [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172)) · [Result](../theories/current/social-coda-dual-ipi.md) · [Replay](social-coda-dual-ipi/README.md) · [Frozen plan](social-coda-dual-ipi/plan.md) · [Results JSON](social-coda-dual-ipi/results/results.json). Instant pure-stdlib replay & independent 42-digit `Decimal` verification (`< 2 s`, zero downloads):
+
+```sh
+python3 -I experiments/social-coda-dual-ipi/check.py \
+  experiments/social-coda-dual-ipi/results/tracks.tsv \
+  experiments/social-coda-dual-ipi/results/results.json \
+  experiments/social-coda-dual-ipi/results/bridge_calls.tsv \
+  experiments/social-coda-dual-ipi/results/processed.tsv
+```
+
+Expect: `CHECK PASS (0 mismatches)`, `stratum_a_verdict = UNDERPOWERED`, `stratum_ab_verdict = UNDERPOWERED`, `0` Stage-B/C errors across `120` full files (`360` clean / `361` raw tracks after excluding `1` duty-cycled `block_utc` overlap, `11` exact-click bridge calls).
+
 **T02 · Who breaks a pause in May?** [Replay and independent recount](pause-race/README.md) · [Retired forecast](../theories/failed/pause-race.md). On 147 audio-covered windows race loss fell .007631 but any-B loss fell only .001697 against .003710 with displaced endings.
 
 
@@ -1730,6 +1742,8 @@ prints matching grid and stroke counts, then two paired comparisons.
 
 **T-3902 · Spectral runs across oceans** · @eugeneasib · [#3902](https://github.com/DenisSergeevitch/whales2human/pull/3902) · Full gain was −0.1168 nats on 23 Galápagos dates and +0.0385 on 14 Dominica dates. At actual changes the gains were −0.0542 and −0.0788. Fixed 75% repetition beat the run model both ways. [Report and replay](spectral-runs/README.md) · [Plan](spectral-runs/plan.md) · [Output](spectral-runs/result.txt). Review update. The fixed 75% rule had already been scored on the Galápagos dates. A repeat rate learned solely from the training ocean also beat the run model both ways, including every date omission.
 
+**T-4194 · Bearing calibration across dates** · @eugeneasib with OpenAI Codex · [#4194](https://github.com/DenisSergeevitch/whales2human/pull/4194) · The adaptive rule recovered 64/131 links against 70 at 2.5° and 73 at 7.5°. Substitutions after deletion were 7, 11 and 12 respectively. Each made three intact errors. [Report and replay](bearing-transfer/README.md) · [Plan](bearing-transfer/plan.md) · [Output](bearing-transfer/result.txt).
+
 ## Paired pursuit and stroke-drop order
 
 [T-3014 result](../theories/current/pursuit-before-stroke-drop.md) · [Frozen plan](recheck-pursuit-before-stroke-drop/plan.md) · [Aggregate output](recheck-pursuit-before-stroke-drop/output.json).
@@ -1992,6 +2006,8 @@ count and accuracy gain, expressed as a fraction.
 ## T-3427 · Three-dimensional AR40 check close to AMAR705
 
 [Reproduction and credits](ble-close-approach/README.md) · [Plan](ble-close-approach/plan.md). Over 59 blocks the 3D median error was 1.69° for the anchored projection and 4.99° for the ship shift. The 3° margin held at 7 s but failed at 17 s.
+
+**T-4207 · Pulse spacing in 17 Blake minutes** · @eugeneasib with OpenAI Codex · [#4207](https://github.com/DenisSergeevitch/whales2human/pull/4207) · On channel 1, 5/34 links cleared quality and 3 agreed. None of 17 minutes supported a full comparison. Channel 2 gave zero agreements among four usable original links. [Report and replay](ble-pulse-spacing/README.md) · [Plan](ble-pulse-spacing/plan.md) · [Output](ble-pulse-spacing/result.txt).
 
 ## T-3298 · Do the two November exceptions survive a search for alternative arrivals?
 
@@ -64078,16 +64094,18 @@ python -IB experiments/recheck-echo-speed/tighten_check.py
 
 ## T-2805 Chance summary
 
-[T-2805](../theories/current/chance-summary.md) · [Plan](chance-summary/plan.md) · [Table of the 269 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt). Python 3.11 or later, no packages, no input outside this repository
+[T-2805](../theories/current/chance-summary.md) · [Plan, with the note on the update](chance-summary/plan.md) · [Table of the 393 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt) · [Second reading of the update](chance-summary/attack-3.md). Python 3.11 or later, no packages, no input outside this repository
 
 ```sh
 python3 -I experiments/chance-summary/select.py
-python3 -I experiments/chance-summary/count.py
+python3 -I experiments/chance-summary/count.py | diff - experiments/chance-summary/count.txt
 ```
 
-Expect 269 pages listed, 261 by the opening and 8 by a link, at `a483215b1`. That is the first commit with the script, and it has the pages of `b580d8eb2`. Pages merged or edited later change the list. At `3a12df23e`, after the merge of `main` at `8e2e750d5`, it has 273, 263 by the opening and 10 by a link: five pages were added, and `theories/failed/memory-or-dive.md` left it when a correction rewrote its opening. Then 52 yes, 162 partly, 55 no, 60 pages of the table linked on the guide and five linked pages outside it, one of them the page of the lookup tool.
+**First reading, 25 December 2026.** Expect 269 pages listed, 261 by the opening and 8 by a link, at `a483215b1`. That is the first commit with the script, and it has the pages of `b580d8eb2`. Pages merged or edited later change the list. At `3a12df23e`, after the merge of `main` at `8e2e750d5`, it has 273, 263 by the opening and 10 by a link: five pages were added, and `theories/failed/memory-or-dive.md` left it when a correction rewrote its opening. The marks of that reading are 52 yes, 162 partly and 55 no. When it was merged, 60 pages of the table were linked on the guide and five linked pages were outside it, one of them the page of the lookup tool.
 
-In the table `scope` and `kinds` are the judgement of five agents, one per page. The lookup is `python3 -I tools/check_guide_numbers.py theories/current/chance-summary.md --all --chance`, with [the tool](../tools/guide-numbers.md) of [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796). The two attack reports are kept as written; their line numbers are those of the first draft.
+**Update, 27 December 2026.** After the merge of `main` at `b33d2fa30` the rule lists 390 pages, 367 by the opening and 23 by a link. It lists the same 390 at `5b9dbeb7d`, the last commit merged before the pull request, and at `191248e73`, merged during its review. The table has 393 rows. The 269 of the first reading stand as they were, with `listed_by` as on 25 December. The 124 new ones were each read in full by one reader: 123 by readers 6 to 8 at `b1c0f9690`, where the rule listed 389, and `theories/failed/pulse-turn.md`, which came with the merge of `b33d2fa30`, by the writing agent as reader 9. Their marks are 32 yes, 67 partly and 25 no, which gives 84, 229 and 80 together. Three pages of the first reading are no longer listed, since a correction rewrote their opening: `theories/current/companion-stop.md`, `theories/current/joint-switch.md` and `theories/failed/memory-or-dive.md`. They stay in the table. `count.py` now runs the rule itself and prints what is listed and not in the table, and the reverse. 72 pages of the table are linked on the guide and fifteen linked pages are outside it, one of them the page of the lookup tool. At `35de5484a`, merged on 28 December after the maintainer's review, the rule lists 407 pages, 384 by the opening and 23 by a link. At `2b0d7aba3`, merged the same day, it lists 411, 388 by the opening and 23 by a link. The 21 that are not in the table were not read or marked, and `count.txt` names them. The `diff` above prints nothing on this branch after that second merge. Pages merged or edited later change the list again, and with it the lines of `count.py` on what the rule lists now and what the guide links.
+
+In the table `scope` and `kinds` are the judgement of agents, one per page. Readers 1 to 5 marked from the first 40 lines and were to read the pages marked yes or partly in full. Readers 6 to 9 read every page in full before marking it. The lookup is `python3 -I tools/check_guide_numbers.py theories/current/chance-summary.md --all --chance`, with [the tool](../tools/guide-numbers.md) of [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796). The attack reports are kept as written. The line numbers of the first two are those of the first draft, and those of the third are those of the draft of the update before its corrections.
 
 ## T-3587 Tests that still say yes when the partner's calls are moved
 
@@ -66483,4 +66501,16 @@ python3 -I experiments/s429c-final-click-depth-fraction-vs-max-depth/check.py --
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3321`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4193 · Within-date coda duration vs. interval CV across Mediterranean BAL and HEL (S782M) (Exploratory)
+
+[Result](../theories/current/s782m-ici-cv-vs-duration.md) · [plan](s782m-ici-cv-vs-duration/plan.md) · [scorer](s782m-ici-cv-vs-duration/score.py) · [stdlib verifier](s782m-ici-cv-vs-duration/check.py). Reuses pinned `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`, `clean`, 33 `T-3340` duplicates excluded) outside the repository.
+
+```bash
+python3 -I experiments/s782m-ici-cv-vs-duration/score.py --self-test
+python3 -I experiments/s782m-ici-cv-vs-duration/score.py --data-dir "$D" --json-out "$D/t4193.json"
+python3 -I experiments/s782m-ici-cv-vs-duration/check.py --data-dir "$D" --score-json "$D/t4193.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3139`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
