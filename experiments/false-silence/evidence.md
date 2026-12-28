@@ -31,7 +31,7 @@ A mark is one class in one hour. Of 24 columns 15 have marks at exactly the hour
 **What the slip does** ([picture](before-after.svg), [effect.txt](effect.txt)):
 
 - From July 2017 on 69% of the marks of bottlenose dolphins and melon-headed whales lie between 18:00 and 6:00 Hawaiian time in the table, and 94% once they are moved back, as in the years before. Rough-toothed dolphins 75 and 89% in the same span
-- In the table false killer whales have their highest share of hours in 2016 and no mark in 2019. Moved back, 2019 has the highest share. Goose-beaked whales are marked in 0.6% of the hours of 2018 in the table, and in 0.2% moved back
+- In the table false killer whales have their highest share of hours in 2016 and no mark in 2019. Moved back, 2018 and 2019 have the highest shares, 0.7 and 0.8% of the hours of recorders with a file of this class, and no recorder of 2017 has one. Goose-beaked whales are marked in 0.6% of the hours of 2018 in the table, and in 0.2% moved back
 
 **The paper** of the same author ([Ziegenhorn and others 2023](https://doi.org/10.1002/ece3.9688)) gives in Table 3 how many hours with a class went into the models. For its deployments, and with the first row of each hour that stands twice, the labels give all 22 numbers exactly and fit both "<100". The table differs from five of the numbers and from one "<100", for instance with 1,508 hours of *Kogia* off Hawaii Island against 1,612. This does not tell which times went into the models.
 

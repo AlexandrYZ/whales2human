@@ -1,7 +1,8 @@
 """Do the columns of the Hawaiian table stand at the hours of the labels they were made from?
 
   python3 columns.py check LABELS TABLES       each column against its labels, before and after its counts are moved back, and the numbers of hours in the paper
-  python3 columns.py mended LABELS TABLES      writes hawaii-hours.csv.gz: the whole table with the counts of the seven columns at their right hours, and where there are no labels or few
+  python3 columns.py mended LABELS TABLES      writes hawaii-hours.csv.gz: the whole table with the counts of the seven columns at their right hours, empty cells where a
+                                               deployment has no file for a kind, and a column that tells where there are no labels or few
   python3 columns.py copy LABELS TABLES OUT    writes the three files of the table as they are, but for these columns. No row is left out
   python3 columns.py effect LABELS TABLES      what the slip does to the night, the months and the years off Hawaii Island
   python3 columns.py daily DAILY               whom do the author's daily counts of 2023 agree with, the released hours or the mended? DAILY is the folder with Hawaii_counts_finalData.csv and
@@ -74,8 +75,13 @@ def mended(folder, tables):
         d.insert(0, "site", site)
         d["effort"] = np.select([silent(d, site), d.deployment.isin(FEW.get(site, []))], ["no labels", "few labels"], "ok")
         out[site] = d.rename(columns={"t": "utc"} | {f"{k}_counts": k for k in KINDS}).assign(**{f"{k}_as_released": d[f"{k}_counts"] for k in SLIPPED})
-    for site, kind, t, r, v, labels, back, _ in slipped(folder, tables):
-        out[site][kind] = back
+    for site, kind, t, r, v, labels, back, none, _ in columns(folder, tables):
+        if ((v > 0) != (back > 0)).any():
+            out[site][kind] = back
+        for n in none:
+            out[site].loc[r[n], kind] = np.nan  # nobody can tell from the release, and a zero would say that it was not there
+        if labels.any() and not v.any():
+            out[site][kind] = np.nan  # goose-beaked whales at Kauai: the column is zero throughout, and there are labels
     a = pd.concat(out.values()).assign(noaa="not rated")
     for (site, n), g in pd.read_csv(HERE / "noaa.csv", parse_dates=["utc_from"]).groupby(["site", "deployment"]):
         x = (a.site == site) & (a.deployment == n)
@@ -90,9 +96,10 @@ def mended(folder, tables):
         x = (a.site == g.site) & (a.deployment == g.deployment) & (a.utc >= g.from_utc) & (a.utc + pd.Timedelta("1h") <= g.to_utc)
         a.loc[x & ~a.utc.isin(labelled), "effort"] = "no recording"
     a = a[["site", "deployment", "utc", "effort", "noaa", *KINDS, *(f"{k}_as_released" for k in SLIPPED)]]
-    assert not a.isna().any(axis=None)
+    assert not a.drop(columns=list(KINDS)).isna().any(axis=None)
     a.to_csv(MENDED, index=False, date_format="%Y-%m-%d %H:%M", float_format="%g", compression={"method": "gzip", "mtime": 0})
     print(len(a), "rows.", a.groupby(["site", "effort"]).size().to_dict(), a.noaa.value_counts().to_dict())
+    print("Empty cells:", {f"{site} {kind}": sorted(set(g.deployment[g[kind].isna()])) for site, g in a.groupby("site") for kind in KINDS if g[kind].isna().any()})
 
 
 def daily(folder):

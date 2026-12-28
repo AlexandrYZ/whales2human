@@ -17,7 +17,9 @@ def panel(x0, title, names, lines, top, night=None):
     for g in range(5):
         v = top * g / 4
         out.append(f'<path d="M{x(0):.1f} {y(v):.1f}H{x(len(names) - 1):.1f}" class="g"/><text x="{x(0) - 6:.1f}" y="{y(v) + 4:.1f}" class="n" text-anchor="end">{v:g}%</text>')
-    out += [f'<path d="M{"L".join(f"{x(i):.1f} {y(v):.1f}" for i, v in enumerate(line))}" class="{c}"/>' for c, line in lines.items()]
+    for c, line in lines.items():
+        known = [i for i, v in enumerate(line) if v == v]
+        out.append(f'<path d="{"".join(f"{"L" if i - 1 in known else "M"}{x(i):.1f} {y(line.iloc[i]):.1f}" for i in known)}" class="{c}"/>')
     out += [f'<text x="{x(i):.1f}" y="{TOP + H + 17}" class="n" text-anchor="middle">{n}</text>' for i, n in enumerate(names) if n != ""]
     return "".join(out) + f'<text x="{x(0):.1f}" y="{TOP - 12}" class="t">{title}</text>'
 
@@ -27,7 +29,7 @@ def main():
     d = d[d.site == "Hawaii"]
     local = d.utc - pd.Timedelta("10h")
     late, ok = d.utc >= "2017-07-01", d.effort == "ok"
-    share = lambda x, by: 100 * (x > 0).groupby(by).mean()
+    share = lambda x, by: 100 * (x > 0).astype(float).where(x.notna()).groupby(by).mean()  # empty where the release has no labels of the class
     hours = [*range(12, 24), *range(12)]
     by_hour = {c: share(d[k][q], local.dt.hour[q]).loc[hours] for c, k, q in (("b", "Tt_Pe", ok & ~late), ("r", "Tt_Pe_as_released", late), ("m", "Tt_Pe", ok & late))}
     by_year = {c: share(d[k][q], local.dt.year[q]) for c, k, q in (("r", "Pc_as_released", d.utc.notna()), ("m", "Pc", ok))}

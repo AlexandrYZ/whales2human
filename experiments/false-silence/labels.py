@@ -29,7 +29,7 @@ def archive():
 
 
 def files(folder):
-    """{(H, A or P and number, class): file}. A kind that was never found in a deployment has no file"""
+    """{(H, A or P and number, class): file}. Some deployments have no file for a kind. Whether it was looked for there the release does not tell"""
     all_ = {m: p for p in pathlib.Path(folder).glob("*.mat") if (m := NAMES.fullmatch(p.name))}
     if len(all_) != 328:
         raise SystemExit(f"{len(all_)} of 328 files, first: python3 labels.py get {folder}")
