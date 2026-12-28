@@ -117,7 +117,7 @@ def unit_stats(dvals: dict[str, float], n_items: int, seed: int) -> dict:
 def filter_rows(rows, spec):
     out = []
     for r in rows:
-        if r["vowel"] not in ("a", "i") or r["dur"] is None or r["dur"] <= 0 or r["nclicks"] < 3:
+        if r["vowel"] not in ("a", "i") or r["dur"] is None or r["dur"] <= 0:
             continue
         if spec == "G1" and r["nclicks"] < 4:
             continue
