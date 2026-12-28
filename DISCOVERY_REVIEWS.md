@@ -7041,3 +7041,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @ormeilu · [#3708](https://github.com/DenisSergeevitch/whales2human/pull/3708) · No discovery changed. The [T-2619 replay](experiments/slow-answers/prefix/README.md) limits which second starts follow an observable series. It cannot settle an answer to a single click or change the T-2038 comparison between recordings. No progress check changed.
 2026-12-27 · @ormeilu · [#3727](https://github.com/DenisSergeevitch/whales2human/pull/3727) · No discovery changed. The [T-2619 gap audit](experiments/slow-gap/README.md) found one forecast on reused recordings with uncertain attribution. It missed by 443 ms against 82 ms on own pace and leaves the separate question of starts open.
 
+2026-12-27 · @ormeilu · [#3730](https://github.com/DenisSergeevitch/whales2human/pull/3730) · No discovery changed. [T-3730 · Delayed type](theories/failed/delayed-type.md) raised prediction error against combined history on reused dates. No Listener check passed.
+
