@@ -90,6 +90,9 @@ def after(*files):
         print(f"{name}: {k.m.sum():,}, " + ", ".join(f"{w} min ears {k[f'ears{w}'].sum():,} eyes {k[f'eyes{w}'].sum():,} both {k[f'both{w}'].sum():,}" for w in (10, 20, 30)))
         if "hole" in name:
             show(name, k)
+    gone = pd.read_csv(R.HERE.parent / "behaviour-labels/deployments.csv").set_index("tag").off_whale_s
+    late = [np.arange(int(listed[tag]["t"][0]) + 3600, int(min(listed[tag]["t"][-1], np.flatnonzero(np.isfinite(p))[-1])), 10) - gone[tag] for tag, p in deep.items()]
+    print(f"Dominica, moments after the tag came off its whale: {sum((x > 0).sum() for x in late)}, at most {max(x.max() for x in late):.0f} s after")
     weak(listed, deep)
 
 
