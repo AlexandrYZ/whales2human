@@ -19,6 +19,8 @@
 
 2026-12-27 · @weals-theater · [#4096](https://github.com/DenisSergeevitch/whales2human/pull/4096) · No discovery changed. [T-4096 · Which end has the longest gap?](theories/current/edge-recount.md) compares positions after the call. A common excess beyond two timing trends failed on reused recordings. No forecast or listener check changed.
 
+2026-12-27 · @crimeacs · [#4329](https://github.com/DenisSergeevitch/whales2human/pull/4329) · No discovery changed and the progress bar is unchanged. [T-4329 · Seen but silent](theories/failed/seen-but-silent.md) is about humpbacks. It asks how much a silent hydrophone is worth, and shows a control that passed because it lacked the animal that fooled us.
+
 2026-12-28 · @Grigory1606 · [#4240](https://github.com/DenisSergeevitch/whales2human/pull/4240) · No discovery changed. [T-4240](theories/failed/copy-weight.md) found no gain from fixed or context weights on the same seven dates.
 
 2026-12-27 · @loglapa · [#4079](https://github.com/DenisSergeevitch/whales2human/pull/4079) · No discovery changed. T-4079 · [Alignment of predicted rises](theories/current/rise-alignment.md) used three previously examined dates.
