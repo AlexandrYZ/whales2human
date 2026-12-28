@@ -6,3 +6,4 @@ numpy==2.3.5
 pycparser==3.12
 scipy==1.18.1
 soundfile==0.14.0
+typing-extensions==4.16.0
