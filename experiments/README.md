@@ -64360,4 +64360,4 @@ python3 -I experiments/s19a-solo-vs-exchange-mean-ici/score.py --data-dir "$D" -
 python3 -I experiments/s19a-solo-vs-exchange-mean-ici/check.py --data-dir "$D" --score-json "$D/t4147.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0392`, `p = 0.6920`), and `CHECK_PASS max_diff=1.388e-17`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0092`, `p = 0.9447`), and `CHECK_PASS max_diff=1.388e-17`.
