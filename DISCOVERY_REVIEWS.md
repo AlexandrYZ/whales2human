@@ -2,8 +2,6 @@
 
 # Discovery review history
 
-2026-12-28 · @weals-theater · [#4420](https://github.com/DenisSergeevitch/whales2human/pull/4420) · [T-4420](experiments/audit-packets/README.md) · No discovery changed. This measures a proposed audit's error risk conditional on unverified coverage and sensitivity assumptions. The reused binary roles leave true voices, natural timing and listener behavior open.
-
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
@@ -6992,6 +6990,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · [#3718](https://github.com/DenisSergeevitch/whales2human/pull/3718) · @sergey-nechaev · No discovery changed. Seven rows more in the [list of known faults](tools/known-faults.md), each from a page that was already on main, and one row made exact: [how much of each click list of S429C stands in rapid runs](experiments/buzz-marks/README.md#how-much-of-each-list-stands-in-rapid-runs), with the lists that were checked against independently marked buzzes. No study was scored again. A tool, no result about whales.
 
 2026-12-27 · @ormeilu · [#3747](https://github.com/DenisSergeevitch/whales2human/pull/3747) · No discovery changed. [T-3747](theories/current/flank-yaw.md) bounds sensitivity of 85 issued directions to recorder motion chosen with hindsight. There was no simultaneous ship reference and no new listener evidence.
+
+2026-12-28 · @weals-theater · [#4420](https://github.com/DenisSergeevitch/whales2human/pull/4420) · [T-4420](experiments/audit-packets/README.md) · No discovery changed. This measures a proposed audit's error risk conditional on unverified coverage and sensitivity assumptions. The reused binary roles leave true voices, natural timing and listener behavior open.
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 
