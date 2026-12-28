@@ -421,6 +421,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3386 · Natural click recovery](natural-bins.md) found 262 versus 257 marks at equal unmatched counts. One PASCAL date passed clock checks. Obtain new independently timed, exhaustively marked recordings.
 
+[T-3543 follow-up · A spherical path for each short sequence](ble-ray-speed.md). All 51 fit separately. Test one measured clock across a whole minute.
+
 [T-3415 · Time-matched BLE directions and delays](ble-bin-geometry.md) · @eugeneasib · [#3415](https://github.com/DenisSergeevitch/whales2human/pull/3415). None of 120 choices of ten-second intervals fit a shared height difference within 14 m. Minimum excess is 144.82 m beyond the 15 m timing allowance. Check individual arrivals against independently timed direct paths.
 
 [T-3457 · No Knudsen product timestamps cover the first BLE overlap, even with a minute of padding](knudsen-clock.md). Find time-stamped transmission records and verify the emitted band before receiver matching.

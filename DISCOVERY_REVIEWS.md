@@ -203,6 +203,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3543](https://github.com/DenisSergeevitch/whales2human/pull/3543) · No discovery changed. [T-3543](experiments/lag-conflict/README.md) Fixed peaks and directions only. The diagnostic uses five minutes on one other date, with no replay of reserved outcomes.
 
+2026-12-28 · @ormeilu · [#4355](https://github.com/DenisSergeevitch/whales2human/pull/4355) · No discovery changed. [T-3543 follow-up](experiments/ble-ray-speed/README.md) fits short paths with separate clock offsets on one reused date. The ranges are unverified and no listener is identified.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3547](https://github.com/DenisSergeevitch/whales2human/pull/3547) · No discovery changed. [T-3547](experiments/curvature-bound/README.md) The true ranges are unknown and unmatched directional means and delay medians need an additional error term.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3552](https://github.com/DenisSergeevitch/whales2human/pull/3552) · No discovery changed. [T-3552](experiments/autec-echo/README.md) A wrong shift beats the prediction on both dates. Recurrent gaps are not verified echoes.

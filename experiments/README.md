@@ -195,6 +195,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict/README.md) · [Plan](lag-conflict/plan.md) · [Output](lag-conflict/result.txt). Even a 90 m perturbation falls short of the 117.910 m minimum. In 26 nonreserved bins the largest nearest-pair change was 2.460 ms versus 5.257 ms for farthest pairs.
 
+[T-3543 follow-up · Continuous paths on five Blake minutes](ble-ray-speed/README.md) · [Plan](ble-ray-speed/plan.md) · [Scores](ble-ray-speed/result.txt) · [Constructions](ble-ray-speed/arc.txt). All 51 sequences admit motion in the unrestricted height model with range from 500 m. At a 1 km floor only 49 do.
+
 
 [T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms/README.md) · [Plan](photo-forms/plan.md) · [Output](photo-forms/result.txt). After excluding two empty groups the dominant-form removal kept 28/38 and 33/39 nearest neighbors versus 84.75% and 75.73% in frequency-matched controls.
 
