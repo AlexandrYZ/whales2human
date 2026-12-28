@@ -42579,6 +42579,25 @@ outcome and both forecasts. Expect no Both events in any external
 archive and two Tolerance events across the three. The second command
 checks all 27 rows for the nine transfers including noGAL.
 
+## Can two Gulf tag alignments predict the third?
+
+[T-996 follow-up](../theories/failed/gulf-triangle.md) · [Plan](gulf-triangle/plan.md)
+· [Input and coverage check](gulf-triangle/README.md).
+Use only the [S429C click list](click-imprint/README.md#inputs-and-commands)
+outside the checkout. Python 3.12 and NumPy 2.2.6.
+
+```sh
+python -I experiments/gulf-triangle/test_method.py &&
+python -I experiments/gulf-triangle/run.py --control &&
+python -I experiments/gulf-triangle/run.py "$D/S429C/clall.txt" &&
+python -I experiments/gulf-triangle/review.py "$D/S429C/clall.txt"
+```
+
+Expect twelve tests and four artificial recoveries. The original
+`Decision shift won` marks a failed selection. No rotation qualified.
+The [local comparison](../theories/failed/gulf-triangle.md#how-often-would-arbitrary-offsets-do-as-well)
+uses 236, 220 and 110 early offsets at 6 s spacing.
+
 ## Gulf tag depth clock
 
 [T-996](../theories/failed/gulf-tag-depth-clock.md) · [script](tag_profile.py) · Python 3.14.6. Set `D` to an input folder outside the checkout. Obtain `clall.txt` from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) via the supplement's Related Files link. Save the full [S344L](../SOURCES.md#s344l-three-tag-distances) appendices V2 as `latte.pdf`. Both SHA-256 pins are in the source entries and enforced by the script. No manual scoring.
