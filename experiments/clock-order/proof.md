@@ -1,118 +1,121 @@
-# Bounds for overlapping windows and monotone weights
+# Which pairs can a common clock produce?
 
-Performed by: @weals-theater with OpenAI Codex
+This proof expands the [plan](plan.md) to answer the converse as
+well. It applies to **two repetitions at a time**, with complete
+strictly ordered marks within each voice. The existence of a clock for
+every pair need not give one set of templates for three repetitions.
 
-## Sharp order bounds
+For overlap p the latent times are
 
-For label $t$ let $e_t$ be its unit vector. Use the multiclass Brier
-loss $\|e_t-p\|^2$. The gain over $q$ is
+```
+A_i = a_p + r_p x_i      B_j = b_p + s_p y_j
+```
 
-$$g_t(p)=2(e_t-q)^\top(p-q)-\|p-q\|^2.$$
+with x and y strictly increasing and r and s positive. In q keep the
+templates and change the onsets. In the rigid model all scales are 1.
+In the other model change each scale at will. In either case transform
+the combined times by one strictly increasing function per overlap.
+On finite lists this permits any assigned times with exactly the same
+order, by piecewise linear interpolation and positive slopes outside
+the data range. We allow each mark an absolute error δ.
 
-When the past is summarized by **fractions** at each stamp, changing
-which call is first in a tied stamp changes only its own target
-score. The stamp's fractions in later histories stay fixed. Thus
-each window can attain its minimum simultaneously with all others.
-Similarly for maxima. Windows are still dependent.
+## The test
 
-In the hypothetical comparison with **known order**, the first
-and last labels within a stamp must be jointly possible. If there
-are multiple calls, pick two different marks. They can share a label.
-Every such choice extends to an order by filling the middle arbitrarily.
-The first mark supplies the target, the last supplies the predictor in
-a later history. Keep as state the last labels of the previous four
-stamps. At the next stamp, try every feasible pair of first and last
-labels. Add the score given the state and the first label, or zero
-for an unscored target. Append the last label and trim the state.
-For each state keep the smallest and largest cumulative score over
-all paths reaching it. A barrier resets the history. Since no later
-score looks further back, induction gives sharp extrema at the end.
-Computing separate minima window by window would allow conflicting
-orders for the same stamp. Of 120 synthetic examples, 49 had at least
-one bound strictly tightened by enforcing a common order.
+A cell (i,j) is **plus** when A comes before B in p and after B in q.
+It is **minus** when the reverse holds. Require both observed
+separations strictly above 2δ. Look for two opposite signs on a
+chain of increasing i and increasing j. For the second model require
+three alternating signs on such a chain.
 
-## Any monotone weighting
+**Necessity.** Any two opposite signs have strictly ordered indices
+in the same direction. Indeed, for a plus (i,j) and minus (k,l) with
+i ≤ k, in p we have B_l before A_k and A_i before B_j. In q we have
+B_j before A_i ≤ A_k before B_l, forcing j < l. Equality i = k
+is impossible by p. Thus the A span contains the B span strictly in
+p, and B contains A strictly in q. All four inequalities survive the
+allowed errors. With increasing clocks these strict containments must
+hold in latent time too.
 
-Write $h_1,\ldots,h_4$ for the four historical stamp fractions, oldest
-first, and $b_j$ for the average over the latest $j$ stamps. The
-baseline is $q=b_4$. If weights $w_1\le w_2\le w_3\le w_4$ are
-nonnegative and sum to one, put $w_0=0$ and
+For rigid templates this requires two opposite length inequalities.
+With separate rates it requires
 
-$$u_j=j(w_{5-j}-w_{4-j}), \qquad j=1,2,3,4.$$
+```
+r_p / s_p > (y_l − y_j) / (x_k − x_i) > r_q / s_q .
+```
 
-These coefficients are nonnegative and sum to one. Each $h_i$
-has coefficient $\sum_{j=5-i}^4 u_j/j=w_i$ in the mixture of the
-$b_j$. Conversely every such mixture gives nondecreasing weights.
-Keep only the first three mixture coefficients in $x$ and require
-$x\ge0$, $\sum x_j\le1$. With columns of $D$ given by $b_j-q$ for
-$j=1,2,3$, we have $p=q+Dx$.
+A minus followed by a plus requires the reverse ordering of rate
+ratios. Three alternating signs demand both at once.
 
-For window $i$ and possible first label $t$, put
-$a_{it}=2D_i^\top(e_t-q_i)$. Let $\omega_i$ be the reciprocal of
-the number of scored dates times the reciprocal of the number of
-scored windows on its date. The **worst** possible gain is
+## Converse for one direction
 
-$$F(x)=\sum_i\omega_i\min_t(a_{it}^\top x)-x^\top Hx,\qquad
- H=\sum_i\omega_iD_i^\top D_i.$$
+First suppose that all changes in order are of one sign, say B moves
+later from p to q. Start with complete orders. For each j, place two
+ends, start B_j in p and finish B_j in q, among **one** list of A's.
+The finish is in the same or a later gap between A's. Include exterior
+gaps. Within each gap put all starts in j order before all finishes
+in j order. This interleaving respects both given orders.
 
-The minimum is attainable separately for each window by the first
-argument. $H$ is positive semidefinite. Along any ray $x=\lambda v$
-with unit coefficient sum in $v$, $0\le\lambda\le1$, we obtain
-$\lambda A-\lambda^2 B$, where $A$ is the weighted sum of the
-least linear slopes and $B=v^\top Hv\ge0$. If $A<0$, every positive
-strength loses in the worst case. If $B>0$, the optimum is
-$A/(2B)$ clipped to the unit interval. The corresponding formula for
-the mean score uses the mean slope over calls at each target.
+We can give every resulting interval length one, retaining this whole
+order. Place starts in turn. Each new start should follow the last
+start and all previous finishes prescribed to precede it. It must
+precede each previous finish prescribed to follow it. This open
+interval is nonempty because the previous start already precedes
+all those latter finishes. The new finish one unit later follows all
+earlier finishes. Finally insert A's in the remaining gaps. This is a
+rigid solution with only B translated. Swap p and q for the other
+sign. When nothing changes, either construction works.
 
-For the initial boost, $v=(1,0,0)$. The fitted sample's lower slope
-is −.01084648, the mean slope +.02411058 and the cost .30298423.
-At the original strength 1/8 the cost term alone is about .004734.
-The mean gain would peak at about +.000480 near strength .03979.
-This does not change the failure of the original prediction.
+**Allowing error.** For this direction a forbidden cell would have
+A definitely earlier than B in p but definitely later in q. Put all
+A marks δ later and B marks δ earlier in p, breaking ties with B
+first. In q move A earlier and B later, breaking ties with A first.
+This minimizes the number of A's before each B in p and maximizes it
+in q. With no forbidden cell the resulting complete orders have only
+the allowed direction. Each order is attainable within δ plus an
+arbitrarily small positive amount.
 
-## How the code certifies the optimum
+## Converse for two directions
 
-All target ties in the direction triangle occur on lines
-$(a_{it}-a_{is})^\top v=0$. Cut the triangle at these lines,
-triangulate each region and join each triangle to the origin.
-Within each resulting tetrahedron the least slope is fixed up to
-ties and the objective is one concave quadratic. Check a stationary
-point on every face, including the full tetrahedron and each edge,
-and check all vertices. If a face's Hessian is singular, either no
-stationary point lies inside or a flat direction at a maximizer
-extends to the boundary. Subfaces therefore suffice. The same
-reason handles a linear tie breaker among maximizing points. The
-computations and comparisons use rational arithmetic.
+Suppose both signs occur but there is no alternating triple.
+Every plus precedes every minus on the index grid, or the reverse.
+Indeed, each pair of unlike signs is strictly comparable as proved
+above. If both orderings occur, reading the signs by increasing i
+gives at least three alternating runs, hence a triple. Exchange p and
+q if needed so the plus signs come first.
 
-For a separate certificate at a proposed maximum $x$, take the
-one-sided derivative in a displacement $d$:
+Let I be the greatest A index in a plus cell and J the greatest B
+index in a plus cell. Cut off a common prefix of the first I A marks
+and the first J B marks. No forced order in either observation
+requires a suffix mark before a prefix mark. To check the boundary,
+B_J is definitely earlier in q than some A with index at most I.
+If any later A were definitely before B_J in p that would give a
+larger plus. And A_I is definitely earlier in p than some B with
+index at most J. If any later B were definitely before A_I in q
+that too would give a larger plus. Within each role order is fixed.
 
-$$F'(x;d)=\sum_i\omega_i\min_{t\in T_i(x)} a_{it}^\top d
-             -2d^\top Hx,$$
+Thus B moves earlier in the prefix and later in the suffix, with
+unforced comparisons completed as in the one-direction construction.
+Reverse both prefix orders. On each piece separately B can now move
+one unit later with A fixed. Apply the function t ↦ 2ᵗ to these
+latent coordinates. Reflect the prefix through zero to restore its
+order. In both pieces A is fixed and B positions in q are twice
+their positions in p. The prefix is negative and the suffix positive.
+This gives **one** increasing template per role with B scaled by two.
 
-where $T_i(x)$ comprises all minimizing labels at $x$. Every feasible
-direction extends to a point on the boundary of the coefficient
-simplex, and the derivative is positively homogeneous. Split its four
-translated boundary faces at equalities among **active** labels only.
-This derivative is linear on each piece. Nonpositive values at every
-vertex certify global optimality by concavity. [tetra.py](tetra.py)
-also checks the original triangles' combined area, their active slopes,
-and all 969 mixtures in sixteenths for each fitted sample.
+We used only the absence of forced comparisons in the wrong direction
+when joining the pieces. To see why this suffices, take any proposed
+complete order of marks with observed times z₁,…,zₙ. If no earlier
+entry exceeds a later one by more than 2δ, the running maximum of
+zₖ − δ through position k lies within that entry's allowed interval.
+Add strictly increasing positive offsets below any ε to obtain the
+desired strict order within δ + ε. Use the interpolating clocks above.
 
-## A simpler obstruction to transfer
+## Consequence
 
-A single possible assignment of first calls is enough to rule out
-a robust improvement for a year if all three mean slopes under that
-assignment are nonpositive. Indeed, any mixture gives a nonpositive
-linear term and subtracts a nonnegative cost. Strictly negative slopes
-rule out even tying the baseline for any nonuniform mixture on that
-assignment. [scope.py](scope.py) takes the lowest band in each tied
-stamp and computes the three slopes by differencing direct squared
-losses at strengths zero, one half and one. For a quadratic gain
-vanishing at zero the slope is $4g(1/2)-g(1)$.
-
-Independently, if the optimal worst-case gain on a union of years
-is zero, no **common** weight vector can have strictly positive
-worst-case gains in each of those years. Otherwise the weighted
-average would also be positive. The lowest-band witness has the
-advantage of giving an explicit order on one year.
+For a chain take half the smallest absolute separation at its cells
+in either repetition. The largest such value for a forbidden chain
+(zero if none) is **exactly the infimum per-mark error** permitting
+the corresponding two-overlap model. Below it the obstruction is
+strict. Above it the constructions give a solution. Whether equality
+itself suffices can depend on ties. The planned test counts only
+strict obstructions. The infimum says nothing about their cause.

@@ -1,198 +1,159 @@
-# A recent repeat need not improve a Pacific forecast
+# T-4016 · Can a common change of speed explain two overlapping codas?
 
-28 December 2026 · [T-4409](https://github.com/DenisSergeevitch/whales2human/pull/4409)
-· Performed by: @weals-theater with OpenAI Codex
+27 December 2026 · Performed by: @weals-theater with OpenAI Codex · [#4016](https://github.com/DenisSergeevitch/whales2human/pull/4016) · [T02](../../theories/current/shared-rhythm.md)
 
-**The earlier repeat comparison holds. My prediction failed.** In
-3,445 windows on 54 dates, giving the latest stamp extra weight raised
-mean squared probability loss by .00172 when averaging over possible
-target calls. Even the sign depends on which tied call came first.
+**Nine of 74 blocks need something beyond fixed rhythms on a common
+clock with a twofold speed range. Allowing each call its own overall
+tempo gives an explicit common-clock fit in all 74.** These are
+compatibility results for annotated arrivals. The twofold range is
+a test condition. No biological speed limit or true clock was measured.
 
-An exact follow-up gives a stronger limit. **No fixed nondecreasing
-choice of four stamp weights can guarantee a gain over equal weights
-in every year here.** Two years give counterexamples even when all
-five stamps have just one call each.
+[First plan](plan.md) · [Order theorem](proof.md) ·
+[Second plan](joint-plan.md) · [Range proof and hand check](range.md) ·
+[All counts](numbers.txt) · [Next measurement](../../theories/current/clock-order.md)
 
-[First plan](plan.md) · [Clock discrepancy](clock-note.md) ·
-[Weights plan](weights-plan.md) · [Scope check plan](scope-plan.md)
-· [Proofs](proof.md) · [All results](results.txt)
-· [Method note](../../theories/current/clock-order.md)
+## What a shared clock would mean
 
-## Rebuilding the earlier comparison
+A coda is a sequence of clicks. Give each local role and form a
+different fixed list of latent click positions. Set an arbitrary
+onset for each call. In every overlap let both lists speed up and
+slow down together, even partway through a gap. Mathematically one
+increasing function maps both lists to arrival times. Each overlap
+gets a new function. A stronger allowance also gives each list its
+own overall stretch **before** the shared change.
 
-[@crimeacs in #4403](https://github.com/crimeacs/whales2human/blob/4ab62e83c8aacd7aa58a6574f2a788e22f4b0723/experiments/pacific-clock/README.md)
-located times for Pacific codas in a second table. I joined the
-original tables independently. Of 24,237 S02 rows, 16,219 had a
-unique match among 16,995 S7 rows. These include 2,561 matches
-with doubled gaps on 31 dates, five count disagreements and one
-date disagreement. The tables share recordings. Treating them as
-two independent instruments or samples would be incorrect.
+[T-269](../../theories/current/tempo-following.md) and
+[#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712)
+show why common tempo matters for forecasts. [T-2332](../../theories/failed/tempo-news.md)
+measured tempo agreement around entry. [Trio order](../../theories/current/feasible-trio.md)
+asked which returns are forced by a common direction of change.
+Here the target is compatibility of the complete interleaved rhythms.
+No forecast, hearing, copying or control of a partner is at issue.
 
-Following #4403, exclude the doubled days and the later coarse clocks.
-Compare each pair of successive stamps 1–10 seconds apart with types
-at both ends. Average all cross-stamp pairs within a step. Compare to
-sampling two typed calls without replacement from that session, then
-weight qualifying dates equally.
+## Could even an arbitrary common clock fail?
 
-| Gap arithmetic in duplicate screen | Steps | Same type | Session chance | Excess |
-| --- | ---: | ---: | ---: | ---: |
-| Binary64 as in #4403 | 7,401 | .282979 | .179940 | +.103038 |
-| Exact decimal at 1 ms | 7,400 | .282974 | .179944 | +.103030 |
+A first test needs only the order of clicks. Suppose A's first three
+clicks enclose B's first six. If the same B span encloses the same A
+span another time, each would have to be longer than the other.
+A second reversal along the two lists would defeat even independent
+overall stretches. The [proof](proof.md) gives both converses and
+the exact infimum of the timing error needed to remove a contradiction
+for **two repetitions**. These extensions go beyond the first plan.
 
-Both give 54 positive dates out of 58. Three candidate near-duplicates
-are exactly at the inclusive .001 s limit. Binary subtraction can
-return .0010000000000000009. [This explains the one-step difference](clock-note.md).
-Neither calculation proves those marks are duplicates.
+**Both initial predictions failed.** Of 3,933 S19A rows, 3,080 were
+on the chosen tags and 3,030 eligible. Removing 117 of 580 overlaps
+for cross-role marks within 2 ms left 463. Matching on block,
+role numbers, counts and types gave 969 comparisons on four distinct
+rows apiece, using 706 rows in total. The ±2 ms allowance applies
+separately to every mark.
 
-## Comparing two forecasts using only the preceding four stamps
+* Just **one** comparison rules out rigid rhythms. It is the
+  containment above, S19A lines 3241, 3242 and 3249, 3248 on sw106a.
+  The limit is 38.7098 ms per mark. One row exception covers it.
+  Dropping that date leaves zero. The first and last marks alone
+  detect nothing. No triple reversal occurred even at zero error.
+* The two B calls both have six marks and label 6i. The alternative
+  field assigns line 3248 7D1, so the comparison disappears.
+  Its panel gives 0 of 965. Ignoring labels gives 5 of 1,065.
+  Classification is a real dependency, as in
+  [T-712](../../theories/current/copy-verdict.md).
+* The single case survives isolating overlaps from third calls
+  (1/812), disabling the duplicate screen (1/1,382) and dropping
+  sw061b (1/340). That tag contributes 629 comparisons. Across 999
+  within-group shuffles of normalized shapes at fixed duration,
+  the rigid count has median 2 and ranks 25 and 975 of 1 and 5.
+  The corresponding three counts with independent scales are zero.
+  The observed count is ordinary under this comparison.
 
-The session baseline can include calls from much earlier and later.
-Would the newest call help against a baseline using just the recent
-mix? This changes the question. It also changes the target to the
-click bands ≤4, 5, 6, ≥7 of [#4279](https://github.com/DenisSergeevitch/whales2human/pull/4279),
-so that no fitted type assignment is required. See the type control
-below. [#4408](https://github.com/DenisSergeevitch/whales2human/pull/4408)
-separately compared adjacency at matched delays.
+## Joint fits and a limited range of pace
 
-Average the four stamps' band fractions to obtain q, with no gap over
-ten seconds. Give the newest fractions r extra weight via
-p = (7q + r)/8. Use **no information from the target** in these two
-probability vectors. If stamps mark onsets within half a second either
-way, the latest possible end of every history call must precede the
-earliest possible onset of the next recorded stamp. This screen uses
-the next time only to decide whether to score an issued comparison.
-The target must be valid and within ten seconds.
+The [follow-up](joint-plan.md) was planned **after** those outcomes.
+It enforces one template per role, count and type across partners in
+a Tag, REC and Bout block. A block qualifies with at least one reused
+template. This gives 454 overlaps in 74 blocks on 13 date groups.
+The remaining nine overlaps offer no such constraint. Within a pair
+even the separate clocks must stay in the same speed range.
 
-Measure improvement as multiclass Brier loss of q minus that of p.
-Predict the band of the first call at the next stamp. If several calls
-share that stamp, report the lower and upper gains over possible first
-calls plus the average over those calls. The average does not assume
-that the real order was uniformly random. History fractions stay
-fixed, so all per-target extremes can be attained together.
+| Speed range K at ±2 ms | Blocks failing separate clocks | Failing one shared clock | Date groups with extra failures | Shared failures with alternative types |
+| ---: | ---: | ---: | ---: | ---: |
+| 1.25 | 19 | 32 | 6 | 31 |
+| 1.5 | 7 | 18 | 3 | 16 |
+| 2 | 0 | 9 | 5 | 7 |
+| 4 | 0 | 3 | 3 | 2 |
+| 8 | 0 | 2 | 2 | 1 |
+| 16 | 0 | 1 | 1 | 0 |
+| Unrestricted | 0 | 1 | 1 | 0 |
 
-### Coverage
+**No additional unrestricted failure** beyond the known block, so
+that prediction failed. **At K = 2 the difference exceeds the planned
+two date groups.** Four blocks on sw061b, two on sw085a and one each
+on sw078a, sw103a and sw106a fail only the common fit. The other
+type field retains the first two tags and sw103a. Exact printed
+timings give 11 versus zero failures on the main labels.
+[Full grid](numbers.txt) · [Why linear constraints suffice](range.md)
 
-The retained clock dates contain 11,277 S7 marks across 87 dates.
-There were 710 unmatched and 11 other invalid marks. They interrupt
-the history on 629 stamps, also excluding seven valid marks at those
-stamps. Removing three candidate near-duplicates leaves 10,546 calls
-on 9,265 usable stamps. All 36 year-only S02 dates and the one
-year disagreement are ineligible.
+## After seeing the joint results
 
-| Disposition of candidate history ends | Stamps |
-| --- | ---: |
-| No valid four-stamp history | 3,926 |
-| End of date | 32 |
-| Next stamp too late | 616 |
-| Next stamp barred within horizon | 9 |
-| Insufficient completion margin | 1,793 |
-| Scored but fewer than ten windows that date | 73 |
-| Scored on qualifying dates | 3,445 |
+* **A constructive alternative.** Give each call a scale equal to
+  its measured duration. At K = 2 and ±2 ms this fits 73 blocks under
+  either classification. Multiplying just the scale on line 352 by
+  1.03 fits **all 74**. This factor was tuned. It witnesses possibility
+  under free individual tempos. It does not measure a 3% change.
+* **Which observations matter?** Just four rows suffice in every
+  failing block. Of 31 such comparisons at K = 2, 28 also fail with
+  alternative labels and 26 of those are isolated. A stricter 5 ms
+  duplicate screen leaves 24 isolated cases on two dates, a 20 ms
+  screen 11 on one. [One example](range.md) fails even at K = 8 and
+  depends on two first marks just 3.2 ms apart.
+* **Propagation.** Keeping the original duplicate screen and allowing
+  an additional constant offset of up to ±50 ms for B, separately
+  in each overlap, leaves 10 of those 26 isolated comparisons in
+  four blocks on three dates. This checks one possible timing error.
+  Unknown paths, changing delays and missing or duplicated clicks
+  can still change the answer.
 
-Of those 3,445 windows, 1,662 contain a tied stamp and 132 allow
-different gains for different first calls. Mean losses were .540513
-for q and .542234 for p. The **lower** gain was positive on 24 of
-54 dates. Resampling dates gave a central 95% range from −.01068 to
-−.00158 for that lower endpoint. This is uncertainty about an adverse
-ordering, not an interval for the unknown realized order. Leaving out
-each year in turn gave lower gains from −.00798 to −.00356. Removing
-the largest date with 734 windows gave −.00620. Dates and years can
-still share sources. The positive prediction is retired.
+## Source and limits
 
-### One changed assumption per row
+Reuse [S19A](../../SOURCES.md#s19a-retagged-deployment), field recordings
+by the Dominica Sperm Whale Project via Maor Assayag, Shane Gero,
+Orr Paradise and Roee Diamant, [paper](https://doi.org/10.1080/09524622.2026.2684665)
+and [pinned CSV](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv).
+The [authors' notebook](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/codaspred.ipynb)
+fills missing main types from the decision tree column. Neither
+field is blank here. We compare the two fields as given. Neither is
+an independent validation of rhythm. Separate dataset terms are
+unclear. Link only.
 
-| Screen | Dates | Windows | Lower | Average | Upper |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Main | 54 | 3,445 | −.006090 | −.001720 | +.002689 |
-| Complete clock joins on both sides | 42 | 2,606 | −.006777 | −.002140 | +.002553 |
-| No completion screen | 57 | 5,256 | −.006402 | −.002595 | +.001207 |
-| One second uncertainty each way | 52 | 2,478 | −.006856 | −.002230 | +.002549 |
-| Every earlier valid call complete | 54 | 3,445 | −.006090 | −.001720 | +.002689 |
-| No duplicate removal | 54 | 3,445 | −.006091 | −.001721 | +.002688 |
-| Binary duplicate comparison | 54 | 3,445 | −.006091 | −.001721 | +.002688 |
-| All five stamps singletons | 37 | 1,678 | −.004741 | −.004741 | −.004741 |
-| Type instead of count band | 50 | 3,119 | −.006369 | −.001635 | +.003133 |
+[Local numbers](../../theories/current/one-name.md) may change owners.
+[Shared clicks and echoes](../../theories/current/second-voice.md)
+may masquerade as two voices. Focal distinguishes annotation roles.
+Neither a source identity nor a direct path is verified here. No
+inference from gaps. Multiple overlaps can reuse one row, and the
+model even permits different clocks for its two appearances. These
+are conditional statements about one archive with deterministic
+error bounds. No population sampling interval or new encounter.
 
-If true order had been available and the last call at each historical
-stamp replaced its fractions, a single consistent ordering across
-overlapping windows gives sharp main bounds −.010424 to +.006855.
-The [recursion](proof.md#sharp-order-bounds) enforces distinct first
-and last marks whenever a stamp contains multiple calls.
+## Replay
 
-A small counterexample illustrates the loss. With four distinct past
-bands, let the newest repeat with probability .28 and the others
-with .24 each. This exceeds a .25 uniform repeat reference, yet
-the proposed weighting loses .004219 on average. Its strongest test
-case, always repeating the newest, gains .175781.
-
-## Could any increasing weights work?
-
-These exploratory follow-ups were planned **after** the fixed rule
-failed. Keep exactly the same main windows and allow any nonnegative,
-nondecreasing weights on the four stamps summing to one. Optimize
-the lower gain over possible target orders. The exact pooled maximum
-is **+.00006231** to eight decimals. From oldest to newest, the best
-weights are .243746, .243746, .256254, .256254. The [calculation](proof.md)
-uses rational comparisons and a separate directional certificate.
-Boosting just the newest by **any** positive strength loses for some
-ordering. Boosting the latest two together can give a small pooled
-gain even at the adverse bound.
-
-| Fit | Best in-sample objective | Lower on held years | Average on held years | Upper on held years |
-| --- | ---: | ---: | ---: | ---: |
-| Lower gain | +.000062 | −.001843 | −.000673 | +.000488 |
-| Mean target gain | +.001662 | −.002892 | +.000145 | +.003188 |
-| Singleton lower gain | +.000381 | −.001320 | −.001320 | −.001320 |
-
-Fit on the other years, score the omitted year, then average the
-held-out dates equally. Only three of seven held years gave a positive
-mean lower gain under the main fit. The transfer prediction failed.
-All dates were already seen in the initial comparison.
-
-A direct obstruction holds even without fitting. Always place a
-lowest-band call first at tied stamps. In the sixth year, moving
-away from the equal mixture toward the average of just the latest
-one, two or three stamps gives initial slopes of −.03384, −.01572
-and −.00423. **Every** nonuniform monotone weighting mixes those
-directions and subtracts a nonnegative quadratic cost. Every one
-therefore loses in this feasible ordering. On all-singleton windows
-the three slopes are strictly negative in years two and six without
-any choice of order. See [the full rank breakdown](results.txt).
-
-## Reproduce
-
-From this directory use Python 3.12.14 with openpyxl 3.1.5 and NumPy
-2.3.5. Pass the original files below as S02.csv and ETP.xlsx.
-Hashes, join tolerances, timing rules, exclusions, date weighting and
-resampling seed are in the [first plan](plan.md) and [note](clock-note.md).
-
-- [S02](../../SOURCES.md#s02-pacific-codas), Hersh, Gero, Rendell,
-  Cantor, Weilgart and colleagues. [Pacific table v2](https://osf.io/download/9hwmj/?version=2).
-- [S20](../../SOURCES.md#s20-final-interval-pretraining), Bermant,
-  Bronstein, Wood, Gero and Gruber. [Scientific Reports 2019](https://doi.org/10.1038/s41598-019-48909-4),
-  [supplementary file S7](https://pmc-oa-opendata.s3.amazonaws.com/PMC6715799.1/41598_2019_48909_MOESM3_ESM.xlsx).
-  The article is CC BY 4.0. Original tables and joined rows are not
-  redistributed. Separate data terms were not established here.
+Python 3.12.14. The first script uses the standard library. The
+others use SciPy 1.16.2 and NumPy 2.3.5. Save the pinned CSV as
+`retag.csv` outside the checkout. Its SHA-256 must be
+`17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+From the repository root, substituting the input and output paths,
 
 ```sh
-python3 -I clock_join.py S02.csv ETP.xlsx
-python3 -I verify.py
-python3 -I forecast.py S02.csv ETP.xlsx
-python3 -I weights.py S02.csv ETP.xlsx
-python3 -I scope.py S02.csv ETP.xlsx
+python3 -I experiments/clock-order/clock.py ../retag.csv
+python3 -I experiments/clock-order/joint.py ../retag.csv ../blocks.tsv
+python3 -I experiments/clock-order/audit.py ../retag.csv
+python3 -I experiments/clock-order/checks.py
 ```
 
-Codex wrote and reran all programs. The [public plan](https://github.com/weals-theater/whales2human/blob/8ef95a70a45bc3b4f31e770caa3b93013b16f473/experiments/clock-order/plan.md)
-preceded the 05:45 UTC clock check. The clock correction was committed
-locally at 05:46 before the 05:48 synthetic and forecast runs. The
-weights and scope notes were committed locally at 05:50 and 05:53:54
-before the respective calculations at 05:53:03 and 05:54:20.
-Checks included 120 synthetic ordering exhaustions, six known
-optima and the fixed forecast re-evaluated to exact agreement.
-
-The timestamp interpretation, completeness of the marked set and
-availability of a count at the last click are assumptions. No actual
-delivery time to a listener is established. The data cannot separate
-an individual repeating itself, mixing of several callers, changes
-in who was recorded, missed calls or classification error. This test
-does not invalidate the earlier comparison with session chance.
+Compare to [these outputs](numbers.txt). The TSV contains the first
+feasible grid point for each block. The programs check all LP answers
+with rational arithmetic. A second Codex agent checked the proof and
+independently reproduced the main order counts, both K = 2 fits at
+±2 ms and the scaled counterexample from the plans and input.
+[Checks](checks.py) compare order criteria to direct inequalities for
+all 3,795 distinct unordered pairs of interleavings of lists with
+three or four marks each, at zero and half a grid step of error.
+No mismatches. These checks do not validate the annotations.
