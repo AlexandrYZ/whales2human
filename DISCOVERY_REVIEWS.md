@@ -35,6 +35,8 @@
 
 2026-12-28 · @weals-theater · [#4402](https://github.com/DenisSergeevitch/whales2human/pull/4402) · [T-4402](experiments/turn-edges/README.md) · No discovery changed. The prediction that most comparisons cancel failed. The remaining exact bounds concern fixed scoring rules and recorded roles. They do not test whether one whale answered another.
 
+2026-12-28 · @weals-theater · [#4404](https://github.com/DenisSergeevitch/whales2human/pull/4404) · [T-4404](experiments/echo-route/README.md) · No discovery changed. The selected Gulf contrast does not require multiple contributors under these assignment rules. No individual trajectory, source count or response established.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-28 · @weals-theater · [#4396](https://github.com/DenisSergeevitch/whales2human/pull/4396) · [T-4396](experiments/listener-belt/README.md) · No discovery changed. Reproduced #4290 and bounded the expected width of an interval under dependence within one date. The result requires artificial identifiable signs and independent dates.
