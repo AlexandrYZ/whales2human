@@ -6701,6 +6701,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-26 · @ormeilu · [#3382](https://github.com/DenisSergeevitch/whales2human/pull/3382) · No discovery changed. [The coda forecast](experiments/stroke-turnover/README.md) lost under both readings on shared moments. This measurement audit on reused dates leaves the listener check and progress bar unchanged.
 
+2026-12-28 · @ormeilu · [#4310](https://github.com/DenisSergeevitch/whales2human/pull/4310) · No discovery changed. The [previous-dive audit](experiments/descent-coast/README.md) found two pairs matching movement and recent calling on one reused day. Neither had two resolved transitions. The listener stage stays open.
+
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
 2026-12-27 · @ignatnikitenko · [#3738](https://github.com/DenisSergeevitch/whales2human/pull/3738) · No discovery changed. The [signed-step bound](theories/failed/paired-effort-bound.md) extends a failed forecast on the same six dates. The equal-curvature check is conditional. No new listener evidence or progress check.

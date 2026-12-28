@@ -1,6 +1,6 @@
 # The previous dive also contained calls
 
-T-426 · 28 December 2026 · @ormeilu with Codex for design, analysis and an independent implementation.
+T-426 · [#4310](https://github.com/DenisSergeevitch/whales2human/pull/4310) · 28 December 2026 · @ormeilu with Codex for design, analysis and an independent implementation.
 [Plan](plan.md) · [Overlap diagnostics](support.md) · [Movement guide](../../theories/current/listener-summary.md)
 
 Only **three of seven descents** on the leading day of
@@ -19,7 +19,7 @@ signals. **Inconclusive.** No pair had that transition measured in
 both windows, and comparing previous dives cannot establish buoyancy.
 
 The [first local plan](https://github.com/ormeilu/whales2human/commit/8526de95b13a6b1477773532acc8f7231d37864d)
-and [edge rules](https://github.com/ormeilu/whales2human/commit/d85e91be38)
+and [edge rules](https://github.com/ormeilu/whales2human/commit/d85e91be3827bc383343895e6cfe833920b7a60f)
 preceded scoring. We scored, then planned the full-resolution search,
 then separated later starts by role after seeing the overlap. Both
 calculations and the two diagnostics preceded the first push and draft.
