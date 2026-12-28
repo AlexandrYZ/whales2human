@@ -67,3 +67,48 @@ minimum, including tails across midnight. No cross-file claims of identity.
   clock drift preclude a hearing inference. See [faults](../../tools/known-faults.csv).
   If unsupported, stop before a behavioral comparison. Reproduce from root
   with python3 -I experiments/passage-onsets/audit.py and check.py in that folder.
+
+## 28 December, after the join and before the acoustic test
+
+One shared file, AMAR700.20230601T232138Z, 66.81 s onset in T-2038.
+Saw the published listener rows and minute summaries for the three padded
+matches. Only one T-2038 listener here. Two T-2986 track numbers include
+one starting only in minute 2. Neither establishes two prior sources.
+No pace comparison. Test the **measurement premise** on this one file.
+Is there evidence of already sustained ship-aligned sound before the click,
+or a new sound at that time? One counterexample can reject a proposed
+alignment on this file only. This is retrospective, conditional on published
+onset, with array calibration including this passage. No blind evaluation.
+
+1. For the 12 complete five-second bins [5,65) before the click, and 12 in
+   [70,130) after, compare exported sound with AIS at bin centers. Skip the
+   straddling bin. From [ships.py](../whale-minutes/ships.py) and
+   [gulf/north.txt](../whale-minutes/gulf/north.txt), use **gulf/ours** vectors,
+   already rewired. Project (x,y,up) onto the horizontal with unit vertical
+   U=(sin L cos T,sin L sin T,cos L), L=6.1°, T=−25°. Bearing is atan2 of
+   components on U cross X and X, X the normalized horizontal projection of
+   arm (1,0,0). Subtract 123° for true bearing. Interpolate east and north
+   linearly at center minus 18 s clock and 0.4 × 260/(12.6 × 0.514) s
+   propeller lag, atan2(east,north). Use nearest bracketing points with gap
+   <420 s, no extrapolation, no position adjustment. Require agree >0.65
+   and absolute wrapped difference <15° per bin. Missing bins fail.
+   Call alignment sustained with ≥8/12 in each period, two thirds of a minute.
+   Report first supporting bin and a decoy rotating AIS by +90°. Challenge
+   by crossing clocks −2,18,38 s with propeller fractions 0,0.4,1 and
+   north 121.2,123,124.8°, then zero clock and lag. These are perturbations,
+   not uncertainty limits. No propagation correction in this recorder check.
+2. Verify the one FLAC against T-2038 sha256.csv. UNH and JASCO (2025),
+   AEON Raw Passive Acoustic Data, NOAA NCEI, doi:10.25921/3xxc-dy12.
+   Use only [5,130) s decoded at 16 kHz. Within each nonoverlapping 0.1 s
+   per channel, subtract mean, apply symmetric Hann, sum squared DFT magnitude
+   at 400 to 3500 Hz inclusive (T-3158 band), then take the median across
+   frames and channels in each 5 s bin. Level = 10 log10 of this uncalibrated
+   power. Compare median bin levels after minus before, separately for
+   each channel too. Report pre/post half-minute changes as controls.
+   A sustained increase ≥3 dB (roughly double power) is a candidate step
+   only if larger than both absolute control changes. Test sensitivity to
+   the same 3 dB rising step planted on post levels only. Earlier alignment
+   and no candidate step undermine treating the click as the start of a new
+   loud passage. Otherwise abstain on that inference. Raw intensity is not
+   ship-specific. No interpretation as first audible time or individual exposure.
+   Recount the aligned bins and relative level independently. No raw audio in Git.
