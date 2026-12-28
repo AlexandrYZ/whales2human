@@ -55420,6 +55420,8 @@ The post-hoc sw15_078c clock sensitivity removes four onsets after the known 16,
 
 ## Stroke restart
 
+[T-170 · Smaller buzz adjustments](../theories/failed/restart-weight.md#replay) · [#4257](https://github.com/DenisSergeevitch/whales2human/pull/4257) · [Plan](restart-weight/plan.md) · [Exact curves](restart-weight/by_pair.csv). Run `python -IB experiments/restart-weight/score.py DATA.Rdata PLOTS.pdf` with the correction dependencies below. On the repaired panel the best weight in [0, .10] is zero.
+
 [T-170](../theories/current/stroke-restart.md) uses [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
 From the repository root with Python 3.14.7, use a fresh external folder.
 

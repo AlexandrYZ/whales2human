@@ -6735,6 +6735,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3347](https://github.com/DenisSergeevitch/whales2human/pull/3347) · No discovery changed. The [stroke forecast](theories/current/stroke-restart.md#corrected-stroke-forecast) has higher error after repair. Only one pair meets the coverage rule. Progress unchanged.
 
+2026-12-27 · [#4257](https://github.com/DenisSergeevitch/whales2human/pull/4257) · No discovery changed. [Shrinking the buzz adjustment](theories/failed/restart-weight.md) cannot rescue the repaired T-170 forecast on the same four pairs. No evidence check changed.
+
 2026-12-26 · [#3351](https://github.com/DenisSergeevitch/whales2human/pull/3351) · No discovery changed. The [Azores comparison](theories/current/azores-decoys.md#corrected-azores-comparison) now favors the simultaneous tag in three experiments. The verdict stays inconclusive and progress is unchanged.
 
 2026-12-27 · @eugeneasib · [#3913](https://github.com/DenisSergeevitch/whales2human/pull/3913) · No discovery changed. T-3913 · [Lag at a planted dive onset](theories/current/dive-onset.md) · Artificial starts lie inside selected shallow minutes. At 0.3 m/s no rule gave a finite 95% radius. No actual calls or natural movement onsets were scored. No progress check changed. Review update. After @crimeacs’s review, flat-water pressure delay rose from 2.7 s for an instant start to 6 s for a five-second ramp. A ten-second ramp missed the window. The 4.2 s radius is conditional.
