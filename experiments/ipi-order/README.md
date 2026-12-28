@@ -13,6 +13,7 @@
 - The parent filter left 1,285 rows and 1,180 adjacent pairs on 19 tag-dates. Of 1,059 same-minute pairs, 980 allowed more than one unordered donor pair. These involved 1,168 endpoints across 176 tag-minutes on 13 dates. In participating cells 1,101 rows could exchange values. All 980 edges had variable possible differences.
 - The calculation holds times, adjacency and click counts fixed. For each endpoint pair, average over distinct donors in the same cell or all combinations across its two cells. Summing these expectations is valid even when two edges share a row. Weight edges equally within tag, tags equally within date and dates equally. Twelve dates favored the observed order. On 10 April 2015 the observed 0.05573 ms exceeded 0.05464 ms expected.
 - [@lemonleks’ links](../../tools/coda-pairs.md) identify 51 pairs with both rows marked focal. Neither side of any such pair survived the parent screen, making that exclusion redundant. Dropping every linked row instead left 804 eligible edges over 12 dates and a 16.53% reduction. We never reconnect across these deletions. The parent procedure itself skips removed candidates in three same-minute pairs. Dropping sw103a, sw106a and sw119a together left 897 edges and 22.02%.
+- [@egbred’s suspected release on 16 April 2014](https://github.com/DenisSergeevitch/whales2human/pull/4389) prompted a [separate check](release.py). We fixed the original tag screen and edges and removed sw106a endpoints and donors with TsTo at or after 30,625 s or 30,598 s. The two estimates exclude 25 or 27 of 50 focal rows. Both leave 963 edges and a 16.79% reduction versus local donors. Removing the entire tag leaves 947 edges and 16.66%. [All three checks](release.txt) retain 13 dates and a positive local minus observed difference under every date omission. Neither cutoff establishes release time or caller identity.
 
 ## Challenges added after scoring
 
@@ -40,7 +41,7 @@ The eleven S06 files used here reflect local availability. Even without any sens
 
 ## Replay
 
-From the repository root with Python 3.11.6, NumPy 2.3.5 and SciPy 1.17.1. Expect six empty diffs. The [plan](plan.md) gives input hashes. Codex agents implemented the parser and link audit and independently rebuilt the sample and unordered donor combinations. The independent enumeration agreed on the main scores and both link exclusions.
+From the repository root with Python 3.11.6, NumPy 2.3.5 and SciPy 1.17.1. Expect seven empty diffs. The [plan](plan.md) gives input hashes. Codex agents implemented the parser and link audit and independently rebuilt the sample and unordered donor combinations. The independent enumeration agreed on the main scores and both link exclusions.
 
 ```sh
 set -e
@@ -48,7 +49,7 @@ d=$(mktemp -d)
 curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$d/retag.csv"
 curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$d/DominicaCodas.csv"
 p=experiments/ipi-order
-for s in roster score verify guards challenge review; do
+for s in roster score verify guards challenge review release; do
   python -IB "$p/$s.py" "$d/retag.csv" "$d/DominicaCodas.csv" > "$d/$s.txt"
   diff -u "$p/$s.txt" "$d/$s.txt"
 done
