@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from layer import Model, bound, veto, measurements, project
 
 
-CROSS = [(-300000,0,15000), (300000,0,15000), (0,-200000,15000), (0,200000,15000)]
+SYMMETRIC = [(-300000,0,15000), (300000,0,15000), (0,-200000,15000), (0,200000,15000)]
+CROSS = SYMMETRIC[:2] + [(-300000,300000,15000),(300000,-300000,15000)]
 A, B = (-850000,0,20000), (850000,0,20000)
 ZERO = [0]*4
 
@@ -77,6 +78,13 @@ class Checks(unittest.TestCase):
         self.assertTrue(flags[0].startswith("layers-"))
         self.assertEqual(flags[1],"order")
         self.assertEqual(flags[::-1],bound(CROSS,ZERO,t[::-1]))
+
+    def test_documented_miss(self):
+        # A known impossible response in this generating geometry remains unresolved.
+        for depth,travel in ((20000,straight),(95000,layered)):
+            marks=pair((*A[:2],depth),(*B[:2],depth),SYMMETRIC,435000,travel)
+            self.assertEqual(bound(SYMMETRIC,ZERO,marks),("open","order"))
+            self.assertGreater(math.dist(A,B)/1500,435)
 
     def test_layers(self):
         a,b=((-850000,0,95000),(850000,0,95000))
