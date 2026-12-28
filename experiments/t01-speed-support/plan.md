@@ -44,3 +44,9 @@ Run python3 -I experiments/t01-speed-support/audit.py from root.
 Verify extrema and row counts independently with SQL. If comparisons fail,
 seek more crossings with both tempos at comparable prior movement on
 synchronized tags. No new request to researchers.
+
+## 2026-12-28 after scoring
+
+Both reversals used fast row 923. As a post hoc leverage check repeat the
+primary support and ordering counts deleting that one control, keeping
+all other rules. This is selected on the answer.
