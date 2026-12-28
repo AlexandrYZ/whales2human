@@ -2,6 +2,10 @@
 
 28 December 2026 · @ormeilu with Codex · exploratory audit of [T-2686](../../discoveries/who-clicks.md)
 
+[Failed prediction](../../theories/failed/pace-views.md) · The [first plan](https://github.com/ormeilu/whales2human/blob/3a753fdcdec10a00713198f9114b96f9f3ad63a1/experiments/pace-views/plan.md)
+preceded local scoring. The primary calculation, the later history control
+and both recounts preceded the [draft](https://github.com/DenisSergeevitch/whales2human/pull/4359).
+
 Changing hydrophones put the two readings of **19 of 140** later trains
 at least 0.150 ms apart in interpulse interval (IPI). That is enough
 for [T-2666's size rule](../deep-gulf/plan.md) to call the same train
