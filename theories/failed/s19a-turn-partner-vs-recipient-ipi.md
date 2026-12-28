@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-In one-view-per-date `S19A` non-overlapping turns (`0 < gap <= 5.0 s`, same `REC` & `Bout`, `Whale_A != Whale_B`), does partner `A`'s median valid IPI (`[2.0, 9.0] ms`, excluding `65535` filler) correlate with recipient `B`'s median valid IPI within each recording date? Across `17` qualifying dates (`1083` items), `P1` is **`-0.2289`** (`4/17` positive dates, `p = 0.0099`, 95% CI `[-0.3767, -0.0799]`). Guards: `G1` `-0.1674` (`U=15`, `p=0.1457`), `G2` `-0.2460` (`U=17`, `p=0.0042`), `G3` `-0.1085` (`U=13`, `p=0.2668`), `G4` `-0.2280` (`U=17`, `p=0.0138`). Outcome: **`NOT_SUPPORTED`**.
+In one-view-per-date `S19A` non-overlapping turns (`0 < gap <= 5.0 s`, same `REC` & `Bout`, `Whale_A != Whale_B`), does partner `A`'s median valid IPI (`[2.0, 9.0] ms`, excluding `65535` filler) correlate with recipient `B`'s median valid IPI within each recording date? Across `14` qualifying dates (`998` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`-0.2191`** (`3/14` positive, `p = 0.0263`, 95% CI `[-0.3820, -0.0652]`). Guards: `G1` `-0.1641` (`U=13`, `p=0.1891`), `G2` `-0.2251` (`U=14`, `p=0.0188`), `G3` `-0.0576` (`U=11`, `p=0.5572`), `G4` `-0.2225` (`U=14`, `p=0.0254`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units (dates) | Items | `mean_stat` | `p_val` | Pos dates | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (Non-overlapping turns (`0 < gap <= 5.0 s`, `>= 1` valid IPI in `[2.0, 9.0] ms` for both `A` and `B`, `>= 6` turns/date).) | 17 | 1083 | `-0.2289` | `0.0099` | `4/17` | `[-0.3767, -0.0799]` |
-| **`G1`** (Tighter response window `0 < gap <= 2.0 s`.) | 15 | 426 | `-0.1674` | `0.1457` | `6/15` | `[-0.3704, 0.0438]` |
-| **`G2`** (Exclude recording `sw061b00` (`T-2524`).) | 17 | 798 | `-0.2460` | `0.0042` | `3/17` | `[-0.3828, -0.1031]` |
-| **`G3`** (Restricted to focal tag wearer as recipient (`Focal_B == 1`).) | 13 | 366 | `-0.1085` | `0.2668` | `4/13` | `[-0.2859, 0.0688]` |
-| **`G4`** (Require `>= 4` valid IPIs in `[2.0, 9.0] ms` for both `A` and `B`.) | 17 | 890 | `-0.2280` | `0.0138` | `5/17` | `[-0.3839, -0.0699]` |
+| **`P1`** (Non-overlapping turns (`0 < gap <= 5.0 s`, `>= 1` valid IPI in `[2.0, 9.0] ms` for both `A` and `B`, `>= 6` turns/date).) | 14 | 998 | `-0.2191` | `0.0263` | `3/14` | `[-0.3820, -0.0652]` |
+| **`G1`** (Tighter response window `0 < gap <= 2.0 s`.) | 13 | 410 | `-0.1641` | `0.1891` | `5/13` | `[-0.3903, 0.0557]` |
+| **`G2`** (Exclude recording `sw061b00` (`T-2524`).) | 14 | 713 | `-0.2251` | `0.0188` | `3/14` | `[-0.3884, -0.0673]` |
+| **`G3`** (Restricted to focal tag wearer as recipient (`Focal_B == 1`).) | 11 | 357 | `-0.0576` | `0.5572` | `4/11` | `[-0.2391, 0.1181]` |
+| **`G4`** (Require `>= 4` valid IPIs in `[2.0, 9.0] ms` for both `A` and `B`.) | 14 | 814 | `-0.2225` | `0.0254` | `4/14` | `[-0.3797, -0.0578]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Size-assortative social units (similar-sized whales traveling together) or within-bout propagation/multipath bias affecting both whales' IPI estimates.
 - **Next decisive test:** Compare partner-recipient IPI correlation against within-date non-exchanging whale pairs on independent deployments.
+
+
+
+**Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
 
 ## Reproduction
 
