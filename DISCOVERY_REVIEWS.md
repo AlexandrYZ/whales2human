@@ -13,6 +13,8 @@
 
 2026-12-27 · @loglapa · [#4046](https://github.com/DenisSergeevitch/whales2human/pull/4046) · No discovery changed. T-4046 · [Rise in individual seconds](theories/failed/rise-steps.md) used three previously examined dates.
 
+2026-12-28 · @weals-theater · [#4508](https://github.com/DenisSergeevitch/whales2human/pull/4508) · [T-4508](experiments/pooled-runs/README.md) · No discovery changed. This resolves an expected shuffle comparison under a three-source model. No actual sources or listener responses are verified.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
