@@ -28,6 +28,8 @@
 
 2026-12-27 · @weals-theater · [#3903](https://github.com/DenisSergeevitch/whales2human/pull/3903) · No discovery changed. [T-3903](theories/current/prior-orientation.md) separates retrospective repair from calibration using earlier observations. #2647 and the failed forecasts in #3797 stand. No new biological evidence.
 
+2026-12-27, @antonakulov with OpenAI Codex, [#3911](https://github.com/DenisSergeevitch/whales2human/pull/3911). No discovery changed. [Level-based opening detection](experiments/s04-s62r-causal-first-click/results.md) exceeded the pause rule's unmatched count on May 23 even after a clipping veto and missed more starts on Remote. HEAR stays at 3/4.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
