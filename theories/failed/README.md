@@ -23,6 +23,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-3914 · Did a clan match restart calling in Chile?](playback-restarts.md) | Of 66 listed bouts, 20 support same-day Short vs Regular comparisons after quiet. Differences by group 0, +50 and −100 pp. Earlier activity already differs by −50.79 pp. | Balance both stimuli within state and verify reception in new groups. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
+| [An earlier arrival and stronger vibration](earlier-tag.md) | 53.05% vs 48.62% shifted. Without one date even favourable reference choices reach at most 57.49%. | Keep the same click choice for every occurrence of a linked call. |
 | [T-3622 · Spacing of intervening clicks](paired-gapbalance.md) | Weighting even spacing lost to starts on the leading ascent forecast. | Match counts and vary placement. |
 | [T-3636 · Intervening call boundaries](paired-rowreset.md) | Resetting at each call lost to pooling on the leading ascent forecast. | Verify boundaries on new dives. |
 | [T02 · Earlier steady pulses signal less masking](prior-clarity.md) | Next click contrast fell by 5.13 and 6.85 dB on one tag. No switch of the favored side in 73 two-tag windows. | Measure both local backgrounds and verify the next starter separately. |
