@@ -24,7 +24,7 @@ We took 263 recordings with a loud whale, turned them down by 3, 6, 9 and 12 dB,
 | 11 to 13 dB, 125 | 39% | 12% | 3% | 2% |
 | under 11 dB, 47 | 4% | 4% | 0% | 0% |
 
-*The first row counts what is found in the copies, also 22, 7, 1 and 1 where the original had no row ([output](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/fainter/count.txt)). Of the 316 themselves 48% are found again at 3 dB less. Less is lost in an hour of following, because a whale that is too faint is no longer followed, and its hours are gone too. The 316 lie in minutes in which a whale was followed and its loudness is known. All 381 buzzes in these recordings give nearly the same: 55, 30, 11 and 6%. This table was made after the planned count.*
+*The first row counts each sound once, and only in minutes of the copies in which a whale is followed and its loudness is known. Some of them have no row in the original. In all copies together, before these two checks, there are 22, 7, 1 and 1 such rows ([output](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/fainter/count.txt)). Of the 316 themselves 48% are found again at 3 dB less. Less is lost in an hour of following, because a whale that is too faint is no longer followed, and its hours are gone too. The 316 lie in minutes in which a whale was followed and its loudness is known. All 381 buzzes in these recordings give nearly the same: 55, 30, 11 and 6%. This table was made after the planned count.*
 
 ## Do faint whales hunt less?
 
@@ -43,7 +43,7 @@ That was the question of the plan. Whales that are faint for us are seldom heard
 | All rows of our rule, whatever the readers say | 1.29 (1.03 to 1.77) |
 | Only minutes of 21 to 27 dB, where our tracker loses fewer whales that click slowly ([#4270](https://github.com/DenisSergeevitch/whales2human/pull/4270)), *looked at later* | 1.04 (0.77 to 1.58) |
 
-*By loudness, planned without a verdict: under 15 dB 0.48 (0.14 to 403), 15 to 18 dB 1.30 (0.56 to 10.2), 18 to 21 dB 0.78 (0.50 to 1.43), 21 to 24 dB 1.11 (0.71 to 2.16), 24 to 27 dB 0.99 (0.71 to 1.46).*
+*By loudness, planned without a verdict: under 15 dB 0.48 (from 0.14, with no upper end that we can give: the 403 in the output is where the program stops), 15 to 18 dB 1.30 (0.56 to 10.2), 18 to 21 dB 0.78 (0.50 to 1.43), 21 to 24 dB 1.11 (0.71 to 2.16), 24 to 27 dB 0.99 (0.71 to 1.46).*
 
 *The rows under the first were planned as looks without a verdict, but for the three marked ones and the dates of the copied recordings. The depth is unknown in 51% of the real minutes and in 22% of the copies. Other dates are not surely other whales.*
 
@@ -51,7 +51,7 @@ That was the question of the plan. Whales that are faint for us are seldom heard
 
 ## At another place: again half, but our forecast failed
 
-Jordan Basin in the Gulf of Maine is 224 m deep, and large males hunt there. With the whales 3 dB fainter in all 170 recordings, with sound of the sea from 16 others, **the count falls to 47%** (32 to 62%), 50 for 106 on 19 dates. Which single ones would be found again we had foretold from Blake Escarpment, by the level of each and its number of clicks, [before any copy was made](https://github.com/lemonleks/whales2human/blob/d430bb856d/experiments/closing-in-faint/plan-jordan.md): 38 to 57 of 97. **33 were.** The level alone would have told it, 35. We had thought that a longer buzz is found more easily. Whether it is stays open.
+Jordan Basin in the Gulf of Maine is 224 m deep, and large males hunt there. With the whales 3 dB fainter in all 170 recordings, with sound of the sea from 16 others, **the count falls to 47%** (32 to 62%), 50 for 106 on 19 dates. From Blake Escarpment we had [foretold](https://github.com/lemonleks/whales2human/blob/d430bb856d/experiments/closing-in-faint/plan-jordan.md), before any copy was made, that 38 to 57 of 97 single ones would be found again, by the level of each and its number of clicks. **33 were.** Whether the two together tell *which* ones is open, they do not clearly beat one share for all (−0.018 bits a buzz, −0.330 to +0.162). The level alone foretold 35, and it told better than the number of clicks which ones (+0.273, +0.090 to +0.506, [output](https://github.com/lemonleks/whales2human/blob/399a7a1fdb/experiments/closing-in-faint/jordan/count.txt)). We had thought that a longer buzz is found more easily. Whether it is stays open.
 
 ## If you count anything at a recorder
 
