@@ -66471,7 +66471,13 @@ python3 -I experiments/s429c-final-click-depth-fraction-vs-max-depth/check.py --
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3321`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 ### T-4115 · Opening vs. median click interval ln(ICI_first / ICI_med) in S299R regular click trains (NOT_SUPPORTED)
+
 [Result](../theories/failed/s299r-rc-ici-first-vs-med-ratio.md) · [plan](s299r-rc-ici-first-vs-med-ratio/plan.md) · [scorer](s299r-rc-ici-first-vs-med-ratio/score.py) · [stdlib verifier](s299r-rc-ici-first-vs-med-ratio/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
 python3 -I experiments/s299r-rc-ici-first-vs-med-ratio/score.py --self-test
 python3 -I experiments/s299r-rc-ici-first-vs-med-ratio/score.py --data-dir "$D" --json-out "$D/t4115.json"
 python3 -I experiments/s299r-rc-ici-first-vs-med-ratio/check.py --data-dir "$D" --score-json "$D/t4115.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0719`, `p = 0.1785`), and `CHECK_PASS max_diff=2.776e-17`.
