@@ -11,6 +11,13 @@ rejected forecasts by 0.132 m². On 2 March both groups benefited and
 on 31 March both lost. Removing the largest date (31 March) leaves
 both reversals. Removing any one date leaves at least one.
 
+A [post hoc recount](https://github.com/DenisSergeevitch/whales2human/pull/4432#pullrequestreview-6529696835)
+reported at least two reversals in 38.6% of 10,000 random assignments
+that preserved the retained count on each date. Rotating the marks
+within each direction gave 38.8%. The two observed reversals alone
+therefore give little evidence that later click availability separates
+movement states. These controls were outside the frozen plan.
+
 This explains how a small overall shift can coexist with different
 rankings within dates. It leaves the original failed forecast intact.
 Later lists may separate different movement states or recording conditions.
