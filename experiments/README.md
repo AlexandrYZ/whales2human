@@ -17055,6 +17055,21 @@ The [plan](boundary-plan.md) fixes the windows and thresholds. Expect 12 eligibl
 
 ## The other voice's own timing
 
+**[T02 · First returns across the recording boundary](../theories/failed/first-return-mask.md)** ·
+[Plan](first-return-mask/plan.md) · [Counts](first-return-mask/result.txt) ·
+[Independent recount](first-return-mask/check.txt). For this audit alone,
+use only the [S01 dialogue CSV](#start-with-one-file) with Python 3.10+.
+
+~~~sh
+python3 -I experiments/first-return-mask/score.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/first-return-mask/check.py "$D/S01/sperm-whale-dialogues.csv"
+~~~
+
+On six development dates expect 75 quick first returns in 727 cases,
+against 175.42 shifted, 208.51 without joins and 231.78 with the
+original eligibility rules. The following instructions reproduce the
+earlier study including its separate forecast.
+
 [T02 result](../theories/failed/recipient-clock.md) · [plan and later
 diagnostics](recipient-clock-plan.md). Keep the [S01 dialogue
 CSV](#start-with-one-file) and [27 S04 worksheets](#other-recordings)
