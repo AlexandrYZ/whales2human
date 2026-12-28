@@ -7525,3 +7525,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @lemonleks · [#4262](https://github.com/DenisSergeevitch/whales2human/pull/4262) · No discovery changed and the progress bar is unchanged. Two sentences of ours are corrected. The chance to find planted pauses in [T-3099](theories/failed/coda-listeners.md#what-can-be-used-again) was too high for the sea. The rows that [T-2986](tools/whale-minutes.md#use-it) proposes for a start no longer hold the double clicks of Virginia Canyons.
 
+2026-12-28 · @ormeilu · [#4362](https://github.com/DenisSergeevitch/whales2human/pull/4362) · No discovery changed. [T-2322 arrival order](experiments/hydro-order/README.md) depends on the recorder calibration. These marks cannot identify two callers or a response.
+
