@@ -140,3 +140,15 @@ the forecast prefix on each issued row and check B ending exactly at t.
 Use the previous five BUZZ durations excluding the current one for the
 median. The previous five RC durations on A are those before r even if
 the return ends before t.
+
+### After the first score, 28 December
+
+The first run gave 398 cases, 63 short. Error rose from .17398810 to
+.17450484, improving in two groups. Could the step simply be too large?
+Keep all primary decisions and neighbors frozen. As a descriptive upper
+bound minimize equal-group error for every common step h >= 0 in place
+of 0.10, with the original clipping. Split at every step where one
+probability hits 0 or 1. Check both ends and the interior quadratic
+minimum of each piece. Compare the best possible saving with the planned
+1%. This uses the outcomes, is not a new forecast, and cannot rescue
+the rule. Compute it from the independent replay.
