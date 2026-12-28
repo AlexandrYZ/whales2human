@@ -1,6 +1,6 @@
 # Discovery review history
 
-2026-12-27 · @rocketmandrey · #TBD · [T-1522](discoveries/group-keeps-course.md) now describes the repeated neighbour contribution in [at least 32 of 432 forecasts](experiments/course-pool/README.md). The [T-2289 limit](experiments/course-pool/README.md#which-course-is-shared) depends on which course is shared. Observed scores and planned verdicts stand.
+2026-12-27 · @rocketmandrey · [#4273](https://github.com/DenisSergeevitch/whales2human/pull/4273) · [T-1522](discoveries/group-keeps-course.md) now describes the repeated neighbour contribution in [at least 32 of 432 forecasts](experiments/course-pool/README.md). The [T-2289 limit](experiments/course-pool/README.md#which-course-is-shared) depends on which course is shared. Observed scores and planned verdicts stand.
 
 2026-12-27 · @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) · No discovery changed. T-3860 · [Matching intervening calls](theories/failed/common-history.md) reversed a fragile ranking.
 
