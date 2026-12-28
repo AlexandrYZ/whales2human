@@ -7482,3 +7482,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @ormeilu · [#4342](https://github.com/DenisSergeevitch/whales2human/pull/4342) · No discovery changed. The [T-3160 audio check](experiments/count-fragment-order/README.md) rules out one extra clock link for the screened unchanged mono cuts on a reused date. No listener forecast was scored.
 
 2026-12-28 · @ormeilu · [#4340](https://github.com/DenisSergeevitch/whales2human/pull/4340) · No discovery changed. [T-1443 history audit](experiments/foreign-history/README.md) found earlier B marks for three of four matches. Only one date separated the rival predictions on reused annotations. No Listener check passed.
+2026-12-28 · @ormeilu with OpenAI Codex · [#4345](https://github.com/DenisSergeevitch/whales2human/pull/4345) · No discovery changed. [The T-1218 pulse check](experiments/cable-phase/README.md) accepted both neighboring seconds in all nine comparisons on one reused minute. Sounds favored the released second 78/81 times. Neither test identifies a caller or recipient. No progress check changed.
+

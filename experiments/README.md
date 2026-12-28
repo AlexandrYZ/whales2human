@@ -50585,6 +50585,8 @@ result was known.
 
 [Script](vertical_line.py) · [recorded outputs](vertical-line-checks.md) · [result](../theories/current/vertical-line.md).
 
+For the [early cable pulse test](cable-phase/README.md), only file 005 is needed. Run `python3 -I experiments/cable-phase/check.py "$WAV"` with its path. All nine phase comparisons still pass a second away. Sounds between pulses prefer the released second 78/81 times.
+
 Put the 30 `mergedwav` files of the [vertical array](#vertical-array) (5.15 GB) into `$D/S06V`, with `D` an absolute path outside the repository. From the repository root:
 
 ```sh
