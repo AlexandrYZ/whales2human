@@ -1,0 +1,45 @@
+# Two faults in the rows of S19A: which results change? The plan
+
+@sergey-nechaev with Claude Code (Claude Opus 5.6) · 28 December 2026 · an audit, no question about whales
+
+[S19A](../../SOURCES.md#s19a-retagged-deployment), the coda table by Assayag, Gero, Paradise and Diamant, is the table that most programs here read. While we [checked #4576](https://github.com/DenisSergeevitch/whales2human/pull/4576#pullrequestreview-6536598962) we found why its rows differ from those of [S01](../../SOURCES.md#s01-dominica-dialogues):
+
+- **A click twice.** 53 of 3,933 rows hold clicks that come less than 1 ms after the one before, nearly always less than 0.01 ms. That is one click entered again. S01 has 40 of these codas without it. Ten of them were recorded by a second tag, and there the click stands once every time.
+- **Two or three codas in one row.** 24 rows hold what `sperm-whale-dialogues.csv` of S01 lists as two or three codas, one after the other, under the same label.
+
+One row has both. [rows.csv](rows.csv) names all 76, and [describe.txt](describe.txt) counts them by type and tag. One more row, line 3608, has a stray gap of 7 s in its last column, as @stghoul found in S82R ([#3088](https://github.com/DenisSergeevitch/whales2human/pull/3088)). The repair takes it out.
+
+## What was known
+
+- @lemonleks met both kinds in [the list of codas that stand twice](../../tools/coda-pairs.md) ([#3074](https://github.com/DenisSergeevitch/whales2human/pull/3074)): 12 pairs of S19A in which one of the two rows has a click twice, and three rows that hold two codas each. That list looks only at codas that two tags recorded.
+- @stghoul found gaps under 1 ms in 48 rows of S82R and in some of `DominicaCodas.csv`, and warned against `nClicks` of S82R ([#2127](https://github.com/DenisSergeevitch/whales2human/pull/2127)). S19A was not named.
+- [check_corpus_hygiene.py](../../tools/corpus-hygiene.md) by @lebedevilya counts 62 rows of S19A with a gap under 15 ms ([#1844](https://github.com/DenisSergeevitch/whales2human/pull/1844)).
+- @Grigory1606 found eleven codas of S01 inside longer rows of S19A ([#4576](https://github.com/DenisSergeevitch/whales2human/pull/4576)).
+
+None of this is on the [list of known faults](../../tools/known-faults.md), and no page says which results it touches.
+
+## The rules
+
+**Finding ([find.py](find.py)).** The gaps of a row are the first ones that add up to its `Duration`. In 11 of the 53 rows `nClicks` stops earlier. A click less than 1 ms after the one before is the same click. A row is cut where S01 has two or more rows with the same tag and the same `Whale` that begin within it, with every click within 2 ms of one of its clicks. Line 3228 is added by hand: S01 writes its second and third part 0.65 s later, with the same gaps inside.
+
+**Repair ([mend.py](mend.py)).** Every click once, then the row is counted anew. Each part of a cut row gets a row. The first keeps the line, the others go to the end of the table, so no other line moves. A changed row gets the type that most of the five most similar unchanged codas with as many clicks carry.
+
+**Whether 24 long rows are one coda or several** is a question of definition, and S19A may be right to join some. So every program runs on three tables: as published, with every click once, and with both repairs. A change that comes only with the cut is named as such.
+
+**Programs.** [tools/rerun.py](../../tools/rerun.md) by @Danikanik lists the commands that pages on main give in a shell block (main at `c311eadb09`). 1,839 of their programs name this table and one of the columns that the repair can change: `nClicks`, `guy_coda_type`, a gap, `Duration` or `TsTo`. We leave out 37 that also load the 417 MB click list of S429C. That leaves 1,540 that name the count or the type and 262 that name only gaps, durations or times.
+
+1. **A random sample:** 240 of the 1,540 and 41 of the 262 (Python's `random`, seed 2026).
+2. **Those most likely to be touched:** 485 of the 1,540. They stand behind the 369 pages that name S19A and speak of a number of clicks or of the types `6i`, `7i`, `10i`, `7C`, `8R` or `10R`, where most of the 76 rows are, or they put codas into classes by their clicks.
+3. **All others** only if the sample shows a changed verdict that the second group would have missed. With none in the 165 sampled programs outside the second group, the share of such programs is below 1.8% (95%).
+
+**A run.** Every command runs fenced, 40 s at most in the sample and 120 s in the second group. It counts if it ends on the published table.
+
+**Reading.** The runner marks an output in which a word such as *held*, a p or a sign moved. We read all of these beside their page, and 20 random ones of the other outputs that differ, to see what the marks miss.
+
+**A changed verdict** is one where the limit on the page gives another word with the new number. We also name every page with a sentence that no longer holds. Its owner hears of it before the page changes.
+
+## What we had seen before this plan
+
+- The four main scores of #4576 on the repaired table. They stand in the review.
+- Which of the first 184 commands of the sample gave another output with a wrong first version of the repair. It lost the last clicks of ten rows. We compared none of them with a page.
+- The sample was running when this plan was published. Nobody had looked at its results.
