@@ -226,6 +226,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo/README.md) · [Plan](autec-echo/plan.md) · [Output](autec-echo/result.txt). The path model scored 204.091 versus 120.200 ms in ten minutes and 205.418 versus 301.947 ms in nineteen. It beat 7/19 and 21/24 shifts.
 
 
+[T-3586 · Recorder gaps and the T-2038 minute](aeon-file-gaps/README.md) · [Plan](aeon-file-gaps/plan.md) · [Output](aeon-file-gaps/result.txt). Run `python3 -I experiments/aeon-file-gaps/audit.py` and `python3 -I experiments/aeon-file-gaps/check.py` offline. Expect 1,047 interior cases and 108 files to reach −4 points under the shared-loss model.
+
 [T-3586 · Counting within-event gaps as pauses can reverse a planted effect](pause-bias/README.md) · [Plan](pause-bias/plan.md) · [Output](pause-bias/result.txt). The original fitting gate failed. In a stabilized simulation adjusting for all gaps gave 504/512 false effects versus 27/512 after excluding event gaps.
 
 
