@@ -5,7 +5,7 @@
 **Sperm whales make short calls, codas, mostly near the surface. A microphone on the sea floor hears every whale around it, and the echoes of their clicks tell whether they go up or down. In old recordings from the Gulf of Mexico we had seen that 6 to 18 minutes after a call more whales go down than at other moments. That was found after the fact, so it could have been luck. We locked the rules in public, opened 73 encounters with calls that nobody had looked at for this, and counted once. It holds, and it is as strong as before.**
 
 - **The echo lines go down.** Share of lines that sink less the share that rise: +.109 after the call, −.007 after other moments of the same encounter. None of 100,000 draws by lot reached that.
-- **What we heard before the call does not foretell it.** With that taken off: +.100 and −.003.
+- **What we heard before the call does not foretell it.** With that taken off: +.100 and −.003. A stricter forecast leaves this open ([below](#what-else-could-explain-it)).
 - **They really go down.** With only those lines that are too steep for a whale that just swims nearer: +.110 and +.018.
 - **Whales leave the surface.** 15 do so 6 to 12 minutes after the call, 6.3 are expected (chance .003).
 - **We may say "a whale", not "the whales".** Take away the one line that sinks longest, and what is left does not pass (chance .048, .01 asked). So it may well be the caller itself that dives. One microphone cannot tell.
@@ -59,6 +59,7 @@ For 17 of the 73 calls we heard an echo of the call itself, so the caller was be
 ## What else could explain it
 
 - **A shared rhythm. This is our own bet, and it stands.** A dive takes about 45 minutes, a rest about 9 ([Watwood and others 2006](https://doi.org/10.1111/j.1365-2656.2006.01101.x)). If whales call at the end of a rest, a dive follows with or without the call. Whales that rest are silent, so we cannot see them wait. Our forecast from the past knows only those that click.
+- **A stricter forecast, by @alitsvin,** made the same morning on our tables ([#4387](https://github.com/DenisSergeevitch/whales2human/pull/4387)). It also knows how long ago a line went up and how fast the clicks get fewer, and it is scored on 45 other days. The call makes it 5.2% better, but the range just includes zero (−.00003 to +.0056). So it is not shown that the call adds something to such a forecast. That is another question than ours, and it fits a shared rhythm.
 - **Quiet moments.** After moments with as many clicks as at the call the lines do not go down (−.005 against +.112). So it is not only that it is quiet.
 - **We chose the cleanest call of each encounter, and that is known only later.** With the first call after half an hour or more without one, which a listener could know at the time, the effect is smaller and still there: +.074 and +.002 (chance .001).
 - **The program sees lines where none are.** With time turned round there are no echoes, and nothing follows the call (+.003 and −.007).
