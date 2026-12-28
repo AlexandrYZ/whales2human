@@ -77,6 +77,59 @@ Expect three PASS lines. Both programs use the parent selector.
 The second reconstructs the sender minutes by tag and time, checks
 the stored features and uses NumPy roll instead of index arithmetic.
 
+### Shared minutes rule out every change of adjacency
+
+[Follow-up plan](https://github.com/loglapa/whales2human/commit/6a1814829d)
+· [Counts](../../experiments/paired-buzz-clustering/overlap.txt)
+
+**None of the 815 scored windows can change adjacency** while all
+scored windows of the same sender retain their positive counts,
+latest ages and mean lags. This includes all 101 rows with variation
+among otherwise matching windows in the previous audit.
+
+Consider lags 0, 1, 5 versus 0, 2, 4. Both histories have three
+positive minutes, latest age zero and mean lag two. Only the first
+has an adjacent pair. One minute later the oldest mark drops out of
+the first history alone. If the next window is scored, its latest age
+fixes whether the incoming minute is positive. The two histories can
+no longer give the same count in that window.
+
+| Selection | Scored | Alternative in isolation | In a group with observed variation | Alternative with shared minutes |
+|---|---:|---:|---:|---:|
+| Repaired | 815 | 125 | 101 | 0 |
+| Original | 779 | 119 | 94 | 0 |
+| Omit affected windows | 715 | 105 | 80 | 0 |
+
+The column for alternatives in isolation allows every binary history with the
+specified summaries, including patterns never observed in that group.
+The next column requires observed variation within the same direction
+and summaries. The last column allows all patterns again but requires
+a single value for each shared minute.
+
+For each sender we keep only histories compatible with earlier windows,
+then with later windows. Checking adjacent windows in time suffices
+because every shared minute occurs in a consecutive run of windows.
+A second program reconstructs the summaries from the sender flags.
+Whenever all remaining histories agree on a minute, it fixes that
+minute in every window and repeats. This simpler procedure can leave
+ambiguous cases in general. Here it certified all three zero counts.
+
+Both methods use the same selector and the same four paired encounters.
+They hold the scored rows fixed and ignore extra constraints from the
+opposite direction. Even this permissive check leaves no alternative
+adjacency. A different control would need to relax a constraint and
+explain what comparison it now makes. The original held-date losses
+stand. These counts provide no test of hearing or response.
+
+With the same setup as above, expect identical output and three PASS lines.
+
+```sh
+E=experiments/paired-buzz-clustering
+"$D/env/bin/python" "$E/overlap.py" "$D/Supplementary_data.Rdata" experiments/buzz-key/reference.csv > "$D/overlap.txt"
+cmp "$E/overlap.txt" "$D/overlap.txt"
+"$D/env/bin/python" "$E/overlap_check.py" "$D/Supplementary_data.Rdata" experiments/buzz-key/reference.csv
+```
+
 ### Forecast sensitivity checks
 
 | Guard | Forecasts | B-only loss | Context | + adjacency | Gain |
