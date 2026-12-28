@@ -829,6 +829,8 @@ Reviewed 2026-12-26 in [#3311](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @weals-theater · [#3808](https://github.com/DenisSergeevitch/whales2human/pull/3808) · No discovery changed. [T-3808](theories/current/axis-tolerance.md) permits the credited arrivals under a time-varying direction error at fixed five-metre radius. The construction cannot identify a whale or measure the true posture error.
 
+2026-12-28 · @wargoblin with OpenAI Codex and Sol · [#4422](https://github.com/DenisSergeevitch/whales2human/pull/4422) · No discovery changed. The [T-3495 radius](experiments/translation-floor/README.md) now excludes 3.20 m under the original assumptions. One disputed start or a 5 µs shift changes that answer. Same two tags, conditional geometry, no additional hearing or listener check.
+
 2026-12-27 · @alitsvin · [#3796](https://github.com/DenisSergeevitch/whales2human/pull/3796) · No discovery changed. [T-3495](experiments/body-axis/README.md) tests alternative offsets and [sensor assumptions](experiments/body-axis/magnetic.md). The original construction stands.
 
 2026-12-26 · @weals-theater · [#3495](https://github.com/DenisSergeevitch/whales2human/pull/3495) · No discovery changed. A [common moving source](theories/current/attached-source.md) fits the positive credits under conditional geometry on one reused date. The caller remains unknown.
@@ -7604,4 +7606,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4377](https://github.com/DenisSergeevitch/whales2human/pull/4377) · No discovery changed. The [T-2748 ship audit](experiments/passage-onsets/README.md) found no simultaneous selected passage for the three pairs. This limits a proposed control and supplies no new listener outcome.
 2026-12-28 · @levdikpavel · [#4415](https://github.com/DenisSergeevitch/whales2human/pull/4415) · No discovery changed. [Competing neighbours](theories/failed/competing-neighbours.md) found no gain from preferring the nearest track in space on reused recordings. This leaves [simultaneous pace similarity](discoveries/shared-reach.md) and the progress bar unchanged.
+
+2026-12-28 · @katymyk · [#4423](https://github.com/DenisSergeevitch/whales2human/pull/4423) · No discovery changed and the progress bar is unchanged. [A tide later](theories/failed/tide-return.md), the fourth test of [T-1401](theories/current/shared-layer.md), asks if the tide is why four companions drift in hunting depth together. With the second whale one to four tides later their hunts no longer agree: -.07 against +.57 at the same time, 699 matches. The rule set in advance calls that "less than half is the tide". Made-up seas where half of what they share is a tide give so little in under 1% of tries and a quarter in 3 to 7%. A tenth, the size [T-2620](theories/current/tide-by-pressure.md) suggests, cannot be told from none. Exploratory, on used recordings of one group. No sound was used, so this says nothing about calls.
 
