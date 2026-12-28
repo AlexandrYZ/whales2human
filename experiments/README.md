@@ -269,6 +269,13 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3740 · CalCOFI sonobuoys](calcofi-clock/README.md) · [Plan](calcofi-clock/plan.md). Match sightings to file spans and check reception against the acoustic log.
 
+## T-396 · An unusually brief chase
+
+[Plan](brief-chase/plan.md) · [Results and replay](../theories/failed/brief-chase.md#replay).
+Run `python3 -I experiments/brief-chase/score.py` then
+`python3 -I experiments/brief-chase/check.py` for 398 forecasts and the
+bound on a common probability adjustment. Both S2648R extracts are included.
+
 ## Which way after the chase?
 
 [T-3748](../theories/current/chase-side.md) · [Plan](chase-side/plan.md) · [Checks after scoring](chase-side/checks.md). Use Python 3.11+ with its standard library. Save [Isojunno et al., S299R](../SOURCES.md#s299r-regular-search-trains) [Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv) outside the checkout. Both programs verify SHA-256. No manual grading.

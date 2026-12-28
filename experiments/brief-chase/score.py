@@ -309,6 +309,9 @@ def main():
                 flag,
                 "N",
                 len(subset),
+                "ends transitions",
+                sum(c.ended for c, p in subset),
+                sum(c.transition for c, p in subset),
                 "residual",
                 mean(c.ended - p[1] for c, p in subset),
             )
