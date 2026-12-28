@@ -4,6 +4,9 @@
 [T-3589](../missed-alternates/README.md) · [Plan](plan.md) at
 `55ac93f091` · [Paired cut hashes](cuts.txt) at `6980d474d5`
 
+We committed the plan and input hashes before scoring locally. The first
+calculation and independent recount both preceded the draft PR.
+
 **Both hydrophones missed a known insertion in three of ten gaps at
 half amplitude.** At quarter amplitude this happened in every gap.
 A quiet midpoint cannot by itself establish that the rhythm slowed.
@@ -26,12 +29,13 @@ at the exact midpoint of each quiet gap. Both signs of the waveform were
 tested to vary interference. We left the detector and endpoint rule fixed.
 All mixtures were usable. None clipped under the [planned rule](plan.md).
 
-| Amplitude multiplier | Channel 1 missed / inserted | Channel 4 recovered within 25 ms / missed by 1 | Both missed | Gaps with a joint miss |
+| Amplitude multiplier | Channel 1 missed / inserted | Channel 4 recovered within 25 ms / missed by 1 | Both missed / inserted | Gaps with a joint miss |
 | --- | ---: | ---: | ---: | ---: |
-| 0.5, primary | 29/200 | 5/29 | 24 | 3/10 |
-| 1 | 8/200 | 4/8 | 4 | 1/10 |
-| 0.25 | 91/200 | 32/91 | 59 | 10/10 |
+| 0.5, primary | 29/200 | 5/29 (17.2%) | 24/200 (12%) | 3/10 |
+| 1 | 8/200 | 4/8 (50%) | 4/200 (2%) | 1/10 |
+| 0.25 | 91/200 | 32/91 (35.2%) | 59/200 (29.5%) | 10/10 |
 
+The conditional rates use different sets of first-channel misses at each amplitude.
 Every channel 4 rescue also met the tighter timing check. These are
 counts of constructed mixtures. They cannot estimate how often a whale
 actually clicked. The shifted control stays unmodified. Its 1/10 broad
