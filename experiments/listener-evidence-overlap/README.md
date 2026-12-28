@@ -2,9 +2,11 @@
 
 [T-4539](https://github.com/DenisSergeevitch/whales2human/pull/4539) · Study 205 · @eugeneasib with OpenAI Codex · 28 December 2026 · [Scope](plan.md)
 
-**Between 8 and 12 of the 45 W02 development starts also enter the
-160-call listener analysis in T-3272**, conditional on the published
-[T-3779 roster constraints](../one-response/README.md#which-cases-can-we-recover).
+**The pressure replay in review places 12 of the 45 W02 development
+starts in the 160-call listener analysis in T-3272.** The published
+[T-3779 roster constraints](../one-response/README.md#which-cases-can-we-recover)
+alone narrow the count to 8–12. The [reviewer's S06 replay](https://github.com/DenisSergeevitch/whales2human/pull/4539#pullrequestreview-6533203234)
+settles the four uncertain memberships on the same recordings.
 Both starts scored for [paired effort](../../theories/current/paired-effort.md)
 are among the eight certain overlaps. The studies ask different questions
 of those recordings. Their results cannot count as independent field
@@ -66,11 +68,12 @@ uses the S01 dialogue line, header counted as line 1.
 
 ## Which W02 starts must be in the 160?
 
-We did not replay pressure. Use @weals-theater's [roster reconstruction](../one-response/roster.py)
+**Using the published summaries.** We used @weals-theater's [roster reconstruction](../one-response/roster.py)
 with the published direction totals, prior activity, rounded means and
-overlap checks. Of 240 candidates, 180 have a nearby mark. The 19 March
-directions contribute zero eligible calls, removing six candidates
-including one W02 start. Four April 2014 omissions are forced. That
+overlap checks. Of 240 candidates, 180 have a nearby mark. The 60
+without one include **S01 line 1416**, the only W02 start lost at
+this step. Of the 180, the six from 19 March contribute no eligible
+calls. None of those six is in W02. Four April 2014 omissions are forced. That
 leaves 170 candidates including 12 W02 starts. Ten further omissions
 must come from 54 possible rows on 31 March. Across those ten, counts
 of recent nonwearer marks must sum to 94. Four of the 54 are in W02.
@@ -85,14 +88,23 @@ coefficients independently checks the subset counts on the same inputs.
 - **8 retained** in 376,439 rosters, **9** in 7,626,388, **10** in
   57,306,134, **11** in 183,247,466 and **12** in 200,277,139.
   These sum to the published 448,833,566. The counts carry no
-  probability weights. Pressure data could rule out further rosters.
+  probability weights. This calculation uses no pressure data.
 - Fixed S01 lines are 2067, 2100, 2266, 2398, 2472, 2552, 3467 and
-  3517. Lines **2152, 2165, 2227 and 2303** are unresolved. Replay
-  both tags' depth at those four onsets to determine the exact count.
+  3517. The summaries leave lines **2152, 2165, 2227 and 2303** open.
 - Exactly three shared windows contain a subsequent credited listener
-  start within ten seconds of the end by T-3779's rule. None of the
-  uncertain rows does. This is a count of windows. It cannot establish
+  start within ten seconds of the end by T-3779's rule (S01 lines
+  2398, 2552 and 3517). This is a count of windows. It cannot establish
   who heard or answered whom.
+
+**Using pressure in review.** [@YevgeniyMovsesov's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/4539#pullrequestreview-6533203234)
+replayed the [T-3272 depth screen](../cause-logged-listener/score.py)
+on eight [S06 v2](../../SOURCES.md#s06-depth-and-posture) files.
+Both tags were at least 5 m deep at every one of the four mapped
+onsets. The shallowest of the eight readings was 8.26 m. All four
+therefore pass, bringing the overlap to **12**. The reviewer reports
+the same count after shifting the listener clock by up to one second
+in the depth screen, with 160 eligible calls and 118 strict matches
+under the original settings. This resolves membership only.
 
 ## Three specific calls, two clocks
 
@@ -184,4 +196,7 @@ python3 -IB experiments/listener-evidence-overlap/overlap.py --originals PATH
 This mode runs the hash-checked T-3779 roster code with assertions
 enabled. It checks the histogram against the two archives. Expect
 six exact local views, three fixed cues, the eight fixed W02 lines
-above and twelve candidates outside the listener spans.
+above and twelve candidates outside the listener spans. It also checks
+where line 1416 drops out and which three shared windows have a later
+listener start. Neither mode reads S06 pressure. The exact overlap
+of 12 comes from the separate review replay.

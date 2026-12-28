@@ -104,7 +104,7 @@ class Evidence(unittest.TestCase):
     def test_unverified_roster_rejected(self):
         k = "experiments/one-response/roster.py"
         with self.assertRaisesRegex(ValueError, "pinned roster"):
-            api["membership"]({**self.files, k: "pass"}, None, None, None, None)
+            api["membership"]({**self.files, k: "pass"}, None, None, None, None, None)
 
 
 if __name__ == "__main__":

@@ -346,7 +346,7 @@ def mask_counts():
     return masks
 
 
-def membership(files, folder, exact, trips, stages):
+def membership(files, folder, exact, trips, stages, source):
     """Reuse the reviewed T-3779 roster constraints. Its internal checks use asserts."""
     name = E + "one-response/roster.py"
     code = files[name].encode("utf-8")
@@ -356,11 +356,25 @@ def membership(files, folder, exact, trips, stages):
         path.write_bytes(code)
         split = runpy.run_path(str(path))["split"]
 
+    # T-3779 calls this once for each candidate with a nearby mark, before
+    # removing directions with no eligible calls or applying the other totals.
+    nearby_lines = set()
+
     def line(cue, *args):
-        return cue.key + 2  # zero-based data position to header-inclusive line
+        key = cue.key + 2  # zero-based data position to header-inclusive line
+        nearby_lines.add(key)
+        return key
 
     with redirect_stdout(io.StringIO()):
         fixed, variable, pool = split(folder / ORIGINALS[1], clock=line)
+    candidates = {k for k, stage_name in stages.items() if stage_name == "pre_depth"}
+    require(len(nearby_lines) == 180 and nearby_lines <= candidates, "nearby marks")
+    without = candidates - nearby_lines
+    lost = sorted(exact[k] for k in without if exact.get(k) in trips)
+    require(len(without) == 60 and lost == [1416], "W02 without a nearby mark")
+    march = {k for k in nearby_lines if source[k]["Tag"] in {"sw078a", "sw078c"}}
+    require(len(march) == 6 and all(exact.get(k) not in trips for k in march),
+            "19 March candidates with nearby marks")
     kept = {cue.clock: cue for group in fixed + variable for cue in group}
     uncertain = {cue.clock for cue in pool}
     require(len(kept) == 170 and len(uncertain) == 54 and uncertain <= kept.keys()
@@ -371,9 +385,10 @@ def membership(files, folder, exact, trips, stages):
     require(all(kept[k].reply is None for k in uncertain), "variable response")
     weights = [(kept[k].stats[1], int(k in shared)) for k in sorted(uncertain)]
     require(Counter(weights) == Counter(histogram()), "reconstructed overlap histogram")
-    replies = sum(kept[k].reply is not None for k in shared)
-    require(replies == 3, "outcome count in the intersection")
-    return dict(shared_with_later_listener_start=replies,
+    replies = sorted(exact[k] for k in shared if kept[k].reply is not None)
+    require(replies == [2398, 2552, 3517], "listener starts in the intersection")
+    return dict(shared_with_later_listener_start=len(replies), later_listener_w02=replies,
+                without_nearby_mark_w02=lost, march19_with_nearby_mark=len(march),
                 fixed_w02=sorted(exact[k] for k in shared - uncertain),
                 variable_w02=sorted(exact[k] for k in shared & uncertain),
                 fixed_silent_and_effort_cues=len(LINKS))
@@ -413,7 +428,7 @@ def full_check(files, folder, events, offsets, gaps):
     require(len(matched) == 12 and outside == {"before": 1, "after": 11}, "listener span")
     gap_trips = sorted(exact[k] for k in matched if exact[k] in trips)
     require(gap_trips == [2061] and all(stages[k] == "outside" for k in matched), "depth overlap")
-    return dict(logging_membership=membership(files, folder, exact, trips, stages),
+    return dict(logging_membership=membership(files, folder, exact, trips, stages, source),
                 stages_total_exact_w02=counts, depth_candidate_w02=gap_trips,
                 exact_views=2 * len(events), clicks=clicks,
                 april_start_difference_seconds=str(starts[1] - starts[0]), listener_span=outside)
