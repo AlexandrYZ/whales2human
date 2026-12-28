@@ -192,3 +192,18 @@ All 52 weeks are read, the last step ended at 23:48 UTC. No drift has been looke
 ## Outcome of the test of 2024, scored once at 23:50 UTC, written 23:51 UTC
 
 **Held.** All 52 weeks at four places, every array fits (99.2 to 99.9%). Score **+0.21**, turned whales reach it in **0.16%** (limit 2.5%), 46 runs of dates, 430 pairs of 287 whales. The second program gives +0.212 and 0.25%. Everything that was printed is in [evaluation.txt](evaluation.txt). The attempts to break it follow in [the page of the experiment](README.md).
+
+## Added 28 December 2026, 00:01 UTC: two questions for the second test that came up after the score of 2024
+
+Of the second test nothing is known beyond what stands above. Its main question, rule and verdict stay as they are. The two questions below come from [looking at 2024 afterwards](after.txt), so 2024 cannot confirm them.
+
+| Seen in 2024 ([program](split.py), [output](split-2024.txt)) | First half | Second half | Difference (95%) |
+| --- | ---: | ---: | ---: |
+| Up to 45 degrees apart, farther | +0.30 | -0.01 | +0.31 (0.06 to 0.56) |
+| January to June, July to December | +0.27 | +0.04 | +0.23 (-0.06 to 0.51) |
+
+- **Measure:** `python3 split.py` once, on the same table as the main score, after it.
+- **A difference holds** if the whole interval lies above 0. It is **turned round** if the whole interval lies below 0. Else it stays open. With fewer than 16 runs of dates in one of the two halves it is not judged.
+- **Expected:** the first is larger in both rows. A difference like that of 2024 would be found in about two of three tries for the angle and one of three for the season if as many runs of dates come together, so "open" says little.
+- **What each would mean.** If the angle holds, whales near each other in direction go one way and not all whales of the hour, which speaks for groups and against a current or a habit of the whole place. If the season holds, something that changes with the year has a part in it.
+- **Both are told, also when the main score fails.** They cannot save it.

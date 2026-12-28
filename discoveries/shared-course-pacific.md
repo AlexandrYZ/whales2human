@@ -4,7 +4,7 @@ Sperm whales that hunt at the same time swim more alike than chance allows [at B
 
 **The planned test held.** Over all of 2024 the likeness is **+0.21**, where +1 means always the same way and 0 no relation. Whales turned round at random reach it in 0.16% of 10,000 tries. That is about half of what the same measure gives in the Atlantic (+0.44).
 
-**It is clear only for whales up to 45 degrees apart as seen from the recorder:** +0.30 (0.15 to 0.48). Farther apart there is nothing to see, -0.01 (-0.18 to 0.19). We found this limit after the score. So the whales that go one way are probably those near each other, and not all whales of the hour.
+**It is clear only for whales up to 45 degrees apart as seen from the recorder:** +0.30 (0.15 to 0.48). Farther apart there is nothing to see, -0.01 (-0.18 to 0.19), and the difference is more than chance gives, +0.31 (0.06 to 0.56). We found this limit after the score. So the whales that go one way are probably those near each other, and not all whales of the hour.
 
 This is a shared situation. **It does not show that one whale listens to another.**
 
@@ -43,12 +43,12 @@ The checks of the recorder and of the current were in the plan, without a vote. 
 
 ## What does not fit, and what it does not show
 
-- **Half the year shows little.** January to June +0.27 (0.15 to 0.46), July to December +0.04 (-0.17 to 0.31) on 16 runs of dates. We have no explanation.
+- **Half the year shows little.** January to June +0.27 (0.15 to 0.46), July to December +0.04 (-0.17 to 0.31) on 16 runs of dates. The difference may be chance, +0.23 (-0.06 to 0.51). We have no explanation.
 - **Barkley Canyon by itself is not shown,** with two thirds of all pairs. In 2021, the year used for the settings, it gave +0.16.
 - **Counted one by one, only 226 of 430 pairs go the same way.** The likeness is in whales whose drift is clear: 77 of the 122 pairs in which both drifts are above two errors.
 - **Not that they swim side by side.** Without distances two whales in similar directions can be kilometres apart.
 - **No cause.** The same food, the slope or one group on its way would do it. Nothing here is about a single click or a forecast.
 
-**What would refute it:** a second test is already [written down](../experiments/pacific-boxes/plan.md#added-2047-utc-a-second-test-of-the-first-question-barkley-in-other-years-written-before-the-score-of-2024): the same question at Barkley Canyon in 2022, 2023, 2025 and 2026, with the same rule. Its recordings are being read. It will be told whatever it says.
+**What would refute it:** a second test is already [written down](../experiments/pacific-boxes/plan.md#added-2047-utc-a-second-test-of-the-first-question-barkley-in-other-years-written-before-the-score-of-2024): the same question at Barkley Canyon in 2022, 2023, 2025 and 2026, with the same rule. Its recordings are being read. It will be told whatever it says. It will also ask whether the limit of 45 degrees and the weaker second half of the year come back.
 
 [Commands and tables](../experiments/pacific-boxes/README.md) · [Sources](../SOURCES.md#s-onc-box-ocean-networks-canada-box-arrays)

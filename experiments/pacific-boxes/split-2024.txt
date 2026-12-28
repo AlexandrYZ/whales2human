@@ -1,0 +1,6 @@
+up to 45 degrees apart: +0.30, turned whales reach it in 0.03%. 254 pairs, 38 runs of dates
+farther: -0.01, turned whales reach it in 52.33%. 176 pairs, 31 runs of dates
+  the first minus the second: +0.31 (+0.06 to +0.56), above 0 in 99.2% of the draws
+January to June: +0.27, turned whales reach it in 0.07%. 315 pairs, 31 runs of dates
+July to December: +0.04, turned whales reach it in 38.69%. 115 pairs, 16 runs of dates
+  the first minus the second: +0.23 (-0.06 to +0.51), above 0 in 95.3% of the draws
