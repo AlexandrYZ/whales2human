@@ -47,7 +47,7 @@ def validate(row, buf):
     if buf[:4] != b"fLaC" or buf[4] & 127 or stream >> 44 != FS or (stream >> 41) & 7 != 3:
         raise ValueError("Unexpected stream: " + row["file"])
     frames, bits = stream & (2**36-1), 1 + ((stream >> 36) & 31)
-    assert bits in (16, 24) and frames >= (row["start"] + 122)*FS
+    assert bits == 24 and frames >= (row["start"] + 122)*FS
     return frames, bits, buf[26:42]
 
 
