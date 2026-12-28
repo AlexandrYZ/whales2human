@@ -329,6 +329,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-4016 · Two overlapping rhythms
+
+[Replay and counts](clock-order/README.md) · [First plan](clock-order/plan.md) · [Joint plan](clock-order/joint-plan.md). Start with `python3 -I experiments/clock-order/clock.py ../retag.csv` on S19A. Expect one rigid obstruction in 969 comparisons.
+
 ## Which way after the chase?
 
 [T-3748](../theories/current/chase-side.md) · [Plan](chase-side/plan.md) · [Checks after scoring](chase-side/checks.md). Use Python 3.11+ with its standard library. Save [Isojunno et al., S299R](../SOURCES.md#s299r-regular-search-trains) [Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv) outside the checkout. Both programs verify SHA-256. No manual grading.

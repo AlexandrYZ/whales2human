@@ -391,6 +391,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-4016 · Two overlapping rhythms](clock-order.md) | Fix the range of each tempo from earlier solo calls. A common change with independent stretches fits all tested blocks. |
 | [T02 · Trio pacing](trio-metronome.md) | Test calibrated clocks on new localized trios. |
 | [T-3208 · Stereo spectral tilt across marked clicks](stereo-tilt-locality.md) · @SeiOkami [#3208](https://github.com/DenisSergeevitch/whales2human/pull/3208) | One reused tag date gave 1.0714 vs 1.7076 dB spectral-tilt error on 836 targets. Bring time-matched donors in calibrated continuous stereo with localized sources across separate deployments. |
 | [T-3208 follow-up · A nearer competing click](nearer-click.md) · @bojlahg | A farther same-series click usually matched better during overlaps. Test separate series on the same localized source at matched times and bearings. |
