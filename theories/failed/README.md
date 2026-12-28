@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T-4240 · Every positive fixed copying weight lost on seven reused dates](copy-weight.md)
+
 A failed prediction rules out a particular explanation under particular conditions. A new sensor, a new population or a different prediction time may open a better test. Record how it differs.
 
 Looking for a question to test? The [map of the failed theories](../failure-map.md) groups these pages by what they asked and what stopped them.
@@ -49,6 +51,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T01 · Three crossings mark a return to cycling](glide-return.md) | All five surface windows had repeats before the coda. Neither low-motion survivor had a still caller. | Independently mark strokes and verify direct arrivals during comparable glides. |
 | [T-3329 · Reversals in Dominica](reversal-transfer.md) | The T-1875 rule added four hits and 46 false alarms. At +2 s five turns already under way carried the gain. [Before click eleven](reversal-clock.md), all five showed opposite travel at +2 s, three on all clocks. | Verify arrivals before the turn. |
 | [T-3770 · During a shared coda one whale follows the other click by click](click-by-click.md) | On May 2018 and 2022-2023, a later gap already heard adds −.080 (−.232 to +.074) over a coda of the same minute, 202 gaps. A share of .3 is excluded (wrongly in 7.5% of made-up worlds), .2 is not. | Tempo agrees from the first gap, +.66. Look for what sets it before the coda, with both whales tagged. |
+| [T-4246 · A pending second click](pending-copy.md) | A compulsory 30% adjustment remains possible on all 136 pairs at some common latencies. | Specify the latency and test assignments independently. |
 | [T-3797 · The phase of a fitted pitch cycle and the first two gaps predict the next swing](pitch-clock.md) | In 1,789 openings phase raised mean squared error by 4.63%. Gap detail saved 1.81% against phase and lost after a half-second shift. | Train separately on isolated calls and test timing with membership held fixed. |
 | [T-1439 · Three fewer clicks after the second slow mark](clang-reversion.md) | On 11 matched pairs the deficit was 0.039 clicks/s against 0.150 required. Absolute error did improve by 0.059. | Match earlier rises and isolated marks on independent tracks with redundant arrival paths. |
 | [T01 · Time to the top metre](ascent-clock.md) | Five seconds off after a quickening prefix raised error from 3.01 to 4.82 s. | Four unflagged updates pointed to one visit. Count separate returns. |
@@ -287,6 +290,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-2091 · Shorter repeats predict more alternation](paired-reversal.md) | Error rose on all three dates and within depth overlap. | Check sensor delays and direct arrivals independently. |
 | [T-2096 · Follow a speed change after a shorter call](paired-speed-change.md) | B alone beat the cue and the history mixture. | Compare opposing predictions with verified arrivals. |
 | [T-2123 · More even gaps predict quieter motion](paired-quiet.md) | Always lowering beat the rhythm rule. | Compare against unconditional quieting within dive phase on new tags. |
+| [T-4091 · Gap order predicts less regular movement](gap-order-motion.md) | Adding neighbour contrast to both histories and call controls raised error by 0.39% across three dates. | Require arrival on the second tag and check how much order the baseline already encodes. |
 | [T-2949 · Does an Ali-only reference separate his clicks from Daren’s on another recording?](ali-one-reference.md) | 42/73 matched pairs on H1. Equal-scene accuracy .526 vs .433 for level similarity and .535 for louder. Directional transfer .571 and .481. | Use independent caller labels across days and match the two whales on beam direction and range. |
 | [T-2613 · Hunting whales turn together at other places too](turns-elsewhere.md) | Common part of the turning +0.055 (−0.204 to +0.300) at nine places, 1,943 pairs. 80% copying would give +0.398 and is excluded, 50% (+0.316) is on the edge, 30% is open. | A steady shared course does not count here. A recorder with a wrong vertical makes common turning out of nothing. Compare headings of two tagged whales. |
 | [T-2332 · A whale takes up a change of tempo it has just heard](tempo-news.md) | News heard in full shows by +0.104 in the next whale's coda, and by +0.129 where that whale had begun before there was a tempo to hear. Difference −0.025 (−0.243 to +0.092). Not supported, but undetermined: either whale could adjust during the codas, and the verdict is lost without any one of four dates or with 1+1+3 and 5R centred apart. | Compare any reply in tempo with codas begun before the other's second click. Such pairs are deaf only at the start. Following within 2 s is open. |
@@ -1831,4 +1835,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-
+- [T-4107 · Within-date per-coda vowel mismatch fraction (mismatchpct) vs. click count in S03](s03-mismatch-rate-vs-click-count.md) · @kviz781 · [#4107](https://github.com/DenisSergeevitch/whales2human/pull/4107) (`P1 = 0.1436`, `p = 0.0052`, `NOT_SUPPORTED`, reused `S03`).
