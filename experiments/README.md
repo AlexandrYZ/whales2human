@@ -64350,7 +64350,7 @@ summing case contributions and compared both candidate directions at
 each step. All indices matched. Distances squared and all nine score
 columns matched to 1e−10. This checks arithmetic on the same dates.
 
-### T-4125 · Within-whale inter-segment silence gap vs. next segment max depth in S429C (NOT_SUPPORTED)
+### T-4125 · Within-whale inter-segment elapsed time between qualifying deep segments vs. next segment max depth in S429C (NOT_SUPPORTED)
 
 [Result](../theories/failed/s429c-inter-segment-gap-vs-next-max-depth.md) · [plan](s429c-inter-segment-gap-vs-next-max-depth/plan.md) · [scorer](s429c-inter-segment-gap-vs-next-max-depth/score.py) · [stdlib verifier](s429c-inter-segment-gap-vs-next-max-depth/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
 
