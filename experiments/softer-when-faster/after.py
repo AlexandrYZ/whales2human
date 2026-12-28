@@ -1,9 +1,11 @@
 """Looks after the count, none of them planned
 
     python3 after.py height               does the slope hang on how high above the horizon a whale is heard, and is that the place or the angle?
-    python3 after.py pull CLICKS OUT      take every second click away from half of the half minutes: soft ones drop out. How much slope does that alone make?"""
+    python3 after.py size                 how much of the ups and downs of the level goes with pace
+    python3 after.py pull CLICKS          take every second click away from half of the half minutes: soft ones drop out. How much slope does that alone make?"""
 
 import glob
+import pathlib
 import sys
 
 import numpy as np
@@ -28,15 +30,31 @@ def height():
     for place in ("BL", "VA", "SA"):
         S.tell(f"{S.PLACE[place]}, within 10 degrees", low[low.recorder.str[:2] == place], rng)
         S.tell(f"{S.PLACE[place]}, above", high[high.recorder.str[:2] == place], rng)
-    week = np.unique(np.concatenate([S.weeks(low), S.weeks(high)]))
-    g = [x.groupby(S.weeks(x))[["xy", "xx"]].sum().reindex(week, fill_value=0).to_numpy() for x in (low, high)]
-    i = rng.integers(len(week), size=(10000, len(week)))
-    d = [x[i].sum(1) for x in g]
-    d = d[0][:, 0] / d[0][:, 1] - d[1][:, 0] / d[1][:, 1]
-    print(f"  within 10 degrees less above: {S.slope(low, rng)[0] - S.slope(high, rng)[0]:+.2f} dB ({np.percentile(d, 2.5):+.2f} to {np.percentile(d, 97.5):+.2f})")
+    m = pd.concat([pd.read_csv(f).assign(recorder=pathlib.Path(f).name[:-7]) for f in sorted(glob.glob(str(S.HERE.parent / "whale-minutes/minutes/*.csv.gz")))])
+    m = m[m.height.notna()].groupby(KEY).height.agg(["max", "min"]).reset_index()
+    for name, x in (("within 10 degrees", low), ("above", high)):
+        S.tell(f"{name}, height the same within 1.5 degrees in all minutes", x.merge(m[m["max"] - m["min"] < 1.5][KEY], on=KEY), rng)
+    for name, x, y in (("all places", low, high), ("Blake Escarpment alone", *(q[q.recorder.str[:2] == "BL"] for q in (low, high)))):
+        week = np.unique(np.concatenate([S.weeks(x), S.weeks(y)]))
+        i = rng.integers(len(week), size=(10000, len(week)))
+        d = [q.groupby(S.weeks(q))[["xy", "xx"]].sum().reindex(week, fill_value=0).to_numpy()[i].sum(1) for q in (x, y)]
+        d = d[0][:, 0] / d[0][:, 1] - d[1][:, 0] / d[1][:, 1]
+        print(f"  within 10 degrees less above, {name}: {S.slope(x, rng)[0] - S.slope(y, rng)[0]:+.2f} dB ({np.percentile(d, 2.5):+.2f} to {np.percentile(d, 97.5):+.2f})")
 
 
-def pull(clicks, out, draws=200):
+def size():
+    """How much whales change their pace inside a track, and how much of the ups and downs of the level goes with it"""
+    t = S.counted(every())
+    k = S.tracks(t).merge(S.whales()[[*KEY, "height"]].query("abs(height) <= 10"), on=KEY)
+    g = t.merge(k[KEY]).groupby(KEY).gap
+    span = np.log2(g.max() / g.min())
+    print(f"{len(k)} tracks, slowest over fastest half minute: middle {2 ** span.median():.2f} times, twice or more in {(span >= 1).sum()}")
+    print(f"level round its straight line: sd {(k.yy.sum() / k.n.sum()) ** 0.5:.1f} dB. Of its square {k.xy.sum() ** 2 / k.xx.sum() / k.yy.sum():.1%} goes with pace")
+    one = k.groupby(S.weeks(k))[["xy", "xx"]].sum()
+    print(f"weeks with 3 tracks or more and a slope above zero: {((one.xy > 0) & (S.weeks(k).value_counts() >= 3)).sum()} of {(S.weeks(k).value_counts() >= 3).sum()}")
+
+
+def pull(clicks, draws=200):
     """A half minute that is thinned out keeps the level it had. So any slope comes from which ones are left"""
     rng = np.random.default_rng(489)
     flat = S.whales()[[*KEY, "height"]].query("abs(height) <= 10")
@@ -76,4 +94,9 @@ def pull(clicks, out, draws=200):
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    height() if step == "height" and not rest else pull(*rest) if step == "pull" and len(rest) == 2 else sys.exit(__doc__)
+    if step in ("height", "size") and not rest:
+        {"height": height, "size": size}[step]()
+    elif step == "pull" and len(rest) == 1:
+        pull(*rest)
+    else:
+        sys.exit(__doc__)

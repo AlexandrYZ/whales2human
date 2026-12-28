@@ -51,3 +51,12 @@ Among whales at like range, noise and side of the recorder: by how much are slow
 **Softer at the recorder is not yet a softer click.** A whale that turns away sounds softer too, by up to 40 dB. And only loud tracks are counted: whales that mostly point our way.
 
 Two whales in one direction, one loud and slow, the other soft and fast, can make +4 dB in a track if they take turns. The look at tracks that surely look like one whale is there for this. Tracks are not animals: some males stay for weeks.
+
+## After the count
+
+*Counted once, on 28 December 2026 at 04:16:58 UTC, from commit `73d4b63ac4` ([output](score.txt)). The text above is as it was then, with two mistakes:*
+
+- The dive of Madsen and others 2002 was off Papua New Guinea, not off Norway. "The other way round" says too much. In their words the levels "are not reduced accordingly" while the time between clicks falls from 1 to 0.5 s
+- The recorders stand at nine places, but two of these have only 15 and 2 tracks
+
+Looks that we had not planned are in [after.py](after.py) ([output](after.txt)).
