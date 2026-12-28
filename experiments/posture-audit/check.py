@@ -15,6 +15,8 @@ def later():
     count = lambda rows, *keys: collections.Counter(tuple(r[k] for k in keys) for r in rows).most_common()
     print(len(P), "programs"); [print(f"  {n:4d}  {k[0]}") for k, n in count(P, "result")]
     print("not run, why"); [print(f"  {n:4d}  {k[0]}") for k, n in count([r for r in P if r["result"] == "not run"], "note")]
+    spans = (("until #2647 was merged", "", "2026-12-24 20:35"), ("until the fault list came", "2026-12-24 20:35", "2026-12-26 18:57"), ("after that", "2026-12-26 18:57", "9"))
+    print("written"); [print(f"  {name:26s}{sum(a <= r['written'] < b for r in P):4d}, another output {sum(a <= r['written'] < b and r['result'] == 'another output' for r in P):3d}") for name, a, b in spans]
     on = [c for c in C if c["matched"] != "its numbers are not on a page"]
     print(len(C), "commands,", len(on), "print numbers of a page with the angles as published")
     [print(f"  {n:4d}  records {a}, {b}: {c} output") for (a, b, c), n in count(C, "records", "posture", "output")]

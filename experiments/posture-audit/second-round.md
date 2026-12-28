@@ -63,6 +63,10 @@ Smaller lines turn round on [coda-turn](../../theories/failed/coda-turn.md), [li
 - The [plan](plan.md#a-second-round-28-december-2026-1705-utc-programs-that-came-to-main-after-the-first-list) lists at its end what we settled while the programs ran.
 - Inputs: those of the first round with their [checksums](inputs.csv), the 33 sheets of S62R as in [data.sha256](../fast-call-surface/data.sha256), and `Manuscript_mtab_etab.Rd` of S148M (SHA-256 `966fe64865e55ed9…`).
 
+## Is a third round needed?
+
+**Not while plans are checked against the [list of known faults](../../tools/known-faults.md).** Of the 91 programs with another output 56 were written before #2647 was merged on 24 December and 34 more before the list came two days later. Since then it is one of 29, [norway.py](../tagged-course/norway/norway.py), and [its page](../../discoveries/tagged-companions-course.md) gives the score with the repair as well. In the same time 25 of 47 new programs that read an angle name the repair. The column `written` has the time of the commit that added each program, in UTC.
+
 ## Limits
 
 - **934 other programs came after the first list and are not covered.** Some name the repair or the drift. The others name no angle of S06 and import no program beside them that does. A program that gets an angle from another folder is one of these.
