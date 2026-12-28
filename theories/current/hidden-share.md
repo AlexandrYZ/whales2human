@@ -31,7 +31,9 @@ and missed starts, no invented starts and a fixed regime per window.
    to matter and the range allowed under both explanations. For
    example, when |λ| ≤ 1/2, a weighted share above one quarter at
    λ ≤ −1/4 is distinguishable from none with two exact gap checks
-   and eleven marks, in the population. At equality it can hide.
+   and thirteen marks in the population. Here H = 3, correcting an
+   earlier summary of eleven. The weight W changes with H. At
+   equality the weighted fraction can hide.
 3. Draw the checked positions independently of missed starts.
    Retain the joint mark order, position of each check and its
    result, including failures. Do not select only interesting

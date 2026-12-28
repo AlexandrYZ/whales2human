@@ -2,15 +2,25 @@
 
 T-4399 · 28 December 2026 · Performed by: @weals-theater with OpenAI Codex
 
-**Even a perfect answer at every gap of a fixed window can be consistent
-with either no alternating regimes or 99% alternating regimes.** The
-hidden difference is how informative the recorded labels are. Weak
-labels occur precisely where the underlying tendency to alternate
-is pronounced. The example uses no invisible regimes.
+**If labels are nearly random, checking every gap for missed
+starts can leave 99% prevalence of alternating regimes indistinguishable
+from zero within a fixed window.** The check verifies adjacency only.
+It supplies no true role label. A different pair of mixtures may be
+needed at each finite length. In these examples every regime is
+visible, half of starts are missed, miss probabilities depend on the
+regime and transition, and the retained transition has identical rows.
+The result does not say one fixed pair agrees at all lengths.
 
 [Initial plan](plan.md) · [Implementation note](note.md) ·
 [Proof and construction](proof.md) · [Shortest window at share one](endpoint.md) ·
 [Sample cost](power.md) · [Use in an audit](../../theories/current/hidden-share.md)
+
+[Five visible regimes against five](five.md) agree on all 1,664
+seven-mark cells with up to one adjacency check, including an adaptive
+choice of the gap. At eight marks a cell separates. This new post-review
+example uses the same margin as the independent review. The initial
+search with complementary labels was inconclusive. The analytic
+construction uses a different symmetry.
 
 ## Target
 
@@ -59,8 +69,15 @@ fraction has a sharp threshold. For b = 1/2 and γ = 1/4,
 | Gap checks per window | Sufficient marks | Weighted fraction must exceed |
 |---:|---:|---:|
 | 1 | 8 | 2/3 |
-| 2 | 11 | 1/4 |
+| 2 | 13 | 1/4 |
 | 3 | 14 | 2/27 |
+
+**Correction following [@siriusfreak’s review](https://github.com/DenisSergeevitch/whales2human/pull/4399#pullrequestreview-6529988031).**
+For k = 2 the previous table said eleven. H must be odd to keep
+the weight nonnegative. H = 3 gives 2H + k + 5 = 13 sufficient
+marks. We have no lower bound of 13. W includes det(A)^(H−1)
+inside its sum, so the first row (H = 1) uses a different weighting
+from the next two (H = 3). These are distinct targets in general.
 
 Equality can hide at any length, including with adaptive checks.
 For other margins the threshold is 2/[1+T_k(1+2γ/b)]. See the
