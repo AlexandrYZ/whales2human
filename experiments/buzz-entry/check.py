@@ -115,6 +115,13 @@ def check(folder):
         records = side["windows"](tags, names)
         actual, savings = score["audit"](tags, names, records, side["design"](early))
         full, entry = recount(raw, names)
+        early_starts = []
+        for (b, row, a), (_, _, marked, state) in full.items():
+            if marked and state == "clear":
+                k = np.flatnonzero(raw[b].row == row).item()
+                if raw[b].mark[k-1] == 1:
+                    early_starts.append((b, int(raw[b].row[k-1]), row))
+        print("gap repeats", names, len(early_starts), "example", min(early_starts))
         assert full.keys() == side["design"]([(names, records)]).keys()
         assert actual.keys() == entry.keys()
         for key in actual:

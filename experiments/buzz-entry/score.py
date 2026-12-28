@@ -106,6 +106,10 @@ def audit(tags, names, records, train=None):
                 gain[state] += losses[0, i, s]-losses[3, i, s]
                 if state == "clear":
                     counts["positive"] += int(b.mark[k])
+                    if b.mark[k] == b.mark[k-1] == 1 and not counts["also gap"]:
+                        print("first gap example B", names[s], "gap/target R names",
+                              *b.row[k-1:k+1], "A", names[1-s], "cue R name", a.row[j-2],
+                              "cue", int(a.mark[j-2]))
                     counts["also gap"] += int(b.mark[k] == b.mark[k-1] == 1)
             if data is None:
                 continue

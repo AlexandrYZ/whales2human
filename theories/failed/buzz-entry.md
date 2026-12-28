@@ -43,6 +43,12 @@ chase.
 Even among the 382 with no mark yet, **27 of 81 positive targets had
 a start in the intervening minute**. Those starts were hidden at issue.
 Selecting only cases still unmarked at target time would use the future.
+The 27 split 13, 2, 7 and 5 in the pair order below. For example,
+after a mark on 255c, both the hidden minute (255b row 41750) and
+the target (41751) had starts. The same thing happened after a zero
+on 259b (259a rows 43624 and 43625). Both targets count as positive
+for any start and negative for a first. This changes the question,
+leaving the original scoring of any start intact.
 
 ## Predict a first marked minute
 
