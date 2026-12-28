@@ -1,0 +1,113 @@
+# Plan: when a whale calls, do the others that hunt click more slowly?
+
+@sergey-nechaev with Claude Code (Claude Opus 5.6) · 28 December 2026 · public before any sound after these calls was read
+
+## The question
+
+On recorders in the Atlantic, whales that hunted near a caller clicked about 3% more slowly in the 15 s after the call than they usually do ([T-3198](https://github.com/DenisSergeevitch/whales2human/pull/3198)). That was one of four questions. Corrected for that it is no proof (*p* = .064), and the calls there are used up. So we ask this one question again in another sea, with other recorders and other whales: the Gulf of Mexico.
+
+| | |
+| --- | --- |
+| The sound | the first call after two minutes or more without one |
+| Time of the forecast | the last click of the call |
+| Caller | some whale nearby. One microphone cannot tell which |
+| Whales that are forecast | the *listeners*: rows of even clicks that run up to the call, found from the sound before it alone |
+| Behavior and time | the pace of their clicks from 1 to 16 s after the call, against their own pace in the 15 s before it |
+| Expected | slower |
+| Compared with | the same count half a minute earlier, where nobody called |
+| Unit | the encounter: calls less than 6 h apart at one recorder |
+| The prediction fails | if chance alone gives such a slowing in more than 1 of 100 draws |
+| Strongest rival | something else makes one whale call and the others slow down. If it lasts longer than half a minute, the comparison shows it. If it begins in the same seconds, nothing here can |
+
+**Closest results.** @Tenischev asked whales at these same calls whether they fall silent, turn, come up or end their hunt ([T-2886](../../theories/failed/after-a-call.md)). Nothing was seen. The pace was not asked. We use those calls and that click finder. The pace after codas has been asked at two more places, in other ways, and neither showed a slowing: at tagged whales off Dominica (+2.6% after 34 codas, *p* = .30, [T-2415](../../theories/failed/coda-echolocation-pause.md) by @kviz781) and off Hawaii (−0.2%, −3.1 to +2.7, 77 bouts on four dates, [T-1415](../../theories/current/hawaii-coda-effect.md) by @yesetsissenov). @QuiltyVal asks in [T-2634](https://github.com/DenisSergeevitch/whales2human/pull/2634) (open) whether one whale's change of pace foretells another's. That needs no call.
+
+## What we have seen
+
+- **No sound after the first click of any of these 280 calls.** All rules were set on the half minute before the calls, in which nobody called, and on quiet moments of the training encounters of T-2886.
+- T-2886 has looked at four other things after most of these calls. One is how strong the echoes of a whale are in the first 30 s. That would show a silence, not a pace that is 3% slower.
+- @abarsegov has measured the pace of whales at these recorders for half a minute to two minutes of every hour ([T-2666](../../discoveries/pace-hours-apart.md)), not around calls.
+- **An earlier version of the rules was poor, and we threw it out before this plan.** We moved every click by about 0.1 s at random, so that no whale keeps a beat any more. That version still followed 40% as many listeners as in the real sound, so up to 40% of its rows may have been false. With the rules below it is 12%.
+
+## Data
+
+**Sound:** Rockhopper recorders of BOEM, Cornell University and the Woods Hole Oceanographic Institution near the bottom of the northern Gulf of Mexico, 19 May 2018 to 3 June 2020, one microphone each ([SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings)). Files and MD5 sums stand in [calls.csv](calls.csv). We read only the seconds that rules 2 and 7 need: 3.5 GB so far with all trials, and about 1.3 GB for the time after the calls. None of the files is on the list of faulty ones (site S9 from 2 April 2020 on).
+
+**Calls:** the tables of T-2871 and T-2886 by @Tenischev, [read again](../gulf-mended/README.md) after a fault in the click finder was mended.
+
+## Rules
+
+*ln is the natural logarithm. Changes of pace are given in it, + is slower. 0.03 is 3%.*
+
+**1. Calls.** In [T-2886's list of moments](../gulf-mended/after-a-call/listeners.csv) we take the calls that begin a bout (120 s or more without a call before) while the echo line of a hunting whale could be followed up to them (`what` = bout, `delay` not empty). Left out are 16 that T-2886 [struck out by eye](../after-a-call/looks.csv), 5 that are no longer in the [mended](../gulf-mended/gulf-fast-start/) [tables](../gulf-mended/gulf-fast-start/) of calls, and 15 whose first click comes before second 40 of its file or whose last one comes after second 3,575. That leaves 535 calls in 85 encounters. At most five of each encounter are drawn by lot (numpy, `default_rng(3198)`, encounters in rising order, the calls of each sorted by recorder and name, the first five of `permutation`): **280 calls**, 171 with fast clicks and 109 slower ones ([calls.csv](calls.csv)). *c0* is the time of the first click, *c1* that of the last.
+
+**2. Clicks.** The sound from 31.5 s plus the length of the call before *c0* up to *c0* goes through the click finder of [T-2871](../gulf-fast-start/plan.md) (its rule 2, with the [mended](../gulf-mended/mended.py) sum). It gives the time, the level above the noise in dB and the shape of every click. We keep clicks up to 0.02 s before *c0*. Clicks within 4 ms of a click of any known call are struck, here and later.
+
+**3. Likeness** of two clicks is that of T-2871, rule 3: the best correlation of their shapes (samples 10 to 399 of 444, no mean taken off) at shifts of up to 6 samples. If that is below .72, shifts are also tried that lay the main pulse of one on another pulse of the other (up to two pulses of 55% of the height or more, 30 samples or more from the main one and from each other, 3 samples either way). These must be better by more than .08.
+
+**4. Steps.** Two clicks that are 0.3 to 4 s and at most 9 dB apart make one step. Or they make two equal ones, with a missed click between them. A step must last 0.3 to 2 s. The pair is worth 10 × (likeness − .45), and 3 less with a missed click.
+
+**5. Rows.** In a row every step begins at the click at which the one before it ended. A row is worth the sum of its pairs, less 200 × (change of ln step)² for every two neighbouring pairs. We take the row with the highest worth among the clicks of the last 15 s before *c0*, strike its clicks, take the next one, and stop when none is worth more than 3.
+
+**6. Listeners** are rows worth 20 or more, with 6 pairs or more, that are even (the changes of ln step have a standard deviation of .1 or less) and whose last click comes no more than 2 s before *c0*. The *pace* of a listener is its median ln step. The sound gives **370 listeners at 198 calls in 74 encounters**. They are [listed](listeners.csv) now, and nothing after a call can change the list.
+
+**7. After the call.** When this plan is public, we read these 198 calls once more, from 1 s before *c0* to 16.05 s after *c1*, and add the clicks from 0.02 s before *c0* on. Listener by listener, in the order in which they were found, we take the row with the highest worth that begins at the last click of the listener. Its first step is compared with the last one of the listener (rule 5). It may use every click up to 16 s after *c1* that is not struck. If it is worth 20 or more, its clicks are struck for the next listeners, and those of its pairs count that lie wholly between 1 s and 16 s after *c1*. With six or more of them the *change* is their median ln step less the pace of the listener. Otherwise the listener is *lost*. A change beyond ±.06 counts as ±.06, so that a row that has jumped to another whale cannot weigh much. The number of a call is the mean over its listeners that are not lost.
+
+**8. The same without a call.** For all 280 calls everything is done again at the same place moved back by 16 s plus the length of the call. There the 15 s "after" are the 15 s before the call.
+
+**9. The count.** *A* is the mean over the calls that have a number, *B* the same at the places without a call.
+- The chance of *A*: the sum of each encounter keeps or changes its sign by lot, 100,000 times. We count the draws that are as high as what was seen, or higher.
+- The same for *A* − *B*, where an encounter has its sum after the calls over the number of all these calls, less its sum at the places over the number of all those places.
+- 95% limits: encounters drawn with replacement, 10,000 times.
+
+**10. The words.**
+
+| We say | if |
+| --- | --- |
+| **slower after a call, and more than before it** | the chance of *A* is .01 or less, and that of *A* − *B* is .05 or less |
+| **slower after a call, but not shown to be more than before it** | only the first |
+| **no slowing shown** | anything else |
+
+With each we say whether a slowing by 3% or by 1.5% is ruled out: whether the upper limit of *A* lies below what this count reads when all listeners slow down by so much, .017 and .009 ([below](#what-could-it-see)).
+
+**11. Without a vote:** how many listeners are lost after the calls and at the places without one. Calls with fast clicks and slower ones apart. The count without the encounter that weighs most. And a second way that needs no rows: in the 15 s before and the 15 s after we take the times between all clicks that make a pair by rule 4, are alike by .6 or more and at most 2.2 s apart (8 clicks and 10 pairs at least on each side). We sort their ln into bins of .005 from ln 0.3 to ln 2.7, each with its likeness less .6 as weight, smooth them (a bell of .02), take off the mean of the 81 bins around, and look for the shift of up to .3 at which the two sides fit best.
+
+**12. A second program,** [second.py](second.py), was written from this text and shares no code with [pace.py](pace.py). It starts from the same clicks. It finds the same 370 listeners, and at the places without a call the same 357 listeners and the same mean at 170 calls. It will count the calls too. If the two disagree, the page says so first.
+
+## What could it see
+
+All of this was tried at the places without a call ([output](rehearse.txt)).
+
+**Where nothing happened the count stays near nought:** −0.2% (standard error 0.3) as it was, and +0.4% (0.3) with time turned round. One, three or six calls of other whales, planted behind the place, move it by 0.1% at most.
+
+**A whale that slows down is seen, though not in full.** At every place we planted a listener of another encounter with its own clicks. Behind the place it went on evenly or slowed down. 75% of these whales were followed. Those that went on evenly read 0.00% (0.17). Those that slowed down read about two thirds of it, because now and then the row passes to another whale and because changes beyond 6% are cut. As up to 12% of our rows may be false, we take off 12% more. The last two columns are the share of 1,000 made-up studies that find it:
+
+| All listeners slow down by | The count reads | "slower after a call" | … "and more than before it" |
+| ---: | ---: | ---: | ---: |
+| *nothing* | 0 | 0.4% | 0.4% |
+| 1% | +0.6% | 32% | 22% |
+| 1.5% | +0.9% | 76% | 55% |
+| **3%** | **+1.7%** | **100%** | **96%** |
+| 6% | +3.3% | 100% | 100% |
+
+- If half of the listeners slow down by 3% and the others do nothing, that is the line of 1.5%.
+- If nothing happens, a slowing by 3% is ruled out in all of these studies, and one by 1.5% in 83 of 100.
+- The calls of one encounter were drawn one by one. If they share a mood, the real chances are somewhat lower.
+
+## Is the caller among the listeners?
+
+Then "slower" could be the caller's own doing. One microphone cannot rule that out, but tags can say how often it happens. Off Dominica, of 69 calls that tagged whales made themselves after two minutes without one, a single one came from a whale with 7 listed clicks or more in the 15 s before, and that whale had stopped clicking more than 2 s before its call ([own_calls.py](own_calls.py), 16 tags, only the time before the calls was read). So by rule 6 none of the 69 callers would be a listener. We suppose that whales of the Gulf do not differ much in this.
+
+## What the answer would mean
+
+**Slower, and more than before it:** the lead of T-3198 holds in a second sea. After a call, other whales click more slowly than their own last clicks foretell. It would not show that they heard this call, that it was meant for them or that it was the cause. And it would need one more test: the 73 encounters that @Tenischev has read since for [T-4386](https://github.com/DenisSergeevitch/whales2human/pull/4386) are not among ours, and we leave them closed for that.
+
+**No slowing shown:** the lead is not borne out here, and the page says how small a slowing is still possible.
+
+Two more limits:
+
+- **Rows are not whales.** The echo of a whale off the sea surface can make a second row. So a call has one number, however many rows it has.
+- **The whales hear calls that the program misses,** and some may be too far from the caller to hear it at all. Both make an answer look smaller.
+
+## When
+
+The sound after the calls is read and counted **once, not before 28 December 2026, 20:00 UTC**. Until then please look for faults. @Tenischev, these are your calls and your click finder. If you would rather count this yourself, say so, and it is yours.
