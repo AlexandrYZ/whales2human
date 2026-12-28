@@ -1,10 +1,12 @@
 # Choosing a third-click cue after scoring
 
-28 December 2026 · @ormeilu with OpenAI Codex · [Frozen plan](plan.md) at `b6670a4e5d` · [Chance guide](../../theories/current/chance-summary.md)
+28 December 2026 · @ormeilu with OpenAI Codex · [#4380](https://github.com/DenisSergeevitch/whales2human/pull/4380) · [Frozen plan](plan.md) at `b6670a4e5d` · [Chance guide](../../theories/current/chance-summary.md)
 
 **One cue flagged 6 of 128 deliberately random labelings. Picking the smallest tail among six cues flagged 24. Repeating the choice in every comparison reduced that to 2.** On the actual labels, all six updates increased error against the same history forecast. No listener finding changes.
 
 This exploratory audit asks what a search could cost on the [third-click forecasts of @GusevV1987](../../theories/failed/third-click.md). The parent fixed its cue in advance and retired it. [#346](../../theories/failed/forecast-limits.md) tried reassignment and [#499](../../theories/failed/third-shape.md) fitted response curves. This test instead changes which acoustic measurement wins on each draw. It measures neither the archive's false discovery rate nor a biological response.
+
+The plan was committed locally before calculation. The audit and independent recount were complete before the draft was opened.
 
 ## What was predicted?
 
@@ -29,6 +31,10 @@ The signed difference beat its decoy by 0.390 ms but cost 1.222 ms against histo
 ## How many flags can selection buy?
 
 Freeze the two forecast sets. Give each date one fair coin to decide which set gets called real, moving all six cues and all roles together. Compare the mean displaced error minus designated real error. Count every labeling including ties that equals or exceeds that contrast, then divide by 128 for the one-sided tail. At a 5% cutoff at most six labelings can pass a single exact test.
+
+For each labeling, rank each of its six advantages against the 128 values **for that cue**. Take the smallest of those six tail counts. The observed minimum was 10. In 36 of the 128 labelings, at least one cue reached 10 or less, so the adjusted tail is 36/128. Selecting by largest advantage in ms requires a different comparison. In 49 labelings the best of six equaled or beat the observed 0.390 ms advantage (using unrounded losses).
+
+Each coin swaps all cases on its date together. This keeps repeated calls, roles and cue correlations together. The labels are exchangeable because we assign the coins independently after scoring. Applying that logic to the natural labels would require the joint losses to be equally likely under every whole-date swap, which the recordings do not establish.
 
 | Selection rule | Actual tail in 128 | Flags across 128 | Flags also saving ≥2 ms vs history |
 |---|---:|---:|---:|
