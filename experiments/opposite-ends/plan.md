@@ -119,3 +119,14 @@ wording about tracks and uncertainty over repeat whales, including
 if a subset is empty or has fewer than two dates. Other checks
 do not vote. These are exploratory intervals on reused data. No
 power claim, individual identity, causation or new field result.
+
+### Implementation note before the endpoint depth comparison, 28 December
+
+The first baseline check stopped at 511 rather than 512 old pairs.
+Indices 2222 and 2211 (zero-based) have bearings −151.24 and
+88.76. Converting their difference to 120° before taking its cosine
+gave −0.4999999999999998. The parent takes NumPy cosine of the raw
+−240° difference (−0.5000000000000004), passing its strict limit.
+Use the parent's evaluation order exactly including that pair, also
+for the independent roster. No changed threshold. Report how many
+corrected pairs differ under the first reading.

@@ -10,7 +10,7 @@ from links import read, numerical, connect, eligible, separation, HEAVY
 
 def opposite(a,b):
     sep=separation(a['bearing'],b['bearing'])
-    c=cos(radians(sep))
+    c=np.cos(np.radians(a['bearing']-b['bearing']))
     return (sep>=15 and abs(c)>.5 and abs(a['course'])>.5 and
             abs(b['course'])>.5 and a['course']*b['course']*c<0)
 
@@ -89,6 +89,7 @@ def baseline(old,rows):
     assert (len(raw),len(far),round(stats(far)[3],2),sum(z[0][-8:] not in HEAVY for z in far))==(512,51,1.37,10)
     t=company(rows)
     assert (len(t),round(stats(t.values())[3],2),sum(z[3] for z in t.values()))==(977,.54,99)
+    print('corrected pairs lost under folded cosine',sum(abs(cos(radians(separation(rows[i]['bearing'],rows[j]['bearing']))))<=.5 for i,j in t))
     show('corrected company',t.values())
     show('old far rule on corrected company',[z for z in t.values() if z[3]])
     show('same file on corrected company',[z for z in t.values() if z[4]])
