@@ -4,7 +4,7 @@
 - **PR:** [#4169](https://github.com/DenisSergeevitch/whales2human/pull/4169) (follows up `T-4159`)
 - **Frozen plan:** [`experiments/s19a-same-vs-cross-caller-nclicks-lag1/plan.md`](../../experiments/s19a-same-vs-cross-caller-nclicks-lag1/plan.md) (committed in `6bf4743d2` before scoring)
 - **Scorer & stdlib verifier:** [`score.py`](../../experiments/s19a-same-vs-cross-caller-nclicks-lag1/score.py) · [`check.py`](../../experiments/s19a-same-vs-cross-caller-nclicks-lag1/check.py) (`CHECK_PASS max_diff=2.776e-17`)
-- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date across 18 dates to avoid `T-3074` dual-tag duplicates). Earlier looks: T-1487, T-2524, T-3074, T-3388, T-4077, T-4078, T-4110–T-4114, T-4131–T-4135, T-4143–T-4147, T-4158–T-4162.
+- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date across 14 calendar dates (normalized from 18 raw Date spellings) to avoid `T-3074` dual-tag duplicates). Earlier looks: T-1487, T-2524, T-3074, T-3388, T-4077, T-4078, T-4110–T-4114, T-4131–T-4135, T-4143–T-4147, T-4158–T-4162.
 
 ## Plain-language summary
 
