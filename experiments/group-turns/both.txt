@@ -31,6 +31,8 @@ whales that leave in the quarter hour after the moment, and those of them beyond
   41 seen, 24.0 at other moments | encounters with one or more, together: 160 encounters, +0.256 after the call, +0.150 after other moments, z = 4.3, p = 3e-05
 
 new encounters whose day no known encounter shares (net way)
-no known encounter of any recorder on the same date: 55 encounters, +0.112 after the call, -0.007 after other moments, z = 4.3, p = 0
+dates are UTC, of the call itself and not of its file; the window of an encounter runs from 68 minutes before the call to 72 after it
+no known call of any recorder on the date of the call: 59 encounters, +0.107 after the call, -0.008 after other moments, z = 4.3, p = 1e-05
+no date shared by the windows of the two: 52 encounters, +0.112 after the call, -0.014 after other moments, z = 4.5, p = 1e-05
 no known encounter at the same recorder within 24 hours: 62 encounters, +0.098 after the call, -0.014 after other moments, z = 4.3, p = 1e-05
 the same, 72 hours: 48 encounters, +0.117 after the call, -0.002 after other moments, z = 4.0, p = 2e-05

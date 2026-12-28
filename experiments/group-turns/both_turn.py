@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Known and new encounters side by side and together, the counts of plan.md without a vote. python3 both_turn.py known new"""
-import sys
+import sys, time
 import numpy as np
 import turn as T
 
@@ -23,6 +23,7 @@ for name, how in (("all", lambda n: n), ("beyond the first", lambda n: max(n - 1
     for f, x in (*zip(F, X), ("together", {**X[0], **X[1]})): print(f"  {sum(v for v, _, _ in x.values()):.0f} seen, {sum(o.mean() for _, o, _ in x.values()):.1f} at other moments", end=" | "); T.tell(f"{name}, {f}", x)
 
 print("\nnew encounters whose day no known encounter shares (net way)")
-K, N = [T.read(f) for f in F]; A = T.table(F[1], "net"); day = lambda r: r["call"][:8]
-for name, far in (("no known encounter of any recorder on the same date", lambda r: all(day(k) != day(r) for k in K)), ("no known encounter at the same recorder within 24 hours", lambda r: all(k["deployment"] != r["deployment"] or abs(float(k["clock"]) - float(r["clock"])) > 86400 for k in K)), ("the same, 72 hours", lambda r: all(k["deployment"] != r["deployment"] or abs(float(k["clock"]) - float(r["clock"])) > 259200 for k in K))):
+K, N = [T.read(f) for f in F]; A = T.table(F[1], "net"); utc = lambda t: time.strftime("%Y%m%d", time.gmtime(t)); day = lambda r: utc(float(r["clock"])); span = lambda r: {utc(float(r["clock"]) + s) for s in (-T.BEFORE, T.LONG - T.BEFORE)}
+print("dates are UTC, of the call itself and not of its file; the window of an encounter runs from 68 minutes before the call to 72 after it")
+for name, far in (("no known call of any recorder on the date of the call", lambda r: all(day(k) != day(r) for k in K)), ("no date shared by the windows of the two", lambda r: all(not span(k) & span(r) for k in K)), ("no known encounter at the same recorder within 24 hours", lambda r: all(k["deployment"] != r["deployment"] or abs(float(k["clock"]) - float(r["clock"])) > 86400 for k in K)), ("the same, 72 hours", lambda r: all(k["deployment"] != r["deployment"] or abs(float(k["clock"]) - float(r["clock"])) > 259200 for k in K))):
     c = {r["encounter"] for r in N if far(r)}; T.tell(name, {e: v for e, v in A.items() if e in c})

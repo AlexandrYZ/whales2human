@@ -49,10 +49,11 @@ All on the new sound ([output](side.txt), [known and new together](both.txt)).
 | after slower calls | 32 | +.096 | −.035 | .00005 | holds |
 | every line once, not by its length | 73 | +.024 | −.012 | .02 | much weaker: long lines carry it |
 | without the two longest sinking lines | 73 | −.069 | −.103 | .057 | not shown |
-| every day of a recorder once | 67 | +.115 | −.003 | 0 of 100,000 | holds |
+| every day of a recorder once | 70 | +.119 | −.003 | 0 of 100,000 | holds |
 | without the five strongest encounters | 68 | +.069 | −.001 | .002 | weaker, holds |
 | without sound opened for calls or echoes before | 44 | +.105 | +.016 | .001 | holds |
-| no known encounter of any recorder on the same date | 55 | +.112 | −.007 | 0 of 100,000 | holds |
+| no known call of any recorder on the date of the call | 59 | +.107 | −.008 | .00001 | holds |
+| no date shared by the two windows of 140 minutes | 52 | +.112 | −.014 | .00001 | holds |
 | no known encounter at the recorder within 72 hours | 48 | +.117 | −.002 | .00002 | holds |
 | other moments without a call within 15 minutes | 73 | +.109 | −.011 | 0 of 100,000 | holds |
 | other moments with as many clicks as at the call | 68 | +.112 | −.005 | 0 of 100,000 | as many clicks alone do not do it, but see the next section |
@@ -61,8 +62,14 @@ All on the new sound ([output](side.txt), [known and new together](both.txt)).
 | callers whose own echo is heard | 17 | +.129 | −.010 | .004 | holds |
 | callers without an echo of their own | 56 | +.103 | −.005 | .00008 | holds |
 | all calls within 20 minutes alike | 73 | +.106 | −.007 | 0 of 100,000 | not a matter of the cleanest call |
-| first call after half an hour or more without one | 73 | +.074 | +.002 | .001 | what a listener could know at the time |
+| all 77 marks after half an hour or more without a mark | 73 | +.080 | −.002 | .0002 | a look back, see below |
+| only the first of them in each encounter | 73 | +.074 | +.002 | .001 | a look back, see below |
+| the same without 4 that the eye had struck out | 69 | +.071 | .000 | .002 | a look back, see below |
 | time turned round | 73 | +.003 | −.007 | .21 | no echo, no effect |
+
+**Dates** are UTC, of the call itself. Until the [review](https://github.com/DenisSergeevitch/whales2human/pull/4386#pullrequestreview-6528922484) by @DenisSergeevitch we took the date in the name of the file. Three known and seven new calls come after midnight in a file that began the day before. The window of an encounter runs from 68 minutes before the call to 72 after it.
+
+**Marks after a gap.** The plan asked for every call after half an hour or more without one and called it what a listener could know at the time. That was too much. The marks are groups of clicks that our program took for a call. They are picked afterwards, and only inside encounters that were chosen for another call. There are 77 of them. The first count took only the first one of each encounter, 73, against the words of the plan. The eye had called 26 of the 77 a call (25 of the 73), struck out 4 and never looked at 47 (44). And a gap between marks does not show that nobody called: the program can miss a call.
 
 **So many counts without a vote find something by chance here and there.** They are here to show where the finding is weak, not to add to it.
 
@@ -117,6 +124,8 @@ The eye struck out 47 of 153 pictures by a rule that the plan did not have. So a
 **The verdicts are the same.** After the 24 struck-out groups nothing is seen: +.025 and +.024 ([output](phase_turn.txt)). That fits groups that are no calls. It would also come about if the rule had kept the calls of a quiet moment and dropped others.
 
 ## Whales that leave the surface
+
+What is counted is starts of echo lines at the surface, found by the program. One whale can give two. The 15 after 6 to 12 minutes stand in 13 encounters, two each in 23 and 40 ([list](new/leaving.csv)). That a start is a whale leaving the surface is our reading.
 
 In steps of 3 minutes from the call on, new sound, 73 encounters:
 
