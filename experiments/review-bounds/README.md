@@ -6,6 +6,10 @@
 [Dependence plan](dependence-plan.md) · [Proof and file format](proof.md) ·
 [Main bounds](bounds.txt) · [Shared answers](shared.txt)
 
+**[Updated application after #4389](after.md).** At 219 of 3,045
+slots scaled majority now passes the width test at 10% copying.
+The exact-law minimum without copying remains ten votes there.
+
 **For a bound on the affected fraction, a few disagreements can
 carry more weight than unanimity.** With up to 20% conditional
 error in either direction and 120,000 individual answers, take
