@@ -12,7 +12,7 @@ a, b = src["PAIRS"]["241"]
 data[b] = src["plot"](list(src["traces"](Path(sys.argv[1]), 197)), data[a])
 
 
-def recalc(a, b):
+def recalc(a, b, data, marks):
     one, two = data[a], data[b]
     possible = [(x, y) for x in one for y in two if abs(y - x) <= 30000]
     for x, y in possible:
@@ -61,9 +61,38 @@ def recalc(a, b):
 
 
 for key, pair in src["PAIRS"].items():
-    independent = sorted(list(recalc(*pair)) + list(recalc(*pair[::-1])))
+    independent = sorted(list(recalc(*pair, data, marks)) + list(recalc(*pair[::-1], data, marks)))
     primary = sorted(
         (g.caller, g.time, g.arm, (g.before, g.after)) for g in src["sample"](pair, data, marks)[0]
     )
     assert primary == independent, (key, set(primary) ^ set(independent))
     print(key, len(independent), sum(v[1][0] != v[1][1] for _, _, _, v in independent))
+
+
+def check_241(offset, data, marks):
+    """Independently average the cases without a recent listed B end."""
+    first, second = src["PAIRS"]["241"]
+    by_arm = {"recent": [], "old": []}
+    data = data | {first: {k + offset: r for k, r in data[first].items()}}
+    marks = marks | {first: [(x + offset, y + offset) for x, y in marks[first]]}
+    for caller, listener in [(first, second), (second, first)]:
+        for _, t, arm, (past, future) in recalc(caller, listener, data, marks):
+            if any(0 <= t - stop < 270000 for _, stop in marks[listener]):
+                continue
+            weight = 1
+            for tag in (first, second):
+                end = max(k for k in data[tag] if k <= t)
+                for delta in (-120000, 0, 120000):
+                    weight *= math.cos(math.radians(data[tag][end + delta].pitch))
+            by_arm[arm].append((weight, future[0] - past[0], future[1] - past[1]))
+
+    def average(arm, column):
+        rows = by_arm[arm]
+        return math.fsum(r[0] * r[column] for r in rows) / math.fsum(r[0] for r in rows)
+
+    differences = [average("recent", i) - average("old", i) for i in (1, 2)]
+    print(offset // 1000, *(len(rows) for rows in by_arm.values()), *(round(x, 4) for x in differences))
+
+
+for shift in (-15000, 0, 15000):
+    check_241(shift, data, marks)

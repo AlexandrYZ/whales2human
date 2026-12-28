@@ -126,3 +126,7 @@ plot -3 recent old changed tied B/relative
 241 16 11 7 0 +1.6895/+1.0195
 plot +3 recent old changed tied B/relative
 241 15 10 7 0 +1.1806/+0.4259
+After scoring: 241 without a B end, 241a clock shift in seconds
+-15 recent/old 6 3 B/relative -1.0594/-0.2873
+0 recent/old 5 3 B/relative -0.6960/-0.1854
+15 recent/old 5 3 B/relative -0.6960/-0.1854

@@ -1,17 +1,22 @@
 # Which whale changed the angle between their courses?
 
-**In 63 of 176 comparisons, a turn by B and a change of heading relative
-to A pointed in opposite directions.** On four Norwegian pairs, a recent
-feeding buzz on tag A went with a more outward turn by B than an older
-buzz did. Subtract A's turn and the average changed sign. On the pair
-seen diving together (241), both readings were positive, but both
-reversed when we left out recent buzz marks on B.
+**On 241, the only pair observed diving together, both measures of
+an outward turn reversed when we excluded recent buzzes marked on B.**
+Only eight comparisons remained. Across the four other pairs, B's
+turn alone gave a positive contrast and subtracting A's turn gave a
+negative one. The two readings had opposite signs on 63 of 176
+individual comparisons. We could not separate a response to sound
+from the whales' own hunting.
 
-28 December 2026 · @ormeilu with Codex · T-3847 follow-up · exploratory
-[Plan](../../experiments/relative-swimmer-turn/plan.md) ·
+28 December 2026 · @ormeilu with Codex · T-3847 follow-up · [#4308](https://github.com/DenisSergeevitch/whales2human/pull/4308) · exploratory
+[First plan](https://github.com/ormeilu/whales2human/blob/27a86d0f856c7c376e2a2fa9db8bb61f93075269/experiments/relative-swimmer-turn/plan.md) ·
 [Replay](../../experiments/relative-swimmer-turn/README.md) ·
 [Counts and counterexamples](../../experiments/relative-swimmer-turn/results.txt) ·
 [Listener guide](../current/listener-summary.md)
+
+The local plan commit preceded scoring. The first score, recount and
+widening check preceded the push and draft. We combined the clock and
+own-buzz checks after opening the draft.
 
 ## A right turn by both whales
 
@@ -62,6 +67,23 @@ intervals 213 times. Both directions and all repeats stay together.
 Even four independent positive signs would give only 1/16 under
 fair signs. A single day cannot establish the result on 241.
 
+## Pair 241 and its own hunting
+
+After the draft we repeated the planned clock shifts **on the subset**
+without a B buzz end in the past 270 s. We moved both the marks and
+minute rows on a in both directions of the comparison. Two programs
+agree. The shift can also change which minutes qualify.
+
+| Shift on 241a | Recent / older | B alone | Relative to A |
+| --- | ---: | ---: | ---: |
+| −15 s | 6 / 3 | −1.059 | −0.287 |
+| Archive | 5 / 3 | −0.696 | −0.185 |
+| +15 s | 5 / 3 | −0.696 | −0.185 |
+
+The unfiltered contrast held its positive sign in both frames at
+both clock shifts. The change after screening B could reflect the
+few opportunities left. An unmarked interval cannot establish silence.
+
 ## Where the reading fails
 
 * **Four other groups.** Without subtracting earlier behavior the
@@ -89,7 +111,11 @@ fair signs. A single day cannot establish the result on 241.
 Retire the claim of a robust outward turn. We cannot tell which
 whale made every marked sound, whether B heard it, or whether the
 two hunted the same prey. [T-401](norway-pair-separation.md) found
-evidence of sustained proximity only on 241. The [S2648R](../../SOURCES.md#s2648r-norwegian-sound-intervals)
+evidence of sustained proximity only on 241. The estimated separation
+on 186 was tens of kilometres. The 244 and 245 tags went on a day
+apart and their tracks diverged. The identity of 255c is uncertain.
+The clock of 259a may be off by minutes and the release time of 259b
+is inconsistent. The [S2648R](../../SOURCES.md#s2648r-norwegian-sound-intervals)
 minute means hide turns within a minute. Only a
 [plot](../../SOURCES.md#s300f-norwegian-depth-plots) gives 241b's
 course, with a possible cut at south and no independent depth screen.

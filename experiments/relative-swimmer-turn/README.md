@@ -19,7 +19,9 @@ reader. It pairs actual minute rows by brute force and projects every
 mark forward to candidate decisions. Complex unit vectors give the
 signs before and after each decision. It verifies tag, time, class
 and all four signs against the first program. Group, grades and
-disagreements should be:
+disagreements come first. The last three lines give the added 241
+check without recent listed B buzzes. Columns are shift in seconds,
+recent and older counts, and the two contrasts.
 
 ```text
 186 19 8
@@ -27,6 +29,9 @@ disagreements should be:
 244 43 9
 255 15 9
 259 72 30
+-15 6 3 -1.0594 -0.2873
+0 5 3 -0.696 -0.1854
+15 5 3 -0.696 -0.1854
 ```
 
 [check.py](check.py) also removes all later rows and later-ending

@@ -400,6 +400,14 @@ def run(directory):
         ]:
             summarize({"241": sample((a, b), data | changes, events)[0]}, mode)
 
+        # Added after the draft. Intersect the prior-B screen with the clock checks.
+        print("After scoring: 241 without a B end, 241a clock shift in seconds")
+        for shift in (-15, 0, 15):
+            rows, _ = sample((a, b), data, events, shift * 1000, audit=True)
+            selected = [g for g in rows if not g.active]
+            n = sum(g.arm == "recent" for g in selected)
+            print(shift, "recent/old", n, len(selected) - n, "B/relative", fmt(contrast(selected)))
+
 
 if __name__ == "__main__":
     run(Path(sys.argv[1]))
