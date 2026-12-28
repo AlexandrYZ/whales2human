@@ -107,3 +107,60 @@ panels falsely exclude two from above while at most 10% do so by
 onsets, the published timing check cannot support that exclusion
 for prompt physical turns generally. Otherwise leave it open.
 No transfer to real movements or to the other three acts.
+
+## Effort extension before the recount
+
+28 December 2026 UTC, after the turn check at `ba884a4e6`. The auditor
+pointed out the forward window in the other row of the same table.
+The published 14 after and 16 before, ratio 0.88 [0.55, 1.39], are
+known. No effort recount in that check. LOG and open PRs searched
+again for T-2642 and “swims harder”. The departure question in
+[#4266](https://github.com/DenisSergeevitch/whales2human/pull/4266)
+is separate. This is a local timing audit of the same exploratory
+57 other-coda opportunities only. Retain all cue, tag, uncertainty,
+date, threshold and interval rules above. No inference about physical
+onsets from a detector mark. No change to the planned comparisons.
+
+Follow [limit.py](../largest-hidden-effect/limit.py#L31-L50).
+Use Aw if present, else A. Replace NaNs by zero and use NumPy's
+nan_to_num defaults for infinities. Divide all axes by 9.81 if
+the median Euclidean norm exceeds 5. At sample j subtract the mean
+of each axis over j−h through j+h inclusive, clipped to available
+samples, h = floor(floor(10 fs)/2). Sum the three absolute residuals
+and average within each complete second, binned by floor(j/fs).
+The score for start s is the mean of the ten second-level efforts
+from s through s+9 inclusive. Use current mean depth at s, the same
+per-band 95th percentile and the same ten clear preceding seconds
+as for turns. Verify all marked seconds against the parent program
+and require the published effort result before proceeding.
+
+For earlier marks count those reaching L or H, separately for the
+ten effort seconds and for all accelerometer samples used directly
+or in their centred means. Also count later marks reaching back
+before H. Compare these fixed marks in the original 30 s windows
+and two nested checks, each using the same constraint on both sides.
+
+- Keep all ten effort seconds inside the window, 21 possible starts.
+- Also keep their accelerometer support inside. For any half-open
+  window [U,V), the samples from ceil(s fs)−h through
+  ceil((s+10) fs)−1+h after clipping must be in
+  [ceil(U fs),ceil(V fs)). At 10 Hz that leaves 11 possible starts.
+
+Print date totals, intervals including zero-event dates, and
+leave-one-date-out ranges as before. If an upper endpoint reaches
+two, the exclusion does not survive that restriction, otherwise it
+holds only for those marks. This second rule concerns the score,
+not the preceding eligibility history or tag-wide calibration.
+Independently check timing by direct sample times at the ends of
+each window and count with the published detector.
+
+As a deterministic timing check use n=1000, fs=10, constant depth
+5 m, direction fixed, start=0, L=500 and all observed H−L.
+At rest use acceleration (0,0,1) in g. During seconds 100…199
+alternate +.01 and −.01 on the first axis at successive samples
+to give the detector a nonzero background threshold. Add a burst
+alternating +.10 and −.10 at successive samples for three seconds
+from H+2. Count the first local mark in [L−30,H+30), if any,
+both with and without the burst. A mark before L with none there
+in the absence of the burst supplies a counterexample for effort.
+No new power or species claim from this constructed signal.
