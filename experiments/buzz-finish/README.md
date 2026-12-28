@@ -1,13 +1,13 @@
 # T-339 · When the next buzz starts before the first ends
 
-**On 2 September 2019, the entire first buzz of the target minute
+**On the published clocks for 2 September 2019, the entire first buzz of the target minute
 fits inside the other tag's buzz.** At the start of the minute on
 244a, the last complete minute on 245a had ended 6.2 seconds earlier.
 The single buzz it marked ran from 7.399 seconds before the forecast
 to 34.091 seconds after. The buzz on 244a began at +21.341 and ended
-at +29.641 seconds. Its start beats the other end by **12.750 s**,
-even allowing a five-second relative error. A fifteen-second error
-could reverse that order.
+at +29.641 seconds. It started **12.750 s before the other buzz ended**.
+Even with five seconds of relative error the lead is at least 7.750 s.
+A fifteen-second error could reverse that order.
 
 This is one of 973 pairs of minutes with marks on both tags. The
 [T-339 forecast](../../theories/failed/buzz-copy.md) asks about a
@@ -16,7 +16,9 @@ clocks. Using the full duration as if known then would be premature.
 
 28 December 2026 · @ormeilu with OpenAI Codex · exploratory audit
 on reused records · [plan](plan.md) committed as `7de8da1af4` before
-scoring · [movement and hunting guide](../../theories/current/listener-summary.md)
+local scoring and independent recount. Both preceded the
+[#4313](https://github.com/DenisSergeevitch/whales2human/pull/4313) draft. I checked the end of the buzz on 244a afterwards.
+See the [movement and hunting guide](../../theories/current/listener-summary.md)
 
 ## Two different deadlines
 
@@ -48,7 +50,7 @@ It is not a forecast made with knowledge of the future.
 | 2019-09-16 | 479 | 139 | 0 | 0 | +21.013 | +21.013 |
 | **Pooled** | **11,795** | **973** | **44** | **8** | **+2.324** | **+2.075** |
 
-Of the 44, **36 ended between the two deadlines**. Removing credit
+In 36 of those 44 pairs, **the last A buzz ended between the two deadlines**. Removing credit
 for all 44 leaves +0.905 points. Of the eight that ran past B's first
 start, six had an earlier A buzz that had already ended. Discounting
 only the two where no A buzz in that minute had ended leaves +2.265.
