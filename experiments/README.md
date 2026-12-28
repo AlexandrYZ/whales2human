@@ -361,6 +361,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-2803 · What the Kaikōura model counted](slow-units/fernandes.md) · Events per dive, neighbours per follow and a year to verify before matching recordings.
 
+[T02 · Does a third voice enter on the pair’s beat?](../theories/failed/third-voice.md#replay-and-limits) · [Plan](third-voice/plan.md). The joint beat slightly raised error. Of 493 alarms, 32 caught an outside start among 54 in 4,670 seconds.
+
 [T-3276 · Two codas at once on the remote recordings](hear-overlap-split/README.md) · [Result](../theories/failed/overlap-split.md) · [Plan](hear-overlap-split/plan.md) · [Output](hear-overlap-split/score.txt). Needs the 33 S62R sheets and WAVs. Expect (A) `-0.0108 [-0.0276, +0.0121]` FAIL and (B) `+0.7957 [+0.6422, +0.8490]` PASS. (B) re-checks [T-2163](id-blindpartition.md). At least two days, probably three, are in both halves, see [Dates](../theories/failed/overlap-split.md#what-was-tested).
 
 
