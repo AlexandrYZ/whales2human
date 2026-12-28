@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from math import comb
 
 for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[variable] = "1"
@@ -169,6 +170,11 @@ def logit(train, y, test):
     return expit(z @ fit.x)
 
 
+def dive_brier(dives, error):
+    _, inverse, counts = np.unique(dives, return_inverse=True, return_counts=True)
+    return np.average(error, weights=1 / counts[inverse], axis=0).tolist()
+
+
 def evaluate(table, use):
     block = table["block"]
     splits = np.unique(block[use])
@@ -185,9 +191,7 @@ def evaluate(table, use):
     error = (predictions - y[:, None]) ** 2
 
     def aggregate(subset):
-        _, inverse, counts = np.unique(dives[subset], return_inverse=True, return_counts=True)
-        weight = 1 / counts[inverse]
-        return np.average(error[subset], weights=weight, axis=0).tolist()
+        return dive_brier(dives[subset], error[subset])
 
     return aggregate(use), predictions, {str(i): aggregate(use & (block == i)) for i in splits}
 
@@ -265,9 +269,67 @@ def run(directory, save_cases=None):
     print(json.dumps(results, indent=2, allow_nan=False))
 
 
+def review_clock_support(directory):
+    """Separate nominal support selection from pairwise offset refits."""
+    b = read_tag(directory, 14, HASHES[:2])
+    a = read_tag(directory, 15, HASHES[2:])
+    tables = {offset: build(b, a, offset, pressure=False) for offset in OFFSETS}
+    nominal = tables[0]
+    keep = np.ones(len(nominal["t"]), dtype=bool)
+    _, predictions, block_losses = evaluate(nominal, keep)
+    error = (predictions - nominal["y"][:, None]) ** 2
+    positive_blocks = {str(block) for block in nominal["block"][nominal["y"]]}
+    wins = sum(block_losses[block][1] < block_losses[block][2] for block in positive_blocks)
+    n_blocks = len(positive_blocks)
+
+    pairwise = {}
+    for offset, shifted in tables.items():
+        if offset == 0:
+            continue
+        common, at_zero, at_shift = np.intersect1d(
+            nominal["t"], shifted["t"], assume_unique=True, return_indices=True,
+        )
+        np.testing.assert_array_equal(nominal["y"][at_zero], shifted["y"][at_shift])
+        nominal_use = np.isin(nominal["t"], common, assume_unique=True)
+        shifted_use = np.isin(shifted["t"], common, assume_unique=True)
+        keep &= nominal_use
+        zero_brier = evaluate(nominal, nominal_use)[0]
+        shift_brier = evaluate(shifted, shifted_use)[0]
+        zero_gain = zero_brier[2] - zero_brier[1]
+        shift_gain = shift_brier[2] - shift_brier[1]
+        pairwise[offset] = {
+            "matched": len(common), "positives": int(nominal["y"][at_zero].sum()),
+            "zero_brier": zero_brier, "shift_brier": shift_brier,
+            "zero_gain": zero_gain, "shift_gain": shift_gain, "gain_change": shift_gain - zero_gain,
+        }
+
+    def nominal_subset(use):
+        brier = dive_brier(nominal["b"][use], error[use])
+        return {"matched": int(use.sum()), "positives": int(nominal["y"][use].sum()),
+                "event_rate": float(nominal["y"][use].mean()),
+                "brier": brier, "gain": brier[2] - brier[1]}
+
+    return {
+        "analysis": "post hoc: common-window selection and pairwise clock refits",
+        "nominal_forecasts_retained": nominal_subset(keep),
+        "nominal_forecasts_dropped": nominal_subset(~keep),
+        "nominal_positive_block_wins": wins,
+        "nominal_positive_blocks": n_blocks,
+        "nominal_positive_block_binomial_tail_if_independent": (
+            sum(comb(n_blocks, k) for k in range(wins, n_blocks + 1)) / 2 ** n_blocks
+        ),
+        "pairwise_refits": pairwise,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
-    parser.add_argument("--cases", type=Path)
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--cases", type=Path)
+    output.add_argument("--review-clock-support", action="store_true")
     args = parser.parse_args()
-    run(args.input, args.cases)
+    if args.review_clock_support:
+        print(json.dumps(review_clock_support(args.input), indent=2, allow_nan=False))
+    else:
+        run(args.input, args.cases)
