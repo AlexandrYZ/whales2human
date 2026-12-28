@@ -186,7 +186,8 @@ def laid(words, how, heard, them=own, company=other, share=HEARD, detected=DETEC
     print(f"  both hold {np.mean([x == ['holds', 'holds'] for x in said]):.0%}")
 
 
-laid(*{1: ("1. as they did, every caller's hunting is heard", "own", 1), 2: ("2. as they did, half of the callers are heard hunting", "own", .5), 3: ("3. as they did, a quarter of the callers are heard hunting", "own", .25),
-       4: ("4. as they did, every caller is heard and no click lost", "own", 1, own, other, HEARD, 1), 5: ("5. as they did, but the calls are those of companions", "own", 1, other, own),
-       6: ("6. nothing but the depth: the hunts of other silent moments of the same depth and sinking, and a hunt ends the calls", "depth", 1), 7: ("7. nothing at all: the hunts of any other silent moments, and a hunt ends the calls", "any", 1),
-       8: ("8. as 6, and every coda becomes a row", "depth", 1, own, other, 1), 9: ("9. as 7, and every coda becomes a row", "any", 1, own, other, 1)}[world])
+WORLDS = {1: ("1. as they did, every caller's hunting is heard", "own", 1), 2: ("2. as they did, half of the callers are heard hunting", "own", .5), 3: ("3. as they did, a quarter of the callers are heard hunting", "own", .25),
+          4: ("4. as they did, every caller is heard and no click lost", "own", 1, own, other, HEARD, 1), 5: ("5. as they did, but the calls are those of companions", "own", 1, other, own),
+          6: ("6. nothing but the depth: the hunts of other silent moments of the same depth and sinking, and a hunt ends the calls", "depth", 1), 7: ("7. nothing at all: the hunts of any other silent moments, and a hunt ends the calls", "any", 1),
+          8: ("8. as 6, and every coda becomes a row", "depth", 1, own, other, 1), 9: ("9. as 7, and every coda becomes a row", "any", 1, own, other, 1)}
+if world in WORLDS: laid(*WORLDS[world])
