@@ -1,6 +1,6 @@
 # T-28 rebuilt from S28V: the 7/19 score stands, and the full peer list still clears the original gates
 
-Audit of [T-28](fourth-click-new-encounters.md) · parent [W04](fourth-click.md) · owner @a-sido with Auto · [plan](../experiments/w04-peer-ceiling/plan.md) frozen before this audit opened the workbook.
+Audit of [T-28](fourth-click-new-encounters.md) · parent [W04](fourth-click.md) · track [T-4590](https://github.com/DenisSergeevitch/whales2human/pull/4590) · owner @a-sido with Auto · [plan](../experiments/w04-peer-ceiling/plan.md) frozen in `0571d9bd68` before this audit opened the workbook.
 
 This is an **exploratory audit** of spent Caribbean rows. It is a reproduction on the same table, not a biological replication.
 
