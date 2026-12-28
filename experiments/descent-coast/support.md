@@ -19,3 +19,12 @@ Report the longest lead to the next listed start among complete-state
 donors per dive (infinity if absent). This uses later annotations as
 a retrospective audit only. An unlisted coda might still occur.
 Keep the original forecast. No new effect test or change to the gate.
+
+Second diagnostic, after 188/188 context-matched combinations showed
+a later mark. That could be entirely B. On those 188 combinations
+and separately on the three selected original controls, count the
+absence of any Whale >1 start and the absence of an eligible cue's
+third click during [0,40) seconds of the donor. For the latter use
+all 49 qualifying cue decisions, before collapsing to one per dive.
+Report distinct donor indices and donor dives, since several cues
+may reuse the same time. No outcome changes or new forecasts.
