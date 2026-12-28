@@ -255,6 +255,12 @@ def main(path):
     diagnostics([make(t, 'full', models['full']) for t in triples], False)
     all_cases = [make(t, h, models[h]) for t in triples for h in HIDE]
     report('all', all_cases)
+    # A triple can survive several omissions. Count it once at each multiplicity.
+    uses = Counter(c.tri for c in all_cases if c.take)
+    print('post hoc: deletions survived, distinct triples, G repeats')
+    for count in range(len(HIDE)+1):
+        subset = [t for t in triples if uses[t] == count]
+        print(count, len(subset), sum(b.g == z.g for b, a, z in subset))
     report('unexposed', [c for c in all_cases if not c.unknown])
     report('clear_all', [c for c in all_cases if c.tri[2].line in clear])
     diagnostics(all_cases, False)

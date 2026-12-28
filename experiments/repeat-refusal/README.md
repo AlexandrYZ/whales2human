@@ -1,4 +1,4 @@
-# A classifier can reject every unfamiliar call and still raise the apparent repeat rate
+# Refusing unfamiliar calls left no comparison in the planned repeat test
 
 @ormeilu with Codex · 28 December 2026 · exploratory audit of [T-3578](../type-refusal/README.md) and [T-712](../../theories/current/copy-verdict.md) · [Plan](plan.md) · [Code](score.py) · [Counts and errors](result.txt)
 
@@ -32,6 +32,8 @@ Across the five deletion scenarios, forced naming gave **691/725 (95.31%)**. Ref
 
 Taking as many forced comparisons at random within each date and deletion gives an expected 483.30 repeats in 504 (95.89%). This comparison preserves differences in retention between days and deletions. The excess over the reference ranges from +1.07 to +2.47 points when dropping each date from scoring. The stricter overlap screen gives 290/293 versus 415/430. Even the intact classifier retained only three of six switches. The five scenarios share the same six switches, and the pooled fraction depends on how often each name goes missing.
 
+**Counting each surviving triple once (also post hoc).** Twelve triples never survived any deletion, including two switches. Of the 133 that survived at least once, 129 were repeats (96.99%). That accounts for +1.13 points over the original 139/145. Counting each survival separately adds another +1.02 points. All 111 triples that survived four deletions were repeats. The four surviving switches supplied one, three, three and three comparisons. This union of survivors uses five alternative dictionaries and cannot describe coverage for a single deployed classifier.
+
 B's prior label is a strong rival to A. In the 504 retained comparisons, the return matched B 494 times and A 454 times. Shifting A within the same recording, bout, omission and B prior changed only eight cue labels and gave 452 A matches. That control has little leverage. Nothing here identifies an effect of A on B.
 
 ## What counted
@@ -40,7 +42,7 @@ We used one recorder per date and kept each calendar year together. Of 3,933 mar
 
 The two other years calibrated nearest-example distance by predicting across years in both directions. The 80th percentile of familiar distances set the threshold before refitting on both. Across five deletions, 0/2,059 omitted and 7,692/8,236 familiar row assignments were accepted. Familiar coverage is an outcome. Masking the evaluation year's G labels and rebuilding the distance lists left all 18 fits' thresholds, assignments and acceptances unchanged to displayed precision. Exact rules, dates and checksums are in the [plan](plan.md) and [script](score.py). In the output, B, A and Z denote prior, middle and return positions. Random counts are expectations.
 
-These calls reuse [DSWP encounters](../../SOURCES.md#which-recordings-overlap). The supplied G labels and nearest examples may encode the same interval distinctions. The three roles are retrospective marks on one receiver. Overlap, missed clicks, local numbering, travel time and disputed sources prevent conclusions about hearing or copying. The [choice guide](../../theories/current/coda-choice-summary.md) explains why prior behavior matters. A useful next test would have independent readers label isolated calls on new, localized encounters and retain the reference labels of refused calls. Report how many switches and repeats survive separately.
+These calls reuse [DSWP encounters](../../SOURCES.md#which-recordings-overlap). The supplied G labels and nearest examples may encode the same interval distinctions. The two role labels are retrospective marks on one receiver. Overlap, missed clicks, local numbering, travel time and disputed sources prevent conclusions about hearing or copying. The [choice guide](../../theories/current/coda-choice-summary.md) explains why prior behavior matters. A useful next test would have independent readers label isolated calls on new, localized encounters and retain the reference labels of refused calls. Report how many switches and repeats survive separately.
 
 ## Replay
 
