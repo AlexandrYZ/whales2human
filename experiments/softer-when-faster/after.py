@@ -83,7 +83,7 @@ def pull(clicks, draws=200):
         for h, level, gap, thin in parts:
             can = np.isfinite(gap) & (gap <= 1)  # twice that is the longest gap that counts
             pick = can & (rng.random(len(h)) < 0.5)
-            left = np.isfinite(gap) & (~pick | thin[np.arange(len(h)), rng.integers(2, size=len(h))])
+            left = can & (~pick | thin[np.arange(len(h)), rng.integers(2, size=len(h))])
             if left.sum() < S.LEAST:
                 continue
             x = np.c_[pick[left].astype(float), level[left]]

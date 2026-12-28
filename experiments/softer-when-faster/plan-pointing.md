@@ -51,7 +51,7 @@
 
 *Counted once, on 28 December 2026 at 05:18:03 UTC, from commit `007525dff1` ([output](pointing-echo.txt)).*
 
-**Pointing alone cannot make what we heard.** dB for twice the time between clicks, 664 tracks of ours and 804 of the tags:
+**Pointing alone cannot make what we heard,** by the rule above. *Added at 12:30 UTC: that is said of this one model, the turns of 23 tags off Dominica. In it a whale that turns aside weakens click and echo together, so pointing of another kind is not ruled out.* dB for twice the time between clicks, 664 tracks of ours and 804 of the tags:
 
 | | Heard | Pointing alone | Heard less pointing |
 | --- | ---: | ---: | ---: |
