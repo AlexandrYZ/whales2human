@@ -48,7 +48,8 @@ def design(row):
     assert row["corner"] == "3" and int(row['samples_per_s']) == RATE
     sites = np.zeros((4,3))
     sites[[1,3,0]] = np.diag([float(row[name])/100 for name in ('x_cm','y_cm','up_cm')])
-    return np.array([sites[i]-sites[j] for i,j in PAIRS])*RATE/1500
+    # corr(i,j) peaks at arrival_i - arrival_j, positive for a source near j.
+    return np.array([sites[j]-sites[i] for i,j in PAIRS])*RATE/1500
 
 
 def angle(x,y):
