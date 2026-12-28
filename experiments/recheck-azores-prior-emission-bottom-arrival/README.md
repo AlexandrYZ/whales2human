@@ -1,8 +1,10 @@
-# Earlier bottom returns rarely fill the late-return windows in the Azores archive
+# Earlier bottom returns are rarely marked in the late-return windows in the Azores archive
 
 2026-12-26 · @SeiOkami with Codex · Exploratory follow-up to [T-1793](../../theories/current/click-stroke.md) and [#2279](https://github.com/DenisSergeevitch/whales2human/pull/2279) · [Frozen plan](plan.md)
 
-An earlier marked seabed return reached the tag during **13 of 197** windows where the return from the opening click came after the next click. The local timing control also gave a median of **13 of 197**. Only 14 of the 197 windows had a unique bottom mark on the immediately preceding click. The archive supplies too few timely marks to explain most of the late windows by waiting for an earlier marked return.
+An earlier marked seabed return reached the tag during **13 of 197** windows where the return from the opening click came after the next click. The local timing control also gave a median of **13 of 197**. All 13 hits came from the immediately preceding click. That click had a unique bottom mark in only 14 of the 197 late windows, and its marked return arrived inside the guarded window in **13 of those 14**. The unconditional count of 13/197 measures the availability of timely marks. The timing of unmarked returns remains unknown.
+
+**Post-score coverage check (2026-12-28).** [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3968#issuecomment-8123306953) compared windows with a unique mark on the immediately preceding click. Outside the late panel, 2 of 755 such windows had a timely earlier mark. The registered majority gate required at least 99 hits among the 197 late windows, but only 14 windows had a mark in the emission position that supplied all the observed hits. The central 95% of the mark-preserving rotations gave 13–14 hits. The conditional 13/14 may reflect similar delays on neighboring clicks. The archive gives no basis for treating those 14 cases as representative of the other 183 or for concluding that the whale waited.
 
 The emitter and potential receiver were the same tagged whale. This calculation uses the original outgoing times and delays on the tag clock, as credited in the archive. A hit is a return from any strictly earlier emission arriving more than 10 ms after the opening click and more than 10 ms before the closing click. All observed hits came from the immediately preceding emission, with one hit per window. No guard-edge or conflicting mark added a candidate under the permissive rule.
 
