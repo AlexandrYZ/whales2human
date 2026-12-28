@@ -6097,6 +6097,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @ormeilu · [#3703](https://github.com/DenisSergeevitch/whales2human/pull/3703) · No discovery changed. The [T-2642 order audit](experiments/surface-order/) found one overlapping reversal and no independent comparison. The listener stage stays open.
 
+2026-12-28 · @rocketmandrey with OpenAI Codex · [#TBD](https://github.com/DenisSergeevitch/whales2human/pull/TBD) · No discovery changed. The [T-2642 timing check](experiments/first-turn-time/README.md) shows that a post-coda movement can count in the earlier window. The first-coda comparison leaves a doubling of prompt turns or effort open. The planned comparisons and progress bar stand.
+
 2026-12-25 · [#2781](https://github.com/DenisSergeevitch/whales2human/pull/2781) · No discovery changed and the progress bar is unchanged. [Touching back](theories/failed/rub-back.md): in film of wild spotted dolphins the touched dolphin gave the pair's next touch in 36 of 97 cases, 37.5 expected from the habits of the two (p .77, planned verdict undecided). A strong habit of touching back does not fit, a weak or very quick one stays open. External finding on another species, no whale was scored.
 
 2026-12-27 · @Serouce · [#3831](https://github.com/DenisSergeevitch/whales2human/pull/3831) · No discovery changed. [T-3831](theories/current/listener-grid.md) keeps [T-2038](discoveries/slow-click-listeners.md) inside its pooled margin throughout both grid reconstructions. [Selected recordings](experiments/listener-grid/README.md#what-starting-from-sound-changed) can reverse a local count. The table reports the average. Same recordings, no progress change.
