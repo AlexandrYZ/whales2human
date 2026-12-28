@@ -64,3 +64,24 @@ with speakers checked on multiple recorders. Freeze a forecast from
 the role's preceding repertoire and activity, then ask what the last
 count adds at a fixed prediction time. Keep intervals of unknown
 coverage separate. See the [timing guide](shared-rhythm.md).
+
+## What about returning after one exception?
+
+[@sergey-nechaev's later test](https://github.com/DenisSergeevitch/whales2human/pull/4274#issuecomment-8137536999)
+follows each role through intervening calls of other roles.
+When the count changes, does it return to the earlier value on
+the very next call? On 14 used dates the count returns 142 times.
+Keeping all directed steps gives a mean of 141.042 in the
+[exact replay](../../experiments/count-bursts/returns.md).
+Only 37 of 316 sequences can vary this statistic. This check is
+sensitive to some specific models with temporary favorites and
+exceptions. It finds no extra immediate returns here.
+
+A process can need arbitrarily long history yet give exactly
+the same **number** of returns in distribution as a simple
+first-order chain, at every length and even given the directed
+step counts. In our artificial example the choice between two
+orderings changes **where** a return occurs. Three short windows
+scored jointly reveal a dependency missed by the total. The
+example concerns a limitation of the statistic. We do not know
+how much history a whale uses.

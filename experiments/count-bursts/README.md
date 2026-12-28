@@ -189,3 +189,16 @@ tails for the two fixed offsets.
 For example, on day 11 even the sign of the rank excess changes
 with the pairing. Slow shifts in repertoire, tag quality or recording
 conditions are viable explanations. Gaps in annotation cannot establish silence. See the [limits and next test](../../theories/current/count-bursts.md).
+
+## A later test of returns
+
+In [@sergey-nechaev's follow-up](https://github.com/DenisSergeevitch/whales2human/pull/4274#issuecomment-8137536999)
+a count returns after one different count 142 times. Keeping the
+initial count and every directed step gives a mean of 141.042
+in our [exact replay](returns.md), upper tail .4417. This uses
+14 dates following each role past other roles. Only 37 of 316
+sequences can change their number of returns. A stationary
+counterexample in the same note shows why even an exact match
+to this distribution at every length need not identify a memory
+limit. See the [supplementary plan](followup-plan.md) for what
+was known before the second implementation.
