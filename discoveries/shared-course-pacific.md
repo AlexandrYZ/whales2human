@@ -2,7 +2,7 @@
 
 Sperm whales that hunt at the same time swim more alike than chance allows [at Blake Escarpment](shared-course.md), [off Cape Hatteras](shared-course-hatteras.md) and [inside the Gulf of Maine](gulf-course.md), all in the western Atlantic. We asked the same of another ocean: four recorders on the sea floor of the north-east Pacific, which no page of this project had used.
 
-**The planned test held.** Over all of 2024 the likeness is **+0.21**, where +1 means always the same way and 0 no relation. Whales turned round at random reach it in 0.16% of 10,000 tries. That is about half of what the same measure gives in the Atlantic (+0.44).
+**The planned test held.** Over all of 2024 the likeness is **+0.21**, where +1 means always the same way and 0 no relation. Whales turned round at random reach it in 0.16% of 10,000 tries. That is about half of what the same measure gives in the Atlantic (+0.44). *Later on 28 December we found that our program had thrown out 5 to 10% of the files with many clicks. With them it is +0.22 and 0.18%* ([what happened](#files-we-had-lost)).
 
 **It is clear only for whales up to 45 degrees apart as seen from the recorder:** +0.30 (0.15 to 0.48). Farther apart it is -0.01 (-0.18 to 0.19). We found this limit after the score, and [not every place keeps to it](#whales-near-each-other-or-all-whales-of-the-hour).
 
@@ -23,12 +23,31 @@ Owner @abarsegov, with a Claude Code agent ([#4259](https://github.com/DenisSerg
 | | Likeness | Turned whales reach it | Pairs, runs of dates |
 | --- | ---: | ---: | ---: |
 | **All four, the planned test** | **+0.21** (0.10 to 0.36) | **0.16%**, limit 2.5% | 430, 46 |
+| All four with the files we had lost, no planned test | +0.22 (0.08 to 0.38) | 0.18% | 448, 47 |
 | Barkley Canyon alone | +0.10 (-0.04 to 0.27) | 14% | 275, 21 |
 | Clayoquot Slope alone | +0.25 (0.08 to 0.46) | 1.7% | 131, 16 |
 | Cascadia Basin alone | +0.91 (0.80 to 1.00) | 0.4% | 14, 5 |
 | Endeavour alone | +0.90 (-1.00 to 0.98) | 6.7% | 10, 4 |
 
 A second program, written from the words of the plan before the data were there, gives +0.212 and 0.25%. [Everything that was printed](../experiments/pacific-boxes/evaluation.txt).
+
+## Files we had lost
+
+Before all four hydrophones are read, one is searched for a row of clicks longer than rows that come by chance. Where many whales click at once, chance makes long rows too, and our program took such files for empty. We noticed it on 28 December 2026 in another question. The search knows nothing of the way whales swim, but the pairs of the most crowded minutes were missing.
+
+We [published what would count](../experiments/pacific-boxes/plan.md) before any new score, read 605 of the 608 lost sets in full and scored once more. The finding stands:
+
+| | As planned | With the lost files |
+| --- | ---: | ---: |
+| All four | +0.21, 0.16% | **+0.22, 0.18%** |
+| Barkley Canyon | +0.10, 14% | +0.13, 9.2% |
+| Clayoquot Slope | +0.25, 1.7% | +0.24, 2.6% |
+| Cascadia Basin | +0.91, 0.4% | +0.80, 4.3% |
+| Endeavour | +0.90, 6.7% | +0.90, 6.7% |
+| Up to 45 degrees apart | +0.30 | +0.30 |
+| Farther apart | -0.01 | +0.01 |
+
+The hours to be read were chosen with the same kind of search, so some of the most crowded ones may still be missing. All other numbers on this page belong to the planned reading. [Output](../experiments/pacific-boxes/mended.txt), [program](../experiments/pacific-boxes/refill.py).
 
 ## Whales near each other, or all whales of the hour?
 
