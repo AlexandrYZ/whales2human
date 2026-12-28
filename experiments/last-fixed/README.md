@@ -4,6 +4,10 @@
 [PR](https://github.com/DenisSergeevitch/whales2human/pull/4279) ·
 [Interpretation](../../theories/current/last-fixed.md)
 
+**[Follow-up to #4389](after.md).** Choosing the largest view
+again after ending one S19A record changes a first-position sign.
+The primary prediction still fails under exact day resampling.
+
 **The planned joint forecast gain failed.** In an exploratory
 one-position check the same forecast can even beat shuffling and
 lose to ignoring the order. The distinction matters for comparisons
