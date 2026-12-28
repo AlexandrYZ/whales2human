@@ -138,6 +138,8 @@
 
 2026-12-27 · @eugeneasib · [#3857](https://github.com/DenisSergeevitch/whales2human/pull/3857) · No discovery changed. T-3857 · [Motion on the sample grid](theories/current/motion-phase.md) · The planned five-point contrast fails. Synthetic pickup can retain structure without identifying the caller. No progress check changed. Review update. Four dates leave the 1.51-point lead over equal impulses undecided (approximate paired 95% interval −26.2 to +29.3 points). Neither control comparison excludes zero. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3857#issuecomment-8122503296).
 
+*2026-12-27 · @SeiOkami · [#3976](https://github.com/DenisSergeevitch/whales2human/pull/3976) · No discovery changed. The [one-beat audit](theories/current/wearer-clock-slot-skip.md) found one matched pair among 48 marked opportunities. The planned bracket classified the cue as unresolved and the control as timely. The post hoc check found timely wearer marks in 3 of 3 cues and 28 of 45 controls, with zero marked skip difference in the pair. No pair had verified continuous audio or supported paired deletion calibration. The progress bar is unchanged.*
+
 2026-12-27 | @TeaOwl | [#3633](https://github.com/DenisSergeevitch/whales2human/pull/3633) | No discovery changed. T-3245 stays inconclusive after calibrating B.
 
 2026-12-26 | @TeaOwl | [#3625](https://github.com/DenisSergeevitch/whales2human/pull/3625) | No discovery changed. No isolated comparison survives in the T-2251 roll recheck.
@@ -7101,7 +7103,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @ormeilu · [#3708](https://github.com/DenisSergeevitch/whales2human/pull/3708) · No discovery changed. The [T-2619 replay](experiments/slow-answers/prefix/README.md) limits which second starts follow an observable series. It cannot settle an answer to a single click or change the T-2038 comparison between recordings. No progress check changed.
 2026-12-27 · @ormeilu · [#3727](https://github.com/DenisSergeevitch/whales2human/pull/3727) · No discovery changed. The [T-2619 gap audit](experiments/slow-gap/README.md) found one forecast on reused recordings with uncertain attribution. It missed by 443 ms against 82 ms on own pace and leaves the separate question of starts open.
 2026-12-27 · @ormeilu · [#3730](https://github.com/DenisSergeevitch/whales2human/pull/3730) · No discovery changed. [T-3730 · Delayed type](theories/failed/delayed-type.md) raised prediction error against combined history on reused dates. No Listener check passed.
-
 2026-12-27 · @ormeilu with Codex · [#3734](https://github.com/DenisSergeevitch/whales2human/pull/3734) · No discovery changed. The [T-429 clock check](experiments/flank-clock/README.md) could not anchor a delay on one reused day. The reversal at −300 ms disappears with fresh matches.
 2026-12-27 · @ormeilu · [#3759](https://github.com/DenisSergeevitch/whales2human/pull/3759) · No discovery changed. [T-293 · Within-coda spectral direction](theories/failed/tilt-transfer.md) disagreed across tags in 13/39 reused calls. No verified listener or progress change.
 
