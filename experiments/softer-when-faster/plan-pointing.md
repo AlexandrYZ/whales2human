@@ -46,3 +46,19 @@
 **Beside it:** the same for the click and for the click less its echo, the width of the first plan, and 15 and 30 dB less to all sides.
 
 **This one is not blind.** We know what we heard ([echoes.txt](echoes.txt): the click +1.15, its echo +0.80, the one less the other +0.27), and what pointing makes for recorders 4 and 8 degrees above. For the angles of the echoes, 26 degrees in the middle, we have looked at nothing.
+
+### After the second count
+
+*Counted once, on 28 December 2026 at 05:18:03 UTC, from commit `007525dff1` ([output](pointing-echo.txt)).*
+
+**Pointing alone cannot make what we heard.** dB for twice the time between clicks, 664 tracks of ours and 804 of the tags:
+
+| | Heard | Pointing alone | Heard less pointing |
+| --- | ---: | ---: | ---: |
+| The click | +1.15 (0.61 to 1.79) | +0.75 (0.39 to 1.07) | +0.40 (-0.24 to +1.15) |
+| **Its echo off the surface** | +0.80 (0.37 to 1.29) | **-1.65 (-1.99 to -1.28)** | **+2.45 (+1.88 to +3.04)** |
+| The click less its echo | +0.27 (-0.21 to +0.86) | +2.32 (1.84 to 2.80) | -2.05 (-2.73 to -1.30) |
+
+With the three other beams the echo gives +1.3 to +3.6, each range above zero.
+
+**But a softer click on top of this pointing does not fit either.** It would lower both by the same, and the click would still lose 2.3 dB more than its echo. It does not. So our whales point in other ways than those off Dominica, or the beam is less narrow than the published one. With 15 dB less to all sides in place of 24, a click that is some 1 dB softer fits both (+0.9 and +1.3).
