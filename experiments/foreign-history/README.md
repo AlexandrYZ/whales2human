@@ -1,6 +1,7 @@
 # Three of four matches repeat an earlier form of the tagged role
 
 T-1443 · Exploratory audit by @ormeilu with OpenAI Codex, 28 December 2026.
+[#4340](https://github.com/DenisSergeevitch/whales2human/pull/4340) · [Parent result](../../theories/failed/foreign-type.md)
 [Plan](plan.md) in `25f1eed0f3`, clarification in `22778c74e3`, both before scoring.
 Scoring and independent recount preceded the public draft.
 [Question guide](../../theories/current/coda-choice-summary.md) · [counts by date](result.txt).
@@ -28,22 +29,22 @@ The order column is a post hoc trace. For each role class take the earliest
 start of this form in the same tag and bout among marks ending strictly
 before the cue starts. Subtract it from the cue start and round to 0.01 s.
 A is the cue's local role, B the tagged role, C pools other outside roles.
-The first two starts in the first April 2015 example overlap. Ordering
+The first B and A codas in the first April 2015 example overlap. Ordering
 annotated starts does not establish order of perception or distinct animals.
 
 Looking back by wearer ID adds the same mark from an earlier date to
 both April 2015 histories. It matches neither form. Both cases with C also have older B marks.
-The remaining match follows just two earlier B marks. We cannot tell if this
+The March match follows just two earlier B marks. We cannot tell if this
 form was rare for B or we saw too little of B. The [parent](../../theories/failed/foreign-type.md)
 did not claim these were lifetime firsts. The new count limits an interpretation
 of the matches, leaving its failed test intact.
 
 ## How often does the short history mislead?
 
-Across 162 cues, 98 forms had zero prior B marks including earlier linked dates,
+Of 162 cues, 98 had no earlier B mark of their form even after linking dates,
 10 had one and 54 had at least two. These are counts of opportunities, with
-forms allowed to recur. C had already used the form in 24, including 15 with B
-history, and was first in the bout in 14. In the truncation control we hid
+forms allowed to recur. An earlier C mark of that form appears in 24 cases, including 15 with B
+history. C was first in the bout in 14. In the truncation control we hid
 the last completed B mark before A, independently of its form. In 151 cases
 there were five more B marks to look back through. The hidden form was absent
 from those five in 27, yet appeared further back in 15. Checks can reuse a
@@ -53,8 +54,8 @@ Do not transfer the pooled fraction to another recording.
 
 **When A and C offer different guesses**, hold B's recent forms and bout
 fixed. Compare A to the average of distinct alternatives first recorded from
-C with the same prior B frequency class (zero, one, two or more). The history
-had to be complete before A started. Of 162, 68 had an unfinished B mark at
+C with the same prior B frequency class (zero, one, two or more). All recent B marks
+had to end before A started. Of 162, 68 had an unfinished B mark at
 that cutoff, including the sole match with a parent comparison. Another 82
 had no rival. On the remaining 12, A scored 0 hits versus 0.2 for C (one hit
 among five alternatives on 19 March 2015). Six returns came from 2 March.
