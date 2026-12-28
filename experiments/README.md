@@ -62639,6 +62639,8 @@ Expect [output.txt](heard-company/output.txt), [check.txt](heard-company/check.t
 
 ## T-2797 Would our rules notice narwhals near a ship
 
+[Staggered line-of-sight follow-up](recheck-narwhal-staggered-visibility-lead/README.md) · @SeiOkami with Codex · [#3934](https://github.com/DenisSergeevitch/whales2human/pull/3934). The relative decline was unsupported on 13 onsets in six reused periods. Run the scorer and independent checker with the pinned S2797N table as described in the report.
+
 [Result](../theories/current/narwhal-control.md) · [plan](narwhal-control/plan.md) · [program](narwhal-control/notice.py), [counts](narwhal-control/results/count.txt), [made-up records](narwhal-control/results/trials.txt), [score](narwhal-control/results/score.txt) · [after the score](narwhal-control/after.py), [output](narwhal-control/results/after.txt) · [second count](narwhal-control/check.py), [output](narwhal-control/results/check.txt) · [reviewer's count](narwhal-control/review_check.py), [output](narwhal-control/results/review_check.txt) · [after the review](narwhal-control/corrections.py), [output](narwhal-control/results/corrections.txt) · [checksums](narwhal-control/inputs.sha256). Python with NumPy.
 
 The input is one table (51 MB) of [S2797N](../SOURCES.md#s2797n-narwhals-ship-and-air-guns), kept outside the repository. Three of the five rule programs are not on `main` and are fetched from their commits.

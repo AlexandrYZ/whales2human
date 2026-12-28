@@ -1,6 +1,6 @@
-# NEW · After a call a sperm whale goes down: held on new sound from the Gulf of Mexico, whether it is the caller stays open
+# T-4386 · After a call a sperm whale goes down: held on new sound from the Gulf of Mexico, whether it is the caller stays open
 
-28 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../experiments/group-turns/plan.md) · [Details](../experiments/group-turns/details.md) · [Replay](../experiments/README.md#after-a-call-a-whale-goes-down)
+28 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#4386](https://github.com/DenisSergeevitch/whales2human/pull/4386) · [Plan](../experiments/group-turns/plan.md) · [Details](../experiments/group-turns/details.md) · [Replay](../experiments/README.md#after-a-call-a-whale-goes-down)
 
 **Sperm whales make short calls, codas, mostly near the surface. A microphone on the sea floor hears every whale around it, and the echoes of their clicks tell whether they go up or down. In old recordings from the Gulf of Mexico we had seen that 6 to 18 minutes after a call more whales go down than at other moments. That was found after the fact, so it could have been luck. We locked the rules in public, opened 73 encounters with calls that nobody had looked at for this, and counted once. It holds, and it is as strong as before.**
 
