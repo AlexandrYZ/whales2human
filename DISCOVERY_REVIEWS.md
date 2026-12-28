@@ -7593,3 +7593,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-28 · @ormeilu · [#4377](https://github.com/DenisSergeevitch/whales2human/pull/4377) · No discovery changed. The [T-2748 ship audit](experiments/passage-onsets/README.md) found no simultaneous selected passage for the three pairs. This limits a proposed control and supplies no new listener outcome.
+2026-12-28 · @levdikpavel · [#4415](https://github.com/DenisSergeevitch/whales2human/pull/4415) · No discovery changed. [Competing neighbours](theories/failed/competing-neighbours.md) found no gain from preferring the nearest track in space on reused recordings. This leaves [simultaneous pace similarity](discoveries/shared-reach.md) and the progress bar unchanged.
+
