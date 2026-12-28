@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3840 · Two views of the same cue](paired-view-next-coda.md) · All three conditional forecasts fail frozen gates on 23 targets; both views lose to simple history, and only two reused encounters score. Next: synchronized independently attributed tagged pairs and power planning.
+
 [T-3806 · Which marked hunting direction changes after a slow-click bout?](slow-angular-paired-response.md) · @hey-dmitri · [#3806](https://github.com/DenisSergeevitch/whales2human/pull/3806) · Eight matched pairs on seven weeks; five tests inconclusive. The later clear-bout design has at most 16 prefix-compatible recordings. Seek fresh verified receivers.
 
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
