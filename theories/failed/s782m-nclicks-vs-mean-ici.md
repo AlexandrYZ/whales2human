@@ -25,6 +25,10 @@ Across all clean, deduplicated `S782M` codas (`nclicks >= 4`), does click count 
 - **Strongest competing explanation:** Coda-type repertoire structure (e.g., slow 4-click `3+1` codas vs. faster longer codas).
 - **Next decisive test:** Test click-count vs. mean-ICI scaling within individual callers on independent Mediterranean tags.
 
+
+
+**`codanum 5649` discrepancy:** In `med.csv`, `codanum 5649` (`HEL`, `2006-08-09`) lists `nclicks = 5` but contains only 3 positive intervals; the frozen scorer infers click count as `len(icis) + 1 = 4`. Excluding `codanum 5649` leaves `3,943` eligible rows and yields the same rounded estimate (`+0.0411`) and negative verdict.
+
 ## Reproduction
 
 ```bash
