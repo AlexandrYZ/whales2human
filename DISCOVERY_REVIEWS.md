@@ -1997,6 +1997,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#64](https://github.com/DenisSergeevitch/whales2human/pull/64). No discovery changed. The [birth-encounter turning test](theories/current/birth-listeners.md) remains unscored. Its 44 onsets in files that roughly overlap the video are not aligned cases until the file that starts at 15:29 is identified and the audio and drone clocks are aligned independently.*
 
+2026-12-27 · @eugeneasib · [#3881](https://github.com/DenisSergeevitch/whales2human/pull/3881) · No discovery changed. T-3881 · [Hidden track labels](theories/current/ten-second-tail.md) · Only 11 November supplied eligible tracks. Whole-file labels can depend on later detections. Unlabelled peaks can belong to the removed source. No progress check changed. Review update. The pooled comparison failed on a 10/12 tie. The per-date criterion was not evaluable because the second date has no labels. Seven reference tracks supply twelve queries.
+
 2026-12-27 · @ormeilu · [#3694](https://github.com/DenisSergeevitch/whales2human/pull/3694) · No discovery changed. The [T-64 film audit](experiments/birth-coverage/README.md) finds that clock choice can change whether 15 starts fit. No listener motion was scored.
 
 *Reviewed 2026-12-20 in [#73](https://github.com/DenisSergeevitch/whales2human/pull/73). No discovery changed. The [opening-change forecast](theories/failed/opening-instability.md) gained 0.000371 against a planned minimum of 0.005. The only joint change occurred during overlapping calls.*
