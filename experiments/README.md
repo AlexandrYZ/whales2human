@@ -1255,6 +1255,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T02 · Opening shape during a reply](recheck-s01-fresh-opening-shape/README.md) · [Plan](recheck-s01-fresh-opening-shape/plan.md). Replay with Python 3.11+, NumPy and the pinned S01 CSV using the score.py and check.py commands in the analysis. Expect 307 primary pairs and 49 distinguishable predictions.
 
+[T-3994](../theories/current/addressed-incumbent-resumption.md) - [Frozen plan](recheck-ami-addressed-incumbent-resumption/plan.md) - [Analysis](recheck-ami-addressed-incumbent-resumption/README.md). Replay the interrupted-speaker and broad controls with the pinned AMI archive using score.py and check.py as shown in the analysis.
+
 [T-3964 · Faster clicking during a pursuit and vertical braking](recheck-s101b-own-buzz-braking/README.md) · [Frozen plan](recheck-s101b-own-buzz-braking/plan.md) · [Result](../theories/current/own-buzz-braking.md). Replay score.py and check.py with the pinned S101B archive as described in the result.
 
 [T-3956 · Regional rhythm at fixed type](recheck-s782m-shared-type-regional-rhythm-block-transfer/README.md) · [Frozen plan](recheck-s782m-shared-type-regional-rhythm-block-transfer/plan.md) · [Theory](../theories/current/mediterranean-regional-rhythm.md). Replay the score and independent check with pinned S782M CSV outside the checkout. Expect 3 scorable pairs of 5, and visit error 0.07602 vs 0.09635 on 19 date pairs.
@@ -6864,6 +6866,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2324 · Waveform agreement in gaps between track marks](id-weakarray.md)
 
+[T-3645 · Disjoint histories](id-weakspan/README.md) · [Plan](id-weakspan/plan.md) · Six later mixtures, four deployments. [Peak tracing](id-weakspan/trace.md)
+
 [T-3645 · Selecting weak arrivals](weaker-arrivals/README.md) · [Decision](../theories/failed/weaker-arrivals.md). Recompute from the counts with `python3 -I experiments/weaker-arrivals/report.py` and `python3 -I experiments/weaker-arrivals/held.py --summary` (NumPy).
 
 [T-2277 · A two-second acoustic lag slightly improved worksheet presence scores](id-activitymemory.md)
@@ -10168,6 +10172,10 @@ python3 -I experiments/return_to_rest.py "$D/S19A.csv" "$D/S06"
 ```
 
 Expect 10 first rests and 21 returns, 31,028 seconds, 901 forecasts, no exceptions. The 11 `match` lines give tag, S19A line and control second. Only the 100b control at 10556 precedes a rest within five minutes. The `pose` and `dive` lines give tag, time, then nearest earlier (line, seconds since last click) for all valid trains and for eligible non-wearer forecasts respectively.
+
+## Terminal arrival versus release clocks
+
+[T02 results and replay](recheck-paired-terminal-clock/README.md) · [Plan](recheck-paired-terminal-clock/plan.md) · [Timing synthesis](../theories/current/terminal-clock-coverage.md). Run the scorer and independent checker with the pinned retag CSV and private cases file as described in the results. Eight conditional paired comparisons yielded no physical comparison.
 
 ## Paired catalogue before upright rest
 
@@ -32381,6 +32389,10 @@ Expect 224 triples, 47 G decisions and 45 D decisions. Detail lines
 give date, tag, three CSV lines (header is 1), count, G, D, rotated D
 and rotated G verdicts. Summary tables give every change, date and
 omission. The final run excludes rows with positive padding.
+
+## Listener votes and power
+
+[T-3982 · Paired control wins](../theories/current/vote-power.md) · [Plan](vote-power/plan.md) · [Exact bounds and replay](vote-power/README.md#replay). With 199 controls, the same two votes can conceal a 3.07-point power difference.
 
 ## More than luck
 
@@ -63826,6 +63838,8 @@ python3 -I experiments/own-pace/after.py "$D/IPI_dataset.xlsx" "$D/photographs.x
 Under a minute each. Expect `main: score -0.070, p 0.7089, own share 0.00 (0.00 to 0.55)` and `VERDICT NO`. Without `--score` the first program prints the counts and the power, with `--rehearse` the same path on names dealt at random. Fixed seeds, no manual step.
 
 ## Names and clocks for three tags
+
+[T-2858 · Missing photo candidates](id-tailhide/README.md) · [Plan](id-tailhide/plan.md) · Same photo, dive and coda inputs.
 
 [T-2858](../theories/current/tag-names.md) · [plan](tag-names/plan.md) · [program](tag-names/tag_names.py), [fits](tag-names/names.txt), [check at the surface](tag-names/surface.txt) · [clicks on two tags](tag-names/shared_clicks.py), [output](tag-names/shared.txt) · [second program](tag-names/second.py), [output](tag-names/second.txt) · [checks after the score](tag-names/after.py), [output](tag-names/after.txt) · [first use](tag-names/first_use.py), [output](tag-names/first_use.txt) · [pairs of hunts](tag-names/hunt_pairs.py), [output](tag-names/hunt_pairs.txt)
 

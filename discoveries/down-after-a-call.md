@@ -62,7 +62,7 @@ An effect that was picked by luck mostly shrinks when it is asked again. This on
 
 *How to read it: "difference" is the net way after the call less that after the moments it is held against, with 95% limits.*
 
-The last row asks rather too much: its moments came up more and are quieter than the calls themselves. The third may ask too little, for whales that rest are silent. So a call goes along with the turn, and we cannot say that it tells more than the turn itself. The whales that leave the surface say the same: 15 after 100 calls and 14 after 100 moments of the last row.
+The last row asks rather too much: its moments came up more and are quieter than the calls themselves. The third may ask too little, for whales that rest are silent. So a call goes along with the turn, and we cannot say that it tells more than the turn itself. The whales that leave the surface say the same: 15 after 100 calls and 14 after 100 moments of the last row. Tags point the same way: by the plan of [#4413](https://github.com/DenisSergeevitch/whales2human/pull/4413) whales go down (+.33) from the points of a dive at which they call, even when nobody calls.
 
 ## Is it the caller?
 
@@ -100,7 +100,7 @@ After the 17 calls whose own echo we heard, so that the caller was deep already,
 
 **For the progress bar:** nothing. The listener stage asks what *another* whale does, and we cannot say who dives.
 
-**Next:** find out whether the diver is the caller. That needs several microphones that place the call and the dive, or tags. @sergey-nechaev has found 43 first calls on tags off Dominica that could tell.
+**Next:** find out whether the diver is the caller. Tags can tell. @sergey-nechaev has a public plan for it on whales off Dominica ([#4413](https://github.com/DenisSergeevitch/whales2human/pull/4413)), not counted yet on 28 December.
 
 ## How it was checked
 
