@@ -20,6 +20,18 @@ Gains are baseline loss minus augmented loss. Intervals use the planned percenti
 
 The primary gain was positive on 5/12 groups. Removing the largest group, with 113 marks and 38 BUZZ successors, gave −0.007502 nats. All 12 leave-one-scored-date primary gains were negative (−0.012750 to −0.002087). The broader comparator gained on 6/12 groups and reached +0.000462 after omitting its largest group. At the frozen probability cutoff of 0.5, the primary baseline missed 125 cases and the augmented model 129, including ten cases missed only with the cue. In the broader test the counts were 485 and 491, including 13 cases missed only by the augmented model. The full case and error list is kept privately. Among primary augmented predictions in [0.6, 0.8), the actual buzz fraction was 6/20, compared with a mean predicted probability of 0.683. The replay prints the other bins.
 
+### Post hoc plain-rate comparison
+
+The [review by @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3952#issuecomment-8123305783) prompted a constant forecast using the pooled BUZZ rate on the other dates in each held-date fold. Equal-date log losses are
+
+| Comparison | Plain rate | Baseline | With cue |
+| --- | ---: | ---: | ---: |
+| With position | 0.536105 | 0.546196 | 0.554934 |
+| Without position | 0.536105 | 0.515276 | 0.525313 |
+| One predecessor | 0.540829 | 0.532202 | 0.532479 |
+
+The position-adjusted baseline loses to the plain rate on this score. Their pooled Brier losses are 0.193248 and 0.193827 respectively. Date group 1 (sw16_126, 10 starts and 1 BUZZ) contributes 78% of the primary loss increase. Omitting its scored gain gives −0.002087 nats across the remaining dates, without refitting. This check was selected after scoring. To replay it on the private ledger generated below, run `python -I -X utf8 experiments/recheck-s299r-prior-buzz-duty-share-next-mode-at-search-onset/constant_check.py path/to/cases.json`.
+
 | Date group in score order | Primary opportunities / BUZZ | Primary gain | Broader opportunities / BUZZ | Broader gain |
 | --- | ---: | ---: | ---: | ---: |
 | 1 | 10 / 1 | −0.081901 | 147 / 8 | −0.010234 |
