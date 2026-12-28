@@ -2958,6 +2958,17 @@ python3 -I experiments/next_rhythm_selection.py "$D/clall.txt"
 
 Expect 5,000 replay rows (+0.497489% error saved), 1,136 restored (+0.821059%, 5/7 groups), 6,136 combined (+0.563476%) and 7,802 with original histories (richer comparison −0.014870%). Both clock stresses reverse the restored gain. The later matched comparison on 6,051 gives +0.550598% for current and +0.664332% for earlier A.
 
+## Does a later click screen select pressure responses?
+
+[Result](../theories/failed/search-pressure-selection.md) · [Report](recheck-search-response-pressure-selection/README.md) · [Frozen plan](recheck-search-response-pressure-selection/plan.md)
+
+With Python 3.11+, NumPy and SciPy, supply the pinned source directory outside the checkout. Run from the repository root.
+
+    python -I -X utf8 experiments/recheck-search-response-pressure-selection/score.py INPUT_DIR
+    python -I -X utf8 experiments/recheck-search-response-pressure-selection/check.py INPUT_DIR
+
+Expect 1,143 of 1,903 pressure responses retained and +0.055588 pp selection shift. See the report for private case checks and input versions.
+
 ## Availability of the next rhythm target
 
 [Result](../theories/failed/next-rhythm-availability.md) · [Frozen plan](recheck-next-rhythm-availability/plan.md) · [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
@@ -5652,6 +5663,17 @@ python3 -I experiments/file-tempo/check.py "$D/S782M/med.csv"
 ```
 
 [Relative-gap follow-up](../theories/failed/file-shape-transfer.md) · [Plan](file-shape-transfer/plan.md). Use the same S782M input with `file-shape-transfer/run.py` and `file-shape-transfer/check.py`. Expect 174 comparisons on 22 dates and error 0.08891 versus 0.08030 for zero shift.
+
+## T-3810 · Which tempo comparisons survive filtering?
+
+[Result](../theories/current/tempo-support.md) · [Plan](tempo-support/plan.md) · [Replay and method](tempo-support/README.md).
+Save the original [S782M](../SOURCES.md#s782m-mediterranean-dialects) analysed CSV outside the checkout.
+Python 3.12. Expect 422 surviving comparisons, equal-date agreement 55.69% with original ranks and 52.00% under random thinning, SD 2.52 points.
+
+```sh
+python3 -I experiments/tempo-support/score.py "$D/S782M/med.csv"
+python3 -I experiments/tempo-support/check.py "$D/S782M/med.csv"
+```
 
 ## T-1882 follow-up · Within-recording span agreement
 
@@ -59469,6 +59491,10 @@ python3 -B experiments/day-talk/review.py "$D/codas.csv" "$D/states.csv"
 
 Expect p .6335 on 21 days and .1269 on 15. The recount deals its own chance and gives .637 and .114. `review.py` was added after review. Both programs stop on another version of a file. `states.csv` is 134,689 bytes, Git blob `e1cb06a25d624eb1197e605155e36d66a608eb46` in the authors' repository.
 
+## T-3798 · Galápagos coda clocks
+
+[Result](../theories/failed/galapagos-clock.md) · [Plan](galapagos-clock/plan.md) · [Record check](galapagos-clock/spans-plan.md) · [Proof and replay](galapagos-clock/README.md) · [#3798](https://github.com/DenisSergeevitch/whales2human/pull/3798). Reuse the two Day talk files. At most 28 matched comparisons, 18 with no record shared across windows.
+
 ## Buzz next move
 
 [Result](../theories/failed/buzz-next-move.md) · [Plan](buzz-next-move/plan.md) · [Expected output](buzz-next-move/output.txt) · [Hash](buzz-next-move/inputs.sha256). Second part of [Day talk](#day-talk).
@@ -61853,6 +61879,19 @@ python -I -W error experiments/recheck-slow-click-recorder-loss/check.py
 ```
 
 The check independently scans all 7,281 case-ticks and compares their labels, eligibility, counts and grouped scores with the replay. The paired difference is +0.076157184 on 172 cases in 39 weeks. For the complete local inclusion and exclusion list, pass an out-of-tree CSV path with the scorer's optional `--audit` argument.
+
+## T-3804 · Swapping slow-click gaps
+
+[Result](../theories/failed/slow-order.md) · [Plan](slow-order/plan.md) · [Replay and delay calculator](slow-order/README.md).
+Use Python 3.12 and NumPy. The three timing exports of T-2827 are in the checkout.
+Expect 1,192 primary comparisons, a fitted drop of −0.010477/s and a unit 1–5 s loss giving +0.00212639.
+
+```sh
+python3 -I experiments/slow-order/score.py
+python3 -I experiments/slow-order/check.py
+python3 -I experiments/slow-order/after.py
+python3 -I experiments/slow-order/after.py --window 1 5
+```
 
 ## T-2620 Hunting depth and the tide, by pressure
 
