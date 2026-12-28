@@ -1255,6 +1255,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T02 · Opening shape during a reply](recheck-s01-fresh-opening-shape/README.md) · [Plan](recheck-s01-fresh-opening-shape/plan.md). Replay with Python 3.11+, NumPy and the pinned S01 CSV using the score.py and check.py commands in the analysis. Expect 307 primary pairs and 49 distinguishable predictions.
 
+[T-3942 · Coda form coverage](recheck-tempo-shape-architecture-transfer/README.md) · [Plan](recheck-tempo-shape-architecture-transfer/plan.md) · [Result](../theories/current/coda-form-coverage.md). Replay score.py and check.py with the three pinned CSVs in the order given in the experiment README. No uneven form met common support.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-3264 · Forecasting a third number](../theories/current/before-third.md) · [Replays and timing matches](before-third/README.md). A shorter gap gave 10 first entries in 730 forecasts against 9 in 738. The rule lost on held-out dates overall.
@@ -2061,6 +2063,10 @@ T-2847 · [#2847](https://github.com/DenisSergeevitch/whales2human/pull/2847) ·
 ## T-3293 · Can a turn remove its own vote in the planned coda test?
 
 [Plan](course-window-audit/plan.md) · [Replay](course-window-audit/README.md) · [Result](../theories/current/course-window-audit.md)
+
+## T-3948 · A stationary neighbour can fill a pause
+
+[Plan](late-track/plan.md) · [Replay](late-track/README.md) · [Result](../theories/current/late-track.md). Run `python3 -I experiments/late-track/test.py --example` with NumPy, SciPy and Numba. Expect the central gap flags to change from 110 to 100 when six later arrivals enter the catalogue.
 
 ## T-3558 · Later windows in the pace calibration
 
@@ -17080,7 +17086,7 @@ probabilities and Brier saving.
 
 ## T01 · One more minute together in depth?
 
-[Plan](vertical-persistence/plan.md) · [Replay and results](../theories/failed/vertical-persistence.md#replay). A recent listing and the next minute on seven paired days. Compare the apparent protection against separation with a movement match and a backward clock.
+[Plan](vertical-persistence/plan.md) · [Replay and results](../theories/failed/vertical-persistence.md#replay) · [Pitch correction](vertical-persistence/pitch.md). A recent listing and the next minute on seven paired days. Compare the apparent protection against separation with a movement match and a backward clock.
 
 ## T-327 · Tempo and spectral change
 
@@ -28842,7 +28848,7 @@ recount nor the historical dates supply independent biological evidence.
 
 ## After a call a whale goes down
 
-[Page](../discoveries/down-after-a-call.md) · [Plan](group-turns/plan.md) · [Details](group-turns/details.md) · Output: [the count](group-turns/count.txt), [the same by a second program](group-turns/recount.txt), [side counts](group-turns/side.txt), [known and new sound together](group-turns/both.txt), [the blind look](group-turns/blind.txt) · Before the count: [known sound of the Gulf](group-turns/known.txt), [of the Pacific](group-turns/pacific.txt), [how often a test like this would pass](group-turns/power.txt) · Tables: [new](group-turns/new), [known](group-turns/known), [Pacific](group-turns/pacific), [every recording with size and SHA-256](group-turns/recordings.csv)
+[Page](../discoveries/down-after-a-call.md) · [Plan](group-turns/plan.md) · [Details](group-turns/details.md) · Output: [the count](group-turns/count.txt), [the same by a second program](group-turns/recount.txt), [side counts](group-turns/side.txt), [known and new sound together](group-turns/both.txt), [the blind look](group-turns/blind.txt), [strict comparisons and single recorders](group-turns/phase_turn.txt), [nothing struck out](group-turns/nolook.txt) · Before the count: [known sound of the Gulf](group-turns/known.txt), [of the Pacific](group-turns/pacific.txt), [how often a test like this would pass](group-turns/power.txt) · Tables: [new](group-turns/new), [known](group-turns/known), [Pacific](group-turns/pacific), [every recording with size and SHA-256](group-turns/recordings.csv)
 
 **The counts need no sound,** only the tables here, Python 3.12, NumPy and SciPy, and Matplotlib for the picture. They take about two minutes on one core. Everything new goes into a fresh folder.
 
@@ -28854,18 +28860,21 @@ python3 turn.py count known > "$D/known.txt"
 python3 side_turn.py new calls.csv opened.csv > "$D/side.txt"    # side counts, no vote
 python3 both_turn.py known new > "$D/both.txt"                   # known and new together, no vote
 python3 blind_lines.py count blind_key.csv blind_words.txt > "$D/blind.txt"
+python3 phase_turn.py > "$D/phase_turn.txt"                      # moments as much up and as quiet, single recorders, no vote
+python3 turn.py count nolook > "$D/nolook.txt"                   # with nothing struck out by the eye, no vote
 python3 figure_turn.py known new "$D/group-turns.png"
-for f in count.txt known.txt side.txt both.txt blind.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
+for f in count.txt known.txt side.txt both.txt blind.txt phase_turn.txt nolook.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
 ```
 
-Expected: 6 lines that end in "is the same". The picture can differ by some bytes with another Matplotlib.
+Expected: 8 lines that end in "is the same". The picture can differ by some bytes with another Matplotlib.
 
-**From the sound,** with soundfile and Numba, too. `$OUT` is an empty folder outside the repository. The 312 GB of 245 whole recordings took us half an hour on four processor cores, what is kept takes 1.2 GB.
+**From the sound,** with soundfile and Numba, too. `$OUT` is an empty folder outside the repository. The 312 GB of 245 whole recordings (399 GB of 313 with nothing struck out) took us half an hour on four processor cores, what is kept takes 1.2 GB.
 
 ```sh
 python3 around.py calls.csv looks.csv "$OUT/keep" "$OUT/around.csv" "$OUT/recordings.csv" 5
 python3 turn.py lines "$OUT/keep" calls.csv around.csv "$OUT/new"
 python3 recount_turn.py "$OUT/keep" new weights.csv "$OUT/recount.csv"
+python3 no_look.py calls.csv "$OUT/none.csv"        # then the first two commands again with none.csv in place of looks.csv, into nolook
 ```
 
 ## Click vowel after an incoming click
@@ -47320,6 +47329,12 @@ See [S01](../SOURCES.md#s01-dominica-dialogues),
 
 [Coverage audit and exact replay](../theories/current/matched-join-witness.md#exact-replay), using the pinned [#1046](https://github.com/DenisSergeevitch/whales2human/pull/1046) scorer/checker on S82R, with original [plan](matched-join-witness-plan.md), [scorer](matched_join_witness.py) and [independent XML/matrix recount](matched_join_witness_check.py). Expect 491 cases, 4,752 control uses, 15/42 reciprocal B endpoint memberships, 0 fully credited case/control intervals and 0 qualified sets on 0 dates. No fit. No source rows shipped.
 
+## T-3943 · Heading after a feeding buzz
+
+[Replay and inputs](buzz-heading/README.md) · [Plan](buzz-heading/plan.md) · [Result](../theories/failed/buzz-heading.md).
+On 204 graded minutes in six Norwegian groups the adjustment cost
+1.75% against the two whales’ histories. Test 241 separately.
+
 ## Feeding buzz and time-directed vertical movement
 
 [PR #1038](https://github.com/DenisSergeevitch/whales2human/pull/1038) tests completed feeding buzz flags against an impossible future cue on the same eligible one-minute movement forecasts. [Plan](buzz-time-direction-plan.md) · [report and exact replay](../theories/failed/buzz-time-direction.md) · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). With the pinned Rdata archive and Python/NumPy, run `python3 experiments/buzz_time_direction.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`, then `python3 experiments/buzz_time_direction_verify.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`. The first gate-only attempt is replayable with `--strict-coverage` (229 cases on one pair, inconclusive). Amended test: 1,738 cases across four paired groups, own 36.669, joint 37.204, past 37.263, future 37.246 and rotated 37.203 m equal-pair RMSE. The verifier reconstructs all cases and 8,690 predictions; no raw data included.
@@ -64285,6 +64300,10 @@ python3 -I experiments/near-collision-cross-ocean/recount_by_year_check.py "$D/S
 
 Expect `equal to T-3187 in four of four cells`, no output of `cmp`, then `rows left out 445 with a / date 32 inside the / dates 4`, 25 lines of counts, ten lines for named whales without one whale or one day, and `CHECK PASS`.
 
+## T-3941 Feeding order and strokes
+
+[Result](../theories/failed/paired-feeding-order-strokes.md) · [Plan](recheck-paired-buzz-acceleration-strokes/plan.md) · [Analysis and replay](recheck-paired-buzz-acceleration-strokes/README.md). Run the pinned-input commands in the replay to compare B history, joint history and the fixed update.
+
 ## T-3214 · Pressure interruption and recovery during descent
 
 [Report](../theories/current/descent-pause-resumption.md) · [Plan](recheck-descent-pause-resumption/plan.md)
@@ -65108,6 +65127,21 @@ In the primary TDR14 output, `audit_supply` lists remaining counts by code from 
 
 [Report and replay](recheck-s2746d-neighbour-slap-course-deflection/README.md#replay) · [Plan](recheck-s2746d-neighbour-slap-course-deflection/plan.md). Zero matched cases; five shared calibration bins on two dates. Run the scorer and independent check as described in the report with the pinned inputs.
 
+## T-748 · First-click stereo phase
+
+[Result](../theories/current/s07-forward-first-click-cross-phase-attribution.md) · [Plan](recheck-s07-forward-first-click-cross-phase-attribution/plan.md) · [Analysis](recheck-s07-forward-first-click-cross-phase-attribution/README.md).
+
+Use Python 3.11+, NumPy, SciPy and scikit-learn with the pinned S07 WAV directory, S19A CSV and local private cases JSON. See the analysis for input details. Expect 122 later starts, Brier 0.20412 versus 0.20930 and two strict pairs. Run from the repository root.
+
+```sh
+python -I -B -X utf8 experiments/recheck-s07-forward-first-click-cross-phase-attribution/score.py WAV_DIR RETAG_CSV PRIVATE_CASES_JSON
+python -I -B -X utf8 experiments/recheck-s07-forward-first-click-cross-phase-attribution/check.py WAV_DIR RETAG_CSV PRIVATE_CASES_JSON
+```
+
+## Companion depth and next-hour GPS travel
+
+[T-3939](../theories/failed/companion-depth-travel.md) · [Plan](recheck-companion-depth-travel/plan.md) · [Results and replay](recheck-companion-depth-travel/README.md). Adding companion pressure raised median error from 0.260 to 0.293 m/s on 81 near cases. Run the scorer and independent checker with the two pinned input files in INPUT_DIR, as described in the results.
+
 ## Training-date agreement
 
 [Results](../theories/failed/paired-transfer.md) · [Plan](paired-transfer-plan.md) · [Ten tables](paired-transfer-results/)
@@ -65432,3 +65466,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Where history changes errors
 
 [T-3897 plan](history-transfer/plan.md) · [Replay](history-transfer/README.md) · [Report](../theories/failed/history-transfer.md). Separate input and training changes in #3860.
+
+## Net rise after a call
+
+[T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
