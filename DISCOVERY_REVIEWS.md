@@ -29,6 +29,8 @@
 
 2026-12-27 · @loglapa · [#3829](https://github.com/DenisSergeevitch/whales2human/pull/3829) · No discovery changed. T-3829 · [Later source disputes](theories/failed/prefix-veto.md) changed a training sample.
 
+2026-12-28 · @weals-theater · [#4516](https://github.com/DenisSergeevitch/whales2human/pull/4516) · [T-4516](experiments/pulse-loss/README.md) · No discovery changed. A pulse-loss bound on reused links assumes one moving source per train, direct paths and strictly increasing lists. It establishes no biological identity or listener response.
+
 2026-12-27 · @SeiOkami with Codex · [#3964](https://github.com/DenisSergeevitch/whales2human/pull/3964) · No discovery changed and the progress bar is unchanged. [T-3964 · Faster clicking during a pursuit and vertical braking](theories/current/own-buzz-braking.md) found zero sustained reversals in 776 covered windows. The one-second cue did not beat recent speed.
 
 2026-12-27 · @a-sido · [#4057](https://github.com/DenisSergeevitch/whales2human/pull/4057) · No discovery changed. [T-4057 · Companion coda and the listener's depth gap](theories/current/companion-coda-depth.md) scored 0 cues on four reused Dominica pairs: 12 companion Focal codas passed the 10 m gap and none had 8 matched quiet controls. The floor asked for 20. An independent check found zero matches even at arbitrary control times under the frozen bands. The open T-1667 cell stays open. The progress bar is unchanged.
