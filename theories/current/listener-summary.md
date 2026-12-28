@@ -98,10 +98,12 @@ Of 318 pages picked by topic and title and read in full, 303 ask the question at
 changes at least one tag's latest cue or target in 116 of the 1,121
 paired windows in [T-1286](../failed/buzz-side.md). Including earlier
 history brings the count to 130.
-[Archived events](buzz-key.md) support all 257 repaired minutes. That
-still leaves the choice between responding to a partner's buzz and
-discounting one's own. Score a named recipient's absolute chance of
-starting, including windows when both or neither start.
+[Archived events](buzz-key.md) support all 257 repaired minutes.
+Across all 1,121 paired windows the [absolute forecast for each tag](../failed/buzz-recipient.md)
+beat discounting its own latest mark but lost to its own history alone
+(.524585 vs .520585 nats). Only 241 beat all three alternatives. Try
+adding the cue directly to own history on new close pairs with verified
+arrivals.
 
 **Was the plan there first?** *Added 25 December 2026 in [#2810](https://github.com/DenisSergeevitch/whales2human/pull/2810):* git shows it before the first outcome file on 281 of the 303 pages, open and retired alike. Half of these plans are less than 8 minutes older, so this shows order and not that nobody had looked. Three pages say themselves that the public plan came after the score ([T-2810](../../experiments/plan-order/README.md)).
 
