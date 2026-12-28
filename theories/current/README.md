@@ -192,6 +192,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict.md). Bound how much path curvature or changed direction estimates could explain.
 
+[T-3907 · Testing an echo on paired spectra](echo-tilt.md) · The copy scored 4.156 dB error and 81.60% sign agreement versus 3.758 dB and 91.32% for smooth. It predicted 9 of 13 reversals and added 5 among the other 26. Repeat on raw waveforms with a separate measurement of the direct and reflected path delays. @eugeneasib · [#3907](https://github.com/DenisSergeevitch/whales2human/pull/3907) Review update. After @crimeacs’s review, a noisy synthetic check at the date-119 error gave 0/10 wins for a real 0.2 copy and 10/10 at 0.4 with noise correlation 0.5. Weak reflections remain possible.
+
 [T-3601 · Seventeen fresh dates would be too few in four simulated response tests](encounter-power.md). Verify independent encounter coverage and rerun the design with measured error rates before any confirmatory test.
 
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation.md). Measure clock and directional errors on one continuous track before choosing between lengths.
