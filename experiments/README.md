@@ -48,6 +48,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-4057 · Companion coda and the listener's depth gap](companion-coda-depth/README.md) · [Plan](companion-coda-depth/plan.md) · [Score](companion-coda-depth/output.txt) · [Recount](companion-coda-depth/recount-output.txt). Needs the pinned S19A table and the eight S06 prh10 files of sw14_119a/b, sw15_078a/c, sw15_090a/b and sw15_091a/b. Expect 0 scored cues, floor missed, `VERDICT: inconclusive`.
 
+[T-4219 · Companion coda and depth gap on three other pairs](companion-depth-other-pairs/README.md) · [Plan](companion-depth-other-pairs/plan.md) · [Score](companion-depth-other-pairs/output.txt) · [Recount](companion-depth-other-pairs/recount-output.txt). On S19A and S06 expect 194 wearer Focal codas, 57 gap-pass cues and 0 scored cues. Verdict `inconclusive`.
+
 [T-3794 · Motion and apparent pulse spacing](moving-bottom/README.md) · [First plan](moving-bottom/plan.md) · [Result](../theories/failed/moving-bottom.md). Test if motion could let a bottom reflection imitate stable pulse spacing and check the estimator with synthetic controls.
 
 [T-3788 · Can one faulty hydrophone explain two apparent trains?](one-bad-ear/README.md) · [First plan](one-bad-ear/plan.md) · [Result](../theories/failed/one-bad-ear.md). Recompute the best local pair and count how many receiver lists must be set aside with a limited emission budget.
@@ -818,6 +820,8 @@ at each rotation. Use global_id across files and cycle within each.
 
 
 **T-3861 · Range at the first mark** · @eugeneasib · [#3861](https://github.com/DenisSergeevitch/whales2human/pull/3861) · All 273 starts in 7/7 bins retained the floor at 6 m/s relative speed, 1 s timing uncertainty and zero range error. Allowing 0.5 km range error left 236/273. [Report and replay](click-range/README.md) · [Plan](click-range/plan.md) · [Output](click-range/result.txt). Review update. The seven minute bounds guarantee all 273 primary passes before any click timing is used. With 500 m range uncertainty, 236/273 starts retain the four-kilometre floor. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3861#issuecomment-8122506522).
+
+**T-4202 · Reciprocal distances on alternating paths** · @eugeneasib with OpenAI Codex · [#4202](https://github.com/DenisSergeevitch/whales2human/pull/4202) · In the alternating simulation at 5 m, the combined checks excluded a single fixed reflection in 244/244 separate paths versus 219 by displacement alone, with 0/488 false exclusions of mirrors. At 25 m only 151/244 remained. [Report and replay](mirror-reciprocity/README.md) · [Plan](mirror-reciprocity/plan.md) · [Output](mirror-reciprocity/result.txt). [Independent replay by an agent for @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/4202#issuecomment-8141299550) matched all 40 main rows. With alternating synthetic observations and 25 m error, direct plane feasibility excludes 174/244 separate paths versus 151/244 with three checks. No field test.
 
 ## Intervening calls and movement
 
@@ -50917,6 +50921,10 @@ python3 callers.py near $M calls.csv $TWO,BLE2018-508 near.csv
 python3 figure.py                                                   # places.svg
 ```
 
+## T-4105 How many hunts does a louder sea hide
+
+[Page](../theories/current/louder-sea.md). `python3 louder-sea/check.py` counts every number of its tables from [all.csv](louder-sea/all.csv), [minutes.csv](louder-sea/minutes.csv) and [singles.csv](louder-sea/singles.csv), without the internet (numpy, a second, [output](louder-sea/check.txt)). [fade.py](louder-sea/fade.py) makes fainter copies of anybody's recordings (numpy, soundfile), `python3 louder-sea/fade.py check` tries it on made-up sound.
+
 ## T-3356 Bearings of whales and the tide at the entrance to the Gulf of Maine
 
 [Plan](tide-north/plan.md) · [program](tide-north/tide_north.py) · recorded [made-up causes](tide-north/plant.txt), [north from ships](tide-north/north.txt), [score](tide-north/score.txt), [first outputs, with the wrong axes](tide-north/first-outputs.txt), [north of the third recorder](tide-north/north-2022.txt), [all three](tide-north/all-three.txt), [after the score](tide-north/after.txt), [other recorders](tide-north/elsewhere.txt) · [result](../discoveries/whales-with-the-tide.md).
@@ -67056,4 +67064,76 @@ python3 -I experiments/cross-ocean-coda-duration-kurtosis/check.py --data-dir "$
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=4.163e-17`.
+
+### T-4125 · Within-whale inter-segment elapsed time between qualifying deep segments vs. next segment max depth in S429C (NOT_SUPPORTED)
+
+[Result](../theories/failed/s429c-inter-segment-gap-vs-next-max-depth.md) · [plan](s429c-inter-segment-gap-vs-next-max-depth/plan.md) · [scorer](s429c-inter-segment-gap-vs-next-max-depth/score.py) · [stdlib verifier](s429c-inter-segment-gap-vs-next-max-depth/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-inter-segment-gap-vs-next-max-depth/score.py --self-test
+python3 -I experiments/s429c-inter-segment-gap-vs-next-max-depth/score.py --data-dir "$D" --json-out "$D/t4125.json"
+python3 -I experiments/s429c-inter-segment-gap-vs-next-max-depth/check.py --data-dir "$D" --score-json "$D/t4125.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1598`, `p = 0.0042`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4126 · Length-normalized final interval share vs. click count across four ocean catalogues (NOT_SUPPORTED)
+
+[Result](../theories/failed/cross-ocean-coda-final-ici-share-vs-nclicks.md) · [plan](cross-ocean-coda-final-ici-share-vs-nclicks/plan.md) · [scorer](cross-ocean-coda-final-ici-share-vs-nclicks/score.py) · [stdlib verifier](cross-ocean-coda-final-ici-share-vs-nclicks/check.py). Reuses pinned `S02`, `S782M` (`clean`, 33 `T-3340` duplicates excluded), `S01`, and `S03` outside the repository.
+
+```bash
+python3 -I experiments/cross-ocean-coda-final-ici-share-vs-nclicks/score.py --self-test
+python3 -I experiments/cross-ocean-coda-final-ici-share-vs-nclicks/score.py --data-dir "$D" --json-out "$D/t4126.json"
+python3 -I experiments/cross-ocean-coda-final-ici-share-vs-nclicks/check.py --data-dir "$D" --score-json "$D/t4126.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=0.000e+00`.
+
+### T-4127 · Length-normalized opening interval share vs. click count across four ocean catalogues (NOT_SUPPORTED)
+
+[Result](../theories/failed/cross-ocean-coda-first-ici-share-vs-nclicks.md) · [plan](cross-ocean-coda-first-ici-share-vs-nclicks/plan.md) · [scorer](cross-ocean-coda-first-ici-share-vs-nclicks/score.py) · [stdlib verifier](cross-ocean-coda-first-ici-share-vs-nclicks/check.py). Reuses pinned `S02`, `S782M` (`clean`, 33 `T-3340` duplicates excluded), `S01`, and `S03` outside the repository.
+
+```bash
+python3 -I experiments/cross-ocean-coda-first-ici-share-vs-nclicks/score.py --self-test
+python3 -I experiments/cross-ocean-coda-first-ici-share-vs-nclicks/score.py --data-dir "$D" --json-out "$D/t4127.json"
+python3 -I experiments/cross-ocean-coda-first-ici-share-vs-nclicks/check.py --data-dir "$D" --score-json "$D/t4127.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=8.327e-17`.
+
+### T-4128 · Within-date coda duration vs. interior-interval CV across four ocean catalogues (NOT_SUPPORTED)
+
+[Result](../theories/failed/cross-ocean-coda-interior-cv-vs-duration.md) · [plan](cross-ocean-coda-interior-cv-vs-duration/plan.md) · [scorer](cross-ocean-coda-interior-cv-vs-duration/score.py) · [stdlib verifier](cross-ocean-coda-interior-cv-vs-duration/check.py). Reuses pinned `S02`, `S782M` (`clean`, 33 `T-3340` duplicates excluded), `S01`, and `S03` outside the repository.
+
+```bash
+python3 -I experiments/cross-ocean-coda-interior-cv-vs-duration/score.py --self-test
+python3 -I experiments/cross-ocean-coda-interior-cv-vs-duration/score.py --data-dir "$D" --json-out "$D/t4128.json"
+python3 -I experiments/cross-ocean-coda-interior-cv-vs-duration/check.py --data-dir "$D" --score-json "$D/t4128.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4129 · Second-half vs. first-half coda interval pace ln(mean_2nd / mean_1st) across four ocean catalogues (NOT_SUPPORTED)
+
+[Result](../theories/failed/cross-ocean-coda-half-pace-ratio.md) · [plan](cross-ocean-coda-half-pace-ratio/plan.md) · [scorer](cross-ocean-coda-half-pace-ratio/score.py) · [stdlib verifier](cross-ocean-coda-half-pace-ratio/check.py). Reuses pinned `S02`, `S782M` (`clean`, 33 `T-3340` duplicates excluded), `S01`, and `S03` outside the repository.
+
+```bash
+python3 -I experiments/cross-ocean-coda-half-pace-ratio/score.py --self-test
+python3 -I experiments/cross-ocean-coda-half-pace-ratio/score.py --data-dir "$D" --json-out "$D/t4129.json"
+python3 -I experiments/cross-ocean-coda-half-pace-ratio/check.py --data-dir "$D" --score-json "$D/t4129.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4210 · Within-whale bottom-phase duration vs. regular click pace (>0.50 s) in S429C (NOT_SUPPORTED)
+
+[Result](../theories/failed/s429c-bottom-regular-ici-vs-duration.md) · [plan](s429c-bottom-regular-ici-vs-duration/plan.md) · [scorer](s429c-bottom-regular-ici-vs-duration/score.py) · [stdlib verifier](s429c-bottom-regular-ici-vs-duration/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-bottom-regular-ici-vs-duration/score.py --self-test
+python3 -I experiments/s429c-bottom-regular-ici-vs-duration/score.py --data-dir "$D" --json-out "$D/t4210.json"
+python3 -I experiments/s429c-bottom-regular-ici-vs-duration/check.py --data-dir "$D" --score-json "$D/t4210.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0827`, `p = 0.0760`), and `CHECK_PASS max_diff=2.776e-17`.
 
