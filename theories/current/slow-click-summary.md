@@ -118,6 +118,8 @@ T-2038 already looked at 15 s, 30 s and 1 minute after the *first* slow click in
 
 **What this means.** The calculation does not decide between T-1439 and T-2038. With the planned baseline a drop is seen, narrowly. With the earlier one it is −3.8%, and the range reaches from beyond half of T-1439's size to a small rise: undecided by the plan's line. Nothing in these data tells which baseline is the right one. T-1439's −19% is itself uncertain and comes from other waters. Nothing here counts as a pattern for the listener stage.
 
+**A later test of the two baselines.** [T-3946](quiet-baseline.md) used other times in the same recordings to learn how much earlier activity tends to persist. With weights of 0.24 on the most recent excess and 0.09 on the earlier one, mean squared error fell 5.78% against the strongest fixed rule away from slow clicks. A later check using a fitted weight on just the most recent count saved 7.03%. Applying the original two-weight adjustment to 906 of the 1,047 cases gave −5.31% [−15.42, +4.33]. Restricting the reference to earlier times after the score gave a larger drop. No response is established.
+
 ## Which recordings are spent
 
 Do not use these again for a slow-click question about listeners, answers, audience or the caller's next move:
