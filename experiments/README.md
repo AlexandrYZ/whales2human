@@ -23185,6 +23185,14 @@ python3 track_published.py bleAMAR705 "$D/ble705/clicks" "$D/ble705.pkl"
 
 **On another computer some tracks come out a little different.** Codex repeated 52 recordings from the sound on Windows, and [15 gave the same rows](https://github.com/abarsegov/whales2human/blob/7d56488d41f03ae5e58c8f642f52811a40bbd51a/experiments/dia-gate.csv). The reason is a sort in `lander.whales`: echoes are given out from the best supported down, many are equally good, and the order of equals depends on the processor. With our processor told to do without AVX-512, tracks change in all 37 recordings that did not repeat and in two of the 15 that did. The middle depth of 99 in 100 tracks moves by less than 2 m, single ones by tens of metres, and 2 of 448 lose half of their clicks. [`ties.py`](adeon/ties.py) shows it ([output](adeon/ties.txt)) and writes the [tracks with equals in the order in which they come](adeon/ties-as-they-come.csv), which are the same with and without AVX-512. `lander.py` stays as it was when the tables were made.
 
+**No verdict that stands hangs on it.** On 28 December 2026 we followed the whales of 13 landers again in three orders, as published, equals as they come and equals from behind, and ran every planned test on these tracks. We had asked beforehand that each verdict stay in all three. 20 of 21 lines do ([table](adeon/ties-scores.txt)). The other one, the [difference in pace](../discoveries/opposite-ways.md#the-pace-withdrawn-at-this-site), had passed its plan at the very limit and was withdrawn in review before. Of 749 numbers with an interval it is one of 12 that reach 0 in one order and not in another. Not repeated: [whales told apart by body size](two-sizes/README.md), which would need the sound again. An hour on two cores, then four minutes, from `experiments/adeon`, with the clicks of `scan.py detect` in `D`:
+
+```sh
+sh ties_all.sh "$D" "$D/ties" 2
+sh ties_later.sh "$D/ties" ..          # needs forecast/ of #2331, or its branch as the second folder
+python3 ties_scores.py "$D/ties"
+```
+
 Expect 108,423 forecasts from 1,668 ordered pairs, chi² 5.2 on 10 for clicks heard and 418 pauses against 418.6. The shifted values for pace vary in the fourth decimal between runs. With `--inject` chi² is 941 and the pause ratio 1.320. `--inject` adds effects to finished scores and [overstates the sensitivity](../theories/failed/neighbour-clicks.md#what-went-wrong-with-the-check).
 
 Effects planted in the click times and tracks, each deployment alone and pauses against slid records, 15 minutes on four cores:
