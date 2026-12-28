@@ -153,13 +153,19 @@ def solve_linear(matrix, vector):
     return [row[-1] for row in augmented]
 
 
-def fit(cases, size):
+def block_weights(cases):
     sizes = Counter(case["block"] for case in cases)
-    weighted = [(case["x"][:size], case["error"], 1 / (len(sizes) * sizes[case["block"]]))
-                for case in cases]
+    return [1 / (len(sizes) * sizes[case["block"]]) for case in cases]
+
+
+def fit(cases, size, *, penalize_intercept=True):
+    weighted = [(case["x"][:size], case["error"], weight)
+                for case, weight in zip(cases, block_weights(cases))]
+    penalties = [PENALTY if i or penalize_intercept else 0.0 for i in range(size)]
 
     def objective(beta):
-        value = PENALTY * dot(beta, beta)
+        penalized = beta if penalize_intercept else beta[1:]
+        value = PENALTY * dot(penalized, penalized)
         for x, y, weight in weighted:
             z = dot(x, beta)
             value += weight * (max(z, 0) - y * z + log1p(exp(-abs(z))))
@@ -167,8 +173,8 @@ def fit(cases, size):
 
     beta = [0.0] * size
     for _ in range(100):
-        gradient = [2 * PENALTY * value for value in beta]
-        hessian = [[2 * PENALTY if i == j else 0.0 for j in range(size)]
+        gradient = [2 * penalty * value for penalty, value in zip(penalties, beta)]
+        hessian = [[2 * penalties[i] if i == j else 0.0 for j in range(size)]
                    for i in range(size)]
         for x, y, weight in weighted:
             p = sigmoid(dot(x, beta))
@@ -193,7 +199,11 @@ def fit(cases, size):
     raise ArithmeticError("Newton iteration did not converge")
 
 
-def forecast(cases):
+def center_features(x, centers):
+    return [1.0, *(value - center for value, center in zip(x[1:], centers))]
+
+
+def forecast(cases, *, centered_unpenalized=False):
     supported = [case for case in cases if case["x"] is not None]
     alliances = sorted({case["alliance"] for case in supported})
     predictions = {}
@@ -202,12 +212,18 @@ def forecast(cases):
         return predictions, coefficients
     for alliance in alliances:
         training = [case for case in supported if case["alliance"] != alliance]
-        baseline = fit(training, 4)
-        extended = fit(training, 5)
+        if centered_unpenalized:
+            weights = block_weights(training)
+            centers = [dot(column, weights) for column in zip(*(case["x"][1:] for case in training))]
+            training = [dict(case, x=center_features(case["x"], centers)) for case in training]
+        baseline = fit(training, 4, penalize_intercept=not centered_unpenalized)
+        extended = fit(training, 5, penalize_intercept=not centered_unpenalized)
         coefficients[alliance] = extended[-1]
         for case in supported:
             if case["alliance"] == alliance:
                 x = case["x"]
+                if centered_unpenalized:
+                    x = center_features(x, centers)
                 predictions[case["row"]] = [sigmoid(dot(x[:4], baseline)), sigmoid(dot(x, extended))]
     return predictions, coefficients
 
@@ -296,16 +312,62 @@ def summary_and_cases(blocks, ingest):
     return summary, private
 
 
+def review_sensitivity(cases, omitted_block):
+    frozen_predictions = {case["row"]: case["prediction"] for case in cases
+                          if case["prediction"] is not None}
+    predictions, coefficients = forecast(cases, centered_unpenalized=True)
+    alliances = sorted(coefficients)
+    frozen_blocks = loss(cases, frozen_predictions)["blocks"]
+    frozen_by_alliance = {}
+    refit_omissions = {}
+    for alliance in alliances:
+        in_alliance = [case for case in cases if case["alliance"] == alliance]
+        scored_blocks = loss(in_alliance, frozen_predictions)["blocks"]
+        frozen_by_alliance[alliance] = {
+            "scored_blocks": len(scored_blocks),
+            "summed_gain": sum(base - extended for base, extended in scored_blocks.values()),
+        }
+        outside = [case for case in cases if case["alliance"] != alliance]
+        refit_omissions[alliance] = loss(
+            outside, forecast(outside, centered_unpenalized=True)[0]
+        )["gain"]
+    outside_rr = [case for case in cases if case["alliance"] != "RR"]
+    outside_block = [case for case in cases if case["block"] != omitted_block]
+    sensitivity = loss(cases, predictions)
+    return {
+        "analysis": "post hoc: training-centered features, unpenalized intercept",
+        "scored": len(predictions),
+        "brier": sensitivity["brier"],
+        "gain": sensitivity["gain"],
+        "coefficients": coefficients,
+        "alliance_omissions": refit_omissions,
+        "block_omission": loss(
+            outside_block, forecast(outside_block, centered_unpenalized=True)[0]
+        )["gain"],
+        "frozen_scored_blocks": len(frozen_blocks),
+        "frozen_summed_gain": sum(base - extended for base, extended in frozen_blocks.values()),
+        "frozen_by_alliance": frozen_by_alliance,
+        "frozen_gain_excluding_rr_without_refit": loss(outside_rr, frozen_predictions)["gain"],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workbook", type=Path)
-    parser.add_argument("--cases", type=Path, help="optional PRIVATE JSON output")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--cases", type=Path, help="optional PRIVATE JSON output")
+    output.add_argument("--review-sensitivity", action="store_true",
+                        help="show aggregate results for the post hoc review check")
     args = parser.parse_args()
     blocks, ingest = read_blocks(args.workbook)
     if len(blocks) != 18:
         print(f"Panel discrepancy: expected 18 reviewed long blocks, found {len(blocks)}.")
         raise SystemExit(1)
     summary, private = summary_and_cases(blocks, ingest)
+    if args.review_sensitivity:
+        print(json.dumps(review_sensitivity(private["opportunities"], private["omitted_block"]),
+                         indent=2))
+        return
     print(json.dumps(summary, indent=2))
     if args.cases is not None:
         args.cases.write_text(json.dumps(private, indent=2) + "\n", encoding="utf-8")

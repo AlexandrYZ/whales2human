@@ -16,7 +16,17 @@ The [S2526P workbook](../../SOURCES.md#s2526p-dolphin-pops) yielded the 18 long 
 | RR | 0 / 90 | 0 / 60 | 0.008882 | 0.006058 |
 | SB | 3 / 38 | 3 / 29 | 0.084479 | 0.086679 |
 
-The five separation coefficients were negative (−0.879 to −0.530). Dropping the block with six scored repeats left a gain of 0.001650. Across the alliance omissions, gains ranged from −0.000890 to +0.003945. The reversed result without RR shows that forecast gain depends on which alliances supply comparison opportunities. AC and SB also had worse scores under the extended model when predicted as the held-out alliance. The complete case list, including all repeats and abstentions, is generated locally.
+The five frozen separation coefficients were negative (−0.879 to −0.530). The [post hoc check](#post-hoc-check-of-the-intercept-penalty) below explains why their signs provide weak evidence. Dropping the block with six scored repeats left a gain of 0.001650. Across the alliance omissions, gains ranged from −0.000890 to +0.003945. The reversed result without RR shows that forecast gain depends on which alliances supply comparison opportunities. AC and SB also had worse scores under the extended model when predicted as the held-out alliance. The complete case list, including all repeats and abstentions, is generated locally.
+
+## Post hoc check of the intercept penalty
+
+The frozen fit penalized the intercept and used nonnegative, uncentered separation. With rare repeats, a negative separation coefficient can help supply the low average log odds while the penalty shrinks the intercept toward zero. In simulations using assumed bearings unrelated to repeats, the reviewer often found all five slopes to be negative. The review simulations used assumed bearing values and therefore do not estimate a false-positive rate for this workbook. [Review by @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3985#issuecomment-8123313211)
+
+We refit both models on the same opportunities and held-out alliances. In each fit we subtract the means of the non-intercept features in the training data, weighted equally across supported blocks and equally across supported transitions within a block. The held-out features use those same training means. The constant stays at 1 and its coefficient is exempt from the L2 penalty. Each slope keeps the frozen penalty of 0.01 times its square. A free intercept absorbs any constant shift of the predictors, so centering simply expresses that intercept at the weighted training means. We use the same procedure after each omission.
+
+On the same 163 forecasts, Brier was **0.045284** for the history model and **0.044585** with separation, a gain of **0.000699**. All five slopes remained negative (−0.615 to −0.161). These signs share training data across folds and provide little evidence by themselves. After omitting an alliance and refitting, gains were +0.000637 (AC), +0.000224 (KS), −0.000107 (PB), −0.002266 (RR) and +0.001822 (SB). Dropping the frozen six-repeat block and refitting left a gain of +0.000361. The same-panel sensitivity leaves the stability verdict inconclusive.
+
+The workbook confirms the reviewer's breakdown of the frozen result. AC, KS, PB, RR and SB contributed 1, 2, 2, 10 and 3 scored blocks respectively. RR had zero repeats in 90 observed transitions, including 60 scored transitions. It supplied 71% of the summed frozen block gains. The other eight blocks averaged +0.001424 with the original held-out forecasts. Refitting the frozen models after removing RR yielded −0.000890 because RR also ceased to contribute to the training data.
 
 ## Controlled omission of a mark
 
@@ -36,3 +46,11 @@ python -I -X utf8 experiments/recheck-dolphin-prefix-bearing-errors/check.py PAT
 The first command writes private row pointers, feature values, cases and omissions. Keep that output outside the public checkout. Both commands independently compute the summaries. With the optional case file, the second command also compares every outcome and feature alongside probabilities and losses, using a separate XML parser, angular midpoint calculation and optimizer.
 
 On 2026-12-26 the first cross-check found that the scorer omitted the zero count of unnamed marks from its output. The scorer now emits that count explicitly. The opportunities and scores were unchanged.
+
+Run the post hoc check with the same workbook.
+
+```text
+python -I -X utf8 experiments/recheck-dolphin-prefix-bearing-errors/score.py PATH_TO_WORKBOOK --review-sensitivity
+```
+
+This mode prints aggregate sensitivity results and the frozen gain breakdown. A separate local replay used the independent parser in `check.py` and an uncentered fit with a free intercept in SciPy. It matched all 163 forecasts, all five slopes, Brier scores and omission gains.
