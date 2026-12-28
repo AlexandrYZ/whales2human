@@ -103,6 +103,26 @@ def continuity(es, xs, accel):
     return speed, bound
 
 
+def isolated(track, times, events):
+    # All primary sources used here are either on an arrival segment or within 3.2 m of A.
+    # Absolute receiver coordinates < 25 m imply path lengths < 100 m even after reflection.
+    assert max(abs(x) for v in track.rows for row in v for x in row) < 25 * track.unit
+    assert max(map(abs, P)) + F(1, 2) < 25 and 3 * 54**2 < 100**2
+    local = {t for _, t in events}
+    rest = [(l, r) for l, r in times if not (l == r and l in local)]
+    assert len(rest) == 222
+    assert all(r + F(1, 10) < min(local) or l > max(local) + F(1, 10) for l, r in rest)
+    assert min(t - s for s, t in pairwise(sorted(local))) > F(1, 50)
+
+
+def complete(track, e, second, x):
+    end = e + F(1, 50)
+    # By the cutoff, even the longest (surface) path has arrived at each receiver.
+    for r, pad in [(track.at(end, 0), 0), (track.at(end, 1), 0), (P, F(1, 2))]:
+        assert distance(sp.image(track.point(e)), r)[1] + pad < C * (end - e)
+        assert distance(sp.image(emitter(x)), r)[1] + pad + WIDTH < C * (end - second[1])
+
+
 def build(data, prh, show=False):
     if not __debug__:
         raise RuntimeError("Run without -O")
@@ -122,6 +142,7 @@ def build(data, prh, show=False):
             events.append((p, t[0]))
     assert len(events) == 8 and len(times) == 230 and events[0][0] == pairs[139]
     assert sp.zeros(track, events[0][1], events[-1][1] + F(1, 10), 0)
+    isolated(track, times, events)
     assert track.dy - Y > 8
     xs = [F(x, 10**7) for x in X]
     accel = [F(m, 10**5) for m in M]
@@ -136,6 +157,7 @@ def build(data, prh, show=False):
         assert all(t[1] < q[0] for t, q in zip(direct, [a, b], strict=True))
         second = solve(a, b, x)
         assert e < second[0]
+        complete(track, e, second, x)
         es.append(second)
         sep.append(third(track, e, second, x))
         row = (ov.key(p), e, second, x, direct, (a, b))
@@ -157,6 +179,7 @@ def build(data, prh, show=False):
     assert full[0][0] >= track.first * track.h and full[-1][1] < (track.last + 1) * track.h
     v, a = continuity(es, xs, accel)
     if show:
+        print("all direct and single surface paths isolated in eight 20 ms windows")
         print("emissions 230 or 238, minimum gap in union ns", gap * 10**9 // 1)
         print("local separation >=", track.dy - Y, "m, alternative source depth m", Z)
         print("maximum second speed um/s", ceil(v * tr.MICRO), "acceleration um/s2", ceil(a * tr.MICRO))

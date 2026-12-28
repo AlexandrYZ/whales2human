@@ -7,6 +7,7 @@ first only, 6 ms later, transverse distance from plane > 6 m
 2187.3 delay ns 5227012 5227013 A,B late after early ns 9071156 9132965 third channel lead ns 2907963
 2187.4 delay ns 5168663 5168664 A,B late after early ns 8974273 9057207 third channel lead ns 2924112
 2187.5 delay ns 5069285 5069286 A,B late after early ns 8815760 8912044 third channel lead ns 2953152
+all direct and single surface paths isolated in eight 20 ms windows
 emissions 230 or 238, minimum gap in union ns 5069285
 local separation >= 238/29 m, alternative source depth m 2
 maximum second speed um/s 554486 acceleration um/s2 1385235
