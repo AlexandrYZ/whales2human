@@ -76,6 +76,7 @@ No step for it here. The microphones stand 1 to 2 m above the sea floor, so its 
 
 ## Limits of the judge
 
-- It knows for 36 of 100 clicks on our list whether they came straight or were an echo. The other 64 have no vote. Version 3 takes 5.0 of 100 of them, and nobody can say whether that is right.
+- It knows for 36 of 100 clicks on our list whether they came straight (39,710 of 156,420) or were an echo (16,204). The other 100,506 have no vote. Version 3 takes 4,986 of them, 5.0 of 100, and nobody can say whether that is right. So "straight clicks lost" in all tables here means those known as straight. If every unknown click that went had been straight, and every unknown one that stayed an echo, 11.7 of 100 would be lost.
+- It cannot judge 117 of the 1,158 lines at Blake, Savannah and Wilmington, and 381 at the delay 100 ms later. The table of places counts the others ([sets.txt](sets.txt)).
 - It follows whales partly by the echoes that it finds, so a whale without echoes is harder for it, too.
 - After all four microphones were cleaned it followed 107 whales instead of 97. That can be more whales, or the same ones in more pieces. We draw nothing from it.
