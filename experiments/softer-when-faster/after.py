@@ -1,11 +1,9 @@
 """Looks after the count, none of them planned
 
-    python3 after.py height               does the slope hang on how high above the horizon a whale is heard, and is that the place or the angle?
+    python3 after.py height               does the slope hang on how high above the horizon a whale is heard, and on how deep it is (tools/whale-minutes.md)?
     python3 after.py size                 how much of the ups and downs of the level goes with pace
     python3 after.py pull CLICKS          take every second click away from half of the half minutes: soft ones drop out. How much slope does that alone make?"""
 
-import glob
-import pathlib
 import sys
 
 import numpy as np
@@ -22,24 +20,15 @@ def every():
 
 def height():
     rng = np.random.default_rng(1)
-    k = S.tracks(S.counted(every())).merge(S.whales()[[*KEY, "height", "pulses", "interval"]], on=KEY)
+    k = S.tracks(S.counted(every())).merge(S.whales()[[*KEY, "height", "depth"]], on=KEY)
     for a, b in ((-90, -2), (-2, 2), (2, 5), (5, 10), (10, 20), (20, 40), (40, 90)):
         S.tell(f"heard from {a} to {b} degrees", k[(k.height > a) & (k.height <= b)], rng)
-    low, high = k[k.height.abs() <= S.LEVEL], k[k.height > S.LEVEL]
-    print("tracks above 10 degrees by place:", high.recorder.str[:2].value_counts().to_dict())
-    for place in ("BL", "VA", "SA"):
-        S.tell(f"{S.PLACE[place]}, within 10 degrees", low[low.recorder.str[:2] == place], rng)
-        S.tell(f"{S.PLACE[place]}, above", high[high.recorder.str[:2] == place], rng)
-    m = pd.concat([pd.read_csv(f).assign(recorder=pathlib.Path(f).name[:-7]) for f in sorted(glob.glob(str(S.HERE.parent / "whale-minutes/minutes/*.csv.gz")))])
-    m = m[m.height.notna()].groupby(KEY).height.agg(["max", "min"]).reset_index()
-    for name, x in (("within 10 degrees", low), ("above", high)):
-        S.tell(f"{name}, height the same within 1.5 degrees in all minutes", x.merge(m[m["max"] - m["min"] < 1.5][KEY], on=KEY), rng)
-    for name, x, y in (("all places", low, high), ("Blake Escarpment alone", *(q[q.recorder.str[:2] == "BL"] for q in (low, high)))):
-        week = np.unique(np.concatenate([S.weeks(x), S.weeks(y)]))
-        i = rng.integers(len(week), size=(10000, len(week)))
-        d = [q.groupby(S.weeks(q))[["xy", "xx"]].sum().reindex(week, fill_value=0).to_numpy()[i].sum(1) for q in (x, y)]
-        d = d[0][:, 0] / d[0][:, 1] - d[1][:, 0] / d[1][:, 1]
-        print(f"  within 10 degrees less above, {name}: {S.slope(x, rng)[0] - S.slope(y, rng)[0]:+.2f} dB ({np.percentile(d, 2.5):+.2f} to {np.percentile(d, 97.5):+.2f})")
+    for place, q in (("all places", k), ("Blake Escarpment", k[k.recorder.str[:2] == "BL"])):
+        for name, x in (("within 10 degrees", q[q.height.abs() <= S.LEVEL]), ("higher", q[q.height > S.LEVEL])):
+            S.tell(f"{place}, {name}", x, rng)
+            S.tell(f"{place}, {name}, 200 m deep or more", x[x.depth >= 200], rng)
+            S.tell(f"{place}, {name}, shallower", x[x.depth < 200], rng)
+            S.tell(f"{place}, {name}, depth unknown", x[x.depth.isna()], rng)
 
 
 def size():

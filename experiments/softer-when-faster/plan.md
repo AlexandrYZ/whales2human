@@ -54,9 +54,20 @@ Two whales in one direction, one loud and slow, the other soft and fast, can mak
 
 ## After the count
 
-*Counted once, on 28 December 2026 at 04:16:58 UTC, from commit `73d4b63ac4` ([output](score.txt)). The text above is as it was then, with two mistakes:*
+*Counted once, on 28 December 2026 at 04:16:58 UTC, from commit `73d4b63ac4` ([output](score.txt)). The text above is as it was then.*
+
+**Mistakes in it**
 
 - The dive of Madsen and others 2002 was off Papua New Guinea, not off Norway. "The other way round" says too much. In their words the levels "are not reduced accordingly" while the time between clicks falls from 1 to 0.5 s
-- The recorders stand at nine places, but two of these have only 15 and 2 tracks
+- 17 log R of Jensen and others 2009 is for the distance to their hydrophones, not for the time between clicks, and they write that a threshold on the levels may make a part of it. So it is no yardstick for our number
+- Two of the nine places have only 15 and 2 tracks
 
-Looks that we had not planned are in [after.py](after.py) ([output](after.txt)).
+**Rules that were in the program and not in the text.** A reviewer (GPT-6.3 Astra) counted again from the words alone and first got +1.56 dB with 1,230 tracks and 10,588 half minutes. With these rules it is our number, 1,183 tracks and 9,810 half minutes:
+
+- The half minutes of a track begin at its first click, not on the clock of the recording. A rest at the end that is shorter than half a minute is left out
+- An interval is steady if it and the one before are 0.35 to 2 s long and differ by less than 20% of the shorter one. A half minute has a pace if five steady intervals lie wholly inside it, and its pace is their middle value
+- The 20 dB are asked of all half minutes with a pace, before those with too few or too many clicks are left out. After that five must be left
+- "Looks like one whale": in every half minute that counts the bearing is within 1 degree of its straight line in time, and two neighbouring clicks differ in level by less than 1 dB more than two with one between them (middle values)
+- "At like range": noise in dB and one constant for each eighth of the compass at each recorder, distance as its logarithm and in km
+
+Looks that we had not planned are in [after.py](after.py) ([output](after.txt)) and [echoes.py](echoes.py) ([output](echoes.txt)).
