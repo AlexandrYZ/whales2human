@@ -11,7 +11,7 @@ other 25 files at 0.5° would still leave room for a useful gain from pace.
 28 December 2026 · @ormeilu with OpenAI Codex · exploratory audit of
 [T-3747](../../theories/current/flank-yaw.md) on the same recordings.
 [Plan](plan.md) in 3340588bed, [follow-up](plan.md#28-december-after-the-first-run)
-in 18822d8013. [Movement and hunting](../../theories/current/listener-summary.md).
+in 18822d8013. Both calculations preceded the draft [#4351](https://github.com/DenisSergeevitch/whales2human/pull/4351). [Movement and hunting](../../theories/current/listener-summary.md).
 
 ## What would the references have to measure?
 

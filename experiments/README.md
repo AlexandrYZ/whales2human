@@ -10041,6 +10041,11 @@ python3.12 -I experiments/flank-pace/elevation_check.py
 
 Expect 160 scored, with gains +0.03803891 and +0.00160944 over movement. Both [planned decisions](flank-pace/elevation.txt) are inconclusive. The [full recount](flank-pace/elevation-check.txt) also checks individual detections and gives 76 cases measurable in both time directions.
 
+## Can a steady third track bound recorder drift?
+
+[T-3747](../theories/current/flank-yaw.md) · [Plan](flank-reference/plan.md) · [Reference coverage and ship check](flank-reference/README.md).
+Run `python3 -I experiments/flank-reference/audit.py --cases` and `python3 -I experiments/flank-reference/check.py` from the root with Python 3.11+. Expect 19 of 85 cases in eight files and nine counterexamples among 20 ship pairs. No downloads.
+
 ## Deleting clicks on two tags
 
 [T-2458](../theories/failed/paired-deletions.md) · [Plan and follow-up](paired-deletions-plan.md). Save the unchanged 417,146,705-byte `clall.txt` from Related Files in the [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) in an external directory `$D`. The program checks SHA-256. Tested with Python 3.12.10 and NumPy 2.5.1. No manual annotations or code from another PR needed.
