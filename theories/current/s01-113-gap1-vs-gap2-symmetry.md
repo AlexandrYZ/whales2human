@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-Within `1+1+3` codas (`nClicks == 5`) in reused `S01`, does `ln(ICI2 / ICI1)` differ systematically from zero across recording dates? Across `60` qualifying dates (`3553` `1+1+3` codas), `P1` is **`-0.0216`** (`16/60` positive dates, `p = 0.0003`, 95% CI `[-0.0319, -0.0115]`). Guards: `G1` `-0.0203` (`U=41`, `p=0.0007`), `G2` `-0.0225` (`U=11`, `p=0.0068`), `G3` `-0.0216` (`U=60`, `p=0.0004`), `G4` `-0.0216` (`U=60`, `p=0.0003`). Outcome: **`Exploratory`**.
+Within `1+1+3` codas (`nClicks == 5`) in reused `S01`, does `ln(ICI2 / ICI1)` differ systematically from zero across recording dates? Across `56` qualifying calendar dates (`3553` items), `P1` is **`-0.0215`** (`15/56` positive, `p = 0.0003`, 95% CI `[-0.0321, -0.0107]`). Guards: `G1` `-0.0199` (`U=37`, `p=0.0018`), `G2` `-0.0225` (`U=11`, `p=0.0068`), `G3` `-0.0215` (`U=56`, `p=0.0002`), `G4` `-0.0215` (`U=56`, `p=0.0004`). Outcome: **`EXPLORATORY_SIGNAL`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units | Codas | `mean_stat` | `p_val` | Pos units | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (All `1+1+3` codas with 4 positive ICIs (`>= 6` codas/date).) | 60 | 3553 | `-0.0216` | `0.0003` | `16/60` | `[-0.0319, -0.0115]` |
-| **`G1`** (High-sample dates only (`>= 15` codas/date).) | 41 | 3368 | `-0.0203` | `0.0007` | `9/41` | `[-0.0309, -0.0097]` |
+| **`P1`** (All `1+1+3` codas with 4 positive ICIs (`>= 6` codas/date).) | 56 | 3553 | `-0.0215` | `0.0003` | `15/56` | `[-0.0321, -0.0107]` |
+| **`G1`** (High-sample dates only (`>= 15` codas/date).) | 37 | 3368 | `-0.0199` | `0.0018` | `8/37` | `[-0.0309, -0.0081]` |
 | **`G2`** (Clustered by social `Unit` (excluding empty/`UNK`).) | 11 | 3589 | `-0.0225` | `0.0068` | `1/11` | `[-0.0331, -0.0106]` |
-| **`G3`** (Trimmed duration `0.5 <= Duration <= 2.0` s (`>= 6` codas/date).) | 60 | 3553 | `-0.0216` | `0.0004` | `16/60` | `[-0.0319, -0.0110]` |
-| **`G4`** (Known social units only (`Unit` non-empty and `!= 'UNK'`, by date).) | 60 | 3553 | `-0.0216` | `0.0003` | `16/60` | `[-0.0318, -0.0111]` |
+| **`G3`** (Trimmed duration `0.5 <= Duration <= 2.0` s (`>= 6` codas/date).) | 56 | 3553 | `-0.0215` | `0.0002` | `15/56` | `[-0.0323, -0.0109]` |
+| **`G4`** (Known social units only (`Unit` non-empty and `!= 'UNK'`, by date).) | 56 | 3553 | `-0.0215` | `0.0004` | `15/56` | `[-0.0322, -0.0110]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Social-unit dialect differences (`Unit` clustering in `G2`) or automated coda-type classification boundaries.
 - **Next decisive test:** Compare `ln(ICI2 / ICI1)` across independent eastern Caribbean deployments outside `S01`.
+
+
+
+**Date normalization & duplicate-view check:** Normalizing `/` and `-` date separators consolidates `60` raw date strings into `56` calendar dates (`3553` codas, `P1 = -0.02149`, `p = 0.0003`). The negative exploratory direction also persists after dropping linked dual-tag views in `tools/coda-pairs.csv`.
 
 ## Reproduction
 

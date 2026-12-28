@@ -60,7 +60,7 @@ def load_s01(data_dir: Path) -> list[dict]:
             if dur is None or dur <= 0:
                 continue
             rows.append({
-                "date": (r.get("Date") or "").strip(),
+                "date": (r.get("Date") or "").strip().replace("-", "/"),
                 "unit": (r.get("Unit") or "").strip(),
                 "dur": dur,
                 "icis": icis,
