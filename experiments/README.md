@@ -50917,6 +50917,10 @@ python3 callers.py near $M calls.csv $TWO,BLE2018-508 near.csv
 python3 figure.py                                                   # places.svg
 ```
 
+## T-4105 How many hunts does a louder sea hide
+
+[Page](../theories/current/louder-sea.md). `python3 louder-sea/check.py` counts every number of its tables from [all.csv](louder-sea/all.csv), [minutes.csv](louder-sea/minutes.csv) and [singles.csv](louder-sea/singles.csv), without the internet (numpy, a second, [output](louder-sea/check.txt)). [fade.py](louder-sea/fade.py) makes fainter copies of anybody's recordings (numpy, soundfile), `python3 louder-sea/fade.py check` tries it on made-up sound.
+
 ## T-3356 Bearings of whales and the tide at the entrance to the Gulf of Maine
 
 [Plan](tide-north/plan.md) · [program](tide-north/tide_north.py) · recorded [made-up causes](tide-north/plant.txt), [north from ships](tide-north/north.txt), [score](tide-north/score.txt), [first outputs, with the wrong axes](tide-north/first-outputs.txt), [north of the third recorder](tide-north/north-2022.txt), [all three](tide-north/all-three.txt), [after the score](tide-north/after.txt), [other recorders](tide-north/elsewhere.txt) · [result](../discoveries/whales-with-the-tide.md).
