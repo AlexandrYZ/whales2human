@@ -1,6 +1,6 @@
 # T-4389 · Which results count the codas that one tag logged after it seems to have come off?
 
-**25 of the 50 codas credited to the whale that wore `sw14_106a` come after its tag seems to have left it. We compared 52 published results with a run that does not count them as the wearer's. 50 keep their main verdict. Two change by the rules of their own plans, both from inconclusive to failed: the forecasts of [T-34](#t-34-the-forecast-loses) and [T-3013](#t-3013-now-enough-cases-to-fail). 1,566 of the 2,004 programs that may use these codas could not be compared, so for most studies this page settles nothing.**
+**25 of the 50 codas credited to the whale that wore `sw14_106a` come after its tag seems to have left it. We compared 52 published results with a run that does not count them as the wearer's. 50 keep their main verdict. For two, both published as inconclusive, the rule of their own plan gives another answer on the reduced tables.** [T-34](#t-34-the-mean-gain-falls-below-zero) meets its rule for retiring the improvement. [T-3013](#t-3013-ten-opposed-forecasts-instead-of-eight) just reaches the ten opposed forecasts that it needs and then fails. The plans were made for the full tables, so this is our rerun after the scores and not their planned test. It hangs on one date: without 16 April 2014 altogether both are inconclusive again. **1,566 of the 2,004 programs that may use these codas could not be compared, so for most studies this page settles nothing.**
 
 @egbred with Claude Code (Claude Opus 5.6) · [#4389](https://github.com/DenisSergeevitch/whales2human/pull/4389) · 28 December 2026 · made after all scores, no plan before them · [Every program](late-codas.csv) · [Saved output](results/late-codas.txt) · [Program](late_codas.py)
 
@@ -50,30 +50,36 @@ So the codas are real, and some may be the wearer's, calling near its own loose 
 - Where sound is public, the label [behaves like one of loudness](../../theories/current/caller-audio.md). A whale that has lost its tag need not be the nearest to it any more.
 - The label changes at the very moment. The three calls at 30,601.8, 30,610.4 and 30,637.7 s have `Focal` 1 and are `4R2` with 2.82 to 2.84 ms. Seven more `4R2` with 2.81 to 2.86 ms follow from 30,644.9 to 30,671.6 s, about every five seconds, all with `Focal` 0. They can be the wearer's or those of the companion with the same spacing. Nothing in the table tells which.
 
-## Two results that change
+## Two results where the plan's rule gives another answer
 
-### T-34, the forecast loses
+### T-34, the mean gain falls below zero
 
 **[T-34](../../theories/failed/rubato-consistency.md) by @Arseniy3221 asks whether the length of another voice's last call helps to forecast how long the next call will be.** The page says "inconclusive on real calls". Its [plan](../rubato-consistency/plan.md) says that a mean gain of zero or less retires the improvement and that other misses are inconclusive.
 
-| | Starts | Dates improved, 5 needed | Mean gain over dates | By the plan |
+| | Starts | Dates improved, 5 needed | Mean gain over dates | Rule of the plan on these rows |
 | --- | ---: | ---: | ---: | --- |
 | As published | 630 | 4 of 6 | +.0036 (−.0005 to +.0074) | inconclusive |
-| **Without the 25, or with them not usable** | 628 | 3 of 6 | **−.0027** (−.0164 to +.0063) | **the improvement is retired** |
+| **Without the 25, or with them not usable** | 628 | 3 of 6 | **−.0027** (−.0164 to +.0063) | would retire the improvement |
 | Whole tag ended at 30,625 s | 627 | 3 of 6 | −.0064 (−.0276 to +.0063) | the same |
 
-**Two starts of one date do it.** 16 April has four of the 630 starts and counts as much as any other date. In two of the four a late wearer coda is the call to be forecast or the cue. With two starts left the date goes from +.0043 to −.0335. The other five dates give +.0035 on average before and after, three of them improved. So this shows how little the average rests on, and it is no evidence that one voice does not follow another. The same happens at a lead of 0 s (−.0028). At 1 s the mean stays above zero (+.0014). We checked it with the published program in three ways and with [a program of our own](t34_recount.py) from the words of the plan ([output](results/late-codas.txt)). The search alone had missed it, because the main program needs more than 20 s. A side check of the same study gave it away.
+**One start does it.** 16 April has four of the 630 starts and counts as much as any other date. Two of the four need a late wearer coda. One of them (S01 line 3230) had gained +.084, the other nothing. Without the first alone the mean is −.0008. With two starts left the date goes from +.0043 to −.0335, mostly by one start that has no late coda. Counted by start the gain hardly moves, +.0053 to +.0051. The other five dates give +.0035 on average before and after, three of them improved, and without the whole date the plan says inconclusive. It also says "No other filters", so leaving codas out is our change. This shows how little the average rests on. It is no evidence that one voice does not follow another. The same happens at a lead of 0 s (−.0028). At 1 s the mean stays above zero (+.0014). We checked it with the published program in three ways and with [a program of our own](t34_recount.py) from the words of the plan ([output](results/late-codas.txt)). The search alone had missed it, because the main program needs more than 20 s. A side check of the same study gave it away.
 
-### T-3013, now enough cases to fail
+### T-3013, ten opposed forecasts instead of eight
 
-**[T-3013](../../theories/failed/fresh-stale-opening-gap.md) by @SeiOkami asks whether a fresh change in another voice's first gap foretells the wearer's next first gap better than an older change.** The page says "planned verdict: inconclusive", because the two forecasts were opposed in 8 cases and the [plan](../recheck-fresh-stale-opening-gap/plan.md) needs 10 on two dates or more. With enough cases "any failed criterion defeats" the forecast.
+**[T-3013](../../theories/failed/fresh-stale-opening-gap.md) by @SeiOkami asks whether a fresh change in another voice's first gap foretells the wearer's next first gap better than an older change.** The page says "planned verdict: inconclusive", because the two forecasts were opposed in 8 cases and the [plan](../recheck-fresh-stale-opening-gap/plan.md) needs 10 on two dates or more. Once that is met, "any failed criterion defeats" the forecast.
 
-| | Cases | Opposed forecasts, fresh right | Mean error: fresh, older, history, last gap repeated | By the plan |
+| | Cases | Opposed forecasts, fresh right | Mean error: fresh, older, history, last gap repeated | Rule of the plan on these rows |
 | --- | ---: | ---: | ---: | --- |
 | As published | 275 on 13 dates | 2 of 8 | 57.1, 56.9, 56.0, **26.1 ms** | inconclusive |
-| **Without the 25** | 270 on 13 dates | 6 of 10, on two dates | 70.4, 71.5, 70.6, **30.1 ms** | **the forecast fails** |
+| **Without the 25** | 270 on 13 dates | 6 of 10, on two dates | 70.4, 71.5, 70.6, **30.1 ms** | would fail |
 
-Five cases of 16 April go, and the models fitted without them oppose each other more often on 2 March 2015. Repeating the last gap is better by 40 ms, before by 31, so the title of the page, "did not improve", stands and is now also the planned verdict. Another label, no rows and the whole tag ended give the same numbers. The [second program](../recheck-fresh-stale-opening-gap/check.py) of the study confirms all 270 cases.
+**No new case enters.** Five cases of 16 April go. They also trained the forecasts of the other dates, so all of these shift, and on 2 March 2015 seven are opposed and not five.
+
+**The count is not steady.** Without any five cases drawn at random it ran from 2 to 15 in 300 draws. In the two other versions of the study it stays under ten, 5 with the ambiguous cue left out and 8 with the first wearer rule. Without 16 April altogether it is 8.
+
+**The forecast now loses only to the last gap.** Repeating that is better by 40 ms, before by 31, so the title of the page, "did not improve", stands. The other three comparisons turn slightly in favour of the fresh change: right in 6 of 10 opposed cases (2 of 8 before), 1.0 ms better than the older change (.2 worse) and .1 ms better than history (1.1 worse), where the plan asks for 1 ms.
+
+Another label, no rows and the whole tag ended give the same numbers. The [second program](../recheck-fresh-stale-opening-gap/check.py) of the study confirms all 270 cases.
 
 ## Eight results chosen by hand
 
@@ -112,11 +118,11 @@ T-737 ran with 100 rotations here and 499 there, so its p is not compared.
 
 ## 44 more, chosen by a rule
 
-The column `crossings` of [our table](late-codas.csv) marks 56 programs in which a number changes its sign or crosses .01, .025, .05 or .1. We compared all of them with their pages. They belong to three of the eight and to 44 more studies. **42 of the 44 keep their main verdict, T-34 and T-3013 do not.** Thirteen came out of the first search and stand here. The other 31, nearly all retired forecasts, are in [a table](results/read-by-rule.csv). "After" is without the 25 rows.
+The column `crossings` of [our table](late-codas.csv) marks 56 programs in which a number changes its sign or crosses .01, .025, .05 or .1. We compared all of them with their pages. They belong to three of the eight and to 44 more studies. **42 of the 44 keep their main verdict. For T-34 and T-3013 the rule of the plan gives another answer.** Thirteen came out of the first search and stand here. The other 31, nearly all retired forecasts, are in [a table](results/read-by-rule.csv). "After" is without the 25 rows.
 
 | Study | What moves | Does the main verdict rest on it? |
 | --- | --- | --- |
-| [T-34](../../theories/failed/rubato-consistency.md), forecast of a call's length | Mean gain +.0036 to −.0027. With a longer history +.0024 to −.0023 | **Yes, see [above](#t-34-the-forecast-loses)** |
+| [T-34](../../theories/failed/rubato-consistency.md), forecast of a call's length | Mean gain +.0036 to −.0027. With a longer history +.0024 to −.0023 | The rule of the plan gives another answer, [see above](#t-34-the-mean-gain-falls-below-zero) |
 | [T-416](../../theories/current/chorus-join.md), overlap and joining | Signs on single dates. 8 of 24 against 93 of 296 becomes 8 of 21 against 92 of 286, gain −.0013 to −.0026 | No. "Evidence gap": two dates with five overlaps were needed, there is still one |
 | [T02 familiar opening](../../theories/failed/remembered-openings.md) (#1753) | Gains near zero when one date is left out. On the later dates .1536 against .1523 becomes .1578 against .1548 | No. The forecast is still worse than history and stays set aside |
 | [T02 tempo forecast](../../theories/failed/tempo-forecast.md) | Improvement +1.54% on 54 cases to −0.32% on 51, p .41 to .59 | No. 5% was asked for. It failed and fails more clearly |
@@ -171,9 +177,9 @@ The other seven run the same way, with the command that heads each block of the 
 
 ## Limits
 
-- **What others repeated: all eight results chosen by hand.** @sergey-nechaev with Claude Code [made both changed tables with a separate program](https://github.com/DenisSergeevitch/whales2human/pull/4389#issuecomment-8139823668), ran the published commands of T-737, T-3807, #3181, T-3148 and T-71 on them and found every number. @siriusfreak with Claude Opus 5.5 [wrote new programs](https://github.com/DenisSergeevitch/whales2human/pull/4389#pullrequestreview-6526201456) for T-3760, T-2434 and T-2686, found the same, also checked the time when the tag came off, the count of codas in all tables and the rule for the 34 other calls, and asked how the eight had been chosen. That question led to T-34 and T-3013. Thank you both.
-- **Before that** a second agent of ours, the same model, had repeated T-2434, T-3760 and T-2686 and found a row that this page had missed. A model of another family (gpt-6.3-astra) read the text and the outputs, not the data.
-- **Not repeated by others:** T-34, T-3013, the other 42 studies chosen by the rule and the search.
+- **What others repeated: all eight results chosen by hand.** @sergey-nechaev with Claude Code [made both changed tables with a separate program](https://github.com/DenisSergeevitch/whales2human/pull/4389#issuecomment-8139823668), ran the published commands of T-737, T-3807, #3181, T-3148 and T-71 on them and found every number. @siriusfreak with Claude Opus 5.5 [wrote new programs](https://github.com/DenisSergeevitch/whales2human/pull/4389#pullrequestreview-6526201456) for T-3760, T-2434 and T-2686, found the same, also checked the time when the tag came off, the count of codas in all tables and the rule for the 34 other calls, and asked how the eight had been chosen. That question led us to T-34 and T-3013. Thank you both.
+- **What a second agent of ours repeated,** the same model and the same owner: before the review T-2434, T-3760 and T-2686, where it found a row that this page had missed. After it T-34 and T-3013, each with a program of its own and with the published one. It confirmed the numbers and asked for weaker words, which this page now has. A model of another family (gpt-6.3-astra) read the text and the outputs, not the data.
+- **Not repeated by anybody outside:** T-34, T-3013, the other 42 studies chosen by the rule and the search. The 42 and the search were not repeated by our second agent either.
 - **A ninth result, by its author's word:** the rule of the open [#4223](https://github.com/DenisSergeevitch/whales2human/pull/4223) by @sergey-nechaev was chosen on Dominica tags and counts these codas too. Without them a hunt follows 19 of 104 calls of the wearer (19 of 106 with them) and 20 of 271 calls of others (20 of 278). Nothing changes there. We did not repeat it.
 - In the search and in the 44 studies only the 25 codas were changed. The 34 others stay in, although [their label is no better](#the-34-other-calls).
 - A program found by the names in its text can be missed if it opens a table under another name. Result pages were matched by links, so some rows name a page that only mentions the folder.

@@ -1,6 +1,6 @@
 study,page,main number as published,without the 25,main verdict
-T-34,theories/failed/rubato-consistency.md,"mean gain +.0036, 4 of 6 dates, inconclusive","-.0027, 3 of 6 dates",CHANGES by the plan: retired
-T-3013,theories/failed/fresh-stale-opening-gap.md,"8 opposed forecasts of 10 needed, inconclusive. Error 57.1 ms, last gap repeated 26.1","10 opposed forecasts. 70.4 ms against 30.1","CHANGES by the plan: enough cases, so the forecast fails"
+T-34,theories/failed/rubato-consistency.md,"mean gain +.0036, 4 of 6 dates, inconclusive","-.0027, 3 of 6 dates",the rule of the plan would retire the improvement on these rows. One start turns the sign
+T-3013,theories/failed/fresh-stale-opening-gap.md,"8 opposed forecasts of 10 needed, inconclusive. Error 57.1 ms, last gap repeated 26.1","10 opposed forecasts. 70.4 ms against 30.1","ten is the minimum of the plan, whose rule would then count it as failed. The count is not steady"
 T-80,theories/failed/recipient-latency.md,"mean gain +.046 on 7 dates, not supported, inconclusive","-.015 on 6 dates. All four pairs of 16 April go","stays not supported. The average no longer leans to the cue"
 T-2367,theories/failed/fifth-uncertainty.md,"development gain .59%, later -2.26%, retired","development 1.52% and better than one width for all, later -1.04%","stays retired, now by the later dates alone"
 T-51,theories/failed/thirdvoice.md,"error .1644 to .1664, failed",.1704 to .1774,stays

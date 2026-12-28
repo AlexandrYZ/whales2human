@@ -1,4 +1,4 @@
-Results without the 25 codas: the two that change and the eight chosen by hand. whole: the published tables. other: the 25 rows belong to another whale and keep their place. without: the rows are missing. tag ended: all 59 rows from 30,625 s on are missing.
+Results without the 25 codas: T-34, T-3013 and the eight chosen by hand. whole: the published tables. other: the 25 rows belong to another whale and keep their place. without: the rows are missing. tag ended: all 59 rows from 30,625 s on are missing.
 
 == experiments/rubato-consistency/run.py S01 (T-34), lead 0.3 s, then the last line for 0.0 and 1.0 s
 -- whole
