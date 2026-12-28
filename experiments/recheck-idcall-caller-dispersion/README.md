@@ -50,3 +50,17 @@ The result applies to linked archival labels among the same reused observations.
 The later [repeat audit #3340](https://github.com/DenisSergeevitch/whales2human/pull/3340) supplied a second screen for the S19 Balearic calibration. Its [pinned S28M repeat table](https://github.com/sergey-nechaev/whales2human/blob/6ad2683c59afe8c18911ef6a83d16c36650ad932/experiments/mediterranean-repeats/repeats.csv) identifies second occurrences to remove. For a replay, load the byte-pinned S19 v2 input with `csv_records`, keep only rows where `recloc` is `BAL`, and use the original `DAYS["BAL"]` date set as the sole entry in `DAYS`. Call `wide_controls` on these rows, then call it again after removing BAL rows whose numeric `codanum` occurs as a second member in the repeat table. Keep the original date, validation, exact-vector deduplication and assay settings. Each call starts the original random seed. The BAL-only replay uses a different random stream from the original combined replay, which also shuffled Watkins cells between BAL iterations.
 
 There were 25 matching BAL rows, all on admitted calibration dates. The extra screen removed six eligible calls (1,449 to 1,443), with 25 cells on 13 dates in both versions. Across 200 draws, the null mean moved from 50.64% to 50.32% and the planted mean from 72.59% to 73.09%. The number of draws at or above 60% went from 36 to 35 under the null and from 184 to 188 under the plant. Both versions satisfy the assay's calibration benchmark. This additional screen concerns the BAL synthetic control.
+
+## Post-score caller order
+
+Following [the review](https://github.com/DenisSergeevitch/whales2human/pull/3999#issuecomment-8123279910), we compared caller order on each date with the frozen median-distance vote. For order we use the mean of all pairwise L1 distances between normalized gap vectors within each caller-date cell. The same caller is wider on both dates in 12 of 16 pairs.
+
+| Frozen vote | Same order | Opposite order |
+| --- | ---: | ---: |
+| Win | 7 | 0 |
+| Tie | 5 | 3 |
+| Loss | 0 | 1 |
+
+The eight ties include five agreements and three disagreements in order. The median-distance matching cost ties when the intervals between the two caller dispersion values on each date do not overlap. Flipping the two caller labels together for each date across all pairs gives 168 of 2,048 assignments with at least 12 same-order pairs (one-sided p = 0.0820). This post-score check is descriptive and leaves the frozen vote unchanged. Holding the longest-gap position fixed retains seven pairs.
+
+Replay with `python -I experiments/recheck-idcall-caller-dispersion/order.py idcall.csv historical-codas.csv linked-cases.json`. It uses the same private crosswalk and source inputs as the replay above.
