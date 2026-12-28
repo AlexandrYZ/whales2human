@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-Within 4-click clean, deduplicated Mediterranean codas (`nclicks == 4`, 3 positive ICIs) in reused `S782M`, does `ln(ICI2 / ICI1)` differ systematically from zero across dates, survey years (`G2`), and independently in both the Balearic (`BAL`, `G3`) and Hellenic (`HEL`, `G4`) sub-basins? Across `78` qualifying dates (`3182` codas), `P1` is **`0.0405`** (`47/78` positive dates, `p = 0.0024`, 95% CI `[0.0156, 0.0655]`). Guards: `G1` `0.0389` (`U=60`, `p=0.0042`), `G2` (`year`) `0.0196` (`U=15`, `p=0.3162`), `G3` (`BAL`) `-0.0298` (`U=40`, `p=0.0165`), `G4` (`HEL`) `0.1137` (`U=40`, `p=0.0001`). Outcome: **`NOT_SUPPORTED`**.
+Within 4-click clean, deduplicated Mediterranean codas (`nclicks == 4`, 3 positive ICIs) in reused `S782M`, does `ln(ICI2 / ICI1)` differ systematically from zero across dates, survey years (`G2`), and independently in both the Balearic (`BAL`, `G3`) and Hellenic (`HEL`, `G4`) sub-basins? Across `78` qualifying units (`3181` items), `P1` is **`0.0405`** (`47/78` positive, `p = 0.0024`, 95% CI `[0.0156, 0.0656]`). Guards: `G1` `0.0389` (`U=60`, `p=0.0041`), `G2` `0.0196` (`U=15`, `p=0.3160`), `G3` `-0.0298` (`U=40`, `p=0.0165`), `G4` `0.1137` (`U=40`, `p=0.0001`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units | Codas | `mean_stat` | `p_val` | Pos units | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (All clean, `T-3340`-deduplicated `S782M` codas, by `date` (`>= 6` codas/date).) | 78 | 3182 | `0.0405` | `0.0024` | `47/78` | `[0.0156, 0.0655]` |
-| **`G1`** (High-sample dates (`>= 15` codas/date).) | 60 | 2999 | `0.0389` | `0.0042` | `36/60` | `[0.0138, 0.0630]` |
-| **`G2`** (Clustered by survey `year` (mean of per-date stats per `year`).) | 15 | 3182 | `0.0196` | `0.3162` | `9/15` | `[-0.0172, 0.0566]` |
+| **`P1`** (All clean, `T-3340`-deduplicated `S782M` codas, by `date` (`>= 6` codas/date).) | 78 | 3181 | `0.0405` | `0.0024` | `47/78` | `[0.0156, 0.0656]` |
+| **`G1`** (High-sample dates (`>= 15` codas/date).) | 60 | 2998 | `0.0389` | `0.0041` | `36/60` | `[0.0138, 0.0630]` |
+| **`G2`** (Clustered by survey `year` (mean of per-date stats per `year`).) | 15 | 3181 | `0.0196` | `0.3160` | `9/15` | `[-0.0172, 0.0566]` |
 | **`G3`** (Balearic sub-basin only (`loc == 'BAL'`), by `date` (`>= 6` codas/date).) | 40 | 1971 | `-0.0298` | `0.0165` | `15/40` | `[-0.0568, -0.0073]` |
-| **`G4`** (Hellenic sub-basin only (`loc == 'HEL'`), by `date` (`>= 6` codas/date).) | 40 | 1211 | `0.1137` | `0.0001` | `34/40` | `[0.0860, 0.1432]` |
+| **`G4`** (Hellenic sub-basin only (`loc == 'HEL'`), by `date` (`>= 6` codas/date).) | 40 | 1210 | `0.1137` | `0.0001` | `34/40` | `[0.0860, 0.1432]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Local dialect sub-type proportions (e.g., `3+1` variants) or individual whale repetition within survey dates.
 - **Next decisive test:** Test opening-pair asymmetry within fixed `3+1` coda sub-types on independent Mediterranean deployments.
+
+
+
+**Source-count validation (`codanum 5649`):** Both `score.py` and `check.py` enforce `nclicks == len(icis) + 1` in addition to `len(icis) == 3`, excluding `codanum 5649` (`HEL`, `2006-08-09`, which lists `nclicks = 5` with only 3 positive intervals) to leave `3181` verified 4-click codas overall and `1210` in `HEL`.
 
 ## Reproduction
 
