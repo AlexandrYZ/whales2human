@@ -59143,6 +59143,12 @@ crossing at file second 17404.6. 32 of the 37 windows overlap the screened
 openings of [#2](../theories/current/one-minute-departure.md). The check prints
 `OK: independent recount agrees on every decisive count.`
 
+## W01 with one warning per B interval
+
+[Plan](w01-entry/plan.md) · [Results and commands](../theories/failed/w01-entry.md#replay).
+On S19A both programs recover 20 distinct starts, eight hits for W01 and
+13 at click nine. The independent recount lists every winning click.
+
 ## W01 closing cue and the next start
 
 [T-463](../theories/failed/w01-listener-start.md) uses the
