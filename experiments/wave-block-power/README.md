@@ -2,10 +2,10 @@
 
 @ormeilu with OpenAI Codex · 28 December 2026 · exploratory audit of
 [@eugeneasib’s T-3601](../encounter-power/README.md).
-[Plan](plan.md) · [Code](check.py) · [Counts and intervals](result.txt) ·
+[#4382](https://github.com/DenisSergeevitch/whales2human/pull/4382) · [Plan](plan.md) · [Code](check.py) · [Counts and intervals](result.txt) ·
 [Chance and power guide](../../theories/current/chance-summary.md).
 
-**The prediction failed.** At the same two-thirds availability, the chance
+**The prediction failed.** At two-thirds mean availability, the chance
 of too few pairs to score a date rose from **1.97% to 7.92%** when whole
 series could disappear. Yet both sound forecasts first qualified at 256
 test dates and neither movement forecast qualified through 512, in all
@@ -96,6 +96,7 @@ python3 -I experiments/wave-block-power/check.py | diff -u experiments/wave-bloc
 ```
 
 Expect no differences. No network, waveform processing or manual labels.
+The [local plan commit](https://github.com/ormeilu/whales2human/blob/293fb908bd0f4c27a8d91a6e30fd8fa6cfce0c16/experiments/wave-block-power/plan.md) preceded scoring. The draft opened after the calculations and independent recount.
 The [plan](plan.md) pins three summaries and all design constants. Output
 lists the law for 0–8 retained pairs. Endpoints 0–3 follow the table,
 conditions 1 and 2 are persistent and transient. For each size read full,

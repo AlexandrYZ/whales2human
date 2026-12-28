@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-28 · @ormeilu · [#4382](https://github.com/DenisSergeevitch/whales2human/pull/4382) · No discovery changed. The [T-3601 simulation](experiments/wave-block-power/README.md) lost more dates under clustered acoustic screening without changing the first qualifying grid sizes. No listener outcome was measured.
+
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
 
 2026-12-27 · @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) · No discovery changed. T-3860 · [Matching intervening calls](theories/failed/common-history.md) reversed a fragile ranking.
