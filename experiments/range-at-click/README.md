@@ -1,26 +1,32 @@
-# Moving the whales between dives made the delay estimate worse
+# Interpolating whale positions failed to improve lag estimates on 20 starts
 
 [T-401](../../theories/failed/norway-pair-separation.md) · @ivanbaluta ·
 [#4417](https://github.com/DenisSergeevitch/whales2human/pull/4417) · 28 December 2026
 · [Plan before joining positions](https://github.com/ivanbaluta/whales2human/blob/0fbb69edd3b7057ea40ce7d16c34175210d5b3c6/experiments/range-at-click/plan.md)
 · [Rebuild links](cohort.py) · [Score](run.py) · [Tests](test_method.py)
 
-**On the 20 later starts, mean absolute error rose from 369 to
-545 ms when we interpolated horizontal positions.** Even holding the
-median of the reconstructed gaps constant gave a smaller error,
-480 ms. The planned improvement failed on both comparisons.
+**Straight-line interpolation missed the planned 10 ms improvement
+against both constant distances.** Mean absolute error across six
+test hours was 545 ms with interpolation, 369 ms with a distance
+fitted on earlier lags and 480 ms with the median reconstructed
+distance. One hour accounts for much of the difference. This
+exploratory replay cannot establish a consistent penalty.
 
 ## What the maps left open
 
-The maps of two whales off Norway on 29-30 August 2019 suggest
-[their distance changed](https://github.com/ivanbaluta/whales2human/blob/f5f0afb0382dd79768ebf4d9e6c1f6fb8158526a/experiments/horizontal-gap/README.md)
-between sonar sessions. Could we estimate it *at the clicks*?
-[Earlier depths](https://github.com/ivanbaluta/whales2human/blob/1d65ddb101c1211248bc57a6eafdadf76c09fc4b/experiments/depth-delay/README.md)
-had helped a little with one fixed horizontal length. We used the
-same two tags sw19_241a (A) and sw19_241b (B), same depth rule
-and same timing target. All views belong to one spent encounter.
-We knew the previous results. This reconstruction uses positions on
-both sides of the start, including future observations.
+Maps of two whales off Norway on 29-30 August 2019 suggest their
+distance changed between sonar sessions. Could we estimate it
+*at the clicks*? We reused the same encounter, tags sw19_241a (A)
+and sw19_241b (B) and known results. We used positions on both
+sides of the start, including future observations.
+
+Both parent PRs were open at review. [#4406](https://github.com/DenisSergeevitch/whales2human/pull/4406)
+supplied the [depth rule and timing target](https://github.com/ivanbaluta/whales2human/blob/1d65ddb101c1211248bc57a6eafdadf76c09fc4b/experiments/depth-delay/README.md).
+The three S300F limits come from the [map reconstruction at f5f0afb](https://github.com/ivanbaluta/whales2human/blob/f5f0afb0382dd79768ebf4d9e6c1f6fb8158526a/experiments/horizontal-gap/README.md)
+in [#4412](https://github.com/DenisSergeevitch/whales2human/pull/4412).
+Our [plan](plan.md#reconstruct-without-using-the-lag) rounds the
+underlying zero-error bounds outwards to whole metres. This replay
+uses those values directly and does not remeasure the maps.
 
 - Rebuild matches of 13 clicks with each gap within 5 ms on both
   tags. Of 719 eligible A groups in calibration, 22 matched.
@@ -36,7 +42,8 @@ both sides of the start, including future observations.
   never the observed lag. Join the 34 A and 24 B dive midpoints
   separately by straight lines at constant speed on each segment.
   Subtract the two positions. The median time between surrounding
-  fixes on the test links was **47.2 minutes on A and 46.1 on B**.
+  fixes was **28.3 minutes on A and 151.1 on B** in calibration,
+  then **47.2 on A and 46.1 on B** in the test period.
   A turn between fixes can change both the distance and its timing.
 
 ## How much did we know at a start?
@@ -80,20 +87,64 @@ Clipping changed no estimates. "Minute A" is a later diagnostic.
 | **Mean across hours** | **20** | **369.249** | **479.676** | **545.177** | **529.240** |
 
 Moving won 4 and lost 16 against fitted. Against median it won 8
-and lost 12. No ties. It cost 175.928 and 65.501 ms against the
-two controls, where a gain of at least 10 ms was required.
+and lost 12. No ties. Its observed mean errors exceeded the controls
+by 175.928 and 65.501 ms respectively.
 Moving did land within 100 ms twice (ranks 1 and 16), fitted once
 (rank 16) and median never.
 
-### Could one hour or a clock choice explain the loss?
+### How much did one hour matter?
 
-- Removing hour 12 reduced moving error to 413.482 ms. Fitted
-  still gave 372.047 and median 396.747. Across all nine single-hour
-  omissions with refitting, moving lost by 41-244 ms to fitted
-  and 17-143 ms to median.
+After [independent review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/4417#pullrequestreview-6529881450)
+we checked the spread across hours. These exploratory checks leave
+the planned decision unchanged. Positive differences mean more error
+with interpolation.
+
+| Moving minus | Differences in hours 7, 8, 12, 13, 14, 18 (ms) | Two-sided sign flips | Hour bootstrap 95% interval (ms) |
+| --- | --- | ---: | ---: |
+| Fitted | -52, +112, +848, +285, +28, -166 | 22/64 (p = 0.344) | -49 to +468 |
+| Median | -37, -179, +582, +6, -94, +114 | 50/64 (p = 0.781) | -96 to +287 |
+
+We held both constants fixed. For all 64 sign assignments we counted
+absolute mean differences at least as large as observed. We also
+took the 2.5th and 97.5th percentiles of the mean over all 46,656
+ordered draws of six paired hours with replacement. Both intervals
+include zero. Hours from one encounter may be dependent, so these
+are descriptive checks of sensitivity to the six hours.
+
+Hour 12 contributed three links. Without it, moving scored 413.482 ms,
+fitted 372.047 ms and median 396.747 ms. The differences fell to
++41.435 and +16.736 ms. This planned check **recomputes the median**
+on the remaining links. Across all nine single-hour omissions with
+refitting, the differences ranged from +41 to +244 ms against fitted
+and +17 to +143 ms against median.
+
+### Why is the fitted constant hard to beat?
+
+In a further check after scoring, 17 of 20 measured lags were shorter
+than the delay implied by the interpolated distance and depth gap.
+Six were shorter even at zero horizontal distance. The calculation
+assumes a source at one tag and a direct path to the other. A source
+elsewhere, a clock offset or a wrong link could also change the lag.
+Fitting a distance to lags can absorb these effects.
+
+For illustration, choosing a whole-metre constant **on the test lags**
+gave 152 m and 330.580 ms. We searched from zero through the largest
+lag-implied range rounded up, weighting hours equally. This hindsight
+fit cannot serve as a forecast. The median uses no lags and more
+directly tests whether the timing of changes helped.
+
+Calibration gave a counterexample. Moving scored 219 ms against
+278 ms for fitted, though 17 of 22 links came from hour 2. The
+per-link Pearson correlation between interpolated distance and
+`sqrt(max(0, (1500 * lag)^2 - depth_gap^2))` was +0.83 in calibration
+and -0.39 later. These comparisons also came after scoring.
+
+### Time order and clock checks
+
 - Rotating only the horizontal estimates out of time gave equal
-  or smaller errors in **13 of 19** shifts. Rotations overlap and
-  give no independent replications.
+  or smaller errors in **13 of 19** shifts. The two lowest errors
+  were 351.75 and 408.85 ms. The best beat the fitted constant.
+  Rotations overlap and give no independent replications.
 - Each separate change to 2 or 5 m/s, or to 0 or 250 m error,
   passed the internal consistency checks. No test interval
   reached 200 ms width or less. No estimate changed. Using
@@ -132,7 +183,7 @@ last three columns are absolute errors.
 | 9 | 13 | 1014 | 4164 | 2738 | 127.5 | 417.8 | 431.1 |
 | 10 | 13 | 1013 | 4210 | 2768 | 130.9 | 421.2 | 433.7 |
 | 11 | 13 | 1000 | 4727 | 2995 | 237.4 | 514.6 | 518.7 |
-| 12 | 13 | 999 | 4775 | 3027 | 243.3 | 520.5 | 523.8 |
+| 12 | 13 | 999 | 4775 | 3027 | 243.2 | 520.5 | 523.8 |
 | 13 | 13 | 998 | 4821 | 3058 | 248.8 | 526.1 | 528.7 |
 | 14 | 13 | 994 | 4962 | 3113 | 278.6 | 548.6 | 549.0 |
 | 15 | 13 | 993 | 5012 | 3095 | 310.0 | 569.2 | 568.8 |
@@ -177,8 +228,9 @@ python -I experiments/range-at-click/test_method.py &&
 python -I experiments/range-at-click/run.py "$D"
 ```
 
-Expect eleven tests, `Decision fail` and minute means of 369.249,
-479.676, 545.177 and 529.240 ms. Warnings about POSIX classes
+Expect 13 tests, `Decision fail` and minute means of 369.249,
+479.676, 545.177 and 529.240 ms. The exploratory checks print
+22 and 50 of 64 sign flips. Warnings about POSIX classes
 refer to using numeric seconds. The replay checks file digests and
 time grids. A separate implementation using a tree search for
 rhythms and direct reads of the position vectors reproduced the

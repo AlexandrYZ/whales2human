@@ -87,5 +87,23 @@ class Motion(unittest.TestCase):
         self.assertAlmostEqual(run.target([row], .1, -50)[0], .25)
 
 
+class ReviewChecks(unittest.TestCase):
+    def test_paired_hours_ties_and_resampling_with_replacement(self):
+        delta = np.array([[1., 0.]] * 5 + [[1., 6.]])
+        tails, intervals = run.hour_spread(delta)
+        # One nonzero hour ties on every flip. Its bootstrap mean counts its draws.
+        np.testing.assert_array_equal(tails, [2, 64])
+        np.testing.assert_array_equal(intervals, [[1, 0], [1, 3]])
+        with self.assertRaises(ValueError):
+            run.hour_spread(delta[:-1])
+
+    def test_hindsight_grid_weights_hours_and_includes_last_metre(self):
+        rows = [cohort.Case(1, 0, 0, 0)] * 3
+        rows += [cohort.Case(hour, 0, 0, .2) for hour in (2, 3)]
+        distance, score = run.hindsight_constant(rows)
+        self.assertEqual(distance, 300)
+        self.assertAlmostEqual(score, 200/3)
+
+
 if __name__ == "__main__":
     unittest.main()

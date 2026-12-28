@@ -1,6 +1,7 @@
 """Reconstruct horizontal ranges at matched B starts. See plan.md."""
 
 import gzip
+from itertools import product
 from math import cos, radians
 from pathlib import Path
 import runpy
@@ -90,6 +91,7 @@ def compatible(track, speed, error):
 def geometry(rows, paths, speed, error, origin, detail=False):
     changed = tightened = narrow = 0
     estimates = []
+    brackets = []
     for rank, case in enumerate(rows, 1):
         t = origin + case.x
         low, high, tighter = limits(*paths, t, speed, error)
@@ -108,8 +110,11 @@ def geometry(rows, paths, speed, error, origin, detail=False):
         changed += moved != raw
         estimates.append((moved, raw))
         if detail:
+            brackets.append((sa, sb))
             print("rank hour", rank, case.hour, "brackets s, limits m, width ms, h m, map",
                   fmt([sa, sb, low, high, width, moved]), int(tighter))
+    if brackets:
+        print("median bracket minutes A/B", fmt(np.median(brackets, axis=0) / 60))
     print("points/total, map tightenings, clips, widths <= 200 ms",
           len(estimates), len(rows), tightened, changed, narrow)
     if len(estimates) != len(rows):
@@ -130,10 +135,13 @@ def target(rows, offset, ppm):
     return np.array([abs(p.lag - offset - ppm*1e-6*p.x) for p in rows])
 
 
+def implied_range(rows, offset=0, ppm=0):
+    z = np.array([p.z for p in rows])
+    return np.sqrt(np.maximum(0, (target(rows, offset, ppm)*C)**2 - z**2))
+
+
 def fitted(train, offset=0, ppm=0):
-    z = np.array([p.z for p in train])
-    horizontal = np.sqrt(np.maximum(0, (target(train, offset, ppm)*C)**2 - z**2))
-    return np.median(grouped(train, horizontal, np.median))
+    return np.median(grouped(train, implied_range(train, offset, ppm), np.median))
 
 
 def errors(rows, h, offset=0, ppm=0):
@@ -152,7 +160,7 @@ def compare(train, test, estimates, offset=0, ppm=0, detail=False):
     if detail:
         print("horizontal fitted/median m", fmt([fixed, constant]), *METHODS)
         for rank, row in enumerate(err, 1):
-            print("rank", rank, "absolute error ms", fmt(row))
+            print("rank", rank, "absolute error ms", " ".join(f"{x:.6f}" for x in row))
         for hour, row in zip(sorted({p.hour for p in test}), per_hour, strict=True):
             print("hour", hour, "MAE ms", fmt(row))
         print("within 100 ms", *(err <= 100).sum(axis=0))
@@ -162,8 +170,51 @@ def compare(train, test, estimates, offset=0, ppm=0, detail=False):
         shifts = [grouped(test, errors(test, np.roll(moving, k)), np.mean).mean()
                   for k in range(1, len(test))]
         print("rotations tied or better", sum(x <= means[2] for x in shifts), "of", len(shifts))
+        print("two lowest rotation errors ms", fmt(sorted(shifts)[:2]))
     print("offset ppm", offset, ppm, "means ms", fmt(means), "gains", fmt(gains))
     return gains
+
+
+def hour_spread(delta):
+    """Paired hour differences with both controls frozen. Enumerate this six-hour case."""
+    n = len(delta)
+    if n != 6:
+        raise ValueError("Expected six occupied test hours")
+    signs = np.array(list(product((-1, 1), repeat=n)))
+    flipped = (signs[:, :, None] * delta).mean(axis=1)
+    tails = (abs(flipped) >= abs(delta.mean(axis=0))).sum(axis=0)
+    draws = np.array(list(product(range(n), repeat=n)))
+    intervals = np.percentile(delta[draws].mean(axis=1), [2.5, 97.5], axis=0)
+    return tails, intervals
+
+
+def hindsight_constant(rows):
+    # Above the largest implied range every error increases. Search whole metres.
+    grid = np.arange(int(np.ceil(implied_range(rows).max())) + 1)
+    scores = grouped(rows, errors(rows, grid[:, None]).T, np.mean).mean(axis=0)
+    best = scores.argmin()
+    return grid[best], scores[best]
+
+
+def review_checks(train, test, early, moving):
+    print("Exploratory checks after scoring")
+    fixed = fitted(train)
+    for period, rows, h in (("calibration", train, early), ("test", test, moving)):
+        r = np.corrcoef(h, implied_range(rows))[0, 1]
+        err = np.column_stack([errors(rows, x) for x in (fixed, h)])
+        print(period, "range r", f"{r:.6f}", "fitted/moving ms",
+              fmt(grouped(rows, err, np.mean).mean(axis=0)))
+    z = np.array([p.z for p in test])
+    lag = target(test, 0, 0)
+    print("lags below moving/depth-only delays", (lag < np.hypot(moving, z)/C).sum(),
+          (lag < z/C).sum(), "of", len(test))
+    print("test-only constant m and MAE ms", fmt(hindsight_constant(test)))
+    controls = np.column_stack([errors(test, x) for x in (fixed, np.median(moving))])
+    delta = grouped(test, errors(test, moving)[:, None] - controls, np.mean)
+    tails, intervals = hour_spread(delta)
+    for i, name in enumerate(METHODS[:2]):
+        print("moving minus", name, "by hour ms", fmt(delta[:, i]),
+              "two-sided flips", tails[i], "of 64, bootstrap 95% ms", fmt(intervals[:, i]))
 
 
 def minute_check(test, paths, minute, fixed, estimates):
@@ -239,6 +290,7 @@ def run(root):
         for offset, ppm in ((-.110, 0), (.110, 0), (0, -50), (0, 50)):
             compare(train, test, estimates, offset, ppm)
         minute_check(test, paths, minute, fitted(train), estimates)
+        review_checks(train, test, early[:, 0], estimates[:, 0])
 
 
 if __name__ == "__main__":

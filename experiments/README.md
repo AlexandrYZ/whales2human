@@ -40344,8 +40344,10 @@ python -I experiments/range-at-click/test_method.py &&
 python -I experiments/range-at-click/run.py "$D"
 ```
 
-Expect eleven tests, `Decision fail` and 545.177 ms for the
-moving estimate against 369.249 and 479.676 ms at fixed distances.
+Expect 13 tests, `Decision fail` and 545.177 ms for the moving
+estimate against 369.249 and 479.676 ms at fixed distances. The
+[six-hour spread](range-at-click/README.md#how-much-did-one-hour-matter)
+is an exploratory check added after scoring.
 
 ## T-507 Norwegian shared runs
 

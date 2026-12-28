@@ -103,14 +103,8 @@ timestamp arithmetic reproduced the choices, support counts,
 omission failures and scores to within 0.000001 m.
 [Run both comparisons](../../experiments/README.md#t-505-norwegian-pressure-time).
 
-## Does horizontal movement help at matched starts?
-
-On this pair [interpolating positions between dives](../../experiments/range-at-click/README.md)
-raised the mean absolute error from 369 to 545 ms at the 4,230 s
-offset. Switching the position lookup to the pressure time origin
-changed the latter by less than 0.1 ms. The three mapped endpoints
-did not tighten any of the 20 later intervals. This comparison needs
-positions on both sides of each start (@ivanbaluta, [#4417](https://github.com/DenisSergeevitch/whales2human/pull/4417)).
+See also [the 4,230 s offset with interpolated positions on pair 241](../../experiments/range-at-click/README.md)
+([#4417](https://github.com/DenisSergeevitch/whales2human/pull/4417)).
 
 ## What remains open
 
