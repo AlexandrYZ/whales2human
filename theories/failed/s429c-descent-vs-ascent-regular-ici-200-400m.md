@@ -15,14 +15,14 @@ Following up `T-2463` with buzz-approach intervals (`<= 0.50 s`) strictly exclud
 | Spec | Units | Items | `mean_stat` | `p_val` | Pos units | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | **`P1`** (Segments `max_seg_z >= 450 m`, `[200, 400] m` window, `>= 10` intervals in `(0.50, 2.50] s` in both descent & ascent (`>= 3` segs/tag).) | 13 | 72 | `-0.0758` | `0.0120` | `3/13` | `[-0.1302, -0.0281]` |
-| **`G1`** (Tighter depth match `|mean_z_asc - mean_z_des| < 25 m` (`>= 3` segs/tag).) | 3 | 21 | `-0.2110` | `0.2533` | `0/3` | `[-0.2777, -0.1499]` |
+| **`G1`** (Tighter depth match `abs(mean_z_asc - mean_z_des) < 25 m` (`>= 3` segs/tag).) | 3 | 21 | `-0.2110` | `0.2533` | `0/3` | `[-0.2777, -0.1499]` |
 | **`G2`** (Recording-day clustering (`tag[:-1]`) on `P1` tag means.) | 12 | 72 | `-0.0849` | `0.0066` | `2/12` | `[-0.1387, -0.0359]` |
 | **`G3`** (Deeper band `[300, 500] m` on `max_seg_z >= 550 m` (`>= 3` segs/tag).) | 33 | 167 | `-0.0101` | `0.4877` | `16/33` | `[-0.0378, 0.0164]` |
 | **`G4`** (Require `>= 20` intervals in `(0.50, 2.50] s` in both descent & ascent (`>= 3` segs/tag).) | 12 | 65 | `-0.0799` | `0.0088` | `2/12` | `[-0.1353, -0.0329]` |
 
 ## Strongest competing explanation & next decisive test
 
-- **Strongest competing explanation:** Residual depth difference within the 200–400 m band (`|dz| < 25 m` tested in `G1`) or different search vs. transit behavior during ascent.
+- **Strongest competing explanation:** Residual depth difference within the 200–400 m band (`abs(dz) < 25 m` tested in `G1`) or different search vs. transit behavior during ascent.
 - **Next decisive test:** Test depth-matched ascent vs. descent regular click pace on continuous-pressure DTAGs with verified prey-buzz removal.
 
 ## Reproduction
