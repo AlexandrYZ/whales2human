@@ -2026,6 +2026,10 @@ Expect `P1`: `S02 +0.0899` (`p=0.0001`, 118 d), `S782M +0.1512` (`p=0.0039`, 10 
 
 [T-3555 · An eight-call check for independent gaps under tempo drift](gap-factorization/README.md) · [Plan](gap-factorization/plan.md) · Run `python3 -I experiments/gap-factorization/factor.py PacificCodas.csv DominicaCodas.csv` and `check.py` there with the same inputs. The report also gives a simulation and exact design variances.
 
+## T-3972 · Bends in click timing
+
+[Result and replay](timing-curvature/README.md) · [Plan](timing-curvature/plan.md) · [Proof](timing-curvature/proof.md). Run `python3 -I experiments/timing-curvature/weights.py` without data and `python3 -I experiments/timing-curvature/score.py PacificCodas.csv DominicaCodas.csv` with the pinned catalogues.
+
 ## T-3433 · BLE separation from AR40 bearing lines with both heights free
 
 [Reproduction and credits](ble-bearing-fix/README.md) · [Plan](ble-bearing-fix/plan.md). The 278.02 m fit missed the delay vector by 73.51 m against a 75 m limit. Half fits moved the B height by 231 m. Reversing time still gave 273.77 m but implausible heights.
