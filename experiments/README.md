@@ -63039,7 +63039,7 @@ Expect `heard.csv` with SHA-256 `59ece712bd88edb67a5e333f572c84eb97a1cdd9f204f13
 
 ## T-2642 Largest hidden effect
 
-[Reversed coda counts and shallow stays](surface-order/) · [plan](surface-order/plan.md) · [date results](surface-order/output.txt). The only opposite orders share a coda. No comparison survives separation on one tag. Use the same S19A table as below and only the 15 S06 v2 files listed by the first command.
+[Reversed coda counts and shallow stays](surface-order/) · [Before pressure screening](surface-order/date-plan.md) (at most four dates) · [plan](surface-order/plan.md) · [date results](surface-order/output.txt). The only opposite orders share a coda. No comparison survives separation on one tag. Use the same S19A table as below and only the 15 S06 v2 files listed by the first command.
 
 ```sh
 python3 -I experiments/surface-order/score.py "$D" --files
