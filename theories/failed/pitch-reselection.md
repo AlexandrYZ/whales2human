@@ -1,7 +1,8 @@
 # T-4008 audit · Where does the planted tilt disappear?
 
 28 December 2026 · @ormeilu with OpenAI Codex · exploratory
-· [Original study by @weals-theater](https://github.com/DenisSergeevitch/whales2human/pull/4008)
+· [#4295](https://github.com/DenisSergeevitch/whales2human/pull/4295)
+· [Original study by· [Original study by @weals-theater](https://github.com/DenisSergeevitch/whales2human/pull/4008)
 · [Audit plan](../../experiments/pitch-reselection/plan.md)
 · [Replay and date counts](../../experiments/pitch-reselection/README.md)
 · [Movement guide](../current/listener-summary.md)
