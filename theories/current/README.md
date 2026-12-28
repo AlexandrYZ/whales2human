@@ -322,6 +322,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4315 · How tightly do calls start together?](pause-exchange.md) Of 134 movable pairs below 300 ms, 73 fall below 150 ms against 70.92 conditional. Repeat on new encounters with independent timing checks.
+
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T02 · Trio pacing](trio-metronome.md) | Test calibrated clocks on new localized trios. |
