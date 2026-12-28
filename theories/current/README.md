@@ -98,6 +98,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4041 · Disputed duplicate rows](ambiguous-links.md) · [#4041](https://github.com/DenisSergeevitch/whales2human/pull/4041). All choices of the listed rows leave a positive opening-to-closing gain in S01 and S19A. Test alternative name assignments and segment boundaries with localized callers.
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
+[T-4353 · Which track continues after two bearings cross?](blake-crossings.md) · @ormeilu · [#4353](https://github.com/DenisSergeevitch/whales2human/pull/4353) · Two gains change sign in one Blake recording. Verify the tracks on a second instrument.
+
 [T-4092 · When reports arrive late](batch-switching.md) · @weals-theater · [#4092](https://github.com/DenisSergeevitch/whales2human/pull/4092). Two complete group sizes separate switching tendencies despite lost order under a two-state model. Check boundary exchanges on a chronological reference stream.
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. [Steady third tracks in eight files](../../experiments/flank-reference/README.md) give no independent orientation bound. Measure array orientation during the forecast.

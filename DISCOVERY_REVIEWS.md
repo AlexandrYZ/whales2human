@@ -7497,3 +7497,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @ormeilu with OpenAI Codex · [#4347](https://github.com/DenisSergeevitch/whales2human/pull/4347) · No discovery changed. [One warning for the next start](theories/failed/w01-entry.md) caught 8/20 starts against 13/20 at click nine on reused dates. This tests a different role’s next start and leaves W01’s ending forecast and the progress bar unchanged.
 2026-12-28 · @ormeilu · [#4350](https://github.com/DenisSergeevitch/whales2human/pull/4350) · No discovery changed. The [T-3725 warning](theories/failed/ble-beat-loss.md) tied its reverse on reused recordings. One weak beat between two strong ones cannot establish a turn or a listener response.
 
+
+2026-12-28 · @ormeilu · [#4353](https://github.com/DenisSergeevitch/whales2human/pull/4353) · No discovery changed. [T-4353](experiments/blake-crossings/README.md) finds two changes in forecast gain at one apparent crossing. Neither has independent source verification, and the echo exclusions depend on position error. No progress check changes.
