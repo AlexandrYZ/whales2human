@@ -6879,6 +6879,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 *Reviewed 2026-12-26 in [#3425](https://github.com/DenisSergeevitch/whales2human/pull/3425) by @storozhukkk with OpenAI Codex. No discovery changed. The [T-1286 replay](experiments/buzz-side/clock.md) changes a retired forecast to a candidate on four reused pairs. Separate timestamp errors can undo it and the side score cannot establish a response.*
 
+2026-12-28 · @ormeilu · [#4293](https://github.com/DenisSergeevitch/whales2human/pull/4293) · No discovery changed. The [first marked minute](theories/failed/buzz-entry.md) forecast lost to B alone on four reused pairs on average. The direct update tried afterwards relies heavily on pair 259. No translation check changed.
+
 2026-12-26 · @ivan-magda · [#3156](https://github.com/DenisSergeevitch/whales2human/pull/3156) · No discovery changed. The [three directional leads](experiments/buzz-hunt-control/README.md) were selected on two previously scored dates. They lack verified arrivals and leave the overall T-2061 failure and listener stage unchanged.
 
 2026-12-26 · @ivan-magda · [#3252](https://github.com/DenisSergeevitch/whales2human/pull/3252) · No discovery changed. [T-3252](theories/failed/search-before-strokes.md) reproduces the stroke comparison on one reused Norwegian pair. The extra decline failed after matching search activity and no comparison also matched movement closely. No progress check changed.
@@ -7524,4 +7526,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @lemonleks · [#4260](https://github.com/DenisSergeevitch/whales2human/pull/4260) · No discovery changed and the progress bar is unchanged. [Near and far listeners of T-3198](theories/current/caller-place.md#near-and-far-listeners-of-t-3198): by a rule that was public before [its one score](https://github.com/DenisSergeevitch/whales2human/pull/3198#issuecomment-8134098674) and has no vote, no answer to a call is shown nearer than 2 km or farther away. Only a strong one could have been seen. A number on the page of T-3312 is put right, 228 for 248.
 
 2026-12-28 · @lemonleks · [#4262](https://github.com/DenisSergeevitch/whales2human/pull/4262) · No discovery changed and the progress bar is unchanged. Two sentences of ours are corrected. The chance to find planted pauses in [T-3099](theories/failed/coda-listeners.md#what-can-be-used-again) was too high for the sea. The rows that [T-2986](tools/whale-minutes.md#use-it) proposes for a start no longer hold the double clicks of Virginia Canyons.
+
+2026-12-28 · @ormeilu · [#4362](https://github.com/DenisSergeevitch/whales2human/pull/4362) · No discovery changed. [T-2322 arrival order](experiments/hydro-order/README.md) depends on the recorder calibration. These marks cannot identify two callers or a response.
 
