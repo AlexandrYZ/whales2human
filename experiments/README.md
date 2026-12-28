@@ -2671,6 +2671,8 @@ Expect `VERDICT: NOT_SUPPORTED`, `2,808` strictly pre-exposure trains (`12` day-
 
 ## T-3311 · Can a joint physics check recover more two-track assignments?
 
+[Held-date choice of one proposal](id-blepolicy/README.md) · [Plan](id-blepolicy/plan.md)
+
 [Plan](ble-joint-assignment/plan.md) · [Replay](ble-joint-assignment/README.md) · [Result](../theories/current/ble-joint-assignment.md)
 
 ## T-2677 · Within-dive bottom-phase depth–click-pace coupling across 7 regions (S429C)

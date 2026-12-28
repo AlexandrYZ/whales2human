@@ -609,6 +609,8 @@ Reviewed 2026-12-26 in [#3310](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3458](https://github.com/DenisSergeevitch/whales2human/pull/3458) · No discovery changed. [T-3458](experiments/ble-clock-noise/README.md) Background direction and recorder drift remain unresolved. No extrapolation of a two-file correction.
 
+2026-12-27 · @alitsvin · [#3893](https://github.com/DenisSergeevitch/whales2human/pull/3893) · No discovery changed. [T-3311 · One proposal](experiments/id-blepolicy/README.md) gains two reference recoveries without independent emitter truth.
+
 Reviewed 2026-12-26 in [#3311](https://github.com/DenisSergeevitch/whales2human/pull/3311) by @eugeneasib. No discovery changed. [T-3311 · Can a joint physics check recover more two-track assignments?](theories/current/ble-joint-assignment.md) An extraction agreement is not a count of whales. Reference and test share the same recordings. Excluding old successes favours improvement in the 126, and selecting those successes favours the original on the 17. Clock rotations do not probe plausible reverberation. HEAR stays at 3/4.
 
 2026-12-27 · @weals-theater · [#3808](https://github.com/DenisSergeevitch/whales2human/pull/3808) · No discovery changed. [T-3808](theories/current/axis-tolerance.md) permits the credited arrivals under a time-varying direction error at fixed five-metre radius. The construction cannot identify a whale or measure the true posture error.
