@@ -50,15 +50,15 @@ def nonnegative(coef, depth=16):
     return nonnegative(left, depth - 1) and nonnegative(right[::-1], depth - 1)
 
 
-def spacing(rows):
-    # Bernstein vector coefficients of 6 times the relative cubic in micrometres.
+def spacing(rows, unit=MICRO):
+    # Bernstein vector coefficients of 6 times the relative cubic in the control unit.
     weights = ((1, 4, 1, 0), (0, 4, 2, 0), (0, 2, 4, 0), (0, 1, 4, 1))
     v = [tuple(dot(w, axis) for axis in zip(*rows, strict=True)) for w in weights]
     coef = []
     for k in range(7):
         total = sum(comb(3, i) * comb(3, k - i) * dot(v[i], v[k - i]) for i in range(4) if 0 <= k - i <= 3)
         # 60 is a multiple of all degree-six binomials.
-        coef.append((60 // comb(6, k)) * total - 60 * (6 * 4 * MICRO) ** 2)
+        coef.append((60 // comb(6, k)) * total - 60 * (6 * 4 * unit) ** 2)
     return nonnegative(coef)
 
 
@@ -83,20 +83,23 @@ class Tracks:
         times = [[(t + s * shift, z) for t, z in series] for s, series in enumerate(pressure)]
         self.first = min(part[0][0] // h for part in times)
         self.last = max(part[-1][0] // h for part in times)
-        rows = [controls(row) for row in source["controls_um"]]
+        assert ("controls_um" in source) != ("controls_nm" in source)
+        key = "controls_nm" if "controls_nm" in source else "controls_um"
+        self.unit = 10**9 if key == "controls_nm" else MICRO
+        rows = [controls(row) for row in source[key]]
         assert len(rows) == self.last - self.first + 4
         self.rows = rows
         assert all(min(a[2], b[2]) > 0 for a, b in rows), "surface"
         rel = [diff(b, a) for a, b in rows]
-        self.max_sep = F(max(map(size, rel)), MICRO**2)
+        self.max_sep = F(max(map(size, rel)), self.unit**2)
         assert self.max_sep <= 400, "upper spacing"
-        assert all(spacing(rel[i : i + 4]) for i in range(len(rel) - 3)), "lower spacing"
+        assert all(spacing(rel[i : i + 4], self.unit) for i in range(len(rel) - 3)), "lower spacing"
         self.motion = [F(0), F(0)]
         self.depth = F(0)
         for side, vector in enumerate(zip(*rows, strict=True)):
             for j, limit in enumerate((5, 2)):
                 vector = [diff(b, a) for a, b in itertools.pairwise(vector)]
-                mx = F(max(map(size, vector)), MICRO**2) / h ** (2 * j + 2)
+                mx = F(max(map(size, vector)), self.unit**2) / h ** (2 * j + 2)
                 assert mx <= limit**2, ("motion", side, j, mx)
                 self.motion[j] = max(self.motion[j], mx)
             self.depth = max(self.depth, max(abs(self.at(t, side)[2] - z) for t, z in times[side]))
@@ -115,7 +118,7 @@ class Tracks:
             r**3,
         ]
         xyz = (row[side] for row in self.rows[i : i + 4])
-        return tuple(F(dot(weights, v), 6 * MICRO * m**3) for v in zip(*xyz, strict=True))
+        return tuple(F(dot(weights, v), 6 * self.unit * m**3) for v in zip(*xyz, strict=True))
 
     def point(self, e):
         x, y, z = self.at(e, 0)
@@ -198,6 +201,7 @@ def run(data, prh):
     for name, radius, shift, omit in [
         ("fine", 3215990, 0, False),
         ("independent", 3204591, 0, False),
+        ("narrow", 3202075, 0, False),
         ("delete", 3200000, 0, True),
         ("shift", 3200000, 5, False),
     ]:

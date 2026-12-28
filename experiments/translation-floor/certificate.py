@@ -178,7 +178,10 @@ def verify(pairs, pressure, proposal, show=False):
 def run(data, prh):
     pairs = obs.read(data)
     pressure = obs.depths(prh, pairs)
-    verify(pairs, pressure, json.loads((BASE / "candidate.json").read_text()), True)
+    for name, radius in [("candidate", "3.201"), ("tight", "3.2017")]:
+        proposal = json.loads((BASE / f"{name}.json").read_text())
+        assert proposal["radius"] == radius
+        verify(pairs, pressure, proposal, True)
 
 
 if __name__ == "__main__":
