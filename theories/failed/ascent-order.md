@@ -4,7 +4,9 @@
 
 **Motion got 17 of 18 orders right. Only one could improve, and the second tag was already rising before the break began.** Retire the rule that a break in A's regular marks favors B arriving first. It got two orders right, including one where motion already favored B. This is an exploratory check on seven reused Dominica dates.
 
-[T-2509](../current/known-ascent.md) found A already shallow when four eight-minute warnings became available. Here A and B still had to be below 10 m and both rising. We waited 30 seconds from the eighth regular mark on A, cancelling if another mark appeared, then allowed ten seconds for clock uncertainty. The break could end in that allowance. The forecast used no later clicks. We extrapolated each tag's previous minute of vertical travel at constant speed. Arrival meant one second at or above the 10 m line in the next 15 minutes. This tests a pressure crossing, not breathing or leadership within a group.
+[T-2509](../current/known-ascent.md) found A already shallow when four eight-minute warnings became available. Here A and B still had to be below 10 m and both rising. We waited 30 seconds from the eighth regular mark on A, cancelling if another mark appeared, then allowed ten seconds for clock uncertainty. At every eligible decision we truncated the list and inserted another mark. A mark at exactly 30 s cancelled the break. One microsecond later it left the break in place, even though we had yet to issue. The forecast used no later clicks. We extrapolated each tag's previous minute of vertical travel at constant speed. Arrival meant one second at or above the 10 m line in the next 15 minutes. This tests a pressure crossing, not breathing or leadership within a group.
+
+[The concurrent prior-motion audit](https://github.com/DenisSergeevitch/whales2human/pull/4301) uses the same March 2 recordings with 061c as A and 061b as B. It asks when an ascent began. We use both directions and predict which tag first reaches 10 m. These are overlapping observations.
 
 ## The only reversal
 
@@ -18,15 +20,17 @@ The last A mark has a B neighbour 0.792 ms earlier on the assumed clock. Only on
 
 ## Who came first?
 
-| Deployment | Breaks before exclusions | Issued | Motion right / scored | B first |
-|---|---:|---:|---:|---:|
-| 2014-04-16 | 18 | 2 | 2/2 | 0 |
-| 2014-04-24 | 11 | 2 | 2/2 | 0 |
-| 2014-04-29 | 12 | 3 | 3/3 | 1 |
-| 2015-03-02 | 21 | 6 | 3/4 | 1 |
-| 2015-03-19 | 16 | 2 | 2/2 | 0 |
-| 2015-03-31 | 18 | 5 | 3/3 | 0 |
-| 2015-04-10 | 12 | 2 | 2/2 | 0 |
+The last column is the most any adjustment can add to accuracy on each date, in percentage points, if it fixes every miss and leaves every hit alone. The sole 25-point margin on March 2 contributes 25/7 points overall.
+
+| Deployment | Breaks before exclusions | Issued | Motion right / scored | B first | Maximum gain |
+|---|---:|---:|---:|---:|---:|
+| 2014-04-16 | 18 | 2 | 2/2 | 0 | 0 |
+| 2014-04-24 | 11 | 2 | 2/2 | 0 | 0 |
+| 2014-04-29 | 12 | 3 | 3/3 | 1 | 0 |
+| 2015-03-02 | 21 | 6 | 3/4 | 1 | 25 |
+| 2015-03-19 | 16 | 2 | 2/2 | 0 | 0 |
+| 2015-03-31 | 18 | 5 | 3/3 | 0 | 0 |
+| 2015-04-10 | 12 | 2 | 2/2 | 0 | 0 |
 
 Of 327,876 overlapping eight-mark endings, 108 reached the decision gap in wear. We lost 23 to clock coverage, none to pressure history, two to possible copies, 19 to shallow readings, 33 to insufficient rise and nine to spacing. Follow-up was complete for all 22. Three returns were within five seconds (061 once, 090 twice), and neither returned for one 061 issue. Only A arrived in eight scored cases. Among the ten with two arrivals motion got nine right.
 
@@ -49,4 +53,4 @@ Use the [seven pairs and screen limits](../../experiments/ascent-order/plan.md#f
 python3 -I experiments/ascent-order/score.py "$D"
 ```
 
-The program verifies hashes, rechecks decisions on truncated histories and tests cancellation at the boundary. It prints each pair, common issue second, depths, projected waits, movement flags, actual waits and predicted then observed leader. Infinity means no crossing in time. Expect AA 16, BB 1, AB 1 on the primary run. Codex wrote the plan, scorer and separate local recount using scalar medians, sequential gap counts and a running count of shallow samples. All 92 issue identities and order classifications across the four runs agreed. These reuse the same recordings.
+The program verifies hashes, rechecks decisions on truncated histories and tests cancellation at the boundary. It prints each pair, common issue second, depths, projected waits, movement flags, actual waits and predicted then observed leader. Infinity means no crossing in time. Expect AA 16, BB 1, AB 1 on the primary run. The plan and implementation notes preceded the primary score. The score, follow-up diagnostics and recount all preceded the draft PR. Codex wrote the plan, scorer and separate local recount using scalar medians, sequential gap counts and a running count of shallow samples. All 92 issue identities and order classifications across the four runs agreed. These reuse the same recordings.

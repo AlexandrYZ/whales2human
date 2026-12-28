@@ -194,6 +194,8 @@ def issue_pair(tracks, prefix, shift, delay):
             # Replay from prefixes and challenge cancellation on the exact boundary.
             cut = ca[: ca.searchsorted(u, "right")]
             assert regular(cut)[-1] == i and known(cut, i) and not known(np.append(cut, u), i)
+            # A restart during the ten-second allowance cannot cancel the frozen gap.
+            assert known(np.append(cut, u + 1), i)
             earlier = cb[: cb.searchsorted(last_mark, "right")]
             reduced = [x[(x >= last_mark - 60 * S) & (x <= last_mark)] for x in (cut, earlier)]
             assert decision([p[:j][-1200:], q[:k][-1200:]], reduced) == result
@@ -297,6 +299,9 @@ def main():
         comparisons.append(scores)
         if scores:
             print("by date", scores)
+            print(
+                "maximum gain in points by date", {k: 100 * (1 - v[0]) for k, v in scores.items()}
+            )
             print("motion, B, A", *map(mean, zip(*scores.values())))
             if len(scores) > 1:
                 print(
