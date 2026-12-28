@@ -28,6 +28,22 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+_HEB_MONTH = {"\u05de\u05e8\u05e5": "03", "\u05de\u05d0\u05d9": "05"}
+
+
+def norm_s19a_date(s: str) -> str:
+    s = (s or "").strip().replace("/", "-")
+    if not s:
+        return ""
+    parts = s.split("-")
+    if len(parts) == 3:
+        d, m, y = parts[0].zfill(2), _HEB_MONTH.get(parts[1], parts[1]).zfill(2), parts[2]
+        out = f"{d}-{m}-{y}"
+        assert "\u05de\u05e8\u05e5" not in out and "\u05de\u05d0\u05d9" not in out
+        return out
+    return s
+
+
 def pfloat(s: str | None) -> float | None:
     if s is None:
         return None
@@ -49,7 +65,7 @@ def load_s19a(data_dir: Path) -> list[dict]:
     dtc = defaultdict(Counter)
     with p.open("r", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
-            dt, tag = (r.get("Date") or "").strip(), (r.get("Tag") or "").strip()
+            dt, tag = norm_s19a_date(r.get("Date") or ""), (r.get("Tag") or "").strip()
             if not dt or not tag:
                 continue
             dtc[dt][tag] += 1
