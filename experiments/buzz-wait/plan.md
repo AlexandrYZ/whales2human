@@ -98,3 +98,15 @@ and any latency, without rematching. Verify decisions under truncation
 and a B start exactly at issue. Recount matches and waits by a second
 implementation. Replay with Python 3.11+,
 `python3 -I experiments/buzz-wait/score.py experiment_clean.RData`.
+
+28 December, implementation details before scoring. A completed minute
+ends at or before t. Use the 30 s B grid from the first minute start
+through the last minute's midpoint, retaining partial final forecasts
+until the follow-up check. The depth change is in metres positive down.
+Use the pair's exact four distances in listed order (A, B, RC, BUZZ)
+and binary64 arithmetic. Compare recent with stale on shared groups.
+For each separate stress report its own supported groups, averaging
+all groups with matches. Require a positive stress score even when
+coverage shrinks. Removing a BUZZ deletes that label only. Previous
+time controls may have served in other scenarios, never twice within
+one. No biological inference from a missing mark.
