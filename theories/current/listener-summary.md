@@ -94,6 +94,13 @@ Of 318 pages picked by topic and title and read in full, 303 ask the question at
 
 **Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived.
 
+**Even pair 241 may be close at one time and far apart later.**
+At 100 m of position error per whale, the [mapped tracks](../../experiments/horizontal-gap/README.md)
+put them at most 591 m apart horizontally at the end of the first sonar
+session and at least 1,528 m at the end of the third. The actual accuracy
+is unknown. Dive positions alone allowed a constant gap at 3 m/s per
+whale. Check positions at the calls themselves (@ivanbaluta, [#4412](https://github.com/DenisSergeevitch/whales2human/pull/4412)).
+
 **Which tag starts a feeding buzz?** The [Norwegian chart repair](../../experiments/buzz-marks/README.md)
 changes at least one tag's latest cue or target in 116 of the 1,121
 paired windows in [T-1286](../failed/buzz-side.md). Including earlier
