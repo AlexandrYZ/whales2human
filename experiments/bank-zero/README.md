@@ -6,8 +6,9 @@ two openings with unique second-tag support in @Oyshoboy's
 [T-525](../../theories/current/side-roll.md). Its prediction about
 shortening gaps remains inconclusive.
 
-28 December 2026 · @ormeilu with OpenAI Codex · [Plan](plan.md) in
-`86c3687757` before calculation. Codex designed the audit and wrote
+28 December 2026 · @ormeilu with OpenAI Codex · [#4300](https://github.com/DenisSergeevitch/whales2human/pull/4300) · [Plan](plan.md) in
+`86c3687757` before calculation. Both programs ran locally before the draft opened.
+Codex designed the audit and wrote
 both calculations. The cases and their outcomes were already known.
 
 ## A bank and a non-bank

@@ -101,7 +101,7 @@ this unchanged rule. These records cannot resolve it.
 
 ## Would a misplaced zero change the paired result?
 
-28 December 2026 · @ormeilu with OpenAI Codex · [Plan and replay](../../experiments/bank-zero/README.md).
+28 December 2026 · @ormeilu with OpenAI Codex · [#4300](https://github.com/DenisSergeevitch/whales2human/pull/4300) · [Plan and replay](../../experiments/bank-zero/README.md).
 On these two reused dates, every constant roll offset that keeps the
 opening within the initial limits preserves the bank on 119a and the
 non-bank on 078a. Estimating level from the last 120 qualifying shallow
