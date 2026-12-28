@@ -26,6 +26,22 @@ Of 24,237 catalogue rows, 21,955 remained after excluding 37 unresolved dates, 1
 
 The reconstruction uses complete panel summaries. The shared repertoire classification can depend on the gaps, and callers can change within a matched clan and type. A clock-rate change can look like a multiplier. The source cannot establish whether a late donor call preceded a target call or reached a specific listener. The uncertainty intervals track variation across catalogue blocks. A later test would pair calibrated, blind annotations with independently assigned callers and establish elapsed time between the observations.
 
+## Post hoc shared-pace checks
+
+[@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3960#issuecomment-8122748843) showed that retirement can coexist with real shared pace. To check this on the frozen primary roster, the replay gives each place, date and archival clan a factor drawn as the exponential of a mean-zero Normal variate. Every gap in every form in that cell shares the factor. Scaling each median vector gives the same profile as scaling all its constituent gaps before taking medians. The replay retains the original forms, eligibility and blocks, and reuses the original forecasts' rules, error metric and whole-block decision rule. It generates 12 worlds per log-scale spread using Python random seed `3960`.
+
+| Daily log-scale SD | Retired | Inconclusive | Supported |
+| ---: | ---: | ---: | ---: |
+| 0.03 | 12 | 0 | 0 |
+| 0.05 | 12 | 0 | 0 |
+| 0.07 | 8 | 4 | 0 |
+| 0.10 | 1 | 11 | 0 |
+| 0.15 | 0 | 9 | 3 |
+
+A donor profile can use as few as two calls per day. Its estimated change carries sampling variability as well as the shared factor. The full multiplier can therefore worsen predictions with an actual shared component of about 5% daily spread. This is a conditional simulation with a small number of worlds, preserving the archive's underlying variability and form labels. It limits the scope of the retirement verdict and gives no prevalence estimate for natural shared pace.
+
+On the observed roster, copying 10% of the donor's fractional change used the multiplier `1 + 0.10 × (donor ratio − 1)` and gave gain −0.00127 versus the unchanged profile. Requiring at least ten calls for each form on each date retained 224 cases in eight blocks. The full multiplier had error 0.09607 versus 0.07064 unchanged. A descriptive regression with an intercept of target on donor log mean-gap changes, using the frozen aggregation weights, gave a slope of +0.057 (95% whole-block bootstrap interval −0.098 to +0.202). The review reported a positive interval for the ten-call subset. In this replay, with the weighting and resampling just described, its slope was +0.209 (−0.070 to +0.533). These checks were chosen after the score.
+
 ## Replay
 
 Use Hersh, Gero, Rendell, Cantor, Weilgart and colleagues' [S02 Pacific v2 CSV](../../SOURCES.md#s02-pacific-codas), collected and annotated by the Pacific survey and archive teams. Both scripts verify SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`. The archive metadata provides no separate dataset license. This contribution contains original code and aggregate results. Test with Python 3.11+ and the standard library.
@@ -33,6 +49,7 @@ Use Hersh, Gero, Rendell, Cantor, Weilgart and colleagues' [S02 Pacific v2 CSV](
 ```sh
 python -I -X utf8 experiments/recheck-s02-local-tempo-scale/score.py PATH_TO_PACIFIC_V2_CSV --private-cases PRIVATE_JSON
 python -I -X utf8 experiments/recheck-s02-local-tempo-scale/check.py PATH_TO_PACIFIC_V2_CSV --compare-private-cases PRIVATE_JSON
+python -B -X utf8 experiments/recheck-s02-local-tempo-scale/review_checks.py PATH_TO_PACIFIC_V2_CSV PRIVATE_JSON
 ```
 
 The private file lists all rows excluded by the source screen, all candidate pair-clans and all scored cases with constituent rows, forecasts and losses. A multiplier miss against a given comparator has multiplier loss greater than comparator loss by more than 1e-12. The file includes ties. Keep the case file private. The scorer should report `useful scale transfer retired`. The independent checker uses graph traversal and decimal arithmetic. It should print `VERIFY: PASS` after comparing the reported summaries and every case, row locator, forecast and loss within 1e-12 when numeric.
