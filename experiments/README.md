@@ -1,7 +1,5 @@
 # Reproduce the findings
 
-[T-2954 · Shared pressure samples](../theories/current/shared-pressure.md) · [Plan](shared-pressure/plan.md) · [Counts](shared-pressure/result.txt). With the [S19A table](../SOURCES.md#s19a-retagged-deployment), run `python3 -I experiments/shared-pressure/audit.py RETAG_CSV` and `python3 -I experiments/shared-pressure/check.py RETAG_CSV`. Expect 102 of 123 future windows sharing readings with ascent, versus 68 identical decision ticks. Published pressure eligibility and Brier means, no MAT files.
-
 [T-3891 · Which voice stays fixed?](../theories/current/switch-cuts.md) · [Plan](switch-cuts/plan.md) · [Replay](switch-cuts/README.md). Includes an exact four-ring example, uniform cuts conditional on change counts and an independent reconstruction.
 
 [T-3890 · Testing personal timing against a shared day shift](../theories/current/wearer-cycles.md) · [Plan](wearer-cycles/plan.md) · [Replay](wearer-cycles/README.md). Check the design by graph cycles and independently by matrix rank. Bound worst cell errors with exact cycles and by linear programming.
@@ -2442,6 +2440,8 @@ the analysis. No manual annotation or external data service is required.
 ## Paired previous
 
 [T-2954 result](../theories/current/paired-previous.md) · [Frozen plan](paired-previous-plan.md) · [Mascarene search](paired-previous-archive.md)
+
+[T-2954 · Shared pressure samples](../theories/current/shared-pressure.md) · [Plan](shared-pressure/plan.md) · [Counts](shared-pressure/result.txt). With the [S19A table](../SOURCES.md#s19a-retagged-deployment), run `python3 -I experiments/shared-pressure/audit.py RETAG_CSV` and `python3 -I experiments/shared-pressure/check.py RETAG_CSV`. Expect 102 of 123 future windows sharing readings with ascent, versus 68 identical decision ticks. Published pressure eligibility and Brier means, no MAT files.
 
 Use the [paired swing download](#paired-swing) with the S19A CSV and
 S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
