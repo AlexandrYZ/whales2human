@@ -200,6 +200,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation.md). Measure clock and directional errors on one continuous track before choosing between lengths.
 
+[T-3910 · PmBoat recording overlap](pmboat-overlap.md) · The public Dryad listing has no event index. Nineteen of 25 training rows have calendar candidates, unchanged by a one-day buffer. Hatteras and one Norfolk match differ in location by 33.66 and 11.81 km. Use an authorized version-linked event manifest with original recorder, disk, channel, times and clock corrections before assigning independent review groups. @eugeneasib · [#3910](https://github.com/DenisSergeevitch/whales2human/pull/3910) Review update. After @crimeacs’s review we separated deployment calendars (3,335/3,382 matching days) from individual files (28/803). Neither identifies reused events.
+
 [T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history.md). Bound the same forecast under coherent alternative role maps.
 
 [T-3537 · Two days of joint BLE recording yield no nearby AIS track](ble-ais-overlap.md). Seek offshore tracking that actually covers the joint minutes before holding out a new passage.
