@@ -25,6 +25,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4430 · After its own call, does a tagged male off Norway go down?](norway-caller-dives.md) · @sergekzhr · [#4430](https://github.com/DenisSergeevitch/whales2human/pull/4430). Far more than in the hours around the call (+.435), but from the same point of a dive without a call most of it comes too: +.081 is left (−.098 to +.264, 29 calls on 15 days). No difference shown, a weak tie stays open. Add the days of T-4413 and tags that name the caller.
+
 [T-3922 · A Gulf tag recorded a played coda](gulf-playback.md) 65 reported dives, 14 unbracketed runs. Two date codes fit only by extending beyond the listed clicks. No bracketed fit. Look for the dated stimulus and aligned audio, then compare ordinary surfacings.
 
 [T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch.md). The extra 5.96° divides into 2.96° at the opening and 3.00° between the opening and the mean. Resolve the timing with continuous pitch and pressure on unused dives.
