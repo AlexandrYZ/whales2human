@@ -2,7 +2,7 @@
 
 **Only two of seven groups could change the score** when a substitute companion had to match depth class and activity a minute earlier. Even a fourfold increase in the odds of a listed start could be detected at most **35.3%** of the time in this conditional experiment. Matching depth alone could give 37 false alarms in 42 equally likely assignments in one example.
 
-@ormeilu with OpenAI Codex · [Plan](../../experiments/descent-partners/plan.md) · [Exact counts](../../experiments/descent-partners/output.txt) · [Independent count](../../experiments/descent-partners/check.txt) · [Chance guide](chance-summary.md) · [Movement guide](listener-summary.md)
+@ormeilu with OpenAI Codex · [#4294](https://github.com/DenisSergeevitch/whales2human/pull/4294) · [Plan](../../experiments/descent-partners/plan.md) · [Exact counts](../../experiments/descent-partners/output.txt) · [Independent count](../../experiments/descent-partners/check.txt) · [Chance guide](chance-summary.md) · [Movement guide](listener-summary.md)
 
 [Strangers](strangers.md) showed why a false partner should keep the common start of hunting. We tried to keep more of the schedule at the [86 descent decisions of #3380](../failed/descent-click-forecast.md). B crossed 50 m going down with no marks in the previous 130 seconds. Would its list show 11 marks within 30 seconds in the next three minutes? A was the deepest eligible other tag ten seconds before the crossing. An active minute had at least 20 A marks and an empty one had zero. The minute ended ten seconds before the crossing.
 
