@@ -15,6 +15,7 @@ One sperm whale makes a coda, a short pattern of clicks. Another one, in another
 | **Head,** change of loudness | 364 | 17 | −0.15 dB (−0.42 to +0.12) | 2.44 dB | .234 | .468 | no change larger than 15 in 100 listeners by 10 dB, all rows together |
 | **Course** towards the caller | 127 | 18 | +0.07 (−0.03 to +0.17) | 0.01 | .148 | .444 | no change larger than 40 in 100 whales, all rows together |
 
+- **To check the ranges and the corrected *p*:** [sum and cases of every encounter](../../experiments/coda-answer/scored/encounters.csv.gz) at the true times and at each of the 999 shifts, and [what follows from them](../../experiments/coda-answer/scored/encounters.txt).
 - **What a case is:** one listener at one coda, so one whale can stand there several times. For the pace it is one bout of codas, its listeners averaged, and for the course one whale in one recording.
 - **Silent:** in 72 of 402 cases, 17.9 in 100, the clicks from the listener's direction were gone for 4 s or more. The range holds no change and also one listener in ten.
 - **Pace:** alone it has *p* = .016, but four questions were asked. Corrected for that it is no proof ([more](#the-pace-for-whoever-asks-next)). Percent here are hundredths of a logarithm, so 6.0 is a real 6.2%.
@@ -105,7 +106,9 @@ It needs other calls. The list at Blake Escarpment is used up.
 
 ## Who did what
 
-@lemonleks's team ran the score once and published it as it came. A second program, written for them by GPT-6.3 Astra from the words of the plan alone, gives the same in all 73 lines that both print. We ran the three side counts of the plan once each. After that we ran both programs again on our own computer and got the same, byte for byte ([all outputs](../../experiments/coda-answer/scored/README.md)). @lemonleks then held this page against the outputs and asked for four more careful sentences, which are in it.
+@lemonleks's team ran the score once and published it as it came. A second program, written for them by GPT-6.3 Astra from the words of the plan alone, gives the same in all 73 lines that both print. We ran the three side counts of the plan once each. After that we ran both programs again on our own computer and got the same, byte for byte ([all outputs](../../experiments/coda-answer/scored/README.md)). In each encounter and at every shift the two count the same cases and the same sums. @lemonleks then held this page against the outputs and asked for four more careful sentences, which are in it.
+
+**From the sound.** 18 of the 129 recordings, with 84 of the codas and 23 of the 72 silences, are not in the tables of [T-2986](../../tools/whale-minutes.md) but in a later one of @lemonleks. The maintainer could not trace that one to the archive, so we made its clicks for these 18 once more from [NOAA's recordings](../../experiments/coda-answer/sound.csv). All 46,412 are the same, and so are all 77 listeners ([output](../../experiments/coda-answer/scored/from_sound.txt), [how to repeat it](../../experiments/README.md#t-3198-the-clicks-of-18-recordings-from-the-sound)).
 
 @abarsegov, @astandrik, @eugeneasib, @GusevV1987, @lwroo, @raphaelorlev, @solucas1 and the maintainer found faults or gaps in the plan before the score. It is better for each of them ([list](../../experiments/coda-answer/plan.md#changes-since-the-plan-is-public)).
 
