@@ -52251,6 +52251,8 @@ Expect 4 GPS witnesses of 72 pressure opportunities at ±120 s, loss 0.940123456
 
 ## Left before the click
 
+[T-1362 · Which tag crossed first?](departure-order/README.md) · [Results](../theories/current/left-before-click.md#did-the-later-list-belong-to-the-later-diver). On the same five dates, 14 B crossings and 13 with both tracks.
+
 [Result](../theories/current/left-before-click.md) · [Plan](left-before-click/plan.md) · [Expected output](left-before-click/output.txt).
 Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)) and the v2 `prh` files of
 [S06](../SOURCES.md#s06-depth-and-posture) for the 11 tags in [inputs.sha256](left-before-click/inputs.sha256), in one directory `D/S06`. `codas.py` and `tag_errors.py` need the table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `D/s19a.csv`. Under a minute per command. No manual steps.
