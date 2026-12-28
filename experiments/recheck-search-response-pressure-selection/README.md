@@ -1,4 +1,4 @@
-# A later click screen dropped 760 known pressure responses and barely changed the score
+# A later click screen dropped 760 known pressure responses and barely changed the model comparison
 
 26 December 2026 · @SeiOkami with OpenAI Codex · T-472 follow-up · Exploratory audit on spent recordings
 
@@ -15,7 +15,7 @@ Each stage uses the original held-date predictions and the same continuous B pre
 | B also passes shared-click deletion | 1,469 | 30.431267 | 30.413554 | +0.1449 |
 | A also has both usable lists | 1,143 | 30.861737 | 30.875780 | +0.0556 |
 
-The changes use one denominator, the complete cohort's history-only error. Deletion on B alone slightly reversed the comparison. The added A gate removed some windows where A's history helped, and the small advantage disappeared. In order, the three stages dropped 14, 420 and 326 known responses. Of those, adding A helped 8, 206 and 173 respectively. The rejected and retained prediction pairs are available via the private replay manifest. Applying the A gate first kept 1,504 responses after original B availability, with a −0.0802 point change before screened B was required.
+The cumulative changes above divide the shift in the MSE gap by the unscreened history-only MSE, with dates equally weighted. Deletion on B alone slightly reversed the comparison. The added A gate removed some windows where A's history helped, and the small advantage disappeared. In order, the three stages dropped 14, 420 and 326 known responses. Of those, adding A helped 8, 206 and 173 respectively. The rejected and retained prediction pairs are available via the private replay manifest. Applying the A gate first kept 1,504 responses after original B availability, with a −0.0802 point change before screened B was required.
 
 | Date | All | Retained | Change (pp) |
 | --- | ---: | ---: | ---: |
@@ -24,7 +24,9 @@ The changes use one denominator, the complete cohort's history-only error. Delet
 | 2015-03-19 | 520 | 314 | −0.146 |
 | 2015-03-31 | 571 | 376 | +0.136 |
 
-All dates met the minimum 20 retained and 20 rejected. Fixed-prediction date omissions ranged from +0.004 to +0.140 points. Restricting 078c to the portion before its clock break left 1,595 responses overall and 945 retained, and gave +0.143 points. No scored pressure intervals touched the catalogued depth faults or exceeded a documented attachment bound. These are sensitivity comparisons across recorded dates. They describe neither independent releases nor verified acoustic coverage.
+The date rows use each date's unscreened history-only MSE as the denominator. Each omission recomputes the equally date-weighted MSEs and denominator over its three remaining dates. All dates met the minimum 20 retained and 20 rejected. Fixed-prediction date omissions ranged from +0.004 to +0.140 points. Restricting 078c to the portion before its clock break left 1,595 responses overall and 945 retained, and gave +0.143 points. No scored pressure intervals touched the catalogued depth faults or exceeded a documented attachment bound. These are sensitivity comparisons across recorded dates. They describe neither independent releases nor verified acoustic coverage.
+
+[@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3940#issuecomment-8123300913) noted two post hoc comparisons. Both fixed forecasts scored about 13.2% lower MSE on the retained cohort (13.18% for history and 13.22% for history + A). The lower errors describe selection of responses with smaller prediction errors. Averaging the individually normalized date rows gives +0.070 points (four-date 95% t interval −0.183 to +0.323), and excluding 29 April 2014 from that average gives +0.017 points. On the pooled scale, divide each date's shift in the MSE gap by the full unscreened history-only MSE. These four values average to the pooled +0.056 points (95% t interval −0.205 to +0.316). Both intervals use the sample standard deviation across the four reused dates and are descriptive checks chosen after scoring.
 
 The actual B deletion stage added +0.1494 points beyond the original B gate. Quarter-, half- and three-quarter-window rotations of the future A marks added +0.1349, −0.0547 and +0.0172 points. With the actual A gate fixed in every case, the changes attributable to applying the B mask were +0.1358 points for actual alignment and +0.1767, −0.0645 and +0.0154 for rotations. The full comparison therefore does not distinguish the actual phase from the strongest rotation.
 
