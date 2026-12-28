@@ -24,12 +24,14 @@ for line in Path(sys.argv[1]).read_text().splitlines():
 effects = []
 for day, data in rows.items():
     pairs = []
+    events = []
     for i in range(len(data) // 2):
         for lag in zip(*data[str(i), "14"], *data[str(i), "20"]):
             if "-" in lag:
                 assert set(lag) == {"-"}
                 continue
             pairs.append(list(map(int, lag)))
+            events.append(i)
     n = len(pairs)
     assert len(data) % 2 == 0 and n == natural[day]["keep"]
     print(day, "natural before/after", natural[day]["before"], natural[day]["after"],
@@ -52,6 +54,13 @@ for day, data in rows.items():
     full, sea, short = contrasts
     print("interaction pp (full, sea, short, full minus sea)",
           *(f"{v*100/n:+.2f}" for v in [full, sea, short, full-sea]))
+    drops = []
+    for omit in set(events):
+        kept = [p for i, p in zip(events, pairs) if i != omit]
+        if kept:
+            drops.append(100 * sum(p[3]-p[6]-p[11]+p[14] for p in kept) / len(kept))
+    if drops:
+        print(f"omit one event, sea pp {min(drops):+.2f} to {max(drops):+.2f}")
     effects.append((n, sea))
 if len(effects) != 2 or min(n for n, _ in effects) < 100:
     print("insufficient coverage")

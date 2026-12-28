@@ -108,7 +108,7 @@ def clip(x, at, left, right, gain):
     return (x[:, at-left:at+right] * (gain * taper)).astype("f4")
 
 
-def scenes(x, t, noise, donor, other_t, p):
+def scenes(x, t, noise, donor, other_t, p, shift):
     s = t // FS
     real = x[:, (s-1)*FS:(s+2)*FS]
     ref = x[:, (s-3)*FS:s*FS]
@@ -118,7 +118,7 @@ def scenes(x, t, noise, donor, other_t, p):
     for level in (17, 23):
         gain = np.sqrt(noise * 10**(level / 10) / p)
         for kind, at, left, right in [("full", other_t, 800, 5600),
-                                      ("sea", other_t - 2*FS, 800, 5600),
+                                      ("sea", other_t + shift*FS, 800, 5600),
                                       ("short", other_t, 160, 160)]:
             y = ref.copy()
             y[:, center-left:center+right] += clip(donor, at, left, right, gain)
@@ -132,14 +132,14 @@ def targets(x, b):
     return t[sector(az, b)]
 
 
-def trial(own, other, spec):
+def trial(own, other, spec, shift):
     stamp, start, _, b, _ = spec
     x, events, noise, natural, probe, bp = own
     donor, foreign = other[:2]
     for i, (t, _) in enumerate(events):
         u, p = foreign[i % len(foreign)]
         n = noise[t // FS - 2]
-        tests = dict(scenes(x, t, n, donor, u, p))
+        tests = dict(scenes(x, t, n, donor, u, p, shift))
         loc = FS + t % FS + LAGS
         existing = np.concatenate([targets(y, b) for y in tests.values()])
         valid = [k for k in loc if not np.any(abs(existing - k) <= 32)]
@@ -167,8 +167,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--fetch", action="store_true")
+    parser.add_argument("--later", action="store_true", help="post hoc background check")
     args = parser.parse_args()
     recordings = [prepare(args.directory, f, args.fetch) for f in FILES]
     print("date event B ref real full17 sea17 short17 full23 sea23 short23")
     for j, spec in enumerate(FILES):
-        trial(recordings[j], recordings[1-j], spec)
+        trial(recordings[j], recordings[1-j], spec, 2 if args.later else -2)
