@@ -19,7 +19,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-4203 · Fixed-type lag-1 opening-gap (ICI1) persistence in Dominica 1+1+3 codas (S01)](s01-113-ici1-lag1-perm.md) · @kviz781 · [#4203](https://github.com/DenisSergeevitch/whales2human/pull/4203). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.4532`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Compare fixed-type `ICI1` persistence across same-caller vs. cross-caller turns on new deployments.
+[T-4203 · Fixed-type lag-1 opening-gap (ICI1) persistence in Dominica 1+1+3 codas (S01)](s01-113-ici1-lag1-perm.md) · @kviz781 · [#4203](https://github.com/DenisSergeevitch/whales2human/pull/4203). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.4332`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Compare fixed-type `ICI1` persistence across same-caller vs. cross-caller turns on new deployments.
 
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
