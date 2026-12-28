@@ -102,6 +102,13 @@ the wearer started in the cue band on 639 of 686 occasions.
 
 **A smaller one, without new whales:** listen blind to the pairs within 0.15 s of 2014–2016, beside pairs 0.15 to 0.5 s apart. Are there two whales in both? If not, the fastest starts are a matter of labels ([T-2357](../failed/answering-alone.md#next-test)).
 
+In a [blind check of crop endpoints](../failed/join-endpoints.md)
+on one stereo tag, delay order held in 8/10 close pairs and 3/10
+farther apart. A copy missing its two outer clicks passed in 15/18
+constructed cases. Check the interior clicks for reflected paths
+before counting two callers. These twenty pairs were selected from
+audio separately from the 116 annotated pairs.
+
 **Check the individual clicks.** In [T-2895](../failed/blind-gap-tracks.md)
 even assigning alternating clicks to the two rows put the median
 delays more than 4 µs apart in ten of 13 pairs on one day. In none
