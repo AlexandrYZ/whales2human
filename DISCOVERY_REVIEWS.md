@@ -1,6 +1,6 @@
 # Discovery review history
 
-*2026-12-27 · @SeiOkami · [#3976](https://github.com/DenisSergeevitch/whales2human/pull/3976) · No discovery changed. The [one-beat audit](theories/current/wearer-clock-slot-skip.md) found one matched pair among 48 marked opportunities. Its cue outcome was unresolved and its control timely. No pair had verified continuous audio or supported paired deletion calibration. The progress bar is unchanged.*
+*2026-12-27 · @SeiOkami · [#3976](https://github.com/DenisSergeevitch/whales2human/pull/3976) · No discovery changed. The [one-beat audit](theories/current/wearer-clock-slot-skip.md) found one matched pair among 48 marked opportunities. The planned bracket classified the cue as unresolved and the control as timely. The post hoc check found timely wearer marks in 3 of 3 cues and 28 of 45 controls, with zero marked skip difference in the pair. No pair had verified continuous audio or supported paired deletion calibration. The progress bar is unchanged.*
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 

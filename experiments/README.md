@@ -36186,7 +36186,7 @@ Expect 38 recordings, 168 late cues, Δ_late −.0678 [−.1327, −.0148], "fai
 
 ## T-929 · One-beat interruption audit
 
-[Plan](recheck-wearer-clock-slot-skip/plan.md) · [Analysis](recheck-wearer-clock-slot-skip/README.md) · [#3976](https://github.com/DenisSergeevitch/whales2human/pull/3976). Three cue and 45 control windows yielded one matched pair and no verified acoustic pairs.
+[Plan](recheck-wearer-clock-slot-skip/plan.md) · [Analysis](recheck-wearer-clock-slot-skip/README.md) · [#3976](https://github.com/DenisSergeevitch/whales2human/pull/3976). The post hoc check found timely first-beat marks in all three cue windows and 28 of 45 controls, including both arms of the sole matched pair. No pair had verified acoustic coverage.
 
 Use Python 3.11+ and the checksum-matched S19A CSV. Run the scorer and independent checker from the repository root.
 

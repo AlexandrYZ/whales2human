@@ -199,6 +199,17 @@ def observe(window, tags):
     return "off_template", None
 
 
+def first_beat_mark(window, tags):
+    anchor = window.b
+    marks = [(row.t, row.line) for row in tags[anchor.tag]
+             if (row.rec, row.bout) == window.rooms and row.source == 1
+             and window.cut < row.t and .75 <= (row.t - anchor.t) / window.g <= 1.25]
+    if not marks:
+        return None
+    start, line = min(marks)
+    return {"row": line, "beats": (start - anchor.t) / window.g}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
@@ -207,6 +218,7 @@ def main():
     tags = load(opts.input)
     items = scan(tags)
     paired = pair(items)
+    first_beats = {w.b.line: first_beat_mark(w, tags) for w in items}
     outcomes = {w.b.line: observe(w, tags) for w in items}
     deletable = Counter("fresh" if w.exposed else "control" for w in items if outcomes[w.b.line][1])
     comparisons = Counter("|".join((outcomes[a][0], outcomes[b][0])) for a, b in paired)
@@ -223,6 +235,9 @@ def main():
             raise ValueError("case pairs disagree")
         if transferable != original["summary"]["calibration"]["eligible_pairs"]:
             raise ValueError("deletion support disagrees")
+        if "posthoc_first_beat_marks" in original:
+            if {str(line): mark for line, mark in first_beats.items()} != original["posthoc_first_beat_marks"]:
+                raise ValueError("first-beat marks disagree")
     print(json.dumps({
         "case_count": len(items),
         "fresh": sum(w.exposed for w in items),
@@ -230,6 +245,18 @@ def main():
         "outcomes": dict(Counter(outcome for outcome, _ in outcomes.values())),
         "pairs": len(paired), "paired_outcomes": dict(comparisons),
         "individually_deletable": dict(deletable), "common_deletion_support": transferable,
+        "posthoc_first_beat": {
+            "cue_timely": sum(w.exposed and first_beats[w.b.line] is not None for w in items),
+            "control_timely": sum(not w.exposed and first_beats[w.b.line] is not None for w in items),
+            "matched_pairs": [
+                {
+                    "cue_anchor": cue, "cue_mark": first_beats[cue],
+                    "control_anchor": control, "control_mark": first_beats[control],
+                    "marked_skip_difference": 0 if first_beats[cue] and first_beats[control] else None,
+                }
+                for cue, control in paired
+            ],
+        },
     }, sort_keys=True))
 
 

@@ -303,6 +303,17 @@ def same_shape(item, row):
     return row.kind == item.anchor.kind and row.count == item.anchor.count
 
 
+def first_beat_mark(item, tags):
+    """Find positive first-beat evidence without requiring a later bracket."""
+    rows = (row for row in tags[item.anchor.tag]
+            if group_key(row) == group_key(item.anchor) and row.wearer
+            and row.start is not None and item.issue < row.start and within(item, row, 1))
+    mark = min(rows, key=lambda row: (row.start, row.line), default=None)
+    if mark is None:
+        return None
+    return {"row": mark.line, "beats": (mark.start - item.anchor.start) / item.gap}
+
+
 def outcome(item, tags, removed=()):
     relevant = [row for row in tags[item.anchor.tag] if row.rec == item.anchor.rec and row.line not in removed]
     if any(row.start is None for row in relevant):
@@ -483,6 +494,7 @@ def run(input_path):
     tags = load(input_path)
     items, exclusions, history = issue_all(tags)
     pairs = match(items)
+    first_beats = {item.line: first_beat_mark(item, tags) for item in items}
     cases = {item.line: outcome(item, tags) for item in items}
     controls = Counter((item.group, "fresh" if item.freshness else "control") for item in items)
     states = Counter(("fresh" if item.freshness else "control", cases[item.line][0]) for item in items)
@@ -501,10 +513,23 @@ def run(input_path):
         "paired_template_counterexamples_provisional": contradictions,
         "strict_audio_verified_pairs": 0,
         "calibration": calibration(pairs, cases, tags, items),
+        "posthoc_first_beat": {
+            "cue_timely": sum(item.freshness and first_beats[item.line] is not None for item in items),
+            "control_timely": sum(not item.freshness and first_beats[item.line] is not None for item in items),
+            "matched_pairs": [
+                {
+                    "cue_anchor": cue.line, "cue_mark": first_beats[cue.line],
+                    "control_anchor": control.line, "control_mark": first_beats[control.line],
+                    "marked_skip_difference": 0 if first_beats[cue.line] and first_beats[control.line] else None,
+                }
+                for cue, control in pairs
+            ],
+        },
     }
     detailed = {"summary": summary, "history": history,
                 "opportunities": [[x.line, x.group, x.freshness, cases[x.line]] for x in items],
-                "matched": [[a.line, b.line] for a, b in pairs], "paired_views": paired_views}
+                "matched": [[a.line, b.line] for a, b in pairs], "paired_views": paired_views,
+                "posthoc_first_beat_marks": first_beats}
     return summary, detailed
 
 
