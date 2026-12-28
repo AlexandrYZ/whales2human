@@ -204,3 +204,10 @@ lower limit exceeds one for an act, an excess before calls persists.
 If the point estimate also exceeds only-after, describe that ordering
 without claiming a significant difference between the two estimates.
 No independent identification of the sender or of movement onset.
+
+Before the all-coda count, the sampling-rate assertion stopped the
+first run. Of 22 tags, sw16_134a samples at 12.5 Hz and the rest at
+10 Hz. Keep the same whole-second rule for all. At 12.5 Hz the centred
+mean reaches 62 samples ahead, less than 5 s. The last effort sample
+is strictly before s+10, so the s+15 bound still covers the input.
+The earlier first-coda calculation already used measured rates.
