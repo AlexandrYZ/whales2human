@@ -95,6 +95,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3816 · Switching and recorded steps](lag-parity.md) On 194 forward and 197 reverse targets it gained .00976 and .01419 nats. Changing 15 lags cost the deletion win. Test both definitions on new direct arrivals.
 
+[T-4101 · Transferring rhythm between lengths](coda-interiors.md) · @weals-theater · [#4101](https://github.com/DenisSergeevitch/whales2human/pull/4101). Both forecasts failed. Can outer bends distinguish two exact profiles that agree in the middle?
+
 [T-3989 · Do the same callers return to a count after an interruption?](repeat-lines.md) Six returns remain under a line budget after screening. One count change could erase the requirement on the second date.
 
 [T-4044 · How many gaps must we check to distinguish persistence from excess changes?](gap-sign.md) In a constructed model even adaptive selection needs at least 2,269 or 908 verified gaps at 80% power. Compare with direct role verification on new encounters.
@@ -491,6 +493,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-4031 · What would distinguish a real change of role from a missing call?](switch-audit.md) | Keeping both observed marks with a gap check can recover the sign of excess changes in a binary model. [Proof and replay](../../experiments/switch-audit/README.md). |
 | [T-4036 · Which recording checks would establish excess changes?](role-budget.md) | On a fixed proposal 82 successful random pair checks can certify the sign with up to 144 unlisted starts. [Scope and code](../../experiments/role-budget/README.md). |
 | [T-4037 · Can earlier calls predict overlap timing?](../failed/past-pace.md) | Two forecasts failed. With both histories available the common-speed failures fell from 13 to 10 on 187 overlaps. Compare at the same history age and entry timing on fresh encounters. |
+| [T-4102 · Can times reveal opposite switching regimes?](unmarked-gaps.md) | Four separated timing differences can require both signs in a two-role model. A single caller with two states still fits. |
 | [T-3070 · Did the photograph log keep sight of other adults after a splash?](tail-slap-photo-coverage.md) | Zero of 53 splash bouts and two of 131 quiet bouts have the planned prior named-adult dorsal roster. The camera-attention explanation remains open. Bring a continuous view of the same adults before and after a splash. |
 | [T-2844 · Two sperm whales dive side by side. Are they together again an hour later?](dive-mates.md) | In 53% of cases, against 46% for pairs that left from two clusters (+6 points, −11 to +23). No strong tie by the planned rule, weaker ties stay open. 45% of the pairs were not in one cluster at the next photograph, so note companions anew at every surfacing. [Same-date and gap coverage](dive-mates.md#how-many-pairs-can-be-compared-on-the-same-date-and-gap) is 4.0% of the mate target. Bring depth and position tags on two whales that leave side by side, or drone film over several dives. |
 | [T02 · Can the intervening start predict the overdue return?](pending-beat.md) | Inconclusive. Seek localized pairs with continuous coverage and no filter on return time. |

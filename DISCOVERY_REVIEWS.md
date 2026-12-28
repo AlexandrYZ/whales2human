@@ -532,6 +532,8 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#4036](https://github.com/DenisSergeevitch/whales2human/pull/4036) · No discovery changed. [T-4036](theories/current/role-budget.md) designs a future audit. No roles, hidden starts or listener responses were verified.
 
+2026-12-27 · @weals-theater with OpenAI Codex · [#4102](https://github.com/DenisSergeevitch/whales2human/pull/4102) · No discovery changed. [T-4102](theories/current/unmarked-gaps.md) proves an identification criterion and failures under different losses. Synthetic calculations only. No change to a stage.
+
 2026-12-26 · [#3431](https://github.com/DenisSergeevitch/whales2human/pull/3431) · @eugeneasib with OpenAI Codex · No discovery changed. An angular check on selected shared tracks can constrain relative yaw. Ranges and directions depend on the paths and array calibration. [T-3431 evidence](theories/current/ble-relative-heading.md).
 
 2026-12-25 · @SeiOkami · [#3080](https://github.com/DenisSergeevitch/whales2human/pull/3080) · No discovery changed and the progress bar is unchanged. [T-3080](theories/failed/first-pooled-click.md) tested first pooled clicks on reused S09 track proxies. The advantage of 56.27% vs the clock at 43.73% across six disagreement dates reverses without January 1 or with one query per click.
@@ -7201,6 +7203,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @kviz781 · [#4062](https://github.com/DenisSergeevitch/whales2human/pull/4062) · No discovery changed and the progress bar is unchanged. [T-4062 · Buzz vs. preceding RC fluke-stroke rate in S299R](theories/failed/s299r-buzz-fluke-rate-vs-rc-fluke-rate.md): `NOT_SUPPORTED` (`P1` `+0.0110`, exact `p_day = 0.02100`, `12` day-clusters; stdlib `check.py` max diff `5.204e-18`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
 2026-12-27 · @kviz781 · [#4063](https://github.com/DenisSergeevitch/whales2human/pull/4063) · No discovery changed and the progress bar is unchanged. [T-4063 · Within-train pitch shift during reliable regular search-click trains in S299R](theories/failed/s299r-rc-pitch-change-within-train.md): `NOT_SUPPORTED` (`P1` `+0.0478`, exact `p_day = 0.00146`, `12` day-clusters; stdlib `check.py` max diff `1.388e-17`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
+2026-12-27 · @weals-theater · [#4101](https://github.com/DenisSergeevitch/whales2human/pull/4101) · No discovery changed. [T-4101 · Transferring rhythm between lengths](theories/current/coda-interiors.md) reports two failed timing forecasts and a limit on carrying a previous change in pace forward. It makes no prediction of an ending or listener response.
+
 
 
 2026-12-27 · @kviz781 · [#4064](https://github.com/DenisSergeevitch/whales2human/pull/4064) · No discovery changed and the progress bar is unchanged. [T-4064 · Within-buzz pitch shift (pitch_mean - pitch_first) in S299R](theories/current/s299r-buzz-pitch-change-within-train.md): `SUPPORTED` (`P1` `+0.1491`, exact `p_day = 0.00049`, `12` day-clusters; stdlib `check.py` max diff `2.776e-17`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
