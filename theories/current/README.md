@@ -336,6 +336,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3458 · No unique noise delay in 16 epochs on two late BLE dates](ble-clock-noise.md). Pair independent synchronization marks with ordinary noise and measure sensitivity at lower coherence.
 
+[T-4418 · False links and wrong roles](shared-anchors.md) In chains of shared calls, one wrong role can cover two repeats. Releasing a link while retaining both marks covers at most one under the stated conditions.
+
 [T-3018 · Early and late coda tilt](disjoint-coda-tilt.md) needs independently marked prefixes and continuous follow-up. The Pacific positive prediction failed, and the Mediterranean and Dominica matched comparisons remain open.
 
 [T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. At the planned magnitude or smaller, [choosing the sign and size by date](../failed/paired-effort-bound.md) cannot reach 1% saving. The S2648R mtab_all stroke column is constant. Use independent stroke measures.
@@ -363,8 +365,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
-
-[T-4418 · False links and wrong roles](shared-anchors.md) In chains of shared calls, one wrong role can cover two repeats. Releasing a link while retaining both marks covers at most one under the stated conditions.
 
 | Track | What a new contributor could bring |
 | --- | --- |

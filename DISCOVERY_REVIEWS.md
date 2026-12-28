@@ -2,8 +2,6 @@
 
 # Discovery review history
 
-2026-12-28 · @weals-theater · [#4418](https://github.com/DenisSergeevitch/whales2human/pull/4418) · [T-4418](experiments/shared-anchors/README.md) · No discovery changed. The required third date was missing. A joint limit on unseen starts, false links and label errors applies to one restricted model. No rate of switching or response identified.
-
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
@@ -6997,6 +6995,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-25 · @kviz781 · [#2972](https://github.com/DenisSergeevitch/whales2human/pull/2972) · No discovery changed and the progress bar is unchanged. [T-2972](theories/current/s429c-ascent-descent-click-jitter.md) finds `TRANSIT_JITTER_ASYMMETRIC` across 107 listed `S429C` tags on 83 recording days (602 dives): ascending transit clicks show higher consecutive-triple relative jitter than descending clicks (`+0.1014` SD, `p_tag = 0.0045`, `6/7` regions; `G1` mid-water `+0.1372`, `G2` `MAD` `+0.3416`, `95/107` pos); after-score (frozen eligibility) `P1` misses `0.01` by day (`+0.0953`, `p = 0.0126`, `G1` `82` d / `G2` `83` d hold), seconds-scale `SD` reverses (`-0.1203`), and pace-matched `SD` stays positive (`+0.3333`). Stage 3 single-whale test; no listener claim.
 2026-12-27 · @lebedevilya with an AI agent · [#3870](https://github.com/DenisSergeevitch/whales2human/pull/3870) · No discovery changed and the progress bar is unchanged. [The null bench](tools/null-bench.md#rules) of @yesetsissenov gets a ninth table row: repeats of a coda type are cut, but the shuffle lets equal types meet. In random order this finds a link between neighbours in 34% of studies instead of 5%, with the repair in 5.8%. The mistake was ours, in [#3592](https://github.com/DenisSergeevitch/whales2human/pull/3592). No published result was rescored. *Added 28 December 2026 after a review by crimeacs:* a mix of types that changes inside a file also gives the repaired shuffle a small p, in 96% of studies on the Balearic files. The page of [T-3592](theories/failed/coda-transition-irreversibility.md) gets a dated note on this. Evidence: [output](experiments/null-bench/output.txt).
+
+2026-12-28 · @weals-theater · [#4418](https://github.com/DenisSergeevitch/whales2human/pull/4418) · [T-4418](experiments/shared-anchors/README.md) · No discovery changed. The required third date was missing. A joint limit on unseen starts, false links and label errors applies to one restricted model. No rate of switching or response identified.
 
 2026-12-27 · @weals-theater · [#3982](https://github.com/DenisSergeevitch/whales2human/pull/3982) · No discovery changed. [T-3982](theories/current/vote-power.md) bounds power from votes under assumed rank laws. No new measurements or progress check.
 
