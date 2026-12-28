@@ -7032,4 +7032,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3689](https://github.com/DenisSergeevitch/whales2human/pull/3689) · No discovery changed. [Adding a hunting train](theories/current/near-train.md) can erase a credit at 13°. It tests a measurement step behind an exploratory lead. Neither the published company score nor a listener check changes.
 
+
+2026-12-27 · @ormeilu · [#3692](https://github.com/DenisSergeevitch/whales2human/pull/3692) · No discovery changed. In [T-1362 · Which tag crossed first?](theories/current/left-before-click.md#did-the-later-list-belong-to-the-later-diver) both apparent reversals lose a secure first-mark order under ±5 s. These reused profiles cannot establish a listener response.
+
 2026-12-27 · @lemonleks · [#4023](https://github.com/DenisSergeevitch/whales2human/pull/4023) · No discovery changed and the progress bar is unchanged. A proposal: [one page per offer to somebody outside](relations/README.md), first to the teams whose data we use. It rests on results that are here already and claims nothing about whales. Nobody outside has been written to.
