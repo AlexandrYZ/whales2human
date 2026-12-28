@@ -53,6 +53,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
 
+[T-4444 · Three gap searches](gap-triad.md) · Three searches with unknown, transition-dependent sensitivity can identify the sign under conditional independence. Two can agree forever with opposite tendencies. Can shared masking be detected? · [@weals-theater · #4444](https://github.com/DenisSergeevitch/whales2human/pull/4444)
+
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
