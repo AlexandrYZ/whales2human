@@ -209,3 +209,7 @@ Of the second test nothing is known beyond what stands above. Its main question,
 - **How often it can be found:** a difference like that of 2024 would be found in about two of three tries for the angle and one of three for the season if as many runs of dates come together, so "open" says little. *Corrected 00:43 UTC, before any score of the second test:* that was reckoned from all four places, and the second test has Barkley alone. There the angle gives +0.21 (-0.15 to 0.57) and the season +0.21 (-0.08 to 0.60) in 2024 ([output](split-2024.txt)). With as many runs of dates as in 2024 such a difference would be found in about one of five tries, with three times as many in about half.
 - **What each would mean.** If the angle holds, whales near each other in direction go one way and not all whales of the hour, which speaks for groups and against a current or a habit of the whole place. If the season holds, something that changes with the year has a part in it.
 - **Both are told, also when the main score fails.** They cannot save it.
+
+## Added 28 December 2026, 05:49 UTC: clocks as a rival, also for the second test
+
+No whale, count or score of the second test has been seen since the lines above. Main question, rule and verdict stay. Without a vote: [`slip.py`](slip.py) on the clicks of the second test, for all sets and for the sets with recovered clocks alone. If the slip that two whales share allows +0.05 or more of the score, the text says that clocks are not excluded there. In 2024 they are ([output](slip.txt)).
