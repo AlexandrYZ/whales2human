@@ -64721,6 +64721,10 @@ weak pulses added to S62R recordings. Compatible pulses followed 122 of
 687 rows and preceded 127. At fixed row lengths the level test remained sensitive to all
 four simulated fade models. Hidden continuations remain unresolved.
 
+## T-3839 · Partner buzz clustering and stroke effort
+
+[#3839](https://github.com/DenisSergeevitch/whales2human/pull/3839) · [Frozen plan](paired-buzz-clustering/plan.md) · [Report and exact replay](../theories/failed/paired-buzz-clustering.md#reproduce) · [Scorer](paired-buzz-clustering/score.py) · [Independent check](paired-buzz-clustering/check.py) · [Aggregate results](paired-buzz-clustering/results.json). Expect 815 scored across four reused pairs and independent PASS; both-context .148563 vs plus-adjacency .148763 MSE. Known 257 flag repairs applied and guards reported. No source rows included.
+
 ## T-3594 · Two tempos inside one coda type: not detected by this test
 
 [Note](../theories/failed/within-type-tempo-bimodality.md) · [plan](within-type-tempo-bimodality/plan.md) · [report](within-type-tempo-bimodality/report.md) · [results](within-type-tempo-bimodality/results.json). Python 3.11+ standard library only, from the repository root with external inputs in `$D`:
