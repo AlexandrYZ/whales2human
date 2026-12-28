@@ -180,14 +180,35 @@ No threshold or inclusion rule changed.
 
 ## Replay
 
-From the repository root with Python 3.12.14 and the standard library,
-set `a` and `b` to paths to the unmodified external S19A and S01
-files. The three project files are read from `tools/`. Exact
-[SHA-256 values and rules](plan.md#exact-inputs-and-split) are
-checked automatically. No training, random choice or manual judging.
+From a clone containing the [plan's base commit](https://github.com/DenisSergeevitch/whales2human/tree/8a6462053c893fe3c08c12a0df9985b96a492feb)
+run this at the repository root with Git, a POSIX shell and Python
+3.12.14 (standard library). Set `a` and `b` to the unmodified S19A
+and S01 file paths respectively. For S01 use the planned
+`sperm-whale-dialogues.csv` exactly. If the commit is absent from a
+shallow clone, fetch that revision from the upstream repository first.
+
+Use all three project files **at that revision**. Newer versions of
+`tools/known-faults.csv` can fail the planned checksum even after
+line-ending normalization. This command writes the committed bytes
+into a temporary directory, passes it as the existing third argument
+and leaves the working tree alone. The program still verifies all
+[five SHA-256 values](plan.md#exact-inputs-and-split).
 
 ```sh
-python3 -I -B experiments/slot-coverage "$a" "$b"
+python3 -I -B - "$a" "$b" <<'PY'
+from pathlib import Path
+from subprocess import check_output, run
+from sys import argv, executable
+from tempfile import TemporaryDirectory
+
+base = "8a6462053c893fe3c08c12a0df9985b96a492feb"
+with TemporaryDirectory() as folder:
+    for name in ("coda-pairs.csv", "encounters.csv", "known-faults.csv"):
+        data = check_output(["git", "show", f"{base}:tools/{name}"])
+        (Path(folder) / name).write_bytes(data)
+    run([executable, "-I", "-B", "experiments/slot-coverage",
+         argv[1], argv[2], folder], check=True)
+PY
 ```
 
 Compare with [results.txt](results.txt). [catalogue.py](catalogue.py)
