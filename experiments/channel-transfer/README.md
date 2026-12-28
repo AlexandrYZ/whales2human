@@ -31,13 +31,23 @@ The planned gain of .001 over both alternatives in each direction **failed**. Ag
 
 ## The same numerator can serve both directions
 
-Before disjoint selection, only 17 of 73,506 reference triples had a unique match on **both** neighbours. Conditioning on 5 makes this 17/1,115 on 4. Conditioning on 4 makes it 17/247 on 5. The different rates share all 17 successes. Triples overlap heavily.
+Before disjoint selection, only 17 of 73,506 reference triples had a unique match on **both** neighbours. Conditioning on 5 makes this 17/1,115 on 4. Conditioning on 4 makes it 17/247 on 5. The different rates share all 17 successes. Triples overlap heavily. Here is the full screen, counting a receiver as unique only when exactly one ordered assignment survives.
 
-| File | Eligible | Only 4 unique | Only 5 unique | Both unique | W hits on 4 | W hits on 5 | Shared W hits | R hits on 4 / 5 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 009 | 20,165 | 54 | 250 | 11 | 7/56 | 4/28 | 3 | 0/56 · 0/28 |
-| 013 | 20,591 | 95 | 417 | 0 | 0/67 | 0/30 | 0 | 0/67 · 2/30 |
-| 017 | 32,750 | 81 | 431 | 6 | 0/71 | 3/39 | 0 | 0/71 · 0/39 |
+| File | Eligible | Neither unique | Only 4 unique | Only 5 unique | Both unique |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 009 | 20,165 | 19,850 | 54 | 250 | 11 |
+| 013 | 20,591 | 20,079 | 95 | 417 | 0 |
+| 017 | 32,750 | 32,232 | 81 | 431 | 6 |
+| All | 73,506 | 72,161 | 230 | 1,098 | 17 |
+
+On 5 there were 72,380 triples with no assignment and 11 with several. On 4 the corresponding counts were 73,258 and one. Greedy selection kept 194 of 1,115 witnessed by 5 and 97 of 247 witnessed by 4. Before equal-coverage sampling the reference alone supplied 177, 173 and 179 disjoint triples respectively.
+
+| File | W hits on 4 | W hits on 5 | Shared W hits | R hits on 4 / 5 |
+| --- | ---: | ---: | ---: | ---: |
+| 009 | 7/56 | 4/28 | 3 | 0/56 · 0/28 |
+| 013 | 0/67 | 0/30 | 0 | 0/67 · 2/30 |
+| 017 | 0/71 | 3/39 | 0 | 0/71 · 0/39 |
+| All | 7/194 | 7/97 | 3 | 0/194 · 2/97 |
 
 After thinning, only three successes share the exact same reference indices. For example, samples 244651, 272918 and 304329 on 3 at 96 kHz in 009 count in both directions. In 017 thinning retained three hits with 5 hidden and none with 4 hidden despite six joint matches before thinning.
 
@@ -56,4 +66,4 @@ diff -u experiments/channel-transfer/result.txt replay.txt
 
 Ellen Jacobs, Shane Gero, Chloe Malinka, Pernille Tønnesen, Kristian Beedholm, Stacy DeRuiter and Peter Teglberg Madsen (2024), [The active space of sperm whale codas](https://doi.org/10.1242/jeb.246442), [S06](../../SOURCES.md#s06-depth-and-posture), [Mendeley Data v2](https://doi.org/10.17632/msvscjgtfp.2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). @eugeneasib supplied the [natural detector](../audible-listeners/audit.py) and [control counts](../interval-loss/result.txt). Only aggregate derivatives and sample indices are shared.
 
-The [array bends](../../theories/current/vertical-line.md) and [no corresponding tag](../../theories/current/array-identity.md) records a recipient's recent movement. There is no evidence here of a whale hearing or reacting. The next comparison needs independently traced arrivals and false paths on new deployments with calibrated receiver responses, using the same prespecified source events for every hidden channel.
+We used the released sample alignment throughout. [#4345](https://github.com/DenisSergeevitch/whales2human/pull/4345) tests cable timing on 005, one of the calibration backgrounds. Cable pulse phase alone cannot rule out a whole-second error. The [array bends](../../theories/current/vertical-line.md) and [no corresponding tag](../../theories/current/array-identity.md) records a recipient's recent movement. There is no evidence here of a whale hearing or reacting. The next comparison needs independently traced arrivals and false paths on new deployments with calibrated receiver responses, using the same prespecified source events for every hidden channel.
