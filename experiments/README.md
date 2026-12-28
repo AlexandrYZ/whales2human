@@ -65404,3 +65404,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Where history changes errors
 
 [T-3897 plan](history-transfer/plan.md) · [Replay](history-transfer/README.md) · [Report](../theories/failed/history-transfer.md). Separate input and training changes in #3860.
+
+## Net rise after a call
+
+[T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.

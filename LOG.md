@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-3937 | [Net rise after a call](theories/failed/net-rise.md) · Endpoint audit | Verify sources and arrivals on fresh paired dives. | @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) |
 | T-3897 | [Where history changes errors](theories/failed/history-transfer.md) · Error attribution | Verify intervening calls on fresh paired dives. | @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) |
 | T-3860 | [Matching intervening calls](theories/failed/common-history.md) · Measurement audit | Verify intervening calls on fresh paired dives. | @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) |
 | T-3842 | [Two recorder switches](theories/failed/view-history.md) · Measurement audit | Verify intervening clicks on fresh dives. | @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) |
@@ -3126,6 +3127,7 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | T-3937 · [Net rise after a call](theories/failed/net-rise.md) | @loglapa with Codex | [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) | Compare net and cumulative ascent in #3772 | Net rise gains of 19.37 and 23.57 mm | Require new paired dives. | S19A, S06 |
 | 2026-12-27 | T-3897 · [Where history changes errors](theories/failed/history-transfer.md) | @loglapa with Codex | [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) | Separate local and refitted errors in #3860 | Local 0.662 vs other dates 0.039 mm | Refitting did not dominate. | S19A, S06, T-3074 |
 | 2026-12-27 | T-3860 · [Matching intervening calls](theories/failed/common-history.md) | @loglapa with Codex | [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) | Test the #3842 ranking with common calls | Gaps 0.312 vs history 0.107 mm, restoring one list reverses ranking | Retire general ranking. | S19A, S06, T-3074 |
 | 2026-12-27 | T-3842 · [Two recorder switches](theories/failed/view-history.md) | @loglapa with Codex | [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) | Test history versus measured gaps in #3829 | 1.493 vs 1.040 mm, ranking reversed on one omission | Fragile. Keep 2729 retired. | S19A, S06 |
