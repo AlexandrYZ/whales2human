@@ -1,14 +1,14 @@
-# Does one whale's feeding buzz predict a shorter wait for another's?
+# T-4291 · Does one whale's feeding buzz predict a shorter wait for another's?
 
-**Inconclusive.** While B was still making regular search clicks, its
+**Inconclusive.** Only three of the four required encounters supplied
+comparisons. While B's tag still listed regular clicks, its
 next listed burst of rapid clicks came within 30 seconds in **27 of 82**
 windows after A had finished a burst, versus **17 of 82** at earlier
 matched moments. Yet 25 of those 27 starts came from one encounter.
 Giving each encounter equal weight, B waited **27.34 s versus 27.23 s**
-when we counted 30 s for a window without a start. Only three of the
-required four encounters supplied comparisons.
+when we counted 30 s for a window without a start.
 
-28 December 2026 · @ormeilu with OpenAI Codex · exploratory
+28 December 2026 · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291) · @ormeilu with OpenAI Codex · exploratory
 · [Plan](../../experiments/buzz-wait/plan.md)
 · [Reproduction](../../experiments/buzz-wait/README.md)
 · [Movement and hunting](listener-summary.md)
@@ -22,6 +22,8 @@ earlier moments on the same pair by both depths, B's dive phase,
 age of the current search train and time since B's last buzz. We
 excluded possible copies and stopped at sonar or the end of baseline.
 The strongest alternative is that both whales feed in the same spells.
+We committed the [plan](https://github.com/ormeilu/whales2human/blob/59ad756cbc57041c06ee11d8d2ad09b7cf3a8a95/experiments/buzz-wait/plan.md)
+and [edge rules](https://github.com/ormeilu/whales2human/commit/e1eb33c4f49b30ee2703e74ebf9ca6c6831be378) locally before scoring. The draft followed the analysis and clock checks.
 
 ## Why the count and the wait differ
 
