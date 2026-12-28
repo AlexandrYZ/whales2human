@@ -38,7 +38,7 @@ the first interval with **both ends later** than recognition plus half
 a second. No moves into or out of silence are scored.
 
 | Minimum marks each | Sector pairs at release | Different paired histories | Dates | Ordinary A | B already off pace | Possible single train | Mask | Issued | Scored |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 4, planned | 38 | 31 | 8 | 7 | 16 | 6 | 1 | 1 | 1 |
 | 5 | 8 | 8 | 3 | 2 | 5 | 1 | 0 | 0 | 0 |
 | 3 | 141 | 89 | 18 | 36 | 28 | 21 | 2 | 2 | 1 |
