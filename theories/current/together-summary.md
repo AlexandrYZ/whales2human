@@ -75,7 +75,7 @@ Scales differ from page to page, so compare numbers only within a row. A single 
 
 | Following in … | Best limit so far | Page |
 | --- | --- | --- |
-| course, two minutes ahead | The limit near 0.3 assumes a shared course pooled with current neighbours and accurate measurement. With half the link planted, detection was 94% in that model and [about 7% with earlier movement alone](../../experiments/course-pool/README.md#which-course-is-shared). The true background is unknown | [T-1522](../../discoveries/group-keeps-course.md) |
+| course, two minutes ahead | The limit near 0.3 assumes a shared course pooled with current neighbours and accurate measurement. If only earlier movement represents that course, [about half the link fits](../../experiments/course-pool/README.md#which-course-is-shared). The same observations allow both readings | [T-1522](../../discoveries/group-keeps-course.md) |
 | changes of click pace | By less than about 5% of the other's change in the next 10 seconds, three encounters. Within five minutes a planned test in the Gulf of Mexico could not exclude it, +0.09 (-0.02 to 0.19) | [T-1171](side-by-side.md), [T-2560](../../discoveries/pace-of-the-hour.md) |
 | depth of the last hunt | Undecided. The pull is +0.13 m for each metre (one-sided 95% limits -0.11 and +0.52) for four whales of the Gulf of California, and -0.07 (-0.27 to +0.13) on ten older dates. Without one of those dates it is +0.19 | [unheard control](unheard-control.md), corrects the argument of [T-1369](../failed/companion-depth.md) |
 | depth when another is first heard hunting nearby | +1.7 m (-3.3 to +4.2) in the next minute, so no average shift of 10 m. Whether they leave more often is undecided | [T-1760](newcomer.md) |

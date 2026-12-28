@@ -105,14 +105,14 @@ Expected output
 study](https://github.com/DenisSergeevitch/whales2human/pull/1522)
 and tables by @abarsegov. [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive),
 UNH and JASCO Applied Sciences, 2020, NOAA NCEI. Same Blake Escarpment
-recordings. The original check under plan e8dd3971d enumerated
+recordings. The original check under [plan e8dd3971d](https://github.com/rocketmandrey/whales2human/blob/e8dd3971d78c82dff79d4726356626f6908fcc49/experiments/course-pool/plan.md) enumerated
 possible recent contributors. It gave the same minimum. This counts
 forecast rows. The number of individual whales is unknown.
 
 For the reconstruction mentioned on the result page, see the
 [missing earlier files](../../theories/current/turn-forecast.md)
-identified by @weals-theater. The threshold is in commit 564726b06
-and the interval over runs of consecutive dates in f64a91721.
+identified by @weals-theater. The threshold is in [564726b06](https://github.com/rocketmandrey/whales2human/blob/564726b0647895894ec764e169495b7506db047c/experiments/course-pool/rebuild-plan.md)
+and the interval over runs of consecutive dates in [f64a91721](https://github.com/rocketmandrey/whales2human/blob/f64a91721018e0d525eb7307ed98a8b4d503b438/experiments/course-pool/history.txt#L48-L56).
 
 ## Which course is shared?
 
@@ -120,9 +120,9 @@ This separate sensitivity check keeps the repeated contributions in
 place. In the half-strength simulation of [T-2289](../pooled-course-power.md)
 by @Anarh2404, half the link came directly from current neighbours. The rest
 came from the pool, which includes those same neighbours. The
-[published 94.4%](../pooled-course-power.txt#L16) reproduces. If the
-background instead comes entirely from earlier movement, the same
-test can miss a large direct term even assuming perfect measurement.
+[published 94.4%](../pooled-course-power.txt#L16) reproduces. The test counts how often the
+interval for the last row lies wholly above zero. What a zero
+means depends on the assumed background.
 
 | Background at half strength | Original 1,297 rows | After removing overlap with own movement |
 |---|---:|---:|
@@ -138,11 +138,40 @@ too predictive. Its fitted slope, 1 in the observations, averaged
 own movement from **all** planted terms before calibration. The
 slopes then averaged 0.995 in both models. Scoring stayed the same.
 
-Holding the pool fixed can make a high current speed go with a low
-earlier one. Their contributions can then cancel. The 0.3 limit
-depends on the background. We do not know which course the whales shared.
-The comparison uses the same rows and cannot estimate the
-share of whales responding. Older tracks can even include the target.
+**Why only 7%?** With the pool held fixed, a higher current speed
+tends to go with a lower earlier speed. If the shared course comes
+from earlier movement alone, even a whale that ignores its neighbours
+gives a negative result in the last row. Half strength brings that
+row back close to zero. A test against zero then misses the change
+from −0.146 to +0.016.
+
+After [review by @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/4273#pullrequestreview-6525484855), we independently checked
+this on the same rows, removing the overlap with own movement as
+in the right column above. These are simulations after scoring.
+
+| Shared course | Row 3 mean without attention | At half strength | Direct share fitting row 3 (+0.0129) | Fitting row 2 (+0.0999) |
+|---|---:|---:|---:|---:|
+| Pool | +0.001 | +0.090 | 0.07 (0–0.32) | 0.01 (0–0.40) |
+| Earlier course | −0.146 | +0.016 | 0.49 (0.36–0.63) | 0.47 (0.26–0.68) |
+
+Without attention, the row 3 interval was wholly negative in
+4,000 of 4,000 draws with the earlier course and 147 with the pool.
+Row 2 controls for earlier movement, row 3 for the pool. Both
+control for own movement. Parentheses give the shares in steps of
+0.01 for which 2.5% to 97.5% of simulations fell at or below the
+observed value. The central estimate matches the simulated mean
+by linear interpolation. These are model-dependent ranges for the
+direct term in a simulation. They do not measure the proportion of
+whales that respond.
+
+Fitting the pool on earlier and current movement alongside own
+movement gives weights 0.85 and 0.31. Fitting next speed gives
+0.63 and 0.24, close to three quarters of those weights.
+The pool is only approximately a linear combination. Its residual
+standard deviation is 19% of that left after own movement alone.
+The same observations leave open whether current movement matters
+directly or gives a fresher estimate of a drifting course. Earlier
+tracks can even include the target.
 
 <details>
 <summary>Repeat the comparison on the original three seasons</summary>
@@ -200,6 +229,128 @@ False pool 9294 1.271
 False older 762 1.374
 True pool 9327 0.995
 True older 716 0.995
+```
+
+</details>
+
+<details>
+<summary>Check the result without attention and invert the two rows</summary>
+
+Use the same environment and thread limits as above. This separate
+calculation reads the two tables directly. At each station-day it
+sums the products for each sign of the residual before combining
+days. The sign draws are shared across the grid. For the interval
+below zero it resamples station-days 1,000 times, holding spreads
+fixed as in [T-2289](../pooled_course_power.py).
+
+```sh
+python3 -IB - <<'PY'
+import csv
+import hashlib
+from pathlib import Path
+import numpy as np
+
+rows = []
+for table, digest in [
+    ("season", "b8cc08df85748d4d7f321e853e5e6deb503dbd78728ed661d8c9d690397bfbaa"),
+    ("later", "700c6ac4baef58defaa12a061b100b844adc01145963050d56fa465a6cac9b4b")]:
+    data = Path(f"experiments/adeon/{table}-forecasts.csv").read_bytes()
+    assert hashlib.sha256(data).hexdigest() == digest
+    rows.extend(csv.DictReader(data.decode().splitlines()))
+
+def col(k):
+    return np.array([float(r[k]) for r in rows])
+
+def limit(a):
+    return a.clip(-2.5, 2.5)
+
+def remainder(X, z):
+    return z - X @ (np.linalg.pinv(X) @ z)
+
+_, day = np.unique([r["station_day"] for r in rows], return_inverse=True)
+D = np.eye(day.max()+1)[day]
+own = limit(np.stack([col("own_last"), col("own_mean")], axis=1))
+M = limit(sum(col("neighbours_"+u)*col("axis_"+u) for u in "xy"))
+O, P, Y = (limit(col(k)) for k in ("older", "pooled", "next"))
+plain = Y - remainder(own, Y)
+e = remainder(np.c_[own, O, M, P], Y)
+
+def score(X, y):
+    a, b = remainder(X, M), remainder(X, y)
+    return np.mean(a*b)/(a.std()*b.std())
+
+def term(w):
+    v = remainder(own, w)
+    left, right = 0., 10.
+    for _ in range(55):
+        mid = (left + right)/2
+        if score(own, limit(plain + mid*v + e)) >= score(own, Y):
+            right = mid
+        else:
+            left = mid
+    return left*v
+
+direct = term(M)
+signs = np.random.default_rng(1).choice([-1, 1], (4000, D.shape[1]))
+bags = np.random.default_rng(1522).multinomial(54, np.ones(54)/54, size=1000)
+grid = np.arange(101)/100
+print(len(Y), D.shape[1], "observed", *(round(float(score(Z, Y)), 4)
+      for Z in (own, np.c_[own, O], np.c_[own, P])))
+for name, w in [("pool", P), ("earlier", O)]:
+    background = term(w)
+    for row, control in [(2, O), (3, P)]:
+        X = np.c_[own, control]
+        a = remainder(X, M)
+        obs = score(X, Y)
+        # At each station-day there are only two possible sets of outcomes.
+        # Sum cross-products for each sign before combining days.
+        def sums(y):
+            return D.T @ np.c_[a*y, y*y, y, X*y[:, None]]
+
+        def draw(f):
+            z = plain + (1-f)*background + f*direct
+            plus, minus = sums(limit(z+e)), sums(limit(z-e))
+            stat = ((plus+minus).sum(0) + signs @ (plus-minus))/2
+            betas = stat[:, 3:] @ np.linalg.inv(X.T @ X)
+            mean = stat[:, 2]/len(Y) - betas @ X.mean(0)
+            ss = stat[:, 1] - (betas*stat[:, 3:]).sum(1)
+            return stat[:, 0]/(len(Y)*a.std()*np.sqrt(ss/len(Y)-mean**2))
+
+        r = np.array([draw(f) for f in grid])
+        p = (r <= obs).mean(1)
+        ok = grid[(p >= .025) & (p <= .975)]
+        fitted = np.interp(obs, r.mean(1), grid)
+        print(name, row, "means at 0 and .5, fit, compatible",
+              "%.4f %.4f %.4f %.2f %.2f" %
+              (r[0].mean(), r[50].mean(), fitted, ok.min(), ok.max()))
+        if row == 3:
+            z = limit(plain + background + signs[:, day]*e)
+            b = remainder(X, z.T)
+            products = D.T @ (a[:, None]*b)
+            boot = (bags @ products)/(bags @ D.sum(0))[:, None]
+            print("below zero", (np.percentile(boot, 97.5, axis=0) < 0).sum())
+            assert np.allclose(r[0], products.sum(0)/(len(Y)*a.std()*b.std(0)))
+
+for name, y in [("pool", P), ("next", Y)]:
+    X = np.c_[own, O, M]
+    print(name, "weights on earlier and current", (np.linalg.pinv(X) @ y)[-2:].round(4))
+    if name == "pool":
+        print("residual SD relative to pool given own",
+              round(float(remainder(X, P).std()/remainder(own, P).std()), 4))
+PY
+```
+
+```text
+1297 54 observed 0.2251 0.0999 0.0129
+pool 2 means at 0 and .5, fit, compatible 0.0991 0.1536 0.0078 0.00 0.40
+pool 3 means at 0 and .5, fit, compatible 0.0007 0.0903 0.0682 0.00 0.32
+below zero 147
+earlier 2 means at 0 and .5, fit, compatible 0.0002 0.1052 0.4745 0.26 0.68
+earlier 3 means at 0 and .5, fit, compatible -0.1463 0.0158 0.4911 0.36 0.63
+below zero 4000
+pool weights on earlier and current [0.8474 0.3128]
+residual SD relative to pool given own 0.1856
+next weights on earlier and current [0.6321 0.2423]
 ```
 
 </details>
