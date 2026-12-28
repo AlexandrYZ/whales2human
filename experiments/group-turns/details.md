@@ -1,0 +1,116 @@
+# After a call a whale goes down: details
+
+[Page](../../discoveries/down-after-a-call.md) · [Plan](plan.md) · [Replay](../README.md#after-a-call-a-whale-goes-down)
+
+## From sound to encounters
+
+| Step | Number |
+| --- | ---: |
+| hours of 18 deployments that a first look had covered | 30,471 |
+| of these with many clicks, looked at more closely in 8 further pieces | 8,567 |
+| occasions with something that may be a call, 6 hours or more from every known call | 282 |
+| calls that the program marked there after reading the sound around | 901 |
+| calls looked at as pictures, without place, date or echo, in three rounds | 153 |
+| struck out: trains of clicks, or clicks of several whales | 47 |
+| encounters with a call | **73** |
+| of these with whole sound, so that they count | 73 |
+
+The forecast in the plan was about 125 encounters. The program marks many hints in crowds of clicks that are no calls once the sound around them is read. The three rounds had 140, 9 and 4 pictures, and [looks.csv](looks.csv) has every word. As a working rule we struck out a group if clicks of the same kind go on before or after it at the same pace. The echo pictures that the same program draws were not looked at, as the plan asks.
+
+## Every place
+
+Net way after the call and after the other moments, new sound ([output](count.txt)). The known sound stands beside it ([output](known.txt)).
+
+| Place | New: encounters | After the call | Other moments | Known: encounters | After the call | Other moments |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S1 | 8 | +.254 | +.006 | 7 | +.124 | +.014 |
+| S1 moved | 9 | +.000 | −.009 | 14 | +.120 | +.057 |
+| S3 | 8 | +.093 | −.016 | 6 | +.327 | −.049 |
+| S3 moved | 8 | +.131 | −.021 | 20 | +.143 | −.021 |
+| S6 | 21 | +.091 | −.013 | 16 | +.100 | +.000 |
+| S7 | 3 | −.067 | +.034 | 4 | +.000 | +.048 |
+| S9 | 10 | +.175 | −.004 | 14 | +.165 | +.014 |
+| S9 moved | 6 | +.108 | +.010 | 6 | +.060 | +.005 |
+
+Without any one place the first count stays between +.091 and +.124 after the call, with a chance of 7 in 100,000 at most.
+
+S6 has more encounters here because the plan took in `dep01_s6`, the practice recorder of T-2871. The lead was not found there.
+
+## Counts without a vote
+
+All on the new sound ([output](side.txt), [known and new together](both.txt)).
+
+| What | Encounters | After the call | Other moments | Chance | In plain words |
+| --- | ---: | ---: | ---: | ---: | --- |
+| the count of the plan | 73 | +.109 | −.007 | 0 of 100,000 | |
+| against moments before the call only | 73 | +.109 | −.001 | 0 of 100,000 | holds |
+| against moments after it only | 73 | +.109 | −.012 | 0 of 100,000 | holds |
+| after fast calls | 41 | +.119 | +.016 | .002 | holds |
+| after slower calls | 32 | +.096 | −.035 | .00005 | holds |
+| every line once, not by its length | 73 | +.024 | −.012 | .02 | much weaker: long lines carry it |
+| without the two longest sinking lines | 73 | −.069 | −.103 | .057 | not shown |
+| every day of a recorder once | 67 | +.115 | −.003 | 0 of 100,000 | holds |
+| without the five strongest encounters | 68 | +.069 | −.001 | .002 | weaker, holds |
+| without sound opened for calls or echoes before | 44 | +.105 | +.016 | .001 | holds |
+| no known encounter of any recorder on the same date | 55 | +.112 | −.007 | 0 of 100,000 | holds |
+| no known encounter at the recorder within 72 hours | 48 | +.117 | −.002 | .00002 | holds |
+| other moments without a call within 15 minutes | 73 | +.109 | −.011 | 0 of 100,000 | holds |
+| other moments with as many clicks as at the call | 68 | +.112 | −.005 | 0 of 100,000 | quiet alone does not do it |
+| exchanges of calls up to 5 minutes long | 50 | +.147 | +.011 | 0 of 100,000 | strong |
+| longer exchanges | 23 | +.025 | −.044 | .061 | not shown |
+| callers whose own echo is heard | 17 | +.129 | −.010 | .004 | holds |
+| callers without an echo of their own | 56 | +.103 | −.005 | .00008 | holds |
+| all calls within 20 minutes alike | 73 | +.106 | −.007 | 0 of 100,000 | not a matter of the cleanest call |
+| first call after half an hour or more without one | 73 | +.074 | +.002 | .001 | what a listener could know at the time |
+| time turned round | 73 | +.003 | −.007 | .21 | no echo, no effect |
+
+**So many counts without a vote find something by chance here and there.** They are here to show where the finding is weak, not to add to it.
+
+## Whales that leave the surface
+
+In steps of 3 minutes from the call on, new sound, 73 encounters:
+
+| Minutes after the call | 0 to 3 | 3 to 6 | 6 to 9 | 9 to 12 | 12 to 15 | 15 to 18 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| whales that leave | 3 | 6 | **9** | **6** | 9 | 7 |
+
+*The plan asked about the minutes in bold. The other moments have about 3 in three minutes. So it does not end at 12 minutes, it goes on to 18.*
+
+In the quarter hour after the call, counted as T-2886 did ([output](both.txt)):
+
+| | Known, seen and expected | New, seen and expected | Together | Chance, together |
+| --- | ---: | ---: | ---: | ---: |
+| all whales | 25 and 13.7 | 33 and 15.7 | 58 and 29.3 | 0 of 100,000 |
+| encounters with one or more | 19 and 11.5 | 22 and 12.5 | 41 and 24.0 | .00003 |
+| whales beyond the first | 6 and 2.2 | 11 and 3.2 | 17 and 5.3 | .0001 |
+
+The last row does not show that others than the caller leave. If the caller leaves and others leave as often as at other moments, there are more whales beyond the first, too.
+
+## The blind look at the lines
+
+40 encounters by lot, two pictures each of 20 minutes, one from the call on and one from another moment. In random order, without a word on them. The agent wrote down what the lines do from 6 to 18 minutes ([words](blind_words.txt), [key](blind_key.csv), [output](blind.txt)). It knew the result of the count by then, but not which picture was which.
+
+| | down | up | both | level | nothing |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| after the call | 16 | 4 | 8 | 7 | 5 |
+| after the other moment | 9 | 9 | 11 | 6 | 5 |
+
+In 13 pairs the picture after the call is more down, in 6 the other one, 21 are alike. Chance .08, so the eye leans the same way and does not show it.
+
+## Sound opened before
+
+Of the 73 encounters 5 have only recordings that no table of this project names. For 67 a program had read the first two minutes of one of the recordings for the pace of clicks ([T-2666](../../discoveries/pace-hours-apart.md)). For 29 some of the sound had been opened for calls or echoes ([list](opened.csv)): by T-1765 and others for calls, by our own T-2975 and T-3821 and by the pages on [echo lines](../../theories/current/echo-lines.md) and [echo direction](../../theories/current/echo-direction.md) for echoes. No ways up or down after a call were counted in any of them. Without these 29 the first count gives +.105 and +.016 (chance .001).
+
+## The second program
+
+[recount_turn.py](recount_turn.py) is written from the text of the plans and not from [turn.py](turn.py). It starts from the same levels and clicks ([output](recount.txt)).
+
+| | First program | Second program |
+| --- | ---: | ---: |
+| 1. net way after the call | +.109 | +.106 |
+| 2. beyond what the past foretells | +.100 | +.096 |
+| 3. without the longest sinking line, chance | .048 | .044 |
+| 4. only steep lines | +.110 | +.110 |
+| whales that leave after 6 to 12 minutes | 15 | 15 |
+
+At 1,765 of 1,971 moments both give the same net way, the largest difference is .167. Where two lines cross or an echo is faint, they sometimes choose another straight minute. On the known sound of the Pacific, with fewer whales at once, it was 1,155 of 1,188 ([output](pacific_recount.txt)). The whales that leave the surface are the same at every moment.
