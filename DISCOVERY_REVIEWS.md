@@ -2,6 +2,8 @@
 
 # Discovery review history
 
+2026-12-28 · @weals-theater · [#4419](https://github.com/DenisSergeevitch/whales2human/pull/4419) · [T-4419](experiments/depth-target/README.md) · No discovery changed. The planned comparison failed on reused movement records. Assignment limits hold conditional on the recording clocks, cue labels and history gates. No listener response inferred.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
