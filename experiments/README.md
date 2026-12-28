@@ -66565,7 +66565,8 @@ python3 -I experiments/hour-early/hour.py --help
 python3 -I experiments/hour-early/hour.py diff experiments/two_listeners.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S82R/Results.xlsx"
 bash experiments/hour-early/changes.sh "$D" > changes.txt
 cmp changes.txt experiments/hour-early/changes.txt
-python3 -I experiments/hour-early/beside.py "$D" try
+python3 -I experiments/hour-early/beside.py "$D" count > beside.txt
+cmp beside.txt experiments/hour-early/beside.txt
 ```
 
-`changes.sh` runs ten programs twice, side by side, in about half a minute. [beside.py](hour-early/beside.py) is for one question that is still open. Fixed seeds, no manual step.
+`changes.sh` runs 17 programs twice, side by side, in about a minute. [beside.py](hour-early/beside.py) counts how often a second tagged whale goes down beside the wearer's codas on the way down ([rule and result](hour-early/README.md#the-usual-share)). Fixed seeds, no manual step.

@@ -19,7 +19,15 @@ one playback-size $E/playback-size/plays.py structure "$T" "$D/S06" &
 one ship-noise-counts $E/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" counts &
 one ship-noise-dates $E/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" dates 999 5 &
 wait
+one identity-turn $E/identity_coda_turn.py "$T" "$D/S06" &
+one identity-turn-recount $E/identity_coda_turn_check.py "$T" "$D/S06" &
+one identity-turn-review $E/identity_coda_turn_review.py "$T" "$D/S06" &
+one dive-depth $E/dive_depth.py "$D" --test --details &
+one unanswered-turn-latency $E/unanswered_turn_latency.py "$T" "$D/S06" &
+one playback-size-after $E/playback-size/after.py "$T" "$D/S06" &
+wait
 one named-hunt-pace $E/recheck-named-hunt-pace/score.py "$D/S429C/clall.txt" "$T" $E/behaviour-labels/deployments.csv
+one named-hunt-pace-recount $E/recheck-named-hunt-pace/check.py "$D/S429C/clall.txt" "$T" $E/behaviour-labels/deployments.csv
 # The time budget reads the table that clock.py makes, so it runs once more beside a table with the hour added. It tries four ways to mend
 # 19 and 31 March by itself. Of the published ones the fourth is right for these two days, and with the hour added the first, which mends nothing.
 part() { awk -v b="-- $1" '$0 == b { on = 1; next } /^-- / || /^$/ { on = 0 } on'; }
@@ -28,6 +36,7 @@ mkdir "$W/new"; cp -R $E/labels-use $E/behaviour-labels "$W/new/"
 "$P" -I $E/labels-use/budget.py | part "19 March: 078a written an hour early; 31 March: 090b written an hour early" > "$W/old.txt"
 "$P" -I "$W/new/labels-use/budget.py" | part "as written (cannot be right)" > "$W/new.txt"
 { echo "## labels-use-budget"; diff "$W/old.txt" "$W/new.txt" | grep '^[<>]' | sed 's/^</-/; s/^>/+/' || true; echo; } > "$W/labels-use-budget.txt"
-for n in sleepers-face joint-starts-by-stage two-listeners offbeat labels-use-clock labels-use-budget playback-size ship-noise-counts ship-noise-dates named-hunt-pace; do
+for n in sleepers-face joint-starts-by-stage two-listeners offbeat labels-use-clock labels-use-budget identity-turn identity-turn-recount identity-turn-review dive-depth \
+         unanswered-turn-latency playback-size playback-size-after ship-noise-counts ship-noise-dates named-hunt-pace named-hunt-pace-recount; do
   grep -v '^[-+]matched rotation' "$W/$n.txt"                  # offbeat lists every way to turn its cases, 17,000 lines
 done
