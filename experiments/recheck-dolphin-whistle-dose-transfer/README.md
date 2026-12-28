@@ -26,7 +26,18 @@ The larger comparison included 175 male trials on seven dates and 193 female tri
 | Scored | 99 | 138 |
 | Total | 478 | 543 |
 
-The count agreed with the whistle presence flag throughout. In male targets, presence ranked the success lower in 32 comparisons and tied in 177, versus 94 lower and 81 tied when using the count. In female targets, those numbers were 6 lower and 144 tied, versus 7 lower and 143 tied. The private case output records every such comparison and every trial disposition.
+The count agreed with the whistle presence flag throughout. The private case output records each miss, tie and trial disposition.
+
+### Post hoc check of tied comparisons
+
+[@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3949#issuecomment-8123302152) pointed out that the close-finish loss obscures how the count ranks previously tied comparisons. We verified the changes directly from the matched pairs and the original fits.
+
+| Donor → target | Presence correct / wrong / tied | Count correct / wrong / tied | Ties broken correctly / incorrectly | Donor count coefficient |
+| --- | ---: | ---: | ---: | ---: |
+| Female → male | 63 / 32 / 177 | 97 / 94 / 81 | 34 / 62 | −0.28611 |
+| Male → female | 25 / 6 / 144 | 25 / 7 / 143 | 0 / 1 | +0.24346 |
+
+Every changed ranking came from a pair of trials with two distinct positive counts. The female-trained coefficient favors fewer whistles among trials with whistles, and that rule ranked the wrong trial higher in 62 of the 96 male comparisons that could distinguish it. With half credit for ties, the male target score fell from 0.557 to 0.506. The male-trained coefficient favors more whistles, and it ranked the wrong trial higher in the single eligible female comparison. These are descriptive counts across comparisons that share trials and dates. The prespecified transfer decision remains unresolved under the coverage rule.
 
 Scheduled delays and release order cover part of the exposure. A whistle count becomes available only when the trial ends, and the table lacks the actual exposure time, whistle source identity, arrival and press times on a shared clock, and prior movements. A longer listening window or a readiness state could still produce a count association. An event-level test of how a partner responds would require those missing measures. Both pairs and all 43 pair-days had been studied before.
 
@@ -39,4 +50,4 @@ python -I -X utf8 experiments/recheck-dolphin-whistle-dose-transfer/score.py pat
 python -I -X utf8 experiments/recheck-dolphin-whistle-dose-transfer/check.py path/to/rsos202073_si_001.csv --cases path/to/private-cases.json
 ```
 
-The second script reconstructs the sample with SQLite joins and refits the models with coordinate updates. The replay agreed on trial dispositions, comparison misses and ties, score, uncertainty limits, and date deletions (all reported floating-point values agreed within 1e-7). Either script can print results without a case path.
+The second script reconstructs the sample with SQLite joins and refits the models with coordinate updates. The replay agreed on trial dispositions, comparison misses and ties, score, uncertainty limits, and date deletions (all reported floating-point values agreed within 1e-7). Either script can print results without a case path. For the post hoc check, use `near.directions` for the marginal `comparison_ranks` and the second entry of `count_beta`, and tally the transitions from a presence `tie` to a count `hit` or `miss` in the private `near.misses_and_ties` by target pair.
