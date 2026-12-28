@@ -12,4 +12,10 @@ An odd cutoff of 29 requires 15 of 20 positive pairs. For a true count below the
 
 [Plan](plan.md), frozen in `4bb0c9d340`. Run `python3 -I experiments/listener-audit-paired-dates/audit.py` to reproduce the table. The program checks fair paired tails by enumerating all 1,048,576 equally probable joint assignments independently of the binomial sum. No recordings or external data were used. The bound applies to this specified pair model. Before applying any cutoff to whales, establish the independent unit and validate review assumptions on reference annotations.
 
+## Post hoc check from review
+
+[An independent enumeration by @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4253#issuecomment-8133275967) extends the design to independent, pre-fixed blocks with fair marginal signs and arbitrary dependence within each block. With accurate first-pass classifications and up to one false positive in a uniform second review of up to ten missing signs, the reported sharp worst null passage at 29 is 3.26777% for blocks of size at most two. For blocks of size at most three the reviewer finds 7.37560% at 29 and 4.69411% at 30.
+
+Run `python3 -I experiments/listener-audit-paired-dates/review_check.py` for an independent check of three concrete configurations. At 29, 19 concordant pairs and one discordant pair give 3.26776568%, while nine concordant triples, six concordant pairs and a singleton give 5.13165543%. At 30, 13 concordant triples and a singleton give 4.69410519%. The replay maximizes conditional passage over first-pass coverage counts at each true total and averages under each block law. It checks these configurations. The global maxima come from the reviewer's linked enumeration. The original pair-model table above remains the preplanned analysis.
+
 Accountable owner @cheack. Codex wrote the plan, calculated the tails and checked the fair paired results by direct enumeration.
