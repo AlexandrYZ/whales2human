@@ -1,7 +1,9 @@
 """Small checks without the original recordings."""
 import sys
 import unittest
+from itertools import product
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
@@ -10,6 +12,29 @@ import run
 
 
 class RhythmTest(unittest.TestCase):
+    def test_bootstrap_matches_exhaustive_pair_resampling(self):
+        a = np.array([-.5, 1.])
+        b = np.array([-.25, 0., .5])
+        draws = [50 * (np.mean(x) + np.mean(y))
+                 for x in product(a, repeat=2) for y in product(b, repeat=3)]
+        low, high = np.percentile(draws, [2.5, 97.5], method="inverted_cdf")
+        np.testing.assert_allclose(run.pair_interval([a, b]), [low, high, np.std(draws)])
+
+    def test_balanced_exchanges_stay_together(self):
+        paired = np.array([[1., -1.], [-1., 1.]]).mean(axis=1)
+        self.assertEqual(run.pair_interval([paired, paired]), (0., 0., 0.))
+
+    def test_scorer_pin_accepts_checkout_line_endings_only(self):
+        raw = run.SCORER.read_bytes().replace(b"\r\n", b"\n")
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "score.py"
+            for data in (raw, raw.replace(b"\n", b"\r\n")):
+                path.write_bytes(data)
+                run.check_scorer(path)
+            path.write_bytes(raw + b"# different scorer\n")
+            with self.assertRaises(ValueError):
+                run.check_scorer(path)
+
     def test_native_clocks(self):
         b = np.array([16000., 30000.])
         a = run.transfer(b, 1, "line")

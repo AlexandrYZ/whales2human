@@ -9,8 +9,18 @@ from pathlib import Path
 import numpy as np
 from scipy.io import loadmat
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "click-imprint"))
-from score import source, template, vector
+SCORER = Path(__file__).resolve().parents[1] / "click-imprint" / "score.py"
+SCORE_SHA256 = "41e3bdda40713eb7ffb8a91ec61a9335d7220c3132b8766dfcdefd146ba9fcd4"
+
+
+def check_scorer(path):
+    if hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != SCORE_SHA256:
+        raise ValueError("Expected click-imprint/score.py from 3a157195e")
+
+
+check_scorer(SCORER)
+sys.path.insert(0, str(SCORER.parent))
+from score import source, template, vector  # noqa: E402
 
 TAGS = ("sw15_090a", "sw15_090b")
 END = (36851, 32423)
@@ -115,7 +125,7 @@ def nearest(t):
     return np.floor(t * 10 + .5).astype(int)
 
 
-def plant(train, test, name):
+def plant(train, test, name, *, axis=0, amplitude=.5, split=False):
     sensors = []
     for j in range(2):
         gen = np.random.default_rng(28122032 + j)
@@ -123,7 +133,13 @@ def plant(train, test, name):
         k = 1 - j
         other = transfer(test[k] - k * OFFSET, k, name)
         for times in (train[j], other):
-            np.add.at(raw[:, 0], nearest(times), .5)
+            if split:
+                left = np.floor(10 * times).astype(int)
+                fraction = 10 * times - left
+                np.add.at(raw[:, axis], left, amplitude * (1 - fraction))
+                np.add.at(raw[:, axis], left + 1, amplitude * fraction)
+            else:
+                np.add.at(raw[:, axis], nearest(times), amplitude)
         sensors.append(np.diff(raw, 2, axis=0))
     return sensors
 
@@ -157,11 +173,33 @@ def describe(changed, ij):
             print(label, "receiver/donor", ij.ravel()[q]+1, ij.ravel()[q ^ 1]+1)
 
 
+def pair_interval(groups):
+    """Exact percentile bootstrap conditional on the two lists and fitted templates."""
+    def distribution(pairs):
+        # Each exchange scores 0, 1/2 or 1. A pair mean or change is in quarters.
+        ticks = (4 * pairs).astype(int)
+        n = len(ticks)
+        start = ticks.min()
+        one = np.bincount(ticks - start) / n
+        mass = np.array([1.])
+        for _ in range(n):
+            mass = np.convolve(mass, one)
+        return (start + np.arange(len(mass)) / n) / 4, mass
+
+    (a, pa), (b, pb) = map(distribution, groups)
+    points = (50 * np.add.outer(a, b)).ravel()
+    mass = np.multiply.outer(pa, pb).ravel()
+    order = points.argsort()
+    lo, hi = points[order[np.searchsorted(mass[order].cumsum(), [.025, .975])]]
+    se = np.sqrt(np.sum(mass * (points - np.average(points, weights=mass))**2))
+    return lo, hi, se
+
+
 def report(label, train, test, pairs, sensors):
     print(label, "listed / shifted, companion / shifted, D (points)")
     weights = [template(np.stack([vector(d, t) for t in rows]))
                for d, rows in zip(sensors, train, strict=True)]
-    rows, changes = [], []
+    rows, changes, original_pairs = [], [], []
     for j in range(2):
         k = 1 - j
         times = schedules(test[j], pairs[j], j)
@@ -172,6 +210,7 @@ def report(label, train, test, pairs, sensors):
         delta = votes["line"][:, 0] - votes["original"][:, 0]
         changes.append(delta.reshape(-1, 2).mean(axis=1))
         if label == "observed":
+            original_pairs.append(votes["original"][:, 0].reshape(-1, 2).mean(axis=1))
             old, new = mapped["original"][:, 0], mapped["line"][:, 0]
             print(TAGS[j], "changed samples", (nearest(old) != nearest(new)).sum(), "/", old.size,
                   "max |ms|", f"{1000*np.abs(new-old).max():.2f}")
@@ -189,6 +228,8 @@ def report(label, train, test, pairs, sensors):
     gain = line[0] - original[0]
     print(f"line minus original {100*gain:+.4f} points")
     if label != "observed":
+        if label not in ("line", "original"):
+            return  # Additional review checks have no decision threshold.
         truth = line if label == "line" else original
         if truth[0] - truth[1:].mean() < .10:
             raise ValueError("Inconclusive: weak planted recovery")
@@ -199,6 +240,9 @@ def report(label, train, test, pairs, sensors):
         other = changes[1-j].mean()
         omissions.extend(((x.sum()-x)/(len(x)-1) + other) / 2)
     print(f"omit one pair {min(omissions):+.4%} to {max(omissions):+.4%}")
+    for name, data in (("original", original_pairs), ("line minus original", changes)):
+        lo, hi, se = pair_interval(data)
+        print(f"{name} pair bootstrap 95% [{lo:.4f}, {hi:.4f}], SE {se:.4f}")
     passed = (gain >= .05 and all(x.mean() > 0 for x in changes) and line[0] >= .55
               and line[0] - line[1:].mean() >= .05 and line[0] > hold[0])
     print("Decision", "pass" if passed else "fail")
@@ -217,6 +261,11 @@ def main():
     if args.control:
         for name in ("line", "original"):
             report(name, train, test, pairs, plant(train, test, name))
+        # Post-review sensitivities, with the same noise and training schedule.
+        for name in ("line", "original"):
+            report(name + " column 1", train, test, pairs, plant(train, test, name, axis=1))
+        report("line split", train, test, pairs, plant(train, test, "line", split=True))
+        report("line weak", train, test, pairs, plant(train, test, "line", amplitude=.1))
     else:
         report("observed", train, test, pairs, list(measured(args.folder)))
 

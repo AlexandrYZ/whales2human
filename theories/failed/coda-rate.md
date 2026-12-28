@@ -63,8 +63,10 @@ donor 12 and hurt A block 1 against 76. For B it helped 89 against
 The line gained 1.60 points on A and lost 1.55 on B. Giving the
 two lists equal weight explains the **+0.025 points** despite the
 identical total. Dropping both exchanges of any one pair gave
--0.50 to +0.57 points. One date cannot tell us how this varies
-between encounters.
+-0.50 to +0.57 points. The **95% pair bootstrap interval was
+-4.21 to +4.25 points** (standard error 2.19 points). The original
+clock alone scored 50.50% (45.22% to 55.78%). Both intervals describe
+resampling on this date with the fitted templates held fixed.
 
 The listing sensor stayed at 54.95% against 50.12% shifted. D is
 its gain over shifts minus the companion's gain over shifts. D fell
@@ -73,10 +75,41 @@ line missed 55%, gained only 2.90 points over its own shifts and
 lost to holding 002. Every planned condition for improvement
 failed. We changed no scoring rule after seeing the choices.
 
+## How uncertain is the difference?
+
+Added after [@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/4385#pullrequestreview-6526621824).
+The line changed 74 of 382 choices (19.4%). The 37 gains and 37
+losses cannot distinguish a timing error from a companion trace
+that is weak or absent at 10 Hz. Treating all 382 votes as
+independent would separate the two exchanges that share a pair.
+
+We resampled 94 pairs from A and 97 from B with replacement within
+each list. Keep both exchanges and both clocks together. Average
+the pair changes within each list, then give the lists equal weight.
+For a direct check, counts by net hits per pair (-2, -1, 0, 1, 2)
+were 2, 10, 65, 17, 0 on A and 0, 18, 65, 13, 1 on B.
+
+The [replay](../../experiments/coda-rate/run.py) computes the full
+bootstrap distribution by convolving each list's pair frequencies
+once per draw, then combining the two distributions. We report the
+2.5th and 97.5th percentiles. A separate check with 20,000 random
+resamples gave similar limits. Pairs can still share conditions and
+the two tags recorded the same encounter. These intervals cannot
+tell us how the effect varies between recordings.
+
 ## Would we have seen an improvement?
 
-In artificial 10 Hz noise we added pulses on the nearest sample
-using one known map at a time. Both controls cleared the ten-point
+The 51.52% across both halves already known from #4269 made a
+five-point gain look unlikely before testing the late half, unless
+the original clock hid a strong trace. This is a qualitative
+assessment in hindsight. We did not estimate power in advance.
+
+In artificial 10 Hz noise we added pulses of 0.5 on the nearest
+sample of the **first acceleration axis (column 0)**. Each sensor
+got its own early marks and the other list's late marks. We never
+planted its own late marks, so L and D cannot assess recovery in
+these controls. We used the companion score C for that check.
+Both controls cleared the ten-point
 requirement over shifts. When the line was right it gained 12.26
 points. When the original offset was right the line cost 9.19.
 
@@ -85,7 +118,20 @@ points. When the original offset was right the line cost 9.19.
 | Line | 82.24 | 94.50 | 49.35 |
 | Original | 93.72 | 84.54 | 48.98 |
 
-This shows sensitivity to one imposed signal strength.
+Even when the line was correct, the original clock retained 82.24%.
+The observed 50.50% was much closer to its shifted 48.45%.
+
+### Additional controls after review
+
+We reused the same noise and training times. With the line as
+the true clock, splitting each 0.5 pulse between the two adjacent
+samples in proportion to time gave 80.96% for the original clock
+and 90.06% for the line. Reducing the nearest-sample pulse to 0.1
+gave 56.78% and 61.46%, a gain of only 4.68 points. Repeating
+the two original controls on column 1 instead of column 0 gave
++11.20 and -9.23 points respectively. These checks do not enter
+the decision.
+
 [Nearest-sample pulses](https://github.com/DenisSergeevitch/whales2human/pull/4282)
 can give strong timing scores. The test cannot establish
 subsample precision or rule out a weaker trace. Codas and search
@@ -107,7 +153,9 @@ rules and exact inputs. Use the [replay commands](../../experiments/README.md#co
 An automated workflow prepared the plan and analysis. A separate
 implementation reproduced the counts, scores, controls and omission
 range. The original schedules and training blocks matched the
-pinned #4269 calculation exactly. The line and median are fixed
+pinned #4269 calculation exactly. The replay verifies the SHA-256
+of [score.py](../../experiments/click-imprint/score.py) at
+`3a157195e` after normalizing CRLF to LF. The line and median are fixed
 inputs. Neither earlier branch is needed to run the comparison.
 
 The [sensor check on caller names](../current/click-maker.md#can-a-sensor-trace-check-the-names)

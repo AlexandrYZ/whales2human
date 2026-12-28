@@ -10209,8 +10209,11 @@ python -I experiments/coda-rate/run.py "$D/S429C/clall.txt" --control &&
 python -I experiments/coda-rate/run.py "$D/S429C/clall.txt" "$D/S06"
 ```
 
-Expect five tests and 94/97 late pairs. The line gains 12.2615
+Expect eight tests and 94/97 late pairs. The line gains 12.2615
 points when planted and 0.0247 points on acceleration (`Decision fail`).
+The [95% pair bootstrap interval](../theories/failed/coda-rate.md#how-uncertain-is-the-difference)
+runs from -4.2142 to +4.2471 points. The four additional controls
+after review leave the original decision unchanged.
 
 ## Motion at search clicks
 
