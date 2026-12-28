@@ -1,11 +1,14 @@
 """Boundary and rotation checks with no third-party files."""
 import sys
 import unittest
+from collections import Counter
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from review import cluster, grid, rates
 from run import Fit, Score, US, ceiling, eligible, hits, predict, summarize, thin, winner
 
 
@@ -60,6 +63,36 @@ class TriangleTests(unittest.TestCase):
             withheld[i] = Fit(set(), None, True)
             with self.subTest(target=name):
                 self.assertEqual(list(predict(withheld))[i], ("depth", early[i].lag))
+
+
+class ReviewTests(unittest.TestCase):
+    def test_grid_covers_entire_padded_blocks(self):
+        x = np.array([28, 51]) * US  # blocks [20,40) and [40,60)
+        y = np.array([3, 77]) * US
+        self.assertEqual(grid({0, 7}, 7, x, y, (0, 80)), {-14, -7, 0, 7, 14})
+        self.assertEqual(grid({0}, 7, x, y, (4, 76)), {-7, 0, 7})
+
+    def test_exact_rates_against_all_labelled_draws(self):
+        scores = [1, 2, 2, 3, 4, 4, 5]
+        ids = set(range(len(scores)))
+        total = higher = unique = 0
+        for a in combinations(ids, 3):
+            for b in combinations(ids - set(a), 2):
+                left = [scores[i] for i in a]
+                right = [scores[i] for i in b]
+                total += 1
+                if max(left) > max(right):
+                    higher += 1
+                    unique += max(left) >= 3 and left.count(max(left)) == 1
+        self.assertEqual(rates(Counter(scores), 3, 2), (higher / total, unique / total))
+        self.assertLess(unique, higher)
+
+    def test_leader_below_three_does_not_qualify(self):
+        self.assertEqual(rates(Counter([0, 1, 2]), 1, 2), (1/3, 0))
+
+    def test_cluster_uses_interval_medians_and_both_edges(self):
+        matches = [(0, -0.01), (29, 0.01), (30, 0.05), (60, 0.100001)]
+        self.assertEqual(cluster(matches), (3, 2, 0.100001))
 
 
 if __name__ == "__main__":

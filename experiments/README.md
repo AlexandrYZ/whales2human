@@ -41728,11 +41728,14 @@ outside the checkout. Python 3.12 and NumPy 2.2.6.
 ```sh
 python -I experiments/gulf-triangle/test_method.py &&
 python -I experiments/gulf-triangle/run.py --control &&
-python -I experiments/gulf-triangle/run.py "$D/S429C/clall.txt"
+python -I experiments/gulf-triangle/run.py "$D/S429C/clall.txt" &&
+python -I experiments/gulf-triangle/review.py "$D/S429C/clall.txt"
 ```
 
-Expect eight tests, four artificial recoveries and `Decision shift won`
-on the recordings. No rotation qualified.
+Expect twelve tests and four artificial recoveries. The original
+`Decision shift won` marks a failed selection. No rotation qualified.
+The [local comparison](../theories/failed/gulf-triangle.md#how-often-would-arbitrary-offsets-do-as-well)
+uses 236, 220 and 110 early offsets at 6 s spacing.
 
 ## Gulf tag depth clock
 

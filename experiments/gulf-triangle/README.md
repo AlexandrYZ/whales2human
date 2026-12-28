@@ -11,17 +11,25 @@ Only that file is needed. No manual matching.
 ```sh
 python -I experiments/gulf-triangle/test_method.py &&
 python -I experiments/gulf-triangle/run.py --control &&
-python -I experiments/gulf-triangle/run.py "$D/S429C/clall.txt"
+python -I experiments/gulf-triangle/run.py "$D/S429C/clall.txt" &&
+python -I experiments/gulf-triangle/review.py "$D/S429C/clall.txt"
 ```
 
-Expect eight tests, four matching planted and recovered labels,
+Expect twelve tests, four matching planted and recovered labels,
 then 425, 481, 560 eligible blocks early and 180, 180, 33 late.
 The real run prints `Decision shift won` and `Sensitivity shift won`.
+These are the original selection labels. A shift ranked first in
+at least one comparison. The labels cannot rule out a schedule.
 An absent prediction is printed as `(None, None)`. Empty hit rows
 for shifted comparisons are suppressed. Block indices start at
 zero on each first list. Divide by 30 and round down for the
 ten-minute bin. The last count after dropping one occupied bin
 is descriptive. It does not rerank the competitors.
+
+The [post-review script](review.py) prints the alternative block
+counts, delay clusters, frequency of each interval count and exact
+group comparisons. Expect 236, 220 and 110 early centres at step
+6 s. See the [tables](../../theories/failed/gulf-triangle.md#how-often-would-arbitrary-offsets-do-as-well).
 
 ## Coverage check added after scoring, 28 December 2026
 
@@ -69,3 +77,13 @@ We knew the results and the reviewer's estimates. No new test set.
    Count how many such medians fit in any one closed window of
    total width 50 ms. This checks repeatability at one delay
    separately from the within-block match.
+
+For the exact count let m and n be the two group sizes and N the
+number of available centres. For each possible top score let L be
+the number of centres below it and F the number at it. Choose the
+n rivals from L. Choose the m contenders from the remaining L+F-n
+centres, excluding choices entirely below the top score. For a
+unique leader, require a score of at least three and choose one
+of F and m-1 of the remaining L-n. Sum over scores and divide by
+`C(N,n) C(N-n,m)`, where C counts combinations. Swap m and n for
+the other group. The tests also enumerate a small tied example.
