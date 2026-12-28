@@ -208,6 +208,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3909 · Timing errors in W01](position-errors.md) · The prediction failed in 4/4 blocks. Deleting click four lost 819 of 2,157 comparisons and 74.83 excess hits. Shifting times lost 792 comparisons and 99.67 excess hits, all through attrition. Measure omissions and timestamp errors jointly using independently marked trains near the W01 threshold. @eugeneasib · [#3909](https://github.com/DenisSergeevitch/whales2human/pull/3909) Review update. Half the planted slowdowns were 102 ms. After @crimeacs’s review, the shift loss fell from 0.1101 to 0.0270 at 104 ms in a separate synthetic mask test. The four blocks share templates.
 
+[T-4410 · Wrong caller names](caller-permutations.md) Both timing slopes survive every within-date reassignment. Which feasible exchanges could reverse prediction on a fixed set of calls?
+
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation.md). Measure clock and directional errors on one continuous track before choosing between lengths.
 
 [T-3910 · PmBoat recording overlap](pmboat-overlap.md) · The public Dryad listing has no event index. Nineteen of 25 training rows have calendar candidates, unchanged by a one-day buffer. Hatteras and one Norfolk match differ in location by 33.66 and 11.81 km. Use an authorized version-linked event manifest with original recorder, disk, channel, times and clock corrections before assigning independent review groups. @eugeneasib · [#3910](https://github.com/DenisSergeevitch/whales2human/pull/3910) Review update. After @crimeacs’s review we separated deployment calendars (3,335/3,382 matching days) from individual files (28/803). Neither identifies reused events.
@@ -363,8 +365,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
-
-[T-4410 · Wrong caller names](caller-permutations.md) Both timing slopes survive every within-date reassignment. Which feasible exchanges could reverse prediction on a fixed set of calls?
 
 | Track | What a new contributor could bring |
 | --- | --- |

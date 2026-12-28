@@ -2,8 +2,6 @@
 
 # Discovery review history
 
-2026-12-28 · @weals-theater · [#4410](https://github.com/DenisSergeevitch/whales2human/pull/4410) · [T-4410](experiments/caller-permutations/README.md) · No discovery changed. The [gain guarantee](experiments/caller-permutations/certificate.md) is conditional on fixed type counts in one reused sample. The adverse assignments establish no actual errors, listener or behavioral effect.
-
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
@@ -7014,6 +7012,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @loglapa · [#3764](https://github.com/DenisSergeevitch/whales2human/pull/3764) · No discovery changed. T-3764 · [Splitting the timing contrast](theories/failed/cue-split.md) showed that current timing helped across all histories only before a planned omission.
 
 2026-12-27 · @ormeilu with OpenAI Codex · [#3768](https://github.com/DenisSergeevitch/whales2human/pull/3768) · No discovery changed. [The shared returns](experiments/return-reuse/README.md) explain the scope of a subgroup gain on spent recordings. No independent listener check.
+
+2026-12-28 · @weals-theater · [#4410](https://github.com/DenisSergeevitch/whales2human/pull/4410) · [T-4410](experiments/caller-permutations/README.md) · No discovery changed. The [gain guarantee](experiments/caller-permutations/certificate.md) is conditional on fixed type counts in one reused sample. The adverse assignments establish no actual errors, listener or behavioral effect.
 
 2026-12-27 · @loglapa · [#3772](https://github.com/DenisSergeevitch/whales2human/pull/3772) · No discovery changed. T-3772 · [Averaging borrowed calls](theories/failed/donor-order.md) reversed an omission result under a different comparison.
 
