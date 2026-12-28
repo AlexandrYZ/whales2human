@@ -34,6 +34,7 @@ def get(url, start, end, size):
 def download(folder):
     files = json.loads(subprocess.check_output(["curl", "-fsSL", "--retry", "2", CATALOG]))
     pins = (HERE.parent / "listing-share/inputs.sha256").read_text().splitlines()
+    expected = (HERE / "pressure.sha256").read_text().splitlines()
     folder.mkdir(exist_ok=True)
     for tag in TAGS:
         name = ("sw14_" if tag == "119b" else "sw15_") + tag + "prh10.mat"
@@ -50,7 +51,9 @@ def download(folder):
             raw = get(url, 184, 183+n*8, meta["size"])
             dest.write_bytes(head+raw)
         data = dest.read_bytes()
-        print(hashlib.sha256(data).hexdigest(), len(data), tag, flush=True)
+        line = f"{hashlib.sha256(data).hexdigest()} {len(data)} {tag}"
+        require(line in expected, f"{tag} range mismatch")
+        print(line, flush=True)
 
 
 if __name__ == "__main__":

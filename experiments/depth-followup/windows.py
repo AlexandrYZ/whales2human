@@ -109,11 +109,21 @@ def roster(tag, p, marks, ceiling, trim):
             offsets = sorted(outcomes[t][1][0] for t in unknown if outcomes[t][1][1] == kind)
             if offsets:
                 print("  seconds before", kind, ranges(offsets))
-    for t in cues:
-        prefix = z[:t+1]
-        assert history(prefix, t, skip, ceiling) == cues[t]
-        prior = {u: h for u in controls if u <= t and (h := history(prefix, u, skip, ceiling))}
-        assert match(t, cues[t], prior, -1) == match(t, cues[t], controls, -1)
+    # Rebuild earlier decisions with all later samples and marks absent.
+    prefix = []
+    prior = {}
+    last = -1000
+    for t in range(stop):
+        prefix.append(z[t])
+        if t in marks:
+            last = t
+        h = history(prefix, t, skip, ceiling)
+        if h and t-last > 120:
+            prior[t] = h
+        if t in cues:
+            assert h == cues[t]
+            assert match(t, h, prior, -1) == match(t, cues[t], controls, -1)
+    assert prior == controls
     return cues, controls, outcomes
 
 
