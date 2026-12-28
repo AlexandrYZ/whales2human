@@ -7,15 +7,17 @@ of the recordings, in half of them, or in all that have such a whale among up to
 How the recordings of an encounter share the draw:
   by itself     every recording has a place of its own, as the test supposes
   same part     all recordings of an encounter take the same part of their silent seconds, say the last of the first tenth
-  worst case    the silent seconds of each recording are put in order by how many more hunts than usual begin there, and all recordings of an encounter take the same rank. No other way to share makes the sum of an encounter
-                vary more. Once in the order of question 1 and once in that of question 2"""
+  same rank     the silent seconds of each recording are put in order by how many more hunts than usual begin there, and all recordings of an encounter take the same rank. No other way to share makes the sum of an encounter
+                vary more. Once in the order of question 1 and once in that of question 2
+
+These are arrangements that we made up, and the shares below hold for them alone. They are no upper bound: what makes a sum vary most need not make it cross both limits most often (@DenisSergeevitch)"""
 import collections, concurrent.futures, os, pathlib, sys
 if "--help" in sys.argv or len(sys.argv) != 4: print(__doc__); raise SystemExit
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import numpy as np
 import callers
 
-KINDS = "by itself", "same part", "worst case for question 1", "worst case for question 2"
+KINDS = "by itself", "same part", "same rank, by question 1", "same rank, by question 2"
 THERE = 0.2, 0.5, 1.0                                         # in so many of the recordings the caller is a whale that hunts there
 MOVES, TRY = 999, 6                                       # places drawn for the p of each study, 9,999 in the score; recordings tried for each one with calls
 
