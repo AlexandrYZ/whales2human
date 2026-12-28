@@ -111,3 +111,17 @@ No inference about absence of a reaction, onset or live forecast skill.
 Replay from root with `python3 -I experiments/pace-views/audit.py`.
 Provide triplet locators and screen decisions for every miss, independently
 reselect from the compressed rows and verify counts and primary contrast.
+
+## 28 December 2026 · after the primary score
+
+The midpoint's smaller error (258.689 vs 280.324 ms) could just reflect
+averaging a noisy gap with a typical local value. Before computing a new
+comparison, freeze this descriptive control on all 4,432 step 2 cases.
+Use every step 1 gap at the site on that night with midpoint from t−600
+through t−60 seconds inclusive. Average B with the median of those gaps
+(midpoint of the middle two for even counts). Without history, abstain
+for all three forecasts. Report identical-support MAE, nightly errors
+and range of A-midpoint minus control MAE after each night deletion.
+If the A midpoint does no better than this control, the original gain
+alone cannot support a neighbour-specific advantage. No new test split
+or change to the primary verdict.
