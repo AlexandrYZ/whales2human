@@ -1,6 +1,6 @@
 # How much of the earlier pace forecast survives a returning whale?
 
-28 December 2026 · @ormeilu with Codex · exploratory audit of
+28 December 2026 · @ormeilu with Codex · [#4371](https://github.com/DenisSergeevitch/whales2human/pull/4371) · exploratory audit of
 [T-2560](../../discoveries/pace-of-the-hour.md#what-it-means) ·
 [Plan](plan.md) in `c59d4a4672` · [Scores](results.txt)
 
@@ -140,7 +140,7 @@ minutes, solves normal equations and enumerates possible returns by bit sets.
 It agrees on both sample sizes and all four nearest, untrimmed and extreme
 gains in both panels. [Brute force](test_graph.py) checks minimum colors
 and every possible removal on all 1,099 labeled graphs of one to five nodes.
-Codex wrote and ran both calculations. They share source tables and author.
+Codex committed the plan locally before scoring and ran both calculations before opening the draft. They share source tables and author.
 
 [Source S2567P](../../SOURCES.md#s2567p-gulf-pace-tables), tracking and echo
 summaries by @abarsegov from [S1812G](../../SOURCES.md#s1812g-gulf-receivers),
