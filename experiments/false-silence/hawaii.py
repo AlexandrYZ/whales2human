@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 HERE = pathlib.Path(__file__).resolve().parent
+MENDED = HERE / "hawaii-hours.csv.gz"
 KINDS = {
     "Pc": "false killer whale",
     "Sb": "rough-toothed dolphin",
@@ -26,25 +27,27 @@ DAY = pd.Timedelta("1D")
 
 
 def table(folder, site):
-    """one row for each row of the file: t is universal time (the file runs on Hawaiian time, 10 hours behind), any tells whether a kind was marked. The hours in the file are days since year 0"""
+    """one row for each row of the file: t is universal time (the file runs on Hawaiian time, 10 hours behind), any tells whether a kind was marked, deployment which recorder it was. The hours in the file are days
+    since year 0. Recorder 16 went on until 3 April 2014, 15:00, when 17 was there already. For these hours the row of 16 comes first"""
     d = pd.read_csv(pathlib.Path(folder) / f"{site}_allCounts.csv")
     d["t"] = (pd.Timestamp("1970-01-01") + pd.to_timedelta((d.hours - 719529).round(5), unit="D")).dt.round("h") + pd.Timedelta("10h")
     d["any"] = d[[f"{k}_counts" for k in KINDS]].sum(axis=1) > 0
+    d["deployment"] = 0
+    for r in DEPLOYMENTS[DEPLOYMENTS.site == site].itertuples():
+        x = (d.t >= r.first) & (d.t < r.last + DAY)
+        if (site, r.number) == ("Hawaii", 16):
+            x &= ~d.t.duplicated(keep="first") & (d.t < "2014-04-03 16:00")
+        elif (site, r.number) == ("Hawaii", 17):
+            x &= ~d.t.duplicated(keep="last")
+        assert (d.deployment[x] == 0).all()
+        d.loc[x, "deployment"] = r.number
+    assert (d.deployment > 0).all()  # each row belongs to one recorder
     return d
 
 
-def rows(t, site):
-    """{deployment: its rows in the table}. Recorder 16 went on until 3 April 2014, 15:00, when 17 was there already. Its row comes first"""
-    out, first, last = {}, ~t.t.duplicated(keep="first").to_numpy(), ~t.t.duplicated(keep="last").to_numpy()
-    for d in DEPLOYMENTS[DEPLOYMENTS.site == site].itertuples():
-        x = ((t.t >= d.first) & (t.t < d.last + DAY)).to_numpy()
-        if (site, d.number) == ("Hawaii", 16):
-            x = x & first & (t.t < "2014-04-03 16:00").to_numpy()
-        elif (site, d.number) == ("Hawaii", 17):
-            x = x & last
-        out[d.number] = np.flatnonzero(x)
-    assert sorted(np.concatenate(list(out.values()))) == list(range(len(t)))  # each row belongs to one deployment
-    return out
+def rows(t):
+    """{deployment: its rows}"""
+    return {int(n): np.flatnonzero(t.deployment == n) for n in t.deployment.unique()}
 
 
 def days(x):
@@ -57,7 +60,7 @@ def stretches(folder, least=10, most=4, usual=7):
     out = []
     for r in DEPLOYMENTS.itertuples():
         d = table(folder, r.site)
-        h = days(d.iloc[rows(d, r.site)[r.number]])
+        h = days(d[d.deployment == r.number])
         low = h[h <= most]
         for _, v in low.groupby((low.index.to_series().diff() != DAY).cumsum()):
             if len(v) >= least:
@@ -66,23 +69,19 @@ def stretches(folder, least=10, most=4, usual=7):
 
 
 def mend(d, site="Hawaii"):
-    """the table with the counts of the columns that slipped at their right hours. The rows of recorder 16 after 23 March 2014, 18:00, get none"""
-    r = pd.read_csv(HERE / "right-hours.csv", parse_dates=["utc"])
-    r = r[(r.site == site) & ~((r.site == "Hawaii") & (r.deployment == 16) & (r.utc >= "2014-03-23 18:00"))]
-    for kind, g in r.groupby("kind"):
-        d[f"{kind}_counts"] = d.t.map(g.set_index("utc")["count"]).fillna(0)
+    """the table with the counts of the columns that slipped at their right hours"""
+    m = pd.read_csv(MENDED, parse_dates=["utc"])
+    m = m[m.site == site].set_index(["deployment", "utc"]).loc[pd.MultiIndex.from_frame(d[["deployment", "t"]])]
+    for kind in KINDS:
+        d[f"{kind}_counts"] = m[kind].to_numpy()
     d["any"] = d[[f"{k}_counts" for k in KINDS]].sum(axis=1) > 0
     return d
 
 
 def silent(d, site="Hawaii"):
     """the rows that silences.csv names"""
-    out = pd.Series(False, index=d.index)
     s = pd.read_csv(HERE / "silences.csv", parse_dates=["first_utc", "last_utc"])
-    for b in s[(s.source == "S2808H") & (s.site == site)].itertuples():
-        x = d.t.between(b.first_utc, b.last_utc)
-        out |= x & (d.duplicated("t", keep="last") | (d.t < "2014-03-25")) if b.deployment == "16" else x
-    return out
+    return sum((d.deployment == int(b.deployment)) & d.t.between(b.first_utc, b.last_utc) for b in s[(s.source == "S2808H") & (s.site == site)].itertuples()) > 0
 
 
 def changes(folder):
@@ -108,5 +107,5 @@ if __name__ == "__main__":
     print(int(s[s.counts].days.sum()), "days,", int(s[s.counts].hours_heard.sum()), "hours with a kind in them; left out", int((~s.counts).sum()), "in deployments that are quiet as a whole")
     for r in DEPLOYMENTS.itertuples():
         d = table(sys.argv[1], r.site)
-        h = days(d.iloc[rows(d, r.site)[r.number]])
+        h = days(d[d.deployment == r.number])
         print(f"{r.site} {r.number}, {len(h)} whole days, middle {h.median():.0f} hours, hours a day:", " ".join(str(int(v)) for v in h))

@@ -114,7 +114,7 @@ def runs(folder, tables):
     have, out = files(folder), []
     for site, letter in LETTERS.items():
         t = table(tables, site)
-        for number, i in rows(t, site).items():
+        for number, i in rows(t).items():
             x = t.iloc[i]
             seen = np.unique(np.concatenate([starts(p).floor("h").to_numpy() for (name, _), p in have.items() if name == f"{letter}{number:02d}"]))
             k = np.r_[-1, np.flatnonzero(np.isin(x.t.to_numpy(), seen)), len(x)]
@@ -128,9 +128,9 @@ def runs(folder, tables):
                 )
         late = {c: starts(p) for (name, c), p in have.items() if name == f"{letter}02"}
         if site == "Kauai":
-            late = {c: s[s > t.iloc[rows(t, site)[2]].t.max() + pd.Timedelta("1h")] for c, s in late.items()}
+            late = {c: s[s > t.t[t.deployment == 2].max() + pd.Timedelta("1h")] for c, s in late.items()}
             print(
-                f"Kauai 2 has {sum(map(len, late.values()))} labels after the last hour of the table, {t.iloc[rows(t, site)[2]].t.max()}, until {max(s.max() for s in late.values() if len(s))}, {len(late['11'])} of them class 11"
+                f"Kauai 2 has {sum(map(len, late.values()))} labels after the last hour of the table, {t.t[t.deployment == 2].max()}, until {max(s.max() for s in late.values() if len(s))}, {len(late['11'])} of them class 11"
             )
     print(*(line for _, line in sorted(out, key=lambda q: -q[0])), sep="\n")
 

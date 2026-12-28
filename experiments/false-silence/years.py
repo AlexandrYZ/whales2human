@@ -3,7 +3,7 @@
   python3 years.py bars TABLES     which hours stand behind Figure 9 of Ziegenhorn and others 2023, by the height of its bars
   python3 years.py made TABLES     made-up tables without any quiet year: do the empty weeks make one, and does leaving them out mend it?
   python3 years.py score TABLES    the plan's second question
-  python3 years.py again TABLES    the same with the right hours of the five columns that slipped (right-hours.csv). Not planned
+  python3 years.py again TABLES    the same with the counts of the five columns that slipped at their right hours. Not planned
 
 figure9.csv holds the height of the bars in pixels, summed over the eight panels of the figure."""
 

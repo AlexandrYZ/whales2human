@@ -1,8 +1,8 @@
 """Do the columns of the Hawaiian table stand at the hours of the labels they were made from?
 
   python3 columns.py check LABELS TABLES       each column against its labels, before and after its counts are moved back, and the numbers of hours in the paper
-  python3 columns.py right LABELS TABLES       writes right-hours.csv: the counts of the seven columns that slipped, at their right hours
-  python3 columns.py copy LABELS TABLES OUT    writes the three files of the table once more, with these columns mended
+  python3 columns.py mended LABELS TABLES      writes hawaii-hours.csv.gz: the whole table with the counts of the seven columns at their right hours, and where there are no labels
+  python3 columns.py copy LABELS TABLES OUT    writes the three files of the table as they are, but for these columns. No row is left out
   python3 columns.py effect LABELS TABLES      what the slip does to the night, the months and the years off Hawaii Island
 
 LABELS is the folder that `python3 labels.py get LABELS` fills, TABLES that of the three files of the table.
@@ -12,7 +12,7 @@ import pathlib
 import sys
 import numpy as np
 import pandas as pd
-from hawaii import DEPLOYMENTS, HERE, KINDS, rows, table
+from hawaii import DEPLOYMENTS, KINDS, MENDED, rows, silent, table
 from labels import LETTERS, files, starts
 
 CLASS = {"Pc": "3", "Sb": "4", "Gm": "5_6", "Tt_Pe": "9", "Md": "1", "Zc": "2", "St": "7_8", "Ko": "10"}
@@ -29,7 +29,7 @@ def columns(folder, tables):
     have = files(folder)
     for site, letter in LETTERS.items():
         t = table(tables, site)
-        r = rows(t, site)
+        r = rows(t)
         order = sorted(r, key=lambda n: have[f"{letter}{n:02d}", "11"].name)
         for kind, c in CLASS.items():
             v, labels, back = t[f"{kind}_counts"].to_numpy(), np.zeros(len(t), int), np.zeros(len(t))
@@ -63,15 +63,19 @@ def slipped(folder, tables):
     return ((site, kind, t, r, v, labels, back, move) for site, kind, t, r, v, labels, back, none, move in columns(folder, tables) if ((v > 0) != (back > 0)).any())
 
 
-def right(folder, tables):
-    out = [
-        pd.DataFrame({"site": site, "deployment": n, "kind": kind, "utc": t.t.to_numpy()[i], "count": back[i]}).query("count > 0")
-        for site, kind, t, r, v, labels, back, _ in slipped(folder, tables)
-        for n, i in r.items()
-    ]
-    a = pd.concat(out).sort_values(["site", "kind", "utc"])
-    a.to_csv(HERE / "right-hours.csv", index=False, date_format="%Y-%m-%d %H:%M", float_format="%g")
-    print(len(a), "counts of", a.groupby(["site", "kind"]).size().to_dict())
+def mended(folder, tables):
+    out = []
+    for site in LETTERS:
+        d = table(tables, site)
+        d.insert(0, "site", site)
+        d["effort"] = np.where(silent(d, site), "no labels", "ok")
+        out.append(d.rename(columns={"t": "utc"} | {f"{k}_counts": k for k in KINDS}))
+    for site, kind, t, r, v, labels, back, _ in slipped(folder, tables):
+        d = out[list(LETTERS).index(site)]
+        d[f"{kind}_as_released"], d[kind] = v, back
+    a = pd.concat(out)[["site", "deployment", "utc", "effort", *KINDS, *(f"{k}_as_released" for k in KINDS if any(f"{k}_as_released" in d for d in out))]]
+    a.to_csv(MENDED, index=False, date_format="%Y-%m-%d %H:%M", float_format="%g", compression={"method": "gzip", "mtime": 0})
+    print(len(a), "rows.", a.groupby(["site", "effort"]).size().to_dict())
 
 
 def copy(folder, tables, out):
@@ -103,4 +107,4 @@ def effect(folder, tables):
 
 
 if __name__ == "__main__":
-    {"check": check, "right": right, "copy": copy, "effect": effect}[sys.argv[1]](*sys.argv[2:])
+    {"check": check, "mended": mended, "copy": copy, "effect": effect}[sys.argv[1]](*sys.argv[2:])
