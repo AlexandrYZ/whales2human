@@ -1,6 +1,6 @@
 # El Niño and the whales off Hawaii: an open file mended, and a look at other years
 
-28 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A note on data and method, no finding about whales. [Plan](plan.md), each planned count public before it was made.
+28 December 2026, @lemonleks, [#4580](https://github.com/DenisSergeevitch/whales2human/pull/4580). A note on data and method, no finding about whales. [Plan](plan.md), each planned count public before it was made.
 
 [Ziegenhorn and others 2023](https://doi.org/10.1038/s43247-023-01088-7) counted the clicks of eight classes of toothed whales off Hawaii Island and at Manawai (Pearl and Hermes Reef) between 2009 and 2019, and asked what the climate has to do with them. They gave their data and their program to everybody. We wrote the analysis again by the methods of the paper, and all 14 models came out with the variables of the paper and its explained deviance to one decimal place ([control.txt](control.txt)). For whoever uses these data:
 
