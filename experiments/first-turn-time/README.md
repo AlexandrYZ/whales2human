@@ -91,14 +91,25 @@ uses up to five more seconds beyond the ten scored seconds.
 With 15 seconds allowed for effort and the original end anchor, the
 interval includes one. An increase in effort remains unresolved.
 
-We repeated [@sergey-nechaev’s check](https://github.com/DenisSergeevitch/whales2human/pull/4492#pullrequestreview-6533554562)
-with [corrected pitch and heading](../posture-audit/turned.py) and found
-an elevated turn rate in the “Before, complete score before the next
-onset” row, [3.84 (1.56 to 9.43)](angles.txt) compared with 4.17 above,
-and in the “Only after” row, 2.10 (1.06 to 4.19). With all axes corrected,
-the later ratio is 1.91 (0.99 to 3.68), earlier effort remains uncertain
-at 2.24 (0.90 to 4.82), and the upper limit for turns measured entirely on
-either side of the 57 first codas rises from 2.13 to 2.42.
+**With all axes corrected, turning was elevated before the coda. An
+increase after it remains uncertain.** The [movement code](../largest-hidden-effect/limit.py#L37-L45)
+reads acceleration (`Aw`) alongside pitch and heading, so the
+[posture audit](../posture-audit/README.md#two-kinds-of-run-and-where-they-disagree)
+gives precedence to `whole`, which rotates all fields together.
+In the [replay](angles.txt), the “Before, complete score before the next
+onset” row gives 3.90 (1.56 to 9.71) for turns, compared with 4.17 above.
+“Only after” gives 1.91 (0.99 to 3.68). Earlier effort remains uncertain
+at 2.24 (0.90 to 4.82). For turns measured entirely on either side of
+the 57 first codas the upper limit rises from 2.13 to 2.42.
+
+We also reproduced [@sergey-nechaev’s mixed run](https://github.com/DenisSergeevitch/whales2human/pull/4492#pullrequestreview-6533554562)
+(`both`), with 3.84 (1.56 to 9.43) before and 2.10 (1.06 to 4.19)
+only after. On sw14_106b and sw14_114b this gives the same angles as
+`raw` because the [compass repair](../../tools/s06.py#L125-L136)
+recomputes them from axes unchanged by `both`. The [audit’s warning](../posture-audit/README.md#L145)
+about the compass sign on those tags still matters. The posture wrapper
+alone cannot fix it. Our [loader](first.py#L43) separately assumes the
+accelerometer axis had the wrong sign.
 
 Testing only the next start
 can admit an ongoing call. Allowing any later start can miss a closer
