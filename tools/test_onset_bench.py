@@ -226,6 +226,22 @@ class OnTheTables(unittest.TestCase):
             for name, r in self.recs.items():                      # the tables themselves are never written to
                 self.assertEqual(r.steps, tables[name])
 
+    def test_a_plant_from_the_rounded_step(self):
+        study = ob.make_study(self.recs, random.Random(11), "fixed")
+        before = {id(u): [s[:] for s in u.steps] for u in study.units}
+        ob.plant(study, "silence", random.Random(12), share=1.0, start="rounded")
+        moved = 0
+        for u in study.units:
+            allowed = {j for f in u.marks.at for j in range(f, f + ob.SPAN)}
+            moved += u.marks.at != u.marks.floor
+            for old, new in zip(before[id(u)], u.steps):
+                self.assertTrue(all(x == y or j in allowed for j, (x, y) in enumerate(zip(old, new))))
+            for s in u.steps:
+                self.assertTrue(all(s[j] == 0 for j in allowed if j < len(s)))
+        self.assertGreater(moved, 0)                               # some beginnings round up, so the two starts differ
+        with self.assertRaises(ValueError):
+            ob.plant(study, "silence", random.Random(12), start="ceiling")
+
     def test_the_tables_stay_as_read(self):
         fresh = ob.read("development")
         study = ob.make_study(self.recs, random.Random(11), "redrawn")

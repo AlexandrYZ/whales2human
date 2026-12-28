@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Independent recount of experiments/onset-bench/plan.md, written from the plan
-text and the nine tables only.  Standard library only.
+"""Second count of experiments/onset-bench/plan.md, written from the plan
+text and the nine tables only, by a second agent of the same model as the
+first program (Claude Code, Fable 5.2).  No person recounted.
+Standard library only.
 
     python3 -I recount.py asis                       # step 1, both sets
     python3 -I recount.py null test redrawn 2000     # set, world, studies
@@ -9,9 +11,19 @@ text and the nine tables only.  Standard library only.
 
 Run with the repository root as working directory.  Results are printed and
 also written as JSON next to this file.
+
+Added on 28 December 2026, after review and after the program was frozen.
+Without these options every study is drawn as before:
+
+    --plan-seeds      the seeds of the plan: studies from 0 (10000 with a
+                      response), Random(0) for the draws of weeks
+    --first-seed N    the first seed of the studies, in place of the above
+
+The tables are now checked by SHA-256 before anything runs.
 """
 import calendar
 import csv
+import hashlib
 import json
 import math
 import os
@@ -27,6 +39,19 @@ NBOOT = 1000
 NSETS = 200
 SEED_BASE = {'null': 7_000_000, 'silence': 8_000_000, 'exchange': 9_000_000}
 BOOT_SEED = 424242
+PLAN_BASE = {'null': 0, 'silence': 10_000, 'exchange': 10_000}
+PLAN_SEEDS = False          # --plan-seeds: Random(0) for the draws of weeks
+SHA = {
+    '2022-bouts.csv': '878f60ef1afe452a83ef5816ed780e85558904712715928db47b3d4b824498c4',
+    '2022-listeners.csv': '01e179d55243d1827a63ee76e056ce7fdfdd1058361b3facabc45f975d35ddc4',
+    '2022-recordings.csv': '22ec33ad9579764df90b7f5d3177e659757175592b4c7417262e843241182fa0',
+    '2023-bouts.csv': '173ab1419467840f841c5035e98b006350da9f2a594736bb25e9c401c1a4456b',
+    '2023-listeners.csv': '43efac6587e6ae61284d1f19120b24bb905b542831c3fabddf20fc2ed9d9a919',
+    '2023-recordings.csv': 'fdcc87b1291b2166dc0f486262f3da84774782bb155b7d290681914793d95c4d',
+    '2024-bouts.csv': '65db8ffbea482673b53457f2f982d5a8b177654b8b3011293566818ab83c1c31',
+    '2024-listeners.csv': '9c61016fb902dd0abf1f399e08a63284492d5b171a97932cc2da00efd3ee6e40',
+    '2024-recordings.csv': '62cef8f0a606af10ee9e07f8a38aafa64662bd86eb1b370f0af50131019fa5e9',
+}
 
 
 # ---------------------------------------------------------------- records
@@ -161,7 +186,18 @@ def profile(bouts, length):
     return begs, iA, iE
 
 
+def checked(setname):
+    """Stop unless the tables of the set are the files of the plan."""
+    for year in SETS[setname]:
+        for kind in ('recordings', 'bouts', 'listeners'):
+            name = '%d-%s.csv' % (year, kind)
+            with open(os.path.join(TABLES, name), 'rb') as f:
+                if hashlib.sha256(f.read()).hexdigest() != SHA[name]:
+                    sys.exit('%s is not the file of the plan. Nothing was run.' % name)
+
+
 def load(setname):
+    checked(setname)
     recs = {}
     for year in SETS[setname]:
         with open(os.path.join(TABLES, '%d-recordings.csv' % year), newline='') as f:
@@ -277,7 +313,7 @@ _BOOT = {}
 def boot_draws(n):
     d = _BOOT.get(n)
     if d is None:
-        rng = random.Random(BOOT_SEED + n)
+        rng = random.Random(0 if PLAN_SEEDS else BOOT_SEED + n)
         d = [[rng.randrange(n) for _ in range(n)] for _ in range(NBOOT)]
         _BOOT[n] = d
     return d
@@ -556,8 +592,9 @@ _W = None
 _ARGS = None
 
 
-def _init(setname, world, plant):
-    global _W, _ARGS
+def _init(setname, world, plant, plan_seeds=False):
+    global _W, _ARGS, PLAN_SEEDS
+    PLAN_SEEDS = plan_seeds
     _W = World(setname)
     _ARGS = (world, plant)
 
@@ -580,15 +617,21 @@ PKEYS = [('A', 'pA'), ('B', 'pB'), ('C', 'pC'), ('D', 'pD'), ('E', 'pE'),
          ('E2', 'pE2'), ('F score A', 'pFA'), ('F score E', 'pFE')]
 
 
-def run(setname, world, plant, nstud, procs):
-    base = SEED_BASE[plant or 'null']
+def run(setname, world, plant, nstud, procs, plan_seeds=False, first_seed=None):
+    base = (PLAN_BASE if plan_seeds else SEED_BASE)[plant or 'null']
+    if first_seed is not None:
+        base = first_seed
     seeds = [base + k for k in range(nstud)]
     t0 = time.time()
-    with Pool(procs, initializer=_init, initargs=(setname, world, plant)) as pool:
+    with Pool(procs, initializer=_init, initargs=(setname, world, plant, plan_seeds)) as pool:
         out = pool.map(_run, seeds, chunksize=4)
     out.sort()
     results = [r for (_s, r) in out]
     tag = '%s-%s-%s-%d' % (setname, world, plant or 'null', nstud)
+    if plan_seeds:
+        tag += '-planseeds'
+    if first_seed is not None:
+        tag += '-from%d' % first_seed
     with open(os.path.join(HERE, 'out-%s.json' % tag), 'w') as f:
         json.dump(results, f)
     report(tag, results, time.time() - t0)
@@ -643,6 +686,15 @@ def true5(nulls, planted):
 
 def main():
     a = sys.argv[1:]
+    plan_seeds, first_seed = '--plan-seeds' in a, None
+    if plan_seeds:
+        a.remove('--plan-seeds')
+    if '--first-seed' in a:
+        at = a.index('--first-seed')
+        first_seed = int(a[at + 1])
+        del a[at:at + 2]
+    if any(x.startswith('--') for x in a):
+        sys.exit('Unknown option. Nothing was run.')
     procs = int(os.environ.get('RECOUNT_PROCS', '12'))
     if not a or a[0] == 'asis':
         for s in ('test', 'dev'):
@@ -651,9 +703,9 @@ def main():
             for k in sorted(res):
                 print('   %-32s %s' % (k, res[k]))
     elif a[0] == 'null':
-        run(a[1], a[2], None, int(a[3]), procs)
+        run(a[1], a[2], None, int(a[3]), procs, plan_seeds, first_seed)
     elif a[0] == 'plant':
-        res = run(a[1], 'redrawn', a[2], int(a[3]), procs)
+        res = run(a[1], 'redrawn', a[2], int(a[3]), procs, plan_seeds, first_seed)
         if len(a) > 4:
             with open(os.path.join(HERE, a[4])) as f:
                 true5(json.load(f), res)

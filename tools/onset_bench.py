@@ -297,14 +297,18 @@ def away(a, b):
     return abs((a - b + 180) % 360 - 180)
 
 
-def plant(study, how, rng, share=None):
-    """Put a response into the listeners' records, in the order of the units, their beginnings and their listeners"""
+def plant(study, how, rng, share=None, start="floor"):
+    """Put a response into the listeners' records, in the order of the units, their beginnings and their listeners.
+    start: "floor" is the step that holds the first slow click, as the plan says; "rounded" is the step that A, B and D
+    read as the onset. Added after a review on 28 December 2026 and used only by experiments/onset-bench/extra.py."""
     share = PLANT[how] if share is None else share
+    if start not in ("floor", "rounded"):
+        raise ValueError(start)
     for u in study.units:
         steps, n = None, len(u.steps[0])
         pairs = [(a, b) for a in range(len(u.bearings)) for b in range(a + 1, len(u.bearings))
                  if away(u.bearings[a], u.bearings[b]) >= APART]
-        for f in u.marks.floor:
+        for f in (u.marks.floor if start == "floor" else u.marks.at):
             span = range(f, min(f + SPAN, n))
             if how == "silence":
                 for k in range(len(u.steps)):

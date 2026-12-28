@@ -57024,12 +57024,12 @@ repaired shuffle. The lines before it did not change.
 python3 -I tools/onset_bench.py | diff experiments/onset-bench/output.txt -     # 4 minutes on eight cores, --jobs N for fewer
 python3 -I tools/onset_bench.py --published                                    # the counts of the pages on the tables as they are
 python3 -I tools/onset_bench.py --quick                                        # a tenth of the studies
-python3 -I tools/test_onset_bench.py                                           # 23 tests
+python3 -I tools/test_onset_bench.py                                           # 24 tests
 ~~~
 
 No output of `diff` means that every cell came out again. Seeds are fixed and the result does not depend on the number of processes. [The first run](onset-bench/output-first.txt) is kept as it came out, before the lines marked "Added after the first run" were printed. No manual steps.
 
-The second program was written by another agent from the plan and the tables alone. It has its own seeds, so expect [its output](onset-bench/recount.txt), in the order of the commands below, and not that of the first. It does not check the tables, so run it after `--published`. It writes `out-*.json` beside itself, which are not kept. All seven runs take about a minute on twelve cores (`RECOUNT_PROCS` sets their number).
+The second program was written from the plan and the tables alone by a second agent of the same model (Claude Code, Fable 5.2). No person recounted. It has its own seeds, so expect [its output](onset-bench/recount.txt), in the order of the commands below, and not that of the first. Since 28 December it checks the SHA-256 of the tables too, and `--plan-seeds` gives it the seeds of the first program. It writes `out-*.json` beside itself, which are not kept. All seven runs take about a minute on twelve cores (`RECOUNT_PROCS` sets their number).
 
 ~~~sh
 python3 -I experiments/onset-bench/recount.py asis
@@ -57039,6 +57039,12 @@ python3 -I experiments/onset-bench/recount.py null dev redrawn 2000
 python3 -I experiments/onset-bench/recount.py null dev fixed 2000
 python3 -I experiments/onset-bench/recount.py plant test silence 500 out-test-redrawn-null-2000.json
 python3 -I experiments/onset-bench/recount.py plant test exchange 500 out-test-redrawn-null-2000.json
+~~~
+
+Every other run that the page cites is in one script, written on 28 December after review. Expect [its output](onset-bench/extra.txt). Each part can be run alone by its name: `band`, `rounded`, `gate`, `shared`, `pairs`, `seeds`, `apart`, `larger`.
+
+~~~sh
+python3 -I experiments/onset-bench/extra.py | diff experiments/onset-bench/extra.txt -     # 10 minutes on eighteen cores
 ~~~
 
 ## Which clicks could have arrived?
