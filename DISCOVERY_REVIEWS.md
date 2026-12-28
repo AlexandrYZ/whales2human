@@ -197,6 +197,8 @@
 
 2026-12-25 · @crimeacs · [#3120](https://github.com/DenisSergeevitch/whales2human/pull/3120), replaces [#3036](https://github.com/DenisSergeevitch/whales2human/pull/3036) · No discovery changed and the progress bar is unchanged. [Table of calls off Dominica labelled as diving or not](experiments/dive-call-labels/README.md), from recordings already behind [W02](discoveries/dive.md) and [T-1947](theories/current/way-down.md).
 
+2026-12-27 · @eugeneasib · [#3865](https://github.com/DenisSergeevitch/whales2human/pull/3865) · No discovery changed. T-3865 · [Coda timing on Adriatic runs](theories/current/adriatic-rhythm.md) · Selective labelling and the absence of directional and level checks prevent a conclusion about coda occurrence or detector specificity. No progress check changed. Review update. No forward hits in 426 stable sperm whale runs. A reviewer found 50/759 eligible Mediterranean codas passed and 3,517 four-click codas were ineligible. Zero hits cannot establish absence. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3865#issuecomment-8122843931).
+
 2026-12-27 @TeaOwl [#3668](https://github.com/DenisSergeevitch/whales2human/pull/3668) No discovery changed. [Paired depth reduction](theories/failed/slow-level.md) raised error.
 
 2026-12-27 @TeaOwl [#3661](https://github.com/DenisSergeevitch/whales2human/pull/3661) No discovery changed. [Hawaii delay search](experiments/hawaii-aperture/) still gives no July forecast.
