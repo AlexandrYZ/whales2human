@@ -4,7 +4,7 @@
 - **PR:** [#4145](https://github.com/DenisSergeevitch/whales2human/pull/4145)
 - **Frozen plan:** [`experiments/s19a-overlap-vs-nonoverlap-mean-ici/plan.md`](../../experiments/s19a-overlap-vs-nonoverlap-mean-ici/plan.md) (committed in `9bfc3334f` before scoring)
 - **Scorer & stdlib verifier:** [`score.py`](../../experiments/s19a-overlap-vs-nonoverlap-mean-ici/score.py) · [`check.py`](../../experiments/s19a-overlap-vs-nonoverlap-mean-ici/check.py) (`CHECK_PASS max_diff=1.388e-17`)
-- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date across 18 dates to avoid `T-3074` dual-tag duplicates). Earlier looks: T-1487, T-2524, T-3074, T-3388, T-3549, T-3572, T-3597, T-3635, T-4077, T-4078, T-4110–T-4114, T-4131–T-4135.
+- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date across 14 calendar dates (normalized from 18 raw Date spellings) to avoid `T-3074` dual-tag duplicates). Earlier looks: T-1487, T-2524, T-3074, T-3388, T-3549, T-3572, T-3597, T-3635, T-4077, T-4078, T-4110–T-4114, T-4131–T-4135.
 
 ## Plain-language summary
 
