@@ -7202,3 +7202,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4070](https://github.com/DenisSergeevitch/whales2human/pull/4070) · No discovery changed and the progress bar is unchanged. [T-4070 · Post-buzz vs. pre-buzz reliable RC median click pace (ICI_med) in S299R](theories/failed/s299r-post-buzz-rc-pace-vs-pre-buzz.md): `NOT_SUPPORTED` (`P1` `-0.1056`, exact `p_day = 0.23438`, `10` day-clusters; stdlib `check.py` max diff `1.388e-17`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
+2026-12-27 · @kviz781 · [#4071](https://github.com/DenisSergeevitch/whales2human/pull/4071) · No discovery changed and the progress bar is unchanged. [T-4071 · Foraging buzz duration vs. preceding reliable RC train duration in S299R](theories/failed/s299r-buzz-duration-vs-preceding-rc-dur.md): `NOT_SUPPORTED` (`P1` `-0.0931`, exact `p_day = 0.06396`, `12` day-clusters; stdlib `check.py` max diff `4.163e-17`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
+
