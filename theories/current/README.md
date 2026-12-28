@@ -434,6 +434,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4233 · A tempo contrast can persist when the codas change places](episode-order.md) · @weals-theater · [#4233](https://github.com/DenisSergeevitch/whales2human/pull/4233). A +0.491 difference on 14 days retains +0.456 when transition kinds stay attached to marks, +0.371 without them and +0.466 with count retained.
+
 [T-3787 · Can changing pace beat a fixed partner?](pace-crossover.md) Only 34 of 743 trios distinguish choosing by pace from fixed preferences. Check for repeated switches before scoring new recordings.
 
 [T-3778 · Does the number still identify the track after recalibration?](track-numbers.md) Of 769 joins 96 miss by over 45°. In 25 of these another number fits the bearing and shares two minutes. Compute pace and depth from the same tracks.
