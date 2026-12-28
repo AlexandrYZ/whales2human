@@ -1,0 +1,67 @@
+# T-4578 · After a track first appears, does a whale already followed close the distance to it?
+
+**Inconclusive.** On the published minute tables, a whale already followed closed the distance to a newly listed track by **+5.9 m** more than it closed the distance to other whales already followed in the same minutes. The planned floor was met. The shift comparison did not beat chance (p = 0.405). A 100 m extra closing is not excluded: the recorder-day means run from −154 m to +182 m. One recorder, `BLE2019-705`, went the other way (−25 m).
+
+Owner @a-sido, with Cursor Auto. Exploratory: these tables already served [T-4566](https://github.com/DenisSergeevitch/whales2human/pull/4566), [T-3175](../../discoveries/newcomer-course.md) and [T-1760](newcomer.md). No discovery changed and the progress bar is unchanged. The clean-beginning turning test of [T-3944](already-clicking.md) remains unrun.
+
+## Why this question
+
+[T-4566](https://github.com/DenisSergeevitch/whales2human/pull/4566) asked whether a resident turns towards a track that has just appeared, and found no extra closing of the bearing gap. [T-3175](../../discoveries/newcomer-course.md) asked whether the newcomer heads for the hunters, and found it does not. Neither scored the distance between the resident and the new track. [Come nearer](listener-summary.md) is still hardly tested for a listener.
+
+The clean-beginning turning test was not run. T-3944 required 910 effective listeners and found 447. The published clean rule still leaves 104 beginnings and 110 listener votes at `BLE2018-384`, and no new season has been added to the tables.
+
+## The test
+
+[Plan](../../experiments/resident-close-newcomer/plan.md), frozen in `689d3f6d77` before any pair distance around a listed appearance was computed. Screens for a listed appearance are those of T-4566. A pair is scored only when both whales have depth and range in the appearance minute and the next minute, and the resident has at least one other already followed whale with depth and range in those same minutes. Distance uses the published [pairs.py](../../experiments/whale-minutes/pairs.py) formula.
+
+The prediction was extra closing towards the new track, beyond the resident's closing to the other whales. The claim fails if that excess is at most 0, or if the recorder-day interval lies entirely below +100 m. It is inconclusive if the floor is missed, or if the excess is greater than 0 but the shift p is above 0.05.
+
+## Result
+
+| Step | Count |
+| --- | ---: |
+| New tracks after the listed-appearance screens | 7,053 |
+| Bearing pairs, as in T-4566 | 3,762 |
+| Both whales with depth and range in both minutes | 857 |
+| With a comparison whale | **586** |
+| Recorder-days, recorders | 37, 4 |
+
+| | Equal-day mean |
+| --- | ---: |
+| Closing to the new track | −1.0 m |
+| Closing to other whales already followed | −6.9 m |
+| **Excess** | **+5.9 m** |
+
+Shift p = 0.405. Without the busiest day, `BLE2018-508` on 10 September 2018 (121 of 586 pairs), the excess is +5.2 m. Without days of empty `kind`, +2.7 m. Without `BLE2018-508`, +2.5 m.
+
+| Recorder | Pairs | Equal-day excess |
+| --- | ---: | ---: |
+| `BLE2017-501` | 3 | −1.7 m |
+| `BLE2018-384` | 199 | +22.8 m |
+| `BLE2018-508` | 195 | +34.1 m |
+| `BLE2019-705` | 189 | −25.0 m |
+
+Half the pairs closed on the new track (0.502). The largest day mean is +397 m on `BLE2018-384`, 15 October 2019, from 4 pairs. The smallest is −185 m on the same recorder, 28 October 2019, from 1 pair.
+
+A second program from the plan matches the counts, the primary, the shift p and the verdict. One pair was recomputed by hand: excess −24.677358 m on `BLE2017-501`, `20180206T194331Z`.
+
+## Limits
+
+- A listed appearance is not a proven start of clicking. [T-3944](already-clicking.md) found a faint train before about half of such beginnings at one recorder.
+- Depth and range come from echoes. The published middle error is 6% of the range and 20 m of depth, and two recorders side by side differ by 32 m. A 5.9 m excess sits inside that error.
+- Almost every scored pair is at Blake Escarpment. `BLE2018-384` and `BLE2019-705` share several October and November 2019 dates.
+- A recorder hearing both tracks does not show that either whale heard the other.
+- The turning test after a clean beginning remains unrun.
+
+## Next
+
+A distance test that can see 100 m needs either smaller echo error, or tags with a measured range. The turning test still needs about twice as many clean beginnings.
+
+## Replay
+
+```sh
+python3 -I experiments/resident-close-newcomer/score.py
+python3 -I experiments/resident-close-newcomer/recount.py
+```
+
+Sound: [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire, JASCO Applied Sciences and NOAA. Minute tables: @lemonleks, [T-2986](../../tools/whale-minutes.md). No sound is published here.
