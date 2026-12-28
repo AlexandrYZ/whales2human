@@ -12,7 +12,7 @@ single correction for the whole day would lose. With either clock, POST
 is positive for the **same 20 of 43** calls. Neither reading establishes a
 reaction to the sound.
 
-The plan preceded scoring. Both calculations preceded the draft PR.
+The plan preceded scoring. Both calculations preceded [draft #4298](https://github.com/DenisSergeevitch/whales2human/pull/4298).
 On checking newer work before submission I found [#3856](https://github.com/DenisSergeevitch/whales2human/pull/3856)
 on end versus start marks in overlapping recordings and
 [#3895](https://github.com/DenisSergeevitch/whales2human/pull/3895) on joint
