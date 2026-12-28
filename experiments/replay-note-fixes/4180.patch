@@ -1,0 +1,8 @@
+--- a/experiments/README.md
++++ b/experiments/README.md
+@@ -64360,4 +64360,4 @@
+ python3 -I experiments/s01-113-gap1-vs-gap2-symmetry/check.py --data-dir "$D" --score-json "$D/t4180.json"
+ ```
+ 
+-Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.0216`, `p = 0.0003`), and `CHECK_PASS max_diff=0.000e+00`.
++Expect `SELF_TEST_PASS` and `CHECK_PASS`. Compare the P1 estimate and p value, each guard and the verdict with the linked result for this revision. Investigate any discrepancy before using the result.

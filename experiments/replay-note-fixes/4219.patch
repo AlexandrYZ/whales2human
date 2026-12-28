@@ -1,0 +1,11 @@
+--- a/experiments/companion-depth-other-pairs/plan.md
++++ b/experiments/companion-depth-other-pairs/plan.md
+@@ -4,7 +4,7 @@
+ 
+ ## One sentence
+ 
+-The closest result is [T-4057](../../theories/current/companion-coda-depth.md) ([#4057](https://github.com/DenisSergeevitch/whales2human/pull/4057)): on four clocked Dominica pairs, 12 companion Focal codas had both whales at least 5 m deep and at least 10 m apart, and none had 8 matched quiet controls. This study asks the same frozen question on the three same-day pairs that T-4057 did not score: 106a/b on 2014-04-16, 114a/b on 2014-04-24 and 100a/b on 2015-04-10. Those dates are spent for other questions. The observation that would separate a listener response from a shared hunt is extra metres the listener itself moves towards the caller's depth at the coda's end, after matching the listener's own depth, recent vertical speed and the depth gap, and after checking that the same excess is not already present in the 60 s before the coda.
++The closest result is [T-4057](https://github.com/DenisSergeevitch/whales2human/blob/11b589854902c3338bfa9ae1cc58a8fc598b34b3/theories/current/companion-coda-depth.md) ([#4057](https://github.com/DenisSergeevitch/whales2human/pull/4057)): on four clocked Dominica pairs, 12 companion Focal codas had both whales at least 5 m deep and at least 10 m apart, and none had 8 matched quiet controls. This study asks the same frozen question on the three same-day pairs that T-4057 did not score: 106a/b on 2014-04-16, 114a/b on 2014-04-24 and 100a/b on 2015-04-10. Those dates are spent for other questions. The observation that would separate a listener response from a shared hunt is extra metres the listener itself moves towards the caller's depth at the coda's end, after matching the listener's own depth, recent vertical speed and the depth gap, and after checking that the same excess is not already present in the 60 s before the coda.
+ 
+ This is not a cutoff change of T-4057. The gap, depth gate, matching bands and 8-control floor stay as written there. Only the pairs change.
+ 
