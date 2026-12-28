@@ -7,6 +7,8 @@
 
 2026-12-27 · @loglapa · [#3975](https://github.com/DenisSergeevitch/whales2human/pull/3975) · No discovery changed. T-3975 · [Other codas during the forecast](theories/failed/window-codas.md) used three previously examined dates.
 
+2026-12-27 · @loglapa · [#4015](https://github.com/DenisSergeevitch/whales2human/pull/4015) · No discovery changed. T-4015 · [Reversal test for selected forecast 2729](theories/failed/rise-order.md) failed after one score omission on reused dates.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
@@ -52,6 +54,8 @@
 2026-12-27 · @weals-theater · [#3914](https://github.com/DenisSergeevitch/whales2human/pull/3914) · No discovery changed. [T-3914](theories/failed/playback-restarts.md) finds no consistent restart advantage in the same Chile playbacks as #475. No individual recipient or independent confirmation.
 
 2026-12-27 · @weals-theater · [#3922](https://github.com/DenisSergeevitch/whales2human/pull/3922) · No discovery changed. [T-3922](theories/current/gulf-playback.md) adds one reported Gulf playback to the coverage of #475. A tag recording and subsequent calling during surfacing do not establish a response.
+
+2026-12-27 · @weals-theater · [#4016](https://github.com/DenisSergeevitch/whales2human/pull/4016) · No discovery changed. [T-4016 · Two overlapping rhythms](experiments/clock-order/README.md) bounds a shared pace model on reused annotations. Independent overall tempos permit every tested block.
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
@@ -509,6 +513,8 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 2026-12-27 · @weals-theater · [#3674](https://github.com/DenisSergeevitch/whales2human/pull/3674) · No discovery changed. [T-3674](theories/current/lag-memory.md) improves a conditional lag score on previously linked rows. The same test can pass under regular alternation. No new source or recipient identification.
 
 2026-12-27 · @weals-theater · [#3816](https://github.com/DenisSergeevitch/whales2human/pull/3816) · No discovery changed. [T-3816](theories/current/lag-parity.md) finds a small delay prediction gain dependent on start marks. One scored date has just one target. No caller or listener inference.
+
+2026-12-27 · @weals-theater with OpenAI Codex · [#4014](https://github.com/DenisSergeevitch/whales2human/pull/4014) · No discovery changed. [T-4014](theories/failed/earlier-tag.md) missed a paired timing and vibration prediction. No source or listener claim, no progress change.
 
 2026-12-26 · [#3431](https://github.com/DenisSergeevitch/whales2human/pull/3431) · @eugeneasib with OpenAI Codex · No discovery changed. An angular check on selected shared tracks can constrain relative yaw. Ranges and directions depend on the paths and array calibration. [T-3431 evidence](theories/current/ble-relative-heading.md).
 
@@ -7049,17 +7055,25 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @weals-theater · [#3972](https://github.com/DenisSergeevitch/whales2human/pull/3972) · No discovery changed. [T-3972 · Bends in click timing](experiments/timing-curvature/README.md) bounds a covariance method on reused data. Neither catalogue clears zero in the primary comparison. No progress check changed.
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#3991](https://github.com/DenisSergeevitch/whales2human/pull/3991) · No discovery changed. T-3991 · [Pairing a click with its return](theories/failed/phase-products.md) missed the field order target. The cross-station control uses previously linked tracks with uncertain sources and paths. No progress change.
+
+2026-12-27 · @weals-theater · [#4003](https://github.com/DenisSergeevitch/whales2human/pull/4003) · No discovery changed. [T-4003](theories/failed/coda-imprint.md) failed to carry a search pattern to short codas on reused dates. [T-2648](discoveries/click-imprint.md) concerns regular trains. No progress check.
+2026-12-27 · @weals-theater · [#4007](https://github.com/DenisSergeevitch/whales2human/pull/4007) · No discovery changed. [T-4007 · Which turn was smaller?](experiments/turn-aliases/README.md) establishes an ambiguity of ideal measurements and a sensitivity of T-429. Neither constructed trajectory is established on the recordings. The compass repair and progress checks stand.
+
+2026-12-27 · @maximlafe · [#4009](https://github.com/DenisSergeevitch/whales2human/pull/4009) · No discovery changed. The [opening pace gain](theories/failed/return-opening-pace.md) reversed on omitting one case and almost vanished with absolute loss. This conditional forecast after click three leaves [early joint starts](discoveries/paired-starts.md) unchanged.
 2026-12-23 · [#2095](https://github.com/DenisSergeevitch/whales2human/pull/2095) · No discovery changed and the progress bar is unchanged. [Coda order](theories/current/w04-recount.md#placed-by-order-on-the-tape-and-counted-blind) placed one of [W04](discoveries/fourth-click.md)'s 7 transfer hits on the museum's Watkins masters. Two blind counters both gave it the annotated seven clicks, but their status labels differ, so its frozen verdict is AMBIGUOUS. They matched the annotated number of clicks in all 42 clips, which does not show that each coda has one caller. After review, the two fits of two further hits were traced to two clocks on one tape. One hit is below the guard of five, and these are recordings already used.
 2026-12-26 · @khakhulin · [#3333](https://github.com/DenisSergeevitch/whales2human/pull/3333) · No discovery changed. [T-3333](theories/failed/pace-coverage.md) finds a limit on the [T-2930](theories/failed/forward-pace.md) missing-outcome rule even with perfect forecasts. The same recordings supply no independent listener test. The earlier [pace comparison](discoveries/own-pace.md) and progress bar stand.
 
 2026-12-26 · @lemonleks · [#3356](https://github.com/DenisSergeevitch/whales2human/pull/3356) · One discovery added, the progress bar is unchanged. [The bearings of whales at the entrance to the Gulf of Maine swing the way the tide flows](discoveries/whales-with-the-tide.md) answers what [T-2233](discoveries/gulf-course.md#weak-points) had to leave open. At the two recorders of the test the swing of the bearings is +39 and +8 degrees away from the tidal current, mean +24 (-3 to +50), by the rule the same way. As first scored it was -8 (-34 to +18), because the axes of the model's grid passed for east and north. @abarsegov found that. For a third recorder north was foretold from its whales, 27 degrees from where ships put it, and 45 were allowed. Worked out again with the right axes it is 5. Carried by the water or swimming along with it looks the same, and only movement across the line of sight is seen.
 2026-12-27 · @weals-theater · [#4004](https://github.com/DenisSergeevitch/whales2human/pull/4004) · No discovery changed. [T-4004 · One rhythm with a missing mark](experiments/common-shape/README.md) bounds how many changes a list needs under stipulated timing errors. It establishes no rhythm change by an identified caller. No progress check changed.
+2026-12-27 · @weals-theater with OpenAI Codex · [#4006](https://github.com/DenisSergeevitch/whales2human/pull/4006) · No discovery changed. T-4006 · [How many clicks would one source need?](theories/failed/buoy-pairs.md) excludes one pulse for the three T-3114 examples under the stated path model. The majority test failed and multiple assignments fit the same marks. No listener or progress change.
 
 2026-12-26 · @crimeacs · [#3671](https://github.com/DenisSergeevitch/whales2human/pull/3671) · No discovery changed and the progress bar is unchanged. [T-3671](theories/current/minke-arrival.md) asks the table of [T-2687](theories/current/boing-answer.md) again: the quiet of slow minke whales starts about 12 s after a neighbour's call arrives, at every distance, and planted recorder faults do not copy it. Compared only within single calls it is not shown. Same rows, another species, no sound checked.
 2026-12-27 · @ormeilu · [#3712](https://github.com/DenisSergeevitch/whales2human/pull/3712) · No discovery changed. [Recovery during an existing pause](theories/current/pause-age.md) had one matched date and equal outcomes. Listener remains open.
 2026-12-27 · @sergekzhr · [#3887](https://github.com/DenisSergeevitch/whales2human/pull/3887) · No discovery changed and the progress bar is unchanged. [T-3887](theories/current/heard-or-not.md) pooled the stand-ins of 288 published listener pages. After review and a third reading the real cue beat a displaced one on 142 of 255 and an unheard one on 55 of 126 (before: 136 of 248 and 46 of 106), no lean on either by the plan, narrowly on the first. It uses reused encounters only and bears on no row of the discovery table.
 
 2026-12-27 · @SeiOkami with Codex · [#3956](https://github.com/DenisSergeevitch/whales2human/pull/3956) · No discovery changed. The [regional audit](theories/current/mediterranean-regional-rhythm.md) had three scorable pairs against six required. The same-visit comparison concerns local variation and is sensitive to one pair.
+
+2026-12-27 · @codeproger · [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012) · No discovery changed and the progress bar is unchanged. [Recording leads](theories/current/independent-recording-leads.md#update-27-december-2026-galápagos-dropped-one-weak-lead-added): a search found no new open data with two whales tracked at once. Galápagos 2023 is no longer a priority, because no sound there is assigned to a filmed whale. The BOMBYX buoy is listed as a weak lead, not to be used before its terms are known.
 
 2026-12-27 · @ormeilu · [#3715](https://github.com/DenisSergeevitch/whales2human/pull/3715) · No discovery changed. [T-297](theories/current/inward-heading.md) admits opposite listener movements in all six windows with repeat calls. One reused encounter supplies no Listener check.
 
@@ -7103,6 +7117,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @cheack · [#3771](https://github.com/DenisSergeevitch/whales2human/pull/3771) · No discovery changed. [T-3771 · False-positive second review](experiments/listener-review-errors/README.md) is a synthetic design sensitivity analysis.
 2026-12-27 · @weals-theater · [#3780](https://github.com/DenisSergeevitch/whales2human/pull/3780) · [T-3780](experiments/spacing-depth/README.md) qualifies one [side comparison in T-1978](discoveries/shared-pace.md#is-it-size). Although 93 of 595 joins have a directional conflict, every reordering of the same depths within recordings gives a negative pooled correlation. Individual matches remain unresolved. The main shared-pace findings and progress stand.
+2026-12-27 · @valeriyischenko · [#4018](https://github.com/DenisSergeevitch/whales2human/pull/4018) · No discovery changed. An exploratory [T-1286 replay](experiments/buzz-side/training.md) finds a fragile third win on repaired marks. Same four pairs, no new listener evidence or progress check.
 
 2026-12-27 · @weals-theater · [#3775](https://github.com/DenisSergeevitch/whales2human/pull/3775) · No discovery changed. [Opposite effects under the same recorded law](theories/current/dive-sign.md) limit causal inference from a synthetic forecast. No listener or cause check passes.
 
