@@ -42,7 +42,7 @@ create table eligible as
     where m."group"=cast(s.n as text) and substr(host,9,8)<>substr(lone,9,8)
       and substr(lone,1,16) not in bad and substr(host,1,16) not in bad;
 create table matches as
-    select a.*, z.ok placebo,
+    select a.*, z.host control, z.ok placebo,
            row_number() over(partition by a.lone,a.host order by abs(a.bg-z.bg),z.host) choice
     from eligible a join eligible z using(lone)
     where a."group"='1' and z."group"='0' and abs(a.bg-z.bg)<=1000;
@@ -113,3 +113,27 @@ print("donors pairs quiet-slow donors pairs H L EH EL", *counts)
 print("net pp, selection %, observed %, remainder %", *values)
 assert counts == (104, 663, 20, 123, 89, 100, 94, 87)
 assert values == [-16.8269, 0.2133, -3.3114, -3.5172]
+
+# Post-score coverage check. Both dates included, even if a partial day.
+db.execute("""
+    create view used as
+    select h.lone b,h.host high,l.host low,h.control eh,l.control el
+    from matches h join matches l using(lone)
+    where h.choice=1 and l.choice=1 and h.db-l.db>=300 and abs(h.bg-l.bg)<=1000
+""")
+
+
+def during(name):
+    return "20191028" <= name.split(".")[1][:8] <= "20191116"
+
+
+matched = list(db.execute("select * from used"))
+overlap = (
+    sum(during(r[1]) for r in rows),
+    sum(during(r[1]) for r in quiet),
+    sum(during(n) for n in {x for r in matched for x in r[1:3]}),
+    sum(during(r[1]) and during(r[2]) for r in matched),
+    sum(during(n) for n in {x for r in matched for x in r[3:]}),
+)
+print("Overlapping dates: targets, quiet slow, hosts, host pairs, controls", *overlap)
+assert overlap == (17, 0, 10, 0, 0)

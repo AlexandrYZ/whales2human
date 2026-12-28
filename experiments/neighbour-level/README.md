@@ -35,6 +35,10 @@ We kept the original interval of every target and weighted it by how often it wa
 
 Selection alone went in opposite directions on the two instruments. Subtraction is a sensitivity calculation. It assumes the same exposure mix in nature and takes company counts as given. Losing one of two tracks can also move the survivor into the single group. The mixtures cannot estimate that error for unseen whales. The [coastwide slope and its corrections](../../discoveries/crowd-pace.md) stand. No response to sound follows from this comparison.
 
+## Could the other lander check the losses?
+
+After scoring we checked dates alone. [The two instruments were together](../adeon/lander-moved.md#how-it-came-up) from 28 October through 16 November 2019. Counting both end dates in full, only 17 of 104 targets and **none of the 20 quiet slow targets** start in that period. Ten of 29 hosts do, but no pair has both hosts in it. None of the 12 controls do. Thus even a perfect clock could not supply a second physical view of these matched comparisons. [T-3725](../../theories/current/ble-angle-loss.md) provides paired observations during that overlap, selected for tracks already linked across sensors. That selection cannot count tracks missed from the outset.
+
 ## Coverage and replay
 
 Of 8,994 mixes, we removed 1,204 on days marked other, 299 same-day mixes, 4,395 with several hosts and 222 with disagreeing counts, in that order. This left 1,371 single-host and 1,503 background mixes before pairing. Of 194 targets, 104 supplied pairs (56 on AMAR384, 48 on AMAR705). Their median splits were 16.0 dB and 0.58365 s, 15.9 dB and 0.63458 s respectively. The 663 pairs use just 1,004 distinct mixes, 29 single hosts and 12 controls. Even the quieter targets survived the original 3 dB weakening screen. For the natural comparison 149 tracks failed the day screen, 563 failed regularity or lacked a value, and 1,785 had at least two companions.
@@ -47,6 +51,6 @@ python3 -I experiments/neighbour-level/check.py
 python3 -I experiments/neighbour-level/score.py --pairs
 ```
 
-[Expected scores and weekly counts](output.txt) · [Input digests](inputs.sha256). The first command verifies the seven tables. The SQLite recount rebuilds the matching and checks 663 pairs, 123 quiet slow pairs and −16.8269 points, then +0.2133%, −3.3114% and −3.5172%. The last command prints every assignment, keyed by target recorder and mix ID. H and L mean louder and fainter hosts, EH and EL their controls. Code 0 is a miss, 1 an ordinary hit, 2 a hit passing the stricter rule.
+[Expected scores and weekly counts](output.txt) · [Input digests](inputs.sha256). The first command verifies the seven tables. The SQLite recount checks the date overlap, rebuilds the matching and checks 663 pairs, 123 quiet slow pairs and −16.8269 points, then +0.2133%, −3.3114% and −3.5172%. The last command prints every assignment, keyed by target recorder and mix ID. H and L mean louder and fainter hosts, EH and EL their controls. Code 0 is a miss, 1 an ordinary hit, 2 a hit passing the stricter rule.
 
 [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO Applied Sciences (2020), *ADEON Raw Passive Acoustic Data*, [NOAA NCEI](https://doi.org/10.25921/0ysj-0c90). Reuse of repository summaries only, including @abarsegov's [tracker and pace tables](../crowd-pace/plan.md) and @lemonleks's [day labels](../../tools/whale-minutes.md). No sound redistributed. Independent verification would need a synchronized receiver held out of the detector, with known continuing trains, actual temporal overlap and measured noise. See the [listener guide](../../theories/current/listener-summary.md).
