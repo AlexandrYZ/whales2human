@@ -41,6 +41,7 @@ class Call:
     index: int
     wearer: bool
     clicks: tuple
+    sheet_row: int | None = None  # Local join to the original May worksheet only.
 
     @property
     def start(self):
@@ -99,7 +100,7 @@ def read(data):
                 continue
             if row[1] not in (0, 1) or not 0 <= times[0] < times[-1] < ends[rec]:
                 raise ValueError("unsupported May record")
-            clips[rec].append(Call(idx, bool(row[1]), times))
+            clips[rec].append(Call(idx, bool(row[1]), times, sheet_row=i + 1))
             idx += 1
     if len(clips) != 17 or idx != 399:
         raise ValueError("May roster")

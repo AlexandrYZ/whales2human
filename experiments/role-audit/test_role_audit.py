@@ -16,6 +16,7 @@ from panel import select
 from replay import fresh, verify_result
 from score import B, CUT, T, Call, copied, windows
 from stream import Score, check_coverage, edits, face
+from sensitivity import compare_priority, conflict, cover, verify_screen
 
 
 HERE = Path(__file__).resolve().parent
@@ -102,6 +103,48 @@ class Certificates(unittest.TestCase):
 
 def call(idx, w, s):
     return Call(idx, w, (s, s + T // 5, s + T // 2))
+
+
+class ReviewChecks(unittest.TestCase):
+    def test_screen_applies_both_edits_first(self):
+        rows = [call(0, True, 0), call(1, False, T), call(2, False, 2 * T)]
+        self.assertTrue(conflict(rows, (1,)))  # Equality at one second.
+        self.assertFalse(conflict(rows, (0, 1)))  # The old W has gone.
+        self.assertTrue(conflict(rows, (1, 2)))
+        self.assertTrue(conflict(rows[1:], (1, 2)))  # Two new W series.
+        self.assertFalse(conflict([rows[0], call(1, False, T + 1)], (1,)))
+
+    def test_long_overlap_and_unchanged_pairs(self):
+        rows = [Call(0, True, (0, T, 2 * T)), call(1, True, T)]
+        self.assertFalse(conflict(rows, ()))
+        self.assertTrue(conflict(rows + [call(2, False, 2 * T - 1)], (1, 2)))
+        self.assertFalse(conflict(rows + [call(2, False, 2 * T)], (1, 2)))
+
+    def test_cover_against_all_graphs_on_five_vertices(self):
+        edges = list(combinations(range(5), 2))
+        panels = [set(p) for n in range(6) for p in combinations(range(5), n)]
+        for mask in range(1 << len(edges)):
+            graph = [e for i, e in enumerate(edges) if mask & (1 << i)]
+            direct = next(len(p) for p in panels if all(not p.isdisjoint(e) for e in graph))
+            self.assertEqual(cover(graph), direct)
+
+    def test_screen_rejects_duplicate_pair(self):
+        graph = json.loads((HERE / "screen.json").read_text())
+        graph["pairs"][-1] = graph["pairs"][-2]
+        with self.assertRaises(AssertionError):
+            verify_screen(graph)
+
+    def test_priority_requires_exact_sheet_rows(self):
+        clips = {"a": [Call(0, True, (), 2), Call(1, False, (), 4)]}
+        header = "clip,sheet_row,crosses_below\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "targets.csv"
+            path.write_text(header + "a,2,1\na,3,0\n")
+            with self.assertRaisesRegex(ValueError, "worksheet roster"):
+                compare_priority(path, clips, {(0,)})
+            path.write_text(header + "a,2,0\na,4,1\n")
+            with self.assertRaisesRegex(ValueError, "targets differ"):
+                compare_priority(path, clips, {(0,)})
 
 
 class Scoring(unittest.TestCase):
