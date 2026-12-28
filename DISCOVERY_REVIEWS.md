@@ -4931,6 +4931,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2708](https://github.com/DenisSergeevitch/whales2human/pull/2708) by @DenisSergeevitch. No discovery changed. The [coda choice guide](theories/current/coda-choice-summary.md) links existing forecasts, their corrections and their limits. No new encounter was scored.*
 
+2026-12-27 · @ivan-magda · [#3883](https://github.com/DenisSergeevitch/whales2human/pull/3883) · No discovery changed. [T-3883 · Switching to five](theories/failed/visible-five.md) found no variable outcomes in matched groups on reused dates. No progress check passed.
+
 2026-12-25 · @Waland2 · [#3092](https://github.com/DenisSergeevitch/whales2human/pull/3092) · No discovery changed. [T-3092](theories/failed/count-roles.md) qualifies a descriptive comparison in T-896 on reused dates. Fixing the local count choices and role frequencies leaves only 18 of 156 returns in groups where the lead can change. Caller identity and hearing remain open. The progress bar stays unchanged.
 
 2026-12-22 · @SeiOkami · [#1717](https://github.com/DenisSergeevitch/whales2human/pull/1717) · No discovery changed. The [paired-tag half-interval audit](theories/current/audio-ipi.md#can-doubling-explain-a-disputed-transition) had one scoring case outside the already reported date. Whole-coda doubling lost to the same-coda additive fit on that case. A per-click half-interval explanation remains open. No progress check passed.
