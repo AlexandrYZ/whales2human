@@ -449,6 +449,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3457 · No Knudsen product timestamps cover the first BLE overlap, even with a minute of padding](knudsen-clock.md). Find time-stamped transmission records and verify the emitted band before receiver matching.
 
+[T-4420 · When can the packet review stop?](audit-packets.md) The conditional 80% sensitivity assumption controls false certification after repeated looks. Preassigned answers with only 80% marginal sensitivity can give 29.96% risk.
+
 [T-3020 · Does the tag wearer start when the next click is overdue?](overdue-entry.md) had eight starts across 249 opportunities. Documented coverage and positively bracketed starts on separate tags would resolve the timing test.
 
 [T-4227 · What if one reviewer misses a whole burst?](block-coverage.md) Eight reviewers could protect a fixed mean with 82 checks of whole blocks if each has half sensitivity after the others pass. Test that assumption on shared misses.
