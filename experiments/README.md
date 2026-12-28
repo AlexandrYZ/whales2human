@@ -67047,3 +67047,15 @@ python3 -I experiments/cross-ocean-coda-duration-kurtosis/check.py --data-dir "$
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=4.163e-17`.
 
+### T-4125 · Within-whale inter-segment elapsed time between qualifying deep segments vs. next segment max depth in S429C (NOT_SUPPORTED)
+
+[Result](../theories/failed/s429c-inter-segment-gap-vs-next-max-depth.md) · [plan](s429c-inter-segment-gap-vs-next-max-depth/plan.md) · [scorer](s429c-inter-segment-gap-vs-next-max-depth/score.py) · [stdlib verifier](s429c-inter-segment-gap-vs-next-max-depth/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-inter-segment-gap-vs-next-max-depth/score.py --self-test
+python3 -I experiments/s429c-inter-segment-gap-vs-next-max-depth/score.py --data-dir "$D" --json-out "$D/t4125.json"
+python3 -I experiments/s429c-inter-segment-gap-vs-next-max-depth/check.py --data-dir "$D" --score-json "$D/t4125.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1598`, `p = 0.0042`), and `CHECK_PASS max_diff=2.776e-17`.
+
