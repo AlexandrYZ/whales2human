@@ -38796,6 +38796,14 @@ if the second input is supplied. These 2019 dates have been examined.
 
 ## Remote shortage
 
+[Matched recovery outside ongoing calls](remote-matched/README.md) · [Plan](remote-matched/plan.md) · [Report](../theories/current/remote-matched.md). Python 3.11+ with the [printed counts](remote-phase/output.txt) alone. Expect 61–64 intact pairs, 21,632 B10 hit tables and opposite gains with identical pooled counts.
+
+```sh
+python3 -I experiments/remote-matched/bounds.py
+python3 -I experiments/remote-matched/check.py
+python3 -I experiments/remote-matched/witness.py
+```
+
 [Can short calls be lost after another call ends?](remote-phase/README.md) · [Plan](remote-phase/plan.md) · [Report](../theories/current/remote-phase.md). Blind insertion in 98 pairs of competing pauses and a check of the forecast on 173 real returns. Use the 16 [S62R](../SOURCES.md#s62r-remote-codas) WAV and XLS pairs listed in the plan under `$D/Remote/`.
 
 ```sh

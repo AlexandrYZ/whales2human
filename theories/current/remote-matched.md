@@ -1,6 +1,6 @@
 # How much detection bias can hide inside the remote pause test?
 
-T-1056 · 28 December 2026 · @ormeilu with Codex · exploratory audit
+T-1056 · [#4343](https://github.com/DenisSergeevitch/whales2human/pull/4343) · 28 December 2026 · @ormeilu with Codex · exploratory audit
 of [#3704](remote-phase.md) and [#4267](https://github.com/DenisSergeevitch/whales2human/pull/4267)
 · [Plan](../../experiments/remote-matched/plan.md) e8d7c6b331
 · [Replay](../../experiments/remote-matched/README.md)
@@ -91,7 +91,7 @@ includes the reversed calibration and witnesses at both B10 extremes.
 
 After seeing the ranges we [asked](../../experiments/remote-matched/witness.md)
 whether opposite answers require different pooled counts. These two
-possible allocations keep **the same 61 pairs by count**, 18 in training
+possible allocations retain **61 pairs each**, 18 in training
 and 43 in B10, and the same pooled outcomes (24 both, 19 E only,
 14 C only, four neither). Each has 24 training hits, with controls
 recovered on at least half the training pairs.
@@ -125,3 +125,7 @@ Pulse intervals can mix whales, echoes and sources. The two
 independent receivers. Whole-call grouping uses later clicks. No
 movement, direct arrival or individual response can be inferred.
 Codex designed the audit and checked all B10 tables by a second enumeration.
+The main plan preceded scoring. The stricter diagnostic was committed
+as c94e9dc9dd after seeing the ranges and before searching for its two
+examples. Both calculations and the separate check ran locally before
+the draft opened on 28 December.
