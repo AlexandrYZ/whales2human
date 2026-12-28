@@ -10,7 +10,6 @@ cd experiments/echo-forensics/tool && cargo test --release                    # 
 | File | What it is |
 | --- | --- |
 | [check-calls.csv](check-calls.csv) | 519 calls: found by the scored rule of T-3791 or not, the word that `check` gives now, delay and p |
-| [mark-collections.csv](mark-collections.csv) | `mark` in Python (T-4250) and in Rust, by collection |
 | [ship.csv](ship.csv) | the four ships: strength at the true place against the best of 20 shifted copies, and the median distance error in % with the seabed map, with a flat seabed, and for "always 7.5 km" |
 
 The tables were made from sound and local call lists that are not in this repository.
