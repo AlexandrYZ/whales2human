@@ -3,11 +3,12 @@
 [T-2648](../../experiments/click-imprint/pings.md) · @ivanbaluta · [#4391](https://github.com/DenisSergeevitch/whales2human/pull/4391) · 28 December 2026
 · [Plan before scoring](https://github.com/ivanbaluta/whales2human/blob/c71ac5182031ca425a1bc92cc881e1c616fcb10a/experiments/ship-clock/plan.md)
 
-**Keeping the second session's correction fixed beat projecting its
-change forward.** On 80 signals recorded on both tags, the median
-absolute error was 455 ms with the fixed correction and 690 ms with
-the new line. Only 10 predictions from that line came within 100 ms.
-The marks alone cannot tell us how much of the error came from the clocks.
+**A fixed forecast had lower median error on this session than the
+line fitted to the same anchors, 455 versus 690 ms.** The lowest
+median across all six forecasts was 396 ms for the pooled hold.
+It came within 100 ms on just two of 80 matched transmissions.
+At 1500 m/s even fitting a line to the answers could put at most
+35 within 100 ms. Neither model family could reach the target of 41.
 
 ## Why change the selection?
 
@@ -38,8 +39,11 @@ say nothing about silence.
 
 Subtract the expected time from the marked start on each tag.
 The **sum** of the residuals ranks pairs from early to late.
-Their **difference** (A minus B) is the extra correction for B
-we want to predict. Group consecutive scheduled slots in elevens,
+Their **difference** z (A minus B) is the between-tag arrival
+residual we want to predict. It combines any clock discrepancy
+with path errors and differences in which arrivals were marked.
+We have no independent measurement of hardware drift.
+Group consecutive scheduled slots in elevens,
 leaving gaps in place. For each of HPC and HPD take either the
 earliest pair per occupied group (spread) or the earliest tenth
 of pairs overall, rounded up (pooled).
@@ -50,15 +54,17 @@ of pairs overall, rounded up (pooled).
 | HPD | 9 | 9 | 8 (2), 9 (5), 10 (2) | 258.299 | 317.876 |
 
 Fit a line through the two sessions' median times and median
-corrections for each rule. Freeze both lines after HPD. The two
-slopes have opposite signs. At the median matched HP6 time,
+residuals for each rule. Freeze both lines after HPD. The fitted
+slopes had opposite signs on these groups. Their signs were
+[unstable under resampling](#how-stable-are-the-comparisons).
+At the median matched HP6 time,
 about eight hours after the HPD anchors, the spread line predicted
 +28.636 ms and the pooled line +1019.401 ms.
 
 ## All 80 pairs in HP6
 
-Absolute errors in ms at 1500 m/s. A hold repeats the HPD median.
-Zero keeps just the 4230 s adjustment.
+Absolute errors in ms at 1500 m/s. A hold repeats the HPD median
+residual. Zero keeps just the 4230 s adjustment.
 
 | Forecast | Median | 90th percentile | Maximum | Within 100 ms |
 | --- | ---: | ---: | ---: | ---: |
@@ -76,6 +82,12 @@ missed the separate target of 41/80 within 100 ms. The lowest
 median (pooled hold) gave just two hits. The spread line did
 better than its hold at the 90th percentile.
 
+The two selected holds were only 59.577 ms apart. Changing a
+constant by this amount can move each absolute error, and hence
+its median, by at most that amount. Neither hold could gain 100 ms
+over the other. The planned 100 ms improvement test was for the
+spread line. The ordering of these two holds is descriptive.
+
 | HP6 group | Pairs | Spread line median, ms | Pooled line median, ms | Spread hold median, ms |
 | --- | ---: | ---: | ---: | ---: |
 | 1-3 | 0 | - | - | - |
@@ -90,14 +102,100 @@ better than its hold at the 90th percentile.
 
 The spread line won 49 pairs and lost 31 against the pooled line,
 and won 28 and lost 52 against its own hold. No ties. It lost both
-at the first paired slot (37), first beat the pooled line at 54
-and first beat its own hold at 55. All six forecasts had their
-largest error at slot 97, where the observed correction was -3406.768 ms.
+at the first paired slot (37). Its first smaller errors were at 54
+against the pooled line and 55 against its hold. All six forecasts
+had their largest error at slot 97, where z was -3406.768 ms.
+
+## Why 41 hits were out of reach
+
+These checks and the resampling below follow
+[@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/4391#pullrequestreview-6526737627).
+They use the observed HP6 outcomes at 1500 m/s. We learned the
+ceiling after scoring. The [original decision](../../experiments/ship-clock/plan.md#test-and-challenges)
+stands.
+
+| HP6 slots | Pairs | Minimum z (s) | Median z (s) | Maximum z (s) |
+| --- | ---: | ---: | ---: | ---: |
+| 37-53 | 17 | 1.188 | 2.101 | 2.533 |
+| 54-86 | 32 | 0.090 | 0.153 | 0.230 |
+| 88-98 | 10 | -3.407 | -2.409 | -2.158 |
+| 99-109 | 10 | -2.748 | 0.097 | 0.925 |
+| 110-121 | 11 | 0.667 | 0.828 | 0.913 |
+
+These descriptive bands follow the review. Slot 87 had no match.
+The residuals form plateaus with abrupt changes. Between slots
+53 and 54, z fell from 2.221 to 0.150 s in just 20 s. Even allowing
+100 ms error at each end, a model would have to move at least
+1.871 s in that interval to hit both. Smooth, slow clock drift
+alone cannot explain that jump. Smoothness without a rate bound
+would still allow arbitrarily steep changes.
+
+In HPC the correlation of z with estimated range A minus range B
+was +0.556 (slope +2.874 s/km). That same range difference enters
+the calculation of z, so this correlation cannot establish a path
+effect independently. A later echo, an incorrect path estimate or
+marking a different part of a transmission within the seven-second
+window could all move a pair between plateaus.
+
+- **Any constant.** A hit requires z to fall in a closed 200 ms
+  window. The densest window contains **35 of 80**. The lowest
+  median absolute error for a constant chosen in hindsight was
+  352.395 ms. Check the residuals and every pair midpoint. Between
+  those breakpoints the errors keep their order and the median is
+  linear. Landing on one plateau can lower median error while
+  leaving large errors elsewhere.
+- **Any straight line.** The ceiling is also **35 of 80**, with
+  unrestricted slope and intercept. Lower the intercept until one
+  fitted value touches z minus 100 ms without losing a hit. With
+  that point fixed, each other hit allows a closed interval of
+  slopes. Count the maximum overlap, including endpoints, and
+  repeat for every possible anchor.
+- **Any changing forecast.** The narrowest span containing 41
+  observed residuals was 704.789 ms. A forecast hitting all 41
+  must therefore span at least 504.789 ms across at most 1,680 s.
+  Even a nonlinear curve limited to 300 parts per million could
+  span only 504 ms. This bound concerns the rate needed to fit
+  these marks. The actual drift of either clock remains unknown.
+
+## How stable are the comparisons?
+
+We resampled **whole occupied groups** 20,000 times. Each entry
+below is the difference between two median absolute errors in ms.
+Negative favors the first method. The intervals are the middle 95%
+of the resampled differences.
+
+| First minus second | Observed | Frozen forecasts | Refit both sessions |
+| --- | ---: | ---: | ---: |
+| Spread hold minus spread line | -235 | -236 to +29 | -3,102 to +294 |
+| Pooled line minus spread line | +177 | -967 to +749 | -2,715 to +1,711 |
+| Pooled hold minus spread hold | -60 | -60 to +60 | -95 to +90 |
+
+The spread hold had lower median error than its line in 89.94%
+of draws with forecasts frozen and 77.33% with refitting. The
+refitted slope was negative in 64.83% of draws for spread and
+33.12% for pooled. All three intervals include zero under both
+procedures. Eight test groups from one session can share a plateau.
+These are sensitivity checks within one recording. They cannot
+establish a stable ranking or measure variation across encounters.
+
+For reproduction use Python 3.12 `random.Random(4391)`. In each
+draw use `choices` with replacement in session order on the
+time-ordered occupied groups, drawing 11 in HPC, 9 in HPD and 8
+in HP6. Use the same resampled HP6 pairs for the frozen and
+refitted forecasts. Keep all copies of a repeated group. Each
+copy contributes its earliest pair to spread. Recompute the
+pooled tenth on all replicated rows, keeping original slot ties.
+Use the original matching and ranking, then binary64 times and
+residuals for resampling. Take sorted ranks 500 and 19,500,
+counting from one. No fit uses HP6 in these comparisons.
 
 ## Would another part of the record change the verdict?
 
-- Drop one occupied group at a time and refit. The spread line beat
-  the pooled line on median error in 27/28 runs. Its gain ranged
+- The [plan's 28 omissions](../../experiments/ship-clock/plan.md#test-and-challenges)
+  remove 11 HPC, 9 HPD and **8 HP6 test groups**, one at a time.
+  Removing a training group changes the fit. Removing a test group
+  changes only the scored cases. The spread line had lower median
+  error than the pooled line in 27/28 runs. Its gain ranged
   from -41 to +646 ms and reversed on removing HPC group 11.
   Against its own hold it won 0/28, with gains from -378 to -29 ms.
   Removing HPC group 2 or 3 tied for the worst result.
@@ -131,11 +229,16 @@ Python 3.12, standard library, no downloads or manual steps.
 
 ```sh
 python -I experiments/ship-clock/test_method.py &&
-python -I experiments/ship-clock/run.py
+python -I experiments/ship-clock/run.py &&
+python -I experiments/ship-clock/review.py
 ```
 
-Expect eight tests, `Improvement fail` and `Majority within 100 ms False`.
+Expect twelve tests, `Improvement fail` and `Majority within 100 ms False`.
+The [additional checks](../../experiments/ship-clock/review.py)
+print both 35-hit ceilings and the resampling intervals.
 A separate implementation reproduced the matches, all 28 omission
-comparisons and 144 group scores across six methods and three speeds.
+comparisons and [all 144 group medians](../../experiments/ship-clock/group-medians.csv)
+across eight occupied groups, six methods and three speeds.
+Independent calculations also checked the ceilings and intervals.
 After scoring we added test coverage and printed tied worst omissions
 and counts of wins. All scoring rules stayed fixed.

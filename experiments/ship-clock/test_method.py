@@ -1,12 +1,15 @@
-"""Clock arithmetic, grouping, matches and the HP6 cutoff."""
+"""Arrival arithmetic, grouping, matches and the HP6 cutoff."""
+import csv
 import sys
 import tempfile
 import unittest
 from fractions import Fraction as F
 from pathlib import Path
+from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run
+import review
 
 
 class ShipClockTests(unittest.TestCase):
@@ -64,6 +67,45 @@ class ShipClockTests(unittest.TestCase):
         rows = [run.Point(i, F(i), F(i), F(i)) for i in range(1, 56)]
         with self.assertRaises(ValueError):
             run.errors([rows] * 3)
+
+
+class ReviewTests(unittest.TestCase):
+    def test_constant_window_includes_both_edges(self):
+        self.assertEqual(review.constant_limits([F(0), F(1, 5)]), (2, run.LIMIT))
+        hits, _ = review.constant_limits([F(0), F(1, 5) + F(1, 1000)])
+        self.assertEqual(hits, 1)
+
+    def test_line_limit_includes_a_single_shared_slope(self):
+        # Only the line through the upper bounds of the endpoints hits all three.
+        points = [run.Point(i, F(i), F(0), F(i) + z)
+                  for i, z in enumerate((0, 2*run.LIMIT, 0))]
+        self.assertEqual(review.line_limit(points), 3)
+        points[1] = points[1]._replace(z=points[1].z + F(1, 1000))
+        self.assertEqual(review.line_limit(points), 2)
+
+    def test_drawn_groups_keep_their_multiplicity(self):
+        first = [run.Point(i, F(i), F(i), F(i)) for i in range(1, 6)]
+        last = [run.Point(12, F(12), F(12), F(12))]
+        # 11 rows select two pooled representatives. Both are copies of slot 1.
+        spread, pooled = review.anchors([first, last, first])
+        self.assertEqual(spread, (1, 1))
+        self.assertEqual(pooled, (1, 1))
+
+    def test_all_group_medians(self):
+        data = run.read(run.CSV)
+        table = Path(__file__).with_name("group-medians.csv")
+        with table.open(newline="", encoding="ascii") as f:
+            rows = list(csv.reader(f))
+        expected = [["speed_m_s", "group", "pairs", "spread_line_ms", "spread_hold_ms",
+                     "pooled_line_ms", "pooled_hold_ms", "all_hold_ms", "zero_ms"]]
+        for speed in (1500, 1450, 1550):
+            sessions = run.points(data, speed)
+            errors = run.errors(sessions)
+            for g in run.groups(sessions[2]):
+                ids = [i for i, p in enumerate(sessions[2]) if p.group == g]
+                medians = [run.ms(median(e[i] for i in ids)) for e in errors.values()]
+                expected.append([str(speed), str(g), str(len(ids)), *medians])
+        self.assertEqual(rows, expected)
 
 
 if __name__ == "__main__":
