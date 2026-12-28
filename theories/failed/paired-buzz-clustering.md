@@ -130,6 +130,53 @@ cmp "$E/overlap.txt" "$D/overlap.txt"
 "$D/env/bin/python" "$E/overlap_check.py" "$D/Supplementary_data.Rdata" experiments/buzz-key/reference.csv
 ```
 
+### Which timing constraint matters?
+
+[Plan before relaxing the constraints](https://github.com/loglapa/whales2human/commit/822a622502)
+· [All counts](../../experiments/paired-buzz-clustering/constraints.txt)
+
+Both timing summaries matter. Keeping only the original rotation
+groups (sender direction, count and latest age) allows adjacency to
+change in **at most 112 of 815 rows at once**. Such a change must
+also change at least one retained mean lag somewhere in the record.
+It cannot reproduce the original control, which keeps every lag fixed.
+
+| Held in every scored window | Repaired, individually | Repaired, together | Original, together | Omit affected windows, together |
+|---|---:|---:|---:|---:|
+| Count | 551 | 499 | 479 | 429 |
+| Count and latest age | 113 | 112 | 102 | 100 |
+| Count and mean lag | 13 | 13 | 13 | 13 |
+| Count, latest age and mean lag | 0 | 0 | 0 | 0 |
+
+Individually means each row can differ in some feasible history.
+Together means the largest number that can differ in one common
+history per sender. The selections contain 815, 779 and 715 rows
+respectively. Count is always fixed, so fixing lag sum fixes the mean.
+Dropping latest age also frees the flag for the latest minute.
+
+We maximized the number of changes over compatible six-minute
+windows, reconstructed a maximizing history and checked every overlap.
+A second calculation adds one minute at a time. For each five-bit
+suffix it tracks the best total and the union of rows changed along
+any path. Both algorithms share the original selector. They agree on
+all twelve comparisons and on every eligible eight-minute example.
+
+These are upper bounds for a rotation. The search does not require
+a cyclic shift, preserve the adjacency histogram or keep the reverse
+direction's recipient history fixed. The numbers do not count new
+encounters or show how a whale responded. No forecast was refitted.
+
+Using the same setup, expect matching output, three PASS lines from
+the second calculation and 162 examples per rule in the short test.
+
+```sh
+E=experiments/paired-buzz-clustering
+"$D/env/bin/python" "$E/constraints.py" "$D/Supplementary_data.Rdata" experiments/buzz-key/reference.csv > "$D/constraints.txt"
+cmp "$E/constraints.txt" "$D/constraints.txt"
+"$D/env/bin/python" "$E/constraints_check.py" "$D/Supplementary_data.Rdata" experiments/buzz-key/reference.csv
+"$D/env/bin/python" "$E/test_constraints.py"
+```
+
 ### Forecast sensitivity checks
 
 | Guard | Forecasts | B-only loss | Context | + adjacency | Gain |
