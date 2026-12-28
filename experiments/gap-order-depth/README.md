@@ -39,3 +39,14 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/phase.py "$D/clall
 [phase.py](phase.py) reports each origin in seconds, offset change, total, ten direction counts (B first then second within each date), weighted signed mean and three MSEs. Expect 11 negative signed means in 20 origins, mean −0.014090 m, zero improvements over history. [score.py](score.py) also prints the clock changes by A index. [transfer.py](transfer.py) reproduces the original comparison and the 422-row check without 091. The scorers verify inputs before the separate recounts.
 
 Following review, the primary scorer checks that the log contrast sign matches the comparison of nanosecond medians, abstains below the support floor and rejects five-sample windows spanning the 091a skip. The second implementation forms median ratios before converting gaps to seconds and verifies the sampling rate. These guards changed no published forecast or exclusion count.
+
+## Nonlinear bound
+
+[Question and proof](shape.md) · [Plan](shape-plan.md). Same five pressure pairs. Use the same verified inputs and environment.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/shape.py "$D/clall.txt" "$D/S06"
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check_shape.py "$D/clall.txt" "$D/S06"
+```
+
+The first command reports the 40 origins, their individual counts and bounds, four group omissions and a smaller model. Expect 28,091 overlapping rows and 5.9694711 m² history MSE. The second recounts raw cases and checks the common increasing curve through zero, free increasing and decreasing curves, and separate anchored curves. Expected ceilings in percent are 0.0542803, 0.0712138, 0.0892909 and 0.9954929. Run `python3 -I experiments/gap-order-depth/test_shape.py` without any data to compare both solvers to exhaustive enumeration on small weighted examples with ties, equal gaps and reversed order.
