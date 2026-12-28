@@ -1113,6 +1113,8 @@ def main() -> int:
     sched_opener = (lambda p: gzip.open(p, "rt", encoding="utf-8", newline="")) if args.schedule.suffix == ".gz" else (lambda p: p.open(encoding="utf-8", newline=""))
     with sched_opener(args.schedule) as f:
         sched = list(csv.DictReader(f, delimiter="\t"))
+    for r in sched:
+        _safe_single_filename(r["file_name"])
     ab_sched = [r for r in sched if r["stratum"] in ("A", "B")]
     c_sched = [r for r in sched if r["stratum"] == "C"]
 

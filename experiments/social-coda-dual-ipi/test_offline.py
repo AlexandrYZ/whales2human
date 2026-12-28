@@ -437,9 +437,14 @@ def test_11_stage_b_filename_safety_and_private_dir() -> None:
             proc, trs, brs = pipeline._stage_b_worker(({**base_row, "file_name": bad_name}, str(work_tmp), set()))
             assert "invalid_schedule_filename" in proc["error"] and trs == [] and brs == [], proc
             assert victim.is_file() and victim.read_bytes() == b"keep-me", "Unrelated file was modified or deleted!"
-        # Also verify private per-task dir cleanup when download fails mid-write
+        # Verify per-task private dir isolation: pre-existing same-name file in work_tmp MUST survive
+        sibling = work_tmp / "ok.x.flac"
+        sibling.write_bytes(b"sibling-keep")
         orig_dl = pipeline.download_and_verify
+        orig_proc = pipeline.process_local_flac
+        seen_parents: list[pathlib.Path] = []
         def _fail_after_create(_obj, _sz, _md5, dst):
+            seen_parents.append(dst.parent.resolve())
             dst.write_bytes(b"partial")
             raise OSError("simulated_download_failure")
         pipeline.download_and_verify = _fail_after_create
@@ -448,7 +453,24 @@ def test_11_stage_b_filename_safety_and_private_dir() -> None:
             assert "simulated_download_failure" in proc["error"] and trs == [] and brs == [], proc
         finally:
             pipeline.download_and_verify = orig_dl
-        assert list(work_tmp.iterdir()) == [], f"Task temp dir leaked: {list(work_tmp.iterdir())}"
+        assert seen_parents and seen_parents[-1] != work_tmp.resolve(), seen_parents
+        assert sibling.is_file() and sibling.read_bytes() == b"sibling-keep", "Sibling file in shared tmp_dir was touched!"
+        assert [p.name for p in work_tmp.iterdir()] == ["ok.x.flac"], f"Task temp dir leaked: {list(work_tmp.iterdir())}"
+        # Verify successful _stage_b_worker path cleans its own private dir and preserves sibling
+        def _ok_dl(_obj, _sz, _md5, dst):
+            seen_parents.append(dst.parent.resolve())
+            dst.write_bytes(b"mock-flac")
+            return "deadbeef", 9
+        pipeline.download_and_verify = _ok_dl
+        pipeline.process_local_flac = lambda *_a, **_kw: ([{"mock": "1"}], 1)
+        try:
+            proc, trs, brs = pipeline._stage_b_worker(({**base_row, "file_name": "ok.x.flac"}, str(work_tmp), set()))
+            assert proc["error"] == "" and proc["n_tracks"] == "1" and len(trs) == 1 and brs == [], proc
+        finally:
+            pipeline.download_and_verify = orig_dl
+            pipeline.process_local_flac = orig_proc
+        assert seen_parents[-1] != work_tmp.resolve() and [p.name for p in work_tmp.iterdir()] == ["ok.x.flac"]
+        assert sibling.read_bytes() == b"sibling-keep"
         assert victim.is_file() and victim.read_bytes() == b"keep-me"
     print("PASS test_11_stage_b_filename_safety_and_private_dir")
 
