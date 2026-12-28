@@ -137,3 +137,16 @@ source, and test on small exhaustive examples. No cutoffs fitted.
 Run from root with Python 3.11+:
 `python3 -I experiments/turn-paths/score.py /path/to/retag.csv`,
 then `python3 -I experiments/turn-paths/check.py /path/to/retag.csv`.
+
+### Implementation notes before scoring · 28 December
+
+The single-deletion graph keeps an edge if no one matched mark deletion
+removes all its violations, tested per edge. A tail is a subset of a
+primary eligible link. "Touching" means either endpoint is in a scored
+triple. The shared-mark triple check scans all reconstructed marks across
+the deployment. When maximizing against U, break ties by higher gain
+against V, reporting both on that witness. If this witness fails to beat
+both, check existence separately. Show fractions as rounded percentage
+points, retain exact arithmetic for decisions. Reuse the reviewed
+[T-3445 panel code](../turn-consensus/windows.py) for the first pass,
+and reconstruct windows independently for the second.
