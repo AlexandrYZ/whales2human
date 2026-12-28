@@ -8,7 +8,7 @@ The correction is post hoc. Assignment bounds span zero. Isolated detections can
 
 ## Can one sector hide another arrival direction?
 
-In a [matched dropout audit](../../experiments/isolated-ray/README.md) by @ormeilu with Codex, seven of 107 isolated sounds on the same AMAR370 recordings lay over 6° from the following five clicks. None did when we hid intervening clicks inside a run in the same sector. Requiring better agreement between channels left one flag in 38 pairs. For the other 100 of the original 107 pairs, counting the isolated mark as the hunter's own would move its first observed click back by a median 4.36 s and remove the apparent reply. The angles alone cannot assign either source or exclude reflections. The original rate comparison stands.
+In a [matched dropout audit](../../experiments/isolated-ray/README.md) by @ormeilu with Codex ([#4373](https://github.com/DenisSergeevitch/whales2human/pull/4373)), seven of 107 isolated sounds on the same AMAR370 recordings lay over 6° from the following five clicks. None did when we hid intervening clicks inside a run in the same sector. Requiring better agreement between channels left one flag in 38 pairs. For the other 100 of the original 107 pairs, counting the isolated mark as the hunter's own would move its first observed click back by a median 4.36 s and remove the apparent reply. The angles alone cannot assign either source or exclude reflections. The original rate comparison stands.
 
 ## What would change the answer?
 

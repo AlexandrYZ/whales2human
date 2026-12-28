@@ -1,6 +1,8 @@
 # Does one bearing hide two arrival directions?
 
-28 December 2026 · @ormeilu with Codex · exploratory audit of [T-3585](../isolated-start/README.md) · [Plan 932177a278](plan.md)
+28 December 2026 · @ormeilu with Codex · exploratory audit of [T-3585](../isolated-start/README.md) · [#4373](https://github.com/DenisSergeevitch/whales2human/pull/4373) · [Plan 932177a278](https://github.com/ormeilu/whales2human/blob/932177a278731a705cd970ccb9b420b59b2c37f2/experiments/isolated-ray/plan.md)
+
+The plan was committed locally before scoring. The score and independent recount were complete before the draft opened.
 
 **Seven isolated sounds arrived more than 6° away from the next five clicks, against none of 107 matched gaps cut inside hunting runs.** Only one of the seven survived the planned signal-quality check. These are differences between recorded directions. The data do not tell us that a neighbour called or a hunter replied.
 
