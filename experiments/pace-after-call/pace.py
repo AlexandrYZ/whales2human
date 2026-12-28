@@ -313,7 +313,7 @@ def tell(name, a, b, e, fewer=None):
     o = answer(a, b, e); print(f"\n{name}"); f = lambda k: f"{pct(o[k][0])} ({pct(o[k][1])} to {pct(o[k][2])}), chance {o[k][3]:.4f}"
     for k, v, what in (("a", a, "after the calls"), ("b", b, "at the same places half a minute earlier")): g = np.isfinite(v); print(f"  {what}: {f(k)}; {g.sum()} calls in {len(set(e[g]))} encounters, spread {v[g].std(ddof=1):.3f}")
     print(f"  the first less the second: {f('a-b')}")
-    if fewer is not None: q = answer(a, fewer, e); o["c"], o["a-c"] = q["b"], q["a-b"]; print(f"  there with as many clicks missing as after the calls: {f('c')}\n  the first less this: {f('a-c')}")
+    if fewer is not None: q = answer(a, fewer, e); o["c"], o["a-c"] = q["b"], q["a-b"]; g = np.isfinite(fewer); print(f"  there with as many clicks missing as after the calls: {f('c')}; {g.sum()} calls in {len(set(e[g]))} encounters\n  the first less this: {f('a-c')}")
     return o
 
 
