@@ -1116,6 +1116,8 @@ Reviewed 2026-12-26 in [#3249](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 in [#1621](https://github.com/DenisSergeevitch/whales2human/pull/1621). No discovery changed and the progress bar is unchanged. [Rest in step](theories/current/asleep.md) is an exploratory finding on movement, with no call involved. The planned test on a third whale gave no answer.*
 
+2026-12-27 · @eugeneasib · [#3879](https://github.com/DenisSergeevitch/whales2human/pull/3879) · No discovery changed. T-3879 · [Whole-minute matching at Blake](theories/current/minute-matching.md) · On all 286 eligible queries the joint rule returned two fewer correct links. Two dates account for 20 of 21 fewer substitutions. Excluding whole reserved dates leaves four queries without sufficient calibration. No progress check changed. Review update. Counting lost neighbours as well as substitutes gives 28 versus 11 errors on 176 removal trials. Requiring no extra neighbour loss fails (0 versus 4).
+
 2026-12-27 · @ormeilu · [#3701](https://github.com/DenisSergeevitch/whales2human/pull/3701) · No discovery changed. The [April timing audit](experiments/rest-clock-april/README.md) qualifies exploratory T-1621. No comparable solo starts or verified arrivals for a listener forecast. Progress unchanged.
 
 *Reviewed 2026-12-24 in [#2481](https://github.com/DenisSergeevitch/whales2human/pull/2481). No discovery changed and no progress check moves. A [sonar audit](experiments/sonar-audit/README.md) checked 113 commands of merged studies with and without the whales of sonar experiments. No verdict changes among those checked, 2 commands stay open.*
