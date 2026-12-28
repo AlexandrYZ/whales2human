@@ -4,7 +4,7 @@ Exploratory audit · 28 December 2026 · @ormeilu with OpenAI Codex
 · [Plan before scoring](plan.md) (3d55cc85fa) · [Later challenge](challenge.md)
 (d7f2620ce2) · [Movement and hunting](../../theories/current/listener-summary.md)
 
-**Two forecasts change sign, both at the same apparent crossing.**
+**The advantage of adding pace changes sign in two forecasts at the same apparent crossing.**
 At Blake Escarpment on 3 October 2019, tracks 2 and 3 passed each other
 in azimuth. One was heard about ten degrees higher. Swapping the two
 continuations changes whether a neighbour's pace helps predict movement.
@@ -43,7 +43,9 @@ The next issue includes the same crossing. A single exchange between
 minutes 3 and 4 works for both issue histories. Their mean gain changes
 from −.02012 to +.00927. Substituting B's own pace produces nearly the
 same reversal (−.02201 to +.00737). The two votes even coincide at m=3.
-These selected examples cannot show whose clicking helped.
+These selected examples cannot show whose clicking helped. All later
+measurements enter only the retrospective checks and scoring. None changes
+the forecasts. Whole-track membership can itself depend on later clicks.
 
 ## Try to rule out the exchange
 
@@ -77,7 +79,8 @@ at least 452.1 m after rounding allowance.
   later fix was available in each of the first four rows.
 - At 180 s the cap becomes 450.8 m. Only 2 November and the second
   3 October issue still fail, the latter by just 1.4 m. Allowing 300 m
-  position error instead leaves only 2 November. Neither allowance is
+  position error instead rejects **1 of 5 swaps** (2 November) and
+  **0 of the 2 swaps that reverse the gain**. Neither allowance is
   a measured uncertainty bound.
 - Separately, putting back the hidden middle minute and trying **both**
   allocations leaves just 31 October exchangeable at 1 km. On 3 October
@@ -109,7 +112,7 @@ python3 -I experiments/blake-crossings/audit.py
 python3 -I experiments/blake-crossings/check.py | diff -u experiments/blake-crossings/recount.txt -
 ```
 
-The audit prints dates, each crossing and deletions. Probability and loss
+The audit prints dates, each crossing, exclusions by error allowance and deletions. Probability and loss
 columns follow own, motion, pace, reassigned pace. Speeds follow listed,
 exchanged. In the [independent calculation](recount.txt) each assignment
 lists pace gain, reassigned gain, maximum speed, speed with middle restored

@@ -176,6 +176,14 @@ for col, cap, n in [
     assert sum(r[1][col] <= cap for r in cases) == n
 flips = [r for r in cases if r[0][0] * r[1][0] < 0]
 assert len(flips) == 2
+for dt, allowance, expected in [(120, 0, (5, 2)), (180, 0, (2, 1)), (120, 300, (1, 0))]:
+    # Convert the lower distance after slack to required travel time.
+    rejects = tuple(
+        sum(max(0, r[1][4] - allowance) * (1 / 2.5 - 1 / 1500) > dt for r in sample)
+        for sample in (cases, flips)
+    )
+    assert rejects == expected
+    print(dt, "s", allowance, "m: rejected swaps (all, gain flips)", rejects)
 for i in [0, 1]:
     print(
         "two flips: pace and control gain",

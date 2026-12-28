@@ -192,8 +192,10 @@ def challenge(ts, m):
         and t[m + 1]["bearing"]
         for t in ts
     )
+    bounds = []
     for suff in (ts, ts[::-1]):
         fixes = [d for t, u in zip(ts, suff) if (d := lower(t, u)) is not None]
+        bounds.append(max(fixes, default=None))
         middle = [peak(suff, v) for v in (ts, ts[::-1])] if complete else []
         print(
             "fixes",
@@ -203,6 +205,7 @@ def challenge(ts, m):
             "middle speeds",
             middle,
         )
+    return bounds
 
 
 def main():
@@ -223,6 +226,7 @@ def main():
     kind = {(r["recorder"], r["day"]): r["kind"] for r in rows(DATA / "days.csv")}
     counts = Counter()
     by = defaultdict(Counter)
+    checks = defaultdict(list)
     dates = Counter()
     print("panel dates", sorted({s[:8] for ss in panel.values() for s in ss}))
     for rec, files in panel.items():
@@ -314,7 +318,11 @@ def main():
                             tally[key] += ok
                             tally[key + "_flip"] += ok and flips[2]
                     print(rec, stamp, m, ids, sep, end, past, after, flips, other)
-                    challenge(ts, m)
+                    bounds = challenge(ts, m)
+                    if None not in bounds:
+                        checks["all"].append(bounds)
+                        if flips[2]:
+                            checks["gain flips"].append(bounds)
                     print(
                         "p",
                         probs,
@@ -323,6 +331,21 @@ def main():
                     )
     print("used dates", len(dates), sorted(dates.items()))
     print("total", dict(counts))
+    for group, bounds in checks.items():
+        for seconds, slack in [(120, 0), (180, 0), (120, 300)]:
+            cap = seconds * 2.5 / (1 - 2.5 / 1500) + slack
+            rejected = [sum(x > cap for x in col) for col in zip(*bounds)]
+            print(
+                group,
+                seconds,
+                "s",
+                slack,
+                "m",
+                "rejected listed / exchanged",
+                rejected,
+                "of",
+                len(bounds),
+            )
     for block, c in sorted(by.items()):
         print(block, dict(c), "omit", counts["3d_flip"] - c["3d_flip"])
 
