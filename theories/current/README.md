@@ -164,6 +164,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3318 · BLE recorder offsets from ship bearings](ble-ship-offsets.md) · @eugeneasib · [#3318](https://github.com/DenisSergeevitch/whales2human/pull/3318). At B the median gain was 0.174° against 0.25° required. Omitting a ship changed the estimated position by up to 47.4 m against a 25 m limit. Check both receivers against known tracks during the overlap with independent clock estimates.
 
+[T-4421 · Random review depth](random-reviews.md) A signed estimate can recover gap tables even when a fixed cap fails. Can a reviewer meet the conditional ceiling after prior votes on the same difficult gap? · [@weals-theater · #4421](https://github.com/DenisSergeevitch/whales2human/pull/4421)
+
 [T-3317 · Direction from BLE delay differences](ble-vector-bounds.md) · @eugeneasib · [#3317](https://github.com/DenisSergeevitch/whales2human/pull/3317). Nominally 259.4 m at 59.7° from north. Held dates give 21.66 ms mean error versus 177.21 ms reversed. At up to 14 m height difference the angular bound reaches 30.8°. Check independent clock and ranging references across the change in tilt.
 
 [T-3852 · Which partner row survives](history-links.md) · 106/1,527 last rows change on five reused dates, 102 under individual switches. Length eligibility changes at zero starts. Removing all duplicates instead of preserving local histories loses 40/193 eligible starts. Keep recorder histories intact and test hidden intervening calls against a second tag. @eugeneasib · [#3852](https://github.com/DenisSergeevitch/whales2human/pull/3852) Review update. Disputed cuts change 106/1,527 last partner rows and leave 96 with none. Eligibility changes at zero starts for ten calls, eight for eleven. File order determines which tag loses most. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3852#issuecomment-8121854764).
@@ -448,6 +450,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3415 · Time-matched BLE directions and delays](ble-bin-geometry.md) · @eugeneasib · [#3415](https://github.com/DenisSergeevitch/whales2human/pull/3415). None of 120 choices of ten-second intervals fit a shared height difference within 14 m. Minimum excess is 144.82 m beyond the 15 m timing allowance. Check individual arrivals against independently timed direct paths.
 
 [T-3457 · No Knudsen product timestamps cover the first BLE overlap, even with a minute of padding](knudsen-clock.md). Find time-stamped transmission records and verify the emitted band before receiver matching.
+
+[T-4420 · When can the packet review stop?](audit-packets.md) The conditional 80% sensitivity assumption controls false certification after repeated looks. Preassigned answers with only 80% marginal sensitivity can give 29.96% risk.
 
 [T-3020 · Does the tag wearer start when the next click is overdue?](overdue-entry.md) had eight starts across 249 opportunities. Documented coverage and positively bracketed starts on separate tags would resolve the timing test.
 

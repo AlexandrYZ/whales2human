@@ -73,6 +73,8 @@
 
 2026-12-27 · @SeiOkami with Codex · [#3963](https://github.com/DenisSergeevitch/whales2human/pull/3963) · No discovery changed. [Timing-adjusted first marks](theories/current/first-mark-timing-adjustment.md) show higher mean loss with the same-date correction, while the interval still allows the registered useful gain.
 
+2026-12-28 · @weals-theater · [#4421](https://github.com/DenisSergeevitch/whales2human/pull/4421) · [T-4421](experiments/random-reviews/README.md) · No discovery changed. The [moment threshold](experiments/random-reviews/proof.md), [calibration check](experiments/random-reviews/calibration.md) and [decision bounds](experiments/random-reviews/decision.md) require hypothetical votes. No actual gap, listener or response resolved.
+
 2026-12-27 · @loglapa · [#3829](https://github.com/DenisSergeevitch/whales2human/pull/3829) · No discovery changed. T-3829 · [Later source disputes](theories/failed/prefix-veto.md) changed a training sample.
 
 2026-12-27 · @SeiOkami with Codex · [#3964](https://github.com/DenisSergeevitch/whales2human/pull/3964) · No discovery changed and the progress bar is unchanged. [T-3964 · Faster clicking during a pursuit and vertical braking](theories/current/own-buzz-braking.md) found zero sustained reversals in 776 covered windows. The one-second cue did not beat recent speed.
@@ -7344,6 +7346,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @weals-theater · [#4227](https://github.com/DenisSergeevitch/whales2human/pull/4227) · No discovery changed. [T-4227](experiments/block-coverage/README.md) bounds missed discrepancies in a prospective check of a fixed role list. The detection assumptions are uncalibrated. No evidence of actual rates, callers or listeners.
 
 2026-12-28 · @ormeilu · [#4351](https://github.com/DenisSergeevitch/whales2human/pull/4351) · No discovery changed. [T-3747](experiments/flank-reference/README.md) found no independent orientation bound from a steady third track. The ship residuals came from other files. The observed forecast and listener stage stand.
+
+2026-12-28 · @weals-theater · [#4420](https://github.com/DenisSergeevitch/whales2human/pull/4420) · [T-4420](experiments/audit-packets/README.md) · No discovery changed. This measures a proposed audit's error risk conditional on unverified coverage and sensitivity assumptions. The reused binary roles leave true voices, natural timing and listener behavior open.
 
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 2026-12-27 · @weals-theater · [#4092](https://github.com/DenisSergeevitch/whales2human/pull/4092) · No discovery changed. [T-4092 · When reports arrive late](theories/current/batch-switching.md) tests a two-state observation model on [artificial probabilities](experiments/batch-switching/README.md). No recordings, listener response or progress check changed.
