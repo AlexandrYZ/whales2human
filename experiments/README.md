@@ -64928,7 +64928,7 @@ diff -ru "$A/results" ../support-output
 
 Expect four tests, printed post hoc checks by date and speed tolerance, support.csv and ten 2,000-row tables. Slacks are in m/s. Contributions in metres add to L from #3772. The omit columns remove one score only. See the report for the post-score check.
 
-### Mid-water three-ear recovery (`FRAM F5-17`, `[NEW]`)
+### Mid-water three-ear recovery (`FRAM F5-17`, `T-4438`)
 
 [Plan](midwater-three-ears/plan.md) · [Wave 1 results](midwater-three-ears/results.txt) · [Wave 2 results](midwater-three-ears/results_wave2.txt) · [Report](../theories/current/midwater-three-ears.md). Re-verifies Wave 1 and Wave 2 split integrity, zero overlap, `>= 4.0 h` Wave 2 spacing, straight-ray `(r, z_w)` path closure (`<= 15 m`), window- and encounter-level exact McNemar p-values, LOMO minimums, and `Zone B` vs `Zone C` counts offline from CSV manifests (standard library only):
 

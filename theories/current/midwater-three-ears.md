@@ -1,4 +1,4 @@
-# Mid-water three-ear recovery on FRAM F5-17 (`[NEW]`, Wave 1 + Wave 2 blind tests)
+# Mid-water three-ear recovery on FRAM F5-17 (T-4438, Wave 1 + Wave 2 blind tests)
 
 **Verdict: Wave 2 primary `FAIL` against pre-registered Gates 1 and 2 (`a68a22891a`), secondary sensitivity `PARTIAL`. Real `3-ear` solutions cleanly beat both time-jitter and cross-file swap nulls at window and independent-encounter levels (`15/499` vs `0/499`, `10/151` files `>= 6.01 h` apart, `p = 9.77e-4`), but primary fell short of the frozen `>= 20`-window floor (`15` vs `20`) and the physical bottom-ceiling cliff (`Zone B / Zone C = 3 / 0`, `p = 0.217`) remained underpowered.**
 
