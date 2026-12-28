@@ -37,8 +37,11 @@ def only(P, keep, rows):
     return I, J, np.where(Q < 0, -1 / near[I], 1 / far[I]), ck.Counter(rows[i]["day"] for i in set(I))
 
 
-def slopes(rows, z, rng):
-    """Tempo of a call on its caller's previous call (up to 30 s) and the last call of another voice (up to 5 s)."""
+def slopes(rows, z, code, rng, cues="any type", mean="any type"):
+    """Tempo of a call on its caller's previous call (up to 30 s) and the last call of another voice (up to 5 s).
+
+    `cues` limits the calls to those whose cue is, or whose two cues are, of the type of the call itself.
+    """
     t, ep, who = np.array([r["t"] for r in rows]), ck.codes([r["ep"] for r in rows]), ck.codes([r["who"] for r in rows])
     demeaned, _ = centred(z, ep)
     A, B, y, y2, days = [], [], [], [], []
@@ -48,7 +51,11 @@ def slopes(rows, z, rng):
         other = np.flatnonzero((ep == ep[i]) & (who != who[i]) & (dt > 0) & (dt <= 5))
         if len(own) and len(other):
             a, b = own[np.argmin(dt[own])], other[np.argmin(dt[other])]
-            rest = (ep == ep[i])
+            like = code[b] == code[i]
+            if not {"any type": True, "other voice, same type": like, "other voice, another type": not like,
+                    "both, same type": like and code[a] == code[i]}[cues]:
+                continue
+            rest = (ep == ep[i]) & ((code == code[i]) | (mean == "any type"))
             rest[[i, a, b]] = False
             if rest.any():
                 A.append((1, demeaned[a], demeaned[b]))
@@ -59,7 +66,8 @@ def slopes(rows, z, rng):
     days, out = np.array(days), []
     for M, v in ((np.array(A), np.array(y)), (np.array(B), np.array(y2))):
         parts = [(M[days == d].T @ M[days == d], M[days == d].T @ v[days == d]) for d in sorted(set(days))]
-        fit = lambda idx: np.linalg.solve(sum(parts[k][0] for k in idx), sum(parts[k][1] for k in idx))[1:3]
+        fit = lambda idx: np.linalg.lstsq(sum(parts[k][0] for k in idx), sum(parts[k][1] for k in idx),
+                                          rcond=None)[0][1:3]
         draws = np.array([fit(rng.integers(len(parts), size=len(parts))) for _ in range(2000)])
         out.append((fit(range(len(parts))), np.percentile(draws, [2.5, 97.5], axis=0)))
     return len(y), len(set(days)), out
@@ -94,10 +102,17 @@ def main():
             swap = [dict(r, ep=r["day"], who=k) for r, k in zip(rows, kind)]
             null = ck.shuffled(z, swap, P, np.zeros(len(rows), int), rng)
             print(f"  tempos swapped within day and type: mean step {null.mean():+.4f}, 95% of swaps up to {np.percentile(null, 95):+.4f}")
-        n, days, (first, second) = slopes(rows, z, rng)
-        print(f"\n{table}: slope on the caller's previous call (30 s) and on the last other voice (5 s), {n} calls, {days} days")
-        for label, (b, e) in (("episode mean taken off", first), ("mean of the other calls of the episode as a third term", second)):
-            print(f"  {label:54s} own {b[0]:+.3f} ({e[0][0]:+.3f} to {e[1][0]:+.3f})  other {b[1]:+.3f} ({e[0][1]:+.3f} to {e[1][1]:+.3f})")
+        print(f"\n{table}: slope on the caller's previous call (30 s) and on the last other voice (5 s)")
+        for cues in ("any type", "other voice, same type", "other voice, another type", "both, same type"):
+            # the split by type was added after two more reviews, with draws of its own
+            n, days, (first, second) = slopes(rows, z, code, rng if cues == "any type" else np.random.default_rng(1), cues)
+            print(f"  cues: {cues}, {n} calls, {days} days")
+            fits = [("episode mean taken off", first), ("mean of the other calls of the episode as a third term", second)]
+            if cues == "both, same type":
+                fits.append(("mean of its other calls of that type as a third term",
+                             slopes(rows, z, code, np.random.default_rng(1), cues, "same type")[2][1]))
+            for label, (b, e) in fits:
+                print(f"    {label:54s} own {b[0]:+.3f} ({e[0][0]:+.3f} to {e[1][0]:+.3f})  other {b[1]:+.3f} ({e[0][1]:+.3f} to {e[1][1]:+.3f})")
 
 
 if __name__ == "__main__":

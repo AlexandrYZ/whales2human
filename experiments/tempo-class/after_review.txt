@@ -20,9 +20,20 @@ S01 5-15 s
   pairs of different types centred by types x days   +0.0100 (-0.0093 to +0.0279) calls 1228
   tempos swapped within day and type: mean step +0.0095, 95% of swaps up to +0.0164
 
-S01: slope on the caller's previous call (30 s) and on the last other voice (5 s), 1891 calls, 13 days
-  episode mean taken off                                 own +0.447 (+0.305 to +0.566)  other +0.015 (-0.078 to +0.060)
-  mean of the other calls of the episode as a third term own +0.479 (+0.377 to +0.606)  other +0.037 (-0.028 to +0.100)
+S01: slope on the caller's previous call (30 s) and on the last other voice (5 s)
+  cues: any type, 1891 calls, 13 days
+    episode mean taken off                                 own +0.447 (+0.305 to +0.566)  other +0.015 (-0.078 to +0.060)
+    mean of the other calls of the episode as a third term own +0.479 (+0.377 to +0.606)  other +0.037 (-0.028 to +0.100)
+  cues: other voice, same type, 971 calls, 12 days
+    episode mean taken off                                 own +0.440 (+0.235 to +0.618)  other +0.235 (+0.142 to +0.540)
+    mean of the other calls of the episode as a third term own +0.451 (+0.260 to +0.636)  other +0.246 (+0.153 to +0.551)
+  cues: other voice, another type, 920 calls, 13 days
+    episode mean taken off                                 own +0.414 (+0.283 to +0.494)  other -0.064 (-0.191 to -0.006)
+    mean of the other calls of the episode as a third term own +0.463 (+0.365 to +0.572)  other -0.032 (-0.141 to +0.038)
+  cues: both, same type, 866 calls, 12 days
+    episode mean taken off                                 own +0.758 (+0.597 to +0.867)  other +0.054 (+0.021 to +0.187)
+    mean of the other calls of the episode as a third term own +0.765 (+0.619 to +0.865)  other +0.058 (+0.025 to +0.188)
+    mean of its other calls of that type as a third term   own +0.763 (+0.603 to +0.861)  other +0.060 (+0.028 to +0.196)
 
 S19A 0-5 s
   centred by types, as in output.txt              +0.0240 (+0.0075 to +0.0417)
@@ -44,6 +55,17 @@ S19A 5-15 s
   pairs of different types centred by types x days   +0.0109 (-0.0092 to +0.0300) calls 1139
   tempos swapped within day and type: mean step +0.0098, 95% of swaps up to +0.0167
 
-S19A: slope on the caller's previous call (30 s) and on the last other voice (5 s), 1857 calls, 14 days
-  episode mean taken off                                 own +0.314 (+0.215 to +0.436)  other -0.030 (-0.137 to +0.065)
-  mean of the other calls of the episode as a third term own +0.373 (+0.292 to +0.499)  other +0.020 (-0.070 to +0.132)
+S19A: slope on the caller's previous call (30 s) and on the last other voice (5 s)
+  cues: any type, 1857 calls, 14 days
+    episode mean taken off                                 own +0.314 (+0.215 to +0.436)  other -0.030 (-0.137 to +0.065)
+    mean of the other calls of the episode as a third term own +0.373 (+0.292 to +0.499)  other +0.020 (-0.070 to +0.132)
+  cues: other voice, same type, 974 calls, 14 days
+    episode mean taken off                                 own +0.350 (+0.135 to +0.664)  other +0.176 (+0.107 to +0.454)
+    mean of the other calls of the episode as a third term own +0.378 (+0.185 to +0.676)  other +0.200 (+0.125 to +0.475)
+  cues: other voice, another type, 883 calls, 13 days
+    episode mean taken off                                 own +0.273 (+0.195 to +0.341)  other -0.104 (-0.221 to +0.005)
+    mean of the other calls of the episode as a third term own +0.351 (+0.277 to +0.440)  other -0.039 (-0.139 to +0.083)
+  cues: both, same type, 874 calls, 13 days
+    episode mean taken off                                 own +0.751 (+0.614 to +0.865)  other +0.028 (+0.012 to +0.167)
+    mean of the other calls of the episode as a third term own +0.767 (+0.637 to +0.876)  other +0.038 (+0.021 to +0.170)
+    mean of its other calls of that type as a third term   own +0.745 (+0.607 to +0.862)  other +0.016 (-0.005 to +0.156)
