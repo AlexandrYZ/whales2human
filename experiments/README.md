@@ -10127,6 +10127,23 @@ python3 -I experiments/click_motion.py "$D/clall.txt" "$D/S06"
 
 Expect 3,078 blocks on four dates and 419 on the fifth. The first and fifth columns of `equal dates` are 0.58432661 and 0.55461409. On `transfer` they are 0.54417327 and 0.46358582. The eight agreement counts for seven named stretches are 3, 3, 4 then 4, 5, 5, 3, 2.
 
+## Can mixed click lists recover a clock offset?
+
+[T-2648 follow-up](../theories/failed/mixed-offsets.md) · [Plan and file list](mixed-offsets/plan.md).
+Use the [T-2648 instructions](click-imprint/README.md#inputs-and-commands)
+for clall.txt and only 061b/c, 078a/b and 090a/b. Python 3.12,
+NumPy 2.2.6 and SciPy 1.15.3.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python -I experiments/mixed-offsets/test_method.py
+python -I experiments/mixed-offsets/run.py "$D/S429C/clall.txt" --control
+python -I experiments/mixed-offsets/run.py "$D/S429C/clall.txt" "$D/S06"
+```
+
+Expect six tests, `Control checks True` and `Observed checks False`.
+The main test recovered 17/96 offsets within 100 ms.
+
 ## Pressure through breaks in clicking
 
 [T-2475](../theories/failed/pressure-bend.md) · [Plan](pressure-bend-plan.md) · Python 3.12.10, NumPy 2.5.1, pandas 3.1.2 and SciPy 1.18.1. Use an external directory `$D`. Save [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `$D/clall.txt`. Put the following ten [S06 v2](../SOURCES.md#s06-depth-and-posture) files in `$D/S06` (first command if needed). Uses the checked-in [wear table](../SOURCES.md#s1821w-wear-estimates).
