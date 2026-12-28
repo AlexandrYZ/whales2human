@@ -196,7 +196,7 @@ only. Do not treat a stacking of hypothetical edits as observed errors.
 
 ### 27 December · after the exact-answer result
 
-A [two-shift inspection example](https://www.alphaxiv.org/abs/2612.two-shift-robot-audit-sampling?utm_source=alphaxiv-mcp&utm_medium=mcp)
+A [two-shift inspection example](https://www.alphaxiv.org/abs/2612.two-shift-robot-audit-sampling)
 prompted a separate sensitivity to review errors. The formula is already
 known. For each fixed failing assignment and list hitting it, suppose
 the probability that all discrepancies escape the reviewer is at most
@@ -207,3 +207,25 @@ each error. Compute the maximum ε still guaranteeing 5% at budgets
 49, 50 and 51 for unrestricted lists and for lists retaining all ten
 goals. This is a design constraint. No human recognition rate or
 independent-noise assumption enters the primary result.
+
+### 28 December · checks in response to review
+
+The [independent review](https://github.com/DenisSergeevitch/whales2human/pull/4097#pullrequestreview-6523966488)
+reproduced the main counts. It also pointed out that some edited
+assignments may be physically implausible. The original all-edit
+calculation stays fixed. Before computing a restricted budget, repeat
+the [#3814 screen](https://github.com/DenisSergeevitch/whales2human/blob/7094c031f87a70376bababf639adbb199b6b7bd9/experiments/return-horizon/may.py#L201-L217)
+on the same 399 labels. Extend it to two edits by applying **both**
+before testing each newly assigned W against the other W series in
+its clip. Exclude the assignment if their starts are at most one second
+apart or their first-to-last click intervals strictly overlap. Ignore
+pre-existing W pairs. Keep the two ends, fixed training, no added
+starts and exact answers. Count remaining failures, minimal singles
+and pairs, and the free zero-risk minimum if a matching lower and upper
+bound can be established. A change shows sensitivity to this filter.
+Either outcome leaves the true physical constraints unknown.
+
+Also check which of the original ten single changes #3814 already
+targeted, how many came from clip 1, and the contributions of clip 7
+and 2 March to the two denominators. These checks follow the review
+and use previously inspected data. Nothing is held out.
