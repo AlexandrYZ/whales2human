@@ -146,7 +146,8 @@ def switching_copy(audio, units):
     for times, row in zip(units, rows, strict=True):
         b, a = (64, 24) if row.startswith("L ") else (24, 64)
         for t, delay in zip(times, [b]*3 + [a]*3):
-            assert delays.setdefault(t, delay) == delay
+            if delays.setdefault(t, delay) != delay:
+                raise ValueError("inconsistent band labels")
             assert t+179+delay <= times[0]+1200
     assert min(np.diff(sorted(delays))) >= 360
     edited = audio.copy()

@@ -142,6 +142,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3567](https://github.com/DenisSergeevitch/whales2human/pull/3567) · No discovery changed. [T-3567](experiments/stereo-copy/README.md) A silent S06 control channel blocked the full comparison. The channel 1 to 3 check is exploratory. No independent second observation established.
 
+2026-12-28 · @ormeilu · [#4363](https://github.com/DenisSergeevitch/whales2human/pull/4363) · No discovery changed. The T-3567 [PAMGuard channel audit](experiments/survey-copy/README.md) rules out a common linear delay under the peak rule, but switching copies also gives 11/11 splits. No verified recipient or progress change.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3568](https://github.com/DenisSergeevitch/whales2human/pull/3568) · No discovery changed. [T-3568](experiments/path-overlap/README.md) All seven natural overlaps lacked a full six-peak check on the withheld channel. One deployment supplies no natural identities.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3583](https://github.com/DenisSergeevitch/whales2human/pull/3583) · No discovery changed. [T-3583](experiments/photo-forms/README.md) The primary comparison is undefined. The 77-group diagnostic has no verified field-key crosswalk to S02.
