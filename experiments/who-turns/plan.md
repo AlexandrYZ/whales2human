@@ -1,6 +1,6 @@
 # Plan: after a call, who goes down, the caller or a whale whose tag recorded it?
 
-@sergey-nechaev with Claude Code (Claude Opus 5.6) · 28 December 2026 · public before the count of rule 7 was run on a real call. **Exploratory all the same,** see [what we have seen](#what-we-have-seen). Checked by @siriusfreak before the count, and made clearer after that ([changes](#changes-before-the-count)).
+@sergey-nechaev with Claude Code (Claude Opus 5.6) · 28 December 2026 · public before the count of rule 7 was run on a real call. **Exploratory all the same,** see [what we have seen](#what-we-have-seen). Checked by @siriusfreak before the count, made clearer after that, and stricter in one rule ([changes](#changes-before-the-count)).
 
 ## The question
 
@@ -73,15 +73,17 @@ A call with fewer than 10 such cycles does not count.
 
 **6. Foretold** is the mean net way over these cycles, each counted once. For every call: seen less foretold. First the mean over the calls of a day, then over the days.
 
-**7. Chance.** For every call draw one of its cycles by lot (and one of its moments, if it has several), 100,000 times (numpy, `default_rng([4386, 0])` for question 1 and `[4386, 1]` for question 2). If one coda is a first call on two tags of a day ([coda-pairs.csv](../../tools/coda-pairs.csv)), both get the same cycle where they share it. *p* is the share of draws that reach what was seen, or stay as low, with what was seen counted as one more draw. The 95% limits come from 10,000 sets of days drawn anew.
+**The second way of counting** takes every minute alike instead of one moment from every cycle: of the seconds of a cycle that qualify under rule 5 the first and every 60th after it, and all of them, from all cycles, count the same. It, too, asks for 10 cycles.
 
-**8. The words.** For each question: "more than the moment foretells" if at most .025 of the draws reach it, "less" if at most .025 stay as low, else "no difference shown". If the upper limit lies below +.18 (question 1) or +.24 (question 2), we add that a call which sends every second whale down is unlikely. That is what such a call gives, see below.
+**7. Chance.** For every call draw one of its cycles by lot (and one of its moments, if it has several), 100,000 times (numpy, `default_rng([4386, 0])` for question 1 and `[4386, 1]` for question 2). If one coda is a first call on two tags of a day ([coda-pairs.csv](../../tools/coda-pairs.csv)), both get the same cycle where they share it. In the second way one of all the minutes is drawn (`[4386, 0, 1]` and `[4386, 1, 1]`), and such a pair gets the minute with the same number in the same cycle. *p* is the share of draws that reach what was seen, or stay as low, with what was seen counted as one more draw. The 95% limits come from 10,000 sets of days drawn anew.
 
-**9. Without a vote,** all printed whatever they say:
+**8. The words need both ways of counting.** For each question: "more than the moment foretells" if in both ways at most .025 of the draws reach what was seen, "less" if in both at most .025 stay as low, else "no difference shown". If both upper limits lie below +.18 (question 1) or +.24 (question 2), we add that a call which sends every second whale down is unlikely. That is what such a call gives, see below.
+
+**9. Without a vote,** all printed whatever they say, all with one moment from every cycle:
 
 - leaving the surface more than 6 and at most 12 minutes later; the net way from 0 to 6, 6 to 12 and 12 to 18 minutes;
 - only calls while the whale comes up or is at the surface; only while the tag is 2 m deep or more; without each day; without 133b (question 2); first calls after ten minutes of silence;
-- **the other readings of rule 5:** with the call's own cycle, as the rule was before [our early look](#what-we-have-seen), with cycles between two deep dives only, without the first and the last stretch of a record, and with every full minute that qualifies counted the same instead of every cycle;
+- **the other readings of rule 5:** with the call's own cycle, as the rule was before [our early look](#what-we-have-seen), and with cycles between two deep dives only, without the first and the last stretch of a record;
 - as T-4386 compares: against the moments 15 to 54 minutes away, whatever the whale did then. That is every third minute from 48 to 15 minutes before the call and from 15 to 54 after it, if 18 minutes of the record follow, and at least 5 of them;
 - both questions together. The coda that is in both then counts twice, once for each whale;
 - the days of question 1 together with the 15 days of T-4430, every day the same weight.
@@ -90,15 +92,17 @@ A call with fewer than 10 such cycles does not count.
 
 The same stand-ins in 400 studies each ([output](rehearse.txt)). All stand-ins of a day come from one day where possible, so that what its whales share stays in. It is another day, but in 9 and 4 of 100 cases another dive of the same tag. To make a call matter, some stand-ins get a new net way: that of an alike moment, drawn by lot, after which the whale left the surface 6 to 12 minutes later, if this is higher than their own. (Of each cycle only the first alike moment is asked. If the whale left after none, it is 8/12.) Each study has 1,000 draws for the chance and 1,000 sets of days for the limits.
 
+"More by" is counted with one moment from every cycle, "more" needs both ways.
+
 | The call makes a whale leave in | 1. more by | 1. "more" | 2. more by | 2. "more" |
 | --- | ---: | ---: | ---: | ---: |
 | none of the cases | +.01 | 3% | .00 | 2% |
 | every fourth | +.10 | 38% | +.11 | 35% |
 | **every second** | +.18 | **80%** | +.24 | **84%** |
 
-T-4386 found about one more whale leaving for every fourth call. If the caller alone did that, we would miss it in two of three studies. **So a "no difference" refutes little.** With nothing there the study says "less" in 2% and 3%. The 95% limits are too narrow with so few days: they hold the truth in 85 to 91% of the studies.
+T-4386 found about one more whale leaving for every fourth call. If the caller alone did that, we would miss it in two of three studies. **So a "no difference" refutes little.** With nothing there the study says "less" in 1% and 2%. The 95% limits are too narrow with so few days: they hold the truth in 85 to 91% of the studies.
 
-What the program says of a moment, the point of the dive, its age and the silence before it, does not change if all that follows is exchanged: tried at 300 moments ([output](known.txt)). The alike moments are another matter. They are the yardstick and come from whole records, later dives of the same tag among them. The second program finds the same 38 calls and the same alike moments for each of them, and foretells the same (+.332 and +.269). [A third one](https://github.com/DenisSergeevitch/whales2human/pull/4413#pullrequestreview-6527478300), written by @siriusfreak from this text without a look at ours, finds the same.
+What the program says of a moment, the point of the dive, its age and the silence before it, does not change if all that follows is exchanged: tried at 300 moments ([output](known.txt)). The alike moments are another matter. They are the yardstick and come from whole records, later dives of the same tag among them. The second program finds the same 38 calls and the same alike moments for each of them, and foretells the same (+.332 and +.269, in the second way +.300 and +.242). [A third one](https://github.com/DenisSergeevitch/whales2human/pull/4413#pullrequestreview-6527478300), written by @siriusfreak from this text without a look at ours, finds the same in the first way. The second is newer than that check.
 
 ## What it cannot show
 
@@ -108,21 +112,21 @@ What the program says of a moment, the point of the dive, its age and the silenc
 
 ## Other whales
 
-**Norway, counted before us.** @sergekzhr took the rules of this plan to tagged males off Norway ([T-4430](https://github.com/DenisSergeevitch/whales2human/pull/4430), public with its result on 28 December, 07:43 UTC): 29 first calls on 15 days, more by +.081 (−.098 to +.264), chance .14, so "no difference shown". We have read it, and no rule with a vote has changed here since.
+**Norway, counted before us.** @sergekzhr took the rules of this plan to tagged males off Norway ([T-4430](https://github.com/DenisSergeevitch/whales2human/pull/4430), public with its result on 28 December, 07:43 UTC): 29 first calls on 15 days, more by +.081 (−.098 to +.264), chance .14, so "no difference shown". We have [counted it again](https://github.com/DenisSergeevitch/whales2human/pull/4430#pullrequestreview-6527750582) with a program of our own and found the same. That recount made one rule here stricter ([why](#changes-before-the-count)).
 
 **The Azores, fixed now.** No answer of this study can count as held, because we have seen a part of both. So here is a test that can, fixed before the count here, as a program: [azores.py](azores.py).
 
 - **Whales:** the seven tags of August 2010, on five days, whose depth and codas stand in a drawing of a thesis (Figure III.2 of [S300Z](../../SOURCES.md#s300z-azores-overlap-and-short-depth-bins)). Counted there so far: leaving within four minutes of a coda at the surface ([T-2139](../../theories/failed/coda-then-stays.md)), and hunts and descents after a coda on the way down ([T-2152](../../theories/failed/coda-then-hunt.md), [T-2177](../../theories/failed/coda-then-slower.md)). Nobody has asked about 6 to 18 minutes.
 - **Question 1 only.** The drawing marks the wearer's codas alone. So half an hour of silence means there: without one of its own.
 - **Reading:** lines and marks as [figure.py](../coda-then-stays/figure.py) by @ponikarovskii takes them, with its limits for 228a and the two pieces of 230a, which count as two records. One column is 63.9 s. The depth at a second lies on the straight line between neighbouring corners of the drawn line. Of several corners in one column the last counts. A coda fills its column, and the forecast is made at the end of it.
-- **Then rules 2 to 8 as they stand,** second by second, with the seed of question 1. The answer is the word of rule 8. With fewer than 8 calls or 3 days it is "no decision".
+- **Then rules 2 to 8 as they stand,** second by second, with the seeds of question 1. The answer is the word of rule 8, so it needs both ways of counting. The sentence on the upper limit is left out: its +.18 was found off Dominica. With fewer than 8 calls or 3 days it is "no decision".
 - **Order:** `states` and `rehearse` first, and public. Then `score`, once, whatever comes out here.
 - **What the grain of the drawing does:** we redrew the Dominica tags on its grid ([output](grid.txt)). All 38 first calls of the wearer are found again, 32 of them at the same point of the dive, and the moment foretells +.41 instead of +.35. We also drew 24 pages like the one in the thesis, from the seven longest of these records and with calls at random seconds. The program reads the depth back to within 7 to 18 m (median of a record). The end of the column comes up to a minute and a half after the coda. The calls mean nothing there, and the test says "more" on 0 pages and "less" on 3.
 - **Who:** we do not have the thesis, its archive does not let programs in. @ponikarovskii and @siriusfreak have worked with the drawing. Whoever has it can run the test, and we would be glad.
 
 ## Changes before the count
 
-**28 December 2026, 08:17 UTC,** after [the check by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/4413#pullrequestreview-6527478300), who wrote a program of their own from this text, found the same 17 and 21 calls and the same +.332 and +.269, and looked at nothing that follows a call. **No rule with a vote has changed, and the outputs published before are the same.**
+**28 December 2026, 08:15 UTC** (this line first said 08:17), after [the check by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/4413#pullrequestreview-6527478300), who wrote a program of their own from this text, found the same 17 and 21 calls and the same +.332 and +.269, and looked at nothing that follows a call. **No rule with a vote has changed, and the outputs published before are the same.**
 
 - **Rule 5 says what a cycle is at the two ends of a record.** Both programs counted these stretches from the start, the text did not say so. Five calls fall into a first one (lines 1459, 3092, 3400 and 3688, the wearer's own, and 2581, of another whale) and one into a last one (3698, own). Without these stretches the same calls count, and the moment foretells +.350 and +.289 instead of +.332 and +.269. That count is now printed without a vote, and so is the one with the call's own cycle, as the rule was before our early look (+.330 and +.265).
 - **Rule 5 may lean a little, and it stays.** It takes one moment from every cycle. A call at any second would fall more often into a cycle that stays long at that point. So we took 3,792 quiet seconds by the clock, as if each were a call: what followed was .018 less than rule 5 foretells (from .055 less to .017 more, [output](states.txt)). At the points of the real calls it foretells +.300 and +.242, if every minute counts the same. A lean of this size works against "more" and for "less". In 400 studies with stand-ins picked by the minute "more" came in 4% and 0%, "less" in 1% and 3% ([output](rehearse.txt)). We do not change the rule, because we have seen a part of the answer and the change would help a "yes". The other count is printed beside it.
@@ -130,3 +134,9 @@ What the program says of a moment, the point of the dive, its age and the silenc
 - **Written out:** when a whale leaves the surface, what a full minute is, on which clock the calls are, the moments T-4386 compares with, how a call is made to matter in the rehearsal and with how many draws, and the seeds.
 - **Said more carefully:** that the tag recorded a call and not that the whale heard it, that both questions are partly seen, where stand-ins come from, what the test with exchanged data shows, one coda on two tags, and the empty field of 133b.
 - **T-4430** is named and gets a line without a vote.
+
+**28 December 2026, 08:34 UTC,** after we had [counted T-4430 again](https://github.com/DenisSergeevitch/whales2human/pull/4430#pullrequestreview-6527750582), which uses our rule 5 off Norway.
+
+- **A word now needs both ways of counting (rules 6 to 8),** here and in the Azores. Off Norway the lean named above shows clearly. We took 4,669 quiet minutes of the Norwegian tags as if each were a call. What followed was .036 less than one moment from every cycle foretells (from .069 to .006 less), and .001 less than every minute alike foretells. Off Dominica it is .018 and .001 ([output](states.txt)). So the first way foretells a little too much sinking. That makes "less" and "unlikely" come too easily and "more" too seldom.
+- **This can take a word away and never give one.** Whatever one moment from every cycle says is printed as before, and all numbers published before are the same. In the rehearsal "more" comes as often as it did: in 3% and 2% of the studies with nothing there, in 80% and 84% if every second whale leaves. "Less" comes in 1% and 2% instead of 2% and 3% ([output](rehearse.txt)).
+- We do not let the second way speak alone. In the rehearsal it said "more" in 6% and 7% of the studies with nothing there.

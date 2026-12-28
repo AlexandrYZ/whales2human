@@ -50,5 +50,5 @@ for own, name in ((True, "1. the caller"), (False, "2. a whale whose tag recorde
         k = np.flatnonzero(ok); cells = {}
         for i in k: cells.setdefault((tag[i], cyc[i]), []).append(i)
         if len(cells) < 10: continue
-        after = [net[v[::60]].mean() if old else net[min(v, key=lambda i: (abs(age[i] - a), sec[i]))] for v in cells.values()]; by.setdefault(str(d), []).append((net[at[g, t]] if sys.argv[3:] == ["score"] else np.nan, np.mean(after), len(after)))
-    e = np.array([[np.mean([x[0] for x in v]), np.mean([x[1] for x in v])] for v in by.values()]).mean(0); print(f"{name}: {sum(map(len, by.values()))} calls on {len(by)} days, foretold {e[1]:+.4f}" + ("" if np.isnan(e[0]) else f", seen {e[0]:+.4f}, more by {e[0] - e[1]:+.4f}"))
+        after = [net[v[::60]].mean() if old else net[min(v, key=lambda i: (abs(age[i] - a), sec[i]))] for v in cells.values()]; by.setdefault(str(d), []).append((net[at[g, t]] if sys.argv[3:] == ["score"] else np.nan, np.mean(after), net[[i for v in cells.values() for i in v[::60]]].mean()))
+    e = np.array([np.mean(v, axis=0) for v in by.values()]).mean(0); print(f"{name}: {sum(map(len, by.values()))} calls on {len(by)} days, foretold {e[1]:+.4f}, with every minute alike {e[2]:+.4f}" + ("" if np.isnan(e[0]) else f", seen {e[0]:+.4f}, more by {e[0] - e[1]:+.4f} and {e[0] - e[2]:+.4f}"))

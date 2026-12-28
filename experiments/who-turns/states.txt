@@ -11,11 +11,13 @@ level, deep                                                0                    
 own: 17 calls on 10 days with at least 12 alike moments. From such moments without a call the net way is +0.332, and 19% leave the surface 6 to 12 min later
     with the call's own cycle, as the rule was before 28 December: 17 calls, +0.330
     only cycles between two deep dives: 17 calls, +0.350
-    every minute alike counts the same, not every cycle: 17 calls, +0.300
+    every minute alike: 17 calls, +0.300
 other: 21 calls on 7 days with at least 11 alike moments. From such moments without a call the net way is +0.269, and 16% leave the surface 6 to 12 min later
     with the call's own cycle, as the rule was before 28 December: 21 calls, +0.265
     only cycles between two deep dives: 21 calls, +0.289
-    every minute alike counts the same, not every cycle: 21 calls, +0.242
+    every minute alike: 21 calls, +0.242
 any full minute: 8% leave the surface 6 to 12 min later
 
-rule 5 tried on 3792 quiet seconds, every 97th, as if each were a call: more than foretold by -0.018 (-0.055 to +0.017, 14 days drawn anew)
+quiet seconds taken by the clock, every 97th, as if each were a call: what followed, less what is foretold
+  one moment from every cycle            -0.018 (-0.055 to +0.017) at 3792 moments, 14 days drawn anew
+  every minute alike                     -0.001 (-0.034 to +0.030) at 3792 moments, 14 days drawn anew

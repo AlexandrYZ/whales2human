@@ -40,10 +40,10 @@ def azores(page, made_up=False):
 
 
 def show(T, name):
-    C = turns.calls(T); x = turns.cases(T, C, ("own",), real=False); days, _, f, _ = turns.lot(x, np.random.default_rng(1), 10)
+    C = turns.calls(T); x = turns.cases(T, C, ("own",), real=False); days, _, f, _ = turns.lot(x, np.random.default_rng(1), 10); g = turns.lot(turns.cases(T, C, ("own",), real=False, minutes=True), np.random.default_rng(1), 10)[2]
     print(f"{name}: {len(T)} records on {len({r.day for r in T.values()})} days, {sum(len(r.parts) - 1 for r in T.values())} cycles, {sum(r.n for r in T.values()) / 3600:.0f} h in which 18 minutes follow")
     print(f"   {len(C)} first calls after half an hour without one, {sum(T[t].state[m] != START for t, m, *_ in C)} at a known point of the dive, {len(x)} on {len(days)} days with 10 alike moments or more")
-    print(f"   from such moments without a call the net way is {f.sum():+.3f}; after any full minute {np.mean(np.concatenate([[r.net(t) for t in range(0, r.n, 60)] for r in T.values() if r.n])):+.3f}")
+    print(f"   from such moments without a call the net way is {f.sum():+.3f}, if every minute alike counts the same {g.sum():+.3f}; after any full minute {np.mean(np.concatenate([[r.net(t) for t in range(0, r.n, 60)] for r in T.values() if r.n])):+.3f}")
     return C, x
 
 
@@ -65,13 +65,15 @@ def artificial(T, pages=24):
     big = sorted(T.values(), key=lambda r: -len(r.p))[:7]; more = []; print(f"{pages} artificial pages: the seven longest of these records, drawn as in the thesis, with twelve codas each at random seconds")
     with tempfile.TemporaryDirectory() as d:
         for seed in range(1, pages + 1):
-            at = draw(big, f"{d}/page.svg", np.random.default_rng(seed)); A = azores(f"{d}/page.svg", True); x = turns.cases(A, turns.calls(A), ("own",)); _, s, f, D = turns.lot(x, np.random.default_rng([turns.SEED, 0]), 10000); more.append(turns.answer(s, f, D))
+            at = draw(big, f"{d}/page.svg", np.random.default_rng(seed)); A = azores(f"{d}/page.svg", True); two = []
+            for k, (_, _, rule) in enumerate(turns.WAYS): _, s, f, D = turns.lot(turns.cases(A, turns.calls(A), ("own",), **rule), np.random.default_rng([turns.SEED, 0] + [1] * k), 10000); two.append(turns.answer(s, f, D))
+            more.append((two[0][0], two[1][0], turns.word([w[1:] for w in two])))
             if seed > 1: continue
             for name, r, s in zip(sorted(A), big, at):               # the first page, whale by whale, as far as each is one record
                 if f"{name}_2" in A: continue
                 n = min(len(A[name].p), len(r.p)); off = np.abs(A[name].p[:n] - r.p[:n]); end = np.array(sorted(c[1] for c in A[name].codas)); late = [end[end >= k - COLUMN].min() - k for k in s]
                 print(f"   {name}: depth off by {np.median(off):.0f} m (median), {np.quantile(off, .95):.0f} m or less in 95% of the seconds | {len(end)} of 12 codas in a column of their own, the end of the column {min(late):.0f} to {max(late):.0f} s after the coda")
-    m, p, q = np.array(more).T; print(f"   the calls mean nothing, and the test says \"more\" on {(p <= turns.LEVEL_P).sum()} of {pages} pages and \"less\" on {(q <= turns.LEVEL_P).sum()}; more by {m.mean():+.3f} on average (always the same seven records)")
+    m, k, words = zip(*more); print(f"   the calls mean nothing, and the test says \"more\" on {sum(w[:4] == 'more' for w in words)} of {pages} pages and \"less\" on {sum(w[:4] == 'less' for w in words)}; more by {np.mean(m):+.3f} on average, {np.mean(k):+.3f} with every minute alike (always the same seven records)")
 
 
 def grid(table, folder):
@@ -88,7 +90,7 @@ def grid(table, folder):
 def score(T):
     x = turns.cases(T, turns.calls(T), ("own",))
     if len(x) < 8 or len({c[0] for c in x}) < 3: return print(f"NO DECISION: {len(x)} calls on {len({c[0] for c in x})} days, the plan asks for 8 on 3")
-    days, s, f, D, a, b = turns.line("net way from 6 to 18 min after the call of the caller", x, np.random.default_rng([turns.SEED, 0]), [], "own"); print(f"  VERDICT: {turns.word(a, b)}"); n = len(days)
+    (days, s, f, *_), _ = turns.both(T, turns.calls(T), "own", 0); n = len(days)
     for k, d in enumerate(days): print(f"    {d}  {sum(c[0] == d for c in x):2d} calls, seen {n * s[k]:+.2f}, foretold {n * f[k]:+.2f}")
     print("  Without a vote"); turns.line("leaves the surface 6 to 12 min after the call", turns.cases(T, turns.calls(T), ("own",), Record.leaves), np.random.default_rng([turns.SEED, 0, 1]))
     for d in days: turns.line(f"without {d}", [c for c in x if c[0] != d], np.random.default_rng([turns.SEED, 0, 1]))

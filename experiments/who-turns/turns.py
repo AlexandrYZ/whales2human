@@ -46,6 +46,7 @@ class Record:
             elif came is not None: self.state[t], self.age[t] = REST if p[t] <= TOP else UNDER, t - came
             self.cycle[t] = c
         self.gone = np.array(self.gone); self.n = max(n - TO, 0); d = p[60:] - p[:-60]; self.way = (d >= STEP).astype(int) - (d <= -STEP).astype(int)
+        self.nets = sum(self.way[k:k + self.n] for k in range(FROM, TO, 60)) / 12 if self.n else np.zeros(0)
         last = np.zeros(n)
         for a, z, *_ in self.codas: last[int(np.ceil(z)):] = np.maximum(last[int(np.ceil(z)):], z)
         self.since = np.arange(n) - last; self.parts = [np.flatnonzero(self.cycle[:self.n] == k) for k in range(-1, c + 1)]
@@ -101,6 +102,11 @@ def alike(T, tag, m, quiet=QUIET, own_cycle=False, whole=False, minutes=False):
 def one_by_one(A): return [(g, j[k:k + 1]) for g, j in A for k in range(len(j))]
 
 
+def names(T, A):
+    """Tag, cycle and, if a cycle stands there minute by minute, a running number."""
+    n = collections.Counter(); return [(*x, n.update([x]) or n[x]) for x in ((g, int(T[g].cycle[j[0]])) for g, j in A)]
+
+
 def linked(T, C):
     """Calls that are one coda on two tags of a day."""
     twin = {}
@@ -114,14 +120,10 @@ def lot(cases, rng, draws):
     Every day counts the same. Expected: the mean over the cycles. By lot: one alike moment for every call; twins draw the same cycle if both have it."""
     days = sorted({c[0] for c in cases}); share = {d: 1 / len(days) / sum(c[0] == d for c in cases) for d in days}; seen = np.zeros(len(days)); foretold = np.zeros(len(days)); D = np.zeros((len(days), draws)); drawn = {}
     for i, (d, got, after, names, twin) in enumerate(cases):
-        w, k = share[d], days.index(d); mean = np.array([np.mean(v) for v in after]); seen[k] += w * got; foretold[k] += w * mean.mean(); pick = rng.integers(0, len(after), draws)
-        if twin is not None and twin in drawn: old, pos = drawn[twin], {n: q for q, n in enumerate(names)}; same = np.array([pos.get(n, -1) for n in cases[twin][3]])[old]; pick = np.where(same >= 0, same, pick)
-        drawn[i] = pick; u = rng.random(draws); D[k] += w * np.array([after[q][int(x * len(after[q]))] for q, x in zip(pick, u)]) if draws <= 2000 else w * _fast(after, pick, u)
+        w, k = share[d], days.index(d); n = np.array([len(v) for v in after]); start = np.r_[0, np.cumsum(n)[:-1]]; flat = np.concatenate([np.asarray(v, float) for v in after]); seen[k] += w * got; foretold[k] += w * (np.add.reduceat(flat, start) / n).mean(); pick = rng.integers(0, len(after), draws)
+        if twin is not None and twin in drawn: old, pos = drawn[twin], {name: q for q, name in enumerate(names)}; same = np.array([pos.get(name, -1) for name in cases[twin][3]])[old]; pick = np.where(same >= 0, same, pick)
+        drawn[i] = pick; D[k] += w * flat[start[pick] + (rng.random(draws) * n[pick]).astype(int)]
     return days, seen, foretold, D
-
-
-def _fast(after, pick, u):
-    n = np.array([len(v) for v in after]); start = np.r_[0, np.cumsum(n)[:-1]]; flat = np.concatenate([np.asarray(v, float) for v in after]); return flat[start[pick] + (u * n[pick]).astype(int)]
 
 
 def around(r, t):
@@ -145,7 +147,7 @@ def cases(T, C, who, what=Record.net, quiet=QUIET, keep=lambda T, tag, m: True, 
         A = alike(T, tag, m, quiet, **rule)
         if len(A) < 10: continue
         if rule.get("minutes"): A = one_by_one(A)
-        place[i] = len(out); out.append((T[tag].day, what(T[tag], m) if real else np.nan, [[what(T[g], int(t)) for t in j] for g, j in A], [(g, T[g].cycle[j[0]]) for g, j in A], place.get(twin.get(i))))
+        place[i] = len(out); out.append((T[tag].day, what(T[tag], m) if real else np.nan, [T[g].nets[j] if what is Record.net else [what(T[g], int(t)) for t in j] for g, j in A], names(T, A), place.get(twin.get(i))))
     return out
 
 
@@ -162,14 +164,16 @@ def states(T):
     for who in ("own", "other"):
         x = cases(T, C, (who,), real=False); _, _, f, _ = lot(x, np.random.default_rng(SEED), 10); x1 = cases(T, C, (who,), Record.leaves, real=False); _, _, f1, _ = lot(x1, np.random.default_rng(SEED), 10)
         print(f"{who}: {len(x)} calls on {len(f)} days with at least {min(len(c[2]) for c in x)} alike moments. From such moments without a call the net way is {f.sum():+.3f}, and {f1.sum():.0%} leave the surface 6 to 12 min later")
-        for name, rule in OTHER_READINGS: y = cases(T, C, (who,), real=False, **rule); print(f"    {name}: {len(y)} calls, {lot(y, np.random.default_rng(SEED), 10)[2].sum():+.3f}")
+        for name, rule in (*OTHER_READINGS, WAYS[1][1:]): y = cases(T, C, (who,), real=False, **rule); print(f"    {name}: {len(y)} calls, {lot(y, np.random.default_rng(SEED), 10)[2].sum():+.3f}")
     print(f"any full minute: {np.mean(np.concatenate([[r.leaves(t) for t in range(0, r.n, 60)] for r in T.values()])):.0%} leave the surface 6 to 12 min later")
-    off = collections.defaultdict(list)                  # does rule 5 lean? Quiet seconds taken by the clock, as if each were a call
-    for r in T.values():
-        for m in range(48, r.n, 97):
-            if r.state[m] != START and r.since[m] >= QUIET and len(A := alike(T, r.tag, m)) >= 10: off[r.day].append(r.net(m) - np.mean([np.mean([T[g].net(int(t)) for t in j]) for g, j in A]))
-    s, n = np.array([sum(v) for v in off.values()]), np.array([len(v) for v in off.values()]); k = np.random.default_rng(SEED).integers(0, len(n), (10000, len(n))); lo, hi = np.percentile(s[k].sum(1) / n[k].sum(1), [2.5, 97.5])
-    print(f"\nrule 5 tried on {n.sum()} quiet seconds, every 97th, as if each were a call: more than foretold by {s.sum() / n.sum():+.3f} ({lo:+.3f} to {hi:+.3f}, {len(n)} days drawn anew)")
+    print("\nquiet seconds taken by the clock, every 97th, as if each were a call: what followed, less what is foretold")
+    for name, minutes in (("one moment from every cycle", False), ("every minute alike", True)):
+        off = collections.defaultdict(list)
+        for r in T.values():
+            for m in range(48, r.n, 97):
+                if r.state[m] != START and r.since[m] >= QUIET and len(A := alike(T, r.tag, m, minutes=minutes)) >= 10: v = [T[g].nets[j] for g, j in A]; off[r.day].append(r.nets[m] - (np.concatenate(v).mean() if minutes else np.mean([x.mean() for x in v])))
+        s, n = np.array([sum(v) for v in off.values()]), np.array([len(v) for v in off.values()]); k = np.random.default_rng(SEED).integers(0, len(n), (10000, len(n))); lo, hi = np.percentile(s[k].sum(1) / n[k].sum(1), [2.5, 97.5])
+        print(f"  {name:38s} {s.sum() / n.sum():+.3f} ({lo:+.3f} to {hi:+.3f}) at {n.sum()} moments, {len(n)} days drawn anew")
 
 
 def rehearse(T, tries):
@@ -181,9 +185,9 @@ def rehearse(T, tries):
     for who in ("own", "other"):
         by = collections.defaultdict(list); [by[T[tag].day].append((tag, m)) for tag, m, w, _ in C if w == who and len(near(tag, m)) >= 10]; print(f"{who}: {sum(map(len, by.values()))} calls on {len(by)} days {dict(sorted((d, len(v)) for d, v in by.items()))}")
         for push in (0., .25, .5, 1., None) if by else ():       # None: no effect, and the stand-ins are picked by the minute, not by the cycle
-            minutes, push = push is None, push or 0.; rng = np.random.default_rng([SEED, 1 if minutes else int(100 * push), who == "own"]); R, Q = [], []
+            minutes, push = push is None, push or 0.; rng = np.random.default_rng([SEED, 1 if minutes else int(100 * push), who == "own"]); R, Q, W = [], [], []
             for _ in range(tries):
-                x, y = [], []
+                x, y, u = [], [], []
                 for d, v in by.items():
                     pool = [near(*c, minutes) for c in v]; days = sorted({T[g].day for A in pool for g, _ in A}); full = [z for z in days if all(any(T[g].day == z for g, _ in A) for A in pool)] or days; z = full[rng.integers(len(full))]
                     for A in pool:
@@ -192,33 +196,46 @@ def rehearse(T, tries):
                             go = [T[a].net(int(b)) for a, q in A for b in q[:1] if T[a].leaves(int(b))]; got = max(got, go[rng.integers(len(go))] if go else 8 / 12)
                         B = near(g, m)
                         if push == 0 and not minutes and len(o := around(T[g], m)) >= 5: y.append((d, got, [[v] for v in o], [(g, -k) for k in range(len(o))], None))
-                        if len(B) >= 10: x.append((d, got, [[T[a].net(int(b)) for b in q] for a, q in B], [(a, T[a].cycle[q[0]]) for a, q in B], None))
+                        if len(B) >= 10: x.append((d, got, [T[a].nets[q] for a, q in B], None, None)); u.append((d, got, [T[a].nets[q] for a, q in near(g, m, True)], None, None))
                 if y: _, s, f, D = lot(y, rng, 1000); Q.append(answer(s, f, D)[:2])
                 _, s, f, D = lot(x, rng, 1000); R.append((*answer(s, f, D), D.sum(0).std(), *limits(s, f, rng, 1000)))
+                _, s, f, D = lot(u, np.random.default_rng([SEED, 1 if minutes else int(100 * push), who == "own", len(R)]), 1000); W.append(answer(s, f, D))
             R = np.array(R); print(f"  {'the same without any effect, the stand-ins picked by the minute' if minutes else f'the call makes a whale leave in {push:4.0%} of the cases'}: more by {R[:, 0].mean():+.3f} (spread {R[:, 0].std():.3f}, by lot {R[:, 3].mean():.3f}) | \"more\" in {np.mean(R[:, 1] <= LEVEL_P):4.0%}, \"less\" in {np.mean(R[:, 2] <= LEVEL_P):4.0%} | the limits hold the truth in {np.mean((R[:, 4] <= R[:, 0].mean()) & (R[:, 5] >= R[:, 0].mean())):4.0%}", flush=True)
+            W = np.array(W); print(f"       with every minute alike: more by {W[:, 0].mean():+.3f}, \"more\" in {np.mean(W[:, 1] <= LEVEL_P):4.0%}, \"less\" in {np.mean(W[:, 2] <= LEVEL_P):4.0%} | both ways, as rule 8 asks: \"more\" in {np.mean((W[:, 1] <= LEVEL_P) & (R[:, 1] <= LEVEL_P)):4.0%}, \"less\" in {np.mean((W[:, 2] <= LEVEL_P) & (R[:, 2] <= LEVEL_P)):4.0%}", flush=True)
             if Q: Q = np.array(Q); print(f"       the same stand-ins, no call among them, against the moments 15 to 54 min away: more by {Q[:, 0].mean():+.3f}, \"more\" in {np.mean(Q[:, 1] <= LEVEL_P):4.0%}", flush=True)
 
 
 QUESTIONS = (("1. the caller", "own"), ("2. a whale whose tag recorded the call", "other"))
-OTHER_READINGS = (("with the call's own cycle, as the rule was before 28 December", {"own_cycle": True}), ("only cycles between two deep dives", {"whole": True}), ("every minute alike counts the same, not every cycle", {"minutes": True}))
+OTHER_READINGS = (("with the call's own cycle, as the rule was before 28 December", {"own_cycle": True}), ("only cycles between two deep dives", {"whole": True}))
+WAYS = (("cycle", "one moment from every cycle", {}), ("minute", "every minute alike", {"minutes": True}))
+HALF = {"own": .18, "other": .24}                       # what a call gives that sends every second whale down (rehearse.txt)
 
 
-def word(p_more, p_less): return "more than the moment foretells" if p_more <= LEVEL_P else "less than the moment foretells" if p_less <= LEVEL_P else "no difference shown"
+def word(chances):
+    """Rule 8: a word needs both ways of counting. For each of them the chance of as much and the chance of as little."""
+    more, less = (max(c[k] for c in chances) <= LEVEL_P for k in (0, 1)); return "more than the moment foretells" if more else "less than the moment foretells" if less else "no difference shown"
 
 
 def line(name, x, rng, out=None, key=None):
     if len({c[0] for c in x}) < 3: print(f"  {name:62s} too few"); return
     days, s, f, D = lot(x, rng, DRAWS); more, a, b = answer(s, f, D); lo, hi = limits(s, f, rng); print(f"  {name:62s} {len(x):3d} calls, {len(days):2d} days | seen {s.sum():+.3f}, foretold {f.sum():+.3f}, more by {more:+.3f} ({lo:+.3f} to {hi:+.3f}) | chance of as much {a:.4f}, of as little {b:.4f}")
     if out is not None:
-        for k, d in enumerate(days): out.append([key, d, sum(c[0] == d for c in x), len(days), f"{s[k]:.6f}", f"{f[k]:.6f}"] + [f"{v:.4f}" for v in D[k, :999]])
-    return days, s, f, D, a, b
+        for k, d in enumerate(days): out.append([*key, d, sum(c[0] == d for c in x), len(days), f"{s[k]:.6f}", f"{f[k]:.6f}"] + [f"{v:.4f}" for v in D[k, :999]])
+    return days, s, f, D, a, b, hi
+
+
+def both(T, C, who, q, out=None):
+    """Rules 6 to 8: the count in both ways and the word. Returns the first way."""
+    got = [line(f"net way 6 to 18 min after it, {name}", cases(T, C, (who,), **rule), np.random.default_rng([SEED, q] + [1] * k), out, (who, way)) for k, (way, name, rule) in enumerate(WAYS)]
+    print(f"  VERDICT: {word([g[4:6] for g in got])}"); return got[0], max(g[6] for g in got)
 
 
 def score(T, C, ten, write):
     """C: the calls after half an hour without one, ten: those after ten minutes. For "try" both are stand-ins."""
     out = []; window = lambda a, z: lambda r, t: r.net(t, a, z)
     for q, (name, who) in enumerate(QUESTIONS):
-        x = cases(T, C, (who,)); print(f"\n{name}"); got = line("AS PLANNED: net way from 6 to 18 min after the call", x, np.random.default_rng([SEED, q]), out, who); days, s, f, D, a, b = got; print(f"  VERDICT: {word(a, b)}"); print("  day by day (calls, seen, foretold, both as means of the day):"); n = len(days)
+        x = cases(T, C, (who,)); print(f"\n{name}"); (days, s, f, *_), top = both(T, C, who, q, out)
+        print(f"  a call that sends every second whale down, {HALF[who]:+.2f}, is {'unlikely' if top < HALF[who] else 'not excluded'}: the higher of the two upper limits is {top:+.3f}"); print("  day by day (calls, seen, foretold, both as means of the day):"); n = len(days)
         for k, d in enumerate(days): print(f"    {d}  {sum(c[0] == d for c in x):2d}  {n * s[k]:+.2f}  {n * f[k]:+.2f}")
         print("  Without a vote"); go = lambda name, *args, **more: line(name, cases(T, C, *args, **more), np.random.default_rng([SEED, q, 1]))
         go("leaves the surface 6 to 12 min after the call", (who,), Record.leaves)
@@ -232,14 +249,18 @@ def score(T, C, ten, write):
         own = [(T[tag].day, T[tag].net(m), [[v] for v in around(T[tag], m)], [(tag, -k) for k in range(len(around(T[tag], m)))], None) for tag, m, w, _ in C if w == who and len(around(T[tag], m)) >= 5]; line("as T-4386: against moments 15 to 54 min away, whatever they were", own, np.random.default_rng([SEED, q, 1]))
     print("\nboth together, without a vote"); line("net way from 6 to 18 min after the call", cases(T, C, ("own", "other")), np.random.default_rng([SEED, 9]))
     if write:
-        with open(HERE / "sums.csv", "w", newline="") as h: w = csv.writer(h, lineterminator="\n"); w.writerow(["whose_call", "day", "calls", "days", "seen", "foretold", *[f"lot_{k}" for k in range(1, 1000)]]); w.writerows(out)
+        with open(HERE / "sums.csv", "w", newline="") as h: w = csv.writer(h, lineterminator="\n"); w.writerow(["whose_call", "way", "day", "calls", "days", "seen", "foretold", *[f"lot_{k}" for k in range(1, 1000)]]); w.writerows(out)
 
 
 def again(table, norway=None):
     R = list(csv.DictReader(open(table, newline="")))
     for name, who in QUESTIONS:
-        r = [x for x in R if x["whose_call"] == who]; s, f = (np.array([float(x[k]) for x in r]) for k in ("seen", "foretold")); D = np.array([[float(x[f"lot_{k}"]) for k in range(1, 1000)] for x in r]); more, a, b = answer(s, f, D); lo, hi = limits(s, f, np.random.default_rng(1)); print(f"{name}: {sum(int(x['calls']) for x in r)} calls on {len(r)} days, seen {s.sum():+.3f}, foretold {f.sum():+.3f}, more by {more:+.3f} ({lo:+.3f} to {hi:+.3f}), chance of as much {a:.3f}, of as little {b:.3f} by the 999 draws in the table")
-        if norway and who == "own": e = np.r_[(s - f) * len(s), [float(x["seen"]) - float(x["foretold"]) for x in csv.DictReader(open(norway, newline=""))]]; lo, hi = limits(e / len(e), 0 * e, np.random.default_rng(1)); print(f"   with the {len(e) - len(s)} days of T-4430, every day the same weight, without a vote: more by {e.mean():+.3f} ({lo:+.3f} to {hi:+.3f}) on {len(e)} days")
+        print(name); chances = []
+        for way, long, _ in WAYS:
+            r = [x for x in R if x["whose_call"] == who and x["way"] == way]; s, f = (np.array([float(x[k]) for x in r]) for k in ("seen", "foretold")); D = np.array([[float(x[f"lot_{k}"]) for k in range(1, 1000)] for x in r]); more, a, b = answer(s, f, D); chances.append((a, b)); lo, hi = limits(s, f, np.random.default_rng(1)); print(f"   {long}: {sum(int(x['calls']) for x in r)} calls on {len(r)} days, seen {s.sum():+.3f}, foretold {f.sum():+.3f}, more by {more:+.3f} ({lo:+.3f} to {hi:+.3f}), chance of as much {a:.3f}, of as little {b:.3f} by the 999 draws in the table")
+            if norway and (who, way) == ("own", "cycle"): e = np.r_[(s - f) * len(s), [float(x["seen"]) - float(x["foretold"]) for x in csv.DictReader(open(norway, newline=""))]]; lo, hi = limits(e / len(e), 0 * e, np.random.default_rng(1)); north = f"   with the {len(e) - len(s)} days of T-4430, one moment from every cycle, every day the same weight, without a vote: more by {e.mean():+.3f} ({lo:+.3f} to {hi:+.3f}) on {len(e)} days"
+        print(f"   {word(chances)}")
+        if norway and who == "own": print(north)
 
 
 def stand_ins(T, quiet):
