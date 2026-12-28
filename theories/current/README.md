@@ -15,6 +15,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does a whale pause after another whale finishes a coda? | [The pause after a call](pause-summary.md) |
 | Do whales start codas together? | [Joint starts](joining-summary.md) |
 | Can the pace of clicks tell when a coda will end (W01)? | [The ending forecast](ending-guide.md) |
+| Does the next marked return avoid the latest outside form? | [Recent form audit](recent-form-veto.md) |
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
 | Do short click gaps predict extra projected closing? | [Projected pair motion](mauritius-relative-motion.md) · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) |
