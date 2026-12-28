@@ -24,6 +24,11 @@ The B-only last-count persistence benchmark was .167408. Of the 815 comparisons,
 
 ## Adversarial checks
 
+**Later control audit.** [#4261](https://github.com/DenisSergeevitch/whales2human/pull/4261)
+found impossible histories in every draw. [Requiring overlapping histories to agree](buzz-dive-control.md)
+fixes all 815 cue values even before imposing dive boundaries. The .494
+below describes a perturbation only. The observed loss comparison stands.
+
 In 499 conditional draws rotate adjacency within sender/direction, positive-minute dose and most recent positive age, retaining other predictors and fitted models. There are 719 of 815 rows in strata with varying adjacency; 246/499 rotations had error at most as low as the real pairing, giving corrected fraction **.494**. Mean shifted loss .148753. The shift does not guarantee exchangeability (serial correlation and prey/depth remain); there is no evidence for actual temporal arrangement carrying predictive value. Four reused dates cannot provide confirmatory uncertainty even with an exact one-sided sign test (best possible p=1/16).
 
 | Guard | Forecasts | B-only loss | Context | + adjacency | Gain |
