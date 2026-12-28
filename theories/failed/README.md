@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-- [T-4188 · Within-date coda duration vs. final-step ratio ln(ICI_last / ICI_penult) in Pacific S02](s02-final-step-ratio-vs-duration.md) · @kviz781 · [#4188](https://github.com/DenisSergeevitch/whales2human/pull/4188) (`P1 = -0.0851`, `p = 0.0014`, `NOT_SUPPORTED`, reused `S02`).
+- [T-4188 · Within-date coda duration vs. final-step ratio ln(ICI_last / ICI_penult) in Pacific S02](s02-final-step-ratio-vs-duration.md) · @kviz781 · [#4188](https://github.com/DenisSergeevitch/whales2human/pull/4188) (`P1 = -0.0882`, `p = 0.0010`, `NOT_SUPPORTED`, reused `S02`).
