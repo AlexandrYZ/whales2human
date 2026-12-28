@@ -1290,6 +1290,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-2748 · Two directions at one onset](clang-pair/README.md#replay) · [Plan](clang-pair/plan.md) · [Independent count](clang-pair/check.txt). Three pairs qualified before the controls. The one hit had already reached the higher count on the quieter side.
 
+[T-2748 · Can a ship passage time a common disturbance?](passage-onsets/README.md#replay) · [Plan](passage-onsets/plan.md) · [Recount](passage-onsets/check.txt). One of 982 slow-click recordings matched a retained passage. None of the three pairs matched.
+
 [T-2748 · Was a listener direction eligible before onset?](recheck-slow-listener-prefix/README.md#replay) · [Frozen plan](recheck-slow-listener-prefix/plan.md) · The primary split is 185 certified, 96 below 30 clicks and 330 indeterminate in the pinned T-2038 tables.
 
 [T-3850 · Rounding at two peak filters](listener-rounding/README.md) · [Plan](listener-rounding/plan.md) · [Output](listener-rounding/result.txt) · [Checks](listener-rounding/verify.txt). Exact bounds on the pooled one-minute result and three local counterexamples in reused AEON files.

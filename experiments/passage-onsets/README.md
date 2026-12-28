@@ -1,9 +1,13 @@
 # Can the ship records time a shared disturbance at a slow click?
 
-28 December 2026 · @ormeilu with OpenAI Codex · exploratory audit of
+28 December 2026 · T-2748 · [#4377](https://github.com/DenisSergeevitch/whales2human/pull/4377) · @ormeilu with OpenAI Codex · exploratory audit of
 [the three pairs](../clang-pair/README.md) in [T-2748](../../theories/current/slow-two-ways.md).
 See the [slow-click guide](../../theories/current/slow-click-summary.md).
 Codex wrote the [plan](plan.md), analysis and a separate recount after seeing the results.
+The [coverage plan](https://github.com/ormeilu/whales2human/commit/39d98e72a3badd58136895428e0e24b169d6a15e)
+preceded the join. The [acoustic plan](https://github.com/ormeilu/whales2human/commit/16db2649807653b5fe71fdce4351613071903b4b)
+followed the join and preceded measurement. The [additional controls](https://github.com/ormeilu/whales2human/commit/85844cb83b98f5c366b5836f42af53b4c5675f41)
+followed the mismatch. All calculations were local before the draft opened.
 
 **None of the three pairs has a simultaneous ship record in these exports.**
 Even allowing any recording with a slow series gave just one match in 982.
