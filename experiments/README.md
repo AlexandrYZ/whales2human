@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3922 · A Gulf tag recorded a played coda](../theories/current/gulf-playback.md) · [Plan](gulf-playback/plan.md) · [Replay](gulf-playback/README.md). Includes two tests of crossing-time feasibility, source pages and synthetic boundaries.
+
 [T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch/results.md) ([#3915](https://github.com/DenisSergeevitch/whales2human/pull/3915)), @antonakulov with OpenAI Codex. [Plan](s299r-buzz-opening-pitch/plan.md) and [open question](../theories/current/s299r-buzz-opening-pitch.md). Set CSV to the pinned external [S299R](../SOURCES.md#s299r-regular-search-trains) supplement. Use Python 3.12 or later with the standard library.
 
 ```sh
@@ -1173,6 +1175,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3447 · Middle-click order on two tags](../theories/current/middle-click-order.md) · [Frozen plan](middle-click-order/plan.md) · [Replay and credits](middle-click-order/README.md). With pinned S01, expect 246 linked codas, 68/68 agreements versus 36/68 for linear pace and one opposite order among 206 unused comparisons.
 
+[T-3651 · Veto after two missing rows](id-linklag/README.md) · [Plan](id-linklag/plan.md) · [Close rivals](id-linklag/near.md) · [Missing clicks](id-linklag/drop.md) · [Bilateral losses](id-linklag/both.md)
+
 [T-3651 · Call order and missing copies](../theories/current/coda-sequence-links.md) · [Plan](coda-sequence-links/plan.md) · [Four-mark plan](coda-sequence-links/four-marks-plan.md) · [Replay and deletion bounds](coda-sequence-links/README.md). Standard library, S01 dialogues and the checked-in T-3074 list.
 
 [T-3208 · Stereo spectral tilt across marked clicks](../theories/current/stereo-tilt-locality.md#coverage-and-replay) · [Frozen plan](recheck-s07-interchannel-spectral-tilt-locality/plan.md). Replay and independently recount 836 matched next-click targets from 219 pinned S07 WAVs and S19A annotations.
@@ -1244,6 +1248,12 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 [T-3243 · Relative position before a turn](../theories/current/front-rank-turn-lag.md#replay) · [Plan](recheck-front-rank-turn-lag/plan.md). Rebuild 90 eligible GPS hours and 18 role-matched hours from pinned S-GOC inputs. Independently check the four matched hours with the same origins and roles at all three clocks. Calibrate simultaneous, common-location and planted delayed turns on the observed GPS schedules.
 
 [T02 · Double-turn rhythm](../theories/current/double-turn-rhythm.md#replay-and-scope) · [Frozen plan](recheck-double-turn-rhythm/plan.md). Replay pinned S01 and expect 55 strict and 71 wider issues, with 3 and 7 distinguishable scored extra turns.
+
+[T02 · Projected pair motion](../theories/current/mauritius-relative-motion.md) · [Replay](recheck-mauritius-relative-motion/README.md) · [Frozen plan](recheck-mauritius-relative-motion/plan.md) · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924). Compare paired projected motion and audit click-conditioned coverage on one spent encounter.
+
+[T-3935 · Mixed search click and phase calibration](../theories/failed/paired-search-overlap-phase-resolution.md) · [Plan](recheck-paired-search-overlap-phase-resolution/plan.md) · [Analysis and replay](recheck-paired-search-overlap-phase-resolution/README.md). Run the two commands in the analysis with the pinned local inputs. Expect 1,327 windows, zero joint passes and independent agreement.
+
+[T02 · Opening shape during a reply](recheck-s01-fresh-opening-shape/README.md) · [Plan](recheck-s01-fresh-opening-shape/plan.md). Replay with Python 3.11+, NumPy and the pinned S01 CSV using the score.py and check.py commands in the analysis. Expect 307 primary pairs and 49 distinguishable predictions.
 
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
@@ -1754,6 +1764,8 @@ Six third entries have local repeats, zero at similar click timing.
 Across blocks three match. On two FORK dates the four-second return
 contrast changes sign when counted from the wearer's final click.
 
+**T-3918 · Three screens for ascent** · @eugeneasib · [#3918](https://github.com/DenisSergeevitch/whales2human/pull/3918) · Six 31 March exclusions raised actual MAE by 0.000282 m through composition and 0.000349 m through refitting. Both gains remained positive until joint motion support left 16 cases, all with zero measured ascent and zero forecasts. [Report and replay](ascent-filters/README.md) · [Plan](ascent-filters/plan.md) · [Output](ascent-filters/result.txt). Review update. Following @crimeacs’s review we found that 19 March supplies 94.1% of both filtered equal-date gains. Training for the held-out 31 March forecasts did not change and 1 April forecasts stayed zero.
+
 ## Tail-slap photo coverage
 
 [T-3070](../theories/current/tail-slap-photo-coverage.md) · [Plan](recheck-tail-slap-photo-allocation/plan.md) · [Replay](recheck-tail-slap-photo-allocation/score.py) · [Independent check](recheck-tail-slap-photo-allocation/check.py)
@@ -1770,6 +1782,8 @@ Expect 53 splash and 131 quiet-act bouts, then zero qualifying splash rosters an
 [T-2856 · Matching and neighboring displacements](recheck-mauritius-displacement/README.md) · [#3081](https://github.com/DenisSergeevitch/whales2human/pull/3081) checks same-animal manual and acoustic displacement against two neighboring controls. The frozen criterion failed on 178 pairs.
 
 [T-3113 · Opener completion refits](../theories/current/opener-completion-refits.md#scope-and-replay) · [Frozen plan](recheck-opener-completion-refits/plan.md). Pinned S19A CSV and T-2937 Git objects. Expect 52/8,192 negative refit gains, 0/8,192 for the fixed comparator, and independent SQL and least-squares agreement.
+
+**T-3920 · First turn under drift** · @eugeneasib · [#3920](https://github.com/DenisSergeevitch/whales2human/pull/3920) · With exact direction at a three-second lag, slowing allowable drift from 0.20 to 0.05 degrees per second raised certified order from 14 to 496 of 512. At the higher bound 460 allowed either order. [Report and replay](turn-order/README.md) · [Plan](turn-order/plan.md) · [Output](turn-order/result.txt). Review update. After @crimeacs’s review we fixed finite turn bounds. At B = 3° and R = 0.20°/s the four reversible counts are 512, 512, 415 and 216. A linear program verified all 69 possible non-entry cases. The headline 460 is unchanged.
 
 ## T-2807 · Pacific continental-slope pre-sunrise silence test (`T-2802` replication)
 
@@ -1797,9 +1811,13 @@ python3 -IB experiments/pacific-sunrise/check.py \
 
 Expect: `VERDICT: FAIL` (`2,519` effort-eligible days, `before=0.03235, dawn=0.03280, after=0.03938, pct_vs_mid=-8.54% [-18.80, +2.17], p_vs_mid=0.0553, pct_vs_before=+1.38% p=0.5896, pct_vs_after=-16.70% p=0.0022`; `fixed_utc_1400=-14.98%`; `sunset=+6.59%`; `SDCLDE15` upper `n=10, +12.59%` after `DCPP-C` coordinate fix [pre-fix `+8.57%`]; `check.py`: `VERIFY: PASS`, Spencer 1971 raw cross-check `vs_mid=-8.02%`).
 
+**T-3925 · Azores dive matching** · @eugeneasib · [#3925](https://github.com/DenisSergeevitch/whales2human/pull/3925) · Only 2 of 56 links are forced by order and depth. Neither fits common durations with incomplete windows discarded as published. Keeping the last partial window permits one of them. [Report and replay](azores-joins/README.md) · [Plan](azores-joins/plan.md) · [Output](azores-joins/result.txt). Review update. After @crimeacs’s review, unrelated simulated tables with whole dives 300 m deeper on average gave 56.91 matches and only 0.89 forced pairs. A 30 m cap is a synthetic sensitivity check only.
+
 ## T-3296 · Does the short baseline fail even with a free compass direction?
 
 [Plan](ble-spacing-profile/plan.md) · [Replay](ble-spacing-profile/README.md) · [Result](../theories/current/ble-spacing-profile.md)
+
+**T-3929 · Vertical motion before a buzz** · @eugeneasib · [#3929](https://github.com/DenisSergeevitch/whales2human/pull/3929) · Across 4,485 forecasts the Brier gain was 0.00051949 with 8/12 tags improved. It stayed positive on 2,811 ordered windows but reversed to −0.00152842 on 359 duration-consistent windows from nine tags. [Report and replay](dive-irregularity/README.md) · [Plan](dive-irregularity/plan.md) · [Output](dive-irregularity/result.txt). Review update. After @crimeacs’s review we held the final nine tags fixed. Ordered gain was already −0.000323 before the duration screen. Without tag 12 the strict gain is +0.000716.
 
 ## Paired spacing
 
@@ -1819,9 +1837,13 @@ grep -E '^(pooled |verdict)' "$D/spacing.txt"
 Expect five tests and first pooled row beginning `pooled 57 35 22 22 22 13`,
 then seven reruns and `verdict retire`.
 
+**T-3930 · Local hunting phases** · @eugeneasib · [#3930](https://github.com/DenisSergeevitch/whales2human/pull/3930) · Gain was +0.000628 nats on 1,652 typed pairs, positive for 12/20 individuals. Six of 199 shuffled gains matched or exceeded it (adjusted 0.035). Without final targets the gain was −0.000004 on 1,527 pairs. [Report and replay](tactic-phase/README.md) · [Plan](tactic-phase/plan.md) · [Output](tactic-phase/result.txt). Review update. After @crimeacs’s review we refit 199 local shuffles without final targets. The observed gain of −0.000004 nats beat the mean of −0.000429, but 31/199 draws matched or beat it (adjusted 0.160).
+
 ## T-3426 · Surface-ray difference from the two BLE recorders
 
 [Reproduction and credits](ble-ship-parallax/README.md) · [Plan](ble-ship-parallax/plan.md). The median components gave 278.36 m at 79.08°. Median error to the delay vector fitted on other dates was 97.23 m against a 75 m limit. The catalogue error was 208.70 m.
+
+**T-3931 · Survey and bottom contacts** · @eugeneasib · [#3931](https://github.com/DenisSergeevitch/whales2human/pull/3931) · Winter had 3/72 groups with visual reports and two different groups with station coverage. Spring had 10/64 with visual reports and no groups with station coverage. Neither cruise had a joint match. [Report and replay](maps-contacts/README.md) · [Plan](maps-contacts/plan.md) · [Output](maps-contacts/result.txt).
 
 ## T-3297 · Can one offset or linear drift reconcile the arrival times?
 
@@ -26620,6 +26642,11 @@ start counts or flags. The historical audit has a different denominator
 and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
 
 ## T-1286 Which tag starts a feeding buzz?
+
+[Absolute forecast](buzz-recipient/README.md) · [#3917](https://github.com/DenisSergeevitch/whales2human/pull/3917) · [Result](../theories/failed/buzz-recipient.md).
+On the same 1,121 windows the partner update lost to own history by
+.004000 nats per recipient. Rebuild from archived times and check with
+the chart keys and explicit rotations.
 
 [Result](../theories/failed/buzz-side.md) · [Plan](buzz-side/plan.md)
 · [Inputs, environment and misses](buzz-side/README.md)
@@ -62588,6 +62615,8 @@ Expect [output.txt](heard-company/output.txt), [check.txt](heard-company/check.t
 
 ## T-2797 Would our rules notice narwhals near a ship
 
+[Staggered line-of-sight follow-up](recheck-narwhal-staggered-visibility-lead/README.md) · @SeiOkami with Codex · [#3934](https://github.com/DenisSergeevitch/whales2human/pull/3934). The relative decline was unsupported on 13 onsets in six reused periods. Run the scorer and independent checker with the pinned S2797N table as described in the report.
+
 [Result](../theories/current/narwhal-control.md) · [plan](narwhal-control/plan.md) · [program](narwhal-control/notice.py), [counts](narwhal-control/results/count.txt), [made-up records](narwhal-control/results/trials.txt), [score](narwhal-control/results/score.txt) · [after the score](narwhal-control/after.py), [output](narwhal-control/results/after.txt) · [second count](narwhal-control/check.py), [output](narwhal-control/results/check.txt) · [reviewer's count](narwhal-control/review_check.py), [output](narwhal-control/results/review_check.txt) · [after the review](narwhal-control/corrections.py), [output](narwhal-control/results/corrections.txt) · [checksums](narwhal-control/inputs.sha256). Python with NumPy.
 
 The input is one table (51 MB) of [S2797N](../SOURCES.md#s2797n-narwhals-ship-and-air-guns), kept outside the repository. Three of the five rule programs are not on `main` and are fetched from their commits.
@@ -65023,6 +65052,8 @@ at least two. The subset command prints 16 and 52 cases. See the plan
 for the full definitions of pooled and false_boundary.
 
 
+[T-3932 · Audible neighbours and vertical drift](../theories/failed/heard-gains-vertical-drift.md) · [Plan](recheck-heard-gains-vertical-drift/plan.md) · [Analysis](recheck-heard-gains-vertical-drift/README.md). On eight reused dates, adding neighbour gain did not improve the forecast. Run the linked score.py and check.py with the pinned S2814B workbook outside the repository.
+
 ## Cross-wearer peak click rate
 
 [T-3240](../theories/current/cross-wearer-buzz-peak-rate.md) uses the pinned S101B Data Sheet 1 ZIP and S148M minute archive in the [plan](recheck-cross-wearer-buzz-peak-rate/plan.md). Install NumPy and rdata, then run from the repository root. Set the case output path to a private directory.
@@ -65044,6 +65075,21 @@ python -I -X utf8 experiments/recheck-blue-whale-audit-state/check.py INPUT_DIR 
 ```
 
 In the primary TDR14 output, `audit_supply` lists remaining counts by code from 1,973 Call, 29 Interesting and 42 Possible Call marks through 6, 2 and 0 eligible anchors. None shares a phase with an eligible anchor of the comparison code. Expect 0 covered acoustic pairs against the frozen minimum of 8. The 322 movement-only pairs have 13 ascent and 14 level sustained exits. The independent reconstruction checks 35,296 scalar case fields. No manual scoring.
+
+## T-3933 Course following a humpback slap
+
+[Report and replay](recheck-s2746d-neighbour-slap-course-deflection/README.md#replay) · [Plan](recheck-s2746d-neighbour-slap-course-deflection/plan.md). Zero matched cases; five shared calibration bins on two dates. Run the scorer and independent check as described in the report with the pinned inputs.
+
+## T-748 · First-click stereo phase
+
+[Result](../theories/current/s07-forward-first-click-cross-phase-attribution.md) · [Plan](recheck-s07-forward-first-click-cross-phase-attribution/plan.md) · [Analysis](recheck-s07-forward-first-click-cross-phase-attribution/README.md).
+
+Use Python 3.11+, NumPy, SciPy and scikit-learn with the pinned S07 WAV directory, S19A CSV and local private cases JSON. See the analysis for input details. Expect 122 later starts, Brier 0.20412 versus 0.20930 and two strict pairs. Run from the repository root.
+
+```sh
+python -I -B -X utf8 experiments/recheck-s07-forward-first-click-cross-phase-attribution/score.py WAV_DIR RETAG_CSV PRIVATE_CASES_JSON
+python -I -B -X utf8 experiments/recheck-s07-forward-first-click-cross-phase-attribution/check.py WAV_DIR RETAG_CSV PRIVATE_CASES_JSON
+```
 
 ## Training-date agreement
 
@@ -65369,6 +65415,10 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Where history changes errors
 
 [T-3897 plan](history-transfer/plan.md) · [Replay](history-transfer/README.md) · [Report](../theories/failed/history-transfer.md). Separate input and training changes in #3860.
+
+## Net rise after a call
+
+[T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
 
 ## Order within a pair of gaps
 
