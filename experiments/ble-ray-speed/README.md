@@ -20,6 +20,12 @@ stay at or above B, 49 solutions have been demonstrated and two sequences
 are impossible even click by click. This test
 does not measure bottom relief.
 
+The [first plan](plan.md) was committed locally before scoring. The
+first results, [follow-up plans](followup.md) and checks were all
+committed locally before opening the draft. There was no public
+preregistration. The 5 m/s speed limit, 3° cone, arrival errors and
+range limits are scenarios. None was measured for these sources.
+
 ## What was measured
 
 We used the five diagnostic minutes of [T-3543](../lag-conflict/README.md),
