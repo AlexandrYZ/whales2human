@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""After a call, who goes down: the caller, or a whale that can hear it? The counts of plan.md.
+"""After a call, who goes down: the caller, or a whale whose tag recorded it? The counts of plan.md.
 
     python3 turns.py states   S19A.csv S06         where the tagged whales are at the call, and what whales do from such moments without one
     python3 turns.py known    S19A.csv S06         a test: nothing after a moment has a say in what the program says of it
     python3 turns.py rehearse S19A.csv S06 [N]     the test on N sets of stand-ins for the calls: false alarms and power
     python3 turns.py try      S19A.csv S06         what "score" prints, for stand-ins
     python3 turns.py score    S19A.csv S06         the counts of the real calls; writes sums.csv beside this program
-    python3 turns.py again    sums.csv             both answers once more, from that table alone
+    python3 turns.py again    sums.csv [days.csv]  both answers once more, from that table alone; with the days.csv of T-4430 also the days of both seas together
 
 S06: the folder with the prh files. Needs numpy and scipy, and tools/s06.py and tools/coda-pairs.csv of this repository.
 Only "score" looks at what a whale does after a real call.
@@ -76,14 +76,16 @@ def calls(T, quiet=QUIET):
     return out
 
 
-def alike(T, tag, m, quiet=QUIET):
-    """Moments of other cycles that were as this one is, by what was known then: one moment for every cycle, or in an old rest all full minutes."""
+def alike(T, tag, m, quiet=QUIET, own_cycle=False, whole=False, minutes=False):
+    """Moments of other cycles that were as this one is, by what was known then: one moment for every cycle, or in an old rest all full minutes.
+    own_cycle: the rule before it was changed, with the call's own cycle. whole: only cycles between two deep dives, without the first and the last of a record.
+    minutes: every full minute that qualifies, so that a cycle which stays long at this point counts more, as it would for a call at any second."""
     me = T[tag]; k, age, d, out = me.state[m], me.age[m], me.p[m], []
     if k == START: return out
     for r in T.values():
         if r.day == me.day and r.tag != tag: continue           # another tag of the same day may show the same event
-        for j in r.parts:
-            if r.tag == tag and len(j) and r.cycle[j[0]] == me.cycle[m]: continue       # a later moment of the same rest is there only if the whale stayed after the call
+        for j in r.parts[1:-1] if whole else r.parts:
+            if not own_cycle and r.tag == tag and len(j) and r.cycle[j[0]] == me.cycle[m]: continue       # a later moment of the same rest is there only if the whale stayed after the call
             j = j[(r.state[j] == k) & (r.since[j] >= quiet)]
             if r.tag == tag: j = j[np.abs(j - m) >= FAR]
             if k != REST: j = j[np.abs(r.p[j] - d) <= max(25., .15 * d)]
@@ -91,9 +93,12 @@ def alike(T, tag, m, quiet=QUIET):
             else:
                 j = j[np.abs(r.age[j] - age) <= NEAR[k]]
                 if k in (REST, UNDER): j = j[r.age[j] < OLD]
-                j = j[[np.argmin(np.abs(r.age[j] - age))]] if len(j) else j
+                j = j[::60] if minutes else j[[np.argmin(np.abs(r.age[j] - age))]] if len(j) else j
             if len(j): out.append((r.tag, j))
     return out
+
+
+def one_by_one(A): return [(g, j[k:k + 1]) for g, j in A for k in range(len(j))]
 
 
 def linked(T, C):
@@ -132,13 +137,14 @@ def limits(seen, foretold, rng, draws=10000):
     e = (seen - foretold) * len(seen); return np.percentile(e[rng.integers(0, len(e), (draws, len(e)))].mean(1), [2.5, 97.5])
 
 
-def cases(T, C, who, what=Record.net, quiet=QUIET, keep=lambda T, tag, m: True, real=True):
+def cases(T, C, who, what=Record.net, quiet=QUIET, keep=lambda T, tag, m: True, real=True, **rule):
     """The calls of one question with their alike moments. real=False: what followed the real call is left out (nan)."""
     twin, out, place = linked(T, C), [], {}
     for i, (tag, m, w, _) in enumerate(C):
         if w not in who or T[tag].state[m] == START or not keep(T, tag, m): continue
-        A = alike(T, tag, m, quiet)
+        A = alike(T, tag, m, quiet, **rule)
         if len(A) < 10: continue
+        if rule.get("minutes"): A = one_by_one(A)
         place[i] = len(out); out.append((T[tag].day, what(T[tag], m) if real else np.nan, [[what(T[g], int(t)) for t in j] for g, j in A], [(g, T[g].cycle[j[0]]) for g, j in A], place.get(twin.get(i))))
     return out
 
@@ -156,39 +162,45 @@ def states(T):
     for who in ("own", "other"):
         x = cases(T, C, (who,), real=False); _, _, f, _ = lot(x, np.random.default_rng(SEED), 10); x1 = cases(T, C, (who,), Record.leaves, real=False); _, _, f1, _ = lot(x1, np.random.default_rng(SEED), 10)
         print(f"{who}: {len(x)} calls on {len(f)} days with at least {min(len(c[2]) for c in x)} alike moments. From such moments without a call the net way is {f.sum():+.3f}, and {f1.sum():.0%} leave the surface 6 to 12 min later")
-        for tag, m, w, _ in C:
-            if w == who: pass
+        for name, rule in OTHER_READINGS: y = cases(T, C, (who,), real=False, **rule); print(f"    {name}: {len(y)} calls, {lot(y, np.random.default_rng(SEED), 10)[2].sum():+.3f}")
     print(f"any full minute: {np.mean(np.concatenate([[r.leaves(t) for t in range(0, r.n, 60)] for r in T.values()])):.0%} leave the surface 6 to 12 min later")
+    off = collections.defaultdict(list)                  # does rule 5 lean? Quiet seconds taken by the clock, as if each were a call
+    for r in T.values():
+        for m in range(48, r.n, 97):
+            if r.state[m] != START and r.since[m] >= QUIET and len(A := alike(T, r.tag, m)) >= 10: off[r.day].append(r.net(m) - np.mean([np.mean([T[g].net(int(t)) for t in j]) for g, j in A]))
+    s, n = np.array([sum(v) for v in off.values()]), np.array([len(v) for v in off.values()]); k = np.random.default_rng(SEED).integers(0, len(n), (10000, len(n))); lo, hi = np.percentile(s[k].sum(1) / n[k].sum(1), [2.5, 97.5])
+    print(f"\nrule 5 tried on {n.sum()} quiet seconds, every 97th, as if each were a call: more than foretold by {s.sum() / n.sum():+.3f} ({lo:+.3f} to {hi:+.3f}, {len(n)} days drawn anew)")
 
 
 def rehearse(T, tries):
     """Stand-ins: for every real call a moment of another day that was as the call's. All stand-ins of a day come from one day, so what its whales share stays in."""
     C = [c for c in calls(T) if T[c[0]].state[c[1]] != START]; memo = {}
-    def near(tag, m):
-        if (tag, m) not in memo: memo[tag, m] = alike(T, tag, m)
-        return memo[tag, m]
+    def near(tag, m, minutes=False):
+        if (tag, m, minutes) not in memo: memo[tag, m, minutes] = one_by_one(alike(T, tag, m, minutes=True)) if minutes else alike(T, tag, m)
+        return memo[tag, m, minutes]
     for who in ("own", "other"):
         by = collections.defaultdict(list); [by[T[tag].day].append((tag, m)) for tag, m, w, _ in C if w == who and len(near(tag, m)) >= 10]; print(f"{who}: {sum(map(len, by.values()))} calls on {len(by)} days {dict(sorted((d, len(v)) for d, v in by.items()))}")
-        for push in (0., .25, .5, 1.):
-            rng = np.random.default_rng([SEED, int(100 * push), who == "own"]); R, Q = [], []
+        for push in (0., .25, .5, 1., None) if by else ():       # None: no effect, and the stand-ins are picked by the minute, not by the cycle
+            minutes, push = push is None, push or 0.; rng = np.random.default_rng([SEED, 1 if minutes else int(100 * push), who == "own"]); R, Q = [], []
             for _ in range(tries):
                 x, y = [], []
                 for d, v in by.items():
-                    pool = [near(*c) for c in v]; days = sorted({T[g].day for A in pool for g, _ in A}); full = [z for z in days if all(any(T[g].day == z for g, _ in A) for A in pool)] or days; z = full[rng.integers(len(full))]
+                    pool = [near(*c, minutes) for c in v]; days = sorted({T[g].day for A in pool for g, _ in A}); full = [z for z in days if all(any(T[g].day == z for g, _ in A) for A in pool)] or days; z = full[rng.integers(len(full))]
                     for A in pool:
                         some = [a for a in A if T[a[0]].day == z] or A; g, j = some[rng.integers(len(some))]; m = int(j[rng.integers(len(j))]); got = T[g].net(m)
                         if rng.random() < push:         # what followed another alike moment, one at which the whale left 6 to 12 min later
                             go = [T[a].net(int(b)) for a, q in A for b in q[:1] if T[a].leaves(int(b))]; got = max(got, go[rng.integers(len(go))] if go else 8 / 12)
                         B = near(g, m)
-                        if push == 0 and len(o := around(T[g], m)) >= 5: y.append((d, got, [[v] for v in o], [(g, -k) for k in range(len(o))], None))
+                        if push == 0 and not minutes and len(o := around(T[g], m)) >= 5: y.append((d, got, [[v] for v in o], [(g, -k) for k in range(len(o))], None))
                         if len(B) >= 10: x.append((d, got, [[T[a].net(int(b)) for b in q] for a, q in B], [(a, T[a].cycle[q[0]]) for a, q in B], None))
                 if y: _, s, f, D = lot(y, rng, 1000); Q.append(answer(s, f, D)[:2])
                 _, s, f, D = lot(x, rng, 1000); R.append((*answer(s, f, D), D.sum(0).std(), *limits(s, f, rng, 1000)))
-            R = np.array(R); print(f"  the call makes a whale leave in {push:4.0%} of the cases: more by {R[:, 0].mean():+.3f} (spread {R[:, 0].std():.3f}, by lot {R[:, 3].mean():.3f}) | \"more\" in {np.mean(R[:, 1] <= LEVEL_P):4.0%}, \"less\" in {np.mean(R[:, 2] <= LEVEL_P):4.0%} | the limits hold the truth in {np.mean((R[:, 4] <= R[:, 0].mean()) & (R[:, 5] >= R[:, 0].mean())):4.0%}", flush=True)
+            R = np.array(R); print(f"  {'the same without any effect, the stand-ins picked by the minute' if minutes else f'the call makes a whale leave in {push:4.0%} of the cases'}: more by {R[:, 0].mean():+.3f} (spread {R[:, 0].std():.3f}, by lot {R[:, 3].mean():.3f}) | \"more\" in {np.mean(R[:, 1] <= LEVEL_P):4.0%}, \"less\" in {np.mean(R[:, 2] <= LEVEL_P):4.0%} | the limits hold the truth in {np.mean((R[:, 4] <= R[:, 0].mean()) & (R[:, 5] >= R[:, 0].mean())):4.0%}", flush=True)
             if Q: Q = np.array(Q); print(f"       the same stand-ins, no call among them, against the moments 15 to 54 min away: more by {Q[:, 0].mean():+.3f}, \"more\" in {np.mean(Q[:, 1] <= LEVEL_P):4.0%}", flush=True)
 
 
-QUESTIONS = (("1. the caller", "own"), ("2. a whale that can hear the call", "other"))
+QUESTIONS = (("1. the caller", "own"), ("2. a whale whose tag recorded the call", "other"))
+OTHER_READINGS = (("with the call's own cycle, as the rule was before 28 December", {"own_cycle": True}), ("only cycles between two deep dives", {"whole": True}), ("every minute alike counts the same, not every cycle", {"minutes": True}))
 
 
 def word(p_more, p_less): return "more than the moment foretells" if p_more <= LEVEL_P else "less than the moment foretells" if p_less <= LEVEL_P else "no difference shown"
@@ -214,6 +226,8 @@ def score(T, C, ten, write):
         go("only calls while the whale comes up or is at the surface", (who,), keep=lambda T, tag, m: T[tag].state[m] in (REST, RISING))
         go("only calls while the tag is 2 m deep or more", (who,), keep=lambda T, tag, m: T[tag].p[m] >= 2)
         for d in days: line(f"without {d}", [c[:4] + (None,) for c in x if c[0] != d], np.random.default_rng([SEED, q, 1]))
+        for name, rule in OTHER_READINGS: go(name, (who,), **rule)
+        if who == "other": go("without 133b, whose list does not say which calls are its own", (who,), keep=lambda T, tag, m: tag != "sw16_133b")
         line("first calls after 10 min without one", cases(T, ten, (who,), quiet=600), np.random.default_rng([SEED, q, 1]))
         own = [(T[tag].day, T[tag].net(m), [[v] for v in around(T[tag], m)], [(tag, -k) for k in range(len(around(T[tag], m)))], None) for tag, m, w, _ in C if w == who and len(around(T[tag], m)) >= 5]; line("as T-4386: against moments 15 to 54 min away, whatever they were", own, np.random.default_rng([SEED, q, 1]))
     print("\nboth together, without a vote"); line("net way from 6 to 18 min after the call", cases(T, C, ("own", "other")), np.random.default_rng([SEED, 9]))
@@ -221,10 +235,11 @@ def score(T, C, ten, write):
         with open(HERE / "sums.csv", "w", newline="") as h: w = csv.writer(h, lineterminator="\n"); w.writerow(["whose_call", "day", "calls", "days", "seen", "foretold", *[f"lot_{k}" for k in range(1, 1000)]]); w.writerows(out)
 
 
-def again(table):
+def again(table, norway=None):
     R = list(csv.DictReader(open(table, newline="")))
     for name, who in QUESTIONS:
         r = [x for x in R if x["whose_call"] == who]; s, f = (np.array([float(x[k]) for x in r]) for k in ("seen", "foretold")); D = np.array([[float(x[f"lot_{k}"]) for k in range(1, 1000)] for x in r]); more, a, b = answer(s, f, D); lo, hi = limits(s, f, np.random.default_rng(1)); print(f"{name}: {sum(int(x['calls']) for x in r)} calls on {len(r)} days, seen {s.sum():+.3f}, foretold {f.sum():+.3f}, more by {more:+.3f} ({lo:+.3f} to {hi:+.3f}), chance of as much {a:.3f}, of as little {b:.3f} by the 999 draws in the table")
+        if norway and who == "own": e = np.r_[(s - f) * len(s), [float(x["seen"]) - float(x["foretold"]) for x in csv.DictReader(open(norway, newline=""))]]; lo, hi = limits(e / len(e), 0 * e, np.random.default_rng(1)); print(f"   with the {len(e) - len(s)} days of T-4430, every day the same weight, without a vote: more by {e.mean():+.3f} ({lo:+.3f} to {hi:+.3f}) on {len(e)} days")
 
 
 def stand_ins(T, quiet):
@@ -248,7 +263,7 @@ def known(T):
 
 def main():
     job = sys.argv[1]
-    if job == "again": return again(sys.argv[2])
+    if job == "again": return again(*sys.argv[2:])
     T = load(sys.argv[2], sys.argv[3])
     if job == "states": states(T)
     elif job == "known": known(T)

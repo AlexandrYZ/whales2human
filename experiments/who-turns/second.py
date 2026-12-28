@@ -38,7 +38,7 @@ for file in sorted(pathlib.Path(sys.argv[2]).glob("sw1[456]_*prh*.mat")):
         if a - last >= 1800 and t < N and point[t]: C.append((name, day, cyc[t], t, point[t], age[t], z[t], own))
         last = max(last, b)
 tag, day, cyc, sec, point, age, depth, quiet, net = (np.array(c) for c in zip(*M)); at = {(a, b): k for k, (a, b) in enumerate(zip(tag, sec))}
-for own, name in ((True, "1. the caller"), (False, "2. a whale that can hear the call")):
+for own, name in ((True, "1. the caller"), (False, "2. a whale whose tag recorded the call")):
     by = {}
     for g, d, c, t, w, a, h, mine in C:
         if mine != own: continue
