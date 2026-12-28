@@ -518,6 +518,8 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#4014](https://github.com/DenisSergeevitch/whales2human/pull/4014) · No discovery changed. [T-4014](theories/failed/earlier-tag.md) missed a paired timing and vibration prediction. No source or listener claim, no progress change.
 
+2026-12-27 · @weals-theater with OpenAI Codex · [#4031](https://github.com/DenisSergeevitch/whales2human/pull/4031) · No discovery changed. [T-4031](theories/current/switch-audit.md) is a measurement identity and a selection counterexample. No field inference or change in translation progress.
+
 2026-12-26 · [#3431](https://github.com/DenisSergeevitch/whales2human/pull/3431) · @eugeneasib with OpenAI Codex · No discovery changed. An angular check on selected shared tracks can constrain relative yaw. Ranges and directions depend on the paths and array calibration. [T-3431 evidence](theories/current/ble-relative-heading.md).
 
 2026-12-25 · @SeiOkami · [#3080](https://github.com/DenisSergeevitch/whales2human/pull/3080) · No discovery changed and the progress bar is unchanged. [T-3080](theories/failed/first-pooled-click.md) tested first pooled clicks on reused S09 track proxies. The advantage of 56.27% vs the clock at 43.73% across six disagreement dates reverses without January 1 or with one query per click.
