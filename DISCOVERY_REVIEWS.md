@@ -2441,6 +2441,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#525](https://github.com/DenisSergeevitch/whales2human/pull/525). No discovery changed. [T-525](theories/current/side-roll.md) had eight development banks below the ten required and no shortening gap in either separate-date forecast.*
 
+2026-12-28 · @ormeilu · [#4300](https://github.com/DenisSergeevitch/whales2human/pull/4300) · No discovery changed. [T-525 · Paired roll references](experiments/bank-zero/README.md). The two conditional outcomes survive all eligible constant offsets. Earlier shallow references remove both forecasts. These reused examples establish neither a tag slide nor a listener response.
+
 *Reviewed 2026-12-22 in [#1217](https://github.com/DenisSergeevitch/whales2human/pull/1217). No discovery changed. The [H6 comparison](theories/failed/opening-vertical-speed.md) reuses previously examined dates. The endpoint requires continued annotation and measures the tag rather than an identified listener.*
 
 *Reviewed 2026-12-21 in [#526](https://github.com/DenisSergeevitch/whales2human/pull/526). No discovery changed. [T-526](theories/current/spacing-change.md) saved 0.135 points against a 0.5 minimum on reused dates. The post hoc movement comparison saved 0.148. The timing evidence for W03 and all progress checks stand.*
