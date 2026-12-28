@@ -3,6 +3,7 @@
   python3 sound.py hear OUT NAME [NAME ...]     NAME is H28 for Hawaii 28 or A05 for Kauai 5. Writes OUT/NAME.csv. A piece costs 1.2 MB, nothing is kept of the sound. Needs ffmpeg
   python3 sound.py fit OUT TABLES               which count tells marked hours from unmarked ones best, on H27 and H29, which have no empty stretch
   python3 sound.py score OUT TABLES             the plan's first question. TABLES is the folder of the Hawaiian table
+  python3 sound.py after OUT TABLES             a look after the count, not planned
 
 A piece keeps the background in five bands (the middle spectrum of its 1,024-sample frames) and the number of short sounds between 20 and 85 kHz that stand 8, 15 and 30 times above the
 middle of the envelope. The head of each FLAC file of the archive tells the clock of every 75 s and has a table of places, so that ten seconds can be cut out of 300 MB."""
@@ -225,6 +226,34 @@ def score(out, tables):
         print(f"windows of {n} days in H27 and H29, where nothing is missing: {len(v)}, ratio {min(v):.2f} to {max(v):.2f}")
 
 
+def after(out, tables):
+    """looked at after the count, not planned: can the counter tell marked hours from unmarked ones on each recorder, and are the hours of a stretch like the unmarked hours of other days?"""
+    rng = np.random.default_rng(7)
+    S = stretches(tables)
+    S = S[S.counts]
+    S["name"] = S.site.map({"Hawaii": "H", "Kauai": "A"}) + S.number.map("{:02d}".format)
+    S = S.set_index("name")
+    T = {}
+    for site in ("Hawaii", "Kauai"):
+        d = table(tables, site)
+        d["marks"] = d.filter(like="_counts").sum(axis=1)
+        T[site] = d.drop_duplicates("t").set_index("t").marks
+    for name in (CONTROL, *ASKED):
+        s = S.loc[name]
+        p = heard(out, name)
+        p = p.join(T[s.site], on=p.utc.dt.floor("h").rename("hour")).dropna(subset="marks")
+        if name in POOR:
+            p = p[~p.day.between(*map(pd.Timestamp, POOR[name]))]
+        at = p.day.between(s["first"], s["last"])
+        other = p[(p.day < s["first"] - DAY) | (p.day > s["last"] + DAY)]
+        busy, idle, quiet = other[other.marks >= 6], other[other.marks == 0], p[at & (p.marks == 0)]
+        g = lambda x: x.groupby("day").has.agg(["size", "sum"]).to_numpy()
+        r, lo, hi = ratio(g(quiet), g(idle), rng)
+        print(
+            f"{name}: short sounds on other days in {busy.has.mean():.0%} of {len(busy)} pieces from hours with a count of 6 or more and in {idle.has.mean():.0%} of {len(idle)} from hours without a mark; in the stretch, hours without a mark, {quiet.has.mean():.0%} of {len(quiet)}; the last over the one before {r:.2f} ({lo:.2f} to {hi:.2f})"
+        )
+
+
 if __name__ == "__main__":
     what, out, *rest = sys.argv[1:]
-    {"hear": lambda: hear(out, rest), "fit": lambda: fit(out, *rest), "score": lambda: score(out, *rest)}[what]()
+    {"hear": lambda: hear(out, rest), "fit": lambda: fit(out, *rest), "score": lambda: score(out, *rest), "after": lambda: after(out, *rest)}[what]()

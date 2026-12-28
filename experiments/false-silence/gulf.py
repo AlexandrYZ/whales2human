@@ -5,6 +5,7 @@
 SPERM.zip is GRIIDC R4.x267.180:0012 (S397G): every five minutes of a recorder with its clicks and its seconds of effort. DOLPHINS.zip is R6.x805.000:0016 (S2752P): the pieces with clicks of
 six other kinds, and in the head of each file when the recorder was on. Both download without a login from https://data.griidc.org/download/dataset/2324 and /3662"""
 
+import pathlib
 import re
 import sys
 import zipfile
@@ -62,15 +63,18 @@ def main(a, b):
         print("   longest runs of days without a second taken out for ships:", "; ".join(f"{n} from {x}, clicks in {h} pieces" for n, x, h in sorted(r, reverse=True)[:4]))
     d = S["GC"]
     d = d[d.effort >= 299]
-    bad = ((d.t >= "2015-05-06 08:50") & (d.t < "2015-06-01")) | ((d.t >= "2014-03-27 02:25") & (d.t < "2014-03-29 06:10"))
+    bad = pd.Series(False, index=d.index)
+    s = pd.read_csv(pathlib.Path(__file__).resolve().with_name("silences.csv"), parse_dates=["first_utc", "last_utc"])
+    for r in s[(s.source == "S397G") & (s.site == "GC")].itertuples():
+        bad |= d.t.between(r.first_utc, r.last_utc)
     f = lambda x: 100 * (x.clicks > 0).mean()
     for name, pick in (("May 2015", lambda x: x[x.t.dt.strftime("%Y-%m") == "2015-05"]), ("the year 2015", lambda x: x[x.t.dt.year == 2015]), ("all years", lambda x: x)):
-        print(f"GC, whole pieces with clicks, {name}: {f(pick(d)):.1f}% as it stands, {f(pick(d[~bad])):.1f}% without the false silence")
+        print(f"GC, whole pieces with clicks, {name}: {f(pick(d)):.1f}% as it stands, {f(pick(d[~bad])):.1f}% without the rows of silences.csv")
     m = lambda x: x[x.t.dt.month == 5].groupby(x.t.dt.year).apply(f)
     print(
         "GC, May of each year:",
         " ".join(f"{y} {v:.1f}" for y, v in m(d).items()),
-        "| 2015 without the false silence",
+        "| 2015 without the rows of silences.csv",
         round(m(d[~bad])[2015], 1),
         "| mean of the years",
         round(m(d).mean(), 1),

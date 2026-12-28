@@ -52,3 +52,15 @@ A quiet year **stands** if the range of D without any of them stays below zero. 
 ## Third, a comparison without a guess
 
 [gulf.py](gulf.py) sets two open tables of the same recorders in the Gulf of Mexico against each other. [Its output](gulf.txt) was there before this plan.
+
+---
+
+*The text above is as it was at commit `59c986b8df`, pushed on 28 December 2026 at 14:44:18 UTC.*
+
+## After the counts
+
+**Second question,** counted once at 14:44:25 UTC ([output](years.txt)). As the table stands, three of the ten cases have a D below zero with the whole range, seven are inconclusive. **So by the rule we do not have the pattern of the paper.** Without the empty weeks five of the ten stand, five are inconclusive and none turns round. The change of D lies between -0.41 and -0.02, always with a range that takes zero in.
+
+**First question,** counted once at 14:58:42 UTC, after 2,488 pieces of sound had been read ([output](sound.txt)). **The control fails:** R of recorder 22 is 1.14 (1.05 to 1.21) and not below 0.5. So we withhold what we would say of the others. The numbers are 0.98 (0.69 to 1.33) for Hawaii 13, 1.20 (0.81 to 1.66) for 14, 0.58 (0.42 to 0.75) for 28 and 1.04 (0.84 to 1.26) for Kauai 5.
+
+Recorder 22 has short sounds in 84% of the pieces on its other days, where the others have 33 to 63%. We should have asked of each recorder whether the counter tells its marked hours from its unmarked ones. We looked at this afterwards ([output](after.txt)). In unmarked hours short sounds are 2.6 and 4.6 times as frequent inside the stretches of 13 and 14 as on other days, and as frequent on 28. This was not planned, and such sounds need not be clicks that a marker would accept.
