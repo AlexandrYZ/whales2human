@@ -57,8 +57,9 @@ def load_s782m(data_dir: Path) -> list[dict]:
             dt = (r.get("date") or "").strip()
             loc = (r.get("loc") or "").strip()
             yr = (r.get("year") or "").strip()
+            nc = pfloat(r.get("nclicks"))
             icis = [v for k in range(1, 26) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
-            if dt and len(icis) >= 3:
+            if dt and len(icis) >= 3 and nc is not None and int(round(nc)) == len(icis) + 1:
                 rows.append({"date": dt, "loc": loc, "year": yr, "icis": icis})
     assert len(rows) > 0
     return rows

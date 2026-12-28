@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-Within 4-click clean, deduplicated Mediterranean codas (`nclicks == 4`) in reused `S782M`, does `ln(ICI3 / ICI2)` differ systematically from zero across dates, years (`G2`), `BAL` (`G3`), and `HEL` (`G4`)? Across `78` qualifying dates (`3182` codas), `P1` is **`0.9117`** (`78/78` positive dates, `p = 0.0001`, 95% CI `[0.8108, 1.0187]`). Guards: `G1` `0.9965` (`U=60`, `p=0.0001`), `G2` (`year`) `0.8390` (`U=15`, `p=0.0001`), `G3` (`BAL`) `0.6377` (`U=40`, `p=0.0001`), `G4` (`HEL`) `1.1923` (`U=40`, `p=0.0001`). Outcome: **`Exploratory`**.
+Within 4-click clean, deduplicated Mediterranean codas (`nclicks == 4`) in reused `S782M`, does `ln(ICI3 / ICI2)` differ systematically from zero across dates, years (`G2`), `BAL` (`G3`), and `HEL` (`G4`)? Across `78` qualifying units (`3181` items), `P1` is **`0.9115`** (`78/78` positive, `p = 0.0001`, 95% CI `[0.8108, 1.0186]`). Guards: `G1` `0.9963` (`U=60`, `p=0.0001`), `G2` `0.8389` (`U=15`, `p=0.0001`), `G3` `0.6377` (`U=40`, `p=0.0001`), `G4` `1.1920` (`U=40`, `p=0.0001`). Outcome: **`EXPLORATORY_SIGNAL`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units | Codas | `mean_stat` | `p_val` | Pos units | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (All clean, `T-3340`-deduplicated `S782M` codas, by `date` (`>= 6` codas/date).) | 78 | 3182 | `0.9117` | `0.0001` | `78/78` | `[0.8108, 1.0187]` |
-| **`G1`** (High-sample dates (`>= 15` codas/date).) | 60 | 2999 | `0.9965` | `0.0001` | `60/60` | `[0.8807, 1.1198]` |
-| **`G2`** (Clustered by survey `year` (mean of per-date stats per `year`).) | 15 | 3182 | `0.8390` | `0.0001` | `15/15` | `[0.7154, 0.9737]` |
+| **`P1`** (All clean, `T-3340`-deduplicated `S782M` codas, by `date` (`>= 6` codas/date).) | 78 | 3181 | `0.9115` | `0.0001` | `78/78` | `[0.8108, 1.0186]` |
+| **`G1`** (High-sample dates (`>= 15` codas/date).) | 60 | 2998 | `0.9963` | `0.0001` | `60/60` | `[0.8805, 1.1195]` |
+| **`G2`** (Clustered by survey `year` (mean of per-date stats per `year`).) | 15 | 3181 | `0.8389` | `0.0001` | `15/15` | `[0.7154, 0.9734]` |
 | **`G3`** (Balearic sub-basin only (`loc == 'BAL'`), by `date` (`>= 6` codas/date).) | 40 | 1971 | `0.6377` | `0.0001` | `40/40` | `[0.6041, 0.6730]` |
-| **`G4`** (Hellenic sub-basin only (`loc == 'HEL'`), by `date` (`>= 6` codas/date).) | 40 | 1211 | `1.1923` | `0.0001` | `40/40` | `[1.0219, 1.3582]` |
+| **`G4`** (Hellenic sub-basin only (`loc == 'HEL'`), by `date` (`>= 6` codas/date).) | 40 | 1210 | `1.1920` | `0.0001` | `40/40` | `[1.0213, 1.3582]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Dominance of the Mediterranean `3+1` dialect (long final gap) across both sub-basins.
 - **Next decisive test:** Quantify `ln(ICI3 / ICI2)` stability across independent multi-year Mediterranean encounters.
+
+
+
+**Source-count validation (`codanum 5649`):** Both `score.py` and `check.py` enforce `nclicks == len(icis) + 1` in addition to `len(icis) == 3`, excluding `codanum 5649` (`HEL`, `2006-08-09`, which lists `nclicks = 5` with only 3 positive intervals) to leave `3181` verified 4-click codas overall and `1210` in `HEL`.
 
 ## Reproduction
 
