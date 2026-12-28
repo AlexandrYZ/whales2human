@@ -25,6 +25,10 @@ Within foraging buzzes (`label == 'BUZZ'`) before the first active sonar in `S29
 - **Strongest limitation:** `pitch_mean - pitch_first` compares the buzz-wide mean against the initial sample rather than resolving start-to-end pitch curves, and all `15` whales (`12` day-clusters) are Norwegian males.
 - **Next decisive test:** Compare high-rate (`>= 5 Hz`) pitch trajectories from buzz onset to buzz end across pelagic and benthic foraging dives on multi-region DTAGs.
 
+
+
+**Exploratory matched regular-train control (@sergey-nechaev):** Regular click trains (`RC`) also level out slightly (`+0.0478 rad`, `11/12` days), but matching each buzz to same-whale `RC` trains within `0.1 rad` starting pitch, `150 m` starting depth, and `0.5x–2x` duration (`745` matched buzzes across all `15` whales) yields `+0.1375 rad` (`12/12` days, `p = 0.0005`) for buzzes vs. `+0.0013 rad` (`8/12` days, `p = 0.96`) for matched `RC` trains — a difference of `+0.1362 rad` (`11/12` days, `p = 0.0015`).
+
 ## Reproduction
 
 ```bash
