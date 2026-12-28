@@ -66649,3 +66649,15 @@ python3 -I experiments/s782m-ici-cv-vs-duration/check.py --data-dir "$D" --score
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3139`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
+## Within-`(Name, Date)` anatomical invariance of coda mean IPI in `S19A`
+
+[Result](../theories/failed/ipi-anatomical-invariance.md) · [plan](ipi-anatomical-invariance/plan.md) · [report](ipi-anatomical-invariance/report.md) · [scorer](ipi-anatomical-invariance/score.py) · [stdlib verifier](ipi-anatomical-invariance/check.py). Exploratory reanalysis of pinned `S19A` (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, deduplicated via `tools/coda-pairs.csv` plus single-tag check, `65535.0` sentinels stripped) outside the repository.
+
+```bash
+python3 -I experiments/ipi-anatomical-invariance/score.py --self-test
+python3 -I experiments/ipi-anatomical-invariance/score.py --data-dir "$D"
+python3 -I experiments/ipi-anatomical-invariance/check.py --data-dir "$D"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: INVARIANT_WITHIN_WHALE -> theories/failed/ipi-anatomical-invariance.md` (`beta_nclicks = +0.003164`, `p = 0.1115`; `beta_lndur|n = -0.033995`, `p = 0.0145`; `R2_type = 0.138063`, `p = 0.2475`), and `CHECK_PASS verified_floats=376 max_diff=5.773e-15 verdict=INVARIANT_WITHIN_WHALE`.
+

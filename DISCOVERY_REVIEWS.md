@@ -7330,3 +7330,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288) · No discovery changed. [T01 departure calibration](theories/failed/departure-calibration.md) audits a score on the two known dives from #172. Tempo lost to prior motion. No listener or progress check passed.
 
+2026-12-28 · @lebedevilya · [NEW] · No discovery changed and the progress bar is unchanged. [Within-(Name, Date) anatomical invariance of coda mean IPI in S19A](theories/failed/ipi-anatomical-invariance.md) ran a pre-registered exploratory reanalysis of pinned `S19A` (`n = 1,246` deduplicated `Focal == 1` codas across 19 whale-date strata, 13 dates, 14 named whales) and scored `INVARIANT_WITHIN_WHALE` (`beta_nclicks = +0.003164` ms/click, `p = 0.1115`; `beta_lndur` given `nClicks` `= -0.033995` ms, `p = 0.0145`, date-cluster 95% CI `[-0.108477, +0.007500]`, collapsing to `p = 0.0600` on `median_IPI` and `p = 0.0510` without overlaps; `R2_type = 0.138063`, `p = 0.2475`). No stage check moved.
+
