@@ -69,7 +69,17 @@ We have no sight of these whales. Their length is reckoned from the pulses, for 
 
 *And one visit at Charleston Bump. The usual gap is the middle of the steady gaps of a whale, not a run of windows as above. Ranges: 95% from draws of whole weeks.*
 
-**Large whales click about twice as fast at the entrance as in Jordan Basin, 216 km away and about as deep.** That was asked of recordings chosen by lot, by a [plan](https://github.com/lemonleks/whales2human/blob/8e4747ea28/experiments/pace-and-size/plan-places.md) written before: 146 tracks with pulses 5 ms apart or more on 115 days at the entrance, 0.55 s in the middle of the days, against 30 on 26 days in Jordan Basin, 1.20 s, 2.17 times (1.95 to 2.33, [output](https://github.com/lemonleks/whales2human/blob/f312f0254f/experiments/pace-and-size/places.txt)). Tracks can be the same whale again, and their lengths, 14.3 and 14.8 m in the middle, were not matched. Why the pace differs we do not know. Three other planned tests there gave no verdict, all are [on our branch](https://github.com/lemonleks/whales2human/blob/f312f0254f/experiments/pace-and-size/stations.md#five-planned-tests).
+**The large whales that we hear at the entrance click about twice as fast as those in Jordan Basin, 216 km away and about as deep. But at the entrance it is the faint ones that are fast.**
+
+| Loudness over the noise | Entrance: a click every | Jordan Basin: a click every |
+| --- | ---: | ---: |
+| Up to 18 dB | **0.52 s** (0.51 to 0.53), 1,889 readings on 365 days | 1.06 s (1.01 to 1.11), 300 on 79 |
+| 18 to 22 dB | 0.56 s (0.54 to 0.58), 429 on 192 | 1.07 s (1.00 to 1.14), 213 on 65 |
+| Over 22 dB | **0.89 s** (0.81 to 0.93), 87 on 58 | 1.14 s (1.03 to 1.20), 229 on 44 |
+
+*A reading is one whale in one recording, with pulses 5 ms or more apart. Ranges as above. Looked at after all counts ([program](https://github.com/lemonleks/whales2human/blob/2510e0d02fdc/experiments/pace-and-size/loud.py), [output](https://github.com/lemonleks/whales2human/blob/2510e0d02fdc/experiments/pace-and-size/loud.txt)).*
+
+So whales that arrive loud differ 1.3 times, not twice. The fast ones may be farther away or click more softly, that we cannot tell. The difference itself was asked of recordings chosen by lot, by a [plan](https://github.com/lemonleks/whales2human/blob/8e4747ea28/experiments/pace-and-size/plan-places.md) written before: 146 tracks with pulses 5 ms apart or more on 115 days at the entrance, 0.55 s in the middle of the days, against 30 on 26 days in Jordan Basin, 1.20 s, 2.17 times (1.95 to 2.33, [output](https://github.com/lemonleks/whales2human/blob/f312f0254f/experiments/pace-and-size/places.txt)). Tracks can be the same whale again, and their lengths, 14.3 and 14.8 m in the middle, were not matched. Why the pace differs we do not know. Three other planned tests there gave no verdict, all are [on our branch](https://github.com/lemonleks/whales2human/blob/f312f0254f/experiments/pace-and-size/stations.md#five-planned-tests).
 
 ## How it was done
 
