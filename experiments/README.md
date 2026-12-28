@@ -16373,6 +16373,36 @@ The 2019 log loss goes from .412978 to .402993 on 411 decisions
 with 51 starts. Expect 21/999 shifts matching or beating the observed
 saving, a gain on one of four pairs and the final line `RETIRE`.
 
+## Repeat buzz placement
+
+[T-368 follow-up](../theories/failed/buzz-run-placement.md) · [Plan](buzz-run-placement/plan.md)
+· [Audit and independent calculation](buzz-run-placement/audit.py).
+Run from the root with Python 3.13 (tested on 3.13.14). Keep the
+[original tables](#feeding-buzzes-after-a-gap) and [Appendix B](../SOURCES.md#s300f-norwegian-depth-plots)
+outside the tree. The published readers verify the three SHA-256 digests.
+Recreate pages.npz from the pinned PDF on each clean replay.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0 pymupdf==2.3
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+curl -fsSL --retry 2 'https://www.ffi.no/en/documents/FFI%2021_00688%20Appendix%20B%20%281%29-copy.pdf' -o "$D/plots.pdf"
+"$P" -I experiments/buzz-marks/plots.py read "$D/plots.pdf" "$D/pages.npz"
+"$P" -I experiments/buzz-run-placement/audit.py "$D" --details > "$D/run.txt"
+grep -E '^(reading|result|equal groups|RETIRE|CANDIDATE|mean G|retained|majority)' "$D/run.txt"
+```
+
+Expect 78 panels, 10,190 circles, then 411, 392 and 310 forecasts
+(original, filled, dropped). T-368 gives RETIRE, CANDIDATE, CANDIDATE.
+On filled, gain .013335, rotated .012200, difference .001135.
+The separate placement prediction fails (`False True False`).
+Each `row` gives pair, A tag and row, B tag and row, lag, repeat,
+target, later flag, B-only probability, context probability, q, updated
+probability and saving (negative for every worsened prediction).
+
 ## T02 · Turn and call
 
 [Rebuild the five-date roster and conditional tables](section-support.md) with the [S19A annotations](../SOURCES.md#s19a-retagged-deployment). None of 15 recording sections contains all four pulse and start combinations. The [failed forecast](../theories/failed/section-support.md) includes its own optional sensor replay.
@@ -24577,6 +24607,8 @@ S = −194.744597680, gain 0.2293770825 and G4 gain 0.0360459271.
 
 ## Starting and stopping together
 
+[Five-second detection gaps](stop-magnitude/README.md) · @Undegress · [Report](../theories/failed/after-clicks-stop.md). The T-2069 follow-up found 24 versus 28 breaks in 303 matched comparisons at two sites. Use the five pinned T-2986 per-click files.
+
 [Page](../theories/failed/start-stop.md), [first plan](start-stop/plan.md), [second plan](start-stop/others-plan.md). **Without the audio**, five minutes with Python 3.11, numpy, scipy, numba and matplotlib:
 
 ```sh
@@ -28431,6 +28463,39 @@ uv run --no-project --python 3.12.13 --with numpy==2.2.6 --with scipy==1.15.3 --
 ```
 
 Expect maximum 0.00133813 sample on the compact array and minimum 52.11937753 on the hypothetical distant receiver. The separate ADEON replay uses 70 four-channel FLACs from NOAA NCEI. Both fitted paths win the same 4,950 of 4,996 comparisons with unchanged direction.
+
+## One table of forecasts
+
+[Page](../discoveries/neighbour-forecast.md), [plan](forecast/plan.md). Half a minute with Python 3.11, numpy and matplotlib, without the audio. These commands give the outputs in [`forecast/corrected`](forecast/corrected), with directions averaged on the circle and times compared in whole seconds. With `export ANGLES=plain CLOCK=float` before them they give those first published, in `forecast`. With `CLOCK=float` alone only the rows on earlier whales change:
+
+```sh
+cd experiments/forecast
+python3 forecast.py development
+python3 forecast.py plant
+python3 forecast.py test
+python3 after.py
+python3 depth.py
+python3 strict.py line
+python3 draws.py               # four minutes: 40 draws of the earlier whale
+CLOCK=float python3 draws.py   # the same with the old window
+python3 clock_count.py         # seconds: pairs of recordings that the old window lost
+python3 figure.py forecast.png
+```
+
+The learner needs scikit-learn 1.10 too and takes ten minutes. The last command needs `experiments/who` of [#2310](https://github.com/DenisSergeevitch/whales2human/pull/2310), without it only the bearings are compared:
+
+```sh
+python3 learn.py development
+python3 learn.py test
+python3 strict.py learn
+python3 learn_after.py path/to/who
+```
+
+Expect companions against strangers at -0.1, -0.8, -1.3 and 0.0% ([output](forecast/corrected/learn-test.txt)), as first published -0.1, -0.1, -0.9 and 0.0% ([plan](forecast/learn-plan.md), [output](forecast/learn-test.txt), [development](forecast/learn-development.txt), [after the score](forecast/learn-after.txt)). `learn_after.py` now gives +4.9% (3.6 to 6.4) within 15 degrees ([output](forecast/corrected/learn-after.txt)), first published +3.9%. `strict.py` repeats both without anything from the future, after review: depth +23.7% (10.5 to 37.4), first published +23.6% ([lines](forecast/strict.txt), [learner](forecast/strict-learn.txt)).
+
+`forecast.py test` is the first planned score. Expect for one other whale +21.3% (7.8 to 35.0) for the depth, +1.8% (-2.2 to 6.4) for the sideways speed and -1.6% (-5.7 to 1.6) for the speed up or down ([output](forecast/corrected/test.txt)). First published: **+21.1% (7.4 to 34.9)** for the depth, +1.4% (-2.6 to 5.9) for the sideways speed, +0.5% (-3.4 to 4.2) for the click pace and -1.6% (-5.7 to 1.6) for the speed up or down ([output](forecast/test.txt), [development](forecast/development.txt), [planted reactions](forecast/plant.txt), [checks after the score](forecast/after.txt), [more on the depth](forecast/depth.txt)).
+
+**From the audio.** `minutes.py` makes the three tables of minutes from the tracks of `scan.py`, with `heading.py` and `vertical.py` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). The click intervals come from [the whale ahead or behind](#the-whale-ahead-or-behind). No step needs a manual decision.
 
 ## Surface echo clock
 
