@@ -25,6 +25,14 @@ Within baseline (`ExposureType == 'BP'`) regular click (`RC`) trains in reused `
 - **Strongest competing explanation:** Dive phase (descent vs. bottom vs. ascent) confounding both vertical speed and click pace.
 - **Next decisive test:** Test vertical-speed vs. click-pace coupling at fixed depth bins within foraging phases on independent DTAG deployments.
 
+
+
+## `BP` Row-Label Clarification & Deduplicated Pre-Sonar Date-Grouped Sensitivity
+
+**Labeling clarification:** In `S299R`, `ExposureType == 'BP'` is a row-level recording category that also recurs **after** a tag's first active sonar exposure (`CAS`/`HPS`/`MPS`), and the table contains repeated `(ind, sfromtot)` entries (e.g., `sw16_134b` at `7955.6 s`). The frozen scores above are therefore reported as all-`BP` row summaries. 
+
+**Deduplicated pre-sonar sensitivity (one row per `(ind, sfromtot)` strictly before each tag's first `CAS`/`HPS`/`MPS`, with same-day tags grouped by deployment date `ind[:-1]`):** `3622` distinct trains across `15` tags (`tag mean = -0.0489`) and `12` deployment dates: **`-0.0565`** (`4/12` positive dates, exact two-sided sign-flip `p = 0.2251`).
+
 ## Reproduction
 
 ```bash
