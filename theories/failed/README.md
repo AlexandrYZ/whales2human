@@ -88,6 +88,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-3336 · Brake on stretched endings](paired-once.md) | Equal-date error exceeded persistence and unconditional adjustment | One forecast per retained call and the weighting reversal |
 | [T-3610 · Does the previous ending locate braking?](ending-phase.md) | At matched current endings, 71.25% vs 71.52% for movement and 71.55% after shifting. | Check attainable gain first. Even nine fixes could gain only 1.67 points here. |
 | [T-3346 · Narrower depth range on stretched endings](paired-range.md) | Error rose 10 cm vs pre-call movement | Compare recent movement and check how often range exceeds endpoint change |
+| [T-3996 · Recent companion motion and a 20-second forecast](paired-motion-forecast.md) | Recent companion motion improved held-date MSE by 0.157%, below the 5% criterion on four reused dates. | Test independently synchronized paired tags with verified attachment. |
 | [T-3353 · Widen movement intervals after a stretch](paired-interval.md) | Widening after every call scored better | Check both coverage and width, especially on unused dates |
 | [T-1171 · Hawaiian pace forecast](pace-cutoff.md) | Past pace changed in 6,269/7,492 rows when future clicks were removed. Adding the other track raised error by 0.228% with context. | Freeze both the tracks and the pace estimates at issue time. |
 | [T-1171 · Weak clicks](pace-noise.md) | Joint recovery added .00123 points to the forecast gain on 5,639 comparable pairs. The stricter floor lost 1,119 scores. | Follow B on a second receiver during dropouts. |
@@ -1783,3 +1784,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
 
+[T-4411 · Triples on unsynchronized buoys](relay-clocks.md) · [#4411](https://github.com/DenisSergeevitch/whales2human/pull/4411). Of 6,360 triples, 36 require three sources under primary assumptions and six permit the two links only separately. None meet both conditions.
