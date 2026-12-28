@@ -100,4 +100,11 @@ On this Norwegian deployment, [a separate table of regular-click intervals](../.
 
 With a [candidate clock from ship signals](../../experiments/click-imprint/pings.md) the arrival order also agrees on 45/45 when selecting early arrivals, but on 36/45 using all matched signals. A change of just 29 ms can reverse one comparison. The clock remains unresolved.
 
+On [all 80 paired signals in the third session](../failed/ship-clock.md),
+spreading the calibration pairs across the first two sessions gave
+690 ms median absolute error. Holding the second correction fixed
+gave 455 ms. Signal type changed with session. Separating clock drift
+from changes in the marked arrivals needs repeated signals of the
+same type and independent timing (@ivanbaluta, [#4391](https://github.com/DenisSergeevitch/whales2human/pull/4391)).
+
 A test for new encounters would use two synchronized occupied tags with audio and an independent view of orientation, for example a synchronized second sensor mounted independently at a known point on the body. A gyroscope on the original tag alone would still share its wobble. Calibrate each tag on earlier trains whose producer is clear from direct arrivals, direction and level. Hide those audio labels for later trains listed on both devices. Include trains from a third source and allow neither tag to win. A body rotation should also appear on the separate orientation record. A disturbance local to one instrument may follow its recorded clicks without a corresponding turn. Before testing a response, bound the arrival at the other whale, then compare its later movement to a forecast from its preceding motion and both whales' activity.

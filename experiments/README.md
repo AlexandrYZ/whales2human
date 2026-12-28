@@ -10173,6 +10173,19 @@ Expect 10 first rests and 21 returns, 31,028 seconds, 901 forecasts, no exceptio
 
 [T-3643](../theories/failed/click-source-clocks.md) · [Replay and input hashes](click-source-clocks/README.md) · [Archive search](click-source-clocks/search.md). Regular clicks aligned 89/89 bracketed social calls within 100 ms on two reused dates. A constant did as well. Using the local marks on each instrument, movement picked the side given sole credit in 72/141 calls, 45.19% by side and date. No independently verified emitter.
 
+## Can two sonar sessions predict the timing of a third?
+
+[T-2648 follow-up](../theories/failed/ship-clock.md) · [Plan](ship-clock/plan.md).
+Python 3.12, standard library. Uses the checked-in [S2648R extract](click-imprint/transmission_slots.csv).
+
+```sh
+python -I experiments/ship-clock/test_method.py &&
+python -I experiments/ship-clock/run.py
+```
+
+Expect eight tests, 101, 86 and 80 pairs, `Improvement fail` and
+`Majority within 100 ms False`.
+
 ## Motion at search clicks
 
 [T-2470](../theories/failed/click-motion.md) · [Both plans](click-motion-plan.md). Python 3.12.10, NumPy 2.5.1, SciPy 1.18.1. Save the original [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) file as `$D/clall.txt` outside this checkout. Obtain these ten [S06 v2](../SOURCES.md#s06-depth-and-posture) files in `$D/S06` (first command if needed). Use the checked-in [wear table](../SOURCES.md#s1821w-wear-estimates).
