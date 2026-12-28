@@ -1,7 +1,7 @@
 """Runs made after the first run of state.py, on 28 December 2026. None is in the plan. T-4582
 
-    python3 -I experiments/onset-shared-state/extra.py            both parts, two minutes on twelve cores
-    python3 -I experiments/onset-shared-state/extra.py day        one of them: day, quarter
+    python3 -I experiments/onset-shared-state/extra.py            all four parts, three minutes on twelve cores
+    python3 -I experiments/onset-shared-state/extra.py day        one of them: day, quarter, agree, seeds
     python3 -I experiments/onset-shared-state/extra.py --jobs 4   processes to use (default: all cores)
 
 day       Is the world `day` many worlds or one? The parts of one day by their size, the scores that the pairing by day
@@ -10,11 +10,17 @@ day       Is the world `day` many worlds or one? The parts of one day by their s
 quarter   The window `quarter` fitted to the excess of the quarter before, where the plan fitted every window to the
           excess of the minute before. Asked by the second count.
 
+agree     The two programs side by side: every cell that both ran, from output.txt and recount.txt as they are kept.
+          The seeds differ, so the studies found are compared as two shares of 2,000.
+seeds     Three cells of this program with the seeds of the second one, 500,000 to 501,999, to tell a difference of
+          seeds from a difference of programs.
+
 Standard library only. Reads the tables of T-2038 in experiments/slow-listeners, unchanged."""
 import collections
 import math
 import os
 import random
+import re
 import statistics
 import sys
 from multiprocessing import Pool
@@ -124,6 +130,62 @@ def quarter(jobs):
             state.block(f"State of the quarter, fitted {what}, strength {beta:+.3f}: test set", run(beta), even)
 
 
+# ------------------------------------------------------------------ agree
+THEIRS = {"A": "A", "B": "B+", "C": "C", "D": "D+", "E": "E", "E2": "E2", "F score of A": "FA+", "F score of E": "FE+",
+          "F score of E2": "FE2+", "G": "G+", 'rule "a reaction"': "rule B", 'rule "a drop is seen"': "rule C"}
+
+
+def agree():
+    here = Path(__file__).resolve().parent
+    mine, cell = {}, None
+    for line in (here / "output.txt").read_text().splitlines():
+        m = (re.match(r"Reference, moved bouts: (\w+) set", line) or re.match(r"Part 1, bouts moved inside one part by (\w+): (\w+) set", line)
+             or re.match(r"Part 2, (every) beginning at a second drawn evenly: (\w+) set", line)
+             or re.match(r"Part 2, state of the (\w+), strength ([+-]\d+): (\w+) set", line))
+        if m:
+            g = m.groups()
+            cell = (g[-1], "reference" if len(g) == 1 else "beta 0" if g[0] == "every" else g[0] if len(g) == 2 else f"{g[0]} {g[1]}")
+        elif line.startswith(("Part", "Summary")):
+            cell = None
+        elif cell and "|" in line:
+            for key, name in state.NAMES.items():
+                if key in state.JUDGED and line.startswith(name):
+                    mine[cell + (key,)] = int(line.split("|")[1].split()[0])
+    theirs, cell = {}, None
+    for line in (here / "recount.txt").read_text().splitlines():
+        m = re.match(r"== cells: (\w+) set \(.*?\), (?:part \d )?([\w+\- ]+?); 2000 studies", line)
+        if m:
+            cell = (m.group(1), m.group(2))
+        elif line.startswith("== "):
+            cell = None
+        elif cell:
+            m = re.match(r"   (.+?)\s+(\d+)/2000", line)
+            if m and m.group(1) in THEIRS:
+                theirs[cell + (THEIRS[m.group(1)],)] = int(m.group(2))
+    both = sorted(set(mine) & set(theirs))
+    apart = []
+    for key in both:
+        p1, p2 = mine[key] / 2000, theirs[key] / 2000
+        se = math.sqrt(p1 * (1 - p1) / 2000 + p2 * (1 - p2) / 2000)
+        apart.append((abs(p1 - p2) / se if se else 0.0, key))
+    cells = sorted({k[:2] for k in both})
+    print(f"\n{len(cells)} cells in both outputs, {len(both)} pairs of shares. Standard errors apart: "
+          f"above 2 in {sum(z > 2 for z, _ in apart)}, above 2.5 in {sum(z > 2.5 for z, _ in apart)}, above 3 in {sum(z > 3 for z, _ in apart)}. "
+          f"Of {len(both)} pairs of fair draws about {0.0455 * len(both):.0f}, {0.0124 * len(both):.0f} and {0.0027 * len(both):.1f} are expected.")
+    for z, key in sorted(apart, reverse=True)[:12]:
+        print(f"  {z:4.2f}  {key[0]:11s} {key[1]:11s} {state.SHORT[key[2]]:5s} here {mine[key]:5d}  second program {theirs[key]:5d}")
+
+
+# ------------------------------------------------------------------ seeds
+def seeds(jobs):
+    print("\nThis program with the seeds of the second one, test set. Studies at p <= .05 of 2,000, and mean scores")
+    with Pool(jobs) as pool:
+        for name, world in (("reference", None), ("beta 0", ("minute", 0.0)), ("minute +1", ("minute", 1.0))):
+            res = pool.map(state.one, [("test", world, s) for s in range(500000, 502000)], chunksize=10)
+            print(f"  {name:10s} " + " ".join(f"{state.SHORT[k]} {state.found(res, k)}" for k in state.JUDGED)
+                  + "".join(f", mean {k} {sum(r['score ' + k] for r in res) / len(res):+.4f}" for k in ("A", "E", "E2")))
+
+
 if __name__ == "__main__":
     asked = [a for a in sys.argv[1:] if not a.startswith("--") and not a.isdigit()]
     jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else os.cpu_count()
@@ -131,3 +193,7 @@ if __name__ == "__main__":
         day()
     if not asked or "quarter" in asked:
         quarter(jobs)
+    if not asked or "agree" in asked:
+        agree()
+    if not asked or "seeds" in asked:
+        seeds(jobs)

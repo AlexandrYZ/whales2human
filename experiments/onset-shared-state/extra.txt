@@ -100,3 +100,22 @@ F   score of A, as that plan counted                |  237  11.8 (10.5-13.3) |  
 F   score of E, as that plan counted                |  121   6.0 ( 5.1- 7.2) |           |
 F   score of E2, as that plan counted               |  133   6.7 ( 5.6- 7.8) |           |
 G   as that plan counted                            |  136   6.8 ( 5.8- 8.0) |           |
+
+20 cells in both outputs, 240 pairs of shares. Standard errors apart: above 2 in 15, above 2.5 in 4, above 3 in 2. Of 240 pairs of fair draws about 11, 3 and 0.6 are expected.
+  3.30  development day         A     here   134  second program   191
+  3.14  development day         2038  here    50  second program    86
+  2.93  test        company     F:E   here    65  second program   102
+  2.57  development day         F:A   here   153  second program   199
+  2.50  development day         B     here    70  second program   102
+  2.42  test        quarter +1  E2    here   737  second program   664
+  2.36  test        beta 0      E2    here   826  second program   753
+  2.25  test        beta 0      F:E2  here    85  second program   116
+  2.24  test        minute +1   E2    here   706  second program   639
+  2.19  development minute +1   F:A   here   441  second program   385
+  2.14  development company     E     here   145  second program   182
+  2.09  development company     F:E   here    68  second program    94
+
+This program with the seeds of the second one, test set. Studies at p <= .05 of 2,000, and mean scores
+  reference  A 143 B 79 C 117 D 107 E 137 E2 864 F:A 91 F:E 113 F:E2 100 G 97 2038 66 3274 73, mean A -0.0025, mean E -0.0015, mean E2 -0.0197
+  beta 0     A 154 B 103 C 136 D 94 E 133 E2 753 F:A 117 F:E 102 F:E2 116 G 96 2038 90 3274 69, mean A -0.0025, mean E +0.0009, mean E2 -0.0177
+  minute +1  A 1150 B 916 C 387 D 97 E 142 E2 639 F:A 954 F:E 129 F:E2 127 G 93 2038 931 3274 351, mean A -0.0177, mean E +0.0015, mean E2 -0.0162
