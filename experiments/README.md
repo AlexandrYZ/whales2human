@@ -66222,3 +66222,15 @@ python3 -I experiments/s299r-rc-pitch-change-within-train/check.py --data-dir "$
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0478`, `p_day = 0.00146`), and `CHECK_PASS max_diff=1.388e-17`.
 
+### T-4064 · Within-buzz pitch shift (pitch_mean - pitch_first) in S299R
+
+[Result](../theories/current/s299r-buzz-pitch-change-within-train.md) · [plan](s299r-buzz-pitch-change-within-train/plan.md) · [scorer](s299r-buzz-pitch-change-within-train/score.py) · [independent stdlib check](s299r-buzz-pitch-change-within-train/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-pitch-change-within-train/score.py --self-test
+python3 -I experiments/s299r-buzz-pitch-change-within-train/score.py --data-dir "$D" --json-out "$D/t4064.json"
+python3 -I experiments/s299r-buzz-pitch-change-within-train/check.py --data-dir "$D" --score-json "$D/t4064.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.1491`, `p_day = 0.00049`), and `CHECK_PASS max_diff=2.776e-17`.
+
