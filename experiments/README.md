@@ -10167,6 +10167,24 @@ Expect 10 first rests and 21 returns, 31,028 seconds, 901 forecasts, no exceptio
 
 [T-3643](../theories/failed/click-source-clocks.md) · [Replay and input hashes](click-source-clocks/README.md) · [Archive search](click-source-clocks/search.md). Regular clicks aligned 89/89 bracketed social calls within 100 ms on two reused dates. A constant did as well. Using the local marks on each instrument, movement picked the side given sole credit in 72/141 calls, 45.19% by side and date. No independently verified emitter.
 
+## Coda timing and search rhythms
+
+[T-2648 follow-up](../theories/failed/coda-rate.md) · [Plan](coda-rate/plan.md).
+Use the [T-2648 downloads](click-imprint/README.md#inputs-and-commands)
+outside the checkout. Only clall.txt and sw15_090aprh10.mat and
+sw15_090bprh10.mat are needed. The plan gives the fixed coda line.
+Python 3.12, NumPy 2.2.6, SciPy 1.15.3.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python -I experiments/coda-rate/test_method.py &&
+python -I experiments/coda-rate/run.py "$D/S429C/clall.txt" --control &&
+python -I experiments/coda-rate/run.py "$D/S429C/clall.txt" "$D/S06"
+```
+
+Expect five tests and 94/97 late pairs. The line gains 12.2615
+points when planted and 0.0247 points on acceleration (`Decision fail`).
+
 ## Motion at search clicks
 
 [T-2470](../theories/failed/click-motion.md) · [Both plans](click-motion-plan.md). Python 3.12.10, NumPy 2.5.1, SciPy 1.18.1. Save the original [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) file as `$D/clall.txt` outside this checkout. Obtain these ten [S06 v2](../SOURCES.md#s06-depth-and-posture) files in `$D/S06` (first command if needed). Use the checked-in [wear table](../SOURCES.md#s1821w-wear-estimates).
