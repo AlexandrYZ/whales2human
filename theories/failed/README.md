@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4456 · Net vertical displacement (depth_last - depth_first) vs. zpeak0 in pre-sonar S299R RC trains](s299r-rc-depth-change-vs-zpeak.md) | `P1` = `-0.0096` (`U=12`, `N=3172`, `p=0.7773`); `G1` `-0.1236`, `G2` `-0.0099`, `G3` `-0.0096`, `G4` `-0.0410` | Reused Norwegian DTAGs (`<= 12` dates); test on independent multi-region DTAGs. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3937 · Net rise after a call](net-rise.md) | Net rise retained both gains on reused data. | Verify sources and arrivals on fresh paired dives. |
 | [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
