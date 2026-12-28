@@ -19,7 +19,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-4141 · Within-whale post-buzz pause duration vs. next RC opening interval in S299R](s299r-buzz-pause-vs-next-rc-ici-first.md) · @kviz781 · [#4141](https://github.com/DenisSergeevitch/whales2human/pull/4141). Exploratory descriptive pattern on reused `S299R` (`P1 = 0.3262`, `p = 0.0038`, `G1`–`G4` all `p < 0.01`). Next: Test post-buzz recovery pause vs. resumption pace on independent DTAG deployments with prey-capture acceleration markers.
+[T-4141 · Within-whale post-buzz pause duration vs. next RC opening interval in S299R](s299r-buzz-pause-vs-next-rc-ici-first.md) · @kviz781 · [#4141](https://github.com/DenisSergeevitch/whales2human/pull/4141). Exploratory descriptive pattern on reused `S299R` (`P1 = 0.3262`, `p = 0.0038`, `G1`–`G4` all `tag-level p < 0.01 (date-grouped p = 0.0156)`). Next: Test post-buzz recovery pause vs. resumption pace on independent DTAG deployments with prey-capture acceleration markers.
 
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
