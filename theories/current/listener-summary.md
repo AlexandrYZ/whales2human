@@ -132,11 +132,13 @@ arrivals.
 
 **During a shared sonar pass**, the [movement forecast](../failed/pass-levels.md) still worsened after two missing buzz cues and the affected histories were restored. Only 14 of 42 unmarked minutes with a higher running level on the caller’s tag necessarily had a higher peak than all overlapping minutes on the other tag.
 
+In the [first-start check](../failed/buzz-entry.md), 27 of 81 positive targets with no earlier mark known on B already had a start in the hidden minute. Counting those as early starts, the shared update lost to B alone. Test the direct adjustment on new pairs with both descent times and a record of the intervening minute.
+
 **Was the plan there first?** *Added 25 December 2026 in [#2810](https://github.com/DenisSergeevitch/whales2human/pull/2810):* git shows it before the first outcome file on 281 of the 303 pages, open and retired alike. Half of these plans are less than 8 minutes older, so this shows order and not that nobody had looked. Three pages say themselves that the public plan came after the score ([T-2810](../../experiments/plan-order/README.md)).
 
 ## Traps, each met on several pages
 
-- **A missing coda mark can leave movement fully observed.** In [T-3737](../failed/listing-motion.md) all 83 unmatched marks had pressure through 330 s. No sustained dive began in 120 s after these or the 225 matched marks. The two tables cannot count calls missing from both.
+- **A missing coda mark can leave movement fully observed.** In [T-3737](../failed/listing-motion.md) all 83 unmatched marks had pressure through 330 s. No sustained dive began in 120 s after these or the 225 matched marks. The two tables cannot count calls missing from both. On a [different pair](missing-copy-clock.md), all 41 missing copies had pressure and 25 had a click listed in the copy window throughout the clock sensitivity check. Even these clicks leave continuous audio coverage unknown.
 
 - **It moved before the sound.** Look at the same time before the cue.
   Check descents too when scoring both directions. In [T-3357](gaps-before-climb.md#why-one-descent-mattered) (26 December), the strongest apparent success of a gap warning was a descent already under way. The whale went deeper in all 38 ten-second steps spanning the earlier comparison, the cue and the forecast.
