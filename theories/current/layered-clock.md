@@ -1,16 +1,20 @@
 # The pulses that seem too late have weaker support on the other microphones
 
-Exploratory timing and measurement audit · 28 December 2026 · @astandrik with OpenAI Codex
+T-4581 · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581) · 28 December 2026 · @astandrik with OpenAI Codex · exploratory audit
+
+[Shared rhythm](shared-rhythm.md#key-search) · [Listener guide](listener-summary.md) · [Source ledger](../../SOURCES.md#s4581-four-buoy-timing-and-sensor-checks)
 
 [First plan](../../experiments/layered-clock/plan.md) · [Derivation](../../experiments/layered-clock/proof.md) · [Data and prior work](../../experiments/layered-clock/sources.md) · [Replay](../../experiments/layered-clock/README.md)
 
-**Of 47 proposed pulse pairs for which a straight-path calculation ruled out a reply, 44 still rule one out when the sound speed can vary with depth. But only seven of those 44 have local acoustic support at all eight proposed arrivals.** Five of the seven also agree with the angle predicted by a particular two-source reconstruction at two or more buoys, with no contrary reading at any usable buoy. One of the other two contradicts the assumed geometry even with competing lag peaks. The last has only one usable angle comparison.
+Each of four buoys carried four microphones. The original detector used the top one on each buoy. **The other microphones supported all eight proposed arrivals in 8 of 47 pairs (17%) where straight paths ruled out a reply, compared with 46 of 111 other pairs (41%).** The shortfall appeared on all three dates with both groups. We had predicted comparable coverage.
+
+Allowing sound speed to change with depth retained 44 of the 47 timing exclusions. Seven of those 44 passed the eight-mark test. Of the seven, five agreed with one reconstruction on at least two local angles, one contradicted the assumed geometry even with competing lag peaks and one had only a single usable angle comparison.
 
 This is a check on proposed acoustic exposures. It uses both pulses after the event. It does not establish how many animals were present, which signals were heard or whether another whale's next action is predictable.
 
 ## Why four clocks can disagree with a possible reply
 
-Suppose one click arrives first at all four buoys. This order would be necessary for the second emission to be a reply in the first-arrival model. There is another requirement. Sound from the first emission must have time to reach the second source. If this detour adds too much time on the way to even one buoy, the proposed reply fails.
+Suppose one click arrives first at all four buoys. Could the other click have been a reply? At a fixed receiver in the first-arrival model the proposed cue must arrive no later than the proposed reply. Sound from the first emission must also have time to reach the second source. If the detour through that source costs more time than the measured gap allows at even one buoy, the proposed reply fails.
 
 [The four-buoy study, T-4242](https://github.com/DenisSergeevitch/whales2human/pull/4242), by @weals-theater, found 47 such cases using direct sound. In [T-4276](https://github.com/DenisSergeevitch/whales2human/pull/4276) the same 47 allowed a 10 ms response in an abstract distance network. Both results can hold. The network need not be realizable in water. Our question is how much direction information survives when the paths can bend and we do not choose a sound-speed profile.
 
@@ -18,9 +22,21 @@ We allow any static isotropic horizontal layers with speed between 1450 and 1500
 
 The new step is to minimize the horizontal contribution to travel energy while holding a path's sequence of depths fixed. This does two jobs. It bounds how squared travel time changes when the horizontal endpoint moves. It also bounds the cost of forcing a path through the other source. Combining the two inequalities yields a test without a fitted depth or maximum range. [The proof](../../experiments/layered-clock/proof.md) states the physical assumptions separately from the [algebra checked in Lean](../../experiments/layered-clock/ByLayer.lean).
 
+## What we add to the earlier tests
+
+| Earlier work | What this study tests separately |
+|---|---|
+| [#4242](https://github.com/DenisSergeevitch/whales2human/pull/4242) · @weals-theater | Keep the original matches and groups. Allow unknown horizontal layers and check the same arrivals on the side microphones. |
+| [#4276](https://github.com/DenisSergeevitch/whales2human/pull/4276) · @weals-theater | An abstract distance network can permit a response. We ask which constraints return when paths must share a depth-dependent propagation law. The receiver distances and error budgets differ between studies. |
+| [#4400](https://github.com/DenisSergeevitch/whales2human/pull/4400) · @astandrik | Earlier direct and reflected pulses on one recorder constrained range at Blake. The four-buoy method needs no earlier echo assignment. |
+| [#4535](https://github.com/DenisSergeevitch/whales2human/pull/4535) · @astandrik | Two arrays at Blake used measured angles and a calibrated baseline. Here four synchronized clocks supply the initial test before we extract local angles in Norway. |
+| [#3142](https://github.com/DenisSergeevitch/whales2human/pull/3142) · @ERuban | Reproduce the November key discrepancy. Use voltage records to challenge the timing test itself, then test a peak-selection change on other dates. |
+
+The contribution is an explicit time bound without a chosen speed profile, paired with a check of **which proposed events survive on sensors omitted from the detector**. We claim no priority for order tests or underwater localization. All scores were known when this PR opened. [The plan history](../../experiments/layered-clock/README.md#reading-the-attempts-in-order) separates the original predictions from follow-ups.
+
 ## What can be excluded on the existing nominations?
 
-We repeated the published selection and the earlier calculations. [WhaleSonic](https://doi.org/10.3929/ethz-b-000722140) recorded the same sounds on multiple hydrophones. The T-1469 detector used one sensor per buoy. Its timing and selection already influence which hypotheses are tested. Of 336 proposed pairs on six dates, 267 had explicit fits to two emissions. In 158 of those fits the order was the same on every receiver even with the parent timing allowances. The 47 direct exclusions are the fixed primary panel. We assumed the original association, 2 m of residual position error on top of measured displacement and rounding, 1 ms peak picking and 1 µs clock uncertainty per mark. A fit need only be possible in the allowed class.
+We repeated the published selection and the earlier calculations. [WhaleSonic](https://doi.org/10.3929/ethz-b-000722140) recorded the same sounds on multiple hydrophones. [T-1469](s09-3of4-pace.md) nominated the pulses. [T-4006](../../experiments/buoy-pairs/plan.md) paired them by segment and reference buoy, allowing different tracks. As [the author clarified](https://github.com/DenisSergeevitch/whales2human/pull/4242#issuecomment-8137238963), only 3 of 336 pairs were within a track and none of those entered the 47. Of 336 proposed pairs on six dates, 267 had explicit fits to two emissions. In 158 of those fits the order was the same on every receiver even with the parent timing allowances. The 47 direct exclusions are the fixed primary panel. We assumed the original association, 2 m of residual position error on top of measured displacement and rounding, 1 ms peak picking and 1 µs clock uncertainty per mark. A fit need only be possible in the allowed class.
 
 | Separate change to the baseline | Parent cases still excluded out of 47 |
 |---|---:|
@@ -34,7 +50,9 @@ We repeated the published selection and the earlier calculations. [WhaleSonic](h
 
 [Counts and dates](../../experiments/layered-clock/expected/timing.json). The original prediction required exclusions on at least two dates. There were 23, 14, 6 and 1 on four dates, leaving 21 after deleting the largest contributor. A greedy pass without reusing an input row retained 42 of the 44. None of the 48 explicit examples admitting a response lost that direction. Failure to exclude remains unresolved. A different fitted response cannot be inferred for the three lost exclusions.
 
-## The opposite of the quality prediction
+In the omission test we drop one buoy at a time **after nomination** and require the same pair to pass every omission. [@abarsegov's comparison](https://github.com/DenisSergeevitch/whales2human/pull/4242#issuecomment-8132263052) also considered one suspect channel per file in the earlier model. [#4285](https://github.com/DenisSergeevitch/whales2human/pull/4285) removed a channel before detection. Our side-channel test keeps the four buoys and examines their other microphones.
+
+## The excluded pairs had fewer complete detections
 
 We next looked only at the other three sensors on each buoy, given the times picked on the top sensor. [The frozen rule](../../experiments/layered-clock/wave-plan.md) requires an impulse standing out from nearby sound in two side channels, with local waveform agreement at plausible lags. Every pair needs **eight** detections. On the 47, 277 of 376 individual nominations passed, versus 28 and 18 when shifted by −137 and +137 ms. Eight pairs passed all eight checks. Seven of these were among the 44 layer exclusions. No shifted pair passed on this panel.
 
@@ -66,9 +84,11 @@ We then [tried the first peak corroborated by two side sensors](../../experiment
 
 **The improvement failed to transfer.** Across the other four dates eligible for [the fixed comparison](../../experiments/layered-clock/transfer-plan.md), 25 of 33 views were in common. The earliest rule had higher RMS on every date, 2.694 versus 2.398 m pooled. Expanding the search from 650 to 2650 ms gave 32 common views with the same direction. The published approximately 2 m RMS calibration cannot be treated as a universal maximum on individual picks.
 
-A fifth date, 27 November, was reserved here for a known key problem. We recovered the shift found by [T-3142](../../experiments/key-search/README.md). January's three final entries also matched none of 180 voltage keys, but unlike the November examples had no corroborating sound in [our cross-buoy comparison](../../experiments/layered-clock/labels-plan.md). The separate sweep control was too insensitive to decide the issue. We cannot infer that no transmission took place.
+We used 27 November separately because of its known key problem. As in [T-3142](../../experiments/key-search/README.md), starts 78 and 79 matched keys 80 and 81, and 80 and 81 matched none of 180. [The buoys shared a sound](../../experiments/layered-clock/expected/shared.json) on all four November events. On the last listed entry in each January file we found neither a matching voltage key nor the same cross-buoy support. This comparison passed on 46 of the 48 other January events. The separate sweep control missed its required five successes out of six, achieving four. No conclusion about silence or a numbering error follows for the January entries.
 
 ## Practical use
+
+For each proposed link report the timing decision, number of supported marks and any disagreement in direction. [Try an artificial pair](../../experiments/layered-clock/README.md#try-the-rule-offline) before applying the rule. A failed sensor check may mean a weak signal. An open interval does not demonstrate hearing.
 
 Keep the observed actions. Flag the proposed causal link for inspection and keep all unresolved cases in view. Removing a click after rejecting a particular cue would create an artificial pause. Restricting evaluation to strong complete signals also changes who and what is sampled.
 

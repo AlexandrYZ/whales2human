@@ -1,6 +1,8 @@
 # Data, related work and credit
 
-This is a reanalysis of recorded sounds. No one was contacted. No sound was played to an animal. No change to the listener milestone is proposed. Local research by @astandrik with OpenAI Codex. The same agent proposed the questions, implemented both sets of calculations, checked the proofs and wrote the text. No independent human annotation or review is implied.
+[T-4581](../../theories/current/layered-clock.md) · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581) · [Use and version record](../../SOURCES.md#s4581-four-buoy-timing-and-sensor-checks)
+
+This is a reanalysis of recorded sounds. No one was contacted. No sound was played to an animal. No change to the listener milestone is proposed. Research by @astandrik with OpenAI Codex. The same agent proposed the questions, implemented both sets of calculations, checked the proofs and wrote the text. No independent human annotation or review is implied.
 
 ## Field sources
 
@@ -27,6 +29,14 @@ The original labeler is @meowfield in [T-1469](../../theories/current/s09-3of4-p
 - [T-4400](https://github.com/DenisSergeevitch/whales2human/pull/4400) and [T-4535](https://github.com/DenisSergeevitch/whales2human/pull/4535) by @astandrik use earlier echoes or two local angles and a calibrated baseline on other dates at Blake. We replace the assumed angle bounds with a constraint derived from four synchronized travel-time records. The angle check comes **after** scoring and is a different source of evidence about the marks.
 - [T-2107](../../theories/failed/click-bandwidth-pair.md), [the S09 wideband work](../s09-wideband-hear-plan.md) and [T-4348](https://github.com/DenisSergeevitch/whales2human/pull/4348) inform our held-sensor challenge. The first two may reuse days. The latter uses different instruments. [T-4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) illustrates why agreement in projected delay alone cannot prove source continuity.
 - [T-2351](../second-drive/README.md), [T-2676](../drive-catalog/README.md), [T-2684](../drive-contrast/README.md) and [T-3142](../key-search/README.md) by @ERuban motivate the noise, sweep and wrong-key tests. We credit them for the key discrepancy of 27 November. Our additions are a calibration of the actual timing veto, an explicit peak-choice failure on other days and a check on the three January ends.
+
+## How the comparisons differ
+
+The [November result in #3142](https://github.com/DenisSergeevitch/whales2human/pull/3142) belongs to @ERuban. We recovered its key assignments with a different pressure window. The three unmatched January endings have a different outcome on a pressure-to-pressure control. Our match failure alone cannot show the speaker was silent. We retain the original labels. The [paper's reported 48 transmissions](https://doi.org/10.64898/2026.11.02.763576) and our 51 scheduled keys are different denominators.
+
+The common-order group and all 47 labels come from [#4242](https://github.com/DenisSergeevitch/whales2human/pull/4242). Its [four-buoy nominations](../buoy-order/plan.md#fixed-sample-and-inputs) use the upper sensor at each buoy. [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4242#issuecomment-8132263052) investigated a suspect channel shared by a whole file. [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/4285) removed a receiver before detection. Our within-buoy check leaves the nominated times fixed and tests for local pulses on side sensors. [#4230](https://github.com/DenisSergeevitch/whales2human/pull/4230) by @alitsvin compares the choice of track segments at equal coverage. Here the coverage difference itself is a failed prediction.
+
+We used all four checked parent files now present in [buoy-order](../buoy-order/README.md). The [first local plan](https://github.com/astandrik/whales2human/blob/81a0716ccb8a2e3444861876d170b1f49d7c2361/experiments/layered-clock/plan.md) was retained. The [microphone](https://github.com/astandrik/whales2human/blob/51a581ce08dd3cd9be942cc388c47dcbdb4855e8/experiments/layered-clock/wave-plan.md) and [other 111 cases](https://github.com/astandrik/whales2human/blob/7f3aafe3c54719777f70e643e1f68a1e833df09e/experiments/layered-clock/outside-plan.md) checks were later questions. None of these links establishes public preregistration.
 
 ## What the literature changed
 

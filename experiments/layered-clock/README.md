@@ -2,11 +2,19 @@
 
 [Study](../../theories/current/layered-clock.md) · [Mathematics](proof.md) · [Data and credit](sources.md) · [First plan](plan.md) · [Expected outputs](expected/)
 
-Local study by @astandrik with OpenAI Codex. Exploratory, no independent human review. Counterexamples, controls and known failures are part of the result. This checks whether one pulse could have reached the source of a second pulse in time. It cannot identify an animal or predict its next action.
+T-4581 · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581) · @astandrik with OpenAI Codex · [S09 and S4581](../../SOURCES.md#s4581-four-buoy-timing-and-sensor-checks)
+
+Exploratory. All plans and outcomes were recorded locally before the draft. No independent human review of this calculation is implied. Counterexamples, controls and known failures are part of the result. This checks whether one pulse could have reached the source of a second pulse in time. It cannot identify an animal or predict its next action.
+
+### Three different checks
+
+- [Timing](expected/timing.json) leaves 44 of the original 47 exclusions under horizontal layers. The direct examples and the earlier common-order gate fix the panel.
+- [Local acoustic coverage](expected/outside.json) fails its prediction. At all eight marks the side channels support 8/47 pairs versus 46/111 others. These two groups are defined by T-4242, before applying our layer test.
+- [Angles](expected/angles.json) leave five examples worth checking after intersecting timing with local detections. [None](expected/intersection.json) survives the combined errors plus every one-buoy omission. Do not remove unconfirmed clicks from the activity history.
 
 ## Try the rule offline
 
-From the repository root with Python 3.12, no packages or audio required.
+Use Python 3.12 from the repository root. No third-party packages or audio are required.
 
 ```sh
 D=experiments/layered-clock
@@ -22,7 +30,7 @@ To use your own one-pair JSON pass its path to `quick.py`. Supply four `stations
 
 Use the same versions as the local replay, CPython 3.12.14, NumPy 2.3.5, SciPy 1.16.3 and h5py 3.14.0. A fresh external directory prevents private observations entering Git. The two stages below share that cache. The first needs no pressure recordings. For the full run allow roughly 3 GB free plus the Python environment. The archive serves byte ranges, and network time can dominate. No credentials are needed. No location or time for a particular animal is printed.
 
-Use the four checked files from [T-4242](https://github.com/weals-theater/whales2human/tree/75e5dfc90d81b6072dec8237254e36bd0c89689a/experiments/buoy-order). The original track selection in this checkout is pinned by [inputs.sha256](inputs.sha256). Read the parent code before running it. The parent below is the exact revision tested. Run these commands in the same shell from a repository clone.
+This checkout includes [T-4242](../buoy-order/README.md). The driver checks its four required files against [the tested revision](https://github.com/weals-theater/whales2human/tree/75e5dfc90d81b6072dec8237254e36bd0c89689a/experiments/buoy-order) and the original track selection against [inputs.sha256](inputs.sha256). Run these commands from the repository root in the same shell. Keep the temporary folder outside the repository.
 
 ```sh
 set -eu
@@ -31,9 +39,7 @@ W=$(mktemp -d)
 python3.12 -m venv "$W/venv"
 PY="$W/venv/bin/python"
 "$PY" -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.16.3 h5py==3.14.0
-git fetch --no-tags --no-write-fetch-head https://github.com/DenisSergeevitch/whales2human.git refs/pull/4242/head
-git archive 75e5dfc90d81b6072dec8237254e36bd0c89689a experiments/buoy-order | tar -xf - -C "$W"
-PARENT="$W/experiments/buoy-order"
+PARENT="$PWD/experiments/buoy-order"
 "$PY" -IB -m unittest discover -s "$D" -p 'test_*.py'
 "$PY" -IB "$D/replay.py" "$PARENT" "$W/cache" "$W/first" --timing-only --fetch
 ```
