@@ -101,6 +101,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms.md). Resolve the two empty groups and obtain independent field keys before comparing archives.
 
+[T-3872 · First loss of a planted triple](interval-loss.md) · 280 of 281 primary misses lacked at least one peak within tolerance. With a rival present, 60/290 and 52/290 trials on channels 4 and 5 produced unique wrong assignments. Repeat with off-axis pulse shapes and independently timed arrivals across other installations. @eugeneasib · [#3872](https://github.com/DenisSergeevitch/whales2human/pull/3872) Review update. On five S06 backgrounds at power factor 80 without a rival, reducing peak distance from 960 to 96 samples cut missing triples from 280 to 51 of 580. Unique correct triples rose from 299 to 524. This is a post hoc diagnostic. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3872#issuecomment-8122845098).
+
 [T-3564 · Moderate masking fell short of the observed duration gap](noise-shortening.md). Repeat with measured field noise and blind annotation of whole trains.
 
 [T-3585 · Counting isolated sounds before hunting trains can change the sign](isolated-start.md). Test isolated sounds with independently resolved tracks and orientation.
