@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) · No discovery changed. T-3860 · [Matching intervening calls](theories/failed/common-history.md) reversed a fragile ranking.
+
 2026-12-28 · @lemonleks · [#4270](https://github.com/DenisSergeevitch/whales2human/pull/4270) · No discovery changed and the progress bar is unchanged. [Faint whales that click slowly are lost sooner](tools/whale-minutes.md#how-faint-may-a-whale-be) by the tracker behind the tables of T-2986. Five pages that may hang on it are named there, none is counted again yet, [coda makers](discoveries/coda-makers.md) among them.
 
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
@@ -172,6 +174,8 @@
 2026-12-27 · @alitsvin · [#3846](https://github.com/DenisSergeevitch/whales2human/pull/3846) · No discovery changed. [T-3588 · Competing delays](experiments/id-buoycontest/README.md) exceeded the missing-mark error ceiling on each date. Labels were derived with all receivers. [Reciprocal check](experiments/id-buoycontest/dual.md) failed the additional missing-row control.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3588](https://github.com/DenisSergeevitch/whales2human/pull/3588) · No discovery changed. [T-3588](experiments/bearing-neighbors/README.md) No overlap with the 39 slow-click series. Model ambiguity is not an estimate of true animal separation.
+
+2026-12-27 · @eugeneasib · [#3861](https://github.com/DenisSergeevitch/whales2human/pull/3861) · No discovery changed. T-3861 · [Range at the first mark](theories/current/click-range.md) · One 255b/c deployment contributes all seven bins. The floor depends on track reconstruction and speed bounds, with no direct measure of hearing. No progress check changed. Review update. The seven minute bounds guarantee all 273 primary passes before any click timing is used. With 500 m range uncertainty, 236/273 starts retain the four-kilometre floor. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3861#issuecomment-8122506522).
 
 2026-12-27 @TeaOwl [#3666](https://github.com/DenisSergeevitch/whales2human/pull/3666) No discovery changed. [Pacific order](experiments/pacific-order/) checks the same five minutes.
 
@@ -6852,4 +6856,3 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @lebedevilya with an AI agent · [#3843](https://github.com/DenisSergeevitch/whales2human/pull/3843) · No discovery changed and the progress bar is unchanged. [Correction of T-3183](theories/current/near-collision-cross-ocean.md#correction-27-december-2026): the all-dates Dominica excess is no stronger evidence. It falls from +1.743 to +0.530 points with one row per coda, as @alitsvin showed in [T-3187](theories/current/id-coincide.md) with the [list](tools/coda-pairs.md) of @lemonleks. The rows called "2005–2012" also hold 2015 and 2016. Counted by year, the small excess within one unit and whale label stands in both periods, but in 2014–2016 it rests on rows without a whale's name and is not shown for named whales. Over all dates named whales have it (p .006), but by one whale: without 5562 p is .113, found by @crimeacs in [#3843](https://github.com/DenisSergeevitch/whales2human/pull/3843). Codas marked twice would look the same.
 
 2026-12-27 · @hey-dmitri · [#3851](https://github.com/DenisSergeevitch/whales2human/pull/3851) · No discovery changed. [T-3851](theories/failed/group-pace-agreement.md) tests five conditional group pace forecasts using T-2986 tracks. Three-way support too small (28 cases); neither of two live-peer surprises beats context or time-decoy on 284 cases across 97 dates. No direct hearing/causal evidence, all dates spent. Independent [recount](experiments/group-pace-agreement/check.txt) passes; no progress check changed.
-
