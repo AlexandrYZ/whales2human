@@ -232,6 +232,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit/README.md) · [Plan](ipi-bandlimit/plan.md) · [Output](ipi-bandlimit/result.txt). At 16 kHz, 33/64 own and 13/28 rival pairs matched versus 37/64 and 17/28 in the wider band. The narrowband advantage changes sign when dropping a block.
 
 
+[T-4303 · Search after a feeding mark](../theories/failed/search-layer.md) · [Plan](search-layer/plan.md) · [Replay](../theories/failed/search-layer.md#replay) · [Independent count](search-layer/check.txt). Using S148M, reproduce 135 and 169 forecasts and the effect of adding both tags’ earlier feeding depths.
+
 [T-3590 · A common prey layer improves prediction between independent simulated hunters](prey-layer-control/README.md) · [Plan](prey-layer-control/plan.md) · [Output](prey-layer-control/result.txt). With no response planted, the common layer gave 1.484 s and 2.228 m gains. Exact layer adjustment gave −0.002 s and −0.002 m. Noisy adjustment left 0.563 s and 0.843 m.
 
 
@@ -399,6 +401,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
+[T-4290 · Listener gain intervals](listener-gain-coverage/README.md) · [Plan](listener-gain-coverage/plan.md) · [Result](../theories/failed/listener-gain-coverage.md). Enumerate the complete synthetic panel law and verify coverage from binary labels.
+
 [T-3362 · Random second review for unresolved encounter signs](listener-random-audit/README.md) · [Frozen plan](listener-random-audit/plan.md). Exact synthetic replay. At 75% sign-independent coverage, expect 83.29% power with up to ten reviews versus 10.01% without.
 
 [T-3343 · Listener sign test under incomplete coverage](listener-sign-coverage/README.md) · [Frozen plan](listener-sign-coverage/plan.md). Exact synthetic replay. Expect 39 recruits for the one-encounter deletion rule at 75% scoreability and a 75% positive-sign alternative.
@@ -461,6 +465,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 [T-3415 · Time-matched BLE directions and delays](ble-bin-geometry/README.md) · [Plan](ble-bin-geometry/plan.md). None of 120 choices of ten-second intervals fit a shared height difference within 14 m. Minimum excess is 144.82 m beyond the 15 m timing allowance.
 
 [T-3274 · Male slow clicks, question guide](../theories/current/slow-click-summary.md#new-calculation-the-20-seconds-after-the-second-slow-click) · [Plan](slow-click-guide/plan.md). It reads only committed tables, those of T-2038 in `slow-listeners/`, two of T-1439 and, for `supply.py` alone, those of T-2986 in `whale-minutes/`. `power.py` takes over a minute, the other seven together well under one. `python3 -I experiments/slow-click-guide/rate.py` is the planned score. Expect `E -0.106 [-0.202, -0.007] ... 1047 cases, 54 weeks` and the lines of [rate.txt](slow-click-guide/rate.txt). `check.py` (standard library) should print `E -0.1067`. `after.py`, `seeds.py`, `review.py`, `chance.py`, `power.py` and `supply.py` hold checks made after the score. `review.py` should print `E -0.038 [-0.126, +0.043]` against the earlier baseline, `chance.py` the lines of [chance.txt](slow-click-guide/chance.txt): both baselines by season with exact chance, bouts moved to other recordings, and the width of the range by the number of cases. `power.py` prints [power.txt](slow-click-guide/power.txt), how often a next test would decide by its size, and `supply.py` [supply.txt](slow-click-guide/supply.txt), 94 pairs of a slow-click beginning and another whale on 29 other deployments.
+
+[T-3274 · Background carried with a slow click](slow-probes/README.md) · [Plan](slow-probes/plan.md) · [Losses](slow-probes/result.txt) · [Independent replay](slow-probes/replay.txt). Recount the two AEON clips offline with `python3 -I experiments/slow-probes/check.py experiments/slow-probes/hits.txt`. The background interaction was +24.12 and +4.45 points, missing the five-point target on one date.
 
 [T-3946 · Choosing a baseline for hunting clicks](quiet-baseline/README.md) · [Plan](quiet-baseline/plan.md) · [Result](../theories/current/quiet-baseline.md). Run `python3 -I experiments/quiet-baseline/run.py` with NumPy. The test uses 906 cases across 53 weeks. Expect 5.78% less control error against no adjustment.
 
@@ -1440,6 +1446,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 **T-3879 · Whole-minute matching at Blake** · @eugeneasib · [#3879](https://github.com/DenisSergeevitch/whales2human/pull/3879) · Both rules correctly assigned 173/176 shared decisions across eight dates. Removing partners gave 28 substitutions independently and seven jointly. The comparison passed every single-date omission. The joint rule lost four correct neighbouring links during deletion trials. [Report and replay](minute-matching/README.md) · [Plan](minute-matching/plan.md) · [Output](minute-matching/result.txt). Review update. Counting lost neighbours as well as substitutes gives 28 versus 11 errors on 176 removal trials. Requiring no extra neighbour loss fails (0 versus 4).
 
+
+[T-4008 · Pitch selection audit](../theories/failed/pitch-reselection.md) · [Plan](pitch-reselection/plan.md) · [Replay](pitch-reselection/README.md). Insert a wave in continuous pitch and repeat selection. Compare the 292 disjoint forecasts with overlapping marks.
 
 [T-3797 · Signed pitch at the third click](../theories/failed/pitch-clock.md) · [Replay and sources](pitch-clock/README.md) · [Plan](pitch-clock/plan.md). Compare a cycle fitted before a call to recent movement, then add gap order. Change training and testing selection separately. Move all sensor times while keeping cases fixed.
 
@@ -3508,6 +3516,8 @@ Expect `repaired, every double mark deleted from both codas 2.41 (2.00 to 2.89) 
 
 ## T-3695 · Another receiver or a tighter clock?
 
+[Follow-up #4297](depth-followup/README.md) gives [exact bounds](depth-followup/bounds.txt) and a [seven-tag recount](depth-followup/recount.txt). Run `python3 -I experiments/depth-followup/bounds.py` offline. See the [replay steps](depth-followup/README.md#replay) for S06 pressure ranges.
+
 [Report](../theories/current/arrival-budget.md) · [Plan](arrival-budget/plan.md) · [Expected output](arrival-budget/result.txt). Python 3.12 with NumPy 2.3.5. Uses the corrected T-1653 summary in this repository. Expect 2,337 vs 2,336 detections per 4,096 simulations at 512 days and half risk. The separate recount also gives 507 vs 506 unshared passes.
 
 ```sh
@@ -4694,6 +4704,10 @@ Expect `mean_pk1` vs `tempo` `−0.0851` (`p = .290`, 19 dates), `mismatchpct` v
 [Report](../theories/failed/watkins-paired-starts.md) · [Replay](watkins-paired-starts/README.md) · [#2880](https://github.com/DenisSergeevitch/whales2human/pull/2880) · @eugeneasib
 
 Cross-pair support and pair 3–4 each matched 39/60 at 50 ms, with 40/360 shifted matches each. A simple union gave 44/60 and 56/360.
+
+## T-4302 · Which marked trains survive the Watkins timing tie?
+
+[Report](../theories/failed/watkins-onset-credit.md) · [Plan](watkins-onset-credit/plan.md) · [Replay and SQL recount](watkins-onset-credit/README.md) · [#4302](https://github.com/DenisSergeevitch/whales2human/pull/4302) · @ormeilu
 
 ## T-2471 · Interior coda deceleration vs. terminal step across 5 cohorts
 
@@ -8126,6 +8140,16 @@ stereo frames. The spectral check recovers the control in clip 1260.
 
 ```sh
 python3 -I experiments/listener_sensitivity.py
+```
+
+## Seven-date screens together
+
+[Result and limits](seven-date-screen.md). Of 43 screens reported by
+21 December 2026 on the seven development dates, 11 won on at least five,
+against 9.74 from coin flips. Inconclusive. Needs no whale data.
+
+```sh
+python -I experiments/seven_date_screen.py
 ```
 
 ## Listener depth
@@ -26407,6 +26431,10 @@ Expect 75/75 covered, .111198 context and .112638 with A. Without
 the dispute filter expect 76/76 covered, .110689 and .112360.
 
 ## Sustained roll
+
+[Paired roll reference audit](bank-zero/README.md) · [Plan](bank-zero/plan.md).
+The two paired T-525 outcomes survive every constant zero that preserves
+the opening gate. A reference from earlier shallow pauses excludes both.
 
 [T-525 evidence](../theories/current/side-roll.md) · [Plan](side-roll-plan.md) · [Scorer](side_roll.py)
 
@@ -52777,6 +52805,27 @@ python -I experiments/known-stop/recount.py "$D"
 Expect 24 links, 12 early vs 5527/693 and 1 late vs 16319/19320.
 Deep late ends give 0 vs 43/28 with A's other durations. No manual classification.
 
+## Prior movement before two stops
+
+[T-1799 follow-up](between-climbs/README.md) · [Initial plan](between-climbs/plan.md) · [Pressure check after inspecting labels](between-climbs/checks.md).
+Set D to a directory outside Git with the four [pinned S429C ranges](hunt-design/pins.tsv)
+for sw14_119, sw15_061, sw15_078 and sw15_091 named datekey.txt
+and the [S06 v2](../SOURCES.md#s06-depth-and-posture) files sw15_061bprh10.mat
+and sw15_061cprh10.mat. The last two commands only need the 061 inputs.
+Use Python 3.11+ with NumPy and SciPy.
+
+```sh
+python3 -I experiments/between-climbs/audit.py "$D"
+python3 -I experiments/between-climbs/audit.py "$D" --checks
+python3 -I experiments/between-climbs/pressure.py "$D"
+python3 -I experiments/between-climbs/recount.py "$D"
+```
+
+Seven published pairs match the lags. Discard the pressure-only phase labels for onset.
+On 2 March the [direct pressure check](between-climbs/pressure.txt) and
+[recount](between-climbs/recount.txt) give B starts 34–38 and 96–100 s before
+A's last usual mark, with 10.72 and 58.25 m gained by the original screen.
+
 ## Stop schedules
 
 [T-1328 audit](stop-schedules/README.md) · [Plan and versions](stop-schedules/plan.md) · [Shuffles and all links](stop-schedules/output.txt) · [Exact check](stop-schedules/exact.txt).
@@ -54972,6 +55021,10 @@ in microseconds, two counts, target and two directional ceilings
 followed by their minimum. Expect primary minima 114 and 74 at
 500 microseconds. The extra runs lines give the two directional
 ceilings and their minimum at 2,000 microseconds (183 and 135).
+
+## Wait for a buzz during regular clicking
+
+[T-4291](buzz-wait/README.md) · [Plan](buzz-wait/plan.md) · [Result](../theories/current/buzz-wait.md). Compare 30 s restricted waits on Norwegian tag pairs and check a single clock shift per device.
 
 ## Buzz after buzz
 
