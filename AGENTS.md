@@ -23,8 +23,6 @@ For a research PR, put a short plan in the first commit or draft. Preserve that 
 
 Check the [recordings behind each source](SOURCES.md#which-recordings-overlap) before reserving a test set. Name the dates or encounters in each split, including other tags, excerpts and reannotations of the same event. Explain how you will handle partial dates and uncertain overlap. A new filename or annotation team alone cannot establish independence.
 
-**Enough data or no test.** Score a test of a listener's response only if the calculation in [What could this study detect?](.agents/skills/autoresearch/references/commands/classic.md#what-could-this-study-detect) finds the smallest useful effect in at least 80% of tries. Otherwise leave the outcomes unopened and name the data that is missing.
-
 If you have already seen the outcomes, say **exploratory**. Record changed thresholds and failed versions. Retesting a rule chosen from the same examples is a reproduction or a sensitivity analysis. Confirmation needs independent encounters.
 
 ## Evidence we can review

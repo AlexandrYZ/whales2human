@@ -22,8 +22,18 @@ TABLE, GRADES, KINDS = (ROOT / 'tools' / x for x in ('source-wear.csv', 'source-
 def git(*a):
     return subprocess.run(['git', '-C', str(ROOT), *a], capture_output=True, text=True, check=True).stdout
 
+def entries(text):
+    """Source ID in capitals -> title, for every entry of the ledger."""
+    return {m[1].upper(): m[2] for m in re.finditer(r'^## (S-?[A-Za-z0-9][\w-]*)(?:[ \t]+(.*))?$', text, re.M)}
+
+def resolve(anchor, ids):
+    """The longest ledger ID that a link anchor starts with, whole words only: s-azores-echo-surface -> S-AZORES-ECHO."""
+    w = anchor.upper().split('-')
+    return next((x for n in range(len(w), 0, -1) if (x := '-'.join(w[:n])) in ids), None)
+
 def use_log(text):
-    """Pull request number -> source IDs its use-log rows name."""
+    """Pull request number -> source IDs its use-log rows link or put in square brackets. Full IDs, checked against the ledger."""
+    ids = entries(text)
     log = text[text.find('\n## Use log') + 1:]; log = log[:log.find('\n## ', 10)]; rows = {}
     for l in log.split('\n'):
         c = re.split(r'(?<!\\)\|', l)
@@ -31,8 +41,8 @@ def use_log(text):
         m = re.search(r'/pull/(\d+)', c[2]) or re.search(r'#(\d+)', c[2])
         if not m: continue
         s = rows.setdefault(int(m[1]), set())
-        s |= {x.upper() for x in re.findall(r'\]\((?:SOURCES\.md)?#(s[\w-]+?)[-)]', l.lower())}
-        s |= {x.upper() for x in re.findall(r'\[(S[\w-]*\d\w*|S-\w+)\]', l)}
+        s |= {resolve(x, ids) for x in re.findall(r'\]\((?:SOURCES\.md)?#([\w-]+)\)', l, re.I)} - {None}
+        s |= {x.upper() for x in re.findall(r'\[(S[\w-]+)\]', l)} & set(ids)
     return rows
 
 def kinds():
@@ -99,9 +109,9 @@ def main():
     if o.rebuild: return rebuild(o.rebuild)
     if o.count: return count()
     text = (ROOT / 'SOURCES.md').read_text(encoding='utf-8'); used = collections.Counter(s for v in use_log(text).values() for s in v)
-    name = {m[1].upper(): m[2] for m in re.finditer(r'^## (S-?[A-Z0-9][\w-]*)\s+(.*)$', text, re.M)}
+    name = entries(text)
     if o.list:
-        for s in sorted((s for s in name if used[s]), key=lambda s: (used[s], s))[:o.list]: print(f'{used[s]:5d}  {s:10s} {name[s][:80]}')
+        for s in sorted((s for s in name if used[s]), key=lambda s: (used[s], s))[:o.list]: print(f'{used[s]:5d}  {s:10s} {(name[s] or "")[:80]}')
         return 0
     ids = []
     for w in o.what:
@@ -109,7 +119,7 @@ def main():
     ids = [s for s in dict.fromkeys(ids) if s in name]
     if not ids: print('no source ID of SOURCES.md found', file=sys.stderr); return 2
     kind = {r['source']: r['reader_1'] + r['reader_2'] for r in csv.DictReader(KINDS.open())}; word = {'RR': 'recording', 'NN': 'other', '': 'not sorted'}
-    for s in sorted(ids, key=lambda s: used[s]): print(f'{used[s]:5d} earlier uses  {word.get(kind.get(s, ""), "unclear"):10s}  {s:10s} {name.get(s, "")[:70]}')
+    for s in sorted(ids, key=lambda s: used[s]): print(f'{used[s]:5d} earlier uses  {word.get(kind.get(s, ""), "unclear"):10s}  {s:10s} {(name.get(s) or "")[:70]}')
     return 0
 
 if __name__ == '__main__': sys.exit(main())
