@@ -24,3 +24,13 @@ score('First reading: both readers say humpback', lambda c: c['reader_A'] == c['
 score('Strict reading: a sound that sea lion barking does not explain', lambda c: c['strict_C'] == c['strict_D'] == 'H' and c['blue_whale_sweep'] == '0')
 q = [c for c in clips if c['live_rule'] == '1']; grp = {(d['station'], d['day']): d['group'] for d in days}
 q = [c for c in q if grp[c['station'], c['day']] == 'silent']; print('Clips of silent days flagged by the live rule', len(q), '| trains only', sum('T' in (c['strict_C'], c['strict_D']) or c['blue_whale_sweep'] == '1' for c in q))
+# Third part: known sea lions and seals
+ref = list(csv.DictReader(open(H/'references.csv'))); print('Known sounds: live humpback rule fires on')
+for g in ('pinniped', 'quiet', 'humpback'):
+    x = [int(r['live_rule']) for r in ref if r['group'] == g]; print(f'  {g:9s} {sum(x):3d} of {len(x)} = {sum(x)/len(x):.1%}')
+for g, w in (('pinniped', 'S'), ('humpback', 'W')):
+    x = [r for r in ref if r['group'] == g and r['reader_E']]; print(f'  held out {g}: ' + ', '.join(f"reader {k} right on {sum(r['reader_'+k] == w for r in x)} of {len(x)}" for k in 'EF'))
+sil = [c for c in clips if grp[c['station'], c['day']] == 'silent' and c['reader_E']]
+key = lambda c: (c['station'], c['day']); strict = {key(c) for c in sil if c['strict_C'] == c['strict_D'] == 'H' and c['blue_whale_sweep'] == '0'}
+S = {key(c) for c in sil if c['reader_E'] == c['reader_F'] == 'S'}; Wh = {key(c) for c in sil if c['reader_E'] == c['reader_F'] == 'W'}; tr = {key(c) for c in sil} - strict
+print(f'Train days {len(tr)}: sea lion or seal {len(tr & S)}, humpback {len(tr & Wh)}. All silent days with a humpback: {len(Wh)} of 379')

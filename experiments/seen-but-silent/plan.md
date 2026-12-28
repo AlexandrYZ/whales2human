@@ -47,3 +47,12 @@ All three: **the table misses calls that are in the sound.** Upper end of 1 belo
 Every clip with two yes votes goes, shuffled again, to two more fresh readers, 0 to 2,000 Hz, one class each. **H**: holds something a barking sea lion does not make, notes of 0.7 s or longer with a smooth pitch course, or a phrase of at least two clearly different kinds of note. **T**: only trains of short like notes (under 0.6 s), bark or whale, cannot tell. **N**: neither. A day counts when both say H on the same clip. The same three marks apply. If mark 1 fails, the verdict is undecided whatever the first reading says. This can only lower the count.
 
 One rule came after the votes: both readers named two clips where H rested only on a sweep below 100 Hz, a blue whale. They count as T.
+
+## Third part: known sea lions
+
+*Written on 28 December 2026 before any sound of CI02 was read; put here with the result.* SanctSound publishes "pinnipeds" for station CI02 (Channel Islands): stretches with start and end, logged by analysts of Scripps, sea lions and seals together.
+
+- **Pinniped:** 240 pieces of 30 s inside stretches of 5 min or longer, on days without humpback in the table, at most 6 a day. **Quiet:** 240 pieces of CI02, same months, no humpback, 6 h or more from any stretch. **Humpback:** 240 pieces of November to February days the table calls heard, half CI02, half MB01 and MB02. Seed 0.
+- **Detector mark:** the live rule fires at least 3 times as often on pinniped as on quiet, and the difference has a lower end above 0 (days drawn).
+- **Reader mark:** clips with score 0.90 or more. Half the days serve as labelled examples. The other half is mixed blind with all clips of silent days that had two yes votes and 40 clear humpback clips of heard days. Two fresh readers say S (sea lion or seal), W (humpback) or "?". Valid only if both get 85% of the held-out pinniped and 85% of the held-out humpback clips right, "?" counting as wrong. "The trains are sea lions" passes if both say S on at least 80% of the 71 train days, lower end at least 65%.
+- **Numbers mark:** a tree classifier on the detector's own spectral numbers, days left out, counts only from 85% balanced accuracy.
