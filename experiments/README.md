@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-4503 · Pacific local composition and directional order](pacific-local-order/README.md) · [#4503](https://github.com/DenisSergeevitch/whales2human/pull/4503) · [Frozen plan](pacific-local-order/plan.md) · [Results](pacific-local-order/result.json) · [Independent check](pacific-local-order/check.json) · [Conditional clock guard](pacific-local-order/guard.json). A: 7,401 steps/58 dates, 10.304 pp session excess falls to 2.172 pp with 30s mixture; B: 5,409 cases/51 dates/7 held years, symmetric loss 2.985962 vs directed 2.995335; conditional clock guard 3,874 cases, 0/7 years favor direction. Both frozen gates fail; no biological or discovery claim.
+
 [T-4022 · Short-to-long coda fragments](short-long-motifs/README.md) · [#4022](https://github.com/DenisSergeevitch/whales2human/pull/4022) · [Frozen plan](short-long-motifs/plan.md) · [Results](short-long-motifs/result.json) · [Independent replay](short-long-motifs/check.py). 779 unseen-position predictions, ordered 1.65711 bits/gap vs 1.31702 even pace; failed joint gate. 4,674 independent model predictions verified.
 
 [T-3922 · A Gulf tag recorded a played coda](../theories/current/gulf-playback.md) · [Plan](gulf-playback/plan.md) · [Replay](gulf-playback/README.md). Includes two tests of crossing-time feasibility, source pages and synthetic boundaries.
@@ -66344,4 +66346,40 @@ python3 -I experiments/s299r-rc-click-count-vs-depth/check.py --data-dir "$D" --
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.3151`, `p_day = 0.00049`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4086 · Mean listed click rate vs. active clicking duration per >120 s segment in S429C
+
+[Result](../theories/failed/s429c-segment-click-rate-vs-duration.md) · [plan](s429c-segment-click-rate-vs-duration/plan.md) · [scorer](s429c-segment-click-rate-vs-duration/score.py) · [independent stdlib check](s429c-segment-click-rate-vs-duration/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-segment-click-rate-vs-duration/score.py --self-test
+python3 -I experiments/s429c-segment-click-rate-vs-duration/score.py --data-dir "$D" --json-out "$D/t4086.json"
+python3 -I experiments/s429c-segment-click-rate-vs-duration/check.py --data-dir "$D" --score-json "$D/t4086.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0618`, `p = 0.1906`), and `CHECK_PASS max_diff=2.082e-17`.
+
+### T-4087 · Permutation-referenced lag-1 autocorrelation of deepest listed click depth per segment in S429C
+
+[Result](../theories/current/s429c-segment-max-depth-lag1-perm.md) · [plan](s429c-segment-max-depth-lag1-perm/plan.md) · [scorer](s429c-segment-max-depth-lag1-perm/score.py) · [independent stdlib check](s429c-segment-max-depth-lag1-perm/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-segment-max-depth-lag1-perm/score.py --self-test
+python3 -I experiments/s429c-segment-max-depth-lag1-perm/score.py --data-dir "$D" --json-out "$D/t4087.json"
+python3 -I experiments/s429c-segment-max-depth-lag1-perm/check.py --data-dir "$D" --score-json "$D/t4087.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.3650`, `p = 0.0005`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4088 · Post-peak vs. pre-peak listed click count per deep >120 s segment in S429C
+
+[Result](../theories/failed/s429c-ascent-vs-descent-click-count.md) · [plan](s429c-ascent-vs-descent-click-count/plan.md) · [scorer](s429c-ascent-vs-descent-click-count/score.py) · [independent stdlib check](s429c-ascent-vs-descent-click-count/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-ascent-vs-descent-click-count/score.py --self-test
+python3 -I experiments/s429c-ascent-vs-descent-click-count/score.py --data-dir "$D" --json-out "$D/t4088.json"
+python3 -I experiments/s429c-ascent-vs-descent-click-count/check.py --data-dir "$D" --score-json "$D/t4088.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.2544`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
