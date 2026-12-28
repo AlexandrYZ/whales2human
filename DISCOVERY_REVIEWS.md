@@ -21,6 +21,8 @@
 
 2026-12-28 · @loglapa with Codex · [#4261](https://github.com/DenisSergeevitch/whales2human/pull/4261) · No discovery changed. [T-3839 · Rotation audit](theories/failed/paired-buzz-clustering.md#which-rotated-histories-are-possible) limits interpretation of the shift control. With both timing summaries fixed, shared minutes force adjacency in all 815 windows. Dropping lag permits 112 changes at once but still excludes every complete cyclic draw. The held-date forecast still failed.
 
+2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
