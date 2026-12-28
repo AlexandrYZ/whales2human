@@ -143,7 +143,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation.md). Measure clock and directional errors on one continuous track before choosing between lengths.
 
-[T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history.md). Bound the same forecast under coherent alternative role maps.
+[T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history.md). A [whole-conversation reassignment](../../experiments/bout-links/README.md) keeps the 2 March gain positive and the eight-date mean negative. Verify companion continuity independently.
 
 [T-3537 · Two days of joint BLE recording yield no nearby AIS track](ble-ais-overlap.md). Seek offshore tracking that actually covers the joint minutes before holding out a new passage.
 
