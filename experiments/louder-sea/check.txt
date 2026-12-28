@@ -27,3 +27,4 @@ Real whales for one from the copies with 6 and 12 dB less, buzzes in an hour, sa
    the same minutes, whatever the depth: 0.99 (0.69 to 1.65), real 231 in 169 h, copies 77 in 76 h
    without copies to which a recording with quick clicks was added: 0.91 (0.66 to 1.46), real 311 in 343 h, copies 82 in 79 h
    all rows of the rule, whatever the readers say: 1.29 (1.03 to 1.77), real 753 in 343 h, copies 167 in 98 h
+   only minutes of 21 to 27 dB: 1.04 (0.77 to 1.58), real 208 in 76 h, copies 56 in 22 h

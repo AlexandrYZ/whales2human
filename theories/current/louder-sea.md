@@ -41,8 +41,9 @@ That was the question of the plan. Whales that are faint for us are seldom heard
 | The same minutes, whatever the depth, *looked at later* | 0.99 (0.69 to 1.65) |
 | Without copies to which a recording with quick clicks of its own was added | 0.91 (0.66 to 1.46) |
 | All rows of our rule, whatever the readers say | 1.29 (1.03 to 1.77) |
+| Only minutes of 21 to 27 dB, where our tracker loses fewer whales that click slowly ([#4270](https://github.com/DenisSergeevitch/whales2human/pull/4270)), *looked at later* | 1.04 (0.77 to 1.58) |
 
-*The rows under the first were planned as looks without a verdict, but for the two marked ones and the dates of the copied recordings. The depth is unknown in 51% of the real minutes and in 22% of the copies. Other dates are not surely other whales.*
+*The rows under the first were planned as looks without a verdict, but for the three marked ones and the dates of the copied recordings. The depth is unknown in 51% of the real minutes and in 22% of the copies. Other dates are not surely other whales.*
 
 **What would tell against hearing alone:** a range that lies wholly beside 1 in the planned comparison, with more recordings or at another place. Two of the planned looks do, like depth and all rows of the rule, and both say that real faint whales are heard to buzz more often, not less. At like depth the range reaches to twice as often. They had no verdict in the plan, and here they get none.
 
