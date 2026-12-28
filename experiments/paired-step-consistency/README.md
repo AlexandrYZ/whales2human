@@ -74,3 +74,8 @@ Expect no differences. In [the output](result.txt) omitted pass zero
 means all passes. Own and reverse count reuse in each direction, both
 counts their intersection and union counts either. No positions or
 original rows are included.
+
+The replay now checks the 244a lost-mark period directly, from the
+earliest mark in either history through the last input for that tag
+(including the endpoint when it is the recipient). No scored row
+overlaps the affected period. The original totals are unchanged.

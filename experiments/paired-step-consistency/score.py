@@ -70,6 +70,20 @@ def panel(data, tags):
     return count, rows
 
 
+def check_coverage(rows):
+    # Of the two lost-mark periods in #3980, only 244a is in this panel.
+    from datetime import datetime
+    def tick(hm):
+        return round(datetime.fromisoformat("2019-09-02T" + hm + ":00+00:00").timestamp()*10)
+    start, stop = tick("15:51"), tick("20:15")
+    for _, receiver, endpoint, _, inputs in rows:
+        if "sw19_244a" in inputs:
+            end = inputs["sw19_244a"][0]
+            last = endpoint if receiver == "sw19_244a" else end
+            if end - 4*minute < stop and start <= last:
+                raise ValueError("Overlaps the known missing marks on 244a")
+
+
 def audit(rows, data, mark):
     # Index depth samples by which direction uses them.
     uses = set()
@@ -110,6 +124,7 @@ for label, tags, expected in [
     count, rows = panel(data, tags)
     actual = count, len(rows), sum(row[3] for row in rows)
     assert actual == expected, actual
+    check_coverage(rows)
     for omit in range(count+1):
         kept = [row for row in rows if row[0] != omit]
         for mark in (1, 0):
