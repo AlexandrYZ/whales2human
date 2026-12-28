@@ -2,7 +2,7 @@
 
 T-4483 · @alitsvin with Codex · [#4483](https://github.com/DenisSergeevitch/whales2human/pull/4483) · [Plan](plan.md) · [Results by recording](result.txt) · [Independent check](verify.txt)
 
-**One in four pairs of local roles had at least one start within 100 ms of the other role.** That fraction survived the removal of duplicate copies. How surprising it looks depends on the time scale of the comparison. The count was above the 2 s reference interval we chose in advance and inside the 1 s interval.
+**One in four pairs of local roles had at least one start within 100 ms of the other role.** That fraction survived the removal of duplicate copies. How surprising it looks depends on the time scale of the comparison. The count was above the 2 s reference interval we chose in advance and inside the 1 s interval. The one-second rotation preserves more of the observed timing, so this comparison cannot establish that activity on that scale explains the close starts.
 
 ## Which pairs?
 
@@ -28,7 +28,7 @@ The primary excess of 18.39 pairs ranged from 16.93 to 19.32 when omitting one r
 
 Following [@eugeneasib’s S19A audit in #4521](https://github.com/DenisSergeevitch/whales2human/pull/4521), we [specified](copy-plan.md) a post hoc reversal on the S01 dialogues. For each of 444 isolated links without partial or double-click warnings we kept the other copy. More complex choices stayed fixed. Both rosters omit 457 rows.
 
-The [recount](copies.txt) found 65/261 hits (24.9%), above the two-second reference of 38–57 and inside the one-second reference of 48–67. Both decisions held. But 55 role pairs disappeared and 48 entered. Among the 213 recording and role combinations present under both choices, one changed from a hit to a miss. These are local labels, so a change of recorder can change the label for the same event. The similar fractions do not validate individual assignments. This [one reversal](copies.py) cannot bound every possible choice.
+The [recount](copies.txt) found 65/261 hits (24.9%), above the two-second reference of 38–57 and inside the one-second reference of 48–67. The shorter rotation again retains more of the original timing. Both decisions held. But 55 role pairs disappeared and 48 entered. Among the 213 recording and role combinations present under both choices, one changed from a hit to a miss. These are local labels, so a change of recorder can change the label for the same event. The similar fractions do not validate individual assignments. This [one reversal](copies.py) cannot bound every possible choice.
 
 ## Why this cannot identify a trigger
 
