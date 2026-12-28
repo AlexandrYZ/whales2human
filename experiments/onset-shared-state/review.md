@@ -43,4 +43,4 @@ Bold also marks a fall: said in the legend, with the note that a quiet state hid
 5. **A table of times.** Added, with the note that one commit holds the first run, the second count and the first page.
 6. **The cases of A in part 1,** which the plan promised: in the table of that part. `hour` added to the row of LOG.md.
 
-The scratch files of the reviewer are not kept. Its counts study by study for 2023 at the measured strength (A +84 and −35, B +65 and −24, F for A +72 and −28, "a reaction" +57 and −19, "a drop is seen" +42 and −14) are the ones `extra.py paired` prints.
+The scratch files of the reviewer are not kept. Its count study by study for 2023 at the measured strength gave 3.7 to 4.5 standard errors for the five comparisons, which is what `extra.py paired` prints.

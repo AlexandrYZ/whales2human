@@ -1,6 +1,15 @@
 # T-4582 · The report of the second count
 
-28 December 2026. A second agent (Claude Code, Fable 5.2) got the [plan](plan.md), [the plan of T-4217](../onset-bench/plan.md), the tables and [the second program of T-4217](../onset-bench/recount.py). It was told not to open the first program, its tests or any output, and reports that it opened none. It wrote [`recount.py`](recount.py) and [`recount.txt`](recount.txt). What follows is its report, shortened only where it repeats those two files. The numbers it quotes are in `recount.txt`, except the two probes named at the end, which [`extra.py`](extra.py) counts again. [What the page did with it](../../tools/onset-state.md#the-second-count).
+28 December 2026. A second agent (Claude Code, Fable 5.2) got the [plan](plan.md), [the plan of T-4217](../onset-bench/plan.md), the tables and [the second program of T-4217](../onset-bench/recount.py). It was told not to open the first program, its tests or any output, and reports that it opened none. It wrote [`recount.py`](recount.py) and [`recount.txt`](recount.txt). What follows is its report in its own order, shortened and lightly reworded. Its tables of counts are left out, because `recount.txt` has them. The numbers quoted here are in `recount.txt`, except those of the two probes named at the end. [What the page did with it](../../tools/onset-state.md#the-second-count).
+
+## The expectations of the plan in its count
+
+1. Nothing moved in part 1: fails. On 2022 and 2024 E2 in `hour`, and D, E, E2, F for E, F for E2 and G in `day`. On 2023 C, E2, F for A, F for E, F for E2 and the rule of T-3274 in `day`.
+2. `minute` at ±1: comes out. A, B, C and F for A moved with more found, E and G not moved, G not too generous, D not moved at all. It ran the two cells at ±1 and not the fitted ones.
+3. `around` at ±1: half. A, B, C and F for A not moved and G moved, as expected. D and E are not moved.
+4. `quarter`: D is moved at −1 (150 of 2,000) and not at +1 (88).
+
+Not expected by the plan: G is moved and too generous in `quarter` (139 and 149 where 91 are found with the beginnings placed evenly).
 
 ## Where the plan was unclear or silent, and the reading chosen
 
@@ -22,7 +31,7 @@
 
 - **A. G against `minute` is fair by construction.** The chance of a second is a function of the same sum that G matches on, so given that sum the placed second is drawn evenly from exactly G's candidates. "G not moved, not too generous at any strength" could not fail, like F in the reference, and the plan does not say so. The cell that tells something about G is `quarter`, and there G fails at strength 1.
 - **B. `around` is not a world where nothing is there.** The onset is placed knowing the listeners' next minute. Its rates are power against a planted persistence, yet the failing rules apply to it unchanged. The reason of expectation 3 does not hold for E: both its windows lie inside the tilted window.
-- **C. `day` is one pairing looked at 2,000 times.** On the test set 288 parts, 135 of one recording, 71 of two, 44 of three. The score of E expected under the parts of one day is −0.0180. With the same recordings dealt at random into parts of the same sizes, E averaged −0.0012 with a standard deviation of 0.0072, and 12 of 2,000 were as low. The development set moves other comparisons in other directions. A second copy of a week gets nothing in a ring of two, and a third gets the bouts of the first, which defeats note 11 of the earlier plan. F gives bouts to every recording, so F compares other recipients.
+- **C. `day` is one pairing looked at 2,000 times.** On the test set 288 parts, 135 of one recording, 71 of two, 44 of three. The score of E expected under the parts of one day is −0.0180. With the same recordings dealt at random into parts of the same sizes, E averaged −0.0012 with a standard deviation of 0.0072, and 12 of 2,000 were as low: about 2.4 standard deviations, for one of several scores looked at. The development set moves other comparisons in other directions. A second copy of a week gets nothing in a ring of two, and a third gets the bouts of the first, which defeats note 11 of the earlier plan. F gives bouts to every recording, so F compares other recipients.
 - **D. `hour`, E2 moved on the test set only** (964 against 864). Not tested: same-hour donors change how many beginnings each recipient gets, and a score that leans already shifts with the weighting.
 - **E. `quarter` and `around` are fitted to the excess of the minute.** For `quarter` that gives worlds which the plan's own second measure rules out. It should be fitted to the excess of the quarter, or both shown.
 - **F. The cells of the grid that lead are stronger than the tables allow.** The measured excess holds zero on both sets, and β = ±1 in `minute` gives about twice the edge of the test range. The fitted cells should lead.
