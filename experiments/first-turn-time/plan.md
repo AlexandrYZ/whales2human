@@ -211,3 +211,14 @@ first run. Of 22 tags, sw16_134a samples at 12.5 Hz and the rest at
 mean reaches 62 samples ahead, less than 5 s. The last effort sample
 is strictly before s+10, so the s+15 bound still covers the input.
 The earlier first-coda calculation already used measured rates.
+
+### Boundary audit after the count
+
+The original rows repeated (3.59 for effort in the parent output).
+The strict cut gave 4.17 and 2.14, different from the reported
+4.14 and 2.72. Keep these results. To locate the difference, distinguish
+the published 30 s before an end from 30 s before a start, scoring
+against any qualifying coda from scoring against the nearest, and the
+two 10 s conventions from the complete sensor inputs. Reproduce
+the original reference throughout. As a diagnostic also anchor
+the guard at an end. Do not select a new main result by agreement.
