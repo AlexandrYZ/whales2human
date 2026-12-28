@@ -77,7 +77,7 @@ def increasing(y, w):
     return fit
 
 
-def ceiling(q, w, r):
+def curves(q, w, r):
     w = w / w.sum()
     # Pool ties first. Compute all losses back on the individual observations.
     levels, index = np.unique(q, return_inverse=True)
@@ -88,6 +88,12 @@ def ceiling(q, w, r):
         z = increasing(y[mask], weight[mask])
         anchored[mask] = direction * np.maximum(direction * z, 0)
     fits = [anchored, increasing(y, weight), -increasing(-y, weight)]
+    return levels, index, weight, fits
+
+
+def ceiling(q, w, r):
+    _, index, weight, fits = curves(q, w, r)
+    w = w / w.sum()
     loss = w @ (r * r)
     saved = np.array([loss - w @ ((r - z[index]) ** 2) for z in fits])
     np.testing.assert_allclose(saved, [weight @ (z * z) for z in fits], atol=1e-10, rtol=0)

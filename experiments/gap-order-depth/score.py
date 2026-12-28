@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pressure_bend import (
     BIN,
-    BLOCK,
     DAYS,
     GROUP,
     PAIRS,
@@ -28,7 +27,10 @@ from pressure_bend import depths as pressure_depths
 
 
 def records(folder):
-    tags = sensors(folder)
+    return mask_faults(sensors(folder))
+
+
+def mask_faults(tags):
     faults = ROOT / "pressure-faults/faults.csv"
     digest = hashlib.sha256(faults.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     assert digest == "2d242b05a197c5f1ded51ba5e954e2a51449c26ae0b501f3f56786501e67a9f2"
@@ -73,13 +75,29 @@ def features(times, z, t):
     return np.array(rows)
 
 
-def cases(data, tags, shift=0, strict=False, check=False, phase=0, verbose=True):
-    for day, (name, letters) in enumerate(DAYS.items()):
+def cases(
+    data,
+    tags,
+    shift=0,
+    strict=False,
+    check=False,
+    phase=0,
+    verbose=True,
+    *,
+    pairs=None,
+    stride=40,
+    issued=None,
+):
+    if pairs is None:
+        pairs = [
+            (name, letters, PAIRS[name][letters]) for name, letters in DAYS.items()
+        ]
+    for day, (name, letters, cs) in enumerate(pairs):
         pair = [name + c for c in letters]
-        offsets = [0, PAIRS[name][letters] * (S // 100) + shift * S]
+        offsets = [0, cs * (S // 100) + shift * S]
         streams = [(data[k][0] + off, *data[k][1:]) for k, off in zip(pair, offsets)]
         count = Counter()
-        for t in range(phase * S, int(min(s[0][-1] for s in streams)) + 1, BLOCK):
+        for t in range(phase * S, int(min(s[0][-1] for s in streams)) + 1, stride * S):
             stop = t + 3 * BIN
             past = [history(s, t) for s in streams]
             if None in past:
@@ -117,6 +135,8 @@ def cases(data, tags, shift=0, strict=False, check=False, phase=0, verbose=True)
                 sign = int(np.sign(caller[1, -1]))
                 caller[1, -1] = abs(caller[1, -1])
                 context = np.r_[dist[-1], h, -np.diff(dist), x[j].ravel(), caller.ravel()]
+                if issued is not None:
+                    issued[j, t // S] = sign
                 future = depths(k, tags[k], stop - off, stop + BIN - off)
                 if future is None:
                     count[f"lost{sign:+}"] += 1
