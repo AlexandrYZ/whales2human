@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4461 · Edge vs. interior interval ratio in 6-click Pacific codas (S02)](s02-6click-edge-vs-interior-ratio.md) | `P1` = `0.1840` (`U=82`, `N=1919`, `p=0.0001`); `G1` `0.2659`, `G2` `0.2460`, `G3` `0.0242`, `G4` `0.1951` | Reused `S02` catalogue; test on independent caller-identified recordings. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3937 · Net rise after a call](net-rise.md) | Net rise retained both gains on reused data. | Verify sources and arrivals on fresh paired dives. |
 | [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
