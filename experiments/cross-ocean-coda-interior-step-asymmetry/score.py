@@ -216,6 +216,55 @@ def self_test() -> None:
     print("SELF_TEST_PASS")
 
 
+
+def load_s01_single_view(data_dir: Path) -> list[tuple[str, str, str, int, list[float]]]:
+    pairs_path = Path(__file__).resolve().parents[2] / "tools" / "coda-pairs.csv"
+    dup_pairs: list[tuple[int, int]] = []
+    if pairs_path.exists():
+        with pairs_path.open("r", encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r.get("table") == "DominicaCodas":
+                    dup_pairs.append((int(r["line"]), int(r["other_line"])))
+    s01_ln: list[tuple[int, tuple[str, str, str, int, list[float]]]] = []
+    with (data_dir / "DominicaCodas.csv").open("r", encoding="utf-8-sig", errors="replace", newline="") as f:
+        for ln, r in enumerate(csv.DictReader(f), start=2):
+            dt = parse_dmy(r.get("Date", ""))
+            grp = (r.get("Unit") or "").strip() or "DOM"
+            ct = (r.get("CodaType") or "").strip()
+            try:
+                nc = int(float(r.get("nClicks", "0")))
+            except ValueError:
+                continue
+            if not dt or not ct or nc < 3:
+                continue
+            ic = get_icis(r, nc - 1)
+            if ic:
+                s01_ln.append((ln, (dt, grp, ct, nc - 1, ic)))
+    eligible = {ln for ln, _ in s01_ln}
+    adj: dict[int, set[int]] = defaultdict(set)
+    for a, b in dup_pairs:
+        if a in eligible and b in eligible:
+            adj[a].add(b)
+            adj[b].add(a)
+    seen: set[int] = set()
+    drop: set[int] = set()
+    for node in sorted(adj):
+        if node in seen:
+            continue
+        comp, q = [], [node]
+        seen.add(node)
+        while q:
+            u = q.pop()
+            comp.append(u)
+            for v in adj[u]:
+                if v not in seen:
+                    seen.add(v)
+                    q.append(v)
+        comp.sort()
+        for x in comp[1:]:
+            drop.add(x)
+    return [row for ln, row in s01_ln if ln not in drop]
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", type=Path)
@@ -249,6 +298,11 @@ def main() -> int:
         )
     )
     out["verdict"] = "SUPPORTED" if ok else "NOT_SUPPORTED"
+    s01_sv = load_s01_single_view(args.data_dir)
+    out["s01_single_view"] = {
+        spec: evaluate_table(s01_sv, spec, SEED + 200 + s_idx * 10)
+        for s_idx, spec in enumerate(["P1", "G1", "G2"])
+    }
     if args.json_out:
         args.json_out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))

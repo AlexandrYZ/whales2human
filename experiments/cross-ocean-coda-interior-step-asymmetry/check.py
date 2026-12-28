@@ -182,6 +182,52 @@ def main() -> int:
                 d = abs(ms - ref["mean_stat"])
                 md = max(md, d)
                 assert d < 1e-9, (tname, spec, ms, ref["mean_stat"])
+
+    # Verify s01_single_view (tools/coda-pairs.csv, dropping later-listed line of each pair)
+    if "s01_single_view" in scored:
+        pairs_path = Path(__file__).resolve().parents[2] / "tools" / "coda-pairs.csv"
+        dup_pairs = []
+        if pairs_path.exists():
+            with pairs_path.open("r", encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f):
+                    if r.get("table") == "DominicaCodas":
+                        dup_pairs.append((int(r["line"]), int(r["other_line"])))
+        s01_ln = []
+        with (args.data_dir / "DominicaCodas.csv").open("r", encoding="utf-8-sig", errors="replace", newline="") as f:
+            for ln, r in enumerate(csv.DictReader(f), start=2):
+                dt = parse_dmy(r.get("Date", ""))
+                grp = (r.get("Unit") or "").strip() or "DOM"
+                ct = (r.get("CodaType") or "").strip()
+                try:
+                    nc = int(float(r.get("nClicks", "0")))
+                except ValueError:
+                    continue
+                if not dt or not ct or nc < 3:
+                    continue
+                ic = get_icis(r, nc - 1)
+                if ic:
+                    s01_ln.append((ln, (dt, grp, ct, nc - 1, ic)))
+        elig = {ln for ln, _ in s01_ln}
+        adj = defaultdict(set)
+        for a, b in dup_pairs:
+            if a in elig and b in elig:
+                adj[a].add(b); adj[b].add(a)
+        seen_n, drop_n = set(), set()
+        for node in sorted(adj):
+            if node in seen_n: continue
+            comp, q = [], [node]; seen_n.add(node)
+            while q:
+                u = q.pop(); comp.append(u)
+                for v in adj[u]:
+                    if v not in seen_n: seen_n.add(v); q.append(v)
+            comp.sort()
+            for x in comp[1:]: drop_n.add(x)
+        s01_1c = [row for ln, row in s01_ln if ln not in drop_n]
+        for spec in ("P1", "G1", "G2"):
+            d, n_c, mean_v, _ = eval_table(s01_1c, spec)
+            sv_exp = scored["s01_single_view"][spec]
+            assert d == sv_exp["days"] and n_c == sv_exp["codas"], f"s01_single_view {spec} count mismatch"
+            assert abs(mean_v - sv_exp["mean_stat"]) < 1e-12, f"s01_single_view {spec} mean mismatch"
     print(f"CHECK_PASS max_diff={md:.3e}")
     return 0
 
