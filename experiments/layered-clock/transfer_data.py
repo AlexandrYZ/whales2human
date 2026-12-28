@@ -20,7 +20,7 @@ VIEW={**{k:'CD' for k in range(67,72)},**{k:'ABCD'for k in range(78,84)},
 
 
 # Absent in the HDF5 channel manifests. A missing Top cannot be replaced.
-ABSENT={(82,"D",2),(83,"B",0),(87,"D",2)}
+ABSENT={(82,"D",2),(87,"D",2)}
 
 
 def available(j,station):

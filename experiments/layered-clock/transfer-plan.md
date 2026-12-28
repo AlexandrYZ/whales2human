@@ -33,3 +33,7 @@ Predict a 25 percent RMS reduction on common accepted views **with all original 
 ## Channel inventory correction before scoring
 
 The first acquisition stopped at a missing Tetra-B stream. The manifests show Tetra-B absent at Rec-D for keys 82 and 87, and Tetra-Top absent at Rec-B for key 83. No new transfer score or waveform peak had been inspected. Keep Top plus two other sensors as written. For 82 and 87 on D both remaining side sensors must agree. Keep 83/B among the 33 scheduled comparisons as missing, with no replacement. Verify the three absences directly in the archive. Earlier data and cutoffs are unchanged.
+
+## Corrected inventory, still before transfer scores
+
+The previous paragraph misread the stream list for 83/B. The assertion of a missing Top failed before any transfer scoring. A programmatic comparison of all expected and present channel names on the remaining files showed **no missing Top anywhere**, only missing Tetra-B on 82/D and 87/D. Retain 83/B normally. This restores the original 33 opportunities. No replacement, threshold change or loss of a receiver.
