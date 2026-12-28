@@ -1,10 +1,11 @@
 # Reproduce the findings
 
-[T-4578 · Resident closing after a listed appearance](../theories/current/resident-close-newcomer.md) · [Plan](resident-close-newcomer/plan.md) · [score](resident-close-newcomer/score.py) · [recount](resident-close-newcomer/recount.py). Inconclusive: 586 pairs, equal-day excess 5.883821 m, shift p 0.4050.
+[T-4578 · Resident closing after a listed appearance](../theories/current/resident-close-newcomer.md) · [Plan](resident-close-newcomer/plan.md) · [score](resident-close-newcomer/score.py) · [recount](resident-close-newcomer/recount.py) · [post hoc](resident-close-newcomer/posthoc.py). Inconclusive: 586 pairs, equal-day excess 5.883821 m, shift p 0.4050.
 
 ```sh
 python3 -I experiments/resident-close-newcomer/score.py
 python3 -I experiments/resident-close-newcomer/recount.py
+python3 -I experiments/resident-close-newcomer/posthoc.py
 ```
 
 Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inconclusive`.

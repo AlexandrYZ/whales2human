@@ -27,7 +27,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-4578 · After a track first appears, does a resident close the distance?](resident-close-newcomer.md) · @a-sido · [#4578](https://github.com/DenisSergeevitch/whales2human/pull/4578). Inconclusive: equal-day excess +5.9 m, shift p 0.405. A 100 m approach is not excluded. The clean-beginning turning test remains unrun.
+[T-4578 · After a track first appears, does a resident close the distance?](resident-close-newcomer.md) · @a-sido · [#4578](https://github.com/DenisSergeevitch/whales2human/pull/4578). Inconclusive: equal-day excess +5.9 m, shift p 0.405. The day-mean spread is not an interval for that mean. A post-hoc redraw puts the mean interval near −22 to +38 m. The clean-beginning turning test remains unrun.
 
 [T-4078 · Short-timescale lag-1 autocorrelation of click IPI in chronological focal-labeled (`Focal == 1`; caller identity open) S19A sequences](s19a-coda-ipi-lag1-autocorr.md) · @kviz781 · [#4078](https://github.com/DenisSergeevitch/whales2human/pull/4078). `SUPPORTED` (`P1 = +0.5567`, `p_day = 0.00050`, reused `S19A` `2–9 ms` valid IPI). Next: Test lag-1 click IPI persistence on calibrated on-axis array recordings while controlling for whale orientation and dive depth.
 

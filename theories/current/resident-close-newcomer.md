@@ -1,6 +1,8 @@
 # T-4578 · After a track first appears, does a whale already followed close the distance to it?
 
-**Inconclusive.** On the published minute tables, a whale already followed closed the distance to a newly listed track by **+5.9 m** more than it closed the distance to other whales already followed in the same minutes. The planned floor was met. The shift comparison did not beat chance (p = 0.405). A 100 m extra closing is not excluded: the recorder-day means run from −154 m to +182 m. One recorder, `BLE2019-705`, went the other way (−25 m).
+**Inconclusive.** On the published minute tables, a whale already followed closed the distance to a newly listed track by **+5.9 m** more than it closed the distance to other whales already followed in the same minutes. The planned floor was met. The shift comparison did not beat chance (p = 0.405). One recorder, `BLE2019-705`, went the other way (−25 m).
+
+**Corrected after review, 28 December 2026.** The recorder-day means run from −154 m to +182 m. Those are the 2.5th and 97.5th percentiles of the 37 day means. They show how much days differ. They are not an interval for the equal-day mean. An earlier sentence read that spread as uncertainty about the mean and said a 100 m extra closing was not excluded. That reading is withdrawn. @cheack found the misreading in [review](https://github.com/DenisSergeevitch/whales2human/pull/4578#issuecomment-8162543551). A redraw of the 37 days, 20,000 times, seed `20261228`, made after the score, gives a 95% interval for the mean of **−21.9 to +37.9 m** ([posthoc-output.txt](../../experiments/resident-close-newcomer/posthoc-output.txt)). 100 m lies above that interval. The redraw does not include echo error. The planned score and the inconclusive verdict stay.
 
 Owner @a-sido, with Cursor Auto. Exploratory: these tables already served [T-4566](https://github.com/DenisSergeevitch/whales2human/pull/4566), [T-3175](../../discoveries/newcomer-course.md) and [T-1760](newcomer.md). No discovery changed and the progress bar is unchanged. The clean-beginning turning test of [T-3944](already-clicking.md) remains unrun.
 
@@ -45,6 +47,8 @@ Half the pairs closed on the new track (0.502). The largest day mean is +397 m o
 
 A second program from the plan matches the counts, the primary, the shift p and the verdict. One pair was recomputed by hand: excess −24.677358 m on `BLE2017-501`, `20180206T194331Z`.
 
+**Noted after review, 28 December 2026.** The plan's comparison-whale rule asks for an earlier whale with clicks, depth, range and bearing in minutes `m` and `m + 1`, at least 15 degrees from the resident. It names the Virginia-tick and uneven screens for the new track and the resident, not for comparison whales. `score.py` and `recount.py` also drop a comparison whale that fails those two screens. That rule was found after the score. Without it, and with every other rule unchanged, the count is 595 pairs on 37 recorder-days and 4 recorders, equal-day excess +3.789792 m, shift p 0.4320. The floor is still met and the reading stays inconclusive. The planned score of 586 pairs and +5.883821 m is unchanged.
+
 ## Limits
 
 - A listed appearance is not a proven start of clicking. [T-3944](already-clicking.md) found a faint train before about half of such beginnings at one recorder.
@@ -62,6 +66,9 @@ A distance test that can see 100 m needs either smaller echo error, or tags with
 ```sh
 python3 -I experiments/resident-close-newcomer/score.py
 python3 -I experiments/resident-close-newcomer/recount.py
+python3 -I experiments/resident-close-newcomer/posthoc.py
 ```
+
+The post-hoc command does not change the planned score or the verdict.
 
 Sound: [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire, JASCO Applied Sciences and NOAA. Minute tables: @lemonleks, [T-2986](../../tools/whale-minutes.md). No sound is published here.
