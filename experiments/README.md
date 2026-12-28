@@ -64360,4 +64360,4 @@ python3 -I experiments/s19a-turn-tempo-matching-vs-rec-shuffle/score.py --data-d
 python3 -I experiments/s19a-turn-tempo-matching-vs-rec-shuffle/check.py --data-dir "$D" --score-json "$D/t4135.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3680`, `p = 0.0007`), and `CHECK_PASS max_diff=0.000e+00`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3484`, `p = 0.0035`), and `CHECK_PASS max_diff=0.000e+00`.
