@@ -39190,6 +39190,17 @@ python3 hidden.py "$D/hidden"
 
 Expect the published directions in 30 of 30 recordings, and 94, 93 and 92% of the made-up rows found with no, one and two or more others within 30 degrees ([output](slow-per-whale/hidden.txt)). No step needs a manual decision.
 
+## Adding a hunting train
+
+[T-2803 audit](../theories/current/near-train.md) · [Plan and hashes](near-train/plan.md) · [Recorded output](near-train/output.txt). Use only 2022.parquet, 2023.parquet and 2024.parquet from the [single-click release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes) in a private DATA directory. Both commands check the release and local inputs. From the repository root with a separate private OUT directory, Python 3.14.6, DuckDB 2.0.1, NumPy 2.5.5, SciPy 1.18.1 and Numba 0.68.1 as tested, no manual labels:
+
+```sh
+python3 -I experiments/near-train/score.py DATA OUT
+python3 -I experiments/near-train/check.py DATA OUT
+```
+
+Expect 329 of 392 credits against 196 of 196, and 0/139 later target rows against 0/143. Compare [hosts.csv](near-train/hosts.csv) and [dates.csv](near-train/dates.csv) with OUT. The placement and forecast case tables stay in OUT. The independent listing and matching check must agree on every case.
+
 ## S62R seven-click ceiling
 
 [Plan](s62r-seven-ceiling-plan.md) · [scorer](s62r_seven_ceiling.py) · [separate recount](s62r_seven_ceiling_check.py) · [post hoc](s62r_seven_ceiling_posthoc.py) · [recorded output](s62r-seven-ceiling-output.md) · [second review](s62r_seven_ceiling_review2.py) ([output](s62r-seven-ceiling-review2-output.md)) · [third review](s62r_seven_ceiling_review3.py) ([output](s62r-seven-ceiling-review3-output.md)) · [result](../theories/current/seven-ceiling.md) · [S62R](../SOURCES.md#s62r-remote-codas).
