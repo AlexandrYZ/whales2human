@@ -7206,3 +7206,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4072](https://github.com/DenisSergeevitch/whales2human/pull/4072) · No discovery changed and the progress bar is unchanged. [T-4072 · Dynamic body acceleration (odba_rms) vs. start depth in reliable S299R RC trains](theories/failed/s299r-rc-odba-vs-depth.md): `NOT_SUPPORTED` (`P1` `+0.2707`, exact `p_day = 0.00098`, `12` day-clusters; stdlib `check.py` max diff `0.000e+00`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
+2026-12-27 · @kviz781 · [#4073](https://github.com/DenisSergeevitch/whales2human/pull/4073) · No discovery changed and the progress bar is unchanged. [T-4073 · Foraging buzz body acceleration (odba_rms) vs. start depth in S299R](theories/failed/s299r-buzz-odba-vs-depth.md): `NOT_SUPPORTED` (`P1` `+0.0191`, exact `p_day = 0.83008`, `12` day-clusters; stdlib `check.py` max diff `1.388e-17`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
+

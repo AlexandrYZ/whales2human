@@ -66306,3 +66306,15 @@ python3 -I experiments/s299r-rc-odba-vs-depth/check.py --data-dir "$D" --score-j
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.2707`, `p_day = 0.00098`), and `CHECK_PASS max_diff=0.000e+00`.
 
+### T-4073 · Foraging buzz body acceleration (odba_rms) vs. start depth in S299R
+
+[Result](../theories/failed/s299r-buzz-odba-vs-depth.md) · [plan](s299r-buzz-odba-vs-depth/plan.md) · [scorer](s299r-buzz-odba-vs-depth/score.py) · [independent stdlib check](s299r-buzz-odba-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-odba-vs-depth/score.py --self-test
+python3 -I experiments/s299r-buzz-odba-vs-depth/score.py --data-dir "$D" --json-out "$D/t4073.json"
+python3 -I experiments/s299r-buzz-odba-vs-depth/check.py --data-dir "$D" --score-json "$D/t4073.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0191`, `p_day = 0.83008`), and `CHECK_PASS max_diff=1.388e-17`.
+
