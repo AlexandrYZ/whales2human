@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-- [T-4113 · Partner opening interval (ICI1) vs. recipient next-turn ICI1 change in S19A](s19a-turn-ici1-change-from-partner.md) · @kviz781 · [#4113](https://github.com/DenisSergeevitch/whales2human/pull/4113) (`P1 = 0.3000`, `p = 0.0006`, `NOT_SUPPORTED`, reused `S19A`).
+- [T-4113 · Partner opening interval (ICI1) vs. recipient next-turn ICI1 change in S19A](s19a-turn-ici1-change-from-partner.md) · @kviz781 · [#4113](https://github.com/DenisSergeevitch/whales2human/pull/4113) (`P1 = 0.3276`, `p = 0.0017`, `NOT_SUPPORTED`, reused `S19A`).
