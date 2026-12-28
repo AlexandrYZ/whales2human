@@ -62,6 +62,18 @@ windows with doubtful rows and −0.000267 on a three-second grid.
 A 0.2 s sensor shift each way changed 718 and 678 movement outcomes
 on the common windows. Gains stayed negative in both checks.
 
+## How often could this threshold be met?
+
+Only 361 of 4,852 windows can change the score. In a
+[conditional calculation after review](../../experiments/paired-forecast/threshold.md),
+we kept the fitted forecasts fixed and independently redrew those
+outcomes. If the doubled odds ratio were correct, the mean gain
+would be +0.000366 and roughly 21% of trials would reach +0.001.
+With unchanged odds the mean would be −0.000376 and about 4% would
+reach that threshold. The observed miss retires this forecast.
+It leaves a doubling of the association plausible. This calculation
+does not predict power on new recordings.
+
 ## Would a smaller change have helped?
 
 **A little.** After seeing the failure we [planned](../../experiments/paired-forecast/envelope-plan.md)
