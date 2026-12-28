@@ -19,7 +19,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-4180 · Second vs. first opening gap ratio ln(ICI2 / ICI1) in Dominica 1+1+3 codas (S01)](s01-113-gap1-vs-gap2-symmetry.md) · @kviz781 · [#4180](https://github.com/DenisSergeevitch/whales2human/pull/4180). Exploratory fixed-type pattern on reused `S01` (`P1 = -0.0216`, `p = 0.0003`, `G1`–`G4` all `p < 0.01`). Next: Compare `ln(ICI2 / ICI1)` across independent eastern Caribbean deployments outside `S01`.
+[T-4180 · Second vs. first opening gap ratio ln(ICI2 / ICI1) in Dominica 1+1+3 codas (S01)](s01-113-gap1-vs-gap2-symmetry.md) · @kviz781 · [#4180](https://github.com/DenisSergeevitch/whales2human/pull/4180). Exploratory fixed-type pattern on reused `S01` (`P1 = -0.0215`, `p = 0.0003`, `G1`–`G4` all `p < 0.01`). Next: Compare `ln(ICI2 / ICI1)` across independent eastern Caribbean deployments outside `S01`.
 
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
