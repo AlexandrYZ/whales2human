@@ -7036,3 +7036,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @ormeilu · [#3692](https://github.com/DenisSergeevitch/whales2human/pull/3692) · No discovery changed. In [T-1362 · Which tag crossed first?](theories/current/left-before-click.md#did-the-later-list-belong-to-the-later-diver) both apparent reversals lose a secure first-mark order under ±5 s. These reused profiles cannot establish a listener response.
+2026-12-27 · @ormeilu · [#3700](https://github.com/DenisSergeevitch/whales2human/pull/3700) · No discovery changed. [T-3700](experiments/track-at-issue/README.md) checks when offline track assignments become available. The cutoff removed nine verified newcomer forecasts. No recipient behaviour was scored.
+

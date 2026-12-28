@@ -232,6 +232,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3234 · New regular-click sources and resident pace](adeon-new-track-directional-pace.md) has three matched encounters with no directional separation. Establish a source-resolved arrival and match controls whose pace forecasts point in different directions.
 
+[T-3700 · Tracks at forecast time](adeon-new-track-directional-pace.md#tracks-at-forecast-time) · Rebuilding from earlier detections preserved nine continuing pairs and lost nine new ones in the verified subset.
+
 [T01 · Prefix shape and surfacing](external-prefix-surfacing.md) had two dates supporting both cue classes and both outcomes. Verify arrivals and measure prior movement on additional encounters.
 
 [T-3920 · First turn under drift](turn-order.md) · With exact direction at a three-second lag, slowing allowable drift from 0.20 to 0.05 degrees per second raised certified order from 14 to 496 of 512. At the higher bound 460 allowed either order. Measure independent alignment drift and source bearing on complete segments before assigning first turns. @eugeneasib · [#3920](https://github.com/DenisSergeevitch/whales2human/pull/3920) Review update. After @crimeacs’s review we fixed finite turn bounds. At B = 3° and R = 0.20°/s the four reversible counts are 512, 512, 415 and 216. A linear program verified all 69 possible non-entry cases. The headline 460 is unchanged.
