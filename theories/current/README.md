@@ -382,6 +382,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3655 Norwegian click clock](trio-click-clock.md) finds agreement at regular train ends despite a depth mismatch. Check the direct arrival on 199c.
 
+[T-4306 · Repeated review of possible omissions](review-bounds.md) A nonmonotone score narrows a population guarantee. How large can shared errors and hidden counts get in a verified gap?
+
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
 [T-3359 · Shared hunting clicks and strokes](caller-controls.md) has nine close comparisons, even with flexible timing. New pairs need verified arrivals and stroke times during comparable searches.
@@ -456,6 +458,14 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
+
+[T-4299 · Two views of shared calls](shared-script.md) A fixed renaming costs 63 links on five reused dates. At least 23 successive shared boundaries disagree about a change. Pooling and changing maps remain open.
+
+[T-4286 · Where missing calls must fit](hidden-intervals.md) At the 195-omission limit of #4238, one outer edge must hold at least 14 consecutive missing opposite labels. Check coverage around one-label lists.
+
+[T-4283 · Arrival order and uncertain labels](delay-order.md) At 0.2 s the excess survives all tested delays, yet the label-error threshold falls from 104 to 63. Measure both errors on the same starts.
+
+[T-4281 · Shared errors when checking a gap](shared-gap-errors.md) Three possible rates and two visible levels can require six answers per window. How do joint errors compare with a single-gap calibration on independent records?
 
 [T-4278 · Can a changing delay explain why rhythms diverge?](variable-latency.md) Three observations together exclude a slowly varying response time under compulsory half adjustment. Each two still fit.
 
