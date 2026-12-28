@@ -40,6 +40,17 @@ chosen after the scan, a cutoff of 1.323 gives −0.30 points if every
 tie is settled against the first gap. The cutoff and measurement checks
 are separate.
 
+[A recount from @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/4096#issuecomment-8140108580)
+prompted a check of the 79 regular Dominica calls whose supplied
+type ends in `-NOISE` (case insensitive). They occur on 20 dates.
+Excluding them leaves 1,850 calls on 79 dates. Repeating the same
+date averages gives +14.95, −2.28 and +12.67 points in the first
+three columns. At four gaps the difference becomes +20.30 and the
+least margin over cutoffs and ties rises from +0.22 to +0.93.
+We verified this sensitivity from S01. It concerns the original
+gap values only. The timing bounds and slope tests keep the
+planned sample.
+
 ## What if the gaps get steadily longer or shorter?
 
 Following [#2957](cross-ocean-coda-linear-vs-curved-contour.md),
