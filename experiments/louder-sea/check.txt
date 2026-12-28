@@ -28,3 +28,8 @@ Real whales for one from the copies with 6 and 12 dB less, buzzes in an hour, sa
    without copies to which a recording with quick clicks was added: 0.91 (0.66 to 1.46), real 311 in 343 h, copies 82 in 79 h
    all rows of the rule, whatever the readers say: 1.29 (1.03 to 1.77), real 753 in 343 h, copies 167 in 98 h
    only minutes of 21 to 27 dB: 1.04 (0.77 to 1.58), real 208 in 76 h, copies 56 in 22 h
+   each class of loudness, no vote, under 15 dB: 0.48 (0.14 to 403.43), real 10 in 62 h, copies 5 in 15 h
+   each class of loudness, no vote, 15 to 18 dB: 1.30 (0.56 to 10.22), real 33 in 123 h, copies 7 in 34 h
+   each class of loudness, no vote, 18 to 21 dB: 0.78 (0.50 to 1.43), real 60 in 81 h, copies 25 in 27 h
+   each class of loudness, no vote, 21 to 24 dB: 1.11 (0.71 to 2.16), real 92 in 49 h, copies 25 in 15 h
+   each class of loudness, no vote, 24 to 27 dB: 0.99 (0.71 to 1.46), real 116 in 27 h, copies 31 in 7 h

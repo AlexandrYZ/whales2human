@@ -113,3 +113,5 @@ print("   the same minutes, whatever the depth:", ratio(asked & known))
 print("   without copies to which a recording with quick clicks was added:", ratio(asked & (m["quick_clicks_added"] != "yes")))
 print("   all rows of the rule, whatever the readers say:", ratio(asked, "rows"))
 print("   only minutes of 21 to 27 dB:", ratio(asked & np.isin(m["loudness"], ("21 to 24", "24 to 27"))))
+for c in CLASSES[:-1]:
+    print(f"   each class of loudness, no vote, {c.removesuffix(' dB')} dB:", ratio(asked & (m["loudness"] == c)))
