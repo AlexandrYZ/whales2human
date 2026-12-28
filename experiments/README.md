@@ -66967,3 +66967,15 @@ python3 -I experiments/s19a-coda-ipi-cv-vs-duration/check.py --data-dir "$D" --s
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0708`, `p_day = 0.26294`), and `CHECK_PASS max_diff=1.388e-17`.
 
+### T-4078 · Short-timescale lag-1 autocorrelation of click IPI in chronological single-wearer S19A sequences
+
+[Result](../theories/current/s19a-coda-ipi-lag1-autocorr.md) · [plan](s19a-coda-ipi-lag1-autocorr/plan.md) · [scorer](s19a-coda-ipi-lag1-autocorr/score.py) · [independent stdlib check](s19a-coda-ipi-lag1-autocorr/check.py). Reuses pinned `S19A.csv` and `DominicaCodas.csv` (`utf-8-sig`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s19a-coda-ipi-lag1-autocorr/score.py --self-test
+python3 -I experiments/s19a-coda-ipi-lag1-autocorr/score.py --data-dir "$D" --json-out "$D/t4078.json"
+python3 -I experiments/s19a-coda-ipi-lag1-autocorr/check.py --data-dir "$D" --score-json "$D/t4078.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.5567`, `p_day = 0.00050`), and `CHECK_PASS max_diff=1.110e-16`.
+
