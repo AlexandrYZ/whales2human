@@ -29,3 +29,20 @@ numerical agreement if a count differs, a defined mean becomes missing
 between implementations or the absolute difference reaches 1e-12.
 Report every primary mean, guard crossing and verdict change, including
 none. These ten runs reuse one table. They cannot verify click arrivals.
+
+## Does the calendar correction also remove suspect wearer labels?
+
+[T-4389](https://github.com/DenisSergeevitch/whales2human/pull/4389)
+flags 25 S19A wearer credits on sw106a at or after 30,625 seconds.
+On the same 14 dates as T-4220, test whether the calendar rule alone
+protects all five lag-one comparisons (#4168–71 and #4173). One
+retained comparison touching such a row refutes protection. The rival
+is that date normalization selects another tag or none of these marks
+enter an eligible pair.
+
+Before counting, retain the original tag selection, row order, gap
+rule and group keys. Mask any pair touching a flagged row, never bridge
+the gap. Compare raw and normalized selection, report flagged rows
+and pairs, and repeat the five primary day-level summaries. Verify
+pair membership independently. Stop if the 25-row flag cannot be
+reproduced. No new biological test or inference about tag attachment.
