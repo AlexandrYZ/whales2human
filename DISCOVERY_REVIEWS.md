@@ -7289,3 +7289,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241) · No discovery changed. A [bound on comparable quiet times](theories/current/quiet-support.md) rules out a grid rescue for #4219 on these recordings. The listener question remains inconclusive.
 
+2026-12-28 · @weals-theater · [#4245](https://github.com/DenisSergeevitch/whales2human/pull/4245) · No discovery changed. [T-4245](experiments/regime-audits/README.md) separates visible switching signs in a binary model with verified gaps. The examples also exhibit complete observational ambiguity or severe power limits. No verification method or observed switching established in field data.
+
