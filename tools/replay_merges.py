@@ -1,29 +1,37 @@
-"""Do past merges over again with `ledger_pilot.py resolve --pages` and compare each file in conflict with what was committed.
+"""Do past merges over again by the rules of `ledger_pilot.py resolve` and compare the outcomes with the recorded ones.
 
-    python3 -I tools/replay_merges.py [--branches] [--tool COMMIT] [--since 2026-12-26] [--refused] [--jobs 1]
+    python3 -I tools/replay_merges.py main      merges of a PR into main
+    python3 -I tools/replay_merges.py branches  merges of main into a PR branch, only pages that are no shared ledger
+    python3 -I tools/replay_merges.py open      the 39 open PRs of replay-open-prs.csv, each with main as it was then
 
-It takes the merges of PRs into main. With --branches it takes the merges of main into PR branches instead, and only the
-Markdown pages that are not shared ledgers. For every Markdown file on which git stops, it counts whether the tool gives
-the same lines as the person who merged, refuses, or gives other lines, and lists the last kind. Blank lines are left out
-of the comparison. The same lines in another order are counted by themselves. --tool takes the rules of an older
-ledger_pilot.py, to compare two versions. It reads the git history of the current folder only and changes nothing.
+For every file on which git stops it applies two rules: added_lines is what `resolve` does, edits is `resolve --edits`. The
+outcome of a merge is that of its worst file: "same" for the lines that were committed, blank lines aside, "order" for the
+same lines in another order, "other" for other lines, "refused". An open PR has no committed result, so its outcome is
+"clean" (git does not stop), "settled" or "refused".
 
-One process holds up to half a gigabyte and does about 50 merges a minute. Python 3.11+, standard library only.
+Then it lists the merges whose outcome is not the one in replay-merges.csv or replay-open-prs.csv. The column tool_of_3499
+there holds the outcomes of the tool before #4196. They were recorded once and are not computed again.
+
+It reads git objects of the current folder and runs no code from them. Only --write changes a file, the table. If the head
+of an open PR is not there, it prints the command that fetches it. Python 3.11+, standard library only.
 """
 from __future__ import annotations
 
 import argparse
-import functools
+import csv
 import os
 import subprocess
 import sys
-import types
-from collections import Counter, defaultdict
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 from ledger_pilot import SHARED_LEDGERS, combine_changes, split_conflicts  # noqa: E402
+
+RULES = ("added_lines", "edits")
+BEST_TO_WORST = ("clean", "same", "settled", "order", "other", "refused")
 
 
 def git(*args: str) -> str:
@@ -36,81 +44,111 @@ def show(ref: str, rel: str) -> str:
     return git("show", f"{ref}:{rel}") if git("ls-tree", "--full-tree", "--name-only", ref, "--", rel) else ""
 
 
-@functools.cache
-def rules(tool: str | None):
-    """Return the function that combines the three versions of a file, from this checkout or an older commit."""
-    if not tool:
-        return combine_changes
-    module = types.ModuleType("older_ledger_pilot")
-    exec(compile(git("show", f"{tool}:tools/ledger_pilot.py"), f"{tool}:ledger_pilot.py", "exec"), module.__dict__)
-    if hasattr(module, "combine_changes"):
-        return module.combine_changes
-
-    def additions_only(rel: str, *texts: str) -> str:
-        if rel not in SHARED_LEDGERS:
-            raise ValueError("not a shared ledger")
-        return module.combine_additions(rel, *texts)
-    return additions_only
+def lines(text: str) -> list[str]:
+    return [ln for ln in text.split("\n") if ln.strip()]
 
 
-def replay(merge: str, main: str, branch: str, ledgers: bool, tool: str | None) -> list[tuple[str, str, str, list[str]]]:
-    """Return (merge, file, outcome, reason or some differing lines) for each Markdown file on which this merge stopped."""
+def stops(texts: list[str]) -> bool:
+    """Tell whether git stops on a file with these texts in the merge base, on main and on the branch."""
+    if texts[1] == texts[2]:
+        return False
+    try:
+        return not all(texts) or any(not isinstance(part, str) for part in split_conflicts(*(t.rstrip("\n") + "\n" for t in texts)))
+    except ValueError:  # Not a text file.
+        return True
+
+
+def replay(kind: str, name: str, main: str, branch: str) -> tuple[str, list[tuple[str, str, str, list[str]]]]:
+    """Return (rule, file, outcome, reason or differing lines) for both rules and every file on which this merge stops."""
     base = git("merge-base", main, branch).strip()
     changed = [set(git("diff", "--name-only", "--no-renames", base, side).splitlines()) for side in (main, branch)]
     found = []
     for rel in sorted(changed[0] & changed[1]):
-        if not rel.endswith(".md") or (rel in SHARED_LEDGERS and not ledgers):
+        if kind == "branches" and (rel in SHARED_LEDGERS or not rel.endswith(".md")):
             continue
         texts = [show(ref, rel) for ref in (base, main, branch)]
-        if not all(texts) or all(isinstance(part, str) for part in split_conflicts(*(t.rstrip("\n") + "\n" for t in texts))):
+        if not stops(texts):
             continue
-        try:
-            combined = [ln for ln in rules(tool)(rel, *texts).split("\n") if ln.strip()]
-        except ValueError as exc:
-            found.append((merge, rel, "refused", [str(exc)]))
-            continue
-        committed = [ln for ln in show(merge, rel).split("\n") if ln.strip()]
-        more, less = Counter(combined) - Counter(committed), Counter(committed) - Counter(combined)
-        outcome = "same lines, same order" if combined == committed else "other lines" if more or less else "same lines"
-        found.append((merge, rel, outcome, [f"+ {ln}" for ln in more] + [f"- {ln}" for ln in less]))
+        for rule in RULES:
+            try:
+                if not all(texts):
+                    raise ValueError("added or deleted on one side")
+                if not rel.endswith(".md"):
+                    raise ValueError("not a Markdown file")
+                combined = lines(combine_changes(rel, *texts, edits=rule == "edits"))
+            except ValueError as exc:
+                found.append((rule, rel, "refused", [str(exc)]))
+                continue
+            committed = combined if kind == "open" else lines(show(name, rel))
+            more, less = Counter(combined) - Counter(committed), Counter(committed) - Counter(combined)
+            outcome = "settled" if kind == "open" else "same" if combined == committed else "other" if more or less else "order"
+            found.append((rule, rel, outcome, [f"+ {ln}" for ln in more] + [f"- {ln}" for ln in less]))
+    return name, found
+
+
+def past_merges(kind: str, since: str, ref: str) -> list[tuple[str, str, str, str]]:
+    """Return (kind, merge, commit of main, commit of the branch) for each merge of that kind since that day, UTC."""
+    trunk = set(git("rev-list", "--first-parent", ref).split())
+    found = []
+    for line in git("log", "--merges", f"--since={since}T00:00:00Z", "--format=%H %P", ref).splitlines():
+        merge, *parents = line.split()
+        if len(parents) == 2 and kind == "main" and merge in trunk:
+            found.append((kind, merge, *parents))
+        elif len(parents) == 2 and kind == "branches" and merge not in trunk and parents[1] in trunk:
+            found.append((kind, merge, parents[1], parents[0]))
     return found
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--branches", action="store_true", help="Take the merges of main into PR branches, and only pages.")
-    parser.add_argument("--tool", metavar="COMMIT", help="Take the rules of ledger_pilot.py at this commit. It runs that file.")
-    parser.add_argument("--since", default="2026-12-26", help="First day, UTC.")
-    parser.add_argument("--ref", default="origin/main", help="Newest commit of main.")
-    parser.add_argument("--refused", action="store_true", help="List the refusals too.")
-    parser.add_argument("--jobs", type=int, default=1, help="Processes.")
+    parser.add_argument("kind", choices=("main", "branches", "open"))
+    parser.add_argument("--since", default="2026-12-26", help="First day of the past merges, UTC.")
+    parser.add_argument("--ref", default="9890120f50", help="Newest commit of main for the past merges.")
+    parser.add_argument("--refused", action="store_true", help="List what --edits refuses, with the reason.")
+    parser.add_argument("--jobs", type=int, default=2, help="Processes.")
+    parser.add_argument("--write", action="store_true", help="Record the outcomes in the table instead of comparing them.")
     args = parser.parse_args()
 
-    trunk = set(git("rev-list", "--first-parent", args.ref).split())
-    merges = []
-    for line in git("log", "--merges", f"--since={args.since}T00:00:00Z", "--format=%H %P", args.ref).splitlines():
-        merge, *parents = line.split()
-        if len(parents) == 2 and merge in trunk and not args.branches:
-            merges.append((merge, *parents, True, args.tool))
-        elif len(parents) == 2 and merge not in trunk and args.branches and parents[1] in trunk:
-            merges.append((merge, parents[1], parents[0], False, args.tool))
+    table, key = ("replay-open-prs.csv", "pr") if args.kind == "open" else ("replay-merges.csv", "merge")
+    with (HERE / table).open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    if args.kind == "open":
+        cases = [("open", row["pr"], row["main"], row["head"]) for row in rows]
+        missing = [c[3] for c in cases if subprocess.run(["git", "cat-file", "-e", c[3]], capture_output=True, check=False).returncode]
+        if missing:
+            print("Fetch these heads first:\ngit fetch https://github.com/DenisSergeevitch/whales2human", *missing)
+            return 1
+    else:
+        cases = past_merges(args.kind, args.since, args.ref)
     os.environ["MallocLargeCache"] = "0"  # Without it macOS keeps up to half a gigabyte of freed memory for each process.
     with ProcessPoolExecutor(args.jobs) as pool:
-        found = [x for part in pool.map(replay, *zip(*merges), chunksize=4) for x in part] if merges else []
+        found = dict(pool.map(replay, *zip(*cases), chunksize=4)) if cases else {}
+    now = {
+        name: {r: max((x[2] for x in files if x[0] == r), key=BEST_TO_WORST.index, default="clean") for r in RULES}
+        for name, files in found.items() if files or args.kind == "open"
+    }
 
-    outcomes = defaultdict(set)
-    for merge, _, outcome, _ in found:
-        outcomes[merge].add(outcome)
-    whole = sum(not kinds & {"refused", "other lines"} for kinds in outcomes.values())
-    print(f"{len(merges)} merges, {len(outcomes)} with a conflict in these files, {whole} of them with the committed lines in every file")
-    for kind, member in (("shared ledgers", True), ("other pages", False)):
-        some = Counter(x[2] for x in found if (x[1] in SHARED_LEDGERS) is member)
-        print(f"{kind}: {sum(some.values())} files in conflict" + "".join(f", {n} {outcome}" for outcome, n in sorted(some.items())))
-    for merge, rel, outcome, lines in found:
-        if outcome == "other lines" or (outcome == "refused" and args.refused):
-            print(f"\n{merge[:10]} {rel}: {outcome}")
-            print("\n".join(f"    {ln[:150]}" for ln in lines[:6]))
-    return 0
+    print(f"{len(cases)} merges, git stops in {sum(bool(files) for files in found.values())}")
+    recorded = {row[key]: row for row in rows if row[key] in now}
+    columns = {rule: now.values() for rule in RULES} | {"tool_of_3499": recorded.values()}
+    for rule, some in columns.items():
+        print(f"{rule}: " + ", ".join(f"{n} {word}" for word, n in sorted(Counter(x[rule] for x in some).items())))
+    for name, files in found.items():
+        for rule, rel, outcome, why in files:
+            if rule == "edits" and (outcome == "other" or (outcome == "refused" and args.refused)):
+                print(f"\n{name[:12]} {rel}: {outcome}\n" + "\n".join(f"    {ln[:150]}" for ln in why[:6]))
+    if args.write:
+        new = [{"into": args.kind, key: name, "tool_of_3499": ""} for name in now if name not in recorded]
+        for row in rows + new:
+            row.update(now.get(row[key], {}))
+        with (HERE / table).open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, (rows + new)[0].keys(), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows + new)
+        return 0
+    differ = [name for name, row in recorded.items() if any(row[rule] != now[name][rule] for rule in RULES)]
+    print(f"\n{len(recorded)} of these merges are recorded in {table}, {len(differ)} of them with another outcome", *differ)
+    return bool(differ)
 
 
 if __name__ == "__main__":

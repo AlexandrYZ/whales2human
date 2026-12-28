@@ -11,7 +11,7 @@ Subcommands:
     build     Deterministically compile fragments into marked ledger/index blocks (--check for CI)
     preflight Read-only merge simulation against base ref + branch-only drift check
     audit     Read-only PR hygiene check (required ledger rows, column counts, placement, local links)
-    resolve   Combine both sides' changes in shared ledgers, and with --pages in Markdown pages, during a conflicted merge
+    resolve   Combine both sides' added lines in shared ledgers during a conflicted merge; --edits is for a PR's author
 """
 from __future__ import annotations
 
@@ -796,8 +796,11 @@ def follow_lines(old: list[str], new: list[str]) -> tuple[list[str | None], list
     return kept, added
 
 
-def merge_lines(main: list[str], old: list[str], branch: list[str]) -> list[str]:
-    """Merge a conflicting region block by block, main's additions first; raise ValueError if both sides changed one."""
+def merge_lines(main: list[str], old: list[str], branch: list[str], edits: bool) -> list[str]:
+    """Merge a conflicting region block by block, main's additions first; raise ValueError if a side touched an old block.
+
+    With edits, a block that only one side changed is taken as that side left it. A removal is refused all the same.
+    """
     (main_kept, main_added), (branch_kept, branch_added) = follow_lines(old, main), follow_lines(old, branch)
     merged: list[str] = []
     for i in range(len(old) + 1):
@@ -808,8 +811,13 @@ def merge_lines(main: list[str], old: list[str], branch: list[str]) -> list[str]
             merged += first if any(map(str.strip, first)) else second or first
         if i < len(old):
             sides = {main_kept[i], branch_kept[i]}
+            text = old[i].strip().split(FOLD)[0][:80]
+            if text and not edits and sides != {old[i]}:
+                raise ValueError(f"a side changed or removed existing lines, starting at: {text!r}")
             if len(sides - {old[i]}) > 1:
-                raise ValueError(f"both sides changed or removed the same text: {old[i].strip().split(FOLD)[0][:80]!r}")
+                raise ValueError(f"both sides changed or removed the same text: {text!r}")
+            if text and sides == {old[i], None}:
+                raise ValueError(f"{'the branch' if main_kept[i] else 'main'} removed or rewrote {text!r}")
             block = next(iter(sides - {old[i]}), old[i])
             if block is not None:
                 merged += unfold([block])
@@ -869,19 +877,24 @@ def split_conflicts(base: str, main: str, branch: str) -> list[str | list[list[s
     return parts
 
 
-def combine_changes(rel: str, base: str, main: str, branch: str) -> str:
-    """Three-way merge keeping main's lines, then the branch's; raise ValueError if both changed the same text."""
+def combine_changes(rel: str, base: str, main: str, branch: str, edits: bool = False) -> str:
+    """Three-way merge keeping main's added lines, then the branch's; raise ValueError on any other conflict.
+
+    With edits, a PR author's option, it covers every page and also takes over what only one side changed.
+    """
+    if rel not in SHARED_LEDGERS and not edits:
+        raise ValueError("not a shared ledger")
     base, main, branch = (t if not t or t.endswith("\n") else t + "\n" for t in (base, main, branch))
     if rel in SHARED_LEDGERS:
         try:
             return combine_texts(rel, base, main, branch, whole_blocks=False)
         except ValueError:
-            pass  # More than added lines, or git paired unrelated ones. Compare whole paragraphs and code blocks instead.
-    return combine_texts(rel, base, main, branch, whole_blocks=True)
+            pass  # Git may have paired unrelated lines of two additions. Compare whole paragraphs and code blocks instead.
+    return combine_texts(rel, base, main, branch, whole_blocks=True, edits=edits)
 
 
-def combine_texts(rel: str, base: str, main: str, branch: str, whole_blocks: bool) -> str:
-    """Merge line by line, where only additions can conflict, or block by block. Then check the result."""
+def combine_texts(rel: str, base: str, main: str, branch: str, whole_blocks: bool, edits: bool = False) -> str:
+    """Merge line by line or block by block, where only additions can conflict unless edits is set. Then check the result."""
     merged: list[str] = []
     conflicting: set[str] = set()
     for part in split_conflicts(*(fold_blocks(t) if whole_blocks else t for t in (base, main, branch))):
@@ -892,7 +905,7 @@ def combine_texts(rel: str, base: str, main: str, branch: str, whole_blocks: boo
         changed = [ln for ln in replaced if ln.strip()]
         if changed and not whole_blocks:
             raise ValueError(f"a side changed or removed existing lines, starting at: {changed[0][:80]!r}")
-        merged += merge_lines(first, replaced, second) if changed else join_additions(unfold(first), unfold(second))
+        merged += merge_lines(first, replaced, second, edits) if changed else join_additions(unfold(first), unfold(second))
         conflicting.update(unfold(first + second))
     text = "\n".join(merged)
     counts = [Counter(filter(str.strip, t.split("\n"))) for t in (base, main, branch, text)]
@@ -928,8 +941,11 @@ def combine_texts(rel: str, base: str, main: str, branch: str, whole_blocks: boo
     return text
 
 
-def cmd_resolve(root: Path, into_main: bool, pages: bool = False) -> int:
-    """Combine and stage both sides' changes in every conflicted file, or change nothing; then check all tables."""
+def cmd_resolve(root: Path, into_main: bool, edits: bool = False) -> int:
+    """Combine and stage both sides' additions in every conflicted file, or change nothing; then check all tables."""
+    if into_main and edits:
+        print("RESOLVE REFUSED: --edits is for merging main into a PR branch; a merge into main combines added ledger lines only", file=sys.stderr)
+        return 1
     if run_git(root, ["rev-parse", "-q", "--verify", "MERGE_HEAD"]).returncode != 0:
         print("RESOLVE REFUSED: no merge in progress", file=sys.stderr)
         return 1
@@ -946,8 +962,8 @@ def cmd_resolve(root: Path, into_main: bool, pages: bool = False) -> int:
     errors: list[str] = []
     resolved: dict[str, str] = {}
     for rel, oids in stages.items():
-        if rel not in SHARED_LEDGERS and not (pages and rel.endswith(".md")):
-            errors.append(f"{rel}: not a shared ledger" + " (--pages combines other Markdown pages)" * rel.endswith(".md"))
+        if rel not in SHARED_LEDGERS and not (edits and rel.endswith(".md")):
+            errors.append(f"{rel}: not a shared ledger")
         elif len(oids) != 3:
             errors.append(f"{rel}: added or deleted on one side")
         elif rel in irregular:
@@ -960,7 +976,7 @@ def cmd_resolve(root: Path, into_main: bool, pages: bool = False) -> int:
                 for s in ("123" if into_main else "132")
             )
             try:
-                resolved[rel] = combine_changes(rel, base, main, branch)
+                resolved[rel] = combine_changes(rel, base, main, branch, edits)
             except ValueError as exc:
                 errors.append(f"{rel}: {exc}")
     if errors:
@@ -984,7 +1000,7 @@ def cmd_resolve(root: Path, into_main: bool, pages: bool = False) -> int:
         print(f"ERROR: nothing resolved, files restored: {exc}", file=sys.stderr)
         return 2
     for rel in resolved:
-        print(f"RESOLVED: {rel}" if rel in SHARED_LEDGERS else f"RESOLVED PAGE, read it before you commit: {rel}")
+        print(f"RESOLVED, read it before you commit: {rel}" if edits else f"RESOLVED: {rel}")
     return cmd_check_tables(root)
 
 
@@ -1011,9 +1027,9 @@ def main() -> int:
     p_tbl = sub.add_parser("check-tables", help="Read-only repo-wide GFM table audit across all 5 shared ledger/index files.")
     p_tbl.add_argument("--only", default=None, help="Optional substring filter on filename or section name.")
 
-    p_res = sub.add_parser("resolve", help="During a conflicted merge, combine and stage both sides' ledger changes; never commits.")
+    p_res = sub.add_parser("resolve", help="During a conflicted merge, combine and stage both sides' added ledger lines; never commits.")
     p_res.add_argument("--into-main", action="store_true", help="The merge brings a PR into main, not main into a PR branch.")
-    p_res.add_argument("--pages", action="store_true", help="Also combine other Markdown pages where the sides changed different paragraphs or rows.")
+    p_res.add_argument("--edits", action="store_true", help="For a PR's author merging main: in every Markdown file, also take over what only one side changed.")
 
     args = parser.parse_args()
     root = args.root.resolve()
@@ -1030,7 +1046,7 @@ def main() -> int:
     if args.cmd == "check-tables":
         return cmd_check_tables(root, args.only)
     if args.cmd == "resolve":
-        return cmd_resolve(root, args.into_main, args.pages)
+        return cmd_resolve(root, args.into_main, args.edits)
     return 2
 
 
