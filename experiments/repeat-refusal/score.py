@@ -201,12 +201,13 @@ def report(title, cases):
                 (named-selected)/len(kept), named/len(kept)-truth, random/len(kept)-truth)
 
 
-def diagnostics(cases):
+def diagnostics(cases, show_errors=True):
     cells = defaultdict(list)
-    print('repeat errors: prior cue return CSV lines, deletion, forced error, issued')
+    if show_errors:
+        print('repeat errors: prior cue return CSV lines, deletion, forced error, issued')
     for c in cases:
         b, a, z = c.tri
-        if repeat(c.gold) != repeat(c.names):
+        if show_errors and repeat(c.gold) != repeat(c.names):
             print(b.line, a.line, z.line, c.hide, 'miss' if repeat(c.gold) else 'false', int(c.take))
         if c.take:
             cells[c.tag, b.bout, c.hide, b.g].append(c)
@@ -250,6 +251,18 @@ def main(path):
     for tag in dates:
         report('without_'+tag, [c for c in cases if c.tag != tag])
     diagnostics(cases)
+    print('post hoc: intact, then every triple under each deletion')
+    diagnostics([make(t, 'full', models['full']) for t in triples], False)
+    all_cases = [make(t, h, models[h]) for t in triples for h in HIDE]
+    report('all', all_cases)
+    report('unexposed', [c for c in all_cases if not c.unknown])
+    report('clear_all', [c for c in all_cases if c.tri[2].line in clear])
+    diagnostics(all_cases, False)
+    for h in HIDE:
+        report(h, [c for c in all_cases if c.hide == h])
+    for tag in dates:
+        report(tag, [c for c in all_cases if c.tag == tag])
+        report('without_'+tag, [c for c in all_cases if c.tag != tag])
 
 
 if __name__ == '__main__':
