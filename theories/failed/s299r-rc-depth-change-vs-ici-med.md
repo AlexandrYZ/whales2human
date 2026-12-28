@@ -25,6 +25,10 @@ Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`)
 - **Strongest limitation:** Reused Norwegian `S299R` dataset (`<= 12` deployment dates); `ExposureType == 'BP'` is a source recording label, and train-level summaries cannot resolve within-train click-by-click dynamics.
 - **Next decisive test:** Replicate on an independent multi-region DTAG dataset with synchronized high-rate kinematics and acoustics.
 
+
+
+**Focal-label limit:** `673` of the `3,172` trains have `Focal = False`; this represents sound recorded alongside wearer movement, and the focal-only subset yields `+0.0208` (`p = 0.7715`).
+
 ## Reproduction
 
 ```bash
