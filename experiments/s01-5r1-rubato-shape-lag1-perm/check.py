@@ -66,11 +66,11 @@ def main():
             if nc is None or int(round(nc)) != 5 or dur is None or dur <= 0:
                 continue
             ord_v = pfloat(r.get("codaNUM2018"))
-            rows.append({"date": (r.get("Date") or "").strip(), "unit": (r.get("Unit") or "").strip(), "ord": ord_v if ord_v is not None else float(idx), "dur": dur, "val": math.log(icis[3] / icis[0])})
+            rows.append({"date": (r.get("Date") or "").strip().replace("-", "/"), "unit": (r.get("Unit") or "").strip(), "ord": ord_v if ord_v is not None else float(idx), "dur": dur, "val": math.log(icis[3] / icis[0])})
     scored = json.loads(args.score_json.read_text(encoding="utf-8"))["results"]
     for spec in ("P1", "G1", "G2", "G3", "G4"):
         min_n = 10 if spec == "G1" else 8
-        by_d, date_u = defaultdict(list), {}
+        by_k = defaultdict(list)
         for r in rows:
             if not r["date"]:
                 continue
@@ -78,20 +78,19 @@ def main():
                 continue
             if spec in ("G2", "G4") and (not r["unit"] or r["unit"].upper() == "UNK"):
                 continue
-            by_d[r["date"]].append((r["ord"], r["val"]))
-            if r["unit"] and r["unit"].upper() != "UNK":
-                date_u[r["date"]] = r["unit"]
-        kept_dates, n_items = [], 0
-        for dt in sorted(by_d):
-            arr = by_d[dt]
+            key = (r["unit"], r["date"]) if spec == "G2" else r["date"]
+            by_k[key].append((r["ord"], r["val"]))
+        kept_keys, n_items = [], 0
+        for k in sorted(by_k):
+            arr = by_k[k]
             if len(arr) < min_n:
                 continue
             arr.sort(key=lambda x: x[0])
             xs = [a[1] for a in arr]
             if spearman_py(xs[:-1], xs[1:]) is not None:
-                kept_dates.append(dt)
+                kept_keys.append(k)
                 n_items += len(arr) - 1
-        u = len({date_u[dt] for dt in kept_dates if dt in date_u}) if spec == "G2" else len(kept_dates)
+        u = len({k[0] for k in kept_keys}) if spec == "G2" else len(kept_keys)
         s = scored[spec]
         assert u == s["units"], f"{spec} units: {u} vs {s['units']}"
         assert n_items == s["items"], f"{spec} items: {n_items} vs {s['items']}"
