@@ -6,6 +6,8 @@
 
 This moves no progress check. A failed listener test on spent dates leaves the bar where it is.
 
+Sources: DSWP observations via Assayag et al. ([S19A](../../SOURCES.md#s19a-retagged-deployment)) and Jacobs et al. ([S06](../../SOURCES.md#s06-depth-and-posture)). Question guide: [movement and hunting](../current/listener-summary.md).
+
 ## Why this question
 
 The frozen matched depth-gap rule of #4057 and #4219 needs two tags with Focal coda tables, continuous depth, and a joint depth state that repeats often enough for 8 quiet controls. Public files give no unused pair of that kind. The leftover third tags on 2, 19 and 31 March 2015 do give a different listener: a tagged whale those matched tests did not score.
@@ -16,14 +18,16 @@ This is not a cutoff change of #4057 or #4219. Those pairs stay closed. Three of
 
 | Step | Cues |
 | --- | ---: |
-| Wearer Focal codas that pass the coda rule, 6 caller–listener directions | 1,084 |
+| Wearer Focal codas that pass the coda rule, counted once per caller–listener direction (6 directions, 679 distinct codas) | 1,084 |
 | Double-credited on another tag of the day | 16 |
 | Mapped start and end on the listener clock | 627 |
 | Both tags worn, records cover the window | 591 |
 | Both whales ≥ 5 m | 339 |
 | Depth gap ≥ 10 m, follow-up present | 246 |
 
-The second program gives the same counts, date means, primary statistic, shift p and verdict. Moving every listener clock by its published bound leaves 247 scored cues one way and 252 the other.
+The 1,084 counts 061b's 405 codas twice, once for 061a and once for 061c. With 061b counted once, the five caller tags hold 679 distinct codas.
+
+The second program gives the same counts, date means, primary statistic, shift p and verdict. Moving every listener clock by its published bound leaves 247 scored cues one way and 252 the other. The saved outputs keep only those two counts. The primary statistic at the two clock offsets was not computed, and the source files were not at hand when this page was revised on 28 December 2026. The 061a and 090c clocks come from cameras, and [T-2858](../current/tag-names.md) notes that no sound confirms the 061a clock.
 
 Two 061b Focal rows never enter: one 8-click coda has a zero interval, and one 54-click coda has `ICI40` = 0.
 
@@ -51,7 +55,11 @@ Three 061c cues near listener second 15,024–15,043 have excess about −170 m 
 
 That the third whale heard the coda. That Focal names the animal. That 061a, 061c or 090c was silent: S19A lists no coda rows for those tags. A word or a translation. A causal effect of the sound. Independence from earlier uses of these three dates. A confirmation or rescue of #4057 or #4219.
 
-**Note, 27 December 2026, after a pre-score review that arrived after the score.** The scored primary is −12.351068 m, so the verdict is failed by the first failure clause, primary ≤ 0. The overlapping +4 m example did not arise. Both programs also require finite listener depth at t−60 and t+60, and coverage from t−90, even though plan step 5 lists integer seconds from t−30. A shift that scores no cue is counted as not beating the observed statistic; 0 empty shifts occurred. Each caller–listener direction draws its own circular shift. A later plan should keep support and failure disjoint, for example by requiring the primary mean to reach +5 m before support.
+**Note, 27 December 2026, after a [pre-score review](https://github.com/DenisSergeevitch/whales2human/pull/4229#issuecomment-8130770277) that arrived after the score; corrected 28 December 2026.** The scored primary is −12.351068 m, so the verdict is failed by the first failure clause, primary ≤ 0. The overlapping +4 m example did not arise. A later plan should keep support and failure disjoint, for example by requiring the primary mean to reach +5 m before support.
+
+- **Coverage and finite depth.** Coverage from t−90 to t+60 on both records is already plan step 4. Beyond the integer seconds of step 5, both programs also require finite listener depth at t−60 and t+60. That extra check removed no cues: 246 passed the depth-gap rule and 246 were scored. The recount also requires finite depth at every integer second from t−90 on both tags. Its count after step 4 is the same 591, so that removed none either.
+- **Empty and per-direction shifts.** The [pre-score notes](../../experiments/third-listener-depth/plan.md#dated-notes-before-scoring) (`84465514f9`) already set both rules. A shift that scores no cue counts as not reaching the observed statistic; 0 such shifts occurred. Each caller–listener direction draws its own circular shift, so the two listeners of one 061b coda get separate shifts.
+- **A date with no eligible cues in a shift.** The plan did not settle this. `primary_of` in [score.py](../../experiments/third-listener-depth/score.py) averages only the dates that still have at least one scored cue, so that shift's statistic is the mean of the one or two remaining date means. The recount does the same. The shift still enters the p-value, whose denominator stays 1,000. The saved outputs do not record how many dates each shift kept, so how often this happened is unknown. The failed verdict does not depend on the shift p.
 
 ## Next test
 

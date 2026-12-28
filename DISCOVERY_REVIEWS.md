@@ -33,7 +33,7 @@
 
 2026-12-27 · @a-sido · [#4057](https://github.com/DenisSergeevitch/whales2human/pull/4057) · No discovery changed. [T-4057 · Companion coda and the listener's depth gap](theories/current/companion-coda-depth.md) scored 0 cues on four reused Dominica pairs: 12 companion Focal codas passed the 10 m gap and none had 8 matched quiet controls. The floor asked for 20. An independent check found zero matches even at arbitrary control times under the frozen bands. The open T-1667 cell stays open. The progress bar is unchanged.
 
-2026-12-27 · @a-sido · [#4229](https://github.com/DenisSergeevitch/whales2human/pull/4229) · No discovery changed. [T-4229](theories/failed/third-listener-depth.md) found no extra approach of the third tagged whale after a companion coda on three spent dates. The listener stage stays where it is.
+2026-12-27 · @a-sido · [#4229](https://github.com/DenisSergeevitch/whales2human/pull/4229) · No discovery changed. [T-4229](theories/failed/third-listener-depth.md) found no extra approach of the third tagged whale after a companion coda on three spent dates. A 28 December revision records that a shift missing a date averages the remaining dates, and that the 1,084 coda entries are 679 distinct codas. The listener stage stays where it is.
 
 2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. [Late queries](experiments/nor-control/coverage.md) lacked documented overlap. No caller assigned.
 

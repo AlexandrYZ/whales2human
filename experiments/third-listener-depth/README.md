@@ -10,4 +10,4 @@ python3 -I experiments/third-listener-depth/recount.py "$D/S19A/dswp-2014-2016-r
 python3 -I experiments/third-listener-depth/posthoc.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
 ```
 
-Expect 1,084 wearer Focal codas, 16 double-credited, 246 scored cues, primary −12.351068, shift p 0.8500 and verdict `failed`. The recount prints the same counts. The post-hoc program does not change that verdict. No source rows are included.
+Expect 1,084 wearer Focal coda entries (679 distinct codas; 061b's 405 codas are counted once for each of its two listeners), 16 double-credited, 246 scored cues, primary −12.351068, shift p 0.8500 and verdict `failed`. The recount prints the same counts. The post-hoc program does not change that verdict. No source rows are included.
