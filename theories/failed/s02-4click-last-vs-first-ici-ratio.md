@@ -24,6 +24,21 @@ In 4-click named-clan Pacific codas (`nclicks == 4`, `len(icis) == 3`) in `S02`,
 - **Strongest limitation:** Reused coda catalogue (`S02`) without individual caller IDs or synchronized movement.
 - **Next decisive test:** Replicate on an independent acoustic-tag coda dataset with verified caller identity.
 
+
+
+## Seven-Clan Recount (`PALI`, `PO`, `RI`, `SI`, `REG`, `SH`, `FP`)
+
+The frozen `CLANS` list above (`REG`, `SH`, `FP`, `P1`, `P2`, `SL`, `SP`) matches only the **three** clans `REG`, `SH`, and `FP` in `S02` (`P1`, `P2`, `SL`, and `SP` do not appear in `clan_name`). Preserving the frozen three-clan result intact, re-evaluating with all **seven** actual named clans (`REG`, `SH`, `FP`, `PALI`, `PO`, `RI`, `SI`; stored under `seven_clan_recount` in `score.py` output) gives:
+
+| Spec (7 clans) | Units | Items | `mean_stat` | `p_val` | Pos units | 95% CI |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **`P1`** (All 7 named clans) | 120 | 3244 | `0.4557` | `0.0001` | `94/120` | `[0.3595, 0.5557]` |
+| **`G1`** (Dense dates `>= 20`) | 56 | 2472 | `0.4321` | `0.0001` | `39/56` | `[0.2898, 0.5805]` |
+| **`G2`** (Location-grouped) | 20 | 3239 | `0.4294` | `0.0001` | `18/20` | `[0.2566, 0.6236]` |
+| **`G3`** (`REG` clan only) | 10 | 118 | `0.1333` | `0.0539` | `7/10` | `[0.0318, 0.2449]` |
+| **`G4`** (`SH` clan only) | 34 | 811 | `0.4072` | `0.0001` | `30/34` | `[0.2523, 0.5554]` |
+
+
 ## Reproduction
 
 ```bash
