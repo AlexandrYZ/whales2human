@@ -76,7 +76,7 @@ If only *A* − *B′* fails, the page says that missing clicks may explain what
 
 With each word we say whether a slowing by 3% or by 1.5% is ruled out: whether the upper limit of *A* lies below what this count reads when all listeners slow down by so much, .017 and .009 ([below](#what-could-it-see)).
 
-**11. Without a vote:** how many listeners are lost after the calls and at the places without one. Calls with fast clicks and slower ones apart. The count without the encounter that weighs most. And a second way that needs no rows: in the 15 s before and the 15 s after we take the times between all clicks that make a pair by rule 4, are alike by .6 or more and at most 2.2 s apart (8 clicks and 10 pairs at least on each side). We sort their ln into bins of .005 from ln 0.3 to ln 2.7, each with its likeness less .6 as weight, smooth them (a bell of .02), take off the mean of the 81 bins around, and look for the shift of up to .3 at which the two sides fit best. Five more lines were added later, see [changes](#changes-before-the-score).
+**11. Without a vote:** how many listeners are lost after the calls and at the places without one. Calls with fast clicks and slower ones apart. The count without the encounter that weighs most. And a second way that needs no rows: in the 15 s before and the 15 s after we take the times between all clicks that make a pair by rule 4, are alike by .6 or more and at most 2.2 s apart (8 clicks and 10 pairs at least on each side). We sort their ln into bins of .005 from ln 0.3 to ln 2.7, each with its likeness less .6 as weight, smooth them (a bell of .02), take off the mean of the 81 bins around, and look for the shift of up to .3 at which the two sides fit best. Six more lines were added later, see [changes](#changes-before-the-score).
 
 **12. A second program,** [second.py](second.py), was written from this text and shares no code with [pace.py](pace.py). It starts from the same clicks. It finds the same 370 listeners, and at the places without a call the same 357 listeners and the same mean at 170 calls. It will count the calls too. If the two disagree, the page says so first. We have tried both programs on the whole count with stand-ins: behind every call we put the clicks before it once more, in mirrored order, and made them 3 dB fainter. All 1,084 listeners came out the same, and so did *x* and the three means. With the same clicks not made fainter 1,082 of the 1,084 did. At one call two rows of mirrored clicks are worth exactly the same there, each program takes the other one, and the next two listeners differ.
 
@@ -119,6 +119,21 @@ All of this was tried at the places without a call ([output](rehearse.txt)).
 - *Made-up studies.* Changes are drawn from the 170 at the places without a call, less their mean. A call gets what the count reads for the slowing, less half of the change drawn for the place before it, plus .87 of a new draw: the 15 s before the call are in both, once as "before" and once as "after". 15% of the calls with a listener lose all of them, as happened here. Each study has 10,000 draws for the chances and 1,000 for the limits.
 - *Studies with fainter clicks.* Made in the same way. But a call gets what the thinned places read more than the places as they are, the calls lose their listeners as often as the thinned places do, and every place that is drawn brings its change in both states.
 
+**A row can pass from one whale to another** ([silent.txt](silent.txt), *added 12:36 UTC*). @eugeneasib with OpenAI Codex has shown what that can do ([T-4498](https://github.com/DenisSergeevitch/whales2human/pull/4498)): one steady whale that falls silent at the call and another steady one that begins to be heard give the same clicks as one whale that slows down. We tried it here with planted whales that fall silent at the place. The rows of 40 in 100 go on all the same, with other clicks:
+
+| The planted whale | Slower by more than 6% | Faster by more than 6% | The count reads | Without the changes beyond 6% |
+| --- | ---: | ---: | ---: | ---: |
+| goes on evenly | 10% | 12% | −0.05 (−0.30 to +0.19) | +0.12 (−0.08 to +0.32) |
+| slows down by 3% | 15% | 10% | +1.94 (+1.63 to +2.24) | +2.19 (+1.96 to +2.41) |
+| falls silent, others go on | 37% | 33% | +0.21 (−0.58 to +0.95) | −0.05 (−0.70 to +0.61) |
+
+*The last two columns: mean change in hundredths of the ln, which is nearly the same as %, with 95% limits.*
+
+- If such changes of whales come at any moment, they lean to neither side. They blunt the count and do not make it false.
+- They would look like an answer if they came with the calls *and* went mostly to slower whales. To read what a slowing by 3% reads, at least 28 more rows in 100 would have to pass to a slower whale than to a faster one.
+- Most of them show: seven in ten change by more than 6%. So a new line without a vote leaves such changes out. If a slowing is gone there, other whales may have made it, or a few that slow down a lot.
+- **Nobody can say row by row who clicks after the call.** We looked for a mark that does not use the pace, in the sound before the calls. In shape, the two halves of one row are more alike than those of two rows in 66% of all comparisons, where 50% is chance. An echo at a steady delay would mark a whale, but only one row in six has one in both halves, and in 60% of these it is the same.
+
 ## Is the caller among the listeners?
 
 Then "slower" could be the caller's own doing. One microphone cannot rule that out, but tags can say how often it happens. Off Dominica, of 69 calls that tagged whales made themselves after two minutes without one, a single one came from a whale with 7 listed clicks or more in the 15 s before, and that whale had stopped clicking more than 2 s before its call ([own_calls.py](own_calls.py), 16 tags, only the time before the calls was read). So by rule 6 none of the 69 callers would be a listener.
@@ -131,9 +146,10 @@ Then "slower" could be the caller's own doing. One microphone cannot rule that o
 
 **No slowing shown:** the lead is not borne out here, and the page says how small a slowing is still possible.
 
-Two more limits:
+Three more limits:
 
 - **Rows are not whales.** The echo of a whale off the sea surface can make a second row. So a call has one number, however many rows it has.
+- **A row can pass to another whale** ([above](#what-could-it-see)). If slower whales took over just when others call, this count would take it for a slowing.
 - **The whales hear calls that the program misses,** and some may be too far from the caller to hear it at all. Both make an answer look smaller.
 
 ## The second count, fixed now
@@ -174,6 +190,8 @@ The calls, the listeners and the rehearsal came out the same once more.
 - **The two minutes without a call before each of ours were searched.** The second round of T-2871 read every minute from an hour before the first call of an encounter to an hour after its last one, 5,275 stretches of four minutes, and none failed ([plan](../gulf-fast-start/plan-whole.md)). Its program misses calls, though. So it means: none that it found.
 
 *11:20 UTC.* Nothing in this count has changed. We have written down [how a second one will be done](#the-second-count-fixed-now), so that the answer tonight cannot shape it.
+
+*12:36 UTC.* No rule that decides the words has changed, and no sound after a call has been read. @eugeneasib asked whether a change of the whale that is heard can look like a slowing ([T-4498](https://github.com/DenisSergeevitch/whales2human/pull/4498)). It can, so we tried how much of it our count would take in ([above](#what-could-it-see), [program](silent.py)). One more line without a vote comes of it: the count with the changes beyond 6% left out, and beside it how many listeners change by more than that to each side.
 
 ## When
 

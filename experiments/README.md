@@ -65925,7 +65925,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 ## T-4480 Pace after a call in the Gulf of Mexico
 
-[Plan](pace-after-call/plan.md) · [the calls](pace-after-call/calls.csv) · [the listeners](pace-after-call/listeners.csv) · [program](pace-after-call/pace.py) and [a second one](pace-after-call/second.py) · recorded [rehearsal](pace-after-call/rehearse.txt), [test of fainter clicks](pace-after-call/faint.txt) and [count on tags](pace-after-call/own-calls.txt) · for a second count: [calls](pace-after-call/second-calls.csv), [program](pace-after-call/second_calls.py), [what it can see](pace-after-call/second-power.txt)
+[Plan](pace-after-call/plan.md) · [the calls](pace-after-call/calls.csv) · [the listeners](pace-after-call/listeners.csv) · [program](pace-after-call/pace.py) and [a second one](pace-after-call/second.py) · recorded [rehearsal](pace-after-call/rehearse.txt), [test of fainter clicks](pace-after-call/faint.txt), [test of rows that pass to another whale](pace-after-call/silent.txt) and [count on tags](pace-after-call/own-calls.txt) · for a second count: [calls](pace-after-call/second-calls.csv), [program](pace-after-call/second_calls.py), [what it can see](pace-after-call/second-power.txt)
 
 **Not scored yet.** Please do not run `after` and `score`: that is done once, not before 28 December 2026, 20:00 UTC. The steps below read no sound after the first click of a call. Python 3.10 or later with NumPy, SciPy, Numba and SoundFile.
 
@@ -65936,6 +65936,7 @@ python3 pace.py before FOLDER 8        # reads 3.3 GB from NOAA's bucket and kee
 python3 pace.py listeners FOLDER       # a quarter of a minute: 370 listeners at 198 calls, the same listeners.csv
 python3 pace.py rehearse FOLDER | diff - rehearse.txt && echo the same     # three to six minutes with 8 processes
 python3 faint.py FOLDER | diff - faint.txt && echo the same        # two minutes: what the count reads if clicks are missing
+python3 silent.py FOLDER | diff - silent.txt && echo the same      # a minute: what the count reads if a row passes to another whale
 python3 second.py FOLDER               # two minutes: 370 listeners, all the same, and -0.185 in 100 at 170 places without a call
 python3 own_calls.py S19A.csv clall.txt | diff - own-calls.txt && echo the same     # ten seconds: tables of S19A and S429C, not in this repository
 python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 calls of a second count, from the tables of #4386

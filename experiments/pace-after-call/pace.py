@@ -268,9 +268,9 @@ def mean(rows):
     v = np.array([float(o["change"]) for o in rows if o["change"] not in ("", None)]); v = v[np.isfinite(v)]; return float(np.clip(v, -CUT, CUT).mean()) if len(v) else np.nan
 
 
-def wide(rows):
-    """The same with the cut of T-3198: changes beyond WIDE are left out, smaller ones count in full."""
-    v = np.array([float(o["change"]) for o in rows if o["change"] not in ("", None)]); v = v[np.abs(v) <= WIDE]; return float(v.mean()) if len(v) else np.nan
+def wide(rows, most=WIDE):
+    """The same with the cut of T-3198: changes beyond WIDE are left out, smaller ones count in full. Or with another cut."""
+    v = np.array([float(o["change"]) for o in rows if o["change"] not in ("", None)]); v = v[np.abs(v) <= most]; return float(v.mean()) if len(v) else np.nan
 
 
 def stays(keys):
@@ -381,7 +381,7 @@ def again():
     for x in OUT: print(f"  A slowing by {x}%, which this count reads as {pct(READS[x])}, is " + ("ruled out" if o["a"][2] < READS[x] else "not ruled out") + " here.")
     with open(HERE / "clicks.csv", newline="") as f: N = list(csv.DictReader(f)); x = next(r for r in N if r["taken"]); print(f"  Clicks from 1 to 16 s behind over those in the 15 s before, mean ln: {float(N[0]['after_the_calls']):+.3f} at the calls, {float(N[0]['without_a_call']):+.3f} half a minute earlier" + (f", and {float(x['without_a_call']):+.3f} there with all clicks behind {x['db_less']} dB fainter." if x["db_less"] != "0" else ". So no clicks are missing, and nothing is struck."))
     print("\nWITHOUT A VOTE"); L = [r for r in R if r["listener"] != ""]
-    for place in ("call", "none"): q = [r for r in L if r["place"] == place]; print(f"  listeners {'at the calls' if place == 'call' else 'half a minute earlier'}: {len(q)}, lost {np.mean([r['change'] == '' for r in q]):.0%}, beyond the cut {np.mean([r['change'] != '' and abs(float(r['change'])) > CUT for r in q]):.1%}")
+    for place in ("call", "none"): q = [r for r in L if r["place"] == place]; print(f"  listeners {'at the calls' if place == 'call' else 'half a minute earlier'}: {len(q)}, lost {np.mean([r['change'] == '' for r in q]):.0%}, beyond the cut {np.mean([r['change'] != '' and abs(float(r['change'])) > CUT for r in q]):.1%}: slower {np.mean([r['change'] != '' and float(r['change']) > CUT for r in q]):.1%}, faster {np.mean([r['change'] != '' and float(r['change']) < -CUT for r in q]):.1%}")
     low = lambda r: float(r["level_db"]) < LOUD; lost = lambda q: f"{np.mean([r['change'] == '' for r in q]):.0%} of {len(q)}"
     for place in ("call", "none"): q = [r for r in L if r["place"] == place]; print(f"  lost {'after the calls' if place == 'call' else 'half a minute earlier'}: {lost([r for r in q if low(r)])} listeners below {LOUD:g} dB, {lost([r for r in q if not low(r)])} louder ones")
     tell("without rows: common stretch of the times between alike clicks", get("call", single), get("none", single), e); fast = np.array([k[3] == "fast" for k in keys])
@@ -389,6 +389,7 @@ def again():
     s = {u: np.nansum(np.where(e == u, a, 0)) for u in set(e)}; big = max(s, key=lambda u: abs(s[u])); tell(f"without encounter {big}, the one with the largest sum", np.where(e == big, np.nan, a), np.where(e == big, np.nan, b), e)
     own = {(r["deployment"], r["call"]) for r in table("gulf-mended/after-a-call/listeners.csv") if r["what"] == "bout" and r["own_ms"]}; k = np.array([x[1:3] in own for x in keys]); tell(f"without the {k.sum()} calls at which T-2886 follows an echo line that is the caller's own", np.where(k, np.nan, a), np.where(k, np.nan, b), e)
     tell(f"encounters less than {STAY} h apart at one recorder taken as one", a, b, stays(keys)); tell(f"with the cut of T-3198: changes beyond +-{WIDE} left out, smaller ones in full", get("call", wide), get("none", wide), e)
+    tell("only changes within the cut, so without most rows that pass to another whale", get("call", lambda q: wide(q, CUT)), get("none", lambda q: wide(q, CUT)), e)
     loud = lambda q: mean([r for r in q if r["listener"] != "" and not low(r)]); tell(f"listeners of {LOUD:g} dB or more only", get("call", loud), get("none", loud), e)
     eye = {r["call"] for name in ("after-a-call/looks.csv", "gulf-mended/gulf-fast-start/looks.csv", "gulf-mended/gulf-fast-start/whole-looks.csv") for r in table(name) if r["eye"] == "call"}; k = np.array([x[2] in eye for x in keys]); tell(f"only the {k.sum()} calls that somebody has looked at and kept", np.where(k, a, np.nan), np.where(k, b, np.nan), e)
 
