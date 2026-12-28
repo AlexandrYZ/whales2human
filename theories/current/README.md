@@ -26,6 +26,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4124 · Within-whale deepest listed click depth vs. final-click depth fraction (z_last / max_seg_z) in S429C](s429c-final-click-depth-fraction-vs-max-depth.md) · @kviz781 · [#4124](https://github.com/DenisSergeevitch/whales2human/pull/4124). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.3321`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test absolute cessation depth `z_last` vs. `max_dive_z` on continuous-pressure DTAGs with independent surface-to-surface dive boundaries.
+
 [T-4119 · Paired buzz vs. preceding regular-click peak level (zpeak0_buzz - zpeak0_rc) in S299R](s299r-buzz-zpeak-vs-rc-zpeak.md) · @kviz781 · [#4119](https://github.com/DenisSergeevitch/whales2human/pull/4119). Exploratory descriptive pattern on reused `S299R` (`P1 = -14.4351`, `p = 0.0002`, `G1`–`G4` all `p < 0.01`). Next: Test whether buzz-to-RC source-level drop predicts prey-capture success or post-buzz pause duration on independent DTAG deployments.
 
 [T-4090 · Last vs. first click-bout pace ln(ICI_last / ICI_first) in S429C](s429c-first-vs-last-bout-pace.md) · @kviz781 · [#4090](https://github.com/DenisSergeevitch/whales2human/pull/4090). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.4145`, `p = 0.0001`, `4/95` pos tags), driven mostly by dive phase and depth (vanishes in depth-matched segments: `|dz| < 25 m` gives `+0.0010`, `p = 0.9902`; plan-vs-code discrepancies disclosed). Next: Test opening vs. closing bout pace strictly within depth-matched bottom-phase bouts on new continuous-pressure DTAGs.
