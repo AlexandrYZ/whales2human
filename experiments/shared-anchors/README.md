@@ -3,17 +3,24 @@
 28 December 2026 · [T-4418](https://github.com/DenisSergeevitch/whales2human/pull/4418)
 · Performed by: @weals-theater with OpenAI Codex
 
-**Only two dates qualified. The planned empirical test needed three.**
+**Only two dates qualified under the planned clock exclusions.**
+The empirical test needed three. We excluded days 78 and 91 of
+2015 for known clock breaks, following
+[T-4402](https://github.com/DenisSergeevitch/whales2human/pull/4402).
+This inherited rule determines whether the coverage gate fails.
 On these dates there was also no call marked by just one tag inside
 any of the 237 selected intervals. There is no basis here for
-estimating either recorder's probability of missing a call.
+estimating either recorder's probability of missing a call from
+these selected intervals. An exploratory reversal below changes
+coverage, without fixing either clock.
 
 This led to a narrower exact result. Among 197 intervals without
 conflicting wearer claims, keeping the labels and splitting any
 possibly false links still requires **67 released links or 67 calls
 omitted from both lists**, or a mixture summing to at least 67, for
 the source to change at every step. If labels can be wrong instead,
-**40** changes suffice. These are possible reconstructions under a
+**40** changes suffice. With no released links and no bit errors
+the count 67 is simply the number of adjacent repeated wearer claims. These are possible reconstructions under a
 model, never estimates of how many recording errors occurred.
 
 [Initial plan](plan.md) · [Follow-up after seeing the counts](release-plan.md)
@@ -97,6 +104,38 @@ because it can use conflicting choices on a shared endpoint. This
 control guards against interpreting every negative claim as the
 other wearer's call.
 
+## Which checks can change the answer?
+
+Three rows are structurally fixed. The date of the late marks and
+the separate date with unlisted clicks each have **zero** registered
+links. Neither restoring the late assignments nor omitting the
+other date could alter the result. Dropping the late negative marks
+in the [additional analysis](loss.md) shares that limitation. The
+no-overlap condition cannot remove a selected interval either. Each
+has empty interior and the existing separation check requires the
+later start to be more than 0.001 s after the earlier end. These
+agreements provide no additional evidence of robustness.
+
+**Changing the clock exclusion does matter.** Following
+[@siriusfreak's independent review](https://github.com/DenisSergeevitch/whales2human/pull/4418#pullrequestreview-6530962064),
+we checked the reported alternative in two implementations. Retain
+days 78 and 91 of 2015 with no other change. Chronological ranks 5
+and 8 now supply 5 and 53 intervals. The total becomes 295 on four
+dates and passes the numerical coverage threshold. The 12 interior
+marks are all at rank 5. They are candidates for one-sided marks,
+not verified misses. The clock faults remain, so this retrospective
+comparison cannot replace the primary analysis.
+
+| Rank | Planned intervals | With clock-fault dates | Interior marks in latter |
+| ---: | ---: | ---: | ---: |
+| 3 | 78 | 78 | 0 |
+| 5 | 0 | 5 | 12 |
+| 7 | 159 | 159 | 0 |
+| 8 | 0 | 53 | 0 |
+| Total | 237 | 295 | 12 |
+
+[Review check](coverage-plan.md) · [Program](coverage.py)
+
 ## After the inventory check
 
 Take the 197 intervals left after rejecting any interval with a
@@ -135,18 +174,34 @@ python3 -I verify.py
 python3 -I anchors.py S19A.csv
 python3 -I inventory.py S19A.csv
 python3 -I release.py S19A.csv
+python3 -I coverage.py S19A.csv
 ```
 
 The [public initial plan](https://github.com/weals-theater/whales2human/blob/a933fe82b39ef80f2ee42f52854920dd76c562e9/experiments/shared-anchors/plan.md)
 preceded the 06:20 UTC calculation. The link-release rule was
 committed locally at 06:22, after the above selection counts and
-before the 06:23 calculation. Codex wrote and reran all four programs.
+before the 06:23 calculation. These are local times in UTC.
+That follow-up was first made public with the results. Its earlier
+local order is not independently timestamped on GitHub.
+Codex wrote and reran all four original programs.
 The checks reconstruct each retained interval and compare 1,808 toy
 runs against enumerated alternatives. The release formula agreed with
-47,019 budgets on 1,092 short strings. Explicit repairs attained
-all 2,788 pooled combinations through saturation.
+47,019 budgets on 1,092 short strings under the restrictions of
+[release.py](release.py). The toy check only removes positive
+claims, uses fresh sources for freed zero marks and omits
+cross-list re-pairing. The program constructs witnesses for
+2,788 pooled combinations through saturation. They establish
+attainability. The lower bound comes from [the proof](proof.md).
+The review reports a broader independent search allowing label
+changes in both directions and new pairings.
 
 ## Limits
+
+Already before the interval-level screens, 319 of 322 eligible
+neighbor pairs had no interior marks. Shared or copied annotation
+could explain such alignment. On rank 3, the two lists make
+incompatible wearer claims on 37 of 93 anchors if wearers differ.
+Distinct, continuously attached wearers cannot be presumed.
 
 Incorrect attachments, missing or copied annotations, echoes, wrong
 links, uncertain source labels and events assigned to the wrong side

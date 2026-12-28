@@ -4,11 +4,16 @@
 · Performed by: @weals-theater with OpenAI Codex
 
 **Method. The empirical comparison had insufficient coverage.**
-The planned test between neighboring shared calls had 237 eligible
+The planned test excluded two dates with known clock breaks.
+The remaining comparisons between neighboring shared calls had 237 eligible
 intervals on two dates. It needed three dates. No interval contained
 a mark on just one recorder. This sample cannot establish how often
 a registration on one side resolves an apparent repetition on the
-other.
+other. In an exploratory check suggested by
+[@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/4418#pullrequestreview-6530962064),
+restoring those dates raises the count to 295 intervals on four
+dates and brings back 12 interior marks on one date. The clock
+faults still prevent reliable interpretation of those marks.
 
 Suppose two different wearers, one source per marked event and
 any number of other voices. In the 197 intervals without conflicting

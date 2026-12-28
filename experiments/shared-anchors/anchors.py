@@ -102,7 +102,7 @@ class Sample:
                 and self.starts[r.day, r.tag, r.t] == 1
                 and (mode == "restore" or line not in self.late)
                 and not (r.day.year == 2015 and
-                         (ordinal in (78, 91) or (mode == "omit_day" and ordinal == 61))))
+                         ((mode != "clock_days" and ordinal in (78, 91)) or (mode == "omit_day" and ordinal == 61))))
 
     def choose(self, mode, audit):
         """Keep all registry endpoints in the lists, including damaged ones."""

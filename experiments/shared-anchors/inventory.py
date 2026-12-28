@@ -70,7 +70,7 @@ def recover(data, mode):
 
     def valid(i):
         d = m[i]["date"]
-        exclude = [78, 91]+([61] if mode == "omit_day" else [])
+        exclude = ([] if mode == "clock_days" else [78, 91])+([61] if mode == "omit_day" else [])
         return (m[i]["quality"] and (mode == "restore" or i not in late)
                 and (d.year != 2015 or int(d.strftime("%j")) not in exclude))
 

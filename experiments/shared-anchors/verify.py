@@ -105,7 +105,7 @@ def test_toys():
     print("Shared middle mark", f.control(run, "free"), f.frontier(run))
     assert f.control(run, "free") == (1, 1, 0)
     run = f.Run((1, 1, 1), (((), ()), ((), ())))
-    print("One release saves two", f.frontier(run))
+    print("One label correction removes two", f.frontier(run))
     assert f.frontier(run) == {0: 2, 1: 0}
 
 
