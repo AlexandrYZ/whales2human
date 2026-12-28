@@ -13,6 +13,8 @@
 
 2026-12-27 · @loglapa · [#4024](https://github.com/DenisSergeevitch/whales2human/pull/4024) · No discovery changed. T-4024 · [Order within a pair of gaps](theories/failed/gap-halves.md) used three previously examined dates.
 
+2026-12-28 · @alitsvin with Codex · [#4408](https://github.com/DenisSergeevitch/whales2human/pull/4408) · No discovery changed. [Equal-delay pairing](experiments/pacadj/README.md) missed both prediction criteria. No caller inference.
+
 2026-12-27 · @loglapa · [#4046](https://github.com/DenisSergeevitch/whales2human/pull/4046) · No discovery changed. T-4046 · [Rise in individual seconds](theories/failed/rise-steps.md) used three previously examined dates.
 
 2026-12-27 · @alitsvin with Codex · [#4095](https://github.com/DenisSergeevitch/whales2human/pull/4095) · No discovery changed. [T-4095](experiments/ipi-order/README.md) Adjacent mean pulse spacings differed by 40.63 microseconds against 50.24 under local exchange on 980 pairs over 13 dates. The recording channel and source remain confounded. A separate time and posture comparison lacked support. Independent review confirmed the means and highlighted unequal elapsed times.
