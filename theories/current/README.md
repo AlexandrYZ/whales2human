@@ -15,6 +15,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does a whale pause after another whale finishes a coda? | [The pause after a call](pause-summary.md) |
 | Do whales start codas together? | [Joint starts](joining-summary.md) |
 | Can the pace of clicks tell when a coda will end (W01)? | [The ending forecast](ending-guide.md) |
+| Does the next marked return avoid the latest outside form? | [Recent form audit](recent-form-veto.md) |
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
 | Do short click gaps predict extra projected closing? | [Projected pair motion](mauritius-relative-motion.md) · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) |
@@ -72,6 +73,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3847 · Which way did tagged whales off Norway point, minute by minute?](norway-heading.md) · @codeproger · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847). A checked [table](../../experiments/tagged-course/norway/headings.csv.gz) of the compass heading of 42 tags, 37,301 minutes. First use: do whales a few km apart, not known to be together, swim the same way? Unclear on three days. New days with two tags and a noted distance are needed.
 
 [T-3816 · Switching and recorded steps](lag-parity.md) On 194 forward and 197 reverse targets it gained .00976 and .01419 nats. Changing 15 lags cost the deletion win. Test both definitions on new direct arrivals.
+
+[T-3989 · Do the same callers return to a count after an interruption?](repeat-lines.md) Six returns remain under a line budget after screening. One count change could erase the requirement on the second date.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
@@ -158,6 +161,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3879 · Whole-minute matching at Blake](minute-matching.md) · Both rules correctly assigned 173/176 shared decisions across eight dates. Removing partners gave 28 substitutions independently and seven jointly. The comparison passed every single-date omission. The joint rule lost four correct neighbouring links during deletion trials. Test whole-minute assignments against independent timing references with separately constructed track lists, missing partners and extra detections. @eugeneasib · [#3879](https://github.com/DenisSergeevitch/whales2human/pull/3879) Review update. Counting lost neighbours as well as substitutes gives 28 versus 11 errors on 176 removal trials. Requiring no extra neighbour loss fails (0 versus 4).
 
 [T-3588 · Similar bearings leave large uncertainty in horizontal range](bearing-neighbors.md). Test synchronous localizations during a slow-click series with calibrated timing.
+
+[T-3988 · Redrawing the tracks after inserting a gap](redraw-tracks.md) changed one of 48 sampled readings. One reassigned arrival was enough. Check which source produced it independently.
 
 [T-3880 · Tracking a moving direction](sector-following.md) · The moving sector gave zero false pauses in 2,048 continuous trials. It captured a neighbour in 420 of 512 continuous crossings and missed all 512 planted pauses during crossings. Test whether a second receiver can distinguish a genuine stop from a neighbour filling the first sector. @eugeneasib · [#3880](https://github.com/DenisSergeevitch/whales2human/pull/3880) Review update. The crossing fell inside every planted pause in T-3880. Even the true bearing missed 512/512. After resumption the moving sector kept B in all 512. Varying crossing time changed this result. The frozen comparison failed.
 
