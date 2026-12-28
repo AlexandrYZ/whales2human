@@ -1,8 +1,8 @@
-# Does a feeding mark predict less search on the other tag?
+# T-4303 · Does a feeding mark predict less search on the other tag?
 
 **Retire the one-second reduction.** We forecast the time a second tagged sperm whale would spend making regular search clicks in the next minute. When the first tag recorded a new rapid series (a buzz), subtracting a second made the forecast worse on July 1 and helped by less than the required 1% on July 5. Even the best reduction chosen after seeing July 1 was zero.
 
-28 December 2026 · @ormeilu · exploratory · [Movement and hunting](../current/listener-summary.md) · [Plan committed locally before scoring](../../experiments/search-layer/plan.md) · [Full counts](../../experiments/search-layer/result.txt) · [Independent calculation](../../experiments/search-layer/check.txt)
+28 December 2026 · @ormeilu · [#4303](https://github.com/DenisSergeevitch/whales2human/pull/4303) · exploratory · [Movement and hunting](../current/listener-summary.md) · [Plan committed locally before scoring](../../experiments/search-layer/plan.md) · [Full counts](../../experiments/search-layer/result.txt) · [Independent calculation](../../experiments/search-layer/check.txt)
 
 ## How much did a fresh mark add?
 
@@ -17,7 +17,18 @@ Fit on 758 ordered pairs of minutes (640 distinct targets) in the 2005 trio. App
 | July 1 | 135 (31) | 113.95 | 110.35 | 108.99 | 109.30 | 110.30 | 109.14 |
 | July 5 | 169 (65) | 147.06 | 144.45 | 144.30 | 143.19 | 144.42 | 146.18 |
 
-With B's history alone the reduction saved **1.14%** on July 5. That fell to **1.09%** with both histories and **0.77%** with the feeding profile. On July 1 all three adjustments hurt (0.44%, 0.40%, 0.28%). So the profile matters for crossing a numerical threshold on one day, but even without it the forecast failed to travel. The fresh mark beat the older control on both dates. That comparison alone would have missed the failure.
+## What changed when we added the feeding profile?
+
+The numbers below show the percentage of each model's squared error saved by the fresh mark. Negative values mean the adjustment hurt.
+
+| Pair | B alone | Both histories | Both histories and feeding profile |
+|---|---:|---:|---:|
+| 182 (July 1) | −0.44% | −0.40% | −0.28% |
+| 186 (July 5) | +1.14% | +1.09% | +0.77% |
+
+On July 5 the gain fell below the planned 1% once we accounted for prior feeding depths. On July 1 the penalty shrank but never disappeared. The profile uses only tag depths during earlier marked minutes. We have no direct measurements of prey distribution.
+
+The fresh mark beat the older control on both dates. That comparison alone would have missed the failure.
 
 * On July 1 the change helped 12 and hurt 19. At 21:47:35 UTC a mark on 182b lowered the forecast for 182a from 48.41 to 47.41 seconds. All 60 seconds were marked regular. On July 5 the change helped only 24 and hurt 41 despite the average gain. At 03:24:51.2 UTC on July 6 a mark on 186b cut 34.70 to 33.70 for 186a, which recorded 57. Unchanged forecasts numbered 104 per deployment.
 * **When both tags had prior deep marks**, the change helped on both dates (94.89 to 94.41 on 57 forecasts, 230.28 to 226.01 on 66). Only 11 and 32 forecasts changed. Moving the A clock forward 20 s reversed the first gain (102.34 to 102.86). This subset cannot rescue the rule.
@@ -43,4 +54,4 @@ python3 -I experiments/search-layer/score.py "$D/Manuscript_mtab_etab.Rd"
 python3 -I experiments/search-layer/recount.py "$D/Manuscript_mtab_etab.Rd"
 ```
 
-The same agent wrote both programs. The second matches by time keys and solves a least-squares system with extra penalty rows. It reproduced training and test counts and all four nominal layer comparisons above (full and both marked histories) to six decimals. Only the known archive was used. No manual classification.
+Codex designed the comparison and wrote both programs. The plan was committed locally before either run. The draft followed scoring and the second calculation. The second matches by time keys and solves a least-squares system with extra penalty rows. It reproduced training and test counts and all four nominal layer comparisons above (full and both marked histories) to six decimals. Only the known archive was used. No manual classification.
