@@ -26,6 +26,8 @@ know neither the true clocks nor these distances to such precision.
 [Fourth observation after the first inverse fit](../../experiments/attached-source/return.md) ·
 [Inputs and replay](../../experiments/attached-source/README.md)
 
+**Posture follow-up, 27 December.** [#3796](https://github.com/DenisSergeevitch/whales2human/pull/3796) found the precise recorded-axis proxy incompatible with the acceleration limit. [T-3808](axis-tolerance.md) lets the paths move and brackets the minimum worst correction at 14.68–16.75 cm for a five-metre radius, nominal posture times and at least four metres of receiver spacing. Neither timing nor calibration is independently known.
+
 ## Exactly what stays fixed?
 
 Let A and B be the positions of the two tags in a common frame.
