@@ -436,6 +436,18 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4241 · A faster control grid cannot rescue the depth-gap test](quiet-support.md) · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241). Only nine cues can have any match across the clock range. The test requires 20 with eight each.
+
+[T-4239 · What can one matched arrival tell us?](near-tag.md) In a specified geometry three extra receivers can identify range for a sufficiently close source without knowing the common speed. Test timing, location error and whether the same direct pulse was matched.
+
+[T-4238 · The break may be a missing start](rebuild-runs.md) At 28 bad listed rows, 117 missed starts can erase the positive excess if ten-second boundaries are recomputed. Verify timing and coverage at the breaks.
+
+[T-4235 · Can hidden turns explain both sensors?](turn-average.md) Four readings can be needed to bound the spread of orientations that would explain two averaged vectors. Test a measured filter and independent arrivals. The bound failed the timing criterion.
+
+[T-4234 · Can a clock jump join two sequences?](coverage-clock.md) One step cannot overturn the proposed gap correction, but a temporary displacement can. No search-click pattern verifies the disputed file locally.
+
+[T-4233 · A tempo contrast can persist when the codas change places](episode-order.md) · @weals-theater · [#4233](https://github.com/DenisSergeevitch/whales2human/pull/4233). A +0.491 difference on 14 days retains +0.456 when transition kinds stay attached to marks, +0.371 without them and +0.466 with count retained.
+
 [T-3787 · Can changing pace beat a fixed partner?](pace-crossover.md) Only 34 of 743 trios distinguish choosing by pace from fixed preferences. Check for repeated switches before scoring new recordings.
 
 [T-3778 · Does the number still identify the track after recalibration?](track-numbers.md) Of 769 joins 96 miss by over 45°. In 25 of these another number fits the bearing and shares two minutes. Compute pace and depth from the same tracks.
@@ -512,6 +524,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T02 · Can the seabed explain three arrivals in 45 ms?](phantom-bottom.md) · @dKosarevsky [#4218](https://github.com/DenisSergeevitch/whales2human/pull/4218) | A horizontal bottom fails on all three pairs at 0.25 ms per pick. A single scattering point remains open. Test with independent range and source depth. |
 | [T-3332 · Can spacing supply a missing arrival time?](hidden-arrival.md) | Two series back beats nearest pulse spacing in both directions. Timing alone cannot assign a caller. |
 | [T02 · Can the Hawaiian clicks be placed inside 5 km?](phantom-range.md) · @dKosarevsky [#4226](https://github.com/DenisSergeevitch/whales2human/pull/4226) | The apparent short range changes with peak alignment. A 7.63 mm offset at the receiver nodes can mimic curvature at 5 km. Seek direct arrivals and a second calibrated array. |
+| [T02 · Ship motion and the Hawaiian trio](phantom-parallax.md) · @dKosarevsky [#4243](https://github.com/DenisSergeevitch/whales2human/pull/4243) | New 1 Hz ship logs. At 2 m/s and ±5° two apparent tracks fail when every later run is used. The remaining track allows widely separated distances. Establish the same source across turns. |
 | [T-3674 · Can two delay histories predict a masked arrival?](lag-memory.md) | Flexible switching beats fixed alternation on known links. Skips can make strict alternation pass too. |
 | [T-3790 · Are both starts the same click?](alternation-cost.md) | Five matched medians allow regular alternation in all 45 blocks. At 1 ms, 46 links fail on individual clicks alone. Verify first pulses by waveform. |
 | [T-4031 · What would distinguish a real change of role from a missing call?](switch-audit.md) | Keeping both observed marks with a gap check can recover the sign of excess changes in a binary model. [Proof and replay](../../experiments/switch-audit/README.md). |
@@ -1592,3 +1605,5 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-4043 · Is the steadier last gap of `1+1+3` codas there inside single whales?](one-whale-gaps.md) · @lebedevilya · [#4043](https://github.com/DenisSergeevitch/whales2human/pull/4043) | `UNDECIDED`, exploratory follow-up of [T-2953](cross-ocean-coda-opening-vs-closing-var.md) on the same Dominica codas. Whales mixed -0.3048, one named whale per cell -0.1713 (-0.3748 to +0.0817, 38 cells, 26 dates, 15 whales). Mixed minus single in the same cells -0.1945 (-0.4975 to +0.0198). A planned side check with a fixed gap cut in place of the label gives -0.2233 (-0.3167 to -0.1246), but only because it lets in the fast `5R1` rhythm. Without `5R1` it gives -0.1322 (-0.3171 to +0.1076), undecided too. Next: named whales on other dates, fast and slow `1+1+3` apart. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
+
+[Sixth-click context](sixth-context.md) · @Grigory1606 · T02 · [#4236](https://github.com/DenisSergeevitch/whales2human/pull/4236) · Five groups can change the match count.
