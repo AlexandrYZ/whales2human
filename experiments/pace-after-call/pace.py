@@ -83,7 +83,7 @@ def finder():
     whale._energy = mended.right; return whale
 
 
-def store(folder, r, part): return pathlib.Path(folder) / f"{r['deployment']}_{r['call']}.{part}.npz"
+def store(folder, r, part): return pathlib.Path(folder) / f"{r['deployment']}_{r['call']}.{dict(before='cut').get(part, part)}.npz"      # not .before, as it was when the sound still ran past the first click
 
 
 def read(a):
@@ -93,10 +93,11 @@ def read(a):
     w = finder(); c0, c1 = float(r["first"]), float(r["last"]); got = [0]; get = w.fetch
 
     def fetch(n, x, y): got[0] += y - x; return get(n, x, y)
-    w.fetch = fetch; x0, x1 = (c0 - WINDOW - back(r) - EDGE, c0) if part == "before" else (c0 - 2 * EDGE, c1 + WAIT + WINDOW + .05)
+    w.fetch = fetch; x0, x1 = (c0 - WINDOW - back(r) - EDGE, c0) if part == "before" else (c0 - 4 * EDGE, c1 + WAIT + WINDOW + .05)      # 2 s: the noise level feels the start of a piece for 1.25 s
     try: x, t0 = w.sound(r["file"], int(r["bytes"]), x0, x1)
     finally: w.fetch = get
     if t0 > x0 + .01 or t0 + len(x) / w.FS < x1 - .05: return -1
+    if part == "before": x = x[:int(np.ceil(c0 * w.FS)) - round(t0 * w.FS)]      # sound() reads a little further; its noise level must not know the call
     z = w.clicks(x); t = z["t"] + t0; k = t < c0 - SEAM if part == "before" else t >= c0 - SEAM; tmp = name.with_name(name.name + ".part.npz"); np.savez_compressed(tmp, t=t[k], s=z["s"][k], w=z["w"][k], got=got[0]); tmp.rename(name); return got[0]
 
 
@@ -224,9 +225,10 @@ def whale(rng, t, s, W, c0, c1, encounter, factor):
 
 
 def clicks(folder, r, place):
-    """Clicks around a call ('call'), around the place without one half a minute earlier ('none'), or around that with time running backwards ('turned'); clicks of known calls are struck."""
+    """Clicks around a call ('call'), around the place without one half a minute earlier ('none'), or around that with time running backwards ('turned'). Clicks of known calls are struck, and at the place also what lies where they
+    would lie if they had come so much earlier. 'own': there only for this call and earlier ones, not for those that follow."""
     z = [np.load(store(folder, r, p)) for p in (("before", "after") if place == "call" and store(folder, r, "after").exists() else ("before",))]; t, s, W = (np.concatenate([x[k] for x in z]) for k in "tsw"); d = 0. if place == "call" else back(r); c0, c1 = float(r["first"]) - d, float(r["last"]) - d
-    k = strike(t, np.concatenate([x - d for x in KNOWN[0][r["deployment"], r["call"].split("@")[0]].values()])); t, s, W = t[k], s[k], W[k]; return (-t[::-1], s[::-1], np.ascontiguousarray(W[::-1]), -c1 - WAIT, -c0 - WAIT) if place == "turned" else (t, s, W, c0, c1)
+    k = strike(t, np.concatenate([x - d for x in KNOWN[0][r["deployment"], r["call"].split("@")[0]].values() if place != "own" or x[0] <= float(r["first"]) + .001])); t, s, W = t[k], s[k], W[k]; return (-t[::-1], s[::-1], np.ascontiguousarray(W[::-1]), -c1 - WAIT, -c0 - WAIT) if place == "turned" else (t, s, W, c0, c1)
 
 
 def faint(t, s, W, c1, less):
@@ -240,13 +242,13 @@ def amount(a):
 
 
 def one(a):
-    """a: folder, call, place, number for the lot, and what is planted: '' or 'shake', 'strange' and how many, 'whale' and by what its steps grow; or 'faint' and by how many dB."""
+    """a: folder, call, place, number for the lot, and what is planted: '' or 'shake', 'strange' and how many, 'whale' and by what its steps grow; or 'faint' (or 'fade', without the second way of common()) and by how many dB."""
     folder, r, place, number, what, much = a; t, s, W, c0, c1 = clicks(folder, r, place); rng = np.random.default_rng([SEED, number]); m = None
     if what == "shake": t, s, W, m = shake(rng, t, s, W, c1)
     if what == "strange": t, s, W, m = strange(rng, t, s, W, c1, much)
-    if what == "faint": t, s, W = faint(t, s, W, c1, much)
+    if what in ("faint", "fade"): t, s, W = faint(t, s, W, c1, much)
     if what == "whale": t, s, W, m = whale(rng, t, s, W, c0, c1, r["encounter"], much)
-    return follow(ENGINE[0], t, s, W, c0, c1, m), np.nan if what in ("shake", "whale") else common(ENGINE[0], t, s, W, c0, c1)
+    return follow(ENGINE[0], t, s, W, c0, c1, m), np.nan if what in ("shake", "whale", "fade") else common(ENGINE[0], t, s, W, c0, c1)
 
 
 def every(folder, C, place, what="", much=0, first=0, whales=None, jobs=8):
@@ -292,18 +294,54 @@ def parts(v, e, U): return np.array([v[(e == u) & np.isfinite(v)].sum() for u in
 
 
 def answer(a, b, e, draws=LOTS, lots=10_000):
-    """a: change at the calls, b: at the places without one, e: encounter of each. Means, 95% limits (encounters drawn with replacement) and chances of a, of b and of a less b."""
+    """a: change at the calls, b: at the places without one, e: encounter of each. Means, 95% limits (encounters drawn with replacement) and chances of a, of b and of a less b. Without a single number: no mean, and chance 1."""
     U = np.unique(e); (A, n), (B, m) = parts(a, e, U), parts(b, e, U); q = np.random.default_rng([SEED, 9]).integers(0, len(U), (lots, len(U))); o = {}
+    N, M = n.sum() or np.nan, m.sum() or np.nan
     with np.errstate(all="ignore"): p, r = A[q].sum(1) / n[q].sum(1), B[q].sum(1) / m[q].sum(1)
-    for name, x, seen, D in (("a", A / n.sum(), A.sum() / n.sum(), p), ("b", B / m.sum(), B.sum() / m.sum(), r), ("a-b", A / n.sum() - B / m.sum(), A.sum() / n.sum() - B.sum() / m.sum(), p - r)): o[name] = (seen, *np.nanpercentile(D, [2.5, 97.5]), lot(x[x != 0], 1 + len(o), draws))
+    for name, x, D in (("a", A / N, p), ("b", B / M, r), ("a-b", A / N - B / M, p - r)): seen = x.sum(); o[name] = (seen, *np.nanpercentile(D, [2.5, 97.5]), lot(x[x != 0], 1 + len(o), draws)) if np.isfinite(seen) else (np.nan, np.nan, np.nan, 1.)
     return o
 
 
 def word(o):
-    """The word of plan.md."""
-    if o["a"][3] <= FIRST and o["a-b"][3] <= SECOND and o.get("a-c", o["a-b"])[3] <= SECOND: return "slower after a call, and more than before it"
-    if o["a"][3] <= FIRST: return "slower after a call, but not shown to be more than before it"
+    """The word of plan.md. It needs all three tests, and a chance counts only where there is a number."""
+    ok = lambda k, most: bool(np.isfinite(o[k][0])) and o[k][3] <= most
+    if not np.isfinite(o["a"][0]): return "nothing can be said: no listener was followed"
+    if ok("a", FIRST) and ok("a-b", SECOND) and ok("a-c", SECOND): return "slower after a call, and more than before it"
+    if ok("a", FIRST): return "slower after a call, but not shown to be more than before it"
     return "no slowing shown"
+
+
+def states(folder, C):
+    """At every place without a call, with all clicks behind it 0, .5, 1 ... 12 dB fainter: the change, and the ln of rule 8a. And whether a listener was there before it. Worked out once and kept in FOLDER."""
+    from multiprocessing import Pool
+    name = pathlib.Path(folder) / "states.npz"
+    if not name.exists():
+        with Pool(8, begin) as pool: M = np.array(pool.map(amount, [(folder, r, "none") for r in C], chunksize=4)).T
+        X = [every(folder, C, "none", "fade", float(less)) for less in LESS]; np.savez(name, V=[[mean(x[0]) for x in Y] for Y in X], M=M, there=[bool(x[0]) for x in X[0]])
+    z = np.load(name); return z["V"], z["M"], z["there"]
+
+
+def made_up(rng, V, M, e, here, lost, gain, fade=0, draws=10_000, lots=1000):
+    """One made-up count with all tests of rule 9. Its places are drawn from the real ones, each with its change and its number of clicks for every number of dB less. A call gets gain, less half of the change at the place before it, plus .87 of
+    another draw; and its number of clicks in the same way, as if all clicks behind the calls were LESS[fade] fainter. How many clicks are then struck at the places is found by rule 8a, as in the count."""
+    base = np.nanmean(V[0]); w = V[0][np.isfinite(V[0])] - base; q, z = rng.integers(0, V.shape[1], (2, len(e))); b = V[0][q] - base; a = np.where(here & (rng.random(len(e)) >= lost), gain - .5 * np.nan_to_num(b) + .75 ** .5 * rng.choice(w, len(e)), np.nan)
+    m = M[0] - M[0].mean(); n = (M[fade].mean() - .5 * m[q] + .75 ** .5 * m[z])[here].mean(); N = M[:, q][:, here].mean(1); i = int(np.argmin(np.abs(N - n))) if n < N[0] else 0
+    o = answer(a, b, e, draws, lots); o["a-c"] = answer(a, V[i][q] - base, e, draws, 10)["a-b"]; return o, i
+
+
+STUDY, STUDIES = [None], 4000
+
+
+def prepare(a): STUDY[0] = a
+
+
+def study(a): seed, lost, gain, fade, lots = a; V, M, e, here = STUDY[0]; return made_up(np.random.default_rng(seed), V, M, e, here, lost, gain, fade, lots=lots)
+
+
+def studies(world, seed, lost, gain, fade=0, lots=1000):
+    """4,000 made-up counts, each with a seed of its own."""
+    from multiprocessing import Pool
+    with Pool(8, prepare, (world,)) as pool: return pool.map(study, [([SEED, *seed, k], lost, gain, fade, lots) for k in range(STUDIES)], chunksize=50)
 
 
 def pct(x): return f"{100 * (np.exp(x) - 1):+.1f}%"
@@ -334,7 +372,7 @@ def rehearse(folder):
     from multiprocessing import Pool
     C = calls(); e = np.array([int(r["encounter"]) for r in C]); get = lambda X: (np.array([mean(x[0]) for x in X]), np.array([x[1] for x in X])); seen = lambda X: sum(np.isfinite(o["change"]) for x in X for o in x[0]); show = lambda v: f"{pct(np.nanmean(v))} +- {100 * np.nanstd(v, ddof=1) / np.isfinite(v).sum() ** .5:.1f}, {np.isfinite(v).sum()} calls"
     print("The count at the places without a call, 15 s against 15 s. A mean of nought is right for both lines.")
-    for name, place in (("as it was", "none"), ("time turned round", "turned")):
+    for name, place in (("as it was", "none"), ("time turned round", "turned"), ("as it was, but calls that follow leave no mark there", "own")):
         X = every(folder, C, place); v, u = get(X); L = [o for x in X for o in x[0]]; print(f"  {name}: {show(v)}, spread {np.nanstd(v, ddof=1):.3f}; of {len(L)} listeners lost {np.mean([not np.isfinite(o['change']) for o in L]):.0%}, beyond the cut {np.mean([abs(o['change']) > CUT for o in L]):.0%} | without rows: {show(u)}", flush=True)
         if place == "none": v0, u0, n0, lost = v, u, seen(X), np.mean([not np.isfinite(mean(x[0])) for x in X if x[0]])
     false = np.mean([seen(every(folder, C, "none", "shake", first=1000 * k)) for k in range(3)]) / n0; print(f"Every click moved by .1 s at random, so that nobody keeps a beat: {false:.0%} as many listeners are followed. So many may be false.", flush=True)
@@ -346,14 +384,14 @@ def rehearse(folder):
     print(f"A whale planted at the {len(C)} places, twice, one of {len(D)} real rows of other encounters: found {np.isfinite(P[0]).mean() + np.isnan(P[0]).mean():.0%}, followed {np.isfinite(P[0]).mean():.0%}")
     for x in P: k = np.isfinite(P[0]) & np.isfinite(P[x]); d = np.clip(P[x][k], -CUT, CUT) - (np.clip(P[0][k], -CUT, CUT) if x else 0); gain[x] = d.mean() * (1 - false) if x else 0.; print(f"  {f'slower by {x}% behind the place' if x else 'going on evenly'}: reads {100 * d.mean():+.2f} +- {100 * d.std(ddof=1) / len(d) ** .5:.2f}" + (f", and {100 * gain[x]:+.2f} in the count, if {false:.0%} of the rows are false" if x else ""), flush=True)
     assert all(abs(READS[x] - gain[x]) < .001 for x in OUT), f"READS at the head of the program is not what the count reads: {gain}"
-    H = heard(); n = np.array([(r["deployment"], r["call"]) in H for r in C]); has = np.isfinite(v0); w = v0[has] - v0[has].mean(); rng = np.random.default_rng([SEED, 7])
-    print(f"Made-up studies, 1,000 each: the {n.sum()} calls with a listener, {lost:.0%} of them without a change as here; changes drawn from the places without a call, that of a call and that of the place before it linked by -.5 as neighbours are")
+    H = heard(); n = np.array([(r["deployment"], r["call"]) in H for r in C]); V, M, there = states(folder, C)
+    print(f"Made-up studies, {STUDIES:,} each: the {n.sum()} calls with a listener, {lost:.0%} of them without a change as here; changes drawn from the places without a call, that of a call and that of the place before it linked by -.5 as neighbours are; all three tests, the clicks struck as rule 8a says")
     for x in (0, *SIZES):
-        T, low = defaultdict(int), defaultdict(int)
-        for _ in range(1000):
-            b = rng.choice(w, len(C)); a = gain[x] - .5 * b + .75 ** .5 * rng.choice(w, len(C)); a = np.where(n & (rng.random(len(C)) >= lost), a, np.nan); q = answer(a, np.where(has, b, np.nan), e, 10_000, 1000); T[word(q)] += 1
+        T, low, struck = defaultdict(int), defaultdict(int), 0
+        for q, i in studies((V, M, e, n), (7, int(10 * x)), lost, gain[x]):
+            T[word(q)] += 1; struck += i > 0
             for y in OUT: low[y] += q["a"][2] < READS[y]
-        print(f"  {f'{x}% slower' if x else 'no effect'}: " + ", ".join(f"\"{k}\" {v / 10:.1f}%" for k, v in sorted(T.items())) + "; ruled out: " + ", ".join(f"{y}% in {low[y] / 10:.0f}%" for y in OUT), flush=True)
+        print(f"  {f'{x}% slower' if x else 'no effect'}: " + ", ".join(f"\"{k}\" {100 * v / STUDIES:.1f}%" for k, v in sorted(T.items())) + "; ruled out: " + ", ".join(f"{y}% in {100 * low[y] / STUDIES:.0f}%" for y in OUT) + f"; clicks struck at the places in {100 * struck / STUDIES:.0f}%", flush=True)
 
 
 def score(folder):
@@ -361,14 +399,14 @@ def score(folder):
     from multiprocessing import Pool
     Q = [r for r in C if (r["deployment"], r["call"]) in H]; X = every(folder, C, "none"); Y = every(folder, Q, "call"); o = []
     with Pool(8, begin) as pool: N = {p: np.array(pool.map(amount, [(folder, r, p) for r in Q], chunksize=4)).mean(0) for p in ("call", "none")}
-    less = float(LESS[np.argmin(np.abs(N["none"] - N["call"][0]))]) if N["call"][0] < N["none"][0] else 0.; Z = every(folder, C, "none", "faint", less) if less else X
+    less = float(LESS[np.argmin(np.abs(N["none"] - N["call"][0]))]) if N["call"][0] < N["none"][0] else 0.; Z = every(folder, C, "none", "faint", less) if less else X; X2 = every(folder, C, "own"); Z2 = every(folder, C, "own", "faint", less) if less else X2
     write("clicks.csv", [dict(db_less=f"{x:g}", after_the_calls=f"{N['call'][0]:.4f}" if not i else "", without_a_call=f"{N['none'][i]:.4f}", taken="yes" if x == less else "") for i, x in enumerate(LESS)])
     with open(HERE / "listeners.csv", newline="") as f: said = [(r["call"], r["steps"], r["pace_s"]) for r in csv.DictReader(f)]
     assert said == [(r["call"], str(l["steps"]), f"{np.exp(l['pace']):.4f}") for r, y in zip(Q, Y) for l in y[0]], "not the listeners that were published"
     Y = iter(Y)
-    for r, x, z in zip(C, X, Z):
+    for r, x, z, x2, z2 in zip(C, X, Z, X2, Z2):
         y = next(Y) if (r["deployment"], r["call"]) in H else ([], np.nan)
-        for place, (L, u) in (("call", y), ("none", x), ("fewer", z)):
+        for place, (L, u) in (("call", y), ("none", x), ("fewer", z), ("own", x2), ("own fewer", z2)):
             for i, l in enumerate(L or [None]): o.append(dict(encounter=r["encounter"], deployment=r["deployment"], call=r["call"], kind=r["kind"], place=place, listener="" if l is None else i, steps="" if l is None else l["steps"], later="" if l is None else l["later"], pace_s="" if l is None else f"{np.exp(l['pace']):.4f}", change="" if l is None or not np.isfinite(l["change"]) else f"{l['change']:.5f}", level_db="" if l is None else f"{l['level']:.1f}", without_rows="" if i or not np.isfinite(u) else f"{u:.3f}"))
     write("rows.csv", o); again()
 
@@ -390,6 +428,7 @@ def again():
     own = {(r["deployment"], r["call"]) for r in table("gulf-mended/after-a-call/listeners.csv") if r["what"] == "bout" and r["own_ms"]}; k = np.array([x[1:3] in own for x in keys]); tell(f"without the {k.sum()} calls at which T-2886 follows an echo line that is the caller's own", np.where(k, np.nan, a), np.where(k, np.nan, b), e)
     tell(f"encounters less than {STAY} h apart at one recorder taken as one", a, b, stays(keys)); tell(f"with the cut of T-3198: changes beyond +-{WIDE} left out, smaller ones in full", get("call", wide), get("none", wide), e)
     tell("only changes within the cut, so without most rows that pass to another whale", get("call", lambda q: wide(q, CUT)), get("none", lambda q: wide(q, CUT)), e)
+    tell("calls that follow leave no mark at the places without a call", a, get("own", mean), e, get("own fewer", mean))
     loud = lambda q: mean([r for r in q if r["listener"] != "" and not low(r)]); tell(f"listeners of {LOUD:g} dB or more only", get("call", loud), get("none", loud), e)
     eye = {r["call"] for name in ("after-a-call/looks.csv", "gulf-mended/gulf-fast-start/looks.csv", "gulf-mended/gulf-fast-start/whole-looks.csv") for r in table(name) if r["eye"] == "call"}; k = np.array([x[2] in eye for x in keys]); tell(f"only the {k.sum()} calls that somebody has looked at and kept", np.where(k, a, np.nan), np.where(k, b, np.nan), e)
 

@@ -97,7 +97,7 @@ def listen(t, s, W, first, last):
 
 def sound(folder, r, what):
     """Clicks around a call or around its place without one, less those of known calls; and the first and last click of the call, or the same moments there."""
-    name = f"{r['deployment']}_{r['call']}"; parts = [np.load(pathlib.Path(folder) / f"{name}.{p}.npz") for p in (["before", "after"] if what == "call" else ["before"])]; t, s, W = (np.concatenate([p[k] for p in parts]) for k in "tsw"); first, last = float(r["first"]), float(r["last"]); back = 0. if what != "none" else last - first + 16
+    name = f"{r['deployment']}_{r['call']}"; parts = [np.load(pathlib.Path(folder) / f"{name}.{p}.npz") for p in (["cut", "after"] if what == "call" else ["cut"])]; t, s, W = (np.concatenate([p[k] for p in parts]) for k in "tsw"); first, last = float(r["first"]), float(r["last"]); back = 0. if what != "none" else last - first + 16
     if what == "who": k = t < first - .02; t, s, W = t[k], s[k], W[k]
     known = np.array(CALLS[r["deployment"], r["call"].split("@")[0]]) - back; k = np.array([np.min(np.abs(known - x)) > .004 for x in t], bool) if len(t) else np.zeros(0, bool); return t[k], s[k].astype(float), W[k], first - back, last - back
 
@@ -119,8 +119,9 @@ def of_call(x): v = [min(.06, max(-.06, c)) for _, _, c in x if c is not None]; 
 
 
 def total(v, e):
-    """Mean over the calls, and the chance of one as high if the sum of every encounter kept or changed its sign by lot."""
+    """Mean over the calls, and the chance of one as high if the sum of every encounter kept or changed its sign by lot. Without a single number: none, and 1."""
     S = collections.defaultdict(float); n = sum(x is not None for x in v)
+    if not n: return math.nan, 0, 1.
     for x, u in zip(v, e): S[u] += x or 0.
     S = np.array([x for x in S.values() if x]); lots = np.random.default_rng(1).integers(0, 2, (100_000, len(S))) * 2 - 1; return S.sum() / n, n, float((lots @ S >= S.sum() - 1e-12).mean())
 
@@ -136,5 +137,5 @@ if __name__ == "__main__":
             d = [(x or 0.) / n2 - (y or 0.) / n for x, y in zip(a, b)]; m3, _, p3 = total(d, e); print(f"the first less the second: {100 * (m2 - m):+.3f}, chance {p3:.4f}")
             here, there = (np.mean(pool.map(left, [(sys.argv[1], r, w) for r in Q], 4), 0) for w in ("call", "none")); x = int(np.argmin(np.abs(there - here[0]))) / 2 if here[0] < there[0] else 0; print(f"clicks behind over before, mean ln: {here[0]:+.3f} at the calls, {there[0]:+.3f} without a call, {there[int(2 * x)]:+.3f} there with {x:g} dB less")
             fewer = pool.map(place, [(sys.argv[1], r, "none", x) for r in R], 4) if x else none; c = [of_call(y) for y in fewer]; m4, n4, p4 = total(c, e); d = [(y or 0.) / n2 - (z or 0.) / n4 for y, z in zip(a, c)]; print(f"places with as many clicks missing: mean change {100 * m4:+.3f} at {n4} calls, chance {p4:.4f}; the calls less these: {100 * (m2 - m4):+.3f}, chance {total(d, e)[2]:.4f}")
-            one = {(r["deployment"], r["call"], w, i): (n, c) for r, w, x in [(r, "call", got.get((r["deployment"], r["call"]), [])) for r in R] + [(r, "none", x) for r, x in zip(R, none)] + [(r, "fewer", x) for r, x in zip(R, fewer)] for i, (n, _, c) in enumerate(x)}; two = {(r["deployment"], r["call"], r["place"], int(r["listener"])): (int(r["steps"]), float(r["change"]) if r["change"] else None) for r in lines(HERE / "rows.csv") if r["listener"]}
+            one = {(r["deployment"], r["call"], w, i): (n, c) for r, w, x in [(r, "call", got.get((r["deployment"], r["call"]), [])) for r in R] + [(r, "none", x) for r, x in zip(R, none)] + [(r, "fewer", x) for r, x in zip(R, fewer)] for i, (n, _, c) in enumerate(x)}; two = {(r["deployment"], r["call"], r["place"], int(r["listener"])): (int(r["steps"]), float(r["change"]) if r["change"] else None) for r in lines(HERE / "rows.csv") if r["listener"] and r["place"] in ("call", "none", "fewer")}
             alike = lambda x, y: x[0] == y[0] and (x[1] is None) == (y[1] is None) and (x[1] is None or abs(x[1] - y[1]) < 1e-4); print(f"rows: {len(one)} here, {len(two)} in rows.csv, {sum(k in two and alike(v, two[k]) for k, v in one.items())} the same (steps, and the change to within .0001)")

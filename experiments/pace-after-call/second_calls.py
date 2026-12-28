@@ -37,21 +37,20 @@ def make(folder):
 
 
 def study(a):
-    """One made-up count: chance of A, chance of A less B."""
-    x, seed, w, e, has, lost, share = a; rng = np.random.default_rng([4480, seed]); n = len(e); b = rng.choice(w, n); v = READS[x] - .5 * b + .75 ** .5 * rng.choice(w, n); there = (rng.random(n) < share) & (rng.random(n) >= lost)
-    q = pace.answer(np.where(there, v, np.nan), np.where(rng.random(n) < has, b, np.nan), e, 10_000, 1000); return q["a"][3], q["a-b"][3], q["a"][2]
+    """One made-up count as in pace.py: chance of A, the highest of the three chances, upper limit of A."""
+    x, seed, V, M, e, lost, share = a; rng = np.random.default_rng([4480, seed]); o, _ = pace.made_up(rng, V, M, e, rng.random(len(e)) < share, lost, READS[x]); return o["a"][3], max(o[k][3] for k in ("a", "a-b", "a-c")), o["a"][2]
 
 
 def power(folder):
     from multiprocessing import Pool
-    C = pace.calls(); X = pace.every(folder, C, "none"); v = np.array([pace.mean(x[0]) for x in X]); w = v[np.isfinite(v)] - np.nanmean(v); H = pace.heard(); share = np.mean([(r["deployment"], r["call"]) in H for r in C]); lost = np.mean([not np.isfinite(pace.mean(x[0])) for x in X if x[0]])
+    C = pace.calls(); V, M, was = pace.states(folder, C); H = pace.heard(); share = np.mean([(r["deployment"], r["call"]) in H for r in C]); lost = 1 - np.isfinite(V[0]).sum() / was.sum()
     with open(HERE / "second-calls.csv", newline="") as f: e = np.array([int(r["encounter"]) for r in csv.DictReader(f)])
-    print(f"Made-up second counts, 1,000 each: {len(e)} calls in {len(set(e))} encounters, {lost:.0%} of the listeners without a change; changes drawn as in rehearse.txt")
+    print(f"Made-up second counts, {pace.STUDIES:,} each: {len(e)} calls in {len(set(e))} encounters, {lost:.0%} of the listeners without a change; changes drawn as in rehearse.txt, all three tests, the clicks struck as rule 8a says")
     with Pool(8) as pool:
         for part, x in [(p, x) for p in (share, .5) for x in READS]:
             if not x: print(f"{part:.0%} of the calls have a listener" + (", as in the first count" if part == share else ""))
-            a, d, up = np.array(pool.map(study, [(x, 1000 * int(10 * x) + k, w, e, np.isfinite(v).mean(), lost, part) for k in range(1000)], chunksize=25)).T
-            print(f"  {f'{x}% slower' if x else 'no effect'}: chance of A .05 or less in {np.mean(a <= .05):.1%}, held in {np.mean((a <= .05) & (d <= .05)):.1%}; ruled out: 1.5% in {np.mean(up < pace.READS[1.5]):.0%}, 3% in {np.mean(up < pace.READS[3]):.0%}", flush=True)
+            a, d, up = np.array(pool.map(study, [(x, 1000 * int(10 * x) + k, V, M, e, lost, part) for k in range(pace.STUDIES)], chunksize=25)).T
+            print(f"  {f'{x}% slower' if x else 'no effect'}: chance of A .05 or less in {np.mean(a <= .05):.1%}, held in {np.mean(d <= .05):.1%}; ruled out: 1.5% in {np.mean(up < pace.READS[1.5]):.0%}, 3% in {np.mean(up < pace.READS[3]):.0%}", flush=True)
 
 
 if "--help" in sys.argv or __name__ == "__main__" and (len(sys.argv) != 3 or sys.argv[1] not in ("list", "power")): sys.exit(print(__doc__))
