@@ -1,6 +1,6 @@
 # T-4435 · A sperm whale that is silent for half an hour has nearly always come up in that time
 
-**Rules for loud work at sea wait for silence.** A deep seismic survey in the Gulf of Mexico that has to start its airguns at night needs, among other things, 30 minutes of acoustic monitoring with no detection of a marine mammal other than a delphinid (dolphins and their kin). By tags, a sperm whale in the Gulf has not clicked for the last 30 minutes at 14% of all moments (4 to 20), one in seven, although it is there. Off the Azores it is 13%, off Dominica 10%.
+**Rules for loud work at sea wait for silence.** A deep seismic survey in the Gulf of Mexico that has to start its airguns at night needs, among other things, 30 minutes of acoustic monitoring with no detection of a marine mammal other than a delphinid (dolphins and their kin). By tags, a sperm whale in the Gulf has not clicked for the last 30 minutes at 14% of all moments (4 to 20), one in seven, although it is there. Off the Azores it is 13%, off Dominica 10%. The true shares are rather higher: whales that did not dive while they carried a tag are missing from the list of clicks.
 
 **In that half hour it came up.** Off Dominica the tag spent a minute or more of every such half hour in the top two metres. Off Norway, where depth was noted once a minute, at least one mark lay there in all but 4 of 1,649. So the two signs of a whale, a click and a visit to the surface, hardly ever fail together for half an hour. This rests on few long rests, 19 silences on 12 tags off Dominica, and a whale at the surface is not yet a whale that somebody sees.
 
@@ -57,7 +57,9 @@ The hydrophones were listening during all but 8 of the 14,483 hours in which obs
 | **These three, groups of females** | 79 | 15% | **13% (9 to 16)** | 8% (6 to 11) |
 | **Males off Norway** | 9 | 6% | **5% (0 to 13)** | 3% (0 to 10) |
 
-Only 8 of the 20 tags in the Gulf hold a silence of half an hour. Kaikōura (6 tags), south of Georges Bank (6) and the Mediterranean (7) have too few days for a range. Half an hour of silence is rare there: 2%, 0% and 0%.
+Only 8 of the 20 tags in the Gulf hold a silence of half an hour. Kaikōura (6 tags), south of Georges Bank (6) and the Mediterranean (7) have too few days for a range. In the list half an hour of silence is rare there: 2%, 0% and 0%.
+
+**Whales that never dived are not in the list,** which was made to count clicks in dives. South of Georges Bank two more tags sat on whales that stayed above 50 m for all of their 3.7 and 2.0 hours ([Palka and Johnson 2007](https://www.govinfo.gov/content/pkg/GOVPUB-I-a6b92aba1d3237ca937264ce7c4cc6b5/pdf/GOVPUB-I-a6b92aba1d3237ca937264ce7c4cc6b5.pdf#page=15), Tables 2 and 3). If those two were silent, the 0% there become some 29%. So take the shares of this page as rather too low.
 
 ## Beside the rules
 
@@ -91,11 +93,11 @@ A reviewing agent counted the tags again with programs of its own and got the sa
 - **The tags in the Gulf are from 2001 to 2003,** on 10 stretches of days. Any one stretch left out gives 11 to 17%. Without the seven whales of the airgun experiments it is 15%, without the first hour of each tag 12%. Depth together with clicks we found for one whale only, ten hours of `sw02_254c`: in half an hour no click at 23% of the moments, no minute at the top at 28%, neither at none ([output](../../experiments/after-last-click/gulf.txt), not planned)
 - **31 of the 40 tags off Norway are from experiments with sonar.** Before any sonar there is no click for half an hour at 5.6% (1 to 11) of the moments, and neither sign at 0.0%
 - **The rule speaks of the night,** we mix day and night. The clocks that are published for some tags give too few nights
-- What lies before the first and after the last listed click is lost, long rests too
+- What lies before the first and after the last listed click is lost, long rests too. On 11 of 150 tags the authors' table of dives goes on for more than an hour after the last listed click
 
 ## What was known
 
-Sperm whales rest near the surface and are silent then ([Miller and others 2008](https://doi.org/10.1016/j.cub.2007.11.003)). @Danikanik had shown in [T-2438](../../experiments/click-gaps/README.md) that nearly every silence of six minutes or more is a visit to the surface. From seven whales off the Azores [Fais and others 2016](https://doi.org/10.1371/journal.pone.0150660) worked out that a survey ship misses 8%, because they can be silent for all of the 43 minutes in which it could hear them. By our count the same seven are silent for 43 minutes at 9.8% of the moments. We found nobody who had counted both signs on the same whales, or set such numbers beside the rules, in a search on 28 December.
+Sperm whales rest near the surface and are silent then ([Miller and others 2008](https://doi.org/10.1016/j.cub.2007.11.003)). @Danikanik had shown in [T-2438](../../experiments/click-gaps/README.md) that nearly every silence of six minutes or more is a visit to the surface. **Both signs, one by one, were counted before us from 104 tags at eight places** ([Fialho and others 2023](https://www.europeancetaceansociety.eu/sites/default/files/ecs2023abstractbook.pdf#page=119), a poster): a click within 93% of full hours, more for males, and the whale at 3 m or above for 18% of the time. Our 8% without a click in an hour stands beside their 7%. From seven whales off the Azores [Fais and others 2016](https://doi.org/10.1371/journal.pone.0150660) worked out that a survey ship misses 8%, because they can be silent for all of the 43 minutes in which it could hear them. By our count the same seven are silent for 43 minutes at 9.8% of the moments. Surveys that count sperm whales by ear still correct for silence with these seven ([Mediterranean 2018](https://doi.org/10.3389/fmars.2024.1164026)) or with one tag ([off North Carolina 2019](https://doi.org/10.1016/j.marenvres.2024.106674)). The 104 tags would serve them better. We found nobody who had counted how the two signs go together, or set such numbers beside the rules, in a search on 28 December.
 
 ## What we got wrong
 
