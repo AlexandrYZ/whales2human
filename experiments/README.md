@@ -1439,6 +1439,8 @@ python3 -I experiments/s429c-ascent-descent-click-jitter/check.py --data-dir "$D
 
 Expect `P1 | tags=107 dives=602 | d_tag=+0.1014 (69/107) p_tag=0.0045` (`6/7` regions), `G1 +0.1372 (p=0.0006)`, `G2 MAD +0.3416 (95/107, p=0.0001)`, `G3 +0.1531`, `VERDICT: TRANSIT_JITTER_ASYMMETRIC`, and `check.py PASSED (max abs diff = 2.776e-17 < 1e-9)`.
 
+**T-3888 · Joint checks on 17 minutes** · @eugeneasib · [#3888](https://github.com/DenisSergeevitch/whales2human/pull/3888) · Zero of 17 minutes passed under common or separate spacing choices. At 280 m all three raw forecast winners were among eight recovered assignments. Only row 13 had a feasible ray solution and it was outside the eight. Row 8 passed the continuation screen alone. [Report and replay](joint-minutes/README.md) · [Plan](joint-minutes/plan.md) · [Output](joint-minutes/result.txt). Review update. The single ray pass is outside the three recovered raw wins. Zero joint passes were forced even with separate spacings. The spacing comparison is inconclusive.
+
 ## Time to the top metre
 
 [T01 · Result](../theories/failed/ascent-clock.md) · [Plan](ascent-clock/plan.md)

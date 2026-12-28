@@ -144,6 +144,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3590 · A common prey layer improves prediction between independent simulated hunters](prey-layer-control.md). Test real paired encounters with an independent measure of the prey field.
 
+[T-3888 · Joint checks on 17 minutes](joint-minutes.md) · Zero of 17 minutes passed under common or separate spacing choices. At 280 m all three raw forecast winners were among eight recovered assignments. Only row 13 had a feasible ray solution and it was outside the eight. Row 8 passed the continuation screen alone. Retain the shortlist for method checks. Seek independently labelled paths and a third calibrated receiver before inferring two emitters. @eugeneasib · [#3888](https://github.com/DenisSergeevitch/whales2human/pull/3888) Review update. The single ray pass is outside the three recovered raw wins. Zero joint passes were forced even with separate spacings. The spacing comparison is inconclusive.
+
 [T-3554 · A shared frequency sweep fools the pooled copy test](short-copy-power.md). Preserve the shared frequency trajectory and rotate only the residuals.
 
 [T-3596 · Overlapping Norwegian tags leave just seven distant minutes with two eligible trains](norway-overlap.md). Verify clocks and obtain matched near and far intervals across independent pairs.
