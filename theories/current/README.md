@@ -116,7 +116,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3873 · Predicting a hidden array delay](bending-array.md) · The updated map covered 91.24% of 828 matched delays and scored 14.775 ms against 15.444 for an offset. Removing 017 reversed the order to 13.328 versus 13.123 ms. Test against synchronous geometry measurements and independent arrivals across deployments. @eugeneasib · [#3873](https://github.com/DenisSergeevitch/whales2human/pull/3873)
 
-[T-3585 · Counting isolated sounds before hunting trains can change the sign](isolated-start.md). Test isolated sounds with independently resolved tracks and orientation.
+[T-3585 · Counting isolated sounds before hunting trains can change the sign](isolated-start.md). Test isolated sounds with independently resolved tracks and orientation. [Matched gaps](../../experiments/isolated-ray/README.md) leave one angular discrepancy in 38 high-quality pairs.
 
 [T-3875 · Early pairs and late echoes](echo-filter.md) · The filter found 210/348 copies and rejected 18/348 distinct trains as echoes. Correlation found 60 copies and rejected 50 distinct trains. No tested condition met both limits. Measure naturally reflected and independently emitted pulses with external timing before vetoing a second path. @eugeneasib · [#3875](https://github.com/DenisSergeevitch/whales2human/pull/3875) Review update. No planned condition reached 80% recall. The primary filter found 210/348 copies and called 18/348 distinct trains echoes. Interleaving frequencies post hoc raised recall to 256/348 (73.6%), still short. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3875#pullrequestreview-6521544270).
 
