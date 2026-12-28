@@ -159,3 +159,7 @@ S01. Omitting it leaves no observations. DSWP and Assayag et al.
 links, Jacobs et al. [S06](../../SOURCES.md#s06-depth-and-posture)
 depths and the published map from Marques and the tag teams
 [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+
+## Recorded orientation on the published direct paths
+
+[Follow-up #3796](../../experiments/body-axis/README.md) keeps the example receiver tracks and substitutes a forward proxy from tag A for the fixed world direction. At most 40 of 70 marks clear a necessary check together. With [free receiver paths](../../experiments/body-axis/free.md), the proxy cannot maintain the example spacing under the same pressure and timing assumptions. Eight consecutive triples also violate the relative acceleration bound for those prescribed vectors. An [unknown fixed body direction](../../experiments/body-axis/rigid.md) can clear the pressure screen. The motion conflict persists for exact recorded rotations, with sensitivity to subdegree errors after interpolation. Using [only the magnetic projection](../../experiments/body-axis/magnetic.md) leaves smooth alternatives at the interpolated marks. The world-fixed construction remains valid.
