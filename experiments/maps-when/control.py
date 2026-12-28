@@ -6,6 +6,8 @@
     python3 control.py seasons                       looked at after it: season by season, heard and on the map
     python3 control.py made                          made-up animals whose answer is known
 
+months, score and seasons with the word mended behind them: without the days for which the table has no data, see when.py
+
 Needs numpy and pandas"""
 
 import pathlib
@@ -22,7 +24,7 @@ CONTROL = next(iter(ANIMALS))
 
 
 def file(animal, what):
-    return f"control-{ANIMALS[animal][1] if what == 'maps' else '-'.join(ANIMALS[animal][0]).lower()}-{what}.csv"
+    return f"control-{ANIMALS[animal][1]}-maps.csv" if what == "maps" else f"control-{'-'.join(ANIMALS[animal][0]).lower()}-months"
 
 
 def months(folder):
@@ -119,5 +121,8 @@ def made():
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
+    if "mended" in rest:
+        rest.remove("mended")
+        when.mended = "-mended"
     todo = {("months", 1): months, ("maps", 2): maps, ("score", 0): score, ("seasons", 0): seasons, ("made", 0): made}.get((step, len(rest)))
     todo(*rest) if todo else sys.exit(__doc__)

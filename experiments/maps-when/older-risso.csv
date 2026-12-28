@@ -2,7 +2,7 @@ place,month,days,hours_a_week
 Babylon Canyon,2016-05,31,39.33
 Babylon Canyon,2016-06,30,34.94
 Babylon Canyon,2016-07,31,17.49
-Babylon Canyon,2016-08,31,3.74
+Babylon Canyon,2016-08,19,4.79
 Babylon Canyon,2016-09,30,6.71
 Babylon Canyon,2016-10,31,5.27
 Babylon Canyon,2016-11,30,2.21
@@ -49,7 +49,6 @@ Blake Plateau,2018-02,28,0.0
 Blake Plateau,2018-03,31,0.0
 Blake Plateau,2018-04,30,0.04
 Blake Plateau,2018-05,31,0.02
-Blake Plateau,2018-06,28,0.12
 Blake Spur,2016-05,31,0.43
 Blake Spur,2016-06,30,0.18
 Blake Spur,2016-07,31,0.39
@@ -160,7 +159,6 @@ Norfolk Canyon,2017-02,28,6.16
 Norfolk Canyon,2017-03,31,33.19
 Norfolk Canyon,2017-04,30,43.05
 Norfolk Canyon,2017-05,31,14.46
-Norfolk Canyon,2017-06,30,0.0
 Norfolk Canyon,2017-07,31,1.46
 Norfolk Canyon,2017-08,31,4.07
 Norfolk Canyon,2017-09,30,2.31
@@ -190,8 +188,7 @@ Oceanographer Canyon,2017-08,31,5.01
 Oceanographer Canyon,2017-09,30,2.4
 Oceanographer Canyon,2017-10,31,2.11
 Oceanographer Canyon,2017-11,30,1.21
-Oceanographer Canyon,2017-12,17,0.0
-Oceanographer Canyon,2018-01,31,0.0
+Oceanographer Canyon,2018-01,27,0.0
 Oceanographer Canyon,2018-02,28,0.36
 Oceanographer Canyon,2018-03,31,0.08
 Oceanographer Canyon,2018-04,19,0.0

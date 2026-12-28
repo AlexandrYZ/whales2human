@@ -6,6 +6,8 @@
     python3 when.py spring                            looked at after the count: spring year by year, the range that the map gives itself, and the map farther out
     python3 when.py made                              made-up recorders whose answer is known, and how often the rule speaks by chance
 
+months, score and spring with the word mended behind them: the same with the days left out for which the table has zeros and no data (EMPTY, found after the count) -> months-mended.csv
+
 Needs numpy and pandas"""
 
 import pathlib
@@ -20,6 +22,10 @@ COLUMNS = {"WAT_HZ": "Heezen Canyon", "WAT_OC": "Oceanographer Canyon", "WAT_NC"
 CLICKS, PIECES, DAYS = 20, 288, 15  # clicks in a piece of five minutes, pieces of a whole day, whole days of a month
 MOVED = "2017-05-10"  # first whole day at the new place off Cape Hatteras
 RADII = {"cell": 0, "km10": 10, "km20": 20, "km50": 50, "km100": 100}
+# Found after the count: zeros for days for which the table has no data, where it should say NaN. The page has the evidence for each
+EMPTY = {"WAT_OC": ("2017-12-10 22:40", "2018-01-04 10:55"), "WAT_BC": ("2016-08-01 11:25", "2016-08-12 00:40"), "NFC": ("2017-06-10 16:45", "2017-06-28 23:55"), "WAT_BP": ("2018-06-11 14:05", "2018-06-28 03:05")}
+LAST = "2019-04-30 00:05"  # nothing at any place from here to the end of the table
+mended = ""  # or "-mended"
 SEASONS = {"winter": (12, 1, 2), "spring": (3, 4, 5), "summer": (6, 7, 8), "autumn": (9, 10, 11)}
 
 
@@ -37,14 +43,20 @@ def years(k):
     return k
 
 
-def months(*bins, clicks=CLICKS, name="months.csv"):
+def months(*bins, clicks=CLICKS, name="months"):
     """More than one table: a piece counts if one of them has enough clicks"""
     d = pd.read_csv(bins[0])
     for f in bins[1:]:
         e = pd.read_csv(f)
         assert (e.Bin == d.Bin).all() and (e[list(COLUMNS)].isna() == d[list(COLUMNS)].isna()).all(axis=None)
         d[list(COLUMNS)] = np.maximum(d[list(COLUMNS)], e[list(COLUMNS)])
-    day = pd.to_datetime(d.Bin, format="%d-%b-%Y %H:%M:%S").dt.normalize()
+    t = pd.to_datetime(d.Bin, format="%d-%b-%Y %H:%M:%S")
+    if mended:
+        for column, (first, last) in EMPTY.items():
+            assert not (d.loc[t.between(first, last), column] >= clicks).any()
+            d.loc[t.between(first, last), column] = np.nan
+        d.loc[t >= LAST, list(COLUMNS)] = np.nan
+    day = t.dt.normalize()
     out = []
     for column, place in COLUMNS.items():
         g = d[column].groupby(day).agg(pieces="count", heard=lambda x: (x >= clicks).sum())
@@ -52,7 +64,7 @@ def months(*bins, clicks=CLICKS, name="months.csv"):
         g = g[g.index >= MOVED] if column == "HAT" else g
         m = g.groupby(g.index.to_period("M")).agg(days=("pieces", "size"), index=("heard", lambda x: x.mean() / PIECES), by_day=("heard", lambda x: (x > 0).mean())).rename_axis("month").reset_index()
         out.append(years(m[m.days >= DAYS].assign(place=place)))
-    pd.concat(out)[["place", "month", "year", "days", "index", "by_day"]].round(6).to_csv(HERE / name, index=False)
+    pd.concat(out)[["place", "month", "year", "days", "index", "by_day"]].round(6).to_csv(HERE / f"{name}{mended}.csv", index=False)
 
 
 def maps(folder, name="maps.csv"):
@@ -77,9 +89,9 @@ def maps(folder, name="maps.csv"):
     pd.DataFrame(out, columns=["place", "region", "month", *RADII, "low10", "high10", "cells10"]).round(6).to_csv(HERE / name, index=False)
 
 
-def load(index="index", radius="km10", least=2, tables=("months.csv", "maps.csv")):
+def load(index="index", radius="km10", least=2, tables=("months", "maps.csv")):
     """heard: place -> year -> twelve values, January first. density: place -> twelve values. region: place -> region"""
-    k, d = pd.read_csv(HERE / tables[0]).query("year >= 0"), pd.read_csv(HERE / tables[1])
+    k, d = pd.read_csv(HERE / f"{tables[0]}{mended}.csv").query("year >= 0"), pd.read_csv(HERE / tables[1])
     k["m"] = k.month.str[5:].astype(int)
     heard = {p: {y: g.sort_values("m")[index].to_numpy() for y, g in x.groupby("year")} for p, x in k.groupby("place", sort=False)}
     heard = {p: v for p, v in heard.items() if len(v) >= least}
@@ -191,7 +203,7 @@ def spring():
               + f"   month of most: heard {top(h)}, map {top(d)}, month of fewest on the map {top(-d)}")
     north = [p for p in heard if region[p] == "north"]
     print(f"   north: {sum(ratios(a)['spring'] > 1 for p in north for a in heard[p].values())} of {sum(len(heard[p]) for p in north)} years with more than the mean heard in spring, {sum(ratios(density[p])['spring'] < 1 for p in north)} of {len(north)} places with less than the mean on the map")
-    k = pd.read_csv(HERE / "months.csv").set_index(["place", "month"])["index"]
+    k = pd.read_csv(HERE / f"months{mended}.csv").set_index(["place", "month"])["index"]
     whole = [(p, y, k[p].reindex([str(m) for m in pd.period_range(f"{y}-06", f"{y + 1}-05", freq="M")])) for p in north for y in (2016, 2017, 2018)]
     whole = [(p, y, x[-3:].mean() / x.mean()) for p, y, x in whole if x.notna().all()]  # a year from June to May, its spring in one piece
     print("   north, spring in one piece, whole years from June to May: " + ", ".join(f"{p} {y + 1} {v:.2f}" for p, y, v in whole) + f". More than the mean in {sum(v > 1 for _, _, v in whole)} of {len(whole)}")
@@ -235,5 +247,8 @@ def made():
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
+    if "mended" in rest:
+        rest.remove("mended")
+        mended = "-mended"
     todo = {("months", 1): months, ("maps", 1): maps, ("score", 0): score, ("spring", 0): spring, ("made", 0): made}.get((step, len(rest)))
     todo(*rest) if todo else sys.exit(__doc__)

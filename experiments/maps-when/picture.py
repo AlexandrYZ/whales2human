@@ -37,6 +37,7 @@ def draw(heard, density, path, columns=5):
 
 
 if __name__ == "__main__":
+    when.mended = "-mended"
     heard, density, _ = when.load(least=1)
     heard.pop("Jacksonville")  # far on the shelf side of the others, one year, 11 cells with almost no whales on the map
     draw(heard, density, when.HERE / "months.svg")

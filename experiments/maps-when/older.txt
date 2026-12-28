@@ -3,7 +3,7 @@ SPERM WHALES, MARCH TO MAY as a multiple of the mean of the same 11 or 12 months
    north  Oceanographer Canyon  2016-05, 12 months   1.03 1.65 0.88   +0.77 -0.03 -0.43
    north  Nantucket Canyon      2016-05, 12 months   1.36 1.23 0.81   +0.92 -0.04 -0.08
    north  Nantucket Canyon      2017-07, 11 months   0.90 1.17 0.82   +0.78 -0.09 -0.24
-   north  Babylon Canyon        2016-05, 12 months   1.16 1.06 0.84   +0.98 +0.27 +0.29
+   north  Babylon Canyon        2016-05, 12 months   1.15 1.03 0.84   +0.98 +0.32 +0.34
    north  Babylon Canyon        2017-07, 11 months   1.77 1.88 0.87   +0.83 +0.10 +0.16
    north  Wilmington Canyon     2016-05, 12 months   1.37 1.32 0.85   +0.97 +0.04 -0.04
    north  Wilmington Canyon     2017-07, 11 months   2.39 2.20 0.88   +0.94 +0.19 +0.41
@@ -21,7 +21,7 @@ RISSO'S DOLPHINS, by Cohen click Gg1, MARCH TO MAY as a multiple of the mean of 
    north  Oceanographer Canyon  2016-05, 12 months   1.29 1.20 0.67   +0.98 +0.23 +0.26
    north  Nantucket Canyon      2016-05, 12 months   1.88 1.75 0.78   +0.91 +0.08 -0.08
    north  Nantucket Canyon      2017-07, 11 months   1.25 0.86 0.80   +0.68 -0.31 +0.07
-   north  Babylon Canyon        2016-05, 12 months   2.05 1.98 0.75   +0.97 +0.19 +0.16
+   north  Babylon Canyon        2016-05, 12 months   2.03 1.96 0.75   +0.97 +0.24 +0.17
    north  Babylon Canyon        2017-07, 11 months   2.27 1.86 0.79   +0.83 -0.41 -0.22
    north  Wilmington Canyon     2016-05, 12 months   2.08 2.02 0.68   +0.97 +0.41 +0.38
    north  Wilmington Canyon     2017-07, 11 months   2.94 2.77 0.73   +0.89 +0.09 +0.23
@@ -33,4 +33,4 @@ RISSO'S DOLPHINS, by Cohen click Gg1, MARCH TO MAY as a multiple of the mean of 
    south  Blake Plateau         2017-07, 11 months   1.16 2.11 0.64   +0.30 +0.10 -0.27
    south  Blake Spur            2016-05, 12 months   1.35 0.86 0.72   +0.25 -0.03 +0.21
    south  Blake Spur            2017-07, 11 months   1.25 1.68 0.72   +0.69 -0.23 +0.12
-   north: above the mean in 9 of 10 stretches of 11 or 12 months by the older reports, 8 by Cohen, 0 on the map. Means 1.87, 1.71, 0.69. Months with the map: older +0.11, Cohen +0.13, older with Cohen +0.84
+   north: above the mean in 9 of 10 stretches of 11 or 12 months by the older reports, 8 by Cohen, 0 on the map. Means 1.87, 1.70, 0.69. Months with the map: older +0.11, Cohen +0.13, older with Cohen +0.84

@@ -58,6 +58,8 @@ def read(*pdfs):
         for report, page, number, top, foot, left, right, high, first, a_day in norfolk:
             out += bars(picture(pdfs[report], page, number), NFC, top, foot, left, right, high, pd.Timestamp(first), left, a_day)
         d = pd.DataFrame(out, columns=["place", "day", "hours"]).drop_duplicates(["place", "day"])
+        empty = {when.COLUMNS[c]: [pd.Timestamp(x).normalize() for x in v] for c, v in when.EMPTY.items()}
+        d = d[[p not in empty or not empty[p][0] <= day <= empty[p][1] for p, day in zip(d.place, d.day)]]  # an empty week in the figures too
         m = d.groupby(["place", d.day.dt.to_period("M").rename("month")]).hours.agg(days="size", hours_a_week="mean").reset_index()
         m[m.days >= when.DAYS].round(2).to_csv(HERE / name, index=False)
 
@@ -74,8 +76,8 @@ def bars(g, place, top, foot, left, right, high, first, x0, a_day):
 
 
 def score():
-    show("SPERM WHALES", "older.csv", "months.csv", "maps.csv")
-    show("RISSO'S DOLPHINS, by Cohen click Gg1", "older-risso.csv", "control-rissogg1-months.csv", "control-risso-maps.csv")
+    show("SPERM WHALES", "older.csv", "months-mended.csv", "maps.csv")
+    show("RISSO'S DOLPHINS, by Cohen click Gg1", "older-risso.csv", "control-rissogg1-months-mended.csv", "control-risso-maps.csv")
 
 
 def show(animal, *tables):
