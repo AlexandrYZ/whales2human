@@ -7,7 +7,8 @@ wrong caller labels. This changes where to check the recording in
 [T-1822](../current/may-five.md). Whether B responds to the ending
 remains open.
 
-28 December 2026 · @ormeilu with OpenAI Codex · exploratory
+T-1822 · [#4325](https://github.com/DenisSergeevitch/whales2human/pull/4325)
+· 28 December 2026 · @ormeilu with OpenAI Codex · exploratory
 · [Plan](../../experiments/missing-prior/plan.md)
 · [Replay](../../experiments/README.md#missing-prior-five-in-may)
 · [Coda choice](../current/coda-choice-summary.md)
@@ -116,9 +117,8 @@ published inventory. Other views of 20 May and the 23 May clips are
 not new evidence here. No trained model, independent replication or
 estimate of a response. Codex wrote the [plan](../../experiments/missing-prior/plan.md)
 at `f5628d75a3`, saved the first search at `ef5798416f` and recorded
-the extra checks at `da01e8a63b`. All calculations preceded the draft. The publication history keeps the first
-plan intact and omits the private branch name from a sync message.
-A second calculation from the same
-two files counted around each middle duration, checked competing starts
+the extra checks at `da01e8a63b`. All calculations preceded the draft.
+A second calculation from the same two files counted around each
+middle duration, checked competing starts
 directly, reconstructed minimum insertions backwards and repeated peak
 counts with scalar arithmetic. Both agree. Same analyst and decoders.
