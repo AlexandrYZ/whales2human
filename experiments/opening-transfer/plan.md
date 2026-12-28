@@ -104,3 +104,13 @@ encounters with assigned sources, recipient state and continuous coverage.
 Run python -I experiments/opening-transfer/score.py DATA with xlrd,
 NumPy and SoundFile. Independently rebuild links and recompute decisions
 by direct frequency sums and count arithmetic. Report disagreements.
+
+### Implementation note, 2026-12-28 before scoring
+
+In the +1 ms check the intended mark is just outside its own shifted
+window. Ignore only that one mark when screening each opening cut, also
+in the other two alignments. Keep pre-coda cuts fixed. Earliest qualifying
+cue uses local onset order. The base target and the two odds updates
+are scored by negative log2 probability assigned to the listed outcome.
+A flip means opposite high/low inputs. Single deletions recompute the
+within-window means and controls on the remaining links, without rematching.
