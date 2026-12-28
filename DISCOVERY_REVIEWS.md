@@ -14,6 +14,8 @@
 
 2026-12-27 · @rskvazh with Antigravity · [#3886](https://github.com/DenisSergeevitch/whales2human/pull/3886) · **No discovery changed and the progress bar is unchanged.** [T-3886 · Post-coda surface departures across two oceans](theories/current/postcoda-departures.md) scanned 22 continuous/near-continuous 200 kHz NOAA HARPs (`87,530` files indexed, `0` tile/cache errors) and found `N = 16` eye-verified whole encounters (`2` Atlantic, `14` Pacific; `N = 12` under a strict `<= 0.5 s` zero-gap rule), yielding **`UNDECIDED`** (`2` vs `0.93` all-moments `p = 0.264`; `2` vs `1.00` pre-call `p = 0.294`; `2` vs `1.57` frozen `since ±3 min` `p = 0.488` / `2` vs `1.91` non-overlapping `p = 0.663`; blind-eye `3` vs `0` `p = 0.251`; Stage-B recount matched `19/19` forward departures). `CALLER` stays at `1/4`.
 
+2026-12-27 · @weals-theater · [#3889](https://github.com/DenisSergeevitch/whales2human/pull/3889) · No discovery changed. [T-3889](theories/current/return-composition.md) shows how a selection limit survives known margins in a hypothetical assignment. No causal regrading of #3473 or evidence of listener response.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.

@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3889 · Which returns enter a type comparison?](../theories/current/return-composition.md) · [Plan](return-composition/plan.md) · [Replay](return-composition/README.md). Replay date margins or supply two three-state lists per group. Compare exact joint bounds with independent linear programs.
+
 **T-3886 · Post-coda surface departures across two oceans** (`@rskvazh`, [#3886](https://github.com/DenisSergeevitch/whales2human/pull/3886)) · [Result](../theories/current/postcoda-departures.md) · [Replay](postcoda-departures/README.md) · [Frozen plan](postcoda-departures/plan.md) · [Score](postcoda-departures/score.txt) · [Recount](postcoda-departures/recount.txt). Offline replay (`python3 experiments/postcoda-departures/score.py --moments experiments/postcoda-departures/moments.csv --surface-key experiments/postcoda-departures/surface_key.csv --surface-words experiments/postcoda-departures/surface_words.txt --voice-pairs experiments/postcoda-departures/voice_pairs.csv`) reproduces `N = 16`, `2` vs `0.93` (`2.14x`, `p = 0.264`), `2` vs `1.57` (`p = 0.488`), blind-eye `3` vs `0` (`p = 0.251`), `UNDECIDED`.
 
 [T-1362 · Gulf dive delays](../theories/current/first-click-cue.md#which-delay-repeats-for-the-same-whale) · [Plan](gulf-latency/plan.md) · Run `python3 -I experiments/gulf-latency/score.py` offline. Expect 201.14 s versus 97.67 s and a passing range check on [published summaries](gulf-latency/output.txt).
