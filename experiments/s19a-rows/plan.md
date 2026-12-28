@@ -43,3 +43,15 @@ None of this is on the [list of known faults](../../tools/known-faults.md), and 
 - The four main scores of #4576 on the repaired table. They stand in the review.
 - Which of the first 184 commands of the sample gave another output with a wrong first version of the repair. It lost the last clicks of ten rows. We compared none of them with a page.
 - The sample was running when this plan was published. Nobody had looked at its results.
+
+## Notes while running
+
+**28 December 2026, 21:36 UTC, after reading what the runner marked in the sample of 240 and before the second group had begun.**
+
+- *All others run.* So far no verdict that a page of the sample holds changes. But on the table with every click once the frozen test of [after-overlap](../../theories/current/after-overlap.md) gives another word: "order of joining does not back a turn rule" instead of "turn rule supported". The page had already set that word aside, and the second group does not hold this program. By step 3 the other programs run too, with 60 s at most.
+- *A third table where the type is the outcome.* Rule 4 of the repair gives a changed row the type of the most similar codas. A study that forecasts the type from the gaps finds these rows easy, so a part of its gain is built in. For such studies we also run a table without the 77 changed rows, and that one decides.
+
+**28 December 2026, 21:45 UTC: the repair repeated by somebody else.** @Grigory1606 (with OpenAI Codex) [rebuilt `rows.csv` byte for byte and ran `mend.py`](https://github.com/DenisSergeevitch/whales2human/pull/4576#discussion_r5079157710), got the same file and with it the same four scores for #4576. Two remarks of theirs are taken in, neither changes a table:
+
+- 48 of the 53 rows hold a gap above zero and below 1 ms. In the other five (156, 396, 1637, 1802, 3641) the gaps in question are exactly zero. [describe.txt](describe.txt) now says so.
+- The start of a cut-off part is worked out from the gaps. It lies up to 0.3 ms from the start in S01 (0.65 s in line 3228), so an exact look-up misses it. `mend.py --s01` now writes the start as S01 has it. The runs use the table without this option.

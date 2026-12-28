@@ -3,13 +3,15 @@
   python3 -I mend.py S19A.csv OUT.csv              both repairs
   python3 -I mend.py S19A.csv OUT.csv --clicks     only the clicks that are entered twice
   python3 -I mend.py S19A.csv OUT.csv --by-time    a new row stands behind the row it is cut from, not at the end
+  python3 -I mend.py S19A.csv OUT.csv --s01 FILE   a new row starts at the time that sperm-whale-dialogues.csv gives
 
 S19A.csv is dswp-2014-2016-retagged-maor-2025.csv. OUT.csv holds source data: keep it outside the repository.
 
 1. The gaps of a row are the first ones that add up to its Duration, whatever nClicks says. The rest is set to 0.
 2. A click that follows the one before by less than 1 ms is that click again. It is left out, and the row is counted anew.
 3. A row that rows.csv cuts becomes one row for each part. The first part keeps the line, the others go to the end, so
-   no other line moves. A new row starts at the sum of the gaps before it. Its codaNUM2018 is new, from 900001 on.
+   no other line moves. A new row starts at the sum of the gaps before it. That is up to 0.3 ms from its start in S01
+   (line 3228: 0.65 s). A program that looks S01 up by the exact time needs --s01. Its codaNUM2018 is new, from 900001 on.
 4. A changed row gets the guy_coda_type that most of the five unchanged codas with as many clicks and the most similar
    gaps carry. If there is none, the field is empty.
 Coda, decision_tree_coda_type and the columns from past_codas to reverse_non_overlap_pair stay as listed."""
@@ -67,12 +69,18 @@ def mend(rows, cuts, what="both"):
     return out
 
 
-def main(source, target, what="both", by_time=False):
+def main(source, target, what="both", by_time=False, s01=None):
     raw = Path(source).read_bytes()
     if hashlib.sha256(raw).hexdigest() != SOURCE: sys.exit(f"{source} is another version. rows.csv names lines of {SOURCE}")
     text = raw.decode("utf-8").splitlines(); reader = csv.DictReader(io.StringIO(raw.decode("utf-8"), newline="")); rows = list(reader)
     cuts = {int(r["line"]): [int(n) for n in r["clicks"].split()] for r in csv.DictReader(open(Path(__file__).with_name("rows.csv"), newline="")) if " " in r["clicks"]}
     changed = mend(rows, cuts, what); late = []
+    if s01:                                                     # the row of the same tag and Whale with the same first gaps and the nearest start
+        voice = defaultdict(list)
+        for r in csv.DictReader(open(s01, encoding="utf-8-sig", newline="")): voice[r["REC"][:6], r["Whale"]].append(r)
+        off = lambda r, new: sum(abs(float(r[f"ICI{i}"] or 0) - new[f"ICI{i}"]) > .002 for i in (1, 2, 3))
+        for new in (n for v in changed.values() for n in v[1:]):
+            new["TsTo"] = min(voice[new["Tag"], new["Whale"]], key=lambda r: (abs(float(r["TsTo"]) - new["TsTo"]) > 1, off(r, new), abs(float(r["TsTo"]) - new["TsTo"])))["TsTo"]
 
     def write(row):
         out = io.StringIO(); csv.DictWriter(out, reader.fieldnames, lineterminator="").writerow(row); return out.getvalue()
@@ -86,6 +94,7 @@ def main(source, target, what="both", by_time=False):
 
 
 if __name__ == "__main__":
-    a = [x for x in sys.argv[1:] if not x.startswith("--")]
-    if len(a) != 2 or "--help" in sys.argv or set(x for x in sys.argv[1:] if x.startswith("--")) - {"--clicks", "--by-time"}: sys.exit(print(__doc__))
-    main(*a, what="clicks" if "--clicks" in sys.argv else "both", by_time="--by-time" in sys.argv)
+    args = sys.argv[1:]; i = args.index("--s01") if "--s01" in args else len(args); s01 = args[i + 1:i + 2]; args = args[:i] + args[i + 2:]
+    a = [x for x in args if not x.startswith("--")]
+    if len(a) != 2 or i < len(sys.argv) - 1 and not s01 or set(x for x in args if x.startswith("--")) - {"--clicks", "--by-time"}: sys.exit(print(__doc__))
+    main(*a, what="clicks" if "--clicks" in args else "both", by_time="--by-time" in args, s01=s01[0] if s01 else None)

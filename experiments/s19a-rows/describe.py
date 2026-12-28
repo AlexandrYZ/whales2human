@@ -17,6 +17,8 @@ def main(s19a):
     print(f"{len(rows)} rows. {len(two)} hold a click twice, {len(cut)} hold two or three codas, {len(set(two) | set(cut))} have one of the two faults.")
     small = [g for r in rows for g in listed(r) if g < ONE]
     print(f"\nA click twice. {len(small)} gaps are shorter than 1 ms, {sum(g < 1e-5 for g in small)} of them shorter than 0.01 ms. The next longer gap in the table is {1000 * min(g for r in rows for g in listed(r) if g >= ONE):.2f} ms.")
+    zero = [l for l in two if not any(0 < float(at(l)[f"ICI{i}"] or 0) < ONE for i in range(1, 41))]
+    print(f"In {len(two) - len(zero)} of the {len(two)} rows at least one of these gaps is above zero. In the other {len(zero)} (lines {', '.join(map(str, zero))}) they are exactly zero.")
     print(f"In {sum(any(float(at(l)[f'ICI{i}'] or 0) for i in range(int(at(l)['nClicks']), 41)) for l in two if int(at(l)['nClicks']) < 41)} of the rows nClicks stops before the last gap, so a program that reads nClicks - 1 gaps loses the end of the coda.")
     print("\nClicks as listed -> clicks of the coda or its parts, number of rows")
     size = lambda n: str(n) if n < 6 else "6+"
