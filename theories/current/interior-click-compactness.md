@@ -6,8 +6,8 @@ Does the middle click of a coda concentrate more recorded energy near its peak w
 
 ## Result
 
-The strict comparison had 11 pairs in five sections, below the required 30. The expected order held for 4/11 and 6/11 pairs on the two channels. Ordinary null calibration gave 41/92 and 34/92, with the latter outside tolerance. On 358 eligible clicks, adding compactness raised held-section loss from 0.43172 to 0.44232 and 0.44265 nats. The directional prediction remains inconclusive.
+The strict comparison had 11 pairs in five sections, below the required 30. A post hoc click-sheet check gave 28 greedy pairs and a maximum of 32 before waveform and loudness screening. The expected order held for 4/11 and 6/11 acoustic pairs on the two channels. Ordinary null calibration gave 41/92 and 34/92, with the latter outside tolerance. On 358 eligible clicks, adding compactness raised held-section loss from 0.43172 to 0.44232 and 0.44265 nats. The directional prediction remains inconclusive.
 
 ## Limits and next test
 
-Both channels share one spent sw061b encounter. Propagation, recording gain and residual energy from the preceding click could affect compactness. No caller or recipient behavior was measured. Apply the same rules to separately recorded S04 data, checking paired coverage and calibration before interpreting transfer. The [experiment report](../../experiments/recheck-s07-click-compactness/README.md) provides replay commands and exclusions.
+Both channels share one spent sw061b encounter. Propagation, recording gain and residual energy from the preceding click could affect compactness. No caller or recipient behavior was measured. On separately recorded S04 data, count feasible pairs from the click sheets before setting the coverage gate or measuring compactness. Verify calibration before interpreting transfer. The [experiment report](../../experiments/recheck-s07-click-compactness/README.md) provides replay commands and exclusions.

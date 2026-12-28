@@ -1,5 +1,5 @@
 # Discovery review history
-*Reviewed 2026-12-27 in [#3978](https://github.com/DenisSergeevitch/whales2human/pull/3978) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. [Interior-click compactness after the longer gap](theories/current/interior-click-compactness.md) had 11 of 30 required pairs. One channel missed null calibration tolerance and the broader model lost to the baseline. The S04 comparison remains unmeasured.*
+*Reviewed 2026-12-27 in [#3978](https://github.com/DenisSergeevitch/whales2human/pull/3978) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. [Interior-click compactness after the longer gap](theories/current/interior-click-compactness.md) had 11 of 30 required acoustic pairs. A post hoc annotation audit gave 28 greedy pairs and a maximum of 32 before sound screens. One channel missed null calibration tolerance and the broader model lost to the baseline. The S04 comparison remains unmeasured.*
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 

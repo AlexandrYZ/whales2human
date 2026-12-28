@@ -47,10 +47,14 @@ def finite(cell):
     return value if math.isfinite(value) else None
 
 
-def load_sources(folder, table):
+def source_manifest():
     manifest_text = MANIFEST.read_text() if MANIFEST.exists() else subprocess.check_output(
         ["git", "show", "HEAD:experiments/stereo-caller-label.sha256"], text=True)
-    manifest = dict(line.split()[::-1] for line in manifest_text.splitlines())
+    return dict(line.split()[::-1] for line in manifest_text.splitlines())
+
+
+def load_sources(folder, table):
+    manifest = source_manifest()
     paths = {number: folder / f"{number}.wav" for number in WAVS}
     inputs = [(table, next(name for name in manifest if name.startswith("S19A/")))]
     inputs.extend((path, f"S07/{path.name}") for path in paths.values())
@@ -58,6 +62,10 @@ def load_sources(folder, table):
         with path.open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != manifest[label]:
                 raise ValueError(f"Input hash mismatch: {label}")
+    return read_codas(table), paths
+
+
+def read_codas(table):
     codas = []
     order = {}
     with table.open(encoding="utf-8-sig", newline="") as stream:
@@ -81,7 +89,7 @@ def load_sources(folder, table):
     codas.sort(key=lambda coda: (order[coda.rec], coda.role, coda.line))
     for coda, number in zip(codas, WAVS, strict=True):
         coda.clip = number
-    return codas, paths
+    return codas
 
 
 def pcm(path):
@@ -301,7 +309,7 @@ def extract(selected, raw, sos, counts, misses):
     return sorted(cases, key=lambda item: (item["line"], item["ordinal"]))
 
 
-def match_edges(cases):
+def match_edges(cases, *, use_audio=True):
     limit = np.array([300., .20, .20, .35, .70])
     strata = defaultdict(lambda: [[], []])
     for index, case in enumerate(cases):
@@ -315,9 +323,15 @@ def match_edges(cases):
                 if a["clip"] == b["clip"]:
                     continue
                 delta = np.abs(np.subtract(a["geometry"], b["geometry"])) / limit
-                db_delta = np.max(np.abs(np.subtract(a["nuisance"], b["nuisance"])), axis=0) / 6
-                if np.max(delta) <= 1 and np.max(db_delta) <= 1:
-                    edges.append((float(delta.sum()+db_delta.sum()), i, j))
+                if np.max(delta) > 1:
+                    continue
+                distance = delta.sum()
+                if use_audio:
+                    db_delta = np.max(np.abs(np.subtract(a["nuisance"], b["nuisance"])), axis=0) / 6
+                    if np.max(db_delta) > 1:
+                        continue
+                    distance += db_delta.sum()
+                edges.append((float(distance), i, j))
     return sorted(edges)
 
 
