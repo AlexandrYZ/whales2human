@@ -53,3 +53,12 @@ Where more than two wore a tag every pair counts, and all pairs of the encounter
 ## What it cannot say
 
 Two whales with tags are not the group, and we do not know for most encounters that they were of one. If both are of the group, *neither* is the most that the group can have been silent at those moments. It says nothing about rest, about who hears whom, or about when a zone is clear. The tags sit mostly on females and young.
+
+## After the count
+
+*28 December 2026, counted once at 12:14 UTC, [output](pairs.txt), one row for each pair in [pairs.csv](pairs.csv).*
+
+- **The rule: cannot tell.** *D* is +0.4 points (−4.1 to +6.0). Only five of the nine blocks hold a silence of 30 minutes, and the sign changes when the Gulf or 3 August 2021 is left out. Our guess, less than half, is not shown
+- **A second program,** written by another agent (GPT-6.3 Astra) from this plan alone, gives the same numbers to the last digit printed. It read "only what lies after 15:20 counts" first as "moments after 15:20". Meant is that the whole hour before a moment lies after it. *D* would hardly change (+0.43)
+- **Then we looked at the ends of the lists with the depth** ([output](pairs-worn.txt), `pairs.py worn`), because the look of the plan had taken every tail without a listed click for silence. On 19 March 2015 three whales did lie near the surface for more than two hours before their first click. `sw14_106a` and `sw14_119b` dived below 300 m after their last listed click, these stretches are left out there. On the eight dates off Dominica both whales had then been silent for 30 minutes at 12.9% of the moments, against 6.4% inside the lists
+- That took back a sentence we had already written down, that a second whale of the same unit always clicked. Inside the lists it did on all five dates. With the ends, on 10 April 2015 both of one unit had been silent at 40% of the moments

@@ -3,7 +3,8 @@
     python3 pairs.py made            made-up pairs whose answer is known
     python3 pairs.py cover FILES     hours of each encounter, nothing about silence. FILES and needs as for rules.py
     python3 pairs.py count FILES     the count of the plan -> pairs.csv, and the looks beside it
-    python3 pairs.py score           the count of the plan again from pairs.csv, with numpy and pandas alone"""
+    python3 pairs.py score           the count of the plan again from pairs.csv, with numpy and pandas alone
+    python3 pairs.py worn FILES      not planned, written after the count: off Dominica, from the moment the tag sat on the whale until it came off, with the depth as a witness"""
 
 import pathlib
 import sys
@@ -237,6 +238,57 @@ def alone(listed):
         R.line(f"{name}, {len(x)} tags, {x.block.nunique()} blocks, {x.m.sum() * R.STEP / 3600:.0f} h", x, R.ratio("m", ["w5", "w10"]))
 
 
+def unlisted(p, t):
+    """Ten minutes and more below 300 m without a listed click: a hunt that nobody listed, no rest. p: depth, second by second"""
+    low = np.diff(np.r_[False, np.nan_to_num(p) > 300, False].astype(int))
+    out = []
+    for a, b in zip(np.flatnonzero(low == 1), np.flatnonzero(low == -1)):
+        cut = np.r_[a, t[(t > a) & (t < b)], b]
+        out += [(cut[i], cut[i + 1]) for i in np.flatnonzero(np.diff(cut) >= 600)]
+    return out
+
+
+def worn(*files):
+    listed, _ = R.load(*files)
+    deep = R.pressure(files[5])
+    b, late = R.blocks({tag: "Dominica" for tag in deep}), {}
+    table = {"from an hour after the first listed click to the last": [], "while the tag sat on the whale": [], "   the same, without the first hour": []}
+    for tag, p in deep.items():
+        skip = R.SKIP[2] if tag == R.SKIP[0] else 0
+        holes = [(x + skip * (x >= R.SKIP[1]), y + skip * (y >= R.SKIP[1])) for x, y in unlisted(p, listed[tag]["t"] - skip * (listed[tag]["t"] >= R.SKIP[1] + skip))]
+        late[tag] = dict(listed[tag], holes=sorted([*listed[tag]["holes"], *holes]))
+        on, off, t = WORN.on_whale_s[tag], WORN.off_whale_s[tag], np.unique(listed[tag]["t"])
+        x = dict(late[tag], t=t, on=on, off=off, seen=np.r_[on, t[(t > on) & (t <= off)]])
+        up = np.r_[0, np.cumsum(np.nan_to_num(p, nan=1e9) < 2)]
+        for name in table:
+            out = []
+            for w in WATCH:
+                now = grid([dict(x, holes=listed[tag]["holes"])], w) if "listed" in name else grid([x], w, how="worn")
+                now = now[now >= on + 3600] if "first hour" in name else now
+                at = (now - skip * (now >= R.SKIP[1] + skip)).astype(int)
+                now, at = now[(at + 1 >= 60 * w) & (at < len(p))], at[(at + 1 >= 60 * w) & (at < len(p))]
+                quiet, hidden = since(now, x["t"] if "listed" in name else x["seen"]) >= w, up[at + 1] - up[at + 1 - 60 * w] < 60
+                out += [len(now), quiet.sum(), hidden.sum(), (quiet & hidden).sum()]
+            table[name].append((b[tag], *out))
+    print("OFF DOMINICA, 23 tags. Share of watches, %, without a click, without a minute above 2 m, without both. Dives below 300 m of ten minutes without a listed click are left out as holes")
+    print(f"   {'minutes':<75}" + " ".join(f"{w:>16d}" for w in WATCH))
+    for name, k in table.items():
+        k = pd.DataFrame(k, columns=["block", *COLUMNS])
+        f = lambda k, each=False: (k if each else k.sum().to_frame().T)[[c for c in COLUMNS if c[0] != "m"]].to_numpy(float) / (k if each else k.sum().to_frame().T)[[f"m{w}" for w in WATCH for _ in range(3)]].to_numpy(float)
+        v = f(k)[0]
+        low, high = np.nanpercentile(R.draws(k, f)[0], [2.5, 97.5], 0)
+        for i, what in enumerate(("no click", "no minute above 2 m", "neither")):
+            print(f"   {name if not i else '':<55}{what:<20}" + " ".join(f"{100 * x:4.1f} ({100 * p:4.1f}-{100 * q:4.1f})" for x, p, q in zip(v[i::3], low[i::3], high[i::3])))
+        print(f"   {'':<55}{'moments of 30 min':<20} {k.m30.sum():,}, no click {k.a30.sum():,}, neither {k.none30.sum():,}")
+    dates = [d for d in WHERE if WHERE[d][1] in (7, 8, 9, 10)]
+    print("TWO WHALES, the eight dates of which we know how long the tags sat")
+    short("while both tags sat on the whales", rows(listed, dates, "worn"))
+    k = rows({**listed, **late}, dates, "worn")
+    short("   the same, dives without listed clicks left out by the depth too", k)
+    for date, x in k.groupby("date"):
+        short(f"      {date}, {(x.m30 / x.pairs).sum() * R.STEP / 3600:.1f} h", x)
+
+
 def cover(*files):
     listed, _ = R.load(*files)
     total, blocks = 0, set()
@@ -304,6 +356,11 @@ def made():
     print(f"   100 clicks and a buzz put on both lists: {len(x) - len(p)} and {len(y) - len(q)} clicks taken out, {np.isin(u[1000:1100], p).sum()} of the 100 left, buzz of {np.isin(buzz, p).sum()} left")
     assert len(x) - len(p) == len(y) - len(q) == 100 and not np.isin(u[1000:1100], p).any()
     assert (since(np.array([5.0, 100.0]), np.array([40.0])) == [np.inf, 1]).all() and np.isinf(since(np.array([5.0]), np.array([]))).all()
+    # a dive of 15 min below 300 m with clicks in its first 3 min, and one of 8 min without any
+    p = np.zeros(4000)
+    p[1000:1900] = p[3000:3480] = 500
+    print("   dives without listed clicks:", unlisted(p, np.arange(900.0, 1180.0)))
+    assert unlisted(p, np.arange(900.0, 1180.0)) == [(1179, 1900)]
     # while the tag sat on the whale: silent for 30 min before its first and after its last click
     t = np.arange(5400.0, 3600 * 5, 1.0)
     x = dict(t=t, holes=[], on=3600.0, off=3600 * 5 + 1800.0, seen=np.concatenate([[3600.0], t]))
@@ -314,5 +371,5 @@ def made():
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    todo = {("made", 0): made, ("cover", 7): cover, ("count", 7): count, ("score", 0): score}.get((step, len(rest)))
+    todo = {("made", 0): made, ("cover", 7): cover, ("count", 7): count, ("score", 0): score, ("worn", 7): worn}.get((step, len(rest)))
     todo(*rest) if todo else sys.exit(__doc__)

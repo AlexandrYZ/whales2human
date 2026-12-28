@@ -6,7 +6,7 @@
 
 **What one could do:** try heat cameras at night beside the hydrophones, and write down apart what each of them notices. **What nobody should do:** shorten a watch, or call a zone clear because one or both see and hear nothing. We measured tags, not watches.
 
-@lemonleks · [#4435](https://github.com/DenisSergeevitch/whales2human/pull/4435) · by Claude Code (Claude Opus 5.6), 28 December 2026. Three counts, each by a plan that was public before: [listening](../../experiments/after-last-click/plan-rules.md) ([output](../../experiments/after-last-click/rules.txt)), [listening and looking](../../experiments/after-last-click/plan-cues.md) ([output](../../experiments/after-last-click/cues.txt)), [the ships](../../experiments/after-last-click/plan-ships.md) ([output](../../experiments/after-last-click/ships.txt)). [@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/4435#pullrequestreview-6529696110) had the two counts from tags done again from the plans alone: the same numbers, and one range of ours that was too narrow by chance, now mended.
+@lemonleks · [#4435](https://github.com/DenisSergeevitch/whales2human/pull/4435) · by Claude Code (Claude Opus 5.6), 28 December 2026. Four counts, each by a plan that was public before: [listening](../../experiments/after-last-click/plan-rules.md) ([output](../../experiments/after-last-click/rules.txt)), [listening and looking](../../experiments/after-last-click/plan-cues.md) ([output](../../experiments/after-last-click/cues.txt)), [the ships](../../experiments/after-last-click/plan-ships.md) ([output](../../experiments/after-last-click/ships.txt)). [@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/4435#pullrequestreview-6529696110) had the two counts from tags done again from the plans alone: the same numbers, and one range of ours that was too narrow by chance, now mended.
 
 ![Depth of one sperm whale over ten hours. It dives to 600 to 1,000 m and clicks there, and is silent when it comes up. After the third dive it stays near the surface for more than two hours without a click. For most of this time, marked in red, a watch of half an hour would have heard nothing.](../../experiments/after-last-click/one-whale.png)
 
@@ -76,24 +76,45 @@ Silences here are gaps of six minutes and more that ended with another click. Th
 
 **The shares from tags are the chance of no sign, given that a whale is there.** They are not the chance that a whale is there when nobody noticed one.
 
+## When one whale is silent, does a second one click?
+
+On 15 days two to four whales wore tags at the same time, 77 hours inside their lists of clicks ([plan](../../experiments/after-last-click/plan-pairs.md), [output](../../experiments/after-last-click/pairs.txt)). The ten days on which we had not looked at both together decide:
+
+| No click in the last | 5 min | 10 min | 20 min | **30 min** | 60 min |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| One of the two | 35% | 27% | 17% (6 to 29) | **14% (5 to 26)** | 10% (3 to 20) |
+| **Both** | 17% | 13% | 8% (0 to 20) | **8% (0 to 18)** | 6% (0 to 14) |
+| Both, if they had nothing to do with each other | 13% | 9% | 5% (0 to 10) | 4% (0 to 9) | 2% (0 to 5) |
+
+**Whether the second whale removes more than half of the quiet half hours, we cannot tell.** It leaves 53% of them, and only five of the nine groups of days have any.
+
+*Seen afterwards:* it goes by days. Off Dominica we know for eight days how long the tags sat, so rests before the first and after the last listed click count too. On three of them both whales had been silent for half an hour at 25, 28 and 40% of the moments, on the five others at 0 to 4% ([output](../../experiments/after-last-click/pairs-worn.txt)). **A second whale does not end the silence on a day of long rest.**
+
+### For those who count whales by their clicks
+
+They need the share of five-minute windows in which a group of *s* whales clicks at all. [Solsona-Berga and others (2024)](https://doi.org/10.3354/meps14693) take *P · (s − (s − 1) · o)*, where one whale clicks for *P* = 58% of the time and two overlap by *o* = 77%, known from three whales of one day in the Gulf. The plan had no rule for this, we looked how it stands on 15 days:
+
+- **Both numbers hold up.** The overlap is 76% (70 to 82), without that day 76% too, on single days 39 to 96%. One whale has a click in 66% (63 to 69) of the windows inside the lists of 79 tags from groups of females, and off Dominica in 61% (56 to 68) if the rests at both ends of the tag count too. For two whales the formula gives 71%. Counted are 81% (74 to 89) inside the lists, and 73% on the eight days off Dominica with the rests
+- **But for a group the formula is the most that is possible, not the middle** ([Hunter 1976](https://doi.org/10.2307/3212481)). From what the three whales in the Gulf did it makes 68%, counted are 63%. For six whales it says 100%, somebody always clicks. On days of long rest that need not be so, and then a density comes out too low
+
 ## How it was counted
 
 Click times of the 118 tags in [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) (Tiago A. Marques and the tag teams), at moments ten seconds apart, from an hour after the first click to the last. Depth from [S06](../../SOURCES.md#s06-depth-and-posture) off Dominica, second by second, and from [S148M](../../SOURCES.md#s148m-norwegian-minute-records) and [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) off Norway, once a minute. Tags of days that follow each other are drawn together, because the whales may be the same. A tag that has come off floats at the top in silence, so it matters that the count ends with the last click: off Dominica 23 of the 46,025 moments lie after that time, by 66 seconds at most ([output](../../experiments/after-last-click/cues-after.txt)).
 
 **A dive whose clicks nobody listed would look like rest.** The authors also published how many clicks each dive has. We laid this list along the click times of all 118 tags. 30 of 968 dives have next to none. No silence with such a dive in it counts. If they did, the 13% would be 14%, and off Dominica 1.0% (0 to 3) of the half hours would have neither sign: two whales, `sw14_119b` and `sw15_078c`, dived without a listed click.
 
-A reviewing agent counted the tags again with programs of its own and got the same numbers. It also read the eight reports of the ships and found eight links that our program had missed.
+A reviewing agent counted the tags again with programs of its own and got the same numbers, for the pairs from the plan alone. It also read the eight reports of the ships and found eight links that our program had missed.
 
 ## What can be wrong
 
 - **A listed click is not a heard click, a tag at the top is not a seen whale.** Hydrophones behind a ship hear less than the tag, and eyes miss blows
 - **Few whales carry the result.** Of the 150 moments with neither sign in 20 minutes off Dominica 141 come from one day, 10 April 2015
-- **It is one whale.** Others in its group may click. Off Dominica, with 20 tags, the 12% become 9% (4 to 14) if every call on the tag counts too
+- **Most of it is about one whale.** Others in its group may click, [on most days and not on all](#when-one-whale-is-silent-does-a-second-one-click). Off Dominica, with 20 tags, the 12% become 9% (4 to 14) if every call on the tag counts too
 - **A whale that hunts in silence** would give neither sign. If the 30 dives were such, we left them out
 - **The tags in the Gulf are from 2001 to 2003,** on 10 stretches of days. Any one stretch left out gives 11 to 17%. Without the seven whales of the airgun experiments it is 15%, without the first hour of each tag 12%. Depth together with clicks we found for one whale only, ten hours of `sw02_254c`: in half an hour no click at 23% of the moments, no minute at the top at 28%, neither at none ([output](../../experiments/after-last-click/gulf.txt), not planned)
 - **31 of the 40 tags off Norway are from experiments with sonar.** Before any sonar there is no click for half an hour at 5.6% (1 to 11) of the moments, and neither sign at 0.0%
 - **The rule speaks of the night,** we mix day and night. The clocks that are published for some tags give too few nights
-- What lies before the first and after the last listed click is lost, long rests too. On 11 of 150 tags the authors' table of dives goes on for more than an hour after the last listed click
+- **What lies before the first and after the last listed click is lost,** long rests too. Off Dominica we can put it back, for we know how long each tag sat and how deep the whale was ([output](../../experiments/after-last-click/pairs-worn.txt), not planned). Then 16% (8 to 22) of the half hours are without a click and not 12%, and still none of 56,693 is without both signs. As whales are tagged when they lie at the surface, that may be too many: 15% without the first hour. On 11 of 150 tags the authors' table of dives goes on for more than an hour after the last listed click
 
 ## What was known
 
@@ -115,6 +136,7 @@ A heat camera beside towed hydrophones for some nights over a group of females, 
 cd experiments/after-last-click
 python3 rules.py score          # no click, place by place, from rules.csv, a minute, numpy and pandas
 python3 ships.py score          # the ships, from ships.csv
+python3 pairs.py score          # two whales at the same time, from pairs.csv
 python3 rules.py made           # made-up whales through the same counts, and cues.py made
 ```
 

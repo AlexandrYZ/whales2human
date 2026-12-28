@@ -8,4 +8,5 @@ made-up whales, clicks for 40 min, silent for 20. Put in and read: one, neither
    all silence in one block   CANNOT TELL, +0.3 points (+0.0 to +1.0), any one block left out +0.0 to +0.3
    one silence of 20 min called a hole: 89 moments fewer, 90 put in, strict 149, 150 put in
    100 clicks and a buzz put on both lists: 100 and 100 clicks taken out, 0 of the 100 left, buzz of 10 left
+   dives without listed clicks: [(np.float64(1179.0), np.float64(1900.0))]
    tag on 30 min before the first click and off 30 min after the last: 15.4% of the watches of 10 min silent, 15.4 put in
