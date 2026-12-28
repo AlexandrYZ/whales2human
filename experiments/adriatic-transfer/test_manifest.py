@@ -67,7 +67,7 @@ def exercise(script, root):
 
     config = dict(library=lambda _: helper, PERIOD3=(aid, len(a), fid, len(b)),
                   ANNOT3_MD5=hashlib.md5(a, usedforsecurity=False).hexdigest(),
-                  MTT3_SHA=sha(raw))
+                  ANNOT3_SHA256=sha(a), MTT3_SHA=sha(raw))
     with patch.dict(main.__globals__, config), patch("urllib.request.urlopen", side_effect=serve) as url:
         text = generate()
         url.side_effect = AssertionError("unexpected network read on warm cache")
@@ -80,6 +80,9 @@ def exercise(script, root):
         flags = ["--verify-manifest", str(reference)]
         reference.write_text(text)
         case.assertEqual(generate(*flags), text)
+        with patch.dict(main.__globals__, ANNOT3_SHA256="0"*64):
+            with case.assertRaisesRegex(ValueError, "206694 SHA-256"):
+                generate()
         reference.write_text(text.replace(hashes[-1], "0"*64))
         with case.assertRaisesRegex(ValueError, "206694 SHA-256"):
             generate(*flags)

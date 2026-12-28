@@ -13,3 +13,5 @@ Use a single hash-selected run per group per species and at most 20 groups per p
 Collect independent species evidence on multiple new sperm whale days before testing the fixed predictor again.
 
 [SADRIA](../../SOURCES.md#sadria-southern-adriatic-click-detections) · Related work [#3864](https://github.com/DenisSergeevitch/whales2human/pull/3864) · [#3865](https://github.com/DenisSergeevitch/whales2human/pull/3865)
+
+[Reconstructed selection manifest](../../experiments/adriatic-transfer/columns.jsonl) · On 28 December we recovered the original 206694 SHA-256 and all 25/35/21 zero-based column lists. The replay matched result.txt byte for byte, including all feature hashes and the single test group.

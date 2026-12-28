@@ -21,6 +21,7 @@ HELPER = "542f89115586040165237c7f8faf9acc41cf79e26482c22011ad6fe3af37c633"
 
 # Deposit checksum for the original annotation and observed MTT hash from result.txt.
 PERIOD3 = (206694, 49545, 206692, 8135905152)
+ANNOT3_SHA256 = "27dfdf4462526e95f548531792926bde7c7ff960b5abf02b47b81b4d98d27449"
 ANNOT3_MD5 = "79da08ed89350ab6001d5723b0923173"
 MTT3_SHA = "7ff0ec64283293b59857715c42b8babfd7444eb8a1bcb3bf8984c5f7c73486cb"
 MTT_COUNTS = {1: 1396087, 2: 1908268, 3: 2886978}
@@ -136,6 +137,7 @@ def selection(root, script, p, expected=None):
         require(hashlib.md5(data, usedforsecurity=False).hexdigest() == ANNOT3_MD5,
                 "deposit checksum")
         annotation_sha = digest(data)
+        require(annotation_sha == ANNOT3_SHA256, "annotation 206694 SHA-256 mismatch")
         if expected is not None:
             require(annotation_sha == json.loads(expected)["annotation_sha256"],
                     "annotation 206694 SHA-256 mismatch")
