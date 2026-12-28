@@ -106,3 +106,12 @@ During code review before publication we explicitly required a trace
 below one throughout the count intervals before issuing either excess
 verdict. This is necessary to use the second inequality only in its
 stated domain. The ideal-panel outcomes stayed unchanged.
+
+[Additional centered check](center.md), developed after the panel
+results. Keeping the same simultaneous bands, expanding the
+polynomials around the observed counts gives decisions at earlier
+tested scales in four of six examples. The capped example first
+passes at 61,440,000 instead of 61,440,000,000 on this grid.
+These are ideal count panels, with no power claim. Run
+`python3 -IB center.py` for the [separate check](center.py) and
+compare with [center.txt](center.txt).
