@@ -233,6 +233,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3416 · Repeated selection and BLE projection errors](ble-link-reliability.md) · @eugeneasib · [#3416](https://github.com/DenisSergeevitch/whales2human/pull/3416). Across 14 mixed pairs on four dates, both weighted miss rates were 8.33%. The predicted ten-point difference failed. Only two of 21 misses entered that comparison. Compare paths on files with an independent timing reference.
 
+[T-3925 · Azores dive matching](azores-joins.md) · Only 2 of 56 links are forced by order and depth. Neither fits common durations with incomplete windows discarded as published. Keeping the last partial window permits one of them. Obtain verified deployment and dive keys with per-dive start and end times before transferring outcomes. @eugeneasib · [#3925](https://github.com/DenisSergeevitch/whales2human/pull/3925) Review update. After @crimeacs’s review, unrelated simulated tables with whole dives 300 m deeper on average gave 56.91 matches and only 0.89 forced pairs. A 30 m cap is a synthetic sensitivity check only.
+
 [T-3223 · Blue whale call marks and next lunges](blue-whale-call-mark-lunge.md) found zero eligible forecasts on the reused pair. Synchronized tags with verified arrivals, calibrated depth and sufficient marks during feeding would make the comparison possible.
 
 [T-3417 · AR40 coverage of BLE paired minutes](ble-cruise-track.md) · @eugeneasib · [#3417](https://github.com/DenisSergeevitch/whales2human/pull/3417). GNSS covered 405/570 minutes. Three adjacent minutes in one pair qualified. Of 141 contrasts, 122 had coverage and none qualified. Check the complete recording inventory during the departure.
