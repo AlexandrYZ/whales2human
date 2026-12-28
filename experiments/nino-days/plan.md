@@ -43,7 +43,7 @@ The control, the shape of the published curves, and on which days the 148 lie. N
 
 ## What this cannot tell
 
-Whether whales clicked on these days. We only know that nobody labelled anything. Nor why: no usable sound, no search, or labels that were taken out. Manawai has no such days, so its seven models are not in question.
+Whether whales clicked on these days. We only know that nobody labelled anything. Nor why: no usable sound, no search, or labels that were taken out. Manawai has no such days, so its seven models are not in question. *(Put right at 17:47 UTC: Manawai has 23 single days without any label, and Hawaii four more than the 148. Labels are sparser at Manawai, and single days say little. We left them in. An agent that recomputed all this from the raw labels left them out as well and got the same counts of models.)*
 
 ## Second question, added at 17:18 UTC after the first count and before its own
 
@@ -72,3 +72,24 @@ We then looked at the direction, which was not planned. The paper says that off 
 - **Hawaii:** the rule of the first question. Four or five of the five classes keep ENSO: it stands. Three: in part. Two or fewer: it does not
 - **Manawai:** the paper has PDO in all seven models. Six or seven keep it: it stands. Four or five: in part. Fewer: it does not
 - **The direction off Hawaii** for the four classes, between an index of −1 and +1, once with all recorders and once without Hawaii 10. "More when negative" is shown if the 95% interval of the ratio lies above 1, the opposite if it lies below 1, otherwise it is open. We have seen this with the wrong index, so it is no blind test
+
+## Fourth question, added at 17:47 UTC after the third count and before its own
+
+Third count, 17:24 UTC ([mended.txt](mended.txt)): with the index of the right year and without the 148 days ENSO stays in four of the five models off Hawaii, and PDO in seven of seven at Manawai. By the rule the published result stands. Blainville's beaked whale lost ENSO before any comparison, at the screen for variables that others can tell: 0.611, and 0.6 is allowed. With 0.62 it keeps it.
+
+The rule for the direction gave this. For the four classes together with Hawaii 10 nothing is shown. Without it rough-toothed dolphins and Cuvier's beaked whales are heard more at +1 than at −1, Blainville's beaked whales less, and pilot whales have no ENSO left. Two agents then tried to break it. The published models lean the same way between −1 and +1, so nothing has turned round. And with a level of its own for each recorder no direction is left.
+
+That leads to the real question. The index moves slowly, and no recorder heard both an El Niño and a La Niña. 18 recorders, each with its own hearing, against an index that goes up and down a few times in ten years: **would an index of other years do as well?**
+
+We give the days the index of the same dates k years earlier or later, from the series of NOAA ([MEI.v2](https://psl.noaa.gov/enso/mei/data/meiv2.data) from 1979, [PDO](https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.pdo.dat)), and change nothing else. It is as slow and as seasonal as the right one, and has nothing to do with these whales.
+
+- **Hawaii, ENSO:** k from −30 to −2 and from 2 to 7, 35 wrong series
+- **Manawai, PDO:** k from −60 to −2 and from 2 to 9, 67 wrong series
+
+For each we count in how many of the seven models it stays. The right index has seven of seven at Manawai. Off Hawaii it has five of seven with the values of the release, where bottlenose dolphin has come in for Blainville's beaked whale, and four with NOAA's series of today, which differs by up to 0.12. We take the five as the number to reach, which favours the paper.
+
+- **The number of models speaks for the climate** if at most 5% of the wrong series reach the right one's number
+- **It does not** if 20% or more reach it: then any slow index gives as many
+- Between them: open
+
+Told beside it: the same comparison for the units of AICc that the index saves in all seven models together. No wrong series has been tried yet.

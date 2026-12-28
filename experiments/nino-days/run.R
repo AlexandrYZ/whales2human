@@ -5,6 +5,9 @@
 #   Rscript run.R variables DAILY 1 200    after the count: the variables, days averaged and deviance of all seven in the same draws
 #   Rscript run.R recorders DAILY      without the days of days.csv and without each recorder in turn, the five classes with ENSO
 #   Rscript run.R mended DAILY         all 14 from days-mended.csv, without the days nobody labelled. Then the direction off Hawaii, also without Hawaii 10
+#   Rscript run.R spans DAILY          after the count: the same with 1 to 49 days averaged, whatever the residuals say
+#   Rscript run.R decades DAILY Hawaii -30 7    with the ENSO index of other years: site, index, years moved, models of seven that keep it, AICc saved in all, which
+#   Rscript run.R decades DAILY Manawai -60 9   the same with PDO. Both need meiv2.data and pdo.txt of NOAA in DAILY, see plan.md
 # DAILY is the folder with Hawaii_counts_finalData.csv and Manawai_counts_finalData.csv (doi 10.5061/dryad.3n5tb2rq4)
 source("models.R")
 a <- commandArgs(TRUE)
@@ -45,6 +48,36 @@ if (a[1] == "mended") {
   for (n in c("all recorders", "without Hawaii 10")) {
     h <- d[d$site == "Hawaii" & (n == "all recorders" | d$dep != "HAWAII10"), ]
     for (k in c("Sb", "Gm", "Md", "Zc", "Ko")) cat("Hawaii, ", n, ", ", k, ": ", line(suppressWarnings(model(h, CLASSES[[k]])), 1), "\n", sep = "")
+  }
+}
+if (a[1] == "spans") {
+  d <- read.csv("days-mended.csv")
+  d <- d[d$labels == "ok", ]
+  for (site in c("Hawaii", "Manawai")) for (k in names(CLASSES)[1:7]) for (n in c("all", if (site == "Hawaii") "without Hawaii 10")) {
+    h <- d[d$site == site & (n == "all" | d$dep != "HAWAII10"), ]
+    for (days in c(1, 3, 7, 14, 21, 28, 35, 42, 49)) cat(site, ", ", n, ", ", k, ": ", line(suppressWarnings(model(h, CLASSES[[k]], days)), 1), "\n", sep = "")
+  }
+}
+if (a[1] == "decades") {
+  series <- function(path) {
+    x <- read.table(text = grep("^ *[0-9]{4}( +-?[0-9.]+){12} *$", readLines(file.path(a[2], path)), value = TRUE))
+    v <- as.vector(t(as.matrix(x[, -1])))
+    names(v) <- paste(rep(x[[1]], each = 12), 1:12)
+    replace(v, abs(v) > 99, NA)
+  }
+  d <- read.csv("days-mended.csv")
+  d <- d[d$labels == "ok" & d$site == a[3], ]
+  v <- if (a[3] == "Hawaii") "enso" else "pdo"
+  s <- series(if (v == "enso") "meiv2.data" else "pdo.txt")
+  date <- as.POSIXlt(d$date)
+  if (v == "enso") date <- as.POSIXlt(as.Date(d$date) + ifelse(date$mday >= 16, 20, 0)) # from the 16th on the value of the next month
+  for (years in as.integer(a[4]):as.integer(a[5])) {
+    d[[v]] <- s[paste(date$year + 1900 + years, date$mon + 1)]
+    stopifnot(!anyNA(d[[v]]))
+    r <- lapply(CLASSES[1:7], function(k) suppressWarnings(model(d, k)))
+    kept <- sapply(r, function(m) any(grepl(v, rownames(m$table))))
+    saved <- sapply(r, function(m) if (v %in% names(m$saved)) m$saved[[v]] else 0)
+    cat(a[3], v, years, sum(kept), sprintf("%.1f", sum(saved)), if (any(kept)) paste(names(r)[kept], collapse = "+") else "-", "\n")
   }
 }
 if (a[1] == "recorders") {
