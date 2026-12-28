@@ -21,14 +21,20 @@ CURATED_CHECKS = (
     "tools/check_skill_sources.py",
     "tools/check_guide_numbers.py --accepted --note-numbers",
     "tools/test_affected.py",
+    "tools/test_blinded_pilot.py",
     "tools/test_cards.py",
     "tools/test_check_guide_numbers.py",
     "tools/test_check_skill_sources.py",
+    "tools/test_coda_pairs.py",
     "tools/test_corpus_hygiene.py",
     "tools/test_cutoff_check.py",
+    "tools/test_encounters.py",
     "tools/test_known_faults.py",
     "tools/test_ledger_pilot.py",
     "tools/test_listener_family.py",
+    "tools/test_onset_bench.py",
+    "tools/test_originals.py",
+    "tools/test_pair_inventory.py",
     "tools/test_pr_hygiene.py",
     "tools/test_prior_work_scan.py",
     "tools/test_recheck.py",
@@ -37,6 +43,11 @@ CURATED_CHECKS = (
     "experiments/test_inputs.py",
     "experiments/test_dive_equal_date.py",
 )
+EXCLUDED_TOOL_TESTS: dict[str, str] = {
+    "tools/test_rerun.py": "requires a container/sandbox runner (--unfenced)",
+    "tools/test_run_checks.py": "tests tools/run_checks.py itself (excluded to avoid self-recursion)",
+    "tools/test_s06.py": "requires third-party packages (numpy, scipy)",
+}
 NOTE = "NOTE: "
 
 

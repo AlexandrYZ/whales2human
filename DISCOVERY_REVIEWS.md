@@ -7330,3 +7330,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288) · No discovery changed. [T01 departure calibration](theories/failed/departure-calibration.md) audits a score on the two known dives from #172. Tempo lost to prior motion. No listener or progress check passed.
 
+2026-12-28 · @lebedevilya with Antigravity · [NEW] · No discovery changed. Synced six stdlib-only offline tool test suites into [tools/run_checks.py](tools/offline-checks.md) (19 → 25), documented `EXCLUDED_TOOL_TESTS`, and added a coverage regression test in `tools/test_run_checks.py`. Read-only tooling update; no findings or stage checks changed.
+
