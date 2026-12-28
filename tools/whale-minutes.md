@@ -180,6 +180,8 @@ We did it 9,022 times with 2,297 clear whales of 31 recorders. The table has onl
 
 **By the plan a slow whale is lost clearly more often.** Over the five levels from 10 to 18 dB 73% of the whales are found with all clicks and 42% with half of them, 31 points fewer (26 to 37). The level at which half of them are found rises by 3.4 dB (2.7 to 3.9). @abarsegov [counted it again](https://github.com/DenisSergeevitch/whales2human/pull/4270#issuecomment-8136051814) and gave each whale the better of its two halves: in 84 of 330 trials the whole one is found and both halves are lost, in 2 the whole one is lost and at least one half is found, a gap of 25 points (20 to 30). The 22 that are slow by nature did better, 1.4 dB behind the fast ones (−0.1 to 4.6), which alone would prove nothing. They are other whales at other places, with a click every 0.93 s in the middle where the halved ones have one every 1.07. Why they did better we do not know.
 
+**Known before: that slow whales are lost more easily.** @abarsegov measured it on 4,335 of these recordings for the [pace in company](../discoveries/crowd-pace.md#does-our-way-of-counting-make-it), on a question of @cheack, who tested what it does to that finding [off the coast](../experiments/lost-slow-coast/README.md) and [with other arrays](../experiments/lost-slow-arrays/README.md). With clicks 10% slower 8% of 8,459 whales were lost. New here is how much it hangs on the loudness, and that `loud` does not show it.
+
 - **Compare pace, number or presence of whales at one recorder and in like noise.** Then ask it again with `loud` of 20 or more, and give both answers. That does not take the fault away: of whales at a true 20 dB it leaves 94% of the fast ones and 77% of the halved ones
 - **Fast whales against slow ones: ask once more with [the fast ones that would still be found with half of their clicks](#would-a-fast-whale-still-be-found-with-half-of-its-clicks)**
 - **`loud` does not tell how faint a whale is.** It is the middle of the clicks that were found, and none is taken under 11.8 dB. Whales whose middle click lay at 10 to 14 dB read 16 to 17. Of 184 tracks with `loud` over 16 and up to 18 the true level was 10 to 18 dB in 178
@@ -203,7 +205,9 @@ halves = halves.merge(likely[track + ["interval"]], on=track, suffixes=("", "_wh
 passes = (halves.steady >= 60) & halves.uneven.between(0.5, 10, inclusive="left") & halves.interval.between(0.8, 1.2)   # as a slow whale
 fast = halves[passes & halves.interval_whole.between(0.4, 0.6)]
 slow = paced[paced.interval.between(0.8, 1.2)]
-share = len(fast) / 2 / (len(fast) / 2 + len(slow))   # of the fast ones among both, all recorders together
+for low, high in ((0, 18), (18, 22), (22, 99)):        # the example below. Each half counts one half, with its own loudness
+    f, s = (x[x.recorder.isin(["2022", "2023", "2024"]) & (x.loud > low) & (x.loud <= high)] for x in (fast, slow))
+    print(low, high, len(f) / 2, len(s), len(f) / 2 / (len(f) / 2 + len(s)))
 ```
 
 In `halves` the columns `interval` and `loud` are what the whale would have had with half of its clicks.
