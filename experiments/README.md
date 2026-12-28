@@ -66357,3 +66357,15 @@ python3 -I experiments/s429c-segment-click-rate-vs-duration/check.py --data-dir 
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0618`, `p = 0.1906`), and `CHECK_PASS max_diff=2.082e-17`.
 
+### T-4087 · Permutation-referenced lag-1 autocorrelation of deepest listed click depth per segment in S429C
+
+[Result](../theories/current/s429c-segment-max-depth-lag1-perm.md) · [plan](s429c-segment-max-depth-lag1-perm/plan.md) · [scorer](s429c-segment-max-depth-lag1-perm/score.py) · [independent stdlib check](s429c-segment-max-depth-lag1-perm/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-segment-max-depth-lag1-perm/score.py --self-test
+python3 -I experiments/s429c-segment-max-depth-lag1-perm/score.py --data-dir "$D" --json-out "$D/t4087.json"
+python3 -I experiments/s429c-segment-max-depth-lag1-perm/check.py --data-dir "$D" --score-json "$D/t4087.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.3650`, `p = 0.0005`), and `CHECK_PASS max_diff=5.551e-17`.
+

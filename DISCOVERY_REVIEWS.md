@@ -7216,3 +7216,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4086](https://github.com/DenisSergeevitch/whales2human/pull/4086) · No discovery changed and the progress bar is unchanged. [T-4086 · Mean listed click rate vs. active clicking duration per >120 s segment in S429C](theories/failed/s429c-segment-click-rate-vs-duration.md): `NOT_SUPPORTED` (`P1` `-0.0618`, `p = 0.1906`, `70` tags; stdlib `check.py` max diff `2.082e-17`). Reused `S429C`; Stage 3, zero listener claim.
+2026-12-27 · @kviz781 · [#4087](https://github.com/DenisSergeevitch/whales2human/pull/4087) · No discovery changed and the progress bar is unchanged. [T-4087 · Permutation-referenced lag-1 autocorrelation of deepest listed click depth per segment in S429C](theories/current/s429c-segment-max-depth-lag1-perm.md): `SUPPORTED` (`P1` `+0.3650`, `p = 0.0005`, `48` tags; stdlib `check.py` max diff `5.551e-17`). Reused `S429C`; Stage 3, zero listener claim.
+
