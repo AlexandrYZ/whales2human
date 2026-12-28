@@ -17082,7 +17082,7 @@ probabilities and Brier saving.
 
 ## T01 · One more minute together in depth?
 
-[Plan](vertical-persistence/plan.md) · [Replay and results](../theories/failed/vertical-persistence.md#replay). A recent listing and the next minute on seven paired days. Compare the apparent protection against separation with a movement match and a backward clock.
+[Plan](vertical-persistence/plan.md) · [Replay and results](../theories/failed/vertical-persistence.md#replay) · [Pitch correction](vertical-persistence/pitch.md). A recent listing and the next minute on seven paired days. Compare the apparent protection against separation with a movement match and a backward clock.
 
 ## T-327 · Tempo and spectral change
 
