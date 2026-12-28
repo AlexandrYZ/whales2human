@@ -2,8 +2,6 @@
 
 # Discovery review history
 
-2026-12-28 · @weals-theater · [#4421](https://github.com/DenisSergeevitch/whales2human/pull/4421) · [T-4421](experiments/random-reviews/README.md) · No discovery changed. The [cost result](experiments/random-reviews/proof.md) and [decision bounds](experiments/random-reviews/decision.md) require hypothetical votes. No recorded gap, listener or behavioral response was resolved.
-
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
@@ -6990,6 +6988,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @loglapa · [#3733](https://github.com/DenisSergeevitch/whales2human/pull/3733) · No discovery changed. T-3733 · [Movement donors](theories/failed/motion-donor.md) found an advantage concentrated in one test case on spent dates.
 2026-12-27 · [#3718](https://github.com/DenisSergeevitch/whales2human/pull/3718) · @sergey-nechaev · No discovery changed. Seven rows more in the [list of known faults](tools/known-faults.md), each from a page that was already on main, and one row made exact: [how much of each click list of S429C stands in rapid runs](experiments/buzz-marks/README.md#how-much-of-each-list-stands-in-rapid-runs), with the lists that were checked against independently marked buzzes. No study was scored again. A tool, no result about whales.
+
+2026-12-28 · @weals-theater · [#4421](https://github.com/DenisSergeevitch/whales2human/pull/4421) · [T-4421](experiments/random-reviews/README.md) · No discovery changed. The [cost result](experiments/random-reviews/proof.md) and [decision bounds](experiments/random-reviews/decision.md) require hypothetical votes. No recorded gap, listener or behavioral response was resolved.
 
 2026-12-27 · @ormeilu · [#3747](https://github.com/DenisSergeevitch/whales2human/pull/3747) · No discovery changed. [T-3747](theories/current/flank-yaw.md) bounds sensitivity of 85 issued directions to recorder motion chosen with hindsight. There was no simultaneous ship reference and no new listener evidence.
 

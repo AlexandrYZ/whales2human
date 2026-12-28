@@ -330,6 +330,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3415 · Time-matched BLE directions and delays](ble-bin-geometry.md) · @eugeneasib · [#3415](https://github.com/DenisSergeevitch/whales2human/pull/3415). None of 120 choices of ten-second intervals fit a shared height difference within 14 m. Minimum excess is 144.82 m beyond the 15 m timing allowance. Check individual arrivals against independently timed direct paths.
 
+[T-4421 · Random review depth](random-reviews.md) A signed estimate can recover gap tables even when a fixed cap fails. Can a reviewer still meet the error ceiling after earlier votes on the same gap?
+
 [T-3457 · No Knudsen product timestamps cover the first BLE overlap, even with a minute of padding](knudsen-clock.md). Find time-stamped transmission records and verify the emitted band before receiver matching.
 
 [T-3020 · Does the tag wearer start when the next click is overdue?](overdue-entry.md) had eight starts across 249 opportunities. Documented coverage and positively bracketed starts on separate tags would resolve the timing test.
@@ -363,8 +365,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
-
-[T-4421 · Random review depth](random-reviews.md) A signed estimate can recover gap tables even when a fixed cap fails. Can a reviewer still meet the error ceiling after earlier votes on the same gap?
 
 | Track | What a new contributor could bring |
 | --- | --- |
