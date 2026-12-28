@@ -64360,4 +64360,4 @@ python3 -I experiments/s19a-same-vs-cross-caller-ici1-lag1/score.py --data-dir "
 python3 -I experiments/s19a-same-vs-cross-caller-ici1-lag1/check.py --data-dir "$D" --score-json "$D/t4171.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.4700`, `p = 0.0001`), and `CHECK_PASS max_diff=1.110e-16`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.4978`, `p = 0.0001`), and `CHECK_PASS max_diff=1.110e-16`.
