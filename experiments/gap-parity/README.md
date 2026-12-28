@@ -4,7 +4,8 @@
 
 [Interpretation](../../theories/current/gap-parity.md) · [First plan](plan.md) ·
 [Two-copy score](compact.md) · [Hard pair](example.md) · [Window length](length.md) ·
-[Combining checks](mixed.md) · [False starts](noise.md)
+[Combining checks](mixed.md) · [False starts](noise.md) ·
+[Shortest windows](free.md) · [Seven schedules](schedules.md)
 
 **One bit saying that an even number of starts was missed can
 help even though zero looks exactly like two.** For at most two
@@ -13,6 +14,13 @@ retained marks suffice in the population. Five can fail even on
 infinite streams. At six checks, thirteen marks can fail. Three
 exact adjacency checks suffice if that different information is
 available. The gap meanings cannot be interchanged.
+
+**Even checking every gap still requires fourteen marks** in the
+worst case at two levels if each window uses only one of those
+question types. Allow both kinds at distinct gaps of the same
+window and ten marks suffice. Nine can fail. The [exact bound](free.md)
+allows arbitrary finite variation within levels and additional
+invisible regimes.
 
 This is a mathematical experiment. We have no such auxiliary
 recording, no estimate of the number of hidden levels and no claim
@@ -87,6 +95,7 @@ Write n=2r−1. For example n=3 at r=2 or n=5 at r=3.
 | [Parity alone](compact.md) | 2n | 3n+5 | 6 checks, 14 marks |
 | [Fixed maxima a adjacency and p parity](mixed.md) | 2a+p≥2n | 3n+5 | e.g. 2 and 2 |
 | [Exchangeable budget](mixed.md) at prices 2 and 1 | ceil(4n/3) cost units | [Exact length at this budget](mixed-length.md) | 4 units, 11 marks |
+| [Both question types, no price limit](free.md) | n suffice, one per gap | 4r+2 for even r, 4r+4 for odd r | 3 checks, 10 marks |
 | [Insertions, joint parity and authenticity](noise.md) | 2n joint checks | 4n+5 | 6 checks, 17 marks |
 | [Insertions, different gaps](separate.md) | 4n single checks | 8n+5 | 12 checks, 29 marks |
 
@@ -113,8 +122,8 @@ Write n=2r−1. For example n=3 at r=2 or n=5 at r=3.
    analysis mistaking even for adjacent can reverse the conclusion.
    The [separate length obstruction](length.md) uses arbitrary
    variation within levels. The length 3n+5 is sharp **at the
-   minimum parity budget**. We make no length claim for larger
-   parity budgets.
+   minimum parity budget**. The [new argument](free.md) also
+   addresses larger budgets when invisible regimes are allowed.
 4. [Mixed plan](mixed-plan.md) after the pure derivation.
    The [menu theorem](mixed.md) gives a necessary and sufficient
    rule for arbitrary permitted combinations. Four units at r=2
@@ -140,12 +149,21 @@ Write n=2r−1. For example n=3 at r=2 or n=5 at r=3.
    require [more than 10¹⁷ independent windows](example.md).
    This is a stress case near neutrality. No field-scale power
    claim follows.
+7. [Length follow-up](free-plan.md) and [same-window addendum](quota-plan.md).
+   Allow up to J questions of the less frequent type in each
+   window. Either type may dominate. With g=max(r,n−J) the
+   [exact length](free.md) is n+2g+3 plus two marks when g is odd.
+   At r=2 one [explicit ten-mark expression](schedules.md) needs
+   seven fully checked schedules to cover its terms, or 69 under
+   the two short offers used to construct it. The sample bound
+   there is sufficient on a different synthetic example. These
+   calculations give no guarantee of field-scale precision.
 
 ## Replay
 
 From this directory with Python 3.12.14 and assertions enabled.
 No library installs, network access, input records or random seeds
-are needed. The last three programs import neighboring modules.
+are needed. The last four programs import neighboring modules.
 
 ```sh
 python -I -B independent.py
@@ -153,16 +171,19 @@ python -I -B compact.py
 python -I -B power.py
 python -I -B noise.py
 python -I -B mixed-length.py
+python -I -B free.py
 python -B mixed-check.py
 python -B fixed.py
 python -B short.py
+python -B schedules.py
 ```
 
 Compare stdout with the corresponding files
 [all lengths](independent.txt), [word identities](compact.txt),
 [power](power.txt), [insertions](noise.txt), [short identities](mixed-length.txt),
-[mixed](mixed-check.txt), [fixed quotas](fixed.txt) and
-[interpolation](short.txt). Methods and checks are described in
+[all-gap bound](free.txt), [mixed](mixed-check.txt),
+[fixed quotas](fixed.txt), [interpolation](short.txt) and
+[schedules](schedules.txt). Methods and checks are described in
 the linked notes. Codex derived the identities and wrote the proof
 and tests. Separate Codex agents implemented first returns with an
 augmented parity state, exact word contractions, additional

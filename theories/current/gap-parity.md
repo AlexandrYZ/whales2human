@@ -17,7 +17,7 @@ It does not classify an individual interval. The comparison with
 a random permutation of the counts concerns the expectation on
 an unselected true block.
 
-Three practical cautions follow.
+Four practical cautions follow.
 
 * [The measurement matters](../../experiments/gap-parity/example.md).
   Reading even parity as adjacency can reverse the sign. In one
@@ -32,6 +32,16 @@ Three practical cautions follow.
   can require six. At the four-unit limit the
   [shortest window](../../experiments/gap-parity/mixed-length.md)
   has eleven retained marks. These prices are for illustration.
+* [Why the same window matters](../../experiments/gap-parity/free.md).
+  With up to two visible levels and arbitrary invisible regimes,
+  even fully checked windows of separate kinds require fourteen
+  retained marks in the worst case. At distinct gaps inside the
+  same window, two adjacency checks and one parity, together
+  with a second design asking two parities, give the answer in
+  ten marks. Nine can fail however many gaps are checked once.
+  A [ten-mark implementation](../../experiments/gap-parity/schedules.md)
+  illustrates the costs of estimating its signed scores. Here
+  no false records are allowed.
 * [False records change the answer](../../experiments/gap-parity/noise.md).
   If an unrelated event can enter the stream without a genuine
   transition, even complete parity information can fail. A flag
