@@ -65552,6 +65552,17 @@ python3 beside.py draw OUT virginia-summer.png   # needs OUT/noise.json, from re
 
 **Columns** of the tables in `virginia-warmth/results`, all values are ours. `*-floor.csv`: `hour` of the file in UTC, `minute` of its first ping, `celsius` at the sea floor. `known-pieces.csv` and `new-pieces.csv`, and the same with `-strict`, one row a recording: `double` (double clicks), `row` (clicks of the longest even row), `gap` (ms, middle one of all double clicks). `new-pieces-second.csv` is the same table by the second program. `gap-sets-pulses.csv.gz` and `gap-sets-pulses-spring.csv.gz`, one row a double click: `sample` (place in the recording at 8 kHz), then the gap in samples at 64 kHz by the measure of the forecast and by the envelope alone in three bands. `gap-sets-sample.csv`: the rows that sound at once in 64 recordings, two for each `pair`, with object name, SHA-256 and `times_s`, the time of every click in seconds.
 
+## T-3550 correction · Can the distance to the nearest calls replace type labels?
+
+No. [Result](frequency-precision-law/report.md#correction-of-the-next-step-2026-12-27) · [Plan](frequency-precision-law/knn_plan.md) · [Program](frequency-precision-law/knn_sim.py) · [Output](frequency-precision-law/knn_sim.json). Made-up calls with the real counts of the three tables above. Python 3.11 or newer with NumPy (run with 2.2.5):
+
+```sh
+E=experiments/frequency-precision-law
+python3 -B $E/knn_sim.py --s02 "$D/S02/pacific_coda_data.csv" --s782m "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --s01 "$D/S01/DominicaCodas.csv" --out $E/knn_sim.json
+python3 -I $E/render_report.py
+```
+
+Expect `works` to be true only for `samples of 10 in true types`, and `mean_r` of `k = 10` with equal spread between -0.849 and -0.761. The first command takes about 20 minutes of processor time, shared by five processes. The second writes both pages.
 
 ## T-3551 · Evenness of codas and number of clicks
 
