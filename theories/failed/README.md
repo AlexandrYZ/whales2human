@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4469 · Closing vs. opening interval ratio ln(ICI2 / ICI1) in 3-click Mediterranean codas (S782M)](s782m-3click-last-vs-first-ici.md) | `P1` = `0.5333` (`U=22`, `N=336`, `p=0.0001`); `G1` `0.6589`, `G2` `0.4812`, `G3` `0.4705`, `G4` `0.8139` | Reused `S782M` catalogue; test on independent caller-identified recordings. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3937 · Net rise after a call](net-rise.md) | Net rise retained both gains on reused data. | Verify sources and arrivals on fresh paired dives. |
 | [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
