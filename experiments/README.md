@@ -64360,4 +64360,4 @@ python3 -I experiments/s19a-turn-partner-last-ici-vs-response-latency/score.py -
 python3 -I experiments/s19a-turn-partner-last-ici-vs-response-latency/check.py --data-dir "$D" --score-json "$D/t4134.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.2067`, `p = 0.0045`), and `CHECK_PASS max_diff=2.776e-17`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1664`, `p = 0.0257`), and `CHECK_PASS max_diff=2.776e-17`.
