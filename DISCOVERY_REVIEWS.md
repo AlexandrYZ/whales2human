@@ -5152,6 +5152,7 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 in [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526). No discovery changed. [Who waits?](theories/failed/who-waits.md) asks whether the first of two companions to come up waits or the second hurries. In 19 cases on six reused dates neither is shown (place among its own rests .49, p .55, and .44, p .18). Five pairs left within a minute, where the first had stayed longer and the second had not cut its rest, a lead after the score. No progress check moves.*
 
+*Reviewed 2026-12-22 in [#1597](https://github.com/DenisSergeevitch/whales2human/pull/1597). No discovery changed and the progress bar is unchanged. [An audit of 43 reported screens](experiments/seven-date-screen.md) found 11 that improved on at least five of the seven Dominica development dates, against 9.74 expected from coin flips. The first tally had 39 screens and 10 such wins. Four missed screens were added on 28 December after review. With five counts corrected by their owner on 22 December it is 12 of 43. All are inconclusive, and no forecast was rerun.*
 *Reviewed 2026-12-22 in [#1542](https://github.com/DenisSergeevitch/whales2human/pull/1542). No discovery changed. [T-1542](theories/failed/pace-bracket.md) failed to beat persistence on reused anonymous streams. No listener check passed.*
 
 
