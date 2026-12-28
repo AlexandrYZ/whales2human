@@ -64360,4 +64360,4 @@ python3 -I experiments/s01-113-gap1-vs-gap2-symmetry/score.py --data-dir "$D" --
 python3 -I experiments/s01-113-gap1-vs-gap2-symmetry/check.py --data-dir "$D" --score-json "$D/t4180.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.0216`, `p = 0.0003`), and `CHECK_PASS max_diff=0.000e+00`.
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.0215`, `p = 0.0003`), and `CHECK_PASS max_diff=0.000e+00`.
