@@ -104,3 +104,14 @@ Use python3 -I experiments/count-fragment-order/run.py PATH_TO_CSV.
 No interpretation of a missing response, arrival at B, true caller
 or silence. Additional data must supply continuous time, independent
 location and movement before and through the return.
+
+### 28 December, implementation note before minimum or pair totals
+
+An equality check of partitions stopped at T-1814. Its [50 ms
+rule](../lead-runs/chain.py) splits 77 from 66 and 84, as expected
+from [the threshold table](../id-pcmleak.md). The other two indices
+link 66 to 77 by 1,109 frames. Keep the primary graph. Check T-1814
+where it has a clock and repeat the screened panel with that partition.
+Verify the two component edges directly on the three pinned S07 WAVs
+(lead-runs/more.sha256) by exact PCM intersection at the published
+offset and with the second clip advanced one sample as a negative control.
