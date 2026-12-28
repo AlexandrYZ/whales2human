@@ -2,7 +2,7 @@
 
 2026-12-26 · @SeiOkami with Codex · local analysis before public Draft · exploratory S19A reanalysis
 
-**The strict test was inconclusive.** Only 28 wearer returns on six of the reused calendar groups could receive a different cue form under the local rotations. The registered minimum was 40. The broad comparison had 421 changeable returns on nine groups and an observed excess of matching. Its planted-effect recovery was 75.5%, below the registered 80%. Neither analysis supports the proposed deficit or rules it out.
+**The strict test was inconclusive.** Only 28 wearer returns on six of the reused calendar groups could receive a different cue form under the local rotations. The registered minimum was 40. The broad comparison had 421 changeable returns on nine groups and an observed excess of matching. Its planted-effect recovery was 75.5%, below the registered 80%. The strict test neither supports the proposed deficit nor rules it out. The broad observed excess weighs against the planted deficit under the forecast model, despite the inconclusive registered decision.
 
 The [frozen plan](https://github.com/SeiOkami/whales2human/blob/0f712f99485852594dc1ad05ff0a0fed2ee3482a/experiments/recheck-recent-form-veto/plan.md) preceded every score. The [implementation decisions](implementation.md) were committed before reading outcomes. [#1443](https://github.com/DenisSergeevitch/whales2human/pull/1443) tested whether the other voice's type improved forecasts or was copied. [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533) left exact matches out of its main statistic. This study asked whether exact form matches were specifically less frequent for the actual earlier cue than for locally rotated cues. It reused the parent encounters.
 
@@ -26,6 +26,14 @@ There were 3,933 source rows and 109 disputed wearer marks under the parent cros
 Strict coverage included three components after grouping recurrent known wearers. The difference turned from −1.78 to +0.35 percentage points without the largest strict group, 2 March 2015. Across calendar-group deletions it ranged from −4.17 to +0.35 points. The two label replays agreed on whether the actual cue matched the target on all 51 common resolved opportunities, but rotation opportunities and expected frequencies changed and the adjusted difference reversed. The strict disagreement diagnostic had only 14 changeable returns, with one match versus 4.61 rotated and p=.052. That is descriptive on the screened subset.
 
 The broad comparison spanned five wearer components. The point estimate without 2 March was +2.51 percentage points. The calendar-deletion range was +0.54 to +2.97 points, and withholding the largest linked wearer component by calendar membership could reverse the sign (−0.47 points). In 200 simulated draws per condition, the broad procedure gave support in 2% of no-effect draws and 75.5% of draws with the actual types' odds halved. With the block-shared quantile perturbation, the rates were 4% and 75%. Removing 2 March gave 0.5% and 62.5% under the first simulation, and 2% and 67.5% with shared quantiles. Strict coverage did not qualify for calibration. These simulations retain the observed histories and model-specific probabilities. They do not measure actual omissions or validate source credits.
+
+## Post hoc check of the broad direction
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/3993#issuecomment-8122354543) distinguished recovery of the full decision rule from compatibility with the observed positive difference. We added an exploratory upper-tail simulation after seeing the score. It draws outcomes independently from the stored forecasts after multiplying the odds of the actual cue form by the indicated factor and renormalizing. Histories and forecasts remain fixed. The statistic is the original group-weighted D.
+
+In 4,000 draws per condition, 0 reached the observed +2.19 pp with odds halved, 19 with odds multiplied by 0.8, and 92 with odds multiplied by 0.9. This is evidence against a large deficit under this model, not a confidence bound or a validation of the forecasts. Without the linked component spanning the most source dates, D was −0.47 pp on 252 changeable returns; 334 of 4,000 halved-odds draws reached that value. The conclusion is sensitive to that component. The strict test and the registered broad decision remain unchanged.
+
+After generating the private cases file with the scorer below, run `python -I -X utf8 experiments/recheck-recent-form-veto/posthoc_tail.py path/to/private/cases.json` from the repository root. The script uses NumPy with seed 3993.
 
 ## Limits and replay
 
