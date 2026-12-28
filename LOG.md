@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| s08-causal-6ch-w01 | [Strictly causal 6-channel S08 test of W01](theories/current/s08-causal-6ch-w01.md) · Gate 0 `UNDERPOWERED` (`5` eligible trains in `556` min / `18` encounters; `r1 = 2/4`, `r2 = 2/5`, `0` matched peers; `0` in `Stratum B`; `T-1539` confirms `1` W01 opening inside the same `556` min). `DEV` calibration passed. | Fresh multi-channel rapid-coda array recordings outside Hawaii (`>= 30` rapid openings across `>= 5` encounters) or pivot to a test using abundant slow/general codas. | @kirill-developer · PR `TBD` |
 | T-3944 · beginnings | [Does a sperm whale begin to click when it becomes audible?](theories/current/already-clicking.md) · Before about half of such beginnings a faint train is already there, more than half of them the same whale | The same search at a second recorder. A test of turning needs twice as many clean beginnings. | @codeproger · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944) |
 | T-3975 | [Other codas during the forecast](theories/failed/window-codas.md) · Attribution audit | Verify sources and arrivals on fresh paired dives. | @loglapa · [#3975](https://github.com/DenisSergeevitch/whales2human/pull/3975) |
 | T-3937 | [Net rise after a call](theories/failed/net-rise.md) · Endpoint audit | Verify sources and arrivals on fresh paired dives. | @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) |
