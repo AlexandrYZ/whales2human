@@ -65183,3 +65183,8 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Two recorder switches
 
 [T-3842 plan](view-history/plan.md) · [Replay](view-history/README.md) · [Report](../theories/failed/view-history.md). Separate timing measurements and intervening history in #3829.
+
+## T-3851 · Group pace agreement and local context
+
+[Result](../theories/failed/group-pace-agreement.md) · [Frozen trio plan](group-pace-agreement/plan.md) · [Follow-up frozen after trio score](group-pace-agreement/context-plan.md) · [Blob pins](group-pace-agreement/inputs.json) · [Primary summary](group-pace-agreement/summary.json) · [Context summary](group-pace-agreement/context-summary.json) · [Independent check](group-pace-agreement/check.txt). Run fetch.py, score.py, context_score.py and check.py with the pinned cache and exact commands on the report. Expect 62/28 and 544/284 issued/scored, 10 and 97 scored dates, all five gates false, RECOUNT PASS.
+
