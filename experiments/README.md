@@ -2545,6 +2545,13 @@ seven reruns and `verdict retire`. The last line gives calls with later
 starts and counts of adjustments on both sides, at calls alone and
 earlier alone (`98 26 43 21`).
 
+## Woods Hole profile links
+
+[T-300 correction](profile-wear/README.md) · [Plan](profile-wear/plan.md)
+· [Get the metadata and repeat](profile-wear/README.md#repeat-the-catalogue-correction).
+Expect 37 handles and ten dates with different devices. Four of the
+original seven have a nominal overlap.
+
 ## Paired minimum
 
 [T-2658 result](../theories/failed/paired-minimum.md) · [Frozen plan](paired-minimum-plan.md) · [Gulf archive replay](paired-minimum-archive.md)
@@ -7950,6 +7957,17 @@ python3 -m venv .venv
 ```
 
 We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
+
+## T01 departure calibration
+
+[Plan](departure-calibration/plan.md) · [Results](../theories/failed/departure-calibration.md) · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288). Use the corrected #172 table in this checkout, Python 3.10+ and the standard library.
+
+```sh
+python3 -I experiments/departure-calibration/score.py
+python3 -I experiments/departure-calibration/check.py
+```
+
+Expect 319 openings, Brier .007628587 with motion and .007660001 adding tempo, and agreement on 36 date folds.
 
 ## T01 local support within recording labels
 
