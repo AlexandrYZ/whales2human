@@ -62,7 +62,8 @@ def links(d, lo=12, hi=90, same=SAME, own_near=NEAR, away=0.0):
         early = has & (dt > lo + 1e-6) & (dt < hi - 1e-6)
         if not early.any():
             continue
-        gap = abs(np.where(early, d["p"], np.nan) - d["p"][i])
+        # corrected after the score: rounded, so that a difference of exactly 0.1 or 0.3 ms is read as the plan says
+        gap = np.round(abs(np.where(early, d["p"], np.nan) - d["p"][i]), 6)
         turn = abs((d["b"] - d["b"][i] + 180) % 360 - 180)
         own = np.flatnonzero((gap < same) & (turn <= own_near))
         other = np.flatnonzero((gap > OTHER) & (turn >= away))
