@@ -149,3 +149,23 @@ independent replication or progress check is possible. Keep new batches
 sealed. Replay with Python 3 and xlrd 2.0.2 via
 `python3 -I experiments/wait-and-form/score.py DIR` where DIR contains
 the 17 original xls files.
+
+### Implementation conventions, 28 December, after draft and before scoring
+
+[#4330](https://github.com/DenisSergeevitch/whales2human/pull/4330)
+opened at 03:15:49 UTC before retrieving the sheets. [#3889](../../theories/current/return-composition.md)
+also permits changes in who returns. Our timing example keeps even
+that membership fixed. The 17 file hashes have now been checked.
+
+Use the latest visible B click in any B row for elapsed time, the
+immediately previous B row in onset order for historical gaps. Include
+exactly 30 s for the match. A tie means multiple B rows at the first
+target start. A B spanning issue has priority over other status rules.
+An issue beyond the conservative clip end has zero follow-up. Assign
+an ending exactly at the conservative end to the clip. Split bins on
+the left-inclusive convention. Compare raw joint log scores on observed
+answers only. Keep the denominator for unresolved bounds at all issues.
+Take a union over replacing at most one observed answer in each reported
+sample, allowing either form and any bin. In the equal-form negative
+control use the early p in both bins. For the one-clip omissions report
+extrema over non-empty samples. No distributional assumptions on losses.
