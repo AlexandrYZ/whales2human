@@ -18,6 +18,18 @@ C = 1500
 ENDS = 1567036800 + np.array([62581, 71461, 86400 + 14221])
 LIMITS = np.array([[0, 392], [635, 1195], [1728, 2635]])
 METHODS = ("fitted", "median", "moving", "unclipped")
+SCALE = np.array([111200*cos(radians(69.45)), 111200])
+
+
+def positions(table, tag, time):
+    pick = table["Deploy"] == tag
+    rows = np.column_stack([table[k][pick] for k in (time, "Lon", "Lat")])
+    rows = rows[np.isfinite(rows).all(axis=1)]
+    rows[:, 1:] *= SCALE
+    rows = rows[rows[:, 0].argsort()]
+    if np.any(np.diff(rows[:, 0]) <= 0):
+        raise ValueError("Duplicate position time")
+    return rows
 
 
 def tracks(root):
@@ -27,7 +39,9 @@ def tracks(root):
     fields = ("Deploy", "Lat", "Lon", "mid_time", "latlon_class",
               "Startcue", "Startcue_UTC", "Endcue_UTC")
     with gzip.open(path) as f:
-        d = reader["frame"](f.read(), 684560657, fields)
+        raw = f.read()
+    d = reader["frame"](raw, 684560657, fields)
+    m = reader["frame"](raw, reader["AT"], ("Deploy", "datetime", "Lat", "Lon"))
     result = []
     for tag, n in zip(TAGS, (34, 24)):
         pick = d["Deploy"] == tag
@@ -35,15 +49,13 @@ def tracks(root):
         mid = d["mid_time"][pick]
         if tag == TAGS[1] and not np.all(abs(start - d["Startcue"][pick] - ORIGIN) <= .001):
             raise ValueError("B origin mismatch")
-        xyz = np.column_stack((mid, d["Lon"][pick] * (111200*cos(radians(69.45))),
-                               d["Lat"][pick] * 111200))
-        xyz = xyz[mid.argsort()]
-        if (len(mid) != n or not np.isfinite(xyz).all() or np.any(np.diff(xyz[:, 0]) <= 0)
+        rows = positions(d, tag, "mid_time")
+        if (len(mid) != n or len(rows) != n
                 or not np.all(d["latlon_class"][pick] == 3)
                 or not np.all(abs(mid - (start + d["Endcue_UTC"][pick])/2) <= .001)):
             raise ValueError("Dive positions differ from #4412")
-        result.append(xyz)
-    return result
+        result.append(rows)
+    return result, positions(m, TAGS[0], "datetime")
 
 
 def position(track, t):
@@ -154,12 +166,47 @@ def compare(train, test, estimates, offset=0, ppm=0, detail=False):
     return gains
 
 
+def minute_check(test, paths, minute, fixed, estimates):
+    # Post-score diagnostic only. See minutes.md for the frozen comparison.
+    ranks, shifts, revised = [], [], []
+    for i, case in enumerate(test):
+        t = ORIGIN + case.x
+        fine, span = position(minute, t)
+        if fine is None or span > 61:
+            print("missing minute rank/hour", i + 1, case.hour)
+            continue
+        a, _ = position(paths[0], t)
+        b, _ = position(paths[1], t)
+        ranks.append(i)
+        shifts.append(np.linalg.norm(a - fine))
+        revised.append(np.linalg.norm(fine - b))
+    print("minute positions", len(minute), "covered", len(ranks), "of", len(test))
+    if not ranks:
+        return
+    rows = [test[i] for i in ranks]
+    median = np.median(estimates[:, 0])
+    raw = estimates[ranks, 1]
+    revised = np.array(revised)
+    for label, delta in (("position", shifts), ("distance", abs(raw - revised))):
+        print(label, "change median/max m", fmt([np.median(delta), max(delta)]),
+              "rank", ranks[np.argmax(delta)] + 1)
+    z = [p.z for p in rows]
+    delay = 1000 * abs(np.hypot(revised, z) - np.hypot(raw, z)) / C
+    print("delay change > 100 ms", (delay > 100).sum())
+    errors_by_hour = grouped(rows, np.column_stack(
+        [errors(rows, h) for h in (fixed, median, raw, revised)]), np.mean)
+    print("fitted median dives minute")
+    for h, line in zip(sorted({p.hour for p in rows}), errors_by_hour, strict=True):
+        print("minute hour", h, fmt(line))
+    print("minute means ms", fmt(errors_by_hour.mean(axis=0)))
+
+
 def run(root):
     train, test = recover(root)
     base = grouped(test, errors(test, fitted(train)), np.mean).mean()
     if round(base, 3) != 369.249:
         raise ValueError("Original hour-weighted score differs")
-    paths = tracks(root)
+    paths, minute = tracks(root)
     for speed, error, origin in ((3, 100, ORIGIN), (2, 100, ORIGIN), (5, 100, ORIGIN),
                                  (3, 0, ORIGIN), (3, 250, ORIGIN), (3, 100, PRESSURE)):
         main = (speed, error, origin) == (3, 100, ORIGIN)
@@ -191,6 +238,7 @@ def run(root):
         print("Decision", "pass" if min(gains) >= 10 and min(checks) > 0 else "fail")
         for offset, ppm in ((-.110, 0), (.110, 0), (0, -50), (0, 50)):
             compare(train, test, estimates, offset, ppm)
+        minute_check(test, paths, minute, fitted(train), estimates)
 
 
 if __name__ == "__main__":
