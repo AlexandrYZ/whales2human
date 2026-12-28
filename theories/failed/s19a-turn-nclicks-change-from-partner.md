@@ -3,8 +3,8 @@
 - **Status:** `NOT_SUPPORTED` (Stage 4; failed pre-registered `p < 0.01` & `U >= 6` same-sign gate across `P1` and `G1`–`G4`; reused `S19A`)
 - **PR:** [#4111](https://github.com/DenisSergeevitch/whales2human/pull/4111)
 - **Frozen plan:** [`experiments/s19a-turn-nclicks-change-from-partner/plan.md`](../../experiments/s19a-turn-nclicks-change-from-partner/plan.md) (committed in `8dab07483` before scoring)
-- **Scorer & stdlib verifier:** [`score.py`](../../experiments/s19a-turn-nclicks-change-from-partner/score.py) · [`check.py`](../../experiments/s19a-turn-nclicks-change-from-partner/check.py) (`CHECK_PASS max_diff=5.551e-17`)
-- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, 3,933 rows across 18 dates / 23 tags; Dominica Sperm Whale Project via Assayag et al.; one tag view per date to avoid `T-3074` dual-tag duplicates; `65535` IPI filler excluded). Earlier looks on `S19A`: T-1487, T-2524, T-3074, T-3388, T-3549, T-3572, T-3597, T-3635, T-4077, T-4078.
+- **Scorer & stdlib verifier:** [`score.py`](../../experiments/s19a-turn-nclicks-change-from-partner/score.py) · [`check.py`](../../experiments/s19a-turn-nclicks-change-from-partner/check.py) (`CHECK_PASS max_diff=0.000e+00`)
+- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, 3,933 rows across 14 calendar dates (normalized from 18 raw Date spellings) / 23 tags; Dominica Sperm Whale Project via Assayag et al.; one tag view per date to avoid `T-3074` dual-tag duplicates; `65535` IPI filler excluded). Earlier looks on `S19A`: T-1487, T-2524, T-3074, T-3388, T-3549, T-3572, T-3597, T-3635, T-4077, T-4078.
 
 ## Plain-language summary
 

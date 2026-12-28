@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-- [T-4111 · Partner click count vs. recipient next-turn click-count shift in S19A](s19a-turn-nclicks-change-from-partner.md) · @kviz781 · [#4111](https://github.com/DenisSergeevitch/whales2human/pull/4111) (`P1 = 0.3771`, `p = 0.0002`, `NOT_SUPPORTED`, reused `S19A`).
+- [T-4111 · Partner click count vs. recipient next-turn click-count shift in S19A](s19a-turn-nclicks-change-from-partner.md) · @kviz781 · [#4111](https://github.com/DenisSergeevitch/whales2human/pull/4111) (`P1 = 0.3585`, `p = 0.0008`, `NOT_SUPPORTED`, reused `S19A`).
