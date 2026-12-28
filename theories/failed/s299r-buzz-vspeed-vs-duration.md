@@ -25,6 +25,14 @@ Within baseline (`ExposureType == 'BP'`) `BUZZ` trains in reused `S299R`, does m
 - **Strongest competing explanation:** Prey depth layer or attack geometry (chase ascent/descent during prolonged prey pursuit).
 - **Next decisive test:** Compare buzz duration against 3D tortuosity and prey-capture success on independent DTAG deployments.
 
+
+
+## `BP` Row-Label Clarification & Deduplicated Pre-Sonar Date-Grouped Sensitivity
+
+**Labeling clarification:** In `S299R`, `ExposureType == 'BP'` is a row-level recording category that also recurs **after** a tag's first active sonar exposure (`CAS`/`HPS`/`MPS`), and the table contains repeated `(ind, sfromtot)` entries (e.g., `sw16_134b` at `7955.6 s`). The frozen scores above are therefore reported as all-`BP` row summaries. 
+
+**Deduplicated pre-sonar sensitivity (one row per `(ind, sfromtot)` strictly before each tag's first `CAS`/`HPS`/`MPS`, with same-day tags grouped by deployment date `ind[:-1]`):** `1074` distinct trains across `15` tags (`tag mean = 0.0600`) and `12` deployment dates: **`0.0721`** (`7/12` positive dates, exact two-sided sign-flip `p = 0.1919`).
+
 ## Reproduction
 
 ```bash
