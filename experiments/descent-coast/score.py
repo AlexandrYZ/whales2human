@@ -90,6 +90,7 @@ def run(p, s, rows, shift):
     seen = set()
     scores = []
     support = {}
+    others, original, qualified = [], [], []
     dense = {}
     pool = []
     for c in range(190, END-399, 10):
@@ -134,6 +135,7 @@ def run(p, s, rows, shift):
         count[rule] += 1
         if rule != 'ok':
             continue
+        qualified.append(i)
         dive = np.flatnonzero(p[LO:i] < 5)[-1] + LO + 1
         ref = active(s, i)
         close = []
@@ -168,6 +170,8 @@ def run(p, s, rows, shift):
                 base = dense[c]
                 fit = base is not None and (np.abs(np.log(base/ref)) <= np.log(1.5)).all()
                 kinds = np.array([True, fit, fit and context(c) == context(i)])
+                if kinds[-1]:
+                    others.append(c)
                 for row, duration in enumerate((0, 400, 160)):
                     if pos == len(times) or times[pos] >= c+duration:
                         counts[row] += kinds
@@ -179,6 +183,8 @@ def run(p, s, rows, shift):
             if not candidates:
                 continue
             c = min(candidates)[1]
+            if label == 'ordinary':
+                original.append(c)
             y, h = [wait(p, s, j, active(s, j)) for j in (i, c)]
             changes = [y-h, abs(y-h)-abs(y-min(25, h+5))]
             prior = None
@@ -188,6 +194,15 @@ def run(p, s, rows, shift):
                 print('placebo', n, u, v)
             print(label, n, c, 'waits', y, h, 'later starts', future(i), future(c), 'scores', changes)
             scores.append((label, changes, max(y, h) == 25, prior))
+    if not shift:
+        nonwearer = [a for a, n in starts if int(rows[n]['Whale']) > 1]
+        for name, donors in [('original', original), ('dense context', others)]:
+            dives = {np.flatnonzero(p[LO:j] < 5)[-1]+LO+1 for j in donors}
+            print(name, 'donors total, unique, dives', len(donors), len(set(donors)), sorted(map(int, dives)))
+            for events in [nonwearer, qualified]:
+                missing = [j for j in donors if bisect_left(events, j) == bisect_left(events, j+400)]
+                print('no other start' if events is nonwearer else 'no qualified cue', len(missing),
+                      missing if name == 'original' else '')
     for d, group in support.items():
         print('full resolution', d, group[0], np.sum(group, axis=0))
     print('clock shift in samples', shift, 'rows', len(rows), count, 'dives', len(seen))

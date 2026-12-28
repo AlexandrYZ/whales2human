@@ -91,6 +91,7 @@ def recount(offset):
             cues.append((ceil(t), no))
     print('shift', offset, 'cues', len(cues))
     groups = {}
+    donors, original_donors = [], []
     labels = ['depth', 'effort', 'context', 'depth40', 'effort40',
               'context40', 'depth16', 'effort16', 'context16']
 
@@ -109,6 +110,7 @@ def recount(offset):
             if w is not None and np.all(w*3 >= effort(i)*2) and np.all(w*2 <= effort(i)*3):
                 full.append(int(j))
         social = [j for j in full if history(j) == history(i)]
+        donors.extend(social)
         options = [physical, full, social]
         counts = [sum(next_call[j]-j >= delta for j in js)
                   for delta in (0, 400, 160) for js in options]
@@ -127,6 +129,8 @@ def recount(offset):
                 if not js:
                     continue
                 j = min(js, key=cost)
+                if label == 'ordinary':
+                    original_donors.append(j)
                 a, b = latency(i), latency(j)
                 earlier = [i-400, j-400]
                 pre = [latency(m) for m in earlier] if all(
@@ -134,6 +138,12 @@ def recount(offset):
                 print(label, no, j, a, b, 'saving', abs(a-b)-abs(a-min(25, b+5)),
                       'placebo', pre, 'next in seconds', (next_call[j]-j)/10)
     if offset == 0:
+        other = [a for a, (_, r) in zip(stamps, rows) if int(r['Whale']) != 1]
+        for chosen in (original_donors, donors):
+            print('donor count, unique, dives', len(chosen), len(set(chosen)), np.unique(dives[chosen]))
+            for stamps_to_test in (other, [t for t, _ in cues]):
+                missing = [j for j in chosen if not any(j <= t < j+400 for t in stamps_to_test)]
+                print('missing', len(missing), missing if chosen is original_donors else '')
         print('all samples', *labels, 'max lead')
         for d, group in groups.items():
             n, counts, lead = group[0]
