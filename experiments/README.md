@@ -64360,4 +64360,4 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/score.py --data-dir "$D" -
 python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" --score-json "$D/t4206.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2426`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
