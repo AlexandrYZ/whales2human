@@ -19,7 +19,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[`< 3.74 ms` Social-coda dual-path IPI & `T-2994` bridge](social-coda-dual-ipi.md) · `@rskvazh`. Pre-registered blind 4-half test on `PIPAN_200` and `DCLDE 2018` (`4,920` screened, `120` full files, `0` errors) is `UNDERPOWERED` (`0/63` clean social tracks cleared `min(d1_q, d2_q) >= 2.0`, `0/11` Stratum C single calls verified), while secondary all-class diagnostics (concentrated in `ladd_d_03`) show `14/15` (`93.3%`) `q >= 1.5` echo agreement and `0` seabed-shifted tracks (`11/14` 2-half matches). Needs `>= 180–300 s` isolated foraging/mixed windows or single-click waveform IPI.
+[`< 3.74 ms` Social-coda dual-path IPI & `T-2994` bridge](social-coda-dual-ipi.md) · `@rskvazh` · [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172). Pre-registered blind 4-half test on `PIPAN_200` and `DCLDE 2018` (`4,920` screened, `120` full files, `0` errors) is `UNDERPOWERED` (`0/63` clean social tracks cleared `min(d1_q, d2_q) >= 2.0`, `0/11` Stratum C single calls verified), while secondary all-class diagnostics (concentrated in `ladd_d_03`) show `14/15` (`93.3%`) `q >= 1.5` echo agreement and `0` seabed-shifted tracks (`11/14` 2-half matches). Needs `>= 180–300 s` isolated foraging/mixed windows or single-click waveform IPI.
 
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
 

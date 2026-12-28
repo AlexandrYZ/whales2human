@@ -1047,22 +1047,37 @@ def download_and_verify(obj_name: str, expected_size: int, expected_md5_b64: str
     raise RuntimeError("unreachable")
 
 
+def _safe_single_filename(raw_name: str) -> str:
+    """Validate that a schedule filename is a single safe basename with no path traversal."""
+    if not raw_name or "\x00" in raw_name or "/" in raw_name or "\\" in raw_name:
+        raise ValueError(f"invalid_schedule_filename:{raw_name!r}")
+    p = pathlib.PurePosixPath(raw_name)
+    if p.is_absolute() or len(p.parts) != 1 or p.name in ("", ".", ".."):
+        raise ValueError(f"invalid_schedule_filename:{raw_name!r}")
+    return p.name
+
+
 def _stage_b_worker(task: tuple[dict, str, set[str]]) -> tuple[dict, list[dict], list[dict]]:
     row, tmp_dir, dep_blocked = task
-    dst = pathlib.Path(tmp_dir) / row["file_name"]
     t0 = time.time()
     try:
-        sha, nbytes = download_and_verify(row["gcs_object"], int(row["size_bytes"]), row["gcs_md5"], dst)
-        tracks, n_blocks = process_local_flac(
-            dst, row["stratum"], row["basin"], row["deployment"], row["iso_week"],
-            row["date_utc"], float(row["z_h_m"]), float(row["h_bot_m"]), sha,
-            h_bot_source=row.get("h_bot_source", "metadata_json"),
-            blocked_dates=dep_blocked,
-        )
-        bridge = extract_bridge_calls(dst, sha, float(row["z_h_m"]), float(row["h_bot_m"])) if row["stratum"] == "C" else []
+        safe_name = _safe_single_filename(row["file_name"])
+        with tempfile.TemporaryDirectory(prefix="task_", dir=tmp_dir) as task_dir:
+            task_root = pathlib.Path(task_dir).resolve()
+            dst = task_root / safe_name
+            if dst.parent != task_root:
+                raise ValueError(f"invalid_schedule_filename:{row['file_name']!r}")
+            sha, nbytes = download_and_verify(row["gcs_object"], int(row["size_bytes"]), row["gcs_md5"], dst)
+            tracks, n_blocks = process_local_flac(
+                dst, row["stratum"], row["basin"], row["deployment"], row["iso_week"],
+                row["date_utc"], float(row["z_h_m"]), float(row["h_bot_m"]), sha,
+                h_bot_source=row.get("h_bot_source", "metadata_json"),
+                blocked_dates=dep_blocked,
+            )
+            bridge = extract_bridge_calls(dst, sha, float(row["z_h_m"]), float(row["h_bot_m"])) if row["stratum"] == "C" else []
         proc = {
             "stratum": row["stratum"], "basin": row["basin"], "deployment": row["deployment"],
-            "iso_week": row["iso_week"], "date_utc": row["date_utc"], "file_name": row["file_name"],
+            "iso_week": row["iso_week"], "date_utc": row["date_utc"], "file_name": safe_name,
             "gcs_object": row["gcs_object"], "size_bytes": str(nbytes), "gcs_md5": row["gcs_md5"],
             "file_sha256": sha, "n_blocks": str(n_blocks), "n_tracks": str(len(tracks)),
             "elapsed_s": f"{time.time() - t0:.1f}", "error": "",
@@ -1077,9 +1092,6 @@ def _stage_b_worker(task: tuple[dict, str, set[str]]) -> tuple[dict, list[dict],
             "elapsed_s": f"{time.time() - t0:.1f}", "error": str(exc),
         }
         return proc, [], []
-    finally:
-        if dst.exists():
-            dst.unlink()
 
 
 def write_tsv(path: pathlib.Path, fieldnames: list[str], rows: list[dict]) -> None:

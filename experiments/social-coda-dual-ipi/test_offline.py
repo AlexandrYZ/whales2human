@@ -412,6 +412,47 @@ def test_10_pipeline_main_smoke() -> None:
     print("PASS test_10_pipeline_main_smoke")
 
 
+def test_11_stage_b_filename_safety_and_private_dir() -> None:
+    """Reject absolute/traversal schedule filenames and never delete unrelated files on failure."""
+    for bad in ("", ".", "..", "../victim.flac", "/tmp/victim.flac", "sub/a.flac", "sub\\a.flac", "a\x00b.flac"):
+        try:
+            pipeline._safe_single_filename(bad)
+            raise AssertionError(f"Expected ValueError for {bad!r}")
+        except ValueError as exc:
+            assert "invalid_schedule_filename" in str(exc), exc
+    assert pipeline._safe_single_filename("PHR_A_04_110618_095000.x.flac") == "PHR_A_04_110618_095000.x.flac"
+
+    with tempfile.TemporaryDirectory() as outer:
+        outer_p = pathlib.Path(outer)
+        victim = outer_p / "victim.flac"
+        victim.write_bytes(b"keep-me")
+        work_tmp = outer_p / "work"
+        work_tmp.mkdir()
+        base_row = {
+            "stratum": "A", "basin": "Pacific", "deployment": "syn", "iso_week": "2026-W01",
+            "date_utc": "2026-01-01", "gcs_object": "unused", "size_bytes": "10",
+            "gcs_md5": "", "z_h_m": "990.0", "h_bot_m": "10.0", "h_bot_source": "metadata_json",
+        }
+        for bad_name in (str(victim), "../victim.flac"):
+            proc, trs, brs = pipeline._stage_b_worker(({**base_row, "file_name": bad_name}, str(work_tmp), set()))
+            assert "invalid_schedule_filename" in proc["error"] and trs == [] and brs == [], proc
+            assert victim.is_file() and victim.read_bytes() == b"keep-me", "Unrelated file was modified or deleted!"
+        # Also verify private per-task dir cleanup when download fails mid-write
+        orig_dl = pipeline.download_and_verify
+        def _fail_after_create(_obj, _sz, _md5, dst):
+            dst.write_bytes(b"partial")
+            raise OSError("simulated_download_failure")
+        pipeline.download_and_verify = _fail_after_create
+        try:
+            proc, trs, brs = pipeline._stage_b_worker(({**base_row, "file_name": "ok.x.flac"}, str(work_tmp), set()))
+            assert "simulated_download_failure" in proc["error"] and trs == [] and brs == [], proc
+        finally:
+            pipeline.download_and_verify = orig_dl
+        assert list(work_tmp.iterdir()) == [], f"Task temp dir leaked: {list(work_tmp.iterdir())}"
+        assert victim.is_file() and victim.read_bytes() == b"keep-me"
+    print("PASS test_11_stage_b_filename_safety_and_private_dir")
+
+
 if __name__ == "__main__":
     test_1_genuine_maternal_social_coda_and_quiet_noise()
     test_2_stationary_seabed_bounce_shifted_outcome()
@@ -423,4 +464,5 @@ if __name__ == "__main__":
     test_8_verdicts_and_score_check_parity()
     test_9_dense_codas_without_echo_negative_control()
     test_10_pipeline_main_smoke()
-    print("ALL 10 OFFLINE TESTS PASSED")
+    test_11_stage_b_filename_safety_and_private_dir()
+    print("ALL 11 OFFLINE TESTS PASSED")
