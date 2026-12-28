@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-In one-view-per-date `S19A`, do codas in overlapping pairs differ systematically in mean inter-click interval (`Duration / (nClicks - 1)`) from codas in non-overlapping pairs (`ln(median_meanICI_overlap / median_meanICI_nonoverlap)`)? Across `16` qualifying dates (`1357` codas), `P1` is **`0.0504`** (`10/16` positive dates, `p = 0.7064`, 95% CI `[-0.1592, 0.2983]`). Guards: `G1` `0.0256` (`U=16`, `p=0.7780`), `G2` `0.0494` (`U=16`, `p=0.7268`), `G3` `0.1155` (`U=13`, `p=0.6035`), `G4` `-0.0598` (`U=15`, `p=0.4933`). Outcome: **`NOT_SUPPORTED`**.
+In one-view-per-date `S19A`, do codas in overlapping pairs differ systematically in mean inter-click interval (`Duration / (nClicks - 1)`) from codas in non-overlapping pairs (`ln(median_meanICI_overlap / median_meanICI_nonoverlap)`)? Across `12` qualifying calendar dates (`1291` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`0.1747`** (`8/12` positive, `p = 0.1539`, 95% CI `[-0.0026, 0.4376]`). Guards: `G1` `0.1410` (`U=12`, `p=0.1717`), `G2` `0.1742` (`U=12`, `p=0.1507`), `G3` `0.1168` (`U=10`, `p=0.9001`), `G4` `0.0335` (`U=11`, `p=0.0476`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units (dates) | Codas | `mean_stat` | `p_val` | Pos dates | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (All paired codas (`nClicks >= 3`, `Duration > 0`; `>= 3` per group per date).) | 16 | 1357 | `0.0504` | `0.7064` | `10/16` | `[-0.1592, 0.2983]` |
-| **`G1`** (Restricted to `nClicks >= 4`.) | 16 | 1332 | `0.0256` | `0.7780` | `10/16` | `[-0.1708, 0.2787]` |
-| **`G2`** (Exclude recording `sw061b00`.) | 16 | 1041 | `0.0494` | `0.7268` | `10/16` | `[-0.1606, 0.3023]` |
-| **`G3`** (Restricted to focal tag wearer (`Focal == 1`).) | 13 | 646 | `0.1155` | `0.6035` | `6/13` | `[-0.0602, 0.3967]` |
-| **`G4`** (Fixed click count `nClicks == 5`.) | 15 | 1051 | `-0.0598` | `0.4933` | `11/15` | `[-0.2062, 0.0503]` |
+| **`P1`** (All paired codas (`nClicks >= 3`, `Duration > 0`; `>= 3` per group per date).) | 12 | 1291 | `0.1747` | `0.1539` | `8/12` | `[-0.0026, 0.4376]` |
+| **`G1`** (Restricted to `nClicks >= 4`.) | 12 | 1266 | `0.1410` | `0.1717` | `8/12` | `[-0.0087, 0.3984]` |
+| **`G2`** (Exclude recording `sw061b00`.) | 12 | 975 | `0.1742` | `0.1507` | `8/12` | `[-0.0029, 0.4478]` |
+| **`G3`** (Restricted to focal tag wearer (`Focal == 1`).) | 10 | 622 | `0.1168` | `0.9001` | `4/10` | `[-0.0973, 0.4723]` |
+| **`G4`** (Fixed click count `nClicks == 5`.) | 11 | 989 | `0.0335` | `0.0476` | `9/11` | `[0.0058, 0.0611]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Slower codas having longer duration (hence higher chance of overlap) or shared-click annotation artifacts (`T-2524`).
 - **Next decisive test:** Compare tempo of overlapping vs. non-overlapping codas on independent dual-tag recordings with verified click attribution.
+
+
+
+**Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
 
 ## Reproduction
 
