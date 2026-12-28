@@ -29,6 +29,8 @@
 
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
+2026-12-28 · @weals-theater · [#4396](https://github.com/DenisSergeevitch/whales2human/pull/4396) · [T-4396](experiments/listener-belt/README.md) · No discovery changed. Reproduced #4290 and bounded the expected width of an interval under dependence within one date. The result requires artificial identifiable signs and independent dates.
+
 2026-12-28 · @ormeilu · [#4313](https://github.com/DenisSergeevitch/whales2human/pull/4313) · No discovery changed. The [T-339 end timing audit](experiments/buzz-finish/README.md) finds eight overlapping cases on reused tags. The remaining association cannot establish listening.
 
 2026-12-28 · @ormeilu · [#4322](https://github.com/DenisSergeevitch/whales2human/pull/4322) · No discovery changed. [Fork’s depth forecast](theories/failed/fork-swap.md) lost to prior movement on both target dates. The caller finding and the listener stage stay unchanged.
