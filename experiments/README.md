@@ -65674,4 +65674,4 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 ## T-4392 · Unfinished rows and silence
 
-[Correction and synthetic replay](hunt-issue-cutoff/README.md) · [Plan](hunt-issue-cutoff/plan.md) · [Historical patch for 544ffd38](hunt-issue-cutoff/cutoff.patch).
+[Correction and synthetic replay](hunt-issue-cutoff/README.md) · [Two bearings](hunt-issue-cutoff/README.md#a-second-bearing-can-hide-a-steady-train) · [Plan](hunt-issue-cutoff/plan.md) · [Historical patch for 544ffd38](hunt-issue-cutoff/cutoff.patch).

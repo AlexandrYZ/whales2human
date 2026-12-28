@@ -50,6 +50,47 @@ python3 -I experiments/hunt-issue-cutoff/unfinished.py "$d/steady.py"
 The script checks the file digest before loading it. Expect the two
 rows above. No field data or sealed outcomes are used.
 
+## A second bearing can hide a steady train
+
+[Plan before testing](https://github.com/loglapa/whales2human/commit/fbdc634c2e)
+· [Two-bearing check](bearings.py)
+
+An unchanged seven-click train blocked a forecast on its own. Adding
+eight clicks outside the 10° acceptance cone made the same position
+eligible. This happened with both time directions in a constructed
+example. The algorithm follows rule 5, so a pass through this filter
+cannot by itself establish silence.
+
+| Added clicks | Forward steady windows | Reverse steady windows | Eligible in each direction |
+|---|---:|---:|---|
+| None | 11 | 11 | No |
+| Eight at +12° | 0 | 0 | Yes |
+| Eight at −12° | 11 | 11 | No |
+| First six at +12° | 11 | 11 | No |
+
+The target lies at +8°. All its clicks fall in the same 11 windows
+of length 15 seconds. The added train fits inside its time span.
+The 4° separation exceeds the 3° grouping radius. The larger group
+is tried first, fails the 10° test, then suppresses candidates within
+6° of its centre, including the target. Moving the added group to
+the opposite side keeps its timing and count but prevents suppression.
+Reducing it to six clicks lets the target win first.
+
+A separate count using the two exact bearings agrees with all 116
+window flags in each of eight cases. These are overlapping windows
+of one constructed example. No rows were removed and no click falls
+in either three-second gate. The result isolates competition between
+directions, independently of when a row becomes known. It does not
+estimate the frequency of this geometry. An audit on recordings without
+calls could count how often a rejected outer group masks an otherwise
+qualifying train before opening any response outcomes.
+
+Using the same pinned file downloaded above, run
+
+```sh
+python3 -I experiments/hunt-issue-cutoff/bearings.py "$d/steady.py"
+```
+
 ## Historical check of neighbour visibility
 
 [Original test plan](https://github.com/loglapa/whales2human/commit/47e05170d1).
