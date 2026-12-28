@@ -8,22 +8,28 @@
 
 ## Plain-language summary
 
-Following up `T-4160`, does same-caller lag-1 Spearman persistence of mean click interval (`Duration / (nClicks - 1)`) exceed cross-caller lag-1 persistence (`rho_same - rho_cross`) in one-view-per-date `S19A`? Across `17` qualifying dates (`2192` pairs), `P1` is **`0.4662`** (`16/17` positive dates, `p = 0.0001`, 95% CI `[0.3299, 0.6054]`). Guards: `G1` `0.3096` (`U=3`, `p=0.2499`), `G2` `0.4532` (`U=16`, `p=0.0002`), `G3` `0.3891` (`U=11`, `p=0.0042`), `G4` `0.5021` (`U=17`, `p=0.0001`). Outcome: **`NOT_SUPPORTED`**.
+Following up `T-4160`, does same-caller lag-1 Spearman persistence of mean click interval (`Duration / (nClicks - 1)`) exceed cross-caller lag-1 persistence (`rho_same - rho_cross`) in one-view-per-date `S19A`? Across `14` qualifying calendar dates (`1989` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`0.4907`** (`13/14` positive, `p = 0.0004`, 95% CI `[0.3330, 0.6439]`). Guards: `G1` `0.2705` (`U=3`, `p=0.2499`), `G2` `0.4884` (`U=14`, `p=0.0001`), `G3` `0.3818` (`U=9`, `p=0.0138`), `G4` `0.5262` (`U=14`, `p=0.0005`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units (dates) | Pairs | `mean(rho_same - rho_cross)` | `p_val` | Pos dates | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (Non-overlapping consecutive pairs (`0 < gap <= 5.0 s`, same `REC` & `Bout`, `>= 6` same-caller & `>= 6` cross-caller pairs per date).) | 17 | 2192 | `0.4662` | `0.0001` | `16/17` | `[0.3299, 0.6054]` |
-| **`G1`** (Tighter inter-coda window `0 < gap <= 2.0 s`.) | 3 | 344 | `0.3096` | `0.2499` | `3/3` | `[0.2002, 0.4249]` |
-| **`G2`** (Exclude recording `sw061b00` (`T-2524`).) | 16 | 1592 | `0.4532` | `0.0002` | `15/16` | `[0.3094, 0.5964]` |
-| **`G3`** (Restricted to focal tag wearer as second caller (`Focal_cur == 1`).) | 11 | 695 | `0.3891` | `0.0042` | `10/11` | `[0.2003, 0.5743]` |
-| **`G4`** (Restricted to `nClicks >= 4` on both calls.) | 17 | 2133 | `0.5021` | `0.0001` | `16/17` | `[0.3393, 0.6806]` |
+| **`P1`** (Non-overlapping consecutive pairs (`0 < gap <= 5.0 s`, same `REC` & `Bout`, `>= 6` same-caller & `>= 6` cross-caller pairs per date).) | 14 | 1989 | `0.4907` | `0.0004` | `13/14` | `[0.3330, 0.6439]` |
+| **`G1`** (Tighter inter-coda window `0 < gap <= 2.0 s`.) | 3 | 386 | `0.2705` | `0.2499` | `3/3` | `[0.2002, 0.3076]` |
+| **`G2`** (Exclude recording `sw061b00` (`T-2524`).) | 14 | 1455 | `0.4884` | `0.0001` | `13/14` | `[0.3281, 0.6435]` |
+| **`G3`** (Restricted to focal tag wearer as second caller (`Focal_cur == 1`).) | 9 | 668 | `0.3818` | `0.0138` | `8/9` | `[0.1693, 0.5838]` |
+| **`G4`** (Restricted to `nClicks >= 4` on both calls.) | 14 | 1930 | `0.5262` | `0.0005` | `13/14` | `[0.3291, 0.7476]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Misassigned local whale role numbers (`T-2524`), or bout-level coda-type uniformity shared equally by all callers in a bout.
 - **Next decisive test:** Compare same-caller vs. cross-caller tempo persistence within identical coda types on independent recordings.
+
+
+
+**Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
+
+**Power & rival note:** `G1` (within `2 s`) has only `3` qualifying dates (underpowered); per @sergey-nechaev's exploratory voice-shuffle check (`#4168`), within-exchange voice habit accounts for most of the observed same-vs-cross-caller excess (`+0.381` shuffled vs. `+0.491` observed).
 
 ## Reproduction
 
