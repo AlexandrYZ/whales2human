@@ -1,0 +1,151 @@
+## sleepers-face
+--- as written
++++ put right
+-rests by day 31 on 8 tags: back against the sun, one way 0.11 at 89 degrees, one axis 0.35, p 0.627
+-net turn: median 126 degrees in 10 minutes, quartiles 58 and 217; local times of rests 8.5 to 14.5 h
++rests by day 31 on 8 tags: back against the sun, one way 0.15 at 51 degrees, one axis 0.60, p 0.101
++net turn: median 126 degrees in 10 minutes, quartiles 58 and 217; local times of rests 9.5 to 14.5 h
+rows put right: 988
+
+## joint-starts-by-stage
+--- as written
++++ put right
+-wearer down: {'no record': 8, 'descent': 2, 'ascent': 3}
+-wearer not down: {'no record': 5, 'surface': 12, 'shallow': 2}
++wearer down: {'descent': 8, 'ascent': 3, 'no record': 2}
++wearer not down: {'shallow': 6, 'surface': 10, 'ascent': 2, 'no record': 1}
+rows put right: 10868
+
+## two-listeners
+--- as written
++++ put right
+- priority {'n': 14, 'starts': {'A': 1, '-': 13}, 'before': 1, 'supported': 0, 'double': 0, 'direct': {'??': 14}, 'prior': {'01': 2, '0?': 4, '??': 8}}
++ priority {'n': 103, 'starts': {'-': 92, 'AB': 1, 'A': 10}, 'before': 13, 'supported': 7, 'double': 1, 'direct': {'??': 103}, 'prior': {'0?': 37, '??': 62, '00': 2, '01': 2}}
+- priority {'n': 13, 'starts': {'-': 13}, 'before': 0, 'supported': 0, 'double': 0, 'direct': {'??': 13}, 'prior': {'01': 1, '0?': 4, '??': 8}}
++ priority {'n': 88, 'starts': {'-': 80, 'A': 8}, 'before': 11, 'supported': 6, 'double': 0, 'direct': {'??': 88}, 'prior': {'0?': 33, '??': 52, '00': 2, '01': 1}}
+- priority {'n': 12, 'starts': {'-': 12}, 'before': 0, 'supported': 0, 'double': 0, 'direct': {'??': 12}, 'prior': {'0?': 4, '??': 8}}
++ priority {'n': 69, 'starts': {'-': 66, 'A': 3}, 'before': 1, 'supported': 1, 'double': 0, 'direct': {'??': 69}, 'prior': {'0?': 21, '??': 48}}
+- priority {'n': 14, 'starts': {'A': 1, '-': 13}, 'before': 1, 'supported': 0, 'double': 0, 'direct': {'??': 14}, 'prior': {'01': 2, '0?': 4, '??': 8}}
++ priority {'n': 103, 'starts': {'-': 92, 'AB': 1, 'A': 10}, 'before': 13, 'supported': 7, 'double': 1, 'direct': {'??': 103}, 'prior': {'0?': 37, '??': 62, '00': 2, '01': 2}}
+- priority {'n': 13, 'starts': {'-': 13}, 'before': 0, 'supported': 0, 'double': 0, 'direct': {'??': 13}, 'prior': {'01': 1, '0?': 4, '??': 8}}
++ priority {'n': 88, 'starts': {'-': 80, 'A': 8}, 'before': 11, 'supported': 6, 'double': 0, 'direct': {'??': 88}, 'prior': {'0?': 33, '??': 52, '00': 2, '01': 1}}
+- priority {'n': 12, 'starts': {'-': 12}, 'before': 0, 'supported': 0, 'double': 0, 'direct': {'??': 12}, 'prior': {'0?': 4, '??': 8}}
++ priority {'n': 69, 'starts': {'-': 66, 'A': 3}, 'before': 1, 'supported': 1, 'double': 0, 'direct': {'??': 69}, 'prior': {'0?': 21, '??': 48}}
+rows put right: 988
+
+## offbeat
+--- as written
++++ put right
+-counterpart 0 {'none': 405, 'short_or_incomplete': 17, 'same_sign': 5, 'nonfocal': 6}
+-matched-0 n 5 early/late 2 3 history follow swap center 1367.5040 1363.6770 1371.3310 1390.0000 gain +3.8270 win/tie 5 0
++counterpart 0 {'none': 349, 'short_or_incomplete': 17, 'same_sign': 32, 'nonfocal': 35}
++matched-0 n 32 early/late 15 17 history follow swap center 1483.4473 1480.9547 1485.9398 1391.3333 gain +2.4925 win/tie 17 0
+rows put right: 988
+
+## labels-use-clock
+--- as written
++++ put right
+-sw15_078a,FORK,37696
++sw15_078a,FORK,34096
+-sw15_090b,FORK,35802
++sw15_090b,FORK,32202
+-sw15_091a,TBB,34872
+-sw15_091b,SAM,32862
+-sw15_097a,TBB,26356
+-sw15_100a,LAIUS,40061
+-sw15_100b,SOPH,37310
++sw15_091a,TBB,31272
++sw15_091b,SAM,29262
++sw15_097a,TBB,22756
++sw15_100a,LAIUS,36461
++sw15_100b,SOPH,33710
+rows put right: 988
+
+## labels-use-budget
+- upright rest by six hours of the day, pooled: {'6-12 h': '14.5% of 26.5 h', '12-18 h': '3.8% of 86.0 h', '18-24 h': '0.0% of 13.6 h'}
++ upright rest by six hours of the day, pooled: {'6-12 h': '10.7% of 22.2 h', '12-18 h': '5.2% of 90.3 h', '18-24 h': '0.0% of 13.6 h'}
+
+## playback-size
+--- as written
++++ put right
+-2015-03-19 F   | sw15_078a: 8.7 h, 2.7 h, 8 stays, 21 own codas
++2015-03-19 F   | sw15_078a: 7.7 h, 2.6 h, 7 stays, 21 own codas
+-2015-04-01 S   | sw15_091a: 7.7 h, 1.9 h, 9 stays, 15 own codas
+-2015-04-01 S   | sw15_091b: 5.7 h, 1.0 h, 6 stays, 0 own codas
+-2015-04-07 S   | sw15_097a: 5.4 h, 0.9 h, 6 stays, 0 own codas
++2015-04-01 S   | sw15_091a: 6.9 h, 1.7 h, 8 stays, 15 own codas
++2015-04-01 S   | sw15_091b: 4.8 h, 0.9 h, 5 stays, 0 own codas
++2015-04-07 S   | sw15_097a: 4.5 h, 0.7 h, 5 stays, 0 own codas
+-2015-04-10 J   | sw15_100b: 8.4 h, 3.6 h, 6 stays, 26 own codas
++2015-04-10 J   | sw15_100b: 7.5 h, 3.4 h, 5 stays, 26 own codas
+-one tags, clock: plays a day 7.5, middle day 6.4, days with fewer than two 1 of 14  by day 5 6 6 9 9 15 12 9 5 14 7 0 5 3
+-one tags, soon : plays a day 8.8, middle day 7.4, days with fewer than two 1 of 14  by day 7 7 6 12 11 16 16 10 6 16 8 0 6 3
+-one tags, quiet: plays a day 8.5, middle day 7.4, days with fewer than two 1 of 14  by day 7 7 6 9 11 16 15 9 6 16 8 0 6 3
++one tags, clock: plays a day 7.4, middle day 6.4, days with fewer than two 1 of 14  by day 5 6 6 9 9 15 12 8 4 14 7 0 5 3
++one tags, soon : plays a day 8.6, middle day 7.4, days with fewer than two 1 of 14  by day 7 7 6 12 11 16 15 8 5 16 8 0 6 3
++one tags, quiet: plays a day 8.3, middle day 7.4, days with fewer than two 1 of 14  by day 7 7 6 9 11 16 15 8 5 16 8 0 6 3
+-all tags, clock: plays a day 9.6, middle day 9.7, days with fewer than two 1 of 14; two or more tagged whales up at 34% of plays  by day 8 11 10 9 16 15 15 14 5 16 7 0 5 3
+-all tags, soon : plays a day 10.8, middle day 12.3, days with fewer than two 1 of 14; two or more tagged whales up at 29% of plays  by day 10 13 13 12 16 16 16 16 6 16 8 0 6 3
+-all tags, quiet: plays a day 10.6, middle day 11.3, days with fewer than two 1 of 14; two or more tagged whales up at 27% of plays  by day 10 13 13 9 16 16 16 16 6 16 8 0 6 3
+-all tags, talk : plays a day 1.5, middle day 1.0, days with fewer than two 8 of 14; two or more tagged whales up at 42% of plays  by day 0 1 0 4 2 4 4 3 0 2 0 0 1 0
++all tags, clock: plays a day 9.5, middle day 9.7, days with fewer than two 1 of 14; two or more tagged whales up at 36% of plays  by day 8 11 10 9 16 15 15 13 5 16 7 0 5 3
++all tags, soon : plays a day 10.6, middle day 12.3, days with fewer than two 1 of 14; two or more tagged whales up at 30% of plays  by day 10 13 13 12 16 16 16 15 5 16 8 0 6 3
++all tags, quiet: plays a day 10.4, middle day 11.3, days with fewer than two 1 of 14; two or more tagged whales up at 28% of plays  by day 10 13 13 9 16 16 16 14 5 16 8 0 6 3
++all tags, talk : plays a day 1.4, middle day 1.0, days with fewer than two 8 of 14; two or more tagged whales up at 64% of plays  by day 0 1 0 4 2 4 4 2 0 2 0 0 1 0
+rows put right: 988
+
+## ship-noise-counts
+--- as written
++++ put right
+-  clock of sw090b on 2015-03-31: 8 of 8 twin pairs with sw090a agree on +3600 s 
++  clock of sw090b on 2015-03-31: 8 of 8 twin pairs with sw090a agree on -0 s 
+-bouts on one clock per date 100, stretches 77
++bouts on one clock per date 98, stretches 76
+rows put right: 989
+
+## ship-noise-dates
+--- as written
++++ put right
+-  whole units out     true 62.2  moved 51.9 (47.1 to 58.6)  p 0.005
++  whole units out     true 60.5  moved 52.2 (47.1 to 58.9)  p 0.010
+-  random test codas   true 71.6  moved 63.3 (58.1 to 70.6)  p 0.015
+-  whole units out     true 60.1  moved 52.9 (47.4 to 59.2)  p 0.020
++  random test codas   true 71.6  moved 63.2 (58.1 to 70.1)  p 0.013
++  whole units out     true 60.1  moved 53.0 (47.6 to 59.2)  p 0.022
+-  random test codas   true 71.6  moved 63.0 (58.1 to 70.1)  p 0.014
+-  whole units out     true 62.2  moved 52.6 (47.1 to 58.9)  p 0.005
++  random test codas   true 71.6  moved 63.0 (58.1 to 69.8)  p 0.011
++  whole units out     true 60.5  moved 52.4 (47.3 to 58.3)  p 0.009
+-  random test codas   true 71.6  moved 63.0 (58.0 to 69.8)  p 0.013
+-  whole units out     true 63.0  moved 50.2 (44.1 to 58.1)  p 0.003
++  random test codas   true 71.6  moved 63.0 (58.0 to 69.6)  p 0.011
++  whole units out     true 63.0  moved 50.1 (44.0 to 57.9)  p 0.004
+rows put right: 989
+
+## named-hunt-pace
+--- as written
++++ put right
+-true history hunts/groups/wearers 41 6 5 MAE 0.032899 0.037529
+-three-way hunts/groups/wearers 41 6 5 MAE 0.032899 0.037529 0.038500
+-same-family hunts/groups/wearers 24 4 3 MAE 0.039984 0.058959 0.045508
+-date 2015-03-26 n 6 MAE 0.014738 0.023267 0.018378
+-date 2015-03-31 n 5 MAE 0.015004 0.018689 0.016430
+-date 2015-04-01 n 8 MAE 0.028210 0.022393 0.032703
+-date 2015-04-07 n 6 MAE 0.036650 0.035356 0.041852
+-date 2015-04-10 n 7 MAE 0.067603 0.073893 0.065892
+-date 2016-05-12 n 9 MAE 0.035190 0.051577 0.055743
+-gains -0.004630 +0.000971
+-leave-group/whale min/max gain versus context and wrong: -0.014686/+0.000398 -0.011115/+0.007013
++true history hunts/groups/wearers 41 6 5 MAE 0.033008 0.037675
++three-way hunts/groups/wearers 41 6 5 MAE 0.033008 0.037675 0.038493
++same-family hunts/groups/wearers 24 4 3 MAE 0.040206 0.059389 0.045316
++date 2015-03-26 n 6 MAE 0.013721 0.022623 0.018689
++date 2015-03-31 n 5 MAE 0.015535 0.018782 0.016844
++date 2015-04-01 n 8 MAE 0.028512 0.023451 0.033015
++date 2015-04-07 n 6 MAE 0.036816 0.036040 0.042207
++date 2015-04-10 n 7 MAE 0.067241 0.072929 0.064558
++date 2016-05-12 n 9 MAE 0.036223 0.052225 0.055646
++gains -0.004667 +0.000818
++leave-group/whale min/max gain versus context and wrong: -0.014813/+0.000406 -0.011254/+0.006854
+rows put right: 988
+
