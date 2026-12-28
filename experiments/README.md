@@ -157,6 +157,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3561 · Eight usable joint file pairs yield no eligible short run for confirmation](dual-confirm/README.md) · [Plan](dual-confirm/plan.md) · [Output](dual-confirm/result.txt). Eight of 95 joint pairs passed recording filters. No qualifying A run reached B. Planted five- and eight-click examples recovered in 7/8 and 6/8 pairs.
 
 
+[T-3598 · Joint recorder assignment](id-tagjoint/README.md) · [Plan](id-tagjoint/plan.md)
+
 [T-3598 · A fitted delay cannot reliably assign competing click lists to tags](tag-motion-clicks/README.md) · [Plan](tag-motion-clicks/plan.md) · [Output](tag-motion-clicks/result.txt). Fast movement chose the correct list 605 times in 1,082 decisions. Date-balanced accuracy of 56.30% beat slow motion at 51.97% and displaced motion at 48.64%, but missed the five-point lead over slow motion.
 
 
@@ -359,6 +361,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-2803 · What the Kaikōura model counted](slow-units/fernandes.md) · Events per dive, neighbours per follow and a year to verify before matching recordings.
 
+[T02 · Does a third voice enter on the pair’s beat?](../theories/failed/third-voice.md#replay-and-limits) · [Plan](third-voice/plan.md). The joint beat slightly raised error. Of 493 alarms, 32 caught an outside start among 54 in 4,670 seconds.
+
 [T-3276 · Two codas at once on the remote recordings](hear-overlap-split/README.md) · [Result](../theories/failed/overlap-split.md) · [Plan](hear-overlap-split/plan.md) · [Output](hear-overlap-split/score.txt). Needs the 33 S62R sheets and WAVs. Expect (A) `-0.0108 [-0.0276, +0.0121]` FAIL and (B) `+0.7957 [+0.6422, +0.8490]` PASS. (B) re-checks [T-2163](id-blindpartition.md). At least two days, probably three, are in both halves, see [Dates](../theories/failed/overlap-split.md#what-was-tested).
 
 
@@ -548,6 +552,8 @@ Best and worst identify tag and CSV line on each side. The JSONL keeps
 the full precision audit including link exclusions, windows and fold fits.
 
 
+**T-3854 · Missing neighbours on paired tags** · @eugeneasib · [#3854](https://github.com/DenisSergeevitch/whales2human/pull/3854) · Both rules caught 642/642 single deletions on one S19A recorder, rejected 0/738 intact pairs and missed all 642 shared losses. Equal-date gain was zero. [Report and replay](missing-neighbour/README.md) · [Plan](missing-neighbour/plan.md) · [Output](missing-neighbour/result.txt). Review update. The 642 single deletions cover 322 known links. Selection fixes the outcome. Two one-click S01 rows explain the extra order flags. Requiring three clicks removes them. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3854#issuecomment-8121855913).
+
 ## Paired travel
 
 [T-3509 results](../theories/failed/paired-travel.md) · [Plan](paired-travel-plan.md) · [Source screen](paired-travel-archive.md)
@@ -575,6 +581,8 @@ Best and worst identify tag and CSV line on each side. The JSONL keeps
 the full precision audit including link exclusions, windows and fold fits.
 
 
+**T-3856 · Arrival order from earlier calls** · @eugeneasib · [#3856](https://github.com/DenisSergeevitch/whales2human/pull/3856) · 72/101 orders resolved (49 earlier, 23 later), none reversed. A fixed clock resolved 87. With 2.5 s path allowance none resolved. [Report and replay](arrival-order/README.md) · [Plan](arrival-order/plan.md) · [Output](arrival-order/result.txt). Review update. The planned clock resolved 72/101. Adding remote duration to local onset resolved 101/101 at ±10 ms after selection for aligned clicks. This checks the clock conditional on matching. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3856#issuecomment-8121857015).
+
 ## Timing and activity interactions
 
 [T-3516 results](../theories/failed/paired-incremental.md) · [Plan](paired-incremental-plan.md) · [Source screen](paired-incremental-archive.md)
@@ -601,6 +609,8 @@ limit, spacing doubles separation, low and high change the penalty.
 Best and worst identify tag and CSV line on each side. The JSONL keeps
 the full precision audit including link exclusions, windows and fold fits.
 
+
+**T-3857 · Motion on the sample grid** · @eugeneasib · [#3857](https://github.com/DenisSergeevitch/whales2human/pull/3857) · 605/1,082 correct on 541 paired windows. Equal-date accuracy was 56.30% against 50.17% for grid-preserving shifts and 54.79% for equal synthetic impulses. [Report and replay](motion-phase/README.md) · [Plan](motion-phase/plan.md) · [Output](motion-phase/result.txt). Review update. Four dates leave the 1.51-point lead over equal impulses undecided (approximate paired 95% interval −26.2 to +29.3 points). Neither control comparison excludes zero. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3857#issuecomment-8122503296).
 
 ## Timing shared by two calls
 
@@ -643,6 +653,8 @@ batch_rotation with just that batch. JSONL retains per-case gains in
 main case order, fits, tag and omitted-date gains and the ten maxima
 at each rotation. Use global_id across files and cycle within each.
 
+
+**T-3859 · Pressure clock on one whale** · @eugeneasib · [#3859](https://github.com/DenisSergeevitch/whales2human/pull/3859) · Over four later dives, mean median depth-change error rose from 1.645 to 1.918 m and run-start distance from 1.104 to 2.192 s. All five drift rates were near the early optimum. [Report and replay](pressure-clock/README.md) · [Plan](pressure-clock/plan.md) · [Output](pressure-clock/result.txt). Review update. Pressure selected the opposite direction to E5 and T-3596. At −1 s and −10 ppm a post hoc replay gives 11–22 ms late run-start medians. The pressure-only prediction failed. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3859#issuecomment-8122504909).
 
 ## Fading weight of the earlier call
 
@@ -690,6 +702,8 @@ batch_rotation with just that batch. JSONL retains per-case gains in
 main case order, fits, tag and omitted-date gains and the ten maxima
 at each rotation. Use global_id across files and cycle within each.
 
+
+**T-3861 · Range at the first mark** · @eugeneasib · [#3861](https://github.com/DenisSergeevitch/whales2human/pull/3861) · All 273 starts in 7/7 bins retained the floor at 6 m/s relative speed, 1 s timing uncertainty and zero range error. Allowing 0.5 km range error left 236/273. [Report and replay](click-range/README.md) · [Plan](click-range/plan.md) · [Output](click-range/result.txt). Review update. The seven minute bounds guarantee all 273 primary passes before any click timing is used. With 500 m range uncertainty, 236/273 starts retain the four-kilometre floor. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3861#issuecomment-8122506522).
 
 ## Intervening calls and movement
 
@@ -739,6 +753,8 @@ main case order, fits, tag and omitted-date gains and the ten maxima
 at each rotation. Use global_id across files and cycle within each.
 
 
+**T-3863 · Resolution after rematching** · @eugeneasib · [#3863](https://github.com/DenisSergeevitch/whales2human/pull/3863) · Best worst-case detection was 73/222 (32.9%) at 1.05–1.30 s, with at most 10/222 null rejections. No tested lag passed. [Report and replay](coda-resolution/README.md) · [Plan](coda-resolution/plan.md) · [Output](coda-resolution/result.txt). Review update. Refusals cap worst-case detection at 62.2%. At +1.05 s lag and +110 ms offset, the three sessions contribute 0, 44 and 29 hits among 26, 44 and 38 answers. The denominator stays 222. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3863#issuecomment-8122508351).
+
 ## New timing in the latest call
 
 [T-3559 results](../theories/failed/paired-novelty.md) · [Plan](paired-novelty-plan.md) · [Hugging Face search](paired-novelty-archive.md) · [Ten tables](paired-novelty-results/)
@@ -784,6 +800,8 @@ at each rotation. Use global_id across files and cycle within each.
 
 [T-3376 · Energy bin alignment](../theories/current/bin-origin.md#replay) · [Plan](bin-origin/plan.md) · [Results](bin-origin/results.txt). Run `python3 -I experiments/bin-origin/report.py` with NumPy. Expect 222 versus zero changed placements and +11.1062 points.
 
+**T-3864 · Adriatic label sensitivity** · @eugeneasib · [#3864](https://github.com/DenisSergeevitch/whales2human/pull/3864) · 27/11,041 runs changed on 7/213 days. Under every rule 1,322 sperm whale and 3,962 beaked whale runs kept their labels. Eleven switched species between extreme assignments. [Report and replay](adriatic-labels/README.md) · [Plan](adriatic-labels/plan.md) · [Output](adriatic-labels/result.txt). Review update. At 1.5 s, cleaning changes 27/50 runs with repeated times (54%) and 27/11,041 overall (0.245%). Changes occur on seven of the ten days with repeats. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3864#issuecomment-8122511026).
+
 ## Proportional timing change
 
 [T-3565 results](../theories/failed/paired-replacement.md) · [Plan](paired-replacement-plan.md) · [Zenodo search](paired-replacement-archive.md) · [Ten tables](paired-replacement-results/)
@@ -828,6 +846,8 @@ batch_rotation with just that batch. JSONL retains per-case gains in
 main case order, fits, tag and omitted-date gains and the ten maxima
 at each rotation. Use global_id across files and cycle within each.
 
+
+**T-3865 · Coda timing on Adriatic runs** · @eugeneasib · [#3865](https://github.com/DenisSergeevitch/whales2human/pull/3865) · Forward timing hits fell from 5,755/144,755 runs overall to 0/426 sperm whale and 0/1,897 beaked whale runs with stable labels. One stable run passed backwards. [Report and replay](adriatic-rhythm/README.md) · [Plan](adriatic-rhythm/plan.md) · [Output](adriatic-rhythm/result.txt). Review update. No forward hits in 426 stable sperm whale runs. A reviewer found 50/759 eligible Mediterranean codas passed and 3,517 four-click codas were ineligible. Zero hits cannot establish absence. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3865#issuecomment-8122843931).
 
 ## Averaging two calls
 
@@ -7106,6 +7126,12 @@ T02 · @ERuban · [#3432](https://github.com/DenisSergeevitch/whales2human/pull/
 ## T-3845 · Movement at an overdue beat
 
 [Interpretation](../theories/failed/missing-click-control.md) · [Inputs and six replay commands](missing-click-control/README.md) · [First plan](missing-click-control/plan.md) · [Forecast](missing-click-control/return_test.txt). Rebuild 54 pairs from T-1889, compare 53 to local trains with one hidden mark, then predict the next entry on 4,781 delays. The gain of 0.000952 nat missed 0.001.
+
+## T-3858 · Motion and gaps in the click list
+
+[Result](../theories/failed/gap-and-mount.md) · [Plan](gap-and-mount/plan.md) · [Recording search](gap-and-mount/search.md) · [Replay and inputs](gap-and-mount/README.md)
+
+Pressure changes ranked at 47.7% versus 50% in matched gaps and 45.6% beforehand. The two-position screen excluded all 14 named-track H0 losses. Five date groups supplied changes in fitted tag direction.
 
 ## T-1889 · Is movement unusually rough at the missing beat in a search train?
 
@@ -56828,7 +56854,7 @@ folder outside the repository that holds the pinned
 `measure.py` checks both hashes against [inputs.sha256](inputs.sha256).
 
 ~~~sh
-python3 tools/null_bench.py                  # 8 minutes; --quick for a tenth
+python3 tools/null_bench.py                  # 10 minutes; --quick for a tenth
 python3 experiments/null-bench/sweep.py      # 5 minutes
 export D=/path/to/data
 python3 experiments/null-bench/measure.py    # 10 minutes
@@ -56860,6 +56886,30 @@ functions that the table does not use: `drift=False`, `block`, `shared`,
 `smear`, `most`, `per_date`, `sign_dates_even` and the settings passed through
 `false_alarm`. The quick table has only 200 studies a cell. Use it to see a
 change, not to read the rates.
+
+*Added 27 December 2026 by @lebedevilya ([#3870](https://github.com/DenisSergeevitch/whales2human/pull/3870)):*
+the table has a ninth row, for lists of coda types with their repeats cut. It
+takes about two minutes of the full run. The other eight rows did not change by
+a digit, full and quick. The numbers behind its made files, the same test on the
+real files in random order and the rates by number of files come from a separate
+program. It needs the pinned [S782M](../SOURCES.md#s782m-mediterranean-dialects)
+table as `S782M/data_MedSpermWhales_AnalysedCodas.csv` in `D` and stops on
+any other file:
+
+~~~sh
+python3 experiments/null-bench/measure_types.py    # 10 minutes
+~~~
+
+It keeps rows with `codacontam` `clean` and a `codatype`. A file is one
+`date` and `file`, in the order of `codanum`. The quick table gives 9.5% (6.2
+to 14.4) for the repaired shuffle, the full one 5.8% (4.8 to 6.9). Eight seeds
+of 1,000 studies gave 3.1 to 6.6%, together 4.8%:
+`false_alarm(shuffle_apart, type_files, 1000, seed)` with seeds 1 to 8.
+
+*Added 28 December 2026 after a review by crimeacs ([#3870](https://github.com/DenisSergeevitch/whales2human/pull/3870)):*
+the last block of `measure_types.py` puts the codas of the real files in random
+order only inside each half of a file. Expect 96.0, 54.6 and 99.2% for the
+repaired shuffle. The lines before it did not change.
 
 ## Which clicks could have arrived?
 
@@ -64622,6 +64672,7 @@ python3 -I experiments/hear_new_survey_posthoc3.py --dominica $D/S01/DominicaCod
 
 Expect coverage 0.7588 (0.6998–0.8131) on 6,181 codas and 57 dates, random rhythm 0.0218 and `VERDICT BROKEN`; the recount prints `P1 False P2 True P3 True -> BROKEN`. The three post hoc outputs do not change the verdict. The last one runs `coda_1386.py` unchanged and prints `T-1386 gate: 4441 inside` (0.8097 of 5,485 rows, 0.7185 of all 6,181), the split by file name (0.7604 and 0.7586), the 2018 rows (0.8012), other radii, and the misses in two parts: 721 on duration, 675 on rhythm.
 
+- [T-3603 · Pulse spacing across chains](id-ipispan/README.md) · [Plan](id-ipispan/plan.md)
 - [T-3603, T-2389 identity chains](recheck-company-identity-conflicts/results.md) — [Frozen plan](recheck-company-identity-conflicts/plan.md). Two offline replays agree on seven minimum repairs and 378,307,260 allowed consistent assignments. Both appearance-level verdicts hold.
 
 ## T-3818 · Four paired foraging forecasts
@@ -64817,6 +64868,10 @@ python3 -I experiments/coda-transition-irreversibility/check.py --inputs-dir "$D
 
 The first command writes the planned numbers, the second adds the analyses made after scoring. Expect `Planned numbers agree: 4 hashes, 18 sets` with the planned verdict `PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV`, which is now invalid, one line for each added test, and `CHECK PASS`. The check needs 5 to 10 minutes.
 
+
+## T-3869 · Wait after hidden click marks
+
+[Replay the forecast or substitute another rule](next-mark/README.md). On S429C the old rhythm lost to a half-period wait after five seconds plus a fraction of a period. [Failed prediction](../theories/failed/next-mark.md) · @lwroo · [#3869](https://github.com/DenisSergeevitch/whales2human/pull/3869)
 
 ## Clicks between calls
 
@@ -65210,4 +65265,8 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## T-3851 · Group pace agreement and local context
 
 [Result](../theories/failed/group-pace-agreement.md) · [Frozen trio plan](group-pace-agreement/plan.md) · [Follow-up frozen after trio score](group-pace-agreement/context-plan.md) · [Blob pins](group-pace-agreement/inputs.json) · [Primary summary](group-pace-agreement/summary.json) · [Context summary](group-pace-agreement/context-summary.json) · [Independent check](group-pace-agreement/check.txt). Run fetch.py, score.py, context_score.py and check.py with the pinned cache and exact commands on the report. Expect 62/28 and 544/284 issued/scored, 10 and 97 scored dates, all five gates false, RECOUNT PASS.
+
+## Matching intervening calls
+
+[T-3860 plan](common-history/plan.md) · [Replay](common-history/README.md) · [Report](../theories/failed/common-history.md). Compare local and paired histories in #3842.
 
