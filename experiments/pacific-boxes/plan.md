@@ -202,8 +202,9 @@ Of the second test nothing is known beyond what stands above. Its main question,
 | Up to 45 degrees apart, farther | +0.30 | -0.01 | +0.31 (0.06 to 0.56) |
 | January to June, July to December | +0.27 | +0.04 | +0.23 (-0.06 to 0.51) |
 
+- **Known from the Atlantic** ([output](split-atlantic.txt), all seasons scored before): up to 45 degrees +0.50, 45 to 90 +0.34, beyond 90 -0.06. January to June and July to December +0.44 each. So we expect the first difference to come back and not much of the second.
 - **Measure:** `python3 split.py` once, on the same table as the main score, after it.
 - **A difference holds** if the whole interval lies above 0. It is **turned round** if the whole interval lies below 0. Else it stays open. With fewer than 16 runs of dates in one of the two halves it is not judged.
-- **Expected:** the first is larger in both rows. A difference like that of 2024 would be found in about two of three tries for the angle and one of three for the season if as many runs of dates come together, so "open" says little.
+- **How often it can be found:** a difference like that of 2024 would be found in about two of three tries for the angle and one of three for the season if as many runs of dates come together, so "open" says little.
 - **What each would mean.** If the angle holds, whales near each other in direction go one way and not all whales of the hour, which speaks for groups and against a current or a habit of the whole place. If the season holds, something that changes with the year has a part in it.
 - **Both are told, also when the main score fails.** They cannot save it.

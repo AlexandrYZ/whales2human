@@ -4,7 +4,7 @@ Sperm whales that hunt at the same time swim more alike than chance allows [at B
 
 **The planned test held.** Over all of 2024 the likeness is **+0.21**, where +1 means always the same way and 0 no relation. Whales turned round at random reach it in 0.16% of 10,000 tries. That is about half of what the same measure gives in the Atlantic (+0.44).
 
-**It is clear only for whales up to 45 degrees apart as seen from the recorder:** +0.30 (0.15 to 0.48). Farther apart there is nothing to see, -0.01 (-0.18 to 0.19), and the difference is more than chance gives, +0.31 (0.06 to 0.56). We found this limit after the score. So the whales that go one way are probably those near each other, and not all whales of the hour.
+**It is clear only for whales up to 45 degrees apart as seen from the recorder:** +0.30 (0.15 to 0.48). Farther apart there is nothing to see, -0.01 (-0.18 to 0.19), and the difference is more than chance gives, +0.31 (0.06 to 0.56). We found this limit after the score. Our earlier seasons at the shallower Atlantic recorders, looked at again for this page, fade the same way: +0.50 up to 45 degrees, +0.34 (0.10 to 0.66) up to 90 and -0.06 (-0.46 to 0.44) beyond ([output](../experiments/pacific-boxes/split-atlantic.txt)). So the whales that go one way are probably those near each other, and not all whales of the hour. Blake Escarpment is the exception so far: there whales on opposite sides of the recorder [go one way too](shared-course.md).
 
 This is a shared situation. **It does not show that one whale listens to another.**
 
@@ -43,7 +43,7 @@ The checks of the recorder and of the current were in the plan, without a vote. 
 
 ## What does not fit, and what it does not show
 
-- **Half the year shows little.** January to June +0.27 (0.15 to 0.46), July to December +0.04 (-0.17 to 0.31) on 16 runs of dates. The difference may be chance, +0.23 (-0.06 to 0.51). We have no explanation.
+- **Half the year shows little.** January to June +0.27 (0.15 to 0.46), July to December +0.04 (-0.17 to 0.31) on 16 runs of dates. The difference is +0.23 (-0.06 to 0.51). The Atlantic seasons show no such difference (+0.44 in both halves). So it may well be chance.
 - **Barkley Canyon by itself is not shown,** with two thirds of all pairs. In 2021, the year used for the settings, it gave +0.16.
 - **Counted one by one, only 226 of 430 pairs go the same way.** The likeness is in whales whose drift is clear: 77 of the 122 pairs in which both drifts are above two errors.
 - **Not that they swim side by side.** Without distances two whales in similar directions can be kilometres apart.
