@@ -26,6 +26,14 @@ The clean arm alone is +0.004. The positive contrast comes from the already-clic
 
 Other readings, no vote: raw pace-change contrast +0.083 on 10 paired days; without 18 December 2018, +0.171; odd weeks +0.237 on 2 paired days; even weeks +0.111 on 4. Shift p = 0.078. A recount from the plan text matches the counts, the contrast, the bootstrap interval and the inconclusive verdict. One case recomputed by hand matches: recording `20181125T044618Z`, begin 202.63 s, whale 1, change −0.267285, excess −0.170324.
 
+## After the review, post hoc
+
+[@cheack](https://github.com/DenisSergeevitch/whales2human/pull/4575#issuecomment-8160138167) asked for two readings. Both were recomputed here after the score. They do not replace the planned contrast or the inconclusive verdict. The positive bootstrap interval of the planned contrast should not be quoted without them.
+
+**Most of the +0.153 comes from before the beginning.** Excess is the change after the beginning minus the earlier change. On the same excess cases and the same 6 paired days, the change from minute `m-1` to `m+1` differs by **+0.036** between the arms. The earlier change, from minute `m-2` to `m-1`, differs by **−0.117**. Those two pieces give the planned contrast: +0.036 − (−0.117) = +0.153. About three quarters of the two absolute pieces is the earlier change.
+
+**Dropping the beginner requirement passes the floor and stays inconclusive.** A beginning with no whale within 6 degrees of the marked bearing was abstained: 60 of 104 clean and 54 of 89 faint. Keeping those beginnings, and leaving every other rule as planned, gives 106 clean and 39 faint excess cases on 10 paired days. The contrast is **+0.049**, the day-bootstrap interval is −0.063 to +0.154, and the shift p is 0.219. The floor is met. The interval includes 0, so this reading is still inconclusive by the plan's interval rule. It is not a second planned score.
+
 ## What limited the count
 
 114 of the 193 arm beginnings had no whale within 6 degrees of the marked bearing in the minute before or the minute of the beginning, so they were abstained. The minute tables are coarser than the click rule T-3944 used to count listeners. 79 listener slots lacked a usable interval in the minute before or the minute after.
@@ -42,6 +50,7 @@ Other readings, no vote: raw pace-change contrast +0.083 on 10 paired days; with
 ```sh
 python3 -I experiments/clean-beginning-pace/score.py
 python3 -I experiments/clean-beginning-pace/recount.py
+python3 -I experiments/clean-beginning-pace/posthoc.py
 ```
 
-Expect 62 and 29 excess cases, 6 paired days, primary contrast 0.153141 and `VERDICT inconclusive`. Inputs and hashes are in the [plan](../../experiments/clean-beginning-pace/plan.md).
+Expect 62 and 29 excess cases, 6 paired days, primary contrast 0.153141 and `VERDICT inconclusive`. The post-hoc program does not change that score. Inputs and hashes are in the [plan](../../experiments/clean-beginning-pace/plan.md).

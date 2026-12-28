@@ -25129,6 +25129,7 @@ Tables hold one line for each event ([2022](start-stop/2022-events.csv), [2023](
 ```sh
 python3 -I experiments/clean-beginning-pace/score.py
 python3 -I experiments/clean-beginning-pace/recount.py
+python3 -I experiments/clean-beginning-pace/posthoc.py
 ```
 
 ## Does a sperm whale begin to click when it becomes audible
