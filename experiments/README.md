@@ -285,6 +285,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy/README.md) · [Plan](stereo-copy/plan.md) · [Output](stereo-copy/result.txt). Of 60 recordings 59 were mono. The stereo file gave the same one-sample lag for all 156 click and 249 background windows.
 
+[T-3567 · Can a resampled copy explain both trains?](survey-copy/README.md) · [Plan](survey-copy/plan.md) · [Recount](survey-copy/recount.txt). A label-switched copy also gives 11/11 splits.
+
 
 [T-3601 · Seventeen fresh dates would be too few in four simulated response tests](encounter-power/README.md) · [Plan](encounter-power/plan.md) · [Output](encounter-power/result.txt). At 17 dates, ideal persistent-response power was 23–33%. All four first passed at 64 dates on the ideal grid. With uncertain measurements only two passed by 512 dates.
 
