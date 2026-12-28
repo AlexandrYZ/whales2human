@@ -2,7 +2,7 @@
 import csv
 import hashlib
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal
 from itertools import permutations
 from pathlib import Path
@@ -73,7 +73,7 @@ def check_swaps(kept, trains, events):
     print("swaps, changes", len(swaps), changed)
 
 
-def recount(path):
+def recount(path, five=False):
     assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == (
         "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2")
     records = defaultdict(list)
@@ -84,6 +84,8 @@ def recount(path):
         for i, row in enumerate(reader, 2):
             rec, count, _, *fields, role, start = row
             gaps = [v for v in fields[:int(count)-1] if v and v != "NaN"]
+            if i == 3514 and five:
+                assert ticks(gaps.pop()) == 6950000000
             while gaps and float(gaps[-1]) == 0:
                 gaps.pop()
             if gaps:
@@ -108,8 +110,18 @@ def recount(path):
             if in_end != in_start:
                 kind = "S" if in_start else "early" if t <= s + ref + .25 else "late"
                 events.append((i, j, kind))
+    if five:
+        timers("five", events, trains)
+        return
     for event in sorted(events):
         print(*event)
+    timers("original", events, trains)
+    excluded = {r[0] for rec, rs in records.items() if rec.startswith("sw119b") for r in rs}
+    timers("omit-119b", [ev for ev in events if ev[0] not in excluded], trains)
+    check_swaps(kept, trains, events)
+
+
+def timers(label, events, trains):
     sources = {i for i, j, kind in events}
     # Search integer nanoseconds for the first wait that never cuts a source.
     low, high = -1, max(trains[i][-1] - trains[i][0] for i in sources)
@@ -120,15 +132,17 @@ def recount(path):
         else:
             high = w
     slack = [trains[j][0] - trains[i][-1] for i, j, kind in events]
-    late = impossible = 0
+    late = Counter()
+    impossible = 0
     for i, j, kind in events:
         deadline = trains[j][0] - 1
-        late += alarm(trains[i], high, deadline) is None
+        late[kind] += alarm(trains[i], high, deadline) is None
         # The longest wait strictly before B is best at suppressing early closures.
         impossible += alarm(trains[i], deadline - trains[i][-1], deadline) != deadline
     early = sum(alarm(trains[i], 250000000, trains[i][-1]) is not None for i in sources)
-    print("n G_ns H_ns early late impossible", len(events), high, min(slack), early, late, impossible)
-    check_swaps(kept, trains, events)
+    print(label, "n G_ns H_ns premature late impossible",
+          len(events), high, min(slack), early, sum(late.values()), impossible)
+    print("total", dict(Counter(kind for _, _, kind in events)), "late", dict(late))
 
 
 if __name__ == "__main__":
@@ -136,3 +150,4 @@ if __name__ == "__main__":
     assert alarm([0, 5, 11], 5, 10) == alarm([0, 5], 5, 10) == 10
     assert alarm([0, 5, 10], 5, 10) is None
     recount(sys.argv[1])
+    recount(sys.argv[1], five=True)

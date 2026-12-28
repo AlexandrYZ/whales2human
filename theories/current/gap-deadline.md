@@ -11,6 +11,13 @@ are still ahead. A rule that varies its wait could do better.
 [@Linklow's first comparison](reply-gap-anchor.md) · [pause guide](pause-summary.md)
 · [plan](../../experiments/gap-deadline/plan.md) · [post hoc check](../../experiments/gap-deadline/sensitivity.md)
 
+**Leaving out all of 29 April 2014** gives the same timing conflict
+without choosing a reading of line 3514. With the planned median held
+fixed, 115 pairs remain. A wait of 755.8583 ms misses 44 of 46 early
+end-only starts, 0 of 26 late end-only and 0 of 43 start-only. The
+shortest available delay is 253.6167 ms. Both limiting calls are on
+other dates.
+
 ## Two clocks, one changing mark
 
 T-138 counted another role B starting from 0.25 to 2 seconds after A's
@@ -21,7 +28,8 @@ end clock counts and a late stretch only the start clock counts. A long
 call can have a late stretch only the end clock counts. We recovered
 **47, 46 and 27** such starts respectively, involving 118 distinct A
 and 118 distinct B rows. The question here is when the comparison
-could be made.
+could be made. The plan was committed locally before the first score.
+The draft PR followed both the original and the post hoc calculations.
 
 On 29 April 2014, B (line 3518) started 9.5345 s after A (3514).
 Adding A's five marked intervals gives 8.1042763 s, so B falls 1.4302 s
@@ -73,6 +81,7 @@ optimistic limits computed afterwards on just the contributing rows.
 | Published | 120 | 6950 | 253.6 | 58/118 | 120 | 2 |
 | Published, screened | 78 | 6950 | 253.6 | 31/77 | 78 | 1 |
 | Half-recording shift of B | 208 | 776.1 | 252.2 | 67/202 | 70 | 4 |
+| Omit 29 April 2014 | 115 | 755.9 | 253.6 | 56/113 | 44 | 1 |
 | Five clicks | 119 | 755.9 | 253.6 | 57/117 | 45 | 1 |
 | Five clicks, screened | 77 | 755.9 | 253.6 | 30/76 | 34 | 0 |
 
@@ -120,5 +129,6 @@ python3 -I experiments/gap-deadline/replay.py "$D/S01/sperm-whale-dialogues.csv"
 The audit prints every exclusive pair and by-date counts. A separate
 parser using the original float windows, a nanosecond timer simulation
 and independent tag joins agreed on all 120 row pairs and classes,
-G, H and the single change. The last command reruns both readings using
+G, H and the single change. It also checked the timers after excluding
+29 April and under the five-click reading. The last command reruns both readings using
 T-138's scorer and directly recounts the shifts for 3514.
