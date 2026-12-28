@@ -1,6 +1,6 @@
 # Discovery review history
 
-2026-12-27 · [#3995](https://github.com/DenisSergeevitch/whales2human/pull/3995) · @SeiOkami with Codex · No discovery changed. [T-12 follow-up](experiments/recheck-reply-tempo-detrended-mirror/README.md) found insufficient matched dates. The broader cue raised mean absolute error and falsely supported direction in 325/1,000 curved-drift runs.
+2026-12-27 · [#3995](https://github.com/DenisSergeevitch/whales2human/pull/3995) · @SeiOkami with Codex · No discovery changed. [T-12 follow-up](experiments/recheck-reply-tempo-detrended-mirror/README.md) found insufficient matched dates. The broader cue raised mean absolute error and falsely supported direction in 325/1,000 curved-drift runs. In [post hoc controls](experiments/recheck-reply-tempo-detrended-mirror/README.md#post-hoc-broad-panel-controls), within-date shuffled cues won 65.35% against 59.36% with the observed cues.
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 

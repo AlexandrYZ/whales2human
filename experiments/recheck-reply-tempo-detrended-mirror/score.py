@@ -9,7 +9,7 @@ import json
 import math
 from pathlib import Path
 import random
-from statistics import fmean, median
+from statistics import fmean, median, quantiles
 
 
 DIGEST = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
@@ -355,13 +355,69 @@ def describe(cases, values, broad):
     return result, records
 
 
+def mirrored_win(residual, correction):
+    candidate = abs(residual - correction)
+    control = abs(residual + correction)
+    return 0.5 if abs(candidate - control) <= 1e-12 else float(candidate < control)
+
+
+def broad_audit(cases, values):
+    """Post hoc diagnostics on the frozen broader roster."""
+    daily = defaultdict(list)
+    for case in cases:
+        y, line, q, baseline, _, _ = fit_errors(case, values, broad=True)
+        cue_change = values[case.cue.row] - values[case.control.row]
+        # q already includes the broad rule's capped slope at this window's cue times.
+        cue_trend = cue_change - 4 * q
+        daily[case.date].append((y - line, cue_trend, cue_change, y - values[case.own2.row], baseline))
+    days = [daily[date] for date in sorted(daily)]
+
+    rng = random.Random(3995)
+    shuffled = []
+    for _ in range(10_000):
+        per_date = []
+        for day in days:
+            changes = [row[2] for row in day]
+            rng.shuffle(changes)
+            per_date.append(fmean(mirrored_win(residual, (change - cue_trend) / 4)
+                                  for (residual, cue_trend, _, _, _), change in zip(day, changes)))
+        shuffled.append(fmean(per_date))
+    cuts = quantiles(shuffled, n=40, method="inclusive")
+
+    flat_wins = [[mirrored_win(last, change / 4) for _, _, change, last, _ in day] for day in days]
+    flat_errors = [fmean(abs(row[3]) for row in day) for day in days]
+    return {
+        "windows": len(cases),
+        "dates": len(days),
+        "shuffled_cue_mean_win": fmean(shuffled),
+        "shuffled_cue_middle_95": [cuts[0], cuts[-1]],
+        "zero_cue_win": fmean(fmean(mirrored_win(residual, -trend / 4)
+                                   for residual, trend, _, _, _ in day) for day in days),
+        "last_tempo_win": fmean(fmean(wins) for wins in flat_wins),
+        "last_tempo_win_tie_loss": [sum(value == outcome for wins in flat_wins for value in wins)
+                                   for outcome in (1, 0.5, 0)],
+        "last_tempo_error": fmean(flat_errors),
+        "last_tempo_candidate_error": fmean(fmean(abs(last - change / 4)
+                                                for _, _, change, last, _ in day) for day in days),
+        "dates_last_tempo_beats_line": sum(flat < fmean(row[4] for row in day)
+                                           for flat, day in zip(flat_errors, days)),
+    }
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("input", type=Path)
-    cli.add_argument("--cases", type=Path)
+    output = cli.add_mutually_exclusive_group()
+    output.add_argument("--cases", type=Path)
+    output.add_argument("--broad-audit", action="store_true", help="run the post hoc broad-panel controls")
     args = cli.parse_args()
     marks = read_marks(args.input)
     flagged = disputes(marks)
+    if args.broad_audit:
+        broad, _, _ = broad_roster(marks, flagged)
+        used = {row for case in broad for row in case.rows}
+        print(json.dumps(broad_audit(broad, {m.row: m.x for m in marks if m.row in used}), indent=2))
+        return
     paired, sensitivity, paired_misses, p_parents = paired_roster(marks, flagged)
     broad, broad_misses, b_parents = broad_roster(marks, flagged)
     used = {row for group in (paired, sensitivity, broad) for case in group for row in case.rows}
