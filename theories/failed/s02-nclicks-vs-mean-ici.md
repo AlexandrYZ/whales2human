@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-Within each recording date in reused `S02` (`nclicks >= 4`), does click count (`nclicks`) predict mean click interval (`sum(ICIs) / (nclicks - 1)`) consistently across dates, geographic locations (`loc`), `REG` clan, and `SH` clan? Across `191` qualifying dates (`19558` codas), `P1` is **`-0.2554`** (`59/191` positive dates, `p = 0.0001`, 95% CI `[-0.3162, -0.1926]`). Guards: `G1` `-0.2596` (`U=178`, `p=0.0001`), `G2` (`loc`) `-0.3482` (`U=23`, `p=0.0004`), `G3` (`REG`) `0.0670` (`U=50`, `p=0.1773`), `G4` (`SH`) `-0.3289` (`U=51`, `p=0.0001`). Outcome: **`NOT_SUPPORTED`**.
+Within each recording date in reused `S02` (`nclicks >= 4`), does click count (`nclicks`) predict mean click interval (`sum(ICIs) / (nclicks - 1)`) consistently across dates, geographic locations (`loc`), `REG` clan, and `SH` clan? Across `190` qualifying units (`19545` items), `P1` is **`-0.2548`** (`59/190` positive, `p = 0.0001`, 95% CI `[-0.3149, -0.1935]`). Guards: `G1` `-0.2596` (`U=178`, `p=0.0001`), `G2` `-0.3443` (`U=23`, `p=0.0003`), `G3` `0.0670` (`U=50`, `p=0.1773`), `G4` `-0.3280` (`U=50`, `p=0.0001`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units | Codas | `mean_stat` | `p_val` | Pos units | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (All named-clan codas (`clan_name in {REG, SH, FP, PALI, PO, RI, SI}`), by `date` (`>= 6` codas/date).) | 191 | 19558 | `-0.2554` | `0.0001` | `59/191` | `[-0.3162, -0.1926]` |
-| **`G1`** (High-sample dates (`>= 20` codas/date).) | 178 | 19397 | `-0.2596` | `0.0001` | `54/178` | `[-0.3209, -0.1988]` |
-| **`G2`** (Geographic clustering by `loc` (mean of per-date stats per `loc`).) | 23 | 19558 | `-0.3482` | `0.0004` | `4/23` | `[-0.4898, -0.1992]` |
+| **`P1`** (All named-clan codas (`clan_name in {REG, SH, FP, PALI, PO, RI, SI}`), by `date` (`>= 6` codas/date).) | 190 | 19545 | `-0.2548` | `0.0001` | `59/190` | `[-0.3149, -0.1935]` |
+| **`G1`** (High-sample dates (`>= 20` codas/date).) | 178 | 19397 | `-0.2596` | `0.0001` | `54/178` | `[-0.3209, -0.1987]` |
+| **`G2`** (Geographic clustering by `loc` (mean of per-date stats per `loc`).) | 23 | 19545 | `-0.3443` | `0.0003` | `4/23` | `[-0.4830, -0.1984]` |
 | **`G3`** (Restricted to `REG` vocal clan only, by `date` (`>= 6` codas/date).) | 50 | 8224 | `0.0670` | `0.1773` | `32/50` | `[-0.0259, 0.1579]` |
-| **`G4`** (Restricted to `SH` vocal clan only, by `date` (`>= 6` codas/date).) | 51 | 2656 | `-0.3289` | `0.0001` | `10/51` | `[-0.4321, -0.2138]` |
+| **`G4`** (Restricted to `SH` vocal clan only, by `date` (`>= 6` codas/date).) | 50 | 2643 | `-0.3280` | `0.0001` | `10/50` | `[-0.4342, -0.2198]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Clan-specific coda repertoires (e.g., fast long codas vs. slow short codas) rather than a biomechanical tempo-length trade-off.
 - **Next decisive test:** Test click-count vs. mean-ICI trade-off within single known callers across independent encounters.
+
+
+
+**Data-cleaning & `G2` location-date grouping:** Both `score.py` and `check.py` read all recorded intervals (`ICI1`–`ICI30`), verify `nclicks == len(icis) + 1`, exclude incomplete year-only dates (e.g., `1992`), and compute `(loc, date)` scores separately before averaging across dates within each location in `G2` (avoiding pooling `CHL_N` and `MRQ` on `2000-08-24`).
 
 ## Reproduction
 
