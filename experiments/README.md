@@ -64965,6 +64965,22 @@ python3 -I experiments/own-pace/after.py "$D/IPI_dataset.xlsx" "$D/photographs.x
 
 Under a minute each. Expect `main: score -0.070, p 0.7089, own share 0.00 (0.00 to 0.55)` and `VERDICT NO`. Without `--score` the first program prints the counts and the power, with `--rehearse` the same path on names dealt at random. Fixed seeds, no manual step.
 
+## Can tail photographs exclude a five-second clock error?
+
+[T-2858 follow-up](../theories/failed/photo-offsets.md) · [Plan and inputs](photo-offsets/plan.md).
+Use the original [S1645B workbook](../SOURCES.md#s1645b-dominica-sighting-records)
+as photo.xlsx and the nine original [S06 v2](../SOURCES.md#s06-depth-and-posture)
+prh10.mat files for 061a/b/c, 078a/b/c and 090a/b/c in S06.
+Set D to the parent folder outside the checkout. Python 3.12,
+NumPy 2.2.6 and SciPy 1.15.3.
+
+```sh
+python -I experiments/photo-offsets/test_method.py
+python -I experiments/photo-offsets/run.py "$D/photo.xlsx" "$D/S06"
+```
+
+Expect seven tests, `omit None pass 0 of 2` and `Decision retire`.
+
 ## Names and clocks for three tags
 
 [T-2858 · Missing photo candidates](id-tailhide/README.md) · [Plan](id-tailhide/plan.md) · Same photo, dive and coda inputs.
