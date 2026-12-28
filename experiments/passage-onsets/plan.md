@@ -112,3 +112,20 @@ onset, with array calibration including this passage. No blind evaluation.
    loud passage. Otherwise abstain on that inference. Raw intensity is not
    ship-specific. No interpretation as first audible time or individual exposure.
    Recount the aligned bins and relative level independently. No raw audio in Git.
+
+## 28 December, after the first acoustic score
+
+0/12 before and after aligned with AIS. The level rose 0.13 dB against
+1.01 dB within the later minute. Six later bins had enough agreement,
+several missing the ship by about 30 degrees. This could be a frame
+conversion error, or the click train itself could dominate the estimate.
+
+As positive controls repeat the identical two windows for **every** AMAR700
+passage using each file's own length and speed in the lag, including the
+earlier file of this passage. Treat all 15 as calibration data, never tests
+of new ships. Report counts for the +90° decoy too. Compare the same
+agreement and <15° rule instead to the fixed T-2986 slow-row bearing in
+the one shared file, mapped by (326.8 − 130.7)° from the T-3158 guide.
+Show also the ±1.8° north perturbations. Count matches by half, without
+searching further times or angles. This is post hoc and the same sensors
+supply both measurements. Agreement cannot identify which sound it was.

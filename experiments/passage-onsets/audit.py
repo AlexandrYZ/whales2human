@@ -2,7 +2,7 @@
 from bisect import bisect_left
 from collections import defaultdict
 import csv
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 import gzip
 from pathlib import Path
 
@@ -84,5 +84,6 @@ def audit(year, pair):
     print(pair, 'nearest report', label(near), 'signed seconds from start', near-t)
 
 
-for stamp in ('20220526T142110Z', '20230817T172138Z', '20240622T004124Z'):
-    audit(stamp[:4], stamp)
+if __name__ == "__main__":
+    for stamp in ('20220526T142110Z', '20230817T172138Z', '20240622T004124Z'):
+        audit(stamp[:4], stamp)
