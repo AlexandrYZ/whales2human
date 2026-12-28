@@ -118,6 +118,7 @@ starting, including windows when both or neither start.
 - **Strangers pass as partners** when their first hunts begin together, in 52% of made-up studies by one usual way of counting chance ([T-1930](strangers.md)).
 - **Clocks and lists.** Seconds of clock error turn signs. One click may be listed for both whales. A call that is not listed is not silence. Even the published role and link decisions can use later marks. In the [T-2913 deadline audit](../failed/paired-spacing-prefix.md), five of 600 decisions changed when only completed marks were available at issue. In a [two-tag check](../failed/click-source-clocks.md), allowing just ±5 ms left the earlier side open on all 116 singly credited codas from 31 March and 1 April 2015.
 - **One date carries the result.** Leave out the largest date and the strongest whale together.
+- **One displacement must work in both directions if the control represents a shared alignment.** In [T-3895](clock-couplings.md), using opposite shifts for the two views of each pair and closing the triangle of tags increased the spread of [T-429's](../failed/next-click.md) simultaneous pace comparison but decreased it for changes ten seconds apart. Each direction kept its original shifts. The response verdict stands.
 
 A [third-listener check](../failed/third-listener.md) adds an example outside the original review. In a Norwegian foraging trio an apparent contrast after two overlapping buzzes was already visible before the pair. In the separate Dominica coda test most vocal comparisons came from one date.
 
