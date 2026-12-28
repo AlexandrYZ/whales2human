@@ -4,7 +4,7 @@ At Blake Escarpment (BLE), a site east of Florida, whales that hunt at the same 
 We repeated that test, not one line of its measure changed, on an earlier season that nobody had searched for whales. **This time it held: a score of +0.56** (0.22 to 0.88), where +1 means always the same way, 0 no relation and -1 opposite ways.
 **Nearly all of it comes from one place, Cape Hatteras**, 730 km north of BLE.
 
-**Only whales on the same side of a recorder were tested**, 76 of the 77 pairs. The other half of the prediction, that whales on opposite sides drift opposite ways, stays untested here.
+**Only whales on the same side of a recorder were tested**, 76 of the 77 pairs. The other half of the prediction, that whales on opposite sides drift opposite ways, stays untested here. [Off western Canada](shared-course-pacific.md) there were 176 pairs more than 45 degrees apart, and no common way could be seen in them.
 
 > **Interval checked on 2026-12-24, verdict by the plan unchanged.** Fifteen days worth only 7.2 equal ones make the interval too narrow. [Widened to hold the truth](../experiments/interval-width/README.md) it is +0.01 to +1.08, at the edge of 0. A test without an interval still tells it from 0 (p 0.013), and it beats whales of other days (p 0.0005). So the result is weaker than we said, and not gone.
 
