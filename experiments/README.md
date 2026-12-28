@@ -64360,4 +64360,4 @@ python3 -I experiments/s01-113-opening-vs-closing-elasticity/score.py --data-dir
 python3 -I experiments/s01-113-opening-vs-closing-elasticity/check.py --data-dir "$D" --score-json "$D/t4179.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.3435`, `p = 0.0001`), and `CHECK_PASS max_diff=1.110e-16`.
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.3328`, `p = 0.0001`), and `CHECK_PASS max_diff=1.110e-16`.
