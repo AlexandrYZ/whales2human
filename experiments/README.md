@@ -548,6 +548,8 @@ Best and worst identify tag and CSV line on each side. The JSONL keeps
 the full precision audit including link exclusions, windows and fold fits.
 
 
+**T-3854 · Missing neighbours on paired tags** · @eugeneasib · [#3854](https://github.com/DenisSergeevitch/whales2human/pull/3854) · Both rules caught 642/642 single deletions on one S19A recorder, rejected 0/738 intact pairs and missed all 642 shared losses. Equal-date gain was zero. [Report and replay](missing-neighbour/README.md) · [Plan](missing-neighbour/plan.md) · [Output](missing-neighbour/result.txt). Review update. The 642 single deletions cover 322 known links. Selection fixes the outcome. Two one-click S01 rows explain the extra order flags. Requiring three clicks removes them. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3854#issuecomment-8121855913).
+
 ## Paired travel
 
 [T-3509 results](../theories/failed/paired-travel.md) · [Plan](paired-travel-plan.md) · [Source screen](paired-travel-archive.md)
