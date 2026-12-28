@@ -38,7 +38,7 @@ So the count is now made from a table that was written by reading: [ships.csv](s
 - **But it does not mean what the plan made of it.** "Miss" is too strong. An empty field does not say that nobody heard the whale, and a link does not say when it was heard. Sightings that led to a shutdown are told in full, the others get one line
 - The upper end that the plan names, any sperm whale heard from that ship on that day, is no upper end: the lists leave out what was heard while the source was silent. We dropped it, and the share of heard whales that were seen as well
 
-**Not planned: after a shutdown.** 47 times the source was shut down for the whale. 30 of these sightings are joined, 64% (41 to 83). We read what the reports tell of the other 17 ourselves:
+**Not planned: after a shutdown.** 47 times the source was shut down for the whale. 30 of these sightings are joined, 64% (41 to 82). We read what the reports tell of the other 17 ourselves:
 
 | | |
 | --- | --- |
@@ -48,6 +48,6 @@ So the count is now made from a table that was written by reading: [ships.csv](s
 
 For some minutes we had counted only the 42 shutdowns that we had classified as lasting at least 30 minutes, 30 of them joined. The minutes that the reports print do not all mean the same: some end with the permission to start, some with the start. So we count all 47.
 
-**From tags** ([output](ships-ideal.txt)): of the moments at which a whale is above 2 m, the share with a click in the 30 minutes before is 76% (67 to 89) off Dominica and 89% (84 to 94) off Norway, in the 30 minutes after 78% (69 to 90) and 90% (85 to 95). The minutes after were not planned. These are no measure for the ships: a report does not tell how often the same whale clicked in the next half hour.
+**From tags** ([output](ships-ideal.txt)): of the moments at which a whale is above 2 m, the share with a click in the 30 minutes before is 76% (66 to 89) off Dominica and 89% (84 to 94) off Norway, in the 30 minutes after 78% (69 to 91) and 90% (85 to 95). The minutes after were not planned. These are no measure for the ships: a report does not tell how often the same whale clicked in the next half hour.
 
 One pair is disputed, `WGE9` V15: the list gives another date than the story.
