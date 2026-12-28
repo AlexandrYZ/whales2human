@@ -44,6 +44,22 @@ row was a later check. Under every omission of up to one link per
 date, the first row's overall lower bound stays above 0.101 ms².
 The 2015 bound by itself can reach zero after an omission.
 
+## How concentrated is the positive limit?
+
+After [review by @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/4098#pullrequestreview-6529894271)
+we checked every deletion set up to the first size at which the
+interval contains zero on each date. **Three deletions suffice across
+the 282 links. Two do not.** There are exactly two successful triples.
+Each drops two links on date 1 and one on date 3. This differs from
+the original check allowing at most one per date. A rule dropping
+all absolute third-click offsets of 3 ms or more removes nine links.
+See the [calculation](../../experiments/click-differences/removal.md).
+
+The median alignment used for this diagnostic puts all five clicks
+within 0.5 ms on 221 pairs. Just one click exceeds that distance on
+36 pairs, and more than one does on 25. Neither a large offset nor
+the selection of an influential pair proves an annotation error.
+
 ## Could the other four clicks explain everything?
 
 Yes, if errors at different positions can correlate. Set the middle
