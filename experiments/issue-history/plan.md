@@ -128,3 +128,15 @@ the issue log, target and decisive counts from original files.
 Run Python 3 with NumPy from the repository root:
 `python3 -I experiments/issue-history/run.py "$CSV"` and
 `python3 -I experiments/issue-history/check.py "$CSV"`.
+
+## 28 December · after the primary scores, before a diagnostic
+
+L saved 6.739 against D. The one hit with L on (091a 14577.4)
+has a W already released at t that could cancel an earlier forecast.
+To check how much of this comparison uses information already available,
+form K just like L, counting only vetoes explained by a W at or before
+t−1. For each of the four earlier times u require an anchor and a W
+in (u−1,t−1]. Take any. Count K, L without K and their targets.
+Fit D+K and D+K+L with the same penalty, dates and checks. Show K over D
+and L after K. A gain lost after K would weaken the leakage interpretation.
+No new decision gate. Keep the primary results and all failed checks.
