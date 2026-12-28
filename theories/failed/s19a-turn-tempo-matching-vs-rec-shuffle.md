@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-In one-view-per-date `S19A` non-overlapping turns (`0 < gap <= 5.0 s`), does partner `A`'s mean click interval (`dur_A / (nClicks_A - 1)`) predict recipient `B`'s mean click interval (`dur_B / (nClicks_B - 1)`) above within-recording (`REC`) partner-permutation expectation? Across `17` qualifying dates (`1149` turns), `P1` is **`0.3680`** (`15/17` positive dates, `p = 0.0007`, 95% CI `[0.2168, 0.5058]`). Guards: `G1` `0.3961` (`U=15`, `p=0.0012`), `G2` `0.3519` (`U=17`, `p=0.0012`), `G3` `0.3065` (`U=13`, `p=0.0297`), `G4` `-0.0570` (`U=17`, `p=0.2517`). Outcome: **`NOT_SUPPORTED`**.
+In one-view-per-date `S19A` non-overlapping turns (`0 < gap <= 5.0 s`), does partner `A`'s mean click interval (`dur_A / (nClicks_A - 1)`) predict recipient `B`'s mean click interval (`dur_B / (nClicks_B - 1)`) above within-recording (`REC`) partner-permutation expectation? Across `14` qualifying calendar dates (`1063` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`0.3484`** (`12/14` positive, `p = 0.0035`, 95% CI `[0.1697, 0.5147]`). Guards: `G1` `0.3723` (`U=13`, `p=0.0037`), `G2` `0.3536` (`U=14`, `p=0.0035`), `G3` `0.2727` (`U=11`, `p=0.0690`), `G4` `-0.0697` (`U=14`, `p=0.2212`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units (dates) | Turns | `mean_stat` | `p_val` | Pos dates | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (Non-overlapping turns (`0 < gap <= 5.0 s`, `nClicks >= 3` for both, `>= 6` turns/date).) | 17 | 1149 | `0.3680` | `0.0007` | `15/17` | `[0.2168, 0.5058]` |
-| **`G1`** (Tighter response window `0 < gap <= 2.0 s` (`>= 6` turns/date).) | 15 | 462 | `0.3961` | `0.0012` | `13/15` | `[0.2211, 0.5579]` |
-| **`G2`** (Exclude recording `sw061b00` (`>= 6` turns/date).) | 17 | 834 | `0.3519` | `0.0012` | `14/17` | `[0.1924, 0.4996]` |
-| **`G3`** (Restricted to `Focal_B == 1` (`>= 6` turns/date).) | 13 | 382 | `0.3065` | `0.0297` | `11/13` | `[0.0739, 0.5198]` |
-| **`G4`** (Within-`REC` permutation baseline: subtract mean `rho` across 200 shuffles of `mean_ICI_A` within each `REC` (`>= 6` turns/date).) | 17 | 1149 | `-0.0570` | `0.2517` | `6/17` | `[-0.1499, 0.0289]` |
+| **`P1`** (Non-overlapping turns (`0 < gap <= 5.0 s`, `nClicks >= 3` for both, `>= 6` turns/date).) | 14 | 1063 | `0.3484` | `0.0035` | `12/14` | `[0.1697, 0.5147]` |
+| **`G1`** (Tighter response window `0 < gap <= 2.0 s` (`>= 6` turns/date).) | 13 | 446 | `0.3723` | `0.0037` | `11/13` | `[0.1838, 0.5599]` |
+| **`G2`** (Exclude recording `sw061b00` (`>= 6` turns/date).) | 14 | 748 | `0.3536` | `0.0035` | `12/14` | `[0.1792, 0.5180]` |
+| **`G3`** (Restricted to `Focal_B == 1` (`>= 6` turns/date).) | 11 | 373 | `0.2727` | `0.0690` | `9/11` | `[0.0165, 0.5100]` |
+| **`G4`** (Within-`REC` permutation baseline: subtract mean `rho` across 200 shuffles of `mean_ICI_A` within each `REC` (`>= 6` turns/date).) | 14 | 1063 | `-0.0697` | `0.2212` | `5/14` | `[-0.1769, 0.0296]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Shared bout-level coda type or shared behavioral state within the same recording (explicitly controlled in `G4` by subtracting the mean of 200 within-`REC` shuffles of `tempo_A`).
 - **Next decisive test:** Test turn-by-turn tempo tracking on new dual-tag exchanges with direct-path acoustic arrival and prior-tempo controls.
+
+
+
+**Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
 
 ## Reproduction
 
