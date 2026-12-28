@@ -11,12 +11,25 @@ import bound
 import verify
 import align
 import twins
+import counterexample
 import math
 from fractions import Fraction as F
 from frame import transform, match
 
 
 class Geometry(unittest.TestCase):
+    def test_two_solutions_for_the_same_four_measurements(self):
+        # Keep both signed intervals and the two apertures, but not the bearing to the other array.
+        count = 0
+        for _, case in counterexample.cases():
+            near = counterexample.construct(case, 0 if min(case["gap"]) > 0 else 14.5)
+            far = counterexample.construct(case, 30)
+            self.assertLess(abs(counterexample.verify(case, near, far)), 0.015)
+            with self.assertRaises(AssertionError):
+                counterexample.verify(case, near, dict(far, emission=far["emission"] + 0.001))
+            count += 1
+        self.assertEqual(count, 8)
+
     def test_earlier_mic_points_toward_source(self):
         # Cartesian arms exactly 5 samples long. Pulse is earlier at +x by 5 ticks.
         metadata = dict(

@@ -1,10 +1,18 @@
 # When two clicks coincide at the array, are they close at either source?
 
-An exploratory audit of two Blake Escarpment landers. Owner @astandrik with OpenAI Codex. Local branch, no assigned PR number. Code, proofs, source checks, tests and text prepared with Codex. No new field observations or human labels.
+[T-4535 · Article](../../theories/current/two-clocks.md) · [#4535](https://github.com/DenisSergeevitch/whales2human/pull/4535) · [Source ledger](../../SOURCES.md#s4535-two-station-timing)
+
+An exploratory audit of two Blake Escarpment landers. Owner @astandrik with OpenAI Codex. Codex chose the tests, implemented the checks, prepared the proofs and text, and ran the independent calculations. The same agent wrote both implementations. No new field observations or human labels.
 
 **The two clocks measure different things.** On 31 October 2019 two pulses arrived 6.75 ms apart at one array and 231 ms apart, in the same order, at the other. Under the stated direct-path and calibration assumptions, either source would have received the other pulse at least **73 ms after its own emission**. With sound speed varying only with depth, a separate bound gives **39 ms** under its own assumptions. Neither estimate is a measured reaction time.
 
 [First plan](plan.md) · [Second plan](followup.md) · [Checks on the geometry](challenge.md) · [Additional cases](extension.md) · [Layered stress](layers-plan.md) · [Derivation and assumptions](proof.md) · [Expected counts](expected.json)
+
+## What was known when
+
+All plans were committed locally. The draft was opened after scoring. The [first plan](https://github.com/astandrik/whales2human/blob/fc7234cd2ea21ac63dbb1fa803dd150827c99536/experiments/two-clocks/plan.md) preceded the new angle measurements. The earlier recovery results in T-3326 were known. The [calibration](https://github.com/astandrik/whales2human/blob/aa829095f98da00adcc5cd9800d06ca3d03c5643/experiments/two-clocks/followup.md) followed the failed first test. The [range challenge](challenge.md), [additional cases](extension.md) and [refraction check](layers-plan.md) followed the calibration.
+
+**Correction during development.** The first conversion of within-array delays pointed all rays backwards. This left the angle between two rays unchanged, but no common spatial example fitted. The [correction and six signed axis controls](https://github.com/astandrik/whales2human/commit/ec9494c7ec6dab5f4a2ce94c0b78415e2116c6a6) fix that convention. The first outcome table stayed byte-identical. Only corrected bearings enter the reported orientation tests.
 
 ## What we found, including the first failure
 
@@ -30,6 +38,20 @@ The two gap columns are measured intervals at the recorders. The other columns a
 * The strongest rival is a different pulse, reflector or delayed path. An exchange of the two associations on 705 gave no compatible fitted witness for the eight. A solver miss is not proof of impossibility. The large gap ratios in all three cases also fail a single flat surface return condition under the homogeneous assumptions of [T-3971](../../theories/current/echo-spacing.md). Arbitrary multipath and wrong links remain open.
 * A common **spatial** example fits all eight close cases: level 281 m baseline, 868 m receiver depth, c=1,500 m/s and fixed bearing axes per deployment regime. The fits share station geometry, not a reconstructed path between episodes or a fitted absolute clock offset. Plane-wave calibration is an empirical orientation estimate. No depths, species, identities or hearing at the animals are established.
 
+## Checks on the bearings and the split
+
+For the three dates in the close-case table, the held contrasts give the following median absolute errors in milliseconds. Each entry uses a separate fit for each instrument's local frame. Reversing the inferred baseline while keeping the same contrasts is the negative control. These are errors of a plane-wave prediction using 281 m and 1,500 m/s. They do not estimate clock drift, survey error or the error on a single picked pulse.
+
+| Held UTC day | Contrasts | 384 | Reversed | 705 | Reversed |
+|---|---:|---:|---:|---:|---:|
+| 30 Oct | 64 | 5.14 | 161.01 | 7.00 | 161.97 |
+| 31 Oct | 31 | 3.97 | 296.22 | 14.61 | 310.06 |
+| 1 Nov | 32 | 8.57 | 480.63 | 9.27 | 454.78 |
+
+The 570 minutes start on 15 dates in 190 file pairs. The nine calibration dates are 28, 30 and 31 October and 1, 2, 4, 5, 6 and 11 November 2019. For 384 use only other dates on the same side of 5 November, giving five training dates before the change and two afterwards. For 705 use the other eight. The corresponding entries in `fits/main.json` are `cal[0]` and `cal[1]`, with `held`, `error` and `reverse`. The pooled fit checks whether one spatial setup is possible and does not set the held-date bounds.
+
+The original 24 comparisons span 12 recording pairs on 30–31 October and 1, 2, 5 and 11 November. The 20 unmatched slots span 13 recording pairs, seven outside the 12, and add 6 November. They share five dates with the original group. The five D exclusions use two dates, four on 1 November. Removing that date leaves one. Abstentions remain in the starting totals.
+
 ## Use and interpretation
 
 The goal of [the listener guide](../../theories/current/listener-summary.md) is a forecast beyond history and shared conditions. A recorder overlap can hide a click and can also be a poor proxy for what a whale heard. For each proposed pair first label **whether it is physically eligible as a near-coincidence under a specified model**. Keep the actual click in the response history. Do not relabel it as a pause, erase an inconvenient event, or use a retrospective check as a live feature. An open case is not a positive exposure. To use timing as a predictive feature, first fix a decision time, independently validate the paths and split by encounter. Compare against the recipient's prior activity and shared situation.
@@ -44,9 +66,12 @@ From a checkout that includes this directory, with Python 3.12 and assertions en
 D=experiments/two-clocks
 python3 -ISB "$D/quick.py"
 python3 -ISB "$D/quick.py" --angle 15 --late 25
+python3 -ISB "$D/counterexample.py"
 ```
 
 The first command should return 24, 73 and 61 ms for cases 3, 9 and 18 respectively, and abstain on 1 and 24. The second should leave two. This uses [angle summaries](angles.csv) rounded to millidegrees with outward slack. It cannot check how the directions were measured or validate the motion model. [exclusions.csv](exclusions.csv) lists the eight same-order examples at 15° across both panels before requiring the alternate reading. Blank alternate values mean no confirmation.
+
+The last command reconstructs two alternative geometries for each of the eight measured cases using only the first reading. For this post-analysis illustration, try integer source separations from 30 to 799 m, taking the first with 5 cm of slack at the station-spacing and range boundaries. Require arrival at the instant of B's emission for each of the five common-order cases, 14.5 ms after B in the other three, and 30 ms after B in the second configuration for all eight. Those settings were chosen after inspecting the examples to avoid relying on a tie at 15 ms. The checker recomputes both angles, both gaps, the 281 m spacing and all four ranges (10 m to 5 km). It ignores the two columns giving directions to the other station. This illustrates the first failure and does not change the thresholds, counts or exposure decisions.
 
 ## Full replay
 
@@ -66,7 +91,7 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM
 "$P" -IB "$D/recheck_cal.py" "$PWD" "$WORK/data" "$WORK/run"
 ```
 
-Tested with Python 3.12.14, libsndfile 1.2.2 and 11 tests. Expect the final summary, angle and decision tables to match. The optional independent time-domain interpolation should agree on 290 eligibility decisions for 145 sets of four peaks, with 516 angle differences below 10⁻⁸ degrees. The second calibration program independently matches 285 contrasts. All output arrays stay in the external folder. No human decisions are required after accepting the original links. Raw sound, derived private coordinates and intermediate file lists are not included.
+Tested with Python 3.12.14 and libsndfile 1.2.2. Expect 12 tests, including a check that rejects a perturbed counterexample. Expect the final summary, angle and decision tables to match. The optional independent time-domain interpolation should agree on 290 eligibility decisions for 145 sets of four peaks, with 516 angle differences below 10⁻⁸ degrees. The second calibration program independently matches 285 contrasts. All output arrays stay in the external folder. No human decisions are required after accepting the original links. Raw sound, derived private coordinates and intermediate file lists are not included.
 
 For an optional kernel check use the `bin` directory of Lean 4.33.1 at commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. Only Std is required.
 
