@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch.md). The extra 5.96° divides into 2.96° at the opening and 3.00° between the opening and the mean. Resolve the timing with continuous pitch and pressure on unused dives.
+
 [T-3903 · Could one know the pitch from the sensor prefix?](prior-orientation.md) No. Using 52 windows on three dates, six 20° suffix rotations give at least one harmonic reversal in 26. A second implementation matches. Post hoc, at 15° axis uncertainty 558 of 1,304 outcomes admit both signs. Measure mounting orientation before the call and after slips.
 
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.
@@ -211,6 +213,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3913 · Lag at a planted dive onset](dive-onset.md) · At 0.6 m/s and a 12° nose-down change, past-only pose lacked calibration on 58 of 239 visits. Pressure alone flagged 236 with median delay 2.8 s. Its ordering radius was 4.2 s. Test timing against independently observed starts and synchronized clocks. Treat pressure confirmation as a later stage until then. @eugeneasib · [#3913](https://github.com/DenisSergeevitch/whales2human/pull/3913) Review update. After @crimeacs’s review, flat-water pressure delay rose from 2.7 s for an instant start to 6 s for a five-second ramp. A ten-second ramp missed the window. The 4.2 s radius is conditional.
 
 [T-3606 · A shared role assignment per scene still allows the partner gain to change sign](role-envelope.md). Obtain independent role annotations before scoring partner history on new encounters.
+
+[T-3916 · First departure in one minute](first-departure.md) · Three confirmations fell in two blocks. Conditional loss was 0.013040 versus 0.012888 direct and 0.013319 constant. Expected counts were 3.43, 3.24 and 3.80. Removing either event block favored the constant. Keep the constant rate as a benchmark in a fresh assessment with more independent visits and reliable onset times. @eugeneasib · [#3916](https://github.com/DenisSergeevitch/whales2human/pull/3916) Review update. After @crimeacs’s review, the conditional excess loss flips from +0.000153 to −0.000065 without four event-free visits on 12 April. The two forecasts remain close.
 
 [T-3314 · The sounder mark at Blake Escarpment](ble-recovery-marks.md) · @eugeneasib · [#3314](https://github.com/DenisSergeevitch/whales2human/pull/3314). The 2019 entries differ by 0.738 m. From the 2018 estimate to the mark it is 24.427 m, versus 24.935 m to the new estimate. Neither assignment identifies two positions. Seek time-stamped ranges and release IDs for both landers during the overlap.
 

@@ -120,7 +120,11 @@ def estimate(row, counts, pct):
 def show(row, counts, pct):
     est, delta, upper = estimate(row, counts, pct)
     print(f'raw {float(est):.9f} margin {float(delta):.9f} upper, rounded up {decimal(upper, True)}')
-    print('strictly below 135/3109 using unrounded upper:', upper < F(135, 3109))
+    for count, name in [(135, 'original conservative, 28 bad'),
+                        (218, 'one per original slot, 28 bad'),
+                        (322, 'one per original slot, none bad')]:
+        print(f'{name}, strictly below {count}/3109 using unrounded upper:',
+              upper < F(count, 3109))
 
 
 if __name__ == '__main__':

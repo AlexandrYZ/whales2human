@@ -1,5 +1,18 @@
 # Reproduce the findings
 
+[T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch/results.md) ([#3915](https://github.com/DenisSergeevitch/whales2human/pull/3915)), @antonakulov with OpenAI Codex. [Plan](s299r-buzz-opening-pitch/plan.md) and [open question](../theories/current/s299r-buzz-opening-pitch.md). Set CSV to the pinned external [S299R](../SOURCES.md#s299r-regular-search-trains) supplement. Use Python 3.12 or later with the standard library.
+
+```sh
+D=$(mktemp -d)
+python3 -I -B experiments/s299r-buzz-opening-pitch/analyze.py "$CSV" > "$D/analysis.json"
+python3 -I -B experiments/s299r-buzz-opening-pitch/recount.py "$CSV" > "$D/recount.json"
+cmp "$D/analysis.json" "$D/recount.json"
+```
+
+Expect identical output, 834 matched transitions and an extra 5.962° shift split between 2.965° at the opening and 2.998° from opening to mean. Which part dominates is inconclusive.
+
+[T-3914 · Did a clan match restart calling in Chile?](../theories/failed/playback-restarts.md) · [Plan](playback-restarts/plan.md) · [Replay](playback-restarts/README.md). Includes private transcription format, scan verification, a second SQL implementation and exact overlap checks.
+
 [T-3903 · Could one know the pitch from the sensor prefix?](../theories/current/prior-orientation.md) · [Plan](prior-orientation/plan.md) · [Replay](prior-orientation/README.md). Includes a prior-only estimator, paired suffix perturbations, independent dive refits and a geometric sign test.
 
 [T-3901 · Which hunting clicks must be heard?](../theories/current/collision-coverage.md) · [Plan](collision-coverage/plan.md) · [Replay](collision-coverage/README.md). Sharp count bounds, an exact search over delays and a second implementation.
@@ -1729,6 +1742,8 @@ Expect `CLAIM 1 (T-2952 4-ch validation): FAIL` (`18` trusted pairs / `4` dates,
 Run `python3 -IB experiments/turn-clock/score.py "$D"` from the root.
 On S19A expect 274 decisions, 187 usable revisions at click three
 and 101 at click five. Neither could gain on more than two dates.
+
+**T-3916 · First departure in one minute** · @eugeneasib · [#3916](https://github.com/DenisSergeevitch/whales2human/pull/3916) · Three confirmations fell in two blocks. Conditional loss was 0.013040 versus 0.012888 direct and 0.013319 constant. Expected counts were 3.43, 3.24 and 3.80. Removing either event block favored the constant. [Report and replay](first-departure/README.md) · [Plan](first-departure/plan.md) · [Output](first-departure/result.txt). Review update. After @crimeacs’s review, the conditional excess loss flips from +0.000153 to −0.000065 without four event-free visits on 12 April. The two forecasts remain close.
 
 ## T-3048 · At which click does a third number enter?
 
@@ -26605,6 +26620,11 @@ start counts or flags. The historical audit has a different denominator
 and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
 
 ## T-1286 Which tag starts a feeding buzz?
+
+[Absolute forecast](buzz-recipient/README.md) · [#3917](https://github.com/DenisSergeevitch/whales2human/pull/3917) · [Result](../theories/failed/buzz-recipient.md).
+On the same 1,121 windows the partner update lost to own history by
+.004000 nats per recipient. Rebuild from archived times and check with
+the chart keys and explicit rotations.
 
 [Result](../theories/failed/buzz-side.md) · [Plan](buzz-side/plan.md)
 · [Inputs, environment and misses](buzz-side/README.md)

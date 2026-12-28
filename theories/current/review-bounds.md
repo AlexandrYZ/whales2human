@@ -23,8 +23,14 @@ be used to label an individual gap.
 If a single answer can replace the whole panel on up to 5% of
 draws at any slot, the width rises to 3.73 points even after
 redesign. In the [earlier count example](https://github.com/DenisSergeevitch/whales2human/pull/4142)
-this is enough to lose one sufficient guarantee. More than one
-missing start per slot also matters. The [population proof](../../experiments/review-bounds/proof.md)
+this loses the original conservative test at 135. The first
+version overlooked the sharper threshold of 218 when each
+original slot hides at most one start and at most 28 entries
+are wrong or spurious. Under that condition and the 1% planning
+assumption, scaled majority and the optimized score both pass
+at 5% copying. At 10% only the optimized one of these two passes.
+See the [corrected comparison](../../experiments/review-bounds/README.md#corrected-application-at-one-missed-start-per-slot).
+The [population proof](../../experiments/review-bounds/proof.md)
 allows arbitrary variation within the two permitted error ranges.
 
 Before trying this on recordings, can independent coverage put

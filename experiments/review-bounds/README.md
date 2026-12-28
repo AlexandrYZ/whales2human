@@ -65,7 +65,59 @@ on easy examples cannot supply it.
   unscaled majority optimal, even without monotonicity. These
   last two comparisons were added after seeing the first result.
 
-## Why this may matter for alternation
+## Corrected application at one missed start per slot
+
+The [initial plan](plan.md) fixed the 135 and 211 thresholds.
+Our first application missed a tighter result in the very same
+T-4142 study. We keep the original tests below and correct the
+practical comparison here. See the [correction plan](capacity-plan.md)
+and [exact grid certificates](capacity.txt). The score optimization
+and its 29.6% width advantage are unchanged.
+
+If **every original slot** has capacity one, the
+[earlier exact thresholds](https://github.com/weals-theater/whales2human/blob/aa7e4b163b1d850ea28f8ae9bb1b325647287355/experiments/mixed-switches/minimum.txt)
+are **218** occupied slots with at most 28 wrong or spurious entries
+and **322** with none. Here q denotes the fraction of occupied slots,
+distinct from the escape probability in the earlier sampling design.
+There are still 3,109 original slots. A deletion does not change the
+slots to which the omissions are assigned. A measured U strictly
+below 218/3109 or 322/3109, respectively, suffices under the
+[fixed edit assumptions](https://github.com/weals-theater/whales2human/blob/aa7e4b163b1d850ea28f8ae9bb1b325647287355/experiments/mixed-switches/minimum.md).
+This includes both outer slots of each of the 221 fixed blocks.
+
+At the planning value q≤0.01 and with 28 bad entries, **scaled
+majority already passes at zero copying and at 5%**. The refitted
+score still passes at 10%, where scaled majority fails this width
+test. Plain unscaled majority narrowly misses even at zero copying
+(0.01+0.06037635 exceeds 218/3109). The old crossing near 2.69%
+applies only to the more conservative test using 135. The corrected
+crossings below also use the bound for q≤0.01, with the cap fixed
+in advance and k chosen from 1 through 9.
+
+| Score | Largest cap certified here to pass | Smallest cap certified here to fail |
+| --- | ---: | ---: |
+| Nine-vote score frozen at zero copying, updated allowance | 7.897% | 7.898% |
+| Best scaled majority | 9.487% | 9.488% |
+| Optimized count score | 16.395% | 16.396% |
+
+[capacity.py](capacity.py) takes rational bounds from both existing
+checks. For the optimized crossing a [new witness](capacity.json)
+gives a passing score for k=9 and dual lower bounds for every k
+at the next cap. They are checked by the full-count method below.
+The other rows use exact polynomial enclosures and the analytic
+majority bound. Larger caps contain all smaller models. The
+[output](capacity.txt) tests both thresholds at every planned cap.
+Run `python -BI capacity.py` in this directory. Use `--solve` on
+a copy with the versions below to regenerate the extra candidates.
+
+The earlier sufficient comparison dividing the unrestricted
+threshold by three remains conservative when each original slot
+may hide three starts. It does not use a sharp count of occupied
+slots for that case. These are planning guarantees for an assumed
+design. Failing a comparison leaves open whether an observed
+histogram would pass.
+
+## Original conservative comparison
 
 Use the [fixed T-4142 ledger](https://github.com/weals-theater/whales2human/blob/aa7e4b163b1d850ea28f8ae9bb1b325647287355/experiments/mixed-switches/bounds.txt)
 as a size example. With 2,888 starts in 221 fixed blocks there
@@ -97,7 +149,7 @@ for reading. The frozen score is the original nine-vote one with
 its **allowance recalculated**. The comparison uses the smaller
 of the two count thresholds with c=1 and q≤0.01.
 
-| Copy cap | Frozen W | Redesigned W | Best k | Scaled majority W | Redesigned clears threshold |
+| Copy cap | Frozen W | Redesigned W | Best k | Scaled majority W | Clears original 135 cut |
 | ---: | ---: | ---: | ---: | ---: | --- |
 | 0% | 0.02930 | 0.02930 | 9 | 0.04161 | Yes |
 | 1% | 0.03320 | 0.03078 | 9 | 0.04353 | Yes |
@@ -107,7 +159,7 @@ of the two count thresholds with c=1 and q≤0.01.
 | 50% | 0.22441 | 0.13908 | 9 | 0.14716 | No |
 | 100% | 0.41953 | 0.25884 | 1 | 0.25884 | No |
 
-At 5% even redesign fails the sufficiency test as predicted in
+At 5% even redesign fails the original 135 test as predicted in
 the follow-up. Neither the cap nor this mechanism was measured.
 Unknown common errors between draws could defeat all these limits.
 
@@ -153,7 +205,7 @@ programs and synthetic tests. A second Codex agent checked by
 a separate optimization and polynomial root counts. The two
 standard-library verifiers above suffice to check the stated widths.
 
-## Post hoc check of the copying threshold
+## Post hoc check of the original 135 threshold
 
 After the 1% and 5% results, we located the crossing for
 W < 135/3109 − 0.01. This keeps the original planning assumptions,

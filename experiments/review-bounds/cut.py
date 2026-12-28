@@ -60,9 +60,9 @@ def powers(z, rate):
     return a
 
 
-def passes(z, cap):
+def passes(z, cap, limit=LIMIT):
     """Enclose the absolute sign error on both intervals, allowing both cap endpoints."""
-    bound = LIMIT - penalty(len(z)-1, True)*max(map(abs, z))
+    bound = limit - penalty(len(z)-1, True)*max(map(abs, z))
     for rate in (F(0), cap):
         a = powers(z, rate)
         stack = [(F(0), E, -1), (1-E, F(1), 1)]
@@ -81,7 +81,7 @@ def passes(z, cap):
     return True
 
 
-def search(k, cap, upper):
+def search(k, cap, upper, limit=LIMIT):
     """Propose a feasible score or a lower witness. Rationals decide, not the solver."""
     import numpy as np
     from scipy.optimize import linprog
@@ -112,9 +112,9 @@ def search(k, cap, upper):
         atoms = [(u, rate, F(round(float(m[2*i+1]-m[2*i])*S), S))
                  for i, (u, rate) in enumerate(sites)]
         atoms = [row for row in atoms if row[2]]
-        if upper and passes(z, cap):
+        if upper and passes(z, cap, limit):
             return list(map(str, z))
-        if not upper and lower(k, cap, atoms) >= LIMIT:
+        if not upper and lower(k, cap, atoms) >= limit:
             return [list(map(str, row)) for row in atoms]
         for rate in (F(0), cap):
             derivative = [j*float(v) for j, v in enumerate(powers(z, rate)) if j]

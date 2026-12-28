@@ -11,4 +11,6 @@ sign scores in increasing order of YES counts
 illustrative histogram only, 0 to 9 yes counts
 11600 1420 160 15 5 0 2 5 26 100
 raw 0.009629983 margin 0.014651278 upper, rounded up 0.024281262
-strictly below 135/3109 using unrounded upper: True
+original conservative, 28 bad, strictly below 135/3109 using unrounded upper: True
+one per original slot, 28 bad, strictly below 218/3109 using unrounded upper: True
+one per original slot, none bad, strictly below 322/3109 using unrounded upper: True
