@@ -1,0 +1,63 @@
+# T-NNNN · North of Cape Hatteras the density map is low in spring, when recorders hear most sperm whale clicks
+
+**The map.** For the east coast of the United States there is an open [map of the density of sperm whales](https://seamap.env.duke.edu/models/Duke/EC/EC_Sperm_whale_history.html) for each month, made at Duke University (Roberts, Yack and others 2022, version 8.1). It is [part of the Navy's database](https://seamap.env.duke.edu/seamap-models-files/Duke/Reports/AFTT_Marine_Mammal_Density_Models_2022_v1.3.pdf#page=36) from which the effects of its exercises are estimated, with a share for each season. It is drawn mostly from sightings, and its makers write that off the shelf there was little effort outside summer.
+
+**It knows where.** We set it beside eleven recorders of the Scripps Institution at the edge of the shelf ([Cohen and others 2023](https://doi.org/10.3354/meps14396), May 2016 to April 2019). The eight with two whole years or more stand in nearly the same order on the map as by the time in which clicks were heard: rank correlation +.81.
+
+**When, it knows less well.** Within a year the months of the map and of the recorder agree at +.14 on average. The same recorder in its other years gives +.41. By the rule that was public before the count this is **mixed**: to say that the map misses the season, +.14 would have had to be .10 or less.
+
+**What stands out is spring in the north.** At all six recorders from Norfolk Canyon to Georges Bank more was heard in March to May than in the mean of the year, in 12 of 12 years. On the map all six are below their mean in this season. We picked this out of the planned table after the count.
+
+**What one could do.** Do not read the low spring of the map as a quiet season for sperm whales at the edge of the shelf there. Look at the recorders too: [their months are here](../../experiments/maps-when/months.csv). **What does not follow:** how many whales there are, that they arrive in spring, or that a season with few clicks is safe for loud work.
+
+@lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 28 December 2026. One count by a [plan](https://github.com/lemonleks/whales2human/blob/a241811d91/experiments/maps-when/plan.md) that was public before: [output](../../experiments/maps-when/when.txt). Looked at after it: [output](../../experiments/maps-when/spring.txt).
+
+![Months at ten recorders, north to south. At the six northern ones the line of what was heard has its peak in March or April, inside the grey band, while the broken line of the map is low there and rises in June. At Cape Hatteras what was heard is high from May to August and the map a little. At the three southern ones the two lines have little in common, and the years of the recorder differ among themselves.](../../experiments/maps-when/months.svg)
+
+*Heard: share of all pieces of five minutes with 20 clicks or more. On the map: mean density within 10 km. Lines above 3.5 are cut.*
+
+## Season by season
+
+Heard, and on the map in brackets. 1.00 is the mean of the year at that place.
+
+| Recorder | Years | Clicks heard | Winter | **Spring** | Summer | Autumn |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Heezen Canyon | 1 | 13% of the time | 0.84 (0.90) | **1.31 (0.70)** | 0.87 (1.25) | 0.98 (1.15) |
+| Oceanographer Canyon | 1 | 10% | 0.79 (0.87) | **1.65 (0.88)** | 0.71 (1.13) | 0.85 (1.13) |
+| Nantucket Canyon | 2 | 19% | 0.79 (0.86) | **1.22 (0.81)** | 1.03 (1.28) | 0.96 (1.05) |
+| Babylon Canyon | 2 | 10% | 0.48 (0.90) | **1.45 (0.84)** | 1.38 (1.33) | 0.70 (0.93) |
+| Wilmington Canyon | 3 | 9% | 0.83 (0.89) | **1.91 (0.85)** | 0.92 (1.35) | 0.34 (0.91) |
+| Norfolk Canyon | 3 | 10% | 0.66 (0.97) | **2.31 (0.83)** | 0.61 (1.31) | 0.43 (0.89) |
+| Cape Hatteras | 2 | 15% | 0.37 (0.88) | 1.15 (0.93) | 2.07 (1.21) | 0.42 (0.99) |
+| Gulf Stream | 3 | 3% | 1.08 (1.05) | 0.66 (1.20) | 0.97 (1.01) | 1.29 (0.73) |
+| Blake Plateau | 3 | 0.5% | 1.09 (1.02) | 1.04 (1.26) | 1.07 (0.92) | 0.79 (0.80) |
+| Blake Spur | 3 | 1.7% | 0.87 (1.00) | 1.35 (1.32) | 1.41 (0.87) | 0.37 (0.81) |
+
+At Cape Hatteras the map has the right season, summer, but a weaker one. Over all eight places the season that was strongest in the other years of a place has 1.39 times the mean of the year in what was heard, and 0.97 times on the map.
+
+## Is it the map or the recorders?
+
+- **Others heard the spring too.** [Cohen and others 2022](https://doi.org/10.1371/journal.pone.0264988) described it first in the table that we used, and found more old sightings there in spring and summer. [Stanistreet and others 2018](https://doi.org/10.3354/esr00867) had other years, 2011 to 2015: at Georges Bank most in April to June, and "an increase later in the spring at sites further north" of Hatteras. The report of the map calls itself "largely in agreement" with those recorders
+- **At Norfolk Canyon the same recordings were read more than once, and the readings differ.** The laboratory's reports to the Navy of [2018](https://www.cetus.ucsd.edu/docs/reports/MPLTM629-2018.pdf#page=65) and [2019](https://www.cetus.ucsd.edu/docs/reports/MPLTM634-2019.pdf#page=62) have most sperm whale clicks from March to June, with single high weeks in August and October. [Its report of May 2026](https://navymarinespeciesmonitoring.us/application/files/5517/8423/2267/Atlantic_HARP_NFC_Finalv2.pdf#page=66) has most in late summer and autumn, which is nearer to the map. We are looking into the difference. Without Norfolk Canyon the north has 9 of 9 years with more than the mean in spring
+- **The recorders stand rather shallow,** at 450 to 1,100 m. The makers have said that such recorders "may not fully capture the local prevalence" ([Boisseau and others 2024](https://doi.org/10.1016/j.marenvres.2024.106674)). But the map has the same low spring within 50 and 100 km of all six (0.77 to 0.91 of the mean). It does not say that the whales are farther out then
+- **The map's own range.** At Nantucket Canyon it gives 1.3 whales per 100 km² in spring (90% range 1.0 to 1.8) and 2.1 in summer (1.7 to 2.7). At the other five the ranges of spring and summer overlap more
+- **Another model is not sure of the season either.** NOAA's own gave more sperm whales in spring than in summer by the surveys of 2010 to 2013 (4,766 and 3,667), and the other way round by those of 2010 to 2017 (2,536 and 4,073), for the whole coast ([both in Boisseau 2024](https://doi.org/10.1016/j.marenvres.2024.106674))
+- **What we cannot tell apart:** more whales, whales that click more, whales that are nearer, or the same whales in smaller groups. A recorder that hears one whale and one that hears ten write down the same five minutes. We did not measure how the noise of the sea changes with the season
+- **Why the map is low in spring** we do not know. A guess: in its formula density grows with the warmth of the surface above about 17 °C, and in spring the water there is cold. The map's year is not simply late: moved three months earlier it agrees with the northern recorders at +.30 instead of +.02
+
+## The count
+
+| Rank correlation of twelve months, mean | with the map there | with its own other years | with the map's calendar in the other regions |
+| --- | ---: | ---: | ---: |
+| **All, three regions the same** | **+.14** | **+.41** | +.32 |
+| North: Nantucket, Babylon, Wilmington, Norfolk | +.02 | +.61 | +.39 |
+| Middle: Cape Hatteras, Gulf Stream | +.14 | +.57 | +.28 |
+| South: Blake Plateau, Blake Spur | +.25 | +.05 | +.29 |
+
+The cell of the recorder alone gives +.13, 20 km +.16, days with clicks instead of pieces of five minutes +.15. With the three recorders that have one whole year it is +.04, which the rule would call a miss. A map moved by one to eleven months, the same everywhere, gives −.16 to +.09. A second program from the raw files gave the same numbers.
+
+**For users of the same table:** its readme gives the old places of two recorders. Off Cape Hatteras the recorder stood 34 km farther north from May 2017 on, and the one off Jacksonville 46 km farther east and south. [Every deployment with its source](../../experiments/maps-when/places.csv).
+
+## What would settle it
+
+New years of the same recorders, with spring in the north named before. And the makers could let the open months of the recorders weigh the season of the next version, as they have [tested their map of right whales](https://doi.org/10.3354/meps14547) on 492 recorders.

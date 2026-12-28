@@ -2,7 +2,8 @@
 
     python3 when.py months SpermWhale_5minBin.csv     what the recorders heard, month by month -> months.csv. The table: doi.org/10.6076/D1WS32, a copy at zenodo.org/records/10017459
     python3 when.py maps FOLDER                       the maps at the places -> maps.csv. FOLDER: Rasters of EC_Sperm_whale_v8.1.zip, seamap.env.duke.edu/models/Duke/EC. Needs rasterio
-    python3 when.py score                             every number of the page
+    python3 when.py score                             the count of the plan
+    python3 when.py spring                            looked at after the count: spring year by year, the range that the map gives itself, and the map farther out
     python3 when.py made                              made-up recorders whose answer is known, and how often the rule speaks by chance
 
 Needs numpy and pandas"""
@@ -18,7 +19,7 @@ COLUMNS = {"WAT_HZ": "Heezen Canyon", "WAT_OC": "Oceanographer Canyon", "WAT_NC"
            "WAT_BS": "Blake Spur", "JAX": "Jacksonville"}
 CLICKS, PIECES, DAYS = 20, 288, 15  # clicks in a piece of five minutes, pieces of a whole day, whole days of a month
 MOVED = "2017-05-10"  # first whole day at the new place off Cape Hatteras
-RADII = {"cell": 0, "km10": 10, "km20": 20}
+RADII = {"cell": 0, "km10": 10, "km20": 20, "km50": 50, "km100": 100}
 SEASONS = {"winter": (12, 1, 2), "spring": (3, 4, 5), "summer": (6, 7, 8), "autumn": (9, 10, 11)}
 
 
@@ -56,16 +57,19 @@ def maps(folder):
     p = pd.read_csv(HERE / "places.csv").query("counted == 'yes'").groupby("place", sort=False).agg(region=("region", "first"), latitude=("latitude", "mean"), longitude=("longitude", "mean")).reset_index()
     out = []
     for month in range(1, 13):
-        with rasterio.open(next(pathlib.Path(folder).glob(f"*_density_month{month:02d}.img"))) as r:
-            a, back = r.read(1, masked=True), ~r.transform
-            x, y = transform("EPSG:4326", r.crs, p.longitude.tolist(), p.latitude.tolist())
+        read = {}
+        for kind in ("density", "5_percent", "95_percent"):
+            with rasterio.open(next(pathlib.Path(folder).glob(f"*_v8.1_{kind}_month{month:02d}.img"))) as r:
+                read[kind], back, crs = r.read(1, masked=True), ~r.transform, r.crs
+        a = read["density"]
+        x, y = transform("EPSG:4326", crs, p.longitude.tolist(), p.latitude.tolist())
         row, column = np.mgrid[0:a.shape[0], 0:a.shape[1]]
         for i, (u, v) in enumerate(zip(x, y)):
             c, w = back * (u, v)
             far = np.hypot(column + 0.5 - c, row + 0.5 - w) * 5  # km, cells of 5 km
             near = {name: (far == far.min()) if km == 0 else far <= km for name, km in RADII.items()}
-            out.append((p.place[i], p.region[i], month, *(float(a[n].mean()) for n in near.values()), int((near["km10"] & ~np.ma.getmaskarray(a)).sum())))
-    pd.DataFrame(out, columns=["place", "region", "month", *RADII, "cells10"]).round(6).to_csv(HERE / "maps.csv", index=False)
+            out.append((p.place[i], p.region[i], month, *(float(a[n].mean()) for n in near.values()), *(float(read[k][near["km10"]].mean()) for k in ("5_percent", "95_percent")), int((near["km10"] & ~np.ma.getmaskarray(a)).sum())))
+    pd.DataFrame(out, columns=["place", "region", "month", *RADII, "low10", "high10", "cells10"]).round(6).to_csv(HERE / "maps.csv", index=False)
 
 
 def load(index="index", radius="km10", least=2):
@@ -169,6 +173,28 @@ def score():
     show("with the three places that have one whole year", *load(least=1))
 
 
+def spring():
+    heard, density, region = load(least=1)
+    wide = {r: load(radius=r, least=1)[1] for r in ("km50", "km100", "low10", "high10")}
+    mean = lambda x, s: np.mean([x[m - 1] for m in SEASONS[s]])
+    letters = "JFMAMJJASOND"
+    print("SPRING, LOOKED AT AFTER THE COUNT. March to May as a multiple of the year's mean at the place")
+    for p, ys in heard.items():
+        d, h = density[p], np.mean([a / a.mean() for a in ys.values()], 0)
+        top = lambda x: "".join(letters[i] if v == x.max() else "." for i, v in enumerate(x))
+        print(f"   {region[p]:<7}{p:<21} heard, year by year {' '.join(f'{ratios(a)['spring']:.2f}' for a in ys.values()):<15} map {ratios(d)['spring']:.2f}, within 50 km {ratios(wide['km50'][p])['spring']:.2f}, 100 km {ratios(wide['km100'][p])['spring']:.2f}"
+              + f"   month of most: heard {top(h)}, map {top(d)}, month of fewest on the map {top(-d)}")
+    north = [p for p in heard if region[p] == "north"]
+    print(f"   north: {sum(ratios(a)['spring'] > 1 for p in north for a in heard[p].values())} of {sum(len(heard[p]) for p in north)} years with more than the mean heard in spring, {sum(ratios(density[p])['spring'] < 1 for p in north)} of {len(north)} places with less than the mean on the map")
+    some = {p: y for p, y in heard.items() if len(y) > 1}
+    for r in dict.fromkeys(region[p] for p in some):
+        moved = [np.mean([np.mean([rho(a, np.roll(density[p], -s)) for a in some[p].values()]) for p in some if region[p] == r]) for s in range(12)]
+        print(f"   {r:<7}the map earlier by 0 to 11 months, places with two years or more: " + " ".join(f"{x:+.2f}" for x in moved))
+    print("THE RANGE THAT THE MAP GIVES ITSELF: whales per 100 km2 within 10 km, 5% and 95%, means over the cells")
+    for p in north:
+        print(f"   {p:<21} " + "   ".join(f"{s} {mean(density[p], s):.2f} ({mean(wide['low10'][p], s):.2f} to {mean(wide['high10'][p], s):.2f})" for s in SEASONS))
+
+
 def made():
     rng, region = np.random.default_rng(1), dict(zip("abcdefgh", ["north"] * 4 + ["middle"] * 2 + ["south"] * 2))
     n, x = dict(zip("abcdefgh", (2, 2, 3, 3, 2, 3, 3, 3))), 2 * np.pi * np.arange(12) / 12
@@ -199,5 +225,5 @@ def made():
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    todo = {("months", 1): months, ("maps", 1): maps, ("score", 0): score, ("made", 0): made}.get((step, len(rest)))
+    todo = {("months", 1): months, ("maps", 1): maps, ("score", 0): score, ("spring", 0): spring, ("made", 0): made}.get((step, len(rest)))
     todo(*rest) if todo else sys.exit(__doc__)
