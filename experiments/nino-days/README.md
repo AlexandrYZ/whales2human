@@ -1,19 +1,41 @@
 # El Niño and the whales off Hawaii: an open file mended, and a look at other years
 
-28 December 2026, @lemonleks, [#4580](https://github.com/DenisSergeevitch/whales2human/pull/4580). A note on data and method, no finding about whales. [Plan](plan.md), each planned count public before it was made.
+28 December 2026, @lemonleks, [#4580](https://github.com/DenisSergeevitch/whales2human/pull/4580). A note on data and method, no finding about whales. How it was done: [evidence](evidence.md), [plan](plan.md).
 
-[Ziegenhorn and others 2023](https://doi.org/10.1038/s43247-023-01088-7) counted the clicks of eight classes of toothed whales off Hawaii Island and at Manawai (Pearl and Hermes Reef) between 2009 and 2019, and asked what the climate has to do with them. They gave their data and their program to everybody. We wrote the analysis again by the methods of the paper, and all 14 models came out with the variables of the paper and its explained deviance to one decimal place ([control.txt](control.txt)). For whoever uses these data:
+[Ziegenhorn and others 2023](https://doi.org/10.1038/s43247-023-01088-7) counted the clicks of eight classes of toothed whales off Hawaii Island and at Manawai (Pearl and Hermes Reef) between 2009 and 2019, and asked what the climate has to do with them. They gave their data and their program to everybody. We wrote the analysis again by the methods of the paper, and all 14 models came out with the variables of the paper and its explained deviance to one decimal place. For whoever uses these data:
 
 1. **185 of the 3,387 days in the two files have the climate index of another year, and 148 days for which there are no labels stand as days without detections.** [days-mended.csv](days-mended.csv) puts the index right and names these days
-2. **The main counts of the paper stand on the mended file.** Off Hawaii Island El Niño stays in four of its five models, at Manawai the Pacific Decadal Oscillation in all seven
-3. **This count alone does not single out the right years off Hawaii Island.** The El Niño index of other years stays in as many models in 21 of 35 cases. At Manawai the question is open
+2. **The main counts of the paper stand on the mended files.** Of the five models off Hawaii Island that had El Niño four keep it, and one other gets it. At Manawai the Pacific Decadal Oscillation stays in all seven. Weaker variables change, see the table
+3. **But off Hawaii Island this count does not tell the right years from others.** We gave the models the El Niño index of other years. In 21 of 35 tries five or more of the seven models kept it, as many as with the right years. At Manawai the question is open
 4. **An open table of beaked whales met by boats has lost five sightings.** By its authors' index they belong to a neutral time and leave the ratio of El Niño to La Niña as it is
+
+**This does not say that El Niño does nothing,** nor that the paper is wrong. It says that this count cannot show it.
+
+## Use the mended file
+
+[days-mended.csv](days-mended.csv) has one row for each day and place. **For a new analysis take only the days with `hours` above 0,** 1,868 off Hawaii Island and 1,370 at Manawai.
+
+| Column | |
+| --- | --- |
+| `site`, `recorder` | The place, and the number of the recorder's deployment. `dep` is the name in the released file, wrong on 11 days |
+| `date`, `day` | The day in Hawaiian time, and the same as a number of MATLAB |
+| `hours` | Hours of the day with a recording and labels around, 0 to 24, by the [mended hourly table](https://github.com/DenisSergeevitch/whales2human/pull/4540). 0 means leave the day out |
+| `class1`, `class2` | Blainville's beaked whale, Cuvier's or goose-beaked whale |
+| `class3`, `class4` | False killer whale, rough-toothed dolphin |
+| `class5_6`, `class7_8` | Short-finned pilot whale, stenellids (spinner, spotted and striped dolphins) |
+| `class9`, `class10` | Bottlenose dolphin or melon-headed whale in one class, *Kogia* (pygmy and dwarf sperm whales) |
+| `enso`, `pdo`, `npgo` | El Niño–Southern Oscillation (MEI.v2), Pacific Decadal Oscillation, North Pacific Gyre Oscillation. **These we have put right** |
+| `ssht_dep0`, `salt_dep0`, `tempt_dep0` | Height (m), salinity (practical units) and temperature (°C) of the sea surface, as released |
+| `labels` | "none" on the 148 days of four long runs without labels. Our planned fits leave out these and no others, so they have 1,869 days off Hawaii Island: 28 February 2010 has no recording either, `hours` knows it. "ok" does not promise a label on that very day |
+
+The class columns are the authors' own numbers: how many five-minute labels the class has on that day, raised where the recorder rested between pieces, so there are fractions. A piece can have several labels of one class. Above 0 means detected. No detection does not mean no whale. False killer whales have no file of labels for Hawaii 18, 20, 23, 26, 27 and Manawai 8, so their zeros there cannot show absence. Of the 76,746 hours in the table NOAA's archive calls 20 unusable. In the later half of ten recorders the hour after midnight is counted to the day before, and we left that. For whole local days sum the [hourly table](https://github.com/DenisSergeevitch/whales2human/pull/4540).
+
+**If you have used the released files:** off Hawaii Island ENSO is wrong on 105 days and 148 days have no labels, and it is so for every class. At Manawai PDO and NPGO are wrong on 80 days.
 
 ## What was wrong in the files
 
-- **The index of 16 to 31 December.** ENSO is the El Niño–Southern Oscillation, here the index MEI.v2. Each of its values stands for two months, and the files hold it from the 16th to the 15th, so the end of December belongs to the next January. In the file for Hawaii Island it has the January before: 16 December 2010, in the strongest La Niña of these years, has +0.93 instead of −1.83. It is so in all seven Decembers, 105 days. At Manawai ENSO is right, but the Pacific Decadal Oscillation (PDO) and the NPGO index are those of the December after, 80 days. The right values are in the same release, in `allClimate.mat`, and all other days agree with it to the sixth decimal ([mend.py](mend.py), [mend.txt](mend.txt))
+- **The index of 16 to 31 December.** Each value of ENSO stands for two months, and the files hold it from the 16th to the 15th, so the end of December belongs to the next January. In the file for Hawaii Island it has the January before: 16 December 2010, in the strongest La Niña of these years, has +0.93 instead of −1.83. It is so in all seven Decembers. At Manawai ENSO is right, but PDO and NPGO are those of the December after, in all five. The right values are in the same release, in `allClimate.mat`, and all other days agree with it to the sixth decimal ([mend.txt](mend.txt))
 - **The days without labels.** At the end of four recorders off Hawaii Island there are 34, 43, 24 and 47 days without a label of any class, not even of noise ([days.csv](days.csv)). The [sister paper](https://doi.org/10.1002/ece3.9688) shades them as "No effort". 141 of the 148 have an ENSO index above 0
-- **Smaller:** on 28 February 2010 nothing was recorded. From 24 March to 3 April 2014 the file says recorder 16, and the counts are those of 17. In the later half of ten recorders the hour after midnight stands in the day before. With all of this put right, ENSO stays in the same four of five models off Hawaii Island and PDO in all seven at Manawai ([local.txt](local.txt)). The planned fits keep the names and days of the files
 
 ## What stays and what changes in the models
 
@@ -38,84 +60,47 @@ SSH, SSS and SST are the height, the salinity and the temperature of the sea sur
 | Cuvier's or goose-beaked whale | ENSO, PDO, SSH (12.1%) | PDO, SSH, SST (10.3%) |
 | *Kogia* | PDO, SSH (5.8%) | PDO, SSH (7.1%) |
 
-\* Before it compares models the program drops a variable if the others can stand in for it to more than 0.6 (concurvity). ENSO reaches 0.611 here. With a limit of 0.62, tried afterwards, it stays, alone, with 12.8%.
+\* The program drops a variable before it compares models if the others can stand in for it (concurvity above 0.6). ENSO reaches 0.611 here. With a limit of 0.62, tried afterwards, it stays.
 
-**The height of the sea changes most:** nine models have it as published, five on the mended files. But the choice among weak variables is not steady. With 148 other days left out at random, all five models off Hawaii Island keep ENSO in only 126 of 200 draws ([draws.txt](draws.txt)).
-
-**Differences from the printed tables:** the model of Blainville's beaked whale at Manawai averages 15 days, the paper has 16. For pilot whales there our p-values of PDO and SST stand the other way round. ENSO for rough-toothed dolphins off Hawaii Island has 2.67 effective degrees of freedom, printed is 2.63. The released program still has NPGO at the start, the paper leaves it out, and so did we.
+**Blainville's beaked whale off Hawaii Island and the goose-beaked whale at Manawai lose El Niño,** the bottlenose and melon-headed class gets it. **The height of the sea changes most:** nine models have it as published, five on the mended files. But the choice among weak variables is not steady: with 148 other days left out at random, all five models off Hawaii Island keep ENSO in only 126 of 200 draws.
 
 ## Other years
 
-The index moves slowly, and none of the 18 recorders off Hawaii Island spans both −1 and +1. So 18 recorders, each with its own place, depth and hearing, stand against a curve that goes up and down a few times in ten years. Would another such curve do as well? We gave each day the index of the same date some years earlier or later, from NOAA's series, and changed nothing else ([other-years.csv](other-years.csv), [other-years.txt](other-years.txt)).
+The index moves slowly, and none of the 18 recorders off Hawaii Island spans both −1 and +1. So 18 recorders, each with its own place, depth and hearing, stand against a curve that goes up and down a few times in ten years. Would another such curve do as well? We gave each day the index of the same date some years earlier or later and changed nothing else.
 
-| | The right years | Other years that do as well |
+| | The right years | Other years that do as well or better |
 | --- | --- | ---: |
-| **ENSO off Hawaii Island, as planned:** models of seven that keep it | 5 with the values of the release | 21 of 35 |
-| | 4 with NOAA's values of today | 30 of 35 |
+| **ENSO off Hawaii Island:** models of seven that keep it, NOAA's series of today for all years | 4 | 30 of 35 |
+| The number we had set before, from the mended release | 5 | 21 of 35 |
 | Improvement of the fit, AICc, all seven models | 62 | 12 of 35 |
-| **PDO at Manawai, as planned:** models of seven that keep it | 7 | 7 of 67 |
+| **PDO at Manawai:** models of seven that keep it | 7 | 7 of 67 |
 | Improvement of the fit, AICc, all seven models | 115 | 3 of 67 |
 
-We had set before: at most 5% of the other years with as many models speaks for the climate, 20% or more does not, between them it is open. So **off Hawaii Island this count does not speak for El Niño (60%), and at Manawai it is open (10%).**
+We had set before: at most 5% of the other years with as many models speaks for the climate, 20% or more does not, between them it is open. So **off Hawaii Island this count is no evidence for El Niño, not even against the higher number of five (60%), and none against it. At Manawai it is open (10%).** Other ways to look, tried afterwards, are [on the page with the evidence](evidence.md#other-ways-to-look). Some are kinder to the right years, and none decides it.
 
-Other ways to look, tried afterwards:
+**At Manawai** the recorder was moved between 2012 and 2014, by about 10 km and to some 200 m deeper, while PDO rose from −1.2 to +0.8 on average. In a separate look, with days averaged within each recorder only, none of the 67 other years improves the fit as much as the right ones. Once each place has a level of its own, 13 of 67 do. But such a level takes away the move and also any true change between the two times, so these data cannot tell them apart. The authors name this possibility for pilot whales and stenellids. Recordings at the newer place in a lasting negative PDO could tell.
 
-| | The right years | Other years that do as well |
-| --- | --- | ---: |
-| ENSO off Hawaii Island, PDO left out. In the right years the two go together (0.58) | 6 models | 4 of 35 |
-| ENSO off Hawaii Island, all five variables, separate blocks \*\* | AICc 48 | 7 of 35 |
-| PDO at Manawai, ENSO left out | 6 models | 23 of 67 |
-| PDO at Manawai, all five variables, separate blocks \*\* | AICc 128 | 0 of 67 |
-| and with a level of its own for each of the two places of Manawai | AICc 38 | 13 of 67 |
+**For your own model** of a slow index and a few recorders this is a cheap look:
 
-\*\* The paper averages some days of two recorders together. Here each block of days lies within one recorder and has no gap, with the lengths of the paper. Counts are summed, with the number of days as an offset, no variable is screened out, and the model with all five variables is compared with the one without the index.
-
-**At Manawai** the recorder was moved between 2012 and 2014, by about 10 km and to some 200 m deeper, while PDO went from −1.2 to +0.8 on average. The authors name this possibility for pilot whales and stenellids. A level for each place takes away the move and also any true change between the two times, and these data cannot tell them apart. Recordings at the newer place in a lasting negative PDO could.
-
-**This does not say that the climate does nothing,** nor that any slow curve fits as well. The other years overlap one another, so the shares are no p-values ([why](https://doi.org/10.1371/journal.pbio.3002758)). An agent with a program of its own refitted all 102 series and found the same numbers.
-
-**For your own model** of a slow index and a few recorders this is a cheap look: give the days the index of other years, refit, count how many do as well.
+1. Move the index by whole years, so that it keeps its seasons. We took 30 to 2 years back and 2 to 7 on for ENSO, as far as the series goes, and left out one year because it is close to the right one
+2. Take the right years from the same version of the index as the wrong ones
+3. Go through your whole choice of variables each time, and note one number that you have named before, for instance how much the index improves the fit
+4. Count how many wrong years do as well or better. They overlap one another, so this share is no p-value ([why](https://doi.org/10.1371/journal.pbio.3002758)). If many do, your number does not tell the right years from others
 
 ## The boats
 
-[Barrios, Baird and Kratofil 2024](https://doi.org/10.3354/meps14742) met both beaked whales off Hawaii Island about twice as often in El Niño as in La Niña, and note a contrast with the study by sound. We put both on one measure ([boats.py](boats.py), [boats.txt](boats.txt)), not planned. The recorder here is the [mended hourly table](https://github.com/DenisSergeevitch/whales2human/pull/4540), 2008 to 2019, with more deployments than the climate study: 24 for Blainville's beaked whale and 23 for the goose-beaked whale, because deployment 3 has no labels of it. In brackets a rough 95% range, from leaving out one field period or one deployment at a time.
+[Barrios, Baird and Kratofil 2024](https://doi.org/10.3354/meps14742) met both beaked whales off Hawaii Island about twice as often in El Niño as in La Niña, and note a contrast with the study by sound. We compared the two by their ratios, not planned, though they measure different things: sightings in an hour of search, and the share of recorded hours with a detection. In brackets a rough 95% range.
 
 | El Niño over La Niña | Goose-beaked whale | Blainville's beaked whale |
 | --- | --- | --- |
 | Boats, sightings per hour | 2.2 (1.1 to 4.4) | 2.1 (1.2 to 3.7) |
-| Recorder, share of hours with a click | 1.4 (0.2 to 8.5) | 0.7 (0.3 to 1.5) |
+| Recorder, share of hours with a detection | 1.4 (0.2 to 8.5) | 0.7 (0.3 to 1.5) |
 | Recorder without deployment 10, the winter of 2010 to 2011 | 3.3 (1.4 to 7.8) | 0.9 (0.4 to 2.0) |
 
-- **The recorder's numbers are too uncertain to tell whether the two agree.** The curve of the paper for goose-beaked whales is lowest near −0.5 and rises to both sides, as the authors say. Its La Niña end is one winter at one recorder, 165 of the 166 days below −1.5. And the recorder hears only some 2 km around one point
-- **Five sightings are lost in the open table of the boats,** three of goose-beaked and two of Blainville's beaked whales, of November and December 2004. They have the month 12 in the list of sightings, and the 91 hours of effort of these weeks have the month 11, so the join gives that period none. By the authors' index it was a neutral time, so the ratios above do not change. Their test over all three phases does: p goes from 0.094 to 0.072 for goose-beaked whales (0.090 in the paper) and from 0.042 to 0.028 for Blainville's
-- **Other years for the boats:** NOAA's index of today makes that period an El Niño. With it and the five back the test gives p = 0.023 and 0.069, and is as strong in 1 of 25 other years for goose-beaked whales and in none for Blainville's. Without the five, in 4 and 3
+**The recorder's numbers are too uncertain to tell whether the two agree.** The curve of the paper for goose-beaked whales is lowest near −0.5 and rises to both sides, as the authors say. Its La Niña end is one winter at one recorder, 165 of the 166 days below −1.5. And the recorder hears only some 2 km around one point.
 
-## Use it
+**Five sightings are lost in the open table of the boats,** three of goose-beaked and two of Blainville's beaked whales, of November and December 2004. They have the month 12 in the list of sightings, and the 91 hours of effort of these weeks have the month 11, so the join gives that period none. The authors' own test over the three phases, done again from the released table, changes with them from p = 0.094 (0.090 in the paper) to 0.072 and from 0.042 to 0.028 ([more](evidence.md#the-boats)).
 
-[days-mended.csv](days-mended.csv) has the columns of the two released files and before them:
+## Cite
 
-| Column | |
-| --- | --- |
-| `site`, `dep`, `recorder` | The place, the name in the file, and the right number of the recorder |
-| `date`, `day` | Hawaiian time |
-| `hours` | How many hours of the day had a recording with labels around, by the [hourly table](https://github.com/DenisSergeevitch/whales2human/pull/4540). **Take only days with more than 0.** The archive of NOAA calls 20 of all these hours unusable |
-| `labels` | "none" for the 148 days. This is what the planned counts leave out |
-
-The numbers of detections are the authors' own. No detection does not mean no whale.
-
-```sh
-# HOURS: hawaii-hours.csv.gz of T-4540. DAILY: the folder with the release, meiv2.data and pdo.txt. inputs.sha256 has what we used
-python3 days.py HOURS DAILY && python3 mend.py HOURS DAILY
-for how in control without recorders mended; do Rscript run.R $how DAILY > $how.txt; done
-Rscript run.R draws DAILY 1 200 > draws.txt
-Rscript run.R local DAILY HOURS > local.txt
-(echo how,site,index,years_moved,models_that_keep_it,aicc_saved,by_class
- for how in planned alone worth; do Rscript run.R years DAILY Hawaii -30 7 $how; Rscript run.R years DAILY Manawai -60 9 $how; done
- Rscript run.R years DAILY Manawai -60 9 places) > other-years.csv
-python3 tell.py > other-years.txt
-python3 boats.py HOURS DAILY > boats.txt
-```
-
-R 4.6 with mgcv 1.9-4 and MuMIn 1.48, Python 3.12 with NumPy, pandas and SciPy. All of it takes one to two hours on one core.
-
-**Data:** Ziegenhorn and others (2023), [10.5061/dryad.3n5tb2rq4](https://doi.org/10.5061/dryad.3n5tb2rq4), CC0, their [program](https://doi.org/10.5281/zenodo.10011944), MIT, and the labels, Ziegenhorn (2022), [10.5061/dryad.8pk0p2npb](https://doi.org/10.5061/dryad.8pk0p2npb), CC0, through [this version](https://github.com/lemonleks/whales2human/blob/c1be39034356217441a6cf04e44af38fe3af587b/experiments/false-silence/hawaii-hours.csv.gz) of the mended hourly table. The boats: [enso_beaked](https://github.com/dannybarrios/enso_beaked), no licence, so only our numbers from it are here. The indices: [MEI.v2](https://psl.noaa.gov/enso/mei/data/meiv2.data) and [PDO](https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.pdo.dat) of NOAA, taken on 28 December 2026. Nobody outside has been told yet. If you find a mistake, please open an issue or write to @lemonleks here.
+**Data:** Ziegenhorn and others (2023), [10.5061/dryad.3n5tb2rq4](https://doi.org/10.5061/dryad.3n5tb2rq4), CC0, their [program](https://doi.org/10.5281/zenodo.10011944), MIT, and the labels, Ziegenhorn (2022), [10.5061/dryad.8pk0p2npb](https://doi.org/10.5061/dryad.8pk0p2npb), CC0. The boats: [enso_beaked](https://github.com/dannybarrios/enso_beaked), no licence, so only our numbers from it are here. The indices are NOAA's [MEI.v2](https://psl.noaa.gov/enso/mei/) and [PDO](https://www.ncei.noaa.gov/access/monitoring/pdo/). For the mending this page at the commit that you used. It is ours and not the authors': none of them has been told yet, letters to both teams are written. If you find a mistake, please open an issue or write to @lemonleks here.
