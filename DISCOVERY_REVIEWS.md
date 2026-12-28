@@ -75,6 +75,8 @@
 
 2026-12-27 · @loglapa · [#3622](https://github.com/DenisSergeevitch/whales2human/pull/3622) · No discovery changed. T-3622 · [Spacing of intervening clicks](theories/failed/paired-gapbalance.md) lost to counting starts on reused dates. No progress check changed.
 
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4517](https://github.com/DenisSergeevitch/whales2human/pull/4517) · No discovery changed. T-4517 · [Encounter guide audit](tools/registry-audit.md) · 76 views vs 71 documented, 27 S06 vs 22. Five additions in #3176 reused existing dates. All 17 groups retained their state. Documentation and test correction only. Date grouping does not establish independence. No progress check changed.
+
 2026-12-27 · @loglapa · [#3636](https://github.com/DenisSergeevitch/whales2human/pull/3636) · No discovery changed. T-3636 · [Intervening call boundaries](theories/failed/paired-rowreset.md) lost to counting starts on reused dates. No progress check changed.
 
 2026-12-27 · @loglapa · [#3607](https://github.com/DenisSergeevitch/whales2human/pull/3607) · No discovery changed. T-3607 · [Clicks between calls](theories/failed/paired-clickload.md) lost to counting starts on reused dates. No progress check changed.
