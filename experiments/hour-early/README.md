@@ -29,10 +29,21 @@ The first four pages carry a dated note.
 
 ## Open
 
-- **T-2821.** How often is a second tagged whale going down while the wearer goes down and calls, near start or not? Without that number, 8 of 11 may only say that whales of one day dive together.
+- **T-2821.** How often is the second tagged whale going down beside the wearer's other codas on the way down? Without that number, 8 of 11 may only say that whales of one day dive together. The rule stands [below](#the-usual-share).
 - **Two programs did not run yet:** `experiments/identity_coda_turn_check.py` (time of day of matched moments) and the share of dives by hour in `experiments/dive_depth.py`.
 - **Why they wait.** All three programs print what tagged whales do beside codas. We count that question ourselves once, in [#4413](https://github.com/DenisSergeevitch/whales2human/pull/4413), and look at nothing else of the kind before. They follow here right after it.
 - [T-2824](../one-date-out/plan.md) cuts the calls of a day into conversations on this clock. On 19 and 31 March 2015 a conversation that two tags recorded counts as two there. That gives other random draws, and we did not repeat its hundreds of runs.
+
+## The usual share
+
+*Fixed on 28 December 2026, before it is counted.* The 11 near starts whose second whale we know lie in only four ways down of three whales, 090a, 091a and 100b. So no test can come of it. We only put the usual share beside the 8 of 11.
+
+- **Codas:** those of T-2821, with its wearers, stretches and stages of the dive. Near start: another whale begins less than 0.15 s before or after.
+- **Usual share:** the wearer's other codas on the way down, those without another start within 1 s. At how many of them was the second tagged whale going down too? Each of the three wearers counts as often as it has near starts.
+- **The same by time:** all seconds of the ways down of these three wearers, codas or not.
+- **Clock:** `TagOnTime` with the hour added. Moments without a stage of the second whale are left out.
+
+[beside.py](beside.py) prints both. So far it ran only with the second clock moved by 10 minutes to 2 hours (`try`).
 
 ## Use it
 
