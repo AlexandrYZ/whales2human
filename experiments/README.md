@@ -66955,3 +66955,15 @@ python3 -I experiments/s299r-buzz-click-level-vs-depth/check.py --data-dir "$D" 
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.3829`, `p_day = 0.00195`), and `CHECK_PASS max_diff=1.110e-16`.
 
+### T-4077 · Within-coda click IPI dispersion (CV) vs. coda duration in single-wearer S19A cells
+
+[Result](../theories/failed/s19a-coda-ipi-cv-vs-duration.md) · [plan](s19a-coda-ipi-cv-vs-duration/plan.md) · [scorer](s19a-coda-ipi-cv-vs-duration/score.py) · [independent stdlib check](s19a-coda-ipi-cv-vs-duration/check.py). Reuses pinned `S19A.csv` and `DominicaCodas.csv` (`utf-8-sig`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s19a-coda-ipi-cv-vs-duration/score.py --self-test
+python3 -I experiments/s19a-coda-ipi-cv-vs-duration/score.py --data-dir "$D" --json-out "$D/t4077.json"
+python3 -I experiments/s19a-coda-ipi-cv-vs-duration/check.py --data-dir "$D" --score-json "$D/t4077.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0708`, `p_day = 0.26294`), and `CHECK_PASS max_diff=1.388e-17`.
+
