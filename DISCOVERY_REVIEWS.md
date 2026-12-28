@@ -7471,3 +7471,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @ormeilu · [#4334](https://github.com/DenisSergeevitch/whales2human/pull/4334) · No discovery changed. The [T-929 audit](experiments/pause-budget/README.md) bounds redistribution on reused risk sets. It cannot establish that a particular whale waited or left. No progress check changed.
 2026-12-28 · @ormeilu · [#4335](https://github.com/DenisSergeevitch/whales2human/pull/4335) · No discovery changed. The [T-138 audit](theories/current/gap-deadline.md) rules out one fixed wait on reused marks. The choice of clock stays unresolved under both readings of line 3514. No listener check or progress change.
 
+2026-12-28 · @ormeilu · [#4338](https://github.com/DenisSergeevitch/whales2human/pull/4338) · No discovery changed. [The C3100 correction](theories/current/coda-in-progress.md#did-the-only-apparent-stop-differ-from-an-ordinary-ending) separates onset spacing from the largest gap difference. The waiting score and conditional limit in #3324 are unchanged. No new listener evidence.
+
