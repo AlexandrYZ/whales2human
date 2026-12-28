@@ -135,7 +135,7 @@ What the program says of a moment, the point of the dive, its age and the silenc
 - **Said more carefully:** that the tag recorded a call and not that the whale heard it, that both questions are partly seen, where stand-ins come from, what the test with exchanged data shows, one coda on two tags, and the empty field of 133b.
 - **T-4430** is named and gets a line without a vote.
 
-**28 December 2026, 08:34 UTC,** after we had [counted T-4430 again](https://github.com/DenisSergeevitch/whales2human/pull/4430#pullrequestreview-6527750582), which uses our rule 5 off Norway.
+**28 December 2026, 08:31 UTC** (this line first said 08:34), after we had [counted T-4430 again](https://github.com/DenisSergeevitch/whales2human/pull/4430#pullrequestreview-6527750582), which uses our rule 5 off Norway.
 
 - **A word now needs both ways of counting (rules 6 to 8),** here and in the Azores. Off Norway the lean named above shows clearly. We took 4,669 quiet minutes of the Norwegian tags as if each were a call. What followed was .036 less than one moment from every cycle foretells (from .069 to .006 less), and .001 less than every minute alike foretells. Off Dominica it is .018 and .001 ([output](states.txt)). So the first way foretells a little too much sinking. That makes "less" and "unlikely" come too easily and "more" too seldom.
 - **This can take a word away and never give one.** Whatever one moment from every cycle says is printed as before, and all numbers published before are the same. In the rehearsal "more" comes as often as it did: in 3% and 2% of the studies with nothing there, in 80% and 84% if every second whale leaves. "Less" comes in 1% and 2% instead of 2% and 3% ([output](rehearse.txt)).

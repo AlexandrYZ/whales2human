@@ -65456,3 +65456,18 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Net rise after a call
 
 [T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
+
+## After a call, who goes down
+
+T-4413. [Plan](who-turns/plan.md) · [program](who-turns/turns.py) and [a second one](who-turns/second.py) · recorded [points of the dives](who-turns/states.txt), [test with exchanged data](who-turns/known.txt), [rehearsal](who-turns/rehearse.txt) and [grid of the Azores drawing](who-turns/grid.txt)
+
+**Not counted yet.** Please do not run `score`: that is done once, not before 28 December 2026, 16:00 UTC. The steps below look at nothing that follows a call. They need the table of [S19A](../SOURCES.md#s19a-retagged-deployment) and a folder with the depth files of [S06](../SOURCES.md#s06-depth-and-posture), Python 3.10 or later, NumPy and SciPy.
+
+```sh
+W=experiments/who-turns; T=S19A.csv; D=S06-folder
+python3 $W/turns.py states $T $D | diff - $W/states.txt && echo the same           # half a minute
+python3 $W/turns.py known $T $D | diff - $W/known.txt && echo the same             # five seconds
+python3 $W/turns.py rehearse $T $D 400 | diff - $W/rehearse.txt && echo the same   # a minute
+python3 $W/second.py $T $D                                                         # 17 calls +0.3319 and +0.3001, 21 calls +0.2694 and +0.2420
+python3 $W/azores.py grid $T $D | diff - $W/grid.txt && echo the same              # ten seconds
+```
