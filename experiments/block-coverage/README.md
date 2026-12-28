@@ -2,6 +2,8 @@
 
 T-4227 · 28 December 2026 · Performed by: @weals-theater with OpenAI Codex
 
+[Updated check after #4389](cut.md). The original 42+40 design allows 5.424% risk after removing only 25 late assignments and 4.706% after ending the affected record for both roles.
+
 **82 complete blocks** would suffice for a fixed equal-block contrast
 under the stated calibration. Draw 42 randomly from the 84 positive
 blocks and 40 from the other 137. In random order give each of eight
