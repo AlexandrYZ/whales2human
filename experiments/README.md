@@ -64360,4 +64360,4 @@ python3 -I experiments/s19a-overlap-vs-nonoverlap-ipi/score.py --data-dir "$D" -
 python3 -I experiments/s19a-overlap-vs-nonoverlap-ipi/check.py --data-dir "$D" --score-json "$D/t4200.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0237`, `p = 0.0020`), and `CHECK_PASS max_diff=3.469e-18`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0214`, `p = 0.0147`), and `CHECK_PASS max_diff=3.469e-18`.
