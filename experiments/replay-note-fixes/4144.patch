@@ -1,8 +1,0 @@
---- a/experiments/README.md
-+++ b/experiments/README.md
-@@ -64360,4 +64360,4 @@
- python3 -I experiments/s19a-overlap-vs-nonoverlap-nclicks/check.py --data-dir "$D" --score-json "$D/t4144.json"
- ```
- 
--Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1269`, `p = 0.6207`), and `CHECK_PASS max_diff=0.000e+00`.
-+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 12/1291/0.2779/0.2593, G1 12/1266/0.2266/0.3322, G2 12/975/0.2694/0.2755, G3 10/622/0.2195/0.5313, G4 10/622/0.2195/0.5231. Investigate any mismatch before interpreting the verdict.

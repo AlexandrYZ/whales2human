@@ -13,7 +13,7 @@ from check_replays import guide_errors
 guide = Path("experiments/README.md")
 with (HERE / "heads.csv").open(encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
-assert len(rows) == len({row["number"] for row in rows}) == 25
+assert len(rows) == len({row["number"] for row in rows}) == 11
 for row in rows:
     number, sha = row["number"], row["head"]
     original = subprocess.check_output(["git", "show", f"{sha}:{guide}"])
@@ -42,4 +42,4 @@ for row in rows:
     assert new <= old and old - new == {
         "Unfenced or missing command: " + script for script in scripts
     }, (number, old - new, new - old)
-print("25 patches, 75 commands unchanged, 50 guide errors removed, 0 added")
+print("11 patches, 33 commands unchanged, 22 guide errors removed, 0 added")

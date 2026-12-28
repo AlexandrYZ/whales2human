@@ -1,57 +1,62 @@
-"""Read pinned Git objects and apply each patch in an empty directory."""
+"""Compare pinned documents. No code from the target branches is executed."""
+import csv
 from pathlib import Path
 import re
 import subprocess
 import tempfile
 
-folder = Path(__file__).resolve().parent
-notes = (folder / "README.md").read_text(encoding="utf-8")
-rows = re.findall(r"^.*?\[#(\d+)\].*?`([a-f0-9]{40})`.*$", notes, re.M)
-assert len(rows) == len(set(rows)) == 41
-crossings = []
-checked = 0
+HERE = Path(__file__).resolve().parent
+GUIDE = "experiments/README.md"
 
 
 def read(sha, path):
-    return subprocess.check_output(["git", "show", sha + ":" + path]).decode()
+    return subprocess.check_output(["git", "show", f"{sha}:{path}"]).decode()
 
 
-for number, sha in rows:
-    patch = (folder / (number + ".patch")).read_bytes()
-    paths = re.findall(r"^--- a/(.+)$", patch.decode(), re.M)
-    with tempfile.TemporaryDirectory() as work:
-        for path in paths:
-            assert path.endswith(".md") and ".." not in path and not path.startswith("/")
-            f = Path(work) / path
-            f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_text(read(sha, path), encoding="utf-8")
-        for options in (["--check"], []):
-            subprocess.run(["git", "apply", *options, "-"], cwd=work, input=patch, check=True)
-        if number == "741":
-            for path in paths:
-                lines = [l for l in patch.decode().splitlines() if l.startswith("+") and not l.startswith("+++")]
-                assert lines
-                for new in lines:
-                    for oid, dest in re.findall(r"/blob/([a-f0-9]{40})/(theories/[^)]+)", new):
-                        assert read(oid, dest)
-            continue
-        doc = (Path(work) / "experiments/README.md").read_text(encoding="utf-8")
-        line = next(l for l in notes.splitlines() if l.startswith("[#"+number+"]"))
-        page, start = re.search(r"/(theories/[^#]+)#L(\d+)", line).groups()
-        table = read(sha, page).splitlines()
-        source = next(l for l in patch.decode().splitlines() if l.startswith("-Expect "))
-        new = next(l for l in patch.decode().splitlines() if l.startswith("+Expect "))[1:]
-        assert new in doc and source.split(" (`P1")[0][1:] in new
-        for offset, label in enumerate(("P1", "G1", "G2", "G3", "G4")):
-            row = table[int(start)-1+offset].split("|")
-            values = [x.strip(" `") for x in row[2:6]]
-            assert label in row[1] and label+" "+"/".join(values) in new
-            if not offset:
-                old = re.search(r"`P1` `([^\x60]+)`, `p = ([\d.]+)", source).groups()
-                assert list(old) != values[2:]
-                assert ", ".join(old) in line and ", ".join(values[2:]) in line
-                if (float(old[1]) < .01) != (float(values[3]) < .01):
-                    crossings.append(number)
-            checked += 1
-assert checked == 200 and len(crossings) == 6
-print(len(rows), "patches,", checked, "rows, p threshold crossings:", *crossings)
+def estimate(text):
+    match = re.search(r"`P1` `([^`]+)`, `p = ([0-9.]+)", text)
+    assert match, text
+    return match.groups()
+
+
+with (HERE / "resolved.csv").open(encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+assert len(rows) == len({r["number"] for r in rows}) == 54
+crossings = set()
+blocks = 0
+for row in rows:
+    number, old, new, page = row.values()
+    before = read(old, GUIDE).splitlines()
+    after = read(new, GUIDE).splitlines()
+    if page:
+        earlier = estimate(before[-1])
+        current = estimate(after[-1])
+        assert earlier != current, number
+        for sha in (old, new):
+            line = next(x for x in read(sha, page).splitlines() if x.startswith("| **`P1`**"))
+            assert tuple(x.strip(" `") for x in line.split("|")[4:6]) == current, number
+        if (float(earlier[1]) < .01) != (float(current[1]) < .01):
+            crossings.add(number)
+    else:
+        assert before[-5].startswith(f"### T-{number} ")
+        assert all(x.startswith("python3 -I experiments/") for x in before[-3:])
+        assert after[-7:-2] == ["```bash", *before[-3:], "```"], number
+        blocks += 1
+assert blocks == 14
+assert crossings == {"4112", "4133", "4134", "4143", "4195", "4200"}
+print("40 corrected P1 pairs, 6 historical crossings, 14 restored shell blocks")
+
+sha = "be9fa92824cc11422ea003a04762ef2ba9f6d5d9"
+source = "theories/failed/pace-separation.md"
+target = "theories/failed/return-length.md"
+oid = "12fd7b04d732970d3a446376a7b28d9200ff64b2"
+assert read(oid, target)
+assert not subprocess.check_output(["git", "ls-tree", sha, target])
+with tempfile.TemporaryDirectory() as work:
+    file = Path(work) / source
+    file.parent.mkdir(parents=True)
+    file.write_text(read(sha, source), encoding="utf-8")
+    for flags in (["--check"], []):
+        subprocess.run(["git", "apply", *flags, HERE / "741.patch"], cwd=work, check=True)
+    assert f"/blob/{oid}/{target}" in file.read_text(encoding="utf-8")
+print("One link patch verified")

@@ -67136,6 +67136,7 @@ python3 -I experiments/replay-note-fixes/check.py
 python3 -I experiments/replay-note-fixes/fences/check.py
 ```
 
-Expect 41 patches and 200 rows from the first check. The second checks
-25 further patches, 75 unchanged commands and 50 removed guide errors.
+Expect 40 corrected P1 pairs, six historical threshold crossings,
+14 restored shell blocks and one link patch. The second check verifies
+11 further patches, 33 unchanged commands and 22 removed guide errors.
 Both checks concern documentation only.

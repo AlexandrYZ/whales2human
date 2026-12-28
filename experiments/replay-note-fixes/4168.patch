@@ -1,8 +1,0 @@
---- a/experiments/README.md
-+++ b/experiments/README.md
-@@ -64360,4 +64360,4 @@
- python3 -I experiments/s19a-same-vs-cross-caller-duration-lag1/check.py --data-dir "$D" --score-json "$D/t4168.json"
- ```
- 
--Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3459`, `p = 0.0006`), and `CHECK_PASS max_diff=5.551e-17`.
-+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 14/1989/0.3842/0.0014, G1 3/386/0.0426/0.7460, G2 14/1455/0.3791/0.0009, G3 9/668/0.3629/0.0173, G4 14/1930/0.3564/0.0047. Investigate any mismatch before interpreting the verdict.

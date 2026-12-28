@@ -1,8 +1,0 @@
---- a/experiments/README.md
-+++ b/experiments/README.md
-@@ -64360,4 +64360,4 @@
- python3 -I experiments/s01-113-opening-vs-closing-elasticity/check.py --data-dir "$D" --score-json "$D/t4179.json"
- ```
- 
--Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.3435`, `p = 0.0001`), and `CHECK_PASS max_diff=1.110e-16`.
-+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 56/3553/0.3328/0.0001, G1 37/3368/0.4767/0.0001, G2 11/3548/0.2816/0.0092, G3 56/3553/0.3328/0.0001, G4 56/3553/0.3002/0.0001. Investigate any mismatch before interpreting the verdict.

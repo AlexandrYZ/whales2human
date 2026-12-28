@@ -1,8 +1,0 @@
---- a/experiments/README.md
-+++ b/experiments/README.md
-@@ -64360,4 +64360,4 @@
- python3 -I experiments/s19a-turn-ici1-change-from-partner/check.py --data-dir "$D" --score-json "$D/t4113.json"
- ```
- 
--Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3000`, `p = 0.0006`), and `CHECK_PASS max_diff=0.000e+00`.
-+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 14/964/0.3276/0.0017, G1 12/397/0.3398/0.0111, G2 14/680/0.3234/0.0019, G3 10/339/0.4021/0.0026, G4 14/964/0.1239/0.0480. Investigate any mismatch before interpreting the verdict.

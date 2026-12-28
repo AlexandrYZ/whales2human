@@ -1,8 +1,0 @@
---- a/experiments/README.md
-+++ b/experiments/README.md
-@@ -64360,4 +64360,4 @@
- python3 -I experiments/s19a-turn-partner-ipi-vs-response-latency/check.py --data-dir "$D" --score-json "$D/t4114.json"
- ```
- 
--Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0602`, `p = 0.2736`), and `CHECK_PASS max_diff=1.388e-17`.
-+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 14/1032/-0.0734/0.2522, G1 13/426/-0.1666/0.1478, G2 14/727/-0.0708/0.2748, G3 11/361/0.1304/0.1068, G4 14/931/-0.0736/0.2618. Investigate any mismatch before interpreting the verdict.

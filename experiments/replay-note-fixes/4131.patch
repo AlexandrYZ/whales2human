@@ -1,8 +1,0 @@
---- a/experiments/README.md
-+++ b/experiments/README.md
-@@ -64360,4 +64360,4 @@
- python3 -I experiments/s19a-turn-same-type-vs-response-latency/check.py --data-dir "$D" --score-json "$D/t4131.json"
- ```
- 
--Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0757`, `p = 0.3663`), and `CHECK_PASS max_diff=2.776e-17`.
-+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 11/1007/-0.0447/0.5913, G1 7/399/-0.0939/0.8133, G2 11/692/-0.0802/0.4187, G3 7/338/-0.0292/0.7738, G4 10/951/-0.0083/0.9188. Investigate any mismatch before interpreting the verdict.

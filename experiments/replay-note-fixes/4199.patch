@@ -1,8 +1,0 @@
---- a/experiments/README.md
-+++ b/experiments/README.md
-@@ -64360,4 +64360,4 @@
- python3 -I experiments/s19a-within-coda-ipi-last-vs-first/check.py --data-dir "$D" --score-json "$D/t4199.json"
- ```
- 
--Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0003`, `p = 0.8945`), and `CHECK_PASS max_diff=8.674e-19`.
-+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 14/2937/-0.0015/0.5328, G1 14/2229/0.0002/0.9654, G2 14/2199/-0.0021/0.4040, G3 13/1135/-0.0041/0.1200, G4 14/2808/-0.0010/0.7233. Investigate any mismatch before interpreting the verdict.

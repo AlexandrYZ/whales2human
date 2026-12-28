@@ -1,8 +1,0 @@
---- a/experiments/README.md
-+++ b/experiments/README.md
-@@ -64360,4 +64360,4 @@
- python3 -I experiments/s01-113-gap1-vs-gap2-symmetry/check.py --data-dir "$D" --score-json "$D/t4180.json"
- ```
- 
--Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.0216`, `p = 0.0003`), and `CHECK_PASS max_diff=0.000e+00`.
-+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 56/3553/-0.0215/0.0003, G1 37/3368/-0.0199/0.0018, G2 11/3589/-0.0225/0.0068, G3 56/3553/-0.0215/0.0002, G4 56/3553/-0.0215/0.0004. Investigate any mismatch before interpreting the verdict.

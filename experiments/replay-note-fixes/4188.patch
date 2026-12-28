@@ -1,8 +1,0 @@
---- a/experiments/README.md
-+++ b/experiments/README.md
-@@ -64360,4 +64360,4 @@
- python3 -I experiments/s02-final-step-ratio-vs-duration/check.py --data-dir "$D" --score-json "$D/t4188.json"
- ```
- 
--Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0851`, `p = 0.0014`), and `CHECK_PASS max_diff=6.939e-18`.
-+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 186/16172/-0.0882/0.0010, G1 159/15818/-0.1007/0.0003, G2 22/16172/-0.1113/0.0113, G3 50/8056/0.0527/0.0735, G4 46/1765/0.0455/0.3795. Investigate any mismatch before interpreting the verdict.
