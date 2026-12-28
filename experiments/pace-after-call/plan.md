@@ -1,6 +1,6 @@
 # Plan: when a whale calls, do the others that hunt click more slowly?
 
-@sergey-nechaev with Claude Code (Claude Opus 5.6) · 28 December 2026 · public before any sound after these calls was read
+@sergey-nechaev with Claude Code (Claude Opus 5.6) · 28 December 2026 · T-4480, [#4480](https://github.com/DenisSergeevitch/whales2human/pull/4480) · public before any sound after these calls was read
 
 ## The question
 

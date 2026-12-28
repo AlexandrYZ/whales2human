@@ -65922,3 +65922,19 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Other codas during the forecast
 
 [T-3975 plan](window-codas/plan.md) · [Replay](window-codas/README.md) · [Report](../theories/failed/window-codas.md). Split the scores of #3937 by other marks.
+
+## T-4480 Pace after a call in the Gulf of Mexico
+
+[Plan](pace-after-call/plan.md) · [the calls](pace-after-call/calls.csv) · [the listeners](pace-after-call/listeners.csv) · [program](pace-after-call/pace.py) and [a second one](pace-after-call/second.py) · recorded [rehearsal](pace-after-call/rehearse.txt) and [count on tags](pace-after-call/own-calls.txt)
+
+**Not scored yet.** Please do not run `after` and `score`: that is done once, not before 28 December 2026, 20:00 UTC. The steps below read no sound after the first click of a call. Python 3.10 or later with NumPy, SciPy, Numba and SoundFile.
+
+```sh
+cd experiments/pace-after-call
+python3 pace.py choose                 # a second, no sound: draws the same 280 calls
+python3 pace.py before FOLDER 8        # reads 3.3 GB from NOAA's bucket and keeps 30 MB of clicks in your folder
+python3 pace.py listeners FOLDER       # a quarter of a minute: 370 listeners at 198 calls, the same listeners.csv
+python3 pace.py rehearse FOLDER | diff - rehearse.txt && echo the same     # three to six minutes with 8 processes
+python3 second.py FOLDER               # two minutes: 370 listeners, all the same, and -0.185 in 100 at 170 places without a call
+python3 own_calls.py S19A.csv clall.txt | diff - own-calls.txt && echo the same     # ten seconds: tables of S19A and S429C, not in this repository
+```
