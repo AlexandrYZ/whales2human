@@ -84,3 +84,11 @@ true words of lengths 3 to 8 and checks 1,170 exact retained words
 with all answer patterns up through length 4 for the original pair.
 The separate implementations share basic arithmetic and inputs.
 No field data, recipient, behavior, chance test or discovery change.
+
+[Additional independent check](open-set.md) after the first result.
+The ambiguity holds on a certified box in all 18 free parameters,
+including pairs with correct reporting above 2/3 on every retained
+transition. The rational correspondence is its own inverse, so both
+models can avoid a preassigned proper algebraic exceptional set.
+[Check by interpolation and exact bit patterns](open-set.py) ·
+[Output](open-set.txt). Run `python3 -IB open-set.py`.
