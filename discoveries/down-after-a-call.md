@@ -31,6 +31,8 @@
 
 *How to read it: the "net way" is the share of echo lines that sink less the share that rise, from −1 to +1. Every encounter counts the same. "Other moments" are up to 26 moments of the same encounter, 15 to 54 minutes away from the call. "Chance" is how often a moment drawn by lot does as well as the call.*
 
+**The chances of counts 1 to 4 are a little too small,** as @sergey-nechaev [found](https://github.com/DenisSergeevitch/whales2human/pull/4386#issuecomment-8140287973). The lot treats all moments alike, but the call always stands in the middle, and whales that go down now came up half an hour ago. [Our own count](../experiments/group-turns/lot_check.txt) says the same: about .00002, .00007, .07 and below .00001. No verdict changes.
+
 **In plain words:** after 47 of 100 calls more lines sink than rise, and after 32 of 100 other moments. More rise than sink after 18 and 35. So whoever hears a call and knows nothing else can bet on "down" and will be right more often than without it, but far from always.
 
 **How one microphone sees a dive.** Every click arrives twice, straight and by way of the sea surface. The deeper the whale, the later the second one. So a whale that clicks draws a line, and the line sinks when it dives. How that was tested: [distance](two-landers.md), [waves](echo-and-waves.md).
@@ -86,7 +88,7 @@ After the 17 calls whose own echo we heard, so that the caller was deep already,
 - **The eye agrees only by tendency.** Of 40 pairs of pictures, looked at without knowing which follows a call, 13 go down more after the call and 6 after the other moment (chance .08). It was the agent that looked, no person.
 - **After long exchanges of calls it is not shown** (23 encounters, +.025 and −.044, chance .06). After exchanges of up to five minutes it is strong (50, +.147 and +.011).
 - **Not everywhere.** At S7 the lines go the other way, on known and on new sound (4 and 3 encounters). At the moved S1 nothing is seen on new sound.
-- **Another sea did not confirm it.** On known sound of [the Pacific](../theories/current/deep-callers.md), 35 encounters, the first question would not have held (chance .044 and .076). The second would have. We counted this before the plan.
+- **Another sea did not confirm it.** On known sound of [the Pacific](../theories/current/deep-callers.md), 35 encounters, the first question would not have held (chance .044 and .076, put right about .08 and .1). The second would have. We counted this before the plan.
 - **Fewer encounters than we had forecast,** 73 and not 125. The program had marked 901 calls. We looked at pictures of 153 without knowing place or date, and struck out 47. **The rule for that was not in the plan:** a group goes if clicks of the same kind go on before or after it at the same pace. It could favour calls in quiet moments. So we counted once more with nothing struck out ([output](../experiments/group-turns/nolook.txt)): 94 encounters, both questions hold with +.093 and +.003 (chance .00003) and with 19 whales where 8.8 are expected (.003). After the 24 groups struck out by eye alone nothing is seen (+.025 and +.024), as it should be if they are no calls.
 - **New sound, but the same sea, recorders and seasons,** apart in time only. So it held, but it was not carried over to anything else. Whether the same families of whales were heard is unknown.
 
@@ -98,7 +100,7 @@ After the 17 calls whose own echo we heard, so that the caller was deep already,
 
 **For the progress bar:** nothing. The listener stage asks what *another* whale does, and we cannot say who dives.
 
-**Next:** find out whether the diver is the caller. That needs tags on two whales of one group, or several microphones that place the call and the dive.
+**Next:** find out whether the diver is the caller. That needs several microphones that place the call and the dive, or tags. @sergey-nechaev has found 43 first calls on tags off Dominica that could tell.
 
 ## How it was checked
 
