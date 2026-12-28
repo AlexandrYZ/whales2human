@@ -91,6 +91,24 @@ def trials(h, xs):
     return np.array(flags, dtype=int)
 
 
+def bound(h, marks):
+    xs = [x + h.period / 4 for x in future(h, marks)[:2]]
+    r = residuals(h, xs)
+    if len(r) < 2:
+        return "missing", False, False
+    first, both = alarms(r)
+    why = "hit" if both else "second" if first else "first"
+    lower = max((x - h.last) / (k + 0.375) for k, x in enumerate(xs, 1))
+    upper = min((x - h.last) / (k + 0.125) for k, x in enumerate(xs, 1))
+    j = bisect_left(marks, h.t - 5)
+    gaps = [b - a for a, b in itertools.pairwise(marks[j - 4 : j])]
+    possible = (
+        max(lower, 30, max(gaps) / 1.2, (h.t - h.last) / 0.8)
+        <= min(upper, 80, min(gaps) / 0.8, (h.t - h.last) / 0.2) + 1e-12
+    )
+    return why, lower <= upper, possible
+
+
 def match(h, controls):
     def distance(c):
         delta = (
@@ -155,14 +173,23 @@ def run(root, tag, grid_only):
             grid.append(t)
     print("grid", dict(flow), len(grid))
     if grid_only:
+        diagnostic = []
         totals = np.zeros((7, 2), dtype=int)
         for t in grid:
             h = history(t, t, marks, depth, [])
+            diagnostic.append(bound(h, marks))
             totals += trials(h, future(h, marks))
         print(
             "unchanged, quarter, deleted, inserted, eighth, quarter+deleted, switches"
         )
         print(totals.T.tolist())
+        print(
+            "quarter",
+            dict(Counter(d[0] for d in diagnostic)),
+            "any Q, compatible Q",
+            sum(d[1] for d in diagnostic),
+            sum(d[2] for d in diagnostic),
+        )
         return
     with calls.open() as stream:
         rows = [
@@ -219,6 +246,16 @@ def run(root, tag, grid_only):
             len({c.t for _, _, c in pairs}),
         )
         describe(eligible, marks)
+        if shift == 0:
+            print(
+                "  eligible lines and residuals",
+                [
+                    (i, residuals(h, future(h, marks)))
+                    for i, t, role in rows
+                    for h in eligible
+                    if role > 1 and h.t == t
+                ],
+            )
         a = describe([h for _, h, _ in pairs], marks)
         b = describe([c for _, _, c in pairs], marks)
         if pairs:
