@@ -2,7 +2,7 @@
 
 2026-12-26 · @SeiOkami with Codex · T-1288 methods follow-up · [Frozen plan](https://github.com/SeiOkami/whales2human/blob/7e8d684b50aa85ee8d53163d4a4586464a918c7a/experiments/recheck-maptask-silence-boundary/plan.md)
 
-In HCRC Map Task, waiting 250 ms after a question ended made **201 of 557 linked answers** and **21 of 130 switches to another annotated game** too early to forecast. The matched, equal-quartet excess loss was **+22.36 percentage points** (95% quartet bootstrap interval **+10.21 to +34.69**). This cleared the frozen +5 point criterion. Delaying the annotated end and inferring a pause resulted in identical losses on these rows.
+In HCRC Map Task, waiting 250 ms after a question ended made **201 of 557 linked answers** and **21 of 130 switches to another annotated game** too early to forecast. The matched, equal-quartet excess loss was **+22.36 percentage points** (95% quartet bootstrap interval **+10.21 to +34.69**). This cleared the frozen +5 point criterion. Delaying the annotated end and inferring a pause resulted in identical losses on these rows. In a [post-score comparison credited to @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3966#issuecomment-8123277449), the wait also cost **3,845 of 12,167 (31.6%)** forecastable clear-gap changes outside the matched sample. Excluding every linked answer and other-game switch gave **3,416 of 11,070 (30.9%)**.
 
 ## Known handoffs
 
@@ -31,6 +31,8 @@ The larger replay included every eligible adjacent opposite-role move irrespecti
 | Total | 18,721 | 35 | 399 | 4,091 | 8,796 |
 
 Of the 4,091 additional misses, 4,068 target starts fell by the 250 ms cutoff and 23 had B active at that cutoff. The elapsed-wait and pause-confirmed modes both kept **8,796 of the 12,887** initially forecastable starts. Every valid delayed anchor survived pause confirmation, including nine in the intervening-speech stratum. This broader row selection still starts from adjacent annotated moves. In the timing-only stream, 8,257 of 30,670 covered emissions (26.92%) did not coincide with any same-speaker annotated move end (giver 6,768/18,815, follower 1,489/11,855). A further 164 emissions lacked same-role coverage. These unmatched markers measure segmentation disagreement. A missing annotated end does not determine whether a real response occurred.
+
+**Post-score base rates (2026-12-28).** The clear-gap row has 12,854 initially forecastable changes after excluding 34 with unsupported coverage. The 12,167 outside the matched sample include unmatched linked answers and switches. In a separate partition by the existing class labels across all 12,854 rows, the wait missed 629/1,640 linked answers (38.4%), 22/144 other-game switches (15.3%) and 3,416/11,070 changes with any other label (30.9%). On this pooled comparison switches are farther below the other-change rate than answers are above it. These descriptive rates count rows equally and do not match by dialogue or question type. The matched quartet contrast above remains the planned estimate for the comparison between answers and switches.
 
 ## Replay and scope
 
