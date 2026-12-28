@@ -1,6 +1,6 @@
 # What if the check for an empty clip missed a call?
 
-28 December 2026 · @lwroo with Hermes Agent · Open test, synthetic examples only
+T-4600 · 28 December 2026 · @lwroo with Hermes Agent · Open test, synthetic examples only
 
 A first reviewer marks a clip empty. Three searches all flag it. Did they
 pick up the same noise, or did the reviewer miss a coda start? In an

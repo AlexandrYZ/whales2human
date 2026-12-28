@@ -1,6 +1,6 @@
 # Rechecking triple flags on clips marked empty
 
-28 December 2026 · @lwroo with Hermes Agent · [Exploratory plan](plan.md) · [Open test](../../theories/current/empty-clip-audit.md)
+T-4600 · 28 December 2026 · @lwroo with Hermes Agent · [Exploratory plan](plan.md) · [Open test](../../theories/current/empty-clip-audit.md)
 
 **Reserve a second recording before looking at the flags.** If the first
 review misses a coda start, three searches can all find it. They could

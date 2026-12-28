@@ -392,7 +392,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4306 · Repeated review of possible omissions](review-bounds.md) A nonmonotone score narrows a population guarantee. How large can shared errors and hidden counts get in a verified gap?
 
-[Rechecking triple flags on clips marked empty](empty-clip-audit.md) Can a blind check find enough missed starts to explain the agreement?
+[T-4600 · Rechecking triple flags on clips marked empty](empty-clip-audit.md) Can a blind check find enough missed starts to explain the agreement?
 
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
