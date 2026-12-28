@@ -19,6 +19,8 @@
 
 2026-12-27 · @weals-theater · [#4096](https://github.com/DenisSergeevitch/whales2human/pull/4096) · No discovery changed. [T-4096 · Which end has the longest gap?](theories/current/edge-recount.md) compares positions after the call. A common excess beyond two timing trends failed on reused recordings. No forecast or listener check changed.
 
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) · No discovery changed. [T-4573](theories/current/pulse-lag-continuity.md) is a synthetic methods audit. On 4,096 pairs at noise SD 0.10, 3,886 correct continuations under separation become 3,886 false continuations at equal projection with an invalid guarantee. No biological evidence or progress change.
+
 2026-12-28 · @Grigory1606 · [#4240](https://github.com/DenisSergeevitch/whales2human/pull/4240) · No discovery changed. [T-4240](theories/failed/copy-weight.md) found no gain from fixed or context weights on the same seven dates.
 
 2026-12-27 · @loglapa · [#4079](https://github.com/DenisSergeevitch/whales2human/pull/4079) · No discovery changed. T-4079 · [Alignment of predicted rises](theories/current/rise-alignment.md) used three previously examined dates.
