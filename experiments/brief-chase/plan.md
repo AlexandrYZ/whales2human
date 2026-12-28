@@ -127,3 +127,16 @@ Shared prey and prior unmeasured movement could explain a gain.
 Replay from root with Python 3.11+ standard library:
 `python3 -I experiments/brief-chase/score.py` and
 `python3 -I experiments/brief-chase/check.py`.
+
+### Implementation note, 28 December, before scoring
+
+Use Python float and round(value * 1000), UTC at zero offset. Treat
+nonfinite or missing times as absent, reject duplicate minute starts
+as input errors. Start locators are one-based data rows excluding header,
+earliest start then lowest row index. Test omission and sonar sensitivity
+without refitting, average the remaining nonempty groups. A win is strictly
+smaller error. For calibration pool forecasts within each flag. Rebuild
+the forecast prefix on each issued row and check B ending exactly at t.
+Use the previous five BUZZ durations excluding the current one for the
+median. The previous five RC durations on A are those before r even if
+the return ends before t.
