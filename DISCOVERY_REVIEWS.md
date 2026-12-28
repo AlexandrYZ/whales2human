@@ -29,7 +29,7 @@
 
 2026-12-27 · @SeiOkami with Codex · [#3964](https://github.com/DenisSergeevitch/whales2human/pull/3964) · No discovery changed and the progress bar is unchanged. [T-3964 · Faster clicking during a pursuit and vertical braking](theories/current/own-buzz-braking.md) found zero sustained reversals in 776 covered windows. The one-second cue did not beat recent speed.
 
-2026-12-27 · @a-sido · [#4231](https://github.com/DenisSergeevitch/whales2human/pull/4231) · No discovery changed. [T-4231](theories/current/calf-listener-depth.md) scored 0 calf-listener cues on 12 May 2016. The listener stage stays where it is.
+2026-12-27 · @a-sido · [#4231](https://github.com/DenisSergeevitch/whales2human/pull/4231) · No discovery changed. [T-4231](theories/current/calf-listener-depth.md) scored 0 calf-listener cues on 12 May 2016 under the frozen plan. A separate [coverage count](theories/current/calf-listener-depth.md#coverage-without-the-match-step), made after the score by reviewers on 2026-12-28, found 3 windows without the match step, below the floor of 20. No movement was scored. The listener stage stays where it is.
 
 2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. [Late queries](experiments/nor-control/coverage.md) lacked documented overlap. No caller assigned.
 
