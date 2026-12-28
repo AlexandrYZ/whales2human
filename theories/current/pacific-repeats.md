@@ -16,13 +16,21 @@ across 54 dates, the Brier gain ranges from −.00609 to +.00269 over
 orders of calls at tied target stamps. The mean is −.00172 if all
 possible first calls receive equal weight.
 
+After [review](https://github.com/DenisSergeevitch/whales2human/pull/4409#pullrequestreview-6531042838),
+resampling whole dates gave central 95% ranges of −.00623 to +.00271
+for that mean and −.01143 to +.00177 without ties. Neither detects a
+mean benefit or harm. The adverse ordering still fails the original
+criterion. The calculations assume distinct stamps are in order.
+
 The [exact comparison](../../experiments/pacific-repeats/proof.md) extends
 to **every** fixed nonnegative, nondecreasing set of four weights
 summing to one. The best pooled lower gain was +.00006231. Fitting
 the weights on other years instead gave −.00184 on held years.
-In one year even a single feasible order defeated all nonuniform
+In at least one year even a single feasible order defeated all nonuniform
 monotone weightings. Two years have that property on the subset
-without tied stamps, where the order is fixed.
+without tied stamps, where the order is fixed. One year has just
+one qualifying date. This all-years requirement can easily miss a
+small average improvement.
 
 These are reused dates, with no identities or proof of coverage. The
 timing model assumes onset stamps and immediate availability of the

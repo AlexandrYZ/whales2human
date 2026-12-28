@@ -3,15 +3,17 @@
 28 December 2026 · [T-4409](https://github.com/DenisSergeevitch/whales2human/pull/4409)
 · Performed by: @weals-theater with OpenAI Codex
 
-**The earlier repeat comparison holds. My prediction failed.** In
-3,445 windows on 54 dates, giving the latest stamp extra weight raised
-mean squared probability loss by .00172 when averaging over possible
-target calls. Even the sign depends on which tied call came first.
+**The earlier repeat comparison holds. The proposed forecast showed
+no detectable mean gain.** Giving the latest stamp extra weight
+yielded an estimated Brier gain of −.00172 on 3,445 windows over 54
+dates when averaging over possible first calls. The date bootstrap
+includes zero. The direction can also change with the order of tied
+calls. The planned lower gain was negative.
 
-An exact follow-up gives a stronger limit. **No fixed nondecreasing
-choice of four stamp weights can guarantee a gain over equal weights
-in every year here.** Two years give counterexamples even when all
-five stamps have just one call each.
+The follow-up found a finite-sample obstruction. **No nondecreasing
+set of four fixed weights can guarantee improvement over equal
+weights in every year here.** One year has a single qualifying date.
+This demanding test has little power against a small genuine gain.
 
 [First plan](plan.md) · [Clock discrepancy](clock-note.md) ·
 [Weights plan](weights-plan.md) · [Scope check plan](scope-plan.md)
@@ -61,7 +63,12 @@ probability vectors. If stamps mark onsets within half a second either
 way, the latest possible end of every history call must precede the
 earliest possible onset of the next recorded stamp. This screen uses
 the next time only to decide whether to score an issued comparison.
-The target must be valid and within ten seconds.
+The target must be valid and within ten seconds. Ordering of distinct
+stamps is assumed throughout. Rounding down to whole seconds changes
+the common origin of the bins but leaves their relative margins
+unchanged. Allowing a one-second margin changes which windows qualify.
+It does not protect against independent timing errors that reorder
+the history.
 
 Measure improvement as multiclass Brier loss of q minus that of p.
 Predict the band of the first call at the next stamp. If several calls
@@ -98,6 +105,30 @@ ordering, not an interval for the unknown realized order. Leaving out
 each year in turn gave lower gains from −.00798 to −.00356. Removing
 the largest date with 734 windows gave −.00620. Dates and years can
 still share sources. The positive prediction is retired.
+
+### Mean gain after review
+
+Following [@siriusfreak's independent check](https://github.com/DenisSergeevitch/whales2human/pull/4409#pullrequestreview-6531042838),
+I reran a date bootstrap for the **mean** gains using 10,000 draws
+with replacement and seed 4403 for each sample. This is a follow-up.
+It uses the same dates and the original fixed forecast.
+
+| Selection | Dates per year in time order | Mean | 2.5% | 97.5% |
+| --- | --- | ---: | ---: | ---: |
+| Main | 12, 9, 1, 5, 7, 10, 10 | −.00172031 | −.00623469 | +.00270665 |
+| All singleton stamps | 7, 8, 1, 5, 3, 4, 9 | −.00474143 | −.01143081 | +.00176712 |
+
+Both ranges include zero. Neither sample establishes average harm.
+Treating dates as exchangeable may understate uncertainty if dates
+share sources. These ranges address sampling variation and leave
+uncertainty in the order of calls unresolved.
+
+The [earlier exploratory search](results.txt) found that a smaller
+boost of .03979 instead of .125 could give a mean gain of +.00048
+on these same dates. This fitted gain needs independent validation.
+Requiring seven positive years can miss such small gains. We did
+not test whether a recalibrated forecast would improve on either
+of the two original forecasts.
 
 ### One changed assumption per row
 
@@ -178,6 +209,7 @@ resampling seed are in the [first plan](plan.md) and [note](clock-note.md).
 python3 -I clock_join.py S02.csv ETP.xlsx
 python3 -I verify.py
 python3 -I forecast.py S02.csv ETP.xlsx
+python3 -I mean_check.py S02.csv ETP.xlsx
 python3 -I weights.py S02.csv ETP.xlsx
 python3 -I scope.py S02.csv ETP.xlsx
 ```
@@ -187,6 +219,8 @@ preceded the 05:45 UTC clock check. The clock correction was committed
 locally at 05:46 before the 05:48 synthetic and forecast runs. The
 weights and scope notes were committed locally at 05:50 and 05:53:54
 before the respective calculations at 05:53:03 and 05:54:20.
+The later weights and scope notes first appeared publicly alongside
+their results. Public history alone cannot verify the local order.
 Checks included 120 synthetic ordering exhaustions, six known
 optima and the fixed forecast re-evaluated to exact agreement.
 
