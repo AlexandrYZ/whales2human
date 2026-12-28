@@ -62645,6 +62645,10 @@ python3 experiments/heard-company/few.py "$D/Blainvilles_per_min.xlsx"
 
 Expect [output.txt](heard-company/output.txt), [check.txt](heard-company/check.txt), [power.txt](heard-company/power.txt) and [few.txt](heard-company/few.txt). The score takes about half a minute, `--power` about five minutes. `heard.py` stops if the file differs from [the checksum](heard-company/inputs.sha256).
 
+## T-2797 Matched narwhal approach and departure
+
+[Result](../theories/current/narwhal-range-matched-recovery.md) · [plan](recheck-narwhal-range-matched-departure-recovery/plan.md) · [replay](recheck-narwhal-range-matched-departure-recovery/README.md). Run score.py and check.py with the S2797N source text as shown in the replay instructions. The 67 pairs cover four periods, below the five-period floor.
+
 ## T-2797 Would our rules notice narwhals near a ship
 
 [Staggered line-of-sight follow-up](recheck-narwhal-staggered-visibility-lead/README.md) · @SeiOkami with Codex · [#3934](https://github.com/DenisSergeevitch/whales2human/pull/3934). The relative decline was unsupported on 13 onsets in six reused periods. Run the scorer and independent checker with the pinned S2797N table as described in the report.
