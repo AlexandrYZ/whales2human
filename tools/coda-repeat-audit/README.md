@@ -52,6 +52,14 @@ reversal also preserves each date total in both tables.
 - DominicaCodas has 448 pairs across 887 rows, 445 omissions and 442 components.
   Swapping 434 choices reduces omissions on `sw090b` from 248 to 3.
 
+**Sensitivity to the [extra gap on S01 line 3514](../known-faults.csv).**
+The [link to 3419](../coda-pairs.csv#L839) is isolated. Reading the
+first five clicks with that link fixed leaves the graph unchanged.
+Excluding the call removes one link, leaving 461 pairs, 907 linked
+rows, 456 omissions and 451 components, each with one retained row.
+Reversing 443 choices still takes `sw090b` from 256 to 2. This check
+uses the published links without running the pair detector again.
+
 These counts cover linked rows only. The tables share recordings and
 [T-3074 maps the S19A pairs into DominicaCodas by coda number](../coda_pairs.py#L136-L146).
 Adding their totals would double-count evidence.
@@ -66,7 +74,7 @@ python3 -I -B tools/coda-repeat-audit/test_pairs.py
 python3 -I -B tools/coda-repeat-audit/pairs.py
 ```
 
-Expect eight tests and a JSON summary. The script checks the CSV SHA-256.
+Expect nine tests and a JSON summary. The script checks the CSV SHA-256.
 The tests also check the original Python helper's digest before comparing
 all three omission sets with `second()`. A separate check merges intersecting
 sets directly from the CSV and recovers both exceptional groups. If the

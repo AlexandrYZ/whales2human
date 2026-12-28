@@ -87,6 +87,16 @@ class Pinned(unittest.TestCase):
                              [e["group"] for e in result["exceptions"]])
             self.assertEqual(result["omit_by_date"], result["reversed_omit_by_date"])
 
+    def test_dialogue_extra_gap(self):
+        rows = [r for r in self.tables["dialogues"]
+                if "3514" not in (r["line"], r["other_line"])]
+        s, omit = audit(rows)
+        self.assertEqual((s["pairs"], s["linked_rows"], len(omit), s["components"]),
+                         (461, 907, 456, 451))
+        self.assertEqual(s["exceptions"], [])
+        self.assertEqual((s["swapped_pairs"], s["omit_by_tag"]["sw090b"],
+                          s["reversed_omit_by_tag"]["sw090b"]), (443, 256, 2))
+
     def test_s19a(self):
         s, _ = self.results["S19A"]
         self.assertEqual(s["linked_rows"], 906)
