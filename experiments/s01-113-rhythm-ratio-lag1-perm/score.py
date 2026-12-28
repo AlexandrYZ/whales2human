@@ -58,7 +58,7 @@ def load_s01(data_dir: Path) -> list[dict]:
                 continue
             ord_v = pfloat(r.get("codaNUM2018"))
             rows.append({
-                "date": (r.get("Date") or "").strip(),
+                "date": (r.get("Date") or "").strip().replace("-", "/"),
                 "unit": (r.get("Unit") or "").strip(),
                 "ord": ord_v if ord_v is not None else float(idx),
                 "dur": dur,
@@ -107,7 +107,7 @@ def unit_stats(dvals: dict[str, float], n_items: int, seed: int) -> dict:
 
 def evaluate_spec(rows, spec: str, seed: int) -> dict:
     min_n = 15 if spec == "G1" else 8
-    by_d, date_u = defaultdict(list), {}
+    by_k = defaultdict(list)
     for r in rows:
         if not r["date"]:
             continue
@@ -115,12 +115,12 @@ def evaluate_spec(rows, spec: str, seed: int) -> dict:
             continue
         if spec in ("G2", "G4") and (not r["unit"] or r["unit"].upper() == "UNK"):
             continue
-        by_d[r["date"]].append((r["ord"], r["val"]))
-        if r["unit"] and r["unit"].upper() != "UNK":
-            date_u[r["date"]] = r["unit"]
+        key = (r["unit"], r["date"]) if spec == "G2" else r["date"]
+        by_k[key].append((r["ord"], r["val"]))
     dvals, n_items = {}, 0
-    for d_idx, dt in enumerate(sorted(by_d)):
-        arr = by_d[dt]
+    by_u = defaultdict(list)
+    for d_idx, k in enumerate(sorted(by_k)):
+        arr = by_k[k]
         if len(arr) < min_n:
             continue
         arr.sort(key=lambda x: x[0])
@@ -136,14 +136,14 @@ def evaluate_spec(rows, spec: str, seed: int) -> dict:
             if pr is not None:
                 nulls.append(pr)
         if nulls:
-            dvals[dt] = obs - float(np.mean(nulls))
+            exc = obs - float(np.mean(nulls))
             n_items += len(arr) - 1
+            if spec == "G2":
+                by_u[k[0]].append(exc)
+            else:
+                dvals[k] = exc
     if spec == "G2":
-        by_u = defaultdict(list)
-        for dt, v in dvals.items():
-            if dt in date_u:
-                by_u[date_u[dt]].append(v)
-        dvals = {k: float(np.mean(vs)) for k, vs in by_u.items()}
+        dvals = {u: float(np.mean(vs)) for u, vs in by_u.items()}
     return unit_stats(dvals, n_items, seed)
 
 
