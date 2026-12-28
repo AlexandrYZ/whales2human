@@ -7,7 +7,7 @@ import math
 from ast import literal_eval
 from collections import Counter, defaultdict
 from datetime import date
-from itertools import combinations
+from itertools import combinations, pairwise
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -162,6 +162,49 @@ def evaluate(ts, m, probs):
     return flips, tests, (scores, prefix, final, flat, near, fixes(False), fixes(True))
 
 
+def challenge(ts, m):
+    # The nearest point in the prefix cone is a projection in a vertical plane.
+    def lower(t, u):
+        post = u[m + 2]
+        if not post["range"] or not post["depth"]:
+            return None
+        r, z = float(post["range"]), 868 - float(post["depth"])
+        angle = abs(math.degrees(math.atan2(z, r)) - float(t[m]["height"]))
+        gap = math.radians(min(90, max(0, angle - 0.5)))
+        return max(0, math.hypot(r, z) * math.sin(gap) - 1)
+
+    def peak(suff, mid):
+        speeds = []
+        for t, v, u in zip(ts, mid, suff):
+            knots = [
+                point(w[k], 1000, False)
+                for w, k in [(t, m - 1), (t, m), (v, m + 1), (u, m + 2), (u, m + 3)]
+            ]
+            if any(not 0 <= z <= 1500 for _, _, z in knots):
+                return math.inf
+            speeds.extend(math.dist(a, b) / 60 for a, b in pairwise(knots))
+        return max(speeds)
+
+    complete = all(
+        m + 1 in t
+        and int(t[m + 1]["clicks"]) >= 12
+        and t[m + 1]["height"]
+        and t[m + 1]["bearing"]
+        for t in ts
+    )
+    for suff in (ts, ts[::-1]):
+        fixes = [d for t, u in zip(ts, suff) if (d := lower(t, u)) is not None]
+        middle = [peak(suff, v) for v in (ts, ts[::-1])] if complete else []
+        print(
+            "fixes",
+            len(fixes),
+            "lower m",
+            max(fixes, default=None),
+            "middle speeds",
+            middle,
+        )
+
+
 def main():
     for line in (HERE / "inputs.sha256").read_text().splitlines():
         h, path = line.split()
@@ -180,7 +223,8 @@ def main():
     kind = {(r["recorder"], r["day"]): r["kind"] for r in rows(DATA / "days.csv")}
     counts = Counter()
     by = defaultdict(Counter)
-    print("dates", sorted({s[:8] for ss in panel.values() for s in ss}))
+    dates = Counter()
+    print("panel dates", sorted({s[:8] for ss in panel.values() for s in ss}))
     for rec, files in panel.items():
         side = "A" if rec == "BLE2018-384" else "B"
         print(
@@ -210,6 +254,7 @@ def main():
                 continue
             block = blocks[stamp[:8]][0]
             counts["files"] += 1
+            dates[stamp[:8]] += 1
             by[block]["files"] += 1
 
             def ready(t, k):
@@ -269,12 +314,14 @@ def main():
                             tally[key] += ok
                             tally[key + "_flip"] += ok and flips[2]
                     print(rec, stamp, m, ids, sep, end, past, after, flips, other)
+                    challenge(ts, m)
                     print(
                         "p",
                         probs,
                         "loss, bridge, full, flat, near, echo, slack",
                         details,
                     )
+    print("used dates", len(dates), sorted(dates.items()))
     print("total", dict(counts))
     for block, c in sorted(by.items()):
         print(block, dict(c), "omit", counts["3d_flip"] - c["3d_flip"])
