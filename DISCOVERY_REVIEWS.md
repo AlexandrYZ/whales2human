@@ -7295,3 +7295,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ivanbaluta · [#4395](https://github.com/DenisSergeevitch/whales2human/pull/4395) · No discovery changed. [The early timing correction](experiments/one-whale-clock/README.md) worked for 411 matched groups on two lists from one whale. The same date already informed the drift estimate. This leaves the depth result and listener evidence unchanged.
 
+2026-12-28 · @weals-theater · [#4247](https://github.com/DenisSergeevitch/whales2human/pull/4247) · [T-4247](experiments/travel-window/README.md) · No discovery changed. Two numerical estimates can agree even when admissible source locations give opposite answers about available travel time. The measured windows and earlier inconclusive pace result remain unchanged. No hearing or reaction established.
+
