@@ -84,7 +84,8 @@ class Reader:
 def check(study, mode, inputs, work):
     tables = [S01, S19A] if study == "3551" else [S01]
     skip = {} if mode == "all" else {t: leave_out(study, mode, t, inputs) for t in tables}
-    claimed = json.loads((work / f"{study}-{mode}.extra.json").read_text())["left_out"]
+    extra = json.loads((work / f"{study}-{mode}.extra.json").read_text())
+    claimed = extra["left_out"]
     assert {NAMES[t]: sorted(v) for t, v in skip.items()} == claimed, f"{study} {mode}: other rows left out"
     spec = importlib.util.spec_from_file_location(f"second_{study}", ROOT / "experiments" / FOLDER[study] / "check.py")
     second = importlib.util.module_from_spec(spec)
@@ -95,12 +96,25 @@ def check(study, mode, inputs, work):
         del files["--s02"]
     where = ["--inputs-dir", str(inputs)] if study == "3551" else [x for k, v in files.items() for x in (k, str(inputs / v))]
     sys.argv = ["check.py", *where, "--results", str(work / f"{study}-{mode}.json")]
+    seeds = {}
+    if study == "3594":
+        test = second.silverman_p
+
+        def noted(xs, key, *more):
+            result = test(xs, key, *more)
+            name, _, seed = key.rpartition(":seed")
+            if seed.isdigit():
+                seeds[name.removeprefix("PRIMARY:SD:")] = seeds.get(name.removeprefix("PRIMARY:SD:"), 0) + (result[1] < 0.05)
+            return result
+
+        second.silverman_p = noted
     log = work / f"{study}-{mode}.check.log"
     with log.open("w", encoding="utf-8") as sys.stdout:
         second.main()
     sys.stdout = sys.__stdout__
     said = [s for s in log.read_text(encoding="utf-8").splitlines() if "PASS" in s]
     assert len(said) == 1 and "PARTIAL" not in said[0], f"{study} {mode}: no PASS"
+    assert seeds == extra.get("seeds_by_group", {}), f"{study} {mode}: other groups pass with the 20 seeds"
     return study, mode, {t: len(v) for t, v in claimed.items()}
 
 

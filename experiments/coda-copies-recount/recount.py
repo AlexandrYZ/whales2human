@@ -120,10 +120,22 @@ def run(study, mode, inputs, work):
     p, target = paths(inputs), work / f"{study}-{mode}.json"
     argv = ["--inputs-dir", inputs] if study == "3551" else [x for k in p if (study, k) != ("3182", "s02") for x in (f"--{k}", p[k])]
     sys.argv = ["score.py", *map(str, argv), "--out", str(target)]
+    more = {"left_out": {TABLES[t]: sorted(v) for t, v in leave_out.items()}}
+    if study == "3594":
+        more["seeds_by_group"], test = {}, score.silverman_test
+
+        def noted(xs, key, *args, **kwargs):
+            """Added after the review of #4056: with how many of the 20 other seeds does each single date pass"""
+            result = test(xs, key, *args, **kwargs)
+            if ":seed" in key:
+                group = key.removeprefix("PRIMARY:SD:").rsplit(":seed", 1)[0]
+                more["seeds_by_group"][group] = more["seeds_by_group"].get(group, 0) + (result["p_unimodal"] < 0.05)
+            return result
+
+        score.silverman_test = noted
     with (work / f"{study}-{mode}.log").open("w", encoding="utf-8") as sys.stdout:
         score.main()
     sys.stdout = sys.__stdout__
-    more = {"left_out": {TABLES[t]: sorted(v) for t, v in leave_out.items()}}
     if study == "3551":
         more["controls"] = extra_controls(leave_out, inputs)
     (work / f"{study}-{mode}.extra.json").write_text(json.dumps(more), encoding="utf-8")
@@ -171,6 +183,7 @@ SAVED = {  # what numbers.json takes from the full results
         "added_after_scoring/seed_counts_single_date",
         "added_after_scoring/p_4000_resamples",
         PLANTED,
+        "seeds_by_group",
         "added_after_scoring/planted_ec1_113",
     ],
 }
@@ -306,6 +319,7 @@ def table(work):
     rows += [
         ("Single dates, 20 other seeds", lambda r: f"{min(at(r, seeds))} to {max(at(r, seeds))}"),
         ("Seeds of the 20 that give 10% or more", lambda r: sum(k / r["overall"][n] >= 0.10 for k in at(r, seeds))),
+        ("Single dates that pass with some of the 20 seeds only (added after review)", lambda r: ", ".join(f"`{k.replace(':', ' ')}` {v}" for k, v in r["seeds_by_group"].items() if 0 < v < 20)),
         ("Single dates, 4,000 resamples", lambda r: f"{sum(c['p_unimodal'] < 0.05 for c in at(r, 'added_after_scoring/p_4000_resamples'))} of {r['overall'][n]}"),
         ("`EC1 1+1+3`: single dates that pass", lambda r: "{} of {}".format(*(sum(x) for x in zip(*((c["metrics"]["is_bimodal"], 1) for k, (_, c) in cells(r, "single_date_cells").items() if k[:2] == ("EC1", "1+1+3")))))),
         ("Dominica groups that pass with dates pooled", lambda r: ", ".join(f"`{' '.join(k)}`" for k, (_, c) in cells(r, "primary_cells").items() if c["pooled_raw"]["is_bimodal"])),

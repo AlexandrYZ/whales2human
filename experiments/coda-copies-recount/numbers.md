@@ -89,6 +89,7 @@ Written by [recount.py](recount.py) from the results. [Plan](plan.md) · [Values
 | All three seas: single dates | 17 of 179 (9.50%) | 18 of 178 (10.11%) | 18 of 178 (10.11%) |
 | Single dates, 20 other seeds | 15 to 18 | 16 to 19 | 16 to 19 |
 | Seeds of the 20 that give 10% or more | 2 | 12 | 12 |
+| Single dates that pass with some of the 20 seeds only (added after review) | `S02 REG 81 1989-05-01` 4, `S782M BAL 43 2019-05-15` 11, `S01 EC1 1+1+3 2007-02-15` 15, `S01 EC1 1+1+3 2008-04-19` 1, `S01 EC2 5R3 2008-04-25` 2 | `S02 REG 81 1989-05-01` 4, `S782M BAL 43 2019-05-15` 11, `S01 EC1 1+1+3 2007-02-15` 15, `S01 EC1 1+1+3 2008-04-19` 1, `S01 EC2 5R3 2008-04-25` 2 | `S02 REG 81 1989-05-01` 4, `S782M BAL 43 2019-05-15` 11, `S01 EC1 1+1+3 2007-02-15` 15, `S01 EC1 1+1+3 2008-04-19` 1, `S01 EC2 5R3 2008-04-25` 2 |
 | Single dates, 4,000 resamples | 16 of 179 | 17 of 178 | 17 of 178 |
 | `EC1 1+1+3`: single dates that pass | 12 of 25 | 13 of 25 | 13 of 25 |
 | Dominica groups that pass with dates pooled | `EC1 1+1+3`, `EC1 9i`, `EC2 5R3` | `EC1 1+1+3`, `EC2 5R3` | `EC1 1+1+3`, `EC2 5R3` |

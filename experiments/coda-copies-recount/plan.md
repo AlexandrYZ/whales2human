@@ -38,9 +38,13 @@ The published results. The list itself: 448 pairs and 445 rows to leave out in `
 
 *Note of 27 December 2026, after review: "about a dozen" is too low. It is 17 of the 448 pairs, and in 8 more both rows have a noise label. No rule or number depends on it.*
 
+*Note of 28 December 2026, after the review by @siriusfreak: noise labels are not the only reason. T-3594 and T-3551 keep only one row of 18 pairs, the 17 and lines 7100 and 7381, where the second row has a gap of 0.006 ms. #3182 allows that gap, so there it is 17.*
+
 ## What it cannot show
 
 The list may miss pairs or hold a wrong one. It covers codas on two tags, not a coda that one tag has twice. Dates before 2014 have no such list. Nothing here is a new recording.
+
+*Note of 28 December 2026, after the review by @siriusfreak: they found six codas that one tag has twice. See [the page of T-3594](../../theories/failed/within-type-tempo-bimodality.md#counted-again-each-coda-once).*
 
 ## Check
 

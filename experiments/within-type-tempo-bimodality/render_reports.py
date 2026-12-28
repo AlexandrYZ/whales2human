@@ -68,6 +68,17 @@ def counted_once() -> tuple[str, list[str]]:
         f"**With each coda counted once it is `{new['verdict']}`** ([corrected on 27 December 2026](#counted-again-each-coda-once)). "
         f"Neither verdict is firm: {flips(new)} of 20 other seeds give the new one, 4,000 resamples the old one."
     )
+    single = json.loads(Path("experiments/within-type-tempo-bimodality/results.json").read_text(encoding="utf-8"))["single_date_cells"]
+    p4000 = {(c["cell"], c["iso_date"]): c["p_unimodal"] for c in new["added_after_scoring/p_4000_resamples"]}
+    seeds = new["seeds_by_group"]
+
+    def untouched(cell: str, date: str) -> tuple[int, float, int, float]:
+        """A group in which no row was left out, so the published cell is that of both counts"""
+        c = next(c for c in single if (f"{c['catalogue']}:{c['cohort']}:{c['coda_type']}", c["iso_date"]) == (cell, date))
+        return c["n_calls"], c["metrics"]["p_unimodal"], seeds[f"{cell}:{date}"], p4000[cell, date]
+
+    feb, may = untouched("S01:EC1:1+1+3", "2007-02-15"), untouched("S02:REG:81", "1989-05-01")
+    rest = sorted(v for k, v in seeds.items() if 0 < v < 20 and v not in (feb[2], may[2]))
     rows = [
         ("Day averages removed (primary)", "n_bimodal_demeaned", "n_primary_cells"),
         ("All dates pooled", "n_bimodal_pooled_raw", "n_primary_cells"),
@@ -91,6 +102,14 @@ def counted_once() -> tuple[str, list[str]]:
         f"It now passes, because its smaller mode holds {fast[1]['metrics']['pi_min'] * 100:.1f}% of the calls and not {fast[0]['metrics']['pi_min'] * 100:.1f}%, "
         f"and the plan asks for 10%. That alone is enough ({b['n_bimodal_single_date']} of {a['n_single_date_cells']} is {pct(b['n_bimodal_single_date'] / a['n_single_date_cells'])}). `5R1` of the same day had {lost['n_calls']} calls and drops out with fewer than 30. "
         f"With 20 other random seeds {flips(new)} give the new verdict, before it was {flips(old)}. With 4,000 resamples {n4000} of {n_new} pass ({pct(n4000 / n_new)}), which gives the old one.",
+        "",
+        f"*Added on 28 December 2026 after [the review](https://github.com/DenisSergeevitch/whales2human/pull/4056) by @siriusfreak, who recounted this with two programs of their own and named the first of these two groups.* "
+        f"**The new verdict also needs two groups from which no row was left out and which pass only with some seeds.** Of the {b['n_bimodal_single_date']} groups, {sum(v == 20 for v in seeds.values())} pass with each of the 20 other seeds, `1+1+3` on 31 March 2015 among them. "
+        f"`EC1 1+1+3` on 15 February 2007 ({feb[0]} calls, `p` {feb[1]:.4f}, limit .05) passes with {feb[2]}, and the Pacific `REG 81` on 1 May 1989 ({may[0]} calls, `p` {may[1]:.4f}) with only {may[2]}. "
+        f"If one of them fails and nothing else changes, it is {b['n_bimodal_single_date'] - 1} of {n_new} and the old verdict. That is what happens with 4,000 resamples: there the first still passes ({feb[3]:.4f}) and the second fails ({may[3]:.4f}). "
+        f"Three groups that fail here pass with {rest[0]}, {rest[1]} and {rest[2]} of the 20 seeds.",
+        "",
+        "The list names codas on two tags, not a coda that stands twice on one tag. @siriusfreak found six of those in S19A, three on `sw061b` (2 March 2015) and three on `sw133b` (12 May 2016). Our own search gives the same: two rows of one tag that start less than 0.1 s apart, with every gap within 5 ms. In `DominicaCodas.csv` they are lines 5379 and 5393, 5780 and 5795, 5781 and 5796, 8575 and 8579, 8576 and 8580, 8591 and 8607. Without the later line of each no verdict of the three studies changes, and here the counts stay 0 and 6 of 108 and 18 of 178. We ran this once beside `recount.py`, which does not leave these rows out.",
         "",
         f"The main finding stays: no group passes once day averages are removed. `1+1+3` comes closer there and now fails only on Silverman's `p` ({dem['p_unimodal']:.4f}). "
         f"With dates pooled `EC1 9i` no longer passes. For one whale on one date it is {sum(w['metrics']['is_bimodal'] for w in whales[1])} of {len(whales[1])} groups, before {sum(w['metrics']['is_bimodal'] for w in whales[0])} of {len(whales[0])}. "
