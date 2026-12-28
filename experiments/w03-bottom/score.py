@@ -1,4 +1,5 @@
 """Minimum number of bottom picks for A2 to reach B by B1 in two W03 pairs."""
+
 import sys
 from fractions import Fraction as F
 from itertools import pairwise
@@ -11,8 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from w03_delayed_pick import read_cases
 
 # Surface maxima in ms rounded out from the w03-surface replay, then witness depth.
-DEPTHS = {1784: (F("13.457"), F("24.975"), 6),
-          1917: (F("17.180"), F("30.011"), 9)}
+DEPTHS = {1784: (F("13.457"), F("24.975"), 6), 1917: (F("17.180"), F("30.011"), 9)}
 
 
 def split(times):
@@ -45,7 +45,7 @@ def solve(marks, fixed, surface=None, *, ordered=False, coupled=False):
         s.add(direct[1] <= direct[5])
         for i in (0, 1, 2, 3, 5, 6, 7, 8):
             g = emission[i + 1] - emission[i]
-            for path in ([direct, reflected] if coupled else [direct]):
+            for path in [direct, reflected] if coupled else [direct]:
                 gap = path[i + 1] - path[i]
                 s.add(1460 * gap >= 1440 * g, 1440 * gap <= 1460 * g)
     s.add(*split(emission[:5]), *split(emission[5:]), z.Distinct(ranks))
@@ -59,8 +59,14 @@ def solve(marks, fixed, surface=None, *, ordered=False, coupled=False):
             if coupled:
                 s.add(reflected[i] >= d, z.Implies(bottom[i], picked == reflected[i]))
         choices = range(10) if fixed is None else [fixed[i]]
-        s.add(z.Or([z.And(ranks[i] == j, picked >= marks[j] - 2,
-                          picked <= marks[j] + 2) for j in choices]))
+        s.add(
+            z.Or(
+                [
+                    z.And(ranks[i] == j, picked >= marks[j] - 2, picked <= marks[j] + 2)
+                    for j in choices
+                ]
+            )
+        )
 
     for k in range(11):
         result = s.check(z.AtMost(*bottom, k))
@@ -68,43 +74,61 @@ def solve(marks, fixed, surface=None, *, ordered=False, coupled=False):
             raise RuntimeError(s.reason_unknown())
         if result == z.sat:
             m = s.model()
-            return (k, [m[r].as_long() for r in ranks],
-                    [m[d].as_fraction() for d in direct],
-                    [z.is_true(m[b]) for b in bottom],
-                    m[delay].as_fraction() if surface is None else None)
+            return (
+                k,
+                [m[r].as_long() for r in ranks],
+                [m[d].as_fraction() for d in direct],
+                [z.is_true(m[b]) for b in bottom],
+                m[delay].as_fraction() if surface is None else None,
+            )
     raise RuntimeError("no fit in search family")
 
 
-def verify(marks, fixed, witness, h):
+def verify(marks, fixed, witness, h, vertical=False):
     """Reconstruct emissions and check the moving endpoint range in metres."""
     k, order, direct, bottom, delay = witness
     assert sorted(order) == list(range(10)) and (fixed is None or list(fixed) == order)
     assert sum(bottom) == k and not any(bottom[5:])
     times = [d - (20 if i < 5 else 5) for i, d in enumerate(direct)]
     for start in (0, 5):
-        a, b, c, d, e = times[start:start + 5]
+        a, b, c, d, e = times[start : start + 5]
         assert 200 <= b - a <= 320 and 200 <= c - b <= 320
         assert 100 <= d - c <= 200 and 100 <= e - d <= 200
         assert (c - a) * 5 >= (e - c) * 7
-    height2 = (30 + F(3, 2) * delay)**2 - 30**2
+    floor = h + 30 + F(3, 4) * delay if vertical else h + sqrt((30 + 1.5 * delay) ** 2 - 30**2) / 2
+    height2 = (30 + F(3, 2) * delay) ** 2 - 30**2
     assert height2 > 0
 
-    def flight(duration, dx, reflected):
+    def flight(duration, separation, image2=0):
         dt = duration / 1000
-        distance2 = dx**2 + dt**2 + (height2 if reflected else 0)
+        distance2 = separation**2 + dt**2 + image2
         assert dt > 0 and distance2 == (1500**2 + 1) * dt**2
 
-    flight(F(15), F("22.5"), False)
+    flight(F(15), F("22.5"))
     for i, rank in enumerate(order):
-        picked = direct[i] + (delay if bottom[i] else 0)
+        surface = vertical and i == 3
+        picked = direct[i] + (delay if bottom[i] else 16 if surface else 0)
         assert abs(picked - marks[rank]) <= 2
-        flight(picked - times[i], 30 if i < 5 else F("7.5"), bottom[i])
+        offset = 30 if i < 5 else F("7.5")
+        if vertical:
+            receiver = 2 * floor - h if bottom[i] else -h if surface else h
+            flight(picked - times[i], h + offset - receiver)
+        else:
+            flight(picked - times[i], offset, height2 if bottom[i] else 0)
     slack = times[5] - times[1] - 15
     assert slack > 0
     picks = " ".join(str(j + 1) + ("*" if b else "") for j, b in zip(order, bottom))
-    floor = f"{h + sqrt(height2)/2:.4f} m" if k else "unused"
-    print(f"  A then B ranks {picks}, bottom {floor}, slack {float(slack):.6f} ms")
+    depth = f"{float(floor):.4f} m" if k else "unused"
+    print(f"  A then B ranks {picks}, bottom {depth}, slack {float(slack):.6f} ms")
     print("  excess ms", delay if k else 0, "direct ms", *direct)
+
+
+def vertical_example(marks):
+    order = [0, 2, 4, 5, 7, 1, 3, 6, 8, 9]
+    errors = [0, -2, 2, -2, 0, 2, 0, 0, 0, 0]
+    extra = [112, 112, 112, 16, 0, 0, 0, 0, 0, 0]
+    direct = [marks[j] + e - d for j, e, d in zip(order, errors, extra)]
+    return 3, order, direct, [d == 112 for d in extra], F(112)
 
 
 def main(path):
@@ -116,11 +140,16 @@ def main(path):
         fixed = chart[0] + chart[1]
         control = [marks[i] for i in fixed]
         assert all(split(control[:5])) and all(split(control[5:]))
-        print(row, "histories", *histories, "direct control B1-A2 ms", float(control[5]-control[1]))
+        print(
+            row, "histories", *histories, "direct control B1-A2 ms", float(control[5] - control[1])
+        )
         for name, assignment in (("fixed", fixed), ("ordered", None), ("free", None)):
             ordered = name == "ordered"
-            lower = [solve(marks, assignment, limit, ordered=ordered, coupled=c)[0]
-                     for c in (False, True) for limit in (normal, wide)]
+            lower = [
+                solve(marks, assignment, limit, ordered=ordered, coupled=c)[0]
+                for c in (False, True)
+                for limit in (normal, wide)
+            ]
             fit = solve(marks, assignment, ordered=ordered)
             assert lower[1] <= lower[0] <= lower[2] <= fit[0]
             assert lower[1] <= lower[3] <= lower[2]
@@ -128,6 +157,12 @@ def main(path):
                 assert all(sorted(t) == t for t in (fit[1][:5], fit[1][5:]))
             print(name, "lower (primary, wide)", *lower[:2], "coupled", *lower[2:], "upper", fit[0])
             verify(marks, assignment, fit, h)
+            if row == 1917 and ordered:
+                print("  vertical, A4 surface, upper 3")
+                example = vertical_example(marks)
+                assert lower[2] <= example[0]
+                assert all(sorted(t) == t for t in (example[1][:5], example[1][5:]))
+                verify(marks, None, example, 12, vertical=True)
     print(f"{len(cases)}/2 scored, 0 after dropping 2015-03-26")
 
 

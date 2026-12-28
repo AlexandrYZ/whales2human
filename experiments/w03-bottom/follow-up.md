@@ -41,3 +41,19 @@ and B1 by +2 ms, keep the rest nominal. Verify the same inequalities and
 every path. Failure leaves the previous bracket. This uses only the depth
 ceiling, not a reconstruction of actual pressure. No search for the real
 bottom. Independently recheck wide ordered k < 2 as well.
+
+## Wider ceiling, 28 December 2026
+
+The vertical example worked (+0.5084 ms), leaving only the wider ordered
+2–3 unresolved. The wide relaxation put bottom marks on A1 and B2. After
+inspecting those ranks, test one construction allowing B further down than
+A so its bottom excess is smaller. At recorder depth 21 m (wider bound
+only), put A 30 m and B 84 m below it and bottom 129 m below the recorder.
+Use the same speed and horizontal translation. Thus A and B have bottom
+excesses 132 and 60 ms, both surface excesses 28 ms. Assign A ranks
+1,2,4,6,9 and B the complement. Use bottom A1 and B2, surface A4 and A5,
+all others direct. Move A3 by +2 and A4 by −2 ms, retain all other
+nominal times. Test for two split fives and strict positive slack after
+the 36 ms direct flight from A to B. Keep 2–3 if the construction fails.
+As before, check every path by squared range. Post hoc, not a location
+estimate or an independent prediction.

@@ -1,4 +1,5 @@
 """Independent exclusion check. Work in integer ns and round every bound outward."""
+
 import csv
 import hashlib
 import sys
@@ -11,7 +12,10 @@ ALL = tuple(range(10))
 
 
 def source(path, row):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2":
+    if (
+        hashlib.sha256(path.read_bytes()).hexdigest()
+        != "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
+    ):
         raise ValueError("S01 mismatch")
     entries = []
     with path.open(encoding="utf-8-sig", newline="") as f:
@@ -30,18 +34,18 @@ def source(path, row):
 
 def possible(times, late, cap):
     # Direct arrival intervals. Sweep A1..5 forward, then B1..5 with B1 >= A2.
-    starts = [None if i in late else t - cap - 2*MS for i, t in enumerate(times)]
-    ends = [t + 2*MS for t in times]
+    starts = [None if i in late else t - cap - 2 * MS for i, t in enumerate(times)]
+    ends = [t + 2 * MS for t in times]
     ends[1] = min(ends[1], ends[5])
     for base in (0, 5):
         if base and starts[1] is not None:
             starts[5] = max(starts[1], starts[5]) if starts[5] is not None else starts[1]
         for j in range(base, base + 5):
             if j != base:
-                lo, hi = (200, 320) if j-base <= 2 else (100, 200)
-                ends[j] = min(ends[j], ends[j-1] + (hi*MS*73+71)//72)
-                if starts[j-1] is not None:
-                    low = starts[j-1] + lo*MS*72//73
+                lo, hi = (200, 320) if j - base <= 2 else (100, 200)
+                ends[j] = min(ends[j], ends[j - 1] + (hi * MS * 73 + 71) // 72)
+                if starts[j - 1] is not None:
+                    low = starts[j - 1] + lo * MS * 72 // 73
                     starts[j] = max(low, starts[j]) if starts[j] is not None else low
             if starts[j] is not None and starts[j] > ends[j]:
                 return False
@@ -54,7 +58,7 @@ def exclude(marks, k, cap, free):
     checked = 0
     for late in combinations(ALL, k):
         if free and k == 1:
-            pools = [marks[:i]+marks[i+1:] for i in ALL]
+            pools = [marks[:i] + marks[i + 1 :] for i in ALL]
             n = 5 - (late[0] < 5)
         else:
             pools, n = [marks], 5
@@ -73,21 +77,21 @@ def exclude(marks, k, cap, free):
 def fixed_lower(data, cap):
     # Given direct A2 <= marked B1 + 2, the A2 bottom excess must
     # cover at least this much. Transfer it along the same image path.
-    need = data[1] - data[5] - 4*MS
+    need = data[1] - data[5] - 4 * MS
     if need <= cap:
         raise ArithmeticError("A2 not forced")
     forced = 1
     for j in (0, 2, 3, 4):
         # If A1 ordinary, its direct gap to A2 cannot reach the floor.
         if j == 0:
-            forced += data[5]+4*MS+cap < 200*MS*72//73
+            forced += data[5] + 4 * MS + cap < 200 * MS * 72 // 73
             continue
         # The previous mark was bottom. Can the next be ordinary?
         # Direct span <= bottom span times (73/72)^2.
-        span = data[j-1] - data[1] + (4*MS if j > 2 else 0)
-        previous = data[5]+2*MS + (span*73**2 + 72**2-1)//72**2
-        latest = previous + ((320 if j==2 else 200)*MS*73+71)//72
-        if data[j] - cap - 2*MS <= latest:
+        span = data[j - 1] - data[1] + (4 * MS if j > 2 else 0)
+        previous = data[5] + 2 * MS + (span * 73**2 + 72**2 - 1) // 72**2
+        latest = previous + ((320 if j == 2 else 200) * MS * 73 + 71) // 72
+        if data[j] - cap - 2 * MS <= latest:
             break
         forced += 1
     return forced
@@ -101,4 +105,5 @@ if __name__ == "__main__":
     for k in (0, 1):
         print("free", k, exclude(sorted(data), k, cap, True))
     for k in (0, 1, 2):
-        print("ordered", k, exclude(sorted(data), k, 17180000, False))
+        bound = 17180000 if k == 2 else cap
+        print("ordered", k, exclude(sorted(data), k, bound, False))
