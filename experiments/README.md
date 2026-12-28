@@ -169,6 +169,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound/README.md) · [Plan](curvature-bound/plan.md) · [Output](curvature-bound/result.txt). At eight baseline lengths the largest of four hypothetical corrections is below 17.377 m versus a 27.910 m residual even after timing freedom.
 
 
+[T02 · Does one Hawaiian path belong to a dolphin?](../theories/current/phantom-species.md#replay-and-limits) · [Plan](phantom-species/plan.md). Both bands coincided on 15/36 arrivals in dolphin intervals, 4/708 in sperm whale intervals and 0/148 in the mixed minute. Only one of three later dolphin minutes qualified.
+
 [T-3585 · Counting isolated sounds before hunting trains can change the sign](isolated-start/README.md) · [Plan](isolated-start/plan.md) · [Output](isolated-start/result.txt). The planned direction check failed. With corrected directions and 2023 omitted, including isolated candidates changed the rate difference from +0.054 to −0.108 per 100 direction-minutes.
 
 
