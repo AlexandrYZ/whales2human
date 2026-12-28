@@ -1,6 +1,6 @@
 # Plan: El Niño and the days nobody labelled
 
-28 December 2026, @lemonleks with Claude Code. Public before the count.
+28 December 2026, @lemonleks with Claude Code. Each question was public before its count: 17:07:15 UTC ([e5ac828468](https://github.com/lemonleks/whales2human/commit/e5ac828468)), 17:17:02 ([5573bbb104](https://github.com/lemonleks/whales2human/commit/5573bbb104)), 17:24:34 ([c62cc8d50d](https://github.com/lemonleks/whales2human/commit/c62cc8d50d)) and 17:46:23 ([43cb6b0ed1](https://github.com/lemonleks/whales2human/commit/43cb6b0ed1)). The counts began at 17:07:20, 17:17:07, 17:24:38 and 17:46:33. Later corrections are marked.
 
 ## The question
 
@@ -43,13 +43,13 @@ The control, the shape of the published curves, and on which days the 148 lie. N
 
 ## What this cannot tell
 
-Whether whales clicked on these days. We only know that nobody labelled anything. Nor why: no usable sound, no search, or labels that were taken out. Manawai has no such days, so its seven models are not in question. *(Put right at 17:47 UTC: Manawai has 23 single days without any label, and Hawaii four more than the 148. Labels are sparser at Manawai, and single days say little. We left them in. An agent that recomputed all this from the raw labels left them out as well and got the same counts of models.)*
+Whether whales clicked on these days. We only know that nobody labelled anything. Nor why: no usable sound, no search, or labels that were taken out. Manawai has no such days, so its seven models are not in question. *(Put right with the fourth question: Manawai has 23 single days without any label, and Hawaii four more than the 148. Labels are sparser at Manawai, and single days say little. We left them in. An agent that recomputed all this from the raw labels left them out as well and got the same counts of models.)*
 
-## Second question, added at 17:18 UTC after the first count and before its own
+## Second question, added after the first count and before its own
 
 First count, 17:07 UTC: ENSO stays in five of five models, so by the rule the published result stands ([without.txt](without.txt), [draws.txt](draws.txt)).
 
-The index was below −1.5 on 150 days of the file, and 149 of them belong to one recorder, Hawaii 10, in the winter of 2010 to 2011. The paper says that all classes with a relation to ENSO peaked then. Recorders differ in place, depth and hearing. **Does the relation hang on one recorder?**
+The index was below −1.5 on 150 days of the file, and 149 of them belong to one recorder, Hawaii 10, in the winter of 2010 to 2011. *(With the right index, see the third question, 165 of 166.)* The paper says that all classes with a relation to ENSO peaked then. Recorders differ in place, depth and hearing. **Does the relation hang on one recorder?**
 
 The 148 days stay out. Each of the 18 recorders is left out in turn, with the same steps for the same five classes.
 
@@ -59,7 +59,7 @@ The 148 days stay out. Each of the 18 recorders is left out in turn, with the sa
 
 If it hangs on Hawaii 10, this does not say that La Niña did nothing. It says that one winter at one recorder is all we have of a strong one.
 
-## Third question, added at 17:25 UTC after the second count and before its own
+## Third question, added after the second count and before its own
 
 Second count, 17:17 UTC: whichever recorder is left out, ENSO stays in four or five of the five models ([recorders.txt](recorders.txt)). So it does not hang on one recorder.
 
@@ -73,15 +73,15 @@ We then looked at the direction, which was not planned. The paper says that off 
 - **Manawai:** the paper has PDO in all seven models. Six or seven keep it: it stands. Four or five: in part. Fewer: it does not
 - **The direction off Hawaii** for the four classes, between an index of −1 and +1, once with all recorders and once without Hawaii 10. "More when negative" is shown if the 95% interval of the ratio lies above 1, the opposite if it lies below 1, otherwise it is open. We have seen this with the wrong index, so it is no blind test
 
-## Fourth question, added at 17:47 UTC after the third count and before its own
+## Fourth question, added after the third count and before its own
 
-Third count, 17:24 UTC ([mended.txt](mended.txt)): with the index of the right year and without the 148 days ENSO stays in four of the five models off Hawaii, and PDO in seven of seven at Manawai. By the rule the published result stands. Blainville's beaked whale lost ENSO before any comparison, at the screen for variables that others can tell: 0.611, and 0.6 is allowed. With 0.62 it keeps it.
+Third count, 17:24 UTC ([mended.txt](mended.txt)): with the index of the right year and without the 148 days ENSO stays in four of the five models off Hawaii, and PDO in seven of seven at Manawai. By the rule the published result stands. Blainville's beaked whale lost ENSO before any comparison, at the screen for variables that others can tell: 0.611, and 0.6 is allowed. With 0.62, tried afterwards, it keeps it.
 
-The rule for the direction gave this. For the four classes together with Hawaii 10 nothing is shown. Without it rough-toothed dolphins and Cuvier's beaked whales are heard more at +1 than at −1, Blainville's beaked whales less, and pilot whales have no ENSO left. Two agents then tried to break it. The published models lean the same way between −1 and +1, so nothing has turned round. And with a level of its own for each recorder no direction is left.
+The rule for the direction gave this. For the four classes together with Hawaii 10 nothing is shown. Without it rough-toothed dolphins and Cuvier's beaked whales are heard more at +1 than at −1, Blainville's beaked whales less, and pilot whales have no ENSO left. Two agents then tried to break it. The published models lean the same way between −1 and +1, so nothing has turned round. And with a level of its own for each recorder, not planned, no direction is left.
 
-That leads to the real question. The index moves slowly, and no recorder heard both an El Niño and a La Niña. 18 recorders, each with its own hearing, against an index that goes up and down a few times in ten years: **would an index of other years do as well?**
+That leads to the real question. The index moves slowly, and no recorder heard both an El Niño and a La Niña. *(Put right on the same evening: two recorders went a little beyond −0.5 and +0.5. None of the 18 spans both −1 and +1.)* 18 recorders, each with its own hearing, against an index that goes up and down a few times in ten years: **would an index of other years do as well?**
 
-We give the days the index of the same dates k years earlier or later, from the series of NOAA ([MEI.v2](https://psl.noaa.gov/enso/mei/data/meiv2.data) from 1979, [PDO](https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.pdo.dat)), and change nothing else. It is as slow and as seasonal as the right one, and has nothing to do with these whales.
+We give the days the index of the same dates k years earlier or later, from the series of NOAA ([MEI.v2](https://psl.noaa.gov/enso/mei/data/meiv2.data) from 1979, [PDO](https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.pdo.dat)), and change nothing else. It is as slow and as seasonal as the right one, and has nothing to do with these whales, unless they answer years later.
 
 - **Hawaii, ENSO:** k from −30 to −2 and from 2 to 7, 35 wrong series
 - **Manawai, PDO:** k from −60 to −2 and from 2 to 9, 67 wrong series
@@ -89,7 +89,21 @@ We give the days the index of the same dates k years earlier or later, from the 
 For each we count in how many of the seven models it stays. The right index has seven of seven at Manawai. Off Hawaii it has five of seven with the values of the release, where bottlenose dolphin has come in for Blainville's beaked whale, and four with NOAA's series of today, which differs by up to 0.12. We take the five as the number to reach, which favours the paper.
 
 - **The number of models speaks for the climate** if at most 5% of the wrong series reach the right one's number
-- **It does not** if 20% or more reach it: then any slow index gives as many
+- **It does not** if 20% or more reach it: then any slow index gives as many *(put right on the same evening: many of those that we try. It says nothing on all slow curves)*
 - Between them: open
 
 Told beside it: the same comparison for the units of AICc that the index saves in all seven models together. No wrong series has been tried yet.
+
+## Outcome of the fourth count, 17:46 to 17:50 UTC
+
+[other-years.txt](other-years.txt), rows "as planned". **Off Hawaii Island 21 of 35 wrong series reach five models (60%), so by the rule the number of models does not speak for the climate.** With NOAA's series of today the right index has four, and 30 of 35 reach that. **At Manawai 7 of 67 reach seven (10%): open.** By AICc 12 of 35 and 3 of 67 save as much as the right index.
+
+**Not planned, looked at afterwards:**
+
+- The right ENSO goes along with PDO (0.58), the wrong ones less (−0.51 to 0.45), so it has to share. Without PDO it stays in six models, and 4 of 35 wrong series do as well
+- The averaging of the paper joins some days of two recorders. With blocks that do not, of the lengths in the paper, counts summed and no variable screened out: 7 of 35 save as much AICc off Hawaii Island and none of 67 at Manawai
+- Manawai is two places. With a level of its own for each, 13 of 67
+- The boats of Barrios and others 2024 ([boats.txt](boats.txt))
+- Whole local days instead of the days of the file ([local.txt](local.txt))
+
+An agent with a program of its own, written from the authors' script, refitted all 102 series before this was published and found every number. It also told us what would be unfair to say: that El Niño has no influence, that any slow index works as well, or that this disproves the paper for both places.

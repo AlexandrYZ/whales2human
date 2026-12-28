@@ -5,6 +5,4 @@ Hawaii: 2017 days. Zero for all eight classes 155, of these without any label 14
    Hawaii 28: 2018-10-04 to 2018-11-19, 47 days, ENSO index 0.13 to 0.41
    days with an ENSO index above 0: 966, of these without any label 141. At or below 0: 1051 and 7
    days with an ENSO index above 1: 251 and 67
-   days and classes on which the mended and the released hours disagree: 946. The daily file agrees with the mended on 936, with the released on 10
 Manawai: 1370 days. Zero for all eight classes 27, of these without any label 0
-   days and classes on which the mended and the released hours disagree: 30. The daily file agrees with the mended on 30, with the released on 0
