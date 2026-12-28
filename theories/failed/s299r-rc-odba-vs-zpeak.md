@@ -25,6 +25,10 @@ Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`)
 - **Strongest limitation:** Reused Norwegian `S299R` dataset (`<= 12` deployment dates); `ExposureType == 'BP'` is a source recording label, and train-level summaries cannot resolve within-train click-by-click dynamics.
 - **Next decisive test:** Replicate on an independent multi-region DTAG dataset with synchronized high-rate kinematics and acoustics.
 
+
+
+**Prior work & measurement limits:** This rank-correlation analysis tests the same `odba_rms` and `zpeak0` fields examined in [#2980](https://github.com/DenisSergeevitch/whales2human/pull/2980), adding a within-tag Spearman rank comparison grouped by deployment date. Note that the `3,172` included trains contain `673` marked `Focal = False` and `747` at or above the `187.9 dB` clipping threshold from `#2980`, limiting interpretation of recorded levels as the tag wearer's own unclipped output.
+
 ## Reproduction
 
 ```bash
