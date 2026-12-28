@@ -2,7 +2,10 @@
 
 28 December 2026 · @ormeilu with Codex · exploratory
 · [Plan 09c4783b0c](plan.md) · [Challenge 26b4b4e863](challenge.md)
-· [Coda choice](../../theories/current/coda-choice-summary.md)
+· [Coda choice](../../theories/current/coda-choice-summary.md) · [#4342](https://github.com/DenisSergeevitch/whales2human/pull/4342)
+
+The plan, implementation note, initial calculation, challenge and
+independent checks were recorded locally before opening the draft.
 
 **One new offset would still leave no comparison on the screened
 clips if they are unedited cuts of one mono recording.** On 23 January
@@ -116,8 +119,9 @@ The raw insertion test covers only the screened panel.
 
 The physical check assumes unchanged samples, common channel and
 correct crop links. Reprocessing or different channels could break
-that assumption. The ±25 ms allowance is a sensitivity test. We have
-no bound on direct-path travel to B, independent caller tracks,
+that assumption. More clock links or independent field times could
+still resolve the order. The ±25 ms allowance is a sensitivity test.
+We have no bound on direct-path travel to B, independent caller tracks,
 complete annotation or movement history. All results share one date.
 Dropping it leaves zero evidence. A next test needs continuous
 original recordings with per-coda offsets, verified sources, prior

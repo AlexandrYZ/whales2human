@@ -39643,6 +39643,8 @@ Expect the synthetic self-test to pass, then **47 exchanges on 7 dates**, the pr
 [Plan](count-clock-screen/plan.md) · [Inputs and replay](count-clock-screen/README.md) · [Report](../theories/current/historical-count-clock.md).
 Eleven recordings on eight dates could supply alternatives under ideal ordering. No verified sequence recovered.
 
+[One missing offset](count-fragment-order/README.md) · [Plan](count-fragment-order/plan.md) · [#4342](https://github.com/DenisSergeevitch/whales2human/pull/4342). Replay the pair order and six candidate insertions on the retained 23 January 2005 recording.
+
 ## T-1242 · Gradual count convergence
 
 [Plan](count-convergence-plan.md) · [Report and replay](count-convergence-results.md#coverage-and-replay) ·

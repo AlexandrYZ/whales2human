@@ -314,7 +314,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3459 · A local water profile cuts later elevation error by 0.344°, below the 0.5° target](ble-profile.md). Test a simultaneous profile against independently timed emissions.
 
-[T-3160 · Which historical recordings could support a count comparison?](historical-count-clock.md) Eight dates could work with ideal order. Recover full recordings and independent assignments before scoring returns.
+[T-3160 · Which historical recordings could support a count comparison?](historical-count-clock.md) Eight dates could work with ideal order. Recover full recordings and independent assignments before scoring returns. [One extra offset](../../experiments/count-fragment-order/README.md) falls short on the screened mono cuts.
 
 [T-3460 · Permuting ship headings beats the joint clock and hull fit on the next day](ship-clock-arm.md). Test an independent passage with timed emissions from a known source on the vessel.
 
