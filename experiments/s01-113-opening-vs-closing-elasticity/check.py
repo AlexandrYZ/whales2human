@@ -65,7 +65,7 @@ def main():
             nc, dur = pfloat(r.get("nClicks")), pfloat(r.get("Duration"))
             if nc is None or int(round(nc)) != 5 or dur is None or dur <= 0:
                 continue
-            rows.append({"date": (r.get("Date") or "").strip(), "unit": (r.get("Unit") or "").strip(), "dur": dur, "icis": icis})
+            rows.append({"date": (r.get("Date") or "").strip().replace("-", "/"), "unit": (r.get("Unit") or "").strip(), "dur": dur, "icis": icis})
     scored = json.loads(args.score_json.read_text(encoding="utf-8"))["results"]
     max_diff = 0.0
     for spec in ("P1", "G1", "G2", "G3", "G4"):
@@ -78,18 +78,24 @@ def main():
                 continue
             if spec in ("G2", "G4") and (not r["unit"] or r["unit"].upper() == "UNK"):
                 continue
-            key = r["unit"] if spec == "G2" else r["date"]
+            key = (r["unit"], r["date"]) if spec == "G2" else r["date"]
             icis = r["icis"]
             val = (math.log(icis[0] / icis[3])) if spec == 'G4' else (math.log((icis[0] + icis[1]) / (icis[2] + icis[3]))); by_k[key].append((r['dur'], val))
         vals, n_items = [], 0
+        by_u = defaultdict(list)
         for key in sorted(by_k):
             arr = by_k[key]
             if len(arr) < min_n:
                 continue
             rho = spearman_py([a[0] for a in arr], [a[1] for a in arr])
             if rho is not None:
-                vals.append(rho)
                 n_items += len(arr)
+                if spec == "G2":
+                    by_u[key[0]].append(rho)
+                else:
+                    vals.append(rho)
+        if spec == "G2":
+            vals = [sum(vs) / len(vs) for _, vs in sorted(by_u.items())]
         s = scored[spec]
         assert len(vals) == s["units"], f"{spec} units: {len(vals)} vs {s['units']}"
         assert n_items == s["items"], f"{spec} items: {n_items} vs {s['items']}"

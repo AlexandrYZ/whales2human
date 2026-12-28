@@ -60,7 +60,7 @@ def load_s01(data_dir: Path) -> list[dict]:
             if dur is None or dur <= 0:
                 continue
             rows.append({
-                "date": (r.get("Date") or "").strip(),
+                "date": (r.get("Date") or "").strip().replace("-", "/"),
                 "unit": (r.get("Unit") or "").strip(),
                 "dur": dur,
                 "icis": icis,
@@ -116,18 +116,24 @@ def evaluate_spec(rows, spec: str, seed: int) -> dict:
             continue
         if spec in ("G2", "G4") and (not r["unit"] or r["unit"].upper() == "UNK"):
             continue
-        key = r["unit"] if spec == "G2" else r["date"]
+        key = (r["unit"], r["date"]) if spec == "G2" else r["date"]
         icis = r["icis"]
         val = (math.log(icis[0] / icis[3])) if spec == 'G4' else (math.log((icis[0] + icis[1]) / (icis[2] + icis[3]))); by_k[key].append((r['dur'], val))
     dvals, n_items = {}, 0
+    by_u = defaultdict(list)
     for key in sorted(by_k):
         arr = by_k[key]
         if len(arr) < min_n:
             continue
         rho = spearman_rho([a[0] for a in arr], [a[1] for a in arr])
         if rho is not None:
-            dvals[key] = rho
             n_items += len(arr)
+            if spec == "G2":
+                by_u[key[0]].append(rho)
+            else:
+                dvals[key] = rho
+    if spec == "G2":
+        dvals = {u: float(np.mean(vs)) for u, vs in by_u.items()}
     return unit_stats(dvals, n_items, seed)
 
 
