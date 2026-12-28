@@ -89,6 +89,8 @@ def run(p, s, rows, shift):
     count = Counter()
     seen = set()
     scores = []
+    support = {}
+    dense = {}
     pool = []
     for c in range(190, END-399, 10):
         if descending(p, c) or bisect_left(times, c-100) != bisect_right(times, c):
@@ -152,6 +154,24 @@ def run(p, s, rows, shift):
         print('line, sample, dive, z, v, controls depth/full/context, first',
               n, i, dive, round(float(p[i-1]), 2), round(float(velocity(i)), 3),
               len(close), len(matches), len(same), dive not in seen)
+        if not shift:
+            # Search only times passing depth and speed before fitting motion.
+            counts = np.zeros((3, 3), dtype=int)
+            for c in range(LO+161, min(dive, i-399)):
+                if abs(p[c-1]-p[i-1]) > 10 or abs(velocity(c)-velocity(i)) > .25:
+                    continue
+                pos = bisect_right(times, c)
+                if bisect_left(times, c-100) != pos or descending(p, c):
+                    continue
+                if c not in dense:
+                    dense[c] = active(s, c)
+                base = dense[c]
+                fit = base is not None and (np.abs(np.log(base/ref)) <= np.log(1.5)).all()
+                kinds = np.array([True, fit, fit and context(c) == context(i)])
+                for row, duration in enumerate((0, 400, 160)):
+                    if pos == len(times) or times[pos] >= c+duration:
+                        counts[row] += kinds
+            support.setdefault(int(dive), []).append(counts.ravel())
         if dive in seen:
             continue
         seen.add(dive)
@@ -168,6 +188,8 @@ def run(p, s, rows, shift):
                 print('placebo', n, u, v)
             print(label, n, c, 'waits', y, h, 'later starts', future(i), future(c), 'scores', changes)
             scores.append((label, changes, max(y, h) == 25, prior))
+    for d, group in support.items():
+        print('full resolution', d, group[0], np.sum(group, axis=0))
     print('clock shift in samples', shift, 'rows', len(rows), count, 'dives', len(seen))
     for label in ('ordinary', 'context'):
         for drop in (False, True):
