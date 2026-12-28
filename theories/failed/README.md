@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4471 · Within-coda interval dispersion (IQR / median) vs. click count in Mediterranean codas (S782M)](s782m-ici-iqr-vs-nclicks.md) | `P1` = `-0.2386` (`U=62`, `N=3943`, `p=0.0001`); `G1` `-0.2872`, `G2` `-0.1814`, `G3` `-0.1185`, `G4` `-0.3168` | Reused `S782M` catalogue; test on independent caller-identified recordings. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3937 · Net rise after a call](net-rise.md) | Net rise retained both gains on reused data. | Verify sources and arrivals on fresh paired dives. |
 | [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
