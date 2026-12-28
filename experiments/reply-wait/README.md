@@ -1,14 +1,12 @@
 # Can a common clock produce too few quick starts?
 
-**Yes for the original comparison. None of the ten examples reproduced
-both directions before and after removing close starts and the frequency
-of those starts.** With half the bouts on a common clock, two whales
-that never hear each other gave 0.546 and 0.543 times the shuffled
-number of quick starts. The published rule A held in 176 of 200
-simulated panels. But 57–60% of other calls in those panels began
-within half a second of the wearer, against 19.2% on the tags. After
-removing those calls the model gave 1.166 and 1.161. The recordings
-still gave only 0.676 and 0.702.
+**Yes.** Two whales that never hear each other can meet rule A.
+The ten original examples allowed each start to move by up to 0.25 s.
+Each missed at least one of the five recorded numbers. With **±0.8 s
+and 40% participation**, chosen after seeing the results, all five
+fell within their separate simulation ranges. Their combination was
+unusual even then. This [counterexample](#a-wider-spread) shows why
+the shortage alone cannot establish that one whale waits for another.
 
 28 December 2026 · @rocketmandrey with OpenAI Codex.
 [Plan](plan.md) at d9ed679a6, [implementation note](plan.md#implementation-note-28-december-after-the-original-replay-only)
@@ -92,6 +90,8 @@ synthetic panels have different numbers of calls from the recordings.
 | Longer recovery | 0.271 fitted | 1/2 | 0.748, 0.749 | 100 | 0.887, 0.889 | 12 |
 
 [All five comparisons and central 95% simulation ranges](clocks.txt).
+With ±0.25 s and half the blocks shared in the wearer library,
+57–60% of other starts were close, against 19.2% on the tags.
 Both half-shared illustrations cover both unfiltered ratios. Neither
 covers the close fraction or either filtered ratio. With occasional
 skips, some other calls survive on the common clock. Even the fitted
@@ -101,6 +101,43 @@ failure here does not rule out every common schedule. No model of
 echoes, missing starts, several other callers, tag motion or distance
 was fitted. The data identify neither a hidden clock nor avoidance.
 
+## A wider spread
+
+**Chosen after the original result.** An auditor suggested a shared
+clock for every block, with each whale independently taking 40% of
+opportunities and starting up to 0.8 s early or late. We knew the
+approximate ranges before writing the [follow-up plan](wide-plan.md)
+at d7394c671. We drew 200 new panels per version. The original 0.5 s
+margin between duration and spacing lets a whale start before its
+own coda ends 115 times in 204,888 starts. Requiring 1.6 s of room
+prevents that (0 in 204,880, with 1,026 eligible spacings).
+
+| Summary | Recorded | 95% of panels, original margin | 95% of panels, no self overlap |
+|---|---:|---:|---:|
+| Close fraction | 0.192 | 0.172–0.244 | 0.178–0.245 |
+| W | 0.493 | 0.425–0.702 | 0.368–0.689 |
+| N | 0.501 | 0.390–0.697 | 0.398–0.689 |
+| W after cut | 0.676 | 0.462–0.812 | 0.411–0.778 |
+| N after cut | 0.702 | 0.452–0.805 | 0.431–0.815 |
+
+[Rule A passed](wide.txt) in 186 and 174 panels respectively before
+the cut, 177 and 171 after. Both examples cover all five numbers
+**separately**. Taken together the recorded values lay farther from
+the simulated mean than any of the 200 panels in either run. Squared
+Mahalanobis distances were 20.27 and 18.87 against 95th percentiles
+of 11.36 and 10.77. This check accounts for how the five measures
+move together. It describes these simulations only.
+
+One reason is visible in a contrast picked **after** seeing those
+distances. Average W and N, then subtract the original average from
+the one after deletion. On the tags the rise was 0.192. The central
+ranges were 0.005–0.143 and 0.009–0.143, with no rise that large.
+The panels also [retained more dates](check_wide.txt) than the tags.
+All started with ten eligible dates and kept nine or ten, against
+eight on the tags. The artificial whales have equal opportunities
+and the other role on a tag can contain several animals. There is
+no estimate here of the actual timing spread or participation.
+
 ## What the other comparisons measure
 
 - [T-465](../../theories/current/own-cycle.md) by @Takexito asks
@@ -108,7 +145,8 @@ was fitted. The data identify neither a hidden clock nor avoidance.
   292.84 under rotation and 157.54 at matched elapsed time. This
   accounts for 135.30 of 157.84 missing starts (86%). The remaining
   hazard ratio of 0.78 has a [sensitivity range](../../theories/current/one-whale-ranges.md)
-  of 0.60–1.02, including no difference. This is a different set of
+  of 0.60–1.02. Later [alternatives](../../theories/current/own-cycle.md#post-hoc-diagnostics-after-the-second-review)
+  give 0.89–0.95 with intervals including 1. This is a different set of
   opportunities. It cannot partition T-124’s 144 starts.
 - [#104](https://github.com/DenisSergeevitch/whales2human/pull/104)
   by @vdor reports about 0.55 in a window the length of the preceding
@@ -128,16 +166,22 @@ was fitted. The data identify neither a hidden clock nor avoidance.
 From the repository root at this revision, Python 3.12 and NumPy 2.2.6.
 Set D to the data root with the verified table. These commands print
 [the original replay](replay.txt), [the simulations](clocks.txt)
-and [a post-result check](check.txt).
+and [a post-result check](check.txt), followed by the [wider
+clock](wide.txt) and [its checks](check_wide.txt).
 
 ```sh
 file="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 python3 -IB experiments/reply-wait/replay.py "$file"
 python3 -IB experiments/reply-wait/clocks.py "$file"
 python3 -IB experiments/reply-wait/check.py "$file"
+python3 -IB experiments/reply-wait/wide.py "$file"
+python3 -IB experiments/reply-wait/check_wide.py "$file"
 ```
 
-The last command also runs the published program on the first
+The third command also runs the published program on the first
 half-shared panel with 1,000 shuffles per comparison in place of 32.
 Both scorers agree exactly on turns and eligible pairs on each date.
 Their ratios differ by less than 0.004 before and after the cut.
+The fifth repeats that comparison on the first panel at each wider
+clock margin. Pair and turn counts still agree exactly and the
+largest difference between the ratios is below 0.006.
