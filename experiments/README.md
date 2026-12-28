@@ -64826,6 +64826,10 @@ python3 -I experiments/coda-transition-irreversibility/check.py --inputs-dir "$D
 The first command writes the planned numbers, the second adds the analyses made after scoring. Expect `Planned numbers agree: 4 hashes, 18 sets` with the planned verdict `PARTIAL_SINGLE_OCEAN_OR_SYMMETRIC_MARKOV`, which is now invalid, one line for each added test, and `CHECK PASS`. The check needs 5 to 10 minutes.
 
 
+## T-3869 · Wait after hidden click marks
+
+[Replay the forecast or substitute another rule](next-mark/README.md). On S429C the old rhythm lost to a half-period wait after five seconds plus a fraction of a period. [Failed prediction](../theories/failed/next-mark.md) · @lwroo · [#3869](https://github.com/DenisSergeevitch/whales2human/pull/3869)
+
 ## Clicks between calls
 
 [T-3607 results](../theories/failed/paired-clickload.md) · [Frozen plan](paired-clickload-plan.md) · [Tables](paired-clickload-results/)
