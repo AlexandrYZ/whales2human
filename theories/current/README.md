@@ -159,6 +159,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3588 · Similar bearings leave large uncertainty in horizontal range](bearing-neighbors.md). Test synchronous localizations during a slow-click series with calibrated timing.
 
+[T-3988 · Redrawing the tracks after inserting a gap](redraw-tracks.md) changed one of 48 sampled readings. One reassigned arrival was enough. Check which source produced it independently.
+
 [T-3880 · Tracking a moving direction](sector-following.md) · The moving sector gave zero false pauses in 2,048 continuous trials. It captured a neighbour in 420 of 512 continuous crossings and missed all 512 planted pauses during crossings. Test whether a second receiver can distinguish a genuine stop from a neighbour filling the first sector. @eugeneasib · [#3880](https://github.com/DenisSergeevitch/whales2human/pull/3880) Review update. The crossing fell inside every planted pause in T-3880. Even the true bearing missed 512/512. After resumption the moving sector kept B in all 512. Varying crossing time changed this result. The frozen comparison failed.
 
 [T-3560 · None of 17 shortlisted minutes clears the gain seen for a single reflected source](two-path-audit.md). Seek independent path labels or a calibrated third perspective before assigning sources.
