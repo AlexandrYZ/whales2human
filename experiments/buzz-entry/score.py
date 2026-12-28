@@ -38,6 +38,7 @@ def inputs(folder):
     for name in ("244a", "255b"):
         t = tags[name]
         fix = np.isin(t.row, list(fixes))
+        assert fix.sum() == {"244a": 140, "255b": 117}[name]
         tags[name] = replace(t, mark=np.where(fix, 1, t.mark))
         edges = np.diff(np.r_[False, ~(t.z < 15), False].astype(int))
         base = t.base.copy()
@@ -84,6 +85,7 @@ def cut(t, k):
 
 def audit(tags, names, records, train=None):
     rows = {}
+    runs, hit_runs = set(), set()
     counts, gain, lost = Counter(), Counter(), Counter()
     if train is not None:
         z, _ = side["forecast"](train, names, records)
@@ -112,9 +114,14 @@ def audit(tags, names, records, train=None):
                 lost[cue] += 1
                 continue
             target = int(b.mark[k] and not b.mark[k-1] and b.z[k] >= 20)
+            run = (names[s], k-1-age(b, k))
+            runs.add(run)
+            if target:
+                assert run not in hit_runs
+                hit_runs.add(run)
             rows[names[s], keys[s], names[1-s]] = x, cue, target, stale, sync
     print(names, dict(counts), "entry", len(rows), "events", sum(d[2] for d in rows.values()),
-          "lost at follow-up by X", dict(lost))
+          "B runs", len(runs), "lost at follow-up by X", dict(lost))
     savings = np.array([gain[s] for s in STATES])/(2*len(records))
     if train is not None:
         print("contributions", *STATES, savings)
@@ -123,13 +130,13 @@ def audit(tags, names, records, train=None):
 
 def predict(train, rows):
     own = fit(train, rows, 9, 2)
-    shared = fit(train, rows, 20, 2)
-    logits = [own, shared]
+    shared = fit(train, rows, 19, 2)
+    increments = []
     for idx in (1, 3):
-        q = sigmoid(fit(train, rows, 20, idx))
+        q = sigmoid(fit(train, rows, 19, idx))
         x = np.array([r[idx] for r in rows.values()])
-        logits.append(shared + np.log(1.5)*(x-q))
-    return np.array(logits).T
+        increments.append(np.log(1.5)*(x-q))
+    return np.array([own, shared, *(base+d for base in (shared, own) for d in increments)]).T
 
 
 def run(tags, train, shift=0, nominal=None, detail=False):
@@ -148,7 +155,8 @@ def run(tags, train, shift=0, nominal=None, detail=False):
         loss = np.logaddexp(0., z*(1-2*y[:, None]))
         means.append(loss.mean(0))
         print(names, "entry n, X, Y, XY", len(x), x.sum(), y.sum(), x@y,
-              "loss own shared latest stale", means[-1], "miss", ((z >= 0) != y[:, None]).sum(0))
+              "own shared latest stale direct direct-stale", means[-1],
+              "miss", ((z >= 0) != y[:, None]).sum(0))
         if detail:
             for flag in (True, False):
                 ix = sync == flag
@@ -159,8 +167,12 @@ def run(tags, train, shift=0, nominal=None, detail=False):
     if len(means) == 4:
         m = np.mean(means, axis=0)
         g = np.subtract(*np.array(means).T[[1, 2]])
+        d = np.subtract(*np.array(means).T[[0, 4]])
+        stale = np.subtract(*np.array(means).T[[5, 4]])
         print("support", support, "means", m, "savings vs latest", m-m[2],
               "wins over shared", sum(g > 0), "omit", (g.sum()-g)/3)
+        print("own - direct", d, "omit", (d.sum()-d)/3)
+        print("direct stale - direct omit", (stale.sum()-stale)/3)
     return keys
 
 
@@ -181,6 +193,7 @@ def main(folder):
         contributions.append(c)
     c = np.mean(contributions, axis=0)
     print("replay", count, starts, c.sum(), c)
+    print("omit contributions", (4*c-np.array(contributions))/3)
     assert (count, starts) == (1121, 1052) and abs(c.sum()-.004854) <= .000002
     assert {r[2] for r in train.values()} == {0, 1}
     keys = run(tags, train, nominal=nominal, detail=True)
