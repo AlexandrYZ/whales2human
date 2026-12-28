@@ -7295,3 +7295,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4247](https://github.com/DenisSergeevitch/whales2human/pull/4247) · [T-4247](experiments/travel-window/README.md) · No discovery changed. Two numerical estimates can agree even when admissible source locations give opposite answers about available travel time. The measured windows and earlier inconclusive pace result remain unchanged. No hearing or reaction established.
 
+2026-12-28 · @lebedevilya with Antigravity · [NEW] · No discovery changed. Exploratory reanalysis of [coda click-count jump locality and up-vs-down asymmetry](theories/failed/coda-click-count-transitions.md) on familiar public catalogues (`S19A`, `S782M`, `S02`) yielded `HETEROGENEOUS_OR_NULL` under the frozen pre-registration (`f8de8dae15`): `S19A` fails the date-cluster bootstrap CI locality gate (`[-0.9941, +0.0117]`), `S782M` locality is restricted to `HEL` (absent in `BAL`), and up-vs-down asymmetry is null in both primary oceans. No discovery or progress-bar check changed.
+
+

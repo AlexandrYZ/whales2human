@@ -66555,3 +66555,16 @@ python3 -I experiments/s782m-ici-cv-vs-duration/check.py --data-dir "$D" --score
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3139`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
+### Click-count jump locality and up-vs-down asymmetry across oceans (`S19A`, `S782M`, `S02`)
+
+[Result](../theories/failed/coda-click-count-transitions.md) · [report](coda-click-count-transitions/report.md) · [plan](coda-click-count-transitions/plan.md) · [scorer](coda-click-count-transitions/score.py) · [stdlib verifier](coda-click-count-transitions/check.py) · [results JSON](coda-click-count-transitions/results.json). Reuses pinned `S19A` (`17b37605...`), `S782M` (`67148f6e...`), and `S02` (`96bbf264...`) outside the repository.
+
+```bash
+python3 -I experiments/coda-click-count-transitions/score.py --self-test
+python3 -I experiments/coda-click-count-transitions/score.py --data-dir "$D"
+python3 -I experiments/coda-click-count-transitions/check.py --data-dir "$D"
+```
+
+Expect `SELF_TEST_PASS`, `VERDICT=HETEROGENEOUS_OR_NULL` (`S19A` `Delta_step=-0.5962`, 95% CI `[-0.9941, +0.0117]`; `S782M` `Delta_step=-0.0902`, `p=0.0005`; `A_up` null in both primary oceans), and `CHECK_PASS verdict=HETEROGENEOUS_OR_NULL max_exact_diff=0.000e+00 blocks=8`.
+
+
