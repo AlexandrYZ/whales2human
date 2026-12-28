@@ -25,6 +25,14 @@ Within baseline (`ExposureType == 'BP'`) consecutive `RC -> BUZZ` transitions of
 - **Strongest competing explanation:** Known sperm whale echolocation physics (buzzes are produced at lower source level during close-range prey capture, plus rapid-click clipping/filtering differences).
 - **Next decisive test:** Test whether buzz-to-RC source-level drop predicts prey-capture success or post-buzz pause duration on independent DTAG deployments.
 
+
+
+## `BP` Row-Label Clarification & Deduplicated Pre-Sonar Date-Grouped Sensitivity
+
+**Labeling clarification:** In `S299R`, `ExposureType == 'BP'` is a row-level recording category that also recurs **after** a tag's first active sonar exposure (`CAS`/`HPS`/`MPS`), and the table contains repeated `(ind, sfromtot)` entries (e.g., `sw16_134b` at `7955.6 s`). The frozen scores above are therefore reported as all-`BP` row summaries. Note also that `zpeak0` is a tag-recorded peak amplitude rather than an independently calibrated emitted source level.
+
+**Deduplicated pre-sonar sensitivity (one row per `(ind, sfromtot)` strictly before each tag's first `CAS`/`HPS`/`MPS`, with same-day tags grouped by deployment date `ind[:-1]`):** `1003` distinct trains across `15` tags (`tag mean = -14.3848`) and `12` deployment dates: **`-14.4473`** (`0/12` positive dates, exact two-sided sign-flip `p = 0.0005`).
+
 ## Reproduction
 
 ```bash
