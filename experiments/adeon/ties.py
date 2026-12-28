@@ -6,15 +6,22 @@ NAME is an entry of calibration-depth.json, CLICKS a folder with the .npz files 
 TABLE.csv gets the tracks with equal values in the order in which they come. On every machine they should be the same.
 
 lander.whales gives an echo to a click by going through the candidates from the best supported to the least. The support is a small whole number, so many are equal, and np.argsort leaves the order of equals open.
-On processors with AVX-512 it comes out differently from others. `lander.py` stays as it was when the tables were made. NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR" shows the other order on the same machine."""
+On processors with AVX-512 it comes out differently from others. `lander.py` stays as it was when the tables were made. The last line comes from a second Python in which numpy is told to do without AVX-512
+(names of numpy 2.5, a machine without it shows no change there)."""
 import csv
 import json
+import os
+import pickle
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
 
 import lander
+
+WITHOUT = "X86_V4 AVX512_ICL AVX512_SPR"
 
 
 class Ordered:
@@ -68,10 +75,18 @@ def main(name, clicks, audit=None, table=None):
     rows = {r["recording"].split(".flac")[0]: r.get("status") for r in csv.DictReader(open(audit))} if audit else None
     paths = [p for p in sorted(Path(clicks).glob("*.npz")) if rows is None or p.stem in rows]
     here = track(paths, cal, depth, np)
+    if table == "--pickle":
+        return pickle.dump(here, open(os.environ["TIES_OUT"], "wb"))
     print(f"{name}: {len(paths)} recordings, {sum(map(len, here.values()))} tracks as numpy {np.__version__} orders equal values on this machine")
-    ways = {"equal values as they come": Ordered(False), "equal values from behind": Ordered(True), "every delay one float32 step off": "step"}
+    ways = {"equal values as they come": Ordered(False), "equal values from behind": Ordered(True), "every delay one float32 step off": "step", "numpy without AVX-512": None}
     for way, how in ways.items():
-        other = track(paths, cal, depth, how)
+        if how is None:
+            with tempfile.TemporaryDirectory() as tmp:
+                out = str(Path(tmp) / "tracks.pkl")
+                subprocess.run([sys.executable, __file__, name, clicks, audit or "", "--pickle"], check=True, env=dict(os.environ, NPY_DISABLE_CPU_FEATURES=WITHOUT, TIES_OUT=out))
+                other = pickle.load(open(out, "rb"))
+        else:
+            other = track(paths, cal, depth, how)
         if way == "equal values as they come":
             first = other
         ch, m = {k: not same(here[k], other[k]) for k in here}, moved(here, other)
