@@ -179,3 +179,5 @@ unchanged. These pairs can depend on the rectangle. They do
 **not** by themselves prove necessity when the offers may vary.
 
 [Independent checks for the two designs and shorter windows](mixed-check.md).
+
+[Exact lengths at minimum prices](mixed-length.md) improve the earlier bounds.

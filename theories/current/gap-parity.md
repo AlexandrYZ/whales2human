@@ -29,7 +29,9 @@ Three practical cautions follow.
   Suppose a parity costs one unit and verifying true adjacency
   costs two. Four units per window can suffice using different
   designs on different windows. A single fixed pair of quotas
-  can require six. These prices are for illustration.
+  can require six. At the four-unit limit the
+  [shortest window](../../experiments/gap-parity/mixed-length.md)
+  has eleven retained marks. These prices are for illustration.
 * [False records change the answer](../../experiments/gap-parity/noise.md).
   If an unrelated event can enter the stream without a genuine
   transition, even complete parity information can fail. A flag

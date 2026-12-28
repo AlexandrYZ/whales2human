@@ -86,7 +86,7 @@ Write n=2r−1. For example n=3 at r=2 or n=5 at r=3.
 | [True adjacency, earlier result](https://github.com/weals-theater/whales2human/blob/994e9e647f1cae613c6b1eaf9c7b3f31e1d76966/experiments/regime-audits/sharp.md) | n | 3n+5 | 3 checks, 14 marks |
 | [Parity alone](compact.md) | 2n | 3n+5 | 6 checks, 14 marks |
 | [Fixed maxima a adjacency and p parity](mixed.md) | 2a+p≥2n | 3n+5 | e.g. 2 and 2 |
-| [Exchangeable budget](mixed.md) at prices 2 and 1 | ceil(4n/3) cost units | 3n+5 or [shorter](mixed-check.md) | 4 units, 14 marks suffice |
+| [Exchangeable budget](mixed.md) at prices 2 and 1 | ceil(4n/3) cost units | [Exact length at this budget](mixed-length.md) | 4 units, 11 marks |
 | [Insertions, joint parity and authenticity](noise.md) | 2n joint checks | 4n+5 | 6 checks, 17 marks |
 | [Insertions, different gaps](separate.md) | 4n single checks | 8n+5 | 12 checks, 29 marks |
 
@@ -120,8 +120,11 @@ Write n=2r−1. For example n=3 at r=2 or n=5 at r=3.
    rule for arbitrary permitted combinations. Four units at r=2
    work only because we can ask four parities on one design and
    one adjacency plus two parities on another. No fixed pair of
-   maxima costing four works. At r=3, seven units suffice with
-   sixteen marks using the shorter construction.
+   maxima costing four works. A [post hoc length proof](mixed-length.md)
+   and [planned check](short-plan.md) sharpen the earlier
+   [construction](mixed-check.md). At these minimum prices,
+   eleven marks are necessary and sufficient for r=2. At r=3
+   the corresponding figures are seven units and sixteen marks.
 5. [Insertion plan](noise-plan.md) after the compact construction.
    A false record here does not advance the true state. The same
    effective kernels can give λ=1/10, 0 or −1/8. Even complete
@@ -142,21 +145,24 @@ Write n=2r−1. For example n=3 at r=2 or n=5 at r=3.
 
 From this directory with Python 3.12.14 and assertions enabled.
 No library installs, network access, input records or random seeds
-are needed. The last two programs import neighboring modules.
+are needed. The last three programs import neighboring modules.
 
 ```sh
 python -I -B independent.py
 python -I -B compact.py
 python -I -B power.py
 python -I -B noise.py
+python -I -B mixed-length.py
 python -B mixed-check.py
 python -B fixed.py
+python -B short.py
 ```
 
 Compare stdout with the corresponding files
 [all lengths](independent.txt), [word identities](compact.txt),
-[power](power.txt), [insertions](noise.txt), [mixed](mixed-check.txt)
-and [fixed quotas](fixed.txt). Methods and checks are described in
+[power](power.txt), [insertions](noise.txt), [short identities](mixed-length.txt),
+[mixed](mixed-check.txt), [fixed quotas](fixed.txt) and
+[interpolation](short.txt). Methods and checks are described in
 the linked notes. Codex derived the identities and wrote the proof
 and tests. Separate Codex agents implemented first returns with an
 augmented parity state, exact word contractions, additional
