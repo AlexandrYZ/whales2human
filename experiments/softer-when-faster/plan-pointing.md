@@ -59,6 +59,8 @@
 | **Its echo off the surface** | +0.80 (0.37 to 1.29) | **-1.65 (-1.99 to -1.28)** | **+2.45 (+1.88 to +3.04)** |
 | The click less its echo | +0.27 (-0.21 to +0.86) | +2.32 (1.84 to 2.80) | -2.05 (-2.73 to -1.30) |
 
-With the three other beams the echo gives +1.3 to +3.6, each range above zero.
+With the three other beams the echo gives +1.3 to +3.6, each range above zero. The third line is the middle of the differences, not the difference of the middles.
 
-**But a softer click on top of this pointing does not fit either.** It would lower both by the same, and the click would still lose 2.3 dB more than its echo. It does not. So our whales point in other ways than those off Dominica, or the beam is less narrow than the published one. With 15 dB less to all sides in place of 24, a click that is some 1 dB softer fits both (+0.9 and +1.3).
+Two things the text above did not say: the 8 and 26 degrees are the middles of all 9,152 half minutes with echoes, for the 664 tracks they are 7 and 25. And each side of a tag's track gets its angles and loudness three times by lot, not 20 times as in the first question.
+
+**But a softer click on top of this pointing does not fit either.** It would lower both by the same, and the click would still lose 2.3 dB more than its echo. It does not. This combination of posture, beam and sound paths does not fit, and the comparison cannot tell which of them is wrong. With 15 dB less to all sides in place of 24, a click that is some 1 dB softer fits both (+0.9 and +1.3).
