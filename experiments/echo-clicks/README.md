@@ -22,15 +22,15 @@ Chance: the same with the distance moved by 30, 45, -30 and -45 ms. The code is 
 
 ## Test on known whales
 
-Seven whales near the Bahamas, heard at five hydrophones ([SMONACO](../../SOURCES.md#smonaco-bahamas-workshop-recordings), 25 March 2002, 20 minutes, places by the tracker of @abarsegov). We took every run of four successive peaks, 2,502 groups. A peak is a direct click if a tracked whale puts it at two or more other hydrophones within 12 ms. It is an echo if it comes within 15 ms of the surface echo that the whale's place predicts. We asked for 80% before the run.
+Seven whales near the Bahamas, heard at five hydrophones ([SMONACO](../../SOURCES.md#smonaco-bahamas-workshop-recordings), 25 March 2002, 20 minutes, places by the tracker of @abarsegov). We cut the peaks into blocks of four, one after the other without overlap, and left out blocks with a gap over 700 ms: 2,502 groups. A peak is a direct click if a tracked whale puts it at two or more other hydrophones within 12 ms. It is an echo if it comes within 15 ms of the surface echo that the whale's place predicts. We asked for 80% before the run.
 
 | Marked clicks | All | Echo | Direct | Unknown | Echo among known |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | By the check | 205 | 71 | 16 | 118 | **82%** |
 | Distance moved, four ways together | 125 | 8 | 53 | 64 | 13% |
-| Any later click, no check | | | | | 9% |
+| No check: every peak with an earlier one 46 to 700 ms before it in its group | | | | | 9% |
 
-It finds 71 of 283 known echoes, one in four. So among marked clicks **of known origin** most are echoes. Of all 205 marked, 71 are shown to be echoes; more than half would need 32 of the 118 unknown ones to be echoes too. An unmarked click may still be an echo.
+It finds 71 of 283 known echoes, one in four. The 283 are those with an earlier peak 46 to 700 ms before them in the same group. In all four places of the groups there are 374 known echoes, 286 in places two to four; the check cannot find the others. So among marked clicks **of known origin** most are echoes. Of all 205 marked, 71 are shown to be echoes; more than half would need 32 of the 118 unknown ones to be echoes too. An unmarked click may still be an echo.
 
 **Checked by @abarsegov** ([comment](https://github.com/DenisSergeevitch/whales2human/pull/4250#issuecomment-8132583369), [plan](https://github.com/abarsegov/whales2human/blob/69cb5255c88a94cbd3a763e6807fbf23825f5c29/experiments/echo-marks-plan.md), [results](https://github.com/abarsegov/whales2human/blob/7ce7adecbf3474d808942a6527f05920b523b71c/experiments/echo-marks.md)): 71 of 87 and 71 of 283 come out again. A stricter question asked only for the next peak after a direct click and counted every unknown peak against the check. There 61 of 113 marked peaks are still echoes, but the lead over moved distances can be as small as 3 points, and it is gone in the worst case without receiver 1 or 2, so their planned test of robustness fails. Use the mark to choose what to look at by hand. It certifies neither a click nor a caller.
 
@@ -53,7 +53,7 @@ So about 150 groups at Pearl and Hermes (4%) and 35 matches in the Gulf (1%) hol
 - It says nothing about echoes that come within 46 ms or that are as loud as the click.
 - 595 calls of Blake Escarpment are reserved by other work and were not opened.
 
-**What would count against it:** another recording with tracked whales where fewer than 80% of the marked clicks are echoes.
+**What would count against it:** another recording with tracked whales where fewer than 80% of the marked clicks **of known origin** are echoes, the measure used here (71 of 87). Marks of unknown origin are reported beside it (here 71 of all 205 are confirmed).
 
 ## Recount
 
