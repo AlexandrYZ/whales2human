@@ -27,17 +27,25 @@ We took all issued [frame locators](../stereo-spacing/output.txt), including thr
 | 0–150 s | 49 | 125 | 49 | 49 | 0 |
 | 150–358 s | 11 | 36 | 11 | 11 | 0 |
 
-At frame 7,478,154 the last two B intervals allow −64 to −60 then −63 to −59 samples. The last A mark lies between them in time and requires −28 to −23. A straight line cannot leave both end values that far behind in between. At 9,444,462 one A interval spans −38 to +101 because of competing peaks. We retained that full range. The other marks still rule out a common line.
+At frame 7,478,154 the last two B intervals allow −64 to −60 then −63 to −59 samples. The last A mark lies between them in time and requires −28 to −23. A line between those B values must stay between −64 and −59 at A. At 9,444,462 one A interval spans −38 to +101 because of competing peaks. We retained that full range. The other marks still rule out a common line.
 
 The planned comparison passed. All shifted histories lost peak support, so the zero does **not** estimate a false-alarm rate among detectable histories. A delayed, alternating-gain copy allowed a fixed lag in all 11 later cases. With either sign of 400 ppm resampling, zero of 22 allowed a fixed lag but all 22 allowed a slope. Thus a constant-only veto would have rejected every resampled example. Removing one occupied 30 s block left 6/6, 8/8, 9/9 or 10/10 splits. Repeated centres and selection by delay make these counts descriptive. Removing the survey leaves no paired test.
 
-**Post-score stress test.** Using the known labels, copy channel 0 into channel 1 with a 64-sample lead around L marks and 24 around H marks. This gives the same split in 11/11 without any second input. It deliberately encodes the grouping. We neither re-detected the marks nor found evidence of such editing in the field. The line test assumes a copy would yield a qualifying in-range peak near its true lag. Abrupt routing changes, frequency-dependent processing, masking, echoes or one moving source can defeat that assumption or mimic multiple directions. The original decision to select distinct bands already favors a split.
+## How much did selection guarantee?
+
+**Post-score [selection check](selection.txt).** In all 11 later histories, A's last centre lies strictly between B's first and last. A line through the original B band at both ends must stay inside that band between them. The original L (−73 to −54) and H (−36 to −12) bands remain disjoint even expanded by two samples on each side. Thus the labels and timing alone force 11/11 rejections if we restrict delay to those bands. Our waveform check allowed other peaks anywhere in ±100. In four histories the resulting intervals extended outside the expanded bands. Even with those alternatives the common affine delay failed. These are selected examples from one recording.
+
+**Post-score stress test.** Using the known labels, copy channel 0 into channel 1 with a 64-sample lead around L marks and 24 around H marks. This gives the same split in 11/11 without any second input. It deliberately encodes the grouping. This first construction freezes the marks.
+
+We then [ran the original detector again](selection.py) on the full later segment. Outside the 36 edited windows the constructed second channel is now an exact synchronous copy of the first. With no edits it reproduced **0/11** histories. With edits it recovered **36/36** labelled centres and **11/11** exact six-mark histories, with no extra histories. It recovered only 36 detections in the two bands versus 202 in the original. Eight histories lacked a later return versus three originally. The construction reproduces the inputs to the forecasts, without reproducing the subsequent record. It uses the answers to set the switches, so it is an existence example only. We have no evidence of such editing in the field.
+
+The line test assumes a copy would yield a qualifying in-range peak near its true lag. Abrupt routing changes, frequency-dependent processing, masking, echoes or one moving source can defeat that assumption or mimic multiple directions. The original decision to select distinct bands already favors a split.
 
 The original later errors remain 61.88 ms with A versus 60.90 ms with B's own momentum on eight returns. A and B have no verified direct arrivals, ranges, travel times, recipient movement or shared-context measurements. For the [joining question](../../theories/current/joining-summary.md), seek synchronized spaced receivers with documented routing and separately tracked animals. Assign paths before comparing the recipient's own pace and movement to the same history plus the arriving cue.
 
 ## Replay
 
-Put the three WAVs from [webTutorialDataset.zip](https://zenodo.org/records/15878143/files/webTutorialDataset.zip) in an external directory D. Only these members are needed. Both scripts check the input hashes they use against [the ledger](../../SOURCES.md#s2094p-pamguard-stereo-examples) and the pinned table. Codex wrote both programs. The [second](recount.py) reads the original WAV again, sums the FIR directly and tests intercepts at exact rational slopes through interval endpoints. Its 66 intervals in oldest-first order agree with the [main calculation](audit.py) in newest-first order within each train. This checks computation on the same marks. No field data redistributed.
+Put the three WAVs from [webTutorialDataset.zip](https://zenodo.org/records/15878143/files/webTutorialDataset.zip) in an external directory D. Only these members are needed. The scripts check the input hashes they use against [the ledger](../../SOURCES.md#s2094p-pamguard-stereo-examples) and the pinned table. Codex wrote the three checks and reused the [#2094 detector](../stereo-spacing/score.py) by @alexalexalex333000-ctrl with Codex for re-detection. The [second](recount.py) reads the original WAV again, sums the FIR directly and tests intercepts at exact rational slopes through interval endpoints. Its 66 intervals in oldest-first order agree with the [main calculation](audit.py) in newest-first order within each train. This checks computation on the same marks. No field data redistributed.
 
 Python 3.12.13, NumPy 2.3.5. Run from the repository root in a POSIX shell with D set.
 
@@ -50,6 +58,8 @@ python3 -m venv "$d/env"
 "$d/env/bin/python" -m pip install numpy==2.3.5
 "$d/env/bin/python" -I "$p/audit.py" "$D" > "$d/result.txt"
 "$d/env/bin/python" -I "$p/recount.py" "$D" > "$d/recount.txt"
+"$d/env/bin/python" -I "$p/selection.py" "$D" > "$d/selection.txt"
+diff -u "$p/selection.txt" "$d/selection.txt"
 diff -u "$p/result.txt" "$d/result.txt"
 diff -u "$p/recount.txt" "$d/recount.txt"
 ```
