@@ -7330,3 +7330,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288) · No discovery changed. [T01 departure calibration](theories/failed/departure-calibration.md) audits a score on the two known dives from #172. Tempo lost to prior motion. No listener or progress check passed.
 
+2026-12-28 · @lebedevilya · [NEW] · No discovery changed and the progress bar is unchanged. [Within-type tempo autocorrelation decay across oceans](theories/failed/tempo-memory-decay.md) ran a pre-registered lag 1–5 Nickell-bias-adjusted test on reused `S19A` and `S782M` (plus `S01` ~96% Dominica overlap check) and scored `HETEROGENEOUS_OR_NULL`: Dominica (`S19A`, `r_adj(1) = +0.5301`, `Delta_decay = +0.5618`) and Balearic (`S782M_BAL`, `r_adj(1) = +0.3160`, `r_{2|1} = -0.0251`) both passed `AR1_SHORT_MEMORY`, whereas Hellenic (`S782M_HEL`, `r_adj(1) = -0.1741`, `r_adj(2) = +0.3453`) showed an alternating odd/even lag pattern that neutralized pooled `S782M` (`r_adj(1) = +0.0420`). Stage 2 vocal-sequence analysis only; no listener or progress check moved.
+

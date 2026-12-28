@@ -66649,3 +66649,15 @@ python3 -I experiments/s782m-ici-cv-vs-duration/check.py --data-dir "$D" --score
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3139`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
+### Within-type tempo autocorrelation decay across oceans (`S19A`, `S782M`, `S01` overlap)
+
+[Result](../theories/failed/tempo-memory-decay.md) · [plan](tempo-memory-decay/plan.md) · [report](tempo-memory-decay/report.md) · [scorer](tempo-memory-decay/score.py) · [stdlib verifier](tempo-memory-decay/check.py) · [results JSON](tempo-memory-decay/results.json). Reuses pinned `S19A` (`17b37605...`), `S782M` (`67148f6e...`), and `S01` (`1856c8bf...`, ~96% Dominica overlap) outside the repository plus `tools/coda-pairs.csv`.
+
+```bash
+python3 -I experiments/tempo-memory-decay/score.py --self-test
+python3 -I experiments/tempo-memory-decay/score.py --data-dir "$D" --json-out experiments/tempo-memory-decay/results.json
+python3 -I experiments/tempo-memory-decay/check.py --data-dir "$D" --score-json experiments/tempo-memory-decay/results.json
+```
+
+Expect `SELF_TEST_PASS`, `VERDICT=HETEROGENEOUS_OR_NULL` (`S19A_primary` `r_adj(1) = +0.5301` `AR1_SHORT_MEMORY`; `S782M_primary` `r_adj(1) = +0.0420` `HETEROGENEOUS_OR_NULL`; `S782M_BAL` `+0.3160` `AR1_SHORT_MEMORY`; `S782M_HEL` `-0.1741` / `r_adj(2) = +0.3453`), and `CHECK_PASS max_diff=4.385e-15 verdict=HETEROGENEOUS_OR_NULL`.
+
