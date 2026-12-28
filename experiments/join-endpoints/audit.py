@@ -181,9 +181,25 @@ def check(edges):
     return "unclear"
 
 
+def rotate(band, rows):
+    n = len(rows)
+    assert n == 9
+    counts = []
+    for k in range(1, n):
+        trial = Counter(classify([a[0], b[1], a[2], b[3]])
+                        for a, b in zip(rows, rows[k:]+rows[:k]))
+        counts.append((trial["pass-clean"], trial["swap-clean"]))
+    cross = Counter(check([a[0], b[1], a[2], b[3]])
+                    for j, b in enumerate(rows) for i, a in enumerate(rows) if i != j)
+    assert sum(cross.values()) == 72
+    assert list(map(sum, zip(*counts))) == [cross["pass-clean"], cross["swap-clean"]]
+    print(band, "rotations (pass, swap)", counts, "of 72", cross["pass-clean"], cross["swap-clean"])
+
+
 def audit(root, pairs, files):
     clips = {i: read_clip(root / Path(r["path"]).name, r) for i, r in files.items()}
     totals = {}
+    readable = {"near": [], "far": []}
     print("band clips outcome full0 partial0 full2 partial2")
     for band, i, j, k in pairs:
         a, u = clips[i]
@@ -191,6 +207,10 @@ def audit(root, pairs, files):
         edges = u+v
         times = [60000, len(a)//4-60000, 60000+k, len(b)//4-60000+k]
         cases = {}
+        # Post-score check: independently locate a 50 ms anchor of the second crop.
+        anchor = b[4*60000:4*66000]
+        if same(a, b, k):
+            assert a.find(anchor) == a.rfind(anchor) == 4*(60000+k)
         if not same(a, b, k) or any(same(a, b, k+d) for d in (-12, 12)):
             cases["observed"] = "clock"
         elif min(abs(x-y) for x, y in itertools.combinations(times, 2)) <= 720:
@@ -198,6 +218,7 @@ def audit(root, pairs, files):
         elif any(isinstance(e, str) for e in edges):
             cases["observed"] = "/".join(e if isinstance(e, str) else "." for e in edges)
         else:
+            readable[band].append(edges)
             for name, test in [("observed", edges), *plants(edges)]:
                 cases[name] = classify(test)
                 assert check(test) == cases[name], (i, j, name)
@@ -206,6 +227,8 @@ def audit(root, pairs, files):
             totals.setdefault((band, name), Counter())[result] += 1
     for key, counts in sorted(totals.items()):
         print(*key, dict(sorted(counts.items())))
+    for band, rows in readable.items():
+        rotate(band, rows)
 
 
 if __name__ == "__main__":
