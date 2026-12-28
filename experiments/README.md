@@ -8138,6 +8138,25 @@ stereo frames. The spectral check recovers the control in clip 1260.
 python3 -I experiments/listener_sensitivity.py
 ```
 
+## Seven-date screens together
+
+[Result and limits](seven-date-screen.md). Of 43 screens reported by
+21 December 2026 on the seven development dates, 11 won on at least five,
+against 9.74 from coin flips. Inconclusive. Needs no whale data.
+
+```sh
+python -I experiments/seven_date_screen.py
+```
+
+## Win counts of useless cues
+
+[Result](seven-date-null.md). Shuffled cues win at least five of seven dates in
+27.4% of runs, 5% to 85% by screen. Needs NumPy and S01, under two minutes.
+
+```sh
+python -I experiments/seven_date_null.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
 ## Listener depth
 
 [F05](../theories/failed/fast-listener.md) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and the [S06](../SOURCES.md#s06-depth-and-posture) v2 tag files from [Dive forecasts](#dive-forecasts). Download the listed files manually to the same external `D` directory. The listener script checks SHA-256 against [inputs.sha256](inputs.sha256). It reads eleven of the twelve sensor files. The third-ranked 078b contributes only to the annotation inventory. No manual row selection or audio interpretation is needed to reproduce these calculations.
@@ -24076,6 +24095,24 @@ python3 experiments/unseen-turns/rebuild.py scatter "$D"     # smoothing the bea
 python3 experiments/unseen-turns/rebuild.py tables "$D"      # writes fine-*.csv into $D
 python3 experiments/unseen-turns/season.py write "$D"        # writes course-*.csv beside the program
 ```
+
+## Sideways reversal
+
+[T-2575 report](../theories/current/sideways-reversal.md) · [Plan and four forecast hashes](sideways-reversal/plan.md) · [Later checks and echo hash](sideways-reversal/challenge.md) · [Block errors](sideways-reversal/blocks.csv)
+
+From the repository root use Python 3.11+ with NumPy (tested on 3.12.14 and 2.3.5). Fetch only @abarsegov's derived tables from [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272), [SADEON terms and credit](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive). Keep D outside the checkout.
+
+```sh
+D=$(mktemp -d)
+base=https://raw.githubusercontent.com/abarsegov/whales2human/cb4ce4431e8755e7f22bc4cd5d7ac398598470fa/experiments/adeon/corrected
+for table in season-forecasts later-forecasts echo-tracks
+do
+    curl -fsSL "$base/$table.csv" -o "$D/$table.csv"
+done
+python3 -I experiments/sideways-reversal/score.py "$D" --challenge
+```
+
+Expect 376 reversals in 1,305 rows across 32 blocks. Brier 0.1998660 to 0.1958824. The planned verdict is `candidate`. Removing the three most favourable blocks and refitting gives −0.0001410 improvement. Screening current and earlier recordings for echo fit leaves 71/211 and −0.0027231 on refit. The original tables in [adeon](adeon/) give 377/1,296 and +0.0025493. Add `--misses` to list all 371 rows misclassified by either primary model. Omit `--challenge` for the pre-score tests alone. The [script](sideways-reversal/score.py) verifies the input hashes and reads the published estimates directly. No audio extraction or manual matching.
 
 ## Neighbours and the course of the group
 
