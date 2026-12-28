@@ -63,8 +63,6 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4041 · Disputed duplicate rows](ambiguous-links.md) · [#4041](https://github.com/DenisSergeevitch/whales2human/pull/4041). All choices of the listed rows leave a positive opening-to-closing gain in S01 and S19A. Test alternative name assignments and segment boundaries with localized callers.
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
-[T-4495 · Which independent role checks narrow the true switch rate?](switch-range.md) · Endpoint models for the full frequency interval at a fixed expected shuffle sign. Can the two retained classes be calibrated separately? · [@weals-theater · #4495](https://github.com/DenisSergeevitch/whales2human/pull/4495)
-
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
 
 [T-3725 · When one recorder misses a direction](ble-angle-loss.md) Both trains continued with matching times in 9/24 active cases. Seek the missing ≤13° versus ≥21° geometry on synchronized arrays.
@@ -220,6 +218,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3900 · When a spectral letter settles](early-spectrum.md) · Later spectra revised none of 6,456 letters. The rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition. Test the full measurement from raw waveforms with independently timed detection and label delivery. @eugeneasib · [#3900](https://github.com/DenisSergeevitch/whales2human/pull/3900) Review update. The planned rule retained 98.24% nonterminal agreement. Post hoc, six bins instead of seven corrected all 120 disagreements with zero new errors across 6,456 released spectra. Real-time availability remains untested.
 
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound.md). Pair the direction and timing at each arrival and independently constrain its range.
+
+[T-4495 · Which independent role checks narrow the true switch rate?](switch-range.md) · Endpoint models for the full frequency interval at a fixed expected shuffle sign. Can the two retained classes be calibrated separately? · [@weals-theater · #4495](https://github.com/DenisSergeevitch/whales2human/pull/4495)
 
 [T-3902 · Spectral runs across oceans](spectral-runs.md) · Full gain was −0.1168 nats on 23 Galápagos dates and +0.0385 on 14 Dominica dates. At actual changes the gains were −0.0542 and −0.0788. Fixed 75% repetition beat the run model both ways. Evaluate frozen persistence and run forecasts with independent endpoint marks and spectral labels computed at a documented time from new audio. @eugeneasib · [#3902](https://github.com/DenisSergeevitch/whales2human/pull/3902) Review update. The fixed 75% rule had already been scored on the Galápagos dates. A repeat rate learned solely from the training ocean also beat the run model both ways, including every date omission.
 
