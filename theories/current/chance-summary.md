@@ -84,6 +84,7 @@ That last page says it does not show that the effects are absent. A later note o
    In [54 clips combined in pairs](../../discoveries/six-in-mixtures.md), scattering the observed losses at random underestimated the number of intact six-click runs. For tests that require several earlier marks in a row, check losses by level above background too.
 4. Name the unit and fix its weight in the plan. Print the score with one vote per date or animal and with one vote per case, and say how much the largest unit carries.
    Several overlapping histories can change with one mark. In [a Hatteras mixture](../failed/weaker-arrivals.md#what-a-recovered-peak-can-cost), five inserted peaks interrupted 17 six-click histories. Count newly broken ones alongside those recovered.
+   A later example, [T-3810](tempo-support.md), shows how to check a filter. Score just the remaining comparisons with their **original** measurements before changing any measurements. This accounted for 8.66 of the 12.25 points lost by date.
 5. Call a range calibrated only if you measured how often it holds the truth.
 
 ## How this page was made
