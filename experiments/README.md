@@ -64470,6 +64470,19 @@ python3 -I experiments/weber-4click-audit/check.py \
 
 Expect `VERDICT: REPLICATES_FIXED_MS_4CLICK` (`S02_NC4_ALL` `+0.22734 [+0.13101, +0.35553]`, `S02_NC4_NON_REG` `+0.22996 [+0.12740, +0.35031]`, `beta_fit = +0.2699`; `S02_NC4_UNEVEN` `+0.29536` vs `S02_NC4_EVEN` `-0.13194`; `S19A_FOCAL_NC5_10` `+0.05940 [-0.08002, +0.15266]`; timing-grid sensitivity, added after scoring, even calls `-0.07220 [-0.16682, +0.02052]` without the coarse rows) and `CHECK PASS`.
 
+## Can two early groups predict later coda lags?
+
+[T-3278 follow-up](../theories/current/coda-clock-transfer.md) · [Plan and CSV version](coda-clock-transfer/plan.md).
+Save the original [S19A](../SOURCES.md#s19a-retagged-deployment) CSV
+as retag.csv in D outside the checkout. Python 3.12, standard library.
+
+```sh
+python -I experiments/coda-clock-transfer/test_method.py
+python -I experiments/coda-clock-transfer/run.py "$D/retag.csv"
+```
+
+Expect six tests, `late links original/reversed 92 0` and `Decision pass`.
+
 ## Click copies
 
 [Page](../theories/current/click-copies.md) · [plan](hear-who-copies/plan.md) (first commit of the branch). Uses [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` (SHA-256 `17b37605…069856`) for the coda clock and [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` (SHA-256 `26606776…808eb2`) for the click lists; every script checks the hashes of the files it reads. NumPy. `$D` is a local copy of the source files listed in SOURCES.md, outside the checkout. The S19A table is saved as `retag.csv`, because the scorer prints the file name.
