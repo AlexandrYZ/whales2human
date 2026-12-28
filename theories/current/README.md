@@ -19,7 +19,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-4159 · Permutation-referenced lag-1 coda click-count persistence across four ocean catalogues](cross-ocean-seq-nclicks-lag1-perm.md) · @kviz781 · [#4159](https://github.com/DenisSergeevitch/whales2human/pull/4159). Exploratory cross-ocean lag-1 persistence (`S02` `0.2841`, `S782M` `0.3466`, `S01` `0.6912`, `S03` `0.3066`, all `p < 0.01`). Next: Test lag-1 click-count persistence strictly across distinct callers on independent paired deployments.
+[T-4159 · Permutation-referenced lag-1 coda click-count persistence across four ocean catalogues](cross-ocean-seq-nclicks-lag1-perm.md) · @kviz781 · [#4159](https://github.com/DenisSergeevitch/whales2human/pull/4159). Exploratory cross-ocean lag-1 persistence (`S02` `0.2841`, `S782M` `0.3466`, `S01` `0.6992`, `S03` `0.3066`, all `p < 0.01`). Next: Test lag-1 click-count persistence strictly across distinct callers on independent paired deployments.
 
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 

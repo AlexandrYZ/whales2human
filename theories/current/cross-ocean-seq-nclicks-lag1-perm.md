@@ -8,7 +8,7 @@
 
 ## Plain-language summary
 
-Along the sequential coda order within each recording date across four ocean catalogues (`S02`, `S782M` clean+deduped, `S01`, `S03`), does click count (`nClicks = len(ICIs) + 1`) show positive lag-1 Spearman persistence above 200 within-date permutations? Excess lag-1 Spearman persistence above 200 within-date permutations: `S02` `0.2841` (`U=221`, `p=0.0001`), `S782M` `0.3466` (`U=72`, `p=0.0001`), `S01` `0.6912` (`U=84`, `p=0.0001`), `S03` `0.3066` (`U=23`, `p=0.0001`). Outcome: **`Exploratory`**.
+Along the sequential coda order within each recording date across four ocean catalogues (`S02`, `S782M` clean+deduped, `S01`, `S03`), does click count (`nClicks = len(ICIs) + 1`) show positive lag-1 Spearman persistence above 200 within-date permutations? Excess lag-1 Spearman persistence above 200 within-date permutations: `S02` `0.2841` (`U=221`, `p=0.0001`), `S782M` `0.3466` (`U=72`, `p=0.0001`), `S01` `0.6992` (`U=84`, `p=0.0001`), `S03` `0.3066` (`U=23`, `p=0.0001`). Outcome: **`Exploratory`**.
 
 ## Observed results across ocean catalogues
 
