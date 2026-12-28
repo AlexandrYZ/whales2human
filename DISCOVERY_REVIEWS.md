@@ -173,6 +173,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3588](https://github.com/DenisSergeevitch/whales2human/pull/3588) · No discovery changed. [T-3588](experiments/bearing-neighbors/README.md) No overlap with the 39 slow-click series. Model ambiguity is not an estimate of true animal separation.
 
+2026-12-27 · @eugeneasib · [#3861](https://github.com/DenisSergeevitch/whales2human/pull/3861) · No discovery changed. T-3861 · [Range at the first mark](theories/current/click-range.md) · One 255b/c deployment contributes all seven bins. The floor depends on track reconstruction and speed bounds, with no direct measure of hearing. No progress check changed. Review update. The seven minute bounds guarantee all 273 primary passes before any click timing is used. With 500 m range uncertainty, 236/273 starts retain the four-kilometre floor. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3861#issuecomment-8122506522).
+
 2026-12-27 @TeaOwl [#3666](https://github.com/DenisSergeevitch/whales2human/pull/3666) No discovery changed. [Pacific order](experiments/pacific-order/) checks the same five minutes.
 
 2026-12-27 · @ormeilu · [#3699](https://github.com/DenisSergeevitch/whales2human/pull/3699) · No discovery changed. [Only one of two rises](theories/failed/pause-follow-through.md) persisted for three minutes. Neither late warning had a previous full dive on B. Reused dates and uncertain sources leave the Listener stage unchanged.
