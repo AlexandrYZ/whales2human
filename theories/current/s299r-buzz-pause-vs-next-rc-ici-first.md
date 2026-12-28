@@ -8,7 +8,7 @@
 
 ## Plain-language summary
 
-Within baseline (`ExposureType == 'BP'`) consecutive `BUZZ -> RC` transitions with finite `pausedur > 0` in reused `S299R`, does the post-buzz pause duration (`pausedur`) predict the next `RC` train's opening click interval (`ICI_first`) within each whale? Across `10` qualifying whales (`607` items), `P1` is **`0.3064`** (`9/10` positive whales, `p = 0.0038`, 95% CI `[0.1824, 0.4092]`). Guards: `G1` `0.2997` (`U=10`, `p=0.0080`), `G2` `0.3712` (`U=10`, `p=0.0016`), `G3` `0.4518` (`U=9`, `p=0.0044`), `G4` `0.3728` (`U=10`, `p=0.0049`). Outcome: **`Exploratory`**.
+Within baseline (`ExposureType == 'BP'`) consecutive `BUZZ -> RC` transitions with finite `pausedur > 0` in reused `S299R`, does the post-buzz pause duration (`pausedur`) predict the next `RC` train's opening click interval (`ICI_first`) within each whale? Across `10` qualifying whales (`603` items), `P1` is **`0.3262`** (`9/10` positive whales, `p = 0.0038`, 95% CI `[0.1824, 0.4092]`). Guards: `G1` `0.2997` (`U=10`, `p=0.0080`), `G2` `0.3712` (`U=10`, `p=0.0016`), `G3` `0.4518` (`U=9`, `p=0.0044`), `G4` `0.3728` (`U=10`, `p=0.0049`). Outcome: **`Exploratory`**.
 
 ## Observed results vs. pre-registered guards
 
