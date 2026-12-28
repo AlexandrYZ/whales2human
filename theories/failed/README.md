@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-- [T-4195 · Partner vs. recipient median IPI (body-size proxy) coupling in S19A exchanges](s19a-turn-partner-vs-recipient-ipi.md) · @kviz781 · [#4195](https://github.com/DenisSergeevitch/whales2human/pull/4195) (`P1 = -0.2289`, `p = 0.0099`, `NOT_SUPPORTED`, reused `S19A`).
+- [T-4195 · Partner vs. recipient median IPI (body-size proxy) coupling in S19A exchanges](s19a-turn-partner-vs-recipient-ipi.md) · @kviz781 · [#4195](https://github.com/DenisSergeevitch/whales2human/pull/4195) (`P1 = -0.2191`, `p = 0.0263`, `NOT_SUPPORTED`, reused `S19A`).
