@@ -32,6 +32,12 @@ One sperm whale makes a coda, a short pattern of clicks. Another one, in another
 | **Head,** dB | +0.09 (−0.41 to +0.59) | −0.05 (−0.31 to +0.21) | −0.13 | −0.14 (−0.44 to +0.16) |
 | **Course** | +0.03 (−0.10 to +0.16) | +0.07 (−0.02 to +0.16) | +0.04 | +0.07 (−0.05 to +0.18) |
 
+**Each encounter left out once,** after the score, without a vote, by @solucas1 ([program](https://github.com/solucas1/whales2human/blob/8c59ba719b646ea3a3d253e77187e229def00a08/experiments/coda-answer-missed/after_loo.py)), run again by us with the same numbers ([output](../../experiments/coda-answer/scored/left_out.txt)):
+
+- **Loudness and course** stay "no change" whichever one goes.
+- **Silence** hangs on two. Without 3 October 2019 it would read "no change", without 29 November 2018 it is +4.5 in 100 (−1.9 to +10.8), *p* .043 uncorrected.
+- **Pace** is +3.7% (+1.0 to +6.4), *p* .001, without 3 October 2019, and +2.4% (−0.7 to +5.5), *p* .079, without 29 November 2018. No other of the 15 lifts *p* above .05.
+
 **The same rows against themselves,** at the coda less before it, without a vote: silences +1.8 in 100 (−9.4 to +13.0), loudness −0.17 dB (−0.66 to +0.33) ([output](../../experiments/coda-answer/scored/same_rows.txt)).
 
 **Encounter by encounter** ([list](../../experiments/coda-answer/scored/answer.txt)) it is more than usual in 9 of 17 for silent, 9 of 15 for pace, 4 of 17 for head and 10 of 18 for course.
