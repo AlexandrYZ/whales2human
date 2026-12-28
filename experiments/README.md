@@ -59117,9 +59117,10 @@ A="$D/S01/sperm-whale-dialogues.csv"
 B="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 python3 -I $E/score.py "$A" "$B" | diff - $E/output.txt
 python3 -I $E/check.py "$A" "$B" | diff - $E/check.txt
+python3 -I $E/after_review.py "$A" "$B" | diff - $E/after_review.txt
 ```
 
-Expect no difference. The class `mean_middle` gives the published numbers of both pages, such as +0.05228 for `S01 W_0_5` and +0.04781 for T-1866. `listed_type` gives +0.03381 and +0.03470. The check ends with `ALL AGREE`. On eight cores busy with other work the first took 8 to 20 minutes and the second about 5.
+Expect no difference. The class `mean_middle` gives the published numbers of both pages, such as +0.05228 for `S01 W_0_5` and +0.04781 for T-1866. `listed_type` gives +0.03381 and +0.03470. The check ends with `ALL AGREE`. On eight cores busy with other work the first took 8 to 20 minutes and the second about 5. `after_review.py` was added after the review, reads the tables with `check.py` and takes seconds.
 
 ## Accent inside one clan
 

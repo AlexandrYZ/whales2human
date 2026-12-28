@@ -159,10 +159,8 @@ def saved(path):
     return out
 
 
-def main():
-    s01_path, s19a_path = map(Path, sys.argv[1:3])
-    old = saved(Path(__file__).with_name("output.txt"))
-    raw19, raw01 = read(s19a_path, False), read(s01_path, True)
+def name_types(raw01, raw19):
+    """Give a call of S01 the type of the closest call of S19A on its tag, all gaps within 2 ms."""
     look = defaultdict(list)
     for r in raw19:
         look[r["tag"], len(r["gaps"])].append(r)
@@ -170,6 +168,13 @@ def main():
         near = [(np.abs(q["gaps"] - r["gaps"]).max(), k) for k, q in enumerate(look[r["tag"], len(r["gaps"])])]
         best = min(near, default=(1, 0))
         r["type"] = look[r["tag"], len(r["gaps"])][best[1]]["type"] if best[0] <= 0.002 else ""
+
+
+def main():
+    s01_path, s19a_path = map(Path, sys.argv[1:3])
+    old = saved(Path(__file__).with_name("output.txt"))
+    raw19, raw01 = read(s19a_path, False), read(s01_path, True)
+    name_types(raw01, raw19)
 
     far, wide = (lambda d, over: abs(d) > 15), (lambda d, over: (d > 5) & (d <= 15))
     five, late = (lambda d, over: (d > 0) & (d <= 5)), (lambda d, over: (d > 1) & (d <= 5))
