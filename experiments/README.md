@@ -64828,5 +64828,5 @@ E=experiments/caller-hunts; D=your-folder
 python3 -I $E/tags.py CODAS.csv clall.txt S06 | diff - $E/tags.txt && echo the same            # a quarter of a minute
 python3 -I $E/second_tags.py CODAS.csv clall.txt | diff - $E/second_tags.txt && echo the same  # a minute and a quarter, no other packages
 python3 -I $E/false_rows.py clall.txt $D | diff - $E/false_rows.txt && echo the same           # two minutes
-for w in 0 1 2 3 4 5 6 7 8 9; do python3 -I $E/tags.py CODAS.csv clall.txt S06 $D $w; done | diff - $E/laid.txt && echo the same     # a few minutes each: what the test would say if the callers did as these whales
+for w in 0 1 2 3 4 5 6 7 8 9; do python3 -I $E/tags.py CODAS.csv clall.txt S06 $D $w 8; done | diff - $E/laid.txt && echo the same     # two to three hours with 8 processes, 17 hours with one: what the test would say if the callers did as these whales
 ```

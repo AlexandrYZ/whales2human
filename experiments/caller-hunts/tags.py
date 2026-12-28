@@ -1,10 +1,11 @@
 """Where the rule comes from: tagged whales off Dominica. Does a hunt begin within 30 s after the wearer's own call, and after any of its codas? Counts only.
 
 python3 tags.py CODAS.csv CLICKS.txt S06_FOLDER                codas of S19A, clicks of S429C, depths of S06
-python3 tags.py CODAS.csv CLICKS.txt S06_FOLDER FOLDER WORLD   what the test at Blake Escarpment would say with these whales in the place of the callers there, in recordings of that sea without a call.
-                                                               FOLDER as for callers.py. WORLD 1 to 9: if they did as off Dominica, and if calls and hunts had nothing to do with each other. 0: how many clicks get lost there"""
-import collections, csv, pathlib, sys
-if "--help" in sys.argv or len(sys.argv) not in (4, 6): print(__doc__); raise SystemExit
+python3 tags.py CODAS.csv CLICKS.txt S06_FOLDER FOLDER WORLD [JOBS]   what the test at Blake Escarpment would say with these whales in the place of the callers there, in recordings of that sea without a call.
+                                                               FOLDER as for callers.py. WORLD 1 to 9: if they did as off Dominica, and if calls and hunts had nothing to do with each other. 0: how many clicks get lost there.
+                                                               JOBS: so many processes side by side, 1 if not given. The answers are the same. Not on Windows"""
+import collections, csv, os, pathlib, pickle, sys
+if "--help" in sys.argv or len(sys.argv) not in (4, 6, 7): print(__doc__); raise SystemExit
 import numpy as np
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parents[2] / "tools")]
 import s06
@@ -147,10 +148,25 @@ def piece(rng, end, how, them, company, share):
     return [r for r, f in zip(rows, found) if f], [r for r, f in zip(rows, found) if not f], inside(company), t[(t >= s) & (t < s + end)] - s
 
 
+def shared(said, got, jobs=int(sys.argv[6]) if len(sys.argv) > 6 else 1):
+    """The numbers of the made-up studies. With JOBS above 1 every process gets its share, and at the end the first one has the answers of all, in order. Each study draws from a seed of its own."""
+    parts = []
+    for j in range(jobs if jobs > 1 else 0):
+        r, w = os.pipe()
+        if not os.fork():
+            yield from range(j, TRIES, jobs)
+            with open(w, "wb") as f: pickle.dump(list(zip(said, got)), f)
+            os._exit(0)
+        os.close(w); parts.append(open(r, "rb"))
+    if jobs == 1: yield from range(TRIES)
+    parts = [pickle.load(f) for f in parts]
+    for k in range(TRIES if parts else 0): x, y = parts[k % jobs][k // jobs]; said.append(x); got.append(y)
+
+
 def laid(words, how, heard, them=own, company=other, share=HEARD, detected=DETECTED):
     """heard: the share of the callers whose hunting reaches the recorder at all."""
     said, got = [], []
-    for k in range(TRIES):
+    for k in shared(said, got):
         rng = np.random.default_rng([callers.SEED, world, k]); S = [], []
         for some, (key, _, hosts) in zip([x[1] for x in H], H):
             end = int(some[0]["end"]); t0, v0 = there[key[0], str(hosts[rng.integers(len(hosts))])]; k0 = t0 < end; t0, v0 = t0[k0], v0[k0]; u = some[0]["u"]; rows, lost, beside_, hunt = piece(rng, end, how, them, company, share)
