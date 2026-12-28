@@ -18,19 +18,36 @@ def bounds(pairs, budget, boost=False):
         source, other = (q, p) if boost else (p, q)
         if 0 < source < 1:
             room = 1 - source if boost else source
-            moves.append((other / (1 - source), room))
-    if budget <= 0 or budget > math.fsum(room for _, room in moves):
+            moves.append((other / (1 - source), room, p, q))
+    if budget <= 0 or budget > math.fsum(move[1] for move in moves):
         return None
+
+    def verify(move, take):
+        # Scale the reduced side back to the requested mass. For a late
+        # boost this scales all non-late rows, including the early ones.
+        slope, room, p, q = move
+        scale = (room - take) * (1 - room) / (room * (1 - room + take))
+        assert 0 <= scale <= 1 + 1e-12
+        rest = max(0, 1 - p - q)
+        raw = (p*scale, q, rest*scale) if boost else (p*scale, q, rest)
+        a, b, c = (x / sum(raw) for x in raw)
+        assert abs(a + b + c - 1) < 1e-12
+        loss, gain = p-a, b-q
+        direct, spill = (gain, loss) if boost else (loss, gain)
+        assert abs(direct - take) < 1e-10 and abs(spill - slope*take) < 1e-10
 
     def greedy(reverse):
         left = budget
         result = 0.0
-        for slope, room in sorted(moves, reverse=reverse):
+        for move in sorted(moves, key=lambda x: x[0], reverse=reverse):
+            slope, room, _, _ = move
             take = min(left, room)
+            verify(move, take)
             result += slope * take
             left -= take
             if left <= 0:
                 break
+        assert abs(left) < 1e-9
         return result
 
     # room is p when reducing early and 1-q when increasing late.
@@ -39,12 +56,13 @@ def bounds(pairs, budget, boost=False):
     for _ in range(60):
         factor = (lo + hi) / 2
         moved = [room * (1 - room) * (1 - factor) / (1 - room + room * factor)
-                 for _, room in moves]
+                 for _, room, _, _ in moves]
         if math.fsum(moved) > budget:
             lo = factor
         else:
             hi = factor
-    common = math.fsum(d * slope for d, (slope, _) in zip(moved, moves))
+    assert abs(math.fsum(moved) - budget) < 1e-9
+    common = math.fsum(d * move[0] for d, move in zip(moved, moves))
     return greedy(False), common, greedy(True)
 
 
@@ -146,6 +164,11 @@ def audit(data, waits, risks):
     assert len(waits) == 1246 and len(records) == 1193
     for col, expected in zip(list(zip(*records))[1:], (156.461499, 242.760184, 121, 287)):
         assert abs(math.fsum(col) - expected) < 1e-6
+    print("risk entries", sum(len(r) for _, r, _ in risks),
+          "from censored waits", sum(not waits[j]["event"] for _, r, _ in risks for j in r),
+          "distinct censored waits", len({j for _, r, _ in risks for j in r if not waits[j]["event"]}))
+    print("mixed sets", sum(p > 0 and q > 0 for _, p, q, *_ in records),
+          "ties", len(risks) - len({(waits[i]["tag"], e) for i, _, e in risks}))
     show("primary", records)
     for boost in (False, True):
         slopes = []
@@ -158,6 +181,9 @@ def audit(data, waits, risks):
         v = waits[i]
         print("highest slope", "late" if boost else "early", v["tag"], v["line"],
               v["target"], "size", len(rivals), "p q", *records[k][1:3], "slope", slope)
+        if boost:
+            print("capacity at highest late slope",
+                  sum(1 - records[j][2] for j, s in slopes if abs(s - slope) < 1e-10))
     for date in sorted({r[0] for r in records}):
         rows = [r for r in records if r[0] == date]
         print(date, len(rows), "D L", *(round(x, 6) for x in totals(rows)))

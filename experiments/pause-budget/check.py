@@ -75,9 +75,15 @@ def verify(root):
             down.append((k * early_weight / total, late_weight / (late_weight + rest)))
         if late_weight > 0 and early_weight + rest > 0:
             up.append((k * (early_weight + rest) / total, early_weight / (early_weight + rest)))
+    early_limit = ceiling(down, d) / d
+    late_limit = ceiling(up, late)
     print("D L C", d, late, ratio)
-    print("max early-only C", ceiling(down, d) / d)
-    print("max late-only dip", ceiling(up, late))
+    print("max early-only C", early_limit)
+    print("max late-only dip", late_limit)
+    # Regression targets from the primary replay, added after scoring.
+    for actual, expected in zip((d, late, ratio, early_limit, late_limit),
+                                (35.461499, 44.239816, 1.247545, .419457, 19.750343)):
+        assert abs(actual - expected) < 1e-6
 
 
 if __name__ == "__main__":

@@ -36717,6 +36717,19 @@ Expect 38 recordings, 168 late cues, Δ_late −.0678 [−.1327, −.0148], "fai
 
 ## Catch-up
 
+[How much of the late excess comes from sharing one start?](pause-budget/README.md)
+· [Plan](pause-budget/plan.md) · [Expected output](pause-budget/output.txt).
+Use the same S19A, S01 and S04 files under D as below, Python 3.13 and
+xlrd 2.0.2. No external Python files needed. Expect C 1.247545, early-only
+ceiling 0.419457 and late-only dip at most 19.750343 starts.
+
+```sh
+python3 -I experiments/pause-budget/run.py --test
+python3 -I experiments/pause-budget/check.py --test
+python3 -I experiments/pause-budget/run.py "$D"
+python3 -I experiments/pause-budget/check.py "$D"
+```
+
 [T-929](../theories/current/catch-up.md) · [Plan](catch-up-plan.md) · [Counts before scoring](catch-up-checks.md) · [#929](https://github.com/DenisSergeevitch/whales2human/pull/929).
 
 Inputs are those of [Who adjusts](https://github.com/DenisSergeevitch/whales2human/pull/901): put the S04 worksheets from [Other recordings](#other-recordings) and the overlapping views sw140b 19, 21 and 26 ([sensor-shape.sha256](sensor-shape.sha256)) under `$D/S04`. No audio is needed. The analysis imports T-465's `own_cycle.py` at commit `82356744` and T-738's `own_cycle_2018.py` at commit `b9d73c0a` unchanged, and checks both by SHA-256. The recount needs neither. From the repository root, with `D` set to an absolute path, run
