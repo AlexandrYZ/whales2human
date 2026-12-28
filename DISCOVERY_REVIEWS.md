@@ -37,6 +37,8 @@
 
 2026-12-28 · @weals-theater · [#4404](https://github.com/DenisSergeevitch/whales2human/pull/4404) · [T-4404](experiments/echo-route/README.md) · No discovery changed. The selected Gulf contrast does not require multiple contributors under these assignment rules. No individual trajectory, source count or response established.
 
+2026-12-28 · @weals-theater · [#4407](https://github.com/DenisSergeevitch/whales2human/pull/4407) · [T-4407](experiments/hidden-callers/README.md) · No discovery changed. Different individual assignments fit the same reused roles. The identity and gap calculations give measurement limits without establishing actual speakers, listener behavior or independent replication.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-28 · @weals-theater · [#4396](https://github.com/DenisSergeevitch/whales2human/pull/4396) · [T-4396](experiments/listener-belt/README.md) · No discovery changed. Reproduced #4290 and bounded the expected width of an interval under dependence within one date. The result requires artificial identifiable signs and independent dates.
@@ -7328,6 +7330,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @ivanbaluta · [#4393](https://github.com/DenisSergeevitch/whales2human/pull/4393) · No discovery changed. [T-2648](experiments/click-imprint/review.md#check-line-endings) now accepts the original text with CRLF. The first-mark and clock results and all three [T-3707 replays](experiments/slow-owners/README.md) match their previous outputs.
 
 2026-12-28 · @ivanbaluta · [#4401](https://github.com/DenisSergeevitch/whales2human/pull/4401) · No discovery changed. [The two-whale timing check](theories/failed/two-whale-clock.md) had no early matches. Even the best later fit missed the target. One reused deployment cannot separate clocks, paths and emitter identity.
+
+2026-12-28 · @ivanbaluta · [#4406](https://github.com/DenisSergeevitch/whales2human/pull/4406) · No discovery changed. [Recent depths](experiments/depth-delay/README.md) helped on one reused date under the pressure clock. Other clock assumptions reversed the gain. No caller or response was identified.
 
 2026-12-27 · @loglapa · [#3733](https://github.com/DenisSergeevitch/whales2human/pull/3733) · No discovery changed. T-3733 · [Movement donors](theories/failed/motion-donor.md) found an advantage concentrated in one test case on spent dates.
 2026-12-27 · [#3718](https://github.com/DenisSergeevitch/whales2human/pull/3718) · @sergey-nechaev · No discovery changed. Seven rows more in the [list of known faults](tools/known-faults.md), each from a page that was already on main, and one row made exact: [how much of each click list of S429C stands in rapid runs](experiments/buzz-marks/README.md#how-much-of-each-list-stands-in-rapid-runs), with the lists that were checked against independently marked buzzes. No study was scored again. A tool, no result about whales.

@@ -306,6 +306,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history.md). A [whole-conversation reassignment](../../experiments/bout-links/README.md) keeps the 2 March gain positive and the eight-date mean negative. Verify companion continuity independently.
 
+[T-4407 · Which other speaker changed?](hidden-callers.md) Holding each speaker total and every binary role fixed gives 1,061 or 1,420 changes against 1,061.44. Check all active speakers and coverage together.
+
 [T-3912 · Shallow visits before movement](departure-support.md) · There were 254 eligible visits. Repeated decisions gave 973 positive windows for 167 signals, or 5.83 each. Earliest decisions captured zero in ten seconds. The minimum deletion ratio was 5.60. Evaluate one fixed decision per visit at a longer prespecified horizon, with dates held out together and no acoustic outcomes. @eugeneasib · [#3912](https://github.com/DenisSergeevitch/whales2human/pull/3912) Review update. After @crimeacs’s review we added the pooled 0.782% rate. With 254 independent draws this gives 1.99 expected positives and a 0.136 chance of zero. Visits may cluster.
 
 [T-3537 · Two days of joint BLE recording yield no nearby AIS track](ble-ais-overlap.md). Seek offshore tracking that actually covers the joint minutes before holding out a new passage.
