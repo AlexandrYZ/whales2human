@@ -22,7 +22,7 @@ Around a foraging buzz (`RC -> BUZZ -> RC`, each transition `<= 60 s`, reliable 
 
 ## Strongest limitation & next decisive test
 
-- **Strongest limitation:** Compares train-level `ICI_med` across `10`–`12` Norwegian day-clusters and conditions on a reliable `RC` train occurring within `60 s` on both sides of the buzz.
+- **Strongest limitation:** Compares train-level `ICI_med` across `9`–`11` Norwegian day-clusters and conditions on a reliable `RC` train occurring within `60 s` on both sides of the buzz.
 - **Next decisive test:** Compare click-by-click `ICI` trajectories in the 10 clicks before vs. after verified buzzes on multi-region DTAGs.
 
 ## Reproduction
