@@ -175,3 +175,18 @@ Standard library only. The output goes to `experiments/onset-shared-state/output
 ## Notes after this plan
 
 Rules settled while coding are added here with a date, before the first run in any world of this plan.
+
+**28 December 2026, with the program and its tests written and before any run in any world of this plan.**
+
+1. **Nothing was scored yet.** The tests count parts, rings, new times and equally busy moments on the development tables and on made-up listeners, and read no score. To see that the program ends it was run once with four studies a cell (`--studies 4`). Its output went to a file that I did not open: I read the exit code, the number of lines and the number of cells (56).
+2. **A whole second is never half a step,** so `round(u / 5)` has no ties to settle.
+3. **The parts of part 1 are made of all recordings with a bout,** with or without a listener, as the groups of the reference are. In `company` the recordings without a listener are a part of their own: their bouts go round among themselves and reach no listener. A recording in a week drawn for the *m*-th time gets the bouts of the recording *m* places on in the ring of its part, and none if *m* is a multiple of the size of that ring.
+4. **The new time of part 2** is kept as a whole number of seconds. The chances are summed in the order of the seconds, and the draw takes the first second whose running sum is above `random()` times the total, the last second if none is.
+5. **The beginnings that get a new time** are those of the bouts a recording was given, by the rules of a beginning in the recording that gets them.
+6. **The excess that a world produced** is counted in each study on the beginnings that A reads there, after the rules of a beginning are applied again: Σ(*x* − *c*) / (12 × cases), and the same with 3. The cell prints the mean of its studies.
+7. **In the measured excess** the *x* and *c* of the cases of one beginning are summed over the listeners of the recording first. It is a ratio of sums over cases, so nothing changes. The weeks of its range are the weeks with a case.
+8. **The fitted strength** is used with all its digits and printed with three. The halving assumes that the excess rises with β, and the program checks that the measured excess lies between the values at −8 and +8.
+9. **"Moved, each with more studies found"** in expectation 2 means moved by the rule of three standard errors and more studies at p ≤ .05 than at β = 0. The rise of D and of A is the difference of those numbers of studies.
+10. **The fitted cells are compared with β = 0** like the cells of the grid. Expectation 2 reads "G is not too generous at any strength" over every cell of `minute`, both sets, β = 0 and the fitted ones among them.
+11. **The second check that stops the program** is made only with 2,000 studies a cell.
+12. **The tool.** The worlds and G are in `tools/onset_bench.py`, so that `false_alarm(..., state=...)` can try any comparison in them. Without `state` and without G every number of that program is as before: G draws after everything else.

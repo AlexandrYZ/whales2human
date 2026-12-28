@@ -2,7 +2,8 @@
 
     python3 -I tools/test_onset_bench.py
 
-The windows of every comparison are counted a second time, step by step, on made-up listeners and on the tables."""
+The windows of every comparison are counted a second time, step by step, on made-up listeners and on the tables.
+The class SharedState covers the worlds of T-4582."""
 import contextlib
 import io
 import math
@@ -253,6 +254,149 @@ class OnTheTables(unittest.TestCase):
     def test_own_test(self):
         got = ob.false_alarm(lambda study, rng: 1.0 if len(study.units) else 0.0, records="development", world="fixed", studies=3)
         self.assertEqual(got[0.05][0], 0.0)
+
+
+class SharedState(unittest.TestCase):
+    """T-4582: worlds where the caller shares a state with the listeners. Counted on the development tables, without a score."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.recs = ob.records_of("development")
+
+    def test_the_windows_fit_into_every_recording(self):
+        for r in self.recs.values():
+            for s in r.steps:
+                self.assertEqual(len(s), {293: 59, 533: 107}[r.seconds])
+            if r.table:
+                self.assertEqual((r.table.onsets()[0], r.table.onsets()[-1]), (12, round((r.seconds - 60) / 5)))
+                self.assertLessEqual(r.table.onsets()[-1] + 12, len(r.steps[0]))
+
+    def test_the_state_is_counted_step_by_step(self):
+        rng = random.Random(2)
+        steps = [listener(rng, 107) for _ in range(3)]
+        t = ob.Table(steps, 533)
+        for i in (12, 13, 50, 95):
+            self.assertEqual(t.busy(i), sum(active(s, i - 12, i) for s in steps))
+            self.assertAlmostEqual(t.state("minute", i), sum(active(s, i - 12, i) for s in steps) / 36)
+            self.assertAlmostEqual(t.state("quarter", i), sum(active(s, i - 3, i) for s in steps) / 9)
+            self.assertAlmostEqual(t.state("around", i), sum(active(s, i - 12, i + 12) for s in steps) / 72)
+
+    def test_parts_of_a_group(self):
+        whole = sorted(n for g in ob.groups(self.recs) for n in g)
+        for part in ob.PARTS:
+            split = ob.groups(self.recs, part)
+            self.assertEqual(sorted(n for g in split for n in g), whole)
+            for g in split:
+                self.assertEqual(g, sorted(g))
+                self.assertEqual(len({(self.recs[n].season, self.recs[n].seconds >= 400) for n in g}), 1)
+        for g in ob.groups(self.recs, "day"):
+            self.assertEqual(len({n.split(".")[1][:8] for n in g}), 1)
+        for g in ob.groups(self.recs, "hour"):
+            self.assertEqual(len({int(n.split("T")[1][:2]) // 6 for n in g}), 1)
+        for g in ob.groups(self.recs, "company"):
+            self.assertEqual(len({min(len(self.recs[n].steps), 3) for n in g}), 1)
+        for base in ob.groups(self.recs):                                   # three parts of equal size, quiet before loud
+            parts = [g for g in ob.groups(self.recs, "noise") if g[0] in base]
+            self.assertEqual(len(parts), 3)
+            self.assertLessEqual(max(map(len, parts)) - min(map(len, parts)), 1)
+            for quiet, loud in zip(parts, parts[1:]):
+                self.assertLessEqual(max(self.recs[n].noise for n in quiet), min(self.recs[n].noise for n in loud))
+        with self.assertRaises(ValueError):
+            ob.groups(self.recs, "weather")
+
+    def test_a_bout_comes_from_its_own_part(self):
+        for part in ob.PARTS:
+            where = {n: k for k, g in enumerate(ob.groups(self.recs, part)) for n in g}
+            size = {k: len(g) for k, g in enumerate(ob.groups(self.recs, part))}
+            study = ob.make_study(self.recs, random.Random(5), "redrawn", state=part)
+            given = 0
+            for u in study.units:
+                if u.source is None:
+                    self.assertEqual(u.turn % size[where[u.rec.name]], 0)   # a part of one, or as many copies as the ring is long
+                    self.assertEqual(u.bouts, [])
+                else:
+                    self.assertNotEqual(u.source.name, u.rec.name)
+                    self.assertEqual(where[u.source.name], where[u.rec.name])
+                    self.assertIs(u.bouts, u.source.bouts)                  # at their own times
+                    given += 1
+            self.assertGreater(given, 0)
+
+    def test_without_a_state_nothing_changes(self):
+        a = ob.make_study(self.recs, random.Random(8), "redrawn")
+        b = ob.make_study(self.recs, random.Random(8), "redrawn", state=None)
+        self.assertEqual([(u.rec.name, u.week, u.source and u.source.name) for u in a.units],
+                         [(u.rec.name, u.week, u.source and u.source.name) for u in b.units])
+        one, two = ob.compare(a, random.Random(9)), ob.compare(b, random.Random(9), matched=True)
+        self.assertEqual(one, {k: v for k, v in two.items() if k not in ("G", "G+")})
+        self.assertIn("G+", two)
+
+    def test_a_new_time_for_every_beginning(self):
+        plain = ob.make_study(self.recs, random.Random(8), "redrawn")
+        for state in (("minute", 0.0), ("quarter", 1.0), ("around", -2.0)):
+            study = ob.make_study(self.recs, random.Random(8), "redrawn", state=state)
+            for u, old in zip(study.units, plain.units):
+                self.assertEqual((u.rec.name, u.source and u.source.name), (old.rec.name, old.source and old.source.name))
+                was = ob.beginnings(old.bouts, old.seconds)
+                self.assertEqual(len(u.bouts), len(was))
+                self.assertEqual(sorted(round(b[1] - b[0], 6) for b in u.bouts), sorted(round(b[1] - b[0], 6) for b in was))
+                self.assertEqual(sorted(b[2] for b in u.bouts), sorted(b[2] for b in was))
+                for begin, _, _ in u.bouts:
+                    self.assertEqual(begin, int(begin))
+                    self.assertTrue(60 <= begin <= u.seconds - 60)
+                self.assertIs(u.steps, u.rec.steps)                         # no click is changed
+                self.assertLessEqual(len(u.marks.at), len(was))             # two within 90 s leave one beginning
+        with self.assertRaises(ValueError):
+            ob.make_study(self.recs, random.Random(8), "redrawn", state=("hour", 1.0))
+
+    def test_a_strong_state_takes_the_busiest_or_the_quietest_second(self):
+        for window in ob.WINDOWS:
+            for strength, pick in ((400.0, max), (-400.0, min)):
+                study = ob.make_study(self.recs, random.Random(3), "redrawn", state=(window, strength))
+                seen = 0
+                for u in study.units:
+                    states = [u.table.state(window, i) for i in u.table.onsets()]
+                    for begin, _, _ in u.bouts:
+                        self.assertLess(abs(u.table.state(window, round(begin / 5)) - pick(states)), 0.05)   # e^-20 beyond that
+                        seen += 1
+                self.assertGreater(seen, 100)
+
+    def test_the_second_is_the_first_whose_running_sum_passes_the_number(self):
+        class Fixed:
+            def __init__(self, value):
+                self.value = value
+
+            def random(self):
+                return self.value
+
+        rng = random.Random(4)
+        t = ob.Table([listener(rng, 59) for _ in range(2)], 293)
+        sums = t.tilt("minute", 1.0)
+        self.assertEqual(len(sums), 293 - 120 + 1)
+        for value in (0.0, 0.25, 0.5, 0.999999):
+            unit = type("U", (), {"table": t, "bouts": [(100.0, 130.0, 6.0)], "seconds": 293})()
+            ob.put(type("S", (), {"units": [unit]})(), Fixed(value), "minute", 1.0)
+            at = int(unit.bouts[0][0]) - 60
+            self.assertGreater(sums[at], value * sums[-1])
+            self.assertTrue(at == 0 or sums[at - 1] <= value * sums[-1])
+            self.assertEqual(unit.bouts[0][1:], (unit.bouts[0][0] + 30.0, 6.0))
+
+    def test_equally_busy_moments(self):
+        for r in list(self.recs.values())[:60]:
+            if r.table:
+                alike = r.table.equally_busy()
+                self.assertEqual(sum(map(len, alike.values())), r.seconds - 120 + 1)     # every whole second once
+                for k, steps in alike.items():
+                    self.assertTrue(all(r.table.busy(i) == k for i in steps))
+        study = ob.make_study(self.recs, random.Random(8), "redrawn")
+        for u in study.units:
+            for i in u.marks.at:
+                self.assertIn(i, u.table.equally_busy()[u.table.busy(i)])                # the beginning itself is one of them
+        self.assertIsInstance(ob.equally_busy(study, random.Random(1)), int)
+
+    def test_own_test_in_a_world_with_a_state(self):
+        for state in ("day", ("minute", 1.0)):
+            got = ob.false_alarm(lambda study, rng: 1.0, records="development", studies=2, state=state)
+            self.assertEqual(got[0.05][0], 0.0)
 
 
 if __name__ == "__main__":
