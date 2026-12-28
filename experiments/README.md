@@ -1397,6 +1397,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-3100 · Calls behind both Dominica W01 scores](../theories/current/w01-coda-support.md#check-and-limits) · [Plan](recheck-w01-coda-support/plan.md). Replay pinned S01 and S19A dialogue CSVs with Python 3.11+. Expect 52/54 vs 32.67 and 49/51 vs 31.17 unrestricted, then zero matched release-only forecasts for either table.
 
+[T-4095 · Pulse spacing within a minute](ipi-order/README.md) · [Plan](ipi-order/plan.md) · Adjacent mean pulse spacings differed by 40.63 microseconds against 50.24 under local exchange on 980 pairs over 13 dates.
+
 [T-3321 · Predict the other tag’s pulse spacing](../theories/current/paired-profiles.md) · [Replay](paired-profiles/README.md). Compare one to three IPI profiles fitted on earlier series with a continuous correction.
 
 [T-3103 · When a companion's recorded hunt is identifiable](../theories/failed/long-stay-cue-availability.md#replay) · Replay on pinned S429C clall.txt. Expect 16 vs 9.96 first-click hits and 6 vs 5.53 prefix-confirmed hits across 69 rows. The review replay checks all ten lost-hit lead times, the focal depth range, the original one-minute exclusion and both 95% encounter ranges.
@@ -3276,6 +3278,22 @@ python -I experiments/recheck-spectral-annotation-portability/check.py RETAG_CSV
 ~~~
 
 Both report 873 eligible cues, 660 with shared section support, 169 portable cues out of 177 clean with a target in S19A, and eight unresolved. The independent recount also reports the four changes of selected annotated start outside the clean subset. For private case-by-case verification, add the scorer's `--cases PATH` and the checker's `--compare-cases PATH` using the same external output path. Both scripts accept `--self-test` for synthetic checks. Verified with Python 3.11.9.
+
+## Gap order and movement
+
+[T-4091 result](../theories/failed/gap-order-motion.md) · [Plan](gap-order-motion/plan.md) · [Inputs and replay](gap-order-motion/README.md) · [All windows](gap-order-motion/events.csv)
+
+From the repository root with NumPy and SciPy, set `D` to an external
+directory containing the pinned S19A table and eight S06 v2 MAT files.
+
+```sh
+python -I experiments/gap-order-motion/score.py "$D" --events "$D/gap-order-events.csv"
+python -I experiments/gap-order-motion/recount.py "$D" "$D/gap-order-events.csv"
+```
+
+On 69 main windows, expect equal-date MSE 0.023184 without gap order
+and 0.023275 with it. The second program checks these and one sparse
+window from the same raw files.
 
 ## Paired quiet
 
@@ -63453,6 +63471,17 @@ Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, 
 
 [Decision](../theories/failed/choice-information.md) · [Plan](choice-information/plan.md) · [Reproduction and versions](choice-information/README.md) · [Odds proof](choice-information/bounds.md) · [Blind rechecks](choice-information/followup.md). The [count screen](choice-information/gate.py) accepts a single approved upper count without reading any forms. Numerical certificates run without field inputs. Rebuilding the schedules additionally needs S19A and S04.
 
+## T-4097 How many source labels should we check?
+
+[Result](../theories/current/role-audit.md) · [Plan](role-audit/plan.md) · [Proof](role-audit/bounds.md) · [Source replay and blind panel](role-audit/README.md). From the root, Python 3.12 standard library only for the graph.
+
+```sh
+python3 -ISB experiments/role-audit/check.py
+python3 -ISB experiments/role-audit/sensitivity.py
+```
+
+For both coverage rules, free choice, fixed training, at most two wrong roles in 399, no missing starts and exact answers, expect 49 checks at 5% worst-case risk and 51 at zero. The optional [timing screen](role-audit/README.md#sensitivity-to-new-w-conflicts) restricts the assignments and gives 35 at zero.
+
 ## T-3793 · A two-block vocal-choice test
 
 [Result](../theories/current/answer-budget.md) · [Plan](answer-budget/plan.md) · [Replay and proof](answer-budget/README.md) · [#3793](https://github.com/DenisSergeevitch/whales2human/pull/3793). Verify exact continuation probabilities at published block sizes and test a common hidden condition. No recordings required.
@@ -66405,4 +66434,17 @@ python3 -I experiments/s429c-segment-ici-iqr-vs-max-depth/check.py --data-dir "$
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.2276`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4090 · Last vs. first click-bout pace ln(ICI_last / ICI_first) in S429C (Exploratory)
+
+[Result](../theories/current/s429c-first-vs-last-bout-pace.md) · [plan](s429c-first-vs-last-bout-pace/plan.md) · [scorer](s429c-first-vs-last-bout-pace/score.py) · [stdlib arithmetic check](s429c-first-vs-last-bout-pace/check.py) · [post-hoc depth-matching diagnostics](s429c-first-vs-last-bout-pace/posthoc_depth_match.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified; no separate license identified; local analysis only). Note: `check.py` shares `score.py`'s loader and filters (verifies arithmetic, not plan compliance; plan-vs-code discrepancies and depth-matched null are documented in the result page).
+
+```bash
+python3 -I experiments/s429c-first-vs-last-bout-pace/score.py --self-test
+python3 -I experiments/s429c-first-vs-last-bout-pace/score.py --data-dir "$D" --json-out "$D/t4090.json"
+python3 -I experiments/s429c-first-vs-last-bout-pace/check.py --data-dir "$D" --score-json "$D/t4090.json"
+python3 -I experiments/s429c-first-vs-last-bout-pace/posthoc_depth_match.py --data-dir "$D"
+```
+
+Expect `SELF_TEST_PASS`, `P1` `-0.4145` (`p = 0.0001`), `CHECK_PASS max_diff=5.551e-17`, and depth-matched `|dz| < 25 m` `+0.0010` (`p = 0.9902`).
 
