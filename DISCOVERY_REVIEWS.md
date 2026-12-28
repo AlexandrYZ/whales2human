@@ -7475,5 +7475,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4338](https://github.com/DenisSergeevitch/whales2human/pull/4338) · No discovery changed. [The C3100 correction](theories/current/coda-in-progress.md#did-the-only-apparent-stop-differ-from-an-ordinary-ending) separates onset spacing from the largest gap difference. The waiting score and conditional limit in #3324 are unchanged. No new listener evidence.
 
+2026-12-28 · @ormeilu · [#4342](https://github.com/DenisSergeevitch/whales2human/pull/4342) · No discovery changed. The [T-3160 audio check](experiments/count-fragment-order/README.md) rules out one extra clock link for the screened unchanged mono cuts on a reused date. No listener forecast was scored.
 
 2026-12-28 · @ormeilu · [#4340](https://github.com/DenisSergeevitch/whales2human/pull/4340) · No discovery changed. [T-1443 history audit](experiments/foreign-history/README.md) found earlier B marks for three of four matches. Only one date separated the rival predictions on reused annotations. No Listener check passed.
