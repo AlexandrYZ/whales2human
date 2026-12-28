@@ -9,6 +9,8 @@
 
 2026-12-27 · @loglapa · [#4015](https://github.com/DenisSergeevitch/whales2human/pull/4015) · No discovery changed. T-4015 · [Reversal test for selected forecast 2729](theories/failed/rise-order.md) failed after one score omission on reused dates.
 
+2026-12-27 · @loglapa · [#4024](https://github.com/DenisSergeevitch/whales2human/pull/4024) · No discovery changed. T-4024 · [Order within a pair of gaps](theories/failed/gap-halves.md) used three previously examined dates.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
@@ -4499,6 +4501,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 in [#1480](https://github.com/DenisSergeevitch/whales2human/pull/1480). No discovery changed. [T-1480](theories/failed/id-clutter.md) Exact precision of 30.75% fell below 50%.*
 
+2026-12-27 · @alitsvin · [#4025](https://github.com/DenisSergeevitch/whales2human/pull/4025) · No discovery changed. [T-1186 · Returning to an earlier opening](experiments/return-shape/README.md) lacked disjoint late entries. No response effect was scored.
+
 *Reviewed 2026-12-22 in [#1186](https://github.com/DenisSergeevitch/whales2human/pull/1186). No discovery changed. [T-1186](theories/failed/repair-turn.md) The prediction failed. Forward minus reverse was only +.060 points.*
 
 *Reviewed 2026-12-23 in [#2143](https://github.com/DenisSergeevitch/whales2human/pull/2143). No discovery changed. [T-2143](theories/failed/id-forwardaudit.md) The direction changed on date omission.*
@@ -6595,6 +6599,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 2026-12-26 · @SeiOkami with Codex · [#3190](https://github.com/DenisSergeevitch/whales2human/pull/3190) · No discovery changed. The [matched short-run comparison](experiments/recheck-buzz-short-run-search/README.md) had one complete comparison per date against a floor of ten on T-2582's two spent dates.
 2026-12-26 · @SeiOkami · [#3191](https://github.com/DenisSergeevitch/whales2human/pull/3191) · No discovery changed. [T-2415 first-beat audit](experiments/recheck-coda-first-search-beat/README.md) found 29/29 timely listed next search clicks on seven reused dates, but no matched control. A withholding contrast remains unresolved.
 2026-12-26 · @SeiOkami · [#3192](https://github.com/DenisSergeevitch/whales2human/pull/3192) · No discovery changed. The [earlier-transition audit](experiments/recheck-wearer-predecessor-form/README.md) found ten eligible returns and no opportunity to distinguish the transition rule from repeating the last form. All encounters were previously used.
+2026-12-27 · @alitsvin · [#4026](https://github.com/DenisSergeevitch/whales2human/pull/4026) · No discovery changed. [T02 · Competing starts](experiments/entry-bits/README.md) fell short of the five-date rule. No listener or information gain inference.
+
 2026-12-26 · @SeiOkami with OpenAI Codex · [#3194](https://github.com/DenisSergeevitch/whales2human/pull/3194) · No discovery changed. [The ordered coda prefix coverage audit](theories/current/paired-ordered-prefix.md) found 7 issued cues, 4 jointly credited next marks, all in one reused encounter, and 0 ordered-versus-sorted cue disagreements. No model could train with both outcomes. Independent replay recovered the same counts.
 
 2026-12-27 - @ivanbaluta - [#3783](https://github.com/DenisSergeevitch/whales2human/pull/3783) - No discovery changed. The [opening alignment forecast](theories/failed/next-marked-start.md) missed both error targets on seven reused dates. It cannot establish a listener response. Both alternative readings preserve the decision. No progress check changed.
@@ -7150,5 +7156,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @ormeilu · [#3766](https://github.com/DenisSergeevitch/whales2human/pull/3766) · No discovery changed. [Choosing one direction](theories/failed/pace-memory.md) missed the 1% target on reused Hawaiian tracks. The moving array cannot establish a listener or revise the [fixed-site result](discoveries/shared-hour.md).
 2026-12-27 · @ormeilu · [#3767](https://github.com/DenisSergeevitch/whales2human/pull/3767) · No discovery changed. [T-2251](experiments/posture-once/README.md) reproduced the forecast gain on reused dates, but two of 18 largest disjoint sets favored movement before the sound. No Listener check changed.
 2026-12-27 · @hey-dmitri · [#4022](https://github.com/DenisSergeevitch/whales2human/pull/4022) · No discovery changed, progress unchanged. [Short-to-long coda fragments](experiments/short-long-motifs/README.md) failed the frozen joint gate (1.65711 bits/gap ordered vs 1.31702 even pace, 1.61023 prefix and 1.62308 shuffled). Retrospective S01 dates, no independent collection or receiver evidence; failure of this model not of language.
+2026-12-27 · @lebedevilya with an AI agent · [#4027](https://github.com/DenisSergeevitch/whales2human/pull/4027) · No discovery changed and the progress bar is unchanged. Correction of [T-3181](theories/current/opening-tempo-within-whale.md): its page said that codas heard on two tags were counted once, but `S01` still held the copies. Counted once, the gain for named whales is +0.043422 (was +0.044005) and the slope +0.551867 (was +0.555126). No verdict changes. The page now says next to the verdict that `REPLICATED_BOTH` is mostly one body of recordings in two tables: 1,220 of 1,288 `S19A` rows are also in `S01`. The same recordings were read again, so no check of the progress bar moves. Evidence: [numbers](experiments/opening-tempo-within-whale/copies.json), [second program](experiments/opening-tempo-within-whale/copies_check.py).
 
 2026-12-27 · @lemonleks · [#4023](https://github.com/DenisSergeevitch/whales2human/pull/4023) · No discovery changed and the progress bar is unchanged. A proposal: [one page per offer to somebody outside](relations/README.md), first to the teams whose data we use. It rests on results that are here already and claims nothing about whales. Nobody outside has been written to.
