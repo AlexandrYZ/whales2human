@@ -7001,3 +7001,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @hey-dmitri · [#3851](https://github.com/DenisSergeevitch/whales2human/pull/3851) · No discovery changed. [T-3851](theories/failed/group-pace-agreement.md) tests five conditional group pace forecasts using T-2986 tracks. Three-way support too small (28 cases); neither of two live-peer surprises beats context or time-decoy on 284 cases across 97 dates. No direct hearing/causal evidence, all dates spent. Independent [recount](experiments/group-pace-agreement/check.txt) passes; no progress check changed.
 
+
+2026-12-28 · @ivan-magda · [#4394](https://github.com/DenisSergeevitch/whales2human/pull/4394) · No discovery changed. [Predecessor gaps](experiments/pace-certificates/README.md) tighten the eligibility bound on known directions without changing T-2038 or identifying recipients. No progress check changes.
