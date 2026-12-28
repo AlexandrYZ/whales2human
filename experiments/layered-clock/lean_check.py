@@ -64,8 +64,9 @@ def verify(binaries, mod="ByLayer", checker="CheckByLayer", sha=HASH, names=NAME
             ["replaying " + mod, "replaying " + checker]
         )
         # Negative control: the exact typed statement must reject a reversed inequality.
-        m = src.decode().replace("L ≤ 2*d*(hi-lo) := ByLayer.response",
-                                 "L ≥ 2*d*(hi-lo) := ByLayer.response")
+        m = src.decode().replace(
+            "L ≤ 2*d*(hi-lo) := ByLayer.response", "L ≥ 2*d*(hi-lo) := ByLayer.response"
+        )
         assert m != src.decode()
         (dest / "Bad.lean").write_text(m)
         bad = run("lean", "-j1", "Bad.lean", negative=True)
