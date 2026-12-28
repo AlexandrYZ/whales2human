@@ -66294,3 +66294,15 @@ python3 -I experiments/s299r-buzz-duration-vs-preceding-rc-dur/check.py --data-d
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0931`, `p_day = 0.06396`), and `CHECK_PASS max_diff=4.163e-17`.
 
+### T-4072 · Dynamic body acceleration (odba_rms) vs. start depth in reliable S299R RC trains
+
+[Result](../theories/failed/s299r-rc-odba-vs-depth.md) · [plan](s299r-rc-odba-vs-depth/plan.md) · [scorer](s299r-rc-odba-vs-depth/score.py) · [independent stdlib check](s299r-rc-odba-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-rc-odba-vs-depth/score.py --self-test
+python3 -I experiments/s299r-rc-odba-vs-depth/score.py --data-dir "$D" --json-out "$D/t4072.json"
+python3 -I experiments/s299r-rc-odba-vs-depth/check.py --data-dir "$D" --score-json "$D/t4072.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.2707`, `p_day = 0.00098`), and `CHECK_PASS max_diff=0.000e+00`.
+
