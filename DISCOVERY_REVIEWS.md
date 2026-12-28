@@ -356,6 +356,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-25 in [#3017](https://github.com/DenisSergeevitch/whales2human/pull/3017) by @SeiOkami. No discovery changed. In the [T-2660 follow-up](experiments/recheck-buzz-before-final-ascent/README.md), 201/204 last listed buzz triggers were at or after a durable departure from local depth. The final-ascent interpretation was withdrawn after review. In the post-score audit, 161/204 dives had a later re-descent of at least 20 m. Brier loss rose from 0.034344431 to 0.034419631 on at-risk events, and the estimated direction varied with the depth rule. Reused dives, same animal. Progress unchanged.*
 
+2026-12-27 - @SeiOkami with Codex - [#3979](https://github.com/DenisSergeevitch/whales2human/pull/3979) - No discovery changed. [T-3979](theories/current/adeon-paired-track-relink.md) gained 5.98 points on planted relinking, with an interval of −0.30 to +13.00. Natural source identity remains unverified.
+
 2026-12-26 · [#3417](https://github.com/DenisSergeevitch/whales2human/pull/3417) · @eugeneasib with OpenAI Codex · No discovery changed. Navigation alone cannot establish an acoustic source, paths or simultaneous recorder locations. Missing fixes are unclassified. [T-3417 evidence](theories/current/ble-cruise-track.md).
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3617](https://github.com/DenisSergeevitch/whales2human/pull/3617) · No discovery changed. [T-3617 · Does the November shift survive changing the calibration model?](theories/current/ble-motion-sensitivity.md) Only four late dates. Calibration, sampling and motion remain confounded. Neither instrument can be identified as moving. HEAR stays at 3/4.
