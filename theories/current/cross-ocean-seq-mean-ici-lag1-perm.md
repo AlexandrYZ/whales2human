@@ -14,9 +14,9 @@ Along the **catalogue sequence order** (`coda_number` / `codanum` / `codaNUM2018
 
 | Catalogue | Dates | Lag-1 pairs | `mean_excess_rho` | `p_val` | Pos dates | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`S02`** | 226 | 23772 | `0.3205` | `0.0001` | `206/226` | `[0.2880, 0.3515]` |
+| **`S02`** | 226 | 23772 | `0.3204` | `0.0001` | `206/226` | `[0.2880, 0.3515]` |
 | **`S782M`** | 80 | 4660 | `0.5086` | `0.0001` | `79/80` | `[0.4550, 0.5616]` |
-| **`S01`** | 95 | 8579 | `0.6215` | `0.0001` | `95/95` | `[0.5836, 0.6591]` |
+| **`S01`** | 91 | 8583 | `0.6181` | `0.0001` | `91/91` | `[0.5795, 0.6559]` |
 | **`S03`** | 23 | 662 | `0.2293` | `0.0003` | `21/23` | `[0.1463, 0.3111]` |
 
 ## Strongest competing explanation, independent review notes & next decisive test
@@ -26,6 +26,10 @@ Along the **catalogue sequence order** (`coda_number` / `codanum` / `codaNUM2018
   - The frozen scorer measures **catalogue-row adjacency** (`codaNUM2018` / `codanum`), not guaranteed temporal onset adjacency. Matching `S01` to `S19A` onset times (`@weals-theater`, `#2081`, `#1886`), only `1,415 / 3,641` unambiguous one-tag pairs were immediate forward onset neighbors; on 2,779 matched one-view-per-day annotations across 14 days, mean excess was **`+0.6020` by onset time vs. `+0.7675` by catalogue key** (lower by onset time on all 14 days, though persistence remains visible).
 - **Strongest competing explanation:** Bout-level behavioral state or single-caller repetition across adjacent catalogue rows (and in `T-4170`, same-caller lag-1 mean-ICI persistence exceeded cross-caller persistence on `S19A`).
 - **Next decisive test:** Decompose temporal onset-ordered tempo persistence into same-caller vs. different-caller transitions on new dual-tag encounters.
+
+
+
+**Interval range, ordering fallback, complete-date, and `S01` one-copy sensitivities:** Both `score.py` and `check.py` read all recorded intervals (`ICI1`–`ICI30`) and normalize `/` and `-` date separators in `S01` (`91` calendar dates, `8583` pairs, `S01 = 0.6181`, `p = 0.0001`). In `S02`, nonnumeric `coda_number` entries (e.g., `WatGal001`) fall back to file order, and the year-only date key `1992` groups `36` rows; restricting `S02` to complete dates gives `225` dates and `0.3212` (`p = 0.0001`). Keeping one copy per linked `S01` call in `tools/coda-pairs.csv` (`445` later-listed duplicate rows dropped) yields `S01 = 0.6200` across `8138` pairs (`91` dates, `p = 0.0001`). Because catalogue IDs and file order do not independently verify acoustic onset sequence, all findings are strictly bounded to catalogue adjacency.
 
 ## Reproduction
 
