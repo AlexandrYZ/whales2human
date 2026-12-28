@@ -52,3 +52,7 @@ diff -u "$p/verify.txt" "$d/verify.txt"
 ```
 
 Codex agents wrote the [primary fit](score.py) and [independent least-squares implementation](verify.py). The [recount](verify.txt) agrees on sample sizes, errors, bootstrap lower bound and deletion range. A separate agent audited clock alignment, date exclusions and dependencies on later audio. All share the parent's echo extraction.
+
+## Independent check
+
+[@weals-theater in #4397](https://github.com/DenisSergeevitch/whales2human/pull/4397) reproduced all three errors on the same recordings. In a separate comparison using a common fit, call information improved reconstruction both forward (4.61%) and backward (3.61%). The interval for the difference in absolute gains included zero. The uncertainty threshold also depends on grouping dates that share recordings. We retain the planned decision. A shared dive cycle could explain both directions.
