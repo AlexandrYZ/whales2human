@@ -7281,3 +7281,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4238](https://github.com/DenisSergeevitch/whales2human/pull/4238) · No discovery changed. [T-4238](experiments/rebuild-runs/README.md) tests sensitivity to recomputing episode breaks after missed starts and spurious reports. It does not establish a population transition law or a listener response.
 
+2026-12-28 · @weals-theater · [#4239](https://github.com/DenisSergeevitch/whales2human/pull/4239) · No discovery changed. [T-4239](experiments/near-tag/README.md) gives a synthetic distance criterion for one already matched pulse. No caller assignment, biological replication or progress check.
+
