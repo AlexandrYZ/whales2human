@@ -75,11 +75,13 @@ def eligible(a, b):
 
 def forecast(now, history):
     # The same past issues for all rules. Never condition inclusion on cue.
-    prior = [r for r in history
-             if WINDOW <= now.t - r.t <= 900_000 and r.wait is not None
-             and r.phase == now.phase
-             and all(abs(x - y) <= d for x, y, d in
-                     zip(now.state, r.state, (100, 100, 30_000, 60_000)))]
+    limits = (100, 100, 30_000, 60_000)
+    prior = [
+        r for r in history
+        if WINDOW <= now.t - r.t <= 900_000 and r.wait is not None
+        and r.phase == now.phase
+        and all(abs(x - y) <= d for x, y, d in zip(now.state, r.state, limits))
+    ]
     n = len(prior)
     k = sum(r.wait < WINDOW for r in prior)
     pooled = (k + 2) / (n + 4)
@@ -98,20 +100,22 @@ def forward(a, b, name_a, name_b, pairs, out):
     by_time = {p.issue: p for p in pairs}
     history = []
     for r in eligible(a, b):
-        n, k, pred = forecast(r, history)
+        n, k, pred = forecast(r._replace(wait=None), history)
+        if forecast(r._replace(wait=0), history) != (n, k, pred):
+            raise ValueError("Current start leaked into the forecast")
         history.append(r)
         t = (r.t - b.first) // 1000
         p = by_time.get(t)
         fields = (p.control, p.earlier, p.age, p.limit) if p else (None,) * 4
         out.writerow([name_a, name_b, t, *map(int, r.cues), r.wait, n, k, *pred, *fields])
-        yield r, pred
+        yield r, pred, n
 
 
 def show_forward(name, records):
-    complete = [(r, ps) for r, ps in records if r.wait is not None]
+    complete = [(r, ps) for r, ps, _ in records if r.wait is not None]
     if not complete:
         return
-    lost = [sum(r.wait is None and r.cues[0] == c for r, _ in records)
+    lost = [sum(r.wait is None and r.cues[0] == c for r, _, _ in records)
             for c in (False, True)]
     errors = [mean((ps[j] - (r.wait < WINDOW)) ** 2 for r, ps in complete)
               for j in range(3)]
@@ -124,6 +128,19 @@ def show_forward(name, records):
     print(name, len(complete), sum(r.wait < WINDOW for r, _ in complete),
           *lost, *counts, *(f"{v:.8f}" for v in errors))
     return errors
+
+
+def cue_counts(predictions):
+    print("recent scored starts no_prior changed changed_starts")
+    for cue in (0, 1):
+        complete = [
+            (r.wait < WINDOW, n, ps[0] != ps[1])
+            for rows in predictions.values() for r, ps, n in rows
+            if r.wait is not None and r.cues[0] == cue
+        ]
+        print(cue, len(complete), sum(h for h, n, c in complete),
+              sum(n == 0 for h, n, c in complete), sum(c for h, n, c in complete),
+              sum(h and c for h, n, c in complete))
 
 
 def clock_sweep(m, e, others):
@@ -141,8 +158,10 @@ def clock_sweep(m, e, others):
 
 def main(source, destination):
     m, e = read(source)
-    if any(v <= u for events in e.values() for u, v, label in events if label == "BUZZ"):
+    shortest = min(v - u for events in e.values() for u, v, label in events if label == "BUZZ")
+    if shortest <= 0:
         raise ValueError("Nonpositive rounded buzz duration")
+    print("minimum BUZZ duration (ms)", shortest)
     modes = {"recent": (0, WINDOW), "gap60": (0, 60_000), "stale": (120_000, WINDOW)}
     results = {mode: {} for mode in modes}
     predictions = {}
@@ -177,6 +196,7 @@ def main(source, destination):
     print("date scored starts lost_no_cue lost_cue recent_changed better "
           "stale_changed better Brier_pooled recent stale")
     scores = {g: show_forward(g, rows) for g, rows in predictions.items() if rows}
+    cue_counts(predictions)
     groups = results["recent"]
     print("omitted recent_net Brier_pooled recent stale")
     for skip in ("none", *scores):

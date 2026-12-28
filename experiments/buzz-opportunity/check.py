@@ -3,6 +3,7 @@
 import csv
 import sys
 from fractions import Fraction
+from math import isfinite
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "buzz-wait"))
@@ -13,7 +14,7 @@ def history(minutes, events, t):
     depths = [d for s, d, ok in minutes if t-240000 < s <= t-60000 and ok]
     if len(depths) != 3 or depths[-1] < 100:
         return
-    if not all(-float("inf") < d < float("inf") for d in depths):
+    if not all(map(isfinite, depths)):
         return
     # Throw away the suffix. An interval ongoing at t has no known end.
     rc, bursts = [], []
@@ -42,8 +43,11 @@ def state(a, b, t):
         return
     dz = db[-1] - db[0]
     phase = (dz > 30) - (dz < -30)
-    z = (da[-1], db[-1], min(t-start, 180000), t-max([t-180000, *(e for _, e in bb)]))
-    return (phase, z, *(any(d < t-e <= d+30000 for _, e in ba) for d in (0, 120000)))
+    last_end = max([t-180000] + [e for _, e in bb])
+    z = (da[-1], db[-1], min(t-start, 180000), t-last_end)
+    recent = any(0 < t-e <= 30000 for _, e in ba)
+    stale = any(120000 < t-e <= 150000 for _, e in ba)
+    return phase, z, recent, stale
 
 
 def prediction(prior, now):
@@ -92,7 +96,8 @@ def check_direction(m, e, i, j, rows):
             if max(d) <= 1:
                 distances[u] = sum(d)
         prior = [past[u] for u in distances if past[u][-1] is not None]
-        assert list(prediction(prior, now)) == [float(row[k]) for k in ("n", "k", "pooled", "now", "old")]
+        fields = ("n", "k", "pooled", "now", "old")
+        assert list(prediction(prior, now)) == [float(row[k]) for k in fields]
         past[t] = (*now, wait if complete else None)
         candidates = [u for u in distances if not past[u][2] and u not in used]
         if not now[2] or not candidates:
@@ -105,11 +110,13 @@ def check_direction(m, e, i, j, rows):
             assert not row["control_s"]
             continue
         age = past[u][1][-1]
-        assert ((u-first)//1000, y, age) == tuple(int(row[k]) for k in ("control_s", "control_ms", "age_ms"))
+        matched = ("control_s", "control_ms", "age_ms")
+        assert ((u-first)//1000, y, age) == tuple(int(row[k]) for k in matched)
         limit = int(row["limit_ms"])
         assert 0 <= limit <= 30000
         insertion_test(t, u, age, e[j], limit, wait)
         # Recount by directly moving each observed start to the earlier window.
+
         def allowed(h):
             return h < 30000 and t-(u+h+1) >= 10000 and t-(u+h+1) >= age-60000
 

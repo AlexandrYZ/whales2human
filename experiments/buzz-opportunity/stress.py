@@ -8,22 +8,30 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audit import GROUPS, WINDOW, Track, eligible, forecast, paired, read
 
 
-def fit(a, b, pairs):
+def fit(a, b, pairs, tags):
     # Apply each restriction to both arms at exactly the same control time.
     counts = [0, 0, 0, 0]
     for p in pairs:
         t = b.first + p.issue * 1000
         u = b.first + p.control * 1000
+        deadline = t - max(10000, p.age - 60000)
         for arm, (origin, h) in enumerate(((t, p.exposed), (u, p.earlier))):
-            if h >= p.limit:
+            if h == WINDOW:
                 continue
             s = u + h
             copy = s >= t - 180000 and any(abs(s - x) <= 2000 for x in a.starts(t))
             end = min(y for x, y in b.buzz if x == origin + h)
             duration = end - origin - h
-            fits = s + duration <= t - max(10000, p.age - 60000)
-            if arm and (copy or not fits):
-                raise ValueError("Actual control rejected")
+            fits = s + duration <= deadline
+            failures = {"quiet": h >= p.quiet, "age": h >= p.limit,
+                        "copy": copy, "duration": not fits}
+            reason = next((name for name, failed in failures.items() if failed), None)
+            if reason:
+                if arm:
+                    raise ValueError("Actual control rejected")
+                print(*tags, p.issue, p.control, h, duration, deadline - u, reason)
+            if h >= p.limit:
+                continue
             counts[arm] += not copy
             counts[arm + 2] += not copy and fits
     return counts
@@ -34,7 +42,7 @@ def errors(a, b):
         past = []
         for r in eligible(x, y):
             if r.wait is not None:
-                ps = forecast(r, past)[2]
+                ps = forecast(r._replace(wait=None), past)[2]
                 yield [(p - (r.wait < WINDOW)) ** 2 for p in ps]
                 past.append(r)
 
@@ -63,14 +71,16 @@ if __name__ == "__main__":
     minutes, events = read(sys.argv[1])
     tracks = {i: Track(minutes[i], events[i]) for i in minutes}
     results = []
-    print("A B pairs after_copy controls after_duration controls")
+    print("A B issue_s control_s latency_ms duration_ms last_end_ms first_exclusion")
     for group in GROUPS:
         tags = group.split()
         for i, j in zip(tags, tags[1:] + tags[:1]):
             a, b = tracks[i], tracks[j]
             pairs = paired(a, b)[1]
             if pairs:
-                results.append([len(pairs), *fit(a, b, pairs)])
-                print(i, j, *results[-1])
-    print("all", *map(sum, zip(*results)))
+                results.append((i, j, [len(pairs), *fit(a, b, pairs, (i, j))]))
+    print("A B pairs after_copy controls after_duration controls")
+    for i, j, counts in results:
+        print(i, j, *counts)
+    print("all", *map(sum, zip(*(r[2] for r in results))))
     sweep(tracks, minutes, events)
