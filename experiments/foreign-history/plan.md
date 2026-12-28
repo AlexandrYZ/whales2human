@@ -95,3 +95,11 @@ Test prefix invariance by dropping every row starting at or after A, including a
 synthetic B at cutoff. Independently recount matches and prior witnesses directly
 from the CSV. From root run python3 -I experiments/foreign-history/score.py CSV
 and python3 -I experiments/foreign-history/check.py CSV.
+
+### Implementation note, 28 December, before running either count
+
+Use IDN from the last recent B mark for the earlier-date lookup. Exclude an
+uncompleted recent history from the rival. For the control, report both all
+hidden forms absent from the preceding five and the subset known further back.
+For both checks, C ever includes C first. Apply the separate classifier check
+to witnesses of prior presence (B or C ever), without replacing A's label.
