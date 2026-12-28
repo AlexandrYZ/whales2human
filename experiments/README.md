@@ -7122,6 +7122,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2322 · Prior peak normalization gains depend on one May file](id-hydrocontext.md)
 
+[T-2322 · The two HydroMoth calibrations reverse 98 of 124 peak pairs](hydro-order/README.md)
+
 [T-2301 · Even a perfect selector recovered at most three joint assignments](id-nameceiling.md)
 
 [T-2271 · Agreement between two time grids lost matches at equal review volume](id-gridconsensus.md)
@@ -27381,6 +27383,8 @@ start counts or flags. The historical audit has a different denominator
 and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
 
 ## T-1286 Which tag starts a feeding buzz?
+
+[First marked minute](buzz-entry/README.md) · [Plan](buzz-entry/plan.md) · [Result](../theories/failed/buzz-entry.md). Recount 27 early starts and 53 firsts in 373 forecasts on the corrected flags.
 
 [Absolute forecast](buzz-recipient/README.md) · [#3917](https://github.com/DenisSergeevitch/whales2human/pull/3917) · [Result](../theories/failed/buzz-recipient.md).
 On the same 1,121 windows the partner update lost to own history by
