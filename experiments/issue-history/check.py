@@ -14,6 +14,7 @@ with source.open(encoding="utf-8-sig") as f:
 ends = dict(zip("091a 097a 100a 103a 115b 133a 134a".split(),
                 (31504, 23060, 20510, 22118, 2908, 22222, 13194)))
 all_counts = Counter()
+trace = hashlib.sha256()
 for tag, stop in ends.items():
     c = Counter()
     starts = {i: round(Decimal(r["TsTo"])*1000000) for i, r in rows
@@ -33,7 +34,11 @@ for tag, stop in ends.items():
     known, seen = set(), set()
     for t in sorted(can):
         past = set(range(t-4, t))
+        bits = ''.join('1' if u in old else '0' for u in range(t-4, t+1))
+        trace.update(f"{tag} {200000*t} {bits} {int(t in targets)}\n".encode())
         veto = (past & can)-old
+        already = any(u-4 <= arrival[i] <= t-5 for u in veto for i in own)
+        c.update(K=already, Ky=already and t in targets)
         c.update(ticks=1, y=t in targets, restored=t not in old, L=bool(veto),
                  Ly=bool(veto) and t in targets)
         hidden = {i for i, k in arrival.items() if 0 <= t-k < 5}
@@ -64,4 +69,4 @@ for tag, stop in ends.items():
     c.update(known=len(known), seen=len(seen))
     print(tag, dict(c))
     all_counts.update(c)
-print("total", dict(all_counts))
+print("trace", trace.hexdigest(), dict(all_counts))

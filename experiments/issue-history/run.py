@@ -151,8 +151,28 @@ def resolve(t, recent, active, veto, counts, seen, known, examples):
         examples.setdefault("ambiguous", (t, [r[1] for r in recent], truth))
 
 
+def target(w, t):
+    return right(w, t+STEP) > right(w, t)
+
+
+def boundaries():
+    t = 10*S
+    assert not target([t, t+STEP+1], t)
+    assert target([t+1], t) and target([t+STEP], t)
+    # A click precisely at issue contributes to the youngest count.
+    # Its role is hidden, and its pulse and the future click cannot be cues.
+    marks = [(t-j*S, 0, True, 4000000) for j in (3, 2, 1)]
+    for role in (False, True):
+        edited = marks + [(t, 1, role, 5000000), (t+1, 2, True, 4000000)]
+        x = features(t, [r for r in edited if r[0] <= t-S],
+                     list(pooled([(r[0], r[3]) for r in edited if r[0] <= t])))
+        assert x[-8:] == [1, 0, 0, False, False, False, False, False]
+
+
 def panel(rows, bounds, tags, omit=(), offset=0, audit=False):
     out, flow = [], Counter()
+    trace = hashlib.sha256()
+    totals = Counter()
     for tag in tags:
         on, off = bounds[tag]
         calls, pulses = events(rows, tag, on, off, omit, flow)
@@ -179,8 +199,13 @@ def panel(rows, bounds, tags, omit=(), offset=0, audit=False):
                 anchor = k > left(w, u-8*S)
                 active.append((anchor, right(w, min(u, cut)) > k))
                 veto.append(anchor and right(w, u) > k)
-            y = right(w, t+STEP) > right(w, t)
+            y = target(w, t)
             if audit:
+                # Commit to every delayed issue time, old decision, past
+                # decisions in chronological order and target for check.py.
+                bits = ''.join(str(int(a and not v)) for (a, _), v in
+                               zip(active[4::-1], veto[4::-1]))
+                trace.update(f"{tag} {t} {bits} {int(y)}\n".encode())
                 altered = history + [(u, i, not b, v) for u, i, b, v in recent]
                 altered.append((t+1, 0, True, None))
                 assert f == features(t, [r for r in altered if r[0] <= cut],
@@ -190,12 +215,19 @@ def panel(rows, bounds, tags, omit=(), offset=0, audit=False):
                 resolve(t, recent, active, veto, c, seen, known, examples)
             truth = any(r[2] and STEP <= t-r[0] < 4*STEP for r in recent)
             leak = any(veto[1:5])
+            released = any(a and b for a, b in active[1:5])
+            assert not released or leak
             old_w = right(w, t-STEP) > right(w, cut)
             c.update(ticks=1, y=y, restored=veto[0], hit=y and veto[0],
+                     K=released, Ky=released and y, residual=leak and not released,
+                     residual_y=leak and not released and y,
                      tp=f[-4] and truth, fp=f[-4] and not truth, L=leak, Ly=leak and y)
-            out.append((tag, t, y, *f, leak, any(veto[6:10]), old_w))
+            out.append((tag, t, y, *f, leak, any(veto[6:10]), old_w, released))
         if audit:
             print(tag, dict(c), "rows", len(known), len(seen), examples)
+            totals.update(c)
+    if audit:
+        print("trace", trace.hexdigest(), dict(totals))
     print("flow", tags[0], dict(flow), len(out), sum(r[2] for r in out))
     return np.array([tags.index(r[0]) for r in out]), np.array([r[1:] for r in out], float)
 
@@ -216,17 +248,23 @@ def fit(x, y):
 def forecast(train, test):
     idx, data = test
     x, z = train[1][:, 2:], data[:, 2:]
-    h = list(range(x.shape[1]-7))
-    d = h+[-7, -6]
+    h = list(range(x.shape[1]-8))
+    own1, own2, other, stale_n, leak, stale_l, wearer, released = range(-8, 0)
+    d = h+[own1, own2]
+    models = dict(H=h, D=d, N=d+[other], L=d+[leak], LN=d+[leak, other],
+                  W=d+[wearer], K=d+[released], KL=d+[released, leak])
     loss = {}
-    for name, cols in dict(H=h, D=d, N=d+[-5], L=d+[-3], LN=d+[-3, -5], W=d+[-1]).items():
+    for name, cols in models.items():
         b = fit(x[:, cols], train[1][:, 1])
-        for stale in range(2 if name in ("N", "L") else 1):
-            sub = cols[:-1]+[cols[-1]+stale]
+        variants = {name: cols}
+        if name in ("N", "L"):
+            variants[name+"s"] = cols[:-1]+[stale_n if name == "N" else stale_l]
+        for key, sub in variants.items():
             score = z[:, sub] @ b
-            loss[name+"s"*stale] = 1000*(np.logaddexp(0, score)-data[:, 1]*score)
+            loss[key] = 1000*(np.logaddexp(0, score)-data[:, 1]*score)
     print("gain by date | mean | deletion range")
-    for a, b in ("HD", "DN", "DL", ("D", "Ns"), ("D", "Ls"), ("L", "LN"), "DW"):
+    for a, b in ("HD", "DN", "DL", ("D", "Ns"), ("D", "Ls"), ("L", "LN"),
+                 "DW", "DK", ("K", "KL")):
         g = loss[a]-loss[b]
         by = np.array([g[idx == k].mean() for k in range(7)])
         drop = (sum(by)-by)/6
@@ -237,6 +275,7 @@ def forecast(train, test):
 
 
 if __name__ == "__main__":
+    boundaries()
     rows, bounds, bad = inputs()
     train = panel(rows, bounds, TRAIN)
     forecast(train, panel(rows, bounds, TEST, audit=True))

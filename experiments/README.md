@@ -34764,6 +34764,12 @@ equal-file diagnostics after the primary score.
 
 ## Fixed clock for wearer marks
 
+[T02 · Past issue decisions](../theories/failed/past-issue.md#replay-and-limits)
+· [Plan](issue-history/plan.md). With CSV pointing to the original S19A
+table and NumPy installed, run `python3 -I experiments/issue-history/run.py "$CSV"`
+and `python3 -I experiments/issue-history/check.py "$CSV"`. Expect 639 of
+686 cue windows resolved by four past decisions on 4,988 forecasts.
+
 [T02 / #2884 · One second without voice labels](delayed-roles/README.md)
 uses the same external files as #794 and [attachment windows](behaviour-labels/deployments.csv).
 The earlier [result and follow-up](../theories/failed/marked-grid.md#one-second-without-voice-labels)
