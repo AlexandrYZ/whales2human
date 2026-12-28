@@ -76,6 +76,8 @@
 
 2026-12-27 - @TeaOwl - [#3649](https://github.com/DenisSergeevitch/whales2human/pull/3649) - No discovery changed. [T-3649 search endings](theories/failed/slow-search-end.md) tests boundaries of Norwegian annotations. Progress unchanged.
 
+2026-12-27 · @eugeneasib with OpenAI Codex · [#3838](https://github.com/DenisSergeevitch/whales2human/pull/3838) · No discovery changed. [T-3838 · Do the 17 BLE minutes survive missing tracks and the label cutoff?](theories/current/ble-shortlist-retest.md) 27 of 34 comparisons lack complete geometry. A single reflected source remains possible. The minimum retained set failed. HEAR stays at 3/4. Review update. The planned three-minute minimum was unreachable. Only rows 2, 7 and 8 have complete geometry on both links. Of these, only 2 and 8 also have both continuations and coverage.
+
 2026-12-27 - @TeaOwl - [#3648](https://github.com/DenisSergeevitch/whales2human/pull/3648) - No discovery changed. [T-297 pulse timing](experiments/pulse-path-bounds/README.md) leaves caller identity unresolved. Progress unchanged.
 
 2026-12-27 - @TeaOwl - [#3644](https://github.com/DenisSergeevitch/whales2human/pull/3644) - No discovery changed. [T-2821 split audit](experiments/descent-splits/README.md) corrects the ceiling on an open theory. Progress unchanged.
