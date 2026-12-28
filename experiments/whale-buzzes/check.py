@@ -197,11 +197,11 @@ row_of = {r["buzz"]: r for r in buzzes}
 assert all(r["astra_hears"] and r["gemini_hears"] for r in (*buzzes, *(r for r in controls if r["witness"] == "ears")))
 
 
-def share(k, says):
-    """How many, and 95% from draws of whole dates of a place"""
+def share(k, says, of="place"):
+    """How many, and 95% from draws of whole dates of a place, for the echo of a recorder"""
     days = collections.defaultdict(lambda: [0, 0])
     for r in k:
-        at = days[row_of[r["buzz"]]["place"], row_of[r["buzz"]]["start_utc"][:10]]
+        at = days[row_of[r["buzz"]][of], row_of[r["buzz"]]["start_utc"][:10]]
         at[0] += says(r)
         at[1] += 1
     days, n = list(days.values()), sum(map(says, k))
@@ -220,6 +220,7 @@ WITNESSES = [("An even row of clicks, by arithmetic", even, "ears", "more_even_t
 print("Other witnesses, for the rows that each can judge and that did not set it up. One row for each sound in the first three")
 for name, says, what, column, against in WITNESSES:
     can = lambda r: r[column] and what not in r["set_up"].split() and (what != "ears" or r["counts"] == "yes")
+    of = "recorder" if what == "echo" else "place"
     print(f"   {name}")
     held = [r for r in controls if against and r["witness"] == what and r[column] and not r["set_up"]]
     for group, inside in GROUPS.items():
@@ -227,9 +228,9 @@ for name, says, what, column, against in WITNESSES:
         if not k or says is even and "without an even" in group:
             continue
         own = [r for r in held if r["buzz"] in {q["buzz"] for q in k}]
-        print(f"      {group}: {share(k, says)}" + (f". {against}: {share(own, says)}" if own else ""))
+        print(f"      {group}: {share(k, says, of)}" + (f". {against}: {share(own, says, of)}" if own else ""))
     if held:
-        print(f"      {against}, all of them: {share(held, says)}")
+        print(f"      {against}, all of them: {share(held, says, of)}")
 print("How many of the first three speak for a sound: an even row, Astra, Gemini")
 for group, inside in GROUPS.items():
     k = [r for r in buzzes if inside(r) and r["counts"] == "yes" and "ears" not in r["set_up"].split()]
