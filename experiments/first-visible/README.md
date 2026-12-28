@@ -1,6 +1,6 @@
 # The first hunting click after a slow click
 
-[T-2827](../../theories/current/slow-click-beat.md) · [Slow-click guide](../../theories/current/slow-click-summary.md) · [Frozen plan](plan.md) at `1b39288a93` · [Scores by week](output.txt) · @ormeilu · 28 December 2026
+[T-2827](../../theories/current/slow-click-beat.md) · [Slow-click guide](../../theories/current/slow-click-summary.md) · [#4372](https://github.com/DenisSergeevitch/whales2human/pull/4372) · [Frozen plan](plan.md) at `1b39288a93` · [Scores by week](output.txt) · @ormeilu · 28 December 2026
 
 **Predicting the first recorded hunting click 20 ms late increased phase error by 8.61 ms.** At earlier times in the same hunting trains, with simulated loss of clicks, the increase was 6.92 ms. Adding a known 20 ms delay to those controls changed the score by **+8.98 ms**. The forecast failed on these records. We still cannot say when the sound reached a hunting whale.
 
@@ -47,6 +47,6 @@ python3 -I experiments/first-visible/score.py
 python3 -I experiments/first-visible/check.py
 ```
 
-Expect 162 pairs in 37 weeks, primary −1.8707 ms, upper −1.5438 and plant +8.9836. [Input hashes and rules](plan.md). The two programs reuse the separate matching implementations from #3723. OpenAI Codex designed this exploratory audit, wrote the two calculations and compared their results. Both use the same previously examined material.
+Expect 162 pairs in 37 weeks, primary −1.8707 ms, upper −1.5438 and plant +8.9836. [Input hashes and rules](plan.md). The two programs reuse the separate matching implementations from #3723. OpenAI Codex designed this exploratory audit, wrote the two calculations and compared their results. Both use the same previously examined material. The local plan commit preceded scoring. The results and recount were committed before the draft opened.
 
 [University of New Hampshire and JASCO Applied Sciences, AEON (2025)](https://doi.org/10.25921/3xxc-dy12), [S-AEONL](../../SOURCES.md#s-aeonl-aeon-slow-clicks), via NOAA NCEI, found by @yesetsissenov. Directions and detector by @abarsegov, timing exports by @maxim-k. No new audio or timing tables. These are directions on a seabed recorder. Echoes, source overlap, changing local activity and selection of whole bouts remain possible. A decisive test needs independent sound at the hunter, a measured arrival and verified emissions through the recorder gap.
