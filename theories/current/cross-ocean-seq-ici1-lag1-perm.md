@@ -8,7 +8,7 @@
 
 ## Plain-language summary
 
-Along the sequential coda order within each recording date across four ocean catalogues (`S02`, `S782M` clean+deduped, `S01`, `S03`), does opening interval (`ICI1`) show positive lag-1 Spearman persistence above 200 within-date permutations? Excess lag-1 Spearman persistence above 200 within-date permutations: `S02` `0.3416` (`U=226`, `p=0.0001`), `S782M` `0.5250` (`U=80`, `p=0.0001`), `S01` `0.5768` (`U=95`, `p=0.0001`), `S03` `0.2181` (`U=23`, `p=0.0009`). Outcome: **`Exploratory`**.
+Along the sequential coda order within each recording date across four ocean catalogues (`S02`, `S782M` clean+deduped, `S01`, `S03`), does opening interval (`ICI1`) show positive lag-1 Spearman persistence above 200 within-date permutations? Excess lag-1 Spearman persistence above 200 within-date permutations: `S02` `0.3416` (`U=226`, `p=0.0001`), `S782M` `0.5250` (`U=80`, `p=0.0001`), `S01` `0.5768` (`U=91`, `p=0.0001`), `S03` `0.2181` (`U=23`, `p=0.0009`). Outcome: **`Exploratory`**.
 
 ## Observed results across ocean catalogues
 
