@@ -7934,7 +7934,7 @@ python3 -I experiments/paired-starts-copies/copies.py "$D/S01/sperm-whale-dialog
 python3 -I experiments/paired-starts-copies/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
 ```
 
-The first runs the published program, stops if its output differs from the [saved one](w03-part5-date-split-output.txt), and prints [output.txt](paired-starts-copies/output.txt): 24/213 vs 17/454 on the development dates and 5/77 vs 4/91 on the dates scored before. The second is a separate program by the same agent. It compares all counts with `output.txt` and prints seven lines ending in `same`. Each takes under a minute.
+The first runs the published program, stops if its output differs from the [saved one](w03-part5-date-split-output.txt), and prints [output.txt](paired-starts-copies/output.txt): 24/213 vs 17/454 on the development dates and 5/77 vs 4/91 on the dates scored before. The second is a separate program by the same agent. It compares all counts with `output.txt` and prints eight lines ending in `same`. For exchanges and days drawn again it makes its own random draws and allows 0.6 points between the ranges. Each takes under a minute.
 
 ## T-1987 · Exact IPI-vector ties
 

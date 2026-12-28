@@ -9,6 +9,7 @@ import contextlib
 import io
 import itertools
 import pathlib
+import random
 import runpy
 import statistics
 import sys
@@ -97,7 +98,7 @@ gone_b, gone_c = ({id(p) for p in a} - {id(p) for p in kept} for kept in (b, c))
 print(f"  Taken out by B and C: {len(gone_b & gone_c)}, by B only: {len(gone_b - gone_c)}, by C only: {len(gone_c - gone_b)}")
 
 print("\nAll dates together, added after a review")
-for name, pairs in ("A", a), ("C", c):
+for name, pairs in ("A", a), ("B", b), ("C", c):
     lag = {j: [abs(old["to"](p[1]) - old["to"](p[0])) for p in pairs if joint(p) == j] for j in (True, False)}
     auc = statistics.mean((x > y) + (x == y) / 2 for x in lag[True] for y in lag[False])
     near = [p for p in pairs if close(p)]
@@ -118,3 +119,32 @@ for title, inside in ("development dates", lambda x: x < old["DEV_BOUNDARY"]), (
     left = {k: statistics.mean(x for j, x in v.items() if j != k) for k in v}
     low, high = min(left, key=left.get), max(left, key=left.get)
     print(f"  {title}: {statistics.mean(v.values()):+.2f} points on {len(v)} dates, {left[low]:+.2f} (without {low}) to {left[high]:+.2f} (without {high})")
+
+PAUSE, DRAWS = 60, 20000  # s without a call that ends an exchange, and draws
+print("\nPairs of one exchange are not independent. Screen C with whole exchanges, or whole days, drawn again with replacement.")
+print("Added after the review of #4038. Idea and first count by @sergey-nechaev, the days are ours. An exchange ends when nobody has called for 60 s.")
+exchange, last, number = {}, {}, 0
+for r in sorted(old["rows"], key=lambda r: (r["REC"], old["to"](r))):
+    number += old["to"](r) - last.get(r["REC"], -PAUSE - 1) > PAUSE or r["REC"] not in last
+    last[r["REC"]] = max(last.get(r["REC"], 0), old["end"](r))
+    exchange[id(r)] = number
+
+
+def excess(units):
+    """Close minus farther joint share in points. No pairs count as a share of 0"""
+    cj, cn, fj, fn = map(sum, zip(*units))
+    return 100 * (cj / max(cn, 1) - fj / max(fn, 1))
+
+
+print(f"  {'dates':<38}{'unit':<11}{'units':>6}{'with a close joint':>20}{'excess, points (95% range)':>30}{'draws at 0 or below':>21}")
+for title, inside in groups:
+    for unit, of in ("exchange", lambda p: exchange[id(p[0])]), ("day", date):
+        parts = {}
+        for p in filter(inside, c):
+            part = parts.setdefault(of(p), [0] * 4)
+            part[0 if close(p) else 2] += joint(p)
+            part[1 if close(p) else 3] += 1
+        units, rng = list(parts.values()), random.Random(4038)
+        draws = sorted(excess(rng.choices(units, k=len(units))) for _ in range(DRAWS))
+        span = f"{excess(units):+.1f} ({draws[DRAWS // 40]:+.1f} to {draws[-DRAWS // 40 - 1]:+.1f})"
+        print(f"  {title:<38}{unit:<11}{len(units):>6}{sum(u[0] > 0 for u in units):>20}{span:>30}{sum(x <= 0 for x in draws) / DRAWS:>21.1%}")

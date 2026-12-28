@@ -9,6 +9,7 @@ import csv
 import datetime
 import math
 import pathlib
+import random
 import re
 import sys
 from fractions import Fraction as F
@@ -144,13 +145,44 @@ patterns = sorted("/".join(str(x[LINE]) for x in p) for p in C if one_pattern(p)
 found_patterns = sorted(re.findall(r"\d+/\d+(?= \()", re.search(r"^  C to D, lines.*$", text, re.M)[0]))
 
 whole = []
-for ps in (A, C):
+for ps in (A, B, C):
     lags = [(q[T][0] - p[T][0], split_five(p) and split_five(q)) for p, q in ps]
     yes, no = ([x for x, j in lags if j is want_joint] for want_joint in (True, False))
     auc = F(sum(2 * (x > y) + (x == y) for x in yes for y in no), 2 * len(yes) * len(no))
     firm = [q[T][0] < p[T][1] for p, q in ps if q[T][0] - p[T][0] <= F(1, 4)]
     whole.append((f"{float(auc):.3f}", f"{sum(firm)}/{len(firm)}", f"{float(F(100 * sum(firm), len(firm))):.1f}%"))
 found_whole = re.findall(r"AUC of the lag (\S+), .* (\d+/\d+) \((\S+)\)", text)
+
+# Whole exchanges and whole days drawn again. Counts must be equal, ranges from other draws within 0.6 points and 2 in 100
+heard = collections.defaultdict(list)
+for c in calls:
+    heard[c[REC]].append(c)
+part_of = {}
+for name, group in heard.items():
+    group.sort(key=lambda c: c[T][0])
+    for i, c in enumerate(group):
+        new = i == 0 or c[T][0] - max(x[END] for x in group[:i]) > 60
+        part_of[c[LINE]] = (name, i) if new else part_of[group[i - 1][LINE]]
+rows_drawn = re.findall(r"^  \S.*?(exchange|day) +(\d+) +(\d+) +([+-]\S+) \((\S+) to (\S+)\) +(\S+)%$", text, re.M)
+drawn, rng = [], random.Random(20261228)
+for inside in (lambda d: d < "2015-04", lambda d: d < "2015-04" and d != "2015-03-02", lambda d: d >= "2015-04"):
+    for unit in "exchange", "day":
+        bags = collections.defaultdict(list)
+        for p in C:
+            if inside(day(p)):
+                bags[part_of[p[0][LINE]] if unit == "exchange" else day(p)].append(p)
+        cells = [count(ps) for ps in bags.values()]
+        points = []
+        for k in range(20001):
+            took = cells if k == 0 else [cells[rng.randrange(len(cells))] for _ in cells]
+            a, n, b, m = (sum(x[i] for x in took) for i in range(4))
+            points.append(100 * ((a / n if n else 0) - (b / m if m else 0)))
+        mid, rest = points[0], sorted(points[1:])
+        drawn.append((unit, len(cells), sum(x[0] > 0 for x in cells), f"{mid:+.1f}", rest[500], rest[19499], sum(x <= 0 for x in rest) / 200))
+fits = len(drawn) == len(rows_drawn) and all(
+    [m[0], str(m[1]), str(m[2]), m[3]] == list(t[:4]) and abs(m[4] - float(t[4])) <= 0.6 and abs(m[5] - float(t[5])) <= 0.6 and abs(m[6] - float(t[6])) <= 2
+    for m, t in zip(drawn, rows_drawn)
+)
 
 ok = True
 for name, mine, theirs in [
@@ -161,6 +193,7 @@ for name, mine, theirs in [
     ("overlap of B and C", both, found_both),
     ("lines with a copied rhythm", patterns, found_patterns),
     ("lag and early starts", whole, found_whole),
+    ("exchanges and days drawn again", fits or drawn, True if fits else rows_drawn),
 ]:
     print(f"{name}: {'same' if mine == theirs else f'DIFFERENT {mine} {theirs}'}")
     ok &= mine == theirs
