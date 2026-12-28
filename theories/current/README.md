@@ -79,6 +79,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3989 · Do the same callers return to a count after an interruption?](repeat-lines.md) Six returns remain under a line budget after screening. One count change could erase the requirement on the second date.
 
+[T-4044 · How many gaps must we check to distinguish persistence from excess changes?](gap-sign.md) In a constructed model even adaptive selection needs at least 2,269 or 908 verified gaps at 80% power. Compare with direct role verification on new encounters.
+
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
 [T-3376 · Can a quarter millisecond change which clicks we count?](bin-origin.md) Moving bin boundaries changed 222 weak placements and zero strong controls. Test natural starts on new dates at equal false detections per hour.
@@ -133,7 +135,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3864 · Adriatic label sensitivity](adriatic-labels.md) · 27/11,041 runs changed on 7/213 days. Under every rule 1,322 sperm whale and 3,962 beaked whale runs kept their labels. Eleven switched species between extreme assignments. Compare timing alone on the stable subset and keep the third deployment out of development. @eugeneasib · [#3864](https://github.com/DenisSergeevitch/whales2human/pull/3864) Review update. At 1.5 s, cleaning changes 27/50 runs with repeated times (54%) and 27/11,041 overall (0.245%). Changes occur on seven of the ten days with repeats. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3864#issuecomment-8122511026).
 
-[T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal.md). Fix a threshold without access to test coverage and validate on independently annotated calls.
+[T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal.md). [Earlier calibration](../../experiments/first-archive/README.md) missed 80% familiar coverage. Check coverage on independently annotated future calls at returning sites.
 
 [T-3865 · Coda timing on Adriatic runs](adriatic-rhythm.md) · Forward timing hits fell from 5,755/144,755 runs overall to 0/426 sperm whale and 0/1,897 beaked whale runs with stable labels. One stable run passed backwards. Verify the timing hits on independently reviewed windows with coverage and direction evidence. @eugeneasib · [#3865](https://github.com/DenisSergeevitch/whales2human/pull/3865) Review update. No forward hits in 426 stable sperm whale runs. A reviewer found 50/759 eligible Mediterranean codas passed and 3,517 four-click codas were ineligible. Zero hits cannot establish absence. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3865#issuecomment-8122843931).
 
@@ -1534,5 +1536,6 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-4042 · When a mirror looks like a second source](mirror-rays.md) | The T-3560 margin admits 134/244 synthetic side reflections. With penalties removed it admits zero, yet 82 winning synthetic two-source records still fit a mirror within 5° and 5 ms at fixed clocks. Check independent path labels. |
 | [T-3671 · The quiet of slow minke whales follows the arrival of a neighbour's call](minke-arrival.md) | Exploratory follow-up of [T-2687](boing-answer.md) on the same rows. Seen over the whole table, not shown within single calls. The rule unchanged on boings of other years, or the sound of the quiet moments. |
 | [T-3775 · The same calls and dives can hide opposite responses](dive-sign.md) | Identical probabilities for 23,700 possible records in four synthetic models. Look for variation in transmission independent of departure among comparable emitted calls. |
+| [T-4043 · Is the steadier last gap of `1+1+3` codas there inside single whales?](one-whale-gaps.md) · @lebedevilya · [#4043](https://github.com/DenisSergeevitch/whales2human/pull/4043) | `UNDECIDED`, exploratory follow-up of [T-2953](cross-ocean-coda-opening-vs-closing-var.md) on the same Dominica codas. Whales mixed -0.3048, one named whale per cell -0.1713 (-0.3748 to +0.0817, 38 cells, 26 dates, 15 whales). Mixed minus single in the same cells -0.1945 (-0.4975 to +0.0198). A planned side check with a fixed gap cut in place of the label gives -0.2233 (-0.3167 to -0.1246), but only because it lets in the fast `5R1` rhythm. Without `5R1` it gives -0.1322 (-0.3171 to +0.1076), undecided too. Next: named whales on other dates, fast and slow `1+1+3` apart. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
