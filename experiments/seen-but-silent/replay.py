@@ -33,4 +33,11 @@ for g, w in (('pinniped', 'S'), ('humpback', 'W')):
 sil = [c for c in clips if grp[c['station'], c['day']] == 'silent' and c['reader_E']]
 key = lambda c: (c['station'], c['day']); strict = {key(c) for c in sil if c['strict_C'] == c['strict_D'] == 'H' and c['blue_whale_sweep'] == '0'}
 S = {key(c) for c in sil if c['reader_E'] == c['reader_F'] == 'S'}; Wh = {key(c) for c in sil if c['reader_E'] == c['reader_F'] == 'W'}; tr = {key(c) for c in sil} - strict
-print(f'Train days {len(tr)}: sea lion or seal {len(tr & S)}, humpback {len(tr & Wh)}. All silent days with a humpback: {len(Wh)} of 379')
+print(f'Train days {len(tr)}: both say sea lion or seal {len(tr & S)}, both say humpback {len(tr & Wh)}. All silent days with a humpback: {len(Wh)} of 379')
+sc = [c for c in sil if c['strict_C'] == c['strict_D'] == 'H' and c['blue_whale_sweep'] == '0']; both = lambda v: {key(c) for c in sc if c['reader_E'] == c['reader_F'] == v}
+print(f'Strict clips {len(sc)} on {len(strict)} days. On the strict clip itself: both say sea lion or seal {len(both("S"))} days, both say humpback {len(both("W"))}, readers disagree or cannot tell {len(strict - both("S") - both("W"))}; of these, another clip of the day is sea lion or seal on {len((strict - both("S") - both("W")) & S)}')
+# Coverage: 48 pieces were asked for on each day
+for g in ('silent', 'heard', 'control'):
+    x = [int(d['pieces']) for d in days if d['group'] == g]; print(f'Coverage {g:7s}: 48 or 49 pieces on {sum(v >= 48 for v in x)} of {len(x)} days, 36 to 47 on {sum(36 <= v < 48 for v in x)}, fewer on {sum(v < 36 for v in x)} {sorted(v for v in x if v < 36)}')
+full = [d for d in days if int(d['pieces']) >= 47]; days_all, days = days, full
+score('Only days with 47 or 48 pieces, first reading', lambda c: c['reader_A'] == c['reader_B'] == 'Y'); score('Only days with 47 or 48 pieces, strict reading', lambda c: c['strict_C'] == c['strict_D'] == 'H' and c['blue_whale_sweep'] == '0')

@@ -1,10 +1,10 @@
-# Seen but silent: the "missed" humpbacks were most likely sea lions
+# Seen but silent: did the table miss humpback calls? Unresolved
 
-T-4329 · @crimeacs · 27 December 2026 · humpbacks, not sperm whales · [plan](../../experiments/seen-but-silent/plan.md) · [replay](../../experiments/seen-but-silent/README.md)
+T-4329 · @crimeacs · 27 December 2026, corrected 28 December after [review](https://github.com/DenisSergeevitch/whales2human/pull/4329) · humpbacks, not sperm whales · [plan](../../experiments/seen-but-silent/plan.md) · [replay](../../experiments/seen-but-silent/README.md)
 
 **We asked** whether a silent hydrophone means a quiet whale. On 399 station-days off Monterey, May to August 2019 to 2021, people saw a humpback within 20 km of a running recorder, and the published table says "not heard". Did the table miss calls?
 
-**Answer: we found no sign that it missed many.** Our first reading said yes and passed all three marks set in advance. It was fooled, most likely by sea lions. Beside known sea lions and known humpbacks, blind readers left a humpback on 3 of 379 silent days (0.8%, 0 to 1.7).
+**Answer: we don't know.** Our first reading said yes and passed all three marks set in advance. A stricter reading did not. Sea lions are our leading explanation, but the readers who named them missed the accuracy we had asked for, and no person has listened. So these votes settle neither the species nor how many calls the table missed.
 
 ![One humpback call and two sounds of silent days](../../experiments/seen-but-silent/three.jpg)
 
@@ -20,9 +20,11 @@ T-4329 · @crimeacs · 27 December 2026 · humpbacks, not sperm whales · [plan]
 
 95% ranges, whole weeks drawn. The mark asked for a lower end of at least 10%. The strict reading fails it, and its upper end (7%) is above the 5% that would have called the table right. **By these marks: undecided.** So we looked for known sea lions.
 
+**Coverage.** 48 pieces were asked for on each day. Of the 379 silent days, 352 have 48 or 49, 24 have 36 to 47, and three have only 3, 8 and 8; one control day has 18. Leaving out all days with fewer than 47 pieces gives 79 of 359 (22%) in the first reading and 14 of 359 (4%) in the strict one. The first reading then misses its third mark: the lower end on days with silent neighbours is 9.5%, not 10%.
+
 **Why sea lions.** 71 of the 87 days hold only trains of short like notes. They peak in July (40 of 126 silent days, against 2 of 54 in May). Humpback calls on days the table calls heard go the other way, 37 of 54 in May and 3 of 17 in July. Male California sea lions bark under water in the breeding season, and [hydrophones offshore record it](https://www.nature.com/articles/2221179a0).
 
-## Known sea lions
+## Beside labelled sea lions
 
 The same programme publishes when analysts heard sea lions and seals at CI02 (Channel Islands).
 
@@ -32,18 +34,28 @@ The same programme publishes when analysts heard sea lions and seals at CI02 (Ch
 | same station and months, none within 6 h | 10 of 238, 4.2% |
 | days the table hears humpbacks, winter | 26 of 239, 10.9% |
 
-**The rule fires on sea lions as often as on humpback days.** 2.9 times the quiet rate, difference 2 to 14 points. The mark asked for 3 times: just missed.
+**In these stretches the rule fires about as often as on humpback days.** 2.9 times the quiet rate, difference 2 to 14 points. The mark asked for 3 times: missed. A logged stretch says that sea lions or seals were heard in it, not that they made each sound the rule fired on.
 
-Two fresh readers studied labelled examples and sorted the rest blind. On **67 of the 71** train days both said sea lion or seal, on none humpback. Of the 16 days left by the strict reading, 11 became sea lion or seal, 3 stayed humpback, 2 were split. On the 40 clear humpback clips of heard days they said humpback 40 and 38 times.
+Two fresh readers studied labelled examples and sorted the rest blind. On **67 of the 71** train days both said sea lion or seal, on none humpback.
 
-**A mark we missed.** On held-out known clips the readers were right on 25 and 29 of 31 sea lion or seal clips and on 16 and 15 of 19 humpback clips. We had asked for 85% each and "cannot tell" counts as wrong. Two of the four numbers fall short clearly, one narrowly (81, 94, 84, 79%). They named the wrong animal only once in each set. A classifier on spectral numbers reached 72% on days left out and does not count.
+**The 16 days left by the strict reading,** judged on the strict clips themselves (17 clips):
+
+| Votes on the strict clip | Days |
+| --- | ---: |
+| both sea lion or seal | 6 |
+| both humpback | 3 |
+| no agreement (5 humpback against sea lion, 2 cannot tell against sea lion) | 7 |
+
+On 5 of the 7 unsettled days another clip of the same day got two sea lion votes. That does not settle the strict clip: both animals can call on one day. An earlier version of this page added those 5 to the 6 and wrote 11. On the 40 clear humpback clips of heard days they said humpback 40 and 38 times.
+
+**A mark we missed.** On held-out known clips the readers were right on 25 and 29 of 31 sea lion or seal clips and on 16 and 15 of 19 humpback clips. We had asked for 85% each and "cannot tell" counts as wrong. Two of the four numbers fall short clearly, one narrowly (81, 94, 84, 79%). So the third reading is not valid by its own rule, and "3 of 379 silent days with a humpback" is a count of votes, not a rate of missed calls. They named the wrong animal only once in each set. A classifier on spectral numbers reached 72% on days left out and does not count.
 
 ## What this gives others
 
 1. **A control must hold the animals that could fool you.** Ours came from an ocean without sea lions. It gave 1 in 60 and proved nothing about the one mistake that mattered. For sperm whale codas the like is a control place with the same dolphins, pilot whales and ships.
-2. **Two readers that agree are not two witnesses.** Our first two agreed on 97% of the clips and were most likely wrong together. Asking "what else makes this?" helped, more readers would not have.
-3. **Do not trust a summer alarm of [Ear of Poseidon](https://github.com/crimeacs/phasehunter-coda-live) for humpbacks where sea lions live.** It flagged 95 of these clips on silent days; 70 are only trains. The logged stretches at CI02 are open training examples.
-4. **Silence is still not absence.** Off Monterey a humpback was seen on these days and, as far as we can tell, mostly did not call, or was out of earshot. The table heard one on 26% of the station-days with a sighting from May to August and on 91% from October to January (this count was found after a planned test had failed). [Ryan et al.](https://doi.org/10.1371/journal.pone.0318624) had shown the seasons.
+2. **Two readers that agree are not two witnesses.** Our first two agreed on 97% of the clips, and most of those clips do not hold up under a stricter question. Asking "what else makes this?" showed it, more readers would not have.
+3. **Do not take a summer alarm of [Ear of Poseidon](https://github.com/crimeacs/phasehunter-coda-live) as a humpback where sea lions live, without checking.** It flagged 95 of these clips on silent days; 70 are only trains. The logged stretches at CI02 are open training examples.
+4. **Silence is still not absence.** Off Monterey a humpback was seen on these days. Whether it called, we cannot say. The table heard one on 26% of the station-days with a sighting from May to August and on 91% from October to January (this count was found after a planned test had failed). [Ryan et al.](https://doi.org/10.1371/journal.pone.0318624) had shown the seasons.
 
 ## The approach, for sperm whales
 
@@ -56,6 +68,8 @@ Take days when somebody saw the animal beside a running recorder. Count how ofte
 - 20 km can be out of earshot. The sighting has a date, not always an hour. The seen animal need not be the caller.
 - Three summers, two stations. MB01 has 14 of the 16 days.
 - The strict reading was written after the first score, the third part after the strict one.
+- **Evidence against our explanation.** After this study we trained a filter on labelled CI02 sound and tried it on 61 alarmed train clips of silent days. It took only 27 of them for sea lions, against 51 of 53 alarmed clips at CI02. Either Monterey sounds different or some of these clips are something else. This test is not in the files here.
+- The detector's files are not public. Others can replay everything after it, not the detector itself.
 - "Pinniped" may include harbor and elephant seals. The known clips come from another station, and the known humpbacks mostly sing, which summer whales rarely do.
 
-**What would settle it:** a person who knows both voices listens to the 16 clips and 30 of the trains.
+**What would settle it:** a person who knows both voices. [We asked for one](https://github.com/DenisSergeevitch/whales2human/issues/4512), with a scoring rule fixed in advance.
