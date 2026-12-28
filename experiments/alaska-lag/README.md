@@ -20,15 +20,18 @@
 
 *For example:* "Sperm whales were detected less in months with a high PDO (Gulf of Alaska, r = −0.34, Posdaljian et al. 2024). The published lag of eight months has the order of time reversed. With the PDO eight months before the whales r is −0.18 (whales2human, pull request 4585, commit …)."
 
-**How easily does another slow curve fit as well?** Both series change slowly. Two slow series often go together for some years by accident, and the usual p does not know that. So we gave the whales the PDO of other years, and counted how many of them have an r at least as far from zero:
+**How easily does another slow curve fit as well?** Both series change slowly. Two slow series often go together for some years by accident, and the usual p does not know that. So we gave the whales the PDO of other years, 63 or 62 of them, and counted how many have an r at least as far from zero. The answer also depends on how one takes out the seasons and on some months that the paper lacks, so we tried eleven ways ([ways.txt](ways.txt)):
 
-| Other years that fit as well | Same month | Eight months before | Ten months before, not planned |
-| --- | ---: | ---: | ---: |
-| Continental Slope (CB) | 2 of 63 | 9 of 63 | 4 of 63 |
-| Gulf of Alaska | 8 of 63 | 25 of 63 | 39 of 63 |
-| All seven places | 3 of 62 | 10 of 62 | 14 of 62 |
+| Other years that fit as well | Same month | Eight months before the whales |
+| --- | ---: | ---: |
+| Continental Slope (CB), as in the paper | 2 of 63 | 9 of 63 |
+| in all eleven ways | 1 to 6, r −0.28 to −0.40 | 2 to 15, r −0.19 to −0.31 |
+| Gulf of Alaska, as in the paper | 8 of 63 | 25 of 63 |
+| in all eleven ways | 2 to 11, r −0.31 to −0.41 | 21 to 52, r −0.08 to −0.22 |
+| All seven places, as in the paper | 3 of 62 | 10 of 62 |
+| in all eleven ways | 1 to 5, r −0.43 to −0.50 | 8 to 30, r −0.19 to −0.34 |
 
-By the rule that we had set before, at most 5% speaks for the PDO, 20% or more does not, and between them it is open. In the same month CB and all places together meet the 5%, the second just so: in a first, less exact count it was 4. A lag of about ten months at CB (r = −0.32) is open. The other years overlap one another, so these shares are no probabilities.
+Our rule, set before, was: at most 5% speaks for the PDO, 20% or more does not, and between them it is open. In the way of the paper CB and all places meet the 5% in the same month. In some other ways they do not, so this relation is near the line and not firm. **For the Gulf a lag of eight months is not supported in any way.** For CB it is open: some ways give more for it than for the same month. The eleven ways were not planned, and the other years overlap one another, so these shares are no probabilities.
 
 ## The whole table, climate first
 
@@ -58,17 +61,16 @@ The seasons, the comparison of years and the maps of the paper do not use the cl
 
 ## See it in a minute
 
-In [Figure S7](https://doi.org/10.1371/journal.pone.0285068.s007) the PDO begins with six values from −1.86 to −1.34, July 2011 to January 2012. In the PDO panels of [Figure S10](https://doi.org/10.1371/journal.pone.0285068.s010), "eight-month lag", no point has any of these values. So the first eight values of the PDO are missing there. If the climate came first, the last eight would be.
+In [Figure S7](https://doi.org/10.1371/journal.pone.0285068.s007) the PDO begins with six values from −1.86 to −1.34, July 2011 to January 2012. In the PDO panels of [Figure S10](https://doi.org/10.1371/journal.pone.0285068.s010), "eight-month lag", no point has any of these values. So the first values of the PDO are missing there. If the climate came first, the last ones would be.
 
 ## How we know
 
-- **Without a lag we get all nine published correlations,** r and p to the last digit. By them we chose how to count ([lag.R](lag.R)): hours with whales over hours recorded, by month, and the seasons taken out of the logarithm with the function `stl` of R
+- **Without a lag we get all nine published correlations,** r and p to the last digit. By them we chose how to count ([lag.R](lag.R)): hours with whales over hours recorded, by month, and the seasons taken out of the logarithm with the function `stl` of R. The figures of the paper lack seven to ten months that have recordings, and these were lost after that step
 - **With the climate after the whales** r is within 0.02 of the published one in 60 of 62 cells. In 59 r and p agree to the last digit. The two results given as r squared agree, with their p, if the seasons are left in. And one has p = 0.0016 in Table S3 and 0.016 in Figure S9, as we do ([pairs.txt](pairs.txt))
 - **With the climate before the whales** 1 of the 62 is within 0.02 if we count by rows of the list, and 2 by months of the calendar
 - **The points of a figure agree.** We read the 53 points of the panel "Inclusive, PDO" of Figure S10 off the picture. Each lies on a pair of a month of whales and a later PDO. With an earlier PDO 5 do ([points.txt](points.txt))
-- **The lag is not always eight months.** The recorders had pauses, and the list of months closes them up. So eight rows further down is eight months in 16 of the 53 pairs, and 10 to 26 months in the others
+- **Rows are not months.** The recorders had pauses, and the list of months closes them up. So eight rows further down is eight months in 16 of the 53 pairs, and 10 to 26 months in the others. The seasons were taken out of the same list. After the first pause it is out of step with the calendar, at CB in 59 of 67 months
 - **A second AI agent,** GPT-6.3 Astra, wrote a program of its own without seeing ours, tried other orders of the dates, and came to the same one. It also found the better way to count the recorded hours, and we counted everything again with it. The [plan](plan.md#outcome-28-december-1947-to-2010-utc) says what changed
-- **It does not hang on our choices.** The figures of the paper lack seven to ten months that have recordings. With these months, or with the seasons taken out in another way or left in, the relation of the same month stays between −0.30 and −0.47, and that of eight months before is always weaker ([ways.txt](ways.txt))
 
 We know of what the numbers are made, not how it came about. The authors' program for this step is not public.
 

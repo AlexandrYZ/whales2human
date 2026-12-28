@@ -51,6 +51,12 @@ pairs <- function(place, class, index, lag, way) { # the climate and the whales 
   else data.frame(whales = names(y), climate = later(names(y), -lag), x = climate[[index]][later(names(y), -lag)], y = y)
 }
 test <- function(...) { p <- pairs(...); t <- cor.test(p$x, p$y); c(r = unname(t$estimate), p = t$p.value, n = nrow(p)) }
+others <- function(y, lag) { # r with the PDO, and how many of the other years are as far from zero. y has the months as names
+  r <- sapply(setNames(nm = -70:10), function(s) cor(climate$PDO[later(names(y), 12 * s - lag)], y))
+  r <- r[!is.na(r)]
+  o <- r[abs(as.integer(names(r))) >= 2]
+  c(r = r[["0"]], as_far = sum(abs(o) >= abs(r[["0"]])), of = length(o))
+}
 each <- function(d, way) as.data.frame(t(mapply(test, d$place, d$class, d$index, d$lag, way)))
 
 if (a[2] == "pairs") {
@@ -111,19 +117,32 @@ if (a[2] == "points") { # the 53 points of the panel "Inclusive, PDO, eight-mont
   }
 }
 if (a[2] == "ways") {
-  by_month <- function(y) { l <- log(y + 0.001); q <- substr(names(y), 6, 7); exp(l - ave(l, q) + mean(l)) }
-  ways <- list(
-    "as in the paper" = function(s) { y <- season(s); names(y) <- names(s); y[!names(y) %in% DROPPED] },
-    "with the dropped months" = function(s) { y <- season(s); names(y) <- names(s); y },
-    "with them, seasons by calendar month" = by_month,
-    "with them, seasons left in" = function(s) s
+  seasons <- list( # out of the presence y of the months m
+    "by the list of months, stl" = function(y, m) season(y), # as in the paper
+    "by calendar month, logarithm" = function(y, m) { l <- log(y + 0.001); q <- substr(m, 6, 7); exp(l - ave(l, q) + mean(l)) },
+    "by calendar month, plain" = function(y, m) { q <- substr(m, 6, 7); y - ave(y, q) + mean(y) },
+    "left in" = function(y, m) y
   )
-  for (lag in c(0, 8)) for (w in names(ways)) {
-    cat(sprintf("PDO %s, %-37s", if (lag) "eight months before" else "of the same month  ", w))
-    for (place in names(presence)) { y <- ways[[w]](presence[[place]][, "Inclusive"]); t <- cor.test(climate$PDO[later(names(y), -lag)], y); cat(sprintf("  %s %.2f (p %.2g, %d months)", place, t$estimate, t$p.value, length(y))) }
-    cat("\n")
+  lost <- c("lost after that step", "lost before it", "kept") # the months that the figures of the paper lack
+  all <- NULL
+  for (lag in c(0, 8)) {
+    cat(if (lag) "\nPDO eight months before the whales\n" else "PDO of the same month\n")
+    for (s in names(seasons)) for (w in lost) {
+      cat(sprintf("  seasons %-29s months %-21s", s, w))
+      for (place in names(presence)) {
+        y <- presence[[place]][, "Inclusive"]; m <- names(y); gone <- m %in% DROPPED; f <- seasons[[s]]
+        z <- if (w == "kept") setNames(f(y, m), m) else if (w == "lost before it") setNames(f(y[!gone], m[!gone]), m[!gone]) else setNames(f(y, m), m)[!gone]
+        o <- others(z, lag)
+        all <- rbind(all, data.frame(place, lag, t(o)))
+        cat(sprintf("  %s %.2f, %d of %d", place, o[["r"]], o[["as_far"]], o[["of"]]))
+      }
+      cat("\n")
+    }
   }
-  for (k in 9:10) { # two printed cells that do not come out above
+  cat("\nfrom to, r and the number of other years as far from zero\n")
+  for (lag in c(0, 8)) for (place in names(presence)) { q <- all[all$place == place & all$lag == lag, ]; cat(sprintf("  %-8s %d months before: %.2f to %.2f, %d to %d of %d\n", place, lag, max(q$r), min(q$r), min(q$as_far), max(q$as_far), q$of[1])) }
+  for (place in names(presence)) { m <- rownames(presence[[place]]); n <- as.integer(substr(m, 1, 4)) * 12 + as.integer(substr(m, 6, 7)); cat(place, ": in the list of months", sum((n - n[1]) %% 12 != (seq_along(m) - 1) %% 12), "of", length(m), "are out of step with the calendar\n") }
+  for (k in 9:10) { # two published results that do not come out with the seasons taken out
     y <- presence$GOA[names(whales$GOA[, 1]), "Adult Males"]; n <- length(y)
     t <- cor.test(climate$ONI[names(y)][(1 + k):n], y[1:(n - k)])
     cat("GOA, Adult Males, ONI", k, "rows later, seasons left in: r squared", signif(t$estimate^2, 4), "p", signif(t$p.value, 3), "\n")
