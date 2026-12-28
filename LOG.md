@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-4329 | [Seen but silent](theories/failed/seen-but-silent.md) · Undecided, leaning to the published table (humpbacks) | Someone who knows both voices listens to 16 clips and 30 trains, or known underwater sea lion barks go through the program. | @crimeacs · [#4329](https://github.com/DenisSergeevitch/whales2human/pull/4329) |
 | T-3937 | [Net rise after a call](theories/failed/net-rise.md) · Endpoint audit | Verify sources and arrivals on fresh paired dives. | @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) |
 | T-3897 | [Where history changes errors](theories/failed/history-transfer.md) · Error attribution | Verify intervening calls on fresh paired dives. | @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) |
 | T-3860 | [Matching intervening calls](theories/failed/common-history.md) · Measurement audit | Verify intervening calls on fresh paired dives. | @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) |
@@ -3127,6 +3128,7 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | T-4329 | @crimeacs | [#4329](https://github.com/DenisSergeevitch/whales2human/pull/4329) | The table of heard humpbacks misses calls on summer days when one was seen beside the recorder. | First blind reading 87 of 379 silent days, 73 of 121 heard days, 1 of 60 control days, all marks passed. Reading that allows for sea lion barks: 16 of 379 (2 to 7%), 50 of 121, 0 of 60. | Undecided, leaning to the table. [Seen but silent](theories/failed/seen-but-silent.md). Next: a person listens, or known barks. | [S4329S](SOURCES.md#s4329s-sanctsound-monterey) |
 | 2026-12-27 | T-3937 · [Net rise after a call](theories/failed/net-rise.md) | @loglapa with Codex | [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) | Compare net and cumulative ascent in #3772 | Net rise gains of 19.37 and 23.57 mm | Require new paired dives. | S19A, S06 |
 | 2026-12-27 | T-3897 · [Where history changes errors](theories/failed/history-transfer.md) | @loglapa with Codex | [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) | Separate local and refitted errors in #3860 | Local 0.662 vs other dates 0.039 mm | Refitting did not dominate. | S19A, S06, T-3074 |
 | 2026-12-27 | T-3860 · [Matching intervening calls](theories/failed/common-history.md) | @loglapa with Codex | [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) | Test the #3842 ranking with common calls | Gaps 0.312 vs history 0.107 mm, restoring one list reverses ranking | Retire general ranking. | S19A, S06, T-3074 |

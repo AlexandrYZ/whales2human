@@ -39,3 +39,11 @@ All three: **the table misses calls that are in the sound.** Upper end of 1 belo
 **Can it fail?** Simulated: with 5% or 10% of silent days calling it never passes, with 20% it passes 89 times in 100, with 25% 98 times. With a poor reader (15% yes in the control) it passes 16 times in 100.
 
 **What it cannot show.** Not that the seen animal is the caller. Not how many whales are present. A humpback seen within 20 km can be out of earshot, so "not found" is not "quiet whale".
+
+## Second reading: the sea lion hole
+
+*Written on our computer on 27 December 2026 after the score of the first reading and before the second one; put here with the result.* All three marks above had passed. Then we saw a hole: no California sea lions live at the control stations, and their barks under water are trains of short repeated notes in the same band, most in the breeding season, June and July. That is when our finds peak.
+
+Every clip with two yes votes goes, shuffled again, to two more fresh readers, 0 to 2,000 Hz, one class each. **H**: holds something a barking sea lion does not make, notes of 0.7 s or longer with a smooth pitch course, or a phrase of at least two clearly different kinds of note. **T**: only trains of short like notes (under 0.6 s), bark or whale, cannot tell. **N**: neither. A day counts when both say H on the same clip. The same three marks apply. If mark 1 fails, the verdict is undecided whatever the first reading says. This can only lower the count.
+
+One rule came after the votes: both readers named two clips where H rested only on a sweep below 100 Hz, a blue whale. They count as T.

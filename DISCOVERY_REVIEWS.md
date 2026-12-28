@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @crimeacs · [#4329](https://github.com/DenisSergeevitch/whales2human/pull/4329) · No discovery changed and the progress bar is unchanged. [T-4329 · Seen but silent](theories/failed/seen-but-silent.md) is about humpbacks. It asks how much a silent hydrophone is worth, and shows a control that passed because it lacked the animal that fooled us.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.

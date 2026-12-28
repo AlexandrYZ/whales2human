@@ -1,0 +1,26 @@
+"""Scores both readings from days.csv and clips.csv. No packages. python3 -I replay.py"""
+import csv, datetime, pathlib, random, collections
+H = pathlib.Path(__file__).parent; R = random.Random(4)
+days = list(csv.DictReader(open(H/'days.csv'))); clips = list(csv.DictReader(open(H/'clips.csv')))
+def score(name, yes):
+    found = {(c['station'], c['day']) for c in clips if yes(c)}
+    def share(rows):
+        w = collections.defaultdict(lambda: [0, 0])
+        for d in rows:
+            k = datetime.date.fromisoformat(d['day']).isocalendar()[:2] if d['group'] != 'control' else (d['station'], d['day'])
+            w[k][0] += (d['station'], d['day']) in found; w[k][1] += 1
+        w = list(w.values()); n = sum(a for a, _ in w); b = []
+        for _ in range(4000):
+            s = [w[R.randrange(len(w))] for _ in w]; b.append(sum(a for a, _ in s)/sum(c for _, c in s))
+        b2 = sorted(b); return n, len(rows), n/len(rows), b2[100], b2[3899], b
+    g = {k: share([d for d in days if d['group'] == k]) for k in ('silent', 'heard', 'control')}
+    g['silent, neighbours silent'] = share([d for d in days if d['group'] == 'silent' and d['neighbours_silent'] == '1'])
+    print(name)
+    for k, v in g.items(): print(f'  {k:26s} {v[0]:3d} of {v[1]:3d} = {v[2]:.1%}  ({v[3]:.1%} to {v[4]:.1%})')
+    diff = sorted(a-b for a, b in zip(g['silent'][5], g['control'][5]))[100]
+    m = g['silent'][3] >= .10, diff > .05, g['silent, neighbours silent'][3] >= .10
+    print('  marks', m, '->', 'the table misses calls' if all(m) else 'the table is right' if g['silent'][4] < .05 else 'undecided')
+score('First reading: both readers say humpback', lambda c: c['reader_A'] == c['reader_B'] == 'Y')
+score('Strict reading: a sound that sea lion barking does not explain', lambda c: c['strict_C'] == c['strict_D'] == 'H' and c['blue_whale_sweep'] == '0')
+q = [c for c in clips if c['live_rule'] == '1']; grp = {(d['station'], d['day']): d['group'] for d in days}
+q = [c for c in q if grp[c['station'], c['day']] == 'silent']; print('Clips of silent days flagged by the live rule', len(q), '| trains only', sum('T' in (c['strict_C'], c['strict_D']) or c['blue_whale_sweep'] == '1' for c in q))

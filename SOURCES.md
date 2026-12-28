@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-27 | @crimeacs · [#4329](https://github.com/DenisSergeevitch/whales2human/pull/4329) | [T-4329 · Seen but silent](theories/failed/seen-but-silent.md) | New [S4329S](#s4329s-sanctsound-monterey): daily humpback tables and 256 h of sound of eight recorders, read by byte range and not kept. Sightings of humpbacks through GBIF, among them [S2828H](#s2828h-named-humpbacks-and-killer-whales-of-happywhale), only to choose station-days. Published: station-days, clip times, votes, one picture of three sounds. No sighting rows. |
 | 2026-12-27 | @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) | T-3937 · [Net rise after a call](theories/failed/net-rise.md) | DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) timing (terms unclear, link only), Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure (CC BY 4.0). Same six tags. |
 | 2026-12-27 | @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) | T-3897 · [Where history changes errors](theories/failed/history-transfer.md) | DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) timing (terms unclear, link only), Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure (CC BY 4.0), [T-3074 links](tools/coda-pairs.md) by @lemonleks. Same six tags. |
 | 2026-12-27 | @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) | T-3860 · [Matching intervening calls](theories/failed/common-history.md) | DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) timing (terms unclear, link only), Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure (CC BY 4.0), [T-3074 links](tools/coda-pairs.md) by @lemonleks. Same six tags. |
@@ -3801,6 +3802,15 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-27 | @sergekzhr with Claude Code · [#3887](https://github.com/DenisSergeevitch/whales2human/pull/3887) | [T-3887 · Heard or not](theories/current/heard-or-not.md) | No new data or outside material. Reads numbers printed on 288 theory pages of this repository at `52c9d3dbc1`, results of their owners, on the frame of [T-2703](theories/current/listener-summary.md). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
+
+## S4329S SanctSound Monterey
+
+**NOAA Office of National Marine Sanctuaries and U.S. Navy** (2018 to 2022), SanctSound raw sound and the product "humpback whale sound production, 1 day", archived by NOAA NCEI, read 27 December 2026 from the open bucket `noaa-passive-bioacoustic`, folders `sanctsound/audio` and `sanctsound/products/detections`. Example record: [MB01_02](https://catalog.data.gov/dataset/humpback-whale-sound-production-recorded-at-sanctsound-site-mb01_02). The Monterey tables name U.S. Navy as author and Jack Barkowski, Moss Landing Marine Laboratories, as collaborator (record MB02_07). Their method: an analyst scanned long-term pictures (5 s, 1 Hz) hour by hour for song and other calls and confirmed by ear. Open to the public for research by the record; credit the programme.
+
+- Used in [T-4329](theories/failed/seen-but-silent.md): MB01 and MB02 (May to August 2019 to 2021), and GR01 to GR03 and FK01 to FK03 (July and August) as control. File names, sizes and piece times follow from [days.csv](experiments/seen-but-silent/days.csv) and [listen.py](experiments/seen-but-silent/listen.py).
+- Sightings: people's records of humpbacks within 20 km through [GBIF](https://www.gbif.org) and OBIS, mostly Happywhale ([S2828H](#s2828h-named-humpbacks-and-killer-whales-of-happywhale), CC BY-NC 4.0) and iNaturalist, read 27 December 2026. **Trap:** GBIF also holds the detections of these very hydrophones, as "machine observation". Leave them out or the test is circular.
+- Quoted, not reused: **John P. Ryan and others** (2025), [doi:10.1371/journal.pone.0318624](https://doi.org/10.1371/journal.pone.0318624), seasons of humpback song and sightings off Monterey. **Ronald J. Schusterman and Richard F. Balliet** (1969), [underwater barking of male sea lions](https://www.nature.com/articles/2221179a0), *Nature* 222, 1179, read as an excerpt.
+- Program: Ear of Poseidon, release of 21 December 2026, @crimeacs.
 
 ## S3794T Disjoint half pulse measurements
 
