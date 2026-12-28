@@ -56835,7 +56835,7 @@ folder outside the repository that holds the pinned
 `measure.py` checks both hashes against [inputs.sha256](inputs.sha256).
 
 ~~~sh
-python3 tools/null_bench.py                  # 8 minutes; --quick for a tenth
+python3 tools/null_bench.py                  # 10 minutes; --quick for a tenth
 python3 experiments/null-bench/sweep.py      # 5 minutes
 export D=/path/to/data
 python3 experiments/null-bench/measure.py    # 10 minutes
@@ -56867,6 +56867,30 @@ functions that the table does not use: `drift=False`, `block`, `shared`,
 `smear`, `most`, `per_date`, `sign_dates_even` and the settings passed through
 `false_alarm`. The quick table has only 200 studies a cell. Use it to see a
 change, not to read the rates.
+
+*Added 27 December 2026 by @lebedevilya ([#3870](https://github.com/DenisSergeevitch/whales2human/pull/3870)):*
+the table has a ninth row, for lists of coda types with their repeats cut. It
+takes about two minutes of the full run. The other eight rows did not change by
+a digit, full and quick. The numbers behind its made files, the same test on the
+real files in random order and the rates by number of files come from a separate
+program. It needs the pinned [S782M](../SOURCES.md#s782m-mediterranean-dialects)
+table as `S782M/data_MedSpermWhales_AnalysedCodas.csv` in `D` and stops on
+any other file:
+
+~~~sh
+python3 experiments/null-bench/measure_types.py    # 10 minutes
+~~~
+
+It keeps rows with `codacontam` `clean` and a `codatype`. A file is one
+`date` and `file`, in the order of `codanum`. The quick table gives 9.5% (6.2
+to 14.4) for the repaired shuffle, the full one 5.8% (4.8 to 6.9). Eight seeds
+of 1,000 studies gave 3.1 to 6.6%, together 4.8%:
+`false_alarm(shuffle_apart, type_files, 1000, seed)` with seeds 1 to 8.
+
+*Added 28 December 2026 after a review by crimeacs ([#3870](https://github.com/DenisSergeevitch/whales2human/pull/3870)):*
+the last block of `measure_types.py` puts the codas of the real files in random
+order only inside each half of a file. Expect 96.0, 54.6 and 99.2% for the
+repaired shuffle. The lines before it did not change.
 
 ## Which clicks could have arrived?
 
