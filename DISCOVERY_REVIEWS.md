@@ -7384,3 +7384,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4081](https://github.com/DenisSergeevitch/whales2human/pull/4081) · No discovery changed and the progress bar is unchanged. [T-4081 · Opening interval contrast ln(ICI_1 / ICI_2) in regular (even) codas across three oceans](theories/failed/cross-ocean-coda-first-vs-second-ici.md): `NOT_SUPPORTED` (S02: -0.0071 (p=0.5655), S782M: +0.0484 (p=0.0005), S01: +0.0098 (p=0.3881); stdlib `check.py` max diff `5.204e-18`). Reused `S02`/`S782M`/`S01`/`S19A`; Stage 2, zero listener claim.
+2026-12-27 · @kviz781 · [#4082](https://github.com/DenisSergeevitch/whales2human/pull/4082) · No discovery changed and the progress bar is unchanged. [T-4082 · Final single-step contrast ln(ICI_m / ICI_{m-1}) in regular (even) codas across three oceans](theories/failed/cross-ocean-coda-penultimate-vs-final-ici.md): `NOT_SUPPORTED` (S02: +0.0389 (p=0.0008), S782M: +0.1352 (p=0.5000), S01: -0.0081 (p=0.3877); stdlib `check.py` max diff `6.939e-18`). Reused `S02`/`S782M`/`S01`/`S19A`; Stage 2, zero listener claim.
+
