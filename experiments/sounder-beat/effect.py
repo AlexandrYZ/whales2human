@@ -17,7 +17,7 @@ def tell(name, rows):
     print(f"  backed by the four microphones: {sum(r['answer'] == '1' for r in a)}, not backed {sum(r['answer'] == '0' for r in a)}, cannot be asked {len(at) - len(a)}")
 
 
-for name, f in (('T-3472, known sound', sys.argv[1]), ('T-3472, new sound', sys.argv[2])):
+for name, f in (('T-4255, known sound', sys.argv[1]), ('T-4255, new sound', sys.argv[2])):
     rows = [dict(r, key=f"{r['recorder']}_{r['stamp']}") for r in read(f)]
     for look in '12': tell(f'{name}, look {look}', [r for r in rows if r['look'] == look])
 rows = [dict(r, key=r['recording']) for r in read(sys.argv[3])]

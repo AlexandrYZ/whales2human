@@ -32,3 +32,5 @@ python3 pings.py beats sounds/ heard.csv
 ```
 
 After the count, named as such: what the beat did to our echo lines, and other machines.
+
+*Added on 28 December 2026 at 23:19 UTC, after the count: "T-3472" above is a slip in the number. The page that is meant is T-4255. Nothing else in this plan was changed.*
