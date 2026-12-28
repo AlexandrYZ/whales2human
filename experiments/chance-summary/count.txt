@@ -5,11 +5,11 @@ update marked: 32 yes, 67 partly, 25 no; marked yes or partly: 99
 together 393 pages in the table, marked: 84 yes, 229 partly, 80 no; marked yes or partly: 313
 kinds among those marked yes or partly: {'null': 237, 'power': 196, 'selection': 167, 'unit': 135, 'range': 76, 'other': 30}
 folders among those marked yes or partly: {'failed': 166, 'current': 139, 'discoveries': 7, 'tools': 1}
-the rule lists 390 pages now: 367 by opening, 23 by links an anchor page
-listed now but not in the table: none
+the rule lists 407 pages now: 384 by opening, 23 by links an anchor page
+listed now but not in the table: ['theories/current/clock-cutoff.md', 'theories/current/dive-irregularity.md', 'theories/current/exact-returns.md', 'theories/current/interval-loss.md', 'theories/current/lander-shift.md', 'theories/current/missing-neighbour.md', 'theories/current/neighbour-slap-course.md', 'theories/current/pressure-clock.md', 'theories/current/prior-orientation.md', 'theories/current/sector-following.md', 'theories/current/tactic-phase.md', 'theories/current/ten-second-tail.md', 'theories/current/window-edges.md', 'theories/failed/before-last-gaps.md', 'theories/failed/paired-search-overlap-phase-resolution.md', 'theories/failed/pitch-clock.md', 'theories/failed/reheard-level.md']
 in the table but not listed now: ['theories/current/companion-stop.md', 'theories/current/joint-switch.md', 'theories/failed/memory-or-dive.md']
 pages of the table linked on the guide: 72, marked yes or partly but not on it: 241
-study pages linked on the guide but not in the table: ['discoveries/six-in-mixtures.md', 'theories/current/alike-control.md', 'theories/current/coherent-floor-delay.md', 'theories/current/date-weights.md', 'theories/current/human-control.md', 'theories/current/injected-response.md', 'theories/current/own-tag-reply.md', 'theories/current/went-quiet.md', 'theories/failed/opener-stability.md', 'theories/failed/pace-coverage.md', 'tools/guide-numbers.md']
+study pages linked on the guide but not in the table: ['discoveries/six-in-mixtures.md', 'theories/current/alike-control.md', 'theories/current/buzz-neighbours.md', 'theories/current/clock-cutoff.md', 'theories/current/coherent-floor-delay.md', 'theories/current/date-weights.md', 'theories/current/exact-returns.md', 'theories/current/human-control.md', 'theories/current/injected-response.md', 'theories/current/own-tag-reply.md', 'theories/current/went-quiet.md', 'theories/failed/opener-stability.md', 'theories/failed/pace-coverage.md', 'tools/guide-numbers.md']
 linked on the guide but marked no: none
 marked on_the_guide in the table but not linked: none
 linked on the guide but not marked on_the_guide in the table: none
