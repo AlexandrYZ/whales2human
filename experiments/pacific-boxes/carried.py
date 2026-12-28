@@ -3,7 +3,8 @@
     python3 carried.py TABLE.csv.gz CURRENT HEADING
 
 water.py needed a distance of the whales, and 3 km was a guess. Here none is needed. A whale swims at a speed we choose, in a direction of its own, and the water of that hour is added.
-The distance is then the one at which such whales drift past the recorder as fast as the real ones do. Each made-up whale keeps the bearing, the time and the error of the real one, and one direction of its own as long as it is the same whale (within two hours and 30 degrees, as in the score)."""
+The distance is then the one at which such whales drift past the recorder as fast as the real ones do. Each made-up whale keeps the bearing, the time and the error of the real one, and one direction of its own as long as it is the same whale (within two hours and 30 degrees, as in the score).
+A track that is in several pairs has one error in all of them. The first version drew it anew for each pair, which Codex found (note C56)."""
 import sys
 
 import numpy as np
@@ -16,8 +17,8 @@ far = T.far
 
 
 def rows(files, now, heading):
-    """per pair: cosine, both bearings (compass), errors and drifts in degrees a minute, current to the east and north, and the numbers of both whales"""
-    out, name, who = [], R.chains(files), {}
+    """per pair: cosine, both bearings (compass), errors and drifts in degrees a minute, current to the east and north, the numbers of both whales, and of both tracks"""
+    out, name, who, track = [], R.chains(files), {}, {}
     for (rec, day), whales in sorted(files.items(), key=lambda f: f[0][0]):
         cur = now.get(int(water.begin(rec) // 3600))
         if cur is None:
@@ -36,7 +37,7 @@ def rows(files, now, heading):
                     k = (t @ p[:, 1]) / (t @ t)
                     e = p[:, 1] - p[:, 1].mean() - k * t
                     r += [p[:, 1].mean() + heading, np.sqrt(2 * max((e @ e) / max(len(t) - 2, 1), 0.05 ** 2) / (t @ t)), k]
-                out.append((x[0][0], *r, *cur, *(who.setdefault(name.get((rec, k), (rec, k)), len(who)) for k in (i, j))))
+                out.append((x[0][0], *r, *cur, *(who.setdefault(name.get((rec, k), (rec, k)), len(who)) for k in (i, j)), *(track.setdefault((rec, k), len(track)) for k in (i, j))))
     return np.array(out)
 
 
@@ -48,8 +49,8 @@ def likeness(c, a, b):
 def main(table, folder, heading):
     files = {k: v for k, v in T.read(table).items() if k[1].upper().startswith("CQSH") or "CQSH" in k[0].upper()}
     r, rng = rows(files, water.current(folder), float(heading)), np.random.default_rng(1)
-    c, ba, ea, da, bb, eb, db, u, v, na, nb = r.T
-    n = np.column_stack([na, nb]).astype(int).T
+    c, ba, ea, da, bb, eb, db, u, v, na, nb, ta, tb = r.T
+    n, tracks = np.column_stack([na, nb]).astype(int).T, np.column_stack([ta, tb]).astype(int).T
     heard = np.median(abs(np.r_[da, db]))
     side = [u * np.cos(np.radians(x)) - v * np.sin(np.radians(x)) for x in (ba, bb)]
     real = likeness(c, da / ea, db / eb)
@@ -59,7 +60,8 @@ def main(table, folder, heading):
         way = rng.uniform(0, 2 * np.pi, (reps, n.max() + 1))
         over = [times * s + speed * np.sin(way[:, k] - np.radians(b)) for s, k, b in zip(side, n, (ba, bb))]
         km = np.degrees(np.median(abs(np.concatenate(over, 1)))) * 60 / heard / 1e3
-        return km, likeness(c, *(np.degrees(s) * 60 / (km * 1e3) / e + rng.normal(0, 1, s.shape) for s, e in zip(over, (ea, eb))))
+        noise = rng.normal(0, 1, (reps, tracks.max() + 1))
+        return km, likeness(c, *(np.degrees(s) * 60 / (km * 1e3) / e + noise[:, k] for s, e, k in zip(over, (ea, eb), tracks)))
 
     print(f"{len(r)} pairs of {n.max() + 1} whales with a current of the same hour. Likeness heard {real:+.2f}. Drift in the middle {heard:.3f} degrees a minute, current across the line of sight {np.median(abs(np.r_[side[0], side[1]])):.3f} m/s in the middle")
     print("speed through the water, distance that goes with it, likeness by the current alone (95% of 4,000 tries), as high as heard in")
