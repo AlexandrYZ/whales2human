@@ -157,14 +157,34 @@ Conversely both tables can omit an arbitrary number of other starts.
 
 ## Replay
 
-Python 3.12.14, standard library. From the repository root set
-`a` to the unmodified external S19A CSV and `b` to S429C clall.txt.
-The [plan](plan.md#pinned-sources-and-split) pins both and the three
-project files under `tools/`. No inputs from a previous PR are needed
-to reconstruct the reference case. No manual judgments.
+From a clone containing the [plan's base commit](https://github.com/DenisSergeevitch/whales2human/tree/8a6462053c893fe3c08c12a0df9985b96a492feb)
+run this at the repository root with Git, a POSIX shell and Python
+3.12.14 (standard library). Set `a` and `b` to the unmodified S19A
+and S429C file paths respectively. Use the original `clall.txt` for S429C. If the commit is absent from a
+shallow clone, fetch that revision from the upstream repository first.
+
+Use all three project files **at that revision**. Newer versions of
+`tools/known-faults.csv` can fail the planned checksum even after
+line-ending normalization. This command writes the committed bytes
+into a temporary directory, passes it as the existing third argument
+and leaves the working tree alone. The program still verifies all
+[five SHA-256 values](plan.md#pinned-sources-and-split).
 
 ```sh
-python3 -I -B experiments/coverage-clock "$a" "$b"
+python3 -I -B - "$a" "$b" <<'PY'
+from pathlib import Path
+from subprocess import check_output, run
+from sys import argv, executable
+from tempfile import TemporaryDirectory
+
+base = "8a6462053c893fe3c08c12a0df9985b96a492feb"
+with TemporaryDirectory() as folder:
+    for name in ("coda-pairs.csv", "encounters.csv", "known-faults.csv"):
+        data = check_output(["git", "show", f"{base}:tools/{name}"])
+        (Path(folder) / name).write_bytes(data)
+    run([executable, "-I", "-B", "experiments/coverage-clock",
+         argv[1], argv[2], folder], check=True)
+PY
 ```
 
 Compare [results.txt](results.txt), including the deletion ranges
