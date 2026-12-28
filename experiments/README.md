@@ -1,5 +1,11 @@
 # Reproduce the findings
 
+[T-3890 · Testing personal timing against a shared day shift](../theories/current/wearer-cycles.md) · [Plan](wearer-cycles/plan.md) · [Replay](wearer-cycles/README.md). Check the design by graph cycles and independently by matrix rank. Bound worst cell errors with exact cycles and by linear programming.
+
+[T-3889 · Which returns enter a type comparison?](../theories/current/return-composition.md) · [Plan](return-composition/plan.md) · [Replay](return-composition/README.md). Replay date margins or supply two three-state lists per group. Compare exact joint bounds with independent linear programs.
+
+**T-3886 · Post-coda surface departures across two oceans** (`@rskvazh`, [#3886](https://github.com/DenisSergeevitch/whales2human/pull/3886)) · [Result](../theories/current/postcoda-departures.md) · [Replay](postcoda-departures/README.md) · [Frozen plan](postcoda-departures/plan.md) · [Score](postcoda-departures/score.txt) · [Recount](postcoda-departures/recount.txt). Offline replay (`python3 experiments/postcoda-departures/score.py --moments experiments/postcoda-departures/moments.csv --surface-key experiments/postcoda-departures/surface_key.csv --surface-words experiments/postcoda-departures/surface_words.txt --voice-pairs experiments/postcoda-departures/voice_pairs.csv`) reproduces `N = 16`, `2` vs `0.93` (`2.14x`, `p = 0.264`), `2` vs `1.57` (`p = 0.488`), blind-eye `3` vs `0` (`p = 0.251`), `UNDECIDED`.
+
 [T-1362 · Gulf dive delays](../theories/current/first-click-cue.md#which-delay-repeats-for-the-same-whale) · [Plan](gulf-latency/plan.md) · Run `python3 -I experiments/gulf-latency/score.py` offline. Expect 201.14 s versus 97.67 s and a passing range check on [published summaries](gulf-latency/output.txt).
 
 [T-3806 · Post-bout angular recipient coverage](../theories/current/slow-angular-paired-response.md) · [Plan](slow-angular-paired-response/plan.md) · [Output](slow-angular-paired-response/result.json) · [Independent check](slow-angular-paired-response/check.txt). Standard library: `python3 -I experiments/slow-angular-paired-response/score.py experiments/slow-listeners > /tmp/t3806-result.json`; `python3 -I experiments/slow-angular-paired-response/check.py experiments/slow-listeners /tmp/t3806-result.json`. Expect 8 primary-season pairs / 7 weeks, all five coverage-inconclusive; 1 late pair; independent recount agrees.
@@ -107,6 +113,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal/README.md) · [Plan](type-refusal/plan.md) · [Output](type-refusal/result.txt). At 80% known coverage, mean false assignment per withheld label and evaluation block was 8.64%, 43.69% and 34.65% for nearest examples in Dominica, the Pacific and the Balearics. Nearest means gave 8.93%, 47.37% and 50.10%. A ten-point gain was impossible in Dominica.
 
+
+[T02 · Which click matters most for the March 2 trio?](../theories/current/march-trio-audio.md#replay-and-limits) · [Plan](march-trio-audio/plan.md). No verified match in 1,501 audio files. A single surface reflection still leaves at least 282 ms of overlap. Reassigning click 365.1 makes the timing compatible with two callers.
 
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict/README.md) · [Plan](lag-conflict/plan.md) · [Output](lag-conflict/result.txt). Even a 90 m perturbation falls short of the 117.910 m minimum. In 26 nonreserved bins the largest nearest-pair change was 2.460 ms versus 5.257 ms for farthest pairs.
 
@@ -1419,6 +1427,8 @@ Expect `P1 | tags=67 dives=693 | b_tag=-0.0102 (33/67) p_tag=0.7611 p_sh=0.8044 
 
 [T-3211 · Past buzz adjacency and next marked minutes](../theories/failed/norwegian-buzz-adjacency.md) · [Frozen plan](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/plan.md) · [Scorer](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/score.py) · [Independent check](recheck-norwegian-buzz-clustering-at-fixed-count-and-recency/check.py). Pinned S23 input. Expect 660 windows in seven groups and MAE 0.613034 vs 0.617446.
 
+**T-3885 · Forecasting alternating paths** · @eugeneasib · [#3885](https://github.com/DenisSergeevitch/whales2human/pull/3885) · Zero false splits and zero misses at 2 ms in every shared-mask cell. Full alternation left 142/512 misses at 0.5 ms and 512/512 at equal periods. [Report and replay](alternating-forecast/README.md) · [Plan](alternating-forecast/plan.md) · [Output](alternating-forecast/result.txt). Review update. The planned screen passed only within its assumed drift range. In a post hoc full-alternation control, 0.50 ms/cycle drift from one emitter gave 357/512 false splits. Synthetic data only.
+
 ## Ascent vs. descent transit click-to-click timing jitter (`S429C`)
 
 [T-2972 result](../theories/current/s429c-ascent-descent-click-jitter.md) · [Frozen plan](s429c-ascent-descent-click-jitter/plan.md)
@@ -1432,6 +1442,8 @@ python3 -I experiments/s429c-ascent-descent-click-jitter/check.py --data-dir "$D
 ```
 
 Expect `P1 | tags=107 dives=602 | d_tag=+0.1014 (69/107) p_tag=0.0045` (`6/7` regions), `G1 +0.1372 (p=0.0006)`, `G2 MAD +0.3416 (95/107, p=0.0001)`, `G3 +0.1531`, `VERDICT: TRANSIT_JITTER_ASYMMETRIC`, and `check.py PASSED (max abs diff = 2.776e-17 < 1e-9)`.
+
+**T-3888 · Joint checks on 17 minutes** · @eugeneasib · [#3888](https://github.com/DenisSergeevitch/whales2human/pull/3888) · Zero of 17 minutes passed under common or separate spacing choices. At 280 m all three raw forecast winners were among eight recovered assignments. Only row 13 had a feasible ray solution and it was outside the eight. Row 8 passed the continuation screen alone. [Report and replay](joint-minutes/README.md) · [Plan](joint-minutes/plan.md) · [Output](joint-minutes/result.txt). Review update. The single ray pass is outside the three recovered raw wins. Zero joint passes were forced even with separate spacings. The spacing comparison is inconclusive.
 
 ## Time to the top metre
 
@@ -48285,6 +48297,8 @@ and outcomes including misses.
 
 ## Heard coda and next count
 
+[T-3883 · Switching to five](../theories/failed/visible-five.md#replay) · [Plan](visible-five/plan.md) · [Program](visible-five/check.py)
+
 [T-3092 · Which role offered five?](../theories/failed/count-roles.md#scope-and-replay) replays the 156 disagreements below. Save [three pinned tables](count-roles/plan.md#inputs-and-split) in `DATA`. With Python 3.10+ run `python -I experiments/count-roles/audit.py DATA` and `python -I experiments/count-roles/check.py DATA`. Expect 101 repeats, 21 copies and 34 neither. After restoring sections the mean lead under shifts is 1093/15 versus 80 observed. The strict comparison gives 27 versus 29.
 
 [#3463](https://github.com/DenisSergeevitch/whales2human/pull/3463) - [T-3092 follow-up - Does a new count recur?](../theories/current/retained-count.md) - [Plan](retained-count/plan.md) - [Three input tables](count-roles/plan.md#inputs-and-split). Run `python -I experiments/retained-count/run.py DATA --cases` to recover 86 changes with follow-up, including one comparable pair.
@@ -65050,6 +65064,23 @@ extra matches, the best lower bound on the 386 issues was −0.419.
 ## T-3671 Minke whales and the arrival of a neighbour's call
 
 T-3671 · [#3671](https://github.com/DenisSergeevitch/whales2human/pull/3671) · [Plans](minke-arrival/plan.md) · [Replay](minke-arrival/README.md) · [Result](../theories/current/minke-arrival.md). Set `BOINGS` to the table of T-2687 and run `python3 -I score.py main` in `experiments/minke-arrival`. Expect `all 349447 cases, seen/due 0.835`.
+
+## Heard or not
+
+[T-3887](../theories/current/heard-or-not.md) · [Plan](heard-or-not/plan.md) · [Frame](heard-or-not/frame.csv) · [Codes of the first pass](heard-or-not/codes.csv) · [Added after the first score](heard-or-not/added.csv) · [Added after review](heard-or-not/third.csv) · [Doubtful rulings](heard-or-not/doubtful.csv) · [Pages without a row](heard-or-not/empty-pages.csv) · [The three samples of pages](heard-or-not/samples.csv) · [Power](heard-or-not/power.txt)
+
+Python 3.11+, standard library, no download. The numbers were read from 288 pages of this repository by hand (a Claude agent). `--check` looks for each quote on its page as it stands now, so it can fail after a page is edited. The pages were read at `52c9d3dbc1`.
+
+```sh
+python3 -I experiments/heard-or-not/score.py --self-test
+python3 -I experiments/heard-or-not/score.py --third --check
+python3 -I experiments/heard-or-not/score.py
+python3 -I experiments/heard-or-not/score.py --corrected
+python3 -I experiments/heard-or-not/score.py --third
+python3 -I experiments/heard-or-not/recount.py
+```
+
+Expect `faults: 0` twice, for the rows and for the doubtful rulings. The first score gives 127 of 233 and 27 of 76 ([output](heard-or-not/output.txt)), the second one 136 of 248, 55.2% (48.5 to 62.2) and 46 of 106, 43.9% (36.0 to 53.3) ([output](heard-or-not/output-corrected.txt)), the third one, after review, **142 of 255, 56.1% (49.5 to 62.9)** and **55 of 126, 44.4% (37.2 to 54.7)** ([output](heard-or-not/output-third.txt)). `recount.py` counts all three again without shared code ([output](heard-or-not/recount.txt)). `search.py unheard 1 288` prints the lines that the third pass looked through, `search-second.py` those of the second pass. They decide nothing.
 
 ## Movement donors
 
