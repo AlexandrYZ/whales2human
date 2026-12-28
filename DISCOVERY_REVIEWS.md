@@ -7295,4 +7295,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4247](https://github.com/DenisSergeevitch/whales2human/pull/4247) · [T-4247](experiments/travel-window/README.md) · No discovery changed. Two numerical estimates can agree even when admissible source locations give opposite answers about available travel time. The measured windows and earlier inconclusive pace result remain unchanged. No hearing or reaction established.
 
-2026-12-28 · @lebedevilya with Antigravity · [NEW] · No discovery changed. Infrastructure only: added stdlib-only offline unit tests (`tools/test_replay_merges.py`) for `tools/replay_merges.py` and wired them into `tools/run_checks.py`.
+2026-12-28 · @lebedevilya with Antigravity · [#4552](https://github.com/DenisSergeevitch/whales2human/pull/4552) · No discovery changed. Infrastructure only: added stdlib-only offline unit tests (`tools/test_replay_merges.py`) for `tools/replay_merges.py` and wired them into `tools/run_checks.py`.
