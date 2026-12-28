@@ -89,7 +89,7 @@ Afterwards we looked for all runs of hours without a label of any class ([output
 
 ### Not planned: five columns have slipped
 
-While we compared the hours of the table with those of the labels, five columns for Hawaii Island and two for Manawai did not fit. [The page](README.md#five-columns-have-slipped) tells what we found. It touches both counts of this plan:
+While we compared the hours of the table with those of the labels, five columns for Hawaii Island and two for Manawai did not fit. [The evidence](evidence.md#five-columns-have-slipped) tells what we found. It touches both counts of this plan:
 
 - **The second question** was counted on slipped columns. Mended ([output](again.txt)), four of the ten named cases have a D below zero with the whole range instead of three, and without the empty stretches seven instead of five. The answer by the rule stays as it was: we do not have the pattern of the paper on the table as it stands. The later count is not a planned one
 - **The first question** used marked and unmarked hours of all kinds together. We did not count it again, since its control had failed

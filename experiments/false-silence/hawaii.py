@@ -2,6 +2,7 @@
 
   python3 hawaii.py FOLDER            FOLDER holds Hawaii_allCounts.csv, Kauai_allCounts.csv, Manawai_allCounts.csv of https://zenodo.org/records/7450093
   python3 hawaii.py FOLDER changes    what the mended columns and leaving out the rows of silences.csv do off Hawaii Island
+  python3 hawaii.py FOLDER shares     in how many of its hours each recorder has each class, from the mended table
 
 The rule looks at nothing but the table: ten whole days (24 hours each, by universal time) or more in a row with at most 4 hours of any kind on each, in a deployment whose middle day has 7 or more"""
 
@@ -12,6 +13,7 @@ import pandas as pd
 
 HERE = pathlib.Path(__file__).resolve().parent
 MENDED = HERE / "hawaii-hours.csv.gz"
+FEW = {"Hawaii": [25], "Manawai": [11, 12]}  # marks in fewer hours than half of what any other recorder of the place has, see shares. The paper of 2023 does not list them
 KINDS = {
     "Pc": "false killer whale",
     "Sb": "rough-toothed dolphin",
@@ -99,9 +101,18 @@ def changes(folder):
         print(site, "rows with a count above 12:", int((m > 12).sum()), "largest", m.max())
 
 
+def shares(_):
+    m = pd.read_csv(MENDED)
+    m = m[m.effort != "no labels"]
+    heard = m[list(KINDS)] > 0
+    s = (100 * heard.assign(any=heard.any(axis=1)).groupby([m.site, m.deployment]).mean()).round(1)
+    s.insert(0, "hours", m.groupby(["site", "deployment"]).size())
+    print(s.to_string())
+
+
 if __name__ == "__main__":
-    if sys.argv[2:] == ["changes"]:
-        sys.exit(changes(sys.argv[1]))
+    if sys.argv[2:]:
+        sys.exit({"changes": changes, "shares": shares}[sys.argv[2]](sys.argv[1]))
     s = stretches(sys.argv[1])
     print(s[s.counts].drop(columns="counts").to_string(index=False))
     print(int(s[s.counts].days.sum()), "days,", int(s[s.counts].hours_heard.sum()), "hours with a kind in them; left out", int((~s.counts).sum()), "in deployments that are quiet as a whole")

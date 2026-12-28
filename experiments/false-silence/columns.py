@@ -1,7 +1,7 @@
 """Do the columns of the Hawaiian table stand at the hours of the labels they were made from?
 
   python3 columns.py check LABELS TABLES       each column against its labels, before and after its counts are moved back, and the numbers of hours in the paper
-  python3 columns.py mended LABELS TABLES      writes hawaii-hours.csv.gz: the whole table with the counts of the seven columns at their right hours, and where there are no labels
+  python3 columns.py mended LABELS TABLES      writes hawaii-hours.csv.gz: the whole table with the counts of the seven columns at their right hours, and where there are no labels or few
   python3 columns.py copy LABELS TABLES OUT    writes the three files of the table as they are, but for these columns. No row is left out
   python3 columns.py effect LABELS TABLES      what the slip does to the night, the months and the years off Hawaii Island
 
@@ -12,7 +12,7 @@ import pathlib
 import sys
 import numpy as np
 import pandas as pd
-from hawaii import DEPLOYMENTS, KINDS, MENDED, rows, silent, table
+from hawaii import DEPLOYMENTS, FEW, KINDS, MENDED, rows, silent, table
 from labels import LETTERS, files, starts
 
 CLASS = {"Pc": "3", "Sb": "4", "Gm": "5_6", "Tt_Pe": "9", "Md": "1", "Zc": "2", "St": "7_8", "Ko": "10"}
@@ -68,7 +68,7 @@ def mended(folder, tables):
     for site in LETTERS:
         d = table(tables, site)
         d.insert(0, "site", site)
-        d["effort"] = np.where(silent(d, site), "no labels", "ok")
+        d["effort"] = np.select([silent(d, site), d.deployment.isin(FEW.get(site, []))], ["no labels", "few labels"], "ok")
         out.append(d.rename(columns={"t": "utc"} | {f"{k}_counts": k for k in KINDS}))
     for site, kind, t, r, v, labels, back, _ in slipped(folder, tables):
         d = out[list(LETTERS).index(site)]
