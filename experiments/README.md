@@ -1439,6 +1439,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 **T-3879 · Whole-minute matching at Blake** · @eugeneasib · [#3879](https://github.com/DenisSergeevitch/whales2human/pull/3879) · Both rules correctly assigned 173/176 shared decisions across eight dates. Removing partners gave 28 substitutions independently and seven jointly. The comparison passed every single-date omission. The joint rule lost four correct neighbouring links during deletion trials. [Report and replay](minute-matching/README.md) · [Plan](minute-matching/plan.md) · [Output](minute-matching/result.txt). Review update. Counting lost neighbours as well as substitutes gives 28 versus 11 errors on 176 removal trials. Requiring no extra neighbour loss fails (0 versus 4).
 
 
+[T-4008 · Pitch selection audit](../theories/failed/pitch-reselection.md) · [Plan](pitch-reselection/plan.md) · [Replay](pitch-reselection/README.md). Insert a wave in continuous pitch and repeat selection. Compare the 292 disjoint forecasts with overlapping marks.
+
 [T-3797 · Signed pitch at the third click](../theories/failed/pitch-clock.md) · [Replay and sources](pitch-clock/README.md) · [Plan](pitch-clock/plan.md). Compare a cycle fitted before a call to recent movement, then add gap order. Change training and testing selection separately. Move all sensor times while keeping cases fixed.
 
 [T-3808 · Moving source at fixed radius](axis-tolerance/README.md) · [Plan](axis-tolerance/plan.md) · [Result](../theories/current/axis-tolerance.md). Verify posture error bounds and continuous motion with all 226 paired arrivals.

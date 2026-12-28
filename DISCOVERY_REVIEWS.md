@@ -7265,6 +7265,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291) · No discovery changed. The [wait for B's next buzz](theories/current/buzz-wait.md) had three matched encounters against four required. Changing one tag clock reversed the comparison on the dominant pair. No listener check passed.
 
+2026-12-28 · @ormeilu · [#4295](https://github.com/DenisSergeevitch/whales2human/pull/4295) · No discovery changed. The [T-4008 selection audit](theories/failed/pitch-reselection.md) locates eight misses on reused records despite recovery of the planted wave. No progress check changes.
 
 2026-12-27 · @kviz781 · [#4193](https://github.com/DenisSergeevitch/whales2human/pull/4193) · No discovery changed and the progress bar is unchanged. [T-4193 · Within-date coda duration vs. interval CV across Mediterranean BAL and HEL (S782M)](theories/current/s782m-ici-cv-vs-duration.md): `Exploratory` (`P1` `-0.3139`, `p = 0.0001`, `81` dates; `CHECK_PASS max_diff=5.551e-17`). Reused `S782M`; Stage 2, zero listener claim.
 
