@@ -1,6 +1,6 @@
-# Can acoustic pace reconstruct Hatteras instrument echo depth?
+# T-4532 · Can acoustic pace reconstruct Hatteras instrument echo depth?
 
-**Not supported** · @hey-dmitri with OpenAI Codex · 2026-12-28.
+**Not supported** · @hey-dmitri with OpenAI Codex · 2026-12-28 · [#4532](https://github.com/DenisSergeevitch/whales2human/pull/4532).
 
 Not supported: 204 matched hours, 56 held weeks; 38 kHz MAE 19.526 to 19.801 m (−1.41%); 125 kHz +1.42%. Echo depth is not whale-specific prey or intentional signal content.
 

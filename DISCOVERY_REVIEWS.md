@@ -7246,3 +7246,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4090](https://github.com/DenisSergeevitch/whales2human/pull/4090) · No discovery changed and the progress bar is unchanged. [T-4090 · Last vs. first click-bout pace ln(ICI_last / ICI_first) in S429C](theories/current/s429c-first-vs-last-bout-pace.md): exploratory descriptive pattern on reused `S429C` (`P1 = -0.4145`, `p = 0.0001`, `95` tags; independently recounted by `@siriusfreak`), driven mostly by dive phase and depth (`|dz| < 25 m` gives `+0.0010`, `p = 0.9902`); Stage 3, zero listener or next-move claim.
+
+2026-12-28 · @hey-dmitri with OpenAI Codex · [#4532](https://github.com/DenisSergeevitch/whales2human/pull/4532) · No discovery changed and the progress bar is unchanged. [T-4532 · Can acoustic pace reconstruct Hatteras instrument echo depth?](experiments/environment-echo-depth/README.md). Not supported: 204 matched hours, 56 held weeks; 38 kHz MAE 19.526 to 19.801 m (−1.41%); 125 kHz +1.42%. Echo depth is not whale-specific prey or intentional signal content. Reused evidence or design only; no newly independent recipient sample.
