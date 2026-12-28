@@ -15,7 +15,7 @@ def rotations(lib, s, z, offsets):
     runs, m, k = offsets.shape
     assert k == len(s.tags) and z.shape == (runs, sum(s.n))
     assert ((offsets >= 0) & (offsets < s.n)).all() and s.n.min() >= 3
-    assert np.array_equal(s.xy.shape, (201, 2)) and s.xy.min() >= 0 and s.xy.max() < z.shape[1]
+    assert s.xy.shape == (len(s.cases), 2) and s.xy.min() >= 0 and s.xy.max() < z.shape[1]
     out = np.empty((runs, m, 2))
     f(runs, m, k, z.shape[1], len(s.xy), np.ascontiguousarray(s.n, np.int32),
       np.ascontiguousarray(s.xy, np.int32), np.ascontiguousarray(z, float),
