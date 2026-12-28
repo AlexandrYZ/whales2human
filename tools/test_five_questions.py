@@ -31,6 +31,20 @@ class Worlds(unittest.TestCase):
         with self.assertRaises(ValueError):
             q.try_rule(lambda s: .3, {"real": lambda rng: 0}, n=5)
 
+    def test_numpy_like_answer_counts(self):
+        class Bool:  # like numpy.bool_: equal to True or False, but another object
+            def __init__(self, v): self.v = v
+            def __eq__(self, other): return self.v == other
+            def __bool__(self): return self.v
+        for v in (True, False):
+            r = q.try_rule(lambda s: Bool(v), {"perfect": lambda rng: 0}, n=50)["perfect"]
+            self.assertEqual((r[0], r[3]), (float(v), 0))
+        try:
+            import numpy as np
+        except ImportError:
+            return
+        self.assertEqual(q.try_rule(lambda s: np.mean([1, 1]) > .5, {"perfect": lambda rng: 0}, n=50)["perfect"][0], 1)
+
     def test_good_rule_gets_no_remark(self):
         r = q.try_rule(lambda s: s, {"perfect": lambda g: True, "nothing": lambda g: g.random() < .05, "real": lambda g: g.random() < .9})
         self.assertEqual(q.remarks(r), ["no remark on questions 1 to 3"])
@@ -64,7 +78,21 @@ class Constant(unittest.TestCase):
                 q.constant(rows, kind)
 
 
+    def test_refuses_nan_and_infinity(self):
+        for bad in (math.nan, math.inf):
+            for rows in ([("a", 0, bad), ("b", 1, 0.)], [("a", bad, .5), ("b", 1, .5)]):
+                with self.assertRaises(ValueError):
+                    q.constant(rows)
+        with self.assertRaises(ValueError):  # finite numbers whose loss is not
+            q.constant([("a", 0, 1e200), ("b", 1, -1e200)])
+
+
 class Carried(unittest.TestCase):
+    def test_refuses_nan_and_infinity(self):
+        for bad in (math.nan, math.inf):
+            with self.assertRaises(ValueError):
+                q.carried([("a", bad), ("b", 1)])
+
     def test_by_hand(self):
         r = q.carried([("a", 1), ("a", 1), ("a", 1), ("b", -2)])
         self.assertEqual((r["cases"], r["groups"]), (.25, -.5))
@@ -88,6 +116,11 @@ class Shell(unittest.TestCase):
             self.assertIn("The baseline beats one constant number.", r.stdout)
             self.assertIn("No single group decides the sign.", r.stdout)
             self.assertEqual(self.run_it("rows", str(p), "--log").returncode, 0)
+            p.write_text("group,outcome,baseline\na,0,nan\nb,1,0\n")
+            r = self.run_it("rows", str(p))
+            self.assertNotEqual(r.returncode, 0)
+            self.assertNotIn("beats", r.stdout)
+            self.assertIn("finite", r.stderr)
             p.write_text("group,outcome\na,1\n")
             self.assertIn("baseline", self.run_it("rows", str(p)).stderr)
 

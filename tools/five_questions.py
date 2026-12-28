@@ -36,8 +36,9 @@ def try_rule(rule, worlds, n=2000, seed=1):
     for name, make in worlds.items():
         rng = random.Random(f"{seed} {name}")
         said = [rule(make(rng)) for _ in range(n)]
-        if any(s not in (True, False, None) for s in said):
+        if any(s is not None and s not in (True, False) for s in said):
             raise ValueError("the rule must return True, False or None")
+        said = [None if s is None else bool(s) for s in said]  # numpy's True is not the object True
         k = sum(s is True for s in said)
         out[name] = (k / n, *interval(k, n), sum(s is None for s in said) / n)
     return out
@@ -55,9 +56,16 @@ def remarks(result):
     return out or ["no remark on questions 1 to 3"]
 
 
+def finite(name, values):
+    """Refuse nan and infinity. Every comparison with nan is false, so it would pick a winner by itself."""
+    if not all(math.isfinite(v) for v in values):
+        raise ValueError(f"{name}: every number must be finite, found nan or infinity")
+
+
 def loss(outcome, forecast, kind):
     if kind == "square":
-        return (outcome - forecast) ** 2
+        d = outcome - forecast
+        return d * d  # ** would stop with an error of its own on huge numbers
     p = min(max(forecast, 1e-6), 1 - 1e-6)
     return -math.log(p if outcome else 1 - p)
 
@@ -70,9 +78,11 @@ def constant(rows, kind="square"):
     Returns the mean loss of the constant and of the baseline, over cases and over groups."""
     groups = {}
     for g, y, b in rows:
-        groups.setdefault(g, []).append((float(y), b))
+        groups.setdefault(g, []).append((float(y), None if b is None else float(b)))
     if len(groups) < 2:
         raise ValueError("at least two groups are needed")
+    finite("outcome", (y for v in groups.values() for y, _ in v))
+    finite("baseline", (b for v in groups.values() for _, b in v if b is not None))
     if kind == "log" and any(y not in (0, 1) for v in groups.values() for y, _ in v):
         raise ValueError("log loss needs outcomes 0 and 1")
     total, count = sum(y for v in groups.values() for y, _ in v), sum(map(len, groups.values()))
@@ -80,11 +90,13 @@ def constant(rows, kind="square"):
     for v in groups.values():
         c = (total - sum(y for y, _ in v)) / (count - len(v))
         con.append([loss(y, c, kind) for y, _ in v])
-        base.append([loss(y, float(b), kind) for y, b in v if b is not None])
+        base.append([loss(y, b, kind) for y, b in v if b is not None])
     over = lambda z: (sum(map(sum, z)) / sum(map(len, z)), sum(sum(v) / len(v) for v in z) / len(z))
     if any(base) and [len(v) for v in base] != [len(v) for v in con]:
         raise ValueError("the baseline must have a forecast for every row, or for none")
-    return {"constant": over(con), "baseline": over(base) if any(base) else None}
+    out = {"constant": over(con), "baseline": over(base) if any(base) else None}
+    finite("loss", (x for v in out.values() if v for x in v))  # huge numbers can overflow
+    return out
 
 
 def carried(gains):
@@ -97,6 +109,7 @@ def carried(gains):
         groups.setdefault(g, []).append(float(x))
     if len(groups) < 2:
         raise ValueError("at least two groups are needed")
+    finite("gain", (x for v in groups.values() for x in v))
 
     def both(names):
         v = [groups[g] for g in names]

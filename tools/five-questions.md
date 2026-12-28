@@ -71,8 +71,8 @@ If an answer is bad, change the limit, the sample or the question **before** sco
 ## What it cannot do
 
 - **Good answers do not make a result true.** These questions do not see a wrong caller, an echo, a double row or a clock error. For those see [known faults](known-faults.md).
-- An invented study is only as good as its assumptions. Calls of one day are alike. If yours invents them as independent, question 3 looks too good.
-- We have not shown that asking the questions improves later works. Nobody has used the tool on a new plan yet.
+- An invented study is only as good as its assumptions. Calls of one day are alike, and a whale's next call is like its last one. If yours invents them as independent, questions 2 and 3 both look too good. For question 2, [null-bench](null-bench.md) sets real calls from different dates side by side.
+- We have not shown that asking the questions improves later works. We have only begun to use the tool on new plans of our own.
 
 ## Beside it
 
