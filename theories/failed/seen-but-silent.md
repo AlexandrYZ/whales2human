@@ -69,7 +69,6 @@ Take days when somebody saw the animal beside a running recorder. Count how ofte
 - Three summers, two stations. MB01 has 14 of the 16 days.
 - The strict reading was written after the first score, the third part after the strict one.
 - **Evidence against our explanation.** After this study we trained a filter on labelled CI02 sound and tried it on 61 alarmed train clips of silent days. It took only 27 of them for sea lions, against 51 of 53 alarmed clips at CI02. Either Monterey sounds different or some of these clips are something else. This test is not in the files here.
-- The detector's files are not public. Others can replay everything after it, not the detector itself.
 - "Pinniped" may include harbor and elephant seals. The known clips come from another station, and the known humpbacks mostly sing, which summer whales rarely do.
 
 **What would settle it:** a person who knows both voices. [We asked for one](https://github.com/DenisSergeevitch/whales2human/issues/4512), with a scoring rule fixed in advance.

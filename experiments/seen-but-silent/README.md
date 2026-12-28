@@ -22,7 +22,7 @@ The first picks the 500 clips again from `candidates.csv`, offline. The second a
 - `clips.csv`: the 500 clips with start time, the program's score and the four votes (A and B: Y, Q or -; C and D: H, T or N). `blue_whale_sweep` marks the two clips that both readers of the second round named.
 - `references.csv`: the 717 pieces of known sea lions and seals, quiet hours and humpback days, with votes of readers E and F on the held-out ones. The columns E and F of `clips.csv` belong to the same round.
 - `flacbit.py`: reads a piece from the middle of a FLAC file by byte range. Needs `av` and `numpy`.
-- `listen.py`: takes the pieces and scores them. Needs `torch`, `scipy` and the backend folder of Ear of Poseidon in `POSEIDON_BACKEND`. **That folder is not public**, so only we can run this step now; its output is `candidates.csv`. SHA-256 of the files we used: [detector.sha256](detector.sha256). About 16 GB of traffic. Usage: `python listen.py days.csv out/main.jsonl 48 6`.
+- `listen.py`: takes the pieces and scores them. Needs `torch`, `scipy` and the [detector folder of Ear of Poseidon](https://github.com/crimeacs/phasehunter-coda-live/tree/8f608da6e1b2b954d57594f57a730931d95c633c/detector), public since 28 December 2026, in `POSEIDON_BACKEND`. SHA-256 of the files that score humpbacks: [detector.sha256](detector.sha256). The weights are CC BY-NC-SA 4.0. The output of our run is `candidates.csv`. About 16 GB of traffic. Usage: `python listen.py days.csv out/main.jsonl 48 6`.
 - The votes are made by eye and cannot be replayed, only read again.
 
 The sound and the sighting records are not here.

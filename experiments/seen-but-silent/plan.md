@@ -22,7 +22,7 @@
 
 **Sound.** 48 pieces of about 30 s a day, centred on (k + ½)/48 of the UTC day, 1.7% of the sound. Read from inside the FLAC files by byte range, so 16 GB instead of about 650. Nothing is kept but clips that score high.
 
-**Detector.** The humpback part of [Ear of Poseidon](https://github.com/crimeacs/phasehunter-coda-live), release of 21 December 2026, own cutoffs, nothing tuned (*added 28 December 2026: its files are not public, hashes in the [README](README.md)*). It also fires on boat tones, so it only chooses what to look at.
+**Detector.** The humpback part of [Ear of Poseidon](https://github.com/crimeacs/phasehunter-coda-live), release of 21 December 2026, own cutoffs, nothing tuned (*added 28 December 2026: [the files](https://github.com/crimeacs/phasehunter-coda-live/tree/8f608da6e1b2b954d57594f57a730931d95c633c/detector), hashes in [detector.sha256](detector.sha256)*). It also fires on boat tones, so it only chooses what to look at.
 
 **Reading.** The two best clips of each day by the detector's score, if at least 0.90 or if its live rule flags them. All three groups are shuffled into the same sheets of spectrograms (0 to 1,500 Hz) without name, date or group. Two readers, fresh language model agents that do not know the design, vote yes, unsure or no. **"Call found" means that both say yes to the same clip.** No person listens; that is a limit.
 
