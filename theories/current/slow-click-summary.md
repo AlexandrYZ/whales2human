@@ -138,6 +138,8 @@ Do not use these again for a slow-click question about listeners, answers, audie
 - **A drop in the whales:** the difference is −5 points or lower and the whole range lies below 0, also without the heaviest week. It would still be open to a shared change of situation, such as a group that stops hunting when a male starts to call.
 - **Undecided** in all other cases. A true drop of 4%, what T-2038 saw in a minute, would mostly end here.
 
+**Check what comes with the added sound.** On [two reused AMAR511 excerpts](../../experiments/slow-probes/README.md), raising the gain on 400 ms taken two seconds before the donor click cost weak hunting probes 24.12 points more than strong ones in May and 4.45 more in August. The prediction of at least five on both dates failed. Taking the background two seconds later than the donor click gave 17.68 and 8.91. Check the insertion against native slow clicks and matched backgrounds at different received levels before using it to correct counts. These are detector losses over 250 ms. The 20 s question remains open.
+
 **It needs about 9,000 to 14,000 cases.** I drew made-up studies from the weeks of these tables, with a known effect put in ([program](../../experiments/slow-click-guide/power.py), [output](../../experiments/slow-click-guide/power.txt), post hoc). The spread of the added rows comes on top.
 
 | Cases | "No drop" when there is none: planned baseline | earlier baseline | "A drop" when it is −10%: planned | earlier |
