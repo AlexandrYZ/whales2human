@@ -1816,6 +1816,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-20 in [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164). No discovery changed. [Two instruments on one whale](theories/failed/two-tags.md) agreed on 558 of 558 overlapping minutes.*
 
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4545](https://github.com/DenisSergeevitch/whales2human/pull/4545) · No discovery changed. T-4545 · [Check proposed recording splits](experiments/recording-split-check/README.md) · Of 2,920 synthetic training and test view pairs eligible by date, an additional 366 connect through known wearers. Another 2,122 require identity review and 432 have no listed conflict. This is a metadata check. Absence of a warning cannot certify independence. No progress check changed.
+
 *Reviewed 2026-12-20 in [#142](https://github.com/DenisSergeevitch/whales2human/pull/142). No discovery changed. The register checks overlap without scoring new encounters. [Evidence](tools/encounter-register.md).*
 
 *Reviewed 2026-12-20 in [#39](https://github.com/DenisSergeevitch/whales2human/pull/39). No discovery changed. The [fourth-click turn forecast](theories/current/fourth-turn.md) fell short of the 0.5° target on both samples.*
