@@ -65070,6 +65070,10 @@ python -I -X utf8 experiments/recheck-blue-whale-audit-state/check.py INPUT_DIR 
 
 In the primary TDR14 output, `audit_supply` lists remaining counts by code from 1,973 Call, 29 Interesting and 42 Possible Call marks through 6, 2 and 0 eligible anchors. None shares a phase with an eligible anchor of the comparison code. Expect 0 covered acoustic pairs against the frozen minimum of 8. The 322 movement-only pairs have 13 ascent and 14 level sustained exits. The independent reconstruction checks 35,296 scalar case fields. No manual scoring.
 
+## T-3933 Course following a humpback slap
+
+[Report and replay](recheck-s2746d-neighbour-slap-course-deflection/README.md#replay) · [Plan](recheck-s2746d-neighbour-slap-course-deflection/plan.md). Zero matched cases; five shared calibration bins on two dates. Run the scorer and independent check as described in the report with the pinned inputs.
+
 ## Training-date agreement
 
 [Results](../theories/failed/paired-transfer.md) · [Plan](paired-transfer-plan.md) · [Ten tables](paired-transfer-results/)
