@@ -12,7 +12,7 @@
 **What to believe now.**
 1. Off Dominica a whale at the surface hardly ever begins a dive in the two minutes after another whale's coda (once in 135 minutes), so a coda is not a common signal to dive now.
 2. The 0.72 limit pools times when the wearer had called with times when it had not. [Matching recent own calls](../../experiments/departure-own-history/) gives an upper limit of 4.75. For coming up from depth the recordings are also too few to exclude a strong answer.
-3. Whales turn and work harder around codas, but in the seconds just before a coda no less than in those just after it, so this looks like a lively mood and not like an answer.
+3. Whales turn and work harder around codas. We dated each movement by the start of a measurement window. Some windows marked “before” [include movement after the coda](../../experiments/first-turn-time/README.md), so these counts cannot distinguish heightened activity from a prompt response.
 
 **What was known and what is new.** That whales hardly dive after a coda was already found in these recordings, by [T-1577](next-move.md) (1 of 61 departures came within a minute of a coda) and [T-1606](../failed/silence-before-leaving.md). [T-128](../failed/voice-quorum.md) saw no dive after two or more callers either, but only 0.7 were expected. New is the upper limit for each act, tried on planted answers first.
 
@@ -65,7 +65,7 @@ In plain numbers, per 100 windows after a coda and in like moments of the day:
 By the letter of the plan a rise is shown: both lower ends are above 1. **It does not mean an answer.**
 
 - **It is as strong before the coda** as after it: 4.1 against 3.6 times over the day, 1.8 against 1.6 near codas. For turns it is 3.7 against 2.5 and 2.1 against 1.2.
-- **Part of that is built in.** Codas follow each other closely, so about three quarters of the seconds before one coda are also after another. With each second counted on one side only, the picture stays: the excess before a coda is at least as large as after it.
+- **Part of that is built in.** Codas follow each other closely, so about three quarters of the seconds before one coda are also after another. Counting each second on one side only still gives at least as many excess marks before as after, by window start. The measurements within those windows can cross the coda.
 
 | Within 30 s, against like moments of the day away from codas | Only after a coda | Only before a coda | Both |
 | --- | ---: | ---: | ---: |
@@ -73,7 +73,7 @@ By the letter of the plan a rise is shown: both lower ends are above 1. **It doe
 | Swims harder | 2.1 (1.3 to 3.3) | 3.6 (1.9 to 6.8) | 4.7 (3.1 to 7.3) |
 
 - **Our rule cannot tell the two apart.** Made-up whales that never answer, but work harder for 30 to 60 s on both sides of a coda, pass it in 82 to 100% of tries. We had only tried moods of 10 minutes before the score.
-- **At the first coda after two silent minutes nothing rises** (chosen after the score, 57 codas, 11 dates):
+- **At the first coda after two silent minutes neither count of window starts rises** (chosen after the score, 57 codas, 11 dates):
 
 | First coda of another whale, 30 s | Acts after | Acts before | After / before (95%) |
 | --- | ---: | ---: | ---: |
