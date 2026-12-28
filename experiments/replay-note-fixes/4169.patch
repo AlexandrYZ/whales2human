@@ -5,4 +5,4 @@
  ```
  
 -Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.6759`, `p = 0.0002`), and `CHECK_PASS max_diff=2.776e-17`.
-+Expect `SELF_TEST_PASS` and `CHECK_PASS`. Compare the P1 estimate and p value, each guard and the verdict with the linked result for this revision. Investigate any discrepancy before using the result.
++Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 12/1881/0.6838/0.0007, G1 3/386/0.1986/0.7545, G2 12/1347/0.6858/0.0008, G3 8/646/0.7418/0.0083, G4 12/1824/0.6031/0.0010. Investigate any mismatch before interpreting the verdict.

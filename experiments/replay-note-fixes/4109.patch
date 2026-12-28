@@ -5,4 +5,4 @@
  ```
  
 -Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0875`, `p = 0.4431`), and `CHECK_PASS max_diff=1.388e-17`.
-+Expect `SELF_TEST_PASS` and `CHECK_PASS`. Compare the P1 estimate and p value, each guard and the verdict with the linked result for this revision. Investigate any discrepancy before using the result.
++Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 15/267/-0.0938/0.4004, G1 11/176/0.0253/0.7604, G2 15/267/-0.0938/0.4132, G3 3/32/0.0424/0.5025, G4 15/267/0.0668/0.3880. Use the planned 267 codas for P1. Report the 266-coda sensitivity separately. Investigate any mismatch before interpreting the verdict.

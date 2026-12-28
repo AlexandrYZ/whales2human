@@ -2,6 +2,8 @@
 
 # Discovery review history
 
+2026-12-28 · @loglapa with Codex · [#4433](https://github.com/DenisSergeevitch/whales2human/pull/4433) · No discovery changed. T-4433 · [Replay note corrections](experiments/replay-note-fixes/README.md). 40 P1 disagreements, six threshold crossings and three link repairs. Documentation only. No scientific verdict changed.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.

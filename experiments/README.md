@@ -65720,3 +65720,14 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Net rise after a call
 
 [T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
+
+## T-4433 Reconcile P1 replay instructions
+
+[Target branches, prerequisites and limitations](replay-note-fixes/README.md).
+Requires the listed Git objects, including external PR heads.
+
+```bash
+python3 -I experiments/replay-note-fixes/check.py
+```
+
+Expect 43 patches and 200 rows. This checks documentation only.

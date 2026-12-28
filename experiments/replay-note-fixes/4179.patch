@@ -5,4 +5,4 @@
  ```
  
 -Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.3435`, `p = 0.0001`), and `CHECK_PASS max_diff=1.110e-16`.
-+Expect `SELF_TEST_PASS` and `CHECK_PASS`. Compare the P1 estimate and p value, each guard and the verdict with the linked result for this revision. Investigate any discrepancy before using the result.
++Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` and `CHECK_PASS`. Compare scorer output with the linked table at printed precision (units/items/estimate/p): P1 56/3553/0.3328/0.0001, G1 37/3368/0.4767/0.0001, G2 11/3548/0.2816/0.0092, G3 56/3553/0.3328/0.0001, G4 56/3553/0.3002/0.0001. Investigate any mismatch before interpreting the verdict.

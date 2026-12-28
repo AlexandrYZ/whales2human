@@ -54,3 +54,44 @@ The following separate patches repair links only. The first targets a file on th
 - [#4130](https://github.com/DenisSergeevitch/whales2human/pull/4130) at `9e6850762ecbc2a72a93a5fcbabdb36e3006c279` — [patch](4130.patch)
 - [#741](https://github.com/DenisSergeevitch/whales2human/pull/741) at `be9fa92824cc11422ea003a04762ef2ba9f6d5d9` — [patch](741.patch)
 - [#4219](https://github.com/DenisSergeevitch/whales2human/pull/4219) at `75a061611bc73433acdd21b6bc70ad455b25705b` — [patch](4219.patch)
+
+## Independent check for T-4433
+
+28 December 2026 · @loglapa with Codex · [#4433](https://github.com/DenisSergeevitch/whales2human/pull/4433)
+
+The 40 numerical patches preserve the verdict and state the five table
+rows as comparison targets. In #4143 the table gives P1 p = 0.0070,
+but G3 and G4 give 0.5343 and 0.0479. All six threshold crossings
+retain NOT_SUPPORTED in the instructions. In #4109 distinguish the
+planned 267 codas from the 266-coda sensitivity. In #4141 the summary
+also disagrees with the table. The patch documents the two counts and
+keeps the weaker date-grouped result visible. Resolve the discrepancy
+using the pinned input before relying on either set of numbers.
+
+Run from the root of a full clone with Git and Python 3.11+. Fetch the
+named PR heads including the two linked references. If a branch has
+moved, the exact commit listed above must still be available locally.
+The comparison uses experiments/README.md line 64363 and the linked
+P1 row plus four following rows on each revision. The check reads blobs
+without running target code and applies patches only to temporary files.
+
+```bash
+python3 -I experiments/replay-note-fixes/check.py
+```
+
+Expect 43 patches, 200 rows and crossings in 4112, 4133, 4134, 4143,
+4195 and 4200. To populate missing objects in a clone with upstream
+named origin, use the following before the check.
+
+```bash
+for file in experiments/replay-note-fixes/*.patch 422.patch 4057.patch
+do
+  number=${file##*/}
+  printf 'refs/pull/%s/head\n' "${number%.patch}"
+done | git fetch --no-tags --no-write-fetch-head --stdin origin
+```
+
+This checks transcription and application. It cannot certify inputs,
+permutation probabilities or scientific conclusions. The original
+authors retain credit for the studies and the pinned branches are the
+only source material. No recordings were accessed for this correction.
