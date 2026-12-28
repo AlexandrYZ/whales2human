@@ -4,6 +4,7 @@ from collections import defaultdict, deque
 import csv
 from datetime import date
 from hashlib import sha256
+from io import StringIO
 from itertools import combinations
 import json
 from pathlib import Path
@@ -13,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 REV = "ce236fe4c1e452fd3934dddae167800487ef63b4"
 REGISTER = "16a38e8f5d8e0ef949f0e34f414115845ad055e6be3b91fde8ac12c2fe9fea21"
 WEARER_ROW = "8df1e8a3258eec1fb3aec1014a202ca35678d350c7af1f5597f217e5ffaaba57"
+S19A = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 ROLES = ("discovery", "train", "tuning", "test", "control")
 EXIT = {"NO_KNOWN_CONFLICT": 0, "BLOCK": 1, "REVIEW": 3}
 KEY = re.compile(r"[A-Za-z0-9_-]+:[A-Za-z0-9_.-]+")
@@ -72,6 +74,29 @@ def catalog(root, live=False):
     return views, names, graph, digest
 
 
+def focal_names(path, ledger):
+    """Local display labels only. Never expand the graph or the decision rules."""
+    data = path.read_bytes()
+    require(sha256(data).hexdigest() == S19A, "S19A checksum mismatch")
+    rows = csv.DictReader(StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
+    require(rows.fieldnames and all(rows.fieldnames.count(k) == 1
+            for k in ("Tag", "Focal", "Name")), "S19A header")
+    labels = {}
+    for row in rows:
+        require(None not in row and None not in row.values(), "S19A row width")
+        if row["Focal"] != "1.0":
+            continue
+        tag = re.fullmatch(r"sw([0-9]{3}[a-z])", row["Tag"])
+        name = row["Name"].strip()
+        require(tag and name and labels.setdefault(tag[1], name) == name,
+                "missing or conflicting S19A name")
+    require(labels.pop("103a", None) == "UNID" and "133b" not in labels
+            and len(labels) == 21 and len(set(labels.values())) == 14
+            and "UNID" not in labels.values() and ledger.items() <= labels.items(),
+            "S19A roster differs from the checked release or ledger")
+    return labels
+
+
 def path_between(graph, a, b):
     queue = deque([(a, [a])])
     seen = {a}
@@ -108,7 +133,7 @@ def validate(doc):
             "need a test set and, for comparisons, a separate selection set")
 
 
-def screen(doc, inventory):
+def screen(doc, inventory, labels=None):
     validate(doc)
     views, names, graph, digest = inventory
     claim = doc["claim"]
@@ -131,7 +156,14 @@ def screen(doc, inventory):
                     flag("block", "REPEATED_UNLISTED_VIEW", first, pos)
                 continue
             day, tag, state, uses = views[key]
-            declared.append(dict(position=pos, partition=side, date=day, state=state, uses=uses))
+            label = names.get(tag)
+            origin = "ledger" if label else None
+            if not label and labels and tag and "S19A:" + tag in views:
+                label = labels.get(tag)
+                origin = "S19A_Focal" if label else None
+            declared.append(dict(position=pos, partition=side, date=day, state=state,
+                                 uses=uses, wearer_name=label, name_source=origin))
+            # The frozen repeat list alone supplies identities for decisions.
             known.append((role, pos, key, day, tag, names.get(tag)))
             if state == "reserved":
                 flag("review" if side == "test" else "block", "RESERVED", pos)
@@ -177,6 +209,7 @@ def screen(doc, inventory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("proposal", type=Path)
+    parser.add_argument("--s19a", type=Path, help="local pinned S19A CSV for display names only")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--snapshot", type=Path, help="checkout containing pinned metadata")
     group.add_argument("--live", type=Path, help="allow a reviewed register update in this checkout")
@@ -184,7 +217,8 @@ def main():
     try:
         doc = json.loads(args.proposal.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
         inventory = catalog(args.live or args.snapshot or ROOT, live=args.live is not None)
-        result = screen(doc, inventory)
+        labels = focal_names(args.s19a, inventory[1]) if args.s19a else None
+        result = screen(doc, inventory, labels)
     except (ValueError, OSError, csv.Error, RecursionError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))

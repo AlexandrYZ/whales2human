@@ -21,7 +21,7 @@ def proposal(train="S01:119b", test="S06:091a", claim="different_date", **extra)
                  "discovery": [], "tuning": [], "control": [], "control_use": "none"}, **extra)
 
 
-def sweep(catalog):
+def sweep(catalog, labels=None):
     """Compare the runtime graph to fixed tag and date classes for every ordered pair."""
     views, names, _, _ = catalog
     identities = [set(s.split()) for s in ("078a 085a 090b", "091a 097a 119b", "100b 114a",
@@ -31,9 +31,10 @@ def sweep(catalog):
     if set(names) != set.union(*identities):
         raise AssertionError("identity map")
     result, date_pairs, linked = Counter(), set(), set()
+    coverage = Counter()
     for x, y in product(views, repeat=2):
-        date_result = API["screen"](proposal(x, y), catalog)
-        wearer = API["screen"](proposal(x, y, "new_wearer"), catalog)
+        date_result = API["screen"](proposal(x, y), catalog, labels)
+        wearer = API["screen"](proposal(x, y, "new_wearer"), catalog, labels)
         t, u = x.split(":")[1], y.split(":")[1]
         pair = {t[:3], u[:3]}
         if views[x][2] == "spent":
@@ -62,8 +63,17 @@ def sweep(catalog):
         codes = {f["code"] for f in wearer["findings"] if f["level"] == "block"}
         if wearer["screen"] != want or (want == "BLOCK" and reason not in codes):
             raise AssertionError((x, y, reason, wearer))
+        if reason == "REVIEW" and labels is not None:
+            left, right = (v["wearer_name"] for v in wearer["matched_views"])
+            if left and right:
+                coverage["same" if left == right else "different"] += 1
+            else:
+                coverage["one" if left or right else "neither"] += 1
         result[reason] += 1
-    return dict(counts=dict(result), linked_date_pairs=len(linked), distinct_date_pairs=len(date_pairs))
+    summary = dict(counts=dict(result), linked_date_pairs=len(linked), distinct_date_pairs=len(date_pairs))
+    if labels is not None:
+        summary["review_names"] = {k: coverage[k] for k in ("different", "same", "one", "neither")}
+    return summary
 
 
 class Tests(unittest.TestCase):
@@ -133,6 +143,42 @@ class Tests(unittest.TestCase):
             got = self.check(proposal(test=key, claim="new_wearer"), "REVIEW", "IDENTITY_UNVERIFIED")
             self.assertEqual(got["findings"][0]["status"], status)
 
+    def test_names_are_display_only(self):
+        doc = proposal("S01:085a", "S06:106b", "new_wearer")
+        base = self.check(doc, "REVIEW", "IDENTITY_UNVERIFIED")
+        self.assertEqual([v["wearer_name"] for v in base["matched_views"]], ["FORK", None])
+        labels = {"106b": "EXAMPLE"}
+        richer = API["screen"](doc, self.catalog, labels)
+        self.assertEqual([(v["wearer_name"], v["name_source"]) for v in richer["matched_views"]],
+                         [("FORK", "ledger"), ("EXAMPLE", "S19A_Focal")])
+        self.assertEqual(richer["findings"], base["findings"])
+        self.assertEqual(richer["screen"], "REVIEW")
+        unknown = proposal("S06:061c", "S06:103a", "new_wearer")
+        result = API["screen"](unknown, self.catalog, labels)
+        self.assertEqual([v["wearer_name"] for v in result["matched_views"]], [None, None])
+
+    def test_synthetic_name_coverage(self):
+        # Synthetic labels on all S19A tags except the unidentified and unflagged tags.
+        labels = {tag: "example-" + tag for key, (_, tag, *_) in self.catalog[0].items()
+                  if key.startswith("S19A:") and tag not in {"103a", "133b"}}
+        summary = sweep(self.catalog, labels)
+        self.assertEqual(summary.pop("review_names"), dict(different=1458, same=0, one=630, neither=34))
+        self.assertEqual(summary, sweep(self.catalog))
+
+    def test_bad_optional_file(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "changed.csv"
+            for data in (None, b"Tag,Focal,Name\nsw106b,1.0,EXAMPLE\n"):
+                if data:
+                    path.write_bytes(data)
+                got = subprocess.run([sys.executable, "-IB", str(TOOL), str(HERE / "example.json"),
+                                      "--snapshot", str(ROOT), "--s19a", str(path)],
+                                     cwd=tmp, capture_output=True)
+                self.assertEqual(got.returncode, 2)
+                self.assertEqual(got.stdout, b"")
+                if data:
+                    self.assertIn(b"checksum mismatch", got.stderr)
+
     def test_unlisted(self):
         self.check(proposal(test="S01:103a"), "REVIEW", "UNLISTED_VIEW")
         self.check(proposal(None, "X:fake", "unseen"), "REVIEW", "UNLISTED_VIEW")
@@ -183,9 +229,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, default=ROOT)
     parser.add_argument("--summary", action="store_true", help="print exhaustive sweep instead of tests")
+    parser.add_argument("--s19a", type=Path, help="include local S19A name coverage in --summary")
     opts, extra = parser.parse_known_args()
     ROOT = opts.snapshot.resolve()
+    if opts.s19a and not opts.summary:
+        parser.error("--s19a requires --summary")
     if opts.summary:
-        print(json.dumps(sweep(API["catalog"](ROOT)), sort_keys=True, indent=2))
+        inventory = API["catalog"](ROOT)
+        try:
+            labels = API["focal_names"](opts.s19a, inventory[1]) if opts.s19a else None
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(sweep(inventory, labels), sort_keys=True, indent=2))
     else:
         unittest.main(argv=[__file__, *extra])
