@@ -6637,7 +6637,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-26 · @sergey-nechaev · [#3438](https://github.com/DenisSergeevitch/whales2human/pull/3438) · No discovery changed and the progress bar is unchanged. [The shared runner](tools/rerun.md) (T-2643 by @Danikanik) stopped programs that ask for the size of a corrected file, but only on Python 3.14 and later. Its own test shows the fault and passes again. No published result came from such a run.
 
-2026-12-27 · @crimeacs · [#NUM](https://github.com/DenisSergeevitch/whales2human/pull/NUM) · No discovery changed and the progress bar is unchanged. [An echo program that checks itself](theories/current/echo-toolbox.md) is a tool. Its command for ships has no verdict.
+2026-12-27 · @crimeacs · [#4284](https://github.com/DenisSergeevitch/whales2human/pull/4284) · No discovery changed and the progress bar is unchanged. [An echo program that checks itself](theories/current/echo-toolbox.md) is a tool. Its command for ships has no verdict.
 
 2026-12-27 · @crimeacs · [#3791](https://github.com/DenisSergeevitch/whales2human/pull/3791) · No discovery changed and the progress bar is unchanged. [echo-forensics](theories/current/echo-forensics.md) finds the echo of a call and gives the places that fit. It is exploratory. The echo alone gives neither depth nor distance, which agrees with [T-3251](theories/current/measured-whales.md).
 

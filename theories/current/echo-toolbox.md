@@ -1,6 +1,6 @@
-# T-NUM · An echo program that checks itself, and a way to measure ships that is not proven
+# T-4284 · An echo program that checks itself, and a way to measure ships that is not proven
 
-27 December 2026 · @crimeacs with Claude Code · [#NUM](https://github.com/DenisSergeevitch/whales2human/pull/NUM) · [Plan](../../experiments/echo-toolbox/plan.md) · [Tables and replay](../../experiments/echo-toolbox/README.md) · [Program](../../experiments/echo-forensics/tool/README.md) · [How to use it](../../experiments/echo-forensics/how-to.md)
+27 December 2026 · @crimeacs with Claude Code · [#4284](https://github.com/DenisSergeevitch/whales2human/pull/4284) · [Plan](../../experiments/echo-toolbox/plan.md) · [Tables and replay](../../experiments/echo-toolbox/README.md) · [Program](../../experiments/echo-forensics/tool/README.md) · [How to use it](../../experiments/echo-forensics/how-to.md)
 
 **A tool, no finding about whales.** The program of [T-3791](echo-forensics.md) left the known traps to the memory of its user. Now it checks them itself. It also brings together what we and others learned about echoes since, and what did not work.
 
