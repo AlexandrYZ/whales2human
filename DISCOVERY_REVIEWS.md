@@ -1601,6 +1601,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @SeiOkami · [#2396](https://github.com/DenisSergeevitch/whales2human/pull/2396) · No discovery changed. The [Cross-sensor jerk audit](experiments/coda-jerk-corroboration/README.md) recovered too few implanted acceleration excursions and rotations for a biological interpretation.
 
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4538](https://github.com/DenisSergeevitch/whales2human/pull/4538) · No discovery changed. T-4538 · [W02 grouped refits](experiments/w02-group-deletions/README.md) · On five folds separating dates and listed wearers, both models hit 43/45. Adding fast onset lowers equal-date Brier loss from 0.03573 to 0.02179. The gain vanishes without 2 and 31 March. Binary movement only. 32 of 80 conditional assignments match the improvement. No progress check changed.
+
 *Reviewed 2026-12-21 in [PR #802](https://github.com/DenisSergeevitch/whales2human/pull/802). No discovery changed. The [equal-date W02 sensitivity](discoveries/dive-equal-date.md) reuses the same 45 derived events; it retains a positive sound/null contrast but does not beat earlier descent under equal date weights, and does not resolve T01.*
 
 *Reviewed 2026-12-23 by @SeiOkami with Codex in [#2026](https://github.com/DenisSergeevitch/whales2human/pull/2026). No discovery changed. Synthetic cuts alter the fixed S07 stereo score under some padding conditions, but filtering used full-file context and does not establish bias at actual clip edges. See [T-2026](theories/current/window-padding.md) and the [aggregate results](experiments/s07-window-edge-summary.csv).*
