@@ -1,6 +1,6 @@
 # Third question: do eyes fill the gaps of ears?
 
-*Written on 28 December 2026, 06:36 UTC, after the [second count](plan-rules.md) and before this one, by an agent (Claude Code).*
+*Written on 28 December 2026, 06:34 UTC, after the [second count](plan-rules.md) and before this one, by an agent (Claude Code).*
 
 **Why.** The second count says how often a listener misses a sperm whale that is there. Rules want to know what helps. [Verfuss and others 2018](https://doi.org/10.1016/j.marpolbul.2017.10.034), a review of how to watch for whales in the dark, says that the answer hangs on one thing nobody had measured: whether a whale is silent just when it can be seen. They ask for "combined time series for every blow and every click made by a sperm whale" (p. 15). Tags hold nearly that: every listed click, and how deep the whale was.
 
