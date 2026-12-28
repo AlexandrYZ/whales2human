@@ -242,6 +242,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3600](https://github.com/DenisSergeevitch/whales2human/pull/3600) · No discovery changed. [T-3600](experiments/audible-listeners/README.md) The level model lost to the frequency baseline. Three two-track BLE windows cannot establish animal reception.
 
+2026-12-28 · @ormeilu · [#4349](https://github.com/DenisSergeevitch/whales2human/pull/4349) · No discovery changed. [T-3600 · Hidden receiver calibration](experiments/channel-transfer/README.md) improved on pooling on only one of two channels. This detector audit on one reused deployment passes no new progress check.
+
 2026-12-25 · @crimeacs · [#3049](https://github.com/DenisSergeevitch/whales2human/pull/3049) · No discovery changed and the progress bar is unchanged. [The diving call of Dominica on other islands](theories/current/dive-call-islands.md) is exploratory and has no depth outside Dominica. Corrected the same day: the call is not new, it is on tapes of 1990 and 1994.
 
 2026-12-26 · @loglapa · [#3336](https://github.com/DenisSergeevitch/whales2human/pull/3336) · No discovery changed. T-3336 · [One forecast per call](theories/failed/paired-once.md) lost to persistence under equal date weights. No progress check changed.

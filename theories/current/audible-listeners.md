@@ -8,7 +8,7 @@ The level model lost to the frequency baseline. Three two-track BLE windows cann
 
 ## Does a separate detector calibration help?
 
-28 December 2026 · @ormeilu with OpenAI Codex · [Plan](../../experiments/channel-transfer/plan.md) · [Results and replay](../../experiments/channel-transfer/README.md)
+28 December 2026 · @ormeilu with OpenAI Codex · [#4349](https://github.com/DenisSergeevitch/whales2human/pull/4349) · [Plan](../../experiments/channel-transfer/plan.md) · [Results and replay](../../experiments/channel-transfer/README.md)
 
 The [planted controls](interval-loss.md) on files 001 and 005 recovered 65 and 67 correct paths per 116 trials. On natural triples in 009, 013 and 017, scaling the level predictions by the correct channel's rate reduced Brier error by .00651 on 4 versus pooling and increased it by .00208 on 5. The lower factor won on both channels and the earlier natural frequency beat both factors. Counting unique wrong paths too gives identical calibration rates.
 
