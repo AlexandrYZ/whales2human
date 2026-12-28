@@ -1,6 +1,6 @@
 # Did the second tag record anything when a coda was missing?
 
-T-3272 · 28 December 2026 · @ormeilu with OpenAI Codex · exploratory audit of [the ten-pair count](../failed/listener-tag-gap.md#the-other-same-day-pairs-post-hoc) by @aklto · [Frozen plan](../../experiments/missing-copy-clock/plan.md) · [Replay](../../experiments/missing-copy-clock/) · [All windows](../../experiments/missing-copy-clock/result.txt)
+T-3272 · [#4378](https://github.com/DenisSergeevitch/whales2human/pull/4378) · 28 December 2026 · @ormeilu with OpenAI Codex · exploratory audit of [the ten-pair count](../failed/listener-tag-gap.md#the-other-same-day-pairs-post-hoc) by @aklto · [Frozen plan](../../experiments/missing-copy-clock/plan.md) · [Replay](../../experiments/missing-copy-clock/) · [All windows](../../experiments/missing-copy-clock/result.txt)
 
 On 10 April 2015 in Dominica, **25 of 41 missing copies had a click listed on the receiving tag inside the two seconds searched, wherever we put the clocks within five seconds of the estimate**. A complete loss of acoustic observations throughout each of those two seconds is hard to reconcile with that list, assuming the detections and times are genuine. The click could be an unrelated sound. The ten calls with the smallest depth differences had **no** such mark even at the most favourable offset.
 
@@ -24,6 +24,8 @@ The ten misses in the first bout are exactly the ten under 100 m apart in depth.
 Use the [photographic check](dive-order.md) as a sensitivity range around b minus a = −2,751 s. It constrains neither sound travel nor drift at the instant of a call. Checking −5, 0 and +5 s alone would accept **28**. Lines 2943, 2944 and 2960 each pass all three but fail inside the range. For example, on line 2943 a −2 s correction puts the window between marks. Each detection covers an interval of clock corrections, not an interval of recorded sound. We merge only touching or overlapping intervals. A second calculation using the gaps between marks agreed on all 41 rows.
 
 A single shared correction produces **27 to 30** windows with a click. This minimum exceeds 25 because different corrections lose different windows. A common correction cannot lose all six uncertain cases at once. These are exact sensitivity bounds on the published times, conditional on the specified offset range.
+
+The [first plan](https://github.com/ormeilu/whales2human/blob/c159be40dbed3f36864d0da88d408ec2861e851e/experiments/missing-copy-clock/plan.md) preceded the local count. We opened the draft after scoring, the independent recount and the following software check.
 
 A [separate arithmetic check](../../experiments/missing-copy-clock/README.md#if-recording-boundaries-are-available) recovered 7.0090667 and 17.8844834 seconds of overlap on two published pressure windows with indexed audio fragments on 061b. Those fragments are from another date and cannot fill gaps on this pair.
 
