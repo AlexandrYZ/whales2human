@@ -24,6 +24,12 @@ Each pair is one unordered pair of Whale codes inside one REC. The same number i
 
 The primary excess of 18.39 pairs ranged from 16.93 to 19.32 when omitting one recording at a time. Both planned criteria passed. The narrower bins retain more of the timing pattern and leave less evidence of a further excess. All 3,383 retained marks occupy separate role-by-second cells at 1 s. The intervals describe randomized counts on this roster. They do not measure uncertainty across independent encounters.
 
+## Does it matter which recording of a coda stays?
+
+Following [@eugeneasib’s S19A audit in #4521](https://github.com/DenisSergeevitch/whales2human/pull/4521), we [specified](copy-plan.md) a post hoc reversal on the S01 dialogues. For each of 444 isolated links without partial or double-click warnings we kept the other copy. More complex choices stayed fixed. Both rosters omit 457 rows.
+
+The [recount](copies.txt) found 65/261 hits (24.9%), above the two-second reference of 38–57 and inside the one-second reference of 48–67. Both decisions held. But 55 role pairs disappeared and 48 entered. Among the 213 recording and role combinations present under both choices, one changed from a hit to a miss. These are local labels, so a change of recorder can change the label for the same event. The similar fractions do not validate individual assignments. This [one reversal](copies.py) cannot bound every possible choice.
+
 ## Why this cannot identify a trigger
 
 The data give arrival times at a recorder. A difference between two arrivals combines a difference in emission times with a difference in travel times. Multiplying it by sound speed cannot recover the distance between two whales. A close start need not be a reply. We have no measured environmental cue, independently confirmed pair of senders or continuous monitoring boundaries in this test. Rotations can place marks outside observed activity and change intervals across bins. Time precision in the code only preserves the printed decimals.
@@ -32,7 +38,7 @@ The [independent implementation](verify.py) scans events chronologically and che
 
 ## Replay
 
-From the repository root with Python 3.11.6 and NumPy 2.3.5. Both programs verify hashes. Expect two empty diffs.
+From the repository root with Python 3.11.6 and NumPy 2.3.5. All programs verify hashes. Expect three empty diffs.
 
 ```sh
 set -eu
@@ -44,6 +50,8 @@ python3 -IB "$p/score.py" "$d/starts.csv" "$d/links.csv" > "$d/result.txt"
 python3 -IB "$p/verify.py" "$d/starts.csv" "$d/links.csv" > "$d/verify.txt"
 diff -u "$p/result.txt" "$d/result.txt"
 diff -u "$p/verify.txt" "$d/verify.txt"
+python3 -IB "$p/copies.py" "$d/starts.csv" "$d/links.csv" > "$d/copies.txt"
+diff -u "$p/copies.txt" "$d/copies.txt"
 ```
 
 Credit Shane Gero and the Dominica Sperm Whale Project for field data and annotation, Pratyusha Sharma, Shane Gero, Roger Payne, David F. Gruber, Daniela Rus, Antonio Torralba and Jacob Andreas with Project CETI for [S01](../../SOURCES.md#s01-dominica-dialogues), and @lemonleks for the [cross-tag links](../../tools/coda-pairs.md). Only derived counts are included.
