@@ -19,6 +19,10 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3895 · One clock per tag in a shifted comparison](clock-couplings.md) Eight dates, 22 directions. With independent dates, simultaneous pace SD rose from .216 to .332–.340. Later change SD fell from .245 to .206–.214. Prespecify the joint controls on new synchronized tags.
+
+[T-3891 · Which voice stays fixed?](switch-cuts.md) 1,897 paired steps. The same +.04951 gives .042 excluding every original start and .061 allowing them, independently .056. Holding change counts gives .097 or .044 depending on the anchor. Choose the anchor on biological grounds before seeing new dates.
+
 [T-3890 · Testing personal timing against a shared day shift](wearer-cycles.md) All 11 name rankings reproduced but 0 of 20 tag cells permit a check. Historical 1+1+3 means require at least 135.98 ms worst error. Repeat the same pairs across days within a recorded context.
 
 [T-3889 · Which returns enter a type comparison?](return-composition.md) On 12 supported dates the net interval is −6.81 to +0.54 points at minimum turnover. Pooling all 319 requires 7.58 additional turnover points to admit zero. Record three outcomes and justify restrictions on who would return.
@@ -152,15 +156,27 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3554 · A shared frequency sweep fools the pooled copy test](short-copy-power.md). Preserve the shared frequency trajectory and rotate only the residuals.
 
+[T-3892 · Pulse spacing and moving echoes](pulse-spacing.md) · Across 32 tracks the constant and linear errors were 0.729 and 1.838 ms, with 20.19% and 7.69% substitutions. Even on moving synthetic echoes the constant rule won 0.827 to 1.753 ms. All 2,096 Site M 31M file clocks were checked. Test independently labelled direct pulses and reflections on additional held days with verified source tracks and known propagation paths. @eugeneasib · [#3892](https://github.com/DenisSergeevitch/whales2human/pull/3892) Review update. The readout failed on known moving echoes. First-third absolute error averaged 1.260 ms at Onslow and 0.860 ms at 29E, each above the full 0.600 ms excursion. A constant forecast can hide this failure.
+
 [T-3596 · Overlapping Norwegian tags leave just seven distant minutes with two eligible trains](norway-overlap.md). Verify clocks and obtain matched near and far intervals across independent pairs.
+
+[T-3894 · Window cuts and short runs](window-edges.md) · Equal-date short fractions rose from 12.22% to 16.67%. Deleting two positions after detection reproduced the change. The difference ranged from +3.33 to +5.33 percentage points after single-date omissions. Check independently identified long trains on continuous recordings before interpreting a short run as a natural endpoint. @eugeneasib · [#3894](https://github.com/DenisSergeevitch/whales2human/pull/3894) Review update. At 80P, rerunning the detector on cuts matched simple deletion on all six dates. The 4.44-point increase in short runs reflects the six-hit threshold. At 12P the two procedures differed.
 
 [T-3553 · Perfect echo matching still leaves most simulated lengths ambiguous](echo-transfer.md). Combine independent bearings with verified direct and reflected arrivals.
 
+[T-3896 · DCCE file and catalogue audit](clip-index.md) · 738 of 1,383 retained files and 441 of 754 individual examples intersect the 799-file warning. Under half-second padding no retained literal assignment fit the duration to a sample. Full rhythms matched once versus twice for decoys. Validate a recording-time manifest against the original crops before treating file numbers as identity evidence. @eugeneasib · [#3896](https://github.com/DenisSergeevitch/whales2human/pull/3896) Review update. Outside the warning, the two maps disagree on unit for all 555 retained files with an order row, including all 237 in the individual subset. The 738 overlaps do not estimate the label error rate.
+
 [T-3598 · A fitted delay cannot reliably assign competing click lists to tags](tag-motion-clicks.md). Repeat with independent source labels and new encounters.
+
+[T-3898 · Background and unit coverage](background-unit.md) · 409 supported clips supply 151 A, zero D and 258 F. The stricter residual screen leaves 23, zero and 47. No three-unit fold qualifies. Obtain independently linked clips from separate dates for all three units and check residual peaks before classification. @eugeneasib · [#3898](https://github.com/DenisSergeevitch/whales2human/pull/3898) Review update. The alternative map contained no D row before audio checks. No D clip was tested. Even outside the format warning no date holds two units.
 
 [T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo.md). Seek independent direct and reflected arrival labels before range inference.
 
+[T-3899 · Date and roster control](date-roster.md) · 171 of 252 named clips had same-name support on another date. Ten matched queries remained on four dates. Both joint and background accuracy fell 29.17 percentage points. Collect comparable multi-date rosters of independently verified individuals across recording conditions. @eugeneasib · [#3899](https://github.com/DenisSergeevitch/whales2human/pull/3899) Review update. Uniform guessing averages 41.67%. Across dates the joint score fell to 29.17% and background to 41.67%. Ten queries cannot resolve a difference between these drops.
+
 [T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
+
+[T-3900 · When a spectral letter settles](early-spectrum.md) · Later spectra revised none of 6,456 letters. The rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition. Test the full measurement from raw waveforms with independently timed detection and label delivery. @eugeneasib · [#3900](https://github.com/DenisSergeevitch/whales2human/pull/3900) Review update. The planned rule retained 98.24% nonterminal agreement. Post hoc, six bins instead of seven corrected all 120 disagreements with zero new errors across 6,456 released spectra. Real-time availability remains untested.
 
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound.md). Pair the direction and timing at each arrival and independently constrain its range.
 
@@ -305,6 +321,8 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
+
+[T-4299 · Two views of shared calls](shared-script.md) A fixed renaming costs 63 links on five reused dates. At least 23 successive shared boundaries disagree about a change. Pooling and changing maps remain open.
 
 | Track | What a new contributor could bring |
 | --- | --- |
