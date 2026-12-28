@@ -434,6 +434,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4238 · The break may be a missing start](rebuild-runs.md) At 28 bad listed rows, 117 missed starts can erase the positive excess if ten-second boundaries are recomputed. Verify timing and coverage at the breaks.
+
 [T-4235 · Can hidden turns explain both sensors?](turn-average.md) Four readings can be needed to bound the spread of orientations that would explain two averaged vectors. Test a measured filter and independent arrivals. The bound failed the timing criterion.
 
 [T-4234 · Can a clock jump join two sequences?](coverage-clock.md) One step cannot overturn the proposed gap correction, but a temporary displacement can. No search-click pattern verifies the disputed file locally.
