@@ -11,6 +11,8 @@
 
 2026-12-27 · @loglapa · [#4024](https://github.com/DenisSergeevitch/whales2human/pull/4024) · No discovery changed. T-4024 · [Order within a pair of gaps](theories/failed/gap-halves.md) used three previously examined dates.
 
+2026-12-28 · @loglapa with Codex · [#4482](https://github.com/DenisSergeevitch/whales2human/pull/4482) · No discovery changed. T-4482 · [Borrowing the other vertical step](experiments/buzz-step-alignment/README.md). Error rose 3.769 and 1.345 m versus persistence in two encounters. Failed. No verified arrivals.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
