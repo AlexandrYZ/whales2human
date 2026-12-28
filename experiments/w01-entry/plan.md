@@ -127,3 +127,16 @@ Run Python 3.11+ from root with the pinned table outside the tree.
 python3 -I experiments/w01-entry/run.py /path/to/retag.csv
 python3 -I experiments/w01-entry/check.py /path/to/retag.csv
 ```
+
+### Implementation notes before scoring, 28 December 2026
+
+The previous B start uses the latest **distinct** earlier timestamp
+(lowest line within each tie). A missing or nonpositive gap ends the
+usable row prefix, including for the retrospective counts. A date
+with no other training date has no fitted score. Do not substitute
+click nine. With added delay recompute the ceiling over all shifted
+marks, keeping the eligible marks and the three live rules and B clock
+fixed. For the control, use zero delay. Refit after each exclusion.
+The stricter source check compares A with each of the three B rows
+separately. Its 1 ms screen is a diagnostic for coincident labels,
+not a bound on missed arrivals or travel time.
