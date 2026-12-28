@@ -13,6 +13,8 @@
 
 2026-12-27 · @loglapa · [#4046](https://github.com/DenisSergeevitch/whales2human/pull/4046) · No discovery changed. T-4046 · [Rise in individual seconds](theories/failed/rise-steps.md) used three previously examined dates.
 
+2026-12-28 · @loglapa with Codex · [#4487](https://github.com/DenisSergeevitch/whales2human/pull/4487) · No discovery changed. T-4487 · [Direction and overshoot](experiments/buzz-direction-bound/README.md). Initial slopes −5.517498 and −2.212234 despite midpoint losses of 3.769 and 1.345 m. Exploratory. No selected weight or verified arrival.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.

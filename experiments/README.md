@@ -66122,3 +66122,15 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Rise in individual seconds
 
 [T-4046 plan](rise-steps/plan.md) · [Replay](rise-steps/README.md) · [Report](../theories/failed/rise-steps.md). Score one-second rises in #3937.
+
+## T-4487 Did the midpoint move too far?
+
+[Source, dependencies and result](buzz-direction-bound/README.md).
+Set S160W to the pinned supplementary file outside the repository.
+
+```bash
+python3 -I experiments/buzz-direction-bound/score.py "$S160W" | diff - experiments/buzz-direction-bound/result.txt
+python3 -I experiments/buzz-direction-bound/check.py "$S160W"
+```
+
+Expect no differences and initial slopes of −5.517498 and −2.212234.
