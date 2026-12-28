@@ -1,4 +1,4 @@
-# On the ADEON recorders "a whale's own earlier pace" cannot be shown to be its own
+# T-4429 · On the ADEON recorders "a whale's own earlier pace" cannot be shown to be its own
 
 **Does another whale's earlier click pace tell something beyond a whale's own past, away from the Gulf of Maine? Still open.** By the planned fit another whale does add, +0.17 (0.08 to 0.32). But the whales are known too poorly to say that what we called "own" is the same whale: on the same bearing, a whale with another spacing of pulses tells about as much. [T-2310](../../discoveries/own-pace.md) is neither confirmed nor refuted here.
 
