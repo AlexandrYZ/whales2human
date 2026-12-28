@@ -91,6 +91,14 @@ uses up to five more seconds beyond the ten scored seconds.
 With 15 seconds allowed for effort and the original end anchor, the
 interval includes one. An increase in effort remains unresolved.
 
+We repeated [@sergey-nechaev’s check](https://github.com/DenisSergeevitch/whales2human/pull/4492#pullrequestreview-6533554562)
+with [corrected pitch and heading](../posture-audit/turned.py) and found
+elevated turn rates both before codas, 3.84 (1.56 to 9.43), and in the
+“only after” comparison, 2.10 (1.06 to 4.19). With all axes corrected,
+the later ratio is 1.91 (0.99 to 3.68), earlier effort remains uncertain
+at 2.24 (0.90 to 4.82), and the upper limit for turns measured entirely on
+either side of the 57 first codas rises from 2.13 to 2.42.
+
 Testing only the next start
 can admit an ongoing call. Allowing any later start can miss a closer
 one. Neither rule replaces the complete-score check. The first
