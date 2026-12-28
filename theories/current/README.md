@@ -35,6 +35,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
+[T-4224 · Can two recorders put a limit on missing calls?](slot-coverage.md) Six marks occupy different brackets. Both recorders may still miss the same starts. Check continuous audio and clocks across file boundaries.
+
 [T-3376 · Can a quarter millisecond change which clicks we count?](bin-origin.md) Moving bin boundaries changed 222 weak placements and zero strong controls. Test natural starts on new dates at equal false detections per hour.
 
 [T-3657 · Does the water carry the hunting whales at Cape Hatteras?](hatteras-water.md) · @codeproger · [#3657](https://github.com/DenisSergeevitch/whales2human/pull/3657). Not seen to go along with it: −0.27 (−0.50 to +0.01) beside water measured at the same hours at 40 to 230 m, 39 km away. Undecided by the rule of the plan, because they may head into it. Test that on other whales near a current meter.
@@ -243,8 +245,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
-
-[T-4224 · Can two recorders put a limit on missing calls?](slot-coverage.md) Six marks occupy different brackets. Both recorders may still miss the same starts. Check continuous audio and clocks across file boundaries.
 
 | Track | What a new contributor could bring |
 | --- | --- |
