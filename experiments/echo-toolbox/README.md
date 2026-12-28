@@ -4,12 +4,13 @@
 
 ```sh
 python3 -I experiments/echo-toolbox/check.py                                  # every number below, standard library, 1 s
-cd experiments/echo-forensics/tool && cargo test --release                    # 27 tests on made sound and tables, Rust 1.80 or later
+cd experiments/echo-forensics/tool && cargo test --release                    # 28 tests on made sound and tables, Rust 1.80 or later
 ```
 
 | File | What it is |
 | --- | --- |
 | [check-calls.csv](check-calls.csv) | 519 calls: found by the scored rule of T-3791 or not, the word that `check` gives now, delay and p |
+| [mark-collections.csv](mark-collections.csv) | `mark` in Python (T-4250) and in Rust after the repair of the filter, by collection. The first run gave 422 marked, 368 of them shared |
 | [ship.csv](ship.csv) | the four ships: strength at the true place against the best of 20 shifted copies, and the median distance error in % with the seabed map, with a flat seabed, and for "always 7.5 km" |
 
 The tables were made from sound and local call lists that are not in this repository.

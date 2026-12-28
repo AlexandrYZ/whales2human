@@ -6,7 +6,7 @@ pub const MOVES: [i64; 5] = [0, 30, 45, -30, -45];
 
 /// Loudest sample of every ms, dB over the median, and blocks per second (1,000 unless the rate is not a multiple of 1,000).
 pub fn level(x: &[f32], fs: f64, lo: f64, hi: f64) -> (Vec<f64>, f64) {
-    let y = signal::band_once(x, fs, lo, hi.min(0.45 * fs));
+    let y = signal::band_butter(x, fs, lo, hi.min(0.45 * fs));
     let h = (fs / 1000.0).floor().max(1.0) as usize;
     let mut d: Vec<f64> = y.chunks_exact(h).map(|c| 20.0 * (c.iter().fold(0.0, |a: f64, v| a.max(v.abs())) + 1e-12).log10()).collect();
     let m = middle(&d);

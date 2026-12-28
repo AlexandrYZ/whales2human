@@ -9,7 +9,7 @@
 | Command | Question | What stands behind it |
 | --- | --- | --- |
 | **`check`** | Which calls of a collection have an echo of their own? | Same rules as T-3791. Finds 18 of its 19 calls again and adds two |
-| **`mark`** | Is a click of a call only the echo of an earlier one? | Same rule as [T-4250](https://github.com/DenisSergeevitch/whales2human/pull/4250). Its comparison with the scored Python over 11,792 calls is still running |
+| **`mark`** | Is a click of a call only the echo of an earlier one? | Same rule as [T-4250](https://github.com/DenisSergeevitch/whales2human/pull/4250). Marks 431 of the 432 calls that the scored Python marks, after one repair (below) |
 | `ear` | How far and how deep is a whale, from two echoes at a deep microphone? | The way of @Tenischev ([T-3251](measured-whales.md)) in Rust, 127 of its 128 minutes the same. It warns on landers, where the late copy is not the seabed ([T-4254](https://github.com/DenisSergeevitch/whales2human/pull/4254)) |
 | `head` | Does something follow every click at one delay, as the head of a large whale would give? | Our own test, not in this repository: take it as our word. It cannot tell a head from the frame of a recorder |
 | `ship` | How far is a loud ship? | **No verdict**, below |
@@ -22,7 +22,19 @@
 
 The result moves by a call or two because the draws are random and the old program cut the sound into pieces first. **Do not read one call at the edge as a finding.**
 
-**`mark`: still running.** The rules are in the [plan](../../experiments/echo-toolbox/plan.md), committed before the score. This pull request stays a draft until it is read.
+**`mark`: missed at first, passed after a repair.** The rules are in the [plan](../../experiments/echo-toolbox/plan.md), committed before the score, and did not change.
+
+| 11,792 calls | Asked | First run | After the repair |
+| --- | --- | ---: | ---: |
+| Same yes or no | 98% | 99.0% | 99.99% |
+| Marks of the Python found | 90% | **85%** | 99.8% |
+| Our marks also in the Python | 90% | **87%** | 99.8% |
+| Marked, Python 432 | within 5% | 422 | 432 |
+| By chance, Python 257.5 | within 5% | 255.5 | 256.8 |
+
+The cause was the filter. The Python uses one band-pass, and our program ran a high-pass and then a low-pass. That is not the same where the band is narrow, and most of the difference was in the recordings of Pearl and Hermes at 10 kHz. With the same filter all 273 marks there agree. The second run is on the same calls, so it shows that the repair is right and is not a fresh test. A new unit test holds the filter to scipy.
+
+**Chance alone marks 257 of these 432.** So do not count marks. Look at each one.
 
 ## Ships: no verdict
 
