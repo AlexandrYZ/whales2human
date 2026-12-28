@@ -25,6 +25,14 @@ Within baseline (`ExposureType == 'BP'`) consecutive `RC -> RC` transitions with
 - **Strongest competing explanation:** Longer pauses spanning dive-phase transitions (e.g., surface intervals before a new descent opening with slower clicks).
 - **Next decisive test:** Test pause duration vs. resumption click interval strictly within depth-matched bottom-phase foraging on independent DTAGs.
 
+
+
+## `BP` Row-Label Clarification & Deduplicated Pre-Sonar Date-Grouped Sensitivity
+
+**Labeling clarification:** In `S299R`, `ExposureType == 'BP'` is a row-level recording category that also recurs **after** a tag's first active sonar exposure (`CAS`/`HPS`/`MPS`), and the table contains repeated `(ind, sfromtot)` entries (e.g., `sw16_134b` at `7955.6 s`). The frozen scores above are therefore reported as all-`BP` row summaries. In addition, `66` next-row `ICI_first` values exceed the train duration (e.g., `sw16_126a` at `6700.87 s` has 1 click in `0.09 s` and `ICI_first = 2.724 s`); counting each start once, requiring `ICI_first <= duration`, and matching `pausedur` to elapsed gap within `0.1 s` leaves `4,362` pairs with mean `+0.1290`. The frozen analysis is therefore strictly a field-level comparison.
+
+**Deduplicated pre-sonar sensitivity (one row per `(ind, sfromtot)` strictly before each tag's first `CAS`/`HPS`/`MPS`, with same-day tags grouped by deployment date `ind[:-1]`):** `2789` distinct trains across `15` tags (`tag mean = 0.1027`) and `12` deployment dates: **`0.1081`** (`8/12` positive dates, exact two-sided sign-flip `p = 0.1060`).
+
 ## Reproduction
 
 ```bash
