@@ -118,6 +118,8 @@ The last line matters most here, because the real stations differ, and by more t
 
 Nobody searched the sound again. The click times are [published by @lemonleks](https://github.com/lemonleks/whales2human/releases/tag/air-gun-pause-tables) for the [study of air guns](../../discoveries/air-guns.md), from [recordings of JASCO Applied Sciences](../../SOURCES.md#s2184e-esrf-recordings-off-eastern-canada) for the Environmental Studies Research Fund: stations 13 to 17 and 19, 550 to 2,000 m deep, August 2015 to July 2017, 11 minutes of every 20. Ships were shooting with air guns there. We used recordings without shots in them or in the hour before, with one pace for each. For noise we measured the background in the beginnings of 2,000 recordings, 0.8 GB, and kept only the levels.
 
+**To count it again without a download,** take the [table](../../experiments/day-pace-canada/recordings.csv.gz) with one row for each of the 104,063 recordings, all hours: shots, minutes with a whale, steady intervals, pace and second whales. From it alone [recount.py](../../experiments/day-pace-canada/recount.py) gives both ranges, the lower end after the corrections (−0.035323, the line is at −0.035627), the stations by year and their spread, the same to the last digit ([output](../../experiments/day-pace-canada/recount.txt), [sums of every week](../../experiments/day-pace-canada/recount-weeks.csv)).
+
 ## What it cannot show
 
 - **That a whale changes its pace.** Nobody is known by name, and other whales by day would look the same.
