@@ -1,9 +1,63 @@
-# One later click changed an earlier eligibility decision
+# Do unfinished rows affect the silence filter?
 
-[T-4223](https://github.com/DenisSergeevitch/whales2human/pull/4223)
-by @sergey-nechaev · [correction #4392](https://github.com/DenisSergeevitch/whales2human/pull/4392)
-by @loglapa with Codex · [frozen test](https://github.com/loglapa/whales2human/commit/47e05170d1)
-· [patch](cutoff.patch)
+[T-4392](https://github.com/DenisSergeevitch/whales2human/pull/4392)
+by @loglapa with Codex checks [T-4223](https://github.com/DenisSergeevitch/whales2human/pull/4223)
+by @sergey-nechaev. **The owner has already fixed the parent.** The
+[old patch](cutoff.patch) is a historical comparison only. It targets
+544ffd38 and does not apply to the revised program.
+
+## Direct scan of the revised rule
+
+[Plan before this comparison](https://github.com/loglapa/whales2human/commit/667a7a2e0a)
+· [Parent rule 6](https://github.com/sergey-nechaev/whales2human/blob/34bdcab163f0f165a52ea1d3afce1e52523deb5e/experiments/caller-hunts/plan.md#rules)
+· [Independent scan](unfinished.py)
+
+In 2,400 synthetic decisions the revised filter agreed every time
+with rebuilding the history from scratch. Removing all rows ahead of
+time changed **837** decisions relative to the direct scan.
+
+| Direction | With room | Eligible by direct scan | Revised disagreements | Remove all rows immediately |
+|---|---:|---:|---:|---:|
+| Forward | 1,200 | 473 | 0 | 417 disagreements |
+| Reverse | 1,200 | 477 | 0 | 420 disagreements |
+
+The prediction is due three seconds after the call ends. A row is
+known then only if it ended by the end of the call. In reverse, it
+must start at or after the call start. Each scan retains visible
+clicks, excludes only those in known rows with the original padding,
+and recomputes slow clicks and every eligible 15-second steady window.
+The comparison also runs the parent on streams stripped of all row
+clicks to check the control.
+
+Each of 30 single-bearing streams supplies 40 positions with room per
+direction out of 130 tested. These overlapping decisions are software
+checks, not independent observations. The six planted streams include
+boundary and mirror examples. The other 24 mix random clicks, overlapping
+rows and regular trains. We compared eligibility in steady.py only.
+This does not validate how real rows are found, direction clustering,
+the other parent programs, forecast outcomes or a listener response.
+
+From the repository root with Python 3.13 and NumPy 2.5.5, run
+
+```sh
+set -e
+d=$(mktemp -d)
+h=34bdcab163f0f165a52ea1d3afce1e52523deb5e
+curl -fsSL "https://raw.githubusercontent.com/sergey-nechaev/whales2human/$h/experiments/caller-hunts/steady.py" -o "$d/steady.py"
+python3 -I experiments/hunt-issue-cutoff/unfinished.py "$d/steady.py"
+```
+
+The script checks the file digest before loading it. Expect the two
+rows above. No field data or sealed outcomes are used.
+
+## Historical check of neighbour visibility
+
+[Original test plan](https://github.com/loglapa/whales2human/commit/47e05170d1).
+As @siriusfreak noted in review, the patch below corrected only the
+neighbour filter. It assumed the supplied click list was valid. Removing
+padded intervals around rows before those rows are known can itself
+hide a click. The parent's subsequent revision addresses both stages.
+The owner's comparison of our earlier fixes covered steady.py alone.
 
 [DenisSergeevitch identified the example](https://github.com/DenisSergeevitch/whales2human/pull/4223#pullrequestreview-6525777496).
 A forecast is due three seconds after the last click of a call. A
@@ -20,19 +74,19 @@ The two histories were identical at decision time.
 
 The same three answers hold for a call moved ten seconds, and for
 both positions with time reversed around the start. The last example
-guards against rejecting all pairs. We preserve the draft’s half-open
+uses a neighbour already observable at issue, which correctly permits
+the forecast. We preserve the draft’s half-open
 intervals. A forward flag sees only times below the right boundary.
 The reverse flag sees times at or above the left boundary.
 
 The patch stores the nearest qualifying neighbour on each side, then
 checks whether it is visible at the current cutoff. It also updates
 the silence diagnostic and the two scalar checks. The rehearsal and
-field tables are outside this correction. The parent should amend its
-protocol and repeat rehearsals before scoring. No field data entered
+field tables are outside this correction. No field data entered
 the check. This isolates one filter given the supplied clicks and
 directions. It cannot certify the other stages or identify a listener.
 
-## Reproduce
+### Reproduce the historical comparison
 
 From the repository root with Git, Python 3.13 and NumPy (tested
 with 2.5.5), obtain the four original program files from the pinned
@@ -58,8 +112,3 @@ Expect four lines ending in `[0, 1, 1] [0, 0, 1]` and
 each stream before the original classifier. The scalar check agreed
 on the 1,600 current-rule cases and its tag counterpart on the 800
 single-direction cases. The full command-line programs were not run.
-
-For integration use `git apply --check` then `git apply` with the
-absolute path to cutoff.patch at the root of the pinned parent checkout.
-The target files are absent on main. Recheck the parent revision before
-applying. This PR leaves the parent branch untouched.

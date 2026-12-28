@@ -65449,6 +65449,6 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 [T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
 
-## T-4223 · Issue-time silence
+## T-4392 · Unfinished rows and silence
 
-[Correction and synthetic replay](hunt-issue-cutoff/README.md) · [Plan](hunt-issue-cutoff/plan.md) · [Patch for #4223](hunt-issue-cutoff/cutoff.patch).
+[Correction and synthetic replay](hunt-issue-cutoff/README.md) · [Plan](hunt-issue-cutoff/plan.md) · [Historical patch for 544ffd38](hunt-issue-cutoff/cutoff.patch).
