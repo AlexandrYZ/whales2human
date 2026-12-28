@@ -2,13 +2,13 @@
 
 26 December 2026 · @SeiOkami with Codex · exploratory S782M reuse · [Registered plan](plan.md)
 
-The registered 2 percentage point advantage was too large for this comparison. On 2,213 clean calls that recovered the catalogue label before perturbation, shifting one interior click retained the label 98.434% of the time across the stress range, against 97.757% when both shifted together. Equal-date gain was **+0.677 percentage points** with a 95% year-block interval of **+0.385 to +0.990**. These percentages weight the signed perturbation amplitudes uniformly. They are conditional on the supplied annotations and the fitted classifier.
+The registered 2 percentage point advantage was excluded at the primary +/-10 ms range. At +/-20 ms the post hoc interval includes two points. On 2,213 clean calls that recovered the catalogue label before perturbation, shifting one interior click retained the label 98.434% of the time across the stress range, against 97.757% when both shifted together. Equal-date gain was **+0.677 percentage points** with a 95% year-block interval of **+0.385 to +0.990**. These percentages weight the signed perturbation amplitudes uniformly. They are conditional on the supplied annotations and the fitted classifier.
 
 ## The same calls and the same gap error
 
 We classified completed four-click codas from the three ordered gaps. Templates are medians for each type trained in the same area on other calendar years. Each test fold excludes overlapping file IDs according to the registered rule. This removed zero training rows. For a starting call with the correct label, we measured the fraction of ±10 ms on each of three axes that retains the label. One axis shifts the second click and another the third. The joint axis shifts both. The first and fourth marks stay fixed at every amplitude. Each shift increases one gap and decreases one other gap by the same amount.
 
-The consequence depends on which interior mark moves. Shifting only the third mark retained the label **97.655%** of the time, below **97.757%** for shifting both. Shifting only the second retained it **99.213%** of the time. The mean single-mark advantage came from shifting the second click. Across the full signed range, the label could change on 61 calls for the second mark, 216 for the third and 218 for the joint shift. A change was possible along at least one axis on 253 calls.
+The consequence depends on which interior mark moves. Shifting only the third mark retained the label **97.655%** of the time, below **97.757%** for shifting both. Shifting only the second retained it **99.213%** of the time. The mean single-mark advantage came from shifting the second click. Post hoc year-block intervals following [@crimeacs' review](https://github.com/DenisSergeevitch/whales2human/pull/3984#issuecomment-8122412739) give second minus joint +1.456 points (+0.913 to +2.006) and third minus joint -0.102 (-0.425 to +0.330). The latter was +0.286 in Balearic and -0.772 in Hellenic. At +/-5 ms the mean gain was +0.291 points. At +/-20 ms it was +1.773 (+1.306 to +2.304), so the two-point threshold is not excluded at that width. These sensitivities keep the primary cohort and fits fixed. Across the full signed range, the label could change on 61 calls for the second mark, 216 for the third and 218 for the joint shift. A change was possible along at least one axis on 253 calls.
 
 | Primary scope | Calls | Dates | Single mark, mean | Both marks | Gain, percentage points |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -43,4 +43,10 @@ Use Python 3.11 or newer. Supply a local copy of the analyzed codas CSV and keep
 ```sh
 python -I -X utf8 experiments/recheck-interior-jitter-type/score.py /path/to/S782M.csv --cases /private/path/cases.json
 python -I -X utf8 experiments/recheck-interior-jitter-type/check.py /path/to/S782M.csv --cases /private/path/cases.json
+```
+
+Post hoc contrasts and width sensitivity can be reproduced from the private ledger and pinned CSV with
+
+```sh
+python -I -X utf8 experiments/recheck-interior-jitter-type/posthoc.py PRIVATE_CASES.json /path/to/S782M.csv
 ```
