@@ -72,6 +72,8 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 ## How much a "no" is worth
 
+**Which clicks are audible matters.** [T-3901](collision-coverage.md) shows why the [T-2655](../failed/near-collision.md) delay test needs exposure at near-collisions. In all 22 directions, the listener could have access to 70% of nearby partner marks yet none of the potential triggers. Independent losses give a different comparison.
+
 **A "no" excludes only what its interval leaves out, or what its page planted and found.** Of 49 failed whale tests on any question, drawn at random, at most about a third (35%) could have found an effect of plausible size ([T-1467](fair-chance.md)). Tests with a known or planted answer:
 
 | Found | Missed |
@@ -97,10 +99,12 @@ Of 318 pages picked by topic and title and read in full, 303 ask the question at
 changes at least one tag's latest cue or target in 116 of the 1,121
 paired windows in [T-1286](../failed/buzz-side.md). Including earlier
 history brings the count to 130.
-[Archived events](buzz-key.md) support all 257 repaired minutes. That
-still leaves the choice between responding to a partner's buzz and
-discounting one's own. Score a named recipient's absolute chance of
-starting, including windows when both or neither start.
+[Archived events](buzz-key.md) support all 257 repaired minutes.
+Across all 1,121 paired windows the [absolute forecast for each tag](../failed/buzz-recipient.md)
+beat discounting its own latest mark but lost to its own history alone
+(.524585 vs .520585 nats). Only 241 beat all three alternatives. Try
+adding the cue directly to own history on new close pairs with verified
+arrivals.
 
 **Was the plan there first?** *Added 25 December 2026 in [#2810](https://github.com/DenisSergeevitch/whales2human/pull/2810):* git shows it before the first outcome file on 281 of the 303 pages, open and retired alike. Half of these plans are less than 8 minutes older, so this shows order and not that nobody had looked. Three pages say themselves that the public plan came after the score ([T-2810](../../experiments/plan-order/README.md)).
 
@@ -119,10 +123,13 @@ starting, including windows when both or neither start.
 - **Strangers pass as partners** when their first hunts begin together, in 52% of made-up studies by one usual way of counting chance ([T-1930](strangers.md)).
 - **Clocks and lists.** Seconds of clock error turn signs. One click may be listed for both whales. A call that is not listed is not silence. Even the published role and link decisions can use later marks. In the [T-2913 deadline audit](../failed/paired-spacing-prefix.md), five of 600 decisions changed when only completed marks were available at issue. In a [two-tag check](../failed/click-source-clocks.md), allowing just ±5 ms left the earlier side open on all 116 singly credited codas from 31 March and 1 April 2015.
 - **One date carries the result.** Leave out the largest date and the strongest whale together.
+- **One displacement must work in both directions if the control represents a shared alignment.** In [T-3895](clock-couplings.md), using opposite shifts for the two views of each pair and closing the triangle of tags increased the spread of [T-429's](../failed/next-click.md) simultaneous pace comparison but decreased it for changes ten seconds apart. Each direction kept its original shifts. The response verdict stands.
 
 A [third-listener check](../failed/third-listener.md) adds an example outside the original review. In a Norwegian foraging trio an apparent contrast after two overlapping buzzes was already visible before the pair. In the separate Dominica coda test most vocal comparisons came from one date.
 
 ## What would settle it
+
+**Balance the state before playback within groups.** [T-3914](../failed/playback-restarts.md) uses Rendell’s Chile table. The three same-day comparisons of restarting after quiet give 0, +50 and −100 percentage points for a clan match. Requiring the same preceding count and playback size leaves at most one disjoint pair.
 
 Sound and movement of two whales of one group, on new days. If one call in five makes the listener briefly move much more, a test needs **12 days with at least 10 calls after a silence, or 19 days with at least 5**, for an 80% chance, which is about 40 days of recording, and these are still lower bounds ([T-1331](../../experiments/listener-days/README.md)). A silence there means 21 s without any marked coda, the listener's own included. A full reaction to 1 coda in 5 asks for 20 to 24 new days ([T-1816](../failed/heard-codas-next-move.md)).
 
