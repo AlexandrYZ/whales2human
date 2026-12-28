@@ -1,4 +1,4 @@
-"""Zeros that stand for "no data" in the tables of Cohen and others 2023 (10.6076/D1WS32), five-minute pieces of eleven recorders. empty.csv lists them, theories/current/maps-when.md has the evidence
+"""Zeros that stand for "no data" in the tables of Cohen and others 2023 (10.6076/D1WS32), pieces of five minutes at eleven recorders. empty.csv lists them with the evidence, theories/current/maps-when.md tells how they were found
 
     python3 empty.py SpermWhale_5minBin.csv ...       what each of your files has there
     t = empty.mend(pandas.read_csv("SpermWhale_5minBin.csv"))       in a program: the same table with NaN there
@@ -21,9 +21,10 @@ def cells(table):
 
 
 def mend(table):
+    """All that the list names becomes NaN. Where a place recorded in part, its clicks go too, or its share of time with clicks would be too high"""
     table = table.copy()
     for x, rows, columns in cells(table):
-        if (table.loc[rows, columns] > 0).any(axis=None):
+        if x.kind != "recorded in part" and (table.loc[rows, columns] > 0).any(axis=None):
             raise ValueError(f"clicks at {x.place} from {x.first} to {x.last}: this table is not the one that the list was made for")
         table[columns] = table[columns].astype(float).mask(rows)
     return table

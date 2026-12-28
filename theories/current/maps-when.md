@@ -4,7 +4,7 @@
 
 **It knows where.** We set it beside eleven recorders of the Scripps Institution at the edge of the shelf ([Cohen and others 2023](https://doi.org/10.3354/meps14396), May 2016 to April 2019). The eight with two whole years or more stand in nearly the same order on the map as by the time in which clicks were heard: rank correlation +.81.
 
-**When, it knows less well.** Within a year the months of the map and of the recorder agree at +.14 on average. The same recorder in its other years gives +.41. By the rule that was public before the count this is **mixed**: to say that the map misses the season, +.14 would have had to be .10 or less. Later we learned that the table of clicks has zeros on [days for which it has no data](#empty-days-in-the-table-of-clicks). Without them it is +.11 against +.48, still mixed, by one hundredth. All that follows is without them, unless it says "as planned".
+**When, it knows less well.** Within a year the months of the map and of the recorder agree at +.14 on average. The same recorder in its other years gives +.41. By the rule that was public before the count this is **mixed**: to say that the map misses the season, +.14 would have had to be .10 or less. Later we learned that the table of clicks has zeros on [days for which it has no data](#empty-days-in-the-table-of-clicks). Without them it is +.15 against +.39, still mixed. All that follows is without them, unless it says "as planned".
 
 **What stands out is spring in the north.** In all 11 recorder-years at six places from Norfolk Canyon to Georges Bank, the share of five-minute pieces with at least 20 sperm whale clicks was above its mean of the year in March to May. The density on the map was below its mean of the year in spring at all six. The recorders heard clicks in 1.22 to 2.22 times as many pieces in spring as in the mean of the year, place by place. Eight of these recorder-years split spring across two calendar years. All seven whole years from June to May have it above their mean too. We picked this out of the planned table after the count. In the maps of two dolphins by the same makers, spring is below the mean of the year at all six places for Risso's dolphins too, and at one of the six for common dolphins ([below](#does-the-test-find-a-season-for-other-animals)).
 
@@ -28,12 +28,12 @@ Heard, and on the map in brackets. 1.00 is the mean of the year at that place.
 | Babylon Canyon | 2 | 10% | 0.47 (0.90) | **1.43 (0.84)** | 1.41 (1.33) | 0.69 (0.93) |
 | Wilmington Canyon | 3 | 9% | 0.82 (0.89) | **1.91 (0.85)** | 0.92 (1.35) | 0.34 (0.91) |
 | Norfolk Canyon | 2 | 9% | 0.66 (0.97) | **2.22 (0.83)** | 0.70 (1.31) | 0.41 (0.89) |
-| Cape Hatteras | 2 | 15% | 0.37 (0.88) | 1.15 (0.93) | 2.06 (1.21) | 0.42 (0.99) |
+| Cape Hatteras | 2 | 15% | 0.37 (0.88) | 1.15 (0.93) | 2.07 (1.21) | 0.42 (0.99) |
 | Gulf Stream | 3 | 3% | 1.08 (1.05) | 0.66 (1.20) | 0.97 (1.01) | 1.29 (0.73) |
-| Blake Plateau | 2 | 0.6% | 1.20 (1.02) | 1.07 (1.26) | 0.76 (0.92) | 0.98 (0.80) |
+| Blake Plateau | 3 | 0.6% | 1.03 (1.02) | 0.98 (1.26) | 1.23 (0.92) | 0.76 (0.80) |
 | Blake Spur | 3 | 1.7% | 0.86 (1.00) | 1.35 (1.32) | 1.41 (0.87) | 0.37 (0.81) |
 
-At Cape Hatteras the map has the right season, summer, but a weaker one. Over all eight places the season that was strongest in the other years of a place has 1.41 times the mean of the year in what was heard, and 0.97 times on the map.
+At Cape Hatteras the map has the right season, summer, but a weaker one. Over all eight places the season that was strongest in the other years of a place has 1.37 times the mean of the year in what was heard, and 0.97 times on the map.
 
 ## Is it the map or the recorders?
 
@@ -63,7 +63,7 @@ We asked this after the count. The [plan](../../experiments/maps-when/control-pl
 | Sperm whale at the six places of the control | 15 | +.08 | +.59 | 1.66, 0.93 |
 | Common dolphin, beside it | 21 | +.65 | +.66 | 1.48, 1.48 |
 
-*Without the empty days: sperm whale +.11 and +.48, Risso's dolphin −.17 and +.36, sperm whale at its places +.09 and +.56, common dolphin +.65 and +.67.*
+*Without the empty days: sperm whale +.15 and +.39, Risso's dolphin −.17 and +.36, sperm whale at its places +.09 and +.56, common dolphin +.65 and +.66.*
 
 **The control did not reach its threshold of .30.** So it does not show that this test can find a season. Its −.15 is the mean of the north (four places, +.09) and of the middle (Cape Hatteras and Gulf Stream, −.38). Common dolphins agree with their map as well as with themselves. But by the plan they have no say: their click type got its name partly because its season fitted old sightings, and the map is made from sightings too.
 
@@ -79,26 +79,30 @@ We asked this after the count. The [plan](../../experiments/maps-when/control-pl
 | North: Nantucket, Babylon, Wilmington, Norfolk | +.02 | +.61 | +.39 |
 | Middle: Cape Hatteras, Gulf Stream | +.14 | +.57 | +.28 |
 | South: Blake Plateau, Blake Spur | +.25 | +.05 | +.29 |
-| **All, without the empty days** | **+.11** | **+.48** | +.30 |
+| **All, without the empty days** | **+.15** | **+.39** | +.31 |
 | North | +.04 | +.55 | +.38 |
 | Middle | +.14 | +.57 | +.28 |
-| South | +.15 | +.31 | +.24 |
+| South | +.27 | +.04 | +.27 |
 
-As planned, the cell of the recorder alone gives +.13, 20 km +.16, days with clicks instead of pieces of five minutes +.15. With the three recorders that have one whole year it is +.04, which the rule would call a miss. A map moved by one to eleven months, the same everywhere, gives −.16 to +.09. Without the empty days these are +.10, +.14, +.13, +.02 and −.15 to +.10. A second program from the raw files gave the same numbers for the planned count.
+As planned, the cell of the recorder alone gives +.13, 20 km +.16, days with clicks instead of pieces of five minutes +.15. With the three recorders that have one whole year it is +.04, which the rule would call a miss. A map moved by one to eleven months, the same everywhere, gives −.16 to +.09. Without the empty days these are +.14, +.18, +.16, +.05 and −.16 to +.11. A second program from the raw files gave the same numbers for the planned count.
 
 ## Empty days in the table of clicks
 
-For everybody who uses [the table](https://doi.org/10.6076/D1WS32), also behind [T-2760](dolphin-masking.md) and others here. Its readme says that times without recording read NaN. These read 0, as if no animal had clicked. We found them on 28 December, after the count, and fixed the list before we counted again. [The list as a file](../../experiments/maps-when/empty.csv), and [a small program](../../experiments/maps-when/empty.py) that shows what your copy has there and puts NaN in.
+For everybody who uses [the table](https://doi.org/10.6076/D1WS32), also behind [T-2760](dolphin-masking.md) and others here. Its readme says that times without recording read NaN. These read 0, as if no animal had clicked, in all eleven of its species files. We found the first of them after the count.
 
-| Recorder | From | To | How we know |
+| Recorder | From (UTC) | To | How we know |
 | --- | --- | --- | --- |
-| Norfolk Canyon | 10 June 2017, 16:45 UTC | 28 June | None of the 20 kinds of sound, ships included, in the [other release](https://doi.org/10.6076/D1T59H) of the same recordings. The [report of 2026](https://navymarinespeciesmonitoring.us/application/files/5517/8423/2267/Atlantic_HARP_NFC_Finalv2.pdf#page=6) ends this deployment on 8 June |
-| Blake Plateau | 11 June 2018, 14:05 | 28 June, 03:05 | The [laboratory's report](https://www.cetus.ucsd.edu/docs/reports/MPLTM640-2020.pdf#page=6) ends this deployment on 10 June |
-| Oceanographer Canyon | 10 December 2017, 22:40 | 4 January 2018, 10:55 | The [same report](https://www.cetus.ucsd.edu/docs/reports/MPLTM640-2020.pdf#page=6): "a gap ... due to a disk not being fully imaged". Not in a year that we counted |
-| Babylon Canyon | 1 August 2016, 11:25 | 12 August, 00:40 | No click of the five types that we looked at. In an [older report](https://www.cetus.ucsd.edu/docs/reports/MPLTM632-2018.pdf#page=107) it is the one week without even an unclassified click. No source names a gap, so this one is left out as a precaution |
-| All eleven | 30 April 2019, 00:05 | the end | Here clicks are missing, not recording: the [other release](https://doi.org/10.6076/D1T59H) has sperm whales in 205 pieces of this day at Wilmington Canyon, Cape Hatteras and Norfolk Canyon that read 0 here. In the 98,242 pieces before it for which that release names them at four places, the table has clicks in every one |
+| **Jacksonville** | 25 June 2017 | 28 October 2017 | **Only 40 of these 125 days were recorded,** the laboratory [writes](https://www.cetus.ucsd.edu/docs/reports/MPLTM649-2020.pdf#page=6), but not which hours. The table has numbers for all 125. The [other release](https://doi.org/10.6076/D1T59H) of the same recordings has any sound at all in 7 pieces of five minutes a day here, in the deployments before and after in 62 and 47 |
+| Oceanographer Canyon | 10 December 2017, 22:40 | 4 January 2018, 10:55 | "A gap ... due to a disk not being fully imaged" ([report](https://www.cetus.ucsd.edu/docs/reports/MPLTM640-2020.pdf#page=6)) |
+| Norfolk Canyon | 10 June 2017, 16:45 | 28 June | The other release ends this deployment here. The [report of 2026](https://navymarinespeciesmonitoring.us/application/files/5517/8423/2267/Atlantic_HARP_NFC_Finalv2.pdf#page=6) ends it on 8 June, an [older one](https://www.cetus.ucsd.edu/docs/reports/MPLTM629-2018.pdf#page=8) on 28 June, with gaps toward the end |
+| Blake Plateau | 13 June 2018, 10:40 | 27 June, 15:25 | The other release ends one deployment here and begins the next. The [report](https://www.cetus.ucsd.edu/docs/reports/MPLTM640-2020.pdf#page=6) ends the first on 10 June |
+| Babylon Canyon, probably | 1 August 2016, 13:35 | 12 August, 00:40 | None of the 21 kinds of sound of the other release for 10.5 days, ships included. The longest such time in this deployment is else 0.7 days. No report names a gap |
+| Cape Hatteras, perhaps | 13 April 2018, 19:30 | 17 April, 08:20 | The same for 3.5 days, else 1.4 |
+| All eleven | 30 April 2019, 00:05 | the end | Here clicks are missing, not recording: the other release has sperm whales in 517 pieces of this day at nine of the places, and all of them read 0 here. Before it the two agree: of 284,078 pieces with sperm whales there the table has clicks in all but one, which is NaN |
 
-A month needs 15 whole days by the plan. So June 2017 at Norfolk Canyon and June 2018 at Blake Plateau fall out, and with them one year each: 19 of the 21 years are left.
+[The list as a file](../../experiments/maps-when/empty.csv), and [a small program](../../experiments/maps-when/empty.py) that shows what your copy has there and puts NaN in.
+
+**The first list was not right,** and the numbers without the empty days changed with it. This page opened on 28 December with a list from five of the eleven species files. It gave +.11 against +.48 in 19 years. Then we looked into all eleven, and into the deployments of the other release: at Blake Plateau beaked whales were heard for two days after our gap had begun, and Jacksonville and Cape Hatteras were missing. A month needs 15 whole days by the plan, June 2018 at Blake Plateau now has exactly 15, and one more year counts: +.15 against +.39 in 20 of the 21 years. The answer was mixed each time. June 2017 at Norfolk Canyon falls out, and a year with it.
 
 Its readme also gives the old places of two recorders. Off Cape Hatteras the recorder stood 34 km farther north from May 2017 on, and the one off Jacksonville 46 km farther east and south. [Every deployment with its source](../../experiments/maps-when/places.csv).
 

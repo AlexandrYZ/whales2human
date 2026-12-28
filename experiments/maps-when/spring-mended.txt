@@ -5,16 +5,16 @@ SPRING, LOOKED AT AFTER THE COUNT. March to May as a multiple of the year's mean
    north  Babylon Canyon        heard, year by year 1.03 1.83       map 0.84, within 50 km 0.88, 100 km 0.90   month of most: heard ...A........, map ........S..., month of fewest on the map ..........N.
    north  Wilmington Canyon     heard, year by year 1.32 2.14 2.28  map 0.85, within 50 km 0.88, 100 km 0.91   month of most: heard ...A........, map ........S..., month of fewest on the map ..........N.
    north  Norfolk Canyon        heard, year by year 1.99 2.46       map 0.83, within 50 km 0.87, 100 km 0.89   month of most: heard ..M........., map ........S..., month of fewest on the map ....M.......
-   middle Cape Hatteras         heard, year by year 0.97 1.34       map 0.93, within 50 km 0.95, 100 km 1.00   month of most: heard .......A...., map .....J......, month of fewest on the map ...........D
+   middle Cape Hatteras         heard, year by year 0.96 1.34       map 0.93, within 50 km 0.95, 100 km 1.00   month of most: heard .......A...., map .....J......, month of fewest on the map ...........D
    middle Gulf Stream           heard, year by year 0.89 0.76 0.34  map 1.20, within 50 km 1.19, 100 km 1.19   month of most: heard ...........D, map ....M......., month of fewest on the map .........O..
-   south  Blake Plateau         heard, year by year 0.98 1.16       map 1.26, within 50 km 1.21, 100 km 1.24   month of most: heard J..........., map ....M......., month of fewest on the map .......A....
+   south  Blake Plateau         heard, year by year 0.98 1.16 0.79  map 1.26, within 50 km 1.21, 100 km 1.24   month of most: heard .....J......, map ....M......., month of fewest on the map .......A....
    south  Blake Spur            heard, year by year 1.13 1.93 1.00  map 1.32, within 50 km 1.28, 100 km 1.26   month of most: heard ......J....., map ...A........, month of fewest on the map .........O..
    south  Jacksonville          heard, year by year 0.26            map 1.18, within 50 km 1.15, 100 km 1.10   month of most: heard .........O.., map J..........., month of fewest on the map ..........N.
    north: 11 of 11 years with more than the mean heard in spring, 6 of 6 places with less than the mean on the map
    north, spring in one piece, whole years from June to May: Heezen Canyon 2017 1.30, Oceanographer Canyon 2017 1.72, Nantucket Canyon 2017 1.28, Babylon Canyon 2017 1.16, Wilmington Canyon 2017 1.50, Wilmington Canyon 2018 2.09, Norfolk Canyon 2017 2.20. More than the mean in 7 of 7
    north  the map earlier by 0 to 11 months, places with two years or more: +0.04 +0.12 +0.23 +0.28 +0.17 +0.20 +0.02 -0.29 -0.34 -0.25 -0.12 -0.06
    middle the map earlier by 0 to 11 months, places with two years or more: +0.14 +0.10 +0.06 +0.01 +0.07 +0.20 +0.14 -0.04 -0.10 -0.26 -0.16 -0.17
-   south  the map earlier by 0 to 11 months, places with two years or more: +0.15 +0.08 -0.13 -0.21 -0.12 -0.22 -0.32 -0.10 +0.11 +0.31 +0.25 +0.20
+   south  the map earlier by 0 to 11 months, places with two years or more: +0.27 +0.10 -0.10 -0.25 -0.23 -0.35 -0.35 -0.14 +0.04 +0.30 +0.37 +0.33
 THE RANGE THAT THE MAP GIVES ITSELF: whales per 100 km2 within 10 km, 5% and 95%, means over the cells
    Heezen Canyon         winter 1.06 (0.75 to 1.50)   spring 0.83 (0.59 to 1.17)   summer 1.48 (1.08 to 2.02)   autumn 1.35 (0.99 to 1.85)   upper layer of spring over the lower one of summer by +0.09
    Oceanographer Canyon  winter 1.19 (0.87 to 1.65)   spring 1.21 (0.88 to 1.66)   summer 1.55 (1.17 to 2.06)   autumn 1.55 (1.14 to 2.11)   upper layer of spring over the lower one of summer by +0.50

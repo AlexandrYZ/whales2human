@@ -1,6 +1,8 @@
 column,place,first,last,kind,evidence
-NFC,Norfolk Canyon,2017-06-10 16:45,2017-06-28 23:55,no recording,"none of 20 kinds of sound in the other release (10.6076/D1T59H), a report of 2026 ends the deployment on 8 June"
-WAT_BP,Blake Plateau,2018-06-11 14:05,2018-06-28 03:05,no recording,"the laboratory's report MPL TM-640 ends the deployment on 10 June"
-WAT_OC,Oceanographer Canyon,2017-12-10 22:40,2018-01-04 10:55,no recording,"the same report: a gap, a disk not fully imaged"
-WAT_BC,Babylon Canyon,2016-08-01 11:25,2016-08-12 00:40,perhaps no recording,"no click in five species tables, the one week without an unclassified click in the report MPL TM-632, no source names a gap"
-all,all eleven,2019-04-30 00:05,2019-04-30 23:55,labels missing,"the other release has sperm whales in 205 five-minute pieces of this day at three places that read 0 here"
+JAX,Jacksonville,2017-06-25 00:00,2017-10-28 23:55,recorded in part,"40.43 days of good data in 125 days, which hours is not said (MPL TM-649, page 6). The other release (10.6076/D1T59H) has something in 7 pieces of five minutes a day here, 62 and 47 in the two other deployments"
+NFC,Norfolk Canyon,2017-06-10 16:45,2017-06-28 23:55,no recording,"the other release ends this deployment here, with none of its 21 kinds of sound after. A report of 2026 ends it on 8 June, MPL TM-629 on 28 June with gaps toward the end"
+WAT_BP,Blake Plateau,2018-06-13 10:40,2018-06-27 15:25,no recording,"the other release ends one deployment here and begins the next. MPL TM-640 ends the first on 10 June"
+WAT_OC,Oceanographer Canyon,2017-12-10 22:40,2018-01-04 10:55,no recording,"MPL TM-640, page 6: a gap, a disk not fully imaged"
+WAT_BC,Babylon Canyon,2016-08-01 13:35,2016-08-12 00:40,perhaps no recording,"none of the 21 kinds of sound of the other release for 10.5 days, ships included. The longest such time in this deployment is else 0.7 days. No report names a gap"
+HAT,Cape Hatteras,2018-04-13 19:30,2018-04-17 08:20,perhaps no recording,"none of the 21 kinds of sound of the other release for 3.5 days, ships included. The longest such time in this deployment is else 1.4 days. No report names a gap"
+all,all eleven,2019-04-30 00:05,2019-04-30 23:55,labels missing,"the other release has sperm whales in 517 pieces of five minutes of this day at nine places that read 0 here"
