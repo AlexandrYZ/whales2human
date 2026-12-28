@@ -1,4 +1,74 @@
-Eight results without the 25 codas. whole: the published tables. other: the 25 rows belong to another whale and keep their place. without: the rows are missing.
+Results without the 25 codas: the two that change and the eight chosen by hand. whole: the published tables. other: the 25 rows belong to another whale and keep their place. without: the rows are missing. tag ended: all 59 rows from 30,625 s on are missing.
+
+== experiments/rubato-consistency/run.py S01 (T-34), lead 0.3 s, then the last line for 0.0 and 1.0 s
+-- whole
+lead 0.3 {'no P': 238, 'no H': 1568, 'scored other': 377, 'scored longer': 253, 'invalid P': 5, 'other tag': 588, 'missing longer': 1} changed by rotation 587
+2014-04-16 4 MSE base H rotated 0.046929 0.042651 0.047351 worse 2 largest miss ((3134, 3132, 3133), 0.05586058475176031)
+2014-04-29 8 MSE base H rotated 0.005703 0.009609 0.006126 worse 5 largest miss ((3444, 3442, 3443), 0.017889999438084635)
+2015-03-02 341 MSE base H rotated 0.066307 0.058604 0.061938 worse 187 largest miss ((970, 946, 968), 0.10372299618099468)
+2015-03-19 55 MSE base H rotated 0.042119 0.033910 0.042244 worse 18 largest miss ((1369, 1366, 1367), 0.05692859291783079)
+2015-03-26 137 MSE base H rotated 0.012408 0.015347 0.012722 worse 52 largest miss ((1712, 1710, 1711), 0.067248194721593)
+2015-03-31 85 MSE base H rotated 0.031494 0.023232 0.025571 worse 17 largest miss ((2219, 2214, 2218), 0.06453603865812504)
+n 630 wins 4 / 6 gain +0.003601 [-0.000534,+0.007412] rotated +0.001501 without 2015-03-02 +0.002781
+n 658 wins 4 / 6 gain +0.003561 [+0.000006,+0.006697] rotated +0.001749 without 2015-03-02 +0.002821
+n 586 wins 4 / 6 gain +0.007597 [-0.000716,+0.016156] rotated +0.004697 without 2015-03-02 +0.006977
+-- other
+lead 0.3 {'no P': 238, 'no H': 1568, 'scored other': 377, 'scored longer': 253, 'invalid P': 5, 'other tag': 588, 'missing longer': 1} changed by rotation 587
+2014-04-16 4 MSE base H rotated 0.046929 0.042651 0.047351 worse 2 largest miss ((3134, 3132, 3133), 0.05586058475176031)
+2014-04-29 8 MSE base H rotated 0.005703 0.009609 0.006126 worse 5 largest miss ((3444, 3442, 3443), 0.017889999438084635)
+2015-03-02 341 MSE base H rotated 0.066307 0.058604 0.061938 worse 187 largest miss ((970, 946, 968), 0.10372299618099468)
+2015-03-19 55 MSE base H rotated 0.042119 0.033910 0.042244 worse 18 largest miss ((1369, 1366, 1367), 0.05692859291783079)
+2015-03-26 137 MSE base H rotated 0.012408 0.015347 0.012722 worse 52 largest miss ((1712, 1710, 1711), 0.067248194721593)
+2015-03-31 85 MSE base H rotated 0.031494 0.023232 0.025571 worse 17 largest miss ((2219, 2214, 2218), 0.06453603865812504)
+n 630 wins 4 / 6 gain +0.003601 [-0.000534,+0.007412] rotated +0.001501 without 2015-03-02 +0.002781
+n 658 wins 4 / 6 gain +0.003561 [+0.000006,+0.006697] rotated +0.001749 without 2015-03-02 +0.002821
+n 586 wins 4 / 6 gain +0.007597 [-0.000716,+0.016156] rotated +0.004697 without 2015-03-02 +0.006977
+-- without
+lead 0.3 {'no P': 235, 'no H': 1548, 'scored other': 375, 'scored longer': 253, 'invalid P': 5, 'other tag': 588, 'missing longer': 1} changed by rotation 587
+2014-04-16 2 MSE base H rotated 0.026158 0.059663 0.062383 worse 2 largest miss ((3134, 3132, 3133), 0.05586058475176031)
+2014-04-29 8 MSE base H rotated 0.006005 0.009702 0.006268 worse 5 largest miss ((3419, 3417, 3418), 0.017652385130503927)
+2015-03-02 341 MSE base H rotated 0.066148 0.058701 0.062024 worse 188 largest miss ((970, 946, 968), 0.09659939988036848)
+2015-03-19 55 MSE base H rotated 0.041942 0.033860 0.042079 worse 18 largest miss ((1369, 1366, 1367), 0.056118572992297236)
+2015-03-26 137 MSE base H rotated 0.012603 0.015341 0.012764 worse 52 largest miss ((1712, 1710, 1711), 0.0666814354908788)
+2015-03-31 85 MSE base H rotated 0.032126 0.023663 0.026106 worse 17 largest miss ((2219, 2214, 2218), 0.06322489025986033)
+n 628 wins 3 / 6 gain -0.002658 [-0.016414,+0.006300] rotated -0.004440 without 2015-03-02 -0.004679
+n 656 wins 3 / 6 gain -0.002849 [-0.017181,+0.006279] rotated -0.003485 without 2015-03-02 -0.004826
+n 584 wins 3 / 6 gain +0.001412 [-0.005346,+0.007579] rotated -0.000292 without 2015-03-02 -0.000377
+-- tag ended
+lead 0.3 {'no P': 228, 'no H': 1522, 'scored other': 375, 'scored longer': 252, 'invalid P': 5, 'other tag': 588, 'missing longer': 1} changed by rotation 587
+2014-04-16 1 MSE base H rotated 0.051002 0.106863 0.110923 worse 1 largest miss ((3134, 3132, 3133), 0.05586058475176031)
+2014-04-29 8 MSE base H rotated 0.006018 0.009678 0.006241 worse 5 largest miss ((3385, 3383, 3384), 0.01748525094038504)
+2015-03-02 341 MSE base H rotated 0.066147 0.058696 0.062017 worse 188 largest miss ((970, 946, 968), 0.09650203402228796)
+2015-03-19 55 MSE base H rotated 0.041945 0.033887 0.042125 worse 18 largest miss ((1369, 1366, 1367), 0.056280723181347254)
+2015-03-26 137 MSE base H rotated 0.012623 0.015336 0.012757 worse 52 largest miss ((1712, 1710, 1711), 0.06654351586882873)
+2015-03-31 85 MSE base H rotated 0.032234 0.023675 0.026123 worse 17 largest miss ((2219, 2214, 2218), 0.06332224660409304)
+n 627 wins 3 / 6 gain -0.006361 [-0.027566,+0.006328] rotated -0.008370 without 2015-03-02 -0.009124
+n 655 wins 3 / 6 gain -0.006932 [-0.029485,+0.006307] rotated -0.006942 without 2015-03-02 -0.009725
+
+== experiments/tag-off/t34_recount.py S01, written from the words of the plan
+as published: 0 calls not used, 630 starts, 4 of 6 dates improved, mean gain +0.003601, the other five dates +0.003466
+   2014-04-16 4 +0.004278, 2014-04-29 8 -0.003905, 2015-03-02 341 +0.007703, 2015-03-19 55 +0.008209, 2015-03-26 137 -0.002939, 2015-03-31 85 +0.008262
+without the 25: 25 calls not used, 628 starts, 3 of 6 dates improved, mean gain -0.002658, the other five dates +0.003511
+   2014-04-16 2 -0.033505, 2014-04-29 8 -0.003697, 2015-03-02 341 +0.007448, 2015-03-19 55 +0.008082, 2015-03-26 137 -0.002738, 2015-03-31 85 +0.008463
+tag ended: 59 calls not used, 627 starts, 3 of 6 dates improved, mean gain -0.006361, the other five dates +0.003539
+   2014-04-16 1 -0.055861, 2014-04-29 8 -0.003660, 2015-03-02 341 +0.007451, 2015-03-19 55 +0.008057, 2015-03-26 137 -0.002713, 2015-03-31 85 +0.008558
+
+== experiments/recheck-fresh-stale-opening-gap/score.py S19A (T-3013), corrected wearer rule. Equal-date error in ms, opposed forecasts by date
+-- whole
+cases 275 fresh 57.0765 history 55.9530 persistence 26.0744 stale 56.8581
+opposed 2015-03-02 5 (fresh 2, stale 3), 2015-03-26 3 (fresh 0, stale 3)
+-- other
+cases 270 fresh 70.4235 history 70.5557 persistence 30.1050 stale 71.4628
+opposed 2015-03-02 7 (fresh 6, stale 1), 2015-03-26 3 (fresh 0, stale 3)
+-- without
+cases 270 fresh 70.4235 history 70.5557 persistence 30.1050 stale 71.4628
+opposed 2015-03-02 7 (fresh 6, stale 1), 2015-03-26 3 (fresh 0, stale 3)
+-- tag ended
+cases 270 fresh 70.4235 history 70.5557 persistence 30.1050 stale 71.4628
+opposed 2015-03-02 7 (fresh 6, stale 1), 2015-03-26 3 (fresh 0, stale 3)
+-- check.py on whole and without
+PASS: 281 resolved cases; 275 scored row tuples; four predictions and date MAEs agree
+PASS: 276 resolved cases; 270 scored row tuples; four predictions and date MAEs agree
 
 == experiments/who-clicks/dominica.py S19A (T-2686)
 -- whole
@@ -145,5 +215,10 @@ no overlap 104 13 34.6740 33.7338 31.1290 39.5029 34.5949 37.6039 -0.9402
 -- not usable
 all 400 14 32.5858 34.5742 30.5376 38.1660 33.6020 37.5614 +1.9884
 G 311 13 35.0313 35.1843 32.5707 36.8741 33.9111 36.0257 +0.1530
+focal P 152 12 23.2122 24.7820 21.0544 26.2084 22.9381 26.0429 +1.5699
+no overlap 102 12 32.8001 32.5392 26.4396 40.0252 32.4513 35.4479 -0.2609
+-- not usable, tag ended
+all 397 13 28.8708 30.7227 26.8295 33.3720 29.2933 32.8854 +1.8519
+G 309 12 28.8784 29.3307 26.9735 29.4441 27.3299 29.2857 +0.4522
 focal P 152 12 23.2122 24.7820 21.0544 26.2084 22.9381 26.0429 +1.5699
 no overlap 102 12 32.8001 32.5392 26.4396 40.0252 32.4513 35.4479 -0.2609
