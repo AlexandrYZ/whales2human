@@ -1,8 +1,8 @@
 # A turn counted before the coda can begin after it
 
-**Eleven of the 25 turns counted before the call in [T-2642](../../theories/current/largest-hidden-effect.md) use a body direction measured after the call ended.** A movement beginning two seconds into the post-call window can fall entirely on the “before” side of the count. The reported 16 versus 25 is correct for the start times of the ten-second comparisons. It cannot exclude a doubling of prompt physical turn onsets in general.
+**At 57 first codas, eleven of the 25 turns counted before the call in [T-2642](../../theories/current/largest-hidden-effect.md) use a body direction measured after the call ended.** A movement beginning two seconds into the post-call window can fall entirely on the “before” side of the count. The reported 16 versus 25 is correct for the start times of the ten-second comparisons. It cannot exclude a doubling of prompt physical turn onsets in general.
 
-This is the exploratory 30 s comparison of 57 first non-wearer codas, on 15 tags and 11 dates in Dominica. A first call follows at least 120 seconds without a listed coda on either side, or is first on its tag. Neither actual silence nor sound reception is established. The same timing issue affects [effort](#swimming-harder). The planned day and spell results are unchanged. This audit does not address dive starts.
+This is the exploratory 30 s comparison of 57 first non-wearer codas, on 15 tags and 11 dates in Dominica. A first call follows at least 120 seconds without a listed coda on either side, or is first on its tag. Neither actual silence nor sound reception is established. The same timing issue affects [effort](#swimming-harder). Across [all codas](#all-codas), turning is already elevated before the call. The planned day and spell results are unchanged. This audit does not address dive starts.
 
 ## Which side uses the motion?
 
@@ -43,6 +43,47 @@ Keeping the ten seconds still gives an upper limit below two. Keeping all the se
 
 In an artificial trace the acceleration on one axis alternates between +0.10 and −0.10 g for three seconds from H+2. For each of the four observed coda widths the detector first marked **H−7**, before the coda. With no burst it found nothing nearby. This example shows how a late physical onset can get an early label. It gives no frequency for such errors in these recordings.
 
+## All codas
+
+**Turning is already elevated before the call.** This separate [post hoc
+check](plan.md#all-codas-post-hoc-check-requested-in-review) uses the
+2,319 listed non-wearer ends in range on 22 tags. The estimates compare
+each set of seconds with similar seconds away from codas. They do not
+test the difference between the two sides.
+
+| Seconds compared with the original reference | Turns, ratio (95%) | Effort, ratio (95%) |
+| --- | ---: | ---: |
+| Only after, unchanged | 1.79 (0.77 to 4.17) | 2.06 (1.29 to 3.27) |
+| Only before, original | 5.06 (2.41 to 10.61) | 3.59 (1.90 to 6.75) |
+| Before, ten seconds to the next onset | 4.22 (1.85 to 9.58) | 3.01 (1.22 to 7.42) |
+| Before, complete score before the next onset | 4.17 (1.67 to 10.40) | 2.14 (0.86 to 4.60) |
+| Complete score, count back 30 s from onset instead of end | 3.96 (1.61 to 9.70) | 3.02 (1.19 to 7.66) |
+
+The [published routine](../largest-hidden-effect/after_review.py)
+counts back 30 seconds from the **end** of a coda and excludes seconds
+also after another. We restrict eligible seconds and events together.
+The ten-second check allows the final turn bin to start before the
+coda. For the full score the bin must finish too. For effort include
+the centred means. No upcoming or ongoing listed non-wearer coda can
+start before that score finishes. We keep the same original reference
+and only-after comparison even when changing the earlier anchor.
+
+This leaves 27 earlier turn marks on 13 contributing dates and 8
+effort marks on 9 contributing dates. The earlier effort interval
+includes one. Anchoring at the first click brings in three more effort
+marks, with a lower limit above one. Both point estimates exceed
+the later estimate. This supports heightened activity around codas.
+We cannot identify the actual onset of a movement from its label.
+
+[Counts by date and deletion ranges](all_calls.txt) · [Boundary
+diagnostics](boundaries.txt). The all-coda check was specified at
+`4ed1b2d21` after seeing estimates of 4.14 and 2.72. We could not
+reproduce both estimates and intervals. Testing only the next start
+can admit an ongoing call. Allowing any later start can miss a closer
+one. Neither rule replaces the complete-score check. The first
+sampling-rate assertion stopped on sw16_134a before scoring, documented
+at `12bbf8de1`. Its 12.5 Hz data fit the same whole-second limits.
+
 ## Replay
 
 Timing check by @rocketmandrey with OpenAI Codex, 28 December 2026. [Plan](plan.md) at `36fa34e19` before calculations, after seeing the counts of @NikitaZhidkov. [Effort extension](plan.md#effort-extension-before-the-recount) at `22e718aeb` after the turn result and before the effort calculation. [Listener guide](../../theories/current/listener-summary.md). [#3087](../departure-own-history/), [#3703](../surface-order/) and open [#4266](https://github.com/DenisSergeevitch/whales2human/pull/4266) concern departures. No new encounters. Reuse [S19A](../../SOURCES.md#s19a-retagged-deployment) by Assayag, Gero, Paradise and Diamant and [S06](../../SOURCES.md#s06-depth-and-posture) v2 by Jacobs and colleagues, DSWP. No new sound. The tag labels are retrospective. Compass and end corrections follow [the shared loader](../../tools/s06.md). Known posture and clock uncertainties remain. The timing example works even if those are absent.
@@ -51,12 +92,12 @@ Use Python 3.12 with NumPy and SciPy, the S19A CSV and a directory containing th
 
 ```sh
 d=experiments/first-turn-time
-for p in first plant check effort effort_check
+for p in first plant check effort effort_check all_calls boundaries
 do
     python3 -IB "$d/$p.py" "$RETAG" "$S06" | diff - "$d/$p.txt"
 done
 ```
 
-Expect five empty diffs. [Independent extraction](first.py) shares the S06 repairs but uses separate time bins, vector operations and event selection. All 3,525 marks agree with the published detector. [Simulation](plant.py) uses that detector on the constructed traces. [A second check](check.py) reconstructs call widths, counts by integer timing inequalities and deletes the dates explicitly. It checks all four distributions and compares 12 intervals directly to the original routine ([output](check.txt)).
+Expect seven empty diffs. [All codas](all_calls.py) rebuilds both time masks and matched counts, checks them against the parent code and verifies point estimates with a separate root solver. [Diagnostics](boundaries.py) followed the first count. [Independent extraction](first.py) shares the S06 repairs but uses separate time bins, vector operations and event selection. All 3,525 marks agree with the published detector. [Simulation](plant.py) uses that detector on the constructed traces. [A second check](check.py) reconstructs call widths, counts by integer timing inequalities and deletes the dates explicitly. It checks all four distributions and compares 12 intervals directly to the original routine ([output](check.txt)).
 
 [Effort replay](effort.py) uses direct convolutions and matches all 2,505 marked seconds from the parent detector. The first run stopped after the field counts when the synthetic check received one depth value per second instead of one per sample. Repeating the same constant depth at the sampling rate fixed the example and left all field counts unchanged. [Independent timing check](effort_check.py) starts from the parent marks, enumerates supporting sample times and verifies all 11 dates and three intervals ([output](effort_check.txt)).
