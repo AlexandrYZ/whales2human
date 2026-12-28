@@ -3508,6 +3508,8 @@ Expect `repaired, every double mark deleted from both codas 2.41 (2.00 to 2.89) 
 
 ## T-3695 · Another receiver or a tighter clock?
 
+[Follow-up #4297](depth-followup/README.md) gives [exact bounds](depth-followup/bounds.txt) and a [seven-tag recount](depth-followup/recount.txt). Run `python3 -I experiments/depth-followup/bounds.py` offline. See the [replay steps](depth-followup/README.md#replay) for S06 pressure ranges.
+
 [Report](../theories/current/arrival-budget.md) · [Plan](arrival-budget/plan.md) · [Expected output](arrival-budget/result.txt). Python 3.12 with NumPy 2.3.5. Uses the corrected T-1653 summary in this repository. Expect 2,337 vs 2,336 detections per 4,096 simulations at 512 days and half risk. The separate recount also gives 507 vs 506 unshared passes.
 
 ```sh
