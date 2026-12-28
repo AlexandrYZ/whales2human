@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-28 | @ormeilu · [#4383](https://github.com/DenisSergeevitch/whales2human/pull/4383) | T-4383 · [Cabrera releases](experiments/paired-release-check/README.md) | Reuse Jankauskaite et al. [S1543C](#s1543c-cabrera-glider) and [S2847B](#s2847b-glider-off-mallorca), CC BY 4.0. Compare raw ZIP directories, two pairs of FLAC headers and all sperm whale annotation endpoints. [Input hashes](experiments/paired-release-check/parts.tsv). |
 | 2026-12-27 | @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) | T-3897 · [Where history changes errors](theories/failed/history-transfer.md) | DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) timing (terms unclear, link only), Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure (CC BY 4.0), [T-3074 links](tools/coda-pairs.md) by @lemonleks. Same six tags. |
 | 2026-12-27 | @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) | T-3860 · [Matching intervening calls](theories/failed/common-history.md) | DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) timing (terms unclear, link only), Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure (CC BY 4.0), [T-3074 links](tools/coda-pairs.md) by @lemonleks. Same six tags. |
 | 2026-12-27 | @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) | T-3842 · [Two recorder switches](theories/failed/view-history.md) | DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) timing and credit (terms unclear, link only) and Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure (CC BY 4.0) on six reused tags. |
@@ -4275,6 +4276,7 @@ Use the [version checks](experiments/README.md#check-input-versions) to identify
 
 | Sources | Launch files in the manifest | What to keep together |
 | --- | ---: | --- |
+| [S1543C](#s1543c-cabrera-glider) and [S2847B](#s2847b-glider-off-mallorca) | Outside launch | One glider survey, 1 August to 2 September 2024. All 6,147 raw FLACs match uniquely by size and CRC32 despite zero common basenames. Keep both versions in one group. See [Cabrera releases](experiments/paired-release-check/README.md). |
 | [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) | 2 CSVs and 12 tag files | Aligned dialogue and sensor measurements describe the same events. Keep all views of a date together. The 12 W02 tag files cover the [seven development dates](experiments/README.md#which-recordings-count). The six later dates were already scored in [F04](theories/failed/dive-state.md). |
 | [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) | Outside launch | The extra tag file `sw16_103aprh10.mat` and the sw103a reannotation cover one deployment on 12 April 2016. Other S19A tracks reuse S01 recordings. The [movement replay](experiments/README.md#entry-and-movement) checks both additional files separately. |
 | [S06](#s06-depth-and-posture) in [#43](https://github.com/DenisSergeevitch/whales2human/pull/43) | Outside launch | The [30 multichannel WAV files](experiments/vertical.sha256) come from deployment 1 of the separate vertical array on 13 April 2018. Keep channels and files from this deployment together. See the [array replay](experiments/README.md#vertical-array). |
@@ -8420,6 +8422,8 @@ answers per detected call are included.
 
 ## S1543C Cabrera glider
 
+[Version check](experiments/paired-release-check/README.md) · This 20 June 2026 release shares the survey with [S2847B](#s2847b-glider-off-mallorca). The raw filenames changed in the later version.
+
 Greta Jankauskaite, Simone Antichi, Pierre Cauchy, Marga Cerdà, Marissa Garcia,
 Holger Klinck, Pierre Mercure-Boissonnault, Albert Miralles, Joaquín Tintoré,
 Thomas Webber, Nikolaos Zarokanellos, Juan Antonio Raga and David March.
@@ -8518,6 +8522,8 @@ Dryad v3, CC0, concerns Risso's dolphins. Checked these catalogs
 only. No files redistributed.
 
 ## S2847B Glider off Mallorca
+
+The 30 November 2026 release covers the same glider survey as [S1543C](#s1543c-cabrera-glider). [Five sperm whale references](experiments/paired-release-check/README.md#five-references-lose-a-flag) omit surface or noise flags present in the raw ZIP. Check the member names before filtering.
 
 Greta Jankauskaite and colleagues, [glider acoustic monitoring](https://doi.org/10.5281/zenodo.24695393),
 Zenodo record 24695393, CC BY 4.0. One glider, August and September 2024,
