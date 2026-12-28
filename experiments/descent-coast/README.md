@@ -18,6 +18,12 @@ a five-second delay in the first sustained weakening of both raw motion
 signals. **Inconclusive.** No pair had that transition measured in
 both windows, and comparing previous dives cannot establish buoyancy.
 
+The [first local plan](https://github.com/ormeilu/whales2human/commit/8526de95b13a6b1477773532acc8f7231d37864d)
+and [edge rules](https://github.com/ormeilu/whales2human/commit/d85e91be38)
+preceded scoring. We scored, then planned the full-resolution search,
+then separated later starts by role after seeing the overlap. Both
+calculations and the two diagnostics preceded the first push and draft.
+
 ## What was measured
 
 One reused encounter, Dominica on 2 March 2015, tag sw15_061b. Recordings
@@ -96,6 +102,15 @@ absence of a fully clear comparison mostly reflects the wearer's own
 calling. A new paired recording needs verified sound arrivals, independent
 fluke marks and several earlier descents under comparable social and
 physical conditions. Record B's own calling throughout both windows.
+
+**What would censoring at B’s next coda do?** For the two selected
+pairs matching recent calls, that rule would cut the control windows
+at about 0.6 and 38.5 s respectively. The first would not even cover
+one 16 s interval. Neither would cover all 40 s. We retained later
+calls in the original score. Its 25 s cap is separate from this
+hypothetical censoring. The 188 combinations are alternatives to
+choosing controls, not additional tests or independent pairs. All
+observations still come from one date.
 
 ## Repeat
 
