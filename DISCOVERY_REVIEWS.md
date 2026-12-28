@@ -7263,6 +7263,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @dKosarevsky · [#4218](https://github.com/DenisSergeevitch/whales2human/pull/4218) · No discovery changed. The [bottom echo test](theories/current/phantom-bottom.md) rules out a horizontal plane for three pairs at one timing tolerance on a reused minute. Point scattering and the caller count remain unresolved.
 2026-12-27 · @Nafarion with OpenAI Codex · [#4221](https://github.com/DenisSergeevitch/whales2human/pull/4221) · No discovery changed. [T02 · Rhythm retention](theories/current/rhythm-retention.md). Only 107 of 589 triples could vary under both restrictions. Prior activity and uncertain roles leave an entry effect unresolved.
 
+2026-12-28 · @ormeilu · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291) · No discovery changed. The [wait for B's next buzz](theories/current/buzz-wait.md) had three matched encounters against four required. Changing one tag clock reversed the comparison on the dominant pair. No listener check passed.
 
 
 2026-12-27 · @kviz781 · [#4193](https://github.com/DenisSergeevitch/whales2human/pull/4193) · No discovery changed and the progress bar is unchanged. [T-4193 · Within-date coda duration vs. interval CV across Mediterranean BAL and HEL (S782M)](theories/current/s782m-ici-cv-vs-duration.md): `Exploratory` (`P1` `-0.3139`, `p = 0.0001`, `81` dates; `CHECK_PASS max_diff=5.551e-17`). Reused `S782M`; Stage 2, zero listener claim.
