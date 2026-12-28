@@ -62324,7 +62324,7 @@ python3 -I experiments/one-name/one_name.py synth "$S01" "$S19A" 200   # about 2
 
 ## Posture audit
 
-[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Sentences that no longer hold](posture-audit/sentences.csv) · [Inputs with checksums](posture-audit/inputs.csv).
+[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Sentences that no longer hold](posture-audit/sentences.csv) · [Inputs with checksums](posture-audit/inputs.csv) · [Second round](posture-audit/second-round.md).
 
 Runs a published program on [S06](../SOURCES.md#s06-depth-and-posture) records whose [drifting posture](../discoveries/drifting-posture.md) is put right, without a change to the program or the files. `$D` holds the inputs of the programs as their own sections name them, S06 in `$D/S06` and also directly in `$D`. Needs NumPy and SciPy.
 
@@ -62356,6 +62356,23 @@ python3 $A/lines.py check OUT                  # sentences.csv, read by hand: it
 `python3 $A/lines.py --help` names what a few of the 667 commands need besides, and what counts as saying something else. Where the disk refuses hard links, for example between two disks, `run.py` makes a full copy of all inputs for every command, 1.4 GB and more each time.
 
 Expect `other output` for the three commands, and the seven published tables byte for byte before the new ones. Command 7000 also reads three reports, `calves.pdf`, `latte.pdf` and `swss.pdf`, anywhere in `DATA`: [its own section](#slowing-as-the-forecast-time) says where they come from.
+
+**The second round.** [Result](posture-audit/second-round.md) · [Commands](posture-audit/later-commands.csv) · [Programs](posture-audit/later-programs.csv) · [Deciding numbers](posture-audit/later-decisions.csv) · [Sentences](posture-audit/later-sentences.csv). Each command stands in the column `ran` without the wrapper. Put `python3 -I experiments/posture-audit/turned.py raw` before it for the published angles, and `both` or `whole` for `raw` as the column `posture` says. A command with `MEND=1` needs `python3` without `-I`, which would ignore `PYTHONPATH`.
+
+```sh
+A=experiments/posture-audit
+python3 -I $A/turned.py raw experiments/fork-onsets.py "$D/retag.csv" "$D/S06"      # partner parent 4 3 0.789
+python3 -I $A/turned.py whole experiments/fork-onsets.py "$D/retag.csv" "$D/S06"    # partner parent 4 2 1.004
+export PYTHONPATH=experiments/two-companions/cut MEND=1                             # records cut and mended
+python3 $A/turned.py raw experiments/course-map/course_map.py "$D/S06" "$D/clall.txt" "$D/retag.csv"     # p of the whole map 0.0140
+python3 $A/turned.py both experiments/course-map/course_map.py "$D/S06" "$D/clall.txt" "$D/retag.csv"    # 0.0530, some minutes each
+unset PYTHONPATH MEND
+python3 -I $A/later.py ALL.csv LIST.csv                                             # how the programs were chosen, in a copy of b7f50416eb
+python3 -I $A/check.py --later                                                      # the counts of the page
+```
+
+`$D` and `$F` are the folder of inputs as above, `$F` with all files at its top, and `OUT` is an empty folder. `$D/retag.csv` and `$D/S19A.csv` are S19A. `$D/S06_22` is S06 without 061a, 061c, 090c, 115a and 133b, `$D/S06_24` without 061a, 090c and 115a. For `clall_dominica.txt` and `clall_pm.txt` take the whole `clall.txt`. The folders `IN`, `flat` and `cca` hold the files that these programs name in their own sections.
+
 
 `decisions.csv` has a row for each deciding number: `published`, `repaired` (the run that decides) and `mixed` (new pitch and heading beside the published roll, only where the program reads roll, `Aw` or `Mw`), the `room` to the limit in each, and `lists`, the lists its commands stand on. Lists 1 and 2 were planned before their runs.
 

@@ -206,3 +206,12 @@ The first list is of 24 December. On `main` commit `b7f50416eb` the same rules o
 **Already seen.** T-2642 made us look: we ran three of its programs and those of [#4492](https://github.com/DenisSergeevitch/whales2human/pull/4492) an hour ago, both ways. Its verdict holds, the upper limit goes from 3.45 to 3.37. And we know from their pages that T-2868 and T-3260 were already run with the repair by their authors or reviewers.
 
 **Guess.** At most two verdicts change. Most of these studies failed or were left open, and the drift adds noise more often than it makes an effect.
+
+**Settled while the programs ran, written down on 28 December 2026, 20:45 UTC, after the last run.** None of it was in the plan.
+
+- Programs that load the click list of S429C got only its lines of the tags of 2014 to 2016, to save memory. `course-map/recount.py` gives the numbers of its page only with the lines of pm13_061b added, a whale of another sea that it takes in by mistake. We ran it both ways.
+- `which-sensor` got the 24 files of its author, not all 27. `course_map.py` ran with two processes. One self-test of `precall-roll-frame/score.py` was adapted to a newer SciPy in our own copy.
+- Where a page also gives its numbers for records cut and mended, we ran both kinds. For the nine sounds and the course within minutes we added runs without the windows that cross an edge of a repaired stay, as in the first round.
+- 43 programs were not run. [later-programs.csv](later-programs.csv) says why for each.
+- The upper limit of T-2642 goes from 3.45 to 3.22 with the whole posture. The 3.37 above came from a new pitch and heading beside the published `Aw` and `Mw`.
+- The rule "a verdict changes if that number falls on the other side of its limit" gives one changed verdict, the planned score of the course within minutes. Its page has rested on other numbers since 24 December, and those stand. So [second-round.md](second-round.md) says both.
