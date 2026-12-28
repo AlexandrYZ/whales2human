@@ -1,7 +1,7 @@
 A  different whales, 0.5 to 3.1 h apart                          +0.23 (+0.20 to +0.25), 44857 pairs, 17192 trains, 566 weeks
 B  that less different whales 1 to 3 days apart                  +0.15 (+0.12 to +0.17), 44857 pairs, 17192 trains, 566 weeks
 C  A with size, crowd, noise, loudness and purity taken out      +0.14 (+0.12 to +0.17), 44857 pairs, 17192 trains, 566 weeks
-D  other stations within half an hour, any size                  +0.04 (+0.02 to +0.05), 72446 pairs, 29680 trains, 509 weeks
+D  other stations within half an hour, any size                  +0.04 (+0.02 to +0.05), 72446 pairs, 29680 trains, 627 weeks
    for comparison one deployment, 0.5 to 3.1 h apart, any size   +0.21 (+0.20 to +0.23), 283112 pairs, 42733 trains, 643 weeks
 A held | B held | C held | D held
 VERDICT: it holds here

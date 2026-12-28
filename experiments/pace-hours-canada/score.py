@@ -141,6 +141,15 @@ class Trains:
         return np.array([np.bincount(unit[i], w * z[i] * z[j], m), np.bincount(unit[i], w * (z[i] ** 2 + z[j] ** 2) / 2, m)])
 
 
+def across(T, lags):
+    """pairs of two places, each once with the earlier train first, so that it counts to that train's week (plan).
+    Two trains of the same hour keep the order of the table. Corrected after review: it was the order of the table for all"""
+    i, j = T.pairs(lags, elsewhere=True)
+    dt = T.h[j] - T.h[i]
+    k = (dt > 0) | ((dt == 0) & (i < j))
+    return i[k], j[k]
+
+
 def draws(m, reps, seed=0):
     r = np.random.default_rng(seed)
     return np.array([np.bincount(r.integers(m, size=m), minlength=m) for _ in range(reps)], float)
@@ -184,9 +193,9 @@ def score():
     u = U.usual(U.y)
     d = None
     if len(set(U.place)) > 1:        # D needs the trains without a clear spacing too
-        i, j = U.pairs((-0.5, 0.5), elsewhere=True)
-        if (i < j).any():
-            d = say("D  other stations within half an hour, any size", like(U, u, (i[i < j], j[i < j])))
+        p = across(U, (-0.5, 0.5))
+        if len(p[0]):
+            d = say("D  other stations within half an hour, any size", like(U, u, p))
         say("   for comparison one deployment, 0.5 to 3.1 h apart, any size", like(U, u, U.pairs(NEAR)))
     print("A", "held" if a[1] > 0 else "not confirmed", "| B", "held" if b[1] > 0 else "not confirmed", "| C", "held" if c[1] > 0 else "not confirmed",
           "| D", "none" if d is None else "held" if d[2] < 0.10 else "not confirmed")

@@ -17,7 +17,7 @@ Spacings below 7.0 ms only, as in the Gulf
   A                                                              +0.22 (+0.19 to +0.25), 35808 pairs, 15501 trains, 552 weeks
   B                                                              +0.14 (+0.12 to +0.17), 35808 pairs, 15501 trains, 552 weeks
 Other stations, any size, by hours apart
-  0 to 0.5 h                                                     +0.04 (+0.02 to +0.05), 72446 pairs, 29680 trains, 509 weeks
+  0 to 0.5 h                                                     +0.04 (+0.02 to +0.05), 72446 pairs, 29680 trains, 627 weeks
   0.5 to 3.1 h                                                   +0.03 (+0.02 to +0.04), 372448 pairs, 39386 trains, 651 weeks
   3.1 to 24 h                                                    +0.03 (+0.02 to +0.03), 2959073 pairs, 44263 trains, 694 weeks
   24 to 240 h                                                    +0.03 (+0.02 to +0.03), 28880417 pairs, 44398 trains, 696 weeks

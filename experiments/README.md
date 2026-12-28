@@ -65157,6 +65157,7 @@ OMP_NUM_THREADS=1 python3 returns.py
 OMP_NUM_THREADS=1 python3 classes.py
 OMP_NUM_THREADS=1 python3 limits.py > limits.txt      # how far the likeness of other whales can go by counts alone
 OMP_NUM_THREADS=1 python3 review.py
+OMP_NUM_THREADS=1 python3 order.py > order.txt      # D with the table reversed
 ```
 
 Expected: A +0.23 (+0.20 to +0.25), B +0.15, C +0.14, D +0.04, every line as in `score.txt`. From the sound (2.4 TB listed, about a day on a 100 Mbit line; numpy, scipy, numba, ffmpeg, curl), with the station presence lists of the detections collection in `pres/`:

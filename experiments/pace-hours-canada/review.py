@@ -1,7 +1,7 @@
 """Checks asked by @siriusfreak in review of #4020, all after the score. Run beside the table(s)."""
 import numpy as np
 
-from score import FAR, LATER, NEAR, Trains, draws, like, say
+from score import FAR, LATER, NEAR, Trains, across, draws, like, say
 
 T = Trains()
 z, bare = T.usual(T.y), T.usual(T.y, T.conditions())
@@ -32,9 +32,7 @@ U = Trains(sized=False)
 u = U.usual(U.y)
 print("Other stations, any size, by hours apart")
 for lo, hi in ((-0.5, 0.5), (0.5, 3.1), (3.1, 24), (24, 240)):
-    i, j = U.pairs((lo, hi), elsewhere=True)
-    k = i < j if lo < 0 else slice(None)
-    say(f"  {max(lo, 0)} to {hi} h", like(U, u, (i[k], j[k]), reps=1000))
+    say(f"  {max(lo, 0)} to {hi} h", like(U, u, across(U, (lo, hi)), reps=1000))
 print("Trains of one recording")
 R = np.array([r for r in __import__("csv").DictReader(__import__("gzip").open("clear-trains.csv.gz", "rt"))])
 ok = [r for r in R]

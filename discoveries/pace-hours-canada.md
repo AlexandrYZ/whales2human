@@ -53,6 +53,7 @@ Chosen after the score, none votes ([program](../experiments/pace-hours-canada/a
 ## What it does not show
 
 - No listening. Food, depth, weather under water, noise, seismic surveys or a group with a habit of its own would all give this.
+- **Corrected after review.** @DenisSergeevitch saw that D gave each pair the week of the train standing first in the table, not of the earlier one as the plan says, for 36,012 of the 72,446 pairs. Before: 509 weeks, 0.019 to 0.052. Now: 627 weeks, 0.022 to 0.049. The likeness stays 0.036 and D holds either way. No two trains of a pair share a file time, and [a check](../experiments/pace-hours-canada/order.py) gives the same with the table reversed ([output](../experiments/pace-hours-canada/order.txt)).
 - Trains at other stations are alike by +0.03 to +0.04 at every distance in time up to ten days: a slow level of the region, with little more within the same half hour. Distances between the stations were not looked up.
 - That the checks were chosen after the score cannot be shown from git: program and output of `after.py` were committed together with the score.
 - No identities. "Different" rests on size alone, one hydrophone gives no direction, and whales of one size are left out.
