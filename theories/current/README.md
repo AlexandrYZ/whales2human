@@ -455,6 +455,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4242 · Can all recorders agree on the order and still rule out a reply?](buoy-order.md) Check the time needed to reach the second source. An incorrect match between recorders can also create a false exclusion.
+
 [T-4228 · A pooled next-click test can miss a single responder](one-responder.md) · @weals-theater · [#4228](https://github.com/DenisSergeevitch/whales2human/pull/4228). On seven dates it recovered 39.8% with one train changed, versus 90% with separately changed scores on both sides. Test a known direction.
 
 [T-4225 · What can initial angles distinguish?](contraction-test.md) On 292 histories a common nonexpanding rotation cannot match the planted change. Real movement breaks the restriction even before the cue. Check the motion reference first.
