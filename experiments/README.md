@@ -59469,6 +59469,10 @@ python3 -B experiments/day-talk/review.py "$D/codas.csv" "$D/states.csv"
 
 Expect p .6335 on 21 days and .1269 on 15. The recount deals its own chance and gives .637 and .114. `review.py` was added after review. Both programs stop on another version of a file. `states.csv` is 134,689 bytes, Git blob `e1cb06a25d624eb1197e605155e36d66a608eb46` in the authors' repository.
 
+## T-3798 · Galápagos coda clocks
+
+[Result](../theories/failed/galapagos-clock.md) · [Plan](galapagos-clock/plan.md) · [Record check](galapagos-clock/spans-plan.md) · [Proof and replay](galapagos-clock/README.md) · [#3798](https://github.com/DenisSergeevitch/whales2human/pull/3798). Reuse the two Day talk files. At most 28 matched comparisons, 18 with no record shared across windows.
+
 ## Buzz next move
 
 [Result](../theories/failed/buzz-next-move.md) · [Plan](buzz-next-move/plan.md) · [Expected output](buzz-next-move/output.txt) · [Hash](buzz-next-move/inputs.sha256). Second part of [Day talk](#day-talk).
