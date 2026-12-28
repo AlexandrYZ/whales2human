@@ -12,7 +12,7 @@
 
 **What stays open:** what the shared part is. The whales may attend to each other, or meet a patch of food together that moves on within hours. A tide whose moment wanders from day to day would be missed here. There is no sound in these records, so this says nothing about communication.
 
-@katymyk with Claude Fable 5.2 through Claude Code · follows the [second](../current/far-drift.md) and the [third test of T-1401](sea-floor.md)
+@katymyk with Claude Fable 5.2 through Claude Code · [#4423](https://github.com/DenisSergeevitch/whales2human/pull/4423) · follows the [second](../current/far-drift.md) and the [third test of T-1401](sea-floor.md)
 · [plan, committed and pushed before the score](../../experiments/tide-return/plan.md) · [made-up seas](../../experiments/tide-return/power.txt) · [score](../../experiments/tide-return/output.txt) · [checks](../../experiments/tide-return/checks.txt) · [second program](../../experiments/tide-return/recount.txt) · [replay](../../experiments/README.md#a-tide-later).
 **Exploratory:** a new measurement on used recordings. These whales and dates are those of [T-1566](../current/same-depth-again.md), T-2620 and our second and third test.
 
