@@ -299,6 +299,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3571 · Removing shared audio changes the pooled sign of a two-back count forecast](older-coda/README.md) · [Plan](older-coda/plan.md) · [Output](older-coda/result.txt). With disjoint triples the pooled gain went from +0.0382 bits on 623 targets to −0.0565 on 283. Equal groups gained 0.0498 with surrogate rank 0.096.
 
 
+[T-3573 · The right and wrong coda earn the same score on two tags](opening-transfer/README.md) · [Plan](opening-transfer/plan.md) · [Output](opening-transfer/result.txt). Across 16 unclipped pairs, +0.281704 bits for both the adjusted opening and rotated links.
+
 [T-3573 · Removing center samples leaves much of a planted spectral prediction](coda-background/README.md) · [Plan](coda-background/plan.md) · [Output](coda-background/result.txt). In 271 triples, center-only power lost 0.053 bits on real targets. On a planted outcome the surrounding samples gained 0.434 bits versus 0.654 for the center.
 
 
@@ -35610,6 +35612,12 @@ equal-file diagnostics after the primary score.
 
 ## Fixed clock for wearer marks
 
+[T02 · Past issue decisions](../theories/failed/past-issue.md#replay-and-limits)
+· [Plan](issue-history/plan.md). With CSV pointing to the original S19A
+table and NumPy installed, run `python3 -I experiments/issue-history/run.py "$CSV"`
+and `python3 -I experiments/issue-history/check.py "$CSV"`. Expect 639 of
+686 cue windows resolved by four past decisions on 4,988 forecasts.
+
 [T02 / #2884 · One second without voice labels](delayed-roles/README.md)
 uses the same external files as #794 and [attachment windows](behaviour-labels/deployments.csv).
 The earlier [result and follow-up](../theories/failed/marked-grid.md#one-second-without-voice-labels)
@@ -62234,6 +62242,8 @@ Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDIC
 
 ## Known callers
 
+[T-4332 · One error can create a cue and hide a return](../theories/current/serial-credit.md) · [Plan](serial-credit/plan.md) · [Replay and independent check](serial-credit/README.md) · [Results](serial-credit/results.txt). Python 3.15, standard library and the existing MIT extract of common marmoset calls.
+
 [T-2627](../theories/current/known-callers.md) · [plan](known-callers/plan.md) · [program](known-callers/score.py), [output](known-callers/output.txt), [structure](known-callers/counts.txt), [made-up whales](known-callers/worlds.txt), [with fresh seeds](known-callers/worlds-fresh.txt) · [after the score](known-callers/posthoc.py), [output](known-callers/posthoc.txt) · [second count](known-callers/check.py), [output](known-callers/check.txt) · [recount in review](known-callers/review-check.py) and [planted wrong labels](known-callers/review-planted.py), [output of both](known-callers/review-check.txt) · [after the review](known-callers/after-review.py), [output](known-callers/after-review.txt). Standard library only, run with Python 3.14.3 on macOS. `$D` holds [S19A](../SOURCES.md#s19a-retagged-deployment) and [S01](../SOURCES.md#s01-dominica-dialogues) as for [T-2357](#whales-that-only-answer), and about 27 MB of new files:
 
 ```sh
@@ -64964,6 +64974,22 @@ python3 -I experiments/own-pace/after.py "$D/IPI_dataset.xlsx" "$D/photographs.x
 ```
 
 Under a minute each. Expect `main: score -0.070, p 0.7089, own share 0.00 (0.00 to 0.55)` and `VERDICT NO`. Without `--score` the first program prints the counts and the power, with `--rehearse` the same path on names dealt at random. Fixed seeds, no manual step.
+
+## Can tail photographs exclude a five-second clock error?
+
+[T-2858 follow-up](../theories/failed/photo-offsets.md) · [Plan and inputs](photo-offsets/plan.md).
+Use the original [S1645B workbook](../SOURCES.md#s1645b-dominica-sighting-records)
+as photo.xlsx and the nine original [S06 v2](../SOURCES.md#s06-depth-and-posture)
+prh10.mat files for 061a/b/c, 078a/b/c and 090a/b/c in S06.
+Set D to the parent folder outside the checkout. Python 3.12,
+NumPy 2.2.6 and SciPy 1.15.3.
+
+```sh
+python -I experiments/photo-offsets/test_method.py
+python -I experiments/photo-offsets/run.py "$D/photo.xlsx" "$D/S06"
+```
+
+Expect seven tests, `omit None pass 0 of 2` and `Decision retire`.
 
 ## Names and clocks for three tags
 
