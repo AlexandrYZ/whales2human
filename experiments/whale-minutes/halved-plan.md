@@ -7,32 +7,40 @@ Written on 28 December 2026 by @lemonleks with Claude Code (Claude Opus 5.6), be
 We cannot find the slow whales that were lost. **But we can ask of each fast one whether it would have been lost too, had it clicked half as fast.** Every click of the recordings is kept as a time and a direction. So for each track with 0.66 s or less from click to click ([program](halved.py)):
 
 1. Every second click is taken out of the list, with all that comes within 10 degrees of the whale's bearing until its next click, so also the echo off the surface. Once the even ones, once the odd ones. Clicks that nobody heard are counted as well, as in [found.py](found.py)
-2. The whales of the recording are looked for as before. Is one found of whose clicks half or more are the ones that were left? Is it good for questions of pace: 60 steady gaps, `uneven` from 0.5 to 10?
-3. `halved.csv` has a line for each such track: `found_at_half` and `paced_at_half`, in how many of the two halves it is, 0, 1 or 2
+2. The whales of the recording are looked for as before. Is one found of whose clicks half or more are the ones that were left? If several, the longest
+3. `halved.csv` has two lines for each such track, one for each half: found or not, and if found its usual gap, its steady gaps, `uneven` and `loud`, as the tables have them
 
-**Who compares fast and slow whales counts a fast one as half of this number.** Then both are as hard to find. A second pass with longer windows for the slow whales was tried first, on 43 whales kept for that. It found 77% of the halved ones in place of 49%, but only 45% in place of 38% good for questions of pace, and three to four times as many tracks that were not the whale. So we do not take it.
+**Who compares fast and slow whales counts each half that would pass as a slow whale as one half, with its own loudness.** Then both are as hard to find.
+
+A second pass with longer windows for the slow whales was tried first, on 43 whales kept for that. It found 77% of the halved ones in place of 49%, but only 45% in place of 38% good for questions of pace, and three to four times as many tracks that were not the whale. So we do not take it.
 
 ## First check: does the list do as the sound?
 
-In `found.py` every second click was silenced in the sound itself. We take the same 66 fast whales in the same mixes, at the same eight levels, and take the clicks out of the list. **At 10 to 18 dB together, share found in the list less share found in the sound,** 95% by drawing whales, and the same for those good for questions of pace.
+In `found.py` every second click was silenced in the sound itself. We take the same 66 fast whales in the same mixes, at the same eight levels, and take the clicks out of the list. **Counts as a slow whale:** found, 60 steady gaps or more, `uneven` from 0.5 to 10, `fit` 70 or more, 0.80 to 1.20 s from click to click. A whale that is not found with all its clicks counts nothing, although a half of it might have been found.
+
+**At 10 to 18 dB together, share in the list less share in the sound,** 95% by drawing whales, for "found" and for "counts as a slow whale":
 
 - Both ends within 10 points of nothing, for both: **the list does as the sound,** and the table is made
-- Otherwise it is not shown, and no table is published
+- Otherwise it is **not shown,** and no table is published
 
-Tried on 26 other whales: +3.8 points (−2.3 to +10.0) found, +1.2 (−3.8 to +7.3) good for questions of pace.
+The same by `loud` in three classes, without a vote. Tried on 26 other whales: +4.2 points (−1.2 to +10.0) found, +4.2 (0.0 to +9.2) counts as a slow whale. So the list may be a little too kind to them.
 
 ## Second check: the entrance of the Gulf of Maine
 
-There 76% of the large whales are fast among the faint ones (`loud` up to 18) and 20% among the loud ones (over 22) ([#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256)). Is that the whales or our program? Asked once of all tracks at the recorders `2022`, `2023` and `2024` that are good for questions of pace, whatever their size, because the spacing of the pulses is lost in faint slow whales as well.
+There 76% of the large whales are fast among the faint ones (`loud` up to 18) and 20% among the loud ones (over 22) ([#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256)). Is that the whales or our program? Asked once of the recorders `2022`, `2023` and `2024`, without days of other animals and with `fit` of 70 or more, whatever the size of the whale, because the spacing of the pulses is lost in faint slow whales as well.
 
-- Fast: 0.6 s or less, each counted as half of `paced_at_half`. Slow: 0.8 s or more. The share of fast ones among both
-- **Share among the faint ones less share among the loud ones,** 95% by drawing whole weeks
-- Lower end over nothing: **the faint ones are fast more often,** not only by our program. Both ends within 15 points of nothing: **the difference was our program.** Otherwise: **cannot be told**
+- Fast: 0.40 to 0.60 s. Each half of it that counts as a slow whale has the weight one half, in the class of its own loudness. Slow: 0.80 to 1.20 s and good for questions of pace, weight one
+- **The share of fast ones among the faint, less the share among the loud,** 95% by drawing whole weeks, those of each recorder among themselves
+- Two readings, each by itself. **The faint ones are still fast more often:** the lower end lies over nothing. **The difference that is left is small:** both ends lie within 15 points of nothing. Neither says why
+- Without a vote: the same as found, for whales with no other one within 20 degrees and for the others, how many tracks count in one half only, and how many halves change their class of loudness
 
 **We expect** that the share among the faint ones falls from some three in four to about half, and stays higher than among the loud ones.
 
 ## What it cannot do
 
 - Say how many whales there are. Both kinds are missed alike then, no more
-- Help where a whale is slower than 1.3 s or between 0.66 and 0.8
+- Help between 0.66 and 0.80 s or over 1.20
 - Put the size right. Whether the pulses can still be read with half of the clicks needs the sound
+- Say why the faint whales are fast. They may be farther away, or click more softly because they click fast
+
+*GPT-6.3 Astra attacked the first text (`d89e7291cb`) before anything was run: a half now counts with its own pace and loudness and not with those of the whole, the longest track is taken, weeks are drawn within each recorder, and the two readings stand apart.*
