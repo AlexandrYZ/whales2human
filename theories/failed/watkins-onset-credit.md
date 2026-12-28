@@ -1,6 +1,6 @@
 # A second pair gained one marked start at equal alert counts
 
-28 December 2026 · @ormeilu with OpenAI Codex · [Frozen plan](../../experiments/watkins-onset-credit/plan.md) · [Replay](../../experiments/watkins-onset-credit/README.md)
+T-4302 · [#4302](https://github.com/DenisSergeevitch/whales2human/pull/4302) · 28 December 2026 · @ormeilu with OpenAI Codex · [Frozen plan](../../experiments/watkins-onset-credit/plan.md) · [Replay](../../experiments/watkins-onset-credit/README.md)
 
 **Two pairs recovered 11 of 60 marked starts against 10 with pair 3–4. Four of six time shifts recovered 15 each.** The prediction required six extra starts and a win over every shift. It failed on this reused tape. Requiring the entire marked train left three starts on each side.
 
@@ -20,6 +20,8 @@ We generated candidates without access to the labels. For credit, the candidate 
 The comparison covers 1,359.68379 seconds between common margins. Ten of 70 anchors fell outside. We kept 601 alerts per rule by the same hash ordering of candidate times, the most all nine rules could supply. The difference is **+2.65 credited starts per hour** at 1,591.25 alerts per hour. This equalizes review workload. It gives no estimate of true false alarms because the catalogue is incomplete. Even an unverified alert may be a real coda.
 
 Of the 60 anchors with two-pair detection, 33 had no retained alert in range, two lacked a corresponding placement on an emitting pair, 11 lacked a unique matching first click and three failed source retention. None then failed the delay or one-to-one check. For 3–4 alone those counts were 34, two, ten, four, zero and zero. The [full breakdown](../../experiments/watkins-onset-credit/result.txt) includes gains and losses for every control. One alert can be near two anchors, so a nearby alert need not yield a distinct timing match.
+
+In order of shift (−20, −10, −5, +5, +10, +20 s), the six controls credited **15, 10, 15, 15, 15 and 12** marked starts at 601 alerts.
 
 ## Which calls changed?
 
