@@ -3,7 +3,7 @@
     python3 raven_detector.py SOUND.wav --min-frequency 1400 --max-frequency 4000 --min-duration 0.008125 --max-duration 0.0325 \\
         --min-separation 0.0325 --window 512 --step 26 --block 2 --hop 0.496 > selections.txt
 
-The names are those of Raven's dialogs, times in seconds, window and step in samples. The output is a selection table that Raven opens. Needs numpy and scipy. How it was checked: README.md
+The names are those of Raven's dialogs, times in seconds, window and step in samples. The output is a table in Raven's format. Needs numpy and scipy. What the numbers mean and how it was checked: README.md
 """
 
 import argparse
@@ -18,7 +18,7 @@ def settings(rate, min_frequency, max_frequency, min_duration, max_duration, min
     """The numbers of the dialogs in windows and bins. The lowest bin is rounded down and the highest up, times go to the nearest number of steps"""
 
     if not 0 <= min_frequency < max_frequency <= rate / 2:
-        raise ValueError(f"The frequencies must rise and end at half the sampling rate, {rate / 2:g} Hz")
+        raise ValueError(f"The lowest frequency must be under the highest, and that at most half the sampling rate, {rate / 2:g} Hz")
     if window < 2 or window & (window - 1) or not 1 <= step <= window:
         raise ValueError("The window must be a power of 2, and the step from 1 to the window")
 
@@ -34,12 +34,18 @@ def settings(rate, min_frequency, max_frequency, min_duration, max_duration, min
     return k
 
 
+def runs(yes):
+    """First and one past the last of each stretch of True"""
+    edge = np.flatnonzero(np.diff(np.concatenate([[False], *yes, [False]])))
+    return edge[::2], edge[1::2]
+
+
 class Detector:
     """Takes the sound in pieces of any length: push(), push() ... end()"""
 
     def __init__(self, k):
         self.k, self.shape = k, signal.windows.hann(k["window"], sym=False).astype(np.float32)
-        self.sound, self.power, self.first, self.over, self.blocks = np.empty(0, np.float32), np.empty(0), 0, [], 0
+        self.sound, self.power, self.first, self.over, self.silent, self.blocks = np.empty(0, np.float32), np.empty(0), 0, [], [], 0
 
     def push(self, sound):
         """Power of the band in every frame. Single precision, as in Raven"""
@@ -60,26 +66,28 @@ class Detector:
         k, b = self.k, self.blocks * self.k["block"]
         window, block = (self.power[a - self.first :][: k["block"]] for a in (b // k["hop"] * k["hop"], b))
         self.over.append(block >= np.percentile(window, k["percentile"]) * 10 ** (k["snr"] / 10))
+        self.silent.append(block == 0)
         self.blocks += 1
         keep = self.blocks * k["block"] // k["hop"] * k["hop"]
         self.power, self.first = self.power[keep - self.first :].copy(), keep
 
     def end(self):
-        """Begin, end and occupancy of each selection, in seconds. Frames over the line are joined over gaps that are too short, then kept if the whole is neither too short nor too long and filled enough"""
+        """Begin, end and occupancy of each selection, in seconds. Frames over the line are joined over gaps that are too short, then kept if the whole is neither too short nor too long and filled enough. In silence every frame counts as over the line, so a selection that is nothing but silence is dropped"""
         k = self.k
         if not self.blocks:
             return np.empty((0, 3))  # shorter than a noise block: no result, says the manual
         if self.blocks * k["block"] < self.first + len(self.power):
             self.line()
-        edge = np.flatnonzero(np.diff(np.concatenate([[False], *self.over, [False]])))
-        a, z = edge[::2], edge[1::2]
+        a, z = runs(self.over)
         if not len(a):
             return np.empty((0, 3))
         cut = np.flatnonzero(a[1:] - z[:-1] >= k["gap"])
         first, last = np.r_[0, cut + 1], np.r_[cut, len(a) - 1]
         start, length = a[first], z[last] - a[first]
         filled = np.add.reduceat(z - a, first) / length
-        ok = (length >= k["shortest"]) & (length <= k["longest"]) & (filled >= k["filled"])
+        quiet, sound = runs(self.silent)
+        silent = np.r_[0, sound][np.searchsorted(quiet, start, "right")] >= start + length
+        ok = (length >= k["shortest"]) & (length <= k["longest"]) & (filled >= k["filled"]) & ~silent
         begin = (start[ok] * k["step"] + (k["window"] - 1) / 2) / k["rate"]
         return np.c_[begin, begin + length[ok] * k["step"] / k["rate"], filled[ok]]
 
@@ -134,10 +142,20 @@ def main():
             d = Detector(settings(w.getframerate(), **o))
         for x in pieces(path, channel):
             d.push(x)
-    except (ValueError, wave.Error, OSError) as error:
+    except wave.Error as error:
+        return f"{path}: {error}. It must be a WAV file with whole numbers of 8 to 32 bits, no floating point"
+    except (ValueError, OSError) as error:
         return f"{path}: {error}"
+    found, k, seconds = d.end(), d.k, o["step"] / d.k["rate"]
+    print(
+        f"{len(found)} selections of {k['shortest'] * seconds:.4g} to {k['longest'] * seconds:.4g} s ({k['shortest']} to {k['longest']} steps) between {k['low'] * k['rate'] / k['window']:g} and {k['high'] * k['rate'] / k['window']:g} Hz, "
+        f"{o['snr']:g} dB over the noise in {o['occupancy']:g}% of the steps. Noise from {k['block'] * seconds:.4g} s ({k['block']} steps), every {k['hop'] * seconds:.4g} s ({k['hop']} steps)."
+        + ("" if d.blocks else " The sound is shorter than one noise block, so nothing can be found.")
+        + (f" {silent * seconds:.4g} s are silence, all zeros: do not trust selections beside them." if (silent := sum(int(x.sum()) for x in d.silent)) else ""),
+        file=sys.stderr,
+    )
     print("Selection\tView\tChannel\tBegin Time (s)\tEnd Time (s)\tLow Freq (Hz)\tHigh Freq (Hz)\tOccupancy")
-    for i, (a, z, filled) in enumerate(d.end(), 1):
+    for i, (a, z, filled) in enumerate(found, 1):
         print(f"{i}\tSpectrogram 1\t{channel}\t{a:.9f}\t{z:.9f}\t{o['min_frequency']:.3f}\t{o['max_frequency']:.3f}\t{filled:.4f}")
 
 

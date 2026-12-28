@@ -1,7 +1,7 @@
 """The detector against selection tables that two other groups made with Raven Pro and published
 
     python3 check.py            clicks of sperm whales, the first 20 minutes of 16 days, and calls of blue whales, 1 GB of sound
-    python3 check.py 1          one day of each set of settings, 0.3 GB, about a minute
+    python3 check.py 1          one day of each set of settings, 0.3 GB, about two minutes
 
 Sound: MBARI, Pacific Ocean Sound Recordings, CC BY 4.0. Tables: Oestreich and others 2024 (github.com/woestreich/cachalot_seasonal, MIT, Raven Pro 1.6.3)
 and MBARI's notebook on blue whale A calls (github.com/mbari-org/pacific-sound-notebooks), with the settings of Perillo 2021, Figure 3 (Raven Pro 1.5.0).
