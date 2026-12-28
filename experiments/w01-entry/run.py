@@ -202,6 +202,9 @@ def compare(cases, label, delay=0, control=False, detail=False):
 
 def clean(cases):
     pairs = Path(__file__).resolve().parents[2] / "tools/coda-pairs.csv"
+    if hashlib.sha256(pairs.read_bytes()).hexdigest() != (
+            "61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b"):
+        raise ValueError("Check the T-3074 list against the study revision")
     with pairs.open() as f:
         linked = {int(r[key]) for r in csv.DictReader(f) if r["table"] == "S19A"
                   for key in ("line", "other_line")}
@@ -223,4 +226,23 @@ if __name__ == "__main__":
     for tag in sorted({c.tag for c in cases}):
         compare([c for c in cases if c.tag != tag], "without "+tag)
     compare(select(path, (52, 129)), "without 52 and 129")
-    compare(list(clean(cases)), "stress")
+    strict = list(clean(cases))
+    compare(strict, "stress")
+
+    # Post-score diagnostics. Never use row length or duration to issue a warning.
+    groups = read(path, (), Counter())
+    keys = {b.line: key for key, group in groups.items() for b in group}
+    print("bouts", len({keys[c.a.line] for c in cases}),
+          "A marks", sum(len(c.a.marks) for c in cases),
+          "decision marks", sum(len(c.ticks) for c in cases))
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = dict(enumerate(csv.DictReader(stream), 2))
+    incomplete = set()
+    for c in cases:
+        for b in (c.a, c.prior, c.last, c.target):
+            if len(b.marks) < D(rows[b.line]["nClicks"]):
+                incomplete.add(c.a.line)
+                print("incomplete", b.line, len(b.marks), rows[b.line]["nClicks"])
+        print("A", c.a.line, "seconds to B from nine", c.target.start-c.ticks[0],
+              "from last available", c.target.start-c.ticks[-1], "stress", c in strict)
+    compare([c for c in cases if c.a.line not in incomplete], "complete rows only")
