@@ -120,7 +120,7 @@ def system(pairs, pressure, proposal, error=obs.TOL):
         elif j >= 0:
             h = q + g
             m = C * h + EPS
-            assert rem + 2 * V * (V * q + rem) / (C - V) + h * h <= EPS and m > V * q
+            assert rem + 2 * V * (V * q + rem) / (C - V) + h * h < EPS and m > V * q
             cross = np.outer(d, u) + np.outer(u, d)
             terms[f"p{j}"] = (square(x + h * w - d) + (m / C) * cross, m**2 + (V * q) ** 2)
         else:
