@@ -3700,6 +3700,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#385](https://github.com/DenisSergeevitch/whales2human/pull/385). No discovery changed. [T-385](theories/failed/buzz-arrival.md) found short leads incompatible with estimated travel on two reused pairs. The delayed warning lost on both.*
 
+2026-12-28 · @ormeilu · [#4311](https://github.com/DenisSergeevitch/whales2human/pull/4311) · No discovery changed. [T-385 · Full buzz timing](experiments/buzz-receipt/README.md) rules out nine warning times under the stated assumptions, but no delayed ending. Neither reused pair establishes reception.
+
 *Reviewed 2026-12-21 in [#396](https://github.com/DenisSergeevitch/whales2human/pull/396). No discovery changed. [T-396](theories/current/buzz-five.md) lacked enough short buzzes on both dates.*
 
 *Reviewed 2026-12-20 in [PR #400](https://github.com/DenisSergeevitch/whales2human/pull/400). No discovery changed. [The later warnings](theories/failed/gulf-turn.md) concern just two dives by one recipient and the shared forecast still loses to its own history.*

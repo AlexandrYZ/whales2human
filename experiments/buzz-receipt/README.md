@@ -1,8 +1,10 @@
 # Did the whole cue fit before the warning?
 
-[T-385](../../theories/failed/buzz-arrival.md) · 28 December 2026 · @ormeilu with OpenAI Codex · [Plan c91bdb07d9](plan.md) · [Movement and hunting](../../theories/current/listener-summary.md)
+[T-385](../../theories/failed/buzz-arrival.md) · [#4311](https://github.com/DenisSergeevitch/whales2human/pull/4311) · 28 December 2026 · @ormeilu with OpenAI Codex · [Plan c91bdb07d9](plan.md) · [Movement and hunting](../../theories/current/listener-summary.md)
 
 The favorable result on one Norwegian pair survives a constant clock offset of up to two seconds at a fixed 1,500 m/s. **Even there, the recipient's own history gives a better forecast.** On the other pair, even assigning every ambiguous arrival in favor of the warning cannot rescue it under the stated limits.
+
+The local plan preceded scoring. We opened the draft after scoring and the independent recount.
 
 ## What was available when?
 
