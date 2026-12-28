@@ -1303,6 +1303,8 @@ Expect `PASS (GO)` in **Atlantic** (`129/154 = 83.8%`, `14` wks, `2` deps, decoy
 
 [T-3816 · Switching and recorded steps](../theories/current/lag-parity.md) · [Plan](lag-parity/plan.md) · [Replay](lag-parity/README.md). Count steps over intervening positions and test sensitivity to which marks correspond.
 
+[T-3816 · Reversing past delays](lag-runs/README.md) · [Plan](lag-runs/plan.md) · [Result](../theories/failed/lag-runs.md). Keep targets fixed and reverse delay order within runs of one recorded role.
+
 [T-3332 · Can spacing supply a missing arrival time?](../theories/current/hidden-arrival.md) · [Replay](hidden-arrival/README.md). Two series back beats nearest pulse spacing in both directions. Timing alone cannot assign a caller.
 
 [T-3790 · Missing rows under alternation](alternation-cost/README.md) · [Plan](alternation-cost/plan.md) · [Finding](../theories/current/alternation-cost.md). On linked Dominica recordings test one or two delay paths, omissions and misaligned starts. Check [within-series tolerances](alternation-cost/pulses-plan.md) and replay the forecast using matched clicks.
