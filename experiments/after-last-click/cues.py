@@ -50,10 +50,12 @@ def norway(data, calm=False, top=TOP):
     return pd.DataFrame(out, columns=["block", "m", *NAMES])
 
 
-def shares(k):
-    v = k[NAMES].to_numpy(float).sum(0) / k.m.sum()
-    ears, eyes, both = v.reshape(3, -1)
-    return np.concatenate([ears, eyes, ears * eyes, both, both - ears * eyes])
+def shares(k, each=False):
+    """Of all rows together, or of each row"""
+    k = k if each else k[["m", *NAMES]].sum().to_frame().T
+    ears, eyes, both = (k[NAMES].to_numpy(float) / k[["m"]].to_numpy(float)).reshape(len(k), 3, -1).transpose(1, 0, 2)
+    v = np.concatenate([ears, eyes, ears * eyes, both, both - ears * eyes], 1)
+    return v if each else v[0]
 
 
 def show(name, k):

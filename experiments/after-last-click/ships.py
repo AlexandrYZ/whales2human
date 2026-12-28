@@ -47,9 +47,10 @@ def check(folder):
 
 def show(name, k, unit):
     """Share of the sightings that are joined with a record of the hydrophones. Whole ships drawn anew"""
-    f, rng, by = lambda x: (x.linked == "yes").mean(), np.random.default_rng(1), [x for _, x in k.groupby(unit)]
-    low, high = np.percentile([f(pd.concat([by[i] for i in rng.integers(len(by), size=len(by))])) for _ in range(5000)], [2.5, 97.5])
-    print(f"   {name:<86}{(k.linked == 'yes').sum():3d} of {len(k):3d} = {100 * f(k):3.0f}% ({100 * low:.0f} to {100 * high:.0f}), {len(by)} {'ships' if unit == 'hull' else 'ships in surveys'}")
+    by = k.assign(yes=k.linked == "yes").groupby(unit).yes.agg(["sum", "size"]).to_numpy(float)
+    s = np.random.default_rng(1).multinomial(len(by), np.full(len(by), 1 / len(by)), size=100_000) @ by
+    low, high = np.percentile(s[:, 0] / s[:, 1], [2.5, 97.5])
+    print(f"   {name:<86}{(k.linked == 'yes').sum():3d} of {len(k):3d} = {100 * (k.linked == 'yes').mean():3.0f}% ({100 * low:.0f} to {100 * high:.0f}), {len(by)} {'ships' if unit == 'hull' else 'ships in surveys'}")
     return low, high
 
 

@@ -88,10 +88,11 @@ def blocks(place):
 
 # ---- many tags
 
-def draws(k, count, times=2000, seed=1):
-    """`count` of the rows of whole blocks drawn anew"""
-    rng, by = np.random.default_rng(seed), [x for _, x in k.groupby("block")]
-    return np.array([count(pd.concat([by[i] for i in rng.integers(len(by), size=len(by))])) for _ in range(times)]), len(by)
+def draws(k, count, times=100_000, seed=1):
+    """`count` of whole blocks drawn anew. It asks for sums of columns alone, so a draw is a sum of blocks. With 2,000 draws the lower end for the Gulf jumped between 1 and 4% (@YevgeniyMovsesov)"""
+    g = k.groupby("block").sum(numeric_only=True)
+    s = np.random.default_rng(seed).multinomial(len(g), np.full(len(g), 1 / len(g)), size=times) @ g.to_numpy(float)
+    return count(pd.DataFrame(s, columns=g.columns), each=True), len(g)
 
 
 def line(name, k, count):
@@ -103,7 +104,13 @@ def line(name, k, count):
 
 
 def ratio(first, names):
-    return lambda k: k[names].to_numpy(float).sum(0) / (k[first].sum() or np.nan)
+    """Of all rows together, or of each row"""
+    def f(k, each=False):
+        k = k if each else k[[first, *names]].sum().to_frame().T
+        v = k[names].to_numpy(float) / k[[first]].replace(0, np.nan).to_numpy(float)
+        return v if each else v[0]
+
+    return f
 
 
 def head(name, waits):

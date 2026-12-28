@@ -26,6 +26,8 @@ The program gives back the answer of a made-up whale ([output](cues-made.txt)).
 
 **The forecast holds.** Both miss less than the product at 10, 20 and 30 minutes in both seas. The reviewing agent counted again with a program of its own: 0 of 46,025 moments off Dominica and 4 of 35,214 marks off Norway are missed by both in 30 minutes, 150 and 156 in 20. Our 0.0% for Norway is rounded.
 
+**Counted a third time,** by [@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/4435#pullrequestreview-6529696110) with programs written from the two plans alone: 0 of 46,056 moments off Dominica and 4 of 35,211 marks off Norway. The recount found two rules for Norway that our program has and the plan does not say: dives without listed clicks are looked for on the 118 tags of the list that has them, not on the others, and a moment counts only after an hour of depth marks. The ranges were drawn again after it, 100,000 times instead of 2,000.
+
 Looks that we had not planned are in [cues-after.txt](cues-after.txt) and [gulf.txt](gulf.txt): the bare numbers, the count with the dives without listed clicks put back, eyes and ears that notice little, and the one depth record from the Gulf. In the first version of the poor ears a minute could hold a click that came after the watch. The reviewer found it, and it moved one number by 0.01 points.
 
 ### Poor eyes

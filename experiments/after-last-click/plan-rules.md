@@ -74,9 +74,9 @@ The program was run on made-up whales whose answer is known ([output](rules-made
 
 ## After the count
 
-*Counted once, on 28 December 2026 at 06:27:22 UTC, from commit `ad62b08701` ([output](rules.txt)). The text above is as it was then.*
+*Counted once, on 28 December 2026 at 06:27:22 UTC, from commit `ad62b08701` ([output](rules.txt)). The text above is as it was then. The ranges below were drawn again on the same day, 100,000 times instead of 2,000: with so few blocks the lower end for the Gulf jumped between 1 and 4%, as the [recount of @YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/4435#pullrequestreview-6529696110) found.*
 
-- **A watch of 30 minutes** hears nothing of a whale that is there at 14% (4 to 20) of the moments in the Gulf of Mexico, 13% (9 to 16) in the three places with groups of females, 5% (0 to 13) for males off Norway. After 60 minutes 11, 8 and 3%
+- **A watch of 30 minutes** hears nothing of a whale that is there at 14% (2 to 20) of the moments in the Gulf of Mexico, 13% (9 to 16) in the three places with groups of females, 5% (0 to 13) for males off Norway. After 60 minutes 11, 8 and 3%
 - **The forecast: cannot tell.** 30 minutes cover 81% (67 to 100) of the time above 15 m of undisturbed males off Norway, 18 tags
 - **The seven whales of Fais and others:** 9.8% at 43 minutes, they gave 8%
 

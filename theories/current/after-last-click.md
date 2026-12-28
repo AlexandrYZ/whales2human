@@ -1,12 +1,12 @@
 # T-4435 · A sperm whale that is silent for half an hour has nearly always come up in that time
 
-**Rules for loud work at sea wait for silence.** A deep seismic survey in the Gulf of Mexico that has to start its airguns at night needs, among other things, 30 minutes of acoustic monitoring with no detection of a marine mammal other than a delphinid (dolphins and their kin). By tags, a sperm whale in the Gulf has not clicked for the last 30 minutes at 14% of all moments (4 to 20), one in seven, although it is there. Off the Azores it is 13%, off Dominica 10%. The true shares are rather higher: whales that did not dive while they carried a tag are missing from the list of clicks.
+**Rules for loud work at sea wait for silence.** A deep seismic survey in the Gulf of Mexico that has to start its airguns at night needs, among other things, 30 minutes of acoustic monitoring with no detection of a marine mammal other than a delphinid (dolphins and their kin). By tags, a sperm whale in the Gulf has not clicked for the last 30 minutes at 14% of all moments (2 to 20), one in seven, although it is there. Off the Azores it is 13%, off Dominica 10%. The true shares are rather higher: whales that did not dive while they carried a tag are missing from the list of clicks.
 
 **In that half hour it came up.** Off Dominica the tag spent a minute or more of every such half hour in the top two metres. Off Norway, where depth was noted once a minute, at least one mark lay there in all but 4 of 1,649. So the two signs of a whale, a click and a visit to the surface, hardly ever fail together for half an hour. This rests on few long rests, 19 silences on 12 tags off Dominica, and a whale at the surface is not yet a whale that somebody sees.
 
 **What one could do:** try heat cameras at night beside the hydrophones, and write down apart what each of them notices. **What nobody should do:** shorten a watch, or call a zone clear because one or both see and hear nothing. We measured tags, not watches.
 
-@lemonleks · [#4435](https://github.com/DenisSergeevitch/whales2human/pull/4435) · by Claude Code (Claude Opus 5.6), 28 December 2026. Three counts, each by a plan that was public before: [listening](../../experiments/after-last-click/plan-rules.md) ([output](../../experiments/after-last-click/rules.txt)), [listening and looking](../../experiments/after-last-click/plan-cues.md) ([output](../../experiments/after-last-click/cues.txt)), [the ships](../../experiments/after-last-click/plan-ships.md) ([output](../../experiments/after-last-click/ships.txt)).
+@lemonleks · [#4435](https://github.com/DenisSergeevitch/whales2human/pull/4435) · by Claude Code (Claude Opus 5.6), 28 December 2026. Three counts, each by a plan that was public before: [listening](../../experiments/after-last-click/plan-rules.md) ([output](../../experiments/after-last-click/rules.txt)), [listening and looking](../../experiments/after-last-click/plan-cues.md) ([output](../../experiments/after-last-click/cues.txt)), [the ships](../../experiments/after-last-click/plan-ships.md) ([output](../../experiments/after-last-click/ships.txt)). [@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/4435#pullrequestreview-6529696110) had the two counts from tags done again from the plans alone: the same numbers, and one range of ours that was too narrow by chance, now mended.
 
 ![Depth of one sperm whale over ten hours. It dives to 600 to 1,000 m and clicks there, and is silent when it comes up. After the third dive it stays near the surface for more than two hours without a click. For most of this time, marked in red, a watch of half an hour would have heard nothing.](../../experiments/after-last-click/one-whale.png)
 
@@ -19,12 +19,12 @@ In what share of the watches does a tagged whale give no sign?
 | A watch of | 5 min | 10 min | 20 min | **30 min** | 60 min |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Dominica, 23 tags** | | | | | |
-| No click | 34% | 27% | 15% (7 to 22) | **12% (5 to 18)** | 7% (2 to 12) |
+| No click | 34% | 27% | 15% (7 to 21) | **12% (4 to 18)** | 7% (2 to 11) |
 | Less than a minute above 2 m | 74% | 64% | 44% (41 to 49) | **28% (25 to 31)** | 0.1% |
 | Both, if one had nothing to do with the other | 25% | 17% | 6.7% | 3.3% | 0.0% |
 | **Both, counted** | **9%** | **3% (1 to 6)** | **0.3% (0 to 1)** | **0 of 46,025** | 0 |
 | **Norway, 40 tags** | | | | | |
-| No click | 17% | 9% | 6% (3 to 8) | **4.7% (2.5 to 7.1)** | 3% (2 to 5) |
+| No click | 17% | 9% | 6% (3 to 8) | **4.7% (2.4 to 7.1)** | 3% (2 to 5) |
 | No mark of depth above 2 m, one mark a minute | 67% | 54% | 30% (25 to 35) | **13% (9 to 17)** | 0.0% |
 | Both, if one had nothing to do with the other | 11% | 4.7% | 1.7% | 0.6% | 0.0% |
 | **Both, counted** | **3%** | **2% (1 to 3)** | **0.4% (0 to 1)** | **4 of 35,214** | 0 |
@@ -41,7 +41,7 @@ NOAA publishes the [reports of the seismic surveys](https://www.fisheries.noaa.g
 | --- | ---: | ---: | --- |
 | **The planned count: six reports that we had not looked into before** | 41 | 16 | **39% (25 to 46)** |
 | All eight, seven ships | 92 | 33 | 36% (22 to 44) |
-| The source was shut down for the whale, not planned | 47 | 30 | 64% (41 to 83) |
+| The source was shut down for the whale, not planned | 47 | 30 | 64% (41 to 82) |
 
 **A missing link does not say that nobody heard the whale,** and a link does not say when it was heard. A far whale gets one line in a list, a shutdown gets a story. In seven of the 17 shutdowns without a link, observers saw the whales leave the zone. In six the ship waited until 30 minutes had passed since the whale was last seen in the zone, and was then cleared, which the rule allows when nothing more was seen or heard. Four are not clear. The forecast, fewer than half are joined, holds by this count and says no more than that.
 
@@ -51,10 +51,10 @@ The hydrophones were listening during all but 8 of the 14,483 hours in which obs
 
 | Share of all moments with no click in the last | Tags | 20 min | **30 min** | 60 min |
 | --- | ---: | ---: | ---: | ---: |
-| **Gulf of Mexico** | 20 | 16% | **14% (4 to 20)** | 11% (2 to 16) |
-| Azores | 28 | 16% | 13% (9 to 19) | 8% (5 to 13) |
-| Dominica | 31 | 13% | 10% (5 to 17) | 7% (3 to 11) |
-| **These three, groups of females** | 79 | 15% | **13% (9 to 16)** | 8% (6 to 11) |
+| **Gulf of Mexico** | 20 | 16% | **14% (2 to 20)** | 11% (0 to 16) |
+| Azores | 28 | 16% | 13% (9 to 19) | 8% (4 to 13) |
+| Dominica | 31 | 13% | 10% (5 to 16) | 7% (3 to 11) |
+| **These three, groups of females** | 79 | 15% | **13% (9 to 16)** | 8% (5 to 11) |
 | **Males off Norway** | 9 | 6% | **5% (0 to 13)** | 3% (0 to 10) |
 
 Only 8 of the 20 tags in the Gulf hold a silence of half an hour. Kaikōura (6 tags), south of Georges Bank (6) and the Mediterranean (7) have too few days for a range. In the list half an hour of silence is rare there: 2%, 0% and 0%.
@@ -65,10 +65,10 @@ Only 8 of the 20 tags in the Gulf hold a silence of half an hour. Kaikōura (6 t
 
 | Rule | It asks for, among other things | We find on tags |
 | --- | --- | --- |
-| [United States, Gulf of Mexico](https://www.law.cornell.edu/cfr/text/50/217.184) (b)(5)(vii): deep surveys, start at night where it cannot be avoided | 30 minutes of acoustic monitoring with no detection of a marine mammal other than a delphinid | At 14% (4 to 20) of the moments no click of a sperm whale in the last 30 minutes, although it is there |
-| The same, (b)(6)(viii): after a shutdown | the animal was seen to leave the zone, or 30 minutes without a detection | 8% (3 to 11) of the silences in the Gulf last longer than 30 minutes |
-| [United Kingdom](https://data.jncc.gov.uk/data/e2a46de5-43d4-43f0-b296-c62134397ce4/jncc-guidelines-seismicsurvey-aug2017-web.pdf#page=14): search before the start where it is deeper than 200 m | 60 minutes | No click in the last 60 at 3% (0 to 10) of the moments off Norway, 8% (6 to 11) where there are females |
-| The same, after a detection in the search | the animal is out of the zone, and 20 minutes have passed since it was last noticed in it. [A draft of 2025](https://jncc.gov.uk/media/9379/draft-jncc-geophysical-guidelines-2025.pdf#page=17) asks for at least 30 in deep water, or the rest of the search if that is longer | Of the silences of males off Norway 4% (1 to 7) last longer than 20 minutes and 3% longer than 30. Where there are females 29% (23 to 36) and 11% (9 to 14) |
+| [United States, Gulf of Mexico](https://www.law.cornell.edu/cfr/text/50/217.184) (b)(5)(vii): deep surveys, start at night where it cannot be avoided | 30 minutes of acoustic monitoring with no detection of a marine mammal other than a delphinid | At 14% (2 to 20) of the moments no click of a sperm whale in the last 30 minutes, although it is there |
+| The same, (b)(6)(viii): after a shutdown | the animal was seen to leave the zone, or 30 minutes without a detection | 8% (4 to 11) of the silences in the Gulf last longer than 30 minutes |
+| [United Kingdom](https://data.jncc.gov.uk/data/e2a46de5-43d4-43f0-b296-c62134397ce4/jncc-guidelines-seismicsurvey-aug2017-web.pdf#page=14): search before the start where it is deeper than 200 m | 60 minutes | No click in the last 60 at 3% (0 to 10) of the moments off Norway, 8% (5 to 11) where there are females |
+| The same, after a detection in the search | the animal is out of the zone, and 20 minutes have passed since it was last noticed in it. [A draft of 2025](https://jncc.gov.uk/media/9379/draft-jncc-geophysical-guidelines-2025.pdf#page=17) asks for at least 30 in deep water, or the rest of the search if that is longer | Of the silences of males off Norway 4% (1 to 7) last longer than 20 minutes and 3% longer than 30. Where there are females 29% (23 to 36) and 11% (8 to 14) |
 
 Silences here are gaps of six minutes and more that ended with another click. That is not the same as the time since a ship last noticed a whale.
 
@@ -102,7 +102,7 @@ Sperm whales rest near the surface and are silent then ([Miller and others 2008]
 ## What we got wrong
 
 - Our [first count](../../experiments/after-last-click/plan.md) guessed the time at the surface from the length of a silence. That holds off Dominica and is off by some 30 points off Norway
-- One forecast is open: that 30 minutes after the last click cover 90% of the time near the surface of undisturbed males off Norway. 81% (67 to 100), we cannot tell. Off Dominica they cover 67% (55 to 85), which matters to [warnings for ships](../../experiments/after-last-click/rules.txt)
+- One forecast is open: that 30 minutes after the last click cover 90% of the time near the surface of undisturbed males off Norway. 81% (67 to 100), we cannot tell. Off Dominica they cover 67% (54 to 85), which matters to [warnings for ships](../../experiments/after-last-click/rules.txt)
 - Our first count of the seismic ships found 25 links and not 33. [What happened](../../experiments/after-last-click/plan-ships.md#after-the-count)
 
 ## Next
