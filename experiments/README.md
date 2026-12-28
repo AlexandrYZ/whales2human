@@ -63187,6 +63187,19 @@ python3 -I $E/after_score.py
 
 Expect `all checks: PASS` and `nothing planted: CONFIRMED 0, REFUTED 20, INCONCLUSIVE 0` in the design run, `+3.500 m (95% -1.030 to +7.336)` and `Verdict by the frozen rule: REFUTED` in the score, and `167 of 167 numbers agree with results.json` with `PASS` from the second count. Fixed seeds, so all outputs repeat. The design run takes about two minutes, the others under half a minute each. In `results.json` the readings without a vote are the first item of the list `sensitivity`.
 
+### T-3629 · S429C within-whale acoustic-segment click count vs. deepest listed click depth
+
+[Result](../theories/failed/s429c-dive-click-count-vs-max-depth.md) · [plan](s429c-dive-click-count-vs-max-depth/plan.md) · [scorer](s429c-dive-click-count-vs-max-depth/score.py) · [independent stdlib check](s429c-dive-click-count-vs-max-depth/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-dive-click-count-vs-max-depth/score.py --self-test
+python3 -I experiments/s429c-dive-click-count-vs-max-depth/score.py --data-dir "$D" --json-out "$D/t3629.json"
+python3 -I experiments/s429c-dive-click-count-vs-max-depth/check.py --data-dir "$D" --score-json "$D/t3629.json"
+python3 -I experiments/s429c-dive-click-count-vs-max-depth/posthoc_buzz_count.py --data-dir "$D"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0716`, `p = 0.1620`; `G1` `-0.0319`, `p = 0.6696`), and `CHECK_PASS max_diff=5.265e-13`.
+
 ### T-3619 · S429C mid-dive `5–20 s` silent-gap depth vs. dive mean click depth
 
 [Result](../theories/failed/s429c-buzz-gap-depth-vs-search-depth.md) · [plan](s429c-buzz-gap-depth-vs-search-depth/plan.md) · [scorer](s429c-buzz-gap-depth-vs-search-depth/score.py) · [independent stdlib check](s429c-buzz-gap-depth-vs-search-depth/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
