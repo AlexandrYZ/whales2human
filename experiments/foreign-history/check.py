@@ -66,11 +66,28 @@ select c.*,
 (select third from prefix p where p.i=c.i and here and p.f=c.f order by t,e,j limit 1) as first_c
 from cases c;
 """)
-for result in db.execute("""
-select day,depth,known,outside,coalesce(first_c,0) from evidence
-where f=answer order by day,tag,ret
-"""):
-    print(*result)
+print("date, B same/total on tag, B same/total earlier dates, C count, first leads (s)")
+for c in db.execute("select * from evidence where f=answer order by day,tag,ret"):
+    old, older_total = db.execute(
+        """select coalesce(sum(f=?),0),count(*) from prefix
+           where i=? and b=1 and not on_tag""",
+        (c["f"], c["i"]),
+    ).fetchone()
+    leads = db.execute(
+        """select case when b=1 then 'B' when third then 'C' else 'A' end as label,
+                  round(? - min(t),2)
+           from prefix where i=? and f=? and here group by label order by min(t)""",
+        (c["t"], c["i"], c["f"]),
+    )
+    print(
+        c["day"],
+        c["known"] - old,
+        c["depth"],
+        old,
+        older_total,
+        c["outside"],
+        dict(leads),
+    )
 print("cases, hits, prior B, prior C, C first, both, hits with either")
 print(
     *db.execute("""

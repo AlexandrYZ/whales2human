@@ -2,6 +2,7 @@
 
 T-1443 · Exploratory audit by @ormeilu with OpenAI Codex, 28 December 2026.
 [Plan](plan.md) in `25f1eed0f3`, clarification in `22778c74e3`, both before scoring.
+Scoring and independent recount preceded the public draft.
 [Question guide](../../theories/current/coda-choice-summary.md) · [counts by date](result.txt).
 
 In [@aklto's #3481](../../theories/failed/foreign-type.md), a *foreign* form
@@ -10,21 +11,28 @@ In 162 such cases B's next coda matched the preceding other role A four times.
 Only one match had a different foreign form to compare in the same minute
 (1/75 versus 457/210 = 2.176 expected). We reproduce those counts.
 
-**On that one return, B had already used the form in 11 of its 19 completed
-codas on the tag before A started.** In the current bout a third role C was
+**On that one return, 11 of the 19 completed codas credited to B on that
+tag before A started already had the same form.** In the current bout a third role C was
 the first recorded with this form, 20.79 s before the latest A onset. A
 forecast based on the form already circulating and one based on the latest
 caller agree here. This example cannot distinguish them.
 
-| Match in recording order within date | Earlier B with form / completed B on tag | First role with form earlier in bout | Earlier C with form |
+| Match in recording order within date | Earlier B with form / completed B on tag | First appearances in bout, seconds before cue | Earlier C with form |
 | --- | ---: | --- | ---: |
-| 29 Apr 2014, disputed date | 12/14 | A | 0 |
+| 29 Apr 2014, disputed date | 12/14 | A 10.31 | 0 |
 | 31 Mar 2015 | 0/2 | none recorded | 0 |
-| 10 Apr 2015, first | 2/13 | B | 1 |
-| 10 Apr 2015, second, the one with a comparison | 11/19 | C | 1 |
+| 10 Apr 2015, first | 2/13 | B 63.05 → A 62.94 → C 4.62 | 1 |
+| 10 Apr 2015, second, the one with a comparison | 11/19 | C 20.79 → A 12.93 | 1 |
 
-Looking back across dates by wearer adds one B mark to each April 2015
-history, neither of the cue form. Both cases with C also have older B marks.
+The order column is a post hoc trace. For each role class take the earliest
+start of this form in the same tag and bout among marks ending strictly
+before the cue starts. Subtract it from the cue start and round to 0.01 s.
+A is the cue's local role, B the tagged role, C pools other outside roles.
+The first two starts in the first April 2015 example overlap. Ordering
+annotated starts does not establish order of perception or distinct animals.
+
+Looking back by wearer ID adds the same mark from an earlier date to
+both April 2015 histories. It matches neither form. Both cases with C also have older B marks.
 The remaining match follows just two earlier B marks. We cannot tell if this
 form was rare for B or we saw too little of B. The [parent](../../theories/failed/foreign-type.md)
 did not claim these were lifetime firsts. The new count limits an interpretation
@@ -100,5 +108,5 @@ inserting B at the cutoff leave prefix counts unchanged, and prints [result.txt]
 The same agent wrote [check.py](check.py) separately after scoring. It uses
 SQLite adjacency and prefix joins, yielding 162, 4, 64, 24, 14, 15, 3 for
 cases, matches, earlier B, earlier C, C first, both and matches with either.
-It also reproduces the four histories, 151/27/15 control and 12/0/0.2 comparison.
-It does not check the screens or post hoc gaps.
+It also reproduces the four histories and first appearances, 151/27/15 control and 12/0/0.2 comparison.
+It does not check the screens or cue-to-return gaps.

@@ -269,7 +269,9 @@ def audit(rows, cases, verify=False):
 
 def inspect_matches(rows, cases):
     """Post hoc timing checks on the original four, with no change to eligibility."""
-    for a, b, h, options in cases:
+    for a, b, h, options in sorted(
+        cases, key=lambda x: (x[1].day, x[1].tag, *order(x[1]))
+    ):
         if a.form != b.form:
             continue
         local = [r for r in rows if r.tag == a.tag]
@@ -284,6 +286,11 @@ def inspect_matches(rows, cases):
             for r in prior
             if not any(t != r and t.start <= r.end and t.end >= r.start for t in local)
         ]
+        seen = {}
+        for r in sorted(prior, key=order):
+            if r.bout == a.bout:
+                who = "B" if r.focal == "1.0" else "A" if r.role == a.role else "C"
+                seen.setdefault(who, round(a.start - r.start, 2))
         print(
             b.day,
             "parent comparison",
@@ -298,6 +305,8 @@ def inspect_matches(rows, cases):
             sum(r in outside for r in clean),
             "C lead s",
             sorted(round(a.start - r.start, 2) for r in outside),
+            "first appearances before A (lead s)",
+            seen,
         )
 
 
