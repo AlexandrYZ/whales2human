@@ -6,8 +6,8 @@
 
 1. **Five of eight columns for Hawaii Island, and two for Manawai, stand partly at the wrong hours.** Off Hawaii Island 1,229 of 4,638 marks in these columns have no label. They belong 54 days to almost four years away, most of them at another hour of the day. Summed by day, the mended hours give the daily counts that the author released in 2023, all 27,096 of them
 2. **Eight runs of 11 to 46 days have no label of any class, not even of noise,** and the table is almost entirely zero there. Do not take them for silence. In 338 more hours the recorder had stopped
-3. **Three recorders have marks in only 4 to 8% of their hours,** all others in 22 to 59%: Hawaii 25, whose recording was irregular through a malfunction, and Manawai 11 and 12. The author left them out of the later papers. With them dolphins off Manawai seem to vanish after 2017
-4. The table is in Hawaiian time, ten hours behind universal time
+3. **Three recorders have marks in only 3.5 to 8% of their hours,** all others in 22 to 59%: Hawaii 25, whose recording was irregular through a malfunction, and Manawai 11 and 12. The author left them out of the later papers. With them dolphins off Manawai seem to vanish after 2017
+4. **The released table is in Hawaiian time,** ten hours behind universal time. The mended one below is in universal time
 
 ![Share of hours with a mark off Hawaii Island, as released and with the counts at their right hours](before-after.svg)
 
@@ -28,8 +28,8 @@ heard.groupby(local.dt.hour).mean()  # share of the recorded hours in which each
 | Column | |
 | --- | --- |
 | `site`, `deployment` | The place and the number of the recorder's deployment |
-| `utc` | The hour in universal time |
-| `effort` | **"ok"**: labels go on around the hour, use it as listening effort. **"no labels"**: the eight runs. **"few labels"**: the three recorders. **"no recording"**: 338 hours of seven recorders without any sound. An hour that stands twice in the released table is "ok" once |
+| `utc` | The hour in universal time. Take off ten hours for local time |
+| `effort` | **"ok"**: labels go on around the hour, use it as listening effort. **"no labels"**: the eight runs. **"few labels"**: Hawaii 25, Manawai 11 and 12. Leave them out, their zeros are not absence. **"no recording"**: 338 hours of seven recorders without any sound. An hour that stands twice in the released table is "ok" once |
 | `noaa` | What NOAA's archive says of the sound: "good", "compromised" (gaps, or strumming below 1 kHz), "unusable". "not rated": Hawaii 18, 19, 20 and 25, whose sound at 200 kHz is not in the archive. 20 "ok" hours are unusable |
 | `Pc`, `Sb` | False killer whale, rough-toothed dolphin |
 | `Gm`, `St` | Short-finned pilot whale, stenellids (spinner, spotted and striped dolphins) |
@@ -41,12 +41,15 @@ All counts are the author's own, those of the slipped columns moved back.
 
 ## Before you count
 
-- **Use heard or not heard.** A count is the number of five-minute labels in the hour, raised where the recorder rested between pieces: by about 1.33 at Hawaii 3, 6, 15 and 16, 1.17 at Hawaii 8, 1.5 at Kauai 1 and Manawai 1 and 8, 1.67 at Manawai 9 and 10. A recorder that rests also misses short visits, and no factor brings back an hour in which nothing was caught. Compare years with care
-- **The hours are uneven.** 2012 has 1,398 "ok" hours off Hawaii Island, 2018 has 7,474. Count the hours behind each month and year first, and see how much hangs on one deployment
-- **A zero for one class.** Where the released labels have no file for a deployment and class, the column has zeros. We cannot tell a class that was not found from one that was not looked for. It concerns false killer whales at Hawaii 13, 18, 20, 23, 26, 27 and Manawai 8, goose-beaked whales at Hawaii 3 and *Kogia* at Manawai 11. For false killer whales the paper says that false detections were taken out by hand
-- **Goose-beaked whales at Kauai** have eight hours with a label that the table does not have. Kauai 2 ends on 20 August 2010 here, and the recording goes on for ten more days
+- **Use heard or not heard.** A count is the number of labels in the hour. A five-minute piece can have several labels of one class, one for each group of clicks, so a count can pass 12 and goes up to 22. It is raised where the recorder rested between pieces: by about 1.33 at Hawaii 3, 6, 15 and 16, 1.17 at Hawaii 8, 1.5 at Kauai 1 and Manawai 1 and 8, 1.67 at Manawai 9 and 10. A recorder that rests also misses short visits, and no factor brings back an hour in which nothing was caught. Compare years with care
+- **The hours are uneven.** 2012 has 1,398 "ok" hours off Hawaii Island, 2018 has 7,474. Kauai has none between August 2010 and July 2016, Manawai none between January 2012 and September 2014 and none after March 2017. Some hours have no row at all, 1,176 inside Hawaii 8 alone, most of them in pauses of the recording
+- **To see how sure you can be, draw whole deployments and not hours.** Pilot whales off Hawaii Island have their highest month in October, 9.5% of the hours. But 130 of these 304 hours are one deployment, Hawaii 10. Without it October has 7.0% and July leads
+- **A zero for one class.** Where the released labels have no file for a deployment and class, the column has zeros. We cannot tell a class that was not found from one that was not looked for. It concerns false killer whales at Hawaii 13, 18, 20, 23, 26, 27 and Manawai 8, goose-beaked whales at Hawaii 3 and *Kogia* at Manawai 11. At Hawaii 6 and 8 the file of false killer whales is there and empty. For this class the paper says that false detections were taken out by hand
+- **Do not use goose-beaked whales at Kauai:** the column is zero throughout, although the labels have eight hours with them. Kauai 2 ends on 20 August 2010 here, while NOAA's archive calls the sound good until the 30th
 - **The places differ** in depth, rest and sensitivity. Compare a place with itself
 
 ## Cite
+
+*For the methods:* "We took the share of hours with a detection (count above 0) from the hourly table of Ziegenhorn (2022) as corrected in whales2human (pull request 4540, commit …), among the rows that this correction marks as effort ok and not as unusable."
 
 The table: Morgan Ziegenhorn (2022), [10.5061/dryad.v15dv4209](https://doi.org/10.5061/dryad.v15dv4209), and the labels [10.5061/dryad.8pk0p2npb](https://doi.org/10.5061/dryad.8pk0p2npb), both CC0. For the mending this page at the commit that you used. It is ours and not the author's: nobody outside has been asked yet, and we do not know why the runs have no labels. If you find a mistake, please open an issue or write to @lemonleks here.

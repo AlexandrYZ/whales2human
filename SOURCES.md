@@ -14495,7 +14495,7 @@ In how many 5-minute pieces of each hour eight kinds of toothed whale were heard
 - **Daily counts.** The same classes by day of Hawaiian time, Hawaii Island 2009 to 2019 and Manawai 2009 to 2017, with sea and climate, released with [Ziegenhorn and others 2023](https://doi.org/10.1038/s43247-023-01088-7): Dryad [10.5061/dryad.3n5tb2rq4](https://doi.org/10.5061/dryad.3n5tb2rq4), read from [Zenodo 10023165](https://zenodo.org/records/10023165), CC0. Their columns have not slipped. Used in [T-4540](experiments/false-silence/README.md), accessed 28 December 2026.
 - **Five columns stand partly at the wrong hours.** False killer whale (Pc), rough-toothed dolphin (Sb), bottlenose dolphin and melon-headed whale (Tt_Pe), goose-beaked whale (Zc) and Kogia (Ko) off Hawaii Island, and Pc and Ko at Manawai. [The mended table](experiments/false-silence/hawaii-hours.csv.gz), [the page](experiments/false-silence/README.md).
 - **Zeros where the labels stop:** eight runs, 5,171 hours, without a label of any class. Do not take them for silence. [The list](experiments/false-silence/silences.csv). 232 hours stand twice, and Kauai 2 ends ten days before the recording does.
-- **Three recorders with few labels:** Hawaii 25, Manawai 11 and 12 have some class in 4 to 8% of their hours, all others in 22 to 59%.
+- **Three recorders with few labels:** Hawaii 25, Manawai 11 and 12 have some class in 3.5 to 8% of their hours, all others in 22 to 59%.
 - **A count** is the number of labels in the hour times a factor of the deployment, 1 to about 1.7.
 
 ## S2808G Gulf dolphins
