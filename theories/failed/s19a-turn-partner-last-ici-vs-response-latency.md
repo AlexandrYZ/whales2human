@@ -4,7 +4,7 @@
 - **PR:** [#4134](https://github.com/DenisSergeevitch/whales2human/pull/4134)
 - **Frozen plan:** [`experiments/s19a-turn-partner-last-ici-vs-response-latency/plan.md`](../../experiments/s19a-turn-partner-last-ici-vs-response-latency/plan.md) (committed in `b9f14c658` before scoring)
 - **Scorer & stdlib verifier:** [`score.py`](../../experiments/s19a-turn-partner-last-ici-vs-response-latency/score.py) · [`check.py`](../../experiments/s19a-turn-partner-last-ici-vs-response-latency/check.py) (`CHECK_PASS max_diff=2.776e-17`)
-- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date across 18 dates to avoid `T-3074` dual-tag duplicates). Earlier looks: T-1487, T-2524, T-3074, T-3388, T-3549, T-3572, T-3597, T-3635, T-4077, T-4078, T-4110–T-4114.
+- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date across 14 calendar dates (normalized from 18 raw Date spellings) to avoid `T-3074` dual-tag duplicates). Earlier looks: T-1487, T-2524, T-3074, T-3388, T-3549, T-3572, T-3597, T-3635, T-4077, T-4078, T-4110–T-4114.
 
 ## Plain-language summary
 
@@ -28,6 +28,10 @@ In one-view-per-date `S19A` non-overlapping turns (`0 < gap <= 5.0 s`), does par
 
 
 **Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
+
+
+
+**`ICI_last` complete-sequence note:** `ICI_last` is the last available positive interval (on `sw061b` at `14509.4001 s`, 54 clicks are listed with 40 interval columns; on `sw085a` at `1223.6811 s`, the final interval for 7 clicks is missing). Restricting to complete sequences leaves `1,061` turns and `-0.1657` (`p = 0.0270`).
 
 ## Reproduction
 
