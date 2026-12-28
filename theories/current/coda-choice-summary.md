@@ -39,6 +39,8 @@ For [two initiators and a third voice](third-coda.md), the next recorded type ma
 
 **Count different answers before scoring.** With a matched earlier rhythm, the studied schedules give at most 366 disjoint ten-second windows with a listed answer, even with hindsight. Suppose that at each identical past the conditional form odds differ by at most a factor of 11/9 and all other conditional observation laws agree. With the count fixed or capped on every path, even the best test needs a budget of 614 distinct answers for 80% power at 5% size ([T-3315](../failed/choice-information.md)). Measure recognition delay inside and outside forecasts. Keep the fresh batch sealed until the full test can detect its target.
 
+**Budget for a difficult day.** In the [two-block test](answer-budget.md), the independent 50% versus 55% benchmark can stop at 405 answers in over half the trials under both laws. It still needs access to 642 on some paths. One hidden condition on the remaining 237 can make even that total insufficient.
+
 ## Two leads that still need a fair comparison
 
 - **Different openings.** [T-1741](count-surprise.md) expected B to change count. The fitted effect went the other way. The [reverse prediction](count-repeat-transfer.md#attempts-to-disprove-the-warning-in-reverse) improved forecasts on both 2018 dates, but all 1,944 tested reassignments within recording and prior count also improved them. Even the wrong pairing could help.
