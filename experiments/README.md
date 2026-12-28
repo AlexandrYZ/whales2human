@@ -66471,7 +66471,13 @@ python3 -I experiments/s429c-final-click-depth-fraction-vs-max-depth/check.py --
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3321`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 ### T-4140 · Within-whale RC pause duration vs. next RC opening click interval in S299R (NOT_SUPPORTED)
+
 [Result](../theories/failed/s299r-rc-pause-vs-next-ici-first.md) · [plan](s299r-rc-pause-vs-next-ici-first/plan.md) · [scorer](s299r-rc-pause-vs-next-ici-first/score.py) · [stdlib verifier](s299r-rc-pause-vs-next-ici-first/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
 python3 -I experiments/s299r-rc-pause-vs-next-ici-first/score.py --self-test
 python3 -I experiments/s299r-rc-pause-vs-next-ici-first/score.py --data-dir "$D" --json-out "$D/t4140.json"
 python3 -I experiments/s299r-rc-pause-vs-next-ici-first/check.py --data-dir "$D" --score-json "$D/t4140.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0740`, `p = 0.1870`), and `CHECK_PASS max_diff=5.551e-17`.
