@@ -29,6 +29,10 @@ Within `1+1+3` codas (`nClicks == 5`, 4 positive intervals `ICI1..ICI4`) in reus
 
 **Date normalization & `G2` unit-date grouping:** Both `score.py` and `check.py` normalize `/` and `-` date separators and compute `G2` as within-`(unit, date)` correlations (`>= 6` calls per group) averaged within each social unit (`11` units, `3548` calls, `G2 = 0.2816`, `p = 0.0092`), retaining the earlier pooled-across-dates check (`0.5384`) as a separate reference.
 
+
+
+**Exact `G2` sign-flip & one-copy sensitivity (`tools/coda-pairs.csv`):** For `G2` (`+0.2816`, `11` social units), the planned `10,000` random-sign draws give `p = 0.0092`, whereas exact enumeration of all `2,048` unit sign assignments gives `22/2048 = 0.01074` (above `0.01`). Keeping one copy per linked call in `tools/coda-pairs.csv` gives `+0.3356` (`3,312` calls) for `P1` and `+0.2893` (`3,308` calls) for `G2` (same exact `p = 0.01074`).
+
 ## Reproduction
 
 ```bash
