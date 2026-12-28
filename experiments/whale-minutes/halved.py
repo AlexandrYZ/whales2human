@@ -1,8 +1,8 @@
-"""Would a whale that clicks fast still be found if it clicked half as fast? For each fast track of the tables: halved.csv. The rules are in halved-plan.md
+"""Would a whale that clicks fast still be found if it clicked half as fast? For each fast track of the tables: halved.csv.gz. The rules are in halved-plan.md
 
     python3 halved.py check MIXES CHOSEN.json the same on the mixes of found.py, where every second click was silenced in the sound: do both ways say the same?
     python3 halved.py table OUT PROCESSES     OUT: what listen.py kept, OUT/RECORDER/*.npz. No sound is needed
-    python3 halved.py entrance                the planned question, from halved.csv and the tables
+    python3 halved.py entrance                the planned question, from halved.csv.gz and the tables
 
 Every second click of the track is taken out of the list of clicks, once the even and once the odd ones, with all else that comes from its bearing until its next click. Then the whales of the
 recording are looked for as before"""
@@ -10,6 +10,7 @@ recording are looked for as before"""
 import csv
 import datetime
 import gzip
+import io
 import json
 import multiprocessing
 import pathlib
@@ -85,7 +86,7 @@ def table(out, processes):
         with gzip.open(listen.HERE / "whales" / f"{recorder}.csv.gz", "rt") as f:
             names = sorted({w["recording"] for w in csv.DictReader(f) if w["interval"] and float(w["interval"]) <= MOST})
         jobs += [(recorder, f"{r['amar']}.{n}", str(pathlib.Path(out) / recorder / f"{r['amar']}.{n}.npz")) for n in names]
-    with multiprocessing.Pool(int(processes)) as pool, open(listen.HERE / "halved.csv", "w", newline="") as f:
+    with multiprocessing.Pool(int(processes)) as pool, gzip.GzipFile(listen.HERE / "halved.csv.gz", "wb", mtime=0) as z, io.TextIOWrapper(z, newline="") as f:
         o = csv.writer(f, lineterminator="\n")
         o.writerow("recorder recording whale half found interval steady uneven loud".split())
         for rows in pool.imap(one, jobs, chunksize=8):
@@ -138,7 +139,7 @@ def check(mixes, chosen):
 
 def entrance():
     halves = {}
-    for r in csv.DictReader(open(listen.HERE / "halved.csv")):
+    for r in csv.DictReader(gzip.open(listen.HERE / "halved.csv.gz", "rt")):
         halves.setdefault((r["recorder"], r["recording"], r["whale"]), []).append([float(r[k] or "nan") for k in ("interval", "steady", "uneven", "loud")] if r["found"] == "yes" else None)
     other = {(r["recorder"], r["day"]) for r in csv.DictReader(open(listen.HERE / "days.csv")) if r["kind"] == "other"}
     good = lambda w: int(w["steady"]) >= 60 and 0.5 <= float(w["uneven"] or 99) < 10

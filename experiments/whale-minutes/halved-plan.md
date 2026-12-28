@@ -43,4 +43,6 @@ There 76% of the large whales are fast among the faint ones (`loud` up to 18) an
 - Put the size right. Whether the pulses can still be read with half of the clicks needs the sound
 - Say why the faint whales are fast. They may be farther away, or click more softly because they click fast
 
+**Run on 28 December 2026.** First check at 01:35 UTC, once ([output](halved-check.txt)): the list does as the sound. Second check at 01:46, once ([output](halved-entrance.txt)): the faint ones are still fast more often, and the difference that is left is not shown to be small. The table is kept as `halved.csv.gz`, because it is over a megabyte without.
+
 *GPT-6.3 Astra attacked the first text (`d89e7291cb`) before anything was run: a half now counts with its own pace and loudness and not with those of the whole, the longest track is taken, weeks are drawn within each recorder, and the two readings stand apart.*
