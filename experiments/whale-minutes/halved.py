@@ -4,8 +4,9 @@
     python3 halved.py say                     do both ways say the same? From halved-check.csv
     python3 halved.py table OUT PROCESSES     OUT: what listen.py kept, OUT/RECORDER/*.npz. No sound is needed
     python3 halved.py entrance                the planned question, from halved.csv.gz and the tables
-    python3 halved.py strict FOLDER           the tables three times more, for any program that reads them: does its answer stay? FOLDER/loud has only the whales of 20 dB or more, FOLDER/first and
-                                              FOLDER/second only those fast ones that are found with this half of their clicks, with the `steady`, `uneven` and `loud` they would have had
+    python3 halved.py strict FOLDER           the tables three times more, for any program that reads them: does its answer stay? FOLDER/loud has only the whales of 20 dB or more. FOLDER/first and
+                                              FOLDER/second leave out the fast ones that are not found with this half of their clicks, or that are good for questions of pace and their half is not.
+                                              Nothing in a row is changed
 
 Every second click of the track is taken out of the list of clicks, once the even and once the odd ones, with all else that comes from its bearing until its next click. Then the whales of the
 recording are looked for as before"""
@@ -19,6 +20,7 @@ import multiprocessing
 import pathlib
 import shutil
 import sys
+from collections import Counter
 
 import found
 import listen
@@ -213,29 +215,36 @@ def entrance():
 
 def strict(folder):
     halves = {(r["recorder"], r["recording"], r["whale"], r["half"]): r for r in csv.DictReader(gzip.open(listen.HERE / "halved.csv.gz", "rt"))}
+    good = lambda r: int(r["steady"] or 0) >= 60 and 0.5 <= float(r["uneven"] or 99) < 10
     for version, half in (("loud", ""), ("first", "1"), ("second", "2")):
         to = pathlib.Path(folder) / version
         for kind in ("whales", "minutes", "recordings", "hours", "slow"):
             shutil.copytree(listen.HERE / kind, to / kind)
         for name in ("days.csv", "recorders.csv", "moved.csv"):
             shutil.copy(listen.HERE / name, to / name)
-        lost = 0
+        every = 0
         for recorder in listen.recorders():
-            kept, left = {}, {}
-            for w in found.read("whales", recorder):
-                h = halves.get((recorder, w["recording"], w["whale"], half))
-                if float(w["loud"]) >= 20 if version == "loud" else h is None or h["found"] == "yes":
-                    kept[w["recording"], w["whale"]] = w | ({k: h[k] for k in ("steady", "uneven", "loud")} if h else {})
-                    left[w["recording"]] = left.get(w["recording"], 0) + 1
-                lost += (w["recording"], w["whale"]) not in kept
-            for kind, rows in (("whales", list(kept.values())), ("minutes", [r for r in found.read("minutes", recorder) if (r["recording"], r["whale"]) in kept]),
-                               ("recordings", [r | {"whales": left.get(r["recording"], 0)} for r in found.read("recordings", recorder)])):
+            whales, kept = found.read("whales", recorder), set()
+            for w in whales:
+                if version == "loud":
+                    stays = float(w["loud"]) >= 20
+                elif w["interval"] and float(w["interval"]) <= MOST:  # a fast one that nobody could ask goes as well
+                    h = halves.get((recorder, w["recording"], w["whale"], half))
+                    stays = h is not None and h["found"] == "yes" and (good(h) or not good(w))
+                else:
+                    stays = True
+                if stays:
+                    kept.add((w["recording"], w["whale"]))
+            every += len(kept)
+            left = Counter(r for r, _ in kept)
+            for kind, rows, stay in (("whales", whales, lambda r: (r["recording"], r["whale"]) in kept), ("minutes", found.read("minutes", recorder), lambda r: (r["recording"], r["whale"]) in kept),
+                                     ("recordings", [r | {"whales": left[r["recording"]]} for r in found.read("recordings", recorder)], lambda r: True)):
                 if rows:
                     with gzip.GzipFile(to / kind / f"{recorder}.csv.gz", "wb", mtime=0) as z, io.TextIOWrapper(z, newline="") as f:
                         o = csv.DictWriter(f, rows[0], lineterminator="\n")
                         o.writeheader()
-                        o.writerows(rows)
-        print(f"{to}: {lost} whales left out")
+                        o.writerows(filter(stay, rows))
+        print(f"{to}: {every} whales are left")
 
 
 if __name__ == "__main__":
