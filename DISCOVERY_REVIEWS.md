@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-28 · @ormeilu · local audit · No discovery changed. The [T-339 end timing audit](experiments/buzz-finish/README.md) finds eight overlapping cases on reused tags. The remaining association cannot establish listening.
+
 2026-12-27 · @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) · No discovery changed. T-3860 · [Matching intervening calls](theories/failed/common-history.md) reversed a fragile ranking.
 
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
