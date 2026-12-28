@@ -1,16 +1,18 @@
 """Do the columns of the Hawaiian table stand at the hours of the labels they were made from?
 
-  python3 columns.py check LABELS TABLES     each column against its labels, the slip rebuilt, and the numbers of hours in the paper
-  python3 columns.py right LABELS TABLES     writes right-hours.csv: the hours of the columns that slipped, from the labels
-  python3 columns.py effect LABELS TABLES    what the slip does to the night, the months and the years off Hawaii Island, and what a count is made of
+  python3 columns.py check LABELS TABLES       each column against its labels, before and after its counts are moved back, and the numbers of hours in the paper
+  python3 columns.py right LABELS TABLES       writes right-hours.csv: the counts of the seven columns that slipped, at their right hours
+  python3 columns.py copy LABELS TABLES OUT    writes the three files of the table once more, with these columns mended
+  python3 columns.py effect LABELS TABLES      what the slip does to the night, the months and the years off Hawaii Island
 
 LABELS is the folder that `python3 labels.py get LABELS` fills, TABLES that of the three files of the table.
-The slip: the columns were joined deployment by deployment in the order of the file names, and a deployment without a file for a kind was passed over. All that came after it moved up by its hours."""
+The slip: the columns look as if joined deployment by deployment in the order of the file names, and a deployment without a file for a kind passed over. All that came after it moved up by its hours."""
 
+import pathlib
 import sys
 import numpy as np
 import pandas as pd
-from hawaii import DAY, DEPLOYMENTS, HERE, KINDS, table
+from hawaii import DEPLOYMENTS, HERE, KINDS, rows, table
 from labels import LETTERS, files, starts
 
 CLASS = {"Pc": "3", "Sb": "4", "Gm": "5_6", "Tt_Pe": "9", "Md": "1", "Zc": "2", "St": "7_8", "Ko": "10"}
@@ -21,44 +23,34 @@ PAPER = {  # hours with the kind that went into the models of the paper of 2023,
 }
 
 
-def rows(t, site):
-    """{deployment: its rows in the table}. Recorder 16 went on until 3 April 2014, 15:00, when 17 was there already. Its row comes first"""
-    out, first, last = {}, ~t.t.duplicated(keep="first").to_numpy(), ~t.t.duplicated(keep="last").to_numpy()
-    for d in DEPLOYMENTS[DEPLOYMENTS.site == site].itertuples():
-        x = ((t.t >= d.first) & (t.t < d.last + DAY)).to_numpy()
-        if (site, d.number) == ("Hawaii", 16):
-            x = x & first & (t.t < "2014-04-03 16:00").to_numpy()
-        elif (site, d.number) == ("Hawaii", 17):
-            x = x & last
-        out[d.number] = np.flatnonzero(x)
-    return out
-
-
 def columns(folder, tables):
-    """for each site and kind: the table's rows, the rows of each deployment, the column, the number of labels in each hour, and where the slip takes a row: from and to. Then the deployments without a file"""
+    """for each site and kind: the table's rows, the rows of each deployment, the column, the number of labels in each hour, the column with its counts moved back, the deployments without a file,
+    and the move itself: which row each count stands in, and in which it belongs"""
     have = files(folder)
     for site, letter in LETTERS.items():
         t = table(tables, site)
         r = rows(t, site)
         order = sorted(r, key=lambda n: have[f"{letter}{n:02d}", "11"].name)
         for kind, c in CLASS.items():
-            right, none = np.zeros(len(t), int), [n for n in order if (f"{letter}{n:02d}", c) not in have]
+            v, labels, back = t[f"{kind}_counts"].to_numpy(), np.zeros(len(t), int), np.zeros(len(t))
+            none = [n for n in order if (f"{letter}{n:02d}", c) not in have]
             for n in order:
                 if n not in none:
-                    labels = starts(have[f"{letter}{n:02d}", c]).floor("h").value_counts()
-                    right[r[n]] = labels.reindex(pd.DatetimeIndex(t.t.to_numpy()[r[n]]), fill_value=0).to_numpy()
-            source = np.concatenate([r[n] for n in order if n not in none])
-            yield site, kind, t, r, t[f"{kind}_counts"].to_numpy(), right, (source, np.concatenate([r[n] for n in order])[: len(source)]), none
+                    s = starts(have[f"{letter}{n:02d}", c]).floor("h").value_counts()
+                    labels[r[n]] = s.reindex(pd.DatetimeIndex(t.t.to_numpy()[r[n]]), fill_value=0).to_numpy()
+            belongs = np.concatenate([r[n] for n in order if n not in none])
+            stands, rest = np.split(np.concatenate([r[n] for n in order]), [len(belongs)])
+            assert not v[rest].any()  # the slip leaves zeros at the end
+            back[belongs] = v[stands]
+            yield site, kind, t, r, v, labels, back, none, (stands, belongs)
 
 
 def check(folder, tables):
     paper = []
-    for site, kind, t, r, v, right, (source, to), none in columns(folder, tables):
-        slip = np.zeros(len(t), int)
-        slip[to] = right[source]
-        x, y, z = v > 0, right > 0, slip > 0
+    for site, kind, t, r, v, labels, back, none, _ in columns(folder, tables):
+        x, y, z = v > 0, labels > 0, back > 0
         print(f"{site:8} {KINDS[kind]:40} {x.sum():5} hours in the table, {y.sum():5} with a label, {(x & y).sum():5} the same", end="")
-        print(f". Only in the table {(x & ~y).sum()}, only labels {(y & ~x).sum()}. No file of deployments {none}. With the slip rebuilt {(x != z).sum()} hours differ" if (x != y).any() else "")
+        print(f". Only in the table {(x & ~y).sum()}, only labels {(y & ~x).sum()}. No file of deployments {none}. With the counts moved back {(y != z).sum()} hours differ" if (x != y).any() else "")
         use = np.zeros(len(t), bool)
         for d in DEPLOYMENTS[(DEPLOYMENTS.site == site) & (DEPLOYMENTS.in_2023 == "yes")].itertuples():
             use[r[d.number]] = True
@@ -67,37 +59,48 @@ def check(folder, tables):
     print("\nHours in the deployments of the paper, of an hour that stands twice the first row", *paper, sep="\n")
 
 
+def slipped(folder, tables):
+    return ((site, kind, t, r, v, labels, back, move) for site, kind, t, r, v, labels, back, none, move in columns(folder, tables) if ((v > 0) != (back > 0)).any())
+
+
 def right(folder, tables):
-    out = []
-    for site, kind, t, r, v, y, slip, none in columns(folder, tables):
-        if none and ((v > 0) != (y > 0)).any():
-            for n, i in r.items():
-                k = i[y[i] > 0]
-                out.append(pd.DataFrame({"site": site, "deployment": n, "kind": kind, "utc": t.t.to_numpy()[k], "labels": y[k]}))
+    out = [
+        pd.DataFrame({"site": site, "deployment": n, "kind": kind, "utc": t.t.to_numpy()[i], "count": back[i]}).query("count > 0")
+        for site, kind, t, r, v, labels, back, _ in slipped(folder, tables)
+        for n, i in r.items()
+    ]
     a = pd.concat(out).sort_values(["site", "kind", "utc"])
-    a.to_csv(HERE / "right-hours.csv", index=False, date_format="%Y-%m-%d %H:%M")
-    print(len(a), "hours of", a.groupby(["site", "kind"]).size().to_dict())
+    a.to_csv(HERE / "right-hours.csv", index=False, date_format="%Y-%m-%d %H:%M", float_format="%g")
+    print(len(a), "counts of", a.groupby(["site", "kind"]).size().to_dict())
+
+
+def copy(folder, tables, out):
+    raw = {site: pd.read_csv(pathlib.Path(tables) / f"{site}_allCounts.csv", dtype=str) for site in LETTERS}
+    for site, kind, t, r, v, labels, back, _ in slipped(folder, tables):
+        raw[site][f"{kind}_counts"] = [f"{x:.2f}" for x in back]
+    pathlib.Path(out).mkdir(exist_ok=True)
+    for site, d in raw.items():
+        d.to_csv(pathlib.Path(out) / f"{site}_allCounts.csv", index=False)
 
 
 def effect(folder, tables):
-    """hours by Hawaiian time, night is 18 to 6"""
-    times = {}
-    for site, kind, t, r, v, y, slip, none in columns(folder, tables):
-        for n, i in r.items():
-            k = i[(v[i] > 0) & (y[i] > 0)]
-            if not none and len(k):
-                times.setdefault((site, n), []).append(np.median(v[k] / y[k]))
-        if site != "Hawaii" or not none:
+    """by Hawaiian time, night is 18:00 to 5:59"""
+    away = []
+    for site, kind, t, r, v, labels, back, (stands, belongs) in slipped(folder, tables):
+        if site != "Hawaii":
             continue
         local = t.t - pd.Timedelta("10h")
         night, late = ((local.dt.hour >= 18) | (local.dt.hour < 6)).to_numpy(), (t.t >= "2017-07-01").to_numpy()
-        print(f"{KINDS[kind]}, the table and then the labels")
-        for name, z in (("table ", v > 0), ("labels", y > 0)):
+        far = np.abs((t.t.to_numpy()[belongs] - t.t.to_numpy()[stands]) / np.timedelta64(1, "D"))[(v[stands] > 0) & (stands != belongs)]
+        away.append(far)
+        print(f"{KINDS[kind]}: {len(far)} counts belong elsewhere, {far.min():.1f} to {far.max():.0f} days away, in the middle {np.median(far):.0f}")
+        for name, z in (("in the table", v > 0), ("moved back  ", back > 0)):
             year, month = (100 * pd.Series(z).groupby(x.to_numpy()).mean() for x in (local.dt.year, local.dt.month))
             print(f"   {name} at night {z[night].sum() / z.sum():.0%}, from July 2017 on {z[night & late].sum() / z[late].sum():.0%} of {z[late].sum()}")
             print("          % of the hours of each year: ", " ".join(f"{a} {b:.1f}" for a, b in year.items()), "| of each month:", " ".join(f"{b:.1f}" for b in month))
-    print("a count of the table is this many times the number of labels in the hour:", "; ".join(f"{s} {n} {np.median(x):.2f}" for (s, n), x in times.items()))
+    away = np.concatenate(away)
+    print(f"all five: {len(away)} counts, {away.min():.1f} to {away.max():.0f} days away, in the middle {np.median(away):.0f}")
 
 
 if __name__ == "__main__":
-    {"check": check, "right": right, "effect": effect}[sys.argv[1]](*sys.argv[2:4])
+    {"check": check, "right": right, "copy": copy, "effect": effect}[sys.argv[1]](*sys.argv[2:])

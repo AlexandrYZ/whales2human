@@ -366,7 +366,7 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 ## T-4540 Faults in the open table of clicks off Hawaii
 
-[Page](false-silence/README.md), [right hours](false-silence/right-hours.csv), [list of empty weeks](false-silence/silences.csv), [plan and outcome](false-silence/plan.md). In `false-silence`: `python3 labels.py get LABELS` fetches the times of the labels, `python3 columns.py check LABELS FOLDER` sets the table against them, `python3 clicks.py LABELS FOLDER` looks for the clicks in the sound, `python3 hawaii.py FOLDER` finds the empty stretches in the three open files of the Hawaiian table, `python3 gulf.py SPERM.zip DOLPHINS.zip` sets the two Gulf tables against each other, `python3 years.py score FOLDER` and `python3 sound.py score sound FOLDER` are the two planned counts. The page says where the files are.
+[Page](false-silence/README.md), [counts at their right hours](false-silence/right-hours.csv), [list of empty intervals](false-silence/silences.csv), [plan and outcome](false-silence/plan.md). In `false-silence`: `python3 labels.py get LABELS` fetches the times of the labels, `python3 columns.py check LABELS FOLDER` sets the table against them, `python3 columns.py copy LABELS FOLDER OUT` writes a mended copy, `python3 clicks.py LABELS FOLDER` looks for the clicks in the sound, `python3 labels.py runs LABELS FOLDER` finds the intervals without a label, `python3 gulf.py SPERM.zip DOLPHINS.zip` sets the two Gulf tables against each other, `python3 years.py score FOLDER` and `python3 sound.py score sound FOLDER` are the two planned counts. The page says where the files are.
 
 ## T-4016 · Two overlapping rhythms
 

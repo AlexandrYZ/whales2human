@@ -1,8 +1,8 @@
 """Were the empty weeks of the Hawaiian table searched at all? The labels behind it, one file for each deployment and class, also hold a class for noise and sperm whales.
 
   python3 labels.py get FOLDER                    fetches the start of every bin with a label, 328 files, from the open copy at https://zenodo.org/records/6462487 (Dryad 10.5061/dryad.8pk0p2npb, CC0)
-  python3 labels.py score FOLDER                  the rule of the addendum in plan.md
-  python3 labels.py days FOLDER TABLES            writes searched.csv: for each day of each deployment the bins with noise and the hours with a kind, and prints the runs of days without noise
+  python3 labels.py score FOLDER TABLES           the rule of the addendum in plan.md
+  python3 labels.py runs FOLDER TABLES           the longest runs of hours without any label, for each deployment
 
 The files hold 2.6 GB. Read are only their times (tInt, days since year 0, universal time), some 200 MB of traffic. Class 11 is noise of ships and echo sounders, and sperm whales."""
 
@@ -15,7 +15,7 @@ import sys
 import h5py
 import numpy as np
 import pandas as pd
-from hawaii import DAY, DEPLOYMENTS, HERE, table
+from hawaii import DAY, DEPLOYMENTS, rows, stretches, table
 from sound import get as web
 
 RECORD = "https://zenodo.org/api/records/6462487"
@@ -77,6 +77,7 @@ def one(job):
 
 
 def get(folder):
+    pathlib.Path(folder).mkdir(exist_ok=True)
     with cf.ProcessPoolExecutor(3) as pool:  # processes, because h5py reads one file at a time
         for name in pool.map(one, [(pathlib.Path(folder) / k, f) for k, f in sorted(archive().items())]):
             print(name, flush=True)
@@ -89,50 +90,50 @@ def starts(path):
     return pd.DatetimeIndex(pd.Timestamp("1970-01-01") + pd.to_timedelta(t - 719529, unit="D")).round("s")
 
 
-def score(folder):
-    s = pd.read_csv(HERE / "silences.csv", parse_dates=["first_utc", "last_utc"])
-    s = s[(s.source == "S2808H") & (s.deployment != "16")]
-    for r in s.itertuples():
-        name = ("H" if r.site == "Hawaii" else "A") + r.deployment.zfill(2)
-        d = DEPLOYMENTS[(DEPLOYMENTS.site == r.site) & (DEPLOYMENTS.number == int(r.deployment))].iloc[0]
+def score(folder, tables):
+    s = stretches(tables)
+    for r in s[s.counts & ~((s.site == "Hawaii") & (s.number == 16))].itertuples():
+        name = f"{LETTERS[r.site]}{r.number:02d}"
+        d = DEPLOYMENTS[(DEPLOYMENTS.site == r.site) & (DEPLOYMENTS.number == r.number)].iloc[0]
         kinds = {c: starts(p) for (n, c), p in files(folder).items() if n == name}
         every = pd.date_range(d["first"], d["last"])
-        at = (every >= r.first_utc.normalize()) & (every <= r.last_utc.normalize())
-        beside = (every < r.first_utc.normalize() - DAY) | (every > r.last_utc.normalize() + DAY)
+        at = (every >= r.first) & (every <= r.last)
+        beside = (every < r.first - DAY) | (every > r.last + DAY)
         noise = kinds["11"].normalize().value_counts().reindex(every, fill_value=0).to_numpy()
         other = sum(kinds[k].normalize().value_counts().reindex(every, fill_value=0).to_numpy() for k in kinds if k != "11")
         a, b = (noise[at] > 0).mean(), (noise[beside] > 0).mean()
         say = "the weeks were searched" if a >= b / 2 else "no trace of a search" if a < b / 10 else "cannot tell"
         print(
-            f"{name}, {r.first_utc.date()} to {r.last_utc.date()}: class 11 on {(noise[at] > 0).sum()} of {at.sum()} days ({a:.0%}), on other days {(noise[beside] > 0).sum()} of {beside.sum()} ({b:.0%}): {say}."
+            f"{name}, {r.first.date()} to {r.last.date()}: class 11 on {(noise[at] > 0).sum()} of {at.sum()} days ({a:.0%}), on other days {(noise[beside] > 0).sum()} of {beside.sum()} ({b:.0%}): {say}."
             f" Bins a day of class 11 {noise[at].mean():.1f} and {noise[beside].mean():.1f}, of the eight kinds {other[at].mean():.1f} and {other[beside].mean():.1f}. Days without a label of any class {(noise[at] + other[at] == 0).sum()} of {at.sum()}"
         )
 
 
-def days(folder, tables):
-    """the calendar of the whole table. A day is whole if the table has its 24 hours"""
-    out = []
-    for d in DEPLOYMENTS.itertuples():
-        name = f"{LETTERS[d.site]}{d.number:02d}"
-        x = table(tables, d.site)
-        if (d.site, d.number) == ("Hawaii", 16):  # from 25 March 2014 its hours stand twice, first its own
-            x = x.drop_duplicates("t", keep="first")
-        elif (d.site, d.number) == ("Hawaii", 17):
-            x = x.drop_duplicates("t", keep="last")
-        x = x[(x.t >= d.first) & (x.t < d.last + DAY)]
-        g = x.groupby(x.t.dt.normalize()).agg(hours=("t", "size"), marked_hours=("any", "sum"))
-        noise = starts(files(folder)[name, "11"]).normalize().value_counts()
-        out.append(g.assign(site=d.site, deployment=d.number, noise_bins=noise.reindex(g.index, fill_value=0)).rename_axis("day").reset_index())
-    a = pd.concat(out)[["site", "deployment", "day", "hours", "noise_bins", "marked_hours"]]
-    a.to_csv(HERE / "searched.csv", index=False)
-    for (site, number), g in a[a.hours == 24].groupby(["site", "deployment"], sort=False):
-        none = g[g.noise_bins == 0]
-        runs = [v for _, v in none.groupby((none.day.diff() != DAY).cumsum())]
-        long = [f"{v.day.iloc[0].date()} to {v.day.iloc[-1].date()} ({len(v)} days, {int(v.marked_hours.sum())} hours with a kind)" for v in runs if len(v) >= 3]
-        print(
-            f"{site} {number}: {len(g)} whole days, noise marked on {(g.noise_bins > 0).mean():.0%}, {g.noise_bins.median():.0f} bins in the middle. Three days or more without: {'; '.join(long) or 'none'}"
-        )
+def runs(folder, tables):
+    """for each deployment the three longest runs of the table's hours in which no label of any class begins"""
+    have, out = files(folder), []
+    for site, letter in LETTERS.items():
+        t = table(tables, site)
+        for number, i in rows(t, site).items():
+            x = t.iloc[i]
+            seen = np.unique(np.concatenate([starts(p).floor("h").to_numpy() for (name, _), p in have.items() if name == f"{letter}{number:02d}"]))
+            k = np.r_[-1, np.flatnonzero(np.isin(x.t.to_numpy(), seen)), len(x)]
+            for a, b in sorted(((a + 1, b) for a, b in zip(k, k[1:]) if b - a > 1), key=lambda q: q[0] - q[1])[:3]:
+                v = x.iloc[a:b]
+                out.append(
+                    (
+                        b - a,
+                        f"{b - a:5} hours, {site} {number}, {v.t.iloc[0]:%Y-%m-%d %H} h to {v.t.iloc[-1]:%Y-%m-%d %H} h, {'to the end' if b == len(x) else 'from the start' if a == 0 else 'in the middle'}, marks in {int(v['any'].sum())} hours of the table",
+                    )
+                )
+        late = {c: starts(p) for (name, c), p in have.items() if name == f"{letter}02"}
+        if site == "Kauai":
+            late = {c: s[s > t.iloc[rows(t, site)[2]].t.max() + pd.Timedelta("1h")] for c, s in late.items()}
+            print(
+                f"Kauai 2 has {sum(map(len, late.values()))} labels after the last hour of the table, {t.iloc[rows(t, site)[2]].t.max()}, until {max(s.max() for s in late.values() if len(s))}, {len(late['11'])} of them class 11"
+            )
+    print(*(line for _, line in sorted(out, key=lambda q: -q[0])), sep="\n")
 
 
 if __name__ == "__main__":
-    {"get": get, "score": score, "days": days}[sys.argv[1]](*sys.argv[2:])
+    {"get": get, "score": score, "runs": runs}[sys.argv[1]](*sys.argv[2:])

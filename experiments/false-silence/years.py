@@ -10,7 +10,7 @@ figure9.csv holds the height of the bars in pixels, summed over the eight panels
 import sys
 import numpy as np
 import pandas as pd
-from hawaii import DAY, DEPLOYMENTS, HERE, KINDS, stretches, table
+from hawaii import DAY, DEPLOYMENTS, HERE, KINDS, mend, stretches, table
 
 YEARS = [y for y in range(2009, 2020) if y != 2012]
 NAMED = [(k, y) for k in ("Gm", "Sb", "Md", "Zc") for y in (2014, 2018)] + [("Tt_Pe", 2018), ("St", 2014)]  # quieter than 2016 by the paper
@@ -27,7 +27,7 @@ def hours(folder, out_of_place=False):
     for r in DEPLOYMENTS[(DEPLOYMENTS.site == "Hawaii") & (DEPLOYMENTS.in_2023 == "yes")].itertuples():
         use |= ((d.t >= r.first) & (d.t < r.last + DAY)).to_numpy()
     s = stretches(folder)
-    s = s[s.counts & (s.site == "Hawaii")]
+    s = s[s.counts & (s.site == "Hawaii") & (s.number != 16)]  # recorder 16 has its own rule, below
     for r in s.itertuples():
         d.loc[(d.t >= r.first) & (d.t < r.last + DAY), "bad"] = r.first.year
     if not out_of_place:
@@ -141,16 +141,6 @@ def made(folder, tables=60):
         print(
             f"{tables} made-up tables with all years alike, {n}: D of 2014 and 2018 is {v[:, 0].mean():+.2f} on average, called quieter than 2016 in {v[:, 1].mean():.0%} of the {len(v)}, busier in {v[:, 2].mean():.0%}"
         )
-
-
-def mend(d):
-    """the five columns that slipped, from the labels"""
-    r = pd.read_csv(HERE / "right-hours.csv", parse_dates=["utc"])
-    r = r[(r.site == "Hawaii") & ~((r.deployment == 16) & (r.utc >= "2014-03-23 18:00"))]
-    for k, g in r.groupby("kind"):
-        d[f"{k}_counts"] = d.t.map(g.set_index("utc").labels).fillna(0)
-    d["any"] = d[[f"{k}_counts" for k in KINDS]].sum(axis=1) > 0
-    return d
 
 
 def score(folder, right=False):

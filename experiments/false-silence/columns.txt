@@ -1,27 +1,27 @@
-Hawaii   false killer whale                         160 hours in the table,   160 with a label,    50 the same. Only in the table 110, only labels 110. No file of deployments [13, 18, 20, 23, 25, 26, 27]. With the slip rebuilt 0 hours differ
-Hawaii   rough-toothed dolphin                     1395 hours in the table,  1395 with a label,  1066 the same. Only in the table 329, only labels 329. No file of deployments [25]. With the slip rebuilt 0 hours differ
+Hawaii   false killer whale                         160 hours in the table,   160 with a label,    50 the same. Only in the table 110, only labels 110. No file of deployments [13, 18, 20, 23, 25, 26, 27]. With the counts moved back 0 hours differ
+Hawaii   rough-toothed dolphin                     1395 hours in the table,  1395 with a label,  1066 the same. Only in the table 329, only labels 329. No file of deployments [25]. With the counts moved back 0 hours differ
 Hawaii   short-finned pilot whale                  4547 hours in the table,  4547 with a label,  4547 the same
-Hawaii   bottlenose dolphin and melon-headed whale   796 hours in the table,   796 with a label,   591 the same. Only in the table 205, only labels 205. No file of deployments [25]. With the slip rebuilt 0 hours differ
-Hawaii   Blainville's beaked whale                 1993 hours in the table,  1994 with a label,  1993 the same. Only in the table 0, only labels 1. No file of deployments []. With the slip rebuilt 1 hours differ
-Hawaii   goose-beaked whale                         244 hours in the table,   244 with a label,    90 the same. Only in the table 154, only labels 154. No file of deployments [3, 25]. With the slip rebuilt 0 hours differ
+Hawaii   bottlenose dolphin and melon-headed whale   796 hours in the table,   796 with a label,   591 the same. Only in the table 205, only labels 205. No file of deployments [25]. With the counts moved back 0 hours differ
+Hawaii   Blainville's beaked whale                 1993 hours in the table,  1994 with a label,  1993 the same. Only in the table 0, only labels 1. No file of deployments []. With the counts moved back 1 hours differ
+Hawaii   goose-beaked whale                         244 hours in the table,   244 with a label,    90 the same. Only in the table 154, only labels 154. No file of deployments [3, 25]. With the counts moved back 0 hours differ
 Hawaii   stenellids                               21308 hours in the table, 21308 with a label, 21308 the same
-Hawaii   Kogia                                     2043 hours in the table,  2043 with a label,  1612 the same. Only in the table 431, only labels 431. No file of deployments [25]. With the slip rebuilt 0 hours differ
+Hawaii   Kogia                                     2043 hours in the table,  2043 with a label,  1612 the same. Only in the table 431, only labels 431. No file of deployments [25]. With the counts moved back 0 hours differ
 Kauai    false killer whale                         480 hours in the table,   480 with a label,   480 the same
 Kauai    rough-toothed dolphin                     4038 hours in the table,  4038 with a label,  4038 the same
 Kauai    short-finned pilot whale                   546 hours in the table,   546 with a label,   546 the same
 Kauai    bottlenose dolphin and melon-headed whale   436 hours in the table,   436 with a label,   436 the same
 Kauai    Blainville's beaked whale                  346 hours in the table,   346 with a label,   346 the same
-Kauai    goose-beaked whale                           0 hours in the table,     8 with a label,     0 the same. Only in the table 0, only labels 8. No file of deployments []. With the slip rebuilt 8 hours differ
+Kauai    goose-beaked whale                           0 hours in the table,     8 with a label,     0 the same. Only in the table 0, only labels 8. No file of deployments []. With the counts moved back 8 hours differ
 Kauai    stenellids                                2049 hours in the table,  2049 with a label,  2049 the same
 Kauai    Kogia                                      170 hours in the table,   170 with a label,   170 the same
-Manawai  false killer whale                         108 hours in the table,   108 with a label,    54 the same. Only in the table 54, only labels 54. No file of deployments [8]. With the slip rebuilt 0 hours differ
+Manawai  false killer whale                         108 hours in the table,   108 with a label,    54 the same. Only in the table 54, only labels 54. No file of deployments [8]. With the counts moved back 0 hours differ
 Manawai  rough-toothed dolphin                     1569 hours in the table,  1569 with a label,  1569 the same
 Manawai  short-finned pilot whale                   377 hours in the table,   377 with a label,   377 the same
 Manawai  bottlenose dolphin and melon-headed whale   762 hours in the table,   762 with a label,   762 the same
 Manawai  Blainville's beaked whale                 5826 hours in the table,  5826 with a label,  5826 the same
 Manawai  goose-beaked whale                        1192 hours in the table,  1192 with a label,  1192 the same
 Manawai  stenellids                                1348 hours in the table,  1348 with a label,  1348 the same
-Manawai  Kogia                                      165 hours in the table,   165 with a label,   162 the same. Only in the table 3, only labels 3. No file of deployments [11]. With the slip rebuilt 0 hours differ
+Manawai  Kogia                                      165 hours in the table,   165 with a label,   162 the same. Only in the table 3, only labels 3. No file of deployments [11]. With the counts moved back 0 hours differ
 
 Hours in the deployments of the paper, of an hour that stands twice the first row
 Hawaii   false killer whale                       paper    141, labels    141, table    139

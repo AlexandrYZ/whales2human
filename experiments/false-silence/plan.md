@@ -81,11 +81,16 @@ For each stretch we take the share of its days with a label of class 11, and the
 
 ### Outcome of the addendum
 
-Counted once at 15:31:41 UTC on 28 December 2026 ([output](labels.txt)). **No trace of a search in all seven stretches.** The share of days with class 11 is 0 to 9% in them and 96 to 100% on the other days. So the three candidates of the Hawaiian table keep their place, now with the labels as evidence. The [calendar of all deployments](searched.csv) was made afterwards.
+*Correction, 28 December 2026: the line under the title of the addendum gives its time wrongly. It was made public at [15:25:39 UTC](https://github.com/lemonleks/whales2human/commit/98298a0dd6), before the count, and not at about 15:40.*
+
+Counted once at 15:31:41 UTC on 28 December 2026 ([output](labels.txt)). By the rule there is **no trace of a search in all seven stretches.** The share of days with class 11 is 0 to 9% in them and 96 to 100% on the other days, the two days beside a stretch left out. This is a name for the outcome. That nobody looked it does not prove.
+
+Afterwards we looked for all runs of hours without a label of any class ([output](runs.txt)). The seven stretches and the end of recorder 16 are the eight longest, and in six of the eight the labels do not come back before the recording ends. The [list](silences.csv) now goes by these hours and no longer by whole days.
 
 ### Not planned: five columns have slipped
 
 While we compared the hours of the table with those of the labels, five columns for Hawaii Island and two for Manawai did not fit. [The page](README.md#five-columns-have-slipped) tells what we found. It touches both counts of this plan:
 
-- **The second question** was counted on slipped columns. With the right hours ([output](again.txt)) four of the ten named cases have a D below zero with the whole range instead of three, and without the empty weeks seven instead of five. The answer by the rule stays as it was: we do not have the pattern of the paper on the table as it stands. The later count is not a planned one
+- **The second question** was counted on slipped columns. Mended ([output](again.txt)), four of the ten named cases have a D below zero with the whole range instead of three, and without the empty stretches seven instead of five. The answer by the rule stays as it was: we do not have the pattern of the paper on the table as it stands. The later count is not a planned one
 - **The first question** used marked and unmarked hours of all kinds together. We did not count it again, since its control had failed
+- The rule for the stretches is now applied to each recorder by itself. Before, the days on which 16 and 17 both ran were counted together. By itself recorder 16 has an eighth stretch, 24 March to 2 April 2014, after its good data had ended. It was kept apart from the start
