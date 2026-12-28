@@ -113,6 +113,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3562 · A timing cutoff separates every constructed archive label before listening](coda-transfer.md). Obtain independently labeled examples of both classes on one device within each archive.
 
+[T-3876 · Reconnecting two tracks](visual-crossing.md) · No horizontal reversal occurred in 979 eligible windows. At 10° both streams agreed uniquely in 17 and preserved both names each time. Keeping sides recovered all 905 assignments with a shift control. Use permitted video with two independently tracked animals visible through a change of sides and keep sound hidden from the visual reviewers. @eugeneasib · [#3876](https://github.com/DenisSergeevitch/whales2human/pull/3876) Review update. Untestable. Ali stayed anatomically left of Daren in all 79 retained pairs. Acoustic order disagrees in 22/79. Of 17 joint keeps, 16 have a successor. The shifted control ties the joint score in 081356. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3876#pullrequestreview-6521341686).
+
 [T-3586 · Counting within-event gaps as pauses can reverse a planted effect](pause-bias.md). Separate adjustment gaps from the event definition and verify detection coverage before fitting.
 
 [T-3561 · Eight usable joint file pairs yield no eligible short run for confirmation](dual-confirm.md). Check the second-recorder procedure on independently labeled events with measured visibility.

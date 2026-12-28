@@ -1035,6 +1035,8 @@ main case order, fits, tag and omitted-date gains and the ten maxima
 at each rotation. Use global_id across files and cycle within each.
 
 
+**T-3876 · Reconnecting two tracks** · @eugeneasib · [#3876](https://github.com/DenisSergeevitch/whales2human/pull/3876) · No horizontal reversal occurred in 979 eligible windows. At 10° both streams agreed uniquely in 17 and preserved both names each time. Keeping sides recovered all 905 assignments with a shift control. [Report and replay](visual-crossing/README.md) · [Plan](visual-crossing/plan.md) · [Output](visual-crossing/result.txt). Review update. Untestable. Ali stayed anatomically left of Daren in all 79 retained pairs. Acoustic order disagrees in 22/79. Of 17 joint keeps, 16 have a successor. The shifted control ties the joint score in 081356. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3876#pullrequestreview-6521341686).
+
 ## Paired products
 
 [T-3494 results](../theories/failed/paired-products.md) · [Plan](paired-products-plan.md) · [Norway search](paired-products-archive.md)
