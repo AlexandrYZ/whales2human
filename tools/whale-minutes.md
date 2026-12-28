@@ -198,12 +198,15 @@ It says which whales are lost first, not how many are missing at a place. Most o
 
 ```python
 halves = pd.read_csv("experiments/whale-minutes/halved.csv.gz", dtype={"recorder": str})   # two lines for each fast track, one for each half of its clicks
-fast = halves[(halves.steady >= 60) & halves.uneven.between(0.5, 10, inclusive="left") & halves.interval.between(0.8, 1.2)]   # a half that passes as a slow whale
+track = ["recorder", "recording", "whale"]
+halves = halves.merge(likely[track + ["interval"]], on=track, suffixes=("", "_whole"))                       # the same days and recordings as in `paced`
+passes = (halves.steady >= 60) & halves.uneven.between(0.5, 10, inclusive="left") & halves.interval.between(0.8, 1.2)   # as a slow whale
+fast = halves[passes & halves.interval_whole.between(0.4, 0.6)]
 slow = paced[paced.interval.between(0.8, 1.2)]
-share = len(fast) / 2 / (len(fast) / 2 + len(slow))   # of the fast ones among both, equally hard to find. Take the same days and recordings for both
+share = len(fast) / 2 / (len(fast) / 2 + len(slow))   # of the fast ones among both, equally hard to find
 ```
 
-A line has the pace and the loudness that the whale would have had with half of its clicks. For `fast` of 0.40 to 0.60 s take only the tracks whose `interval` in `whales` is so.
+In `halves` the columns `interval` and `loud` are what the whale would have had with half of its clicks.
 
 **An example: are the faint whales at the entrance of the Gulf of Maine really fast?** Fast is 0.40 to 0.60 s here, slow 0.80 to 1.20 ([output](../experiments/whale-minutes/halved-entrance.txt)):
 
@@ -215,7 +218,7 @@ A line has the pace and the loudness that the whale would have had with half of 
 
 By the plan **the faint ones are still fast more often,** by 51 points (38 to 61), and what is left is not small. So our program is a part of it and not the most. Why the faint ones are fast it does not say: they may be farther away, or click more softly because they click fast.
 
-It cannot say how many whales there are, only that both kinds are missed alike. It says nothing between 0.66 and 0.80 s and nothing about the size, because the pulses cannot be read again without the sound. The check was made at recorders with 16,000 samples a second.
+**What it cannot do.** It does not say how many whales there are, only that both kinds are missed alike. It may take away too many fast ones rather than too few, because whales that are slow by nature were found more often than the halved ones in the test above. It says nothing between 0.66 and 0.80 s, and nothing about the size, because the pulses cannot be read again without the sound. Only 5 of the 66 whales of the check are from the entrance of the Gulf, and all from recorders with 16,000 samples a second.
 
 ## Which way is up? Some published directions were wrong
 
