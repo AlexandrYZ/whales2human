@@ -147,7 +147,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3598 · A fitted delay cannot reliably assign competing click lists to tags](tag-motion-clicks.md). Repeat with independent source labels and new encounters.
 
-[T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo.md). Seek independent direct and reflected arrival labels before range inference. [Adding hydrophone votes](autec-echo.md#which-peak-was-first) changed order relative to another peak in 121 of 641 comparisons.
+[T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo.md). Seek independent direct and reflected arrival labels before range inference.
 
 [T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
 
@@ -653,6 +653,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-1730 · A neighbouring clan before and after](foreign-accent.md) | Undetermined: after a neighbouring clan was near, 3.8% of the way to its codas (−5% to +27%). Two clans met within days of each other outside the Pacific catalogue, 25 codas or more on each day. |
 | [T02 · Earlier pace agreement and wearer persistence](wearer-pace-persistence.md) | Inconclusive. Seek independently localized exchanges where older and crossed pace agreement differ. |
 | [T02 · Three-way assignments](arrival-proof.md) | Test whether whole sequences with gaps reject more false links than pairwise decisions on independently localized arrivals. |
+| [T-3552 · Which peak was first?](autec-echo.md#which-peak-was-first) · @ormeilu [#4356](https://github.com/DenisSergeevitch/whales2human/pull/4356) | Adding hydrophone votes changed order relative to another peak in 121 of 641 comparisons. Check with independently timed direct arrivals and echoes. |
 | [T-3313 · Can a third hydrophone check a predicted sequence of arrivals?](third-hydrophone-check.md) | No third BLE recorder in the checked ADEON archive. In the Bahamas a third hydrophone matches 38/431 late pairs vs at most 29 under time shifts in one set, 9/78 vs up to 11 in the other. Only the set described as one vocalizer with reverberation clears the planned control. That result depends on one block. |
 | [T-1741 · Opening mismatch and count change](count-surprise.md) | The warning received zero weight. [Testing repetition](count-repeat-transfer.md) left the direction open. Seek localized calls with checks on the audio and motion. |
 | [T-2826 · A surface return on a 100 m line?](canyon-ray.md) · @gulldan [#2826](https://github.com/DenisSergeevitch/whales2human/pull/2826) | One measured spacing rules out a family of paths under explicit errors. A pair of emitters can still match a single source on the line. |
