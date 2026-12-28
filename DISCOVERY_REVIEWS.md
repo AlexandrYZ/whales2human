@@ -7052,3 +7052,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @ormeilu · [#3766](https://github.com/DenisSergeevitch/whales2human/pull/3766) · No discovery changed. [Choosing one direction](theories/failed/pace-memory.md) missed the 1% target on reused Hawaiian tracks. The moving array cannot establish a listener or revise the [fixed-site result](discoveries/shared-hour.md).
+2026-12-27 · @ormeilu · [#3767](https://github.com/DenisSergeevitch/whales2human/pull/3767) · No discovery changed. [T-2251](experiments/posture-once/README.md) reproduced the forecast gain on reused dates, but two of 18 largest disjoint sets favored movement before the sound. No Listener check changed.
+
