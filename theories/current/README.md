@@ -434,6 +434,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4235 · Can hidden turns explain both sensors?](turn-average.md) Four readings can be needed to bound the spread of orientations that would explain two averaged vectors. Test a measured filter and independent arrivals. The bound failed the timing criterion.
+
 [T-4234 · Can a clock jump join two sequences?](coverage-clock.md) One step cannot overturn the proposed gap correction, but a temporary displacement can. No search-click pattern verifies the disputed file locally.
 
 [T-4233 · A tempo contrast can persist when the codas change places](episode-order.md) · @weals-theater · [#4233](https://github.com/DenisSergeevitch/whales2human/pull/4233). A +0.491 difference on 14 days retains +0.456 when transition kinds stay attached to marks, +0.371 without them and +0.466 with count retained.
