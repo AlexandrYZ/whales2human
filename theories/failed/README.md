@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-- [T-4182 · Edge vs. interior interval ratio in Dominica 5R1 regular codas (S01)](s01-5r1-edge-vs-interior-ratio.md) · @kviz781 · [#4182](https://github.com/DenisSergeevitch/whales2human/pull/4182) (`P1 = -0.0182`, `p = 0.0631`, `NOT_SUPPORTED`, reused `S01`).
+- [T-4182 · Edge vs. interior interval ratio in Dominica 5R1 regular codas (S01)](s01-5r1-edge-vs-interior-ratio.md) · @kviz781 · [#4182](https://github.com/DenisSergeevitch/whales2human/pull/4182) (`P1 = -0.0174`, `p = 0.0815`, `NOT_SUPPORTED`, reused `S01`).
