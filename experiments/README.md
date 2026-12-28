@@ -41307,6 +41307,56 @@ Expect 3,528 calls, 16 years and agreement of 59.92%, 60.79%,
 also prints regional and annual scores, example mistakes by CSV
 line and a post hoc refit without the largest visit.
 
+## Two numbers for the ground at rocky islands
+
+[Page](../theories/current/rocky-islands.md) · [Plan](rocky-islands/plan.md) · [Details](rocky-islands/details.md) · Output: [the count](rocky-islands/verdict.txt), [with the first list alone](rocky-islands/verdict_first.txt), [with whales of five windows](rocky-islands/verdict_five.txt), [as the plan first stood](rocky-islands/verdict_firstplan.txt), [beside the rules](rocky-islands/beside_rules.txt), [other limits](rocky-islands/limits.txt), [every place and every odd recording](rocky-islands/more.txt), [first half against second half](rocky-islands/mooring.txt), [the window at the strongest return](rocky-islands/verdict_strongest.txt), [the stretch against the sonar](rocky-islands/stretch_sonar.txt), [how sure it can be](rocky-islands/power_here.txt) · Before the count: [the same on known sound](rocky-islands/known.txt), [the height of the hydrophones](rocky-islands/heights.txt), [the depth of the water](rocky-islands/depths.txt), [whales of three minutes](rocky-islands/short_gulf.txt), [how many recordings it takes](rocky-islands/power.txt) · Tables: [every whale, and why it counts or not](rocky-islands/counted.csv), [every minute](rocky-islands/minutes.csv), [every echo](rocky-islands/courses.csv), [943 recordings with size and SHA-256](rocky-islands/recordings.csv), [the ship's sonar, file by file](rocky-islands/sonar_files.csv), [right at each recorder](rocky-islands/sonar_spots.csv), [its files with SHA-256](rocky-islands/judge_files.csv), [114,138 recordings with their loud clicks](rocky-islands/looked.csv.gz), [the recorders](rocky-islands/recorders.csv)
+
+**The counts need no sound,** only the tables here, Python 3.12, NumPy, SciPy and Numba, and Matplotlib for the pictures. They take about a minute and a half on one core. Everything new goes into a fresh folder.
+
+```sh
+cd experiments/rocky-islands; D=$(mktemp -d); export NUMBA_CACHE_DIR="$D"
+python3 who_counts.py whales.csv minutes.csv beside.csv "$D/all.csv"
+python3 second_look.py join "$D/all.csv" second_hours.csv "$D/counted.csv" "$D/counted_first.csv"      # both lists as one, and the first alone
+python3 sonar.py places sonar_files.csv > "$D/sonar.csv"
+python3 verdict.py counted.csv sonar.csv > "$D/verdict.txt"                                            # both rules of the plan
+python3 verdict.py "$D/counted_first.csv" sonar.csv > "$D/verdict_first.txt"                           # the same with the first list alone
+python3 verdict.py counted_five.csv sonar.csv > "$D/verdict_five.txt"                                  # the same with whales of five windows
+python3 verdict.py counted_firstplan.csv sonar.csv > "$D/verdict_firstplan.txt"                        # the same with everything as the plan first stood
+python3 verdict.py counted_strongest.csv sonar.csv > "$D/verdict_strongest.txt"                        # the same with the window at the strongest return
+python3 beside_rules.py counted.csv known_three.csv sonar.csv > "$D/beside_rules.txt"
+python3 limits.py whales.csv minutes.csv beside.csv second_hours.csv sonar.csv > "$D/limits.txt"
+python3 more.py counted.csv courses.csv hours.csv second_hours.csv > "$D/more.txt"
+python3 noise_out.py counted.csv known_three.csv > "$D/noise_out.txt"                                   # with noise and loudness taken out
+python3 mooring.py counted.csv known_three.csv > "$D/mooring.txt"; python3 strongest.py outside counted.csv courses.csv > "$D/outside.txt"
+python3 power_here.py known_three.csv counted.csv > "$D/power_here.txt"
+python3 stretch_sonar.py known_three.csv sonar_files.csv sonar_spots.csv counted.csv counted_first.csv counted_five.csv counted_firstplan.csv counted_strongest.csv > "$D/stretch_sonar.txt"
+python3 verdict.py known_counted.csv > "$D/known.txt"; python3 depths.py depths.csv > "$D/depths.txt"
+python3 laid_in_here.py table laid_in.csv > "$D/laid_in.txt"
+python3 power.py known_counted.csv known.csv hours.csv > "$D/power.txt"                                 # the longest, about 35 seconds
+python3 figure.py counted.csv courses.csv "$D" sonar.csv known_three.csv                               # places.png, course.png, both.png, sonar.png
+for f in counted.csv sonar.csv verdict.txt verdict_first.txt verdict_five.txt verdict_firstplan.txt verdict_strongest.txt beside_rules.txt limits.txt more.txt mooring.txt noise_out.txt outside.txt power_here.txt stretch_sonar.txt known.txt depths.txt laid_in.txt power.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
+```
+
+Expected: 19 lines that end in "is the same". The pictures can differ by some bytes with another Matplotlib.
+
+**From the sound:** the recordings lie in `gs://noaa-passive-bioacoustic/pifsc/audio/pipan_200`, names and SHA-256 in [recordings.csv](rocky-islands/recordings.csv). This needs soundfile, too, and a fast line: 290 GB took us about 80 minutes on four processor cores. `$SETS`, `$FIVE`, `$KNOWN` and `$LAID` are empty folders outside the repository, and the tables go to `$D`.
+
+```sh
+python3 read_islands.py hours.csv "$SETS" 4; python3 read_islands.py second_hours.csv "$SETS" 4
+python3 islands.py ../two-numbers/two_numbers.py "$D/whales.csv" "$D/courses.csv" "$SETS"/*.pkl
+python3 islands.py ../two-numbers/two_numbers.py minutes "$D/minutes.csv" "$SETS"/*.pkl
+python3 islands.py ../two-numbers/beside.py "$D/beside.csv" "$SETS"/*.pkl
+python3 recordings.py "$D/recordings.csv" hours.csv,second_hours.csv counted.csv "$SETS"
+python3 strongest.py "$D/strong" "$SETS"/*.pkl                                                          # then who_counts.py and second_look.py on its tables, for counted_strongest.csv
+LEAST=5 python3 read_islands.py hours.csv "$FIVE" 4; LEAST=5 python3 read_islands.py second_hours.csv "$FIVE" 4      # then the same steps, for counted_five.csv
+python3 read_islands.py known.csv "$KNOWN" 4                                                            # the 102 known recordings, then the same steps, for known_three.csv
+KEEP_CLICKS=1 python3 read_islands.py laid_in_hours.csv "$LAID" 4; python3 laid_in_here.py "$D/laid_in.csv" 2 "$LAID"/*.npz
+python3 short_whales.py places known_three.csv "$KNOWN"/*.pkl > "$D/short_places.txt"
+python3 sonar.py judge.csv recorders.csv "$D" > "$D/sonar_files.csv"                                    # 433,147,715 bytes of ship's sonar from data.ngdc.noaa.gov
+python3 sonar.py judge_spots.csv recorders_spots.csv "$D" | grep -v ,500, > "$D/sonar_spots.csv"          # the same files, right at each recorder
+cut -d, -f3 depths.csv | tail -n +2 | sort -u > "$D/files"; python3 depths.py read recorders.csv "$D/files" > "$D/depths.csv"
+```
+
 ## Five forecasts at click five
 
 [T-893 plan](crossings-plan.md) · [Report](../theories/failed/crossings.md)
