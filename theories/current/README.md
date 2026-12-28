@@ -237,6 +237,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3223 · Blue whale call marks and next lunges](blue-whale-call-mark-lunge.md) found zero eligible forecasts on the reused pair. Synchronized tags with verified arrivals, calibrated depth and sufficient marks during feeding would make the comparison possible.
 
+[T-3929 · Vertical motion before a buzz](dive-irregularity.md) · Across 4,485 forecasts the Brier gain was 0.00051949 with 8/12 tags improved. It stayed positive on 2,811 ordered windows but reversed to −0.00152842 on 359 duration-consistent windows from nine tags. Test independent deployments with recorded start times, feature availability and documented coverage at each segment width. @eugeneasib · [#3929](https://github.com/DenisSergeevitch/whales2human/pull/3929) Review update. After @crimeacs’s review we held the final nine tags fixed. Ordered gain was already −0.000323 before the duration screen. Without tag 12 the strict gain is +0.000716.
+
 [T-3417 · AR40 coverage of BLE paired minutes](ble-cruise-track.md) · @eugeneasib · [#3417](https://github.com/DenisSergeevitch/whales2human/pull/3417). GNSS covered 405/570 minutes. Three adjacent minutes in one pair qualified. Of 141 contrasts, 122 had coverage and none qualified. Check the complete recording inventory during the departure.
 
 [T-3221 · Address and recency in AMI](ami-address-switch.md) compares first speakers when two rules nominate different people. Cue-time address evidence and clear timing at the act boundary are open.
