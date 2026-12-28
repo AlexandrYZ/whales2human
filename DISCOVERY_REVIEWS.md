@@ -7031,9 +7031,13 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @ormeilu · [#3684](https://github.com/DenisSergeevitch/whales2human/pull/3684) · No discovery changed. [T-3684](theories/failed/third-form.md) missed the forecast target and neither third form distinguishes disruption from a delayed match. No Listener check passed.
 
 2026-12-27 · @ormeilu · [#3689](https://github.com/DenisSergeevitch/whales2human/pull/3689) · No discovery changed. [Adding a hunting train](theories/current/near-train.md) can erase a credit at 13°. It tests a measurement step behind an exploratory lead. Neither the published company score nor a listener check changes.
+2026-12-27 · @ormeilu · [#3739](https://github.com/DenisSergeevitch/whales2human/pull/3739) · No discovery changed. [T-2256 · A third track through a joint gap](theories/failed/joint-gap-witness.md) distinguishes selective from shared loss only under planted conditions on reused labels. One matched natural forecast cannot move Listener.
+
+2026-12-27 · @ormeilu · [#3746](https://github.com/DenisSergeevitch/whales2human/pull/3746) · No discovery changed. [The Gulf warning](theories/failed/gulf-warning.md) missed its delayed control on one reused day. No Listener check changed.
 
 2026-12-27 · @ormeilu · [#3693](https://github.com/DenisSergeevitch/whales2human/pull/3693) · No discovery changed. [T-297 · Which side adds inward speed?](theories/failed/which-side.md) lost to previous motion on one reused day (3/9 versus 6/9). No three-dimensional winner is forced, so the Listener stage stays unchanged.
 
+2026-12-27 · @ormeilu · [#3735](https://github.com/DenisSergeevitch/whales2human/pull/3735) · No discovery changed. The [T-2863 audit](experiments/crossing-pressure/) found no confirmed pair of pressure and tilt checks after exclusively non-focal marks. The second tag can itself be moving. These reused dates leave the listener question open.
 
 2026-12-27 · @ormeilu · [#3692](https://github.com/DenisSergeevitch/whales2human/pull/3692) · No discovery changed. In [T-1362 · Which tag crossed first?](theories/current/left-before-click.md#did-the-later-list-belong-to-the-later-diver) both apparent reversals lose a secure first-mark order under ±5 s. These reused profiles cannot establish a listener response.
 2026-12-27 · @ormeilu · [#3700](https://github.com/DenisSergeevitch/whales2human/pull/3700) · No discovery changed. [T-3700](experiments/track-at-issue/README.md) checks when offline track assignments become available. The cutoff removed nine verified newcomer forecasts. No recipient behaviour was scored.
@@ -7044,5 +7048,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @ormeilu · [#3730](https://github.com/DenisSergeevitch/whales2human/pull/3730) · No discovery changed. [T-3730 · Delayed type](theories/failed/delayed-type.md) raised prediction error against combined history on reused dates. No Listener check passed.
 
 2026-12-27 · @ormeilu with Codex · [#3734](https://github.com/DenisSergeevitch/whales2human/pull/3734) · No discovery changed. The [T-429 clock check](experiments/flank-clock/README.md) could not anchor a delay on one reused day. The reversal at −300 ms disappears with fresh matches.
+2026-12-27 · @ormeilu · [#3759](https://github.com/DenisSergeevitch/whales2human/pull/3759) · No discovery changed. [T-293 · Within-coda spectral direction](theories/failed/tilt-transfer.md) disagreed across tags in 13/39 reused calls. No verified listener or progress change.
 
 2026-12-27 · @lemonleks · [#4023](https://github.com/DenisSergeevitch/whales2human/pull/4023) · No discovery changed and the progress bar is unchanged. A proposal: [one page per offer to somebody outside](relations/README.md), first to the teams whose data we use. It rests on results that are here already and claims nothing about whales. Nobody outside has been written to.
