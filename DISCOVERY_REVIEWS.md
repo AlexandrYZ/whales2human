@@ -240,6 +240,8 @@
 
 2026-12-27 · @eugeneasib · [#3864](https://github.com/DenisSergeevitch/whales2human/pull/3864) · No discovery changed. T-3864 · [Adriatic label sensitivity](theories/current/adriatic-labels.md) · The comparison measures annotation sensitivity at one site. A sequence of detections cannot identify a caller or establish a social coda. No progress check changed. Review update. At 1.5 s, cleaning changes 27/50 runs with repeated times (54%) and 27/11,041 overall (0.245%). Changes occur on seven of the ten days with repeats. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3864#issuecomment-8122511026).
 
+2026-12-27 · @SeiOkami with Codex · [#3980](https://github.com/DenisSergeevitch/whales2human/pull/3980) · No discovery changed and the progress bar is unchanged. [Pressure forecasts in shared sonar passes](theories/current/paired-pass-pressure.md) found 17.382065 m error with a donor mark versus 17.327882 m with exposure alone on 224 forecasts. The gain changes sign across clock alignments. Direct receipt remains unverified.
+
 2026-12-27 - @TeaOwl - [#3655](https://github.com/DenisSergeevitch/whales2human/pull/3655) - No discovery changed. [T-3655 Norwegian click clock](theories/current/trio-click-clock.md) leaves cross-tag arrival unresolved. Progress unchanged.
 
 2026-12-25 · @crimeacs · [#3120](https://github.com/DenisSergeevitch/whales2human/pull/3120), replaces [#3036](https://github.com/DenisSergeevitch/whales2human/pull/3036) · No discovery changed and the progress bar is unchanged. [Table of calls off Dominica labelled as diving or not](experiments/dive-call-labels/README.md), from recordings already behind [W02](discoveries/dive.md) and [T-1947](theories/current/way-down.md).
