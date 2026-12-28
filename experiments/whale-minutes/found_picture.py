@@ -58,12 +58,12 @@ for level in LEVELS:
 strict = lambda k, ver, level: np.mean([r["found"] == "yes" and float(r["loud"]) >= 20 for r in rows if r["kind"] == k and r["version"] in ver and int(r["level"]) == level])
 print("If only tracks with `loud` of 20 or more are kept, of the whales at a true 20 dB there are left: fast " + f"{strict('fast', ('all',), 20):.0%}, the same half as fast {strict('fast', ('half', 'other half'), 20):.0%}, slow by nature {strict('slow', ('all',), 20):.0%}")
 kept = [int(r["level"]) for r in found if float(r["loud"]) >= 20]
+print(f"   such tracks: {len(kept)}, of them {sum(x < 18 for x in kept)} from a true level under 18 dB, the lowest {min(kept)}")
 whole = {(r["recorder"], r["recording"], r["version"]): float(r["pace"]) for r in csv.DictReader(open("found-pace.csv"))}  # usual time between all clicks of the whale, as it was turned down
 good = [r for r in found if int(r["steady"]) >= 60 and 0.5 <= float(r["uneven"] or 99) < 10 and float(r["fit"] or 0) >= 70]
 wrong = lambda some, true: f"{sum(abs(float(r['interval']) / true(r) - 1) > 0.1 for r in some)} of {len(some)}"
 print("Good for questions of pace, but wrong by more than 10%: against the clicks of the part that was followed, against all clicks of the whale")
 for name, some in (("all", good), ("the halved ones", [r for r in good if "half" in r["version"]])):
     print(f"   {name}: {wrong(some, lambda r: float(r['true_interval']))}, {wrong(some, lambda r: whole[r['recorder'], r['recording'], r['version']])}")
-print(f"   such tracks: {len(kept)}, of them {sum(x < 18 for x in kept)} from a true level under 18 dB, the lowest {min(kept)}")
 usual = lambda k, ver: np.median([float(r["true_interval"]) for r in found if r["kind"] == k and r["version"] in ver and r["true_interval"]])
 print(f"True time between clicks where found, middle one: fast {usual('fast', ('all',)):.2f} s, the same half as fast {usual('fast', ('half', 'other half')):.2f}, slow by nature {usual('slow', ('all',)):.2f}")

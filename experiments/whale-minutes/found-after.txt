@@ -15,8 +15,8 @@ Whales with pulses 5 ms or more apart: 14 fast, 12 slow. Found and with such pul
    18 dB: fast 100%, the same half as fast 75%, slow by nature 83%
    20 dB: fast 100%, the same half as fast 75%, slow by nature 83%
 If only tracks with `loud` of 20 or more are kept, of the whales at a true 20 dB there are left: fast 94%, the same half as fast 77%, slow by nature 86%
+   such tracks: 286, of them 40 from a true level under 18 dB, the lowest 10
 Good for questions of pace, but wrong by more than 10%: against the clicks of the part that was followed, against all clicks of the whale
    all: 19 of 686, 58 of 686
    the halved ones: 10 of 316, 38 of 316
-   such tracks: 286, of them 40 from a true level under 18 dB, the lowest 10
 True time between clicks where found, middle one: fast 0.53 s, the same half as fast 1.02, slow by nature 0.96
