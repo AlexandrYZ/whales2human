@@ -40867,6 +40867,21 @@ python3 -I experiments/surface_pairs.py "$D/S01/sperm-whale-dialogues.csv" "$D/S
 
 154 directed links, six eligible windows, no crossings. One false alarm vs zero for both controls. All 57 later links began below 44 m. Inconclusive. Seek both tempos before verified departures on new paired tags.
 
+## Earlier depths and arrival differences
+
+[T-1514 follow-up](depth-delay/README.md) · [Plan](depth-delay/plan.md).
+Use the [two T-505 inputs](#t-505-norwegian-pressure-time) in D
+outside the checkout. With Python 3.12 and the [listed versions](depth-delay/README.md#replay)
+run from the root.
+
+```sh
+python -I experiments/depth-delay/test_method.py &&
+python -I experiments/depth-delay/run.py "$D"
+```
+
+Expect nine tests. The main run prints `Decision pass` and the
+stricter 2 ms comparison prints `Decision fail`.
+
 ## T-505 Norwegian pressure time
 
 [Question and results](../theories/current/pressure-time.md) ·
@@ -54989,6 +55004,20 @@ python3 -I experiments/birth_specificity.py "$HOME/whales2human-inputs" --out /t
 
 Expect `5,727` usable S05 calls (`625` in the delivery window, `723` excluded by the two-minute buffer, `4,379` in other retained phases), `2,746` deduplicated S01 calls across the seven development dates (after removing `270` cross-tag duplicates), `760` comparison rows written to `--out`, and `0` of `40` rules passing the specificity criteria (best supported rule: W03 split five with `177/625` delivery hits, `10.06%` equal-date S01 flag rate, `2.77%` modeled PPV at 1% prevalence).
 
+## Timing bounds on two different Norwegian whales
+
+[T-1514 follow-up](../theories/failed/two-whale-clock.md) · [Plan](two-whale-clock/plan.md).
+Python 3.12, standard library. Use only [S429C clall.txt](click-imprint/README.md#inputs-and-commands)
+in D outside the checkout.
+
+```sh
+python -I experiments/two-whale-clock/test_method.py &&
+python -I experiments/two-whale-clock/run.py "$D/S429C/clall.txt"
+```
+
+Expect eight tests, `forecast gate False`, `hindsight support True`
+and `42 38 32 26 416` in the first run.
+
 ## Finding two tags without clocks
 
 [T-1514 search, checks and replay](nor-control/README.md) · 19 Norwegian lists, one known double deployment missed.
@@ -67048,6 +67077,8 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 [Result](../theories/failed/group-pace-agreement.md) · [Frozen trio plan](group-pace-agreement/plan.md) · [Follow-up frozen after trio score](group-pace-agreement/context-plan.md) · [Blob pins](group-pace-agreement/inputs.json) · [Primary summary](group-pace-agreement/summary.json) · [Context summary](group-pace-agreement/context-summary.json) · [Independent check](group-pace-agreement/check.txt). Run fetch.py, score.py, context_score.py and check.py with the pinned cache and exact commands on the report. Expect 62/28 and 544/284 issued/scored, 10 and 97 scored dates, all five gates false, RECOUNT PASS.
 
 - [T-4253 · Paired signs in the listener audit](listener-audit-paired-dates/README.md) compares exact null passage under independent and paired encounter signs.
+[T-4405 · Runs ending at two marks](surviving-windows/README.md) · [Plan](surviving-windows/plan.md) · [Proof](surviving-windows/proof.md) · [Count check](surviving-windows/recover.py) · [#4405](https://github.com/DenisSergeevitch/whales2human/pull/4405) · @weals-theater with OpenAI Codex. Joint counts can identify the direction under factorized stopping. The recordings cannot test that assumption.
+
 ## Matching intervening calls
 
 [T-3860 plan](common-history/plan.md) · [Replay](common-history/README.md) · [Report](../theories/failed/common-history.md). Compare local and paired histories in #3842.

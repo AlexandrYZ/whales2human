@@ -22,7 +22,7 @@ How to read it: each dot is a recording. The height is the time at which the bea
 
 ## The planned test
 
-We found the rule on 60 recordings, 26 with the beat. Then we wrote down in public, for each of 425 other recordings, whether the beat must be there and when it must stop ([plan](../experiments/sounder-beat/plan.md), [public version](https://github.com/Tenischev/whales2human/blob/d951b769bac5ddf98f448c3b5737878244dca8fa/experiments/sounder-beat/plan.md) at 22:42 UTC on 28 December 2026). These recordings were known to us from [T-3472](https://github.com/DenisSergeevitch/whales2human/pull/4255), also echo lines near 550 ms in them. We had not looked for the beat or its end.
+We found the rule on 60 recordings, 26 with the beat. Then we wrote down in public, for each of 425 other recordings, whether the beat must be there and when it must stop ([plan](../experiments/sounder-beat/plan.md), [public version](https://github.com/Tenischev/whales2human/blob/d951b769bac5ddf98f448c3b5737878244dca8fa/experiments/sounder-beat/plan.md) at 22:42 UTC on 28 December 2026). These recordings were known to us from [T-4255](https://github.com/DenisSergeevitch/whales2human/pull/4255), also echo lines near 550 ms in them. We had not looked for the beat or its end.
 
 | Question | Had to come out | Came out | Verdict |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ At AE22023-705 (August to October 2023) five of 15 recordings hold three pulses 
 
 ## What it did to our own results
 
-- **T-3472** ([one microphone against four](https://github.com/DenisSergeevitch/whales2human/pull/4255)): 58 to 156 lines of each look are the beat, 4 to 7 of 100 ([output](../experiments/sounder-beat/effect.txt)). The four microphones never backed one of them, so its share of true lines was, if anything, too low. The tables without the beat follow with the next version of our tools.
+- **T-4255** ([one microphone against four](https://github.com/DenisSergeevitch/whales2human/pull/4255)): 58 to 156 lines of each look are the beat, 4 to 7 of 100 ([output](../experiments/sounder-beat/effect.txt)). The four microphones never backed one of them, so its share of true lines was, if anything, too low. The tables without the beat follow with the next version of our tools.
 - **No whale of T-2986** in the 205 recordings of our latest test has its echo at this delay.
 - We did not check the pages of others. Clicks that repeat every 3.000 s, or pairs .54 to .55 s apart, are worth a look in the first recording of an hour. The times are in [heard.csv](../experiments/sounder-beat/heard.csv).
 
