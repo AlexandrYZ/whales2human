@@ -40486,6 +40486,8 @@ shifted scores and the preceding-activity confusion tables.
 [Report](../theories/failed/buzz-arrival.md) · [Plan](buzz-arrival/plan.md)
 · [Inputs, commands and checks](buzz-arrival/README.md)
 
+[T-385 · Did the full two-second buzz cue fit before the warning?](buzz-receipt/README.md) · [Plan](buzz-receipt/plan.md) · [Replay](buzz-receipt/README.md#replay) · [Independent count](buzz-receipt/recount.py). Nine of 218 decisions were early under the stated limits. No delayed ending was excluded.
+
 Using two previously studied Norwegian pairs, compare the 12 early
 endings in [#350](https://github.com/DenisSergeevitch/whales2human/pull/350)
 with modeled sound travel. Rebuild 6,874 later decisions and check
