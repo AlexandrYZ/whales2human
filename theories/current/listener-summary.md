@@ -101,6 +101,8 @@ still leaves the choice between responding to a partner's buzz and
 discounting one's own. Score a named recipient's absolute chance of
 starting, including windows when both or neither start.
 
+In the [first-start check](../failed/buzz-entry.md), 27 of 81 positive targets with no earlier mark known on B already had a start in the hidden minute. Counting those as early starts, the shared update lost to B alone. Test the direct adjustment on new pairs with both descent times and a record of the intervening minute.
+
 **Was the plan there first?** *Added 25 December 2026 in [#2810](https://github.com/DenisSergeevitch/whales2human/pull/2810):* git shows it before the first outcome file on 281 of the 303 pages, open and retired alike. Half of these plans are less than 8 minutes older, so this shows order and not that nobody had looked. Three pages say themselves that the public plan came after the score ([T-2810](../../experiments/plan-order/README.md)).
 
 ## Traps, each met on several pages

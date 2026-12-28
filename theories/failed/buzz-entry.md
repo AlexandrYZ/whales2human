@@ -7,6 +7,7 @@ A different update tried afterwards beat B's record on four pairs.
 Most of that gain came from one pair.
 
 T-1286 · @ormeilu with OpenAI Codex · exploratory · 28 December 2026
+· [#4293](https://github.com/DenisSergeevitch/whales2human/pull/4293)
 · [Plan](../../experiments/buzz-entry/plan.md)
 · [Replay and checks](../../experiments/buzz-entry/README.md)
 · [Movement and hunting guide](../current/listener-summary.md)
@@ -54,8 +55,9 @@ leaving the original scoring of any start intact.
 
 We refit on 465 earlier opportunities with 43 firsts. A recipient
 qualifies before the outcome when the shallow boundary is known on
-both tags and B has no mark yet. Nine of 382 lacked A's boundary,
-including one of the remaining 54 positives. All 373 had follow-up.
+both tags and B has no mark yet. Nine of 382 lacked A's boundary.
+One of those nine was among the 27 early starts and another was
+among the 54 remaining positives. All 373 had follow-up.
 A start in B's intervening minute counts against the prediction, as
 does returning above 20 m by the target boundary. Keep either outcome
 on A. The 53 firsts come from 63 recipient depth runs on just four
