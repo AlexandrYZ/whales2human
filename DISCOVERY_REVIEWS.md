@@ -7295,3 +7295,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4247](https://github.com/DenisSergeevitch/whales2human/pull/4247) · [T-4247](experiments/travel-window/README.md) · No discovery changed. Two numerical estimates can agree even when admissible source locations give opposite answers about available travel time. The measured windows and earlier inconclusive pace result remain unchanged. No hearing or reaction established.
 
+2026-12-28 · @weals-theater · [#4249](https://github.com/DenisSergeevitch/whales2human/pull/4249) · No discovery changed. [T-4249](experiments/second-pairing/README.md) missed its limit on disagreements in stereo opening assignments. The catalogue comparison cannot identify animals or establish a listener response. No replication or progress check.
+
