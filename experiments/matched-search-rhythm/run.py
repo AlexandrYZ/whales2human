@@ -50,8 +50,19 @@ def swap(trains, anchors):
     return result
 
 
-def compare(data, rate, early, trains, single=False):
-    # Each column is scored on the same raw samples for both candidate schedules.
+def translate(trains):
+    """Post-score check. Keep the donor gaps and subsecond positions intact."""
+    mid = trains[..., [0, -1]].mean(axis=-1)
+    offset = np.rint(mid - mid[:, ::-1])
+    donor = trains[:, ::-1]
+    moved = donor + offset[..., None]
+    assert np.all(abs(mid - moved[..., [0, -1]].mean(axis=-1)) <= .5 + 1e-9)
+    assert np.all(abs(np.diff(moved) - np.diff(donor)) <= 1e-9)
+    return moved
+
+
+def compare(data, rate, early, trains, extra=False):
+    # Use a single fit on early blocks for every alternative and clock shift.
     d = np.diff(data.astype(float), 2, axis=0)
     w = template(np.stack([vector(d, t, rate) for t in early]))
 
@@ -60,8 +71,10 @@ def compare(data, rate, early, trains, single=False):
                          for t in rows.reshape(-1, 48)]).reshape(-1, 2, 3)
 
     actual = scores(trains)
-    for anchors in ([ANCHORS, [0, 47]] if single else [ANCHORS]):
-        yield .5 + .5 * np.sign(actual - scores(swap(trains, anchors)))
+    yield .5 + .5 * np.sign(actual - scores(swap(trains, ANCHORS)))
+    if extra:
+        yield .5 + .5 * np.sign(actual - scores(swap(trains, [0, 47])))
+        yield .5 + .5 * np.sign(actual - scores(translate(trains)))
 
 
 def control(early, late, rate, end, index):
@@ -122,12 +135,12 @@ def diagnose(days, single):
 
 def main(table, folder):
     clicks, bounds, pins = order.inputs(table)
-    labels = ("noise", "pulse") if folder is None else ("A", "single", "M", "wide")
+    labels = ("noise", "pulse") if folder is None else ("A", "single", "M", "wide", "intact")
     results = {label: {} for label in labels}
     n_early = n_late = 0
     for index, tag in enumerate(t for day in order.DAYS for t in day):
-        print(tag, end=" ")
         if folder is None:
+            print(tag, end=" ")
             early, late = order.blocks(clicks[tag], *bounds[tag])
             rate = 12.5 if tag == "sw16_134a" else 10
         else:
@@ -150,10 +163,14 @@ def main(table, folder):
             for label, data in control(early, late, rate, bounds[tag][1], index):
                 results[label][tag], = compare(data, rate, early, trains)
         else:
-            primary, simple = compare(raw["A"], rate, early, trains, single=True)
+            primary, simple, intact = compare(raw["A"], rate, early, trains, extra=True)
             results["A"][tag] = primary
             results["single"][tag] = simple
+            results["intact"][tag] = intact
             results["M"][tag], = compare(raw["M"], rate, early, trains)
+            a = primary.mean(axis=(0, 1))
+            print(tag, f"accuracy {a[0]:.4%} shifted {a[1:].mean():.4%}",
+                  "W/T/L", *(int((primary[..., 0] == v).sum()) for v in (1, .5, 0)))
             if wide.any():
                 results["wide"][tag] = primary[wide]
             for name, value in (("win", 1), ("loss", 0)):
@@ -171,6 +188,9 @@ def main(table, folder):
         print("Control gates", abs(lift(null)) < .05 and pos[0] >= .55 and lift(pos) >= .05)
     else:
         print("Observed gates", diagnose(days["A"], days["single"]))
+        # Odd whole-second translations move the 12.5 Hz tag by half a sample.
+        ten = np.mean([v for k, v in days["intact"].items() if k != "sw16_134"], axis=0)
+        print(f"Intact, 10 Hz only (post hoc) {ten[0]:.4%} vs {ten[1:].mean():.4%}")
 
 
 if __name__ == "__main__":
