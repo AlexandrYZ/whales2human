@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4451 · Body acceleration (odba_rms) vs. recorded peak level (zpeak0) in pre-sonar S299R RC trains](s299r-rc-odba-vs-zpeak.md) | `P1` = `-0.1326` (`U=12`, `N=3172`, `p=0.0371`); `G1` `-0.2268`, `G2` `-0.1214`, `G3` `-0.1808`, `G4` `-0.1474` | Reused Norwegian DTAGs (`<= 12` dates); test on independent multi-region DTAGs. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3937 · Net rise after a call](net-rise.md) | Net rise retained both gains on reused data. | Verify sources and arrivals on fresh paired dives. |
 | [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
