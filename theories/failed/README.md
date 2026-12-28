@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[A slowing walk after the T-3250 caller reader](slow-caller-walk.md) · the frozen walk recovered 1 of 8 later eye marks on Pacific call 5 and changed no independent planted row.
+
 [T-4240 · Every positive fixed copying weight lost on seven reused dates](copy-weight.md)
 
 A failed prediction rules out a particular explanation under particular conditions. A new sensor, a new population or a different prediction time may open a better test. Record how it differs.

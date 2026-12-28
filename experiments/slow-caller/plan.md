@@ -110,6 +110,16 @@ Runtime is measured on the same process, same pieces, three repeats after one wa
 
 Published T-3250 outcomes, including the two Pacific eye disagreements. No raw sample of this branch has been decoded yet. After this commit, the first audio read is the reproduction of the baseline on the two named live calls and on the development hosts. Thresholds above will not be changed after that read. A later dated note is required for any rule found while coding, before scoring the independent plants.
 
+## Dated note, 28 December 2026, 21:45 UTC, before any plant was scored
+
+The live baseline of the two published Pacific calls was read after the plan commit, as the plan allowed. Call 5 stops at the published 17th click; the next like arrival is 154.7 ms later, likeness `.63`, PLACE odds `.47`, so the `END=1` walk leaves it. Call 47 stops at the published 12th click; the next arrival within `.6 s` is 216.9 ms later, likeness `.43`, outside the frozen `1.8 * last_gap` window. Those two reads do not change a constant.
+
+While coding the plant, the opening-gap sentence was read against the later sentences that require 15 planted clicks and a last gap of about 156 ms. The eight opening gaps are `40 42 41 43 40 44 42 41` ms. Six later gaps each multiply the previous gap by `1.25`, so the last gap is `41 * 1.25^6 ≈ 156.4` ms. Donor cuts are the `ear.Sound` cut-outs of the thinned sound, laid into that same thinned sound, because those cuts are defined there. Independent plants have not been scored.
+
+## Dated note, 28 December 2026, after the scores
+
+The independent plants were scored once with the frozen walk. Neither sea met the planned count gate, and the walk changed no scored plant row. The live diagnostic recovered one later eye mark of call 5 and none of call 47. No constant was changed after those reads.
+
 ## Commands, after the code exists
 
 Python 3.12 with numpy, scipy, soundfile and numba. From the repository root:
