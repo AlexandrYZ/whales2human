@@ -7342,3 +7342,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288) · No discovery changed. [T01 departure calibration](theories/failed/departure-calibration.md) audits a score on the two known dives from #172. Tempo lost to prior motion. No listener or progress check passed.
 
+2026-12-24 · [#2606](https://github.com/DenisSergeevitch/whales2human/pull/2606) · No discovery changed. [T-2606 · Repeat versus single](theories/current/repeat-pace.md) failed both positive clock shifts on reused tag lists with unverified arrivals.

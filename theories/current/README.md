@@ -460,6 +460,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-2606 · Repeat versus single](repeat-pace.md) | Check ordinary search changes after measured arrivals with independent emitters and calibrated clocks. |
 | [T-2575 · Sideways reversal](sideways-reversal.md) | Opposing neighbours improved a two-minute forecast slightly over pooled movement. Six rows carried 88% of the gain. Test with verified arrivals, substitute neighbours and independent movement measurements. |
 | [T-4016 · Two overlapping rhythms](clock-order.md) | Fix the range of each tempo from earlier solo calls. A common change with independent stretches fits all tested blocks. |
 | [T02 · Trio pacing](trio-metronome.md) | Test calibrated clocks on new localized trios. |
