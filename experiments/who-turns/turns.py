@@ -115,14 +115,19 @@ def linked(T, C):
     at = {line: i for i, (*_, line) in enumerate(C)}; return {at[b]: at[a] for a, b in twin.items() if a in at and b in at}
 
 
+def together(first, a, b, rng):
+    """What the second tag of a pair draws from its list b, if the first one drew `first` from its list a: the same cycle as often as both can keep an even chance over their own lists (rule 7)."""
+    m, n, pos = len(a), len(b), {name: q for q, name in enumerate(b)}; same = np.array([pos.get(name, -1) for name in a]); left = np.full(n, 1 / n); left[same[same >= 0]] -= min(1 / m, 1 / n); left = np.maximum(left, 0) + 1e-15
+    own = rng.choice(n, len(first), p=left / left.sum()); return np.where((same[first] >= 0) & (rng.random(len(first)) < m / n), same[first], own)
+
+
 def lot(cases, rng, draws):
     """cases: (day, what was seen, [what followed each alike moment: a list for each cycle], (tag, second) of each cycle, place of the twin or None).
-    Every day counts the same. Expected: the mean over the cycles. By lot: one alike moment for every call; twins draw the same cycle if both have it."""
+    Every day counts the same. Expected: the mean over the cycles. By lot: one alike moment for every call; twins draw the same cycle as often as they can."""
     days = sorted({c[0] for c in cases}); share = {d: 1 / len(days) / sum(c[0] == d for c in cases) for d in days}; seen = np.zeros(len(days)); foretold = np.zeros(len(days)); D = np.zeros((len(days), draws)); drawn = {}
     for i, (d, got, after, names, twin) in enumerate(cases):
-        w, k = share[d], days.index(d); n = np.array([len(v) for v in after]); start = np.r_[0, np.cumsum(n)[:-1]]; flat = np.concatenate([np.asarray(v, float) for v in after]); seen[k] += w * got; foretold[k] += w * (np.add.reduceat(flat, start) / n).mean(); pick = rng.integers(0, len(after), draws)
-        if twin is not None and twin in drawn: old, pos = drawn[twin], {name: q for q, name in enumerate(names)}; same = np.array([pos.get(name, -1) for name in cases[twin][3]])[old]; pick = np.where(same >= 0, same, pick)
-        drawn[i] = pick; D[k] += w * flat[start[pick] + (rng.random(draws) * n[pick]).astype(int)]
+        w, k = share[d], days.index(d); n = np.array([len(v) for v in after]); start = np.r_[0, np.cumsum(n)[:-1]]; flat = np.concatenate([np.asarray(v, float) for v in after]); seen[k] += w * got; foretold[k] += w * (np.add.reduceat(flat, start) / n).mean()
+        drawn[i] = pick = together(drawn[twin], cases[twin][3], names, rng) if twin in drawn else rng.integers(0, len(after), draws); D[k] += w * flat[start[pick] + (rng.random(draws) * n[pick]).astype(int)]
     return days, seen, foretold, D
 
 
