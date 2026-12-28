@@ -130,6 +130,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms/README.md) · [Plan](photo-forms/plan.md) · [Output](photo-forms/result.txt). After excluding two empty groups the dominant-form removal kept 28/38 and 33/39 nearest neighbors versus 84.75% and 75.73% in frequency-matched controls.
 
 
+[T02 · Can two moving paths carry all 17 arrivals?](../theories/current/array-phantoms.md#replay-and-limits) · [Plan](array-phantoms/plan.md). Two intervals in one mixed-species minute challenge two moving paths. The stronger case disappears at 4–15 kHz.
+
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound/README.md) · [Plan](curvature-bound/plan.md) · [Output](curvature-bound/result.txt). At eight baseline lengths the largest of four hypothetical corrections is below 17.377 m versus a 27.910 m residual even after timing freedom.
 
 
@@ -1648,6 +1650,8 @@ python3 -I experiments/s299r-rc-source-level-vs-pace/check.py --data-dir "$D" --
 
 Expect `P1 | cl=11 tags=12 tr=2214 | b_bar=+3.5568 dB (10/11) p_cl=0.0059 p_sh=0.0020`, `G1 +3.1401 dB (7/10, p_cl=0.0801)`, `G2 +5.1850 dB (11/11)`, `G3 +4.5519 dB (10/12)`, `G4 +3.1007 dB`, `VERDICT: INCONCLUSIVE`, and `check.py PASSED (max abs diff = 1.479e-13 < 1e-9)`.
 
+**T-3907 · Testing an echo on paired spectra** · @eugeneasib · [#3907](https://github.com/DenisSergeevitch/whales2human/pull/3907) · The copy scored 4.156 dB error and 81.60% sign agreement versus 3.758 dB and 91.32% for smooth. It predicted 9 of 13 reversals and added 5 among the other 26. [Report and replay](echo-tilt/README.md) · [Plan](echo-tilt/plan.md) · [Output](echo-tilt/result.txt). Review update. After @crimeacs’s review, a noisy synthetic check at the date-119 error gave 0/10 wins for a real 0.2 copy and 10/10 at 0.4 with noise correlation 0.5. Weak reflections remain possible.
+
 ## Feeding-buzz duration vs. capture depth (`S299R`)
 
 [T-2962 result](../theories/failed/s299r-buzz-duration-vs-depth.md) · [Frozen plan](s299r-buzz-duration-vs-depth/plan.md)
@@ -1661,6 +1665,8 @@ python3 -I experiments/s299r-buzz-duration-vs-depth/check.py --data-dir "$D" --s
 ```
 
 Expect `P1 | cl=12 tags=13 buzz=893 | b_bar=+0.1055 (6/12) p_cl=0.8306 p_sh=0.6567`, `G1 -1.3003 (p_cl=0.1172)`, `G2 -0.0375`, `G3 +0.1769`, `VERDICT: NOT_SUPPORTED`, and `check.py PASSED (max abs diff = 2.220e-16 < 1e-9)`.
+
+**T-3909 · Timing errors in W01** · @eugeneasib · [#3909](https://github.com/DenisSergeevitch/whales2human/pull/3909) · The prediction failed in 4/4 blocks. Deleting click four lost 819 of 2,157 comparisons and 74.83 excess hits. Shifting times lost 792 comparisons and 99.67 excess hits, all through attrition. [Report and replay](position-errors/README.md) · [Plan](position-errors/plan.md) · [Output](position-errors/result.txt). Review update. Half the planted slowdowns were 102 ms. After @crimeacs’s review, the shift loss fell from 0.1101 to 0.0270 at 104 ms in a separate synthetic mask test. The four blocks share templates.
 
 ## Dive-to-dive persistence in foraging depth and bottom-phase click pace (`S429C`)
 
