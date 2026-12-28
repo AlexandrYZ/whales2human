@@ -368,7 +368,33 @@ def verify_equal(independent, original, name):
         require(independent == original, f"{name}: {independent} != {original}")
 
 
-def recount(notes, cases):
+def review_checks(matches, rows):
+    signs = Counter(positive=0, negative=0)
+    block_signs = defaultdict(list)
+    for (exposed, control), (block, follow_up) in zip(matches, rows, strict=True):
+        if all(arm["status"] == "complete" for arm in follow_up):
+            positive = exposed[5] > 0
+            require(positive == (control[5] > 0), "matched cadence signs differ")
+            signs["positive" if positive else "negative"] += 1
+            block_signs[block].append(positive)
+
+    regular = {}
+    for gap in (14, 21):
+        marks = [gap * i for i in range(1, 6)]
+        _, original = endpoint(marks, 0, gap / 2, 1)
+        retained = []
+        for index in range(4):
+            _, after = endpoint(marks[:index] + marks[index + 1:], 0, gap / 2, 1)
+            if after is not None:
+                retained.append(after[0] - original[0])
+        regular[gap] = {"retained": len(retained), "large": sum(abs(d) >= 2 for d in retained)}
+
+    return {"complete_matches_by_sign": dict(signs),
+            "equal_block_positive_fraction": mean(map(mean, block_signs.values())),
+            "regular_deletions_by_gap": regular}
+
+
+def recount(notes, cases, review_diagnostics=False):
     tracks = read_input(notes)
     times = [[mark[0] for mark in track] for track in tracks]
     scope, historical = pair_days(tracks, times)
@@ -382,6 +408,7 @@ def recount(notes, cases):
                                          bisect_left(times[b], (day + 1) * 86400)) if history[b][k])
     report = {"historical": historical, "broad_history_anchors": len(broad)}
     saved = json.loads(cases.read_text(encoding="utf-8")) if cases else None
+    diagnostics = None
     for name, error, clock in (("main", 0.5, 1), ("position", 2.0, 1), ("clock", 0.5, 2)):
         counts, exposed, controls, denied = collect(tracks, times, rivals, history, scope, error, clock)
         matches, unmatched = assign(exposed, controls, tracks)
@@ -392,12 +419,16 @@ def recount(notes, cases):
                             unmatched=dict(Counter(row[2] for row in unmatched)))
         if name == "main":
             report["calibration"] = calibration(tracks, times, history, broad, rivals, roots)
+            if review_diagnostics:
+                diagnostics = review_checks(matches, rows)
         if saved:
             verify_equal(rows, saved["cases"][name]["matches"], f"{name}.matches")
             verify_equal(unmatched, saved["cases"][name]["unmatched"], f"{name}.unmatched")
             verify_equal(denied, saved["cases"][name]["refused"], f"{name}.refused")
     if saved:
         verify_equal(report, saved["summary"], "summary")
+    if diagnostics is not None:
+        report["post_hoc_review"] = diagnostics
     return report
 
 
@@ -405,5 +436,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("notes", type=Path)
     parser.add_argument("--cases", type=Path)
+    parser.add_argument("--review-diagnostics", action="store_true",
+                        help="include post hoc cadence sign counts and equal-gap deletion examples")
     args = parser.parse_args()
-    print(json.dumps(recount(args.notes, args.cases), sort_keys=True))
+    print(json.dumps(recount(args.notes, args.cases, args.review_diagnostics), sort_keys=True))

@@ -1,6 +1,6 @@
 # Discovery review history
 
-2026-12-27 — @SeiOkami with Codex, [#3997](https://github.com/DenisSergeevitch/whales2human/pull/3997): No discovery changed. [T-3997](theories/current/fin-duet-cadence-convergence.md) found +0.17 s/interval relative to controls on 96 complete matches. Single-note deletion produced a ≥1 s/interval apparent change in 51,833/73,142 retained trials. Convergence remains open.
+2026-12-27 — @SeiOkami with Codex, [#3997](https://github.com/DenisSergeevitch/whales2human/pull/3997): No discovery changed. [T-3997](theories/current/fin-duet-cadence-convergence.md) found +0.17 s/interval relative to controls on 96 complete matches. Single-note deletion produced a ≥1 s/interval apparent change in 51,833/73,142 retained trials. The [post hoc review checks](experiments/recheck-fin-duet-cadence-convergence/README.md#post-hoc-review-checks) explain the 50% floor for equal-gap songs and document the imbalance in prior cadence signs. Convergence remains open.
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
