@@ -164,6 +164,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3553 · Perfect echo matching still leaves most simulated lengths ambiguous](echo-transfer.md). Combine independent bearings with verified direct and reflected arrivals.
 
+[T-3896 · DCCE file and catalogue audit](clip-index.md) · 738 of 1,383 retained files and 441 of 754 individual examples intersect the 799-file warning. Under half-second padding no retained literal assignment fit the duration to a sample. Full rhythms matched once versus twice for decoys. Validate a recording-time manifest against the original crops before treating file numbers as identity evidence. @eugeneasib · [#3896](https://github.com/DenisSergeevitch/whales2human/pull/3896) Review update. Outside the warning, the two maps disagree on unit for all 555 retained files with an order row, including all 237 in the individual subset. The 738 overlaps do not estimate the label error rate.
+
 [T-3598 · A fitted delay cannot reliably assign competing click lists to tags](tag-motion-clicks.md). Repeat with independent source labels and new encounters.
 
 [T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo.md). Seek independent direct and reflected arrival labels before range inference.
