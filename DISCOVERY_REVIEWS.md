@@ -1,6 +1,6 @@
 # Discovery review history
 
-2026-12-27 · [#3977](https://github.com/DenisSergeevitch/whales2human/pull/3977) · @SeiOkami with Codex · No discovery changed. The [paired-source audit](experiments/recheck-double-credit-recipient-pace/README.md) issued 0/51 primary forecasts. Own pace had the lowest error on 39 ordinary annotated returns. These reused records cannot resolve the disputed source.
+2026-12-27 · [#3977](https://github.com/DenisSergeevitch/whales2human/pull/3977) · @SeiOkami with Codex · No discovery changed. The [paired-source audit](experiments/recheck-double-credit-recipient-pace/README.md) issued 0/51 primary forecasts. A post hoc inventory found that 43 double credits were in sections whose local labels credit every coda to the wearer. Own pace had the lowest error on 39 ordinary annotated returns. These reused records cannot resolve the disputed source.
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 

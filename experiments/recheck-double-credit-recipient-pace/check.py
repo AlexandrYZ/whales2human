@@ -497,6 +497,32 @@ def one_per_y(rows):
     return kept
 
 
+def section_review(reckoning, primary):
+    """Count the label inventory in the exact S01 sections containing double credits."""
+    sections = defaultdict(set)
+    for case in primary:
+        anchor = reckoning.rows[0, case["anchor"]]
+        sections[anchor.rec].add(anchor)
+    by_tag = defaultdict(Counter)
+    for rec, anchors in sections.items():
+        rows = reckoning.rec_rows[0, rec]
+        counts = by_tag[rec[:6]]
+        counts["sections"] += 1
+        counts["rows"] += len(rows)
+        counts["wearer_credits"] += sum(row.role is True for row in rows)
+        counts["double_credits"] += len(anchors)
+        counts["prior_double_credit"] += sum(
+            any(anchor.start - 16 <= row.start < anchor.start for row in anchors)
+            for anchor in anchors
+        )
+        counts["prior_other_voice"] += sum(
+            any(row.role is False and row.start is not None and anchor.start - 16 <= row.start < anchor.start
+                for row in rows)
+            for anchor in anchors
+        )
+    return by_tag
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for label in ("s01", "s19a", "cases"):
@@ -549,6 +575,7 @@ def main():
     print(f"Independent SQL/direct recount agrees for {len(primary)} paired-source candidates, "
           f"{len(calibration)} calibration rows and {len(a) + len(b)} scored forecasts "
           f"including per-date losses. Future perturbations passed on the issued cases.")
+    print(json.dumps({"posthoc_section_review": section_review(reckoning, primary)}, sort_keys=True))
 
 
 if __name__ == "__main__":
