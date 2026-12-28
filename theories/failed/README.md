@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-- [T-4112 · Partner coda duration vs. recipient non-overlapping response latency in S19A](s19a-turn-response-latency-vs-partner-dur.md) · @kviz781 · [#4112](https://github.com/DenisSergeevitch/whales2human/pull/4112) (`P1 = -0.1977`, `p = 0.0052`, `NOT_SUPPORTED`, reused `S19A`).
+- [T-4112 · Partner coda duration vs. recipient non-overlapping response latency in S19A](s19a-turn-response-latency-vs-partner-dur.md) · @kviz781 · [#4112](https://github.com/DenisSergeevitch/whales2human/pull/4112) (`P1 = -0.1695`, `p = 0.0287`, `NOT_SUPPORTED`, reused `S19A`).

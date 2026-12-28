@@ -3,8 +3,8 @@
 - **Status:** `NOT_SUPPORTED` (Stage 4; failed pre-registered `p < 0.01` & `U >= 6` same-sign gate across `P1` and `G1`–`G4`; reused `S19A`)
 - **PR:** [#4112](https://github.com/DenisSergeevitch/whales2human/pull/4112)
 - **Frozen plan:** [`experiments/s19a-turn-response-latency-vs-partner-dur/plan.md`](../../experiments/s19a-turn-response-latency-vs-partner-dur/plan.md) (committed in `85e03c467` before scoring)
-- **Scorer & stdlib verifier:** [`score.py`](../../experiments/s19a-turn-response-latency-vs-partner-dur/score.py) · [`check.py`](../../experiments/s19a-turn-response-latency-vs-partner-dur/check.py) (`CHECK_PASS max_diff=1.388e-17`)
-- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, 3,933 rows across 18 dates / 23 tags; Dominica Sperm Whale Project via Assayag et al.; one tag view per date to avoid `T-3074` dual-tag duplicates; `65535` IPI filler excluded). Earlier looks on `S19A`: T-1487, T-2524, T-3074, T-3388, T-3549, T-3572, T-3597, T-3635, T-4077, T-4078.
+- **Scorer & stdlib verifier:** [`score.py`](../../experiments/s19a-turn-response-latency-vs-partner-dur/score.py) · [`check.py`](../../experiments/s19a-turn-response-latency-vs-partner-dur/check.py) (`CHECK_PASS max_diff=2.776e-17`)
+- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, 3,933 rows across 14 calendar dates (normalized from 18 raw Date spellings) / 23 tags; Dominica Sperm Whale Project via Assayag et al.; one tag view per date to avoid `T-3074` dual-tag duplicates; `65535` IPI filler excluded). Earlier looks on `S19A`: T-1487, T-2524, T-3074, T-3388, T-3549, T-3572, T-3597, T-3635, T-4077, T-4078.
 
 ## Plain-language summary
 
