@@ -1,6 +1,6 @@
 # Faint trains before beginnings at Savannah Deep
 
-[Page](../../theories/current/beginnings-savannah.md) · [plan](plan.md) at `2bd2895e1d` · runner and scorers committed in `7d551deb48`, before any result was read. Python 3 with NumPy, SciPy, Numba, PyArrow and SoundFile. Start in the root of the repository. `CLICKS` holds `SAV2018-509.parquet` from the [T-2986 release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes), SHA-256 in [inputs.sha256](inputs.sha256). `WORK` and `OUT` are empty folders outside the repository.
+[Page](../../theories/current/beginnings-savannah.md) · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · [plan](plan.md) at `2bd2895e1d` · runner and scorers committed in `7d551deb48`, before any result was read. Python 3 with NumPy, SciPy, Numba, PyArrow and SoundFile. Start in the root of the repository. `CLICKS` holds `SAV2018-509.parquet` from the [T-2986 release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes), SHA-256 in [inputs.sha256](inputs.sha256). `WORK` and `OUT` are empty folders outside the repository.
 
 ```sh
 python3 experiments/savannah-beginnings/run.py check CLICKS

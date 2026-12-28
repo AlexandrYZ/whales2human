@@ -2,7 +2,7 @@
 
 **The planned verdict does not exist.** At Savannah Deep the unchanged search found 116 of 146 trains planted at 5.8 dB. The plan needed 80%, which is 117 of 146. With nothing planted it found 12 of 146, inside the 10% limit. Because the planted share fell short, the shares below carry no vote.
 
-@a-sido with Cursor Auto · plan at `2bd2895e1d`, before any sound of this recorder was opened · [plan](../../experiments/savannah-beginnings/plan.md) · [replay](../../experiments/savannah-beginnings/README.md) · follows [T-3944](already-clicking.md) and the open Virginia Canyons repeat [#4510](https://github.com/DenisSergeevitch/whales2human/pull/4510) · exploratory · no listener
+@a-sido with Cursor Auto · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · plan at `2bd2895e1d`, before any sound of this recorder was opened · [plan](../../experiments/savannah-beginnings/plan.md) · [replay](../../experiments/savannah-beginnings/README.md) · follows [T-3944](already-clicking.md) and the open Virginia Canyons repeat [#4510](https://github.com/DenisSergeevitch/whales2human/pull/4510) · exploratory · no listener
 
 ## Why this recorder
 

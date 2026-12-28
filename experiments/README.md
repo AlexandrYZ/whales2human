@@ -2,7 +2,7 @@
 
 ## Faint trains before beginnings at Savannah Deep
 
-[Page](../theories/current/beginnings-savannah.md) · [Plan](savannah-beginnings/plan.md) · [Replay](savannah-beginnings/README.md)
+[Page](../theories/current/beginnings-savannah.md) · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · [Plan](savannah-beginnings/plan.md) · [Replay](savannah-beginnings/README.md)
 
 The unchanged search of T-3944 found 116 of 146 trains planted at 5.8 dB, one short of the 80% check, and 12 of 146 with nothing planted. The planned votes are not counted. The published tables give a faint train before 153 of 241 beginnings and a corrected share of 59.2%.
 
