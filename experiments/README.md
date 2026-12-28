@@ -64360,4 +64360,4 @@ python3 -I experiments/s19a-ipi-vs-mean-ici/score.py --data-dir "$D" --json-out 
 python3 -I experiments/s19a-ipi-vs-mean-ici/check.py --data-dir "$D" --score-json "$D/t4198.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0548`, `p = 0.2266`), and `CHECK_PASS max_diff=1.388e-17`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0214`, `p = 0.6859`), and `CHECK_PASS max_diff=1.388e-17`.
