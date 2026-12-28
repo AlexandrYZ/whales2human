@@ -1,6 +1,6 @@
 # Raven's energy detector as one open Python file
 
-28 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). This is a tool, not a result about whales.
+28 December 2026, @lemonleks, [#4598](https://github.com/DenisSergeevitch/whales2human/pull/4598). This is a tool, not a result about whales.
 
 Many studies find whales, birds or frogs in long recordings with the *band limited energy detector* of Raven Pro, a desktop program of the Cornell Lab of Ornithology. [`raven_detector.py`](raven_detector.py) does this without Raven: on a server, for years of sound, or inside a program of your own. You give it a WAV file and the settings from Raven's dialogs, and it writes a table of selections in Raven's format.
 
