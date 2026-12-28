@@ -184,6 +184,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms/README.md) · [Plan](photo-forms/plan.md) · [Output](photo-forms/result.txt). After excluding two empty groups the dominant-form removal kept 28/38 and 33/39 nearest neighbors versus 84.75% and 75.73% in frequency-matched controls.
 
 
+[T02 · Can the ship’s motion locate the three Hawaiian clicks?](../theories/current/phantom-parallax.md#replay-and-limits) · [Plan](phantom-parallax/plan.md). Match 24 clicks from #1090, reconstruct the tow from two ship logs and compare feasible ranges across turns. At 2 m/s and ±5°, one link allows both 7.14 and 39.48 km, two fail on individual runs.
+
 [T02 · Can the Hawaiian clicks be placed inside 5 km?](../theories/current/phantom-range.md#replay-and-limits) · [Plan](phantom-range/plan.md). Fit spherical fronts and planes to six receivers. All six single-reference alignments admit every range from 500 m up at 50 µs per pick.
 
 [T02 · Can the seabed explain three arrivals in 45 ms?](../theories/current/phantom-bottom.md#replay-and-limits) · [Plan](phantom-bottom/plan.md). Rebuild 18 gaps and the local depth bounds. All three pairs fail the horizontal test at 0.25 ms per pick. None fails the common point test without a range cap.
