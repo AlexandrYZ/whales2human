@@ -151,6 +151,10 @@ def audit(t,rows,ends,link,single,pairs):
     show('intersection with old far',[z for z in parts['sure'] if z[3]])
     n=native(ends,pairs)
     show('T-3834 native roster',n.values(),True)
+    # Post hoc review of the most influential date in the 50-pair comparison.
+    rest=[r for r in tidy(n.values()) if '20191105' not in (r[0][-8:],r[1])]
+    print('native omit 10-11 Sep 2018 and 5 Nov 2019: %d pairs %d dates %d station-days '
+          '%+.5f [%+.5f,%+.5f]'%stats(rest)[:6])
     print('native that are linked company opposite pairs',len(set(n)&set(linked)))
     print('footnote only',all(stats(s)[1]>=2 and stats(s)[4]>0 for s in (parts['sure'],tidy(parts['sure']))))
 

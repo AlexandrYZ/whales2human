@@ -64,5 +64,6 @@ T-3834 native roster crossing midnight 1
      ble20200703 1 +1.042183
      ble20200706 7 -0.009759
      wil20180830 1 +0.242160
+native omit 10-11 Sep 2018 and 5 Nov 2019: 45 pairs 13 dates 13 station-days +0.26026 [+0.09551,+0.50395]
 native that are linked company opposite pairs 13
 footnote only True
