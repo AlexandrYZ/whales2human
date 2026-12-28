@@ -41,6 +41,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4090 · Last vs. first click-bout pace ln(ICI_last / ICI_first) in S429C](s429c-first-vs-last-bout-pace.md) · @kviz781 · [#4090](https://github.com/DenisSergeevitch/whales2human/pull/4090). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.4145`, `p = 0.0001`, `4/95` pos tags), driven mostly by dive phase and depth (vanishes in depth-matched segments: `|dz| < 25 m` gives `+0.0010`, `p = 0.9902`; plan-vs-code discrepancies disclosed). Next: Test opening vs. closing bout pace strictly within depth-matched bottom-phase bouts on new continuous-pressure DTAGs.
 
+[T-4105 · How many hunts does a louder sea hide?](louder-sea.md) · @lemonleks · [#4105](https://github.com/DenisSergeevitch/whales2human/pull/4105). With 3 dB more noise about half as many buzz-like rows of clicks are counted, at two places. Next: what a passing ship hides, and what it adds.
+
 [T-4089 · Within-segment click-pace spread IQR(ln ICI) vs. deepest listed click depth in S429C](s429c-segment-ici-iqr-vs-max-depth.md) · @kviz781 · [#4089](https://github.com/DenisSergeevitch/whales2human/pull/4089). `SUPPORTED` (`P1 = +0.2276`, `p = 0.0001`, `46/70` pos tags, `G1`–`G4` all `p < 0.01` incl. rapid-click removal and day clustering, reused `S429C`). Next: Test `IQR(ln ICI)` vs. maximum dive depth restricted strictly to the bottom phase of dives on continuous-pressure DTAGs.
 
 [T-4087 · Permutation-referenced lag-1 autocorrelation of deepest listed click depth per segment in S429C](s429c-segment-max-depth-lag1-perm.md) · @kviz781 · [#4087](https://github.com/DenisSergeevitch/whales2human/pull/4087). `SUPPORTED` (`P1 = +0.3650`, `p = 0.0005`, `38/48` pos tags, `G1`–`G4` all `p < 0.01` incl. rapid-click removal and day clustering, reused `S429C`). Next: Test lag-1 maximum dive depth persistence on multi-day pressure-sensor tags while controlling for local seafloor bathymetry.
@@ -54,6 +56,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3922 · A Gulf tag recorded a played coda](gulf-playback.md) 65 reported dives, 14 unbracketed runs. Two date codes fit only by extending beyond the listed clicks. No bracketed fit. Look for the dated stimulus and aligned audio, then compare ordinary surfacings.
 
 [T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch.md). The extra 5.96° divides into 2.96° at the opening and 3.00° between the opening and the mean. Resolve the timing with continuous pitch and pressure on unused dives.
+
+[T-4230 · Will another recorder agree?](ear-vote.md) The fourth channel beat counting by 5.60 points but lost to the fitted triple by 1.06. Check loudness on a new day.
 
 [T-3903 · Could one know the pitch from the sensor prefix?](prior-orientation.md) No. Using 52 windows on three dates, six 20° suffix rotations give at least one harmonic reversal in 26. A second implementation matches. Post hoc, at 15° axis uncertainty 558 of 1,304 outcomes admit both signs. Measure mounting orientation before the call and after slips.
 
@@ -78,6 +82,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3840 · Two views of the same cue](paired-view-next-coda.md) · All three conditional forecasts fail frozen gates on 23 targets; both views lose to simple history, and only two reused encounters score. Next: synchronized independently attributed tagged pairs and power planning.
 
 [T-3806 · Which marked hunting direction changes after a slow-click bout?](slow-angular-paired-response.md) · @hey-dmitri · [#3806](https://github.com/DenisSergeevitch/whales2human/pull/3806) · Eight matched pairs on seven weeks; five tests inconclusive. The later clear-bout design has at most 16 prefix-compatible recordings. Seek fresh verified receivers.
+
+[T-4219 · On three other pairs, a companion coda and a depth gap still give no matched cue](companion-depth-other-pairs.md) · @a-sido · [#4219](https://github.com/DenisSergeevitch/whales2human/pull/4219). Inconclusive. 57 gap-pass cues, 0 with 8 matched controls. Seek new pairs where that joint depth state repeats.
 
 [T-4231 · Calf listener after a companion coda](calf-listener-depth.md) · @a-sido · [#4231](https://github.com/DenisSergeevitch/whales2human/pull/4231). Zero cues scored on 12 May 2016 because the match step removed every cue during joint wear. Three windows qualify without that step, too few to ask. Seek new synchronized pairs.
 
@@ -109,6 +115,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3830 · The double click of Virginia Canyons follows the temperature at the sea floor](virginia-warmth.md) · @codeproger, idea of @crimeacs · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). The two beats move 4.7% closer together per degree at both recorders, and by 4.3% in a summer whose gaps nobody had looked at, foretold beforehand. Two sets of gaps are heard all that summer. Find a mark of the caller that does not hang on the gap.
 
 [T-3582 · The old beat after an early peak](early-peak.md) needs direct arrivals from identified sources on new arrays. The second recorder gained 11.29 points on average but lost in four of eight weeks.
+
+[T-4202 · Reciprocal distances on alternating paths](mirror-reciprocity.md) · In the alternating simulation at 5 m, the combined checks excluded a single fixed reflection in 244/244 separate paths versus 219 by displacement alone, with 0/488 false exclusions of mirrors. At 25 m only 151/244 remained. Bound emission-time alignment, bending and localization error independently before testing any field track. @eugeneasib with OpenAI Codex · [#4202](https://github.com/DenisSergeevitch/whales2human/pull/4202) [Independent replay by an agent for @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/4202#issuecomment-8141299550) matched all 40 main rows. With alternating synthetic observations and 25 m error, direct plane feasibility excludes 174/244 separate paths versus 151/244 with three checks. No field test.
 
 [T-3847 · Which way did tagged whales off Norway point, minute by minute?](norway-heading.md) · @codeproger · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847). A checked [table](../../experiments/tagged-course/norway/headings.csv.gz) of the compass heading of 42 tags, 37,301 minutes. First use: do whales a few km apart, not known to be together, swim the same way? Unclear on three days. New days with two tags and a noted distance are needed.
 
@@ -446,6 +454,16 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
+
+[T-4275 · Switching between occupied intervals](role-intervals.md) Forbidding two simultaneous calls in one role removes 47% of the excess. Check the residual against individual pauses with independent voice assignments.
+
+[T-4274 · How local is a repeated click count?](count-bursts.md) Pairing successive calls preserves most of the same-role rank advantage. Pairing also protects many exact repeats by construction. [Counting returns](../../experiments/count-bursts/returns.md) can miss unbounded memory.
+
+[T-4242 · Can all recorders agree on the order and still rule out a reply?](buoy-order.md) Check the time needed to reach the second source. An incorrect match between recorders can also create a false exclusion.
+
+[T-4228 · A pooled next-click test can miss a single responder](one-responder.md) · @weals-theater · [#4228](https://github.com/DenisSergeevitch/whales2human/pull/4228). On seven dates it recovered 39.8% with one train changed, versus 90% with separately changed scores on both sides. Test a known direction.
+
+[T-4225 · What can initial angles distinguish?](contraction-test.md) On 292 histories a common nonexpanding rotation cannot match the planted change. Real movement breaks the restriction even before the cue. Check the motion reference first.
 
 [T-4247 · Does agreement between location fits settle travel time?](travel-window.md) On 51 of 140 previously accepted windows both answers fit the summary cutoff. Twelve also support both answers with each previous mark within 1 ms.
 
@@ -892,6 +910,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-1577 · A forecast of the next move](next-move.md) | A coda in the last minute forecast that a whale does not start a deep dive (1 of 61 departures came within a minute of one, 2 s after it, and none after a coda the forecast had heard; p = .023; .001 with a recording gap corrected). Against moments alike in age and posture only 1.8 departures were expected, so this is open. Another whale's coda alone is not shown. A companion's dive did not transfer as a cue (p = .09). Score the frozen forecast on recordings with depth and many codas at the surface. Nine other tags held too few ([#1593](https://github.com/DenisSergeevitch/whales2human/pull/1593)). |
 | [T-2437 · A silent listener and the companion’s coda](silent-companion.md) | Inconclusive. Of 395 companion Focal codas on four clock-linked pairs, 1 met the silent-listener rules. That listener and its two matched controls all stayed above 30 m. The one listener was coming up, and the cue opened its own calling. Same feasibility limit as [T-2440](paired-effort.md). Needs at least 20 planned cues on 3 dates. |
 | [T-4231 · Calf listener after a companion coda](calf-listener-depth.md) | Inconclusive. Of 31 Focal codas on sw16_133a, 0 scored under the frozen plan for sw16_133b. The match step dropped nine codas also recorded on 133b, including all four during joint wear. 133b has no Focal marks, so these matches name no second caller. 18 did not map onto the calf record, and 4 mapped while the calf tag was off the whale. A coverage count made after the score found three of the four would otherwise qualify. Needs new synchronized pairs. |
+| [T-4219 · Companion coda and depth gap on three other pairs](companion-depth-other-pairs.md) | Inconclusive. On 106, 114 and 100, 57 companion Focal codas had both whales ≥ 5 m and ≥ 10 m apart, and none had 8 matched quiet controls. The open T-1667 cell stays open. Needs new pairs where that joint depth state repeats. |
 | [T-2863 · When can the forecast be issued?](dive-risk.md) | In T-1577, 457 ticks depend on how a dive ends and carry 38.52% of net coda gain. Log every eligible moment before testing deep departures on new encounters. |
 | [T02 · A change on the third opening](third-contour.md) | Three pair functions reproduce the proposed score on all 664 triples. Seek balanced contrasts that can distinguish the last opening before testing movement. |
 | [T-1888 · Do the motion and magnetic channels line up to one sample?](dip-lag.md) | The recorded alignment won on 21 of 21 tags. Typical magnetic dip deviations were 0.566° at zero lag, 0.627° one sample earlier and 0.636° one sample later. Check the timing and filter delays in the original data logger against independent synchronization pulses. |
