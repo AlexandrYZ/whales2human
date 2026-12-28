@@ -199,6 +199,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
 
+[T-4447 · Stopping depends on both roles](stopping-spectrum.md) · A sufficiently negative recorded determinant can force excess changes. Can independent observation of some stopped transitions improve the limit? · [@weals-theater · #4447](https://github.com/DenisSergeevitch/whales2human/pull/4447)
+
 [T-3900 · When a spectral letter settles](early-spectrum.md) · Later spectra revised none of 6,456 letters. The rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition. Test the full measurement from raw waveforms with independently timed detection and label delivery. @eugeneasib · [#3900](https://github.com/DenisSergeevitch/whales2human/pull/3900) Review update. The planned rule retained 98.24% nonterminal agreement. Post hoc, six bins instead of seven corrected all 120 disagreements with zero new errors across 6,456 released spectra. Real-time availability remains untested.
 
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound.md). Pair the direction and timing at each arrival and independently constrain its range.
