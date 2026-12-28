@@ -37,7 +37,7 @@ For [two initiators and a third voice](third-coda.md), the next recorded type ma
 
 ## Two leads that still need a fair comparison
 
-- **Different openings.** [T-1741](count-surprise.md) expected B to change count. The fitted effect went the other way. The [reverse prediction](count-repeat-transfer.md#attempts-to-disprove-the-warning-in-reverse) improved forecasts on both 2018 dates, but all 1,944 tested reassignments within recording and prior count also improved them. Even the wrong pairing could help.
+- **Different openings.** [T-1741](count-surprise.md) expected B to change count. The fitted effect went the other way. The [reverse prediction](count-repeat-transfer.md#attempts-to-disprove-the-warning-in-reverse) improved forecasts on both 2018 dates, but all 1,944 tested reassignments within recording and prior count also improved them. Even the wrong pairing could help. On the earlier S01 dates [three apparent wins over recent frequency](count-conflicts.md) all depended on reusing the earlier answer. Seek conflicts on separate histories.
 - **Keeping five clicks.** After two five-click codas, [T-1801](keep-five.md#can-timing-and-setting-account-for-it) could not separate a faster ending from a longer call. The [within-class comparison](../failed/five-brackets.md) changed direction without the largest date. In [May](may-five.md#why-the-apparent-overlap-vanishes), no primary clip offered both shapes at prediction time. The study stopped before checking returns.
 
 ## What would change the answer?
