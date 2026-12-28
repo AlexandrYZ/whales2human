@@ -91,25 +91,32 @@ uses up to five more seconds beyond the ten scored seconds.
 With 15 seconds allowed for effort and the original end anchor, the
 interval includes one. An increase in effort remains unresolved.
 
-**With all axes corrected, turning was elevated before the coda. An
+**In the whole-frame replay, turning was elevated before the coda. An
 increase after it remains uncertain.** The [movement code](../largest-hidden-effect/limit.py#L37-L45)
 reads acceleration (`Aw`) alongside pitch and heading, so the
 [posture audit](../posture-audit/README.md#two-kinds-of-run-and-where-they-disagree)
-gives precedence to `whole`, which rotates all fields together.
+gives precedence to `whole`, which rotates the fields together where a repair is available.
 In the [replay](angles.txt), the “Before, complete score before the next
 onset” row gives 3.90 (1.56 to 9.71) for turns, compared with 4.17 above.
 “Only after” gives 1.91 (0.99 to 3.68). Earlier effort remains uncertain
 at 2.24 (0.90 to 4.82). For turns measured entirely on either side of
 the 57 first codas the upper limit rises from 2.13 to 2.42.
 
+[Excluding sw16_115b and turn windows across posture jumps](jumps.txt)
+from events and risk time gives 3.72 (1.35 to 10.26) before and
+1.84 (0.93 to 3.64) only after, with the same conclusions when the
+unrepaired dive on sw14_106b is also excluded.
+
 We also reproduced [@sergey-nechaev’s mixed run](https://github.com/DenisSergeevitch/whales2human/pull/4492#pullrequestreview-6533554562)
 (`both`), with 3.84 (1.56 to 9.43) before and 2.10 (1.06 to 4.19)
 only after. On sw14_106b and sw14_114b this gives the same angles as
 `raw` because the [compass repair](../../tools/s06.py#L125-L136)
 recomputes them from axes unchanged by `both`. The [audit’s warning](../posture-audit/README.md#L145)
-about the compass sign on those tags still matters. The posture wrapper
-alone cannot fix it. Our [loader](first.py#L43) separately assumes the
-accelerometer axis had the wrong sign.
+about the compass sign on those tags still matters. In `whole` the
+wrapper adjusts posture once and our [loader](first.py#L43) repairs
+the sign once. Neither correction is applied twice. The loader assumes
+the accelerometer was at fault. [Which sensor was wrong remains
+unproven](../../tools/s06.md#L36).
 
 Testing only the next start
 can admit an ongoing call. Allowing any later start can miss a closer
@@ -136,7 +143,7 @@ the following from the same directory. The counts in [first.py](first.py)
 are checked against the original 16 turns after and 25 before. The
 separate check counts turns on each set of axes, including the repaired
 14 after and 26 before. The wrapper reports the fields it changes on
-standard error. Expect an empty diff on standard output.
+standard error. Expect two empty diffs on standard output.
 
 ```sh
 for mode in raw both whole
@@ -144,7 +151,16 @@ do
     echo "$mode"
     python3 -IB experiments/posture-audit/turned.py "$mode" "$d/angles.py" "$RETAG" "$S06"
 done | diff - "$d/angles.txt"
+python3 -IB experiments/posture-audit/turned.py whole "$d/jumps.py" "$RETAG" "$S06" | diff - "$d/jumps.txt"
 ```
+
+The [post hoc sensitivity check](jumps.py) was specified at `af310f1ad`
+before applying exclusions. [Posture can jump](../posture-audit/README.md#limits)
+at a repair boundary. We mask the affected seconds after marking turns,
+keeping the original thresholds and ten seconds of prior eligibility history.
+We use `whole` because the detector would convert a missing angle in
+`whole+cut` to zero. Of the [two unrepaired dives](../../tools/s06.md#L65),
+only sw14_106b is in this sample.
 
 [All codas](all_calls.py) rebuilds both time masks and matched counts, checks them against the parent code and verifies point estimates with a separate root solver. [Diagnostics](boundaries.py) followed the first count. [Independent extraction](first.py) shares the S06 repairs but uses separate time bins, vector operations and event selection. All 3,525 marks agree with the published detector. [Simulation](plant.py) uses that detector on the constructed traces. [A second check](check.py) reconstructs call widths, counts by integer timing inequalities and deletes the dates explicitly. It checks all four distributions and compares 12 intervals directly to the original routine ([output](check.txt)).
 
