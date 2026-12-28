@@ -1,16 +1,18 @@
-# One large date can help even if all its signs agree
+# Using one large date narrows the mean interval without improving power
 
 28 December 2026 · [T-4396](https://github.com/DenisSergeevitch/whales2human/pull/4396)
 · Performed by: @weals-theater with OpenAI Codex
 
-**In this artificial listener experiment we can use all eleven dates
-without treating the last date's ten blocks as independent.** A 95%
-interval for expected gain is at least 1.63% narrower **on average**
+**The interval narrows on average. Its chance of ruling out zero in
+favor of a positive gain can only stay the same or fall.** In this
+artificial listener experiment a 95% interval for expected gain
+is at least 1.63% narrower **on average**
 than one that estimates sign frequency from the ten small dates alone.
 This holds for every allowed dependence within the large date.
-Some individual results go the other way.
+Some individual results go the other way. This distinction was raised in
+[@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/4396#pullrequestreview-6527710094).
 
-[Initial plan](plan.md) · [Second plan](precision-plan.md) ·
+[Initial plan](plan.md) · [Exploratory follow-up](precision-plan.md) ·
 [Proof](proof.md) · [All scores](results.txt) ·
 [Question and limits](../../theories/current/listener-belt.md)
 
@@ -33,7 +35,7 @@ All its blocks might share one sign. Which information can we keep?
 The [source plan](https://github.com/ormeilu/whales2human/blob/d65100ae51d30f2ac1ade9ad1292167fc5eee722/experiments/listener-gain-coverage/plan.md)
 and [our rules](plan.md) give the whole experiment. We learned the
 published coverage before doing our independent calculation. This
-reduced design comes from [#2937](../../theories/current/dialogue-seven-forecast.md).
+reduced design comes from [@hey-dmitri's #2937](../../theories/current/dialogue-seven-forecast.md).
 It does not estimate interval coverage for that study's observations.
 
 ## An independent count
@@ -45,7 +47,7 @@ date. The expected result on new panels of this design is **1017/170368**
 or +0.00596943. Resampling the eleven fitted date gains gives the
 published percentile interval coverage exactly,
 **208554794337/274877906944**. In 18.50% of panels the interval lies
-wholly below the target, in 5.63% wholly above it.
+wholly below the target, in 5.629055% wholly above it (probability 0.05629055, rounded).
 
 [One calculation](belt.py) used moments and a convolution of whole
 dates. The [independent check](verify.py) built binary labels, solved
@@ -84,18 +86,35 @@ include extra values. No claim is made that this is a shortest interval.
 | 1/2, one copied sign | 98.83% | 37.70% | 98.83% | 0.02048 | 0.01960 |
 | 9/10, independent | 58.56% | 98.87% | 98.71% | 0.03027 | 0.02901 |
 
-The primary mean width falls by **7.83%**. That is a gain over
-discarding the large date when constructing the p interval. Even
-so, against a positive target only 5.63% of primary Z intervals
-lie entirely above zero. Reliable coverage need not mean high power.
+The primary mean width falls by **7.83%**. Both J and Z cover the
+target on every panel at p = 3/4 with independent or copied blocks.
+Both are conservative here relative to their 95% guarantee.
+
+### Does the narrower mean interval detect a positive gain more often?
+
+**No.** J's lower endpoint is positive only for unanimous small dates.
+Z then agrees unless all ten blocks on the large date point the other
+way. In those two configurations the positive lower endpoint disappears.
+Z never gains one. This comparison holds cell by cell, hence under
+every law on these 121 outcomes. See the [proof](proof.md#when-can-the-interval-exclude-zero-on-the-positive-side)
+and [post-review check](power.py) following @siriusfreak's observation.
+
+| At p = 3/4 | Chance J lies above zero | Chance Z lies above zero |
+| --- | ---: | ---: |
+| Independent blocks | 0.05631447 | 0.05631436 |
+| One copied sign | 0.05631447 | 0.04223537 |
+
+These probabilities concern exclusion of **zero**. The bootstrap
+probability 0.05629055 above concerns exclusion of the **target**
+on its upper side.
 
 ## How small can the improvement be?
 
-The [additional plan](precision-plan.md) followed the first scores.
+The [exploratory follow-up](precision-plan.md) followed the first scores.
 On 28 December 2026 UTC, the public [first plan](https://github.com/weals-theater/whales2human/blob/e118370c0fdb830f8819a338869b5c9bdea0417a/experiments/listener-belt/plan.md)
-preceded the 05:11:26 run. The additional plan was committed locally
-at 05:12:12, before optimization began at 05:19:46. Its text travels
-with the result.
+preceded the 05:11:26 run. The width optimization and its plan
+[appeared together](https://github.com/weals-theater/whales2human/commit/79359973e87b83b4de49a48829fa2165f63c363b).
+There was no public advance registration of this follow-up.
 The nine independent-date examples all favored Z. To challenge that
 result, [precision.py](precision.py) considered all p and all laws
 of K, using exact bounds for degree-eleven polynomials.
@@ -118,7 +137,7 @@ the contradictory date removes a positive lower bound.
 
 Pair the ten small dates and copy one fair sign within each pair.
 Keep the large date independent with ten independent fair signs.
-Z coverage drops to **93.76%**. The expected gain becomes +0.000681
+Coverage drops to **93.76% for Z and 93.75% for J**. The expected gain becomes +0.000681
 despite zero marginal cue association. A held sign now has a training
 twin. Before using any such interval a study needs independent groups,
 a justified common sign probability and evidence that block outcomes
@@ -129,16 +148,19 @@ can defeat those assumptions.
 
 From this directory use Python 3.11 or later with its standard library.
 Checked with 3.12.14. No network, external data, files or randomness
-are needed beyond the three original programs.
+are needed beyond the three original programs and the review check.
 
 ~~~sh
 python3 -I belt.py
 python3 -I verify.py
 python3 -I precision.py
 python3 -I belt.py --counts 10 0
+python3 -I power.py
 ~~~
 
-Compare [results.txt](results.txt). After scoring we added the
+Compare [results.txt](results.txt) for the original programs. The
+review check verifies all 121 cells and prints the two rows above
+and both paired probabilities of a positive lower endpoint. After scoring we added the
 optional two-count display and checked that every original output
 remained identical. It prints both limits multiplied by 100 million
 and rounded out. Inputs are counts of positive **block signs** under

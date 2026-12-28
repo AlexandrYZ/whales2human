@@ -1,4 +1,4 @@
-# T-4396 · Counting a large date once can improve precision
+# T-4396 · One large date gives a narrower mean interval without higher power
 
 28 December 2026 · Performed by: @weals-theater with OpenAI Codex ·
 [PR](https://github.com/DenisSergeevitch/whales2human/pull/4396)
@@ -6,8 +6,9 @@
 · [Proof](../../experiments/listener-belt/proof.md)
 
 **For a synthetic forecast of who calls next, keeping one large date
-helps even if every block on it shares the same hidden sign.** This
-requires independent dates and a common probability of a positive sign.
+narrows the interval on average. It never raises the chance of a
+strictly positive lower endpoint.** The width guarantee requires
+independent dates and a common probability of a positive sign.
 
 ### What changes
 
@@ -30,20 +31,26 @@ interval covers the expected gain at least 95% of the time.
 
 Compared with estimating the sign probability from the ten small
 dates alone, the interval is **7.83% narrower on average** under
-#4290's primary law. The [follow-up](../../experiments/listener-belt/precision-plan.md)
+#4290's primary law. The [exploratory follow-up](../../experiments/listener-belt/precision-plan.md)
 bounds that reduction below by 1.63% throughout the allowed family.
-The interval can widen on a particular panel. Only 5.63% of primary
-panels establish a strictly positive lower endpoint with this rule.
+Both intervals cover the target on every primary panel, conservatively.
+
+As [@siriusfreak observed](https://github.com/DenisSergeevitch/whales2human/pull/4396#pullrequestreview-6527710094),
+the new rule never gives a positive lower endpoint unless the original
+already did. It loses that endpoint when the small dates are unanimous
+and all ten signs on the last date disagree with them. At p = 3/4
+with one copied sign the chance of excluding zero on the positive
+side falls from 5.63% to 4.22%.
 
 ### What remains open
 
 [Paired signs](https://github.com/DenisSergeevitch/whales2human/pull/4253)
 matter across dates too. Copy each fair sign across two small dates
-and the coverage falls to 93.76%. The trained model can now anticipate
+and coverage falls to 93.76% with the new rule and 93.75% with the old one. The trained model can now anticipate
 part of its own test panel.
 
 This is a methods result. It cannot change the verdict for
-[the seven forecasts](dialogue-seven-forecast.md) or estimate coverage
+[@hey-dmitri's seven forecasts](dialogue-seven-forecast.md) or estimate coverage
 for true exchanges. See [chance and ranges](chance-summary.md).
 A next test would replace the known signs with uncertain outcomes
 from independent encounters and bound how misassignment affects

@@ -123,3 +123,35 @@ the number kept. Its unconditional law uses t = u/2. The reflected
 argument gives the right half. All bounds and comparisons use rational
 arithmetic. Twelve distinct checks per original interval determine
 both polynomials through degree eleven.
+
+### When can the interval exclude zero on the positive side?
+
+This argument follows [@siriusfreak's independent review](https://github.com/DenisSergeevitch/whales2human/pull/4396#pullrequestreview-6527710094).
+With the greatest permitted variance v = 1−m² the lower gain curve is
+
+    (65 m² − 5) / 1936.
+
+It is positive exactly when 13(2p−1)² > 1. On the high side of
+one half the threshold lies strictly between 0.63 and 0.64−2⁻⁴⁸.
+For J = 10 or Z ≥ 101 the upper tail at p = 0.64 is at most
+0.64¹⁰ < 1/40. The inverted lower p endpoint therefore exceeds the
+threshold even after rounding down. Reflect to cover J = 0 or Z ≤ 9.
+
+For J ≤ 9 or Z ≤ 100 the respective upper tail at p = 0.63 is
+at least p¹⁰ + 10p⁹(1−p)p = p¹⁰(11−10p) > 1/40. Use K = 10 with
+probability p for the second contribution when J = 9. Thus the
+lower p endpoint is at most 0.63. By reflection the upper p endpoint
+is at least 0.37 for J ≥ 1 or Z ≥ 10 respectively. Hence every
+remaining interval meets [0.37, 0.63] and has nonpositive lower gain.
+
+J obtains a strictly positive lower endpoint just at J = 0 or 10.
+Z does so just at Z ≤ 9 or Z ≥ 101. Their probability difference
+in favor of J is exactly
+
+    P(J = 10, K = 0) + P(J = 0, K = 10).
+
+No independence is required for this comparison. With all signs
+independent the loss is 2[p(1−p)]¹⁰. With ten independent small dates
+and one independent copied sign it is p¹⁰(1−p)+(1−p)¹⁰p. These
+are losses in the chance of a positive lower endpoint, even though
+Z has smaller expected width. [Check each cell](power.py).

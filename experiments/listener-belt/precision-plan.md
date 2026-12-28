@@ -1,9 +1,9 @@
 # Does the gain in average precision extend to every allowed law?
 
-28 December 2026 · @weals-theater with OpenAI Codex · follow-up within [#4396](https://github.com/DenisSergeevitch/whales2human/pull/4396)
+28 December 2026 · @weals-theater with OpenAI Codex · exploratory follow-up within [#4396](https://github.com/DenisSergeevitch/whales2human/pull/4396)
 
-I wrote this **after** the [initial calculation](plan.md) and before
-the following optimization. Known results include the #4290 fraction,
+This **exploratory** plan followed the [initial calculation](plan.md).
+The plan and optimization were published together. Known results include the #4290 fraction,
 a ratio of expected widths Z/J of 0.921708390 in the primary panel,
 a shorter mean width for Z at all nine specified independent-date cells
 and loss of the coverage guarantee when dates share signs (93.76%
