@@ -11,7 +11,7 @@ from simulate import a_cell, b_cell, N, PIVOT
 SEED = 20031566
 
 
-def dense(s, h, f, e, smooth):
+def dense(s, h, e, smooth):
     """Generate one Gaussian field on each calendar by taking a covariance square root."""
     u = np.empty_like(e)
     K = np.zeros((len(s.z), len(s.z)))
@@ -22,7 +22,8 @@ def dense(s, h, f, e, smooth):
         R = np.exp(-gap**(2 if smooth else 1))
         w, V = np.linalg.eigh(R)
         assert w.min() > -1e-9
-        root = V*np.sqrt(w.clip(min=0))
+        # Symmetric square root avoids dependence on eigenvector sign and order.
+        root = np.einsum("ik,jk->ij", V*np.sqrt(w.clip(min=0)), V)
         np.testing.assert_allclose(np.einsum("ik,jk->ij", root, root), R, atol=1e-10)
         K[np.ix_(j, j)] = R
         u[:, j] = np.einsum("ik,jk->ij", e[:, j], root)
@@ -132,7 +133,7 @@ def run(s, name, lib, selected):
     for h, f in [PIVOT, selected]:
         for mode in ['exponential', 'smooth'] + (['rank'] if (h,f)==selected else []):
             print(name, h, f, mode)
-            u, K = dense(s, h, f, e, mode == 'smooth')
+            u, K = dense(s, h, e, mode == 'smooth')
             if mode != 'rank':
                 schedule_cov(name, s, u, K, f)
             z = independent_depths(s, u, noise, f, mode == 'rank')
