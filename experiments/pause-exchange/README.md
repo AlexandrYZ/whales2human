@@ -12,6 +12,11 @@ remaining difference is 2.08 pairs, with conditional upper tail
 the 300 ms window. It deliberately removes any signal carried by
 the total number in that window.
 
+A [post hoc order check](#does-the-order-of-the-two-roles-explain-the-contrast)
+also scores the original 590 starts. Fixing the number of recorded
+role changes by date raises the local expectation before conditioning
+on T from 57.82 to 58.21. Fixing the entire order raises it to 69.58.
+
 [Question](../../theories/current/pause-exchange.md) ·
 [Initial plan](plan.md) · [Later diagnostics](weights-plan.md) ·
 [Full counts and checks](results.txt)
@@ -225,3 +230,120 @@ python3 -I -B experiments/pause-exchange "$retag" "$calendar"
   on the branch at about 03:13, also after its calculations.
   The preserved local plans document the order. The comparisons
   are exploratory and make no claim of prospective public registration.
+
+## Does the order of the two roles explain the contrast?
+
+[Post hoc plan](order-plan.md) · [Code](role_order.py) · [Counts](role_order.txt)
+
+The original exchange preserves the order within each role. Of the
+590 movable W, 250 could pass an O in at least one permitted order.
+We now hold the number of W–O changes fixed by date, motivated by
+[T-3974](https://github.com/DenisSergeevitch/whales2human/pull/3974).
+Separately, we preserve every W–O onset comparison in its cluster.
+The table scores **the same 590 W throughout**. Each cell gives
+the expected number below 150 ms and the inclusive upper fraction.
+Every restriction uses the original eligible schedules.
+
+| Additional restriction | All, observed 73 | Without largest date, observed 39 |
+| --- | ---: | ---: |
+| None | 57.82 / 0.00422 | 31.59 / 0.0407 |
+| Change count by date | 58.21 / 0.00470 | 32.20 / 0.0523 |
+| Full order | 69.58 / 0.214 | 38.13 / 0.442 |
+| T by date | 70.92 / 0.359 | 37.79 / 0.403 |
+| Change count and T by date | 70.32 / 0.309 | 37.38 / 0.350 |
+| Full order and T by date | 73.56 / 0.637 | 39.73 / 0.715 |
+
+Each batch begins and ends at a fixed W. Let V count consecutive
+W gaps in that batch containing at least one O. The batch contains
+exactly 2V changes, checked by merging the onset lists directly.
+The screens prevent W–O ties. Batches share no gaps, and all
+outside changes stay fixed. Fixing the sum of V within a date
+therefore fixes its total changes over clusters. The fixed-count
+permutation expectation stays constant too, since the counts of
+both roles stay fixed within each cluster.
+
+The contrast before fixing T survives almost intact at fixed change
+count on the full panel. Holding the whole order fixed has a much
+larger effect. It also removes some timing freedom by construction.
+Under that restriction 481 W still move. The other 109 contribute
+35 fixed inner pairs. With the original unrestricted orders those
+109 supplied 35 against 22.35 expected. Their difference of 12.65
+accounts for **83.3%** of the original excess of 15.18. Without
+the largest date the corresponding share is 95.6%.
+
+### Comparing the same 481 starts
+
+For these 481 W the observed N is 38. Without the order restriction
+their mean is 35.47, compared with 34.58 when order is fixed.
+Conditioning on their own T by date gives 41.11 and 38.56,
+respectively. The shift expectation is 20.62. The small excess
+on these rows already exists under the original local exchange.
+Which rows remain movable depends on the observed order. The
+unrestricted comparisons on this frozen subset and its complement
+are descriptive, with no adjustment for selecting the rows.
+In the fixed-order runs only, dropping the constant rows leaves
+the tails unchanged after accounting for their contributions to T.
+
+From the repository root run
+
+```sh
+python -BI experiments/pause-exchange/role_order.py "$retag" "$calendar"
+```
+
+The program enumerates schedules and accumulates their exact
+multiplicities by V and T when requested. It packs the polynomial
+in N in an integer base larger than the total number of schedules,
+so no coefficient can carry into the next. It checks small examples
+by direct enumeration. The [full output](role_order.txt) calls the
+original rows A, the 481 rows B and their complement rest. The
+planned conditional result still fails. None of these comparisons
+isolates the timing of a genuine reply.
+
+## Conditioning on which starts could move
+
+The 109 W are selected by their observed order. In this
+[later check](membership-plan.md) we repeat that selection under
+each possible schedule. Within a batch, group the eligible schedules
+by their complete W–O order. For each group separately, find the W
+positions whose onset varies within the group. Keep every schedule
+whose group has **exactly the same set of movable positions** as the
+observed group. An order represented by several schedules keeps its
+full multiplicity. The membership restriction factors by batch, since
+shared endpoints never move.
+
+Summed across batches, 2,532 of 3,692 schedules remain. In 79 batches
+there is more than one allowed W–O order. Of the 109 W that were
+fixed under the original order, 58 can now move. Each retains the
+property that it would be fixed if its new order were held constant.
+
+| Panel outside B | N | Mean N given membership | Upper tail | Mean N also fixing T | Upper tail |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 109 W, all dates | 35 | 28.161 | 0.000971 | 30.121 | 0.00513 |
+| 57 W, omit largest date | 21 | 17.417 | 0.01389 | 18.533 | 0.03556 |
+
+Before fixing T, the excess exceeds 20% on both panels, with
+six and five dates allowing N to vary. Without the largest date
+the upper tail is exactly 1/72. Only 22, the maximum feasible N
+on that panel, would meet both numeric criteria. The diagnostic
+therefore falls short. Conditioning also on T within this subset
+reduces both ratios below 1.20. The broader original test still
+fails. Conditioning addresses this membership rule only. The
+question was chosen after seeing the earlier contrasts.
+
+Run `python -BI experiments/pause-exchange/membership.py "$retag" "$calendar"`.
+The [output](membership.txt) includes A, B and their complement.
+The probability of the exact membership pattern is reported to
+describe the restriction on the schedule space. With so many
+batches, an individual pattern can have extremely small mass.
+That mass is not a tail probability.
+
+## Timing of the two follow-ups
+
+The order plan was committed locally on 28 December 2026 at 03:51:28
+UTC after the first fixed-order run with changed support and before
+the same-row and change-count comparisons at about 03:52:46 UTC.
+
+The membership plan was recorded locally at 03:55:28 UTC on
+28 December 2026 after the same-row comparisons. Its first
+calculation followed at about 03:56 UTC. The public record came
+later. The parent experiment's original decision is unchanged.

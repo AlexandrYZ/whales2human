@@ -10,6 +10,19 @@ Our planned lower limit was 86. Without the largest day we found
 39 against 37.79, with a limit of 46. The counts still leave open
 how much of the broader clustering could come from shared activity.
 
+A [post hoc comparison](../../experiments/pause-exchange/README.md#does-the-order-of-the-two-roles-explain-the-contrast)
+links timing to [T-3974](https://github.com/DenisSergeevitch/whales2human/pull/3974).
+On the same 590 starts, fixing the number of role changes by date
+still gives 73 near pairs against 58.21 expected before fixing T.
+Fixing the full W–O order gives 69.58. That tighter condition freezes
+109 starts that supplied 83.3% of the original local excess. Selection
+of those rows depends on the observed order.
+
+After conditioning on selection of those same 109 starts, they
+give 35 inner pairs against 28.16 expected. Without the largest
+date the corresponding tail is 1/72, above the 0.01 cutoff.
+The post hoc diagnostic misses its two-panel criterion.
+
 ## Why this matters
 
 A coda is a short series of clicks. @NikitaZhidkov used starts
