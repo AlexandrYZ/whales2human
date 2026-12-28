@@ -112,3 +112,17 @@ and matches from the pinned files, plus waits if supported. Check a
 synthetic continuing five-second oscillation vs one that stops.
 Run python3 -I experiments/descent-coast/score.py D and check.py D
 with both pinned files in D. No source samples for distribution.
+
+28 December, implementation note before scoring. A run may intersect the
+left edge only after a below-5 sample. Its last 160 samples must include
+i−160 through i−1, with i−161 available for the speed. For depth/speed
+support ignore the earlier control's effort screen and R ratios only.
+Resolve ties for first eligible decision by CSV line. Shift starts and
+decision clocks together. Use nominal only for the context and placebo
+gates (compare ordinary and placebo gaps in the paired subset). A shifted
+placebo point lacking history is unavailable. Future-start flags use
+each window's sample clock, so a call whose third click triggered the
+decision does not count as a future start. Data-integrity and attachment
+checks are retrospective. Prefix challenge checks the state and start
+screen, with pre-screened file extent fixed. Synthetic motion uses
+(.08 sin(2πj/50),0,1) normalized for both sensors and +1 m/s from 100 m.
