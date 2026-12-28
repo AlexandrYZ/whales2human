@@ -59,6 +59,7 @@ Every research PR currently appends to `DISCOVERY_REVIEWS.md`, `LOG.md`, `SOURCE
 
 ```sh
 python3 -I tools/test_ledger_pilot.py
+python3 -I tools/test_replay_merges.py
 python3 -I tools/ledger_pilot.py preflight --base main --head HEAD
 python3 -I tools/ledger_pilot.py audit --pr 1290
 python3 -I tools/ledger_pilot.py check-tables

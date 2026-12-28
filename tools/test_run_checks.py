@@ -34,6 +34,7 @@ def main() -> None:
         "tools/test_prior_work_scan.py",
         "tools/test_corpus_hygiene.py",
         "tools/test_recheck.py",
+        "tools/test_replay_merges.py",
         "tools/test_replays.py",
         "tools/test_who_was_asked.py",
     ):
