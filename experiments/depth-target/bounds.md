@@ -18,6 +18,25 @@ the projection exceeds D by **twice the final distance from the
 target**. If x=a, the projection is zero and D=−|y−a|. This concerns
 endpoints, with no interpolation of the motion between them.
 
+## When all targets lie on one side
+
+If every candidate target a satisfies a ≤ min(x,y), both endpoints
+lie at least as deep as every target. Then D = x−y for **every**
+assignment to this row. If a ≥ max(x,y) throughout, D = y−x.
+If x=y, D is always zero. For distinct endpoints D is strictly
+monotone between them and constant on either outer interval. Thus a
+set of distinct candidate depths gives identical D exactly when it
+lies in one outer interval, endpoints included. A single available
+depth always gives one D.
+
+Large initial gaps make invariance foreseeable. The initial gap alone
+cannot prove it for an alternative target or a later endpoint.
+[A direct nominal check](design.txt) finds 49 invariant F rows in
+58 even before excluding broad assignments that cannot close a
+cycle. All four segments of every restored window are on the deeper
+side of all targets for its date and direction. This stronger
+condition gives zero advantage there without solving an assignment.
+
 ## Which rows can exchange targets?
 
 Number the windows in one caller direction on one date. Row i
@@ -148,4 +167,7 @@ the full interval of offsets giving each start and end sample,
 intersects those intervals with coverage and removes the forbidden
 double-credit bands. The nonempty intervals agree in both panels.
 This treats a constant offset per date only. No clock drift,
-uncertain emission time or sound propagation is estimated.
+uncertain emission time or sound propagation is estimated. The sweep
+reports changes of state. Counting every candidate boundary,
+including those with no change of eligible data or values, need
+not give the same number of states.

@@ -5,7 +5,10 @@
 [Question](../../theories/failed/depth-target.md) · [Plan](plan.md) ·
 [Proof](bounds.md) · [Additional plan](overlap-plan.md)
 
-**One date met the planned comparison, against a target of three.**
+**At the nominal clocks only two dates could allow swaps.**
+The three-date design prediction was infeasible before movement
+scoring. One date met the broad comparison and none met it after
+matching earlier movement.
 On 58 selected occasions a tagged companion could have approached
 the depth of a possible caller. For 49, exchanging caller depths
 with other calls could not change the measured approach. After
@@ -85,6 +88,18 @@ dates have more than one eligible window. We give every date equal
 weight, counting an empty date as zero. The means therefore
 describe the seven-date design, not an expected approach per call.
 
+This shortage was foreseeable before the plan. The
+[#4057 report](https://github.com/DenisSergeevitch/whales2human/pull/4057)
+split its twelve eligible windows into one and eleven. The date
+with eleven loses all eleven under the planned exclusion after
+a clock skip. The [#4219 exploratory breakdown](https://github.com/a-sido/whales2human/blob/d2757ea06945d2995fbe1bcfbc73cb380e018295/experiments/companion-depth-other-pairs/posthoc-output.txt)
+gave one, 17 and 39 on its three dates. A single window permits
+only self-assignment. [The independent eligibility rebuild](selection.txt)
+checks that no additional windows enter under the clock and rounding
+conventions here. We should have screened this before setting the
+target. Thanks to [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/4419#pullrequestreview-6531832955)
+for this point and for the checks below.
+
 | Score | Measured mean, m | Smallest advantage, m | Largest advantage, m | Largest advantage omitting one date, m |
 |---|---:|---:|---:|---:|
 | F | +10.584 | 0 | +3.621 | +1.488 to +4.224 |
@@ -102,6 +117,17 @@ prior scores. It credits motion past the target. On the broad
 assignments this changes the largest F−P advantage from +5.829 m
 to +11.914 m. Removing the 6 s guards gives +5.144 m with distance
 reduction. Neither variant meets three dates.
+
+The plan asks for the projection comparison on **F and P**.
+The extra rows in the projection block of [run.txt](run.txt)
+apply the signed formula also to V and W. Those rows are unplanned.
+The [post-review check](design.txt) keeps V and W as distance
+reductions instead. With signed F and P alone the observed mean
+F−V is +1.292 m and one date passes the three comparisons. Applying
+the signed score throughout gives −1.217 m and no passing date.
+F−W stays at +16.640 m to three decimals. Both treatments give the
+same +11.914 m largest F−P advantage. The primary analysis uses
+distance reductions throughout.
 
 [Every real clock shift within 5 s](clocks.txt) gives 57 to 67
 eligible windows in total. Even optimizing clocks separately by
@@ -128,10 +154,21 @@ The timing of a separate click list differs. In the case with
 uncertain skip length, keep only the earlier side. The [additional
 test](overlap-plan.md) re-estimated the two affected clocks using
 only supported portions and verified them against the nominal
-offsets. Both passed.
+offsets. Both passed. For the restored date all 88 candidate
+matches were already on the retained side, including all 60 in
+the winning band. This re-estimate was guaranteed to reproduce
+the nominal offset. The agreement adds no independent clock evidence.
 
 This restored 69 windows at nominal offsets, eleven nonoverlapping
-within direction. Only one date again met the comparison.
+within direction. At the nominal offsets the eleven restored cues
+are all in one direction on a single date. Both endpoints of each
+F, P, V and W segment lie deeper than **every** target on that date.
+Thus changing the assignment cannot change any of those scores,
+by the [same-side rule](bounds.md#when-all-targets-lie-on-one-side).
+Restoring this date must leave the measured advantages unchanged.
+It contributes movement to the mean but no contrast. Three dates
+can qualify at the restored nominal offsets only in the reported
+scenarios with ideal or unrestricted changes to the later endpoints.
 Varying clocks gave 68 to 78 windows and at most one qualifying
 date. Measured later approach averaged +2.744 m at nominal offsets.
 The largest advantages for all four scores stayed as in the table.
@@ -204,6 +241,7 @@ python3 -IB segments.py "$marks" "$movement" "$project"
 python3 -IB overlap.py "$marks" "$movement" "$project"
 python3 -IB timecheck.py "$marks" "$movement" "$project"
 python3 -IB confirm.py "$marks" "$movement" "$project"
+python3 -IB design.py "$marks" "$movement" "$project"
 ```
 
 [The nominal checks](confirm.txt) use a separate integer assignment
@@ -211,4 +249,7 @@ algorithm, 84 exhaustive assignment cases and 4,096 endpoint
 tests. [The interval check](timecheck.py) reconstructs the clock
 ranges from rounded sample indices. The programs are all by Codex
 and share source data. No manual scoring or individual field
-records included.
+records included. The [post-review check](design.py) reuses the
+original windows, reconstructs V and W via exact rational speeds,
+checks clock matches, and solves the broad assignment problems
+with a separate sparse matching routine. [Output](design.txt).
