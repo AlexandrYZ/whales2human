@@ -198,6 +198,16 @@ With every cut 40 ms too late 9 of 100 lines go in the new sound, so the gain do
 
 Each whale is a dot in the [picture](figures/distance.png). Up to 3 km the dots follow the line. Beyond, two groups leave it.
 
+@sergey-nechaev split the whales by their distance after the count ([review](https://github.com/DenisSergeevitch/whales2human/pull/4244#pullrequestreview-6525608706)). We counted it again with our own program ([near_far.py](near_far.py), [output](near_far.txt)):
+
+| Echo puts the whale | Whales | Distance and tones | Distance and level at the microphone | Middle level |
+| --- | ---: | --- | --- | ---: |
+| within 3 km | 94 | -.65 (-.80 to -.48) | -.18 (-.40 to +.06) | -38.6 dB |
+| at 3 to 8 km | 40 | -.34 (-.66 to +.04) | +.07 (-.27 to +.44) | -39.5 dB |
+| beyond 8 km | 23 | -.02 (-.54 to +.54) | +.11 (-.53 to +.60) | -37.8 dB |
+
+**So the distance is borne out up to about 3 km.** Beyond that neither the tones nor the level say that the whales are far. Only loud clicks leave a line, so this does not show that they are near either.
+
 - **Dull ones on a floor, 5 to 17 km away.** Their high tones stand at -17 to -25 dB, not lower (one at 5.0 km has -13). After 5 km the water has taken 25 dB more from the tones of 25 to 40 kHz than from those of 10 to 16, and what is left there is the noise of the sea. So the measure cannot fall further. That is why the slope is only taken up to 2 km.
 - **Bright ones at 10 to 14 km.** Eight whales stand more than 8 km away and are brighter than -15 dB: three on 30 May and one on 21 May 2009 at Ladd Seamount, two on 25 November and one on 7 June 2012 at Wake, one on 10 January 2020 at Pearl and Hermes B, south. No click can keep such tones over such a way. The clicks of the eight are 7 dB louder than those of the whales up to 2 km at the same place, those of the 15 dull ones beside them only 1 dB. The likely reason: **these whales are close by, but near the surface.** The step takes every whale to be 430 m deep. For one that clicks at 50 m the echo off the surface comes just as early as for a deep one far away. One microphone and one echo cannot tell the two apart. The list with loudness, tones and delay of every whale beyond 5 km is [part C of reasons.txt](reasons.txt).
 - **One dull whale at 1 km** (Saipan). We do not know why.
