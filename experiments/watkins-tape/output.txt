@@ -1,0 +1,8 @@
+{'train': 1017, 'valid': 339, 'test': 339} clips, 31 species, 149 tapes
+test clips with a clip of the same tape in training: 0.968
+named rightly by the tape alone: 317 of 339 = 0.935; commonest species for all: 0.065
+95% range with the 101 test tapes drawn anew: 0.896 to 0.969
+left without each species in turn: 0.931 0.954
+whole tapes apart: 29 of 31 species have two tapes or more; 24 have three or more and 10 clips outside the largest
+each tape left out in turn: 0.027
+sperm whale: 8 of 15 test clips named by the tape

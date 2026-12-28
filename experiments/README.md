@@ -65677,3 +65677,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Net rise after a call
 
 [T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
+
+## In a public whale sound test the tape number alone names the species
+
+[T-4425](watkins-tape/README.md) · [plan](watkins-tape/plan.md). `python3 -I experiments/watkins-tape/tape.py file_hashes` with the public checksum list of the BEANS benchmark. Expect 317 of 339.
