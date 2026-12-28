@@ -4,11 +4,11 @@
 - **PR:** [#4147](https://github.com/DenisSergeevitch/whales2human/pull/4147)
 - **Frozen plan:** [`experiments/s19a-solo-vs-exchange-mean-ici/plan.md`](../../experiments/s19a-solo-vs-exchange-mean-ici/plan.md) (committed in `e89b27bbc` before scoring)
 - **Scorer & stdlib verifier:** [`score.py`](../../experiments/s19a-solo-vs-exchange-mean-ici/score.py) · [`check.py`](../../experiments/s19a-solo-vs-exchange-mean-ici/check.py) (`CHECK_PASS max_diff=1.388e-17`)
-- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date across 18 dates to avoid `T-3074` dual-tag duplicates). Earlier looks: T-1487, T-2524, T-3074, T-3388, T-3549, T-3572, T-3597, T-3635, T-4077, T-4078, T-4110–T-4114, T-4131–T-4135.
+- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date across 14 calendar dates (normalized from 18 raw Date spellings; 13 qualify for P1) to avoid `T-3074` dual-tag duplicates). Earlier looks: T-1487, T-2524, T-3074, T-3388, T-3549, T-3572, T-3597, T-3635, T-4077, T-4078, T-4110–T-4114, T-4131–T-4135.
 
 ## Plain-language summary
 
-In one-view-per-date `S19A`, do codas inside labeled exchanges (`pair_category != ''`) differ systematically in mean click interval (`Duration / (nClicks - 1)`) from unlabeled unlabelled (`pair_category` blank) codas (`pair_category == ''`), measured by within-date `ln(median_meanICI_exchange / median_meanICI_solo)`? Across `13` qualifying calendar dates (`3028` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`-0.0092`** (`7/13` positive, `p = 0.9447`, 95% CI `[-0.2418, 0.2215]`). Guards: `G1` `-0.0343` (`U=13`, `p=0.7699`), `G2` `-0.0109` (`U=13`, `p=0.9359`), `G3` `-0.0338` (`U=12`, `p=0.7842`), `G4` `-0.0426` (`U=13`, `p=0.7020`). Outcome: **`NOT_SUPPORTED`**.
+In one-view-per-date `S19A`, do codas inside labeled exchanges (`pair_category != ''`) differ systematically in mean click interval (`Duration / (nClicks - 1)`) from unlabelled (`pair_category` blank) codas (`pair_category == ''`), measured by within-date `ln(median_meanICI_exchange / median_meanICI_solo)`? Across `13` qualifying calendar dates (`3028` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`-0.0092`** (`7/13` positive, `p = 0.9447`, 95% CI `[-0.2418, 0.2215]`). Guards: `G1` `-0.0343` (`U=13`, `p=0.7699`), `G2` `-0.0109` (`U=13`, `p=0.9359`), `G3` `-0.0338` (`U=12`, `p=0.7842`), `G4` `-0.0426` (`U=13`, `p=0.7020`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
