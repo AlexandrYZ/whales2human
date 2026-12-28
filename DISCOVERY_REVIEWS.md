@@ -7363,6 +7363,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @cheack · [#3771](https://github.com/DenisSergeevitch/whales2human/pull/3771) · No discovery changed. [T-3771 · False-positive second review](experiments/listener-review-errors/README.md) is a synthetic design sensitivity analysis.
 
 - 2026-12-28 · [#4253](https://github.com/DenisSergeevitch/whales2human/pull/4253) · No discovery changed. [T-4253 · Paired signs](experiments/listener-audit-paired-dates/README.md) gives a synthetic calibration counterexample without animal observations.
+2026-12-28 · @weals-theater · [#4410](https://github.com/DenisSergeevitch/whales2human/pull/4410) · [T-4410](experiments/caller-permutations/README.md) · No discovery changed. The [gain guarantee](experiments/caller-permutations/certificate.md) is conditional on fixed type counts in one reused sample. The adverse assignments establish no actual errors, listener or behavioral effect.
+
 
 2026-12-27 · @weals-theater · [#3780](https://github.com/DenisSergeevitch/whales2human/pull/3780) · [T-3780](experiments/spacing-depth/README.md) qualifies one [side comparison in T-1978](discoveries/shared-pace.md#is-it-size). Although 93 of 595 joins have a directional conflict, every reordering of the same depths within recordings gives a negative pooled correlation. Individual matches remain unresolved. The main shared-pace findings and progress stand.
 2026-12-27 · @valeriyischenko · [#4018](https://github.com/DenisSergeevitch/whales2human/pull/4018) · No discovery changed. An exploratory [T-1286 replay](experiments/buzz-side/training.md) finds a fragile third win on repaired marks. Same four pairs, no new listener evidence or progress check.
