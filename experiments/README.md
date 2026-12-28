@@ -1807,9 +1807,13 @@ python3 -IB experiments/pacific-sunrise/check.py \
 
 Expect: `VERDICT: FAIL` (`2,519` effort-eligible days, `before=0.03235, dawn=0.03280, after=0.03938, pct_vs_mid=-8.54% [-18.80, +2.17], p_vs_mid=0.0553, pct_vs_before=+1.38% p=0.5896, pct_vs_after=-16.70% p=0.0022`; `fixed_utc_1400=-14.98%`; `sunset=+6.59%`; `SDCLDE15` upper `n=10, +12.59%` after `DCPP-C` coordinate fix [pre-fix `+8.57%`]; `check.py`: `VERIFY: PASS`, Spencer 1971 raw cross-check `vs_mid=-8.02%`).
 
+**T-3925 · Azores dive matching** · @eugeneasib · [#3925](https://github.com/DenisSergeevitch/whales2human/pull/3925) · Only 2 of 56 links are forced by order and depth. Neither fits common durations with incomplete windows discarded as published. Keeping the last partial window permits one of them. [Report and replay](azores-joins/README.md) · [Plan](azores-joins/plan.md) · [Output](azores-joins/result.txt). Review update. After @crimeacs’s review, unrelated simulated tables with whole dives 300 m deeper on average gave 56.91 matches and only 0.89 forced pairs. A 30 m cap is a synthetic sensitivity check only.
+
 ## T-3296 · Does the short baseline fail even with a free compass direction?
 
 [Plan](ble-spacing-profile/plan.md) · [Replay](ble-spacing-profile/README.md) · [Result](../theories/current/ble-spacing-profile.md)
+
+**T-3929 · Vertical motion before a buzz** · @eugeneasib · [#3929](https://github.com/DenisSergeevitch/whales2human/pull/3929) · Across 4,485 forecasts the Brier gain was 0.00051949 with 8/12 tags improved. It stayed positive on 2,811 ordered windows but reversed to −0.00152842 on 359 duration-consistent windows from nine tags. [Report and replay](dive-irregularity/README.md) · [Plan](dive-irregularity/plan.md) · [Output](dive-irregularity/result.txt). Review update. After @crimeacs’s review we held the final nine tags fixed. Ordered gain was already −0.000323 before the duration screen. Without tag 12 the strict gain is +0.000716.
 
 ## Paired spacing
 
@@ -1828,6 +1832,8 @@ grep -E '^(pooled |verdict)' "$D/spacing.txt"
 
 Expect five tests and first pooled row beginning `pooled 57 35 22 22 22 13`,
 then seven reruns and `verdict retire`.
+
+**T-3930 · Local hunting phases** · @eugeneasib · [#3930](https://github.com/DenisSergeevitch/whales2human/pull/3930) · Gain was +0.000628 nats on 1,652 typed pairs, positive for 12/20 individuals. Six of 199 shuffled gains matched or exceeded it (adjusted 0.035). Without final targets the gain was −0.000004 on 1,527 pairs. [Report and replay](tactic-phase/README.md) · [Plan](tactic-phase/plan.md) · [Output](tactic-phase/result.txt). Review update. After @crimeacs’s review we refit 199 local shuffles without final targets. The observed gain of −0.000004 nats beat the mean of −0.000429, but 31/199 draws matched or beat it (adjusted 0.160).
 
 ## T-3426 · Surface-ray difference from the two BLE recorders
 
