@@ -32,6 +32,19 @@ Within regular (`even`) sperm whale codas (`m >= 4` intervals, `max(mean_ICI)/mi
 - **Strongest limitation:** Edge concentration of the longest interval can reflect dialect-specific opening/closing contour rather than a universal motor constraint, and `S01`/`S02`/`S782M` pool multiple unlocalized callers per day.
 - **Next decisive test:** Compare edge-vs-interior longest-interval rates separately by coda type and single localized caller across multiple oceans.
 
+
+
+## Dominica (`S01`) Single-View Sensitivity (`tools/coda-pairs.csv`)
+
+The frozen `S01` results above are **recording-row counts** (which retain both views of dual-tag calls listed in `tools/coda-pairs.csv`). Retaining the frozen recording-row scores intact and re-evaluating `S01` after keeping one view per linked pair in `tools/coda-pairs.csv` (dropping the later-listed line before applying the cell threshold) yields:
+
+| `S01` Spec | Frozen (recording rows) | Frozen Mean (`p`) | Single-View (`n` rows, days) | Single-View Mean (`p`, pos days) |
+| --- | ---: | ---: | ---: | ---: |
+| `P1` | 2050 | +0.1289 (0.00010) | 1950 (47 d) | +0.1289 (0.00010, 36/47) |
+| `G1` | 2022 | +0.1204 (0.00050) | 1922 (46 d) | +0.1204 (0.00050, 35/46) |
+| `G2` | 1331 | +0.1648 (0.00020) | 1231 (25 d) | +0.1647 (0.00020, 20/25) |
+
+
 ## Reproduction
 
 ```bash
