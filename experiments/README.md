@@ -64360,4 +64360,4 @@ python3 -I experiments/s19a-turn-same-type-vs-response-latency/score.py --data-d
 python3 -I experiments/s19a-turn-same-type-vs-response-latency/check.py --data-dir "$D" --score-json "$D/t4131.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0757`, `p = 0.3663`), and `CHECK_PASS max_diff=2.776e-17`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0447`, `p = 0.5913`), and `CHECK_PASS max_diff=2.776e-17`.
