@@ -1401,6 +1401,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-3100 · Calls behind both Dominica W01 scores](../theories/current/w01-coda-support.md#check-and-limits) · [Plan](recheck-w01-coda-support/plan.md). Replay pinned S01 and S19A dialogue CSVs with Python 3.11+. Expect 52/54 vs 32.67 and 49/51 vs 31.17 unrestricted, then zero matched release-only forecasts for either table.
 
+[T-4095 · Pulse spacing within a minute](ipi-order/README.md) · [Plan](ipi-order/plan.md) · Adjacent mean pulse spacings differed by 40.63 microseconds against 50.24 under local exchange on 980 pairs over 13 dates.
+
 [T-3321 · Predict the other tag’s pulse spacing](../theories/current/paired-profiles.md) · [Replay](paired-profiles/README.md). Compare one to three IPI profiles fitted on earlier series with a continuous correction.
 
 [T-3103 · When a companion's recorded hunt is identifiable](../theories/failed/long-stay-cue-availability.md#replay) · Replay on pinned S429C clall.txt. Expect 16 vs 9.96 first-click hits and 6 vs 5.53 prefix-confirmed hits across 69 rows. The review replay checks all ten lost-hit lead times, the focal depth range, the original one-minute exclusion and both 95% encounter ranges.
@@ -3280,6 +3282,22 @@ python -I experiments/recheck-spectral-annotation-portability/check.py RETAG_CSV
 ~~~
 
 Both report 873 eligible cues, 660 with shared section support, 169 portable cues out of 177 clean with a target in S19A, and eight unresolved. The independent recount also reports the four changes of selected annotated start outside the clean subset. For private case-by-case verification, add the scorer's `--cases PATH` and the checker's `--compare-cases PATH` using the same external output path. Both scripts accept `--self-test` for synthetic checks. Verified with Python 3.11.9.
+
+## Gap order and movement
+
+[T-4091 result](../theories/failed/gap-order-motion.md) · [Plan](gap-order-motion/plan.md) · [Inputs and replay](gap-order-motion/README.md) · [All windows](gap-order-motion/events.csv)
+
+From the repository root with NumPy and SciPy, set `D` to an external
+directory containing the pinned S19A table and eight S06 v2 MAT files.
+
+```sh
+python -I experiments/gap-order-motion/score.py "$D" --events "$D/gap-order-events.csv"
+python -I experiments/gap-order-motion/recount.py "$D" "$D/gap-order-events.csv"
+```
+
+On 69 main windows, expect equal-date MSE 0.023184 without gap order
+and 0.023275 with it. The second program checks these and one sparse
+window from the same raw files.
 
 ## Paired quiet
 
@@ -63457,6 +63475,17 @@ Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, 
 
 [Decision](../theories/failed/choice-information.md) · [Plan](choice-information/plan.md) · [Reproduction and versions](choice-information/README.md) · [Odds proof](choice-information/bounds.md) · [Blind rechecks](choice-information/followup.md). The [count screen](choice-information/gate.py) accepts a single approved upper count without reading any forms. Numerical certificates run without field inputs. Rebuilding the schedules additionally needs S19A and S04.
 
+## T-4097 How many source labels should we check?
+
+[Result](../theories/current/role-audit.md) · [Plan](role-audit/plan.md) · [Proof](role-audit/bounds.md) · [Source replay and blind panel](role-audit/README.md). From the root, Python 3.12 standard library only for the graph.
+
+```sh
+python3 -ISB experiments/role-audit/check.py
+python3 -ISB experiments/role-audit/sensitivity.py
+```
+
+For both coverage rules, free choice, fixed training, at most two wrong roles in 399, no missing starts and exact answers, expect 49 checks at 5% worst-case risk and 51 at zero. The optional [timing screen](role-audit/README.md#sensitivity-to-new-w-conflicts) restricts the assignments and gives 35 at zero.
+
 ## T-3793 · A two-block vocal-choice test
 
 [Result](../theories/current/answer-budget.md) · [Plan](answer-budget/plan.md) · [Replay and proof](answer-budget/README.md) · [#3793](https://github.com/DenisSergeevitch/whales2human/pull/3793). Verify exact continuation probabilities at published block sizes and test a common hidden condition. No recordings required.
@@ -66409,4 +66438,28 @@ python3 -I experiments/s429c-first-vs-last-bout-pace/posthoc_depth_match.py --da
 ```
 
 Expect `SELF_TEST_PASS`, `P1` `-0.4145` (`p = 0.0001`), `CHECK_PASS max_diff=5.551e-17`, and depth-matched `|dz| < 25 m` `+0.0010` (`p = 0.9902`).
+
+### T-4107 · Within-date per-coda vowel mismatch fraction (mismatchpct) vs. click count in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-mismatch-rate-vs-click-count.md) · [plan](s03-mismatch-rate-vs-click-count/plan.md) · [scorer](s03-mismatch-rate-vs-click-count/score.py) · [stdlib verifier](s03-mismatch-rate-vs-click-count/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-mismatch-rate-vs-click-count/score.py --self-test
+python3 -I experiments/s03-mismatch-rate-vs-click-count/score.py --data-dir "$D" --json-out "$D/t4107.json"
+python3 -I experiments/s03-mismatch-rate-vs-click-count/check.py --data-dir "$D" --score-json "$D/t4107.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1436`, `p = 0.0052`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4119 · Paired buzz vs. preceding regular-click peak level (zpeak0_buzz - zpeak0_rc) in S299R (Exploratory)
+
+[Result](../theories/current/s299r-buzz-zpeak-vs-rc-zpeak.md) · [plan](s299r-buzz-zpeak-vs-rc-zpeak/plan.md) · [scorer](s299r-buzz-zpeak-vs-rc-zpeak/score.py) · [stdlib verifier](s299r-buzz-zpeak-vs-rc-zpeak/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-buzz-zpeak-vs-rc-zpeak/score.py --self-test
+python3 -I experiments/s299r-buzz-zpeak-vs-rc-zpeak/score.py --data-dir "$D" --json-out "$D/t4119.json"
+python3 -I experiments/s299r-buzz-zpeak-vs-rc-zpeak/check.py --data-dir "$D" --score-json "$D/t4119.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-14.4351`, `p = 0.0002`), and `CHECK_PASS max_diff=3.553e-15`.
 
