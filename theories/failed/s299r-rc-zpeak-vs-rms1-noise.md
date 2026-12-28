@@ -25,6 +25,14 @@ Within baseline (`ExposureType == 'BP'`) regular click (`RC`) trains in reused `
 - **Strongest competing explanation:** Direct acoustic bleed of click energy or hydrodynamic flow noise into `rms1_25`, or depth/tag-orientation coupling.
 - **Next decisive test:** Measure background noise strictly during silent pauses preceding each click train to exclude click-energy bleed.
 
+
+
+## `BP` Row-Label Clarification & Deduplicated Pre-Sonar Date-Grouped Sensitivity
+
+**Labeling clarification:** In `S299R`, `ExposureType == 'BP'` is a row-level recording category that also recurs **after** a tag's first active sonar exposure (`CAS`/`HPS`/`MPS`), and the table contains repeated `(ind, sfromtot)` entries (e.g., `sw16_134b` at `7955.6 s`). The frozen scores above are therefore reported as all-`BP` row summaries. 
+
+**Deduplicated pre-sonar sensitivity (one row per `(ind, sfromtot)` strictly before each tag's first `CAS`/`HPS`/`MPS`, with same-day tags grouped by deployment date `ind[:-1]`):** `3722` distinct trains across `15` tags (`tag mean = -0.1198`) and `12` deployment dates: **`-0.1056`** (`2/12` positive dates, exact two-sided sign-flip `p = 0.0132`).
+
 ## Reproduction
 
 ```bash
