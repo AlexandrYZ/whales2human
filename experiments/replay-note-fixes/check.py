@@ -7,7 +7,7 @@ import tempfile
 folder = Path(__file__).resolve().parent
 notes = (folder / "README.md").read_text(encoding="utf-8")
 rows = re.findall(r"^.*?\[#(\d+)\].*?`([a-f0-9]{40})`.*$", notes, re.M)
-assert len(rows) == len(set(rows)) == 43
+assert len(rows) == len(set(rows)) == 42
 crossings = []
 checked = 0
 
@@ -27,15 +27,13 @@ for number, sha in rows:
             f.write_text(read(sha, path), encoding="utf-8")
         for options in (["--check"], []):
             subprocess.run(["git", "apply", *options, "-"], cwd=work, input=patch, check=True)
-        if number in {"741", "4219", "4130"}:
+        if number in {"741", "4219"}:
             for path in paths:
                 lines = [l for l in patch.decode().splitlines() if l.startswith("+") and not l.startswith("+++")]
                 assert lines
                 for new in lines:
                     for oid, dest in re.findall(r"/blob/([a-f0-9]{40})/(theories/[^)]+)", new):
                         assert read(oid, dest)
-                    if number == "4130":
-                        assert read(sha, "theories/failed/cross-ocean-coda-edge-vs-interior-ratio.md")
             continue
         doc = (Path(work) / "experiments/README.md").read_text(encoding="utf-8")
         line = next(l for l in notes.splitlines() if l.startswith("[#"+number+"]"))
