@@ -5740,6 +5740,12 @@ python3 -I experiments/stale-delay/run.py "$S07"
 python3 -I experiments/stale-delay/check.py "$S07"
 ```
 
+## T02 · Rhythm retention
+
+[#4221](https://github.com/DenisSergeevitch/whales2human/pull/4221) · @Nafarion with OpenAI Codex · [Plan](rhythm-retention/plan.md) · [Results](../theories/current/rhythm-retention.md) · [Code and independent check](rhythm-retention/retention.mjs). Through two more codas, 77.51% vs 76.50% after preserving local counts.
+
+    node experiments/rhythm-retention/retention.mjs DATA > scores.json
+
 ## T02 · Pace stability
 
 [Plan](pace-stability/plan.md) · [Replay and report](../theories/current/pace-stability.md#replay). Expect 22 triple partitions, 277 matched time comparisons and 1,735 ID predictions.
