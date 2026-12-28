@@ -58498,6 +58498,19 @@ Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_au
 
 - Plan (`6b6cab0b7`): [plan.md](tempo-decades-confounds/plan.md) · Score: [score.py](tempo-decades-confounds/score.py) · Independent check: [check.py](tempo-decades-confounds/check.py) · Report: [tempo-decades-confounds.md](../theories/failed/tempo-decades-confounds.md)
 - Run: `python3 -I experiments/tempo-decades-confounds/score.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"` and `python3 -I experiments/tempo-decades-confounds/check.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"`
+
+### Years shuffled once per clan or unit in T-1854
+
+Correction of 27 December 2026, [#4033](https://github.com/DenisSergeevitch/whales2human/pull/4033): [result](../theories/failed/tempo-decades-confounds.md#corrected-27-december-2026-call-types-of-one-year-are-not-independent) · [plan](tempo-decades-confounds/shared-year-plan.md) · [program](tempo-decades-confounds/shared_year.py) · [saved output](tempo-decades-confounds/shared-year.txt) · [second count](tempo-decades-confounds/check_shared_year.py). The program needs Python 3.11 or newer and nothing else, the second count also NumPy (tested with 2.2.5). Same two tables as above. `score.py` checks their digests.
+
+```sh
+E=experiments/tempo-decades-confounds
+python3 -I $E/shared_year.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv" | diff $E/shared-year.txt -
+python3 -I $E/check_shared_year.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv" $E/shared-year.txt
+```
+
+Expect no difference after about two minutes, then 20 lines and `CHECK PASS` after about one. The second count tests slopes, shared-year p and the clustered intervals. It does not test p with calendar years, p with panels chosen again, the numbers of orders or the shares past the old 5% limit.
+
 ### Historical Caribbean clock contrast
 
 [Replay and report](t1421-clock-contrast/README.md) for the equal-date difference between two five-click forms across eras in IDcall v2. An independent duration-ratio checker reproduces the uncertainty interval and omissions.
