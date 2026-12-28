@@ -66957,3 +66957,103 @@ python3 -IB check.py "$DATA"
 Expect six tests, 777 original pairs, 340 measured windows and 37
 rises with the click run still continuing. Keep `$D` private.
 
+### T-4075 · Foraging buzz apparent click level (zpeak0) vs. start depth in S299R
+
+[Result](../theories/failed/s299r-buzz-click-level-vs-depth.md) · [plan](s299r-buzz-click-level-vs-depth/plan.md) · [scorer](s299r-buzz-click-level-vs-depth/score.py) · [independent stdlib check](s299r-buzz-click-level-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-click-level-vs-depth/score.py --self-test
+python3 -I experiments/s299r-buzz-click-level-vs-depth/score.py --data-dir "$D" --json-out "$D/t4075.json"
+python3 -I experiments/s299r-buzz-click-level-vs-depth/check.py --data-dir "$D" --score-json "$D/t4075.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.3829`, `p_day = 0.00195`), and `CHECK_PASS max_diff=1.110e-16`.
+
+### T-4077 · Within-coda click IPI dispersion (CV) vs. coda duration in single-wearer S19A cells
+
+[Result](../theories/failed/s19a-coda-ipi-cv-vs-duration.md) · [plan](s19a-coda-ipi-cv-vs-duration/plan.md) · [scorer](s19a-coda-ipi-cv-vs-duration/score.py) · [independent stdlib check](s19a-coda-ipi-cv-vs-duration/check.py). Reuses pinned `S19A.csv` and `DominicaCodas.csv` (`utf-8-sig`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s19a-coda-ipi-cv-vs-duration/score.py --self-test
+python3 -I experiments/s19a-coda-ipi-cv-vs-duration/score.py --data-dir "$D" --json-out "$D/t4077.json"
+python3 -I experiments/s19a-coda-ipi-cv-vs-duration/check.py --data-dir "$D" --score-json "$D/t4077.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0708`, `p_day = 0.26294`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4078 · Short-timescale lag-1 autocorrelation of click IPI in chronological single-wearer S19A sequences
+
+[Result](../theories/current/s19a-coda-ipi-lag1-autocorr.md) · [plan](s19a-coda-ipi-lag1-autocorr/plan.md) · [scorer](s19a-coda-ipi-lag1-autocorr/score.py) · [independent stdlib check](s19a-coda-ipi-lag1-autocorr/check.py). Reuses pinned `S19A.csv` and `DominicaCodas.csv` (`utf-8-sig`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s19a-coda-ipi-lag1-autocorr/score.py --self-test
+python3 -I experiments/s19a-coda-ipi-lag1-autocorr/score.py --data-dir "$D" --json-out "$D/t4078.json"
+python3 -I experiments/s19a-coda-ipi-lag1-autocorr/check.py --data-dir "$D" --score-json "$D/t4078.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.5567`, `p_day = 0.00050`), and `CHECK_PASS max_diff=1.110e-16`.
+
+## Alignment of predicted rises
+
+[T-4079 plan](rise-alignment/plan.md) · [Replay](rise-alignment/README.md) · [Report](../theories/current/rise-alignment.md). Permute rises in #4046.
+
+### T-4080 · Edge concentration of the longest interval in regular (even) codas across three oceans
+
+[Result](../theories/failed/cross-ocean-coda-max-ici-position.md) · [plan](cross-ocean-coda-max-ici-position/plan.md) · [scorer](cross-ocean-coda-max-ici-position/score.py) · [independent stdlib check](cross-ocean-coda-max-ici-position/check.py). Reuses pinned `S02`, `S782M` (`clean`), `S01` (`utf-8-sig`), and overlapping `S19A` outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/cross-ocean-coda-max-ici-position/score.py --self-test
+python3 -I experiments/cross-ocean-coda-max-ici-position/score.py --data-dir "$D" --json-out "$D/t4080.json"
+python3 -I experiments/cross-ocean-coda-max-ici-position/check.py --data-dir "$D" --score-json "$D/t4080.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4081 · Opening interval contrast ln(ICI_1 / ICI_2) in regular (even) codas across three oceans
+
+[Result](../theories/failed/cross-ocean-coda-first-vs-second-ici.md) · [plan](cross-ocean-coda-first-vs-second-ici/plan.md) · [scorer](cross-ocean-coda-first-vs-second-ici/score.py) · [independent stdlib check](cross-ocean-coda-first-vs-second-ici/check.py). Reuses pinned `S02`, `S782M` (`clean`), `S01` (`utf-8-sig`), and overlapping `S19A` outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/cross-ocean-coda-first-vs-second-ici/score.py --self-test
+python3 -I experiments/cross-ocean-coda-first-vs-second-ici/score.py --data-dir "$D" --json-out "$D/t4081.json"
+python3 -I experiments/cross-ocean-coda-first-vs-second-ici/check.py --data-dir "$D" --score-json "$D/t4081.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=5.204e-18`.
+
+### T-4082 · Final single-step contrast ln(ICI_m / ICI_{m-1}) in regular (even) codas across three oceans
+
+[Result](../theories/failed/cross-ocean-coda-penultimate-vs-final-ici.md) · [plan](cross-ocean-coda-penultimate-vs-final-ici/plan.md) · [scorer](cross-ocean-coda-penultimate-vs-final-ici/score.py) · [independent stdlib check](cross-ocean-coda-penultimate-vs-final-ici/check.py). Reuses pinned `S02`, `S782M` (`clean`), `S01` (`utf-8-sig`), and overlapping `S19A` outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/cross-ocean-coda-penultimate-vs-final-ici/score.py --self-test
+python3 -I experiments/cross-ocean-coda-penultimate-vs-final-ici/score.py --data-dir "$D" --json-out "$D/t4082.json"
+python3 -I experiments/cross-ocean-coda-penultimate-vs-final-ici/check.py --data-dir "$D" --score-json "$D/t4082.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=6.939e-18`.
+
+### T-4083 · Interior interval-to-interval step drift in regular (even) codas across three oceans
+
+[Result](../theories/failed/cross-ocean-coda-interior-step-asymmetry.md) · [plan](cross-ocean-coda-interior-step-asymmetry/plan.md) · [scorer](cross-ocean-coda-interior-step-asymmetry/score.py) · [independent stdlib check](cross-ocean-coda-interior-step-asymmetry/check.py). Reuses pinned `S02`, `S782M` (`clean`), `S01` (`utf-8-sig`), and overlapping `S19A` outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/cross-ocean-coda-interior-step-asymmetry/score.py --self-test
+python3 -I experiments/cross-ocean-coda-interior-step-asymmetry/score.py --data-dir "$D" --json-out "$D/t4083.json"
+python3 -I experiments/cross-ocean-coda-interior-step-asymmetry/check.py --data-dir "$D" --score-json "$D/t4083.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4084 · Tail heaviness (Moors octile excess kurtosis) of coda log-duration across three oceans
+
+[Result](../theories/failed/cross-ocean-coda-duration-kurtosis.md) · [plan](cross-ocean-coda-duration-kurtosis/plan.md) · [scorer](cross-ocean-coda-duration-kurtosis/score.py) · [independent stdlib check](cross-ocean-coda-duration-kurtosis/check.py). Reuses pinned `S02`, `S782M` (`clean`), `S01` (`utf-8-sig`), and overlapping `S19A` outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/cross-ocean-coda-duration-kurtosis/score.py --self-test
+python3 -I experiments/cross-ocean-coda-duration-kurtosis/score.py --data-dir "$D" --json-out "$D/t4084.json"
+python3 -I experiments/cross-ocean-coda-duration-kurtosis/check.py --data-dir "$D" --score-json "$D/t4084.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=4.163e-17`.
+
