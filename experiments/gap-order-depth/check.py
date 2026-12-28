@@ -1,5 +1,7 @@
 """Independent primary recount after score.py verifies inputs. No study imports."""
+
 import csv
+import itertools
 import math
 import sys
 from collections import defaultdict
@@ -21,9 +23,9 @@ PAIRS = [
 NS = 10**9
 
 
-def read_blocks(path):
-    offsets = {a: 0 for a, _, _ in PAIRS}
-    offsets.update({b: cs * 10**7 for _, b, cs in PAIRS})
+def read_blocks(path, pairs):
+    offsets = {a: 0 for a, _, _ in pairs}
+    offsets.update({b: cs * 10**7 for _, b, cs in pairs})
     blocks = defaultdict(lambda: [[], [], []])
     with open(path) as f:
         next(f)
@@ -31,11 +33,13 @@ def read_blocks(path):
             _, sec, tag, depth = line.split()
             tag = tag.strip('"')
             if tag in offsets:
-                t = round(Decimal(sec)*NS) + offsets[tag]
-                block, part = divmod(t, 40*NS)
-                if part < 30*NS:
+                t = round(Decimal(sec) * NS) + offsets[tag]
+                block, part = divmod(t, 40 * NS)
+                if part < 30 * NS:
                     bins = blocks[tag, block]
-                    bins[part//(10*NS)].append(t if math.isfinite(float(depth.replace("NA", "nan"))) else None)
+                    bins[part // (10 * NS)].append(
+                        t if math.isfinite(float(depth.replace("NA", "nan"))) else None
+                    )
     return blocks
 
 
@@ -44,25 +48,25 @@ def valid(bins):
         if len(marks) < 6 or None in marks:
             return False
         marks.sort()
-        if marks[-1]-marks[0] < 6*NS:
+        if marks[-1] - marks[0] < 6 * NS:
             return False
-        if any(not NS//4 <= v-u <= 3*NS//2 for u, v in zip(marks, marks[1:])):
+        if any(not NS // 4 <= v - u <= 3 * NS // 2 for u, v in itertools.pairwise(marks)):
             return False
     return True
 
 
 def copied(x, y):
-    x, y = sum(x, []), sum(y, [])
-    n = max(4, math.ceil(min(len(x), len(y))/5))
-    dt = sorted(a-b for a in x for b in y if abs(a-b) <= 3*NS)
-    return any(b-a <= 4000000 for a, b in zip(dt, dt[n-1:]))
+    x, y = list(itertools.chain(*x)), list(itertools.chain(*y))
+    n = max(4, math.ceil(min(len(x), len(y)) / 5))
+    dt = sorted(a - b for a in x for b in y if abs(a - b) <= 3 * NS)
+    return any(b - a <= 4000000 for a, b in zip(dt, dt[n - 1 :]))
 
 
 def pressure(tag, folder, wear, faults):
-    p = loadmat(Path(folder)/(tag+"prh10.mat"), variable_names=["p"])["p"].ravel()
+    p = loadmat(Path(folder) / (tag + "prh10.mat"), variable_names=["p"])["p"].ravel()
     for r in faults:
         if tag == r["tag"]:
-            p[round(float(r["start_s"])*10):round(float(r["end_s"])*10)+1] = np.nan
+            p[round(float(r["start_s"]) * 10) : round(float(r["end_s"]) * 10) + 1] = np.nan
 
     def trace(start, length):
         # Centiseconds in this implementation.
@@ -71,60 +75,77 @@ def pressure(tag, folder, wear, faults):
                 return None
             start -= 1123
         on, off = wear[tag]
-        first = math.ceil(start/10) - 5
-        if first < (on+30)*10 or start+length > (off-30)*100:
+        first = math.ceil(start / 10) - 5
+        if first < (on + 30) * 10 or start + length > (off - 30) * 100:
             return None
         values = []
-        for i in range(first, first+length//10+1, 50):
-            window = p[i:i+5]
+        for i in range(first, first + length // 10 + 1, 50):
+            window = p[i : i + 5]
             if len(window) != 5 or not np.isfinite(window).all():
                 return None
             values.append(float(sorted(window)[2]))
         return values
+
     return trace
 
 
 def measurements(bins, z):
     out = []
     for k, clicks in enumerate(bins):
-        g = [(v-u)/NS for u, v in zip(clicks, clicks[1:])]
-        half = len(g)//2
-        out.extend([z[k+1], z[k+1]-z[k], len(clicks), sum(g), math.log(median(g)),
-                    pstdev(map(math.log, g)), math.log(median(g[:half])/median(g[-half:]))])
+        g = [(v - u) / NS for u, v in itertools.pairwise(clicks)]
+        half = len(g) // 2
+        out.extend(
+            [
+                z[k + 1],
+                z[k + 1] - z[k],
+                len(clicks),
+                sum(g),
+                math.log(median(g)),
+                pstdev(map(math.log, g)),
+                math.log(median(g[:half]) / median(g[-half:])),
+            ]
+        )
     return out
 
 
-def rebuild(path, folder):
-    bins = read_blocks(path)
-    with (ROOT/"behaviour-labels/deployments.csv").open() as f:
+def rebuild(path, folder, shift=0):
+    pairs = [(a, b, cs + 100 * shift) for a, b, cs in PAIRS]
+    bins = read_blocks(path, pairs)
+    with (ROOT / "behaviour-labels/deployments.csv").open() as f:
         wear = {r["tag"]: (int(r["on_whale_s"]), int(r["off_whale_s"])) for r in csv.DictReader(f)}
-    with (ROOT/"pressure-faults/faults.csv").open() as f:
+    with (ROOT / "pressure-faults/faults.csv").open() as f:
         faults = list(csv.DictReader(f))
-    for day, (left, right, offset) in enumerate(PAIRS):
+    for day, (left, right, offset) in enumerate(pairs):
         readers = [pressure(tag, folder, wear, faults) for tag in (left, right)]
         for block in sorted(k for tag, k in bins if tag == left and (right, k) in bins):
             pair = [bins[tag, block] for tag in (left, right)]
             if not all(map(valid, pair)) or copied(*pair):
                 continue
-            starts = [block*4000, block*4000-offset]
+            starts = [block * 4000, block * 4000 - offset]
             past = [r(u, 3000) for r, u in zip(readers, starts)]
             if None in past:
                 continue
             z = [p[::2] for p in past]
             for j in (0, 1):
-                later = readers[j](starts[j]+3000, 1000)
+                later = readers[j](starts[j] + 3000, 1000)
                 if later is None:
                     continue
-                a = z[1-j][-1]
-                d = [abs(a-v) for v in z[j]]
-                y = d[-1]-abs(a-later[-1])
-                h = d[-1]-abs(a-2*z[j][-1]+z[j][-2])
-                caller = measurements(pair[1-j], z[1-j])
+                a = z[1 - j][-1]
+                d = [abs(a - v) for v in z[j]]
+                y = d[-1] - abs(a - later[-1])
+                h = d[-1] - abs(a - 2 * z[j][-1] + z[j][-2])
+                caller = measurements(pair[1 - j], z[1 - j])
                 s = np.sign(caller[13])
                 caller[13] = abs(caller[13])
-                x = [d[-1], h, *[u-v for u, v in zip(d, d[1:])]]
+                x = [d[-1], h, *[u - v for u, v in itertools.pairwise(d)]]
                 x += measurements(pair[j], z[j]) + caller
                 yield day, j, block, x, s, h, y
+
+
+def weights_for(day, side):
+    return np.array(
+        [1 / (8 * (1 + (d >= 3)) * sum((day == d) & (side == j))) for d, j in zip(day, side)]
+    )
 
 
 def verify(rows):
@@ -134,23 +155,44 @@ def verify(rows):
     for k in range(4):
         fit = group != k
         sd = x[fit].std(0)
-        z = (x-x[fit].mean(0))/np.where(sd > 0, sd, 1)
+        z = (x - x[fit].mean(0)) / np.where(sd > 0, sd, 1)
         # Solve the augmented least-squares problem, including the intercept.
         design = np.column_stack((np.ones(len(day)), z))
-        penalty = math.sqrt(10)*np.eye(design.shape[1])[1:]
-        beta = np.linalg.lstsq(np.vstack([design[fit], penalty]),
-                               np.r_[(y-h)[fit], np.zeros(len(sd))], rcond=None)[0]
+        penalty = math.sqrt(10) * np.eye(design.shape[1])[1:]
+        beta = np.linalg.lstsq(
+            np.vstack([design[fit], penalty]), np.r_[(y - h)[fit], np.zeros(len(sd))], rcond=None
+        )[0]
         f[~fit] += design[~fit] @ beta
-    weights = np.array([1/(8*(1+(d>=3))*sum((day == d) & (side == j))) for d, j in zip(day, side)])
+    weights = weights_for(day, side)
     assert np.isclose(weights.sum(), 1)
-    mse = [weights @ (p-y)**2 for p in (h, f, f+.5*s, f-.5*s)]
-    worst = np.argmax((f+.5*s-y)**2-(f-y)**2)
+    mse = [weights @ (p - y) ** 2 for p in (h, f, f + 0.5 * s, f - 0.5 * s)]
+    worst = np.argmax((f + 0.5 * s - y) ** 2 - (f - y) ** 2)
     print("counts", np.bincount(day), "tightening", int(sum(s > 0)))
     print("MSE", *(f"{v:.7f}" for v in mse))
-    print("largest harm", day[worst], side[worst], block[worst]*40, round(float(y[worst]), 6))
+    print("largest harm", day[worst], side[worst], block[worst] * 40, round(float(y[worst]), 6))
     assert np.bincount(day).tolist() == [140, 174, 56, 206, 138]
     np.testing.assert_allclose(mse, [6.2556692, 5.9283951, 6.0706154, 6.2861749], atol=1e-7, rtol=0)
 
+    return dict(zip(zip(day, side, block), zip(s, y - f)))
+
+
+def sign_check(path, folder):
+    nominal = verify(rebuild(path, folder))
+    shifted = [
+        {(d, j, b): s for d, j, b, _, s, _, _ in rebuild(path, folder, offset)}
+        for offset in (-2, 2)
+    ]
+    keys = sorted(nominal.keys() & shifted[0].keys() & shifted[1].keys())
+    day, side, _ = np.array(keys).T
+    weights = weights_for(day, side)
+    signs, residual = np.array([nominal[k] for k in keys]).T
+    matrix = np.array([signs] + [[r[k] for k in keys] for r in shifted])
+    changed = np.sum(matrix != signs, axis=1)
+    product = matrix @ (weights * residual)
+    print("common", len(keys), "changed", changed, "sign only", product)
+    assert len(keys) == 612 and changed.tolist() == [0, 106, 93]
+    np.testing.assert_allclose(product, [0.12017555, -0.04507475, 0.14413748], atol=1e-7, rtol=0)
+
 
 if __name__ == "__main__":
-    verify(rebuild(*sys.argv[1:]))
+    sign_check(*sys.argv[1:])
