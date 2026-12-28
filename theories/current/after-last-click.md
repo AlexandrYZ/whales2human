@@ -47,7 +47,7 @@ NOAA publishes the [reports of the seismic surveys](https://www.fisheries.noaa.g
 | 1,500 m and farther, not planned | 46 | 4 | 9% |
 | **The source shut down for the whale, then silent for 30 minutes or more,** not planned | 42 | 30 | **71% (50 to 86)** |
 
-**The last line is the one to read.** There the whale is near, the airguns are silent, the operator knows of it, and most reports tell the whole story. Of the twelve without a record six say that the ship was cleared exactly 30 minutes after the whale was last seen, which the rule allows when nothing was heard. Two whales were seen to leave. For four it is not clear.
+**The last line is the one to read.** There the whale is near, the airguns are silent, the operator knows of it, and most reports tell the whole story. Of the twelve without a record six say that the ship was cleared exactly 30 minutes after the whale was last seen, which the rule allows when nothing was heard. Two whales were seen to leave. For four it is not clear. In five more shutdowns the source was on again sooner, none of them is joined. So of all 47 it is 64%.
 
 **The other lines do not measure what hydrophones miss.** A far whale gets one line in a list, and an empty field does not say that nobody heard it. We had forecast that fewer than half are joined. By this count that holds, and it says no more than this.
 
