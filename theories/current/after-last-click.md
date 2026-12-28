@@ -118,7 +118,7 @@ A heat camera beside towed hydrophones for some nights over a group of females: 
 
 ```sh
 cd experiments/after-last-click
-python3 rules.py score          # the table by places and the delays, from rules.csv, 10 s, numpy and pandas
+python3 rules.py score          # the table by places and the delays, from rules.csv, a minute, numpy and pandas
 python3 rules.py made           # made-up whales through the same counts, and cues.py made
 ```
 
