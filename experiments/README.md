@@ -66270,3 +66270,15 @@ python3 -I experiments/s299r-post-buzz-rc-duration-vs-pre-buzz/check.py --data-d
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.1749`, `p_day = 0.32422`), and `CHECK_PASS max_diff=5.551e-17`.
 
+### T-4070 · Post-buzz vs. pre-buzz reliable RC median click pace (ICI_med) in S299R
+
+[Result](../theories/failed/s299r-post-buzz-rc-pace-vs-pre-buzz.md) · [plan](s299r-post-buzz-rc-pace-vs-pre-buzz/plan.md) · [scorer](s299r-post-buzz-rc-pace-vs-pre-buzz/score.py) · [independent stdlib check](s299r-post-buzz-rc-pace-vs-pre-buzz/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-post-buzz-rc-pace-vs-pre-buzz/score.py --self-test
+python3 -I experiments/s299r-post-buzz-rc-pace-vs-pre-buzz/score.py --data-dir "$D" --json-out "$D/t4070.json"
+python3 -I experiments/s299r-post-buzz-rc-pace-vs-pre-buzz/check.py --data-dir "$D" --score-json "$D/t4070.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1056`, `p_day = 0.23438`), and `CHECK_PASS max_diff=1.388e-17`.
+
