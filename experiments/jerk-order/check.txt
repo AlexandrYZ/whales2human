@@ -3,6 +3,7 @@ pre 105 104 7
 post 95 92 18
 anchors, targets 181 43
 switch 2229 2517 277081 seconds past local and fixed -0.0400822 0.0051479
+POST local / fixed / changed 20 20 []
 0.02 0 1 [2108] example maximum [2108]
 2108 crossing changes order for d at 5883.9 s >= 1449.8151314
 0.2 0 7 [2108, 2187, 2399, 2400, 2401, 2517, 2523, 2558, 2601, 2609] example maximum [2108, 2399, 2400, 2517, 2523, 2558, 2601]

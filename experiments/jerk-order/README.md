@@ -8,7 +8,16 @@ of [T-286](../../theories/failed/sudden-move.md) on 31 March 2015.
 **One of 43 paired endings changed order against a sudden change in
 acceleration. All 43 two-second outcomes stayed the same.** The original
 study already timed the click on the receiving tag. This checks what a
-single correction for the whole day would lose.
+single correction for the whole day would lose. With either clock, POST
+is positive for the **same 20 of 43** calls. Neither reading establishes a
+reaction to the sound.
+
+The plan preceded scoring. Both calculations preceded the draft PR.
+On checking newer work before submission I found [#3856](https://github.com/DenisSergeevitch/whales2human/pull/3856)
+on end versus start marks in overlapping recordings and
+[#3895](https://github.com/DenisSergeevitch/whales2human/pull/3895) on joint
+shifts for a pace control. This audit asks which acceleration crossings
+can change order together on one continuously varying clock.
 
 ## The sample that changed sides
 
@@ -37,8 +46,8 @@ window. Both can occur.
 | Before, 43 paired | 19 | 19 | 0 |
 | After, 43 paired | 20 | 20 | 4 |
 
-Counting new runs alone leaves fewer positive windows after than before
-on this date. Shared activity, earlier movement, tag vibration and contact
+Across all 234 windows, counting new runs alone leaves fewer positives
+after than before. In the 43 paired windows there is one more after. Shared activity, earlier movement, tag vibration and contact
 remain possible. A terminal click is identifiable here only in retrospect.
 
 ## Why ten possible changes shrink to seven
@@ -110,7 +119,8 @@ The scorer checks [input hashes](../inputs.sha256), reconstructs the
 windows and carries reachable clock intervals forward. The second program
 reads the original columns separately and enumerates order choices using
 pairwise rate bounds in decimal seconds. Both should give 234, 181, 43,
-one switch on 2517 and maxima one and seven. Codex designed and implemented
+one switch on 2517 and maxima one and seven. A post hoc addition to the
+recount checks the unchanged set of POST positives directly. Codex designed and implemented
 both calculations. A decisive behavioral test needs independently located
 callers, direct paths on synchronized tags and higher-rate movement with
 a calibrated delay on new encounters.

@@ -92,10 +92,14 @@ with (Path(__file__).resolve().parents[2] / "tools/coda-pairs.csv").open() as f:
 
 print("anchors, targets", len(anchors), len(targets))
 questions = []
+local_post, fixed_post = set(), set()
 for i, j in targets:
     side = data[j][0][5]
     last, local = times[i][-1], times[j][-1]
     fixed = last + (1 if side == "a" else -1) * D("1449.715")
+    for end, result in ((local, local_post), (fixed, fixed_post)):
+        if any(end < D(index)/10 <= end+2 for index in spikes[side]):
+            result.add(j)
     for k in starts[side]:
         t = D(k)/10
         if (fixed < t) != (local < t):
@@ -104,6 +108,10 @@ for i, j in targets:
             # Condition d(x) > c on b, d(x) < c on a for an after sample.
             x, c = (last, last-t) if side == "b" else (t, t-last)
             questions.append((j, x, c, side, local < t))
+
+
+print("POST local / fixed / changed", len(local_post), len(fixed_post),
+      sorted(local_post ^ fixed_post))
 
 
 def compatible(p, q):
