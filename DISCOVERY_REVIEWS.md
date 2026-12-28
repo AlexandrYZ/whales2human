@@ -6946,3 +6946,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @hey-dmitri · [#3851](https://github.com/DenisSergeevitch/whales2human/pull/3851) · No discovery changed. [T-3851](theories/failed/group-pace-agreement.md) tests five conditional group pace forecasts using T-2986 tracks. Three-way support too small (28 cases); neither of two live-peer surprises beats context or time-decoy on 284 cases across 97 dates. No direct hearing/causal evidence, all dates spent. Independent [recount](experiments/group-pace-agreement/check.txt) passes; no progress check changed.
 
+2026-12-28 · @ivanbaluta · [#4327](https://github.com/DenisSergeevitch/whales2human/pull/4327) · No discovery changed. [Removing one dive](theories/failed/photo-offsets.md) can admit a five-second difference between tag clocks. This checks the precision of a photo alignment on three reused dates, leaving the wearer proposals and communication findings unchanged.
+
