@@ -23175,6 +23175,14 @@ python3 neighbours.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb70
 python3 neighbours.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl --inject
 ```
 
+`scan.py track` fits the shape and the vertical of each array to all recordings it is given. The fits behind the published depth and course tables of 14 landers are in [calibration-depth.json](adeon/calibration-depth.json). **With only some of the recordings a new fit finds other whales.** Then use the published one:
+
+```sh
+python3 track_published.py bleAMAR705 "$D/ble705/clicks" "$D/ble705.pkl"
+```
+
+[calibration.json](adeon/calibration.json) does not belong here. It holds the rougher fits of `far.py`, whose verticals lie 4 to 20 degrees away. Codex found the gap: with that file two recordings of AMAR705 gave other pairs of whales.
+
 Expect 108,423 forecasts from 1,668 ordered pairs, chi² 5.2 on 10 for clicks heard and 418 pauses against 418.6. The shifted values for pace vary in the fourth decimal between runs. With `--inject` chi² is 941 and the pause ratio 1.320. `--inject` adds effects to finished scores and [overstates the sensitivity](../theories/failed/neighbour-clicks.md#what-went-wrong-with-the-check).
 
 Effects planted in the click times and tracks, each deployment alone and pauses against slid records, 15 minutes on four cores:
@@ -24140,7 +24148,7 @@ python3 far.py track "$D/vac510b"
 python3 far.py write far-test.csv.gz "$D/vac510b" "$D/hat501" "$D/jax511" "$D/chb507"
 ```
 
-`far.py track` fits the shape of each array to the recordings it is given. For the 22 recorders off Virginia to Florida the fit behind the published tables is in [calibration.json](adeon/calibration.json) (`T` and `up`). With another choice of recordings the fit differs, and with it the clicks that count to a whale. With a fit to 1,308 of the 4,335 recordings 73% of the whales come back with an interval within 1%, as @cheack found in [#2889](https://github.com/DenisSergeevitch/whales2human/pull/2889).
+`far.py track` fits the shape of each array to the recordings it is given. For the 22 recorders off Virginia to Florida the fit behind the published tables of `far.py` is in [calibration.json](adeon/calibration.json) (`T` and `up`). The depth tables rest on [other fits](adeon/calibration-depth.json). With another choice of recordings the fit differs, and with it the clicks that count to a whale. With a fit to 1,308 of the 4,335 recordings 73% of the whales come back with an interval within 1%, as @cheack found in [#2889](https://github.com/DenisSergeevitch/whales2human/pull/2889).
 
 No step needs a manual decision.
 
