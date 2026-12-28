@@ -71,6 +71,8 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 ## How much a "no" is worth
 
+**Which clicks are audible matters.** [T-3901](collision-coverage.md) shows why the [T-2655](../failed/near-collision.md) delay test needs exposure at near-collisions. In all 22 directions, the listener could have access to 70% of nearby partner marks yet none of the potential triggers. Independent losses give a different comparison.
+
 **A "no" excludes only what its interval leaves out, or what its page planted and found.** Of 49 failed whale tests on any question, drawn at random, at most about a third (35%) could have found an effect of plausible size ([T-1467](fair-chance.md)). Tests with a known or planted answer:
 
 | Found | Missed |
