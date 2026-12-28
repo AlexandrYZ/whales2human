@@ -2,7 +2,7 @@
 
 import csv
 import sys
-from bisect import bisect_left, bisect_right
+from bisect import bisect_left
 from collections import Counter
 from math import isfinite
 from pathlib import Path
@@ -79,7 +79,7 @@ def risk(a, b, t, lag):
     return cue, y[1], (x[0], y[0], min(180000, t - s), age)
 
 
-def match(a, b, lag):
+def match(a, b, lag, minimum=30000):
     counts, pool, rows = Counter(), {}, []
     for t in range(b.first, b.m[-1][0] + 60000, 30000):
         counts["grid"] += 1
@@ -93,7 +93,7 @@ def match(a, b, lag):
             continue
         counts["cue"] += 1
         choices = []
-        for u in range(t - 30000, t - 900001, -30000):
+        for u in range(t - minimum, t - 900001, -30000):
             if u not in pool or pool[u][0] != phase:
                 continue
             d = [
@@ -205,5 +205,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 2:
         with open(sys.argv[2], "w", newline="") as out:
             w = csv.writer(out, lineterminator="\n")
-            w.writerow("mode A B issue_s control_s wait_ms control_ms".split())
+            w.writerow(
+                ["mode", "A", "B", "issue_s", "control_s", "wait_ms", "control_ms"]
+            )
             w.writerows(all_rows)

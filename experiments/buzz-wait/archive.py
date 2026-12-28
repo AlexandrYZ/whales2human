@@ -3,6 +3,7 @@
 import csv
 import gzip
 import hashlib
+import itertools
 import math
 import struct
 from collections import defaultdict
@@ -97,6 +98,6 @@ def read(path):
         if not max(origins[tag]) - min(origins[tag]) < 0.001:
             raise ValueError(f"{tag} minute clock")
         m = minutes[tag[-4:]]
-        if any(v[0] - u[0] != 60000 for u, v in zip(m, m[1:])):
+        if any(v[0] - u[0] != 60000 for u, v in itertools.pairwise(m)):
             raise ValueError(f"{tag} minute grid")
     return minutes, events
