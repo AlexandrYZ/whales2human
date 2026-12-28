@@ -517,6 +517,8 @@ Best and worst identify tag and CSV line on each side. The JSONL keeps
 the full precision audit including link exclusions, windows and fold fits.
 
 
+**T-3852 · Which partner row survives** · @eugeneasib · [#3852](https://github.com/DenisSergeevitch/whales2human/pull/3852) · 106/1,527 last rows change on five reused dates, 102 under individual switches. Length eligibility changes at zero starts. Removing all duplicates instead of preserving local histories loses 40/193 eligible starts. [Report and replay](history-links/README.md) · [Plan](history-links/plan.md) · [Output](history-links/result.txt). Review update. Disputed cuts change 106/1,527 last partner rows and leave 96 with none. Eligibility changes at zero starts for ten calls, eight for eleven. File order determines which tag loses most. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3852#issuecomment-8121854764).
+
 ## Paired boundary
 
 [T-3505 results](../theories/failed/paired-boundary.md) · [Plan](paired-boundary-plan.md) · [Source screen](paired-boundary-archive.md)
@@ -1216,6 +1218,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 [T-2748 · Two directions at one onset](clang-pair/README.md#replay) · [Plan](clang-pair/plan.md) · [Independent count](clang-pair/check.txt). Three pairs qualified before the controls. The one hit had already reached the higher count on the quieter side.
 
 [T-2748 · Was a listener direction eligible before onset?](recheck-slow-listener-prefix/README.md#replay) · [Frozen plan](recheck-slow-listener-prefix/plan.md) · The primary split is 185 certified, 96 below 30 clicks and 330 indeterminate in the pinned T-2038 tables.
+
+[T-3850 · Rounding at two peak filters](listener-rounding/README.md) · [Plan](listener-rounding/plan.md) · [Output](listener-rounding/result.txt) · [Checks](listener-rounding/verify.txt). Exact bounds on the pooled one-minute result and three local counterexamples in reused AEON files.
 
 [T-2892 follow-up · Tag coverage after a companion leaves](../theories/failed/untagged-post-coverage.md) · [#3067](https://github.com/DenisSergeevitch/whales2human/pull/3067) · [Frozen plan](recheck-untagged-post-coverage/plan.md) · [Replay](../theories/failed/untagged-post-coverage.md#replay-and-sources). On 52 reused departures, expect 0.5 against 3.081 after matching, versus 3.527 expected under the original rule.
 
@@ -65181,3 +65185,8 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Two recorder switches
 
 [T-3842 plan](view-history/plan.md) · [Replay](view-history/README.md) · [Report](../theories/failed/view-history.md). Separate timing measurements and intervening history in #3829.
+
+## T-3851 · Group pace agreement and local context
+
+[Result](../theories/failed/group-pace-agreement.md) · [Frozen trio plan](group-pace-agreement/plan.md) · [Follow-up frozen after trio score](group-pace-agreement/context-plan.md) · [Blob pins](group-pace-agreement/inputs.json) · [Primary summary](group-pace-agreement/summary.json) · [Context summary](group-pace-agreement/context-summary.json) · [Independent check](group-pace-agreement/check.txt). Run fetch.py, score.py, context_score.py and check.py with the pinned cache and exact commands on the report. Expect 62/28 and 544/284 issued/scored, 10 and 97 scored dates, all five gates false, RECOUNT PASS.
+

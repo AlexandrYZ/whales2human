@@ -82,6 +82,8 @@
 
 2026-12-27 - @TeaOwl - [#3648](https://github.com/DenisSergeevitch/whales2human/pull/3648) - No discovery changed. [T-297 pulse timing](experiments/pulse-path-bounds/README.md) leaves caller identity unresolved. Progress unchanged.
 
+2026-12-27 · @eugeneasib · [#3852](https://github.com/DenisSergeevitch/whales2human/pull/3852) · No discovery changed. T-3852 · [Which partner row survives](theories/current/history-links.md) · A retrospective recorder-level audit cannot establish identity, reception or a new listener effect. No progress check changed. Review update. Disputed cuts change 106/1,527 last partner rows and leave 96 with none. Eligibility changes at zero starts for ten calls, eight for eleven. File order determines which tag loses most. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3852#issuecomment-8121854764).
+
 2026-12-27 - @TeaOwl - [#3644](https://github.com/DenisSergeevitch/whales2human/pull/3644) - No discovery changed. [T-2821 split audit](experiments/descent-splits/README.md) corrects the ceiling on an open theory. Progress unchanged.
 
 2026-12-27 | @TeaOwl | [#3640](https://github.com/DenisSergeevitch/whales2human/pull/3640) | No discovery changed. The common-clock check cannot distinguish the makers on 090.
@@ -6077,6 +6079,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3045](https://github.com/DenisSergeevitch/whales2human/pull/3045) · No discovery changed. The [T-2748 eligibility audit](experiments/recheck-slow-listener-prefix/README.md) finds 96 of 611 published direction cases below the count gate at the recorder onset. The interval leaves the leverage open. In a post hoc season- and duration-matched comparison, 98 of 400 transfers are as low as the observed −0.0259, and 15.88% fall below the count gate on average against 15.71% observed.
 
+2026-12-27 · @Serouce · [#3850](https://github.com/DenisSergeevitch/whales2human/pull/3850) · No discovery changed. [T-3850](experiments/listener-rounding/README.md) bounds the one-minute reconstruction at two rounded filters on reused recordings. The pooled decision holds. Three individual direction comparisons can take either sign.
+
 
 2026-12-25 · @SeiOkami · [#3046](https://github.com/DenisSergeevitch/whales2human/pull/3046) · No discovery changed. The [completion-order audit](theories/current/dolphin-pop-tempo.md#can-we-tell-which-interval-ended-first) resolves 0 of 96 dolphin pop pairs under the planned rank join. Six orders in the count-only check depend on alternative matches to a single direction block. All 21 trains were reused from #2526.
 
@@ -6831,3 +6835,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @lebedevilya with an AI agent · [#3843](https://github.com/DenisSergeevitch/whales2human/pull/3843) · No discovery changed and the progress bar is unchanged. [Correction of T-3183](theories/current/near-collision-cross-ocean.md#correction-27-december-2026): the all-dates Dominica excess is no stronger evidence. It falls from +1.743 to +0.530 points with one row per coda, as @alitsvin showed in [T-3187](theories/current/id-coincide.md) with the [list](tools/coda-pairs.md) of @lemonleks. The rows called "2005–2012" also hold 2015 and 2016. Counted by year, the small excess within one unit and whale label stands in both periods, but in 2014–2016 it rests on rows without a whale's name and is not shown for named whales. Over all dates named whales have it (p .006), but by one whale: without 5562 p is .113, found by @crimeacs in [#3843](https://github.com/DenisSergeevitch/whales2human/pull/3843). Codas marked twice would look the same.
 
+2026-12-27 · @hey-dmitri · [#3851](https://github.com/DenisSergeevitch/whales2human/pull/3851) · No discovery changed. [T-3851](theories/failed/group-pace-agreement.md) tests five conditional group pace forecasts using T-2986 tracks. Three-way support too small (28 cases); neither of two live-peer surprises beats context or time-decoy on 284 cases across 97 dates. No direct hearing/causal evidence, all dates spent. Independent [recount](experiments/group-pace-agreement/check.txt) passes; no progress check changed.
+
+2026-12-28 · @ormeilu · [#4266](https://github.com/DenisSergeevitch/whales2human/pull/4266) · No discovery changed. [T-2642 · Four dates before pressure screening](experiments/surface-order/README.md). 141 reversed comparisons on four dates, eight after greedy separation. Five dates required. A one-click tolerance adds a date but changes the comparison. Same recordings, no independent listener response.
