@@ -49,3 +49,7 @@ Python 3.14.8, NumPy 2.5.5 and SciPy 1.18.1. From the repository root, with the 
 python -I experiments/broken_clocks.py ../clall.txt
 python -I experiments/broken_clocks_check.py ../clall.txt
 ```
+
+## Missing marks in an active background
+
+@alitsvin · [#3639](https://github.com/DenisSergeevitch/whales2human/pull/3639) · The [follow-up](../../experiments/id-clockloss.md) reproduced 25/28 planted recoveries under #3534. Removing one copied click from each of two trains left 1/28. This does not revise any real offset.
