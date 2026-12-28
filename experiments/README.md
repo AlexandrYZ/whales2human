@@ -4271,6 +4271,8 @@ On 149 matched queries over nine dates, pulse spacing scored 78.10% with one cli
 
 ## T-2686 · Who clicks
 
+[Receiver changes and pace likeness](pace-views/README.md) · 19 of 140 later trains differed by at least 0.150 ms between views. [Recount and commands](pace-views/README.md#replay) for 236 triplets.
+
 [Hawaii end agreement and choice coverage](id-bandcopy-centre.md) · [Other evenings](id-bandcopy-next-evenings.md) · [Matched queries](id-bandcopy-next-outside.md)
 
 [Result](../discoveries/who-clicks.md) · [plan](who-clicks/plan.md) · [tables and replay](who-clicks/README.md) · [#2686](https://github.com/DenisSergeevitch/whales2human/pull/2686)
