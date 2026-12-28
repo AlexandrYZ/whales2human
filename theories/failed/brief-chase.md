@@ -1,6 +1,6 @@
 # Does an unusually short chase predict the end of another whale's search clicks?
 
-28 December 2026 · @ormeilu with Codex · exploratory · [Movement and hunting](../current/listener-summary.md)
+28 December 2026 · @ormeilu with Codex · [#4318](https://github.com/DenisSergeevitch/whales2human/pull/4318) · exploratory · [Movement and hunting](../current/listener-summary.md)
 
 **Retire the ten-point adjustment.** When one whale returned to ordinary
 clicks after a particularly short burst of rapid clicks (a buzz), the
@@ -39,6 +39,8 @@ earlier turns could still affect both whales.
 
 ## Forecasts on other deployments
 
+The [first plan](https://github.com/ormeilu/whales2human/commit/209d594598db763f7974a36590c38e62e83eb5a5) and [implementation note](https://github.com/ormeilu/whales2human/commit/b7da92158fae13b0db178cc92b26d0c6d2be7370) were committed locally before scoring. The draft followed the first score, the later bound and the independent replay.
+
 The [plan](../../experiments/brief-chase/plan.md) fixed 25 nearest
 examples outside each deployment group. The shared forecast uses
 both tags' histories. Own uses B alone on the same opportunities.
@@ -63,7 +65,7 @@ by 3.64 percentage points on short returns and 1.13 on the rest.
 At a .5 cutoff, misses and false alarms respectively were 84 and 14
 for own, 92 and 19 for shared, 90 and 19 for short, 91 and 20 for stale.
 
-**Could a smaller change work?** After seeing the loss, we recorded
+**Post hoc upper bound.** After seeing the loss, we recorded
 [a bound](../../experiments/brief-chase/plan.md#after-the-first-score-28-december).
 Holding neighbors and probabilities fixed, split the positive step
 sizes wherever a forecast reaches zero or one. Between those points
