@@ -7285,6 +7285,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4238](https://github.com/DenisSergeevitch/whales2human/pull/4238) · No discovery changed. [T-4238](experiments/rebuild-runs/README.md) tests sensitivity to recomputing episode breaks after missed starts and spurious reports. It does not establish a population transition law or a listener response.
 
+2026-12-28 · @ivanbaluta · [#4327](https://github.com/DenisSergeevitch/whales2human/pull/4327) · No discovery changed. [Removing one dive](theories/failed/photo-offsets.md) can admit a five-second difference between tag clocks. This checks the precision of a photo alignment on three reused dates, leaving the wearer proposals and communication findings unchanged.
+
 2026-12-28 · @weals-theater · [#4239](https://github.com/DenisSergeevitch/whales2human/pull/4239) · No discovery changed. [T-4239](experiments/near-tag/README.md) gives a synthetic distance criterion for one already matched pulse. No caller assignment, biological replication or progress check.
 
 2026-12-28 · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241) · No discovery changed. A [bound on comparable quiet times](theories/current/quiet-support.md) rules out a grid rescue for #4219 on these recordings. The listener question remains inconclusive.
@@ -7293,5 +7295,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4246](https://github.com/DenisSergeevitch/whales2human/pull/4246) · No discovery changed. [T-4246](experiments/pending-copy/README.md) fails to exclude a compulsory 30% adjustment under the proposed timing assumptions. A prearranged rhythm also fits. No independent listener identity, replication or new stage check.
 
-2026-12-28 · @ivanbaluta · [#4327](https://github.com/DenisSergeevitch/whales2human/pull/4327) · No discovery changed. [Removing one dive](theories/failed/photo-offsets.md) can admit a five-second difference between tag clocks. This checks the precision of a photo alignment on three reused dates, leaving the wearer proposals and communication findings unchanged.
+2026-12-28 · @weals-theater · [#4247](https://github.com/DenisSergeevitch/whales2human/pull/4247) · [T-4247](experiments/travel-window/README.md) · No discovery changed. Two numerical estimates can agree even when admissible source locations give opposite answers about available travel time. The measured windows and earlier inconclusive pace result remain unchanged. No hearing or reaction established.
 
