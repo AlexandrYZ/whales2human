@@ -22,7 +22,7 @@ Within foraging buzzes (`label == 'BUZZ'`, finite `zpeak0`) before the first act
 
 ## Strongest limitation & next decisive test
 
-- **Strongest limitation:** `zpeak0` is the off-axis apparent level of the first click only (affected by tag placement and head orientation rather than calibrated on-axis source level), and all `15` whales (`12` day-clusters) are Norwegian males.
+- **Strongest limitation:** `zpeak0` is the off-axis apparent level of the recorded `zpeak0` field (leaving buzz click identity open) (affected by tag placement and head orientation rather than calibrated on-axis source level), and all `15` whales (`12` day-clusters) are Norwegian males.
 - **Next decisive test:** Measure on-axis buzz source levels on calibrated multi-hydrophone arrays across foraging depths.
 
 
