@@ -31,6 +31,7 @@ HOST = "https://elsevier.digitalcommonsdata.com"
 CATALOG = HOST + "/public-api/datasets/msvscjgtfp/files?folder_id=root&version=2"
 FILE = HOST + "/public-files/datasets/msvscjgtfp/files/{}/file_downloaded"
 HEX = re.compile(r"\b[0-9a-f]{64}\b")
+SOURCE_LINK = re.compile(r"\[S[A-Z0-9]+\]\((?:(?:\.\./)*SOURCES\.md)?#s[a-z0-9-]+\)")
 
 
 def get(url):
@@ -41,11 +42,8 @@ def get(url):
 def pins(names):
     """Map file name -> set of SHA-256 values pinned for it in tracked text files.
 
-    On each line, every SHA-256 is assigned to the nearest catalogue file name
-    on that line (manifests have one name and one hash per line; prose lines
-    may name several files, each next to its own hash). A hash more than 200
-    characters from any catalogue name is ignored: on long rows it belongs to
-    another source.
+    Match each hash to the nearest catalogue name within 200 characters on
+    the same line. A Markdown source citation starts a new search region.
     """
     found = {n: set() for n in names}
     name_re = re.compile("|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)))
@@ -60,6 +58,9 @@ def pins(names):
             text = p.read_text(errors="ignore")
         except OSError:
             continue
+        if p.suffix == ".md":
+            # A single ledger row can cite several datasets with separate hashes.
+            text = SOURCE_LINK.sub("\n", text)
         for line in text.splitlines():
             hashes = [(m.start(), m.group()) for m in HEX.finditer(line)]
             if not hashes:
