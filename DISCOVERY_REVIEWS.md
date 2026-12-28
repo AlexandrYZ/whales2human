@@ -227,6 +227,8 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3590](https://github.com/DenisSergeevitch/whales2human/pull/3590) · No discovery changed. [T-3590](experiments/prey-layer-control/README.md) One observed tag supplied the depth profile. Pairs and responses are simulated. Layer depth is a proxy.
 
+2026-12-28 · @ormeilu · [#4374](https://github.com/DenisSergeevitch/whales2human/pull/4374) · No discovery changed. T-3590 · [two-track sonar coverage](experiments/layer-footprint/README.md) shows that the nominal beam misses at least one reported direction in every paired history. T-2135 already limits its forecast to conditions near the recorder. No listener outcome scored.
+
 2026-12-26 · @SeiOkami · [#3220](https://github.com/DenisSergeevitch/whales2human/pull/3220) · No discovery changed. [T-3220](theories/failed/paired-buzz-first-stroke-drop.md) raised loss from 1.444564 to 1.446102 nats on 184 forecasts from two reused pairs, with eight forecasts containing two distinguishably ordered drops. The same-record repair sensitivity does not settle listener timing.
 
 2026-12-26 · @SeiOkami with Codex · [#3232](https://github.com/DenisSergeevitch/whales2human/pull/3232) · No discovery changed. [Coverage audit](experiments/recheck-annual-acoustic-partner-choice/result.md) found at most two next-year returns with comparable shared recordings, against 20 required. Different-day profiles support one annual link against three required. Neither forecast was scored.

@@ -7,10 +7,16 @@ radius. The widest nominal beam has a 6° radius.
 This is a check on using local sonar as a control for shared prey.
 It leaves the effect of one whale's clicks on another unresolved.
 
-@ormeilu with OpenAI Codex · exploratory audit of [T-2986](../../tools/whale-minutes.md)
+T-3590 · [#4374](https://github.com/DenisSergeevitch/whales2human/pull/4374) · @ormeilu with OpenAI Codex · exploratory audit of [T-2986](../../tools/whale-minutes.md)
 for [T-3590](../../theories/current/prey-layer-control.md) and
 [T-2135](../../discoveries/whales-or-instruments.md) · [plan](plan.md)
-at `fd4e2e45d6` · [by deployment](output.txt) · [independent count](check.txt).
+at [fd4e2e45d6](https://github.com/ormeilu/whales2human/commit/fd4e2e45d65da3c1f761190028e09da2527dde3d) · [by deployment](output.txt) · [independent count](check.txt).
+
+The local plan preceded scoring. The counts, the follow-up check of
+two sonar files and the independent recount all preceded the draft.
+The code computes the smallest angle that covers all four directions
+with one axis fixed 15° off vertical. It assumes straight rays and a
+common origin for the hydrophone array and sonar. It ignores sidelobes.
 
 ## Which water was sampled?
 
@@ -99,7 +105,7 @@ and [18010813.01A](https://noaa-wcsd-pds.s3.amazonaws.com/data/raw/Stationary_Re
 to a directory outside the repository. Pass its path as the last argument.
 
 ```sh
-python3 -I experiments/layer-footprint/headers.py /path/to/sonar
+python3 -I experiments/layer-footprint/headers.py SONAR_DIRECTORY
 ```
 
 Expect [240 headers per hour](headers.txt), timestamps truncated to
