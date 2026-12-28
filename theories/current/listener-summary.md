@@ -37,6 +37,7 @@
 | | change its pace by more, in either direction, next minute? | None of three cues cut squared error by 5% across two Atlantic sites. Later cues did better in two of three comparisons on 497 cases. | [T-3091](../failed/pace-change-warning.md) |
 | | end its own hunt within ten minutes when the other speeds up? | The speedup saved 0.84% of the error against a 3% target at 708 forecast moments. The target tag's own history beat both models that used the two tags' histories. Only listed clicks were tested. | [T-3348](../failed/paired-hunt-pace.md) |
 | | resume search earlier after a chase when the other speeds up? | Mean squared error fell slightly on July 1 (59 returns) and rose on July 5 (168). The best common step on July 5 was zero. | [T-3716](../failed/search-after-chase.md) |
+| | turn more when the other resumes search sooner after a buzz? | The timing adjustment raised error 3.30% over both histories. Only three later returns on the close pair. | [T-4059](../failed/return-latency-turn.md) |
 | | turn with it? | No sign. Copying half of its turning or more is excluded, nearly all from one site | [T-2229](unseen-turns.md) |
 | | drift toward the side where clicks speed up? | The pace cue hurt both a [later-file forecast](../failed/faster-side.md) and a within-file one. In the latter, motion gave 208 correct sides in 304 and pace plus motion gave 194. Another 337 lacked a scorable direction. Adding 14 candidate directions from individual clicks left the loss in place. Two [elevation forecasts](../../experiments/flank-pace/elevation.md) were inconclusive on 160 measured changes. | [T-2444](../failed/faster-side.md), [T-3419](../failed/flank-pace.md) |
 | | reduce tail strokes after clicks listed on both tags? | Open. On one Norwegian pair, strokes fell by 1.75 versus 2.25 at other breaks matched on search activity. None of 26 trains also had a close movement match under those rules. | [T-2612](../failed/shared-effort.md), [#2885](https://github.com/DenisSergeevitch/whales2human/pull/2885), [T-3252](../failed/search-before-strokes.md) |
@@ -107,7 +108,10 @@ Of 318 pages picked by topic and title and read in full, 303 ask the question at
 
 **Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived.
 
-**Which tag starts a feeding buzz?** The [Norwegian chart repair](../../experiments/buzz-marks/README.md)
+**Which tag starts a feeding buzz?** With restored marks the update
+beats shared context on three of four pairs. An [exploratory replay](../../experiments/buzz-side/training.md)
+finds the third win sensitive to both training minutes and the set of dives scored.
+The [Norwegian chart repair](../../experiments/buzz-marks/README.md)
 changes at least one tag's latest cue or target in 116 of the 1,121
 paired windows in [T-1286](../failed/buzz-side.md). Including earlier
 history brings the count to 130.

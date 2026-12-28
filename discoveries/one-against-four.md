@@ -64,6 +64,8 @@ At the islands the first version of the remover had missed its mark (71 of 100 l
 
 **Version 3 asks the neighbours.** A loud echo looks like a click of its own. But if the clicks before and after it, too, have something at the same delay, to within half a thousandth of a second, it is an echo. At the islands, in calm recordings, it leaves 49 of 100 loud echoes standing on the new sound instead of 77, and 59 instead of 91 on the older. The lines vanish as before (95 and 98 of 100). That has a price there, too: of faint strange clicks that we laid exactly into echoes 93 of 100 stay instead of 96 ([table](../experiments/one-against-four/details.md)).
 
+**Correction, 28 December: one step of version 3 does nothing.** We wrote that an echo named by its neighbours is pressed down by itself. It is not. The program that presses also guards the whale's own clicks, and we gave it the echo itself as such a click, so it left the sound as it was. Such an echo only fell when the next step, which presses behind all clicks of a line, came by. Every number on this page was measured on the sound that really came out, so none of them changes. But the program does less than we said. [A small test](../experiments/one-against-four/press_check.py) shows it (`python3 press_check.py`). We leave the program as it was counted, and the mended one will be tested as a new version.
+
 ## Where it falls short
 
 **Why do seven of ten single echoes stay?** Four in ten belong to whales whose line one microphone never finds. The more whales, the worse: with one whale 42 of 100 echoes go, with two or three 31, with four or more 19. **So nobody should count whales by the clicks that are left.**
