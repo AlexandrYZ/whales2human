@@ -7,6 +7,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
+| [T-3975 · Other codas during the forecast](window-codas.md) | Both gains survived without another mark. | Verify sources and arrivals on fresh paired dives. |
 | [T-3937 · Net rise after a call](net-rise.md) | Net rise retained both gains on reused data. | Verify sources and arrivals on fresh paired dives. |
 | [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
 | [T-3860 · Matching intervening calls](common-history.md) | One unequal list reversed the ranking. | Keep both recorder histories. |

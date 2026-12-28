@@ -4,6 +4,8 @@
 
 2026-12-27 · @codeproger · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944) · No discovery changed and the progress bar is unchanged. T-3944 looks into the sound before 1,272 moments at which a sperm whale becomes audible at one recorder. [Before about half of them a faint train is already there](theories/current/already-clicking.md), by our counts more than half of them the same whale. That agrees with [T-2069](theories/failed/start-stop.md), which had said that most starts are turns. A [planned gate](experiments/turn-to-starter/gate.md) failed, so whether hunting whales turn towards one that begins was not tested. T-1760 and T-3175 do not rest on such beginnings. Exploratory, stage `SENDER`.
 
+2026-12-27 · @loglapa · [#3975](https://github.com/DenisSergeevitch/whales2human/pull/3975) · No discovery changed. T-3975 · [Other codas during the forecast](theories/failed/window-codas.md) used three previously examined dates.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
