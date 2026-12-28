@@ -45,6 +45,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3890 · Testing personal timing against a shared day shift](wearer-cycles.md) All 11 name rankings reproduced but 0 of 20 tag cells permit a check. Historical 1+1+3 means require at least 135.98 ms worst error. Repeat the same pairs across days within a recorded context.
 
+[T-4050 · Gap after a spectral switch](../failed/letter-gap.md). Repetition beat the transferred fit on 22 of 23 dates.
+
 [T-3889 · Which returns enter a type comparison?](return-composition.md) On 12 supported dates the net interval is −6.81 to +0.54 points at minimum turnover. Pooling all 319 requires 7.58 additional turnover points to admit zero. Record three outcomes and justify restrictions on who would return.
 
 [T-3886 · Post-coda surface departures across two oceans](postcoda-departures.md) · @rskvazh · [#3886](https://github.com/DenisSergeevitch/whales2human/pull/3886). Pre-registered 6–12 min surface-departure test across 22 continuous/near-continuous 200 kHz NOAA HARPs (`87,530` files indexed, `0` tile/cache errors) found `N = 16` verified whole encounters (`2` Atlantic, `14` Pacific; `12` strict zero-gap): `2` vs `0.93` all-moments (`2.14×`, `p = 0.264`), `2` vs `1.57` frozen surfacing-matched (`p = 0.488`, non-overlapping `1.91`, `p = 0.663`), blind-eye `3` vs `0` (`p = 0.251`), **undecided** (`N < 40`, Stage-B recount `19/19` parity). Needs new continuous 200 kHz shelf-break/Gulf HARP releases ([#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062)).
@@ -80,6 +82,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3989 · Do the same callers return to a count after an interruption?](repeat-lines.md) Six returns remain under a line budget after screening. One count change could erase the requirement on the second date.
 
 [T-4044 · How many gaps must we check to distinguish persistence from excess changes?](gap-sign.md) In a constructed model even adaptive selection needs at least 2,269 or 908 verified gaps at 80% power. Compare with direct role verification on new encounters.
+
+[T-4051 · Which caller role is worth checking?](role-check.md) For two hidden roles, a check of one endpoint linked to its own mark can recover the true switching fraction with a separate gap audit. Test calibration by context before using the method.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
@@ -135,7 +139,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3864 · Adriatic label sensitivity](adriatic-labels.md) · 27/11,041 runs changed on 7/213 days. Under every rule 1,322 sperm whale and 3,962 beaked whale runs kept their labels. Eleven switched species between extreme assignments. Compare timing alone on the stable subset and keep the third deployment out of development. @eugeneasib · [#3864](https://github.com/DenisSergeevitch/whales2human/pull/3864) Review update. At 1.5 s, cleaning changes 27/50 runs with repeated times (54%) and 27/11,041 overall (0.245%). Changes occur on seven of the ten days with repeats. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3864#issuecomment-8122511026).
 
-[T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal.md). Fix a threshold without access to test coverage and validate on independently annotated calls.
+[T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal.md). [Earlier calibration](../../experiments/first-archive/README.md) missed 80% familiar coverage. Check coverage on independently annotated future calls at returning sites.
 
 [T-3865 · Coda timing on Adriatic runs](adriatic-rhythm.md) · Forward timing hits fell from 5,755/144,755 runs overall to 0/426 sperm whale and 0/1,897 beaked whale runs with stable labels. One stable run passed backwards. Verify the timing hits on independently reviewed windows with coverage and direction evidence. @eugeneasib · [#3865](https://github.com/DenisSergeevitch/whales2human/pull/3865) Review update. No forward hits in 426 stable sperm whale runs. A reviewer found 50/759 eligible Mediterranean codas passed and 3,517 four-click codas were ineligible. Zero hits cannot establish absence. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3865#issuecomment-8122843931).
 
@@ -998,7 +1002,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T02 · Three-role order](three-role-order.md) | Test repeated order against individual pace with three independent caller tracks and complete annotation. |
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
 | [T-3753 · Two earlier companions](three-tag-history.md) | Nine links on three tags gave no comparison between two senders for one recipient. Require earlier photo encounters of the full trio and continuous localized calls. |
-| [T-3047 · When a third number appears](third-entry.md) | Identify both partners on the same exchanges. Only two first appearances on FORK were strictly third and both came during its own call. [One four-second score depends on call boundaries](third-entry.md#could-the-same-clicks-count-as-another-start) on a different tag. |
+| [T-3047 · When a third number appears](third-entry.md) | Identify both partners on the same exchanges. Only two first appearances on FORK were strictly third and both came during its own call. [One four-second score depends on call boundaries](third-entry.md#could-the-same-clicks-count-as-another-start) on a different tag. [Matching the pause](third-entry.md#can-a-pause-forecast-travel-between-exchanges) helped mainly in 27 short gaps without an annotated continuation. Transfer remains unproven. |
 | [T-3584 · Can a boundary change both sides?](coupled-labels.md) · @weals-theater [#3584](https://github.com/DenisSergeevitch/whales2human/pull/3584) | Two labels change on different cues. Requiring three clicks per new piece keeps the sign under any wearer splits. Test blind boundaries. |
 | [T02 · A third coda after two near starts](third-coda.md) | Seek a verified third caller, both direct arrivals and comparable opportunities for its next coda. The count contrast reversed on the one date with returns under both timings. |
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
