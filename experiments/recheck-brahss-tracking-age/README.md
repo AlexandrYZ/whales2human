@@ -39,6 +39,16 @@ All 60 included group-dates came from land teams in 2014. The early fraction was
 
 The simulation held group mark totals fixed, shared a ±10-point drift among groups of each date and clipped probabilities to [0,1]. The achieved +10-point increments were 9.98 points in both samples. The predeclared rule required at most 5% false positives and at least 80% recovery at +10 points. It met neither condition. This calibration concerns recorded composition. The trial-specific response contrast would require a first-emission log, matched silent phase clock and explicit effort intervals to test the same groups under common observation rules.
 
+## Post hoc cutoff sensitivity
+
+[The review](https://github.com/DenisSergeevitch/whales2human/pull/3983#issuecomment-8123311989) noted that the date spread is estimated. Under independent normal date differences, the frozen 1.645 cutoff has a one-sided false-positive rate of 5.92% with 18 dates and 5.97% with 17. The corresponding Student-t cutoffs are 1.7396 and 1.7459.
+
+Keeping the frozen simulation draws and changing only the cutoff gave 122/2,000 false positives and 1,554/2,000 recoveries at +10 points with all dates. Without the largest date these were 118/2,000 and 1,492/2,000. The original decision and scores remain unchanged. The alternative calibration still misses both gates in the full sample. These simulations retain the original mark and drift assumptions and do not certify watch coverage.
+
+Replay after generating the private cases file with the scorer below.
+
+`python -I -X utf8 experiments/recheck-brahss-tracking-age/posthoc_t.py path/to/private/cases.json`
+
 ## Reproduce
 
 Use Python 3.11 or later and the CC0 S2746D CSV from [Dryad](https://doi.org/10.5061/dryad.gd0qc) or its [Zenodo copy](https://zenodo.org/records/4983428). The programs verify the pinned SHA-256 in the [registered plan](plan.md). Run from a complete repository checkout. The case file contains source locators and stays private.
