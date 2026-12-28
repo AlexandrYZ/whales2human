@@ -15,7 +15,7 @@
 | encounters with a call | **73** |
 | of these with whole sound, so that they count | 73 |
 
-The forecast in the plan was about 125 encounters. The program marks many hints in crowds of clicks that are no calls once the sound around them is read. The three rounds had 140, 9 and 4 pictures, and [looks.csv](looks.csv) has every word. As a working rule we struck out a group if clicks of the same kind go on before or after it at the same pace. The echo pictures that the same program draws were not looked at, as the plan asks.
+The forecast in the plan was about 125 encounters. The program marks many hints in crowds of clicks that are no calls once the sound around them is read. The three rounds had 140, 9 and 4 pictures, and [looks.csv](looks.csv) has every word. As a working rule we struck out a group if clicks of the same kind go on before or after it at the same pace. This rule was made during the look and is not in the plan, which it should have been. The count without it stands [below](#nothing-struck-out). The column `looked` in [calls.csv](calls.csv) is something else: it says whether a call lies in the pieces of the first look. The echo pictures that the same program draws were not looked at, as the plan asks.
 
 ## Every place
 
@@ -55,7 +55,7 @@ All on the new sound ([output](side.txt), [known and new together](both.txt)).
 | no known encounter of any recorder on the same date | 55 | +.112 | −.007 | 0 of 100,000 | holds |
 | no known encounter at the recorder within 72 hours | 48 | +.117 | −.002 | .00002 | holds |
 | other moments without a call within 15 minutes | 73 | +.109 | −.011 | 0 of 100,000 | holds |
-| other moments with as many clicks as at the call | 68 | +.112 | −.005 | 0 of 100,000 | quiet alone does not do it |
+| other moments with as many clicks as at the call | 68 | +.112 | −.005 | 0 of 100,000 | as many clicks alone do not do it, but see the next section |
 | exchanges of calls up to 5 minutes long | 50 | +.147 | +.011 | 0 of 100,000 | strong |
 | longer exchanges | 23 | +.025 | −.044 | .061 | not shown |
 | callers whose own echo is heard | 17 | +.129 | −.010 | .004 | holds |
@@ -65,6 +65,43 @@ All on the new sound ([output](side.txt), [known and new together](both.txt)).
 | time turned round | 73 | +.003 | −.007 | .21 | no echo, no effect |
 
 **So many counts without a vote find something by chance here and there.** They are here to show where the finding is weak, not to add to it.
+
+## Moments like the call
+
+After the count, without a vote, asked by @siriusfreak in the [review](https://github.com/DenisSergeevitch/whales2human/pull/4386#pullrequestreview-6526134103). Program [phase_turn.py](phase_turn.py), [output](phase_turn.txt), with the known sound and the Pacific. Two signs are taken before every moment: the net way of the pieces in the last 15 minutes (below zero if lines came up), and the number of pieces in the last 6. New sound:
+
+| The call is held against | Encounters | Net way after the call | Other moments | Difference | Whales that leave, for 100 calls | For 100 moments |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| all other moments | 73 | +.109 | −.007 | +.115 (+.056 to +.177) | 21 | 9 |
+| came up as much or more | 69 | +.092 | +.013 | +.078 (+.020 to +.141) | 17 | 12 |
+| as quiet or quieter | 69 | +.098 | +.009 | +.089 (+.028 to +.154) | 20 | 10 |
+| **both** | 59 | +.063 | +.032 | **+.031 (−.026 to +.092)** | 15 | 14 |
+| came up at all, and as quiet or quieter | 68 | +.093 | +.023 | +.070 (+.006 to +.136) | 19 | 13 |
+| the three nearest in both signs | 73 | +.109 | +.006 | +.103 (+.042 to +.164) | 21 | 8 |
+
+**How strict "both" is:** the moments that it leaves have a net way of −.109 before them and 7.0 pieces, the calls themselves +.038 and 11.7. So the calls are held against moments that are further in the turn than they are. That can hide an effect. The 14 encounters whose call is itself the furthest moment fall out. The three nearest have no such lean, but whales that rest are silent, and then two moments that sound alike can be far apart in the rhythm.
+
+## What single recorders carry
+
+The 73 encounters come from 16 of the 18 deployments ([output](phase_turn.txt)).
+
+- **Whales that leave:** `dep02_s9_2` gives 5 of the 15, with 10 encounters. Without it 10 leave where 5.3 are expected (chance .052, against the moments before the call .063). Without any other one the first chance is .014 at most. If whole deployments are drawn again, the difference is +.119 for an encounter (+.009 to +.227).
+- **Net way:** with whole deployments drawn again +.115 (+.067 to +.163). Without the ten encounters that weigh most +.037 and +.001 (chance .06).
+- **Without the longest sinking line:** without one deployment at a time the chance goes from .015 to .107.
+
+## Nothing struck out
+
+The eye struck out 47 of 153 pictures by a rule that the plan did not have. So all was counted once more as if the eye had struck out nothing ([no_look.py](no_look.py), [tables](nolook), [output](nolook.txt)). For that 68 more recordings were read whole ([all 313](nolook/recordings.csv)). There are 94 encounters then. 70 keep their call, and in 24 the call is a group that the eye had struck out.
+
+| | As planned, 73 encounters | Nothing struck out, 94 encounters |
+| --- | --- | --- |
+| 1. net way | +.109 and −.007, 0 of 100,000 | +.093 and +.003, .00003 |
+| 2. beyond what the past foretells | +.100 and −.003, 0 of 100,000 | +.087 and +.004, .00001 |
+| 3. without the longest sinking line | −.030 and −.068, .048 | −.040 and −.064, .12 |
+| 4. only steep lines | +.110 and +.018, 0 of 100,000 | +.097 and +.024, 0 of 100,000 |
+| whales that leave after 6 to 12 minutes | 15 and 6.3, .003 | 19 and 8.8, .003 |
+
+**The verdicts are the same.** After the 24 struck-out groups nothing is seen: +.025 and +.024 ([output](phase_turn.txt)). That fits groups that are no calls. It would also come about if the rule had kept the calls of a quiet moment and dropped others.
 
 ## Whales that leave the surface
 
