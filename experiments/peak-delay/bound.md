@@ -25,3 +25,15 @@ After checking the full [fault list](../../tools/known-faults.csv)
 again, note the 37 double-wearer conflicts on 119. A row attributed
 to the wearer on 119a already fails Whale > 1. No cross-tag inference.
 Removing 119 entirely leaves only one date and cannot add matches.
+
+## Accounting before submission
+
+After the first ceiling and before opening the draft, separate alarms
+already present on the unchanged record from new ones after deletion
+or insertion. For each of the three interventions (quarter shift,
+deletion, insertion), cross-tabulate new alarms under the first-only
+and two-peak criteria on the same prefixes. No new threshold.
+Also check the unrestricted ceiling for a paired switch. At the largest
+feasible period one of the two shifted residuals is exactly 1/8,
+so its unshifted counterpart falls below 1/8. This attains a switch
+on every feasible prefix. Check that witness using exact fractions.

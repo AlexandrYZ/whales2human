@@ -174,15 +174,23 @@ def run(root, tag, grid_only):
     print("grid", dict(flow), len(grid))
     if grid_only:
         diagnostic = []
+        switches = np.zeros((3, 4), dtype=int)
         totals = np.zeros((7, 2), dtype=int)
         for t in grid:
             h = history(t, t, marks, depth, [])
             diagnostic.append(bound(h, marks))
-            totals += trials(h, future(h, marks))
+            panel = trials(h, future(h, marks))
+            totals += panel
+            for j, (one, two) in enumerate(panel[1:4] * (1 - panel[0])):
+                switches[j, one + 2 * two] += 1
         print(
             "unchanged, quarter, deleted, inserted, eighth, quarter+deleted, switches"
         )
         print(totals.T.tolist())
+        print(
+            "new alarms (neither, first only, two only, both) for quarter, deletion, insertion",
+            switches.tolist(),
+        )
         print(
             "quarter",
             dict(Counter(d[0] for d in diagnostic)),

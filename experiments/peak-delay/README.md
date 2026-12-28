@@ -55,6 +55,23 @@ detection can give exactly the same times as skipping a whole cycle.
 These tests quantify the limitations of a peak list. They do not model
 how a whale changes its motion, or measure sensor error rates.
 
+### What does the second peak cost?
+
+We counted new alarms separately after seeing the totals, before opening
+the draft. Of 32 first-peak alarms in the insertion panel, 17 were
+already on before insertion. The two-peak rule reduced **new** alarms
+from 8 to 1 on 119a and 7 to 0 on 085a. Deletion produced 4 versus 1
+and 7 versus 2 new alarms respectively. These counts compare each rule
+against its own unchanged baseline. On 119a one deletion switched on
+the two-peak rule where the first peak alone already raised an alarm.
+
+For a real change in detection times imposed by us, the price was
+**65 lost switches** out of 140. The second peak rejected 30 on 119a
+and 35 on 085a. Neither date gained a switch. Thus 136 of the 211
+planted shifts went undetected by the two-peak switch criterion.
+The counts describe the chosen artificial errors. Their frequency
+in nature is unknown.
+
 ## Can a different period fix it?
 
 After those results we [specified a ceiling](bound.md). Give the
@@ -63,7 +80,12 @@ from the last confirmed maximum permits periods from x/1.375 to
 x/1.125. The next at elapsed time y permits y/2.375 to y/2.125.
 Unless the intervals intersect, no single period fits both. Even
 allowing all intersections and ignoring false alarms gives 70/100 and
-74/111. Keeping only periods consistent with the earlier rhythm and
+74/111. This is exact for paired switches with unrestricted period.
+At the largest feasible period one shifted peak is just 1/8 cycle
+late. Before the imposed shift that peak is earlier than the band,
+so the original record cannot raise a two-peak alarm. The independent
+check verifies this witness at every feasible prefix. It uses future
+information and cannot serve as a forecast. Keeping only periods consistent with the earlier rhythm and
 phase gives 58/100 and 59/111. Either date alone fails. This bound
 holds for the fixed peak order, intervention and alarm bands. It leaves
 open methods that also change which extrema represent a stroke.
@@ -86,7 +108,10 @@ Moving the motion query −0.5, +0.5 or −20 s yielded 4, 5 and 8 starts
 on 085a, zero on 119a, still no pairs. At −20 s two first peaks raised
 alarms, neither second peak confirmed. These placements use different
 cases and cannot establish cue order. Future sample replacement left
-the tested prefixes unchanged. Native sensor preprocessing, attachment,
+the tested prefixes unchanged at the level of published pitch. As
+[T-3903](../../theories/current/prior-orientation.md) illustrates,
+this cannot establish that calibration itself used only earlier
+sensor data. Native sensor preprocessing, attachment,
 clock drift, echoes, shared activity and caller identity remain uncertain.
 The [conflicting wearer labels](../../theories/current/ntp-rangefinder-controls.md)
 on 119 preclude using two tags as identity proof. No arrival at an ear

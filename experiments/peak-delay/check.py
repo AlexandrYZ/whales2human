@@ -50,6 +50,7 @@ def verify(tag, start, end):
     marks = np.array(detect(m["pitch"]))
     grid = []
     table = np.zeros((2, 7), dtype=int)
+    counts = [[0] * 4 for _ in range(3)]
     any_period = compatible = 0
     for t in range(0, len(m["p"]), 100):
         if not (start <= t <= end and (pre := prefix(t, marks))):
@@ -71,6 +72,9 @@ def verify(tag, start, end):
         a = np.column_stack([count(panel, p) for panel in panels])
         table[:, :6] += a
         table[:, 6] += a[:, 1] * (1 - a[:, 0])
+        for k in (1, 2, 3):
+            gained = [int(a[j, k] > a[j, 0]) for j in (0, 1)]
+            counts[k - 1][gained[0] + 2 * gained[1]] += 1
         if len(delayed) < 2:
             continue
         candidates = [
@@ -80,6 +84,8 @@ def verify(tag, start, end):
         candidates.extend(Fraction(5 * d, k) for k in (4, 6) for d in gaps)
         candidates.extend([Fraction(5 * (t - last), 4), Fraction(5 * (t - last))])
         valid = [q for q in candidates if count(delayed, q)[1]]
+        if valid:
+            assert not count(seq, max(valid))[1]
         any_period += bool(valid)
         compatible += any(
             30 <= q <= 80
@@ -88,6 +94,7 @@ def verify(tag, start, end):
             for q in valid
         )
     print(tag, len(grid), table.tolist(), any_period, compatible)
+    print("new alarms", counts)
     lines = (data / "S01/sperm-whale-dialogues.csv").read_text().splitlines()
     rows = [
         (i, round(10 * float(c[-1]), 7), int(c[-2]))
