@@ -46,7 +46,7 @@ At Cape Hatteras the map has the right season, summer, but a weaker one. Over al
 - **The map's own range.** At Nantucket Canyon the map averages 1.3 whales per 100 km² in spring and 2.1 in summer. The same averages of its 5% and 95% layers are 1.0 and 1.8, and 1.7 and 2.7. These are no ranges for the mean of a season. The two layers overlap at all six places, more than at Nantucket only at Oceanographer Canyon
 - **Another model is not sure of the season either.** NOAA's own gave more sperm whales in spring than in summer by the surveys of 2010 to 2013 (4,766 and 3,667), and the other way round by those of 2010 to 2017 (2,536 and 4,073), for the whole coast ([both in Boisseau 2024](https://doi.org/10.1016/j.marenvres.2024.106674))
 - **What we cannot tell apart:** more whales, whales that click more, whales that are nearer, or the same whales in smaller groups. A recorder that hears one whale and one that hears ten write down the same five minutes. We did not measure how the noise of the sea changes with the season
-- **Why the map is low in spring** we do not know. A guess: in its formula density grows with the warmth of the surface above about 17 °C, and in spring the water there is cold. The map's year is not simply late: moved three months earlier it agrees with the northern recorders at +.28 instead of +.04
+- **Why the map is low in spring** we do not know. A guess: in its formula density grows with the warmth of the surface above about 17 °C, and in spring the water there is cold. Moved three months earlier the map agrees with the northern recorders at +.28 instead of +.04, which is better and still little
 
 ## How many: the two density estimates differ by a factor of 3 to 11
 
