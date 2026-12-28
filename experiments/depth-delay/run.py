@@ -19,6 +19,7 @@ S = 10**13  # exact S429C ticks per second
 MINUTE = 60*S
 HOUR = 60*MINUTE
 OFFSET = 4230*S
+ORIGIN_DS = 307654  # A tag-on plus 1.4 s, in tenths since UTC midnight
 TAGS = ("sw19_241a", "sw19_241b")
 METHODS = ("fixed", "recent", "old")
 
@@ -58,13 +59,16 @@ def read(root):
     pressure = []
     for tag, n in zip(TAGS, (1406, 1254)):
         tag_rows = m.loc[m.ind == tag, ["datetime", "depth_first"]]
-        rows = sorted(((round((t-midnight)*10)-307654)*(S//10), float(z))
+        rows = sorted(((round((t-midnight)*10)-ORIGIN_DS)*(S//10), float(z))
                       for t, z in tag_rows.itertuples(index=False, name=None))
         if len(rows) != n or not all(isfinite(z) for _, z in rows):
             raise ValueError("Check pressure coverage")
         if any(b-a != MINUTE for (a, _), (b, _) in pairwise(rows)):
             raise ValueError("Expected a minute grid")
         pressure.append(rows)
+    phase = (pressure[1][0][0] - pressure[0][0][0]) % MINUTE
+    if phase != 25*S:
+        raise ValueError("Unexpected pressure grid offset")
     return [np.sort(np.array(v, dtype=np.int64)) for v in marks.values()], pressure
 
 
@@ -190,7 +194,19 @@ def fmt(values):
     return " ".join(f"{v:.3f}" for v in values)
 
 
-def compare(train, test, shift=0, ppm=0, speed=1500, detail=False):
+def breakdown(test, targets, lengths, speed):
+    # Post-score accounting only. Keep both training fits fixed (breakdown.md).
+    for name, length in zip(METHODS[1:], lengths):
+        scores = []
+        for field in ("recent", "old"):
+            errors = [1000*abs(hypot(length, getattr(p, field))/speed-y)
+                      for p, y in zip(test, targets)]
+            scores.append(mean(by_hour(test, errors, mean)))
+        print("breakdown", name, "length, recent/old MAE ms", fmt(scores),
+              "gain", fmt([scores[1]-scores[0]]))
+
+
+def compare(train, test, shift=0, ppm=0, speed=1500, detail=False, explain=False):
     def target(p):
         return abs(p.lag - shift - ppm*1e-6*p.x)
 
@@ -217,6 +233,8 @@ def compare(train, test, shift=0, ppm=0, speed=1500, detail=False):
                   sum(a > b for a, b in vs), sum(a == b for a, b in vs))
     print("d/ppm/c", shift, ppm, speed, "hour means", fmt((fixed, recent, old)),
           "gains", fmt(gains))
+    if explain:
+        breakdown(test, [target(p) for p in test], (h, stale), speed)
     return gains
 
 
@@ -236,7 +254,7 @@ def run(marks, pressure, gap_ms):
     if not supported(train, rev1, 3) or not supported(test, rev2, 4):
         print("Inconclusive: coverage or reversed links")
         return
-    main = compare(train, test, detail=True)
+    main = compare(train, test, detail=True, explain=gap_ms == 5)
     checks = []
     for label, rows in (("train", train), ("test", test)):
         for h in hours(rows):
