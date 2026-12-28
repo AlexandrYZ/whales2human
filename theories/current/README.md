@@ -434,6 +434,12 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4239 · What can one matched arrival tell us?](near-tag.md) In a specified geometry three extra receivers can identify range for a sufficiently close source without knowing the common speed. Test timing, location error and whether the same direct pulse was matched.
+
+[T-4238 · The break may be a missing start](rebuild-runs.md) At 28 bad listed rows, 117 missed starts can erase the positive excess if ten-second boundaries are recomputed. Verify timing and coverage at the breaks.
+
+[T-4235 · Can hidden turns explain both sensors?](turn-average.md) Four readings can be needed to bound the spread of orientations that would explain two averaged vectors. Test a measured filter and independent arrivals. The bound failed the timing criterion.
+
 [T-4234 · Can a clock jump join two sequences?](coverage-clock.md) One step cannot overturn the proposed gap correction, but a temporary displacement can. No search-click pattern verifies the disputed file locally.
 
 [T-4233 · A tempo contrast can persist when the codas change places](episode-order.md) · @weals-theater · [#4233](https://github.com/DenisSergeevitch/whales2human/pull/4233). A +0.491 difference on 14 days retains +0.456 when transition kinds stay attached to marks, +0.371 without them and +0.466 with count retained.
@@ -1594,3 +1600,5 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-4043 · Is the steadier last gap of `1+1+3` codas there inside single whales?](one-whale-gaps.md) · @lebedevilya · [#4043](https://github.com/DenisSergeevitch/whales2human/pull/4043) | `UNDECIDED`, exploratory follow-up of [T-2953](cross-ocean-coda-opening-vs-closing-var.md) on the same Dominica codas. Whales mixed -0.3048, one named whale per cell -0.1713 (-0.3748 to +0.0817, 38 cells, 26 dates, 15 whales). Mixed minus single in the same cells -0.1945 (-0.4975 to +0.0198). A planned side check with a fixed gap cut in place of the label gives -0.2233 (-0.3167 to -0.1246), but only because it lets in the fast `5R1` rhythm. Without `5R1` it gives -0.1322 (-0.3171 to +0.1076), undecided too. Next: named whales on other dates, fast and slow `1+1+3` apart. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
+
+[Sixth-click context](sixth-context.md) · @Grigory1606 · T02 · [#4236](https://github.com/DenisSergeevitch/whales2human/pull/4236) · Five groups can change the match count.
