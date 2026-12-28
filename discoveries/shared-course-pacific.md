@@ -4,7 +4,7 @@ Sperm whales that hunt at the same time swim more alike than chance allows [at B
 
 **The planned test held.** Over all of 2024 the likeness is **+0.21**, where +1 means always the same way and 0 no relation. Whales turned round at random reach it in 0.16% of 10,000 tries. That is about half of what the same measure gives in the Atlantic (+0.44).
 
-**It is clear only for whales up to 45 degrees apart as seen from the recorder:** +0.30 (0.15 to 0.48). Farther apart there is nothing to see, -0.01 (-0.18 to 0.19), and the difference is more than chance gives, +0.31 (0.06 to 0.56). We found this limit after the score. Our earlier seasons at the shallower Atlantic recorders, looked at again for this page, fade the same way: +0.50 up to 45 degrees, +0.34 (0.10 to 0.66) up to 90 and -0.06 (-0.46 to 0.44) beyond ([output](../experiments/pacific-boxes/split-atlantic.txt)). So the whales that go one way are probably those near each other, and not all whales of the hour. Blake Escarpment is the exception so far: there whales on opposite sides of the recorder [go one way too](shared-course.md).
+**It is clear only for whales up to 45 degrees apart as seen from the recorder:** +0.30 (0.15 to 0.48). Farther apart it is -0.01 (-0.18 to 0.19). We found this limit after the score, and [not every place keeps to it](#whales-near-each-other-or-all-whales-of-the-hour).
 
 This is a shared situation. **It does not show that one whale listens to another.**
 
@@ -29,6 +29,20 @@ Owner @abarsegov, with a Claude Code agent ([#4259](https://github.com/DenisSerg
 | Endeavour alone | +0.90 (-1.00 to 0.98) | 6.7% | 10, 4 |
 
 A second program, written from the words of the plan before the data were there, gives +0.212 and 0.25%. [Everything that was printed](../experiments/pacific-boxes/evaluation.txt).
+
+## Whales near each other, or all whales of the hour?
+
+Looked at after the score, so it is a question for the next test and no result. The difference between whales up to 45 degrees apart and those farther apart is +0.31 (0.06 to 0.56).
+
+| | Up to 45 degrees apart | Farther apart |
+| --- | ---: | ---: |
+| Clayoquot Slope | +0.37, 87 pairs | -0.18, 44 pairs |
+| Barkley Canyon | +0.17, 158 pairs | -0.04, 117 pairs |
+| Cascadia Basin | +0.95, 4 pairs | **+0.86, 10 pairs** |
+| Virginia canyons, Atlantic, scored before | +0.46, 140 pairs | +0.33 up to 90 degrees, 0.00 beyond, 118 pairs |
+| All shallower Atlantic recorders, scored before | +0.50, 281 pairs | +0.34 up to 90 degrees, -0.06 beyond, 138 pairs |
+
+At most places the likeness fades with the angle, as it would if whales near each other went one way and not all whales of the hour. At Barkley Canyon the difference may be chance. There are exceptions: Cascadia Basin, with few pairs, and [Blake Escarpment](shared-course.md), where whales on opposite sides of the recorder go one way too. Tables: [Pacific](../experiments/pacific-boxes/split-2024.txt), [Atlantic](../experiments/pacific-boxes/split-atlantic.txt).
 
 ## Tried to break it
 
