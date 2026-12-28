@@ -936,6 +936,14 @@ def combine_texts(rel: str, base: str, main: str, branch: str, whole_blocks: boo
     return text
 
 
+def index_entries(root: Path) -> set[tuple[str, str]]:
+    """Return every path in the git index with its mode, object and stage."""
+    listed = run_git(root, ["ls-files", "-s", "-z"])
+    if listed.returncode != 0:
+        raise OSError(listed.stderr.strip())
+    return {(entry.split("\t", 1)[1], entry.split("\t", 1)[0]) for entry in listed.stdout.split("\0")[:-1]}
+
+
 def cmd_resolve(root: Path, into_main: bool, edits: bool = False) -> int:
     """Combine and stage both sides' additions in every conflicted file, or change nothing; then check all tables."""
     if into_main and edits:
@@ -979,19 +987,25 @@ def cmd_resolve(root: Path, into_main: bool, edits: bool = False) -> int:
             print(f"RESOLVE REFUSED: {err}", file=sys.stderr)
         return 1
 
-    before: dict[str, bytes] = {}
+    before: dict[Path, bytes] = {}
     try:
-        for rel in resolved:
-            before[rel] = (root / rel).read_bytes()
+        index = root / run_git(root, ["rev-parse", "--git-path", "index"]).stdout.rstrip("\n")
+        for path in (index, *(root / rel for rel in resolved)):
+            before[path] = path.read_bytes()
+        entries = index_entries(root)
         for rel, text in resolved.items():
             (root / rel).write_bytes(text.encode("utf-8"))
-        add = run_git(root, ["add", "--", *resolved])
+        # Without the option git reads a name such as [ab].md as a pattern and stages a.md too.
+        add = run_git(root, ["--literal-pathspecs", "add", "--", *resolved])
         if add.returncode != 0:
             raise OSError(add.stderr.strip())
+        others = {rel for rel, _ in index_entries(root) ^ entries} ^ resolved.keys()
+        if others:
+            raise OSError(f"staging did not change just the resolved files, see these other paths: {', '.join(sorted(others))}")
     except OSError as exc:
-        for rel, data in before.items():
-            if (root / rel).read_bytes() != data:
-                (root / rel).write_bytes(data)
+        for path, data in before.items():
+            if path.read_bytes() != data:
+                path.write_bytes(data)
         print(f"ERROR: nothing resolved, files restored: {exc}", file=sys.stderr)
         return 2
     for rel in resolved:

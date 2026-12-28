@@ -21,6 +21,9 @@ Usage:
 """
 from __future__ import annotations
 
+import contextlib
+import importlib.util
+import io
 import itertools
 import shutil
 import subprocess
@@ -979,6 +982,46 @@ def test_resolve_refusals_change_nothing() -> None:
     print("PASS: resolve refuses unsafe merges and leaves every file and the index unchanged")
 
 
+def test_resolve_stages_only_what_it_combined() -> None:
+    folder = "theories/current/"
+    rel = folder + "[ab].md"  # as a pattern it names a.md and b.md as well
+
+    def add_pages(repo: Path) -> None:
+        for page in (rel, folder + "a.md"):
+            (repo / page).write_text(PAGE, encoding="utf-8")
+        run(["git", "add", "."], cwd=repo)
+
+    def index(repo: Path) -> set[str]:
+        return set(run(["git", "ls-files", "-s", "-z"], cwd=repo).stdout.split("\0"))
+
+    spec = importlib.util.spec_from_file_location("ledger_pilot", TOOL)
+    pilot = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pilot)
+    run_git = pilot.run_git
+    for literal in (True, False):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            start_merge(repo, append(rel, "\nFrom the branch.\n"), append(rel, "\nFrom main.\n"), base_edit=add_pages)
+            append(folder + "a.md", "\nNot for this commit.\n")(repo)
+            (repo / folder / "b.md").write_text("Not tracked.\n", encoding="utf-8")
+            before, files = index(repo), snapshot(repo)
+            if literal:
+                res = resolve(repo, "--edits")
+                assert res.returncode == 0, res.stderr
+                assert {entry.split("\t")[1] for entry in index(repo) ^ before} == {rel}
+                assert (repo / rel).read_text(encoding="utf-8") == PAGE + "\nFrom main.\n\nFrom the branch.\n"
+                status = run(["git", "status", "--porcelain", "-z"], cwd=repo).stdout.split("\0")
+                assert {f" M {folder}a.md", f"?? {folder}b.md"} < set(status), status
+            else:
+                # Without the option git stages all three. The check has to notice it and put everything back.
+                pilot.run_git = lambda root, args: run_git(root, [a for a in args if a != "--literal-pathspecs"])
+                with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
+                    assert pilot.cmd_resolve(repo.resolve(), into_main=False, edits=True) == 2
+                assert f"other paths: {folder}a.md, {folder}b.md" in err.getvalue(), err.getvalue()
+                assert out.getvalue() == "" and snapshot(repo) == files
+    print("PASS: resolve stages the files it combined by their exact names and nothing else")
+
+
 def test_resolve_keeps_an_entry_under_its_heading() -> None:
     rel = "experiments/README.md"
     entries = {
@@ -1058,6 +1101,7 @@ def main() -> None:
     test_resolve_accepts_the_same_edit_and_a_new_heading()
     test_resolve_reports_malformed_rows_after_staging()
     test_resolve_refusals_change_nothing()
+    test_resolve_stages_only_what_it_combined()
     test_resolve_keeps_an_entry_under_its_heading()
     test_resolve_refuses_links()
     print("All ledger_pilot tests passed.")
