@@ -129,6 +129,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3553 · Perfect echo matching still leaves most simulated lengths ambiguous](echo-transfer/README.md) · [Plan](echo-transfer/plan.md) · [Output](echo-transfer/result.txt). True uniform-water delays transferred in 720/720 cases. Only 174 yielded a unique length at 10 ms. Two measured profiles gave 170 and 168 unique recoveries.
 
 
+[T02 · Can three pulse profiles identify a third whale?](../theories/current/third-fingerprint.md#replay-and-limits) · [Plan](third-fingerprint/plan.md). None of four fixed overlaps had three separated, recurring profiles. Two-event controls produced three separated profiles in 12/74 groups.
+
 [T-3588 · Competing delays on three visible receivers](id-buoycontest/README.md) · [Plan](id-buoycontest/plan.md) · [Reciprocal check](id-buoycontest/dual.md)
 
 [T-3588 · Similar bearings leave large uncertainty in horizontal range](bearing-neighbors/README.md) · [Plan](bearing-neighbors/plan.md) · [Output](bearing-neighbors/result.txt). Of 894 successful hidden-buoy reconstructions, 399 admitted a twofold spread in range versus only 11 with at least 30° of angular spread. Shifting by 30 ms reduced matches to 270/924.
