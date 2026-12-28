@@ -1545,6 +1545,8 @@ Expect four tests, first equal_date row beginning 81 29 10 52 19,
 nine reruns and verdict retire. Join case and link rows within each
 scenario by B line to recover A line and both timestamps.
 
+**T-3898 · Background and unit coverage** · @eugeneasib · [#3898](https://github.com/DenisSergeevitch/whales2human/pull/3898) · 409 supported clips supply 151 A, zero D and 258 F. The stricter residual screen leaves 23, zero and 47. No three-unit fold qualifies. [Report and replay](background-unit/README.md) · [Plan](background-unit/plan.md) · [Output](background-unit/result.txt). Review update. The alternative map contained no D row before audio checks. No D clip was tested. Even outside the format warning no date holds two units.
+
 ## Paired interval
 
 [T-3353 result](../theories/failed/paired-interval.md) · [Frozen plan](paired-interval-plan.md) · [Archive search](paired-interval-archive.md)
@@ -1562,6 +1564,8 @@ grep -E '^(equal_dates N|rerun |verdict)' "$D/interval.txt"
 
 Expect four tests, first equal_dates counts 81 29 8 52 21,
 ten reruns and verdict retire. Each case precedes its nine forecasts.
+
+**T-3899 · Date and roster control** · @eugeneasib · [#3899](https://github.com/DenisSergeevitch/whales2human/pull/3899) · 171 of 252 named clips had same-name support on another date. Ten matched queries remained on four dates. Both joint and background accuracy fell 29.17 percentage points. [Report and replay](date-roster/README.md) · [Plan](date-roster/plan.md) · [Output](date-roster/result.txt). Review update. Uniform guessing averages 41.67%. Across dates the joint score fell to 29.17% and background to 41.67%. Ten queries cannot resolve a difference between these drops.
 
 ## Completed click gaps before hunt end
 
@@ -65316,3 +65320,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 [T-3860 plan](common-history/plan.md) · [Replay](common-history/README.md) · [Report](../theories/failed/common-history.md). Compare local and paired histories in #3842.
 
+
+## Where history changes errors
+
+[T-3897 plan](history-transfer/plan.md) · [Replay](history-transfer/README.md) · [Report](../theories/failed/history-transfer.md). Separate input and training changes in #3860.
