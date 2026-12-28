@@ -338,6 +338,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-3423 · Earlier BLE models against the AR40 bearings](ble-departure-models/README.md) · [Plan](ble-departure-models/plan.md). The median error fell from 20.41° at the reported reference to 8.21° with the ship shift and 4.52° with the anchored projection. The required 5° advantage failed.
 
+[T02 · Does the reply predict two unfinished click times?](../theories/failed/predictive-text.md#replay-and-limits) · [Plan](predictive-text/plan.md). Using the first reply gap cost 8.48 ms on 241 overlaps and 1.17 ms on 22 May overlaps.
+
 [T-3133 · Delay paths within Hawaiian coda overlaps](../theories/current/overlap-local-delay.md#replay) · [Frozen plan](recheck-overlap-local-delay/plan.md). Replays eight passing pairs and three sparse abstentions from five pinned derived tables.
 
 
@@ -15153,6 +15155,10 @@ individual spread scores are 0.615091 vs 0.641754. The independent
 check matches all decisions and date refits. The audit JSON retains
 each pair of candidate IDs, source line (header = 1), annotated ID,
 predicted IDs and credit for both models.
+
+## Headings of tagged whales off Norway
+
+[T-3847](../theories/current/norway-heading.md) · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847) · [Table, programs and commands](tagged-course/norway/README.md) · [Plan of the test](tagged-course/norway/plan.md) · [Score](tagged-course/norway/score.txt).
 
 ## Two more tagged whales and their companions
 

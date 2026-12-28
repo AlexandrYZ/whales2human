@@ -126,6 +126,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-27 | @weals-theater with OpenAI Codex · [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) | [T-3794](theories/failed/moving-bottom.md) | Reuse [S3794T](#s3794t-disjoint-half-pulse-measurements) from @rskvazh’s [T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412). Recount paired spacings, bound source travel and render controlled synthetic reflections. No new field recordings. |
 | 2026-12-26 | @eugeneasib · [#3596](https://github.com/DenisSergeevitch/whales2human/pull/3596) | [T-3596](experiments/norway-overlap/README.md) | [S160W](#s160w-norway-2019-paired-tags) · [S2648R](#s2648r-norwegian-sound-intervals) · [S429C](#s429c-click-times-of-tagged-sperm-whales) · [S1006P](#s1006p-norwegian-pair-separation). Cross-reference the Wensveen, Burslem and Marques tables with the T-1006 separation evidence and state windows. |
 | 2026-12-26 | @sergey-nechaev · [#3171](https://github.com/DenisSergeevitch/whales2human/pull/3171) | [T-3171 List of known faults](tools/known-faults.md) | No external material and no recordings. The [list](tools/known-faults.csv) sums up faults that are shown on pages of this repository, for 47 sources of this ledger, and names who found each of them. |
+| 2026-12-27 | @codeproger · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847) | [T-3847 · Headings of tagged whales off Norway](theories/current/norway-heading.md) | Reuse [S2648R](#s2648r-norwegian-sound-intervals), Burslem, Miller and Isojunno, CC BY 4.0: heading, pitch, depth, sonar marks and session of 42 tags by minutes. An [adapted table](experiments/tagged-course/norway/headings.csv.gz) without positions is included under the same licence. Drawn headings of 22 tags from [S300F](#s300f-norwegian-depth-plots), read with the reader of @sergey-nechaev. No figure included. Main field at 22 places by [S2368M](#s2368m-field-models). Ten pairs on five dates of [S06](#s06-depth-and-posture) v2 to repeat published scores. |
 | 2026-12-26 | @alitsvin · [#3536](https://github.com/DenisSergeevitch/whales2human/pull/3536) | [T-3536](theories/failed/id-landmatch.md) | Reuse [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) from University of New Hampshire, JASCO and NOAA NCEI via @abarsegov’s [#3512 table and #2968 fit inputs](experiments/id-landaudit.md). Rank 2019 Blake Escarpment track pairs and remove the linked track. Derived tables only, upstream terms retained. Also use @lemonleks’s [#2986 detections and manifests](experiments/id-landroster.md) with #3139 grouping for separate BLE lists, 28 October through 16 November 2019 file window, including [held-out clicks and later dates](experiments/id-landforward.md) and [competing delays](experiments/id-landexchange.md). Apply [#3618 geometry within AMAR705](experiments/id-landfilter.md). Rebuild [return groups](experiments/id-landback.md) on AMAR384. |
 | 2026-12-26 | @eugeneasib · [#3598](https://github.com/DenisSergeevitch/whales2human/pull/3598) | [T-3598](experiments/tag-motion-clicks/README.md) | [S06](#s06-depth-and-posture) · [S429C](#s429c-click-times-of-tagged-sperm-whales) · [S1821W](#s1821w-wear-estimates). Compare the Jacobs movement records with Marques click lists during estimated wear, following T-2648 and T-3557. |
 | 2026-12-26 | @lemonleks · [#3213](https://github.com/DenisSergeevitch/whales2human/pull/3213) | [T-3213 Calls of any rhythm at Blake Escarpment](theories/current/blake-calls.md) | Reuse of [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO, kept by NOAA: the clicks of 13,075 recordings at 16 kHz of `BLE2018-384` and `BLE2019-705`, and the sound of 638 of them. No sound is included. Compared with `DominicaCodas.csv` (`53dd44fb…`) of [S01](#s01-dominica-dialogues), Sharma, Gero, Payne, Gruber, Rus, Torralba and Andreas with Project CETI and the Dominica Sperm Whale Project, and `pacific_coda_data.csv` (`96bbf264…`) of [S02](#s02-pacific-codas), Hersh, Gero, Rendell, Cantor, Weilgart and colleagues. Counts and program published, no rows of either table, but 210 calls of them are drawn in a figure. |
@@ -3614,6 +3615,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-27 | @dKosarevsky · [#3682](https://github.com/DenisSergeevitch/whales2human/pull/3682) | [T02](theories/current/late-turn.md) | Reuse [S19A](#s19a-retagged-deployment) on 14 dates, one tag each. Freeze B at the expected beat, then test a half-delay shift at the actual start for B still pending. |
 | 2026-12-26 | @SeiOkami · [#3224](https://github.com/DenisSergeevitch/whales2human/pull/3224) | [T-3224 · Two fin-whale sources and the order of the next note](theories/current/fin-duet-source-order.md) | Reuse Regina A. Guazzo's [S2754F](#s2754f-fin-whale-notes-off-kauai), version 1.0, CC BY-NC 4.0, exact table and SHA-256 from T-2754. Reconstruct the spent pair-days and audit direct-source separation and order relative to modelled arrival. Public scripts and aggregate counts only. |
 | 2026-12-26 | @dKosarevsky · [#3665](https://github.com/DenisSergeevitch/whales2human/pull/3665) | [T02](theories/failed/gap-farewell.md) | Reuse [S05](#s05-birth-encounter) at one birth in 17 segments. Rank adjacent windows before breaks over 60 s and simulate missing annotations. |
+| 2026-12-27 | @dKosarevsky · [#3848](https://github.com/DenisSergeevitch/whales2human/pull/3848) | [T02](theories/failed/predictive-text.md) | Reuse [S19A](#s19a-retagged-deployment) on 14 dates and [S04](#s04-may-recordings) 30 worksheets including three for duplicate screening. At A3 forecast A4 and A5 from the first three A marks and B entry, with and without the first B gap. |
 | 2026-12-26 | @SeiOkami with Codex · [#3229](https://github.com/DenisSergeevitch/whales2human/pull/3229) | [T01 · Prefix shape and surfacing](theories/current/external-prefix-surfacing.md) | Reuse [S19A](SOURCES.md#s19a-retagged-deployment), [S06](SOURCES.md#s06-depth-and-posture) on nine spent Dominica dates overlapping [#1174](https://github.com/DenisSergeevitch/whales2human/pull/1174). Rebuild annotated opening gaps, earlier motion and surface-layer outcomes from pinned releases. S2L is prior context only. Credit Assayag, Gero, Paradise and Diamant for retagging and Jacobs et al. for the sensor release. No source data redistributed. |
 | 2026-12-26 | @SeiOkami with Codex · [#3231](https://github.com/DenisSergeevitch/whales2human/pull/3231) | [T-2830 · Earlier company versus marker similarity](experiments/recheck-dominica-company-marker-trios/result.md) | Reuse Konrad, Frasier, Whitehead, Gero and the Dominica Sperm Whale Project [S1645B](#s1645b-dominica-sighting-records), CC0, from [#2830](https://github.com/DenisSergeevitch/whales2human/pull/2830) and [#3031](https://github.com/DenisSergeevitch/whales2human/pull/3031), same campaigns. Use Date, TrueTime, Cluster, Organization, Class and IDN for observed trios and documented matches. Reuse Konrad, Gero, Frasier and Whitehead [S2531G](#s2531g-dominica-genetic-table) / [S2511G](#s2511g-dominica-family-table), CC0, IDs, units and the 18 pairs of nuclear marker columns from [#2531](https://github.com/DenisSergeevitch/whales2human/pull/2531). Both workbook pins verified. Code and aggregate counts and scores only. |
 | 2026-12-26 | @SeiOkami with Codex · [#3233](https://github.com/DenisSergeevitch/whales2human/pull/3233) | [T-2689 Twain schedule](theories/failed/twain-matching.md#next-call-forecast-against-the-operator-schedule) | Reuse [S2689T](#s2689t-twain-playback-session), McCowan, Hubbard, Walker, Sharpe, Frediani and Doyle (2023), CC BY 4.0, pinned Zenodo v1 timeline PDF. Rebuilt onset bins from the original time columns for the same encounter as #2689 and #1527. [Twain schedule comparison](experiments/recheck-twain-adaptive-schedule/README.md) publishes code and aggregate checks. |
@@ -7544,6 +7546,26 @@ and indsummary Start_UTC as a check. Compare regular-click intervals with
 2019 encounter as [S160W](#s160w-norway-2019-paired-tags),
 [S164F](#s164f-double-deployments) and [S300F](#s300f-norwegian-depth-plots).
 
+The [page on the headings](theories/current/norway-heading.md) (@codeproger,
+[#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847), 27 December 2026)
+reads from mtab_all Deploy, datetime, sfromtot, tagstart_str, tagon,
+depth_mean, depth_min, depth_max, head_mean, pitch_mean, Session, UPAS,
+SON, DW_pres, nBUZZ, CODA, Lat, Lon, Vis_lat and Vis_lon, and from the 5 Hz frame of
+sw17_191a (at uncompressed byte 640432406) datetime, whale, pitch and head. The function `summarise_mtab` in this file was read as
+text, not run. It says how the means of a minute are made.
+[clocks.py](experiments/tagged-course/norway/clocks.py) also reads ind, GMTtime
+and label at offset 527381899, ind, GMTtime, sfromtot and range of the pings at
+offset 2666801, and Vis_time of mtab_all. Only times of pings are printed.
+**Do not use head_mean of the seven tags of 2016 and of sw17_184a.** For
+2016 the authors say that the magnetometer failed, for sw17_184a it is
+inferred. The headings of sw17_182a and b are most likely about 5.5
+degrees too high (turned clockwise).
+[headings.csv.gz](experiments/tagged-course/norway/headings.csv.gz)
+([#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847), 27 December 2026) is an
+adaptation under the same CC BY 4.0: tag, minute, heading, pitch, least
+depth and session of all 42 tags, with a mark for sonar and one for use.
+No positions included.
+
 [T-3375](theories/current/buzz-key.md) extends this to the 2019 BUZZ
 events across all available deployments and to the 37,301 × 182
 mtab_all frame at uncompressed offset 177151528. Compare deployment
@@ -9065,6 +9087,15 @@ Ignore acoustic overlays. Credit @lazarevtill in
 for the [source ID](https://github.com/lazarevtill/whales2human/blob/0fd913c352c41213177e4bdf8ed40b2f8da14e8c/SOURCES.md#s300f-norwegian-depth-plots),
 plot approach and [motion check](https://github.com/lazarevtill/whales2human/blob/0fd913c352c41213177e4bdf8ed40b2f8da14e8c/experiments/buzz-ffi-plan.md).
 New extraction and forecast windows on overlapping recordings.
+
+The [page on the headings](theories/current/norway-heading.md) (@codeproger,
+[#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847), 27 December 2026)
+reads the lines of heading, pitch and depth of sw19_241b (PDF page 197)
+and sw19_250a (258, 260, 263, 266) with [drawn.py](experiments/tagged-course/norway/drawn.py),
+and pages 184, 220, 242, 300, 313, 320 and 333, whose tags also have a
+table, as a check. [north.py](experiments/tagged-course/norway/north.py) reads the lowest
+heading drawn for each of 22 tags of 2017 and 2019. Only these lowest
+values and means of minutes are used. No figure or curve is stored here.
 
 ## S340A Azores dive segments
 
@@ -11282,6 +11313,11 @@ models at the estimated positions of Norwegian trains in 2017. Accessed
   Check declination at sea level and observed depth via Karl Laundal's
   [ppigrf 2.2.0](https://pypi.org/project/ppigrf/2.2.0/) (MIT),
   `IGRF14.shc` SHA-256 `717f6dce821a8f2bfcc6a77f79cc227ba91f61aeb458d5433e8c72450d48f8e0`.
+
+The [page on the headings](theories/current/norway-heading.md) (@codeproger,
+[#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847), 27 December 2026)
+uses IGRF-14 through ppigrf 2.2.0 for the declination at the middle place
+and first day of 22 tags of 2017 and 2019. No places are printed.
 
 ## S1481K Magnetic index
 
