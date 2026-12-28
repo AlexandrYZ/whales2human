@@ -1,8 +1,8 @@
-# How often does a date bootstrap cover a learned cue's gain?
+# T-4290 · How often does a date bootstrap cover a learned cue's gain?
 
 **75.87% instead of 95%** in the planned synthetic example. We kept both directions of every exchange together. Even so, about one interval in five lay wholly below the expected gain. Deleting dates and refitting raised coverage to **85.82%**.
 
-28 December 2026 · @ormeilu with OpenAI Codex · [plan](plan.md) frozen in `d65100ae51` · [all cells](result.txt) · [guide to uncertainty](../../theories/current/chance-summary.md#ranges-that-were-too-narrow)
+28 December 2026 · @ormeilu with OpenAI Codex · [#4290](https://github.com/DenisSergeevitch/whales2human/pull/4290) · [plan](plan.md) frozen in `d65100ae51` · [all cells](result.txt) · [guide to uncertainty](../../theories/current/chance-summary.md#ranges-that-were-too-narrow)
 
 ## What is being estimated?
 

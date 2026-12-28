@@ -1,8 +1,8 @@
-# Does keeping both directions together give 95% coverage?
+# T-4290 · Does keeping both directions together give 95% coverage?
 
 **No in this synthetic example.** The date bootstrap covered the average gain from adding the caller's click count in **75.87%** of panels. All eleven dates were independent. Ten supplied one block each and the last supplied ten. The two directions of each block shared the same error. Both models learned from the other dates on each fold.
 
-[Plan](../../experiments/listener-gain-coverage/plan.md) · [Calculation, counterexample and replay](../../experiments/listener-gain-coverage/README.md) · [Guide to uncertainty](../current/chance-summary.md#ranges-that-were-too-narrow) · 28 December 2026 · @ormeilu with OpenAI Codex
+[Plan](../../experiments/listener-gain-coverage/plan.md) · [Calculation, counterexample and replay](../../experiments/listener-gain-coverage/README.md) · [Guide to uncertainty](../current/chance-summary.md#ranges-that-were-too-narrow) · 28 December 2026 · @ormeilu with OpenAI Codex · [#4290](https://github.com/DenisSergeevitch/whales2human/pull/4290)
 
 The forecast asks whether the listener produces the next coda after four versus five clicks, given its own recent calling and shared hunting state. It combines the date scoring of [T-2937](../current/dialogue-seven-forecast.md) with the paired design concern in [T-4253](https://github.com/DenisSergeevitch/whales2human/pull/4253). No recordings were used.
 

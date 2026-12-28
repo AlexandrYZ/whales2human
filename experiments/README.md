@@ -307,7 +307,7 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
-[Listener gain intervals](listener-gain-coverage/README.md) · [Plan](listener-gain-coverage/plan.md) · [Result](../theories/failed/listener-gain-coverage.md). Enumerate the complete synthetic panel law and verify coverage from binary labels.
+[T-4290 · Listener gain intervals](listener-gain-coverage/README.md) · [Plan](listener-gain-coverage/plan.md) · [Result](../theories/failed/listener-gain-coverage.md). Enumerate the complete synthetic panel law and verify coverage from binary labels.
 
 [T-3362 · Random second review for unresolved encounter signs](listener-random-audit/README.md) · [Frozen plan](listener-random-audit/plan.md). Exact synthetic replay. At 75% sign-independent coverage, expect 83.29% power with up to ten reviews versus 10.01% without.
 
