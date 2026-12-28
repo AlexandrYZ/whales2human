@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3903 · Could one know the pitch from the sensor prefix?](prior-orientation.md) No. Using 52 windows on three dates, six 20° suffix rotations give at least one harmonic reversal in 26. A second implementation matches. Post hoc, at 15° axis uncertainty 558 of 1,304 outcomes admit both signs. Measure mounting orientation before the call and after slips.
+
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.
 
 [T-3895 · One clock per tag in a shifted comparison](clock-couplings.md) Eight dates, 22 directions. With independent dates, simultaneous pace SD rose from .216 to .332–.340. Later change SD fell from .245 to .206–.214. Prespecify the joint controls on new synchronized tags.
@@ -330,6 +332,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | --- | --- |
 | [T02 · Trio pacing](trio-metronome.md) | Test calibrated clocks on new localized trios. |
 | [T-3208 · Stereo spectral tilt across marked clicks](stereo-tilt-locality.md) · @SeiOkami [#3208](https://github.com/DenisSergeevitch/whales2human/pull/3208) | One reused tag date gave 1.0714 vs 1.7076 dB spectral-tilt error on 836 targets. Bring time-matched donors in calibrated continuous stereo with localized sources across separate deployments. |
+| [T-3208 follow-up · A nearer competing click](nearer-click.md) · @bojlahg | A farther same-series click usually matched better during overlaps. Test separate series on the same localized source at matched times and bearings. |
 | [T-2644 · Double gaps in the Gulf](gulf-midpoint.md) | Only 2 and 10 doubles qualified. Check for faint pulses on synchronized channels with independent direction estimates. |
 | [T-3377 · Fading peaks and missed beats](fade-warning.md) | Two winters gave opposite estimates. Check direct arrivals on other synchronized channels, blind to fades. |
 | [Own coda in a deep pause and the restart of search clicks](caller-pause-resume.md) · @aklto | Inconclusive. Only 4 of 47 later forecast times after an own coda had a restart, and the plan needed 5. G was −5.31 nats. Almost all deep own codas in a click pause come on the climb to the surface, a few just after the first clicks of a dive, and none in the middle of a hunt. Bring other tags with complete coda annotation over whole dives and marked buzzes. |
