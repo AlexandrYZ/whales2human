@@ -24,7 +24,7 @@ On recorders in the Atlantic, whales that hunted near a caller clicked about 3% 
 ## What we have seen
 
 - **No sound after the first click of any of these 280 calls.** All rules were set on the half minute before the calls, in which nobody called, and on quiet moments of the training encounters of T-2886.
-- T-2886 has looked at four other things after most of these calls. One is how strong the echoes of a whale are in the first 30 s. That would show a silence, not a pace that is 3% slower.
+- T-2886 has looked at four other things after most of these calls. One is how strong the echoes of a whale are in the first 30 s. That would show a silence, not a pace that is 3% slower. 32 of our 74 encounters served T-2886 for training, 42 for its test.
 - @abarsegov has measured the pace of whales at these recorders for half a minute to two minutes of every hour ([T-2666](../../discoveries/pace-hours-apart.md)), not around calls.
 - **An earlier version of the rules was poor, and we threw it out before this plan.** We moved every click by about 0.1 s at random, so that no whale keeps a beat any more. That version still followed 40% as many listeners as in the real sound, so up to 40% of its rows may have been false. With the rules below it is 12%.
 
@@ -38,7 +38,7 @@ On recorders in the Atlantic, whales that hunted near a caller clicked about 3% 
 
 *ln is the natural logarithm. Changes of pace are given in it, + is slower. 0.03 is 3%.*
 
-**1. Calls.** In [T-2886's list of moments](../gulf-mended/after-a-call/listeners.csv) we take the calls that begin a bout (120 s or more without a call before) while the echo line of a hunting whale could be followed up to them (`what` = bout, `delay` not empty). Left out are 16 that T-2886 [struck out by eye](../after-a-call/looks.csv), 5 that are no longer in the [mended](../gulf-mended/gulf-fast-start/) [tables](../gulf-mended/gulf-fast-start/) of calls, and 15 whose first click comes before second 40 of its file or whose last one comes after second 3,575. That leaves 535 calls in 85 encounters. At most five of each encounter are drawn by lot (numpy, `default_rng(3198)`, encounters in rising order, the calls of each sorted by recorder and name, the first five of `permutation`): **280 calls**, 171 with fast clicks and 109 slower ones ([calls.csv](calls.csv)). *c0* is the time of the first click, *c1* that of the last.
+**1. Calls.** In [T-2886's list of moments](../gulf-mended/after-a-call/listeners.csv) we take the calls that begin a bout (120 s or more without a call before) while the echo line of a hunting whale could be followed up to them (`what` = bout, `delay` not empty). Left out are 16 that T-2886 [struck out by eye](../after-a-call/looks.csv) (it looked at 172 calls), 5 that are no longer in the [mended](../gulf-mended/gulf-fast-start/) [tables](../gulf-mended/gulf-fast-start/) of calls, and 15 whose first click comes before second 40 of its file or whose last one comes after second 3,575. That leaves 535 calls in 85 encounters. At most five of each encounter are drawn by lot (numpy, `default_rng(3198)`, encounters in rising order, the calls of each sorted by recorder and name, the first five of `permutation`): **280 calls**, 171 with fast clicks and 109 slower ones ([calls.csv](calls.csv)). *c0* is the time of the first click, *c1* that of the last.
 
 **2. Clicks.** The sound from 31.5 s plus the length of the call before *c0* up to *c0* goes through the click finder of [T-2871](../gulf-fast-start/plan.md) (its rule 2, with the [mended](../gulf-mended/mended.py) sum). It gives the time, the level above the noise in dB and the shape of every click. We keep clicks up to 0.02 s before *c0*. Clicks within 4 ms of a click of any known call are struck, here and later.
 
@@ -69,7 +69,7 @@ On recorders in the Atlantic, whales that hunted near a caller clicked about 3% 
 
 With each we say whether a slowing by 3% or by 1.5% is ruled out: whether the upper limit of *A* lies below what this count reads when all listeners slow down by so much, .017 and .009 ([below](#what-could-it-see)).
 
-**11. Without a vote:** how many listeners are lost after the calls and at the places without one. Calls with fast clicks and slower ones apart. The count without the encounter that weighs most. And a second way that needs no rows: in the 15 s before and the 15 s after we take the times between all clicks that make a pair by rule 4, are alike by .6 or more and at most 2.2 s apart (8 clicks and 10 pairs at least on each side). We sort their ln into bins of .005 from ln 0.3 to ln 2.7, each with its likeness less .6 as weight, smooth them (a bell of .02), take off the mean of the 81 bins around, and look for the shift of up to .3 at which the two sides fit best.
+**11. Without a vote:** how many listeners are lost after the calls and at the places without one. Calls with fast clicks and slower ones apart. The count without the encounter that weighs most. And a second way that needs no rows: in the 15 s before and the 15 s after we take the times between all clicks that make a pair by rule 4, are alike by .6 or more and at most 2.2 s apart (8 clicks and 10 pairs at least on each side). We sort their ln into bins of .005 from ln 0.3 to ln 2.7, each with its likeness less .6 as weight, smooth them (a bell of .02), take off the mean of the 81 bins around, and look for the shift of up to .3 at which the two sides fit best. Three more lines were added later, see [changes](#changes-before-the-score).
 
 **12. A second program,** [second.py](second.py), was written from this text and shares no code with [pace.py](pace.py). It starts from the same clicks. It finds the same 370 listeners, and at the places without a call the same 357 listeners and the same mean at 170 calls. It will count the calls too. If the two disagree, the page says so first.
 
@@ -95,7 +95,9 @@ All of this was tried at the places without a call ([output](rehearse.txt)).
 
 ## Is the caller among the listeners?
 
-Then "slower" could be the caller's own doing. One microphone cannot rule that out, but tags can say how often it happens. Off Dominica, of 69 calls that tagged whales made themselves after two minutes without one, a single one came from a whale with 7 listed clicks or more in the 15 s before, and that whale had stopped clicking more than 2 s before its call ([own_calls.py](own_calls.py), 16 tags, only the time before the calls was read). So by rule 6 none of the 69 callers would be a listener. We suppose that whales of the Gulf do not differ much in this.
+Then "slower" could be the caller's own doing. One microphone cannot rule that out, but tags can say how often it happens. Off Dominica, of 69 calls that tagged whales made themselves after two minutes without one, a single one came from a whale with 7 listed clicks or more in the 15 s before, and that whale had stopped clicking more than 2 s before its call ([own_calls.py](own_calls.py), 16 tags, only the time before the calls was read). So by rule 6 none of the 69 callers would be a listener.
+
+*Added 09:53 UTC:* **in the Gulf it may happen now and then.** T-2886 follows the echo line of a hunting whale up to the call, and at some calls the echo of the caller itself can be read. Among our 198 calls that is so at 25. At 4 of these the followed line lies within 6 ms of the caller's own echo. By chance it would be one: the same callers fit the lines at other calls of their encounter in 9 of 183 cases. Among all 571 calls of T-2886's list it is 8 of 69, by chance 4. So perhaps one caller in fifteen had hunted until shortly before it called. Most calls give no readable echo, so we cannot take these callers out. We can only count without the calls where it shows.
 
 ## What the answer would mean
 
@@ -107,6 +109,16 @@ Two more limits:
 
 - **Rows are not whales.** The echo of a whale off the sea surface can make a second row. So a call has one number, however many rows it has.
 - **The whales hear calls that the program misses,** and some may be too far from the caller to hear it at all. Both make an answer look smaller.
+
+## Changes before the score
+
+*28 December 2026, 09:53 UTC.* No rule that decides the words has changed. We read the plan again and added three lines without a vote:
+
+- the count without the calls at which T-2886 follows an echo line that is the caller's own (5 of 280, column `own_ms` of its [list](../gulf-mended/after-a-call/listeners.csv)),
+- encounters less than 48 h apart at one recorder taken as one (67 units with a listener instead of 74), because the same whales may stay for days,
+- the cut of T-3198 in place of ours: changes beyond ±.3 are left out and all others count in full. That is closer to the measure that gave the lead, and it would show a few whales that slow down a lot, which our cut makes small.
+
+Where nobody called, the last one gives −0.4% (−1.8 to +1.1), so it can see 3% as well.
 
 ## When
 

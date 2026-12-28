@@ -22,6 +22,7 @@ LOW, HIGH, REACH, FAR = .3, 2., 4., 9.      # s: a step, shortest and longest; s
 LIKE, BEND, MISS, SKIP = .45, 200., 3., 1   # worth of a pair 10 x (likeness - LIKE); price of a change of step, of a missed click; clicks missed in one pair at most
 STOP, WORTH, ROUGH, LEAST, NEAR = 3., 20., .1, 6, 2.      # no more rows below STOP; a row counts from this worth and number of steps on; a listener: roughness, s from its last click to the call
 CUT, OWN, SEAM, EDGE = .06, .004, .02, .5   # a larger change counts as this one; s around a click of a known call; s before the call where the first sound ends; s read beyond
+WIDE, STAY = .3, 48                         # without a vote: the cut of T-3198, beyond which a change is left out; h, encounters closer than this at one recorder taken as one
 LOTS, FIRST, SECOND = 100_000, .01, .05     # draws; chance allowed for the change after the calls, and for what it is more than before them
 SIZES, OUT = (1, 1.5, 3, 6), (1.5, 3)       # %, slowings of a planted whale; of these the ones that can be ruled out
 READS = {1.5: .009, 3: .017}                # what the count reads when all listeners slow down by so much (rehearse.txt)
@@ -253,6 +254,19 @@ def mean(rows):
     v = np.array([float(o["change"]) for o in rows if o["change"] not in ("", None)]); v = v[np.isfinite(v)]; return float(np.clip(v, -CUT, CUT).mean()) if len(v) else np.nan
 
 
+def wide(rows):
+    """The same with the cut of T-3198: changes beyond WIDE are left out, smaller ones count in full."""
+    v = np.array([float(o["change"]) for o in rows if o["change"] not in ("", None)]); v = v[np.abs(v) <= WIDE]; return float(v.mean()) if len(v) else np.nan
+
+
+def stays(keys):
+    """Encounters less than STAY hours apart at one recorder get one number."""
+    from datetime import datetime, timedelta
+    T = sorted((k[1], datetime.strptime(k[2].split("@")[0], "%Y%m%d_%H%M%S") + timedelta(seconds=float(k[2].split("@")[1])), i) for i, k in enumerate(keys)); o, n = np.zeros(len(keys), int), 0
+    for x, y in zip([None, *T], T): n += x is None or x[0] != y[0] or y[1] - x[1] >= timedelta(hours=STAY); o[y[2]] = n
+    return o
+
+
 def lot(x, seed, draws=LOTS):
     """Chance of a sum as high as seen if every encounter's part keeps or changes its sign by lot."""
     rng = np.random.default_rng([SEED, seed]); n = 0
@@ -350,6 +364,8 @@ def again():
     tell("without rows: common stretch of the times between alike clicks", get("call", single), get("none", single), e); fast = np.array([k[3] == "fast" for k in keys])
     for name, k in (("calls with fast clicks", fast), ("slower calls", ~fast)): tell(name, np.where(k, a, np.nan), np.where(k, b, np.nan), e)
     s = {u: np.nansum(np.where(e == u, a, 0)) for u in set(e)}; big = max(s, key=lambda u: abs(s[u])); tell(f"without encounter {big}, the one with the largest sum", np.where(e == big, np.nan, a), np.where(e == big, np.nan, b), e)
+    own = {(r["deployment"], r["call"]) for r in table("gulf-mended/after-a-call/listeners.csv") if r["what"] == "bout" and r["own_ms"]}; k = np.array([x[1:3] in own for x in keys]); tell(f"without the {k.sum()} calls at which T-2886 follows an echo line that is the caller's own", np.where(k, np.nan, a), np.where(k, np.nan, b), e)
+    tell(f"encounters less than {STAY} h apart at one recorder taken as one", a, b, stays(keys)); tell(f"with the cut of T-3198: changes beyond +-{WIDE} left out, smaller ones in full", get("call", wide), get("none", wide), e)
 
 
 if __name__ == "__main__":
