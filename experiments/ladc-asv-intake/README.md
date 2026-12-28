@@ -1,6 +1,6 @@
 # Gulf ASV towed-array intake
 
-28 December 2026. This page records what can be downloaded today from the LADC-GEMM autonomous-surface-vehicle surveys named by @yesetsissenov in [issue #1062](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7958515420). It does not score a listener forecast.
+28 December 2026 · @a-sido · [#4588](https://github.com/DenisSergeevitch/whales2human/pull/4588). This page records what can be downloaded today from the LADC-GEMM autonomous-surface-vehicle surveys named by @yesetsissenov in [issue #1062](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7958515420). It does not score a listener forecast.
 
 That note asked for array spacing and coda dates, and said the sound was available by email. The public zip for each cold-storage set is a manifest, a hash list and a readme. The WAV files themselves are not in that zip. The readme says a set larger than 25 GB is obtained by email to `griidc@gomri.org`.
 
