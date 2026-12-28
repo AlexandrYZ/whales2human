@@ -83,10 +83,10 @@ def open_pace(gaps_s: list[float]):
 
 
 def verify_split(csv_paths: list[Path], label: str) -> None:
-    for reader, gcol, hccol, hlcol in [
-        ("r1_raw", "full_gaps_ms", "r1_raw_h10_counts", "r1_raw_h10_left"),
-        ("r1_prb", "r1_prb_gaps_ms", "r1_prb_h10_counts", "r1_prb_h10_left"),
-        ("r2", "r2_gaps_ms", None, "r2_h10_left"),
+    for reader, gcol, hccol, hlcol, covcol in [
+        ("r1_raw", "full_gaps_ms", "r1_raw_h10_counts", "r1_raw_h10_left", "r1_raw_edge_covered_1s"),
+        ("r1_prb", "r1_prb_gaps_ms", "r1_prb_h10_counts", "r1_prb_h10_left", "edge_covered_1s"),
+        ("r2", "r2_gaps_ms", None, "r2_h10_left", "r2_edge_covered_1s"),
     ]:
         seen = set()
         rows = []
@@ -96,7 +96,7 @@ def verify_split(csv_paths: list[Path], label: str) -> None:
                     uid = (r["block_id"], r["train_id"])
                     assert uid not in seen, f"Duplicate train {uid}"
                     seen.add(uid)
-                    if int(r["edge_covered_1s"]) != 1:
+                    if int(r.get(covcol, r["edge_covered_1s"])) != 1:
                         continue
                     g = [float(x) / 1000.0 for x in r[gcol].strip().split()] if r[gcol].strip() else []
                     pace = open_pace(g)

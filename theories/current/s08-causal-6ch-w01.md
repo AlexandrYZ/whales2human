@@ -37,7 +37,7 @@ Run on the 4 densest consecutive minutes of `DEV` `2017-07-19_b001` (`00:45:46�
   - True endings (`n = 100`, `84` detected): `r1_raw` **`79/80` (`98.75%`)**, `r1_prb` **`76/80` (`95.00%`)**, `r2` **`74/83` (`89.16%`)** right of issued.
   - Continuing controls (`n = 100`, `86` detected, 3–8 clicks past trigger): `r1_raw` **`78/86` (`90.70%`)**, `r1_prb` **`78/86` (`90.70%`)**, `r2` **`85/85` (`100.00%`)** wrong of issued.
   - Post-gap click recovery: **`r1_prb = 91.6%`**, **`r2 = 98.14%`** (both exceed the `>= 80%` gate).
-  - Shuffled-gap null excess (conservative check, upper bound gate `< +0.05`): `r1_prb` **`-0.1905` `[-0.2881, -0.0810]`** (`n = 70`), `r2` **`-0.1643` `[-0.2676, -0.0563]`** (`n = 71`).
+  - Shuffled-gap null excess (conservative check, upper bound gate `< +0.05`): `r1_prb` **`-0.0685` `[-0.1735, +0.0479]`** (`n = 73` matched; original `v1` before click-9 probe fix: `-0.1905 [-0.2881, -0.0810]`, `n = 70`), `r2` **`-0.1643` `[-0.2676, -0.0563]`** (`n = 71`).
 - **Note on Reader 2 calibration:** Initial uncalibrated `r2_like = 0.55` hallucinated noise peaks past true endings (`68/96` right, null `+0.1232 [+0.0459, +0.2126]`). Tightened solely on `DEV` to `r2_like = 0.75, r2_fainter_db = -10.0, r2_floor = 30.0`.
 - **Full `DEV` `b001` yield:** `45` min, `8,438` 6-ch clicks, `21` strictly causal W01 openings.
 
@@ -56,26 +56,35 @@ All metrics below are computed by [score.py](../../experiments/s08-causal-6ch-w0
 
 Notes:
 - **Zero probed clicks fired** in `Stratum A` (`0/5` trains had `r1_n_probed_filled > 0`), so `r1_raw` and `r1_prb` are identical.
-- **`r2` `k >= 12`:** `0/2 = 0.0000` (`2` encounters, suffix-perm `0.0000` vs `0.0000`, `p = 1`).
+- **`r2` `k >= 12`:** `0/2 = 0.0000` (`2` encounters, suffix-perm `0.0000` vs `0.0068`, `p = 1`; `k >= 9`: `0.4000` vs `0.4028`, `p = 1`).
 - **Rogan-Gladen de-biasing:** `(obs + sp - 1) / (se + sp - 1)` using `DEV` planted sensitivity `se` (`r1_raw=0.9875`, `r1_prb=0.9500`, `r2=0.8916`) and specificity `sp` (`0.9070`, `0.9070`, `1.0000`).
-- **Per-train detail (`Stratum A`, all 5 eligible trains):**
-  - `2017-07-22-78_b001_t001` (`1706-77`, `n=11`, `pace=42.74 ms`, `delay=10.7708 ms`): `r1_raw=r1_prb=right (k=9, h10=2, e60=2)`, `r2=right (k=9, h10=2, e60=2)`, `ambig=0, rival=1`. Exact match to `T-1539`'s sole W01 opening inside `Stratum A` (`61763.2841 s`, `11` clicks, `delay=10.772 ms`).
-  - `2017-08-21-176_b001_t001` (`1706-176`, `n=16`, `pace=43.12 ms`, `delay=-4.3273 ms`): `r1_raw=r1_prb=no forecast`, `r2=wrong (k=18, h10=12, e60=102)`, `ambig=0, rival=0`.
-  - `2017-11-26-392_b002_t001` (`1705-392`, `n=93`, `pace=59.22 ms`, `delay=2.2414 ms`): `r1_raw=r1_prb=right (k=10, h10=2, e60=83)`, `r2=wrong (k=63, h10=15, e60=57)`, `ambig=0, rival=0`. (Note: slow `~0.45 s` continuation puts only `2` clicks in `1.00 s` while keeping inter-click gaps `<= 0.60 s` for `83` clicks.)
-  - `2017-12-01-420_b001_t001` (`1705-420`, `n=19`, `pace=41.53 ms`, `delay=18.3582 ms`): `r1_raw=r1_prb=wrong (k=9, h10=10, e60=10)`, `r2=right (k=9, h10=1, e60=1)`, `ambig=0, rival=0`.
-  - `2017-12-01-420_b001_t002` (`1705-420`, `n=21`, `pace=40.41 ms`, `delay=18.3818 ms`): `r1_raw=r1_prb=wrong (k=9, h10=5, e60=12)`, `r2=wrong (k=9, h10=21, e60=98)`, `ambig=0, rival=1`.
+- **Per-train detail (`Stratum A`, all 5 eligible trains, `v2` per-reader windows):**
+  - `2017-07-22-78_b001_t001` (`1706-77`, `n=11`, `pace=42.74 ms`, `delay=10.7708 ms`): `r1_raw=r1_prb=right (k=9, h10=2, e60=2, cov=1, ambig=0, rival=1)`, `r2=right (k=9, h10=2, e60=2, cov=1, same=2, ambig=0, rival=1)`. Exact match to `T-1539`'s sole W01 opening inside `Stratum A` (`61763.2841 s`, `11` clicks, `delay=10.772 ms`).
+  - `2017-08-21-176_b001_t001` (`1706-176`, `n=16`, `pace=43.12 ms`, `delay=-4.3273 ms`): `r1_raw=r1_prb=no forecast (cov=1, ambig=0, rival=0)`, `r2=wrong (k=18, h10=12, e60=12, cov=1, same=0, ambig=0, rival=0)`.
+  - `2017-11-26-392_b002_t001` (`1705-392`, `n=93`, `pace=59.22 ms`, `delay=2.2414 ms`): `r1_raw=r1_prb=right (k=10, h10=2, e60=83, cov=1, ambig=0, rival=0)`, `r2=wrong (k=63, h10=15, e60=15, cov=1, same=9, ambig=0, rival=0)`. (Note: R1's slow `~0.45 s` continuation puts only `2` clicks in `1.00 s` while keeping gaps `<= 0.60 s` for `83` clicks.)
+  - `2017-12-01-420_b001_t001` (`1705-420`, `n=19`, `pace=41.53 ms`, `delay=18.3582 ms`): `r1_raw=r1_prb=wrong (k=9, h10=10, e60=10, cov=1, ambig=0, rival=0)`, `r2=right (k=9, h10=1, e60=1, cov=1, same=10, ambig=0, rival=0)`.
+  - `2017-12-01-420_b001_t002` (`1705-420`, `n=21`, `pace=40.41 ms`, `delay=18.3818 ms`): `r1_raw=r1_prb=wrong (k=9, h10=5, e60=12, cov=1, ambig=0, rival=1)`, `r2=wrong (k=9, h10=21, e60=21, cov=1, same=5, ambig=0, rival=1)`.
 
-### Gate 4: Stage 1 bearing attribution audit (`1.00 s` post-trigger)
+### Gate 4: Stage 1 bearing attribution audit (each reader's own `1.00 s` post-trigger window)
 
 - **`r1_raw` / `r1_prb` (`n = 4`):** `same_clicks_mean = 4.75`, `ambig (0.2–0.5 ms)` in **`0/4`** (`0` flips `<= 2 -> > 2`), `rival (> 0.5 ms)` in **`2/4`** (`1` flip `<= 2 -> > 2`).
-- **`r2` (`n = 5`):** `same_clicks_mean = 3.80`, `ambig (0.2–0.5 ms)` in **`0/5`** (`0` flips `<= 2 -> > 2`), `rival (> 0.5 ms)` in **`2/5`** (`1` flip `<= 2 -> > 2`).
+- **`r2` (`n = 5`):** `same_clicks_mean = 5.20` (original `v1` using R1's trigger: `3.80`), `ambig (0.2–0.5 ms)` in **`0/5`** (`0` flips `<= 2 -> > 2`), `rival (> 0.5 ms)` in **`2/5`** (`1` flip `<= 2 -> > 2`).
+
+### Post-review correction (`v1` `4c876b7c6a` -> `v2`)
+
+Two bugs flagged in maintainer review were fixed in `extract_causal_6ch.py` (and matching loops in `calibrate_dev.py`, `score.py`, and `recount.py`), and `DEV` calibration plus the `4` `Stratum A` blocks holding all `5` eligible trains (`61` files: `2017-07-22-78_b001`, `2017-08-21-176_b001`, `2017-11-26-392_b002`, `2017-12-01-420_b001`) were re-run (both fixes execute inside `flush_train` strictly after `W.opening(g_raw)` passes, so zero other blocks in `Stratum A` or `Stratum B` can change eligibility):
+
+1. **Reader 2 own-trigger coverage, bearing audit, and uncapped post-trigger `1.00 s` scan:** `v1` reused Reader 1's `trig_t` for `edge_covered_1s` and `same/ambig/rival` counts (making `2017-11-26-392`'s R1 and R2 windows disjoint) and stopped Reader 2 at `600 ms` gaps / `120` clicks. `v2` computes `r1_raw_*`, R1-probed, and `r2_*` coverage and attribution strictly from each reader's own trigger (checking both `block_end_s` and stitched buffer end `st_end_s` for R2) and removes the `600 ms` / `120`-click cap once R2 triggers until `t_trig_r2 + 1.00 s`. Result: all `5/5` R2 triggers are `1.00 s`-covered; `r2` `same_clicks_mean` moved `3.80 -> 5.20`; `r2` `h10` stayed `2/5 = 0.4000`; `r2` suffix-perm moved `0.4000 -> 0.4028` (`k>=9`) and `0.0000 -> 0.0068` (`k>=12`, both `p = 1`).
+2. **Click-9 probe off-by-one:** `v1` checked `len(g_so_far) >= 8` before appending the candidate gap, skipping the click-9 (`idx = 8`) trigger gap (including `131.82 ms` in `2017-07-22-78`). `v2` checks `W.opening(np.append(g_prev, gap))` with `gap >= 0.100`, so `k = 9` is probed causally. Result: `DEV` `r1_prb` null changed from `-0.1905 [-0.2881, -0.0810]` (`n = 70`) to `-0.0685 [-0.1735, +0.0479]` (`n = 73`, still PASS Gate 1: upper bound `< +0.05` and CI includes `0`); on `Stratum A`, `0` probed clicks fired (`r1_prb == r1_raw == 2/4`).
+
+Verdict (`UNDERPOWERED / INCONCLUSIVE`) and progress bar (`Hear 3/4`, `Pattern 3/4`) are unchanged.
 
 ## Gate summary
 
 | Gate | Requirement | Observed | Status |
 | --- | --- | --- | :---: |
 | Gate 0 (Support) | `>= 30` triggers, `>= 5` encounters, `>= 20` matched peers (`k>=9`) | `4–5` triggers (`3–4` enc), `0` matched peers (`A`, `B`, `A+B`) | **FAIL (`UNDERPOWERED`)** |
-| Gate 1 (`DEV` calibration) | Recovery `>= 80%`, null CI upper `< +0.05` | `91.6% / 98.14%`; upper `-0.0810 / -0.0563` | **PASS** |
+| Gate 1 (`DEV` calibration) | Recovery `>= 80%`, null CI upper `< +0.05` | `91.6% / 98.14%`; upper `+0.0479 / -0.0563` (`v1`: `-0.0810 / -0.0563`) | **PASS** |
 | Gate 2 (Standard W01 peers) | CI lower `> 0`, LOEO `> 0`, raw `h10 >= 0.75` both readers | `0` matched peers; raw `0.5000 / 0.4000` | Not evaluated (Gate 0 failed) |
 | Gate 3 (`T-3477` prev-gap `±10 ms`) | CI lower `> 0` for `r1_prb` | `0` matched peers | Not evaluated (Gate 0 failed) |
 | Gate 4 (Attribution audit) | Report `same`, `ambig`, `rival`, and flip counts | `ambig 0/4, 0/5`; `rival 2/4, 2/5` (`1` flip each) | Reported |

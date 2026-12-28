@@ -79,6 +79,10 @@ def load_reader_trains(csv_paths: list[Path], reader: str) -> list[dict]:
     gap_col = {"r1_raw": "full_gaps_ms", "r1_prb": "r1_prb_gaps_ms", "r2": "r2_gaps_ms"}[reader]
     hc_col = {"r1_raw": "r1_raw_h10_counts", "r1_prb": "r1_prb_h10_counts", "r2": None}[reader]
     h10_left_col = {"r1_raw": "r1_raw_h10_left", "r1_prb": "r1_prb_h10_left", "r2": "r2_h10_left"}[reader]
+    cov_col = {"r1_raw": "r1_raw_edge_covered_1s", "r1_prb": "edge_covered_1s", "r2": "r2_edge_covered_1s"}[reader]
+    same_col = {"r1_raw": "r1_raw_same_clicks_1s_le02", "r1_prb": "same_clicks_1s_le02", "r2": "r2_same_clicks_1s_le02"}[reader]
+    ambig_col = {"r1_raw": "r1_raw_ambig_clicks_1s_02_05", "r1_prb": "ambig_clicks_1s_02_05", "r2": "r2_ambig_clicks_1s_02_05"}[reader]
+    rival_col = {"r1_raw": "r1_raw_rival_clicks_1s_gt05", "r1_prb": "rival_clicks_1s_gt05", "r2": "r2_rival_clicks_1s_gt05"}[reader]
     out = []
     seen = set()
     for p in csv_paths:
@@ -107,10 +111,10 @@ def load_reader_trains(csv_paths: list[Path], reader: str) -> list[dict]:
                         "issued": False,
                         "k": None,
                         "trig_i": None,
-                        "edge_ok": int(r["edge_covered_1s"]) == 1,
-                        "same_1s": int(r["same_clicks_1s_le02"]),
-                        "ambig_1s": int(r["ambig_clicks_1s_02_05"]),
-                        "rival_1s": int(r["rival_clicks_1s_gt05"]),
+                        "edge_ok": int(r.get(cov_col, r["edge_covered_1s"])) == 1,
+                        "same_1s": int(r.get(same_col, r["same_clicks_1s_le02"])),
+                        "ambig_1s": int(r.get(ambig_col, r["ambig_clicks_1s_02_05"])),
+                        "rival_1s": int(r.get(rival_col, r["rival_clicks_1s_gt05"])),
                         "n_probed": int(r["r1_n_probed_filled"]),
                     }
                 else:
@@ -144,10 +148,10 @@ def load_reader_trains(csv_paths: list[Path], reader: str) -> list[dict]:
                         "end60_left": end60_l,
                         "h10_hit": int(h10_l <= 2),
                         "end60_hit": int(end60_l <= 2),
-                        "edge_ok": int(r["edge_covered_1s"]) == 1,
-                        "same_1s": int(r["same_clicks_1s_le02"]),
-                        "ambig_1s": int(r["ambig_clicks_1s_02_05"]),
-                        "rival_1s": int(r["rival_clicks_1s_gt05"]),
+                        "edge_ok": int(r.get(cov_col, r["edge_covered_1s"])) == 1,
+                        "same_1s": int(r.get(same_col, r["same_clicks_1s_le02"])),
+                        "ambig_1s": int(r.get(ambig_col, r["ambig_clicks_1s_02_05"])),
+                        "rival_1s": int(r.get(rival_col, r["rival_clicks_1s_gt05"])),
                         "n_probed": int(r["r1_n_probed_filled"]),
                     }
                 out.append(rec)

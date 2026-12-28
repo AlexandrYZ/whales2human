@@ -90,6 +90,10 @@ TRAIN_COLS = [
     "rival_clicks_1s_gt05", "same_clicks_1s_le02", "ambig_clicks_1s_02_05",
     "full_gaps_ms", "r1_prb_gaps_ms", "r2_gaps_ms",
     "r1_raw_h10_counts", "r1_prb_h10_counts",
+    "r1_raw_edge_covered_1s", "r1_raw_rival_clicks_1s_gt05",
+    "r1_raw_same_clicks_1s_le02", "r1_raw_ambig_clicks_1s_02_05",
+    "r2_edge_covered_1s", "r2_rival_clicks_1s_gt05",
+    "r2_same_clicks_1s_le02", "r2_ambig_clicks_1s_02_05",
     "edge_covered_1s", "core_active",
 ]
 
@@ -410,19 +414,34 @@ def reader2_beamform_follow(
     loud = list(amps)
     least_samp = int(round(cfg["r2_least_s"] * FS))
     gap_samp = int(round(cfg["max_gap_s"] * FS))
+    h_samp = int(round(cfg["horizon_s"] * FS))
     near_samp = int(round(0.004 * FS))
     votes = cfg["r2_votes"]
     max_clicks = 120
 
-    while len(own_pks) < max_clicks:
+    # Check if the first 9 clicks already crossed the click-9 trigger (>= 100 ms at gap index 7)
+    pk_trig_r2: int | None = None
+    if len(own_pks) >= 9 and (own_times[8] - own_times[7]) >= 0.100:
+        pk_trig_r2 = own_pks[8]
+
+    max_valid_s = n - half - max(0, pb_off, pc_off) - 1
+    min_valid_s = half - min(0, pb_off, pc_off)
+
+    while pk_trig_r2 is not None or len(own_pks) < max_clicks:
         ref_db = float(median(loud[-3:]))
         s_lo = own_pks[-1] + least_samp
-        s_hi = own_pks[-1] + gap_samp
+        if pk_trig_r2 is not None:
+            # Post-trigger: scan the full boundary-free horizon_s window (no 600 ms gap or 120-click cap)
+            if s_lo > pk_trig_r2 + h_samp:
+                break
+            s_hi = min(pk_trig_r2 + h_samp, max_valid_s)
+        else:
+            s_hi = min(own_pks[-1] + gap_samp, max_valid_s)
         a0 = s_lo - half
         a1 = s_hi + half
         b0, b1 = a0 + pb_off, a1 + pb_off
         c0, c1 = a0 + pc_off, a1 + pc_off
-        if min(a0, b0, c0) < 0 or max(a1, b1, c1) > n or a1 - a0 <= wlen:
+        if s_lo < min_valid_s or s_hi <= s_lo or min(a0, b0, c0) < 0 or max(a1, b1, c1) > n or a1 - a0 <= wlen:
             break
         bf = (
             y3[0, a0:a1].astype(np.float64)
@@ -463,8 +482,11 @@ def reader2_beamform_follow(
         tpl_new = beamform_cut(y3, pk_new, dt_ab, dt_far, half=half)
         if tpl_new is None:
             break
+        t_new = t0_s + pk_new / FS
+        if pk_trig_r2 is None and len(own_times) >= 8 and (t_new - own_times[-1]) >= 0.100:
+            pk_trig_r2 = pk_new
         own_pks.append(pk_new)
-        own_times.append(t0_s + pk_new / FS)
+        own_times.append(t_new)
         loud.append(float(db_k[best_rel]))
         bank.append(tpl_new)
 
@@ -677,26 +699,28 @@ def process_block(
         op = W.opening(g_raw)
         if op is None:
             return
-        # Stitch audio covering [tr[0].t - 4.5, tr[-1].t + 1.2] from rolling buffer
+        # Stitch all available audio from [tr[0].t - 4.2, end of rolling buffer]
+        # so R1 probing and R2 post-trigger 1.00 s scanning use full available audio
         t_need_lo = tr[0]["t"] - 4.2
-        t_need_hi = tr[-1]["t"] + cfg["horizon_s"] + 0.15
-        st = get_stitched_audio(t_need_lo, t_need_hi)
+        st = get_stitched_audio(t_need_lo, float("inf"))
+        st_end_s = (st[0] + st[1].shape[1] / FS) if st is not None else block_end_s
 
         # Build gap-probed train strictly causally (left-to-right, using ONLY audio <= t_curr + probe_ahead_s)
+        # Include the click-9 trigger gap (len(prb_clicks) == 8 -> len(g_with_curr) == 8).
         prb_clicks: list[dict] = [dict(tr[0])]
         probe_log = []
         n_probed = 0
         for idx in range(1, len(tr)):
             c_curr = tr[idx]
             if len(prb_clicks) >= 8 and st is not None:
-                # Check if opening already qualifies at click 9+
-                g_so_far = np.diff([x["t"] for x in prb_clicks])
-                if len(g_so_far) >= 8 and W.opening(g_so_far) is not None:
-                    gap = c_curr["t"] - prb_clicks[-1]["t"]
-                    if gap >= 0.100:
+                gap = c_curr["t"] - prb_clicks[-1]["t"]
+                if gap >= 0.100:
+                    g_prev = np.diff([x["t"] for x in prb_clicks])
+                    g_with_curr = np.append(g_prev, gap)
+                    if len(g_with_curr) >= 8 and W.opening(g_with_curr) is not None:
                         recovered = probe_gap_causal(
                             st[1], st[0], prb_clicks[-1]["t"], c_curr["t"],
-                            list(g_so_far), prb_clicks, cfg
+                            list(g_prev), prb_clicks, cfg
                         )
                         if recovered:
                             prb_clicks.extend(recovered)
@@ -713,9 +737,17 @@ def process_block(
         r1_prb = eval_w01_stream([c["t"] for c in prb_clicks], cfg["horizon_s"], cfg["max_gap_s"])
         r2_res = eval_w01_stream(r2_times, cfg["horizon_s"], cfg["max_gap_s"])
 
-        # Check edge coverage for 1.00 s post-trigger horizon
+        # Per-reader edge coverage for each reader's own 1.00 s post-trigger horizon
+        r1_raw_trig_t = tr[int(r1_raw["k"]) - 1]["t"] if r1_raw["k"] != "" else tr[-1]["t"]
         trig_t = prb_clicks[int(r1_prb["k"]) - 1]["t"] if r1_prb["k"] != "" else prb_clicks[-1]["t"]
+        r2_trig_t = r2_times[int(r2_res["k"]) - 1] if r2_res["k"] != "" else r2_times[-1]
+
+        r1_raw_edge_cov = int(r1_raw_trig_t + cfg["horizon_s"] <= block_end_s - 0.05)
         edge_cov = int(trig_t + cfg["horizon_s"] <= block_end_s - 0.05)
+        r2_edge_cov = int(
+            (r2_trig_t + cfg["horizon_s"] <= block_end_s - 0.05)
+            and (r2_trig_t + cfg["horizon_s"] <= st_end_s - 0.05)
+        )
 
         d_med = float(median(c["delay_ms"] for c in tr[:9]))
         dt_ab_med = float(median(c["dt_ab"] for c in tr[:9]))
@@ -774,9 +806,19 @@ def process_block(
             "r2_gaps_ms": " ".join(f"{x*1000:.2f}" for x in np.diff(r2_times)),
             "r1_raw_h10_counts": "",
             "r1_prb_h10_counts": "",
+            "r1_raw_edge_covered_1s": r1_raw_edge_cov,
+            "r1_raw_rival_clicks_1s_gt05": 0,
+            "r1_raw_same_clicks_1s_le02": 0,
+            "r1_raw_ambig_clicks_1s_02_05": 0,
+            "r2_edge_covered_1s": r2_edge_cov,
+            "r2_rival_clicks_1s_gt05": 0,
+            "r2_same_clicks_1s_le02": 0,
+            "r2_ambig_clicks_1s_02_05": 0,
             "edge_covered_1s": edge_cov,
             "core_active": core_hit,
+            "_r1_raw_trig_t": r1_raw_trig_t,
             "_trig_t": trig_t,
+            "_r2_trig_t": r2_trig_t,
             "_delay_med_ms": d_med,
             "_raw_times": [c["t"] for c in tr],
             "_prb_times": [c["t"] for c in prb_clicks],
@@ -881,7 +923,9 @@ def process_block(
         return cnt
 
     for row in finished_candidates:
+        tt_raw = row.pop("_r1_raw_trig_t")
         tt = row.pop("_trig_t")
+        tt_r2 = row.pop("_r2_trig_t")
         dm = row.pop("_delay_med_ms")
         raw_ts = row.pop("_raw_times")
         prb_ts = row.pop("_prb_times")
@@ -908,13 +952,32 @@ def process_block(
             row["r1_prb_n_after_h10"] = h10_p
             row["r1_prb_word"] = "right" if h10_p <= 2 else "wrong"
 
-        if len(all_t):
-            lo = int(np.searchsorted(all_t, tt, side="right"))
-            hi = int(np.searchsorted(all_t, tt + h_s + 1e-9, side="right"))
+        def audit_at(t_ref: float) -> tuple[int, int, int]:
+            if not len(all_t):
+                return 0, 0, 0
+            lo = int(np.searchsorted(all_t, t_ref, side="right"))
+            hi = int(np.searchsorted(all_t, t_ref + h_s + 1e-9, side="right"))
             dd = np.abs(all_d[lo:hi] - dm)
-            row["same_clicks_1s_le02"] = int(np.sum(dd <= same_d))
-            row["ambig_clicks_1s_02_05"] = int(np.sum((dd > same_d) & (dd <= rival_d)))
-            row["rival_clicks_1s_gt05"] = int(np.sum(dd > rival_d))
+            return (
+                int(np.sum(dd <= same_d)),
+                int(np.sum((dd > same_d) & (dd <= rival_d))),
+                int(np.sum(dd > rival_d)),
+            )
+
+        s_r, a_r, v_r = audit_at(tt_raw)
+        row["r1_raw_same_clicks_1s_le02"] = s_r
+        row["r1_raw_ambig_clicks_1s_02_05"] = a_r
+        row["r1_raw_rival_clicks_1s_gt05"] = v_r
+
+        s_p, a_p, v_p = audit_at(tt)
+        row["same_clicks_1s_le02"] = s_p
+        row["ambig_clicks_1s_02_05"] = a_p
+        row["rival_clicks_1s_gt05"] = v_p
+
+        s_2, a_2, v_2 = audit_at(tt_r2)
+        row["r2_same_clicks_1s_le02"] = s_2
+        row["r2_ambig_clicks_1s_02_05"] = a_2
+        row["r2_rival_clicks_1s_gt05"] = v_2
 
     # Also return compact click summary for block stats
     meta = {

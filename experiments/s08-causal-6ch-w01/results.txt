@@ -33,9 +33,9 @@
   Std W01 peers h10 (k>=12)   : 0 matched
   Prev-gap +-10ms h10 (k>=9)  : 0 matched
   Prev-gap +-10ms h10 (k>=12) : 0 matched
-  Suffix-perm h10 (k>=9): obs=0.4000 vs null=0.4000 (n=5, p=1)
-  Suffix-perm h10 (k>=12): obs=0.0000 vs null=0.0000 (n=2, p=1)
-  Attribution audit (1.0s post-trig): same_clicks_mean=3.80, ambig(0.2-0.5ms) in 0/5 (flips<=2->0), rival(>0.5ms) in 2/5 (flips<=2->1)
+  Suffix-perm h10 (k>=9): obs=0.4000 vs null=0.4028 (n=5, p=1)
+  Suffix-perm h10 (k>=12): obs=0.0000 vs null=0.0068 (n=2, p=1)
+  Attribution audit (1.0s post-trig): same_clicks_mean=5.20, ambig(0.2-0.5ms) in 0/5 (flips<=2->0), rival(>0.5ms) in 2/5 (flips<=2->1)
 
 --- Per-encounter breakdown (STRATUM_A, r1_prb) ---
   1705-392  : elig=  1, issued_k9=  1 (hits=  1), issued_k12= 0 (hits= 0)
@@ -103,9 +103,9 @@
   Std W01 peers h10 (k>=12)   : 0 matched
   Prev-gap +-10ms h10 (k>=9)  : 0 matched
   Prev-gap +-10ms h10 (k>=12) : 0 matched
-  Suffix-perm h10 (k>=9): obs=0.4000 vs null=0.4000 (n=5, p=1)
-  Suffix-perm h10 (k>=12): obs=0.0000 vs null=0.0000 (n=2, p=1)
-  Attribution audit (1.0s post-trig): same_clicks_mean=3.80, ambig(0.2-0.5ms) in 0/5 (flips<=2->0), rival(>0.5ms) in 2/5 (flips<=2->1)
+  Suffix-perm h10 (k>=9): obs=0.4000 vs null=0.4028 (n=5, p=1)
+  Suffix-perm h10 (k>=12): obs=0.0000 vs null=0.0068 (n=2, p=1)
+  Attribution audit (1.0s post-trig): same_clicks_mean=5.20, ambig(0.2-0.5ms) in 0/5 (flips<=2->0), rival(>0.5ms) in 2/5 (flips<=2->1)
 
 --- Per-encounter breakdown (POOLED_A_PLUS_B, r1_prb) ---
   1705-392  : elig=  1, issued_k9=  1 (hits=  1), issued_k12= 0 (hits= 0)

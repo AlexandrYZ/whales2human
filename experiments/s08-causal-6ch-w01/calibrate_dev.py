@@ -63,11 +63,14 @@ def run_causal_truncation_test(x3: np.ndarray, y3: np.ndarray, ratio: float, del
         for idx in range(1, len(tr_list)):
             cc = tr_list[idx]
             if len(prb) >= 8:
-                gs = np.diff([x["t"] for x in prb])
-                if len(gs) >= 8 and E.W.opening(gs) is not None and (cc["t"] - prb[-1]["t"]) >= 0.100:
-                    rec = E.probe_gap_causal(y_arr, 0.0, prb[-1]["t"], cc["t"], list(gs), prb, cfg)
-                    if rec:
-                        prb.extend(rec)
+                gap = cc["t"] - prb[-1]["t"]
+                if gap >= 0.100:
+                    gs = np.diff([x["t"] for x in prb])
+                    g_with = np.append(gs, gap)
+                    if len(g_with) >= 8 and E.W.opening(g_with) is not None:
+                        rec = E.probe_gap_causal(y_arr, 0.0, prb[-1]["t"], cc["t"], list(gs), prb, cfg)
+                        if rec:
+                            prb.extend(rec)
             prb.append(dict(cc))
         return prb
 
@@ -268,16 +271,19 @@ def plant_and_score(x3_bg: np.ndarray, y3_bg: np.ndarray, tpls, ratio: float, de
             if E.W.opening(g_raw) is None:
                 continue
 
-            # Causal gap probe on R1
+            # Causal gap probe on R1 (including click-9 trigger gap)
             prb = [dict(best_tr[0])]
             for ci in range(1, len(best_tr)):
                 cc = best_tr[ci]
                 if len(prb) >= 8:
-                    gs = np.diff([x["t"] for x in prb])
-                    if len(gs) >= 8 and E.W.opening(gs) is not None and (cc["t"] - prb[-1]["t"]) >= 0.100:
-                        rec = E.probe_gap_causal(yc, 0.0, prb[-1]["t"], cc["t"], list(gs), prb, cfg)
-                        if rec:
-                            prb.extend(rec)
+                    gap = cc["t"] - prb[-1]["t"]
+                    if gap >= 0.100:
+                        gs = np.diff([x["t"] for x in prb])
+                        g_with = np.append(gs, gap)
+                        if len(g_with) >= 8 and E.W.opening(g_with) is not None:
+                            rec = E.probe_gap_causal(yc, 0.0, prb[-1]["t"], cc["t"], list(gs), prb, cfg)
+                            if rec:
+                                prb.extend(rec)
                 prb.append(dict(cc))
 
             r2_ts, _ = E.reader2_beamform_follow(yc, 0.0, best_tr[:9], cfg)

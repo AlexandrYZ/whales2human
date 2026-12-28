@@ -51,11 +51,11 @@
     },
     "shuffled_gap_null": {
       "records_r1_prb": {
-        "n_matched": 70,
-        "excess": -0.1905,
+        "n_matched": 73,
+        "excess": -0.0685,
         "ci95": [
-          -0.2881,
-          -0.081
+          -0.1735,
+          0.0479
         ]
       },
       "records_r2": {
