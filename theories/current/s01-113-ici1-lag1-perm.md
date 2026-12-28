@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-Strictly within `1+1+3` codas in `S01`, does opening gap (`ICI1`) show positive lag-1 Spearman persistence above 200 within-date permutations? Across `57` qualifying dates (`3478` lag-1 pairs), `P1` is **`0.4532`** (`50/57` positive dates, `p = 0.0001`, 95% CI `[0.3645, 0.5371]`). Guards: `G1` `0.5262` (`U=41`, `p=0.0001`), `G2` (`Unit`) `0.4151` (`U=11`, `p=0.0013`), `G3` `0.4532` (`U=57`, `p=0.0001`), `G4` `0.4532` (`U=57`, `p=0.0001`). Outcome: **`Exploratory`**.
+Strictly within `1+1+3` codas in `S01`, does opening gap (`ICI1`) show positive lag-1 Spearman persistence above 200 within-date permutations? Across `53` qualifying calendar dates (`3482` items), `P1` is **`0.4332`** (`46/53` positive, `p = 0.0001`, 95% CI `[0.3423, 0.5202]`). Guards: `G1` `0.5057` (`U=37`, `p=0.0001`), `G2` `0.3998` (`U=11`, `p=0.0013`), `G3` `0.4332` (`U=53`, `p=0.0001`), `G4` `0.4332` (`U=53`, `p=0.0001`). Outcome: **`EXPLORATORY_SIGNAL`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units | Lag-1 pairs | `mean_excess_rho` | `p_val` | Pos units | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (All `1+1+3` codas (`nClicks == 5`, 4 positive ICIs), ordered by `codaNUM2018` within `Date` (`>= 8` codas/date).) | 57 | 3478 | `0.4532` | `0.0001` | `50/57` | `[0.3645, 0.5371]` |
-| **`G1`** (High-sample dates (`>= 15` codas/date).) | 41 | 3327 | `0.5262` | `0.0001` | `38/41` | `[0.4366, 0.6121]` |
-| **`G2`** (Clustered by social `Unit` (mean of per-date excess lag-1 Spearman per `Unit`, excluding empty/`UNK`).) | 11 | 3478 | `0.4151` | `0.0013` | `11/11` | `[0.2947, 0.5288]` |
-| **`G3`** (Trimmed duration `0.5 <= Duration <= 2.0` s (`>= 8` codas/date).) | 57 | 3478 | `0.4532` | `0.0001` | `50/57` | `[0.3636, 0.5397]` |
-| **`G4`** (Known social units only (`Unit` non-empty and `!= 'UNK'`, by `Date`).) | 57 | 3478 | `0.4532` | `0.0001` | `50/57` | `[0.3657, 0.5381]` |
+| **`P1`** (All `1+1+3` codas (`nClicks == 5`, 4 positive ICIs), ordered by `codaNUM2018` within `Date` (`>= 8` codas/date).) | 53 | 3482 | `0.4332` | `0.0001` | `46/53` | `[0.3423, 0.5202]` |
+| **`G1`** (High-sample dates (`>= 15` codas/date).) | 37 | 3331 | `0.5057` | `0.0001` | `34/37` | `[0.4075, 0.6008]` |
+| **`G2`** (Clustered by social `Unit` (mean of per-date excess lag-1 Spearman per `Unit`, excluding empty/`UNK`).) | 11 | 3474 | `0.3998` | `0.0013` | `11/11` | `[0.2745, 0.5203]` |
+| **`G3`** (Trimmed duration `0.5 <= Duration <= 2.0` s (`>= 8` codas/date).) | 53 | 3482 | `0.4332` | `0.0001` | `46/53` | `[0.3394, 0.5234]` |
+| **`G4`** (Known social units only (`Unit` non-empty and `!= 'UNK'`, by `Date`).) | 53 | 3482 | `0.4332` | `0.0001` | `46/53` | `[0.3406, 0.5237]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Single-caller tempo drift or social-unit bout clustering.
 - **Next decisive test:** Compare fixed-type `ICI1` persistence across same-caller vs. cross-caller turns on new deployments.
+
+
+
+**Date normalization, `G2` unit-date grouping, one-copy sensitivity, and catalogue-order scope:** Both `score.py` and `check.py` normalize `/` and `-` date separators (`53` calendar dates, `3482` pairs, `P1 = 0.4332`) and compute `G2` within each `(unit, calendar_date)` before averaging across dates within unit (`11` units, `3474` pairs, `G2 = 0.3998`, `p = 0.0013`). Keeping one copy per linked call in `tools/coda-pairs.csv` (`236` later-listed duplicate rows dropped) yields `P1 = 0.4344` across `3246` pairs (`53` calendar dates, `p = 0.0001`). Because `codaNUM2018` need not follow acoustic onset order, all lag-1 findings are strictly bounded to adjacency in the filtered catalogue.
 
 ## Reproduction
 
