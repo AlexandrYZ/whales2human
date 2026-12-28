@@ -66807,3 +66807,15 @@ python3 -I experiments/s782m-ici-cv-vs-duration/check.py --data-dir "$D" --score
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3139`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
+### T-3635 · S19A single-wearer click `IPI` vs. coda duration
+
+[Result](../theories/failed/s19a-coda-ipi-vs-duration.md) · [plan](s19a-coda-ipi-vs-duration/plan.md) · [scorer](s19a-coda-ipi-vs-duration/score.py) · [independent stdlib check](s19a-coda-ipi-vs-duration/check.py). Reuses pinned `S19A.csv` and `DominicaCodas.csv` (`utf-8-sig`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s19a-coda-ipi-vs-duration/score.py --self-test
+python3 -I experiments/s19a-coda-ipi-vs-duration/score.py --data-dir "$D" --json-out "$D/t3635.json"
+python3 -I experiments/s19a-coda-ipi-vs-duration/check.py --data-dir "$D" --score-json "$D/t3635.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0441`, exact `p = 0.6860`, `13` days), and `CHECK_PASS max_diff=7.105e-15`.
+
