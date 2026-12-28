@@ -12,7 +12,7 @@
 **What to believe now.**
 1. Off Dominica a whale at the surface hardly ever begins a dive in the two minutes after another whale's coda (once in 135 minutes), so a coda is not a common signal to dive now.
 2. The 0.72 limit pools times when the wearer had called with times when it had not. [Matching recent own calls](../../experiments/departure-own-history/) gives an upper limit of 4.75. For coming up from depth the recordings are also too few to exclude a strong answer.
-3. Whales turn and work harder around codas. Across all codas the excess is already present beforehand, with point estimates at least as high as afterwards. That fits a period of heightened activity. The separate test at [57 first codas](../../experiments/first-turn-time/README.md) leaves a prompt response possible.
+3. Across all codas, turning is already elevated before the call, consistent with a period of heightened activity. Whether effort also rises beforehand remains unclear when all 15 seconds needed to measure it must precede the first click. The separate test at [57 first codas](../../experiments/first-turn-time/README.md) leaves a prompt response possible.
 
 **What was known and what is new.** That whales hardly dive after a coda was already found in these recordings, by [T-1577](next-move.md) (1 of 61 departures came within a minute of a coda) and [T-1606](../failed/silence-before-leaving.md). [T-128](../failed/voice-quorum.md) saw no dive after two or more callers either, but only 0.7 were expected. New is the upper limit for each act, tried on planted answers first.
 

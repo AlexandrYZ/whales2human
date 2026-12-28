@@ -82,8 +82,15 @@ We cannot identify the actual onset of a movement from its label.
 
 [Counts by date and deletion ranges](all_calls.txt) · [Boundary
 diagnostics](boundaries.txt). The all-coda check was specified at
-`4ed1b2d21` after seeing estimates of 4.14 and 2.72. We could not
-reproduce both estimates and intervals. Testing only the next start
+`4ed1b2d21` after seeing estimates of 4.14 for turns and 2.72 for
+effort. Those estimates allowed 11 seconds from the start of a
+measurement to the first click. That covers the last direction bin.
+For effort the [centred acceleration mean](../largest-hidden-effect/limit.py#L45)
+uses up to five more seconds beyond the ten scored seconds.
+With 15 seconds allowed for effort and the original end anchor, the
+interval includes one. An increase in effort remains unresolved.
+
+Testing only the next start
 can admit an ongoing call. Allowing any later start can miss a closer
 one. Neither rule replaces the complete-score check. The first
 sampling-rate assertion stopped on sw16_134a before scoring, documented
