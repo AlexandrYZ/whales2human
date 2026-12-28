@@ -8,7 +8,7 @@
 
 ## Plain-language summary
 
-Along the **catalogue sequence order** (`coda_number` / `codanum` / `codaNUM2018`, which is catalogue adjacency rather than guaranteed temporal onset adjacency) within each recording date across four ocean catalogues (`S02`, `S782M` clean+deduped, `S01`, `S03`), does mean inter-click interval (`sum(ICIs) / len(ICIs)`) show positive lag-1 Spearman persistence above 200 within-date permutations? Excess lag-1 Spearman persistence above 200 within-date permutations: `S02` `0.3205` (`U=226`, `p=0.0001`), `S782M` `0.5086` (`U=80`, `p=0.0001`), `S01` `0.6215` (`U=95` raw date strings / `8,579` pairs, `p=0.0001`; **corrected ISO calendar days:** `91` qualifying days, `8,583` pairs, `+0.6175`, positive on `91/91` days per `@weals-theater`), `S03` `0.2293` (`U=23`, `p=0.0003`). Outcome: **`Exploratory`**.
+Along the **catalogue sequence order** (`coda_number` / `codanum` / `codaNUM2018`, which is catalogue adjacency rather than guaranteed temporal onset adjacency) within each recording date across four ocean catalogues (`S02`, `S782M` clean+deduped, `S01`, `S03`), does mean inter-click interval (`sum(ICIs) / len(ICIs)`) show positive lag-1 Spearman persistence above 200 within-date permutations? Excess lag-1 Spearman persistence above 200 within-date permutations: `S02` `0.3204` (`U=226`, `p=0.0001`), `S782M` `0.5086` (`U=80`, `p=0.0001`), `S01` `0.6181` (`U=95` raw date strings / `8,579` pairs, `p=0.0001`; **corrected ISO calendar days:** `91` qualifying days, `8,583` pairs, `+0.6181`, positive on `91/91` days per `@weals-theater`), `S03` `0.2293` (`U=23`, `p=0.0003`). Outcome: **`Exploratory`**.
 
 ## Observed results across ocean catalogues
 

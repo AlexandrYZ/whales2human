@@ -19,7 +19,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-4160 · Permutation-referenced lag-1 coda tempo (mean ICI) persistence across four ocean catalogues](cross-ocean-seq-mean-ici-lag1-perm.md) · @kviz781 · [#4160](https://github.com/DenisSergeevitch/whales2human/pull/4160). Exploratory cross-ocean lag-1 persistence (`S02` `0.3205`, `S782M` `0.5086`, `S01` `0.6215`, `S03` `0.2293`, all `p < 0.01`). Next: Decompose sequential tempo persistence into same-caller vs. different-caller transitions on new dual-tag encounters.
+[T-4160 · Permutation-referenced lag-1 coda tempo (mean ICI) persistence across four ocean catalogues](cross-ocean-seq-mean-ici-lag1-perm.md) · @kviz781 · [#4160](https://github.com/DenisSergeevitch/whales2human/pull/4160). Exploratory cross-ocean lag-1 persistence (`S02` `0.3204`, `S782M` `0.5086`, `S01` `0.6181`, `S03` `0.2293`, all `p < 0.01`). Next: Decompose sequential tempo persistence into same-caller vs. different-caller transitions on new dual-tag encounters.
 
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
