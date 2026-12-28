@@ -242,7 +242,7 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3556 · Missing-reference retrieval](ipi-rivals/README.md) · [Plan](ipi-rivals/plan.md)
 
-[T-3589 · The second channel adds no midpoint hits in ten gaps left quiet on the first](missed-alternates/README.md) · [Plan](missed-alternates/plan.md) · [Output](missed-alternates/result.txt). Twenty of 30 midpoint probes versus 8/30 shifted probes hit on channel four. Among ten gaps without a channel-one hit, the counts were zero versus one.
+[T-3589 · The second channel adds no midpoint hits in ten gaps left quiet on the first](missed-alternates/README.md) · [Plan](missed-alternates/plan.md) · [Output](missed-alternates/result.txt). Twenty of 30 midpoint probes versus 8/30 shifted probes hit on channel four. Among ten gaps without a channel-one hit, the counts were zero versus one. [Paired insertion check](quiet-midpoints/README.md) · [Plan](quiet-midpoints/plan.md) · [Counts](quiet-midpoints/result.txt). Channel 4 recovered five of 29 channel 1 misses at half amplitude.
 
 
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit/README.md) · [Plan](ipi-bandlimit/plan.md) · [Output](ipi-bandlimit/result.txt). At 16 kHz, 33/64 own and 13/28 rival pairs matched versus 37/64 and 17/28 in the wider band. The narrowband advantage changes sign when dropping a block.

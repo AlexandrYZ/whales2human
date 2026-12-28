@@ -288,6 +288,8 @@
 
 2026-12-26 · @alitsvin · [#3536](https://github.com/DenisSergeevitch/whales2human/pull/3536) · No discovery changed. [T-3536](theories/failed/id-landmatch.md) tests rejection on previously linked tracks. Matched clicks enter both windows. No independent caller labels or progress change. [Separate lists](experiments/id-landcal.md) still share detections with their timing labels. [Later clicks](experiments/id-landforward.md) test persistence conditional on the original axes. [Competing delays](experiments/id-landexchange.md) persisted on shared marks. [Filtering](experiments/id-landfilter.md) and [reverse choice](experiments/id-landback.md) used the same selected targets. Updated 27 December 2026.
 
+2026-12-28 · @ormeilu · [#4360](https://github.com/DenisSergeevitch/whales2human/pull/4360) · No discovery changed. [T-3589 · Quiet midpoints](experiments/quiet-midpoints/README.md) measures how often two hydrophones miss the same added pulse on a reused day. It cannot establish a change of rhythm or a listener response.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3589](https://github.com/DenisSergeevitch/whales2human/pull/3589) · No discovery changed. [T-3589](experiments/missed-alternates/README.md) Recovery of 44/68 weak examples missed the 70% gate. Missing alternate clicks remain possible.
 
 2026-12-26 · @alitsvin · [#3618](https://github.com/DenisSergeevitch/whales2human/pull/3618) · No discovery changed. [T-3618](theories/current/id-raypath.md) checks delay geometry on shared BLE clicks. Echo flags and calibration are dependent, with no identified caller or progress change.
