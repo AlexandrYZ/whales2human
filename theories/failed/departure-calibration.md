@@ -1,12 +1,12 @@
 # T01 · A lower error without locating a single departure
 
-28 December 2026 · @ormeilu with OpenAI Codex · [Frozen plan](../../experiments/departure-calibration/plan.md) (3199e64097) · [Movement guide](../current/listener-summary.md)
+28 December 2026 · @ormeilu with OpenAI Codex · [Frozen plan](../../experiments/departure-calibration/plan.md) ([3199e64097](https://github.com/ormeilu/whales2human/commit/3199e640970cd734c145c6ab1ef987a3c4b8d562)) · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288) · [Movement guide](../current/listener-summary.md)
 
 Adding the tempo of a five-click opening to the wearer's motion improved the estimated **daily mean** risk in [#172's corrected table](within-tag-listener.md). It made the probabilities for individual openings worse. On the only date with departures every empirical forecast assigned zero risk to every opening. The apparent advantage over the training frequency came entirely on dates without departures.
 
 ## What was predictable at click five?
 
-Use the published non-wearer label. For a tag at most 10 m deep, predict whether pressure will indicate more than 30 m within 60 seconds. Of 475 openings, 144 overlap another call and 12 more are flagged as repeated views. The remaining 319 include 58 fast openings (first four gaps total under half a second) with no departures, and 261 slower ones with five positive rows. The outcomes and the two dives behind them were already known.
+Use the published non-wearer label. For a tag at most 10 m deep, predict whether pressure will indicate more than 30 m within 60 seconds. Of 475 openings, 144 overlap another call and 12 more are flagged as repeated views. The remaining 319 include 58 fast openings (first four gaps total under half a second) with no departures, and 261 slower ones with five positive rows. The outcomes and the two dives behind them were already known. We committed the plan locally before calculating the new scores. Both the scoring and the independent arithmetic check preceded the draft PR.
 
 Hold out a whole date. Q is the departure fraction on the remaining rows. H uses the fraction with similar earlier vertical speed, A also matches fast or slower tempo. Empty cells fall back to the less specific forecast. Give each date equal weight. Lower errors are better.
 
@@ -32,11 +32,13 @@ The last column compares each cell's mean forecast with its observed fraction, w
 
 ## Where the score came from
 
-On March 2 the five other dates supply 0 departures in 207 rows. On every other test date every outcome is zero. Thus for **any** model that issues zero when trained without events, the product of prediction and outcome vanishes on every row. Its Brier error equals the error of always predicting zero **plus the mean squared forecast**. Every reassignment within a date gives exactly the same score. In [#2786's local comparison](within-tag-listener.md#could-both-dives-be-compared-inside-recording-labels), additionally matching motion state, 79 rows share a cell with differing forecasts. Zero such cells also vary in outcome.
+On March 2 the five other dates supply 0 departures in 207 rows. On every other test date every outcome is zero. Thus for **empirical forecasts that issue zero when trained without events**, the product of prediction and outcome vanishes on every row. The Brier error then equals the error of always predicting zero **plus the mean squared forecast**. Every reassignment within a date gives exactly the same score. In [#2786's local comparison](within-tag-listener.md#could-both-dives-be-compared-inside-recording-labels), additionally matching motion state, 79 rows share a cell with differing forecasts. Zero such cells also vary in outcome.
 
 Adding tempo lowered the daily mean error by .000009886 but increased within-date forecast variance by .000041300. The covariance with outcome stayed zero. The net cost was .000031414, all on non-events. Refitting after each date deletion gave costs from zero (remove March 2) to .000042875 (remove March 19). No shrinkage of H toward zero can match A's **higher** loss on the full table. Even unscaled H wins.
 
-**After scoring**, we asked how much to shrink Q to reproduce A's apparent gain over Q. The square root of (A loss minus zero loss) divided by (Q loss minus zero loss), taking the ratio inside the root, is **0.881798**. Scaling Q by that factor matches A's score without assigning different probabilities to any two openings on the same day. This is a hindsight identity. The two half-shrinkage controls above were fixed in advance.
+### Matching the score by shrinking the training frequency
+
+**After scoring**, we asked how much to shrink Q to reproduce A's apparent gain over Q. Writing B for the date-averaged Brier error, the factor is `sqrt((B(A) − B(0)) / (B(Q) − B(0)))` = **0.881798**. Scaling Q by that factor matches A's score without assigning different probabilities to any two openings on the same day. This is a hindsight identity. The two half-shrinkage controls above were fixed in advance.
 
 ## Can a nonzero forecast break the tie?
 
@@ -53,7 +55,7 @@ The forecast fails its planned comparisons. Whether a whale responds remains inc
 
 ## Replay
 
-The only input is @Introvert7x's corrected #172 derived table, hash checked against the [plan](../../experiments/departure-calibration/plan.md). Original recordings and annotation by Shane Gero and the Dominica Sperm Whale Project, curated with Sharma et al. ([S01](../../SOURCES.md#s01-dominica-dialogues), 2024), pressure from Jacobs et al. ([S06](../../SOURCES.md#s06-depth-and-posture), 2024 v2, CC BY 4.0). No original data redistributed or re-extracted. Python 3.10+ standard library, from the root.
+The only input is @Introvert7x's corrected #172 derived table, hash checked against the [plan](../../experiments/departure-calibration/plan.md). Original recordings and annotation by Shane Gero and the Dominica Sperm Whale Project, curated with Sharma et al. ([S01](../../SOURCES.md#s01-dominica-dialogues), 2024, separate table terms unclear), pressure from Jacobs et al. ([S06](../../SOURCES.md#s06-depth-and-posture), 2024 v2, CC BY 4.0). No original data redistributed or re-extracted. Python 3.10+ standard library, from the root.
 
 ```sh
 python3 -I experiments/departure-calibration/score.py

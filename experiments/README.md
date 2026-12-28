@@ -7640,6 +7640,17 @@ python3 -m venv .venv
 
 We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
 
+## T01 departure calibration
+
+[Plan](departure-calibration/plan.md) · [Results](../theories/failed/departure-calibration.md) · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288). Use the corrected #172 table in this checkout, Python 3.10+ and the standard library.
+
+```sh
+python3 -I experiments/departure-calibration/score.py
+python3 -I experiments/departure-calibration/check.py
+```
+
+Expect 319 openings, Brier .007628587 with motion and .007660001 adding tempo, and agreement on 36 date folds.
+
 ## T01 local support within recording labels
 
 [Plan](t01-local-support/plan.md) · [Result](../theories/failed/within-tag-listener.md#could-both-dives-be-compared-inside-recording-labels) · [PR #2786](https://github.com/DenisSergeevitch/whales2human/pull/2786). Run from the repository root with Python 3.10+ and the checked-in manifest.
