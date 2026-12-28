@@ -5,6 +5,12 @@
 That is the strongest support from the [T-3834 list](../two-ends/README.md),
 which needs no match between tables. It includes the linked pairs below.
 
+As [@YevgeniyMovsesov pointed out](https://github.com/DenisSergeevitch/whales2human/pull/4491#pullrequestreview-6533646600),
+**5 November 2019** contributes most to that estimate. Its five pairs
+average +2.59, four from AMAR384. Omitting them as well gives **+0.26
+(+0.10 to +0.50)** on 45 pairs across 13 dates, using the same
+[date resampling](score.py).
+
 On the three corrected seasons of [T-2158](../../discoveries/opposite-ways.md),
 13 pairs on seven dates could be linked to both track ends and passed
 the new rule. Their score was +1.46 (+0.22 to +2.44). Eight came from
