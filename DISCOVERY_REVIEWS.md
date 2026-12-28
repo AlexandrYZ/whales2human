@@ -86,6 +86,8 @@
 
 2026-12-27 - @TeaOwl - [#3644](https://github.com/DenisSergeevitch/whales2human/pull/3644) - No discovery changed. [T-2821 split audit](experiments/descent-splits/README.md) corrects the ceiling on an open theory. Progress unchanged.
 
+2026-12-27 · @eugeneasib · [#3854](https://github.com/DenisSergeevitch/whales2human/pull/3854) · No discovery changed. T-3854 · [Missing neighbours on paired tags](theories/current/missing-neighbour.md) · Matching both endpoints and hidden rows first selects unusually well documented calls. Shared losses remain unobservable. No progress check changed. Review update. The 642 single deletions cover 322 known links. Selection fixes the outcome. Two one-click S01 rows explain the extra order flags. Requiring three clicks removes them. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3854#issuecomment-8121855913).
+
 2026-12-27 | @TeaOwl | [#3640](https://github.com/DenisSergeevitch/whales2human/pull/3640) | No discovery changed. The common-clock check cannot distinguish the makers on 090.
 
 2026-12-27 | @TeaOwl | [#3638](https://github.com/DenisSergeevitch/whales2human/pull/3638) | No discovery changed. Neither T-3279 hit has a same-listener match.

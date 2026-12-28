@@ -67,6 +67,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3573 · Removing center samples leaves much of a planted spectral prediction](coda-background.md). Measure the same event on independent receivers with a verified direct arrival.
 
+[T-3854 · Missing neighbours on paired tags](missing-neighbour.md) · Both rules caught 642/642 single deletions on one S19A recorder, rejected 0/738 intact pairs and missed all 642 shared losses. Equal-date gain was zero. Select windows independently of the middle row and check continuous audio. @eugeneasib · [#3854](https://github.com/DenisSergeevitch/whales2human/pull/3854) Review update. The 642 single deletions cover 322 known links. Selection fixes the outcome. Two one-click S01 rows explain the extra order flags. Requiring three clicks removes them. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3854#issuecomment-8121855913).
+
 [T-3571 · Removing shared audio changes the pooled sign of a two-back count forecast](older-coda.md). Check click sound against background while holding timing fixed.
 
 [T-3570 · The spectral prefix beats pace across oceans but loses to a simple repeat rule](spectrum-export.md). Freeze both rules on fresh recordings and verify when each label becomes available.
