@@ -10,10 +10,10 @@ from score import close, ratios, score, tally
 from wide import library, shared
 
 
-def compare(rows, filtered):
-    tags = {i: [] for i in range(40)}
+def compare(rows, filtered, per_day=4):
+    tags = {i: [] for i in range(10*per_day)}
     for block, t, d, role in rows:
-        tags[int(block)].append(dict(s=t, d=d, spk='O' if role else 'W', date=int(block)//4))
+        tags[int(block)].append(dict(s=t, d=d, spk='O' if role else 'W', date=int(block)//per_day))
     if filtered:
         tags = {k: near(r) for k, r in tags.items()}
         rows = rows[~close(rows)]
@@ -22,7 +22,7 @@ def compare(rows, filtered):
     orig = np.array([[[sum(obs[i][d]) for d in 'WN'],
                       [obs[i][d][0] for d in 'WN'],
                       [exp[i][d][0] for d in 'WN']] for i in range(10)])
-    ours = score(rows, np.arange(40)//4, 10, np.random.default_rng(979), 1000)
+    ours = score(rows, np.arange(10*per_day)//per_day, 10, np.random.default_rng(979), 1000)
     assert np.array_equal(ours[:, :2], orig[:, :2])
     keep = (orig[:, 0] >= 10).all(axis=1)
     print('cut', filtered, 'rows', len(rows), 'identical pairs and turns, 1000 shuffles')

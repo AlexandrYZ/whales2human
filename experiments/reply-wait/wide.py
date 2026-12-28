@@ -12,13 +12,13 @@ from score import bounds, close, order, ratios, score, verdict
 TARGET = np.array([421/2193, 144/291.8, 144/287.261, 130/192.237, 133/189.345])
 
 
-def shared(lib, rng):
+def shared(lib, rng, blocks=200):
     spacing, durations, choices = lib
     # One clock per block. Neither whale sees the other's participation.
-    slots = rng.integers(len(spacing), size=(200, 32))
+    slots = rng.integers(len(spacing), size=(blocks, 32))
     clock = np.cumsum(spacing[slots], axis=1) - spacing[slots]
-    clock += rng.uniform(0, 10, (200, 1))
-    shape = (2, 200, 32)
+    clock += rng.uniform(0, 10, (blocks, 1))
+    shape = (2, blocks, 32)
     time = clock + rng.uniform(-.8, .8, shape)
     dur = durations[rng.integers(choices[slots], size=shape)]
     take = np.where(rng.random(shape) < .4)
@@ -58,14 +58,16 @@ def joint(x):
           % (*bounds(change), obs, (change >= obs).sum(), len(x)))
 
 
-def run(tags, margin, seed):
+def simulate(tags, margin, seed, per_day=4, panels=200):
+    assert panels % 5 == 0
+    ndays = [[], []]
     lib = library(tags, margin)
     gen, shuf, boot = map(np.random.default_rng, seed.spawn(3))
-    day = np.arange(200)//4
+    day = np.arange(50*per_day)//per_day
     near, before, after = [], [], []
     n = violations = 0
-    for _ in range(40):
-        x = shared(lib, gen)
+    for _ in range(panels//5):
+        x = shared(lib, gen, len(day))
         violations += overlaps(x)
         n += len(x)
         cut = close(x)
@@ -79,7 +81,13 @@ def run(tags, margin, seed):
                 others = np.bincount(panel, weights=x[eligible, 3], minlength=5)
                 near.extend(hits / others)
             for table in np.split(counts, 5):
+                ndays[int(target is after)].append((table[:, 0] >= 10).all(axis=1).sum())
                 target.append(verdict(table, boot))
+    return near, before, after, n, violations, ndays
+
+
+def run(tags, margin, seed):
+    near, before, after, n, violations, _ = simulate(tags, margin, seed)
     print('starts before own previous end %d/%d' % (violations, n))
     if margin >= 1.6:
         assert not violations

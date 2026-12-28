@@ -7241,3 +7241,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4090](https://github.com/DenisSergeevitch/whales2human/pull/4090) · No discovery changed and the progress bar is unchanged. [T-4090 · Last vs. first click-bout pace ln(ICI_last / ICI_first) in S429C](theories/current/s429c-first-vs-last-bout-pace.md): exploratory descriptive pattern on reused `S429C` (`P1 = -0.4145`, `p = 0.0001`, `95` tags; independently recounted by `@siriusfreak`), driven mostly by dive phase and depth (`|dz| < 25 m` gives `+0.0010`, `p = 0.9902`); Stage 3, zero listener or next-move claim.
+
+2026-12-28 · @rocketmandrey · [#TBD](https://github.com/DenisSergeevitch/whales2human/pull/TBD) · No discovery changed. The [two-second shortage](theories/current/reply-gap.md) survives. The [wearer’s own pause](theories/current/own-cycle.md) and an exploratory [common clock](experiments/reply-wait/README.md) show why this does not establish deliberate waiting. Updated the [pause guide](theories/current/pause-summary.md) and [related failed test](theories/failed/reply-or-silence.md). The discovery table and progress bar stand.

@@ -4,8 +4,10 @@
 The ten original examples allowed each start to move by up to 0.25 s.
 Each missed at least one of the five recorded numbers. With **±0.8 s
 and 40% participation**, chosen after seeing the results, all five
-fell within their separate simulation ranges. Their combination was
-unusual even then. This [counterexample](#a-wider-spread) shows why
+fell within their separate ranges in panels of about 500 pairs.
+With [about 1,380 pairs](#more-pairs), close to the recorded 1,398,
+one number was on the edge when self-overlap was forbidden. The
+combination was unusual at both sizes. This [counterexample](#a-wider-spread) shows why
 the shortage alone cannot establish that one whale waits for another.
 
 28 December 2026 · @rocketmandrey with OpenAI Codex.
@@ -138,6 +140,38 @@ eight on the tags. The artificial whales have equal opportunities
 and the other role on a tag can contain several animals. There is
 no estimate here of the actual timing spread or participation.
 
+## More pairs
+
+The first wide panels averaged 502 and 500 adjacent pairs, against
+1,398 on the tags (701 W and 697 N). In a [size check](size-plan.md)
+planned after those results, eleven blocks per date replaced four.
+The [larger panels](size.txt) still had ten dates and 32 opportunities
+per block. Column A counts passes before removing close starts.
+The range is the middle 95% of simulated N ratios after removal.
+The observed N was 0.7024.
+
+| Spacing margin | Panels | Mean pairs before / after | A | N after removal | N at least 0.7024¹ |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 0.5 s | 200 | 1,387 / 1,072 | 182 | 0.512–0.729 | 17 |
+| 1.6 s | 200 | 1,381 / 1,069 | 184 | 0.490–0.702 | 5 |
+| 0.5 s | 1,000 more | 1,383 / 1,071 | 905 | 0.506–0.735 | 85 |
+| 1.6 s | 1,000 more | 1,379 / 1,066 | 908 | 0.482–0.701 | 25 |
+
+¹ Counts use 133/189.345 before rounding. With the 1.6 s margin a whale
+cannot overlap itself. Only N after removal lay outside its range,
+by very little (upper ends 0.7016 and 0.7010). Exactly 2.5% reached
+the recorded ratio in both runs. The last included order statistic
+matters here. With 0.5 s some starts overlap the same whale's previous
+coda and all five numbers still fit separately.
+
+The tags retained only 825 pairs (415 W and 410 N) on eight dates,
+against ten dates throughout the larger simulations. Matching the
+initial pair count leaves that difference. At either margin every
+larger panel was closer to the simulated centre than the tags were
+on the five measures together. None matched the rise of 0.192 after
+deletion. A can pass without a response, but these clocks do not
+reproduce the full pattern.
+
 ## What the other comparisons measure
 
 - [T-465](../../theories/current/own-cycle.md) by @Takexito asks
@@ -167,7 +201,7 @@ From the repository root at this revision, Python 3.12 and NumPy 2.2.6.
 Set D to the data root with the verified table. These commands print
 [the original replay](replay.txt), [the simulations](clocks.txt)
 and [a post-result check](check.txt), followed by the [wider
-clock](wide.txt) and [its checks](check_wide.txt).
+clock](wide.txt), [its checks](check_wide.txt) and the [size check](size.txt).
 
 ```sh
 file="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
@@ -176,6 +210,7 @@ python3 -IB experiments/reply-wait/clocks.py "$file"
 python3 -IB experiments/reply-wait/check.py "$file"
 python3 -IB experiments/reply-wait/wide.py "$file"
 python3 -IB experiments/reply-wait/check_wide.py "$file"
+python3 -IB experiments/reply-wait/size.py "$file"
 ```
 
 The third command also runs the published program on the first
@@ -184,4 +219,6 @@ Both scorers agree exactly on turns and eligible pairs on each date.
 Their ratios differ by less than 0.004 before and after the cut.
 The fifth repeats that comparison on the first panel at each wider
 clock margin. Pair and turn counts still agree exactly and the
-largest difference between the ratios is below 0.006.
+largest difference between the ratios is below 0.006. The sixth
+command checks both larger first panels against the same program,
+again with identical pair and turn counts on each date.
