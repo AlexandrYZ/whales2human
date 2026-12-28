@@ -1,8 +1,8 @@
 # Which way does the lag between sperm whales and climate run in Posdaljian and others 2024 (doi 10.1371/journal.pone.0285068)? See plan.md
 #   Rscript lag.R IN pairs      question 1: the cells of their Table S3 with the climate later, earlier, and by the calendar
 #   Rscript lag.R IN points     question 1: the points of a panel of their Figure S10 among the pairs
-#   Rscript lag.R IN right      question 2: all cells with the climate before the whales, by the calendar. Writes table-s3-by-calendar.csv
-#   Rscript lag.R IN years      question 3: the PDO of other years. Writes other-years.csv
+#   Rscript lag.R IN right      question 2: all cells with the climate before the whales, by the calendar. Writes table-s3-climate-first.csv
+#   Rscript lag.R IN years      question 3: the PDO of other years. Planned were the same month and eight months before. Writes other-years.csv
 #   Rscript lag.R IN ways       not planned: the PDO and all sperm whales with other ways to treat the months and the seasons
 #   Rscript lag.R IN groups     not planned: hours with Social Groups at each site of the Gulf of Alaska, by year
 #   Rscript lag.R IN picture    writes lag.svg
@@ -25,7 +25,7 @@ climate <- list(
   ONI = setNames(as.numeric(stats::filter(nino$ANOM, rep(1 / 3, 3))), month(nino$YR, nino$MON)), # as in the package rsoi
   NPGO = setNames(npgo[[3]], month(npgo[[1]], npgo[[2]]))
 )
-climate$PDO[climate$PDO < -99] <- NA
+climate$PDO[climate$PDO < -9] <- NA # -9.90 stands for a missing month
 
 hours <- subset(read.csv(at("AllSites_HourlyBinaryData.csv")), Julian < 366) # their numbers come out without 31 December 2012
 hours$month <- format(as.Date(sub(" .*", "", hours$tbin), "%m/%d/%Y"), "%Y-%m")
@@ -74,8 +74,8 @@ if (a[2] == "right") {
   as_paper <- each(g, "later"); right <- each(g, "calendar")
   d <- read.csv("printed.csv")
   key <- function(x) paste(x$place, x$class, x$index, x$lag)
-  out <- cbind(g, printed_r = d$r[match(key(g), key(d))], later_r = round(as_paper$r, 3), later_p = signif(as_paper$p, 2), before_r = round(right$r, 3), before_p = signif(right$p, 2), months = right$n)
-  write.csv(out, "table-s3-by-calendar.csv", row.names = FALSE, na = "")
+  out <- cbind(g, printed_r = d$r[match(key(g), key(d))], climate_after_r = round(as_paper$r, 3), climate_after_p = signif(as_paper$p, 2), climate_after_months = as_paper$n, climate_before_r = round(right$r, 3), climate_before_p = signif(right$p, 2), climate_before_months = right$n)
+  write.csv(out, "table-s3-climate-first.csv", row.names = FALSE, na = "")
   l <- out$lag > 0; was <- l & !is.na(out$printed_r); now <- l & right$p < 0.05
   cat("cells with a lag:", sum(l), ". Printed as significant:", sum(was), ". With the climate before the whales p < 0.05 in", sum(now), ", of the printed ones in", sum(was & now), ", of these with the printed sign", sum(was & now & sign(right$r) == sign(out$printed_r)), "\n")
   cat("largest r among the printed with a lag:", max(abs(out$printed_r[was])), ", of the same cells with the climate before:", round(max(abs(right$r[was])), 2), ", mean of their size", round(mean(abs(out$printed_r[was])), 2), "and", round(mean(abs(right$r[was])), 2), "\n\n")
@@ -85,13 +85,13 @@ if (a[2] == "right") {
 }
 if (a[2] == "years") {
   out <- NULL
-  for (place in names(whales)) for (lag in c(0, 8)) {
+  for (place in names(whales)) for (lag in c(0, 8:12)) { # planned were 0 and 8
     y <- whales[[place]][, "Inclusive"]
     r <- sapply(setNames(nm = -70:10), function(s) cor(climate$PDO[later(names(y), 12 * s - lag)], y))
     r <- r[!is.na(r)]
     out <- rbind(out, data.frame(place, months_before = lag, years_moved = as.integer(names(r)), r = round(r, 4)))
     other <- r[abs(as.integer(names(r))) >= 2]
-    cat(sprintf("%-8s PDO %s: r %.2f. Of %d other years %d are as far from zero (%.0f%%), %d as far below it\n", place, if (lag) "eight months before" else "of the same month  ", r[["0"]], length(other), sum(abs(other) >= abs(r[["0"]])), 100 * mean(abs(other) >= abs(r[["0"]])), sum(other <= r[["0"]])))
+    cat(sprintf("%-8s PDO %s: r %.2f. Of %d other years %d are as far from zero (%.0f%%), %d as far below it\n", place, if (lag) sprintf("%2d months before", lag) else "of the same month", r[["0"]], length(other), sum(abs(other) >= abs(r[["0"]])), 100 * mean(abs(other) >= abs(r[["0"]])), sum(other <= r[["0"]])))
   }
   write.csv(out, "other-years.csv", row.names = FALSE)
 }
@@ -150,7 +150,7 @@ if (a[2] == "picture") {
       sprintf('<text x="%.1f" y="%.1f" class="n" text-anchor="middle">PDO index</text>', at + W / 2, 62 + H + 34))
   }
   A <- pairs("GOA", "Inclusive", "PDO", 8, "later"); B <- pairs("GOA", "Inclusive", "PDO", 8, "calendar")
-  head <- 'Sperm whales in the Gulf of Alaska and the PDO: as printed the climate comes 8 to 26 months after the whales, r -0.55. With the climate eight months before the whales r is -0.18'
+  head <- 'Sperm whales in the Gulf of Alaska and the PDO: as published the climate comes 8 to 26 months after the whales, r -0.55. With the climate eight months before the whales r is -0.18'
   writeLines(c(sprintf('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 340" font-family="Helvetica, Arial, sans-serif" role="img"><title>%s</title><style>.t{font-size:14px;font-weight:600;fill:#1f2933}.n{font-size:12px;fill:#52606d}.g{stroke:#d9e2ec}</style><rect width="930" height="340" fill="#fff"/>', head),
-    panel(A, 46, "As printed: r = \u22120.55", "The climate comes 8 to 26 months after the whales", "#c2410c"), panel(B, 510, "The climate 8 months before the whales: r = \u22120.18", "Each point is a month: hours with sperm whales, seasons taken out", "#1f5fa8"), "</svg>"), "lag.svg", useBytes = TRUE)
+    panel(A, 46, "As published: r = \u22120.55", "The climate comes 8 to 26 months after the whales", "#c2410c"), panel(B, 510, "The climate 8 months before the whales: r = \u22120.18", "Each point is a month: share of the hours with sperm whales", "#1f5fa8"), "</svg>"), "lag.svg", useBytes = TRUE)
 }

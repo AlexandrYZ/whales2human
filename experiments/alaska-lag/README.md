@@ -1,63 +1,86 @@
-# Sperm whales of the Gulf of Alaska and the climate: a published lag runs the other way
+# Sperm whales and climate in the Gulf of Alaska: a published lag has the order of time reversed
 
 28 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A correction to one table of a paper, no new finding about whales. The [plan](plan.md) was public before the count.
 
-[Posdaljian and others 2024](https://doi.org/10.1371/journal.pone.0285068) heard sperm whales at seven places in the Gulf of Alaska and the Bering Sea, 2010 to 2019. Their main finding is that females live there, and nothing on this page touches it. They also laid the monthly presence beside three climate indices, and report a lag: eight months after a high Pacific Decadal Oscillation (PDO) there are fewer whales, in 9 of 12 models. The authors gave their hourly data to everybody, so this table can be worked out again:
+[Posdaljian and others 2024](https://doi.org/10.1371/journal.pone.0285068) recorded sperm whales at seven places in the Gulf of Alaska, the Bering Sea and the Aleutian Islands, 2010 to 2019. They report that detections go down with the Pacific Decadal Oscillation (PDO, an index of the surface temperature of the North Pacific) at a lag of eight months. They do not say which of the two was shifted. Their hourly table is open, so we could work the numbers out again:
 
-1. **The climate was taken from later months than the whales, not from earlier ones.** The paper prints 62 relations with a lag. 60 of them come out if the whales of a month stand beside the climate 8 to 12 rows further down the table, and one if the climate comes first
-2. **With the climate before the whales most of these relations are gone.** 9 of the 62 keep a p below 0.05, one of these with the other sign. On average they shrink from 0.37 to 0.14. 16 cells that the paper does not print get below 0.05 instead
-3. **The relation within the same month stands.** It has no lag: fewer whales while the PDO is high
+1. **The PDO of these numbers comes after the whales, not before them.** The whales of July 2011, for example, stand beside the PDO of June 2012. In this order we get 60 of the 62 published results with a lag. With the climate before the whales we get one
+2. **With the climate first, most of these relations are gone.** For the Gulf r changes from −0.55 to −0.18
+3. **What stands:** in the same month there are fewer detections while the PDO is high. And the evidence that females and their young use these waters, which has nothing to do with the climate lag
 
-![Two pictures of the Gulf of Alaska. As printed, with the climate 8 to 26 months after the whales, r is −0.55. With the climate eight months before the whales it is −0.18](lag.svg)
+![Two pictures of the Gulf of Alaska. As published, with the PDO 8 to 26 months after the whales, r is −0.55. With the PDO eight months before the whales it is −0.18](lag.svg)
 
 ## What to cite
 
-| PDO and all sperm whales, r | Same month | Lags of 8 to 12 as the paper took them | PDO 8 to 12 months before the whales |
+| r of the PDO and all sperm whale detections, in brackets the months | Same month | "Eight-month lag" as published | PDO eight months before the whales |
 | --- | ---: | ---: | ---: |
-| Site CB | −0.33 | −0.33 to −0.01 | −0.20 to −0.32 |
-| Gulf of Alaska | −0.34 | −0.55 to −0.26 | −0.18 to −0.07 |
-| All sites | −0.46 | −0.57 to −0.42 | −0.31 to −0.18 |
+| Continental Slope (CB) | −0.33 (60) | −0.33 (52) | −0.22 (60) |
+| Gulf of Alaska | −0.34 (61) | −0.55 (53) | −0.18 (61) |
+| All seven places | −0.46 (75) | −0.55 (67) | −0.31 (75) |
 
-[table-s3-by-calendar.csv](table-s3-by-calendar.csv) has all 216 cells of the paper's Table S3, for each place, class of whales, index and lag: as printed, as we get them with the climate later, and with the climate before the whales. For five sentences of the paper this means:
+*For example:* "Sperm whales were detected less in months with a high PDO (Gulf of Alaska, r = −0.34, Posdaljian et al. 2024). The published lag of eight months has the order of time reversed. With the PDO eight months before the whales r is −0.18 (whales2human, pull request NNNN, commit …)."
 
-- **"The PDO index with an eight-month lag was significant for all models except […]"** The PDO of these numbers comes 8 to 26 months after the whales. With the PDO eight months before them it is 2 models of 12, not 9
-- **"[…] implying that the effects of the PDO on sperm whale presence span larger time scales."** The printed lags cannot carry this. The table above has what is left
-- **"[…] opposite to what was seen in the southeast GOA, higher monthly sperm whale presence was associated with La Niña conditions."** For the Gulf this rests on four cells of the El Niño index (ONI) with lags of 9 and 10. With ONI first these are between −0.12 and 0.07. For all sites together ONI first gives more such cells than printed, 11 of 20 and not 6, but there the sites come and go with the years. So the contrast with the earlier study is open
-- **"There was no significant correlation between Mid-Size presence and the NPGO index or ONI, implying that juvenile male sperm whales are less linked to ENSO conditions […]."** With ONI first the Mid-Size whales of all sites together have the strongest of these relations, −0.27 to −0.45 from 9 to 12 months after. We have not tested whether it is more than chance
-- **"[…] complete absence of Social Groups in the GOA"** in the heatwave of 2014 to 2016. This has nothing to do with the lag. In the authors' own table Social Groups, their class for females and young, were heard at the seamounts PT and QN in 215 hours of 2014 and 2015, on 5 June 2015 in 207 of the 288 pieces of five minutes. At site CB there are none in 2014 ([groups.txt](groups.txt))
+**How easily does another slow curve fit as well?** Both series change slowly. Two slow series often go together for some years by accident, and the usual p does not know that. So we gave the whales the PDO of other years, and counted how many of them have an r at least as far from zero:
+
+| Other years that fit as well | Same month | Eight months before | Ten months before, not planned |
+| --- | ---: | ---: | ---: |
+| Continental Slope (CB) | 2 of 63 | 9 of 63 | 4 of 63 |
+| Gulf of Alaska | 8 of 63 | 25 of 63 | 39 of 63 |
+| All seven places | 3 of 62 | 10 of 62 | 14 of 62 |
+
+By the rule that we had set before, at most 5% speaks for the PDO, 20% or more does not, and between them it is open. In the same month CB and all places together meet the 5%, the second just so: in a first, less exact count it was 4. A lag of about ten months at CB (r = −0.32) is open. The other years overlap one another, so these shares are no probabilities.
+
+## The whole table, climate first
+
+[table-s3-climate-first.csv](table-s3-climate-first.csv) has the 216 cells of the paper's Table S3:
+
+| Column | |
+| --- | --- |
+| `place` | **CB:** Continental Slope, 2011 to 2019 with gaps. **GOA:** the Gulf of Alaska, CB with Pratt Seamount (PT, 2012 to 2014), Quinn Seamount (QN, 2013 to 2017), Abyssal Deep (AB, 2017) and Kodiak Island (KOA, 2019). **All-Site:** these with Kiska (KS, 2010) and Buldir (BD, 2010 to 2012) in the Aleutian Islands. The years are those of the hourly table |
+| `class` | As the authors tell them by their clicks. Inclusive: all sperm whale detections. Social Groups: presumably females and young. Mid-Size: large females or young males. Adult Males |
+| `index` | PDO, ONI (Oceanic Niño Index, for El Niño), NPGO (North Pacific Gyre Oscillation) |
+| `lag` | 0 is the same month. 8 to 12: months of the calendar where the climate comes first, rows of the paper's list of months where it comes after |
+| `printed_r` | As published. Empty: no significant result was reported. For Adult Males of the Gulf with ONI the paper prints r squared, 0.08196 and 0.0796, and we took the root with a minus |
+| `climate_after_r`, `_p`, `_months` | In the order of the paper, by our count, with the number of months |
+| `climate_before_r`, `_p`, `_months` | **With the climate before the whales. For a lag use these** |
+
+With the climate first 9 of the 62 published results with a lag still have a p below 0.05, one of them with the other sign. 16 other results fall below 0.05 instead. The mean size of the 62 correlations goes from 0.37 to 0.14. This p takes each month as independent, and nothing is allowed for the many tests, so these 25 are not 25 established relations.
+
+## Five sentences of the paper
+
+- **"The PDO index with an eight-month lag was significant for all models except […]"** In Table S3 it is significant in 9 of 12 models. With the PDO eight months before the whales it is in 2
+- **"[…] implying that the effects of the PDO on sperm whale presence span larger time scales […]"** The published lags cannot show this
+- **"[…] opposite to what was seen in the southeast GOA, higher monthly sperm whale presence was associated with La Niña conditions, or a negative ONI (S10 Fig)."** An earlier study there had found more whales up to a year after El Niño. For the Gulf Table S3 has four results with ONI, at lags of 9 and 10. With ONI first their r is between −0.12 and 0.06. For all seven places together 11 of 20 results with ONI first have a p below 0.05, more than the 6 published, but not all places recorded in the same years. So we cannot say whether the two studies disagree
+- **"There was no significant correlation between Mid-Size presence and the NPGO index or ONI, implying that juvenile male sperm whales are less linked to ENSO conditions and the NPGO […]"** Table S3 has one with NPGO for all places, 0.27. With ONI first, Mid-Size at all places has the largest r of all results with a lag, −0.45 at twelve months. At CB alone it is −0.14. We have not checked these against other years
+- **"[…] complete absence of Social Groups in the GOA"** in the heatwave of 2014 to 2016. This is not about the lag. At CB the hourly table has none in 2014 and four hours in 2015. But it has them at Pratt Seamount in 80 of 5,090 hours of 2014, and at Quinn Seamount in 40 of 5,238 hours of 2014 and 95 of 5,514 hours of 2015. In 2016 nothing was recorded in the Gulf ([groups.txt](groups.txt))
+
+The seasons, the comparison of years and the maps of the paper do not use the climate, and we have not looked at them.
 
 ## See it in a minute
 
-In [Figure S7](https://doi.org/10.1371/journal.pone.0285068.s007) the PDO begins with six values from −1.86 to −1.34, July 2011 to January 2012. In the PDO panels of [Figure S10](https://doi.org/10.1371/journal.pone.0285068.s010), "eight-month lag", no point stands there. The first eight values of the climate were dropped, so the whales of July 2011 stand beside the PDO of June 2012. If the climate came first, the last eight would be missing.
+In [Figure S7](https://doi.org/10.1371/journal.pone.0285068.s007) the PDO begins with six values from −1.86 to −1.34, July 2011 to January 2012. In the PDO panels of [Figure S10](https://doi.org/10.1371/journal.pone.0285068.s010), "eight-month lag", no point has any of these values. So the first eight values of the PDO are missing there. If the climate came first, the last eight would be.
 
 ## How we know
 
-- **The nine cells without a lag come out,** r and p to the last printed digit. This fixed the method before we looked at a lag. The paper's presence is the number of hours with whales over the hours recorded, without 31 December 2012. The seasons were taken out of its logarithm (0.001 added), with `stl` in R. Seven to ten months with recordings, by place, are missing in the figures and were lost after that step. We took the indices as they stood between 2022 and 2024, and they agree with the bars of Figures S6 to S8
-- **With the climate later the 62 cells with a lag come out too.** By the rule of the plan, r within 0.02, it is 60 of 62. With the climate earlier it is 1, by months of the calendar 2 ([pairs.txt](pairs.txt)). And 59 have r and p to the last printed digit. Two more do if the seasons are left in, and the last has p = 0.0016 in Table S3 and 0.016 in Figure S9, as we get it. No cell gets a p below 0.05 that the paper does not print
-- **The points say the same.** We read the 53 points of the panel "Inclusive, PDO" of Figure S10 off the picture. All 53 lie on a pair with the climate later, each on one of its own, and 5 on a pair with the climate earlier ([points.txt](points.txt))
-- **A second agent** that had not seen our program rebuilt the table with one of its own and tried to save the paper: other orders of the rows, other calendars. It came to the same answer. The exact way to count the recorded hours is its find
-- **Rows are not months.** The recordings have gaps, and the rows were counted as if there were none. Eight rows are eight months in 16 of the 53 pairs, in the others 10 to 26
-- **Other ways to treat the lost months and the seasons** do not change it. The PDO of the same month gives −0.30 to −0.47, the PDO eight months before gives less in each case ([ways.txt](ways.txt))
+- **Without a lag we get all nine published correlations,** r and p to the last digit. By them we chose how to count ([lag.R](lag.R)): hours with whales over hours recorded, by month, and the seasons taken out of the logarithm with the function `stl` of R
+- **With the climate after the whales** r is within 0.02 of the published one in 60 of 62 cells. In 59 r and p agree to the last digit. The two results given as r squared agree, with their p, if the seasons are left in. And one has p = 0.0016 in Table S3 and 0.016 in Figure S9, as we do ([pairs.txt](pairs.txt))
+- **With the climate before the whales** 1 of the 62 is within 0.02 if we count by rows of the list, and 2 by months of the calendar
+- **The points of a figure agree.** We read the 53 points of the panel "Inclusive, PDO" of Figure S10 off the picture. Each lies on a pair of a month of whales and a later PDO. With an earlier PDO 5 do ([points.txt](points.txt))
+- **The lag is not always eight months.** The recorders had pauses, and the list of months closes them up. So eight rows further down is eight months in 16 of the 53 pairs, and 10 to 26 months in the others
+- **A second AI agent,** GPT-6.3 Astra, wrote a program of its own without seeing ours, tried other orders of the dates, and came to the same one. It also found the better way to count the recorded hours, and we counted everything again with it. The [plan](plan.md#outcome-28-december-1947-to-2010-utc) says what changed
+- **It does not hang on our choices.** The figures of the paper lack seven to ten months that have recordings. With these months, or with the seasons taken out in another way or left in, the relation of the same month stays between −0.30 and −0.47, and that of eight months before is always weaker ([ways.txt](ways.txt))
 
-**Is the relation within the month more than chance?** Both series move slowly, and the plain p takes each month for itself. So we gave the whales the PDO of other years. By the rule in the plan at most 5% as good speaks for the PDO, 20% or more does not ([years.txt](years.txt)):
+We know of what the numbers are made, not how it came about. The authors' program for this step is not public.
 
-| Other years that do as well | PDO of the same month | PDO eight months before |
-| --- | ---: | ---: |
-| Site CB | 2 of 64, speaks for it | 9 of 63, open |
-| Gulf of Alaska | 8 of 64, open | 25 of 63, does not |
-| All sites | 3 of 63, at the border \* | 10 of 62, open |
+## If you work out a lag yourself
 
-\* 5%. In our first count, with the recorded hours counted less exactly, it was 4 of 63, and open.
-
-## For your own lag
-
-- **Print the first pairs with both dates.** In R `lag(x, 8)` of a time series moves it back in time, so each month gets the value of eight months later. `lag()` of the package dplyr does the opposite. Which one the authors used we do not know
-- **Join by the date, not by the row,** or gaps in the recording stretch the lag
-- **Do not trust a plain p for two slow series.** Here a climate that came after the whales, and so cannot be a cause, reached p = 0.00002
+- **Print the first pairs with both dates.** In R `stats::lag(x, 8)` moves the dates of a monthly series back, so each month gets the value of eight months later. `dplyr::lag(x, 8)` gives the value of eight rows earlier
+- **Join by the date, not by the row.** Pauses of a recorder stretch a lag that is counted in rows
+- **Do not trust the usual p for two slow series.** Here a climate that came after the whales, and so cannot be the cause, had p = 0.00002
 
 ## Cite
 
-The data: Posdaljian and others (2024), [10.5061/dryad.4tmpg4fg2](https://doi.org/10.5061/dryad.4tmpg4fg2), CC0. The paper is CC BY 4.0. The indices: PDO of [NOAA PSL](https://psl.noaa.gov/data/correlation/pdo.data), ONI from the [sea surface temperatures of NOAA CPC](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/detrend.nino34.ascii.txt), NPGO of [E. Di Lorenzo](https://www.o3d.org/npgo/). For the table by the calendar this page at the commit that you used. It is ours and not the authors': they have not been told yet, a letter is written. If you find a mistake, please open an issue or write to @lemonleks here.
+*The data:* Posdaljian and others (2024), [10.5061/dryad.4tmpg4fg2](https://doi.org/10.5061/dryad.4tmpg4fg2), CC0. The paper is CC BY 4.0. *The climate:* PDO of [NOAA's Physical Sciences Laboratory](https://psl.noaa.gov/data/correlation/pdo.data), ONI from the [temperatures of NOAA's Climate Prediction Center](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/detrend.nino34.ascii.txt), NPGO of [E. Di Lorenzo](https://www.o3d.org/npgo/), in archived versions of 2022 to 2024 that fit the figures of the paper. *The table with the climate first:* this page, with the commit that you used (on GitHub, "History"). It is ours and not the authors'. They have not been told yet, a letter is written. If you find a mistake, please open an issue or write to @lemonleks here.
 
 ## Run it
 
