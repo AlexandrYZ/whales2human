@@ -6,7 +6,7 @@ to 0.20375. Moving the estimate forward by one second reduced error to
 0.19586. That version uses movement after the first click. It helped even
 more at control times 12 seconds earlier.
 
-2026-12-28 · T-429 · @ormeilu with Codex · exploratory
+2026-12-28 · T-429 · [#4307](https://github.com/DenisSergeevitch/whales2human/pull/4307) · @ormeilu with Codex · exploratory
 · [Plan](../../experiments/turn-braking/plan.md)
 · [Full results](../../experiments/turn-braking/result.txt)
 · [Movement guide](../current/listener-summary.md)
@@ -19,6 +19,8 @@ the same encounters with [S01](../../SOURCES.md#s01-dominica-dialogues)
 marks, keeping calls even if a reply followed. The original study used
 trailing rates. We introduced the centred calculation to measure what
 one extra second of information can buy.
+
+The [plan commit](https://github.com/ormeilu/whales2human/commit/2646fdf61402cd85a0b76217bef420097d943801) preceded scoring. Both local calculations preceded the draft.
 
 ## What was predictable
 
