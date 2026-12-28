@@ -44707,6 +44707,8 @@ Main six-click results for selected versus edges are .45000000 vs .69930556 in M
 
 ## Daily first label mix
 
+[T-769 follow-up · Timing-adjusted first marks](recheck-s03-first-mark-date-residual/README.md) · [Frozen plan](recheck-s03-first-mark-date-residual/plan.md) · [Result](../theories/current/first-mark-timing-adjustment.md). Run the score and independent check with the pinned S03 CSV to reproduce 420 date pairs and the inconclusive comparison.
+
 [T-769 plan](dayvoice-plan.md) · [Report](../theories/current/dayvoice.md).
 Use Python 3.11+ with NumPy (tested with 3.14.6 and 2.5.5).
 Set `$D` to a fresh private directory. Obtain

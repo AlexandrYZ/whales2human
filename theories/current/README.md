@@ -1323,6 +1323,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-726 · Can arrival times exclude both wearers?](third-path.md) | Inconclusive. Before scoring, require independently timed references that force travel time above the error allowance. |
 | [T-1237 · Could the 5 ms stability filter have passed?](coda-1237.md) | Check the range of possible gains before scoring independent judgments on new recordings. |
 | [T-745 · Masked spectral label](bridgesound.md) | Test new dates with click labels assigned independently of the rest of the call. |
+| [T-769 follow-up · Timing-adjusted first marks](first-mark-timing-adjustment.md) | The same-date correction showed no useful mean gain after timing adjustment; the interval remains inconclusive. |
 | [T-769 · First labels on the same tagged whale and date](dayvoice.md) | Repeat with a local reference fixed on different recording days and separately classified clicks. |
 | [T-772 · Two protocols on the same clock](ipiclock.md) | Keep the dependence check. Audit time origins and processing against original recordings. |
 | [T-782 · Repeat registration by range](typeexpiry.md) | Test on additional clan-years with independent survey coverage. |
