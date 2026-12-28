@@ -61,7 +61,13 @@ def metrics(r):
     v = float(r['Duration'])
     g = [x for j in range(1, 41) if (x := val(r['ICI' + str(j)])) and x > 0]
     return (v, n if n >= 3 else None, v / (n - 1) if n >= 3 else None, g[0] if g else None, g[-1] if g else None)
-guard = sys.argv[3] if len(sys.argv) == 4 else None
+mask = sys.argv[3:] == ['tag-off']
+guard = sys.argv[3] if not mask and len(sys.argv) == 4 else None
+if mask:
+    flagged = {i for i, r in rows.items() if r['Tag'] == 'sw106a'
+               and val(r['Focal']) == 1 and float(r['TsTo']) >= 30625}
+    assert len(flagged) == 25
+    linked = []
 if guard not in (None, 'G3', 'G4') or len(sys.argv) > 4:
     raise ValueError('Optional guard must be G3 or G4')
 
@@ -85,8 +91,31 @@ for (d, rec, b), seq in groups.items():
             eligible = (guard != 'G3' or val(r['Focal']) == 1) and (
                 guard != 'G4' or all((val(rows[q]['nClicks']) or 0) >= 4 for q in (i, j)))
             if 0 < t - last <= 5 and eligible:
+                if mask:
+                    linked.append((j, i))
                 pairs.append((d, rows[j]['Whale'] == r['Whale'], metrics(rows[j]), metrics(r), pos - u))
         prev = (t + float(r['Duration']), i, pos)
+if mask:
+    # Independent reconstruction by globally sorting valid rows, then
+    # checking neighbouring records. Keep flagged rows through pairing.
+    def key(i):
+        r = rows[i]
+        return r['Date'], r['REC'], r['Bout']
+
+    ids = sorted((i for i in selected if all(key(i)) and rows[i]['Whale']
+                  and val(rows[i]['TsTo']) is not None
+                  and (val(rows[i]['Duration']) or 0) > 0),
+                 key=lambda i: (key(i), float(rows[i]['TsTo']), i))
+    expected = [(a, b) for a, b in zip(ids, ids[1:]) if key(a) == key(b)
+                and 0 < float(rows[b]['TsTo']) - (float(rows[a]['TsTo'])
+                                                  + float(rows[a]['Duration'])) <= 5]
+    assert sorted(expected) == sorted(linked)
+    keep = [not flagged.intersection(edge) for edge in linked]
+    print('flagged, selected, paired rows, excluded pairs', len(flagged),
+          len(flagged.intersection(selected)),
+          len(flagged.intersection(i for edge in linked for i in edge)),
+          keep.count(False))
+    pairs = [pair for pair, ok in zip(pairs, keep, strict=True) if ok]
 print('pairs, skipped', len(pairs), sum((s > 1 for *_, s in pairs)))
 for k, n in enumerate([4168, 4169, 4170, 4171, 4173]):
     for strict in sorted({False, any((s > 1 for *_, s in pairs))}):

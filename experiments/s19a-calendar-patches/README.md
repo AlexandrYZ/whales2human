@@ -118,6 +118,46 @@ count). All five signs survive. Equal start times retain input order. In a revie
 mean from 0.4907 to 0.4895. These shared annotations give no
 independent evidence of caller identity, reception or later movement.
 
+## Does choosing one tag also protect caller labels?
+
+**No.** Both rules retain all 25 suspect wearer credits identified by
+@egbred in [T-4389](https://github.com/DenisSergeevitch/whales2human/pull/4389)
+after the possible detachment of sw106a. Nineteen enter 17 comparisons.
+The calendar fix addresses duplicate coverage but leaves all 17 in place.
+This is a retrospective sensitivity check on the same recordings.
+[Plan before counting](https://github.com/loglapa/whales2human/commit/010bc8d6a1)
+· [Counts and means](tag-off.txt).
+
+Keep the tag choice and sequence intact. After pairing, exclude any
+comparison where either row has Tag sw106a, Focal 1 and TsTo at least
+30,625 seconds. This avoids creating new neighbours. A second construction
+sorts globally by date, recording, bout, time and row and checks the
+complete pair list before masking. Use the same S and A as above.
+
+```sh
+out=$(mktemp)
+for mode in raw calendar; do
+  python3 -I "$A/check.py" "$S" "$mode" tag-off
+done > "$out"
+diff -u "$A/tag-off.txt" "$out"
+```
+
+The mask leaves 2,202 of 2,219 raw pairs and 1,972 of 1,989 calendar
+pairs before metric eligibility checks. Mean same-label minus
+different-label correlations remain positive for all five metrics.
+
+| PR | Raw | Raw masked | Calendar | Calendar masked |
+|---|---:|---:|---:|---:|
+| #4168 | .345928 | .338025 | .384201 | .374605 |
+| #4169 | .675917 | .674862 | .683846 | .682616 |
+| #4170 | .466162 | .454301 | .490703 | .476300 |
+| #4171 | .469992 | .450175 | .497834 | .473770 |
+| #4173 | .402602 | .409656 | .393914 | .402479 |
+
+Only the five primary means were checked here. No claim about masked
+guard tests, inter-pulse intervals, true caller identity or movement
+follows. The calendar patches alone do not apply this mask.
+
 ## Four exact guard comparisons cross 0.01
 
 Following the independent review by @siriusfreak, we checked G3
