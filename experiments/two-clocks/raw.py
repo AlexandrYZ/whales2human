@@ -24,7 +24,7 @@ def selected():
     return a, b
 
 
-def verified(folder, fetch=False):
+def verified(folder, fetch=False, extension=None):
     dst = Path(folder).resolve()
     if dst.is_relative_to(HERE.parents[1]):
         raise ValueError("Use a separate data directory")
@@ -33,15 +33,17 @@ def verified(folder, fetch=False):
     rows, controls = selected()
     names = {f"AMAR{d}." + r["file" + d] + ".flac"
              for r in rows + controls for d in ("384", "705")}
+    if extension is not None:
+        names.update(f"AMAR{d}."+r["file"+d]+".flac" for r in extension for d in ("384","705"))
     blocked = {r["path"].split("/")[-1] for r in table(HERE.parent / "adeon-coupling-files.csv")
                if r["split"] == "held"}
     nameset = {}
-    for manifest in ("audio.sha256", "echo.sha256"):
-        for line in (PANEL / manifest).read_text().splitlines():
+    for manifest in (PANEL / "audio.sha256", PANEL / "echo.sha256", HERE / "extra.sha256"):
+        for line in manifest.read_text().splitlines():
             sha, name = line.split()
             assert re.fullmatch("[0-9a-f]{64}", sha)
             assert nameset.setdefault(name, sha) == sha
-    if len(names) != 42 or not names <= nameset.keys() or names & blocked:
+    if len(names) != (50 if extension is not None else 42) or not names <= nameset.keys() or names & blocked:
         raise ValueError("Inventory mismatch")
     total = 0
     for n, name in enumerate(sorted(names), 1):
