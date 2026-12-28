@@ -1,8 +1,8 @@
 # What could a calibrated ship passage distinguish at Blake Escarpment?
 
-@ormeilu · 28 December 2026 · exploratory instrument design · [Plan](plan.md) · [All 66 decisions](result.txt) · [Movement guide](../../theories/current/listener-summary.md)
+T-4352 · @ormeilu · [#4352](https://github.com/DenisSergeevitch/whales2human/pull/4352) · 28 December 2026 · exploratory instrument design · [Plan](plan.md) · [All 66 decisions](result.txt) · [Movement guide](../../theories/current/listener-summary.md)
 
-**One accurate direction near the start would separate the catalogue spacing from all three longer alternatives.** At a maximum error of 1° in the full three-dimensional direction to the source, this works even without a clock. At 3°, even adding relative arrivals accurate to 1 ms leaves a possible common record for every pair. These are conditional guarantees on one known ship track. We have no measured joint error limit or independently timed repeat passage.
+**One accurate direction near the start would separate the catalogue spacing from all three longer alternatives.** At a maximum error of 1° in the full three-dimensional direction to the source, this works even without relative arrival measurements. At 3°, even adding relative arrivals accurate to 1 ms leaves a possible common record for every pair. These are conditional guarantees on one known ship track. We have no measured joint error limit or independently timed repeat passage.
 
 ## What changes with the observations?
 
@@ -22,7 +22,7 @@ The prediction held, but the timing measurement added no guaranteed distinction 
 
 ## Why one fix suffices for the three exclusions
 
-This shorter check came after the score. At the first fix let the horizontal distance from A to the source be r, the two lengths p and q, and B depth d. The horizontal component of the cross product of the two vectors from B to source has magnitude d times the distance between the candidate B positions, at least d |p−q|. Each slant range is at most the hypotenuse with legs d and r plus the corresponding length. Thus half the angle between the rays is at least
+The [plan commit](https://github.com/ormeilu/whales2human/commit/357809e9acea0d5b25cec39ff48c89268c57691e) preceded the calculation. This shorter check came after the score. Both the score and check preceded the draft PR. At the first fix let the horizontal distance from A to the source be r, the two lengths p and q, and B depth d. The horizontal component of the cross product of the two vectors from B to source has magnitude d times the distance between the candidate B positions, at least d |p−q|. Each slant range is at most the hypotenuse with legs d and r plus the corresponding length. Thus half the angle between the rays is at least
 
     0.5 asin( d |p−q| / (hypot(d,r+p) hypot(d,r+q)) ).
 
