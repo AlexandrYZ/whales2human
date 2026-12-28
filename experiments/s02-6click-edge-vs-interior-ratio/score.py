@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 
 EXPECTED_SHA = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
-CLANS = {"REG", "SH", "FP", "P1", "P2", "SL", "SP"}
+CLANS = {"REG", "SH", "FP", "P1", "P2", "SL", "SP"}  # Frozen subset (matches REG, SH, FP in S02)
+SEVEN_CLANS = {"REG", "SH", "FP", "PALI", "PO", "RI", "SI"}  # All 7 actual S02 named clans
 SEED = 2026122911
 N_PERM = 10000
 N_BOOT = 5000
@@ -126,6 +127,12 @@ def main() -> int:
         for s in ("G1", "G2", "G3", "G4")
     )
     out["verdict"] = "SUPPORTED" if ok else "NOT_SUPPORTED"
+    global CLANS
+    _orig_clans = CLANS
+    CLANS = SEVEN_CLANS
+    rows7 = load_s02(args.data_dir)
+    CLANS = _orig_clans
+    out["seven_clan_recount"] = {s: evaluate_spec(rows7, s, SEED + i * 100) for i, s in enumerate(["P1", "G1", "G2", "G3", "G4"])}
     if args.json_out: args.json_out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))
     return 0
