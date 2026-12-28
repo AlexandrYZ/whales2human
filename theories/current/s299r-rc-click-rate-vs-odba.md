@@ -25,6 +25,10 @@ Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`)
 - **Strongest limitation:** Reused Norwegian `S299R` dataset (`<= 12` deployment dates); `ExposureType == 'BP'` is a source recording label, and train-level summaries cannot resolve within-train click-by-click dynamics.
 - **Next decisive test:** Replicate on an independent multi-region DTAG dataset with synchronized high-rate kinematics and acoustics.
 
+
+
+**Focal-label & implementation notes:** `673` of the `3,172` trains have `Focal = False`, limiting strictly individual-level attribution. Also, `score.py` requires NumPy; only the independent verifier (`check.py`) uses the Python standard library alone.
+
 ## Reproduction
 
 ```bash
