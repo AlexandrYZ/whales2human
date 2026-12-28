@@ -7330,6 +7330,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288) · No discovery changed. [T01 departure calibration](theories/failed/departure-calibration.md) audits a score on the two known dives from #172. Tempo lost to prior motion. No listener or progress check passed.
 
-2026-12-28 · @lebedevilya · [NEW] · No discovery changed and the progress bar is unchanged. [Minimum ICI refractory floor vs. click-count compression across five catalogues](theories/current/min-ici-refractory-floor.md) is an exploratory reanalysis of familiar public catalogues (`S02`, `S782M`, `S01`, `S03`, `S19A`) scoring `COMPRESSES_BEYOND_IID` (`meta_delta = -0.3387`, 95% CI `[-0.5699, -0.1076]`, `p = 0.0041`, 9/12 cohorts negative, `I^2 = 96.1%`; `S19A_FOCAL = -1.0467`). No listener response, communication claim, or new encounter established.
+2026-12-28 · @lebedevilya · [#4569](https://github.com/DenisSergeevitch/whales2human/pull/4569) · No discovery changed and the progress bar is unchanged. [Minimum ICI refractory floor vs. click-count compression across five catalogues](theories/current/min-ici-refractory-floor.md) is an exploratory reanalysis of familiar public catalogues (`S02`, `S782M`, `S01`, `S03`, `S19A`) scoring `COMPRESSES_BEYOND_IID` (`meta_delta = -0.3387`, 95% CI `[-0.5699, -0.1076]`, `p = 0.0041`, 9/12 cohorts negative, `I^2 = 96.1%`; `S19A_FOCAL = -1.0467`). No listener response, communication claim, or new encounter established.
 
 
