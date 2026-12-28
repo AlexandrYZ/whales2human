@@ -93,11 +93,21 @@ already identified the role of every newer opening. Dropping that
 condition reversed the fitted sign for an opening of unknown source.
 Keep forecasts issued before the role is known and compare with a
 detector of the wearer's own starts alone. This leaves the conditional
-rates above unchanged.
+rates above unchanged. Rebuild the previous decisions with the same
+delay. With anonymous start times and released roles, [the four previous
+decisions under the old rule](../failed/past-issue.md) settled whether
+the wearer started in the cue band on 639 of 686 occasions.
 
 **Two tagged whales that call together, on one clock, or an encounter recorded by tags and by a hydrophone array at once.** Then the order of the two starts can be measured at both whales, if each caller is checked independently ([hear who](cross-view-callers.md)). [T-1437](near-join.md#what-to-do-next) names array recordings beside Dominican families that might do. Most of them can only be had on request. We will not cut S19A or S04 again for this question.
 
 **A smaller one, without new whales:** listen blind to the pairs within 0.15 s of 2014–2016, beside pairs 0.15 to 0.5 s apart. Are there two whales in both? If not, the fastest starts are a matter of labels ([T-2357](../failed/answering-alone.md#next-test)).
+
+In a [blind check of crop endpoints](../failed/join-endpoints.md)
+on one stereo tag, delay order held in 8/10 close pairs and 3/10
+farther apart. A copy missing its two outer clicks passed in 15/18
+constructed cases. Check the interior clicks for reflected paths
+before counting two callers. These twenty pairs were selected from
+audio separately from the 116 annotated pairs.
 
 **Check the individual clicks.** In [T-2895](../failed/blind-gap-tracks.md)
 even assigning alternating clicks to the two rows put the median
