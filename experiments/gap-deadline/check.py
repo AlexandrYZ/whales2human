@@ -27,6 +27,52 @@ def ticks(value):
     return int(scaled)
 
 
+def check_swaps(kept, trains, events):
+    partners = defaultdict(list)
+    path = Path("tools/coda-pairs.csv")
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == (
+        "61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b")
+    with path.open(newline="") as stream:
+        for table, _, i, _, j, *rest in csv.reader(stream):
+            if table == "dialogues":
+                partners[int(i)].append((int(j), rest[-3]))
+                partners[int(j)].append((int(i), rest[-3]))
+    durations = {i: trains[i][-1] - trains[i][0] for rows in kept for i, *_ in rows}
+    m = median(durations.values())
+    old = {(i, j): kind for i, j, kind in events}
+    swaps, changed = [], []
+    for rows in kept:
+        for i, role, *_ in rows:
+            if len(partners[i]) != 1:
+                continue
+            k, part = partners[i][0]
+            x, y = trains[i], trains[k]
+            if part != "0" or min(len(x), len(y)) < 3:
+                continue
+            if any(b-a < 15000000 for seq in (x, y) for a, b in zip(seq, seq[1:])):
+                continue
+            if max(abs(x[n]-x[0]-y[n]+y[0]) for n in (1, 2)) > 5000000:
+                continue
+            swaps.append(i)
+            d = y[-1] - y[0]
+            for j, other, *_ in rows:
+                if role == other:
+                    continue
+                t = trains[j][0] - x[0]
+                result = "-"
+                if t - d > 250000000:
+                    if t - d <= 2000000000:
+                        if t - m <= 250000000:
+                            result = "early"
+                        elif t - m > 2000000000:
+                            result = "late"
+                    elif 250000000 < t - m <= 2000000000:
+                        result = "S"
+                if old.get((i, j), "-") != result:
+                    changed.append((i, k, j, result))
+    print("swaps, changes", len(swaps), changed)
+
+
 def recount(path):
     assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == (
         "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2")
@@ -37,15 +83,14 @@ def recount(path):
         next(reader)
         for i, row in enumerate(reader, 2):
             rec, count, _, *fields, role, start = row
-            if rec[2:6] not in ("061b", "078a", "085a", "090b", "091b", "097a", "100b",
-                                "106a", "114b", "115b", "119b", "133b", "134a"):
-                continue
             gaps = [v for v in fields[:int(count)-1] if v and v != "NaN"]
             while gaps and float(gaps[-1]) == 0:
                 gaps.pop()
             if gaps:
                 first = float(start)
-                records[rec].append((i, int(role), first, first + sum(map(float, gaps))))
+                if rec[2:6] in ("061b", "078a", "085a", "090b", "091b", "097a", "100b",
+                                "106a", "114b", "115b", "119b", "133b", "134a"):
+                    records[rec].append((i, int(role), first, first + sum(map(float, gaps))))
                 train = [ticks(start)]
                 for gap in gaps:
                     train.append(train[-1] + ticks(gap))
@@ -83,6 +128,7 @@ def recount(path):
         impossible += alarm(trains[i], deadline - trains[i][-1], deadline) != deadline
     early = sum(alarm(trains[i], 250000000, trains[i][-1]) is not None for i in sources)
     print("n G_ns H_ns early late impossible", len(events), high, min(slack), early, late, impossible)
+    check_swaps(kept, trains, events)
 
 
 if __name__ == "__main__":

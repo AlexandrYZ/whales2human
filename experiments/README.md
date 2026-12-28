@@ -36647,6 +36647,8 @@ to within 1e−9.
 
 ## Reply gap anchor
 
+[T-138 · Can a timer recognize the end in time?](../theories/current/gap-deadline.md) · [Plan](gap-deadline/plan.md) · [Audit](gap-deadline/audit.py) · [Independent check](gap-deadline/check.py) · [Sensitivity](gap-deadline/replay.py). With the same dialogue file expect 120 exclusive pairs, one change on 281 paired calls and 45 late starts under the five-click reading.
+
 [Plan](reply-gap-anchor-plan.md) · [analysis](reply_gap_anchor.py) · [independent recount](reply_gap_anchor_check.py) · [result](../theories/current/reply-gap-anchor.md).
 Use the [S01](#start-with-one-file) dialogue CSV and the [S05](#other-recordings)
 Haifa CSV under the same external `D`. Both are SHA-256 checked. Standard

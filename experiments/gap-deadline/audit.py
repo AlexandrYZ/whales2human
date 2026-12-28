@@ -142,6 +142,7 @@ def main(path):
     links = matches(primary, lookup, m)
     real, shifted = [], []
     changes = Counter()
+    identity = 0
     for group in groups:
         origin, length = span(group)
         for a in group:
@@ -161,9 +162,12 @@ def main(path):
                     alt = links[a].duration if a in links else d + D(".172")
                     after = exclusive(t, alt, m)
                     changes["paired" if a in links else "129", kind, after] += 1
+                    if alt == d:
+                        identity += 1
+                        assert after == kind
                     if after != kind:
                         print("change", a.line, b.line, kind, after, d, alt, t)
-    print("transitions", dict(changes))
+    print("transitions", dict(changes), "unchanged controls", identity)
     print("sample early late S distinct_A distinct_B G H premature_A late_at_G impossible_per_A")
     report("all", real)
     if len(real) != 120 or sum(x.kind == "S" for x in real) != 46:

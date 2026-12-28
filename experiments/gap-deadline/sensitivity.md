@@ -4,7 +4,7 @@ The [planned](plan.md) swap changed exactly one pair, 3514 → 3518.
 The original G was 6.95 s, on line 3514. The conflicting extra gap is
 already known from [T-98](https://github.com/DenisSergeevitch/whales2human/pull/98),
 [the matched triple](../../theories/current/within-rhythm.md) and
-[the duration check](../../theories/failed/hidden-turns.md#inconsistent-duration).
+[the duration check](../../theories/failed/hidden-turns.md#post-hoc-attempts-to-break-the-result).
 The first four gaps sum to the Duration column. The sixth click falls
 outside it. No acoustic resolution is assumed.
 
