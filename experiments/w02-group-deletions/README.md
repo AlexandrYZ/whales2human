@@ -10,6 +10,18 @@ wearer or linked group is removed. It disappears when 2 and 31 March
 2015 are removed together. Those dates contain all five disagreements
 between the sound and descent flags.
 
+**A speed cutoff alone classified all 45 trips in a post hoc review.**
+In [@YevgeniyMovsesov's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/4538#pullrequestreview-6533203788),
+the reviewer used the same recordings and fitted one cutoff in each
+training set, halfway between the slowest descent among trips that
+stayed away and the fastest among those that returned. The cutoffs
+ranged from 0.564 to 0.570 m/s. Both the date split and the linked
+split gave 45/45 held-out hits. Across all trips the two groups were
+separated by a gap, with returns at or below 0.446 m/s and longer
+trips at or above 0.682 m/s. The probability gain above may reflect
+information lost at the original 0.9 m/s cutoff. The review compared
+hit counts only. It supplies neither a new Brier score nor new trips.
+
 ## Keep the original decisions separate from fitted forecasts
 
 Use all 45 [W02 development trips](../dive-events.csv) unchanged.
@@ -133,4 +145,7 @@ Expect ten tests. Codex checked training and predictions again by direct
 row comparisons, using exact fractions for deletion and exchange
 decisions. The published script is pinned for reference, never executed.
 The later totals are a manual transcription of the published four cells.
-No recordings or new outcome windows were opened.
+The offline calculation uses the published binary flags. Continuous
+speeds and the post hoc cutoff results come from the linked review's
+S01 and S06 replay. No recordings or new outcome windows were opened
+for this summary calculation.
