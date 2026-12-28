@@ -3,11 +3,13 @@
 
 Reads files kept outside the repository. Prints derived counts only.
 Does not download audio and does not print positions.
+GRIIDC rebuilds each zip wrapper, so this program pins the inner members.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import re
 import sys
 import zipfile
@@ -18,27 +20,57 @@ from pathlib import Path
 
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
-ZIPS = {
-    "asv2015": (
-        "R4.x261.233.0001.zip",
-        "a7d521302c818f3fd8ddbb8161e76fbfc7681b545f09408506210670797011b5",
+# Inner members checked 28 December 2026. Zip wrappers are not pinned.
+MEMBERS = {
+    "asv2015_readme": (
+        "R4.x261.233.0001-ReadMe.txt",
+        "f19a98b3b129952471b9ac58ae88d326834e1a8ff19d9174f1fa70f56d1a50a3",
     ),
-    "asv2017": (
-        "R4.x261.233.0002.zip",
-        "e88a7b29f069b47d82272c648e3b04d9977b91c0c175ae5fc9c74ef70a6616a5",
+    "asv2015_manifest": (
+        "R4.x261.233.0001-file-manifest.txt",
+        "68946d094a91bf199f56f2c3dbde0229b066ea492d8f8b1dc70b8303bb66f4d4",
     ),
-    "vis2015": (
-        "R4.x261.231.0001.zip",
-        "9f6dd7584a96a6b673f194a8f0d42023787fc43a8dcd76d3112bb93dd2304453",
+    "asv2015_hashes": (
+        "R4.x261.233.0001.hashes.txt",
+        "a7f0b9a9551bec646b00f4d29ab012e50e3c7d8742a876c804b705aac0d08654",
     ),
-    "vis2017": (
-        "R4.x261.231.0002.zip",
-        "b2a5d733140699f1195c7c5feab3c06435aa3c04cb28527e3daac14ece325cad",
+    "asv2017_readme": (
+        "R4.x261.233.0002-ReadMe.txt",
+        "fefb21e6060dcc86920b7b5cd350f6aef81281016d4a0e3573b5f6f474f5b387",
+    ),
+    "asv2017_manifest": (
+        "R4.x261.233.0002-file-manifest.txt",
+        "663aad026c90eb08207dc0ba27a09b6e23eb4d10cac40f96c88bb462fd8d663e",
+    ),
+    "asv2017_hashes": (
+        "R4.x261.233.0002.hashes.txt",
+        "46917a14433bdecae960a73b1b8e3d47844c3ccd6c0a128d48c7238b066e37a0",
+    ),
+    "vis2015_xlsx": (
+        "LADC-GEMM Observation Data (GMT).xlsx",
+        "76d7b8159e9832ae206720594e3af3629f901367fbc0517b6c8df7b12dd79782",
+    ),
+    "vis2017_xlsx": (
+        "LADC-GEMM Observation Data_2017.xlsx",
+        "657a26c26c7f729410233df6f3841f9c3715557fdeda1bc04e44ea3974e880fe",
+    ),
+    "vis2017_ethogram": (
+        "Ethogram codes.pdf",
+        "4a859e633c74e304fc798079284bea02bacadc61aefcca2fb694af50aaa17efe",
     ),
 }
 
+RATE_HZ = 500_000
+BYTES_PER_SAMPLE = 2
+WAV_HEADER_BYTES = 44
+MATCH_TOLERANCE_S = 1.0
 
-def sha256(path: Path) -> str:
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_path(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1 << 20), b""):
@@ -56,8 +88,8 @@ def colrow(cell_ref: str) -> tuple[int, int]:
     return col, int(match.group(2))
 
 
-def read_xlsx(path: Path) -> list[dict[int, str | None]]:
-    with zipfile.ZipFile(path) as archive:
+def read_xlsx(data: bytes) -> list[dict[int, str | None]]:
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
         shared: list[str] = []
         if "xl/sharedStrings.xml" in archive.namelist():
             root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
@@ -86,16 +118,9 @@ def excel_date(value: str | None) -> str:
     return (datetime(1899, 12, 30) + timedelta(days=float(value))).date().isoformat()
 
 
-def find_member(root: Path, suffix: str) -> Path:
-    matches = sorted(path for path in root.rglob("*") if path.name.endswith(suffix))
-    if len(matches) != 1:
-        raise SystemExit(f"expected one *{suffix} under the input folder, found {len(matches)}")
-    return matches[0]
-
-
-def wav_rows(hash_path: Path) -> list[tuple[int, str]]:
+def wav_rows(text: str) -> list[tuple[int, str]]:
     rows = []
-    for line in hash_path.read_text(encoding="utf-8", errors="replace").splitlines():
+    for line in text.splitlines():
         if not line or line[0] in "%#":
             continue
         parts = line.split(",", 3)
@@ -120,12 +145,83 @@ def date_of(name: str) -> str:
     return f"{raw[:4]}-{raw[4:6]}-{raw[6:]}"
 
 
+def start_of(name: str) -> datetime:
+    match = re.search(r"(20\d{6})_(\d{6})", name)
+    if not match:
+        raise ValueError(name)
+    return datetime.strptime(match.group(1) + match.group(2), "%Y%m%d%H%M%S")
+
+
 def hours(byte_count: int, channels: int) -> float:
-    return byte_count / (500_000 * 2 * channels) / 3600
+    return byte_count / (RATE_HZ * BYTES_PER_SAMPLE * channels) / 3600
 
 
-def summarize_asv(label: str, hash_path: Path) -> list[str]:
-    rows = wav_rows(hash_path)
+def duration_s(size: int, channels: int) -> float:
+    payload = size - WAV_HEADER_BYTES
+    return payload / (RATE_HZ * BYTES_PER_SAMPLE * channels)
+
+
+def find_member_bytes(folder: Path, basename: str) -> bytes:
+    candidates: list[bytes] = []
+    for path in sorted(folder.rglob("*")):
+        if path.is_file() and path.name == basename:
+            candidates.append(path.read_bytes())
+    for archive_path in sorted(folder.glob("*.zip")):
+        with zipfile.ZipFile(archive_path) as archive:
+            for name in archive.namelist():
+                if name.replace("\\", "/").split("/")[-1] == basename:
+                    candidates.append(archive.read(name))
+    if not candidates:
+        raise SystemExit(f"missing {basename} under the input folder")
+    hashes = {sha256_bytes(data) for data in candidates}
+    if len(hashes) != 1:
+        raise SystemExit(f"{basename} copies disagree: {sorted(hashes)}")
+    return candidates[0]
+
+
+def load_members(folder: Path) -> dict[str, bytes]:
+    loaded = {}
+    for key, (basename, expected) in MEMBERS.items():
+        data = find_member_bytes(folder, basename)
+        got = sha256_bytes(data)
+        if got != expected:
+            raise SystemExit(f"{basename} sha256 {got} != {expected}")
+        loaded[key] = data
+    return loaded
+
+
+def observed_wrappers(folder: Path) -> list[str]:
+    lines = []
+    for path in sorted(folder.glob("*.zip")):
+        lines.append(f"zip_wrapper_observed {path.name} {sha256_path(path)}")
+    return lines
+
+
+def channel_matches(items: list[tuple[int, str]]) -> tuple[int, int, int, int, int]:
+    ordered = sorted(((start_of(name), name, size) for size, name in items), key=lambda row: (row[0], row[1]))
+    pairs = mono = stereo = neither = nonpositive = 0
+    for index in range(len(ordered) - 1):
+        start, name, size = ordered[index]
+        next_start = ordered[index + 1][0]
+        gap = (next_start - start).total_seconds()
+        pairs += 1
+        if gap <= 0:
+            nonpositive += 1
+            neither += 1
+            continue
+        mono_hit = abs(duration_s(size, 1) - gap) <= MATCH_TOLERANCE_S
+        stereo_hit = abs(duration_s(size, 2) - gap) <= MATCH_TOLERANCE_S
+        if mono_hit and not stereo_hit:
+            mono += 1
+        elif stereo_hit and not mono_hit:
+            stereo += 1
+        else:
+            neither += 1
+    return pairs, mono, stereo, neither, nonpositive
+
+
+def summarize_asv(label: str, hash_text: str) -> list[str]:
+    rows = wav_rows(hash_text)
     lines = [f"{label} wav files {len(rows)}"]
     by_platform: dict[str, list[tuple[int, str]]] = defaultdict(list)
     for size, name in rows:
@@ -135,18 +231,24 @@ def summarize_asv(label: str, hash_path: Path) -> list[str]:
         dates = Counter(date_of(name) for _, name in items)
         total = sum(size for size, _ in items)
         tiny = sum(1 for size, _ in items if size < 100_000)
+        pairs, mono, stereo, neither, nonpositive = channel_matches(items)
         lines.append(
             f"{label} {platform} files {len(items)} bytes {total} "
             f"hours_if_stereo {hours(total, 2):.2f} hours_if_mono {hours(total, 1):.2f} "
             f"tiny_under_100000 {tiny}"
+        )
+        lines.append(
+            f"{label} {platform} consecutive_pairs {pairs} "
+            f"match_mono_1s {mono} match_stereo_1s {stereo} "
+            f"match_neither {neither} nonpositive_gap {nonpositive}"
         )
         for day in sorted(dates):
             lines.append(f"{label} {platform} {day} {dates[day]}")
     return lines
 
 
-def summarize_visual(label: str, path: Path, species_col: int, date_col: int, behavior_start: int) -> list[str]:
-    rows = read_xlsx(path)
+def summarize_visual(label: str, data: bytes, species_col: int, date_col: int, behavior_start: int) -> list[str]:
+    rows = read_xlsx(data)
     header = rows[0]
     if header.get(species_col) != "Species":
         raise SystemExit(f"{label}: species column is not Species")
@@ -159,7 +261,8 @@ def summarize_visual(label: str, path: Path, species_col: int, date_col: int, be
     cue_col = species_col + 1
     for row in sperm:
         behaviors = " ".join(str(row.get(col) or "") for col in range(behavior_start, behavior_start + 8))
-        if "FOD" in behaviors.split() or "FOD" in behaviors.replace(",", " ").split():
+        tokens = behaviors.replace(",", " ").split()
+        if "FOD" in tokens:
             fluke += 1
         cue = str(row.get(cue_col) or "")
         if re.search(r"\bV\b", cue) or "hydrophone" in cue.lower():
@@ -175,53 +278,14 @@ def summarize_visual(label: str, path: Path, species_col: int, date_col: int, be
     return lines
 
 
-def check_zips(folder: Path) -> list[str]:
-    lines = []
-    for key, (name, expected) in ZIPS.items():
-        path = folder / name
-        if not path.is_file():
-            # Also accept the numeric download name used by the archive.
-            numeric = {
-                "asv2015": "2263.zip",
-                "asv2017": "2337.zip",
-                "vis2015": "2261.zip",
-                "vis2017": "2262.zip",
-            }[key]
-            path = folder / numeric
-        if not path.is_file():
-            raise SystemExit(f"missing {name}")
-        got = sha256(path)
-        if got != expected:
-            raise SystemExit(f"{path.name} sha256 {got} != {expected}")
-        lines.append(f"zip {key} {got}")
-    return lines
-
-
-def unpack(folder: Path, dest: Path) -> None:
-    dest.mkdir(parents=True, exist_ok=True)
-    for key, (name, _) in ZIPS.items():
-        path = folder / name
-        if not path.is_file():
-            path = folder / {
-                "asv2015": "2263.zip",
-                "asv2017": "2337.zip",
-                "vis2015": "2261.zip",
-                "vis2017": "2262.zip",
-            }[key]
-        with zipfile.ZipFile(path) as archive:
-            archive.extractall(dest / key)
-
-
 def run(folder: Path) -> str:
-    lines = check_zips(folder)
-    work = folder / "_unpacked_ladc_asv"
-    unpack(folder, work)
-    lines.extend(summarize_asv("asv2015", find_member(work / "asv2015", ".hashes.txt")))
-    lines.extend(summarize_asv("asv2017", find_member(work / "asv2017", ".hashes.txt")))
-    vis2015 = find_member(work / "vis2015", ".xlsx")
-    vis2017 = find_member(work / "vis2017", ".xlsx")
-    lines.extend(summarize_visual("vis2015", vis2015, 17, 2, 25))
-    lines.extend(summarize_visual("vis2017", vis2017, 15, 2, 24))
+    members = load_members(folder)
+    lines = [f"member {key} {MEMBERS[key][1]}" for key in MEMBERS]
+    lines.extend(observed_wrappers(folder))
+    lines.extend(summarize_asv("asv2015", members["asv2015_hashes"].decode("utf-8", "replace")))
+    lines.extend(summarize_asv("asv2017", members["asv2017_hashes"].decode("utf-8", "replace")))
+    lines.extend(summarize_visual("vis2015", members["vis2015_xlsx"], 17, 2, 25))
+    lines.extend(summarize_visual("vis2017", members["vis2017_xlsx"], 15, 2, 24))
     return "\n".join(lines) + "\n"
 
 
@@ -231,14 +295,21 @@ def self_test() -> None:
     assert platform_of("CE__20150624_180818_138.wav") == "CE"
     assert platform_of("CW_20170614_122641_208.wav") == "CW"
     assert date_of("CW_20150701_141711_989.wav") == "2015-07-01"
-    # 1.07 GB-class C-Worker file is the published ~157 h stereo total's unit, not a mono hour count.
+    assert start_of("CE__20150624_180818_138.wav") == datetime(2015, 6, 24, 18, 8, 18)
+    # Earlier two-channel hour reading of the 2015 C-Worker bytes.
     assert abs(hours(1_137_531_901_892, 2) - 157.99) < 0.01
+    # 600 s one-channel file: 44-byte header plus 500 kHz, 16-bit, one channel.
+    mono_size = WAV_HEADER_BYTES + RATE_HZ * BYTES_PER_SAMPLE * 600
+    pairs, mono, stereo, neither, nonpositive = channel_matches(
+        [(mono_size, "CE__20150625_132234_125.wav"), (100, "CE__20150625_133234_175.wav")]
+    )
+    assert (pairs, mono, stereo, neither, nonpositive) == (1, 1, 0, 0, 0)
     print("SELF_TEST_PASS")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", nargs="?", help="folder holding the four zip files, outside the repository")
+    parser.add_argument("folder", nargs="?", help="folder holding the four zip files or their inner members, outside the repository")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
