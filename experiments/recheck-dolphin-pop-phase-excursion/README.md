@@ -45,3 +45,10 @@ python -I experiments/recheck-dolphin-pop-phase-excursion/check.py DATA --cases 
 ```
 
 Both programs can omit the optional case-file argument. With it, scoring writes a private list of all real cases and all simulated exclusions and missed panels, and the check validates real train records against it. Scoring uses exact decimal offset bounds from the CSV; the check finds alternating orders by sorting pop times within cells bounded by all cross-role ties. The check verifies corresponding alliance and train lengths in first-appearance order between the CSV and workbook sheet 5. The workbook and CSV number their trains differently. All 192 matched intervals agree to within 1e−17 s, despite 141 differing at their final stored digits. The independent computation keeps the workbook precision and agrees on all real train classifications, the excursion and reference summaries, and p values in the overall, without-RR and without-train-14 analyses. This is an independent calculation on the same observations.
+
+
+## Post-score threshold sensitivity
+
+[The contributor](https://github.com/DenisSergeevitch/whales2human/pull/3950#issuecomment-8123303329) tested a separate phase-error model after seeing the score. Their simulation reported gains of at least 0.05 cycles in 2.3% of full-correction panels and 0% with half or no correction. The model's noise and within-alliance lengths were their assumptions. The local calibration above uses a different planted process and reached the full criterion in 0/200 panels. We did not reproduce the contributor's simulation.
+
+For scale, the observed reference of 0.12931 cycles would require an excursion of at most 0.07931 cycles to gain 0.05, a reduction of about 39% of that reference. This arithmetic holds the reference fixed. It does not establish an absolute lower bound for all trains or models. The short trains and the calibration's low sensitivity limit the interpretation of the failed criterion. The frozen threshold and results remain unchanged.
