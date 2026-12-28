@@ -59656,6 +59656,10 @@ Cross-ocean follow-up to [T-1427](../theories/current/weber.md) and [T-1843](../
 
 ## Mediterranean timing score under bounded rounding
 
+## Exact type under interior timing shifts
+
+[T-3984 result](recheck-interior-jitter-type/README.md) · [Plan](recheck-interior-jitter-type/plan.md). Matched single shifts retained 98.434% vs 97.757% for joint shifts on 2,213 clean calls. The planned 2-point gain was ruled out. Supply the pinned S782M CSV to the Python 3.11+ scorer and verifier using the commands in the report.
+
 [T-2124 · Rounding audit](../theories/current/weber-mediterranean.md#millisecond-timestamp-error-bounds) · [Plan](recheck-weber-timestamp-bounds/plan.md) · [Bounds and corner checks](recheck-weber-timestamp-bounds/results.json).
 
 Supply the pinned S782M analyzed-coda CSV separately. The replay and verifier use Python 3.11+ and its standard library.

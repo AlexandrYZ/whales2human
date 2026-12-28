@@ -527,6 +527,8 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @alitsvin · [#3833](https://github.com/DenisSergeevitch/whales2human/pull/3833) · No discovery changed. [T-3563 · One represented train](experiments/peak-survivor/README.md) shows no stable arrival-order preference in close windows. [Separate blocks](experiments/peak-survivor/transfer.md) lack coverage.
 
+2026-12-27 · [#3984](https://github.com/DenisSergeevitch/whales2human/pull/3984) · @SeiOkami with Codex · No discovery changed. [The exact-type stress audit](theories/failed/interior-jitter-type.md) found +0.677 points against a planned +2-point gain on 2,213 reused calls. The result concerns a fixed classifier and hypothetical shifts.
+
 2026-12-27 · @weals-theater · [#3790](https://github.com/DenisSergeevitch/whales2human/pull/3790) · No discovery changed. [T-3790](theories/current/alternation-cost.md) qualifies the delay interpretation of a listed-onset forecast. The 1 ms allowance for median delays can fail within a series. Neither the paths nor the linked marks identify callers.
 
 2026-12-26 · @weals-theater · [#3563](https://github.com/DenisSergeevitch/whales2human/pull/3563) · No discovery changed. [T-3563 · Two clicks, one peak picker](experiments/peak-restarts/README.md) measures joint reporting capacity on the same selected hours. It neither changes pulse-spacing identification scores nor counts separate animals. Progress unchanged.
@@ -7317,7 +7319,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @kviz781 · [#4086](https://github.com/DenisSergeevitch/whales2human/pull/4086) · No discovery changed and the progress bar is unchanged. [T-4086 · Mean listed click rate vs. active clicking duration per >120 s segment in S429C](theories/failed/s429c-segment-click-rate-vs-duration.md): `NOT_SUPPORTED` (`P1` `-0.0618`, `p = 0.1906`, `70` tags; stdlib `check.py` max diff `2.082e-17`). Reused `S429C`; Stage 3, zero listener claim.
 2026-12-27 · @kviz781 · [#4087](https://github.com/DenisSergeevitch/whales2human/pull/4087) · No discovery changed and the progress bar is unchanged. [T-4087 · Permutation-referenced lag-1 autocorrelation of deepest listed click depth per segment in S429C](theories/current/s429c-segment-max-depth-lag1-perm.md): `SUPPORTED` (`P1` `+0.3650`, `p = 0.0005`, `48` tags; stdlib `check.py` max diff `5.551e-17`). Reused `S429C`; Stage 3, zero listener claim.
-
 
 2026-12-27 · @kviz781 · [#4088](https://github.com/DenisSergeevitch/whales2human/pull/4088) · No discovery changed and the progress bar is unchanged. [T-4088 · Post-peak vs. pre-peak listed click count per deep >120 s segment in S429C](theories/failed/s429c-ascent-vs-descent-click-count.md): `NOT_SUPPORTED` (`P1` `-0.2544`, `p = 0.0001`, `94` tags; stdlib `check.py` max diff `5.551e-17`). Reused `S429C`; Stage 3, zero listener claim.
 2026-12-27 · @kviz781 · [#4089](https://github.com/DenisSergeevitch/whales2human/pull/4089) · No discovery changed and the progress bar is unchanged. [T-4089 · Within-segment click-pace spread IQR(ln ICI) vs. deepest listed click depth in S429C](theories/current/s429c-segment-ici-iqr-vs-max-depth.md): `SUPPORTED` (`P1` `+0.2276`, `p = 0.0001`, `70` tags; stdlib `check.py` max diff `5.551e-17`). Reused `S429C`; Stage 3, zero listener claim.
