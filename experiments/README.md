@@ -1588,6 +1588,59 @@ Expect `P1 | tags=67 dives=693 | b_tag=-0.0102 (33/67) p_tag=0.7611 p_sh=0.8044 
 
 **T-3885 · Forecasting alternating paths** · @eugeneasib · [#3885](https://github.com/DenisSergeevitch/whales2human/pull/3885) · Zero false splits and zero misses at 2 ms in every shared-mask cell. Full alternation left 142/512 misses at 0.5 ms and 512/512 at equal periods. [Report and replay](alternating-forecast/README.md) · [Plan](alternating-forecast/plan.md) · [Output](alternating-forecast/result.txt). Review update. The planned screen passed only within its assumed drift range. In a post hoc full-alternation control, 0.50 ms/cycle drift from one emitter gave 357/512 false splits. Synthetic data only.
 
+## T-2634 · Foraging click-pace change on Gulf of Mexico SHRU vertical arrays & Atlantic dense BLE
+
+[Results](../theories/current/shru-pace-vertical.md) · [Plan](shru-pace/plan.md) · [Manifests](shru-pace/files.csv), [stage2_files.csv](shru-pace/stage2_files.csv), [atlantic_files.csv](shru-pace/atlantic_files.csv), [atlantic_dense_files.csv](shru-pace/atlantic_dense_files.csv).
+Python 3.11+ with `numpy`, `scipy`, `soundfile`, and `matplotlib` (plus `ffmpeg` for raw SHRU extraction — note: do **not** pass `-ac 4`). No raw audio committed; small derived minute/window tables and echo-veto lists allow instant offline replay:
+
+```sh
+# 1. Self-test (planted one-way copy + null shared AR(1) drift)
+python3 -I experiments/shru-pace/score.py --self-test
+
+# 2. Offline replay & independent QR/SVD check: Stage 1 Gulf SHRU (59 files)
+python3 -I experiments/shru-pace/score.py \
+  --csv experiments/shru-pace/tracks-minute.csv \
+  --qc experiments/shru-pace/qc-summary.json \
+  --out-json /tmp/shru-s1-replay.json
+python3 -I experiments/shru-pace/check.py \
+  --csv experiments/shru-pace/tracks-minute.csv \
+  --qc experiments/shru-pace/qc-summary.json \
+  --summary experiments/shru-pace/summary.json
+
+# 3. Offline replay & independent QR/SVD check: Stage 2 Gulf SHRU (16 SRHGOM-screened files)
+python3 -I experiments/shru-pace/score.py \
+  --csv experiments/shru-pace/stage2-tracks-minute.csv \
+  --qc experiments/shru-pace/stage2-qc.json \
+  --only-panel stage2_canyon2018 --stage2-verdict \
+  --out-json /tmp/shru-s2-replay.json
+python3 -I experiments/shru-pace/check.py \
+  --csv experiments/shru-pace/stage2-tracks-minute.csv \
+  --qc experiments/shru-pace/stage2-qc.json \
+  --panel-set stage2_canyon2018 \
+  --summary experiments/shru-pace/stage2-summary.json
+
+# 4. Offline replay & independent check: Atlantic ADEON dense BLE (16 reused dates) & Panel A
+python3 -I experiments/shru-pace/atlantic_check.py \
+  --replay-csv experiments/shru-pace/atlantic-dense-windows.csv \
+  --out-veto experiments/shru-pace/atlantic-dense-veto.json \
+  --out-json /tmp/atl-dense-replay.json
+python3 -I experiments/shru-pace/check.py \
+  --atlantic-csv experiments/shru-pace/atlantic-dense-windows.csv \
+  --atlantic-veto experiments/shru-pace/atlantic-dense-veto.json \
+  --atlantic-summary experiments/shru-pace/atlantic-dense-summary.json
+python3 -I experiments/shru-pace/check.py \
+  --atlantic-csv experiments/shru-pace/atlantic-windows.csv \
+  --atlantic-summary experiments/shru-pace/atlantic-summary.json
+
+# 5. Re-extract from public NOAA GCS audio (streams & deletes FLACs; keep work-dir outside repo)
+python3 -I experiments/shru-pace/extract.py \
+  --manifest experiments/shru-pace/stage2_files.csv \
+  --work-dir "$WORK/shru_stage2_audio" --out-dir "$WORK/shru_stage2_out" \
+  --workers 4 --delete-raw --placebo-files SHRU_2018_0917_190758.flac
+```
+
+Expect (after 2026-12-25 `m+1`/`b+1` target-window correction): Stage 1 `INCONCLUSIVE` (`2` rows, `1` date, `check.py` `max_abs_diff=0.00e+00`); Stage 2 `INCONCLUSIVE` (`102` rows, `3` dates, `1 ≥ 5`, `pooled_r=+0.23708`, single-date `2018-09-17` `n=97, r=+0.0977`, `LODO ΔMSE=+0.02071` [`5/102` rows; `2018-09-17` skipped], `p_shift=0.001` / `p_shift_strict15=1.0`, `check.py` `max_abs_diff=4.61e-06`); Atlantic Panel A `n=346, r=+0.05907` (`check.py` `max_abs_diff=3.63e-06`); Atlantic dense `BLE` `FAIL` (`1,862` rows, `16` dates, `pooled_r=-0.00199 [-0.03900, +0.03056]`, `LODO ΔMSE=-7.89e-05`, `p_shift=0.435`, `fwd=+0.00328` vs `fut=-0.00377`, `check.py` `max_abs_diff=4.18e-06`).
+
 ## Ascent vs. descent transit click-to-click timing jitter (`S429C`)
 
 [T-2972 result](../theories/current/s429c-ascent-descent-click-jitter.md) · [Frozen plan](s429c-ascent-descent-click-jitter/plan.md)
