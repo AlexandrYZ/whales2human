@@ -18,7 +18,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does the next marked return avoid the latest outside form? | [Recent form audit](recent-form-veto.md) |
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
 | Do short click gaps predict extra projected closing? | [Projected pair motion](mauritius-relative-motion.md) · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) |
-| Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) |
+| Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) and [alignment of predicted rises](rise-alignment.md) |
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
 | Does a male's slow click tell anything about other whales, or about his own next move? | [Male slow clicks](slow-click-summary.md) |
 | Is the timing error in a repeated coda fixed in milliseconds or in percent? | [Timing error](timing-error-guide.md) · [#4032](https://github.com/DenisSergeevitch/whales2human/pull/4032) |
@@ -28,6 +28,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 ## Open tracks
 
 [T-4486 · Is the depth another whale tells about this moment?](depth-companion-hour.md) A companion takes away 19.5%, a whale of the hour 12.5%, on the same forecasts. The difference is not shown. It needs more days from another array.
+
+[T-4078 · Short-timescale lag-1 autocorrelation of click IPI in chronological focal-labeled (`Focal == 1`; caller identity open) S19A sequences](s19a-coda-ipi-lag1-autocorr.md) · @kviz781 · [#4078](https://github.com/DenisSergeevitch/whales2human/pull/4078). `SUPPORTED` (`P1 = +0.5567`, `p_day = 0.00050`, reused `S19A` `2–9 ms` valid IPI). Next: Test lag-1 click IPI persistence on calibrated on-axis array recordings while controlling for whale orientation and dive depth.
 
 [T-4252 · Long-window (`<= 300 s`) `< 3.74 ms` dual-path IPI on deep Pacific HARPs](long-window-maternal-ipi.md) · @rskvazh · [#4252](https://github.com/DenisSergeevitch/whales2human/pull/4252) (follow-up to `T04` / [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172) and [T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412)). Blind screen of 4,471 unused `SPIPAN200` files (127 full files, 66 untruncated tracks, 0 errors, `0/60` quiet noise) remained `UNDERPOWERED` (`n_direct_cohort = 3`, `n_e_clear = 2`, `1/2` 4-half matched, `1/2` disagreed counterexample, `0` seabed shifts; `0/3` 4-half matches excluded PR [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) moving-bottom bounce at `h = 10 m`). Test `< 3.74 ms` IPI on multi-hydrophone/tagged recordings or steep-angle / tall-mooring (`h >= 20 m`) encounters.
 
@@ -123,6 +125,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4051 · Which caller role is worth checking?](role-check.md) For two hidden roles, a check of one endpoint linked to its own mark can recover the true switching fraction with a separate gap audit. Test calibration by context before using the method.
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
+
+[T-4098 · Which click could have moved?](click-differences.md) · @weals-theater · [#4098](https://github.com/DenisSergeevitch/whales2human/pull/4098). Two records can constrain differential marking variance. Test separate annotation and between-click error dependence on new calls.
 
 [T-4224 · Can two recorders put a limit on missing calls?](slot-coverage.md) Six marks occupy different brackets. Both recorders may still miss the same starts. Check continuous audio and clocks across file boundaries.
 
@@ -548,6 +552,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-4037 · Can earlier calls predict overlap timing?](../failed/past-pace.md) | Two forecasts failed. With both histories available the common-speed failures fell from 13 to 10 on 187 overlaps. Compare at the same history age and entry timing on fresh encounters. |
 | [T-4102 · Can times reveal opposite switching regimes?](unmarked-gaps.md) | Four separated timing differences can require both signs in a two-role model. A single caller with two states still fits. |
 | [T-4142 · When omissions and mistaken entries combine](mixed-switches.md) | At 28 bad entries the contrast survives 134 omissions and can fail at 135. An audit needs a bound on how many starts each slot can hide. |
+| [T-4094 · When both reviewers miss a start](gap-witnesses.md) | Two fallible channels can calibrate a gap check. A shared blind spot can reverse the answer. |
 | [T-3070 · Did the photograph log keep sight of other adults after a splash?](tail-slap-photo-coverage.md) | Zero of 53 splash bouts and two of 131 quiet bouts have the planned prior named-adult dorsal roster. The camera-attention explanation remains open. Bring a continuous view of the same adults before and after a splash. |
 | [T-2844 · Two sperm whales dive side by side. Are they together again an hour later?](dive-mates.md) | In 53% of cases, against 46% for pairs that left from two clusters (+6 points, −11 to +23). No strong tie by the planned rule, weaker ties stay open. 45% of the pairs were not in one cluster at the next photograph, so note companions anew at every surfacing. [Same-date and gap coverage](dive-mates.md#how-many-pairs-can-be-compared-on-the-same-date-and-gap) is 4.0% of the mate target. Bring depth and position tags on two whales that leave side by side, or drone film over several dives. |
 | [T02 · Can the intervening start predict the overdue return?](pending-beat.md) | Inconclusive. Seek localized pairs with continuous coverage and no filter on return time. |
