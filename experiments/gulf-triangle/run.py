@@ -81,7 +81,16 @@ def eligible(x, y, portion, centres):
     counts = np.searchsorted(x, start + BLOCK) - np.searchsorted(x, start)
     good = inside & (counts >= 10)
     kept = x[(x >= lo) & (x < hi)]
-    return kept[good[(kept-lo)//BLOCK]], (int((~inside).sum()), int(inside.sum()-good.sum()), int(good.sum()))
+    coverage = int((~inside).sum()), int((inside & ~good).sum()), int(good.sum())
+    return kept[good[(kept-lo)//BLOCK]], coverage
+
+
+def ceiling(x, y, centre):
+    """Post-score check only. Each hit needs ten distinct Y marks."""
+    blocks = np.unique(x // BLOCK)
+    starts = blocks * BLOCK - centre * US
+    n = np.searchsorted(y, starts + BLOCK + BAND) - np.searchsorted(y, starts - BAND)
+    return len(np.unique(blocks[n >= 10] // 30))
 
 
 def hits(x, y, centre, width):
@@ -157,8 +166,14 @@ def portion_fits(streams, portion, width, verbose):
             for c, s in scores.items():
                 if s.blocks or c in base.values():
                     print(" ", c, *s, max(0, s.bins-1))
-            print("  best shifted bins", max(s.bins for c, s in scores.items() if c not in base.values()),
+            shifted = [c for c in centres if c not in base.values()]
+            print("  best shifted bins", max(scores[c].bins for c in shifted),
                   "(unlisted centres have zero hits)")
+            limits = {c: ceiling(x, streams[j], c) for c in centres}
+            if any(scores[c].bins > limits[c] for c in centres):
+                raise ValueError("Hits exceed the number of possible bins")
+            print("  ceiling field/article/later/depth", *(limits[c] for c in base.values()),
+                  "shift range", min(limits[c] for c in shifted), max(limits[c] for c in shifted))
     return fits
 
 
@@ -180,6 +195,7 @@ def check(streams, width, verbose=True):
     early = portion_fits(streams, EARLY, width, verbose)
     predictions = list(predict(early))
     print("predicted AB AC BC", predictions, flush=True)
+    print("late")
     late = portion_fits(streams, LATE, width, verbose)
     errors = [None if t is None or fit.lag is None else abs(t-fit.lag)
               for (_, t), fit in zip(predictions, late, strict=True)]

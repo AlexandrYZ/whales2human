@@ -14,7 +14,7 @@ python -I experiments/gulf-triangle/run.py --control &&
 python -I experiments/gulf-triangle/run.py "$D/S429C/clall.txt"
 ```
 
-Expect seven tests, four matching planted and recovered labels,
+Expect eight tests, four matching planted and recovered labels,
 then 425, 481, 560 eligible blocks early and 180, 180, 33 late.
 The real run prints `Decision shift won` and `Sensitivity shift won`.
 An absent prediction is printed as `(None, None)`. Empty hit rows
@@ -25,8 +25,8 @@ is descriptive. It does not rerank the competitors.
 
 ## Coverage check added after scoring, 28 December 2026
 
-The 33 remaining late BC blocks could be packed into only two
-ten-minute bins. Even three or more bins need enough marks on Y.
+The 33 remaining late BC blocks might be too concentrated in time.
+Even three or more bins need enough marks on Y.
 Before counting these opportunities, define an upper bound on
 support for each centre d. Use exactly the original eligible X
 blocks. For a block starting at s, require at least ten retained

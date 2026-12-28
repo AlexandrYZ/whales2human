@@ -165,6 +165,12 @@ establishes the onset of movement, continuous attachment, the emitter,
 the arrival of a direct sound or its reception. Earlier movement and
 a common schedule remain possible. There is no independent repeat here.
 
+[Matching clicks with gaps in the lists](../failed/gulf-triangle.md)
+did not verify these offsets. On the same Gulf trio, nearby time
+shifts beat the four proposed schedules on all three early pairs
+(@ivanbaluta, [#4388](https://github.com/DenisSergeevitch/whales2human/pull/4388)). No alignment qualified to
+predict the delay on a different pair later.
+
 ## Does click timing help outside the Gulf?
 
 **In three Dominica encounters outside the original nine, only one of

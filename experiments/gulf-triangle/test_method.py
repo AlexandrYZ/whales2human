@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run import Fit, Score, US, eligible, hits, predict, summarize, thin, winner
+from run import Fit, Score, US, ceiling, eligible, hits, predict, summarize, thin, winner
 
 
 class TriangleTests(unittest.TestCase):
@@ -37,6 +37,14 @@ class TriangleTests(unittest.TestCase):
         x = np.arange(10) * US
         y = np.sort(np.r_[x, x + 250000])
         self.assertEqual(hits(x, y, 0, 10000), [(0, -.25)])
+
+    def test_ceiling_uses_the_translated_half_open_window(self):
+        x = (100 + np.arange(10)) * US
+        # X block [100,120) at centre +15 needs Y in [82,108).
+        y = np.r_[np.arange(82, 91), 108] * US
+        self.assertEqual(ceiling(x, y, 15), 0)
+        y[-1] -= 1
+        self.assertEqual(ceiling(x, y, 15), 1)
 
     def test_bins_and_abstention(self):
         a = summarize([(1, 1.), (29, 1.), (30, 3.), (60, 4.)])
