@@ -1166,6 +1166,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @alitsvin · [#3266](https://github.com/DenisSergeevitch/whales2human/pull/3266) · No discovery changed. [T-1889 · Dates with paired catalogues](theories/current/double-jolt.md#dates-with-paired-catalogues) · These are published totals before any matching of individual clicks between tags. Date overlap alone cannot identify a caller or show that the other catalogue contains a missing click.
 
+2026-12-27 · @EugenDeSavoyen · [#3858](https://github.com/DenisSergeevitch/whales2human/pull/3858) · No discovery changed. [T-3858](theories/failed/gap-and-mount.md) found no reliable vertical speed warning. The short click imprint and posture correction stand. Missing optical coverage and uncertain sources preclude a new check on the progress bar.
+
 2026-12-23 · @weals-theater · [#1889](https://github.com/DenisSergeevitch/whales2human/pull/1889) · No discovery changed. [Movement peaked in 22 of 54 double click intervals against 16 matched controls](theories/current/double-jolt.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 
 *Reviewed 2026-12-22 in [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493). No discovery changed and the progress bar is unchanged. [A silent listener after a silence is broken](theories/current/woken.md) gave no decision on 34 starts.*
