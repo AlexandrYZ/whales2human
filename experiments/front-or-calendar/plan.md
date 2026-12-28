@@ -46,7 +46,7 @@ For each month: the whales minus the mean of all months of the same name, and th
 
 Not that the whales do not migrate: the seasons at both places, one against the other, are not touched. Not that they do not track food: the front is seen at the surface, thousands of kilometres away, and is only one sign of it.
 
-## Amended before the count, 28 December, 20:50 UTC
+## Amended before the count, 28 December, 20:44 UTC
 
 The adviser read this plan and named five points. No number for California or for CB has been worked out by us at this time.
 

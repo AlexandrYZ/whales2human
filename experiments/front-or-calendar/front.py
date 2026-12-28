@@ -32,68 +32,165 @@ def line(files):
         d["longitude"] %= 360
         d = d[d.longitude.between(180, 200)]
         d["month"] = pd.to_datetime(d.time).dt.strftime("%Y-%m")
-        out[pathlib.Path(f).stem] = {m: np.mean([north(p.index.to_numpy(float), p[c].to_numpy(float)) for c in p]) for m, g in d.groupby("month") for p in [g.pivot(index="latitude", columns="longitude", values=d.columns[-2])]}
+        out[pathlib.Path(f).stem] = {
+            m: np.mean([north(p.index.to_numpy(float), p[c].to_numpy(float)) for c in p]) for m, g in d.groupby("month") for p in [g.pivot(index="latitude", columns="longitude", values=d.columns[-2])]
+        }
     pd.DataFrame(out).sort_index().round(3).to_csv(HERE / "front.csv", index_label="month")
 
 
 def series(folder):
-    """the whales by month, and the front as the authors have it"""
+    """the whales by month, the front as the authors have it, how much of each month was recorded, and the slope by days"""
     folder = pathlib.Path(folder)
     p = pd.read_csv(folder / "presence.csv")
-    california = 100 * p.groupby(name(p.year, p.month)).yn.mean()
+    p["m"] = name(p.year, p.month)
     h = pd.read_csv(folder / "AllSites_HourlyBinaryData.csv")
-    h["month"] = pd.to_datetime(h.tbin, format="mixed").dt.strftime("%Y-%m")
-    share = lambda d: 100 * d.groupby("month").PreAbs.sum() / (d.groupby("month").Effort_Sec.agg(lambda x: x.clip(upper=3600).sum()) / 3600)
+    t = pd.to_datetime(h.tbin, format="mixed")
+    h["m"], h["day"], h["recorded"] = t.dt.strftime("%Y-%m"), t.dt.floor("D"), h.Effort_Sec.clip(upper=3600) / 3600
+    share = lambda d: 100 * d.groupby("m").PreAbs.sum() / d.groupby("m").recorded.sum()
+    slope = h[h.Site == "CB"]
     g = pd.read_csv(folder / "goa_perc.csv", encoding="utf-8-sig").dropna(subset=["perc"])
-    old = pd.Series(g.perc.to_numpy(float), index=name(g.year, g.month))
-    whales = {"California": california, "Gulf of Alaska, slope": share(h[h.Site == "CB"]), "Gulf of Alaska, all sites": share(h[h.Region == "GOA"]), "Gulf of Alaska, the paper": old}
-    theirs = pd.concat([pd.Series(d.nptz_lat.to_numpy(float), index=name(d.year, d.month)) for d in (pd.read_csv(folder / f, encoding="utf-8-sig") for f in ("NPTZ_monthly_new.csv", "NPTZ_monthly_goa_new.csv"))])
-    return whales, theirs
+    whales = {"California": 100 * p.groupby("m").yn.mean(), "Gulf of Alaska, slope": share(slope), "Gulf of Alaska, all sites": share(h[h.Region == "GOA"])}
+    whales["Gulf of Alaska, the paper"] = pd.Series(g.perc.to_numpy(float), index=pd.Index(name(g.year, g.month)))
+    theirs = pd.concat(
+        [pd.Series(d.nptz_lat.to_numpy(float), index=name(d.year, d.month)) for d in (pd.read_csv(folder / f, encoding="utf-8-sig") for f in ("NPTZ_monthly_new.csv", "NPTZ_monthly_goa_new.csv"))]
+    )
+    long = lambda x: pd.PeriodIndex(x.index, freq="M").days_in_month
+    n, hours = p.groupby("m").yn.count(), slope.groupby("m").day.count()
+    covered = {"California": n / long(n), "Gulf of Alaska, slope": hours / long(hours) / 24}
+    d = slope.groupby("day").agg(m=("m", "first"), hours=("PreAbs", "size"), heard=("PreAbs", "max"))
+    d = d[d.hours >= 12]
+    return whales, theirs, covered, 100 * d.groupby("m").heard.mean()
 
 
-def usual(x):
-    """a month minus the mean of all months of the same name"""
-    return x - x.groupby(x.index.str[5:]).transform("mean")
+def without(x, months, trend=False, step=None):
+    """what is left of x without the mean of each calendar month, and if wanted without a straight trend in time and a step at one month"""
+    columns = [(months.str[5:] == m).astype(float) for m in sorted(set(months.str[5:]))]
+    if trend:
+        columns.append(pd.PeriodIndex(months, freq="M").asi8 - pd.Period(months[0], "M").ordinal)
+    if step:
+        columns.append((months >= step).astype(float))
+    c = np.column_stack(columns)
+    return x - c @ np.linalg.lstsq(c, x, rcond=None)[0]
 
 
 def moved(front, months, years=0, before=0):
     """the front of these months, moved by whole years, or that of some months before"""
     p = pd.PeriodIndex(months, freq="M") + 12 * years - before
-    return pd.Series(front.reindex(p.strftime("%Y-%m")).to_numpy(), index=months)
+    return front.reindex(p.strftime("%Y-%m")).to_numpy(float)
 
 
-def r(whales, front):
-    return usual(whales).corr(usual(front))
-
-
-def others(whales, front, sign, before=0):
-    """r in the right years, and how many of the other years have one at least as far in the expected direction"""
-    all_ = {}
+def ranks(whales, front, sign, before=0, **how):
+    """r in the right years, how many of the other years have one at least as far in the expected direction, and all of them"""
+    months, all_ = whales.index, {}
+    w = without(whales.to_numpy(float), months, **how)
     for y in range(-80, 81):
-        f = moved(front, whales.index, y, before)
-        if f.notna().all():
-            all_[y] = r(whales, f)
+        f = moved(front, months, y, before)
+        if not np.isnan(f).any():
+            all_[y] = np.corrcoef(w, without(f, months, **how))[0, 1]
     wrong = {y: v for y, v in all_.items() if abs(y) > 1}
-    return all_[0], sum(sign * v >= sign * all_[0] for v in wrong.values()), len(wrong), min(wrong), max(wrong)
+    return all_[0], sum(sign * v >= sign * all_[0] for v in wrong.values()), wrong
 
 
-def tell(place, whales, front, sign, before=0):
-    v, n, of, first, last = others(whales, front, sign, before)
-    print(f"{place}: {len(whales)} months, r as they are {whales.corr(moved(front, whales.index, 0, before)):+.2f}, without the usual season {v:+.2f}, expected {'more' if sign > 0 else 'less'} than 0. As far that way {n} of {of} other years ({n / of:.0%}), moved by {first} to {last}")
+def tell(place, whales, front, sign, note="", **how):
+    v, n, wrong = ranks(whales, front, sign, **how)
+    plain = np.corrcoef(whales, moved(front, whales.index, 0, how.get("before", 0)))[0, 1]
+    print(
+        f"{place}{note}: {len(whales)} months, r as they are {plain:+.2f}, without the usual season {v:+.2f}. As far {'above' if sign > 0 else 'below'} 0: {n} of {len(wrong)} other years ({n / len(wrong):.0%}), moved by {min(wrong)} to {max(wrong)}"
+    )
+    return v
+
+
+def forecast(place, whales, front, leave=()):
+    """each year left out in turn: the calendar alone against the calendar and the front"""
+    d = pd.DataFrame({"w": whales, "f": moved(front, whales.index)}, index=whales.index)
+    d["year"], d["m"] = d.index.str[:4], d.index.str[5:]
+    d = d[~d.year.isin(leave)]
+    out = []
+    for y, test in d.groupby("year"):
+        train = d[d.year != y]
+        mean = train.groupby("m")[["w", "f"]].mean()
+        a = train[["w", "f"]] - mean.loc[train.m].to_numpy()
+        slope = (a.w * a.f).sum() / (a.f**2).sum()
+        test = test[test.m.isin(mean.index)]
+        base = mean.loc[test.m]
+        out.append(pd.DataFrame({"year": y, "calendar": test.w.to_numpy() - base.w.to_numpy(), "front": test.w.to_numpy() - base.w.to_numpy() - slope * (test.f.to_numpy() - base.f.to_numpy())}))
+    e = pd.concat(out)
+    root = lambda x: np.sqrt((x**2).mean())
+    print(
+        f"{place}, forecast{' without ' + ', '.join(leave) if leave else ''}: error with the calendar alone {root(e.calendar):.1f}, with the front {root(e.front):.1f} points. By year:",
+        ", ".join(f"{y} {root(g.calendar):.0f}/{root(g.front):.0f}" for y, g in e.groupby("year")),
+    )
+
+
+def planted(place, whales, front, sign):
+    """how often would the rule of 5% find a relation of this strength? Planted into the whales with the front of each wrong year"""
+    months = whales.index
+    w = without(whales.to_numpy(float), months)
+    f = {y: without(v, months) for y in range(-80, 81) if not np.isnan(v := moved(front, months, y)).any()}
+    for target in (0.3, 0.5, 0.7):
+        found = 0
+        for y, x in f.items():
+            x = x / x.std()
+            rest = w - (w * x).mean() * x
+            n = rest + sign * x * rest.std() * target / np.sqrt(1 - target**2)  # r is now the target
+            others = [np.corrcoef(n, v)[0, 1] for k, v in f.items() if abs(k - y) > 1]
+            found += np.mean([sign * v >= target for v in others]) <= 0.05
+        print(f"{place}: a planted r of {sign * target:+.1f} is found by the rule in {found} of {len(f)} cases ({found / len(f):.0%})")
 
 
 SIGN = {"California": -1, "Gulf of Alaska, slope": 1, "Gulf of Alaska, all sites": 1, "Gulf of Alaska, the paper": 1}
+TWO = ("California", "Gulf of Alaska, slope")
 
 if __name__ == "__main__":
     if sys.argv[1] == "line":
         line(sys.argv[2:])
         sys.exit()
     fronts = pd.read_csv(HERE / "front.csv", index_col="month")
-    whales, theirs = series(sys.argv[2])
+    whales, theirs, covered, days = series(sys.argv[2])
+    old = "Gulf of Alaska, the paper"
     if sys.argv[1] == "old":
-        tell("Gulf of Alaska, the paper", whales["Gulf of Alaska, the paper"], fronts.ersst, 1)
-        x = whales["Gulf of Alaska, the paper"]
-        print(f"   with the authors' own front {r(x, theirs.reindex(x.index)):+.2f}, as they are {x.corr(theirs.reindex(x.index)):+.2f}")
+        tell(old, whales[old], fronts.ersst, 1)
+        f = theirs.reindex(whales[old].index)
+        print(f"   with the authors' own front {np.corrcoef(without(whales[old].to_numpy(), f.index), without(f.to_numpy(), f.index))[0, 1]:+.2f}")
     if sys.argv[1] == "count":
-        for place in ("California", "Gulf of Alaska, slope"):
+        for place in TWO:
             tell(place, whales[place], fronts.ersst, SIGN[place])
+    if sys.argv[1] == "beside":
+        print("How strong must a relation be to be seen?")
+        for place in TWO:
+            planted(place, whales[place], fronts.ersst, SIGN[place])
+        print("\nA forecast, percent of days (California) or of hours (Gulf)")
+        for place in TWO:
+            forecast(place, whales[place], fronts.ersst)
+        forecast("California", whales["California"], fronts.ersst, ["2016"])
+        print("\nWhat could make a false yes or no")
+        c, g = whales["California"], whales["Gulf of Alaska, slope"]
+        tell("California", c.drop("2017-06"), fronts.ersst, -1, ", trend and a step at the new hydrophone taken out", trend=True, step="2017-07")
+        tell("California", c, fronts.ersst, -1, ", trend taken out", trend=True)
+        tell("California", c[c.index > "2017-06"], fronts.ersst, -1, ", after June 2017")
+        tell("California", c[covered["California"].reindex(c.index) >= 0.8], fronts.ersst, -1, ", months with 80% of the days")
+        tell("California", c[c.index.str[:4] != "2016"], fronts.ersst, -1, ", without 2016")
+        tell("Gulf of Alaska, slope", g, fronts.ersst, 1, ", trend taken out", trend=True)
+        tell("Gulf of Alaska, slope", g[covered["Gulf of Alaska, slope"].reindex(g.index) >= 0.8], fronts.ersst, 1, ", months with 80% of the hours")
+        tell("Gulf of Alaska, slope", days, fronts.ersst, 1, ", percent of days")
+        for y in sorted(set(g.index.str[:4])):
+            print(f"   the slope without {y}: r {ranks(g[g.index.str[:4] != y], fronts.ersst, 1)[0]:+.2f}", end="")
+        print()
+        for y in sorted(set(c.index.str[:4])):
+            print(f"   California without {y}: r {ranks(c[c.index.str[:4] != y], fronts.ersst, -1)[0]:+.2f}", end="")
+        print("\n\nOther series of the front")
+        for place in TWO:
+            tell(place, whales[place], fronts.hadisst, SIGN[place], ", HadISST")
+        f = theirs.reindex(c.index)
+        print(f"California, the authors' own front: r {np.corrcoef(without(c.to_numpy(), c.index), without(f.to_numpy(), c.index))[0, 1]:+.2f}")
+        print("\nOther months of the whales")
+        tell(old, whales[old], fronts.ersst, 1)
+        tell("Gulf of Alaska, all sites", whales["Gulf of Alaska, all sites"], fronts.ersst, 1)
+        print("\nThe front some months before the whales, exploratory")
+        for place in TWO:
+            for k in (1, 2, 3):
+                tell(place, whales[place], fronts.ersst, SIGN[place], f", {k} months before", before=k)
+        print("\nMonths and what was recorded")
+        for place in TWO:
+            x = covered[place]
+            print(f"{place}: {len(x)} months, recorded in the middle {x.median():.0%}, below 80%:", ", ".join(f"{m} {v:.0%}" for m, v in x[x < 0.8].items()))
