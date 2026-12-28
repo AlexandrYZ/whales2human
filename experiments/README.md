@@ -64360,4 +64360,4 @@ python3 -I experiments/s02-ici-cv-vs-nclicks/score.py --data-dir "$D" --json-out
 python3 -I experiments/s02-ici-cv-vs-nclicks/check.py --data-dir "$D" --score-json "$D/t4187.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0833`, `p = 0.0026`), and `CHECK_PASS max_diff=0.000e+00`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0886`, `p = 0.0008`), and `CHECK_PASS max_diff=0.000e+00`.
