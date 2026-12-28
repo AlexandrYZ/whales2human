@@ -296,6 +296,7 @@ Reviewed 2026-12-27 · [#3936](https://github.com/DenisSergeevitch/whales2human/
 
 
 
+2026-12-27 · @SeiOkami with Codex · [#3955](https://github.com/DenisSergeevitch/whales2human/pull/3955) · No discovery changed. The [coverage audit](https://github.com/SeiOkami/whales2human/blob/fcf31afc9b0c46620aaafde713652b2628f3550a/experiments/recheck-s01-two-mark-participation/README.md) issued 14 windows on one date; nine resolved both marks and no date fold could be scored.
 *Reviewed 2026-12-23 in [#1919](https://github.com/DenisSergeevitch/whales2human/pull/1919) by @SeiOkami. No discovery changed and the progress bar is unchanged. [Crowding and planted coda recovery](theories/current/hawaii-crowding.md) is inconclusive under its plan: any-run mean -0.011, only 2/5 encounters negative, and leaving out 19 July flips the mean to +0.029; coda-run and exact-whole means are positive. Post-score diagnostics show quiet-made recovery at 99.7% and the July 19 crowded cells have small denominators. This is an exploratory detector audit using a minute-level direction proxy, not event-level masking or whale behavior.*
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3605](https://github.com/DenisSergeevitch/whales2human/pull/3605) · No discovery changed. [T-3605](experiments/partner-history/README.md) Eight of twelve dates improved. Model and reconstructed windows differ from the source paper. No independent listener assignment.
 
@@ -556,6 +557,8 @@ Reviewed 2026-12-26 in [#3300](https://github.com/DenisSergeevitch/whales2human/
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3453](https://github.com/DenisSergeevitch/whales2human/pull/3453) · No discovery changed. [T-3453](experiments/echo-dependence/README.md) All figures condition on no waveform echo veto. This tests shared detector errors, with no estimate of how common they are at sea.
 
 Reviewed 2026-12-26 in [#3293](https://github.com/DenisSergeevitch/whales2human/pull/3293) by @eugeneasib. No discovery changed. [T-3293 · Can a turn remove its own vote in the planned coda test?](theories/current/course-window-audit.md) These are constructed cases. No estimate of bias in the 445 real moments or evidence of unblinding. HEAR stays at 3/4.
+
+2026-12-27 · @raphaelorlev · [#3948](https://github.com/DenisSergeevitch/whales2human/pull/3948) · No discovery changed. [T-3948 · A stationary neighbour can fill a pause](theories/current/late-track.md) in both additional checks of #3198. This synthetic assignment example changes no progress check.
 
 2026-12-26 · @raphaelorlev with OpenAI Codex · [#3558](https://github.com/DenisSergeevitch/whales2human/pull/3558) · No discovery changed. A [synthetic pace calibration check](theories/current/pace-gate.md) found a shortcut discrepancy. [Updated power estimates](theories/current/pace-gate.md#follow-up-before-the-field-score) change no field score or progress level.
 
@@ -6951,6 +6954,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-26 · @crimeacs · [#3671](https://github.com/DenisSergeevitch/whales2human/pull/3671) · No discovery changed and the progress bar is unchanged. [T-3671](theories/current/minke-arrival.md) asks the table of [T-2687](theories/current/boing-answer.md) again: the quiet of slow minke whales starts about 12 s after a neighbour's call arrives, at every distance, and planted recorder faults do not copy it. Compared only within single calls it is not shown. Same rows, another species, no sound checked.
 2026-12-27 · @ormeilu · [#3712](https://github.com/DenisSergeevitch/whales2human/pull/3712) · No discovery changed. [Recovery during an existing pause](theories/current/pause-age.md) had one matched date and equal outcomes. Listener remains open.
 2026-12-27 · @sergekzhr · [#3887](https://github.com/DenisSergeevitch/whales2human/pull/3887) · No discovery changed and the progress bar is unchanged. [T-3887](theories/current/heard-or-not.md) pooled the stand-ins of 288 published listener pages. After review and a third reading the real cue beat a displaced one on 142 of 255 and an unheard one on 55 of 126 (before: 136 of 248 and 46 of 106), no lean on either by the plan, narrowly on the first. It uses reused encounters only and bears on no row of the discovery table.
+
+2026-12-27 · @SeiOkami with Codex · [#3956](https://github.com/DenisSergeevitch/whales2human/pull/3956) · No discovery changed. The [regional audit](theories/current/mediterranean-regional-rhythm.md) had three scorable pairs against six required. The same-visit comparison concerns local variation and is sensitive to one pair.
 
 2026-12-27 · @ormeilu · [#3715](https://github.com/DenisSergeevitch/whales2human/pull/3715) · No discovery changed. [T-297](theories/current/inward-heading.md) admits opposite listener movements in all six windows with repeat calls. One reused encounter supplies no Listener check.
 
