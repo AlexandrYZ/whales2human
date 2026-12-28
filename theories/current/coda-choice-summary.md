@@ -20,7 +20,7 @@ A *coda* is a short sequence of clicks. Some studies group codas by count alone.
 
 ## Which prediction are you testing?
 
-At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues after click five. Adding whether A reached six to B’s prefix and history reduced mean squared error by .000165 on seven reused dates, below the .005 target.
+At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues after click five. Adding whether A reached six to B’s prefix and history reduced mean squared error by .000165 on seven reused dates, below the .005 target. When [only marks visible on one recorder](sixth-selection.md) were used, adding A raised error by .002517. The sign depends on disputed credit and an incomplete interval series.
 
 [Conditioning on recording and previous count](sixth-context.md) leaves only five groups in which the number of joint sixths can change.
 
@@ -36,6 +36,8 @@ At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues
 | Longer shared history helps | For type plus duration, adding the partner’s completed calls saved [0.033 bits per coda](../failed/coda-context.md#what-we-compared) on 2,065 calls with partner calls before and after (95% interval −0.033 to +0.124). | [T-1111](../failed/coda-context.md#checks) still missed its 0.05-bit minimum without requiring a later call. [T-1530](../failed/call-memory.md#result) found that B’s own older calls helped predict form when recent calls counted more. That gain was unclear for count alone. |
 | A’s type predicts a different type from B | [T-1533](../failed/content-test.md#results) found no clear association after accounting for habit and removing direct copies. Its 897 pairs came from 11 groups of nearby dates. May 2018 added 157 pairs in one group. | In [T-1994](../failed/content-loss.md#same-number-of-omissions-different-outcomes), 1,000 simulations yielded 932 detections of a planted rule under random loss and 610 when the same number of omissions targeted the shortest delays. That extreme case has no measured field rate. |
 | A’s earlier type helps after a switch | [Delayed type](https://github.com/DenisSergeevitch/whales2human/pull/3730) raised exact-form Brier loss from .538286 to .545699 on 36 returns. | Half the returns also scored in [third form](https://github.com/DenisSergeevitch/whales2human/pull/3684). [One return](../../experiments/return-reuse/README.md) carries the gain over history on that subset. |
+
+**Was the form new to B?** The [foreign-type test](../failed/foreign-type.md) counted four matches in 162 returns after a form absent from B’s last two to five calls. [Looking further back](../../experiments/foreign-history/README.md) found earlier B marks in three. The fourth had only two prior B calls on record. On the sole match with an alternative in that minute, the form also appeared first in a third role within the bout. Seek cases where the roles offer different predictions.
 
 **How much a "no" is worth** *(added 25 December 2026 in [#2806](https://github.com/DenisSergeevitch/whales2human/pull/2806))*. With an extra copied rhythm hidden in about every eleventh coda, 0 of 16 tests of this kind noticed it, among them T-251, T-252, T-298 and T-1111 ([T-2806](planted-answer.md)). A single "not shown" therefore says little about rare copying.
 
@@ -54,7 +56,7 @@ For [two initiators and a third voice](third-coda.md), the next recorded type ma
 
 ## What would change the answer?
 
-[T-3160](historical-count-clock.md) found eight earlier Dominica dates with enough different counts for the approach comparison under an ideal ordering. Only four could qualify even granting every indexed clip link. No verified sequence emerged from the surviving indexed fragments.
+[T-3160](historical-count-clock.md) found eight earlier Dominica dates with enough different counts for the approach comparison under an ideal ordering. Only four could qualify even granting every indexed clip link. No verified sequence emerged from the surviving indexed fragments. On 23 January 2005, [allowing two separate returns and one new time offset](../../experiments/count-fragment-order/README.md) leaves six candidates. All six contradict the samples if the cuts come from one unchanged mono channel.
 
 Look for unused encounters with independently identified callers, verified arrivals and continuous coverage. Seek cases where the two histories disagree, including uncommon counts. [Switching classifiers](copy-verdict.md) can remove the choice itself. A [later call from A](../failed/coda-context.md#a-flaw-in-our-plan-and-what-the-test-could-have-seen) might reflect B’s answer, so it cannot by itself separate copying from shared activity.
 
