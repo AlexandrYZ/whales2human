@@ -32,6 +32,19 @@ Within regular (`even`) sperm whale codas (`m >= 3`, `max(mean_ICI)/min(mean_ICI
 - **Strongest limitation:** Opening-step asymmetry varies across regional dialects and coda types (`m >= 3`), and `S01`/`S02`/`S782M` pool multiple unlocalized callers per day.
 - **Next decisive test:** Compare `ln(ICI_1 / ICI_2)` across single localized callers within shared coda types in multiple oceans.
 
+
+
+## Dominica (`S01`) Single-View Sensitivity (`tools/coda-pairs.csv`)
+
+The frozen `S01` results above are **recording-row counts** (which retain both views of dual-tag calls listed in `tools/coda-pairs.csv` and 57 `5-NOISE` rows). Retaining the frozen recording-row scores intact and re-evaluating `S01` after keeping one view per linked pair in `tools/coda-pairs.csv` and excluding `5-NOISE` rows yields:
+
+| `S01` Spec | Frozen (recording rows) | Frozen Mean (`p`) | Single-View (`n` rows, days) | Single-View Mean (`p`, pos days) |
+| --- | ---: | ---: | ---: | ---: |
+| `P1` | 2370 | +0.0098 (0.38836) | 2213 (51 d) | +0.0096 (0.40066, 26/51) |
+| `G1` | 2358 | +0.0066 (0.54695) | 2204 (50 d) | +0.0056 (0.59874, 25/50) |
+| `G2` | 1651 | -0.0101 (0.45745) | 1520 (29 d) | -0.0090 (0.51125, 12/29) |
+
+
 ## Reproduction
 
 ```bash
