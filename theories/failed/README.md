@@ -7,6 +7,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
+| [T-4387 · Gulf call and dive phase](gulf-phase.md) | The date interval for the gain included zero. | Keep the distinction between echo direction and a listener response. |
 | [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
 | [T-3860 · Matching intervening calls](common-history.md) | One unequal list reversed the ranking. | Keep both recorder histories. |
 | [T-3842 · Two recorder switches](view-history.md) | The full ranking reversed on omitting one score. | Separate gap measurements from history. |

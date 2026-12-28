@@ -65397,4 +65397,6 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 ## Where history changes errors
 
+[T-4387 · Gulf calls beyond dive phase](gulf-phase/README.md) · [Plan](gulf-phase/plan.md) · [Replay](gulf-phase/README.md#replay)
+
 [T-3897 plan](history-transfer/plan.md) · [Replay](history-transfer/README.md) · [Report](../theories/failed/history-transfer.md). Separate input and training changes in #3860.
