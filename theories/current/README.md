@@ -43,6 +43,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3816 · Switching and recorded steps](lag-parity.md) On 194 forward and 197 reverse targets it gained .00976 and .01419 nats. Changing 15 lags cost the deletion win. Test both definitions on new direct arrivals.
 
+[T-4101 · Transferring rhythm between lengths](coda-interiors.md) · @weals-theater · [#4101](https://github.com/DenisSergeevitch/whales2human/pull/4101). Both forecasts failed. Can outer bends distinguish two exact profiles that agree in the middle?
+
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
 [T-3376 · Can a quarter millisecond change which clicks we count?](bin-origin.md) Moving bin boundaries changed 222 weak placements and zero strong controls. Test natural starts on new dates at equal false detections per hour.
@@ -294,8 +296,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
-
-[T-4101 · Transferring rhythm between lengths](coda-interiors.md) · @weals-theater · [#4101](https://github.com/DenisSergeevitch/whales2human/pull/4101). Both forecasts failed. Can outer bends distinguish two exact profiles that agree in the middle?
 
 | Track | What a new contributor could bring |
 | --- | --- |
