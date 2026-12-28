@@ -1,26 +1,12 @@
-counted 2026-12-28 07:21:13 UTC, plan 19e2db4316
-SPERM WHALES NOTICED FROM SEISMIC SHIPS IN THE GULF OF MEXICO WHILE THE AIRGUNS WORKED. Ranges of 95%, whole ships drawn anew
-   SEEN, and the same whales heard: six reports not looked into before              8 of   41 =  20% (3 to 37), 11 ships
-ANSWER to the forecast that the hydrophones miss more than half of the sperm whales that are seen: yes
-   SEEN, and the same whales heard: all eight reports                              25 of   92 =  27% (16 to 40), 17 ships
-   SEEN, and any sperm whale heard from that ship on that day: all eight           27 of   92 =  29% (17 to 43), 17 ships
-   HEARD, by day or night, and the same whales seen: all eight                      9 of   57 =  16% (6 to 37), 15 ships
-ship by ship: seen, of these heard, heard in all
-   TGSA4-2025        Fulmar Explorer      1   1   0
-   TGSA4-2025        Sanco Swift          0   0   1
-   TGSAW1-2026       Eagle Explorer       6   0   4
-   TGSAW1-2026       Sanco Swift          9   4   1
-   ViridienLIII-2025 Fulmar Explorer      4   1   1
-   ViridienLIII-2025 Sanco Swift          1   0   2
-   WGE5-2024         Artemis Athene      14   1   1
-   WGE5-2024         REM Andes            9   3  22
-   WGE5-2024         Sanco Spirit        10   5  10
-   WGE7-2024         Artemis Athene       1   0   0
-   WGE7-2024         Rem Andes            3   2   2
-   WGE7-2024         Sanco Spirit         1   0   0
-   WGE8-2025         Artemis Odyssey      8   2   4
-   WGE8-2025         Fulmar Explorer      5   3   3
-   WGE8-2025         Rem Andes            5   3   2
-   WGE9-2026         Fulmar Explorer      5   0   1
-   WGE9-2026         Rem Andes            7   0   2
-   bpMadDog-2026     the one ship         3   0   1
+GROUPS OF SPERM WHALES SEEN FROM SEISMIC SHIPS IN THE GULF OF MEXICO WHILE THE SOURCE WAS ACTIVE, and joined by the report with a record of the hydrophones. Ranges of 95%
+   the planned count: six reports not looked into before                                  16 of  41 =  39% (25 to 46), 6 ships
+ANSWER to the forecast that fewer than half are joined: yes
+      the same, each ship in each survey drawn alone                                      16 of  41 =  39% (27 to 49), 11 ships in surveys
+   all eight reports                                                                      33 of  92 =  36% (22 to 44), 7 ships
+   one of these links is disputed: without it 32 of 92
+NOT PLANNED
+   nearest to the source under 1,500 m                                                    29 of  46 =  63% (40 to 82), 7 ships
+   1,500 m and farther. For these the reports print the list alone, no story               4 of  46 =   9% (0 to 21), 7 ships
+   the source was shut down for the whale, and then silent for 30 minutes or more         30 of  42 =  71% (50 to 86), 7 ships
+   of these with no record of the hydrophones named: {'cleared 30 min after it was last seen': 6, 'not clear': 4, 'seen to leave': 2}
+   shutdowns of less than 30 minutes: 5, joined 0

@@ -27,3 +27,16 @@ The program gives back the answer of a made-up whale ([output](cues-made.txt)).
 **The forecast holds.** Both miss less than the product at 10, 20 and 30 minutes in both seas. The reviewing agent counted again with a program of its own: 0 of 46,025 moments off Dominica and 4 of 35,214 marks off Norway are missed by both in 30 minutes, 150 and 156 in 20. Our 0.0% for Norway is rounded.
 
 Looks that we had not planned are in [cues-after.txt](cues-after.txt) and [gulf.txt](gulf.txt): the bare numbers, the count with the dives without listed clicks put back, eyes and ears that notice little, and the one depth record from the Gulf. In the first version of the poor ears a minute could hold a click that came after the watch. The reviewer found it, and it moved one number by 0.01 points.
+
+### Poor eyes
+
+*Not planned, worked out after the count ([output](cues-after.txt)).*
+
+A minute above 2 m is a chance to be seen, not a sighting. In a long rest a sperm whale breathes 1.37 times a minute (0.81 to 1.93, [Silva and others 2026](https://doi.org/10.1093/conphys/coag024)). If eyes notice it in only some of these minutes, and each minute is a new chance, half an hour off Dominica misses:
+
+| Eyes notice it in | no minute | 1% of the minutes | 3% | 10%, one blow in thirteen | 30%, one in four |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ears that hear every click | 12% | 10% | 8% | **4% (1 to 6)** | 0.3% |
+| Ears that notice 10% of the minutes with clicks | 27% | 25% | 20% | **10% (8 to 12)** | 2.6% |
+
+**In fog no minute is a new chance.** If the view is clear in one watch of ten and closed for the whole of the other nine, the first line still misses 11% with the best of eyes.
