@@ -18,7 +18,7 @@
 | Offered | |
 | Came of it | |
 
-**A second person has checked it:** @sergey-nechaev took the day from the name of each tag instead of the date column, and [it holds](dates/check-sergey-nechaev.md). The check with three lines of the table alone is his, too.
+**A second person has looked at it:** @sergey-nechaev checked lines 88 and 89 himself and signed that [it holds](dates/check-sergey-nechaev.md). His Claude Code (Opus 5.6) counted all rows again, by the day in the name of each tag, and found the check with three lines of the table alone.
 
 ## The same dates in S19A
 
