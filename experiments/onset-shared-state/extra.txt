@@ -114,8 +114,153 @@ G   as that plan counted                            |  136   6.8 ( 5.8- 8.0) |  
   2.19  development minute +1   F:A   here   441  second program   385
   2.14  development company     E     here   145  second program   182
   2.09  development company     F:E   here    68  second program    94
+  2.08  test        minute +1   E     here   110  second program   142
+  2.04  development minute -1   2038  here   339  second program   292
+  2.03  test        around +1   E     here   126  second program   159
 
-This program with the seeds of the second one, test set. Studies at p <= .05 of 2,000, and mean scores
-  reference  A 143 B 79 C 117 D 107 E 137 E2 864 F:A 91 F:E 113 F:E2 100 G 97 2038 66 3274 73, mean A -0.0025, mean E -0.0015, mean E2 -0.0197
-  beta 0     A 154 B 103 C 136 D 94 E 133 E2 753 F:A 117 F:E 102 F:E2 116 G 96 2038 90 3274 69, mean A -0.0025, mean E +0.0009, mean E2 -0.0177
-  minute +1  A 1150 B 916 C 387 D 97 E 142 E2 639 F:A 954 F:E 129 F:E2 127 G 93 2038 931 3274 351, mean A -0.0177, mean E +0.0015, mean E2 -0.0162
+This program with the seeds of the second one. Studies at p <= .05 of 2,000, and the same from recount.txt
+  test        reference  A 143 B 79 C 117 D 107 E 137 E2 864 F:A 91 F:E 113 F:E2 100 G 97 2038 66 3274 73, mean A -0.0025, mean E -0.0015, mean E2 -0.0197
+              there      A 143 B 79 C 117 D 107 E 137 E2 864 F:A 91 F:E 113 F:E2 100 G 92 2038 66 3274 73   not the same: G
+  test        beta 0     A 154 B 103 C 136 D 94 E 133 E2 753 F:A 117 F:E 102 F:E2 116 G 96 2038 90 3274 69, mean A -0.0025, mean E +0.0009, mean E2 -0.0177
+              there      A 154 B 103 C 136 D 94 E 133 E2 753 F:A 117 F:E 102 F:E2 116 G 91 2038 90 3274 69   not the same: G
+  test        minute +1  A 1150 B 916 C 387 D 97 E 142 E2 639 F:A 954 F:E 129 F:E2 127 G 93 2038 931 3274 351, mean A -0.0177, mean E +0.0015, mean E2 -0.0162
+              there      A 1150 B 916 C 387 D 97 E 142 E2 639 F:A 954 F:E 129 F:E2 127 G 88 2038 931 3274 351   not the same: G
+  test        company    A 125 B 86 C 116 D 91 E 121 E2 877 F:A 87 F:E 102 F:E2 88 G 117 2038 63 3274 58, mean A -0.0016, mean E -0.0007, mean E2 -0.0192
+              there      A 125 B 86 C 116 D 91 E 121 E2 877 F:A 87 F:E 102 F:E2 88 G 100 2038 63 3274 58   not the same: G
+  test        hour       A 122 B 80 C 97 D 99 E 134 E2 964 F:A 76 F:E 86 F:E2 96 G 87 2038 64 3274 44, mean A -0.0017, mean E -0.0031, mean E2 -0.0209
+              there      A 122 B 80 C 97 D 99 E 134 E2 964 F:A 76 F:E 86 F:E2 96 G 102 2038 64 3274 44   not the same: G
+  test        day        A 128 B 66 C 99 D 25 E 790 E2 1623 F:A 128 F:E 702 F:E2 253 G 51 2038 62 3274 91, mean A -0.0044, mean E -0.0173, mean E2 -0.0303
+              there      A 128 B 66 C 99 D 25 E 790 E2 1623 F:A 128 F:E 702 F:E2 253 G 53 2038 62 3274 91   not the same: G
+  development company    A 152 B 91 C 143 D 90 E 182 E2 431 F:A 106 F:E 94 F:E2 106 G 90 2038 64 3274 60, mean A +0.0005, mean E -0.0029, mean E2 -0.0164
+              there      A 152 B 91 C 143 D 90 E 182 E2 431 F:A 106 F:E 94 F:E2 106 G 95 2038 64 3274 60   not the same: G
+  development day        A 191 B 102 C 200 D 71 E 133 E2 304 F:A 199 F:E 48 F:E2 57 G 57 2038 86 3274 7, mean A +0.0058, mean E -0.0014, mean E2 -0.0132
+              there      A 191 B 102 C 200 D 71 E 133 E2 304 F:A 199 F:E 48 F:E2 57 G 64 2038 86 3274 7   not the same: G
+
+A fitted cell against the beginnings placed evenly, study by study. gained: found in the cell and not in the reference
+  test set, minute fitted to its own excess at the measured excess, strength -0.054
+    A       171 ->   159   gained    8  lost   20    -2.3
+    B       104 ->   112   gained   18  lost   10    +1.5
+    C       135 ->   125   gained   15  lost   25    -1.6
+    D        95 ->    93   gained   24  lost   26    -0.3
+    E       124 ->   114   gained   16  lost   26    -1.5
+    E2      826 ->   827   gained   44  lost   43    +0.1
+    F:A     134 ->   130   gained    8  lost   12    -0.9
+    F:E      94 ->    89   gained   12  lost   17    -0.9
+    F:E2     85 ->    84   gained   13  lost   14    -0.2
+    G       101 ->   100   gained   26  lost   27    -0.1
+    2038     90 ->    89   gained    9  lost   10    -0.2
+    3274     59 ->    47   gained    4  lost   16    -2.7
+  test set, minute fitted to its own excess at the low end, strength -0.596
+    A       171 ->   281   gained  233  lost  123    +5.8   more than 3
+    B       104 ->   348   gained  289  lost   45   +13.4   more than 3
+    C       135 ->   209   gained  135  lost   61    +5.3   more than 3
+    D        95 ->    97   gained   81  lost   79    +0.2
+    E       124 ->   110   gained   42  lost   56    -1.4
+    E2      826 ->   885   gained  200  lost  141    +3.2   more than 3
+    F:A     134 ->   398   gained  323  lost   59   +13.5   more than 3
+    F:E      94 ->    91   gained   47  lost   50    -0.3
+    F:E2     85 ->    80   gained   39  lost   44    -0.5
+    G       101 ->   122   gained   67  lost   46    +2.0
+    2038     90 ->   251   gained  212  lost   51    +9.9   more than 3
+    3274     59 ->    15   gained    3  lost   47    -6.2   more than 3
+  test set, minute fitted to its own excess at the high end, strength +0.511
+    A       171 ->   495   gained  360  lost   36   +16.3   more than 3
+    B       104 ->   332   gained  274  lost   46   +12.7   more than 3
+    C       135 ->   207   gained  132  lost   60    +5.2   more than 3
+    D        95 ->   102   gained   77  lost   70    +0.6
+    E       124 ->   128   gained   50  lost   46    +0.4
+    E2      826 ->   746   gained  113  lost  193    -4.6   more than 3
+    F:A     134 ->   357   gained  285  lost   62   +12.0   more than 3
+    F:E      94 ->   109   gained   48  lost   33    +1.7
+    F:E2     85 ->   101   gained   51  lost   35    +1.7
+    G       101 ->   106   gained   56  lost   51    +0.5
+    2038     90 ->   328   gained  269  lost   31   +13.7   more than 3
+    3274     59 ->   176   gained  124  lost    7   +10.2   more than 3
+  test set, quarter fitted to its own excess at the measured excess, strength +0.044
+    A       171 ->   179   gained   13  lost    5    +1.9
+    B       104 ->   108   gained   12  lost    8    +0.9
+    C       135 ->   140   gained   22  lost   17    +0.8
+    D        95 ->    93   gained   26  lost   28    -0.3
+    E       124 ->   131   gained   16  lost    9    +1.4
+    E2      826 ->   814   gained   28  lost   40    -1.5
+    F:A     134 ->   132   gained   11  lost   13    -0.4
+    F:E      94 ->    94   gained   15  lost   15    +0.0
+    F:E2     85 ->    84   gained   12  lost   13    -0.2
+    G       101 ->   106   gained   26  lost   21    +0.7
+    2038     90 ->    92   gained    7  lost    5    +0.6
+    3274     59 ->    74   gained   18  lost    3    +3.3   more than 3
+  test set, quarter fitted to its own excess at the low end, strength -0.396
+    A       171 ->   149   gained   60  lost   82    -1.8
+    B       104 ->   143   gained   77  lost   38    +3.6   more than 3
+    C       135 ->   261   gained  192  lost   66    +7.8   more than 3
+    D        95 ->    91   gained   67  lost   71    -0.3
+    E       124 ->   127   gained   43  lost   40    +0.3
+    E2      826 ->   855   gained  151  lost  122    +1.8
+    F:A     134 ->   167   gained   78  lost   45    +3.0
+    F:E      94 ->   106   gained   44  lost   32    +1.4
+    F:E2     85 ->    85   gained   38  lost   38    +0.0
+    G       101 ->   112   gained   58  lost   47    +1.1
+    2038     90 ->   105   gained   58  lost   43    +1.5
+    3274     59 ->     8   gained    0  lost   51    -7.1   more than 3
+  test set, quarter fitted to its own excess at the high end, strength +0.411
+    A       171 ->   300   gained  158  lost   29    +9.4   more than 3
+    B       104 ->   177   gained  108  lost   35    +6.1   more than 3
+    C       135 ->   304   gained  227  lost   58   +10.0   more than 3
+    D        95 ->    80   gained   53  lost   68    -1.4
+    E       124 ->   124   gained   48  lost   48    +0.0
+    E2      826 ->   787   gained  114  lost  153    -2.4
+    F:A     134 ->   204   gained  118  lost   48    +5.4   more than 3
+    F:E      94 ->   101   gained   40  lost   33    +0.8
+    F:E2     85 ->   105   gained   48  lost   28    +2.3
+    G       101 ->   115   gained   60  lost   46    +1.4
+    2038     90 ->   173   gained  107  lost   24    +7.3   more than 3
+    3274     59 ->   274   gained  215  lost    0   +14.7   more than 3
+  development set, minute fitted to its own excess at the measured excess, strength +0.308
+    A       167 ->   216   gained   84  lost   35    +4.5   more than 3
+    B        95 ->   136   gained   65  lost   24    +4.3   more than 3
+    C       151 ->   158   gained   49  lost   42    +0.7
+    D        99 ->   103   gained   56  lost   52    +0.4
+    E       178 ->   158   gained   36  lost   56    -2.1
+    E2      441 ->   419   gained   74  lost   96    -1.7
+    F:A     114 ->   158   gained   72  lost   28    +4.4   more than 3
+    F:E      86 ->    98   gained   33  lost   21    +1.6
+    F:E2    100 ->   105   gained   39  lost   34    +0.6
+    G        88 ->   102   gained   51  lost   37    +1.5
+    2038     80 ->   118   gained   57  lost   19    +4.4   more than 3
+    3274     73 ->   101   gained   42  lost   14    +3.7   more than 3
+  development set, minute fitted to its own excess at the low end, strength -0.508
+    A       167 ->   242   gained  137  lost   62    +5.3   more than 3
+    B        95 ->   178   gained  118  lost   35    +6.7   more than 3
+    C       151 ->   170   gained   87  lost   68    +1.5
+    D        99 ->   104   gained   75  lost   70    +0.4
+    E       178 ->   172   gained   71  lost   77    -0.5
+    E2      441 ->   485   gained  142  lost   98    +2.8
+    F:A     114 ->   212   gained  136  lost   38    +7.4   more than 3
+    F:E      86 ->    87   gained   36  lost   35    +0.1
+    F:E2    100 ->   103   gained   34  lost   31    +0.4
+    G        88 ->   105   gained   64  lost   47    +1.6
+    2038     80 ->   148   gained   98  lost   30    +6.0   more than 3
+    3274     73 ->    38   gained    8  lost   43    -4.9   more than 3
+  development set, minute fitted to its own excess at the high end, strength +1.078
+    A       167 ->   584   gained  490  lost   73   +17.6   more than 3
+    B        95 ->   459   gained  415  lost   51   +16.9   more than 3
+    C       151 ->   258   gained  195  lost   88    +6.4   more than 3
+    D        99 ->    97   gained   83  lost   85    -0.2
+    E       178 ->   167   gained   98  lost  109    -0.8
+    E2      441 ->   368   gained  134  lost  207    -4.0   more than 3
+    F:A     114 ->   481   gained  431  lost   64   +16.5   more than 3
+    F:E      86 ->    98   gained   59  lost   47    +1.2
+    F:E2    100 ->   102   gained   61  lost   59    +0.2
+    G        88 ->   100   gained   65  lost   53    +1.1
+    2038     80 ->   404   gained  367  lost   43   +16.0   more than 3
+    3274     73 ->   237   gained  186  lost   22   +11.4   more than 3
+
+Clicks in the 20 s before a beginning over the same at every start time of the recording, minus one: the `before` of C
+  test set, the tables as they are: +4.3% (-3.5 to +13.7), 54 weeks
+  development set, the tables as they are: -2.9% (-13.7 to +7.2), 25 weeks
+  test set, 200 studies, placed evenly: -0.7%
+  test set, 200 studies, quarter -0.396: -5.3%
+  test set, 200 studies, quarter +0.411: +4.3%
+  test set, 200 studies, quarter +0.557: +6.2%
+  test set, 200 studies, quarter +1.000: +12.1%
+  test set, 200 studies, quarter +2.000: +25.8%

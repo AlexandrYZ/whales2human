@@ -1,7 +1,7 @@
 """Runs made after the first run of state.py, on 28 December 2026. None is in the plan. T-4582
 
-    python3 -I experiments/onset-shared-state/extra.py            all four parts, three minutes on twelve cores
-    python3 -I experiments/onset-shared-state/extra.py day        one of them: day, quarter, agree, seeds
+    python3 -I experiments/onset-shared-state/extra.py            all six parts, ten minutes on twelve cores
+    python3 -I experiments/onset-shared-state/extra.py day        one of them: day, quarter, agree, seeds, paired, clicks
     python3 -I experiments/onset-shared-state/extra.py --jobs 4   processes to use (default: all cores)
 
 day       Is the world `day` many worlds or one? The parts of one day by their size, the scores that the pairing by day
@@ -12,8 +12,12 @@ quarter   The window `quarter` fitted to the excess of the quarter before, where
 
 agree     The two programs side by side: every cell that both ran, from output.txt and recount.txt as they are kept.
           The seeds differ, so the studies found are compared as two shares of 2,000.
-seeds     Three cells of this program with the seeds of the second one, 500,000 to 501,999, to tell a difference of
-          seeds from a difference of programs.
+seeds     Eight cells of this program with the seeds of the second one, 500,000 to 501,999, to tell a difference of
+          seeds from a difference of programs. The five of part 1 were asked by a review.
+paired    The cells of one set share their seeds, so a cell and its reference are the same 2,000 studies. For the fitted
+          cells: the studies found in one and not in the other, and (gained - lost) / sqrt(gained + lost). Asked by a review.
+clicks    The 20 s before a beginning in the unit that C reads: clicks, against every start time of the recording.
+          On the tables as they are, and in six worlds of 200 studies. Asked by a review.
 
 Standard library only. Reads the tables of T-2038 in experiments/slow-listeners, unchanged."""
 import collections
@@ -135,6 +139,22 @@ THEIRS = {"A": "A", "B": "B+", "C": "C", "D": "D+", "E": "E", "E2": "E2", "F sco
           "F score of E2": "FE2+", "G": "G+", 'rule "a reaction"': "rule B", 'rule "a drop is seen"': "rule C"}
 
 
+def second():
+    """The studies found in every cell of recount.txt, by (set, cell, comparison)"""
+    theirs, cell = {}, None
+    for line in (Path(__file__).resolve().parent / "recount.txt").read_text().splitlines():
+        m = re.match(r"== cells: (\w+) set \(.*?\), (?:part \d )?([\w+\- ]+?); 2000 studies", line)
+        if m:
+            cell = (m.group(1), m.group(2))
+        elif line.startswith("== "):
+            cell = None
+        elif cell:
+            m = re.match(r"   (.+?)\s+(\d+)/2000", line)
+            if m and m.group(1) in THEIRS:
+                theirs[cell + (THEIRS[m.group(1)],)] = int(m.group(2))
+    return theirs
+
+
 def agree():
     here = Path(__file__).resolve().parent
     mine, cell = {}, None
@@ -151,17 +171,7 @@ def agree():
             for key, name in state.NAMES.items():
                 if key in state.JUDGED and line.startswith(name):
                     mine[cell + (key,)] = int(line.split("|")[1].split()[0])
-    theirs, cell = {}, None
-    for line in (here / "recount.txt").read_text().splitlines():
-        m = re.match(r"== cells: (\w+) set \(.*?\), (?:part \d )?([\w+\- ]+?); 2000 studies", line)
-        if m:
-            cell = (m.group(1), m.group(2))
-        elif line.startswith("== "):
-            cell = None
-        elif cell:
-            m = re.match(r"   (.+?)\s+(\d+)/2000", line)
-            if m and m.group(1) in THEIRS:
-                theirs[cell + (THEIRS[m.group(1)],)] = int(m.group(2))
+    theirs = second()
     both = sorted(set(mine) & set(theirs))
     apart = []
     for key in both:
@@ -172,18 +182,77 @@ def agree():
     print(f"\n{len(cells)} cells in both outputs, {len(both)} pairs of shares. Standard errors apart: "
           f"above 2 in {sum(z > 2 for z, _ in apart)}, above 2.5 in {sum(z > 2.5 for z, _ in apart)}, above 3 in {sum(z > 3 for z, _ in apart)}. "
           f"Of {len(both)} pairs of fair draws about {0.0455 * len(both):.0f}, {0.0124 * len(both):.0f} and {0.0027 * len(both):.1f} are expected.")
-    for z, key in sorted(apart, reverse=True)[:12]:
+    for z, key in sorted(apart, reverse=True)[:15]:
         print(f"  {z:4.2f}  {key[0]:11s} {key[1]:11s} {state.SHORT[key[2]]:5s} here {mine[key]:5d}  second program {theirs[key]:5d}")
 
 
 # ------------------------------------------------------------------ seeds
 def seeds(jobs):
-    print("\nThis program with the seeds of the second one, test set. Studies at p <= .05 of 2,000, and mean scores")
+    theirs = second()
+    print("\nThis program with the seeds of the second one. Studies at p <= .05 of 2,000, and the same from recount.txt")
     with Pool(jobs) as pool:
-        for name, world in (("reference", None), ("beta 0", ("minute", 0.0)), ("minute +1", ("minute", 1.0))):
-            res = pool.map(state.one, [("test", world, s) for s in range(500000, 502000)], chunksize=10)
-            print(f"  {name:10s} " + " ".join(f"{state.SHORT[k]} {state.found(res, k)}" for k in state.JUDGED)
+        for records, name, world in (("test", "reference", None), ("test", "beta 0", ("minute", 0.0)), ("test", "minute +1", ("minute", 1.0)),
+                                     ("test", "company", "company"), ("test", "hour", "hour"), ("test", "day", "day"),
+                                     ("development", "company", "company"), ("development", "day", "day")):
+            res = pool.map(state.one, [(records, world, s) for s in range(500000, 502000)], chunksize=10)
+            here = {k: state.found(res, k) for k in state.JUDGED}
+            there = {k: theirs[records, name, k] for k in state.JUDGED}
+            other = [state.SHORT[k] for k in state.JUDGED if here[k] != there[k]]
+            print(f"  {records:11s} {name:10s} " + " ".join(f"{state.SHORT[k]} {here[k]}" for k in state.JUDGED)
                   + "".join(f", mean {k} {sum(r['score ' + k] for r in res) / len(res):+.4f}" for k in ("A", "E", "E2")))
+            print(f"  {'':11s} {'there':10s} " + " ".join(f"{state.SHORT[k]} {there[k]}" for k in state.JUDGED)
+                  + "   not the same: " + (", ".join(other) or "none"), flush=True)
+
+
+# ------------------------------------------------------------------ paired
+def hit(r, key):
+    return bool(r[key]) if key.startswith("rule") else r[key] <= 0.05
+
+
+def paired(jobs):
+    print("\nA fitted cell against the beginnings placed evenly, study by study. gained: found in the cell and not in the reference")
+    with Pool(jobs) as pool:
+        run = lambda records, world: pool.map(state.one, [(records, world, s) for s in range(2000)], chunksize=10)
+        for records in ob.RECORDS:
+            study = state.own(records)
+            minute = [state.fitted(study, "minute", v) for v in state.ranged(state.excess_rows(study, ob.MINUTE))[:3]]
+            worlds = [("minute", b) for b in minute]
+            if records == "test":
+                worlds += [("quarter", fitted_quarter(study, v)) for v in state.ranged(state.excess_rows(study, 3))[:3]]
+            even = run(records, ("minute", 0.0))
+            for (window, beta), what in zip(worlds, ("at the measured excess", "at the low end", "at the high end") * 2):
+                res = run(records, (window, beta))
+                print(f"  {records} set, {window} fitted to its own excess {what}, strength {beta:+.3f}")
+                for key in state.JUDGED:
+                    gained = sum(hit(r, key) and not hit(e, key) for r, e in zip(res, even))
+                    lost = sum(hit(e, key) and not hit(r, key) for r, e in zip(res, even))
+                    z = (gained - lost) / math.sqrt(gained + lost) if gained + lost else 0.0
+                    print(f"    {state.SHORT[key]:5s} {state.found(even, key):5d} -> {state.found(res, key):5d}   gained {gained:4d}  lost {lost:4d}   {z:+5.1f}"
+                          + ("   more than 3" if abs(z) > 3 else ""), flush=True)
+
+
+# ------------------------------------------------------------------ clicks
+def click_rows(study):
+    """(week, clicks of the listeners in the four steps before a beginning, the same averaged over every start time)"""
+    return [(u.week, u.table.four[f - 4], u.table.before) for u in study.units for f in u.marks.floor]
+
+
+def clicks():
+    print("\nClicks in the 20 s before a beginning over the same at every start time of the recording, minus one: the `before` of C")
+    for records in ob.RECORDS:
+        b, c = ob.by_weeks(None, click_rows(state.own(records)))
+        got = sorted(ob.dot(count, b) / ob.dot(count, c) - 1 for count in ob.draws(len(b)))
+        print(f"  {records} set, the tables as they are: {100 * (sum(b) / sum(c) - 1):+.1f}% ({100 * got[25]:+.1f} to {100 * got[974]:+.1f}), {len(b)} weeks")
+    study = state.own("test")
+    own_fit = [fitted_quarter(study, v) for v in state.ranged(state.excess_rows(study, 3))[1:3]]
+    plan_fit = state.fitted(study, "quarter", state.ranged(state.excess_rows(study, ob.MINUTE))[2])
+    recs = ob.records_of("test")
+    for world in (("minute", 0.0), ("quarter", own_fit[0]), ("quarter", own_fit[1]), ("quarter", plan_fit), ("quarter", 1.0), ("quarter", 2.0)):
+        total = 0.0
+        for seed in range(200):
+            rows = click_rows(ob.make_study(recs, random.Random(seed), "redrawn", state=world))
+            total += sum(r[1] for r in rows) / sum(r[2] for r in rows) - 1
+        print(f"  test set, 200 studies, {'placed evenly' if world[1] == 0 else f'{world[0]} {world[1]:+.3f}'}: {100 * total / 200:+.1f}%", flush=True)
 
 
 if __name__ == "__main__":
@@ -197,3 +266,7 @@ if __name__ == "__main__":
         agree()
     if not asked or "seeds" in asked:
         seeds(jobs)
+    if not asked or "paired" in asked:
+        paired(jobs)
+    if not asked or "clicks" in asked:
+        clicks()
