@@ -453,6 +453,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-4225 · What can initial angles distinguish?](contraction-test.md) On 292 histories a common nonexpanding rotation cannot match the planted change. Real movement breaks the restriction even before the cue. Check the motion reference first.
+
 [T-4247 · Does agreement between location fits settle travel time?](travel-window.md) On 51 of 140 previously accepted windows both answers fit the summary cutoff. Twelve also support both answers with each previous mark within 1 ms.
 
 [T-4245 · Can two opposite switching regimes be separated?](regime-audits.md) Two linked gap checks can fail at any record length. With at most two visible switching values, three suffice in the population law. Check power before use.
