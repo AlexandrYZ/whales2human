@@ -12,7 +12,17 @@ by [T-1799's prior check](../known-stop/plan.md#could-b-already-be-leaving),
 below its 30 m flag. The earlier calculation stands. Its unflagged
 cases cannot simply be counted as climbs that began later.
 
-## Two clocks for the end of a hunt
+## What the prior flag missed on 2 March
+
+See [T-1799 output lines 45–46](https://github.com/DenisSergeevitch/whales2human/blob/47a9f206b2d59246721a23d5213dad17c075a5a8/experiments/known-stop/output.txt#L45-L46)
+and [the two start and end lags](https://github.com/DenisSergeevitch/whales2human/blob/47a9f206b2d59246721a23d5213dad17c075a5a8/theories/failed/dive-order.md#L30-L31).
+In S429C the corresponding final marks have first-column IDs
+2273476 and 2252877 (A and B in the first pair), then 2277600 and
+2256662. [Recount](recount.txt) finds them from the end lags alone.
+The first B has no R flag at A's last mark. The second has R.
+[The rule](../known-stop/audit.py#L181-L184) compares median depths a
+minute apart. A steady climb that began only partway through that minute
+can pass this screen.
 
 Set zero at A's last listed usual click. Take the final stretch to
 water shallower than 100 m over which **every** sliding ten-second
@@ -35,11 +45,12 @@ are sensitivity checks, not measured error bounds. Posture labels
 also put B earlier by 12 and 98 s on nominal clocks, but the first
 sign changes at +30 s. The two definitions share pressure.
 
-No B onset between A's last mark and its rise in either pair. Put a
-fictitious end ten minutes earlier with the paths fixed and one of two
-falls between on the nominal clock (c3 → b4), two for the ten-second
-rule at −3 s. Both true endings also precede confirmation of an
-eight-minute gap on A. The timing rules out initiation of these
+Neither pair has the order **A stops, B rises, A rises**. On the
+nominal clock the first has the opposite order, A rises, B rises,
+A stops. The second has B rising first. Put a fictitious stop ten
+minutes earlier with both paths fixed and one of two has the proposed
+order (c3 → b4), two for the ten-second rule at −3 s. Both B last
+marks precede confirmation of an eight-minute gap on A. The timing rules out initiation of these
 pressure rises by that particular gap on these clocks, even allowing
 instantaneous propagation. B could have responded to earlier cues.
 There is no test here of a later change in pace.
@@ -66,25 +77,37 @@ orders as movement evidence.** I missed T-1632's [warning about
 phase_b onset](../behaviour-labels/README.md#checked-against-sound-22-december-2026).
 Taking the last ascent within each excursion [did not help](checks.txt).
 
-The label can even **split a dive**. Within the four runs on 2 March,
+## Four false surface labels on 2 March
+
+This is a fault of the derived labels. T-1799 used pressure directly.
+The flag result above does not depend on these labels. A surface
+label can **split a dive**. Within the four runs on 2 March,
 each of these five-second intervals is labelled surface by phase_b.
 Every one of its 50 raw pressure samples is deep.
 
-| Tag | Native seconds [start,end) | Depth range, m |
+| Tag and T-1632 bouts.csv line | Native seconds [start,end) | Depth range, m |
 | --- | --- | ---: |
-| 061c | 5340–5345 | 590.73–591.87 |
-| 061b | 8885–8890 | 616.18–618.18 |
-| 061b | 9510–9515 | 727.12–728.50 |
-| 061c | 7955–7960 | 596.09–599.11 |
+| 061c [L1224](https://github.com/DenisSergeevitch/whales2human/blob/47a9f206b2d59246721a23d5213dad17c075a5a8/experiments/behaviour-labels/bouts.csv#L1224) | 5340–5345 | 590.73–591.87 |
+| 061b [L1086](https://github.com/DenisSergeevitch/whales2human/blob/47a9f206b2d59246721a23d5213dad17c075a5a8/experiments/behaviour-labels/bouts.csv#L1086) | 8885–8890 | 616.18–618.18 |
+| 061b [L1090](https://github.com/DenisSergeevitch/whales2human/blob/47a9f206b2d59246721a23d5213dad17c075a5a8/experiments/behaviour-labels/bouts.csv#L1090) | 9510–9515 | 727.12–728.50 |
+| 061c [L1240](https://github.com/DenisSergeevitch/whales2human/blob/47a9f206b2d59246721a23d5213dad17c075a5a8/experiments/behaviour-labels/bouts.csv#L1240) | 7955–7960 | 596.09–599.11 |
 
-[Method B](../behaviour-labels/second.py) penalizes surface at depth
+For each half-open interval [i,j) check raw S06 p at zero-based
+indices 10i through 10j−1. All four rows have bottom in phase and
+surface in phase_b. These are counts within the two selected pairs
+only. We have no estimate for other dives.
+
+[Method B](../behaviour-labels/second.py#L25-L45) penalizes surface at depth
 but permits it. The sequence decoder can return to descent via surface.
 Check pressure before using a transition as a physical dive boundary.
 No change to the original labels or published scores.
 
 ## Limits and replay
 
-The pressure follow-up was chosen **after** the label disagreements.
+All calculations preceded the draft PR. The pressure follow-up was
+chosen **after** the label disagreements. We then reproduced the
+original prior flag and added source locators, with no change to onset
+rules. The independent program uses the same SciPy reader.
 One program and a separate backward scan by the same agent recover
 the two pairs and all four onset differences. The second uses only
 the reported end lag to locate each pair and verifies the start lag.

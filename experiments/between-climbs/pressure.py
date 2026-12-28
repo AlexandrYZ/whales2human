@@ -104,6 +104,10 @@ def run(folder):
             if abs(v[0] - u[0] - dt) <= 0.0051 and abs(v[1] - u[1] - de) <= 0.0051
         ]
         print(name)
+        # Exact T-1799 motion flag, separate from the 10-second prior measure.
+        k = int(np.floor(u[1] * 10))
+        change = np.median(b[k - 800 : k - 599]) - np.median(b[k - 200 : k + 1])
+        print("T-1799 B rise", round(float(change), 2), bool(change > 30))
         x = measure(a, day + "c", u, offset)
         y = measure(b, day + "b", v, 0)
         for advance in (0, 600):

@@ -1,5 +1,6 @@
 sw15_061 rows/usual/candidate runs 46870 46849 11
 c2b3
+T-1799 B rise 10.72 False
 sw15_061c surface? 3678 3680 4.67 6.89
 sw15_061c surface? 5340 5345 590.73 591.87
 sw15_061c surface? 6400 6401 4.91 6.3
@@ -17,6 +18,7 @@ advance 600 shift 0 prior A B -68.12 36.7 X-C Y-C Y-X (10,20) (564.59, 558.59) (
 advance 600 shift 3 prior A B -68.12 36.74 X-C Y-C Y-X (10,20) (564.59, 558.59) (568.75, 564.75) (4.16, 6.16)
 advance 600 shift 30 prior A B -68.12 47.02 X-C Y-C Y-X (10,20) (564.59, 558.59) (595.75, 591.75) (31.16, 33.16)
 c3b4
+T-1799 B rise 58.25 True
 sw15_061c surface? 7243 7245 3.83 6.14
 sw15_061c surface? 7955 7960 596.09 599.11
 sw15_061b surface? 13990 13993 4.77 9.16

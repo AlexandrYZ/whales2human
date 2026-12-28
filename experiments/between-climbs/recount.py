@@ -24,8 +24,10 @@ marks = checked(
     "sw15_061.txt", "6b4394b169a1b7b709aed29981ca541e4439cd119b16048cccb956046972e1f6"
 )
 data = {}
+locators = {}
 for row in marks.read_text().splitlines():
-    _, t, tag, _ = row.split()
+    number, t, tag, _ = row.split()
+    locators.setdefault((tag.strip('"')[-1], float(t)), number.strip('"'))
     data.setdefault(tag.strip('"')[-1], set()).add(float(t))
 
 
@@ -84,6 +86,7 @@ for lag in [233.20, 30.73]:
         for b in boundaries("b")
         if round(b[1] - a[1] - 3833.84, 2) == lag
     ]
+    print("S429C end IDs A B", locators["c", a[1]], locators["b", b[1]])
     c = a[1] + 3833.84
     print("B end lag", lag, "start lag", round(b[0] - a[0] - 3833.84, 2))
     # Post hoc: reproduce the exact T-1799 prior flag (inclusive 20 s windows).
