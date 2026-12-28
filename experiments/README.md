@@ -332,6 +332,9 @@ Expect 4/9 and 9/12 graded, pair error 32.29867° and 69.07846°, site error 32.
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
 Check why excluding overlaps reverses the estimate across 647 pairs and why a fixed three-second comparison of 100 repeats remains inconclusive.
 
+
+[T-297 · Which side adds inward speed?](../theories/failed/which-side.md#replay) · [Plan](which-side/plan.md) · [Scores](which-side/output.txt). On the two April 1 tags expect 3/9 for the listener, 1/9 for the caller, 6/9 for history and 3/9 before the cue.
+
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 [T-3362 · Random second review for unresolved encounter signs](listener-random-audit/README.md) · [Frozen plan](listener-random-audit/plan.md). Exact synthetic replay. At 75% sign-independent coverage, expect 83.29% power with up to ten reviews versus 10.01% without.
@@ -39210,6 +39213,17 @@ python3 hidden.py "$D/hidden"
 
 Expect the published directions in 30 of 30 recordings, and 94, 93 and 92% of the made-up rows found with no, one and two or more others within 30 degrees ([output](slow-per-whale/hidden.txt)). No step needs a manual decision.
 
+## Adding a hunting train
+
+[T-2803 audit](../theories/current/near-train.md) · [Plan and hashes](near-train/plan.md) · [Recorded output](near-train/output.txt). Use only 2022.parquet, 2023.parquet and 2024.parquet from the [single-click release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes) in a private DATA directory. Both commands check the release and local inputs. From the repository root with a separate private OUT directory, Python 3.14.6, DuckDB 2.0.1, NumPy 2.5.5, SciPy 1.18.1 and Numba 0.68.1 as tested, no manual labels:
+
+```sh
+python3 -I experiments/near-train/score.py DATA OUT
+python3 -I experiments/near-train/check.py DATA OUT
+```
+
+Expect 329 of 392 credits against 196 of 196, and 0/139 later target rows against 0/143. Compare [hosts.csv](near-train/hosts.csv) and [dates.csv](near-train/dates.csv) with OUT. The placement and forecast case tables stay in OUT. The independent listing and matching check must agree on every case.
+
 ## S62R seven-click ceiling
 
 [Plan](s62r-seven-ceiling-plan.md) · [scorer](s62r_seven_ceiling.py) · [separate recount](s62r_seven_ceiling_check.py) · [post hoc](s62r_seven_ceiling_posthoc.py) · [recorded output](s62r-seven-ceiling-output.md) · [second review](s62r_seven_ceiling_review2.py) ([output](s62r-seven-ceiling-review2-output.md)) · [third review](s62r_seven_ceiling_review3.py) ([output](s62r-seven-ceiling-review3-output.md)) · [result](../theories/current/seven-ceiling.md) · [S62R](../SOURCES.md#s62r-remote-codas).
@@ -52259,6 +52273,8 @@ python -I -X utf8 experiments/gulf-surface-witness/check.py INPUT_DIR
 Expect 4 GPS witnesses of 72 pressure opportunities at ±120 s, loss 0.9401234568 and 2 reversals among 17 resolved GPS orders.
 
 ## Left before the click
+
+[T-1362 · Which tag crossed first?](departure-order/README.md) · [Results](../theories/current/left-before-click.md#did-the-later-list-belong-to-the-later-diver). On the same five dates, 14 B crossings and 13 with both tracks.
 
 [Result](../theories/current/left-before-click.md) · [Plan](left-before-click/plan.md) · [Expected output](left-before-click/output.txt).
 Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)) and the v2 `prh` files of
