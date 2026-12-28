@@ -1255,6 +1255,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T02 · Opening shape during a reply](recheck-s01-fresh-opening-shape/README.md) · [Plan](recheck-s01-fresh-opening-shape/plan.md). Replay with Python 3.11+, NumPy and the pinned S01 CSV using the score.py and check.py commands in the analysis. Expect 307 primary pairs and 49 distinguishable predictions.
 
+[T-3955 · Two-mark participation](recheck-s01-two-mark-participation/README.md) · [Frozen plan](recheck-s01-two-mark-participation/plan.md) · [#3955](https://github.com/DenisSergeevitch/whales2human/pull/3955). Run the two Python replays with pinned S01 and S19A CSVs. Expect 14 issued windows, nine resolved pairs and zero evaluated dates.
+
 [T-3942 · Coda form coverage](recheck-tempo-shape-architecture-transfer/README.md) · [Plan](recheck-tempo-shape-architecture-transfer/plan.md) · [Result](../theories/current/coda-form-coverage.md). Replay score.py and check.py with the three pinned CSVs in the order given in the experiment README. No uneven form met common support.
 
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
