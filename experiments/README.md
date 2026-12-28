@@ -1,7 +1,5 @@
 # Reproduce the findings
 
-[T-385 · Did the full two-second buzz cue fit before the warning?](buzz-receipt/README.md) · [Plan](buzz-receipt/plan.md) · [Replay](buzz-receipt/README.md#replay) · [Independent count](buzz-receipt/recount.py). Nine of 218 decisions were early under the stated limits. No delayed ending was excluded.
-
 [T-1362 · Gulf dive delays](../theories/current/first-click-cue.md#which-delay-repeats-for-the-same-whale) · [Plan](gulf-latency/plan.md) · Run `python3 -I experiments/gulf-latency/score.py` offline. Expect 201.14 s versus 97.67 s and a passing range check on [published summaries](gulf-latency/output.txt).
 
 [T-3806 · Post-bout angular recipient coverage](../theories/current/slow-angular-paired-response.md) · [Plan](slow-angular-paired-response/plan.md) · [Output](slow-angular-paired-response/result.json) · [Independent check](slow-angular-paired-response/check.txt). Standard library: `python3 -I experiments/slow-angular-paired-response/score.py experiments/slow-listeners > /tmp/t3806-result.json`; `python3 -I experiments/slow-angular-paired-response/check.py experiments/slow-listeners /tmp/t3806-result.json`. Expect 8 primary-season pairs / 7 weeks, all five coverage-inconclusive; 1 late pair; independent recount agrees.
@@ -39679,6 +39677,8 @@ shifted scores and the preceding-activity confusion tables.
 
 [Report](../theories/failed/buzz-arrival.md) · [Plan](buzz-arrival/plan.md)
 · [Inputs, commands and checks](buzz-arrival/README.md)
+
+[T-385 · Did the full two-second buzz cue fit before the warning?](buzz-receipt/README.md) · [Plan](buzz-receipt/plan.md) · [Replay](buzz-receipt/README.md#replay) · [Independent count](buzz-receipt/recount.py). Nine of 218 decisions were early under the stated limits. No delayed ending was excluded.
 
 Using two previously studied Norwegian pairs, compare the 12 early
 endings in [#350](https://github.com/DenisSergeevitch/whales2human/pull/350)
