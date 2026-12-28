@@ -188,6 +188,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3600 · A range rule overpredicts preserved intervals on hidden array channels](audible-listeners.md). Calibrate channels and test verified codas over new paths before counting listeners.
 
+[T-3905 · Matching spectra across tags](spectral-pairs.md) · Fine detail retrieved 12 of 34 linked views on 119 and 1 of 6 on 091 at 10% substitution. Equal-date retrieval was 25.98% for detail, 0% for broad balance and 5% for count. Check a threshold fixed on separate dates with independently localized sources and measured bearings. @eugeneasib · [#3905](https://github.com/DenisSergeevitch/whales2human/pull/3905) Review update. Continuous random distances average 10.92% on 119 and 14.29% on 091. The 5% count score reflects ties. Evidence for detail comes mainly from 119, with one of six on 091 readily explained by chance.
+
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict.md). Bound how much path curvature or changed direction estimates could explain.
 
 [T-3601 · Seventeen fresh dates would be too few in four simulated response tests](encounter-power.md). Verify independent encounter coverage and rerun the design with measured error rates before any confirmatory test.

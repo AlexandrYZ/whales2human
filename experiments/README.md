@@ -1630,6 +1630,8 @@ The post-review sensitivity drops 244a/245a and 255b/c from both training and te
 python -I experiments/recheck-pursuit-before-stroke-drop/omit_affected.py "$D/Supplementary_data.Rdata"
 ```
 
+**T-3905 · Matching spectra across tags** · @eugeneasib · [#3905](https://github.com/DenisSergeevitch/whales2human/pull/3905) · Fine detail retrieved 12 of 34 linked views on 119 and 1 of 6 on 091 at 10% substitution. Equal-date retrieval was 25.98% for detail, 0% for broad balance and 5% for count. [Report and replay](spectral-pairs/README.md) · [Plan](spectral-pairs/plan.md) · [Output](spectral-pairs/result.txt). Review update. Continuous random distances average 10.92% on 119 and 14.29% on 091. The 5% count score reflects ties. Evidence for detail comes mainly from 119, with one of six on 091 readily explained by chance.
+
 ## Regular search-click level vs. click interval beyond 3D kinematics (`S299R`)
 
 [T-2963 result](../theories/current/s299r-rc-source-level-vs-pace.md) · [Frozen plan](s299r-rc-source-level-vs-pace/plan.md)
