@@ -1,0 +1,183 @@
+"""T-2648 follow-up. Direct swaps between matched search trains. See plan.md."""
+import argparse
+import sys
+from itertools import product
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "click-imprint"))
+import order
+from score import template, vector
+
+ANCHORS = [0, 16, 32, 47]
+INNER = np.setdiff1d(np.arange(48), ANCHORS)
+
+
+def match(late):
+    """Greedy, chronological and blind to both sensors."""
+    duration = np.diff(late[:, ANCHORS], axis=1)
+    total = late[:, -1] - late[:, 0]
+    used = np.zeros(len(late), bool)
+    pairs = []
+    for i, row in enumerate(late):
+        if used[i]:
+            continue
+        candidates = np.flatnonzero(~used & (late[:, 0] - row[-1] >= 36))
+        if not len(candidates):
+            continue
+        a, b = duration[candidates], duration[i]
+        worst = (np.maximum(a, b) / np.minimum(a, b)).max(axis=1)
+        x, y = total[candidates], total[i]
+        allowed = (worst <= 1.10) & (np.maximum(x, y) / np.minimum(x, y) <= 1.05)
+        if allowed.any():
+            j = candidates[np.argmin(np.where(allowed, worst, np.inf))]
+            used[[i, j]] = True
+            pairs.append((i, j))
+    return np.asarray(pairs, dtype=int).reshape(-1, 2)
+
+
+def swap(trains, anchors):
+    """The two rows of each pair exchange their internal timing in both directions."""
+    other = trains[:, ::-1]
+    result = trains.copy()
+    for a, b in zip(anchors, anchors[1:]):
+        span = other[..., b] - other[..., a]
+        scale = (trains[..., b] - trains[..., a]) / span
+        rel = other[..., a+1:b] - other[..., a, None]
+        result[..., a+1:b] = trains[..., a, None] + rel * scale[..., None]
+    assert np.all(np.diff(result, axis=-1) > 0)
+    return result
+
+
+def compare(data, rate, early, trains, single=False):
+    # Each column is scored on the same raw samples for both candidate schedules.
+    d = np.diff(data.astype(float), 2, axis=0)
+    w = template(np.stack([vector(d, t, rate) for t in early]))
+
+    def scores(rows):
+        return np.array([vector(d, t, rate)[:3] @ w
+                         for t in rows.reshape(-1, 48)]).reshape(-1, 2, 3)
+
+    actual = scores(trains)
+    for anchors in ([ANCHORS, [0, 47]] if single else [ANCHORS]):
+        yield .5 + .5 * np.sign(actual - scores(swap(trains, anchors)))
+
+
+def control(early, late, rate, end, index):
+    rng = np.random.default_rng(28122026 + index)
+    raw = rng.standard_normal((int(np.ceil((end + 50) * rate)), 3))
+    yield "noise", raw
+    # Retain the same realization of nuisance motion for the pulse control.
+    at = np.concatenate([*early, *late]) * rate
+    j = at.astype(int)
+    f = at - j
+    np.add.at(raw[:, 0], j, .5 * (1 - f))
+    np.add.at(raw[:, 0], j + 1, .5 * f)
+    yield "pulse", raw
+
+
+def lift(scores):
+    return scores[..., 0] - scores[..., 1:].mean(axis=-1)
+
+
+def summarize(label, results):
+    days = {}
+    for day in order.DAYS:
+        rows = [results[tag].mean(axis=(0, 1)) for tag in day if tag in results]
+        if rows:
+            days[day[0][:-1]] = np.mean(rows, axis=0)
+    if not days:
+        print(label, "empty")
+        return days
+    votes = np.concatenate(list(results.values()))[:, :, 0]
+    values = np.stack(list(days.values()))
+    print(label, "tags/dates/pairs", len(results), len(days), len(votes),
+          "W/T/L", *(int((votes == v).sum()) for v in (1, .5, 0)))
+    for name, row in [*days.items(), ("average", values.mean(axis=0))]:
+        print(label, name, "actual/-17/+17/lift %", *(f"{100*v:.4f}" for v in (*row, lift(row))))
+    return days
+
+
+def diagnose(days, single):
+    values = np.stack(list(days.values()))
+    omitted = np.array([np.delete(values, i, axis=0).mean(axis=0) for i in range(len(days))])
+    for name, row in zip(days, omitted, strict=True):
+        print(f"omit {name} accuracy {row[0]:.4%} lift {lift(row):.4%}")
+    # Use the mean of the two date scores for adjacent May recordings.
+    joined = dict(days)
+    if "sw16_133" in days and "sw16_134" in days:
+        joined["May"] = (joined.pop("sw16_133") + joined.pop("sw16_134")) / 2
+    merged = lift(np.mean(list(joined.values()), axis=0))
+    delta = lift(values)
+    flips = np.array(list(product((-1, 1), repeat=len(days))))
+    count = int(((flips * delta).sum(axis=1) >= delta.sum()).sum())
+    print(f"positive dates {(delta > 0).sum()}/{len(days)}, May combined lift {merged:.4%}, "
+          f"date sign flips {count}/{len(flips)}")
+    all_scores = np.vstack((values.mean(axis=0), omitted))
+    return (np.all(all_scores[:, 0] >= .55) and np.all(lift(all_scores) >= .05)
+            and (delta > 0).mean() >= .75 and merged > 0
+            and lift(np.mean(list(single.values()), axis=0)) > 0)
+
+
+def main(table, folder):
+    clicks, bounds, pins = order.inputs(table)
+    labels = ("noise", "pulse") if folder is None else ("A", "single", "M", "wide")
+    results = {label: {} for label in labels}
+    n_early = n_late = 0
+    for index, tag in enumerate(t for day in order.DAYS for t in day):
+        print(tag, end=" ")
+        if folder is None:
+            early, late = order.blocks(clicks[tag], *bounds[tag])
+            rate = 12.5 if tag == "sw16_134a" else 10
+        else:
+            raw, rate, early, late = order.record(tag, folder, clicks, bounds, pins)
+        n_early += len(early)
+        n_late += len(late)
+        if min(len(early), len(late)) < 20:
+            print(tag, "insufficient blocks")
+            continue
+        late = np.array(late)
+        pairs = match(late)
+        print(tag, "pairs/unmatched", len(pairs), len(late) - 2 * len(pairs))
+        if len(pairs) < 5:
+            continue
+        trains = late[pairs]
+        distance = rate * abs(trains - swap(trains, ANCHORS))[..., INNER].mean(axis=(1, 2))
+        wide = distance >= 1
+        print(tag, f"median samples {np.median(distance):.4f}", "at least one", wide.sum())
+        if folder is None:
+            for label, data in control(early, late, rate, bounds[tag][1], index):
+                results[label][tag], = compare(data, rate, early, trains)
+        else:
+            primary, simple = compare(raw["A"], rate, early, trains, single=True)
+            results["A"][tag] = primary
+            results["single"][tag] = simple
+            results["M"][tag], = compare(raw["M"], rate, early, trains)
+            if wide.any():
+                results["wide"][tag] = primary[wide]
+            for name, value in (("win", 1), ("loss", 0)):
+                ix = np.flatnonzero((primary[..., 0] == value).all(axis=1))
+                if len(ix):
+                    print(tag, name, "both directions, late blocks", *(pairs[ix[0]] + 1))
+    assert (n_early, n_late) == (2005, 2445)
+    days = {label: summarize(label, rows) for label, rows in results.items()}
+    first = labels[0]
+    if len(days[first]) < 6 or sum(map(len, results[first].values())) < 100:
+        print("Insufficient coverage")
+    elif folder is None:
+        null = np.mean(list(days["noise"].values()), axis=0)
+        pos = np.mean(list(days["pulse"].values()), axis=0)
+        print("Control gates", abs(lift(null)) < .05 and pos[0] >= .55 and lift(pos) >= .05)
+    else:
+        print("Observed gates", diagnose(days["A"], days["single"]))
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("table", type=Path)
+    mode = cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--control", action="store_true")
+    mode.add_argument("folder", nargs="?", type=Path)
+    args = cli.parse_args()
+    main(args.table, args.folder)

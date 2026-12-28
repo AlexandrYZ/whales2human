@@ -125,3 +125,21 @@ Run with Python 3.12, NumPy 2.2.6, SciPy 1.15.3, one BLAS thread.
 First `python -I experiments/matched-search-rhythm/run.py clall.txt --control`,
 then `python -I experiments/matched-search-rhythm/run.py clall.txt S06`.
 Independently reconstruct pair counts and the main scores before review.
+
+## After scoring - 28 December 2026
+
+The main comparison gave 62.54% against 51.71% shifted and one
+rescaling gave 66.55% against 49.57%. Both substitutes still stretch
+gaps. Could rescaling or changing the precision of the listed times
+make them easier to reject?
+
+On the same pairs add one descriptive accelerometer check. Translate
+each entire donor train by the difference between the two endpoint
+midpoints, rounded to the nearest whole second (NumPy rint, ties to
+even). No stretching or separate shifts of individual marks. Keep all
+47 donor gaps and the subsecond positions. Use the same template, two
+directions, shifts and aggregation. Check that the donor and receiving
+midpoints differ by at most half a second and no gap changes by more
+than 1e-9 s. This relaxes the endpoint and section constraints. It
+tests whether rescaling is necessary for a preference, without changing
+the primary decision or isolating a single cause.
