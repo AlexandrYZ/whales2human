@@ -501,6 +501,17 @@ def main() -> None:
         before_list = run(draft)
         assert before_list.returncode == 0 and "1 pages, 3 numbers or links to look at by hand." in before_list.stdout, before_list.stdout
 
+        # A link is followed to its file, so the report names the file. A line break in that name stays
+        # inside the line: it cannot make a line of its own that passes for a note of the tool.
+        with tempfile.TemporaryDirectory() as odd:
+            place = Path(odd).resolve()
+            (place / "a\nNOTE: forged\u2028NOTE: too.md").write_text("Nothing here.\n", encoding="utf-8")
+            (place / "alias.md").symlink_to("a\nNOTE: forged\u2028NOTE: too.md")
+            (place / "guide.md").write_text("It was 5153 in [the study](alias.md).\n", encoding="utf-8")
+            forged = run(str(place / "guide.md"), "--root", str(place), "--accepted", "--note-numbers", "--list", str(lists / "none.csv"))
+            assert forged.returncode == 0 and "5153 not on a\\nNOTE: forged\\u2028NOTE: too.md: not on the list" in forged.stdout, forged.stdout + forged.stderr
+            assert [line[:15] for line in forged.stdout.splitlines() if line.startswith("NOTE: ")] == ["NOTE: 1 numbers"], forged.stdout
+
         # 10. Nothing was written, changed or removed: every file and folder is as before the runs.
         assert snapshot(top) == before, sorted(set(snapshot(top)) ^ set(before))
 

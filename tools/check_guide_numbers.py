@@ -154,6 +154,12 @@ def unlisted(text: str):
         yield line, kind
 
 
+def one_line(name: str) -> str:
+    """A file name as it is printed. A line break in it, or another sign that does not print, is written
+    as its escape: a name could otherwise pass for a line of the tool, such as a NOTE."""
+    return "".join(c if c.isprintable() else c.encode("unicode_escape", "backslashreplace").decode("ascii") for c in name)
+
+
 def slug(heading: str) -> str:
     """The anchor GitHub gives a heading."""
     heading = LINK.sub(lambda m: m.group(1), heading)
@@ -250,7 +256,7 @@ def check_page(page: Path, sources: Sources) -> dict:
     """Look up the numbers of one guide. Returns counts and the findings, in page order."""
     root = sources.root
     page = page.resolve()
-    rel = lambda p: p.relative_to(root).as_posix() if p.is_relative_to(root) else p.name
+    rel = lambda p: one_line(p.relative_to(root).as_posix() if p.is_relative_to(root) else p.name)
     counts = dict.fromkeys(("lines", "looked_up", "exact", "rounded", "missing", "dates", "unlinked",
                             "links", "bad_links", "unread", "ledgers"), 0)
     findings: list[dict] = []
