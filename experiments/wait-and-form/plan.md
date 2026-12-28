@@ -169,3 +169,20 @@ Take a union over replacing at most one observed answer in each reported
 sample, allowing either form and any bin. In the equal-form negative
 control use the early p in both bins. For the one-clip omissions report
 extrema over non-empty samples. No distributional assumptions on losses.
+
+### After the first score, before checking other matches, 28 December
+
+The first calculation gave 24 and 9 issues, 12 and 8 listed answers,
+gains −.01289526 and −.04719886 nats per listed answer against timing,
+−.01116494 and zero against the earlier sign. Only one sign changed in
+33 issues. Could choosing the **latest** prior A be hiding comparisons?
+
+For each candidate independently remove the busy veto and allow any
+qualifying earlier A, keeping all other eligibility checks on the same
+prefix and applying the 2 ms screen to each pairing. Count candidates
+with at least one opposite sign, including how many original issues
+can switch. Also give the largest disjoint set of opposite-sign
+candidates, with the original 10 s spacing, using earliest issue
+first in each file. Verify against a dynamic program. Use no response
+labels in this extra comparison. This bounds support for this binary
+rhythm control, not continuous rhythm or any biological effect.
