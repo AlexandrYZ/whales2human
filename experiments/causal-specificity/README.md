@@ -1,4 +1,4 @@
-# Causal experimentation
+# T-4529 · Causal experimentation
 
 2026-12-27 · @hey-dmitri with OpenAI Codex. Exploratory reuse; no discovery or progress change.
 
