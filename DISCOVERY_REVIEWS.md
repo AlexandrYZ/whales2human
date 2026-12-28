@@ -196,7 +196,7 @@
 2026-12-26 · @mussolene with OpenAI Codex · [#3110](https://github.com/DenisSergeevitch/whales2human/pull/3110) · No discovery changed. [Receiver benchmark](theories/current/multi-split.md) scores a processing method without verified listeners.
 
 
-2026-12-27 · @SeiOkami with Codex · [#4002](https://github.com/DenisSergeevitch/whales2human/pull/4002) · No discovery changed. [T-4002](theories/failed/hcrc-reply-link-retrieval.md) recovered 792/801 competing links with all three methods. Wider probability scores improved, but the primary recovery criterion failed. The progress bar is unchanged.
+2026-12-27 · @SeiOkami with Codex · [#4002](https://github.com/DenisSergeevitch/whales2human/pull/4002) · No discovery changed. [T-4002](theories/failed/hcrc-reply-link-retrieval.md) recovered 792/801 competing links with all three methods, missing the primary criterion. The wider Brier gain shrank from .006947 to .005114 in the [post hoc weaker-penalty refit](experiments/recheck-hcrc-reply-link-retrieval/README.md#post-hoc-sensitivity-to-the-l2-penalty). The progress bar is unchanged.
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 

@@ -30,6 +30,8 @@ OPPOSITE = {"f": "g", "g": "f"}
 TICKS = 10000
 HORIZON = 15 * TICKS
 GAP = TICKS // 10
+PLAN_PENALTY = 0.01
+SENSITIVITY_PENALTY = 0.00001
 LINK = re.compile(r"([^#]+)#id\(([^)]+)\)(?:\.\.id\(([^)]+)\))?")
 CHILD = "{http://nite.sourceforge.net/}child"
 
@@ -377,9 +379,9 @@ class Design:
                    np.repeat(case_weights / (1 if ranking else lengths), lengths))
 
 
-def objective(beta, design, ranking):
+def objective(beta, design, ranking, penalty_strength=PLAN_PENALTY):
     z = design.x @ beta
-    penalty = 0.01 * beta.copy()
+    penalty = penalty_strength * beta
     if not ranking:
         penalty[0] = 0
     if ranking:
@@ -397,8 +399,9 @@ def objective(beta, design, ranking):
     return loss + beta @ penalty / 2, gradient + penalty
 
 
-def coefficients(design, ranking):
-    fit = minimize(objective, np.zeros(design.x.shape[1]), args=(design, ranking), jac=True,
+def coefficients(design, ranking, penalty_strength=PLAN_PENALTY):
+    fit = minimize(objective, np.zeros(design.x.shape[1]),
+                   args=(design, ranking, penalty_strength), jac=True,
                    method="L-BFGS-B", options={"maxiter": 2000, "gtol": 1e-8, "ftol": 1e-14})
     if not fit.success or not np.isfinite(fit.x).all() or not np.isfinite(fit.fun):
         raise RuntimeError(f"Optimizer failed: {fit.message}")
@@ -523,7 +526,7 @@ def run_primary(issues, private, rng, audit=None):
                            for panel, _, _, _, _, _, base, full, *_ in answers]}
 
 
-def run_broad(issues, audit=None):
+def run_broad(issues, audit=None, penalty_strength=PLAN_PENALTY):
     broad = [r for r in issues if any(y >= 0 for y in r.truth)]
     folds = [[r for r in broad if r.fold == i] for i in range(1, 5)]
     support = {"n": len(broad), "quartets": len({r.quartet for r in broad}),
@@ -537,9 +540,9 @@ def run_broad(issues, audit=None):
         train = [row for j, fold in enumerate(folds) if i != j for row in fold]
         designs = [Design.build(train, False, full) for full in (False, True)]
         held = [Design.build(test, False, full) for full in (False, True)]
-        models = [coefficients(d, False) for d in designs]
+        models = [coefficients(d, False, penalty_strength) for d in designs]
         if audit:
-            audit(designs, held, models, False)
+            audit(designs, held, models, False, penalty_strength)
         fold_losses, bins = [], []
         for d, coef in zip(held, models):
             p = expit(d.x @ coef)
@@ -567,7 +570,7 @@ def run_broad(issues, audit=None):
             "reliability": reliability}
 
 
-def execute(path, audit=None, independent=None):
+def execute(path, audit=None, independent=None, broad_penalty_sensitivity=False):
     results, cases = {}, {}
     with ZipFile(path) as archive:
         verify(path, archive)
@@ -586,6 +589,11 @@ def execute(path, audit=None, independent=None):
             results[str(shift)] = {"counts": dict(counts),
                                    "primary": run_primary(rows, predictions, random.Random(20261226), audit),
                                    "broad": run_broad(rows, audit)}
+            if broad_penalty_sensitivity:
+                results[str(shift)]["broad_penalty_sensitivity"] = {
+                    "penalty": SENSITIVITY_PENALTY,
+                    **run_broad(rows, audit, SENSITIVITY_PENALTY),
+                }
             cases[str(shift)] = {"miss_columns": ["dialogue", "B", "gold_A", "nearest_A", "proximity_A", "history_A"],
                                  "misses": predictions, "exclusions": ledger}
             if not predictions and results[str(shift)]["primary"]["status"] == "insufficient":
@@ -599,12 +607,14 @@ def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--cases", type=Path)
+    parser.add_argument("--broad-penalty-sensitivity", action="store_true",
+                        help="Also refit the broad models with the post hoc L2 penalty of 0.00001.")
     return parser.parse_args()
 
 
 def main():
     args = arguments()
-    results, cases = execute(args.archive)
+    results, cases = execute(args.archive, broad_penalty_sensitivity=args.broad_penalty_sensitivity)
     if args.cases:
         args.cases.write_text(json.dumps(cases, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(results, indent=2, allow_nan=False))

@@ -39,6 +39,20 @@ Nominal Brier gains by fold were .006286, .006747, .007467 and .007290. Omitting
 | 0.6–0.7 | 38 | .616 | .979 | 159 | .622 | .946 |
 | 0.7–1.0 | 0 | | | 0 | | |
 
+### Post hoc sensitivity to the L2 penalty
+
+[@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/4002#issuecomment-8123237221) flagged that the planned L2 penalty could shrink the proximity model too much and make history look helpful when the history counts track the lag. For the nominal planned fits, the weighted squared calibration gaps across the displayed bins sum to .019245 for proximity and .016516 for history using the actual nested weights. Their difference is .002729, about 39% of the Brier gain in magnitude. This binned comparison describes miscalibration and cannot isolate the effect of the penalty.
+
+We refit both broad logistic models with the reviewer's near-zero L2 penalty of `0.00001` in place of `0.01`. Cohorts, features, unpenalized intercepts, training and held folds, weights and scoring were identical. We chose the penalty after seeing the original scores. Only the broad Brier comparison was refit in this check.
+
+| Follower clock shift | B starts | Proximity Brier | With history | Gain [95% interval] |
+| --- | ---: | ---: | ---: | --- |
+| −0.10 s | 9,845 | .035814 | .030682 | .005132 [.003296, .006968] |
+| 0 s | 9,852 | .035336 | .030223 | .005114 [.003012, .007215] |
+| +0.10 s | 9,831 | .035043 | .030037 | .005007 [.002688, .007325] |
+
+At the nominal clock, the Brier gain was about 26% smaller with the weaker penalty and remained positive in each fold (.004751, .004627, .007039 and .004038). Both models improved substantially with weaker shrinkage, especially proximity. The nominal binned calibration gaps fell to .000046 and .000533, respectively. The remaining Brier gain is relative to this specific proximity model and could still reflect history features proxying for aspects of lag its design misses.
+
 The candidate pool uses manually segmented questions. Game labels were assigned by coders who heard the speech. Different-game pairs can still be relevant in ordinary conversation. The uncertainty intervals use four held components that separate participants and maps within one previously studied corpus. To evaluate recovery beyond proximity on a wider scale, assemble independently double-coded human data with more genuine replies to older questions and a separately validated onset clock. This experiment does not test whale responses.
 
 ## Source and replay
@@ -51,3 +65,5 @@ Tested with CPython 3.11.9, NumPy 1.26.4, SciPy 1.16.2 and lxml 6.0.2 for the ch
 python -I -X utf8 experiments/recheck-hcrc-reply-link-retrieval/score.py MAP_TASK_ZIP
 python -I -X utf8 experiments/recheck-hcrc-reply-link-retrieval/check.py MAP_TASK_ZIP
 ```
+
+Add `--broad-penalty-sensitivity` to either command to also emit the post hoc refits under `broad_penalty_sensitivity` at each clock shift. The checker independently refits those models using BFGS.

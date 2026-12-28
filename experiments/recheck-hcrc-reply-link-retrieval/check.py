@@ -178,9 +178,9 @@ def check_opportunities(path, shift, corpus, vocabulary, results, counts):
                             "primary_issues", "primary_nearest_wrong"))
 
 
-def loss_gradient(beta, rows, ranking):
+def loss_gradient(beta, rows, ranking, penalty_strength):
     z = np.einsum("ij,j->i", rows.x, beta)
-    shrink = beta * 0.01
+    shrink = beta * penalty_strength
     if not ranking:
         shrink[0] = 0
         p = expit(z)
@@ -192,13 +192,17 @@ def loss_gradient(beta, rows, ranking):
     return loss + np.sum(beta * shrink) / 2, g
 
 
-def audit_models(training, testing, models, ranking):
+def audit_models(training, testing, models, ranking, penalty_strength=0.01):
+    # Weaker shrinkage makes held-out scores more sensitive to optimizer error.
+    gtol = 1e-9 if penalty_strength == score.SENSITIVITY_PENALTY else 2e-8
     for train, test, beta in zip(training, testing, models):
-        fit = minimize(loss_gradient, np.zeros(len(beta)), args=(train, ranking), method="BFGS", jac=True,
-                       options={"gtol": 2e-8, "maxiter": 2000})
+        fit = minimize(loss_gradient, np.zeros(len(beta)), args=(train, ranking, penalty_strength),
+                       method="BFGS", jac=True,
+                       options={"gtol": gtol, "maxiter": 2000})
         if not fit.success or not np.isfinite(fit.x).all():
             raise AssertionError(f"Independent BFGS failed: {fit.message}")
-        np.testing.assert_allclose(loss_gradient(beta, train, ranking)[0], fit.fun, atol=2e-11, rtol=0)
+        np.testing.assert_allclose(loss_gradient(beta, train, ranking, penalty_strength)[0],
+                                   fit.fun, atol=2e-11, rtol=0)
         left, right = test.x @ beta, test.x @ fit.x
         if ranking:
             for lo, count in zip(test.starts, test.lengths):
@@ -213,13 +217,22 @@ def audit_models(training, testing, models, ranking):
 
 def main():
     args = score.arguments()
-    results, cases = score.execute(args.archive, audit=audit_models, independent=check_opportunities)
+    results, cases = score.execute(args.archive, audit=audit_models, independent=check_opportunities,
+                                   broad_penalty_sensitivity=args.broad_penalty_sensitivity)
     if args.cases and json.loads(args.cases.read_text(encoding="utf-8")) != cases:
         raise AssertionError("Private case replay mismatch")
     compact = {shift: {"counts": report["counts"],
                        "primary": report["primary"].get("paired_accuracy", report["primary"]["status"]),
                        "broad": report["broad"].get("paired_brier", report["broad"]["status"])}
                for shift, report in results.items()}
+    if args.broad_penalty_sensitivity:
+        for shift, report in results.items():
+            sensitivity = report["broad_penalty_sensitivity"]
+            compact[shift]["broad_penalty_sensitivity"] = {
+                "penalty": sensitivity["penalty"],
+                "paired_brier": sensitivity.get("paired_brier"),
+                "status": sensitivity["status"],
+            }
     print(json.dumps(compact, indent=2, allow_nan=False))
 
 
