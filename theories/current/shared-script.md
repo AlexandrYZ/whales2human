@@ -9,6 +9,12 @@ intervals within their blocks. Insisting on a one-to-one mapping
 of local role names costs at least 63 links.** The extra constraint
 matters on three dates, with 55 of the 63 on just one.
 
+The [post hoc tolerance scan](../../experiments/shared-script/README.md#how-much-matching-precision-supports-three-dates)
+changes the picture on links with matching click counts and gaps.
+At 1 ms only two dates require releases despite adequate support.
+The third appears at 1.325 ms. This sensitivity leaves the original
+registered-link decision unchanged.
+
 Two tags can record the same short click train. A marked train may
 have different local numbers on the two tags. Matching the numbers
 literally would be unfair. We allow a fresh dictionary on each

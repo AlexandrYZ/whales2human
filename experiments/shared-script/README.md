@@ -11,6 +11,10 @@ cost is positive on three dates, meeting the exploratory prediction.
 One date accounts for 55 of the 63. Removing all tag pairs flagged
 in the plan leaves too little support for the decision.
 
+A [post hoc sensitivity](#how-much-matching-precision-supports-three-dates)
+on the usual-rule subset retains the three-date result at 2 ms
+but loses it at 1 ms despite adequate support.
+
 ## Replay
 
 From the repository root with Python 3.12.14, NumPy 2.3.5 and
@@ -260,3 +264,33 @@ linking errors can all disturb the observed label relation.
 No missing mark implies silence. The next test needs independently
 timed and source-checked calls in new encounters. See the
 [shared rhythm guide](../../theories/current/shared-rhythm.md).
+
+## How much matching precision supports three dates?
+
+This [post hoc check](tolerance-plan.md) filters the 333 registered
+links meeting the usual rule. Retain a link when the largest absolute
+difference between corresponding click gaps is at most the tolerance.
+Keep equal click counts and all positive gaps. No partner changes.
+Run `python -BI experiments/shared-script/tolerance.py S19A.csv`
+from the repository root and compare with [tolerance.txt](tolerance.txt).
+
+All 229 distinct observed cutoffs were checked. The support rule
+holds from 0.2833 through 2 ms. Both a positive renaming cost and
+an unavoidable one-sided change occur on **three dates only from
+1.325 through 2 ms**, inclusive. This is a threshold in this fixed
+register. It gives no physical calibration of which matches are right.
+
+| Tolerance | Links | Releases by date | X over common orders |
+| --- | ---: | --- | ---: |
+| 1 ms | 319 | 0, 1, 30, 0, 0 | 15–15 |
+| 1.325 ms | 325 | 1, 1, 31, 0, 0 | 16–16 |
+| 2 ms | 333 | 1, 1, 33, 0, 0 | 15–16 |
+
+The original prediction holds on the full registered set. On the
+stricter 1 ms subset it misses despite adequate support. Even at
+2 ms only one date necessarily keeps a conflict if one arbitrary
+link per date can be removed. Indeed, all orders already fit, so
+a date resists any single removal exactly when its release cost
+is at least two. This fragility concerns the usual-rule subset.
+The original 455 links have costs of three or more on each of
+the three affected dates.
