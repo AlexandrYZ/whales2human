@@ -166,6 +166,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3854 · Missing neighbours on paired tags](missing-neighbour.md) · Both rules caught 642/642 single deletions on one S19A recorder, rejected 0/738 intact pairs and missed all 642 shared losses. Equal-date gain was zero. Select windows independently of the middle row and check continuous audio. @eugeneasib · [#3854](https://github.com/DenisSergeevitch/whales2human/pull/3854) Review update. The 642 single deletions cover 322 known links. Selection fixes the outcome. Two one-click S01 rows explain the extra order flags. Requiring three clicks removes them. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3854#issuecomment-8121855913).
 
+[T-4279 · Does older order help with the latest call fixed?](last-fixed.md) A gain against shuffled histories can coexist with a loss against the blind forecast. The joint prediction on two archives failed.
+
 [T-3571 · Removing shared audio changes the pooled sign of a two-back count forecast](older-coda.md). Check click sound against background while holding timing fixed.
 
 [T-3856 · Arrival order from earlier calls](arrival-order.md) · 72/101 orders resolved (49 earlier, 23 later), none reversed. A fixed clock resolved 87. With 2.5 s path allowance none resolved. Measure clock rate and direct propagation independently, then check held-out endings. @eugeneasib · [#3856](https://github.com/DenisSergeevitch/whales2human/pull/3856) Review update. The planned clock resolved 72/101. Adding remote duration to local onset resolved 101/101 at ±10 ms after selection for aligned clicks. This checks the clock conditional on matching. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3856#issuecomment-8121857015).
@@ -382,6 +384,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3655 Norwegian click clock](trio-click-clock.md) finds agreement at regular train ends despite a depth mismatch. Check the direct arrival on 199c.
 
+[T-4306 · Repeated review of possible omissions](review-bounds.md) A nonmonotone score narrows a population guarantee. How large can shared errors and hidden counts get in a verified gap?
+
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
 [T-3359 · Shared hunting clicks and strokes](caller-controls.md) has nine close comparisons, even with flexible timing. New pairs need verified arrivals and stroke times during comparable searches.
@@ -456,6 +460,16 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
+
+[T-4299 · Two views of shared calls](shared-script.md) A fixed renaming costs 63 links on five reused dates. At least 23 successive shared boundaries disagree about a change. Pooling and changing maps remain open.
+
+[T-4286 · Where missing calls must fit](hidden-intervals.md) At the 195-omission limit of #4238, one outer edge must hold at least 14 consecutive missing opposite labels. Check coverage around one-label lists.
+
+[T-4283 · Arrival order and uncertain labels](delay-order.md) At 0.2 s the excess survives all tested delays, yet the label-error threshold falls from 104 to 63. Measure both errors on the same starts.
+
+[T-4281 · Shared errors when checking a gap](shared-gap-errors.md) Three possible rates and two visible levels can require six answers per window. How do joint errors compare with a single-gap calibration on independent records?
+
+[T-4278 · Can a changing delay explain why rhythms diverge?](variable-latency.md) Three observations together exclude a slowly varying response time under compulsory half adjustment. Each two still fit.
 
 [T-4277 · Pace after a loudness cut](pace-loss.md) On planted tracks, a change in which levels go with which recordings can erase the difference in retention even at fixed donor and level frequencies.
 
