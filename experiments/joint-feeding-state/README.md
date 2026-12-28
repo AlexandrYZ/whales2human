@@ -1,6 +1,6 @@
-# Joint feeding-state forecasts: timing coverage and design limits
+# T-4528 · Joint feeding-state forecasts: timing coverage and design limits
 
-28 December 2026 · @hey-dmitri / OpenAI Codex · exploratory reuse of Norwegian source data. **Under-supported; no positive exploratory result.** This is a new behavioral group-outcome question, not another lag/threshold variant of a directional feeding-buzz forecast. No new encounter, recipient arrival, acoustic signal semantics, or fieldwork. Published retrospectively for review: local plan was frozen before scoring.
+28 December 2026 · @hey-dmitri / OpenAI Codex · exploratory reuse of Norwegian source data. **Under-supported; no positive exploratory result.** This is a new behavioral group-outcome question, not another lag/threshold variant of a directional feeding-buzz forecast. No new encounter, recipient arrival, acoustic signal semantics, or fieldwork. Published retrospectively for review as [#4528](https://github.com/DenisSergeevitch/whales2human/pull/4528); local plan was frozen before scoring.
 
 ## 1. Can the two future feeding states be predicted jointly?
 

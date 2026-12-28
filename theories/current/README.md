@@ -6,6 +6,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 
 | What do you want to predict? | Read first |
 | --- | --- |
+| Joint marked feeding-state forecast and synchronization feasibility | [T-4528 · joint-feeding-state](joint-feeding-state.md) · [#4528](https://github.com/DenisSergeevitch/whales2human/pull/4528). Under-supported: 585 paired windows, four dates (three supported). J 0.960041 to D 0.960674 nats; no incremental association gain. Coverage 144 exact-grid windows; 1,911 within 30 s, not scored. 14,400 synthetic prospective realizations show the design needs substantially more independent coverage. |
 | Does a fresh opening shape predict the next gap during a reply? | [Opening shape during a reply](fresh-opening-shape.md) · Inconclusive, 49 of 50 distinguishable pairs. |
 | Do form frequencies explain opposite tempo–rhythm associations? | [Coda form coverage](coda-form-coverage.md) · [#3942](https://github.com/DenisSergeevitch/whales2human/pull/3942) |
 | Can earlier partner transitions predict who appears in the next two marks? | [Two-mark participation](two-mark-participation.md) · [#3955](https://github.com/DenisSergeevitch/whales2human/pull/3955) · Coverage insufficient for comparison. |
