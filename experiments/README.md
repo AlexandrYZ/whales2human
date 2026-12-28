@@ -7667,6 +7667,30 @@ Expect three passing tests, then eight, then no line from the loop: every row of
 
 **Not replayed:** no field score was computed again. The S04, S06 and S62R recordings were not at hand. The two later-returns programs were run on the real S01 and S19A tables with a stand-in for the worksheet reader, up to the first missing S04 worksheet. No rule, score or verdict changes.
 
+### Commands that stopped when a shared program changed
+
+[#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @lebedevilya with an AI agent · 28 December 2026
+
+**Eight published commands run past their version check again.** Two studies compare a program they borrow with a fixed checksum. Both borrowed programs changed after that checksum was taken, so the studies refused to run. Each now has the checksum of today's version. Nothing they use from it had changed.
+
+| Published commands | Owner and study | Borrowed program | What changed in it |
+| --- | --- | --- | --- |
+| `test.py`, `run.py`, `plant.py`, `steer.py`, `delays.py` and `plot.py` in [quiet-sectors](quiet-sectors/README.md) | @karasunokami, [#2121](https://github.com/DenisSergeevitch/whales2human/pull/2121) | [adeon/lander.py](adeon/lander.py) | Only `fit_array`, which now needs less memory ([#1782](https://github.com/DenisSergeevitch/whales2human/pull/1782)). These commands never call it |
+| `score.py` and `check.py` in [descent-click-forecast](../theories/failed/descent-click-forecast.md#limits-and-replay) | @ormeilu, [#3380](https://github.com/DenisSergeevitch/whales2human/pull/3380) | [tools/s06.py](../tools/s06.py) | A repair of the posture on request ([#3331](https://github.com/DenisSergeevitch/whales2human/pull/3331)). These commands take only the list `FAULTS`, which is the same |
+
+To see both from the repository root, in a clone with history:
+
+```sh
+git diff 6d567cf656 -- experiments/adeon/lander.py
+for b in 38e501dc144dc17870d261506bb619ed9f178783 0a6fc0e2dd61b680d58764960fd4912506855804; do
+    git show "$b" | sed -n '/^FAULTS/,/^# The tag/p' | git hash-object --stdin
+done
+```
+
+Expect one changed place, inside `fit_array`, then the same line twice. The old checksum of `lander.py` stays in the frozen [plan](quiet-sectors/plan.md). A later change to either program stops these commands again, as their authors intended.
+
+**Not replayed:** no recording was opened and no score was computed again. The version checks were run with stand-ins for NumPy, SciPy and the sound reader. The eight synthetic tests in `quiet-sectors/test.py` were not run. No rule, score or verdict changes.
+
 ## T-1891 · Does an outside opening forecast movement along a single axis?
 
 [Result and input versions](../theories/failed/motion-axis.md) · [Plan](motion-axis/plan.md) · [Analysis](motion-axis/run.py) · [Check](motion-axis/check.py)
