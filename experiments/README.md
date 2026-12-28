@@ -65960,3 +65960,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Reversal test for selected forecast 2729
 
 [T-4015 plan](rise-order/plan.md) · [Replay](rise-order/README.md) · [Report](../theories/failed/rise-order.md). 2729 failed the four-second net rise rule after one score omission.
+
+## Teach a click detector "no" as well as "yes"
+
+[T-4477](detector-no/README.md) · [plan](detector-no/plan.md) · [every network](detector-no/networks.csv). The recipe for the marks is on the page; the programs need our own tables.
