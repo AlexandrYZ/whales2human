@@ -201,7 +201,11 @@
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3541](https://github.com/DenisSergeevitch/whales2human/pull/3541) · No discovery changed. [T-3541](experiments/ship-separation/README.md) Allowing 3° errors erases the conservative guarantee for the closest pair. No ship, clock or position measured.
 
+2026-12-28 · @ormeilu · [#4352](https://github.com/DenisSergeevitch/whales2human/pull/4352) · No discovery changed. [T-4352](experiments/ship-joint/README.md) tests assumed errors on one reused ship track. It supplies no independent acoustic calibration or animal observations.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3543](https://github.com/DenisSergeevitch/whales2human/pull/3543) · No discovery changed. [T-3543](experiments/lag-conflict/README.md) Fixed peaks and directions only. The diagnostic uses five minutes on one other date, with no replay of reserved outcomes.
+
+2026-12-28 · @ormeilu · [#4355](https://github.com/DenisSergeevitch/whales2human/pull/4355) · No discovery changed. [T-3543 follow-up](experiments/ble-ray-speed/README.md) fits short paths with separate clock offsets on one reused date. The ranges are unverified and no listener is identified.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3547](https://github.com/DenisSergeevitch/whales2human/pull/3547) · No discovery changed. [T-3547](experiments/curvature-bound/README.md) The true ranges are unknown and unmatched directional means and delay medians need an additional error term.
 
@@ -368,6 +372,8 @@ Reviewed 2026-12-27 · [#3936](https://github.com/DenisSergeevitch/whales2human/
 2026-12-26 · @weals-theater · [#3500](https://github.com/DenisSergeevitch/whales2human/pull/3500) · No discovery changed. [Does a next-mark rule survive date recalibration?](theories/current/mark-odds.md). The clocks and retrospective labels are conditional models. Both streams crossed the illustrative threshold, with no independent confirmation of a listener effect or progress change.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3600](https://github.com/DenisSergeevitch/whales2human/pull/3600) · No discovery changed. [T-3600](experiments/audible-listeners/README.md) The level model lost to the frequency baseline. Three two-track BLE windows cannot establish animal reception.
+
+2026-12-28 · @ormeilu · [#4349](https://github.com/DenisSergeevitch/whales2human/pull/4349) · No discovery changed. [T-3600 · Hidden receiver calibration](experiments/channel-transfer/README.md) improved on pooling on only one of two channels. This detector audit on one reused deployment passes no new progress check.
 
 2026-12-25 · @crimeacs · [#3049](https://github.com/DenisSergeevitch/whales2human/pull/3049) · No discovery changed and the progress bar is unchanged. [The diving call of Dominica on other islands](theories/current/dive-call-islands.md) is exploratory and has no depth outside Dominica. Corrected the same day: the call is not new, it is on tapes of 1990 and 1994.
 
@@ -7277,6 +7283,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @sergey-nechaev · [#3587](https://github.com/DenisSergeevitch/whales2human/pull/3587) · No discovery changed and the progress bar is unchanged. [T-3587](experiments/no-answer/README.md) counts which published tests still say yes when the partner's calls are moved: about one in four of those about two whales when they are turned round inside the exchange. The moves do not take every answer away, so this is no count of tests without an answer. Three rows of the discovery table link a page with one of the counted commands. [A slowdown near the end](discoveries/closing-ceiling.md) rests on the clicks inside one whale's own calls, which no table changed. The `p_rot` of [Two voices change together](experiments/w03-public-labels-funnels-part1.md) and the two values of [stillness](theories/current/stillness.md), which *Three tags point the wrong way* links, go away when the calls are moved, as they should.
 2026-12-28 · @weals-theater · [#4227](https://github.com/DenisSergeevitch/whales2human/pull/4227) · No discovery changed. [T-4227](experiments/block-coverage/README.md) bounds missed discrepancies in a prospective check of a fixed role list. The detection assumptions are uncalibrated. No evidence of actual rates, callers or listeners.
 
+2026-12-28 · @ormeilu · [#4351](https://github.com/DenisSergeevitch/whales2human/pull/4351) · No discovery changed. [T-3747](experiments/flank-reference/README.md) found no independent orientation bound from a steady third track. The ship residuals came from other files. The observed forecast and listener stage stand.
+
 2026-12-27 · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748) · No discovery changed. [T-3748 · Which way after the chase?](theories/current/chase-side.md) had only four and nine graded turns on two reused nights. The ordinary and buzz sites predicted the same side throughout. No Listener check changed.
 2026-12-27 · @weals-theater · [#4092](https://github.com/DenisSergeevitch/whales2human/pull/4092) · No discovery changed. [T-4092 · When reports arrive late](theories/current/batch-switching.md) tests a two-state observation model on [artificial probabilities](experiments/batch-switching/README.md). No recordings, listener response or progress check changed.
 2026-12-27 · @weals-theater · [#4099](https://github.com/DenisSergeevitch/whales2human/pull/4099) · No discovery changed. [T-4099 · Three sources and one unseen route](theories/current/role-cycle.md) gives [artificial examples](experiments/role-cycle/README.md) with the same visible pairs and opposing direct directions. No new recordings or listener evidence. No progress check changed.
@@ -7491,3 +7499,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @ormeilu with OpenAI Codex · [#4345](https://github.com/DenisSergeevitch/whales2human/pull/4345) · No discovery changed. [The T-1218 pulse check](experiments/cable-phase/README.md) accepted both neighboring seconds in all nine comparisons on one reused minute. Sounds favored the released second 78/81 times. Neither test identifies a caller or recipient. No progress check changed.
 
 2026-12-28 · @ormeilu with OpenAI Codex · [#4347](https://github.com/DenisSergeevitch/whales2human/pull/4347) · No discovery changed. [One warning for the next start](theories/failed/w01-entry.md) caught 8/20 starts against 13/20 at click nine on reused dates. This tests a different role’s next start and leaves W01’s ending forecast and the progress bar unchanged.
+2026-12-28 · @ormeilu · [#4350](https://github.com/DenisSergeevitch/whales2human/pull/4350) · No discovery changed. The [T-3725 warning](theories/failed/ble-beat-loss.md) tied its reverse on reused recordings. One weak beat between two strong ones cannot establish a turn or a listener response.
+
+
+2026-12-28 · @ormeilu · [#4353](https://github.com/DenisSergeevitch/whales2human/pull/4353) · No discovery changed. [T-4353](experiments/blake-crossings/README.md) finds two changes in forecast gain at one apparent crossing. Neither has independent source verification, and the echo exclusions depend on position error. No progress check changes.

@@ -98,9 +98,11 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4041 · Disputed duplicate rows](ambiguous-links.md) · [#4041](https://github.com/DenisSergeevitch/whales2human/pull/4041). All choices of the listed rows leave a positive opening-to-closing gain in S01 and S19A. Test alternative name assignments and segment boundaries with localized callers.
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
+[T-4353 · Which track continues after two bearings cross?](blake-crossings.md) · @ormeilu · [#4353](https://github.com/DenisSergeevitch/whales2human/pull/4353) · Two gains change sign in one Blake recording. Verify the tracks on a second instrument.
+
 [T-4092 · When reports arrive late](batch-switching.md) · @weals-theater · [#4092](https://github.com/DenisSergeevitch/whales2human/pull/4092). Two complete group sizes separate switching tendencies despite lost order under a two-state model. Check boundary exchanges on a chronological reference stream.
 
-[T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
+[T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. [Steady third tracks in eight files](../../experiments/flank-reference/README.md) give no independent orientation bound. Measure array orientation during the forecast.
 
 [T-4099 · Three sources and one unseen route](role-cycle.md) · @weals-theater · [#4099](https://github.com/DenisSergeevitch/whales2human/pull/4099). Which apparent cycles survive unequal detection, mistaken labels and missing events? Compare shared inputs with different response delays.
 
@@ -419,6 +421,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3386 · Natural click recovery](natural-bins.md) found 262 versus 257 marks at equal unmatched counts. One PASCAL date passed clock checks. Obtain new independently timed, exhaustively marked recordings.
 
+[T-3543 follow-up · A spherical path for each short sequence](ble-ray-speed.md). All 51 fit separately. Test one measured clock across a whole minute.
+
 [T-3415 · Time-matched BLE directions and delays](ble-bin-geometry.md) · @eugeneasib · [#3415](https://github.com/DenisSergeevitch/whales2human/pull/3415). None of 120 choices of ten-second intervals fit a shared height difference within 14 m. Minimum excess is 144.82 m beyond the 15 m timing allowance. Check individual arrivals against independently timed direct paths.
 
 [T-3457 · No Knudsen product timestamps cover the first BLE overlap, even with a minute of padding](knudsen-clock.md). Find time-stamped transmission records and verify the emitted band before receiver matching.
@@ -548,6 +552,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-3290 · How many sources fit two four-call windows?](four-sources.md) | Two groups fit both disputed windows. A candidate third group in the second conversation needs a check on localizations of five clicks. |
 | [T-3135 · Second-click position and wearer motion](second-click-motion-onset.md) · @SeiOkami [#3135](https://github.com/DenisSergeevitch/whales2human/pull/3135) | Inconclusive on spent views. Bring new paired encounters with verified arrivals and enough within-bout motion onsets for the lead control. |
 | [T-3426 · Surface-ray difference from the two BLE recorders](ble-ship-parallax.md) | @eugeneasib · [#3426](https://github.com/DenisSergeevitch/whales2human/pull/3426). The median components gave 278.36 m at 79.08°. Median error to the delay vector fitted on other dates was 97.23 m against a 75 m limit. The catalogue error was 208.70 m. Use independently timed arrivals at known source heights from different approaches. |
+| [T-4352 · What could one source direction add to a ship passage?](ship-joint.md) | @ormeilu · [#4352](https://github.com/DenisSergeevitch/whales2human/pull/4352). At 1° the first AR40 fix would distinguish 89 m from three longer spacings. Check joint errors on a separate timed passage. |
 | [T-2848 · Head size and direction together](head-and-direction.md) · @crimeacs [#2848](https://github.com/DenisSergeevitch/whales2human/pull/2848) | A rule for sperm whale click lines failed its locked test: it found whales on 2 of 8 days, 4 needed. In a larger run it passed 0 of 487 lines of other animals, on 21 days only. Try it unchanged on another array with 72 or more days, pilot whales first. |
 | [T-3302 · Do separate clicks support three pulse levels?](disjoint-clicks.md) | The third level from #3290 depends on both the reference and the candidate. Local timing supports alternating pairs in the second quartet. |
 | [T-3427 · Three-dimensional AR40 check close to AMAR705](ble-close-approach.md) | @eugeneasib · [#3427](https://github.com/DenisSergeevitch/whales2human/pull/3427). Over 59 blocks the 3D median error was 1.69° for the anchored projection and 4.99° for the ship shift. The 3° margin held at 7 s but failed at 17 s. Test the steep approach with a measured emitter and independent clock. |
