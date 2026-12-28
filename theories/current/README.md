@@ -220,6 +220,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [#3463](https://github.com/DenisSergeevitch/whales2human/pull/3463) - [T-3092 follow-up - Does a new count recur?](retained-count.md) One same-section comparison on one reused date tied. Seek the same count changes with and without matching another caller, with verified arrivals and continuous follow-up.
 
+[T-3918 · Three screens for ascent](ascent-filters.md) · Six 31 March exclusions raised actual MAE by 0.000282 m through composition and 0.000349 m through refitting. Both gains remained positive until joint motion support left 16 cases, all with zero measured ascent and zero forecasts. Test independently identified climbs with comparable prior movement across dates before revisiting the forecast. @eugeneasib · [#3918](https://github.com/DenisSergeevitch/whales2human/pull/3918) Review update. Following @crimeacs’s review we found that 19 March supplies 94.1% of both filtered equal-date gains. Training for the held-out 31 March forecasts did not change and 1 April forecasts stayed zero.
+
 [T-3234 · New regular-click sources and resident pace](adeon-new-track-directional-pace.md) has three matched encounters with no directional separation. Establish a source-resolved arrival and match controls whose pace forecasts point in different directions.
 
 [T01 · Prefix shape and surfacing](external-prefix-surfacing.md) had two dates supporting both cue classes and both outcomes. Verify arrivals and measure prior movement on additional encounters.
