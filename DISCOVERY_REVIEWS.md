@@ -3641,6 +3641,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · [#3704](https://github.com/DenisSergeevitch/whales2human/pull/3704) · No discovery changed. [T-1056 · Short calls lost in overlap](theories/current/remote-phase.md) failed detector calibration on reused recordings. Perfect grouping gave a worse forecast than history. No Listener check passed.
 
+2026-12-28 · @ormeilu · [#4343](https://github.com/DenisSergeevitch/whales2human/pull/4343) · No discovery changed. [T-1056 · Matched recovery](theories/current/remote-matched.md) bounds a detector ratio using existing counts. The same pooled totals allow opposite transfer scores. No new listener evidence or progress check.
+
 
 *Reviewed 2026-12-23 in [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333). No discovery changed. [T-2333](theories/failed/id-fourblind.md) Only 5722 supplied later 4D returns. Shape got 16/28 of its issued return choices right versus 28/28 by prior frequency.*
 
