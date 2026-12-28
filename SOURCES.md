@@ -149,6 +149,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-26 | @eugeneasib · [#3586](https://github.com/DenisSergeevitch/whales2human/pull/3586) | [T-3586](experiments/pause-bias/README.md) | [S-AEONL](#s-aeonl-aeon-slow-clicks) · [S2803F](#s2803f-slow-clicks-and-neighbours-off-kaikoura). Use aggregate T-2038 coverage to scale a simulation motivated by the gap definitions in Fernandes (2016). |
 | 2026-12-26 | @TeaOwl [#3614](https://github.com/DenisSergeevitch/whales2human/pull/3614) | T-1265 [Two-minute retracing](theories/failed/buzz-backtrack.md) | Reuse [S2648R](SOURCES.md#s2648r-norwegian-sound-intervals) v1 as in [#3404](https://github.com/DenisSergeevitch/whales2human/pull/3404). Match BUZZ endings to minute depth, acceleration, audit and session histories on 13 deployments. |
 | 2026-12-27 | @weals-theater with OpenAI Codex · [#4034](https://github.com/DenisSergeevitch/whales2human/pull/4034) | [T-4034](theories/current/response-range.md) | [S19A](#s19a-retagged-deployment) pinned aab40e2, six schedules and labels, 2,452 rows as in [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973). [S06](#s06-depth-and-posture) via [attachment bounds](experiments/behaviour-labels/deployments.csv) only. [S4034M](#s4034m-optimal-recovery) for methodological context. No sensor readings or new encounters. [Dates and input hash](experiments/response-range/plan.md). |
+| 2026-12-27 | @weals-theater with OpenAI Codex · [#4044](https://github.com/DenisSergeevitch/whales2human/pull/4044) | [T-4044](theories/current/gap-sign.md) | [S4044M](#s4044m-decision-bounds) for concentration and information inequalities. [#4031](https://github.com/DenisSergeevitch/whales2human/pull/4031) for the observation law and signed moment, with a single shared report in the [examples](experiments/gap-sign/plan.md#constructed-family). No external recordings, tables, code or labels. |
 | 2026-12-26 | @TeaOwl [#3625](https://github.com/DenisSergeevitch/whales2human/pull/3625) | T-2251 [Isolating a coda](experiments/roll-context/README.md) | Reused [S19A](SOURCES.md#s19a-retagged-deployment), [S06](SOURCES.md#s06-depth-and-posture) as in [#2997](experiments/recheck-belly-projection/README.md). Rebuilt the six supported roll panels and counted nearby marked intervals. |
 | 2026-12-27 | @eugeneasib · [#3880](https://github.com/DenisSergeevitch/whales2human/pull/3880) | T-3880 · [Tracking a moving direction](theories/current/sector-following.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) · Use two published T-3304 summaries of ray separation at BLE and the eight-second pause scale of T-3112. No field rows, reserved moments or response outcomes entered. Related sources [T-3304](https://github.com/DenisSergeevitch/whales2human/pull/3304), [T-3112](https://github.com/DenisSergeevitch/whales2human/pull/3112). |
 | 2026-12-27 | @TeaOwl [#3633](https://github.com/DenisSergeevitch/whales2human/pull/3633) | T-3245 [Calibrating drift](experiments/drift-confidence/README.md) | Reused [SADEON](SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [S-AEON](SOURCES.md#s-aeon-aeon-recordings) via [T-2986](tools/whale-minutes.md) and [#3245](experiments/opposite-drift/inputs.sha256). Calibrated earlier bearing changes on training dates and compared held-out forecasts. |
@@ -4624,6 +4625,17 @@ no code, figures or data from these articles.
 
 - Mahmood Ettehad and Simon Foucart (2021), [Instances of Computational Optimal Recovery: Dealing with Observation Errors](https://doi.org/10.1137/20M1328476). SIAM version of record. General context for the worst-case error of linear estimates with bounded observation errors. Copyright SIAM, citation only.
 - Benedikt V. Ehinger and Olaf Dimigen (2019), [Unfold: an integrated toolbox for overlap correction, non-linear modeling, and regression-based EEG analysis](https://doi.org/10.7717/peerj.7838). PeerJ version of record. Common response curves in overlapping continuous measurements. Citation only.
+
+
+## S4044M Decision bounds
+
+[T-4044](experiments/gap-sign/proof.md) uses these published
+methods. Links and attribution only. The calculations and
+[method for generating synthetic coefficients](experiments/gap-sign/cost.py) were
+created for this project. No article text, data or software reused.
+
+- Wassily Hoeffding (1963). [Probability Inequalities for Sums of Bounded Random Variables](https://doi.org/10.1080/01621459.1963.10500830). Journal of the American Statistical Association 58, 13–30, version of record. Concentration of bounded sums for calibration, screening and verification.
+- Emilie Kaufmann, Olivier Cappé and Aurélien Garivier (2016). [On the Complexity of Best-Arm Identification in Multi-Armed Bandit Models](https://jmlr.org/papers/v17/kaufman16a.html). Journal of Machine Learning Research 17, article 1, version of record. Change of measure for adaptive testing. Here the answer distribution also depends on the transcript.
 
 
 ## S06 Depth and posture
