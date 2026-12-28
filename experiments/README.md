@@ -59708,6 +59708,28 @@ python3 -I -B experiments/marking-error-4click/gap_split_check.py "$D/S782M/data
 
 About one and three minutes on a free core. The first writes `gap_split.json`. Expect the last `MED` gap to hold 53.1% of the squared error in the real calls and 38.6% at 8 ms. The second ends with `CHECK PASS: 369 numbers agree`.
 
+## T-4032 · Shared dates in the timing-error guide
+
+[Guide](../theories/current/timing-error-guide.md). It has no score of its own. Two counts of shared dates are not on the pages it links. Python 3.11+, standard library. Put [S02](../SOURCES.md#s02-pacific-codas) and [S782M](../SOURCES.md#s782m-mediterranean-dialects) into `D` as in the replays of T-2124 and T-3616. The published readers check the files.
+
+```sh
+python3 -I -B - "$D/S02/pacific_coda_data.csv" "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" <<'PY'
+import runpy, sys
+from pathlib import Path
+s02, med = map(Path, sys.argv[1:])
+read = lambda name: runpy.run_path(f"experiments/{name}/score.py")
+dates = lambda loaded: {g["date"] for g in loaded[0]}
+four, more = dates(read("weber-4click-audit")["load_s02_nc4"](s02)), dates(read("weber-all-clans")["load_groups"](s02))
+print("Pacific", len(four), len(more), len(four & more))
+load = read("weber-mediterranean")["load_groups"]
+four, more = dates(load(med, True, 4, 4)), dates(load(med, True, 5, 10))
+print("Mediterranean", len(four), len(more), len(four & more))
+PY
+python3 -I tools/check_guide_numbers.py theories/current/timing-error-guide.md
+```
+
+Expect `Pacific 104 130 72` and `Mediterranean 77 31 29`: dates with four-click codas, dates with 5 to 10 clicks, dates with both.
+
 ## Heading dwell during an ongoing turn
 
 [T01 · Results](../theories/current/heading-dwell.md) · [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274) · [Frozen plan](heading-dwell/plan.md).
