@@ -4,6 +4,8 @@
 
 ## Ready, not sent
 
+**One at a time.** The first, second and fourth go to authors from one laboratory, the Scripps Acoustic Ecology Laboratory. We would begin with the fourth, because it is about a published result, and send the next when it is answered or after two weeks. The third goes to another team and can go at any time.
+
 | To | What it is about | What they get from it | Facts |
 | --- | --- | --- | --- |
 | The maker of the open tables of clicks at 11 recorders off the US east coast ([S2760C](SOURCES.md#s2760c-toothed-whales-of-the-western-north-atlantic)) | On the last day the tables have zeros everywhere, and the same laboratory's daily tables have sperm whales at nine sites. Six other stretches may be incomplete, the longest off Jacksonville, 40 days of good data in 125 | They can mend the table or its readme. Whoever counts with it now may take these days for silence | [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485), with [the list and a program that mends a copy](https://github.com/lemonleks/whales2human/tree/research/maps-when/experiments/maps-when). Counted again from the raw files by a second agent |
