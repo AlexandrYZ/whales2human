@@ -669,7 +669,7 @@ def test_resolve_edits_keeps_an_edit_next_to_an_addition() -> None:
         editor = replace_in("LOG.md", seed, fixed + rows[601 if main_edits else 602])
         adder = replace_in("LOG.md", seed, seed + rows[602 if main_edits else 601])
         rewriter = replace_in("experiments/README.md", *sections)
-        section = append("experiments/README.md", "\n## T-603 · Replay\n\nRun it.\n" * main_edits + "\n[T-604 · Note](note.md)\n")
+        section = append("experiments/README.md", "\n## T-603 · Replay\n\nRun it.\n" * main_edits + "\n## T-604 · Note\n\nRead it.\n")
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
             sides = both(editor, rewriter), both(adder, section)
@@ -681,7 +681,7 @@ def test_resolve_edits_keeps_an_edit_next_to_an_addition() -> None:
             assert res.returncode == 0 and "RESOLVED, read it before you commit: LOG.md" in res.stdout, res.stderr
             assert (repo / "LOG.md").read_text(encoding="utf-8").endswith(fixed + rows[601] + rows[602])
             text = (repo / "experiments" / "README.md").read_text(encoding="utf-8")
-            assert text.startswith("# Reproduce the findings\n\n" + sections[1]) and text.endswith("\n\n[T-604 · Note](note.md)\n"), text
+            assert text.startswith("# Reproduce the findings\n\n" + sections[1]) and text.endswith("\n\n## T-604 · Note\n\nRead it.\n"), text
     print("PASS: only resolve --edits keeps one side's edit of a line and what the other side added next to it")
 
 
@@ -979,6 +979,24 @@ def test_resolve_refusals_change_nothing() -> None:
     print("PASS: resolve refuses unsafe merges and leaves every file and the index unchanged")
 
 
+def test_resolve_keeps_an_entry_under_its_heading() -> None:
+    rel = "experiments/README.md"
+    entries = {
+        "[T-42](plan.md) is awaiting a first score.": "",
+        "- [T-42 · Plan](plan.md)": "",
+        "### T-42 · Plan": "\nNo score yet.\n",
+    }
+    for (entry, more), flags in itertools.product(entries.items(), ([], ["--into-main"], ["--edits"])):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            start_merge(
+                repo, append(rel, f"\n{entry}\n{more}"), append(rel, "\n## Failed tests\n"),
+                base_edit=append(rel, "\n## Awaiting results\n"), into_main="--into-main" in flags,
+            )
+            refuses(repo, f"{rel}: combining would move {entry!r} under '## Failed tests", *flags)
+    print("PASS: resolve puts no entry under a heading of the other side, also if it names its own track")
+
+
 def link_out(repo: Path, rel: str, outside: Path) -> None:
     """Move a file or folder out of the repository and leave a link to it."""
     (repo / rel).rename(outside / "target")
@@ -1040,6 +1058,7 @@ def main() -> None:
     test_resolve_accepts_the_same_edit_and_a_new_heading()
     test_resolve_reports_malformed_rows_after_staging()
     test_resolve_refusals_change_nothing()
+    test_resolve_keeps_an_entry_under_its_heading()
     test_resolve_refuses_links()
     print("All ledger_pilot tests passed.")
 

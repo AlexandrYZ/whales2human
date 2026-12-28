@@ -703,16 +703,12 @@ def entry_key(rel: str, line: str) -> str | None:
 
 
 def lines_under_headings(text: str) -> list[tuple[tuple[str, ...], str]]:
-    """Return each non-blank line with its heading path; level 1 is ignored because shell comments look like it.
-
-    The path starts anew at a heading that names a track, "### T-12 · Title", so such a section can stand anywhere.
-    """
+    """Return each non-blank line with its heading path; level 1 is ignored because shell comments look like it."""
     path: tuple[str, ...] = ()
     found = []
     for line in filter(str.strip, text.split("\n")):
         if re.match(r"#{2,6} ", line):
-            above = () if re.match(r"#+ [TW]-?\d", line) else path
-            path = (*(h for h in above if h.index(" ") < line.index(" ")), line)
+            path = (*(h for h in path if h.index(" ") < line.index(" ")), line)
         found.append((path, line))
     return found
 
@@ -931,8 +927,7 @@ def combine_texts(rel: str, base: str, main: str, branch: str, whole_blocks: boo
     sides = set(lines_under_headings(main) + lines_under_headings(branch))
     for path, line in lines_under_headings(text):
         # Headings from outside the conflicts are ignored: a side may have renamed one or put one above a whole table.
-        # A line that begins with a link naming its own track, "[T-12 · Title](page.md)", can stand under any heading.
-        if (path, line) not in sides and not conflicting.isdisjoint(path) and not re.match(r"([-*] )?\[[TW]-?\d", line):
+        if (path, line) not in sides and not conflicting.isdisjoint(path):
             raise ValueError(f"combining would move {line[:80]!r} under {' > '.join(path)[:80]!r}")
     for group, line in sorted(rows_in_groups(text) - rows_in_groups(main) - rows_in_groups(branch)):
         raise ValueError(f"combining would move the row {line[:80]!r} into the group {group[:80]!r}")
