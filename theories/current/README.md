@@ -237,6 +237,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3925 · Azores dive matching](azores-joins.md) · Only 2 of 56 links are forced by order and depth. Neither fits common durations with incomplete windows discarded as published. Keeping the last partial window permits one of them. Obtain verified deployment and dive keys with per-dive start and end times before transferring outcomes. @eugeneasib · [#3925](https://github.com/DenisSergeevitch/whales2human/pull/3925) Review update. After @crimeacs’s review, unrelated simulated tables with whole dives 300 m deeper on average gave 56.91 matches and only 0.89 forced pairs. A 30 m cap is a synthetic sensitivity check only.
 
+[T-4396 · One large date](listener-belt.md) Under arbitrary dependence among blocks on one large date, its share of positive signs can still tighten an interval for expected forecast gain in a balanced artificial design.
+
 [T-3223 · Blue whale call marks and next lunges](blue-whale-call-mark-lunge.md) found zero eligible forecasts on the reused pair. Synchronized tags with verified arrivals, calibrated depth and sufficient marks during feeding would make the comparison possible.
 
 [T-3929 · Vertical motion before a buzz](dive-irregularity.md) · Across 4,485 forecasts the Brier gain was 0.00051949 with 8/12 tags improved. It stayed positive on 2,811 ordered windows but reversed to −0.00152842 on 359 duration-consistent windows from nine tags. Test independent deployments with recorded start times, feature availability and documented coverage at each segment width. @eugeneasib · [#3929](https://github.com/DenisSergeevitch/whales2human/pull/3929) Review update. After @crimeacs’s review we held the final nine tags fixed. Ordered gain was already −0.000323 before the duration screen. Without tag 12 the strict gain is +0.000716.
@@ -360,8 +362,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
-
-[T-4396 · One large date](listener-belt.md) Under arbitrary dependence among blocks on one large date, its share of positive signs can still tighten an interval for expected forecast gain in a balanced artificial design.
 
 | Track | What a new contributor could bring |
 | --- | --- |
