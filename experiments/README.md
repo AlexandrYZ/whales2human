@@ -12238,6 +12238,20 @@ echo band. Both programs check the paper hash. Tick calibrations and
 the ends of connector lines were read from the drawing and are fixed
 in code. No manual click selection or audio required.
 
+## Three hours of calibration on two tags on one whale
+
+[T-1514 follow-up](one-whale-clock/README.md) · [Plan](one-whale-clock/plan.md).
+Use Python 3.12, standard library, and only [S429C clall.txt](click-imprint/README.md#inputs-and-commands)
+in D outside the checkout.
+
+```sh
+python -I experiments/one-whale-clock/test_method.py &&
+python -I experiments/one-whale-clock/run.py "$D/S429C/clall.txt"
+```
+
+Expect eight tests, 205 early and 411 late pairs in the first run,
+and `Gain rule pass` in all three runs.
+
 ## Two tags on one whale
 
 [Source check](../theories/failed/two-tags.md) · [Plan](two-tags-plan.md) ·
@@ -23779,6 +23793,14 @@ The script verifies all input SHA-256 digests, parses Table 1 (`S95T`), Table 3.
 ## One lander at Blake Escarpment moved
 
 [Page](adeon/lander-moved.md), [commands and corrected tables](lander-moved/README.md). Without the audio, 20 minutes with Python 3.11, numpy, scipy and matplotlib, twelve of them for the first command. `python3 moved.py step windows.csv.gz` in `experiments/lander-moved` finds a step of 9.0 degrees between 26 August and 3 October 2019 ([output](lander-moved/step.txt)), `second.py` one of 7.8 degrees on 5 November. `python3 again.py scores/after/again` runs ten programs that read our tables, most of them studies of others, on the corrected ones. Expect +0.308 (+0.151 to +0.466) for the shared depth with every day alike.
+
+## Time for a reply from earlier echoes
+
+[T-4400](../theories/current/before-reply.md) · [Plan](before-reply/plan.md) · [Proof, sources and full replay](before-reply/README.md) · [#4400](https://github.com/DenisSergeevitch/whales2human/pull/4400). With Python 3.12 alone, recompute 1,272 earlier-pair bounds. Expect 78 measurable windows from 427, 12 after checks and ten with stable order.
+
+```sh
+python3 -ISB experiments/before-reply/check.py
+```
 
 ## Two landers side by side
 
@@ -42580,6 +42602,25 @@ largest excess loss over matching, date, file line including header,
 outcome and both forecasts. Expect no Both events in any external
 archive and two Tolerance events across the three. The second command
 checks all 27 rows for the nine transfers including noGAL.
+
+## Can two Gulf tag alignments predict the third?
+
+[T-996 follow-up](../theories/failed/gulf-triangle.md) · [Plan](gulf-triangle/plan.md)
+· [Input and coverage check](gulf-triangle/README.md).
+Use only the [S429C click list](click-imprint/README.md#inputs-and-commands)
+outside the checkout. Python 3.12 and NumPy 2.2.6.
+
+```sh
+python -I experiments/gulf-triangle/test_method.py &&
+python -I experiments/gulf-triangle/run.py --control &&
+python -I experiments/gulf-triangle/run.py "$D/S429C/clall.txt" &&
+python -I experiments/gulf-triangle/review.py "$D/S429C/clall.txt"
+```
+
+Expect twelve tests and four artificial recoveries. The original
+`Decision shift won` marks a failed selection. No rotation qualified.
+The [local comparison](../theories/failed/gulf-triangle.md#how-often-would-arbitrary-offsets-do-as-well)
+uses 236, 220 and 110 early offsets at 6 s spacing.
 
 ## Gulf tag depth clock
 

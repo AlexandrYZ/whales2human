@@ -102,3 +102,12 @@ One pair of tags on one whale with depth ten times a second. If they agree withi
 ## Can click order find the double deployment without a clock?
 
 [The bilateral search](../../experiments/nor-control/README.md) missed 248, with zero matches in 1,615 late groups from 248b. After excluding a suspected partial copy, only two different wearers passed. A shared sequence can warn of dependence. [Depth alignment](../../experiments/nor-control/coverage.md) placed every late 248b query over three hours beyond the last 248a minute. This check leaves the depth lags above unchanged.
+
+## How long does the early correction last?
+
+Inside the shared span of 248a/b, a [rate fitted on just three hours](../../experiments/one-whale-clock/README.md)
+put 411 of 411 linked starts within 10 ms through 5.896 hours after
+calibration. Holding the last early lag fixed put none within 10 ms.
+Only 411 of 1,106 eligible groups had usable links. Can this work on
+another double deployment with independent clock readings? This
+checks the click lists alone (@ivanbaluta, [#4395](https://github.com/DenisSergeevitch/whales2human/pull/4395)).
