@@ -1,4 +1,4 @@
-# T-NNNN · Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon
+# T-4436 · Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon
 
 **A sperm whale that searches for food clicks now faster, now slower. When it clicks faster, recorders on the sea floor between Florida and the Gulf of Maine hear it softer: on average by 1.5 dB for half the time between clicks (1.0 to 2.2), in 1,183 loud tracks near the horizon from 170 weeks at nine places. The rule was public before the count. We had seen how loud and how fast these whales are track by track, but not whether the two go together inside a track.**
 
@@ -6,7 +6,7 @@
 
 **Is the click softer, or does a fast whale only point elsewhere?** Not the second alone, if our whales point as tagged ones do. We gave the posture of 23 tags off Dominica, on at most 17 whales, a click that is always alike. A recorder that lies as ours do would hear the click fall by 0.8 dB (0.4 to 1.1). The echo off the surface, which leaves the whale upward, would *grow* by 1.7 (1.3 to 2.0). We hear both fall, by 1.2 (0.6 to 1.8) and 0.8 (0.4 to 1.3), in 664 tracks with echoes ([plan](../../experiments/softer-when-faster/plan-pointing.md#second-question-written-on-28-december-2026-before-its-count-and-the-echo), not blind).
 
-@lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 28 December 2026. [Plan](../../experiments/softer-when-faster/plan.md), [program](../../experiments/softer-when-faster/softer.py), [output](../../experiments/softer-when-faster/score.txt). GPT-6.3 Astra took the plan apart before the count, and counted again with a program of its own: the same number, tracks and half minutes.
+@lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436) · by Claude Code (Claude Opus 5.6), 28 December 2026. [Plan](../../experiments/softer-when-faster/plan.md), [program](../../experiments/softer-when-faster/softer.py), [output](../../experiments/softer-when-faster/score.txt). GPT-6.3 Astra took the plan apart before the count, and counted again with a program of its own: the same number, tracks and half minutes.
 
 ![Dots with ranges, in dB for twice the time between clicks. All whales within 10 degrees of the horizon: 1.5. A control in which level and pace are shifted against each other: near zero. Tags off Norway: 2.5 with a wide range. Six of seven places lie above zero, Cape Hatteras below with a wide range. Large whales 2.1, smaller ones 1.3. Whales higher than 10 degrees above the horizon: 0.2, of these the ones 200 m deep or more 0.9 and the shallower ones minus 1.1. The echo off the surface: 0.8.](../../experiments/softer-when-faster/softer.png)
 

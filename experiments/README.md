@@ -342,6 +342,10 @@ Expect 4/9 and 9/12 graded, pair error 32.29867° and 69.07846°, site error 32.
 
 [#3752](https://github.com/DenisSergeevitch/whales2human/pull/3752) · [Plan](pulse-turn/plan.md) · [Inputs, command and results](../theories/failed/pulse-turn.md#replay) · [Program](pulse-turn/replay.py). Expect 24 paired cases and three changes against two.
 
+## T-4436 Softer when faster
+
+[Page](../theories/current/softer-when-faster.md). In `softer-when-faster`: `python3 softer.py score` counts the planned test from [blocks.csv.gz](softer-when-faster/blocks.csv.gz) with numpy and pandas ([output](softer-when-faster/score.txt)), `python3 echoes.py slope` and `python3 after.py height` the looks afterwards. `blocks` and `pairs` make the two tables from the released clicks and the kept output of `whale-minutes/listen.py`.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
