@@ -1,6 +1,6 @@
 # Seven changes of path leave the turn forecast undecided
 
-28 December 2026 · @ormeilu with OpenAI Codex · exploratory
+T-4304 · [#4304](https://github.com/DenisSergeevitch/whales2human/pull/4304) · 28 December 2026 · @ormeilu with OpenAI Codex · exploratory
 · [Plan](../../experiments/turn-paths/plan.md)
 · [Replay](../../experiments/turn-paths/README.md)
 
@@ -10,6 +10,14 @@ in all seven.** The extra timing information narrows some possible
 scores but leaves the decisive exception intact. On the only May
 window, changing one call's assignment on both recorders can still
 turn a loss into a win when dates count equally.
+
+The [plan commit](https://github.com/ormeilu/whales2human/commit/5006c4f6a9dd2da986682324b8091389a8041562)
+and [implementation note](https://github.com/ormeilu/whales2human/commit/7746df5f6c8cc6d96c59e7f61e8df5f4e468a253)
+preceded the local calculations. The draft came after scoring and the
+independent recount. [T-3449](../current/turn-ceiling.md) bounded
+arbitrary predictions and [T-3465](../current/caller-checks.md) counted
+same-caller judgments. Here the opening forecast stays fixed and the
+question is what the second clock can exclude.
 
 ## Whose turn comes next?
 
@@ -101,14 +109,22 @@ The rule picks V. So the May decision goes from a tie to a win over U,
 worth twenty points on five equally weighted dates.
 
 W (3693/3888) failed the gap screen. The five ordinal delays span
-61.4818 ms. Keeping all 35 pairs in this block defeats **both** the
+61.4818 ms. To check the jump from click four to five, take ICI4
+from each row in seconds, calling them a and b. The delay changes by
+1000 × |b − a| = 61.4818 ms, against the allowance
+2 + 3 × (a + b) = 3.2189042 ms. This comparison cancels a constant
+clock offset. Both hypotheses assign the entire W to one path, so
+splitting off U cannot repair a violation inside W.
+
+Keeping all 35 pairs in this block defeats **both** the
 single path and that winning split. Of 35 ways to omit one pair,
 only omitting W's fifth restores both. Among 25 ways to pair four
 marks in order on W, only that same omission works. Doubling both
 allowances gives the same answer. This does not tell which record
 is wrong. Inspect the two direct arrivals and possible missing marks
-at W, then independently localize U and V. Even perfect matching of
-the remaining marks permits both assignments.
+at W, then independently localize U and V. Treating the remaining 34
+pairs as correctly matched still permits both assignments under the
+stated timing allowances.
 
 [Source S19A](../../SOURCES.md#s19a-retagged-deployment) from the
 Dominica Sperm Whale Project, retagged by [Assayag, Gero, Paradise

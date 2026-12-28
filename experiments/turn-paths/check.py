@@ -44,6 +44,11 @@ def may_check(links, ts):
     singles = [all_marks[:i]+all_marks[i+1:] for i in range(35)]
     print('May series 3 lag spread in ms',
           float(1000*(max(q-p for p,q in raw[2])-min(q-p for p,q in raw[2]))))
+    # Added after opening the draft to make the failing comparison explicit.
+    x, y = (ts[k][4]-ts[k][3] for k in links[2])
+    jump, allowance = 1000*abs(x-y), 2+3*(x+y)
+    assert jump == F("61.4818") and allowance == F("3.2189042")
+    print("May W, fourth to fifth, difference and limit in ms", float(jump), float(allowance))
     for scale in [1, 2]:
         print('May scale', scale, 'one path, then 3691 separate')
         for label, cases in [('intact', [all_marks]), ('omit', singles), ('rematch', alternatives)]:
