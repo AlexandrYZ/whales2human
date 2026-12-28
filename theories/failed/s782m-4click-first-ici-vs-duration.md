@@ -24,6 +24,10 @@ In clean 4-click Mediterranean codas (`nclicks == 4`, `len(icis) == 3`) in `S782
 - **Strongest limitation:** Reused coda catalogue (`S782M`) without individual caller IDs or synchronized movement.
 - **Next decisive test:** Replicate on an independent acoustic-tag coda dataset with verified caller identity.
 
+
+
+**Pooled-date basin note:** Two dates (`2006-07-23` and `2006-07-24`) combine rows from both basins (`BAL` and `HEL`) in the pooled date calculation.
+
 ## Reproduction
 
 ```bash
