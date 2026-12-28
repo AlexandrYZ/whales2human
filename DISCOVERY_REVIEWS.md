@@ -6855,3 +6855,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @hey-dmitri · [#3851](https://github.com/DenisSergeevitch/whales2human/pull/3851) · No discovery changed. [T-3851](theories/failed/group-pace-agreement.md) tests five conditional group pace forecasts using T-2986 tracks. Three-way support too small (28 cases); neither of two live-peer surprises beats context or time-decoy on 284 cases across 97 dates. No direct hearing/causal evidence, all dates spent. Independent [recount](experiments/group-pace-agreement/check.txt) passes; no progress check changed.
 
+2026-12-28 · @ivanbaluta · [#4269](https://github.com/DenisSergeevitch/whales2human/pull/4269) · Qualified [T-2648](discoveries/click-imprint.md#matched-rhythms-on-two-tags). With pace fixed in thirds the difference in gains over shifted timing was +15.44 points in favour of the listing tag. Subtraction hurt [tag choice](experiments/paired-rhythm/README.md#which-tag-listed-the-train) on all four dates. Updated the discovery table. No progress check changed on these reused recordings without independent caller labels.
+
