@@ -14,8 +14,7 @@ Each track gets a fresh clock and path in each ten-second interval.
 These five minutes on 11 November 2019 reuse the diagnostic recordings
 of T-3543. They leave its contradiction on three other dates untouched.
 The model ignores the seabed. If sources must stay at or above B, we
-can show 48 solutions, two impossible even without continuity and one
-open. At a 1 km minimum distance without the height restriction, only
+can show 49 solutions. Two fail even without continuity. At a 1 km minimum distance without the height restriction, only
 49 continuous paths fit against 51 independent ones. Both exclusions
 come from one minute and depend on unverified timing and distance.
 

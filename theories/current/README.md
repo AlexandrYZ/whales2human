@@ -155,6 +155,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3600 · A range rule overpredicts preserved intervals on hidden array channels](audible-listeners.md). Calibrate channels and test verified codas over new paths before counting listeners.
 
+[T-3543 follow-up · A spherical path for each short sequence](ble-ray-speed.md). All 51 fit separately. Test one measured clock across a whole minute.
+
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict.md). Bound how much path curvature or changed direction estimates could explain.
 
 [T-3601 · Seventeen fresh dates would be too few in four simulated response tests](encounter-power.md). Verify independent encounter coverage and rerun the design with measured error rates before any confirmatory test.

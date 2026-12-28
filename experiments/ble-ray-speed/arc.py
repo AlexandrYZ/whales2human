@@ -101,6 +101,21 @@ def witness(hits, radius, horizontal=False):
             return verify(hits, radius, points, clock), [p[2] for p in points]
 
 
+def tangent(hits):
+    i = min(range(len(hits)), key=lambda j: hits[j].u[2])
+    a = hits[i]
+    assert a.u[2] == -sin(radians(3))
+    x, y, _ = a.u
+    u = (x/hypot(x, y), y/hypot(x, y), 0.)
+    gaps = [angle(u, h.u)-radians(3) for h in hits]
+    lag = [h.lag for h in hits]
+    if max(g for j, g in enumerate(gaps) if j != i) <= 0 and C*(4*E-max(lag)+min(lag)) > 1e-6:
+        return "fixed"
+    excess = max(1000*sin(max(0., g)/2)-V*(abs(h.time-a.time)+2*E)/(1-V/C)
+                 for h, g in zip(hits, gaps))
+    return f"impossible by {excess:.6f} m" if excess > 1e-6 else "open"
+
+
 def water(groups):
     below = above868 = above900 = 0
     print("height audit: file minute bin link [original minZ maxZ metres] outcome")
@@ -132,6 +147,7 @@ def water(groups):
             status = "horizontal arc" if proof else "open"
         print(*key, f"{min(heights):.4f}", f"{max(heights):.4f}", status)
     print("below above868 above900", below, above868, above900)
+    print("tangent 1506 1 2 1", tangent(groups["1506", "1", 2, 1]))
 
 
 def report(groups):

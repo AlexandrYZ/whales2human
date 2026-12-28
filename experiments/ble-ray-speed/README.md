@@ -16,8 +16,8 @@ not join solutions across ten-second intervals or tracks.
 
 There is an important qualification. The sphere model has no seabed.
 **15 solutions go below the level of recorder B.** If the source must
-stay at or above B, 48 solutions have been demonstrated, two sequences
-are impossible even click by click and one remains open. This test
+stay at or above B, 49 solutions have been demonstrated and two sequences
+are impossible even click by click. This test
 does not measure bottom relief.
 
 ## What was measured
@@ -100,8 +100,13 @@ unverified. We cannot infer that an actual whale jumped.
   at the horizontal for those 15. Seven stationary and five arc
   solutions worked. Two units had a click more than 3° below horizontal
   (second file, minute 1, link 1, bins 1 and 4). Bin 2 of that link
-  remained open. No original vertex exceeded 868 or 900 m above B.
-  The two height exclusions are different from the two speed exclusions.
+  remained open in that search. One elevation was exactly −3°. The
+  separate [boundary check](followup.md#the-remaining-boundary-case)
+  puts that source on the horizon at the same bearing. The other
+  angular errors reach 2.943° and timing errors reach 0.42525 ms.
+  This resolves the last case at the inclusive boundary only.
+  No original vertex exceeded 868 or 900 m above B. The two height
+  exclusions are different from the two speed exclusions.
 
 ## Replay and cross-check
 

@@ -62,3 +62,4 @@ height audit: file minute bin link [original minZ maxZ metres] outcome
 1506 2 2 1 -14.3217 -14.3217 horizontal fixed
 1506 2 3 1 -39.2681 -39.2681 horizontal fixed
 below above868 above900 15 0 0
+tangent 1506 1 2 1 fixed
