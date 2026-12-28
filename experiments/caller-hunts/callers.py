@@ -1,66 +1,86 @@
-"""Do hunting clicks begin from the direction of a call within 30 s after it? Sea-floor recorders at Blake Escarpment, all rules in plan.md.
+"""Do hunting clicks begin from the direction of a call within 30 s after it, and can that be foretold? Sea-floor recorders at Blake Escarpment, all rules in plan.md.
 
 python3 callers.py make LIST          writes rows.csv from the public list of T-3198
-python3 callers.py calls              the calls asked: how many, where, how much room beside them. Reads no clicks
+python3 callers.py calls              the calls and the forecasts: how many, where, how much room beside them. Reads no clicks
 python3 callers.py fetch FOLDER       gets the public click tables named in inputs.csv and checks them, 220 MB
 python3 callers.py gate FOLDER        what the test can see. Reads only recordings in which nobody has found a call
 python3 callers.py rehearse FOLDER N  the whole score with every recording exchanged for one without a call, N times
 python3 callers.py hosts K            which recording stands in for which in rehearsal K, for second.py
-python3 callers.py score FOLDER       the score, once. Refused before 28 December 2026, 12:00 UTC. Not to be run before the outputs of T-3198 are public"""
+python3 callers.py score FOLDER       the score, once. Refused before 29 December 2026, 12:00 UTC. Not to be run before the outputs of T-3198 are public"""
 import collections, concurrent.futures, csv, datetime, gzip, hashlib, math, pathlib, sys, urllib.request
 if "--help" in sys.argv or len(sys.argv) < 2: print(__doc__); raise SystemExit
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import steady as rule
-from steady import CONE, beside, cosd, steady, unit
+from steady import BOUT, CONE, beside, cosd, elsewhere, moved, steady, unit
 
-BOUT = 60                                                 # s: rows from one direction so close together are one call
 KHZ = 4.6                                                 # a click is centred below, as in T-3198
 ROW = 6.0                                                 # degrees: clicks so close to a row, while it lasts, belong to it and are no hunting
-MOVES, DRAWS, LEVEL = 999, 2000, 0.05
-HALF = 0.087                                              # half of what the tags show beyond the usual: (18.9% - 1.6%) / 2
-FEW = 60, 12                                              # fewer calls out of silence, or encounters, decide nothing
-OPENS = datetime.datetime(2026, 12, 28, 12, tzinfo=datetime.timezone.utc)
-SEED, WAIT = 2152, (3, 15)                                # planted hunts begin so many s after the call: off Dominica 5 to 10 for the middle half
+MOVES, DRAWS, LEVEL = 9999, 2000, 0.05
+FEW = 40, 10                                              # fewer calls out of silence, or encounters, decide nothing
+DOMINICA = 0.05                                           # question 1: about so many more hunts than usual if the callers do as tagged whales and all of them are heard, laid.txt
+OPENS = datetime.datetime(2026, 12, 29, 12, tzinfo=datetime.timezone.utc)
+SEED, WAIT = 2152, ((3, 15), (3, 27))                     # planted hunts begin so many s after a call, or after a row: off Dominica 4 to 7 and 6 to 18 for the middle half
 PLACES, WHALES, TRIES = 24, 2, 400                        # gate: recordings without a call for each with calls, whales of each for hunts, and made-up studies
-FIELDS = ["recorder", "recording", "seconds", "first", "last", "gap", "bearing", "height", "asked", "caller", "closed"]
+FIELDS = ["recorder", "recording", "seconds", "first", "last", "gap", "bearing", "height", "asked", "caller", "closed", "out"]
+ALONE = "no whale within 2 h"                             # why T-3198 does not ask 48 of the rows
+QUESTIONS = "1. Does a hunt begin where a call ends?", "2. Can it be foretold after any row?"
 
 
-# ------------------------------------------------------------------ calls
+# ------------------------------------------------------------------ calls and forecasts
 def make(path):
     closed = {(r["path"].split("amar")[1][:3], r["path"].split("/")[-1].split(".")[1]) for r in csv.DictReader(open(HERE.parent / "adeon-coupling-files.csv")) if r["split"] == "held"}
     with open(HERE / "rows.csv", "w", newline="") as f:
         out = csv.DictWriter(f, FIELDS, lineterminator="\n"); out.writeheader()
         for r in csv.DictReader(open(path)):
             gap = (float(r["last"]) - float(r["first"])) / (int(r["clicks"]) - 1); asked = not r["out"]
-            out.writerow({**{k: r[k] for k in FIELDS if k in r}, "gap": f"{gap:.3f}", "asked": int(asked), "caller": r["caller"] if asked else "", "closed": int((r["recorder"][-3:], r["recording"]) in closed)})
+            out.writerow({**{k: r[k] for k in FIELDS if k in r}, "gap": f"{gap:.3f}", "asked": int(asked), "caller": r["caller"] if asked or r["out"] == ALONE else "", "closed": int((r["recorder"][-3:], r["recording"]) in closed)})
 
 
-def rows(): return list(csv.DictReader(open(HERE / "rows.csv")))
+def rows():
+    return [dict(key=(r["recorder"], r["recording"]), a=float(r["first"]), z=float(r["last"]), u=unit(float(r["bearing"]), float(r["height"])), gap=float(r["gap"]), end=float(r["seconds"] or 0), asked=r["asked"] == "1", alone=r["out"] == ALONE,
+                 caller=r["caller"], closed=r["closed"] == "1") for r in csv.DictReader(open(HERE / "rows.csv"))]
 
 
-def calls():
-    """Rows from one direction, each beginning less than 60 s after the last one ended and within 10 degrees of it, are one call. It counts if T-3198 asks one of its rows."""
-    by, out = collections.defaultdict(list), []
-    for r in rows(): by[r["recorder"], r["recording"]].append(r)
-    for key, some in sorted(by.items()):
-        here = []
-        for r in sorted(some, key=lambda r: float(r["first"])):
-            u, a, z = unit(float(r["bearing"]), float(r["height"])), float(r["first"]), float(r["last"])
-            old = next((b for b in here if a - b["z"] < BOUT and b["way"][-1] @ u > cosd(CONE)), None)
-            if old is None: here.append(old := dict(key=key, a=a, z=z, way=[], gap=0, end=float(r["seconds"] or 0), asked=False, pulses=False, closed=r["closed"] == "1"))
-            old["z"] = max(z, old["z"]); old["way"].append(u); old["gap"] = max(old["gap"], float(r["gap"])); old["asked"] |= r["asked"] == "1"; old["pulses"] |= r["caller"] in ("own pulses", "as its neighbour")
-        out += [b for b in here if b["asked"]]
-    out.sort(key=lambda b: (b["key"][1], b["a"])); day = [datetime.datetime.strptime(b["key"][1][:8], "%Y%m%d").toordinal() for b in out]
-    for b, e in zip(out, np.cumsum([0] + [y - x > 2 for x, y in zip(day, day[1:])])):                 # dates at most two days apart are one encounter
-        b["encounter"], b["u"] = int(e), sum(b["way"]) / np.linalg.norm(sum(b["way"]))
+def numbered(out):
+    """In order of time, with the number of the encounter: dates at most two days apart are one."""
+    out.sort(key=lambda b: (b["key"][1], b["key"][0], b["a"])); day = [datetime.datetime.strptime(b["key"][1][:8], "%Y%m%d").toordinal() for b in out]
+    for b, e in zip(out, np.cumsum([0] + [y - x > 2 for x, y in zip(day, day[1:])])): b["encounter"] = int(e)
     return out
 
 
-def has_room(b): return beside(np.zeros(max(int(b["end"] - rule.SPAN) + 1, 0), bool), b["a"], b["z"] - b["a"])[0, 0]
+def by_recording(A):
+    out = collections.defaultdict(list)
+    for b in A: out[b["key"]].append(b)
+    return out
 
 
-def number(x): return np.unique(np.array([str(k) for k in x]), return_inverse=True)[1]
+def calls():
+    """Question 1. Rows from one direction, each beginning less than 60 s after the last one ended and within 10 degrees of it, are one call. It counts if T-3198 asks one of its rows. Its end is known only a minute later."""
+    out = []
+    for key, some in sorted(by_recording(rows()).items()):
+        here = []
+        for r in sorted(some, key=lambda r: r["a"]):
+            old = next((b for b in here if r["a"] - b["z"] < BOUT and b["way"][-1] @ r["u"] > cosd(CONE)), None)
+            if old is None: here.append(old := dict(key=key, a=r["a"], z=r["z"], way=[], gap=0, end=r["end"], asked=False, pulses=False, closed=r["closed"], fore=True, back=True))
+            old["z"] = max(r["z"], old["z"]); old["way"].append(r["u"]); old["gap"] = max(old["gap"], r["gap"]); old["asked"] |= r["asked"]; old["pulses"] |= r["caller"] in ("own pulses", "as its neighbour")
+        out += [{**b, "u": sum(b["way"]) / np.linalg.norm(sum(b["way"]))} for b in here if b["asked"]]
+    return numbered(out)
+
+
+def forecasts(which=lambda r: r["asked"]):
+    """Question 2. The rows T-3198 asks, with two marks. fore: a forecast is made 3 s after the row. back: the same with time running backwards, for the mirror image. Rows with neither are left out."""
+    out = []
+    for some in by_recording(numbered([{**r, "pulses": r["caller"] == "own pulses"} for r in rows() if which(r)])).values():
+        out += [{**b, "fore": bool(x), "back": bool(y)} for b, x, y in zip(some, *rule.asked([(b["a"], b["z"], b["u"]) for b in some])) if x or y]
+    return out
+
+
+def near_or_not(r): return r["asked"] or r["alone"]                                     # also the rows T-3198 leaves out because no whale clicked within two hours of them
+def own_pulses(r): return near_or_not(r) and r["caller"] == "own pulses"                # chosen by nothing that comes later than 3 s after the row
+
+
+def has_room(b): return beside((np.zeros(max(int(b["end"] - rule.SPAN) + 1, 0), bool), np.zeros(0)), b["a"], b["z"] - b["a"])[0, 0]
 
 
 # ------------------------------------------------------------------ clicks
@@ -87,13 +107,6 @@ def clicks(folder, recorder, names):
 
 
 # ------------------------------------------------------------------ the count
-def mover(flags, B, same):
-    """The answers of every call where it is, and a function that moves the calls round the end of their recordings. Calls with one number in `same` move together."""
-    table = [beside(f, (b["a"] + np.arange(int(b["end"]))) % b["end"], b["z"] - b["a"]) for f, b in zip(flags, B)]; end = np.array([len(x) for x in table]); start = np.r_[0, np.cumsum(end)[:-1]]; flat = np.concatenate(table); same = np.asarray(same)
-    def moved(rng, n): return flat[start + 1 + (rng.random((n, same.max() + 1))[:, same] * (end - 1)).astype(int)]
-    return flat[start].astype(int), moved
-
-
 def most(k, n):
     """Upper end of the exact 95% interval of a share of k in n."""
     lo, hi = k / n, 1.0
@@ -101,34 +114,33 @@ def most(k, n):
     return hi
 
 
-def judge(true, moved, group, rng):
-    """true: calls x the 5 answers of steady.beside. moved(rng, n): n x calls x 5. group: the encounter of each call."""
-    share = lambda x, i: x[..., i + 1].sum(-1) / np.maximum(x[..., i].sum(-1), 1); m = moved(rng, MOVES); usual = share(m, 1).mean(); hits = np.bincount(group, true[:, 2]); far = group != hits.argmax()
-    p = lambda k: (1 + (share(m[:, k], 1) >= share(true[k], 1)).sum()) / (1 + MOVES)
-    r = dict(silent=true[:, 1].sum(), hunts=true[:, 2].sum(), share=share(true, 1), usual=usual, p=p(np.ones(len(true), bool)), alone=p(far), after=true[:, 3].sum(), ended=true[:, 4].sum(), usual_ended=share(m, 3).mean(),
-             encounters=len(set(group[true[:, 1] > 0])), hunted=(hits > 0).sum())
-    d = np.bincount(group, true[:, 2] - true[:, 4].astype(float)); d = d[d != 0]; r["more"] = (1 + (rng.choice([-1, 1], (9999, len(d))) @ d >= d.sum() - 1e-9).sum()) / 10000      # more begin than end?
-    n = np.bincount(group, true[:, 1]); pick = rng.integers(0, len(n), (DRAWS, len(n))); r["low"], r["high"] = np.percentile(hits[pick].sum(1) / np.maximum(n[pick].sum(1), 1) - usual, [2.5, 97.5])
-    r["high"] = max(r["high"], most(int(r["hunts"]), max(int(r["silent"]), 1)) - usual)               # encounters drawn anew know nothing of hunts nobody saw
+def seen(some, T):
+    """The calls of one recording and their answers at every place: number of the encounter, forward, mirror image."""
+    fore, back, pulses = (np.array([b[k] for b in some], bool) for k in ("fore", "back", "pulses")); return some[0]["encounter"], elsewhere(T, fore, pulses, 1), elsewhere(T, back, pulses, 3)
+
+
+def judge(S, rng, moves=MOVES):
+    """S: what `seen` gives for every recording."""
+    enc, F = np.array([e for e, x, _ in S if x]), [x for _, x, _ in S if x]; M = [x for _, _, x in S if x]
+    if not F: return dict(silent=0, encounters=0)
+    n, hunts, pn, ph = np.array([[x[i] for x in F] for i in (0, 1, 3, 4)]); usual, pu = np.array([[x[i].mean() for x in F] for i in (2, 5)]); more = lambda k: (hunts[k].sum() - usual[k].sum()) / max(n[k].sum(), 1); all_ = np.ones(len(n), bool)
+    drawn = sum(rng.choice(x[2], moves) for x in F); after, ended = sum(x[0] for x in M), sum(x[1] for x in M); before = sum(x[2].mean() for x in M); N, X = np.bincount(enc, n), np.bincount(enc, hunts - usual); pick = rng.integers(0, len(use := np.flatnonzero(N)), (DRAWS, len(use)))
+    r = dict(silent=n.sum(), hunts=hunts.sum(), share=hunts.sum() / n.sum(), usual=usual.sum() / n.sum(), expected=usual.sum(), more=more(all_), p=(1 + (drawn >= hunts.sum()).sum()) / (1 + moves), alone=min(more(enc != e) for e in set(enc)), pulses=(ph.sum() - pu.sum()) / max(pn.sum(), 1),
+             after=after, ended=ended, expected_ended=before, usual_ended=before / max(after, 1), mirror=(ended - before) / max(after, 1), encounters=len(use), hunted=(np.bincount(enc, hunts) > 0).sum(), fixed=sum(x[0] for x in F if len(x[2]) == 1))
+    d = np.zeros(1 + max(e for e, _, _ in S)); [d.__setitem__(e, d[e] + sum(k * (x[1] - x[2].mean()) for k, x in ((1, f), (-1, m)) if x)) for e, f, m in S]; d = d[d != 0]
+    r["turned"] = (1 + (rng.choice((-1, 1), (moves, len(d))) @ d >= d.sum() - 1e-9).sum()) / (1 + moves)      # time turned round in some of the encounters
+    r["low"], r["high"] = np.percentile(X[use][pick].sum(1) / N[use][pick].sum(1), [2.5, 97.5]); r["high"] = max(r["high"], most(int(r["hunts"]), int(r["silent"])) - r["usual"])      # encounters drawn anew know nothing of hunts nobody saw
     return r
 
 
-def reading(r, pulses):
+def reading(r, question):
     """The first that applies."""
-    if r["silent"] < FEW[0] or r["encounters"] < FEW[1]: return "too few calls"
-    if r["p"] > LEVEL: return "at most half the excess of Dominica" if r["high"] < HALF else "cannot tell"
-    if r["alone"] > LEVEL: return "it hangs on one encounter"
-    if pulses["p"] > LEVEL: return "not shown for callers with pulses alone"
-    if r["more"] > LEVEL: return "calls stand beside hunts, before or after we cannot tell"
-    return "the rule of Dominica holds here" + (", with at most half the excess" if r["high"] < HALF else "")
-
-
-def ask(true, moved, B, rng): return judge(true, moved, number(b["encounter"] for b in B), rng)
-
-
-def answer(true, moved, B, rng):
-    """All calls, and those of callers with pulses alone."""
-    k = np.array([b["pulses"] for b in B]); return ask(true, moved, B, rng), ask(true[k], lambda r, n: moved(r, n)[:, k], [b for b in B if b["pulses"]], rng)
+    if r["silent"] < FEW[0] or r["encounters"] < FEW[1]: return "too few"
+    if r["p"] > LEVEL: return "less than off Dominica" if question == 0 and r["high"] < DOMINICA else "cannot tell"
+    if r["alone"] < r["more"] / 2: return "it hangs on one encounter"
+    if r["pulses"] < r["more"] / 2: return "not shown for callers with pulses alone"
+    if r["turned"] > LEVEL: return "calls stand beside hunts, before or after we cannot tell"
+    return "holds"
 
 
 # ------------------------------------------------------------------ gate
@@ -141,130 +153,150 @@ def free():
 
 def hosts(B, F, rng, n):
     """For every recording with calls, n others of the same recorder without a call and long enough. Its calls stay together."""
-    G = collections.defaultdict(list)
-    for i, b in enumerate(B): G[b["key"]].append(i)
     out = []
-    for key, ids in sorted(G.items()): ok = sorted(k for k, s in F[key[0]].items() if s >= max(B[i]["z"] for i in ids) + rule.SILENT + 1); out.append((key, ids, list(rng.choice(ok, min(n, len(ok)), replace=False))))
+    for key, some in sorted(by_recording(B).items()): ok = sorted(k for k, s in F[key[0]].items() if s >= max(b["z"] for b in some) + rule.SILENT + 1); out.append((key, some, list(rng.choice(ok, min(n, len(ok)), replace=False))))
     return out
 
 
 def turn(u, degrees, rng):
-    s = np.cross(u, rng.normal(size=3)); return cosd(degrees) * u + np.sin(np.radians(degrees)) * s / np.linalg.norm(s)
+    s = np.cross(u, rng.normal(size=3)); return np.cos(np.radians(degrees)) * u + np.sin(np.radians(degrees)) * s / np.linalg.norm(s)
 
 
 def work(job):
-    """One lot of recordings without calls. The calls of a recording are laid into them as they are, and calls of their lengths just before a hunt that begins there or just after one that ends.
+    """One lot of recordings without calls, for one question. The calls of a recording are laid into them as they are, and calls of their lengths just before a hunt that begins there or just after one that ends.
     Two more for a whale that is simply there: at any moment at which it does not hunt, and at any moment before its first hunt."""
-    folder, name, long, todo, lengths, seed = job; rng, other = np.random.default_rng(seed), np.random.default_rng([*seed, 1]); C = clicks(folder, name, sorted(long)); out = []
+    folder, name, long, todo, lengths, wait, seed = job; rng, other = np.random.default_rng(seed), np.random.default_rng([*seed, 1]); C = clicks(folder, name, sorted(long)); out = []
     for rec, (t, v, w) in C.items():
-        end = long[rec]; out += [("none", g, [(steady(t, v, b["u"], end), {**b, "end": end}) for b in B]) for g, B in todo.get(rec, ())]; whales = [k for k in np.unique(w[w >= 0]) if (w == k).sum() >= 60]
+        end = long[rec]; out += [("none", g, np.stack([moved(steady(t, v, b["u"], end), b["a"], b["z"] - b["a"], end) for b in some])) for g, some in todo.get(rec, ())]; whales = [k for k in np.unique(w[w >= 0]) if (w == k).sum() >= 60]
+        lay = lambda kind, u, a, x: out.append((kind, None, moved(steady(t, v, u, end), a, x, end)[None]))
         for kind in ("begins", "ends"):
             for k in rng.permutation(whales)[:WHALES]:
-                g = v[w == k][:20] if kind == "begins" else v[w == k][-20:]; g = g.mean(0) / np.linalg.norm(g.mean(0)); f = np.flatnonzero(steady(t, v, g, end))
+                g = v[w == k][:20] if kind == "begins" else v[w == k][-20:]; g = g.mean(0) / np.linalg.norm(g.mean(0)); f = np.flatnonzero(steady(t, v, g, end)[0])
                 for x in rng.choice(lengths, 4) if len(f) else ():
-                    a = f[0] - rng.uniform(*WAIT) - x if kind == "begins" else f[-1] + rule.SPAN + rng.uniform(*WAIT); b = dict(a=a, z=a + x, end=end)
-                    if has_room(b): out.append((kind, None, [(steady(t, v, turn(g, rng.uniform(0, 4), rng), end), b)]))
+                    a = f[0] - rng.uniform(*wait) - x if kind == "begins" else f[-1] + rule.SPAN + rng.uniform(*wait)
+                    if has_room(dict(a=a, z=a + x, end=end)): lay(kind, turn(g, rng.uniform(0, 4), rng), a, x)
                 if len(f) and (f[0] >= rule.SILENT + rule.APART or f[-1] + rule.SPAN + rule.SILENT + rule.APART <= end):
                     for x in other.choice(lengths, 4):
-                        a = other.uniform(rule.SILENT, max(end - rule.SILENT - x, rule.SILENT + 1)); b = dict(a=a, z=a + x, end=end)
-                        if has_room(b) and not ((f + rule.SPAN > a - rule.APART) & (f < a + x + rule.APART)).any():
-                            y = [(steady(t, v, turn(g, other.uniform(0, 4), other), end), b)]; out.append(("there", None, y)); out += [("before", None, y)] if a < f[0] else []
+                        a = other.uniform(rule.SILENT, max(end - rule.SILENT - x, rule.SILENT + 1))
+                        if has_room(dict(a=a, z=a + x, end=end)) and not ((f + rule.SPAN > a - rule.APART) & (f < a + x + rule.APART)).any():
+                            lay("there", turn(g, other.uniform(0, 4), other), a, x); out += [("before", None, out[-1][2])] if a < f[0] else []
     return out
 
 
 def gate(folder):
-    B = [b for b in calls() if has_room(b)]; rng = np.random.default_rng(SEED); F = free(); H = hosts(B, F, rng, PLACES); lengths = np.array([b["z"] - b["a"] for b in B]); jobs = []
-    for name in F:
-        todo = collections.defaultdict(list)
-        for g, (key, ids, there) in enumerate(H):
-            if key[0] == name: [todo[n].append((g, [B[i] for i in ids])) for n in there]
-        for part in (sorted(F[name])[k:k + 25] for k in range(0, len(F[name]), 25)): jobs.append((folder, name, {n: F[name][n] for n in part}, {n: todo[n] for n in part if n in todo}, lengths, [SEED, len(jobs)]))
-    with concurrent.futures.ProcessPoolExecutor(4) as pool: got = [x for part in pool.map(work, jobs) for x in part]
-    none, laid = collections.defaultdict(list), collections.defaultdict(list)
-    for kind, g, q in got: none[g].append(q) if kind == "none" else laid[kind].extend(q)
-    answers = lambda q: np.array([beside(f, b["a"], b["z"] - b["a"])[0] for f, b in q], float); x = answers([y for some in none.values() for q in some for y in q]).sum(0)
-    print(f"{len(B)} calls of {len(H)} recordings laid into recordings without a call ({sum(len(f) for f in F.values())} there are), each up to {PLACES} times:"
-          f"\n  a hunt begins within 30 s after {x[2]:.0f} of {x[1]:.0f} out of silence ({x[2] / x[1]:.1%}), had ended within 30 s before {x[4]:.0f} of {x[3]:.0f} ({x[4] / x[3]:.1%})")
-    for kind, j in (("begins", 1), ("ends", 3)): n = answers(laid[kind]); print(f"  calls laid beside a hunt that {kind}: {len(n)}, silent on the other side {n[:, j].mean():.0%}, and then the hunt is found {n[:, j + 1].sum() / n[:, j].sum():.0%}")
-    def studies(words, seed, kinds, some=0):
-        """kinds: the share of the calls that are taken from each kind of the laid ones."""
-        said, seen, top = collections.Counter(), [], np.cumsum(list(kinds.values()))
-        for k in range(TRIES):
-            r = np.random.default_rng([SEED, k, *seed]); f, b, same = [], [], []
-            for g, (key, ids, _) in enumerate(H):
-                for i, y in zip(ids, none[g][r.integers(len(none[g]))]):
-                    d = r.random(); kind = next((q for q, x in zip(kinds, top) if d < x), "")
-                    if kind: y = laid[kind][r.integers(len(laid[kind]))]
-                    f.append(y[0]); b.append({**B[i], **{q: y[1][q] for q in ("a", "z", "end")}}); same.append(f"{g} {i if kind else ''}")
-            if some: keep = np.sort(r.permutation(len(b))[:some]); f, b, same = ([x[i] for i in keep] for x in (f, b, same))
-            x, y = answer(*mover(f, b, number(same)), b, r); said[reading(x, y)] += 1; seen.append((x["silent"], x["share"], x["usual"]))
-        s = np.mean(seen, 0); print(f"  {words}: {s[0]:.0f} out of silence, seen {s[1]:.1%}, usual {s[2]:.1%} | " + ", ".join(f"{w} {c / TRIES:.1%}" for w, c in said.most_common()), flush=True)
+    F = free()
+    for question, B in enumerate((calls(), forecasts())):
+        B = [b for b in B if has_room(b)]; rng = np.random.default_rng([SEED, question]); H = hosts(B, F, rng, PLACES); lengths = np.array([b["z"] - b["a"] for b in B]); jobs = []
+        for name in F:
+            todo = collections.defaultdict(list)
+            for g, (key, some, there) in enumerate(H):
+                if key[0] == name: [todo[n].append((g, some)) for n in there]
+            for part in (sorted(F[name])[k:k + 25] for k in range(0, len(F[name]), 25)): jobs.append((folder, name, {n: F[name][n] for n in part}, {n: todo[n] for n in part if n in todo}, lengths, WAIT[question], [SEED, question, len(jobs)]))
+        with concurrent.futures.ProcessPoolExecutor(4) as pool: got = [x for part in pool.map(work, jobs) for x in part]
+        none, laid, kept = collections.defaultdict(list), collections.defaultdict(list), {}
+        for kind, g, T in got: none[g].append(T) if kind == "none" else laid[kind].append(T)
+        print(f"{QUESTIONS[question]}\n{len(B)} {('rows, %d with a forecast and %d of the mirror image,' % tuple(sum(b[k] for b in B) for k in ('fore', 'back'))) if question else 'calls'} from {len(H)} recordings, laid into recordings without a call ({sum(map(len, F.values()))} there are), each up to {PLACES} times:")
+        x = sum(T[i, 0] * np.array([1, b["fore"], b["fore"], b["back"], b["back"]]) for g, (_, some, _) in enumerate(H) for T in none[g] for i, b in enumerate(some))
+        print(f"  a hunt begins within 30 s after {x[2]} of {x[1]} out of silence ({x[2] / x[1]:.1%}), had ended within 30 s before {x[4]} of {x[3]} ({x[4] / x[3]:.1%})")
+        for kind, j in (("begins", 1), ("ends", 3)): n = np.array([T[0, 0] for T in laid[kind]], float); print(f"  laid beside a hunt that {kind}: {len(n)}, silent on the other side {n[:, j].mean():.0%}, and then the hunt is found {n[:, j + 1].sum() / n[:, j].sum():.0%}")
+        def once(some, T, name):
+            """The same recording comes up in many studies."""
+            k = (*name, *((b["fore"], b["back"], b["pulses"]) for b in some))
+            if k not in kept: kept[k] = seen(some, T)[1:]
+            return some[0]["encounter"], *kept[k]
+        def studies(words, seed, kinds, half=False):
+            """kinds: the share of the calls that are taken from each kind of the laid ones. half: only half of the recordings."""
+            said, mean, top = collections.Counter(), [], np.cumsum(list(kinds.values()))
+            for k in range(TRIES):
+                r = np.random.default_rng([SEED, question, k, *seed]); S = []; use = set(r.permutation(len(H))[:len(H) // 2] if half else range(len(H)))
+                for g, (key, some, _) in enumerate(H):
+                    if g not in use: continue
+                    j, stay = r.integers(len(none[g])), []
+                    for i, b in enumerate(some):
+                        d = r.random(); kind = next((q for q, x in zip(kinds, top) if d < x), "")
+                        if kind: m = r.integers(len(laid[kind])); S.append(once([b], laid[kind][m], (kind, m)))
+                        else: stay.append(i)
+                    if stay: S.append(once([some[i] for i in stay], none[g][j][stay], (g, j, *stay)))
+                x = judge(S, r, 999); said[reading(x, question)] += 1; mean.append((x["silent"], x["share"], x["usual"]))
+            s = np.mean(mean, 0); print(f"  {words}: {s[0]:.0f} out of silence, seen {s[1]:.1%}, usual {s[2]:.1%} | " + ", ".join(f"{w} {c / TRIES:.1%}" for w, c in said.most_common()), flush=True)
 
-    print(f"\n{TRIES} made-up studies each. Begins, ends: share of the calls that are laid just before a hunt that begins, or just after one that ends")
-    for some, begins, ends in [(0, b, e) for b, e in ((0, 0), (.03, 0), (.05, 0), (.075, 0), (.10, 0), (.15, 0), (.19, .02), (.10, .10), (.19, .19))] + [(80, b, 0) for b in (0, .05, .10, .19)]:
-        studies(f"{f'{some} calls, ' if some else ''}begins {begins:.1%} ends {ends:.1%}", (some, int(1000 * begins), int(1000 * ends)), {"begins": begins, "ends": ends}, some)
-    n = {k: answers(laid[k]).sum(0) for k in ("there", "before")}
-    print(f"\nThe caller is simply there: a whale that hunts at another time of the recording, and its call says nothing. {TRIES} made-up studies each")
-    for kind, words in (("there", "it calls at any moment at which it does not hunt"), ("before", "it calls at any moment before its first hunt of the recording")):
-        print(f" {words}. {n[kind][0]:.0f} such calls: a hunt begins within 30 s after {n[kind][2] / n[kind][1]:.1%} of those out of silence, had ended within 30 s before {n[kind][4] / max(n[kind][3], 1):.1%}")
-        for q, share in enumerate((.25, .5, .75, 1)): studies(f"{share:.0%} of the calls", (0, 0, 0, q, len(kind)), {kind: share})
+        print(f"{TRIES} made-up studies each. Begins, ends: share that is laid just before a hunt that begins, or just after one that ends")
+        for half, begins, ends in (((0, 0, 0), (0, .05, 0), (0, .10, 0), (0, .15, 0), (0, .19, .02), (0, .10, .10), (0, .19, .19), (1, 0, 0), (1, .10, 0), (1, .19, 0)) if question == 0 else ((0, 0, 0), (0, .04, 0), (0, .08, .01), (0, .12, 0), (0, .08, .08), (0, .12, .12), (1, 0, 0), (1, .08, 0), (1, .12, 0))):
+            studies(f"{'half of the recordings, ' if half else ''}begins {begins:.0%} ends {ends:.0%}", (half, int(1000 * begins), int(1000 * ends)), {"begins": begins, "ends": ends}, half)
+        print("The caller is simply there: a whale that hunts at another time of the recording, and its call says nothing")
+        for kind, words in (("there", "it calls at any moment at which it does not hunt"), ("before", "it calls at any moment before its first hunt of the recording")):
+            n = np.sum([T[0, 0] for T in laid[kind]], 0); print(f" {words}. {n[0]} such calls: a hunt begins within 30 s after {n[2] / n[1]:.1%} of those out of silence, had ended within 30 s before {n[4] / max(n[3], 1):.1%}")
+            for q, share in enumerate((.25, .5, 1)): studies(f"{share:.0%} of the calls", (0, 0, 0, q, len(kind)), {kind: share})
+        print(flush=True)
 
 
 # ------------------------------------------------------------------ score
-def report(folder, B, names, rng, brief=False):
-    """names: for the recording of a call, the one whose clicks are read."""
-    C, R = {}, collections.defaultdict(list)
+def report(folder, A, names, rng, brief=False):
+    """A: the calls, the forecasts, and the forecasts with the rows that have no whale near. names: for the recording of a call, the one whose clicks are read."""
+    C, R, kept = {}, collections.defaultdict(list), {}
     for name in sorted({k[0] for k in names}): got = clicks(folder, name, sorted({n for k, n in names.items() if k[0] == name})); C.update({k: got[n] for k, n in names.items() if k[0] == name and n in got})
-    for r in rows(): R[r["recorder"], r["recording"]].append((float(r["first"]), float(r["last"]), unit(float(r["bearing"]), float(r["height"]))))
+    for r in rows(): R[r["key"]].append(r)
     for k, (t, v, _) in C.items():
         keep = np.ones(len(t), bool)
-        for a, z, u in R[k]: keep &= ~((t >= a - .01) & (t <= z + .01) & (v @ u > cosd(ROW)))
+        for r in R[k]: keep &= ~((t >= r["a"] - .01) & (t <= r["z"] + .01) & (v @ r["u"] > cosd(ROW)))
         C[k] = t[keep], v[keep]
-    lost = sum(b["key"] not in C for b in B); B = [b for b in B if b["key"] in C]
-    if not brief: print(lost, "calls lie in recordings that are in none of the tables and are left out")
-    flags = lambda B: [steady(*C[b["key"]], b["u"], b["end"]) for b in B]
+    def flag(b):
+        k = b["key"], *b["u"], b["end"], rule.CONE, rule.LEAST, rule.PACE
+        if k not in kept: kept[k] = steady(*C[b["key"]], b["u"], b["end"])
+        return kept[k]
+    def count(B): return judge([seen(some, np.stack([moved(flag(b), b["a"], b["z"] - b["a"], b["end"]) for b in some])) for some in by_recording(b for b in B if b["key"] in C).values()], rng)
+    main = calls, forecasts; again = lambda q: [{**b, "end": A[b["key"]]} for b in main[q]() if b["key"] in A]
+    if brief: return tuple(reading(count(again(q)), q) for q in (0, 1))
+    def line(words, B, **other):
+        keep = {k: getattr(rule, k) for k in other}; [setattr(rule, k, x) for k, x in other.items()]; r = count(B()); [setattr(rule, k, x) for k, x in keep.items()]
+        if not r["silent"]: print(f"{words:40s}none"); return r
+        print(f"{words:40s}{r['hunts']:3d} of {r['silent']:3d} = {r['share']:5.1%}, usual {r['expected']:5.2f} = {r['usual']:4.1%}, more by {100 * r['more']:+5.1f} ({100 * r['low']:+5.1f} to {100 * r['high']:+5.1f}), p {r['p']:.4f} | without one encounter {100 * r['alone']:+5.1f} at least, with pulses {100 * r['pulses']:+5.1f}"
+              f" | {r['ended']:2d} of {r['after']:3d} ended before, usual {r['expected_ended']:5.2f} = {r['usual_ended']:4.1%}, turned round p {r['turned']:.4f} | {r['hunted']} of {r['encounters']} encounters | {r['fixed']} have no other place"); return r
+    print(len({b["key"] for q in (0, 1) for b in again(q)} - set(C)), "recordings are in none of the tables and are left out"); said = []
+    for q, title in enumerate(QUESTIONS):
+        print("\n" + title); said.append(reading(line("all", lambda: again(q)), q)); print("READING:", said[q] if q == 0 or said[0] == "holds" else f"none, because question 1 does not hold (it would be: {said[q]})", "\nNo vote:")
+        part = lambda k: lambda: [b for b in again(q) if k(b)]
+        for words, k in (("not in recordings T-1545 closed", lambda b: not b["closed"]), ("no row slower than 250 ms", lambda b: b["gap"] <= .25), *((("of one row", lambda b: len(b["way"]) == 1), ("of several rows", lambda b: len(b["way"]) > 1)) if q == 0 else ()),
+                         *((name, lambda b, name=name: b["key"][0] == name) for name in sorted({k[0] for k in names}))): line(words, part(k))
+        for words, which in (("also rows with no whale within 2 h", near_or_not), ("rows with own pulses, whale near or not", own_pulses)) if q else (): line(words, lambda: [{**b, "end": A[b["key"]]} for b in forecasts(which) if b["key"] in A])
+        for words, other in (("within 15 s, out of 30 s", dict(SOON=15, SILENT=30)), ("within 60 s, out of 75 s", dict(SOON=60, SILENT=75)), ("within 120 s, out of 135 s", dict(SOON=120, SILENT=135)), ("within 6 degrees", dict(CONE=6.0)), ("within 15 degrees", dict(CONE=15.0)),
+                             ("8 regular intervals", dict(LEAST=8)), ("10 regular intervals", dict(LEAST=10)), ("intervals of 0.3 s and more", dict(PACE=(0.3, 2.0), SLOW=0.3))): line(words, part(lambda b: True), **other)
+        print("Every one after which a hunt begins: seconds from its end to the first steady 15 s, and seconds of silence before it")
+        for b in again(q):
+            if b["key"] in C and b["fore"] and beside(f := flag(b), b["a"], b["z"] - b["a"])[0, 2]:
+                s = np.flatnonzero(f[0]); old = s[s + rule.SPAN <= b["a"]]; print(f"  {' '.join(b['key'])} {s[s >= b['z'] + rule.APART][0] - b['z']:5.1f} {b['a'] - (old[-1] + rule.SPAN if len(old) else 0):6.0f}{'' if len(old) else ' or more'}  encounter {b['encounter']}{'  pulses' if b['pulses'] else ''}")
+    return tuple(said)
 
-    def line(words, B, f=None, **other):
-        keep = {k: getattr(rule, k) for k in other}; [setattr(rule, k, x) for k, x in other.items()]; f = f or flags(B); true, moved = mover(f, B, number(b["key"] for b in B)); r = ask(true, moved, B, rng); [setattr(rule, k, x) for k, x in keep.items()]
-        print(f"{words:34s}{r['hunts']:3d} of {r['silent']:3d} = {r['share']:5.1%}  usual {r['usual']:5.1%}  more by {100 * (r['share'] - r['usual']):+5.1f} ({100 * r['low']:+5.1f} to {100 * r['high']:+5.1f})  p {r['p']:.3f}, {r['alone']:.3f} without the strongest encounter"
-              f" | {r['ended']:2d} of {r['after']:3d} ended before, usual {r['usual_ended']:4.1%} | more begin than end p {r['more']:.4f} | {r['hunted']} of {r['encounters']} encounters"); return r, true
-    f = flags(B); part = lambda k: ([b for b in B if k(b)], [y for y, b in zip(f, B) if k(b)])
-    if brief: return reading(*answer(*mover(f, B, number(b["key"] for b in B)), B, rng))
-    r, true = line("all calls", B, f); q, _ = line("callers with pulses alone", *part(lambda b: b["pulses"])); print("\nREADING:", reading(r, q), "\n\nNo vote:")
-    for words, k in (("not in recordings T-1545 closed", lambda b: not b["closed"]), ("calls of one row", lambda b: len(b["way"]) == 1), ("calls of several rows", lambda b: len(b["way"]) > 1), ("no row slower than 250 ms", lambda b: b["gap"] <= .25),
-                     *((name, lambda b, name=name: b["key"][0] == name) for name in sorted({b["key"][0] for b in B}))): line(words, *part(k))
-    for words, other in (("within 15 s, out of 30 s", dict(SILENT=30)), ("within 60 s, out of 75 s", dict(SILENT=75)), ("within 120 s, out of 135 s", dict(SILENT=135))): line(words, B, f, **other)
-    for words, other in (("within 6 degrees", dict(CONE=6.0)), ("within 15 degrees", dict(CONE=15.0)), ("6 regular intervals", dict(LEAST=6)), ("10 regular intervals", dict(LEAST=10))): line(words, B, **other)
-    print("\nEvery call after which a hunt begins: seconds from its end to the first steady 15 s, and seconds of silence before it")
-    for b, x, y in zip(B, true, f):
-        if x[2]: s = np.flatnonzero(y); old = s[s + rule.SPAN <= b["a"]]; print(f"  {' '.join(b['key'])} {s[s >= b['z'] + rule.APART][0] - b['z']:5.1f} {b['a'] - (old[-1] + rule.SPAN if len(old) else 0):6.0f}{'' if len(old) else ' or more'}  encounter {b['encounter']}{'  pulses' if b['pulses'] else ''}")
-    return reading(r, q)
+
+def lengths(): return {b["key"]: b["end"] for b in rows() if b["asked"] or b["alone"]}
 
 
-def stand_ins(B, F, k): rng = np.random.default_rng([SEED, int(str(k))]); return {key: there[0] for key, _, there in hosts(B, F, rng, 1)}, rng
+def stand_ins(F, k):
+    """Another recording for each one that has calls or forecasts with room."""
+    rng = np.random.default_rng([SEED, int(str(k))]); return {key: there[0] for key, _, there in hosts([b for b in calls() + forecasts(near_or_not) if has_room(b)], F, rng, 1) if there}, rng
 
 
 def write_hosts(k):
-    F = free(); print("recorder,recording,host,seconds"); [print(*key, n, F[key[0]][n], sep=",") for key, n in stand_ins([b for b in calls() if has_room(b)], F, k)[0].items()]
+    F = free(); print("recorder,recording,host,seconds"); [print(*key, n, F[key[0]][n], sep=",") for key, n in stand_ins(F, k)[0].items()]
 
 
 def rehearse(folder, n):
-    B, F = [b for b in calls() if has_room(b)], free(); said = collections.Counter()
-    for k in range(int(str(n))):
-        H, rng = stand_ins(B, F, k); said[report(folder, [{**b, "end": F[b["key"][0]][H[b["key"]]]} for b in B], H, rng, brief=int(str(n)) > 1)] += 1
-    print(f"{n} times the whole score with every recording of a call exchanged for one without a call:", ", ".join(f"{w} {c}" for w, c in said.most_common()))
+    F = free(); said = collections.Counter()
+    for k in range(int(str(n))): H, rng = stand_ins(F, k); said[report(folder, {key: F[key[0]][h] for key, h in H.items()}, H, rng, brief=int(str(n)) > 1)] += 1
+    print(f"{n} times the whole score with every recording of a call exchanged for one without a call. Question 1, question 2:"); [print(f"  {c:3d}  {x}, {y}") for (x, y), c in said.most_common()]
 
 
 def score(folder):
-    if datetime.datetime.now(datetime.timezone.utc) < OPENS: raise SystemExit("Not before 28 December 2026, 12:00 UTC, and only after the outputs of T-3198 are public.")
-    B = calls(); print(len(B), "calls,", end=" "); B = [b for b in B if has_room(b)]; print(len(B), "with room on both sides"); report(folder, B, {b["key"]: b["key"][1] for b in B}, np.random.default_rng(SEED))
+    if datetime.datetime.now(datetime.timezone.utc) < OPENS: raise SystemExit("Not before 29 December 2026, 12:00 UTC, and only after the outputs of T-3198 are public.")
+    A = lengths(); report(folder, A, {k: k[1] for k in A}, np.random.default_rng(SEED))
 
 
 if __name__ == "__main__":
     what, rest = sys.argv[1], [pathlib.Path(x) for x in sys.argv[2:]]
     if what == "calls":
-        B = calls(); R = [b for b in B if has_room(b)]; n = np.bincount(number(b["encounter"] for b in R)); at = lambda B: len({b["key"] for b in B})
-        print(f"{len(B)} calls in {at(B)} recordings. {len(R)} have {rule.SILENT} s on both sides, in {at(R)} recordings and {len(n)} encounters, the largest with {n.max()} calls")
-        print("by recorder", dict(collections.Counter(b["key"][0] for b in R)), "| callers with pulses", sum(b["pulses"] for b in R), "| in recordings T-1545 closed", sum(b["closed"] for b in R), "| of one row", sum(len(b["way"]) == 1 for b in R),
-              "| of more than a minute", sum(b["z"] - b["a"] > 60 for b in R), "| longest", f"{max(b['z'] - b['a'] for b in R):.0f} s")
+        for B, words, k in ((calls(), "calls", "fore"), (forecasts(), "rows with a forecast", "fore"), (forecasts(), "rows of the mirror image", "back"), (forecasts(near_or_not), "rows with a forecast, also where no whale clicked within 2 h", "fore"),
+                            (forecasts(own_pulses), "rows with a forecast, those with own pulses, whale near or not", "fore")):
+            B = [b for b in B if b[k]]; R = [b for b in B if has_room(b)]; n = np.bincount([b["encounter"] for b in R]); n = n[n > 0]; at = lambda B: len({b["key"] for b in B})
+            print(f"{len(B)} {words} in {at(B)} recordings. {len(R)} have {rule.SILENT} s on both sides, in {at(R)} recordings and {len(n)} encounters, the largest with {n.max()}\n  by recorder", dict(sorted(collections.Counter(b["key"][0] for b in R).items())), "| with pulses", sum(b["pulses"] for b in R),
+                  "| in recordings T-1545 closed", sum(b["closed"] for b in R), "| longer than a minute", sum(b["z"] - b["a"] > 60 for b in R), "| longest", f"{max(b['z'] - b['a'] for b in R):.1f} s", *(["| of one row", sum(len(b["way"]) == 1 for b in R)] if words == "calls" else []))
     else: {"make": make, "fetch": fetch, "gate": gate, "rehearse": rehearse, "hosts": write_hosts, "score": score}[what](*rest)

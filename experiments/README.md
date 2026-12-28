@@ -64803,17 +64803,18 @@ agreed within 1e−10 m on every row.
 
 ## T-4223 Do hunting clicks begin right after a call
 
-[Page](../theories/current/caller-hunts.md) · [plan](caller-hunts/plan.md) · [calls](caller-hunts/rows.csv) · [the rules](caller-hunts/steady.py), [the program](caller-hunts/callers.py) and [a second one](caller-hunts/second.py) · [inputs with SHA-256](caller-hunts/inputs.csv) · recorded [gate](caller-hunts/gate.txt), [tags](caller-hunts/tags.txt), [tags in the place of the callers](caller-hunts/laid.txt), [hunts taken for calls](caller-hunts/false_rows.txt)
+[Page](../theories/current/caller-hunts.md) · [plan](caller-hunts/plan.md) · [calls](caller-hunts/rows.csv) · [the rules](caller-hunts/steady.py), [the program](caller-hunts/callers.py) and [a second one](caller-hunts/second.py) · [inputs with SHA-256](caller-hunts/inputs.csv) · recorded [gate](caller-hunts/gate.txt), [rehearsal](caller-hunts/rehearsal.txt), [tags](caller-hunts/tags.txt), [tags in the place of the callers](caller-hunts/laid.txt), [hunts taken for calls](caller-hunts/false_rows.txt)
 
-**Not scored yet.** Please do not run `score`: that is done once, not before 28 December 2026, 12:00 UTC, and after the outputs of [T-3198](https://github.com/DenisSergeevitch/whales2human/pull/3198) are public. The steps below read no click of a recording with a call. Python 3.9 or later with numpy and duckdb. 220 MB of click tables are fetched into your folder.
+**Not scored yet.** Please do not run `score`: that is done once, not before 29 December 2026, 12:00 UTC, and after the outputs of [T-3198](https://github.com/DenisSergeevitch/whales2human/pull/3198) are public. The steps below read no click of a recording with a call. Python 3.9 or later with numpy and duckdb. 220 MB of click tables are fetched into your folder.
 
 ```sh
 E=experiments/caller-hunts; D=your-folder
-python3 -I $E/callers.py calls           # a second: 181 calls, 138 with room. Reads no clicks
+python3 -I $E/callers.py calls           # a second: 181 calls, 138 with room, and 243 rows with a forecast, 203 with room. Reads no clicks
 python3 -I $E/callers.py fetch $D
-python3 -I $E/callers.py gate $D | diff - $E/gate.txt && echo the same     # three minutes, four processes
-python3 -I $E/callers.py rehearse $D 200 | diff - $E/rehearsal.txt && echo the same     # four minutes: the whole score on recordings without a call
-python3 -I $E/callers.py hosts 1 > hosts.csv && python3 -I $E/second.py $D hosts.csv     # with room 139, out of silence 132, a hunt begins 3, silent after 130, a hunt had ended 1
+python3 -I $E/callers.py gate $D | diff - $E/gate.txt && echo the same     # five minutes, four processes
+python3 -I $E/callers.py rehearse $D 200 | diff - $E/rehearsal.txt && echo the same     # seven minutes: the whole score on recordings without a call
+python3 -I $E/callers.py rehearse $D 1   # one of them, as the score will be printed. Question 1: 2 of 124, usual 1.22
+python3 -I $E/callers.py hosts 0 > hosts.csv && python3 -I $E/second.py $D hosts.csv     # the same one by the second program: the same counts
 ```
 
 `callers.py make LIST` makes `rows.csv` from [the list of T-3198](https://github.com/sergey-nechaev/whales2human/raw/b3a80b1bfc/experiments/coda-answer/rows.csv) (SHA-256 `73699435c8c9e41d2d7f9330e4709eb124294129b98022800c95f878b8f7a15b`).
@@ -64821,9 +64822,9 @@ python3 -I $E/callers.py hosts 1 > hosts.csv && python3 -I $E/second.py $D hosts
 **The tags** need the table of [S19A](../SOURCES.md#s19a-retagged-deployment), the click list `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and a folder with the depth files of [S06](../SOURCES.md#s06-depth-and-posture), also scipy. [tools/s06.py](../tools/s06.md) mends the depths. Only counts are printed.
 
 ```sh
-E=experiments/caller-hunts
+E=experiments/caller-hunts; D=your-folder
 python3 -I $E/tags.py CODAS.csv clall.txt S06 | diff - $E/tags.txt && echo the same            # a quarter of a minute
-python3 -I $E/tags.py CODAS.csv clall.txt S06 laid | diff - $E/laid.txt && echo the same       # a minute and a quarter: what the test would say if whales did as these
-python3 -I $E/second_tags.py CODAS.csv clall.txt | diff - $E/second_tags.txt && echo the same  # ten seconds, no other packages
-python3 -I $E/false_rows.py clall.txt | diff - $E/false_rows.txt && echo the same              # a minute and a half
+python3 -I $E/second_tags.py CODAS.csv clall.txt | diff - $E/second_tags.txt && echo the same  # a minute and a quarter, no other packages
+python3 -I $E/false_rows.py clall.txt $D | diff - $E/false_rows.txt && echo the same           # two minutes
+for w in 0 1 2 3 4 5 6 7 8 9; do python3 -I $E/tags.py CODAS.csv clall.txt S06 $D $w; done | diff - $E/laid.txt && echo the same     # a few minutes each: what the test would say if the callers did as these whales
 ```

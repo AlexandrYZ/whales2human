@@ -1,27 +1,27 @@
-"""Where the rule comes from: tagged whales off Dominica. Does a hunt begin within 30 s after the wearer's own call? Counts only.
+"""Where the rule comes from: tagged whales off Dominica. Does a hunt begin within 30 s after the wearer's own call, and after any of its codas? Counts only.
 
-python3 tags.py CODAS.csv CLICKS.txt S06_FOLDER       codas of S19A, clicks of S429C, depths of S06
-python3 tags.py CODAS.csv CLICKS.txt S06_FOLDER laid  what the test at Blake Escarpment would say if the callers there did as these whales, and if only depth and sinking mattered"""
-import collections, csv, pathlib, re, sys
-if "--help" in sys.argv or len(sys.argv) not in (4, 5): print(__doc__); raise SystemExit
+python3 tags.py CODAS.csv CLICKS.txt S06_FOLDER                codas of S19A, clicks of S429C, depths of S06
+python3 tags.py CODAS.csv CLICKS.txt S06_FOLDER FOLDER WORLD   what the test at Blake Escarpment would say with these whales in the place of the callers there, in recordings of that sea without a call.
+                                                               FOLDER as for callers.py. WORLD 1 to 9: if they did as off Dominica, and if calls and hunts had nothing to do with each other. 0: how many clicks get lost there"""
+import collections, csv, pathlib, sys
+if "--help" in sys.argv or len(sys.argv) not in (4, 6): print(__doc__); raise SystemExit
 import numpy as np
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parents[2] / "tools")]
 import s06
-from steady import SILENT, SPAN, beside, steady
+from steady import APART, BOUT, SILENT, SPAN, asked, beside, moved, steady
 
 YEAR = {106: 14, 114: 14, 119: 14, 61: 15, 78: 15, 85: 15, 90: 15, 91: 15, 97: 15, 100: 15, 103: 16, 115: 16, 133: 16, 134: 16}    # S19A names tags without the year
 LISTED = {"sw16_134a": "sw16_134ad"}                      # another name in S429C
-BOUT = 60                                                 # s: codas so close together are one call
 FAR = 60, 600                                             # s: moved calls lie so far from the true ones
 at_once = np.array([1.0, 0, 0])                           # a tag has no directions: every click of the list is the wearer's
 
 
 def bouts(codas):
     out = []
-    for a, z in sorted(codas):
+    for a, z in codas:
         if out and a - out[-1][1] < BOUT: out[-1][1] = max(z, out[-1][1])
         else: out.append([a, z])
-    return np.array(out).reshape(-1, 2)
+    return [tuple(x) for x in out]
 
 
 codas = collections.defaultdict(list)                     # tag: first click, last click, is it the wearer's?
@@ -33,33 +33,35 @@ with open(sys.argv[2]) as f:
     for line in f:
         _, t, tag, _ = line.split()[:4]
         if (tag := tag.strip('"')) in want: clicks[want[tag]].append(float(t))
-flag, depth = {}, {}
+flag, depth, hunting = {}, {}, {}
 for tag, rows in codas.items():
     t = np.sort(clicks[tag])
     if tag == "sw15_091a": t = np.concatenate([t[t < 6432], t[t > 6443.23] - 11.23])          # its codas and depths skip 11.23 s that the click list counts, T-429
     for a, z, _ in rows: t = t[(t < a - .05) | (t > z + .05)]                                # a coda is no hunting
-    flag[tag] = steady(t, np.tile(at_once, (len(t), 1)), at_once, max(t[-1], max(z for _, z, _ in rows)))
+    hunting[tag] = t; flag[tag] = steady(t, np.tile(at_once, (len(t), 1)), at_once, max(t[-1], max(z for _, z, _ in rows)))
     m = s06.loadmat(next(pathlib.Path(sys.argv[3]).glob(f"{tag}prh*.mat")), variable_names=["p", "fs"], repair=("faults", "end")); rate, p = float(m["fs"].ravel()[0]), m["p"].ravel().astype(float)
     p = p[np.round(np.arange(int((len(p) - 1) / rate)) * rate).astype(int)]; depth[tag] = p[:16346] if tag == "sw15_078c" else p     # 078c: seconds are missing there
+own, other = ({t: sorted((a, z) for a, z, o in r if o == who) for t, r in codas.items()} for who in (True, False))
 
 
-def count(calls, name):
-    """calls: tag, first and last click. The usual share comes from the same calls moved by every whole second from 60 to 600 s either way."""
-    true, moved, on = np.zeros(5), np.zeros(5), []; far = np.r_[-np.arange(FAR[0], FAR[1] + 1), np.arange(FAR[0], FAR[1] + 1)]
-    for tag, a, z in calls:
-        x = beside(flag[tag], a, z - a)[0]; true += x; on.append(x); moved += beside(flag[tag], a + far, z - a).mean(0)
-    print(f"{name:52s}{true[2]:4.0f} of {true[1]:3.0f} = {true[2] / true[1]:5.1%}  usual {moved[2] / moved[1]:4.1%} |{true[4]:4.0f} of {true[3]:3.0f} = {true[4] / true[3]:4.1%}  usual {moved[4] / moved[3]:4.1%}"); return np.array(on)
+def forecasts(them):
+    """The codas that get a forecast, and those of the mirror image, as (tag, first click, last click)."""
+    out = [], []
+    for tag, some in sorted(them.items()):
+        for k, on in enumerate(asked([(a, z, at_once) for a, z in some])): out[k].extend((tag, *some[i]) for i in np.flatnonzero(on))
+    return out
 
 
-own, other = ({t: bouts([(a, z) for a, z, o in r if o == who]) for t, r in codas.items()} for who in (True, False)); calls = [(t, a, z) for t in sorted(own) for a, z in own[t]]
-apart = lambda t, a, z, them: not any(x < z + BOUT and y > a - BOUT for x, y in them[t])
-print(f"{len(calls)} calls of the wearers of {len(own)} tags\n{'':52s}a hunt begins within 30 s after    | a hunt had ended within 30 s before")
-on = count(calls, "the wearer's own calls"); count([c for c in calls if apart(*c, other)], "  with no call of another whale within a minute")
-others = [(t, a, z) for t in sorted(other) for a, z in other[t]]; count(others, "calls of other whales"); count([c for c in others if apart(*c, own)], "  with no call of the wearer within a minute")
-day = collections.defaultdict(lambda: np.zeros(2, int))
-for (t, _, _), x in zip(calls, on): day[t[:8]] += x[[1, 2]].astype(int)
-print("\ndates with a hunt right after a call:", sum(b > 0 for _, b in day.values()), "of", len(day), "and at most", max(b for _, b in day.values()), "on one")
-wait = np.array([np.flatnonzero(flag[t][int(np.ceil(z + 2)):])[0] + np.ceil(z + 2) - z for (t, a, z), x in zip(calls, on) if x[2]]); print("seconds from the call to the first steady 15 s, quartiles:", np.percentile(wait, [25, 50, 75]).round())
+def count(name, fore, back):
+    """Usual: for every call out of silence, how often a hunt begins if it is moved by 60 to 600 s either way, at all whole seconds at which it still comes out of silence."""
+    on, far = [], np.r_[-np.arange(FAR[0], FAR[1] + 1), np.arange(FAR[0], FAR[1] + 1)]; said = []
+    for calls, k in ((fore, 1), (back, 3)):
+        n = hunts = usual = nowhere = 0
+        for tag, a, z in calls:
+            x = beside(flag[tag], a, z - a)[0]; on.append(x)
+            if x[k]: y = beside(flag[tag], a + far, z - a); y = y[y[:, k], k + 1]; n += 1; hunts += x[k + 1]; usual += y.mean() if len(y) else x[k + 1]; nowhere += not len(y)
+        said.append(f"{hunts:4d} of {n:3d} = {hunts / n:5.1%}  usual {usual:4.1f} = {usual / n:4.1%}" + (f" ({nowhere} have no other place)" if nowhere else ""))
+    print(f"{name:52s}{said[0]} | {said[1]}"); return np.array(on[:len(fore)])
 
 
 # ------------------------------------------------------------------ is it only the depth?
@@ -67,44 +69,108 @@ def way(tag, s):
     s, p = int(s), depth[tag]; return (p[s], (p[s] - p[s - 10]) / 10) if 10 <= s < len(p) else (np.nan, np.nan)
 
 
-def quiet(tag, seconds=False):
-    """Every fifth second without steady clicks for 45 s and without an own call for a minute, between the first and the last listed call: depth, sinking, does a hunt begin?"""
-    lo, hi = min(a for a, _, _ in codas[tag]), max(a for a, _, _ in codas[tag]); s = np.arange(np.ceil(lo), hi, 5.0); x = beside(flag[tag], s, 0)
-    ok = x[:, 1] & np.array([not any(a - 5 < q < z + BOUT for a, z in own[tag]) for q in s], bool); return s[ok] if seconds else [(*way(tag, q), b) for q, b in zip(s[ok], x[ok, 2])]
+quiet = []                                                # every fifth second without steady clicks for 45 s and without an own coda for a minute, between the first and the last listed one: tag, second, depth, sinking, does a hunt begin?
+for tag in sorted(own):
+    s = np.arange(np.ceil(min(a for a, _, _ in codas[tag])), max(a for a, _, _ in codas[tag]), 5.0); x = beside(flag[tag], s, 0)
+    quiet += [(tag, q, *way(tag, q), b) for q, (_, silent, b, _, _) in zip(s, x) if silent and not any(a - 5 < q < z + BOUT for a, z in own[tag])]
+D = np.array([r[2:] for r in quiet]); alike = lambda d, v: np.flatnonzero((abs(D[:, 0] - d) < 15) & (abs(D[:, 1] - v) < .3))
 
 
-still = np.array([r for t in sorted(own) for r in quiet(t)]); mine = np.array([(*way(t, z), x[2]) for (t, a, z), x in zip(calls, on) if x[1]]); mine = mine[np.isfinite(mine[:, 0])]
-print(f"\n{len(mine)} calls out of silence with a depth, {len(still)} silent moments")
-for name, a, b in (("above 100 m", -9, 100), ("100 to 200 m", 100, 200), ("200 m and deeper", 200, 9999)):
-    for how, lo, hi in (("sinking faster than 0.5 m/s", .5, 99), ("not", -99, .5)):
-        i, j = ((x[:, 0] >= a) & (x[:, 0] < b) & (x[:, 1] >= lo) & (x[:, 1] < hi) for x in (mine, still)); print(f"  {name:18s}{how:30s}after a call {mine[i, 2].sum():3.0f} of {i.sum():3d}, at silent moments {still[j, 2].mean():6.1%}")
-like = [(m[2], still[j, 2].mean()) for m in mine if (j := (abs(still[:, 0] - m[0]) < 15) & (abs(still[:, 1] - m[1]) < .3)).sum() >= 20]
-print(f"beside silent moments of the same depth within 15 m and the same sinking within 0.3 m/s: {len(like)} calls, a hunt begins after {sum(a for a, _ in like):.0f}, expected {sum(b for _, b in like):.1f}")
+def depths(name, calls, on, table):
+    mine = np.array([(*way(t, z), x[2]) for (t, a, z), x in zip(calls, on) if x[1]]); mine = mine[np.isfinite(mine[:, 0])]; print(f"\n{len(mine)} {name} out of silence with a depth, {len(quiet)} silent moments")
+    for words, a, b in (("above 100 m", -9, 100), ("100 to 200 m", 100, 200), ("200 m and deeper", 200, 9999)) if table else ():
+        for how, lo, hi in (("sinking faster than 0.5 m/s", .5, 99), ("not", -99, .5)):
+            i, j = ((x[:, 0] >= a) & (x[:, 0] < b) & (x[:, 1] >= lo) & (x[:, 1] < hi) for x in (mine, D)); print(f"  {words:18s}{how:30s}a hunt begins after {mine[i, 2].sum():3.0f} of {i.sum():3d}, at silent moments {D[j, 2].mean():6.1%}")
+    like = [(b, D[j, 2].mean()) for d, v, b in mine if len(j := alike(d, v)) >= 20]
+    print(f"beside silent moments of the same depth within 15 m and the same sinking within 0.3 m/s: {len(like)} {name}, a hunt begins after {sum(a for a, _ in like):.0f}, expected {sum(b for _, b in like):.1f}")
+
+
+if len(sys.argv) == 4:
+    calls = [(t, a, z) for t in sorted(own) for a, z in bouts(own[t])]; others = [(t, a, z) for t in sorted(other) for a, z in bouts(other[t])]; (fore, back), (fore2, back2) = forecasts(own), forecasts(other)
+    apart = lambda some, them, before=BOUT, after=BOUT: [(t, a, z) for t, a, z in some if not any(x < z + after and y > a - before for x, y in them[t])]
+    print(f"{sum(map(len, own.values()))} codas of the wearers of {len(own)} tags: {len(calls)} calls, {len(fore)} codas with a forecast and {len(back)} of the mirror image\n{'':52s}a hunt begins within 30 s after          | a hunt had ended within 30 s before")
+    on = count("1. calls of the wearer, their end known afterwards", calls, calls); count("   no coda of another whale within a minute", *[apart(calls, other)] * 2); count("   calls of other whales", others, others); count("   no coda of the wearer within a minute", *[apart(others, own)] * 2)
+    on2 = count("2. codas of the wearer with a forecast", fore, back); count("   no coda of another whale in the minute before", apart(fore, other, BOUT, APART), apart(back, other, APART, BOUT)); count("   codas of other whales with a forecast", fore2, back2); count("   no coda of the wearer in the minute before", apart(fore2, own, BOUT, APART), apart(back2, own, APART, BOUT))
+    for name, some, x in (("a call", calls, on), ("a coda with a forecast", fore, on2)):
+        day = collections.defaultdict(int); [day.__setitem__(t[:8], day[t[:8]] + int(b)) for (t, _, _), (_, _, b, _, _) in zip(some, x)]; wait = [np.flatnonzero(flag[t][0][int(np.ceil(z + APART)):])[0] + np.ceil(z + APART) - z for (t, a, z), y in zip(some, x) if y[2]]
+        print(f"\ndates with a hunt right after {name}: {sum(b > 0 for b in day.values())} of {len(day)}, at most {max(day.values())} on one. Seconds from its end to the first steady 15 s, quartiles: {np.percentile(wait, [25, 50, 75]).round()}")
+    depths("calls", calls, on, True); depths("codas with a forecast", fore, on2, False); raise SystemExit
 
 
 # ------------------------------------------------------------------ and what would the test at Blake Escarpment say?
-def laid(name, draw, heard, tries=400):
-    """Every call of the test is exchanged for a moment of a tagged whale, with what that whale did around it, cut at random to the length of the recording, 45 s or more on both sides. `heard`: the share of the callers whose clicks reach the recorder."""
-    said, more = collections.Counter(), []
-    for k in range(tries):
-        rng, f, b = np.random.default_rng([callers.SEED, k, int(100 * heard), len(name)]), [], []
-        for q in asked:
-            n = int(q["end"]) - SPAN + 1
-            while True:
-                tag, a, z = draw(rng); start = int(np.floor(a - rng.uniform(SILENT, max(q["end"] - SILENT - (z - a), SILENT + 1)))); x = dict(a=a - start, z=z - start)
-                if start >= 0 and start + n <= len(flag[tag]) and callers.has_room({**x, "end": q["end"]}): break
-            f.append(flag[tag][start:start + n] if rng.random() < heard else np.zeros(n, bool)); b.append({**q, **x})
-        r, pulses = callers.answer(*callers.mover(f, b, np.arange(len(b))), b, rng); said[callers.reading(r, pulses)] += 1; more.append((r["share"], r["usual"], r["share"] - r["usual"]))
-    m = np.array(more); print(f"{name:44s}{heard:4.0%} heard: seen {m[:, 0].mean():5.1%}, usual {m[:, 1].mean():4.1%}, more by {m[:, 2].mean():5.1%}, in 9 of 10 studies {np.percentile(m[:, 2], 5):.1%} to {np.percentile(m[:, 2], 95):.1%} | " + ", ".join(f"{w} {c / tries:.0%}" for w, c in said.most_common()), flush=True)
+import callers
+HEARD, DETECTED, COMPANY = 0.22, 0.7, 5                   # share of the codas that become rows: then 1.8 of them stand behind a forecast, as rows do there. Share of the clicks that the recorder hears (see world 0). Degrees between companions, at most
+TRIES, HOSTS = 200, 5                                     # made-up studies, and recordings to choose from for each recording with a call
+world = int(sys.argv[5]); F = callers.free(); quick = np.array([r["gap"] for r in callers.rows() if r["asked"]])
+steep = lambda f, a, b: f[int(a):int(min(b - SPAN, len(f) - 1)) + 1].mean()          # share of the time from second a to second b that is steady
+
+if world == 0:
+    rng = np.random.default_rng(callers.SEED); print("How much of the time between its first and its last click is a whale steady, and how often does the next steady window begin within 10 s?")
+    soon = lambda f, a, b: [(k := np.searchsorted(on, x)) < len(on) and on[k] - x <= 10 for x in np.arange(a, b - SPAN, 10)] if len(on := np.flatnonzero(f)) else [False]
+    for name in F:
+        got, next_ = [], []
+        for rec, (t, v, w) in callers.clicks(pathlib.Path(sys.argv[4]), name, [str(x) for x in rng.choice(sorted(F[name]), min(200, len(F[name])), replace=False)]).items():
+            for k in np.unique(w[w >= 0]):
+                x = t[w == k]
+                if len(x) >= 60 and x[-1] - x[0] >= 90: g = v[w == k].mean(0); f = steady(t, v, g / np.linalg.norm(g), F[name][rec])[0]; got.append(steep(f, x[0], x[-1])); next_ += soon(f, x[0], x[-1])
+        print(f"  whales followed on {name}: {len(got):4d}, {np.mean(got):.0%} and {np.mean(next_):.0%}")
+    for q in (1, .9, .8, .7, .6, .5):
+        got, next_ = [], []
+        for tag, x in hunting.items():
+            for _ in range(20):
+                s = int(rng.uniform(0, x[-1] - 300)); y = x[(x >= s) & (x < s + 300)] - s; y = y[rng.random(len(y)) < q]
+                if len(y) >= 60 and y[-1] - y[0] >= 90: f = steady(y, np.tile(at_once, (len(y), 1)), at_once, 300)[0]; got.append(steep(f, y[0], y[-1])); next_ += soon(f, y[0], y[-1])
+        print(f"  tagged whales, {q:.0%} of their clicks kept at random: {len(got):4d} pieces of 300 s, {np.mean(got):.0%} and {np.mean(next_):.0%}")
+    raise SystemExit
+
+mine = [(t, a, z) for t in sorted(own) for a, z in own[t]]; near = {}
+for t, a, z in mine:
+    if np.isfinite((w := way(t, z))[0]) and beside(flag[t], a, z - a)[0, 1] and len(j := alike(*w)) >= 20: near[t, a, z] = j
+H = callers.hosts([b for b in callers.forecasts() if callers.has_room(b)], F, np.random.default_rng(callers.SEED), HOSTS); there = {}
+for name in F: there.update({(name, n): x[:2] for n, x in callers.clicks(pathlib.Path(sys.argv[4]), name, sorted({str(n) for key, _, some in H if key[0] == name for n in some})).items()})
 
 
-if len(sys.argv) == 5:
-    import callers
-    asked = [b for b in callers.calls() if callers.has_room(b)]; print(f"\nThe {len(asked)} calls of the test exchanged for moments of these whales, 400 made-up studies each")
-    moments = [(tag, s, *r) for tag in sorted(own) for s, r in zip(quiet(tag, True), quiet(tag))]; D = np.array([m[2:4] for m in moments])
-    alike = [(z - a, np.flatnonzero((abs(D[:, 0] - d) < 15) & (abs(D[:, 1] - v) < .3))) for (t, a, z), x in zip(calls, on) if x[1] for d, v in [way(t, z)] if np.isfinite(d)]; alike = [(n, j) for n, j in alike if len(j) >= 20]
-    def same_depth(rng): n, j = alike[rng.integers(len(alike))]; tag, s = moments[j[rng.integers(len(j))]][:2]; return tag, s - n, s
-    for heard in (1, .5, .25): laid("the wearer's own calls", lambda rng: calls[rng.integers(len(calls))], heard)
-    laid("calls of other whales", lambda rng: others[rng.integers(len(others))], .5)
-    for heard in (1, .5): laid("silent moments, same depth and sinking", same_depth, heard)
-    laid("any silent moments", lambda rng: (lambda m: (m[0], m[1], m[1]))(moments[rng.integers(len(moments))]), 1)
+def piece(rng, end, how, them, company, share):
+    """One piece of a tag's record: codas that become rows, codas of the wearer that do not, those of companions, and hunting clicks.
+    how: as it was; or the codas of this piece with the clicks around another silent moment, of the same depth and sinking or any. There a hunt puts an end to the calls."""
+    n = end - SPAN + 1; some = list(near) if how == "depth" else mine
+    while True:
+        tag, a, z = some[rng.integers(len(some))]; start = int(np.floor(a - rng.uniform(SILENT, end - SILENT - (z - a))))
+        if start >= 0 and start + n <= len(flag[tag][0]): break
+    inside = lambda codas: [(x - start, y - start) for x, y in codas[tag] if x >= start and y <= start + end]; rows = inside(them); at, s = tag, start
+    if how != "own":
+        while True:
+            m = quiet[near[tag, a, z][rng.integers(len(near[tag, a, z]))] if how == "depth" else rng.integers(len(quiet))]; at, s = m[0], int(np.floor(m[1] - (z - start)))
+            if s >= 0 and s + n <= len(flag[at][0]): break
+        on = np.flatnonzero(flag[at][0][s:s + n]); rows = [(x, y) for x, y in rows if not ((on < y) & (on + SPAN > x)).any()]
+    found = [rng.random() < share or abs(x + start - a) < .001 for x, _ in rows]; t = hunting[at]
+    return [r for r, f in zip(rows, found) if f], [r for r, f in zip(rows, found) if not f], inside(company), t[(t >= s) & (t < s + end)] - s
+
+
+def laid(words, how, heard, them=own, company=other, share=HEARD, detected=DETECTED):
+    """heard: the share of the callers whose hunting reaches the recorder at all."""
+    said, got = [], []
+    for k in range(TRIES):
+        rng = np.random.default_rng([callers.SEED, world, k]); S = [], []
+        for some, (key, _, hosts) in zip([x[1] for x in H], H):
+            end = int(some[0]["end"]); t0, v0 = there[key[0], str(hosts[rng.integers(len(hosts))])]; k0 = t0 < end; t0, v0 = t0[k0], v0[k0]; u = some[0]["u"]; rows, lost, beside_, hunt = piece(rng, end, how, them, company, share)
+            if not rows: continue
+            for a, z in rows: k0 = ~((t0 >= a) & (t0 <= z) & (v0 @ u > callers.cosd(callers.ROW))); t0, v0 = t0[k0], v0[k0]
+            hunt = hunt[rng.random(len(hunt)) < detected] if rng.random() < heard else hunt[:0]; coda = lambda some: np.concatenate([np.zeros(0)] + [a + quick[rng.integers(len(quick))] * np.arange(6) for a, _ in some])
+            own_ = np.concatenate([hunt, coda(lost)]); g = callers.turn(u, rng.uniform(0, COMPANY), rng); theirs = coda(beside_); w = u + np.radians(.7) * rng.normal(size=(len(own_), 3)); w /= np.linalg.norm(w, axis=1)[:, None]
+            t = np.concatenate([t0, own_, theirs]); v = np.concatenate([v0, w, np.tile(g, (len(theirs), 1))]); o = np.argsort(t, kind="stable"); f = steady(t[o], v[o], u, end)
+            for q, kind in enumerate((bouts(rows), rows)):
+                marks = np.ones((2, len(kind)), bool) if q == 0 else asked([(a, z, at_once) for a, z in kind])
+                S[q].append(callers.seen([dict(encounter=some[0]["encounter"], fore=x, back=y, pulses=some[rng.integers(len(some))]["pulses"]) for x, y in marks.T], np.stack([moved(f, a, z - a, end) for a, z in kind])))
+        r = [callers.judge(s, rng, 999) for s in S]; said.append([callers.reading(x, q) for q, x in enumerate(r)]); got.append([(x["silent"], x["hunts"], x["share"], x["usual"], x["more"]) for x in r])
+    got = np.array(got); print(words)
+    for q in (0, 1):
+        n, h, s, u, m = got[:, q].T; print(f"  question {q + 1}: {h.mean():4.1f} hunts of {n.mean():3.0f} = {s.mean():5.1%}, usual {u.mean():4.1%}, more by {100 * m.mean():+4.1f} points, in 9 of 10 studies {100 * np.percentile(m, 5):+4.1f} to {100 * np.percentile(m, 95):+4.1f} | "
+              + ", ".join(f"{w} {c / TRIES:.0%}" for w, c in collections.Counter(x[q] for x in said).most_common()), flush=True)
+    print(f"  both hold {np.mean([x == ['holds', 'holds'] for x in said]):.0%}")
+
+
+laid(*{1: ("1. as they did, every caller's hunting is heard", "own", 1), 2: ("2. as they did, half of the callers are heard hunting", "own", .5), 3: ("3. as they did, a quarter of the callers are heard hunting", "own", .25),
+       4: ("4. as they did, every caller is heard and no click lost", "own", 1, own, other, HEARD, 1), 5: ("5. as they did, but the calls are those of companions", "own", 1, other, own),
+       6: ("6. nothing but the depth: the hunts of other silent moments of the same depth and sinking, and a hunt ends the calls", "depth", 1), 7: ("7. nothing at all: the hunts of any other silent moments, and a hunt ends the calls", "any", 1),
+       8: ("8. as 6, and every coda becomes a row", "depth", 1, own, other, 1), 9: ("9. as 7, and every coda becomes a row", "any", 1, own, other, 1)}[world])
