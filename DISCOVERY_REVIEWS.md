@@ -5394,6 +5394,8 @@ Reviewed 2026-12-25 in [#2910](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @eugeneasib · [#3898](https://github.com/DenisSergeevitch/whales2human/pull/3898) · No discovery changed. T-3898 · [Background and unit coverage](theories/current/background-unit.md) · All A clips come from one date. A pulse-centred mask can leave other peaks. No voice or identity inference follows. No progress check changed. Review update. The alternative map contained no D row before audio checks. No D clip was tested. Even outside the format warning no date holds two units.
 
+2026-12-27 · [#3908](https://github.com/DenisSergeevitch/whales2human/pull/3908) · @dKosarevsky · No discovery changed. Three paths in one mixed-species minute cannot establish an animal count. [Can two moving paths carry all 17 arrivals?](theories/current/array-phantoms.md) reuses known dates. Two intervals in one mixed-species minute challenge two moving paths. The stronger case disappears at 4–15 kHz.
+
 2026-12-27 · @AlexandrYZ · [#3579](https://github.com/DenisSergeevitch/whales2human/pull/3579) · No discovery changed. [T-3579](theories/failed/secondary-delay.md) missed the five-point gain on both recorders. Unassigned peaks cannot verify the sound paths in [T-2975](discoveries/distil-echoes.md). No progress change.
 
 Reviewed 2026-12-25 in [#2912](https://github.com/DenisSergeevitch/whales2human/pull/2912) by @eugeneasib. No discovery changed. [T-2912 · Can rejecting delayed replicas rescue both labelled edges on masked mixtures?](theories/current/blind-replica-test.md) Inputs share 14 source clips and calibration pulses. No new animal identity or field boundary was verified. HEAR stays at 3/4.
