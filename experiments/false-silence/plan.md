@@ -64,3 +64,17 @@ A quiet year **stands** if the range of D without any of them stays below zero. 
 **First question,** counted once at 14:58:42 UTC, after 2,488 pieces of sound had been read ([output](sound.txt)). **The control fails:** R of recorder 22 is 1.14 (1.05 to 1.21) and not below 0.5. So we withhold what we would say of the others. The numbers are 0.98 (0.69 to 1.33) for Hawaii 13, 1.20 (0.81 to 1.66) for 14, 0.58 (0.42 to 0.75) for 28 and 1.04 (0.84 to 1.26) for Kauai 5.
 
 Recorder 22 has short sounds in 84% of the pieces on its other days, where the others have 33 to 63%. We should have asked of each recorder whether the counter tells its marked hours from its unmarked ones. We looked at this afterwards ([output](after.txt)). In unmarked hours short sounds are 2.6 and 4.6 times as frequent inside the stretches of 13 and 14 as on other days, and as frequent on 28. This was not planned, and such sounds need not be clicks that a marker would accept.
+
+## Addendum: were the empty weeks searched at all?
+
+*Written on 28 December 2026, about 15:40 UTC, before the labels of the seven stretches were opened.*
+
+The labels behind the table are open as well ([Dryad 10.5061/dryad.8pk0p2npb](https://doi.org/10.5061/dryad.8pk0p2npb), read from the [copy on Zenodo](https://zenodo.org/records/6462487), CC0): one file for each deployment and class, with the start of every five-minute bin. Class 11 is noise of ships and echo sounders, and sperm whales. We tried [labels.py](labels.py) on Hawaii 15, which has no stretch: for four kinds the hours of the table are exactly the hours with a label, and class 11 is there on 149 of 149 days. So a week without any label of class 11 would be odd in a recording that was searched.
+
+For each stretch we take the share of its days with a label of class 11, and the same share on the other days of the deployment, a day to either side left out.
+
+| In the stretch | What we will say |
+| --- | --- |
+| at least half of the share on other days | **The weeks were searched.** The zeros are what the search gave, whatever the reason. A candidate then loses its ground and is taken off the list |
+| less than a tenth of it | **No trace of a search.** Nothing of any class, not even noise, tells that these weeks were looked through |
+| between | We cannot tell |
