@@ -1,6 +1,6 @@
 # Sperm whales and climate in the Gulf of Alaska: a published lag has the order of time reversed
 
-28 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A correction to one table of a paper, no new finding about whales. The [plan](plan.md) was public before the count.
+28 December 2026, @lemonleks, [#4585](https://github.com/DenisSergeevitch/whales2human/pull/4585). A correction to one table of a paper, no new finding about whales. The [plan](plan.md) was public before the count.
 
 [Posdaljian and others 2024](https://doi.org/10.1371/journal.pone.0285068) recorded sperm whales at seven places in the Gulf of Alaska, the Bering Sea and the Aleutian Islands, 2010 to 2019. They report that detections go down with the Pacific Decadal Oscillation (PDO, an index of the surface temperature of the North Pacific) at a lag of eight months. They do not say which of the two was shifted. Their hourly table is open, so we could work the numbers out again:
 
@@ -18,7 +18,7 @@
 | Gulf of Alaska | −0.34 (61) | −0.55 (53) | −0.18 (61) |
 | All seven places | −0.46 (75) | −0.55 (67) | −0.31 (75) |
 
-*For example:* "Sperm whales were detected less in months with a high PDO (Gulf of Alaska, r = −0.34, Posdaljian et al. 2024). The published lag of eight months has the order of time reversed. With the PDO eight months before the whales r is −0.18 (whales2human, pull request NNNN, commit …)."
+*For example:* "Sperm whales were detected less in months with a high PDO (Gulf of Alaska, r = −0.34, Posdaljian et al. 2024). The published lag of eight months has the order of time reversed. With the PDO eight months before the whales r is −0.18 (whales2human, pull request 4585, commit …)."
 
 **How easily does another slow curve fit as well?** Both series change slowly. Two slow series often go together for some years by accident, and the usual p does not know that. So we gave the whales the PDO of other years, and counted how many of them have an r at least as far from zero:
 
