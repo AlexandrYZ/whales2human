@@ -18,7 +18,8 @@ HERE = Path(__file__).resolve().parent
 
 def ways(cal, near):
     """The verticals: as published, from echoes, then wrong by 20 degrees from the echo one in six ways"""
-    u, _, v = np.linalg.svd(np.array(near["T"]).T @ cal["T"])                # both fits have the same shape in frames that are turned
+    # lander.directions gives a row of delays s the direction s @ T.T. So near["T"].T @ R has to come as near as it can to cal["T"].T (corrected on 28 December 2026 after Codex)
+    u, _, v = np.linalg.svd(np.array(near["T"]) @ np.array(cal["T"]).T)
     up = np.array(near["up"]) @ (u @ v)
     out = [cal["up"], up * np.sign(up @ cal["up"])]
     for k in range(6):
@@ -49,9 +50,10 @@ def main(args):
             for up in ways(r["cal"], near[name]):
                 w = {(k, site + k.split(".")[1][:8]): v for k, v in pool.imap_unordered(far.one, [(q, dict(r["cal"], up=up)) for q in paths], chunksize=8) if v}
                 found.append(dict(sorted(w.items())))
+        off = np.degrees(np.arccos(np.clip(np.dot(*(np.array(x) / np.linalg.norm(x) for x in ways(r["cal"], near[name])[:2])), -1, 1)))
         old = r["found"][0]
         same = len(old) == len(found[0]) and all(len(old[k]) == len(found[0].get(k, [])) for k in old)
-        say(name + ("" if same else " (not as stored)"), found)
+        say(f"{name}, {off:.0f} degrees" + ("" if same else " (not as stored)"), found)
         everything[name] = found
     for title, out in (("all", ()), ("without bleAMAR384", ("bleAMAR384",)), ("without chbAMAR706", ("chbAMAR706",)), ("without both", ("bleAMAR384", "chbAMAR706"))):
         say(title, [{k: v for n, f in everything.items() if n not in out for k, v in f[i].items()} for i in range(8)])
