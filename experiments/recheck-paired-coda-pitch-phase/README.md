@@ -34,12 +34,20 @@ The broad assay used a coarser grid on nine spent tags from the [T-426](https://
 
 Rates give each tag equal weight. At nominal alignment, last-click recovery ranged from 49.48% to 90.58% by tag. Removing the lowest-recovery tag raises average recovery to 82.16%. The combined nominal predeclared criteria still fail because the drift false alarm rate is 6.19% on the remaining tags. These simulations give the anchor forecasts their phase centers in advance and use only windows with measurable waves. Unknown phase centers, extra changes of stroke rate and clocks can further reduce sensitivity. A grid moment lacking annotated codas is only an annotation control.
 
+### Post hoc phase separation
+
+At nominal alignment, we required the planted last-click phase to be at least 0.15 cycle from both the first-click and the continuation phase using circular distance. The screen uses the coda duration and prior-wave fit before the plant is scored. It kept 846 of 2,795 readable windows (30.3%) across eight tags. It kept none of the 291 readable windows on tag 097a. With the original 0.05-cycle winning margin, last-click recovery rose from 78.53% to 100%, and drift called last click fell from 5.77% to 0.15% (one of 846 windows, with the rate averaged equally across retained tags). The first-click and continuation plants produced no false last-click calls in either subset. [Review by @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3962#issuecomment-8123274816).
+
+Fitting the plants alone, without the background term, yielded the same counts by tag before and after screening. The residual was formed by removing the original fitted periodic term and the implants were read back with the same fixed-frequency design. The background term therefore contributes no fitted harmonic at that frequency by construction. Nearby predictions can fail the winning margin even for a perfectly recovered phase. Drift can also shift the fitted phase toward the last-click prediction. The screen assesses separability conditional on known plant phases and readable waves, with substantial loss of coverage. The seven readable pairs still come from one group, so there is no held-group test of the biological prediction.
+
 ## Replay
 
 Assayag, Gero, Paradise and Diamant / Dominica Sperm Whale Project [S19A](../../SOURCES.md#s19a-retagged-deployment) aab40e2, and Jacobs, Gero, Malinka, Tønnesen, Beedholm, DeRuiter and Madsen / DSWP [S06 v2](../../SOURCES.md#s06-depth-and-posture) supply annotation timing, roles, pressure, pitch and sampling rate. The S19A table has unclear separate terms and S06 is CC BY 4.0. [SHA-256 manifest](inputs.sha256) pins the input bytes. Use the named MAT files unchanged across either sensor directory. Run with Python 3.11 or later, NumPy and SciPy, one CPU thread. The optional cases path writes private JSON with provenance, exclusions and classifications. Use paths outside the public tree for both inputs and case output.
 
     python -I experiments/recheck-paired-coda-pitch-phase/score.py DATA/retag.csv DATA/S06 DATA/extra-S06 --cases PRIVATE/score-cases.json
     python -I experiments/recheck-paired-coda-pitch-phase/check.py DATA/retag.csv DATA/S06 DATA/extra-S06 --cases PRIVATE/check-cases.json
+
+Add `--review-separation` to either command to report the post hoc geometry check, with and without the background term.
 
 The two commands share input parsing and the registered window and grouping rules. The first enumerates matching fingerprints and fits waves with a full design pseudoinverse. The second starts from clock-window candidates and fits the periodic coefficients after independently removing the linear trend. All linkage rows, exclusion classes and recovery labels agreed. Across 12,483 numerical comparisons the largest difference was 4 × 10⁻¹⁵. A separate tally of the decision rows reproduced the counts and tag rates. Setting the same tag's sensor samples to missing from the issue time onward preserved all 28 issued role histories. The only group with readable pairs could not train a cross-group forecast.
 

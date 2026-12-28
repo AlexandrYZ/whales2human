@@ -471,9 +471,19 @@ def subset(rows, common):
     return [row for row in rows if tuple(row["rows"]) in common]
 
 
-def calibration(records, fit):
+def classify_plant(phase, end, start, prior):
+    errors = {"end": distance(phase, end), "start": distance(phase, start),
+              "continue": distance(phase, prior)}
+    ordered = sorted(errors, key=errors.get)
+    best, second = ordered[:2]
+    return best if errors[best] + .05 <= errors[second] else "unresolved"
+
+
+def calibration(records, fit, review_separation=False):
     by_tag = {}
     raw = []
+    review = defaultdict(lambda: {"readable": 0, "separated": 0,
+                                  "all": Counter(), "screened": Counter()})
     labels = ("end", "start", "continue", "drift")
     for tag, record in sorted(records.items()):
         if tag[3:] not in GRID_TAGS:
@@ -517,24 +527,30 @@ def calibration(records, fit):
                 f * time, f * (time + duration), f * time + history["prior"],
                 f * time + history["prior"] + (-1) ** j * .25 * (time / 12.5) ** 2,
             )
+            if review_separation:
+                check = review[tag]
+                check["readable"] += 1
+                separated = min(distance(f * duration, 0), distance(history["prior"], 0)) >= .15
+                check["separated"] += separated
             row["planted"] = {}
             for label, phase in zip(labels, phases):
-                trace = background + amplitude * np.cos(TAU * phase)
+                wave = amplitude * np.cos(TAU * phase)
+                trace = background + wave
                 measured, _, _ = fit_stats(fit, (i, p, trace), history["freq"], end)
                 outcomes = []
                 for shift in OFFSETS:
                     adjust = f * float(shift)
-                    end_err = distance(measured, -adjust)
-                    start_err = distance(measured, f * duration - adjust)
-                    cont_err = distance(measured, history["prior"])
-                    end_wins = end_err + .05 <= min(start_err, cont_err)
-                    start_wins = start_err + .05 <= min(end_err, cont_err)
-                    cont_wins = cont_err + .05 <= min(end_err, start_err)
-                    result = ("end" if end_wins else "start" if start_wins else
-                              "continue" if cont_wins else "unresolved")
+                    result = classify_plant(measured, -adjust, f * duration - adjust, history["prior"])
                     outcomes.append(result)
                     rates[str(shift)][f"{label} as {result}"] += 1
                 row["planted"][label] = {"phase": measured, "calls": outcomes}
+                if review_separation:
+                    clean, _, _ = fit_stats(fit, (i, p, wave), history["freq"], end)
+                    clean_call = classify_plant(clean, 0, f * duration, history["prior"])
+                    for kind, call in (("with_residual", outcomes[1]), ("noise_free", clean_call)):
+                        check["all"][f"{kind}_{label}_as_end"] += call == "end"
+                        if separated:
+                            check["screened"][f"{kind}_{label}_as_end"] += call == "end"
     pooled = {}
     for shift in OFFSETS:
         cols = {}
@@ -545,7 +561,7 @@ def calibration(records, fit):
                          data["retention"]["ok"] for data in by_tag.values() if data["retention"]["ok"]]
                 cols[label][guess] = sum(rates) / len(rates) if rates else None
         pooled[str(shift)] = cols
-    return {"tags": by_tag, "equal_tag_rates": pooled}, raw
+    return {"tags": by_tag, "equal_tag_rates": pooled}, raw, review
 
 
 def run(fit, link):
@@ -555,6 +571,8 @@ def run(fit, link):
     parser.add_argument("extra_sensor_dir", type=Path)
     parser.add_argument("case_path", nargs="?", type=Path)
     parser.add_argument("--cases", type=Path)
+    parser.add_argument("--review-separation", action="store_true",
+                        help="report the post hoc phase separation assay at nominal alignment")
     args = parser.parse_args()
     if args.case_path and args.cases:
         parser.error("Use a single private case path")
@@ -606,7 +624,15 @@ def run(fit, link):
         "same_vertical_direction": contrasts([r for r in nominal if shared_direction(r)]),
         "other_vertical_direction": contrasts([r for r in nominal if not shared_direction(r)]),
     }
-    result["calibration"], controls = calibration(records, fit)
+    result["calibration"], controls, review = calibration(records, fit, args.review_separation)
+    if args.review_separation:
+        samples = {"all": "readable", "screened": "separated"}
+        result["post_hoc_separation"] = {"tags": review, "equal_tag_rates": {
+            subset: {metric: float(np.mean([row[subset][metric] / row[count]
+                                            for row in review.values() if row[count]]))
+                     for metric in sorted({key for row in review.values() for key in row[subset]})}
+            for subset, count in samples.items()
+        }}
     path = args.cases or args.case_path
     if path:
         path.write_text(json.dumps({
