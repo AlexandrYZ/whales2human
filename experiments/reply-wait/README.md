@@ -48,7 +48,9 @@ from a different implementation. Using the main scorer with its own
 random stream for this cut gives 0.676 and 0.702. With separate
 [shuffle code](score.py) the corresponding numbers are 0.677 and
 0.704, against 0.496 and 0.504 before deletion. These small numerical
-differences do not affect the comparison. March 2, 2015 supplies
+differences do not affect the comparison. The unfiltered N lower
+endpoint is 0.31461 here (printed as 0.315 by the scorer and 0.32
+on the original page). March 2, 2015 supplies
 69 of 144 W turns. Omitting it gives 0.455 and 0.418 before deletion,
 0.606 and 0.539 after it.
 
