@@ -64360,4 +64360,4 @@ python3 -I experiments/s19a-turn-ici1-change-from-partner/score.py --data-dir "$
 python3 -I experiments/s19a-turn-ici1-change-from-partner/check.py --data-dir "$D" --score-json "$D/t4113.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3000`, `p = 0.0006`), and `CHECK_PASS max_diff=0.000e+00`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3276`, `p = 0.0017`), and `CHECK_PASS max_diff=5.551e-17`.
