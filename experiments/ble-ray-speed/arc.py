@@ -47,8 +47,10 @@ def verify(hits, radius, points, clock):
     return max(speeds), max(angles), 1000*max(errors)
 
 
-def witness(hits, radius):
+def witness(hits, radius, horizontal=False):
     mean = list(map(sum, zip(*(h.u for h in hits))))
+    if horizontal:
+        mean[2] = 0.
     if not hypot(*mean):
         return
     mean = [x/hypot(*mean) for x in mean]
@@ -96,7 +98,40 @@ def witness(hits, radius):
                 chosen.append(centre+idx[position]*STEP)
             points = [tuple(radius*(cos(t)*x+sin(t)*y) for x, y in zip(AXIS, v))
                       for t in reversed(chosen)]
-            return verify(hits, radius, points, clock)
+            return verify(hits, radius, points, clock), [p[2] for p in points]
+
+
+def water(groups):
+    below = above868 = above900 = 0
+    print("height audit: file minute bin link [original minZ maxZ metres] outcome")
+    for key, hits in groups.items():
+        state, _ = test(hits)
+        mean = list(map(sum, zip(*(h.u for h in hits))))
+        if state == "fixed":
+            heights = [2250.*mean[2]/hypot(*mean)]
+        else:
+            _, heights = witness(hits, 500.)
+        above868 += max(heights) > 868
+        above900 += max(heights) > 900
+        if min(heights) >= 0:
+            continue
+        below += 1
+        mean[2] = 0.
+        u = tuple(x/hypot(*mean) for x in mean)
+        lags = [h.lag for h in hits]
+        if min(h.u[2] for h in hits) < -sin(radians(3)):
+            status = "impossible"
+        elif (max(angle(u, h.u) for h in hits) <= radians(3)
+              and C*(4*E-max(lags)+min(lags)) > 1e-6):
+            pos = tuple(2250.*x for x in u)
+            clock = C*(max(lags)+min(lags))/2-path(2250., angle(u, AXIS))
+            verify(hits, 2250., [pos]*len(hits), clock)
+            status = "horizontal fixed"
+        else:
+            proof = witness(hits, 500., horizontal=True)
+            status = "horizontal arc" if proof else "open"
+        print(*key, f"{min(heights):.4f}", f"{max(heights):.4f}", status)
+    print("below above868 above900", below, above868, above900)
 
 
 def report(groups):
@@ -118,12 +153,13 @@ def report(groups):
             elif state == "fixed":
                 counts["fixed"] += 1
             elif proof:
-                print(*key, "arc", *(f"{x:.6f}" for x in proof))
+                print(*key, "arc", *(f"{x:.6f}" for x in proof[0]))
                 counts["arc"] += 1
             else:
                 print(*key, "open")
                 counts["open"] += 1
         print(name, counts)
+    water(groups)
 
 
 if __name__ == "__main__":
