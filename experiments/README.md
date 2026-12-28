@@ -23934,6 +23934,8 @@ For each year there are three tables: recordings ([2022](slow-listeners/2022-rec
 
 [T-3707 · Four apparent replies on Norwegian tags](../theories/current/slow-owners.md) · [Plan](slow-owners/plan.md) · [Inputs and replay](slow-owners/README.md). Python 3.12 standard library. Rebuild 86 forecasts and check two assignments of 355 marks that give eight or zero credited hits.
 
+[T-2619 · Next whole slow gap](slow-gap/README.md#replay) · [Plan](slow-gap/plan.md). Expect one forecast from 31 paired histories in 56 files, error 443 ms versus 82 ms using the second direction alone.
+
 [When the first series becomes recognisable](slow-answers/prefix/README.md) · [plan](slow-answers/prefix/plan.md). The separate replay with DuckDB uses three external click tables. Expect eight second series already started, five later and three unresolved among 16 close starts on distinct dates.
 
 [T-2619](../theories/current/slow-click-answers.md) · [plan](slow-answers/plan.md). Does a second male begin slow clicks soon after the first? Python 3.12 with numpy 1.26.4. Inputs are the tables of [T-2038](#slow-clicks-and-hunting-whales), already here. The published numbers are from the first four commands, the correction, the reviewer's count and the exact chance from the last three.

@@ -116,6 +116,14 @@ remains possible.
 
 ## Earlier work
 
+**Once both rows are active.** In a [separate replay](../../experiments/slow-gap/README.md)
+of these 56 files, 31 pairs of histories on eight dates had at least
+four marks each. Only one supported a forecast of the next whole gap
+after a change of pace. Using the change raised the error from 82 to
+443 ms. Even there, treating one mark as clutter can let a single
+train fit both directions. Count overlapping runs with independent
+source evidence before planning a test of pace changes.
+
 @abarsegov already asked whether two slow clickers in one recording keep one *pace*, on some of the same recordings. It was not confirmed: 27% of 35 new pairs against 23% by chance, p .29 ([a lead that fell](../../discoveries/slow-click-listeners.md#a-lead-that-fell)). We ask when the second one begins.
 
 ## Repeat it
