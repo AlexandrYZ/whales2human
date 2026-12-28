@@ -25,6 +25,14 @@ Within baseline (`ExposureType == 'BP'`) regular click (`RC`) trains in reused `
 - **Strongest competing explanation:** Train-start segmentation rule (first interval after a pause or buzz reflecting pause recovery or dive-phase onset rather than a stable train-internal pace ramp).
 - **Next decisive test:** Test opening-to-median ICI ratio strictly within depth-matched bottom-phase `RC` trains after excluding post-buzz resumptions on new DTAG deployments.
 
+
+
+## `BP` Row-Label Clarification & Deduplicated Pre-Sonar Date-Grouped Sensitivity
+
+**Labeling clarification:** In `S299R`, `ExposureType == 'BP'` is a row-level recording category that also recurs **after** a tag's first active sonar exposure (`CAS`/`HPS`/`MPS`), and the table contains repeated `(ind, sfromtot)` entries (e.g., `sw16_134b` at `7955.6 s`). The frozen scores above are therefore reported as all-`BP` row summaries. 
+
+**Deduplicated pre-sonar sensitivity (one row per `(ind, sfromtot)` strictly before each tag's first `CAS`/`HPS`/`MPS`, with same-day tags grouped by deployment date `ind[:-1]`):** `3722` distinct trains across `15` tags (`tag mean = 0.0941`) and `12` deployment dates: **`0.1058`** (`10/12` positive dates, exact two-sided sign-flip `p = 0.0347`).
+
 ## Reproduction
 
 ```bash
