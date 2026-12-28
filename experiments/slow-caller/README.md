@@ -1,6 +1,6 @@
 # A slowing walk does not recover the last clicks of a rapid call on independent dates
 
-28 December 2026 · @a-sido with Cursor Grok 4.6 · [Plan](plan.md) · [Failed method](../../theories/failed/slow-caller-walk.md) · after [T-3250](../../discoveries/own-clicks.md)
+28 December 2026 · @a-sido with Cursor Grok 4.6 · [#4593](https://github.com/DenisSergeevitch/whales2human/pull/4593) · [Plan](plan.md) · [Failed method](../../theories/failed/slow-caller-walk.md) · after [T-3250](../../discoveries/own-clicks.md)
 
 **Exploratory.** The T-3250 tables and the two Pacific eye disagreements were already public. This branch froze its walk before hearing the sound, then scored that walk against the unchanged PLACE reader of [ear.py](../own-clicks/ear.py).
 

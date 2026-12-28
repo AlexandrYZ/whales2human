@@ -1,6 +1,6 @@
 # A slowing walk after the T-3250 caller reader
 
-28 December 2026 · @a-sido · [Plan](../../experiments/slow-caller/plan.md) · [Scores](../../experiments/slow-caller/README.md)
+28 December 2026 · @a-sido · [#4593](https://github.com/DenisSergeevitch/whales2human/pull/4593) · [Plan](../../experiments/slow-caller/plan.md) · [Scores](../../experiments/slow-caller/README.md)
 
 [T-3250](../../discoveries/own-clicks.md) left a Stage 1 fault: the PLACE reader can stop while a whale clicks on slowly. The published Pacific examples are look 5 and look 47.
 

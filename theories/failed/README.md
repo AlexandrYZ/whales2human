@@ -1,6 +1,6 @@
 # Failed theories and what survived
 
-[A slowing walk after the T-3250 caller reader](slow-caller-walk.md) · the frozen walk recovered 1 of 8 later eye marks on Pacific call 5 and changed no independent planted row.
+[A slowing walk after the T-3250 caller reader](slow-caller-walk.md) · [#4593](https://github.com/DenisSergeevitch/whales2human/pull/4593). The frozen walk recovered 1 of 8 later eye marks on Pacific call 5 and changed no independent planted row.
 
 [T-4240 · Every positive fixed copying weight lost on seven reused dates](copy-weight.md)
 
