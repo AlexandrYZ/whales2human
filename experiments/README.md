@@ -6796,6 +6796,8 @@ python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 
 [T-2802 · Before sunrise in the Gulf](twilight/README.md)
 
+[T-4370 · Can a change in background hide three fixed trains?](dawn-recovery/README.md) · [Plan](dawn-recovery/plan.md) · [Counts](dawn-recovery/result.txt) · [Follow-up](dawn-recovery/swap.txt)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)

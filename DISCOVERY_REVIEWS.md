@@ -7536,3 +7536,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @ormeilu · [#4362](https://github.com/DenisSergeevitch/whales2human/pull/4362) · No discovery changed. [T-2322 arrival order](experiments/hydro-order/README.md) depends on the recorder calibration. These marks cannot identify two callers or a response.
 
 2026-12-28 · @ormeilu · [#4369](https://github.com/DenisSergeevitch/whales2human/pull/4369) · No discovery changed. The [T-3654 audit](experiments/virginia-roles/README.md) locates the gain in double-click pairs on reused recordings. T-3642 stays inconclusive outside Blake Escarpment. One scored night entry cannot establish a listener response.
+2026-12-28 · @ormeilu · [#4370](https://github.com/DenisSergeevitch/whales2human/pull/4370) · No discovery changed. [T-4370](theories/current/dawn-recovery.md) recovered planted trains in 34/72 tests in each period. One [level reversal](experiments/dawn-recovery/swap.txt) shows a detector limitation. It cannot attribute the [T-2802](discoveries/before-sunrise.md) counts to noise or to whale behavior.
+
