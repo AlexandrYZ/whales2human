@@ -10037,6 +10037,9 @@ python3 -I experiments/matched-search-rhythm/run.py clall.txt S06
 
 Expect 1,126 pairs, 48.19% on noise alone and 86.81% with pulses.
 Acceleration gives 62.54% versus 51.71% shifted. Both checks pass.
+The [additional checks](../discoveries/matched-search-rhythm.md#checks-prompted-by-review)
+give a 95% t interval of +7.0 to +14.6 points over nine dates and
+202, 438, 397 and 89 pairs in the four displacement groups.
 
 ## Click timing in acceleration magnitude and direction
 

@@ -82,6 +82,51 @@ endpoints and pace in thirds differ. On 134a an odd second shifts
 the sensor sampling phase by half a sample. Dropping that tag as a
 further check gave 66.56% against 49.92%.
 
+## Checks prompted by review
+
+On 28 December 2026, [@sergey-nechaev's team](https://github.com/DenisSergeevitch/whales2human/pull/4268#issuecomment-8135272205)
+rebuilt the comparison from the plan with their own program. They
+matched the counts and scores for both sensors and the outer-endpoint
+check. We reproduced their three additional checks below. All came
+**after scoring**, using the same recordings. The original decision
+and the planned one-sample comparison above stay unchanged.
+
+**Variation across dates.** The gain over shifted timing was +10.8
+percentage points for acceleration (95% t interval +7.0 to +14.6)
+and +12.7 for the magnetic field (+3.8 to +21.5). For each date we
+subtract the average of the two shifted scores from the listed score.
+We use the sample standard deviation of these gains divided by the
+square root of the number of dates, with one fewer degree of freedom
+than dates. The intervals assume independent dates. Repeated animals
+and shared conditions could make them too narrow.
+
+**How far did the inner clicks move?** For each pair we averaged
+the absolute displacement of the 44 inner clicks across both
+directions in samples at that tag's rate. Within each group we
+averaged over pairs per tag, tags per date and dates as above,
+omitting empty tags and dates. The last group covers only eight
+dates. Rates across groups need not average to the overall rate.
+
+| Mean displacement in samples | Tags | Dates | Pairs | Acceleration | Shifted | Gain in points (95% t interval) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Below 0.5 | 12 | 9 | 202 | 48.77% | 55.17% | -6.4 (-27.1 to +14.3) |
+| 0.5 to below 1 | 12 | 9 | 438 | 63.80% | 50.76% | +13.0 (+8.6 to +17.5) |
+| 1 to below 2 | 12 | 9 | 397 | 62.48% | 52.38% | +10.1 (+4.6 to +15.6) |
+| At least 2 | 11 | 8 | 89 | 65.56% | 54.48% | +11.1 (-1.1 to +23.2) |
+
+Below half a sample (50 ms at 10 Hz, 40 ms on 134a) the data
+allow both a loss and a gain. The widest displacements also give
+an interval spanning zero. These exploratory groups cannot locate
+a timing threshold or establish the precision of individual clicks.
+
+**The two choices in each pair.** Acceleration picked the listed
+timing twice in 458 pairs, once in 506 and never in 162. With
+independent choices and a common win rate of 1,422/2,252 pooled
+across all decisions, the expected counts round to 449, 524 and
+153. The counts are close, but shared motion and differences
+between tags could still matter. We keep the date as the unit
+for uncertainty.
+
 ## Repeat it
 
 Reuse the [three inputs and checksums](../experiments/click-imprint/README.md#inputs-and-commands).
@@ -105,7 +150,8 @@ runs or tails. Of 4,485 whole blocks, 18 failed the wear margin and
 17 fell in the buffer. The 2,005 early blocks across tags
 calibrated the sensors. Of 2,445 late blocks, 193 had no match.
 No tag was lost. The script prints exclusions, pair counts, median
-displacements and examples by one-based late block index.
+displacements and examples by one-based late block index. The
+observed run ends with the review checks above.
 
 Before reading the sensors, noise alone gave 48.19% against 50.84%
 shifted. Adding a pulse at every click gave 86.81% against 49.24%.

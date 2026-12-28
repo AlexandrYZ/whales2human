@@ -48,5 +48,26 @@ class Schedules(unittest.TestCase):
             np.testing.assert_array_equal(votes, np.full((1, 2, 3), .5))
 
 
+class ReviewChecks(unittest.TestCase):
+    def test_displacement_boundaries_keep_pairs_together(self):
+        distances = {"a": np.array([0., .49, .5, 1., 2., 3.])}
+        votes = {"a": np.arange(36).reshape(6, 2, 3)}
+        groups = [g["a"] for _, g in run.displacement_groups(votes, distances)]
+        self.assertEqual(list(map(len, groups)), [2, 1, 1, 2])
+        np.testing.assert_array_equal(np.concatenate(groups), votes["a"])
+
+    def test_equal_tag_weights_and_missing_dates(self):
+        (a, b), (c, _) = run.order.DAYS[:2]
+        days = run.date_scores({a: np.ones((3, 2, 3)), b: np.zeros((1, 2, 3)),
+                                c: np.ones((1, 2, 3))})
+        np.testing.assert_array_equal(list(days.values()), [[.5, .5, .5], [1, 1, 1]])
+
+    def test_interval_uses_dates(self):
+        self.assertIsNone(run.gain_interval(np.array([2.])))
+        # Two dates, one degree of freedom and a standard error of one point.
+        np.testing.assert_allclose(run.gain_interval(np.array([1., 3.])),
+                                   [-10.7062, 14.7062], atol=1e-4)
+
+
 if __name__ == "__main__":
     unittest.main()

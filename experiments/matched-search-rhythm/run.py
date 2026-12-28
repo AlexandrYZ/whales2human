@@ -5,6 +5,7 @@ from itertools import product
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import t as student_t
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "click-imprint"))
 import order
@@ -94,12 +95,17 @@ def lift(scores):
     return scores[..., 0] - scores[..., 1:].mean(axis=-1)
 
 
-def summarize(label, results):
+def date_scores(results):
     days = {}
     for day in order.DAYS:
         rows = [results[tag].mean(axis=(0, 1)) for tag in day if tag in results]
         if rows:
             days[day[0][:-1]] = np.mean(rows, axis=0)
+    return days
+
+
+def summarize(label, results):
+    days = date_scores(results)
     if not days:
         print(label, "empty")
         return days
@@ -110,6 +116,60 @@ def summarize(label, results):
     for name, row in [*days.items(), ("average", values.mean(axis=0))]:
         print(label, name, "actual/-17/+17/lift %", *(f"{100*v:.4f}" for v in (*row, lift(row))))
     return days
+
+
+def displacement_groups(votes, distances):
+    # Group whole pairs, never the individual directions of exchange.
+    edges = (0, .5, 1, 2, np.inf)
+    for lo, hi in zip(edges, edges[1:]):
+        group = {}
+        for tag, d in distances.items():
+            mask = (lo <= d) & (d < hi)
+            if mask.any():
+                group[tag] = votes[tag][mask]
+        yield f"A [{lo},{hi})", group
+
+
+def gain_interval(delta):
+    n = len(delta)
+    if n < 2:
+        return None
+    half = student_t.ppf(.975, n - 1) * delta.std(ddof=1) / np.sqrt(n)
+    return delta.mean() - half, delta.mean() + half
+
+
+def review_summary(label, group):
+    days = date_scores(group)
+    n = len(days)
+    print(label, "tags/dates/pairs", len(group), n, sum(map(len, group.values())), end=" ")
+    if not n:
+        print("empty")
+        return
+    values = np.stack(list(days.values()))
+    delta = 100 * lift(values)
+    mean = values.mean(axis=0)
+    bounds = gain_interval(delta)
+    interval = "unavailable" if bounds is None else f"[{bounds[0]:+.1f}, {bounds[1]:+.1f}]"
+    print(f"listed {mean[0]:.2%} shifted {mean[1:].mean():.2%} "
+          f"gain {delta.mean():+.1f} points, 95% t interval {interval}")
+
+
+def review_checks(results, distances):
+    """Descriptive checks from the independent replay. No change to the decision."""
+    print("After scoring: checks from the independent replay")
+    for sensor in ("A", "M"):
+        review_summary(sensor + " overall", results[sensor])
+    for label, group in displacement_groups(results["A"], distances):
+        review_summary(label, group)
+    votes = np.concatenate(list(results["A"].values()))[:, :, 0]
+    if (votes == .5).any():
+        print("Skipping binary pair counts with tied votes")
+        return
+    wins = votes.sum(axis=1)
+    print("A both/one/neither", *(int((wins == k).sum()) for k in (2, 1, 0)))
+    p = votes.mean()  # Pooled win rate for this count comparison only.
+    expected = len(votes) * np.array([p*p, 2*p*(1-p), (1-p)**2])
+    print("Expected with independent choices and common p", *np.rint(expected).astype(int))
 
 
 def diagnose(days, single):
@@ -137,6 +197,7 @@ def main(table, folder):
     clicks, bounds, pins = order.inputs(table)
     labels = ("noise", "pulse") if folder is None else ("A", "single", "M", "wide", "intact")
     results = {label: {} for label in labels}
+    distances = {}
     n_early = n_late = 0
     for index, tag in enumerate(t for day in order.DAYS for t in day):
         if folder is None:
@@ -165,6 +226,7 @@ def main(table, folder):
         else:
             primary, simple, intact = compare(raw["A"], rate, early, trains, extra=True)
             results["A"][tag] = primary
+            distances[tag] = distance
             results["single"][tag] = simple
             results["intact"][tag] = intact
             results["M"][tag], = compare(raw["M"], rate, early, trains)
@@ -191,6 +253,7 @@ def main(table, folder):
         # Odd whole-second translations move the 12.5 Hz tag by half a sample.
         ten = np.mean([v for k, v in days["intact"].items() if k != "sw16_134"], axis=0)
         print(f"Intact, 10 Hz only (post hoc) {ten[0]:.4%} vs {ten[1:].mean():.4%}")
+        review_checks(results, distances)
 
 
 if __name__ == "__main__":
