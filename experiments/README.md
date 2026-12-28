@@ -61858,6 +61858,19 @@ python -I -W error experiments/recheck-slow-click-recorder-loss/check.py
 
 The check independently scans all 7,281 case-ticks and compares their labels, eligibility, counts and grouped scores with the replay. The paired difference is +0.076157184 on 172 cases in 39 weeks. For the complete local inclusion and exclusion list, pass an out-of-tree CSV path with the scorer's optional `--audit` argument.
 
+## T-3804 · Swapping slow-click gaps
+
+[Result](../theories/failed/slow-order.md) · [Plan](slow-order/plan.md) · [Replay and delay calculator](slow-order/README.md).
+Use Python 3.12 and NumPy. The three timing exports of T-2827 are in the checkout.
+Expect 1,192 primary comparisons, a fitted drop of −0.010477/s and a unit 1–5 s loss giving +0.00212639.
+
+```sh
+python3 -I experiments/slow-order/score.py
+python3 -I experiments/slow-order/check.py
+python3 -I experiments/slow-order/after.py
+python3 -I experiments/slow-order/after.py --window 1 5
+```
+
 ## T-2620 Hunting depth and the tide, by pressure
 
 [Result](../theories/current/tide-by-pressure.md) · [plan](tide-by-pressure/plan.md) · [replay guide](tide-by-pressure/README.md). Python 3.11 or newer with NumPy and SciPy, run with 2.5.5 and 1.18.1. `$D` holds `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) and `BEHAV.csv` of [S2620B](../SOURCES.md#s2620b-bahamas-dive-records).
