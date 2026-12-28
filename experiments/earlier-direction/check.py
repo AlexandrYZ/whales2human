@@ -96,6 +96,9 @@ def verify():
         groups = defaultdict(list)
         opposing = set()
         bounds = defaultdict(list)
+        first = defaultdict(list)
+        later = defaultdict(list)
+        switches = 0
         for name in sorted(set(r["recorder"] for r in rows)):
             controls(name, [r for r in rows if r["recorder"] == name], inventory[name], sperm)
         for r in rows:
@@ -115,11 +118,17 @@ def verify():
             if values[8]:
                 opposing.add(g)
             if values[13] != "-":
+                first[g].append(values[12] - values[13])
+                later[g].append(values[12] - values[11])
+                switches += values[14]
                 bounds[g].append(values[12] - max(values[11], values[13]))
         print(family, "verified", len(rows), "paired", sum(map(len, groups.values())),
               "groups", len(groups), "opposing groups", len(opposing),
               "gain", round(mean(map(mean, groups.values())), 7))
         if bounds:
+            print("two bins", sum(map(len, first.values())), "reversals", switches,
+                  "first gain", round(mean(map(mean, first.values())), 7),
+                  "later gain", round(mean(map(mean, later.values())), 7))
             print("worst timing gain", round(mean(map(mean, bounds.values())), 7))
     if next(published, None):
         raise ValueError("Extra published decisions")
