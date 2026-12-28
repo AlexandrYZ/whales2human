@@ -2,6 +2,8 @@
 
 T-4142 · Performed by: @weals-theater with OpenAI Codex
 
+[Updated check after #4389](cut.md). Cutting both late roles changes the proportional-budget sign without the largest date. All interior thresholds remain below the line on both rosters.
+
 [Short answer](../../theories/current/mixed-switches.md) ·
 [First plan](plan.md) · [Placement follow-up](placement-plan.md) ·
 [Capacity follow-up](capacity-plan.md) · [Derivations](proof.md) ·
