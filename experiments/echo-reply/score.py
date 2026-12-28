@@ -140,8 +140,9 @@ def report(tag, rows):
     hits = [sum(r[7][j] for r in rows) for j in range(4)]
     vetoed = [r for r in rows if r[4]]
     gain = hits[2] - max(hits[0], hits[1], hits[3])
+    removed = [sum(r[7][j] for r in vetoed) for j in range(4)]
     print(tag, 'issued/resolved', n, resolved, 'B mean A prior', *hits,
-          'vetoed/issues-hit', len(vetoed), sum(r[7][2] for r in vetoed),
+          'vetoed', len(vetoed), 'removed-hits', *removed,
           'A-minus-each', *(hits[2]-hits[i] for i in (0, 1, 3)),
           'gain_pp', round(100 * gain/n, 3) if n else 'NA')
 
@@ -169,9 +170,9 @@ def run(day, cases):
                 print(day, shift, m, a, t, b, int(veto), *times, target, *hits)
             continue
         print(day, shift, 'marks', marks)
-        split = {r[:3]: r for r in rows if r[3] < 0}
+        split = [r for r in rows if r[3] < 0]
         other = [r for r in rows if r[3] > 0]
-        for flag, group_rows in [(True, list(split.values())), (False, other)]:
+        for flag, group_rows in [(True, split), (False, other)]:
             if day == 30 and not flag:
                 continue
             label = 'surface' if flag else 'distinct'
@@ -181,8 +182,9 @@ def run(day, cases):
                 for m in sorted(phones):
                     report('drop-'+m, [r for r in group_rows if m not in r[0]])
         if day == 25:
-            matched = [r for r in other if r[:3] in split]
-            report('matched-surface', [split[r[:3]] for r in matched])
+            by_cue = {r[:3]: r for r in split}
+            matched = [r for r in other if r[:3] in by_cue]
+            report('matched-surface', [by_cue[r[:3]] for r in matched])
             report('matched-distinct', matched)
 
 

@@ -9,3 +9,7 @@ All seven natural overlaps lacked a full six-peak check on the withheld channel.
 ## What would change the answer?
 
 Test verified overlapping sources and measured echo filters on a withheld receiver.
+
+## Forecast credit for an apparent second train
+
+On a [one-whale Bahamas recording](../../experiments/echo-reply/README.md), using the direct interval predicted the next candidate surface arrival 54/95 times against 22/95 for the best control. The last three lags flagged 36 of those hits. Every opportunity depended on one receiver. On the multiple-whale day the direct tracks gave 35/937 against 162/937 from the second track's own pace, with no eligible surface comparison. Measure both conditions in the same encounter and verify that the predicted emission still lies ahead.
