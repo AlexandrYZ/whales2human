@@ -28,6 +28,10 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4485 · North of Cape Hatteras the density map is low in spring, when sperm whale clicks are detected most often](maps-when.md) · @lemonleks · [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485). The map knows where sperm whales click. When, it knows less well, and least in spring in the north. Next: new years of the same recorders.
 
+[T-4124 · Within-whale deepest listed click depth vs. final-click depth fraction (z_last / max_seg_z) in S429C](s429c-final-click-depth-fraction-vs-max-depth.md) · @kviz781 · [#4124](https://github.com/DenisSergeevitch/whales2human/pull/4124). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.3321`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test absolute cessation depth `z_last` vs. `max_dive_z` on continuous-pressure DTAGs with independent surface-to-surface dive boundaries.
+
+[T-4119 · Paired buzz vs. preceding regular-click peak level (zpeak0_buzz - zpeak0_rc) in S299R](s299r-buzz-zpeak-vs-rc-zpeak.md) · @kviz781 · [#4119](https://github.com/DenisSergeevitch/whales2human/pull/4119). Exploratory descriptive pattern on reused `S299R` (`P1 = -14.4351`, `p = 0.0002`, `G1`–`G4` all `p < 0.01`). Next: Test whether buzz-to-RC source-level drop predicts prey-capture success or post-buzz pause duration on independent DTAG deployments.
+
 [T-4090 · Last vs. first click-bout pace ln(ICI_last / ICI_first) in S429C](s429c-first-vs-last-bout-pace.md) · @kviz781 · [#4090](https://github.com/DenisSergeevitch/whales2human/pull/4090). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.4145`, `p = 0.0001`, `4/95` pos tags), driven mostly by dive phase and depth (vanishes in depth-matched segments: `|dz| < 25 m` gives `+0.0010`, `p = 0.9902`; plan-vs-code discrepancies disclosed). Next: Test opening vs. closing bout pace strictly within depth-matched bottom-phase bouts on new continuous-pressure DTAGs.
 
 [T-4089 · Within-segment click-pace spread IQR(ln ICI) vs. deepest listed click depth in S429C](s429c-segment-ici-iqr-vs-max-depth.md) · @kviz781 · [#4089](https://github.com/DenisSergeevitch/whales2human/pull/4089). `SUPPORTED` (`P1 = +0.2276`, `p = 0.0001`, `46/70` pos tags, `G1`–`G4` all `p < 0.01` incl. rapid-click removal and day clustering, reused `S429C`). Next: Test `IQR(ln ICI)` vs. maximum dive depth restricted strictly to the bottom phase of dives on continuous-pressure DTAGs.
@@ -68,7 +72,11 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3806 · Which marked hunting direction changes after a slow-click bout?](slow-angular-paired-response.md) · @hey-dmitri · [#3806](https://github.com/DenisSergeevitch/whales2human/pull/3806) · Eight matched pairs on seven weeks; five tests inconclusive. The later clear-bout design has at most 16 prefix-compatible recordings. Seek fresh verified receivers.
 
+[T-4103 · Can two close clicks come from one source?](ray-direction.md) · @weals-theater · [#4103](https://github.com/DenisSergeevitch/whales2human/pull/4103). Which apparent exchanges can a single source and missed paths explain at all four buoys?
+[T-4120 · Selection among constructed mergers](selective-merges.md) · @weals-theater · [#4120](https://github.com/DenisSergeevitch/whales2human/pull/4120). Which marked sevens come from a single source? Check complete lengths before comparing repeated endings.
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
+
+[T-4097 · Which voices should we verify?](role-audit.md) · @astandrik · [#4097](https://github.com/DenisSergeevitch/whales2human/pull/4097). [T-3814](../failed/return-horizon.md) already flagged a clip with zero forecasts. [Which pairs of changes matter](role-audit.md#which-role-changes-count) depends on the timing assumptions.
 
 [T-4041 · Disputed duplicate rows](ambiguous-links.md) · [#4041](https://github.com/DenisSergeevitch/whales2human/pull/4041). All choices of the listed rows leave a positive opening-to-closing gain in S01 and S19A. Test alternative name assignments and segment boundaries with localized callers.
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
@@ -76,6 +84,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4092 · When reports arrive late](batch-switching.md) · @weals-theater · [#4092](https://github.com/DenisSergeevitch/whales2human/pull/4092). Two complete group sizes separate switching tendencies despite lost order under a two-state model. Check boundary exchanges on a chronological reference stream.
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
+
+[T-4099 · Three sources and one unseen route](role-cycle.md) · @weals-theater · [#4099](https://github.com/DenisSergeevitch/whales2human/pull/4099). Which apparent cycles survive unequal detection, mistaken labels and missing events? Compare shared inputs with different response delays.
 
 [T-3725 · When one recorder misses a direction](ble-angle-loss.md) Both trains continued with matching times in 9/24 active cases. Seek the missing ≤13° versus ≥21° geometry on synchronized arrays.
 
@@ -92,6 +102,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3847 · Which way did tagged whales off Norway point, minute by minute?](norway-heading.md) · @codeproger · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847). A checked [table](../../experiments/tagged-course/norway/headings.csv.gz) of the compass heading of 42 tags, 37,301 minutes. First use: do whales a few km apart, not known to be together, swim the same way? Unclear on three days. New days with two tags and a noted distance are needed.
 
 [T-3816 · Switching and recorded steps](lag-parity.md) On 194 forward and 197 reverse targets it gained .00976 and .01419 nats. Changing 15 lags cost the deletion win. Test both definitions on new direct arrivals.
+
+[T-4101 · Transferring rhythm between lengths](coda-interiors.md) · @weals-theater · [#4101](https://github.com/DenisSergeevitch/whales2human/pull/4101). Both forecasts failed. Can outer bends distinguish two exact profiles that agree in the middle?
 
 [T-3989 · Do the same callers return to a count after an interruption?](repeat-lines.md) Six returns remain under a line budget after screening. One count change could erase the requirement on the second date.
 
@@ -489,6 +501,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-4031 · What would distinguish a real change of role from a missing call?](switch-audit.md) | Keeping both observed marks with a gap check can recover the sign of excess changes in a binary model. [Proof and replay](../../experiments/switch-audit/README.md). |
 | [T-4036 · Which recording checks would establish excess changes?](role-budget.md) | On a fixed proposal 82 successful random pair checks can certify the sign with up to 144 unlisted starts. [Scope and code](../../experiments/role-budget/README.md). |
 | [T-4037 · Can earlier calls predict overlap timing?](../failed/past-pace.md) | Two forecasts failed. With both histories available the common-speed failures fell from 13 to 10 on 187 overlaps. Compare at the same history age and entry timing on fresh encounters. |
+| [T-4102 · Can times reveal opposite switching regimes?](unmarked-gaps.md) | Four separated timing differences can require both signs in a two-role model. A single caller with two states still fits. |
+| [T-4142 · When omissions and mistaken entries combine](mixed-switches.md) | At 28 bad entries the contrast survives 134 omissions and can fail at 135. An audit needs a bound on how many starts each slot can hide. |
 | [T-3070 · Did the photograph log keep sight of other adults after a splash?](tail-slap-photo-coverage.md) | Zero of 53 splash bouts and two of 131 quiet bouts have the planned prior named-adult dorsal roster. The camera-attention explanation remains open. Bring a continuous view of the same adults before and after a splash. |
 | [T-2844 · Two sperm whales dive side by side. Are they together again an hour later?](dive-mates.md) | In 53% of cases, against 46% for pairs that left from two clusters (+6 points, −11 to +23). No strong tie by the planned rule, weaker ties stay open. 45% of the pairs were not in one cluster at the next photograph, so note companions anew at every surfacing. [Same-date and gap coverage](dive-mates.md#how-many-pairs-can-be-compared-on-the-same-date-and-gap) is 4.0% of the mate target. Bring depth and position tags on two whales that leave side by side, or drone film over several dives. |
 | [T02 · Can the intervening start predict the overdue return?](pending-beat.md) | Inconclusive. Seek localized pairs with continuous coverage and no filter on return time. |
