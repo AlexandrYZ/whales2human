@@ -52126,6 +52126,27 @@ python -I experiments/known-stop/recount.py "$D"
 Expect 24 links, 12 early vs 5527/693 and 1 late vs 16319/19320.
 Deep late ends give 0 vs 43/28 with A's other durations. No manual classification.
 
+## Prior movement before two stops
+
+[T-1799 follow-up](between-climbs/README.md) · [Initial plan](between-climbs/plan.md) · [Pressure check after inspecting labels](between-climbs/checks.md).
+Set D to a directory outside Git with the four [pinned S429C ranges](hunt-design/pins.tsv)
+for sw14_119, sw15_061, sw15_078 and sw15_091 named datekey.txt
+and the [S06 v2](../SOURCES.md#s06-depth-and-posture) files sw15_061bprh10.mat
+and sw15_061cprh10.mat. The last two commands only need the 061 inputs.
+Use Python 3.11+ with NumPy and SciPy.
+
+```sh
+python3 -I experiments/between-climbs/audit.py "$D"
+python3 -I experiments/between-climbs/audit.py "$D" --checks
+python3 -I experiments/between-climbs/pressure.py "$D"
+python3 -I experiments/between-climbs/recount.py "$D"
+```
+
+Seven published pairs match the lags. Discard the pressure-only phase labels for onset.
+On 2 March the [direct pressure check](between-climbs/pressure.txt) and
+[recount](between-climbs/recount.txt) give B starts 34–38 and 96–100 s before
+A's last usual mark, with 10.72 and 58.25 m gained by the original screen.
+
 ## Stop schedules
 
 [T-1328 audit](stop-schedules/README.md) · [Plan and versions](stop-schedules/plan.md) · [Shuffles and all links](stop-schedules/output.txt) · [Exact check](stop-schedules/exact.txt).

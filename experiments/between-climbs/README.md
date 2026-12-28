@@ -1,6 +1,6 @@
 # A hunt can pass a prior-motion screen while the tag is already climbing
 
-Exploratory audit on one reused day, 2 March 2015, Dominica.
+T-1799 · [#4301](https://github.com/DenisSergeevitch/whales2human/pull/4301) · Exploratory pressure audit on one reused day, 2 March 2015, Dominica.
 @ormeilu with Codex, 28 December 2026. A = sw15_061c, B = sw15_061b.
 [Plan](plan.md) 989a01d798 · [follow-ups](checks.md) c148597092 and
 f8f406852a · [movement guide](../../theories/current/listener-summary.md).
@@ -41,7 +41,7 @@ switches for the ten-second rule when B moves three seconds earlier.
 In the second, B led A by at least 55 s even across ±30 s shifts.
 Neither B onset moves beyond A's last mark under either pressure rule
 at any tested shift. Minimum remaining lead is 4.25 s. Clock shifts
-are sensitivity checks, not measured error bounds. Posture labels
+test sensitivity. Their range is uncalibrated. Posture labels
 also put B earlier by 12 and 98 s on nominal clocks, but the first
 sign changes at +30 s. The two definitions share pressure.
 
@@ -50,7 +50,8 @@ nominal clock the first has the opposite order, A rises, B rises,
 A stops. The second has B rising first. Put a fictitious stop ten
 minutes earlier with both paths fixed and one of two has the proposed
 order (c3 → b4), two for the ten-second rule at −3 s. Both B last
-marks precede confirmation of an eight-minute gap on A. The timing rules out initiation of these
+marks precede confirmation of an eight-minute gap on A.
+The timing rules out initiation of these
 pressure rises by that particular gap on these clocks, even allowing
 instantaneous propagation. B could have responded to earlier cues.
 There is no test here of a later change in pace.
@@ -71,8 +72,8 @@ Posture gave two before, three after, one between (A rose first) and
 one excluded for tag position. Only three pairs had both readings.
 Moving the stop back ten minutes put one of four pressure-label cases
 between, against zero at the actual end. The output retains the date
-deletions, clock shifts and prior motion. The last of the two April
-1 pairs lacked both prior histories. **Discard these pressure-label
+deletions, clock shifts and prior motion. The last of the two
+1 April pairs lacked both prior histories. **Discard these pressure-label
 orders as movement evidence.** I missed T-1632's [warning about
 phase_b onset](../behaviour-labels/README.md#checked-against-sound-22-december-2026).
 Taking the last ascent within each excursion [did not help](checks.txt).
@@ -110,7 +111,7 @@ original prior flag and added source locators, with no change to onset
 rules. The independent program uses the same SciPy reader.
 One program and a separate backward scan by the same agent recover
 the two pairs and all four onset differences. The second uses only
-the reported end lag to locate each pair and verifies the start lag.
+the reported end lag to locate each pair and prints the start lag for comparison.
 No new encounter, held-out test, null effect or evidence of hearing.
 The two tag lists could contain other animals' clicks and the third
 061a list was not aligned. No raw A marks are listed inside the next
