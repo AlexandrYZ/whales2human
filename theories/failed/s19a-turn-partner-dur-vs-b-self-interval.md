@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-When recipient `B` has a prior coda in the same `(REC, Bout)` and an intervening non-overlapping partner call `A` (`0 < t_B_next - t_A_end <= 5.0 s` and `t_A_start > t_B_prev_end`), does `dur_A` predict `B`'s self-to-self inter-coda interval (`t_B_next - t_B_prev_end`)? Across `15` qualifying dates (`575` turns), `P1` is **`0.2364`** (`11/15` positive dates, `p = 0.0065`, 95% CI `[0.0978, 0.3542]`). Guards: `G1` `0.2852` (`U=14`, `p=0.0059`), `G2` `0.2561` (`U=15`, `p=0.0042`), `G3` `0.3403` (`U=8`, `p=0.0322`), `G4` `0.2026` (`U=14`, `p=0.0109`). Outcome: **`NOT_SUPPORTED`**.
+When recipient `B` has a prior coda in the same `(REC, Bout)` and an intervening non-overlapping partner call `A` (`0 < t_B_next - t_A_end <= 5.0 s` and `t_A_start > t_B_prev_end`), does `dur_A` predict `B`'s self-to-self inter-coda interval (`t_B_next - t_B_prev_end`)? Across `13` qualifying calendar dates (`550` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`0.2308`** (`10/13` positive, `p = 0.0118`, 95% CI `[0.0813, 0.3573]`). Guards: `G1` `0.2582` (`U=12`, `p=0.0149`), `G2` `0.2291` (`U=13`, `p=0.0124`), `G3` `0.3913` (`U=7`, `p=0.0297`), `G4` `0.1874` (`U=12`, `p=0.0284`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units (dates) | Turns | `mean_stat` | `p_val` | Pos dates | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (Intervening non-overlapping `A` (`t_A_start > t_B_prev_end` and `0 < t_B_next - t_A_end <= 5.0 s`, `>= 6` turns/date).) | 15 | 575 | `0.2364` | `0.0065` | `11/15` | `[0.0978, 0.3542]` |
-| **`G1`** (Tighter response window `0 < t_B_next - t_A_end <= 2.0 s` (`>= 6` turns/date).) | 14 | 346 | `0.2852` | `0.0059` | `12/14` | `[0.1239, 0.4357]` |
-| **`G2`** (Exclude recording `sw061b00` (`>= 6` turns/date).) | 15 | 397 | `0.2561` | `0.0042` | `11/15` | `[0.1207, 0.3736]` |
-| **`G3`** (Restricted to `Focal_B == 1` (`>= 6` turns/date).) | 8 | 158 | `0.3403` | `0.0322` | `6/8` | `[0.1114, 0.5400]` |
-| **`G4`** (Restricted to `nClicks_A >= 5` (`>= 6` turns/date).) | 14 | 502 | `0.2026` | `0.0109` | `11/14` | `[0.0769, 0.3195]` |
+| **`P1`** (Intervening non-overlapping `A` (`t_A_start > t_B_prev_end` and `0 < t_B_next - t_A_end <= 5.0 s`, `>= 6` turns/date).) | 13 | 550 | `0.2308` | `0.0118` | `10/13` | `[0.0813, 0.3573]` |
+| **`G1`** (Tighter response window `0 < t_B_next - t_A_end <= 2.0 s` (`>= 6` turns/date).) | 12 | 334 | `0.2582` | `0.0149` | `10/12` | `[0.0897, 0.4123]` |
+| **`G2`** (Exclude recording `sw061b00` (`>= 6` turns/date).) | 13 | 372 | `0.2291` | `0.0124` | `9/13` | `[0.0823, 0.3594]` |
+| **`G3`** (Restricted to `Focal_B == 1` (`>= 6` turns/date).) | 7 | 158 | `0.3913` | `0.0297` | `6/7` | `[0.1879, 0.5758]` |
+| **`G4`** (Restricted to `nClicks_A >= 5` (`>= 6` turns/date).) | 12 | 477 | `0.1874` | `0.0284` | `9/12` | `[0.0485, 0.3089]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Mechanical lower-bound truncation (`t_B_next - t_B_prev_end > dur_A` whenever `A` fits strictly between `B_prev` and `B_next`).
 - **Next decisive test:** Compare `B`'s self-interval with an intervening `A` against matched `B` self-intervals with no intervening call on new deployments.
+
+
+
+**Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
 
 ## Reproduction
 
