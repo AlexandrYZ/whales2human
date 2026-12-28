@@ -2,14 +2,32 @@
 
 T-4398 · 28 December 2026 · Performed by: @weals-theater with OpenAI Codex
 
-**At most one missed start per internal gap, 28 bad rows, 0.2 s of
-timing uncertainty and 143 missed starts.** Under those allowances,
-every two kinds of fault together still leave at least 37.79 excess
-role changes. Using all three permits a deficit of 30.63. Starting
-from the same roster, a schedule with only **31 individually
-advanced starts** already reaches a deficit of 1.77. Fewer than
-31 cannot erase the excess. These are adverse possibilities. We
-do not know how many of the errors actually occurred.
+**Which times can move changes the answer.** With the updated
+cutoff for both roles, timing, row and omission errors together
+can erase excess changes. At a 0.2 s advance for either role,
+up to 28 bad rows and up to 141 missed starts, the least excess
+is −29.19. Every pair of allowances still leaves at least +39.32.
+Allow at most one missing start per internal gap. If starts
+credited to the wearer stay fixed, even all three allowances
+leave **+14.80**. These are adverse possibilities under unmeasured
+budgets, not estimates of actual errors.
+
+[Post-review sensitivity](pin.md) · [Pinning plan](pin-plan.md) ·
+[Earlier comparison on the updated cutoff](cut.txt)
+
+The first plan used the then-current advice to remove only 25
+assignments. We retain its historical results below. After
+[@egbred's correction](https://github.com/DenisSergeevitch/whales2human/pull/4389#issuecomment-8140812254)
+we give priority to ending the affected recording for both roles.
+[@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/4398#pullrequestreview-6529546550)
+prompted the wearer restriction. On the historical roster the
+three-way result holds at D=0.2 s for E=16–53 when M=143, or
+M=102–195 when E=28. The same comparison at the updated cutoff
+gives E=16–54 when M=141, or M=102–195 when E=28.
+
+Counting **31 moved starts** is an exploratory worst-case result at
+D=0.2 s, using the full row and omission budgets and allowing either
+label to move. Its plan first appeared publicly with the score.
 
 [Initial plan](plan.md) · [Count moved rows](moves-plan.md) ·
 [Fix end times](anchors-plan.md) · [Proof and algorithms](proof.md) ·
@@ -28,7 +46,7 @@ roster begins with 3,933 entries from 23 tag views on 14 reused date
 groups. Keep one view per group, giving 2,896 rows. Split at eight
 tied starts. All other roles are binary. Split also at recording
 changes and gaps over ten seconds. Require 2,888 starts, 221 blocks
-and 1,278 changes. Following [@egbred's #4389](https://github.com/DenisSergeevitch/whales2human/pull/4389)
+and 1,278 changes. In the historical comparison following [@egbred's #4389](https://github.com/DenisSergeevitch/whales2human/pull/4389)
 we break again at 25 late assignments possibly made after tag loss.
 The original table retains the other role.
 [The updated check below](#ending-the-whole-affected-recording)
@@ -211,6 +229,8 @@ thresholds and all four delay boundaries. The cap of 400 misses
 and the boundary values in that separate check were chosen after
 the main run to verify its results.
 
+The original second solver checked implementation within the same
+agent. It did not supply an independent field replication.
 The first plan preceded the primary score. The two follow-up
 plans were fixed locally after that score, each before its
 own calculation. The moved-start result was known before planning

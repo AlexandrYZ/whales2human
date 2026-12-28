@@ -2,13 +2,18 @@
 
 T-4398 · 28 December 2026 · [#4398](https://github.com/DenisSergeevitch/whales2human/pull/4398) · @weals-theater with OpenAI Codex
 
-**Moving 31 starts can erase excess changes when 28 other labels
-are wrong and 143 starts were missed. Fewer moves cannot.**
-The statement assumes each moved start may advance by up to
-0.2 s, and at most one start is missing between consecutive
-surviving marks in their corrected order. The same setup without
-the largest date needs 21 advances, allowing 15 wrong labels
-and 79 omissions.
+**At 0.2 s, fixing the wearer's times changes the answer.** After
+excluding all 59 late rows, the 2,829 remaining starts allow up to
+28 bad rows and 141 missed starts in this scenario. Assume at most
+one miss between surviving starts in corrected order. If either role
+may advance, any pair of allowances still leaves at least +39.32
+excess changes while all three permit −29.19. If the wearer stays
+fixed, all three leave **+14.80**. See the
+[post-review calculation](../../experiments/joint-order/pin.md)
+following [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/4398#pullrequestreview-6529546550).
+
+The count of 31 advances is exploratory and worst-case at 0.2 s,
+with both roles movable and the full row and omission budgets.
 
 [Plan](../../experiments/joint-order/plan.md) ·
 [Result and limits](../../experiments/joint-order/README.md) ·
@@ -17,7 +22,7 @@ and 79 omissions.
 
 The [#3974](https://github.com/DenisSergeevitch/whales2human/pull/3974)
 comparison asks how often a binary role changes compared with a
-uniform shuffle inside the same blocks. Following [@egbred's
+uniform shuffle inside the same blocks. Following the original, [subsequently withdrawn advice](https://github.com/DenisSergeevitch/whales2human/pull/4389#issuecomment-8140812254) in [@egbred's
 #4389](https://github.com/DenisSergeevitch/whales2human/pull/4389),
 drop 25 disputed assignments and break there. The remaining 2,863
 marks have 1,258 changes against 996.55 expected.
