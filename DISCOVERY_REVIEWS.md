@@ -290,6 +290,8 @@
 
 2026-12-26 · @alitsvin · [#3536](https://github.com/DenisSergeevitch/whales2human/pull/3536) · No discovery changed. [T-3536](theories/failed/id-landmatch.md) tests rejection on previously linked tracks. Matched clicks enter both windows. No independent caller labels or progress change. [Separate lists](experiments/id-landcal.md) still share detections with their timing labels. [Later clicks](experiments/id-landforward.md) test persistence conditional on the original axes. [Competing delays](experiments/id-landexchange.md) persisted on shared marks. [Filtering](experiments/id-landfilter.md) and [reverse choice](experiments/id-landback.md) used the same selected targets. Updated 27 December 2026.
 
+2026-12-28 · @ormeilu · [#4360](https://github.com/DenisSergeevitch/whales2human/pull/4360) · No discovery changed. [T-3589 · Quiet midpoints](experiments/quiet-midpoints/README.md) measures how often two hydrophones miss the same added pulse on a reused day. It cannot establish a change of rhythm or a listener response.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3589](https://github.com/DenisSergeevitch/whales2human/pull/3589) · No discovery changed. [T-3589](experiments/missed-alternates/README.md) Recovery of 44/68 weak examples missed the 70% gate. Missing alternate clicks remain possible.
 
 2026-12-26 · @alitsvin · [#3618](https://github.com/DenisSergeevitch/whales2human/pull/3618) · No discovery changed. [T-3618](theories/current/id-raypath.md) checks delay geometry on shared BLE clicks. Echo flags and calibration are dependent, with no identified caller or progress change.
@@ -3076,6 +3078,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-21 in [#790](https://github.com/DenisSergeevitch/whales2human/pull/790). No discovery changed. [Rounding neighboring gaps](theories/current/tempoalias.md) showed a smaller and uncertain adjacency contrast after controlling opening span. No internal clock or listener established.*
 
 *Reviewed 2026-12-21 in [#791](https://github.com/DenisSergeevitch/whales2human/pull/791). No discovery changed. [Editing swapped intervals](theories/current/arrows.md) gave a small and uncertain improvement at a hypothetical error rate. No real transposition or listener identified.*
+
+*Reviewed 2026-12-28 in [#4244](https://github.com/DenisSergeevitch/whales2human/pull/4244) by @Tenischev. A finding added, two qualified, none withdrawn, the progress bar unchanged. [All five echo steps at new recordings of Pacific islands](discoveries/echo-steps.md): a planned test on 296 recordings, five steps with a verdict each. Finding a whale by its echoes, its distance up to about 3 km (limit put in after the review by @sergey-nechaev) and the waves hold. [The echo tells the waves](discoveries/echo-and-waves.md) thereby holds in a second sea, weaker than in the first (+.33 beside +.65), and it leans on one place, Saipan. [Take the echoes out first](discoveries/distil-echoes.md) gets a better remover, 71 of 100 lines beside 44, which still misses the 80 that the plan had asked for and leaves many of the loudest single echoes in. The two numbers for the ground stay undecided. These are tools. They say nothing about callers or listeners.*
 
 *Reviewed 2026-12-21 in [#793](https://github.com/DenisSergeevitch/whales2human/pull/793). [Sustained regularity](theories/failed/longest-run.md) concerns consecutive buzzes on one tag at a time and missed the individual test. No discovery changed.*
 
@@ -6877,6 +6881,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 *Reviewed 2026-12-26 in [#3425](https://github.com/DenisSergeevitch/whales2human/pull/3425) by @storozhukkk with OpenAI Codex. No discovery changed. The [T-1286 replay](experiments/buzz-side/clock.md) changes a retired forecast to a candidate on four reused pairs. Separate timestamp errors can undo it and the side score cannot establish a response.*
 
+2026-12-28 · @ormeilu · [#4293](https://github.com/DenisSergeevitch/whales2human/pull/4293) · No discovery changed. The [first marked minute](theories/failed/buzz-entry.md) forecast lost to B alone on four reused pairs on average. The direct update tried afterwards relies heavily on pair 259. No translation check changed.
+
 2026-12-26 · @ivan-magda · [#3156](https://github.com/DenisSergeevitch/whales2human/pull/3156) · No discovery changed. The [three directional leads](experiments/buzz-hunt-control/README.md) were selected on two previously scored dates. They lack verified arrivals and leave the overall T-2061 failure and listener stage unchanged.
 
 2026-12-26 · @ivan-magda · [#3252](https://github.com/DenisSergeevitch/whales2human/pull/3252) · No discovery changed. [T-3252](theories/failed/search-before-strokes.md) reproduces the stroke comparison on one reused Norwegian pair. The extra decline failed after matching search activity and no comparison also matched movement closely. No progress check changed.
@@ -7511,3 +7517,15 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-28 · @ormeilu · [#4353](https://github.com/DenisSergeevitch/whales2human/pull/4353) · No discovery changed. [T-4353](experiments/blake-crossings/README.md) finds two changes in forecast gain at one apparent crossing. Neither has independent source verification, and the echo exclusions depend on position error. No progress check changes.
+2026-12-27 · @lemonleks · [#4066](https://github.com/DenisSergeevitch/whales2human/pull/4066) · No discovery changed and the progress bar is unchanged. A table for others: [807 buzz-like rows of clicks, each to be heard](tools/whale-buzzes.md), flagged by two AI models that judged the same pictures. No result about calls, and no person has checked them by ear.
+
+2026-12-27 · @lemonleks · [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256) · No discovery changed and the progress bar is unchanged. [Five of six grown male sperm whales off Kaikōura click at the pace taken for females in five windows of five minutes in a row](theories/current/pace-of-males.md). By the plan, of the windows of a large male in runs of five or more 38% are fast (17 to 60) and 12% slow (0 to 28), mean of 16 tags. It tests the pace alone, not a published procedure, and bears on pages that read sex or company from the time between clicks.
+
+2026-12-27 · @lemonleks · [#4258](https://github.com/DenisSergeevitch/whales2human/pull/4258) · No discovery changed and the progress bar is unchanged. [A sperm whale seems to close in on prey: no large, prompt turn of its neighbours towards it in 808 cases](theories/failed/turn-to-hunter.md): by a plan that was public before the count, −4% (−32 to 13) and −14% (−38 to 3) of a full turn. It asks what a neighbour does, but after a sound that may be hunting, not after a call. Whether the neighbour heard it is not known.
+
+2026-12-28 · @lemonleks · [#4260](https://github.com/DenisSergeevitch/whales2human/pull/4260) · No discovery changed and the progress bar is unchanged. [Near and far listeners of T-3198](theories/current/caller-place.md#near-and-far-listeners-of-t-3198): by a rule that was public before [its one score](https://github.com/DenisSergeevitch/whales2human/pull/3198#issuecomment-8134098674) and has no vote, no answer to a call is shown nearer than 2 km or farther away. Only a strong one could have been seen. A number on the page of T-3312 is put right, 228 for 248.
+
+2026-12-28 · @lemonleks · [#4262](https://github.com/DenisSergeevitch/whales2human/pull/4262) · No discovery changed and the progress bar is unchanged. Two sentences of ours are corrected. The chance to find planted pauses in [T-3099](theories/failed/coda-listeners.md#what-can-be-used-again) was too high for the sea. The rows that [T-2986](tools/whale-minutes.md#use-it) proposes for a start no longer hold the double clicks of Virginia Canyons.
+
+2026-12-28 · @ormeilu · [#4362](https://github.com/DenisSergeevitch/whales2human/pull/4362) · No discovery changed. [T-2322 arrival order](experiments/hydro-order/README.md) depends on the recorder calibration. These marks cannot identify two callers or a response.
+
