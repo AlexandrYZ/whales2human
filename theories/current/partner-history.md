@@ -8,7 +8,7 @@ Eight of twelve dates improved. Model and reconstructed windows differ from the 
 
 ## What if companion numbers restart between conversations?
 
-@ormeilu with Codex · [Plan](../../experiments/bout-links/plan.md) · [Results and replay](../../experiments/bout-links/README.md)
+@ormeilu with Codex · [#4326](https://github.com/DenisSergeevitch/whales2human/pull/4326) · [Plan](../../experiments/bout-links/plan.md) · [Results and replay](../../experiments/bout-links/README.md)
 
 [T-2595](one-name.md) found evidence that companion numbers restart in sw061b00 on 2 March 2015. Keep every within-conversation assignment intact and allow numbers 2 and 3 to exchange places as a block between conversations. This tests a different error from the [shared-click exchanges](role-envelope.md).
 
