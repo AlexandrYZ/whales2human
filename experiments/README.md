@@ -415,6 +415,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-3274 · Male slow clicks, question guide](../theories/current/slow-click-summary.md#new-calculation-the-20-seconds-after-the-second-slow-click) · [Plan](slow-click-guide/plan.md). It reads only committed tables, those of T-2038 in `slow-listeners/`, two of T-1439 and, for `supply.py` alone, those of T-2986 in `whale-minutes/`. `power.py` takes over a minute, the other seven together well under one. `python3 -I experiments/slow-click-guide/rate.py` is the planned score. Expect `E -0.106 [-0.202, -0.007] ... 1047 cases, 54 weeks` and the lines of [rate.txt](slow-click-guide/rate.txt). `check.py` (standard library) should print `E -0.1067`. `after.py`, `seeds.py`, `review.py`, `chance.py`, `power.py` and `supply.py` hold checks made after the score. `review.py` should print `E -0.038 [-0.126, +0.043]` against the earlier baseline, `chance.py` the lines of [chance.txt](slow-click-guide/chance.txt): both baselines by season with exact chance, bouts moved to other recordings, and the width of the range by the number of cases. `power.py` prints [power.txt](slow-click-guide/power.txt), how often a next test would decide by its size, and `supply.py` [supply.txt](slow-click-guide/supply.txt), 94 pairs of a slow-click beginning and another whale on 29 other deployments.
 
+[T-3946 · Choosing a baseline for hunting clicks](quiet-baseline/README.md) · [Plan](quiet-baseline/plan.md) · [Result](../theories/current/quiet-baseline.md). Run `python3 -I experiments/quiet-baseline/run.py` with NumPy. The test uses 906 cases across 53 weeks. Expect 5.78% less control error against no adjustment.
+
 
 [T-3451 · Four events and thirteen clicks can give zero or two five-click bouts](slow-units/README.md) · [Plan](slow-units/plan.md) · [Output](slow-units/result.txt). Two constructed allocations with identical totals and a fixed singleton start give zero and two qualifying events. Exact enumeration checks the full range.
 
@@ -24693,6 +24695,54 @@ The first two are the planned tests. Expect **+0.2 (-0.6 to +1.1)**, **+0.5 (-0.
 Tables hold one line for each event ([2022](start-stop/2022-events.csv), [2023](start-stop/2023-events.csv), [2024](start-stop/2024-events.csv)) and recording ([2022](start-stop/2022-recordings.csv), [2023](start-stop/2023-recordings.csv), [2024](start-stop/2024-recordings.csv)), and one line for each recording with events in the [other deployments](start-stop/others.csv.gz) and for the [likely hunts](start-stop/hunts.csv). In these an event reads `whale:direction:kind:step of 5 s:degrees above the horizon`, with the level in dB at the end for the hunts.
 
 **From the audio**, 2.2 TB streamed and not kept: `start_stop.py clicks` for AEON, [`scan.py`](adeon/scan.py) for ADEON, then `events` of each program. [`array.json`](start-stop/array.json) and [`others-array.json`](start-stop/others-array.json) hold the shapes of the arrays, found from loud clicks. `python3 inputs.py check` asks the archive whether its files are still those we read. No step needs a manual decision.
+
+## Does a sperm whale begin to click when it becomes audible
+
+[Page](../theories/current/already-clicking.md), [plan with two amendments](turn-to-starter/gate.md), [the method in words](turn-to-starter/method.md), [second program](turn-to-starter/second/notes.md). Python 3 with numpy, scipy, numba, pyarrow, soundfile and matplotlib. Run from the root of the repository.
+
+**Without the sound,** in seconds, from the published tables. `R` is `experiments/turn-to-starter/results/even`, or `odd` for the weeks in which the rules were made. Each output stands beside its table as a text file:
+
+```sh
+cd "$(git rev-parse --show-toplevel)"; P=experiments/turn-to-starter; R=$P/results/even
+python3 $P/gate.py tell $R $P/begin.csv.gz          # A 85%, B 9%, a faint train before 56% (49 to 60), N (1 - d)2 = 447
+python3 $P/beside.py tell $R                        # 51% (44 to 56) without the false finds, noise, 3 and 8 degrees, listeners
+python3 $P/near.py tell $R                          # 48% (41 to 54) less the background 12 and 16 degrees beside, the same whale 75% (62 to 93)
+python3 $P/other.py tell $R                         # the same whale as planned 74% (62 to 91), and the count that speaks against it
+python3 $P/inside.py tell $R                        # 100% (89 to 119)
+python3 $P/marks.py chance                          # less than 35% in 98.7 and 97.6% of random samples of the odd weeks
+```
+
+**With the sound,** from the NOAA archive, each file checked against its MD5. `CLICKS` is a folder with the click file `BLE2018-384.parquet` of [T-2986](../tools/whale-minutes.md), `X` an empty folder outside the repository:
+
+```sh
+python3 $P/begin.py CLICKS X/begin.csv BLE2018-384                                  # the beginnings, as in begin.csv.gz
+python3 $P/gate.py pick CLICKS $P/begin.csv.gz even 150 X/even.json                 # odd weeks: odd 80
+python3 $P/gate.py cut X/even.json X/even 4 && python3 $P/other.py cut X/even.json X/even-after 4
+python3 $P/gate.py run CLICKS X/even.json X/even X/out 4
+python3 $P/beside.py run CLICKS X/even.json X/even X/out 4
+python3 $P/other.py run CLICKS X/even.json X/even X/even-after X/out 4
+python3 $P/inside.py run X/even.json X/even X/even-after X/out 4
+python3 $P/near.py run CLICKS X/even.json X/even X/out/near.csv.gz 4
+```
+
+`hum.py` counts the hum once an hour, `hum.py lines 3` prints the [frequencies at which it stands out](turn-to-starter/results/hum-lines.txt), `marks.py CLICKS OUT.csv` writes the list of beginnings, `picture.py` the figure, `sample.py` measures 16 beginnings again from the files of the archive and writes their SHA-256. `share.py` of commit 48109be531 has been replaced by `beside.py` and `marks.py`. `around.py` and `known.py` were written by the reviewing agent and stand on the search of `gate.py` and the score of `other.py`: the background beside the beginner on all four sides, and the rhythm where the answer is known (`python3 $P/around.py tell $P/results/odd`, the same for `known.py`). They ran on the odd weeks only. `near.py` was written without a look at `around.py` and gives the same score in each of 2,882 directions.
+
+**The second program** needs the sound too. Set `CLICKS`, `SOUND` (the folder `X` from above, with `even.json`, `odd.json` and the folders `even`, `odd`, `even-after`, `odd-after`) and `OUT`, an empty folder. In `second/` run `second.py begin`, then `second.py search even`, `second.py silent even`, the same with `odd`, and `second.py report`. After that `doubts.py`, `doubts2.py` and `loudness.py` run without arguments.
+
+**Columns.** `results/marks.csv` is explained [on the page](../theories/current/already-clicking.md#how-to-use-it). In `results/*/beginnings.csv.gz` and `near.csv.gz` one row is one search: `turned` or `degrees` is the direction beside the beginning, 0 the beginning itself, `score` the best train, `off` by how many degrees it points elsewhere. A find has 3.6 or more and 5 or less. `recording` and `begin`, in seconds of the recording, name the same beginning in every table, `bearing` and `height` its direction in degrees. A rhythm is 1 if the next click falls on a whole number of steps, -1 after half a step or less, 0 in between, empty if it cannot be read.
+
+- `begin.csv.gz`, beginnings at all 32 deployments: `kind` of the whales of that day, `clicks` and `steady` intervals in the first minute, their middle `pace` in s and loudness `loud` in dB, `before60` and `before120` clicks within 6 degrees in the 60 and 120 s before (-1: it begins less than 120 s into the recording), `listeners` other followed whales 15 degrees or more away, `seconds` of the recording up to its last click.
+- `results/hum.csv`: length of the recording in `seconds`, of the hum in `hum_s` (0: none of 20 s or more), when it `begins` and `ends` as minute and second of the hour, `louder_db` than the rest of the recording.
+- `results/sample.csv`, 16 beginnings measured again: `why` it was drawn, the file `object` in the archive with `bytes` and `sha256`, the train as in `beginnings.csv.gz`, `same_in_our_table`.
+- `beginnings.csv.gz` further: `nearest` followed whale in degrees (180: none), `first`, `last` second and number of `clicks` of the best train.
+- `beside.csv.gz`: `noisy_s` of the 59 s before that were 6 dB louder than the beginning, `clicks_all_sides` in the tables in that minute, and a whale of another day, `donor`, planted there at 5.8 dB: its `planted_score` and `planted_off`.
+- `planted.csv.gz`: number of the `host` minute, the planted `donor`, `loudest`, the loudness of the loudest followed whale of the host minute (0: none), the `level` in dB to which it was turned down (empty: nothing planted), the train found.
+- `rhythm.csv.gz`: `before`, was a train found; `rhythm` across the beginning; `swapped`, the mean if another whale began at a random moment; `later`, the loud train cut in two; `open_s`, seconds between the loud clicks that were searched for a second train; `between`, was one found there; `between_added`, the same with the faint train put in.
+- `inside.csv.gz`: could the rhythm into the last 10 s be read (`state`), `rhythm`, `swapped`, and the same for the loud train cut 40 s after the beginning (`loud_state`, `loud_rhythm`).
+- `around.csv.gz`: `kind`, real or planted at a level, `side` and `degrees` beside the beginner, clicks of the tables there (`table_clicks`) and everywhere (`clicks_all_sides`), then as above.
+- `known.csv.gz`, with a known answer: `found_before`; `real`, the rhythm across the beginning; `real_F`, middle strength of its faint clicks; `after30`, `after60`, how many degrees the whale has moved off 30 to 60 and 60 to 90 s after the beginning; `cut_loud`, the loud train cut in two. At 5.8 and 8.8 dB: `same`, `other`, rhythm of the same and of another whale, `same_F` as `real_F`, `last3`, `last6`, `last12`, another whale up to so many seconds before the cut. `early_real`, how many degrees off a faint train 60 to 30 s before the beginning points, `early_same` and `early_other` the same for a known whale turned down.
+- `second/found.csv.gz` and `second/planted.csv.gz`: as `beginnings` and `planted`, both halves (`weeks`), with `found` and `after_noise` as 1 or 0. `whale` is the number of the donor in its recording.
+- `second/rhythm.csv.gz`: `found_to_60.95`, a train found up to the beginning; `faint_clicks`, `loud_clicks`; distance in `steps` and its `score`; `another` as `swapped`; `same_steps`, `same` for the loud train cut in two; `inside_steps`, `inside`, `inside_another` the same for the last 10 s, `inside_loud_steps` and `inside_loud` for the loud train cut 40 s after the beginning.
 
 ## Turn path
 
@@ -60543,6 +60593,10 @@ python3 -I experiments/dolphin-buttons/after_reviews.py "$D/table.csv"         #
 ```
 
 `score.py` stops if the SHA-256 of the table differs. Expect `Q1 same block | 3.14 | 1.87 to 5.29`, `Q3 success against near miss | 2.02 | 1.23 to 3.34` and `VERDICT yes`. The second row of the score, `Q2 | 1.92`, is reported but its reading is withdrawn. Fixed seeds, no manual step.
+
+## Dolphin whistle-count transfer
+
+[T-2537](../theories/current/dolphin-whistle-count-transfer.md) - [#3949](https://github.com/DenisSergeevitch/whales2human/pull/3949) - [plan](recheck-dolphin-whistle-dose-transfer/plan.md) - [results and replay](recheck-dolphin-whistle-dose-transfer/README.md). Both directions had slightly greater loss with the count on close finishes. The female pair supplied one of three required dates with different positive counts.
 
 ## Dolphin whistle exposure
 
