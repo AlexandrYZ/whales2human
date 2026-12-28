@@ -20,3 +20,7 @@ For m=3..9 gaps, fixed pattern a_j cycling [.08,.20,.12,.30] s, simulate 2,000 r
 ## Reproduce
 
 Python 3 + NumPy; use separate original files and check both SHA256 digests. Independent stdlib replay of primary eligible pairs and errors (scalar formulas, no scorer import), plus synthetic invariants (positive ideal scale recovered, delta sign flips in swapping, held-gap mutation cannot affect predictions). Article sources remain with originals. No source rows, media, coordinates, contact, progress bar or discovery change.
+
+## Prescore date-label clarification
+
+After the first plan commit but before computing any comparisons, the source schema check showed that Date labels mix numeric and Hebrew month names, including two views of the same original date. Normalize Date labels by replacing the exact middle month token `מרץ` with `03` and `מאי` with `05`, parse strictly as DD-MM-YYYY, and use ISO calendar date for equality and grouping. Reject unknown or invalid tokens; no calendar inference. Report literal-label equality variant separately. This avoids excluding an entire matching date only due to locale, and does not inspect timing differences. All scoring gates unchanged.
