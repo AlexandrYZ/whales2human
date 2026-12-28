@@ -24,23 +24,39 @@ def excess(pred, arrivals):
     return Fraction(int(4*hits[0]-sum(hits[1:])), 4*len(pred))
 
 
+support = sys.argv[2:] == ["--support"]
+windows = outside = 0
 groups = defaultdict(list)
 sparse = defaultdict(int)
 for (fit, track, minute), rows in sorted(segments.items()):
     a, b = [i for i, m in enumerate(names) if m not in fit]
     data = np.array(rows)
     pred = data[:, :1] + ears.ways(data[:, 1:], xyz[[a, b]], ears.Water())[:, :2]
-    pred = pred[((pred >= 2) & (pred < 1196)).all(axis=1)]
+    keep = ((pred >= 2) & (pred < 1196)).all(axis=1)
+    pred = pred[keep]
+    baseline = len(pred)
+    if support and len(pred) >= 10:
+        idx = [names.index(m) for m in fit]
+        fitted = data[keep, :1] + ears.ways(data[keep, 1:], xyz[idx], ears.Water())[:, :3]
+        baseline = mean(excess(t, times[i]) for t, i in zip(fitted.T, idx))
+        # Count windows once per triple, before swapping selector and judge.
+        for m, t in zip(fit, fitted.T):
+            local = t[:, None] + after.SEVERAL[m][1] + np.array([0, -2, -1, 1, 2])
+            windows += local.size
+            outside += int(((local < .012) | (local >= 1200 - .012)).sum())
     for i, j, (u, v) in [(a, b, pred.T), (b, a, pred.T[::-1])]:
         key = fit + '/' + names[i] + names[j]
         group = groups[key]
         if len(u) < 10:
             sparse[key] += 1
             continue
-        group.append((len(u), excess(u, times[i]), excess(u+.5, times[i]),
+        group.append((baseline, excess(u, times[i]), excess(u+.5, times[i]),
                       excess(v, times[j]), minute))
 
 assert len(groups) == 20
+if support:
+    print("baseline mean excess on fitted channels")
+    print("fitting windows outside, total", outside, windows)
 scores = defaultdict(list)
 clock = defaultdict(list)
 parts = []

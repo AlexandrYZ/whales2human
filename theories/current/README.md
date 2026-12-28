@@ -23,7 +23,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
 
-[T-4230 · Will another recorder agree?](ear-vote.md) Test the 5.60 point gain on a new day against loudness.
+[T-4230 · Will another recorder agree?](ear-vote.md) The fourth channel beat counting by 5.60 points but lost to the fitted triple by 1.06. Check loudness on a new day.
 
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
