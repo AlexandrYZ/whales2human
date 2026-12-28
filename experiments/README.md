@@ -66070,6 +66070,19 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 [T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
 
+## Companion against a whale of the hour, for depth
+
+[Page](../theories/current/depth-companion-hour.md), [plan](depth-companion-hour/plan.md). From the committed [minute tables](forecast/), under a minute with Python 3 and numpy:
+
+```sh
+cd experiments/depth-companion-hour
+python3 hour.py score > score.txt
+python3 second.py > second.txt     # written again from the plan
+python3 after.py > after.txt       # after the score
+```
+
+Expected: the files as committed.
+
 ## Other codas during the forecast
 
 [T-3975 plan](window-codas/plan.md) · [Replay](window-codas/README.md) · [Report](../theories/failed/window-codas.md). Split the scores of #3937 by other marks.

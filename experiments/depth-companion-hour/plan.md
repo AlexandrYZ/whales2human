@@ -30,3 +30,7 @@ Written on 2026-12-28, before the score. Owner @cheack, with a Claude Code agent
 4. An interval that includes 0 means "not shown", one below 0 that the earlier whale tells more.
 
 **What it cannot show.** Listening. Water, food or an array error that lasts one recording would favour the companion. The earlier whale may be whale i itself, and it is described by its whole track and not by two minutes; both favour the earlier whale.
+
+## Note added on 2026-12-28, after the score
+
+The second program stopped at a station that has no curve in version B. The curves of `depth.py` exist for `ble`, `sav` and `wil`, the three stations of 2018-2019. **Whales of other stations keep their depth as it is in version B.** The program did this from the start, the text above did not say it. No number changes.
