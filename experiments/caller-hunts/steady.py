@@ -7,7 +7,8 @@ TIGHT, CONE = 3.0, 10.0                    # degrees: clicks of one whale lie so
 REPEAT = 0.120                             # s: a click so soon after another one from the same direction repeats it
 SOON, APART = 30, 3                        # s: a hunt begins if a steady window begins 3 to 30 s after the call. 3 s is as far as the search for rows looks ahead
 SILENT = SOON + SPAN                       # s: and none lies in the 45 s before the call or in it, and no slow click comes from there in the 3 s after it
-SLOW = PACE[0]                             # s: a click is slow if no other from there is so close to it. Those of a coda are not
+SLOW, KIN = PACE[0], 6.0                   # s, degrees: a click is slow if no other within 6 degrees of it comes 0.12 to 0.4 s before or after it. Those of a coda are not, and a copy of a click does not hide it
+FIRST = False                              # True: slow clicks as the version of 28 December, 00:12 UTC, marked them. A line without a vote
 BOUT = 60                                  # s: rows from one direction so close together are one call
 cosd = lambda x: np.cos(np.radians(x)) + 1e-9    # a hair closer, so that exactly x degrees are outside for every program: the tables have directions to a tenth of a degree
 
@@ -39,10 +40,18 @@ def regular(x):
     return (PACE[0] < m) & (m < PACE[1]) & (np.abs(x / m - 1) < REGULAR)
 
 
+def slow(t, v, u, first=False):
+    """The times of all slow clicks within 10 degrees of u. first: no other of any kind within 0.4 s and 10 degrees of u."""
+    if first: heard = t[v @ u > cosd(CONE)]; gap = np.diff(heard, prepend=-9.0, append=np.inf) > SLOW; return heard[gap[:-1] & gap[1:]]
+    near = v @ u > cosd(CONE + KIN); t, v = t[near], v[near]; quick, k = np.zeros(len(t), bool), 1
+    while k < len(t) and ((d := t[k:] - t[:-k]) <= SLOW).any(): two = (d > REPEAT) & (d <= SLOW) & ((v[k:] * v[:-k]).sum(1) > cosd(KIN)); quick[k:] |= two; quick[:-k] |= two; k += 1
+    return t[~quick & (v @ u > cosd(CONE))]
+
+
 def steady(t, v, u, end):
     """For every whole second s: does a whale within 10 degrees of u click steadily from s to s + 15? A window lies inside the recording.
     Its clicks lie within 3 degrees of one direction. The densest one is tried first, then the densest one 6 degrees away from it, and so on. The second answer is the times of all slow clicks within 10 degrees."""
-    heard = t[v @ u > cosd(CONE)]; gap = np.diff(heard, prepend=-9.0, append=np.inf) > SLOW; slow = heard[gap[:-1] & gap[1:]]; near = v @ u > cosd(CONE + TIGHT); t, v = t[near], v[near]; out = np.zeros(max(int(end - SPAN) + 1, 0), bool)
+    clicked, near = slow(t, v, u, FIRST), v @ u > cosd(CONE + TIGHT); t, v = t[near], v[near]; out = np.zeros(max(int(end - SPAN) + 1, 0), bool)
     for s in range(len(out)):
         i, j = np.searchsorted(t, (s, s + SPAN)); q, w = t[i:j], v[i:j]
         if j - i <= LEAST: continue
@@ -53,7 +62,7 @@ def steady(t, v, u, end):
                 p = q[w @ g > cosd(TIGHT)]; p = p[np.diff(p, prepend=-9.0) > REPEAT]
                 if regular(np.diff(p)).sum() >= LEAST: out[s] = True; break
             left &= w @ g <= cosd(2 * TIGHT); left[k] = False
-    return out, slow
+    return out, clicked
 
 
 def beside(clicking, a, long):

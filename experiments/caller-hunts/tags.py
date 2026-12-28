@@ -155,7 +155,7 @@ def laid(words, how, heard, them=own, company=other, share=HEARD, detected=DETEC
         for some, (key, _, hosts) in zip([x[1] for x in H], H):
             end = int(some[0]["end"]); t0, v0 = there[key[0], str(hosts[rng.integers(len(hosts))])]; k0 = t0 < end; t0, v0 = t0[k0], v0[k0]; u = some[0]["u"]; rows, lost, beside_, hunt = piece(rng, end, how, them, company, share)
             if not rows: continue
-            for a, z in rows: k0 = ~((t0 >= a) & (t0 <= z) & (v0 @ u > callers.cosd(callers.ROW))); t0, v0 = t0[k0], v0[k0]
+            for a, z in rows: k0 = ~((t0 >= a - .01) & (t0 <= z + .12) & (v0 @ u > callers.cosd(callers.ROW))); t0, v0 = t0[k0], v0[k0]
             hunt = hunt[rng.random(len(hunt)) < detected] if rng.random() < heard else hunt[:0]; coda = lambda some: np.concatenate([np.zeros(0)] + [a + quick[rng.integers(len(quick))] * np.arange(6) for a, _ in some])
             own_ = np.concatenate([hunt, coda(lost)]); g = callers.turn(u, rng.uniform(0, COMPANY), rng); theirs = coda(beside_); w = u + np.radians(.7) * rng.normal(size=(len(own_), 3)); w /= np.linalg.norm(w, axis=1)[:, None]
             t = np.concatenate([t0, own_, theirs]); v = np.concatenate([v0, w, np.tile(g, (len(theirs), 1))]); o = np.argsort(t, kind="stable"); f = steady(t[o], v[o], u, end)

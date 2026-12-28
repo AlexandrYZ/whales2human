@@ -55,7 +55,7 @@ def answer(tag, a, z, forth):
 hunts, heard, end, own, other = {}, {}, {}, {}, {}
 for tag, rows in codas.items():
     t = sorted(clicks[tag]); t = [x if x < 6432 else x - 11.23 for x in t if x < 6432 or x > 6443.23] if tag == "sw091a" else t
-    t = [x for x in t if not any(a - .05 <= x <= z + .05 for a, z, _ in rows)]; end[tag] = max(t[-1], *(z for _, z, _ in rows)); hunts[tag], heard[tag] = steady(t, end[tag]), [x for i, x in enumerate(t) if (i == 0 or x - t[i - 1] > .4) and (i == len(t) - 1 or t[i + 1] - x > .4)]
+    t = [x for x in t if not any(a - .05 <= x <= z + .05 for a, z, _ in rows)]; end[tag] = max(t[-1], *(z for _, z, _ in rows)); hunts[tag], heard[tag] = steady(t, end[tag]), [x for x in t if not any(.12 < abs(y - x) <= .4 for y in t[bisect.bisect_left(t, x - .41):bisect.bisect_right(t, x + .41)])]
     own[tag], other[tag] = ([(a, z) for a, z, o in rows if o == who] for who in (True, False))
 
 

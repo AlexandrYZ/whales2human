@@ -64813,7 +64813,7 @@ python3 -I $E/callers.py calls           # a second: 181 calls, 138 with room, a
 python3 -I $E/callers.py fetch $D
 python3 -I $E/callers.py gate $D | diff - $E/gate.txt && echo the same     # five minutes, four processes
 python3 -I $E/callers.py rehearse $D 200 | diff - $E/rehearsal.txt && echo the same     # seven minutes: the whole score on recordings without a call
-python3 -I $E/callers.py rehearse $D 1   # one of them, as the score will be printed. Question 1: 2 of 124, usual 1.22
+python3 -I $E/callers.py rehearse $D 1   # one of them, as the score will be printed. Question 1: 2 of 125, usual 0.99
 python3 -I $E/callers.py hosts 0 > hosts.csv && python3 -I $E/second.py $D hosts.csv     # the same one by the second program: the same counts
 ```
 

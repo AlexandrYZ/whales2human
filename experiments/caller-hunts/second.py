@@ -46,7 +46,7 @@ def heard(where):
     for t, b, h, khz, echo in got:
         if round(khz, 3) < 4.6 and not echo:                                  # the tables keep 4.6 as 4.5999999
             v = way(b, h)
-            if not any(r["a"] - .01 <= t <= r["z"] + .01 and within(v, r["u"], 6) for r in here): out.append((float(t), v))
+            if not any(r["a"] - .01 <= t <= r["z"] + .12 and within(v, r["u"], 6) for r in here): out.append((float(t), v))
     return out
 
 
@@ -76,7 +76,14 @@ def steady(clicks, u, end):
 # rules 6 to 8
 def lies(on, x, y): i = bisect.bisect_left(on, x); return i < len(on) and on[i] + 15 <= y             # a window between x and y
 def begins(on, x, y): i = bisect.bisect_left(on, x); return i < len(on) and on[i] <= y
-def lone(t): return [x for i, x in enumerate(t) if (i == 0 or x - t[i - 1] > .4) and (i == len(t) - 1 or t[i + 1] - x > .4)]
+def slow(clicks, u):
+    """The clicks within 10 degrees of u that have no other within 6 degrees of them more than 0.12 and up to 0.4 s before or after."""
+    at, out = [t for t, _ in clicks], []
+    for t, v in clicks:
+        if within(v, u, 10) and not any(.12 < abs(s - t) <= .4 and within(v, w, 6) for s, w in clicks[bisect.bisect_left(at, t - .41):bisect.bisect_right(at, t + .41)]): out.append(t)
+    return out
+
+
 def clicked(t, x, y): i = bisect.bisect_left(t, x); return i < len(t) and t[i] < y
 def forth(c, a, z): return not lies(c["on"], a - 45, z + 3) and not clicked(c["near"], z, z + 3), begins(c["on"], z + 3, z + 30)
 def back(c, a, z): return not begins(c["on"], a - 3, z + 30) and not clicked(c["near"], a - 3, a), lies(c["on"], a - 45, a - 3)
@@ -123,7 +130,7 @@ for title, some in (("1. Does a hunt begin where a call ends?", calls), ("2. Can
         if c["where"] not in host: continue
         if c["where"] not in known: known[c["where"]] = heard(c["where"])
         if known[c["where"]] is None: continue
-        end = host[c["where"]][1]; c["on"] = steady(known[c["where"]], c["u"], end); c["near"] = lone([t for t, v in known[c["where"]] if within(v, c["u"], 10)]); by[c["where"]].append(c); room += c["forth"] and c["a"] >= 45 and c["z"] + 45 <= int(end)
+        end = host[c["where"]][1]; c["on"] = steady(known[c["where"]], c["u"], end); c["near"] = slow(known[c["where"]], c["u"]); by[c["where"]].append(c); room += c["forth"] and c["a"] >= 45 and c["z"] + 45 <= int(end)
     for where, here in by.items():
         for name, look, asked in (("forth", forth, [c for c in here if c["forth"]]), ("back", back, [c for c in here if c["back"]])):
             if asked and (x := count(asked, look))[0]: found[name].append(x); group[name].append(encounter[datetime.date(int(where[1][:4]), int(where[1][4:6]), int(where[1][6:8]))])

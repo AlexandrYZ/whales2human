@@ -15,7 +15,7 @@ import steady as rule
 from steady import BOUT, CONE, beside, cosd, elsewhere, moved, steady, unit
 
 KHZ = 4.6                                                 # a click is centred below, as in T-3198
-ROW = 6.0                                                 # degrees: clicks so close to a row, while it lasts, belong to it and are no hunting
+ROW = 6.0                                                 # degrees: clicks so close to a row, while it lasts and until 0.12 s after it, belong to it or are copies of its clicks, and are no hunting
 MOVES, DRAWS, LEVEL = 9999, 2000, 0.05
 FEW = 40, 10                                              # fewer calls out of silence, or encounters, decide nothing
 DOMINICA = 0.05                                           # question 1: about so many more hunts than usual if the callers do as tagged whales and all of them are heard, laid.txt
@@ -136,7 +136,7 @@ def judge(S, rng, moves=MOVES):
 def reading(r, question):
     """The first that applies."""
     if r["silent"] < FEW[0] or r["encounters"] < FEW[1]: return "too few"
-    if r["p"] > LEVEL: return "less than off Dominica" if question == 0 and r["high"] < DOMINICA else "cannot tell"
+    if r["p"] > LEVEL: return "less than off Dominica if all are heard" if question == 0 and r["high"] < DOMINICA else "cannot tell"
     if r["alone"] < r["more"] / 2: return "it hangs on one encounter"
     if r["pulses"] < r["more"] / 2: return "not shown for callers with pulses alone"
     if r["turned"] > LEVEL: return "calls stand beside hunts, before or after we cannot tell"
@@ -183,8 +183,21 @@ def work(job):
     return out
 
 
+def missed(job):
+    """Seconds at which a followed whale clicks steadily all the time, from 14 s before to 15 s after. At how many does no slow click come within 3 s? By rule 6, and as first published."""
+    folder, name, long = job; out = np.zeros(3, int)
+    for rec, (t, v, w) in clicks(folder, name, sorted(long)).items():
+        for k in [k for k in np.unique(w[w >= 0]) if (w == k).sum() >= 60]:
+            g = v[w == k].mean(0); g /= np.linalg.norm(g); f = steady(t, v, g, long[rec])[0]; z = np.arange(14, len(f)); z = z[f[z - 14] & f[z - 7] & f[z]]
+            out += [len(z), *((np.searchsorted(s, z) == np.searchsorted(s, z + rule.APART)).sum() for s in (rule.slow(t, v, g), rule.slow(t, v, g, True)))]
+    return out
+
+
 def gate(folder):
-    F = free()
+    F = free(); rng = np.random.default_rng([SEED, 2]); print("How often does a whale that hunts all the time pass as silent, because no slow click comes from there in 3 s?")
+    with concurrent.futures.ProcessPoolExecutor(4) as pool:
+        for name, (n, now, first) in zip(F, pool.map(missed, [(folder, name, {k: F[name][k] for k in rng.choice(sorted(F[name]), min(PLACES * 5, len(F[name])), replace=False)}) for name in F])): print(f"  {name}: {now / n:.1%} of {n} seconds, with slow clicks as first published {first / n:.1%}")
+    print(flush=True)
     for question, B in enumerate((calls(), forecasts())):
         B = [b for b in B if has_room(b)]; rng = np.random.default_rng([SEED, question]); H = hosts(B, F, rng, PLACES); lengths = np.array([b["z"] - b["a"] for b in B]); jobs = []
         for name in F:
@@ -238,10 +251,10 @@ def report(folder, A, names, rng, brief=False):
     for r in rows(): R[r["key"]].append(r)
     for k, (t, v, _) in C.items():
         keep = np.ones(len(t), bool)
-        for r in R[k]: keep &= ~((t >= r["a"] - .01) & (t <= r["z"] + .01) & (v @ r["u"] > cosd(ROW)))
+        for r in R[k]: keep &= ~((t >= r["a"] - .01) & (t <= r["z"] + rule.REPEAT) & (v @ r["u"] > cosd(ROW)))
         C[k] = t[keep], v[keep]
     def flag(b):
-        k = b["key"], *b["u"], b["end"], rule.CONE, rule.LEAST, rule.PACE
+        k = b["key"], *b["u"], b["end"], rule.CONE, rule.LEAST, rule.PACE, rule.FIRST
         if k not in kept: kept[k] = steady(*C[b["key"]], b["u"], b["end"])
         return kept[k]
     def count(B): return judge([seen(some, np.stack([moved(flag(b), b["a"], b["z"] - b["a"], b["end"]) for b in some])) for some in by_recording(b for b in B if b["key"] in C).values()], rng)
@@ -260,7 +273,7 @@ def report(folder, A, names, rng, brief=False):
                          *((name, lambda b, name=name: b["key"][0] == name) for name in sorted({k[0] for k in names}))): line(words, part(k))
         for words, which in (("also rows with no whale within 2 h", near_or_not), ("rows with own pulses, whale near or not", own_pulses)) if q else (): line(words, lambda: [{**b, "end": A[b["key"]]} for b in forecasts(which) if b["key"] in A])
         for words, other in (("within 15 s, out of 30 s", dict(SOON=15, SILENT=30)), ("within 60 s, out of 75 s", dict(SOON=60, SILENT=75)), ("within 120 s, out of 135 s", dict(SOON=120, SILENT=135)), ("within 6 degrees", dict(CONE=6.0)), ("within 15 degrees", dict(CONE=15.0)),
-                             ("8 regular intervals", dict(LEAST=8)), ("10 regular intervals", dict(LEAST=10)), ("intervals of 0.3 s and more", dict(PACE=(0.3, 2.0), SLOW=0.3))): line(words, part(lambda b: True), **other)
+                             ("8 regular intervals", dict(LEAST=8)), ("10 regular intervals", dict(LEAST=10)), ("intervals of 0.3 s and more", dict(PACE=(0.3, 2.0), SLOW=0.3)), ("slow clicks as first published", dict(FIRST=True))): line(words, part(lambda b: True), **other)
         print("Every one after which a hunt begins: seconds from its end to the first steady 15 s, and seconds of silence before it")
         for b in again(q):
             if b["key"] in C and b["fore"] and beside(f := flag(b), b["a"], b["z"] - b["a"])[0, 2]:
