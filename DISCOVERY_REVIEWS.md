@@ -2,6 +2,8 @@
 
 # Discovery review history
 
+2026-12-28 · @loglapa with Codex · [#4432](https://github.com/DenisSergeevitch/whales2human/pull/4432) · No discovery changed. T-4432 · [Search screen and rejected travel predictions](experiments/search-mask-complement/README.md). Opposite rankings on two of four dates in #472 and #3940. Selection audit only. No verified arrival.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
