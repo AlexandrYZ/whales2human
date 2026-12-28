@@ -31,9 +31,9 @@ theories/failed/pitch-neighbour.md,T-2536,#2536,Shalimov04,order,b038,| 3 | 217 
 theories/failed/pitch-neighbour.md,T-2536,#2536,Shalimov04,order,b038,| 4 | 26 | 35.698 | 35.636 | 34.728 | 37.074 |,"B's history, context, rhythm, rotated 35.698, 35.636, 34.728, 37.074","B's history, context, rhythm, rotated 34.122, 34.918, 34.206, 36.056"
 theories/failed/pitch-neighbour.md,T-2536,#2536,Shalimov04,number,b038,"the mean squared error was 41.64 using B alone, 42.78 with both animals' histories and 42.55 after adding the rhythm of A's clicks","41.642, 42.779, 42.547","39.172, 40.135, 39.999"
 theories/failed/README.md,T-2536,#2536,Shalimov04,number,b038,"lost to B alone, 42.55 vs 41.64 degrees squared","42.547, 41.642","39.999, 39.172"
-theories/current/scan-neighbour.md,T-2532,#2532,Shalimov04,limit,b039,the cue reduced context error by 1.19%,"+1.19%, 1% asked","+0.85%, 1% asked"
+theories/current/scan-neighbour.md,T-2532,#2532,Shalimov04,"limit, already on the page",b039,the cue reduced context error by 1.19%,"+1.19%, 1% asked","+0.85%, 1% asked"
 theories/current/scan-neighbour.md,T-2532,#2532,Shalimov04,order,b039,| Without 10 April | 236 | .46082 | .44950 | .45332 |,"B's history, both movements, with the pace .46082, .44950, .45332","B's history, both movements, with the pace .42279, .42625, .43054"
-theories/current/scan-neighbour.md,T-2532,#2532,Shalimov04,sentence,b039,Only that date benefited from the cue.,"19 March without and with the cue .36873, .36946","19 March without and with the cue .42820, .42812"
+theories/current/scan-neighbour.md,T-2532,#2532,Shalimov04,"sentence, already on the page",b039,Only that date benefited from the cue.,"19 March without and with the cue .36873, .36946","19 March without and with the cue .42820, .42812"
 theories/failed/third-voice-turn.md,T-3480,#3480,aklto,sign,b040,**Frozen score:** −1.77° over 30 s beyond the rival (episode bootstrap 95% −7.55 to +3.22).,-1.77 (-7.55 to +3.22),+1.33 (-7.01 to +4.32)
 theories/failed/third-voice-turn.md,T-3480,#3480,aklto,sign,b041,**With the clock hour corrected (post hoc):** −1.44° (−7.31 to +3.55).,-1.44 (-7.31 to +3.55),+0.88 (-8.30 to +5.89)
 theories/failed/third-voice-turn.md,T-3480,#3480,aklto,limit,b041,**+6.23 (+0.98 to +22.01)**,+6.23 (+0.98 to +22.01),+2.56 (-0.73 to +10.03)
