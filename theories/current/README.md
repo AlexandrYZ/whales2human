@@ -26,7 +26,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[Strictly causal 6-channel S08 test of W01](s08-causal-6ch-w01.md) · @kirill-developer · PR: `TBD`. Pre-registered strictly causal 3-hydrophone bearing-locked test across `556` untouched `S08` minutes (`43,661` detected 6-ch clicks, `18` encounters; `DEV` calibration passed: `6/6` truncation, `91.6% / 98.1%` recovery, null `-0.1905 / -0.1643`). Gate 0 `UNDERPOWERED`: `5` eligible trains in `Stratum A` (`r1` `2/4`, `r2` `2/5`, `0` matched peers), `0` in `Stratum B` (`T-1539` confirms only `1` W01 opening inside the `556` min). Seek fresh multi-channel rapid-coda arrays outside Hawaii.
+[T-4515 · Strictly causal 6-channel S08 test of W01](s08-causal-6ch-w01.md) · @kirill-developer · [#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515). Pre-registered strictly causal 3-hydrophone bearing-locked test across `556` untouched `S08` minutes (`43,661` detected 6-ch clicks, `18` encounters; `DEV` calibration passed: `6/6` truncation, `91.6% / 98.1%` recovery, null `-0.1905 / -0.1643`). Gate 0 `UNDERPOWERED`: `5` eligible trains in `Stratum A` (`r1` `2/4`, `r2` `2/5`, `0` matched peers), `0` in `Stratum B` (`T-1539` confirms only `1` W01 opening inside the `556` min). Seek fresh multi-channel rapid-coda arrays outside Hawaii.
 
 [T-3972 · Can two recorders rescue a seven-click test?](timing-curvature.md) Compare the two halves across independently picked recordings of the same call. The halves share one click.
 

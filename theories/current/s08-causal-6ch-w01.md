@@ -1,4 +1,4 @@
-# Strictly causal 6-channel S08 multi-microphone test of W01
+# T-4515 · Strictly causal 6-channel S08 multi-microphone test of W01
 
 **Verdict: `UNDERPOWERED / INCONCLUSIVE` (Gate 0 failed on `Stratum A`, `Stratum B`, and `A+B`). Stage 1 (`Hear 3/4`) and Stage 2 (`Pattern 3/4`) are unchanged.**
 
@@ -6,7 +6,7 @@ We ran a pre-registered, strictly causal 6-channel bearing-locked click extracto
 
 An independent cross-check against the T-1539 Hawaii catalogue (`experiments/hawaii-codas.csv`) strictly inside the same 556 minutes confirms the shortage is real, not a detector failure: `T-1539` records `323` codas (`36` with `>= 9` clicks) and **only `1` W01 rapid opening** (`1` in `Stratum A`, `0` in `Stratum B`), which our causal detector matched exactly (`2017-07-22-78`, `11` clicks, `delay_ms = 10.7708` vs `10.772`).
 
-2026-12-28 · strictly causal multi-mic test · @kirill-developer (with Antigravity) · PR: `TBD` (local branch `research/s08-causal-6ch-w01`) · Plan frozen in commit `db6d563a80` ([plan.md](../../experiments/s08-causal-6ch-w01/plan.md)) · [Calibration](../../experiments/s08-causal-6ch-w01/dev_calibration.json) · [Results](../../experiments/s08-causal-6ch-w01/results.txt) · [Encounters summary](../../experiments/s08-causal-6ch-w01/encounters_summary.csv) · [Independent verifier](../../experiments/s08-causal-6ch-w01/recount.py)
+2026-12-28 · strictly causal multi-mic test · @kirill-developer (with Antigravity) · [#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515) (branch `research/s08-causal-6ch-w01`) · Plan frozen in commit `db6d563a80` ([plan.md](../../experiments/s08-causal-6ch-w01/plan.md)) · [Calibration](../../experiments/s08-causal-6ch-w01/dev_calibration.json) · [Results](../../experiments/s08-causal-6ch-w01/results.txt) · [Encounters summary](../../experiments/s08-causal-6ch-w01/encounters_summary.csv) · [Independent verifier](../../experiments/s08-causal-6ch-w01/recount.py)
 
 ## Question and what distinguishes this test
 
