@@ -213,3 +213,10 @@ Of the second test nothing is known beyond what stands above. Its main question,
 ## Added 28 December 2026, 05:49 UTC: clocks as a rival, also for the second test
 
 No whale, count or score of the second test has been seen since the lines above. Main question, rule and verdict stay. Without a vote: [`slip.py`](slip.py) on the clicks of the second test, for all sets and for the sets with recovered clocks alone. If the slip that two whales share allows +0.05 or more of the score, the text says that clocks are not excluded there. In 2024 they are ([output](slip.txt)).
+
+## Added 28 December 2026, 05:58 UTC: files full of clicks were thrown out. What is done about it, written before any new score
+
+- **The fault.** [`hear.py`](hear.py) first listens to one hydrophone and goes on only if a row of clicks there is longer than rows that come by chance. Where many whales click at once chance makes long rows too. Such files were taken for empty. In 2024 that are 5 to 10% of the files with 300 clicks or more, in the development year about 10%. Found when whales of 2021 seemed to fall silent together just where a file ended, in another question.
+- **It knows nothing of drift,** so it cannot make the finding of 2024. It takes away pairs from the most crowded minutes. How the score does without this fault nobody knows yet.
+- **Mended by** [`refill.py`](refill.py): every set thrown out with 100 clicks or more at that hydrophone is read in full, all else stays. Then the same `together.py track`, `write` and `score` once, for all four places of 2024 together. **Criterion:** the finding stands as published if turned whales reach the mended score in less than 2.5% again. If not, the page says in its first lines that it hangs on the files that were read. The planned score stays the planned score.
+- **For the second test** nothing is scored yet. There the mended reading decides, by the same rule as before. The score of the first reading is given beside it, and if the two verdicts differ the text calls the test undecided.
