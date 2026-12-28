@@ -19,6 +19,7 @@ SIGMA = .02
 PENALTY = 2.
 TOL = 1e-10
 MATCH = .025
+LOSS_TICKS = math.lcm(*range(4,11))  # 2520: exact normalized event-loss units
 
 
 def digest(s):
@@ -176,25 +177,34 @@ def summarize(cases, vals):
     for arm in ARMS:
         sub=[i for i,c in enumerate(cases) if c[3]==arm]
         dates=sorted({cases[i][1] for i in sub})
-        out[arm]={"n":len(sub),"dates":len(dates),"day":{},"pooled":{},"equal_date":{},"comparisons":{},"count_strata":{}}
+        out[arm]={"n":len(sub),"dates":len(dates),"day":{},"pooled":{},"equal_date":{},"comparisons":{},"count_strata":{},"year":{},"day_loss_ticks":{}}
         o=out[arm]
         for model in MODELS:
             a=np.array(vals[model])
             day=np.array([a[[i for i in sub if cases[i][1]==date]].mean(axis=0) for date in dates])
             o["day"][model]={date:dict(zip(names,map(float,s))) for date,s in zip(dates,day)}
+            o["day_loss_ticks"][model]={date:sum((int(vals[model][i][4])+int(vals[model][i][5]))*
+                    (LOSS_TICKS//cases[i][2]) for i in sub if cases[i][1]==date) for date in dates}
+            for year in sorted({d[:4] for d in dates}):
+                yd=[i for i,d in enumerate(dates) if d.startswith(year)]
+                yi=[i for i in sub if cases[i][1].startswith(year)]
+                y=o["year"].setdefault(year,{"dates":len(yd),"codas":len(yi),"equal_date":{},"pooled":{}})
+                y["equal_date"][model]=dict(zip(names,map(float,day[yd].mean(axis=0))))
+                y["pooled"][model]=dict(zip(names,map(float,a[yi].mean(axis=0))))
             o["equal_date"][model]=dict(zip(names,map(float,day.mean(axis=0))))
             o["pooled"][model]=dict(zip(names,map(float,a[sub].mean(axis=0))))
             o["count_strata"][model]={str(n):dict(n=len(ix),**dict(zip(names,map(float,a[ix].mean(axis=0)))))
                 for n in sorted({cases[i][2] for i in sub}) if (ix:=[i for i in sub if cases[i][2]==n])}
         o["day_n"]={date:sum(cases[i][1]==date for i in sub) for date in dates}
         for rival in ("identity","shuffled","grid"):
-            diff=np.array([o["day"][rival][d]["loss"]-o["day"]["ordered"][d]["loss"] for d in dates])
+            ticks=np.array([o["day_loss_ticks"][rival][d]-o["day_loss_ticks"]["ordered"][d] for d in dates],dtype=np.int64)
+            diff=ticks/np.array([LOSS_TICKS*o["day_n"][d] for d in dates],dtype=np.int64)
             boot=diff[np.random.default_rng(20261228).integers(0,len(diff),(10000,len(diff)))].mean(axis=1)
             lo,hi=np.quantile(boot,[.025,.975])
             loo=[float(np.delete(diff,i).mean()) for i in range(len(diff))]
             base=o["equal_date"][rival]["loss"]
             o["comparisons"][rival]={"gain":float(diff.mean()/base) if base else None,
-                "difference":float(diff.mean()),"ci95":[float(lo),float(hi)],"positive_dates":int(np.sum(diff>0)),
+                "difference":float(diff.mean()),"ci95":[float(lo),float(hi)],"positive_dates":int(np.sum(ticks>0)), "tied_dates":int(np.sum(ticks==0)), "negative_dates":int(np.sum(ticks<0)),
                 "leave_one_date_out":[min(loo),max(loo)]}
     return out
 

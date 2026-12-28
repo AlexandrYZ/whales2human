@@ -13,7 +13,7 @@ python3 score.py /path/to/DominicaCodas.csv --output reproduced.json
 python3 check.py /path/to/DominicaCodas.csv reproduced.json
 ```
 
-[Results](result.json) include date and count strata, paired date resampling, and source-keyed derived scalar-check locators (no input rows). [Independent check](check.py) uses separately implemented scalar distances, reconstruction and dynamic-programming match count. [Check output](check.json) verifies 280 sampled model/case combinations and 396 aggregate quantities. All 14 test dates are disjoint from 83 training dates; they are development/spent dates already used elsewhere in the project, no untouched reservation. Pacific S02 download failed; no independent annotation archive scored.
+[Results](result.json) include date and count strata, paired date resampling, and source-keyed derived scalar-check locators (no input rows). [Independent check](check.py) uses separately implemented scalar distances, reconstruction and dynamic-programming match count. [Check output](check.json) verifies 280 sampled model/case combinations and 396 aggregate quantities in original revision; 1,650 after the dated correction. All 14 test dates are disjoint from 83 training dates; they are development/spent dates already used elsewhere in the project, no untouched reservation. Pacific S02 download failed; no independent annotation archive scored.
 
 ## Evidence
 
@@ -33,6 +33,20 @@ Normalized unmatched-event loss (false positives + false negatives divided by tr
 One erasure: paired date-bootstrap identity minus ordered loss +0.05784 (95% interval +0.04860…+0.06763), improvement on all 14 dates; shuffled minus ordered +0.03869 (+0.02866…+0.04843), +21.91%, 14/14. For two erased marks identity minus ordered is -0.10214 (-0.13781…-0.07021), only 1/14 dates improves. For three erased marks the difference is -0.36267 (-0.37486…-0.34909), zero dates improve and shuffled also beats ordered. Leave-one-date-out identity difference ranges +0.05548…+0.05966 for one loss and -0.11012…-0.09095 for two. Ordered modifies 1.60% of intact codas (passes 10% guard), but both primary arms must pass; they do not.
 
 The auxiliary insertion arm shows +0.15860 identity minus ordered (+0.15338…+0.16358) and +0.08009 shuffled minus ordered (+0.06384…+0.093996), both 14/14 dates. The artificial spurious mark preferentially splits the widest gap; this is not a realistic distribution of click-detector errors. The result is a candidate for a separately planned test on independent recordings with verified extra marks.
+
+## Review correction and mechanism decomposition · 2026-12-28
+
+The maintainer's [requested changes](https://github.com/DenisSergeevitch/whales2human/pull/4019#pullrequestreview-6523460130) and [independent review](https://github.com/DenisSergeevitch/whales2human/pull/4019#pullrequestreview-6522314276) were addressed without changing the original plan or any prediction. [Dated clarification and mechanism plan](review-plan.md) records the exact original shuffle seed (training template key), both date separators, and even parity dropping the first mark. Wins are now counted from exact integer ticks ((FP+FN) × 2520/n), not floating-point signs: edge identity vs ordered improves on **3/14 dates** (one exact tie on 2015-04-07, 10 losses), not 4/14 as originally recorded. Every other win count, all predictions and the joint verdict are unchanged; bootstrap/LOO differences changed only below 1e-12. For the two-erasure arm the ordered gain versus shuffled is 6.14%, also below the 10% gate. Replayed 280 independent scalar cases and 1,650 aggregate quantities. Yearly equal-date and pooled panels for all arms/models are in result.json. The yearly primary-arm equal-date losses:
+
+| Year (dates / codas) | One: identity | One: ordered | One: shuffled | Two: identity | Two: ordered | Two: shuffled |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014 (3 / 369) | 0.20038 | 0.13404 | 0.16739 | 0.40075 | 0.52822 | 0.55343 |
+| 2015 (7 / 2733) | 0.19514 | 0.14145 | 0.17378 | 0.39029 | 0.48115 | 0.51684 |
+| 2016 (4 / 380) | 0.19322 | 0.13448 | 0.18830 | 0.38644 | 0.48931 | 0.52102 |
+
+The [factorial mechanism audit](mechanism-report.md), planned after the original result and reviewer comments, reproduces both distinct oracle tests: count only (two-erasure loss 0.45806) still loses to identity (0.39143), endpoints only (0.45329) also loses, both together (0.28351) improve. All three clues (count, endpoints, no false observation) give 0.28340, 13/14 dates better, paired gain +0.10804 [+0.06329,+0.14923]; three erasures remain worse on average. The 21 mean training-type profiles capture 82% of the original one-loss gain without receiving the test label. See report for controls, geometry, interactions and independent replay.
+
+[@abarsegov's cross-archive check](https://github.com/DenisSergeevitch/whales2human/pull/4019#issuecomment-8123800423) reversed the one-erasure benefit on Pacific S02 (17,954 annotations, 222 dates: leave alone 0.18355, ordered 0.24573) and found 35.41% intact modifications, over the 10% limit. Their copy sensitivity preserved S01 signs. This is review evidence, credited and linked, not a new local score. The original S01 decoder's favorable single-erasure result is therefore not transferable as tested.
 
 ## Counterexamples and limits
 

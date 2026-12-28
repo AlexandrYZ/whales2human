@@ -126,8 +126,25 @@ for arm,a in panels.items():
             assert close(mean,a["equal_date"][model][metric])
             assert close(weighted,a["pooled"][model][metric])
             aggregates+=2
+    for model,days in a["day"].items():
+        for d in days:
+            assert abs(days[d]["loss"]*2520*expected[d]-a["day_loss_ticks"][model][d])<1e-6
+            aggregates+=1
+        for year,y in a["year"].items():
+            yd=[d for d in days if d.startswith(year)]
+            assert len(yd)==y["dates"] and sum(expected[d] for d in yd)==y["codas"]
+            for metric in a["equal_date"][model]:
+                eqmean=sum(days[d][metric] for d in yd)/len(yd)
+                pooled=sum(days[d][metric]*expected[d] for d in yd)/y["codas"]
+                assert close(eqmean,y["equal_date"][model][metric])
+                assert close(pooled,y["pooled"][model][metric])
+                aggregates+=2
     for rival,comp in a["comparisons"].items():
-        vals=[a["day"][rival][d]["loss"]-a["day"]["ordered"][d]["loss"] for d in sorted(expected)]
+        ds=sorted(expected)
+        ticks=[a["day_loss_ticks"][rival][d]-a["day_loss_ticks"]["ordered"][d] for d in ds]
+        vals=[v/(2520*expected[d]) for d,v in zip(ds,ticks)]
+        assert (sum(v>0 for v in ticks),sum(v==0 for v in ticks),sum(v<0 for v in ticks))==(comp["positive_dates"],comp["tied_dates"],comp["negative_dates"])
+        aggregates+=3
         mean=sum(vals)/len(vals)
         assert close(mean,comp["difference"])
         if comp["gain"] is not None:assert close(mean/a["equal_date"][rival]["loss"],comp["gain"])
