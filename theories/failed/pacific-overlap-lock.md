@@ -1,4 +1,4 @@
-# Two-whale physical overlap lock (`dt == 0 s` vs `dt == 1 s`) on Pacific timed codas (`[NEW]`, `FAIL` pre-registered / post-hoc simultaneous match note)
+# Two-whale physical overlap lock (`dt == 0 s` vs `dt == 1 s`) on Pacific timed codas (T-4488, `FAIL` pre-registered / post-hoc simultaneous match note)
 
 **Pre-registered verdict: `FAIL` against frozen gates (`ccfa838f60`).** Causal jump from `dt == 0 s` to `dt == 1 s` did not occur (`paired dt1 - dt0 = -0.0143`, 95% CI `[-0.0701, +0.0392]`), and the frozen `<= 10 ms` near-duplicate filter on `dt == 0 s` grazed zero (`+0.0411`, 95% CI `[-0.0028, +0.0892]`).
 
