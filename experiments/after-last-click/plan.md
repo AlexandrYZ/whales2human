@@ -44,3 +44,12 @@ The number of tags, places, sexes and hours, how many calls each tag has, and wh
 - **A listed click is not a heard click.** A station some kilometres away loses the whale sooner, by the direction in which it points
 - **How far the whale has swum** when the warning ends, and whether any warning is heeded
 - Tags are not animals, and the places are where people went to tag. The Mediterranean has eight tags, none of them from the Hellenic Trench as far as the list says
+
+## After the count
+
+*Counted once, on 28 December 2026 at 05:26:06 UTC, from commit `1087aa5682` ([output](score.txt)), and from measured depth at 05:26:21 ([output](depth.txt)). The text above is as it was then.*
+
+- **Grown males: cannot tell,** 70% (51 to 97). **Places with groups of females: 30 minutes do not cover 90%,** 57% (51 to 64)
+- **The short way agrees with measured depth:** 66 against 67% at 30 minutes, 78 against 80% at 60, so it may be used elsewhere
+
+Looks that we had not planned are in [after.py](after.py) ([output](after.txt)): how much the few long silences hold, dives that the table may lack, companions with a tag, and the depth count only while the tag was on the whale (the same).
