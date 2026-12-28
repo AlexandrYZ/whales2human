@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3922 · A Gulf tag recorded a played coda](gulf-playback.md) 65 reported dives, 14 unbracketed runs. Two date codes fit only by extending beyond the listed clicks. No bracketed fit. Look for the dated stimulus and aligned audio, then compare ordinary surfacings.
+
 [T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch.md). The extra 5.96° divides into 2.96° at the opening and 3.00° between the opening and the mean. Resolve the timing with continuous pitch and pressure on unused dives.
 
 [T-3903 · Could one know the pitch from the sensor prefix?](prior-orientation.md) No. Using 52 windows on three dates, six 20° suffix rotations give at least one harmonic reversal in 26. A second implementation matches. Post hoc, at 15° axis uncertainty 558 of 1,304 outcomes admit both signs. Measure mounting orientation before the call and after slips.
