@@ -1,6 +1,6 @@
-# T-NNNN · Does an echo found with one hydrophone come from where a surface echo must?
+# T-4384 · Does an echo found with one hydrophone come from where a surface echo must?
 
-27 December 2026 · @crimeacs with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN)
+27 December 2026 · @crimeacs with Claude Code · [#4384](https://github.com/DenisSergeevitch/whales2human/pull/4384)
 
 **A tool check. Our echo finder listens to one hydrophone. At Blake Escarpment it found an echo in 37 of 390 groups of clicks. Four hydrophones tell where 34 of these echoes came from: 23 are right by a rule fixed before, 9 more fit in elevation only, 2 are no surface echoes. But 32 of the 37 groups lie inside steady clicking, so they are probably pieces of hunting trains and not calls.**
 
