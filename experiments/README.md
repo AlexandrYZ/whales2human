@@ -1667,6 +1667,8 @@ scenario by B line to recover A line and both timestamps.
 
 **T-3898 · Background and unit coverage** · @eugeneasib · [#3898](https://github.com/DenisSergeevitch/whales2human/pull/3898) · 409 supported clips supply 151 A, zero D and 258 F. The stricter residual screen leaves 23, zero and 47. No three-unit fold qualifies. [Report and replay](background-unit/README.md) · [Plan](background-unit/plan.md) · [Output](background-unit/result.txt). Review update. The alternative map contained no D row before audio checks. No D clip was tested. Even outside the format warning no date holds two units.
 
+**T-4499 · Linked control draws** · @eugeneasib with OpenAI Codex · [#4499](https://github.com/DenisSergeevitch/whales2human/pull/4499) · With nine of ten control keys shared, reversing tag order changed an exact synthetic upper tail from 0.01 to 0.10. A symmetric coupling preserved both margins in 630/630 settings. A post-selection example gives no estimate of partial overlap or impact on real tags. [Report and replay](linked-draws/README.md) · [Plan](linked-draws/plan.md).
+
 ## Paired interval
 
 [T-3353 result](../theories/failed/paired-interval.md) · [Frozen plan](paired-interval-plan.md) · [Archive search](paired-interval-archive.md)
@@ -45575,6 +45577,9 @@ python3 pace.py score
 python3 pace.py summer
 python3 after.py
 python3 repeat.py
+python3 returns.py
+python3 returns.py made
+python3 returns_range.py                       # 17% to 52% by the sample that stands for one whale
 python3 elsewhere.py
 python3 figure.py
 python3 recount.py trains.csv.gz dep02_s1 dep02_s3 dep02_s6 dep02_s7 dep02_s9_2 dep03_s1 dep03_s3 dep03_s6 dep03_s7 dep03_s9 dep04_s3 dep04_s6 dep04_s7 dep04_s9
@@ -66341,4 +66346,16 @@ python3 -I experiments/s299r-rc-click-count-vs-depth/check.py --data-dir "$D" --
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.3151`, `p_day = 0.00049`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4086 · Mean listed click rate vs. active clicking duration per >120 s segment in S429C
+
+[Result](../theories/failed/s429c-segment-click-rate-vs-duration.md) · [plan](s429c-segment-click-rate-vs-duration/plan.md) · [scorer](s429c-segment-click-rate-vs-duration/score.py) · [independent stdlib check](s429c-segment-click-rate-vs-duration/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-segment-click-rate-vs-duration/score.py --self-test
+python3 -I experiments/s429c-segment-click-rate-vs-duration/score.py --data-dir "$D" --json-out "$D/t4086.json"
+python3 -I experiments/s429c-segment-click-rate-vs-duration/check.py --data-dir "$D" --score-json "$D/t4086.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0618`, `p = 0.1906`), and `CHECK_PASS max_diff=2.082e-17`.
 
