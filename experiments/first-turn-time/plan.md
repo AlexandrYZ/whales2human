@@ -164,3 +164,43 @@ from H+2. Count the first local mark in [L−30,H+30), if any,
 both with and without the burst. A mark before L with none there
 in the absence of the burst supplies a counterexample for effort.
 No new power or species claim from this constructed signal.
+
+## All codas, post hoc check requested in review
+
+28 December 2026. The first-coda results and an auditor's all-coda
+estimates (4.14 for turns and 2.72 for effort) are known. Check the
+separate [all-coda table](../largest-hidden-effect/after_review.py)
+before revising its interpretation. This is a reproduction on the
+same tags, with no new field prediction.
+
+Reuse the pinned input checks, event rules and strata above. Use
+every listed non-wearer coda whose end is in the parent's valid range.
+In the published comparison each integer second s is classified by
+coda **ends**. For end e, after means floor(e)+1 through floor(e)+30
+and before means ceil(e)−30 through ceil(e)−1, inclusive. Exclude
+seconds on both sides from either exclusive set. The comparison is
+neither, also excluding the 30 seconds after an unlisted signal as
+in after_review. Keep this reference, the only-after set, eligibility,
+labels, denominators by stratum and date interval method unchanged,
+except for recomputing exposure and dropping strata with no time in
+one arm when restricting only-before.
+
+For the main check allow only-before if the score ends by the onset of
+the first non-wearer coda whose end is later than s. Check all overlapping
+codas too. At 10 Hz require s+11 <= onset for the complete direction bin
+at s+10, s+15 <= onset for the ten effort bins and centred means. Do not
+restrict the beginning of the score to 30 seconds before onset in this
+all-coda check. Also report the ten effort bins alone (s+10), and, for
+turns, the less strict convention of comparing the **start** of the
+terminal bin to onset (s+10 < onset). As a boundary check re-anchor the
+30 s look-ahead to onset instead of end, still excluding the published
+after seconds and retaining the published reference. Keep the two
+first-coda effort restrictions separate throughout.
+
+Compare an independent construction of the exposure cells to
+after_review.cells and report the parent's ratio and date limits. Show
+dates and leave-one-date estimates. If the full-support only-before
+lower limit exceeds one for an act, an excess before calls persists.
+If the point estimate also exceeds only-after, describe that ordering
+without claiming a significant difference between the two estimates.
+No independent identification of the sender or of movement onset.
