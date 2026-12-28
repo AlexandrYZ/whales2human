@@ -73,8 +73,9 @@ adds 79 eligible seconds and three marks. All three fall 29.30–29.75 s
 before the first click and more than 30 s before the last. Only one
 had contributed to the original comparison as a control. The other two
 had no matching exposed time on the same tag in the same depth and
-depth-change bins. The reference rule stays fixed, but the matched
-seconds change. The later comparison stays fixed. Both earlier effort
+depth-change bins. For the onset row, each second counted as “before”
+is also removed from the reference before matching. The later comparison
+stays fixed. Both earlier effort
 estimates exceed the later estimate, but only the onset-based lower
 limit clears one when the centred means must fit. For turns the extra
 82 seconds add no marks. This fits heightened activity around codas.
