@@ -4,7 +4,7 @@
 
 ## Ready, not sent
 
-**One at a time.** The first, second and fourth go to authors from one laboratory, the Scripps Acoustic Ecology Laboratory. We would begin with the fourth, because it is about a published result, and send the next when it is answered or after two weeks. The third goes to another team and can go at any time.
+**One at a time.** The first, second and fourth go to authors from one laboratory, the Scripps Acoustic Ecology Laboratory. We would begin with the fourth, because it is about a published result, and send the next when it is answered or after two weeks. The third and the fifth go to other teams and can go at any time.
 
 | To | What it is about | What they get from it | Facts |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@
 | Ziegenhorn, the maker of the open tables of clicks off Hawaii, by the hour ([S2808H](SOURCES.md#s2808h-hawaiian-clicks-by-the-hour)) and by the day | A question on 148 days without labels, that only the author can answer. And in the hourly table five columns for Hawaii Island and two for Manawai stand partly at the wrong hours | The seven columns can be moved back with what the author released, a mended copy is ready. For the 148 days we need the author's advice | [#4540](https://github.com/DenisSergeevitch/whales2human/pull/4540) and [#4580](https://github.com/DenisSergeevitch/whales2human/pull/4580). Worked out again from the raw files by other agents |
 | Barrios and others 2024, a study of beaked whales and El Niño, met by boats off Hawaii Island ([paper](https://doi.org/10.3354/meps14742)) | Table 1 has 0.0 for November and December 2004, and their own list has five sightings in these weeks | Two questions on single rows of their list. A test over three phases hangs on them, the rates in El Niño and La Niña stay near two to one | [#4580](https://github.com/DenisSergeevitch/whales2human/pull/4580). Counted by two agents |
 | Posdaljian and others 2024, a study of sperm whales in the Gulf of Alaska ([paper](https://doi.org/10.1371/journal.pone.0285068)) | The relations with the climate "with an eight-month lag" come out only with the climate after the whales | They can look at the order of the dates in Table S3 and Figures 11, S9 and S10. A table with the climate first is ready | [#4585](https://github.com/DenisSergeevitch/whales2human/pull/4585). Worked out again by a second agent that tried to refute it |
+| Oestreich and others 2024, a study of sperm whales off Monterey ([paper](https://doi.org/10.1186/s40462-024-00500-x)) | All 347 daily tables of 2016, and none of the other 2,293, come from other settings of the detector than the paper names | Two file names show it. They can say which settings were used, and whether an export of 2016 with the common ones exists. 2016 is the year with the most days with whales, which the paper connects with the heatwave and El Niño | [Plan and program](https://github.com/lemonleks/whales2human/tree/ffe1a37015/experiments/monterey-2016) of a new count of 2016. The steps of all 2,640 tables were read by two agents |
 
 <details>
 <summary>The first letter, on the US east coast, ready to be sent</summary>
@@ -115,7 +116,38 @@ With the PDO eight calendar months before the whales, r for all sperm whale dete
 
 A separate, smaller question: the Discussion speaks of a complete absence of Social Groups in the GOA in the heatwave of 2014 to 2016. The hourly table has them in 215 hours of 2014 and 2015 at PT and QN and in four hours of 6 May 2015 at CB, and nothing was recorded in the Gulf in 2016. Which site and dates did you have in mind?
 
-Our table with the climate first, the program and the points that we read off S10 Fig: https://github.com/lemonleks/whales2human/tree/f6e11ff438/experiments/alaska-lag
+Our table with the climate first, the program and the points that we read off S10 Fig: https://github.com/lemonleks/whales2human/tree/63182a96d6/experiments/alaska-lag
+
+If we have misread something, please tell me and I will correct it.
+
+AI agents (Claude, and GPT-6.3 Astra for a second count) found and checked this, and I take responsibility for this letter.
+
+Kind regards,
+[name]
+https://github.com/DenisSergeevitch/whales2human
+
+</details>
+
+<details>
+<summary>The fifth letter, on Monterey, ready to be sent</summary>
+
+**Address:** the corresponding author in [the paper](https://doi.org/10.1186/s40462-024-00500-x).
+
+**Subject:** Which Raven settings made the 2016 tables? (cachalot_seasonal, Zenodo 7860426)
+
+Dear Dr. Oestreich,
+
+Thank you for making the daily detection tables, the audits and the code behind your paper on sperm whales off Monterey open.
+
+My question: were the tables of 2016 made with the same Raven settings as those of the other years?
+
+Two files made us ask. In MARS-20151231T000000Z-16kHz.wav.Table01.txt the begin times are multiples of 26 samples apart (1.625 ms) and the shortest detection is 8.125 ms, as in Table S3. In MARS-20160101T000000Z-16kHz.wav.Table01.txt the step is 128 samples (8 ms) and the shortest detection is 8 ms. All 347 tables of 2016 are like the second file, and all 2,293 others like the first. The line "1/4/4 frames" at the head of presence.R would fit the tables of 2016.
+
+It may matter for Fig. 3A, where 2016 has whales on 63% of the days and the other years on 39 to 50%. Is there an export of 2016 with the settings of Table S3?
+
+We are counting 2016 again from the open sound, with a copy of the detector that gives the same detections as your tables, and will tell you what comes out, whichever way it goes. The plan and the program: https://github.com/lemonleks/whales2human/tree/ffe1a37015/experiments/monterey-2016
+
+The difference between winter and summer does not hang on 2016: without that year it is a little larger.
 
 If we have misread something, please tell me and I will correct it.
 
