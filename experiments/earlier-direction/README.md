@@ -6,7 +6,7 @@ absolute log interval error over a track heard earlier that day. Using the
 first available minute instead cost 0.00054. Neither estimate tells us
 when a whale actually entered.
 
-28 December 2026 · @ormeilu with OpenAI Codex (design, code and second
+28 December 2026 · [#4366](https://github.com/DenisSergeevitch/whales2human/pull/4366) · @ormeilu with OpenAI Codex (design, code and second
 calculation) · exploratory · [Plan](plan.md) · [Every decision](results.txt)
 · [Open question](../../theories/current/adeon-new-track-directional-pace.md)
 · [Movement and hunting](../../theories/current/listener-summary.md).
@@ -95,7 +95,7 @@ again and compares all 169 decisions, donor keys and individual losses
 with that file. It reports 50 and 79 matched scores, 11 and 14 opposing
 groups and both timing gains. The same agent wrote both extensions.
 The first plan commit was `58ffb48451`, the implementation and tie rule
-`fc8f786ae5`. Scored locally before submission. After scoring the
+`fc8f786ae5`. Both calculations ran locally before the draft opened. After scoring the
 checker also printed both timing means and the reversal count. No rule
 changed.
 
