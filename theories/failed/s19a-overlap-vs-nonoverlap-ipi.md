@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-In one-view-per-date `S19A`, do codas in overlapping pairs (`overlap_pair` / `reverse_overlap_pair`) differ systematically in median valid IPI (`[2.0, 9.0] ms`) from non-overlapping pair codas (`ln(median_IPI_overlap / median_IPI_nonoverlap)`)? Across `16` qualifying dates (`1327` items), `P1` is **`0.0237`** (`13/16` positive dates, `p = 0.0020`, 95% CI `[0.0086, 0.0427]`). Guards: `G1` `0.0242` (`U=16`, `p=0.0016`), `G2` `0.0241` (`U=16`, `p=0.0010`), `G3` `-0.0038` (`U=13`, `p=0.7906`), `G4` `0.0241` (`U=16`, `p=0.0041`). Outcome: **`NOT_SUPPORTED`**.
+In one-view-per-date `S19A`, do codas in overlapping pairs (`overlap_pair` / `reverse_overlap_pair`) differ systematically in median valid IPI (`[2.0, 9.0] ms`) from non-overlapping pair codas (`ln(median_IPI_overlap / median_IPI_nonoverlap)`)? Across `12` qualifying dates (`1261` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`0.0214`** (`9/12` positive, `p = 0.0147`, 95% CI `[0.0053, 0.0423]`). Guards: `G1` `0.0222` (`U=12`, `p=0.0120`), `G2` `0.0216` (`U=12`, `p=0.0128`), `G3` `-0.0066` (`U=10`, `p=0.4700`), `G4` `0.0222` (`U=12`, `p=0.0271`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units (dates) | Items | `mean_stat` | `p_val` | Pos dates | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (Paired codas with `>= 1` valid IPI in `[2.0, 9.0] ms` (`>= 3` overlap & `>= 3` non-overlap per date).) | 16 | 1327 | `0.0237` | `0.0020` | `13/16` | `[0.0086, 0.0427]` |
-| **`G1`** (Restricted to `nClicks >= 4`.) | 16 | 1305 | `0.0242` | `0.0016` | `13/16` | `[0.0086, 0.0421]` |
-| **`G2`** (Exclude recording `sw061b00`.) | 16 | 1018 | `0.0241` | `0.0010` | `13/16` | `[0.0092, 0.0422]` |
-| **`G3`** (Restricted to focal tag wearer (`Focal == 1`).) | 13 | 640 | `-0.0038` | `0.7906` | `9/13` | `[-0.0154, 0.0034]` |
-| **`G4`** (Require `>= 4` valid IPIs in `[2.0, 9.0] ms`.) | 16 | 1214 | `0.0241` | `0.0041` | `13/16` | `[0.0084, 0.0430]` |
+| **`P1`** (Paired codas with `>= 1` valid IPI in `[2.0, 9.0] ms` (`>= 3` overlap & `>= 3` non-overlap per date).) | 12 | 1261 | `0.0214` | `0.0147` | `9/12` | `[0.0053, 0.0423]` |
+| **`G1`** (Restricted to `nClicks >= 4`.) | 12 | 1239 | `0.0222` | `0.0120` | `9/12` | `[0.0053, 0.0435]` |
+| **`G2`** (Exclude recording `sw061b00`.) | 12 | 952 | `0.0216` | `0.0128` | `9/12` | `[0.0053, 0.0424]` |
+| **`G3`** (Restricted to focal tag wearer (`Focal == 1`).) | 10 | 616 | `-0.0066` | `0.4700` | `6/10` | `[-0.0207, 0.0022]` |
+| **`G4`** (Require `>= 4` valid IPIs in `[2.0, 9.0] ms`.) | 12 | 1151 | `0.0222` | `0.0271` | `9/12` | `[0.0056, 0.0442]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Overlapping clicks corrupting automated IPI extraction (`T-2524`) or larger/smaller individuals overlapping at different rates.
 - **Next decisive test:** Compare IPI extraction accuracy on overlapping vs. isolated codas using raw DTAG waveforms.
+
+
+
+**Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
 
 ## Reproduction
 
