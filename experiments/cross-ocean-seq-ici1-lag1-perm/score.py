@@ -43,7 +43,7 @@ def pfloat(s: str | None) -> float | None:
 
 
 def extract_icis(r: dict) -> list[float]:
-    return [v for k in range(1, 26) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
+    return [v for k in range(1, 31) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
 
 
 def load_all(data_dir: Path) -> dict[str, list[tuple[str, float, float]]]:
@@ -67,6 +67,8 @@ def load_all(data_dir: Path) -> dict[str, list[tuple[str, float, float]]]:
                     if cn is not None and int(round(cn)) in MED_DUPS:
                         continue
                 dt = (r.get(dcol) or "").strip()
+                if key == "S01":
+                    dt = dt.replace("-", "/")
                 icis = extract_icis(r)
                 if not dt or len(icis) < 2:
                     continue
