@@ -229,6 +229,13 @@ def audit(root, pairs, files):
         print(*key, dict(sorted(counts.items())))
     for band, rows in readable.items():
         rotate(band, rows)
+    # Post-score example, first near donor in the table. No change to eligibility.
+    for kind, controls in plants(clips[1340][1] + clips[1352][1]):
+        if kind in ("full2", "partial2"):
+            for label, pick in zip(("strong", "early"), zip(*controls)):
+                values = [max(abs(corr(pick[j][0], pick[j+2][0], k))
+                              for k in range(-12, 13)) for j in (0, 1)]
+                print("1340 1352", kind, label, "edge correlations", *(f"{x:.4f}" for x in values))
 
 
 if __name__ == "__main__":

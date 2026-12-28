@@ -38,7 +38,9 @@ way. A second search using 50 ms starting at the second crop's nominal
 opening located the same unique offset in all twenty. These two views
 are copies of one recording. [T-2357](answering-alone.md) also screened
 roles, repeated rhythms, shared marks and bouts. These twenty cannot
-be substituted for its 116 pairs.
+be substituted for its 116 pairs. The separate [pause exchange](https://github.com/DenisSergeevitch/whales2human/pull/4315)
+tests a timing explanation. Here the question is what the stereo
+signal can tell us about attribution.
 
 ## What survived the checks
 
@@ -84,6 +86,21 @@ still split 18/18. The check caught only 3, leaving **8/9 near donors
 and 7/9 far donors** falsely split. Requiring both matches left 17/18.
 Without the extra right delay there were zero splits in either version.
 
+**Why a copy gets through.** Label the four direct pulses A B C D.
+The full copy has edges A and D, so the screen compares A with A and
+D with D. Removing both outer reflections leaves B and C. The screen
+now compares A with B and D with C. It never searches the interior
+of the direct train for the matching B and C. The extra delay of
+16.67 µs between reflected channels still exceeds the 4 µs threshold
+at both ends.
+
+For example, we printed the correlations after scoring for the first
+donor pair, 1340/1352. Both complete-copy matches were 1.0000 for
+both picks. Trimming gave 0.7642 and 0.8947 at the strongest peaks,
+0.8192 and 0.8902 at the early peaks. All four fell below the 0.90
+veto. This is a property of the constructed copy. It does not label
+the recorded pair an echo.
+
 These are deliberately adverse examples at the level of isolated cuts.
 The copied train has only two visible marks after trimming. This says
 nothing about how often it would be annotated as a coda, whether such
@@ -120,10 +137,7 @@ The analysis validates hashes and reads no other external input.
 
 ```sh
 python3 -I experiments/join-endpoints/audit.py --list
-python3 -I experiments/join-endpoints/audit.py --list | while read -r url
-do
-  curl -fsSL --retry 2 "$url" -o "$D/${url##*/}" || exit 1
-done
+python3 -I experiments/join-endpoints/audit.py --list | xargs -n 1 curl -fsSL --retry 2 --output-dir "$D" -O
 python3 -I experiments/join-endpoints/audit.py "$D" > "$D/result.txt"
 diff -u experiments/join-endpoints/results.txt "$D/result.txt"
 ```
