@@ -63121,6 +63121,13 @@ Expect `way of the neighbours, beside its own drift and a turn         +0.226 (-
 
 `double-clicks.csv` has a row for each of the 29 forecasts whose slow trains were measured in the sound: `recorder`, `recording` (start in UTC), `half_minute` and `bearing` name the forecast as in `odd-trains.csv`, `double_click` is 1 if the whale or a neighbour is one by the rule of #3654, `earlier_window` also if it is one only with a window that begins 10 ms before the click, not 2. It is written by `later.py cases` of [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654).
 
+[T-3654 · Which side of the forecast has the night caller?](virginia-roles/README.md) Use Python 3.12 with numpy, scipy and duckdb. Save the [two VAC 510 click tables](virginia-roles/README.md#limits-and-replay) in DIRECTORY and run from the root. Expect 1,117 matched prefixes, 12 forecasts with double clicks on both sides (+15.819 saved) and five ordinary targets (−1.012).
+
+```sh
+python3 -I experiments/virginia-roles/audit.py DIRECTORY
+python3 -I experiments/virginia-roles/recount.py DIRECTORY
+```
+
 From the clicks, with a folder of yours outside the checkout as `D`. The first command downloads the tables of [T-2986](../tools/whale-minutes.md), 0.8 GB, and checks them against [inputs.csv](next-way-elsewhere/inputs.csv):
 
 ```sh

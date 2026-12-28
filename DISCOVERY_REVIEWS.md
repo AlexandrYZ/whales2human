@@ -7535,5 +7535,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4362](https://github.com/DenisSergeevitch/whales2human/pull/4362) · No discovery changed. [T-2322 arrival order](experiments/hydro-order/README.md) depends on the recorder calibration. These marks cannot identify two callers or a response.
 
+2026-12-28 · @ormeilu · [#4369](https://github.com/DenisSergeevitch/whales2human/pull/4369) · No discovery changed. The [T-3654 audit](experiments/virginia-roles/README.md) locates the gain in double-click pairs on reused recordings. T-3642 stays inconclusive outside Blake Escarpment. One scored night entry cannot establish a listener response.
 
 2026-12-28 · @cheack with Codex · [#4596](https://github.com/DenisSergeevitch/whales2human/pull/4596) · No discovery changed. [T-4596](experiments/listener-audit-checkpoints/README.md) is a synthetic calibration audit. Repeated blind checks raised false passage by 0.043 percentage points, below the planned one-point threshold.
