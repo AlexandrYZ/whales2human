@@ -25,6 +25,8 @@ Use the [photographic check](dive-order.md) as a sensitivity range around b minu
 
 A single shared correction produces **27 to 30** windows with a click. This minimum exceeds 25 because different corrections lose different windows. A common correction cannot lose all six uncertain cases at once. These are exact sensitivity bounds on the published times, conditional on the specified offset range.
 
+A [separate arithmetic check](../../experiments/missing-copy-clock/README.md#if-recording-boundaries-are-available) recovered 7.0090667 and 17.8844834 seconds of overlap on two published pressure windows with indexed audio fragments on 061b. Those fragments are from another date and cannot fill gaps on this pair.
+
 ## What remains open
 
 [Movement and hunting](listener-summary.md) asks what a listener does next. These checks are retrospective. They do not validate a ten-second response label, establish an attachment independently of motion or separate emitters from echoes. No timing here establishes reception, a causal order or even continuous recording of either channel. Empty intervals remain unknown. The original natural experiment still lacks a comparison group. [T-3737](../failed/listing-motion.md) checked pressure after unmatched marks on five other dates. Here none of the 41 has certified continuous audio, including the 25 with positive click evidence.
