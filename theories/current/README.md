@@ -323,6 +323,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3813 · A random second look](random-list.md) estimates the count of equal neighbors after selective omissions. Looking at whole gaps helps when changes go missing and can hurt for missed repeats.
 
+[T-3978 · Interior-click compactness after the longer gap](interior-click-compactness.md) remains unresolved on one S07 encounter. Set the separately recorded S04 test's coverage gate after checking geometric feasibility from its click sheets and before measuring compactness.
+
 [T-1254 · Relative range on ADEON](adeon-relative-range.md) asks whether differential range change persists across disjoint intervals. Seven groups fall below the eight-group requirement. Independent range or orientation measurements would help resolve source-specific error.
 [T-2862 · Shared starts and incomplete coverage](shared-start-bounds.md) checks the limits of the click catalogue. Synchronized audio on both occupied tags through the descent is needed to tell which whale started.
 
