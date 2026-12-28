@@ -45,10 +45,12 @@ We repeated the published selection and the earlier calculations. [WhaleSonic](h
 | 5 m position and 3 ms peak error | 44 |
 | Up to 25 ms between the first arrival and the recorded peak | 20 |
 | Another 250 ms for a possible earlier cue | 23, all on one date |
-| Free local labels and capped surface returns | 30 |
+| Free local labels and capped surface returns, 2 m and 1 ms | 30 |
 | Must survive every single-buoy omission | 2, both on one date |
 
 [Counts and dates](../../experiments/layered-clock/expected/timing.json). The original prediction required exclusions on at least two dates. There were 23, 14, 6 and 1 on four dates, leaving 21 after deleting the largest contributor. A greedy pass without reusing an input row retained 42 of the 44. None of the 48 explicit examples admitting a response lost that direction. Failure to exclude remains unresolved. A different fitted response cannot be inferred for the three lost exclusions.
+
+The surface row retains the primary 2 m and 1 ms budgets. [T-4242's wider test](../../experiments/buoy-order/assignment-plan.md) used 5 m and 3 ms together with free assignments and reflections, leaving 13 of its original 47. The two counts answer different questions.
 
 In the omission test we drop one buoy at a time **after nomination** and require the same pair to pass every omission. [@abarsegov's comparison](https://github.com/DenisSergeevitch/whales2human/pull/4242#issuecomment-8132263052) also considered one suspect channel per file in the earlier model. [#4285](https://github.com/DenisSergeevitch/whales2human/pull/4285) removed a channel before detection. Our side-channel test keeps the four buoys and examines their other microphones.
 
@@ -63,10 +65,12 @@ That result prompted a [separate comparison](../../experiments/layered-clock/out
 | 24 Dec 2023 | 3/25 | 18/50 | −24.0 |
 | 29 Dec 2023 | 5/14 | 4/8 | −14.3 |
 | 2 Jan 2024 | 0/7 | 22/44 | −50.0 |
-| Other dates, no common group | 0/1 | 2/9 | — |
+| 7 Dec 2023 | — | 0/2 | — |
+| 4 Jan 2024 | — | 2/7 | — |
+| 11 Jan 2024 | 0/1 | — | — |
 | All | 8/47 | 46/111 | −24.4 pooled |
 
-[Full comparison](../../experiments/layered-clock/expected/outside.json). With equal weights on the three shared dates the difference was −29.43 points. Leaving out one day gave −37.0 to −19.14. Without repeated rows it was −28.92. The prediction of no complete shifted pair also failed, once at +137 ms in the other group. Neither shifted pulse had a matching four-receiver row in the original marked table within 1.5 ms. The marked table does not document every sound.
+[Full comparison](../../experiments/layered-clock/expected/outside.json). With equal weights on the three shared dates the difference was −29.43 points. Leaving out one day gave −37.0 to −19.14. Without repeated rows it was −28.92. The prediction of no complete shifted pair also failed, once at +137 ms in the other group. Neither shifted pulse had a matching four-receiver row in the original marked table within 1.5 ms. The marked table does not document every sound. The three dates with both groups give only a descriptive comparison. We cannot treat individual clicks as independent trials.
 
 [After seeing the deficit](../../experiments/layered-clock/selection-plan.md) we compared conditions within five shared recording segments. The equal-day difference was −31.78 points. After also splitting by strength on the original top channel it was −19.29, with almost no difference on two dates. Among 21 disjoint pairs matched by segment, time and gap, the other group alone passed nine times and the excluded group alone twice. Both passed once and neither passed nine times. No local unordered pair of track identifiers appeared in both groups within a segment. We cannot separate an effect of the selection from differences between sources or their visibility. Three days cannot establish a population rate.
 
@@ -74,7 +78,17 @@ That result prompted a [separate comparison](../../experiments/layered-clock/out
 
 [The local angle test](../../experiments/layered-clock/direction-plan.md) uses delays on the tetrahedron to compare the directions of the two waves. It does not need an absolute compass reading. It does need known inter-sensor spacing, a reliable local wavefront and limited rotation between marks. These are assumptions. On the 47, 31 had at least one usable local comparison. Four contradicted every screened **direct** fit. Allowing alternative lag peaks and refraction still produced a contradiction on three dates, including one fully detected case. An assignment, path or sensor assumption may be wrong. Among 48 controls with a fitted possible reply, 42 had a usable comparison and none contradicted the model. Our prediction of at least one such contradiction failed.
 
-For the five locally compatible cases the baseline timing test still rejects both directions at 15 ms even allowing 20 m of ear offset and 20 m/s movement. The largest whole-millisecond margins certified by this procedure were 51, 208, 209, 507 and 531 ms. These bounds concern how late each pulse could reach the other source. We did not measure reaction times. The five belong to five track groups but only two dates. [Simultaneous stresses](../../experiments/layered-clock/expected/intersection.json) matter. Two passed with 5 m position, 3 ms picking, 25 ms late path, body offset and the 15 ms window together. A different two passed the more demanding three-side-pair acoustic gate. No case survived the joint stress and loss of any single buoy.
+For the five locally compatible cases the baseline timing test still rejects both directions at 15 ms even allowing 20 m of ear offset and 20 m/s movement. The largest whole-millisecond margins certified by this procedure were 51, 208, 209, 507 and 531 ms. These bounds concern how late each pulse could reach the other source. We did not measure reaction times. The five belong to five track groups on two dates. The timing decision survived replacing the upper microphone's mark times by the median side-channel peak time on all five. Allowing a missed first arrival of up to 25 ms left three. Requiring the timing result to survive any one missing buoy left one. [Simultaneous stresses](../../experiments/layered-clock/expected/intersection.json) matter. Two passed with 5 m position, 3 ms picking, 25 ms late path, body offset and the 15 ms window together. A different two passed the more demanding three-side-pair acoustic gate. No case passed the joint stress for every choice of one omitted buoy.
+
+| Certified margin (ms) | All three side pairs | 25 ms late peak | Every single omission | Combined errors |
+|---:|:---:|:---:|:---:|:---:|
+| 51 | Yes | No | No | No |
+| 208 | Yes | No | No | No |
+| 209 | No | Yes | Yes | Yes |
+| 507 | No | Yes | No | Yes |
+| 531 | No | Yes | No | No |
+
+Each row is one pair. “No” means the particular check did not pass. The margins order the rows and use the primary timing errors with the stated body and motion allowances. A larger margin need not identify a better recording.
 
 ## A moving speaker exposed a failure
 
