@@ -82,3 +82,20 @@ Not that the main result of the paper is wrong: whales were heard more in winter
 We tried [a viewer](look.py) on a day of the proof, 13 July 2018, which has whales by a single row. The row stands among sounds of dolphins, and we could see no clicks of a sperm whale in it. With the settings of 2016 the same half minute has 61 finds in place of 40, and no row. Where finds are dense, six distances in a row can be alike by chance, and 2016 has three to five times as many finds as other years.
 
 So we ask this too, of the tables alone and before we have looked: **how many days would have whales by chance?** [`chance.py`](chance.py) moves every find of a day by a random time of up to half a second to either side, 20 times, and applies the authors' rule each time. The finds stay as dense as they were, and nothing regular is left. We tell the share of days with a row, year by year, for all days and for those without whales as published. It is not part of the rule above, and we tell it whatever comes out. The days on which whales click are denser, so for them the number is too high.
+
+**A second way, 23:19 UTC,** proposed by GPT-6.3 Astra after it had seen the first result. A shift by half a second can put two finds closer together than the detector allows. So `chance.py` also takes every stretch of 30 seconds, leaves its first and last find where they are, and gives those between new places at random, none closer than the detector allows. [`chance.csv`](chance.csv) has both:
+
+| | 2016 | The other years, each |
+| --- | ---: | ---: |
+| Whales as published | 63.4% of the days | 38.6 to 49.9% |
+| A row is left after the shift, all days | 18.1% | 5.8 to 10.2% |
+| A row is left after the mixing, all days | 20.0% | 6.2 to 9.9% |
+| The same on days without whales as published | 3.4% and 7.6% | 0.6 to 2.0% and 1.8 to 3.4% |
+
+None of these is a rate of errors. They say that rows by chance are more frequent in 2016, and that most days with whales are not made by chance.
+
+## Added 28 December, 23:19 UTC: rows that a machine has made
+
+A machine that ticks passes the rule better than any whale, and mixing the finds does not show it. GPT-6.3 Astra found three such days in the tables: finds that keep the beat of one second, of 0.8 seconds and of two seconds for minutes, also across pauses. [`clocks.py`](clocks.py) looks for them on every day, from the tables alone. A whale's pace wanders by some percent from click to click, so its beat is lost after some clicks. A clock keeps it.
+
+We tell for each year on how many days **all** rows keep the beat of a clock, and the shares without these days, as published and with 2016 counted alike. This is not part of the rule above. The search was tried on the days named here, on 26 July 2016, 10 January and 13 July 2018, and on clocks and whales that we laid into days without rows (`python3 clocks.py try`). When this was written it had not been run over all days.

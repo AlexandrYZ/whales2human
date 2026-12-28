@@ -19,7 +19,7 @@ import detector as d
 
 URL = "https://pacific-sound-16khz.s3.us-west-2.amazonaws.com/{0}/{1}/MARS-{0}{1}{2}T000000Z-16kHz.wav"
 PIECE = 3 * 1_000_000  # bytes, whole samples of 24 bits
-STREAMS, AHEAD = 12, 48  # pieces that come at once, and that may wait for a slow one before them
+STREAMS, AHEAD = 18, 45  # pieces that come at once, and that may wait for a slow one before them
 LINE = threading.local()
 
 
@@ -59,8 +59,8 @@ def samples(raw):
 
 
 def pace():
-    """MB a second for one worker. By day no more than 15 for all: somebody lives behind this line"""
-    return (RATE if time.localtime().tm_hour in (23, 0, 1, 2, 3, 4, 5, 6, 7) else min(RATE, 15)) / WORKERS
+    """MB a second for one worker. By day no more than 25 for all: somebody lives behind this line"""
+    return (RATE if time.localtime().tm_hour in (23, 0, 1, 2, 3, 4, 5, 6, 7) else min(RATE, 25)) / WORKERS
 
 
 def one(day):
