@@ -1,0 +1,48 @@
+# After a track first appears, a whale already followed does not turn towards it
+
+**Failed.** On 3,762 pairs from 356 recorder-days and 25 recorders, the resident's bearing closed on the new track by 0.14 degrees less in the minute after the appearance than the resident's own previous minute would predict. The equal-day mean excess is **−0.139 degrees**. Shifted resident bearings were at least this large in almost every draw (one-sided p = 0.998). The day means run from −1.87 to +2.50 degrees, so a 2 degree closing is not excluded by the interval alone. The planned rule fails because the primary statistic is at most zero. Leaving out the busiest day, Blake Escarpment `BLE2018-508` on 10 September 2018, leaves −0.140.
+
+This moves no progress check. The tables were used before, and a listed first appearance is not a proven start of clicking.
+
+28 December 2026 · exploratory · @a-sido with Cursor Auto · [plan](../../experiments/resident-turn-newcomer/plan.md) frozen in `979c54f103` before any resident bearing change of this study was computed · [output](../../experiments/resident-turn-newcomer/output.txt) · [recount](../../experiments/resident-turn-newcomer/recount-output.txt) · [replay](../../experiments/resident-turn-newcomer/README.md). Parents: [T-3944](../current/already-clicking.md), [T-3175](../../discoveries/newcomer-course.md), [T-1760](../current/newcomer.md), [T-2069](start-stop.md). Question guide: [movement and hunting](../current/listener-summary.md).
+
+## Why this question
+
+[T-3944](../current/already-clicking.md) showed that a listed beginning at one recorder is often a whale that had already been clicking, and it did not read any listener course. The turning test it left unrun needed clean beginnings and 910 effective listeners. This study asks a weaker question on the published minute tables: after a track first appears, does a whale already followed turn towards the bearing where that track appeared?
+
+The closest other pages asked different things. [T-3175](../../discoveries/newcomer-course.md) found that the newcomer itself swims the way of the hunters and does not head straight for them. [T-1760](../current/newcomer.md) found no 10 m depth shift of residents after a newcomer. [T-2069](start-stop.md) found that whales do not start together, and that most listed starts are turns towards or away from the recorder. [#3198](https://github.com/DenisSergeevitch/whales2human/pull/3198) found no course change towards a caller after a coda at Blake Escarpment.
+
+The rival is a shared change of course, or a turn already under way. The score therefore subtracts the resident's own closing of the same bearing gap in the previous minute.
+
+## Result
+
+| Step | Count |
+| --- | ---: |
+| Recordings kept, fit at least 70 and day not `other` | 37,608 |
+| New tracks with a usable appearance minute | 7,391 |
+| After the Virginia-tick and uneven screens | 7,053 |
+| Pairs with an earlier resident | 11,887 |
+| After the resident screens | 11,078 |
+| Resident followed, with clicks, in the three minutes | 5,606 |
+| Separation at least 15 degrees | 3,762 |
+| **Scored** | **3,762** |
+
+The independent recount printed the same counts, the same primary statistic, the same shift p and `VERDICT failed`.
+
+| | Equal-day mean |
+| --- | ---: |
+| Towards, minute after minus appearance minute | −0.144 degrees |
+| Placebo, appearance minute minus previous minute | −0.005 degrees |
+| **Excess** | **−0.139 degrees** |
+
+168 of 356 recorder-days have a positive excess. Three Blake Escarpment deployments supply 2,853 of the 3,762 pairs. The largest day, 628 pairs, has mean excess −0.018 degrees.
+
+Two single-pair days sit far from the rest. On `SAV2017-510`, 11 May 2018, the excess is −60.2 degrees. On `HAT2018-381`, 4 October 2018, it is +4.5 degrees. Neither day decides the equal-day mean.
+
+## What this does not show
+
+It does not show that a resident ignores a whale that has just begun to click. A listed appearance can be a whale turning into the beam, and [T-3944](../current/already-clicking.md) found that many such moments are not clean starts. It does not show that the two tracks are two whales, or that either whale heard the other. A recorder bearing is not a compass course. The clean-beginning turning test of T-3944 remains unrun.
+
+## Next
+
+A turn towards a neighbour that begins still needs clean beginnings, with a faint-train screen, and enough followed listeners. Listed appearances on these tables do not supply that test.
