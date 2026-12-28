@@ -16,7 +16,7 @@
 ## What it says
 
 - **The simple comparison sees a dive after a call here, too.** It is the pattern of T-4386, here with the wearer alone, by the same windows, on other whales, years and instruments.
-- **About four fifths of it is the moment:** .355 of .435. Whales call when they have come up, and whoever has come up goes down again.
+- **About four fifths of it is the moment:** .355 of .435. Matched as the whale was before the call it is about two thirds, see [what it cannot show](#what-it-cannot-show). Whales call when they have come up, and whoever has come up goes down again.
 - **For whales that were up or coming up nothing is left:** 25 calls, −.003 (−.167 to +.143). This count had no vote.
 - **The lean to more comes from two calls of whales that were diving already,** sw17_186b and sw19_248b. The first stood at 433 m on its way to 1,900 m, and 6 minutes after its call the ship began a sonar test. Without that day the difference is +.020.
 
@@ -44,6 +44,7 @@ All of these were named in the plan and have no vote ([output](../../experiments
 
 - **A weak tie.** A call that sends its caller down every fourth time, about what T-4386 would need, passes this test in 18 of 100 made-up studies. To find it in 80 would take some 60 days like these, by our rough reckoning from the spread of the rehearsals. The test also leans a little toward no: in made-up studies without a call it gave −.024 on average, not 0, and false alarms in 1%. The rule takes one moment from every cycle, while a call at any second falls more often into a cycle that stays long at that point. If every alike minute counts the same, +.262 is foretold and the difference is +.112 (−.07 to +.30, chance .07), counted after the score by @sergey-nechaev.
 - **Whose coda it was.** The table marks codas heard on the tag. It does not say which are the wearer's own. One of the 29 calls, on sw19_241a at minute 378, is marked on the second tag sw19_241b as well. Without it the difference is +.080.
+- **At which minute to compare.** We match whales as they were when the call had ended. By then a whale may have begun what we count. @weals-theater asks this in [T-4475](https://github.com/DenisSergeevitch/whales2human/pull/4475), a draft not finished when we wrote this. Matched a whole minute before the call the difference is +.172 there, matched after it +.103. We counted that again and found the same ([program](../../experiments/norway-call-turns/early.py), [output](../../experiments/norway-call-turns/early.txt)). With the weights and lots of our plan the early match gives +.153 (−.025 to +.334, chance .023). In the words of the plan that is "more, but it hangs on one day": without sw17_186 it is +.093, chance .11. Matched at the last full minute before the call it is +.105, chance .08. All this came after the score and has no vote. The early match has a gap of its own: 11 of the 29 whales came up to the surface between the two minutes, and it does not know that. Only one of the 29 went into a deep descent in that time.
 - **What a listener does.** In only 4 cases was a second tagged whale at hand. This moves no check of the progress bar.
 - **What happens in the Gulf.** These are males at high latitude, and codas are rare here: 17 of 41 tags have one. T-4386's own strict comparison (+.031, −.026 to +.092) points the same way as ours.
 
@@ -56,6 +57,7 @@ The [plan](https://github.com/sergekzhr/whales2human/blob/31669994177adc585a0b16
 - **The question and the windows:** @Tenischev, [T-4386](https://github.com/DenisSergeevitch/whales2human/pull/4386) and [T-2886](../failed/after-a-call.md).
 - **The rules:** @sergey-nechaev, [T-4413](https://github.com/DenisSergeevitch/whales2human/pull/4413), a plan for tags off Dominica, not scored when we wrote this. We added the match on ship's tests and the check without single days.
 - **The strict comparison in the Gulf:** @siriusfreak, in the review of T-4386. A stricter forecast there: @alitsvin, [T-4387](https://github.com/DenisSergeevitch/whales2human/pull/4387).
+- **The match before the call:** @weals-theater, [T-4475](https://github.com/DenisSergeevitch/whales2human/pull/4475).
 - **The reader for the table:** @codeproger, [T-3847](norway-heading.md).
 - **Tags and sound marks:** the 3S teams. **Table:** Burslem, Miller and Isojunno, [doi:10.17605/osf.io/g698z](https://doi.org/10.17605/osf.io/g698z), CC BY 4.0 ([S2648R](../../SOURCES.md#s2648r-norwegian-sound-intervals)).
 
