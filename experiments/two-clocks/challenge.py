@@ -102,6 +102,7 @@ def catalog(folder, stamps):
         ":memory:",
         config={
             "threads": 1,
+            "memory_limit": "120MB",
             "autoload_known_extensions": False,
             "autoinstall_known_extensions": False,
         },

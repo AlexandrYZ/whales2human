@@ -23,7 +23,7 @@ def digest(p):
 
 
 def metadata(root, fetch):
-    from frame import PINS, RECS
+    from raw import PINS, RECS
 
     sources = {
         "days-old.csv": (
@@ -119,13 +119,7 @@ def main(data, out, fetch):
     data.mkdir(parents=True, exist_ok=True)
     out.mkdir()
     metadata(data, fetch)
-    from other import slots
     from raw import verified
-
-    roster = slots(data)
-    with (out / "slots.json").open("x") as f:
-        json.dump(roster, f, allow_nan=False)
-    verified(data, fetch, roster)
 
     def run(name, *args):
         cmd = [sys.executable, "-IB", str(HERE / (name + ".py")), *map(str, args)]
@@ -133,6 +127,9 @@ def main(data, out, fetch):
         with (out / (name + ".log")).open("x") as log:
             subprocess.run(cmd, cwd=out, check=True, stdout=log)
 
+    run("other", data, out / "slots.json")
+    roster = json.loads((out / "slots.json").read_text())
+    verified(data, fetch, roster)
     raw = out / "corrected.json"
     run("measure", data, raw)
     run("score", raw, out / "run2")
@@ -172,7 +169,13 @@ def main(data, out, fetch):
     if json.loads(report) != json.loads((HERE / "expected.json").read_text()):
         raise ValueError("Outcomes differ. Inspect diagnostic logs before interpreting them.")
     fixed()
-    print("Summary matched.")
+    from quick import regenerate
+
+    regenerate(out)
+    for actual, expected in [("angles.csv", "angles.csv"), ("decisions.csv", "exclusions.csv")]:
+        if (out / actual).read_bytes() != (HERE / expected).read_bytes():
+            raise ValueError(expected + " drift")
+    print("Summary, angle and decision tables matched.")
 
 
 if __name__ == "__main__":

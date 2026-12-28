@@ -13,13 +13,12 @@ import numpy as np
 from scipy import signal
 import soundfile as sf
 
-from raw import HERE, PANEL, selected, table, verified
+from raw import HERE, PANEL, RECS, selected, table, verified
 
 RATE = 16000
 PAIRS = list(itertools.combinations(range(4), 2))
 TAPS = np.arange(-144, 145) / 16
 FILTER = signal.butter(4, [2500, 7200], btype="bandpass", fs=RATE, output="sos")
-RECS = {384: "BLE2018-384", 705: "BLE2019-705"}
 
 
 def samples():

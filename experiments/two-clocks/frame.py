@@ -14,15 +14,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np
 
 from measure import RECS, RATE
-from raw import HERE, table
+from raw import HERE, PINS, table
 
 MINUTE = RATE * 60
 GUIDE = HERE.parent / "whale-minutes"
 TABLE = HERE.parent / "two-track-minutes/audit/windows.csv"
-PINS = {
-    384: "25e5e0070b5186a761e2e917a7b77800d824b531a34e4dfaf346671e39d05fd4",
-    705: "52991c7b17f5306b5c2b410b2bf3e795e2d6cd0e6f0ef7e3a60a7ad6afec94e8",
-}
 META = {r["recorder"]: r for r in table(GUIDE / "recorders.csv")}
 MOVES = table(GUIDE / "moved.csv")
 
@@ -99,6 +95,7 @@ def blocks(folder, device, stamps):
         ":memory:",
         config={
             "threads": 1,
+            "memory_limit": "120MB",
             "autoload_known_extensions": False,
             "autoinstall_known_extensions": False,
         },

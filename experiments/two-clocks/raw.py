@@ -13,6 +13,13 @@ PANEL = HERE.parent / "ble-missing-middle"
 ROOT = "https://storage.googleapis.com/noaa-passive-bioacoustic/adeon/audio/ble"
 
 
+RECS = {384: "BLE2018-384", 705: "BLE2019-705"}
+PINS = {
+    384: "25e5e0070b5186a761e2e917a7b77800d824b531a34e4dfaf346671e39d05fd4",
+    705: "52991c7b17f5306b5c2b410b2bf3e795e2d6cd0e6f0ef7e3a60a7ad6afec94e8",
+}
+
+
 def table(path):
     with path.open() as f:
         return list(csv.DictReader(f))
