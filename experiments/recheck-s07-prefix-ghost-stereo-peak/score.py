@@ -227,7 +227,7 @@ def gate(values, low, high):
     return [int(value) for value in values if low <= value <= high]
 
 
-def injection(mark, context):
+def injection(mark, context, lead=90):
     groups, records, uncertain, bad = context
     background, reason = read_window(mark, -3600, -WIDTH, WIDTH, uncertain, bad)
     if reason:
@@ -244,13 +244,15 @@ def injection(mark, context):
     base = rms(donor[:720])
     if base <= 0 or rms(donor[peak]) < 10 * base:
         return None, "donor_level"
-    waveform = donor[peak - 90:peak + 90].copy()
+    waveform = donor[peak - lead:peak + 90].copy()
     rise = (1 - np.cos(np.pi * np.arange(12) / 11)) / 2
-    waveform[:12] *= rise[:, None]
+    rise_length = min(12, lead + 1)
+    fade_in = (1 - np.cos(np.pi * np.arange(rise_length) / (rise_length - 1))) / 2
+    waveform[:rise_length] *= fade_in[:, None]
     waveform[-12:] *= rise[::-1, None]
-    echo = np.zeros((276, 2))
+    echo = np.zeros((len(waveform) + 96, 2))
     for delay, gain in ((0, 1), (36, 0.5), (96, 0.25)):
-        echo[delay:delay + 180] += waveform * gain
+        echo[delay:delay + len(waveform)] += waveform * gain
     raw_base = background[720:1440]
     gain_reference = rms(raw_base - np.mean(raw_base, axis=0))
     thresholds = floors(background)
@@ -341,7 +343,7 @@ def summarize(rows, kind):
     } for mode in modes}
 
 
-def run(crops):
+def run(crops, review_gate=False):
     positions, uncertain, bad, links = align(crops)
     clusters = marks_for(crops, positions)
     groups, records, root_recs = defaultdict(list), defaultdict(list), defaultdict(set)
@@ -361,7 +363,7 @@ def run(crops):
             if eligible is None:
                 excluded.append(["injected", locator(mark), reason])
                 continue
-            injected.append([locator(mark), eligible])
+            injected.append([locator(mark), eligible, mark])
             break
         for shift in native:
             for mark in cluster:
@@ -375,12 +377,19 @@ def run(crops):
     # Select the first eligible site by annotation order in each exact-overlap component.
     chosen_roots = set()
     selected = []
-    for loc, eligible in sorted(injected, key=lambda case: case[0][1:3]):
+    review_rows, review_excluded = [], []
+    for loc, eligible, mark in sorted(injected, key=lambda case: case[0][1:3]):
         if loc[3] in chosen_roots:
             excluded.append(["injected", loc, "component_already_selected"])
             continue
         chosen_roots.add(loc[3])
         selected.append([loc, measure_injection(*eligible)])
+        if review_gate:
+            near_peak, reason = injection(mark, context, lead=2)
+            if reason is None:
+                review_rows.append([loc, measure_injection(*near_peak)])
+            else:
+                review_excluded.append([loc, reason])
     rec_cases = defaultdict(list)
     for loc, case in selected:
         rec_cases[loc[-1]].append((loc, case))
@@ -425,6 +434,15 @@ def run(crops):
                      for panel in ["injected", *native]},
         "verdict": verdict,
     }
+    if review_gate:
+        kept = [case for loc, case in review_rows if loc[-1] in supported]
+        aggregate["post_hoc_gate"] = {
+            "lead_to_donor_peak_frames": 2,
+            "original_sites": len(primary),
+            "retained_sites": len(kept),
+            "excluded": dict(Counter(reason for loc, reason in review_excluded if loc[-1] in supported)),
+            "by_filter": summarize(kept, "injected"),
+        }
     return dict(aggregate=aggregate, links=links, injected=selected, native=native, excluded=excluded)
 
 
@@ -434,11 +452,13 @@ def main():
     parser.add_argument("s19a", type=Path)
     parser.add_argument("ledger", nargs="?", type=Path)
     parser.add_argument("--cases", type=Path)
+    parser.add_argument("--review-gate", action="store_true",
+                        help="rerun known-support additions with a shorter imposed onset-to-peak lead")
     args = parser.parse_args()
     if args.ledger is not None and args.cases is not None:
         parser.error("Specify the private case ledger once")
     ledger_path = args.cases or args.ledger
-    result = run(load(args.s07, args.s19a))
+    result = run(load(args.s07, args.s19a), args.review_gate)
     if ledger_path is not None:
         ledger_path.write_text(json.dumps(result, ensure_ascii=False, allow_nan=False) + "\n",
                                encoding="utf-8")

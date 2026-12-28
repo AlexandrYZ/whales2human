@@ -22,9 +22,22 @@ Both filters satisfy the 80% recovery requirement at 30 dB. Every early detectio
 
 The 219 verified WAVs yielded 218 mapped crops, 71 exact overlap links, 148 mapped components and no inconsistent or unresolved links. The 1,310 reconstructed marks collapsed to 1,295 locations. Injection screening recorded 296 background proximity failures, 34 donor proximity failures, 16 partial-coda views, 12 donor rail failures and one weak donor. Another 798 eligible locations shared a component whose first eligible location in annotation order was selected. These are view-level exclusions where a duplicate could be tried. Of 147 selected sites on nine chunks, 139 on six chunks cleared the five-site REC floor. Their counts were 36, 27, 14, 18, 21 and 23. Removing the largest chunk leaves 103 cases with no created crossing. Every deletion-based equal-REC estimate is zero. These chunks all come from one date.
 
+### Post hoc peak-to-gate check
+
+In the original addition, the cut starts 90 frames before the selected donor peak, placing the peak 96 frames after the early gate closes. That gap can attenuate backward ringing before it reaches the gate. To test a shorter gap, we reused the same sites, thresholds, peak levels, echo delays and onset-relative gate. We cut the donor beginning two frames before its selected peak, ramped the first three frames from zero to full amplitude, and kept the original end and end taper. The selected peak then falls eight frames after the gate closes. All 139 original sites remained eligible. Every addition still has a known zero-support prefix through the gate. [Review by @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3958#issuecomment-8123273695).
+
+| Shortened addition | New crossings, forward/backward | Recovery, forward/backward | New crossings, forward only | Recovery, forward only |
+| --- | ---: | ---: | ---: | ---: |
+| Direct, 20 dB | 6/139 | 127/139 | 0/139 | 128/139 |
+| Direct, 30 dB | 38/139 | 110/139 | 0/139 | 137/139 |
+| Delayed copies, 20 dB | 6/139 | 132/139 | 0/139 | 131/139 |
+| Delayed copies, 30 dB | 33/139 | 127/139 | 0/139 | 138/139 |
+
+Both methods still had four early crossings on untouched backgrounds, and none were suppressed. The closer, shortened additions show that the filter can create pre-onset crossings on these backgrounds. Shortening the ramp and removing the earlier donor samples also changes the waveform. This diagnostic establishes sensitivity to a different known-onset input, without isolating the number of frames as the sole cause of the change. The direct 30 dB arm recovered 79.1% with forward/backward filtering, below the registered 80% floor. The registered long-lead result applies to its tested pulse and gate. Natural calls still lack labeled onsets.
+
 ## Source-recording comparison
 
-A detector decision is available by the deadline set 30 frames before the reconstructed mark. The tested gate is entirely earlier than the deadline. Replacing its future with a constant extension changes which crossings are reported before the deadline. “Full only” and “extension only” count decisions made in only one input.
+A detector decision is available by the deadline set 30 frames before the reconstructed mark. The tested gate ends 36 frames before the mark. Replacing its future with a constant extension changes which crossings are reported before the deadline. “Full only” and “extension only” count decisions made in only one input.
 
 | Reference shift | Locations | Forward/backward full only | Forward/backward extension only | Forward-only changes |
 | --- | ---: | ---: | ---: | ---: |
@@ -42,6 +55,8 @@ Use Python 3.11+, NumPy and SciPy. Tested with Python 3.11.9, NumPy 1.26.4 and S
 python -I -X utf8 experiments/recheck-s07-prefix-ghost-stereo-peak/score.py "$S07" "$S19A" --cases "$PRIVATE_CASES"
 python -I -X utf8 experiments/recheck-s07-prefix-ghost-stereo-peak/check.py "$S07" "$S19A" --cases "$PRIVATE_CASES"
 ```
+
+Add `--review-gate` to the scorer command for the post hoc shorter-cut results. Use a different output path if saving that run's optional private ledger.
 
 The checker independently rebuilds the rational-clock annotations, exact overlap offsets, candidate roster, filter padding and trailing threshold calculations from source files. It compares every gate event frame, the 139-site primary result, the REC deletions and all native shifts. Analysis was performed locally after plan registration and before a public draft. The original prediction and thresholds were preserved. The only setup correction was reading the pinned manifest from the local Git object when it is omitted by sparse checkout, before scores were computed.
 
