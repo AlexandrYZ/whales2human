@@ -24,6 +24,8 @@ A mark is one class in one hour. Of 24 columns 15 have marks at exactly the hour
 
 **The sound agrees with the labels** ([clicks.py](clicks.py), [clicks.txt](clicks.txt)). The files of the labels give the time of every click. We drew ten moved hours of each class at random, among those with sound at both times in [NOAA's archive](https://doi.org/10.25921/69ge-bc95), and took the densest ten seconds of each. Of 3,183 clicks that both pieces of sound cover, 77% have a sharp sound at the time of the label and 6% at the time of the table, by class 68 to 90% against 5 to 8%. In 49 of the 50 hours there are more at the time of the label. This tests the clock and not which animal clicked.
 
+**The author's own daily counts agree** ([daily.txt](daily.txt)). The data of [the later study on climate](https://doi.org/10.1038/s43247-023-01088-7), released in October 2023, have the same classes by day ([Dryad 10.5061/dryad.3n5tb2rq4](https://doi.org/10.5061/dryad.3n5tb2rq4)). On 976 days and classes the released and the mended hours differ in heard or not heard. The daily counts agree with the mended ones on 966 of them. So the slip seems to be in the released hourly file alone.
+
 **The sun agrees too.** [T-2808](../../theories/current/table-clocks.md) by @NikitaZhidkov read the clock of this table from the classes that click at night. It found 9.80 hours behind universal time and called it Hawaiian time, 10 hours behind. Two of its columns had slipped. Mended, its program says 9.97 ([sun.txt](sun.txt)).
 
 **What the slip does** ([picture](before-after.svg), [effect.txt](effect.txt)):
@@ -60,7 +62,7 @@ In the [list](silences.csv) "documented" means that the author, the archive or a
 
 ## Three recorders with few labels
 
-[shares.txt](shares.txt) has the share of hours with each class for each recorder, from the mended table. Hawaii 25 (May to July 2017) has some class in 3.5% of its hours, the others of the place in 22 to 59%. Manawai 11 and 12 (August 2017 to June 2019) have 5.9 and 8.0%, the others 23 to 39%. It is so for all common classes at once: stenellids are in 2% of the hours of Hawaii 25 and in 15 to 51% elsewhere. One place does not lose all its species at once between two deployments, so we think of the recorder or the search and not of the animals. Table S1.1 of the paper does not have these three, nor Hawaii 2, 3, 13, 14 and 15, and does not say why.
+[shares.txt](shares.txt) has the share of hours with each class for each recorder, from the mended table. Hawaii 25 (May to July 2017) has some class in 3.5% of its hours, the others of the place in 22 to 59%. Manawai 11 and 12 (August 2017 to June 2019) have 5.9 and 8.0%, the others 23 to 39%. It is so for all common classes at once: stenellids are in 2% of the hours of Hawaii 25 and in 15 to 51% elsewhere. One place does not lose all its species at once between two deployments, so we think of the recorder or the search and not of the animals. Table S1.1 of the paper does not have these three, nor Hawaii 2, 3, 13, 14 and 15. For Hawaii 25 the [schedule of 2022](https://doi.org/10.1371/journal.pone.0266424.s001) notes an irregular duty cycle, through a "system malfunction". The author's [dissertation](https://www.cetus.ucsd.edu/docs/dissertations/ZiegenhornPhD2022.pdf#page=148) says that part of the Manawai series was left out "due to low detections, which were presumed to be due to equipment errors". It names no recorder. Manawai 11 and 12 are the two that are missing afterwards.
 
 ## Hours that stand twice
 
@@ -83,6 +85,8 @@ python3 labels.py get LABELS             # makes the folder LABELS with the time
 python3 columns.py check LABELS TABLES
 python3 columns.py mended LABELS TABLES  # writes hawaii-hours.csv.gz
 python3 columns.py effect LABELS TABLES
+python3 columns.py daily DAILY
+python3 noaa.py
 python3 columns.py copy LABELS TABLES COPY
 python3 sun.py TABLES COPY
 python3 clicks.py LABELS TABLES

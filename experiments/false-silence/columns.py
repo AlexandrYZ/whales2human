@@ -4,6 +4,8 @@
   python3 columns.py mended LABELS TABLES      writes hawaii-hours.csv.gz: the whole table with the counts of the seven columns at their right hours, and where there are no labels or few
   python3 columns.py copy LABELS TABLES OUT    writes the three files of the table as they are, but for these columns. No row is left out
   python3 columns.py effect LABELS TABLES      what the slip does to the night, the months and the years off Hawaii Island
+  python3 columns.py daily DAILY               whom do the author's daily counts of 2023 agree with, the released hours or the mended? DAILY is the folder with Hawaii_counts_finalData.csv and
+                                               Manawai_counts_finalData.csv (doi 10.5061/dryad.3n5tb2rq4)
 
 LABELS is the folder that `python3 labels.py get LABELS` fills, TABLES that of the three files of the table.
 The slip: the columns look as if joined deployment by deployment in the order of the file names, and a deployment without a file for a kind passed over. All that came after it moved up by its hours."""
@@ -12,9 +14,10 @@ import pathlib
 import sys
 import numpy as np
 import pandas as pd
-from hawaii import DEPLOYMENTS, FEW, KINDS, MENDED, rows, silent, table
+from hawaii import DEPLOYMENTS, FEW, HERE, KINDS, MENDED, rows, silent, table
 from labels import LETTERS, files, starts
 
+SLIPPED = ["Pc", "Sb", "Tt_Pe", "Zc", "Ko"]  # at Hawaii all five, at Manawai Pc and Ko
 CLASS = {"Pc": "3", "Sb": "4", "Gm": "5_6", "Tt_Pe": "9", "Md": "1", "Zc": "2", "St": "7_8", "Ko": "10"}
 PAPER = {  # hours with the kind that went into the models of the paper of 2023, its Table 3
     "Hawaii": dict(Pc="141", Sb="1036", Gm="3843", Tt_Pe="678", Md="1836", Zc="234", St="17509", Ko="1612"),
@@ -64,18 +67,39 @@ def slipped(folder, tables):
 
 
 def mended(folder, tables):
-    out = []
+    out = {}
     for site in LETTERS:
         d = table(tables, site)
         d.insert(0, "site", site)
         d["effort"] = np.select([silent(d, site), d.deployment.isin(FEW.get(site, []))], ["no labels", "few labels"], "ok")
-        out.append(d.rename(columns={"t": "utc"} | {f"{k}_counts": k for k in KINDS}))
+        out[site] = d.rename(columns={"t": "utc"} | {f"{k}_counts": k for k in KINDS}).assign(**{f"{k}_as_released": d[f"{k}_counts"] for k in SLIPPED})
     for site, kind, t, r, v, labels, back, _ in slipped(folder, tables):
-        d = out[list(LETTERS).index(site)]
-        d[f"{kind}_as_released"], d[kind] = v, back
-    a = pd.concat(out)[["site", "deployment", "utc", "effort", *KINDS, *(f"{k}_as_released" for k in KINDS if any(f"{k}_as_released" in d for d in out))]]
+        out[site][kind] = back
+    a = pd.concat(out.values()).assign(noaa="not rated")
+    for (site, n), g in pd.read_csv(HERE / "noaa.csv", parse_dates=["utc_from"]).groupby(["site", "deployment"]):
+        x = (a.site == site) & (a.deployment == n)
+        a.loc[x, "noaa"] = g.noaa.to_numpy()[np.maximum(np.searchsorted(g.utc_from, a.utc[x], side="right") - 1, 0)]
+    a = a[["site", "deployment", "utc", "effort", "noaa", *KINDS, *(f"{k}_as_released" for k in SLIPPED)]]
+    assert not a.isna().any(axis=None)
     a.to_csv(MENDED, index=False, date_format="%Y-%m-%d %H:%M", float_format="%g", compression={"method": "gzip", "mtime": 0})
-    print(len(a), "rows.", a.groupby(["site", "effort"]).size().to_dict())
+    print(len(a), "rows.", a.groupby(["site", "effort"]).size().to_dict(), a.noaa.value_counts().to_dict())
+
+
+def daily(folder):
+    """on the days and classes on which the two versions of the hours differ in heard or not heard"""
+    hours = pd.read_csv(MENDED, parse_dates=["utc"])
+    hours["day"] = (hours.utc - pd.Timedelta("10h")).dt.normalize()
+    for site in ("Hawaii", "Manawai"):
+        d = pd.read_csv(pathlib.Path(folder) / f"{site}_counts_finalData.csv")
+        d["day"], d["deployment"] = pd.Timestamp("1970-01-01") + pd.to_timedelta(d.day - 719529, unit="D"), d.dep.str.extract(r"(\d+)")[0].astype(int)
+        heard = (hours[hours.site == site].groupby(["deployment", "day"])[[*SLIPPED, *(f"{k}_as_released" for k in SLIPPED)]].max() > 0).reset_index()
+        d = d.merge(heard, on=["deployment", "day"], how="left", validate="1:1")
+        x = pd.concat([pd.DataFrame({"author": d[f"class{CLASS[k]}"] > 0, "mended": d[k], "released": d[f"{k}_as_released"]}) for k in SLIPPED])
+        assert not x.isna().any(axis=None)
+        x = x[x.mended != x.released]
+        print(
+            f"{site}: {len(d)} days. The versions differ on {len(x)} days and classes. The author's daily counts agree with the mended on {(x.author == x.mended).sum()}, with the released on {(x.author == x.released).sum()}"
+        )
 
 
 def copy(folder, tables, out):
@@ -107,4 +131,4 @@ def effect(folder, tables):
 
 
 if __name__ == "__main__":
-    {"check": check, "mended": mended, "copy": copy, "effect": effect}[sys.argv[1]](*sys.argv[2:])
+    {"check": check, "mended": mended, "copy": copy, "effect": effect, "daily": daily}[sys.argv[1]](*sys.argv[2:])
