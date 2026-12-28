@@ -51098,6 +51098,10 @@ python3 figure.py                                                   # places.svg
 
 [Page](../theories/current/louder-sea.md). `python3 louder-sea/check.py` counts every number of its tables from [all.csv](louder-sea/all.csv), [minutes.csv](louder-sea/minutes.csv) and [singles.csv](louder-sea/singles.csv), without the internet (numpy, a second, [output](louder-sea/check.txt)). [fade.py](louder-sea/fade.py) makes fainter copies of anybody's recordings (numpy, soundfile), `python3 louder-sea/fade.py check` tries it on made-up sound.
 
+## T-4066 807 buzz-like rows of clicks, each to be heard
+
+[Page](../tools/whale-buzzes.md). Tables [buzzes.csv](whale-buzzes/buzzes.csv) and [readers.csv](whale-buzzes/readers.csv), [words for the readers](whale-buzzes/look.txt), [checksums of the recordings](whale-buzzes/recordings.csv). `python3 whale-buzzes/check.py` counts the table, the readers and the two neighbours again, without the internet (Python 3 alone, 7 s, [output](whale-buzzes/check.txt)). `python3 whale-buzzes/hunt.py NAME` fetches one recording and writes its sound and picture into `heard/` (numpy, soundfile, matplotlib).
+
 ## T-3356 Bearings of whales and the tide at the entrance to the Gulf of Maine
 
 [Plan](tide-north/plan.md) · [program](tide-north/tide_north.py) · recorded [made-up causes](tide-north/plant.txt), [north from ships](tide-north/north.txt), [score](tide-north/score.txt), [first outputs, with the wrong axes](tide-north/first-outputs.txt), [north of the third recorder](tide-north/north-2022.txt), [all three](tide-north/all-three.txt), [after the score](tide-north/after.txt), [other recorders](tide-north/elsewhere.txt) · [result](../discoveries/whales-with-the-tide.md).

@@ -8,6 +8,8 @@
 
 This page adds a tool and corrects some directions. It says nothing new about whales.
 
+**Buzz-like rows of clicks in the same sound,** with the number that the whale has here: [T-4066](whale-buzzes.md).
+
 ## Use it
 
 ```python

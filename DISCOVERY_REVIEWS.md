@@ -7511,3 +7511,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-28 · @ormeilu · [#4353](https://github.com/DenisSergeevitch/whales2human/pull/4353) · No discovery changed. [T-4353](experiments/blake-crossings/README.md) finds two changes in forecast gain at one apparent crossing. Neither has independent source verification, and the echo exclusions depend on position error. No progress check changes.
+2026-12-27 · @lemonleks · [#4066](https://github.com/DenisSergeevitch/whales2human/pull/4066) · No discovery changed and the progress bar is unchanged. A table for others: [807 buzz-like rows of clicks, each to be heard](tools/whale-buzzes.md), flagged by two AI models that judged the same pictures. No result about calls, and no person has checked them by ear.
+
