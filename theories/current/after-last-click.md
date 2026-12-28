@@ -6,6 +6,8 @@
 
 **At sea the ears miss far more than silence explains.** On eight seismic surveys in the Gulf observers saw 92 groups of sperm whales while the airguns worked. The hydrophones of the same ships noticed 25 of them, 27% (16 to 40). Of the 46 groups that came nearer than 1,500 m, the zone of the rule, they noticed 21. Perfect ears would have heard some nine in ten.
 
+> **The numbers of the ships are being counted again** (07:33 UTC): our reader of the reports missed pairs that stand only in the running text. 27% is too low.
+
 **So who listens in the dark needs eyes as well.** A camera that sees in the dark can find whales that hydrophones miss. How many hangs on the camera and the weather. We measured whales, not cameras, and nothing here is a reason to search for a shorter time.
 
 @lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 28 December 2026. Three counts, each by a plan that was public before: [listening](../../experiments/after-last-click/plan-rules.md) ([output](../../experiments/after-last-click/rules.txt)), [listening and looking](../../experiments/after-last-click/plan-cues.md) ([output](../../experiments/after-last-click/cues.txt)), [the ships](../../experiments/after-last-click/plan-ships.md) ([output](../../experiments/after-last-click/ships.txt)).

@@ -153,7 +153,7 @@ def score():
 
 def after(folder):
     """Not planned. The nearest distance to the airguns stands in the list of what was seen. The tables of measures say of each delay or shutdown whether observers, hydrophones or both gave the alarm, in silent hours too"""
-    near, alarm, sums = [], [], {}
+    near, alarm, sums, other = [], [], {}, []
     for name, stem in REPORTS.items():
         t = text(next(p for p in (pathlib.Path(folder) / f"{stem}.txt", pathlib.Path(folder) / f"{stem}.pdf") if p.exists()))
         k = lists(t)
@@ -161,6 +161,7 @@ def after(folder):
         for r in p[(p.what == "seen") & p.rest.str.match("sperm whale", case=False)].itertuples():
             m = re.search(r"(?:volume|power|ramp[- ]?up|soft start)\*?\s+(\d[\d,]*)", r.rest, re.I)
             near.append((name, r.ship, r.paired, float(m[1].replace(",", "")) if m else np.nan))
+        other += [(name, r.ship, r.paired) for r in p[(p.what == "seen") & p.rest.str.contains("dolphin|pilot whale|killer whale|melon", case=False)].itertuples()]
         for r in k[k.what.isna()].itertuples():
             m = re.match(r"(Both|Visual|Acoustic)\s+Sperm whale", r.rest, re.I)
             if m:
@@ -176,6 +177,7 @@ def after(folder):
         x = k[(k.m >= low) & (k.m < high)]
         print(f"   {low:.0f} to {high:.0f} m: {x.paired.sum()} of {len(x)} heard")
     show("nearer than 1,500 m, the zone of the rule: seen, and heard", k[k.m < 1500].fillna({"ship": "one"}), "paired")
+    show("for comparison, groups of dolphins and small toothed whales: seen, and heard", pd.DataFrame(other, columns=["report", "ship", "paired"]).fillna({"ship": "one"}), "paired")
     a = pd.DataFrame(alarm, columns=["report", "ship", "who", "airguns"])
     print("Delays and shutdowns for sperm whales, by who noticed them (tables of measures)")
     print(a.groupby(["airguns", "who"]).size().unstack(fill_value=0).to_string())
