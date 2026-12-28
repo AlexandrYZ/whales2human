@@ -16,6 +16,12 @@ a factor of two in the best exponential rate proved here.
 [Sharper decision costs](precise.md) ·
 [Short protocol](../../theories/current/random-reviews.md)
 
+[A lower bound and a simpler counter](price.md) place the best
+worst-case mean between 110.141108 and 127.877 answers for the 5%
+decision on two specified alternatives. At 20.1% conditional error
+the new counter can exceed 5%. A larger threshold of 83 tolerates
+21% and fresh-rate drift of 0.001 together. Post hoc, synthetic only.
+
 ## What is assumed
 
 A review returns yes if the reviewer thinks two recorded starts
