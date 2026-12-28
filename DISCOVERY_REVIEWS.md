@@ -1,6 +1,6 @@
 # Discovery review history
 
-2026-12-28 · @lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · No discovery changed and the progress bar is unchanged. Two sentences of ours are corrected. The chance to find planted pauses in [T-3099](theories/failed/coda-listeners.md#what-can-be-used-again) was too high for the sea. The rows that [T-2986](tools/whale-minutes.md#use-it) proposes for a start no longer hold the double clicks of Virginia Canyons.
+2026-12-28 · @lemonleks · [#4262](https://github.com/DenisSergeevitch/whales2human/pull/4262) · No discovery changed and the progress bar is unchanged. Two sentences of ours are corrected. The chance to find planted pauses in [T-3099](theories/failed/coda-listeners.md#what-can-be-used-again) was too high for the sea. The rows that [T-2986](tools/whale-minutes.md#use-it) proposes for a start no longer hold the double clicks of Virginia Canyons.
 
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
 
