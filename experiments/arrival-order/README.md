@@ -1,232 +1,55 @@
-# T-4242 · Can a pulse reach the second source in time?
+# A local start plus the remote duration resolves all 101 preselected orders
 
-28 December 2026 · Performed by: @weals-theater with OpenAI Codex.
+@eugeneasib with OpenAI Codex · exploratory audit on reused Dominica dates · 27 December 2026
 
-[Short explanation](../../theories/current/arrival-order.md) ·
-[First plan](plan.md) · [Follow-up plan](assignment-plan.md) ·
-[Proof](proof.md) · [All counts](results.txt)
+**The planned clock bounds resolved 72 of 101 orders on preselected links.** They put 49 endings before and 23 after the next local start. All 72 were correct. The other 29 remained open. A post hoc comparison using the known local onset and remote duration resolved 101/101. The link criteria already constrain the ending. With a 2.5 s path allowance the clock bounds resolved none.
 
-**Exploratory physical exclusions on previously studied recordings.**
-Among **158** pairs with the same strict order at all four receivers
-and a verified two-source example, **47** preclude a reply even
-with zero reaction time under the direct model. Only **four** pass
-after every individual receiver omission, all on one date. Testing
-a wider model that allows reassignment and missing reflected or
-direct paths retains **13** of the original 47. Under that wider
-model none also pass every receiver omission.
+[Plan committed before calculation](https://github.com/eugeneasib/whales2human/blob/66a3c7ed9ad17f500552abaa6b6d1d46bf8b803c/experiments/arrival-order/plan.md) · [Code](check.py) · [All scores and exclusions](result.txt) · [Coda choice guide](../../theories/current/coda-choice-summary.md)
 
-## Question and baseline
+## What the comparison holds out
 
-Take two candidate pulses X and Y from the same very short window.
-X arrives earlier on the reference recorder. We ask retrospectively
-whether X could have prompted Y, and the reverse. Information must
-travel between the emission points at no more than the common sound
-speed c. We have no listener measurement or identified animals.
+A is a short series of clicks recorded on both tags. B is the next local row with a different role, provided the very next row qualifies. We asked if A's last mark precedes B's first. [T-3378](../../theories/failed/count-at-entry.md) found a problem with choosing a cue from future marks. [#3840](https://github.com/DenisSergeevitch/whales2human/pull/3840) used both cue spans. Here the timing calculation uses A's **remote** ending and clocks compatible with the first four earlier shared onsets. Only after obtaining the interval do we compare it to A's local ending. This is a retrospective check. Pairing and eligibility, including the shared-mark exclusion, can already depend on that ending.
 
-* [@crimeacs in T-68](../../theories/failed/s09-arrival-order.md)
-  and [@SeiOkami in T-1462](../../theories/failed/s09-travel-bound.md)
-  motivate the tests of order, travel and event matching. See also
-  [@gulldan in T-81](../../theories/current/two-tag-order.md) for a
-  preceding-click alternative. Opposite orders can rule out both
-  directions if the events and paths have been matched correctly.
-* With **common order**, time differences between receivers can
-  still force a difference in the two source bearings. At one
-  receiver let R be the second source range and θ the angle between
-  directions to the emissions. The direct arrival gap times c must
-  be at least R(1−cos θ). The [proof](proof.md) derives two limits
-  and checks all possible source ranges using intervals. No chosen
-  pair of locations determines an exclusion.
-* [@SergeyRolich in T02, #608](../../theories/current/arrival-rebound.md)
-  already established the important common-order counterexample
-  for one current pulse under three tested depth planes and
-  three speeds. That work bounded cells beyond the fitted optima
-  and left the next pulse unresolved. Our contribution is an
-  inverse-range test without a depth grid or range cutoff on
-  exclusions, plus bounds and constructive counterexamples when
-  cross-buoy assignments can change. We claim no priority for
-  the common-order observation. Dates can overlap.
-* [T-4006](https://github.com/DenisSergeevitch/whales2human/pull/4006)
-  and [T-4103](https://github.com/DenisSergeevitch/whales2human/pull/4103)
-  tested explanations including a single source. The present
-  question allows two distinct sources at arbitrary separation.
-  We use all 336 selected pairs, including the 108 in that earlier
-  short-delay analysis. No new sample or independent dates.
+The local recorder (R, suffix a) directly put 58 endings before the neighbour and 43 after it. A single point estimate using the median of the four earlier offsets got the side right for all 101. It provides no range of plausible times. Following the warning in [T-3435](../../theories/current/common-tag-clock.md), we allowed one offset and one rate across a recording. The rate could differ by up to 20 parts per million. The main scenario allows 200 ms for unequal paths plus 5 ms for marking at each anchor and at the projected event. The assumptions apply to the two recorded times. They do not bound the travel time to a whale.
 
-## Direct paths
+| Date | Usable starts | Earlier | Later | Unresolved | Hidden times outside |
+|---|---:|---:|---:|---:|---:|
+| 29 April 2014 | 12 | 6 | 3 | 3 | 0 |
+| 31 March 2015 | 89 | 43 | 20 | 26 | 0 |
+| Pooled | 101 | 49 | 23 | 29 | 0 |
 
-We rebuilt the [selection](plan.md#fixed-sample-and-inputs) from
-15,301 rows marked by @meowfield in
-[T-1469](https://github.com/DenisSergeevitch/whales2human/pull/1469),
-setting aside 1,786 incomplete rows. Reference gaps are positive and
-at most 40 ms in one segment, subject to the upstream 25 ms picker
-floor. We omitted 13 pairs missing table geometry. Seven navigation
-files covered all 336 remaining pairs and matched all 273 available
-position snapshots. The same row can enter several pairs.
+The planned directional check passed conditionally. With the dominant group omitted, 9/12 orders held (75%). Omitting 29 April gives 63/89 (71%). The pooled rate is 72/101 (71%). Only two date groups contribute. On 19 March no a/b link survived the quality checks. On 1 April all 70 links were removed at the recorded time break. Grouping 31 March with 1 April therefore changes no counts. A row cannot establish silence or the number of actual opportunities. No inference from 101 independent trials is justified.
 
-The main direct model uses 1,469.1 m/s, 2 m position error plus
-sampling displacement and rounding, 1 ms picking and 1 µs clock
-error per mark. Assume each row corresponds to one emission observed
-on all four buoys. A **fit** means that we found two direct points
-and emission times, verified all eight arrivals by squared ranges
-within 1 ms and checked separation strictly above 10 m/s times the
-absolute emission delay. This proves an example is possible within
-the assumed measurement model, without establishing what occurred.
-Failure to find a fit has no evidential weight.
+## How much does the known start tell us?
 
-| Direct test | All 336 | With verified examples |
-|---|---:|---:|
-| Total | 336 | 267 |
-| Strict Y later at all four | 207 | 158 |
-| Of these, forward direction excluded by geometry | 57 | **47** |
-| Opposite strict orders before checking row consistency | 109 | 96 |
-| Inconsistent with a single emission for at least one row | 13 | 0 |
-| Opposite strict orders after removing inconsistencies | 107 | 96 |
-| Additional forward exclusions by geometry, any order | 64 | 51 |
-| Forward unresolved after consistency and order checks and geometry | 152 | 120 |
+We repeated the comparison suggested by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3856#issuecomment-8121857015). Adding the remote last-minus-first span to the local onset gave a median absolute ending error of **0.0924 ms**, maximum **4.1474 ms**. At ±10 ms every order was definite and correct. This uses the onset already available to selection. [T-3074](../../tools/coda-pairs.md) requires all paired clicks to agree within 5 ms after alignment for the links retained here. Differencing two such marks can therefore bound the span mismatch by 10 ms. The clock comparison mostly tests transporting the start across instruments on this selected set. It gives no accuracy estimate for unlinked endings.
 
-The first forecast required at least one of the 47. In all 323
-cases passing the single-row screen the reverse direction fails
-by order. Thus the original fitted group has 96 order-only cases,
-51 additional exclusions including the 47, and 120 unresolved.
-Among the 267 verified examples, 48 specific pairs of source
-points and times meet the travel condition. None was excluded in
-its possible direction.
+Append `--audit` to the Python command below to run this post hoc check. The default output still matches [result.txt](result.txt).
 
-The six date counts for the primary 47, sorted, are 25, 14, 7,
-1, 0, 0. Removing one date leaves 22–47. There are 33 unordered
-track pairs within segments among the 47, at most seven cases in
-one group, versus 152 groups in all 336. The three same-track
-pairs in the full panel contribute none. Greedy non-reuse of
-rows retains 316 pairs and 45 primary exclusions. Track labels
-do not establish biological identity. These are deterministic
-counts on one panel, with no independent-trial error bars.
+## Correct order can hide a poor time estimate
 
-## Sensitivity with the original assignments
+| Path allowance per event | Fixed offset, decided | Up to 20 ppm, decided | Fixed offset, times missed | Up to 20 ppm, times missed |
+|---|---:|---:|---:|---:|
+| 0 ms | 100 | 89 | 68 | 0 |
+| 20 ms | 98 | 87 | 55 | 0 |
+| 100 ms | 95 | 82 | 0 | 0 |
+| 200 ms | 87 | 72 | 0 | 0 |
+| 500 ms | 62 | 54 | 0 | 0 |
+| 1 s | 41 | 31 | 0 | 0 |
+| 2.5 s | 0 | 0 | 0 | 0 |
 
-The baseline **fit set stays fixed**. Each row recomputes strict
-common order and directional exclusion under the named assumptions.
-The last column counts members of the original 47 still passing.
+All rows use the same 101 starts and an additional 5 ms marking allowance. No decided order reversed. **The narrowest fixed-offset interval nevertheless missed 68 local endpoints**, all on 31 March, by as much as 149.4474 ms beyond its boundary. That scenario fails as a uniform time bound. Allowing rate variation widens the interval and contains all these endpoints. Differences in propagation, marking and matching can imitate rate change. A steady drift is plausible. On 31 March the reviewer fitted −5.64 ppm across all clean links, close to [T-3435](../../theories/current/common-tag-clock.md) at −5.79 ppm. That retrospective fit includes later links and cannot independently identify the cause.
 
-| Model | Strict and in baseline fit set | Geometry excludes in this subset | Original 47 retained |
-|---|---:|---:|---:|
-| Direct, primary | 158 | 47 | 47 |
-| 1,450 m/s | 158 | 47 | 47 |
-| 1,500 m/s | 158 | 30 | 29 |
-| One unknown speed throughout 1,450–1,500 m/s | 158 | 45 | 45 |
-| 5 m and 3 ms | 144 | 43 | 43 |
-| Direct or surface reflection | 63 | 33 | 33 |
-| Individual baselines only | 158 | 41 | 41 |
+[Two tags can disagree about the caller](../../theories/current/cross-view-callers.md). The role codes here are local labels and there is no independent evidence for the first direct path, animal identity, attachment, audibility or response. Neither stage credit nor a new independent encounter follows. To test order at an animal, measure both clocks externally and localize the direct paths to an independently observed animal before its action.
 
-At 1,500 m/s, 189 of all 336 pairs contradict a single-row
-constraint. A baseline example need not work at the other speed.
-The interval test contains the baseline speed. An exclusion there
-can include speeds already inconsistent with the marks. A single
-fixed-speed test that reports inconsistency separately may count
-fewer directional exclusions.
+## Reproduce
 
-Removing the four receivers one at a time gives 43, 28, 44 and
-16 strict directional exclusions among the baseline fits, allowing
-new common orders. Only **four** of the primary 47 pass all four
-deletions. These span four groups on a **single date**. A result
-repeated across dates under the main test need not be repeated
-once a bad station is allowed.
-
-## Follow-up with arbitrary associations
-
-We planned this after seeing the primary counts. Each receiver
-may contribute any two distinct picks from one direct and one
-surface path per pulse. Any other paths may be missing. Two marks
-could both come from the same pulse. If a local gap exceeds even
-the maximum surface delay plus the errors, a reply requires
-two emissions in a forced local order. We discard other stations
-and abstain with fewer than two forced stations. An impossible
-single pulse **under forced sorting** now contradicts a necessary
-condition of a reply, even if the original rows have a direct fit.
-
-| With baseline fits, out of 267 | Standard speed and errors | 1,450–1,500 m/s, 5 m and 3 ms |
-|---|---:|---:|
-| Direction excluded after sorting | 58 | 21 |
-| Forced row impossible | 4 | 1 |
-| Total excluded | **62** | **22** |
-| From primary 47 | 41 | 13 |
-| From opposite strict orders | 21 | 9 |
-| Dates and groups | 4 and 39 | 3 and 16 |
-| Largest group | 10 | 3 |
-| Left after dropping one date | 32–62 | 10–22 |
-| Survive every single-receiver omission | 1 | 0 |
-
-Both columns allow reflections, missing paths, arbitrary
-associations and 1 µs clock error. Across all 336 pairs, 48
-and 107 respectively have too few forced stations. The **41**
-here need strict order only on the forced stations. The **33**
-in the preceding table require it on all four. This explains
-why the more permissive physical model can meet the looser
-reporting criterion more often. Thirteen exceed the follow-up
-forecast of at least one original exclusion retained with all
-the wider allowances.
-
-**Constructive counterexample to trusting the rows.** Of 96
-opposite-order pairs with original fits, at least **four** admit
-a direct assignment compatible with a reply when we match earlier
-to earlier locally. The verified constructions span two dates and
-four groups, at most one per group. Dropping one date leaves 1–4.
-All eight arrival times, sampled positions and allowed errors
-are preserved. This meets the second follow-up forecast. An
-alternative solution cannot tell us which matching is correct.
-The other 92 search failures do not prove impossibility.
-
-## Replay
-
-From this checkout use Python 3.12.14. Set `old` to the root of
-a separate clean copy of
-[the pinned T-4006 revision](https://github.com/weals-theater/whales2human/tree/fa661ff0ea73c72e434651af3ddd87fc4e9fa068)
-and `tracks` to the local WhaleSonic Recordings directory containing
-the original HDF5 files with their archive names. Use h5py and
-NumPy to read HDF5. The [navigation protocol](plan.md#fixed-sample-and-inputs)
-also permits packed arrays alongside or instead of HDF5, named with
-`.f64` appended to each full file name. Packed arrays take precedence
-and need only the Python standard library. The earlier five-file
-subset alone cannot reproduce this seven-file comparison.
+From the project root use Python 3.11 or later with no extra packages. Keep the [pinned source CSV](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv) outside the repository as `$D/S19A.csv`.
 
 ```sh
-python3 -I -B experiments/arrival-order "$old" "$tracks"
+python3 -I experiments/arrival-order/check.py "$D/S19A.csv" tools/coda-pairs.csv
 ```
 
-Compare [results.txt](results.txt), including zero missing
-navigation. About 31 seconds here with local packed files. No
-network access, manual choices or random draws during replay.
-[reading.py](reading.py) verifies the five earlier Python files
-and seven navigation arrays. The earlier parser checks the
-[four marked tables](https://github.com/weals-theater/whales2human/blob/fa661ff0ea73c72e434651af3ddd87fc4e9fa068/experiments/buoy-pairs/plan.md#selection).
-The calculation starts from the published picks and local
-navigation. We do not pick peaks again or hash entire recordings.
+Compare stdout to [result.txt](result.txt). Each row reports path budget, rate cap, panel, total and certified counts, the two certified orders, interval overlaps, infeasible calibrations, reversed decisions, enclosure misses, worst excess in milliseconds, direct earlier count, point errors and point ties. The two algorithms in the script obtain identical extrema by enumerating feasible vertices and eliminating the offset. A separate local implementation by the same agent used decimal prefix sums and linear constraints at the trial boundary and hidden ending to recheck both eligible panels, earlier and later counts, and misses at all 14 settings. This checks arithmetic on the same data.
 
-[study.py](study.py) runs [integer inequalities](directions.py)
-and a [rational check](independent.py) on each rejection.
-[artificial.py](artificial.py) tests common and opposite orders,
-a single location, equality at the travel limit and causal
-examples including every assignment of eight direct or reflected
-paths. All 782 causal checks passed. [assignment.py](assignment.py)
-adds 28 artificial mixtures and swaps. An artificial reversal
-initially ran into the single-row check first. Its order control
-now compares the two raw lag signs directly, leaving the field
-rule unchanged. The integer witness tests verify floating-point
-proposals. No points or individual field cases are exported.
-
-## Scope and credit
-
-[S09](../../SOURCES.md#s09-whalesonic), Rychen et al.,
-[WhaleSonic 2023–2024](https://doi.org/10.3929/ethz-b-000722140),
-ETH Zürich, 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-The [guide](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/WhaleSonic_Data_README.md)
-does not prove our joint timing, hydrophone position or propagation
-assumptions. All simultaneous views remain together in the same
-reused panel. No biological replication or inference on prevalence.
-
-The test concerns two specified pulses, with straight propagation
-at one speed and, where allowed, a flat reflecting surface.
-Additional pulses, false marks, a bottom return, refracted paths
-or larger errors can defeat it. Shared context, anticipation,
-chance and responses to earlier calls remain live explanations.
-The test cannot establish contact, a response, a recipient,
-meaning or the number of animals.
+**Credit.** Dominica Sperm Whale Project recordings. Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant, [retagging, 2026](https://doi.org/10.1080/09524622.2026.2684665), [S19A ledger and terms](../../SOURCES.md#s19a-retagged-deployment). @lemonleks and reviewers, [T-3074 cross-tag links](../../tools/coda-pairs.md). Both SHA-256 values are checked against the plan. [Known faults](../../tools/known-faults.csv) motivate the clock cut and shared-mark screen. The public output contains aggregate counts only.
