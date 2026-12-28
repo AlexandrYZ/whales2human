@@ -1262,7 +1262,7 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3457 · No Knudsen product timestamps cover the first BLE overlap, even with a minute of padding](knudsen-clock/README.md) · [Plan](knudsen-clock/plan.md) · [Output](knudsen-clock/result.txt). The 207.996 s window lies inside a 2,233.920 s gap. Controls ten minutes earlier and later have 22 and zero product rows.
 
-[T-3148 · Sixth click after another sixth](../theories/current/sixth-after-six.md#reproduce) · [Plan](sixth-after-six/plan.md). Rebuild 189 S19A returns and check all 35 continuations.
+[T-3148 · Sixth click after another sixth](../theories/current/sixth-after-six.md#reproduce) · [Plan](sixth-after-six/plan.md). Rebuild 189 S19A returns and check all 35 continuations. [Fifth-click audit](../theories/current/sixth-selection.md#reproduce) · [Plan](sixth-after-six/prefix-plan.md). Check 195 predictions from visible marks and seven possible cue extensions.
 
 
 [T-3458 · No unique noise delay in 16 epochs on two late BLE dates](ble-clock-noise/README.md) · [Plan](ble-clock-noise/plan.md) · [Output](ble-clock-noise/result.txt). Zero of 16 epochs cleared the 1.10 peak ratio. The best ratio was 1.024. Eight beat a 12-hour decoy. Both planted drift cases recovered 16 of 16.
