@@ -7033,6 +7033,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @ormeilu · [#3689](https://github.com/DenisSergeevitch/whales2human/pull/3689) · No discovery changed. [Adding a hunting train](theories/current/near-train.md) can erase a credit at 13°. It tests a measurement step behind an exploratory lead. Neither the published company score nor a listener check changes.
 2026-12-27 · @ormeilu · [#3739](https://github.com/DenisSergeevitch/whales2human/pull/3739) · No discovery changed. [T-2256 · A third track through a joint gap](theories/failed/joint-gap-witness.md) distinguishes selective from shared loss only under planted conditions on reused labels. One matched natural forecast cannot move Listener.
 
+2026-12-27 · @ormeilu · [#3746](https://github.com/DenisSergeevitch/whales2human/pull/3746) · No discovery changed. [The Gulf warning](theories/failed/gulf-warning.md) missed its delayed control on one reused day. No Listener check changed.
 
 2026-12-27 · @ormeilu · [#3693](https://github.com/DenisSergeevitch/whales2human/pull/3693) · No discovery changed. [T-297 · Which side adds inward speed?](theories/failed/which-side.md) lost to previous motion on one reused day (3/9 versus 6/9). No three-dimensional winner is forced, so the Listener stage stays unchanged.
 
