@@ -1,0 +1,10 @@
+PDO of the same month  , as in the paper                        CB -0.33 (p 0.01, 60 months)  GOA -0.34 (p 0.007, 61 months)  All-Site -0.46 (p 3e-05, 75 months)
+PDO of the same month  , with the dropped months                CB -0.35 (p 0.0036, 67 months)  GOA -0.34 (p 0.004, 70 months)  All-Site -0.44 (p 2.7e-05, 85 months)
+PDO of the same month  , with them, seasons by calendar month   CB -0.30 (p 0.013, 67 months)  GOA -0.31 (p 0.0085, 70 months)  All-Site -0.45 (p 1.8e-05, 85 months)
+PDO of the same month  , with them, seasons left in             CB -0.34 (p 0.0052, 67 months)  GOA -0.36 (p 0.002, 70 months)  All-Site -0.47 (p 5.6e-06, 85 months)
+PDO eight months before, as in the paper                        CB -0.22 (p 0.086, 60 months)  GOA -0.18 (p 0.17, 61 months)  All-Site -0.31 (p 0.007, 75 months)
+PDO eight months before, with the dropped months                CB -0.19 (p 0.12, 67 months)  GOA -0.09 (p 0.48, 70 months)  All-Site -0.20 (p 0.064, 85 months)
+PDO eight months before, with them, seasons by calendar month   CB -0.27 (p 0.025, 67 months)  GOA -0.08 (p 0.53, 70 months)  All-Site -0.19 (p 0.076, 85 months)
+PDO eight months before, with them, seasons left in             CB -0.21 (p 0.085, 67 months)  GOA -0.09 (p 0.44, 70 months)  All-Site -0.22 (p 0.047, 85 months)
+GOA, Adult Males, ONI 9 rows later, seasons left in: r squared 0.08196 p 0.0396 
+GOA, Adult Males, ONI 10 rows later, seasons left in: r squared 0.0796 p 0.0449 

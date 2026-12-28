@@ -1,0 +1,6 @@
+CB       PDO of the same month  : r -0.33. Of 64 other years 2 are as far from zero (3%), 1 as far below it
+CB       PDO eight months before: r -0.22. Of 63 other years 9 are as far from zero (14%), 8 as far below it
+GOA      PDO of the same month  : r -0.34. Of 64 other years 8 are as far from zero (12%), 5 as far below it
+GOA      PDO eight months before: r -0.18. Of 63 other years 25 are as far from zero (40%), 16 as far below it
+All-Site PDO of the same month  : r -0.46. Of 63 other years 3 are as far from zero (5%), 1 as far below it
+All-Site PDO eight months before: r -0.31. Of 62 other years 10 are as far from zero (16%), 8 as far below it

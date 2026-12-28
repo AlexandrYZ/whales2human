@@ -39,3 +39,17 @@ Both series move slowly, and the plain p takes every month as new information. S
 ## What we will not claim
 
 Nothing about the main finding of the paper, that females live in the Gulf of Alaska and the Bering Sea: the lag does not touch it. And not that the climate does nothing to sperm whales.
+
+## Outcome, 28 December, 19:47 to 20:10 UTC
+
+**Before the lag.** From the bars of Figures S6 to S8 we took which months the rows are, from their points how the presence is counted. The way to take out the seasons we chose by the nine cells without a lag, as planned: the logarithm with 0.001 added, `stl` with `s.window = "periodic"`, before seven to ten months are lost. With the presence itself instead of its logarithm the nine cells do not come out.
+
+**Question 1. The paper's pairs are those of way A, the climate later** ([pairs.txt](pairs.txt), [points.txt](points.txt)). Of 62 printed cells with a lag 60 come out within 0.02 by A, 1 by B, 2 by C. Of the 53 points 53 lie on pairs of A, 5 on pairs of B.
+
+**Question 2. With the climate before the whales** 25 of all 180 cells with a lag have p below 0.05, and 9 of the 62 printed ones ([right.txt](right.txt), [table-s3-by-calendar.csv](table-s3-by-calendar.csv)).
+
+**Question 3. Other years** ([years.txt](years.txt)). Same month: CB 2 of 64, speaks for the PDO. The Gulf 8 of 64, open. All sites 3 of 63, 5%. Eight months before: CB 9 of 63, open. The Gulf 25 of 63, does not. All sites 10 of 62, open.
+
+**What changed after the first count.** We had divided the hours with whales by the pieces of five minutes with a recording and capped the share at one. A second agent, who had not seen our program, found the exact way: seconds of recording, at most one hour each, no cap, and 31 December 2012 left out. With it r and p of the nine cells come out to the last digit, and of 59 of the 62. Our first count had given 60, 1 and 2 for question 1, 24 and 8 for question 2, and for question 3 4 of 63 for all sites in the same month, so open, and 10 of 63 for CB eight months before. All other numbers were the same.
+
+**Not planned:** the other ways to treat the lost months and the seasons ([ways.txt](ways.txt)), and the hours with Social Groups by site and year ([groups.txt](groups.txt)).

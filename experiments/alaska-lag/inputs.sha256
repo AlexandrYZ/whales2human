@@ -1,0 +1,8 @@
+25d6772626ae6e3a8283007f25af4a09278c174c78335723b3a59870e8ec2fa9  AllSites_HourlyBinaryData.csv
+c8f092fff7d2ae34e042fb5f736ad0e0b1488533e830ba123e054e69f3f61988  pdo.txt
+49721b715122bb81344df09874a755c953528d0eb4ecede91d7a4108720d6cf8  npgo.txt
+1d216454aa58a3c1cc00b94de772393b93fa3d27a1daaf561d98fb191c6d8feb  nino34.txt
+# AllSites_HourlyBinaryData.csv: doi 10.5061/dryad.4tmpg4fg2
+# pdo.txt: https://web.archive.org/web/20230906171301id_/https://psl.noaa.gov/data/correlation/pdo.data
+# npgo.txt: https://web.archive.org/web/20221008034059id_/http://www.o3d.org/npgo/data/NPGO.txt
+# nino34.txt: https://web.archive.org/web/20241121162705id_/https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/detrend.nino34.ascii.txt
