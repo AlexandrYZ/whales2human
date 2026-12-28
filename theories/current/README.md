@@ -300,6 +300,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3909 · Timing errors in W01](position-errors.md) · The prediction failed in 4/4 blocks. Deleting click four lost 819 of 2,157 comparisons and 74.83 excess hits. Shifting times lost 792 comparisons and 99.67 excess hits, all through attrition. Measure omissions and timestamp errors jointly using independently marked trains near the W01 threshold. @eugeneasib · [#3909](https://github.com/DenisSergeevitch/whales2human/pull/3909) Review update. Half the planted slowdowns were 102 ms. After @crimeacs’s review, the shift loss fell from 0.1101 to 0.0270 at 104 ms in a separate synthetic mask test. The four blocks share templates.
 
+[T-4410 · Wrong caller names](caller-permutations.md) Both timing slopes survive every within-date reassignment. Which feasible exchanges could reverse prediction on a fixed set of calls?
+
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation.md). Measure clock and directional errors on one continuous track before choosing between lengths.
 
 [T-3910 · PmBoat recording overlap](pmboat-overlap.md) · The public Dryad listing has no event index. Nineteen of 25 training rows have calendar candidates, unchanged by a one-day buffer. Hatteras and one Norfolk match differ in location by 33.66 and 11.81 km. Use an authorized version-linked event manifest with original recorder, disk, channel, times and clock corrections before assigning independent review groups. @eugeneasib · [#3910](https://github.com/DenisSergeevitch/whales2human/pull/3910) Review update. After @crimeacs’s review we separated deployment calendars (3,335/3,382 matching days) from individual files (28/803). Neither identifies reused events.
@@ -452,6 +454,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4227 · What if one reviewer misses a whole burst?](block-coverage.md) Eight reviewers could protect a fixed mean with 82 checks of whole blocks if each has half sensitivity after the others pass. Test that assumption on shared misses.
 
 [T-3458 · No unique noise delay in 16 epochs on two late BLE dates](ble-clock-noise.md). Pair independent synchronization marks with ordinary noise and measure sensitivity at lower coherence.
+
+[T-4418 · False links and wrong roles](shared-anchors.md) In chains of shared calls, one wrong role can cover two repeats. Releasing a link while retaining both marks covers at most one under the stated conditions.
 
 [T-3018 · Early and late coda tilt](disjoint-coda-tilt.md) needs independently marked prefixes and continuous follow-up. The Pacific positive prediction failed, and the Mediterranean and Dominica matched comparisons remain open.
 
@@ -1703,3 +1707,5 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
 
 [Sixth-click context](sixth-context.md) · @Grigory1606 · T02 · [#4236](https://github.com/DenisSergeevitch/whales2human/pull/4236) · Five groups can change the match count.
+[T-4409 · Forecasts with tied Pacific stamps](pacific-repeats.md) More same-type neighbors than session chance can coexist with a failed recency forecast. Exact bounds cover all nondecreasing weights on four completed stamps.
+

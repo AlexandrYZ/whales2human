@@ -32,6 +32,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-3903 · Could one know the pitch from the sensor prefix?](../theories/current/prior-orientation.md) · [Plan](prior-orientation/plan.md) · [Replay](prior-orientation/README.md). Includes a prior-only estimator, paired suffix perturbations, independent dive refits and a geometric sign test.
 
+[T-4408 · Equal Pacific delays](pacadj/README.md) · @alitsvin · [#4408](https://github.com/DenisSergeevitch/whales2human/pull/4408) · Adding adjacency lowered Brier error by 0.48% on 39 dates.
+
 [T-3901 · Which hunting clicks must be heard?](../theories/current/collision-coverage.md) · [Plan](collision-coverage/plan.md) · [Replay](collision-coverage/README.md). Sharp count bounds, an exact search over delays and a second implementation.
 
 [T-3895 · One clock per tag in a shifted comparison](../theories/current/clock-couplings.md) · [Plan](clock-couplings/plan.md) · [Replay](clock-couplings/README.md). Rebuild 22 directional measurements. Solve for spread and tail limits over 27,936 closing triples and check them independently.
@@ -40891,6 +40893,22 @@ signed residuals indexed by original one-based minute-table position.
 The second analysis reuses later data. Expect 415/392 minutes and
 scores 0.00453, 0.04992 and 0.04873 m for the three differences.
 
+## Horizontal range at matched clicks
+
+[T-401 follow-up](range-at-click/README.md) · [Plan](range-at-click/plan.md).
+Use the [three inputs and package versions](range-at-click/README.md#replay)
+in a fresh Python 3.12 environment. From the root run
+
+```sh
+python -I experiments/range-at-click/test_method.py &&
+python -I experiments/range-at-click/run.py "$D"
+```
+
+Expect 13 tests, `Decision fail` and 545.177 ms for the moving
+estimate against 369.249 and 479.676 ms at fixed distances. The
+[six-hour spread](range-at-click/README.md#how-much-did-one-hour-matter)
+is an exploratory check added after scoring.
+
 ## T-507 Norwegian shared runs
 
 [Result and derivation](../theories/failed/shared-span.md) ·
@@ -63273,6 +63291,35 @@ python3 $E/second.py $D/clicks 2022 2023 2024 VAC2018-506 VAC2018-510 VAC2019-51
 
 In a forecast table `half_minute` is the moment, counted from the start of the recording, and `bearing` the last one of the whale. `last`, `long` and `next` are its drifts over the two and four minutes before and the two after, in degrees a minute. `neighbours` and `older` list bearing:drift of the other whales. The tables hold 10,026 forecasts, of which the score leaves out 1,305 on dates used by T-1254 or T-1522 or shared by two recorders of one place.
 
+## T-4415 Competing neighbours
+
+[Result](../theories/failed/competing-neighbours.md) · [Plan and dates](competing-neighbours/plan.md)
+· [Input hashes](competing-neighbours/inputs.sha256)
+· [Follow-up on weights](competing-neighbours/weights.md)
+
+From the repository root with CPython 3.11 and the standard library.
+Both programs verify the 14 pinned files in [whale-minutes](whale-minutes).
+No audio, fitting or manual steps. Use a new directory outside the checkout.
+
+```sh
+out=$(mktemp -d)
+python3 -I experiments/competing-neighbours/score.py --rows "$out/cases.csv"
+python3 -I experiments/competing-neighbours/check.py --rows "$out/cases.csv"
+```
+
+Expect `all 102 14 7 -0.529949` and `retire`. The separate calculation
+should print `issued scored blocks wins gain tail 115 102 14 7 -195869/369600 2477/4096`.
+The best-completed block curve starts with slope −3397/74880.
+
+The local CSV contains all decisions. B is the focal direction, A
+nearest in estimated space, C nearest in angle. IDs are local to the
+UTC file. The issue is at the end of zero-based minute m. Distances
+are in metres, angles in degrees. A positive margin in squared metres
+means A stays closer than C throughout the range test. Intervals,
+predictions and gain (pooled absolute error minus distance error)
+are in ms. Empty y or late means no eligible interval one or two
+minutes ahead. The console gives the exclusions and every block.
+
 ## T-3795 Four click tracks
 
 [Result](../theories/failed/pair-drift.md) · [Plan and dates](pair-drift/plan.md)
@@ -67349,6 +67396,29 @@ python3 -I experiments/s19a-coda-ipi-vs-duration/check.py --data-dir "$D" --scor
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0441`, exact `p = 0.6860`, `13` days), and `CHECK_PASS max_diff=7.105e-15`.
+
+## After a call, who goes down
+
+T-4413. [Result](../theories/failed/who-goes-down.md) · [plan](who-turns/plan.md) · [program](who-turns/turns.py) and [a second one](who-turns/second.py) · recorded [count](who-turns/score.txt) with its [sums at all draws](who-turns/sums.csv) and [figure](who-turns/after-a-call.png), [points of the dives](who-turns/states.txt), [test with exchanged data](who-turns/known.txt), [rehearsal](who-turns/rehearse.txt) and [grid of the Azores drawing](who-turns/grid.txt)
+
+Counted once, on 28 December 2026. Needs the table of [S19A](../SOURCES.md#s19a-retagged-deployment) and a folder with the depth files of [S06](../SOURCES.md#s06-depth-and-posture), Python 3.10 or later, NumPy and SciPy, for the figure also Matplotlib. `score` writes `sums.csv` beside the program.
+
+```sh
+W=experiments/who-turns; T=S19A.csv; D=S06-folder
+python3 $W/turns.py score $T $D | diff - $W/score.txt && echo the same             # three seconds
+python3 $W/turns.py again $W/sums.csv                                              # both answers from that table alone
+python3 $W/second.py $T $D score                                                   # the second program
+python3 $W/figure.py $W/score.txt after-a-call.png
+python3 $W/turns.py states $T $D | diff - $W/states.txt && echo the same           # half a minute
+python3 $W/turns.py known $T $D | diff - $W/known.txt && echo the same             # five seconds
+python3 $W/turns.py rehearse $T $D 400 | diff - $W/rehearse.txt && echo the same   # a minute
+python3 $W/second.py $T $D                                                         # 17 calls +0.3319 and +0.3001, 21 calls +0.2694 and +0.2420
+python3 $W/azores.py grid $T $D | diff - $W/grid.txt && echo the same              # ten seconds
+```
+
+[when.py](who-turns/when.py) looks after the count at when whales at the surface leave: `python3 $W/when.py $T $D` prints [its output](who-turns/when.txt) in a second.
+
+[deep_callers.py](who-turns/deep_callers.py) is a side count without a vote on the tables of [#4386](https://github.com/DenisSergeevitch/whales2human/pull/4386), which is not on main yet: `python3 $W/deep_callers.py CHECKOUT-OF-4386` prints [its output](who-turns/deep-callers.txt) in a second.
 
 ## T-3849 Does a warning of the last click also predict a rise?
 
