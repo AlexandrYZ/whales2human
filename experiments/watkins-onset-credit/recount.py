@@ -3,6 +3,9 @@ import csv
 import gzip
 import hashlib
 import sqlite3
+from collections import Counter
+from fractions import Fraction
+from math import comb
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
@@ -73,3 +76,11 @@ for arm, n in db.execute("select arm,max(pos) from ranked group by arm"):
     if arm in ("0", "single"):
         print(*[x[0] for x in db.execute(
             "select distinct id from eligible where arm=? and pos<=? order by id", (arm, quota))])
+
+# Post-score diagnostic in thinning.md. Each ID can have more than one chance.
+for arm, n in db.execute("select arm,max(pos) from ranked group by arm"):
+    multiplicities = Counter(r[0] for r in db.execute(
+        "select count(distinct t) from eligible where arm=? group by id", (arm,)))
+    expected = sum(freq * (1 - Fraction(comb(n - m, quota), comb(n, quota)))
+                   for m, freq in multiplicities.items())
+    print(arm, sorted(multiplicities.items()), "expected", round(float(expected), 4))
