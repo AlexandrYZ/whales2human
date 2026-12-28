@@ -57,3 +57,10 @@ None of this is on the [list of known faults](../../tools/known-faults.md), and 
 - The start of a cut-off part is worked out from the gaps. It lies up to 0.3 ms from the start in S01 (0.65 s in line 3228), so an exact look-up misses it. `mend.py --s01` now writes the start as S01 has it. The runs use the table without this option.
 
 **28 December 2026, 22:25 UTC: programs that read the table through another file.** The rule above takes a program only if its own text names a column. While reading we missed two that matter: the repeats of [W01](../../discoveries/closing-retagged.md) and [W04](../../discoveries/fourth-click-dominica.md) on this table. They get the columns through a module. So we counted again. 820 more programs of these commands name the table, or their command does. 672 of them load a file that names a column, and 148 do not name one anywhere. 332 of the 820 already run on the way, in the same shell blocks as the others. 37 also load the click list of S429C and are left out as before. **The other 451 run too,** last, with 60 s at most, and are read by the same rules. The two repeats have been run already. Of the other 451 nothing has been looked at.
+
+**28 December 2026, 23:20 UTC: two more tables for programs that also read S01.** While reading we met one program that lost 36 of its 129 cases with the cut, and only because of our table. It matches the codas of S19A with those of S01 by the exact start, and a part that we cut off starts up to 0.3 ms beside it. Such a loss says nothing about the codas. So every program that reads S01's dialogues too, and prints something else with the cut than without it, runs again on two tables:
+
+- `mend.py --s01`: a cut-off part starts exactly as in S01. **For these programs this table counts as "both repairs".**
+- `mend.py --by-time --s01`: the same, and it also stands behind the row it is cut from. This shows whether the order of the rows matters.
+
+Of the 295 such programs that have run so far 170 are concerned. Four have been tried to see that it works. Of their outputs we know how many lines changed, nothing else.
