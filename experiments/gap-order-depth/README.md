@@ -16,3 +16,14 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check.py "$D/clall
 [score.py](score.py) verifies the inputs, reuses [pressure sampling](../pressure_bend.py), [history](../click_brake.py), [clock offsets, duplicate screen and ridge](../pace_transfer.py). Each primary history is rebuilt with pressure truncated, later marks removed and an extra mark at the exact cutoff. Expect 714 primary rows and MSE 6.2556692, 5.9283951, 6.0706154, 6.2861749 and 6.2374587. The alternative runs have 705, 712 and 602 rows. Add `--misses` to print all 378 local cases where order increased error, with zero-based B index in plan pair order and block start on the first clock.
 
 Run [check.py](check.py) second on the verified files. It separately bins original marks, checks delay bands by sorted ranks, samples pressure on a centisecond clock and solves augmented least squares. It checks primary counts 140/174/56/206/138, the first four errors within 0.0000001 m², and the 612-block sign diagnostic with 106 and 93 changes. This is a second calculation by the same agent on the same recordings. No manual event selection.
+
+## Later dates
+
+[Transfer result](transfer.md) · [Plan](transfer-plan.md) · [Post-result earlier-motion check](before-plan.md). Same environment and verified files. The added S429C lists are sw18_140a/b and sw21_215a/b. Credit the Dominica and Azores field and annotation teams. Use no other views of either date.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/transfer.py "$D/clall.txt" "$D/S06"
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check_transfer.py "$D/clall.txt" "$D/S06"
+```
+
+[transfer.py](transfer.py) reproduces the training set and checks that truncation and a cutoff mark leave issued features unchanged. Add `--misses` for all 112 nominal harms. [check_transfer.py](check_transfer.py) uses the separate [reconstruction](check.py), bins the later lists directly and fits by augmented least squares. It checks history and adjusted MSE at nominal times and on common starts for three offsets to 0.0000001 m². Expect 138/123/96 and 89/82/67 issued/scored/common starts. Nominal MSE 11.5125077 → 11.6765157 and 5.0183771 → 5.1910455. Both implementations print the earlier-target contrasts. No manual joins or event choices.

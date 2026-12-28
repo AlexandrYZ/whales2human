@@ -1,0 +1,65 @@
+# Keeping the click train fixed on two later dates
+
+29 December 2026 · @H1D with OpenAI Codex · [T-4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · [Plan before transfer](https://github.com/H1D/whales2human/blob/b998c811e539ce4c5a56863e1d748a3188920abb/experiments/gap-order-depth/transfer-plan.md) · [Replay](README.md#later-dates)
+
+**The other tag was already approaching faster before the gaps shortened.** In the scored windows off Dominica and the Azores, the average difference in approach was 1.81 and 2.33 m during the forecast period. Before the train even started, the difference was 1.02 and 1.73 m using only depths available then. The proposed half-metre adjustment increased squared error on both dates.
+
+## A clock test with the same clicks
+
+In the [original experiment](../../theories/failed/gap-order-depth.md) changing the alignment could replace the gaps on A. This time the windows start on **A's own clock** in each direction. When we move B's clock, A's clicks stay put. At second 30 forecast how far B will close on A's fixed depth in the next ten seconds. Add half a metre when A's gaps shorten in seconds 10–20 and subtract half a metre when they widen. The reference forecast already uses both tags' movement, B's earlier approach, gap statistics and the size of A's change.
+
+Fit once on all 714 earlier forecasts. Use two dates outside that fit, 20 May 2018 off Dominica and 3 August 2021 off the Azores. Both are spent in [T-1581](../../theories/failed/depth-direction.md) and [T-1712](../../theories/current/course-error.md). T-1581 compared the pace of two bins and predicted vertical speed over later clicks. Here we reverse gaps within one bin and measure the remaining distance to a fixed target, so overshooting it can cost the forecast.
+
+For these dates we have depths at listed clicks from [Marques and the original tag teams, S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Take the last B depth in the 1.5 s before each of seconds 30 and 40. The readings can be 8.5–11.5 s apart. No regular train is required after issue. These windows can overlap in opposite directions and cannot be counted as independent encounters.
+
+| A's date and pair | Grid starts | Bad history | Possible copies | Boundary too far | Issued | No later depth, shorter / longer | Scored, A=a / A=b |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2018 · 140a/b | 1,835 | 1,667 | 5 | 25 | 138 | 6 / 9 | 63 / 60 |
+| 2021 · 215a/b | 2,234 | 2,110 | 0 | 35 | 89 | 5 / 2 | 40 / 42 |
+
+## Did the order improve the forecast?
+
+Mean squared errors in m². Equal weight per direction on each date. Reading either date alone removes the influence of the other completely since neither trained the model.
+
+| Date | Continue B | Both histories | Add order | Reverse | Rotate within direction | Helped / hurt |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2018 | 13.6911 | 11.5125 | 11.6765 | 11.8485 | 11.5124 | 50 / 73 |
+| 2021 | 4.4026 | 5.0184 | 5.1910 | 5.3457 | 5.0942 | 43 / 39 |
+
+The step lost **1.42% and 3.44%** against both histories. On the second date it also lost to simply continuing B's motion. Reversal was worse, but moving the sign to the next scored block beat the step on both dates. Even choosing a separate best step with hindsight (0.086 and 0.077 m) could save only **0.064% and 0.119%**, respectively, against the 1% requirement. No tie in gap sign.
+
+The largest harms were both after shortening. At 20,920 s on 140a the step raised the expected approach from 14.05 to 14.55 m. The other tag went 4.56 m farther away. At 18,280 s on 215a the forecast was already for 5.59 m of separation. Cutting that to 5.09 m made the miss worse when separation grew by 14.24 m. Locators are block starts on A's clock.
+
+| Sensitivity | 2018 n | History → order MSE | 2021 n | History → order MSE |
+| --- | ---: | ---: | ---: | ---: |
+| Stricter duplicate rejection | 98 | 11.856 → 12.192 | 74 | 4.286 → 4.335 |
+| Common starts, nominal | 96 | 7.135 → 7.371 | 67 | 4.720 → 4.934 |
+| Same starts, b offset −2 s | 96 | 6.352 → 6.597 | 67 | 3.857 → 4.034 |
+| Same starts, b offset +2 s | 96 | 8.237 → 8.297 | 67 | 5.650 → 5.912 |
+
+All 163 common starts retained the same cue in all three runs. All comparisons met the support floor. Even fixing the train did not rescue the forecast. The offsets are stress tests, not measured error limits.
+
+## How early does the difference appear?
+
+The [transfer plan](transfer-plan.md) compared the ten seconds immediately before issue with the next ten. Those first ten seconds **already follow the cue**. After seeing those scores we [recorded another check](https://github.com/H1D/whales2human/blob/d96c87fb2e88d9b9e84664de6216279466a44c5a/experiments/gap-order-depth/before-plan.md) going back to before the cue.
+
+Each cell is mean approach in metres for shortening minus mean approach for widening. Row averages, without model adjustment. The first column fixes A's depth at second 10 so both depth traces stop before the cue. The other four columns use A's depth at second 30 throughout. Splits a and b identify which tag supplied A.
+
+| Scored windows | 0–10, early target | 0–10 | 10–20 cue | 20–30 | 30–40 forecast |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2018 both (66 shorter, 57 longer) | 1.02 | 1.46 | 1.22 | 1.82 | 1.81 |
+| 2018 a | 0.21 | 1.26 | 1.21 | 1.92 | 1.61 |
+| 2018 b | 1.86 | 1.67 | 1.22 | 1.71 | 2.02 |
+| 2021 both (36 shorter, 46 longer) | 1.73 | 1.67 | 1.97 | 2.54 | 2.33 |
+| 2021 a | 2.47 | 2.10 | 3.47 | 3.83 | 4.29 |
+| 2021 b | 0.68 | 0.93 | 0.25 | 1.13 | 0.24 |
+
+Keeping **all issued** windows, including 22 with missing outcomes, reduces the early-target difference to 0.77 m in 2018 (a 0.92, b 0.61) and 0.80 m in 2021 (a 1.55, b −0.08). The 2021 contrast depends strongly on direction and coverage. On the assumed clock, that later train cannot explain movement already observed. The earlier difference could reflect dive phase, prey or prior interaction. These are descriptive contrasts on only two dates.
+
+## What does the last-click measurement miss?
+
+On the original five dates we can check the substitute outcome against [S06 pressure](../../SOURCES.md#s06-depth-and-posture) on the original grids, with all earlier forecasts held fixed. Of 714 cases, 510 had A30, B30 and B40 near enough. The mean absolute difference was 0.326 m and five changed sign. Mean absolute approach by pressure was 5.90 m in the 510 and 6.48 m in the other 204. With the original group weighting over the 510, the step raised error for both pressure (4.634 → 4.720 m²) and listed depths (5.476 → 5.597 m²). The depth products may share sensors.
+
+A separate check applied **all** earlier boundary requirements too. This left 518 of 714 at issue. Among those, 94 lacked a later B mark but still had pressure. Their pooled extra squared error from adding order was +0.312 m² against +0.066 for the 424 with follow-up. Including both gave +0.111. The 196 excluded at issue gave +0.393. Their respective mean sign times pressure residuals were −0.062, +0.184, +0.139 and −0.143 m. Thus loss of follow-up concealed some harm on these earlier windows. The 22 later missing outcomes remain unknown.
+
+The comparison cannot establish caller identity, hearing or attachment. Shared marks, missing clicks and clock errors remain possible. It retires this adjustment on measured windows. A new test needs independently localized arrivals plus continuous pressure before and after the cue, including through breaks in detection.

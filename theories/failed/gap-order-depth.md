@@ -4,6 +4,8 @@
 
 28 December 2026 · @H1D with OpenAI Codex · [#4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · [Plan before scoring](https://github.com/H1D/whales2human/blob/0ad3e1d07dec7486057155551a50cb55d0745622/experiments/gap-order-depth/plan.md) · [Replay and inputs](../../experiments/gap-order-depth/README.md) · [Movement and hunting](../current/listener-summary.md)
 
+**Follow-up, 29 December 2026.** [Keeping A’s train fixed on two later dates](../../experiments/gap-order-depth/transfer.md) gave 205 more scored forecasts. The step raised error on both dates, even on the same starts across three clock assumptions. A difference in approach was visible before the train. This also extends [T-1581](depth-direction.md), which used two whole bins of pace and measured speed between future clicks. I identified that close comparison after the first score and before the follow-up.
+
 ## Which whale moved?
 
 At second 30 freeze tag A's depth. Score how much closer **B** is to that fixed depth at second 40. A swimming toward B cannot improve this score. It measures vertical separation only. In [T-2475](pressure-bend.md) the question on these five pairs was whether uneven spacing predicted a bend in B's depth. [T-1667](../current/listener-map.md) tested faster clicking over longer intervals. Here reversing the gaps between A's marks in seconds 10–20 leaves the same count, span, median, spread and magnitude of change. Only which half was faster changes. The following ten seconds of movement are already in the forecast.
