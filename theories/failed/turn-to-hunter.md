@@ -25,10 +25,10 @@ By [the plan](https://github.com/lemonleks/whales2human/blob/9e23381fad/experime
 ## Would we have seen it?
 
 - **In simulations after the count,** with the scatter of the real readings, a turn of every fifth neighbour never gave a "no" in 200 tries, and "they turn" in 48% of them. A turn of every tenth gave a "no" in about 12%, a turn of two in five "they turn" in 89% ([output](https://github.com/lemonleks/whales2human/blob/e9fdcf5cbf/experiments/closing-in/towards-after.txt)). The turns were planted one by one. Neighbours that act together on some days would be harder to see, so this is no guarantee
-- **A neighbour that turns might be lost to the recorder,** and we count only those that could be followed before and after. But of the neighbours followed before a quick run 85% could be followed after it (733 of 867), and in calm minutes 85% as well (4,791 of 5,664, [output](https://github.com/lemonleks/whales2human/blob/4ca0d33a436c/experiments/closing-in/towards-lost.txt)). This was looked at after the count
+- **A neighbour that turns might be lost to the recorder,** and we count only those that could be followed before and after. But of the neighbours followed before a quick run 85% could be followed after it (733 of 867, without the 75 cases that lie less than 95 s before the last click of their recording), and in calm minutes 85% as well (4,791 of 5,664, [output](https://github.com/lemonleks/whales2human/blob/4ca0d33a436c/experiments/closing-in/towards-lost.txt)). This was looked at after the count
 - **Later or slower answers it hardly sees.** If all neighbours turned after 45 s and not after 10, it would read as 56%, after 60 s as 31%, and at half the speed after 45 s as 26%
 - **The firmer cases have small middles as well, but they are fewer.** Both models that saw pictures are certain, and the loud usual clicks of the whale fall to a quarter of their pace or less meanwhile (304 cases): 5% (−12 to 24) and −6% (−24 to 12). No other quick run in the minute and a half before (273): 10% (−3 to 24) and −2% (−16 to 13). One in five is not ruled out in either
-- **Two wild readings** move the middles of small groups. With every reading beyond 5 degrees a minute cut to 5 all cases give 2% (−11 to 14) and −5% (−17 to 6). This was looked at after the count
+- **Two wild readings** move the middles of small groups. With every reading beyond 5 degrees a minute cut to 5 all cases give 2% (−10 to 13) and −5% (−17 to 5). This was looked at after the count
 
 ## How it was done
 
@@ -36,7 +36,7 @@ Two recorders stood in 868 m of water at Blake Escarpment. 94% of the cases are 
 
 1. **A quick run with a neighbour.** The run comes from the side of whale A. B is another whale, 15 to 120 degrees beside it as seen from the recorder, that clicks often enough before and after. 387 runs and 808 cases of a neighbour, on 48 days of a recorder and 43 dates
 2. **The way of B** is how fast its side changes, from 95 to 5 s before the run begins and from 5 to 95 s after it, plus is towards A. It is held against minutes in which no whale makes such a run and A clicks on
-3. **A full turn** is worked out for every calm minute: B turns after 10 s and swims straight to A at 1.4 m/s. That is 1.66 degrees a minute, and the table above gives shares of it. A turn straight to the recorder or away from it cannot be seen, and the planted turns lack it as well
+3. **A full turn** is worked out for every calm minute: B turns after 10 s and swims straight to A at 1.4 m/s. That is 1.66 degrees a minute (the plan had 1.63), and the table above gives shares of it. A turn straight to the recorder or away from it cannot be seen, and the planted turns lack it as well
 4. **The range** comes from draws of whole days, made 1.28 times wider, because few days hold most cases
 
 ## What it does not say

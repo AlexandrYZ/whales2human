@@ -67,6 +67,10 @@ for name, ok in (("All", lambda r: True), ("no buzz of any whale in the 95 s bef
 way = [np.c_[of(k, "before"), of(k, "before")] for k in (buzzes, calm)]
 v = judge(buzzes, *way)[0]
 print(f"   The 90 s before the buzz, against calm minutes: {v[0]:.0%} ({v[1]:.0%} to {v[2]:.0%})")
+cut = lambda lines, name: np.clip(of(lines, name), -5, 5)
+kept = np.sum(cut(calm, "before") * cut(calm, "after")) / np.sum(cut(calm, "before") ** 2)
+v = judge(buzzes, *(np.c_[cut(k, "after") - cut(k, "before"), cut(k, "after") - kept * cut(k, "before")] for k in (buzzes, calm)))
+print(f"   All, with every reading beyond 5 degrees a minute cut to 5, by which calm minutes keep {kept:.0%}: after less before {v[0, 0]:.0%} ({v[0, 1]:.0%} to {v[0, 2]:.0%}), beyond what is kept {v[1, 0]:.0%} ({v[1, 1]:.0%} to {v[1, 2]:.0%})")
 first, *pure = list(got.values())[:3]
 low, high, sign = first[:, 1].min(), first[:, 2].max(), np.array([v[:, 0] for v in pure])
 print("By the plan:", "on balance they turn towards it" if low > 0 and (sign > 0).all() else "on balance they turn away from it" if high < 0 and (sign < 0).all() else "no prompt turning towards it on balance" if high < FEW else "cannot be told")
