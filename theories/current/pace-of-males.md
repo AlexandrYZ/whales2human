@@ -6,7 +6,7 @@
 
 **On the US East Coast it depends on the place.** At the entrance of the Gulf of Maine 153 of 171 visits of whales with fast clicks are of whales of 12 m or longer, by the pulses inside the clicks. At five places farther south it is none of 100.
 
-@lemonleks · [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256) · by Claude Code (Claude Opus 5.6), 27 December 2026. The two tables: [check.py](../../experiments/pace-of-males/check.py), [output](../../experiments/pace-of-males/check.txt). GPT-6.3 Astra counted the tags twice again with programs of its own. No other team has checked it yet.
+@lemonleks · [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256) · by Claude Code (Claude Opus 5.6), 27 December 2026. The two tables: [check.py](../../experiments/pace-of-males/check.py), [output](../../experiments/pace-of-males/check.txt). GPT-6.3 Astra counted the tags twice again with programs of its own. **The team of @sergey-nechaev [counted the runs of the males and the females again](https://github.com/DenisSergeevitch/whales2human/pull/4256#issuecomment-8135182486)** with a program of its own from the words of this page, and got the same.
 
 ![Six panels, one for each male off Kaikōura, hours after the first click against the time from click to click. In most dives the dark band sinks from above 0.8 s at the start to 0.4 to 0.6 s and stays there. One of the six stays at 0.7 to 0.8 s.](../../experiments/pace-of-males/kaikoura.png)
 
@@ -30,7 +30,7 @@
 
 **Who they are.** The first 17 males are 11 m or longer by the pulses of their clicks, the six off Kaikōura 11.7 to 12.9 m. Guerra and others call these mature males. Off Norway the sex comes from size and place: "most likely physically mature males based on their size and the location of research" ([Wensveen 2025](https://doi.org/10.1016/j.marpolbul.2025.117742), of the tags of 2019). Eight of the 38 tags on females are repeats on six of them. With each known animal once it is 30 tags, 30 fast and none slow. The small whales are under 11 m by their pulses.
 
-**If the windows begin one, two, three or four minutes earlier,** five of the six have a fast run each time, and one of them has a slow one. The gaps in the fast windows of five of them are regular: of two gaps one after the other, both from 0.3 to 2.5 s, the logarithms differ by less than 0.2 in 98 to 100%. That fits one whale clicking. It does not rule out a neighbour or an echo among them ([output](https://github.com/lemonleks/whales2human/blob/f312f0254f/experiments/pace-and-size/again.txt)).
+**If the windows begin one, two, three or four minutes earlier,** five of the six have a fast run each time, and one of them has a slow one. The gaps in the fast windows of five of them are regular: of two gaps one after the other, both from 0.3 to 2.5 s, the logarithms differ by less than 0.2 in 98 to 100%. **It is one train of clicks,** as @sergey-nechaev [showed](https://github.com/DenisSergeevitch/whales2human/pull/4256#issuecomment-8135182486): he laid a second train into the slow windows of these six, an echo or another whale. Where that made them fast, only 28 to 45% of the neighbouring gaps were alike in the middle window, not 97 to 99%. That the train is the wearer's own rests on the list of its authors ([output](https://github.com/lemonleks/whales2human/blob/f312f0254f/experiments/pace-and-size/again.txt)).
 
 ## The planned test
 
@@ -69,7 +69,7 @@ We have no sight of these whales. Their length is reckoned from the pulses, for 
 
 *And one visit at Charleston Bump. The usual gap is the middle of the steady gaps of a whale, not a run of windows as above. Ranges: 95% from draws of whole weeks.*
 
-**The large whales that we hear at the entrance click about twice as fast as those in Jordan Basin, 216 km away and about as deep. But at the entrance it is the faint ones that are fast.**
+**The large whales that we hear at the entrance click about twice as fast as those in Jordan Basin, 216 km away and about as deep. But at the entrance it is the faint ones that are fast, and our program loses faint slow whales.**
 
 | Loudness over the noise | Entrance: a click every | Jordan Basin: a click every |
 | --- | ---: | ---: |
@@ -79,7 +79,7 @@ We have no sight of these whales. Their length is reckoned from the pulses, for 
 
 *A reading is one whale in one recording, with pulses 5 ms or more apart. Ranges as above. Looked at after all counts ([program](https://github.com/lemonleks/whales2human/blob/2510e0d02fdc/experiments/pace-and-size/loud.py), [output](https://github.com/lemonleks/whales2human/blob/2510e0d02fdc/experiments/pace-and-size/loud.txt)).*
 
-Above 22 dB the time between clicks is 1.3 times as long in Jordan Basin as at the entrance, not twice. Faint clicks may come from farther away, be made more softly, point away from the recorder or lie in more noise. And our tracker may lose a faint slow whale more often than a faint fast one, because it has fewer clicks to follow. This is not tested yet.
+**A part of this is our program.** [We tested it](https://github.com/DenisSergeevitch/whales2human/pull/4270) after we had seen this table. If every second click of a whale is silenced, it is found less often, though each click is as loud: at 14 dB over the noise 39% of the whales in place of 89%. So among the faint whales the table holds too few slow ones, at both places. How many, we cannot say. The loud ones suffer least, and there a click comes 1.3 times as slowly in Jordan Basin as at the entrance, not half as often. The column "A click every 0.6 s or faster" in the table of places has the same fault. Faint clicks may also come from farther away, be made more softly or point away from the recorder.
 
 The difference itself was asked of recordings chosen by lot, by a [plan](https://github.com/lemonleks/whales2human/blob/8e4747ea28/experiments/pace-and-size/plan-places.md) written before: 146 tracks with pulses 5 ms apart or more on 115 days at the entrance, 0.55 s in the middle of the days, against 30 on 26 days in Jordan Basin, 1.20 s, 2.17 times (1.95 to 2.33, [output](https://github.com/lemonleks/whales2human/blob/f312f0254f/experiments/pace-and-size/places.txt)). Tracks can be the same whale again, and their lengths, 14.3 and 14.8 m in the middle, were not matched. Why the pace differs we do not know. Three other planned tests there gave no verdict, all are [on our branch](https://github.com/lemonleks/whales2human/blob/f312f0254f/experiments/pace-and-size/stations.md#five-planned-tests).
 
