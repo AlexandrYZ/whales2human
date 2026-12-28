@@ -74,14 +74,52 @@ def estimate(rows):
     return brentq(lambda x: np.sum((a+b)*x*e/(u+x*e))-a.sum(), 0, 1e4)
 
 
+def trace_anchor(tags, act, masks, rates):
+    """Trace the same marks across the final two rows, including cell support."""
+    changes = Counter()
+    lost = []
+    for t in tags:
+        risk, event, kind = t["acts"][act]
+        m, ref = masks[t["tag"]]
+        old, new = m["full"] & risk, m["onset"] & risk
+        old &= np.isin(kind, np.unique(kind[ref & risk & ~old]))
+        new &= np.isin(kind, np.unique(kind[ref & risk & ~new]))
+        assert not np.any(old & ~new)
+        added = new & ~old
+        assert not np.any(added & ~ref)
+        matched = np.isin(kind, np.unique(kind[old]))
+        changes.update({"extra seconds": int(added.sum()),
+                        "previously matched": int((added & matched).sum()),
+                        "extra marks": int((added & event).sum()),
+                        "previously matched marks": int((added & matched & event).sum())})
+        for s in np.flatnonzero(added & event):
+            a, b = min((a, b) for a, b, own, *_ in t["codas"]
+                       if not own and t["start"] <= a+b < t["n"] and a >= s)
+            assert a-s <= 30 < a+b-s
+            print("  added", t["date"], "first and last lag %.3f %.3f" % (a-s, a+b-s),
+                  "matched before", bool(matched[s]))
+        if act == "swims harder":
+            fs = rates[t["tag"]]
+            for s in np.flatnonzero(m["ten"] & ~m["full"] & event & risk):
+                first = min(a for a, b, own, *_ in t["codas"]
+                            if not own and t["start"] <= a+b < t["n"] and a+b > s)
+                last = (np.ceil((s+10)*fs)-1+int(10*fs)//2)/fs
+                lost.append(last >= first)
+    for key, count in changes.items():
+        print(" ", key, count)
+    if lost:
+        print("  final sample at or after first click", sum(lost), "of", len(lost))
+
+
 def run(codas, folder):
     files, parent = verified_source(codas, folder)
     import after_review as ar
     L = parent.L
     tags = L.load(codas, [folder])
     assert {t["tag"] for t in tags} == set(files)
-    for name, file in files.items():
-        assert L.s06.loadmat(file, variable_names=["fs"])["fs"].item() == (12.5 if name == "sw16_134a" else 10)
+    rates = {name: L.s06.loadmat(file, variable_names=["fs"])["fs"].item()
+             for name, file in files.items()}
+    assert all(hz == (12.5 if name == "sw16_134a" else 10) for name, hz in rates.items())
     print("tags", len(tags), "non-wearer ends", sum(len(t["calls"]) for t in tags))
     for act, width in [("turns sharply", 11), ("swims harder", 15)]:
         print(act)
@@ -110,6 +148,8 @@ def run(codas, folder):
                 for day, _, _, a, b in rows:
                     marks[day] += int(a)
                 print("  events", " ".join(f"{day}={marks[day]}" for day in days))
+
+        trace_anchor(tags, act, masks, rates)
 
 
 if __name__ == "__main__":

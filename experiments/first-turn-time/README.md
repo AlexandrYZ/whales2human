@@ -63,16 +63,21 @@ The [published routine](../largest-hidden-effect/after_review.py)
 counts back 30 seconds from the **end** of a coda and excludes seconds
 also after another. We restrict eligible seconds and events together.
 The ten-second check allows the final turn bin to start before the
-coda. For the full score the bin must finish too. For effort include
-the centred means. No upcoming or ongoing listed non-wearer coda can
-start before that score finishes. We keep the same original reference
-and only-after comparison even when changing the earlier anchor.
+coda. For the full score that bin must finish too. Include the centred
+means for effort. All five effort marks lost at this step use sensor
+samples at or after the first click. This leaves 27 earlier turn marks
+on 13 contributing dates and 8 effort marks on 9 dates.
 
-This leaves 27 earlier turn marks on 13 contributing dates and 8
-effort marks on 9 contributing dates. The earlier effort interval
-includes one. Anchoring at the first click brings in three more effort
-marks, with a lower limit above one. Both point estimates exceed
-the later estimate. This supports heightened activity around codas.
+**Why the effort interval changes.** Counting back from the first click
+adds 79 eligible seconds and three marks. All three fall 29.30–29.75 s
+before the first click and more than 30 s before the last. Only one
+had contributed to the original comparison as a control. The other two
+had no matching exposed time on the same tag in the same depth and
+depth-change bins. The reference rule stays fixed, but the matched
+seconds change. The later comparison stays fixed. Both earlier effort
+estimates exceed the later estimate, but only the onset-based lower
+limit clears one when the centred means must fit. For turns the extra
+82 seconds add no marks. This fits heightened activity around codas.
 We cannot identify the actual onset of a movement from its label.
 
 [Counts by date and deletion ranges](all_calls.txt) · [Boundary
