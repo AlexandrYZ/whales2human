@@ -67,6 +67,26 @@ def events(root, tag, on, off, x):
                 yield start, 0 if label == "1+1+3" else 1 if other else 2
 
 
+def delayed_gain(r, g, dh):
+    """Check noiseless transfer from pair counts without building any trace."""
+    short = [2 * (1 - cos(pi * (2 * k + 1) / 25)) for k in range(25)]
+    delayed = np.diff(np.r_[np.zeros(26), short, 0])
+    pairs = np.zeros((3, 3, 101), dtype=int)
+    for start, group in zip(r, g, strict=True):
+        lag = r - start
+        keep = abs(lag) <= 50
+        np.add.at(pairs[group], (g[keep], 50 + lag[keep]), 1)
+    # Lag is second start minus first. Multiply the first curve at k
+    # by the second at k-lag and sum over k.
+    gram = pairs @ np.correlate(dh, dh, "full")
+    cross = pairs @ np.correlate(dh, delayed, "full")
+    v = np.array([1.0, -1.0, 0.0])
+    gain = v @ np.linalg.solve(gram, cross @ (v / 2))
+    isolated = (dh @ delayed) / (dh @ dh)
+    assert gain < 0 < isolated
+    return gain, isolated
+
+
 def check(root):
     rng = np.random.default_rng(4034)
     h = np.array([1 - cos(pi * (2 * i + 1) / 50) for i in range(50)])
@@ -105,7 +125,10 @@ def check(root):
             signed.append([shared[common], separate[common], independent])
             if sign == 1:
                 hits = (shared > 0) & (shared < 0.024)
-                print(tag, len(r), hits.sum(), "of 60")
+                gain, isolated = delayed_gain(r, g, dh)
+                print(
+                    tag, len(r), hits.sum(), "of 60", f"{gain:+.7f}", f"{isolated:+.7f}"
+                )
         all_scores.append(signed)
     positive, negative = np.mean(all_scores, axis=0)
     counts = ((positive > 0) & (negative < 0)).sum(axis=1)

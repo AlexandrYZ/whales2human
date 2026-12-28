@@ -22001,6 +22001,8 @@ can weight any other table: give it a CSV with the columns date, estimate and se
 
 [Posture after a recent own call](roll-return/README.md) matches earlier motion and calling on six reused dates. Only one pair follows recent wearer calls on both sides. The report lists the inputs and replay command.
 
+[T-4034 · Shared posture backgrounds](../theories/failed/overlap-background.md) · [Plan](overlap-background/plan.md) · [Replay](overlap-background/README.md). Two implementations recover both signs 8048/10000 times on shared traces versus 9321 with independent backgrounds.
+
 ## Alike codas, alike moves
 
 [T-1079](../theories/failed/same-call.md) · [plan and definitions](same-call/plan.md) ·

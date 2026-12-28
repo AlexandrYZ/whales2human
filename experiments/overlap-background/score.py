@@ -126,19 +126,23 @@ def schedule(tag, marks, x, total):
     return np.array(list(retained.values())).T
 
 
-def fit(x, r, arm, separate):
+def traces(length, r, arm, separate, shape):
+    if separate:
+        return np.eye(3)[arm, None, :] * np.pad(shape, 1)[None, :, None]
+    levels = np.zeros((length, 3))
+    np.add.at(levels, (r[:, None] + np.arange(50), arm[:, None]), shape)
+    return levels[None]
+
+
+def fit(x, r, arm, separate, template=H, late=None):
     """Return one score contribution per trace for each offset and challenge."""
+    levels = traces(len(x), r, arm, separate, template)
     if separate:
         # A disjoint 52-sample block per mark. No joining differences.
         t = r[:, None] + np.arange(-1, 51)
-        levels = np.eye(3)[arm, None, :] * np.pad(H, 1)[None, :, None]
         at = np.arange(1, 52)
     else:
-        levels = np.zeros((len(x), 3))
-        np.add.at(levels, (r[:, None] + np.arange(50), arm[:, None]), H)
         at = np.unique(r[:, None] + np.arange(51))
-        levels = levels[None]
-        t = np.arange(len(x))[None]
     design = levels[:, at] - levels[:, at - 1]
     flat = design.reshape(-1, 3)
     rank = np.linalg.matrix_rank(flat)
@@ -150,6 +154,13 @@ def fit(x, r, arm, separate):
     def estimate(y):
         return np.sum(weights * (y[:, at] - y[:, at - 1]), axis=1)
 
+    if late is not None:
+        delayed = traces(len(x), r, arm, separate, late) @ (V / 2)
+        gain = estimate(delayed).sum()
+        delta = delayed[:, at] - delayed[:, at - 1]
+        refit = np.linalg.lstsq(flat, delta.ravel(), rcond=None)[0] @ V
+        np.testing.assert_allclose(refit, gain, atol=1e-12)
+
     shift_gain = [estimate(np.roll(pulse, d, axis=1)).sum() for d in (-1, 1)]
     # For isolated traces each endpoint is zero before shifting.
     np.testing.assert_allclose(estimate(pulse).sum(), A, atol=1e-12)
@@ -160,6 +171,9 @@ def fit(x, r, arm, separate):
         else:
             y = np.roll(x, -10 * d)[None]  # fitted samples never wrap
         error = estimate(y)
+        if late is not None:
+            out.append(error)
+            continue
         clipped = []
         for sign in (1, -1):
             planted = y + sign * pulse
@@ -171,6 +185,8 @@ def fit(x, r, arm, separate):
         out.append([error, *clipped])
     out = np.asarray(out)
     assert np.isfinite(out).all()
+    if late is not None:
+        return out[:-1], gain
     print(
         "isolated" if separate else "shared",
         "rank",
@@ -232,6 +248,32 @@ def compare(label, hit):
     return p[0], diff.mean(), diff.mean() - width
 
 
+def shape_check(panels):
+    late = np.r_[np.zeros(25), 2 * (1 - np.cos(2 * np.pi * (np.arange(25) + 0.5) / 25))]
+    np.testing.assert_allclose(late.mean(), 1)
+    for name, template in [("original", H), ("matched", late)]:
+        rng = np.random.Generator(np.random.PCG64(4034))
+        gains, errors = [], []
+        for tag, (x, r, arm) in panels.items():
+            shared, g = fit(x, r, arm, False, template, late)
+            parts, u = fit(x, r, arm, True, template, late)
+            common = rng.integers(60, size=DRAWS)
+            individual = rng.integers(60, size=(DRAWS, len(r)))
+            independent = parts[individual, np.arange(len(r))].sum(axis=1)
+            errors.append([shared[common, 0], parts.sum(axis=1)[common], independent])
+            gains.append([g, u, u])
+            print(
+                tag,
+                name,
+                f"gain shared {g:+.7f} isolated {u:+.7f}",
+                "shared /60",
+                (abs(shared) < A * g).sum(),
+            )
+        # A negative transfer reverses the order on every background.
+        threshold = A * np.mean(gains, axis=0)[:, None]
+        compare(name, abs(np.mean(errors, axis=0)) < threshold)
+
+
 def main(root):
     pins = {
         Path(p).name: h
@@ -264,6 +306,8 @@ def main(root):
         20,
         17,
     ]
+    if sys.argv[2:] == ["--late"]:
+        return shape_check(panels)
     rng = np.random.Generator(np.random.PCG64(4034))
     scores, lags = zip(*(simulate(tag, *panel, rng) for tag, panel in panels.items()))
     errors = np.array(scores)[:, :, :, 0]

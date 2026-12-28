@@ -43,6 +43,25 @@ out of 60 are for common shifts. Per-date counts out of 10000 include
 resampled shifts for comparability with the independent draws.
 The unshifted diagnostic is the same in both isolated designs.
 
+The [first plan](https://github.com/ormeilu/whales2human/commit/3ffb9cd5ae6aaa194884f5ea1ea96eb69be8896c)
+preceded scoring. We committed [primary results](https://github.com/ormeilu/whales2human/commit/6342b42070516d0bed95af66fee8bd9eadad1564)
+and a [second plan](https://github.com/ormeilu/whales2human/commit/637ddba9f06b4d7276fce90b18bd4949c8abea68)
+before opening [the draft](https://github.com/DenisSergeevitch/whales2human/pull/4292).
+We ran this second check after opening it.
+
+```sh
+python -I experiments/overlap-background/score.py "$INPUTS" --late
+```
+
+Expect [0, 1, 1 and then 10000 in each design](late.txt).
+The independent check also verifies the late pulse's noiseless gain.
+For each ordered pair with start difference from −50 to 50 samples,
+count the product of the fitted first differences at that lag in the
+normal matrix. Replace the second curve by the injected one for the
+cross product. Solve the three normal equations. The lag-zero product
+for a single pulse divided by its fitted energy gives the isolated
+gain. No tag samples enter this calculation.
+
 ## What the three fits separate
 
 Let D contain first differences of the three class pulse trains. For

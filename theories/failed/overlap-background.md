@@ -1,6 +1,6 @@
-# When do overlapping calls help recover a planted change in posture?
+# T-4034 · When do overlapping calls help recover a planted change in posture?
 
-28 December 2026 · @ormeilu with OpenAI Codex · exploratory method test ·
+28 December 2026 · [#4292](https://github.com/DenisSergeevitch/whales2human/pull/4292) · @ormeilu with OpenAI Codex · exploratory method test ·
 [Plan before scoring](../../experiments/overlap-background/plan.md) ·
 [Replay](../../experiments/overlap-background/README.md) ·
 [Movement guide](../current/listener-summary.md)
@@ -94,6 +94,42 @@ measures threshold crossings on shifted backgrounds that can contain
 real responses. The intervals in the output describe Monte Carlo
 variation conditional on six spent dates. Repeated shifts create
 no new biological observations.
+
+## A late movement reverses the estimate even without background motion
+
+After seeing the primary scores we [planned](../../experiments/overlap-background/shape-plan.md)
+a second injection. The mean is unchanged. The pulse starts halfway
+through the window and takes 2.5 seconds to rise and fall. With the
+original five-second template, **all six shared schedules give the wrong
+sign on a motionless background**.
+
+The gain below is the noiseless estimate divided by the planted contrast.
+The last column counts successes when the fit knows the late shape.
+
+| Tag | Original fit, shared gain | Late fit, shared successes /60 |
+| --- | ---: | ---: |
+| 106a | −.292 | 42 |
+| 061b | −.302 | 60 |
+| 078a | −.031 | 60 |
+| 085a | −.292 | 60 |
+| 090b | −.255 | 59 |
+| 100b | −.195 | 59 |
+
+In isolation the two pulse shapes have nearly orthogonal first
+differences (gain +.000079). On a shared trace, products between
+neighbouring pulses also enter the fit. An independent sum over pairs
+by their separation reproduced each negative gain. At −.302, for
+example, planting +.012 yields about −.00362 and planting −.012 yields
++.00362. Adding one background error to both cannot repair the reversed
+order.
+
+Over the pooled draws the original fit recovered both signs **0, 1
+and 1 times** in the three designs. With the correct late template
+each recovered both in 10,000/10,000 pooled draws ([output](../../experiments/overlap-background/late.txt)).
+The shared fit still missed 18/60 shifts on 106a alone. Duration and
+latency changed together. Neither template has been established on
+whales. Keep this constructed counterexample separate from the primary
+prediction.
 
 ## Coverage and limits
 
