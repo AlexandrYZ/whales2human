@@ -152,14 +152,12 @@ class Relations(unittest.TestCase):
             self.assertIn(shown, out)
         self.assertNotIn("see it", out)
 
-    def test_steps_for_a_source_or_for_a_plan_that_names_it(self):
+    def test_steps_for_a_source(self):
         self.offer("tags/faults")
         self.offer("codas/twice", Data="[S060](../../SOURCES.md)")
-        self.write("plan.md", "We use S06 and no other.")
-        for what in ("S06", "plan.md"):
-            out = self.run_tool(what)[1]
-            self.assertIn("tags/faults", out)
-            self.assertNotIn("codas/twice", out)
+        out = self.run_tool("S06")[1]
+        self.assertIn("tags/faults", out)
+        self.assertNotIn("codas/twice", out)
 
     def test_check_names_what_is_not_in_order(self):
         self.write("relations/tags/list.csv", "a")

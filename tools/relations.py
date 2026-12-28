@@ -2,7 +2,6 @@
 
     python3 -I tools/relations.py                            open steps, the shortest first
     python3 -I tools/relations.py S06                        only those that concern a source of SOURCES.md
-    python3 -I tools/relations.py experiments/mine/plan.md   or the sources that a page, plan or program names
     python3 -I tools/relations.py relations/X/Y.md           one offer: what is done, what is open
     python3 -I tools/relations.py cold relations/X/Y.md      for a cold reading: only what they would see first
     python3 -I tools/relations.py use S06                    where people stumbled over a source, the start of a use report
@@ -248,9 +247,6 @@ def main(args, root=ROOT):
         print(*board(found, lambda o: o is offer), sep="\n")
     elif not first:
         print(*board(found), sep="\n")
-    elif len(args) == 1 and (root / first).is_file():
-        words = text(root / first)
-        print(*board(found, lambda o: any(named(s, words) for s in re.findall(r"\[(S[A-Z0-9-]+)\]", o.line.get("Data", "")))), sep="\n")
     elif len(args) == 1 and re.fullmatch(r"S[A-Z0-9-]+", first):
         print(*board(found, lambda o: named(first, o.line.get("Data", ""))), sep="\n")
     else:

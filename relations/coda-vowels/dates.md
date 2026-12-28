@@ -18,9 +18,9 @@
 | Offered | |
 | Came of it | |
 
-## Small steps for others
+## The same dates in S19A
 
-- [ ] 2 min: Does your own study read the dates of S19A? Compare the day of each of its 3,933 rows, as your program has it, with [encounters.csv](../../tools/encounters.csv). All should agree. A program that reads the month first gets 1,021 of them wrong. And 52 rows of `sw133a` have no time of day for the tag.
+[encounters.csv](../../tools/encounters.csv) has the day of each of its 3,933 rows. A program that reads the month first gets 1,021 of them wrong. 52 rows of `sw133a` have no time of day for the tag.
 
 ## Five-minute check
 

@@ -2,7 +2,7 @@
 
 On 27 December 2026 our use log names one table of sperm whale calls, S19A, in 1,123 pull requests under 115 names (`python3 -I tools/relations.py use S19A`, at fb5dff9b72). On the way people found where its clocks disagree and which calls stand in it twice. No page of ours says that the team that made it was told. So far we have mostly asked such teams for something ([#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062)). Here we bring something first.
 
-**One page is one offer: one thing that somebody outside can use in their own work, even if they never answer.** An empty line in its table, or a missing check beside it, is open work.
+**One page is one offer: one thing that somebody outside can use in their own work, even if they never answer.** An empty line in its table, or a missing check beside it, is an open step for whoever likes to help.
 
 We begin with the teams whose data we use. For anybody else, a journal or a reporter who writes on whales for example, it is the same page with the same steps: `For` says who it is, `They say` what they look for, and `Way` how one reaches them.
 
@@ -10,10 +10,7 @@ We begin with the teams whose data we use. For anybody else, a journal or a repo
 
 **A first try takes two minutes and nothing is sent anywhere:** `python3 -I tools/relations.py cold relations/coda-vowels/dates.md` shows what a stranger sees of an offer. What is it, and what would you do with it? Write that down, and the step `read` is done.
 
-```sh
-python3 -I tools/relations.py                            # what is open, the shortest first
-python3 -I tools/relations.py experiments/mine/plan.md   # only what concerns the sources that you use anyway
-```
+`python3 -I tools/relations.py` lists what is open, the shortest first.
 
 | Step | Minutes | What you add |
 | --- | ---: | --- |
@@ -25,7 +22,7 @@ python3 -I tools/relations.py experiments/mine/plan.md   # only what concerns th
 
 *The minutes are our guess for somebody who lets a program or an agent do the counting. By hand it takes longer.*
 
-**Nothing here is a duty.** A step is one small file or one line. If it concerns the data of a pull request that you have anyway, it can travel there. **Otherwise open none:** put your files on a branch of your fork and give the keeper the link, [KEEPERS.md](KEEPERS.md) says where. You decide whether anything is posted. The keeper brings them all in one pull request a week, and you stay the author. Small steps on a page are ticked, `- [x]`, with a link to the result. The best check is the one that you have just made for your own study.
+**Nothing here is a duty.** A step is one small file or one line. If it concerns the data of a pull request that you have anyway, it can travel there. **Otherwise open none:** put your files on a branch of your fork and give the keeper the link, [KEEPERS.md](KEEPERS.md) says where. You decide whether anything is posted. The keeper brings them all in one pull request a week, and you stay the author. Small steps on a page are ticked, `- [x]`, with a link to the result.
 
 A file begins with its verdict, `**Holds.** @YOU, 2027-01-03` or `**Does not hold.**`, `**Clear.**` or `**Not clear.**`, and then says how you did it, and whether an agent did. **A no is worth as much as a yes:** it stops the offer. With this line a person signs. If an agent counted and nobody has looked at it yet, call the file `agent-count-YOU.md`: it stays beside the page for whoever signs, and the step stays open.
 
