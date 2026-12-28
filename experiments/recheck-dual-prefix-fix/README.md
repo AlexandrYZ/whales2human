@@ -30,7 +30,7 @@ At released clocks, 5,409 landmarks were in the pairwise timestamp spans and 246
 
 ## Single-tag calibration
 
-Of 20,754 clock landmarks, 17 had incomplete pressure coverage, 15,638 failed the shallow-phase rule and 1,636 lacked a qualifying prior dive. The 3,463 remaining opportunities included 34 short-only excursions treated as no exit. With a recent GPS fix, 852/1,781 (47.84%) exited. Without one, 950/1,682 (56.48%) exited. The phase, tag and six-hour adjustment reduced the difference from −8.64 to −3.22 points. Omitting the tag with the most matched fix-positive opportunities gave 56.05% versus 59.95% (−3.90 points; 405 versus 345 opportunities).
+Of 20,754 clock landmarks, 17 had incomplete pressure coverage, 15,638 failed the shallow-phase rule and 1,636 lacked a qualifying prior dive. The 3,463 remaining opportunities included 34 short-only excursions treated as no exit. With a recent GPS fix, 852/1,781 (47.84%) exited. Without one, 950/1,682 (56.48%) exited. The phase, tag and six-hour adjustment reduced the difference from −8.64 to −3.22 points. Omitting the tag with the most matched fix-positive opportunities gave 56.05% versus 59.95% (−3.90 points; 405 versus 345 opportunities). Post hoc, following [@crimeacs' review](https://github.com/DenisSergeevitch/whales2human/pull/4000#issuecomment-8122356893), an exact whole-tag bootstrap over the nine supported tags gives a 95% interval of -10.42 to +1.36 points, with 8.47% of draws at or above zero. Omitting tag 4400837 leaves 526 matched fix-positive opportunities and a -1.62-point difference. Six tags are negative and three positive. The pooled -3.22 points is descriptive and does not establish a selection effect.
 
 | Deployment or tag | Raw fix / no fix | Matched fix / no fix | Adjusted fix minus no fix |
 | --- | ---: | ---: | ---: |
@@ -58,6 +58,12 @@ python -I -X utf8 experiments/recheck-dual-prefix-fix/score.py INPUT_DIR --cases
 python -I -X utf8 experiments/recheck-dual-prefix-fix/check.py INPUT_DIR --cases PRIVATE_CASES.json
 ```
 
-Adding `--coverage-only` reports support before printing outcome estimates and produces no case file. Expect nominal paired support `[6,4,2]` in other/dual/block order, strict support `[0,0,0]`, and a single-tag difference of `−0.0322374`. The checker should return `"verified": true`.
+Adding `--coverage-only` reports support before printing outcome estimates and produces no case file. Expect nominal paired support `[6,4,2]` in other/dual/block order, strict support `[0,0,0]`, and a single-tag difference of `−0.0322374`. To reproduce the post hoc tag sensitivity from the private ledger, run the following command. It enumerates all multinomial tag draws with replacement, pooling matched fix-positive weights in each draw. This differs from the planned largest-tag omission and does not change the paired result.
+
+```sh
+python -I -X utf8 experiments/recheck-dual-prefix-fix/posthoc_tags.py PRIVATE_CASES.json
+```
+
+The checker should return `"verified": true`.
 
 The 2007 pair opportunities overlap [#1540](https://github.com/DenisSergeevitch/whales2human/pull/1540), [#1565](https://github.com/DenisSergeevitch/whales2human/pull/1565), [#1669](https://github.com/DenisSergeevitch/whales2human/pull/1669), [#2430](https://github.com/DenisSergeevitch/whales2human/pull/2430) and [#2544](https://github.com/DenisSergeevitch/whales2human/pull/2544). The ten calibration tags were used in [#3068](https://github.com/DenisSergeevitch/whales2human/pull/3068). A next test needs independently synchronized paired pressure tags, logged Fastloc attempts and enough matched dual-visible and other landmarks across encounters. These inputs do not establish acoustic reception or coordination.
