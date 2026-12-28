@@ -102,8 +102,9 @@ def main():
             if cn is not None and int(round(cn)) in MED_DUPS:
                 continue
             dt = (r.get("date") or "").strip()
+            nc = pfloat(r.get("nclicks"))
             icis = [v for k in range(1, 26) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
-            if dt and len(icis) >= 3:
+            if dt and len(icis) >= 3 and nc is not None and int(round(nc)) == len(icis) + 1:
                 rows.append({"date": dt, "loc": (r.get("loc") or "").strip(), "year": (r.get("year") or "").strip(), "icis": icis})
     scored = json.loads(args.score_json.read_text(encoding="utf-8"))["results"]
     max_diff = 0.0

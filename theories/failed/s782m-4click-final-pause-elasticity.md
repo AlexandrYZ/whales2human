@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-Within 4-click clean, deduplicated Mediterranean codas (`nclicks == 4`) in reused `S782M`, does total coda duration (`sum(ICIs)`) predict the closing-pause ratio `ln(ICI3 / (0.5 * (ICI1 + ICI2)))` consistently across dates, years (`G2`), `BAL` (`G3`), and `HEL` (`G4`)? Across `78` qualifying dates (`3182` codas), `P1` is **`-0.1089`** (`32/78` positive dates, `p = 0.0815`, 95% CI `[-0.2252, 0.0077]`). Guards: `G1` `-0.0864` (`U=60`, `p=0.2124`), `G2` (`year`) `-0.1868` (`U=15`, `p=0.0285`), `G3` (`BAL`) `-0.2662` (`U=40`, `p=0.0020`), `G4` (`HEL`) `0.0939` (`U=40`, `p=0.2542`). Outcome: **`NOT_SUPPORTED`**.
+Within 4-click clean, deduplicated Mediterranean codas (`nclicks == 4`) in reused `S782M`, does total coda duration (`sum(ICIs)`) predict the closing-pause ratio `ln(ICI3 / (0.5 * (ICI1 + ICI2)))` consistently across dates, years (`G2`), `BAL` (`G3`), and `HEL` (`G4`)? Across `78` qualifying units (`3181` items), `P1` is **`-0.1088`** (`32/78` positive, `p = 0.0819`, 95% CI `[-0.2251, 0.0079]`). Guards: `G1` `-0.0863` (`U=60`, `p=0.2134`), `G2` `-0.1868` (`U=15`, `p=0.0287`), `G3` `-0.2662` (`U=40`, `p=0.0020`), `G4` `0.0941` (`U=40`, `p=0.2537`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units | Codas | `mean_stat` | `p_val` | Pos units | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (All clean, `T-3340`-deduplicated `S782M` codas, by `date` (`>= 6` codas/date).) | 78 | 3182 | `-0.1089` | `0.0815` | `32/78` | `[-0.2252, 0.0077]` |
-| **`G1`** (High-sample dates (`>= 15` codas/date).) | 60 | 2999 | `-0.0864` | `0.2124` | `25/60` | `[-0.2146, 0.0544]` |
-| **`G2`** (Clustered by survey `year` (mean of per-date stats per `year`).) | 15 | 3182 | `-0.1868` | `0.0285` | `6/15` | `[-0.3280, -0.0420]` |
+| **`P1`** (All clean, `T-3340`-deduplicated `S782M` codas, by `date` (`>= 6` codas/date).) | 78 | 3181 | `-0.1088` | `0.0819` | `32/78` | `[-0.2251, 0.0079]` |
+| **`G1`** (High-sample dates (`>= 15` codas/date).) | 60 | 2998 | `-0.0863` | `0.2134` | `25/60` | `[-0.2145, 0.0545]` |
+| **`G2`** (Clustered by survey `year` (mean of per-date stats per `year`).) | 15 | 3181 | `-0.1868` | `0.0287` | `6/15` | `[-0.3280, -0.0420]` |
 | **`G3`** (Balearic sub-basin only (`loc == 'BAL'`), by `date` (`>= 6` codas/date).) | 40 | 1971 | `-0.2662` | `0.0020` | `11/40` | `[-0.4099, -0.1139]` |
-| **`G4`** (Hellenic sub-basin only (`loc == 'HEL'`), by `date` (`>= 6` codas/date).) | 40 | 1211 | `0.0939` | `0.2542` | `24/40` | `[-0.0664, 0.2518]` |
+| **`G4`** (Hellenic sub-basin only (`loc == 'HEL'`), by `date` (`>= 6` codas/date).) | 40 | 1210 | `0.0941` | `0.2537` | `24/40` | `[-0.0662, 0.2522]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Mixture of distinct 4-click coda types (`3+1` vs. `4R`) with different baseline durations.
 - **Next decisive test:** Test closing-pause elasticity strictly within a single `3+1` coda class on independent recordings.
+
+
+
+**Source-count validation (`codanum 5649`):** Both `score.py` and `check.py` enforce `nclicks == len(icis) + 1` in addition to `len(icis) == 3`, excluding `codanum 5649` (`HEL`, `2006-08-09`, which lists `nclicks = 5` with only 3 positive intervals) to leave `3181` verified 4-click codas overall and `1210` in `HEL`.
 
 ## Reproduction
 
