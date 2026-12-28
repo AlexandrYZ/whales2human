@@ -4,7 +4,7 @@
 
 ## Ready, not sent
 
-**One at a time.** The first, second and fourth go to authors from one laboratory, the Scripps Acoustic Ecology Laboratory. We would begin with the fourth, because it is about a published result, and send the next when it is answered or after two weeks. The third and the fifth go to other teams and can go at any time.
+**One at a time.** The first, second and fourth go to authors from one laboratory, the Scripps Acoustic Ecology Laboratory. We would begin with the fourth, because it is about a published result, and send the next when it is answered or after two weeks. The third goes to another team and can go at any time. **The fifth, too, but please not yet:** we are counting 2016 ourselves and will put the answer into it, on 29 December.
 
 | To | What it is about | What they get from it | Facts |
 | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ https://github.com/DenisSergeevitch/whales2human
 </details>
 
 <details>
-<summary>The fifth letter, on Monterey, ready to be sent</summary>
+<summary>The fifth letter, on Monterey, not yet: it waits for our own count of 2016 on 29 December</summary>
 
 **Address:** the corresponding author in [the paper](https://doi.org/10.1186/s40462-024-00500-x).
 
