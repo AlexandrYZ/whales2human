@@ -280,6 +280,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3655 Norwegian click clock](trio-click-clock.md) finds agreement at regular train ends despite a depth mismatch. Check the direct arrival on 199c.
 
+[T-4306 · Repeated review of possible omissions](review-bounds.md) A nonmonotone score narrows a population guarantee. How large can shared errors and hidden counts get in a verified gap?
+
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
 [T-3359 · Shared hunting clicks and strokes](caller-controls.md) has nine close comparisons, even with flexible timing. New pairs need verified arrivals and stroke times during comparable searches.
@@ -343,8 +345,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
-
-[T-4306 · Repeated review of possible omissions](review-bounds.md) A nonmonotone score narrows a population guarantee. How large can shared errors and hidden counts get in a verified gap?
 
 | Track | What a new contributor could bring |
 | --- | --- |
