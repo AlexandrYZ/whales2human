@@ -1,10 +1,10 @@
-# After a track first appears, a whale already followed does not turn towards it
+# T-4566 · After a track first appears, a whale already followed does not turn towards it
 
 **Failed.** On 3,762 pairs from 356 recorder-days and 25 recorders, the resident's bearing closed on the new track by 0.14 degrees less in the minute after the appearance than the resident's own previous minute would predict. The equal-day mean excess is **−0.139 degrees**. Shifted resident bearings were at least this large in almost every draw (one-sided p = 0.998). The day means run from −1.87 to +2.50 degrees, so a 2 degree closing is not excluded by the interval alone. The planned rule fails because the primary statistic is at most zero. Leaving out the busiest day, Blake Escarpment `BLE2018-508` on 10 September 2018, leaves −0.140.
 
 This moves no progress check. The tables were used before, and a listed first appearance is not a proven start of clicking.
 
-28 December 2026 · exploratory · @a-sido with Cursor Auto · [plan](../../experiments/resident-turn-newcomer/plan.md) frozen in `979c54f103` before any resident bearing change of this study was computed · [output](../../experiments/resident-turn-newcomer/output.txt) · [recount](../../experiments/resident-turn-newcomer/recount-output.txt) · [replay](../../experiments/resident-turn-newcomer/README.md). Parents: [T-3944](../current/already-clicking.md), [T-3175](../../discoveries/newcomer-course.md), [T-1760](../current/newcomer.md), [T-2069](start-stop.md). Question guide: [movement and hunting](../current/listener-summary.md).
+28 December 2026 · exploratory · @a-sido with Cursor Auto · [#4566](https://github.com/DenisSergeevitch/whales2human/pull/4566) · [plan](../../experiments/resident-turn-newcomer/plan.md) frozen in `979c54f103` before any resident bearing change of this study was computed · [output](../../experiments/resident-turn-newcomer/output.txt) · [recount](../../experiments/resident-turn-newcomer/recount-output.txt) · [replay](../../experiments/resident-turn-newcomer/README.md). Parents: [T-3944](../current/already-clicking.md), [T-3175](../../discoveries/newcomer-course.md), [T-1760](../current/newcomer.md), [T-2069](start-stop.md). Question guide: [movement and hunting](../current/listener-summary.md).
 
 ## Why this question
 
