@@ -118,3 +118,15 @@ can share animals and pulses. No power to exclude biological effects.
 Check recoveries and scores separately from exported marks or raw slices.
 Replay from root with python3 -I experiments/ble-beat-loss/fetch.py DATA
 then python3 -I experiments/ble-beat-loss/score.py DATA OUT.
+
+### Implementation note, 28 December 2026 before scoring
+
+The right edge is the exclusive slice length. A cut at t+128 retains
+samples through t+127. A truncated current second still uses its whole
+preceding second, including the energy at its end minus eight samples.
+A zero norm at a particular shift disqualifies that shift. For the last
+possible anchor at 705 the 2.3P window ends before file second
+175 + 331 + 2 + 2.76 = 510.76. No censoring by the label grid.
+Report zero-opportunity dates separately and compute means on dates
+with decisions. Export a private intermediate list of all detected
+marks for the independent check. No amplitude fitting.
