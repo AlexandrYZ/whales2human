@@ -1,6 +1,15 @@
 //! Sound in, sharp peaks out.
 use rustfft::{num_complex::Complex, FftPlanner};
 
+/// A stretch of a longer sound: `from` = its first sample, `n` = samples of the whole. Long recordings are never held whole.
+#[derive(Clone, Debug)]
+pub struct Part { pub x: Vec<f32>, pub from: usize, pub n: usize }
+impl Part {
+    pub fn whole(x: Vec<f32>) -> Self { Part { n: x.len(), x, from: 0 } }
+    /// Samples `a`..`b` of the whole sound.
+    pub fn cut(&self, a: usize, b: usize) -> &[f32] { assert!(a >= self.from && b <= self.from + self.x.len(), "asked for {a}..{b}, have {}..{}", self.from, self.from + self.x.len()); &self.x[a - self.from..b - self.from] }
+}
+
 /// Second-order section, run forwards and backwards so that nothing shifts in time.
 struct Biquad { b: [f64; 3], a: [f64; 2] }
 impl Biquad {
@@ -38,6 +47,24 @@ pub fn band(x: &[f32], fs: f64, lo: f64, hi: f64) -> Vec<f64> {
     for f in &s { f.run(&mut y); }
     y.reverse();
     y
+}
+
+/// The same band run once, forwards: a click stays sharp at its start and its tail stays behind it.
+pub fn band_once(x: &[f32], fs: f64, lo: f64, hi: f64) -> Vec<f64> {
+    let mut y: Vec<f64> = x.iter().map(|&v| v as f64).collect();
+    for q in [0.541196, 1.306563] { Biquad::new(fs, lo, q, true).run(&mut y); if hi < 0.49 * fs { Biquad::new(fs, hi, q, false).run(&mut y); } }
+    y
+}
+
+/// Squared envelope (analytic signal).
+pub fn power(y: &[f64]) -> Vec<f64> {
+    let n = y.len();
+    let mut p = FftPlanner::new();
+    let mut z: Vec<Complex<f64>> = y.iter().map(|&v| Complex::new(v, 0.0)).collect();
+    p.plan_fft_forward(n).process(&mut z);
+    for (i, v) in z.iter_mut().enumerate() { *v *= if i == 0 || 2 * i == n { 1.0 } else if 2 * i < n { 2.0 } else { 0.0 }; }
+    p.plan_fft_inverse(n).process(&mut z);
+    z.iter().map(|v| v.norm_sqr() / (n * n) as f64).collect()
 }
 
 pub fn median(v: &mut [f64]) -> f64 {

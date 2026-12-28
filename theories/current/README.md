@@ -19,6 +19,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-NUM · An echo program that checks itself](echo-toolbox.md) Tool. `check` and `mark` do the controls that T-3791 left to the user. The command for ships has no verdict. Test `mark` on a second day with tracked whales.
+
 [T-3791 · What one recorder can say about a whale from its echoes](echo-forensics.md) Exploratory tool. An echo alone gives neither depth nor distance, and on a tag it gives the depth only if the tagged whale calls. Repeat the depth rule on another tagged whale.
 
 [T-3806 · Which marked hunting direction changes after a slow-click bout?](slow-angular-paired-response.md) · @hey-dmitri · [#3806](https://github.com/DenisSergeevitch/whales2human/pull/3806) · Eight matched pairs on seven weeks; five tests inconclusive. The later clear-bout design has at most 16 prefix-compatible recordings. Seek fresh verified receivers.
