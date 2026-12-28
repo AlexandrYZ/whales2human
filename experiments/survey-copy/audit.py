@@ -139,6 +139,23 @@ def report(audio, units, start=None):
         print("history test", verdict)
 
 
+def switching_copy(audio, units):
+    """Post-score construction deliberately using the published band labels."""
+    rows = TABLE.read_text().splitlines()[85:96]
+    delays = {}
+    for times, row in zip(units, rows, strict=True):
+        b, a = (64, 24) if row.startswith("L ") else (24, 64)
+        for t, delay in zip(times, [b]*3 + [a]*3):
+            assert delays.setdefault(t, delay) == delay
+            assert t+179+delay <= times[0]+1200
+    assert min(np.diff(sorted(delays))) >= 360
+    edited = audio.copy()
+    for t, delay in delays.items():
+        edited[t-180:t+180, 1] = audio[t-180+delay:t+180+delay, 0]
+    split = [check(edited[:times[0]+1201], times, "real")[1] for times in units]
+    print("post hoc switching copy", len(delays), "centres", sum(split), "splits of", len(split))
+
+
 def main(directory):
     for name, seconds, digest in FILES:
         path = directory / name
@@ -153,6 +170,7 @@ def main(directory):
                 assert len(units) == expected
                 print("histories from", start)
                 report(audio, units, start)
+            switching_copy(audio, units)
         print("three-second blocks")
         report(audio, list(blocks(audio, seconds)))
 

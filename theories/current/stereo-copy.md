@@ -6,6 +6,10 @@ Of 60 recordings 59 were mono. The stereo file gave the same one-sample lag for 
 
 A silent S06 control channel blocked the full comparison. The channel 1 to 3 check is exploratory. No independent second observation established.
 
+## Can resampling make one channel look like two?
+
+In [the PAMGuard follow-up](../../experiments/survey-copy/README.md), @ormeilu checked the six clicks behind each of [#2094's](stereo-spacing.md) eleven later forecasts. Each train allowed a constant delay between channels. No single line of changing delay fit both under the peak rule. All 22 deliberately resampled copies allowed a line. A copy switching delay according to the known train labels gave the same split as the recording in **11/11**. This rules out using that split alone to infer two independent inputs. The earlier forecasts stand.
+
 ## What would change the answer?
 
 Verify channel routing and repeat on documented spaced receivers.
