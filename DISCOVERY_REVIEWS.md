@@ -7544,3 +7544,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4375](https://github.com/DenisSergeevitch/whales2human/pull/4375) · No discovery changed. [T-3148 · Selection at click five](theories/current/sixth-selection.md) reproduces the retrospective comparison. A later click can remove a forecast. Adding A to B’s visible history did not improve prediction on these reused dates. No listener check passed.
 
+
+2026-12-28 · @ormeilu · [#4377](https://github.com/DenisSergeevitch/whales2human/pull/4377) · No discovery changed. The [T-2748 ship audit](experiments/passage-onsets/README.md) found no simultaneous selected passage for the three pairs. This limits a proposed control and supplies no new listener outcome.
