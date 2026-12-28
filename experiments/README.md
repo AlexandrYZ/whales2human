@@ -5326,6 +5326,20 @@ with waveform support. Inputs are checked against [launch](inputs.sha256),
 [later](recipient-pace.sha256), [extra sheets](sensor-shape.sha256)
 and [audio](may-audio.sha256) hashes.
 
+### Opening conflicts
+
+[T-1741 audit](../theories/current/count-conflicts.md) · [Plan and pins](count-surprise/conflict-plan.md).
+Use Python 3.11+ standard library with the S01 dialogue file above and
+the bundled T-3074 list. No manual classification.
+
+```sh
+python3 -I experiments/count-surprise/conflict.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/count-surprise/conflict_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect four deciding conflicts among 116 development returns, one
+robust (804 versus 835, frequency wins), none among 41 later returns.
+
 ## T-1903 · Does a tenth of a second still matter to dip on other tags?
 
 [Result and input versions](../theories/current/northeast-dip.md) · [Plan](northeast-dip/plan.md) · [Analysis](northeast-dip/run.py) · [Check](northeast-dip/check.py)
