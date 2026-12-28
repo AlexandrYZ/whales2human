@@ -1,6 +1,6 @@
-"""A second reading of the same recorders: weekly hours with sperm whales in the laboratory's reports of 2018 to 2020, from the bars of their figures. Looked at after the count
+"""A second reading of the same recorders: weekly hours with sperm whales and with Risso's dolphins in the laboratory's reports of 2018 to 2020, from the bars of their figures. Looked at after the counts
 
-    python3 older.py read 632.pdf 640.pdf 629.pdf 634.pdf     figures 67 and 68, 67 and 68, 72, 69 of the technical memoranda of the Marine Physical Laboratory -> older.csv. Needs pdfimages (poppler) and pillow
+    python3 older.py read 632.pdf 640.pdf 629.pdf 634.pdf     technical memoranda of the Marine Physical Laboratory, sperm whales in figures 67 and 68, 67 and 68, 72, 69 -> older.csv, Risso's dolphins in 75 and 76, 75 and 76, 58, 55 -> older-risso.csv. Needs pdfimages (poppler) and pillow
     python3 older.py score                                    spring in this reading, in the table of Cohen and others, and on the map
 
 cetus.ucsd.edu/docs/reports: MPLTM632-2018, MPLTM640-2020, MPLTM629-2018, MPLTM634-2019. Needs numpy and pandas"""
@@ -18,12 +18,17 @@ import when
 HERE = when.HERE
 HZ, OC, NC, BC, WC, NFC, GS, BP, BS = (when.COLUMNS[c] for c in ("WAT_HZ", "WAT_OC", "WAT_NC", "WAT_BC", "WAT_WC", "NFC", "WAT_GS", "WAT_BP", "WAT_BS"))
 # report, page, picture on it, frame in pixels (top, foot, left, right), hours at the top, place
-PANELS = [("632", 63, 0, 24, 327, 69, 1013, 90, HZ), ("632", 63, 1, 21, 325, 72, 1016, 90, NC), ("632", 63, 2, 35, 447, 102, 1404, 90, OC), ("632", 63, 3, 33, 449, 101, 1403, 90, BC),
+SPERM = [("632", 63, 0, 24, 327, 69, 1013, 90, HZ), ("632", 63, 1, 21, 325, 72, 1016, 90, NC), ("632", 63, 2, 35, 447, 102, 1404, 90, OC), ("632", 63, 3, 33, 449, 101, 1403, 90, BC),
           ("632", 64, 0, 37, 433, 91, 1393, 30, WC), ("632", 64, 1, 37, 419, 94, 1396, 30, BS), ("632", 64, 2, 28, 453, 81, 1383, 4, BP), ("632", 64, 3, 32, 445, 100, 1402, 30, GS),
           *(("640", 69, 0, t, f, 191, 1333, 50, p) for (t, f), p in zip(((33, 391), (471, 830), (910, 1268), (1349, 1707)), (HZ, OC, NC, BC))),
           *(("640", 70, 0, t, f, 191, 1333, h, p) for (t, f), h, p in zip(((33, 391), (471, 830), (910, 1268), (1349, 1707)), (50, 8, 8, 8), (WC, GS, BP, BS)))]
+RISSO = [("632", 71, 0, 22, 313, 88, 1003, 100, HZ), ("632", 71, 1, 25, 314, 88, 1003, 100, OC), ("632", 71, 2, 23, 312, 80, 984, 100, NC), ("632", 71, 3, 21, 311, 83, 991, 100, BC),
+         ("632", 72, 0, 33, 449, 116, 1418, 100, WC), ("632", 72, 1, 37, 451, 110, 1412, 5, GS), ("632", 72, 2, 32, 457, 107, 1409, 5, BP), ("632", 72, 3, 32, 449, 105, 1407, 5, BS),
+         *(("640", 78, 0, t, f, 191, 1333, 28, p) for (t, f), p in zip(((33, 395), (478, 840), (922, 1284), (1367, 1729)), (HZ, OC, NC, BC))),
+         *(("640", 79, 0, t, f, 191, 1333, h, p) for (t, f), h, p in zip(((33, 395), (478, 840), (922, 1284), (1367, 1729)), (3, 28, 3, 3), (GS, WC, BP, BS)))]
 # the two on Norfolk Canyon: first day at the left edge, pixels a day
-NORFOLK = [("629", 65, 1, 11, 198, 42, 595, 64, "2016-04-24", 466 / 365), ("634", 62, 0, 34, 539, 116, 1604, 80, "2017-06-27", 1326 / 304)]
+SPERM_NORFOLK = [("629", 65, 1, 11, 198, 42, 595, 64, "2016-04-24", 466 / 365), ("634", 62, 0, 34, 539, 116, 1604, 80, "2017-06-27", 1326 / 304)]
+RISSO_NORFOLK = [("629", 58, 1, 7, 196, 39, 595, 72, "2016-04-24", 507 / 395), ("634", 55, 0, 31, 535, 122, 1610, 16, "2017-06-27", 1462 / 335)]
 STARTS = {"632": "2016-05-01", "640": "2017-07-01"}  # the first mark of a month on the axis
 
 
@@ -42,18 +47,19 @@ def marks(g, top, left, right):
 
 
 def read(*pdfs):
-    pdfs, out = dict(zip(("632", "640", "629", "634"), pdfs)), []
-    for report, page, number, top, foot, left, right, high, place in PANELS:
-        g = picture(pdfs[report], page, number)
-        t = marks(g, top, left, right)
-        first = pd.Timestamp(STARTS[report])
-        a_day = (t[-1] - t[0]) / 396 if report == "632" else (t[-1] - t[0]) / 335  # to 1 June of the next year
-        out += bars(g, place, top, foot, left, right, high, first, t[0], a_day)
-    for report, page, number, top, foot, left, right, high, first, a_day in NORFOLK:
-        out += bars(picture(pdfs[report], page, number), NFC, top, foot, left, right, high, pd.Timestamp(first), left, a_day)
-    d = pd.DataFrame(out, columns=["place", "day", "hours"]).drop_duplicates(["place", "day"])
-    m = d.groupby(["place", d.day.dt.to_period("M").rename("month")]).hours.agg(days="size", hours_a_week="mean").reset_index()
-    m[m.days >= when.DAYS].round(2).to_csv(HERE / "older.csv", index=False)
+    pdfs = dict(zip(("632", "640", "629", "634"), pdfs))
+    for name, panels, norfolk in (("older.csv", SPERM, SPERM_NORFOLK), ("older-risso.csv", RISSO, RISSO_NORFOLK)):
+        out = []
+        for report, page, number, top, foot, left, right, high, place in panels:
+            g = picture(pdfs[report], page, number)
+            t = marks(g, top, left, right)
+            a_day = (t[-1] - t[0]) / 396 if report == "632" else (t[-1] - t[0]) / 335  # to 1 June of the next year
+            out += bars(g, place, top, foot, left, right, high, pd.Timestamp(STARTS[report]), t[0], a_day)
+        for report, page, number, top, foot, left, right, high, first, a_day in norfolk:
+            out += bars(picture(pdfs[report], page, number), NFC, top, foot, left, right, high, pd.Timestamp(first), left, a_day)
+        d = pd.DataFrame(out, columns=["place", "day", "hours"]).drop_duplicates(["place", "day"])
+        m = d.groupby(["place", d.day.dt.to_period("M").rename("month")]).hours.agg(days="size", hours_a_week="mean").reset_index()
+        m[m.days >= when.DAYS].round(2).to_csv(HERE / name, index=False)
 
 
 def bars(g, place, top, foot, left, right, high, first, x0, a_day):
@@ -68,7 +74,12 @@ def bars(g, place, top, foot, left, right, high, first, x0, a_day):
 
 
 def score():
-    o, c, chart = pd.read_csv(HERE / "older.csv"), pd.read_csv(HERE / "months.csv"), pd.read_csv(HERE / "maps.csv")
+    show("SPERM WHALES", "older.csv", "months.csv", "maps.csv")
+    show("RISSO'S DOLPHINS, by Cohen click Gg1", "older-risso.csv", "control-rissogg1-months.csv", "control-risso-maps.csv")
+
+
+def show(animal, *tables):
+    o, c, chart = (pd.read_csv(HERE / x) for x in tables)
     k = o.merge(c, on=["place", "month"])
     k["m"] = k.month.str[5:].astype(int)
     k = k.merge(chart.rename(columns={"month": "m"})[["place", "m", "km10", "region"]], on=["place", "m"])
@@ -81,11 +92,11 @@ def score():
                 s = {v: x[x.m.isin(when.SEASONS["spring"])][v].mean() / x[v].mean() for v in ("hours_a_week", "index", "km10")}
                 rows.append((x.region.iloc[0], p, a, len(x), *s.values(), rank(x, "hours_a_week", "index"), rank(x, "hours_a_week", "km10"), rank(x, "index", "km10")))
     r = pd.DataFrame(rows, columns=["region", "place", "from", "months", "older", "cohen", "chart", "older_cohen", "older_map", "cohen_map"])
-    print("MARCH TO MAY as a multiple of the mean of the same 11 or 12 months: older reports, Cohen, map. Rank correlation of the months: older with Cohen, older with the map, Cohen with the map")
+    print(f"{animal}, MARCH TO MAY as a multiple of the mean of the same 11 or 12 months: older reports, Cohen, map. Rank correlation of the months: older with Cohen, older with the map, Cohen with the map")
     for x in r.itertuples():
         print(f"   {x.region:<7}{x.place:<21} {x[3]}, {x.months} months   {x.older:.2f} {x.cohen:.2f} {x.chart:.2f}   {x.older_cohen:+.2f} {x.older_map:+.2f} {x.cohen_map:+.2f}")
     n = r[r.region == "north"]
-    print(f"   north: above the mean in {(n.older > 1).sum()} of {len(n)} recorder-years by the older reports, {(n.cohen > 1).sum()} by Cohen, {(n.chart > 1).sum()} on the map. Means {n.older.mean():.2f}, {n.cohen.mean():.2f}, {n.chart.mean():.2f}. Months with the map: older {n.older_map.mean():+.2f}, Cohen {n.cohen_map.mean():+.2f}, older with Cohen {n.older_cohen.mean():+.2f}")
+    print(f"   north: above the mean in {(n.older > 1).sum()} of {len(n)} stretches of 11 or 12 months by the older reports, {(n.cohen > 1).sum()} by Cohen, {(n.chart > 1).sum()} on the map. Means {n.older.mean():.2f}, {n.cohen.mean():.2f}, {n.chart.mean():.2f}. Months with the map: older {n.older_map.mean():+.2f}, Cohen {n.cohen_map.mean():+.2f}, older with Cohen {n.older_cohen.mean():+.2f}")
 
 
 if __name__ == "__main__":

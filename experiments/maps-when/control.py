@@ -2,7 +2,8 @@
 
     python3 control.py months FOLDER                 clicks by month -> control-*-months.csv. FOLDER: the tables of doi.org/10.6076/D1WS32, a copy at zenodo.org/records/10017459
     python3 control.py maps RISSO COMMON             the maps -> control-*-maps.csv. The Rasters folders of the two species, seamap.env.duke.edu/models/Duke/EC. Needs rasterio
-    python3 control.py score                         every number
+    python3 control.py score                         the count of the plan
+    python3 control.py seasons                       looked at after it: season by season, heard and on the map
     python3 control.py made                          made-up animals whose answer is known
 
 Needs numpy and pandas"""
@@ -83,6 +84,22 @@ def score():
     print("ANSWER by the rule of control-plan.md:", *answer(*load(CONTROL)))
 
 
+def seasons():
+    print("LOOKED AT AFTER THE COUNT. Heard and (on the map within 10 km), as multiples of the mean of the year at the place. Places with one year or more")
+    for animal in (CONTROL, "common dolphin"):
+        heard, density, region = load(animal, least=1)
+        wide = [load(animal, least=1, radius=r)[1] for r in ("km50", "km100")]
+        print(animal)
+        north = {}
+        for p, ys in heard.items():
+            h, d = {s: np.mean([when.ratios(a)[s] for a in ys.values()]) for s in when.SEASONS}, when.ratios(density[p])
+            print(f"   {region[p]:<7}{p:<21}" + "  ".join(f"{s} {h[s]:.2f} ({d[s]:.2f})" for s in when.SEASONS) + "   spring year by year " + " ".join(f"{when.ratios(a)['spring']:.2f}" for a in ys.values())
+                  + ", on the map within 50 and 100 km " + " ".join(f"{when.ratios(w[p])['spring']:.2f}" for w in wide))
+            if region[p] == "north":
+                north[p] = [when.ratios(a)["spring"] for a in ys.values()]
+        print(f"   north: more than the mean heard in spring in {sum(x > 1 for v in north.values() for x in v)} of {sum(map(len, north.values()))} recorder-years, on the map at {sum(when.ratios(density[p])['spring'] > 1 for p in north)} of {len(north)} places")
+
+
 def made():
     rng, x = np.random.default_rng(3), 2 * np.pi * np.arange(12) / 12
     region = dict(zip("abcdef", ("north", "north", "middle", "middle", "south", "south")))
@@ -102,5 +119,5 @@ def made():
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    todo = {("months", 1): months, ("maps", 2): maps, ("score", 0): score, ("made", 0): made}.get((step, len(rest)))
+    todo = {("months", 1): months, ("maps", 2): maps, ("score", 0): score, ("seasons", 0): seasons, ("made", 0): made}.get((step, len(rest)))
     todo(*rest) if todo else sys.exit(__doc__)
