@@ -7190,3 +7190,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4062](https://github.com/DenisSergeevitch/whales2human/pull/4062) · No discovery changed and the progress bar is unchanged. [T-4062 · Buzz vs. preceding RC fluke-stroke rate in S299R](theories/failed/s299r-buzz-fluke-rate-vs-rc-fluke-rate.md): `NOT_SUPPORTED` (`P1` `+0.0110`, exact `p_day = 0.02100`, `12` day-clusters; stdlib `check.py` max diff `5.204e-18`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
+2026-12-27 · @kviz781 · [#4063](https://github.com/DenisSergeevitch/whales2human/pull/4063) · No discovery changed and the progress bar is unchanged. [T-4063 · Within-train pitch shift during reliable regular search-click trains in S299R](theories/failed/s299r-rc-pitch-change-within-train.md): `NOT_SUPPORTED` (`P1` `+0.0478`, exact `p_day = 0.00146`, `12` day-clusters; stdlib `check.py` max diff `1.388e-17`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
+
