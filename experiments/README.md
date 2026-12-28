@@ -1255,6 +1255,12 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T02 · Opening shape during a reply](recheck-s01-fresh-opening-shape/README.md) · [Plan](recheck-s01-fresh-opening-shape/plan.md). Replay with Python 3.11+, NumPy and the pinned S01 CSV using the score.py and check.py commands in the analysis. Expect 307 primary pairs and 49 distinguishable predictions.
 
+[T-3956 · Regional rhythm at fixed type](recheck-s782m-shared-type-regional-rhythm-block-transfer/README.md) · [Frozen plan](recheck-s782m-shared-type-regional-rhythm-block-transfer/plan.md) · [Theory](../theories/current/mediterranean-regional-rhythm.md). Replay the score and independent check with pinned S782M CSV outside the checkout. Expect 3 scorable pairs of 5, and visit error 0.07602 vs 0.09635 on 19 date pairs.
+
+[T-3955 · Two-mark participation](recheck-s01-two-mark-participation/README.md) · [Frozen plan](recheck-s01-two-mark-participation/plan.md) · [#3955](https://github.com/DenisSergeevitch/whales2human/pull/3955). Run the two Python replays with pinned S01 and S19A CSVs. Expect 14 issued windows, nine resolved pairs and zero evaluated dates.
+
+[T-3942 · Coda form coverage](recheck-tempo-shape-architecture-transfer/README.md) · [Plan](recheck-tempo-shape-architecture-transfer/plan.md) · [Result](../theories/current/coda-form-coverage.md). Replay score.py and check.py with the three pinned CSVs in the order given in the experiment README. No uneven form met common support.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-3264 · Forecasting a third number](../theories/current/before-third.md) · [Replays and timing matches](before-third/README.md). A shorter gap gave 10 first entries in 730 forecasts against 9 in 738. The rule lost on held-out dates overall.
@@ -2061,6 +2067,10 @@ T-2847 · [#2847](https://github.com/DenisSergeevitch/whales2human/pull/2847) ·
 ## T-3293 · Can a turn remove its own vote in the planned coda test?
 
 [Plan](course-window-audit/plan.md) · [Replay](course-window-audit/README.md) · [Result](../theories/current/course-window-audit.md)
+
+## T-3948 · A stationary neighbour can fill a pause
+
+[Plan](late-track/plan.md) · [Replay](late-track/README.md) · [Result](../theories/current/late-track.md). Run `python3 -I experiments/late-track/test.py --example` with NumPy, SciPy and Numba. Expect the central gap flags to change from 110 to 100 when six later arrivals enter the catalogue.
 
 ## T-3558 · Later windows in the pace calibration
 
@@ -17080,7 +17090,7 @@ probabilities and Brier saving.
 
 ## T01 · One more minute together in depth?
 
-[Plan](vertical-persistence/plan.md) · [Replay and results](../theories/failed/vertical-persistence.md#replay). A recent listing and the next minute on seven paired days. Compare the apparent protection against separation with a movement match and a backward clock.
+[Plan](vertical-persistence/plan.md) · [Replay and results](../theories/failed/vertical-persistence.md#replay) · [Pitch correction](vertical-persistence/pitch.md). A recent listing and the next minute on seven paired days. Compare the apparent protection against separation with a movement match and a backward clock.
 
 ## T-327 · Tempo and spectral change
 
@@ -47292,6 +47302,12 @@ See [S01](../SOURCES.md#s01-dominica-dialogues),
 
 [Coverage audit and exact replay](../theories/current/matched-join-witness.md#exact-replay), using the pinned [#1046](https://github.com/DenisSergeevitch/whales2human/pull/1046) scorer/checker on S82R, with original [plan](matched-join-witness-plan.md), [scorer](matched_join_witness.py) and [independent XML/matrix recount](matched_join_witness_check.py). Expect 491 cases, 4,752 control uses, 15/42 reciprocal B endpoint memberships, 0 fully credited case/control intervals and 0 qualified sets on 0 dates. No fit. No source rows shipped.
 
+## T-3943 · Heading after a feeding buzz
+
+[Replay and inputs](buzz-heading/README.md) · [Plan](buzz-heading/plan.md) · [Result](../theories/failed/buzz-heading.md).
+On 204 graded minutes in six Norwegian groups the adjustment cost
+1.75% against the two whales’ histories. Test 241 separately.
+
 ## Feeding buzz and time-directed vertical movement
 
 [PR #1038](https://github.com/DenisSergeevitch/whales2human/pull/1038) tests completed feeding buzz flags against an impossible future cue on the same eligible one-minute movement forecasts. [Plan](buzz-time-direction-plan.md) · [report and exact replay](../theories/failed/buzz-time-direction.md) · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). With the pinned Rdata archive and Python/NumPy, run `python3 experiments/buzz_time_direction.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`, then `python3 experiments/buzz_time_direction_verify.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`. The first gate-only attempt is replayable with `--strict-coverage` (229 cases on one pair, inconclusive). Amended test: 1,738 cases across four paired groups, own 36.669, joint 37.204, past 37.263, future 37.246 and rotated 37.203 m equal-pair RMSE. The verifier reconstructs all cases and 8,690 predictions; no raw data included.
@@ -64257,6 +64273,10 @@ python3 -I experiments/near-collision-cross-ocean/recount_by_year_check.py "$D/S
 
 Expect `equal to T-3187 in four of four cells`, no output of `cmp`, then `rows left out 445 with a / date 32 inside the / dates 4`, 25 lines of counts, ten lines for named whales without one whale or one day, and `CHECK PASS`.
 
+## T-3941 Feeding order and strokes
+
+[Result](../theories/failed/paired-feeding-order-strokes.md) · [Plan](recheck-paired-buzz-acceleration-strokes/plan.md) · [Analysis and replay](recheck-paired-buzz-acceleration-strokes/README.md). Run the pinned-input commands in the replay to compare B history, joint history and the fixed update.
+
 ## T-3214 · Pressure interruption and recovery during descent
 
 [Report](../theories/current/descent-pause-resumption.md) · [Plan](recheck-descent-pause-resumption/plan.md)
@@ -65092,6 +65112,10 @@ Use Python 3.11+, NumPy, SciPy and scikit-learn with the pinned S07 WAV director
 python -I -B -X utf8 experiments/recheck-s07-forward-first-click-cross-phase-attribution/score.py WAV_DIR RETAG_CSV PRIVATE_CASES_JSON
 python -I -B -X utf8 experiments/recheck-s07-forward-first-click-cross-phase-attribution/check.py WAV_DIR RETAG_CSV PRIVATE_CASES_JSON
 ```
+
+## Companion depth and next-hour GPS travel
+
+[T-3939](../theories/failed/companion-depth-travel.md) · [Plan](recheck-companion-depth-travel/plan.md) · [Results and replay](recheck-companion-depth-travel/README.md). Adding companion pressure raised median error from 0.260 to 0.293 m/s on 81 near cases. Run the scorer and independent checker with the two pinned input files in INPUT_DIR, as described in the results.
 
 ## Training-date agreement
 
