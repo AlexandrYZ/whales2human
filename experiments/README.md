@@ -67095,3 +67095,15 @@ python3 -I experiments/cross-ocean-coda-interior-cv-vs-duration/check.py --data-
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=5.551e-17`.
 
+### T-4129 · Second-half vs. first-half coda interval pace ln(mean_2nd / mean_1st) across four ocean catalogues (NOT_SUPPORTED)
+
+[Result](../theories/failed/cross-ocean-coda-half-pace-ratio.md) · [plan](cross-ocean-coda-half-pace-ratio/plan.md) · [scorer](cross-ocean-coda-half-pace-ratio/score.py) · [stdlib verifier](cross-ocean-coda-half-pace-ratio/check.py). Reuses pinned `S02`, `S782M` (`clean`, 33 `T-3340` duplicates excluded), `S01`, and `S03` outside the repository.
+
+```bash
+python3 -I experiments/cross-ocean-coda-half-pace-ratio/score.py --self-test
+python3 -I experiments/cross-ocean-coda-half-pace-ratio/score.py --data-dir "$D" --json-out "$D/t4129.json"
+python3 -I experiments/cross-ocean-coda-half-pace-ratio/check.py --data-dir "$D" --score-json "$D/t4129.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=5.551e-17`.
+
