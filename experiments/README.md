@@ -474,7 +474,7 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-3813 · Inspect events or complete gaps?](random-list/README.md) · [Plan](random-list/plan.md) · [Proof](random-list/proof.md) · [Finding](../theories/current/random-list.md). Exact variances for independent event, complete gap and two-stage inspection with artificial omissions on S19A.
 
-[T02 · Does a whale change a coda while making it?](../theories/current/coda-in-progress.md) · [Methods](coda-in-progress/README.md) · [First plan](coda-in-progress/plan.md) · [Screen future opportunities](coda-in-progress/opportunity-plan.md). The comparison of 102 pending gaps matched at the same age gives −0.52 ms.
+[T02 · Does a whale change a coda while making it?](../theories/current/coda-in-progress.md) · [Methods](coda-in-progress/README.md) · [First plan](coda-in-progress/plan.md) · [Screen future opportunities](coda-in-progress/opportunity-plan.md). The comparison of 102 pending gaps matched at the same age gives −0.52 ms. [What to keep before rematching](coda-in-progress/evidence.md#what-to-keep-before-rematching).
 ## Paired residual
 
 [T-3492 results](../theories/failed/paired-residual.md) · [Frozen plan](paired-residual-plan.md) · [Atlantic screen](paired-residual-archive.md)
