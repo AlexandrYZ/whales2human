@@ -1,6 +1,6 @@
 """Runs made after the first run of state.py, on 28 December 2026. None is in the plan. T-4582
 
-    python3 -I experiments/onset-shared-state/extra.py            all six parts, ten minutes on twelve cores
+    python3 -I experiments/onset-shared-state/extra.py            all six parts, seven minutes on fourteen cores
     python3 -I experiments/onset-shared-state/extra.py day        one of them: day, quarter, agree, seeds, paired, clicks
     python3 -I experiments/onset-shared-state/extra.py --jobs 4   processes to use (default: all cores)
 
