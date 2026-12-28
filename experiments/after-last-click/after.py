@@ -3,7 +3,8 @@
     python3 after.py long                      how many silences of an hour or more, on how many tags, and how much of the time at the surface they hold
     python3 after.py lost                      if some of the long silences are dives whose clicks are missing in the table
     python3 after.py pairs clall.txt S06       would a station that hears a companion too do better? Tags worn at the same time off Dominica
-    python3 after.py on clall.txt S06          the count from measured depth once more, only while the tag was on the whale"""
+    python3 after.py on clall.txt S06          the count from measured depth once more, only while the tag was on the whale
+    python3 after.py seen FILES                a whale that has been silent for half an hour: would somebody who looks have had a chance? FILES as for rules.py"""
 
 import pathlib
 import sys
@@ -11,6 +12,8 @@ import sys
 import numpy as np
 import pandas as pd
 import silence as S
+
+SURFACE = 15  # m
 
 # Seconds to add to the clock of each tag to get that of the first one, from shared calls (#429, as in experiments/pace_transfer.py)
 DAYS = [{"sw14_119a": 0, "sw14_119b": 1870.17}, {"sw15_061b": 0, "sw15_061c": 3833.84}, {"sw15_078a": 0, "sw15_078b": 1224.22, "sw15_078c": 2466.84}, {"sw15_090a": 0, "sw15_090b": 1449.72},
@@ -88,7 +91,27 @@ def on(path, folder):
     print("hold, min", " ".join(f"{h:>5d}" for h in S.HOLD), "\ncovered  ", " ".join(f"{100 * v:4.0f}%" for v in seen / total))
 
 
+def seen(*files):
+    """Off Dominica, at the moments of the second count with 30 min of silence behind them: how deep is the whale, and for how much of these 30 min was its tag less than 2 m deep?"""
+    import rules as R
+
+    listed, _ = R.load(*files)
+    rows = []
+    for tag, p in R.pressure(files[5]).items():
+        x = listed[tag]
+        now = np.arange(x["t"][0] + 3600, min(x["t"][-1], len(p) - 1), R.STEP)
+        a, ok = R.ago(now, x["t"], x["holes"])
+        for s in now[ok & (a >= 30)].astype(int):
+            w = p[s - 1800 : s]
+            rows.append((tag, p[s], np.nanmin(w), np.mean(w < 2), np.mean(w < SURFACE)))
+    k = pd.DataFrame(rows, columns=["tag", "now", "least", "top", "shallow"])
+    print(f"{len(k) / 6:.0f} min of such moments on {k.tag.nunique()} of 23 tags")
+    print(f"now above 2 m {np.mean(k.now < 2):.0%}, above 15 m {np.mean(k.now < 15):.0%}, deeper than 50 m {np.mean(k.now > 50):.0%}")
+    print(f"came above 2 m at least once in the 30 min: {np.mean(k.least < 2):.0%}. Part of the 30 min above 2 m: middle {k.top.median():.0%}, one in ten under {k.top.quantile(0.1):.0%}. Above 15 m: middle {k.shallow.median():.0%}")
+    print("tag by tag, minutes of such moments and the middle part of the 30 min above 2 m:", ", ".join(f"{tag} {len(x) / 6:.0f} ({x.top.median():.0%})" for tag, x in k.groupby("tag")))
+
+
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    todo = {("long", 0): long, ("lost", 0): lost, ("pairs", 2): pairs, ("on", 2): on}.get((step, len(rest)))
+    todo = {("long", 0): long, ("lost", 0): lost, ("pairs", 2): pairs, ("on", 2): on, ("seen", 7): seen}.get((step, len(rest)))
     todo(*rest) if todo else sys.exit(__doc__)

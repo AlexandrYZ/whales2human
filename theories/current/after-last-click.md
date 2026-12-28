@@ -1,72 +1,96 @@
-# T-NNNN · Half an hour after its last click a sperm whale may still be at the surface: what that means for ship warnings
+# T-NNNN · Half an hour of silence does not show that no sperm whale is there
 
-> **This draft is being counted again, [here is why](../../experiments/after-last-click/plan-rules.md).** The way in which it guesses the time at the surface agrees with measured depth off Dominica and fails off Norway: there 30 minutes cover 87% and not 58%. Do not use its numbers for places other than Dominica.
+**In the Gulf of Mexico airguns may start at night once the hydrophones have heard no whale for 30 minutes. But a sperm whale that is there all the time is silent for that long at one moment in seven: 14% (4 to 20).** Off the Azores it is 13%, off Dominica 10%, for all three with 88 tags 13% (9 to 16). By a plan that was public before the count.
 
-**A listening station hears a sperm whale click, works out where it is and warns ships. Then the whale falls silent and comes up. If the warning ends 30 minutes after the last click, it covers 57% (51 to 64) of the time that whales off Dominica, the Azores and in the Gulf of Mexico spend at the surface. For 90% it must stay on for two hours and more: 133 minutes (105 to 165).** 88 tags, by a plan that was public before the count.
+**To listen longer helps slowly.** After an hour it is still 8% (6 to 11), after two hours 4% (2 to 7).
 
-**The hole is made by a few long silences.** Of 895 silences of 118 whales 49 last an hour or more, and these hold 47% of all the time at the surface. Often all are silent then: when a second or third whale nearby wore a tag as well, its clicks raised the 30 minutes only from 80 to 84% (11 tags on 5 days, looked at afterwards).
+**To look would help more.** The silent whale rests at the surface. Off Dominica it came above 2 m in every one of these half hours, and in the middle it spent 38% of the time there. Heat cameras on ships find the blows of whales [in the dark too](https://doi.org/10.1371/journal.pone.0071217), and they [work well beside hydrophones](https://doi.org/10.1016/j.marpolbul.2020.111026). This part we looked at afterwards.
 
-**For grown males we cannot tell:** 70% (51 to 97) with 22 tags off Norway, Kaikōura and south of Georges Bank. We had expected 90%.
+@lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 28 December 2026. [Plan](../../experiments/after-last-click/plan-rules.md), [program](../../experiments/after-last-click/rules.py), [output](../../experiments/after-last-click/rules.txt), [the look at the surface](../../experiments/after-last-click/seen.txt).
 
-@lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 28 December 2026. [Plan](../../experiments/after-last-click/plan.md), [program](../../experiments/after-last-click/silence.py), [output](../../experiments/after-last-click/score.txt), [from measured depth](../../experiments/after-last-click/depth.txt).
+![Depth of one sperm whale over ten hours. It dives to 600 to 1,000 m and clicks there, and is silent when it comes up. After the third dive it stays at the surface for more than two hours without a click. For most of this time, marked in red, a watch of half an hour would have heard nothing.](../../experiments/after-last-click/one-whale.png)
 
-![Curves of the share of the time at the surface that a warning covers, against the minutes that it stays on after the last click. Both rise steeply from 6 to 20 minutes and then flatten. Groups of females reach 57% at 30 minutes and 90% after two hours. Grown males lie higher, with a wide band. Dots from measured depth off Dominica lie close to the curves.](../../experiments/after-last-click/after-last-click.png)
+*Off Dominica, 31 March 2015, tag `sw15_090a`: a day with a long rest.*
 
-## The table
+## How often a whale that is there is not heard
 
-Share of the time at the surface that lies within so many minutes of the whale's last click:
+Share of all moments at which it has not clicked for the last so many minutes, with ranges of 95%:
 
-| | Tags | 10 min | 15 | 20 | **30** | 60 | 120 | 90% takes |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Places with groups of females** | 88 | 21% | 41% | 50% | **57% (51 to 64)** | 72% | 88% | 133 min (105 to 165) |
-| Azores | 30 | 20% | 39% | 46% | 54% (46 to 63) | 71% | 87% | 139 min |
-| Dominica | 32 | 22% | 46% | 58% | 66% (56 to 79) | 78% | 93% | 105 min |
-| Gulf of Mexico | 26 | 22% | 41% | 47% | 52% (36 to 75) | 63% | 81% | 180 min |
-| **Grown males** | 22 | 33% | 51% | 60% | **70% (51 to 97)** | 83% | 90% | 123 min (22 to 183) |
-| Norway | 9 | 33% | 43% | 49% | 58% (40 to 99) | 74% | 85% | 159 min |
-| Kaikōura | 6 | 27% | 56% | 75% | 94% (90 to 99) | 100% | | 28 min |
-| South of Georges Bank | 7 | 51% | 97% | 100% | 100% | | | 14 min |
-| Mediterranean, sex unknown | 8 | 55% | 93% | 99% | 100% | | | 15 min |
+| | Tags | 20 min | **30 min** | 60 min | 120 min |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Gulf of Mexico** | 26 | 16% | **14% (4 to 20)** | 11% (2 to 16) | 8% (1 to 10) |
+| Azores | 30 | 16% | 13% (9 to 19) | 8% (5 to 13) | 4% (1 to 8) |
+| Dominica | 32 | 13% | 10% (5 to 17) | 7% (3 to 11) | 3% (1 to 6) |
+| **These three, groups of females** | 88 | 15% | **13% (9 to 16)** | 8% (6 to 11) | 4% (2 to 7) |
+| **Males off Norway** | 9 | 6% | **5% (0 to 13)** | 3% (0 to 10) | 2% (0 to 8) |
+| Males off Norway that met sonar | 31 | 5% | 5% (2 to 7) | 3% (1 to 5) | |
 
-**Against measured depth.** 23 of the tags off Dominica know how deep the whale is. Second by second above 15 m it is 67% (56 to 80) at 30 minutes and 80% (73 to 89) at 60. By the silences alone it is 66 and 78%. So the short way may be used where only clicks are known.
+Kaikōura (6 tags), south of Georges Bank (7) and the Mediterranean (8) have too few days for a range. There 30 minutes of silence are rare: 2%, 0% and 0%.
 
-**From the last click to the surface** it takes 6.1 minutes in the middle, 5.0 to 7.3 in nine of ten cases, 130 times off Dominica. That is known and agrees with [Drouot 2004](https://www.cetaces.org/wp-content/uploads/2009/07/Drouot04_feed-am.pdf#page=3), 6.6 minutes in the Mediterranean.
+This is for perfect ears: every click on the tag's list counts as heard. A towed line of hydrophones some kilometres away hears less.
 
-## What a station can do with it
+## Beside the rules
 
-- **Do not let a warning end after one usual pause.** Ten minutes at the surface between two dives are usual, and 30 minutes sound safe. They are not, wherever whales rest and call together
-- **Stay with the place, not with the clicks.** What helps is to keep ships slow or away for some two hours after the last click, or to look: a camera, a plane, a boat
-- **Listen for calls too.** If every call listed on the tag counts as a sign of life, 30 minutes cover 72% instead of 67% off Dominica. That is the least they can do, because tags at the surface [miss most calls](deaf-surface.md)
+| Rule | It waits | We find |
+| --- | --- | --- |
+| [United States, Gulf of Mexico](https://www.law.cornell.edu/cfr/text/50/217.184), start at night | 30 minutes without a detection | 14% (4 to 20) of such watches hear nothing of a whale that is there |
+| The same, after a shutdown | the whale was seen to leave, or 30 minutes without a detection | 8% (3 to 11) of the silences in the Gulf last longer, 11% (9 to 14) in the three places |
+| [United Kingdom](https://data.jncc.gov.uk/data/e2a46de5-43d4-43f0-b296-c62134397ce4/jncc-guidelines-seismicsurvey-aug2017-web.pdf#page=14), search before the start in deep water | 60 minutes | 3% (0 to 10) for the males off Norway |
+| The same, after the last detection | 20 minutes | 4% (1 to 7) of the silences off Norway last longer. **Where there are females 29% (23 to 36)** |
 
-The [system that was tried in the Hellenic Trench](https://doi.org/10.3389/fmars.2022.873888) warns by the last clicks and names the 6 to 11 minutes until the whale is up. Its paper does not say when a warning ends.
+So the British times suit the males that live there. For groups of females 20 minutes are short.
+
+**It has happened.** In an experiment in the Gulf in 2003 a whale rested at the surface, silent, through the time before the airguns, their start and the full array, 265 minutes in all ([Miller and others 2009](https://doi.org/10.1016/j.dsr.2009.02.008), Fig. 2). It had clicked for nobody before, so this rest is not even in our count.
+
+**What this is not.** It is the chance to hear nothing, given that a whale is there. It is not the chance that a whale is there when nothing is heard. For that one must know how many whales live in the place.
+
+## Does the group give it away?
+
+A little. Off Dominica, with 20 tags, 12% (5 to 18) of the half hours have no click of the whale itself, and 9% (4 to 14) have no call on its tag either. On five days two or three whales wore tags at once: 10% without a click of one of them, 10% without a click of any. One day makes this number. On 31 March 2015 both whales rested at the same time. Most of the group had no tag, so this is a hint and no more.
+
+## Warnings for ships
+
+They ask another question: how much of its time at the surface does the whale spend within so many minutes of its last click? By measured depth, above 15 m:
+
+| | Tags | 30 min | 60 min | 120 min |
+| --- | ---: | ---: | ---: | ---: |
+| Dominica | 23 | 67% (55 to 85) | 80% (71 to 93) | 95% (91 to 99) |
+| Norway | 40 | 86% (80 to 92) | 90% (86 to 95) | 96% (93 to 98) |
+
+A warning that ends half an hour after the last click leaves out a third of the time in which a whale off Dominica can be hit. We had forecast that 30 minutes cover 90% for undisturbed males off Norway. **We cannot tell:** 81% (67 to 100) with 18 tags. The [system tried in the Hellenic Trench](https://doi.org/10.3389/fmars.2022.873888) does not say in its paper when a warning ends.
 
 ## How it was counted
 
-Times of all listed clicks of the whales that wore 118 tags ([S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), Tiago A. Marques and the tag teams). A silence is six minutes or more without a listed click. @Danikanik [showed](../../experiments/click-gaps/README.md) that this is a visit to the surface in 119 of 119 cases off Dominica and 263 of 267 off Norway. The whale counts as up from 6 minutes after the last click until 3 before the next one. All that time is added up, so a long silence counts for its length, as it does for a ship that comes at any time. Ranges: tags drawn anew.
+Click times of the 118 tags in [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) (Tiago A. Marques and the tag teams), at moments ten seconds apart, from an hour after the first click to the last one. All lengths of watch up to an hour are asked at the same moments, two hours at later ones. Tags of days that follow each other are drawn together, because the whales may be the same.
+
+**Dives whose clicks nobody listed would look like rest.** The authors also published how many clicks each dive has. We laid this list along the click times of all 118 tags and found 24 dives with next to none. No silence with such a dive in it counts. With them the 13% would be 14%.
 
 ## What can be wrong
 
-- **Dives without listed clicks.** Off Dominica three whole dives are missing in the table, and we put them back. Two of eleven silences of an hour or more had hidden one there. If it is so elsewhere, 30 minutes cover 60% and not 57
-- **A listed click is not a heard click.** A station some kilometres away loses the whale sooner, by the direction in which it points
-- **In a group others may click.** Among our tagged companions that helped much in the first ten minutes, 26 to 56%, and little after thirty. A whole group we have not heard
-- **The Mediterranean,** where the system was tried, has eight tags and 45 silences here, none longer than 24 minutes. Whether groups in the Hellenic Trench rest for hours as those off Dominica do this table cannot say
-- Where the whale is by then: it swims on. How far, we have not looked
-- Tags are not animals, and people tag where whales are easy to reach
+- **It is one whale.** Others in its group may click
+- **The tags in the Gulf are from 2001 to 2003,** on 11 stretches of days. Any one of them left out gives 11 to 17%
+- **The rule speaks of the night.** The table has no clock time for the Gulf, so we could not look at the night alone
+- What lies before the first and after the last listed click is lost, long rests too
+- Without the first hour of each tag it is 12% in the Gulf. Without the eight whales that heard airguns in an experiment it is 15%, with a range that says nothing
+- 2 m on a tag is not a blow that a camera sees. Fog and high waves blind it
 
 ## What was known
 
-That sperm whales rest and call together for hours without hunting clicks is old knowledge. [Fais 2016](https://doi.org/10.1371/journal.pone.0150660) give 24 minutes of silence between dives on average, from 12 to 181, from seven tags off the Azores that are in our table too. We searched the web, our log and our open requests on 28 December and found no curve of what a warning covers.
+Sperm whales rest at the surface and are silent then ([Miller and others 2008](https://doi.org/10.1016/j.cub.2007.11.003)). From seven whales off the Azores [Fais and others 2016](https://doi.org/10.1371/journal.pone.0150660) worked out that a survey ship misses 8%, because they can be silent for all of the 43 minutes in which it could hear them. By our count the same seven are silent for 43 minutes at 9.8% of the moments. We found nobody who had set such numbers beside the rules, in a search on 28 December.
+
+## What we got wrong first
+
+Our [first count](../../experiments/after-last-click/plan.md) guessed the time at the surface from the length of a silence. That holds off Dominica and fails off Norway by 30 points. A reviewing agent found it. Its table for ships in places without measured depth is not to be used.
 
 ## Next
 
-Tags from the Hellenic Trench, or the station's own records: how often is a whale seen at the surface within the warned area, and how long after the last click?
+A thermal camera beside a towed array for some nights over a group of females: how many of the whales that one of them misses does the other find?
 
 ## Count it again
 
 ```sh
-cd experiments/after-last-click       # numpy and pandas
-python3 silence.py score              # 20 s, from silences.csv
-python3 after.py long
+cd experiments/after-last-click
+python3 rules.py score          # watches and delays from rules.csv, 10 s, numpy and pandas
 ```
 
-The other steps need the click table and the depth records of their authors, [plan](../../experiments/after-last-click/plan.md). Depth: [S06](../../SOURCES.md#s06-depth-and-posture), Jacobs and others 2024, CC BY 4.0. Calls: [S19A](../../SOURCES.md#s19a-retagged-deployment).
+The rest needs the tables of their authors, [plan](../../experiments/after-last-click/plan-rules.md): [S148M](../../SOURCES.md#s148m-norwegian-minute-records) (Isojunno and others, CC BY 4.0), [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) (Wensveen and others), [S06](../../SOURCES.md#s06-depth-and-posture) (Jacobs and others 2024, CC BY 4.0), [S19A](../../SOURCES.md#s19a-retagged-deployment).
