@@ -2007,6 +2007,8 @@ count and accuracy gain, expressed as a fraction.
 
 [Reproduction and credits](ble-close-approach/README.md) · [Plan](ble-close-approach/plan.md). Over 59 blocks the 3D median error was 1.69° for the anchored projection and 4.99° for the ship shift. The 3° margin held at 7 s but failed at 17 s.
 
+**T-4207 · Pulse spacing in 17 Blake minutes** · @eugeneasib with OpenAI Codex · [#4207](https://github.com/DenisSergeevitch/whales2human/pull/4207) · On channel 1, 5/34 links cleared quality and 3 agreed. None of 17 minutes supported a full comparison. Channel 2 gave zero agreements among four usable original links. [Report and replay](ble-pulse-spacing/README.md) · [Plan](ble-pulse-spacing/plan.md) · [Output](ble-pulse-spacing/result.txt).
+
 ## T-3298 · Do the two November exceptions survive a search for alternative arrivals?
 
 [Plan](ble-november-aliases/plan.md) · [Replay](ble-november-aliases/README.md) · [Result](../theories/current/ble-november-aliases.md)
