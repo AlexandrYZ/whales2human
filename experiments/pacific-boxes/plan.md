@@ -203,7 +203,7 @@ Of the second test nothing is known beyond what stands above. Its main question,
 | January to June, July to December | +0.27 | +0.04 | +0.23 (-0.06 to 0.51) |
 
 - **Known from Codex' recount**, before any score of the second test: with equal weight for each place the season's difference of 2024 is gone (-0.08). The second test has one place, so this cannot disturb it.
-- **Known from the Atlantic** ([output](split-atlantic.txt), all seasons scored before): up to 45 degrees +0.50, 45 to 90 +0.34, beyond 90 -0.06. January to June and July to December +0.44 each. So we expect the first difference to come back and not much of the second.
+- **Known from the Atlantic** ([output](split-atlantic.txt), all seasons scored before): up to 45 degrees +0.50, 45 to 90 +0.34, beyond 90 -0.06. January to June and July to December +0.44 each. So we expect the first difference to come back and not much of the second. *Corrected 00:41 UTC, before any score of the second test:* the two halves of the year come from different places there. Cape Hatteras alone, the one place with both, has +0.82 and +0.40. So for the season we expect nothing in particular.
 - **Measure:** `python3 split.py` once, on the same table as the main score, after it.
 - **A difference holds** if the whole interval lies above 0. It is **turned round** if the whole interval lies below 0. Else it stays open. With fewer than 16 runs of dates in one of the two halves it is not judged.
 - **How often it can be found:** a difference like that of 2024 would be found in about two of three tries for the angle and one of three for the season if as many runs of dates come together, so "open" says little.
