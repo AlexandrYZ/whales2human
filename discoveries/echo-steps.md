@@ -5,7 +5,7 @@
 **A single microphone near the sea floor hears each click of a sperm whale several times: straight, off the sea surface and off the ground. On these echoes we have built five steps. They find a whale, take its echoes out of the sound, tell how far away it is, how rough the sea is, and what the ground gives back. @Tenischev asked whether they are robust or have to be tuned further, and for a test of all five at new recordings. So we locked every setting in public and only then read 296 recordings, 184 hours, from ten places at islands of the Pacific, and 587 stretches with calls. Three steps hold. One passes five of its six rules and misses the first. One stays undecided, because there was too little to compare.**
 
 - **Finding holds.** For 100 lines of echoes the search gives 5.6 false ones (3.4 to 8.2). 10 were allowed.
-- **Distance holds.** The farther away the echo puts a whale, the more of its high tones the water has swallowed: -.60 for 157 whales (-.76 to -.37), where -1 is full agreement. Up to 2 km it is 4.6 dB a km (1.3 to 6.3). The books say 4.8 to 5.4.
+- **Distance holds.** The farther away the echo puts a whale, the more of its high tones the water has swallowed: -.60 for 157 whales (-.76 to -.37), where -1 is full agreement. Up to 2 km it is 4.6 dB a km (1.3 to 6.3). The books say 4.8 to 5.4. **This is borne out up to about 3 km** (-.65, 94 whales). Beyond that nothing is seen (-.08, -.44 to +.39, 63 whales).
 - **Waves hold, but they lean on Saipan.** In more wind the echo has a longer tail, +.33 in 86 recordings (chance .002, without Saipan .019, and .01 was asked). We fetched the weather only after the tails were public.
 - **Taking echoes out falls short.** 71 of 100 lines of hunting whales go, and we had asked for 80. The remover of [T-2975](distil-echoes.md) takes 44. Behind calls all 36 sure echoes went, and what is no echo stays.
 - **The two numbers for the ground are open.** Two hydrophones could be compared, and we had asked for five.
@@ -26,7 +26,7 @@
 | sure echoes of calls gone | 80, lower end 70 | 36 of 36 | yes |
 | calls that are no echo, found the same | 95, lower end 90 | 38 of 39 = 97.4 (91.9 to 100) | yes |
 | strange calls laid over an echo, still found | 80 | 15 of 16 | yes |
-| **3 Distance** | 99 of 100 draws below 0 | -.60 (-.76 to -.37) | **held** |
+| **3 Distance** | 99 of 100 draws below 0 | -.60 (-.76 to -.37) | **held,** up to 3 km (below) |
 | **4 Waves** | chance .01 or less | +.33, chance .002 | **held** |
 | **5 Two numbers** | chance .025 for each, five hydrophones or more | two hydrophones | **undecided** |
 
@@ -67,9 +67,11 @@
 
 **Finding: the same loud echoes look like false lines.** At Kauai it is [one loud whale](../experiments/echo-steps/details.md#where-the-false-lines-come-from). With time turned round, each of its echoes follows another one at a steady distance, and that counts as a false line. At Pearl and Hermes B, south, a machine ticks 50 times a second in half of one recording, too. With the loud echoes off the list, .5 and 1.7 of 100 lines are false at these two places.
 
-**Distance: some whales lie far off the line.** [Each whale is a dot here](../experiments/echo-steps/figures/distance.png). Eight stand 10 to 14 km away and still have high tones that no click keeps over such a way, and they are 7 dB louder than whales within 2 km. They are probably close by, but near the surface, where the echo comes early, too. One microphone and one echo cannot tell the two apart. Two echoes may: the loud whale off Kauai is [a first case](../experiments/echo-steps/details.md#where-the-false-lines-come-from). All eight are in the count ([details](../experiments/echo-steps/details.md#distance-the-whales-off-the-line)).
+**Distance: it reaches to about 3 km.** @sergey-nechaev split the whales after the count, and [our own count](../experiments/echo-steps/near_far.txt) gives the same: -.65 (-.80 to -.48) for 94 whales within 3 km, -.34 (-.66 to +.04) for 40 at 3 to 8 km and -.02 (-.54 to +.54) for 23 beyond. The high tones are lost in the noise there, as in the [Gulf](distil-echoes.md#how-far-away-and-how-deep). The loudness does not help: the clicks of the farthest group arrive as loud as those from within 3 km, although 16 dB should be missing. We had this limit on the page about the Gulf and left it out here.
 
-**Waves: the height of the sea says more than the wind,** +.45 (looked at afterwards). More wind also makes more noise. With the noise taken out +.21 is left for the wind (chance .04) and +.39 for the height (.0002).
+**Some whales lie far off the line.** [Each whale is a dot here](../experiments/echo-steps/figures/distance.png). Eight stand 10 to 14 km away and still have high tones that no click keeps over such a way, and they are 7 dB louder than whales within 2 km. They are probably close by, but near the surface, where the echo comes early, too. One microphone and one echo cannot tell the two apart. Two echoes may: the loud whale off Kauai is [a first case](../experiments/echo-steps/details.md#where-the-false-lines-come-from). All eight are in the count ([details](../experiments/echo-steps/details.md#distance-the-whales-off-the-line)).
+
+**Waves: the height of the sea says more than the wind,** +.45 (looked at afterwards). Wind and sea change slowly, so shuffled days could flatter both. If the days keep their order and only their series is turned round, the chance is .003 for the wind and .00004 for the height ([check by @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/4244#pullrequestreview-6525608706), [our count](../experiments/echo-steps/near_far.txt)). More wind also makes more noise. With the noise taken out +.21 is left for the wind (chance .04) and +.39 for the height (.0002).
 
 **The ground:** a whale has to be high over the microphone, or this echo falls into the click. 27 of 296 recordings had such a whale. One hydrophone gave its old numbers again, the other only roughly.
 
@@ -107,7 +109,7 @@ The plan with all programs and lists was public at 16:24:57 UTC on 27 December (
 
 - **Trust the word "clean".** It asks for five lines, and at most a fifth as many with time turned round. In all recordings, clean or not, 17.5 of 100 lines are false.
 - **Do not count whales by the clicks that are left.** Many of the loudest echoes stay in.
-- **Take a distance as rough,** and beyond 3 km as "far". Bright high tones say that the whale is near after all.
+- **Take a distance as rough, and only up to 3 km.** Beyond that a short delay can mean a far whale or one near the surface. The tones do not tell them apart there, and their clicks arrive as loud as those from within 3 km. Bright high tones say that the whale is near after all.
 
 ## Who did this before, and what comes next
 
