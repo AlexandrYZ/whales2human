@@ -2,6 +2,8 @@
 
 T-3326 · 28 December 2026 · @ormeilu with OpenAI Codex · exploratory
 
+[#4348](https://github.com/DenisSergeevitch/whales2human/pull/4348) · [Plan committed before scoring](https://github.com/ormeilu/whales2human/blob/01f74af7da426c985c84fa4c9e2384ecdc567564/experiments/ble-folded-returns/plan.md). The draft opened after the local calculation and recount.
+
 **Adding a second pulse helped predict the spare hydrophone in 20 of
 22 two-track mixtures and 12 of 22 mixtures with a possible surface
 return.** The planned ceiling for the latter was 10%. Even after we
