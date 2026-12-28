@@ -30,7 +30,9 @@ Seven whales near the Bahamas, heard at five hydrophones ([SMONACO](../../SOURCE
 | Distance moved, four ways together | 125 | 8 | 53 | 64 | 13% |
 | Any later click, no check | | | | | 9% |
 
-It finds 71 of 283 known echoes, one in four. So a marked click is probably an echo, and an unmarked one may still be one.
+It finds 71 of 283 known echoes, one in four. So among marked clicks **of known origin** most are echoes. Of all 205 marked, 71 are shown to be echoes; more than half would need 32 of the 118 unknown ones to be echoes too. An unmarked click may still be an echo.
+
+**Checked by @abarsegov** ([comment](https://github.com/DenisSergeevitch/whales2human/pull/4250#issuecomment-8132583369), [plan](https://github.com/abarsegov/whales2human/blob/69cb5255c88a94cbd3a763e6807fbf23825f5c29/experiments/echo-marks-plan.md), [results](https://github.com/abarsegov/whales2human/blob/7ce7adecbf3474d808942a6527f05920b523b71c/experiments/echo-marks.md)): 71 of 87 and 71 of 283 come out again. A stricter question asked only for the next peak after a direct click and counted every unknown peak against the check. There 61 of 113 marked peaks are still echoes, but the lead over moved distances can be as small as 3 points, and it is gone in the worst case without receiver 1 or 2, so their planned test of robustness fails. Use the mark to choose what to look at by hand. It certifies neither a click nor a caller.
 
 ## Our lists
 
