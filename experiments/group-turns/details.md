@@ -1,6 +1,6 @@
-# After a call a whale goes down: details
+# After a call more echo lines sink: details
 
-[Page](../../discoveries/down-after-a-call.md) · [Plan](plan.md) · [Replay](../README.md#after-a-call-a-whale-goes-down)
+[Page](../../discoveries/down-after-a-call.md) · [Plan](plan.md) · [Replay](../README.md#after-a-call-more-echo-lines-sink)
 
 ## From sound to encounters
 
