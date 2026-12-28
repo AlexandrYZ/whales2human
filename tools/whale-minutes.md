@@ -165,7 +165,7 @@ We did it 9,022 times with 2,297 clear whales of 31 recorders. The table has onl
 
 ## How faint may a whale be?
 
-**The same whale is found less often if it clicks half as fast.** We took 66 loud whales with a click every 0.40 to 0.62 s and turned them down step by step in the sound of another recording of the same recorder. Then the same again with every second click silenced: the same whale, as loud, half as fast ([plan](https://github.com/lemonleks/whales2human/blob/b96f56071e/experiments/whale-minutes/found-plan.md), public before, [program](../experiments/whale-minutes/found.py), [output](../experiments/whale-minutes/found.txt), [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN)).
+**The same whale is found less often if it clicks half as fast.** We took 66 loud whales with a click every 0.40 to 0.62 s and turned them down step by step in the sound of another recording of the same recorder. Then the same again with every second click silenced: the same whale, as loud, half as fast ([plan](https://github.com/lemonleks/whales2human/blob/b96f56071e/experiments/whale-minutes/found-plan.md), public before, [program](../experiments/whale-minutes/found.py), [output](../experiments/whale-minutes/found.txt), [#4270](https://github.com/DenisSergeevitch/whales2human/pull/4270)).
 
 ![Share of the whales found against the loudness of their middle click. Fast whales pass one half at 11.4 dB and reach 94% at 16. The same whales with every second click silenced pass one half at 14.8 dB and reach 84% at 20. Whales that are slow by nature pass it at 12.8 dB and reach 95% at 20.](../experiments/whale-minutes/found.png)
 
