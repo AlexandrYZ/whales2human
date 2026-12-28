@@ -36,13 +36,13 @@ Within regular (`even`) sperm whale codas (`m >= 4`, `max(mean_ICI)/min(mean_ICI
 
 ## Dominica (`S01`) Single-View Sensitivity (`tools/coda-pairs.csv`)
 
-The frozen `S01` results above are **recording-row counts** (which retain both views of dual-tag calls listed in `tools/coda-pairs.csv`). Retaining the frozen recording-row scores intact and re-evaluating `S01` after keeping one view per linked pair in `tools/coda-pairs.csv` (dropping the later-listed line before applying the cell threshold) yields:
+The frozen `S01` results above are **recording-row counts** (which retain both views of dual-tag calls listed in `tools/coda-pairs.csv`). Using sorted ISO dates, `10,000` sign-flip draws, and the exact original `S01` seeds from `score.py` (`P1`: `202612488`, `G1`: `202612498`, `G2`: `202612508`), re-evaluating `S01` after keeping one view per linked pair in `tools/coda-pairs.csv` (dropping the later-listed line before applying the cell threshold; note this drops line 7560 when its linked line 7501 has 4 clicks) yields:
 
 | `S01` Spec | Frozen (recording rows) | Frozen Mean (`p`) | Single-View (`n` rows, days) | Single-View Mean (`p`, pos days) |
 | --- | ---: | ---: | ---: | ---: |
-| `P1` | 2050 | -0.0081 (0.39126) | 1950 (47 d) | -0.0081 (0.38686, 20/47) |
-| `G1` | 2022 | -0.0081 (0.39346) | 1922 (46 d) | -0.0081 (0.38826, 20/46) |
-| `G2` | 1331 | +0.0339 (0.00270) | 1231 (25 d) | +0.0339 (0.00260, 18/25) |
+| `P1` | 2050 | -0.0081 (0.38766) | 1950 (47 d) | -0.0081 (0.38446, 20/47) |
+| `G1` | 2022 | -0.0081 (0.40336) | 1922 (46 d) | -0.0081 (0.39876, 20/46) |
+| `G2` | 1331 | +0.0339 (0.00220) | 1231 (25 d) | +0.0339 (0.00200, 18/25) |
 
 
 ## Reproduction
