@@ -48,8 +48,10 @@ We never downloaded or rehashed audio.
 
 ## What does a shared citation find?
 
-Take the first report link in each row of [Discoveries so far](../../README.md#discoveries-so-far)
-at the [pinned revision](https://github.com/DenisSergeevitch/whales2human/tree/3fcfdcb75210e1d5fd1cd55ac50d1471906e92b9).
+Take the first report link in each row of [Discoveries so far at 3fcfdcb](https://github.com/DenisSergeevitch/whales2human/blob/3fcfdcb75210e1d5fd1cd55ac50d1471906e92b9/README.md#discoveries-so-far).
+The [later table at e01d00e](https://github.com/DenisSergeevitch/whales2human/blob/e01d00ebff7c9ecaaf1848ddda5c326c473f0839/README.md#L103)
+has 49 rows. Its new western Canada report at position 38 falls outside
+the 48 reports and the use log frozen for this comparison.
 Count a report and source ID once, then count each unordered report pair
 with at least one ID in common once. There are 1,128 possible pairs.
 
