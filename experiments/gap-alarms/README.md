@@ -100,3 +100,12 @@ The calibration can absorb errors attached to each true missed start
 into its apparent sensitivity. The [last example](proof.md) explains
 why timing and independent acoustic evidence are still needed. No
 recordings, observed communication effect or listener forecast.
+
+## Worked example after the main fit
+
+Apply the model to [the two ends of a recorded switch](bridge/README.md).
+One exact computation separates adjacency from disagreement of the
+hidden roles. In a constructed example, selection and marking each
+reverse the expected switching sign, leaving apparent agreement with
+the true direction. Includes a direct check by accumulating search
+answers. These are illustrative consequences of the same model.
