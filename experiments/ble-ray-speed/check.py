@@ -128,7 +128,7 @@ def min_range(floor, theta, max_path):
     return lo
 
 
-def test(hits, floor=500., speed=5., cone=3., e=.0005, reverse=False, rotate=False):
+def test(hits, floor=500., speed=5., cone=3., e=.0005, reverse=False, rotate=False, tighten=None):
     axis = ray(172.3 + 180*reverse, 0)
     width = radians(cone)
     if rotate:
@@ -151,6 +151,8 @@ def test(hits, floor=500., speed=5., cone=3., e=.0005, reverse=False, rotate=Fal
         m = min(radii[i], radii[j])
         s = m-d/2
         g = 2*sin(asin(L/s)/2) if s > L else 2.
+        if tighten and s > L:
+            g = tighten(axis, a.u, b.u, width, m, d)
         h = C*max(0., abs(b.lag-a.lag)-4*e)
         chord = 2*m*sin(max(0., angle(a.u, b.u)-2*width)/2)
         margins = (h-2*d, chord-d, h-g*d)
