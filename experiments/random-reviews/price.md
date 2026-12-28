@@ -48,6 +48,8 @@ yes-minus-no count in that window. For answers 1 through 14 use the
 following error rates in units of 1/200. Extend the extreme entries
 constantly. All other errors in these steps have rate 40/200.
 From answer 15 onward reveal the truth perfectly. Use fresh coins.
+In the recursion, depth counts answers already obtained. At depth
+14 the next paid answer is the first exact disclosure.
 
 | Bound sought | Error changed | −4 | −3 | −2 | −1 | 0 | 1 | 2 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|

@@ -48,7 +48,10 @@ Blind the reviewers to the private stopping rule. Keep all answers,
 including disagreement. Establish the error ceiling on independent
 reference material and test whether it persists on difficult cases
 after agreement, disagreement and long runs. A measured average alone
-does not establish this assumption. Freeze window selection and the
+does not establish this assumption. For the specific adaptive
+rule with q=9/8 designed at 20%, [the variance guarantee](../../experiments/random-reviews/calibration.md)
+requires a common ceiling strictly below 7/27 even though the
+score remains unbiased at any common ceiling below one half. Freeze window selection and the
 response protocol before estimating the joint table. If the ceiling
 or access to further reviews fails, report which assumption failed.
 There is no field estimate in this proposal.

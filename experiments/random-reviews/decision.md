@@ -26,6 +26,11 @@ close switching rates.
 | Stop the yes-minus-no count at +2 or −4 | 64 | 55 | at most 262.5 in expectation |
 | Same boundaries, sequential decision | at most 42.343 in expectation | see below | at most 166.799 in expectation |
 
+In the fourth row the 42.343 window bound is for the high-switching
+law and the 166.799 answer bound is for the low-switching law.
+They are separate maxima. The corresponding pairs of bounds
+(windows, answers) are (40.667, 166.799) under low and
+(42.343, 151.617) under high.
 The last two rows have no hard cap on the number of answers.
 The choices came from exploring fixed odd majorities through 29
 votes and unequal boundaries through eight, then checking a

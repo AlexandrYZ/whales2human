@@ -6,12 +6,14 @@ T-4421 · 28 December 2026 · Performed by: @weals-theater with OpenAI Codex
 of one gap can hide the sign of a switch. A small probability of
 asking many times can instead give an unbiased estimate of the
 true adjacency indicator, even without knowing a list of possible
-error rates. Choosing the random depth before the answers costs
-a factor of two in the best exponential rate proved here.
+error rates. At uniformly finite variance, adapting the number
+of questions to previous answers doubles the limiting exponent of
+the review count's exponential moments. This does not promise a
+twofold saving in expected work.
 
 [Plan](plan.md) · [Proof and algorithm](proof.md) ·
 [Preset depths](fixed.md) · [Arbitrary tail limits](weights.md) ·
-[Worst variance and cost](worst.md) ·
+[Worst variance and cost](worst.md) · [Calibration threshold](calibration.md) ·
 [Independent votes of varying accuracy](varying.md) ·
 [Sharper decision costs](precise.md) ·
 [Short protocol](../../theories/current/random-reviews.md)
@@ -31,7 +33,9 @@ must be wrong with probability at most e, strictly below one half.
 A private stopping coin must be independent of the potential
 answers. The rates can change after any answer. Multiple readings
 of a shared ambiguous recording need not satisfy this assumption.
-No reviewer accuracy was measured here.
+No reviewer accuracy was measured here. Reference material may
+bound an average. The hypothesis concerns even the hardest eligible
+gap after any possible history of answers.
 
 The target A is the true zero-or-one adjacency flag. We want a
 score Y with mean A for each such history and uniformly bounded
@@ -52,7 +56,10 @@ reviews less frequent. Each choice can use its own design.
 | Probability of continuing after n votes is the same on every potential n-vote word | Exactly γ < C |
 | Continuation may depend on the answers | Exactly γ < 2C |
 
-Both endpoints are excluded. [The converse at 2C](proof.md#why-faster-exponential-moments-cannot-work)
+Both endpoints are excluded. These rates require a **uniform
+second-moment bound**. For the first moment alone any positive
+exponent is possible by sufficiently rapid preset thinning, with
+potentially infinite variance. See [the first-moment argument](calibration.md#the-first-moment). [The converse at 2C](proof.md#why-faster-exponential-moments-cannot-work)
 already applies to unknown independent coins. [The comparison
 with C](fixed.md) uses validity against errors depending on previous
 answers. The [full tail test](weights.md) even allows a different
@@ -79,6 +86,12 @@ This puts more effort into persistent disagreement. The [derivation](proof.md)
 specifies exact sampling and the assumptions on fresh opinions.
 If a review times out, replacing the missing answers by zeros or
 reporting the truncated score invalidates the exact guarantee.
+
+For this specific rule, a common conditional error ceiling below
+one half still gives an unbiased estimate. At a ceiling of 7/27 or
+higher even independent errors can make the second moment infinite.
+[Proof and independent check](calibration.md) after
+[@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/4421#pullrequestreview-6531445741).
 
 ## How this separates actual switching from missed starts
 
@@ -109,6 +122,11 @@ between these processes. Every vote has marginal conditional
 error given the truth at most 1/5. After a wrong first answer
 its copies are wrong for certain. This violates the required
 condition and shows exactly what goes wrong with shared mistakes.
+The majority never changes after vote one, so Y equals that first
+answer exactly. Given A and first-answer error probability d_A,
+its bias is −d_A(2A−1). Actual marginal accuracies in the two
+rows are 1 and 5/6. The second row has mean score 3/4 for a true
+adjacency probability of 11/12, a bias of −1/6.
 
 With fresh answers meeting the ceiling, average Y times the indicator
 of the observed pair, keeping all denominators. For a single regime
@@ -162,7 +180,10 @@ At independent 20% errors the answer-independent geometric rule
 with q=9/8 takes nine votes on average. Its variance is between
 0.1522 and 0.1629 by [direct recursion](depth.txt). The adaptive
 version takes about 2.30324 answers at that law. Its variance
-exceeds one. A lighter tail does not imply a more precise estimate.
+exceeds one. Rare deep reviews can be missed in Monte Carlo samples.
+In the [exact cost comparison](calibration.md#which-costs-are-being-multiplied)
+the mean number of answers times variance is lower for the adaptive
+rule at adjacency probability 3/4 and higher at 11/12.
 
 To illustrate the scale, suppose the **only** possibilities are the
 two rows above and the reviewer ceiling has been independently
@@ -209,11 +230,13 @@ python -BI application.py
 python -BI weights.py
 python -BI iid.py
 python -BI decision.py
+python -BI calibration.py
 ~~~
 
 Compare [paths and recurrence](depth.txt), [worst cases](worst.txt),
 [switching and power](application.txt), [tail checks](weights.txt),
-[independent common bias](iid.txt) and [sequential decisions](decision.txt).
+[independent common bias](iid.txt) [sequential decisions](decision.txt) and
+[the post-review calibration check](calibration.txt).
 Two implementations agree on the variance sums through 64 votes.
 The first explicitly checks 2,224 potential paths at small depths.
 Its adaptive response law has error 1/10 after a correct answer and
