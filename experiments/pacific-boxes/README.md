@@ -49,7 +49,7 @@ Recordings: Ocean Networks Canada Society, Barkley Canyon hydrophones deployed 2
 python3 shared_clicks.py check           # python3 shared_clicks.py make work/t24 wrote the tables, with the clicks of all of 2024
 ```
 
-- **Does the array fit?** 99.2, 99.2, 99.3 and 99.9% of the loud clicks lie on one ellipsoid, 95% were asked for. The gate can fail: with the three numbers of the clicks mixed among each other 25 to 56% fit. With one hydrophone 0.1 ms late 58 to 98% fit, by which one it is and where, in Endeavour up to 100%. So it finds a wrong clock at some hydrophones only.
+- **Does the array fit?** 99.2, 99.2, 99.3 and 99.9% of the loud clicks lie on one ellipsoid, 95% were asked for. The gate can fail: with the three numbers of the clicks mixed among each other 25 to 56% fit. With one hydrophone 0.1 ms late 58 to 98% fit, by which one it is and where, in Endeavour up to 100%. So it finds a wrong clock at some hydrophones only. Whether clocks could make the finding is asked by itself (`python3 slip.py`, ten minutes, no key, [output](slip.txt)): they could not.
 - **Is one track of a pair the echo of the other?** None of the 430 pairs, nor of the 87 in the heaviest run of dates. In the middle 17% of the clicks match at one delay, 16% if one track is moved by 20 to 60 seconds, highest 28%. 40% are needed ([every pair](gate/pairs.csv)).
 - **What was left out:** five tracks. Four repeat their neighbour at the same moment, one whale read twice. The fifth, of 23 August at Clayoquot Slope, looks like chance.
 - **Would an echo be caught?** With half of a track's clicks repeated at one slowly changing delay, in 429 of 430 cases. With 30% in two of three. A weaker echo could pass, but then the pairs would match more often than the moved ones.
