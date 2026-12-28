@@ -38,3 +38,24 @@ of completion as a negative control. Any disagreement rejects exact
 agreement. Zero differences against the negative control makes the
 challenge inconclusive. Stop there. Do not generalize to other bearings,
 other programs, real calls or the outcome columns.
+
+## Can another bearing hide an unchanged train?
+
+The single-bearing scan in #4392 left directional competition untested.
+Check rule 5 of #4223 at 34bdcab163 using synthetic inputs only.
+The rival to simple time truncation is spatial suppression. A denser
+cluster outside the 10 degree acceptance cone may be tried first,
+fail the direction test, yet remove a valid neighbour within 6 degrees.
+If the eligibility screen is insensitive to such a distractor the
+same steady train should always block a forecast.
+
+Before running, put a call at [60,61] in 130 seconds. Place seven
+clicks at +8 degrees from 40.1 through 44.6 every .75 seconds.
+Add eight clicks at +12 degrees from 40.2 through 44.4 every .60
+seconds. Compare the target alone, those eight added, the same eight
+at −12 degrees and just the first six at +12. Mirror all times around
+60.5 for reverse eligibility. No rows to mask. Predict only the dense
+nearby distractor admits a forecast in each direction. Any other
+pattern defeats that prediction. Compare all integer windows with
+an independent count using the two fixed bearings. Stop on disagreement.
+No field outcomes, rates, claims of coding error or threshold changes.
