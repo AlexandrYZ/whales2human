@@ -1,0 +1,9 @@
+tags 2014-16 same keys 74 ceiling 22 edges 27 max 13 groups 6
+birth 2023 same keys 264 ceiling 90 edges 95 max 47 groups 1
+tags 2014-16 primary same keys and donors 78 max error 4.4e-15 D +3.354720
+whole-date tail 0.0078125
+tags 2014-16 untrimmed same keys and donors 79 max error 7.1e-15 D +3.504661
+tags 2014-16 restricted same keys and donors 69 max error 4.4e-15 D +3.665429
+birth 2023 primary same keys and donors 291 max error 8.9e-15 D +0.083736
+birth 2023 untrimmed same keys and donors 300 max error 1.4e-14 D -0.769460
+birth 2023 restricted same keys and donors 253 max error 8.9e-15 D -0.367932
