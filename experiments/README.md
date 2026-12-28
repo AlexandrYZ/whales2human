@@ -333,6 +333,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-4485 Density map and spring
+
+[Page](../theories/current/maps-when.md). In `maps-when`: `python3 when.py score` counts the planned test from [months.csv](maps-when/months.csv) and [maps.csv](maps-when/maps.csv) with numpy and pandas ([output](maps-when/when.txt)), `python3 when.py spring` prints the look afterwards ([output](maps-when/spring.txt)), `python3 when.py made` tries the rule on made-up coasts. `months` and `maps` make the two tables from the open files that the [plan](maps-when/plan.md) names.
+
 ## T-4016 · Two overlapping rhythms
 
 [Replay and counts](clock-order/README.md) · [First plan](clock-order/plan.md) · [Joint plan](clock-order/joint-plan.md). Start with `python3 -I experiments/clock-order/clock.py ../retag.csv` on S19A. Expect one rigid obstruction in 969 comparisons.

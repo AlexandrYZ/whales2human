@@ -1,4 +1,4 @@
-# T-NNNN · North of Cape Hatteras the density map is low in spring, when sperm whale clicks are detected most often
+# T-4485 · North of Cape Hatteras the density map is low in spring, when sperm whale clicks are detected most often
 
 **The map.** For the east coast of the United States there is an open [map of the density of sperm whales](https://seamap.env.duke.edu/models/Duke/EC/EC_Sperm_whale_history.html) for each month, made at Duke University (Roberts, Yack and others 2022, version 8.1). It is [part of the Navy's database](https://seamap.env.duke.edu/seamap-models-files/Duke/Reports/AFTT_Marine_Mammal_Density_Models_2022_v1.3.pdf#page=36) from which the effects of its exercises are estimated, with a share for each season. It is drawn mostly from sightings, and its makers write that off the shelf there was little effort outside summer.
 
@@ -10,7 +10,7 @@
 
 **What one could do.** Do not read the low spring of the map as a quiet season for sperm whales at the edge of the shelf there. Look at the recorders too: [their months are here](../../experiments/maps-when/months.csv). **What does not follow:** how many whales there are, that they arrive in spring, or that a season with few clicks is safe for loud work.
 
-@lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 28 December 2026. One count by a [plan](https://github.com/lemonleks/whales2human/blob/a241811d91/experiments/maps-when/plan.md) that was public before: [output](../../experiments/maps-when/when.txt). Looked at after it: [output](../../experiments/maps-when/spring.txt).
+@lemonleks · [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485) · by Claude Code (Claude Opus 5.6), 28 December 2026. One count by a [plan](https://github.com/lemonleks/whales2human/blob/a241811d91/experiments/maps-when/plan.md) that was public before: [output](../../experiments/maps-when/when.txt). Looked at after it: [output](../../experiments/maps-when/spring.txt).
 
 ![Months at ten recorders, north to south. At the six northern ones the line of what was heard has its peak in March or April, inside the grey band, while the broken line of the map is low there and rises in June. At Cape Hatteras what was heard is high from May to August and the map a little. At the three southern ones the two lines have little in common, and the years of the recorder differ among themselves.](../../experiments/maps-when/months.svg)
 
