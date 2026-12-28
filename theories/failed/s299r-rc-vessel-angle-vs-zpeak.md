@@ -25,6 +25,14 @@ Within baseline (`ExposureType == 'BP'`) regular click (`RC`) trains in reused `
 - **Strongest competing explanation:** On-animal tag received level being insensitive to vessel angle, or dive-phase confounding.
 - **Next decisive test:** Compare whale-to-vessel angle against far-field received click levels during controlled vessel approaches.
 
+
+
+## `BP` Row-Label Clarification & Deduplicated Pre-Sonar Date-Grouped Sensitivity
+
+**Labeling clarification:** In `S299R`, `ExposureType == 'BP'` is a row-level recording category that also recurs **after** a tag's first active sonar exposure (`CAS`/`HPS`/`MPS`), and the table contains repeated `(ind, sfromtot)` entries (e.g., `sw16_134b` at `7955.6 s`). The frozen scores above are therefore reported as all-`BP` row summaries. 
+
+**Deduplicated pre-sonar sensitivity (one row per `(ind, sfromtot)` strictly before each tag's first `CAS`/`HPS`/`MPS`, with same-day tags grouped by deployment date `ind[:-1]`):** `0` distinct trains across `0` tags (`tag mean = NA`) and `0` deployment dates: **`NA`** (`0/0` positive dates, exact two-sided sign-flip `p = NA`).
+
 ## Reproduction
 
 ```bash
