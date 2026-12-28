@@ -37,6 +37,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-4024 · Order within a pair of gaps](gap-halves.md) | Order contributed the larger drop on both paths. | Verify sources and arrivals on fresh paired dives. |
 | [T-4046 · Rise in individual seconds](rise-steps.md) | First second lost despite four-step mean gains. | Verify sources and arrivals on fresh paired dives. |
 | [T-3937 · Net rise after a call](net-rise.md) | Net rise retained both gains on reused data. | Verify sources and arrivals on fresh paired dives. |
+| [T-3725 · Fading clicks](ble-beat-loss.md) | The sole win over the last level reused an anchor. Reversing the trend also got 25/37. | Check for a weaker pulse on the clock of the other recorder. |
 | [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
 | [T-3860 · Matching intervening calls](common-history.md) | One unequal list reversed the ranking. | Keep both recorder histories. |
 | [T-3842 · Two recorder switches](view-history.md) | The full ranking reversed on omitting one score. | Separate gap measurements from history. |
