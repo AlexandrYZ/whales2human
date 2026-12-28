@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T-1171 · Norway pace gain changes sign under date removal](norway-centering.md)
+
 [T-4240 · Every positive fixed copying weight lost on seven reused dates](copy-weight.md)
 
 A failed prediction rules out a particular explanation under particular conditions. A new sensor, a new population or a different prediction time may open a better test. Record how it differs.

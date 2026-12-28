@@ -7293,3 +7293,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4246](https://github.com/DenisSergeevitch/whales2human/pull/4246) · No discovery changed. [T-4246](experiments/pending-copy/README.md) fails to exclude a compulsory 30% adjustment under the proposed timing assumptions. A prearranged rhythm also fits. No independent listener identity, replication or new stage check.
 
+2026-12-28 · @ivan-magda · [#4541](https://github.com/DenisSergeevitch/whales2human/pull/4541) · No discovery changed. The [Norway pace audit](theories/failed/norway-centering.md) preserves the overall loss on reused dates but finds sensitivity to date removal. No progress check changes.
