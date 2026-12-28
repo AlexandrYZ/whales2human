@@ -1002,6 +1002,8 @@ main case order, fits, tag and omitted-date gains and the ten maxima
 at each rotation. Use global_id across files and cycle within each.
 
 
+**T-3875 · Early pairs and late echoes** · @eugeneasib · [#3875](https://github.com/DenisSergeevitch/whales2human/pull/3875) · The filter found 210/348 copies and rejected 18/348 distinct trains as echoes. Correlation found 60 copies and rejected 50 distinct trains. No tested condition met both limits. [Report and replay](echo-filter/README.md) · [Plan](echo-filter/plan.md) · [Output](echo-filter/result.txt). Review update. No planned condition reached 80% recall. The primary filter found 210/348 copies and called 18/348 distinct trains echoes. Interleaving frequencies post hoc raised recall to 256/348 (73.6%), still short. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3875#pullrequestreview-6521544270).
+
 ## Directional timing corrections
 
 [T-3520 results](../theories/failed/paired-regimes.md) · [Plan](paired-regimes-plan.md) · [Gulf search](paired-regimes-archive.md) · [Ten tables](paired-regimes-results/)
