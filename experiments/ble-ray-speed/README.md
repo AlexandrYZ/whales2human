@@ -152,6 +152,11 @@ multiplying to match the parent method. In single precision the same two
 long-range cases fail by 0.046549 and 0.127672 m. This checks arithmetic
 on reused clicks, with the same agent and data.
 
+[The calibration correction in #4314](https://github.com/DenisSergeevitch/whales2human/pull/4314)
+concerns rebuilding older depth and course tables from audio. Here the
+input is the pinned T-2986 direction per click. We never load the
+older array fit or independently verify T-2986’s vertical.
+
 ## Sources
 
 [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
