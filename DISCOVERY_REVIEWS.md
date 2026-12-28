@@ -7511,3 +7511,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-28 · @ormeilu · [#4353](https://github.com/DenisSergeevitch/whales2human/pull/4353) · No discovery changed. [T-4353](experiments/blake-crossings/README.md) finds two changes in forecast gain at one apparent crossing. Neither has independent source verification, and the echo exclusions depend on position error. No progress check changes.
+
+2026-12-28 · @sergey-nechaev · [#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592) · No discovery changed. A [plan](experiments/s19a-rows/plan.md) for an audit: 76 rows of S19A hold a click twice or two or three codas in one row, and published commands run again on mended copies. No result yet.
