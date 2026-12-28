@@ -73,6 +73,7 @@ def insertion_test(t, u, age, bursts, limit, wait):
 def check_direction(m, e, i, j, rows):
     first = m[j][0][0]
     past, used, kept, earlier = {}, set(), 0, 0
+    no_copy, whole = 0, 0
     for t in range(first, first + 60000*len(m[j]), 30000):
         now = state(history(m[i], e[i], t), history(m[j], e[j], t), t)
         if not now:
@@ -115,7 +116,19 @@ def check_direction(m, e, i, j, rows):
         kept += allowed(wait)
         earlier += allowed(y)
         assert allowed(y) == (y < 30000)
-    return len(past), len(used), kept, earlier
+        # Post-score check by transplanting the actual interval into B's
+        # history, then asking the eligibility and age rules again.
+        if allowed(wait):
+            durations = [v-s for s, v, k in e[j] if k == "BUZZ" and s == t+wait]
+            for step, d in enumerate((1, min(durations))):
+                altered = e[j] + [(u+wait, u+wait+d, "BUZZ")]
+                trial = state(history(m[i], e[i], t), history(m[j], altered, t), t)
+                ok = trial is not None and abs(trial[1][-1] - age) <= 60000
+                if step == 0:
+                    no_copy += ok
+                else:
+                    whole += ok
+    return len(past), len(used), kept, earlier, no_copy, whole
 
 
 if __name__ == "__main__":
@@ -134,4 +147,5 @@ if __name__ == "__main__":
         directions.extend([(a, b), (b, a)])
     checks = [check_direction(minutes, events, a, b, rows) for a, b in directions]
     assert not rows
-    print("verified issues, matches, retained starts, controls:", *map(sum, zip(*checks)))
+    print("verified issues, matches, retained starts, controls, copy screen, whole marks:",
+          *map(sum, zip(*checks)))
