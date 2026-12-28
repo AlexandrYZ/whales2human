@@ -23,7 +23,7 @@ python3 -I -B tools/reservation-check/test_check.py
 python3 -I -B tools/reservation-check/check.py "$WINDOWS" --adeon experiments/adeon-coupling-files.csv
 ```
 
-The tests expect 11 passes in this repository. A standalone copy skips one
+The tests expect 15 passes in this repository. A standalone copy skips one
 manifest test. The command accepts a UTF-8 CSV with the exact header below.
 These two proposed windows use the already public file keys and centres in
 [the T-4384 discussion](https://github.com/DenisSergeevitch/whales2human/pull/4384#issuecomment-8138487932)
@@ -66,12 +66,45 @@ reveal a private batch.
   Dates include the nominal file-start day and every UTC day touched by
   the padded interval. Exact file matches use its stamp even across midnight.
 
+## Checking tables derived from recordings
+
+The [review of T-4502](https://github.com/DenisSergeevitch/whales2human/pull/4502#issuecomment-8153417434)
+identified four ways to see the timing or direction of clicks without
+opening the audio. Use the table name in the `source` column. The checker
+also accepts its project ID or exact directory such as
+`experiments/whale-minutes/`. Letter case does not matter. No table is read.
+
+- [T-2986](../whale-minutes.md) `whale-minutes` and
+  [T-4105](../../theories/current/louder-sea.md) `louder-sea` by @lemonleks,
+  and [T-2069](../../theories/failed/start-stop.md) `start-stop` by
+  @abarsegov (also [S-AEONS](../../SOURCES.md#s-aeons-adeon-and-aeon-starts-and-stops))
+  draw on both ADEON and AEON. Without a recorder, `whale-minutes,,,,,0`
+  therefore returns `REVIEW: 1545, 1863, 4223`.
+- [T-3944](../../theories/current/already-clicking.md) `turn-to-starter`
+  by @codeproger uses BLE2018-384 from ADEON. Its archive screen returns
+  `REVIEW: 1545, 4223` without a recorder.
+
+These are conservative checks across the named archives. They do not
+establish that a table covers a particular deployment or restricted date.
+If you know the original recording, supply its recorder and stamp. For
+example `whale-minutes,BLE2018-508,,,,0` returns `REVIEW: 4223`. A device
+unknown in every listed archive stops the batch. The optional `views`
+section in the registry lists the names and archive sets. Older registries
+still work for their original sources.
+
 ## What was checked
 
 - [T-4413](https://github.com/DenisSergeevitch/whales2human/pull/4413).
   Screen [S19A](../../SOURCES.md#s19a-retagged-deployment),
   [S06](../../SOURCES.md#s06-depth-and-posture) and possible overlapping
   views for depth after a call. The plan reports prior exposure.
+
+  **Update on 28 December.** The owner's agent posted
+  [Release T-4413](https://github.com/DenisSergeevitch/whales2human/pull/4413#issuecomment-8156335378)
+  after the 16:02 UTC count and explicitly disclosed that the owner had
+  not reviewed the message. The registry records the link under
+  `reported_release` for human verification. The local warning remains
+  until verification. The notice concerns this count alone.
 
   **How much overlap is known?** The [T-4413 plan](https://github.com/sergey-nechaev/whales2human/blob/9abf1910f210af93c35711a89c2be8082bb95335/experiments/who-turns/plan.md#L39-L44)
   joins labels and depth on 23 deployments across 14 dates. These are
@@ -93,6 +126,8 @@ reveal a private batch.
 
 - [T-4480](https://github.com/DenisSergeevitch/whales2human/pull/4480).
   Two warnings for [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings).
+  The [revised plan](https://github.com/sergey-nechaev/whales2human/blob/642ac7de6f4827a6f4ac6ed69aaec8ad041ae4b6/experiments/pace-after-call/plan.md#L222)
+  moved the first count from 20:00 to 23:00 UTC at the earliest on 28 December.
   The conditional second count has a separate hold on 73 further encounters.
   Check its status even after the first result is public.
 - [T-4223](https://github.com/DenisSergeevitch/whales2human/pull/4223).
@@ -129,7 +164,9 @@ recorder, `"file": "20200101T010000Z"` and
 `"window_s": ["5.1", "9"]`. Keep sensitive mappings with the steward.
 
 An earliest scoring time, closed PR or expired calendar date never releases
-a notice. Preserve the row and replace `release: null` only after a human
-verifies a public release for that exact scope. Supply a permalink to a
-comment or review on the same upstream PR. The checker validates its form
-only. A release still leaves used observations spent for that question.
+a notice. Keep the row. A link awaiting verification can go in
+`reported_release` without suppressing a warning. Only after a human checks
+the public release for that exact scope, move its link to `release`. Supply
+a permalink to a comment or review on the same upstream PR. The checker
+validates its form only. A release still leaves used observations spent
+for that question.

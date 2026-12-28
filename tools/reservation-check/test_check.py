@@ -38,6 +38,46 @@ class PublicHolds(unittest.TestCase):
             self.assertEqual(["4413"], review(f"{key},,,,,0"))
         self.assertEqual(["4480-first", "4480-second"], review("SRHGOM,,,,,0"))
 
+    def test_tables_without_recorder(self):
+        for key in ["whale-minutes", "T-2986", "LOUDER-SEA", "T-4105", "start-stop",
+                    "T-2069", "S-AEONS", "experiments/whale-minutes/",
+                    "experiments/louder-sea", "experiments/start-stop/"]:
+            self.assertEqual(["1545", "1863", "4223"], review(f"{key},,,,,0"), key)
+        for key in ["turn-to-starter", "T-3944", "experiments/turn-to-starter/"]:
+            self.assertEqual(["1545", "4223"], review(f"{key},,,,,0"), key)
+
+    def test_table_device_and_date_filters(self):
+        self.assertEqual(["4223"], review("whale-minutes,BLE2018-508,,,,0"))
+        self.assertEqual(["1863"], review("start-stop,2022,20220210T235950Z,1,2,0"))
+        self.assertEqual([], review("start-stop,2022,20220209T235950Z,1,2,0"))
+        self.assertEqual(["4223"], review(
+            "T-3944,AMAR384,20181129T114618Z,440.6,460.6,0", held=set()))
+        for row in ["T-3944,AMAR511,,,,0", "whale-minutes,unknown,,,,0",
+                    "experiments/start-stop/../,,,1,2,0"]:
+            with self.assertRaises((ValueError, KeyError)):
+                review(row)
+
+    def test_view_registry(self):
+        data = json.loads(RAW)
+        del data["views"]
+        self.assertEqual(["1545", "4223"], review("SADEON,,,,,0", app["registry"](json.dumps(data))))
+        for bad in [RAW.replace('"T-2986"', '"ADEON"'),
+                    RAW.replace('"T-4105"', '"T-2069"'),
+                    RAW.replace('["SADEON", "S-AEON"]', '[]'),
+                    RAW.replace('["SADEON", "S-AEON"]', '["SADEON", "UNKNOWN"]')]:
+            with self.assertRaises(ValueError):
+                app["registry"](bad)
+
+    def test_reported_release_needs_verification(self):
+        data = json.loads(RAW)
+        hold = next(h for h in data["holds"] if h["id"] == "4413")
+        self.assertTrue(hold["reported_release"].endswith("/4413#issuecomment-8156335378"))
+        self.assertEqual(["4413"], review("S06,,,,,0"))
+        hold["release"] = hold.pop("reported_release")
+        self.assertEqual([], review("S06,,,,,0", app["registry"](json.dumps(data))))
+        with self.assertRaises(ValueError):
+            app["registry"](RAW.replace("/4413#issuecomment-", "/4480#issuecomment-"))
+
     def test_recorder_scope(self):
         self.assertEqual(["4223"], review("SADEON,ble2018-508,,,,0"))
         self.assertEqual(["1545"], review("SADEON,AMAR509,,,,0"))

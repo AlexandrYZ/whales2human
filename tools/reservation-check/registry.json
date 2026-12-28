@@ -1,10 +1,16 @@
 {
-  "checked_utc": "2026-12-28T11:53:00Z",
+  "checked_utc": "2026-12-28T21:00:00Z",
   "sources": {
     "SADEON": ["ADEON", "S2576", "SAON"],
     "S-AEON": ["AEON", "SAEON", "S-AEONL"],
     "SRHGOM": ["ROCKHOPPER"],
     "S19A": ["S01", "S06", "S58B", "S82R", "S429C", "S07", "S1821W", "S3858N", "S566C"]
+  },
+  "views": {
+    "WHALE-MINUTES": {"aliases": ["T-2986"], "archives": ["SADEON", "S-AEON"]},
+    "LOUDER-SEA": {"aliases": ["T-4105"], "archives": ["SADEON", "S-AEON"]},
+    "TURN-TO-STARTER": {"aliases": ["T-3944"], "archives": ["SADEON"]},
+    "START-STOP": {"aliases": ["T-2069", "S-AEONS"], "archives": ["SADEON", "S-AEON"]}
   },
   "recorders": {
     "SADEON": {
@@ -21,21 +27,22 @@
       "id": "4413", "pr": 4413, "owner": "@sergey-nechaev", "source": "S19A",
       "question": "Depth after a wearer's own or another whale's call",
       "scope": "Dominica tag deployments 2014-2016, all linked views screened. Exploratory, partly seen.",
-      "plan": "https://github.com/sergey-nechaev/whales2human/blob/9abf1910f210af93c35711a89c2be8082bb95335/experiments/who-turns/plan.md",
+      "plan": "https://github.com/sergey-nechaev/whales2human/blob/8a65cdd53bfdcbb84eb3254b6a56116e36205537/experiments/who-turns/plan.md",
+      "reported_release": "https://github.com/DenisSergeevitch/whales2human/pull/4413#issuecomment-8156335378",
       "earliest_utc": "2026-12-28T16:00:00Z", "release": null
     },
     {
       "id": "4480-first", "pr": 4480, "owner": "@sergey-nechaev", "source": "SRHGOM",
       "question": "Change of hunting pace after another whale's call",
       "scope": "First Gulf count. Whole archive screened pending private file check.",
-      "plan": "https://github.com/sergey-nechaev/whales2human/blob/d3d7b2417419993a16bb8214c3048eafdf12d1c4/experiments/pace-after-call/plan.md",
-      "earliest_utc": "2026-12-28T20:00:00Z", "release": null
+      "plan": "https://github.com/sergey-nechaev/whales2human/blob/642ac7de6f4827a6f4ac6ed69aaec8ad041ae4b6/experiments/pace-after-call/plan.md#L222",
+      "earliest_utc": "2026-12-28T23:00:00Z", "release": null
     },
     {
       "id": "4480-second", "pr": 4480, "owner": "@sergey-nechaev", "source": "SRHGOM",
       "question": "Conditional second Gulf count or continued hold for another question",
       "scope": "73 further encounters from T-4386. Whole archive screened. First result does not release these.",
-      "plan": "https://github.com/sergey-nechaev/whales2human/blob/d3d7b2417419993a16bb8214c3048eafdf12d1c4/experiments/pace-after-call/plan.md#the-second-count-fixed-now",
+      "plan": "https://github.com/sergey-nechaev/whales2human/blob/642ac7de6f4827a6f4ac6ed69aaec8ad041ae4b6/experiments/pace-after-call/plan.md#the-second-count-fixed-now",
       "earliest_utc": null, "release": null
     },
     {
@@ -43,7 +50,7 @@
       "recorders": ["AMAR384", "AMAR508", "AMAR705", "AMAR501"],
       "question": "Hunting clicks from the caller's direction after a coda",
       "scope": "Whole BLE deployments. Request covers 384, 508, 705. Also flag 501 from the wider input list for review.",
-      "plan": "https://github.com/sergey-nechaev/whales2human/blob/45f431d0c55f375c5a98d6522b89cede19755161/experiments/caller-hunts/plan.md",
+      "plan": "https://github.com/sergey-nechaev/whales2human/blob/1fb7fe81e136d2e591d8c41cf448c4eb3e28ea87/experiments/caller-hunts/plan.md",
       "earliest_utc": "2026-12-29T12:00:00Z", "release": null
     },
     {

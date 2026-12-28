@@ -74,16 +74,30 @@ def unique(pairs):
 
 def registry(raw):
     data = json.loads(raw, object_pairs_hook=unique)
-    require(set(data) == {"checked_utc", "sources", "recorders", "holds"})
+    fields = {"checked_utc", "sources", "recorders", "holds"}
+    require(fields <= data.keys() <= fields | {"views"})
     datetime.strptime(data["checked_utc"], "%Y-%m-%dT%H:%M:%SZ")
-    src = aliases(data["sources"])
+    src = {name: (key,) for name, key in aliases(data["sources"]).items()}
     devices = {k: aliases(v) for k, v in data["recorders"].items()}
     require(devices.keys() <= data["sources"].keys())
+    # A derived table can combine two archives. Expand only registered names,
+    # never read a path supplied in a proposal.
+    for folder, view in data.get("views", {}).items():
+        require(set(view) == {"aliases", "archives"})
+        archives = view["archives"]
+        require(isinstance(archives, list) and archives and
+                len(archives) == len(set(archives)) and set(archives) <= devices.keys())
+        require(re.fullmatch(r"[A-Z0-9-]+", folder))
+        names = aliases({folder: view["aliases"]})
+        for name in (*names, f"EXPERIMENTS/{folder}", f"EXPERIMENTS/{folder}/"):
+            require(name not in src)
+            src[name] = tuple(archives)
     ids = set()
     required = {"id", "pr", "owner", "source", "question", "scope", "plan",
                 "earliest_utc", "release"}
     for h in data["holds"]:
-        require(required <= h.keys() <= required | {"recorders", "days", "file", "window_s"})
+        require(required <= h.keys() <= required |
+                {"recorders", "days", "file", "window_s", "reported_release"})
         require(re.fullmatch("[a-z0-9-]+", h["id"]) and h["id"] not in ids)
         ids.add(h["id"])
         require(type(h["pr"]) is int and h["pr"] > 0)
@@ -91,11 +105,12 @@ def registry(raw):
         require(h["source"] in data["sources"] and h["question"] and h["scope"])
         if h["earliest_utc"] is not None:
             datetime.strptime(h["earliest_utc"], "%Y-%m-%dT%H:%M:%SZ")
-        if h["release"] is not None:
-            # A public, manually verified release reference. Dates never release.
+        for link in (h.get("reported_release"), h["release"]):
+            if link is None:
+                continue
             require(re.fullmatch(r"https://github\.com/DenisSergeevitch/whales2human/"
                                  r"pull/" + str(h["pr"]) + r"#(?:issuecomment|pullrequestreview)-[0-9]+",
-                                 h["release"]))
+                                 link))
         if "recorders" in h:
             require(isinstance(h["recorders"], list) and h["recorders"])
             for name in h["recorders"]:
@@ -114,19 +129,25 @@ def registry(raw):
     return src, devices, data["holds"]
 
 
-def candidate(row, src, devices):
+def candidates(row, src, devices):
     require(len(row) == len(HEADER))
-    source, device, file, start, end, pad = [x.strip().upper() for x in row]
-    source = src[source]
+    key, device, file, start, end, pad = [x.strip().upper() for x in row]
     when = interval(start, end, pad)
-    if source not in devices:
-        # Only archive-wide screening available for tags and Rockhoppers.
-        return source, None, None, when
-    recorder = devices[source][device] if device else None
-    stamp = recording(file, recorder)
-    require(not stamp or recorder)
-    require(stamp or not when)
-    return source, recorder, stamp, when
+    proposals = []
+    for source in src[key]:
+        if source not in devices:
+            # Only archive-wide screening available for tags and Rockhoppers.
+            proposals.append((source, None, None, when))
+            continue
+        if device and device not in devices[source]:
+            continue
+        recorder = devices[source][device] if device else None
+        stamp = recording(file, recorder)
+        require(not stamp or recorder)
+        require(stamp or not when)
+        proposals.append((source, recorder, stamp, when))
+    require(proposals)  # Unknown device in every candidate archive.
+    return proposals
 
 
 def matches(rule, proposal, held):
@@ -160,10 +181,10 @@ def scan(stream, index, held=None):
     hits = set()
     n = 0
     for n, row in enumerate(rows, 1):
-        p = candidate(row, sources, devices)
-        for rule in holds:
-            if matches(rule, p, held):
-                hits.add(rule["id"])
+        for p in candidates(row, sources, devices):
+            for rule in holds:
+                if matches(rule, p, held):
+                    hits.add(rule["id"])
     require(n)
     return sorted(hits)
 
