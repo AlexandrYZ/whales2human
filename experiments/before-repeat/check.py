@@ -129,6 +129,18 @@ def main(path):
         gains.append(loss(0, allocation) - loss(1, allocation))
     print("losses", loss(0, {}), loss(1, {}))
     print("allocations", len(gains), min(gains), max(gains))
+    # Independent check added after scoring. At credit 1/2 each free
+    # outcome can move the loss difference by at most abs(p - u).
+    sizes = Counter(r[0] for r in cases)
+    midpoint = radius = 0.0
+    for g, _, p, u, label in cases:
+        weight = 1 / (len(sizes) * sizes[g])
+        credit = {"B": 1, "C": 0}.get(label, 0.5)
+        midpoint += weight * (p - u) * (p + u - 2 * credit)
+        if label not in ("B", "C", "BC", "none"):
+            radius += weight * abs(p - u)
+    print("unresolved", len(cases) - len(closed), midpoint - radius, midpoint + radius)
+
     for group in groups:
         points = [
             ((p - y) ** 2 - (u - y) ** 2)

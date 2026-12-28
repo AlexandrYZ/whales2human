@@ -5287,6 +5287,8 @@ Reviewed 2026-12-25 in [#2905](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @ormeilu · [#3391](https://github.com/DenisSergeevitch/whales2human/pull/3391) · No discovery changed. [Shifting click two](experiments/trio-middle/README.md) by at most 1 ms could not repair the next-role forecast on reused marks. No independent listener evidence.
 
+2026-12-28 · @ormeilu · [#4337](https://github.com/DenisSergeevitch/whales2human/pull/4337) · No discovery changed. T02 · [Participation before a repeat](theories/failed/before-repeat.md) still favored history under every assignment of 13 shared turns. Reused local roles leave addressing open.
+
 Reviewed 2026-12-25 in [#2908](https://github.com/DenisSergeevitch/whales2human/pull/2908) by @eugeneasib. No discovery changed. [T-2908 · Can three acoustic cues correct the last caller without losing more stays?](theories/failed/voice-vote.md) Only five recency errors on three dates distinguish a genuine gain on directional switches here. HEAR stays at 3/4.
 
 *Reviewed 2026-12-20 in [#245](https://github.com/DenisSergeevitch/whales2human/pull/245). No discovery changed. The [projected collision test](theories/current/projected-clash.md) was inconclusive.*
