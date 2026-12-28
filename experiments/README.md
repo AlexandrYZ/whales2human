@@ -6541,6 +6541,8 @@ python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 
 [T-1480 · Filtering peaks before track recovery](id-clutter.md)
 
+[T-1186 · Returning to an earlier opening](return-shape/README.md) · [Plan](return-shape/plan.md) · S19A support audit.
+
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
 
 [T-2143 · Adding a day to the reference gallery](id-forwardaudit.md)

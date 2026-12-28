@@ -4501,6 +4501,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 in [#1480](https://github.com/DenisSergeevitch/whales2human/pull/1480). No discovery changed. [T-1480](theories/failed/id-clutter.md) Exact precision of 30.75% fell below 50%.*
 
+2026-12-27 · @alitsvin · [#4025](https://github.com/DenisSergeevitch/whales2human/pull/4025) · No discovery changed. [T-1186 · Returning to an earlier opening](experiments/return-shape/README.md) lacked disjoint late entries. No response effect was scored.
+
 *Reviewed 2026-12-22 in [#1186](https://github.com/DenisSergeevitch/whales2human/pull/1186). No discovery changed. [T-1186](theories/failed/repair-turn.md) The prediction failed. Forward minus reverse was only +.060 points.*
 
 *Reviewed 2026-12-23 in [#2143](https://github.com/DenisSergeevitch/whales2human/pull/2143). No discovery changed. [T-2143](theories/failed/id-forwardaudit.md) The direction changed on date omission.*
