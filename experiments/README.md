@@ -1698,6 +1698,8 @@ python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
 
 **T-3900 · When a spectral letter settles** · @eugeneasib · [#3900](https://github.com/DenisSergeevitch/whales2human/pull/3900) · Later spectra revised none of 6,456 letters. The rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition. [Report and replay](early-spectrum/README.md) · [Plan](early-spectrum/plan.md) · [Output](early-spectrum/result.txt). Review update. The planned rule retained 98.24% nonterminal agreement. Post hoc, six bins instead of seven corrected all 120 disagreements with zero new errors across 6,456 released spectra. Real-time availability remains untested.
 
+**T-4504 · Unequal errors in a plane test** · @eugeneasib with OpenAI Codex · [#4504](https://github.com/DenisSergeevitch/whales2human/pull/4504) · Study 192 ruled out a plane in 221/244 separate synthetic paths versus 210/244 with three checks. Understating errors rejected 488/488 true side and surface images. No field result or whale count. This assumes aligned paths and valid error bounds. [Report and replay](plane-intervals/README.md) · [Plan](plane-intervals/plan.md).
+
 ## T-4059 Return timing and turning
 
 [Plan](return-latency-turn/plan.md) · [Inputs and replay](return-latency-turn/README.md) · [Independent check](return-latency-turn/audit.txt) · [Result](../theories/failed/return-latency-turn.md). On 263 Norwegian forecasts, adding the timing of A’s return to regular clicks raised squared error for B’s next turn from 2054.49 to 2122.32.
@@ -66392,4 +66394,17 @@ python3 -I experiments/s429c-segment-ici-iqr-vs-max-depth/check.py --data-dir "$
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.2276`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4090 · Last vs. first click-bout pace ln(ICI_last / ICI_first) in S429C (Exploratory)
+
+[Result](../theories/current/s429c-first-vs-last-bout-pace.md) · [plan](s429c-first-vs-last-bout-pace/plan.md) · [scorer](s429c-first-vs-last-bout-pace/score.py) · [stdlib arithmetic check](s429c-first-vs-last-bout-pace/check.py) · [post-hoc depth-matching diagnostics](s429c-first-vs-last-bout-pace/posthoc_depth_match.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified; no separate license identified; local analysis only). Note: `check.py` shares `score.py`'s loader and filters (verifies arithmetic, not plan compliance; plan-vs-code discrepancies and depth-matched null are documented in the result page).
+
+```bash
+python3 -I experiments/s429c-first-vs-last-bout-pace/score.py --self-test
+python3 -I experiments/s429c-first-vs-last-bout-pace/score.py --data-dir "$D" --json-out "$D/t4090.json"
+python3 -I experiments/s429c-first-vs-last-bout-pace/check.py --data-dir "$D" --score-json "$D/t4090.json"
+python3 -I experiments/s429c-first-vs-last-bout-pace/posthoc_depth_match.py --data-dir "$D"
+```
+
+Expect `SELF_TEST_PASS`, `P1` `-0.4145` (`p = 0.0001`), `CHECK_PASS max_diff=5.551e-17`, and depth-matched `|dz| < 25 m` `+0.0010` (`p = 0.9902`).
 
