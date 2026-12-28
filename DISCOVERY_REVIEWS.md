@@ -7388,3 +7388,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4083](https://github.com/DenisSergeevitch/whales2human/pull/4083) · No discovery changed and the progress bar is unchanged. [T-4083 · Interior interval-to-interval step drift in regular (even) codas across three oceans](theories/failed/cross-ocean-coda-interior-step-asymmetry.md): `NOT_SUPPORTED` (S02: -0.0055 (p=0.4754), S782M: +0.1039 (p=0.5000), S01: -0.1506 (p=0.0001); stdlib `check.py` max diff `2.776e-17`). Reused `S02`/`S782M`/`S01`/`S19A`; Stage 2, zero listener claim.
+2026-12-27 · @kviz781 · [#4084](https://github.com/DenisSergeevitch/whales2human/pull/4084) · No discovery changed and the progress bar is unchanged. [T-4084 · Tail heaviness (Moors octile excess kurtosis) of coda log-duration across three oceans](theories/failed/cross-ocean-coda-duration-kurtosis.md): `NOT_SUPPORTED` (S02: +0.1278 (p=0.0111), S782M: +0.1258 (p=0.1634), S01: +0.2175 (p=0.0052); stdlib `check.py` max diff `4.163e-17`). Reused `S02`/`S782M`/`S01`/`S19A`; Stage 2, zero listener claim.
+
