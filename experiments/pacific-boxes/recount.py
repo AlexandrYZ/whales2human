@@ -76,7 +76,7 @@ def main(path):
                         sign[w] = dice.choice((-1, 1))
                 more_ += y * sign[a] * sign[b]
         more += more_ >= top - 1e-9
-    print(f"score {top / base:+.3f}, turned whales reach it in {more / times:.2%}. {len(all_)} pairs of {len({(n, w) for n, g in enumerate(runs) for x in g for w in x[1:]})} whales in {len(runs)} runs of dates, {min(two)[1]} to {max(two)[1]}")
+    print(f"score {top / base:+.3f}, turned whales reach it in {more / times:.2%}. {len(all_)} pairs of {len({(n, w) for n, g in enumerate(runs) for x in g for w in x[1:]})} whales in {len(runs)} runs of dates, {min(q[1] for q in two)} to {max(q[1] for q in two)}")
 
 
 if __name__ == "__main__":

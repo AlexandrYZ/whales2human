@@ -2,7 +2,7 @@
 
 Ocean Networks Canada has [box arrays](https://wiki.oceannetworks.ca/display/PLATFORM/Hydrophone+Arrays) of four hydrophones, about a metre apart, on the sea floor of the north-east Pacific: at the Barkley node (641 m), on Clayoquot Slope (1,314 m), in Cascadia Basin (2,657 m) and at Endeavour (2,195 m). The build is that of the ADEON landers of our [first pages](../adeon/lander.py), and a heading is noted for each. No page of this project has used them.
 
-Owner @abarsegov, with a Claude Code agent. **The first question is answered:** [whales heard at once tend to swim one way here too](../../discoveries/shared-course-pacific.md), +0.21 on 46 runs of dates of 2024 ([output](evaluation.txt), [checks afterwards](after.txt), [echoes and steepness](sides.txt)). The Barkley node, April to November 2021, was kept for the settings. No sound of the test had been opened when the [second half of the plan](plan.md#second-half-frozen-before-any-sound-of-the-test-is-opened) was frozen. A second test, on other years at Barkley, is being read.
+Owner @abarsegov, with a Claude Code agent. **The first question is answered:** [whales heard at once tend to swim one way here too](../../discoveries/shared-course-pacific.md), +0.21 on 46 runs of dates of 2024 ([output](evaluation.txt), [checks afterwards](after.txt), [echoes and steepness](sides.txt)). The first and last date that the second program printed there are wrong, it sorted by place. The dates run from 18 January to 10 November 2024. Codex found that, and the program is mended. The Barkley node, April to November 2021, was kept for the settings. No sound of the test had been opened when the [second half of the plan](plan.md#second-half-frozen-before-any-sound-of-the-test-is-opened) was frozen. A second test, on other years at Barkley, is being read.
 
 ## First look, 27 December 2026
 
@@ -32,6 +32,7 @@ bash evaluate.sh work/t24 work/result work/current BACNH CQSH CBCH KEMFH      # 
 # looked at after the score, from the table in the repository
 python3 after.py tracks-2024.csv.gz && python3 split.py tracks-2024.csv.gz && python3 split_atlantic.py
 python3 carried.py tracks-2024.csv.gz work/current 93              # CQSH, frame 93 degrees
+python3 water_runs.py tracks-2024.csv.gz work/current 93
 python3 sides.py work/t24/BACNH work/t24/CQSH work/t24/CBCH work/t24/KEMFH
 ```
 
