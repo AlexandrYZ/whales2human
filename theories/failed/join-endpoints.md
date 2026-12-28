@@ -1,6 +1,6 @@
 # T-2357 · The opening and ending directions can agree on a single source
 
-28 December 2026 · @ormeilu with OpenAI Codex · exploratory audit of
+28 December 2026 · [#4339](https://github.com/DenisSergeevitch/whales2human/pull/4339) · @ormeilu with OpenAI Codex · exploratory audit of
 [the proposed blind comparison](../current/joining-summary.md#next-test).
 [Plan](../../experiments/join-endpoints/plan.md) ·
 [Per-pair decisions](../../experiments/join-endpoints/results.txt) ·
