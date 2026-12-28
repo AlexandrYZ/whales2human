@@ -7441,6 +7441,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4239](https://github.com/DenisSergeevitch/whales2human/pull/4239) · No discovery changed. [T-4239](experiments/near-tag/README.md) gives a synthetic distance criterion for one already matched pulse. No caller assignment, biological replication or progress check.
 
+2026-12-28 · @ivanbaluta · [#4365](https://github.com/DenisSergeevitch/whales2human/pull/4365) · No discovery changed. [An early coda fit](theories/current/coda-clock-transfer.md) predicted later arrival differences on one reused date. The apparent rate can include path changes and gives no new source or listener assignment.
+
 2026-12-28 · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241) · No discovery changed. A [bound on comparable quiet times](theories/current/quiet-support.md) rules out a grid rescue for #4219 on these recordings. The listener question remains inconclusive.
 
 2026-12-28 · @weals-theater · [#4245](https://github.com/DenisSergeevitch/whales2human/pull/4245) · No discovery changed. [T-4245](experiments/regime-audits/README.md) separates visible switching signs in a binary model with verified gaps. The examples also exhibit complete observational ambiguity or severe power limits. No verification method or observed switching established in field data.
