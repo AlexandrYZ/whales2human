@@ -14,16 +14,24 @@ Within baseline (`ExposureType == 'BP'`) consecutive `BUZZ -> RC` transitions wi
 
 | Spec | Units (whales) | Items | `mean_stat` | `p_val` | Pos whales | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (Baseline consecutive `BUZZ -> RC` pairs (`ExposureType == 'BP'` for both, `pausedur > 0`, `ICI_first > 0`; `>= 6` pairs/whale).) | 10 | 607 | `0.3064` | `0.0038` | `9/10` | `[0.1824, 0.4092]` |
-| **`G1`** (Include all exposure types (`>= 6` pairs/whale).) | 10 | 710 | `0.2997` | `0.0080` | `9/10` | `[0.1479, 0.4208]` |
+| **`P1`** (Baseline consecutive `BUZZ -> RC` pairs (`ExposureType == 'BP'` for both, `pausedur > 0`, `ICI_first > 0`; `>= 6` pairs/whale).) | 10 | 603 | `0.3262` | `0.0038` | `9/10` | `[0.2046, 0.4203]` |
+| **`G1`** (Include all exposure types (`>= 6` pairs/whale).) | 10 | 705 | `0.3162` | `0.0060` | `9/10` | `[0.1623, 0.4319]` |
 | **`G2`** (Restricted to baseline pairs with `state == '3'` on the next `RC` (`>= 6` pairs/whale).) | 10 | 393 | `0.3712` | `0.0016` | `10/10` | `[0.2793, 0.4368]` |
-| **`G3`** (Restricted to baseline pairs with `depth_first >= 200` m on the next `RC` (`>= 6` pairs/whale).) | 9 | 448 | `0.4518` | `0.0044` | `9/9` | `[0.3914, 0.4905]` |
+| **`G3`** (Restricted to baseline pairs with `depth_first >= 200` m on the next `RC` (`>= 6` pairs/whale).) | 9 | 447 | `0.4500` | `0.0044` | `9/9` | `[0.3889, 0.4895]` |
 | **`G4`** (Restricted to short post-buzz pauses `0 < pausedur <= 60.0` s (`>= 6` pairs/whale).) | 10 | 587 | `0.3728` | `0.0049` | `9/10` | `[0.2657, 0.4496]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Prey-handling time vs. depth change during post-buzz recovery.
 - **Next decisive test:** Test post-buzz recovery pause vs. resumption pace on independent DTAG deployments with prey-capture acceleration markers.
+
+
+
+## Date-Grouped & Deduplicated Pre-Sonar Sensitivities (Tag-Level Scope)
+
+The `10` qualifying tags span only **`8` deployment dates (`ind[:-1]`)**, so the all-guards `p < 0.01` result holds at the **tag level only**:
+- **Date-grouped all-`BP` (`603` verified pairs across `8` dates):** mean **`0.3141`** (`7/8` positive dates, exact two-sided sign-flip `p = 0.0156`, above `0.01`).
+- **Deduplicated pre-sonar `BP` only (before first `CAS`/`HPS`/`MPS`, `406` verified pairs across `10` tags / `8` dates):** tag mean `0.3125`, date-grouped mean **`0.3087`** (`8/8` positive dates, exact two-sided sign-flip `p = 0.0078`).
 
 ## Reproduction
 

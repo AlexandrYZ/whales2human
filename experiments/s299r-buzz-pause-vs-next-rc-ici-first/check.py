@@ -50,6 +50,8 @@ def read_rows(data_dir: Path):
                 "ind": (r.get("ind") or "").strip(),
                 "sfromtot": pfloat(r.get("sfromtot")),
                 "label": (r.get("label") or "").strip(),
+                "next_label": (r.get("nextLabel") or "").strip(),
+                "dur": pfloat(r.get("duration")),
                 "pausedur": pfloat(r.get("pausedur")),
                 "exp": (r.get("ExposureType") or "").strip(),
                 "state": (r.get("state") or "").strip(),
@@ -73,7 +75,11 @@ def extract_vals(rows, spec):
         seq.sort(key=lambda x: x["sfromtot"] if x["sfromtot"] is not None else -1.0)
         for i in range(1, len(seq)):
             p, c = seq[i - 1], seq[i]
-            if p["label"] != "BUZZ" or c["label"] != "RC":
+            if p["label"] != "BUZZ" or c["label"] != "RC" or p.get("next_label") != "RC":
+                continue
+            if p["sfromtot"] is None or c["sfromtot"] is None or p.get("dur") is None or p["pausedur"] is None:
+                continue
+            if abs((p["sfromtot"] + p["dur"] + p["pausedur"]) - c["sfromtot"]) > 1.0:
                 continue
             if spec != "G1" and (p["exp"] != "BP" or c["exp"] != "BP"):
                 continue

@@ -54,6 +54,8 @@ def load_s299r(data_dir: Path) -> list[dict]:
                 "ind": (r.get("ind") or "").strip(),
                 "sfromtot": pfloat(r.get("sfromtot")),
                 "label": (r.get("label") or "").strip(),
+                "next_label": (r.get("nextLabel") or "").strip(),
+                "dur": pfloat(r.get("duration")),
                 "pausedur": pfloat(r.get("pausedur")),
                 "exp": (r.get("ExposureType") or "").strip(),
                 "state": (r.get("state") or "").strip(),
@@ -114,7 +116,11 @@ def extract_vals(rows, spec):
         seq.sort(key=lambda x: x["sfromtot"] if x["sfromtot"] is not None else -1.0)
         for i in range(1, len(seq)):
             p, c = seq[i - 1], seq[i]
-            if p["label"] != "BUZZ" or c["label"] != "RC":
+            if p["label"] != "BUZZ" or c["label"] != "RC" or p.get("next_label") != "RC":
+                continue
+            if p["sfromtot"] is None or c["sfromtot"] is None or p.get("dur") is None or p["pausedur"] is None:
+                continue
+            if abs((p["sfromtot"] + p["dur"] + p["pausedur"]) - c["sfromtot"]) > 1.0:
                 continue
             if spec != "G1" and (p["exp"] != "BP" or c["exp"] != "BP"):
                 continue
@@ -151,25 +157,23 @@ def evaluate_spec(rows, spec: str, seed: int) -> dict:
 def self_test() -> None:
     rows = []
     for wi in range(10):
+        t_cur = 0.0
         for k in range(10):
+            pd = 3.0 + 1.5 * k
             rows.append({
-                "ind": f"sw_{wi:02d}", "sfromtot": float(3 * k), "label": "RC",
-                "pausedur": 2.0 + 1.5 * k, "exp": "BP", "state": "3", "depth_first": 300.0,
-                "clickn": 40.0, "ici_first": 0.5 + 0.08 * k, "ici_med": 0.5 + 0.08 * k,
-                "zpeak0": 160.0 + 2.0 * k, "rms1": 90.0 + 1.5 * k, "seastate": 1.0 + 0.3 * k,
-            })
-            rows.append({
-                "ind": f"sw_{wi:02d}", "sfromtot": float(3 * k + 1), "label": "RC",
-                "pausedur": 2.0 + 1.5 * k, "exp": "BP", "state": "3", "depth_first": 300.0,
-                "clickn": 40.0, "ici_first": 0.55 + 0.08 * k, "ici_med": 0.55 + 0.08 * k,
-                "zpeak0": 161.0 + 2.0 * k, "rms1": 91.0 + 1.5 * k, "seastate": 1.1 + 0.3 * k,
-            })
-            rows.append({
-                "ind": f"sw_{wi:02d}", "sfromtot": float(3 * k + 2), "label": "BUZZ",
-                "pausedur": 3.0 + 1.5 * k, "exp": "BP", "state": "3", "depth_first": 300.0,
+                "ind": f"sw_{wi:02d}", "sfromtot": t_cur, "label": "BUZZ", "next_label": "RC", "dur": 5.0,
+                "pausedur": pd, "exp": "BP", "state": "3", "depth_first": 300.0,
                 "clickn": 50.0, "ici_first": 0.02, "ici_med": 0.02,
                 "zpeak0": 150.0, "rms1": 90.0, "seastate": 1.0 + 0.3 * k,
             })
+            t_cur += 5.0 + pd
+            rows.append({
+                "ind": f"sw_{wi:02d}", "sfromtot": t_cur, "label": "RC", "next_label": "BUZZ", "dur": 10.0,
+                "pausedur": 2.0, "exp": "BP", "state": "3", "depth_first": 300.0,
+                "clickn": 40.0, "ici_first": 0.5 + 0.08 * k, "ici_med": 0.5 + 0.08 * k,
+                "zpeak0": 160.0 + 2.0 * k, "rms1": 90.0 + 1.5 * k, "seastate": 1.0 + 0.3 * k,
+            })
+            t_cur += 12.0
     res = evaluate_spec(rows, "P1", SEED)
     assert res["units"] == 10 and res["mean_stat"] is not None and res["mean_stat"] > 0.5 and res["p_val"] < 0.01, res
     print("SELF_TEST_PASS")
