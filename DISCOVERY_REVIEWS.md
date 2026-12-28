@@ -15,6 +15,8 @@
 
 2026-12-27 · @alitsvin with Codex · [#4095](https://github.com/DenisSergeevitch/whales2human/pull/4095) · No discovery changed. [T-4095](experiments/ipi-order/README.md) Adjacent mean pulse spacings differed by 40.63 microseconds against 50.24 under local exchange on 980 pairs over 13 dates. The recording channel and source remain confounded. A separate time and posture comparison lacked support. Independent review confirmed the means and highlighted unequal elapsed times.
 
+2026-12-27 · @weals-theater · [#4096](https://github.com/DenisSergeevitch/whales2human/pull/4096) · No discovery changed. [T-4096 · Which end has the longest gap?](theories/current/edge-recount.md) compares positions after the call. A common excess beyond two timing trends failed on reused recordings. No forecast or listener check changed.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.

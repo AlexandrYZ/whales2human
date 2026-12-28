@@ -380,6 +380,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. At the planned magnitude or smaller, [choosing the sign and size by date](../failed/paired-effort-bound.md) cannot reach 1% saving. The S2648R mtab_all stroke column is constant. Use independent stroke measures.
 
+[T-4096 · Which end has the longest gap?](edge-recount.md) · @weals-theater · [#4096](https://github.com/DenisSergeevitch/whales2human/pull/4096). Last leads in the Pacific and Mediterranean, first in Dominica. Compare fixed lengths with independently checked boundaries.
+
 [T-3459 · A local water profile cuts later elevation error by 0.344°, below the 0.5° target](ble-profile.md). Test a simultaneous profile against independently timed emissions.
 
 [T-3160 · Which historical recordings could support a count comparison?](historical-count-clock.md) Eight dates could work with ideal order. Recover full recordings and independent assignments before scoring returns.
