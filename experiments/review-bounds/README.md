@@ -15,6 +15,14 @@ in this comparison needs at least 4.160 points. The planned 20%
 improvement is met. These are design limits under assumptions.
 There were no real votes and no estimate of recording quality.
 
+A [post hoc integer result](integer.md) gives a different answer
+when the exact law is known and every place in a finite roster
+has the same weight. Ten votes are then necessary and sufficient
+to decide the 218 and 322 boundaries with 3,109 places and no
+copying. The [audit plan](integer-plan.md) records which parts
+were known before the last checks. Even perfect votes can require
+millions of random draws to resolve a one-slot difference.
+
 ## What is measured
 
 A slot is a possible location of a missed start. A yes vote means

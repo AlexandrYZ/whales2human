@@ -33,6 +33,12 @@ See the [corrected comparison](../../experiments/review-bounds/README.md#correct
 The [population proof](../../experiments/review-bounds/proof.md)
 allows arbitrary variation within the two permitted error ranges.
 
+A separate [integer calculation](../../experiments/review-bounds/integer.md)
+assumes the exact distribution of anonymous counts with a fixed
+probability for each slot and zero copying. Ten votes suffice for
+the 218 decision, nine can fail. The same calculation gives the
+minimum at every threshold and examples with low finite power.
+
 Before trying this on recordings, can independent coverage put
 an upper bound on the number of hidden starts per slot, and can
 a blind reference panel bound errors even at the hardest slots?
