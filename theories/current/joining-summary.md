@@ -93,7 +93,10 @@ already identified the role of every newer opening. Dropping that
 condition reversed the fitted sign for an opening of unknown source.
 Keep forecasts issued before the role is known and compare with a
 detector of the wearer's own starts alone. This leaves the conditional
-rates above unchanged.
+rates above unchanged. Rebuild the previous decisions with the same
+delay. With anonymous start times and released roles, [the four previous
+decisions under the old rule](../failed/past-issue.md) settled whether
+the wearer started in the cue band on 639 of 686 occasions.
 
 **Two tagged whales that call together, on one clock, or an encounter recorded by tags and by a hydrophone array at once.** Then the order of the two starts can be measured at both whales, if each caller is checked independently ([hear who](cross-view-callers.md)). [T-1437](near-join.md#what-to-do-next) names array recordings beside Dominican families that might do. Most of them can only be had on request. We will not cut S19A or S04 again for this question.
 

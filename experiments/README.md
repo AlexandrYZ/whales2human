@@ -24,6 +24,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-3914 · Did a clan match restart calling in Chile?](../theories/failed/playback-restarts.md) · [Plan](playback-restarts/plan.md) · [Replay](playback-restarts/README.md). Includes private transcription format, scan verification, a second SQL implementation and exact overlap checks.
 
+[T01 · Fork at the same dive stage](../theories/failed/fork-swap.md) · [Plan](fork-swap/plan.md) · [Inputs and replay](fork-swap/README.md). Check 55 matches and the single remaining two-tag comparison.
+
 [T-3903 · Could one know the pitch from the sensor prefix?](../theories/current/prior-orientation.md) · [Plan](prior-orientation/plan.md) · [Replay](prior-orientation/README.md). Includes a prior-only estimator, paired suffix perturbations, independent dive refits and a geometric sign test.
 
 [T-3901 · Which hunting clicks must be heard?](../theories/current/collision-coverage.md) · [Plan](collision-coverage/plan.md) · [Replay](collision-coverage/README.md). Sharp count bounds, an exact search over delays and a second implementation.
@@ -278,6 +280,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history/README.md) · [Plan](partner-history/plan.md) · [Output](partner-history/result.txt). Ten partner labels changed equal-date scores by −0.00303 bits after shuffling, −0.00098 after removing shared histories and −0.00061 with whole dates held out.
 
+[T-3605 · Reconnecting whole conversations](bout-links/README.md) · [Plan](bout-links/plan.md) · [Output](bout-links/result.txt). Run `python3 -I experiments/bout-links/run.py PATH_TO_S19A`. One chain preserves the sign on 1,004 common starts on 2 March 2015.
+
 
 [T-3569 · None of 606 short consecutive triples had support on both other receivers](spectrum-views/README.md) · [Plan](spectrum-views/plan.md) · [Output](spectrum-views/result.txt). Allowing intervening peaks after the primary failure gave 17 matches among 91,254 candidates. Only 13 triples from two minutes could be scored.
 
@@ -294,6 +298,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3571 · Removing shared audio changes the pooled sign of a two-back count forecast](older-coda/README.md) · [Plan](older-coda/plan.md) · [Output](older-coda/result.txt). With disjoint triples the pooled gain went from +0.0382 bits on 623 targets to −0.0565 on 283. Equal groups gained 0.0498 with surrogate rank 0.096.
 
+
+[T-3573 · The right and wrong coda earn the same score on two tags](opening-transfer/README.md) · [Plan](opening-transfer/plan.md) · [Output](opening-transfer/result.txt). Across 16 unclipped pairs, +0.281704 bits for both the adjusted opening and rotated links.
 
 [T-3573 · Removing center samples leaves much of a planted spectral prediction](coda-background/README.md) · [Plan](coda-background/plan.md) · [Output](coda-background/result.txt). In 271 triples, center-only power lost 0.053 bits on real targets. On a planted outcome the surrounding samples gained 0.434 bits versus 0.654 for the center.
 
@@ -379,6 +385,13 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 ## T-4016 · Two overlapping rhythms
 
 [Replay and counts](clock-order/README.md) · [First plan](clock-order/plan.md) · [Joint plan](clock-order/joint-plan.md). Start with `python3 -I experiments/clock-order/clock.py ../retag.csv` on S19A. Expect one rigid obstruction in 969 comparisons.
+
+## T-396 · An unusually brief chase
+
+[Plan](brief-chase/plan.md) · [Results and replay](../theories/failed/brief-chase.md#replay).
+Run `python3 -I experiments/brief-chase/score.py` then
+`python3 -I experiments/brief-chase/check.py` for 398 forecasts and the
+bound on a common probability adjustment. Both S2648R extracts are included.
 
 ## Which way after the chase?
 
@@ -1441,6 +1454,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 [T-3439 · Can three codas separate timings when each pair fails?](three-endings/README.md) · [Result](../theories/current/three-endings.md). 435 of 2,048 triples passed, all using one call. The remaining 3,011 gave 722 passes, four without it. All passes came from one date.
 
 [T-3375 · Locate the Norwegian buzz starts](buzz-key/README.md) · [Plan](buzz-key/plan.md) · [Result](../theories/current/buzz-key.md). Rebuild 6,190 event links, all 257 chart additions and the 1,121 paired windows of T-1286. Two further minutes depend on the count definition.
+
+[T01 · Sonar peaks and lost buzz marks](pass-levels/README.md) · [#4319](https://github.com/DenisSergeevitch/whales2human/pull/4319) · [Result](../theories/failed/pass-levels.md). Run `python3 -I experiments/pass-levels/score.py "$D/Supplementary_data.Rdata"` and `python3 -I experiments/pass-levels/check.py "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd"`. Expect two disputed cues and seven affected decisions. After restoration adding A raises error by 0.056 m.
 
 [T-3100 · Calls behind both Dominica W01 scores](../theories/current/w01-coda-support.md#check-and-limits) · [Plan](recheck-w01-coda-support/plan.md). Replay pinned S01 and S19A dialogue CSVs with Python 3.11+. Expect 52/54 vs 32.67 and 49/51 vs 31.17 unrestricted, then zero matched release-only forecasts for either table.
 
@@ -4203,6 +4218,19 @@ python3 -I experiments/receiver-listing/check.py --s06 "$D/S06" --retag "$D/reta
 
 Expect 495 sender candidates, 98 listed and 9 unlisted acoustic opportunities, then 11 listed and 0 unlisted after the sensor screen. Expect **0/0/0 matched pairs** across the three encounter groups versus 10 pairs required overall. The independent recount finds zero eligible opposite-class edges even without the moved-tag screen.
 
+## T-4321 · Motion before matching
+
+[Result and limits](../theories/failed/motion-selection.md) · [Plan and hashes](motion-selection/plan.md) · [Expected output](motion-selection/result.txt)
+
+Use Python 3.11+ and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) dialogue table as `$D/dialogues.csv`. The other four inputs are in the checkout.
+
+```sh
+python3 -I experiments/motion-selection/score.py "$D/dialogues.csv"
+python3 -I experiments/motion-selection/check.py "$D/dialogues.csv"
+```
+
+Expect 147 accepted and 45 rejected links, 19 comparable rejections, 52 comparisons and 227/528 for B. Without control reuse the range is 18/55 to 37/55.
+
 ## Mid-dive stroke changes
 
 [T-354 follow-up and replay](../theories/failed/concurrent-stroke-change.md#sources-and-replay) · [frozen plan](concurrent-stroke-change/plan.md). The checker reconstructs the 77 matched windows on the pinned S148M and S160W minute tables.
@@ -5305,6 +5333,20 @@ also recounts the 632/1944 placements and gives −.002640 on 20 returns
 with waveform support. Inputs are checked against [launch](inputs.sha256),
 [later](recipient-pace.sha256), [extra sheets](sensor-shape.sha256)
 and [audio](may-audio.sha256) hashes.
+
+### Opening conflicts
+
+[T-1741 audit](../theories/current/count-conflicts.md) · [Plan and pins](count-surprise/conflict-plan.md).
+Use Python 3.11+ standard library with the S01 dialogue file above and
+the bundled T-3074 list. No manual classification.
+
+```sh
+python3 -I experiments/count-surprise/conflict.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/count-surprise/conflict_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect four deciding conflicts among 116 development returns, one
+robust (804 versus 835, frequency wins), none among 41 later returns.
 
 ## T-1903 · Does a tenth of a second still matter to dip on other tags?
 
@@ -35574,6 +35616,12 @@ equal-file diagnostics after the primary score.
 
 ## Fixed clock for wearer marks
 
+[T02 · Past issue decisions](../theories/failed/past-issue.md#replay-and-limits)
+· [Plan](issue-history/plan.md). With CSV pointing to the original S19A
+table and NumPy installed, run `python3 -I experiments/issue-history/run.py "$CSV"`
+and `python3 -I experiments/issue-history/check.py "$CSV"`. Expect 639 of
+686 cue windows resolved by four past decisions on 4,988 forecasts.
+
 [T02 / #2884 · One second without voice labels](delayed-roles/README.md)
 uses the same external files as #794 and [attachment windows](behaviour-labels/deployments.csv).
 The earlier [result and follow-up](../theories/failed/marked-grid.md#one-second-without-voice-labels)
@@ -62198,6 +62246,8 @@ Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDIC
 
 ## Known callers
 
+[T-4332 · One error can create a cue and hide a return](../theories/current/serial-credit.md) · [Plan](serial-credit/plan.md) · [Replay and independent check](serial-credit/README.md) · [Results](serial-credit/results.txt). Python 3.15, standard library and the existing MIT extract of common marmoset calls.
+
 [T-2627](../theories/current/known-callers.md) · [plan](known-callers/plan.md) · [program](known-callers/score.py), [output](known-callers/output.txt), [structure](known-callers/counts.txt), [made-up whales](known-callers/worlds.txt), [with fresh seeds](known-callers/worlds-fresh.txt) · [after the score](known-callers/posthoc.py), [output](known-callers/posthoc.txt) · [second count](known-callers/check.py), [output](known-callers/check.txt) · [recount in review](known-callers/review-check.py) and [planted wrong labels](known-callers/review-planted.py), [output of both](known-callers/review-check.txt) · [after the review](known-callers/after-review.py), [output](known-callers/after-review.txt). Standard library only, run with Python 3.14.3 on macOS. `$D` holds [S19A](../SOURCES.md#s19a-retagged-deployment) and [S01](../SOURCES.md#s01-dominica-dialogues) as for [T-2357](#whales-that-only-answer), and about 27 MB of new files:
 
 ```sh
@@ -64928,6 +64978,22 @@ python3 -I experiments/own-pace/after.py "$D/IPI_dataset.xlsx" "$D/photographs.x
 ```
 
 Under a minute each. Expect `main: score -0.070, p 0.7089, own share 0.00 (0.00 to 0.55)` and `VERDICT NO`. Without `--score` the first program prints the counts and the power, with `--rehearse` the same path on names dealt at random. Fixed seeds, no manual step.
+
+## Can tail photographs exclude a five-second clock error?
+
+[T-2858 follow-up](../theories/failed/photo-offsets.md) · [Plan and inputs](photo-offsets/plan.md).
+Use the original [S1645B workbook](../SOURCES.md#s1645b-dominica-sighting-records)
+as photo.xlsx and the nine original [S06 v2](../SOURCES.md#s06-depth-and-posture)
+prh10.mat files for 061a/b/c, 078a/b/c and 090a/b/c in S06.
+Set D to the parent folder outside the checkout. Python 3.12,
+NumPy 2.2.6 and SciPy 1.15.3.
+
+```sh
+python -I experiments/photo-offsets/test_method.py
+python -I experiments/photo-offsets/run.py "$D/photo.xlsx" "$D/S06"
+```
+
+Expect seven tests, `omit None pass 0 of 2` and `Decision retire`.
 
 ## Names and clocks for three tags
 
