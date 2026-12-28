@@ -24,7 +24,60 @@ The B-only last-count persistence benchmark was .167408. Of the 815 comparisons,
 
 ## Adversarial checks
 
-In 499 conditional draws rotate adjacency within sender/direction, positive-minute dose and most recent positive age, retaining other predictors and fitted models. There are 719 of 815 rows in strata with varying adjacency; 246/499 rotations had error at most as low as the real pairing, giving corrected fraction **.494**. Mean shifted loss .148753. The shift does not guarantee exchangeability (serial correlation and prey/depth remain); there is no evidence for actual temporal arrangement carrying predictive value. Four reused dates cannot provide confirmatory uncertainty even with an exact one-sided sign test (best possible p=1/16).
+In 499 draws rotate adjacency within sender/direction, positive-minute dose and most recent positive age, retaining other predictors and fitted models. There are 719 of 815 rows in strata with varying adjacency; 246/499 rotations had error at most as low as the real pairing, giving corrected fraction **.494**. Mean shifted loss .148753. The shift does not guarantee exchangeability (serial correlation and prey/depth remain). Four reused dates cannot provide confirmatory uncertainty even with an exact one-sided sign test (best possible p=1/16).
+
+### Which rotated histories are possible?
+
+[Control audit #4261](https://github.com/DenisSergeevitch/whales2human/pull/4261)
+by @loglapa with Codex · [Plan](../../experiments/paired-buzz-clustering/rotation-plan.md)
+· [Counts](../../experiments/paired-buzz-clustering/rotation-support.txt)
+
+Every one of the 499 draws assigned at least one adjacency count that
+no six-minute history could produce with the other predictors held
+fixed. The reported .494 describes a perturbation of the fitted model.
+It cannot tell us how often a feasible alternative history would do
+as well. The observed forecast losses above are unchanged.
+
+For example, number minutes backwards from zero. Positive marks at
+lags 0 and 1 have mean lag 0.5 and one adjacent pair. Marks at 0 and
+2 have the same count and latest age, but no adjacent pair. Assigning
+that zero to the first history while retaining its mean lag is impossible.
+
+We enumerated the binary histories compatible with each count, latest
+age and lag sum. We repeated the original offset sequence within each
+direction, count and age group. A row is movable when its group has
+at least two observed adjacency values. Adding the lag sum to the
+grouping reduces that number from 719 to 101. This is a count of
+opportunities, without fitting a new model.
+
+| Sender flags | Rows | Movable | Also hold lag sum | Impossible assignments across 499 draws | Distinct rows affected |
+|---|---:|---:|---:|---:|---:|
+| Repaired | 815 | 719 | 101 | 154,924 of 406,685 | 694 |
+| Original | 779 | 684 | 94 | 147,962 of 388,721 | 664 |
+| Omit affected windows | 715 | 623 | 80 | 135,026 of 356,785 | 608 |
+
+All three selections reuse the same four encounters. Each primary
+draw has 278 to 335 impossible assignments. The 38.1% aggregate
+fraction counts repeated assignments to overlapping windows. It is
+not a biological error rate. A future control would need coherent
+histories across windows and evidence for exchangeability. Nothing
+here establishes that the partner heard a buzz.
+
+After the setup under [Reproduce](#reproduce), run from the root
+with the same input and packages (audit tested on Python 3.13).
+
+```sh
+E=experiments/paired-buzz-clustering
+"$D/env/bin/python" "$E/rotation_support.py" "$D/Supplementary_data.Rdata" experiments/buzz-key/reference.csv > "$D/rotation.txt"
+cmp "$E/rotation-support.txt" "$D/rotation.txt"
+"$D/env/bin/python" "$E/rotation_check.py" "$D/Supplementary_data.Rdata" experiments/buzz-key/reference.csv
+```
+
+Expect three PASS lines. Both programs use the parent selector.
+The second reconstructs the sender minutes by tag and time, checks
+the stored features and uses NumPy roll instead of index arithmetic.
+
+### Forecast sensitivity checks
 
 | Guard | Forecasts | B-only loss | Context | + adjacency | Gain |
 | --- | ---: | ---: | ---: | ---: | ---: |
