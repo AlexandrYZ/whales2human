@@ -30,7 +30,9 @@ tied starts. All other roles are binary. Split also at recording
 changes and gaps over ten seconds. Require 2,888 starts, 221 blocks
 and 1,278 changes. Following [@egbred's #4389](https://github.com/DenisSergeevitch/whales2human/pull/4389)
 we break again at 25 late assignments possibly made after tag loss.
-We retain the other role. No new adjacency crosses any removal.
+The original table retains the other role.
+[The updated check below](#ending-the-whole-affected-recording)
+ends the recording for both. No new adjacency crosses any removal.
 
 | Roster | Starts | Blocks | Adjacent pairs | S | U | S−U |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -90,6 +92,23 @@ screen for unreliable clicks, competing labels and clock breaks
 leaves 2,368 starts after the late cut, giving −36.78. Without the
 largest original date it leaves 1,265 starts and gives −35.10.
 These controls test the **all-three** result alone.
+
+### Ending the whole affected recording
+
+[@egbred withdrew the advice to retain the other role](https://github.com/DenisSergeevitch/whales2human/pull/4389#issuecomment-8140812254).
+The original sensitivity output already tests all three faults after
+ending the record before 30,625 s. The [follow-up plan](cut-plan.md)
+was fixed locally after those numbers, before extending the checks.
+Removing the other 34 rows too leaves 2,829 starts with E=28 and
+M=141, or 1,563 with E=15 and M=78 without the largest date. The
+minima over all pairs of faults round to +39.32 and +15.17 respectively.
+All three permit −29.19 and −20.66. The minimum moved counts remain
+31 and 21. At 0.2 s, erasure still takes 102 and 49 omissions, or
+114 and 57 with fixed ends. The open delay boundaries are 129.7
+and **128.6** ms, or 144.7 and 153.2 ms with fixed ends. The reduced
+free-end boundary changed from 125.6 ms. [Both solvers](cut.txt)
+check the revised limits. Run `python3 -IB experiments/joint-order/cut.py "$source"`
+with the same inputs as below. The cutoff is a sensitivity choice.
 
 ### How many omissions can be tolerated?
 
