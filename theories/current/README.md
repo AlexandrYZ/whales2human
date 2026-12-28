@@ -214,6 +214,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3020 · Does the tag wearer start when the next click is overdue?](overdue-entry.md) had eight starts across 249 opportunities. Documented coverage and positively bracketed starts on separate tags would resolve the timing test.
 
+[T-4227 · What if one reviewer misses a whole burst?](block-coverage.md) Eight reviewers could protect a fixed mean with 82 checks of whole blocks if each has half sensitivity after the others pass. Test that assumption on shared misses.
+
 [T-3458 · No unique noise delay in 16 epochs on two late BLE dates](ble-clock-noise.md). Pair independent synchronization marks with ordinary noise and measure sensitivity at lower coherence.
 
 [T-3018 · Early and late coda tilt](disjoint-coda-tilt.md) needs independently marked prefixes and continuous follow-up. The Pacific positive prediction failed, and the Mediterranean and Dominica matched comparisons remain open.
@@ -243,8 +245,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
-
-[T-4227 · What if one reviewer misses a whole burst?](block-coverage.md) Eight reviewers could protect a fixed mean with 82 checks of whole blocks if each has half sensitivity after the others pass. Test that assumption on shared misses.
 
 | Track | What a new contributor could bring |
 | --- | --- |
