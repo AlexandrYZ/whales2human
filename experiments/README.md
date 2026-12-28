@@ -64360,4 +64360,4 @@ python3 -I experiments/s01-113-duration-lag1-perm/score.py --data-dir "$D" --jso
 python3 -I experiments/s01-113-duration-lag1-perm/check.py --data-dir "$D" --score-json "$D/t4201.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.5544`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.5406`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
