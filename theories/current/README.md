@@ -172,6 +172,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo.md). Seek independent direct and reflected arrival labels before range inference.
 
+[T-3899 · Date and roster control](date-roster.md) · 171 of 252 named clips had same-name support on another date. Ten matched queries remained on four dates. Both joint and background accuracy fell 29.17 percentage points. Collect comparable multi-date rosters of independently verified individuals across recording conditions. @eugeneasib · [#3899](https://github.com/DenisSergeevitch/whales2human/pull/3899) Review update. Uniform guessing averages 41.67%. Across dates the joint score fell to 29.17% and background to 41.67%. Ten queries cannot resolve a difference between these drops.
+
 [T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
 
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound.md). Pair the direction and timing at each arrival and independently constrain its range.
