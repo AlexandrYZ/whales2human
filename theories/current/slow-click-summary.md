@@ -72,6 +72,7 @@ Every AEON result above comes from directions on one recorder, and **slow clicks
 - Up to a third of the listed bouts may be chance rows: 241 of 737 survive a 2-s jitter ([T-2038](../../discoveries/slow-click-listeners.md)). At S09, shifting one buoy by 1.37 s still gave 19 bouts against 69 real ones, 27.5% ([T-1439](male-slow-clicks.md)).
 - **This does not hide an audience effect in T-2122.** [#3019](https://github.com/DenisSergeevitch/whales2human/pull/3019) added 12,474 rows to its recordings. 58 to 61% are found with up to three hunting whales and 53% with six or more. But for the whales the test counts, more than 90° away, no loss is seen (x1.02, 0.99 to 1.06, for each further one), and the corrected result is x1.00 (0.86 to 1.18).
 - **Who counts as a listener is read from the whole recording,** the time after the slow clicks included. [#3045](https://github.com/DenisSergeevitch/whales2human/pull/3045) finds that at least 96 of the 611 cases of T-2748 had too few clicks before the onset to qualify by then. For 330 more it cannot tell. The new calculation uses the same lists.
+- **Rebuilding a direction from rounded peaks can change its sign.** In [T-3850](../../experiments/listener-rounding/README.md), both signs were possible in three of the 1,047 cases at the same centre. With vectors and printed bouts fixed, every choice at two rounded filters kept the pooled one-minute interval inside ±4 points.
 
 ## New calculation: the 20 seconds after the second slow click
 
