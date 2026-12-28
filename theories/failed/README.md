@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-- [T-4168 · Same-caller vs. cross-caller lag-1 coda duration persistence in S19A](s19a-same-vs-cross-caller-duration-lag1.md) · @kviz781 · [#4168](https://github.com/DenisSergeevitch/whales2human/pull/4168) (`P1 = 0.3459`, `p = 0.0006`, `NOT_SUPPORTED`, reused `S19A`).
+- [T-4168 · Same-caller vs. cross-caller lag-1 coda duration persistence in S19A](s19a-same-vs-cross-caller-duration-lag1.md) · @kviz781 · [#4168](https://github.com/DenisSergeevitch/whales2human/pull/4168) (`P1 = 0.3842`, `p = 0.0014`, `NOT_SUPPORTED`, reused `S19A`).

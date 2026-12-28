@@ -4,7 +4,7 @@
 - **PR:** [#4168](https://github.com/DenisSergeevitch/whales2human/pull/4168) (follows up `T-4158`)
 - **Frozen plan:** [`experiments/s19a-same-vs-cross-caller-duration-lag1/plan.md`](../../experiments/s19a-same-vs-cross-caller-duration-lag1/plan.md) (committed in `413396f2a` before scoring)
 - **Scorer & stdlib verifier:** [`score.py`](../../experiments/s19a-same-vs-cross-caller-duration-lag1/score.py) · [`check.py`](../../experiments/s19a-same-vs-cross-caller-duration-lag1/check.py) (`CHECK_PASS max_diff=5.551e-17`)
-- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date across 18 dates to avoid `T-3074` dual-tag duplicates). Earlier looks: T-1487, T-2524, T-3074, T-3388, T-4077, T-4078, T-4110–T-4114, T-4131–T-4135, T-4143–T-4147, T-4158–T-4162.
+- **Dataset & earlier looks:** Reused `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date across 14 calendar dates (normalized from 18 raw Date spellings) to avoid `T-3074` dual-tag duplicates). Earlier looks: T-1487, T-2524, T-3074, T-3388, T-4077, T-4078, T-4110–T-4114, T-4131–T-4135, T-4143–T-4147, T-4158–T-4162.
 
 ## Plain-language summary
 
@@ -30,6 +30,10 @@ Following up `T-4158`, does same-caller lag-1 Spearman persistence of coda durat
 **Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
 
 **Exploratory voice-habit rival & `G1` power (@sergey-nechaev):** `G1` (within `2 s`) has only `3` qualifying dates (minimum possible sign-flip `p = 0.25`), so `G1` is underpowered/undecided rather than evidence of no effect. Shuffling each voice's codas within its own exchange (`400` permutations, preserving caller turn order) accounts for most of the same-vs-cross-caller gap on duration (`+0.348` shuffled vs. `+0.384` observed, leaving `+0.036`, `p = 0.67`), mean gap (`+0.109`, `p = 0.22`), first gap (`+0.112`, `p = 0.18`), and last gap (`+0.055`, `p = 0.40`), while click count retains an order-dependent residual (`+0.357`, `p = 0.003`). See also merged [T-2984](../current/cross-ocean-coda-tempo-lag1-autocorr.md).
+
+
+
+**Caller-label note:** The same-vs-cross-caller comparison uses local `Whale` labels in `S19A.csv` rather than independently verified caller identities.
 
 ## Reproduction
 
