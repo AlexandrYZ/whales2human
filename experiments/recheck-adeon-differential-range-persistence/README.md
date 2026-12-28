@@ -1,6 +1,6 @@
 # ADEON relative-range change falls short of the registered coverage
 
-The [frozen test](plan.md) found **26 four-window pairs in 18 recordings on eight UTC dates**. Linking adjacent dates crossed by a recording gave **seven date groups**, below the required eight. The larger audit found that fixing the extra horizontal projection reversed the inferred direction in **3 of 229 paired comparisons**, beyond the bounds from metre rounding in both versions.
+The [frozen test](plan.md) found **26 four-window pairs in 18 recordings on eight UTC dates**. Linking adjacent dates crossed by a recording gave **seven date groups**, below the required eight. The larger audit found that fixing the extra horizontal projection reversed the inferred direction in **3 of 229 paired comparisons**, beyond the bounds from metre rounding in both versions. Two reversals involved original changes of 0.0151 log units or less.
 
 ## Relative-range persistence
 
@@ -38,6 +38,20 @@ From 802 catalogue pairs in 168 recordings, 242 lacked even one common usable wi
 
 There were three reversals on three UTC dates, or 1.31% of all joined pairs and 1.35% of the 223 with resolved signs in both versions. The date-weighted mean absolute change fell from 0.07794 to 0.05991 log units. A change magnitude of at least 0.05 after allowing for rounding occurred in 95 original and 91 corrected pairs. The two calculations reuse the same acoustic measurements. The reversals demonstrate sensitivity to the known projection error. Meter rounding addresses the published precision, while the accuracy of echo-derived ranges remains open.
 
+## Post hoc magnitude and sign checks
+
+[@crimeacs’s review](https://github.com/DenisSergeevitch/whales2human/pull/3954#issuecomment-8122745265) identified that two reversals were small and checked the influence of small changes on quartet sign agreement. The replay below gives the signed point log-ratio change for each reversal.
+
+| UTC date | Original change | Corrected change |
+| --- | ---: | ---: |
+| 2020-05-03 | +0.2043 | −0.0338 |
+| 2020-06-09 | −0.0151 | +0.0100 |
+| 2020-06-16 | −0.0018 | +0.0014 |
+
+The 3 May reversal included an endpoint where the original range was 0.701 of the corrected value. It was the only reversal among 96 pairs with an original point-change magnitude of at least 0.05. The rounding-aware count above uses the lower bound on magnitude and gives 95 original pairs. Across all 229 pairs the median absolute shift in signed change was 0.0043 log units, with six shifts above 0.05. Those values describe the projection change on the joined roster. They leave accuracy relative to independently measured ranges open.
+
+In the 26 quartets, the raw signs agreed in 18. Requiring both changes to have magnitude at least 0.02 left 9 agreements in 15 quartets. Enumerating the two possible follow-up label choices for each whole date group gave agreement at least as high as the observed date-weighted value in 15 of 128 assignments. This is a descriptive symmetry reference on seven linked groups. Both magnitude cuts and the label-swap check were chosen after the original score.
+
 ## Replay and limits
 
 The plan was committed before scoring. Analysis was done locally before any public draft. Both programs use Python 3.11 and its standard library. Use the three files at the paths and checksums named in the [plan](plan.md#source-versions-and-replay). The case file is an output of scoring and an input to the checker. Keep it outside the public tree. It contains the complete pair list with eligibility, both primary contrasts and the projection comparison, allowing all ties, misses, reversals and exclusions to be located.
@@ -45,6 +59,7 @@ The plan was committed before scoring. Analysis was done locally before any publ
 ```sh
 python -I -X utf8 experiments/recheck-adeon-differential-range-persistence/score.py corrected-windows.csv original-windows.csv pairs.csv cases.json
 python -I -X utf8 experiments/recheck-adeon-differential-range-persistence/check.py corrected-windows.csv original-windows.csv pairs.csv cases.json
+python -B -X utf8 experiments/recheck-adeon-differential-range-persistence/review_checks.py corrected-windows.csv original-windows.csv cases.json
 ```
 
 The checker independently scans the pair-window indices, computes changes with decimal logarithms, evaluates rounding bounds from the four endpoints and reconstructs date groups and bootstrap limits. It confirms the 26 quartets and three projection reversals plus the coverage ceiling for every calibration draw. The decision rules and source pins are unchanged.

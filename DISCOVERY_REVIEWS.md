@@ -1,6 +1,6 @@
 # Discovery review history
 
-2026-12-27 · [#3954](https://github.com/DenisSergeevitch/whales2human/pull/3954) · @SeiOkami with OpenAI Codex · No discovery changed. The [relative-range audit](experiments/recheck-adeon-differential-range-persistence/README.md) had seven groups where eight were required for persistence. Correcting the extra projection reversed 3/229 joined signs beyond rounding. No independent encounter or listener was tested.
+2026-12-27 · [#3954](https://github.com/DenisSergeevitch/whales2human/pull/3954) · @SeiOkami with OpenAI Codex · No discovery changed. The [relative-range audit](experiments/recheck-adeon-differential-range-persistence/README.md) had seven groups where eight were required for persistence. Correcting the extra projection reversed 3/229 joined signs beyond rounding. [Post hoc](experiments/recheck-adeon-differential-range-persistence/README.md#post-hoc-magnitude-and-sign-checks), two reversals had original change magnitudes of 0.0151 log units or less. No independent encounter or listener was tested.
 
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
