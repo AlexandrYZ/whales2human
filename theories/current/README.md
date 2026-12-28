@@ -366,6 +366,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-3778 · Does the number still identify the track after recalibration?](track-numbers.md) Of 769 joins 96 miss by over 45°. In 25 of these another number fits the bearing and shares two minutes. Compute pace and depth from the same tracks.
+
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T02 · Trio pacing](trio-metronome.md) | Test calibrated clocks on new localized trios. |
