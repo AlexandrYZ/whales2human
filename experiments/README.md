@@ -51298,6 +51298,8 @@ for steep pitch. The result is limited to the retained pitch range.
 
 [T-429 · 061b movement clock](flank-clock/README.md) · [Plan](flank-clock/plan.md). Check four candidate impulses and replay 123 fixed comparisons at seven sensor offsets.
 
+[T-429 · Braking before the mark](../theories/failed/turn-braking.md#replay) · [Plan](turn-braking/plan.md) · [Replay](turn-braking/replay.py) · [Independent check](turn-braking/check.py) · [Results](turn-braking/result.txt). Four reused S01/S06 dates, 185 marked starts and 185 earlier controls.
+
 [T-429](../theories/current/stillness.md) · [Plan](stillness-plan.md) ·
 [stillness.py](stillness.py) · [Recount](stillness_check.py). Same inputs,
 versions and terms as [Heard call](#heard-call). The script imports
