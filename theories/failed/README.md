@@ -40,6 +40,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-3937 · Net rise after a call](net-rise.md) | Net rise retained both gains on reused data. | Verify sources and arrivals on fresh paired dives. |
 | [T-3725 · Fading clicks](ble-beat-loss.md) | The sole win over the last level reused an anchor. Reversing the trend also got 25/37. | Check for a weaker pulse on the clock of the other recorder. |
 | [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
+| [T-4387 · Gulf call and dive phase](gulf-phase.md) | The date interval for the gain included zero. | Keep the distinction between echo direction and a listener response. |
 | [T-3860 · Matching intervening calls](common-history.md) | One unequal list reversed the ranking. | Keep both recorder histories. |
 | [T-3842 · Two recorder switches](view-history.md) | The full ranking reversed on omitting one score. | Separate gap measurements from history. |
 | [T-3829 · Later source disputes](prefix-veto.md) | Changing the cutoff also changed fitted forecasts. | Freeze source decisions as they happen. |
@@ -960,7 +961,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-308 Rhythm choice](pace-choice.md) | Choosing the closer rhythm raised error against repeating the opening. | Localize both sources. |
 | [T02 · One more mark](next-click-mark.md) | Neither phase nor pace improved continuation forecasts by 0.005. The small pace gain reversed on refitting without one day. | Separate an annotation boundary from an actual stop with independent continuous coverage. |
 | [T-236 Mid-buzz travel](mid-buzz.md) | Reducing the depth change forecast after a rise on another tag worsened error on all three dates. | Measure arrivals and follow movement past the end of the pursuit. |
-| [T02 · Predict a return from the last click](recipient-clock.md) | Giving every call a one-second duration beat adding the true ending on all three later dates. | Match time since the other voice last started. Test changes of pace on independently tracked pairs. |
+| [T02 · Predict a return from the last click](recipient-clock.md) | [Removing shifts across the recording boundary](first-return-mask.md) raised expected quick first returns from 175.42 to 208.51 on six development dates. Giving every call a one-second duration beat adding the true ending on all three later dates. | Match time since the other voice last started. Test changes of pace on independently tracked pairs. |
 | [T-180 · One whale stops soon after another](gulf-click-clock.md) | None of three early exits predicted a second stop. | Resolve the timing conflict before comparing groups. |
 | [T-95 · Delayed buzz on new tags](delayed-buzz.md) | Two of four pairs lost. Shifting the cue often did as well or better. | Separate a shared rate from precise timing. |
 | [T02 · A third hydrophone verifies both matches](third-hydrophone.md) | At most 32.23% of originals correctly retained by weight vs 50% required at ≤10% false acceptance. | Compare one substitution with two. A surviving match can hide the other error. |
