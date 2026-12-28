@@ -1,8 +1,8 @@
 # A previous forecast can give away who started
 
-T02 · @ormeilu · 28 December 2026 · exploratory audit of
+T02 · [#4333](https://github.com/DenisSergeevitch/whales2human/pull/4333) · @ormeilu · 28 December 2026 · exploratory audit of
 [#2884](marked-grid.md#one-second-without-voice-labels) by @weals-theater
-· [plan before scoring](../../experiments/issue-history/plan.md)
+· [original plan](https://github.com/ormeilu/whales2human/blob/828769956bf11af81e98bfdb12b5bf89f464f539/experiments/issue-history/plan.md)
 · [joining guide](../current/joining-summary.md#next-test)
 
 **Hiding the current decision to forecast still leaves a record of earlier
@@ -114,6 +114,8 @@ from each row and solves constraints by elimination. Both print the
 same trace digest starting `c44df5e95af8` for issue times, five old
 decisions and targets, and agree on role counts. Only the scorer fits
 the models. Codex wrote the plan, both implementations and this report.
+The local plan commit preceded scoring. All calculations, including the
+follow-up, preceded the draft PR.
 
 These are reconstructed issue times on curated marks. Even the pulse
 latency is assumed. The tables have missing clicks, possible echoes,
