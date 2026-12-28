@@ -108,3 +108,33 @@ dives with verified arrivals and different feasible histories.
 Run the parent reproduction followed by
 `python experiments/paired-buzz-clustering/dive.py "$D/Supplementary_data.Rdata" experiments/buzz-key/reference.csv`
 in that environment. Keep raw inputs outside the tree.
+
+## 28 December 2026, 03:08 UTC · additional exploratory check
+
+The original analysis above was committed and scored locally before a
+draft (plan d51c69987b, result 775f2d8bec). Since then @loglapa independently
+reported the same 125 to zero in [#4261](https://github.com/DenisSergeevitch/whales2human/pull/4261)
+and [bounded simultaneous changes](https://github.com/loglapa/whales2human/commit/15df53d1da511fe91315f0c9424076c3f8bcf652)
+at 499 of 815 when only A's dose is held. Their analysis did not refit
+the stroke models. Those results and our strict losses are known.
+
+Before scoring this extension, choose their **least restrictive** timing
+comparison. Does freeing both timing summaries actually make the proposed
+whole-dive control informative? Keep A's dose in each scored row but free
+A's last bit, latest age and mean lag. Delete exactly those three columns
+from both joint models without the six context flags. Retain all other
+predictors including lead seconds, the same selections, fitting, failure
+gates, one-dive edits, three flag treatments and B constraints above.
+A saving now could reflect recency. A lead still requires at least 2%,
+beating B-only and consistency across dates as specified above. Report
+separately the number of predictions changed by at least one move and
+the most changed by one move, and loss extrema including identity. Zero
+changes retires this family as a chance comparator even at fixed dose.
+Compare the per-row optimistic bound allowing all shared histories under
+both roles to the one-dive result. No new probability estimate.
+
+Independently verify the repaired placements with direct time comparisons
+and the stripped model with augmented least squares. Also reconcile the
+101 observed versus 125 possible choices by date, grouping observed cues
+by direction, dose, age and lag sum. No additional recordings or scoring
+rules. Use the same commands as above.
