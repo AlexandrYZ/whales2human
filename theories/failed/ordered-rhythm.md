@@ -2,7 +2,7 @@
 
 28 December 2026 · @Grigory1606 with OpenAI Codex · [#4576](https://github.com/DenisSergeevitch/whales2human/pull/4576) · [Local plan and chronology](../../experiments/ordered-rhythm/provenance.md) · [Coda choice](../current/coda-choice-summary.md)
 
-**Adding the ordered intervals cost .03112 bits per return in the original comparison.** On a subset we could substitute a different rhythm. The real pattern often beat that substitution, yet a model that left the pattern out scored better on average. These results retire this forecast on reused annotations. We cannot infer that whales ignore rhythm.
+**Adding the ordered intervals cost .03112 bits per return in the original comparison.** On a subset we could substitute a different rhythm. The real pattern often beat that substitution, yet a model that left the pattern out scored better on average. A [review rerun](https://github.com/DenisSergeevitch/whales2human/pull/4576#pullrequestreview-6536598962) with the [proposed row repairs](https://github.com/DenisSergeevitch/whales2human/pull/4592) reduced the original loss to .00825 bits per return and weakened the substitution contrast. These results retire this forecast on reused annotations. We cannot infer that whales ignore rhythm.
 
 [T-896](heard-count.md) included several properties of A together. Here we isolate the ordered intervals. At the first annotated click of B we already know B has started. We forecast the final class 3, 4, 5 or 6+ (no two-click labels). M0 uses two earlier B calls, M1 adds A's count, duration and time since last click, and M2 adds each successive interval divided by duration, padded with zeros through 40 positions. In follow-ups all three also use tag depth and vertical speed. Each comparison uses identical rows. A is present throughout, so this cannot test turn entry or the effect of presence alone.
 
@@ -120,7 +120,9 @@ Matching B starts both ways within 1 ms gave 1,032 unique exact matches, zero S1
 | Also require equal B class | 555 | −.00997 | 555 | −.03681 |
 | Also use REC alone | 555 | −.03382 | 555 | −.03681 |
 
-All 571 eligible S19A B starts appear among the 587 S01 cases. Nine change A start. Seven of the 562 remaining cases change B class. Selecting common cases uses both releases retrospectively. Restricting S01 A to times with S19A Focal 0 gives −.00783 on 586 pairs. The paired date bootstrap interval for the motion difference S01 minus S19A is [−.02508, +.15220].
+All 571 eligible S19A B starts appear among the 587 S01 cases. Nine change A start. Seven of the 562 remaining cases change B class. [The review](https://github.com/DenisSergeevitch/whales2human/pull/4576#pullrequestreview-6536598962) traced both differences to two features of S19A. Of the seven changed B classes, three have an extra click less than 1 ms after the preceding click (lines 1695, 1699 and 3415) and four join two or three codas that S01 lists separately (176, 860, 1753 and 1882). Six A starts change at joined rows (175, 859, 1347, 1883, 2774 and 3228). For the other three, our short-gap filter skips lines 269, 1237 and 1379 and selects an earlier A.
+
+Selecting common cases uses both releases retrospectively. Restricting S01 A to times with S19A Focal 0 gives −.00783 on 586 pairs. The paired date bootstrap interval for the motion difference S01 minus S19A is [−.02508, +.15220].
 
 ### Why did the model become so confident?
 
