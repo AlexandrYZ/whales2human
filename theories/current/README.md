@@ -59,6 +59,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch.md). The extra 5.96° divides into 2.96° at the opening and 3.00° between the opening and the mean. Resolve the timing with continuous pitch and pressure on unused dives.
 
+[T-4230 · Will another recorder agree?](ear-vote.md) The fourth channel beat counting by 5.60 points but lost to the fitted triple by 1.06. Check loudness on a new day.
+
 [T-3903 · Could one know the pitch from the sensor prefix?](prior-orientation.md) No. Using 52 windows on three dates, six 20° suffix rotations give at least one harmonic reversal in 26. A second implementation matches. Post hoc, at 15° axis uncertainty 558 of 1,304 outcomes admit both signs. Measure mounting orientation before the call and after slips.
 
 [T-4095 · Pulse spacing within a minute](ipi-order.md). Recorded spacing is more similar than under a within-minute exchange. Adjacency cannot be separated from elapsed time.
@@ -454,6 +456,16 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
+
+[T-4277 · Pace after a loudness cut](pace-loss.md) On planted tracks, a change in which levels go with which recordings can erase the difference in retention even at fixed donor and level frequencies.
+
+[T-4275 · Switching between occupied intervals](role-intervals.md) Forbidding two simultaneous calls in one role removes 47% of the excess. Check the residual against individual pauses with independent voice assignments.
+
+[T-4274 · How local is a repeated click count?](count-bursts.md) Pairing successive calls preserves most of the same-role rank advantage. Pairing also protects many exact repeats by construction. [Counting returns](../../experiments/count-bursts/returns.md) can miss unbounded memory.
+
+[T-4242 · Can all recorders agree on the order and still rule out a reply?](buoy-order.md) Check the time needed to reach the second source. An incorrect match between recorders can also create a false exclusion.
+
+[T-4228 · A pooled next-click test can miss a single responder](one-responder.md) · @weals-theater · [#4228](https://github.com/DenisSergeevitch/whales2human/pull/4228). On seven dates it recovered 39.8% with one train changed, versus 90% with separately changed scores on both sides. Test a known direction.
 
 [T-4225 · What can initial angles distinguish?](contraction-test.md) On 292 histories a common nonexpanding rotation cannot match the planted change. Real movement breaks the restriction even before the cue. Check the motion reference first.
 
