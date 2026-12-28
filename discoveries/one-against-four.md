@@ -2,14 +2,14 @@
 
 28 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#4255](https://github.com/DenisSergeevitch/whales2human/pull/4255) · [Plan](../experiments/one-against-four/plan.md) · [Details](../experiments/one-against-four/details.md) · [Replay](../experiments/README.md#one-microphone-against-four)
 
-**Our echo tools hear a single microphone. [At the islands of the Pacific](echo-steps.md) nobody could say of a single click whether it really was an echo. On the slope of the US Atlantic each recorder has four microphones, and together they tell where every click comes from. So our tools listened to one of them, and the four together judged the result, click by click. All settings were locked in public before we opened the 305 recordings. Finding and taking out hold. So does cleaning all four microphones. The distance passed its rule, too, but @abarsegov showed that this rule was too easy, and without help one microphone does worse. The waves miss their mark.**
+**Our echo tools hear a single microphone. [At the islands of the Pacific](echo-steps.md) nobody could say of a single click whether it really was an echo. On the slope of the US Atlantic each recorder has four microphones, and together they tell for about a third of the clicks whether they came straight or were an echo. So our tools listened to one of them, and the four together judged the result wherever they could. The other clicks have no judge. All settings were locked in public before we opened the 305 recordings. Finding and taking out hold. So does cleaning all four microphones. The distance passed its rule, too, but @abarsegov showed that this rule was too easy, and without help one microphone does worse. The waves miss their mark.**
 
-- **Finding holds.** 70 of 100 lines of echoes really come from straight above their clicks (64 to 75), 60 were asked. The same lines 100 ms later: 2.
-- **Taking echoes out holds.** 98 of 100 lines go. 0.6 of 100 real clicks are lost with them.
-- **Distance: right if one knows the whale, rough without.** For the right echo one microphone and four agree at +.67 on who is farther away (+.49 to +.77). Left to itself, one microphone picks the right whale in half of the minutes, and the agreement is +.40 (+.11 to +.60). Beyond about 3 km nothing is shown, with help or without.
+- **Finding holds.** Of the lines of echoes that the four can judge, 1,041 of 1,158, 70 of 100 really come from straight above their clicks (64 to 75), 60 were asked. 100 ms later 777 can be judged, and 2 of 100 do.
+- **Taking echoes out holds.** 98 of 100 lines go. Of the 39,710 clicks that the four know as straight 0.6 of 100 are lost with them. Of the 100,506 clicks that they do not know, 64 of 100 on the list, 5 of 100 go, and nobody can say whether that is right.
+- **Distance: right if one knows the whale, rough without.** For the right echo one microphone and four agree at +.67 on who is farther away (+.49 to +.77). Left to itself, in the 328 minutes with one known whale, one microphone has a line in 248 and it is that whale's in 130. The agreement is +.40 (+.11 to +.60). Beyond about 3 km nothing is shown, with help or without.
 - **Waves: not shown.** We had asked for a longer tail in higher waves: +.24, chance .042, and .01 was needed. The wind stood beside it without a vote: +.51, chance .0001.
-- **The sound stays true.** With the echoes taken out at each of the four microphones, 99.5 of 100 clicks come from the same direction as before.
-- **Two things one microphone cannot do.** It finds a whale in only 36 of 100 minutes in which four know one. And of the single echoes on the list of clicks only 28 of 100 go.
+- **The sound stays true.** With the echoes taken out at each of the four microphones, 97.8 of 100 clicks known as straight are heard again, and 99.5 of 100 of these come from the same direction as before.
+- **Two things one microphone cannot do.** It finds a whale in only 36 of 100 minutes in which four know one, and minutes with an echo earlier than 26 ms are not even counted there. And of the echoes that the four know on the list of clicks only 28 of 100 go.
 
 ![Three panels. Lines: at six places 50 to 78 of 100 lines come from straight above, 100 ms later almost none. Remover: it takes 16 to 68 of 100 echoes off the list of clicks and at most 1.3 of 100 straight clicks. Distance: most whales lie along the diagonal, many outside of the band of a factor of 1.5](../experiments/one-against-four/one-against-four.png)
 
@@ -21,19 +21,34 @@
 | --- | --- | --- | --- |
 | **1 Find,** both: | | | **held** |
 | false lines, time turned round | at most 10 for 100, upper end 15 | 58 for 1,416 = 4.1 (2.3 to 6.3) | yes |
-| lines from straight above, Blake, Savannah, Wilmington | 60 of 100, lower end 50; 100 ms later at most 15 | 725 of 1,041 = 69.6 (63.6 to 75.0); 2.3 | yes |
+| lines from straight above, Blake, Savannah, Wilmington, if the four can judge them | 60 of 100, lower end 50; 100 ms later at most 15 | 725 of 1,041 = 69.6 (63.6 to 75.0); 18 of 777 = 2.3 | yes |
 | **2 Take out,** all five: | | | **held** |
 | lines gone | 80 of 100, lower end 70 | 1,246 of 1,275 = 97.7 (96.7 to 98.6) | yes |
 | the same cuts 40 ms too late, a control | at most 30 | 11.1 | yes |
-| single echoes off the list, version 3 less version 2 | above 0 | 28.5 less 7.8 = 20.7 (16.7 to 25.0) | yes |
-| straight clicks lost | at most 3 of 100, upper end 5 | 246 of 39,710 = 0.6 (0.3 to 0.9) | yes |
+| known echoes off the list, version 3 less version 2 | above 0 | 28.5 less 7.8 of 16,204 = 20.7 (16.7 to 25.0) | yes |
+| known straight clicks lost | at most 3 of 100, upper end 5 | 246 of 39,710 = 0.6 (0.3 to 0.9) | yes |
 | strange clicks laid into the echoes stay | loud 95, faint 90 | 98.9 and 94.2 | yes |
 | **3 Distance** | tie above 0, middle of one over four .67 to 1.5 | +.67 (+.49 to +.77), 1.00, 155 whales | **held, but the rule was too easy** (below) |
 | **4 Waves** | tail against height, chance .01 | +.24, chance .042, 57 days | **not shown** |
 | **5 Ground** | cannot be read here, said beforehand | | none |
-| **All four cleaned** | same direction 95 of 100, still heard 90 | 99.5 and 97.8 | **held** |
+| **All four cleaned** | same direction 95 of 100, still heard 90 | 19,980 of 20,081 = 99.5 and 20,081 of 20,528 = 97.8 | **held** |
 
 No verdict of steps 1 to 3 changes if any one of the seven places is left out ([side counts](../experiments/one-against-four/more.txt)).
+
+## Of how many each number speaks
+
+@DenisSergeevitch asked for this in [the review](https://github.com/DenisSergeevitch/whales2human/pull/4255#pullrequestreview-6527453274). The four cannot judge everything ([output](../experiments/one-against-four/sets.txt)):
+
+| Number | Judged | Left out | If all that was left out went against us |
+| --- | --- | --- | --- |
+| lines from straight above, 69.6 | 1,041 of 1,158 lines | 117 with fewer than 8 pairs of sounds | 62.6 |
+| the same 100 ms later, 2.3 | 777 of 1,158 | 381, for the same reason | |
+| echoes off the list, 28.5 | 16,204 of 156,420 clicks | 100,506 clicks not known, 4,986 of them taken off | not to be said |
+| straight clicks lost, 0.6 | 39,710 of 156,420 | the same 100,506 | 11.7 |
+| whale-minutes found, 36.1 | 2,187 of 2,384 | 197 with an echo earlier than 26 ms, where our finder does not look | 33.1 |
+| right whale, 52.4 | 248 of 328 minutes with one known whale | 80 without a line | 39.6 |
+
+*How to read it: of the 768 lines that can be judged at both delays 68.0 of 100 come from straight above, and 2.3 of 100 100 ms later. So the two sets do not make the difference. The 11.7 takes every unknown click that went as straight and every unknown one that stayed as an echo. That is the worst case, not a guess.* No verdict of the plan changes. **But "it takes hardly any real click" is shown only for the quarter of the list that the four know as straight.**
 
 ## What was new in the programs
 
@@ -42,9 +57,10 @@ At the islands the first version of the remover had missed its mark (71 of 100 l
 | Of 100, in the 108 clean recordings | Version 1, islands | Version 2, faint clicks, too | Version 3, asks the neighbours |
 | --- | ---: | ---: | ---: |
 | lines gone | 74.1 | 97.2 | **97.7** |
-| single echoes off the list | 14.7 | 7.8 | **28.5** |
+| known echoes off the list | 14.7 | 7.8 | **28.5** |
 | the same, if one microphone had found their line | 23.9 | 12.2 | **46.3** |
-| straight clicks lost | 0.4 | **0.2** | 0.6 |
+| known straight clicks lost | 0.4 | **0.2** | 0.6 |
+| clicks not known, taken off | 3.6 | 2.2 | 5.0 |
 
 **Version 3 asks the neighbours.** A loud echo looks like a click of its own. But if the clicks before and after it, too, have something at the same delay, to within half a thousandth of a second, it is an echo. At the islands, in calm recordings, it leaves 49 of 100 loud echoes standing on the new sound instead of 77, and 59 instead of 91 on the older. The lines vanish as before (95 and 98 of 100). That has a price there, too: of faint strange clicks that we laid exactly into echoes 93 of 100 stay instead of 96 ([table](../experiments/one-against-four/details.md)).
 
@@ -73,6 +89,7 @@ In the season before, the two last rows give +.27 and +.26, and both ranges reac
 ## What it does not show
 
 - **That three in ten lines are wrong.** The judge misses some, too. @abarsegov found that [one echo in five](../experiments/adeon/echo-check.md) of four-microphone tracks does not come from where flat geometry puts it. Why is open, layered water can bend sound.
+- **What the unknown clicks are.** Six in ten clicks on the list have no judge. They can be faint clicks, echoes or other sounds.
 - **That it works everywhere.** 108 of 305 recordings were clean. At Cape Hatteras it was 2 of 40, at Jacksonville 6 of 40. The settings of version 3 were chosen with this judge at the same places, in the season before.
 - **That nobody knew this sound.** Others in this project have read all of it with four microphones, and we chose by [their tables](../tools/whale-minutes.md) where whales are. New is only that a program with one microphone met it.
 - **Anything about what whales say or do.**
