@@ -25,3 +25,24 @@ original flags and omitted repair windows separately. Stop if any
 observed tuple is infeasible or the input hashes fail. Do not refit
 or claim a new p value. Validity of a binary history cannot establish
 exchangeability, individual hearing or a movement response.
+
+## Follow-up before checking overlapping windows
+
+The 101 rows with observed variation after conditioning on lag sum
+in #4261 share minutes on the same four T-3839 pairs. Could every
+one of those rows change adjacency in at least one coherent sender
+history? The competing explanation is that adjacent forecast windows
+fix each other's flags. One forced row among the 101 defeats the
+first possibility. No outcome, rotation loss or model will be scored.
+
+Hold the roster, sender, count, latest age and lag sum fixed at every
+scored window. For each sender sort windows by their last minute.
+Require agreement on every shared tag minute. Compare possible
+adjacencies for one window alone against those extendible through
+its entire connected run. Report counts overall and within the
+previously movable subset. Count windows individually, without
+assuming that all changes can be made at once. Repeat on original
+flags and with affected windows omitted. Verify with a second
+construction. This permissive bound ignores recipient history
+constraints in the opposite direction and preserves neither the
+cue histogram nor selection outside the scored windows.
