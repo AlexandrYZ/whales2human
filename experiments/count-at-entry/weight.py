@@ -96,3 +96,9 @@ for day, rows in sorted(days.items()):
           score([rows],.1),weight,score(train,weight),float(bound(train,weight)),held[-1])
 print("held",mean(held))
 print("slope at zero in natural units", float(average(sample, lambda p,h: h/p-1)))
+
+# Post-review sensitivity. Uncued rows have h=p strictly inside (0,1).
+for name, data in [("pooled", [[row for day in sample for row in day]]),
+                   ("cued dates", [[(p,h) for p,h in day if h != p] for day in sample])]:
+    best = solve(data)
+    print(name, float(average(data, lambda p,h: h/p)), best, score(data,best))

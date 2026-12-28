@@ -10,7 +10,7 @@ At B's first click, predict its eventual count class. Start with B's previous co
 
 A mixture with copying weight w multiplies the baseline probability by 1 + w(r − 1). Averaging r within dates and then equally across dates gives **0.94503709**. By concavity of log, mean gain in bits is at most log₂(1 − 0.05496291 w), with coefficients shown rounded. This is negative for every w above zero. At 100% a miss has zero probability. The exact rational slope check in [weight.py](../../experiments/count-at-entry/weight.py) establishes the sign without rounding.
 
-Of 1,116 starts in 153 sections, 109 were first starts and 16 exceeded the gap limit. Of 991 returns, 444 had no cue, 196 were hits and 351 misses. On April 24, line 3401 offered five and 3402 had five (baseline 9/14). On March 2, line 11 offered at most three visible clicks and 12 had five (baseline 3/4). Header is line one.
+Of 153 sections, 44 had only A rows. Of 1,116 B starts in the remaining 109 sections, 109 were first starts and 16 exceeded the gap limit. Of 991 returns, 444 had no cue, 196 were hits and 351 misses. On April 24, line 3401 offered five and 3402 had five (baseline 9/14). On March 2, line 11 offered at most three visible clicks and 12 had five (baseline 3/4). Header is line one.
 
 | Date | Returns | Hits / cues | Gain at 10% in bits | Best weight on other dates |
 |---|---:|---:|---:|---:|
@@ -39,7 +39,7 @@ The first command verifies the two CSV digests. Rows show tag, previous B, A, re
 
 [Exploratory plan](../../experiments/count-at-entry/context-plan.md) 12680ce7e1, after the fixed-weight results. We tested timing and repetition on those same seven days. The last visible A click is recent if it falls at or after the midpoint between B's previous last visible click and B's return. Stable means B's two latest earlier starts in the past minute have the same visible count class. Other includes insufficient history.
 
-**The context rule lost .015575 bits per return against an own-history forecast given the same contexts.** It also lost to a shared copying weight (−.004832) and displaced A classes (−.013028). Positive gains on three dates fell short of the planned overall +.02. These differences measure predictive performance in annotated exchanges, with no test of whether an identified whale heard a call.
+**The context rule lost .015575 bits per return against an own-history forecast given the same contexts.** It trailed the shared weight by .010743 bits and displaced A classes by .002547 bits. Their own scores relative to baseline were −.004832 and −.013028. Positive gains on three dates fell short of the planned overall +.02. These differences measure predictive performance in annotated exchanges, with no test of whether an identified whale heard a call.
 
 On each six-day training set we fit the weight for repeating B versus recent frequencies per context, then fit how much to copy A. We tested on the remaining day. No-cue returns (444) contribute zero gain. Displacement averages all cyclic shifts within test tag, section, context and previous class. Only 278 of 547 cues could change class under a shift. Of those, 59 were early, where the model sometimes used A. So the control has limited leverage.
 
@@ -69,3 +69,10 @@ Refitting after each day deletion gave −.02100 to −.00417 bits, including �
 After seeing the raw contrast, we [specified a diagnostic](../../experiments/count-at-entry/context-plan.md#28-december-2026--post-hoc-diagnostic) in e498641515. Keep the chosen A row fixed, then reveal its full class **only for this retrospective check**. Early agreement stays 133/208 (63.9%). Recent agreement rises from 63/339 (18.6%) to 218/339 (64.3%). Of 220 recent class changes, 158 create matches and three remove them. All 220 have a recorded A mark at or after B's onset. No early class changes. This near equality is pooled and varies by day. Neither final count agreement nor the timing split establishes copying. The final count can include events after B already began.
 
 Run `python3 -I experiments/count-at-entry/context.py DATA --rows` with the same three files. The script prints fitted weights, B lines, classes, baseline probabilities, gains, daily comparisons (context, shared, shifted), deletion checks and the diagnostic. A separate floating-clock stream verifies all 547 selected cue lines, contexts, classes and history probabilities. Direct mixture scoring checks the log-ratio optimization. Future labels enter no fitted feature. The next comparison needs independently bounded and localized calls with more early cue variation across days.
+
+
+### Review checks
+
+The proof concerns weights from zero through one on A’s class visible strictly before B starts. It does not test moving probability away from that class. Including uncued returns with ratio one and pooling rows gives .814237 and still favors zero. Restricting each day to cued returns changes the relative weight of days. The mean ratio rises to 1.053245 and the best hindsight weight .008520 gains .000313 bits per cued return, well below .02. The final two lines of weight.py reproduce this post-review sensitivity.
+
+Dates above use the workspace calendar (28 December, 27 December UTC). The exploratory context plan followed the fixed results. Its first scores came in e498641515 alongside a plan for the subsequent diagnostic, implemented in 8c81a03651. Neither analysis used fresh dates.
