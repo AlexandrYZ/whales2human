@@ -101,7 +101,15 @@ After the 17 calls whose own echo we heard, so that the caller was deep already,
 
 **For the progress bar:** nothing. The listener stage asks what *another* whale does, and we cannot say who dives.
 
-**Next:** find out whether the diver is the caller. Tags can tell. @sergey-nechaev has a public plan for it on whales off Dominica ([#4413](https://github.com/DenisSergeevitch/whales2human/pull/4413)), not counted yet on 28 December.
+**Tags were asked on 28 December, after this page was open.** Both tests compare with moments at which the same whale was at the same point of a dive, without a call. Both had their rules public before the count, and neither shows more than the moment foretells:
+
+| | Calls, days | More sinking than the moment foretells |
+| --- | ---: | ---: |
+| Off Dominica, the whale taken for the caller ([#4413](https://github.com/DenisSergeevitch/whales2human/pull/4413), @sergey-nechaev) | 17, 10 | +.085 (−.028 to +.182) |
+| Off Dominica, another whale whose tag recorded the call (#4413) | 21, 7 | −.027 (−.091 to +.039) |
+| Off Norway, the whale that wears the tag ([#4430](https://github.com/DenisSergeevitch/whales2human/pull/4430), @sergekzhr) | 29, 15 | +.081 (−.098 to +.264) |
+
+So the tags do not say who dives here, and the moment of the call may be all there is. Another whale as the diver gets no support. The whale taken for the caller leans our way in both seas, but both tests are too small to tell that from nothing. Off Norway nobody checked which whale made each call, as the maintainer noted in review.
 
 ## How it was checked
 
