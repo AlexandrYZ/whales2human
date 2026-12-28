@@ -17,6 +17,8 @@
 
 2026-12-27 · @weals-theater · [#4096](https://github.com/DenisSergeevitch/whales2human/pull/4096) · No discovery changed. [T-4096 · Which end has the longest gap?](theories/current/edge-recount.md) compares positions after the call. A common excess beyond two timing trends failed on reused recordings. No forecast or listener check changed.
 
+2026-12-28 · @Grigory1606 · [#4240](https://github.com/DenisSergeevitch/whales2human/pull/4240) · No discovery changed. [T-4240](theories/failed/copy-weight.md) found no gain from fixed or context weights on the same seven dates.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
