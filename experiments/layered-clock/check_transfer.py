@@ -8,7 +8,7 @@ from scipy.signal import filtfilt
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from check_front import long_set,signal,NUM,DEN
-from transfer_data import VIEW
+from transfer_data import VIEW,available
 from transfer import EXCLUDED,GROUPS
 
 
@@ -31,7 +31,8 @@ def check(extra,expected):
                     z=np.fromfile(extra/('x'+stem+'.f64'),'<f8').reshape(2,4)
                     distance=np.linalg.norm(z[0,:3]-z[1,:3])
                     pressure=[]
-                    for channel in range(4):
+                    if 0 not in available(index,code):continue
+                    for channel in available(index,code):
                         w=np.stack([np.fromfile(extra/f'p{stem}{channel}_{k}.f32','<f4')
                                    for k in range(n)])
                         pressure.append(filtfilt(NUM,DEN,w.astype(float).ravel(),padlen=27))

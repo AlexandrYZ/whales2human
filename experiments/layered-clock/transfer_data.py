@@ -19,6 +19,14 @@ VIEW={**{k:'CD' for k in range(67,72)},**{k:'ABCD'for k in range(78,84)},
       87:'ABD',113:'ABCD',114:'ABCD',115:'ABCD'}
 
 
+# Absent in the HDF5 channel manifests. A missing Top cannot be replaced.
+ABSENT={(82,"D",2),(83,"B",0),(87,"D",2)}
+
+
+def available(j,station):
+    return [c for c in range(4) if (j,station,c) not in ABSENT]
+
+
 def schedule(raw,times):
     assert sha256(raw).hexdigest()==MANIFEST
     names=re.findall(r'Recordings/(\d{4}-\d\d-\d\d--[\d-]+\.hdf5)',raw.decode())
@@ -71,6 +79,9 @@ def fetch(folder):
                     save(folder/f"x{j}{station}.f64",np.r_[pos[7],g[offset]],False)
                     serials=set()
                     for ch,c in enumerate(CHANNELS):
+                        if (j,station,ch) in ABSENT:
+                            assert c not in obj['channels']
+                            continue
                         sensor=obj['channels'][c]
                         validate(sensor,t0,'Pa')
                         serial=sensor.attrs['hydrophone_serial_number']
@@ -91,7 +102,7 @@ def digest(folder):
     for j,v in sorted(VIEW.items()):
         for s in v:
             names.append(f"x{j}{s}.f64")
-            names.extend(f"p{j}{s}{c}_{k}.f32"for c in range(4)for k in range(3))
+            names.extend(f"p{j}{s}{c}_{k}.f32"for c in available(j,s)for k in range(3))
     h=sha256()
     for name in names:
         b=(folder/name).read_bytes()

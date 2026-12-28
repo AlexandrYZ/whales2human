@@ -11,7 +11,7 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from calibration import FILTER,metrics,trace
 from front import earliest,local_maxima
-from transfer_data import VIEW,digest
+from transfer_data import VIEW,available,digest
 
 GROUPS=[("2023-11-26",(67,68,69,70,71)),("2023-11-27",(78,79,80,81)),
         ("2023-11-30",(82,83)),("2023-12-01",(87,)),("2023-12-28",(113,114,115))]
@@ -22,7 +22,9 @@ def pressure(root,k,s,wide=False):
     def data(c):
         if k>=129:return trace(root,f'p{k}{s}{c}')
         return np.concatenate([trace(root,f'p{k}{s}{c}_{j}')for j in range(3 if wide else 1)])
-    return [sosfiltfilt(FILTER,data(c))for c in range(4)]
+    ids=available(k,s)
+    if 0 not in ids:raise ValueError("No Top recording for this view")
+    return [sosfiltfilt(FILTER,data(c))for c in ids]
 
 
 def signal_volt(folder,k):
@@ -49,7 +51,7 @@ class Search:
             return np.divide(result,self.scale[c],out=np.zeros_like(result),where=self.scale[c]>0)
         top=value(0)
         if top.max()<.15:return (None,None)
-        peaks=[local_maxima(top)]+[local_maxima(value(k))for k in (1,2,3)]
+        peaks=[local_maxima(top)]+[local_maxima(value(k))for k in range(1,len(self.y))]
         return int(np.argmax(top)),earliest(peaks)
 
 
@@ -70,6 +72,10 @@ def measure(extra,drives,wide=False):
                 tag=key,station
                 x=np.fromfile(extra/f'x{key}{station}.f64',dtype='<f8').reshape(2,4)
                 length=math.dist(x[0,:3],x[1,:3])
+                if 0 not in available(key,station):
+                    readings[tag]=length,(None,None),(None,None)
+                    days[tag]=day
+                    continue
                 alg=Search(pressure(extra,key,station,wide),265000 if wide else 65000)
                 match=alg(drives[key])
                 fake=alg(drives[(key+1)%129])
@@ -108,7 +114,7 @@ def summarize(records):
     passed=(count>=2 and gains>=2 and totals['earliest']['rms_m']<=.75*totals['strongest']['rms_m']
             and by_rule['strongest']['correct']==len(common)
             and not any(m['decoy']for m in by_rule.values()))
-    return dict(n=len(keep),coverage=by_rule,common=len(common),aggregate=totals,
+    return dict(n=len(keep),missing_top=sum(0 not in available(i,j) for i,j in keep),coverage=by_rule,common=len(common),aggregate=totals,
                 dates=parts,days_improved=gains,beyond650ms=len(beyond),far=stats(beyond),
                 without_worst=stats(keep-largest),
                 delete={k:stats({t for t in keep if days[t]!=k})for k in labels},
