@@ -3844,6 +3844,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-26 | @lebedevilya · [#3499](https://github.com/DenisSergeevitch/whales2human/pull/3499) | T-3499 · [Ledger conflict resolver](tools/ledger-pilot.md) | No external material. Tested on this repository's own open PR branches; no recordings or datasets used |
 | 2026-12-26 | @crimeacs · [#3671](https://github.com/DenisSergeevitch/whales2human/pull/3671) | [T-3671 Minke whales and the arrival of a neighbour's call](theories/current/minke-arrival.md) | Reuse [S2687M](#s2687m-minke-whale-calls-off-kauai), Guazzo 2022, CC BY-NC 4.0, SHA-256 `4e6d2568…`, first described by Martin et al. 2022: time and place of 223,727 minke whale calls. Tracks, recorder positions and planted losses with the program of @NikitaZhidkov for T-2804. Published: counts, ratios and fits only; no source row. Cited for its method: S. W. Martin et al. 2013 (older chain, 28 s window). |
 | 2026-12-27 | @ormeilu with Codex · [#3712](https://github.com/DenisSergeevitch/whales2human/pull/3712) | T-3214 · [Recovery during an existing pause](theories/current/pause-age.md) | Reuse [#3214](https://github.com/DenisSergeevitch/whales2human/pull/3214) on 12 Dominica Sperm Whale Project receivers. Assayag et al. [S19A](#s19a-retagged-deployment) aab40e2 (local labels, starts, intervals and REC, link only), Jacobs et al. [S06 v2](#s06-depth-and-posture) (pressure and fs, CC BY 4.0). All 13 hashes verified. Compare recovery with prior pauses and placebo times. Cross-check [duplicate views](tools/coda-pairs.md). |
+| 2026-12-27 | @codeproger · [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012) | [T-4012 · Recording leads, second look](theories/current/independent-recording-leads.md#update-27-december-2026-galápagos-dropped-one-weak-lead-added) | No external data used: no recording or film was opened. Sound plots of Ocean Networks Canada loaded by themselves beside a file list, and nothing was read from them. The header and three rows of one table in the folder of [S2BM](#s2bm-bombyx) were read in review to learn its columns. Nothing was counted. Read as text: the thesis [S3475G](#s3475g-sound-and-drone-recordings), first cited here by @astandrik, the paper and supplement of [S2BM](#s2bm-bombyx), the field report added to [S300E](#s300e-virginia-pair), and two conference abstracts on the hydrophones of [ALOHA](https://doi.org/10.1121/1.4755024) (Howe, Duennebier, Lukas and Roth 2012) and [LoVe](https://doi.org/10.1121/1.5136604) (Pedersen, Johnsen, Ødegaard, Zhang, Grimsbø, Macaulay, Reinen and Hermansen 2019). File names only: the folders in [S2BM](#s2bm-bombyx) and [S785F](#s785f-mauritius-availability), the public deployment records of sixteen hydrophones, and the [hydrophone search](https://data.oceannetworks.ca/SearchHydrophoneData) of Ocean Networks Canada, whose own data are [CC BY 4.0](https://www.oceannetworks.ca/data/data-policy/). |
 | 2026-12-27 | @ormeilu · [#3715](https://github.com/DenisSergeevitch/whales2human/pull/3715) | [T-297 · Two compasses](theories/current/inward-heading.md) | Reuse DSWP recordings on 1 April 2015. Assayag et al. [S19A](#s19a-retagged-deployment) aab40e2 starts, intervals, labels and pulses for [#3004 links](experiments/recheck-reciprocal-range/README.md) and delay changes. Jacobs et al. [S06](#s06-depth-and-posture) v2 sw15_091a/b pressure and heading with the [nose-axis repair](experiments/nose-axis/frame.py) on a for horizontal motion scenarios. |
 | 2026-12-27 | @ormeilu with Codex · [#3716](https://github.com/DenisSergeevitch/whales2human/pull/3716) | [T-3716 · Return to search](theories/failed/search-after-chase.md) | Reuse Isojunno et al. and 3S crews’ [S299R](#s299r-regular-search-trains) pinned CSV for train spacing, buzz and return boundaries, movement and range on 182a/b and 186a/b. Reuse Lam et al. [S101T](#s101t-paired-tag-times) joint coverage and first runs and [S101C](#s101c-clock-comparison) origins from [T-360](experiments/joint_search.py) and [T-119](experiments/buzz_peaks.py). No source rows redistributed. |
 | 2026-12-27 | @ormeilu with Codex · [#3717](https://github.com/DenisSergeevitch/whales2human/pull/3717) | [T-1474 · Turn timing and channel order](theories/current/turn-mirror.md) | Reuse [#1474 inputs](experiments/README.md#signed-bearing-overlap-turns) from DSWP, Jacobs et al. [S06](#s06-depth-and-posture) v2 sw15_061bprh10.mat for posture, pressure and heading, Paradise et al. [S07](#s07-wham-clips) a2e5d6d WAV 1204–1422 (1390 hash only) for prefix delays and Assayag et al. [S19A](#s19a-retagged-deployment) aab40e2 lines 2–219 for labels and marks. Compare [fixed axis](experiments/nose-axis/stays.csv) and mirrored installations on the same day. No redistribution. |
@@ -8196,6 +8197,10 @@ for access only. DataCite and Zenodo searches for `pm25_127a`
 and `HDRVAPm155` returned no records. This search does not rule
 out an archive under other identifiers.
 
+Read on 27 December 2026 for [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012): the program's
+[field report of 10 May 2026](https://www.navymarinespeciesmonitoring.us/blog/macrocephalus-mothers-day-tradition),
+posted 27 May. Text only. It tells of one tag and links no data.
+
 ## S2696V Virginia days in 2022 and 2024
 
 Amy Engelhaupt, Jessica M. Aschettino and Dan Engelhaupt, two earlier
@@ -11240,6 +11245,26 @@ at 1.83 m spacing. We tested whether two fixed directions and a slow
 receiver turn allow the measured delays in [fixed directions](theories/current/rotation.md).
 No audio or per-pulse table included.
 
+Added 27 December 2026 for [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012): [Table S1](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM3_ESM.pdf)
+of the supplement (p. 1, same SHA-256 as above) gives the minutes
+recorded and paused in each session. The authors' laboratory keeps
+a [folder](https://cian.lis-lab.fr/pub/BOMBYX/) with 213 plots of
+bearing tracks, 2015 to 2018, in one ZIP, 25 sound files of 2016 and
+2018, and a table of clicks, `session_summer2018/session_7.csv`, 296 MB.
+We read the file names, and in review the header and three rows of the
+table to learn its columns: filename, duration, click_time, amplitude,
+ipi, ipi_salience, tdoa, spectrum_argmax, spectral_centroid. Nothing
+was counted. We saw no licence there. Do not use anything in the folder
+before the terms are known.
+
+The rest of that folder, by its file names on 27 December 2026: a second
+archive of the plots (`.tar.gz`), `hydro.csv`, six reports (two for ENGIE,
+one for Dynamer, one on ambient noise, two copies of an ETHAC account),
+three more clips of 2015 and 2019, and three videos marked as copyright, two
+of Glotin and CIAN and one of Véronique Sarano. So rights are reserved for a
+part of it at least. None was opened. Noted after the review by
+@siriusfreak in #4012.
+
 ## S1082B IWC-SORP Acoustic Trends Blue/Fin library
 **Brian S. Miller, The IWC-SORP/SOOS Acoustic Trends Working Group, Naysa Balcazar, Sharon Nieukirk, Emmanuelle C. Leroy, Meghan Aulich, Fannie W. Shabangu, Robert P. Dziak, Won Sang Lee, Jong Kuk Hong and colleagues** (Australian Antarctic Data Centre / IWC-SORP).
 - **Dataset:** [An annotated library of underwater acoustic recordings for testing and training automated algorithms for detecting Antarctic blue and fin whale sounds](https://data.aad.gov.au/metadata/records/fulldisplay/AcousticTrends_BlueFinLibrary) (`AcousticTrends_BlueFinLibrary`, DOI [10.26179/5E6056035C01B](https://doi.org/10.26179/5E6056035C01B), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Annotated `<150 Hz` underwater acoustic library spanning `11` Southern Ocean site-year combinations (`2005–2017`) with Antarctic blue whale, fin whale, and ambient noise annotations.
@@ -11467,6 +11492,10 @@ terms only. The [archived notice](https://web.archive.org/web/20250209053318/htt
 reserves the original audiovisual material to Longitude and LIS CIAN
 and requires separate permission from F. Sarano and H. Glotin.
 No recordings or estimates used.
+
+Checked again on 27 December 2026 for [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012): the 36 films are
+now in [this folder](https://cian.lis-lab.fr/pub/videosuppmat_SR2024/),
+under the same terms. We read the notice, the file names and the lengths. No film was watched.
 
 ## SM18 Mauritius enrollment
 
@@ -12338,6 +12367,8 @@ Ana Eguiguren, David Gaspard, Christine M. K. Clarke and Hal Whitehead (2026), [
 **Ana Eguiguren**, [Sperm whale social ethology from an aerial perspective](https://hdl.handle.net/10222/86515), PhD thesis, Dalhousie University, December 2026.
 [Page 196, PDF page 222](https://dal.scholaris.ca/server/api/core/bitstreams/8b9b6c37-0d4c-42b8-8039-bf3fb795dd26/content#page=222), last paragraph before section 7.5, and section 5.3.1. PDF SHA-256 `1bcfc751cc7d46d4a43e4a4f140a7c7c084bb5708c47a2556c4e016f54ffce2b`.
 The Galápagos teams collected sound alongside drone footage. The author explains that the recording system did not distinguish individual callers. [T-3475](theories/failed/when-done.md) cites this limit on the [S1575G](#s1575g-galapagos-2023-video-and-acoustic-field-season) lead. No new recording, score or inferred assignment. Copyright Ana Eguiguren, 2026. Citation only.
+
+Added 27 December 2026 for [#4012](https://github.com/DenisSergeevitch/whales2human/pull/4012), the same PDF of 327 pages: pp. 116, 195 and 196 (PDF pp. 142, 221 and 222) on how sound and film of the 2023 season were made. Three short quotations, no data, figures or tables. Same field season as [S1645E](#s1645e-galapagos-group-behaviour).
 
 ## S-GOC Gulf of California depth tags
 
