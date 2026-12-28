@@ -25,6 +25,14 @@ Within baseline (`ExposureType == 'BP'`) regular click (`RC`) trains with finite
 - **Strongest competing explanation:** Coarse `SeaState` steps coinciding with tag slippage or depth changes.
 - **Next decisive test:** Test Lombard-like click amplitude adjustment against independent silent-pause ambient noise measurements.
 
+
+
+## `BP` Row-Label Clarification & Deduplicated Pre-Sonar Date-Grouped Sensitivity
+
+**Labeling clarification:** In `S299R`, `ExposureType == 'BP'` is a row-level recording category that also recurs **after** a tag's first active sonar exposure (`CAS`/`HPS`/`MPS`), and the table contains repeated `(ind, sfromtot)` entries (e.g., `sw16_134b` at `7955.6 s`). The frozen scores above are therefore reported as all-`BP` row summaries. 
+
+**Deduplicated pre-sonar sensitivity (one row per `(ind, sfromtot)` strictly before each tag's first `CAS`/`HPS`/`MPS`, with same-day tags grouped by deployment date `ind[:-1]`):** `2597` distinct trains across `14` tags (`tag mean = -0.0393`) and `12` deployment dates: **`-0.0258`** (`6/12` positive dates, exact two-sided sign-flip `p = 0.3413`).
+
 ## Reproduction
 
 ```bash
