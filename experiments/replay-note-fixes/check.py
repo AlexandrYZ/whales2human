@@ -7,7 +7,7 @@ import tempfile
 folder = Path(__file__).resolve().parent
 notes = (folder / "README.md").read_text(encoding="utf-8")
 rows = re.findall(r"^.*?\[#(\d+)\].*?`([a-f0-9]{40})`.*$", notes, re.M)
-assert len(rows) == len(set(rows)) == 42
+assert len(rows) == len(set(rows)) == 41
 crossings = []
 checked = 0
 
@@ -27,7 +27,7 @@ for number, sha in rows:
             f.write_text(read(sha, path), encoding="utf-8")
         for options in (["--check"], []):
             subprocess.run(["git", "apply", *options, "-"], cwd=work, input=patch, check=True)
-        if number in {"741", "4219"}:
+        if number == "741":
             for path in paths:
                 lines = [l for l in patch.decode().splitlines() if l.startswith("+") and not l.startswith("+++")]
                 assert lines

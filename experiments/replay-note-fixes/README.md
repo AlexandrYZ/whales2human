@@ -49,10 +49,9 @@ PR | Revision | Instructions (estimate, p) | Table (estimate, p) | Patch
 
 ## Missing result links
 
-The following separate patches repair links only. Both point to pinned versions of related work outside the branch.
+The remaining link patch points to a pinned version of related work outside the branch. The relative link in #4219 now resolves on main after both studies merged, so its patch has been retired.
 
 - [#741](https://github.com/DenisSergeevitch/whales2human/pull/741) at `be9fa92824cc11422ea003a04762ef2ba9f6d5d9` — [patch](741.patch)
-- [#4219](https://github.com/DenisSergeevitch/whales2human/pull/4219) at `d2757ea06945d2995fbe1bcfbc73cb380e018295` — [patch](4219.patch)
 
 ## Independent check for T-4433
 
@@ -68,7 +67,7 @@ also follow the revised G4 row in #4109 and G2 row in #4170. Resolve the discrep
 using the pinned input before relying on either set of numbers.
 
 Run from the root of a full clone with Git and Python 3.11+. Fetch the
-named PR heads including the two linked references. If a branch has
+named PR heads including the linked reference. If a branch has
 moved, the exact commit listed above must still be available locally.
 The comparison uses experiments/README.md line 64363 and the linked
 P1 row plus four following rows on each revision. The check reads blobs
@@ -78,12 +77,12 @@ without running target code and applies patches only to temporary files.
 python3 -I experiments/replay-note-fixes/check.py
 ```
 
-Expect 42 patches, 200 rows and crossings in 4112, 4133, 4134, 4143,
+Expect 41 patches, 200 rows and crossings in 4112, 4133, 4134, 4143,
 4195 and 4200. To populate missing objects in a clone with upstream
 named origin, use the following before the check.
 
 ```bash
-for file in experiments/replay-note-fixes/*.patch 422.patch 4057.patch
+for file in experiments/replay-note-fixes/*.patch 422.patch
 do
   number=${file##*/}
   printf 'refs/pull/%s/head\n' "${number%.patch}"
