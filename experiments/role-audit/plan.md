@@ -47,7 +47,7 @@ hard cap on checks, the largest probability of certifying any *failing*
 assignment. Probability refers only to the choice of list. The same
 bound must cover adaptive questioning on the all-agreement path.
 
-1. Test the 32-check prediction even with unrestricted selection.
+1. Recheck the earlier 32-check expectation even with unrestricted selection.
    Find the least cap at zero and at 5% risk. Compute the whole curve up
    to the zero-risk cap for both end rules together, without insertions.
 2. Repeat those three comparisons requiring the ten original singleton

@@ -7,7 +7,7 @@
 
 Fix the complete truth table of the [planned test](plan.md). A failure
 is a set of up to two original roles whose reversal makes the score fall
-short somewhere. A role can affect several forecasts. A pair can
+short or empties a day under either coverage rule. A role can affect several forecasts. A pair can
 introduce a failure or repair one. No monotonicity of the score is needed.
 
 For any realized random choices let P be the distinct questions asked
@@ -81,12 +81,20 @@ Three errors **in total** let an adversary choose any one of them.
 Thus k ≥ 54 − 56r. This needs at least 52 questions at 5% because
 54 − 56/20 = 51.2. We do not claim tightness for three errors.
 
-[RoleAudit.lean](RoleAudit.lean) proves the averaging step for finite
-lists with rational weights and the two cutoff implications. Its
-`miss` argument is the penalty-weighted indicator and `v` the penalty.
-Pointwise charges, normalization and risk bounds are hypotheses. The
-displayed expectation argument works for arbitrary real probabilities.
-Lean does not verify the recordings, graph or attainment.
+[RoleAudit.budget](RoleAudit.lean) is an averaging lemma for finite
+lists with rational weights. In this application `miss p e` is the
+unweighted zero-or-one indicator that panel p misses failure e. The
+penalty `v e` enters separately through `v e * miss p e`. Nonnegative
+weights and penalties, normalization of the panel weights, pointwise
+charges and per-failure risk bounds are hypotheses. The expectation
+argument above works for arbitrary real probabilities.
+
+`RoleAudit.fivePercent` assumes 20r ≤ 1. It proves two arithmetic
+implications. From 51 ≤ k + 53r we get 48 < k. From 54 ≤ k + 56r we
+get 51 < k. [Python](check.py) checks the actual graph witnesses and
+attainable two-error designs. The [source replay](replay.py) builds
+the graph. Lean checks neither the empirical inputs nor the optimality
+of a design.
 
 ## Matching upper bounds
 
@@ -218,9 +226,9 @@ construction attains 130 at risk 7/142.
 - [Ottoboni et al.](https://arxiv.org/abs/1809.04235v1) consider
   stratified risk-limiting audits. This experiment uses a fixed
   all-agreement rule and takes a maximum over score-reversing edits.
-- [The two-shift inspection preprint](https://www.alphaxiv.org/abs/2612.two-shift-robot-audit-sampling?utm_source=alphaxiv-mcp&utm_medium=mcp)
+- [The two-shift inspection preprint](https://www.alphaxiv.org/abs/2612.two-shift-robot-audit-sampling)
   is an AI-generated example with a lower bound on hidden exceptions
   and randomized quotas. It motivated the separate recognition check.
-  Our four equal quotas and failure graph describe a different problem.
+  No estimate or proof here relies on that preprint.
 
 See the [methods ledger](../../SOURCES.md#s4097m-audit-methods).

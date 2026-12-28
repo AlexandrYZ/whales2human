@@ -62916,9 +62916,10 @@ Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, 
 
 ```sh
 python3 -ISB experiments/role-audit/check.py
+python3 -ISB experiments/role-audit/sensitivity.py
 ```
 
-Expect 49 checks at 5% risk and 51 at zero for both coverage rules, assuming at most two incorrect roles, no missing starts and exact answers.
+For both coverage rules, free choice, fixed training, at most two wrong roles in 399, no missing starts and exact answers, expect 49 checks at 5% worst-case risk and 51 at zero. The optional [timing screen](role-audit/README.md#sensitivity-to-new-w-conflicts) restricts the assignments and gives 35 at zero.
 
 ## T-2806 Planted answers
 

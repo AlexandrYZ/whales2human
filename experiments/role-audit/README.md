@@ -4,12 +4,20 @@
 [Proof](bounds.md) · [Results](expected.json) ·
 [PR](https://github.com/DenisSergeevitch/whales2human/pull/4097)
 
-The checks below can be run separately. Start in the repository root.
-No script downloads data. No other PR checkout is required.
+The **51** minimum is for free choice and zero sampling risk in the
+worst case. Assume exact answers, fixed training, complete starts and
+at most two wrong roles among 399. The separate [timing screen](#sensitivity-to-new-w-conflicts)
+limits the allowed errors further.
+
+Start in the repository root. No script downloads data. No other PR
+checkout is required.
 
 ## Check the finite claim without recordings
 
-Python 3.12 standard library only. This accepts the graph as input.
+For the 49/51 result, run just this command with Python 3.12 and its
+standard library. [check.py](check.py) uses [graph.py](graph.py),
+[graph.json](graph.json) and [proof.json](proof.json), then compares
+with [expected.json](expected.json). This takes the graph as given.
 
 ~~~sh
 python3 -ISB experiments/role-audit/check.py
@@ -85,7 +93,53 @@ section is omitted.
 | [May selection](stream.py) | 259 and 140 series, 131 and 97 W, 96 and 43 issues. On 20 May skip 31 without recent C, one later W, two late and one with too few clicks. On 23 May skip 53 without recent C and one late. |
 | [Edited streams](stream.py) | Re-evaluate 7,754 file and local edit combinations. Add file margins only after jointly scoring both changes in the same file. All 399 singles and 79,401 pairs plus the original. |
 | [Truth table](graph.py) | 4,582 failures by last mark, 3,782 by file end, 4,923 in the union. Rebuild all 1,107 minimal threats. |
-| [Controls](stress.py) | A previously excluded clip creates four windows. The third-error stress finds three additional disjoint triples. Omit a training date separately. |
+| [Controls](stress.py) | A single change in a previously unscored clip creates four windows. [#3814](../return-horizon/may.py#L197-L218) already tested this clip. The third-error stress finds three additional disjoint triples. Omit a training date separately. |
+
+## Sensitivity to new W conflicts
+
+The [post-review check](plan.md#28-december--checks-in-response-to-review)
+keeps fixed training, complete starts, exact answers and the two-error
+cap. It prices **zero sampling risk with free choice only**. Use the
+standard library to check the [anonymous restricted graph](screen.json).
+
+~~~sh
+python3 -ISB experiments/role-audit/sensitivity.py
+~~~
+
+Expect ten mandatory checks plus 25 more, or **35**. After taking all
+harmful singles, each remaining harmful pair needs at least one endpoint.
+[The recursion](sensitivity.py) tries taking a vertex or taking all its
+neighbours. Every cover satisfies at least one of these conditions.
+For a leaf, choosing its neighbour can only improve coverage at the
+same or smaller cost. The empty graph costs zero.
+
+To reconstruct the graph, use the 35 inputs and Python environment above.
+With a separate [T-3814 replay](../return-horizon/README.md) under
+`HORIZON`, the optional second command also checks the exact match of all
+ten last-mark targets by clip and worksheet row across all 399 entries.
+Keep that file private.
+
+~~~sh
+python3 -IB experiments/role-audit/sensitivity.py --data "$DATA"
+python3 -IB experiments/role-audit/sensitivity.py --data "$DATA" --priority "$HORIZON/private/priority-private.csv"
+~~~
+
+Apply both edits before testing each newly assigned W against all other
+W series in the same clip. Exclude starts at most one second apart or
+strictly overlapping click spans. Leave pre-existing W pairs alone.
+One edit can remove a conflict caused by the other. Restrict the
+assignments **before** extracting the minimal failures. Of 79,801
+assignments, 47,367 survive this timing screen.
+
+| Coverage | Failures | Mandatory singles | Further pairs | Minimum checks |
+|---|---:|---:|---:|---:|
+| Last mark | 2,813 | 9 | 344 | 34 |
+| File end | 2,616 | 9 | 191 | 28 |
+| Both | 3,075 | 10 | 341 | 35 |
+
+This check measures sensitivity to a rule about timing. It cannot
+establish which assignments are biologically possible. The original
+[blind panel](#blind-review) still uses the unrestricted graph.
 
 ## Independent numerical checks
 
@@ -167,13 +221,22 @@ Point `LEAN_BIN` at the bin directory of Lean 4.33.1, revision
 python3 -ISB experiments/role-audit/verify_lean.py "$LEAN_BIN" --fresh
 ~~~
 
-[Two theorem signatures](CheckRoleAudit.lean) are checked against
+[Two theorem signatures](CheckRoleAudit.lean) cover the conditional
+averaging and cutoff steps [described here](bounds.md#lower-bounds-for-all-lists).
+The script checks them against
 [the proof](RoleAudit.lean), with the standard axioms `propext`,
 `Classical.choice` and `Quot.sound`. The script runs leanchecker and
 rejects a stronger assumption or altered transcript. The conditional
 proof does not establish any biological input.
 
-During the new implementation the initial generator consumed its iterator after the empty
-edit. The case count rejected that run. A regression test now uses
+## Regression checks
+
+Regression tests cover the case where a day has no windows under
+either coverage rule. An empty day fails even with a zero total
+margin. A nonempty day at exactly 0.005 passes. All 79,801 actual
+assignments retain coverage.
+
+The initial generator consumed its iterator after the empty edit.
+The case count rejected that run. A regression test now uses
 one-shot iterators. The [public plan](plan.md) and [follow-up](bounds.md)
 separate prior results, subsequent checks and assumptions.
