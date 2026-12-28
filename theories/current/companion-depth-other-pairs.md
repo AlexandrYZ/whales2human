@@ -2,13 +2,13 @@
 
 **Not shown, and these pairs could not tell.** On 106a/b, 114a/b and 100a/b, 57 companion Focal codas had both whales at least 5 m deep and at least 10 m apart. None had 8 matched quiet controls. The planned floor was 20 scored cues on 3 dates. The verdict is **inconclusive**. The primary statistic and the shift p are undefined, because no cue was scored.
 
-@a-sido with Cursor Grok 4.6 · 27 December 2026 · exploratory, reused dates · [#4219](https://github.com/DenisSergeevitch/whales2human/pull/4219) · [plan, committed before scoring](../../experiments/companion-depth-other-pairs/plan.md) (`7d9d9fabdd`, notes `248d5f92b1`) · [output](../../experiments/companion-depth-other-pairs/output.txt) · [recount](../../experiments/companion-depth-other-pairs/recount-output.txt) · [replay](../../experiments/companion-depth-other-pairs/README.md). Parent: [T-4057](https://github.com/DenisSergeevitch/whales2human/pull/4057). Same frozen gap, depth gate, matching bands and 8-control floor. Only the pairs change.
+@a-sido with Cursor Grok 4.6 · 27 December 2026 · exploratory, reused dates · [#4219](https://github.com/DenisSergeevitch/whales2human/pull/4219) · [plan, committed before scoring](../../experiments/companion-depth-other-pairs/plan.md) (`7d9d9fabdd`, notes `248d5f92b1`) · [output](../../experiments/companion-depth-other-pairs/output.txt) · [recount](../../experiments/companion-depth-other-pairs/recount-output.txt) · [replay](../../experiments/companion-depth-other-pairs/README.md). Parent: [T-4057](https://github.com/DenisSergeevitch/whales2human/pull/4057). Same frozen gap, depth gate, matching bands and 8-control floor. Only the pairs change. Sources: [S19A](../../SOURCES.md#s19a-retagged-deployment) and [S06](../../SOURCES.md#s06-depth-and-posture).
 
 This moves no progress check. A failed or inconclusive listener test on spent dates leaves the bar where it is.
 
 ## Why these pairs
 
-[T-1667](listener-map.md) left “another whale's coda → change towards the caller's depth” open. [T-4057](https://github.com/DenisSergeevitch/whales2human/pull/4057) asked that question on four clocked pairs and scored 0 cues: 12 calls passed the 10 m gap, and none had 8 matched controls. Those four pairs stay closed. This study takes the three same-day pairs T-4057 did not score, because [T-2023](dive-order.md) checked their clocks with cameras. The offsets are the `TagOnTime` differences already used by [T-2501](three-more-pairs.md): +12898 s, +4286 s and +2751 s.
+The question guide for movement after another whale's sound is [T-2703](listener-summary.md). [T-1667](listener-map.md) left “another whale's coda → change towards the caller's depth” open. [T-4057](https://github.com/DenisSergeevitch/whales2human/pull/4057) asked that question on four clocked pairs and scored 0 cues: 12 calls passed the 10 m gap, and none had 8 matched controls. Those four pairs stay closed. This study takes the three same-day pairs T-4057 did not score, because [T-2023](dive-order.md) checked their clocks with cameras. The offsets are the `TagOnTime` differences already used by [T-2501](three-more-pairs.md): +12898 s, +4286 s and +2751 s.
 
 The dates are spent. [T-3272](../failed/listener-tag-gap.md) already counted deep wearer calls without a copy on these pairs, and many of those depth gaps were at least 100 m. That count is not this eligibility list. I had not computed listener depth change after companion Focal codas here.
 
@@ -38,6 +38,8 @@ Quiet room was not the shortage. Each direction had 552 to 1,405 quiet 10 s mome
 The gaps themselves ran from 13.0 m to 632.2 m. On 10 April 2015, 100a called while the listener was near 114–152 m and the gap closed from 85 m to 13 m, then later while the listener was near 660–680 m and the gap was 540–632 m. Those are rare joint states on a 10 s grid.
 
 Clock coverage also removed calls before matching. All 35 Focal codas of 106b map past the end of the 106a record. Of 28 Focal codas of 106a that do map onto 106b, 27 start after 106a's wear end. One 106a cue remained. 100b lost 11 Focal codas whose mapped times fall outside 100a.
+
+**Later independent check, noted 28 December 2026.** @weals-theater's [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241) reproduced the 194 Focal codas, the 57 gap-pass cues, and the 52 cues with 0 controls and 5 with 1. Allowing clock offsets within ±5 s and any control placement, it found at most nine cues that could have even one quiet match. This check came after scoring and leaves the inconclusive verdict unchanged.
 
 ## What this cannot show
 
