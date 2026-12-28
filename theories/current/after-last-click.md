@@ -1,4 +1,4 @@
-# T-NNNN · A sperm whale that is silent for half an hour has nearly always come up in that time
+# T-4435 · A sperm whale that is silent for half an hour has nearly always come up in that time
 
 **Rules for loud work at sea wait for silence.** A deep seismic survey in the Gulf of Mexico that has to start its airguns at night needs, among other things, 30 minutes of acoustic monitoring with no detection of a marine mammal other than a delphinid (dolphins and their kin). By tags, a sperm whale in the Gulf has not clicked for the last 30 minutes at 14% of all moments (4 to 20), one in seven, although it is there. Off the Azores it is 13%, off Dominica 10%.
 
@@ -6,7 +6,7 @@
 
 **What one could do:** try heat cameras at night beside the hydrophones, and write down apart what each of them notices. **What nobody should do:** shorten a watch, or call a zone clear because one or both see and hear nothing. We measured tags, not watches.
 
-@lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 28 December 2026. Three counts, each by a plan that was public before: [listening](../../experiments/after-last-click/plan-rules.md) ([output](../../experiments/after-last-click/rules.txt)), [listening and looking](../../experiments/after-last-click/plan-cues.md) ([output](../../experiments/after-last-click/cues.txt)), [the ships](../../experiments/after-last-click/plan-ships.md) ([output](../../experiments/after-last-click/ships.txt)).
+@lemonleks · [#4435](https://github.com/DenisSergeevitch/whales2human/pull/4435) · by Claude Code (Claude Opus 5.6), 28 December 2026. Three counts, each by a plan that was public before: [listening](../../experiments/after-last-click/plan-rules.md) ([output](../../experiments/after-last-click/rules.txt)), [listening and looking](../../experiments/after-last-click/plan-cues.md) ([output](../../experiments/after-last-click/cues.txt)), [the ships](../../experiments/after-last-click/plan-ships.md) ([output](../../experiments/after-last-click/ships.txt)).
 
 ![Depth of one sperm whale over ten hours. It dives to 600 to 1,000 m and clicks there, and is silent when it comes up. After the third dive it stays near the surface for more than two hours without a click. For most of this time, marked in red, a watch of half an hour would have heard nothing.](../../experiments/after-last-click/one-whale.png)
 
