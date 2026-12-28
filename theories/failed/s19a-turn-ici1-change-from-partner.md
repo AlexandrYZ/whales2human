@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-In one-view-per-date `S19A` non-overlapping turns (`0 < t_B_start - t_A_end <= 5.0 s`, same `REC` & `Bout`, `Whale_A != Whale_B`), does partner `A`'s opening interval relative to `B`'s prior opening interval (`ln(ICI1_A / ICI1_B_prev)`) predict `B`'s next opening-interval change (`ln(ICI1_B_next / ICI1_B_prev)`) beyond partner-permutation expectation? Across `17` qualifying dates (`1037` turns), `P1` is **`0.3000`** (`14/17` positive dates, `p = 0.0006`, 95% CI `[0.1693, 0.4406]`). Guards: `G1` `0.3613` (`U=14`, `p=0.0024`), `G2` `0.2992` (`U=17`, `p=0.0005`), `G3` `0.3611` (`U=12`, `p=0.0005`), `G4` `0.0825` (`U=17`, `p=0.2202`). Outcome: **`NOT_SUPPORTED`**.
+In one-view-per-date `S19A` non-overlapping turns (`0 < t_B_start - t_A_end <= 5.0 s`, same `REC` & `Bout`, `Whale_A != Whale_B`), does partner `A`'s opening interval relative to `B`'s prior opening interval (`ln(ICI1_A / ICI1_B_prev)`) predict `B`'s next opening-interval change (`ln(ICI1_B_next / ICI1_B_prev)`) beyond partner-permutation expectation? Across `14` qualifying calendar dates (`964` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`0.3276`** (`12/14` positive, `p = 0.0017`, 95% CI `[0.1746, 0.4871]`). Guards: `G1` `0.3398` (`U=12`, `p=0.0111`), `G2` `0.3234` (`U=14`, `p=0.0019`), `G3` `0.4021` (`U=10`, `p=0.0026`), `G4` `0.1239` (`U=14`, `p=0.0480`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units (dates) | Turns | `mean_stat` | `p_val` | Pos dates | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (All non-overlapping turns (`0 < gap <= 5.0 s`) with `B` having a prior coda in the same `REC` & `Bout` (`>= 6` turns/date).) | 17 | 1037 | `0.3000` | `0.0006` | `14/17` | `[0.1693, 0.4406]` |
-| **`G1`** (Tighter response window `0 < gap <= 2.0 s` (`>= 6` turns/date).) | 14 | 412 | `0.3613` | `0.0024` | `11/14` | `[0.1825, 0.5202]` |
-| **`G2`** (Exclude recording `sw061b00` (`>= 6` turns/date).) | 17 | 753 | `0.2992` | `0.0005` | `14/17` | `[0.1617, 0.4414]` |
-| **`G3`** (Restricted to focal tag wearer as recipient (`Focal_B == 1`) (`>= 6` turns/date).) | 12 | 347 | `0.3611` | `0.0005` | `12/12` | `[0.2562, 0.4693]` |
-| **`G4`** (Partner-permutation baseline: subtract within-date mean `rho` across 200 deterministic shuffles of `ICI1_A` (`>= 6` turns/date).) | 17 | 1037 | `0.0825` | `0.2202` | `11/17` | `[-0.0449, 0.2042]` |
+| **`P1`** (All non-overlapping turns (`0 < gap <= 5.0 s`) with `B` having a prior coda in the same `REC` & `Bout` (`>= 6` turns/date).) | 14 | 964 | `0.3276` | `0.0017` | `12/14` | `[0.1746, 0.4871]` |
+| **`G1`** (Tighter response window `0 < gap <= 2.0 s` (`>= 6` turns/date).) | 12 | 397 | `0.3398` | `0.0111` | `9/12` | `[0.1375, 0.5197]` |
+| **`G2`** (Exclude recording `sw061b00` (`>= 6` turns/date).) | 14 | 680 | `0.3234` | `0.0019` | `12/14` | `[0.1687, 0.4820]` |
+| **`G3`** (Restricted to focal tag wearer as recipient (`Focal_B == 1`) (`>= 6` turns/date).) | 10 | 339 | `0.4021` | `0.0026` | `10/10` | `[0.3055, 0.5066]` |
+| **`G4`** (Partner-permutation baseline: subtract within-date mean `rho` across 200 deterministic shuffles of `ICI1_A` (`>= 6` turns/date).) | 14 | 964 | `0.1239` | `0.0480` | `11/14` | `[0.0183, 0.2356]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Mechanical shared-denominator `ICI1_B_prev` coupling (explicitly subtracted in `G4` via 200 within-date partner shuffles) or shared bout rhythm.
 - **Next decisive test:** Test partner-induced tempo shift on independent multi-whale exchanges with verified caller separation.
+
+
+
+**Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
 
 ## Reproduction
 
