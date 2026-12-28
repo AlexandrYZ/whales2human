@@ -25,6 +25,10 @@ Within each 2023 Galápagos recording date in reused `S03`, does coda click coun
 - **Strongest competing explanation:** Mechanical discretization of `mismatchN / nClicks` at small `nClicks`, or longer codas spanning more head rotation / off-axis distortion.
 - **Next decisive test:** Compare per-click spectral drift across click position on calibrated DTAG audio with known head orientation.
 
+
+
+**Clarification on `G4` (`0` scoreable dates despite `372` eligible codas):** The `G4` filter (`plan.md` lines 9 and 16: `mismatch == 0` / no mismatch) selects `372` eligible codas (`367` across `22` dates meeting the `>= 6` codas/date minimum). Because every selected coda has mismatch fraction identically `0`, the Spearman rank correlation is undefined on all `22` dates and `score.py` lines 145–148 drop all `22` dates (`0` scoreable dates / `0` scored codas). `G4` therefore could never pass on these data; the frozen negative verdict is already established by `P1` and `G1`–`G3`.
+
 ## Reproduction
 
 ```bash
