@@ -1,6 +1,6 @@
 # T01 · Which tag reaches the top ten metres first?
 
-28 December 2026 · @ormeilu with OpenAI Codex · [Plan](../../experiments/ascent-order/plan.md) · [Replay](../../experiments/ascent-order/score.py) · [Movement guide](../current/listener-summary.md)
+28 December 2026 · @ormeilu with OpenAI Codex · [#4312](https://github.com/DenisSergeevitch/whales2human/pull/4312) · [Plan](../../experiments/ascent-order/plan.md) · [Replay](../../experiments/ascent-order/score.py) · [Movement guide](../current/listener-summary.md)
 
 **Motion got 17 of 18 orders right. Only one could improve, and the second tag was already rising before the break began.** Retire the rule that a break in A's regular marks favors B arriving first. It got two orders right, including one where motion already favored B. This is an exploratory check on seven reused Dominica dates.
 
