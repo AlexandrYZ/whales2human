@@ -61199,6 +61199,10 @@ python3 -I experiments/next-collection/review_attack.py "$D"
 
 Expect `steps of all pairs that report together: 3469, of them within 20 km: 911`, `VERDICT UNDECIDED` and `outside the Gulf of Mexico, 6 seasons: average +0.90 (+0.71 to +0.97)`. Each output matches the committed file byte for byte. `nextsea.py` stops if an input has another hash. Fixed seeds, no manual step.
 
+## Earlier optical motion and the next S130 gap
+
+[T02 · Earlier optical motion](../theories/failed/s130-prior-optical-motion.md) · [Plan](recheck-s130-prior-optical-motion/plan.md) · [Analysis](recheck-s130-prior-optical-motion/README.md) · @SeiOkami with Codex · [#3981](https://github.com/DenisSergeevitch/whales2human/pull/3981). Replay score.py and check.py in recheck-s130-prior-optical-motion with the three pinned S130 tables in the order given in the report. Motion increased primary error on one reused encounter.
+
 ## Position in a sparring video
 
 [T02 · #2548](../theories/failed/sparring-view.md) · [Rules](sparring-view-plan.md) · [S130](../SOURCES.md#s130-mauritius-sparring) · [Checked files](sparring-view.sha256). Tested with Python 3.12.10, standard library. From the repository root in a POSIX shell, set D to a new external data directory and run
