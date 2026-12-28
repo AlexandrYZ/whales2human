@@ -7289,3 +7289,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241) · No discovery changed. A [bound on comparable quiet times](theories/current/quiet-support.md) rules out a grid rescue for #4219 on these recordings. The listener question remains inconclusive.
 
+2026-12-28 · @lemonleks · [#4540](https://github.com/DenisSergeevitch/whales2human/pull/4540) · No discovery changed and the progress bar is unchanged. [Zeros that may not be silence, in open tables of clicks off Hawaii and in the Gulf of Mexico](experiments/false-silence/README.md): a list of rows on which the records disagree. The conclusion of the first count of [before sunrise](discoveries/before-sunrise.md), which uses one of the tables, stays the same without them. It says nothing on what calls mean.

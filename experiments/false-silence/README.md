@@ -1,6 +1,6 @@
 # Zeros that may not be silence, in open tables of clicks off Hawaii and in the Gulf of Mexico
 
-28 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A note on data. The sound and the years were counted once by a [public plan](plan.md).
+28 December 2026, @lemonleks, [#4540](https://github.com/DenisSergeevitch/whales2human/pull/4540). A note on data. The sound and the years were counted once by a [public plan](plan.md).
 
 **In three open tables of the clicks of whales and dolphins there are weeks that look like silence, while other records of the same recorders disagree with that. [The list](silences.csv) has eleven such stretches.** Seven are documented: a figure of the author, the notes of the archive or a second table says that there was no effort or no good data. Four are candidates that we found from the tables alone. Off Hawaii Island they are 7% of all rows. Whoever counts hours, months or years with these tables should do it with and without them.
 
