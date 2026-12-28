@@ -178,10 +178,10 @@ We did it 9,022 times with 2,297 clear whales of 31 recorders. The table has onl
 | 18 dB | 97% | 77% | 91% |
 | 20 dB | 97% | 84% | 95% |
 
-**By the plan a slow whale is lost clearly more often.** Over the five levels from 10 to 18 dB it is 31 in 100 (26 to 37). For half of them to be found the middle click must be 3.4 dB louder (2.7 to 3.9). The 22 that are slow by nature did better, 1.4 dB behind the fast ones (−0.1 to 4.6), which alone would prove nothing. They are other whales at other places, with a click every 0.93 s in the middle where the halved ones have one every 1.07. Why they did better we do not know.
+**By the plan a slow whale is lost clearly more often.** Over the five levels from 10 to 18 dB 73% of the whales are found with all clicks and 42% with half of them, 31 points fewer (26 to 37). The level at which half of them are found rises by 3.4 dB (2.7 to 3.9). The 22 that are slow by nature did better, 1.4 dB behind the fast ones (−0.1 to 4.6), which alone would prove nothing. They are other whales at other places, with a click every 0.93 s in the middle where the halved ones have one every 1.07. Why they did better we do not know.
 
-- **Compare pace, number or presence of whales at one recorder and in like noise.** Then ask it again with `loud` of 20 or more, and give both answers. That does not take the fault away: of whales at a true 20 dB it leaves 94% of the fast ones and 77% of the halved ones. No weight helps either, because a lost track is not there to be weighted
-- **`loud` does not tell how faint a whale is.** It is the middle of the clicks that were found, and none is taken under 11.8 dB. Whales whose middle click lay at 10 to 14 dB read 16 to 17. Nine in ten of the tracks with `loud` of 16 to 18 lay between 10 and 18 dB
+- **Compare pace, number or presence of whales at one recorder and in like noise.** Then ask it again with `loud` of 20 or more, and give both answers. That does not take the fault away: of whales at a true 20 dB it leaves 94% of the fast ones and 77% of the halved ones. Nor does this test give a factor by which wild recordings could be put right
+- **`loud` does not tell how faint a whale is.** It is the middle of the clicks that were found, and none is taken under 11.8 dB. Whales whose middle click lay at 10 to 14 dB read 16 to 17. Of 184 tracks with `loud` over 16 and up to 18 the true level was 10 to 18 dB in 178
 - **The spacing of the pulses goes first.** Of the whales that had one, 68% are read again at 14 dB with the right pace and spacing if they are fast, 25% if halved, 37% if slow by nature
 - **The pace is right where it is read:** 19 of 686 tracks that pass the lines on top of this page are wrong by more than 10%
 
