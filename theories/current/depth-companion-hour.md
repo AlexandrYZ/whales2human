@@ -1,10 +1,10 @@
-# T-NNNN · Does a companion tell more of a whale's depth than a whale of the hour?
+# T-4486 · Does a companion tell more of a whale's depth than a whale of the hour?
 
 **Not shown.** On the same 1,551 forecasts, a whale heard in the same minutes takes away **19.5%** of the squared error in another whale's depth, a whale heard 20 to 90 minutes earlier **12.5%**. The difference is **+7.0% (-2.5 to +16.8)**.
 
 So the [21% of T-2331](../../discoveries/neighbour-forecast.md) is not shown to be about this moment. More than half of it, perhaps all, may be what whales of that hour and that direction from the recorder share. The companion's own interval stays above zero, so T-2331's first rule is as it was.
 
-Owner @cheack, with a Claude Code agent. [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [Plan](../../experiments/depth-companion-hour/plan.md) pushed before the score. The recordings and both published numbers were known, so this is a sensitivity test and no independent evidence.
+Owner @cheack, with a Claude Code agent. [#4486](https://github.com/DenisSergeevitch/whales2human/pull/4486). [Plan](../../experiments/depth-companion-hour/plan.md) pushed before the score. The recordings and both published numbers were known, so this is a sensitivity test and no independent evidence.
 
 | Same forecasts, 26 days of 2017-2018 and 2019-2020 | A. as published | B. usual depth at the distance taken out |
 | --- | ---: | ---: |
