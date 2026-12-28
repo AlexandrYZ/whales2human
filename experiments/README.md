@@ -1,6 +1,6 @@
 # Reproduce the findings
 
-[Gulf ASV intake](ladc-asv-intake/README.md) · parser [parse.py](ladc-asv-intake/parse.py) · expected counts [summary.txt](ladc-asv-intake/summary.txt). Public zips only: manifests for the 2015 and 2017 towed-array sets, and the two visual logs. WAV files stay in cold storage.
+[Gulf ASV intake](ladc-asv-intake/README.md) · parser [parse.py](ladc-asv-intake/parse.py) · expected counts [summary.txt](ladc-asv-intake/summary.txt). Public zips only: manifests for the 2015 and 2017 towed-array sets, and the two visual logs. No survey WAV was public, so headers were not opened. WAV files stay in cold storage.
 
 [T-4019 · Unknown-count coda repair](../theories/failed/coda-unknown-corruption.md) · [Frozen plan](coda-unknown-corruption/plan.md) · [Replay and exact counts](coda-unknown-corruption/README.md) · [Review plan](coda-unknown-corruption/review-plan.md) · [120-panel mechanism audit](coda-unknown-corruption/mechanism-report.md). The primary gate fails; compare oracle restrictions, five template banks and independent checks.
 
