@@ -3277,6 +3277,22 @@ python -I experiments/recheck-spectral-annotation-portability/check.py RETAG_CSV
 
 Both report 873 eligible cues, 660 with shared section support, 169 portable cues out of 177 clean with a target in S19A, and eight unresolved. The independent recount also reports the four changes of selected annotated start outside the clean subset. For private case-by-case verification, add the scorer's `--cases PATH` and the checker's `--compare-cases PATH` using the same external output path. Both scripts accept `--self-test` for synthetic checks. Verified with Python 3.11.9.
 
+## Gap order and movement
+
+[T-4091 result](../theories/failed/gap-order-motion.md) · [Plan](gap-order-motion/plan.md) · [Inputs and replay](gap-order-motion/README.md) · [All windows](gap-order-motion/events.csv)
+
+From the repository root with NumPy and SciPy, set `D` to an external
+directory containing the pinned S19A table and eight S06 v2 MAT files.
+
+```sh
+python -I experiments/gap-order-motion/score.py "$D" --events "$D/gap-order-events.csv"
+python -I experiments/gap-order-motion/recount.py "$D" "$D/gap-order-events.csv"
+```
+
+On 69 main windows, expect equal-date MSE 0.023184 without gap order
+and 0.023275 with it. The second program checks these and one sparse
+window from the same raw files.
+
 ## Paired quiet
 
 [T-2123 result](../theories/failed/paired-quiet.md) · [Frozen plan](paired-quiet-plan.md) · [DataONE and Atlantic inventory](paired-quiet-archive.md)
