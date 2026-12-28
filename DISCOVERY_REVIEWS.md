@@ -534,6 +534,7 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 2026-12-27 · @weals-theater with OpenAI Codex · [#4036](https://github.com/DenisSergeevitch/whales2human/pull/4036) · No discovery changed. [T-4036](theories/current/role-budget.md) designs a future audit. No roles, hidden starts or listener responses were verified.
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#4102](https://github.com/DenisSergeevitch/whales2human/pull/4102) · No discovery changed. [T-4102](theories/current/unmarked-gaps.md) proves an identification criterion and failures under different losses. Synthetic calculations only. No change to a stage.
+2026-12-27 · @weals-theater · [#4136](https://github.com/DenisSergeevitch/whales2human/pull/4136) · No discovery changed. T-4136 · [Which histories count?](theories/current/paired-thinning.md) proves a selection bound and tests independent assignment of reused histories. No animal response was tested.
 
 2026-12-26 · [#3431](https://github.com/DenisSergeevitch/whales2human/pull/3431) · @eugeneasib with OpenAI Codex · No discovery changed. An angular check on selected shared tracks can constrain relative yaw. Ranges and directions depend on the paths and array calibration. [T-3431 evidence](theories/current/ble-relative-heading.md).
 
