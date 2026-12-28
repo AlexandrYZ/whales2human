@@ -55,9 +55,9 @@ print("Whales with pulses 5 ms or more apart: " + str(len({(r["recorder"], r["re
 for level in LEVELS:
     ok = lambda k, ver: np.mean([r["found"] == "yes" and r["pulses"] != "" and float(r["pulses"]) >= 5 for r in large if r["kind"] == k and r["version"] in ver and int(r["level"]) == level])
     print(f"   {level:2d} dB: fast {ok('fast', ('all',)):.0%}, the same half as fast {ok('fast', ('half', 'other half')):.0%}, slow by nature {ok('slow', ('all',)):.0%}")
-# A rough reckoning for #4256: whales lie evenly around the recorder and the sound falls by 20 dB for ten times the way, so 10 dB fainter whales are ten times as many
-seen = lambda k, ver: sum(10 ** (-level / 10) * np.mean([r["found"] == "yes" and r["pulses"] != "" and float(r["pulses"]) >= 5 and float(r["loud"]) <= 18 for r in large if r["kind"] == k and r["version"] in ver and int(r["level"]) == level]) for level in LEVELS)
-print("If whales lie evenly around and 10 dB fainter ones are ten times as many, then among large whales with `loud` up to 18:")
-for name, k, ver in (("the same half as fast", "fast", ("half", "other half")), ("slow by nature", "slow", ("all",))):
-    more = seen("fast", ("all",)) / seen(k, ver)
-    print(f"   fast ones are found {more:.1f} times as often as those {name}. 76% fast in the table would be {0.76 / (0.76 + 0.24 * more):.0%} in the sea")
+strict = lambda k, ver, level: np.mean([r["found"] == "yes" and float(r["loud"]) >= 20 for r in rows if r["kind"] == k and r["version"] in ver and int(r["level"]) == level])
+print("If only tracks with `loud` of 20 or more are kept, of the whales at a true 20 dB there are left: fast " + f"{strict('fast', ('all',), 20):.0%}, the same half as fast {strict('fast', ('half', 'other half'), 20):.0%}, slow by nature {strict('slow', ('all',), 20):.0%}")
+kept = [int(r["level"]) for r in found if float(r["loud"]) >= 20]
+print(f"   such tracks: {len(kept)}, of them {sum(x < 18 for x in kept)} from a true level under 18 dB, the lowest {min(kept)}")
+usual = lambda k, ver: np.median([float(r["true_interval"]) for r in found if r["kind"] == k and r["version"] in ver and r["true_interval"]])
+print(f"True time between clicks where found, middle one: fast {usual('fast', ('all',)):.2f} s, the same half as fast {usual('fast', ('half', 'other half')):.2f}, slow by nature {usual('slow', ('all',)):.2f}")

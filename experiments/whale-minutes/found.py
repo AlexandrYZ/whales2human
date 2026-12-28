@@ -1,7 +1,7 @@
 """How loud must a whale be so that listen.py finds it, and is a slow one lost sooner than a fast one? The rules are in found-plan.md
 
     python3 found.py choose FILES.json CHOSEN.json       the whales and a quiet recording for each, by the tables and by lot. FILES.json as for listen.py
-    python3 found.py fetch CHOSEN.json SOUND             gets them, 9 GB, and checks them against the MD5 of the archive
+    python3 found.py fetch CHOSEN.json SOUND             gets them, 5 GB, and checks them against the MD5 of the archive
     python3 found.py run CHOSEN.json SOUND found.csv PROCESSES
     python3 found.py say found.csv                       the answer, found.txt
 
