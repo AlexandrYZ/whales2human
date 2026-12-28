@@ -7,7 +7,8 @@ from scipy.signal import filtfilt
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from check_front import long_set,signal,NUM,DEN
+from check_front import long_set
+from check_calibration import signal,NUM,DEN
 from transfer_data import VIEW,available
 from transfer import EXCLUDED,GROUPS
 
