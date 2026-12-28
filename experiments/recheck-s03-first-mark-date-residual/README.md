@@ -2,7 +2,7 @@
 
 T-769 follow-up · @SeiOkami with Codex · 2026-12-26 · Local exploratory result
 
-On 649 annotated codas across 21 previously studied Galápagos dates, adjusting timing-class estimates with ten codas from the same date increased mean Brier loss from **0.24436 to 0.25271**. The 95% date-resampling interval for the gain was **[−0.02140, +0.00722]**. It includes the predeclared +0.005 meaningful gain. The frozen decision is **inconclusive**.
+On 649 annotated codas across 21 previously studied Galápagos dates, adding the full mean residual from ten codas on the same date increased mean Brier loss from **0.24436 to 0.25271**. The 95% date-resampling interval for the gain was **[−0.02140, +0.00722]**. It includes the predeclared +0.005 meaningful gain. The frozen decision is **inconclusive**. A [post hoc check](#post-hoc-shrinkage-of-the-date-correction) with partial corrections gave a small positive gain with an interval spanning zero.
 
 ## What was compared
 
@@ -11,8 +11,8 @@ The [frozen plan](plan.md) follows [#769](https://github.com/DenisSergeevitch/wh
 | Comparison | Target codas | Dates | Mean Brier loss |
 | --- | ---: | ---: | ---: |
 | Timing class alone | 649 | 21 | 0.244361 |
-| Add correction from ten codas the same date | 649 | 21 | 0.252712 |
-| Add correction from ten codas a different date | 649 | 21 | 0.276574 |
+| Add full correction from ten codas the same date | 649 | 21 | 0.252712 |
+| Add full correction from ten codas a different date | 649 | 21 | 0.276574 |
 | Broader panel with pooled rate from other dates | 685 | 23 | 0.237768 |
 | Broader panel with timing class from other dates | 685 | 23 | 0.239986 |
 
@@ -21,6 +21,16 @@ The same-date correction improved on timing alone on 5 of 21 dates and on the fo
 One of 999 within-timing-class permutations equalled or exceeded the observed gain (one-sided tail 0.002 including the observed allocation). This tail compares the correction with the same procedure after removing the assignment of marks to dates within each class. The uncorrected timing model had lower observed loss. The gain interval and date-omission conditions for a meaningful improvement failed, while the interval's upper endpoint exceeded +0.005. The permutation comparison therefore leaves the registered verdict inconclusive.
 
 On the broader panel, the timing class gave a gain of −0.00222 over a pooled rate, with date-resampling interval [−0.00796, +0.00372] and date-omission range [−0.00341, −0.00123]. Timing helped on 11 of 23 dates. Fifteen codas used the pooled fallback because their timing class lacked support outside the date.
+
+## Post hoc shrinkage of the date correction
+
+A mean residual from ten donors is noisy. We replayed the same 420 ordered pairs, donors and 8,838 scored appearances, multiplying the mean donor residual by a fraction before adding it to the timing estimate and clipping the probability to [0, 1]. [Review by @crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3963#issuecomment-8122405080)
+
+For each evaluation date, we fit the fraction separately for same-date and foreign-date donors. We minimized equal-date mean Brier loss on comparisons between the other 20 dates, using candidates from 0 to 1 in increments of 0.05 and taking the smaller fraction in a tie. We excluded the evaluation date from both donor roles and from the training data used to compute timing rates for those comparisons. This additional exclusion can reduce class support, so tuning uses the pooled Laplace estimate when fewer than ten training codas remain in a class. We apply the chosen fractions to the original timing probabilities and donor residuals for the evaluation date. Within a date, pairs have equal weight and each target has equal weight within its pair.
+
+The same-date fractions ranged from 0.30 to 0.45. Timing-only Brier was 0.244361, and the partial same-date correction brought it to 0.239246, a gain of **+0.005115**. Ten of 21 dates improved. The 95% fixed-score date-resampling interval was **[−0.001757, +0.012958]** and includes both zero and the predeclared useful gain of +0.005. Foreign-date fractions were 0 or 0.05 and the foreign-date gain was −0.000116. The review reported a similar positive same-date gain. The fractions and scores here use the explicit exclusion from timing-rate training as well as donor and scoring roles.
+
+In 499 permutations of first marks within timing classes, none reached the observed same-date gain. Each permutation recomputed timing rates, donor residuals and the fractions. The conditional tail including the observed allocation was 0.002. The correction and this check were chosen after seeing the original score. The interval, overlap between pairs and reuse of dates limit the evidence for a practically useful gain on fresh data. Caller composition, recording conditions and annotation remain unresolved.
 
 ## Coverage and scope
 
@@ -38,3 +48,9 @@ python -I -X utf8 experiments/recheck-s03-first-mark-date-residual/check.py /pat
 ```
 
 To reproduce the private miss lists from the case file, select primary target rows where the same-date forecast has squared error at least as large as the timing-only or foreign-date forecast, respectively. For the broader comparison, select rows where timing-class error is at least as large as pooled error. Pair scoring yields 3,990 such appearances against timing alone and 4,024 against the foreign-date correction. Broader timing-class scoring yields 308 such codas, including the 15 pooled fallbacks.
+
+The post hoc script requires NumPy and uses the same pinned CSV.
+
+```sh
+python -B -X utf8 experiments/recheck-s03-first-mark-date-residual/review_shrinkage.py /path/to/S03.csv
+```
