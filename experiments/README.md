@@ -180,6 +180,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms/README.md) · [Plan](photo-forms/plan.md) · [Output](photo-forms/result.txt). After excluding two empty groups the dominant-form removal kept 28/38 and 33/39 nearest neighbors versus 84.75% and 75.73% in frequency-matched controls.
 
 
+[T02 · Can the seabed explain three arrivals in 45 ms?](../theories/current/phantom-bottom.md#replay-and-limits) · [Plan](phantom-bottom/plan.md). Rebuild 18 gaps and the local depth bounds. All three pairs fail the horizontal test at 0.25 ms per pick. None fails the common point test without a range cap.
+
 [T02 · Can two moving paths carry all 17 arrivals?](../theories/current/array-phantoms.md#replay-and-limits) · [Plan](array-phantoms/plan.md). Two intervals in one mixed-species minute challenge two moving paths. The stronger case disappears at 4–15 kHz.
 
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound/README.md) · [Plan](curvature-bound/plan.md) · [Output](curvature-bound/result.txt). At eight baseline lengths the largest of four hypothetical corrections is below 17.377 m versus a 27.910 m residual even after timing freedom.
@@ -2006,6 +2008,8 @@ count and accuracy gain, expressed as a fraction.
 ## T-3427 · Three-dimensional AR40 check close to AMAR705
 
 [Reproduction and credits](ble-close-approach/README.md) · [Plan](ble-close-approach/plan.md). Over 59 blocks the 3D median error was 1.69° for the anchored projection and 4.99° for the ship shift. The 3° margin held at 7 s but failed at 17 s.
+
+**T-4207 · Pulse spacing in 17 Blake minutes** · @eugeneasib with OpenAI Codex · [#4207](https://github.com/DenisSergeevitch/whales2human/pull/4207) · On channel 1, 5/34 links cleared quality and 3 agreed. None of 17 minutes supported a full comparison. Channel 2 gave zero agreements among four usable original links. [Report and replay](ble-pulse-spacing/README.md) · [Plan](ble-pulse-spacing/plan.md) · [Output](ble-pulse-spacing/result.txt).
 
 ## T-3298 · Do the two November exceptions survive a search for alternative arrivals?
 
@@ -5736,6 +5740,12 @@ python3 -I experiments/stale-delay/run.py "$S07"
 python3 -I experiments/stale-delay/check.py "$S07"
 ```
 
+## T02 · Rhythm retention
+
+[#4221](https://github.com/DenisSergeevitch/whales2human/pull/4221) · @Nafarion with OpenAI Codex · [Plan](rhythm-retention/plan.md) · [Results](../theories/current/rhythm-retention.md) · [Code and independent check](rhythm-retention/retention.mjs). Through two more codas, 77.51% vs 76.50% after preserving local counts.
+
+    node experiments/rhythm-retention/retention.mjs DATA > scores.json
+
 ## T02 · Pace stability
 
 [Plan](pace-stability/plan.md) · [Replay and report](../theories/current/pace-stability.md#replay). Expect 22 triple partitions, 277 matched time comparisons and 1,735 ID predictions.
@@ -7768,7 +7778,7 @@ The optional [affected-studies lookup](../tools/affected.md) lists the studies t
 
 The optional [cutoff check](../tools/cutoff-check.md) shows whether a forecast counts the event it predicts.
 
-The optional [guide-number lookup](../tools/guide-numbers.md) looks up each number of a question guide on the pages linked beside it. Its [output for the five guides](guide-numbers/output.txt) is saved.
+The optional [guide-number lookup](../tools/guide-numbers.md) looks up each number of a question guide on the pages linked beside it. Its [output for the five guides](guide-numbers/output.txt) is saved. So is its [output with the list of numbers read by hand](guide-numbers/accepted.txt) for eleven guides at `b4fde0c609`, from `python3 -I tools/check_guide_numbers.py --accepted --all`. The [second reading of 40 of its 102 numbers](guide-numbers/second-reading.csv) is saved with both readers' kinds. `python3 -I experiments/guide-numbers/second_reading.py` repeats the draw and the count.
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
 
@@ -24285,6 +24295,7 @@ python3 -I "$N/frame.py" "$D/S06"              # frame.txt: the repair and its c
 python3 -I "$N/heading.py" "$D/S06" CODAS.csv  # heading.txt: the new heading against companions
 python3 -I "$N/mix.py" "$D/S06"                # mix.txt: the new angles beside the published roll
 python3 -I "$N/gaps.py" "$D/S06"               # gaps.txt: the pieces between two stays of the tag
+python3 -I "$N/chance.py"                      # chance.txt: how many gaps would pass with the tag in any place, or slipped by some degrees
 ```
 
 The programs also write [dives.csv](nose-axis/dives.csv), [corners.csv](nose-axis/corners.csv), [slides.csv](nose-axis/slides.csv), [nose.csv](nose-axis/nose.csv), [stays.csv](nose-axis/stays.csv) and [gaps.csv](nose-axis/gaps.csv) next to themselves. With `CODAS.csv` as a second argument `gaps.py` also counts the codas in each gap, 1,131 of 3,888. `nose.csv` has one row for each dive: where the nose is in the tag's own frame, and the least, middle and largest angle between it and the published one. The [plan](nose-axis/plan.md) has all rules.
@@ -57517,6 +57528,37 @@ the last block of `measure_types.py` puts the codas of the real files in random
 order only inside each half of a file. Expect 96.0, 54.6 and 99.2% for the
 repaired shuffle. The lines before it did not change.
 
+## Onset bench
+
+[T-4217](../tools/onset-bench.md) · [Plan](onset-bench/plan.md), public in `a6ab8b18b0` before any run on moved bouts. Standard library only, tested with Python 3.13. It reads the tables of [Slow clicks and hunting whales](#slow-clicks-and-hunting-whales) in `slow-listeners/`, checks their SHA-256 and stops on any other file. From the repository root:
+
+~~~sh
+python3 -I tools/onset_bench.py | diff experiments/onset-bench/output.txt -     # 4 minutes on eight cores, --jobs N for fewer
+python3 -I tools/onset_bench.py --published                                    # the counts of the pages on the tables as they are
+python3 -I tools/onset_bench.py --quick                                        # a tenth of the studies
+python3 -I tools/test_onset_bench.py                                           # 24 tests
+~~~
+
+No output of `diff` means that every cell came out again. Seeds are fixed and the result does not depend on the number of processes. [The first run](onset-bench/output-first.txt) is kept as it came out, before the lines marked "Added after the first run" were printed. No manual steps.
+
+The second program was written from the plan and the tables alone by a second agent of the same model (Claude Code, Fable 5.2). No person recounted. It has its own seeds, so expect [its output](onset-bench/recount.txt), in the order of the commands below, and not that of the first. Since 28 December it checks the SHA-256 of the tables too, and `--plan-seeds` gives it the seeds of the first program. It writes `out-*.json` beside itself, which are not kept. All seven runs take about a minute on twelve cores (`RECOUNT_PROCS` sets their number).
+
+~~~sh
+python3 -I experiments/onset-bench/recount.py asis
+python3 -I experiments/onset-bench/recount.py null test redrawn 2000
+python3 -I experiments/onset-bench/recount.py null test fixed 2000
+python3 -I experiments/onset-bench/recount.py null dev redrawn 2000
+python3 -I experiments/onset-bench/recount.py null dev fixed 2000
+python3 -I experiments/onset-bench/recount.py plant test silence 500 out-test-redrawn-null-2000.json
+python3 -I experiments/onset-bench/recount.py plant test exchange 500 out-test-redrawn-null-2000.json
+~~~
+
+Every other run that the page cites is in one script, written on 28 December after review. Expect [its output](onset-bench/extra.txt). Each part can be run alone by its name: `band`, `rounded`, `gate`, `shared`, `pairs`, `seeds`, `apart`, `larger`.
+
+~~~sh
+python3 -I experiments/onset-bench/extra.py | diff experiments/onset-bench/extra.txt -     # 10 minutes on eighteen cores
+~~~
+
 ## Which clicks could have arrived?
 
 [T02 · Timing at a potential listener](../theories/failed/arrival-time.md) · [Plan](arrival-time-plan.md) · [Fixed geometry](arrival-time-fixed.md) · [Sharp boundary](arrival-time-boundary.md)
@@ -62817,6 +62859,7 @@ python3 -I $B/reach.py BUZZ_pres $B/commands.csv          # 305 programs reach t
 python3 -I $B/reach.py clall $B/commands.csv              # 547 programs reach the click archive, each has its row
 python3 -I $B/whole.py "$D"                                # T-2061 without the 13 short lists: p .075, .82 and .36
 python3 -I $B/rest.py "$D/clall.txt" "$D/S101B.zip" "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd" "$D/repaired"   # 4,666 minutes on no page, 1,371 with no confirmed list either
+python3 -I $B/minutes.py "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd"   # in 12 of 16 pairs the minutes of the two tags begin 3 to 43 s apart (minutes.txt)
 ```
 
 `repaired/filled` has a 1 in the 257 minutes, `repaired/dropped` takes the dives that lost five marks or more out of the baseline. No mark in `repaired/third` comes from a plot: sw19_255b is filled from its click list, and the dives of sw19_244a that lost their marks by the plots are left out. Give them to a published program under the name `Supplementary_data.Rdata`, or use [tools/rerun.py](../tools/rerun.md). Programs that check the SHA-256 of the table must be told the new one.
@@ -64094,16 +64137,18 @@ python -IB experiments/recheck-echo-speed/tighten_check.py
 
 ## T-2805 Chance summary
 
-[T-2805](../theories/current/chance-summary.md) · [Plan](chance-summary/plan.md) · [Table of the 269 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt). Python 3.11 or later, no packages, no input outside this repository
+[T-2805](../theories/current/chance-summary.md) · [Plan, with the note on the update](chance-summary/plan.md) · [Table of the 393 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt) · [Second reading of the update](chance-summary/attack-3.md). Python 3.11 or later, no packages, no input outside this repository
 
 ```sh
 python3 -I experiments/chance-summary/select.py
-python3 -I experiments/chance-summary/count.py
+python3 -I experiments/chance-summary/count.py | diff - experiments/chance-summary/count.txt
 ```
 
-Expect 269 pages listed, 261 by the opening and 8 by a link, at `a483215b1`. That is the first commit with the script, and it has the pages of `b580d8eb2`. Pages merged or edited later change the list. At `3a12df23e`, after the merge of `main` at `8e2e750d5`, it has 273, 263 by the opening and 10 by a link: five pages were added, and `theories/failed/memory-or-dive.md` left it when a correction rewrote its opening. Then 52 yes, 162 partly, 55 no, 60 pages of the table linked on the guide and five linked pages outside it, one of them the page of the lookup tool.
+**First reading, 25 December 2026.** Expect 269 pages listed, 261 by the opening and 8 by a link, at `a483215b1`. That is the first commit with the script, and it has the pages of `b580d8eb2`. Pages merged or edited later change the list. At `3a12df23e`, after the merge of `main` at `8e2e750d5`, it has 273, 263 by the opening and 10 by a link: five pages were added, and `theories/failed/memory-or-dive.md` left it when a correction rewrote its opening. The marks of that reading are 52 yes, 162 partly and 55 no. When it was merged, 60 pages of the table were linked on the guide and five linked pages were outside it, one of them the page of the lookup tool.
 
-In the table `scope` and `kinds` are the judgement of five agents, one per page. The lookup is `python3 -I tools/check_guide_numbers.py theories/current/chance-summary.md --all --chance`, with [the tool](../tools/guide-numbers.md) of [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796). The two attack reports are kept as written; their line numbers are those of the first draft.
+**Update, 27 December 2026.** After the merge of `main` at `b33d2fa30` the rule lists 390 pages, 367 by the opening and 23 by a link. It lists the same 390 at `5b9dbeb7d`, the last commit merged before the pull request, and at `191248e73`, merged during its review. The table has 393 rows. The 269 of the first reading stand as they were, with `listed_by` as on 25 December. The 124 new ones were each read in full by one reader: 123 by readers 6 to 8 at `b1c0f9690`, where the rule listed 389, and `theories/failed/pulse-turn.md`, which came with the merge of `b33d2fa30`, by the writing agent as reader 9. Their marks are 32 yes, 67 partly and 25 no, which gives 84, 229 and 80 together. Three pages of the first reading are no longer listed, since a correction rewrote their opening: `theories/current/companion-stop.md`, `theories/current/joint-switch.md` and `theories/failed/memory-or-dive.md`. They stay in the table. `count.py` now runs the rule itself and prints what is listed and not in the table, and the reverse. 72 pages of the table are linked on the guide and fifteen linked pages are outside it, one of them the page of the lookup tool. At `35de5484a`, merged on 28 December after the maintainer's review, the rule lists 407 pages, 384 by the opening and 23 by a link. At `2b0d7aba3`, merged the same day, it lists 411, 388 by the opening and 23 by a link. The 21 that are not in the table were not read or marked, and `count.txt` names them. The `diff` above prints nothing on this branch after that second merge. Pages merged or edited later change the list again, and with it the lines of `count.py` on what the rule lists now and what the guide links.
+
+In the table `scope` and `kinds` are the judgement of agents, one per page. Readers 1 to 5 marked from the first 40 lines and were to read the pages marked yes or partly in full. Readers 6 to 9 read every page in full before marking it. The lookup is `python3 -I tools/check_guide_numbers.py theories/current/chance-summary.md --all --chance`, with [the tool](../tools/guide-numbers.md) of [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796). The attack reports are kept as written. The line numbers of the first two are those of the first draft, and those of the third are those of the draft of the update before its corrections.
 
 ## T-3587 Tests that still say yes when the partner's calls are moved
 
