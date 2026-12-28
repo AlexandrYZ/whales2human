@@ -125,3 +125,20 @@ one. These are bounds on the ordering score, never on caller identity.
 Report one deletion at a time from the corresponding denominator.
 For an independent lag check minimize squared distance of unit vectors
 with zeros on both sides and count the same orderings independently.
+
+### After the first score, 28 December
+
+[First output](first.txt) gives 8/10 vs 3/10, zero swapped passes,
+15/18 false splits on partial reflections. A further rival follows
+from the [ordering of crops](../../theories/current/caller-audio.md)
+by local role within a recording. A clip with lower number may tend
+to have a particular direction in many pairs. Within each band keep
+the nine readable pairs in the frozen hash order, including vetoes
+and uncertain delays. Rotate whole ending pairs by 1 through 8 slots,
+lower clip number to lower, retaining original opening and ending cuts
+and vetoes. No new peak picking, timing tests or proximity exclusions
+on the synthetic combinations. Report clean passes and clean reversals
+per rotation and exact mean by counting all 72 off-diagonal combinations
+in a second order. If even one wrong rotation ties or beats the real
+count, withhold any interpretation as specific to these pairs. These
+are deliberate mismatches on a spent date, not exchangeable trials.
