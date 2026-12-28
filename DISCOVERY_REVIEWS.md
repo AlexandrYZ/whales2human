@@ -41,6 +41,8 @@
 
 2026-12-28 · @weals-theater · [#4407](https://github.com/DenisSergeevitch/whales2human/pull/4407) · [T-4407](experiments/hidden-callers/README.md) · No discovery changed. Different individual assignments fit the same reused roles. The identity and gap calculations give measurement limits without establishing actual speakers, listener behavior or independent replication.
 
+2026-12-28 · @weals-theater · [#4411](https://github.com/DenisSergeevitch/whales2human/pull/4411) · [T-4411](experiments/relay-clocks/README.md) · No discovery changed. The proposed conjunction failed on reused marks. Source-count exclusions depend on assignment and timing assumptions, with no identified recipient or behavioral result.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-28 · @weals-theater · [#4396](https://github.com/DenisSergeevitch/whales2human/pull/4396) · [T-4396](experiments/listener-belt/README.md) · No discovery changed. Reproduced #4290 and bounded the expected width of an interval under dependence within one date. The result requires artificial identifiable signs and independent dates.
@@ -7508,6 +7510,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 - @ivanbaluta - [#4268](https://github.com/DenisSergeevitch/whales2human/pull/4268) - Added a [direct rhythm comparison](discoveries/matched-search-rhythm.md) to the [T-2648](discoveries/click-imprint.md) row. The preference survived holding the pace fixed in thirds on the same nine dates. Both sensors share a mount and neither verifies the caller. The [independent replay](https://github.com/DenisSergeevitch/whales2human/pull/4268#issuecomment-8135272205) matched the main scores. [Checks after scoring](discoveries/matched-search-rhythm.md#checks-prompted-by-review) leave discrimination below half a sample unresolved. No new encounters or progress check.
 
 2026-12-28 · @ormeilu · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288) · No discovery changed. [T01 departure calibration](theories/failed/departure-calibration.md) audits a score on the two known dives from #172. Tempo lost to prior motion. No listener or progress check passed.
+2026-12-28 · @sergey-nechaev · [#4413](https://github.com/DenisSergeevitch/whales2human/pull/4413) · No discovery changed. [After a call, who goes down?](theories/failed/who-goes-down.md) Counted once on tags off Dominica, by a plan public before. No difference shown, for the caller (+.085, chance .089) and for another whale (−.027). A call that sends every second whale down is unlikely for another whale and not excluded for the caller. From the points of the dive at which calls come, whales go down soon without any call as well. Exploratory, and too few days for a call that sends down every fourth whale.
 
 2026-12-24 · [#2606](https://github.com/DenisSergeevitch/whales2human/pull/2606) · No discovery changed. [T-2606 · Repeat versus single](theories/current/repeat-pace.md) failed both positive clock shifts on reused tag lists with unverified arrivals.
 2026-12-27 · @khakhulin · [#3849](https://github.com/DenisSergeevitch/whales2human/pull/3849) · No discovery changed. [T-3849](theories/failed/clicks-and-rise.md) finds rises with continuing click marks on reused dives. The speedup warning fails against the target tag’s own history and does not establish a response. The progress bar stays unchanged.
@@ -7590,6 +7593,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-28 · @ormeilu · [#4377](https://github.com/DenisSergeevitch/whales2human/pull/4377) · No discovery changed. The [T-2748 ship audit](experiments/passage-onsets/README.md) found no simultaneous selected passage for the three pairs. This limits a proposed control and supplies no new listener outcome.
+2026-12-28 · @levdikpavel · [#4415](https://github.com/DenisSergeevitch/whales2human/pull/4415) · No discovery changed. [Competing neighbours](theories/failed/competing-neighbours.md) found no gain from preferring the nearest track in space on reused recordings. This leaves [simultaneous pace similarity](discoveries/shared-reach.md) and the progress bar unchanged.
 
 2026-12-28 · @a-sido · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · No discovery changed and the progress bar is unchanged. [T-4565](theories/current/beginnings-savannah.md) repeated T-3944's faint-train search at Savannah Deep. The planted check found 116 of 146 trains, one short of 80%, so the share is not counted. [Evidence](experiments/savannah-beginnings/README.md).
 
