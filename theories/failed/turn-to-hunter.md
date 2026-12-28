@@ -1,6 +1,6 @@
 # T-4258 · A sperm whale seems to close in on prey: no large, prompt turn of its neighbours towards it in 808 cases
 
-**Female sperm whales off the Galápagos Islands and Chile eat about four times as well in groups of four or five social units as in one, and less well in the largest groups. Whitehead and others find it most plausible that whales learn from the others of the group where prey is ([2026](https://doi.org/10.1098/rsbl.2026.0129)). They may hear it, and the simplest use of such news is to go there. Off the south-eastern USA we asked 808 times whether one whale moves towards another that has just made a quick run of clicks, like the buzz of a whale closing in on prey. Neither of our two measures shows a large and prompt turn. Small, late or slow answers stay open, and of whales a few hundred metres apart this says nothing.**
+**Female sperm whales off the Galápagos Islands and Chile eat about four times as well in groups of four or five social units as in one, judged by how often they defecate, and less well in the largest groups. Whitehead and others find it most plausible that whales learn from the others of the group where prey is ([2026](https://doi.org/10.1098/rsbl.2026.0129)). They may hear it, and the simplest use of such news is to go there. Off the south-eastern USA we asked 808 times whether one whale moves towards another that has just made a quick run of clicks, like the buzz of a whale closing in on prey. Neither of our two measures shows a large and prompt turn. Small, late or slow answers stay open, and of whales a few hundred metres apart this says nothing.**
 
 | | As if so many neighbours had turned straight to it |
 | --- | ---: |
@@ -36,14 +36,14 @@ Two recorders stood in 868 m of water at Blake Escarpment. 94% of the cases are 
 
 1. **A quick run with a neighbour.** The run comes from the side of whale A. B is another whale, 15 to 120 degrees beside it as seen from the recorder, that clicks often enough before and after. 387 runs and 808 cases of a neighbour, on 48 days of a recorder and 43 dates
 2. **The way of B** is how fast its side changes, from 95 to 5 s before the run begins and from 5 to 95 s after it, plus is towards A. It is held against minutes in which no whale makes such a run and A clicks on
-3. **A full turn** is worked out for every calm minute: B turns after 10 s and swims straight to A at 1.4 m/s. That is 1.66 degrees a minute (the plan had 1.63), and the table above gives shares of it. A turn straight to the recorder or away from it cannot be seen, and the planted turns lack it as well
+3. **A full turn** is worked out for every calm minute: B turns after 10 s and swims straight to A at 1.4 m/s. That is 1.66 degrees a minute (the plan had 1.63), and the table above gives shares of it. Distances are taken as on a map, without depth, and where one is not known, in 1,912 of the 4,782 calm cases, it is drawn from the others at that recorder. A turn straight to the recorder or away from it cannot be seen, and the planted turns lack it as well
 4. **The range** comes from draws of whole days, made 1.28 times wider, because few days hold most cases
 
 ## What it does not say
 
-- **That they do not listen, or that Whitehead is wrong.** The paper speaks of 100 to 1,000 m. Our pairs are 1.9 km apart in the middle, where both distances are known (491 cases). Only 82 are within 1,000 m, and they decide nothing: 5% (−33 to 44) and −7% (−33 to 22). Risso's dolphins did go there: they changed their course towards the feeding sounds of others from a loudspeaker in six of seven trials ([Barluet de Beauchesne and others 2021](https://doi.org/10.1007/s10071-021-01535-y))
+- **That they do not listen, or that Whitehead is wrong.** The paper speaks of 100 to 1,000 m. Our pairs are 1.9 km apart on the map in the middle, where both distances are known (491 cases). Only 82 are within 1,000 m on the map, and they decide nothing: 5% (−33 to 44) and −7% (−33 to 22). Risso's dolphins did go there: they changed their course towards the feeding sounds of others from a loudspeaker in six of seven trials ([Barluet de Beauchesne and others 2021](https://doi.org/10.1007/s10071-021-01535-y))
 - **That nobody answers.** As many may turn away as towards it. B may stay longer, dive as deep as A or begin to hunt
-- **How many whales there are.** The same ones may be there on many days, and 88 of the 808 cases are the echo or a second track of a whale that is counted already. With each once the answer is the same
+- **How many whales there are.** The same ones may be there on many days. And one run can be heard from two sides, by its echo, and one neighbour can stand on two tracks (`same_sound` and `same_whale_as` in [these](https://github.com/lemonleks/whales2human/blob/e9fdcf5cbf/experiments/closing-in/buzzes.csv) [lists](https://github.com/lemonleks/whales2human/blob/e9fdcf5cbf/experiments/closing-in/tracks.csv)): the 808 cases are 717 pairs of a sound and a neighbour. With one vote for each pair it is −5% (−36 to 14) and −14% (−40 to 3), the same answer
 
 **Next**
 
