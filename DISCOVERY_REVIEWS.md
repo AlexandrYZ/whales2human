@@ -6952,6 +6952,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @hey-dmitri with OpenAI Codex · [#3818](https://github.com/DenisSergeevitch/whales2human/pull/3818) · No discovery changed. [T-3818 · Four paired foraging forecasts](theories/failed/paired-foraging-four.md): all four rules failed the prespecified two-date criterion, and the pause lead failed the authors' detector screen. Two already used encounters, no verified sound arrivals. No progress check changed.
 
+2026-12-27 · @SeiOkami with Codex · [#3951](https://github.com/DenisSergeevitch/whales2human/pull/3951) · No discovery changed and the progress bar is unchanged. [Visual label continuity](theories/current/s130-visual-label-continuity.md) has seven forward/held disagreements in one scene, below the support rule. The broader calibration measures recovery of released names.
+
 2026-12-27 · @eugeneasib · [#3931](https://github.com/DenisSergeevitch/whales2human/pull/3931) · No discovery changed. T-3931 · [Survey and bottom contacts](theories/current/maps-contacts.md) · The one spring joint match at 60 minutes and 20 km was exceeded on two shifted dates. Vessel clock convention, sampling effort and individual identities remain uncertain. No progress check changed.
 
 2026-12-27, @antonakulov with OpenAI Codex, [#3602](https://github.com/DenisSergeevitch/whales2human/pull/3602). No discovery changed and the progress bar is unchanged. [T-3602, Watkins paired-shift audit](experiments/watkins-paired-shift-audit/results.md) found more false tracks under a paired control on the same recordings as #3125. It does not establish animal identity or a listener response.
@@ -7078,7 +7080,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu with Codex · [#3734](https://github.com/DenisSergeevitch/whales2human/pull/3734) · No discovery changed. The [T-429 clock check](experiments/flank-clock/README.md) could not anchor a delay on one reused day. The reversal at −300 ms disappears with fresh matches.
 2026-12-27 · @ormeilu · [#3759](https://github.com/DenisSergeevitch/whales2human/pull/3759) · No discovery changed. [T-293 · Within-coda spectral direction](theories/failed/tilt-transfer.md) disagreed across tags in 13/39 reused calls. No verified listener or progress change.
-
 
 2026-12-27 · @ormeilu · [#3766](https://github.com/DenisSergeevitch/whales2human/pull/3766) · No discovery changed. [Choosing one direction](theories/failed/pace-memory.md) missed the 1% target on reused Hawaiian tracks. The moving array cannot establish a listener or revise the [fixed-site result](discoveries/shared-hour.md).
 2026-12-27 · @ormeilu · [#3767](https://github.com/DenisSergeevitch/whales2human/pull/3767) · No discovery changed. [T-2251](experiments/posture-once/README.md) reproduced the forecast gain on reused dates, but two of 18 largest disjoint sets favored movement before the sound. No Listener check changed.

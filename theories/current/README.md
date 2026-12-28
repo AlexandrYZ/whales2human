@@ -361,6 +361,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 The [click-to-click check](../../experiments/recheck-mauritius-displacement/README.md) failed its criterion on the released display axes. The relative scores for matching and preceding movements changed under the parent bearing convention. The full criterion also failed in the post hoc checks.
 
+[T-2856 · Visual label continuity](s130-visual-label-continuity.md) found too few forward/held disagreements to resolve the motion question on the reused encounter.
+
 [T-1984 · Broken click matches](paired-dive.md) needs comparable movement histories and verified arrivals on new dives.
 
 [T-3110 · Can we recover every emitter in a crowded mixture?](multi-split.md)
