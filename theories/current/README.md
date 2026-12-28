@@ -210,6 +210,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation.md). Measure clock and directional errors on one continuous track before choosing between lengths.
 
+[T-4409 · Forecasts with tied Pacific stamps](clock-order.md) More same-type neighbors than session chance can coexist with a failed recency forecast. Exact bounds cover all nondecreasing weights on four completed stamps.
+
 [T-3910 · PmBoat recording overlap](pmboat-overlap.md) · The public Dryad listing has no event index. Nineteen of 25 training rows have calendar candidates, unchanged by a one-day buffer. Hatteras and one Norfolk match differ in location by 33.66 and 11.81 km. Use an authorized version-linked event manifest with original recorder, disk, channel, times and clock corrections before assigning independent review groups. @eugeneasib · [#3910](https://github.com/DenisSergeevitch/whales2human/pull/3910) Review update. After @crimeacs’s review we separated deployment calendars (3,335/3,382 matching days) from individual files (28/803). Neither identifies reused events.
 
 [T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history.md). Bound the same forecast under coherent alternative role maps.
@@ -363,8 +365,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
-
-[T-4409 · Forecasts with tied Pacific stamps](clock-order.md) More same-type neighbors than session chance can coexist with a failed recency forecast. Exact bounds cover all nondecreasing weights on four completed stamps.
 
 | Track | What a new contributor could bring |
 | --- | --- |
