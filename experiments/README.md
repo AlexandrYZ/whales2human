@@ -7563,6 +7563,7 @@ The optional [encounter register](../tools/encounter-register.md) checks known o
 Programs that open S06 files can get them without their known errors from [s06.py](../tools/s06.md), also unchanged old ones.
 Questions about hunting whales at the 32 sea-floor recorders of ADEON and AEON need no sound: [who clicked when](../tools/whale-minutes.md) has the whales minute by minute.
 The optional [null bench](../tools/null-bench.md) measures how often a chance comparison finds something when nothing is there.
+**If your test asks what one whale off Dominica does after another one's coda** and reads S19A or S01, [own.py](no-answer/own.py) runs it on 20 tables in which the calls of the others have been moved and counts how often it still says yes.
 
 The optional [affected-studies lookup](../tools/affected.md) lists the studies that a dataset error may have touched.
 
@@ -63186,6 +63187,19 @@ python3 -I $E/after_score.py
 
 Expect `all checks: PASS` and `nothing planted: CONFIRMED 0, REFUTED 20, INCONCLUSIVE 0` in the design run, `+3.500 m (95% -1.030 to +7.336)` and `Verdict by the frozen rule: REFUTED` in the score, and `167 of 167 numbers agree with results.json` with `PASS` from the second count. Fixed seeds, so all outputs repeat. The design run takes about two minutes, the others under half a minute each. In `results.json` the readings without a vote are the first item of the list `sensitivity`.
 
+### T-3619 · S429C mid-dive `5–20 s` silent-gap depth vs. dive mean click depth
+
+[Result](../theories/failed/s429c-buzz-gap-depth-vs-search-depth.md) · [plan](s429c-buzz-gap-depth-vs-search-depth/plan.md) · [scorer](s429c-buzz-gap-depth-vs-search-depth/score.py) · [independent stdlib check](s429c-buzz-gap-depth-vs-search-depth/check.py). Reuses pinned `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s429c-buzz-gap-depth-vs-search-depth/score.py --self-test
+python3 -I experiments/s429c-buzz-gap-depth-vs-search-depth/score.py --data-dir "$D" --json-out "$D/t3619.json"
+python3 -I experiments/s429c-buzz-gap-depth-vs-search-depth/check.py --data-dir "$D" --score-json "$D/t3619.json"
+python3 -I experiments/s429c-buzz-gap-depth-vs-search-depth/posthoc_buzz_split.py --data-dir "$D"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+11.57 m`, `p = 0.0061`; `G2` `70` days `+9.42 m`, `p = 0.0807`), and `CHECK_PASS max_diff=1.735e-18`.
+
 ### T-3529 · S299R buzz vs. preceding RC vertical-speed and pitch shift
 
 [Result](../theories/current/s299r-buzz-vertical-speed-asymmetry.md) · [plan](s299r-buzz-vertical-speed-asymmetry/plan.md) · [scorer](s299r-buzz-vertical-speed-asymmetry/score.py) · [independent stdlib check](s299r-buzz-vertical-speed-asymmetry/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
@@ -63572,6 +63586,67 @@ python3 -I experiments/chance-summary/count.py
 Expect 269 pages listed, 261 by the opening and 8 by a link, at `a483215b1`. That is the first commit with the script, and it has the pages of `b580d8eb2`. Pages merged or edited later change the list. At `3a12df23e`, after the merge of `main` at `8e2e750d5`, it has 273, 263 by the opening and 10 by a link: five pages were added, and `theories/failed/memory-or-dive.md` left it when a correction rewrote its opening. Then 52 yes, 162 partly, 55 no, 60 pages of the table linked on the guide and five linked pages outside it, one of them the page of the lookup tool.
 
 In the table `scope` and `kinds` are the judgement of five agents, one per page. The lookup is `python3 -I tools/check_guide_numbers.py theories/current/chance-summary.md --all --chance`, with [the tool](../tools/guide-numbers.md) of [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796). The two attack reports are kept as written; their line numbers are those of the first draft.
+
+## T-3587 Tests that still say yes when the partner's calls are moved
+
+[Result](no-answer/README.md) · [plan](no-answer/plan.md) · [moved tables](../tools/no_answer.py) · [runner](no-answer/again.py) · [which p and ranges count](no-answer/values.py) · [decision](no-answer/sort.py) · [what was read](no-answer/read.csv) · [every value](no-answer/decided.csv) · [windows](no-answer/windows.csv) · [your own program](no-answer/own.py)
+
+**The answer from the counted values** needs no whale data and a few seconds. Python 3.11 or later, and a clone with the history: `read.py check` compares each sentence with its page as it stood at `bd0fae9077`.
+
+```sh
+N=experiments/no-answer
+python3 -I $N/read.py check $N/decided.csv      # each line and each sentence of read.csv
+python3 -I $N/read.py answer $N/decided.csv     # the shares, by both sets of rules
+python3 -I $N/claims.py $N/decided.csv          # on which tables each published yes goes away
+python3 -I $N/windows.py check $N/decided.csv   # the window of each command that says yes too often, against the line of its program
+python3 -I $N/windows.py count $N/decided.csv   # in how many of them no more than a quarter of an answer can be left
+python3 -I $N/test_sort.py                      # nine made-up commands with a known answer
+```
+
+Expect `Each line stands in the output of its command and each sentence on its page` from the first, `So 312 of 468 (283 to 336)` with `turned: 77`, `family: 53` and `all: 51` from the second, `two whales: 125 commands on 68 pages. 63 the moment, 17 the exchange, 15 the family or less, 30 not clear` from the third, `99 rows for 95 commands, 62 programs read, 0 faults` from the fourth, 6 of 77, 30 of 53 and 31 of 51 from the fifth, and nine lines without an error from the last.
+
+**Your own program** on 20 moved tables. D is a folder with S19A in it, and S01 if your program uses it, under any name. Your command comes after the two dashes. This one is [T-1560](../theories/current/agreement-scale.md):
+
+```sh
+python3 experiments/no-answer/own.py "$D" -- python3 -O -I experiments/agreement_scale.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect `yes on 12 of 20` for `moment over other days` and `yes on  4 of 20` for `moment over episode`. `-O` leaves out its assert statements, which refuse a changed table.
+
+**All of it** takes about 98 hours of one core, and up to 900 MB for each of the jobs. macOS only, because [rerun.py](../tools/rerun.py) shuts the programs in with `sandbox-exec`. They need numpy, pandas, scipy, xlrd, openpyxl, scikit-learn, soundfile, rdata, duckdb, matplotlib and pygeomag. ORIGINALS is a folder of yours with the published files that [inputs.csv](no-answer/inputs.csv) names by their SHA-256. What is missing there is listed, and the commands that need it are counted as lacking a file.
+
+```sh
+N=experiments/no-answer; T=ORIGINALS/dswp-2014-2016-retagged-maor-2025.csv; S=ORIGINALS/sperm-whale-dialogues.csv; C=ORIGINALS/DominicaCodas.csv; D=a-new-folder
+python3 tools/no_answer.py $D/tables $T $S $C --world turned --tables 28
+python3 tools/no_answer.py $D/tables $T $S $C --world family --tables 28
+python3 tools/no_answer.py $D/tables $T $S $C --world all --tables 20
+python3 -I $N/again.py inputs ORIGINALS $D/inputs
+python3 -I $N/again.py lay $D/tables $D/inputs $D/laid
+python3 -I $N/again.py run plain $D/work $D/inputs $D/laid --jobs 8
+python3 -I $N/sort.py prints $D/work $D/laid $D/with.txt                          # 775 commands
+python3 -I $N/again.py run screen $D/work $D/inputs $D/laid --jobs 8 --limit 120 --only $D/with.txt
+python3 -I $N/sort.py read $D/work $D/screen.csv
+python3 -I $N/sort.py screen $D/screen.csv $D/flagged.txt $D/yes.txt              # 468 depend, 228 flagged
+python3 -I $N/sort.py states $D/work $D/screen.csv $D/with.txt                    # what became of the 775
+python3 -I $N/sort.py sample $D/screen.csv $D/sample.txt                          # 60 of the rest to read. We drew before 3201 was among them: 978 stands in its place
+sort -nu $D/flagged.txt $D/yes.txt > $D/fresh.txt
+python3 -I $N/again.py run fresh $D/work $D/inputs $D/laid --jobs 8 --limit 120 --only $D/fresh.txt
+python3 -I $N/sort.py read $D/work $D/fresh.csv
+python3 -I $N/sort.py decide $D/fresh.csv $D/decided-fresh.csv > $D/decide.txt
+sed -n 's/^to run in all: //p' $D/decide.txt | tr ' ' '\n' > $D/all.txt
+python3 -I $N/again.py run all $D/work $D/inputs $D/laid --jobs 8 --limit 120 --only $D/all.txt
+python3 -I $N/sort.py read $D/work $D/values.csv
+python3 -I $N/sort.py decide $D/values.csv $D/decided.csv                         # the decided.csv of this folder
+python3 -I $N/asserts.py run $D/work $D/inputs $D/laid $D/asserts.csv             # every condition of the switched-off assert statements
+python3 -I $N/asserts.py tables $D/inputs $D/laid                                 # the form of the moved tables
+python3 -I $N/opens.py $D/work $D/inputs $D/decided.csv $D/opens.csv              # every file that a judged command opens
+python3 -I $N/apart.py $D/work $D/inputs $D/decided.csv $D/opens.csv $D/apart.csv # which values also rest on calls that no table moves
+python3 -I $N/windows.py measure $T $D/tables > $D/left.csv                       # how much of a link between two whales is left
+```
+
+[stopped.csv](no-answer/stopped.csv) cannot be made again. It comes from runs of the runner before its repair, and we have kept only this table of them.
+
+[bench.py](no-answer/bench.py) and [shape.py](no-answer/shape.py) check the tables themselves ([plan](no-answer/plan.md#the-tables)). What was filled in by hand cannot be repeated by a program: the reading of the pages in [read.csv](no-answer/read.csv), which has a line and a sentence for each command, the windows in [windows.csv](no-answer/windows.csv), and the last columns of `asserts.csv`, `opens.csv` and `apart.csv`. One agent did it.
 
 ## Pace on the way up and down
 
