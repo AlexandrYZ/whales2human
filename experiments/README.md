@@ -61049,6 +61049,8 @@ Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDIC
 
 ## Known callers
 
+[T-4332 · One error can create a cue and hide a return](../theories/current/serial-credit.md) · [Plan](serial-credit/plan.md) · [Replay and independent check](serial-credit/README.md) · [Results](serial-credit/results.txt). Python 3.15, standard library and the existing MIT extract of common marmoset calls.
+
 [T-2627](../theories/current/known-callers.md) · [plan](known-callers/plan.md) · [program](known-callers/score.py), [output](known-callers/output.txt), [structure](known-callers/counts.txt), [made-up whales](known-callers/worlds.txt), [with fresh seeds](known-callers/worlds-fresh.txt) · [after the score](known-callers/posthoc.py), [output](known-callers/posthoc.txt) · [second count](known-callers/check.py), [output](known-callers/check.txt) · [recount in review](known-callers/review-check.py) and [planted wrong labels](known-callers/review-planted.py), [output of both](known-callers/review-check.txt) · [after the review](known-callers/after-review.py), [output](known-callers/after-review.txt). Standard library only, run with Python 3.14.3 on macOS. `$D` holds [S19A](../SOURCES.md#s19a-retagged-deployment) and [S01](../SOURCES.md#s01-dominica-dialogues) as for [T-2357](#whales-that-only-answer), and about 27 MB of new files:
 
 ```sh

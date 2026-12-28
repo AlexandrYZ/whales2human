@@ -1,6 +1,6 @@
 # A mistaken caller can both supply the cue and hide the return
 
-28 December 2026 · @ormeilu with OpenAI Codex · exploratory method check · [Plan](../../experiments/serial-credit/plan.md) · [Replay](../../experiments/serial-credit/README.md)
+T-4332 · [#4332](https://github.com/DenisSergeevitch/whales2human/pull/4332) · 28 December 2026 · @ormeilu with OpenAI Codex · exploratory method check · [Plan](../../experiments/serial-credit/plan.md) · [Replay](../../experiments/serial-credit/README.md)
 
 **A test for waiting can accuse B every time even when B never changes a start.** At the same 4% error per mark, independent mistakes produced 167 false decisions in 4,000 simulations. Mistakes that persisted from the end of one call through the next two seconds produced 4,000. Checking the cue alone removed this failure in our model. It did little when A could anticipate the next start.
 
@@ -8,7 +8,7 @@
 
 ## A case where the answer is known
 
-We copied the times of one animal at a time from [Landman and colleagues' marmoset recordings](../../SOURCES.md#s2627c-marmosets-in-one-cage). In each copy all starts belong to B. The only A is an added end marker at the instant a B call ends. It represents an overlapping call ending at the same time. A is twice as likely to appear if B had no other start in the last ten seconds. B's starts stay fixed unless we deliberately delay them.
+We copied the times of one common marmoset at a time from [Landman and colleagues' marmoset recordings](../../SOURCES.md#s2627c-marmosets-in-one-cage). In each copy all starts belong to B. The only A is an added end marker at the instant a B call ends. It represents an overlapping call ending at the same time. A is twice as likely to appear if B had no other start in the last ten seconds. B's starts stay fixed unless we deliberately delay them.
 
 At that instant the test predicts whether B starts again within two seconds. It compares two ends from the same animal and setting, matched on recent calling by B and its mate. If only one end has an apparent A and only one has a return, a missing return on the A side votes for waiting. The reverse votes against. The test calls a delay when a fair coin would give at least as many votes for waiting at most 5% of the time.
 
