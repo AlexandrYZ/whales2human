@@ -34,6 +34,8 @@ paced = likely[likely.uneven.between(0.5, 10, inclusive="left") & (likely.steady
 
 This is a first screen and no proof that a row is a sperm whale. Where `kind` is empty we cannot tell. Keep these days, and see whether your answer stays without them.
 
+**For a forecast at recording start**, the day's `kind` can use this recording and later ones. In 154 cases, hiding either part alone keeps the mark for sperm whales but hiding both removes it even with earlier tracks available. [T-3774](../experiments/day-at-start/README.md) gives the earlier evidence per file and checks both ways of treating uncertain days.
+
 | Folder | One row is | Rows |
 | --- | --- | ---: |
 | `hours` | an hour in which recordings began: how many, and how many of them we listened to | 216,901 |
