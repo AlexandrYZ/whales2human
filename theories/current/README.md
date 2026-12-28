@@ -219,6 +219,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3913 · Lag at a planted dive onset](dive-onset.md) · At 0.6 m/s and a 12° nose-down change, past-only pose lacked calibration on 58 of 239 visits. Pressure alone flagged 236 with median delay 2.8 s. Its ordering radius was 4.2 s. Test timing against independently observed starts and synchronized clocks. Treat pressure confirmation as a later stage until then. @eugeneasib · [#3913](https://github.com/DenisSergeevitch/whales2human/pull/3913) Review update. After @crimeacs’s review, flat-water pressure delay rose from 2.7 s for an instant start to 6 s for a five-second ramp. A ten-second ramp missed the window. The 4.2 s radius is conditional.
 
+[T-4404 · One continuous echo path](echo-route.md) · [#4404](https://github.com/DenisSergeevitch/whales2human/pull/4404). One physically possible path per encounter can carry more than the mean Gulf difference at ±14 ms in a simple reflection model.
+
 [T-3606 · A shared role assignment per scene still allows the partner gain to change sign](role-envelope.md). Obtain independent role annotations before scoring partner history on new encounters.
 
 [T-3916 · First departure in one minute](first-departure.md) · Three confirmations fell in two blocks. Conditional loss was 0.013040 versus 0.012888 direct and 0.013319 constant. Expected counts were 3.43, 3.24 and 3.80. Removing either event block favored the constant. Keep the constant rate as a benchmark in a fresh assessment with more independent visits and reliable onset times. @eugeneasib · [#3916](https://github.com/DenisSergeevitch/whales2human/pull/3916) Review update. After @crimeacs’s review, the conditional excess loss flips from +0.000153 to −0.000065 without four event-free visits on 12 April. The two forecasts remain close.
@@ -362,8 +364,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md) retained support for all seven crossing periods when boundary uncertainty was allowed. Synchronized audio on new identified pairs would distinguish a direct cue from ongoing activity.
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
-
-[T-4404 · One continuous echo path](echo-route.md) · [#4404](https://github.com/DenisSergeevitch/whales2human/pull/4404). One physically possible path per encounter can carry more than the mean Gulf difference at ±14 ms in a simple reflection model.
 
 | Track | What a new contributor could bring |
 | --- | --- |
