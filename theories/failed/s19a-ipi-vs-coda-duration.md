@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-In one-view-per-date `S19A`, does a coda's median valid IPI (`[2.0, 9.0] ms`, excluding `65535` filler) predict its total duration (`Duration`) within each recording date? Across `18` qualifying dates (`3474` items), `P1` is **`0.0637`** (`11/18` positive dates, `p = 0.2646`, 95% CI `[-0.0466, 0.1677]`). Guards: `G1` `0.1084` (`U=18`, `p=0.0512`), `G2` `0.0486` (`U=18`, `p=0.3832`), `G3` `0.1720` (`U=17`, `p=0.0285`), `G4` `0.1015` (`U=18`, `p=0.0828`). Outcome: **`NOT_SUPPORTED`**.
+In one-view-per-date `S19A`, does a coda's median valid IPI (`[2.0, 9.0] ms`, excluding `65535` filler) predict its total duration (`Duration`) within each recording date? Across `14` qualifying dates (`3070` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`0.0267`** (`7/14` positive, `p = 0.6896`, 95% CI `[-0.0982, 0.1511]`). Guards: `G1` `0.0850` (`U=14`, `p=0.1927`), `G2` `0.0176` (`U=14`, `p=0.7894`), `G3` `0.1164` (`U=13`, `p=0.1665`), `G4` `0.0716` (`U=14`, `p=0.3061`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units (dates) | Items | `mean_stat` | `p_val` | Pos dates | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (All codas with `>= 1` valid IPI in `[2.0, 9.0] ms` and `Duration > 0` (`>= 6` codas/date).) | 18 | 3474 | `0.0637` | `0.2646` | `11/18` | `[-0.0466, 0.1677]` |
-| **`G1`** (Restricted to `nClicks == 5` (fixed click count).) | 18 | 2639 | `0.1084` | `0.0512` | `13/18` | `[0.0040, 0.2036]` |
-| **`G2`** (Exclude recording `sw061b00`.) | 18 | 2673 | `0.0486` | `0.3832` | `11/18` | `[-0.0547, 0.1497]` |
-| **`G3`** (Restricted to focal tag wearer (`Focal == 1`).) | 17 | 1234 | `0.1720` | `0.0285` | `12/17` | `[0.0331, 0.3000]` |
-| **`G4`** (Require `>= 4` valid IPIs in `[2.0, 9.0] ms`.) | 18 | 3200 | `0.1015` | `0.0828` | `13/18` | `[-0.0066, 0.1991]` |
+| **`P1`** (All codas with `>= 1` valid IPI in `[2.0, 9.0] ms` and `Duration > 0` (`>= 6` codas/date).) | 14 | 3070 | `0.0267` | `0.6896` | `7/14` | `[-0.0982, 0.1511]` |
+| **`G1`** (Restricted to `nClicks == 5` (fixed click count).) | 14 | 2305 | `0.0850` | `0.1927` | `9/14` | `[-0.0349, 0.1979]` |
+| **`G2`** (Exclude recording `sw061b00`.) | 14 | 2269 | `0.0176` | `0.7894` | `7/14` | `[-0.1037, 0.1382]` |
+| **`G3`** (Restricted to focal tag wearer (`Focal == 1`).) | 13 | 1141 | `0.1164` | `0.1665` | `9/13` | `[-0.0312, 0.2614]` |
+| **`G4`** (Require `>= 4` valid IPIs in `[2.0, 9.0] ms`.) | 14 | 2808 | `0.0716` | `0.3061` | `9/14` | `[-0.0647, 0.1956]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Individual callers of different sizes preferring different coda types on the same date.
 - **Next decisive test:** Test body-size (IPI) vs. coda duration across known individuals producing the same coda type on independent deployments.
+
+
+
+**Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
 
 ## Reproduction
 
