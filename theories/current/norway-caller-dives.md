@@ -42,7 +42,7 @@ All of these were named in the plan and have no vote ([output](../../experiments
 
 ## What it cannot show
 
-- **A weak tie.** A call that sends its caller down every fourth time, about what T-4386 would need, passes this test in 18 of 100 made-up studies. To find it in 80 would take some 60 days like these, by our rough reckoning from the spread of the rehearsals.
+- **A weak tie.** A call that sends its caller down every fourth time, about what T-4386 would need, passes this test in 18 of 100 made-up studies. To find it in 80 would take some 60 days like these, by our rough reckoning from the spread of the rehearsals. The test also leans a little toward no: in made-up studies without a call it gave −.024 on average, not 0, and false alarms in 1%.
 - **Whose coda it was.** The table marks codas heard on the tag. It does not say which are the wearer's own.
 - **What a listener does.** In only 4 cases was a second tagged whale at hand. This moves no check of the progress bar.
 - **What happens in the Gulf.** These are males at high latitude, and codas are rare here: 17 of 41 tags have one. T-4386's own strict comparison (+.031, −.026 to +.092) points the same way as ours.
