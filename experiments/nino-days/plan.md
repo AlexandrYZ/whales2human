@@ -44,3 +44,17 @@ The control, the shape of the published curves, and on which days the 148 lie. N
 ## What this cannot tell
 
 Whether whales clicked on these days. We only know that nobody labelled anything. Nor why: no usable sound, no search, or labels that were taken out. Manawai has no such days, so its seven models are not in question.
+
+## Second question, added at 17:18 UTC after the first count and before its own
+
+First count, 17:07 UTC: ENSO stays in five of five models, so by the rule the published result stands ([without.txt](without.txt), [draws.txt](draws.txt)).
+
+The index was below −1.5 on 150 days of the file, and 149 of them belong to one recorder, Hawaii 10, in the winter of 2010 to 2011. The paper says that all classes with a relation to ENSO peaked then. Recorders differ in place, depth and hearing. **Does the relation hang on one recorder?**
+
+The 148 days stay out. Each of the 18 recorders is left out in turn, with the same steps for the same five classes.
+
+- **It does not hang on one recorder** if at least four of the five classes keep ENSO, whichever is left out
+- **It does** if there is a recorder without which two or fewer keep it. We name it
+- Otherwise: in part
+
+If it hangs on Hawaii 10, this does not say that La Niña did nothing. It says that one winter at one recorder is all we have of a strong one.
