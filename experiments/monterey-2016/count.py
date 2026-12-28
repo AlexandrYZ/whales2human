@@ -66,7 +66,7 @@ def rows(out, day, kind):
 def proof(out, tables):
     """The authors' detector of each day against their table. Shows nothing of the other detector"""
     t, good = Tables(tables), True
-    for name, file, least in (("days of proof", "days-proof.txt", 1), ("2016 with its own settings", "days-2016.txt", 0.99), ("other years", "days-other.txt", 1)):
+    for name, file, least in (("days of proof", "days-proof.txt", 1), ("2016 with its own settings", "days-2016.txt", 0.99), ("other years", "days-other.txt", 0.99)):
         days, there, same, theirs, ours, bad, flips = listed(file), 0, 0, 0, 0, [], []
         for day in days:
             if not (out / f"{day}.npz").exists():
@@ -86,8 +86,7 @@ def proof(out, tables):
             *flips,
             sep="\n   ",
         )
-        if file != "days-other.txt":
-            good &= there == len(days) and len(set(flips) | {x.split()[0] for x in bad}) <= (1 - least) * len(days)
+        good &= there == len(days) and len(set(flips) | {x.split()[0] for x in bad}) <= (1 - least) * len(days)
     return good
 
 
@@ -153,4 +152,4 @@ def tell(out, tables, folder):
 
 
 if __name__ == "__main__":
-    {"draw": draw, "proof": proof, "tell": tell}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
+    sys.exit({"draw": draw, "proof": proof, "tell": tell}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:])) is False)

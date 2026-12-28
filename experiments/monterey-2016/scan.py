@@ -18,7 +18,7 @@ import detector as d
 
 URL = "https://pacific-sound-16khz.s3.us-west-2.amazonaws.com/{0}/{1}/MARS-{0}{1}{2}T000000Z-16kHz.wav"
 PIECE = 3 * 8_000_000  # bytes, whole samples of 24 bits
-STREAMS = 3
+STREAMS = 6
 
 
 def fetch(url, a, z):
@@ -49,8 +49,8 @@ def samples(raw):
 
 
 def pace():
-    """MB a second for one worker, half as much by day: somebody lives behind this line"""
-    return RATE * (1 if time.localtime().tm_hour in (23, 0, 1, 2, 3, 4, 5, 6, 7) else 0.5) / WORKERS
+    """MB a second for one worker. By day no more than 15 for all: somebody lives behind this line"""
+    return (RATE if time.localtime().tm_hour in (23, 0, 1, 2, 3, 4, 5, 6, 7) else min(RATE, 15)) / WORKERS
 
 
 def one(day):

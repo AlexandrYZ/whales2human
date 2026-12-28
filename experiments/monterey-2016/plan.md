@@ -68,3 +68,11 @@ All 2,640 tables were read for their steps, numbers of finds, and yes or no. Thr
 ## What we will not claim
 
 Not that the main result of the paper is wrong: whales were heard more in winter than in summer in the other years too. Not why 2016 was made differently, only the authors can say. A letter with that one question goes into [the log of letters](https://github.com/DenisSergeevitch/whales2human/pull/4536), and the maintainer decides.
+
+## Amended before the count, 28 December, 22:45 UTC
+
+13 of the 472 days had been streamed at this time. We had looked at the proof of nine days with the authors' own settings (212,465 of 212,471 finds the same, every yes and no the same) and at nothing of the other settings.
+
+1. **The program could have told the count while days of the other years were missing.** The plan above says "every day is there", and now the program holds to it: all 472 days, and at most 1% of the 120 days of other years may differ, as for 2016
+2. **Which settings differ, said more simply.** The settings of the detector in Table S3 are those of 2016 too. If the spectrogram has windows of 256 samples with an overlap of 50%, and not of 512 with 95%, Table S3 gives exactly the steps of 2016. Before version 1.6.5 [the batch detection of Raven](https://updates.ravensoundsoftware.com/updates/raven_pro_1.6_update/whatsnew_ravenpro.html) took windows of 256 if nobody had set the view. That this happened here is a guess, only the authors can say
+3. **The hop of the noise** is 0.496 s in the tables, as the head of `presence.R` says, and not 0.5 s as in Table S3
