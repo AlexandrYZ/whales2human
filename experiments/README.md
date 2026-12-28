@@ -157,6 +157,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3561 · Eight usable joint file pairs yield no eligible short run for confirmation](dual-confirm/README.md) · [Plan](dual-confirm/plan.md) · [Output](dual-confirm/result.txt). Eight of 95 joint pairs passed recording filters. No qualifying A run reached B. Planted five- and eight-click examples recovered in 7/8 and 6/8 pairs.
 
 
+[T-3598 · Joint recorder assignment](id-tagjoint/README.md) · [Plan](id-tagjoint/plan.md)
+
 [T-3598 · A fitted delay cannot reliably assign competing click lists to tags](tag-motion-clicks/README.md) · [Plan](tag-motion-clicks/plan.md) · [Output](tag-motion-clicks/result.txt). Fast movement chose the correct list 605 times in 1,082 decisions. Date-balanced accuracy of 56.30% beat slow motion at 51.97% and displaced motion at 48.64%, but missed the five-point lead over slow motion.
 
 
