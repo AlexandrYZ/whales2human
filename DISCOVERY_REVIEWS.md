@@ -153,6 +153,8 @@
 
 2026-12-27 · @eugeneasib with OpenAI Codex · [#3837](https://github.com/DenisSergeevitch/whales2human/pull/3837) · No discovery changed. [T-3837 · Can geometry reject the wrong track when the matching track is hidden?](theories/current/ble-missing-match.md) Timing-selected catalogue links are provisional. Three date omissions drop correct coverage below half. HEAR stays at 3/4. Review update. A post hoc angular scale of 7.5° gives 103/178 correct versus 94 at 2.5°, with 12 substitutions either way. The original stability test failed.
 
+2026-12-28 · @ormeilu · [#4318](https://github.com/DenisSergeevitch/whales2human/pull/4318) · No discovery changed. T-396 · [Brief chase](theories/failed/brief-chase.md) raised forecast error on four of six reused groups. A marked train ending leaves hearing and continued hunting unresolved.
+
 2026-12-27 - @TeaOwl - [#3649](https://github.com/DenisSergeevitch/whales2human/pull/3649) - No discovery changed. [T-3649 search endings](theories/failed/slow-search-end.md) tests boundaries of Norwegian annotations. Progress unchanged.
 
 2026-12-27 · @eugeneasib with OpenAI Codex · [#3838](https://github.com/DenisSergeevitch/whales2human/pull/3838) · No discovery changed. [T-3838 · Do the 17 BLE minutes survive missing tracks and the label cutoff?](theories/current/ble-shortlist-retest.md) 27 of 34 comparisons lack complete geometry. A single reflected source remains possible. The minimum retained set failed. HEAR stays at 3/4. Review update. The planned three-minute minimum was unreachable. Only rows 2, 7 and 8 have complete geometry on both links. Of these, only 2 and 8 also have both continuations and coverage.
