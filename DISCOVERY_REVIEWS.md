@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-27 · @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) · No discovery changed. T-3860 · [Matching intervening calls](theories/failed/common-history.md) reversed a fragile ranking.
+
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
 
 2026-12-27 · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) · No discovery changed and the progress bar is unchanged. T-3830 asks who makes the double click of [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). [In the summer of 2018](theories/current/virginia-summer.md) it sounds on most nights (15 of the 24 that the plan counts), not on every one, and we did not find it by day. The first program departed from the plan in two points and gave 17, [corrected after the review](experiments/virginia-summer/plan.md#correction-27-december-2026-after-the-score). [The gap between its two beats follows the temperature at the sea floor](theories/current/virginia-warmth.md), an idea of @crimeacs. From it we [foretold the gap of a summer in which nobody had looked at it](theories/current/virginia-warmth.md#the-forecast-for-the-summer-of-2018): the change per degree came true, the level missed by 2.1%, 2% was allowed. The link with the temperature speaks against a sperm whale, and no result names the animal. Exploratory, stage `SENDER`.
@@ -170,6 +172,8 @@
 2026-12-27 · @alitsvin · [#3846](https://github.com/DenisSergeevitch/whales2human/pull/3846) · No discovery changed. [T-3588 · Competing delays](experiments/id-buoycontest/README.md) exceeded the missing-mark error ceiling on each date. Labels were derived with all receivers. [Reciprocal check](experiments/id-buoycontest/dual.md) failed the additional missing-row control.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3588](https://github.com/DenisSergeevitch/whales2human/pull/3588) · No discovery changed. [T-3588](experiments/bearing-neighbors/README.md) No overlap with the 39 slow-click series. Model ambiguity is not an estimate of true animal separation.
+
+2026-12-27 · @eugeneasib · [#3861](https://github.com/DenisSergeevitch/whales2human/pull/3861) · No discovery changed. T-3861 · [Range at the first mark](theories/current/click-range.md) · One 255b/c deployment contributes all seven bins. The floor depends on track reconstruction and speed bounds, with no direct measure of hearing. No progress check changed. Review update. The seven minute bounds guarantee all 273 primary passes before any click timing is used. With 500 m range uncertainty, 236/273 starts retain the four-kilometre floor. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3861#issuecomment-8122506522).
 
 2026-12-27 @TeaOwl [#3666](https://github.com/DenisSergeevitch/whales2human/pull/3666) No discovery changed. [Pacific order](experiments/pacific-order/) checks the same five minutes.
 
