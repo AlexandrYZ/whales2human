@@ -6,6 +6,12 @@
 
 **The same times stand in two more tables.** We compared them: `TagOnTime` in `Results.xlsx` of [S82R](../../SOURCES.md#s82r-recording-identifiers) is the same for all 22 tags that have one, and `tagondt` in `focal-coarticulation-metadata.csv` of [S58B](../../SOURCES.md#s58b-spectral-labels) is the same on the 18 tags of that file. Its times of single codas, `codadt` and `codaenddt`, are built on it.
 
+**Counted by another hand.** @YevgeniyMovsesov found the hour for all seven tags again in the [review of #4543](https://github.com/DenisSergeevitch/whales2human/pull/4543#pullrequestreview-6533862634), from this page and the tables and without our programs: by codas and single clicks that two tags recorded, by the photographs and by the sun. Three things there were new to this page. We counted each again ([evidence.py](evidence.py), [output](evidence.txt)):
+
+- **078a has evidence of its own.** Its wearer was photographed diving at 10:49. By the written time the tag was then 611 m deep or deeper, even with a camera that is off by ten minutes. With the hour added it was within 28 m of the surface.
+- **A trace of the cause.** Of the 11 tags from 19 March to 10 April 2015, the seven early ones are exactly those whose `Date` in S19A has the month as a number. The four others have its name. So the times of these days came into the table in two ways. Do not turn that into a rule: in April 2014 the month is a number too, and those times fit the photographs.
+- **S58B has a second fault in the same columns.** In 310 of its 1,097 rows day and month have changed places, as @antonakulov found in [T-597](../../theories/current/coarticulation-depth-audit.md): 1 April 2015 stands there as 4 January. And the start of 133a is 00:00:00, where S19A has none. Both now stand on the list of known faults.
+
 **It hurts in two ways.** The time of day is wrong. And two tags of one day do not fit together if only one of them is early: 078a beside 078b and 078c, 090b beside 090a. For 091a with 091b and 100a with 100b the difference is right, because both are early.
 
 ## What changes
@@ -54,6 +60,7 @@ The 11 near starts lie in three ways down, not four as written above. In two of 
 python3 -I experiments/hour-early/hour.py diff experiments/sleepers-face/sun.py "$D/S06" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 python3 -I experiments/hour-early/hour.py diff experiments/playback-size/plays.py score "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"      # the days needed, two minutes
 bash experiments/hour-early/changes.sh "$D" > changes.txt      # everything else in the table, a minute
+python3 -I experiments/hour-early/evidence.py "$D"              # the three things from the review. Also needs openpyxl
 ```
 
 Look at the number of rows put right, which it prints last. The table has 988 rows on these seven tags. If the number is 0, the program reads the times in a way that `hour.py` does not know, and nothing was tried.
@@ -62,6 +69,6 @@ Look at the number of rows put right, which it prints last. The table has 988 ro
 
 ## Limits
 
-- The hour itself is not our finding. What we saw of it again: by the calls that both tags recorded, the written times of 090a and 090b lie 3,599.7 s wrong against each other and those of 078a and 078c 3,599.2 s ([output](../caller-pause-resume/second_review_fixes.txt)). 078a has no photograph of its own and stands on 078b and 078c.
+- The hour itself is not our finding. What we saw of it again: by the calls that both tags recorded, the written times of 090a and 090b lie 3,599.7 s wrong against each other and those of 078a and 078c 3,599.2 s ([output](../caller-pause-resume/second_review_fixes.txt)).
 - We looked for programs by the names of the column, and for those that take the time from another program. A page that quotes a time of day worked out by hand would escape. A search for the seven times themselves found one more file, `experiments/tail-views/posthoc.txt`. It uses only the difference of 100a and 100b, which is right.
 - The dated notes add to the six pages and change nothing that their authors wrote. Each author was told first, in the pull request of the study.
