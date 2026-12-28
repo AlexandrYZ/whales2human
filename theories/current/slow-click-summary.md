@@ -138,6 +138,8 @@ Do not use these again for a slow-click question about listeners, answers, audie
 - **A drop in the whales:** the difference is −5 points or lower and the whole range lies below 0, also without the heaviest week. It would still be open to a shared change of situation, such as a group that stops hunting when a male starts to call.
 - **Undecided** in all other cases. A true drop of 4%, what T-2038 saw in a minute, would mostly end here.
 
+**A control for that proposed insertion.** In [T-4442](slow-inserts.md), 400 ms slow cuts lowered the count by 4.23% on ten reused dates. Cuts taken two seconds earlier from the same donor lowered it by 3.63%. Later sound alone could erase an earlier peak through the detector's whole-second noise estimate. Keep a donor-background control and check the original noise powers before attributing any difference to a listener.
+
 **It needs about 9,000 to 14,000 cases.** I drew made-up studies from the weeks of these tables, with a known effect put in ([program](../../experiments/slow-click-guide/power.py), [output](../../experiments/slow-click-guide/power.txt), post hoc). The spread of the added rows comes on top.
 
 | Cases | "No drop" when there is none: planned baseline | earlier baseline | "A drop" when it is −10%: planned | earlier |
