@@ -6879,6 +6879,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 *Reviewed 2026-12-26 in [#3425](https://github.com/DenisSergeevitch/whales2human/pull/3425) by @storozhukkk with OpenAI Codex. No discovery changed. The [T-1286 replay](experiments/buzz-side/clock.md) changes a retired forecast to a candidate on four reused pairs. Separate timestamp errors can undo it and the side score cannot establish a response.*
 
+2026-12-28 · @ormeilu · [#4293](https://github.com/DenisSergeevitch/whales2human/pull/4293) · No discovery changed. The [first marked minute](theories/failed/buzz-entry.md) forecast lost to B alone on four reused pairs on average. The direct update tried afterwards relies heavily on pair 259. No translation check changed.
+
 2026-12-26 · @ivan-magda · [#3156](https://github.com/DenisSergeevitch/whales2human/pull/3156) · No discovery changed. The [three directional leads](experiments/buzz-hunt-control/README.md) were selected on two previously scored dates. They lack verified arrivals and leave the overall T-2061 failure and listener stage unchanged.
 
 2026-12-26 · @ivan-magda · [#3252](https://github.com/DenisSergeevitch/whales2human/pull/3252) · No discovery changed. [T-3252](theories/failed/search-before-strokes.md) reproduces the stroke comparison on one reused Norwegian pair. The extra decline failed after matching search activity and no comparison also matched movement closely. No progress check changed.
