@@ -4,6 +4,8 @@
 
 [T-4252 · Long-window (`<= 300 s`) `< 3.74 ms` dual-path IPI on deep Pacific HARPs](long-window-maternal-ipi/README.md) (`@rskvazh`, [#4252](https://github.com/DenisSergeevitch/whales2human/pull/4252), follow-up to `T04` / [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172)) · [Report](../theories/current/long-window-maternal-ipi.md) · [Frozen plan](long-window-maternal-ipi/plan.md) · [Score](long-window-maternal-ipi/score.py) · [Independent check](long-window-maternal-ipi/check.py) · [Results](long-window-maternal-ipi/results/results.json). Instant stdlib replay on `127` blind `SPIPAN200` files (`66` untruncated tracks, `0` errors): expect `CHECK PASS (0 mismatches)`, `UNDERPOWERED` (`n_e_clear = 2`, `1/2` 4-half matched, `1/2` disagreed, `0` seabed shifts, `0/1` PR `#3794` at `h = 10 m`, `0/60` quiet noise; positive control `>= 3.74 ms`: `2/2` matched, `decoy = 0/2`).
 
+[T-4258 · Neighbours of a buzz](../theories/failed/turn-to-hunter.md). `python3 turn-to-hunter/check.py` counts the numbers of the page from [minutes.csv](turn-to-hunter/minutes.csv) with numpy, in seconds and without the internet ([output](turn-to-hunter/check.txt)). Expect −4% and −14% of a full turn towards the other whale, and "no prompt turning towards it on balance".
+
 [T-4022 · Short-to-long coda fragments](short-long-motifs/README.md) · [#4022](https://github.com/DenisSergeevitch/whales2human/pull/4022) · [Frozen plan](short-long-motifs/plan.md) · [Results](short-long-motifs/result.json) · [Independent replay](short-long-motifs/check.py). 779 unseen-position predictions, ordered 1.65711 bits/gap vs 1.31702 even pace; failed joint gate. 4,674 independent model predictions verified.
 
 [T-4240 · Fixed copying weights](../theories/failed/copy-weight.md) · [Plan](count-at-entry/weight-plan.md) · [Context test](count-at-entry/context-plan.md)
@@ -41550,6 +41552,45 @@ Case, grid and fixed columns follow T-801. Grid comparisons use the
 preceding original sample for the correction and the restricted
 sample as baseline for each clock shift.
 
+## All five echo steps at new recordings
+
+[Page](../discoveries/echo-steps.md) · [Plan](echo-steps/plan.md) · [Details](echo-steps/details.md) · Output: [the count](echo-steps/count.txt), [the same by a second program](echo-steps/recount.txt), [recordings drawn by lot](echo-steps/lot.txt), [side counts: one place or recorder left out, other limits](echo-steps/more.txt), [why it fails where it fails](echo-steps/reasons.txt), [who clicks there](echo-steps/who_clicks.txt), [loud echoes, and the changed remover](echo-steps/fainter.txt), [the finder that looks twice](echo-steps/look_twice.txt), [one whale off Kauai](echo-steps/one_whale.txt), [how far the distance reaches](echo-steps/near_far.txt) · Before the count: [the same on known sound](echo-steps/known.txt), [its recount](echo-steps/known_recount.txt), [how often a test like this would pass](echo-steps/power.txt) · Tables: [new sound](echo-steps/new), [by lot](echo-steps/lot), [known sound](echo-steps/known), [every recording with size, MD5 and SHA-256](echo-steps/recordings.csv)
+
+**The counts need no sound,** only the tables here, Python 3.12, NumPy, SciPy and Numba, and Matplotlib for the pictures. They take about two minutes on one core. Everything new goes into a fresh folder.
+
+```sh
+cd experiments/echo-steps; D=$(mktemp -d); export NUMBA_CACHE_DIR="$D"
+python3 count_steps.py new new/counted.csv > "$D/count.txt"               # the count of the plan
+python3 recount_steps.py new new/counted.csv > "$D/recount.txt"           # once more by a program that shares no line with it
+python3 count_steps.py lot lot > "$D/lot.txt"                             # recordings drawn by lot
+python3 more.py new new/counted.csv > "$D/more.txt"                       # side counts, no vote, like the next five
+python3 near_far.py new > "$D/near_far.txt"
+python3 reasons.py new new/counted.csv > "$D/reasons.txt"                 # why it fails where it fails
+python3 who_clicks.py new > "$D/who_clicks.txt"                           # sperm whales or others?
+python3 fainter.py all > "$D/fainter.txt"                                # loud echoes, and the changed remover
+python3 look_twice.py all > "$D/look_twice.txt"                          # false lines, and the finder that looks twice
+python3 count_steps.py known known/counted.csv > "$D/known.txt"           # the rehearsal on known sound
+python3 recount_steps.py known known/counted.csv > "$D/known_recount.txt"
+python3 power_steps.py known 120 > "$D/power.txt"
+python3 figure.py new new/counted.csv "$D"; python3 pictures.py new new/counted.csv "$D"      # steps.png, ground.png, distance.png, waves.png
+for f in near_far.txt count.txt recount.txt lot.txt more.txt reasons.txt who_clicks.txt fainter.txt look_twice.txt known.txt known_recount.txt power.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
+```
+
+Expected: 12 lines that end in "is the same". The pictures can differ by some bytes with another Matplotlib.
+
+**From the sound:** [run.sh](echo-steps/run.sh) has every command in order. The recordings lie in `gs://noaa-passive-bioacoustic/pifsc/audio/pipan_200`, names and SHA-256 in [recordings.csv](echo-steps/recordings.csv). This needs soundfile and numcodecs, too, and a fast line: about 145 GB took us a little over an hour on four processor cores. `$SETS` is an empty folder outside the repository.
+
+```sh
+sh run.sh "$SETS"
+python3 before_after.py new hours.csv before_after.png       # one piece of each place before and after the cleaning, reads it again
+python3 checksums.py                                         # size, MD5 and SHA-256 of every recording, 144 GB more
+# after the count, all also with known in place of new. Each reads its pieces again, 6 to 35 GB
+python3 fainter.py read new new/fainter.csv; python3 fainter.py strange new new/strange.csv
+python3 fainter.py why new new/why.csv; python3 fainter.py why new new/why_faint.csv 4 faint
+python3 look_twice.py read new new/look_twice.csv            # and with lot
+python3 one_whale.py figures/one-whale.png > one_whale.txt   # four pieces off Kauai
+```
+
 ## T-826 · Clock origin
 
 Use Python 3.10+ and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV from the first example. No manual choices.
@@ -51097,6 +51138,14 @@ python3 figure.py                                                   # places.svg
 ## T-4105 How many hunts does a louder sea hide
 
 [Page](../theories/current/louder-sea.md). `python3 louder-sea/check.py` counts every number of its tables from [all.csv](louder-sea/all.csv), [minutes.csv](louder-sea/minutes.csv) and [singles.csv](louder-sea/singles.csv), without the internet (numpy, a second, [output](louder-sea/check.txt)). [fade.py](louder-sea/fade.py) makes fainter copies of anybody's recordings (numpy, soundfile), `python3 louder-sea/fade.py check` tries it on made-up sound.
+
+## T-4066 807 buzz-like rows of clicks, each to be heard
+
+[Page](../tools/whale-buzzes.md). Tables [buzzes.csv](whale-buzzes/buzzes.csv) and [readers.csv](whale-buzzes/readers.csv), [words for the readers](whale-buzzes/look.txt), [checksums of the recordings](whale-buzzes/recordings.csv). `python3 whale-buzzes/check.py` counts the table, the readers and the two neighbours again, without the internet (Python 3 alone, 7 s, [output](whale-buzzes/check.txt)). `python3 whale-buzzes/hunt.py NAME` fetches one recording and writes its sound and picture into `heard/` (numpy, soundfile, matplotlib).
+
+## T-4256 The pace of males
+
+[Page](../theories/current/pace-of-males.md). `python3 pace-of-males/check.py` counts its two tables of tags and places and the planned test from [windows.csv](pace-of-males/windows.csv) and [visits.csv](pace-of-males/visits.csv), without the internet and with nothing to install ([output](pace-of-males/check.txt)). [windows.py](pace-of-males/windows.py) makes windows.csv from the click tables of the tag teams.
 
 ## T-3356 Bearings of whales and the tide at the entrance to the Gulf of Maine
 
@@ -66874,8 +66923,6 @@ Expected: the files as committed.
 ## Order within a pair of gaps
 
 [T-4024 plan](gap-halves/plan.md) · [Replay](gap-halves/README.md) · [Report](../theories/failed/gap-halves.md). Separate order and position in #4015.
-
-
 ## Rise in individual seconds
 
 [T-4046 plan](rise-steps/plan.md) · [Replay](rise-steps/README.md) · [Report](../theories/failed/rise-steps.md). Score one-second rises in #3937.
@@ -67122,7 +67169,6 @@ python3 -I experiments/s429c-final-click-depth-fraction-vs-max-depth/check.py --
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3321`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
 ### T-4193 · Within-date coda duration vs. interval CV across Mediterranean BAL and HEL (S782M) (Exploratory)
-
 [Result](../theories/current/s782m-ici-cv-vs-duration.md) · [plan](s782m-ici-cv-vs-duration/plan.md) · [scorer](s782m-ici-cv-vs-duration/score.py) · [stdlib verifier](s782m-ici-cv-vs-duration/check.py). Reuses pinned `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`, `clean`, 33 `T-3340` duplicates excluded) outside the repository.
 
 ```bash
