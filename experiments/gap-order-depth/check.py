@@ -23,23 +23,29 @@ PAIRS = [
 NS = 10**9
 
 
-def read_blocks(path, pairs):
-    offsets = {a: 0 for a, _, _ in pairs}
-    offsets.update({b: cs * 10**7 for _, b, cs in pairs})
-    blocks = defaultdict(lambda: [[], [], []])
+def read_marks(path, pairs):
+    tags = {tag: [] for a, b, _ in pairs for tag in (a, b)}
     with open(path) as f:
         next(f)
         for line in f:
             _, sec, tag, depth = line.split()
             tag = tag.strip('"')
-            if tag in offsets:
-                t = round(Decimal(sec) * NS) + offsets[tag]
-                block, part = divmod(t, 40 * NS)
-                if part < 30 * NS:
-                    bins = blocks[tag, block]
-                    bins[part // (10 * NS)].append(
-                        t if math.isfinite(float(depth.replace("NA", "nan"))) else None
-                    )
+            if tag in tags:
+                t = round(Decimal(sec) * NS)
+                tags[tag].append((t, math.isfinite(float(depth.replace("NA", "nan")))))
+    return tags
+
+
+def read_blocks(marks, pairs, phase):
+    offsets = {a: 0 for a, _, _ in pairs}
+    offsets.update({b: cs * 10**7 for _, b, cs in pairs})
+    blocks = defaultdict(lambda: [[], [], []])
+    for tag, rows in marks.items():
+        for tick, finite in rows:
+            t = tick + offsets[tag] - phase * NS
+            block, part = divmod(t, 40 * NS)
+            if block >= 0 and part < 30 * NS:
+                blocks[tag, block][part // (10 * NS)].append(t if finite else None)
     return blocks
 
 
@@ -114,9 +120,9 @@ def measurements(bins, z):
     return out
 
 
-def rebuild(path, folder, shift=0, strict=False):
+def rebuild(path, folder, shift=0, strict=False, *, phase=0, marks=None, ratios=None):
     pairs = [(a, b, cs + 100 * shift) for a, b, cs in PAIRS]
-    bins = read_blocks(path, pairs)
+    bins = read_blocks(read_marks(path, pairs) if marks is None else marks, pairs, phase)
     with (ROOT / "behaviour-labels/deployments.csv").open() as f:
         wear = {r["tag"]: (int(r["on_whale_s"]), int(r["off_whale_s"])) for r in csv.DictReader(f)}
     with (ROOT / "pressure-faults/faults.csv").open() as f:
@@ -127,7 +133,7 @@ def rebuild(path, folder, shift=0, strict=False):
             pair = [bins[tag, block] for tag in (left, right)]
             if not all(map(valid, pair)) or copied(*pair, strict=strict):
                 continue
-            starts = [block * 4000, block * 4000 - offset]
+            starts = [block * 4000 + 100 * phase, block * 4000 + 100 * phase - offset]
             past = [r(u, 3000) for r, u in zip(readers, starts)]
             if None in past:
                 continue
@@ -145,6 +151,10 @@ def rebuild(path, folder, shift=0, strict=False):
                 caller[13] = abs(caller[13])
                 x = [d[-1], h, *[u - v for u, v in itertools.pairwise(d)]]
                 x += measurements(pair[j], z[j]) + caller
+                if ratios is not None:
+                    gaps = [v - u for u, v in itertools.pairwise(pair[1 - j][1])]
+                    half = len(gaps) // 2
+                    ratios.append((median(gaps[:half]), median(gaps[-half:])))
                 yield day, j, block, x, s, h, y
 
 
@@ -154,8 +164,7 @@ def weights_for(day, side):
     )
 
 
-def verify(rows, expected):
-    day, side, block, x, s, h, y = map(np.array, zip(*rows))
+def predict(day, x, h, y):
     f = h.copy()
     group = np.minimum(day, 3)
     for k in range(4):
@@ -169,6 +178,12 @@ def verify(rows, expected):
             np.vstack([design[fit], penalty]), np.r_[(y - h)[fit], np.zeros(len(sd))], rcond=None
         )[0]
         f[~fit] += design[~fit] @ beta
+    return f
+
+
+def verify(rows, expected):
+    day, side, block, x, s, h, y = map(np.array, zip(*rows))
+    f = predict(day, x, h, y)
     weights = weights_for(day, side)
     assert np.isclose(weights.sum(), 1)
     moved = s.copy()
