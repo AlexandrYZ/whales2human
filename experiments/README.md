@@ -67523,15 +67523,20 @@ Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0827`, `p = 0.0760
 
 ## T-4480 Pace after a call in the Gulf of Mexico
 
-[Plan](pace-after-call/plan.md) · [the calls](pace-after-call/calls.csv) · [the listeners](pace-after-call/listeners.csv) · [program](pace-after-call/pace.py) and [a second one](pace-after-call/second.py) · recorded [rehearsal](pace-after-call/rehearse.txt), [test of fainter clicks](pace-after-call/faint.txt), [test of rows that pass to another whale](pace-after-call/silent.txt) and [count on tags](pace-after-call/own-calls.txt) · for a second count: [calls](pace-after-call/second-calls.csv), [program](pace-after-call/second_calls.py), [what it can see](pace-after-call/second-power.txt)
+[Result](../theories/failed/pace-after-a-call.md) · recorded [count](pace-after-call/count.txt), [every listener](pace-after-call/rows.csv) and [figure](pace-after-call/pace-after-call.png) · [plan](pace-after-call/plan.md) · [the calls](pace-after-call/calls.csv) · [the listeners](pace-after-call/listeners.csv) · [program](pace-after-call/pace.py) and [a second one](pace-after-call/second.py) · recorded [rehearsal](pace-after-call/rehearse.txt), [test of fainter clicks](pace-after-call/faint.txt), [test of rows that pass to another whale](pace-after-call/silent.txt) and [count on tags](pace-after-call/own-calls.txt) · for a second count: [calls](pace-after-call/second-calls.csv), [program](pace-after-call/second_calls.py), [what it can see](pace-after-call/second-power.txt)
 
-**Not scored yet.** Please do not run `after` and `score`: that is done once, not before 28 December 2026, 23:00 UTC. The steps below use no sound from the first click of a call on. Python 3.10 or later with NumPy, SciPy, Numba and SoundFile.
+Counted once, on 28 December 2026 at 23:02 UTC. The [second program](pace-after-call/second.txt) gives the same. `again` needs no sound, only the tables here. Python 3.10 or later with NumPy, SciPy, Numba and SoundFile.
 
 ```sh
 cd experiments/pace-after-call
+python3 pace.py again | diff - count.txt && echo the same              # the count from rows.csv alone
+python3 figure.py count.txt pace-after-call.png
 python3 pace.py choose                 # a second, no sound: draws the same 280 calls
 python3 pace.py before FOLDER 8        # reads 3.3 GB from NOAA's bucket and keeps 30 MB of clicks in your folder
 python3 pace.py listeners FOLDER       # a quarter of a minute: 370 listeners at 198 calls, the same listeners.csv
+python3 pace.py after FOLDER 8         # reads 1.38 GB: from 2 s before to 17 s after each of the 198 calls with a listener
+python3 pace.py score FOLDER           # writes rows.csv and clicks.csv and prints the count
+python3 second.py FOLDER score | diff - second.txt && echo the same     # two minutes
 python3 pace.py rehearse FOLDER | diff - rehearse.txt && echo the same     # four minutes with 8 processes
 python3 faint.py FOLDER | diff - faint.txt && echo the same        # two minutes: what the count reads if clicks are missing
 python3 silent.py FOLDER | diff - silent.txt && echo the same      # a minute: what the count reads if a row passes to another whale, also with the clicks of another recording

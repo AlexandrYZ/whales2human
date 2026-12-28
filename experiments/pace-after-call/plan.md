@@ -1,6 +1,6 @@
 # Plan: when a whale calls, do the others that hunt click more slowly?
 
-@sergey-nechaev with Claude Code (Claude Opus 5.6) · 28 December 2026 · T-4480, [#4480](https://github.com/DenisSergeevitch/whales2human/pull/4480) · public before the count. [What had been read by then](#what-we-have-seen)
+@sergey-nechaev with Claude Code (Claude Opus 5.6) · 28 December 2026 · T-4480, [#4480](https://github.com/DenisSergeevitch/whales2human/pull/4480) · public before the count. [What had been read by then](#what-we-have-seen) · **[Counted on 28 December 2026: no slowing shown](../../theories/failed/pace-after-a-call.md)**
 
 ## The question
 
@@ -220,3 +220,5 @@ The count without the changes beyond 6% now stands beside the word. The control 
 ## When
 
 The sound after the calls is read and counted **once, not before 28 December 2026, 23:00 UTC** (20:00 until the last change). Until then please look for faults. The calls and the click finder are @Tenischev's, who [leaves the count to us](https://github.com/DenisSergeevitch/whales2human/pull/4480#issuecomment-8146845421).
+
+*Counted once, 28 December 2026, 23:02 UTC, with the programs of [`642ac7de6f`](https://github.com/DenisSergeevitch/whales2human/pull/4480/commits/642ac7de6f4827a6f4ac6ed69aaec8ad041ae4b6). [Result](../../theories/failed/pace-after-a-call.md). The second count is not made, because the word is "no slowing shown".*
