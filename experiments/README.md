@@ -41931,6 +41931,10 @@ python3 -m venv "$D/env"
 
 Expect 42,289 seconds and 44,602 rows. Late loss 0.08101212 for nearest vs 0.01722305 for floor. Maximum runs 25 and 15 s, then 25 and 8 s with the outgoing interval screen. Final decisions `depth transfer fail`, `ten-second blanks pass`, `interval and rate checks fail`. NumPy seeds 1020–1023. The R reader warns about fallback constructors for grouping and table classes. A separate direct read of the three numeric columns agreed on every value.
 
+## T-806 cross-type duration order
+
+[Plan](recheck-dominica-cross-type-paired-caller-span-rank/plan.md) and [analysis](recheck-dominica-cross-type-paired-caller-span-rank/README.md). Run the scorer and independent checker with the pinned S01 CSV and S82R workbook as shown in the analysis. Two cross-type comparisons did not meet the coverage minimum. The same-type calibration scored 56.30% against 50%.
+
 ## T-806 Returning individual codes
 
 [Report](../theories/current/coda-806.md) · [Plan](individual-history-plan.md) · [Review check](coda-806-dates.md) · [S82R](../SOURCES.md#s82r-recording-identifiers) by Diamant, Gruber, Gero & Beguš (2026), Project CETI and the Dominica Sperm Whale Project. Obtain `Results.xlsx` (3c0fe9dc) from the ledger. Historical keys 1–4930 of allcodas. These calls overlap S01. Only this workbook is read. Both scripts require SHA-256 `eafc86ec9aa42ecdfee20407cf0fd3b76e8719639d92e3a7e447365044d7bd29`. No separate data license established. Use the original links and keep inputs outside the repository.
