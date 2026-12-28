@@ -25,6 +25,10 @@ Within deduplicated pre-sonar `ExposureType == 'BP'` foraging buzzes (`BUZZ`) in
 - **Strongest limitation:** Reused Norwegian `S299R` dataset (`<= 12` deployment dates); `ExposureType == 'BP'` is a source recording label, and train-level summaries cannot resolve within-train click-by-click dynamics.
 - **Next decisive test:** Replicate on an independent multi-region DTAG dataset with synchronized high-rate kinematics and acoustics.
 
+
+
+**Focal-label limit:** `181` of the `1,074` buzzes have `Focal = False`; this represents sound recorded alongside wearer movement, and the focal-only subset yields `+0.2116` (`p = 0.0088`). The deep subset misses the guard at `p = 0.3018`.
+
 ## Reproduction
 
 ```bash
