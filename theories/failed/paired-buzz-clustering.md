@@ -177,6 +177,39 @@ cmp "$E/constraints.txt" "$D/constraints.txt"
 "$D/env/bin/python" "$E/test_constraints.py"
 ```
 
+### Can any complete rotation survive without mean lag?
+
+[Plan before enumeration](https://github.com/loglapa/whales2human/commit/6606180cc3)
+· [Offset totals](../../experiments/paired-buzz-clustering/offsets.txt)
+
+**No.** The sampler must shift every group of two or more rows by
+a nonzero offset. In 54 of 77 such groups **every** offset assigns
+at least one cue that cannot occur in any shared history with the
+observed counts and latest ages. Each of the eight directions has
+at least one such group. Even one would exclude every complete draw.
+
+For each group in forecast order we tried all offsets from 1 to size
+minus one. We excluded 661 of 724 offsets across groups. The other
+63 pass only a necessary check. Their rows might require incompatible
+histories. These counts are neither independent trials nor a probability
+over complete draws. The same obstruction occurs in all eight directions
+on original flags (54 of 76 groups blocked) and after omitting affected
+windows (45 of 71). All three selections use the same four encounters.
+
+We checked each requested value twice. First intersect forward and
+backward sets of six-minute strings. Then force the value at one row
+and propagate six-bit masks forward from scratch, using the newest bit
+as the low bit. Compare explicit indexing with the scorer’s NumPy roll.
+This tests sampler support only. It adds no evidence of reception or
+movement and leaves the failed forecast unchanged.
+
+With the same inputs and environment as above, run
+
+```sh
+"$D/env/bin/python" "$E/offsets.py" "$D/Supplementary_data.Rdata" experiments/buzz-key/reference.csv > "$D/offsets.txt"
+cmp "$E/offsets.txt" "$D/offsets.txt"
+```
+
 ### Forecast sensitivity checks
 
 | Guard | Forecasts | B-only loss | Context | + adjacency | Gain |
