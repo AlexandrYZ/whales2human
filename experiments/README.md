@@ -25834,6 +25834,10 @@ the dispute filter expect 76/76 covered, .110689 and .112360.
 
 ## Sustained roll
 
+[Paired roll reference audit](bank-zero/README.md) · [Plan](bank-zero/plan.md).
+The two paired T-525 outcomes survive every constant zero that preserves
+the opening gate. A reference from earlier shallow pauses excludes both.
+
 [T-525 evidence](../theories/current/side-roll.md) · [Plan](side-roll-plan.md) · [Scorer](side_roll.py)
 
 Use the two CSV downloads and eight S06 v2 MAT files in [Pitch motion](#pitch-motion).
