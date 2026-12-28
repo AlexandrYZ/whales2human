@@ -3,7 +3,7 @@
     python3 older.py read 632.pdf 640.pdf 629.pdf 634.pdf     technical memoranda of the Marine Physical Laboratory, sperm whales in figures 67 and 68, 67 and 68, 72, 69 -> older.csv, Risso's dolphins in 75 and 76, 75 and 76, 58, 55 -> older-risso.csv. Needs pdfimages (poppler) and pillow
     python3 older.py score                                    spring in this reading, in the table of Cohen and others, and on the map
 
-cetus.ucsd.edu/docs/reports: MPLTM632-2018, MPLTM640-2020, MPLTM629-2018, MPLTM634-2019. Needs numpy and pandas"""
+cetus.ucsd.edu/docs/reports: MPLTM632-2018, MPLTM640-2020, MPLTM629-2018, MPLTM634-2019. Needs numpy, pandas and scipy"""
 
 import pathlib
 import subprocess

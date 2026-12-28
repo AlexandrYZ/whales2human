@@ -16,15 +16,15 @@ import sys
 import numpy as np
 import pandas as pd
 
+import empty
+
 HERE = pathlib.Path(__file__).resolve().parent
 COLUMNS = {"WAT_HZ": "Heezen Canyon", "WAT_OC": "Oceanographer Canyon", "WAT_NC": "Nantucket Canyon", "WAT_BC": "Babylon Canyon", "WAT_WC": "Wilmington Canyon", "NFC": "Norfolk Canyon", "HAT": "Cape Hatteras", "WAT_GS": "Gulf Stream", "WAT_BP": "Blake Plateau",
            "WAT_BS": "Blake Spur", "JAX": "Jacksonville"}
 CLICKS, PIECES, DAYS = 20, 288, 15  # clicks in a piece of five minutes, pieces of a whole day, whole days of a month
 MOVED = "2017-05-10"  # first whole day at the new place off Cape Hatteras
 RADII = {"cell": 0, "km10": 10, "km20": 20, "km50": 50, "km100": 100}
-# Found after the count: zeros for days for which the table has no data, where it should say NaN. The page has the evidence for each
-EMPTY = {"WAT_OC": ("2017-12-10 22:40", "2018-01-04 10:55"), "WAT_BC": ("2016-08-01 11:25", "2016-08-12 00:40"), "NFC": ("2017-06-10 16:45", "2017-06-28 23:55"), "WAT_BP": ("2018-06-11 14:05", "2018-06-28 03:05")}
-LAST = "2019-04-30 00:05"  # nothing at any place from here to the end of the table
+EMPTY = {x.column: (x.first, x.last) for x in empty.LIST.itertuples() if x.column != "all"}  # found after the count: zeros on days for which the table has no data, empty.csv
 mended = ""  # or "-mended"
 SEASONS = {"winter": (12, 1, 2), "spring": (3, 4, 5), "summer": (6, 7, 8), "autumn": (9, 10, 11)}
 
@@ -52,10 +52,7 @@ def months(*bins, clicks=CLICKS, name="months"):
         d[list(COLUMNS)] = np.maximum(d[list(COLUMNS)], e[list(COLUMNS)])
     t = pd.to_datetime(d.Bin, format="%d-%b-%Y %H:%M:%S")
     if mended:
-        for column, (first, last) in EMPTY.items():
-            assert not (d.loc[t.between(first, last), column] >= clicks).any()
-            d.loc[t.between(first, last), column] = np.nan
-        d.loc[t >= LAST, list(COLUMNS)] = np.nan
+        d = empty.mend(d)
     day = t.dt.normalize()
     out = []
     for column, place in COLUMNS.items():

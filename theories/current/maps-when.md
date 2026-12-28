@@ -88,7 +88,7 @@ As planned, the cell of the recorder alone gives +.13, 20 km +.16, days with cli
 
 ## Empty days in the table of clicks
 
-For everybody who uses [the table](https://doi.org/10.6076/D1WS32), also behind [T-2760](dolphin-masking.md) and others here. Its readme says that times without recording read NaN. These read 0, as if no animal had clicked. We found them on 28 December, after the count, and fixed the list before we counted again.
+For everybody who uses [the table](https://doi.org/10.6076/D1WS32), also behind [T-2760](dolphin-masking.md) and others here. Its readme says that times without recording read NaN. These read 0, as if no animal had clicked. We found them on 28 December, after the count, and fixed the list before we counted again. [The list as a file](../../experiments/maps-when/empty.csv), and [a small program](../../experiments/maps-when/empty.py) that shows what your copy has there and puts NaN in.
 
 | Recorder | From | To | How we know |
 | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ For everybody who uses [the table](https://doi.org/10.6076/D1WS32), also behind 
 | Blake Plateau | 11 June 2018, 14:05 | 28 June, 03:05 | The [laboratory's report](https://www.cetus.ucsd.edu/docs/reports/MPLTM640-2020.pdf#page=6) ends this deployment on 10 June |
 | Oceanographer Canyon | 10 December 2017, 22:40 | 4 January 2018, 10:55 | The [same report](https://www.cetus.ucsd.edu/docs/reports/MPLTM640-2020.pdf#page=6): "a gap ... due to a disk not being fully imaged". Not in a year that we counted |
 | Babylon Canyon | 1 August 2016, 11:25 | 12 August, 00:40 | No click of the five types that we looked at. In an [older report](https://www.cetus.ucsd.edu/docs/reports/MPLTM632-2018.pdf#page=107) it is the one week without even an unclassified click. No source names a gap, so this one is left out as a precaution |
-| All eleven | 30 April 2019, 00:05 | the end | No click of the five types at any of the eleven in the last 287 pieces. The day before, the six northern places had 93 to 208 such pieces each |
+| All eleven | 30 April 2019, 00:05 | the end | Here clicks are missing, not recording: the [other release](https://doi.org/10.6076/D1T59H) has sperm whales in 205 pieces of this day at Wilmington Canyon, Cape Hatteras and Norfolk Canyon that read 0 here. In the 98,242 pieces before it for which that release names them at four places, the table has clicks in every one |
 
 A month needs 15 whole days by the plan. So June 2017 at Norfolk Canyon and June 2018 at Blake Plateau fall out, and with them one year each: 19 of the 21 years are left.
 
