@@ -114,3 +114,16 @@ cue uses local onset order. The base target and the two odds updates
 are scored by negative log2 probability assigned to the listed outcome.
 A flip means opposite high/low inputs. Single deletions recompute the
 within-window means and controls on the remaining links, without rematching.
+
+### Diagnostic after the primary score, 2026-12-28
+
+The main adjusted gain tied both decoys at +0.281704 bits. Every accepted
+b bit was high. Does the fixed split hide ordering information? Keep the
+same main sample, no new threshold. For every unordered pair of links
+within a clip pair compare the ordering of raw fractions on one tag to
+adjusted fractions on the other. Score 1 for agreement, 0 for reversal,
+1/2 for either exact tie, averaging directions. Compare to pre-coda
+fractions on the same links in place of adjusted, also restricting the
+two links to identical ordered roles. Report comparisons and single-link
+deletion ranges per clip pair. These pairs share links. This descriptive
+check cannot change the frozen decision or establish response prediction.
