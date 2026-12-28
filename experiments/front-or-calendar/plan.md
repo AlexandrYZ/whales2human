@@ -45,3 +45,20 @@ For each month: the whales minus the mean of all months of the same name, and th
 ## What we will not claim
 
 Not that the whales do not migrate: the seasons at both places, one against the other, are not touched. Not that they do not track food: the front is seen at the surface, thousands of kilometres away, and is only one sign of it.
+
+## Amended before the count, 28 December, 20:50 UTC
+
+The adviser read this plan and named five points. No number for California or for CB has been worked out by us at this time.
+
+1. **Who has seen what.** The adviser had worked out the number for California with the authors' own front, and one adjusted for the years, before this plan. It told us so now, and not the numbers. So California with the authors' front is seen by a helper of ours, though not by us. Nobody has seen California or CB with the front from ERSST
+2. **The question, said more fairly.** The paper calls its Figure 6 a preliminary comparison of the seasons, and its remark on flexibility rests on 2016 and not on this front. So we ask: **does the latitude of the front in the same month add something about the whales beyond the calendar, in the direction that Figure 6 suggests?** "The idea holds" above now reads "both places support this". "There is no sign of it" reads "the right years do not stand out, and a weaker relation stays possible". CB is another place in the Gulf than that of the paper
+3. **Other years, exactly.** Every whole-year move but −1, 0 and +1 for which all months of the whales have a front. The usual season of the front is taken anew from just these months each time. An equal r counts as at least as far. The shares are ranks and no probabilities
+4. **A forecast, fixed now.** Each year is left out in turn. From the other years come the mean of each calendar month and one slope on the front without its season. For the months left out: the error of the calendar alone and of calendar and front, as the root of the mean square over all months, and year by year. The same without 2016. California's August to December 2015 is one of its years
+5. **What could make a false yes or no, checked in any case.**
+   - Both series with a straight trend in time taken out as well as the season. For California also with a step where the hydrophone was replaced, June 2017 left out
+   - California after June 2017 alone
+   - Only months in which at least 80% of the days (California) or hours (CB) were recorded
+   - CB as the percent of days with whales, for days with at least 12 hours recorded, instead of the share of hours
+   - **If r changes its sign in one of these, or the support comes from one year or one hydrophone alone, we call the relation unstable, whatever the rank**
+6. **How strong must a relation be to be seen?** We plant one: the whales as they are with the front of a wrong year, and to the whales a part of this front is added so that r would be about 0.3, 0.5 and 0.7 in the expected direction. How often does the rule of 5% find it? If it finds 0.5 in fewer than half of the cases, a "do not stand out" says little, and we say so
+
