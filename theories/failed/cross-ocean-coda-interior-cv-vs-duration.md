@@ -8,7 +8,7 @@
 
 ## Plain-language summary
 
-Within each recording date across four ocean catalogues (`S02`, `S782M`, `S01`, `S03`) for codas with `>= 5` clicks (`>= 4` intervals, so `>= 2` interior intervals `ICI_2 .. ICI_{m-1}`), does total coda duration (`sum(ICIs)`) predict the coefficient of variation (`sd / mean`, ddof=0) of the interior intervals? Results by catalogue: `S02` `0.1297` (`U=213`, `p=0.0001`), `S782M` `-0.1873` (`U=43`, `p=0.0002`), `S01` `0.3785` (`U=93`, `p=0.0001`), `S03` `-0.0449` (`U=22`, `p=0.6229`). Outcome: **`NOT_SUPPORTED`**.
+Within each recording date across four ocean catalogues (`S02`, `S782M`, `S01`, `S03`) for codas with `>= 5` clicks (`>= 4` intervals, so `>= 2` interior intervals `ICI_2 .. ICI_{m-1}`), does total coda duration (`sum(ICIs)`) predict the coefficient of variation (`sd / mean`, ddof=0) of the interior intervals? Results by catalogue: `S02` `0.1297` (`U=213`, `p=0.0001`), `S782M` `-0.1873` (`U=43`, `p=0.0002`), `S01` `0.3649` (`U=89`, `p=0.0001`), `S03` `-0.0449` (`U=22`, `p=0.6229`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results across ocean catalogues
 
@@ -16,13 +16,17 @@ Within each recording date across four ocean catalogues (`S02`, `S782M`, `S01`, 
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | **`S02`** | 213 | 16597 | `0.1297` | `0.0001` | `137/213` | `[0.0845, 0.1762]` |
 | **`S782M`** | 43 | 1107 | `-0.1873` | `0.0002` | `12/43` | `[-0.2746, -0.0970]` |
-| **`S01`** | 93 | 7763 | `0.3785` | `0.0001` | `78/93` | `[0.3107, 0.4468]` |
+| **`S01`** | 89 | 7762 | `0.3649` | `0.0001` | `74/89` | `[0.2937, 0.4349]` |
 | **`S03`** | 22 | 381 | `-0.0449` | `0.6229` | `11/22` | `[-0.2165, 0.1241]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Mixture of short regular codas and longer multi-part codas (`1+1+3`, etc.) within the same date.
 - **Next decisive test:** Test interior-interval CV vs. duration at fixed coda type within individual callers.
+
+
+
+**Interval stopping rule, `S01` date normalization, and one-copy sensitivity (`tools/coda-pairs.csv`):** Both `score.py` and `check.py` now stop at the first missing or nonpositive interval (aligning with `plan.md`, e.g., `DominicaCodas.csv` lines 5076 and 8424) and normalize `/` and `-` date separators in `S01` (`89` calendar dates, `7762` codas, `S01 = +0.36494`, `p = 0.0001`). Keeping one copy per linked call in `tools/coda-pairs.csv` (`445` later-listed duplicate rows dropped) gives `S01 = +0.36561` (`p = 0.0001`, `7322` codas across `89` dates).
 
 ## Reproduction
 
