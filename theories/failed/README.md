@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4484 · Past measured sonar dose](sonar-dose-forecast.md) | Held-group loss increased; 198/199 local timing decoys at least as good. | Known source positive control needs separate dose variation and fresh independent groups; no biological null. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3975 · Other codas during the forecast](window-codas.md) | Both gains survived without another mark. | Verify sources and arrivals on fresh paired dives. |
 | [T-4015 · Reversal test for selected forecast 2729](rise-order.md) | 2729 failed after one omission (actual 1.08 vs borrowed 1.83 mm). | Verify sources and arrivals on fresh paired dives. |
