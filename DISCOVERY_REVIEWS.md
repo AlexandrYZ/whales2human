@@ -7319,3 +7319,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 - @ivanbaluta - [#4268](https://github.com/DenisSergeevitch/whales2human/pull/4268) - Added a [direct rhythm comparison](discoveries/matched-search-rhythm.md) to the [T-2648](discoveries/click-imprint.md) row. The preference survived holding the pace fixed in thirds on the same nine dates. Both sensors share a mount and neither verifies the caller. The [independent replay](https://github.com/DenisSergeevitch/whales2human/pull/4268#issuecomment-8135272205) matched the main scores. [Checks after scoring](discoveries/matched-search-rhythm.md#checks-prompted-by-review) leave discrimination below half a sample unresolved. No new encounters or progress check.
 
+2026-12-28 · @ormeilu · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288) · No discovery changed. [T01 departure calibration](theories/failed/departure-calibration.md) audits a score on the two known dives from #172. Tempo lost to prior motion. No listener or progress check passed.
+
