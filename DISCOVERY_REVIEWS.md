@@ -34,6 +34,8 @@
 
 2026-12-27 · @weals-theater · [#3890](https://github.com/DenisSergeevitch/whales2human/pull/3890) · No discovery changed. [T-3890](theories/current/wearer-cycles.md) shows which additive signatures are testable and separates dates from recordings. It makes no claim about true individual invariance or a listener.
 
+2026-12-27 · [#3967](https://github.com/DenisSergeevitch/whales2human/pull/3967) · @SeiOkami · No discovery changed. The [state-age forecast](theories/failed/s23-state-age-next-minute.md) increased Baseline Brier loss from 0.102257 to 0.103719. Sonar common support covered two of three required years.
+
 2026-12-27 · @weals-theater · [#3891](https://github.com/DenisSergeevitch/whales2human/pull/3891) · No discovery changed. [T-3891](theories/current/switch-cuts.md) qualifies #3106 on the same 13 dates. The score stays positive but the comparison can move it across .05. No new caller identification or independent test.
 
 2026-12-27 · @weals-theater · [#3895](https://github.com/DenisSergeevitch/whales2human/pull/3895) · No discovery changed. [T-3895](theories/current/clock-couplings.md) bounds the change in a joint reference distribution. It does not alter T-429’s decision or establish a listener effect.
@@ -7089,7 +7091,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @ormeilu · [#3700](https://github.com/DenisSergeevitch/whales2human/pull/3700) · No discovery changed. [T-3700](experiments/track-at-issue/README.md) checks when offline track assignments become available. The cutoff removed nine verified newcomer forecasts. No recipient behaviour was scored.
 2026-12-27 · @ormeilu · [#3708](https://github.com/DenisSergeevitch/whales2human/pull/3708) · No discovery changed. The [T-2619 replay](experiments/slow-answers/prefix/README.md) limits which second starts follow an observable series. It cannot settle an answer to a single click or change the T-2038 comparison between recordings. No progress check changed.
 2026-12-27 · @ormeilu · [#3727](https://github.com/DenisSergeevitch/whales2human/pull/3727) · No discovery changed. The [T-2619 gap audit](experiments/slow-gap/README.md) found one forecast on reused recordings with uncertain attribution. It missed by 443 ms against 82 ms on own pace and leaves the separate question of starts open.
-
 2026-12-27 · @ormeilu · [#3730](https://github.com/DenisSergeevitch/whales2human/pull/3730) · No discovery changed. [T-3730 · Delayed type](theories/failed/delayed-type.md) raised prediction error against combined history on reused dates. No Listener check passed.
 
 2026-12-27 · @ormeilu with Codex · [#3734](https://github.com/DenisSergeevitch/whales2human/pull/3734) · No discovery changed. The [T-429 clock check](experiments/flank-clock/README.md) could not anchor a delay on one reused day. The reversal at −300 ms disappears with fresh matches.
