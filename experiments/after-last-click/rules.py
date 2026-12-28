@@ -26,10 +26,12 @@ FAILED = {"pm10_230a": [(226.3 * 60, 287.1 * 60)]}  # s: no sound was recorded (
 DAMAGED = ("pm10_226a", "pm10_230a")  # errors in the sound files (Fais and others 2016)
 AIRGUNS = ("sw02_253a", "sw02_254a", "sw02_254b", "sw02_254c", "sw03_164a", "sw03_165a", "sw03_165b", "sw03_173b")  # played to in the experiments of Miller and others 2009
 COPIED, TWICE = "sw19_243a", "sw19_248a"  # a click list copied from 241a, and the second tag on the whale of 248b
+SONAR = ("sw05_199a", "sw05_199b", "sw05_199c", "sw17_182a", "sw19_255b", "sw19_255c")  # minutes called Baseline carry a mark of a sonar here (S23, tagged-course/norway): never counted as undisturbed
 SEEN = ("sw05_196a", "sw09_153a", "sw10_147a", "sw10_149a", "sw10_150a", "sw16_131a", "sw16_134a", "sw19_253b", "sw19_259a")  # counted from depth by a reviewer before this plan
 FAIS = ("pm10_211b", "pm10_222a", "pm10_222b", "pm10_226a", "pm10_228a", "pm10_228b", "pm10_230a")
 WORN = {"sw14_119a": 0, "sw14_119b": 1870.17}, {"sw15_061b": 0, "sw15_061c": 3833.84}, {"sw15_078a": 0, "sw15_078b": 1224.22, "sw15_078c": 2466.84}, {"sw15_090a": 0, "sw15_090b": 1449.72}, {
     "sw15_091a": 0, "sw15_091b": 2011.47}  # worn at the same time. Seconds to add to the clock of each to get that of the first (#429), good to 20 s
+SKIP = "sw15_091a", 6432, 11.23  # calls and pressure of this tag skip so many seconds here, its clicks do not (#429)
 NAMES = ["m60", *(f"s{w}" for w in WATCH), "m180", *(f"l{w}" for w in LONG), "silences", *(f"d{w}" for w in DELAY)]
 
 
@@ -101,7 +103,7 @@ def line(name, k, count):
 
 
 def ratio(first, names):
-    return lambda k: k[names].to_numpy(float).sum(0) / max(k[first].sum(), 1e-9)
+    return lambda k: k[names].to_numpy(float).sum(0) / (k[first].sum() or np.nan)
 
 
 def head(name, waits):
@@ -122,7 +124,7 @@ def score(k=None):
         v, *_ = line(f"{name}, {len(x)} tags, {x.block.nunique()} blocks, {x.m60.sum() / 60:.0f} h", x, hour)
         if x.block.nunique() > 5:
             out = [hour(x[x.block != b])[1] for b in x.block.unique()]
-            print(f"      30 min with any one block left out: {100 * min(out):.0f} to {100 * max(out):.0f}. Another 30 min would hear {100 * (1 - v[3] / max(v[1], 1e-9)):.0f}% of those missed")
+            print(f"      30 min with any one block left out: {100 * min(out):.0f} to {100 * max(out):.0f}. Another 30 min would hear {100 * (1 - v[3] / v[1]) if v[1] else np.nan:.0f}% of those missed")
     print("OTHER READINGS")
     for name, x in (("Gulf, nothing left out as a hole", k[(k.kind == "kept") & (k.place == "GoM")]), ("the three groups, nothing left out as a hole", k[(k.kind == "kept") & k.place.isin(S.GROUPS)]),
                     ("Norway, nothing left out as a hole", k[(k.kind == "kept") & (k.place == "Norway")]),
@@ -187,7 +189,7 @@ def load(clall, known, cycles, s148m, s160w, *_):
     q = rdata.read_rda(s148m)["mtab"].rename(columns=str)
     j = rdata.read_rda(s160w)["mtab"].rename(columns=str)
     calm = ["Baseline", "Tagging", "Post Tagging"]
-    marks = [(str(tag), x.sfromtot, x.depth_first, x.RC_prop + x.BUZZ_prop, ~x.Session.astype(str).isin(calm)) for tag, x in q.sort_values("sfromtot").groupby(q.Tag_ID.astype(str))]
+    marks = [(str(tag), x.sfromtot, x.depth_first, x.RC_prop.add(x.BUZZ_prop, fill_value=0), ~x.Session.astype(str).isin(calm)) for tag, x in q.sort_values("sfromtot").groupby(q.Tag_ID.astype(str))]
     marks += [(str(tag), x.datetime - x.datetime.min(), x.depth_first, x.BUZZ_pres, (x.SEL_max_incr.fillna(0) > 0) | x.NS.fillna(False).astype(bool) | x.TS.fillna(False).astype(bool)) for tag, x in j.sort_values("datetime").groupby(j.ind.astype(str))
               if str(tag) in c and str(tag) not in (COPIED, TWICE)]
     for tag, u, depth, clicking, loud in marks:
@@ -198,7 +200,8 @@ def load(clall, known, cycles, s148m, s160w, *_):
         has = np.histogram(t, np.append(u, u[-1] + 60))[0] > 0 if len(t) else np.zeros(len(u), bool)
         add = u[(np.nan_to_num(clicking) > 0) & ~has] + 30  # minutes that the field team marked as clicking and the click table lacks: one click in the middle
         dark = np.isnan(clicking) & ~((u >= t[0]) & (u <= t[-1]) if len(t) else np.zeros(len(u), bool))  # neither the team nor the table knows
-        norway[tag] = dict(place="Norway", t=np.sort(np.concatenate([t, add])), holes=[(x, x + 60) for x in u[dark]], u=u, depth=depth, calm=u < (u[loud > 0][0] if loud.any() else np.inf), apart=off, added=len(add), dark=dark.sum())
+        first = -np.inf if tag in SONAR else u[loud > 0][0] if loud.any() else np.inf
+        norway[tag] = dict(place="Norway", t=np.sort(np.concatenate([t, add])), holes=listed.get(tag, {}).get("holes", []) + [(x, x + 60) for x in u[dark]], u=u, depth=depth, calm=u < first, apart=off, added=len(add), dark=dark.sum())
     return listed, norway
 
 
@@ -223,7 +226,7 @@ def rows(listed, norway):
         out.append(("main", *about, *row(x["t"], x["holes"])))
         out.append(("kept", *about, *row(x["t"], ())))
         out.append(("late", *about, *row(x["t"], x["holes"], on.get(tag, 0) + 3600)))
-    return pd.DataFrame(out, columns=["kind", "place", "block", "tag", "note", *NAMES]).round(3)
+    return pd.DataFrame(out, columns=["kind", "place", "block", "tag", "note", *NAMES])
 
 
 # ---- the group, and measured depth
@@ -238,18 +241,20 @@ def group(listed, calls):
     for tag in S.DOMINICA:
         t, holes = listed[tag]["t"], listed[tag]["holes"]
         s = coda.TsTo[coda.Tag == tag[:2] + tag[5:]].to_numpy(float)
+        s = s + SKIP[2] * (s >= SKIP[1]) if tag == SKIP[0] else s
         if len(s):
             now = np.arange(t[0] + 3600, t[-1], STEP)
             now = now[ago(now, t, holes)[1]]
             one.append((b[tag], *silent(now, t, (), WATCH)))
             also.append((b[tag], *silent(now, np.sort(np.concatenate([t, s])), (), WATCH)))
     for day in WORN:
-        x = [(listed[tag]["t"] + h, [(a + h, b + h) for a, b in listed[tag]["holes"]]) for tag, h in day.items()]
-        now = np.arange(max(t[0] for t, _ in x) + 3600, min(t[-1] for t, _ in x), STEP)
-        now = now[np.all([ago(now, t, holes)[1] for t, holes in x], 0)]
+        x = [listed[tag]["t"] + h for tag, h in day.items()]
+        holes = [(a + h, b + h) for tag, h in day.items() for a, b in listed[tag]["holes"]]
+        now = np.arange(max(t[0] for t in x) + 3600, min(t[-1] for t in x), STEP)
+        now = now[np.all([ago(now, t, holes)[1] for t in x], 0)]
         first = b[next(iter(day))]
-        alone.append((first, *np.mean([silent(now, t, (), WATCH) for t, _ in x], 0)))
-        any_.append((first, *silent(now, np.sort(np.concatenate([t for t, _ in x])), (), WATCH)))
+        alone.append((first, *np.mean([silent(now, t, (), WATCH) for t in x], 0)))
+        any_.append((first, *silent(now, np.sort(np.concatenate(x)), (), WATCH)))
     for name, r in ((f"its clicks, {len(one)} tags with a list of calls", one), ("its clicks or any call listed on its tag", also), (f"its clicks, mean of those worn together, {len(alone)} days", alone), ("a click of any of them", any_)):
         k = pd.DataFrame(r, columns=["block", "m", *map(str, WATCH)])
         line(f"{name}, {k.m.sum() / 60:.0f} h", k, ratio("m", list(map(str, WATCH))))
@@ -270,6 +275,7 @@ def depths(listed, norway, deep):
     dom = {}
     for tag, p in deep.items():
         t, now = listed[tag]["t"], np.arange(len(p), dtype=float)
+        now = now + SKIP[2] * (now >= SKIP[1]) if tag == SKIP[0] else now
         a, ok = ago(now, t, listed[tag]["holes"])
         dom[tag] = a[ok & (p < SHALLOW)]
     line(f"Dominica, {len(dom)} tags, {sum(map(len, dom.values())) / 3600:.0f} h", table(dom, "Dominica"), f)
@@ -283,16 +289,18 @@ def depths(listed, norway, deep):
         return table({k: v for k, v in out.items() if len(v)}, "Norway")
 
     b = blocks({tag: "Norway" for tag in norway})
-    fresh = [tag for tag in norway if b[tag] not in {b[s] for s in SEEN}]
+    fresh = [tag for tag, x in norway.items() if b[tag] not in {b[s] for s in SEEN} and x["calm"].any()]
     x = off(fresh, calm=True)
     v, low, high = line(f"NORWAY, not seen before, before any sonar, {len(x)} tags, {x.block.nunique()} blocks, {x.m.sum() / 60:.0f} h", x, f)
     i = S.HOLD.index(30)
     word = "yes" if low[i] >= 0.9 else "no" if high[i] < 0.9 else "cannot tell"
+    out = [f(x[x.block != b])[i] for b in x.block.unique()]
+    print(f"      30 min with any one block left out: {100 * min(out):.0f} to {100 * max(out):.0f}")
     whole = pd.read_csv(HERE.parent / "buzz-marks/recordings.csv").query("whole == 'yes'").recording.tolist()
-    for name, tags, more in (("the same tags, all the time", fresh, {}), (f"Norway, all {len(norway)} tags, before any sonar", norway, dict(calm=True)), (f"Norway, all {len(norway)} tags, all the time", norway, {}),
+    for name, tags, more in (("the same tags, all the time", fresh, {}), ("Norway, all tags, before any sonar", norway, dict(calm=True)), ("Norway, all tags, all the time", norway, {}),
                              ("   above 10 m", norway, dict(top=10)), ("   above 20 m", norway, dict(top=20)), ("   only the click lists found whole (#2964)", [t for t in norway if t in whole], {})):
         x = off(tags, **more)
-        line(f"{name}, {x.m.sum() / 60:.0f} h", x, f)
+        line(f"{name}, {len(x)} tags, {x.m.sum() / 60:.0f} h", x, f)
     print(f"ANSWER to the forecast that 30 minutes cover 90% for undisturbed males off Norway: {word}")
 
 
@@ -303,10 +311,10 @@ def check(*files):
     print(len(listed), "listed tags,", {p: (len(x), f"{x.block.nunique()} blocks") for p, x in m.groupby("place")})
     print("holes:", sum(len(merge(x["holes"])) for x in listed.values()), "on", sum(bool(x["holes"]) for x in listed.values()), "tags. Silences left out for them:", int(k[k.kind == "kept"].silences.sum() - m.silences.sum()), "of", int(k[k.kind == "kept"].silences.sum()))
     b = blocks({tag: "Norway" for tag in norway})
-    fresh = [tag for tag in norway if b[tag] not in {b[s] for s in SEEN}]
-    print(f"Norway with depth: {len(norway)} tags in {len(set(b.values()))} blocks. For the forecast {len(fresh)} in {len({b[t] for t in fresh})}: {', '.join(fresh)}")
+    fresh = [tag for tag, x in norway.items() if b[tag] not in {b[s] for s in SEEN} and x["calm"].any()]
+    print(f"Norway with depth: {len(norway)} tags in {len(set(b.values()))} blocks. For the forecast {len(fresh)} in {len({b[t] for t in fresh})}, {sum(norway[t]['calm'].sum() for t in fresh) / 60:.0f} h before any sonar: {', '.join(fresh)}")
     for tag, x in norway.items():
-        print(f"  {tag}: depths {x['apart']:.2f} m apart, {x['added']} minutes of clicking added, {x['dark']} minutes unknown, {x['calm'].sum() / 60:.1f} of {len(x['u']) / 60:.1f} h before any sonar")
+        print(f"  {tag}: depths {x['apart']:.2f} m apart, {x['added']} minutes of clicking added, {x['dark']} minutes unknown, {len(merge(listed.get(tag, {}).get('holes', [])))} holes of the click table, {x['calm'].sum() / 60:.1f} of {len(x['u']) / 60:.1f} h before any sonar")
 
 
 def count(*files):

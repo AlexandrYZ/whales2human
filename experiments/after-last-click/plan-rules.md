@@ -40,21 +40,21 @@ S429C and S160W name no licence. Stored here is one row for each tag: minutes, a
 1. **A watch.** Moments stand every ten seconds from one hour after the first listed click to the last. At each we ask for the time since the last click. So watches of 20, 30, 45 and 60 minutes are read at the same moments. Longer ones, up to three hours, start three hours after the first click
 2. **Holes in the table.** The dive cycles are laid along the click times where their numbers of clicks fit best (summed difference 0.6% of all clicks in the middle, 5.7% at most). A cycle with less than a tenth of its tag's usual number of clicks is a hole: the whale may have hunted in silence, or somebody did not mark its clicks. We cannot say which, so it does not count for silence. The hour in which `pm10_230a` recorded no sound ([Oliveira 2016](https://www.marinebioacoustics.com/files/2016/Oliveira_etal_2016.pdf#page=4)) is a hole too. A moment counts if at most five minutes since the last click lie in a hole
 3. **A delay:** silences of six minutes or more that ended with a click, and how many of them are longer
-4. **Measured depth:** seconds (Dominica) or minute marks (Norway) above 15 m, by the time since the last click. Off Norway the field team's minutes are added to the click table, because three lists of 2005 lack much
+4. **Measured depth:** seconds (Dominica) or minute marks (Norway) above 15 m, by the time since the last click, from the first click until the tag came off or the sound ended. Off Norway the field team's minutes are added to the click table, because three lists of 2005 lack much. A minute in which only the team marked clicks counts as one click in its middle. Holes count as in rule 2
 5. **Two Norwegian records are left out:** `sw19_243a`, whose click list is [a copy of another](../buzz-marks/README.md#the-click-lists-of-s429c), and `sw19_248a`, the second tag on the whale of `248b`
 6. **Ranges of 95%** come from drawing blocks anew, 2,000 times. Tags of one place whose days follow each other are one block, because they may sit on whales that rest together. With five blocks or fewer there is no range. For 30 minutes we also leave out one block after the other
 7. The Gulf is the row for the American rule. Around Britain there are mostly males, so Norway is the row for the British one
 
 ## Forecast
 
-**Undisturbed males off Norway: 30 minutes cover 90% of their time above 15 m.** This is the forecast of the first plan on 22 tags that nobody has counted for it, in 15 blocks that share no day with the nine of the reviewer, before the first sonar run or playback. It holds if the whole range is 90% or more, and fails if it is under 90%.
+**Undisturbed males off Norway: 30 minutes cover 90% of their time above 15 m.** This is the forecast of the first plan on 18 tags that nobody has counted for it, in 14 blocks that share no day with the nine of the reviewer, 105 hours before the first sonar run or playback. Tags with a mark of a sonar in minutes that S148M calls Baseline are not among them, by [an earlier check](../tagged-course/norway/blind.txt) and by S23. It holds if the whole range is 90% or more, and fails if it is under 90%.
 
 **For questions 1 and 2 there is no forecast, because we have seen too much.** From the first count we know the lengths of the silences: where there are groups of females 30% last longer than 20 minutes and 13% longer than 30, for grown males 10 and 6%.
 
 ## Beside it
 
-- With nothing left out as a hole. Without the first hour of each whale with a tag. The Gulf without the eight whales of the airgun experiments, the longest silences may be theirs. The Azores without two tags whose sound files had errors. Off Norway 31 more tags that met sonar
-- **Does the group give the whale away?** Off Dominica, at the same moments: its clicks, or also every call listed on its tag. And its clicks, or those of any whale that wore a tag at the time, on five days
+- With nothing left out as a hole. Without the first hour of each whale with a tag. The Gulf without the eight whales of the airgun experiments, the longest silences may be theirs. The Azores without two tags whose sound files had errors. Off Norway 31 more tags that met sonar, one of them only in the field team's minutes
+- **Does the group give the whale away?** Off Dominica, at the same moments: its clicks, or also every call listed on its tag. And its clicks, or those of any whale that wore a tag at the time, on five days. A hole of one counts for all
 - The seven whales off the Azores from which [Fais and others 2016](https://doi.org/10.1371/journal.pone.0150660) worked out that a survey ship misses 8%, because a whale can be silent for the whole 43 minutes in which it could be heard. It is another calculation on the same animals, so no check from outside
 
 ## What it will not tell
@@ -68,6 +68,6 @@ S429C and S160W name no licence. Stored here is one row for each tag: minutes, a
 
 ## What changed before the count
 
-The first version asked for each length of watch at other moments, rounded silences to a tenth of a minute, took the copied list of `243a` as a whale of its own, compared companions over different hours, and drew single days anew although whales stay together for longer. It also wanted to mend the guess of the time at the surface. That is gone.
+The first version asked for each length of watch at other moments, rounded silences to a tenth of a minute, took the copied list of `243a` as a whale of its own, compared companions over different hours, and drew single days anew although whales stay together for longer. It also wanted to mend the guess of the time at the surface. That is gone. A second look, at 06:26 UTC, found that `sw05_199a`, `b` and `c` met sonar in minutes that the table calls Baseline. They left the forecast, still before the count.
 
 The program was run on made-up whales whose answer is known ([output](rules-made.txt)), and on the real tables only to see whether they fit together ([output](rules-check.txt)). It printed no length of any silence.
