@@ -65,7 +65,7 @@ def main():
             nc, dur = pfloat(r.get("nClicks")), pfloat(r.get("Duration"))
             if nc is None or int(round(nc)) != 5 or dur is None or dur <= 0:
                 continue
-            rows.append({"date": (r.get("Date") or "").strip(), "unit": (r.get("Unit") or "").strip(), "dur": dur, "icis": icis})
+            rows.append({"date": (r.get("Date") or "").strip().replace("-", "/"), "unit": (r.get("Unit") or "").strip(), "dur": dur, "icis": icis})
     scored = json.loads(args.score_json.read_text(encoding="utf-8"))["results"]
     max_diff = 0.0
     for spec in ("P1", "G1", "G2", "G3", "G4"):

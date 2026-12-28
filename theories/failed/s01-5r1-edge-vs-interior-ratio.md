@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-Following up `T-4130`, within strictly regular `5R1` 5-click codas (`nClicks == 5`, 4 intervals) in reused `S01`, does `ln(mean(ICI1, ICI4) / mean(ICI2, ICI3))` differ systematically from zero across recording dates? Across `58` qualifying dates (`1459` `5R1` codas), `P1` is **`-0.0182`** (`20/58` positive dates, `p = 0.0631`, 95% CI `[-0.0367, 0.0005]`). Guards: `G1` `-0.0081` (`U=46`, `p=0.3654`), `G2` `-0.0098` (`U=10`, `p=0.4751`), `G3` `-0.0229` (`U=57`, `p=0.0184`), `G4` `-0.0182` (`U=58`, `p=0.0675`). Outcome: **`NOT_SUPPORTED`**.
+Following up `T-4130`, within strictly regular `5R1` 5-click codas (`nClicks == 5`, 4 intervals) in reused `S01`, does `ln(mean(ICI1, ICI4) / mean(ICI2, ICI3))` differ systematically from zero across recording dates? Across `55` qualifying calendar dates (`1459` items), `P1` is **`-0.0174`** (`19/55` positive, `p = 0.0815`, 95% CI `[-0.0364, 0.0015]`). Guards: `G1` `-0.0064` (`U=43`, `p=0.4850`), `G2` `-0.0098` (`U=10`, `p=0.4751`), `G3` `-0.0224` (`U=54`, `p=0.0253`), `G4` `-0.0174` (`U=55`, `p=0.0844`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units | Codas | `mean_stat` | `p_val` | Pos units | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (All `5R1` codas with 4 positive ICIs (`>= 6` codas/date).) | 58 | 1459 | `-0.0182` | `0.0631` | `20/58` | `[-0.0367, 0.0005]` |
-| **`G1`** (High-sample dates only (`>= 10` codas/date).) | 46 | 1369 | `-0.0081` | `0.3654` | `18/46` | `[-0.0259, 0.0085]` |
+| **`P1`** (All `5R1` codas with 4 positive ICIs (`>= 6` codas/date).) | 55 | 1459 | `-0.0174` | `0.0815` | `19/55` | `[-0.0364, 0.0015]` |
+| **`G1`** (High-sample dates only (`>= 10` codas/date).) | 43 | 1369 | `-0.0064` | `0.4850` | `17/43` | `[-0.0231, 0.0116]` |
 | **`G2`** (Clustered by social `Unit` (excluding empty/`UNK`).) | 10 | 1510 | `-0.0098` | `0.4751` | `3/10` | `[-0.0342, 0.0162]` |
-| **`G3`** (Trimmed duration `0.3 <= Duration <= 1.5` s (`>= 6` codas/date).) | 57 | 1399 | `-0.0229` | `0.0184` | `19/57` | `[-0.0411, -0.0046]` |
-| **`G4`** (Known social units only (`Unit` non-empty and `!= 'UNK'`, by date).) | 58 | 1459 | `-0.0182` | `0.0675` | `20/58` | `[-0.0369, 0.0005]` |
+| **`G3`** (Trimmed duration `0.3 <= Duration <= 1.5` s (`>= 6` codas/date).) | 54 | 1399 | `-0.0224` | `0.0253` | `18/54` | `[-0.0417, -0.0040]` |
+| **`G4`** (Known social units only (`Unit` non-empty and `!= 'UNK'`, by date).) | 55 | 1459 | `-0.0174` | `0.0844` | `19/55` | `[-0.0367, 0.0015]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Coda-type classification edges (borderline `1+4` or `4+1` codas grouped into `5R1`) or social-unit variation (`G2`).
 - **Next decisive test:** Test edge-vs-interior lengthening within regular 5-click codas across independent Pacific and Mediterranean clans.
+
+
+
+**Date normalization & one-copy-per-call sensitivity (`tools/coda-pairs.csv`):** Normalizing `/` and `-` date separators consolidates `58` raw strings into `55` calendar dates (`P1 = -0.0174`, `1459` rows, `p = 0.0815`). Keeping one copy per linked call in `tools/coda-pairs.csv` (`100` later-listed duplicate rows dropped) gives `1359` codas across `55` calendar dates with `P1 = -0.0174` (`p = 0.0805`).
 
 ## Reproduction
 
