@@ -7,6 +7,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
+| [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
 | [T-3860 · Matching intervening calls](common-history.md) | One unequal list reversed the ranking. | Keep both recorder histories. |
 | [T-3842 · Two recorder switches](view-history.md) | The full ranking reversed on omitting one score. | Separate gap measurements from history. |
 | [T-3829 · Later source disputes](prefix-veto.md) | Changing the cutoff also changed fitted forecasts. | Freeze source decisions as they happen. |
@@ -17,6 +18,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [Ascent loss](ascent-loss.md) | Training on absolute deviations erased the four-second ascent gain. | Check how often the speed forecast is already exact. |
 | [T-3688 · One depth path](path-check.md) | A single path retained most of the ascent gain. | Compare with signed steps and shifted timing. |
 | [T-3794 · Exclude moving bottom reflections from median delay](moving-bottom.md) | Only 33/129 Atlantic and 1/43 Pacific matches excluded, below 75%. | Check direct and reflected spacing within each half and measure movement. |
+| [T-3914 · Did a clan match restart calling in Chile?](playback-restarts.md) | Of 66 listed bouts, 20 support same-day Short vs Regular comparisons after quiet. Differences by group 0, +50 and −100 pp. Earlier activity already differs by −50.79 pp. | Balance both stimuli within state and verify reception in new groups. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
 | [One call at a time](call-influence.md) | No single deletion reversed the leading ascent gain. | Refit before concluding a forecast survives. |
 | [T-3622 · Spacing of intervening clicks](paired-gapbalance.md) | Weighting even spacing lost to starts on the leading ascent forecast. | Match counts and vary placement. |
