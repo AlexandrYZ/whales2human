@@ -93,8 +93,9 @@ interval includes one. An increase in effort remains unresolved.
 
 We repeated [@sergey-nechaev’s check](https://github.com/DenisSergeevitch/whales2human/pull/4492#pullrequestreview-6533554562)
 with [corrected pitch and heading](../posture-audit/turned.py) and found
-elevated turn rates both before codas, 3.84 (1.56 to 9.43), and in the
-“only after” comparison, 2.10 (1.06 to 4.19). With all axes corrected,
+an elevated turn rate in the “Before, complete score before the next
+onset” row, [3.84 (1.56 to 9.43)](angles.txt) compared with 4.17 above,
+and in the “Only after” row, 2.10 (1.06 to 4.19). With all axes corrected,
 the later ratio is 1.91 (0.99 to 3.68), earlier effort remains uncertain
 at 2.24 (0.90 to 4.82), and the upper limit for turns measured entirely on
 either side of the 57 first codas rises from 2.13 to 2.42.
@@ -119,6 +120,21 @@ do
 done
 ```
 
-Expect seven empty diffs. [All codas](all_calls.py) rebuilds both time masks and matched counts, checks them against the parent code and verifies point estimates with a separate root solver. [Diagnostics](boundaries.py) followed the first count. [Independent extraction](first.py) shares the S06 repairs but uses separate time bins, vector operations and event selection. All 3,525 marks agree with the published detector. [Simulation](plant.py) uses that detector on the constructed traces. [A second check](check.py) reconstructs call widths, counts by integer timing inequalities and deletes the dates explicitly. It checks all four distributions and compares 12 intervals directly to the original routine ([output](check.txt)).
+Expect seven empty diffs. To repeat the [angle check](angles.py), run
+the following from the same directory. The counts in [first.py](first.py)
+are checked against the original 16 turns after and 25 before. The
+separate check counts turns on each set of axes, including the repaired
+14 after and 26 before. The wrapper reports the fields it changes on
+standard error. Expect an empty diff on standard output.
+
+```sh
+for mode in raw both whole
+do
+    echo "$mode"
+    python3 -IB experiments/posture-audit/turned.py "$mode" "$d/angles.py" "$RETAG" "$S06"
+done | diff - "$d/angles.txt"
+```
+
+[All codas](all_calls.py) rebuilds both time masks and matched counts, checks them against the parent code and verifies point estimates with a separate root solver. [Diagnostics](boundaries.py) followed the first count. [Independent extraction](first.py) shares the S06 repairs but uses separate time bins, vector operations and event selection. All 3,525 marks agree with the published detector. [Simulation](plant.py) uses that detector on the constructed traces. [A second check](check.py) reconstructs call widths, counts by integer timing inequalities and deletes the dates explicitly. It checks all four distributions and compares 12 intervals directly to the original routine ([output](check.txt)).
 
 [Effort replay](effort.py) uses direct convolutions and matches all 2,505 marked seconds from the parent detector. The first run stopped after the field counts when the synthetic check received one depth value per second instead of one per sample. Repeating the same constant depth at the sampling rate fixed the example and left all field counts unchanged. [Independent timing check](effort_check.py) starts from the parent marks, enumerates supporting sample times and verifies all 11 dates and three intervals ([output](effort_check.txt)).
