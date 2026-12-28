@@ -19,3 +19,11 @@
 **What was seen before:** the number of tracks (804 and 507), and made-up whales ([pointing.py](pointing.py) `made`). That pitch hardly goes with pace off Norway is known ([T-2979](../../theories/failed/s299r-rc-pitch-vs-click-pace.md)). With pace and pointing of these tags together we have looked at nothing.
 
 **What it cannot tell.** These are females and young off Dominica and a few males off Norway, not the whales at our recorders. The beam itself may change its shape. And where the tag says that the body points, the beam need not go.
+
+## After the count
+
+*Counted once, on 28 December 2026 at 04:45:37 UTC, from commit `ba6fbba2da` ([output](pointing.txt)). The text above is as it was then.*
+
+**Cannot tell: +0.3 dB (-0.3 to +0.9),** 804 tracks of 23 tags. The other widths and floors of the beam give 0.2 to 0.4. It hangs on where the beam goes: 10 degrees above the axis of the body it is +1.2 (0.6 to 1.7), 10 degrees below -0.8 (-1.4 to -0.2). The males off Norway: +1.0 (-0.1 to +2.6).
+
+The 13 kHz for the directivity are our assumption. The summary of Zimmer and others gives 26.7 dB and no frequency, and we could not open the paper itself.
