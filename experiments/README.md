@@ -66943,3 +66943,15 @@ python3 -IB check.py "$DATA"
 Expect six tests, 777 original pairs, 340 measured windows and 37
 rises with the click run still continuing. Keep `$D` private.
 
+### T-4075 · Foraging buzz apparent click level (zpeak0) vs. start depth in S299R
+
+[Result](../theories/failed/s299r-buzz-click-level-vs-depth.md) · [plan](s299r-buzz-click-level-vs-depth/plan.md) · [scorer](s299r-buzz-click-level-vs-depth/score.py) · [independent stdlib check](s299r-buzz-click-level-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-click-level-vs-depth/score.py --self-test
+python3 -I experiments/s299r-buzz-click-level-vs-depth/score.py --data-dir "$D" --json-out "$D/t4075.json"
+python3 -I experiments/s299r-buzz-click-level-vs-depth/check.py --data-dir "$D" --score-json "$D/t4075.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.3829`, `p_day = 0.00195`), and `CHECK_PASS max_diff=1.110e-16`.
+
