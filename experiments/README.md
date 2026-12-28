@@ -66084,3 +66084,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 [T-4024 plan](gap-halves/plan.md) · [Replay](gap-halves/README.md) · [Report](../theories/failed/gap-halves.md). Separate order and position in #4015.
 
+
+## Rise in individual seconds
+
+[T-4046 plan](rise-steps/plan.md) · [Replay](rise-steps/README.md) · [Report](../theories/failed/rise-steps.md). Score one-second rises in #3937.
