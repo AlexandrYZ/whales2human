@@ -23,35 +23,42 @@ N = int(LONG / BIN)
 BEATS = np.arange(0.47, 2.67, 1e-4)  # a second: periods of 0.375 to 2.13 s, those that the authors' rule lets through
 AT = np.rint(np.outer(np.arange(1, LINES + 1), BEATS) * LONG).astype(np.int32)
 LEAST, STRONG = 20, 10  # finds in a window, and the strength from which we call it a clock
-NEAR = 0.015  # s: a find this close to the beat keeps it
+NEAR = 0.01  # s: a find this close to the beat keeps it
 
 
-def beat(t):
-    """The strongest beat among the finds of one window: its strength and period. Strength 1 is what finds at random give"""
+def beats(t):
+    """The beats among the finds of one window that are strong enough, at most five: strength and period. Finds at random give strength 1"""
     x = np.bincount((t / BIN).astype(int), minlength=N)[:N].astype(np.float32)
     p = np.abs(scipy.fft.rfft(x)) ** 2 / len(t)
     s = p[AT].mean(axis=0)
-    i = int(np.argmax(s))
-    return float(s[i]), 1 / BEATS[i]
+    out = []
+    while len(out) < 5:
+        i = int(np.argmax(s))
+        if s[i] < STRONG:
+            break
+        out.append((float(s[i]), 1 / BEATS[i]))
+        s[max(0, i - 40) : i + 41] = 0
+    return out
 
 
-def day_of(t):
-    """Windows of a day as (begin, finds, strength, period)"""
+def clocks_of(t):
+    """The clocks of a day as (begin of the window, strength, period)"""
     out = []
     for a in np.arange(0, 86400 - LONG / 2, LONG / 2):
         i, j = np.searchsorted(t, (a, a + LONG))
         if j - i >= LEAST:
-            out.append((a, j - i, *beat(t[i:j] - a)))
-    return np.array(out).reshape(-1, 4)
+            out += [(a, *b) for b in beats(t[i:j] - a)]
+    return out
 
 
-def exact(t, period):
-    """Period and phase of a clock that was found, to a few millionths of a second"""
-    f = 1 / period + np.arange(-3e-4, 3e-4, 1e-5)
-    wave = np.exp(-2j * np.pi * np.outer(f, t))
-    power = sum(np.abs((wave**h).sum(axis=1)) ** 2 for h in range(1, LINES + 1))
-    i = int(np.argmax(power))
-    return 1 / f[i], np.angle(np.exp(2j * np.pi * f[i] * t).sum()) / 2 / np.pi / f[i]
+def keeps(x, period):
+    """Do four of five finds of a row stand within 10 ms of one beat, or of its half, third or fourth part?"""
+    for part in (1, 2, 3, 4):
+        p = period / part
+        off = x - np.angle(np.exp(2j * np.pi * x / p).sum()) / 2 / np.pi * p
+        if p >= 0.15 and (np.abs((off + p / 2) % p - p / 2) < NEAR).mean() >= 0.8:
+            return True
+    return False
 
 
 def rows(t):
@@ -70,16 +77,10 @@ def rows(t):
 
 
 def judge(t):
-    """Rows of a day, how many of them keep the beat of a clock, windows with a clock, the period of the strongest"""
-    w = day_of(t)
-    w = w[w[:, 2] >= STRONG]
-    on = np.zeros(len(t), bool)
-    for a, _, _, period in w:
-        i, j = np.searchsorted(t, (a, a + LONG))
-        period, phase = exact(t[i:j] - a, period)
-        on[i:j] |= np.abs((t[i:j] - a - phase + period / 2) % period - period / 2) < NEAR
-    r = rows(t)
-    return len(r), sum(on[i : j + 1].mean() >= 0.8 for i, j in r), len(w), round(float(w[np.argmax(w[:, 2]), 3]), 4) if len(w) else None
+    """Rows of a day, how many of them keep the beat of a clock, minutes with a clock, the period of the strongest"""
+    w, r = clocks_of(t), rows(t)
+    on = sum(any(a <= (t[i] + t[j]) / 2 < a + LONG and keeps(t[i : j + 1], period) for a, _, period in w) for i, j in r)
+    return len(r), on, round(len({a for a, _, _ in w}) * LONG / 2 / 60, 1), round(max(w, key=lambda x: x[1])[2], 4) if w else None
 
 
 def times(day):
@@ -121,13 +122,13 @@ if __name__ == "__main__":
         attempt()
     else:
         with Pool(int(sys.argv[4]) if len(sys.argv) > 4 else 4, chance.tables, sys.argv[2:3]) as pool:
-            q = pd.DataFrame(pool.imap(one, sorted(chance.TABLES.names), chunksize=20), columns=["date", "rows", "on_a_clock", "windows_with_a_clock", "period"]).set_index("date")
+            q = pd.DataFrame(pool.imap(one, sorted(chance.TABLES.names), chunksize=20), columns=["date", "rows", "on_a_clock", "minutes_with_a_clock", "period"]).set_index("date")
         q["published"] = pd.read_csv(pathlib.Path(sys.argv[3]) / "presence.csv").set_index("date").yn
         q.to_csv(HERE / "clocks.csv")
         assert ((q.rows > 0) == (q.published > 0)).all()
-        print("year  days  with whales as published  days with a clock  days whose rows are all on a clock  share without them")
+        print("year  days  with whales as published  days with a clock  rows, of them on a clock  days whose rows are all on a clock  share without them")
         for y, g in q.groupby(q.index.str[:4]):
             alone = (g.rows > 0) & (g.on_a_clock == g.rows)
             print(
-                f"{y}  {len(g):4}  {int(g.published.sum()):5} ({100 * g.published.mean():.1f}%)  {int((g.windows_with_a_clock > 0).sum()):5}  {int(alone.sum()):5}  {100 * (g.published.sum() - alone.sum()) / len(g):.1f}%"
+                f"{y}  {len(g):4}  {int(g.published.sum()):5} ({100 * g.published.mean():.1f}%)  {int((g.minutes_with_a_clock > 0).sum()):5}  {int(g.rows.sum()):6,}  {100 * g.on_a_clock.sum() / g.rows.sum():4.1f}%  {int(alone.sum()):5}  {100 * (g.published.sum() - alone.sum()) / len(g):.1f}%"
             )
