@@ -40,7 +40,7 @@ On recorders in the Atlantic, whales that hunted near a caller clicked about 3% 
 
 **1. Calls.** In [T-2886's list of moments](../gulf-mended/after-a-call/listeners.csv) we take the calls that begin a bout (120 s or more without a call before) while the echo line of a hunting whale could be followed up to them (`what` = bout, `delay` not empty). Left out are 16 that T-2886 [struck out by eye](../after-a-call/looks.csv) (it looked at 172 calls), 5 that are no longer in the [mended](../gulf-mended/gulf-fast-start/) [tables](../gulf-mended/gulf-fast-start/) of calls, and 15 whose first click comes before second 40 of its file or whose last one comes after second 3,575. That leaves 535 calls in 85 encounters. At most five of each encounter are drawn by lot (numpy, `default_rng(3198)`, encounters in rising order, the calls of each sorted by recorder and name, the first five of `permutation`): **280 calls**, 171 with fast clicks and 109 slower ones ([calls.csv](calls.csv)). *c0* is the time of the first click, *c1* that of the last.
 
-**2. Clicks.** The sound from 31.5 s plus the length of the call before *c0* up to *c0* goes through the click finder of [T-2871](../gulf-fast-start/plan.md) (its rule 2, with the [mended](../gulf-mended/mended.py) sum). It gives the time, the level above the noise in dB and the shape of every click. We keep clicks up to 0.02 s before *c0*. Clicks within 4 ms of a click of any known call are struck, here and later.
+**2. Clicks.** The sound from 31.5 s plus the length of the call before *c0* up to *c0* goes through the click finder of [T-2871](../gulf-fast-start/plan.md) (its rule 2, with the [mended](../gulf-mended/mended.py) sum). It finds clicks of 18 dB or more above the noise and gives the time, the level in dB and the shape of each. The version is that of 28 December 2026: [whale.py](../gulf-fast-start/whale.py) with SHA-256 `b620a180e6feab2e167a4a57ff9cf764acf3fe51ae4cfaf882f75aa0b1604164` and [mended.py](../gulf-mended/mended.py) with `9f16f58e463fea2e00e7e1a129d38f03fba182ccb75d1acb68ed0c6052d480da`. Our program stops if either is another one. We keep clicks up to 0.02 s before *c0*. Clicks within 4 ms of a click of any known call are struck, here and later.
 
 **3. Likeness** of two clicks is that of T-2871, rule 3: the best correlation of their shapes (samples 10 to 399 of 444, no mean taken off) at shifts of up to 6 samples. If that is below .72, shifts are also tried that lay the main pulse of one on another pulse of the other (up to two pulses of 55% of the height or more, 30 samples or more from the main one and from each other, 3 samples either way). These must be better by more than .08.
 
@@ -54,24 +54,31 @@ On recorders in the Atlantic, whales that hunted near a caller clicked about 3% 
 
 **8. The same without a call.** For all 280 calls everything is done again at the same place moved back by 16 s plus the length of the call. There the 15 s "after" are the 15 s before the call.
 
-**9. The count.** *A* is the mean over the calls that have a number, *B* the same at the places without a call.
+**8a. With as many clicks missing** (*added 10:26 UTC, see [changes](#changes-before-the-score)*). If a whale turns away after the call, if the noise rises or if others fall silent, clicks are missing behind the call. That alone can [look like a slowing](#what-could-it-see). So the places without a call are counted once more, with as many clicks missing there.
+- At each of the 198 calls with a listener, and at its place without a call, we take the ln of (*n₂* + 1) / (*n₁* + 1). *n₁* is the number of clicks in the 15 s before *c0* (up to 0.02 s before it), *n₂* that from 1 to 16 s after *c1*, both after the strikes of rule 2.
+- If the mean at the calls is lower than at the places, we take every click after *c1* of a place to be *x* dB fainter and strike those that are then below 18 dB. *x* is the one of 0, 0.5, 1, … 12 dB that brings the mean at the places nearest to that at the calls. Rules 4 to 7 are done again so at all 280 places.
+- If the mean at the calls is not lower, nothing is struck. If it is higher, the count may read too low, by about 0.1% for every 10% more clicks. We cannot add clicks, so the page then says so.
+
+**9. The count.** *A* is the mean over the calls that have a number, *B* the same at the places without a call, *B′* the same at these places by rule 8a.
 - The chance of *A*: the sum of each encounter keeps or changes its sign by lot, 100,000 times. We count the draws that are as high as what was seen, or higher.
-- The same for *A* − *B*, where an encounter has its sum after the calls over the number of all these calls, less its sum at the places over the number of all those places.
+- The same for *A* − *B*, where an encounter has its sum after the calls over the number of all these calls, less its sum at the places over the number of all those places. And for *A* − *B′* in the same way.
 - 95% limits: encounters drawn with replacement, 10,000 times.
 
 **10. The words.**
 
 | We say | if |
 | --- | --- |
-| **slower after a call, and more than before it** | the chance of *A* is .01 or less, and that of *A* − *B* is .05 or less |
+| **slower after a call, and more than before it** | the chance of *A* is .01 or less, that of *A* − *B* is .05 or less, and that of *A* − *B′* is .05 or less |
 | **slower after a call, but not shown to be more than before it** | only the first |
 | **no slowing shown** | anything else |
 
-With each we say whether a slowing by 3% or by 1.5% is ruled out: whether the upper limit of *A* lies below what this count reads when all listeners slow down by so much, .017 and .009 ([below](#what-could-it-see)).
+If only *A* − *B′* fails, the page says that missing clicks may explain what is seen.
 
-**11. Without a vote:** how many listeners are lost after the calls and at the places without one. Calls with fast clicks and slower ones apart. The count without the encounter that weighs most. And a second way that needs no rows: in the 15 s before and the 15 s after we take the times between all clicks that make a pair by rule 4, are alike by .6 or more and at most 2.2 s apart (8 clicks and 10 pairs at least on each side). We sort their ln into bins of .005 from ln 0.3 to ln 2.7, each with its likeness less .6 as weight, smooth them (a bell of .02), take off the mean of the 81 bins around, and look for the shift of up to .3 at which the two sides fit best. Three more lines were added later, see [changes](#changes-before-the-score).
+With each word we say whether a slowing by 3% or by 1.5% is ruled out: whether the upper limit of *A* lies below what this count reads when all listeners slow down by so much, .017 and .009 ([below](#what-could-it-see)).
 
-**12. A second program,** [second.py](second.py), was written from this text and shares no code with [pace.py](pace.py). It starts from the same clicks. It finds the same 370 listeners, and at the places without a call the same 357 listeners and the same mean at 170 calls. It will count the calls too. If the two disagree, the page says so first.
+**11. Without a vote:** how many listeners are lost after the calls and at the places without one. Calls with fast clicks and slower ones apart. The count without the encounter that weighs most. And a second way that needs no rows: in the 15 s before and the 15 s after we take the times between all clicks that make a pair by rule 4, are alike by .6 or more and at most 2.2 s apart (8 clicks and 10 pairs at least on each side). We sort their ln into bins of .005 from ln 0.3 to ln 2.7, each with its likeness less .6 as weight, smooth them (a bell of .02), take off the mean of the 81 bins around, and look for the shift of up to .3 at which the two sides fit best. Four more lines were added later, see [changes](#changes-before-the-score).
+
+**12. A second program,** [second.py](second.py), was written from this text and shares no code with [pace.py](pace.py). It starts from the same clicks. It finds the same 370 listeners, and at the places without a call the same 357 listeners and the same mean at 170 calls. It will count the calls too. If the two disagree, the page says so first. We have tried both programs on the whole count with stand-ins: behind every call we put the clicks before it once more, in mirrored order, and made them 3 dB fainter. All 1,084 listeners came out the same, and so did *x* and the three means.
 
 ## What could it see
 
@@ -93,12 +100,24 @@ All of this was tried at the places without a call ([output](rehearse.txt)).
 - If nothing happens, a slowing by 3% is ruled out in all of these studies, and one by 1.5% in 83 of 100.
 - The calls of one encounter were drawn one by one. If they share a mood, the real chances are somewhat lower.
 
+**Missing clicks can look like a slowing** ([faint.txt](faint.txt), *added 10:26 UTC*). We took all clicks behind the places without a call to be fainter and struck those that fell below 18 dB. Nobody slows down there, and still:
+
+| Behind the place fainter by | Clicks missing there | Listeners lost | The count reads | "slower" | … "and more than before it", without rule 8a | … with rule 8a |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| *nothing* | 0 | 24% | −0.2% | 0.4% | 0.4% | 0.4% |
+| 3 dB | 38% | 40% | +0.4% | 28% | 21% | 4.9% |
+| 6 dB | 65% | 57% | +0.3% | 17% | 14% | 2.8% |
+| 9 dB | 82% | 76% | +1.0% | 54% | 48% | 4.1% |
+
+*The last three columns: share of 1,000 made-up studies in which all clicks behind the calls are fainter by so much and nobody changes its pace.* A row that has lost its whale goes on with the clicks of another, and where clicks are few the next one is mostly further off. A planted whale that slows down by 3% is still read as before (+1.9% and, with 3 dB less, +2.0%, before the 12% are taken off).
+
 **How it was tried** (*written out at 10:01 UTC*).
 
 - *Planted whales.* 257 of our 370 listeners have 14 steps or more and a roughness of .06 or less (262 by the rounded numbers of the [list](listeners.csv)). At each of the 280 places, twice, we added one of them, drawn by lot from another encounter, with the times, levels and shapes of its own clicks. After its last click it goes back over its own steps and then forth again, so its pace stays what it was. Behind the place every step is longer by 1, 1.5, 3 or 6%. A click is left out where a louder one lies within 4 ms. The whale is found if half of the clicks of a listener or more are its own.
 - *Strange calls.* 5 to 8 clicks, 60 to 300 ms apart, with the shape and level of a loud click from the same sound (24 dB or more), at random from .5 to 15 s behind the place.
 - *Shaken clicks.* Every click is moved by a normal draw with a spread of .1 s, three lots.
 - *Made-up studies.* Changes are drawn from the 170 at the places without a call, less their mean. A call gets what the count reads for the slowing, less half of the change drawn for the place before it, plus .87 of a new draw: the 15 s before the call are in both, once as "before" and once as "after". 15% of the calls with a listener lose all of them, as happened here. Each study has 10,000 draws for the chances and 1,000 for the limits.
+- *Studies with fainter clicks.* Made in the same way. But a call gets what the thinned places read more than the places as they are, the calls lose their listeners as often as the thinned places do, and every place that is drawn brings its change in both states.
 
 ## Is the caller among the listeners?
 
@@ -129,6 +148,14 @@ Where nobody called, the last one gives −0.4% (−1.8 to +1.1), so it can see 
 
 *10:01 UTC.* The rehearsal is [written out](#what-could-it-see). Nothing in it has changed.
 
+*10:26 UTC. The strongest word has become harder to get.* @Tenischev, whose click finder this is, has read the plan and [found no fault that should stop the count](https://github.com/DenisSergeevitch/whales2human/pull/4480#issuecomment-8146845421). One warning came with it: the finder keeps only clicks of 18 dB or more, so a whale that gets a little fainter loses many of its clicks. We tried what that does to the count and saw that it can look like a slowing. So:
+
+- rule 8a is new, and the strongest word needs *A* − *B′* as well. That can take the word away and never give it,
+- one more line without a vote, as @Tenischev suggests: the count with the listeners of 22 dB or more only (316 of the 370, at 177 calls in 69 encounters), and beside it how many listeners are lost below and above 22 dB,
+- rule 2 names the version of the click finder.
+
+The calls, the listeners and the rehearsal came out the same once more.
+
 ## When
 
-The sound after the calls is read and counted **once, not before 28 December 2026, 20:00 UTC**. Until then please look for faults. @Tenischev, these are your calls and your click finder. If you would rather count this yourself, say so, and it is yours.
+The sound after the calls is read and counted **once, not before 28 December 2026, 20:00 UTC**. Until then please look for faults. The calls and the click finder are @Tenischev's, who [leaves the count to us](https://github.com/DenisSergeevitch/whales2human/pull/4480#issuecomment-8146845421).

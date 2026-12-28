@@ -95,10 +95,21 @@ def listen(t, s, W, first, last):
     return out
 
 
-def place(a):
-    folder, r, what = a; name = f"{r['deployment']}_{r['call']}"; parts = [np.load(pathlib.Path(folder) / f"{name}.{p}.npz") for p in (["before", "after"] if what == "call" else ["before"])]; t, s, W = (np.concatenate([p[k] for p in parts]) for k in "tsw"); first, last = float(r["first"]), float(r["last"]); back = 0. if what != "none" else last - first + 16
+def sound(folder, r, what):
+    """Clicks around a call or around its place without one, less those of known calls; and the first and last click of the call, or the same moments there."""
+    name = f"{r['deployment']}_{r['call']}"; parts = [np.load(pathlib.Path(folder) / f"{name}.{p}.npz") for p in (["before", "after"] if what == "call" else ["before"])]; t, s, W = (np.concatenate([p[k] for p in parts]) for k in "tsw"); first, last = float(r["first"]), float(r["last"]); back = 0. if what != "none" else last - first + 16
     if what == "who": k = t < first - .02; t, s, W = t[k], s[k], W[k]
-    known = np.array(CALLS[r["deployment"], r["call"].split("@")[0]]) - back; k = np.array([np.min(np.abs(known - x)) > .004 for x in t], bool) if len(t) else np.zeros(0, bool); return listen(t[k], s[k].astype(float), W[k], first - back, last - back)
+    known = np.array(CALLS[r["deployment"], r["call"].split("@")[0]]) - back; k = np.array([np.min(np.abs(known - x)) > .004 for x in t], bool) if len(t) else np.zeros(0, bool); return t[k], s[k].astype(float), W[k], first - back, last - back
+
+
+def place(a):
+    """a: folder, call, where, and by how many dB all clicks behind it are taken to be fainter (rule 8a)."""
+    folder, r, what, less = a; t, s, W, first, last = sound(folder, r, what); s = s - less * (t > last); k = (s >= 18) | (t <= last); return listen(t[k], s[k], W[k], first, last)
+
+
+def left(a):
+    """Rule 8a: ln of the clicks behind over those before, one added to each, with 0, .5, 1 ... 12 dB less."""
+    t, s, _, first, last = sound(*a); n = ((t >= first - 15) & (t < first - .02)).sum(); u = s[(t >= last + 1) & (t <= last + 16)]; return [math.log(((u >= 18 + x / 2).sum() + 1) / (n + 1)) for x in range(25)]
 
 
 CALLS = call_clicks()
@@ -118,9 +129,12 @@ if __name__ == "__main__":
     if len(sys.argv) not in (2, 3) or "--help" in sys.argv or sys.argv[2:] not in ([], ["score"]): raise SystemExit(__doc__)
     R = lines(HERE / "calls.csv"); L = lines(HERE / "listeners.csv"); with_one = {(r["deployment"], r["call"]) for r in L}; e = [r["encounter"] for r in R]
     with multiprocessing.Pool(8) as pool:
-        who = pool.map(place, [(sys.argv[1], r, "who") for r in R], 4); mine = [(r["deployment"], r["call"], n, f"{math.exp(p):.4f}") for r, x in zip(R, who) for n, p, _ in x]; theirs = [(r["deployment"], r["call"], int(r["steps"]), r["pace_s"]) for r in L]; same = sum((collections.Counter(mine) & collections.Counter(theirs)).values()); print(f"listeners when the calls begin: {len(mine)} here, {len(theirs)} in listeners.csv, {same} the same")
-        none = pool.map(place, [(sys.argv[1], r, "none") for r in R], 4); b = [of_call(x) for x in none]; m, n, p = total(b, e); print(f"places without a call: {sum(map(len, none))} listeners; mean change {100 * m:+.3f} in 100 (ln) at {n} calls, chance {p:.4f}")
+        who = pool.map(place, [(sys.argv[1], r, "who", 0) for r in R], 4); mine = [(r["deployment"], r["call"], n, f"{math.exp(p):.4f}") for r, x in zip(R, who) for n, p, _ in x]; theirs = [(r["deployment"], r["call"], int(r["steps"]), r["pace_s"]) for r in L]; same = sum((collections.Counter(mine) & collections.Counter(theirs)).values()); print(f"listeners when the calls begin: {len(mine)} here, {len(theirs)} in listeners.csv, {same} the same")
+        none = pool.map(place, [(sys.argv[1], r, "none", 0) for r in R], 4); b = [of_call(x) for x in none]; m, n, p = total(b, e); print(f"places without a call: {sum(map(len, none))} listeners; mean change {100 * m:+.3f} in 100 (ln) at {n} calls, chance {p:.4f}")
         if sys.argv[2:]:
-            Q = [r for r in R if (r["deployment"], r["call"]) in with_one]; got = {(r["deployment"], r["call"]): x for r, x in zip(Q, pool.map(place, [(sys.argv[1], r, "call") for r in Q], 4))}; a = [of_call(got.get((r["deployment"], r["call"]), [])) for r in R]; m2, n2, p2 = total(a, e); print(f"after the calls: {sum(map(len, got.values()))} listeners; mean change {100 * m2:+.3f} in 100 (ln) at {n2} calls, chance {p2:.4f}")
+            Q = [r for r in R if (r["deployment"], r["call"]) in with_one]; got = {(r["deployment"], r["call"]): x for r, x in zip(Q, pool.map(place, [(sys.argv[1], r, "call", 0) for r in Q], 4))}; a = [of_call(got.get((r["deployment"], r["call"]), [])) for r in R]; m2, n2, p2 = total(a, e); print(f"after the calls: {sum(map(len, got.values()))} listeners; mean change {100 * m2:+.3f} in 100 (ln) at {n2} calls, chance {p2:.4f}")
             d = [(x or 0.) / n2 - (y or 0.) / n for x, y in zip(a, b)]; m3, _, p3 = total(d, e); print(f"the first less the second: {100 * (m2 - m):+.3f}, chance {p3:.4f}")
-            say = lambda c: "" if c is None else f"{c:.4f}"; one = collections.Counter((r["deployment"], r["call"], w, n, say(c)) for r, w, x in [(r, "call", got.get((r["deployment"], r["call"]), [])) for r in R] + [(r, "none", x) for r, x in zip(R, none)] for n, _, c in x); two = collections.Counter((r["deployment"], r["call"], r["place"], int(r["steps"]), say(float(r["change"]) if r["change"] else None)) for r in lines(HERE / "rows.csv") if r["listener"]); print(f"rows: {sum(one.values())} here, {sum(two.values())} in rows.csv, {sum((one & two).values())} the same to four places")
+            here, there = (np.mean(pool.map(left, [(sys.argv[1], r, w) for r in Q], 4), 0) for w in ("call", "none")); x = int(np.argmin(np.abs(there - here[0]))) / 2 if here[0] < there[0] else 0; print(f"clicks behind over before, mean ln: {here[0]:+.3f} at the calls, {there[0]:+.3f} without a call, {there[int(2 * x)]:+.3f} there with {x:g} dB less")
+            fewer = pool.map(place, [(sys.argv[1], r, "none", x) for r in R], 4) if x else none; c = [of_call(y) for y in fewer]; m4, n4, p4 = total(c, e); d = [(y or 0.) / n2 - (z or 0.) / n4 for y, z in zip(a, c)]; print(f"places with as many clicks missing: mean change {100 * m4:+.3f} at {n4} calls, chance {p4:.4f}; the calls less these: {100 * (m2 - m4):+.3f}, chance {total(d, e)[2]:.4f}")
+            one = {(r["deployment"], r["call"], w, i): (n, c) for r, w, x in [(r, "call", got.get((r["deployment"], r["call"]), [])) for r in R] + [(r, "none", x) for r, x in zip(R, none)] + [(r, "fewer", x) for r, x in zip(R, fewer)] for i, (n, _, c) in enumerate(x)}; two = {(r["deployment"], r["call"], r["place"], int(r["listener"])): (int(r["steps"]), float(r["change"]) if r["change"] else None) for r in lines(HERE / "rows.csv") if r["listener"]}
+            alike = lambda x, y: x[0] == y[0] and (x[1] is None) == (y[1] is None) and (x[1] is None or abs(x[1] - y[1]) < 1e-4); print(f"rows: {len(one)} here, {len(two)} in rows.csv, {sum(k in two and alike(v, two[k]) for k, v in one.items())} the same (steps, and the change to within .0001)")

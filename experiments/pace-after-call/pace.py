@@ -11,7 +11,7 @@
 
 Needs numpy, and for the sound numba, scipy and soundfile. FOLDER is outside the repository.
 """
-import csv, pathlib, sys
+import csv, hashlib, pathlib, sys
 from collections import defaultdict
 import numpy as np
 
@@ -22,7 +22,9 @@ LOW, HIGH, REACH, FAR = .3, 2., 4., 9.      # s: a step, shortest and longest; s
 LIKE, BEND, MISS, SKIP = .45, 200., 3., 1   # worth of a pair 10 x (likeness - LIKE); price of a change of step, of a missed click; clicks missed in one pair at most
 STOP, WORTH, ROUGH, LEAST, NEAR = 3., 20., .1, 6, 2.      # no more rows below STOP; a row counts from this worth and number of steps on; a listener: roughness, s from its last click to the call
 CUT, OWN, SEAM, EDGE = .06, .004, .02, .5   # a larger change counts as this one; s around a click of a known call; s before the call where the first sound ends; s read beyond
-WIDE, STAY = .3, 48                         # without a vote: the cut of T-3198, beyond which a change is left out; h, encounters closer than this at one recorder taken as one
+LIMIT, LESS = 18., np.arange(0, 12.5, .5)     # dB: what the click finder keeps; by so much fainter behind the places, until as many clicks are missing as after the calls
+WIDE, STAY, LOUD = .3, 48, 22.              # without a vote: the cut of T-3198, beyond which a change is left out; h, encounters closer than this at one recorder taken as one; dB, the louder listeners
+FINDER = {"gulf-fast-start/whale.py": "b620a180e6feab2e167a4a57ff9cf764acf3fe51ae4cfaf882f75aa0b1604164", "gulf-mended/mended.py": "9f16f58e463fea2e00e7e1a129d38f03fba182ccb75d1acb68ed0c6052d480da"}      # the click finder of this study
 LOTS, FIRST, SECOND = 100_000, .01, .05     # draws; chance allowed for the change after the calls, and for what it is more than before them
 SIZES, OUT = (1, 1.5, 3, 6), (1.5, 3)       # %, slowings of a planted whale; of these the ones that can be ruled out
 READS = {1.5: .009, 3: .017}                # what the count reads when all listeners slow down by so much (rehearse.txt)
@@ -75,6 +77,7 @@ def back(r): return float(r["last"]) - float(r["first"]) + WAIT + WINDOW      # 
 
 # ---------------------------------------------------------------- the sound
 def finder():
+    for name, pin in FINDER.items(): assert hashlib.sha256((UP / name).read_bytes()).hexdigest() == pin, f"{name} is another version of the click finder than the one of this study"
     sys.path[:0] = [str(UP / "gulf-mended"), str(UP / "gulf-fast-start")]
     import mended, whale
     whale._energy = mended.right; return whale
@@ -226,11 +229,22 @@ def clicks(folder, r, place):
     k = strike(t, np.concatenate([x - d for x in KNOWN[0][r["deployment"], r["call"].split("@")[0]].values()])); t, s, W = t[k], s[k], W[k]; return (-t[::-1], s[::-1], np.ascontiguousarray(W[::-1]), -c1 - WAIT, -c0 - WAIT) if place == "turned" else (t, s, W, c0, c1)
 
 
+def faint(t, s, W, c1, less):
+    """Every click behind the place is fainter by so many dB, and what falls below the limit of the click finder is struck."""
+    s = np.where(t > c1, s - less, s); k = (t <= c1) | (s >= LIMIT); return t[k], s[k], W[k]
+
+
+def amount(a):
+    """ln of the number of clicks behind a call or place over that before it (one added to each), for every number of dB less."""
+    folder, r, place = a; t, s, W, c0, c1 = clicks(folder, r, place); n = ((t >= c0 - WINDOW) & (t < c0 - SEAM)).sum(); q = (t >= c1 + WAIT) & (t <= c1 + WAIT + WINDOW); return [np.log((np.sum(q & (s - x >= LIMIT)) + 1) / (n + 1)) for x in LESS]
+
+
 def one(a):
-    """a: folder, call, place, number for the lot, and what is planted: '' or 'shake', 'strange' and how many, 'whale' and by what its steps grow."""
+    """a: folder, call, place, number for the lot, and what is planted: '' or 'shake', 'strange' and how many, 'whale' and by what its steps grow; or 'faint' and by how many dB."""
     folder, r, place, number, what, much = a; t, s, W, c0, c1 = clicks(folder, r, place); rng = np.random.default_rng([SEED, number]); m = None
     if what == "shake": t, s, W, m = shake(rng, t, s, W, c1)
     if what == "strange": t, s, W, m = strange(rng, t, s, W, c1, much)
+    if what == "faint": t, s, W = faint(t, s, W, c1, much)
     if what == "whale": t, s, W, m = whale(rng, t, s, W, c0, c1, r["encounter"], much)
     return follow(ENGINE[0], t, s, W, c0, c1, m), np.nan if what in ("shake", "whale") else common(ENGINE[0], t, s, W, c0, c1)
 
@@ -287,7 +301,7 @@ def answer(a, b, e, draws=LOTS, lots=10_000):
 
 def word(o):
     """The word of plan.md."""
-    if o["a"][3] <= FIRST and o["a-b"][3] <= SECOND: return "slower after a call, and more than before it"
+    if o["a"][3] <= FIRST and o["a-b"][3] <= SECOND and o.get("a-c", o["a-b"])[3] <= SECOND: return "slower after a call, and more than before it"
     if o["a"][3] <= FIRST: return "slower after a call, but not shown to be more than before it"
     return "no slowing shown"
 
@@ -295,10 +309,12 @@ def word(o):
 def pct(x): return f"{100 * (np.exp(x) - 1):+.1f}%"
 
 
-def tell(name, a, b, e):
+def tell(name, a, b, e, fewer=None):
     o = answer(a, b, e); print(f"\n{name}"); f = lambda k: f"{pct(o[k][0])} ({pct(o[k][1])} to {pct(o[k][2])}), chance {o[k][3]:.4f}"
     for k, v, what in (("a", a, "after the calls"), ("b", b, "at the same places half a minute earlier")): g = np.isfinite(v); print(f"  {what}: {f(k)}; {g.sum()} calls in {len(set(e[g]))} encounters, spread {v[g].std(ddof=1):.3f}")
-    print(f"  the first less the second: {f('a-b')}"); return o
+    print(f"  the first less the second: {f('a-b')}")
+    if fewer is not None: q = answer(a, fewer, e); o["c"], o["a-c"] = q["b"], q["a-b"]; print(f"  there with as many clicks missing as after the calls: {f('c')}\n  the first less this: {f('a-c')}")
+    return o
 
 
 def hear(a):
@@ -342,13 +358,17 @@ def rehearse(folder):
 
 def score(folder):
     C = calls(); H = heard(); assert all(store(folder, r, "after").exists() for r in C if (r["deployment"], r["call"]) in H), "the sound after the calls is not there"
-    X = every(folder, C, "none"); Y = every(folder, [r for r in C if (r["deployment"], r["call"]) in H], "call"); o = []
+    from multiprocessing import Pool
+    Q = [r for r in C if (r["deployment"], r["call"]) in H]; X = every(folder, C, "none"); Y = every(folder, Q, "call"); o = []
+    with Pool(8, begin) as pool: N = {p: np.array(pool.map(amount, [(folder, r, p) for r in Q], chunksize=4)).mean(0) for p in ("call", "none")}
+    less = float(LESS[np.argmin(np.abs(N["none"] - N["call"][0]))]) if N["call"][0] < N["none"][0] else 0.; Z = every(folder, C, "none", "faint", less) if less else X
+    write("clicks.csv", [dict(db_less=f"{x:g}", after_the_calls=f"{N['call'][0]:.4f}" if not i else "", without_a_call=f"{N['none'][i]:.4f}", taken="yes" if x == less else "") for i, x in enumerate(LESS)])
     with open(HERE / "listeners.csv", newline="") as f: said = [(r["call"], r["steps"], r["pace_s"]) for r in csv.DictReader(f)]
-    assert said == [(r["call"], str(l["steps"]), f"{np.exp(l['pace']):.4f}") for r, y in zip((r for r in C if (r["deployment"], r["call"]) in H), Y) for l in y[0]], "not the listeners that were published"
+    assert said == [(r["call"], str(l["steps"]), f"{np.exp(l['pace']):.4f}") for r, y in zip(Q, Y) for l in y[0]], "not the listeners that were published"
     Y = iter(Y)
-    for r, x in zip(C, X):
+    for r, x, z in zip(C, X, Z):
         y = next(Y) if (r["deployment"], r["call"]) in H else ([], np.nan)
-        for place, (L, u) in (("call", y), ("none", x)):
+        for place, (L, u) in (("call", y), ("none", x), ("fewer", z)):
             for i, l in enumerate(L or [None]): o.append(dict(encounter=r["encounter"], deployment=r["deployment"], call=r["call"], kind=r["kind"], place=place, listener="" if l is None else i, steps="" if l is None else l["steps"], later="" if l is None else l["later"], pace_s="" if l is None else f"{np.exp(l['pace']):.4f}", change="" if l is None or not np.isfinite(l["change"]) else f"{l['change']:.5f}", level_db="" if l is None else f"{l['level']:.1f}", without_rows="" if i or not np.isfinite(u) else f"{u:.3f}"))
     write("rows.csv", o); again()
 
@@ -357,15 +377,19 @@ def again():
     with open(HERE / "rows.csv", newline="") as f: R = list(csv.DictReader(f))
     keys = list(dict.fromkeys((int(r["encounter"]), r["deployment"], r["call"], r["kind"]) for r in R)); e = np.array([k[0] for k in keys]); G = defaultdict(list)
     for r in R: G[(int(r["encounter"]), r["deployment"], r["call"], r["kind"]), r["place"]].append(r)
-    get = lambda place, f: np.array([f(G[k, place]) for k in keys]); single = lambda q: float(q[0]["without_rows"]) if q and q[0]["without_rows"] else np.nan; a, b = get("call", mean), get("none", mean); o = tell("THE COUNT: change of the click pace of the listeners, + is slower", a, b, e); print(f"\nIN WORDS: {word(o)}.")
+    get = lambda place, f: np.array([f(G[k, place]) for k in keys]); single = lambda q: float(q[0]["without_rows"]) if q and q[0]["without_rows"] else np.nan; a, b = get("call", mean), get("none", mean); o = tell("THE COUNT: change of the click pace of the listeners, + is slower", a, b, e, get("fewer", mean)); print(f"\nIN WORDS: {word(o)}.")
     for x in OUT: print(f"  A slowing by {x}%, which this count reads as {pct(READS[x])}, is " + ("ruled out" if o["a"][2] < READS[x] else "not ruled out") + " here.")
+    with open(HERE / "clicks.csv", newline="") as f: N = list(csv.DictReader(f)); x = next(r for r in N if r["taken"]); print(f"  Clicks from 1 to 16 s behind over those in the 15 s before, mean ln: {float(N[0]['after_the_calls']):+.3f} at the calls, {float(N[0]['without_a_call']):+.3f} half a minute earlier" + (f", and {float(x['without_a_call']):+.3f} there with all clicks behind {x['db_less']} dB fainter." if x["db_less"] != "0" else ". So no clicks are missing, and nothing is struck."))
     print("\nWITHOUT A VOTE"); L = [r for r in R if r["listener"] != ""]
     for place in ("call", "none"): q = [r for r in L if r["place"] == place]; print(f"  listeners {'at the calls' if place == 'call' else 'half a minute earlier'}: {len(q)}, lost {np.mean([r['change'] == '' for r in q]):.0%}, beyond the cut {np.mean([r['change'] != '' and abs(float(r['change'])) > CUT for r in q]):.1%}")
+    low = lambda r: float(r["level_db"]) < LOUD; lost = lambda q: f"{np.mean([r['change'] == '' for r in q]):.0%} of {len(q)}"
+    for place in ("call", "none"): q = [r for r in L if r["place"] == place]; print(f"  lost {'after the calls' if place == 'call' else 'half a minute earlier'}: {lost([r for r in q if low(r)])} listeners below {LOUD:g} dB, {lost([r for r in q if not low(r)])} louder ones")
     tell("without rows: common stretch of the times between alike clicks", get("call", single), get("none", single), e); fast = np.array([k[3] == "fast" for k in keys])
     for name, k in (("calls with fast clicks", fast), ("slower calls", ~fast)): tell(name, np.where(k, a, np.nan), np.where(k, b, np.nan), e)
     s = {u: np.nansum(np.where(e == u, a, 0)) for u in set(e)}; big = max(s, key=lambda u: abs(s[u])); tell(f"without encounter {big}, the one with the largest sum", np.where(e == big, np.nan, a), np.where(e == big, np.nan, b), e)
     own = {(r["deployment"], r["call"]) for r in table("gulf-mended/after-a-call/listeners.csv") if r["what"] == "bout" and r["own_ms"]}; k = np.array([x[1:3] in own for x in keys]); tell(f"without the {k.sum()} calls at which T-2886 follows an echo line that is the caller's own", np.where(k, np.nan, a), np.where(k, np.nan, b), e)
     tell(f"encounters less than {STAY} h apart at one recorder taken as one", a, b, stays(keys)); tell(f"with the cut of T-3198: changes beyond +-{WIDE} left out, smaller ones in full", get("call", wide), get("none", wide), e)
+    loud = lambda q: mean([r for r in q if r["listener"] != "" and not low(r)]); tell(f"listeners of {LOUD:g} dB or more only", get("call", loud), get("none", loud), e)
 
 
 if __name__ == "__main__":
