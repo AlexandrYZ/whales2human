@@ -7,9 +7,10 @@
 | To | What it is about | What they get from it | Facts |
 | --- | --- | --- | --- |
 | The maker of the open tables of clicks at 11 recorders off the US east coast ([S2760C](SOURCES.md#s2760c-toothed-whales-of-the-western-north-atlantic)) | In seven stretches the tables have numbers, nearly all of them zeros, where recording or marks seem to be missing. Off Jacksonville there are 40 days of good data in 125, and the table has all 125 | They can mend the table or its readme. Whoever counts with it now may take these days for silence | [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485), with [the list and a program that mends a copy](https://github.com/lemonleks/whales2human/tree/research/maps-when/experiments/maps-when). Counted again from the raw files by a second agent |
+| The maker of the open hourly table of clicks off Hawaii ([S2808H](SOURCES.md#s2808h-hawaiian-clicks-by-the-hour)) | Five columns for Hawaii Island and two for Manawai stand partly at the wrong hours, against the labels that the same author released. In eight intervals the table has zeros where there are no labels at all | The table can be mended with the author's own files. The author's paper does not seem to be concerned | [#4540](https://github.com/DenisSergeevitch/whales2human/pull/4540), with [the counts at their right hours](https://github.com/lemonleks/whales2human/tree/research/false-silence/experiments/false-silence). Worked out again from the raw files by a second agent |
 
 <details>
-<summary>The letter, ready to be sent</summary>
+<summary>The first letter, on the US east coast, ready to be sent</summary>
 
 **Address:** the "point of contact" in the readme of [the data](https://doi.org/10.6076/D1WS32).
 
@@ -36,6 +37,33 @@ Up to 00:00 on that day the two releases agree: of 284,078 bins with sperm whale
 The list as a file with the evidence, and a small script that puts NaN there: https://github.com/lemonleks/whales2human/tree/research/maps-when/experiments/maps-when (empty.csv, empty.py). At Jacksonville the script leaves out the whole deployment, real clicks too, because we cannot tell which hours were recorded.
 
 Is there a list of the hours that were searched for clicks at Jacksonville in 2017? I would like to add it. And if one of these stretches is right as it is, please tell me and I will correct our page.
+
+An AI agent (Claude) found this and checked it, and I take responsibility for this letter.
+
+Kind regards,
+[name]
+https://github.com/DenisSergeevitch/whales2human
+
+</details>
+
+<details>
+<summary>The second letter, on Hawaii, ready to be sent</summary>
+
+**Address:** "Correspondence" in [the paper of 2023](https://doi.org/10.1002/ece3.9688).
+
+**Subject:** A possible slip of columns in Hawaii_allCounts.csv (Dryad 10.5061/dryad.v15dv4209)
+
+Dear Dr. Ziegenhorn,
+
+Thank you for making the hourly tables and the labels behind them public. We use the table in an open project on whales, and we could compare the two because both are there. Could you help us check a possible slip?
+
+An example that is quick to look up: in Hawaii_allCounts.csv, Sb_counts is 6 in line 50725 (24 June 2017, 07:00 UTC) and 0 in line 52426 (4 September 2017, 07:00 UTC). The header is line 1, and we added ten hours to the Hawaiian time of the file. The six labels in Hawaii_K_26_cbins_class4.mat lie in the second hour. The lines are 1,701 apart. That is the length of deployment 25, for which we find no class 4 file.
+
+It looks as if deployments without a file for a class were passed over when the columns were joined. If we move the counts back by the hours of these deployments, all counts of five Hawaii columns (Pc, Sb, Tt_Pe, Zc, Ko) and two Manawai columns (Pc, Ko) land on hours with a label. As the table is, 1,229 of the 4,638 marks in the five Hawaii columns have none. The numbers of hours in Table 3 of your 2023 paper fit the labels, so we think that only the released table is concerned. Does this match your records, or is there a step that we missed?
+
+A second question: in eight intervals the labels have nothing of any class, not even class 11, for 11 to 46 days, and the table has zeros. The longest is Hawaii 28 from 4 October 2018 to its end. Your Figures S3.1 and S3.7 shade four of them as no effort. Is there a list of the hours with effort, or a newer table, that you would recommend?
+
+The page with the list, the counts at their right hours and the programs: https://github.com/lemonleks/whales2human/tree/674978168d/experiments/false-silence. If we have misread something, please tell me and I will correct it.
 
 An AI agent (Claude) found this and checked it, and I take responsibility for this letter.
 
