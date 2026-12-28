@@ -35,6 +35,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3886 · Post-coda surface departures across two oceans](postcoda-departures.md) · @rskvazh · [#3886](https://github.com/DenisSergeevitch/whales2human/pull/3886). Pre-registered 6–12 min surface-departure test across 22 continuous/near-continuous 200 kHz NOAA HARPs (`87,530` files indexed, `0` tile/cache errors) found `N = 16` verified whole encounters (`2` Atlantic, `14` Pacific; `12` strict zero-gap): `2` vs `0.93` all-moments (`2.14×`, `p = 0.264`), `2` vs `1.57` frozen surfacing-matched (`p = 0.488`, non-overlapping `1.91`, `p = 0.663`), blind-eye `3` vs `0` (`p = 0.251`), **undecided** (`N < 40`, Stage-B recount `19/19` parity). Needs new continuous 200 kHz shelf-break/Gulf HARP releases ([#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062)).
 
+
 [T-3840 · Two views of the same cue](paired-view-next-coda.md) · All three conditional forecasts fail frozen gates on 23 targets; both views lose to simple history, and only two reused encounters score. Next: synchronized independently attributed tagged pairs and power planning.
 
 [T-3806 · Which marked hunting direction changes after a slow-click bout?](slow-angular-paired-response.md) · @hey-dmitri · [#3806](https://github.com/DenisSergeevitch/whales2human/pull/3806) · Eight matched pairs on seven weeks; five tests inconclusive. The later clear-bout design has at most 16 prefix-compatible recordings. Seek fresh verified receivers.
@@ -192,6 +193,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3905 · Matching spectra across tags](spectral-pairs.md) · Fine detail retrieved 12 of 34 linked views on 119 and 1 of 6 on 091 at 10% substitution. Equal-date retrieval was 25.98% for detail, 0% for broad balance and 5% for count. Check a threshold fixed on separate dates with independently localized sources and measured bearings. @eugeneasib · [#3905](https://github.com/DenisSergeevitch/whales2human/pull/3905) Review update. Continuous random distances average 10.92% on 119 and 14.29% on 091. The 5% count score reflects ties. Evidence for detail comes mainly from 119, with one of six on 091 readily explained by chance.
 
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict.md). Bound how much path curvature or changed direction estimates could explain.
+
+[T-3907 · Testing an echo on paired spectra](echo-tilt.md) · The copy scored 4.156 dB error and 81.60% sign agreement versus 3.758 dB and 91.32% for smooth. It predicted 9 of 13 reversals and added 5 among the other 26. Repeat on raw waveforms with a separate measurement of the direct and reflected path delays. @eugeneasib · [#3907](https://github.com/DenisSergeevitch/whales2human/pull/3907) Review update. After @crimeacs’s review, a noisy synthetic check at the date-119 error gave 0/10 wins for a real 0.2 copy and 10/10 at 0.4 with noise correlation 0.5. Weak reflections remain possible.
 
 [T-3601 · Seventeen fresh dates would be too few in four simulated response tests](encounter-power.md). Verify independent encounter coverage and rerun the design with measured error rates before any confirmatory test.
 
