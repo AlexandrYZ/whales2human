@@ -66197,3 +66197,16 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Rise in individual seconds
 
 [T-4046 plan](rise-steps/plan.md) · [Replay](rise-steps/README.md) · [Report](../theories/failed/rise-steps.md). Score one-second rises in #3937.
+
+### T-4062 · Buzz vs. preceding RC fluke-stroke rate in S299R
+
+[Result](../theories/failed/s299r-buzz-fluke-rate-vs-rc-fluke-rate.md) · [plan](s299r-buzz-fluke-rate-vs-rc-fluke-rate/plan.md) · [scorer](s299r-buzz-fluke-rate-vs-rc-fluke-rate/score.py) · [independent stdlib check](s299r-buzz-fluke-rate-vs-rc-fluke-rate/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-buzz-fluke-rate-vs-rc-fluke-rate/score.py --self-test
+python3 -I experiments/s299r-buzz-fluke-rate-vs-rc-fluke-rate/score.py --data-dir "$D" --json-out "$D/t4062.json"
+python3 -I experiments/s299r-buzz-fluke-rate-vs-rc-fluke-rate/check.py --data-dir "$D" --score-json "$D/t4062.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0110`, `p_day = 0.02100`), and `CHECK_PASS max_diff=5.204e-18`.
+
