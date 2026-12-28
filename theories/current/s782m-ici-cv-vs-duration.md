@@ -25,6 +25,10 @@ Across all clean, deduplicated `S782M` codas (`nclicks >= 4`), does total coda d
 - **Strongest competing explanation:** Coda-type mixture (irregular `3+1` codas vs. regular codas of different durations).
 - **Next decisive test:** Test interval CV vs. duration within fixed coda types on independent deployments.
 
+
+
+**`codanum 5649` note:** In `med.csv`, `codanum 5649` (`HEL`, `2006-08-09`) lists `nclicks = 5` but only 3 positive intervals, so its interval sum may be incomplete. Excluding that row gives `-0.3139` across `81` dates (unchanged verdict).
+
 ## Reproduction
 
 ```bash
