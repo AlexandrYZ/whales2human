@@ -22,7 +22,7 @@ The parent found eight sections with both cue lengths. Only six also vary in out
 |2015-03-26|26|2|1|.167|0–1|
 |2015-03-31|18|1|0|0|0|
 
-Without March 2 both possible matches occur (2 vs .767 expected, tail .10), but only 11 returns can affect that comparison. On March 2 rows 211→213→214 give a match and 229→230→232 a miss (previous B, A, B, header one). See [parent exclusions](sixth-after-six.md#what-was-observed) from 1,009 pairs. The decimal recount agreed on all 189 A and B row pairs and B outcomes. No rule changed. Codex selected the test, adapted the parent recount and verified each expectation by averaging cyclic shifts.
+Without March 2 both possible matches occur (2 vs .767 expected, tail .10), but only 11 returns can affect that comparison. On March 2 rows 211→213→214 give a match and 229→230→232 a miss (previous B, A, B, header one). See [parent exclusions](sixth-after-six.md#what-was-observed) from 1,009 pairs. The decimal recount agreed on all 189 A and B row pairs and B outcomes. No rule changed. Codex selected the test, adapted the parent recount and checked the expectation arithmetic by averaging cyclic shifts. This identity cannot validate the groups, tail or null model.
 
 Use Python 3 and the checksum-verified [S19A CSV](../../SOURCES.md#s19a-retagged-deployment), Dominica Sperm Whale Project fieldwork, Assayag, Gero, Paradise and Diamant (2026) retagging. Dataset terms unclear, link only. From the repo root run
 
@@ -64,7 +64,7 @@ Of 189 triples, 110 met the five-click and interval rules. Eighteen had no swap 
 |2015-03-31|9|187|−150|−337|
 |Mean| |243.15|250.85|7.69|
 
-Only 3/7 dates improved (one-sided sign tail .7734). Without March 2 the mean change was −103. Rows 1171/1172/1175 moved away (−6620), while 1227/1228/1229 moved closer (+4736). Scores use unrounded inputs. The prediction failed both checks. Conditioning on completed counts limits this to a retrospective test of alignment. It cannot rule out influence on count or tempo.
+Only 3/7 dates improved (one-sided sign tail .7734). Without March 2 the mean change was −103. Rows 1171/1172/1175 moved away (−6620), while 1227/1228/1229 moved closer (+4736). Scores use unrounded inputs. The positive equal-date mean passed. The mean without March 2 and the date sign tail failed. Conditioning on completed counts limits this to a retrospective test of alignment. It cannot rule out influence on count or tempo.
 
 ## Which pairs survive a change of records?
 
@@ -75,3 +75,13 @@ The reciprocal comparison now has **two** discordant pairs among seven, both fav
 Deleting each original triple separately while holding all other triples fixed leaves the net advantage at one in 186/189 runs. Dropping B line 384 or 1380 raises it to two. Dropping 1804 alone erases it. Dropping 1791 allows rematching. These overlapping runs measure sensitivity only. New localized encounters must supply multiple close comparisons on different days before a single pair can carry less weight.
 
 Run `python3 -I experiments/sixth-after-six/opening.py "$CSV" --rows` on the same input. It runs both samples and the deletion check. Opening rows give previous B, A, returning B and unscaled change. Exact rational dot products independently check the distance arithmetic. The deletion check uses both reciprocal choices and a sorted edge scan.
+
+## What can the tests detect?
+
+Review check requested by @siriusfreak. With the margins held fixed, the full conditional tail clears .05 only at 7 or 8 joint sixths among 18 long cues (.020236 and .000849). Without March 2 even the maximum two matches give .10. The plan required a positive excess after that deletion, which passed. It did not require a second significant tail. Add `--tails` to conditional.py for the attainable values. With `--screen`, the pooled and March 2 deletion tails are .056481 and .083333.
+
+Four dates supplied reciprocal pairs. The plan's three-date statement confused varying cells with dates supplying pairs. Even if all four dates favored long A without ties, the sign tail would be .0625. Thus the rhythm rule cannot pass. The actual one non-tied day gives .5. The influence of line 1804 concerns this comparison alone.
+
+Cells use B's tag and REC and the previous B's exact nClicks. The cross-tag check uses the first five tag characters for date because the raw Date field mixes formats. With `--raw-date` only 74 instead of 90 focal rows are flagged. That gives 191 triples, pooled tail .084866, conditional tail still .170283. The main recount does not separately require positive first four gaps as #3148 did. All 189 pass anyway. The ledger screen removes triples after cue selection without choosing another A.
+
+The first plan preceded its results. Each later plan followed the previous scores. The deletion plan f90d52fa was written after seeing the screen, whose implementation was committed later in 2ac03645. All checks remain exploratory.

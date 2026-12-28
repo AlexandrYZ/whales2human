@@ -25,7 +25,7 @@ with open(sys.argv[1]) as f:
         start = D(r['TsTo'])
         groups[tag, r['REC']].append((start, i, start+span, n, r['Focal']=='1.0'))
         if r['Focal']=='1.0':
-            by_day[tag[:5], n].append((tag, i, gaps))
+            by_day[r["Date"] if "--raw-date" in sys.argv else tag[:5], n].append((tag, i, gaps))
 
 bad = {i for rows in by_day.values() for tag, i, g in rows
        for other, _, h in rows if tag != other and
@@ -79,6 +79,9 @@ def audit(label, sample, depth=3):
     denom = sum(dist.values())
     assert rotation == Fraction(sum(k*v for k, v in dist.items()), denom)
     tail = sum(v for k, v in dist.items() if k >= hits) / denom
+    if "--tails" in sys.argv and label in ("history", "omit061"):
+        for cutoff in sorted(dist):
+            print("tail", label, cutoff, sum(v for k,v in dist.items() if k >= cutoff)/denom)
     print(label, len(sample), sum(r[-2] for r in sample), hits, len(cells),
           variable, movable, min(dist), max(dist), round(float(rotation), 4), round(tail, 6))
 
