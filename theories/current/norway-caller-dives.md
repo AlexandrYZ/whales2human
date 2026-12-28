@@ -17,7 +17,7 @@
 
 - **The simple comparison sees a dive after a call here, too.** It is the pattern of T-4386, here with the wearer alone, by the same windows, on other whales, years and instruments.
 - **About four fifths of it is the moment:** .355 of .435. Matched as the whale was before the call it is about two thirds, see [what it cannot show](#what-it-cannot-show). Whales call when they have come up, and whoever has come up goes down again.
-- **For whales that were up or coming up nothing is left:** 25 calls, −.003 (−.167 to +.143). This count had no vote.
+- **For whales that were up or coming up nothing is left by the planned match:** 25 calls, −.003 (−.167 to +.143). Matched a whole minute before the call it is +.065 (−.096 to +.215, chance .20). These counts had no vote.
 - **The lean to more comes from two calls of whales that were diving already,** sw17_186b and sw19_248b. The first stood at 433 m on its way to 1,900 m, and 6 minutes after its call the ship began a sonar test. Without that day the difference is +.020.
 
 **For whoever tests answers to calls:** compare with the same point of the dive, not with the hours around it. In 400 made-up studies without any call, the simple comparison said "goes down more" in 96%.

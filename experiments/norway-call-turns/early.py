@@ -48,14 +48,15 @@ def told(side):
 
 
 for label, clock in CLOCKS.items():
-    d = collections.defaultdict(list); X = [], []
+    d = collections.defaultdict(list); X = [], []; up = []
     for n, t, s in C:
         g = two(n, t, clock(s), False)
         if g and all(len(x) >= 10 and len({T[y].day for y, _ in x}) >= 3 for x in g): d[T[n].day].append([T[n].net(t) - told(x) for x in g])
         g = two(n, t, clock(s), True)
-        if g and all(len(x) >= 10 for x in g): [x.append((T[n].day, T[n].net(t), [[T[y].net(int(q)) for q in j] for y, j in side])) for x, side in zip(X, g)]
+        if g and all(len(x) >= 10 for x in g): [x.append((T[n].day, T[n].net(t), [[T[y].net(int(q)) for q in j] for y, j in side])) for x, side in zip(X, g)]; up += [X[0][-1]] if T[n].state[t] in (M.REST, M.RISING) else []
     e = np.mean([np.mean(v, 0) for v in d.values()], 0); print(f"EARLY CLOCK: {label}\n  weights of T-4475: {sum(map(len, d.values()))} calls, {len(d)} days, more by {e[0]:+.5f} early, {e[1]:+.5f} late")
     M.line("weights and lots of plan.md, matched early", X[0], 0); M.line("weights and lots of plan.md, matched late", X[1], 0)
+    M.line("matched early, whales up or coming up when the call had ended", up, 0)
     rng = np.random.default_rng([M.SEED, 1]); w = {day: M.answer(*M.lot([c for c in X[0] if c[0] != day], rng)[1:], rng)[:2] for day in sorted({c[0] for c in X[0]})}; day = max(w, key=lambda k: w[k][1])
     print(f"  matched early, without one day at a time: chance {min(v[1] for v in w.values()):.4f} to {w[day][1]:.4f} (without {day}, more by {w[day][0]:+.3f})")
 print("WHERE THE CALLER WAS, a whole minute before the call -> when it had ended")
