@@ -1469,6 +1469,8 @@ and 090 19 12 15 3, overall gain −1.81359 s. Each case prints
 the two source lines, issue in ns, forecast vector and outcome,
 with crossing ticks at 10 Hz. No manual classification.
 
+**T-3892 · Pulse spacing and moving echoes** · @eugeneasib · [#3892](https://github.com/DenisSergeevitch/whales2human/pull/3892) · Across 32 tracks the constant and linear errors were 0.729 and 1.838 ms, with 20.19% and 7.69% substitutions. Even on moving synthetic echoes the constant rule won 0.827 to 1.753 ms. All 2,096 Site M 31M file clocks were checked. [Report and replay](pulse-spacing/README.md) · [Plan](pulse-spacing/plan.md) · [Output](pulse-spacing/result.txt). Review update. The readout failed on known moving echoes. First-third absolute error averaged 1.260 ms at Onslow and 0.860 ms at 29E, each above the full 0.600 ms excursion. A constant forecast can hide this failure.
+
 ## External prefix shape and surfacing
 
 [T01 report](../theories/current/external-prefix-surfacing.md) · [Frozen plan](recheck-external-prefix-surfacing/plan.md) · [Input hashes](recheck-external-prefix-surfacing/inputs.sha256).

@@ -154,6 +154,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3554 · A shared frequency sweep fools the pooled copy test](short-copy-power.md). Preserve the shared frequency trajectory and rotate only the residuals.
 
+[T-3892 · Pulse spacing and moving echoes](pulse-spacing.md) · Across 32 tracks the constant and linear errors were 0.729 and 1.838 ms, with 20.19% and 7.69% substitutions. Even on moving synthetic echoes the constant rule won 0.827 to 1.753 ms. All 2,096 Site M 31M file clocks were checked. Test independently labelled direct pulses and reflections on additional held days with verified source tracks and known propagation paths. @eugeneasib · [#3892](https://github.com/DenisSergeevitch/whales2human/pull/3892) Review update. The readout failed on known moving echoes. First-third absolute error averaged 1.260 ms at Onslow and 0.860 ms at 29E, each above the full 0.600 ms excursion. A constant forecast can hide this failure.
+
 [T-3596 · Overlapping Norwegian tags leave just seven distant minutes with two eligible trains](norway-overlap.md). Verify clocks and obtain matched near and far intervals across independent pairs.
 
 [T-3553 · Perfect echo matching still leaves most simulated lengths ambiguous](echo-transfer.md). Combine independent bearings with verified direct and reflected arrivals.
