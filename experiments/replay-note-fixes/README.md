@@ -94,3 +94,32 @@ This checks transcription and application. It cannot certify inputs,
 permutation probabilities or scientific conclusions. The original
 authors retain credit for the studies and the pinned branches are the
 only source material. No recordings were accessed for this correction.
+
+## Shell blocks on 25 more branches
+
+The [additional revisions](fences/heads.csv) each end their guide with
+three replay commands outside a shell block. That causes the repository
+guide check to flag both the scorer and the verifier. Each numbered
+[patch](fences/) adds spacing and a Bash fence only. For example, apply
+[fences/4212.patch](fences/4212.patch) only on the listed #4212 revision.
+Do not combine these patches. Credit for each experiment stays with its
+original contributors.
+
+From the repository root on the T-4433 branch, fetch the objects from
+the upstream remote if needed. Compare the fetched heads with the CSV
+if any target has moved. The check requires the exact listed commits.
+
+```bash
+while IFS=, read -r number sha
+do
+  [ "$number" = number ] || printf 'refs/pull/%s/head\n' "$number"
+done < experiments/replay-note-fixes/fences/heads.csv |
+  git fetch --no-tags --no-write-fetch-head --stdin origin
+python3 -I experiments/replay-note-fixes/fences/check.py
+```
+
+The check applies each patch in isolation and runs the repository's
+guide parser before and after with the target's own file list.
+All 75 command lines remain identical. Across 25 guides, 50 missing
+command errors disappear and no new errors appear. This does not test
+the computations or guarantee that every other CI step passes.

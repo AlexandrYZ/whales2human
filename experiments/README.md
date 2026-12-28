@@ -67051,6 +67051,9 @@ Requires the listed Git objects, including external PR heads.
 
 ```bash
 python3 -I experiments/replay-note-fixes/check.py
+python3 -I experiments/replay-note-fixes/fences/check.py
 ```
 
-Expect 42 patches and 200 rows. This checks documentation only.
+Expect 42 patches and 200 rows from the first check. The second checks
+25 further patches, 75 unchanged commands and 50 removed guide errors.
+Both checks concern documentation only.
