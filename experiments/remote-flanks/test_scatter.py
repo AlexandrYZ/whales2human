@@ -58,6 +58,16 @@ class Test(unittest.TestCase):
         self.assertAlmostEqual(m["weighted"](blocks, 1, True)[0][2], -0.4)
         self.assertEqual(m["weighted"](blocks, 1, True)[1][2], 1.0)
 
+    def test_decoy(self):
+        f = load("recount")["decoy"]
+        import numpy as np
+
+        real = np.array([0.01, 0.07])
+        donors = np.array([[0.0, 0.05], [0.0, 0.0], [0.0, 0.0]])
+        a, b = f(real, donors)
+        self.assertAlmostEqual(a, 6.0)
+        self.assertAlmostEqual(b, 5.0)
+
     def test_decision(self):
         f = load("scatter")["candidate"]
         self.assertTrue(f([2, 3], [1, 1], 0.05, 7, [1, 1], [1, 1]))

@@ -103,7 +103,54 @@ def exchange(rows, audit):
     )
 
 
-def different(calls, tag, mode, excluded):
+def decoy(b, Q):
+    # Hold out the nearest row first, then omit each of the others.
+    examples = np.stack([b, Q[0]])
+    q = Q[1:]
+    changes = []
+    for i in range(len(q)):
+        centre = np.median(np.delete(q, i, axis=0), axis=0)
+        excess = np.abs(examples - centre) - np.abs(q[i] - centre)
+        changes.append(100 * (excess[:, 1] - excess[:, 0]))
+    return np.mean(changes, axis=0)
+
+
+def paired(data, tag):
+    count = Counter(q for q, _ in data.values())
+    print("sham unique/max uses", len(count), max(count.values()))
+    pairs = defaultdict(list)
+    for key, (_, ds) in data.items():
+        pairs[key[0]].append(ds)
+    dates = sorted(pairs)
+    size = np.array([len(pairs[d]) for d in dates])
+    v = np.array([np.mean(pairs[d], axis=0) for d in dates])
+
+    def line(label, r):
+        print(label, "real sham diff", *(f"{x:+.6f}" for x in (*r, r[0] - r[1])))
+
+    for power in [0, 0.5, 1] if tag else [1]:
+        w = size**power
+        line("power " + str(power), np.average(v, axis=0, weights=w))
+        if not tag:
+            continue
+        dif = (v[:, 0] - v[:, 1]) * w / w.sum()
+        sums = np.zeros(1)
+        for delta in dif:
+            sums = np.r_[sums + delta, sums - delta]
+        print("paired tail", np.mean(abs(sums) >= abs(dif.sum()) - 1e-10))
+        print(
+            "omissions",
+            " ".join(
+                d + ":" + format((dif.sum() - x) / (1 - wi / w.sum()), "+.4f")
+                for d, x, wi in zip(dates, dif, w, strict=True)
+            ),
+        )
+        if power == 0:
+            for d, values in zip(dates, v, strict=True):
+                line(d, values)
+
+
+def different(calls, tag, mode, excluded, sham=None):
     quiet = defaultdict(list)
     todo = []
     grouped = defaultdict(list)
@@ -156,6 +203,8 @@ def different(calls, tag, mode, excluded):
         Q = q[near][:, jj]
         if mode != "untrimmed" and abs(g[jj] - np.median(Q, axis=0)).max() > 0.4:
             continue
+        if sham is not None:
+            sham[group[0], b, a, k + 1] = (bank[near[0]][0], decoy(g[jj], Q))
         # Each (n-1)-subset votes once for the case and the unused control.
         losses = []
         for keep in combinations(range(len(Q)), len(Q) - 1):
@@ -179,7 +228,8 @@ def check_scatter(s, csv, xlsx):
         tags = name.startswith("tags")
         for mode in ["primary", "untrimmed", "restricted"]:
             source = s["sample"](parent, calls, tags, mode, bad)[0]
-            rebuilt = different(calls, tags, mode, bad)
+            sham = {} if mode == "primary" else None
+            rebuilt = different(calls, tags, mode, bad, sham)
             if len(source) != len(rebuilt):
                 raise ValueError((name, mode, len(source), len(rebuilt)))
             err = 0
@@ -187,6 +237,8 @@ def check_scatter(s, csv, xlsx):
                 bank, m = rebuilt[day, b, a, k]
                 if bank != set(donors):
                     raise ValueError(("matches", day, b))
+                if sham is not None and sham[day, b, a, k][0] != donors[0]:
+                    raise ValueError("sham donor disagreement")
                 err = max(err, max(abs(m - metrics)))
             if err > 1e-8:
                 raise ValueError(("metrics", err))
@@ -204,6 +256,8 @@ def check_scatter(s, csv, xlsx):
                 "D",
                 f"{val.mean():+.6f}",
             )
+            if sham is not None:
+                paired(sham, tags)
             if tags and mode == "primary":
                 sums = np.zeros(1)
                 for z in val:
