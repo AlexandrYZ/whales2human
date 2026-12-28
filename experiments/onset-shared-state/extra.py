@@ -20,6 +20,7 @@ clicks    The 20 s before a beginning in the unit that C reads: clicks, against 
           On the tables as they are, and in six worlds of 200 studies. Asked by a review.
 
 Standard library only. Reads the tables of T-2038 in experiments/slow-listeners, unchanged."""
+import argparse
 import collections
 import math
 import os
@@ -255,18 +256,24 @@ def clicks():
         print(f"  test set, 200 studies, {'placed evenly' if world[1] == 0 else f'{world[0]} {world[1]:+.3f}'}: {100 * total / 200:+.1f}%", flush=True)
 
 
+RUNS = {"day": lambda jobs: day(), "quarter": quarter, "agree": lambda jobs: agree(), "seeds": seeds, "paired": paired,
+        "clicks": lambda jobs: clicks()}
+
+
+def main(argv):
+    a = argparse.ArgumentParser(description="The six runs made after the first run of state.py.", allow_abbrev=False)
+    a.add_argument("parts", nargs="*", metavar="part", help="which to run, of " + ", ".join(RUNS) + " (default: all, in this order)")
+    a.add_argument("--jobs", type=int, default=os.cpu_count(), help="processes to use (default: all cores)")
+    asked = a.parse_args(argv)
+    unknown = [p for p in asked.parts if p not in RUNS]
+    if unknown:
+        a.error("no such part: " + ", ".join(unknown))
+    if asked.jobs < 1:
+        a.error("--jobs must be 1 or more")
+    for part, run in RUNS.items():
+        if part in (asked.parts or RUNS):
+            run(asked.jobs)
+
+
 if __name__ == "__main__":
-    asked = [a for a in sys.argv[1:] if not a.startswith("--") and not a.isdigit()]
-    jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else os.cpu_count()
-    if not asked or "day" in asked:
-        day()
-    if not asked or "quarter" in asked:
-        quarter(jobs)
-    if not asked or "agree" in asked:
-        agree()
-    if not asked or "seeds" in asked:
-        seeds(jobs)
-    if not asked or "paired" in asked:
-        paired(jobs)
-    if not asked or "clicks" in asked:
-        clicks()
+    main(sys.argv[1:])

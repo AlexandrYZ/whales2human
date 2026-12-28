@@ -305,7 +305,9 @@ def groups(recs, part=None):
 
 class Rings:
     """Every group of recordings in a shuffled ring. A recording gets the bouts of the next one, so nobody keeps its own.
-    In a week drawn for the m-th time it gets those of the recording m places on, so no two copies of a week carry the same bouts."""
+    In a week drawn for the m-th time it gets those of the recording m places on, so no two copies of a week carry the same bouts
+    while m is below the size of the ring. The rings of a part (T-4582) can be that small: there the same bouts come back after a
+    full turn, and a recording gets none when m is a multiple of the size."""
 
     def __init__(self, recs, rng, part=None):
         self.recs, self.place = recs, {}

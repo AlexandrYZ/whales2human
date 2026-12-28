@@ -252,12 +252,23 @@ class OnTheTables(unittest.TestCase):
             self.assertEqual(r.steps, self.recs[name].steps)
 
     def test_own_test(self):
-        got = ob.false_alarm(lambda study, rng: 1.0 if len(study.units) else 0.0, records="development", world="fixed", studies=3)
-        self.assertEqual(got[0.05][0], 0.0)
+        for how in (None, "silence"):
+            seen = []
+            got = ob.false_alarm(lambda study, rng: seen.append(study) or 1.0, records="development", world="fixed", studies=3, how=how)
+            self.assertEqual(got[0.05][0], 0.0)
+            for seed, study in enumerate(seen):                                      # the test was given the world that was asked for
+                rng = random.Random(seed)
+                want = ob.make_study(self.recs, rng, "fixed")
+                if how:
+                    ob.plant(want, how, rng)
+                self.assertEqual([(u.rec.name, u.source.name, u.steps) for u in study.units],
+                                 [(u.rec.name, u.source.name, u.steps) for u in want.units])
+            self.assertEqual(len(seen), 3)
 
 
 class SharedState(unittest.TestCase):
-    """T-4582: worlds where the caller shares a state with the listeners. Counted on the development tables, without a score."""
+    """T-4582: worlds where the caller shares a state with the listeners. Counted on the development tables.
+    Only the test of the reference holds scores, of one study without a state."""
 
     @classmethod
     def setUpClass(cls):
@@ -322,11 +333,18 @@ class SharedState(unittest.TestCase):
             self.assertGreater(given, 0)
 
     def test_without_a_state_nothing_changes(self):
-        a = ob.make_study(self.recs, random.Random(8), "redrawn")
-        b = ob.make_study(self.recs, random.Random(8), "redrawn", state=None)
-        self.assertEqual([(u.rec.name, u.week, u.source and u.source.name) for u in a.units],
-                         [(u.rec.name, u.week, u.source and u.source.name) for u in b.units])
-        one, two = ob.compare(a, random.Random(9)), ob.compare(b, random.Random(9), matched=True)
+        # what tools/onset_bench.py gave for these seeds before T-4582, at d6b6381ae1
+        study = ob.make_study(self.recs, random.Random(8), "redrawn")
+        given = [(u.rec.name, u.week, u.source.name) for u in study.units]
+        self.assertEqual(len(given), 228)
+        self.assertEqual(given[0], ("AMAR700.20230728T170138Z", 0, "AMAR700.20230531T200138Z"))
+        self.assertEqual(given[-1], ("AMAR700.20230608T002138Z", 25, "AMAR700.20230803T212138Z"))
+        one, two = ob.compare(study, random.Random(9)), ob.compare(study, random.Random(9), matched=True)
+        was = {"A": 0.542, "B": 0.75, "C": 0.134, "D": 0.69, "E": 0.242, "E2": 0.008, "FA": 0.61, "FE": 0.53, "FE2": 0.32,
+               "score A": 0.0059633, "score C": -0.0786462, "score D": 0.7818182, "score E": -0.0093220, "score E2": -0.0284553,
+               "cases A": 545, "cases D": 165, "cases E": 295, "cases E2": 246}
+        for key, value in was.items():
+            self.assertAlmostEqual(one[key], value, places=7, msg=key)
         self.assertEqual(one, {k: v for k, v in two.items() if k not in ("G", "G+")})
         self.assertIn("G+", two)
 
@@ -391,12 +409,40 @@ class SharedState(unittest.TestCase):
         for u in study.units:
             for i in u.marks.at:
                 self.assertIn(i, u.table.equally_busy()[u.table.busy(i)])                # the beginning itself is one of them
-        self.assertIsInstance(ob.equally_busy(study, random.Random(1)), int)
+
+        class Pick:                                                                      # takes one place of every list
+            def __init__(self, place):
+                self.place = place
+
+            def randrange(self, n):
+                return {"first": 0, "middle": n // 2, "last": n - 1}[self.place]
+
+        totals = set()
+        for place in ("first", "middle", "last"):
+            want, memo = 0, {}
+            for u in study.units:
+                for i in u.marks.at:
+                    if (u.rec.name, i) not in memo:                                      # counted again from the steps, second by second
+                        before = lambda k: sum(active(s, k - 12, k) for s in u.steps)
+                        same = [k for k in (round(second / 5) for second in range(60, u.seconds - 59)) if before(k) == before(i)]
+                        k = same[Pick(place).randrange(len(same))]
+                        memo[u.rec.name, i] = sum(active(s, k, k + 12) for s in u.steps) - before(k)
+                    want += memo[u.rec.name, i]
+            self.assertEqual(ob.equally_busy(study, Pick(place)), want)
+            totals.add(want)
+        self.assertEqual(len(totals), 3)
 
     def test_own_test_in_a_world_with_a_state(self):
         for state in ("day", ("minute", 1.0)):
-            got = ob.false_alarm(lambda study, rng: 1.0, records="development", studies=2, state=state)
+            seen = []
+            got = ob.false_alarm(lambda study, rng: seen.append(study) or 1.0, records="development", studies=2, state=state)
             self.assertEqual(got[0.05][0], 0.0)
+            self.assertEqual(len(seen), 2)
+            for seed, study in enumerate(seen):                                          # the test was given the world with the state
+                want = ob.make_study(self.recs, random.Random(seed), "redrawn", state=state)
+                plain = ob.make_study(self.recs, random.Random(seed), "redrawn")
+                self.assertEqual([(u.rec.name, u.bouts) for u in study.units], [(u.rec.name, u.bouts) for u in want.units])
+                self.assertNotEqual([(u.rec.name, u.bouts) for u in study.units], [(u.rec.name, u.bouts) for u in plain.units])
 
 
 if __name__ == "__main__":
