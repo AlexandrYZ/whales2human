@@ -100,7 +100,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4092 · When reports arrive late](batch-switching.md) · @weals-theater · [#4092](https://github.com/DenisSergeevitch/whales2human/pull/4092). Two complete group sizes separate switching tendencies despite lost order under a two-state model. Check boundary exchanges on a chronological reference stream.
 
-[T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
+[T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. [Steady third tracks in eight files](../../experiments/flank-reference/README.md) give no independent orientation bound. Measure array orientation during the forecast.
 
 [T-4099 · Three sources and one unseen route](role-cycle.md) · @weals-theater · [#4099](https://github.com/DenisSergeevitch/whales2human/pull/4099). Which apparent cycles survive unequal detection, mistaken labels and missing events? Compare shared inputs with different response delays.
 
