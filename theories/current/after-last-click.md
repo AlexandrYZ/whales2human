@@ -1,6 +1,6 @@
 # T-NNNN · A sperm whale that is silent for half an hour has nearly always come up in that time
 
-**Rules for loud work at sea wait for silence.** A deep seismic survey in the Gulf of Mexico that has to start its airguns at night needs, among other things, 30 minutes of listening without a marine mammal other than dolphins. By tags, a sperm whale in the Gulf has not clicked for the last 30 minutes at 14% of all moments (4 to 20), one in seven, although it is there. Off the Azores it is 13%, off Dominica 10%.
+**Rules for loud work at sea wait for silence.** A deep seismic survey in the Gulf of Mexico that has to start its airguns at night needs, among other things, 30 minutes of acoustic monitoring with no detection of a marine mammal other than a delphinid (dolphins and their kin). By tags, a sperm whale in the Gulf has not clicked for the last 30 minutes at 14% of all moments (4 to 20), one in seven, although it is there. Off the Azores it is 13%, off Dominica 10%.
 
 **In that half hour it came up.** Off Dominica the tag spent a minute or more of every such half hour in the top two metres. Off Norway, where depth was noted once a minute, at least one mark lay there in all but 4 of 1,649. So the two signs of a whale, a click and a visit to the surface, hardly ever fail together for half an hour. This rests on few long rests, 19 silences on 12 tags off Dominica, and a whale at the surface is not yet a whale that somebody sees.
 
@@ -43,7 +43,7 @@ NOAA publishes the [reports of the seismic surveys](https://www.fisheries.noaa.g
 | All eight, seven ships | 92 | 33 | 36% (22 to 44) |
 | The source was shut down for the whale, not planned | 47 | 30 | 64% (41 to 83) |
 
-**A missing link does not say that nobody heard the whale,** and a link does not say when it was heard. A far whale gets one line in a list, a shutdown gets a story. Of the 17 shutdowns without a link seven whales swam out of the zone in sight of the observers. In six cases the ship waited until 30 minutes had passed since the whale was last seen in the zone, and was then cleared, which the rule allows when nothing more was seen or heard. Four are not clear. The forecast, fewer than half are joined, holds by this count and says no more than that.
+**A missing link does not say that nobody heard the whale,** and a link does not say when it was heard. A far whale gets one line in a list, a shutdown gets a story. In seven of the 17 shutdowns without a link, observers saw the whales leave the zone. In six the ship waited until 30 minutes had passed since the whale was last seen in the zone, and was then cleared, which the rule allows when nothing more was seen or heard. Four are not clear. The forecast, fewer than half are joined, holds by this count and says no more than that.
 
 The hydrophones were listening during all but 8 of the 14,483 hours in which observers watched with the source active, in the six reports that print it.
 
@@ -63,7 +63,7 @@ Only 8 of the 20 tags in the Gulf hold a silence of half an hour. Kaikōura (6 t
 
 | Rule | It asks for, among other things | We find on tags |
 | --- | --- | --- |
-| [United States, Gulf of Mexico](https://www.law.cornell.edu/cfr/text/50/217.184) (b)(5)(vii): deep surveys, start at night where it cannot be avoided | 30 minutes of listening without a marine mammal other than dolphins | At 14% (4 to 20) of the moments no click of a sperm whale in the last 30 minutes, although it is there |
+| [United States, Gulf of Mexico](https://www.law.cornell.edu/cfr/text/50/217.184) (b)(5)(vii): deep surveys, start at night where it cannot be avoided | 30 minutes of acoustic monitoring with no detection of a marine mammal other than a delphinid | At 14% (4 to 20) of the moments no click of a sperm whale in the last 30 minutes, although it is there |
 | The same, (b)(6)(viii): after a shutdown | the animal was seen to leave the zone, or 30 minutes without a detection | 8% (3 to 11) of the silences in the Gulf last longer than 30 minutes |
 | [United Kingdom](https://data.jncc.gov.uk/data/e2a46de5-43d4-43f0-b296-c62134397ce4/jncc-guidelines-seismicsurvey-aug2017-web.pdf#page=14): search before the start where it is deeper than 200 m | 60 minutes | No click in the last 60 at 3% (0 to 10) of the moments off Norway, 8% (6 to 11) where there are females |
 | The same, after a detection in the search | the animal is out of the zone, and 20 minutes have passed since it was last noticed in it. [A draft of 2025](https://jncc.gov.uk/media/9379/draft-jncc-geophysical-guidelines-2025.pdf#page=17) asks for at least 30 in deep water, or the rest of the search if that is longer | Of the silences of males off Norway 4% (1 to 7) last longer than 20 minutes and 3% longer than 30. Where there are females 29% (23 to 36) and 11% (9 to 14) |
@@ -72,7 +72,7 @@ Silences here are gaps of six minutes and more that ended with another click. Th
 
 **It has happened.** In an experiment in the Gulf in 2003 a whale rested silently, within a body length of the surface, through the time before the airguns, their start and the full array, 265 minutes in all ([Miller and others 2009](https://doi.org/10.1016/j.dsr.2009.02.008), Fig. 2). The rest came before the first click on its tag, so it is not even in our count.
 
-**Every number here is the chance of no sign, given that a whale is there.** It is not the chance that a whale is there when nobody noticed one.
+**The shares from tags are the chance of no sign, given that a whale is there.** They are not the chance that a whale is there when nobody noticed one.
 
 ## How it was counted
 

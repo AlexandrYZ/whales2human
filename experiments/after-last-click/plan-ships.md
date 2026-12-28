@@ -46,7 +46,7 @@ So the count is now made from a table that was written by reading: [ships.csv](s
 | For six the ship waited until 30 minutes had passed since the whale was last seen in the zone, and was then cleared | WGE5 V72 and V74, WGE8 V16 and V40, WGE9 V29, bpMadDog V21 |
 | Four are not clear | WGE5 V97 and WGE7 V30: the wait was much longer than the sighting explains. WGE7 V23: no story is printed. WGE8 V62: one table calls it acoustic, the story does not |
 
-For some minutes we had counted only the 42 shutdowns after which the source was silent for 30 minutes or more, 30 of them joined. The minutes that the reports print do not all mean the same: some end with the permission to start, some with the start. So we count all 47.
+For some minutes we had counted only the 42 shutdowns that we had classified as lasting at least 30 minutes, 30 of them joined. The minutes that the reports print do not all mean the same: some end with the permission to start, some with the start. So we count all 47.
 
 **From tags** ([output](ships-ideal.txt)): of the moments at which a whale is above 2 m, the share with a click in the 30 minutes before is 76% (67 to 89) off Dominica and 89% (84 to 94) off Norway, in the 30 minutes after 78% (69 to 90) and 90% (85 to 95). The minutes after were not planned. These are no measure for the ships: a report does not tell how often the same whale clicked in the next half hour.
 
