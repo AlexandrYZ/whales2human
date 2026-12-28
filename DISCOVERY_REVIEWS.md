@@ -82,6 +82,8 @@
 
 2026-12-27 - @TeaOwl - [#3648](https://github.com/DenisSergeevitch/whales2human/pull/3648) - No discovery changed. [T-297 pulse timing](experiments/pulse-path-bounds/README.md) leaves caller identity unresolved. Progress unchanged.
 
+2026-12-27 · @eugeneasib · [#3852](https://github.com/DenisSergeevitch/whales2human/pull/3852) · No discovery changed. T-3852 · [Which partner row survives](theories/current/history-links.md) · A retrospective recorder-level audit cannot establish identity, reception or a new listener effect. No progress check changed. Review update. Disputed cuts change 106/1,527 last partner rows and leave 96 with none. Eligibility changes at zero starts for ten calls, eight for eleven. File order determines which tag loses most. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3852#issuecomment-8121854764).
+
 2026-12-27 - @TeaOwl - [#3644](https://github.com/DenisSergeevitch/whales2human/pull/3644) - No discovery changed. [T-2821 split audit](experiments/descent-splits/README.md) corrects the ceiling on an open theory. Progress unchanged.
 
 2026-12-27 | @TeaOwl | [#3640](https://github.com/DenisSergeevitch/whales2human/pull/3640) | No discovery changed. The common-clock check cannot distinguish the makers on 090.
