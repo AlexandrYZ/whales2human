@@ -7043,4 +7043,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3730](https://github.com/DenisSergeevitch/whales2human/pull/3730) · No discovery changed. [T-3730 · Delayed type](theories/failed/delayed-type.md) raised prediction error against combined history on reused dates. No Listener check passed.
 
+2026-12-27 · @ormeilu with Codex · [#3734](https://github.com/DenisSergeevitch/whales2human/pull/3734) · No discovery changed. The [T-429 clock check](experiments/flank-clock/README.md) could not anchor a delay on one reused day. The reversal at −300 ms disappears with fresh matches.
+
 2026-12-27 · @lemonleks · [#4023](https://github.com/DenisSergeevitch/whales2human/pull/4023) · No discovery changed and the progress bar is unchanged. A proposal: [one page per offer to somebody outside](relations/README.md), first to the teams whose data we use. It rests on results that are here already and claims nothing about whales. Nobody outside has been written to.

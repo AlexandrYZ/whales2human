@@ -50654,6 +50654,8 @@ for steep pitch. The result is limited to the retained pitch range.
 
 ## Stillness
 
+[T-429 · 061b movement clock](flank-clock/README.md) · [Plan](flank-clock/plan.md). Check four candidate impulses and replay 123 fixed comparisons at seven sensor offsets.
+
 [T-429](../theories/current/stillness.md) · [Plan](stillness-plan.md) ·
 [stillness.py](stillness.py) · [Recount](stillness_check.py). Same inputs,
 versions and terms as [Heard call](#heard-call). The script imports
