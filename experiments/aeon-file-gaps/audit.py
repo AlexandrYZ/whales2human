@@ -104,14 +104,17 @@ def cases(year):
             cs = round(float(t) * 100)
             if cs % 500:
                 base[key][cs // 500] += 1
+    row_marks = defaultdict(Counter)
     for r in rows(f"{year}-listeners.csv"):
         key = r["recording"]
         counts = [int(x, 36) for x in r["clicks_in_5s"]]
         assert len(counts) == (lengths[key]+4)//5
-        base[key].update(j for j, n in enumerate(counts) if n)
+        row_marks[key].update(j for j, n in enumerate(counts) if n)
         if r["who"] == "listener":
             listeners[key].append(counts)
 
+    for key, marks in row_marks.items():
+        base[key].update(marks)
     flow = Counter()
     for key, times in starts.items():
         prev = -1e9
@@ -134,7 +137,10 @@ def cases(year):
                     assert min(bins) >= 0 and max(bins) < len(counts)
                     other = all(base[key][j] > int(counts[j] > 0) or j in seen[key]
                                 for j in bins)
-                    yield (key, t, counts, full, blank, blank-seen[key]-hunted[key], other)
+                    end = int(t//5)
+                    prior = all(row_marks[key][j] > int(counts[j] > 0)
+                                for j in range(end-12, end))
+                    yield (key, t, counts, full, blank, blank-seen[key]-hunted[key], other, prior)
     print(year, dict(flow))
 
 
@@ -224,7 +230,7 @@ def sample(panel, signed):
     value, name, j = min(choices)
     if value > 0:
         value, name, j = min(choices, key=lambda r: (-r[0], *r[1:]))
-    start = min(round(t/5)-12 for k, t, _, _, _, blank, _ in panel if k == name and j in blank)
+    start = min(round(t/5)-12 for k, t, _, _, _, blank, *_ in panel if k == name and j in blank)
     print("WAV choice", name, "window s", 5*start, "blank s", 5*j, "signed", value)
     return name, start, j
 
@@ -252,6 +258,7 @@ def run():
     report("lead", full, "lead")
     report("witnessed", [c for c in full if not c[5]])
     report("other", [c for c in full if c[6]])
+    report("prior only (post hoc)", [c for c in full if c[7]], "whole")
     return choice
 
 

@@ -25,14 +25,17 @@ whole files/dates/weeks/cases 417 168 54 1047 counts 3113 3016 / 11517 -0.842 pp
 lead files/dates/weeks/cases 417 168 54 1047 counts 1697 1702 / 6282 +0.080 pp [-1.704,+1.752]
 witnessed files/dates/weeks/cases 56 41 24 197 counts 999 996 / 2364 -0.127 pp [-3.893,+3.090]
 other files/dates/weeks/cases 48 36 22 106 counts 266 284 / 1272 +1.415 pp [-4.271,+6.081]
+prior only (post hoc) files/dates/weeks/cases 61 42 23 148 counts 351 388 / 1628 +2.273 pp [-3.079,+6.494]
 range 0-71 422254236c5c83fcf90e78d400439971a1d7715c7986f26f85126fc4bfe4db88
 range 39360072-62400071 9b3afb9630ad1399d2110336d4894e7c60024787db5103fc09910303e2605ebe
 flat bins 0 longest run (frames) 1
 flat bins 1 longest run (frames) 80000
 2022 gaps, crossed 1314 924
 2022 original 591 1933 1832 interior 591 1933 1832 witnessed 118 61 changes -422 341
+2022 prior only (post hoc) 77 194 228
 2024 gaps, crossed 1029 774
 2024 original 456 1466 1442 interior 456 1466 1442 witnessed 79 45 changes -322 290
+2024 prior only (post hoc) 71 157 160
 pooled 1047 3399 3274 197 106 numerators -869 506
 direction, margin, files -1 4 108
 direction, margin, files 1 0 28

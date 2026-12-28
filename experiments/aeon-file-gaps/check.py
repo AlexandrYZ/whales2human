@@ -68,16 +68,19 @@ def recount(year):
         anchors[key].extend(int(t//5) for t in map(Decimal, (r["begin"], r["end"])) if t % 5)
 
     n = prior = later = full = a = b = covered = other = 0
+    kept = pre = post = 0
     low, high = [], []
     for key, rows in b_rows.items():
         ordered = sorted(starts[key])
-        centers = [round(x/5) for p, x in zip([-1000]+ordered, ordered)
-                   if 60 <= x <= lengths[key]-60 and x-p > 90]
+        selected = [x for p, x in zip([-1000]+ordered, ordered)
+                    if 60 <= x <= lengths[key]-60 and x-p > 90]
+        centers = [round(x/5) for x in selected]
         n += len(rows)*len(centers)
         x, y = count(rows, centers)
         prior += x
         later += y
-        centers = [i for i in centers if (i+12)*5 < lengths[key]]
+        selected = [t for t in selected if (round(t/5)+12)*5 < lengths[key]]
+        centers = [round(x/5) for x in selected]
         full += len(rows)*len(centers)
         x, y = count(rows, centers)
         a += x
@@ -91,6 +94,13 @@ def recount(year):
             rest.remove(row)
             others = blocks(rest, common)
             other += sum(w <= others for w in windows)
+            for t in selected:
+                before = [j for j in range(len(row)) if 5*(j+1) <= t][-12:]
+                if len(before) == 12 and all(any(r[j] != "0" for r in rest) for j in before):
+                    after = [j for j in range(len(row)) if 5*j >= t][:11]
+                    kept += 1
+                    pre += sum(int(row[j], 36) >= 2 for j in before[-11:])
+                    post += sum(int(row[j], 36) >= 2 for j in after)
 
         # Write two detections in each direction and rescore even overlapping windows.
         possible = [0]
@@ -103,6 +113,7 @@ def recount(year):
 
     print(year, "original", n, prior, later, "interior", full, a, b,
           "witnessed", covered, other, "changes", sum(low), sum(high))
+    print(year, "prior only (post hoc)", kept, pre, post)
     return full, a, b, covered, other, low, high
 
 

@@ -27,6 +27,8 @@ Of 439 and 298 bouts, 27 and 14 were too close to the preceding start, 102 and 8
 
 Both witness subsets fall below the planned 300-case floor. Selecting by later detections also changes which cases remain. A witness rules out a full aligned five-second loss in its bin. It cannot certify continuous acoustic coverage. The stricter subset leaves both signs open.
 
+**Post hoc check of coverage before the sound.** After seeing these results we asked whether the low support depended on requiring marks after onset. We required a mark from another counts row in every one of the twelve whole bins preceding the exact onset, without using bout endpoints or the T-2827 export for coverage. Only 148 cases in 61 files on 42 dates and 23 weeks qualified. In the eleven whole bins either side, activity went from 351 to 388 of 1,628, +2.27 points (−3.08 to +6.49). This also misses the floor. The coverage screen uses only earlier bins, but the row labels still depend on later detections.
+
 ## How many lost bins would matter?
 
 A missing bin shared by six directions can change six comparisons. A bin used before one onset and after another cancels. For each file we restore at most one blank bin, keeping every listener row and onset fixed. We count the change once per use with its sign. The [independent calculation](check.py) edits the rows and recounts the windows.
@@ -45,6 +47,6 @@ python3 -I experiments/aeon-file-gaps/check.py
 python3 -I experiments/aeon-file-gaps/audit.py --wav
 ```
 
-[Plan](plan.md) committed at `03f7f745cf`, clarification `400b42220f` before scoring. The public draft was not available at scoring. Codex wrote both programs. The second recount agreed on cases, active bins, gaps, witnesses, extrema and minimum file counts. Range hashes and regression assertions were added after the first run.
+[Plan](plan.md) committed at `03f7f745cf`, clarification `400b42220f` before scoring. The additional pre-onset check was specified at `2a7a25c33b` after the original results and before that count. Both calculations preceded the public draft. Codex wrote both programs. The second recount agreed on cases, active bins, gaps, witnesses, extrema and minimum file counts. Range hashes and regression assertions were added after the first run.
 
 [S-AEONL](../../SOURCES.md#s-aeonl-aeon-slow-clicks) · University of New Hampshire and JASCO Applied Sciences (2025), [AEON Raw Passive Acoustic Data](https://doi.org/10.25921/3xxc-dy12), NOAA NCEI, accessed 28 December 2026. @yesetsissenov located the archive, @abarsegov supplied the T-2038 tables, @maxim-k the T-2827 exports and @SeiOkami the [interpolation check](../recheck-slow-click-recorder-loss/plan.md). No named archive licence. Only original code and aggregate results are distributed.
