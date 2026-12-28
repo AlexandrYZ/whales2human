@@ -1,4 +1,5 @@
 """Read the public T-3326 manifests. Fetch the selected NOAA data outside this tree."""
+
 from pathlib import Path
 import argparse
 import csv
@@ -31,19 +32,29 @@ def verified(folder, fetch=False, extension=None):
     if fetch:
         dst.mkdir(exist_ok=True, parents=True)
     rows, controls = selected()
-    names = {f"AMAR{d}." + r["file" + d] + ".flac"
-             for r in rows + controls for d in ("384", "705")}
+    names = {
+        f"AMAR{d}." + r["file" + d] + ".flac" for r in rows + controls for d in ("384", "705")
+    }
     if extension is not None:
-        names.update(f"AMAR{d}."+r["file"+d]+".flac" for r in extension for d in ("384","705"))
-    blocked = {r["path"].split("/")[-1] for r in table(HERE.parent / "adeon-coupling-files.csv")
-               if r["split"] == "held"}
+        names.update(
+            f"AMAR{d}." + r["file" + d] + ".flac" for r in extension for d in ("384", "705")
+        )
+    blocked = {
+        r["path"].split("/")[-1]
+        for r in table(HERE.parent / "adeon-coupling-files.csv")
+        if r["split"] == "held"
+    }
     nameset = {}
     for manifest in (PANEL / "audio.sha256", PANEL / "echo.sha256", HERE / "extra.sha256"):
         for line in manifest.read_text().splitlines():
             sha, name = line.split()
             assert re.fullmatch("[0-9a-f]{64}", sha)
             assert nameset.setdefault(name, sha) == sha
-    if len(names) != (50 if extension is not None else 42) or not names <= nameset.keys() or names & blocked:
+    if (
+        len(names) != (50 if extension is not None else 42)
+        or not names <= nameset.keys()
+        or names & blocked
+    ):
         raise ValueError("Inventory mismatch")
     total = 0
     for n, name in enumerate(sorted(names), 1):
@@ -56,9 +67,24 @@ def verified(folder, fetch=False, extension=None):
         if not path.exists() and fetch:
             url = f"{ROOT}/adeon_ble_amar{m[1]}.1-2-3-4.16/audio/{name}"
             with tempfile.TemporaryFile() as tmp:
-                subprocess.run(["curl", "--disable", "-fsS", "--max-time", "120",
-                                "--max-filesize", "100000000", "--retry", "2",
-                                "--proto", "=https", url], stdout=tmp, check=True)
+                subprocess.run(
+                    [
+                        "curl",
+                        "--disable",
+                        "-fsS",
+                        "--max-time",
+                        "120",
+                        "--max-filesize",
+                        "100000000",
+                        "--retry",
+                        "2",
+                        "--proto",
+                        "=https",
+                        url,
+                    ],
+                    stdout=tmp,
+                    check=True,
+                )
                 tmp.seek(0)
                 body = tmp.read()
             if hashlib.sha256(body).hexdigest() != nameset[name]:
