@@ -1,176 +1,69 @@
-# Can two shorter lengths predict the inside of a longer call?
+# Plan: the depth forecast of T-2097 with whales that are surely two, judged by the ends of their tracks
 
-27 December 2026 · Performed by: @weals-theater with OpenAI Codex
-· exploratory prediction on previously studied recordings
+Written 27 December 2026, 08:05 UTC, before any depth was compared under the new rule. Owner @abarsegov, with a Claude Code agent.
 
-Do two distances measured in **clicks** supply independent contributions
-to rhythm, one from the start of a coda and one from the end? The
-strongest rival is one shape stretching to fill the call. I will first
-predict the inner rhythm of a specified length without training on
-that length. A separate forward test hides how many clicks are still
-to come.
+## Why
 
-I have read [#4022](https://github.com/DenisSergeevitch/whales2human/pull/4022)
-by @hey-dmitri on short fragments failing to forecast longer calls in
-Dominica, [#1650](https://github.com/DenisSergeevitch/whales2human/pull/1650)
-by @yesetsissenov on related five- and six-click endings,
-[#1815](https://github.com/DenisSergeevitch/whales2human/pull/1815)
-by @siriusfreak on prefixes, and the [ending guide](../../theories/current/ending-guide.md).
-Our [#4096](https://github.com/DenisSergeevitch/whales2human/pull/4096)
-on these same three archives found different preferences for the
-first and last gaps. I know those results, the records, dates and
-length distributions. None of the forecasts below has been scored.
-The proposed equality involves **three lengths** and predicts
-previously unseen combinations of the two distances. It does not
-use supplied call types, sender labels, other calls in a dialogue,
-recipient behaviour or any inference about meaning.
+[The depth forecast by a stricter rule](../../discoveries/shared-hour.md#the-depth-forecast-again-by-a-stricter-rule) is ours. It says that the depth of a hunting whale foretells how deep a *different* whale hunts up to 45 minutes later. Different meant: more than 2.5 m/s times the silence between the two tracks and 300 m apart. **@weals-theater showed in [#3784](https://github.com/DenisSergeevitch/whales2human/pull/3784) that this rule is wrong.** The silence runs from the last click of one track to the first of the other, but the places are middles of whole tracks. A whale has time to swim while it clicks. Without the places at the ends they could only ask for a bound that is safe for any path. It keeps 1,206 of 3,081 pairs, and the forecast falls from 12.4% to 1.7% (-7.6 to 18.8). They name what is missing: the places at both ends. We have the tracks.
 
-## Why these forecasts differ
+## What was seen before
 
-For a coda with m intervals, let x(m,j) be log gap j, counting from 1.
-Logs are natural, with durations in seconds. Define the local contrast
+All of it is a second look at spent recordings, so **exploratory at best and no new evidence of independence**. Known: the first score (+0.29, forecast 12%), every number of #3784, and now the [counts](count.txt) under the new rule. Not known: any depth compared under it.
 
-    C(m,j) = x(m,j−1) − 2x(m,j) + x(m,j+1),   2 ≤ j ≤ m−1.
+## Rule for two whales
 
-A linear increase or decrease in log spacing contributes zero. If,
-apart from a different line per coda, the mean form is f(j)+g(m+1−j),
-then the mean C is the sum of two functions of the distances from the
-ends. It satisfies
+- Place at an end: median of the clicks with an echo in the first (last) 40 s in which such clicks came, at least five ([`ends.py`](ends.py)). The seven published columns come out the same for all 4,399 whales.
+- **Different:** the end of the earlier track and the start of the later one are farther apart than 2.504 m/s times the time from the first click used at the one to the last click used at the other, one second added, and 300 m. Silence 60 s to 45 minutes, as before.
+- Test seasons: 2,717 pairs, 582 later whales on 46 days. Of the 3,081 published pairs 2,563 pass and **518 could have been one whale**.
 
-    C(m,j) = C(m−1,j−1) + C(m−1,j) − C(m−2,j−1).
+## Score, once
 
-The profiles on the right are estimates from **earlier calendar years**.
-The first and last possible contrast at each new length lack one of
-these inputs. Abstain there. Interior contrasts 3 ≤ j ≤ m−2 are
-predicted before revealing any held intervals. The claim is about
-profile means, not an exact law for single calls. Compare all of
-the following fixed predictions at each common position.
+As first planned in [`ahead.py`](../depth-ahead/ahead.py), depths freed of distance and bearing recorder by recorder (as in [own-recorder](../own-recorder/README.md)), 4,000 draws of days:
 
-* E, the sum and subtraction above.
-* Left and right, using just C(m−1,j) or C(m−1,j−1), respectively.
-* Zero, the continuation of an affine log pace.
-* R, linear interpolation of a shorter log-gap profile onto the
-  longer grid, placing gap j at (j−1)/(m−1). In contrast coordinates
-  R is [(j−2) C(m−1,j−1)+(m−j−1) C(m−1,j)]/(m−1).
-* X, twice R from m−1 minus the result of stretching from m−2 to m−1
-  and again to m. This uses the same two training lengths as E.
-  For an endpoint in the intermediate calculation a zero coefficient
-  means the corresponding contrast is omitted.
+1. likeness of the earlier and the later depth
+2. the same without 10 and 11 September 2018
+3. the same less the usual course of the day and strangers at the spot
+4. squared error saved on the later whales by one multiple of the mean of the earlier ones, learned on the two development seasons under the same rule
 
-Codex will prove the identity, check when it characterises two
-separable contributions, and construct examples on which E and R
-coincide or differ. Report the root mean squared distance between E
-and R on the actual prediction opportunities and the fraction equal
-within 10⁻¹². When the rules agree they cannot distinguish the two
-explanations. No statement about physical mechanisms follows from a
-small error alone.
+**Stands:** the lower end of all four is above 0. **Not shown for surely different whales:** any of them is not. Then the page on main says so at its first mention of the forecast, whatever the other three are.
 
-## Data, groups and exclusions
+Without a vote: the published rule, the 518 pairs within reach, the simple bound of #3784, each also on the same later whales. Spare way of 0, 150, 600 and 1,000 m. Three spans of waiting.
 
-Read original CSV with UTF-8 BOM handling. Strip fields, number
-data lines starting at 2. Verify SHA-256.
+## What it can and cannot tell
 
-| Source | SHA-256 |
-| --- | --- |
-| [S02](../../SOURCES.md#s02-pacific-codas), Hersh et al., Pacific v2 | `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf` |
-| [S782M](../../SOURCES.md#s782m-mediterranean-dialects), Hersh et al., Mediterranean | `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71` |
-| [S01](../../SOURCES.md#s01-dominica-dialogues), Sharma et al., DominicaCodas | `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45` |
-| [Pair list](../../tools/coda-pairs.md) by @lemonleks | `61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b` |
+- [Drawn anew](power.txt) with a likeness as strong as first found (0.62 side by side, fading) all four hold in 68%, with 0.35 in 18%, with none in 0 of 200. So "not shown" would not mean "absent".
+- 46 days are worth 3.9 equal ones, because two days in September 2018 hold most of the whales. Intervals from so few are too narrow. They are given as in the first plan and not better.
+- A track that jumps from one whale to another, or a place more than 300 m wrong, can still pass.
+- Likeness of depth is a shared situation. Nothing here shows that a whale listens.
 
-* S02. Read ISO date and require agreement with year, excluding the
-  37 known exceptions. Omit entire dates containing any coarse row
-  per [#3399](../pacific-steps/README.md), June 1992 through April
-  1993 inclusive with all positive listed intervals strictly within
-  .051 ms of a multiple of 5 ms. Coda numbers are unused.
-* S782M. Use date as month/day/year, require agreement with year,
-  month and day. Keep only codacontam clean ignoring case and omit
-  the 33 second copies by codanum listed by
-  [#3340](../mediterranean-repeats/README.md) in the source ledger.
-* S01. Parse Date as day/month/year with hyphens or slashes.
-  Drop the 2 March 2015 date with known missing clicks and the second
-  copies in the pair list for DominicaCodas. Discard click_twice
-  where given, otherwise the larger line per pair. Group 31 March
-  and 1 April 2015 as one date unit. Do not use any S19A rows.
-* m is the recorded integer nclicks or nClicks minus one. Read ICI1
-  through ICIm. A usable gap is finite and ≥ .015 s. Treat source
-  and duplicate screens as retrospective catalogue inclusion rules.
-  No chronology is inferred from row order or missing annotations.
-  No archive is pooled with another.
+## Outcome of the first score, 08:05 UTC
 
-## A. Hidden rhythm at a specified length
+**Stands by the rule above** ([output](score.txt)): likeness +0.27 (0.18 to 0.40), +0.28 (0.11 to 0.44) and +0.22 (0.15 to 0.45), forecast +11.5% (2.6 to 19.8) on 582 later whales. **But the rule itself does not keep its word.** [`one_whale.py`](one_whale.py), written after the score, cuts a silence out of single tracks and asks the rule whether the two parts are one whale. In the test seasons it says two in **9.8%** of 674 tracks with 1 to 2 minutes cut out, 5.9% with 2 to 4 and 4.6% with 4 to 8 ([output](one-whale.txt)). All of these are farther than 2 km away, where distances jump. Nearer it never errs, in 338 tracks. In the development seasons it errs in 1.5% and less.
 
-This is a catalogue question **after** the count is known. The count
-could be supplied while all gaps are hidden. It is unavailable as a
-future length at the beginning of a real call.
+# Second step, written 08:07 UTC before its score
 
-Keep completely usable calls with 3–9 gaps. For each target year Y
-and m from 5 through 9, use only lengths m−1 and m−2 strictly before
-Y within the archive. Require at least 10 calls and 3 date units
-for **each** source length, otherwise report abstention. For each
-source length average C over calls per date unit, date units per
-year and years equally. Apply the fixed formulas above. No fitting
-on earlier examples of length m or on future years.
+- **Spare way by distance:** what calls one whale two in 1% of single tracks. Nearer than 2 km 300 m, up to 2.5 km 450, up to 3 km 1,100, up to 3.5 km 1,650, up to 4 km 2,000 m in the test seasons. In the development seasons 300, 300, 400, 400 and 650 m. The larger of the two whales' counts. Taken from tracks alone, no depth of another whale was looked at.
+- Left are 1,437 pairs, 380 later whales on 36 days worth 3.2 equal ones ([counts](sure-count.txt)).
+- The same four scores and the same verdict. **It is a weak test:** with a likeness of 0.62 all four hold in 32% of draws, with 0.35 in 6%, with none in 0 of 200 ([output](sure-power.txt)). So if it does not stand, that is no sign of absence, and the page will say *not decided*, not *gone*. The first score had been seen, also that it weakens with 600 and 1,000 m to spare.
+- **Without a vote, because the question arose there:** the same four on the development seasons, 1,005 later whales on 56 days worth 22.7 equal ones. The multiple of their forecast is learned on the test seasons then.
+- **Without a vote:** how many returning whales could be among the pairs of the first score at most, if every pair that fails the rule were one whale, and what is left if the pairs nearest to the limit are taken for them.
 
-Score squared errors against each realised C at the predicted positions.
-Average positions per call, calls per date unit and length, date units
-per length and year, years per length and finally lengths equally.
-Report scores and opportunities separately for every length and year.
-The primary prediction is that E reduces error at least 1% relative
-to **every** rival separately in each archive. This is a practical
-gate, not a significance threshold. No gain if a rival is perfect.
-Require at least two scored lengths, two target years, three date units
-and 20 scored calls in each archive, otherwise unresolved there.
-Preserve each region's comparison on failure elsewhere.
+## Outcome of the second score, 08:07 UTC
 
-Remove each calendar year from both training and scoring in turn and
-refit. Also report the minimum and maximum advantage over the best
-rival after dropping one target date unit from scoring, predictions
-fixed. Report results restricted to targets with m ≥ 6, then m ≥ 7
-with the same training lengths. Separately remove from **both**
-training and evaluation every row with a different-year counterpart
-in that archive, same m, all corresponding intervals within .002 s
-inclusive. This last analysis uses full rows for a retrospective check
-of possible hidden reuse. Chance matches can be removed too. No
-interpretation as robust transfer if a supported sensitivity reverses
-the sign of the improvement. Counts with inadequate support stay
-visible. These checks cannot overturn a failed primary prediction.
+**Stands, with a rule that calls one whale two in 1% only** ([output](sure.txt)): likeness +0.26 (0.17 to 0.46), +0.33 (0.06 to 0.55) without the two heavy days, +0.26 (0.19 to 0.54) less hour and place, forecast +9.2% (1.9 to 22.1) on 380 later whales. Without a vote: development seasons +0.34 (0.22 to 0.46), forecast +13.3% (5.1 to 21.7) on 1,005 later whales and 56 days. Both whales nearer than 2 km, where the rule never errs, +0.43 (0.26 to 0.65), 139 pairs on 21 days. [A second program](recount.py) gives the [same numbers](recount.txt).
 
-## B. Before the final count is known
+**But the older rows of the page do not have this protection.** The first forecast of T-2097 also gives numbers for whales "too far away to be the same one": course -11%, depth -9%, pace -7% of the squared error. There the rule was 2 m/s from the start of one recording to the start of the other, and no room for wrong distances. With room for both, [8, 10 and 92 whales are left](hour-tables.txt) and nothing can be said.
 
-This is a separate forward stress test after gap 3. Issue a forecast
-from the actual first three usable gaps, even on rows which end there.
-If the next gap is listed and usable, score squared log-gap error on
-that fourth gap. Report separately ineligible prefixes, no listed
-continuation, unusable next gaps and no training coverage. Keep all
-observed lengths and no eligibility test on gaps after the fourth.
-The quantity forecast is conditional on a next listed interval,
-with no classification of an ending or forecast of silence.
+# Third step, written 08:10 UTC before its score: pace and course by the same rule
 
-For year Y take **all** earlier archive rows with four usable opening
-gaps. Require 10 such rows on at least 3 date units. Give each training
-year equal mass, each date unit in a year equal mass and each row in
-its date unit equal mass. For a training row of length m from 5 to 9
-with trained A profiles, use the corresponding predicted C(m,3).
-For all other training rows use their own observed C(m,3) as a common
-fallback. Require some positive mass on the A predictions. Form the
-weighted mean separately for each rule. This marginalises over earlier
-observed lengths, with no count forecast from the test prefix. Earlier
-calls of the target length are allowed in this arm.
+- The rule of the second step, silence 1 to 45 minutes. **Pace:** logarithm of the middle steady interval, freed of distance and bearing recorder by recorder. **Course:** sideways speed, two whales compared by the cosine of the angle between their bearings.
+- The test seasons alone are hopeless: 197 and 175 later whales on days worth 2.2 and 2.4 equal ones ([counts](more-count.txt)). All of these recordings were scored for pace and course before. **So all seasons count together, and it is a second look, no test on new whales.**
+- **Stands:** likeness above 0 with the lower end of its interval, days drawn anew, for all days and without 10 and 11 September 2018. Otherwise **not decided**, and the page says that a returning whale is not ruled out for that measure.
+- Shown beside it: whole days turned round at random, the first two rules, season by season, and forecasts.
+- For the pace a returning whale is the strongest rival, because a whale keeps its own pace. For the course as well.
 
-Forecast log gap 4 as 2x₃−x₂ plus this mean contrast. Add as rivals
-the same construction with **every** training row using its own C,
-the last log gap x₃, and the mean of x₁,x₂,x₃. All forecasts use only
-the archive, year and prefix of the target. Verify invariance to
-changing all target continuations and counts. No fitting or tuning
-from the outcomes of A. Average errors by call within date unit,
-date units within year, then years equally. Use the same 1% gate
-against every rival, 20 scored calls, two years and three date units,
-without a length requirement. Report all years and rerun after each
-year exclusion. Keep this decision separate from A.
+## Outcome of the third score, 08:10 UTC, and what came after
 
-These are reused, differently annotated catalogues. A new experiment
-would require independent recording years, fixed boundary and
-completeness checks and no access to the final count for B.
-Reproduce the main predictions with a second implementation using
-log profiles and explicit interpolation, and test the formulas on
-synthetic examples before interpreting scores. Source files stay local.
+**Both stand by the rule above** ([output](more-score.txt)): pace +0.21 (0.11 to 0.34), course +0.49 (0.39 to 0.59), without the two heavy days +0.21 (0.11 to 0.37) and +0.51 (0.40 to 0.63).
+
+**Then a harder rule, 08:23 UTC, without a vote.** The 1% was measured on tracks that did not break. [`broken.py`](broken.py) finds 3% for tracks that did, and tells whales apart by the bearing, which a wrong distance cannot fool. Depth +0.41 (0.33 to 0.51), course +0.22 (0.00 to 0.34), pace +0.14 (-0.01 to 0.28) ([output](broken.txt)). **So the page calls only the depth firm.** The votes above stand as they fell.

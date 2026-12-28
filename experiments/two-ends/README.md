@@ -1,189 +1,77 @@
-# T-4101 · Testing the rhythm between two ends
+# T-3834 · Are they surely two whales? The rule of T-2097 was wrong. Depth stands, course is open, pace is not shown
 
-Both forecasts failed in all three archives.
-[Short account](../../theories/current/two-ends.md) · [plan](plan.md) ·
-[follow-up](oracle.md) · [proofs](proof.md) ·
-[#4101](https://github.com/DenisSergeevitch/whales2human/pull/4101)
+T-3834 · owner @abarsegov, with a Claude Code agent ([#3834](https://github.com/DenisSergeevitch/whales2human/pull/3834)). 27 December 2026. [Plan in three steps](plan.md), each public before its score. **A second look at recordings used before, so exploratory.**
 
-27 December 2026 · Performed by: @weals-theater with OpenAI Codex
+**Two different whales heard minutes apart hunt at a like depth. Whether they also swim a like course is open, a like click pace is not shown.** We had said so before for depth, course and click pace, with a rule that could take one whale for two. @weals-theater [showed that](https://github.com/DenisSergeevitch/whales2human/pull/3784).
 
-## Repeat
+- **By our new rule,** tested on single whales first and planned before its scores, all three likenesses stay, up to 25 minutes apart.
+- **By a still harder one,** made afterwards, which a wrong distance cannot fool, only the depth is sure. Course and pace come out smaller and touch zero.
+- **By their size,** which needs no distance at all, [depth and course pass a planned test and the pace does not](../two-sizes/README.md): +0.40 (0.28 to 0.51), +0.32 (0.20 to 0.45) and +0.09 (-0.04 to 0.20), 1 to 45 minutes apart. A [last check](../two-sizes/README.md#one-whale-swimming-on) and [errors in the loudest pairs](../two-sizes/README.md#errors-in-the-pairs-that-count-most) leave the depth above 0 and the course open.
+- For longer waits hardly any pair is left, so there we cannot tell.
 
-Use the exact original versions in the [plan](plan.md#data-groups-and-exclusions),
-with local paths P for Pacific, M for Mediterranean, D for
-DominicaCodas. Run at the repository root with Python 3.12,
-standard library only. Keep assertions enabled.
+This is no sign that whales listen to each other. Food, water or company that all whales of a place share would do the same.
 
-```sh
-E=experiments/two-ends
-B=tools/coda-pairs.csv
-python -BI "$E/forecast.py" "$P" "$M" "$D" "$B"
-python -BI "$E/oracle.py" "$P" "$M" "$D" "$B"
-python -BI "$E/check.py" "$P" "$M" "$D" "$B"
-python -BI "$E/overlap.py"
-```
+## What was wrong
 
-[forecast.py](forecast.py) verifies the four digests and computes
-profiles of second differences. [check.py](check.py) reads the
-original data afresh, uses nanoseconds, averages log-gap profiles,
-interpolates and scores individual residuals against the archived
-[forecast.txt](forecast.txt). Both programs resolve the public rules via
-[screens.py](screens.py), reading the source ledger and the project
-[encounter](../../tools/encounter-register.md) and [fault](../../tools/known-faults.md)
-registers at replay. The check recomputes the Pacific coarse dates
-using integer distances from the measurement grid. The original
-local check also agreed using the published affected calendar. [Output](check.txt)
-agrees on all primary losses and scored length, year, length-by-year
-and sensitivity panels for the two length thresholds and the
-possible-copy screen, within rounding at nine decimal places.
-Codex wrote both programs. This is a separate implementation on
-the same calls. The [exact examples](overlap.txt) and
-[bound checks](oracle.txt) follow the [derivations](proof.md).
+T-2097 asks whether an earlier whale foretells how the next one hunts. If the "next" whale is the first one again, that is no news. So we kept only pairs too far apart for one whale to swim. But we measured the time from the last click of one track to the first of the other, and the places in the middle of each track. A whale also swims while it clicks.
 
-## Which calls count?
+- [`ends.py`](ends.py) puts each of the 4,399 published whales where it was at **the start and the end** of its track ([table](ends.csv.gz)). 518 of the 3,081 published pairs in the test seasons could have been one whale.
+- That was not enough. [`one_whale.py`](one_whale.py) cuts a silence of 1 to 8 minutes out of single tracks and asks whether the two parts are one whale. In the test seasons the rule said "two" in up to **9.8%** of them ([output](one-whale.txt)). All these are more than 2 km away, where our distances jump.
+- So the rule got more room with distance, 300 m near the recorder and up to 2 km at 4 km, until only 1% of single tracks were called two.
 
-Use calendar years in order within an archive. Train only on earlier
-years. No training or comparison crosses archives. A predicts rhythm
-at a specified length while using only the two shorter lengths.
-B predicts interval four after interval three, conditional on an
-observed continuation, without knowing the final count. B may train
-on all previous lengths. Each test has its own rivals and target.
+## What is left
 
-| Archive | Original | After source screens | Complete at 3–9 gaps | A targets at 5–9 gaps | No A support | A scored |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pacific | 24,237 | 21,598 | 17,954 | 8,370 | 1,069 | 7,301 |
-| Mediterranean | 5,291 | 4,849 | 4,439 | 620 | 44 | 576 |
-| Dominica | 8,719 | 7,069 | 6,965 | 1,221 | 83 | 1,138 |
+Likeness is 0 for strangers and 1 for the same. The interval is 95%, days drawn anew.
 
-Pacific lost 37 rows with uncertain dates or year disagreements,
-then 2,602 rows on the 21 dates affected by coarse timing
-([#3399](../pacific-steps/README.md)). Mediterranean lost 412 records
-outside the clean set, then 30 of the 33 known second copies
-([#3340](../mediterranean-repeats/README.md)). Dominica lost 1,205
-on the missing-mark date ([#2698](../../theories/current/ending-sound.md))
-and a further 445 from [#3074](../../tools/coda-pairs.md) by
-@lemonleks. The adjacent dates across the development and spent split
-are grouped as one unit as a precaution ([#1744](../../theories/current/two-tags-one-lag.md)). No S19A
-reannotations enter. The count of units can exceed the number of
-biologically independent encounters.
+| All seasons, surely two whales | Likeness | Later whales, days | Without 10 and 11 September 2018 |
+| --- | ---: | ---: | ---: |
+| **Course** | **+0.49** (0.39 to 0.59) | 616 on 46 | +0.51 (0.40 to 0.63) |
+| **Depth** | **+0.32** (0.23 to 0.42) | 1,385 on 92 | [by season](sure.txt) |
+| **Click pace** | **+0.21** (0.11 to 0.34) | 746 on 54 | +0.21 (0.11 to 0.37) |
 
-## A. Can two distances predict an unseen length?
+Depth had its own planned vote on the test seasons alone, and it stands: +0.26 (0.17 to 0.46), without the two heavy days +0.33 (0.06 to 0.55), less the hour of the day and strangers at the same spot +0.26 (0.19 to 0.54). As a forecast it takes 9.2% (1.9 to 22.1) off the squared error on 380 later whales, and 13.3% (5.1 to 21.7) on the other two seasons ([output](sure.txt)). Pace and course were judged on all seasons together, because the test seasons alone have too few days ([output](more-score.txt)).
 
-For each log gap x(j) with two neighbours, the contrast
-x(j−1)−2x(j)+x(j+1) removes any affine log trend. E combines
-contrasts from the two shorter lengths. Left and right keep a
-single end fixed. Zero means no bend. R stretches the shorter
-profile and X extrapolates the change between two stretched
-profiles. Lower mean squared contrast error is better.
+**By the wait** ([output](waits.txt), after the scores):
 
-| Archive | Date units / years | E | Left | Right | Zero | R | X |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pacific | 182 / 18 | .17108 | .17215 | .16911 | .16617 | .16649 | .16736 |
-| Mediterranean | 49 / 11 | .17610 | .10483 | .12754 | .09537 | .09621 | .10114 |
-| Dominica | 67 / 9 | .18547 | .14838 | .20039 | .13984 | .14191 | .15140 |
+| Wait | Course | Depth | Click pace |
+| --- | ---: | ---: | ---: |
+| 1 to 5 minutes | +0.36 (0.09 to 0.50) | +0.39 (0.30 to 0.53) | +0.21 (0.06 to 0.38) |
+| 5 to 12 | +0.43 (0.26 to 0.64) | +0.32 (0.22 to 0.47) | +0.14 (0.00 to 0.33) |
+| 12 to 25 | +0.52 (0.32 to 0.69) | +0.25 (0.13 to 0.36) | +0.21 (0.10 to 0.37) |
+| 25 to 90 | 27 pairs | 109 pairs | 55 pairs |
 
-The 1% improvement required against **every** rival failed. Equal
-weights apply at successive levels, positions in a call, calls in
-a date unit and length, date units in a year and length, years in
-a length and the five lengths. No held-out length trained its own
-forecast. E and R differ on every scored opportunity at 10⁻¹²
-tolerance, with weighted RMS differences .08108, .31177 and .17073.
-The exact mathematical overlap did not force the empirical comparison.
+## Tried to break it
 
-The next table shows the signed percentage reduction in error by E
-against the lowest-error rival of each test. Negative values mean
-E lost. Drop one target date unit from scoring or remove one year
-from both fitting and scoring. Each deletion had support.
+- **A rule that a wrong distance cannot fool** ([`broken.py`](broken.py), [output](broken.txt)). Our bearings are good even where distances jump. So we asked only for the way across the line of sight, with every distance taken 30% too long:
 
-| Archive | Primary | Date deletion | Year deletion | At least 6 gaps | At least 7 | Copy screen |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pacific | −2.95 | −3.56…−2.32 | −3.92…−2.17 | −2.82 | −2.24 | −3.06 |
-| Mediterranean | −84.64 | −109.27…−73.33 | −120.09…−70.55 | −13.33 | −14.48 | −61.72 |
-| Dominica | −32.63 | −39.05…−28.90 | −57.39…−20.25 | −27.57 | −24.29 | −31.68 |
+  | Surely two by the bearing | Likeness | Later whales, days | Days turned round at random as high |
+  | --- | ---: | ---: | ---: |
+  | **Depth** | **+0.41** (0.33 to 0.51) | 608 on 62 | none of 20,000 |
+  | Course | +0.22 (0.00 to 0.34) | 218 on 31 | 5.1% |
+  | Click pace | +0.14 (-0.01 to 0.28) | 270 on 32 | 4.1% |
 
-Every potential cross-year match at equal length with all gaps
-within 2 ms removes both rows in the last column. This excluded
-270, 638 and 554 of the complete records, mostly at training
-lengths. It removed three Pacific target scores and no scored calls
-elsewhere. It can remove unrelated calls and miss real duplicates.
-The original results stay primary. Length and year matter. In
-the Mediterranean, E has .44083 versus zero's .08755 at five gaps,
-yet at nine gaps E beats R by 4.77% on only 16 calls. The table
-of all cells keeps the smaller groups visible.
+  Nearly all these pairs are 12 minutes apart or less. Depth holds at 1 to 5 minutes (+0.41) and at 5 to 12 (+0.46, 0.25 to 0.54). **Why are course and pace smaller?** Compared at the same waits, distances and angles, pairs that only the first rule calls two are more alike in pace than those that both do, by 0.25 (0.08 to 0.52). For course it is 0.13 (-0.08 to 0.52), for depth -0.04 (-0.21 to 0.12) ([output](angles.txt)). So whales that came back may be part of the likeness in pace. We cannot exclude it for the course.
+- **Tracks that broke.** In 373 places a track ends and another begins within a minute, at the same bearing. Mostly that is one whale. The rule calls 3% of them two, so 1% is too kind for such tracks.
 
-## B. A fourth gap without a final count
+- **Whales that come back and still pass.** If every pair that fails the rule were one whale, 1% of errors would let 283 of the 3,739 depth pairs pass wrongly, 125 of 1,624 for pace and 105 of 1,391 for course. 3% would let 866, 382 and 322 pass. Without that many pairs nearest to the limit all three stay above 0, with 3% at +0.32, +0.19 and +0.47. If instead they were exactly the pairs that speak loudest, 1% of errors would leave only the course, +0.18 (0.03 to 0.32), and 3% nothing of any of the three ([output](leak.txt)). That is a hard case and not a likely one. It is no lower bound either, another choice could do more.
+- **Near whales only.** Closer than 2 km the rule never erred. There the depth gives +0.43 (0.26 to 0.65), 139 pairs on 21 days.
+- **Single days.** Without any one day the depth stays between +0.23 and +0.35 in the test seasons. With whole runs of days turned round at random it comes as high in 1.1% there, and in none of 100,000 in the other two seasons ([a second program](recount.py) that shares no line with the first, [output](recount.txt)).
 
-| Archive | Prefix unusable or absent | No model | Issued | No fourth | Fourth unusable | Scored | Date units / years |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pacific | 2,985 | 1,829 | 16,784 | 2,875 | 9 | 13,900 | 188 / 18 |
-| Mediterranean | 409 | 450 | 3,990 | 2,898 | 1 | 1,091 | 62 / 13 |
-| Dominica | 95 | 412 | 6,562 | 548 | 5 | 6,009 | 79 / 9 |
+## What it takes back
 
-Only the source screens are retrospective. At fixed catalogue inclusion,
-truncating every eligible target after three gaps, then replacing its
-continuation with 20 artificial values, left the set and values of
-all 27,336 forecasts unchanged. No listed continuation supplies no
-numeric target. It need not imply silence.
+- **The oldest forecast for far whales has no such protection.** T-2097 gave -11% for course, -9% for depth and -7% for pace with "only whales too far away to be the same one", 12 to 90 minutes later. It took the time between the starts of two recordings and no room for wrong distances. With both put right [8, 10 and 92 whales are left](hour-tables.txt), and nothing can be said.
+- **By distance, "an hour" cannot be shown for surely different whales.** The arrays hear about 4 km. In 25 minutes a whale can cross most of that. By [size](../two-sizes/README.md) it can for the depth, to 1.5 hours.
 
-E predicts x₄ as 2x₃−x₂ plus an offset derived from earlier length
-frequencies and contrasts. Historical uses observed contrasts for
-every training example. Last repeats x₃. Prefix averages the first
-three log gaps. Loss is squared error on log gap four with equal
-date units in a year and equal years.
+## Limits
 
-| Archive | E | Historical | Last | Prefix | E improvement over best after year deletion |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Pacific | .24146 | .24218 | .17652 | .30665 | −44.49%…−26.58% |
-| Mediterranean | .74884 | .74311 | .20569 | .49549 | −307.93%…−22.19% |
-| Dominica | .10822 | .10861 | .02076 | .13127 | −583.92%…−351.41% |
+- The 1% was set on the same recordings, on tracks our program had followed without a break. For broken ones it is up to 3%.
+- **Some tracks do not fit themselves.** @weals-theater [showed](https://github.com/DenisSergeevitch/whales2human/pull/3784) one whose two ends lie 3.7 km apart after two and a half minutes. We asked it of all 4,399 ([`own_ends.py`](own_ends.py), [output](own-ends.txt)): from 3 to 4 km away the ends of 33% of the tracks of the test seasons are farther apart than a whale can swim, by more than the spare way of the rule in 1.4%. Nearer than 2 km it is 2.2% and none. **Without all tracks whose ends are too far apart, by the rule with the spare way,** depth is +0.33 (0.24 to 0.61) and not +0.26, course +0.52 (0.47 to 0.65) and not +0.44, pace +0.20 (0.07 to 0.58) and not +0.19. Asked after all scores, no vote. It says nothing on whales that came back.
+- The rule by the bearing was made after all scores had been seen. It has no vote, and we still let it weaken what we say.
+- The test seasons are worth 3.2 equal days for depth, because two days hold most of the whales. The planned test could find a likeness of 0.62 in 32% of draws, one of 0.35 in 6%, and none where there is none ([output](sure-power.txt)).
+- Nearly all of it is Blake Escarpment.
 
-The other offsets and every year are in [forecast.txt](forecast.txt).
-The two largest Mediterranean annual sample sizes are 298 and 233.
-The year 2016 has one graded call and E loss 6.60628. Equal year
-weight makes such years influential. Even the most favourable year
-deletion leaves E behind. These ranges describe sensitivity, with no
-sampling probabilities attributed to years.
+**Next:** the same rule and a [plan written blind](https://github.com/abarsegov/whales2human/blob/claude/pacific-boxes/experiments/pacific-boxes/plan.md) for four arrays off Canada that nobody here has listened to. [How many days it takes](needed.txt).
 
-## How much could perfect information buy?
+**What would refute it:** a new season at any array of this kind where whales that are surely two by this rule are no more alike than whales of other days.
 
-This question followed the failures above. Let b multiply the last
-change x₃−x₂ before adding an offset to x₃. At b=1 choose the best
-possible offset using the actual answers for each year or each
-date. The annual and daily minima measure how far a method based
-solely on changing a common offset could go.
-
-| Archive | Last | Best annual offset | Best date offset | E loss above date minimum | Common b that could tie or win with date offsets |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Pacific | .17652 | .22532 | .15616 | .08530 | [−1.278, 1.110] |
-| Mediterranean | .20569 | .10534 | .06833 | .68051 | [−1.585, 2.033] |
-| Dominica | .02076 | .07948 | .06152 | .04671 | [−.490, .346] |
-
-The interval endpoints are rounded. At b=1 the annual optimum
-still loses in the Pacific and Dominica. The daily optimum still
-loses only in Dominica. All 25, 16 and 10 year exclusions preserve
-these comparisons. Singletons get a perfect date fit, on 4, 10 and
-0 dates respectively. These lower bounds use information from the
-answers and cannot establish successful forward prediction.
-
-Even allowing the slope to differ by date, the largest lower limit
-on all slopes in Dominica compatible with a tie is about .34717832.
-Requiring every slope to be at least .348 rules out a win there.
-An adjustment depending on the individual prefix is outside the bound.
-[proof.md](proof.md) derives the limit. The check using individual
-residuals agrees with the quadratic calculation.
-
-## Scope and credit
-
-[Pacific S02](../../SOURCES.md#s02-pacific-codas) credits Taylor A.
-Hersh and colleagues and the Pacific field and archive teams.
-[Mediterranean S782M](../../SOURCES.md#s782m-mediterranean-dialects)
-credits Hersh and colleagues and the Balearic and Hellenic survey
-teams, CC BY-SA 4.0. [Dominica S01](../../SOURCES.md#s01-dominica-dialogues)
-credits Sharma and colleagues with Project CETI and the Dominica
-Sperm Whale Project. The ledger records the original terms and any
-unclear dataset rights. No primary records are included.
-
-These are reused, differently annotated catalogues. Unknown start
-or end errors, omitted clicks, changes in population mix and uneven
-sampling can all affect these scores. No caller assignment, playback,
-recipient response or meaning is inferred.
+[Commands](../README.md#are-they-surely-two-whales) · Source: [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO Applied Sciences · Our page: [What hunting whales share](../../discoveries/shared-hour.md)
