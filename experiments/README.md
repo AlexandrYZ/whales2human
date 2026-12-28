@@ -51112,7 +51112,7 @@ python3 calls.py company FOUND2.csv 1 20190101 20201231 KEPT     # after the sco
 
 ## T-3312 Where are the whales that call
 
-[Plan](caller-place/plan.md) · [program](caller-place/callers.py), [ways of the sound](caller-place/paths.py) · [calls](caller-place/calls.csv) and [rows without clear pulses](caller-place/unproven.csv) · recorded [calls](caller-place/open.txt), [test](caller-place/test.txt), [rows of 2018](caller-place/early.txt), [after the score](caller-place/after.txt) · [result](../theories/current/caller-place.md).
+[Plan](caller-place/plan.md) · [program](caller-place/callers.py), [ways of the sound](caller-place/paths.py) · [calls](caller-place/calls.csv) and [rows without clear pulses](caller-place/unproven.csv) · recorded [calls](caller-place/open.txt), [test](caller-place/test.txt), [rows of 2018](caller-place/early.txt), [after the score](caller-place/after.txt), [near and far listeners of T-3198](caller-place/near-far.txt), whose [program](https://github.com/lemonleks/whales2human/tree/298ad713dfc3b8eea5aa1d991bdf51012d6885d5/experiments/coda-answer/scored/second/split.py) needs the files of [that run](https://github.com/lemonleks/whales2human/tree/298ad713dfc3b8eea5aa1d991bdf51012d6885d5/experiments/coda-answer/scored) · [result](../theories/current/caller-place.md).
 
 Python 3 with numpy, scipy and duckdb. `CLICKS` is a folder with `BLE2018-384.parquet`, `BLE2018-508.parquet` and `BLE2019-705.parquet` of [this release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes) and `blake-codas-clicks.parquet` of [this one](https://github.com/lemonleks/whales2human/releases/tag/coda-clicks-2), 222 MB. No sound is needed, each step takes some seconds.
 
