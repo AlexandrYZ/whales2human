@@ -3,7 +3,7 @@
 Implements experiments/midwater-three-ears/plan.md verbatim (commit b2dd7f7ba5).
 Deletes every downloaded FLAC immediately after decoding; stores only derived CSVs.
 """
-import csv, json, os, subprocess, tempfile, urllib.request
+import argparse, base64, csv, hashlib, json, os, subprocess, tempfile, urllib.request
 from collections import defaultdict
 import numpy as np
 from scipy.signal import butter, sosfiltfilt, find_peaks, hilbert
@@ -84,7 +84,7 @@ def list_test_manifest():
     return selected
 
 
-def download_and_decode(gcs_path, tmp_dir, dur_s=180):
+def download_and_decode(gcs_path, tmp_dir, dur_s=180, expected_size=None, expected_md5_b64=None):
     local = os.path.join(tmp_dir, os.path.basename(gcs_path))
     try:
         for attempt in range(3):
@@ -94,6 +94,18 @@ def download_and_decode(gcs_path, tmp_dir, dur_s=180):
             except Exception:
                 if attempt == 2:
                     raise
+        if expected_size is not None and int(expected_size) > 0:
+            got_size = os.path.getsize(local)
+            if got_size != int(expected_size):
+                raise RuntimeError(f"size mismatch for {gcs_path}: got {got_size}, expected {expected_size}")
+        if expected_md5_b64:
+            md5 = hashlib.md5()
+            with open(local, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+                    md5.update(chunk)
+            got_md5 = base64.b64encode(md5.digest()).decode("ascii")
+            if got_md5 != expected_md5_b64:
+                raise RuntimeError(f"md5 mismatch for {gcs_path}: got {got_md5}, expected {expected_md5_b64}")
         raw = subprocess.run(
             ["ffmpeg", "-loglevel", "error", "-i", local, "-t", str(dur_s), "-ac", "1", "-f", "s16le", "-"],
             capture_output=True, check=True
@@ -249,16 +261,24 @@ def mcnemar_one_sided(n_real_only, n_null_only):
 
 
 def main():
-    rng = np.random.default_rng(20261228)
-    print("Listing FRAM F5-17 blind Test manifest...", flush=True)
-    manifest = list_test_manifest()
-    print(f"Selected {len(manifest)} blind Test files across {len(set(m['month'] for m in manifest))} months.", flush=True)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rebuild-manifest", action="store_true", help="Rebuild manifest.csv from live GCS listing instead of reading the committed manifest.")
+    args = ap.parse_args()
 
+    rng = np.random.default_rng(20261228)
     man_path = os.path.join(OUT_DIR, "manifest.csv")
-    with open(man_path, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(manifest[0].keys()))
-        w.writeheader()
-        w.writerows(manifest)
+    if args.rebuild_manifest or not os.path.exists(man_path):
+        print("Listing FRAM F5-17 blind Test manifest...", flush=True)
+        manifest = list_test_manifest()
+        with open(man_path, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(manifest[0].keys()))
+            w.writeheader()
+            w.writerows(manifest)
+    else:
+        with open(man_path, newline="") as f:
+            manifest = list(csv.DictReader(f))
+        print(f"Loaded committed manifest {man_path} ({len(manifest)} files).", flush=True)
+    print(f"Selected {len(manifest)} blind Test files across {len(set(m['month'] for m in manifest))} months.", flush=True)
 
     sos_main = butter(4, [2000, 14000], btype="bandpass", fs=FS, output="sos")
     sos_pol = butter(4, [1000, 8000], btype="bandpass", fs=FS, output="sos")
@@ -270,7 +290,11 @@ def main():
     try:
         for idx, meta in enumerate(manifest):
             try:
-                x = download_and_decode(meta["gcs_path"], tmp_dir, dur_s=180)
+                x = download_and_decode(
+                    meta["gcs_path"], tmp_dir, dur_s=180,
+                    expected_size=meta.get("size_bytes"),
+                    expected_md5_b64=meta.get("md5_b64"),
+                )
                 le_norm, xp = preprocess(x, sos_main, sos_pol)
             except Exception as exc:
                 errors.append({"file": meta["file"], "error": str(exc)})
@@ -445,12 +469,21 @@ def main():
             and (lomo_min_exc_swp or 0) > 0 and (lomo_min_rat_swp or 0) >= 3.0
         )
         g2 = (rate_B > rate_C) and (p_zone < 0.01)
+        # UTC-date-grouped paired exact McNemar
+        act_dates = sorted({r["date"] for r in rows})
+        d_real = {r["date"] for r in rows if r[rkrz] == 1}
+        d_jit = {r["date"] for r in rows if r[jkrz] == 1}
+        d_swp = {r["date"] for r in rows if r[skrz] == 1}
+        pd_jit = mcnemar_one_sided(len(d_real - d_jit), len(d_jit - d_real))
+        pd_swp = mcnemar_one_sided(len(d_real - d_swp), len(d_swp - d_real))
+
         lines = [
             f"--- {tag} ---",
             f"  active_windows : {N}",
             f"  real 1e / rz   : {r1}/{N} ({100*r1/max(1,N):.1f}%) / {rrz}/{N} ({100*rrz/max(1,N):.1f}%) across {len(months_rz)} months {months_rz}",
             f"  jitter 1e / rz : {j1}/{N} ({100*j1/max(1,N):.1f}%) / {jrz}/{N} ({100*jrz/max(1,N):.1f}%)  [real_only={rj_only}, jit_only={jr_only}, ratio={rat_jit:.2f}x, p={p_jit:.3e}]",
             f"  swap 1e / rz   : {s1}/{N} ({100*s1/max(1,N):.1f}%) / {srz}/{N} ({100*srz/max(1,N):.1f}%)  [real_only={rs_only}, swap_only={sr_only}, ratio={rat_swp:.2f}x, p={p_swp:.3e}]",
+            f"  UTC dates      : real={len(d_real)}/{len(act_dates)} | jit={len(d_jit)}/{len(act_dates)} (p={pd_jit:.3e}) | swap={len(d_swp)}/{len(act_dates)} (p={pd_swp:.3e})",
             f"  LOMO min exc/rat vs jitter : {lomo_min_exc_jit} / {lomo_min_rat_jit:.2f}x",
             f"  LOMO min exc/rat vs swap   : {lomo_min_exc_swp} / {lomo_min_rat_swp:.2f}x",
             f"  Zone B [1120..1752] (632ms): {nB} ({rate_B:.2f} per 100ms)",

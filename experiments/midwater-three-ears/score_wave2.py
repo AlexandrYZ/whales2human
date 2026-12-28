@@ -5,7 +5,10 @@ Selects 420 strictly disjoint unseen active-season files (70/month across
 2016-08 [11..31], 2016-09..2016-12, 2017-07 [01..18]) with >= 4.0 h spacing.
 Deletes every downloaded FLAC immediately after decoding; stores only derived CSVs.
 """
+import argparse
+import base64
 import csv
+import hashlib
 import json
 import os
 import subprocess
@@ -133,7 +136,7 @@ def list_wave2_manifest():
     return selected, min_gap
 
 
-def download_and_decode(gcs_path, local_path, dur_s=180):
+def download_and_decode(gcs_path, local_path, dur_s=180, expected_size=None, expected_md5_b64=None):
     try:
         for attempt in range(4):
             try:
@@ -143,6 +146,18 @@ def download_and_decode(gcs_path, local_path, dur_s=180):
                 if attempt == 3:
                     raise
                 time.sleep(1.5 * (attempt + 1))
+        if expected_size is not None and int(expected_size) > 0:
+            got_size = os.path.getsize(local_path)
+            if got_size != int(expected_size):
+                raise RuntimeError(f"size mismatch for {gcs_path}: got {got_size}, expected {expected_size}")
+        if expected_md5_b64:
+            md5 = hashlib.md5()
+            with open(local_path, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+                    md5.update(chunk)
+            got_md5 = base64.b64encode(md5.digest()).decode("ascii")
+            if got_md5 != expected_md5_b64:
+                raise RuntimeError(f"md5 mismatch for {gcs_path}: got {got_md5}, expected {expected_md5_b64}")
         raw = subprocess.run(
             ["ffmpeg", "-loglevel", "error", "-i", local_path, "-t", str(dur_s), "-ac", "1", "-f", "s16le", "-"],
             capture_output=True,
@@ -338,7 +353,11 @@ def mcnemar_one_sided(n_real_only, n_null_only):
 
 def process_one(idx, meta, tmp_dir):
     local_path = os.path.join(tmp_dir, f"{idx:03d}_{meta['file']}")
-    x = download_and_decode(meta["gcs_path"], local_path, dur_s=180)
+    x = download_and_decode(
+        meta["gcs_path"], local_path, dur_s=180,
+        expected_size=meta.get("size_bytes"),
+        expected_md5_b64=meta.get("md5_b64"),
+    )
     le_norm, xf, xp = preprocess(x)
 
     wins = []
@@ -396,20 +415,30 @@ def process_one(idx, meta, tmp_dir):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rebuild-manifest", action="store_true", help="Rebuild manifest_wave2.csv from live GCS listing instead of reading the committed manifest.")
+    args = ap.parse_args()
+
     t_start = time.time()
-    print(f"Listing FRAM F5-17 Wave 2 blind Test manifest (plan {PLAN_COMMIT})...", flush=True)
-    manifest, min_gap_s = list_wave2_manifest()
+    man_path = os.path.join(OUT_DIR, "manifest_wave2.csv")
+    if args.rebuild_manifest or not os.path.exists(man_path):
+        print(f"Listing FRAM F5-17 Wave 2 blind Test manifest (plan {PLAN_COMMIT})...", flush=True)
+        manifest, min_gap_s = list_wave2_manifest()
+        with open(man_path, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(manifest[0].keys()))
+            w.writeheader()
+            w.writerows(manifest)
+    else:
+        with open(man_path, newline="") as f:
+            manifest = list(csv.DictReader(f))
+        ts_list = sorted(datetime.strptime(m["utc_ts"], "%Y-%m-%dT%H:%M:%SZ") for m in manifest)
+        min_gap_s = min((ts_list[i] - ts_list[i - 1]).total_seconds() for i in range(1, len(ts_list)))
+        print(f"Loaded committed manifest {man_path} ({len(manifest)} files, min gap = {min_gap_s / 3600.0:.2f} h).", flush=True)
     print(
         f"Selected {len(manifest)} disjoint Wave 2 files across {len(WAVE2_MONTHS)} active months "
         f"(min spacing = {min_gap_s / 3600.0:.2f} h).",
         flush=True,
     )
-
-    man_path = os.path.join(OUT_DIR, "manifest_wave2.csv")
-    with open(man_path, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(manifest[0].keys()))
-        w.writeheader()
-        w.writerows(manifest)
 
     active_wins = []
     errors = []
@@ -658,13 +687,38 @@ def main():
         )
         g2 = (rate_B > rate_C) and (p_zone < 0.01)
 
+        # UTC-date-grouped and Wave-1-date-excluded paired exact McNemar
+        w1_dates = set()
+        w1_man_path = os.path.join(OUT_DIR, "manifest.csv")
+        if os.path.exists(w1_man_path):
+            with open(w1_man_path, newline="") as wf:
+                w1_dates = {mr["date"] for mr in csv.DictReader(wf)}
+
+        def date_stats(sub_rows):
+            ad = sorted({r["date"] for r in sub_rows})
+            dr = {r["date"] for r in sub_rows if r[rkrz] == 1}
+            dj = {r["date"] for r in sub_rows if r[jkrz] == 1}
+            ds = {r["date"] for r in sub_rows if r[skrz] == 1}
+            pj = mcnemar_one_sided(len(dr - dj), len(dj - dr))
+            ps = mcnemar_one_sided(len(dr - ds), len(ds - dr))
+            return len(ad), len(dr), len(dj), pj, len(ds), ps
+
+        nad, ndr, ndj, pdj, nds, pds = date_stats(rows)
+        sub_excl = [r for r in rows if r["date"] not in w1_dates]
+        ex_nad, ex_ndr, ex_ndj, ex_pdj, ex_nds, ex_pds = date_stats(sub_excl)
+        ex_rw = sum(r[rkrz] for r in sub_excl)
+        ex_jw = sum(r[jkrz] for r in sub_excl)
+        ex_sw = sum(r[skrz] for r in sub_excl)
+
         lines = [
             f"--- {tag} ---",
             f"  active_windows : {N}",
             f"  real 1e / rz   : {r1}/{N} ({100*r1/max(1,N):.1f}%) / {rrz}/{N} ({100*rrz/max(1,N):.1f}%) across {len(months_rz)} months {months_rz}",
             f"  jitter 1e / rz : {j1}/{N} ({100*j1/max(1,N):.1f}%) / {jrz}/{N} ({100*jrz/max(1,N):.1f}%)  [real_only={rj_only}, jit_only={jr_only}, ratio={rat_jit:.2f}x, p={p_jit:.3e}]",
             f"  swap 1e / rz   : {s1}/{N} ({100*s1/max(1,N):.1f}%) / {srz}/{N} ({100*srz/max(1,N):.1f}%)  [real_only={rs_only}, swap_only={sr_only}, ratio={rat_swp:.2f}x, p={p_swp:.3e}]",
-            f"  encounter files: real={f_real}/{n_act_files} | jit={f_jit}/{n_act_files} [ro={f_rj}, jo={f_jr}, p={pf_jit:.3e}] | swap={f_swp}/{n_act_files} [ro={f_rs}, so={f_sr}, p={pf_swp:.3e}]",
+            f"  spaced files   : real={f_real}/{n_act_files} | jit={f_jit}/{n_act_files} [ro={f_rj}, jo={f_jr}, p={pf_jit:.3e}] | swap={f_swp}/{n_act_files} [ro={f_rs}, so={f_sr}, p={pf_swp:.3e}]",
+            f"  UTC dates (all): real={ndr}/{nad} | jit={ndj}/{nad} (p={pdj:.3e}) | swap={nds}/{nad} (p={pds:.3e})",
+            f"  excl W1 dates  : wins={ex_rw}/{len(sub_excl)} (jit={ex_jw}, swap={ex_sw}) | dates={ex_ndr}/{ex_nad} (jit={ex_ndj} p={ex_pdj:.3e}, swap={ex_nds} p={ex_pds:.3e})",
             f"  LOMO min exc/rat vs jitter : {lomo_min_exc_jit} / {lomo_min_rat_jit:.2f}x",
             f"  LOMO min exc/rat vs swap   : {lomo_min_exc_swp} / {lomo_min_rat_swp:.2f}x",
             f"  Zone B [1120..1752] (632ms): {nB} ({rate_B:.2f} per 100ms)",

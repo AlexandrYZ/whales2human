@@ -64930,13 +64930,13 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 ### Mid-water three-ear recovery (`FRAM F5-17`, `T-4438`)
 
-[Plan](midwater-three-ears/plan.md) · [Wave 1 results](midwater-three-ears/results.txt) · [Wave 2 results](midwater-three-ears/results_wave2.txt) · [Report](../theories/current/midwater-three-ears.md). Re-verifies Wave 1 and Wave 2 split integrity, zero overlap, `>= 4.0 h` Wave 2 spacing, straight-ray `(r, z_w)` path closure (`<= 15 m`), window- and encounter-level exact McNemar p-values, LOMO minimums, and `Zone B` vs `Zone C` counts offline from CSV manifests (standard library only):
+[Plan](midwater-three-ears/plan.md) · [Wave 1 results](midwater-three-ears/results.txt) · [Wave 2 results](midwater-three-ears/results_wave2.txt) · [Decisive SHA-256 pins](midwater-three-ears/decisive_recordings.sha256) · [Report](../theories/current/midwater-three-ears.md). Re-verifies Wave 1 and Wave 2 split integrity, zero filename overlap, `60` shared UTC dates, Wave-1-date-excluded paired tests (`11/324` pri on `7/57` active dates), `>= 4.0 h` Wave 2 spacing, straight-ray `(r, z_w)` path closure (`<= 15 m`), window-, file-, and UTC-date-level exact McNemar p-values, LOMO minimums, `Zone B` vs `Zone C` counts, and `23/23` SHA-256 pin coverage offline from CSV manifests (standard library only):
 
 ```sh
 python3 -I experiments/midwater-three-ears/recount.py
 ```
 
-Expect `WAVE 1: Manifest files=120 | Split check: PASS | Geometry check: 6/6 PASS`, `WAVE 2: Manifest files=420 | Disjoint from W1: PASS (0 overlap) | Min gap: 6.01 h (>=4.0 h PASS) | Split check: PASS | Geometry check: 15/15 PASS`, and `ALL CHECKS PASS`. To re-stream the blind Test FLACs from public NOAA GCS (`numpy`, `scipy`, `ffmpeg` required):
+Expect `WAVE 1: Manifest files=120 | Split check: PASS | Geometry check: 6/6 PASS`, `WAVE 2: Manifest files=420 | Disjoint from W1: PASS (0 overlap) | Min gap: 6.01 h (>=4.0 h PASS) | Split check: PASS | Geometry check: 15/15 PASS`, `DATE OVERLAP: W1=120 dates, W2=161 dates, shared=60 UTC dates`, `SHA-256 PINS: 23 verified entries covering all 23/23 decisive hit files -> PASS`, and `ALL CHECKS PASS`. To re-stream the committed manifests from public NOAA GCS with size and MD5 verification before decoding (`numpy`, `scipy`, `ffmpeg` required; pass `--rebuild-manifest` only to re-query live GCS listings):
 
 ```sh
 python3 experiments/midwater-three-ears/score.py

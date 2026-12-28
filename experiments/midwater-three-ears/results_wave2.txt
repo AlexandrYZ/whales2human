@@ -8,7 +8,9 @@ Total active 30s windows: 499  |  Elapsed: 607.8 s  |  Jitter seed: 20261229
   real 1e / rz   : 138/499 (27.7%) / 15/499 (3.0%) across 5 months ['2016-08', '2016-09', '2016-10', '2016-11', '2016-12']
   jitter 1e / rz : 2/499 (0.4%) / 0/499 (0.0%)  [real_only=15, jit_only=0, ratio=infx, p=3.052e-05]
   swap 1e / rz   : 1/499 (0.2%) / 0/499 (0.0%)  [real_only=15, swap_only=0, ratio=infx, p=3.052e-05]
-  encounter files: real=10/151 | jit=0/151 [ro=10, jo=0, p=9.766e-04] | swap=0/151 [ro=10, so=0, p=9.766e-04]
+  spaced files   : real=10/151 | jit=0/151 [ro=10, jo=0, p=9.766e-04] | swap=0/151 [ro=10, so=0, p=9.766e-04]
+  UTC dates (all): real=9/93 | jit=0/93 (p=1.953e-03) | swap=0/93 (p=1.953e-03)
+  excl W1 dates  : wins=11/324 (jit=0, swap=0) | dates=7/57 (jit=0 p=7.812e-03, swap=0 p=7.812e-03)
   LOMO min exc/rat vs jitter : 10 / infx
   LOMO min exc/rat vs swap   : 10 / infx
   Zone B [1120..1752] (632ms): 3 (0.47 per 100ms)
@@ -24,7 +26,9 @@ Total active 30s windows: 499  |  Elapsed: 607.8 s  |  Jitter seed: 20261229
   real 1e / rz   : 175/499 (35.1%) / 24/499 (4.8%) across 6 months ['2016-08', '2016-09', '2016-10', '2016-11', '2016-12', '2017-07']
   jitter 1e / rz : 18/499 (3.6%) / 1/499 (0.2%)  [real_only=24, jit_only=1, ratio=24.00x, p=7.749e-07]
   swap 1e / rz   : 7/499 (1.4%) / 0/499 (0.0%)  [real_only=24, swap_only=0, ratio=infx, p=5.960e-08]
-  encounter files: real=18/151 | jit=1/151 [ro=17, jo=0, p=7.629e-06] | swap=0/151 [ro=18, so=0, p=3.815e-06]
+  spaced files   : real=18/151 | jit=1/151 [ro=17, jo=0, p=7.629e-06] | swap=0/151 [ro=18, so=0, p=3.815e-06]
+  UTC dates (all): real=15/93 | jit=1/93 (p=6.104e-05) | swap=0/93 (p=3.052e-05)
+  excl W1 dates  : wins=16/324 (jit=1, swap=0) | dates=10/57 (jit=1 p=1.953e-03, swap=0 p=9.766e-04)
   LOMO min exc/rat vs jitter : 17 / 18.00x
   LOMO min exc/rat vs swap   : 18 / infx
   Zone B [1120..1752] (632ms): 7 (1.11 per 100ms)

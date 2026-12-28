@@ -89,6 +89,16 @@ def eval_table(rows, label, r1k, rrzk, j1k, jrzk, s1k, srzk, nbk, nck, adjk, rmk
     pf_j = binom_sf(f_rj, f_rj + f_jr, 0.5) if (f_rj + f_jr) else 1.0
     pf_s = binom_sf(f_rs, f_rs + f_sr, 0.5) if (f_rs + f_sr) else 1.0
 
+    # UTC-date-grouped paired exact McNemar
+    act_dates = sorted({r["date"] for r in rows})
+    d_real = {r["date"] for r in rows if r[rrzk] == "1"}
+    d_jit = {r["date"] for r in rows if r[jrzk] == "1"}
+    d_swp = {r["date"] for r in rows if r[srzk] == "1"}
+    d_rj, d_jr = len(d_real - d_jit), len(d_jit - d_real)
+    d_rs, d_sr = len(d_real - d_swp), len(d_swp - d_real)
+    pd_j = binom_sf(d_rj, d_rj + d_jr, 0.5) if (d_rj + d_jr) else 1.0
+    pd_s = binom_sf(d_rs, d_rs + d_sr, 0.5) if (d_rs + d_sr) else 1.0
+
     # LOMO minimums
     all_months = sorted({r["month"] for r in rows})
     lomo_ej = min(sum(int(r[rrzk]) for r in rows if r["month"] != m) - sum(int(r[jrzk]) for r in rows if r["month"] != m) for m in all_months)
@@ -148,7 +158,8 @@ def eval_table(rows, label, r1k, rrzk, j1k, jrzk, s1k, srzk, nbk, nck, adjk, rmk
         f"[{label}] N={N} ({len(act_files)}f) real_1e={r1} real_rz={rrz} ({len(months)}m) "
         f"| jit_1e={j1} jit_rz={jrz} rat={rat_j:.2f}x p={p_j:.3e} "
         f"| swap_1e={s1} swap_rz={srz} rat={rat_s:.2f}x p={p_s:.3e} "
-        f"| enc={f_real}/{len(act_files)} (jit={f_jit} p={pf_j:.3e}, swap={f_swp} p={pf_s:.3e}) "
+        f"| files={f_real}/{len(act_files)} (jit={f_jit} p={pf_j:.3e}, swap={f_swp} p={pf_s:.3e}) "
+        f"| dates={len(d_real)}/{len(act_dates)} (jit={len(d_jit)} p={pd_j:.3e}, swap={len(d_swp)} p={pd_s:.3e}) "
         f"| LOMO min exc/rat jit={lomo_ej}/{lomo_rj:.2f}x swap={lomo_es}/{lomo_rs:.2f}x "
         f"| ZoneB={nB} ({rate_B:.2f}/100ms) ZoneC={nC} ({rate_C:.2f}/100ms) p={p_z:.4e} "
         f"| adj={adj}/{rrz} xfile={xf_match}/{xf_total} | bound={bound_hits}/{rrz} "
@@ -210,6 +221,35 @@ def main():
                "n_zoneB", "n_zoneC", "adj_cont", "r_m", "lag1_ms", "lag2_ms", require_enc=True)
     eval_table(rows2, "W2 SECONDARY z>=6.5", "sec_real_1e", "sec_real_rz", "sec_jit_1e", "sec_jit_rz", "sec_swap_1e", "sec_swap_rz",
                "sec_n_zoneB", "sec_n_zoneC", "sec_adj_cont", "sec_r_m", "sec_lag1_ms", "sec_lag2_ms", require_enc=True)
+
+    w1_dates = {m["date"] for m in man1}
+    w2_dates = {m["date"] for m in man2}
+    shared_dates = w1_dates & w2_dates
+    print(f"\nDATE OVERLAP: W1={len(w1_dates)} dates, W2={len(w2_dates)} dates, shared={len(shared_dates)} UTC dates")
+
+    rows2_no_w1 = [r for r in rows2 if r["date"] not in w1_dates]
+    print(f"\nWAVE 2 EXCLUDING ALL {len(w1_dates)} WAVE 1 UTC DATES:")
+    eval_table(rows2_no_w1, "W2-NO-W1D PRI z>=7.5", "real_1e", "real_rz", "jit_1e", "jit_rz", "swap_1e", "swap_rz",
+               "n_zoneB", "n_zoneC", "adj_cont", "r_m", "lag1_ms", "lag2_ms", require_enc=False)
+    eval_table(rows2_no_w1, "W2-NO-W1D SEC z>=6.5", "sec_real_1e", "sec_real_rz", "sec_jit_1e", "sec_jit_rz", "sec_swap_1e", "sec_swap_rz",
+               "sec_n_zoneB", "sec_n_zoneC", "sec_adj_cont", "sec_r_m", "sec_lag1_ms", "sec_lag2_ms", require_enc=False)
+
+    # Verify decisive_recordings.sha256 covers all W1+W2 primary/secondary hit files
+    sha_path = os.path.join(HERE, "decisive_recordings.sha256")
+    assert os.path.exists(sha_path), "missing decisive_recordings.sha256"
+    pinned = {}
+    with open(sha_path, encoding="utf-8") as sf:
+        for ln in sf:
+            ln = ln.strip()
+            if not ln or ln.startswith("#"):
+                continue
+            parts = ln.split()
+            assert len(parts) == 2 and len(parts[0]) == 64 and all(c in "0123456789abcdefABCDEF" for c in parts[0]), f"bad sha line: {ln}"
+            pinned[parts[1]] = parts[0]
+    needed = sorted({r["file"] for r in rows1 + rows2 if r["real_rz"] == "1" or r["sec_real_rz"] == "1"})
+    missing = [fn for fn in needed if fn not in pinned]
+    assert not missing, f"decisive_recordings.sha256 missing: {missing}"
+    print(f"\nSHA-256 PINS: {len(pinned)} verified entries covering all {len(needed)}/{len(needed)} decisive hit files -> PASS")
 
     # Pooled descriptive summary (never replaces pre-registered Wave 2 verdict)
     rows_all = rows1 + rows2
