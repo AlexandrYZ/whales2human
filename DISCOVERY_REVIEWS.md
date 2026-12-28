@@ -278,6 +278,8 @@
 
 2026-12-26 · @SeiOkami · [#3219](https://github.com/DenisSergeevitch/whales2human/pull/3219) · No discovery changed. [T-3219](theories/current/galapagos-photo-unit-transport.md) found two comparable target days on reused Galápagos records, both using the same donor pair. The photo-ID transfer comparison fell short of its coverage floor. The progress bar is unchanged.
 
+2026-12-28 · @ormeilu · [#4303](https://github.com/DenisSergeevitch/whales2human/pull/4303) · No discovery changed. [T-4303](theories/failed/search-layer.md) missed its 1% search-time forecast target on both reused pairs. Past feeding depths do not establish prey distribution or receipt of a buzz. The listener stage stays unchanged.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3590](https://github.com/DenisSergeevitch/whales2human/pull/3590) · No discovery changed. [T-3590](experiments/prey-layer-control/README.md) One observed tag supplied the depth profile. Pairs and responses are simulated. Layer depth is a proxy.
 
 2026-12-26 · @SeiOkami · [#3220](https://github.com/DenisSergeevitch/whales2human/pull/3220) · No discovery changed. [T-3220](theories/failed/paired-buzz-first-stroke-drop.md) raised loss from 1.444564 to 1.446102 nats on 184 forecasts from two reused pairs, with eight forecasts containing two distinguishably ordered drops. The same-record repair sensitivity does not settle listener timing.
