@@ -24260,6 +24260,15 @@ python3 far_tilts.py far-first-test.csv.gz --until vac=20181112 hat=20181111 jax
 
 Expect **+0.56 (0.22 to 0.88), p .0005** from 77 pairs on 15 station-days ([output](adeon/far-first-test.txt)). The second command prints what the plan reports without a vote ([output](adeon/far-first-side.txt)), the third the checks made after the score ([output](adeon/far-first-after.txt)). The fourth compares with currents: 4.2% of draws reach +0.56 at 50 m ([output](adeon/far-current.txt)). The last two were added after review. All six wrong verticals pass both planned conditions ([output](adeon/far-first-tilts.txt)), and the other one shows sides of the recorder, and whales by hours apart ([output](adeon/far-first-review.txt)).
 
+**The vertical checked again**, from the clicks that `scan.py detect` writes. The first command takes 30 minutes on three cores and gives [this](adeon/far-vertical.txt). The others bend the verticals of the two coastal seasons by 20 degrees ([first season](adeon/far-first-tilts-20.txt), [failed test](adeon/far-tilts-20.txt)):
+
+```sh
+python3 far_vertical.py "$D/ble384"=bleAMAR384 "$D/ble705"=bleAMAR705      # and so on for the 14 names in calibration-depth.json
+python3 far_wrong.py 20 "$D/bent" "$D/hat381" "$D/hat509"                    # and the other six recorders of the season
+python3 far.py write bent.csv.gz "$D"/bent/*
+python3 far_tilts.py bent.csv.gz --until vac=20181112 hat=20181111 jax=20181107 chb=20181030
+```
+
 Tables: [every direction](adeon/far-first-test.csv.gz), [rhythm of every whale](adeon/far-first-whales.csv), [click lags of every pair](adeon/far-first-ghosts.csv), [pairs at BLE in the same season](adeon/far-first-control.csv), [currents](adeon/far-current.csv) in cm/s, [files read](adeon/far-first-files.csv), [SHA-256 of the 36 recordings with a pair](adeon/far-first-sha256.csv).
 
 **Could a turning recorder do it?** Our recount of [#3294](https://github.com/DenisSergeevitch/whales2human/pull/3294), five minutes, from `experiments/adeon` with its [`stretches.csv`](https://raw.githubusercontent.com/sergey-nechaev/whales2human/6b429cd3216/experiments/recorder-turns/stretches.csv) (SHA-256 `3bd865f70509ad5f6f16506e7b2e662a891c42c1008f449db21848b9c2c26a9f`): `python3 turn_check.py stretches.csv` ([output](adeon/turn-check.txt)). With `small` after it, turns as small as whales allow at the Northeast Channel ([output](adeon/turn-small.txt)).
