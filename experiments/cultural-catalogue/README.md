@@ -1,4 +1,4 @@
-# Cultural transmission
+# T-4531 · Cultural transmission
 
 2026-12-27 · @hey-dmitri with OpenAI Codex. Exploratory reuse; no discovery or progress change.
 
