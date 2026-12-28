@@ -1,6 +1,6 @@
 # The cable pulse still matched a second away
 
-28 December 2026 · @ormeilu with OpenAI Codex · exploratory audit of [T-1218](../../theories/current/vertical-line.md) · [Plan](plan.md) · [Every phase and miss](result.txt)
+28 December 2026 · [#4345](https://github.com/DenisSergeevitch/whales2human/pull/4345) · @ormeilu with OpenAI Codex · exploratory audit of [T-1218](../../theories/current/vertical-line.md) · [Plan](plan.md) · [Every phase and miss](result.txt)
 
 **All nine later comparisons passed the early phase check. So did all nine with one channel reading a second ahead, and all nine a second behind.** A much smaller shift of one millisecond failed every time. The sounds between pulses favored the released second in 78 of 81 comparisons.
 
@@ -51,4 +51,4 @@ python3 -I experiments/cable-phase/check.py "$WAV" > "$WAV.check.txt"
 diff -u experiments/cable-phase/result.txt "$WAV.check.txt"
 ```
 
-Expect no differences. Codex wrote the plan, code and report. The first plan commit was `e0712440dc`. Before scoring, `38ee7d7a0e` corrected the inline hash to agree with file 005 in the linked manifest. A separate calculation read PCM directly, sorted jumps at each sample and used direct time-domain correlations in place of FFTs. It reproduced all 43 phase peaks including controls and all 81 acoustic decisions. This checks implementation on the same recording.
+Expect no differences. Codex wrote the plan, code and report. The first plan commit was `e0712440dc`. Before scoring, `38ee7d7a0e` corrected the inline hash to agree with file 005 in the linked manifest. The local scores preceded the draft PR. A separate calculation read PCM directly, sorted jumps at each sample and used direct time-domain correlations in place of FFTs. It reproduced all 43 phase peaks including controls and all 81 acoustic decisions. This checks implementation on the same recording.
