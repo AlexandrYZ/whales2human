@@ -50,6 +50,14 @@ class Test(unittest.TestCase):
         self.assertGreater(cases[0][5], 0)
         self.assertAlmostEqual(cases[0][5], cases[0][6][4])
 
+    def test_weights(self):
+        m = load("weights")
+        blocks = {"x": [(0, 2, 2)], "y": [(1, 0, -1)] * 4}
+        self.assertAlmostEqual(m["weighted"](blocks, 0, True)[0][2], 0.5)
+        self.assertAlmostEqual(m["weighted"](blocks, 0.5, True)[0][2], 0)
+        self.assertAlmostEqual(m["weighted"](blocks, 1, True)[0][2], -0.4)
+        self.assertEqual(m["weighted"](blocks, 1, True)[1][2], 1.0)
+
     def test_decision(self):
         f = load("scatter")["candidate"]
         self.assertTrue(f([2, 3], [1, 1], 0.05, 7, [1, 1], [1, 1]))
