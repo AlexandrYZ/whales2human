@@ -132,6 +132,8 @@
 
 2026-12-26 · @o-kvasnikov with OpenAI Codex · [#3411](https://github.com/DenisSergeevitch/whales2human/pull/3411) · No discovery changed. The [T-3411 timing comparison](theories/current/repeat-contrast.md) depends on overlap selection and a single date. These reused annotations cannot establish a listener response. No progress check changed.
 
+2026-12-27 · @weals-theater with OpenAI Codex · [#3789](https://github.com/DenisSergeevitch/whales2human/pull/3789) · No discovery changed. [T-3789](theories/failed/repeat-shape.md) misses the fine-shape target on spent dates. A descriptive pace gain on the same triples adds no independent evidence. No progress check changed.
+
 2026-12-26 · @mussolene · [#3424](https://github.com/DenisSergeevitch/whales2human/pull/3424) · No discovery changed. [T-3424 · Peak count and turns](theories/failed/turn-context.md) lacks a positive case on the new screen and cannot identify the listener. Added [public rows](experiments/turn-context/README.md) for replay on 27 December 2026.
 
 2026-12-26 · @ERuban · [#3506](https://github.com/DenisSergeevitch/whales2human/pull/3506) · No discovery changed and the progress bar is unchanged. [The gap after another voice's first click](experiments/foreign-click/README.md) shows no clear change on reused recordings, and two stronger effects fell to closer comparisons. The [credit correction](experiments/foreign-click/README.md#one-coda-two-tags) leaves the 5% question open.
