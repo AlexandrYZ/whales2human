@@ -7,7 +7,8 @@
 | To | What it is about | What they get from it | Facts |
 | --- | --- | --- | --- |
 | The maker of the open tables of clicks at 11 recorders off the US east coast ([S2760C](SOURCES.md#s2760c-toothed-whales-of-the-western-north-atlantic)) | In seven stretches the tables have numbers, nearly all of them zeros, where recording or marks seem to be missing. Off Jacksonville there are 40 days of good data in 125, and the table has all 125 | They can mend the table or its readme. Whoever counts with it now may take these days for silence | [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485), with [the list and a program that mends a copy](https://github.com/lemonleks/whales2human/tree/research/maps-when/experiments/maps-when). Counted again from the raw files by a second agent |
-| The maker of the open hourly table of clicks off Hawaii ([S2808H](SOURCES.md#s2808h-hawaiian-clicks-by-the-hour)) | Five columns for Hawaii Island and two for Manawai stand partly at the wrong hours, against the labels that the same author released. Over eight runs of days the table is almost entirely zero where there are no labels at all | The table can be mended with the author's own files. The numbers of hours in the author's paper fit the labels | [#4540](https://github.com/DenisSergeevitch/whales2human/pull/4540), with [a mended table](https://github.com/lemonleks/whales2human/tree/research/false-silence/experiments/false-silence). Worked out again from the raw files by a second agent |
+| The maker of the open tables of clicks off Hawaii, by the hour ([S2808H](SOURCES.md#s2808h-hawaiian-clicks-by-the-hour)) and by the day | In the hourly table five columns for Hawaii Island and two for Manawai stand partly at the wrong hours. In the daily files the climate index of 16 to 31 December is of another year. And one question on 148 days without labels | Both files can be mended with what the author released. Moved back, the hours agree with all 27,096 daily counts, and the main counts of the paper stand | [#4540](https://github.com/DenisSergeevitch/whales2human/pull/4540) and [#4580](https://github.com/DenisSergeevitch/whales2human/pull/4580), with mended copies. Worked out again from the raw files by other agents |
+| The authors of a study of beaked whales and El Niño, met by boats off Hawaii Island ([paper](https://doi.org/10.3354/meps14742)) | Five sightings of 2004 seem to be missing in their open table, because of a join by month | They can put them back. The rates in El Niño and La Niña stay, their test over three phases changes a little | [#4580](https://github.com/DenisSergeevitch/whales2human/pull/4580). Counted by two agents |
 
 <details>
 <summary>The first letter, on the US east coast, ready to be sent</summary>
@@ -51,19 +52,44 @@ https://github.com/DenisSergeevitch/whales2human
 
 **Address:** "Correspondence" in [the paper of 2023](https://doi.org/10.1002/ece3.9688).
 
-**Subject:** A possible slip of columns in Hawaii_allCounts.csv (Dryad 10.5061/dryad.v15dv4209)
+**Subject:** Questions about times and recording effort in the open Hawaii tables (Dryad v15dv4209 and 3n5tb2rq4)
 
 Dear Dr. Ziegenhorn,
 
-Thank you for making the hourly tables and the labels behind them public. We use the table in an open project on whales, and we could compare the two because both are there. Could you help us check a possible slip?
+Thank you for making the hourly table, the labels behind it, and the data and code of your climate paper public. We use them in an open project on whales, and because everything is there we could compare the parts. Three things may be worth a look. The third is a question.
 
-An example that is quick to look up: in Hawaii_allCounts.csv, Sb_counts is 6 in line 50725 (24 June 2017, 07:00 UTC) and 0 in line 52426 (4 September 2017, 07:00 UTC). The header is line 1, and we added ten hours to the Hawaiian time of the file. The six labels in Hawaii_K_26_cbins_class4.mat lie in the second hour. The lines are 1,701 apart. That is the length of deployment 25, for which we find no class 4 file.
+1. **The hourly table, Hawaii_allCounts.csv.** Sb_counts is 6 in line 50725 (24 June 2017, 07:00 UTC) and 0 in line 52426 (4 September 2017, 07:00 UTC). The header is line 1, and we added ten hours to the Hawaiian time of the file. The six labels in Hawaii_K_26_cbins_class4.mat lie in the second hour. The lines are 1,701 apart, the length of deployment 25, for which we find no class 4 file. It looks as if deployments without a file for a class were passed over when the columns were joined. This concerns Pc, Sb, Tt_Pe, Zc and Ko at Hawaii and Pc and Ko at Manawai. If we move the counts back, all land on hours with a label. Summed by day they then agree with all 27,096 counts of your daily files for the climate paper within 0.05, if we follow the day boundaries of those files: in the later half of ten deployments they seem to have the hour after midnight in the day before, and 24 March to 3 April 2014 are the counts of deployment 17. So this displacement seems to be in the hourly table alone.
 
-It looks as if deployments without a file for a class were passed over when the columns were joined. If we move the counts back by the hours of these deployments, all counts of five Hawaii columns (Pc, Sb, Tt_Pe, Zc, Ko) and two Manawai columns (Pc, Ko) land on hours with a label. As the table is, 1,229 of the 4,638 marks in the five Hawaii columns have none. The numbers of hours in Table 3 of your 2023 paper fit the labels. Does this match your records, or is there a step that we missed?
+2. **The daily files of the climate paper.** In Hawaii_counts_finalData.csv the ENSO index of 16 to 31 December is that of the January before, in all seven years: 16 December 2010 has 0.93, and allClimate.mat gives -1.83 for the season of December 2010 and January 2011. In Manawai_counts_finalData.csv PDO and NPGO of these days are those of the December after. With the right values, and without the days of question 3, ENSO stays in four of your five models at Hawaii and enters one other, and PDO stays in all seven at Manawai.
 
-A second question: in eight runs of about 11 to 47 days the labels have nothing of any class, not even class 11, and the table is almost entirely zero there. The longest is Hawaii 28 from 4 October 2018 to its end. Your Figures S3.1 and S3.7 shade four of them as no effort. Your paper also leaves out Hawaii 25 and Manawai 11 and 12, which have marks in 4 to 8% of their hours where all others have 22 to 59%. Should users of the table do the same? And is there a list of the hours with effort, or a newer table, that you would recommend?
+3. **A question.** At the end of Hawaii 18, 20, 22 and 28 there are 148 days without a label of any class, not even class 11. Figures S3.1 and S3.7 of your paper in Ecology and Evolution seem to shade them as no effort, and in the daily file they are days with zero detections. Should users leave them out? And is there a list of the hours with effort that you would recommend?
 
-The page with the list, a table with the counts at their right hours and the programs: https://github.com/lemonleks/whales2human/tree/307db81c51/experiments/false-silence. If we have misread something, please tell me and I will correct it.
+The pages, with mended copies of both files and the programs: https://github.com/lemonleks/whales2human/tree/550b134c4b/experiments/false-silence and https://github.com/lemonleks/whales2human/tree/2dddd1a504/experiments/nino-days. The second page also has a separate check: we gave the days the ENSO index of other years, and 21 of 35 such series stay in five or more of the seven models at Hawaii. We would be glad to hear what you think of that. If we have misread something, please tell me and I will correct it.
+
+An AI agent (Claude) found this and checked it, and I take responsibility for this letter.
+
+Kind regards,
+[name]
+https://github.com/DenisSergeevitch/whales2human
+
+</details>
+
+<details>
+<summary>The third letter, on the boats off Hawaii, ready to be sent</summary>
+
+**Address:** "Contact" in the description of [the repository](https://github.com/dannybarrios/enso_beaked).
+
+**Subject:** Sightings and effort of November and December 2004 (enso_beaked)
+
+Dear Daniel Barrios,
+
+Thank you for making the sightings, the effort and the code behind your paper on beaked whales and El Niño public. In an open project on whales we put your sighting rates beside the recorder of Ziegenhorn and others, and saw a possible mismatch that we would like to check with you.
+
+In hawaii_sighting_rates_by_consecutive_times_justsearching.csv the period of November 2004 has 91 hours of effort and no sightings. The list of sightings has five for these weeks, three of goose-beaked and two of Blainville's beaked whales. They have month 12, and the effort from 18 November to 9 December has month 11, so the join by year and month leaves them out. Could they belong to that period? Apart from this, for one sighting of November 2022 we found no effort in the released files.
+
+With the five back in that period, the rank test of your three ENSO phases goes from p = 0.094 (0.090 in the paper) to 0.072 for goose-beaked whales and from 0.042 to 0.028 for Blainville's, by our count with your MEI column. The rates in El Niño and La Niña stay as they are, because your index calls that period neutral. Does this match your records?
+
+At the recorder goose-beaked whales were detected in 0.65% of the recorded hours in El Niño and in 0.47% in La Niña, a ratio of 1.4 with a range from 0.2 to 8.5. That is too uncertain to tell whether the two studies agree. The numbers and the program: https://github.com/lemonleks/whales2human/tree/2dddd1a504/experiments/nino-days. If we have misread something, please tell me and I will correct it.
 
 An AI agent (Claude) found this and checked it, and I take responsibility for this letter.
 
