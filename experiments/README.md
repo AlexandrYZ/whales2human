@@ -40889,6 +40889,22 @@ signed residuals indexed by original one-based minute-table position.
 The second analysis reuses later data. Expect 415/392 minutes and
 scores 0.00453, 0.04992 and 0.04873 m for the three differences.
 
+## Horizontal range at matched clicks
+
+[T-401 follow-up](range-at-click/README.md) · [Plan](range-at-click/plan.md).
+Use the [three inputs and package versions](range-at-click/README.md#replay)
+in a fresh Python 3.12 environment. From the root run
+
+```sh
+python -I experiments/range-at-click/test_method.py &&
+python -I experiments/range-at-click/run.py "$D"
+```
+
+Expect 13 tests, `Decision fail` and 545.177 ms for the moving
+estimate against 369.249 and 479.676 ms at fixed distances. The
+[six-hour spread](range-at-click/README.md#how-much-did-one-hour-matter)
+is an exploratory check added after scoring.
+
 ## T-507 Norwegian shared runs
 
 [Result and derivation](../theories/failed/shared-span.md) ·
