@@ -247,6 +247,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T02 · When a rhythm match changes the predicted caller](record-match.md) changed eight of 64 clock choices. Both resolved changes came from 2 March. Keep recency as a rival on localized trios.
 
+[T-3931 · Survey and bottom contacts](maps-contacts.md) · Winter had 3/72 groups with visual reports and two different groups with station coverage. Spring had 10/64 with visual reports and no groups with station coverage. Neither cruise had a joint match. Obtain explicit acoustic UTC, effort tracks and deployment logs before interpreting missing matches. @eugeneasib · [#3931](https://github.com/DenisSergeevitch/whales2human/pull/3931)
+
 [T-3418 · Full BLE recording coverage during departure](ble-ship-coverage.md) · @eugeneasib · [#3418](https://github.com/DenisSergeevitch/whales2human/pull/3418). 101 headers give 415.988 s recorded jointly in the study interval. Only one pair offers a qualifying minute. The extra 235.988 s outside the panel add none. Measure sound direction on the available single-recorder files.
 
 [T-3216 · Pair order after a third role enters](pair-order-restoration.md) found two clean pair returns and no resolved disagreement with the two roles' own clocks. Continuous coverage with three identified callers is needed.

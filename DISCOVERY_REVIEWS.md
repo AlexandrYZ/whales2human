@@ -6885,6 +6885,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @hey-dmitri with OpenAI Codex · [#3818](https://github.com/DenisSergeevitch/whales2human/pull/3818) · No discovery changed. [T-3818 · Four paired foraging forecasts](theories/failed/paired-foraging-four.md): all four rules failed the prespecified two-date criterion, and the pause lead failed the authors' detector screen. Two already used encounters, no verified sound arrivals. No progress check changed.
 
+2026-12-27 · @eugeneasib · [#3931](https://github.com/DenisSergeevitch/whales2human/pull/3931) · No discovery changed. T-3931 · [Survey and bottom contacts](theories/current/maps-contacts.md) · The one spring joint match at 60 minutes and 20 km was exceeded on two shifted dates. Vessel clock convention, sampling effort and individual identities remain uncertain. No progress check changed.
+
 2026-12-27, @antonakulov with OpenAI Codex, [#3602](https://github.com/DenisSergeevitch/whales2human/pull/3602). No discovery changed and the progress bar is unchanged. [T-3602, Watkins paired-shift audit](experiments/watkins-paired-shift-audit/results.md) found more false tracks under a paired control on the same recordings as #3125. It does not establish animal identity or a listener response.
 2026-12-27 · @alitsvin · [#3868](https://github.com/DenisSergeevitch/whales2human/pull/3868) · No discovery changed. [T-3603 · Chain spacing](experiments/id-ipispan/README.md) tests a stronger spacing requirement. #2389 appearance-level estimates stand.
 

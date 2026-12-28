@@ -1839,6 +1839,8 @@ then seven reruns and `verdict retire`.
 
 [Reproduction and credits](ble-ship-parallax/README.md) · [Plan](ble-ship-parallax/plan.md). The median components gave 278.36 m at 79.08°. Median error to the delay vector fitted on other dates was 97.23 m against a 75 m limit. The catalogue error was 208.70 m.
 
+**T-3931 · Survey and bottom contacts** · @eugeneasib · [#3931](https://github.com/DenisSergeevitch/whales2human/pull/3931) · Winter had 3/72 groups with visual reports and two different groups with station coverage. Spring had 10/64 with visual reports and no groups with station coverage. Neither cruise had a joint match. [Report and replay](maps-contacts/README.md) · [Plan](maps-contacts/plan.md) · [Output](maps-contacts/result.txt).
+
 ## T-3297 · Can one offset or linear drift reconcile the arrival times?
 
 [Plan](ble-clock-envelope/plan.md) · [Replay](ble-clock-envelope/README.md) · [Result](../theories/current/ble-clock-envelope.md)

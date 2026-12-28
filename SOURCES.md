@@ -998,6 +998,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @lemonleks · [#2734](https://github.com/DenisSergeevitch/whales2human/pull/2734) | [T-2734 Do sperm whales fall silent when killer whales call? Plan](experiments/killer-whales-monterey/plan.md) | New source [S2734K](#s2734k-killer-whale-detector-of-mbari), MBARI's detector and its confirmed calls of April and May 2018. New use of [S470M](#s470m-monterey-recordings): the daily files at 16 kHz of 3,816 whole days from 2015 to 2026, streamed and not kept, 91 days to develop the test and 3,725 to make it. [S470O](#s470o-monterey-catalogue) alone, for made-up encounters, its reserved visits included. |
 | 2026-12-24 | @lemonleks · [#2735](https://github.com/DenisSergeevitch/whales2human/pull/2735) | [T-2565 Smaller reactions to air guns](discoveries/air-guns.md) | Reuse of the shots and clicks that [#2565](https://github.com/DenisSergeevitch/whales2human/pull/2565) found in [S2184E](#s2184e-esrf-recordings-off-eastern-canada). No recording was opened again. Published are the scores of 7,965 recordings with smaller planted reactions, in [scores/planted](experiments/air-gun-pause/scores/planted), and with all digits as `planted-scores.gz` in the [release](https://github.com/lemonleks/whales2human/releases/tag/air-gun-pause-tables) (SHA-256 `531438a6f65f0ec76b69b1e833d2aee222f244cb5960148a4528895ac6f3b6c7`). |
 | 2026-12-23 | @lemonleks · [#2184](https://github.com/DenisSergeevitch/whales2human/pull/2184) | [T-2184 Air guns and the next click](theories/current/air-gun-beat.md) | New source [S2184E](#s2184e-esrf-recordings-off-eastern-canada): 75,537 recordings of stations 13, 15, 17 and 19 and 1,637 of stations 14 and 16, streamed and not kept. Published are the times of shots and clicks in the 3,217 recordings that have both, and scores of 5,000 trains from recordings without shots. The days with sperm whales come from the authors' detections. |
+| 2026-12-27 | @eugeneasib · [#3931](https://github.com/DenisSergeevitch/whales2human/pull/3931) | T-3931 · [Survey and bottom contacts](theories/current/maps-contacts.md) | [SADEONP](#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata), [S3314R](#s3314r-adeon-lander-reports), [S2802W](#s2802w-eleven-atlantic-recorders-of-scripps), [S2808A](#s2808a-atlantic-clicks-of-toothed-whales), [SMAPS19](#smaps19-maps-2019-marine-surveys) · Boisseau and Marine Conservation Research International survey occurrences, Martin and Miksis-Olds hourly reports, EN626 positions and Cohen et al. deployment and five-minute tables. No audio or row data in this contribution. |
 | 2026-12-27 | @AlexandrYZ · [#3581](https://github.com/DenisSergeevitch/whales2human/pull/3581) | [T-3581](theories/failed/alternating-level.md) | Reuse JASCO Applied Sciences via NOAA NCEI [S2184E](#s2184e-esrf-recordings-off-eastern-canada). Screened by station 4 and 6 daily presence, measured levels in 960 two-minute 8 kHz prefixes on 20 separate June–July 2016 dates. [Versions and credit](experiments/alternating-level/#input-history-and-credit). |
 | 2026-12-23 | @SeiOkami with Codex · [#2057](https://github.com/DenisSergeevitch/whales2human/pull/2057) | [T-548 opportunity-cap audit](theories/current/join-cycle-opportunity-cap.md) | Reuse the exact pinned [S19A](#s19a-retagged-deployment) retagged table and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` date join from [#548](https://github.com/DenisSergeevitch/whales2human/pull/548). Rebuild retained event endpoints and the 499 frozen within-cluster rotations, then cap one-to-one cue/event attribution. Publish original code and aggregate results only; no source rows or event locators redistributed. S19A dataset terms are not separately specified in the source ledger; no new external material. |
 | 2026-12-23 | @boris-timofeenko · [#1829](https://github.com/DenisSergeevitch/whales2human/pull/1829) | [T-1829 The beat of resting whales after they turn head up](theories/current/heart-turn.md) | Acceleration, pitch, depth and compass of eight tags of Jacobs et al. [S06](#s06-depth-and-posture) in rests found by T-1621. Names from [S19A](#s19a-retagged-deployment). Miller and colleagues (2008) for the two poses of sleep. No source rows published. |
@@ -4145,6 +4146,19 @@ filtering and splits in [Classifying bioacoustic data without individual
 call annotations](https://doi.org/10.1121/10.0044583), JASA 160 (2026),
 1159–1171. Compare the dataset size in [The More the Merrier](https://doi.org/10.1111/mms.70265),
 Marine Mammal Science 42 (2026), e70265. Article descriptions only.
+
+## SMAPS19 MAPS 2019 marine surveys
+
+Oliver Boisseau, Marine Conservation Research International (2025).
+R/V Song of the Whale, NMFS permit 14809. OBIS-SEAMAP via GBIF.
+Winter [acoustic detections](https://doi.org/10.82144/8f8fac5e) and
+[visual sightings](https://doi.org/10.82144/d6502547), spring
+[acoustic detections](https://doi.org/10.82144/46f8b3e8) and
+[visual sightings](https://doi.org/10.82144/67657910). CC BY-NC 4.0.
+The [comparison](experiments/maps-contacts/README.md) uses species, occurrence
+status, record key, date, time and coordinates, retrieved 27 December 2026.
+GBIF keys and field hashes are in the scripts. No records redistributed.
+Points on the same cruise can belong to one extended detection.
 
 ## S3407W WeakDetector splits
 
