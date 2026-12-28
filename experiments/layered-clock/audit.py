@@ -123,7 +123,7 @@ def projections(row,p,keep,pos,err,lag,ratio,w,bins):
 
 
 def possible(x,y,d,ratio):
-    for ((q,r),one),((s,t),two) in product(x,y):
+    for ((q,r),one),((_s,t),two) in product(x,y):
         inv=q/(1+d*q)
         if t<inv:continue
         m=(1/(ratio**2*(1+d*r)),ratio**2)

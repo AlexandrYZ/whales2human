@@ -81,7 +81,6 @@ def check(root,expected):
     keep=Counter()
     errors={k:{}for k in ('top','real','envelope')}
     accepted={k:set() for k in errors}
-    sham=Counter()
     shifted=Counter()
     outcomes={k:Counter()for k in errors}
     for i in range(51):

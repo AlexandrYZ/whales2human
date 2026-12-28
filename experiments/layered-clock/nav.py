@@ -88,6 +88,9 @@ def nav(repo,folder,pins):
             with out.open('xb')as file:file.write(x)
     assert {hashlib.sha256((folder/(n+'.f64')).read_bytes()).hexdigest()for n in names(repo)}==pins
 if __name__=='__main__':
+    if not __debug__ or len(sys.argv)!=4:raise SystemExit("nav.py REPO EXTERNAL PARENT_PLAN")
     repo,folder,plan=map(Path,sys.argv[1:])
+    if folder.resolve().is_relative_to(Path(__file__).resolve().parents[2]):
+        raise SystemExit("Choose an output outside the checkout")
     pins=set(re.findall(r'^[a-f0-9]{64}$',plan.read_text(),re.M));assert len(pins)==7
     nav(repo,folder,pins)

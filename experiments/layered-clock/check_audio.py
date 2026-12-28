@@ -76,7 +76,7 @@ def run(parent,nav,root):
         if not original.parent:continue
         group,_,_,_,stamps=record
         name=group[0][3]
-        for moment,row in zip((0,1),stamps):
+        for row in stamps:
             for j,mark in enumerate(row):
                 letter="ABCD"[j]
                 baseline=100000*int(group[0][4])+round(mark/10)+25
