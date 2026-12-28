@@ -1,6 +1,6 @@
 # T-1443 · A tag with no forecast connects two test groups
 
-28 December 2026 · @ormeilu with OpenAI Codex · [Plan](plan.md) · [Coda choice](../../theories/current/coda-choice-summary.md) · [Parent result](../../theories/failed/wearer-heard-type.md#corrected-input-and-a-limit-on-copying)
+28 December 2026 · @ormeilu with OpenAI Codex · [#4381](https://github.com/DenisSergeevitch/whales2human/pull/4381) · [Plan](plan.md) · [Coda choice](../../theories/current/coda-choice-summary.md) · [Parent result](../../theories/failed/wearer-heard-type.md#corrected-input-and-a-limit-on-copying)
 
 **Keep the deployment list until after the split.** The one call on sw114a cannot give a pair of successive calls. Yet its wearer SOPH also wore sw100b the following year. Removing that tag before linking dates separates two groups with 13 scored returns. Restoring only the link changes ten forecasts. The earlier conclusion survives.
 
@@ -53,6 +53,6 @@ python3 -I experiments/wearer-bridge/check.py "$CSV"
 
 [check.py](check.py) uses the [parent selector](../heard-type-audit/audit.py), verifies the two [planned digests](plan.md) and checks every tag date against the register. Expect 3,933 rows, 23 tags and 14 dates, all development or spent. Of 155 cases, six have double wearer credit and four fail the [attachment screen](../behaviour-labels/deployments.csv). [verify.py](verify.py) reconstructs the cases from source lines, computes transitive closure separately and directly counts training cells. Expect agreement to 1e−12 on both probabilities for all 145 returns under three splits and on the six UNID gains. This second implementation by the same agent checks arithmetic on the same recordings.
 
-[Assayag, Gero, Paradise and Diamant (2026), S19A](../../SOURCES.md#s19a-retagged-deployment) reannotated Dominica Sperm Whale Project recordings. Separate dataset terms remain unclear. No source rows are distributed. The check uses the [S06](../../SOURCES.md#s06-depth-and-posture) attachment estimates from T-1632, not raw sensors. S01 and S06 views of these dates add no trials.
+[Assayag, Gero, Paradise and Diamant (2026), S19A](../../SOURCES.md#s19a-retagged-deployment) reannotated Dominica Sperm Whale Project recordings. Separate dataset terms remain unclear. No source rows are distributed. The check uses the [T-1632](../behaviour-labels/README.md) attachment estimates derived from [S06](../../SOURCES.md#s06-depth-and-posture) by Jacobs et al. No raw sensor files enter the calculation. S01 and S06 views of these dates add no trials.
 
 This exploratory audit concerns listed types. A focal label may reflect loudness. Local outside labels can mix animals, and the table cannot settle echoes, missed calls, arrival or audibility. No conclusion about a lack of copying follows. A transfer test needs independent encounters with both callers localized, persistent identities, complete coverage and comparable prior activity. Preserve every deployment in the split manifest even when it contributes no outcomes.
