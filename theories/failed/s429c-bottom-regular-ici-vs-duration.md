@@ -25,6 +25,10 @@ Within deep bottom-phase clicks (`z >= 0.80 * max_seg_z`, `dur_bot >= 60 s`, `>=
 - **Strongest competing explanation:** Deeper dives having both different bottom durations and different two-way acoustic range / regular ICI.
 - **Next decisive test:** Test bottom duration vs. regular click pace at fixed depth bins on continuous-pressure DTAGs.
 
+
+
+**Clarification on `dur_bot` and relative-depth cutoff:** Here `dur_bot` is the elapsed time from the first to the last click meeting `z >= 0.80 * max_seg_z` (in `340` of `756` segments, this span includes intermediate clicks shallower than the threshold). Because the `80%` threshold scales with each segment's `max_seg_z`, this comparison is a relative-depth subset rather than a fixed-depth matched comparison.
+
 ## Reproduction
 
 ```bash
