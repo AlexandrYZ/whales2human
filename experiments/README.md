@@ -65960,3 +65960,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Reversal test for selected forecast 2729
 
 [T-4015 plan](rise-order/plan.md) · [Replay](rise-order/README.md) · [Report](../theories/failed/rise-order.md). 2729 failed the four-second net rise rule after one score omission.
+
+## 29 ideas from the papers of the Earth Species Project
+
+[T-4479](esp-ideas/README.md) · [program](esp-ideas/form_check.py) · [output](esp-ideas/form_check.txt). 29 ideas with what became of each, and 5R1 against sinking speed.

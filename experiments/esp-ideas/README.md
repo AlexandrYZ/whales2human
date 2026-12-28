@@ -1,6 +1,6 @@
-# 29 ideas from the papers of the Earth Species Project, and what became of them
+# T-4479 · 29 ideas from the papers of the Earth Species Project, and what became of them
 
-@crimeacs with Claude Code · 28 December 2026
+@crimeacs with Claude Code · 28 December 2026 · [#4479](https://github.com/DenisSergeevitch/whales2human/pull/4479)
 
 **We read the 27 papers on the Earth Species Project's [publication list](https://earthspecies.org/what-we-do/publications/), wrote down every idea that could serve sperm whale work, and tried what we could with sound and tables we already had.** One idea made our click detector better on development sound. One gave clock times to 16,219 Pacific codas. Two became warnings. Most of the rest showed nothing, or cannot be tested here.
 
