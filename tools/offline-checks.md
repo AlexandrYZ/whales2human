@@ -4,13 +4,13 @@ T-1557 · [#1557](https://github.com/DenisSergeevitch/whales2human/pull/1557) ·
 
 ## Purpose and scope
 
-`tools/run_checks.py` runs a **partial curated list** of nineteen standard-library checks from the repository root. These nineteen checks themselves need no network access, external datasets, or third-party packages.
+`tools/run_checks.py` runs a **partial curated list** of twenty standard-library checks from the repository root. These twenty checks themselves need no network access, external datasets, or third-party packages.
 
 > **Security boundary:** `tools/run_checks.py` starts ordinary subprocesses with `python3 -I`. `-I` isolates Python's import path only—it does **not** block network access, protect files, or act as a sandbox. Run this tool **only on reviewed code**.
 
 ## Selection rule (partial list)
 
-The nineteen entries below cover the repository-level stdlib tooling checks under `tools/` plus the two launch-level offline tests under `experiments/` (`test_inputs.py`, `test_dive_equal_date.py`). It is **not** full coverage of all test scripts in the repository: `tools/test_s06.py` requires `numpy`, `tools/test_rerun.py` requires a container/sandbox runner, and experiment-specific tests under `experiments/` are excluded.
+The twenty entries below cover the repository-level stdlib tooling checks under `tools/` plus the two launch-level offline tests under `experiments/` (`test_inputs.py`, `test_dive_equal_date.py`). It is **not** full coverage of all test scripts in the repository: `tools/test_s06.py` requires `numpy`, `tools/test_rerun.py` requires a container/sandbox runner, and experiment-specific tests under `experiments/` are excluded.
 
 - `tools/check_whale_guides.py`
 - `tools/check_skill_sources.py`
@@ -24,6 +24,7 @@ The nineteen entries below cover the repository-level stdlib tooling checks unde
 - `tools/test_known_faults.py`
 - `tools/test_ledger_pilot.py`
 - `tools/test_listener_family.py`
+- `tools/test_no_answer.py`
 - `tools/test_pr_hygiene.py`
 - `tools/test_prior_work_scan.py`
 - `tools/test_recheck.py`

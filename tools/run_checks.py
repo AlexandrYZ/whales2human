@@ -29,6 +29,7 @@ CURATED_CHECKS = (
     "tools/test_known_faults.py",
     "tools/test_ledger_pilot.py",
     "tools/test_listener_family.py",
+    "tools/test_no_answer.py",
     "tools/test_pr_hygiene.py",
     "tools/test_prior_work_scan.py",
     "tools/test_recheck.py",
