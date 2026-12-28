@@ -2,7 +2,7 @@
 
 **Not a difference of after and before. None of the four expectations of the plan came out as written.** In the minute before a bout of slow clicks begins, the hunting whales around are on average as busy as at any second of their recording: −0.09 points (−0.94 to +0.82) on 2022 and 2024, +0.42 (−0.68 to +1.50) on 2023. Both ranges hold zero, so the tables show no shared state of this kind. They do not exclude one that matters. With the onsets put where the listeners had been that much busier or quieter, and no click changed, after minus before read against zero is found in 14 and 25% of studies at the two ends of the range of 2022 and 2024, where it gives 8.6% with the onsets placed evenly. Read against random moments it is found in 17 and 17% (5.2%), against moved bouts in 20 and 18% (6.7%). On 2023 the measured +0.42 points is already enough: 10.8% where 8.3% is the rate without a state.
 
-**One published verdict rests on a rule that such a state reaches.** "A drop is seen" of [T-3274](../theories/current/slow-click-summary.md) is called in 13.7% of studies with nobody responding, where 2.5% is meant, when the 15 s before the onset are as much busier as the tables allow. In the unit that its score reads, clicks in the 20 s before, the tables give +4.3% (−3.5 to +13.7), and that same world gives +4.3%. Its page already says that its drop depends on the baseline, and [T-3946](../theories/current/quiet-baseline.md) measured as much on the real onsets.
+**One published verdict rests on a rule that such a state reaches.** "A drop is seen" of [T-3274](../theories/current/slow-click-summary.md) is called in 13.7% of studies with nobody responding, where 2.5% is meant, when the 15 s before the onset are as much busier as the tables allow. At the excess that they show it is 3.7%, against 3.0% with the onsets placed evenly. In the unit that its score reads, clicks in the 20 s before, the tables give +4.3% (−3.5 to +13.7), and that same world gives +4.3%. Its page already says that its drop depends on the baseline, and [T-3946](../theories/current/quiet-baseline.md) measured as much on the real onsets.
 
 This is a check of methods. No published result was rescored. A comparison that a shared state can fool does not make a finding wrong.
 
@@ -22,7 +22,7 @@ On the tables as they are, each bout in its own recording. The *excess* is the s
 
 Ranges from 1,000 draws of whole weeks. All six hold zero. The twelve single steps before the onset lie between −1.6 and +2.1 points ([output](../experiments/onset-shared-state/output.txt)). The second count gave each a range: one of the 24 leaves out zero, the third step before the onset on 2022 and 2024, +2.1 points (+0.1 to +4.1).
 
-**So the mean activity before a beginning does not differ from that at any second of the recording, within about ±0.9 points for the minute, ±1.6 for the 15 s and ±9 to 10% for the clicks of 20 s.** Three limits of this count:
+**So the tables show no difference between the mean activity before a beginning and that at any second of the recording.** What the ranges leave open, up or down, goes to about 0.9 points on 2022 and 2024 and 1.5 on 2023 for the minute, to 1.7 and 1.9 for the 15 s, and to 14% on either for the clicks of 20 s. Three limits of this count:
 
 - It is a mean. A caller that begins after very busy and after very quiet stretches alike would leave it at zero.
 - The step that holds the first slow click is the last step read as *before* at 273 of the 512 beginnings of 2022 and 2024, because A, B and D round the onset ([T-4217](onset-bench.md#records-where-nothing-is-there)). So the last of these steps can hold up to 2.5 s after the click, where a response could be.
@@ -60,7 +60,7 @@ Per cent of 2,000 studies with p ≤ .05, weeks redrawn. **Bold: more than three
 
 A quiet state pushes the score of C up, so the one-sided rule of T-3274 is called less often there (0.8 and 0.2%): it would hide a real drop.
 
-**The same studies, one by one.** A cell and its first column are the same 2,000 studies with the same shuffles and weeks, so the rule of three standard errors is stricter than it says. Counted study by study, after the first run and on a review ([`extra.py paired`](../experiments/onset-shared-state/extra.py)): at the measured excess of 2022 and 2024 nothing differs by more than three. At both ends D, E, G and F for the scores of E and E2 do not, and E2 does (+3.2 and −4.6), which the table shows as not moved.
+**The same studies, one by one.** A cell and its first column are the same 2,000 studies with the same shuffles and weeks, so the rule of three standard errors is stricter than it says. Counted study by study, after the first run and on a review ([`extra.py paired`](../experiments/onset-shared-state/extra.py)): at the measured excess of the minute on 2022 and 2024 nothing differs by more than three (for the 15 s one rule does, [below](#the-other-two-windows)). At both ends D, E, G and F for the scores of E and E2 do not, and E2 does (+3.2 and −4.6), which the table shows as not moved.
 
 **On 2023** the measured excess is +0.42 points and β = +0.31. By the plan's rule nothing is moved there: A gives 10.8% where it gives 8.3% placed evenly, B 6.8% (4.8%), F for the score of A 7.9% (5.7%), "a reaction" 5.9% (4.0%), "a drop is seen" 5.0% (3.6%), each 2.2 to 2.8 standard errors. Study by study each of the five differs by 3.7 to 4.5. At the ends of that range (β = −0.51 and +1.08) A gives 12.1 and 29.2%, B 8.9 and 22.9%, F for the score of A 10.6 and 24.1%. C is moved at the high end only (12.9%, and 8.5% at the low end where 7.5% is its rate). Across all eleven strengths D stays between 4.6 and 5.3%, F for the score of E between 4.2 and 5.2%, and E between 7.9 and 9.4%, which is too generous throughout as it is in T-4217.
 
@@ -68,14 +68,14 @@ The mean score of A is −0.25 points with the onsets placed evenly, and +0.6 an
 
 ### The other two windows
 
-- **`quarter`.** Fitted to the excess of the minute before, as the plan said, its ends (β = −0.68 and +0.56) give 25.6 and 22.1% for C, and 9.8 and 18.3% for A. That fit makes a state of the last 15 s stronger than the excess of the 15 s allows: the second count pointed this out. Fitted to the excess of the 15 s, after the first run ([`extra.py quarter`](../experiments/onset-shared-state/extra.py)), the ends are β = −0.40 and +0.41. At the high end C gives 15.2% where it gives 6.8% placed evenly, A 15.0% (8.6%), B 8.8% (5.2%), F for the score of A 10.2% (6.7%), "a reaction" 8.7% (4.5%) and "a drop is seen" 13.7% (3.0%). At the low end C gives 13.1% and "a drop is seen" 0.4%. The mean score of C at the high end is −4.4% with nobody responding, where T-3274 measured −10.3%. D, E and G are not moved at these ends.
+- **`quarter`.** Fitted to the excess of the minute before, as the plan said, its ends (β = −0.68 and +0.56) give 25.6 and 22.1% for C, and 9.8 and 18.3% for A. That fit makes a state of the last 15 s stronger than the excess of the 15 s allows: the second count pointed this out. Fitted to the excess of the 15 s, after the first run ([`extra.py quarter`](../experiments/onset-shared-state/extra.py)), the ends are β = −0.40 and +0.41. At the measured excess itself, β = +0.04, nothing is moved by the plan's rule. Study by study one rule is: "a drop is seen" is called in 74 studies where it is called in 59 placed evenly (3.7 and 3.0%, 18 gained and 3 lost, 3.3 standard errors). At the high end C gives 15.2% where it gives 6.8% placed evenly, A 15.0% (8.6%), B 8.8% (5.2%), F for the score of A 10.2% (6.7%), "a reaction" 8.7% (4.5%) and "a drop is seen" 13.7% (3.0%). At the low end C gives 13.1% and "a drop is seen" 0.4%. The mean score of C at the high end is −4.4% with nobody responding, where T-3274 measured −10.3%. D, E and G are not moved at these ends.
 - **How far the tables allow this for C.** In clicks of 20 s the world at β = +0.41 has +4.3%, which is what the tables measure and not an end of their range. Their upper end, +13.7%, lies beyond β = +1, which has +12.1% and at which "a drop is seen" is called in 49.2% of studies. So for C the ends above understate what is not excluded. Counted after the first run, 200 studies a world (`extra.py clicks`).
-- **`around`.** A, B, C, F for the score of A and both rules of pages are not moved at any strength, up to β = ±2. The window is the same on both sides, so a difference stays where it was by construction. G is found in 17% of studies at β = ±1 and in 53% at ±2, which is what a response would look like to it.
+- **`around`.** A, B, C, F for the score of A and both rules of pages are not moved at any strength, up to β = ±2. The window is the same on both sides, and the mean score of A stays at −0.25 to −0.26 points at every strength. That is what came out on these tables and no law: on a single recording the seconds with a busy window can have another difference than the rest. G is found in 17% of studies at β = ±1 and in 53% at ±2, which is what a response would look like to it.
 
 ## What it shows
 
 1. **The tables show no state before the onset, within the ranges above.** That needs no made-up world: it is a count before the 449 and 210 beginnings that have a listener.
-2. **A state at the edge of those ranges, and on 2023 one of the measured size, changes a difference of after and before.** It reads the ordinary course of a listener after a busy or a quiet stretch as a change. T-3946 measured that course over 20 s away from bouts: 0.24 of an excess stays. For a minute it was not measured apart from these worlds.
+2. **A state at the edge of those ranges, and on 2023 one of the measured size, changes a difference of after and before.** On 2022 and 2024 a state of the measured size changes one rule, "a drop is seen", by 0.7 points, with the 15 s before and counted study by study. A difference reads the ordinary course of a listener after a busy or a quiet stretch as a change. T-3946 measured that course over 20 s away from bouts: 0.24 of an excess stays. For a minute it was not measured apart from these worlds.
 3. **Neither random moments nor moved bouts protect a difference.** B and F for the score of A rise as A does. Both compare with moments that were not chosen by what the listeners had been doing. Against moved bouts, which T-4217 found fair and little less able to see a silence (85.3% against 87.5%), the score of A is found in 18 to 20% at the ends of the range.
 4. **At the ends of the range, for a state of the minute or of the 15 s, five comparisons are not moved: D, E, G and F for the scores of E and E2.** Three things stand against reading that as a recommendation. E is too generous without any state (6.2% here, 7.9 to 9.4% on 2023). E sees little of a silence of one listener in ten (6.8% at a true 5%, T-4217), and what any of the five finds of a response when a state is there was not measured. And with bouts of the same day on 2022 and 2024 the pattern is the reverse: E is found in 40.0% and F for its score in 35.9%, while A, C and F for the score of A are not moved ([below](#a-state-of-the-whole-recording)).
 5. **Stronger states move D too, and only quiet ones:** 7.5% in `minute` at β = −2, 7.0 and 14.1% in `quarter` at −1 and −2. E is not moved in `minute` or `quarter` at any strength.
@@ -106,15 +106,15 @@ None of the four came out as written. The program prints the same verdicts at th
 | 2 | `minute` at β = ±1: A, B, C and F for A moved with more found, E and G not moved, D moved less than A, G not too generous at any strength | **No, by its last clause.** G is too generous by the rule in one of 24 cells (6.1%, lower limit 5.1%), where it is fair by construction. The rest came out: D rises by 9 and 14 studies of 2,000, A by 968 and 475 |
 | 3 | `around` at ±1: A, B, C and F for A not moved, D, E and G moved | **No.** D and E are not moved |
 | 4 | `quarter` at ±1: D moved | **No.** At −1 only |
-| 5 | At the fitted strength: no expectation | Nothing moved by the plan's rule, in any window. Study by study, five comparisons on 2023 |
+| 5 | At the fitted strength: no expectation | Nothing moved by the plan's rule, in any window. Study by study, five comparisons on 2023 in `minute`, and on 2022 and 2024 "a drop is seen" in `quarter` fitted to the 15 s |
 
-The reason given for 3 was wrong for E: its two windows both lie inside `around`, so it does not hold the minute before fixed. The second count named this before the two outputs were compared.
+The reason given for 3 was wrong for E: the minute before the onset and all but the last step of the minute after that E reads lie inside `around`, so it does not hold the minute before fixed. The minute before that one, which E compares with, lies outside. The second count named this before the two outputs were compared.
 
 Both checks that stop the program came out: the counts of the pages on the tables as they are, and in the reference world the studies at p ≤ .05 that T-4217's output has, number for number.
 
 ## The order of things
 
-All on 28 December 2026, Moscow time.
+On 28 December 2026, Moscow time, but for the last line.
 
 | | |
 | --- | --- |
@@ -124,6 +124,7 @@ All on 28 December 2026, Moscow time.
 | 22:17 to 22:36 | The first run, 56 cells, started 39 s after that commit. The second agent works meanwhile: its program is last written at 22:22 and its output at 22:32. |
 | 22:42 | The output, the second program as it was left, the first two runs of `extra.py` and the first page (`4ad6724971`). |
 | After | The two programs side by side, a review of the page by a third agent, and what it asked for: the counts study by study, the clicks of 20 s, and five more cells with the seeds of the second program. |
+| 29 December | [A second review](../experiments/onset-shared-state/review.md#a-second-review-29-december-2026), of the whole change. Five statements, three tests and the arguments of `extra.py` corrected. No number of an output changed. |
 
 The first run, the second count and the first page are in one commit, so their order cannot be read from the commits. It is as told here.
 

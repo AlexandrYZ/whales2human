@@ -44,3 +44,20 @@ Bold also marks a fall: said in the legend, with the note that a quiet state hid
 6. **The cases of A in part 1,** which the plan promised: in the table of that part. `hour` added to the row of LOG.md.
 
 The scratch files of the reviewer are not kept. Its count study by study for 2023 at the measured strength gave 3.7 to 4.5 standard errors for the five comparisons, which is what `extra.py paired` prints.
+
+## A second review, 29 December 2026
+
+Four agents (three of Claude Opus 5.6 and one of GPT-6.2-sol, run with revmux) read the whole change at `ce08c41be0`, and a further step checked each finding against the code and the outputs. Nine findings were kept, all minor. None is a fault in a rate or in an output. Claude Code (Opus 5.6) made the corrections. No person reviewed. The plan, `state.py`, `output.txt`, `extra.txt` and the files of the second count are unchanged.
+
+| | What stood there | What is right | Done |
+| --- | --- | --- | --- |
+| 1 | Study by study "at the measured excess of 2022 and 2024 nothing differs by more than three" | True for `minute`. With `quarter` fitted to the 15 s "a drop is seen" goes from 59 to 74 studies, +3.3 (`extra.txt`) | Lead, both window sections, item 2, row 5 of the expectations, LOG.md and DISCOVERY_REVIEWS.md |
+| 2 | "Within about ±0.9 points for the minute, ±1.6 for the 15 s and ±9 to 10% for the clicks" | Half the widths of ranges that are not centred on zero. The ranges reach 0.9 and 1.5, 1.7 and 1.9 points, and 14% | Rewritten with the ends, by set. The open track in LOG.md too |
+| 3 | In `around` a difference "stays where it was by construction", which point 6 of "Too sure" above had put there | The mean score of A stays at every strength on these tables. On one recording it need not | Reworded |
+| 4 | The windows of E "both lie inside `around`" | The minute before and eleven of the twelve steps after do. The minute before that one lies outside | Reworded |
+| 5 | SOURCES.md: "only the share of active steps" is counted on the tables as they are, and every bout gets a new time | Clicks are counted and the published scores recomputed too. In part 1 the bouts keep their times | Row corrected |
+| 6 | `Rings`: "no two copies of a week carry the same bouts" | Not in a small part: in 100 studies of `day` on 2022 and 2024, 1,160 of 38,745 recordings with bouts had been given the same ones before. The code follows note 3 of the plan | Docstring |
+| 7 | The tests of G, of `false_alarm(state=...)` and of "without a state nothing changes" | Each passed with the thing it tests broken | G is counted again from the steps, `false_alarm` is compared with the world asked for, and the reference is held to what the program gave before this change. The older test of `false_alarm` had the same gap and is closed too |
+| 8 | `extra.py` ran nothing and reported success for a misspelt part, and ignored `--jobs=4` | | Both are read as `state.py` reads its own |
+
+Four more were judged true and too small to act on: merging beginnings within 90 s bends the evenness that G rests on in `minute` by at most 0.02 points, the two programs order bouts on the same second differently, which happens in about one recording in ten studies, a strength of thousands overflows, and `move()` is now a second name for `Rings`.
