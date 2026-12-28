@@ -52,13 +52,13 @@ def rows(parts):
     return np.concatenate(got) if got else np.zeros((0, 10))
 
 
-def tracks(d, cal):
-    """as tracks() of far.py, but with its constants given here"""
+def follow(d, cal):
+    """as tracks() of far.py, but with its constants given here. All tracks found, the clicks (time, bearing) on them, and why some do not count: {number: "machine" or number of the track it repeats}"""
     d, u = L.directions(d, cal, box.SNR)
     keep = d[:, 8] < far.KHZ
     d, u = d[keep], u[keep]
     if len(d) < 40:
-        return [], 0
+        return [], None, None, {}
     t, az = d[:, 0], far.turn(box.bearing(u, cal["up"]))
     grid, seen = np.arange(-180, 180, HALF / 3), []
     for a in np.arange(0, BLOCK - far.WINDOW + 1, far.STEP):
@@ -83,12 +83,19 @@ def tracks(d, cal):
             out.append([(s, b)])
     out = [np.array(w) for w in out if len(w) >= far.LENGTH]
     own = [clicks(t, az, w) for w in out]
-    twice = {i for i, q in enumerate(own) if machine(q)}
+    twice = {i: "machine" for i, q in enumerate(own) if machine(q)}
     if len(out) > 1:
         for i in range(len(out)):
             for j in range(i):
                 if echo(own[i], own[j]):
-                    twice.add(i if len(own[i]) < len(own[j]) else j)
+                    a, b = (i, j) if len(own[i]) < len(own[j]) else (j, i)
+                    twice.setdefault(a, b)
+    return out, t, az, twice
+
+
+def tracks(d, cal):
+    """the tracks that count, and how many do not"""
+    out, _, _, twice = follow(d, cal)
     return [w for i, w in enumerate(out) if i not in twice], len(twice)
 
 

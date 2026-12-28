@@ -60758,6 +60758,8 @@ python3 after.py tracks-2024.csv.gz               # two minutes: after.txt
 python3 figure.py tracks-2024.csv.gz shared-course-pacific.png        # needs matplotlib
 ```
 
+`python3 shared_clicks.py check` repeats the two steps before that table, from the [clicks](pacific-boxes/gate) of every pair: the fit of the arrays, 99.2% or more, and the test for echoes, none of 430 pairs ([output](pacific-boxes/gate.txt)).
+
 `evaluate.sh`, `sides.py`, `jitter.py`, `seams.py`, `compass.py`, `water.py`, `water_runs.py`, `carried.py`, `alone.py` and `without_water.py` need the clicks and logs, which take days to read again with a free key of Ocean Networks Canada. All commands are in the [README](pacific-boxes/README.md). The Atlantic value beside it, +0.44, is in [runs-needed.txt](pacific-boxes/runs-needed.txt).
 
 ## Side by side elsewhere

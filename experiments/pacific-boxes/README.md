@@ -41,6 +41,19 @@ python3 sides.py work/t24/BACNH work/t24/CQSH work/t24/CBCH work/t24/KEMFH
 
 Recordings: Ocean Networks Canada Society, Barkley Canyon hydrophones deployed 2021-02-10, [doi:10.34943/fcce9ecb-e0e2-47f9-ae0b-426302b06d67](https://doi.org/10.34943/fcce9ecb-e0e2-47f9-ae0b-426302b06d67) for one of the four.
 
+## The two steps before the table of tracks, for all to repeat
+
+@DenisSergeevitch [asked for this](https://github.com/DenisSergeevitch/whales2human/pull/4259#pullrequestreview-6526021424), because `tracks-2024.csv.gz` begins after them. [`gate/`](gate) holds what is needed, worked out from the sound: the slowness of the 83,213 loud clicks that the shapes are fitted to, every click on the 1,045 tracks of all stretches with two whales or more, and the names of the files behind them. The commands need no key, half a minute, [output](gate.txt):
+
+```sh
+python3 shared_clicks.py check           # python3 shared_clicks.py make work/t24 wrote the tables, with the clicks of all of 2024
+```
+
+- **Does the array fit?** 99.2, 99.2, 99.3 and 99.9% of the loud clicks lie on one ellipsoid, 95% were asked for. The gate can fail: with the three numbers of the clicks mixed among each other 25 to 56% fit. With one hydrophone 0.1 ms late 58 to 98% fit, by which one it is and where, in Endeavour up to 100%. So it finds a wrong clock at some hydrophones only.
+- **Is one track of a pair the echo of the other?** None of the 430 pairs, nor of the 87 in the heaviest run of dates. In the middle 17% of the clicks match at one delay, 16% if one track is moved by 20 to 60 seconds, highest 28%. 40% are needed ([every pair](gate/pairs.csv)).
+- **What was left out:** five tracks. Four repeat their neighbour at the same moment, one whale read twice. The fifth, of 23 August at Clayoquot Slope, looks like chance.
+- **Would an echo be caught?** With half of a track's clicks repeated at one slowly changing delay, in 429 of 430 cases. With 30% in two of three. A weaker echo could pass, but then the pairs would match more often than the moved ones.
+
 ## Made-up whales
 
 Before any recording was opened we asked when the program for the landers works with this build.
