@@ -190,6 +190,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
 
+[Forecast credit on two routes](../../experiments/echo-reply/README.md) · A one-whale comparison depends on a single receiver.
+
 [T-3864 · Adriatic label sensitivity](adriatic-labels.md) · 27/11,041 runs changed on 7/213 days. Under every rule 1,322 sperm whale and 3,962 beaked whale runs kept their labels. Eleven switched species between extreme assignments. Compare timing alone on the stable subset and keep the third deployment out of development. @eugeneasib · [#3864](https://github.com/DenisSergeevitch/whales2human/pull/3864) Review update. At 1.5 s, cleaning changes 27/50 runs with repeated times (54%) and 27/11,041 overall (0.245%). Changes occur on seven of the ten days with repeats. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3864#issuecomment-8122511026).
 
 [T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal.md). [Earlier calibration](../../experiments/first-archive/README.md) missed 80% familiar coverage. Check coverage on independently annotated future calls at returning sites.
