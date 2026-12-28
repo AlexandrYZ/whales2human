@@ -7,6 +7,7 @@ from decimal import Decimal as D
 from itertools import combinations
 from math import fsum, log
 from pathlib import Path
+from statistics import median
 
 source = Path(__file__).resolve().parents[1] / "who-clicks"
 
@@ -57,6 +58,7 @@ splits = set()
 found = set()
 mae = [D(0), D(0)]
 follow = 0
+check = []
 for (s, t), dest in alive.items():
     for y in dest:
         for delta in [180, 120]:
@@ -72,6 +74,11 @@ for (s, t), dest in alive.items():
                     x1, x2, later = (D(voices[i][11]) for i in (a, b, y))
                     mae[0] += abs(x2-later)
                     mae[1] += abs((x1+x2)/2-later)
+                    past = sorted(D(voices[i][11]) for back in range(1, 11)
+                                  for i in alive.get((s, t-delta-60*back), [])
+                                  if key(i) == key(y))
+                    if past:
+                        check.append([abs(p-later) for p in (x2, (x1+x2)/2, (median(past)+x2)/2)])
                     h = "C" if clear(y, "C") else {"A":"B","B":"A"}[s]
                     if not (clear(y, h) and clear(y, s) and clear(b, s) and clear(a, s)):
                         continue
@@ -106,3 +113,4 @@ for far in [False, True]:
     effect.append(likeness(other+own)-likeness(other))
     print("remote", far, "A, B, I", len(other), len(own), round(effect[-1], 5))
 print("difference", round(effect[1]-effect[0], 5))
+print("control", len(check), *(round(1000*sum(c)/len(c), 3) for c in zip(*check)))

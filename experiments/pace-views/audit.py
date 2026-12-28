@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from itertools import combinations, permutations
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 ROOT = Path(__file__).resolve().parents[1] / "who-clicks"
 
@@ -72,12 +72,17 @@ z = {i: math.log(gap[i] / 1000) - center[site[i], night[i]] for i in kept}
 
 flow = Counter()
 errors, cases = [], []
+control = defaultdict(list)
 for (s, t), ids in live.items():
+    history = [gap[i] for back in range(60, 601, 60)
+               for i in live.get((s, t-back), []) if ids and night[i] == night[ids[0]]]
     for b, a in permutations(ids, 2):
         if turn(a, b) < 5000:
             continue
         flow["issued"] += 1
         pred = forecast(b, a, gap)
+        if history:
+            local = (gap[b] + median(history)) / 2
         # Replacing every later value cannot affect either forecast.
         assert pred == forecast(b, a, defaultdict(lambda: -1, {i: gap[i] for i in ids}))
         for lag in (120, 180):
@@ -92,6 +97,8 @@ for (s, t), ids in live.items():
                     flow["ambiguous"] += 1
                     continue
                 errors.append(tuple(abs(q - gap[y]) for q in pred))
+                if history:
+                    control[night[b]].append((*errors[-1], abs(local - gap[y])))
                 if not all(ipi(i, s) for i in (b, a, y)):
                     flow["unclear_local"] += 1
                     continue
@@ -194,3 +201,13 @@ for j, name in [(-2, "dSplit"), (-1, "dI")]:
     vals = sorted(q[j] for q in draws if math.isfinite(q[j]))
     print(name, "undefined", len(draws)-len(vals), "95%",
           *(f"{vals[int(p*(len(vals)-1))]:.5f}" for p in (.025, .975) if vals))
+
+print("Post hoc: cases, MAE ms own, midpoint, history")
+full = [row for rows in control.values() for row in rows]
+print("abstentions", len(errors) - len(full))
+print("all", len(full), *(round(mean(x), 3) for x in zip(*full)))
+omitted = []
+for n, rows in sorted(control.items()):
+    print(n, len(rows), *(round(mean(x), 3) for x in zip(*rows)))
+    omitted.append(mean(a-h for k, part in control.items() if k != n for _, a, h in part))
+print("omit one, midpoint minus history", round(min(omitted), 3), round(max(omitted), 3))
