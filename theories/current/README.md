@@ -43,6 +43,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3890 · Testing personal timing against a shared day shift](wearer-cycles.md) All 11 name rankings reproduced but 0 of 20 tag cells permit a check. Historical 1+1+3 means require at least 135.98 ms worst error. Repeat the same pairs across days within a recorded context.
 
+[T-4050 · Gap after a spectral switch](../failed/letter-gap.md). Repetition beat the transferred fit on 22 of 23 dates.
+
 [T-3889 · Which returns enter a type comparison?](return-composition.md) On 12 supported dates the net interval is −6.81 to +0.54 points at minimum turnover. Pooling all 319 requires 7.58 additional turnover points to admit zero. Record three outcomes and justify restrictions on who would return.
 
 [T-3886 · Post-coda surface departures across two oceans](postcoda-departures.md) · @rskvazh · [#3886](https://github.com/DenisSergeevitch/whales2human/pull/3886). Pre-registered 6–12 min surface-departure test across 22 continuous/near-continuous 200 kHz NOAA HARPs (`87,530` files indexed, `0` tile/cache errors) found `N = 16` verified whole encounters (`2` Atlantic, `14` Pacific; `12` strict zero-gap): `2` vs `0.93` all-moments (`2.14×`, `p = 0.264`), `2` vs `1.57` frozen surfacing-matched (`p = 0.488`, non-overlapping `1.91`, `p = 0.663`), blind-eye `3` vs `0` (`p = 0.251`), **undecided** (`N < 40`, Stage-B recount `19/19` parity). Needs new continuous 200 kHz shelf-break/Gulf HARP releases ([#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062)).
