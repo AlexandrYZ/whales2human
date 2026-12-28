@@ -1,12 +1,10 @@
-# T-NNNN · When a sperm whale is silent for half an hour, it comes up: eyes can catch what hydrophones miss
+# T-NNNN · A sperm whale that is silent for half an hour has nearly always come up in that time
 
-**A sperm whale that is there all the time can be silent for a whole half hour.** In the Gulf of Mexico this is so at 14% of all moments (4 to 20), one in seven, off the Azores at 13%, off Dominica at 10%. That matters because rules wait for silence: a deep seismic survey in the Gulf may start its airguns at night, if this cannot be avoided, after 30 minutes in which its hydrophones detected no whale and some other conditions are met.
+**Rules for loud work at sea wait for silence.** A deep seismic survey in the Gulf of Mexico that has to start its airguns at night needs, among other things, 30 minutes of listening without a marine mammal other than dolphins. By tags, a sperm whale in the Gulf has not clicked for the last 30 minutes at 14% of all moments (4 to 20), one in seven, although it is there. Off the Azores it is 13%, off Dominica 10%.
 
-**In nearly all of these silent half hours the whale came to the top two metres.** Off Dominica in all of them, off Norway in all but 4 of 1,649. So the two chances to notice it, by ear and by eye, do not fail at the same time.
+**In that half hour it came up.** Off Dominica the tag spent a minute or more of every such half hour in the top two metres. Off Norway, where depth was noted once a minute, at least one mark lay there in all but 4 of 1,649. So the two signs of a whale, a click and a visit to the surface, hardly ever fail together for half an hour. This rests on few long rests, 19 silences on 12 tags off Dominica, and a whale at the surface is not yet a whale that somebody sees.
 
-**On real ships it comes out much the same.** Eight seismic surveys in the Gulf tell of 42 cases in which the airguns were shut down because observers saw a sperm whale, and then stayed silent for half an hour or more. Their operators knew of the whale and listened. The reports name a record of the hydrophones for 30 of them, 71% (50 to 86). By the tags off Dominica a whale that is up clicks within the next half hour in 76% (69 to 87) of the cases. So about one near whale in four gives no sound in that time.
-
-**We measured whales, not cameras.** Whether a camera that sees in the dark finds the whales that hydrophones miss is a question for a trial at sea. Nothing here is a reason to search for a shorter time.
+**What one could do:** try heat cameras at night beside the hydrophones, and write down apart what each of them notices. **What nobody should do:** shorten a watch, or call a zone clear because one or both see and hear nothing. We measured tags, not watches.
 
 @lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 28 December 2026. Three counts, each by a plan that was public before: [listening](../../experiments/after-last-click/plan-rules.md) ([output](../../experiments/after-last-click/rules.txt)), [listening and looking](../../experiments/after-last-click/plan-cues.md) ([output](../../experiments/after-last-click/cues.txt)), [the ships](../../experiments/after-last-click/plan-ships.md) ([output](../../experiments/after-last-click/ships.txt)).
 
@@ -14,109 +12,106 @@
 
 *Off Dominica, 31 March 2015, tag `sw15_090a`: a day with a long rest.*
 
-## By ear and by eye, on tags
+## Clicks and visits to the surface
 
-The whale is there all the time. In what share of the watches is there no chance to notice it?
+In what share of the watches does a tagged whale give no sign?
 
 | A watch of | 5 min | 10 min | 20 min | **30 min** | 60 min |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Dominica, 23 tags** | | | | | |
-| It does not click | 34% | 27% | 15% (7 to 22) | **12% (5 to 18)** | 7% (2 to 12) |
-| It is less than a minute above 2 m | 74% | 64% | 44% (41 to 49) | **28% (25 to 31)** | 0.1% |
-| Neither, if one had nothing to do with the other | 25% | 17% | 6.7% | 3.3% | 0.0% |
-| **Neither, counted** | **9%** | **3% (1 to 6)** | **0.3% (0 to 1)** | **0 of 46,025 moments** | 0 |
+| No click | 34% | 27% | 15% (7 to 22) | **12% (5 to 18)** | 7% (2 to 12) |
+| Less than a minute above 2 m | 74% | 64% | 44% (41 to 49) | **28% (25 to 31)** | 0.1% |
+| Both, if one had nothing to do with the other | 25% | 17% | 6.7% | 3.3% | 0.0% |
+| **Both, counted** | **9%** | **3% (1 to 6)** | **0.3% (0 to 1)** | **0 of 46,025** | 0 |
 | **Norway, 40 tags** | | | | | |
-| It does not click | 17% | 9% | 6% (3 to 8) | **5% (3 to 7)** | 3% (2 to 5) |
-| No mark of depth above 2 m, one a minute | 67% | 54% | 30% (25 to 35) | **13% (9 to 17)** | 0.0% |
-| Neither, if one had nothing to do with the other | 11% | 4.7% | 1.7% | 0.6% | 0.0% |
-| **Neither, counted** | **3%** | **2% (1 to 3)** | **0.4% (0 to 1)** | **4 of 35,214 marks** | 0 |
+| No click | 17% | 9% | 6% (3 to 8) | **4.7% (2.5 to 7.1)** | 3% (2 to 5) |
+| No mark of depth above 2 m, one mark a minute | 67% | 54% | 30% (25 to 35) | **13% (9 to 17)** | 0.0% |
+| Both, if one had nothing to do with the other | 11% | 4.7% | 1.7% | 0.6% | 0.0% |
+| **Both, counted** | **3%** | **2% (1 to 3)** | **0.4% (0 to 1)** | **4 of 35,214** | 0 |
 
-We had forecast that eyes and ears fill each other's gaps at 10, 20 and 30 minutes in both seas. **They do.** One expects it of an animal that clicks when it is down and rests when it is up. New is how much. A [review of ways to watch for whales in the dark](https://doi.org/10.1016/j.marpolbul.2017.10.034) (Verfuss and others 2018, p. 15) asks for this pattern of clicks and blows of a sperm whale, because without it nobody can say what two systems do together.
+> **These are overlapping windows on tags, no trials of a watch.** Neither quiet hydrophones nor an empty picture shows that a zone is clear. Do not shorten or replace a watch that a rule asks for.
 
-**A minute in the top two metres is a chance to be seen, not a sighting.** In a long rest a sperm whale breathes some 1.4 times a minute ([Silva and others 2026](https://doi.org/10.1093/conphys/coag024)). Eyes that notice it in one of ten such minutes, each a new chance, would bring the 12% down to 4%. In fog, where no minute is a new chance, they bring nothing ([how we worked it out](../../experiments/after-last-click/plan-cues.md#poor-eyes)).
+We had forecast that the two signs fill each other's gaps at 10, 20 and 30 minutes in both seas. **They do.** One expects it of an animal that clicks when it is down and rests when it is up. New is how much. A [review of ways to watch for whales in the dark](https://doi.org/10.1016/j.marpolbul.2017.10.034) (Verfuss and others 2018, p. 15) asks for this pattern of clicks and blows of a sperm whale, because without it nobody can say what two systems do together. In a long rest a sperm whale breathes some 1.4 times a minute ([Silva and others 2026](https://doi.org/10.1093/conphys/coag024)). What poor eyes and fog leave of the gain is [worked out here](../../experiments/after-last-click/plan-cues.md#poor-eyes).
 
-## By ear and by eye, on real ships
+## What the reports of real ships say
 
-NOAA publishes the [reports of the seismic surveys](https://www.fisheries.noaa.gov/marine-mammal-protection/issued-letters-authorization-oil-and-gas-industry-geophysical-survey) in the Gulf. Eight of them, of 2024 to 2026 and by one contractor, list every group of sperm whales that observers saw while the source was active: 92, from seven ships ([one row for each](../../experiments/after-last-click/ships.csv)). Some are joined with a record of the hydrophones.
+NOAA publishes the [reports of the seismic surveys](https://www.fisheries.noaa.gov/marine-mammal-protection/issued-letters-authorization-oil-and-gas-industry-geophysical-survey) in the Gulf. Eight of them, of 2024 to 2026 and by one contractor, list every group of sperm whales that observers saw while the source was active ([one row for each](../../experiments/after-last-click/ships.csv)). Some are joined with a record of the hydrophones.
 
-| Sperm whales seen while the source was active | Sightings | With a record of the hydrophones | |
+| Sperm whales seen while the source was active | Sightings | Joined with a record of the hydrophones | |
 | --- | ---: | ---: | --- |
 | **The planned count: six reports that we had not looked into before** | 41 | 16 | **39% (25 to 46)** |
-| All eight | 92 | 33 | 36% (22 to 44) |
-| Nearest to the source under 1,500 m, not planned | 46 | 29 | 63% (40 to 82) |
-| 1,500 m and farther, not planned | 46 | 4 | 9% |
-| **The source shut down for the whale, then silent for 30 minutes or more,** not planned | 42 | 30 | **71% (50 to 86)** |
+| All eight, seven ships | 92 | 33 | 36% (22 to 44) |
+| The source was shut down for the whale, not planned | 47 | 30 | 64% (41 to 83) |
 
-**The last line is the one to read.** There the whale is near, the airguns are silent, the operator knows of it, and most reports tell the whole story. Of the twelve without a record six say that the ship was cleared exactly 30 minutes after the whale was last seen, which the rule allows when nothing was heard. Two whales were seen to leave. For four it is not clear. In five more shutdowns the source was on again sooner, none of them is joined. So of all 47 it is 64%.
-
-**The other lines do not measure what hydrophones miss.** A far whale gets one line in a list, and an empty field does not say that nobody heard it. We had forecast that fewer than half are joined. By this count that holds, and it says no more than this.
+**A missing link does not say that nobody heard the whale,** and a link does not say when it was heard. A far whale gets one line in a list, a shutdown gets a story. Of the 17 shutdowns without a link seven whales swam out of the zone in sight of the observers. In six cases the ship waited until 30 minutes had passed since the whale was last seen in the zone, and was then cleared, which the rule allows when nothing more was seen or heard. Four are not clear. The forecast, fewer than half are joined, holds by this count and says no more than that.
 
 The hydrophones were listening during all but 8 of the 14,483 hours in which observers watched with the source active, in the six reports that print it.
 
-## By ear alone, place by place
+## No click, place by place
 
-Share of all moments at which the whale has not clicked for so long:
+| Share of all moments with no click in the last | Tags | 20 min | **30 min** | 60 min |
+| --- | ---: | ---: | ---: | ---: |
+| **Gulf of Mexico** | 20 | 16% | **14% (4 to 20)** | 11% (2 to 16) |
+| Azores | 28 | 16% | 13% (9 to 19) | 8% (5 to 13) |
+| Dominica | 31 | 13% | 10% (5 to 17) | 7% (3 to 11) |
+| **These three, groups of females** | 79 | 15% | **13% (9 to 16)** | 8% (6 to 11) |
+| **Males off Norway** | 9 | 6% | **5% (0 to 13)** | 3% (0 to 10) |
 
-| | Tags | 20 min | **30 min** | 60 min | 120 min |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **Gulf of Mexico** | 20 | 16% | **14% (4 to 20)** | 11% (2 to 16) | 8% (1 to 10) |
-| Azores | 28 | 16% | 13% (9 to 19) | 8% (5 to 13) | 4% (1 to 8) |
-| Dominica | 31 | 13% | 10% (5 to 17) | 7% (3 to 11) | 3% (1 to 6) |
-| **These three, groups of females** | 79 | 15% | **13% (9 to 16)** | 8% (6 to 11) | 4% (2 to 7) |
-| **Males off Norway** | 9 | 6% | **5% (0 to 13)** | 3% (0 to 10) | 2% (0 to 8) |
-
-A few long rests make these numbers: 8 of the 20 whales in the Gulf were ever silent for half an hour. Kaikōura (6 tags), south of Georges Bank (6) and the Mediterranean (7) have too few days for a range. Half an hour of silence is rare there: 2%, 0% and 0%.
+Only 8 of the 20 tags in the Gulf hold a silence of half an hour. Kaikōura (6 tags), south of Georges Bank (6) and the Mediterranean (7) have too few days for a range. Half an hour of silence is rare there: 2%, 0% and 0%.
 
 ## Beside the rules
 
-| Rule | It asks for, among other things | We find |
+| Rule | It asks for, among other things | We find on tags |
 | --- | --- | --- |
-| [United States, Gulf of Mexico](https://www.law.cornell.edu/cfr/text/50/217.184) (b)(5)(vii): deep surveys, start at night | 30 minutes of listening without a marine mammal other than dolphins | 14% (4 to 20) of such half hours have no click of a sperm whale that is there |
-| The same, (b)(6)(viii): after a shutdown | the whale was seen to leave, or 30 minutes without a detection | 8% (3 to 11) of the silences in the Gulf last longer |
-| [United Kingdom](https://data.jncc.gov.uk/data/e2a46de5-43d4-43f0-b296-c62134397ce4/jncc-guidelines-seismicsurvey-aug2017-web.pdf#page=14): search before the start in deep water | 60 minutes | 3% (0 to 10) of such hours have no click off Norway, 8% (6 to 11) where there are females |
-| The same, after a detection | the whale is out of the zone, and 20 minutes have passed. [A draft of 2025](https://jncc.gov.uk/media/9379/draft-jncc-geophysical-guidelines-2025.pdf#page=17) asks for 30 in deep water | Of the silences of males off Norway 4% (1 to 7) last longer than 20 minutes and 3% longer than 30. Where there are females 29% (23 to 36) and 11% (9 to 14) |
+| [United States, Gulf of Mexico](https://www.law.cornell.edu/cfr/text/50/217.184) (b)(5)(vii): deep surveys, start at night where it cannot be avoided | 30 minutes of listening without a marine mammal other than dolphins | At 14% (4 to 20) of the moments no click of a sperm whale in the last 30 minutes, although it is there |
+| The same, (b)(6)(viii): after a shutdown | the animal was seen to leave the zone, or 30 minutes without a detection | 8% (3 to 11) of the silences in the Gulf last longer than 30 minutes |
+| [United Kingdom](https://data.jncc.gov.uk/data/e2a46de5-43d4-43f0-b296-c62134397ce4/jncc-guidelines-seismicsurvey-aug2017-web.pdf#page=14): search before the start where it is deeper than 200 m | 60 minutes | No click in the last 60 at 3% (0 to 10) of the moments off Norway, 8% (6 to 11) where there are females |
+| The same, after a detection in the search | the animal is out of the zone, and 20 minutes have passed since it was last noticed in it. [A draft of 2025](https://jncc.gov.uk/media/9379/draft-jncc-geophysical-guidelines-2025.pdf#page=17) asks for at least 30 in deep water, or the rest of the search if that is longer | Of the silences of males off Norway 4% (1 to 7) last longer than 20 minutes and 3% longer than 30. Where there are females 29% (23 to 36) and 11% (9 to 14) |
+
+Silences here are gaps of six minutes and more that ended with another click. That is not the same as the time since a ship last noticed a whale.
 
 **It has happened.** In an experiment in the Gulf in 2003 a whale rested silently, within a body length of the surface, through the time before the airguns, their start and the full array, 265 minutes in all ([Miller and others 2009](https://doi.org/10.1016/j.dsr.2009.02.008), Fig. 2). The rest came before the first click on its tag, so it is not even in our count.
 
-**What this is not.** It is the chance to hear no click, given that a whale is there. It is not the chance that a whale is there when nobody noticed one, no clearance of a zone, and no safe waiting time.
+**Every number here is the chance of no sign, given that a whale is there.** It is not the chance that a whale is there when nobody noticed one.
 
 ## How it was counted
 
 Click times of the 118 tags in [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) (Tiago A. Marques and the tag teams), at moments ten seconds apart, from an hour after the first click to the last. Depth from [S06](../../SOURCES.md#s06-depth-and-posture) off Dominica, second by second, and from [S148M](../../SOURCES.md#s148m-norwegian-minute-records) and [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) off Norway, once a minute. Tags of days that follow each other are drawn together, because the whales may be the same.
 
-**A dive whose clicks nobody listed would look like rest.** The authors also published how many clicks each dive has. We laid this list along the click times of all 118 tags. 30 of 968 dives have next to none. No silence with such a dive in it counts. If they did, the 13% would be 14%, and off Dominica 1.0% (0 to 3) of the half hours would have neither a click nor a minute at the top: two whales, `sw14_119b` and `sw15_078c`, dived without a listed click.
+**A dive whose clicks nobody listed would look like rest.** The authors also published how many clicks each dive has. We laid this list along the click times of all 118 tags. 30 of 968 dives have next to none. No silence with such a dive in it counts. If they did, the 13% would be 14%, and off Dominica 1.0% (0 to 3) of the half hours would have neither sign: two whales, `sw14_119b` and `sw15_078c`, dived without a listed click.
 
-A reviewing agent counted the tags again with programs of its own and got the same numbers. It also read the eight reports of the ships, and found eight pairs that our program had missed.
+A reviewing agent counted the tags again with programs of its own and got the same numbers. It also read the eight reports of the ships and found eight links that our program had missed.
 
 ## What can be wrong
 
-- **A listed click is not a heard click.** Hydrophones behind a ship hear less than the tag
-- **Few whales carry the result.** The silent half hours off Dominica come from 19 silences on 12 tags. Of the 150 moments with neither chance in 20 minutes 141 come from one day, 10 April 2015
+- **A listed click is not a heard click, a tag at the top is not a seen whale.** Hydrophones behind a ship hear less than the tag, and eyes miss blows
+- **Few whales carry the result.** Of the 150 moments with neither sign in 20 minutes off Dominica 141 come from one day, 10 April 2015
 - **It is one whale.** Others in its group may click. Off Dominica, with 20 tags, the 12% become 9% (4 to 14) if every call on the tag counts too
-- **A whale that hunts in silence** would give neither chance. If the 30 dives were such, we left them out
-- **The tags in the Gulf are from 2001 to 2003,** 20 tags on 10 stretches of days. Any one stretch left out gives 11 to 17%. Without the seven whales of the airgun experiments it is 15%, without the first hour of each tag 12%. Depth together with clicks we found for one whale only, ten hours of `sw02_254c`: in half an hour it does not click at 23% of the moments, does not come up at 28%, neither at none ([output](../../experiments/after-last-click/gulf.txt), not planned)
+- **A whale that hunts in silence** would give neither sign. If the 30 dives were such, we left them out
+- **The tags in the Gulf are from 2001 to 2003,** on 10 stretches of days. Any one stretch left out gives 11 to 17%. Without the seven whales of the airgun experiments it is 15%, without the first hour of each tag 12%. Depth together with clicks we found for one whale only, ten hours of `sw02_254c`: in half an hour no click at 23% of the moments, no minute at the top at 28%, neither at none ([output](../../experiments/after-last-click/gulf.txt), not planned)
+- **31 of the 40 tags off Norway are from experiments with sonar.** Before any sonar there is no click for half an hour at 5.6% (1 to 11) of the moments, and neither sign at 0.0%
 - **The rule speaks of the night,** we mix day and night. The clocks that are published for some tags give too few nights
 - What lies before the first and after the last listed click is lost, long rests too
 
 ## What was known
 
-Sperm whales rest near the surface and are silent then ([Miller and others 2008](https://doi.org/10.1016/j.cub.2007.11.003)). @Danikanik had shown in [T-2438](../../experiments/click-gaps/README.md) that nearly every silence of six minutes or more is a visit to the surface. From seven whales off the Azores [Fais and others 2016](https://doi.org/10.1371/journal.pone.0150660) worked out that a survey ship misses 8%, because they can be silent for all of the 43 minutes in which it could hear them. By our count the same seven are silent for 43 minutes at 9.8% of the moments. We found nobody who had counted both chances on the same whales, or set such numbers beside the rules, in a search on 28 December.
+Sperm whales rest near the surface and are silent then ([Miller and others 2008](https://doi.org/10.1016/j.cub.2007.11.003)). @Danikanik had shown in [T-2438](../../experiments/click-gaps/README.md) that nearly every silence of six minutes or more is a visit to the surface. From seven whales off the Azores [Fais and others 2016](https://doi.org/10.1371/journal.pone.0150660) worked out that a survey ship misses 8%, because they can be silent for all of the 43 minutes in which it could hear them. By our count the same seven are silent for 43 minutes at 9.8% of the moments. We found nobody who had counted both signs on the same whales, or set such numbers beside the rules, in a search on 28 December.
 
 ## What we got wrong
 
-- Our [first count](../../experiments/after-last-click/plan.md) guessed the time at the surface from the length of a silence. That holds off Dominica and fails off Norway by 30 points
-- Another forecast did not hold: that 30 minutes after the last click cover 90% of the time near the surface of undisturbed males off Norway. We cannot tell, 81% (67 to 100). Off Dominica they cover 67% (55 to 85), which matters to [warnings for ships](../../experiments/after-last-click/rules.txt)
-- Our first count of the ships found 25 joined sightings and not 33, because our program did not understand the running text. It stood on this branch [for ten minutes](https://github.com/lemonleks/whales2human/commit/590c398552)
+- Our [first count](../../experiments/after-last-click/plan.md) guessed the time at the surface from the length of a silence. That holds off Dominica and is off by some 30 points off Norway
+- One forecast is open: that 30 minutes after the last click cover 90% of the time near the surface of undisturbed males off Norway. 81% (67 to 100), we cannot tell. Off Dominica they cover 67% (55 to 85), which matters to [warnings for ships](../../experiments/after-last-click/rules.txt)
+- Our first count of the seismic ships found 25 links and not 33. [What happened](../../experiments/after-last-click/plan-ships.md#after-the-count)
 
 ## Next
 
-A heat camera beside towed hydrophones for some nights over a group of females. Such cameras have found whale blows by night, [in subtropical seas too](https://doi.org/10.1175/JTECH-D-19-0054.1), mostly of baleen whales. How many of the sperm whales that one of the two misses does the other find?
+A heat camera beside towed hydrophones for some nights over a group of females, each writing down apart what it notices. Such cameras have found whale blows by night, [in subtropical seas too](https://doi.org/10.1175/JTECH-D-19-0054.1), mostly of baleen whales. How many of the sperm whales that one of the two misses does the other find?
 
 ## Count it again
 
 ```sh
 cd experiments/after-last-click
-python3 rules.py score          # by ear alone, from rules.csv, a minute, numpy and pandas
+python3 rules.py score          # no click, place by place, from rules.csv, a minute, numpy and pandas
 python3 ships.py score          # the ships, from ships.csv
 python3 rules.py made           # made-up whales through the same counts, and cues.py made
 ```

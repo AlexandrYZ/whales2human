@@ -55,7 +55,6 @@ def show(name, k, unit):
 
 def score():
     k = pd.read_csv(HERE / "ships.csv")
-    k["silent_minutes"] = pd.to_numeric(k.silent_minutes, errors="coerce")
     new = k[~k.report.isin(SEEN)]
     print("GROUPS OF SPERM WHALES SEEN FROM SEISMIC SHIPS IN THE GULF OF MEXICO WHILE THE SOURCE WAS ACTIVE, and joined by the report with a record of the hydrophones. Ranges of 95%")
     low, high = show("the planned count: six reports not looked into before", new, "hull")
@@ -66,10 +65,9 @@ def score():
     print("NOT PLANNED")
     show("nearest to the source under 1,500 m", k[k.nearest_m < 1500], "hull")
     show("1,500 m and farther. For these the reports print the list alone, no story", k[k.nearest_m >= 1500], "hull")
-    quiet = k[(k.action == "shutdown") & (k.silent_minutes >= 30)]
-    show("the source was shut down for the whale, and then silent for 30 minutes or more", quiet, "hull")
-    print("   of these with no record of the hydrophones named:", quiet[quiet.linked != "yes"].unheard.value_counts().to_dict())
-    print(f"   shutdowns of less than 30 minutes: {((k.action == 'shutdown') & (k.silent_minutes < 30)).sum()}, joined {((k.action == 'shutdown') & (k.silent_minutes < 30) & (k.linked == 'yes')).sum()}")
+    down = k[k.action == "shutdown"]
+    show("the source was shut down for the whale", down, "hull")
+    print("   of these with no record of the hydrophones named:", down[down.linked != "yes"].unheard.value_counts().to_dict())
 
 
 def ideal(*files):
@@ -88,6 +86,7 @@ def ideal(*files):
             now = now[up & (now >= t[0] + 3600) & (now < t[-1])]
             a, ok = R.ago(now, t, holes)
             after = (t[np.searchsorted(t, now, "right")] - now) / 60
+            ok &= R.lost(now, now + 60 * np.minimum(after, 30), holes) <= R.OVER  # nor may a dive without listed clicks lie ahead
             rows.append((b[tag], ok.sum(), (after[ok] <= 30).sum(), (a[ok] < 30).sum()))
         R.line(f"{name}, {len(rows)} tags", pd.DataFrame(rows, columns=["block", "m", "next", "before"]), R.ratio("m", ["next", "before"]))
 

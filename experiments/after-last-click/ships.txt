@@ -7,6 +7,5 @@ ANSWER to the forecast that fewer than half are joined: yes
 NOT PLANNED
    nearest to the source under 1,500 m                                                    29 of  46 =  63% (40 to 82), 7 ships
    1,500 m and farther. For these the reports print the list alone, no story               4 of  46 =   9% (0 to 21), 7 ships
-   the source was shut down for the whale, and then silent for 30 minutes or more         30 of  42 =  71% (50 to 86), 7 ships
-   of these with no record of the hydrophones named: {'cleared 30 min after it was last seen': 6, 'not clear': 4, 'seen to leave': 2}
-   shutdowns of less than 30 minutes: 5, joined 0
+   the source was shut down for the whale                                                 30 of  47 =  64% (41 to 83), 7 ships
+   of these with no record of the hydrophones named: {'seen to leave the zone, no wait': 7, 'waited 30 min after it was last seen in the zone, then cleared': 6, 'not clear': 4}

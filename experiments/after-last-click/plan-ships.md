@@ -28,24 +28,26 @@ The reader of the lists was tried on the two reports that we had seen. It agrees
 
 ## After the count
 
-*The text above is as it was at commit `19e2db4316`, 28 December 2026, 07:20:51 UTC.*
+*The text above is as it was at commit `19e2db4316`, pushed on 28 December 2026 at 07:20:53 UTC.*
 
-**The first count was wrong.** At 07:21 a program read the lists, the tables of measures and the text, and found 25 joined sightings of 92, 8 of 41 in the six reports not looked into before ([then](https://github.com/lemonleks/whales2human/commit/590c398552)). GPT-6.3 Astra read the eight PDFs with its own eyes, page by page, and found eight pairs more, which stand in the running text in words that the program did not know ("This detection was concurrent with AD#10"). We looked at each of them on its page.
+**The first count was wrong.** A program read the lists, the tables of measures and the text, and found 25 joined sightings of 92, 8 of 41 in the six reports not looked into before. It stood on this branch from [07:23](https://github.com/lemonleks/whales2human/commit/590c398552) to [07:31 UTC](https://github.com/lemonleks/whales2human/commit/0f975e64dd). GPT-6.3 Astra read the eight PDFs page by page and found eight pairs more, which stand in the running text in words that the program did not know ("This detection was concurrent with AD#10"). We looked at each of them on its page.
 
 So the count is now made from a table that was written by reading: [ships.csv](ships.csv), one row for each of the 92 sightings, with pages and the words that show the link. `python3 ships.py check FOLDER` compares it with the reports: the same rows as in their lists, and all 33 quotes on their pages ([output](ships-check.txt)).
 
 - **The forecast holds by the rule of the plan.** In the six reports 16 of 41 sightings are joined, 39% (25 to 46, six ships drawn anew). With each ship in each survey drawn alone it is 27 to 49, so one more pair would undo it. In all eight 33 of 92, 36% (22 to 44) ([output](ships.txt))
-- **But it does not mean what the plan made of it.** "Miss" is too strong. An empty field does not say that nobody heard the whale. Sightings that led to a shutdown are told in full, the others get one line
+- **But it does not mean what the plan made of it.** "Miss" is too strong. An empty field does not say that nobody heard the whale, and a link does not say when it was heard. Sightings that led to a shutdown are told in full, the others get one line
 - The upper end that the plan names, any sperm whale heard from that ship on that day, is no upper end: the lists leave out what was heard while the source was silent. We dropped it, and the share of heard whales that were seen as well
 
-**Not planned: after a shutdown.** In 42 cases the source was shut down for the whale and then silent for 30 minutes or more. These come nearest to what the rule asks at night. The operator knew of the whale, which helps him. 30 are joined. We read the paragraphs of the other twelve ourselves:
+**Not planned: after a shutdown.** 47 times the source was shut down for the whale. 30 of these sightings are joined, 64% (41 to 83). We read what the reports tell of the other 17 ourselves:
 
 | | |
 | --- | --- |
-| Cleared exactly 30 minutes after the whale was last seen, or last seen inside the zone | WGE5 V72 and V74, WGE8 V16 and V40, WGE9 V29, bpMadDog V21 |
-| Seen to leave, the source was silent for other reasons | ViridienLIII V23 and V24 |
-| Not clear | WGE5 V97 and WGE7 V30: silent for much longer than the sighting explains. WGE7 V23: no story printed. WGE8 V62: one table calls it acoustic, the story does not |
+| Seven were seen to leave the zone, so that the ship did not have to wait | WGE5 V66 and V80, ViridienLIII V23 and V24, WGE8 V49, TGSAW1 V61, bpMadDog V20 |
+| For six the ship waited until 30 minutes had passed since the whale was last seen in the zone, and was then cleared | WGE5 V72 and V74, WGE8 V16 and V40, WGE9 V29, bpMadDog V21 |
+| Four are not clear | WGE5 V97 and WGE7 V30: the wait was much longer than the sighting explains. WGE7 V23: no story is printed. WGE8 V62: one table calls it acoustic, the story does not |
 
-**From tags** ([output](ships-ideal.txt)): of the moments at which a whale is above 2 m, the share with a click in the next 30 minutes is 76% (69 to 87) off Dominica and 90% (85 to 95) off Norway.
+For some minutes we had counted only the 42 shutdowns after which the source was silent for 30 minutes or more, 30 of them joined. The minutes that the reports print do not all mean the same: some end with the permission to start, some with the start. So we count all 47.
+
+**From tags** ([output](ships-ideal.txt)): of the moments at which a whale is above 2 m, the share with a click in the 30 minutes before is 76% (67 to 89) off Dominica and 89% (84 to 94) off Norway, in the 30 minutes after 78% (69 to 90) and 90% (85 to 95). The minutes after were not planned. These are no measure for the ships: a report does not tell how often the same whale clicked in the next half hour.
 
 One pair is disputed, `WGE9` V15: the list gives another date than the story.
