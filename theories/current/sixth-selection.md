@@ -1,6 +1,6 @@
 # T-3148 · Which sixth-click forecasts can we issue at click five?
 
-@ormeilu with OpenAI Codex · 28 December 2026 · exploratory audit · [plan](../../experiments/sixth-after-six/prefix-plan.md) · [coda choice guide](coda-choice-summary.md)
+@ormeilu with OpenAI Codex · 28 December 2026 · [#4375](https://github.com/DenisSergeevitch/whales2human/pull/4375) · exploratory audit · [plan](../../experiments/sixth-after-six/prefix-plan.md) · [coda choice guide](coda-choice-summary.md)
 
 **One more click by A after the decision can remove a forecast for B.** Changing B's own ending left all 189 original decisions intact. The small gain from adding A's count in [T-3148](sixth-after-six.md) holds for its retrospective calculation. In a replay using only the marks so far on one recorder, adding A increased mean squared probability error by .002517. The choice of rows and how we handle missing intervals both matter.
 
@@ -32,7 +32,20 @@ Each forecast uses the 15 nearest cases from other dates. Lower Brier loss is be
 |Keep both disputed views|35/191|.077566|.078858|.079938|−.001293|+.000183|
 |One recorder through click five|39/195|.071026|.073543|.073118|−.002517|−.000467|
 
-Putting the two views back flips the sign **only after refitting**. Each gets zero probability from both forecasts. Including just one gives −.001301 whichever view we choose (post hoc). These checks measure sensitivity to training composition. Counting both as independent evidence would be wrong.
+### One disputed event, two views
+
+Hold the original call boundaries fixed. The following comparison changes only which views of one event on 31 March enter training and scoring. Lines 2229 and 2516 are both stops. Their two previous calls are also a single event. Neither pair settles which whale called.
+
+| Views admitted | Scored rows | Gain after refitting |
+|---|---:|---:|
+|Neither (original)|189|+.000165|
+|2229 only (post hoc)|190|−.001301|
+|2516 only (post hoc)|190|−.001301|
+|Both|191|−.001293|
+
+Each added view gets zero probability from both forecasts. On the original 189, refitting with both changes eight augmented probabilities. **One view already reverses the sign.** Counting the second changes the gain by only .000008. This is a training sensitivity, as in the [separate movement audit](../failed/prefix-veto.md). The disputed attribution remains unresolved. We cannot treat both views as independent evidence.
+
+### One recorder at a time
 
 On one recorder, hide every later mark and use the latest visible A ending before B starts, even if it is only a fragment. Four more returns enter (45, 121, 123 and 3229), all continuations. Of the original 189, only 1804 changes its A indicator. Line 1802 lists six clicks but the fifth interval is zero, so the visible series stops at five. With refitting, 45 of 189 augmented probabilities change. On line 1804 the probability drops from 2/15 to 1/15. B continued, so both forecasts missed. Across 1,074 usable prefixes, changing B's suffix and inserting starts at and after decision changed zero local selections or feature vectors. This grants the supplied labels up to that point.
 
@@ -54,7 +67,7 @@ All seven dates are reused, including overlaps with S01 and S06. Repeated wearer
 
 ## Reproduce
 
-Codex designed the audit and wrote both implementations. Initial plan `e252543dab`, [follow-up](../../experiments/sixth-after-six/prefix-plan.md#2026-12-28--after-primary-scoring-before-the-a-challenge) `723206469c`. Use the linked [S19A CSV](../../SOURCES.md#s19a-retagged-deployment) from Assayag, Gero, Paradise and Diamant (2026), field recordings by the Dominica Sperm Whale Project. Keep it outside the checkout. The reader verifies SHA-256. Separate dataset terms unclear, no rows redistributed. Python 3.12, NumPy 2.3.5 and SciPy 1.17.0. Set CSV to that file and OUT to an existing scratch directory.
+Codex designed the audit and wrote both implementations. The initial plan `e252543dab` preceded scoring. The primary replay, [follow-up](../../experiments/sixth-after-six/prefix-plan.md#2026-12-28--after-primary-scoring-before-the-a-challenge) `723206469c` and independent checks all preceded the draft. Use the linked [S19A CSV](../../SOURCES.md#s19a-retagged-deployment) from Assayag, Gero, Paradise and Diamant (2026), field recordings by the Dominica Sperm Whale Project. Keep it outside the checkout. The reader verifies SHA-256. Separate dataset terms unclear, no rows redistributed. Python 3.12, NumPy 2.3.5 and SciPy 1.17.0. Set CSV to that file and OUT to an existing scratch directory.
 
 ```sh
 python3 -I experiments/sixth-after-six/run.py "$CSV" --rows > "$OUT/parent"
