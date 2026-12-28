@@ -132,11 +132,13 @@ arrivals.
 
 **During a shared sonar pass**, the [movement forecast](../failed/pass-levels.md) still worsened after two missing buzz cues and the affected histories were restored. Only 14 of 42 unmarked minutes with a higher running level on the caller’s tag necessarily had a higher peak than all overlapping minutes on the other tag.
 
+In the [first-start check](../failed/buzz-entry.md), 27 of 81 positive targets with no earlier mark known on B already had a start in the hidden minute. Counting those as early starts, the shared update lost to B alone. Test the direct adjustment on new pairs with both descent times and a record of the intervening minute.
+
 **Was the plan there first?** *Added 25 December 2026 in [#2810](https://github.com/DenisSergeevitch/whales2human/pull/2810):* git shows it before the first outcome file on 281 of the 303 pages, open and retired alike. Half of these plans are less than 8 minutes older, so this shows order and not that nobody had looked. Three pages say themselves that the public plan came after the score ([T-2810](../../experiments/plan-order/README.md)).
 
 ## Traps, each met on several pages
 
-- **A missing coda mark can leave movement fully observed.** In [T-3737](../failed/listing-motion.md) all 83 unmatched marks had pressure through 330 s. No sustained dive began in 120 s after these or the 225 matched marks. The two tables cannot count calls missing from both.
+- **A missing coda mark can leave movement fully observed.** In [T-3737](../failed/listing-motion.md) all 83 unmatched marks had pressure through 330 s. No sustained dive began in 120 s after these or the 225 matched marks. The two tables cannot count calls missing from both. On a [different pair](missing-copy-clock.md), all 41 missing copies had pressure and 25 had a click listed in the copy window throughout the clock sensitivity check. Even these clicks leave continuous audio coverage unknown.
 
 - **It moved before the sound.** Look at the same time before the cue.
   Check descents too when scoring both directions. In [T-3357](gaps-before-climb.md#why-one-descent-mattered) (26 December), the strongest apparent success of a gap warning was a descent already under way. The whale went deeper in all 38 ten-second steps spanning the earlier comparison, the cue and the forecast.
@@ -149,6 +151,7 @@ arrivals.
 - **A missing beat can precede the warning.** In [Blake case 7](../../experiments/ble-pause-clock/README.md), restoring one peak 6.5 ms before the cue reset the clock used to predict a pause.
 - **A fade was no reliable warning.** In [six Blake file pairs](../failed/ble-beat-loss.md), the last level predicted 24 of 37 one-sided misses. A trend and its reverse each predicted 25. In one example a weak pulse filled the gap at one recorder while the other kept all three beats.
 - **Strangers pass as partners** when their first hunts begin together, in 52% of made-up studies by one usual way of counting chance ([T-1930](strangers.md)).
+- **The receiver hears a different interval.** In [T-4400](before-reply.md) even a 220 ms gap was too short for a reply if at least one earlier direct and reflected pair belonged to B. A different assignment allowed a reply. At 20 m/s a path exists for [all 720 orders of the six interior pairs](before-reply.md#can-one-path-fit-all-the-earlier-pairs) in this example. Check the individual pulse and the path before interpreting a later peak.
 - **Clocks and lists.** Seconds of clock error turn signs. One click may be listed for both whales. A call that is not listed is not silence. Even the published role and link decisions can use later marks. In the [T-2913 deadline audit](../failed/paired-spacing-prefix.md), five of 600 decisions changed when only completed marks were available at issue. In a [two-tag check](../failed/click-source-clocks.md), allowing just ±5 ms left the earlier side open on all 116 singly credited codas from 31 March and 1 April 2015.
 - **A finished track can use later clicks.** In [T-3700](../../experiments/track-at-issue/README.md), deleting later minutes preserved all 41 choices. Only 18 could be reconstructed from the rounded detections. Cutting those detections at forecast time kept all nine continuing pairs and lost all nine new pairs.
 - **One date carries the result.** Leave out the largest date and the strongest whale together.
