@@ -2,7 +2,7 @@
 
 **Eleven of the 25 turns counted before the call in [T-2642](../../theories/current/largest-hidden-effect.md) use a body direction measured after the call ended.** A movement beginning two seconds into the post-call window can fall entirely on the “before” side of the count. The reported 16 versus 25 is correct for the start times of the ten-second comparisons. It cannot exclude a doubling of prompt physical turn onsets in general.
 
-This is the exploratory 30 s comparison of 57 first non-wearer codas, on 15 tags and 11 dates in Dominica. A first call follows at least 120 seconds without a listed coda on either side, or is first on its tag. Neither actual silence nor sound reception is established. We did not change the planned day or spell results, or check effort or dive starts.
+This is the exploratory 30 s comparison of 57 first non-wearer codas, on 15 tags and 11 dates in Dominica. A first call follows at least 120 seconds without a listed coda on either side, or is first on its tag. Neither actual silence nor sound reception is established. The same timing issue affects [effort](#swimming-harder). The planned day and spell results are unchanged. This audit does not address dive starts.
 
 ## Which side uses the motion?
 
@@ -29,18 +29,34 @@ In each panel a physical turn occurs before with probability 1/4, after with pro
 
 This [counterexample](plant.txt) passes the planned test for false exclusion, over 10% for prompt marks and at most 10% for physical starts. Even direct observation of onsets missed the 80% power requirement for detecting an increase. The synthetic trace isolates timing. It cannot tell how often these listeners moved, whether the coda caused a turn, or how a different shape of movement would score. A direct observation of movement onset, timed independently of the coda, would address the measurement issue.
 
+## Swimming harder
+
+**Seven of the 16 effort marks counted before the coda use accelerometer readings from after it ends.** The [detector](../largest-hidden-effect/limit.py) dates an effort burst to the start of a ten-second average. Four of those 16 averages include an entire second from H onwards. The count rises to seven because each acceleration sample is compared with a centred mean reaching five seconds both ways. None of the 14 later marks used acceleration from before H in its score.
+
+| Same 57 calls, required inside each 30 s window | Possible starts per side | After | Before | Ratio and date interval | Omit one date, point range |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Start of the average only | 30 | 14 | 16 | 0.879 [0.554, 1.393] | 0.806–1.000 |
+| All ten effort seconds | 21 | 7 | 11 | 0.652 [0.224, 1.899] | 0.524–0.867 |
+| Also all acceleration samples for the centred means | 11 | 5 | 5 | 1.000 [0.266, 3.757] | 0.636–1.286 |
+
+Keeping the ten seconds still gives an upper limit below two. Keeping all the sensor inputs to the score leaves too few marks to exclude a doubling. The threshold and preceding eligibility check still depend on other times. These [counts](effort.txt) leave the actual movement onsets unknown.
+
+In an artificial trace the acceleration on one axis alternates between +0.10 and −0.10 g for three seconds from H+2. For each of the four observed coda widths the detector first marked **H−7**, before the coda. With no burst it found nothing nearby. This example shows how a late physical onset can get an early label. It gives no frequency for such errors in these recordings.
+
 ## Replay
 
-Local work by Codex for @rocketmandrey. [Plan](plan.md) at `36fa34e19` before calculations, after seeing the counts of @NikitaZhidkov. [Listener guide](../../theories/current/listener-summary.md). [#3087](../departure-own-history/), [#3703](../surface-order/) and open [#4266](https://github.com/DenisSergeevitch/whales2human/pull/4266) concern departures. No new encounters. Reuse [S19A](../../SOURCES.md#s19a-retagged-deployment) by Assayag, Gero, Paradise and Diamant and [S06](../../SOURCES.md#s06-depth-and-posture) v2 by Jacobs and colleagues, DSWP. No new sound. The tag labels are retrospective. Compass and end corrections follow [the shared loader](../../tools/s06.md). Known posture and clock uncertainties remain. The timing example works even if those are absent.
+Local work by Codex for @rocketmandrey. [Plan](plan.md) at `36fa34e19` before calculations, after seeing the counts of @NikitaZhidkov. [Effort extension](plan.md#effort-extension-before-the-recount) at `22e718aeb` after the turn result and before the effort calculation. [Listener guide](../../theories/current/listener-summary.md). [#3087](../departure-own-history/), [#3703](../surface-order/) and open [#4266](https://github.com/DenisSergeevitch/whales2human/pull/4266) concern departures. No new encounters. Reuse [S19A](../../SOURCES.md#s19a-retagged-deployment) by Assayag, Gero, Paradise and Diamant and [S06](../../SOURCES.md#s06-depth-and-posture) v2 by Jacobs and colleagues, DSWP. No new sound. The tag labels are retrospective. Compass and end corrections follow [the shared loader](../../tools/s06.md). Known posture and clock uncertainties remain. The timing example works even if those are absent.
 
 Use Python 3.12 with NumPy and SciPy, the S19A CSV and a directory containing the 22 movement MAT files in [the plan](plan.md). The code verifies [source hashes](../inputs.sha256) and [the comparison code](inputs.txt).
 
 ```sh
 d=experiments/first-turn-time
-for p in first plant check
+for p in first plant check effort effort_check
 do
     python3 -IB "$d/$p.py" "$RETAG" "$S06" | diff - "$d/$p.txt"
 done
 ```
 
-Expect three empty diffs. [Independent extraction](first.py) shares the S06 repairs but uses separate time bins, vector operations and event selection. All 3,525 marks agree with the published detector. [Simulation](plant.py) uses that detector on the constructed traces. [A second check](check.py) reconstructs call widths, counts by integer timing inequalities and deletes the dates explicitly. It checks all four distributions and compares 12 intervals directly to the original routine ([output](check.txt)).
+Expect five empty diffs. [Independent extraction](first.py) shares the S06 repairs but uses separate time bins, vector operations and event selection. All 3,525 marks agree with the published detector. [Simulation](plant.py) uses that detector on the constructed traces. [A second check](check.py) reconstructs call widths, counts by integer timing inequalities and deletes the dates explicitly. It checks all four distributions and compares 12 intervals directly to the original routine ([output](check.txt)).
+
+[Effort replay](effort.py) uses direct convolutions and matches all 2,505 marked seconds from the parent detector. The first run stopped after the field counts when the synthetic check received one depth value per second instead of one per sample. Repeating the same constant depth at the sampling rate fixed the example and left all field counts unchanged. [Independent timing check](effort_check.py) starts from the parent marks, enumerates supporting sample times and verifies all 11 dates and three intervals ([output](effort_check.txt)).

@@ -80,7 +80,9 @@ By the letter of the plan a rise is shown: both lower ends are above 1. **It doe
 | Swims harder | 14 | 16 | 0.88 (0.55 to 1.39) |
 | Turns sharply | 16 | 25 | 0.65 (0.27 to 1.55) |
 
-On false times this interval holds the truth in 94 to 99% of tries. It speaks against a doubling just after the first coda, but we chose it after seeing the result.
+On false times this interval holds the truth in 94 to 99% of tries. We chose this comparison after seeing the result. It speaks against a doubling of **marks dated by the start of each measurement window**.
+
+**[Timing check](../../experiments/first-turn-time/README.md).** Eleven of 25 earlier turn marks and seven of 16 earlier effort marks use measurements from after the coda ended. With the measurements confined to their own 30 seconds, the upper limits rise to 2.13 for turns and 3.76 for effort. Fewer starts qualify. A doubling of prompt physical onsets remains possible. The planned comparisons above are unchanged.
 
 ## "Goes down": why the low number is not a reaction either
 
