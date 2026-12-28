@@ -64360,4 +64360,4 @@ python3 -I experiments/s19a-ipi-vs-coda-duration/score.py --data-dir "$D" --json
 python3 -I experiments/s19a-ipi-vs-coda-duration/check.py --data-dir "$D" --score-json "$D/t4197.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0637`, `p = 0.2646`), and `CHECK_PASS max_diff=2.776e-17`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0267`, `p = 0.6896`), and `CHECK_PASS max_diff=2.776e-17`.
