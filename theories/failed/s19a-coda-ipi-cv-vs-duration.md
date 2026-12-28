@@ -25,6 +25,14 @@ Within single-wearer `(date, Tag, guy_coda_type, m)` cells (`n >= 10`, `>= 3` va
 - **Strongest limitation:** `S19A` provides only `13` qualifying focal recording days from Dominica, and within-coda IPI scatter combines biological pulse variation with off-axis tag-to-head geometry and IPI-extractor noise.
 - **Next decisive test:** Measure within-coda click IPI dispersion on calibrated on-axis multi-hydrophone arrays (`>= 30` encounters).
 
+
+
+## Relation to #3546 and Exploratory No-Type Follow-Up
+
+This test is directly related to @lebedevilya's [#3546](https://github.com/DenisSergeevitch/whales2human/pull/3546) (test 2a), which asked whether slower wearer codas have more scattered inter-pulse intervals; its pooled CV test was inconclusive, whereas its date-level analysis gave `+0.159` (`p = 0.007`). Our frozen primary test differs in grouping, eligibility, and weighting: it stratifies cells by `(date, tag, guy_coda_type, m = nClicks - 1)`, requires `>= 10` codas per cell, averages cell correlations within tag and then equally across days (`13` days, `19` tags, `1,032` codas, `P1 = +0.0708`, `p = 0.26294`).
+
+**Exploratory follow-up (removing `guy_coda_type` from cell grouping, keeping all other filters, `>= 10`-call minimum per `(date, tag, m)` cell, and tag-then-day averaging):** `13` days, `19` tags, `1,103` codas, mean Spearman `rho = +0.1151`, exact day sign-flip `p = 0.04346` (`11/13` positive days). Dropping the coda-type stratification recovers `71` additional codas in smaller type cells and shifts the estimate modestly upward, though it remains exploratory and above the frozen `0.01` threshold.
+
 ## Reproduction
 
 ```bash
