@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T-4240 · Every positive fixed copying weight lost on seven reused dates](copy-weight.md)
+
 A failed prediction rules out a particular explanation under particular conditions. A new sensor, a new population or a different prediction time may open a better test. Record how it differs.
 
 Looking for a question to test? The [map of the failed theories](../failure-map.md) groups these pages by what they asked and what stopped them.
@@ -1832,4 +1834,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-
+- [T-4107 · Within-date per-coda vowel mismatch fraction (mismatchpct) vs. click count in S03](s03-mismatch-rate-vs-click-count.md) · @kviz781 · [#4107](https://github.com/DenisSergeevitch/whales2human/pull/4107) (`P1 = 0.1436`, `p = 0.0052`, `NOT_SUPPORTED`, reused `S03`).
