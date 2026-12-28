@@ -30,6 +30,7 @@
 | | come nearer? | Not shown, one day. Closing in faster by more than about 0.09 m/s is excluded | [T-1710](../failed/come-closer.md) |
 | | turn toward the buzz site after its own chase? | Open. In 21 forecasts the previous ordinary train always lay on the same side. Only 13 next heading steps could be scored. | [T-3748](chase-side.md) |
 | **clicks on the hunt** | follow its pace? | Not shown. At most about 5% of the change | [T-1171](side-by-side.md) |
+| | click at a pace like the tracks heard before it began? | In the Gulf, the gain from earlier tracks depends on which ones could be the same animal again. After gaps of at least 30 minutes just four targets qualified. | [T-2560 return audit](../../experiments/gulf-returns/README.md) |
 | | change its next interval with the other train’s beat? | Open. Adding phase raised forecast error from 35.77 to 36.03 ms on 1,528 Atlantic marks. The test missed its sensitivity requirement. | [Hawaii](past-phase.md), [Atlantic](frozen-directions.md) |
 | | change its pace by more, in either direction, next minute? | None of three cues cut squared error by 5% across two Atlantic sites. Later cues did better in two of three comparisons on 497 cases. | [T-3091](../failed/pace-change-warning.md) |
 | | end its own hunt within ten minutes when the other speeds up? | The speedup saved 0.84% of the error against a 3% target at 708 forecast moments. The target tag's own history beat both models that used the two tags' histories. Only listed clicks were tested. | [T-3348](../failed/paired-hunt-pace.md) |

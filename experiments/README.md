@@ -44998,6 +44998,8 @@ python3 figure.py
 
 ## The pace of the hour
 
+[Could an earlier hunter be the target again?](gulf-returns/README.md) · [Plan](gulf-returns/plan.md) · [Run totals](gulf-returns/results.txt). From the repository root with Python 3.12 and NumPy 2.5.5, run `python3 -I experiments/gulf-returns/audit.py`, `python3 -I experiments/gulf-returns/check.py` and `python3 -I experiments/gulf-returns/test_graph.py`. Expect 257 forecasts on 64 tracks, only nine on four tracks after a gap of at least half an hour. Four possible returns turn +1.42% saved into −4.28%.
+
 [Page](../discoveries/pace-of-the-hour.md). Plans: [first](gulf-pace/plan.md), [second](gulf-pace/plan-more.md), [time of day](gulf-pace/plan-day.md), [ships and air guns](gulf-pace/plan-sound.md). Without the audio, two minutes with Python 3.11, numpy, numba and matplotlib:
 
 ```sh
