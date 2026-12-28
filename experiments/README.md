@@ -62471,6 +62471,10 @@ python3 -I experiments/swss-ship-positions/ship.py "$D"
 
 It prints `output.txt` exactly, in a few seconds. Expect `all   2734           2734   2621 (95.9%)        34           74         18.0`. `DIFFERS` means that GBIF has changed a table.
 
+## T-3983 BRAHSS airgun onset and observation age
+
+[Audit and replay](recheck-brahss-tracking-age/README.md) · [plan](recheck-brahss-tracking-age/plan.md) · [scorer](recheck-brahss-tracking-age/score.py) · [checker](recheck-brahss-tracking-age/check.py). Run the two Python commands in the audit with the pinned S2746D CSV. No candidate has certified watch coverage.
+
 ## T-2746 Leaps that follow leaps
 
 [Result](../theories/failed/leap-follow.md) · [plan](leap-follow/plan.md) · [program](leap-follow/leaps.py), [output](leap-follow/output.txt), [made-up worlds](leap-follow/trial.txt), [the same for close groups](leap-follow/near_trial.txt) · [after the score](leap-follow/after.py), [output](leap-follow/after.txt) · [second count](leap-follow/check.py), [output](leap-follow/check.txt) · [reviewer's program](leap-follow/review_check.py), [output](leap-follow/review_check.txt) · [after the review](leap-follow/corrections.py), [counts](leap-follow/corrections.txt), [made-up worlds](leap-follow/corrections_trial.txt). Python with NumPy. `check.py` and `review_check.py` need none.
