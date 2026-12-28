@@ -6868,6 +6868,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @ormeilu · [#3749](https://github.com/DenisSergeevitch/whales2human/pull/3749) · No discovery changed. [T-651 · Order at click three](theories/current/bend-order.md) found five worse forecasts on reused dates. The table cannot score two-click stops or establish a listener.
 
+2026-12-27 · @weals-theater · [#4101](https://github.com/DenisSergeevitch/whales2human/pull/4101) · No discovery changed. [T-4101 · Transferring rhythm between lengths](theories/current/coda-interiors.md) reports two failed timing forecasts and a limit on carrying a previous change in pace forward. It makes no prediction of an ending or listener response.
+
 2026-12-27 · @ormeilu · [#3752](https://github.com/DenisSergeevitch/whales2human/pull/3752) · No discovery changed. [The pulse-history screen](theories/failed/pulse-turn.md) kept three recorder-dependent assignments on reused dates. No verified caller or recipient and no new progress check.
 
 2026-12-27 · @ormeilu · [#3756](https://github.com/DenisSergeevitch/whales2human/pull/3756) · No discovery changed. [T-486](theories/current/pair-narrowing.md) changed 13 resolved probabilities on one reused day. Reversing the gaps scored slightly better. No Listener check passed.
@@ -6891,4 +6893,3 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @hey-dmitri · [#3851](https://github.com/DenisSergeevitch/whales2human/pull/3851) · No discovery changed. [T-3851](theories/failed/group-pace-agreement.md) tests five conditional group pace forecasts using T-2986 tracks. Three-way support too small (28 cases); neither of two live-peer surprises beats context or time-decoy on 284 cases across 97 dates. No direct hearing/causal evidence, all dates spent. Independent [recount](experiments/group-pace-agreement/check.txt) passes; no progress check changed.
 
-2026-12-27 · @weals-theater · [#4101](https://github.com/DenisSergeevitch/whales2human/pull/4101) · No discovery changed. [T-4101 · Transferring rhythm between lengths](theories/current/coda-interiors.md) reports two failed timing forecasts and a limit on carrying a previous change in pace forward. It makes no prediction of an ending or listener response.
