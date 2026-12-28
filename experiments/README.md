@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-4533 · Cross-tag held-gap timing correction](dual-view-timing/README.md) · [#4533](https://github.com/DenisSergeevitch/whales2human/pull/4533) · [Frozen plan](dual-view-timing/plan.md) · [Results](dual-view-timing/result.json) · [Independent replay](dual-view-timing/check.py). NOT_SUPPORTED: 365 full pairs, four dates; uncorrected 0.25468 ms vs additive 0.34012 and scale 0.35824 ms (−33.55%, −40.66%). Adjacent 0.24463 ms uncertain; selection stress 126,000 synthetic draws shows matching itself may create negative adjacent discrepancy.
+
 [T-4022 · Short-to-long coda fragments](short-long-motifs/README.md) · [#4022](https://github.com/DenisSergeevitch/whales2human/pull/4022) · [Frozen plan](short-long-motifs/plan.md) · [Results](short-long-motifs/result.json) · [Independent replay](short-long-motifs/check.py). 779 unseen-position predictions, ordered 1.65711 bits/gap vs 1.31702 even pace; failed joint gate. 4,674 independent model predictions verified.
 
 [T-3922 · A Gulf tag recorded a played coda](../theories/current/gulf-playback.md) · [Plan](gulf-playback/plan.md) · [Replay](gulf-playback/README.md). Includes two tests of crossing-time feasibility, source pages and synthetic boundaries.

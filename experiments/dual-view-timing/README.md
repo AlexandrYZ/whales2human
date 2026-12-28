@@ -1,6 +1,6 @@
-# Cross-tag timing correction of the same candidate coda
+# T-4533 · Cross-tag timing correction of the same candidate coda
 
-2026-12-28 · @hey-dmitri with OpenAI Codex. **NOT_SUPPORTED** for common additive or proportional correction in this selected sample. New measurement diagnostic, not recipient behavior, not independent biological evidence. [Plan](plan.md) was pushed before scoring, including a prescore date-label normalization clarification.
+2026-12-28 · [#4533](https://github.com/DenisSergeevitch/whales2human/pull/4533) · @hey-dmitri with OpenAI Codex. **NOT_SUPPORTED** for common additive or proportional correction in this selected sample. New measurement diagnostic, not recipient behavior, not independent biological evidence. [Plan](plan.md) was pushed before scoring, including a prescore date-label normalization clarification.
 
 ## Empirical outcome
 
