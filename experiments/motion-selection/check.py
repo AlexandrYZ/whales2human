@@ -83,7 +83,7 @@ for i, j, part in edges:
         partners[i] = j
 
 passes = {i for i, j in partners.items() if agrees(i, j)}
-losses = partners.keys() - passes
+rejections = partners.keys() - passes
 overlap = {
     i
     for i in partners
@@ -91,10 +91,10 @@ overlap = {
         i != k and tag[i] == tag[k] and max(time[i], time[k]) <= min(end[i], end[k]) for k in raw
     )
 }
-print("kept, lost", len(passes), len(losses))
-print("B fewer, equal, more", Counter(len(gaps[partners[i]]) - len(gaps[i]) for i in losses))
+print("kept, rejected", len(passes), len(rejections))
+print("B fewer, equal, more", Counter(len(gaps[partners[i]]) - len(gaps[i]) for i in rejections))
 comp = defaultdict(list)
-for i in sorted(losses):
+for i in sorted(rejections):
     b = partners[i]
     for k in sorted(passes):
         d = partners[k]

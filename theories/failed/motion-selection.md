@@ -11,7 +11,8 @@ rejection in **43.0%** of comparisons after weighting. We required
 the second tag's movement from a neighboring call.
 
 This tests which recordings survive matching. Both tags already have
-a mark. The summaries cannot tell how often a microphone or an annotator
+a mark. A rejection means a mismatch between listings.
+The summaries cannot tell how often a microphone or an annotator
 missed a whole coda. They contain no measurement of water noise.
 
 [Plan](../../experiments/motion-selection/plan.md) · [Every rejection and comparison](../../experiments/motion-selection/result.txt)
@@ -40,7 +41,7 @@ start. That measure can change with earlier calls or waves and can
 stay small during a fast glide. We cannot translate it into sound level
 or swimming speed.
 
-## Where the losses occurred
+## Which pairs the rule rejected
 
 The rule keeps equal click counts with every gap agreeing within 2 ms.
 Of the 45 rejections, **41 had equal counts**. Three had more marks on
@@ -60,7 +61,7 @@ with every accepted call 7–120 seconds away on A in the same direction,
 with the same number of A clicks, the same overlap status on A, B depths
 within 10 m of each other and the same sign of B's preceding
 vertical speed (down vs other). Ties count half. The 52 comparisons use
-25 distinct controls. On 31 March, B was more active for lines 2166/2451
+25 distinct controls. On 31 March, B had greater prior variation for lines 2166/2451
 than for all seven controls. Moving B's activity by one call gave the
 same seven wins.
 
@@ -91,7 +92,7 @@ Of 462 T-3074 S01 links, 21 lay outside the four pairs, five involved
 multiple mappings, 223 lacked a unique direction by role, one failed
 the gap screen, four had competing credits, three failed coverage and
 13 were too shallow. That leaves 997 A and 999 B click marks in the
-192 pairs. No evidence of silence was used. Twenty-six losses lacked
+192 pairs. No evidence of silence was used. Twenty-six rejections lacked
 a matched control. Identity, paths, echoes, clipping, horizontal
 separation and true attachment remain uncertain. The reference links
 themselves require agreement on several clicks. The hardest examples
@@ -112,6 +113,10 @@ before each expected arrival, check detection with identical pulses
 added to those backgrounds offline and verify misses independently.
 This would separate noise-related loss from rejection of an existing
 mark. There is no evidence here of a listener's response.
+
+The first local commit froze the plan. Both calculations and the extra
+assignment check preceded the public draft. The plan was not publicly
+registered before scoring.
 
 ## Replay
 

@@ -232,7 +232,7 @@ def score(label, links, ledger=False):
                 dates[r.a.tag[2:5]].append(result)
             if ledger:
                 print(
-                    f"loss {r.a.line}/{r.b.line}",
+                    f"reject {r.a.line}/{r.b.line}",
                     summary(votes),
                     "controls",
                     ",".join(str(q.a.line) for q in controls) or "-",
@@ -241,7 +241,7 @@ def score(label, links, ledger=False):
         subset = [r for r in links if r.a.tag[2:5] == day]
         print(
             date,
-            "pass/loss/supported",
+            "pass/reject/supported",
             sum(r.passed for r in subset),
             sum(not r.passed for r in subset),
             len(dates[day]),
