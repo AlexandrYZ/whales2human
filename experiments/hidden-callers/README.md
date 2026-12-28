@@ -23,7 +23,9 @@ leaves 2,888 in 221 blocks. Apply the
 screens for unreliable intervals, competing clicks, repeated patterns,
 conflicting labels, split calls and broken clocks. The union removes
 495, leaving 2,393. Following [@egbred's #4389](https://github.com/DenisSergeevitch/whales2human/pull/4389)
-remove 25 late assignments possibly made after tag loss. Split at
+remove 25 late assignments possibly made after tag loss.
+[The updated check below](#ending-the-whole-affected-recording)
+also removes the other role after the cutoff. Split at
 each exclusion. No retained pieces have intersecting spans in the same
 recording on the same tag. Omitted calls can still matter.
 
@@ -74,6 +76,23 @@ contributes +100.39 of the original binary +193.37. The
 [rank breakdown](results.txt) shows one optimal allocation and all
 single-date omissions. These are sensitivities to reused groups.
 No sampling interval or independent replication is implied.
+
+### Ending the whole affected recording
+
+[@egbred withdrew the advice to retain the other role](https://github.com/DenisSergeevitch/whales2human/pull/4389#issuecomment-8140812254).
+In a [follow-up fixed locally](cut-plan.md) after the initial results,
+end the affected recording before 30,625 s. One of the 34 late zeros
+already failed a screen. Excluding the other 33 leaves 2,335 starts
+in 329 pieces. The binary comparison stays 935 against 741.63.
+Of 1,443 zeros at least 109 fall outside the leading other voice.
+Erasure takes 280, with **1,057 or 1,414** changes against the same
+1,057.21. With occupancy also enforced in the shuffle, the threshold
+is 117. Without the largest date the minimum is 46 and the thresholds
+are 130 and 48. Both scales still allow opposite signs with fixed
+speaker totals. Feasible positive second-view constraints remain
+limited to two dates. [Component checks and paired assignments](cut.txt)
+use `python3 -IB experiments/hidden-callers/cut.py "$source"` and
+the original inputs. This cutoff does not establish a detachment time.
 
 ### Which assumptions matter?
 
