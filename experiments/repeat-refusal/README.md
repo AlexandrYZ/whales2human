@@ -1,10 +1,10 @@
 # Refusing unfamiliar calls left no comparison in the planned repeat test
 
-@ormeilu with Codex · 28 December 2026 · exploratory audit of [T-3578](../type-refusal/README.md) and [T-712](../../theories/current/copy-verdict.md) · [Plan](plan.md) · [Code](score.py) · [Counts and errors](result.txt)
+@ormeilu with Codex · [#4331](https://github.com/DenisSergeevitch/whales2human/pull/4331) · 28 December 2026 · exploratory audit of [T-3578](../type-refusal/README.md) and [T-712](../../theories/current/copy-verdict.md) · [Plan](plan.md) · [Code](score.py) · [Counts and errors](result.txt)
 
 B calls, A calls, then B returns. We ask how often the last call has the same rhythm label as B's first. In the [Dominica annotations](../../SOURCES.md#s19a-retagged-deployment), all three calls had five clicks in 145 qualifying triples. The two B labels matched in 139. What would we have counted with an incomplete dictionary of rhythms?
 
-**The planned comparison was inconclusive.** Removing one name at a time made 173 comparisons contain an unfamiliar call. Forcing a name gave 156 repeats against 160 in the annotations. Refusal left **zero of 173** comparisons. There is no repeat fraction or random-thinning comparison on those survivors.
+**The planned comparison was inconclusive.** Removing one name at a time gave 173 comparisons containing an unfamiliar call. A triple enters once for each distinct name it contains. Forcing a name gave 156 repeats against 160 in the annotations. Refusal left **zero of 173** comparisons. There is no repeat fraction or random-thinning comparison on those survivors.
 
 ## What went wrong with forced naming?
 
@@ -40,9 +40,9 @@ B's prior label is a strong rival to A. In the 504 retained comparisons, the ret
 
 We used one recorder per date and kept each calendar year together. Of 3,933 marks, 1,037 belonged to other views, 763 had other counts, two failed gap checks, 25 were outside estimated attachment and 47 had disputed credits. Of 2,547 consecutive triples, 16 had onset ties, 1,504 failed local alternation, seven failed timing, 459 contained unusable calls and 416 overlapped. The 145 qualifying triples used 293 rows on ten dates. We never infer silence or score whether a return occurred.
 
-The two other years calibrated nearest-example distance by predicting across years in both directions. The 80th percentile of familiar distances set the threshold before refitting on both. Across five deletions, 0/2,059 omitted and 7,692/8,236 familiar row assignments were accepted. Familiar coverage is an outcome. Masking the evaluation year's G labels and rebuilding the distance lists left all 18 fits' thresholds, assignments and acceptances unchanged to displayed precision. Exact rules, dates and checksums are in the [plan](plan.md) and [script](score.py). In the output, B, A and Z denote prior, middle and return positions. Random counts are expectations.
+For each held year, the two other years calibrated nearest-example distance by predicting across years in both directions. The 80th percentile of familiar distances set the threshold before refitting on both. Across five deletions, 0/2,059 omitted and 7,692/8,236 familiar row assignments were accepted. Familiar coverage is an outcome. Masking the evaluation year's G labels and rebuilding the distance lists left all 18 fits' thresholds, assignments and acceptances unchanged to displayed precision. Exact rules, dates and checksums are in the [plan](plan.md) and [script](score.py). In the output, B, A and Z denote prior, middle and return positions. Random counts are expectations.
 
-These calls reuse [DSWP encounters](../../SOURCES.md#which-recordings-overlap). The supplied G labels and nearest examples may encode the same interval distinctions. The two role labels are retrospective marks on one receiver. Overlap, missed clicks, local numbering, travel time and disputed sources prevent conclusions about hearing or copying. The [choice guide](../../theories/current/coda-choice-summary.md) explains why prior behavior matters. A useful next test would have independent readers label isolated calls on new, localized encounters and retain the reference labels of refused calls. Report how many switches and repeats survive separately.
+These calls reuse [DSWP encounters](../../SOURCES.md#which-recordings-overlap). The supplied G (guy_coda_type) labels and nearest examples may encode the same interval distinctions. The two role labels are retrospective marks on one receiver. Overlap, missed clicks, local numbering, travel time and disputed sources prevent conclusions about hearing or copying. The [choice guide](../../theories/current/coda-choice-summary.md) explains why prior behavior matters. A useful next test would have independent readers label isolated calls on new, localized encounters and retain the reference labels of refused calls. Report how many switches and repeats survive separately.
 
 ## Replay
 
@@ -60,3 +60,4 @@ Codex wrote the code and separately rebuilt the triples from source, sorting all
 
 - [S19A](../../SOURCES.md#s19a-retagged-deployment) · Dominica Sperm Whale Project field recordings, retagged table from Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant ([2026](https://doi.org/10.1080/09524622.2026.2684665)), revision aab40e2. Separate dataset terms unclear, link only. [T-3074](../../tools/coda-pairs.md) by @lemonleks supplied duplicate links.
 - [S06](../../SOURCES.md#s06-depth-and-posture) · Jacobs, Gero, Malinka, Tønnesen, Beedholm, DeRuiter and Madsen, [v2, CC BY 4.0](https://doi.org/10.17632/msvscjgtfp.2). Only [T-1632's attachment bounds](../behaviour-labels/README.md) used.
+- [S01](../../SOURCES.md#s01-dominica-dialogues) · Sharma et al. (2024), Project CETI and DSWP. Checked headers and the click counts of the [two known incomplete dialogue rows](../../theories/current/ending-sound.md) at revision 7228c8e. Neither enters this five-click analysis.
