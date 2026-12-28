@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-In one-view-per-date `S19A` non-overlapping turns (`0 < t_B_start - t_A_end <= 5.0 s`, same `REC` & `Bout`, `Whale_A != Whale_B`), does `ln(median_gap_same_type / median_gap_diff_type)` (comparing `guy_coda_type_B == guy_coda_type_A` vs. different) differ systematically from zero across recording dates? Across `14` qualifying dates (`1093` turns), `P1` is **`-0.0757`** (`4/14` positive dates, `p = 0.3663`, 95% CI `[-0.2252, 0.0733]`). Guards: `G1` `-0.2137` (`U=9`, `p=0.5557`), `G2` `-0.0866` (`U=14`, `p=0.2779`), `G3` `0.0512` (`U=9`, `p=0.6868`), `G4` `-0.0513` (`U=13`, `p=0.5404`). Outcome: **`NOT_SUPPORTED`**.
+In one-view-per-date `S19A` non-overlapping turns (`0 < t_B_start - t_A_end <= 5.0 s`, same `REC` & `Bout`, `Whale_A != Whale_B`), does `ln(median_gap_same_type / median_gap_diff_type)` (comparing `guy_coda_type_B == guy_coda_type_A` vs. different) differ systematically from zero across recording dates? Across `11` qualifying calendar dates (`1007` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`-0.0447`** (`3/11` positive, `p = 0.5913`, 95% CI `[-0.1984, 0.1138]`). Guards: `G1` `-0.0939` (`U=7`, `p=0.8133`), `G2` `-0.0802` (`U=11`, `p=0.4187`), `G3` `-0.0292` (`U=7`, `p=0.7738`), `G4` `-0.0083` (`U=10`, `p=0.9188`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units (dates) | Turns | `mean_stat` | `p_val` | Pos dates | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (Non-overlapping turns (`0 < gap <= 5.0 s`, non-empty `guy_coda_type`, `>= 3` same & `>= 3` diff per date).) | 14 | 1093 | `-0.0757` | `0.3663` | `4/14` | `[-0.2252, 0.0733]` |
-| **`G1`** (Tighter response window `0 < gap <= 2.0 s` (`>= 3` same & `>= 3` diff per date).) | 9 | 415 | `-0.2137` | `0.5557` | `5/9` | `[-0.8833, 0.4419]` |
-| **`G2`** (Exclude recording `sw061b00` (`>= 3` same & `>= 3` diff per date).) | 14 | 778 | `-0.0866` | `0.2779` | `3/14` | `[-0.2316, 0.0609]` |
-| **`G3`** (Restricted to focal tag wearer as recipient (`Focal_B == 1`) (`>= 3` same & `>= 3` diff per date).) | 9 | 347 | `0.0512` | `0.6868` | `4/9` | `[-0.1619, 0.2750]` |
-| **`G4`** (Restricted to `nClicks_A >= 4` and `nClicks_B >= 4` (`>= 3` same & `>= 3` diff per date).) | 13 | 1037 | `-0.0513` | `0.5404` | `4/13` | `[-0.1992, 0.0993]` |
+| **`P1`** (Non-overlapping turns (`0 < gap <= 5.0 s`, non-empty `guy_coda_type`, `>= 3` same & `>= 3` diff per date).) | 11 | 1007 | `-0.0447` | `0.5913` | `3/11` | `[-0.1984, 0.1138]` |
+| **`G1`** (Tighter response window `0 < gap <= 2.0 s` (`>= 3` same & `>= 3` diff per date).) | 7 | 399 | `-0.0939` | `0.8133` | `4/7` | `[-0.7716, 0.6035]` |
+| **`G2`** (Exclude recording `sw061b00` (`>= 3` same & `>= 3` diff per date).) | 11 | 692 | `-0.0802` | `0.4187` | `3/11` | `[-0.2542, 0.0993]` |
+| **`G3`** (Restricted to focal tag wearer as recipient (`Focal_B == 1`) (`>= 3` same & `>= 3` diff per date).) | 7 | 338 | `-0.0292` | `0.7738` | `2/7` | `[-0.1962, 0.1507]` |
+| **`G4`** (Restricted to `nClicks_A >= 4` and `nClicks_B >= 4` (`>= 3` same & `>= 3` diff per date).) | 10 | 951 | `-0.0083` | `0.9188` | `3/10` | `[-0.1563, 0.1502]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Common coda types occurring in denser, faster-paced bouts regardless of active type matching.
 - **Next decisive test:** Compare same-type vs. different-type response latency within fixed bout call-rate bins on independent paired deployments.
+
+
+
+**Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
 
 ## Reproduction
 
