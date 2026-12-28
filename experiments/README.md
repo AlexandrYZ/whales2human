@@ -64360,4 +64360,4 @@ python3 -I experiments/s19a-turn-nclicks-change-from-partner/score.py --data-dir
 python3 -I experiments/s19a-turn-nclicks-change-from-partner/check.py --data-dir "$D" --score-json "$D/t4111.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3771`, `p = 0.0002`), and `CHECK_PASS max_diff=5.551e-17`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3585`, `p = 0.0008`), and `CHECK_PASS max_diff=0.000e+00`.
