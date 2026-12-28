@@ -6,6 +6,8 @@
 
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
+2026-12-28 · @weals-theater · [#4464](https://github.com/DenisSergeevitch/whales2human/pull/4464) · [T-4464](experiments/hidden-audits/README.md) · No discovery changed. Completion intervals and test power concern a specified artificial replay distribution. No new biological observations or verification of natural omissions.
+
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
 
 2026-12-27 · @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) · No discovery changed. T-3860 · [Matching intervening calls](theories/failed/common-history.md) reversed a fragile ranking.
