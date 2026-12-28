@@ -324,6 +324,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T01 · Prefix shape and surfacing](external-prefix-surfacing.md) had two dates supporting both cue classes and both outcomes. Verify arrivals and measure prior movement on additional encounters.
 
+[T-4399 · Hidden alternation](hidden-share.md) A fixed window can miss a 99% share even with every gap checked. How reliable are the recorded labels in the least informative regime?
+
 [T-3920 · First turn under drift](turn-order.md) · With exact direction at a three-second lag, slowing allowable drift from 0.20 to 0.05 degrees per second raised certified order from 14 to 496 of 512. At the higher bound 460 allowed either order. Measure independent alignment drift and source bearing on complete segments before assigning first turns. @eugeneasib · [#3920](https://github.com/DenisSergeevitch/whales2human/pull/3920) Review update. After @crimeacs’s review we fixed finite turn bounds. At B = 3° and R = 0.20°/s the four reversible counts are 512, 512, 415 and 216. A linear program verified all 69 possible non-entry cases. The headline 460 is unchanged.
 
 [T-4398 · Order, row errors and omissions together](joint-order.md) At one miss per internal gap, 28 wrong roles and 143 missed starts, at least 31 starts must move to erase the excess. Verify ordering and gap coverage together.
