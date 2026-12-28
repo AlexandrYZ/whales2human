@@ -3,7 +3,8 @@
 python3 after.py HUNTS.csv CALLS.csv S01.csv S02.csv CLALL.txt SHEET2,SHEET3 FOLDER > after.txt
 
 HUNTS.csv and CALLS.csv are the tables of the test. FOLDER holds the practice tables: practice.csv, drop.csv, drop3.csv, drop6.csv, drop-3.csv, drop-6.csv, drop-10.csv, drop-20.csv by lay.py, lined-up.csv by lined_up.py, own.csv and even.csv by own_loudness.py.
-Writes rows.csv, too: what became of every row of the test, without the times of its clicks. How many clicks a row has stands there only as few, some or many, because a long row and the 10.5 s of lay.py would tell its pace."""
+Writes rows.csv, too: what became of every row of the test, without the times of its clicks. How many clicks a row has stands there only as few, some or many, because a long row and the 10.5 s of lay.py would tell its pace.
+beside: calls beside a sure forecast of a hunting row, three at most, as question 1 takes them. beside_right: how many of these are right. With them question 1 can be counted from rows.csv."""
 import contextlib
 import csv
 import functools
@@ -85,7 +86,13 @@ def main(hunts, calls, s01, s02, clicks, sheets, folder):
     for name, key in (("tag", lambda r: r["tag"]), ("recorder", recorder)):
         most = Counter(map(key, sure(H))).most_common(1)[0]
         question(f"without the {name} with most sure forecasts ({most[0]}, {most[1]})", [r for r in H if key(r) != most[0]], both)
-    beside = [r for r, near in zip(sure(H), both[0].beside([both[0].Row(r["tag"], [], int(r["click"]) - 1, float(r["after_ms"]), float(r["pace_ms"]), r["word"], False, 0.) for r in sure(H)], both[1])) if near]
+    near_by = both[0].beside([both[0].Row(r["tag"], [], int(r["click"]) - 1, float(r["after_ms"]), float(r["pace_ms"]), r["word"], False, 0.) for r in sure(H)], both[1])
+    beside = [r for r, near in zip(sure(H), near_by) if near]
+    calls_by = {r["number"]: dict(beside=len(b[:3]), beside_right=sum(both[1][j].word == "right" for j in b[:3])) for r, b in zip(sure(H), near_by) if b}
+    once = {}
+    for r in beside:
+        once.setdefault(r["row"], []).append(((r["word"] == "right"), calls_by[r["number"]]["beside_right"] / calls_by[r["number"]]["beside"]))
+    print(f"   every row counted once, the mean of its layings: {len(once)} rows, {100 * (np.mean([np.mean([a for a, _ in v]) for v in once.values()]) - np.mean([np.mean([b for _, b in v]) for v in once.values()])):+.0f}")
     tags = sorted({r["tag"] for r in beside})
     print(f"   with any one of the {len(tags)} tags left out: " + ", ".join(f"{a} {k}" for a, k in Counter(asked([r for r in H if r["tag"] != t], both)[0] for t in tags).most_common()))
     laid = [both[0].Row(recorder(r) + r["host"].split("@")[0].rsplit("_", 2)[1], [], int(r["click"]) - 1, float(r["after_ms"]), float(r["pace_ms"]), r["word"], False, 0.) for r in sure(C)]
@@ -152,10 +159,10 @@ def main(hunts, calls, s01, s02, clicks, sheets, folder):
             trial(f"the {np.sum(after >= least)} rows that go on with gaps of {1e3 * least:.0f} ms or more get {what}", [r for r in ((b if after[int(a["row"])] >= least else a) for a, b in zip(plain, other)) if r["counted"] != "0"], both)
 
     with open(lay.HERE / "rows.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, [c for c in lay.COLUMNS if c not in HIDDEN], extrasaction="ignore", lineterminator="\n")
+        w = csv.DictWriter(f, [c for c in lay.COLUMNS if c not in HIDDEN] + ["beside", "beside_right"], extrasaction="ignore", lineterminator="\n")
         w.writeheader()
-        for path in (hunts, calls):
-            w.writerows(map(public, everything(path)))
+        w.writerows(dict(public(r), **calls_by.get(r["number"], {})) for r in everything(hunts))
+        w.writerows(map(public, everything(calls)))
 
 
 if __name__ == "__main__":

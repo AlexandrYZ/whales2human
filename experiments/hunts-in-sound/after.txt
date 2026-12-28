@@ -5,6 +5,7 @@
    rows that were not cut: 88 forecasts from 61 rows of 20 tags, 61% against 94%, -33 (-54 to -16) and -39 (-56 to -21): THE DIFFERENCE STAYS
    without the tag with most sure forecasts (sw21_211a, 47): 110 forecasts from 74 rows of 21 tags, 51% against 95%, -45 (-65 to -24) and -49 (-65 to -29): THE DIFFERENCE STAYS
    without the recorder with most sure forecasts (dep03_s1, 64): 87 forecasts from 61 rows of 19 tags, 49% against 94%, -45 (-69 to -23) and -52 (-78 to -23): THE DIFFERENCE STAYS
+   every row counted once, the mean of its layings: 75 rows, -42
    with any one of the 22 tags left out: THE DIFFERENCE STAYS 22
    beside the calls that we laid ourselves, read by the same program: 72 forecasts from 50 rows of 17 tags, 51% against 89%, -38 (-60 to -20) and -51 (-68 to -33): THE DIFFERENCE STAYS
 
