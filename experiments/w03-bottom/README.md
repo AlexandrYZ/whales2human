@@ -3,6 +3,12 @@
 [W03 result](../../discoveries/paired-starts.md#could-the-bottom-hide-click-two) ·
 [First plan](plan.md) · [Follow-ups](follow-up.md) · exploratory, one reused day
 
+The [first plan](https://github.com/ormeilu/whales2human/blob/255928817e7f104970c4d22cb295cd2a53461e38/experiments/w03-bottom/plan.md)
+predates scoring. We recorded the first brackets before coupling the
+paths, then tried the two vertical examples after seeing which paths
+the relaxed test allowed. All calculations preceded the draft
+[#4361](https://github.com/DenisSergeevitch/whales2human/pull/4361).
+
 ## Replay
 
 Save Sharma et al.'s [S01 dialogue CSV](https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv)
@@ -53,9 +59,13 @@ early enough for a 200 ms emitted gap, or A2 early enough for B1.
 From A2 to any later bottom pick the direct span is at most (73/72)²
 times the bottom span. Bound the direct time of the previous bottom
 pick this way, then add at most 73/72 times the next maximum emission
-gap. Even at A5 the resulting latest time is earlier than the earliest
-direct arrival under an ordinary or surface pick. This independently
-forces all five. At 1784/1785 the A2 margin alone forces one.
+gap. The closest comparison is A5. With A2 and A4 picked on the bottom
+path, the longest possible bottom span between them is
+668.475 − 254.4916 + 4 = 417.9834 ms. This puts direct A5 at or before
+141 + 417.9834 × (73/72)² + 200 × 73/72 < 773.453 ms. A direct or surface
+pick requires at least 805.7833 − 2 − 30.011 = 773.7723 ms even under
+the wider allowance. This independently forces all five. At 1784/1785
+the A2 margin alone forces one.
 
 For free assignment the checker excludes all 252 zero-bottom partitions
 and all 12,600 single-bottom placements (10 choices of emission × 10

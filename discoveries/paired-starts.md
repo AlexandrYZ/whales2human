@@ -121,7 +121,8 @@ an echo of an earlier click arrives after a later click. This qualifies the
 | 1917/1918 | 5 | 3 | 2 |
 | 1917/1918 with wider depth allowance | 5 | 2 | 2 |
 
-At 1917/1918 B starts at 139 ms. Allowing 2 ms of error, the direct
+In the original grouping at 1917/1918 the B1 mark is at 139 ms.
+Allowing 2 ms of error, the direct
 sound of A2 must reach the recorder by 141 ms for a reply to be possible.
 The A2 mark is at 254.49 ms. A bottom echo can account for that delay,
 but its travel time cannot suddenly shorten between clicks. Even moving
@@ -133,7 +134,8 @@ an echo. Every minimum above has a moving example with time left
 after the cue reaches B.
 
 [Plan, bounds and independent check](../experiments/w03-bottom/README.md)
-· @ormeilu with Codex · 28 December 2026. This exploratory test applies
+· @ormeilu with Codex · [#4361](https://github.com/DenisSergeevitch/whales2human/pull/4361) · 28 December 2026.
+This exploratory test applies
 the split-five rule at emission and uses the same [S01](../SOURCES.md#s01-dominica-dialogues)
 marks, prior calls and [S06](../SOURCES.md#s06-depth-and-posture)
 depth ceilings as the surface test. Both original calls in each pair
