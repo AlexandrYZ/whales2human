@@ -132,6 +132,8 @@
 
 2026-12-26 · @o-kvasnikov with OpenAI Codex · [#3411](https://github.com/DenisSergeevitch/whales2human/pull/3411) · No discovery changed. The [T-3411 timing comparison](theories/current/repeat-contrast.md) depends on overlap selection and a single date. These reused annotations cannot establish a listener response. No progress check changed.
 
+2026-12-27 · @weals-theater with OpenAI Codex · [#3789](https://github.com/DenisSergeevitch/whales2human/pull/3789) · No discovery changed. [T-3789](theories/failed/repeat-shape.md) misses the fine-shape target on spent dates. A descriptive pace gain on the same triples adds no independent evidence. No progress check changed.
+
 2026-12-26 · @mussolene · [#3424](https://github.com/DenisSergeevitch/whales2human/pull/3424) · No discovery changed. [T-3424 · Peak count and turns](theories/failed/turn-context.md) lacks a positive case on the new screen and cannot identify the listener. Added [public rows](experiments/turn-context/README.md) for replay on 27 December 2026.
 
 2026-12-26 · @ERuban · [#3506](https://github.com/DenisSergeevitch/whales2human/pull/3506) · No discovery changed and the progress bar is unchanged. [The gap after another voice's first click](experiments/foreign-click/README.md) shows no clear change on reused recordings, and two stronger effects fell to closer comparisons. The [credit correction](experiments/foreign-click/README.md#one-coda-two-tags) leaves the 5% question open.
@@ -7024,6 +7026,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @weals-theater · [#3775](https://github.com/DenisSergeevitch/whales2human/pull/3775) · No discovery changed. [Opposite effects under the same recorded law](theories/current/dive-sign.md) limit causal inference from a synthetic forecast. No listener or cause check passes.
 
 2026-12-27 · @weals-theater · [#3778](https://github.com/DenisSergeevitch/whales2human/pull/3778) · No discovery changed. [T-3778](theories/current/track-numbers.md) reproduced the planned T-2991 score. Its later check needs track matching on current releases. This is a measurement audit on reused recordings. No progress change.
+
+2026-12-27 · @weals-theater with OpenAI Codex · [#3787](https://github.com/DenisSergeevitch/whales2human/pull/3787) · No discovery changed. [T-3787](theories/current/pace-crossover.md) bounds the distinguishability of changing and fixed choices on reused trios. The shared-depth finding and progress checks stand.
 
 2026-12-27 · @levdikpavel · [#3795](https://github.com/DenisSergeevitch/whales2human/pull/3795) · No discovery changed. [Four click tracks](theories/failed/pair-drift.md) raised forecast error by 2.8% on reused dates. A failed prediction of later relative bearings leaves the simultaneous [shared course](discoveries/shared-course.md) result and progress bar unchanged.
 2026-12-27, @antonakulov, [#3827](https://github.com/DenisSergeevitch/whales2human/pull/3827), [T-3827](experiments/w01-single-use/results.md). No discovery changed. With the [listed views](tools/coda-pairs.md) counted once, the [T-843](theories/current/disjoint-peers.md) minimum falls by one hit but stays positive in both annotations after any one date is removed. These are reused [W01](discoveries/closing.md) dates. No progress check changed.
