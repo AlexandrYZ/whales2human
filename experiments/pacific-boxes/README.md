@@ -29,6 +29,10 @@ python3 power.py work/bac21 && python3 spread.py work/bac21 && python3 seams.py 
 # the test year: python3 hear.py index PLACE 2024-01-01 2025-01-01 work/t24/PLACE for the four places, then
 python3 weeks.py read work/t24 8
 bash evaluate.sh work/t24 work/result work/current BACNH CQSH CBCH KEMFH      # once, after the reading. current: files of water.py get
+# looked at after the score, from the table in the repository
+python3 after.py tracks-2024.csv.gz && python3 split.py tracks-2024.csv.gz && python3 split_atlantic.py
+python3 carried.py tracks-2024.csv.gz work/current 93              # CQSH, frame 93 degrees
+python3 sides.py work/t24/BACNH work/t24/CQSH work/t24/CBCH work/t24/KEMFH
 ```
 
 Recordings: Ocean Networks Canada Society, Barkley Canyon hydrophones deployed 2021-02-10, [doi:10.34943/fcce9ecb-e0e2-47f9-ae0b-426302b06d67](https://doi.org/10.34943/fcce9ecb-e0e2-47f9-ae0b-426302b06d67) for one of the four.
