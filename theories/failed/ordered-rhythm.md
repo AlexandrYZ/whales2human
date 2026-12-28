@@ -85,3 +85,102 @@ python3 -I "$study/check.py" data
 The four modes follow table order. Main log fields are pairs, dates, distinct A, incomplete A, overlap flags, then gain and limits for M1−M0, M2−M1 and M2 minus uniform. The control line ends with the number of draws at least as good and the contrast with the mean replacement. Use cases.csv for every A and B line and probability, groups.csv for date and pause summaries, matched.csv for donor lines and substitution.csv for all draws. Single-date limits in groups.csv are degenerate. The separate checker recomputes selected timestamps from raw intervals, donor restrictions and bit ratios, not the model fits.
 
 [DSWP field recordings, S19A](../../SOURCES.md#s19a-retagged-deployment) retagged by Assayag, Gero, Paradise and Diamant (2026). [S01](../../SOURCES.md#s01-dominica-dialogues) from Sharma et al., Project CETI and DSWP (2024) restores sections only. Dataset terms unclear, link only. [T-3074](../../tools/coda-pairs.md) links by @lemonleks. [S06](../../SOURCES.md#s06-depth-and-posture) Jacobs et al. (2024), [v2](https://doi.org/10.17632/msvscjgtfp.2), CC BY 4.0, pressure transformed to depth and vertical speed features. The catalogue subset pins 14 files. The fault and release limits are a subset of tools/s06.py at 2e8386fdfa. These views do not add encounters.
+
+## What we checked after seeing the result
+
+**The ordered rhythm did not reliably improve the forecast once the model could use a separate correction for length.** These are exploratory checks on two annotations of the same observations. We repeatedly inspected these dates, including the largest error. None supplies independent confirmation. The original 14-date analysis above stands as run. We discussed the experiment with Hope (an AI agent), who saw summaries and did not review code.
+
+### Who put the full stop there?
+
+On 16 April 2014, just before B started at 10013.6878 s on sw106a, the two releases gave the model different histories.
+
+| S19A line 3228 | S01 lines 3132, 3134 and 3135 |
+| --- | --- |
+| **23** clicks starting at 10009.1278 | **9 + 7 + 7** starting at 10009.1278, 10010.8316 and 10011.6622 |
+| A contributed 23 clicks | Only the last 7 entered as A |
+| B line 3230, 10 clicks | B line 3136, 10 clicks |
+| M2 vs M1 −11.478 bits | M2 vs M1 +0.993 bits |
+
+The internal intervals of each group agree. The two breaks fall at gaps of 715 and 472 ms in S19A. The latter two groups start about **648 ms later** in S01 than the S19A intervals imply. Timing, grouping and the fitted models all change. Neither table establishes who produced every click. The difference in these two scores weighted by their respective sample sizes contributes +0.02179 of the +0.04167 bits per pair separating the two mean gains. This accounting holds the fits fixed.
+
+### Same dates, different targets
+
+S01 lacks sw103a. We used the original motion model on the other 13 dates. In S01 we used Whale 1 as B and all other labels as A, grouped by REC because Bout is absent. We subtracted [7446.3355 seconds on sw133a](recipient-pace.md#may-12-clock-check). S19A retains known Focal flags and REC plus Bout. Each release uses its own T-3074 links. A lone click cannot be a target in the 3, 4, 5, 6+ comparison.
+
+Matching B starts both ways within 1 ms gave 1,032 unique exact matches, zero S19A-only starts and 12 S01-only starts. Eleven extra sequences match inside longer S19A rows. The last is one click on sw090b. On 26 March 2015, S19A line 1753 has 15 clicks. S01 lines 1781–1783 give three fives at 9403.3751, 9404.51315 and 9405.645133 s. Agreement cannot reveal omissions shared by both releases.
+
+| M2 minus M1, bits per pair | S19A pairs | Gain | S01 pairs | Gain |
+| --- | ---: | ---: | ---: | ---: |
+| Motion | 571 | −.04177 | 587 | −.00010 |
+| Without movement | 571 | −.06265 | 587 | +.00288 |
+| Retrospective | 584 | −.02959 | 602 | −.01247 |
+| Strict | 581 | −.02727 | 599 | −.01253 |
+| Motion, REC alone in both | 572 | −.07071 | 587 | −.00010 |
+| Refit on matching A and B starts | 562 | −.01515 | 562 | −.03797 |
+| Also require equal B class | 555 | −.00997 | 555 | −.03681 |
+| Also use REC alone | 555 | −.03382 | 555 | −.03681 |
+
+All 571 eligible S19A B starts appear among the 587 S01 cases. Nine change A start. Seven of the 562 remaining cases change B class. Selecting common cases uses both releases retrospectively. Restricting S01 A to times with S19A Focal 0 gives −.00783 on 586 pairs. The paired date bootstrap interval for the motion difference S01 minus S19A is [−.02508, +.15220].
+
+### Why did the model become so confident?
+
+On the 23-click example M1 assigned .00839455 to the observed 6+ class. M2 assigned .000002942 and put .99998781 on five. In the 562 training pairs, each column was scaled including its padding zeros. The largest standardized value had a small coefficient. Contributions below use natural log odds of 6+ versus five.
+
+| Interval | Nonzero training rows | Standardized value | M2 contribution |
+| --- | ---: | ---: | ---: |
+| 9 | 20 | 30.09 | −6.727 |
+| 16 | 13 | 21.81 | −.905 |
+| 22 | 1 | 58.47 | −.128 |
+
+The full log odds went from −4.771 to −12.736. Setting standardized column 22 alone to zero leaves −11.293 bits versus M1. Zeroing 9 and 16 leaves −.478, and zeroing all three leaves −.294. These are single-case diagnostics with fixed weights. The modified inputs need not describe possible calls.
+
+### Can the model ignore rhythm?
+
+The metronome keeps M1 and replaces each of the first n−1 interval shares by 1/(n−1), leaving trailing zeros. This lets length enter nonlinearly. The combined model keeps those columns and adds the actual shares minus this vector. All rows below use motion. Positive scores favor the first model. The last two columns omit only the April test outcome above, keeping all fits.
+
+| Bits per pair | S19A | S01 | S19A omit | S01 omit |
+| --- | ---: | ---: | ---: | ---: |
+| Metronome vs M1 | +.00616 | +.01371 | +.01132 | +.01277 |
+| M2 vs metronome | −.04793 | −.01381 | −.03302 | −.01456 |
+| Combined vs metronome | −.02312 | −.05395 | −.02057 | −.05671 |
+
+With C fixed at 0.1, multiply only the 40 standardized deviations by α in {0, .03, .1, .3, 1}. For each outer date, hold out each of the other 12 in turn, fitting scales and weights on 11. Minimize pooled per-pair log loss, breaking ties toward smaller α, then refit on 12. Zero reproduced metronome probabilities within 4 × 10⁻⁹. Gains below compare this selection rule with the metronome.
+
+| Date | S19A N | α | Gain | S01 N | α | Gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 9 | 0.3 | 0.047535 | 9 | 0 | 0.000000 |
+| 2014-04-24 | 12 | 0.1 | -0.000220 | 12 | 0.1 | -0.000366 |
+| 2014-04-29 | 8 | 0.1 | -0.000123 | 8 | 0 | 0.000000 |
+| 2015-03-02 | 277 | 1 | -0.043030 | 286 | 0 | 0.000000 |
+| 2015-03-19 | 43 | 0.1 | 0.000050 | 44 | 0 | 0.000000 |
+| 2015-03-26 | 113 | 0.1 | 0.000361 | 117 | 0 | 0.000000 |
+| 2015-03-31 | 12 | 0.1 | 0.000724 | 12 | 0 | 0.000000 |
+| 2015-04-01 | 23 | 0 | 0.000000 | 23 | 0.1 | -0.000261 |
+| 2015-04-07 | 7 | 0.1 | 0.000492 | 8 | 0.1 | -0.000960 |
+| 2015-04-10 | 39 | 0.1 | 0.000355 | 39 | 0.03 | -0.000118 |
+| 2016-04-24 | 5 | 0.1 | -0.004223 | 6 | 0 | 0.000000 |
+| 2016-05-12 | 13 | 0.1 | 0.001102 | 13 | 0.1 | 0.000795 |
+| 2016-05-13 | 10 | 0.1 | -0.000028 | 10 | 0 | 0.000000 |
+| **Pooled** | **571** | | **−.020023** | **587** | | **−.000021** |
+
+The 95% date bootstrap intervals are [−.03544, +.00493] and [−.000138, +.000045] from 10,000 resamples of scored dates without refitting. S19A lost 11.9193 bits on 2 March 2015 and recovered .4860 across the other 12 dates, for −11.4333 total. The rule chose zero on one S19A date and eight S01 dates. This describes model selection and says nothing about whether whales attend to rhythm.
+
+### Why we stopped before forecasting entry
+
+A separate one-second grid requires evidence that every focal start was sought even when others were inactive. REC, Bout and pressure cannot certify that. [T-1487](../current/deaf-surface.md) found entire exchanges absent from one tag table. On sw103a, S19A marks B at 3522.5789 and another at 3523.8355. We cannot verify a negative B label for [3523, 3524).
+
+We checked [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062), [T-3858](gap-and-mount.md), the [WhAM release](https://huggingface.co/datasets/orrp/DSWP) of 1,501 coda-selected clips, [selected May clips](marked-grid.md) and S06 v2. The 30 S06 five-channel WAV headers give 1,788 seconds with all 29 filename joins consistent on 13 April 2018. Headers cannot detect internal dropouts. The sensor files cover 2014–16 and [the array alone cannot identify B](../current/array-identity.md). No qualifying annotated coverage was verified. We did not fit a silence model.
+
+### Replay the follow-up
+
+From the repository root with the original dependencies plus pandas, use a fresh working directory. The optional last command reads only the archive inventory and WAV headers.
+
+```sh
+study="$PWD/experiments/ordered-rhythm"
+work=$(mktemp -d)
+cd "$work"
+sh "$study/replay.sh"
+python3 -I "$study/headers.py"
+```
+
+S19 means S19A. See matches.txt for annotation checks, motion.csv for pair contributions, logits.csv for all feature contributions, the motion logs for fixed controls, and S19-nested.csv and S01-nested.csv for all inner losses. The replay uses a separate copy of the original model adapted for this audit. It leaves the original plan, scoring code and substitution runs untouched.
