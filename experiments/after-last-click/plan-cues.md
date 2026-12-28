@@ -19,3 +19,11 @@
 **What it will not tell.** These are perfect eyes and perfect ears: any click is heard and any minute at the surface is seen. A camera or a person misses many blows, in fog and high waves most of them. A towed line of hydrophones misses faint clicks. It is the most that two such systems can reach, and whether they are worth joining. A dive with no clicks in the table is a hole here, so a whale that hunts in silence would be missed by both and not be counted.
 
 The program gives back the answer of a made-up whale ([output](cues-made.txt)).
+
+## After the count
+
+*Counted once, on 28 December 2026 at 06:34:49 UTC, from commit `82563e90ee` ([output](cues.txt)). The text above is as it was then, but for the time in its second line, which said 06:36.*
+
+**The forecast holds.** Both miss less than the product at 10, 20 and 30 minutes in both seas. The reviewing agent counted again with a program of its own: 0 of 46,025 moments off Dominica and 4 of 35,214 marks off Norway are missed by both in 30 minutes, 150 and 156 in 20. Our 0.0% for Norway is rounded.
+
+Looks that we had not planned are in [cues-after.txt](cues-after.txt) and [gulf.txt](gulf.txt): the bare numbers, the count with the dives without listed clicks put back, eyes and ears that notice little, and the one depth record from the Gulf. In the first version of the poor ears a minute could hold a click that came after the watch. The reviewer found it, and it moved one number by 0.01 points.

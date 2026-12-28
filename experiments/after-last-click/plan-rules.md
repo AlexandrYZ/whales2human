@@ -71,3 +71,17 @@ S429C and S160W name no licence. Stored here is one row for each tag: minutes, a
 The first version asked for each length of watch at other moments, rounded silences to a tenth of a minute, took the copied list of `243a` as a whale of its own, compared companions over different hours, and drew single days anew although whales stay together for longer. It also wanted to mend the guess of the time at the surface. That is gone. A second look, at 06:26 UTC, found that `sw05_199a`, `b` and `c` met sonar in minutes that the table calls Baseline. They left the forecast, still before the count.
 
 The program was run on made-up whales whose answer is known ([output](rules-made.txt)), and on the real tables only to see whether they fit together ([output](rules-check.txt)). It printed no length of any silence.
+
+## After the count
+
+*Counted once, on 28 December 2026 at 06:27:22 UTC, from commit `ad62b08701` ([output](rules.txt)). The text above is as it was then.*
+
+- **A watch of 30 minutes** hears nothing of a whale that is there at 14% (4 to 20) of the moments in the Gulf of Mexico, 13% (9 to 16) in the three places with groups of females, 5% (0 to 13) for males off Norway. After 60 minutes 11, 8 and 3%
+- **The forecast: cannot tell.** 30 minutes cover 81% (67 to 100) of the time above 15 m of undisturbed males off Norway, 18 tags
+- **The seven whales of Fais and others:** 9.8% at 43 minutes, they gave 8%
+
+GPT-6.3 Astra counted again with a program of its own and got the same: 14.175, 13.260, 10.326 and 12.507% for the Gulf, the Azores, Dominica and all three at 30 minutes. For that it needed three things that the plan above does not say:
+
+- Of the 118 tags 107 have a record long enough for watches of up to an hour, of the 88 in the three places 79
+- The dive cycles are laid in steps of 2 seconds. Clicks that follow the one before by less than 0, 0.2, 0.25, 0.3 or 0.35 s are taken out first, because some lists hold buzzes too, and the best of the five fits is kept
+- The 23 tags off Dominica are those of [T-2438](../click-gaps/README.md) with a click list. On `sw15_091a` calls and pressure skip 11.23 s, its clicks do not

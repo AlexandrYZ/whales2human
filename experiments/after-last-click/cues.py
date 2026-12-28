@@ -1,7 +1,9 @@
 """Ears and eyes: how often does a watch of so many minutes meet neither a click nor the whale at the surface? plan-cues.md says what is counted
 
     python3 cues.py made            a made-up whale whose answer is known
-    python3 cues.py count FILES     FILES and needs as for rules.py"""
+    python3 cues.py count FILES     FILES and needs as for rules.py
+    python3 cues.py after FILES     not planned, written after the count: the bare numbers, the dives without listed clicks put back, and how good the eyes must be
+    python3 cues.py gulf clall.txt data_article_cue_rate_depth_profile_sw02_254c.rda      not planned: the one depth record from the Gulf that we found (github.com/TiagoAMarques/DeepDiverCueRates)"""
 
 import sys
 
@@ -9,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 import rules as R
+import silence as S
 
 WATCH = [5, 10, 15, 20, 30, 45, 60]  # min
 TOP, ENOUGH = 2.0, 60  # a whale with so many seconds of the watch above so many metres can be seen by somebody who looks
@@ -80,6 +83,50 @@ def count(*files):
     show("Norway, above 5 m", norway(off, top=5.0))
 
 
+def after(*files):
+    listed, off = R.load(*files)
+    deep = R.pressure(files[5])
+    for name, k in (("Dominica, moments", dominica(listed, deep)), ("Dominica, nothing left out as a hole", dominica({tag: {**listed[tag], "holes": []} for tag in deep}, deep)), ("Norway, minute marks", norway(off))):
+        print(f"{name}: {k.m.sum():,}, " + ", ".join(f"{w} min ears {k[f'ears{w}'].sum():,} eyes {k[f'eyes{w}'].sum():,} both {k[f'both{w}'].sum():,}" for w in (10, 20, 30)))
+        if "hole" in name:
+            show(name, k)
+    weak(listed, deep)
+
+
+def weak(listed, deep):
+    """Eyes that notice a whale in only some of the minutes that it spends above 2 m, and ears that notice it in only some of the minutes in which it clicks. Each minute is a new chance"""
+    b, by = R.blocks({tag: "Dominica" for tag in deep}), {}
+    for tag, p in deep.items():
+        t, last = listed[tag]["t"], np.flatnonzero(np.isfinite(p))[-1]
+        at = np.arange(max(int(t[0]), 0) + 3600, int(min(t[-1], last)), 10)
+        now = at + R.SKIP[2] * (at >= R.SKIP[1]) if tag == R.SKIP[0] else at.astype(float)
+        a, ok = R.ago(now, t, listed[tag]["holes"])
+        up = np.concatenate([[0], np.cumsum(np.nan_to_num(p, nan=1e9) < TOP)]) / 60
+        a, at, now = a[ok], at[ok], now[ok]
+        clicks = np.diff(np.searchsorted(t, now[:, None] - 60 * np.arange(60, -1, -1), "right")) > 0  # was there a click in each of the last 60 minutes?
+        by[tag] = [(a >= w, up[at + 1] - up[at + 1 - 60 * w], clicks[:, 60 - w :].sum(1)) for w in (10, 20, 30, 60)]
+        assert all(((heard == 0) == silent).all() for silent, _, heard in by[tag])
+    print("DOMINICA, 23 tags. Share of watches, %, in which a whale that is there is not noticed. Not planned")
+    print("   minutes                                                             " + " ".join(f"{w:>15d}" for w in (10, 20, 30, 60)))
+    for ear in (1.0, 0.1, 0.03):
+        for eye in (0, 0.01, 0.03, 0.1, 0.3):
+            miss = {tag: [((silent if ear == 1 else (1 - ear) ** heard) * (1 - eye) ** high).sum() for silent, high, heard in x] for tag, x in by.items()}
+            k = pd.DataFrame([(b[tag], len(by[tag][0][0]), *v) for tag, v in miss.items()], columns=["block", "m", *"abcd"])
+            f = R.ratio("m", list("abcd"))
+            low, high = np.nanpercentile(R.draws(k, f)[0], [2.5, 97.5], 0)
+            print(f"   ears notice {ear:4.0%} of the minutes with clicks, eyes {eye:4.0%} of those above 2 m " + " ".join(f"{100 * v:4.1f} ({100 * x:4.1f}-{100 * y:4.1f})" for v, x, y in zip(f(k), low, high)))
+
+
+def gulf(clall, record):
+    import rdata
+
+    p, c = rdata.read_rda(record)["depthprof1"].depth.to_numpy(float), S.clicks(clall)
+    t = np.sort(c.sss[c.tag == "sw02_254c"].to_numpy())
+    k = dominica({"sw02_254c": dict(t=t, holes=[])}, {"sw02_254c": p})
+    v = 100 * shares(k).reshape(5, -1)
+    print(f"GULF OF MEXICO, sw02_254c alone, {k.m[0] / 360:.0f} h. Not planned. Minutes {WATCH}\n   ears miss it", v[0].round(1), "\n   eyes miss it", v[1].round(1), "\n   both miss it", v[3].round(1))
+
+
 def made():
     """A whale that dives for 45 min, is up for 9, clicks from 3 min after it leaves until 6 min before it is back. In a cycle of 54 min: ears miss 18 - w min, eyes 47 - w, both 7 - w"""
     p, t = [], []
@@ -102,5 +149,5 @@ def made():
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    todo = {("made", 0): made, ("count", 7): count}.get((step, len(rest)))
+    todo = {("made", 0): made, ("count", 7): count, ("after", 7): after, ("gulf", 2): gulf}.get((step, len(rest)))
     todo(*rest) if todo else sys.exit(__doc__)
