@@ -24287,6 +24287,7 @@ python3 -I "$N/frame.py" "$D/S06"              # frame.txt: the repair and its c
 python3 -I "$N/heading.py" "$D/S06" CODAS.csv  # heading.txt: the new heading against companions
 python3 -I "$N/mix.py" "$D/S06"                # mix.txt: the new angles beside the published roll
 python3 -I "$N/gaps.py" "$D/S06"               # gaps.txt: the pieces between two stays of the tag
+python3 -I "$N/chance.py"                      # chance.txt: how many gaps would pass with the tag in any place, or slipped by some degrees
 ```
 
 The programs also write [dives.csv](nose-axis/dives.csv), [corners.csv](nose-axis/corners.csv), [slides.csv](nose-axis/slides.csv), [nose.csv](nose-axis/nose.csv), [stays.csv](nose-axis/stays.csv) and [gaps.csv](nose-axis/gaps.csv) next to themselves. With `CODAS.csv` as a second argument `gaps.py` also counts the codas in each gap, 1,131 of 3,888. `nose.csv` has one row for each dive: where the nose is in the tag's own frame, and the least, middle and largest angle between it and the published one. The [plan](nose-axis/plan.md) has all rules.
@@ -62817,6 +62818,7 @@ python3 -I $B/reach.py BUZZ_pres $B/commands.csv          # 305 programs reach t
 python3 -I $B/reach.py clall $B/commands.csv              # 547 programs reach the click archive, each has its row
 python3 -I $B/whole.py "$D"                                # T-2061 without the 13 short lists: p .075, .82 and .36
 python3 -I $B/rest.py "$D/clall.txt" "$D/S101B.zip" "$D/pages.npz" "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd" "$D/repaired"   # 4,666 minutes on no page, 1,371 with no confirmed list either
+python3 -I $B/minutes.py "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd"   # in 12 of 16 pairs the minutes of the two tags begin 3 to 43 s apart (minutes.txt)
 ```
 
 `repaired/filled` has a 1 in the 257 minutes, `repaired/dropped` takes the dives that lost five marks or more out of the baseline. No mark in `repaired/third` comes from a plot: sw19_255b is filled from its click list, and the dives of sw19_244a that lost their marks by the plots are left out. Give them to a published program under the name `Supplementary_data.Rdata`, or use [tools/rerun.py](../tools/rerun.md). Programs that check the SHA-256 of the table must be told the new one.
