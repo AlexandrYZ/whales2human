@@ -8,22 +8,26 @@
 
 ## Plain-language summary
 
-In one-view-per-date `S19A` non-overlapping turns (`0 < t_B_start - t_A_end <= 5.0 s`, same `REC` & `Bout`, `Whale_A != Whale_B`), does partner `A`'s coda duration (`dur_A`) predict recipient `B`'s response latency (`t_B_start - t_A_end`)? Across `17` qualifying dates (`1149` turns), `P1` is **`-0.1977`** (`4/17` positive dates, `p = 0.0052`, 95% CI `[-0.3168, -0.0847]`). Guards: `G1` `0.1250` (`U=15`, `p=0.1873`), `G2` `-0.1989` (`U=17`, `p=0.0045`), `G3` `-0.2160` (`U=13`, `p=0.0141`), `G4` `-0.2025` (`U=17`, `p=0.0017`). Outcome: **`NOT_SUPPORTED`**.
+In one-view-per-date `S19A` non-overlapping turns (`0 < t_B_start - t_A_end <= 5.0 s`, same `REC` & `Bout`, `Whale_A != Whale_B`), does partner `A`'s coda duration (`dur_A`) predict recipient `B`'s response latency (`t_B_start - t_A_end`)? Across `14` qualifying calendar dates (`1063` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`-0.1695`** (`4/14` positive, `p = 0.0287`, 95% CI `[-0.3024, -0.0443]`). Guards: `G1` `0.1126` (`U=13`, `p=0.2932`), `G2` `-0.1736` (`U=14`, `p=0.0220`), `G3` `-0.2037` (`U=11`, `p=0.0437`), `G4` `-0.1816` (`U=14`, `p=0.0085`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
 | Spec | Units (dates) | Turns | `mean_stat` | `p_val` | Pos dates | 95% boot CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1`** (All non-overlapping turns (`0 < gap <= 5.0 s`) (`>= 6` turns/date).) | 17 | 1149 | `-0.1977` | `0.0052` | `4/17` | `[-0.3168, -0.0847]` |
-| **`G1`** (Tighter response window `0 < gap <= 2.0 s` (`>= 6` turns/date).) | 15 | 462 | `0.1250` | `0.1873` | `11/15` | `[-0.0617, 0.2863]` |
-| **`G2`** (Exclude recording `sw061b00` (`>= 6` turns/date).) | 17 | 834 | `-0.1989` | `0.0045` | `4/17` | `[-0.3115, -0.0850]` |
-| **`G3`** (Restricted to focal tag wearer as recipient (`Focal_B == 1`) (`>= 6` turns/date).) | 13 | 382 | `-0.2160` | `0.0141` | `3/13` | `[-0.3553, -0.0714]` |
-| **`G4`** (Restricted to `nClicks_A >= 5` (`>= 6` turns/date).) | 17 | 1018 | `-0.2025` | `0.0017` | `4/17` | `[-0.3065, -0.0992]` |
+| **`P1`** (All non-overlapping turns (`0 < gap <= 5.0 s`) (`>= 6` turns/date).) | 14 | 1063 | `-0.1695` | `0.0287` | `4/14` | `[-0.3024, -0.0443]` |
+| **`G1`** (Tighter response window `0 < gap <= 2.0 s` (`>= 6` turns/date).) | 13 | 446 | `0.1126` | `0.2932` | `10/13` | `[-0.0907, 0.2939]` |
+| **`G2`** (Exclude recording `sw061b00` (`>= 6` turns/date).) | 14 | 748 | `-0.1736` | `0.0220` | `4/14` | `[-0.2991, -0.0483]` |
+| **`G3`** (Restricted to focal tag wearer as recipient (`Focal_B == 1`) (`>= 6` turns/date).) | 11 | 373 | `-0.2037` | `0.0437` | `3/11` | `[-0.3679, -0.0427]` |
+| **`G4`** (Restricted to `nClicks_A >= 5` (`>= 6` turns/date).) | 14 | 932 | `-0.1816` | `0.0085` | `3/14` | `[-0.3032, -0.0655]` |
 
 ## Strongest competing explanation & next decisive test
 
 - **Strongest competing explanation:** Fixed-rhythm call-start periodicity (if `B` calls on its own clock, longer `dur_A` mechanically shortens `t_B_start - t_A_end`), or shared bout tempo.
 - **Next decisive test:** Compare response latency against a start-to-start periodic clock model for `B` on new paired-tag recordings.
+
+
+
+**Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
 
 ## Reproduction
 
