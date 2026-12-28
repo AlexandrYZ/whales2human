@@ -1,6 +1,6 @@
 # The next arrival was predictable even with one whale
 
-28 December 2026 · @ormeilu with Codex · [T-3568](../../theories/current/path-overlap.md) · exploratory measurement audit
+28 December 2026 · @ormeilu with Codex · [T-3568](../../theories/current/path-overlap.md) · exploratory measurement audit · [#4346](https://github.com/DenisSergeevitch/whales2human/pull/4346)
 
 On the single-whale recording, treating a candidate surface reflection as a second train gave **54 hits in 95 predictions** of its next arrival, against 22 for the best comparison. The rule simply added the direct train's latest interval to the last reflected arrival. A past-only screen caught 36 of the 54 hits. Eighteen remained.
 
@@ -39,7 +39,7 @@ Moving the last sensor alphabetically by half a second reduces assigned marks fr
 
 ## Reproduce
 
-[First plan](plan.md) at `3820f95b91` · [follow-up](order-plan.md) at `44427341e4` · [counts and exclusions](result.txt) · [independent calculation](order.txt). Codex wrote both programs and ran them locally before publication. No manual annotation or external download. From the project root using Python 3.15.3, standard library only, in a POSIX shell:
+[First plan](plan.md) at `3820f95b91` · [follow-up](order-plan.md) at `44427341e4` · [counts and exclusions](result.txt) · [independent calculation](order.txt). Codex wrote both programs. The first plan preceded local scoring. The emission-order plan followed the first counts. Both analyses and the independent recount preceded the draft PR. No manual annotation or external download. From the project root using Python 3.15.3, standard library only, in a POSIX shell:
 
 ```sh
 p=experiments/echo-reply
