@@ -137,6 +137,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit.md). Use independently assigned sources and run detection separately at both rates.
 
+[T-3885 · Forecasting alternating paths](alternating-forecast.md) · Zero false splits and zero misses at 2 ms in every shared-mask cell. Full alternation left 142/512 misses at 0.5 ms and 512/512 at equal periods. Repeat with estimated path labels and uncertain calibration before using a timing veto. @eugeneasib · [#3885](https://github.com/DenisSergeevitch/whales2human/pull/3885) Review update. The planned screen passed only within its assumed drift range. In a post hoc full-alternation control, 0.50 ms/cycle drift from one emitter gave 357/512 false splits. Synthetic data only.
+
 [T-3590 · A common prey layer improves prediction between independent simulated hunters](prey-layer-control.md). Test real paired encounters with an independent measure of the prey field.
 
 [T-3554 · A shared frequency sweep fools the pooled copy test](short-copy-power.md). Preserve the shared frequency trajectory and rotate only the residuals.
