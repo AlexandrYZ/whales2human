@@ -2,7 +2,7 @@
 
     python3 found.py choose FILES.json CHOSEN.json       the whales and a quiet recording for each, by the tables and by lot. FILES.json as for listen.py
     python3 found.py fetch CHOSEN.json SOUND             gets them, 5 GB, and checks them against the MD5 of the archive
-    python3 found.py run CHOSEN.json SOUND found.csv PROCESSES
+    python3 found.py run CHOSEN.json SOUND found.csv PROCESSES [MIXES]     MIXES: keep the clicks of each mix as well, for halved.py
     python3 found.py say found.csv                       the answer, found.txt
 
 A loud whale that clicks fast is turned down step by step in the sound of a quiet recording. Once with all its clicks, and once with every second one silenced, so that the same whale clicks half as
@@ -139,7 +139,7 @@ def loudness(e, t):
 
 
 def one(job):
-    c, folder = job
+    c, folder, keep = job
     cal, stamp = listen.array(c["recorder"], c["recording"].split(".")[1]), c["recording"].split(".")[1]
     try:
         x, q = sound(c["parts"], folder), sound(c["quiet_parts"], folder)
@@ -153,7 +153,7 @@ def one(job):
     except Exception as e:
         return f"{c['recorder']} {c['recording']} {e!r}"
     rows, versions = [], {"all": (x, t)} | ({"half": half(x, t, 1), "other half": half(x, t, 0)} if c["kind"] == "fast" else {})
-    from_archive = listen.sound
+    from_archive, mixes = listen.sound, {}
     for version, (y, true) in versions.items():
         a, b, cross = energies(y, sea)
         for level in LEVELS:
@@ -171,6 +171,7 @@ def one(job):
                 out = tables.one((c["recorder"], c["recording"], path))[0]
                 fit, out = dict(zip(tables.COLUMNS["recordings"], out["recordings"][0].split(",")))["fit"], out["whales"]
                 with np.load(path) as z:
+                    mixes |= {f"d {version} {level}": z["d"], f"true {version}": true, "seconds": len(z["noise"])}
                     tracks = [w[2] for w in tables.alone(listen.whales(z["d"], cal, len(z["noise"])))]  # the same, in the same order
             own = [np.mean(np.abs(true[np.clip(np.searchsorted(true, v), 1, len(true) - 1)[:, None] - [1, 0]] - v[:, None]).min(1) < SAME_CLICK) for v in tracks]
             k = max(range(len(own)), key=lambda i: (own[i] >= 0.5, len(tracks[i])), default=None)
@@ -182,14 +183,18 @@ def one(job):
             gaps = pace.pace(true[(true >= v[0] - 1) & (true <= v[-1] + 1)])[0]
             rows.append(row + ["yes", f"{own[k]:.2f}", int(w["last"]) - int(w["first"]), f"{np.median(gaps):.3f}" if len(gaps) else ""] + [w[n] for n in ("interval", "loud", "clicks", "steady", "uneven", "pulses")] + [c["quiet"].split(".")[1]])
     listen.sound = from_archive
+    if keep:
+        np.savez_compressed(pathlib.Path(keep) / f"{c['recorder']}_{stamp}.npz", **mixes)
     return rows
 
 
 HEAD = "recorder recording kind version level level_reached heard_at pulses_before true_clicks fit found own_share seconds true_interval interval loud clicks steady uneven pulses quiet_recording".split()
 
 
-def run(chosen, folder, out, processes):
-    jobs = [(c, folder) for c in json.loads(pathlib.Path(chosen).read_text())]
+def run(chosen, folder, out, processes, keep=None):
+    if keep:
+        pathlib.Path(keep).mkdir(parents=True, exist_ok=True)
+    jobs = [(c, folder, keep) for c in json.loads(pathlib.Path(chosen).read_text())]
     with multiprocessing.Pool(int(processes)) as pool, open(out, "w", newline="") as f:
         o = csv.writer(f, lineterminator="\n")
         o.writerow(HEAD)
@@ -257,7 +262,7 @@ if __name__ == "__main__":
         with multiprocessing.Pool(4) as pool:
             bad = [b for b in pool.imap_unordered(get, [(p, rest[1]) for p in want]) if b]
         print(len(want), "files", bad)
-    elif step == "run" and len(rest) == 4:
+    elif step == "run" and len(rest) in (4, 5):
         run(*rest)
     elif step == "say" and len(rest) == 1:
         say(*rest)

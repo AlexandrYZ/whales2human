@@ -1,6 +1,7 @@
 """Would a whale that clicks fast still be found if it clicked half as fast? For each fast track of the tables: halved.csv.gz. The rules are in halved-plan.md
 
-    python3 halved.py check MIXES CHOSEN.json the same on the mixes of found.py, where every second click was silenced in the sound: do both ways say the same?
+    python3 halved.py check MIXES CHOSEN.json the same on the mixes of found.py, where every second click was silenced in the sound: halved-check.csv
+    python3 halved.py say                     do both ways say the same? From halved-check.csv
     python3 halved.py table OUT PROCESSES     OUT: what listen.py kept, OUT/RECORDER/*.npz. No sound is needed
     python3 halved.py entrance                the planned question, from halved.csv.gz and the tables
 
@@ -72,7 +73,7 @@ def one(job):
     rows = []
     for i, whale in enumerate(tables.alone(listen.whales(d, cal, seconds))):
         steady = pace.pace(whale[2])[0]
-        if len(steady) and np.median(steady) <= MOST:
+        if len(steady) and round(float(np.median(steady)), 3) <= MOST:  # as the tables round it
             for first in (1, 0):
                 e, left = without(d, cal, whale, first)
                 half = again(e, cal, seconds, left)
@@ -106,7 +107,7 @@ def compare(path):
                 by_list = again(e, cal, seconds, left) if whale else None  # a whale that was not found at all cannot count, though its half might have been
                 silenced = z[f"d {version} {level}"]
                 by_sound = again(silenced, cal, seconds, z[f"true {version}"])
-                rows.append([level, whale is not None, by_list is not None, by_sound is not None, counts(by_list, tables.fit(whole, cal)), counts(by_sound, tables.fit(silenced, cal)), by_list[3] if by_list else 0, by_sound[3] if by_sound else 0])
+                rows.append([recorder, stamp, level, version, *(int(x) for x in (whale is not None, by_list is not None, by_sound is not None, counts(by_list, tables.fit(whole, cal)), counts(by_sound, tables.fit(silenced, cal)))), by_list[3] if by_list else 0, by_sound[3] if by_sound else 0])
     return rows
 
 
@@ -114,8 +115,18 @@ def check(mixes, chosen):
     fast = [c for c in json.loads(pathlib.Path(chosen).read_text()) if c["kind"] == "fast"]
     jobs = [str(pathlib.Path(mixes) / f"{c['recorder']}_{c['recording'].split('.')[1]}.npz") for c in fast]
     assert len(set(jobs)) == len(jobs) == len(fast) and all(pathlib.Path(j).exists() for j in jobs)
-    with multiprocessing.Pool(6) as pool:
-        rows = np.array(pool.map(compare, jobs), float)  # whales, levels and halves, what
+    with multiprocessing.Pool(6) as pool, open(listen.HERE / "halved-check.csv", "w", newline="") as f:
+        o = csv.writer(f, lineterminator="\n")
+        o.writerow("recorder recording level half whole_found found_list found_sound passes_list passes_sound loud_list loud_sound".split())
+        for rows in pool.imap(compare, jobs):
+            o.writerows(rows)
+
+
+def say():
+    by = {}
+    for r in csv.DictReader(open(listen.HERE / "halved-check.csv")):
+        by.setdefault((r["recorder"], r["recording"]), []).append([float(r[k]) for k in ("level", "whole_found", "found_list", "found_sound", "passes_list", "passes_sound", "loud_list", "loud_sound")])
+    jobs, rows = list(by), np.array(list(by.values()))  # whales, levels and halves, what
     print(f"{len(jobs)} fast whales, two halves each. Every second click taken out of the list, and silenced in the sound")
     for level in found.LEVELS:
         r = rows[rows[:, :, 0] == level]
@@ -135,15 +146,20 @@ def check(mixes, chosen):
     print("By the plan: " + ("the list does as the sound" if all(good) else "NOT SHOWN that the list does as the sound"))
     lost = (rows[:, :, 1] == 0) & (rows[:, :, 5] == 1)
     print(f"Counts as a slow whale in the sound though the whole one was not found: {lost.sum()} of {int(rows[:, :, 5].sum())}")
+    nature = [r for r in csv.DictReader(open(listen.HERE / "found.csv")) if r["kind"] == "slow" and int(r["level"]) in found.MARK]
+    usual = {(w["recorder"], w["recording"]): float(w["interval"]) for w in csv.DictReader(open(listen.HERE / "found-list.csv"))}
+    nature = [r for r in nature if SLOW[0] <= usual[r["recorder"], r["recording"]] <= SLOW[1]]
+    passes = sum(r["found"] == "yes" and counts([float(r["interval"] or "nan"), int(r["steady"]), float(r["uneven"] or "nan")], float(r["fit"] or 0)) for r in nature)
+    print(f"Other whales, slow by nature, a click every {SLOW[0]:.2f} to {SLOW[1]:.2f} s: {passes} of {len(nature)} count at these levels, of the silenced halves {int(np.where(mark, rows[:, :, 5], 0).sum())} of {mark.sum()}")
 
 
 def entrance():
-    halves = {}
+    halves, which = {}, lambda loud: sum(loud > low for _, low, _ in CLASSES)
     for r in csv.DictReader(gzip.open(listen.HERE / "halved.csv.gz", "rt")):
         halves.setdefault((r["recorder"], r["recording"], r["whale"]), []).append([float(r[k] or "nan") for k in ("interval", "steady", "uneven", "loud")] if r["found"] == "yes" else None)
     other = {(r["recorder"], r["day"]) for r in csv.DictReader(open(listen.HERE / "days.csv")) if r["kind"] == "other"}
     good = lambda w: int(w["steady"]) >= 60 and 0.5 <= float(w["uneven"] or 99) < 10
-    rows, passed = [], []  # recorder and week, loudness, what: 0 fast as found, 1 fast made as hard to find, 2 slow; its weight; next whale
+    rows, passed = [], []  # recorder and week, loudness, what: 0 fast as found, 1 halves of fast ones that pass, 2 slow; its weight; next whale
     for recorder in ("2022", "2023", "2024"):
         fit = {r["recording"]: float(r["fit"] or 0) for r in found.read("recordings", recorder)}
         whales, sides = found.read("whales", recorder), {}
@@ -169,7 +185,7 @@ def entrance():
     draw = np.concatenate([k[rng.integers(len(k), size=(10000, len(k)))] for k in by], 1)  # weeks of each recorder among themselves
     print(f"Entrance of the Gulf of Maine, {len(weeks)} weeks of three recorders. Fast: {FAST[0]:.2f} to {FAST[1]:.2f} s, slow: {SLOW[0]:.2f} to {SLOW[1]:.2f}. Share of the fast ones among both")
     print(f"Of {len(passed)} fast tracks both halves count in {sum(n == 2 for n, *_ in passed)}, one in {sum(n == 1 for n, *_ in passed)}, none in {sum(n == 0 for n, *_ in passed)}. "
-          f"Of the halves that count {np.mean([(l <= 18) == (h <= 18) for _, l, hs in passed for h in hs]):.0%} stay on their side of 18 dB")
+          f"{sum(which(l) != which(h) for _, l, hs in passed for h in hs)} of the {sum(n for n, *_ in passed)} halves that count are in another class of loudness than the whole")
 
     def share(k, kind):
         fast, slow = (np.bincount(at[k & (x[:, 1] == c)], x[k & (x[:, 1] == c), 2], len(weeks)) for c in (kind, 2))
@@ -178,14 +194,18 @@ def entrance():
             return fast.sum() / (fast.sum() + slow.sum()), a / (a + b), fast.sum(), slow.sum()
     for title, some in (("all", np.ones(len(x), bool)), ("no other whale within 20 degrees, no vote", x[:, 3] == 1), ("another whale within 20 degrees, no vote", x[:, 3] == 0)):
         print(title)
-        for how, kind in (("as found", 0), ("made as hard to find as slow ones", 1)):
+        gaps = []
+        for how, kind in (("as found", 0), ("only what passes with half of its clicks", 1)):
             got = {}
             for name, low, high in CLASSES:
                 v, b, f, s = got[name] = share(some & (x[:, 0] > low) & (x[:, 0] <= high), kind)
                 print(f"   {how}, `loud` {name}: {v:.0%} ({np.nanpercentile(b, 2.5):.0%} to {np.nanpercentile(b, 97.5):.0%}), {f:g} fast, {s:g} slow" + (f", {np.isnan(b).sum()} draws empty" if np.isnan(b).any() else ""))
             (v, b, *_), (u, c, *_) = got[CLASSES[0][0]], got[CLASSES[2][0]]
             low, high = np.nanpercentile(b - c, [2.5, 97.5])
+            gaps.append((v - u, b - c))
             print(f"   {how}, faint less loud: {v - u:+.0%} ({low:+.0%} to {high:+.0%})" + ("" if kind == 0 or title != "all" else f". By the plan: the faint ones are {'still' if low > 0 else 'NOT SHOWN to be still'} fast more often, and the difference that is left is {'small' if -SMALL < low and high < SMALL else 'NOT SHOWN to be small'}"))
+        (v, b), (u, c) = gaps
+        print(f"   so much smaller than as found: {v - u:.1%} ({np.nanpercentile(b - c, 2.5):+.1%} to {np.nanpercentile(b - c, 97.5):+.1%})")
 
 
 if __name__ == "__main__":
@@ -193,6 +213,9 @@ if __name__ == "__main__":
         table(*sys.argv[2:])
     elif sys.argv[1:2] == ["check"] and len(sys.argv) == 4:
         check(*sys.argv[2:])
+        say()
+    elif sys.argv[1:] == ["say"]:
+        say()
     elif sys.argv[1:] == ["entrance"]:
         entrance()
     else:

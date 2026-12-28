@@ -2,7 +2,7 @@
 
 2026-12-27 · @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) · No discovery changed. T-3860 · [Matching intervening calls](theories/failed/common-history.md) reversed a fragile ranking.
 
-2026-12-28 · @lemonleks · [#4270](https://github.com/DenisSergeevitch/whales2human/pull/4270) · No discovery changed and the progress bar is unchanged. [Faint whales that click slowly are lost sooner](tools/whale-minutes.md#how-faint-may-a-whale-be) by the tracker behind the tables of T-2986. Five pages that may hang on it are named there, none is counted again yet, [coda makers](discoveries/coda-makers.md) among them. [A table](tools/whale-minutes.md#fast-and-slow-whales-made-equally-hard-to-find) makes fast and slow whales equally hard to find.
+2026-12-28 · @lemonleks · [#4270](https://github.com/DenisSergeevitch/whales2human/pull/4270) · No discovery changed and the progress bar is unchanged. [Faint whales that click slowly are lost sooner](tools/whale-minutes.md#how-faint-may-a-whale-be) by the tracker behind the tables of T-2986. Five pages that may hang on it are named there, none is counted again yet, [coda makers](discoveries/coda-makers.md) among them. [A table](tools/whale-minutes.md#would-a-fast-whale-still-be-found-with-half-of-its-clicks) tells which fast whales would still be found with half of their clicks.
 
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
 

@@ -15,3 +15,4 @@
    counts as a slow whale with `loud` over 22 dB: list 1.4%, sound 1.7%, difference -0.3% (-0.9% to +0.3%)
 By the plan: the list does as the sound
 Counts as a slow whale in the sound though the whole one was not found: 1 of 247
+Other whales, slow by nature, a click every 0.80 to 1.20 s: 42 of 100 count at these levels, of the silenced halves 174 of 660
