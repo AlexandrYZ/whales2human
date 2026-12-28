@@ -169,6 +169,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound/README.md) · [Plan](curvature-bound/plan.md) · [Output](curvature-bound/result.txt). At eight baseline lengths the largest of four hypothetical corrections is below 17.377 m versus a 27.910 m residual even after timing freedom.
 
 
+[T02 · Does one Hawaiian path belong to a dolphin?](../theories/current/phantom-species.md#replay-and-limits) · [Plan](phantom-species/plan.md). Both bands coincided on 15/36 arrivals in dolphin intervals, 4/708 in sperm whale intervals and 0/148 in the mixed minute. Only one of three later dolphin minutes qualified.
+
 [T-3585 · Counting isolated sounds before hunting trains can change the sign](isolated-start/README.md) · [Plan](isolated-start/plan.md) · [Output](isolated-start/result.txt). The planned direction check failed. With corrected directions and 2023 omitted, including isolated candidates changed the rate difference from +0.054 to −0.108 per 100 direction-minutes.
 
 
@@ -2074,6 +2076,22 @@ python3 -I experiments/cross-ocean-coda-opening-vs-closing-var/check.py --data-d
 ```
 
 Expect `P1`: `S02 -0.2160` (`p=0.0002`, 118 d), `S782M -0.1532` (`p=0.2129`, 10 d), `S01 -0.1614` (`p=0.0004`, 75 d), `S19A -0.0315` (`p=0.8633`, 13 d); `G3_even` flat (`S02 +0.0339`, `S01 -0.0424`); `G3_uneven` negative (`S02 -0.4058`, `S01 -0.2612`, `p=0.0001`); `VERDICT: PARTIAL_OR_MIXED`; and `check.py PASSED (max abs diff = 5.551e-17 < 1e-9)`.
+
+<a id="one-whale-gaps"></a>
+
+## T-4043 · Is the steadier last gap there inside single whales?
+
+[Page](../theories/current/one-whale-gaps.md) · [Plan](one-whale-gaps/plan.md) · [Check on made-up codas](one-whale-gaps/power.txt) · [Output](one-whale-gaps/result.txt) · [Second program](one-whale-gaps/check.txt)
+
+Follow-up to [T-2953](#opening-vs-closing-gap-relative-variability-across-four-coda-archives-s02-s782m-s01-s19a). Python 3.11+. The first program needs NumPy, the second only the standard library. Both stop unless `DominicaCodas.csv` ([S01](../SOURCES.md#s01-dominica-dialogues)) has the pinned SHA-256. Run from the repository root with the table in `$D`.
+
+```sh
+python3 -I -B experiments/one-whale-gaps/score.py "$D/DominicaCodas.csv" --power | diff experiments/one-whale-gaps/power.txt -
+python3 -I -B experiments/one-whale-gaps/score.py "$D/DominicaCodas.csv" --score | diff experiments/one-whale-gaps/result.txt -
+python3 -I -B experiments/one-whale-gaps/check.py "$D/DominicaCodas.csv" | diff experiments/one-whale-gaps/check.txt -
+```
+
+Expect no differences. The first line takes one or two minutes, the others under half a minute. The main score has two intervals by dates, one from the function of T-2953 with 2,000 draws and the planned one with 10,000. The first program repeats the published -0.3048, then gives -0.1713 for one whale per cell and `UNDECIDED`, -0.2233 with a fixed gap cut in place of the label, and in a block added after scoring -0.1322 with that cut and without `5R1`. The second starts fifteen lines with `same` and draws its own intervals. Fixed seeds, no manual step.
 
 ## T-3434 · A timing check from continuous BLE sound
 
@@ -8461,6 +8479,17 @@ python3 -I experiments/paired_starts.py
 [W03](../discoveries/paired-starts.md) uses [19 derived opportunities](paired-starts.csv). The `earlier` and `later` columns refer to source row numbers or local reconstructed May tracks. `lag_ms` is the delay from the earlier to the later start. `margin_ms` subtracts the earlier voice's first gap from that delay. `both_split` records whether both new calls met the split-five definition.
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
+
+## W03 public paired starts without copies
+
+[Result](../discoveries/paired-starts.md#public-label-population-check) · [plan](paired-starts-copies/plan.md) · [#4038](https://github.com/DenisSergeevitch/whales2human/pull/4038). A recount of [#1258](w03-public-labels-funnels-part1.md) with the [list of copies](../tools/coda-pairs.md) of #3074. `$D/S01` holds the two pinned [S01](../SOURCES.md#s01-dominica-dialogues) files. Python 3.11 or later, standard library only.
+
+```sh
+python3 -I experiments/paired-starts-copies/copies.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
+python3 -I experiments/paired-starts-copies/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
+```
+
+The first runs the published program, stops if its output differs from the [saved one](w03-part5-date-split-output.txt), and prints [output.txt](paired-starts-copies/output.txt): 24/213 vs 17/454 on the development dates and 5/77 vs 4/91 on the dates scored before. The second is a separate program by the same agent. It compares all counts with `output.txt` and prints eight lines ending in `same`. For exchanges and days drawn again it makes its own random draws and allows 0.6 points between the ranges. Each takes under a minute.
 
 ## T-1987 · Exact IPI-vector ties
 
@@ -22456,6 +22485,13 @@ In the local report, `pair` lists target, competing or actual origin, both A lin
 P, C, X, age, extra, rotation, cleaned P, cleaned C, roles and fixed cap. No manual scoring.
 
 ## Wearer joining beyond its own cycle
+
+**[Correction and independent replays](join-correction/README.md).**
+The original self-test moves a continuation but never removes it.
+A later click can change a shared input. See the [provisional ending
+refit](join-end-audit/README.md), [every-click waits](join-eligibility/README.md)
+and [delayed labels](join-blind/README.md). The original programs
+below reproduce the historical calculation.
 
 [T-737](../theories/current/wearer-join.md) · [plan](wearer-join-plan.md). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, saved as `$D/S19A/` and `$D/S01/`. Both scripts verify [wearer-join.sha256](wearer-join.sha256). Standard library only (Python 3.11+; tested on 3.12.3).
 
@@ -45540,6 +45576,13 @@ Expect **A +0.15 (+0.08 to +0.21)**, **B +0.12 (+0.05 to +0.19)**, **C +0.06 (+0
 
 ## The course of a newcomer
 
+[Timing audit and commands](newcomer-cutoff/README.md). The
+earlier two minutes retain the association for the same hunters
+and newcomers with both windows. The position estimates in
+either window can use later marks. In a [separate reconstruction
+from individual detections](newcomer-prefix/README.md), the
+saving survives removing later arrivals before smoothing.
+
 [Page](../discoveries/newcomer-course.md), [plan](newcomer-course/plan.md). Whether whales that hunt already foretell where the next one swims, before its first click. From tables, no sound, Python 3.11 with numpy:
 
 ```sh
@@ -58498,6 +58541,19 @@ Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_au
 
 - Plan (`6b6cab0b7`): [plan.md](tempo-decades-confounds/plan.md) · Score: [score.py](tempo-decades-confounds/score.py) · Independent check: [check.py](tempo-decades-confounds/check.py) · Report: [tempo-decades-confounds.md](../theories/failed/tempo-decades-confounds.md)
 - Run: `python3 -I experiments/tempo-decades-confounds/score.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"` and `python3 -I experiments/tempo-decades-confounds/check.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"`
+
+### Years shuffled once per clan or unit in T-1854
+
+Correction of 27 December 2026, [#4033](https://github.com/DenisSergeevitch/whales2human/pull/4033): [result](../theories/failed/tempo-decades-confounds.md#corrected-27-december-2026-call-types-of-one-year-are-not-independent) · [plan](tempo-decades-confounds/shared-year-plan.md) · [program](tempo-decades-confounds/shared_year.py) · [saved output](tempo-decades-confounds/shared-year.txt) · [second count](tempo-decades-confounds/check_shared_year.py). The program needs Python 3.11 or newer and nothing else, the second count also NumPy (tested with 2.2.5). Same two tables as above. `score.py` checks their digests.
+
+```sh
+E=experiments/tempo-decades-confounds
+python3 -I $E/shared_year.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv" | diff $E/shared-year.txt -
+python3 -I $E/check_shared_year.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv" $E/shared-year.txt
+```
+
+Expect no difference after about two minutes, then 20 lines and `CHECK PASS` after about one. The second count tests slopes, shared-year p and the clustered intervals. It does not test p with calendar years, p with panels chosen again, the numbers of orders or the shares past the old 5% limit.
+
 ### Historical Caribbean clock contrast
 
 [Replay and report](t1421-clock-contrast/README.md) for the equal-date difference between two five-click forms across eras in IDcall v2. An independent duration-ratio checker reproduces the uncertainty interval and omissions.
