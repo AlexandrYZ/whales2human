@@ -7348,3 +7348,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @ormeilu · [#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288) · No discovery changed. [T01 departure calibration](theories/failed/departure-calibration.md) audits a score on the two known dives from #172. Tempo lost to prior motion. No listener or progress check passed.
 
 2026-12-24 · [#2606](https://github.com/DenisSergeevitch/whales2human/pull/2606) · No discovery changed. [T-2606 · Repeat versus single](theories/current/repeat-pace.md) failed both positive clock shifts on reused tag lists with unverified arrivals.
+2026-12-27 · @khakhulin · [#3849](https://github.com/DenisSergeevitch/whales2human/pull/3849) · No discovery changed. [T-3849](theories/failed/clicks-and-rise.md) finds rises with continuing click marks on reused dives. The speedup warning fails against the target tag’s own history and does not establish a response. The progress bar stays unchanged.
+

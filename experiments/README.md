@@ -66819,3 +66819,23 @@ python3 -I experiments/s19a-coda-ipi-vs-duration/check.py --data-dir "$D" --scor
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0441`, exact `p = 0.6860`, `13` days), and `CHECK_PASS max_diff=7.105e-15`.
 
+## T-3849 Does a warning of the last click also predict a rise?
+
+[Result](../theories/failed/clicks-and-rise.md) ·
+[Plan](clicks-and-rise/plan.md) · [Inputs, versions and full replay](clicks-and-rise/README.md).
+Set `DATA` to a private directory with S429C `clall.txt` and the ten S06
+files in the [manifest](clicks-and-rise/inputs.sha256).
+
+```sh
+cd experiments/clicks-and-rise
+D="$(mktemp -d)"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -IB test.py
+python3 -IB rise.py "$DATA" "$D/out"
+python3 -IB audit.py "$DATA" "$D/out"
+python3 -IB check.py "$DATA"
+```
+
+Expect six tests, 777 original pairs, 340 measured windows and 37
+rises with the click run still continuing. Keep `$D` private.
+
