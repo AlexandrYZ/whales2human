@@ -932,6 +932,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-124 · Reply adjacency audit](reply-adjacency.md) | Allowing intervening marks recovered 10.2% of the deficit, below the planned half. | Test the listener hypothesis on fresh synchronized tags with continuous coverage. |
 | [T-227 · Follow the caller’s earlier vertical pace](vertical-pace.md) | On 53 paired openings the five-second depth error rose from 0.28119 to 0.28250 m. | Separate shared motion before the first click from a later change by the second animal. |
 | [T-288 · Adult clicks predict contact with a calf](calf-contact.md) | Raising the chance of a new rubbing mark increased error on both test dates. | Match dive phase and distance, then verify contact independently. |
+| [T-4303 · Less search after a buzz](search-layer.md) | A one-second cut raised error 0.28% on one pair and saved 0.77% on the other against a past feeding profile. | Test mapped patches with measured arrival times. |
 | [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
 | [T-1259 · Buzz time after a clear minute](buzz-seconds.md) | Error fell by 0.05% on July 1 and rose by 0.04% on July 5. Even hindsight missed 1% on both. | Check arrivals and prey on new nearby pairs. |
 | [T-308 Rhythm choice](pace-choice.md) | Choosing the closer rhythm raised error against repeating the opening. | Localize both sources. |
