@@ -82,7 +82,7 @@ A call with fewer than 10 such cycles does not count.
 **9. Without a vote,** all printed whatever they say, all with one moment from every cycle:
 
 - leaving the surface more than 6 and at most 12 minutes later; the net way from 0 to 6, 6 to 12 and 12 to 18 minutes;
-- only calls while the whale comes up or is at the surface; only while the tag is 2 m deep or more; without each day; without 133b (question 2); first calls after ten minutes of silence;
+- only calls while the whale comes up or is at the surface; only while the tag is 2 m deep or more; without each day; every whale that wore a tag the same weight instead of every day, and days in a row taken as one (both *added 11:04 UTC*); without 133b (question 2); first calls after ten minutes of silence;
 - **the other readings of rule 5:** with the call's own cycle, as the rule was before [our early look](#what-we-have-seen), and with cycles between two deep dives only, without the first and the last stretch of a record;
 - as T-4386 compares: against the moments 15 to 54 minutes away, whatever the whale did then. That is every third minute from 48 to 15 minutes before the call and from 15 to 54 after it, if 18 minutes of the record follow, and at least 5 of them;
 - both questions together. The coda that is in both then counts twice, once for each whale;
@@ -140,3 +140,8 @@ What the program says of a moment, the point of the dive, its age and the silenc
 - **A word now needs both ways of counting (rules 6 to 8),** here and in the Azores. Off Norway the lean named above shows clearly. We took 4,669 quiet minutes of the Norwegian tags as if each were a call. What followed was .036 less than one moment from every cycle foretells (from .069 to .006 less), and .001 less than every minute alike foretells. Off Dominica it is .018 and .001 ([output](states.txt)). So the first way foretells a little too much sinking. That makes "less" and "unlikely" come too easily and "more" too seldom.
 - **This can take a word away and never give one.** Whatever one moment from every cycle says is printed as before, and all numbers published before are the same. In the rehearsal "more" comes as often as it did: in 3% and 2% of the studies with nothing there, in 80% and 84% if every second whale leaves. "Less" comes in 1% and 2% instead of 2% and 3% ([output](rehearse.txt)).
 - We do not let the second way speak alone. In the rehearsal it said "more" in 6% and 7% of the studies with nothing there.
+
+**28 December 2026, 11:04 UTC.** No rule with a vote has changed, and all outputs published before are the same.
+
+- **Two more lines without a vote, because a day is not always a new whale.** S19A names the wearers. The 17 calls of question 1 are of 10 whales, two of them on two days each: JOCASTA with 5 calls and FORK with 2. The 21 of question 2 were recorded on 8 whales, FORK again on two days. (The one of 103a has no name.) And 31 March and 1 April 2015, days 090 and 091, follow each other: 2 of the 17 calls and 11 of the 21 are from there. So each question is also counted with every whale the same weight, and with days in a row as one.
+- **By the clock.** In [T-4386](https://github.com/DenisSergeevitch/whales2human/pull/4386) the maintainer found a call after midnight that had been given the date of its file. Here a day is the one on which the tag was put on. By the starting times in S19A (`TagOnTime`) none of these calls comes after midnight, and no records of two days overlap. For 133a, with three calls of question 1, the table gives no time.

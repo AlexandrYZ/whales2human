@@ -57,11 +57,11 @@ class Record:
 
 def load(table, folder):
     """All tags of S19A with their depth. Focal 1: the wearer's own coda, 0 or empty: of another whale."""
-    codas = collections.defaultdict(list)
-    for line, r in enumerate(csv.DictReader(open(table, encoding="utf-8-sig", newline="")), 2): codas[r["Tag"].strip()].append((float(r["TsTo"]), float(r["TsTo"]) + float(r["Duration"]), "own" if r["Focal"].strip() in ("1", "1.0") else "other", line, r["Focal"].strip() != ""))
+    codas, whale = collections.defaultdict(list), {}
+    for line, r in enumerate(csv.DictReader(open(table, encoding="utf-8-sig", newline="")), 2): whale[r["Tag"].strip()] = r["Name"].strip(); codas[r["Tag"].strip()].append((float(r["TsTo"]), float(r["TsTo"]) + float(r["Duration"]), "own" if r["Focal"].strip() in ("1", "1.0") else "other", line, r["Focal"].strip() != ""))
     T = {}
     for tag, rows in codas.items():
-        f = [f for f in pathlib.Path(folder).glob("sw*prh*.mat") if re.fullmatch(rf"sw\d\d_{tag[2:]}prh.*\.mat", f.name)]; assert len(f) == 1, (tag, f); name = f[0].name.split("prh")[0]; T[name] = Record(name, f[0], rows)
+        f = [f for f in pathlib.Path(folder).glob("sw*prh*.mat") if re.fullmatch(rf"sw\d\d_{tag[2:]}prh.*\.mat", f.name)]; assert len(f) == 1, (tag, f); name = f[0].name.split("prh")[0]; T[name] = Record(name, f[0], rows); T[name].whale = whale[tag]
     return dict(sorted(T.items()))
 
 
@@ -139,15 +139,15 @@ def limits(seen, foretold, rng, draws=10000):
     e = (seen - foretold) * len(seen); return np.percentile(e[rng.integers(0, len(e), (draws, len(e)))].mean(1), [2.5, 97.5])
 
 
-def cases(T, C, who, what=Record.net, quiet=QUIET, keep=lambda T, tag, m: True, real=True, **rule):
-    """The calls of one question with their alike moments. real=False: what followed the real call is left out (nan)."""
+def cases(T, C, who, what=Record.net, quiet=QUIET, keep=lambda T, tag, m: True, real=True, unit=lambda r: r.day, **rule):
+    """The calls of one question with their alike moments. real=False: what followed the real call is left out (nan). unit: what has the same weight, by rule 6 the day."""
     twin, out, place = linked(T, C), [], {}
     for i, (tag, m, w, _) in enumerate(C):
         if w not in who or T[tag].state[m] == START or not keep(T, tag, m): continue
         A = alike(T, tag, m, quiet, **rule)
         if len(A) < 10: continue
         if rule.get("minutes"): A = one_by_one(A)
-        place[i] = len(out); out.append((T[tag].day, what(T[tag], m) if real else np.nan, [T[g].nets[j] if what is Record.net else [what(T[g], int(t)) for t in j] for g, j in A], names(T, A), place.get(twin.get(i))))
+        place[i] = len(out); out.append((unit(T[tag]), what(T[tag], m) if real else np.nan, [T[g].nets[j] if what is Record.net else [what(T[g], int(t)) for t in j] for g, j in A], names(T, A), place.get(twin.get(i))))
     return out
 
 
@@ -216,9 +216,16 @@ def word(chances):
     more, less = (max(c[k] for c in chances) <= LEVEL_P for k in (0, 1)); return "more than the moment foretells" if more else "less than the moment foretells" if less else "no difference shown"
 
 
-def line(name, x, rng, out=None, key=None):
+def in_a_row(T):
+    """Days in a row get the name of the first of them, as the same whales may have stayed."""
+    o = {}
+    for d in sorted({r.day for r in T.values()}): o[d] = o.get(f"{d[:5]}{int(d[5:]) - 1:03d}", d)
+    return o
+
+
+def line(name, x, rng, out=None, key=None, each="days"):
     if len({c[0] for c in x}) < 3: print(f"  {name:62s} too few"); return
-    days, s, f, D = lot(x, rng, DRAWS); more, a, b = answer(s, f, D); lo, hi = limits(s, f, rng); print(f"  {name:62s} {len(x):3d} calls, {len(days):2d} days | seen {s.sum():+.3f}, foretold {f.sum():+.3f}, more by {more:+.3f} ({lo:+.3f} to {hi:+.3f}) | chance of as much {a:.4f}, of as little {b:.4f}")
+    days, s, f, D = lot(x, rng, DRAWS); more, a, b = answer(s, f, D); lo, hi = limits(s, f, rng); print(f"  {name:62s} {len(x):3d} calls, {len(days):2d} {each} | seen {s.sum():+.3f}, foretold {f.sum():+.3f}, more by {more:+.3f} ({lo:+.3f} to {hi:+.3f}) | chance of as much {a:.4f}, of as little {b:.4f}")
     if out is not None:
         for k, d in enumerate(days): out.append([*key, d, sum(c[0] == d for c in x), len(days), f"{s[k]:.6f}", f"{f[k]:.6f}"] + [f"{v:.4f}" for v in D[k, :999]])
     return days, s, f, D, a, b, hi
@@ -243,6 +250,7 @@ def score(T, C, ten, write):
         go("only calls while the whale comes up or is at the surface", (who,), keep=lambda T, tag, m: T[tag].state[m] in (REST, RISING))
         go("only calls while the tag is 2 m deep or more", (who,), keep=lambda T, tag, m: T[tag].p[m] >= 2)
         for d in days: line(f"without {d}", [c[:4] + (None,) for c in x if c[0] != d], np.random.default_rng([SEED, q, 1]))
+        line("every whale that wore a tag the same weight, not every day", cases(T, C, (who,), unit=lambda r: r.whale), np.random.default_rng([SEED, q, 1]), each="whales"); first = in_a_row(T); go("days in a row taken as one", (who,), unit=lambda r: first[r.day])
         for name, rule in OTHER_READINGS: go(name, (who,), **rule)
         if who == "other": go("without 133b, whose list does not say which calls are its own", (who,), keep=lambda T, tag, m: tag != "sw16_133b")
         line("first calls after 10 min without one", cases(T, ten, (who,), quiet=600), np.random.default_rng([SEED, q, 1]))
