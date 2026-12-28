@@ -1,0 +1,149 @@
+Eight results without the 25 codas. whole: the published tables. other: the 25 rows belong to another whale and keep their place. without: the rows are missing.
+
+== experiments/who-clicks/dominica.py S19A (T-2686)
+-- whole
+spacing right in 429 of 470 (91.3%), the last readable caller in 249 (53.0%), the last caller with every coda in 240 (51.1%); left out 3 where both earlier codas begin together, 1 equally near to both
+each of 12 dates once: spacing 89.1%, the last readable caller 52.7%
+codas of the wearer 244 of 254, of the other whale 185 of 216
+-- other
+spacing right in 419 of 455 (92.1%), the last readable caller in 240 (52.7%), the last caller with every coda in 231 (50.8%); left out 3 where both earlier codas begin together, 1 equally near to both
+each of 11 dates once: spacing 91.2%, the last readable caller 52.0%
+codas of the wearer 240 of 247, of the other whale 179 of 208
+-- without
+spacing right in 419 of 455 (92.1%), the last readable caller in 240 (52.7%), the last caller with every coda in 231 (50.8%); left out 3 where both earlier codas begin together, 1 equally near to both
+each of 11 dates once: spacing 91.2%, the last readable caller 52.0%
+codas of the wearer 240 of 247, of the other whale 179 of 208
+
+== experiments/wearer_join.py D --rotations 100 (T-737, published with 499)
+-- whole
+retained intervals 1002, events 959, censored 43
+full fit beta (z_on, z_end, a, b, w) = 0.931412, -0.264517, -0.215795, 0.322005, -0.236867; HR cue 2.5381
+jackknife SE 0.062694; HR 95% CI 2.2446 to 2.8699
+rotations 100: E_rot 151.9500, rotated beta median 0.074006, mean 0.062199, p_upper 0.0099, p_lower 1.0000
+O 262; E_own 135.9031; O/E_own 1.9278; O/E_rot 1.7243
+VERDICT: supported
+-- other
+retained intervals 979, events 937, censored 42
+full fit beta (z_on, z_end, a, b, w) = 0.921329, -0.261477, -0.253292, 0.355949, -0.239559; HR cue 2.5126
+jackknife SE 0.062810; HR 95% CI 2.2216 to 2.8418
+rotations 100: E_rot 149.7700, rotated beta median 0.074830, mean 0.064058, p_upper 0.0099, p_lower 1.0000
+O 258; E_own 135.0792; O/E_own 1.9100; O/E_rot 1.7226
+VERDICT: supported
+-- without
+retained intervals 978, events 937, censored 41
+full fit beta (z_on, z_end, a, b, w) = 0.927085, -0.264963, -0.273220, 0.366550, -0.238615; HR cue 2.5271
+jackknife SE 0.063913; HR 95% CI 2.2296 to 2.8644
+rotations 100: E_rot 150.5000, rotated beta median 0.082931, mean 0.075601, p_upper 0.0099, p_lower 1.0000
+O 258; E_own 134.8252; O/E_own 1.9136; O/E_rot 1.7143
+VERDICT: supported
+
+== experiments/coda-contour-contagion/score.py --data-dir D (T-2434)
+-- whole
+VERDICT (per-tag modal-date rule): SUPPORTED_EXPLORATORY
+VERDICT (literal row-by-row S01 date rule): INCONCLUSIVE (n=371/12d, rel=+4.97%, exact_p=0.04248)
+Primary LODO: MSE0=0.144323 -> MSE1=0.135023, dMSE=+0.009301 (rel=+6.44%, 95% CI [+2.13%, +18.43%], exact_p=0.01221), pos_beta=12/12, mean_beta_A=+0.07911
+Post hoc coda-type control (all, n=409): type_alone=+5.11% (p=0.0037) | s_A beyond type=+0.98% (p=0.3149)
+Post hoc coda-type control (same-type, n=326): s_A beyond type=-1.59% (p=0.9932)
+Post hoc per-row S01 date (n=371/12d): rel=+4.97% (p=0.0425) | IPI-distinct (n=136/10d): rel=-1.08% (p=0.6377)
+Post hoc IPI-distinct (n=147/10d): rel=+17.20% (p=0.0068) | matched past=+0.021062 vs future=+0.017501
+Post hoc IPI-distinct excl 65535 (matched n=132): past=+0.022594 vs future=+0.021721
+Single-date deletions with p > 0.025: 4/12
+-- other
+VERDICT (per-tag modal-date rule): SUPPORTED_EXPLORATORY
+VERDICT (literal row-by-row S01 date rule): INCONCLUSIVE (n=365/12d, rel=+4.86%, exact_p=0.03003)
+Primary LODO: MSE0=0.144230 -> MSE1=0.135423, dMSE=+0.008806 (rel=+6.11%, 95% CI [+2.53%, +16.29%], exact_p=0.01074), pos_beta=12/12, mean_beta_A=+0.07114
+Post hoc coda-type control (all, n=401): type_alone=+4.96% (p=0.0010) | s_A beyond type=+0.83% (p=0.3220)
+Post hoc coda-type control (same-type, n=320): s_A beyond type=-1.42% (p=0.9814)
+Post hoc per-row S01 date (n=365/12d): rel=+4.86% (p=0.0300) | IPI-distinct (n=131/10d): rel=-0.81% (p=0.6367)
+Post hoc IPI-distinct (n=140/10d): rel=+16.52% (p=0.0654) | matched past=+0.024658 vs future=+0.030178
+Post hoc IPI-distinct excl 65535 (matched n=126): past=+0.026053 vs future=+0.034735
+Single-date deletions with p > 0.025: 1/12
+-- without
+VERDICT (per-tag modal-date rule): SUPPORTED_EXPLORATORY
+VERDICT (literal row-by-row S01 date rule): INCONCLUSIVE (n=365/12d, rel=+4.86%, exact_p=0.03003)
+Primary LODO: MSE0=0.144230 -> MSE1=0.135423, dMSE=+0.008806 (rel=+6.11%, 95% CI [+2.53%, +16.29%], exact_p=0.01074), pos_beta=12/12, mean_beta_A=+0.07114
+Post hoc coda-type control (all, n=401): type_alone=+4.96% (p=0.0010) | s_A beyond type=+0.83% (p=0.3220)
+Post hoc coda-type control (same-type, n=320): s_A beyond type=-1.42% (p=0.9814)
+Post hoc per-row S01 date (n=365/12d): rel=+4.86% (p=0.0300) | IPI-distinct (n=131/10d): rel=-0.81% (p=0.6367)
+Post hoc IPI-distinct (n=140/10d): rel=+16.52% (p=0.0654) | matched past=+0.024658 vs future=+0.030178
+Post hoc IPI-distinct excl 65535 (matched n=126): past=+0.026053 vs future=+0.034735
+Single-date deletions with p > 0.025: 1/12
+
+== experiments/exact-returns/run.py S03 S19A (T-3807), wearer alone
+-- whole
+S19A focal repeats groups 7 symbols 211 triples 197 returns 81
+day or chain: expected 80.585560 SD 3.477949 variable 6
+blocks: expected 79.072222 SD 1.939923 variable 6 range 72 87
+-- other
+S19A focal repeats groups 7 symbols 201 triples 187 returns 75
+day or chain: expected 75.185560 SD 3.443273 variable 6
+blocks: expected 73.572222 SD 1.874381 variable 6 range 67 81
+-- without
+S19A focal repeats groups 7 symbols 201 triples 187 returns 75
+day or chain: expected 75.185560 SD 3.443273 variable 6
+blocks: expected 73.572222 SD 1.874381 variable 6 range 67 81
+
+== experiments/opening-tempo-within-whale/score.py S19A S01 (#3181)
+-- whole
+VERDICT: REPLICATED_BOTH (S19A=True, S01=True)
+S19A_FOCAL_BY_IDN_TYPE     | n= 1288 dates= 10/ 13 dMAE=+0.073758 [+0.038083,+0.109814] won=  9/ 10 beta=+0.605776 [+0.578952,+0.710039] p_null=0.0050 het+=18/23
+S01_NAMED_BY_IDN_TYPE      | n= 2782 dates= 49/ 56 dMAE=+0.044005 [+0.030239,+0.059142] won= 40/ 49 beta=+0.555126 [+0.492934,+0.589455] p_null=0.0050 het+=36/47
+-- other
+VERDICT: REPLICATED_BOTH (S19A=True, S01=True)
+S19A_FOCAL_BY_IDN_TYPE     | n= 1264 dates= 10/ 13 dMAE=+0.073744 [+0.038079,+0.109794] won=  9/ 10 beta=+0.605311 [+0.578441,+0.712744] p_null=0.0050 het+=18/22
+S01_NAMED_BY_IDN_TYPE      | n= 2761 dates= 49/ 56 dMAE=+0.044340 [+0.030570,+0.059288] won= 40/ 49 beta=+0.554830 [+0.492925,+0.589295] p_null=0.0050 het+=36/46
+-- without
+VERDICT: REPLICATED_BOTH (S19A=True, S01=True)
+S19A_FOCAL_BY_IDN_TYPE     | n= 1264 dates= 10/ 13 dMAE=+0.073744 [+0.038079,+0.109794] won=  9/ 10 beta=+0.605311 [+0.578441,+0.712744] p_null=0.0050 het+=18/22
+S01_NAMED_BY_IDN_TYPE      | n= 2761 dates= 49/ 56 dMAE=+0.044340 [+0.030570,+0.059288] won= 40/ 49 beta=+0.554830 [+0.492925,+0.589295] p_null=0.0050 het+=36/46
+
+== experiments/sixth-after-six/run.py S19A (T-3148), the planned test. Pairs are (A made six or more, B went on)
+-- whole
+0 Counter({'rows': 2992, 'focal': 1116, 'no_A': 691, 'records': 151, 'dispute': 76, 'used_records': 42, 'prefix': 35, 'changed': 20, 'gap': 18}) 189
+Counter({(0, 0): 142, (0, 1): 29, (1, 0): 12, (1, 1): 6})
+mean [0.14186577948045836, 0.07881829983359036, 0.07865281122773478, 0.08104828866908378] misses Counter({0: 35, 1: 33, 2: 33, 3: 33})
+gain 0.00016548860585557934
+-- other
+0 Counter({'rows': 2992, 'focal': 1091, 'no_A': 680, 'records': 151, 'dispute': 76, 'used_records': 40, 'prefix': 29, 'changed': 20, 'gap': 18}) 184
+Counter({(0, 0): 142, (0, 1): 29, (1, 0): 7, (1, 1): 6})
+mean [0.2013895890042679, 0.09146396428353616, 0.08851042331776278, 0.09209500161182119] misses Counter({0: 35, 1: 32, 2: 32, 3: 32})
+gain 0.0029535409657733824
+-- without
+0 Counter({'rows': 2967, 'focal': 1091, 'no_A': 680, 'records': 151, 'dispute': 76, 'used_records': 40, 'prefix': 29, 'changed': 20, 'gap': 18}) 184
+Counter({(0, 0): 142, (0, 1): 29, (1, 0): 7, (1, 1): 6})
+mean [0.2013895890042679, 0.09146396428353616, 0.08851042331776278, 0.09209500161182119] misses Counter({0: 35, 1: 32, 2: 32, 3: 32})
+gain 0.0029535409657733824
+
+== experiments/ipi_roles.py S19A --dialogues S01 (T-71). Over all 19 tags 1,290 of 1,406 on whole and 1,286 of 1,381 on both others
+-- whole
+sw106a  2014-04-16  FRUIT       50   2.8375    29/50      27/55
+Pooled: 8/8 agree (100.0%), Wilson 95% 67.6-100.0%
+P2 verdict: INCONCLUSIVE (fewer than 20 discriminable links)
+P3 verdict: INCONCLUSIVE
+-- other
+sw106a  2014-04-16  FRUIT       25   2.8250    25/25      31/80
+Pooled: 8/8 agree (100.0%), Wilson 95% 67.6-100.0%
+P2 verdict: INCONCLUSIVE (fewer than 20 discriminable links)
+P3 verdict: INCONCLUSIVE
+-- without
+sw106a  2014-04-16  FRUIT       25   2.8250    25/25      27/55
+Pooled: 8/8 agree (100.0%), Wilson 95% 67.6-100.0%
+P2 verdict: INCONCLUSIVE (fewer than 20 discriminable links)
+P3 verdict: INCONCLUSIVE
+
+== experiments/stretch-change/score.py S19A (T-3760). It joins a list by row number, so without cannot be read. not usable: the 25 lines are added to FAULTS
+-- whole
+all 403 14 31.4682 33.1260 30.2598 35.7755 32.2679 36.0107 +1.6578
+G 312 13 34.1648 33.1790 32.1002 34.2078 32.3427 33.7554 -0.9858
+focal P 154 13 25.6388 25.3127 24.0300 26.3556 24.5528 26.5859 -0.3261
+no overlap 104 13 34.6740 33.7338 31.1290 39.5029 34.5949 37.6039 -0.9402
+-- other
+all 403 14 31.4682 33.1260 30.2598 35.7755 32.2679 36.0107 +1.6578
+G 312 13 34.1648 33.1790 32.1002 34.2078 32.3427 33.7554 -0.9858
+focal P 152 12 23.2122 24.7820 21.0544 26.2084 22.9381 26.0429 +1.5699
+no overlap 104 13 34.6740 33.7338 31.1290 39.5029 34.5949 37.6039 -0.9402
+-- not usable
+all 400 14 32.5858 34.5742 30.5376 38.1660 33.6020 37.5614 +1.9884
+G 311 13 35.0313 35.1843 32.5707 36.8741 33.9111 36.0257 +0.1530
+focal P 152 12 23.2122 24.7820 21.0544 26.2084 22.9381 26.0429 +1.5699
+no overlap 102 12 32.8001 32.5392 26.4396 40.0252 32.4513 35.4479 -0.2609

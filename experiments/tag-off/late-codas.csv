@@ -1,0 +1,762 @@
+program,answer,verdict_words,crossings,arguments,command_from,result_pages
+experiments/after-overlap/check_notes.py,too slow,,,$D,experiments/README.md:57729,theories/current/after-overlap.md theories/failed/joiner-duration-opportunity.md theories/failed/overlap-carry.md
+experiments/after-overlap/duration-risk-check.py,input missing or error,,,$D $D,experiments/README.md:3796,theories/current/after-overlap.md theories/failed/joiner-duration-opportunity.md theories/failed/overlap-carry.md
+experiments/after-overlap/duration-risk.py,input missing or error,,,$D --cases $D,experiments/README.md:3796,theories/current/after-overlap.md theories/failed/joiner-duration-opportunity.md theories/failed/overlap-carry.md
+experiments/after-overlap/rivals.py,too slow,,,$D,experiments/README.md:57729,theories/current/after-overlap.md theories/failed/joiner-duration-opportunity.md theories/failed/overlap-carry.md
+experiments/alike-control/check.py,input missing or error,,,ami.zip 0,experiments/README.md:55238,theories/current/alike-control.md
+experiments/alike-control/posthoc.py,input missing or error,,,ami.zip,experiments/README.md:55238,theories/current/alike-control.md
+experiments/alike-control/score.py,too slow,,,--self-check,experiments/README.md:55238,theories/current/alike-control.md
+experiments/alternating-cadence/score.py,moves only without the rows,same,0,$D/retag.csv $D/S01/sperm-whale-dialogues.csv,experiments/README.md:17155,theories/current/alternating-cadence.md
+experiments/alternating_voices.py,stops only without the rows,,,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --details,experiments/README.md:17169,theories/current/alternating-voices.md
+experiments/arrival-order/check.py,stops only without the rows,,,$D/S19A.csv tools/coda-pairs.csv,experiments/arrival-order/README.md:50,theories/current/arrival-order.md
+experiments/ascent-clock/score.py,moves only without the rows,same,0,$D,experiments/README.md:1478,theories/failed/ascent-clock.md
+experiments/attached-source/audit.py,input missing or error,,,$D,experiments/attached-source/README.md:66,theories/current/attached-source.md
+experiments/attached-source/bounds.py,input missing or error,,,$D,experiments/attached-source/README.md:66,theories/current/attached-source.md
+experiments/attached-source/draw.py,input missing or error,,,$D,experiments/attached-source/README.md:66,theories/current/attached-source.md
+experiments/attached-source/dual.py,input missing or error,,,$D,experiments/attached-source/README.md:89,theories/current/attached-source.md
+experiments/attached-source/search.py,input missing or error,,,$D $O/examples,experiments/attached-source/README.md:89,theories/current/attached-source.md
+experiments/attached-source/test_attached.py,same both ways,,,-v,experiments/attached-source/README.md:66,theories/current/attached-source.md
+experiments/attached-source/turn.py,input missing or error,,,$D $O/examples,experiments/attached-source/README.md:89,theories/current/attached-source.md
+experiments/attached-source/verify.py,input missing or error,,,$D,experiments/attached-source/README.md:66,theories/current/attached-source.md
+experiments/audience_identity_check.py,moves with the label,same,0,$D --cases $O/check.tsv,experiments/README.md:24426,theories/current/audience-identity.md
+experiments/audio_ipi.py,input missing or error,,,--s04 $O/S04 --s07 $O/S07 --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --out $D,experiments/README.md:33091,theories/current/audio-ipi.md theories/current/caller-audio.md
+experiments/audio_ipi_cases.py,input missing or error,,,--cases $O/cases.csv --s04 $O/S04 --s07 $O/S07 --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --out $O/png,experiments/README.md:33091,theories/current/audio-ipi.md
+experiments/audio_ipi_errors.py,input missing or error,,,$O/views.csv $O/adjudication $O/census --out $O/error-model.json --reach $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:33091,theories/current/audio-ipi.md
+experiments/backchannel.py,input missing or error,,,../sperm-whale-dialogues.csv,theories/current/backchannel.md:74,theories/current/backchannel.md
+experiments/balearic/balearic.py,stops only without the rows,,,$D/S01/sperm-whale-dialogues.csv --train-only,experiments/README.md:9611,discoveries/balearic-pace.md
+experiments/before-answer/score.py,too slow,,,$D,experiments/before-answer/README.md:12,theories/current/before-answer.md
+experiments/before-speaking/check.py,too slow,,,$D/retagged/codas.csv $D/S06,experiments/before-speaking/README.md:8,theories/current/woken.md
+experiments/before-speaking/score.py,too slow,,,$D/retagged/codas.csv $D/S06 --planted,experiments/before-speaking/README.md:8,theories/current/woken.md
+experiments/bend-order/check.py,input missing or error,,,$O/RETAG.csv,theories/current/bend-order.md:79,theories/current/bend-order.md
+experiments/bend-order/score.py,input missing or error,,,$O/RETAG.csv,theories/current/bend-order.md:79,theories/current/bend-order.md
+experiments/bend.py,moves with the label,same,0,$D --transfer --events,experiments/README.md:9175,theories/current/fourth-turn.md theories/failed/reversal.md
+experiments/braided_paths.py,moves only without the rows,same,0,$D/S19A/roles.csv --details,experiments/README.md:33615,theories/current/braided-paths.md
+experiments/buzz-ends-on-tags/after.py,too slow,,,$D/clall.txt CALLS BUZZES sw17_196a_data.mat,experiments/buzz-ends-on-tags/README.md:23,theories/current/tagged-buzz-ends.md
+experiments/buzz-ends-on-tags/ends.py,input missing or error,,,read $D/clall.txt CALLS public,experiments/buzz-ends-on-tags/README.md:23,theories/current/tagged-buzz-ends.md
+experiments/buzz-ends-on-tags/sonar.py,input missing or error,,,$D/clall.txt CALLS Supplementary_data.Rdata,experiments/buzz-ends-on-tags/README.md:23,theories/current/tagged-buzz-ends.md
+experiments/buzz-ends-on-tags/two_recorders.py,too slow,,,$D/clall.txt,experiments/buzz-ends-on-tags/README.md:23,theories/current/tagged-buzz-ends.md
+experiments/buzz-goes-down/norway.py,input missing or error,,,$D/clall.txt $O/Supplementary_data.Rdata,experiments/README.md:56233,theories/current/two-companions.md theories/failed/buzz-goes-down.md
+experiments/calf_posture.py,moves with the label,same,0,$D $O/stay.log,experiments/README.md:13092,theories/current/calf-stay.md
+experiments/california_second_look.py,same both ways,,,,experiments/README.md:5300,theories/current/california-codas.md
+experiments/call-entropy/score.py,input missing or error,,,$O/S02.csv $D/S19A.csv --real,experiments/call-entropy/README.md:8,theories/current/call-entropy.md
+experiments/call-entropy/seeds.py,input missing or error,,,$O/S02.csv $D/S19A.csv --part=0,experiments/call-entropy/README.md:8,theories/current/call-entropy.md
+experiments/caller-checks/cheap_path.py,input missing or error,,,$D,experiments/caller-checks/cheap_path.md:20,theories/current/caller-checks.md
+experiments/caller-depth/score.py,stops only without the rows,,,--timing $D/dswp-2014-2016-retagged-maor-2025.csv --vowels $D/codamd.csv,experiments/README.md:56508,theories/current/caller-depth.md
+experiments/caller-place/callers.py,input missing or error,,,"copies CLICKS $O/calls.csv BLE2018-384,BLE2019-705 $O/open.csv",experiments/README.md:50122,theories/current/caller-place.md
+experiments/caller-place/figure.py,input missing or error,,,,experiments/README.md:50122,theories/current/caller-place.md
+experiments/caller_audio.py,input missing or error,,,--s04 $O/S04 --s07 $O/S07 --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:33017,theories/current/caller-audio.md
+experiments/catch_up_check.py,input missing or error,,,$D --gate,experiments/README.md:36797,theories/current/catch-up.md
+experiments/catch_up_forecast_check.py,input missing or error,,,$D --gate,experiments/README.md:37389,theories/current/catch-up-forecast.md
+experiments/catch_up_posthoc.py,input missing or error,,,$D,experiments/README.md:36797,theories/current/catch-up-forecast.md theories/current/catch-up.md
+experiments/catch_up_rivals.py,input missing or error,,,$D,experiments/README.md:36797,theories/current/catch-up.md
+experiments/check_follower_age.py,input missing or error,,,../retag.csv,theories/current/follower-age.md:151,theories/current/follower-age.md
+experiments/chorus_join.py,too slow,,,$D --details --cases $O/cases.tsv,experiments/README.md:20848,theories/current/chorus-join.md
+experiments/chorus_join_check.py,moves with the label,same,19,$D --cases $O/check.tsv --shuffles 0,experiments/README.md:20848,theories/current/chorus-join.md
+experiments/claims-multiplicity/w01.py,input missing or error,,,$D,experiments/README.md:57824,discoveries/fourth-click.md theories/current/ending-guide.md
+experiments/claims-multiplicity/w04.py,input missing or error,,,$D,experiments/README.md:57824,discoveries/fourth-click.md theories/current/ending-guide.md
+experiments/click-bend/fingerprint.py,same both ways,,,$D --list,experiments/click-bend/README.md:53,theories/current/shared-rhythm.md
+experiments/click-bend/position.py,input missing or error,,,$D $O/stereo,experiments/click-bend/README.md:53,theories/current/shared-rhythm.md
+experiments/click-bend/recount.py,input missing or error,,,$D,experiments/click-bend/README.md:53,theories/current/shared-rhythm.md
+experiments/click-by-click/after.py,input missing or error,,,--s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --s04 $O/S04 --s62r $O/S62R,experiments/README.md:4152,theories/failed/click-by-click.md
+experiments/click-by-click/score.py,input missing or error,,,count --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --s04 $O/S04 --s62r $O/S62R,experiments/README.md:4152,theories/failed/click-by-click.md
+experiments/click-restart/check.py,too slow,,,$D,experiments/click-restart/README.md:10,theories/current/click-restart.md
+experiments/click_avoid.py,too slow,,,$D --posthoc,experiments/README.md:24468,theories/current/click-avoidance.md
+experiments/click_avoid_check.py,too slow,,,$D --cases $O/check.tsv --posthoc,experiments/README.md:24468,theories/current/click-avoidance.md
+experiments/clock-cutoff/availability.py,input missing or error,,,$D --cache $O/prefix,experiments/clock-cutoff/README.md:33,theories/current/clock-cutoff.md
+experiments/clock-cutoff/check.py,same both ways,,,,experiments/clock-cutoff/README.md:10,theories/current/clock-cutoff.md
+experiments/clock-cutoff/startup.py,input missing or error,,,$D --cache $O/prefix,experiments/clock-cutoff/README.md:33,theories/current/clock-cutoff.md
+experiments/clock-cutoff/test_delayed.py,same both ways,,,,experiments/clock-cutoff/README.md:10,theories/current/clock-cutoff.md
+experiments/clock-recovery/ceiling.py,too slow,,,$D,experiments/clock-recovery/README.md:58,theories/current/shared-rhythm.md theories/failed/fifth-clock.md
+experiments/clock-recovery/check.py,too slow,,,$D,experiments/clock-recovery/README.md:58,theories/current/shared-rhythm.md theories/failed/fifth-clock.md
+experiments/clock-recovery/recover.py,too slow,,,$D,experiments/clock-recovery/README.md:58,theories/current/shared-rhythm.md theories/failed/fifth-clock.md
+experiments/closing-control/control.py,input missing or error,,,$D $D/retag.csv $s,experiments/README.md:56831,theories/current/goodbye-control.md
+experiments/closing-control/phone.py,same both ways,,,$D $D/retag.csv $s,experiments/README.md:56834,theories/current/goodbye-control.md
+experiments/closing-control/phone_after.py,input missing or error,,,$D $D/retag.csv,experiments/README.md:56831,theories/current/goodbye-control.md
+experiments/closing-control/phone_review.py,input missing or error,,,$D $D/retag.csv,experiments/README.md:56831,theories/current/goodbye-control.md
+experiments/closing-control/phone_words.py,input missing or error,,,$D $D/retag.csv,experiments/README.md:56831,theories/current/goodbye-control.md
+experiments/closing-control/whale_again.py,moves with the label,same,4,$D/retag.csv,experiments/README.md:56831,theories/current/goodbye-control.md
+experiments/closing-support/field.py,input missing or error,,,$mode $D --workers 3,experiments/closing-support/README.md:27,theories/current/closing-support.md
+experiments/closing-support/matching.py,input missing or error,,,$D $D,experiments/closing-support/README.md:27,theories/current/closing-support.md
+experiments/closing-support/selection.py,input missing or error,,,$D,experiments/closing-support/README.md:156,theories/current/closing-support.md
+experiments/closing-support/strict.py,too slow,,,$D,experiments/closing-support/README.md:224,theories/current/closing-support.md
+experiments/closing-support/summary.py,input missing or error,,,$D,experiments/closing-support/README.md:27,theories/current/closing-support.md
+experiments/coda-bout-tempo-drift/check.py,input missing or error,,,--data-dir $D --score-json $O/t2680.json,experiments/README.md:2776,theories/failed/coda-bout-tempo-drift.md
+experiments/coda-bout-tempo-drift/score.py,too slow,,,--data-dir $D --json-out $O/t2680.json,experiments/README.md:2776,theories/failed/coda-bout-tempo-drift.md
+experiments/coda-contour-contagion/check.py,moves with the label,same,0,--data-dir $D --compare-json $O/t2434.json,experiments/README.md:3551,theories/current/coda-contour-contagion.md
+experiments/coda-contour-contagion/score.py,moves with the label,same,23,--data-dir $D --json-out $O/t2434.json,experiments/README.md:3551,theories/current/coda-contour-contagion.md
+experiments/coda-contour-may-transfer/check.py,input missing or error,,,--data-dir $D --compare-json $O/t2441.json,experiments/README.md:3539,theories/failed/coda-contour-may-transfer.md
+experiments/coda-contour-may-transfer/score.py,input missing or error,,,--data-dir $D --json-out $O/t2441.json,experiments/README.md:3539,theories/failed/coda-contour-may-transfer.md
+experiments/coda-echolocation-pause/score.py,too slow,,,--data-dir $D --json-out $O/t2415.json,experiments/README.md:3608,theories/failed/coda-echolocation-pause.md
+experiments/coda-in-progress/audit.py,input missing or error,,,$D ../behaviour-labels/deployments.csv results,experiments/coda-in-progress/README.md:25,theories/current/array-phantoms.md theories/current/coda-in-progress.md theories/failed/late-flanks.md
+experiments/coda-in-progress/verify_news.py,input missing or error,,,$D ../behaviour-labels/deployments.csv results,experiments/coda-in-progress/README.md:25,theories/current/array-phantoms.md theories/current/coda-in-progress.md theories/failed/late-flanks.md
+experiments/coda-midpoint/check.py,input missing or error,,,$D/retagged.csv $O/S04,experiments/README.md:5019,theories/failed/coda-midpoint.md
+experiments/coda-midpoint/pair.py,stops only without the rows,,,$D,experiments/README.md:5047,theories/failed/coda-midpoint.md
+experiments/coda-midpoint/score.py,input missing or error,,,$D/retagged.csv $O/S04 --cases,experiments/README.md:5019,theories/failed/coda-midpoint.md
+experiments/coda_1095.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:42248,theories/current/coda-1095.md
+experiments/coda_1095_check.py,moves only without the rows,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:42251,theories/current/coda-1095.md
+experiments/coda_exit_contour.py,input missing or error,,,--dialogues $D/dialogues.csv --windows $O/windows.csv --events $O/events.csv,theories/current/coda-exit-contour.md:46,theories/current/coda-exit-contour.md
+experiments/coda_exit_contour_verify.py,input missing or error,,,--dialogues $D/dialogues.csv --windows $O/windows.csv --events $O/events.csv,theories/current/coda-exit-contour.md:46,theories/current/coda-exit-contour.md
+experiments/coda_order_reversibility.py,input missing or error,,,$D --all,experiments/README.md:52711,theories/current/coda-order-reversibility.md
+experiments/coda_order_reversibility_check.py,same both ways,,,$D --workers 8,experiments/README.md:52714,theories/current/coda-order-reversibility.md
+experiments/coda_order_reversibility_diagnostics.py,input missing or error,,,$D,experiments/README.md:52711,theories/current/coda-order-reversibility.md
+experiments/cold-head/check.py,moves with the label,same,0,$D/S19A.csv $D/S06,experiments/cold-head/README.md:8,theories/current/cold-head.md
+experiments/cold-head/flutter.py,moves with the label,same,0,$D/S19A.csv $D/S06,experiments/cold-head/README.md:8,theories/current/cold-head.md
+experiments/cold-head/score.py,too slow,,,$D/S19A.csv $D/S06 --planted,experiments/cold-head/README.md:8,theories/current/cold-head.md
+experiments/cold-head/spread.py,moves with the label,same,0,$D/S19A.csv $D/S06,experiments/cold-head/README.md:8,theories/current/cold-head.md
+experiments/companion-stop/checks.py,too slow,,,$D/clall.txt,experiments/README.md:21806,theories/current/companion-stop.md theories/current/first-click-cue.md theories/current/hunt-slots.md theories/failed/come-closer.md
+experiments/companion-stop/slots.py,too slow,,,$D/clall.txt,experiments/README.md:21762,theories/current/companion-stop.md theories/current/first-click-cue.md theories/current/hunt-slots.md theories/failed/come-closer.md
+experiments/companion-stop/test_checks.py,same both ways,,,,experiments/companion-stop/review.md:111,theories/current/companion-stop.md theories/current/first-click-cue.md theories/current/hunt-slots.md theories/failed/come-closer.md
+experiments/content_match.py,too slow,,,$D,experiments/README.md:47411,theories/current/content-match.md
+experiments/count-clock-screen/check.py,same both ways,,,$D $O/inventory.txt,experiments/count-clock-screen/README.md:16,theories/current/historical-count-clock.md
+experiments/count-clock-screen/run.py,same both ways,,,$D --overlap --details,experiments/count-clock-screen/README.md:16,theories/current/historical-count-clock.md
+experiments/count-surprise/check.py,moves with the label,same,0,$D/S01/sperm-whale-dialogues.csv $D/S06,experiments/README.md:4891,theories/current/count-repeat-transfer.md theories/current/count-surprise.md theories/current/may-five.md theories/failed/rise-duration.md
+experiments/count-surprise/transfer_check.py,input missing or error,,,$D/S01/sperm-whale-dialogues.csv $D/S06 $D/S19A.csv $O/S04,experiments/README.md:4923,theories/current/count-repeat-transfer.md theories/current/count-surprise.md theories/current/may-five.md theories/failed/rise-duration.md
+experiments/coupled-labels/audit.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D experiments/behaviour-labels/deployments.csv,experiments/coupled-labels/README.md:62,theories/current/coupled-labels.md
+experiments/coupled-labels/check.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D experiments/behaviour-labels/deployments.csv,experiments/coupled-labels/README.md:62,theories/current/coupled-labels.md
+experiments/course-map/course_map.py,too slow,,,$D/S06 $D/clall.txt $D/retag.csv --extra,experiments/README.md:56179,theories/current/two-companions.md theories/failed/course-map.md
+experiments/course-map/review.py,too slow,,,$D,experiments/README.md:56332,theories/current/two-companions.md theories/failed/course-map.md
+experiments/covered/around.py,moves with the label,same,0,$D/retagged/codas.csv $D/S06,experiments/covered/README.md:8,theories/current/covered-calls.md
+experiments/covered/missing.py,moves only without the rows,same,0,$D/retagged/codas.csv $D/S06,experiments/covered/README.md:8,theories/current/covered-calls.md
+experiments/covered/runs.py,too slow,,,$D/retagged/codas.csv $D/S06,experiments/covered/README.md:8,theories/current/covered-calls.md
+experiments/credit-consistent-alternation/check.py,same both ways,,,$D/retag.csv $D/S01/sperm-whale-dialogues.csv,experiments/README.md:35651,theories/current/shared-rhythm.md
+experiments/credit-consistent-alternation/score.py,same both ways,,,$D/retag.csv $D/S01/sperm-whale-dialogues.csv,experiments/README.md:35651,theories/current/shared-rhythm.md
+experiments/cross-ocean-coda-adjacent-gap-corr/check.py,input missing or error,,,--data-dir $D --score-json $O/t2955.json,experiments/README.md:1925,theories/current/cross-ocean-coda-adjacent-gap-corr.md
+experiments/cross-ocean-coda-adjacent-gap-corr/score.py,input missing or error,,,--data-dir $D --json-out $O/t2955.json,experiments/README.md:1925,theories/current/cross-ocean-coda-adjacent-gap-corr.md
+experiments/cross-ocean-coda-duration-cv/check.py,input missing or error,,,--data-dir $D --score-json $O/t2931.json,experiments/README.md:2122,theories/current/cross-ocean-coda-duration-cv.md
+experiments/cross-ocean-coda-duration-cv/score.py,input missing or error,,,--data-dir $D --json-out $O/t2931.json,experiments/README.md:2122,theories/current/cross-ocean-coda-duration-cv.md
+experiments/cross-ocean-coda-duration-cv/variance_ratio.py,moves with the label,same,0,--data-dir $D,experiments/README.md:2122,theories/current/cross-ocean-coda-duration-cv.md
+experiments/cross-ocean-coda-linear-vs-curved-contour/check.py,input missing or error,,,--data-dir $D --score-json $O/t2957.json,experiments/README.md:1897,theories/current/cross-ocean-coda-linear-vs-curved-contour.md
+experiments/cross-ocean-coda-linear-vs-curved-contour/score.py,input missing or error,,,--data-dir $D --json-out $O/t2957.json,experiments/README.md:1897,theories/current/cross-ocean-coda-linear-vs-curved-contour.md
+experiments/cross-ocean-coda-opening-vs-closing-var/check.py,input missing or error,,,--data-dir $D --score-json $O/t2953.json,experiments/README.md:1951,theories/current/cross-ocean-coda-opening-vs-closing-var.md
+experiments/cross-ocean-coda-opening-vs-closing-var/score.py,input missing or error,,,--data-dir $D --json-out $O/t2953.json,experiments/README.md:1951,theories/current/cross-ocean-coda-opening-vs-closing-var.md
+experiments/cross-ocean-coda-tempo-lag1-autocorr/check.py,input missing or error,,,--data-dir $O/coda_data --score-json $O/t2984.json,theories/current/cross-ocean-coda-tempo-lag1-autocorr.md:36,theories/current/cross-ocean-coda-tempo-lag1-autocorr.md
+experiments/cross-ocean-coda-tempo-lag1-autocorr/score.py,input missing or error,,,--data-dir $O/coda_data --json-out $O/t2984.json,theories/current/cross-ocean-coda-tempo-lag1-autocorr.md:36,theories/current/cross-ocean-coda-tempo-lag1-autocorr.md
+experiments/cross-ocean-gap-elasticity/check.py,input missing or error,,,--data-dir $D --primary-json $O/t2631.json,experiments/README.md:61100,theories/current/cross-ocean-gap-elasticity.md
+experiments/cross-ocean-gap-elasticity/score.py,too slow,,,--data-dir $D --out $O/t2631.json,experiments/README.md:61100,theories/current/cross-ocean-gap-elasticity.md
+experiments/cross-ocean-gap-shuffle-audit/check.py,input missing or error,,,--data-dir $D --primary-json $O/results.json,experiments/README.md:60802,theories/current/cross-ocean-gap-shuffle-audit.md
+experiments/cross-ocean-gap-shuffle-audit/score.py,input missing or error,,,--data-dir $D --out $O/results.json,experiments/README.md:60802,theories/current/cross-ocean-gap-shuffle-audit.md
+experiments/cue_envelope.py,input missing or error,,,$D,experiments/README.md:43139,theories/current/cue-envelope.md
+experiments/cue_sources.py,input missing or error,,,$D,experiments/README.md:43139,theories/current/cue-envelope.md
+experiments/date-weights/check.py,too slow,,,$D,experiments/README.md:22014,theories/current/date-weights.md
+experiments/date-weights/replies.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv --score once,experiments/README.md:22014,theories/current/date-weights.md
+experiments/date-weights/sensitivity.py,too slow,,,$D lead,experiments/README.md:22014,theories/current/date-weights.md
+experiments/depth_credit_coverage.py,moves only without the rows,same,0,--retag $D/retag.csv --tags $D/S06,experiments/README.md:40923,theories/current/depth-credit.md
+experiments/descent-coordination/verify.py,stops only without the rows,,,$D,experiments/descent-coordination/README.md:14,theories/current/array-phantoms.md theories/failed/descent-coordination.md
+experiments/descent-splits/audit.py,input missing or error,,,DIR,experiments/descent-splits/README.md:66,theories/current/joint-starts-by-stage.md
+experiments/dialogue-return/check.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D,experiments/README.md:17179,theories/current/dialogue-return.md
+experiments/dialogue-seven-forecast/opener_bounds_check.py,input missing or error,,,$D/s19a.csv $O/opener-bounds.json,experiments/dialogue-seven-forecast/opener-bounds.md:46,theories/current/dialogue-seven-forecast.md theories/current/opener-completion-refits.md theories/failed/opener-stability.md
+experiments/dialogue-seven-forecast/opener_crosswalk.py,stops only without the rows,,,$D/s19a.csv $D/s01.csv experiments/dialogue-seven-forecast/opener-bounds.json,experiments/dialogue-seven-forecast/opener-crosswalk.md:59,theories/current/dialogue-seven-forecast.md theories/current/opener-completion-refits.md theories/failed/opener-stability.md
+experiments/dialogue-seven-forecast/recount.py,moves only without the rows,same,0,$D/s19a.csv,experiments/dialogue-seven-forecast/README.md:10,theories/current/dialogue-seven-forecast.md theories/current/opener-completion-refits.md theories/failed/opener-stability.md
+experiments/dialogue-seven-forecast/selection_recount.py,input missing or error,,,$D/s19a.csv $O/selection-result.json,experiments/dialogue-seven-forecast/selection-audit.md:31,theories/current/dialogue-seven-forecast.md theories/current/opener-completion-refits.md theories/failed/opener-stability.md
+experiments/dialogue-seven-forecast/transition_crosswalk.py,stops only without the rows,,,$D/s19a.csv $D/s01.csv experiments/dialogue-seven-forecast/result.json,experiments/dialogue-seven-forecast/transition-crosswalk-plan.md:22,theories/current/dialogue-seven-forecast.md theories/current/opener-completion-refits.md theories/failed/opener-stability.md
+experiments/direct-worlds/audit.py,input missing or error,,,$D,experiments/direct-worlds/README.md:59,theories/current/direct-worlds.md
+experiments/discovery-numbers/recount.py,too slow,,,$D,experiments/discovery-numbers/README.md:80,discoveries/fourth-click-tail-transfer.md theories/current/near-collision-cross-ocean.md
+experiments/discovery-numbers/smooth_starts.py,input missing or error,,,$D,experiments/discovery-numbers/README.md:80,discoveries/fourth-click-tail-transfer.md theories/current/near-collision-cross-ocean.md
+experiments/dive-call-islands/count.py,input missing or error,,,$O/S28V.xlsx $O/S02.csv $O/S782M.csv $D/S19A.csv,experiments/mediterranean-repeats/README.md:148,theories/current/dive-call-islands.md
+experiments/dive-order/clocks.py,input missing or error,,,photographs.xlsx $D/retagged.csv S06/,experiments/dive-order/README.md:11,theories/current/dive-order.md theories/failed/vertical-persistence.md
+experiments/dive-order/depth_check.py,input missing or error,,,photographs.xlsx $D/retagged.csv S06/,experiments/dive-order/README.md:11,theories/current/dive-order.md theories/failed/vertical-persistence.md
+experiments/dive-order/two_cameras.py,input missing or error,,,photographs.xlsx $D/retagged.csv S06/,experiments/dive-order/README.md:11,theories/current/dive-order.md theories/failed/vertical-persistence.md
+experiments/dive-risk/historical.py,too slow,,,$D $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/dive-risk/README.md:44,theories/current/dive-risk.md
+experiments/dive-risk/reissue.py,too slow,,,$D $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/dive-risk/README.md:44,theories/current/dive-risk.md
+experiments/dive-transfer/calibrate.py,too slow,,,,experiments/dive-transfer/README.md:14,theories/current/dive-transfer.md
+experiments/dive-transfer/check.py,same both ways,,,,experiments/dive-transfer/README.md:14,theories/current/dive-transfer.md
+experiments/dive-transfer/forecast.py,input missing or error,,,train $O/GULF,experiments/dive-transfer/README.md:14,theories/current/dive-transfer.md
+experiments/dive-trend/audit.py,input missing or error,,,$D,experiments/dive-trend/README.md:83,theories/current/dive-trend.md
+experiments/dive-trend/cohort.py,input missing or error,,,$D,experiments/dive-trend/README.md:148,theories/current/dive-trend.md
+experiments/dive.py,same both ways,,,,experiments/README.md:7635,theories/current/deep-rise.md theories/current/last-ascent.md theories/current/one-sided-range.md theories/current/overlap-repeat.md
+experiments/dive_depth_check.py,too slow,,,$D,experiments/README.md:23275,theories/current/dive-depth.md
+experiments/divergent_clock.py,input missing or error,,,$D,experiments/README.md:57262,theories/current/divergent-clock.md
+experiments/double-marks/check.py,too slow,,,$D,experiments/README.md:3260,theories/current/double-marks.md
+experiments/double-marks/double_marks.py,moves with the label,same,0,$D counts,experiments/README.md:3260,theories/current/double-marks.md
+experiments/duet/check.py,input missing or error,,,$D,experiments/duet/README.md:63,theories/current/shared-rhythm.md
+experiments/early-spectrum/check.py,input missing or error,,,$D,experiments/early-spectrum/README.md:48,theories/current/early-spectrum.md
+experiments/early_entry.py,input missing or error,,,$D --details,experiments/README.md:16714,theories/current/within-rhythm.md theories/failed/background-tempo.md theories/failed/duet-history.md
+experiments/end-lock/carry.py,input missing or error,,,$D,experiments/end-lock/README.md:76,theories/current/shared-rhythm.md theories/failed/end-lock.md
+experiments/end-lock/check.py,input missing or error,,,$D,experiments/end-lock/README.md:76,theories/current/shared-rhythm.md theories/failed/end-lock.md
+experiments/end-lock/rounds.py,input missing or error,,,,experiments/contact-35/README.md:75,theories/current/shared-rhythm.md theories/failed/end-lock.md
+experiments/end-lock/specificity.py,input missing or error,,,$D,experiments/end-lock/README.md:76,theories/current/shared-rhythm.md theories/failed/end-lock.md
+experiments/end-lock/tags.py,input missing or error,,,$D,experiments/end-lock/README.md:76,theories/current/shared-rhythm.md theories/failed/end-lock.md
+experiments/end-swap/audit_swap.py,input missing or error,,,$D $D experiments,experiments/end-swap/README.md:39,theories/current/end-swap.md
+experiments/ending-sound/ending_sound.py,input missing or error,,,$D/S01/sperm-whale-dialogues.csv $O/S07,experiments/ending-sound/README.md:27,theories/current/ending-sound.md
+experiments/endings_floor.py,input missing or error,,,--dominica $D/S01/sperm-whale-dialogues.csv --birth $O/Haifa_annotations.csv,theories/current/endings.md:64,theories/current/endings.md
+experiments/entry-clock/challenge.py,input missing or error,,,$D,experiments/entry-clock/README.md:97,theories/current/shared-rhythm.md theories/failed/entry-clock.md
+experiments/entry-clock/schedule.py,input missing or error,,,$D,experiments/entry-clock/README.md:97,theories/current/shared-rhythm.md theories/failed/entry-clock.md
+experiments/entry-clock/verify.py,input missing or error,,,$D,experiments/entry-clock/README.md:97,theories/current/shared-rhythm.md theories/failed/entry-clock.md
+experiments/exact-returns/examples.py,same both ways,,,,experiments/exact-returns/README.md:16,theories/current/exact-returns.md
+experiments/exact-returns/phase.py,moves with the label,same,0,$D/S19A.csv,experiments/exact-returns/README.md:16,theories/current/exact-returns.md
+experiments/exact-returns/roles.py,too slow,,,$D/S03.csv $D/S19A.csv,experiments/exact-returns/README.md:16,theories/current/exact-returns.md
+experiments/exact-returns/run.py,moves with the label,same,0,$D/S03.csv $D/S19A.csv,experiments/exact-returns/README.md:16,theories/current/exact-returns.md
+experiments/exchange-overlap-carry/check.py,input missing or error,,,--data $D --result $O/result.json --out $O/check.json,experiments/README.md:3777,theories/failed/overlap-carry.md
+experiments/exchange-overlap-carry/diag.py,input missing or error,,,--data $D --out $O/diag.json,experiments/README.md:3777,theories/failed/overlap-carry.md
+experiments/exchange-overlap-carry/disputed_credits.py,input missing or error,,,--data $D --result $O/result.json --out $O/disputed_credits.json,experiments/README.md:3777,theories/failed/overlap-carry.md
+experiments/exchange-overlap-carry/fragility.py,input missing or error,,,--data $D --result $O/result.json --out $O/fragility.json,experiments/README.md:3777,theories/failed/overlap-carry.md
+experiments/exchange-overlap-carry/score.py,input missing or error,,,--data $D --out $O/result.json,experiments/README.md:3777,theories/failed/overlap-carry.md
+experiments/exchange-overlap-carry/timing_split.py,input missing or error,,,--data $D --result $O/result.json --out $O/timing_split.json,experiments/README.md:3777,theories/failed/overlap-carry.md
+experiments/exchange-state/both_tags.py,same both ways,,,$D,experiments/exchange-state/README.md:34,theories/current/exchange-state.md theories/failed/within-type-tempo-bimodality.md
+experiments/exchange-state/checks.py,too slow,,,$D,experiments/exchange-state/README.md:11,theories/current/exchange-state.md theories/failed/within-type-tempo-bimodality.md
+experiments/exchange-state/dives.py,same both ways,,,$D,experiments/exchange-state/README.md:34,theories/current/exchange-state.md theories/failed/within-type-tempo-bimodality.md
+experiments/exchange-state/new_tags.py,input missing or error,,,$O/CODAS.csv $O/DEPTH.csv,experiments/exchange-state/README.md:27,theories/current/exchange-state.md theories/failed/within-type-tempo-bimodality.md
+experiments/exchange-state/own.py,same both ways,,,$D,experiments/exchange-state/README.md:34,theories/current/exchange-state.md theories/failed/within-type-tempo-bimodality.md
+experiments/exchange-state/score.py,too slow,,,$D --open,experiments/exchange-state/README.md:11,theories/current/exchange-state.md theories/failed/within-type-tempo-bimodality.md
+experiments/extra-click/score.py,input missing or error,,,$D --rows,experiments/extra-click/README.md:13,theories/current/extra-click.md
+experiments/extra-deadline/check.py,moves only without the rows,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,theories/current/extra-deadline.md:119,theories/current/extra-deadline.md
+experiments/extra-deadline/score.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv --rows,theories/current/extra-deadline.md:119,theories/current/extra-deadline.md
+experiments/fast-call-surface/by_type.py,input missing or error,,,$D/dswp-2014-2016-retagged-maor-2025.csv $D/sperm-whale-dialogues.csv $O/depth,experiments/README.md:61454,theories/current/quick-call-at-surface.md
+experiments/fast-call-surface/check.py,input missing or error,,,$O/Haifa_annotations.csv $D/DominicaCodas.csv $O/remote $D/dswp-2014-2016-retagged-maor-2025.csv $O/depth,experiments/README.md:61454,theories/current/quick-call-at-surface.md
+experiments/fast-call-surface/made_up.py,input missing or error,,,$O/Haifa_annotations.csv $D/dswp-2014-2016-retagged-maor-2025.csv 400,experiments/README.md:61454,theories/current/quick-call-at-surface.md
+experiments/fast-call-surface/pairs.py,input missing or error,,,$D/dswp-2014-2016-retagged-maor-2025.csv $D/sperm-whale-dialogues.csv $O/depth,experiments/README.md:61454,theories/current/quick-call-at-surface.md
+experiments/fast-call-surface/tags.py,input missing or error,,,$D/dswp-2014-2016-retagged-maor-2025.csv $D/sperm-whale-dialogues.csv $O/depth,experiments/README.md:61454,theories/current/quick-call-at-surface.md
+experiments/final-gap-bend/audit.py,moves with the label,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/final-gap-bend/results.md:51,theories/current/shared-rhythm.md
+experiments/final-gap-bend/check.py,moves with the label,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/final-gap-bend/results.md:51,theories/current/shared-rhythm.md
+experiments/finish-for-me/challenge.py,input missing or error,,,../finish22,theories/current/finish-for-me.md:154,theories/current/finish-for-me.md
+experiments/finish-for-me/run.py,input missing or error,,,../finish22,theories/current/finish-for-me.md:154,theories/current/finish-for-me.md
+experiments/first-slot/forecast.py,stops: it checks its counts,,,$D,experiments/first-slot/README.md:83,theories/current/first-slot.md
+experiments/floor-transfer/bounds.py,same both ways,,,$D,experiments/floor-transfer/README.md:94,theories/current/shared-rhythm.md theories/failed/third-role-shift.md
+experiments/floor-transfer/handoff.py,moves only without the rows,same,6,$D,experiments/floor-transfer/README.md:94,theories/current/shared-rhythm.md theories/failed/third-role-shift.md
+experiments/floor-transfer/verify.py,moves only without the rows,same,0,$D,experiments/floor-transfer/README.md:94,theories/current/shared-rhythm.md theories/failed/third-role-shift.md
+experiments/floor-transfer/waits.py,moves only without the rows,same,0,$D,experiments/floor-transfer/README.md:94,theories/current/shared-rhythm.md theories/failed/third-role-shift.md
+experiments/focal-radius/audit.py,input missing or error,,,$D,experiments/focal-radius/README.md:59,theories/current/focal-radius.md
+experiments/focal-radius/clock_audit.py,input missing or error,,,$D,experiments/focal-radius/README.md:82,theories/current/focal-radius.md
+experiments/focal-radius/lower.py,input missing or error,,,$D,experiments/focal-radius/README.md:59,theories/current/focal-radius.md
+experiments/focal-radius/search.py,input missing or error,,,$D $O/primary,experiments/focal-radius/README.md:91,theories/current/focal-radius.md
+experiments/focal-radius/sensitivity.py,input missing or error,,,$D,experiments/focal-radius/README.md:82,theories/current/focal-radius.md
+experiments/focal-radius/shared_name.py,input missing or error,,,$D $O/2173-third.json,experiments/focal-radius/README.md:82,theories/current/focal-radius.md
+experiments/focal-radius/test_radius.py,same both ways,,,-v,experiments/focal-radius/README.md:59,theories/current/focal-radius.md
+experiments/focal-radius/verify.py,input missing or error,,,$D,experiments/focal-radius/README.md:59,theories/current/focal-radius.md
+experiments/follower_age.py,moves only without the rows,same,0,$D/retag.csv --cases,experiments/README.md:19965,theories/current/follower-age.md
+experiments/foreign-click/check.py,input missing or error,,,$D/retag.csv birth.xlsx,experiments/foreign-click/README.md:85,theories/current/coda-in-progress.md
+experiments/foreign-click/leave.py,input missing or error,,,$D/retag.csv birth.xlsx,experiments/foreign-click/README.md:85,theories/current/coda-in-progress.md
+experiments/foreign-click/local.py,input missing or error,,,$D/retag.csv birth.xlsx,experiments/foreign-click/README.md:85,theories/current/coda-in-progress.md
+experiments/foreign-click/locked.py,input missing or error,,,$D/retag.csv birth.xlsx,experiments/foreign-click/README.md:85,theories/current/coda-in-progress.md
+experiments/foreign-click/once.py,input missing or error,,,$D/retag.csv birth.xlsx ../../tools/coda-pairs.csv,experiments/foreign-click/README.md:85,theories/current/coda-in-progress.md
+experiments/foreign-click/opening.py,input missing or error,,,$D/retag.csv birth.xlsx,experiments/foreign-click/README.md:85,theories/current/coda-in-progress.md
+experiments/fourth-return/check.py,input missing or error,,,$D --catalogues,theories/current/fourth-return.md:158,theories/current/fourth-return.md theories/failed/choice-of-ending.md
+experiments/fourth-return/run.py,input missing or error,,,$D,theories/current/fourth-return.md:158,theories/current/fourth-return.md theories/failed/choice-of-ending.md
+experiments/fourth-return/views.py,input missing or error,,,$D,theories/current/fourth-return.md:158,theories/current/fourth-return.md theories/failed/choice-of-ending.md
+experiments/fourth_cross_check.py,input missing or error,,,$D $D $O/cross.tsv,experiments/README.md:35860,theories/current/fourth-cross.md
+experiments/fourth_cross_order_check.py,input missing or error,,,$D $D $O/order.tsv,experiments/README.md:35881,theories/current/fourth-cross.md
+experiments/galapagos-ocean/extensions/test_extensions.py,same both ways,,,,experiments/galapagos-ocean/extensions/README.md:22,theories/current/pause-and-role.md theories/current/role-clocks.md theories/current/role-recovery.md theories/failed/body-clocks.md
+experiments/goose-answer/check.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv experiments/goose-answer/goose.py,experiments/README.md:61494,theories/current/goose-answer.md
+experiments/goose-answer/goose.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv count,experiments/README.md:61494,theories/current/goose-answer.md
+experiments/half-second/check.py,moves with the label,same,0,$D/retagged.csv $O/dev.txt $O/later.txt,experiments/README.md:38561,theories/current/half-second.md theories/failed/atwood-cadence.md theories/failed/five-switch.md theories/failed/paired-changes.md
+experiments/half-second/score.py,moves with the label,same,0,$D/retagged.csv --dev --details,experiments/README.md:38561,theories/current/half-second.md theories/failed/atwood-cadence.md theories/failed/five-switch.md theories/failed/paired-changes.md
+experiments/hawaii_codas_quality.py,input missing or error,,,$D plant --procs 6 --out $D,experiments/hawaii-codas-card.md:175,theories/current/hawaii-crowding.md
+experiments/hear_who_check.py,same both ways,,,$D/retag.csv,experiments/README.md:58989,theories/current/cross-view-callers.md
+experiments/hear_who_match.py,input missing or error,,,$D/retag.csv $D,experiments/README.md:58986,theories/current/cross-view-callers.md
+experiments/hear_who_posthoc.py,input missing or error,,,$D/retag.csv $O/matches.csv,experiments/README.md:58986,theories/current/cross-view-callers.md
+experiments/hear_who_r1_arrival.py,input missing or error,,,$D/retag.csv $O/matches.csv,experiments/README.md:58986,theories/current/cross-view-callers.md
+experiments/hear_who_review.py,input missing or error,,,$D/retag.csv $O/matches.csv experiments/hear-who-clocks.tsv,experiments/README.md:58986,theories/current/cross-view-callers.md
+experiments/hear_who_score.py,input missing or error,,,$D/retag.csv $O/matches.csv experiments/hear-who-clocks.tsv,experiments/README.md:58986,theories/current/cross-view-callers.md
+experiments/heard_call.py,input missing or error,,,$D --calibrate,experiments/README.md:50442,theories/current/turn-path.md
+experiments/heterogeneous_tempo.py,moves with the label,same,0,$D/S19A/roles.csv --out $O/heterogeneous-tempo.json,experiments/README.md:62700,theories/current/heterogeneous-tempo.md
+experiments/heterogeneous_tempo_check.py,moves with the label,same,0,$D/S19A/roles.csv $O/heterogeneous-tempo.json,experiments/README.md:62700,theories/current/heterogeneous-tempo.md
+experiments/history-links/check.py,input missing or error,,,$O/time.csv,experiments/history-links/README.md:40,theories/current/history-links.md
+experiments/hunt-clock/check.py,same both ways,,,,experiments/hunt-clock/README.md:45,theories/current/hunt-clock.md
+experiments/hush-then-call/after.py,moves only without the rows,same,0,$D/clall.txt $D/retag.csv,experiments/README.md:54177,theories/current/hush-then-call.md
+experiments/hush-then-call/checks.py,same both ways,,,$D/clall.txt $D/retag.csv,experiments/README.md:54177,theories/current/hush-then-call.md
+experiments/hush-then-call/review.py,same both ways,,,$D/clall.txt $D/retag.csv,experiments/README.md:54177,theories/current/hush-then-call.md
+experiments/id-letterjoin/local.py,input missing or error,,,INPUT_DIRECTORY,experiments/id-letterjoin/local.md:19,theories/current/spectrum-export.md
+experiments/inner-clock/rivals.py,input missing or error,,,$O/S02.csv $O/S782M.csv $D/S01.csv $D/S19A.csv,experiments/inner-clock/README.md:8,theories/current/inner-clock.md
+experiments/interference.py,moves with the label,same,0,$D/S01/sperm-whale-dialogues.csv $D/retagged.csv --out $O/interference-run,experiments/README.md:10501,theories/current/interference.md
+experiments/interference_audit.py,moves only without the rows,same,0,$D/S01/sperm-whale-dialogues.csv $D/retagged.csv,experiments/README.md:10504,theories/current/interference.md
+experiments/interior-coda-deceleration/check.py,input missing or error,,,--data-dir $D --primary-json $O/results.json,experiments/README.md:4466,theories/failed/interior-coda-deceleration.md
+experiments/interior-coda-deceleration/score.py,input missing or error,,,--data-dir $D --out $O/results.json,experiments/README.md:4466,theories/failed/interior-coda-deceleration.md
+experiments/intervening-call/check.py,input missing or error,,,$D --score,theories/current/intervening-call.md:133,theories/current/intervening-call.md theories/failed/choice-of-ending.md
+experiments/intervening-call/run.py,same both ways,,,$D support,theories/current/intervening-call.md:133,theories/current/intervening-call.md theories/failed/choice-of-ending.md
+experiments/inward-heading/check.py,same both ways,,,$D,theories/current/inward-heading.md:48,theories/current/inward-heading.md
+experiments/ipi-mirror/check.py,too slow,,,$D --split development,experiments/ipi-mirror/README.md:8,theories/current/ipi-mirror.md
+experiments/ipi-mirror/score.py,moves with the label,same,0,$D --split development,experiments/ipi-mirror/README.md:8,theories/current/ipi-mirror.md
+experiments/ipi-reference-date/all_pairs.py,input missing or error,,,PATH_TO_RETAGGED_CSV,theories/current/ipi-reference-date.md:114,theories/current/ipi-reference-date.md
+experiments/ipi-reference-date/score.py,input missing or error,,,PATH_TO_RETAGGED_CSV,experiments/README.md:11113,theories/current/ipi-reference-date.md
+experiments/ipi_roles.py,moves with the label,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv --dialogues $D/S01/sperm-whale-dialogues.csv --explore,experiments/README.md:17516,theories/current/turn-path.md
+experiments/join_cycle.py,input missing or error,,,join-cycle.sha256,experiments/README.md:22620,theories/current/join-cycle.md
+experiments/join_cycle_check.py,too slow,,,$D --cases $O/check.tsv,experiments/README.md:47886,theories/current/join-cycle.md
+experiments/join_cycle_opportunity_cap.py,too slow,,,$D --details --private-edges $O/cap-edges.json,experiments/README.md:48152,theories/current/join-cycle-opportunity-cap.md
+experiments/join_witness.py,moves only without the rows,same,0,$D/S19A/roles.csv --details,experiments/README.md:33663,theories/current/join-witness.md
+experiments/joint-cue-controls/boundaries.py,too slow,,,$D/dialogues.csv $O/split.csv,experiments/joint-cue-controls/README.md:45,theories/current/joint-cue-controls.md
+experiments/joint-cue-controls/simulate.py,too slow,,,--cases,experiments/joint-cue-controls/README.md:45,theories/current/joint-cue-controls.md
+experiments/joint-starts-by-stage/check.py,too slow,,,$D experiments/behaviour-labels/bouts.csv,experiments/README.md:62802,theories/current/joint-starts-by-stage.md
+experiments/keep-beat/run.py,input missing or error,,,../metronome19.csv,theories/current/keep-beat.md:142,theories/current/keep-beat.md
+experiments/keep-five/check.py,moves with the label,same,0,$D $O/keep-five.txt,experiments/README.md:53933,theories/current/keep-five.md
+experiments/keep-five/score.py,moves with the label,same,0,$D,experiments/README.md:53933,theories/current/keep-five.md
+experiments/known-callers/after-review.py,too slow,,,$D,experiments/README.md:61145,theories/current/known-callers.md
+experiments/known-callers/cage_calls.py,same both ways,,,$D experiments/known-callers/cage-calls.csv --score,experiments/README.md:61148,theories/current/known-callers.md
+experiments/known-callers/posthoc.py,input missing or error,,,$D,experiments/README.md:61145,theories/current/known-callers.md
+experiments/known-callers/review-planted.py,too slow,,,$D,experiments/README.md:61145,theories/current/known-callers.md
+experiments/known-callers/score.py,input missing or error,,,$D --counts,experiments/README.md:61145,theories/current/known-callers.md
+experiments/label_order.py,input missing or error,,,--dominica $D/S01/sperm-whale-dialogues.csv --birth $O/Haifa_annotations.csv,experiments/README.md:19774,theories/current/endings.md
+experiments/last-gap/habit.py,too slow,,,$D/S19A.csv,experiments/last-gap/README.md:8,theories/current/last-gap.md
+experiments/last-gap/score.py,input missing or error,,,$O/S02.csv $O/S782M.csv $D/S19A.csv --shuffled,experiments/last-gap/README.md:8,theories/current/last-gap.md
+experiments/last-minute-new-pair/checks.py,same both ways,,,$D/S06 $D/retag.csv,experiments/README.md:56561,theories/current/hush-then-call.md theories/failed/last-minute-new-pair.md
+experiments/late-turn/run.py,input missing or error,,,../metronome19.csv,theories/current/late-turn.md:143,theories/current/late-turn.md
+experiments/later-returns/check.py,input missing or error,,,$D,experiments/README.md:5225,theories/failed/later-returns.md
+experiments/later-returns/run.py,input missing or error,,,$D,experiments/README.md:5225,theories/failed/later-returns.md
+experiments/listed-types/arrow_after.py,moves only without the rows,same,6,$D/S01/sperm-whale-dialogues.csv $D/retag.csv,experiments/README.md:59355,theories/current/agreement-scale.md theories/current/joint-switch.md theories/current/setting-dive.md theories/current/switch-cuts.md
+experiments/listed-types/both.py,input missing or error,,,$D/S01/sperm-whale-dialogues.csv $D/retag.csv $t $r,experiments/README.md:59352,theories/current/agreement-scale.md theories/current/joint-switch.md theories/current/setting-dive.md theories/current/switch-cuts.md
+experiments/listed-types/both_check.py,input missing or error,,,$D/retag.csv $D/S01/sperm-whale-dialogues.csv $p,experiments/README.md:59352,theories/current/agreement-scale.md theories/current/joint-switch.md theories/current/setting-dive.md theories/current/switch-cuts.md
+experiments/listed-types/rerun.py,input missing or error,,,$D $D/retag.csv agreement_scale.py --dialogues $D/S01/sperm-whale-dialogues.csv,experiments/README.md:59352,theories/current/agreement-scale.md theories/current/joint-switch.md theories/current/setting-dive.md theories/current/switch-cuts.md
+experiments/listed-types/rerun_check.py,input missing or error,,,$D/retag.csv ${p}_check.py $D/S01/sperm-whale-dialogues.csv,experiments/README.md:59352,theories/current/agreement-scale.md theories/current/joint-switch.md theories/current/setting-dive.md theories/current/switch-cuts.md
+experiments/listener-days/check.py,too slow,,,$D/retagged/codas.csv $D/S06,experiments/listener-days/README.md:104,theories/current/near-join.md theories/current/playback-size.md
+experiments/listener-days/power.py,too slow,,,$D/retagged/codas.csv $D/S06,experiments/listener-days/README.md:104,theories/current/near-join.md theories/current/playback-size.md
+experiments/listener-map/checks.py,too slow,,,$D/S06 $D/clall.txt $D/retag.csv,experiments/README.md:56873,theories/current/listener-map.md theories/current/restart-dose.md
+experiments/listener-map/listener_map.py,too slow,,,$D/S06 $D/clall.txt $D/retag.csv --plan,experiments/README.md:56873,theories/current/listener-map.md theories/current/restart-dose.md
+experiments/listener-map/own_forecasts.py,too slow,,,$D/S06 $D/clall.txt $D/retag.csv,experiments/README.md:56873,theories/current/listener-map.md theories/current/restart-dose.md
+experiments/listener-map/recount.py,too slow,,,$D/S06 $D/clall.txt $D/retag.csv,experiments/README.md:56873,theories/current/listener-map.md theories/current/restart-dose.md
+experiments/listener-map/trimmed.py,too slow,,,$D/S06 $D/clall.txt $D/retag.csv,experiments/README.md:56873,theories/current/listener-map.md theories/current/restart-dose.md
+experiments/listener_dive.py,moves with the label,same,0,$D --details,discoveries/t01-deeper-endpoint.md:102,discoveries/t01-deeper-endpoint.md
+experiments/listener_dive_check.py,moves with the label,same,0,$D,discoveries/t01-deeper-endpoint.md:102,discoveries/t01-deeper-endpoint.md
+experiments/listener_identity.py,too slow,,,$D/S01/sperm-whale-dialogues.csv $D/S01/DominicaCodas.csv --no-reply-yet,experiments/README.md:17920,theories/current/companion-links.md theories/failed/listener-tempo.md
+experiments/listing-disjoint/check.py,input missing or error,,,,experiments/listing-disjoint/README.md:49,theories/current/covered-calls.md
+experiments/listing-disjoint/score.py,input missing or error,,,,experiments/listing-disjoint/README.md:49,theories/current/covered-calls.md
+experiments/local_echo.py,moves with the label,same,0,$D/S01/DominicaCodas.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:38680,theories/current/local-echo.md
+experiments/local_turn.py,moves with the label,same,0,$D --details,experiments/README.md:19581,theories/current/quiet-recruit.md theories/failed/local-turn.md theories/failed/trio-replies.md
+experiments/louder/double.py,input missing or error,,,$D $O/pilot.csv $O/pilot-once.csv,experiments/louder/README.md:48,theories/current/louder.md
+experiments/louder/measure.py,input missing or error,,,$D/S19A.csv $O/S07 $O/PILOT $O/pilot.csv,experiments/louder/README.md:27,theories/current/louder.md
+experiments/louder/stereo_level_sensitivity.py,input missing or error,,,$D $D $D,experiments/louder/README.md:8,theories/current/louder.md
+experiments/march-trio-audio/paths.py,input missing or error,,,../test28,theories/current/march-trio-audio.md:181,theories/current/march-trio-audio.md
+experiments/march-trio-audio/scan.py,input missing or error,,,../test28,theories/current/march-trio-audio.md:181,theories/current/march-trio-audio.md
+experiments/may-long-gaps/all_returns.py,input missing or error,,,$D,experiments/may-long-gaps/README.md:64,theories/current/may-long-gaps.md
+experiments/may-long-gaps/audio.py,input missing or error,,,$D 4,experiments/may-long-gaps/README.md:64,theories/current/may-long-gaps.md
+experiments/may-long-gaps/baseline.py,moves with the label,,0,$D,experiments/may-long-gaps/README.md:64,theories/current/may-long-gaps.md
+experiments/may-long-gaps/check.py,input missing or error,,,$D,experiments/may-long-gaps/README.md:64,theories/current/may-long-gaps.md
+experiments/may-long-gaps/check_all.py,same both ways,,,$D,experiments/may-long-gaps/README.md:64,theories/current/may-long-gaps.md
+experiments/may-long-gaps/check_audio.py,input missing or error,,,$D 4,experiments/may-long-gaps/README.md:64,theories/current/may-long-gaps.md
+experiments/may-long-gaps/score.py,input missing or error,,,$D,experiments/may-long-gaps/README.md:64,theories/current/may-long-gaps.md
+experiments/may-long-gaps/sharing.py,input missing or error,,,$D,experiments/may-long-gaps/README.md:64,theories/current/may-long-gaps.md
+experiments/may_join.py,input missing or error,,,$D,experiments/README.md:46748,theories/current/may-join.md
+experiments/may_own_cycle.py,input missing or error,,,$D --rotations 0,experiments/README.md:25641,theories/current/may-own-cycle.md
+experiments/may_own_cycle_check.py,input missing or error,,,$D --cases-tsv $O/cases.tsv,experiments/README.md:25641,theories/current/may-own-cycle.md
+experiments/may_wearer_join.py,input missing or error,,,$D --rotations 0,experiments/README.md:22389,theories/current/may-wearer-join.md
+experiments/may_wearer_join_check.py,input missing or error,,,$D,experiments/README.md:22389,theories/current/may-wearer-join.md
+experiments/mirror_rhythm.py,moves with the label,same,2,--dominica $D/S01/sperm-whale-dialogues.csv --retagged $D/retag.csv --details,experiments/README.md:4525,theories/failed/mirror-rhythm.md
+experiments/mirrored-risk/check.py,moves with the label,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/mirrored-risk/README.md:16,theories/current/mirrored-risk.md
+experiments/mirrored-risk/score.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/mirrored-risk/README.md:16,theories/current/mirrored-risk.md
+experiments/mirrored-risk/stress.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/mirrored-risk/README.md:16,theories/current/mirrored-risk.md
+experiments/missed_click_slope.py,moves only without the rows,same,0,--rates $D/sperm-whale-dialogues.csv $D/dswp-2014-2016-retagged-maor-2025.csv $D/DominicaCodas.csv,experiments/README.md:51971,theories/current/missed-click-slope.md
+experiments/missing-roles/boundary.py,moves with the label,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/missing-roles/README.md:53,theories/current/missing-roles.md
+experiments/missing-roles/order.py,moves with the label,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/missing-roles/README.md:53,theories/current/missing-roles.md
+experiments/missing-roles/verify_finite.py,moves with the label,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/missing-roles/README.md:53,theories/current/missing-roles.md
+experiments/motion_context_check.py,input missing or error,,,$D,experiments/README.md:36607,theories/current/motion-context.md
+experiments/near-start-bound/check.py,stops: it checks its counts,,,$D,experiments/near-start-bound/README.md:235,theories/current/joint-starts-by-stage.md theories/current/second-voice.md theories/failed/answering-alone.md
+experiments/near-start-bound/refit.py,too slow,,,$D 6,experiments/near-start-bound/README.md:235,theories/current/joint-starts-by-stage.md theories/current/second-voice.md theories/failed/answering-alone.md
+experiments/near-start-bound/run.py,too slow,,,$D,experiments/near-start-bound/README.md:235,theories/current/joint-starts-by-stage.md theories/current/second-voice.md theories/failed/answering-alone.md
+experiments/near_join_size.py,moves with the label,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:54011,theories/current/near-join.md
+experiments/neighbouring-waits/boundary.py,input missing or error,,,$D,experiments/neighbouring-waits/README.md:204,theories/current/neighbouring-waits.md
+experiments/neighbouring-waits/coverage.py,input missing or error,,,$D,experiments/neighbouring-waits/README.md:204,theories/current/neighbouring-waits.md
+experiments/neighbouring-waits/endpoints.py,input missing or error,,,$D,experiments/neighbouring-waits/README.md:204,theories/current/neighbouring-waits.md
+experiments/neighbouring-waits/recount.py,moves with the label,,0,$D,experiments/neighbouring-waits/README.md:204,theories/current/neighbouring-waits.md
+experiments/neighbouring-waits/score.py,input missing or error,,,$D,experiments/neighbouring-waits/README.md:204,theories/current/neighbouring-waits.md
+experiments/next-move/april.py,input missing or error,,,$D --plan,experiments/README.md:57371,theories/current/next-move.md
+experiments/next-move/next_move.py,input missing or error,,,$D --train,experiments/README.md:57371,theories/current/next-move.md
+experiments/nod-control/whale_gaps.py,moves with the label,same,0,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:22347,theories/current/nod-control.md
+experiments/noise-shortening/audit.py,input missing or error,,,$D $D,experiments/noise-shortening/README.md:52,theories/current/noise-shortening.md
+experiments/ntp_rangefinder_controls.py,input missing or error,,,--shane $O/Shane_Annotations.xlsx --s01 $D/S01/sperm-whale-dialogues.csv --s06 $D/S06 --null-reps 500,experiments/README.md:58272,theories/current/ntp-rangefinder-controls.md theories/failed/phase-witness.md
+experiments/number-scope/make.py,moves with the label,same,0,$D/S01/sperm-whale-dialogues.csv $D/retagged.csv $O/conversation.csv,experiments/README.md:39678,theories/current/joint-cue-controls.md theories/current/reply-power.md theories/current/reply-witness.md theories/current/shared-rhythm.md
+experiments/number-two/added.py,too slow,,,$D,experiments/README.md:60963,theories/current/number-two.md
+experiments/number-two/after.py,too slow,,,$D,experiments/README.md:60963,theories/current/number-two.md
+experiments/number-two/check.py,moves only without the rows,same,0,$D,experiments/README.md:60966,theories/current/number-two.md
+experiments/number-two/list.py,input missing or error,,,REPO OUT,theories/current/number-two.md:133,theories/current/number-two.md
+experiments/number-two/power.py,too slow,,,$D,experiments/README.md:60963,theories/current/number-two.md
+experiments/number-two/rerun.py,moves with the label,same,0,check $D,experiments/README.md:60963,theories/current/number-two.md
+experiments/number-two/review.py,too slow,,,$D,experiments/README.md:60963,theories/current/number-two.md
+experiments/number-two/revisit.py,too slow,,,$D,experiments/README.md:60963,theories/current/number-two.md
+experiments/off-beat/check.py,too slow,,,$D,experiments/README.md:20542,theories/current/off-beat-join.md theories/failed/off-beat-audit.md
+experiments/off-beat/score.py,too slow,,,$D,experiments/README.md:20542,theories/current/off-beat-join.md theories/failed/off-beat-audit.md
+experiments/offset-effort/validate.py,input missing or error,,,$D $O/check-pairs.csv,experiments/offset-effort/README.md:45,theories/current/offset-effort.md
+experiments/offset-effort/validate_subsets.py,input missing or error,,,$D $O/check-refits.csv,experiments/offset-effort/README.md:45,theories/current/offset-effort.md
+experiments/one-date-out/check.py,too slow,,,$D $D,experiments/README.md:62770,theories/current/one-date-out.md
+experiments/one-date-out/check_draws.py,moves only without the rows,same,0,$D 500,experiments/README.md:62773,theories/current/one-date-out.md
+experiments/one-date-out/check_extra.py,input missing or error,,,$D,experiments/README.md:62770,theories/current/one-date-out.md
+experiments/one-date-out/reviewed.py,same both ways,,,jobs,experiments/README.md:62773,theories/current/one-date-out.md
+experiments/one-date-out/rules.py,same both ways,,,jobs,experiments/README.md:62773,theories/current/one-date-out.md
+experiments/one-date-out/score.py,same both ways,,,$D,experiments/README.md:62773,theories/current/one-date-out.md
+experiments/one-day-two-names/check.py,too slow,,,$D/retag.csv $D/DominicaCodas.csv,experiments/README.md:63587,theories/current/blake-calls.md theories/current/inner-clock.md theories/current/near-collision-cross-ocean.md theories/current/within-rhythm.md
+experiments/one-name/after.py,too slow,,,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:61173,theories/current/one-name.md
+experiments/one-name/check.py,too slow,,,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:61173,theories/current/one-name.md
+experiments/one-name/followup.py,moves with the label,same,0,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:61173,theories/current/one-name.md
+experiments/one-name/one_name.py,moves with the label,same,0,counts $D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:61173,theories/current/one-name.md
+experiments/one-name/other_tags.py,moves with the label,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:61173,theories/current/one-name.md
+experiments/one-name/review_check.py,too slow,,,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:61173,theories/current/one-name.md
+experiments/one-name/wearer.py,too slow,,,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:61173,theories/current/one-name.md
+experiments/one-response/certificate.py,same both ways,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/one-response/README.md:74,theories/current/reply-witness.md
+experiments/one-response/score.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/one-response/README.md:74,theories/current/reply-witness.md
+experiments/one-response/stress.py,same both ways,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/one-response/README.md:74,theories/current/reply-witness.md
+experiments/one-response/test.py,same both ways,,,,experiments/one-response/README.md:74,theories/current/reply-witness.md
+experiments/onset-order/advance.py,too slow,,,$D/S01.csv $D/S19A.csv --details,experiments/README.md:7001,theories/current/shared-rhythm.md theories/failed/complementary.md theories/failed/older-rhythm.md theories/failed/onset-order.md
+experiments/onset-order/lead.py,too slow,,,$D/S01.csv $D/S19A.csv --details,experiments/README.md:7028,theories/current/shared-rhythm.md theories/failed/complementary.md theories/failed/older-rhythm.md theories/failed/onset-order.md
+experiments/onset-order/phrase.py,too slow,,,$D/S01.csv $D/S19A.csv --details,experiments/README.md:7014,theories/current/shared-rhythm.md theories/failed/complementary.md theories/failed/older-rhythm.md theories/failed/onset-order.md
+experiments/onset-order/score.py,moves only without the rows,same,0,$D/S01.csv $D/S19A.csv --details,experiments/README.md:6977,theories/current/shared-rhythm.md theories/failed/complementary.md theories/failed/older-rhythm.md theories/failed/onset-order.md
+experiments/onset-order/shape.py,moves only without the rows,same,1,$D/S01.csv $D/S19A.csv --details,experiments/README.md:6992,theories/current/shared-rhythm.md theories/failed/complementary.md theories/failed/older-rhythm.md theories/failed/onset-order.md
+experiments/onset.py,input missing or error,,,$D --transfer --details,experiments/README.md:26350,theories/current/when-known.md
+experiments/opening-effort/coverage.py,moves with the label,same,0,$D $O/coverage.csv,experiments/opening-effort/README.md:48,theories/current/opening-effort.md
+experiments/opening-pulse-pair/check.py,stops: it checks its counts,,,$D,experiments/README.md:36393,theories/current/opening-pulse-pair.md
+experiments/opening-pulse-pair/run.py,moves with the label,,0,$D --details,experiments/README.md:36393,theories/current/opening-pulse-pair.md
+experiments/opening-tempo-within-whale/check.py,stops: it checks its counts,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S01/DominicaCodas.csv --results experiments/opening-tempo-within-whale/results.json,experiments/README.md:64144,theories/current/opening-tempo-within-whale.md
+experiments/opening-tempo-within-whale/render_report.py,input missing or error,,,,experiments/README.md:64144,theories/current/opening-tempo-within-whale.md
+experiments/opening-tempo-within-whale/score.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S01/DominicaCodas.csv --out experiments/opening-tempo-within-whale/results.json,experiments/README.md:64144,theories/current/opening-tempo-within-whale.md
+experiments/ornament_change.py,input missing or error,,,--dialogues $D/S01/sperm-whale-dialogues.csv --ornaments $O/ornaments.p,experiments/README.md:39605,theories/current/ornament-change.md
+experiments/ornament_change_posthoc.py,input missing or error,,,--dialogues $D/S01/sperm-whale-dialogues.csv --ornaments $O/ornaments.p,experiments/README.md:39605,theories/current/ornament-change.md
+experiments/ornament_change_review.py,input missing or error,,,--dialogues $D/S01/sperm-whale-dialogues.csv --ornaments $O/ornaments.p,experiments/README.md:39605,theories/current/ornament-change.md
+experiments/ornament_echo.py,input missing or error,,,--dialogues $D/S01/sperm-whale-dialogues.csv --ornaments $O/ornaments.p --retag $D/retag.csv,experiments/README.md:39619,theories/current/ornament-echo.md
+experiments/ornament_echo_labels.py,input missing or error,,,--dialogues $D/S01/sperm-whale-dialogues.csv --ornaments $O/ornaments.p,experiments/README.md:39619,theories/current/ornament-echo.md
+experiments/ornament_echo_posthoc.py,input missing or error,,,--dialogues $D/S01/sperm-whale-dialogues.csv --ornaments $O/ornaments.p,experiments/README.md:39619,theories/current/ornament-echo.md
+experiments/ornament_echo_review.py,input missing or error,,,--dialogues $D/S01/sperm-whale-dialogues.csv --ornaments $O/ornaments.p --retag $D/retag.csv,experiments/README.md:39619,theories/current/ornament-echo.md
+experiments/overdue-repeat/recount.py,stops only without the rows,,,$D,theories/current/overdue-repeat.md:142,theories/current/overdue-repeat.md
+experiments/overlap_reversal.py,moves only without the rows,same,0,$D/S19A/roles.csv --details,experiments/README.md:32365,theories/current/overlap-reversal.md
+experiments/own_cycle.py,too slow,,,$D --cases $O/scorer.tsv,experiments/README.md:24685,theories/current/own-cycle-2018-robust.md theories/current/own-cycle.md
+experiments/own_cycle_2018_rotation.py,input missing or error,,,$D,experiments/README.md:32688,theories/current/own-cycle-2018.md
+experiments/own_cycle_check.py,too slow,,,$D --cases $O/check.tsv,experiments/README.md:24685,theories/current/own-cycle.md
+experiments/own_tag_reply.py,moves only without the rows,same,0,$D --step1,experiments/README.md:37851,theories/current/own-tag-reply.md
+experiments/own_tag_reply_check.py,moves only without the rows,same,0,$D --step1,experiments/README.md:37851,theories/current/own-tag-reply.md
+experiments/pace-reset/check.py,stops only without the rows,,,$D $O/out,theories/current/pace-reset.md:72,theories/current/pace-reset.md theories/failed/tempo-momentum.md
+experiments/pace-reset/run.py,stops only without the rows,,,$D,theories/current/pace-reset.md:72,theories/current/pace-reset.md theories/failed/tempo-momentum.md
+experiments/pace-stability/run.py,moves with the label,same,0,$D,theories/current/pace-stability.md:65,theories/current/pace-stability.md
+experiments/pace-turns/check.py,input missing or error,,,$D,experiments/README.md:3046,theories/failed/pace-turns.md
+experiments/pace-turns/run.py,input missing or error,,,$D,experiments/README.md:3046,theories/failed/pace-turns.md
+experiments/pair-narrowing/check.py,input missing or error,,,$O/RETAG.csv,theories/current/pair-narrowing.md:53,theories/current/pair-narrowing.md
+experiments/pair-narrowing/score.py,input missing or error,,,$O/RETAG.csv --details,theories/current/pair-narrowing.md:53,theories/current/pair-narrowing.md
+experiments/pair_range.py,moves only without the rows,same,0,$D,experiments/README.md:20438,theories/current/buzz-vertical-retreat.md theories/current/coda-clock.md theories/current/pair-range.md theories/failed/turn-memory.md
+experiments/pair_voice.py,moves only without the rows,same,0,$D,experiments/README.md:32944,theories/current/pair-voice.md
+experiments/pair_voice_check.py,same both ways,,,$D,experiments/README.md:5047,theories/current/pair-voice.md
+experiments/pair_voice_neighbours.py,moves only without the rows,same,0,$D,experiments/README.md:32944,theories/current/pair-voice.md
+experiments/paired-effort/check.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,experiments/paired-effort/README.md:8,theories/current/paired-effort.md
+experiments/paired-effort/score.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,experiments/paired-effort/README.md:8,theories/current/paired-effort.md
+experiments/paired-turn-cue/check.py,stops only without the rows,,,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,experiments/README.md:7863,theories/current/paired-turn-cue.md
+experiments/paired-turn-cue/turn.py,moves only without the rows,same,0,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06 --details,experiments/README.md:7863,theories/current/paired-turn-cue.md
+experiments/paired-view-next-coda/check.py,input missing or error,,,$D/retag.csv $O/pairs.csv $O/full.json,theories/current/paired-view-next-coda.md:53,theories/current/paired-view-next-coda.md
+experiments/paired-view-next-coda/score.py,input missing or error,,,$D/retag.csv $O/pairs.csv,theories/current/paired-view-next-coda.md:53,theories/current/paired-view-next-coda.md
+experiments/paired_bearing_check.py,same both ways,,,$D,experiments/README.md:4343,theories/current/paired-bearing.md
+experiments/paired_descent.py,too slow,,,$D --details,experiments/README.md:7967,theories/current/paired-turn-cue.md theories/failed/pace-adjustment.md theories/failed/recipient-side.md
+experiments/partner-history/check.py,input missing or error,,,$O/time.csv tools/coda-pairs.csv,experiments/partner-history/README.md:28,theories/current/partner-history.md
+experiments/partner_switch.py,moves with the label,same,0,$D,experiments/README.md:17200,theories/current/partner-switch.md
+experiments/pause-and-role.py,stops only without the rows,,,$D/retagged.csv,experiments/README.md:32679,theories/current/pause-and-role.md
+experiments/pause_alignment.py,moves only without the rows,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv --local,experiments/README.md:13938,theories/current/pause-alignment.md
+experiments/peak_returns_check.py,input missing or error,,,$D/retag.csv $D,experiments/README.md:43695,theories/current/peak-returns.md
+experiments/pending-beat/run.py,input missing or error,,,../metronome19.csv,theories/current/pending-beat.md:130,theories/current/pending-beat.md
+experiments/phase-echo/echo.py,input missing or error,,,$D,experiments/phase-echo/README.md:118,theories/current/shared-rhythm.md theories/failed/phase-echo.md
+experiments/phase-echo/grid.py,stops only without the rows,,,$D,experiments/phase-echo/README.md:118,theories/current/shared-rhythm.md theories/failed/phase-echo.md
+experiments/phase-echo/margin.py,input missing or error,,,$D,experiments/phase-echo/README.md:118,theories/current/shared-rhythm.md theories/failed/phase-echo.md
+experiments/phase-echo/scope.py,input missing or error,,,$D,experiments/phase-echo/README.md:118,theories/current/shared-rhythm.md theories/failed/phase-echo.md
+experiments/phase-echo/verify.py,input missing or error,,,$D,experiments/phase-echo/README.md:118,theories/current/shared-rhythm.md theories/failed/phase-echo.md
+experiments/photo-departures/check.py,input missing or error,,,$O/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx $D/retag.csv experiments/labels-use/dives.csv experiments/behaviour-labels/deployments.csv,experiments/README.md:61356,theories/current/dive-order.md theories/failed/silence-before-leaving.md
+experiments/photo-departures/rests.py,input missing or error,,,$D experiments/labels-use/dives.csv,experiments/README.md:61367,theories/current/dive-order.md theories/failed/silence-before-leaving.md
+experiments/photo-departures/sizing.py,input missing or error,,,$O/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx $D/retag.csv experiments/labels-use/dives.csv experiments/behaviour-labels/deployments.csv,experiments/README.md:61356,theories/current/dive-order.md theories/failed/silence-before-leaving.md
+experiments/photo-names/after.py,input missing or error,,,$O/IPI_dataset.xlsx $O/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx $D/dswp-2014-2016-retagged-maor-2025.csv 300,experiments/README.md:3309,theories/current/one-pulse-photo.md theories/current/photo-pair-swap.md theories/failed/photo-names.md
+experiments/photo-names/check.py,input missing or error,,,$O/IPI_dataset.xlsx $O/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx $D/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:3309,theories/current/one-pulse-photo.md theories/current/photo-pair-swap.md theories/failed/photo-names.md
+experiments/photo-names/names.py,input missing or error,,,join $O/IPI_dataset.xlsx $O/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx,experiments/README.md:3309,theories/current/one-pulse-photo.md theories/current/photo-pair-swap.md theories/failed/photo-names.md
+experiments/photo-names/review.py,input missing or error,,,$O/IPI_dataset.xlsx $O/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx $O/GeneticData_byInd.xlsx,experiments/README.md:3309,theories/current/one-pulse-photo.md theories/current/photo-pair-swap.md theories/failed/photo-names.md
+experiments/planted-answer/added.py,same both ways,,,,experiments/planted-answer/plan.md:125,theories/current/planted-answer.md
+experiments/planted-answer/after.py,same both ways,,,$D,experiments/planted-answer/plan.md:125,theories/current/planted-answer.md
+experiments/planted-answer/aimed.py,moves only without the rows,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/planted-answer/plan.md:125,theories/current/planted-answer.md
+experiments/planted-answer/check.py,input missing or error,,,$D $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/planted-answer/plan.md:125,theories/current/planted-answer.md
+experiments/planted-answer/corrections.py,input missing or error,,,$D $D,experiments/planted-answer/plan.md:125,theories/current/planted-answer.md
+experiments/planted-answer/rules.py,same both ways,,,,experiments/README.md:62839,theories/current/planted-answer.md
+experiments/planted-answer/run.py,input missing or error,,,$D $D $O/jobs.json plain --limit 300,experiments/README.md:62836,theories/current/planted-answer.md
+experiments/planted-answer/score.py,input missing or error,,,$D,experiments/README.md:62836,theories/current/planted-answer.md
+experiments/planted-answer/window.py,input missing or error,,,$D,experiments/planted-answer/plan.md:125,theories/current/planted-answer.md
+experiments/pressure-tempo/check.py,moves with the label,same,1,$D/retagged/codas.csv $D/S06,experiments/pressure-tempo/README.md:8,theories/current/pressure-tempo.md theories/current/surface-opening.md
+experiments/pressure-tempo/score.py,moves with the label,same,3,$D/retagged/codas.csv $D/S06,experiments/pressure-tempo/README.md:8,theories/current/pressure-tempo.md theories/current/surface-opening.md
+experiments/prolong.py,too slow,,,$D --rotations 199 --jobs 3,experiments/README.md:26029,theories/current/prolong.md
+experiments/prolong_check.py,too slow,,,$D --steps $O/prolong-steps.csv,experiments/README.md:26029,theories/current/prolong.md
+experiments/prolong_review.py,too slow,,,$D --rotations 199 --part two,experiments/README.md:26047,theories/current/prolong.md
+experiments/pulse-direction/check.py,stops: it checks its counts,,,$D/S19A/roles.csv,experiments/README.md:5733,theories/current/pulse-direction.md
+experiments/pulse-direction/run.py,moves with the label,same,0,$D/S19A/roles.csv,experiments/README.md:5733,theories/current/pulse-direction.md
+experiments/pulse_portability.py,moves only without the rows,same,0,$D/S19A/roles.csv --details,experiments/README.md:33788,theories/current/pause-across-tags.md theories/current/pulse-portability.md
+experiments/quiet_recruit.py,too slow,,,$D --dump $O/main.csv,experiments/README.md:20769,theories/current/quiet-recruit.md
+experiments/quiet_recruit_check.py,moves with the label,same,0,$D --dump $O/check.csv,experiments/README.md:20769,theories/current/quiet-recruit.md
+experiments/quiet_recruit_posthoc.py,too slow,,,$D,experiments/README.md:20769,theories/current/quiet-recruit.md
+experiments/quietjoin_audit.py,input missing or error,,,$O/RETAG.csv $O/transfer.tsv,experiments/README.md:34229,theories/current/quietjoin.md
+experiments/quietjoin_calibration.py,input missing or error,,,$D,experiments/README.md:34680,theories/current/coda-1106.md theories/current/quietjoin.md
+experiments/quietjoin_march.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S01/sperm-whale-dialogues.csv $D,experiments/README.md:34398,theories/current/quietjoin.md
+experiments/quietjoin_pairs_check.py,input missing or error,,,$D $D,experiments/README.md:34331,theories/current/quietjoin.md
+experiments/quorum-overlap-witness/check.py,input missing or error,,,--s19a $D/retag.csv --locators /private/witnesses.json,experiments/quorum-overlap-witness/README.md:36,theories/current/quorum-descent.md
+experiments/race-ranks/check.py,stops: it checks its counts,,,$D $O/coarse.txt,experiments/race-ranks/README.md:68,theories/current/race-ranks.md
+experiments/race-ranks/witness.py,stops: it checks its counts,,,$D experiments/race-ranks/pairing.json,experiments/race-ranks/README.md:68,theories/current/race-ranks.md
+experiments/random-list/design.py,same both ways,,,score 1/4 A0 B1 A0,experiments/random-list/README.md:18,theories/current/random-list.md
+experiments/receiver-listing/check.py,same both ways,,,--s06 $D/S06 --retag $D/retag.csv,experiments/README.md:3851,theories/current/receiver-listing.md
+experiments/receiver-listing/score.py,same both ways,,,--s06 $D/S06 --retag $D/retag.csv,experiments/README.md:3851,theories/current/receiver-listing.md
+experiments/recheck-belly-projection/check.py,moves only without the rows,same,0,--inputs $D --report $O/audit.json,experiments/recheck-belly-projection/README.md:45,theories/current/date-weights.md theories/failed/identity-coda-turn.md
+experiments/recheck-belly-projection/score.py,moves with the label,same,0,--inputs $D --private-report $O/audit.json,experiments/recheck-belly-projection/README.md:45,theories/current/date-weights.md theories/failed/identity-coda-turn.md
+experiments/recheck-coherent-floor-delay/check.py,input missing or error,,,PATH/sperm-whale-dialogues.csv,experiments/recheck-coherent-floor-delay/plan.md:36,theories/current/coherent-floor-delay.md
+experiments/recheck-coherent-floor-delay/score.py,input missing or error,,,PATH/sperm-whale-dialogues.csv,experiments/recheck-coherent-floor-delay/plan.md:36,theories/current/coherent-floor-delay.md
+experiments/recheck-cue-tempo-window/check.py,stops only without the rows,,,$D/S01/sperm-whale-dialogues.csv,experiments/recheck-cue-tempo-window/README.md:51,theories/current/joint-cue-controls.md
+experiments/recheck-cue-tempo-window/score.py,stops only without the rows,,,$D/S01/sperm-whale-dialogues.csv,experiments/recheck-cue-tempo-window/README.md:51,theories/current/joint-cue-controls.md
+experiments/recheck-disjoint-coda-tilt/check.py,input missing or error,,,$D/pacific_coda_data.csv $O/med.csv $D/sperm-whale-dialogues.csv $D/retag.csv --cases $D,experiments/recheck-disjoint-coda-tilt/README.md:10,theories/current/disjoint-coda-tilt.md
+experiments/recheck-disjoint-coda-tilt/score.py,too slow,,,$D/pacific_coda_data.csv $O/med.csv $D/sperm-whale-dialogues.csv $D/retag.csv --cases $D,experiments/recheck-disjoint-coda-tilt/README.md:10,theories/current/disjoint-coda-tilt.md
+experiments/recheck-exclusive-double-mark-order/check.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S01/DominicaCodas.csv --compare $O/score.json,experiments/recheck-exclusive-double-mark-order/README.md:44,theories/current/double-marks.md
+experiments/recheck-exclusive-double-mark-order/score.py,same both ways,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S01/DominicaCodas.csv,experiments/recheck-exclusive-double-mark-order/README.md:44,theories/current/double-marks.md
+experiments/recheck-joint-handoff/review.py,input missing or error,,,S19A_CSV,experiments/recheck-joint-handoff/README.md:52,theories/current/joint-switch.md
+experiments/recheck-joint-handoff/score.py,input missing or error,,,S19A_CSV,experiments/recheck-joint-handoff/README.md:52,theories/current/joint-switch.md
+experiments/recheck-joint-start-stage-local-density/check.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv BOUTS DEPLOYMENTS,experiments/README.md:62819,theories/current/joint-starts-by-stage.md
+experiments/recheck-joint-start-stage-local-density/score.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv BOUTS DEPLOYMENTS,experiments/README.md:62819,theories/current/joint-starts-by-stage.md
+experiments/recheck-paired-ordered-prefix/check.py,too slow,,,$D/retag.csv,experiments/recheck-paired-ordered-prefix/plan.md:46,theories/current/paired-ordered-prefix.md
+experiments/recheck-paired-ordered-prefix/score.py,same both ways,,,$D/retag.csv,experiments/recheck-paired-ordered-prefix/plan.md:46,theories/current/paired-ordered-prefix.md
+experiments/recheck-paired-recipient-map/score.py,same both ways,,,$D/retag.csv,experiments/recheck-paired-recipient-map/plan.md:29,theories/current/paired-recipient-map.md
+experiments/recheck-paired-recipient-map/verify.py,same both ways,,,$D/retag.csv,experiments/recheck-paired-recipient-map/plan.md:29,theories/current/paired-recipient-map.md
+experiments/recheck-paired-rest-gap/check.py,input missing or error,,,$O/RETAG.csv S06_DIR $O/WEAR.csv --compare $O/PRIVATE_CASES.json,experiments/recheck-paired-rest-gap/README.md:39,theories/current/return-to-rest.md
+experiments/recheck-paired-rest-gap/score.py,input missing or error,,,$O/RETAG.csv S06_DIR $O/WEAR.csv --cases $O/PRIVATE_CASES.json,experiments/recheck-paired-rest-gap/README.md:39,theories/current/return-to-rest.md
+experiments/recheck-reciprocal-range/score.py,same both ways,,,--retag $D/retag.csv,experiments/recheck-reciprocal-range/README.md:45,theories/current/inward-heading.md theories/current/pair-range.md theories/current/tag-position-voice.md
+experiments/recheck-reciprocal-start-order/check.py,same both ways,,,$D/retag.csv,experiments/README.md:63236,theories/current/reciprocal-start-order.md
+experiments/recheck-reciprocal-start-order/score.py,same both ways,,,$D/retag.csv,experiments/README.md:63236,theories/current/reciprocal-start-order.md
+experiments/recheck-reciprocal-surface-path/check.py,stops: it checks its counts,,,$D/retag.csv $D/sw15_091aprh10.mat $D/sw15_091bprh10.mat,experiments/recheck-reciprocal-surface-path/README.md:46,theories/current/vertical-path.md
+experiments/recheck-reciprocal-surface-path/score.py,same both ways,,,$D/retag.csv $D/sw15_091aprh10.mat $D/sw15_091bprh10.mat,experiments/recheck-reciprocal-surface-path/README.md:46,theories/current/vertical-path.md
+experiments/recheck-repeat-smoothness-before-first-mark/score.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv MAT078A MAT078C MAT090A MAT090B MAT091A MAT091B,experiments/recheck-repeat-smoothness-before-first-mark/README.md:64,theories/current/paired-smooth.md
+experiments/recheck-s01-pair-order-restoration/check.py,input missing or error,,,$O/DIALOGUES.csv $O/RETAG.csv --score-details PRIVATE/details.json,theories/current/pair-order-restoration.md:31,theories/current/pair-order-restoration.md
+experiments/recheck-s01-pair-order-restoration/score.py,input missing or error,,,$O/DIALOGUES.csv $O/RETAG.csv --details PRIVATE/details.json,theories/current/pair-order-restoration.md:31,theories/current/pair-order-restoration.md
+experiments/recheck-s07-interchannel-spectral-tilt-locality/score.py,input missing or error,,,$D $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/recheck-s07-interchannel-spectral-tilt-locality/plan.md:32,theories/current/stereo-tilt-locality.md
+experiments/recheck-s07-nuisance-terminal/score.py,input missing or error,,,$D $D/retag.csv,experiments/recheck-s07-nuisance-terminal/README.md:31,theories/current/endings.md
+experiments/recheck-second-click-motion-onset/score.py,input missing or error,,,$O/RETAG.csv S06_DIR,theories/current/second-click-motion-onset.md:67,theories/current/second-click-motion-onset.md
+experiments/recheck-spectral-annotation-portability/check.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv CODAMD_CSV $D/S01/sperm-whale-dialogues.csv,experiments/README.md:3109,theories/current/spectral-annotation-portability.md
+experiments/recheck-spectral-annotation-portability/score.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv CODAMD_CSV $D/S01/sperm-whale-dialogues.csv,experiments/README.md:3109,theories/current/spectral-annotation-portability.md
+experiments/recheck-surface-run-coda/score.py,input missing or error,,,,experiments/recheck-surface-run-coda/README.md:39,theories/current/dive-risk.md
+experiments/recheck-third-click-partner-late-contour/check.py,stops: it checks its counts,,,$D/retag.csv $D/sperm-whale-dialogues.csv,experiments/README.md:3591,theories/failed/third-click-partner-late-contour.md
+experiments/recheck-third-click-partner-late-contour/score.py,moves with the label,same,0,$D/retag.csv $D/sperm-whale-dialogues.csv,experiments/README.md:3591,theories/failed/third-click-partner-late-contour.md
+experiments/recheck-wearer-join-isolation/check.py,input missing or error,,,PATH/retag.csv PATH/DominicaCodas.csv,experiments/README.md:63342,theories/current/wearer-join-isolation.md
+experiments/recheck-wearer-join-isolation/score.py,input missing or error,,,PATH/retag.csv PATH/DominicaCodas.csv,experiments/README.md:63342,theories/current/wearer-join-isolation.md
+experiments/recipient/forecast.py,moves with the label,same,0,$D --details,experiments/README.md:8054,discoveries/dive-overlap.md theories/current/annotation-coverage.md theories/current/arrival-bank.md theories/current/calf-path.md
+experiments/recipient_checks.py,same both ways,,,,experiments/README.md:16426,theories/current/divergent-clock.md theories/failed/recipient-clock.md
+experiments/recipient_pace.py,moves with the label,same,0,$D --details,experiments/README.md:8503,theories/current/surface-pairs.md theories/failed/recipient-pace.md theories/failed/tempo-sign-bridge.md
+experiments/reciprocity.py,moves with the label,same,0,$D/S01/sperm-whale-dialogues.csv $D/retagged.csv --out $O/turns-run,experiments/README.md:17271,theories/current/reciprocity.md
+experiments/remote-phase/check.py,input missing or error,,,$D,experiments/README.md:38802,theories/current/remote-phase.md
+experiments/remote-phase/run.py,input missing or error,,,$D,experiments/README.md:38802,theories/current/remote-phase.md
+experiments/remote_shortage.py,input missing or error,,,$D --gate,experiments/README.md:38819,theories/current/remote-sevens.md
+experiments/remote_shortage_posthoc.py,input missing or error,,,$D,experiments/README.md:38819,theories/current/remote-shortage.md
+experiments/repeat-contrast/replay.py,input missing or error,,,../repeat-work --fetch,experiments/repeat-contrast/README.md:29,theories/current/repeat-contrast.md
+experiments/reply-source/transfer.py,input missing or error,,,$D --details,experiments/README.md:7900,theories/current/reply-source.md
+experiments/reply-witness/check.py,too slow,,,$O/split.csv --split,experiments/reply-witness/README.md:106,theories/current/reply-witness.md
+experiments/reply-witness/couplings.py,too slow,,,$O/split.csv,experiments/reply-witness/README.md:106,theories/current/reply-witness.md
+experiments/reply-witness/intervals.py,same both ways,,,,experiments/reply-witness/README.md:106,theories/current/reply-witness.md
+experiments/reply-witness/windows.py,too slow,,,$D/dialogues.csv --verify --details,experiments/reply-witness/README.md:106,theories/current/reply-witness.md
+experiments/reply_bend.py,moves only without the rows,same,0,$D/S19A/roles.csv,experiments/README.md:30674,theories/current/reply-bend.md
+experiments/reply_gap_anchor.py,moves with the label,same,2,$D --sample s01 --details,experiments/README.md:36728,theories/current/reply-gap-anchor.md theories/failed/next-turn.md
+experiments/reply_gap_anchor_check.py,too slow,,,$D --sample s01,experiments/README.md:36731,theories/current/reply-gap-anchor.md
+experiments/reply_peak.py,input missing or error,,,$D --details,experiments/README.md:36746,theories/current/reply-gap-anchor.md
+experiments/reply_peak_check.py,input missing or error,,,$D,experiments/README.md:36746,theories/current/reply-gap-anchor.md
+experiments/reply_peak_test.py,same both ways,,,,theories/current/reply-gap-anchor.md:150,theories/current/reply-gap-anchor.md
+experiments/reply_power_check.py,too slow,,,$D/S01/sperm-whale-dialogues.csv rare,experiments/README.md:49048,theories/current/reply-power.md
+experiments/residual-profile-tempo-coupling/check.py,input missing or error,,,--data-dir $D --score-json $O/t2673.json,experiments/README.md:2688,theories/failed/residual-profile-tempo-coupling.md
+experiments/residual-profile-tempo-coupling/score.py,input missing or error,,,--data-dir $D --json-out $O/t2673.json,experiments/README.md:2688,theories/failed/residual-profile-tempo-coupling.md
+experiments/restart-dose/audit.py,too slow,,,$D --trials,experiments/README.md:56896,theories/current/restart-dose.md
+experiments/restart-dose/check.py,too slow,,,$D $O/restart-trials.txt,experiments/README.md:56896,theories/current/restart-dose.md
+experiments/return_opportunities.py,moves with the label,same,0,$D/S19A/roles.csv,experiments/README.md:29705,theories/current/one-sided-range.md
+experiments/reunion/check.py,moves only without the rows,same,0,$D,experiments/reunion/README.md:87,theories/current/shared-rhythm.md theories/failed/remembered-openings.md
+experiments/reunion/reunion.py,moves only without the rows,same,48,$D,experiments/reunion/README.md:87,theories/current/shared-rhythm.md theories/failed/remembered-openings.md
+experiments/rhythm_exchange.py,same both ways,,,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:17274,theories/current/reciprocity.md
+experiments/role-ranks/check.py,input missing or error,,,$D,experiments/README.md:2940,theories/current/role-ranks.md
+experiments/role-ranks/run.py,input missing or error,,,$D,experiments/README.md:2940,theories/current/role-ranks.md
+experiments/role_audit.py,moves only without the rows,same,0,$D/S01/sperm-whale-dialogues.csv --rows,experiments/README.md:10470,theories/current/one-click-edit.md
+experiments/role_clocks_check.py,stops only without the rows,,,$D/retagged.csv,experiments/README.md:5936,theories/current/role-clocks.md
+experiments/role_delta/compare.py,stops only without the rows,,,$D/retagged.csv --dialogues $D/dialogues.csv,experiments/README.md:5094,theories/failed/role-delta.md
+experiments/role_holdout_check.py,input missing or error,,,$D $D $D,experiments/README.md:42951,theories/current/role-holdout.md
+experiments/role_neighbours_check.py,input missing or error,,,$D $D,experiments/README.md:42341,theories/current/role-neighbours.md
+experiments/role_recovery_views.py,stops only without the rows,,,$D/retagged.csv --shifts,experiments/README.md:51458,theories/current/role-recovery.md
+experiments/role_recovery_views_check.py,too slow,,,$D/retagged.csv $O/view-shifts.txt,experiments/README.md:51455,theories/current/role-recovery.md
+experiments/roll-context/audit.py,input missing or error,,,../dswp-2014-2016-retagged-maor-2025.csv ../S06,experiments/roll-context/README.md:102,theories/current/date-weights.md
+experiments/rubato-consistency/history.py,too slow,,,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:2829,theories/failed/rubato-consistency.md
+experiments/rubato-consistency/history_check.py,moves only without the rows,same,4,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:2829,theories/failed/rubato-consistency.md
+experiments/rubato-consistency/order.py,stops only without the rows,,,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:2829,theories/failed/rubato-consistency.md
+experiments/rubato-consistency/order_check.py,moves only without the rows,same,0,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:2829,theories/failed/rubato-consistency.md
+experiments/rubato-consistency/recount.py,same both ways,,,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:2829,theories/failed/rubato-consistency.md
+experiments/rubato-consistency/run.py,too slow,,,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:2829,theories/failed/rubato-consistency.md
+experiments/rubato_bound.py,too slow,,,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:2829,theories/failed/rubato-consistency.md theories/failed/rubato-following.md
+experiments/runs/2026-12-20-spectral-selection/audit.py,moves with the label,same,0,$D $O/keys.tsv,experiments/runs/2026-12-20-spectral-selection/RUN.md:14,theories/current/spectral-selection.md
+experiments/runs/2026-12-20-spectral-selection/source.py,stops: it checks its counts,,,$D,experiments/runs/2026-12-20-spectral-selection/RUN.md:14,theories/current/spectral-selection.md
+experiments/runs/2026-12-20-spectral-selection/verify.py,moves with the label,same,0,$D $O/keys.tsv,experiments/runs/2026-12-20-spectral-selection/RUN.md:14,theories/current/spectral-selection.md
+experiments/s07-grid-cue-coverage/check.py,input missing or error,,,$D/retag.csv $O/S07,experiments/s07-grid-cue-coverage/README.md:35,theories/current/shared-rhythm.md
+experiments/s07-grid-cue-coverage/run.py,input missing or error,,,$D/retag.csv $O/S07,experiments/s07-grid-cue-coverage/README.md:35,theories/current/shared-rhythm.md
+experiments/s299r-buzz-duration-vs-depth/check.py,input missing or error,,,--data-dir $D --score-json $O/t2962.json,experiments/README.md:1666,theories/failed/s299r-buzz-duration-vs-depth.md
+experiments/s299r-buzz-duration-vs-depth/score.py,input missing or error,,,--data-dir $D --json-out $O/t2962.json,experiments/README.md:1666,theories/failed/s299r-buzz-duration-vs-depth.md
+experiments/s299r-buzz-train-duration-preceding/check.py,input missing or error,,,--data-dir $D --score-json $O/t2951.json,experiments/README.md:1973,theories/failed/s299r-buzz-train-duration-preceding.md
+experiments/s299r-buzz-train-duration-preceding/score.py,input missing or error,,,--data-dir $D --json-out $O/t2951.json,experiments/README.md:1973,theories/failed/s299r-buzz-train-duration-preceding.md
+experiments/s299r-rc-dur-vs-nonbuzz-pause/check.py,input missing or error,,,--data-dir $O/s299r --score-json $O/t2982.json,theories/current/s299r-rc-dur-vs-nonbuzz-pause.md:39,theories/current/s299r-rc-dur-vs-nonbuzz-pause.md
+experiments/s299r-rc-dur-vs-nonbuzz-pause/score.py,input missing or error,,,--data-dir $O/s299r --json-out $O/t2982.json,theories/current/s299r-rc-dur-vs-nonbuzz-pause.md:39,theories/current/s299r-rc-dur-vs-nonbuzz-pause.md
+experiments/s299r-rc-odba-vs-click-level/check.py,input missing or error,,,--data-dir $O/s299r --score-json $O/t2980.json,theories/current/s299r-rc-odba-vs-click-level.md:40,theories/current/s299r-rc-odba-vs-click-level.md
+experiments/s299r-rc-odba-vs-click-level/posthoc_reliability.py,input missing or error,,,--data-dir $O/s299r,theories/current/s299r-rc-odba-vs-click-level.md:40,theories/current/s299r-rc-odba-vs-click-level.md
+experiments/s299r-rc-odba-vs-click-level/score.py,input missing or error,,,--data-dir $O/s299r --json-out $O/t2980.json,theories/current/s299r-rc-odba-vs-click-level.md:40,theories/current/s299r-rc-odba-vs-click-level.md
+experiments/s299r-rc-source-level-vs-pace/check.py,input missing or error,,,--data-dir $D --score-json $O/t2963.json,experiments/README.md:1650,theories/current/s299r-rc-source-level-vs-pace.md
+experiments/s299r-rc-source-level-vs-pace/score.py,input missing or error,,,--data-dir $D --json-out $O/t2963.json,experiments/README.md:1650,theories/current/s299r-rc-source-level-vs-pace.md
+experiments/s62r-offaxis-blindband/analyze.py,input missing or error,,,dev $D,experiments/s62r-offaxis-blindband/results.md:258,theories/current/endings.md
+experiments/s62r_seven_ceiling_review2.py,input missing or error,,,$D $O/wav $D/S01/DominicaCodas.csv,experiments/README.md:39065,theories/current/seven-ceiling.md
+experiments/s62r_seven_ceiling_review3.py,input missing or error,,,$D $O/wav,experiments/README.md:39065,theories/current/seven-ceiling.md
+experiments/s62r_seven_merge_posthoc.py,input missing or error,,,$D $O/wav,experiments/README.md:38971,theories/current/remote-sevens.md
+experiments/s62r_seven_merge_review2.py,input missing or error,,,$D $O/wav,experiments/README.md:38971,theories/current/remote-sevens.md
+experiments/second-voice/check.py,moves with the label,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:3241,theories/current/second-voice.md
+experiments/second-voice/review_check.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D,experiments/README.md:3241,theories/current/second-voice.md
+experiments/second-voice/second_voice.py,moves with the label,same,0,counts $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:3241,theories/current/second-voice.md
+experiments/setting-dive/after.py,same both ways,,,$D/retag.csv $D/S06,experiments/README.md:59329,theories/current/setting-dive.md
+experiments/setting-dive/split_rerun.py,too slow,,,joint_switch.py --dialogues $D/S01/sperm-whale-dialogues.csv,experiments/README.md:59326,theories/current/setting-dive.md
+experiments/setting-dive/tempo.py,same both ways,,,$D/retag.csv $D/S06 --counts,experiments/README.md:59329,theories/current/setting-dive.md
+experiments/setting-dive/tempo_after.py,same both ways,,,$D/retag.csv $D/S06,experiments/README.md:59329,theories/current/setting-dive.md
+experiments/shared-tempo-audit/field.py,moves with the label,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,experiments/shared-tempo-audit/field-result.md:62,theories/current/shared-rhythm.md theories/failed/second-click-forecast.md
+experiments/shared-tempo-audit/field_challenge.py,too slow,,,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,experiments/shared-tempo-audit/field-result.md:62,theories/current/shared-rhythm.md theories/failed/second-click-forecast.md
+experiments/shared-tempo-audit/field_check.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06 $D/S01/sperm-whale-dialogues.csv,experiments/shared-tempo-audit/field-result.md:62,theories/current/shared-rhythm.md theories/failed/second-click-forecast.md
+experiments/shared-tempo-audit/run.py,too slow,,,$D/S01/sperm-whale-dialogues.csv --jobs 4,experiments/shared-tempo-audit/README.md:72,theories/current/shared-rhythm.md theories/failed/second-click-forecast.md
+experiments/ship-noise-classifier/check.py,too slow,,,$D/Results.xlsx 99,experiments/README.md:48534,theories/current/ship-noise-classifier.md
+experiments/ship-noise-classifier/noise_codas.py,same both ways,,,structure $D/Results.xlsx,experiments/README.md:48537,theories/current/ship-noise-classifier.md
+experiments/ship-noise-classifier/review_check.py,same both ways,,,$D/Results.xlsx counts,experiments/README.md:48537,theories/current/ship-noise-classifier.md
+experiments/ship_noise.py,input missing or error,,,$D/retagged/codas.csv $O/codasp_w_urn.csv --details,experiments/README.md:48514,theories/current/ship-noise.md
+experiments/ship_noise_vowel_audit.py,input missing or error,,,--results-xlsx $D/Results.xlsx --codasp-urn $O/codasp_w_urn.csv --s06 $D/S06 --s58b $D/S58B/codamd.csv --boot-reps 1000,experiments/README.md:22839,theories/current/ship-noise-vowel-audit.md
+experiments/side_roll.py,input missing or error,,,$D,experiments/README.md:25942,theories/current/side-roll.md
+experiments/signed_bearing_overlap.py,input missing or error,,,--data-dir $D --json-out $O/pilot_results.json,experiments/README.md:60080,theories/current/signed-bearing-overlap.md theories/current/turn-mirror.md
+experiments/signed_bearing_overlap_check.py,input missing or error,,,--data-dir $D --primary-json $O/pilot_results.json,experiments/README.md:60080,theories/current/signed-bearing-overlap.md
+experiments/silent-companion/checks.py,same both ways,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,experiments/silent-companion/README.md:8,theories/current/silent-companion.md
+experiments/silent-companion/recount.py,same both ways,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,experiments/silent-companion/README.md:8,theories/current/silent-companion.md
+experiments/silent-companion/score.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,experiments/silent-companion/README.md:8,theories/current/silent-companion.md
+experiments/silent-sleep/score.py,same both ways,,,$D/S19A.csv $D/S06,experiments/silent-sleep/README.md:8,theories/current/return-to-rest.md theories/current/silent-sleep.md
+experiments/sixth-after-six/check.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $O/sixth-results.txt,theories/current/sixth-after-six.md:60,theories/current/sixth-after-six.md
+experiments/sixth-after-six/run.py,moves with the label,same,3,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv --rows,theories/current/sixth-after-six.md:60,theories/current/sixth-after-six.md
+experiments/sleeping-heart/after.py,too slow,,,$D/S06 $D/S19A.csv,experiments/sleeping-heart/README.md:8,theories/current/sleeping-heart.md
+experiments/sleeping-heart/rising.py,too slow,,,$D/S06 $D/clall.txt $D/S19A.csv,experiments/sleeping-heart/README.md:23,theories/current/sleeping-heart.md
+experiments/sparrow-control/after.py,input missing or error,,,$D 100,experiments/README.md:62187,theories/current/sparrow-control.md
+experiments/sparrow-control/corrections.py,input missing or error,,,$D $D $D all,experiments/README.md:62187,theories/current/sparrow-control.md
+experiments/sparrow-control/edge.py,input missing or error,,,$D 60,experiments/README.md:62187,theories/current/sparrow-control.md
+experiments/sparrow-control/groups.py,input missing or error,,,$D T-548 60,experiments/README.md:62187,theories/current/sparrow-control.md
+experiments/sparrow-control/review_attack.py,input missing or error,,,$D 100 40,experiments/README.md:62187,theories/current/sparrow-control.md
+experiments/sparrow-control/score.py,input missing or error,,,score $D $D $t 200,experiments/README.md:62187,theories/current/sparrow-control.md
+experiments/spectral-reply/check.py,moves with the label,same,0,$D/dswp-2014-2016-retagged-maor-2025.csv $D/codamd.csv,experiments/spectral-reply/README.md:21,theories/current/spectral-reply.md
+experiments/spectral-reply/score.py,moves with the label,same,0,$D/dswp-2014-2016-retagged-maor-2025.csv $D/codamd.csv,experiments/spectral-reply/README.md:21,theories/current/spectral-reply.md
+experiments/spectral-runs/check.py,input missing or error,,,$D,experiments/spectral-runs/README.md:50,theories/current/spectral-runs.md
+experiments/spectral-self-timing/check.py,moves with the label,same,0,$D/dswp-2014-2016-retagged-maor-2025.csv $D/codamd.csv,experiments/spectral-self-timing/README.md:21,theories/current/spectral-self-timing.md
+experiments/spectral-self-timing/score.py,moves with the label,same,0,$D/dswp-2014-2016-retagged-maor-2025.csv $D/codamd.csv,experiments/spectral-self-timing/README.md:21,theories/current/spectral-self-timing.md
+experiments/spectral_entry.py,too slow,,,$D --details,experiments/README.md:17022,theories/current/minimal-vowels.md
+experiments/spectrum-export/audit.py,input missing or error,,,$D,experiments/spectrum-export/README.md:55,theories/current/spectrum-export.md
+experiments/steady-jazz/challenge.py,input missing or error,,,../jazz18,theories/current/steady-jazz.md:135,theories/current/steady-jazz.md
+experiments/steady-jazz/run.py,input missing or error,,,../jazz18,theories/current/steady-jazz.md:135,theories/current/steady-jazz.md
+experiments/step_radius_check.py,input missing or error,,,$D,experiments/README.md:36526,theories/current/step-radius.md
+experiments/stereo-path-veto/run.py,input missing or error,,,S07_DIR S19A_CSV,experiments/stereo-path-veto/README.md:47,theories/current/stereo-caller-label.md
+experiments/stereo-tail-steering/run.py,input missing or error,,,$D $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/stereo-tail-steering/plan.md:42,theories/current/stereo-tail-steering.md
+experiments/stereo_caller_label.py,input missing or error,,,$D --feasibility,experiments/README.md:36428,theories/current/stereo-caller-label.md
+experiments/stereo_caller_label_check.py,input missing or error,,,$D,experiments/README.md:36428,theories/current/stereo-caller-label.md
+experiments/stereo_caller_label_posthoc.py,input missing or error,,,$D --same-source,experiments/README.md:36428,theories/current/stereo-caller-label.md
+experiments/stillness_check.py,input missing or error,,,$D,experiments/README.md:50498,theories/current/stillness.md
+experiments/stretch-change/recount.py,moves only without the rows,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:62694,theories/current/stretch-change.md
+experiments/stretch-change/score.py,moves with the label,same,7,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:62691,theories/current/stretch-change.md
+experiments/stretch.py,input missing or error,,,$D --details,experiments/README.md:11498,theories/current/stretch.md
+experiments/stroke-clock/anchors.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,experiments/stroke-clock/README.md:136,theories/current/coda-order-and-motion.md
+experiments/stroke-clock/artifact.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,experiments/stroke-clock/README.md:136,theories/current/coda-order-and-motion.md
+experiments/stroke_pause.py,too slow,,,$D --details,experiments/README.md:23367,theories/current/stroke-pause.md
+experiments/stroke_pause_check.py,too slow,,,$D --cases $O/checker.tsv,experiments/README.md:23367,theories/current/stroke-pause.md
+experiments/surface-lead/check.py,input missing or error,,,$D/S01/sperm-whale-dialogues.csv $D/S06 .,experiments/surface-lead/README.md:56,theories/current/surface-lead.md
+experiments/surface_opening_check.py,moves only without the rows,same,0,$D,experiments/README.md:56633,theories/current/surface-opening.md
+experiments/swing_check.py,moves with the label,same,0,$D $O/swing.txt,experiments/README.md:28894,theories/current/swing.md
+experiments/switch-cuts/score.py,input missing or error,,,$@,experiments/switch-cuts/README.md:19,theories/current/switch-cuts.md
+experiments/switch-cuts/support.py,input missing or error,,,$@,experiments/switch-cuts/README.md:19,theories/current/switch-cuts.md
+experiments/switch-keys/check.py,stops: it checks its counts,,,$D/S19A/roles.csv,experiments/README.md:5901,theories/current/switch-keys.md
+experiments/switch-keys/run.py,moves with the label,same,0,$D/S19A/roles.csv,experiments/README.md:5901,theories/current/switch-keys.md
+experiments/tag-names/second.py,input missing or error,,,$@,experiments/README.md:63736,theories/current/tag-names.md
+experiments/tag-names/tag_names.py,input missing or error,,,$@ --score,experiments/README.md:63736,theories/current/tag-names.md
+experiments/tag-position-voice/posthoc.py,same both ways,,,$D/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:63928,theories/current/tag-position-voice.md
+experiments/tag-position-voice/recount.py,same both ways,,,$D/dswp-2014-2016-retagged-maor-2025.csv,experiments/tag-position-voice/README.md:8,theories/current/tag-position-voice.md
+experiments/tag-position-voice/recount_posthoc.py,same both ways,,,$D/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:63928,theories/current/tag-position-voice.md
+experiments/tag-position-voice/score.py,same both ways,,,$D/dswp-2014-2016-retagged-maor-2025.csv --same 0.5 --other 1.5 --detail,experiments/README.md:63928,theories/current/tag-position-voice.md
+experiments/tag-position-voice/sensitivity.py,same both ways,,,$D/dswp-2014-2016-retagged-maor-2025.csv,experiments/tag-position-voice/README.md:8,theories/current/tag-position-voice.md
+experiments/tail_views.py,too slow,,,--s01 $D/S01/sperm-whale-dialogues.csv --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --dates held,experiments/README.md:64309,theories/current/tail-views.md
+experiments/tail_views_posthoc.py,too slow,,,--s01 $D/S01/sperm-whale-dialogues.csv --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:64309,theories/current/tail-views.md
+experiments/tail_views_recount.py,too slow,,,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:64309,theories/current/tail-views.md
+experiments/tail_voice.py,moves with the label,same,0,$D/dswp-2014-2016-retagged-maor-2025.csv $D/S01/sperm-whale-dialogues.csv,experiments/README.md:55039,theories/current/closing-voice.md
+experiments/tail_voice_check.py,moves only without the rows,same,0,$D/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:55042,theories/current/closing-voice.md
+experiments/tempo-agreement-windows/check.py,too slow,,,--s01 $D/S01/sperm-whale-dialogues.csv --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,theories/current/tempo-agreement-windows.md:60,theories/current/tempo-agreement-windows.md
+experiments/tempo-agreement-windows/score.py,too slow,,,--s01 $D/S01/sperm-whale-dialogues.csv --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --out experiments/tempo-agreement-windows/results.json,theories/current/tempo-agreement-windows.md:60,theories/current/tempo-agreement-windows.md
+experiments/tempo-drift-convergence/check.py,moves with the label,same,0,$D/sperm-whale-dialogues.csv $O/score.json,experiments/README.md:3391,theories/failed/tempo-drift-convergence.md
+experiments/tempo-drift-convergence/run.py,moves only without the rows,same,0,$D/sperm-whale-dialogues.csv,experiments/README.md:3391,theories/failed/tempo-drift-convergence.md
+experiments/tempo-merge/check.py,same both ways,,,$D/R.csv $O/C.csv $O/merge-local,experiments/tempo-merge/README.md:76,theories/current/tempo-merge.md
+experiments/tempo-merge/coarse.py,input missing or error,,,$D/R.csv $O/C.csv $O/merge-local,experiments/tempo-merge/README.md:76,theories/current/tempo-merge.md
+experiments/tempo-merge/coarse_check.py,input missing or error,,,$D/R.csv $O/C.csv --compare $O/merge-local,experiments/tempo-merge/README.md:76,theories/current/tempo-merge.md
+experiments/tempo-merge/run.py,input missing or error,,,$D/R.csv $O/C.csv $O/merge-local,experiments/tempo-merge/README.md:76,theories/current/tempo-merge.md
+experiments/tempo-merge/time_check.py,input missing or error,,,$D/R.csv $O/C.csv --compare $O/merge-local,experiments/tempo-merge/README.md:76,theories/current/tempo-merge.md
+experiments/tempo-merge/uncertainty.py,input missing or error,,,$D/R.csv $O/C.csv $O/merge-local,experiments/tempo-merge/README.md:76,theories/current/tempo-merge.md
+experiments/tempo-news/check.py,moves only without the rows,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:4168,theories/failed/tempo-news.md
+experiments/tempo-news/score.py,too slow,,,--plant $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:4168,theories/failed/tempo-news.md
+experiments/tempo-rhythm-invariance/check.py,input missing or error,,,--data-dir $D --primary-json $O/results.json,experiments/README.md:4383,theories/failed/tempo-rhythm-invariance.md
+experiments/tempo-rhythm-invariance/score.py,input missing or error,,,--data-dir $D --out $O/results.json,experiments/README.md:4383,theories/failed/tempo-rhythm-invariance.md
+experiments/tempo-roles/check.py,moves with the label,same,0,$D/S19A/roles.csv,experiments/README.md:5420,theories/current/tempo-roles.md
+experiments/tempo-roles/diagnostics.py,moves with the label,same,0,$D/S19A/roles.csv,theories/current/tempo-roles.md:85,theories/current/tempo-roles.md
+experiments/tempo-roles/run.py,moves with the label,same,0,$D/S19A/roles.csv,experiments/README.md:5420,theories/current/tempo-roles.md
+experiments/tempo_following.py,too slow,,,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:42651,theories/current/tempo-following.md
+experiments/tempo_following_check.py,moves only without the rows,same,0,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:42654,theories/current/tempo-following.md
+experiments/tempo_forecast.py,moves with the label,same,8,--dialogues $D/S01/sperm-whale-dialogues.csv --events $O/tempo-corrected.csv --identity-pairs $O/tempo-identity-pairs.csv --identity-exclusions $O/tempo-identity-exclusions.csv,experiments/README.md:47845,theories/current/past-context-links.md theories/current/tempo-view-agreement.md theories/failed/tempo-sign-bridge.md
+experiments/tempo_view_agreement.py,input missing or error,,,$D/dialogues.csv --parent $O/parent.py --details $O/links.csv --explain-disagreements,theories/current/tempo-view-agreement.md:82,theories/current/past-context-links.md theories/current/tempo-view-agreement.md
+experiments/test_interference.py,same both ways,,,,experiments/README.md:10504,theories/current/interference.md
+experiments/test_interference_audit.py,same both ways,,,,experiments/README.md:10504,theories/current/interference.md
+experiments/test_pause_across_tags.py,same both ways,,,,experiments/README.md:33850,theories/current/pause-across-tags.md
+experiments/test_reciprocity.py,same both ways,,,,experiments/README.md:17274,theories/current/reciprocity.md
+experiments/test_rhythm_exchange.py,same both ways,,,,experiments/README.md:17274,theories/current/reciprocity.md
+experiments/third-coda/causal_path.py,stops: it checks its counts,,,$D,experiments/third-coda/sound-paths.md:97,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/fetch.py,stops: it checks its counts,,,$D --quick --references,experiments/third-coda/README.md:14,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/listener_gap.py,same both ways,,,,experiments/third-coda/README.md:66,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/pair_path.py,stops: it checks its counts,,,$D,experiments/third-coda/sound-paths.md:97,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/paths061.py,stops: it checks its counts,,,$D --fetch,experiments/third-coda/sound-paths.md:97,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/quick.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv ../behaviour-labels/deployments.csv,experiments/third-coda/README.md:14,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/replay.py,input missing or error,,,$D --only voices,experiments/third-coda/README.md:66,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/verify.py,stops only without the rows,,,$D,experiments/third-coda/README.md:14,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/verify_causal_path.py,too slow,,,$D,experiments/third-coda/sound-paths.md:97,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/verify_credit.py,too slow,,,$D,experiments/third-coda/README.md:96,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/verify_first.py,stops: it checks its counts,,,$D,experiments/third-coda/README.md:96,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/verify_forecasts.py,same both ways,,,$D,experiments/third-coda/README.md:96,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/verify_limits.py,stops: it checks its counts,,,$D,experiments/third-coda/README.md:96,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/verify_opening.py,stops: it checks its counts,,,$D,experiments/third-coda/README.md:96,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/verify_pair_path.py,stops: it checks its counts,,,$D,experiments/third-coda/sound-paths.md:97,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/verify_spectrum.py,stops only without the rows,,,$D,experiments/third-coda/README.md:54,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-coda/verify_stretch.py,same both ways,,,$D,experiments/third-coda/README.md:14,theories/current/march-trio-audio.md theories/current/return-composition.md theories/current/third-coda.md theories/current/third-fingerprint.md
+experiments/third-entry/boundaries.py,same both ways,,,$D,experiments/third-entry/README.md:115,theories/current/third-entry.md
+experiments/third-stop/check.py,moves with the label,same,0,$D/RETAG.csv,theories/current/third-stop.md:59,theories/current/third-stop.md
+experiments/third-stop/score.py,moves with the label,same,0,$D/RETAG.csv,theories/current/third-stop.md:59,theories/current/third-stop.md
+experiments/third_contour_grid.py,input missing or error,,,$D,experiments/README.md:57449,theories/current/third-contour.md
+experiments/third_path.py,moves only without the rows,same,0,$D/S19A/roles.csv --details,experiments/README.md:44684,theories/current/third-path.md
+experiments/three-tag-history/check.py,input missing or error,,,$D,experiments/README.md:3294,theories/current/three-tag-history.md
+experiments/threshold_transfer_check.py,input missing or error,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D,experiments/README.md:44119,theories/current/threshold-transfer.md
+experiments/turn-consensus/audit.py,input missing or error,,,$D,experiments/turn-consensus/audit.md:9,theories/current/turn-consensus.md
+experiments/turn-consensus/extra_audit.py,input missing or error,,,$D,experiments/turn-consensus/extra_audit.md:10,theories/current/turn-consensus.md
+experiments/turn-mirror/check.py,input missing or error,,,$D,experiments/README.md:60063,theories/current/turn-mirror.md
+experiments/turn-mirror/run.py,input missing or error,,,$D,experiments/README.md:60063,theories/current/turn-mirror.md
+experiments/turn_path.py,input missing or error,,,$D --cases $O/first.tsv,experiments/README.md:24574,theories/current/turn-path.md
+experiments/turn_window.py,too slow,,,$D,experiments/README.md:13621,theories/current/joint-quiet.md
+experiments/turns_boundaries_check.py,too slow,,,$D $O/clicks.csv,experiments/README.md:5406,theories/current/turns-boundaries.md
+experiments/two-animals-tempo/check.py,moves only without the rows,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:59792,theories/current/two-animals-tempo.md
+experiments/two-animals-tempo/posthoc.py,too slow,,,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:59789,theories/current/two-animals-tempo.md
+experiments/two-animals-tempo/scale.py,too slow,,,controls $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:59789,theories/current/two-animals-tempo.md
+experiments/two-animals-tempo/scale_check.py,moves only without the rows,same,0,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:59792,theories/current/two-animals-tempo.md
+experiments/two-animals-tempo/score.py,too slow,,,controls $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:59789,theories/current/two-animals-tempo.md
+experiments/two-forms-apart/voices.py,too slow,,,$D/sperm-whale-dialogues.csv $D/DominicaCodas.csv,experiments/README.md:59760,theories/current/quick-slow-recordings.md theories/failed/pace-company.md
+experiments/two-tags-one-whale/after.py,input missing or error,,,$D,experiments/README.md:53809,theories/current/two-tags-one-lag.md
+experiments/two-tags-one-whale/power.py,input missing or error,,,$D,experiments/README.md:53809,theories/current/two-tags-one-lag.md
+experiments/two-tags-one-whale/review.py,input missing or error,,,$D,experiments/README.md:53809,theories/current/two-tags-one-lag.md
+experiments/two-tags-one-whale/same_whale.py,input missing or error,,,$D --dev,experiments/README.md:53809,theories/current/two-tags-one-lag.md
+experiments/two_tag_audio.py,input missing or error,,,$D --may-only,experiments/README.md:20186,theories/current/quietjoin.md
+experiments/two_tag_order.py,moves only without the rows,same,0,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:20153,theories/current/role-arrival.md
+experiments/two_tag_pause_check.py,too slow,,,$D $O/main.log,experiments/README.md:13956,theories/current/two-tag-pause.md
+experiments/typical-pace/check.py,moves with the label,same,4,$D $O/results,experiments/README.md:8445,theories/current/typical-pace.md
+experiments/typical-pace/run.py,input missing or error,,,$D --details,experiments/README.md:8445,theories/current/typical-pace.md
+experiments/uneven-return/check.py,stops only without the rows,,,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:6946,theories/current/uneven-return.md
+experiments/uneven-return/extra.py,stops only without the rows,,,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:6946,theories/current/uneven-return.md
+experiments/uneven-return/run.py,moves only without the rows,same,0,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:6946,theories/current/uneven-return.md
+experiments/voice_dependence.py,too slow,,,--dialogues $D/S01/sperm-whale-dialogues.csv --power,experiments/README.md:39635,theories/current/voice-dependence.md
+experiments/voice_dependence_posthoc.py,too slow,,,--dialogues $D/S01/sperm-whale-dialogues.csv,experiments/README.md:39635,theories/current/voice-dependence.md
+experiments/voice_dependence_review.py,too slow,,,--dialogues $D/S01/sperm-whale-dialogues.csv,experiments/README.md:39635,theories/current/voice-dependence.md
+experiments/vowel_length.py,input missing or error,,,$D control,experiments/README.md:57517,theories/current/vowel-length.md
+experiments/vowel_match.py,moves with the label,same,0,$D --details,experiments/README.md:17765,theories/current/vowel-match.md
+experiments/vowel_switch_check.py,moves with the label,same,6,$D --cases $O/check.tsv,experiments/README.md:47396,theories/current/vowel-switch.md
+experiments/w03-history-audit/score.py,same both ways,,,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/w03-history-audit/README.md:79,discoveries/paired-starts.md
+experiments/w04_fifth_click_check.py,input missing or error,,,$D/S01/sperm-whale-dialogues.csv $O/rsos211737_si_002.xlsx $D/S01/DominicaCodas.csv $O/Haifa_annotations.csv $D/pacific_coda_data.csv,experiments/README.md:28494,discoveries/fourth-click-fifth.md
+experiments/w04_tail_opening_check.py,input missing or error,,,$D/S01/sperm-whale-dialogues.csv $D/pacific_coda_data.csv $O/rsos211737_si_002.xlsx $D/S01/DominicaCodas.csv,experiments/README.md:28463,discoveries/fourth-click-tail-opening.md
+experiments/w04_tail_repeat_check.py,too slow,,,$D/S01/sperm-whale-dialogues.csv,experiments/README.md:28478,discoveries/fourth-click-tails.md
+experiments/w04_tail_transfer_check.py,input missing or error,,,$D/S01/sperm-whale-dialogues.csv $D/S01/DominicaCodas.csv $O/Haifa_annotations.csv $O/rsos211737_si_002.xlsx,experiments/README.md:8942,discoveries/fourth-click-tail-transfer.md
+experiments/w04_two_prior_sequence.py,moves only without the rows,same,0,$D/S01/sperm-whale-dialogues.csv --cases,experiments/README.md:28553,theories/current/w04-two-prior-sequence.md
+experiments/w04_two_prior_sequence_check.py,too slow,,,$D/S01/sperm-whale-dialogues.csv --cases,experiments/README.md:28550,theories/current/w04-two-prior-sequence.md
+experiments/wearer-cycles/posthoc.py,moves only without the rows,same,0,$D/DominicaCodas.csv $D/Results.xlsx,experiments/wearer-cycles/README.md:8,theories/current/wearer-cycles.md
+experiments/wearer-cycles/score.py,moves with the label,same,0,$D/S19A.csv $D/DominicaCodas.csv,experiments/wearer-cycles/README.md:8,theories/current/wearer-cycles.md
+experiments/wearer-cycles/test_cycles.py,same both ways,,,,experiments/wearer-cycles/README.md:8,theories/current/wearer-cycles.md
+experiments/wearer-cycles/verify.py,moves only without the rows,same,0,$D/S19A.csv $D/DominicaCodas.csv,experiments/wearer-cycles/README.md:8,theories/current/wearer-cycles.md
+experiments/wearer_join.py,too slow,,,$D --procs 2 --cases $O/scorer.tsv,experiments/README.md:22205,theories/current/wearer-join.md
+experiments/wearer_join_check.py,too slow,,,$D --procs 3 --cases $O/check.tsv,experiments/README.md:22205,theories/current/wearer-join.md theories/failed/recent-starts.md
+experiments/weber-4click-audit/check.py,too slow,,,--s02 $D/pacific_coda_data.csv --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:64435,theories/current/weber-4click-audit.md
+experiments/weber-4click-audit/score.py,too slow,,,--s02 $D/pacific_coda_data.csv --s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --out experiments/weber-4click-audit/results.json,experiments/README.md:64435,theories/current/weber-4click-audit.md
+experiments/who-next/choose.py,moves only without the rows,same,0,$D,experiments/who-next/README.md:74,theories/current/shared-rhythm.md theories/failed/lemur-next.md theories/failed/next-gap-order.md
+experiments/who-next/rotate.py,moves only without the rows,same,0,$D,experiments/who-next/README.md:74,theories/current/shared-rhythm.md theories/failed/lemur-next.md theories/failed/next-gap-order.md
+experiments/who-next/streak.py,moves only without the rows,same,0,$D,experiments/who-next/README.md:74,theories/current/shared-rhythm.md theories/failed/lemur-next.md theories/failed/next-gap-order.md
+experiments/who-next/verify.py,moves only without the rows,same,0,$D,experiments/who-next/README.md:74,theories/current/shared-rhythm.md theories/failed/lemur-next.md theories/failed/next-gap-order.md
+experiments/within-coda-ipi-drift/check.py,stops: it checks its counts,,,--s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md:64781,theories/current/within-coda-ipi-drift.md
+experiments/within-coda-ipi-drift/score.py,too slow,,,--s19a $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --out experiments/within-coda-ipi-drift/results.json,experiments/README.md:64781,theories/current/within-coda-ipi-drift.md
+experiments/woken/check.py,moves with the label,same,0,$D/retagged/codas.csv $D/S06,experiments/woken/README.md:8,theories/current/woken.md
+experiments/woken/course.py,moves with the label,same,0,$D/retagged/codas.csv $D/S06,experiments/woken/README.md:8,theories/current/woken.md
+experiments/woken/score.py,too slow,,,$D/retagged/codas.csv $D/S06 --planted,experiments/woken/README.md:8,theories/current/woken.md
