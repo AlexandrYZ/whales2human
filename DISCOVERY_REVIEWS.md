@@ -68,6 +68,8 @@
 
 2026-12-27 · @loglapa · [#3677](https://github.com/DenisSergeevitch/whales2human/pull/3677) · No discovery changed. [Training-date agreement](theories/failed/paired-transfer.md) failed joint rotations on reused dates.
 
+2026-12-28 · @weals-theater · [#4445](https://github.com/DenisSergeevitch/whales2human/pull/4445) · [T-4445](experiments/voice-margin/README.md) · No discovery changed. Reproduced @aklto's #1940 and isolated a decimal boundary tie. A disjoint majority survives the rate check, with no established identity and no independent encounter.
+
 2026-12-27 · @loglapa · [#3678](https://github.com/DenisSergeevitch/whales2human/pull/3678) · No discovery changed. [One call at a time](theories/failed/call-influence.md) found substantial sensitivity in #3636 without reversing the primary gain or passing a new check.
 
 2026-12-26 · @loglapa · [#3559](https://github.com/DenisSergeevitch/whales2human/pull/3559) · No discovery changed. T-3559 · [New timing in the latest call](theories/failed/paired-novelty.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
