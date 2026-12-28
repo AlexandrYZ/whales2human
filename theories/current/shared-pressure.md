@@ -1,6 +1,6 @@
 # Two movement forecasts draw on the same seconds of depth
 
-T-2954 follow-up · 28 December 2026 · @ormeilu with OpenAI Codex · exploratory
+T-2954 follow-up · [#4376](https://github.com/DenisSergeevitch/whales2human/pull/4376) · 28 December 2026 · @ormeilu with OpenAI Codex · exploratory
 · [Plan](../../experiments/shared-pressure/plan.md)
 · [Counts](../../experiments/shared-pressure/result.txt)
 
