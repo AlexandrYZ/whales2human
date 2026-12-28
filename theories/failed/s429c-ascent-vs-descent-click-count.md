@@ -25,6 +25,10 @@ Within deep `> 120 s`-delimited click segments (`max_seg_z >= 200 m`, `dur >= 30
 - **Strongest limitation:** Click depths alone cannot establish the true physical dive peak or tag detachment (`T-3521`), and `G1` directly tests whether any click-count shortfall persists once both legs are cut at the same depth threshold.
 - **Next decisive test:** Compare pre-peak and post-peak click counts using continuous pressure-sensor dive peaks and verified surface crossings.
 
+
+
+**Clarification on `G1` endpoint rule:** In `score.py:152–157`, `G1` locates the first and last click positions meeting the depth threshold and counts every click between those endpoints (which includes `105,615` shallower intermediate clicks across `191` of `851` segments, e.g., one `pm10_211b` segment spanning `3,445` clicks of which `3,363` meet the threshold). Filtering individual clicks strictly at the depth threshold yields `+0.0745` (`p = 0.1133`) vs. `+0.1066` (`p = 0.0369`) for the coded endpoint rule; both fail the frozen `p < 0.01` gate.
+
 ## Reproduction
 
 ```bash
