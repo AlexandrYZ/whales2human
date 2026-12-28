@@ -68,3 +68,19 @@ maxima by constructing witness histories and with a second algorithm.
 Repeat on original flags and omitted windows. The all-three count
 must reproduce zero or stop. Do not fit models or use stroke outcomes.
 A relaxed history does not hold all baseline predictors fixed.
+
+## Can even one original shift draw survive without mean lag?
+
+A flexible history can change 112 cues. That leaves a different
+question open. Could the actual rotation sampler ever produce such
+a history? Before enumeration, predict that in each direction at least
+one count and latest-age group has no legal nonzero offset even if we
+free mean lag. Keep the original forecast order and all scored windows.
+For each group of size n > 1 check offsets 1 through n−1. Reject an
+offset if any assigned adjacency is impossible given the shared binary
+history with counts and ages fixed everywhere. Check by an independent
+enumeration of local histories. A direction without a blocked group
+defeats the universal prediction and remains unresolved by this test.
+One blocked group anywhere excludes a complete draw. Repeat on original
+flags and omitted fault windows. Stop there without testing alternative
+samplers, fitting models or scoring movement.
