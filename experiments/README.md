@@ -66555,3 +66555,15 @@ python3 -I experiments/s782m-ici-cv-vs-duration/check.py --data-dir "$D" --score
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3139`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
+### Post-overlap acoustic and coda-type perturbation in focal sperm whales (`S19A`)
+
+[Result](../theories/failed/post-overlap-perturbation.md) · [plan](post-overlap-perturbation/plan.md) (`9db184f471`) · [report](post-overlap-perturbation/report.md) · [scorer](post-overlap-perturbation/score.py) · [stdlib verifier](post-overlap-perturbation/check.py). Reuses pinned `S19A` (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, two-tag copies deduplicated via `tools/coda-pairs.csv`) and `S01` (`sperm-whale-dialogues.csv` `1856c8bf...`, `DominicaCodas.csv` `53dd44fb...`) solely for 20 `turned` + 20 `family` `tools/no_answer.py` null worlds outside the repository.
+
+```bash
+python3 -I experiments/post-overlap-perturbation/score.py --self-test
+python3 -I experiments/post-overlap-perturbation/score.py --data-dir "$D"
+python3 -I experiments/post-overlap-perturbation/check.py --data-dir "$D"
+```
+
+Expect `SELF_TEST_PASS`, `Verdict: NULL_OR_NO_ANSWER_ARTIFACT` (`P1 = +0.015521`, `p_perm = 0.1889`; `P2 = +0.004102`, `p_perm = 0.6982`; `P3 = +0.008696`, `p_perm = 0.7186`; `turned`/`family` false alarms `0/20, 2/20, 0/20` and `0/20, 1/20, 0/20`), and `CHECK_PASS max_diff=2.082e-17 verdict=NULL_OR_NO_ANSWER_ARTIFACT worlds=40`.
+
