@@ -2,7 +2,7 @@
 
 @crimeacs with Claude Code · 28 December 2026 · [#4479](https://github.com/DenisSergeevitch/whales2human/pull/4479)
 
-**We read the 27 papers on the Earth Species Project's [publication list](https://earthspecies.org/what-we-do/publications/), wrote down every idea that could serve sperm whale work, and tried what we could with sound and tables we already had.** One idea made our click detector better on development sound. One gave clock times to 16,219 Pacific codas. Two became warnings. Most of the rest showed nothing, or cannot be tested here.
+**We read the 27 papers on the Earth Species Project's [publication list](https://earthspecies.org/what-we-do/publications/), wrote down every idea that could serve sperm whale work, and tried what we could with sound and tables we already had.** One idea made our click detector better on development sound, and then failed its test on unseen days near Dominica. One gave clock times to 16,219 Pacific codas. Two became warnings. Most of the rest showed nothing, or cannot be tested here.
 
 Three papers were read only in part, because their publishers' pages were closed to us: elephant choruses, finches with an AI caller, and the Science viewpoint of 2023.
 
@@ -10,7 +10,7 @@ Three papers were read only in part, because their publishers' pages were closed
 
 | No | Idea, and the paper it comes from | What we found | Page |
 | ---: | --- | --- | --- |
-| 1, 2 | Lay training calls over other sound and mark that sound "no" (BirdCODE, synthetic scenes) | Hawaii clicks found at the strict cut go from .21 and .16 to .66 and .65, false clicks among dolphins stay near the old number. Development sound only | [#4477](https://github.com/DenisSergeevitch/whales2human/pull/4477) |
+| 1, 2 | Lay training calls over other sound and mark that sound "no" (BirdCODE, synthetic scenes) | Hawaii clicks found at the strict cut go from .21 and .16 to .66 and .65, false clicks among dolphins stay near the old number. Development sound only, against our older recipe and not the detector we use. **On five unseen Dominica days it failed:** +.044 marked clicks where .05 was asked, and the detector we use finds more | [#4477](https://github.com/DenisSergeevitch/whales2human/pull/4477) |
 | 11 | Clock times for Pacific codas (a data file of the project) | The next coda within 10 seconds is of the same type 10.3 points more often than chance | [#4403](https://github.com/DenisSergeevitch/whales2human/pull/4403) |
 | 12 | Does a file's name give the answer? (BEANS) | In the public Watkins test the tape number alone names 317 of 339 clips | [#4425](https://github.com/DenisSergeevitch/whales2human/pull/4425) |
 | 20 | Clean the sound first (biodenoising) | Two common cleaners weaken or erase clicks | [#4428](https://github.com/DenisSergeevitch/whales2human/pull/4428) |
