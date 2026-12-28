@@ -55,3 +55,17 @@ constant witness at the original midpoint radius first, then the
 original arc search at the floor. Retain the same timing and angular
 checks throughout. Count any unresolved cases. No measured local bottom
 or depth follows. This is a post hoc assumption check.
+
+## The remaining boundary case
+
+The height screen left one unit open (15:06 A file, minute 1, bin 2,
+link 1). The independent check revealed its lowest stored elevation
+is exactly −3°. Converting radians back to degrees had made it appear
+very slightly lower. With a 3° closed cone the only horizontal or
+higher direction for that hit is its own horizontal projection. Try
+that direction at 2250 m as a stationary witness for the whole unit.
+Require every other ray within the closed 3° cone and the same clock
+slack. Use the exact boundary identity for the anchoring mark, taking
+the first equal minimum. For an exclusion test, compare the distance
+to each other cone at the 500 m floor with d from the plan, using the
+full 3° only on that other mark. Otherwise retain open. Post hoc only.
