@@ -108,6 +108,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal/README.md) · [Plan](type-refusal/plan.md) · [Output](type-refusal/result.txt). At 80% known coverage, mean false assignment per withheld label and evaluation block was 8.64%, 43.69% and 34.65% for nearest examples in Dominica, the Pacific and the Balearics. Nearest means gave 8.93%, 47.37% and 50.10%. A ten-point gain was impossible in Dominica.
 
 
+[T02 · Which click matters most for the March 2 trio?](../theories/current/march-trio-audio.md#replay-and-limits) · [Plan](march-trio-audio/plan.md). No verified match in 1,501 audio files. A single surface reflection still leaves at least 282 ms of overlap. Reassigning click 365.1 makes the timing compatible with two callers.
+
 [T-3543 · Changing lag representatives alone leaves at least 27.91 m unexplained](lag-conflict/README.md) · [Plan](lag-conflict/plan.md) · [Output](lag-conflict/result.txt). Even a 90 m perturbation falls short of the 117.910 m minimum. In 26 nonreserved bins the largest nearest-pair change was 2.460 ms versus 5.257 ms for farthest pairs.
 
 

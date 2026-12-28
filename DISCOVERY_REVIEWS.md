@@ -6816,6 +6816,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27, @antonakulov with OpenAI Codex, [#3602](https://github.com/DenisSergeevitch/whales2human/pull/3602). No discovery changed and the progress bar is unchanged. [T-3602, Watkins paired-shift audit](experiments/watkins-paired-shift-audit/results.md) found more false tracks under a paired control on the same recordings as #3125. It does not establish animal identity or a listener response.
 2026-12-27 · @alitsvin · [#3868](https://github.com/DenisSergeevitch/whales2human/pull/3868) · No discovery changed. [T-3603 · Chain spacing](experiments/id-ipispan/README.md) tests a stronger spacing requirement. #2389 appearance-level estimates stand.
 
+2026-12-27 · [#3884](https://github.com/DenisSergeevitch/whales2human/pull/3884) · @dKosarevsky · No discovery changed. The decisive click has no verified stereo view. [Which click matters most for the March 2 trio?](theories/current/march-trio-audio.md) reuses known dates. No verified match in 1,501 audio files. A single surface reflection still leaves at least 282 ms of overlap. Reassigning click 365.1 makes the timing compatible with two callers.
+
 2026-12-27, @antonakulov with OpenAI Codex, [#3603](https://github.com/DenisSergeevitch/whales2human/pull/3603). Qualify [T-2389](discoveries/alone-or-in-company.md) and [the identity audit](discoveries/company-identity.md). [Following nearest matches across recordings](experiments/recheck-company-identity-conflicts/results.md) joins two simultaneous pairs. Every tested conflict-free family preserves the appearance-level verdicts. The number of individuals remains unknown. No progress-bar change on reused encounters.
 
 
