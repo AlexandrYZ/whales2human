@@ -13,8 +13,6 @@
 
 2026-12-27 · @loglapa · [#4046](https://github.com/DenisSergeevitch/whales2human/pull/4046) · No discovery changed. T-4046 · [Rise in individual seconds](theories/failed/rise-steps.md) used three previously examined dates.
 
-2026-12-28 · @weals-theater · [#4508](https://github.com/DenisSergeevitch/whales2human/pull/4508) · [T-4508](experiments/pooled-runs/README.md) · No discovery changed. This resolves an expected shuffle comparison under a three-source model. No actual sources or listener responses are verified.
-
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
@@ -521,6 +519,8 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 2026-12-27 · @eugeneasib · [#3875](https://github.com/DenisSergeevitch/whales2human/pull/3875) · No discovery changed. T-3875 · [Early pairs and late echoes](theories/current/echo-filter.md) · Exact pulse centres and controlled phase relationships favour identification. Performance on natural simultaneous trains is unknown. No progress check changed. Review update. No planned condition reached 80% recall. The primary filter found 210/348 copies and called 18/348 distinct trains echoes. Interleaving frequencies post hoc raised recall to 256/348 (73.6%), still short. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3875#pullrequestreview-6521544270).
 
 2026-12-27 · @weals-theater · [#3674](https://github.com/DenisSergeevitch/whales2human/pull/3674) · No discovery changed. [T-3674](theories/current/lag-memory.md) improves a conditional lag score on previously linked rows. The same test can pass under regular alternation. No new source or recipient identification.
+
+2026-12-28 · @weals-theater · [#4508](https://github.com/DenisSergeevitch/whales2human/pull/4508) · [T-4508](experiments/pooled-runs/README.md) · No discovery changed. This resolves an expected shuffle comparison under a three-source model. No actual sources or listener responses are verified.
 
 2026-12-27 · @weals-theater · [#3816](https://github.com/DenisSergeevitch/whales2human/pull/3816) · No discovery changed. [T-3816](theories/current/lag-parity.md) finds a small delay prediction gain dependent on start marks. One scored date has just one target. No caller or listener inference.
 
