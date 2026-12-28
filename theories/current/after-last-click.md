@@ -1,5 +1,7 @@
 # T-NNNN · Half an hour after its last click a sperm whale may still be at the surface: what that means for ship warnings
 
+> **This draft is being counted again, [here is why](../../experiments/after-last-click/plan-rules.md).** The way in which it guesses the time at the surface agrees with measured depth off Dominica and fails off Norway: there 30 minutes cover 87% and not 58%. Do not use its numbers for places other than Dominica.
+
 **A listening station hears a sperm whale click, works out where it is and warns ships. Then the whale falls silent and comes up. If the warning ends 30 minutes after the last click, it covers 57% (51 to 64) of the time that whales off Dominica, the Azores and in the Gulf of Mexico spend at the surface. For 90% it must stay on for two hours and more: 133 minutes (105 to 165).** 88 tags, by a plan that was public before the count.
 
 **The hole is made by a few long silences.** Of 895 silences of 118 whales 49 last an hour or more, and these hold 47% of all the time at the surface. Often all are silent then: when a second or third whale nearby wore a tag as well, its clicks raised the 30 minutes only from 80 to 84% (11 tags on 5 days, looked at afterwards).
