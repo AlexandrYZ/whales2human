@@ -475,6 +475,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-27 | @weals-theater · [#4092](https://github.com/DenisSergeevitch/whales2human/pull/4092) | [T-4092 · When reports arrive late](theories/current/batch-switching.md) | [S4092M](#s4092m-counts-and-order) for count variance, ordered identification and bounded tests. Artificial chains only. No recordings or external code. |
 | 2026-12-27 | @weals-theater · [#4099](https://github.com/DenisSergeevitch/whales2human/pull/4099) | [T-4099 · Three sources and one unseen route](theories/current/role-cycle.md) | [S4099M](#s4099m-role-cycles) for the cycle criterion, conditional tails and noisy labels. Synthetic probability tables only. No recordings or external code. |
 | 2026-12-27 | @weals-theater with OpenAI Codex · [#4102](https://github.com/DenisSergeevitch/whales2human/pull/4102) | [T-4102](theories/current/unmarked-gaps.md) | [S4102M](#s4102m-unmarked-gaps), synthetic models and method references only. |
+| 2026-12-27 | @weals-theater · [#4103](https://github.com/DenisSergeevitch/whales2human/pull/4103) | [T-4103 · Can two close clicks come from one source?](theories/current/ray-direction.md) | [S09](#s09-whalesonic), Rychen et al., via T-1469 marks and five files of receiver navigation. [S4103M](#s4103m-ray-directions) pins the inputs and prior method. Rebuild ranges and compare one moving source with two emission sites. |
 | 2026-12-26 | @SeiOkami with OpenAI Codex · [#3192](https://github.com/DenisSergeevitch/whales2human/pull/3192) | [T-1443 · Earlier own transitions](experiments/recheck-wearer-predecessor-form/README.md) | Reuse Assayag, Gero, Paradise and Diamant's DSWP [S19A](#s19a-retagged-deployment), revision `aab40e2`, SHA-256 `17b37605…`, and the Jacobs et al. [S06 v2](#s06-depth-and-posture) attachment table from T-1632 as in [#2709](https://github.com/DenisSergeevitch/whales2human/pull/2709). Read tag, date, REC, bout, wearer flag and ID, time, duration, click count, gaps and catalogue form for the same spent dates and earlier wearer histories. Code and aggregate counts. |
 | 2026-12-26 | @weals-theater · [#3389](https://github.com/DenisSergeevitch/whales2human/pull/3389) | [T-3389](theories/current/ray-curvature.md) | Reuse the 31 March 2015 sw090a/b [S19A](#s19a-retagged-deployment) marks from Assayag et al. and the Dominica Sperm Whale Project, aab40e2, paired by @lemonleks in [#3074](https://github.com/DenisSergeevitch/whales2human/pull/3074) at 986269c. Use paired arrival differences only. No sensor depths. [Replay and credits](experiments/ray-curvature/README.md). |
 | 2026-12-25 | @SeiOkami · [#3004](https://github.com/DenisSergeevitch/whales2human/pull/3004) | [T-297 · Reciprocal timing](experiments/recheck-reciprocal-range/README.md) | Reuse Assayag, Gero, Paradise and Diamant / Dominica Sperm Whale Project [S19A](#s19a-retagged-deployment) from [#747](https://github.com/DenisSergeevitch/whales2human/pull/747), pinned SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. The two spent 1 April 2015 tags supply date, REC, onset, focal credit, click count, ICIs and IPIs. Complete marks are joined anew and analyzed for local clock and path ambiguity. No audio, sensor file or source rows redistributed. Separate dataset terms unclear. |
@@ -4029,6 +4030,30 @@ examples were constructed for the analysis.
 - Elizabeth S. Allman, Catherine Matias and John A. Rhodes (2009), [Identifiability of parameters in latent structure models with many observed variables](https://arxiv.org/abs/0809.5032v2). Conditional independence in latent classes.
 - Animashree Anandkumar, Daniel Hsu and Sham M. Kakade (2012), [A Method of Moments for Mixture Models and Hidden Markov Models](https://arxiv.org/abs/1203.0683v3). Recovery from matrices of observed moments.
 - Project context and original contributors are linked in [the question](theories/current/role-cycle.md). The cycle test uses no previously scored calls or empirical estimates.
+
+## S4103M Ray directions
+
+For [T-4103](experiments/ray-direction/README.md), 27 December 2026.
+[S09](#s09-whalesonic), Rychen et al., WhaleSonic, ETH Zürich (2026),
+[DOI](https://doi.org/10.3929/ethz-b-000722140),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Use the four [T-1469](https://github.com/DenisSergeevitch/whales2human/pull/1469)
+tables by @meowfield at the
+[T-4006 hashes](https://github.com/weals-theater/whales2human/blob/fa661ff0ea73c72e434651af3ddd87fc4e9fa068/experiments/buoy-pairs/plan.md#selection).
+Reuse the [five pinned navigation arrays](https://github.com/weals-theater/whales2human/blob/fa661ff0ea73c72e434651af3ddd87fc4e9fa068/experiments/buoy-pairs/tracks.py)
+for 24 December 2023 and 2, 4 and 11 January 2024. Rebuild both local
+tables in the [prior release](https://github.com/weals-theater/whales2human/tree/fa661ff0ea73c72e434651af3ddd87fc4e9fa068/experiments/buoy-pairs),
+verify [module and proof hashes](experiments/ray-direction/evaluate.py)
+and [station table hash](experiments/ray-direction/plan.md#fixed-panel).
+Analyse 108 close pairs. No new audio measurements or redistribution
+of positions. The geometry calculations and artificial tests are ours.
+
+Marco Compagnoni, Roberto Notari, Fabio Antonacci and Augusto Sarti
+(2014), [A comprehensive analysis of the geometry of TDOA maps in
+localisation problems](https://arxiv.org/abs/1402.2642v1),
+[Inverse Problems](https://doi.org/10.1088/0266-5611/30/3/035004).
+Background on geometry of arrival-time differences. Original terms
+apply. No material from the paper redistributed.
 
 ## S3549A Figshare inventory
 
