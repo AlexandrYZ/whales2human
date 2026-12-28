@@ -105,7 +105,8 @@ def sample(m, calls, tags, mode, bad):
         if mode != "untrimmed" and max(map(abs, diff)) > 0.4:
             dropped["trim"] += 1
             continue
-        if mode == "primary" and diff != m["change"](b, k, quiet):
+        # The parent returns (after, before); our vectors are chronological.
+        if mode == "primary" and diff[::-1] != m["change"](b, k, quiet):
             raise ValueError("parent residual mismatch")
         accepted.append(
             (

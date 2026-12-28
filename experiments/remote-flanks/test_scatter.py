@@ -31,6 +31,25 @@ class Test(unittest.TestCase):
         self.assertAlmostEqual(f((0.1, 0.0), q)[4], -10.0)
         self.assertAlmostEqual(f((0.0, -0.1), q)[4], 10.0)
 
+    def test_parent_order(self):
+        s = load("scatter")
+        m, _ = s["sources"]()
+
+        def row(i, voice, t):
+            return m["Call"]("clock", "day", i, voice, t, True)
+
+        views = [
+            row(1, "B", (0.0, 0.25, 0.5, 0.8, 1.05)),
+            row(2, "A", (0.35, 0.61, 0.87)),
+        ]
+        views.extend(
+            row(i, "B", tuple(3 * i + j * 0.25 for j in range(5))) for i in (3, 4, 5)
+        )
+        cases = s["sample"](m, views, True, "primary", set())[0]
+        self.assertEqual(len(cases), 1)
+        self.assertGreater(cases[0][5], 0)
+        self.assertAlmostEqual(cases[0][5], cases[0][6][4])
+
     def test_decision(self):
         f = load("scatter")["candidate"]
         self.assertTrue(f([2, 3], [1, 1], 0.05, 7, [1, 1], [1, 1]))
