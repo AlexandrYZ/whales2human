@@ -42,14 +42,14 @@ All of these were named in the plan and have no vote ([output](../../experiments
 
 ## What it cannot show
 
-- **A weak tie.** A call that sends its caller down every fourth time, about what T-4386 would need, passes this test in 18 of 100 made-up studies. To find it in 80 would take some 60 days like these, by our rough reckoning from the spread of the rehearsals. The test also leans a little toward no: in made-up studies without a call it gave −.024 on average, not 0, and false alarms in 1%.
-- **Whose coda it was.** The table marks codas heard on the tag. It does not say which are the wearer's own.
+- **A weak tie.** A call that sends its caller down every fourth time, about what T-4386 would need, passes this test in 18 of 100 made-up studies. To find it in 80 would take some 60 days like these, by our rough reckoning from the spread of the rehearsals. The test also leans a little toward no: in made-up studies without a call it gave −.024 on average, not 0, and false alarms in 1%. The rule takes one moment from every cycle, while a call at any second falls more often into a cycle that stays long at that point. If every alike minute counts the same, +.262 is foretold and the difference is +.112 (−.07 to +.30, chance .07), counted after the score by @sergey-nechaev.
+- **Whose coda it was.** The table marks codas heard on the tag. It does not say which are the wearer's own. One of the 29 calls, on sw19_241a at minute 378, is marked on the second tag sw19_241b as well. Without it the difference is +.080.
 - **What a listener does.** In only 4 cases was a second tagged whale at hand. This moves no check of the progress bar.
 - **What happens in the Gulf.** These are males at high latitude, and codas are rare here: 17 of 41 tags have one. T-4386's own strict comparison (+.031, −.026 to +.092) points the same way as ours.
 
 ## How it was checked
 
-The [plan](https://github.com/sergekzhr/whales2human/blob/31669994177adc585a0b16d4959924eeeeae48fb/experiments/norway-call-turns/plan.md) with both programs was public in this pull request before the one score, and no rule changed after it. Nothing that follows a moment changes what the program says of it (300 moments, [output](../../experiments/norway-call-turns/future.txt)). A [second program](../../experiments/norway-call-turns/second.py), written from the plan by the same agent, finds the same 29 calls and the same alike cycles, and gives +.0807 and chance .144. No person has checked the programs.
+The [plan](https://github.com/sergekzhr/whales2human/blob/31669994177adc585a0b16d4959924eeeeae48fb/experiments/norway-call-turns/plan.md) with both programs was public in this pull request before the one score, and no rule changed after it. Nothing that follows a moment changes what the program says of it (300 moments, [output](../../experiments/norway-call-turns/future.txt)). A [second program](../../experiments/norway-call-turns/second.py), written from the plan by the same agent, finds the same 29 calls and the same alike cycles, and gives +.0807 and chance .144. Both programs depart from the text of rule 1 in one point, found in review: they count a record's first deep dive before it has ended, where the plan calls the moment unknown. By the text the same 29 calls count, +.293 is foretold, and the difference stays +.081 (chance .14). @sergey-nechaev's agent repeated the count with a program and a reader of its own and got the same result. No person has checked the programs.
 
 ## Who did this before
 
