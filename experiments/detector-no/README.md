@@ -4,6 +4,8 @@
 
 **Real whale minutes helped our click detector only after we laid them over other sound and marked that sound "no".** With "yes" marks alone it found far more clicks on a held-out Hawaii day and set off 3.5 to 8 times as many false clicks among dolphins. With "no" marks as well, the gain stays and false clicks among dolphins are 1.1 times the old number.
 
+**It did not hold on unseen days near Dominica.** The test the same day [failed](#the-test-on-unseen-days-near-dominica), and the detector we use hears more there than the new one. The "control" below is our older recipe trained again. It is **not** the detector we use, which finds .36 on the same Hawaii day.
+
 **This is a result on development sound.** The test day had been read before, and the same ship made two of the three training days. We have no fresh day, so we do not use the new networks for counting.
 
 ## The recipe
@@ -40,13 +42,31 @@ False clicks in this table are counted at the control's loose cut. The first two
 - **We changed the rule for false clicks before training.** The older rule asked each training alone to stay within a quarter more. Made-up studies showed that a good network would pass it one time in five. By the older rule the new training fails.
 - **Quiet sea is thin:** 48 false clicks against 23, from 14 minutes of one day. The limit was 51.
 
+## The test on unseen days near Dominica
+
+28 December 2026, after the result above. 27 recordings of five days that none of these networks learned from, 28.6 minutes, 2,277 clicks that people marked inside codas ([S04](../../SOURCES.md#s04-may-recordings) of 23 May 2018 and boat recordings of 2022 and 2023, [S62R](../../SOURCES.md#s62r-remote-codas)). The [plan](dominica/plan.md) was locked on our own computer after the older networks were scored there and before the new ones were.
+
+**Failed.** Asked: a mean gain of .05 at the strict cut, above 0 without each day, and no loss when both make equally many reports.
+
+| Seeds 1, 2 | Control | "Yes" only | "Yes" and "no" | The detector we use |
+| --- | ---: | ---: | ---: | ---: |
+| Marked clicks found, strict | .78, .73 | .69, .72 | .81, .79 | **.88** |
+| Reports | 2,603, 2,325 | 2,603, 2,885 | 3,771, 3,638 | 3,928 |
+
+- **Mean gain +.044.** Without 13 March 2023 it is +.003.
+- **With the control's number of reports it finds .079 fewer** marked clicks. Part of the gain came from reporting more.
+- **The same holds in part for Hawaii** ([in_use.txt](dominica/in_use.txt)). With as many reports as the detector we use makes there at its counting cut, "yes" and "no" finds .44 and .45, that detector .36, the control .35 and .34. That detector had heard other hours of the day as "no".
+- **What this cannot tell:** only clicks inside codas are marked, so an extra report may be a hunting click or a mistake. A true gain of .04 passes this rule one time in four ([made-up studies](dominica/power.txt)).
+
+[Full reading](dominica/result.txt) · [second count](dominica/check.txt) · [looked up afterwards](dominica/after.txt). The programs need our own files.
+
 ## Could the test have failed?
 
 2,000 made-up studies ([rule.txt](rule.txt)): a perfect network passes in 100%, no effect in 1.4%, a gain of .25 with the control's false clicks in 85%, a gain of .12 in 52%, and the earlier "yes only" training in 0%. The test day has 23,535 clicks in 117 minutes, 15 blocks of 10 minutes, the largest 17%. The verdict stays without each block.
 
 ## What this cannot show
 
-- **A gain at another place or from another ship.** Learning this ship or these whales would look the same.
+- **A gain at another place or from another ship.** Learning this ship or these whales would look the same. On coda clicks near Dominica the gain did not hold, see above.
 - **Which part helps.** The laid sound and the "no" marks came together.
 - **Truth for every click.** The listed clicks come from a program that follows them across several microphones. No expert marked them.
 

@@ -1,0 +1,13 @@
+found, strict: {'control1': 0.781, 'control2': 0.728, 'planted1': 0.771, 'planted2': 0.724}
+  control2 less control1: -0.053 {'05-23': -0.01, '07-09': -0.02, '03-10': -0.04, '03-13': -0.09, '03-15': -0.15}
+  planted1 less control1: -0.011 {'05-23': -0.01, '07-09': 0.0, '03-10': -0.02, '03-13': -0.01, '03-15': -0.04}
+  planted2 less control2: -0.004 {'05-23': -0.01, '07-09': 0.0, '03-10': -0.03, '03-13': 0.0, '03-15': -0.0}
+  planted2 less planted1: -0.047 {'05-23': -0.0, '07-09': -0.02, '03-10': -0.04, '03-13': -0.09, '03-15': -0.11}
+training luck of one network, sd 0.029
+  perfect: passes 1.000 (0.998 to 1.000)
+  nothing: passes 0.007 (0.005 to 0.012)
+  real: passes 0.818 (0.800 to 0.834)
+  real 0.04: passes 0.238 (0.220 to 0.258)
+  real 0.07: passes 0.617 (0.595 to 0.638)
+  real 0.15: passes 0.884 (0.870 to 0.898)
+['no remark on questions 1 to 3']
