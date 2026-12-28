@@ -4,6 +4,8 @@
 
 **With 20 detected clicks on each side, one source slowing by 3% and two steady sources taking turns being audible give the same log interval change, +0.02956.** The count-matched comparison is unchanged. This demonstrates an ambiguity in which source changed pace. It does not show that such a switch occurs at any Gulf call.
 
+**Follow-up from T-4480.** In [@sergey-nechaev’s check](https://github.com/DenisSergeevitch/whales2human/pull/4498#pullrequestreview-6530493794) at 280 places without a call, another source carried on about 40% of the tracks when the planted whale went silent. The average change was close to zero. This tests an unscheduled switch. Our example requires switches tied to calls and preferentially toward slower trains. The added check dropping changes above 6% in either direction would retain a 3% switch.
+
 ## Two explanations for the same clicks
 
 Take a 0.75 s train spanning a nominal call. Its last click before the seam occurs at phase minus 0.75 s. Its first detected click after the seam is at phase, followed by clicks at phase plus 0.7725 s, phase plus 1.545 s, and so on. There are two ways to produce this sequence.

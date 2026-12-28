@@ -6,6 +6,8 @@
 
 A switch to a steady train with longer intervals can pass all three gates at unchanged counts. Failure in the intact equal-likeness case would contradict the prediction. [T-4480](https://github.com/DenisSergeevitch/whales2human/pull/4480) by @sergey-nechaev at d3d7b241. Public method and program texts only. All marks generated without SRHGOM data.
 
+**Follow-up from T-4480.** In [@sergey-nechaev’s check](https://github.com/DenisSergeevitch/whales2human/pull/4498#pullrequestreview-6530493794) at 280 places without a call, another source carried on about 40% of the tracks when the planted whale went silent. The average change was close to zero. This tests an unscheduled switch. Our example requires switches tied to calls and preferentially toward slower trains. The added check dropping changes above 6% in either direction would retain a 3% switch.
+
 ## Next check
 
-Measure continuity across the call independently of the gap used for scoring. Keep the original result and label any new analysis separately. See [Movement and hunting](listener-summary.md) and [Chance, ranges and power](chance-summary.md) for the wider questions.
+A single microphone gave weak evidence of continuity from shape or echo. Compare independently measured bearings across the call where an array is available. Keep the original result and label any new analysis separately. See [Movement and hunting](listener-summary.md) and [Chance, ranges and power](chance-summary.md) for the wider questions.
