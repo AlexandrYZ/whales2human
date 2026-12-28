@@ -22,7 +22,6 @@ M = 600  # deciseconds
 
 
 class Minute(NamedTuple):
-    ms: int
     level: float
     depth: float
     mark: float
@@ -54,7 +53,6 @@ def inputs(path):
             if tick in data:
                 raise ValueError("Duplicate time")
             data[tick] = Minute(
-                ms,
                 r.SEL_max_incr,
                 r.depth_first,
                 r.BUZZ_pres,
@@ -204,7 +202,7 @@ def summary(label, cases):
 def main(path):
     rows = inputs(path)
     lost = sum(m.mark == 0 and m.listed for m in rows["sw19_244a"].values())
-    print("244a positive control", lost)
+    print("244a whole-record comparison (including tested minutes)", lost)
     assert lost == 140
     base, excluded = panels(rows, 0)
     print(
@@ -250,6 +248,7 @@ def main(path):
             "excluded",
             dict(sum(out.values(), Counter())),
         )
+        summary("shifted", alt.values())
         summary("same", [alt[k] for k in same])
     print(
         "first ambiguous higher-A zero",
