@@ -5,7 +5,7 @@ the first answer.** Of four comparisons that separated the forecasts,
 one survived the checks. Recent frequency won that one. Five later
 dates offered no deciding comparison.
 
-@ormeilu with OpenAI Codex · 2026-12-28 · exploratory method audit ·
+@ormeilu with OpenAI Codex · 2026-12-28 · [#4323](https://github.com/DenisSergeevitch/whales2human/pull/4323) · exploratory method audit ·
 [Plan 3c333a12b1](../../experiments/count-surprise/conflict-plan.md) ·
 [Replay](../../experiments/README.md#opening-conflicts) ·
 [Coda choice guide](coda-choice-summary.md)
@@ -53,6 +53,16 @@ below 4/5**. The two rankings now agree. This checks the arithmetic
 of selection without simulating a different conversation. Each
 individual forecast legitimately used the past.
 
+A second way to see the dependence is to hold the denominator fixed
+in all three wins. With the earlier repeat's contribution set to zero,
+the second share falls from 2/5 to 1/5 against 1/4 on March 19 and
+from 6/7 to 5/7 against both 4/5 and 5/6 on March 26. All three
+frequency rankings reverse. In the two shared cases this arithmetic
+is only illustrative because changing that answer would also break
+the match on previous count.
+
+### The surviving comparison and the control
+
 Only 804 versus 835 survives. The earlier answer falls outside the
 later history. The opening rule scores **0/1** against frequency's
 **1/1**. Swapping the A openings preserves that wrong ranking. The
@@ -95,7 +105,9 @@ removed 3 and 2, other role or tie 53 and 7, early 17 and 8, late
 5 and 1, resumed B 5 and 0, disputed credit 2 and 2. Truncating marks
 at issue preserved every forecast. A second implementation started at
 returns, used a separate clock calculation and recovered the same
-counts per date and all four comparisons. No rule changes.
+counts per date and all four comparisons. The [plan](https://github.com/ormeilu/whales2human/blob/3c333a12b1a5dfc2a8774927d9992f7c4b1d59b2/experiments/count-surprise/conflict-plan.md)
+preceded scoring. Both calculations and the first report (eda4e00a88)
+preceded the draft PR. No scoring rules changed.
 
 ## Limits
 
