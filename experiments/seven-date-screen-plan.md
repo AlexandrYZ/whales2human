@@ -64,3 +64,21 @@ search for other seven-date counts found no further row.
   count), #242 and #349 (count given only for a sensitivity run), #346 (best case
   in hindsight), #394 (removes a boost), #356 and #412 (no other voice), #324 and
   #339 (other recordings), #218 (no forecast).
+
+## Amendment of 28 December 2026, after the tally and its review
+
+The text above is unchanged. The selection missed four rows that fit its rule.
+
+- **#271** (2 wins). The exclusion above is wrong. Its text gives two dates won,
+  and its table shows five lost, no ties.
+- **#327** (2 wins). Missed. Gains on two dates, losses on five, no ties.
+- **#58** (3 wins). Missed. The wearer's click type is another voice's cue for
+  whether the other role starts next, as in #254. Its table has no ties.
+- **#73** (6 wins). Missed, found in a new search of all 420 texts with wider
+  wording. Its table shows one date lost, no ties.
+
+That search also read these, which do not count seven S01 development dates and
+should have been listed: #38 (five wins over nine dates, two of them from May
+2018), #9 and #47 (five dates scored), #10, #23, #34, #380, #386, #403 and #416
+(six), #90 and #399 (three), #314 (fourteen), #171 (tags, not dates).
+#349 stays out because its "two of seven" belongs to a screening rerun of #242.

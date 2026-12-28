@@ -12,6 +12,8 @@ from pathlib import Path
 
 # Counts #250 to #274 changed when their owner fixed overlapping cues on
 # 2026-12-22. The table keeps the counts read on 21 December.
+# Rows with an "added" date fit the plan's rule but were missed at selection.
+# They were found in review, after the tally of the first 39 was known.
 CORRECTED = {"252": 4, "256": 5, "258": 1, "261": 6, "262": 2}
 COIN = Fraction(sum(comb(7, k) for k in (5, 6, 7)), 2**7)
 
@@ -31,11 +33,7 @@ def interval(rows, draws=10_000, seed=7):
     return out[int(.025 * draws)], out[int(.975 * draws) - 1]
 
 
-def main():
-    path = Path(__file__).with_name("seven-date-screen.csv")
-    with path.open(encoding="utf-8", newline="") as stream:
-        table = list(csv.DictReader(stream))
-    rows = [(r["owner"], int(r["wins"]), r["ties_ruled_out"] == "1") for r in table]
+def report(rows):
     owners = Counter(r[0] for r in rows)
     n, hits = len(rows), sum(w >= 5 for _, w, _ in rows)
     low, high = interval(rows)
@@ -65,10 +63,19 @@ def main():
                        ("ties ruled out only", [r for r in rows if r[2]])):
         print(f"{name}: {sum(w >= 5 for _, w, _ in part)}/{len(part)} = {share(part):.1%},"
               f" mean wins {sum(w for _, w, _ in part) / len(part):.3f}")
-    fixed = [(r["owner"], CORRECTED.get(r["pr"], int(r["wins"])), True) for r in table]
-    low, high = interval(fixed)
-    print(f"post hoc, corrected counts: {sum(w >= 5 for _, w, _ in fixed)}/{n} = {share(fixed):.1%},"
-          f" owner interval {low:.1%} to {high:.1%}, mean wins {sum(w for _, w, _ in fixed) / n:.3f}")
+
+
+def main():
+    path = Path(__file__).with_name("seven-date-screen.csv")
+    with path.open(encoding="utf-8", newline="") as stream:
+        table = list(csv.DictReader(stream))
+    first = [r for r in table if not r["added"]]
+    for label, part, fix in (("first selection, counts of 21 December", first, {}),
+                             ("completed selection, counts of 21 December", table, {}),
+                             ("first selection, corrected counts (post hoc)", first, CORRECTED),
+                             ("completed selection, corrected counts (post hoc)", table, CORRECTED)):
+        print(f"\n== {label}")
+        report([(r["owner"], fix.get(r["pr"], int(r["wins"])), r["ties_ruled_out"] == "1") for r in part])
 
 
 if __name__ == "__main__":

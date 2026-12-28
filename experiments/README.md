@@ -1123,9 +1123,9 @@ python3 -I experiments/listener_sensitivity.py
 
 ## Seven-date screens together
 
-[Result and limits](seven-date-screen.md). Of 39 screens reported by
-21 December 2026 on the seven development dates, 10 won on at least five,
-against 8.84 from coin flips. Inconclusive. Needs no whale data.
+[Result and limits](seven-date-screen.md). Of 43 screens reported by
+21 December 2026 on the seven development dates, 11 won on at least five,
+against 9.74 from coin flips. Inconclusive. Needs no whale data.
 
 ```sh
 python -I experiments/seven_date_screen.py
