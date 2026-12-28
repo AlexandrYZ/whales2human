@@ -45,3 +45,10 @@ Then report, for both controls:
 
 First check that the unshuffled scripts reproduce the published win counts. Stop
 if they do not. Recount with a separate implementation of at least two screens.
+
+## Correction of 28 December 2026
+
+The text above is unchanged. "Within date and click-count class" is imprecise.
+The scripts' own `shuffle` keeps date and each screen's own stratum, which
+differs in #252, #256, #257, #258, #261 and #262. The runs used that function
+as planned, so no number changes. See [the report](seven-date-null.md).

@@ -1,8 +1,8 @@
 """Post hoc controls for seven_date_null.py, chosen after its result.
 
 python -I experiments/seven_date_null_noise.py PATH/sperm-whale-dialogues.csv [--draws 500] [--jobs 8]
-The planned shuffle keeps each cue in its date and click-count class, so it can
-still tell a model which class it came from. These controls remove that.
+The planned shuffle keeps each cue in its date and in the screen's own stratum
+(usually a click-count class). These controls remove one or both.
   date   permute cues within date only
   all    permute cues across all dates
   noise  replace the cue by independent standard normal numbers
