@@ -76,3 +76,9 @@ Not that the main result of the paper is wrong: whales were heard more in winter
 1. **The program could have told the count while days of the other years were missing.** The plan above says "every day is there", and now the program holds to it: all 472 days, and at most 1% of the 120 days of other years may differ, as for 2016
 2. **Which settings differ, said more simply.** The settings of the detector in Table S3 are those of 2016 too. If the spectrogram has windows of 256 samples with an overlap of 50%, and not of 512 with 95%, Table S3 gives exactly the steps of 2016. Before version 1.6.5 [the batch detection of Raven](https://updates.ravensoundsoftware.com/updates/raven_pro_1.6_update/whatsnew_ravenpro.html) took windows of 256 if nobody had set the view. That this happened here is a guess, only the authors can say
 3. **The hop of the noise** is 0.496 s in the tables, as the head of `presence.R` says, and not 0.5 s as in Table S3
+
+## Added 28 December, 22:41 UTC: rows by chance
+
+We tried [a viewer](look.py) on a day of the proof, 13 July 2018, which has whales by a single row. The row stands among sounds of dolphins, and we could see no clicks of a sperm whale in it. Where finds are dense, six distances in a row can be alike by chance, and 2016 has three to five times as many finds as other years.
+
+So we ask this too, of the tables alone and before we have looked: **how many days would have whales by chance?** [`chance.py`](chance.py) moves every find of a day by a random time of up to half a second to either side, 20 times, and applies the authors' rule each time. The finds stay as dense as they were, and nothing regular is left. We tell the share of days with a row, year by year, for all days and for those without whales as published. It is not part of the rule above, and we tell it whatever comes out. The days on which whales click are denser, so for them the number is too high.
