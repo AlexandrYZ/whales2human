@@ -29652,6 +29652,38 @@ and reset in the diagnostic output. [Synthetic tests](test_join_order.py)
 cover clock boundaries, recognition and tied outcomes. Neither this
 recount nor the historical dates supply independent biological evidence.
 
+## After a call more echo lines sink
+
+[Page](../discoveries/down-after-a-call.md) · [Plan](group-turns/plan.md) · [Details](group-turns/details.md) · Output: [the count](group-turns/count.txt), [the same by a second program](group-turns/recount.txt), [side counts](group-turns/side.txt), [known and new sound together](group-turns/both.txt), [the blind look](group-turns/blind.txt), [strict comparisons and single recorders](group-turns/phase_turn.txt), [nothing struck out](group-turns/nolook.txt), [is the lot fair](group-turns/lot_check.txt) · Before the count: [known sound of the Gulf](group-turns/known.txt), [of the Pacific](group-turns/pacific.txt), [how often a test like this would pass](group-turns/power.txt) · Tables: [new](group-turns/new), [known](group-turns/known), [Pacific](group-turns/pacific), [every recording with size and SHA-256](group-turns/recordings.csv)
+
+**The counts need no sound,** only the tables here, Python 3.12, NumPy and SciPy, and Matplotlib for the picture. They take about two minutes on one core. Everything new goes into a fresh folder.
+
+```sh
+cd experiments/group-turns; D=$(mktemp -d); mkdir "$D/new"; cp new/*.csv "$D/new"
+python3 turn.py moments "$D/new" weights.csv && cmp "$D/new/moments.csv" new/moments.csv && echo "moments.csv is the same"
+python3 turn.py count new > "$D/count.txt"                       # the count of the plan
+python3 turn.py count known > "$D/known.txt"
+python3 side_turn.py new calls.csv opened.csv > "$D/side.txt"    # side counts, no vote
+python3 both_turn.py known new > "$D/both.txt"                   # known and new together, no vote
+python3 blind_lines.py count blind_key.csv blind_words.txt > "$D/blind.txt"
+python3 phase_turn.py > "$D/phase_turn.txt"                      # moments as much up and as quiet, single recorders, no vote
+python3 turn.py count nolook > "$D/nolook.txt"                   # with nothing struck out by the eye, no vote
+python3 lot_check.py > "$D/lot_check.txt"                        # is the lot fair to a call in the middle, no vote
+python3 figure_turn.py known new "$D/group-turns.png"
+for f in count.txt known.txt side.txt both.txt blind.txt phase_turn.txt nolook.txt lot_check.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
+```
+
+Expected: 9 lines that end in "is the same". The picture can differ by some bytes with another Matplotlib.
+
+**From the sound,** with soundfile and Numba, too. `$OUT` is an empty folder outside the repository. The 312 GB of 245 whole recordings (399 GB of 313 with nothing struck out) took us half an hour on four processor cores, what is kept takes 1.2 GB.
+
+```sh
+python3 around.py calls.csv looks.csv "$OUT/keep" "$OUT/around.csv" "$OUT/recordings.csv" 5
+python3 turn.py lines "$OUT/keep" calls.csv around.csv "$OUT/new"
+python3 recount_turn.py "$OUT/keep" new weights.csv "$OUT/recount.csv"
+python3 no_look.py calls.csv "$OUT/none.csv"        # then the first two commands again with none.csv in place of looks.csv, into nolook
+```
+
 ## Click vowel after an incoming click
 
 [T-565](../theories/failed/click-vowel.md) follows the
