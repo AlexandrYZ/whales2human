@@ -81,6 +81,19 @@ After the count, without a vote, asked by @siriusfreak in the [review](https://g
 
 **How strict "both" is:** the moments that it leaves have a net way of −.109 before them and 7.0 pieces, the calls themselves +.038 and 11.7. So the calls are held against moments that are further in the turn than they are. That can hide an effect. The 14 encounters whose call is itself the furthest moment fall out. The three nearest have no such lean, but whales that rest are silent, and then two moments that sound alike can be far apart in the rhythm.
 
+## Is the lot fair?
+
+@sergey-nechaev [asked](https://github.com/DenisSergeevitch/whales2human/pull/4386#issuecomment-8140287973) after the count. The call stands in the middle of its moments, 15 to 54 minutes from each. A whale that goes down now came up half an hour ago, so moments 30 minutes apart lean opposite ways (−.43 on new sound, −.52 on known sound). The middle then lies further from the mean than a moment drawn by lot, with no effect at all. They made 4,000 sets without an effect and found *z* 1.2 times too large. We took another way, from the mean square difference of the moments that are no call ([lot_check.py](lot_check.py), [output](lot_check.txt)):
+
+| New sound | *z* by the lot | Too large by | *z* put right | Chance by the lot | Put right, about |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1. net way | 4.7 | 1.15 | 4.1 | 0 of 100,000 | .00002 |
+| 2. beyond what the past foretells | 4.5 | 1.19 | 3.8 | 0 of 100,000 | .00007 |
+| 3. without the longest sinking line | 1.7 | 1.14 | 1.5 | .048 | .07 |
+| 4. only steep lines | 5.5 | 1.13 | 4.8 | 0 of 100,000 | below .00001 |
+
+For the whales that leave the surface *z* is not too large on the new sound (.91). All other chances of the net way on this page, in the outputs and for the Pacific come from the same lot, so they are a little too small, too. The 95% limits come from encounters drawn again and do not depend on it.
+
 ## What single recorders carry
 
 The 73 encounters come from 16 of the 18 deployments ([output](phase_turn.txt)).
