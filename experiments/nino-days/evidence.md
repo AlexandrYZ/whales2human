@@ -31,10 +31,12 @@ An agent with a program of its own, written from the authors' script, refitted a
 
 ## The boats
 
-[boats.py](boats.py), [boats.txt](boats.txt), not planned. The table of Barrios and others has 45 field periods, 2002 to 2022. El Niño is an index of 0.5 or more, La Niña −0.5 or less, as in their paper. The recorder is the [mended hourly table](https://github.com/DenisSergeevitch/whales2human/pull/4540), 2008 to 2019, with more deployments than the climate study: 24 for Blainville's beaked whale and 23 for the goose-beaked whale, because deployment 3 has no labels of it. The ranges leave out one field period or one deployment at a time.
+[boats.py](boats.py), [boats.txt](boats.txt), not planned. The table of Barrios and others has 45 field periods, 2002 to 2022. El Niño is an index of 0.5 or more, La Niña −0.5 or less, as in their paper. The recorder is the [mended hourly table](https://github.com/DenisSergeevitch/whales2human/pull/4540), 2008 to 2019, with more deployments than the climate study: 24 for Blainville's beaked whale and 23 for the goose-beaked whale, because the release has no labels of it for deployment 3. The ranges leave out one field period or one deployment at a time.
 
 - **The five sightings:** by the authors' index the period of November 2004 is neutral (0.4), so the ratios do not change. NOAA's index of today makes it an El Niño (0.56), and the ratios go from 2.15 to 2.42 and from 1.58 to 1.90
+- **The paper itself shows the gap:** its text has 27 goose-beaked and 15 Blainville's beaked whales sighted in El Niño, the table of rates has 24 and 13. The difference is these five, whose own month, December 2004, has an index of 0.5, just El Niño by their limit
 - **Their test over the three phases** (Kruskal and Wallis on the rates of the periods): p = 0.094 for goose-beaked whales from the open table, 0.090 in the paper, and 0.072 with the five back. For Blainville's 0.042 and 0.028. With NOAA's index of today and the five back 0.023 and 0.069
+- **One sighting without a visual cue:** the paper takes only sightings cued by a splash, a blow or a fin. In the list a Blainville's beaked whale of September 2002, in El Niño, has "Not recorded". Without it, and with the five back, p is 0.099 and not 0.028, and El Niño over La Niña 1.97 (1.1 to 3.6). A missing note does not mean that it does not belong there
 - **Other years:** with NOAA's index and the five back this test is as strong in 1 of 25 other years for goose-beaked whales and in none for Blainville's. Without the five in 4 and 3
 - One more sighting, of a goose-beaked whale in November 2022, has no period of its month in the released table
 
@@ -53,4 +55,4 @@ python3 tell.py > other-years.txt
 python3 boats.py HOURS DAILY > boats.txt
 ```
 
-R 4.6 with mgcv 1.9-4 and MuMIn 1.48, Python 3.12 with NumPy, pandas and SciPy. All of it takes one to two hours on one core. The hourly table is [this version](https://github.com/lemonleks/whales2human/blob/c1be39034356217441a6cf04e44af38fe3af587b/experiments/false-silence/hawaii-hours.csv.gz), NOAA's files are [meiv2.data](https://psl.noaa.gov/enso/mei/data/meiv2.data) and [pdo.txt](https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.pdo.dat) of 28 December 2026.
+R 4.6 with mgcv 1.9-4 and MuMIn 1.48, Python 3.12 with NumPy, pandas and SciPy. All of it takes one to two hours on one core. The hourly table is [this version](https://github.com/lemonleks/whales2human/blob/9f72153798d25167be30b22984288a2e63c26394/experiments/false-silence/hawaii-hours.csv.gz), NOAA's files are [meiv2.data](https://psl.noaa.gov/enso/mei/data/meiv2.data) and [pdo.txt](https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.pdo.dat) of 28 December 2026.

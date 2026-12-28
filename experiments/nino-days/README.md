@@ -13,7 +13,7 @@
 
 ## Use the mended file
 
-[days-mended.csv](days-mended.csv) has one row for each day and place. **For a new analysis take only the days with `hours` above 0,** 1,868 off Hawaii Island and 1,370 at Manawai.
+[days-mended.csv](days-mended.csv) is the authors' file put right, one row for each day and place. To repeat or check their analysis take the days with `hours` above 0, 1,868 off Hawaii Island and 1,370 at Manawai. **For a new analysis make the days from the hours,** see [below](#days-from-the-hours).
 
 | Column | |
 | --- | --- |
@@ -28,9 +28,27 @@
 | `ssht_dep0`, `salt_dep0`, `tempt_dep0` | Height (m), salinity (practical units) and temperature (°C) of the sea surface, as released |
 | `labels` | "none" on the 148 days of four long runs without labels. Our planned fits leave out these and no others, so they have 1,869 days off Hawaii Island: 28 February 2010 has no recording either, `hours` knows it. "ok" does not promise a label on that very day |
 
-The class columns are the authors' own numbers: how many five-minute labels the class has on that day, raised where the recorder rested between pieces, so there are fractions. A piece can have several labels of one class. Above 0 means detected. No detection does not mean no whale. False killer whales have no file of labels for Hawaii 18, 20, 23, 26, 27 and Manawai 8, so their zeros there cannot show absence. Of the 76,746 hours in the table NOAA's archive calls 20 unusable. In the later half of ten recorders the hour after midnight is counted to the day before, and we left that. For whole local days sum the [hourly table](https://github.com/DenisSergeevitch/whales2human/pull/4540).
+The class columns are the authors' own numbers: how many five-minute labels the class has on that day, raised where the recorder rested between pieces, so there are fractions. A piece can have several labels of one class. Above 0 means detected. No detection does not mean no whale. False killer whales are empty at Hawaii 18, 20, 23, 26, 27 and Manawai 8: the release has no labels of them there, and nobody can tell whether they were looked for.
 
 **If you have used the released files:** off Hawaii Island ENSO is wrong on 105 days and 148 days have no labels, and it is so for every class. At Manawai PDO and NPGO are wrong on 80 days.
+
+### Days from the hours
+
+In the daily file the hour after midnight is counted to the day before in the later half of ten recorders, and 20 of the 76,746 hours are unusable by NOAA's archive. If you make the days yourself from the [hourly table](https://github.com/DenisSergeevitch/whales2human/pull/4540), detections and effort come from the same hours:
+
+```python
+import pandas as pd
+
+hours = pd.read_csv("hawaii-hours.csv.gz", parse_dates=["utc"])
+hours = hours[(hours.effort == "ok") & (hours.noaa != "unusable")].rename(columns={"deployment": "recorder"})
+hours["date"] = (hours.utc - pd.Timedelta(hours=10)).dt.strftime("%Y-%m-%d")  # Hawaiian time
+day, classes = ["site", "recorder", "date"], ["Pc", "Sb", "Gm", "St", "Tt_Pe", "Md", "Zc", "Ko"]
+heard = (hours[classes] > 0).astype(float).where(hours[classes].notna())
+days = heard.groupby([hours[k] for k in day]).sum(min_count=1)  # hours of the day with each class, empty: nobody can tell
+days["listened"] = hours.groupby(day).size()  # out of so many
+sea = pd.read_csv("days-mended.csv")[[*day, "enso", "pdo", "npgo", "ssht_dep0", "salt_dep0", "tempt_dep0"]]
+days = days.reset_index().merge(sea, on=day)
+```
 
 ## What was wrong in the files
 
@@ -99,7 +117,7 @@ We had set before: at most 5% of the other years with as many models speaks for 
 
 **The recorder's numbers are too uncertain to tell whether the two agree.** The curve of the paper for goose-beaked whales is lowest near −0.5 and rises to both sides, as the authors say. Its La Niña end is one winter at one recorder, 165 of the 166 days below −1.5. And the recorder hears only some 2 km around one point.
 
-**Five sightings are lost in the open table of the boats,** three of goose-beaked and two of Blainville's beaked whales, of November and December 2004. They have the month 12 in the list of sightings, and the 91 hours of effort of these weeks have the month 11, so the join gives that period none. The authors' own test over the three phases, done again from the released table, changes with them from p = 0.094 (0.090 in the paper) to 0.072 and from 0.042 to 0.028 ([more](evidence.md#the-boats)).
+**Five sightings are lost in the rates of the boats.** Table 1 of the paper has 0.0 for both species in November and December 2004, and the authors' list has three goose-beaked and two Blainville's beaked whales in these weeks. They have the month 12 there, and the 91 hours of effort have the month 11, so the join gives that period none. The authors' own test over the three phases, done again from the released table, changes with them from p = 0.094 (0.090 in the paper) to 0.072 and from 0.042 to 0.028. For Blainville's beaked whale it hangs on one sighting, of September 2002, without a visual cue in the list: p is 0.099 without it ([more](evidence.md#the-boats)).
 
 ## Cite
 

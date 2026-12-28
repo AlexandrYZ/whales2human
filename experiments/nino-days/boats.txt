@@ -1,5 +1,6 @@
 45 field periods, 149 sightings. Without a period of the same year and month: 2 of Blainville's beaked whale in 2004, 3 of Cuvier's beaked whale in 2004, 1 of Cuvier's beaked whale in 2022
 Those of 2004 lie in the weeks of the period that has the month 11 and 91 hours of effort. Below they are put there
+Without a visual cue, by which the paper chose: Blainville's beaked whale, 9/2002, cue 'Not recorded' 
 
 goose-beaked whale
    boats, sightings in 100 hours, as in their table: La Nina 1.76, neutral 2.41, El Nino 3.92. El Nino over La Nina 2.23 (1.12 to 4.43)
@@ -18,6 +19,9 @@ Blainville's beaked whale
    boats, sightings in 100 hours, with 2 lost sightings back: La Nina 1.00, neutral 1.48, El Nino 2.12. El Nino over La Nina 2.13 (1.23 to 3.70)
       with NOAA's index of today 1.90. As high in 0 of 25 other years
       rank test of the three phases p 0.028, with NOAA's index of today 0.069. As strong in 0 of 25 other years
+   boats, sightings in 100 hours, and without the one that has no visual cue: La Nina 1.00, neutral 1.48, El Nino 1.96. El Nino over La Nina 1.97 (1.09 to 3.56)
+      with NOAA's index of today 1.74. As high in 1 of 25 other years
+      rank test of the three phases p 0.099, with NOAA's index of today 0.200. As strong in 2 of 25 other years
    recorder, hours of 100 with a click, in 24 deployments: La Nina 4.39, neutral 2.53, El Nino 3.01. El Nino over La Nina 0.69 (0.31 to 1.52)
       with NOAA's index of today 0.69. As high in 22 of 34 other years
    recorder, hours of 100 with a click, without Hawaii 10: La Nina 3.47, neutral 2.53, El Nino 3.01. El Nino over La Nina 0.87 (0.37 to 2.04)

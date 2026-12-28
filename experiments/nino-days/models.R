@@ -7,7 +7,7 @@ smooths <- function(v) as.formula(paste("pres ~", paste0("s(", v, ", k = 4, bs =
 
 model <- function(d, class) {
   d$pres <- round(d[[class]])
-  presence <- sum(d$pres > 0)
+  presence <- sum(d$pres > 0, na.rm = TRUE)
   if (presence < 100) return(NULL)
   d <- d[order(d$day), ]
   v <- VARS

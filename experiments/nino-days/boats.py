@@ -14,9 +14,9 @@ from scipy import stats
 
 FOLDER = "https://raw.githubusercontent.com/dannybarrios/enso_beaked/c2a87d44a894bb02ba412af886f1fb594ce81096/CSVs/"
 WHALES = {
-    "goose-beaked whale": ("goosebeaked", "Cuvier's beaked whale", "Zc", [3]),
-    "Blainville's beaked whale": ("Blainville", "Blainville's beaked whale", "Md", []),
-}  # last: no labels of this class
+    "goose-beaked whale": ("goosebeaked", "Cuvier's beaked whale", "Zc"),
+    "Blainville's beaked whale": ("Blainville", "Blainville's beaked whale", "Md"),
+}
 index = {}
 for row in (x.split() for x in open(pathlib.Path(sys.argv[2]) / "meiv2.data")):
     if len(row) == 13 and row[0].isdigit():
@@ -64,22 +64,29 @@ seen = pd.read_csv(FOLDER + "Allsightings_biasremoved_perbelow30hradj_oneffort_3
 lost = seen[~pd.MultiIndex.from_frame(seen[["year", "month"]]).isin(pd.MultiIndex.from_frame(boats[["year", "month"]]))]
 count = lost.groupby(["year", "Species"]).size()
 print(f"{len(boats)} field periods, {len(seen)} sightings. Without a period of the same year and month:", ", ".join(f"{n} of {s} in {y}" for (y, s), n in count.items()))
-print("Those of 2004 lie in the weeks of the period that has the month 11 and 91 hours of effort. Below they are put there\n")
+print("Those of 2004 lie in the weeks of the period that has the month 11 and 91 hours of effort. Below they are put there")
+uncued = seen[seen.Sighting_Cue != "Splash, blow, or fin"]
+print("Without a visual cue, by which the paper chose:", ", ".join(f"{s}, {m}/{y}, cue '{c}'" for s, m, y, c in uncued[["Species", "month", "year", "Sighting_Cue"]].itertuples(index=False)), "\n")
 hours = pd.read_csv(sys.argv[1], parse_dates=["utc"])
 hours = hours[(hours.site == "Hawaii") & (hours.effort == "ok") & (hours.noaa != "unusable")]
-for name, (sighted, species, heard, without) in WHALES.items():
+for name, (sighted, species, heard) in WHALES.items():
     print(name)
     n = ((lost.year == 2004) & (lost.Species == species)).sum()
     back = boats[sighted] + n * ((boats.year == 2004) & (boats.month == 11))
-    for label, met in (("as in their table", boats[sighted]), (f"with {n} lost sightings back", back)):
+    cued = back.copy()
+    for s in uncued[uncued.Species == species].itertuples():
+        cued -= (boats.year == s.year) & (boats.month == s.month)
+    ways = [("as in their table", boats[sighted]), (f"with {n} lost sightings back", back)] + [("and without the one that has no visual cue", cued)] * bool((cued != back).any())
+    for label, met in ways:
         at = tell(f"boats, sightings in 100 hours, {label}", met, boats.eff_hours, boats.index, boats.MEI.to_numpy(), boats.year, boats.month, [*range(-23, -1), *range(2, 5)])
         rate = (met / boats.eff_hours).to_numpy()
         h = {k: rank(rate, v).statistic for k, v in at.items()}
         print(
             f"      rank test of the three phases p {rank(rate, boats.MEI.to_numpy()).pvalue:.3f}, with NOAA's index of today {rank(rate, at[0]).pvalue:.3f}. As strong in {sum(v >= h[0] for k, v in h.items() if k)} of {len(h) - 1} other years"
         )
-    for label, out, shifts in ((f"in {24 - len(without)} deployments", without, [*range(-29, -1), *range(2, 8)]), ("without Hawaii 10", [*without, 10], [])):
-        h = hours[~hours.deployment.isin(out)]
+    labelled = hours[hours[heard].notna()]
+    for label, out, shifts in ((f"in {labelled.deployment.nunique()} deployments", [], [*range(-29, -1), *range(2, 8)]), ("without Hawaii 10", [10], [])):
+        h = labelled[~labelled.deployment.isin(out)]
         local = h.utc - pd.Timedelta(hours=10)
         season = local + pd.to_timedelta(np.where(local.dt.day >= 16, 20, 0), unit="D")
         value = np.array([index[y, m] for y, m in zip(season.dt.year, season.dt.month)])

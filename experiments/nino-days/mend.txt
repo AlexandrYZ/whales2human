@@ -27,3 +27,4 @@ Manawai: 1370 days, 80 of them 16 to 31 December
       December 2015, 16 days: -1.54, right -1.11
       December 2016, 16 days: -2.69, right -1.54
 3387 days in days-mended.csv, without labels 148 and without an hour that was listened to 149
+Empty, because the release has no labels of the class: {'Hawaii class3': [18, 20, 23, 26, 27], 'Manawai class3': [8]}

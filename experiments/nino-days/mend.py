@@ -15,6 +15,8 @@ daily = pathlib.Path(sys.argv[2])
 hours = pd.read_csv(sys.argv[1], parse_dates=["utc"])
 hours["date"] = (hours.utc - pd.Timedelta(hours=10)).dt.normalize()
 listened = (hours.effort == "ok").groupby([hours.site, hours.deployment, hours.date]).sum()
+CLASS = {"class1": "Md", "class2": "Zc", "class3": "Pc", "class4": "Sb", "class5_6": "Gm", "class7_8": "St", "class9": "Tt_Pe", "class10": "Ko"}
+labelled = hours.groupby(["site", "deployment"])[list(CLASS.values())].count() > 0  # is there a file of labels of the class for this recorder?
 m = loadmat(daily / "allClimate.mat")
 month = {k: {(int(r[0]), i): r[i] for r in m[k] for i in range(1, 13)} for k in ("enso", "pdo")} | {"npgo": {(int(r[0]), int(r[1])): r[2] for r in m["npgo"]}}
 nobody = set(map(tuple, pd.read_csv("days.csv").itertuples(index=False)))
@@ -45,7 +47,10 @@ for site in ("Hawaii", "Manawai"):
     d.insert(2, "recorder", number)
     d.insert(5, "labels", ["none" if site == "Hawaii" and k in nobody else "ok" for k in zip(number, d.date)])
     d.insert(6, "hours", [listened.get(k, 0) for k in zip(d.site, d.recorder, date)])  # with a recording and labels around, T-4540
+    for c, k in CLASS.items():
+        d.loc[[not labelled[k][site, n] for n in d.recorder], c] = np.nan  # a zero would say that it was not there
     out.append(d)
 a = pd.concat(out)
 a.to_csv("days-mended.csv", index=False, float_format="%.10g")
 print(len(a), "days in days-mended.csv, without labels", (a.labels == "none").sum(), "and without an hour that was listened to", (a.hours == 0).sum())
+print("Empty, because the release has no labels of the class:", {f"{s} {c}": sorted(set(g.recorder[g[c].isna()])) for s, g in a.groupby("site") for c in CLASS if g[c].isna().any()})
