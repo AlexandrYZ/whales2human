@@ -608,6 +608,8 @@ Best and worst identify tag and CSV line on each side. The JSONL keeps
 the full precision audit including link exclusions, windows and fold fits.
 
 
+**T-3857 · Motion on the sample grid** · @eugeneasib · [#3857](https://github.com/DenisSergeevitch/whales2human/pull/3857) · 605/1,082 correct on 541 paired windows. Equal-date accuracy was 56.30% against 50.17% for grid-preserving shifts and 54.79% for equal synthetic impulses. [Report and replay](motion-phase/README.md) · [Plan](motion-phase/plan.md) · [Output](motion-phase/result.txt). Review update. Four dates leave the 1.51-point lead over equal impulses undecided (approximate paired 95% interval −26.2 to +29.3 points). Neither control comparison excludes zero. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3857#issuecomment-8122503296).
+
 ## Timing shared by two calls
 
 [T-3549 results](../theories/failed/paired-consensus.md) · [Plan](paired-consensus-plan.md) · [Figshare search](paired-consensus-archive.md) · [Ten tables](paired-consensus-results/)

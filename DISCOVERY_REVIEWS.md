@@ -94,6 +94,8 @@
 
 2026-12-27 | @TeaOwl | [#3638](https://github.com/DenisSergeevitch/whales2human/pull/3638) | No discovery changed. Neither T-3279 hit has a same-listener match.
 
+2026-12-27 · @eugeneasib · [#3857](https://github.com/DenisSergeevitch/whales2human/pull/3857) · No discovery changed. T-3857 · [Motion on the sample grid](theories/current/motion-phase.md) · The planned five-point contrast fails. Synthetic pickup can retain structure without identifying the caller. No progress check changed. Review update. Four dates leave the 1.51-point lead over equal impulses undecided (approximate paired 95% interval −26.2 to +29.3 points). Neither control comparison excludes zero. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3857#issuecomment-8122503296).
+
 2026-12-27 | @TeaOwl | [#3633](https://github.com/DenisSergeevitch/whales2human/pull/3633) | No discovery changed. T-3245 stays inconclusive after calibrating B.
 
 2026-12-26 | @TeaOwl | [#3625](https://github.com/DenisSergeevitch/whales2human/pull/3625) | No discovery changed. No isolated comparison survives in the T-2251 roll recheck.
