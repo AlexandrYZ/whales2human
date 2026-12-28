@@ -1,6 +1,6 @@
 # A turn counted before the coda can begin after it
 
-**Eleven of the 25 turns counted before the call in [T-2642](../../theories/current/largest-hidden-effect.md) use a body direction measured after the call ended.** A movement beginning two seconds after the first complete post-call second can fall entirely on the “before” side of the count. The reported 16 versus 25 is correct for the start times of the ten-second comparisons. It cannot exclude a doubling of prompt physical turn onsets in general.
+**Eleven of the 25 turns counted before the call in [T-2642](../../theories/current/largest-hidden-effect.md) use a body direction measured after the call ended.** A movement beginning two seconds into the post-call window can fall entirely on the “before” side of the count. The reported 16 versus 25 is correct for the start times of the ten-second comparisons. It cannot exclude a doubling of prompt physical turn onsets in general.
 
 This is the exploratory 30 s comparison of 57 first non-wearer codas, on 15 tags and 11 dates in Dominica. A first call follows at least 120 seconds without a listed coda on either side, or is first on its tag. Neither actual silence nor sound reception is established. We did not change the planned day or spell results, or check effort or dive starts.
 
