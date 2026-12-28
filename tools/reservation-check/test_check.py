@@ -34,7 +34,7 @@ class PublicHolds(unittest.TestCase):
             self.assertEqual(["4223"], review(row, held=set()))
 
     def test_archive_aliases(self):
-        for key in ["S01", "S19A", "S06", "S82R", "S58B", "S429C"]:
+        for key in ["S01", "S19A", "S06", "S82R", "S58B", "S429C", "S07", "S1821W", "S3858N", "S566C"]:
             self.assertEqual(["4413"], review(f"{key},,,,,0"))
         self.assertEqual(["4480-first", "4480-second"], review("SRHGOM,,,,,0"))
 

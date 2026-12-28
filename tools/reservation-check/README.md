@@ -72,6 +72,25 @@ reveal a private batch.
   Screen [S19A](../../SOURCES.md#s19a-retagged-deployment),
   [S06](../../SOURCES.md#s06-depth-and-posture) and possible overlapping
   views for depth after a call. The plan reports prior exposure.
+
+  **How much overlap is known?** The [T-4413 plan](https://github.com/sergey-nechaev/whales2human/blob/9abf1910f210af93c35711a89c2be8082bb95335/experiments/who-turns/plan.md#L39-L44)
+  joins labels and depth on 23 deployments across 14 dates. These are
+  linked views. A shared coda heard by two tags is one event. Animals
+  recur, so 14 dates do not establish 14 independent groups. Preserve
+  [the prior exposure](https://github.com/sergey-nechaev/whales2human/blob/9abf1910f210af93c35711a89c2be8082bb95335/experiments/who-turns/plan.md#L33-L35)
+  when interpreting these results.
+
+  Also flag [S07](../../SOURCES.md#s07-wham-clips) because of
+  [218 inferred matches on sw061b](https://github.com/DenisSergeevitch/whales2human/pull/3828),
+  [S1821W](../../SOURCES.md#s1821w-wear-estimates) and
+  [S3858N](../../SOURCES.md#s3858n-forward-axes-in-tag-coordinates)
+  because they derive from S06, and
+  [S566C](../../SOURCES.md#s566c-regular-clicks) because its regular
+  clicks are aligned to S06. An alias here routes the **whole source**
+  to manual review. It does not assert identical recordings across
+  archives or match individual windows. Check the original deployment,
+  date and time support of every proposed excerpt with the steward.
+
 - [T-4480](https://github.com/DenisSergeevitch/whales2human/pull/4480).
   Two warnings for [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings).
   The conditional second count has a separate hold on 73 further encounters.
