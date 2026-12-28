@@ -64803,21 +64803,23 @@ agreed within 1e−10 m on every row.
 
 ## T-4223 Do hunting clicks begin right after a call
 
-[Page](../theories/current/caller-hunts.md) · [plan](caller-hunts/plan.md) · [calls](caller-hunts/rows.csv) · [the rules](caller-hunts/steady.py), [the program](caller-hunts/callers.py) and [a second one](caller-hunts/second.py) · [inputs with SHA-256](caller-hunts/inputs.csv) · recorded [gate](caller-hunts/gate.txt), [rehearsal](caller-hunts/rehearsal.txt), [tags](caller-hunts/tags.txt), [tags in the place of the callers](caller-hunts/laid.txt), [hunts taken for calls](caller-hunts/false_rows.txt)
+[Page](../theories/current/caller-hunts.md) · [plan](caller-hunts/plan.md) · [calls](caller-hunts/rows.csv) · [the rules](caller-hunts/steady.py), [the program](caller-hunts/callers.py) and [a second one](caller-hunts/second.py) · [inputs with SHA-256](caller-hunts/inputs.csv) · recorded [gate](caller-hunts/gate.txt), [rehearsal](caller-hunts/rehearsal.txt), [tags](caller-hunts/tags.txt), [tags in the place of the callers](caller-hunts/laid.txt), [hunts taken for calls](caller-hunts/false_rows.txt), [test that nothing later plays a part](caller-hunts/known.txt)
 
 **Not scored yet.** Please do not run `score`: that is done once, not before 29 December 2026, 12:00 UTC, and after the outputs of [T-3198](https://github.com/DenisSergeevitch/whales2human/pull/3198) are public. The steps below read no click of a recording with a call. Python 3.9 or later with numpy and duckdb. 220 MB of click tables are fetched into your folder.
 
 ```sh
 E=experiments/caller-hunts; D=your-folder
 python3 -I $E/callers.py calls           # a second: 181 calls, 138 with room, and 243 rows with a forecast, 203 with room. Reads no clicks
+python3 -I $E/test_known.py | diff - $E/known.txt && echo the same     # half a minute, no data: what comes after the moment of a forecast has no say in who gets one
 python3 -I $E/callers.py fetch $D
+python3 -I $E/test_known.py $D | diff - $E/known-real.txt && echo the same     # a minute and a half: the same with clicks of recordings without a call
 python3 -I $E/callers.py gate $D | diff - $E/gate.txt && echo the same     # five minutes, four processes
-python3 -I $E/callers.py rehearse $D 200 | diff - $E/rehearsal.txt && echo the same     # seven minutes: the whole score on recordings without a call
+python3 -I $E/callers.py rehearse $D 200 | diff - $E/rehearsal.txt && echo the same     # a quarter of an hour: the whole score on recordings without a call
 python3 -I $E/callers.py rehearse $D 1   # one of them, as the score will be printed. Question 1: 2 of 125, usual 0.99
 python3 -I $E/callers.py hosts 0 > hosts.csv && python3 -I $E/second.py $D hosts.csv     # the same one by the second program: the same counts
 ```
 
-`callers.py make LIST` makes `rows.csv` from [the list of T-3198](https://github.com/sergey-nechaev/whales2human/raw/b3a80b1bfc/experiments/coda-answer/rows.csv) (SHA-256 `73699435c8c9e41d2d7f9330e4709eb124294129b98022800c95f878b8f7a15b`).
+The score writes a table of every recording. With it `callers.py again TABLE` counts both questions once more without any clicks. `callers.py make LIST` makes `rows.csv` from [the list of T-3198](https://github.com/sergey-nechaev/whales2human/raw/b3a80b1bfc/experiments/coda-answer/rows.csv) (SHA-256 `73699435c8c9e41d2d7f9330e4709eb124294129b98022800c95f878b8f7a15b`).
 
 **The tags** need the table of [S19A](../SOURCES.md#s19a-retagged-deployment), the click list `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and a folder with the depth files of [S06](../SOURCES.md#s06-depth-and-posture), also scipy. [tools/s06.py](../tools/s06.md) mends the depths. Only counts are printed.
 

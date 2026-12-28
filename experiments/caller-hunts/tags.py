@@ -8,7 +8,7 @@ if "--help" in sys.argv or len(sys.argv) not in (4, 6): print(__doc__); raise Sy
 import numpy as np
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parents[2] / "tools")]
 import s06
-from steady import APART, BOUT, SILENT, SPAN, asked, beside, moved, steady
+from steady import APART, BOUT, SILENT, SPAN, asked, beside, moved, steady, taken
 
 YEAR = {106: 14, 114: 14, 119: 14, 61: 15, 78: 15, 85: 15, 90: 15, 91: 15, 97: 15, 100: 15, 103: 16, 115: 16, 133: 16, 134: 16}    # S19A names tags without the year
 LISTED = {"sw16_134a": "sw16_134ad"}                      # another name in S429C
@@ -37,8 +37,8 @@ flag, depth, hunting = {}, {}, {}
 for tag, rows in codas.items():
     t = np.sort(clicks[tag])
     if tag == "sw15_091a": t = np.concatenate([t[t < 6432], t[t > 6443.23] - 11.23])          # its codas and depths skip 11.23 s that the click list counts, T-429
-    for a, z, _ in rows: t = t[(t < a - .05) | (t > z + .05)]                                # a coda is no hunting
-    hunting[tag] = t; flag[tag] = steady(t, np.tile(at_once, (len(t), 1)), at_once, max(t[-1], max(z for _, z, _ in rows)))
+    same = np.tile(at_once, (len(t), 1)); known = taken(t, same, [(a, z, at_once) for a, z, _ in rows], .05, .05); free = np.isinf(known[0]); hunting[tag] = t[free]      # a coda is no hunting
+    flag[tag] = steady(t, same, at_once, max(t[free][-1], max(z for _, z, _ in rows)), *known)
     m = s06.loadmat(next(pathlib.Path(sys.argv[3]).glob(f"{tag}prh*.mat")), variable_names=["p", "fs"], repair=("faults", "end")); rate, p = float(m["fs"].ravel()[0]), m["p"].ravel().astype(float)
     p = p[np.round(np.arange(int((len(p) - 1) / rate)) * rate).astype(int)]; depth[tag] = p[:16346] if tag == "sw15_078c" else p     # 078c: seconds are missing there
 own, other = ({t: sorted((a, z) for a, z, o in r if o == who) for t, r in codas.items()} for who in (True, False))
@@ -155,10 +155,10 @@ def laid(words, how, heard, them=own, company=other, share=HEARD, detected=DETEC
         for some, (key, _, hosts) in zip([x[1] for x in H], H):
             end = int(some[0]["end"]); t0, v0 = there[key[0], str(hosts[rng.integers(len(hosts))])]; k0 = t0 < end; t0, v0 = t0[k0], v0[k0]; u = some[0]["u"]; rows, lost, beside_, hunt = piece(rng, end, how, them, company, share)
             if not rows: continue
-            for a, z in rows: k0 = ~((t0 >= a - .01) & (t0 <= z + .12) & (v0 @ u > callers.cosd(callers.ROW))); t0, v0 = t0[k0], v0[k0]
             hunt = hunt[rng.random(len(hunt)) < detected] if rng.random() < heard else hunt[:0]; coda = lambda some: np.concatenate([np.zeros(0)] + [a + quick[rng.integers(len(quick))] * np.arange(6) for a, _ in some])
             own_ = np.concatenate([hunt, coda(lost)]); g = callers.turn(u, rng.uniform(0, COMPANY), rng); theirs = coda(beside_); w = u + np.radians(.7) * rng.normal(size=(len(own_), 3)); w /= np.linalg.norm(w, axis=1)[:, None]
-            t = np.concatenate([t0, own_, theirs]); v = np.concatenate([v0, w, np.tile(g, (len(theirs), 1))]); o = np.argsort(t, kind="stable"); f = steady(t[o], v[o], u, end)
+            called = np.concatenate([np.linspace(a, z, 6) for a, z in rows]); t = np.concatenate([t0, own_, theirs, called]); v = np.concatenate([v0, w, np.tile(g, (len(theirs), 1)), np.tile(u, (len(called), 1))])
+            o = np.argsort(t, kind="stable"); t, v = t[o], v[o]; f = steady(t, v, u, end, *taken(t, v, [(a, z, u) for a, z in rows]))
             for q, kind in enumerate((bouts(rows), rows)):
                 marks = np.ones((2, len(kind)), bool) if q == 0 else asked([(a, z, at_once) for a, z in kind])
                 S[q].append(callers.seen([dict(encounter=some[0]["encounter"], fore=x, back=y, pulses=some[rng.integers(len(some))]["pulses"]) for x, y in marks.T], np.stack([moved(f, a, z - a, end) for a, z in kind])))

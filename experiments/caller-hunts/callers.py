@@ -6,16 +6,16 @@ python3 callers.py fetch FOLDER       gets the public click tables named in inpu
 python3 callers.py gate FOLDER        what the test can see. Reads only recordings in which nobody has found a call
 python3 callers.py rehearse FOLDER N  the whole score with every recording exchanged for one without a call, N times
 python3 callers.py hosts K            which recording stands in for which in rehearsal K, for second.py
-python3 callers.py score FOLDER       the score, once. Refused before 29 December 2026, 12:00 UTC. Not to be run before the outputs of T-3198 are public"""
+python3 callers.py score FOLDER TABLE the score, once. TABLE is written: every recording, its hunts and how many there would be elsewhere. Refused before 29 December 2026, 12:00 UTC. Not to be run before the outputs of T-3198 are public
+python3 callers.py again TABLE        both questions once more from that table alone"""
 import collections, concurrent.futures, csv, datetime, gzip, hashlib, math, pathlib, sys, urllib.request
 if "--help" in sys.argv or len(sys.argv) < 2: print(__doc__); raise SystemExit
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import steady as rule
-from steady import BOUT, CONE, beside, cosd, elsewhere, moved, steady, unit
+from steady import BOUT, CONE, beside, cosd, elsewhere, moved, steady, taken, unit
 
 KHZ = 4.6                                                 # a click is centred below, as in T-3198
-ROW = 6.0                                                 # degrees: clicks so close to a row, while it lasts and until 0.12 s after it, belong to it or are copies of its clicks, and are no hunting
 MOVES, DRAWS, LEVEL = 9999, 2000, 0.05
 FEW = 40, 10                                              # fewer calls out of silence, or encounters, decide nothing
 DOMINICA = 0.05                                           # question 1: about so many more hunts than usual if the callers do as tagged whales and all of them are heard, laid.txt
@@ -80,7 +80,7 @@ def near_or_not(r): return r["asked"] or r["alone"]                             
 def own_pulses(r): return near_or_not(r) and r["caller"] == "own pulses"                # chosen by nothing that comes later than 3 s after the row
 
 
-def has_room(b): return beside((np.zeros(max(int(b["end"] - rule.SPAN) + 1, 0), bool), np.zeros(0)), b["a"], b["z"] - b["a"])[0, 0]
+def has_room(b): return beside((np.zeros(max(int(b["end"] - rule.SPAN) + 1, 0), bool), [np.zeros(0)] * 5, None), b["a"], b["z"] - b["a"])[0, 0]
 
 
 # ------------------------------------------------------------------ clicks
@@ -158,6 +158,15 @@ def hosts(B, F, rng, n):
     return out
 
 
+def put(t, v, rows):
+    """The clicks of a recording and what `taken` says of them, with the rows of another one laid into it: their clicks, evenly spaced. A row that is not over is heard like anything else."""
+    for r in rows: n = round((r["z"] - r["a"]) / r["gap"]) + 1; t, v = np.concatenate([t, (r["a"] + np.arange(n) * (r["z"] - r["a"]) / (n - 1)).round(6)]), np.concatenate([v, np.tile(r["u"], (n, 1))])
+    o = np.argsort(t, kind="stable"); return apart(t[o], v[o], rows)
+
+
+def apart(t, v, rows): return t, v, *taken(t, v, [(r["a"], r["z"], r["u"]) for r in rows])
+
+
 def turn(u, degrees, rng):
     s = np.cross(u, rng.normal(size=3)); return np.cos(np.radians(degrees)) * u + np.sin(np.radians(degrees)) * s / np.linalg.norm(s)
 
@@ -167,7 +176,7 @@ def work(job):
     Two more for a whale that is simply there: at any moment at which it does not hunt, and at any moment before its first hunt."""
     folder, name, long, todo, lengths, wait, seed = job; rng, other = np.random.default_rng(seed), np.random.default_rng([*seed, 1]); C = clicks(folder, name, sorted(long)); out = []
     for rec, (t, v, w) in C.items():
-        end = long[rec]; out += [("none", g, np.stack([moved(steady(t, v, b["u"], end), b["a"], b["z"] - b["a"], end) for b in some])) for g, some in todo.get(rec, ())]; whales = [k for k in np.unique(w[w >= 0]) if (w == k).sum() >= 60]
+        end = long[rec]; near = {g: put(t, v, there) for g, _, there in todo.get(rec, ())}; out += [("none", g, np.stack([moved(steady(near[g][0], near[g][1], b["u"], end, *near[g][2:]), b["a"], b["z"] - b["a"], end) for b in some])) for g, some, _ in todo.get(rec, ())]; whales = [k for k in np.unique(w[w >= 0]) if (w == k).sum() >= 60]
         lay = lambda kind, u, a, x: out.append((kind, None, moved(steady(t, v, u, end), a, x, end)[None]))
         for kind in ("begins", "ends"):
             for k in rng.permutation(whales)[:WHALES]:
@@ -184,26 +193,26 @@ def work(job):
 
 
 def missed(job):
-    """Seconds at which a followed whale clicks steadily all the time, from 14 s before to 15 s after. At how many does no slow click come within 3 s? By rule 6, and as first published."""
-    folder, name, long = job; out = np.zeros(3, int)
+    """Seconds at which a followed whale clicks steadily all the time, from 14 s before to 15 s after. At how many does no slow click come within 3 s? By rule 6, and by the two versions before it."""
+    folder, name, long = job; out = np.zeros(4, int)
     for rec, (t, v, w) in clicks(folder, name, sorted(long)).items():
         for k in [k for k in np.unique(w[w >= 0]) if (w == k).sum() >= 60]:
-            g = v[w == k].mean(0); g /= np.linalg.norm(g); f = steady(t, v, g, long[rec])[0]; z = np.arange(14, len(f)); z = z[f[z - 14] & f[z - 7] & f[z]]
-            out += [len(z), *((np.searchsorted(s, z) == np.searchsorted(s, z + rule.APART)).sum() for s in (rule.slow(t, v, g), rule.slow(t, v, g, True)))]
+            g = v[w == k].mean(0); g /= np.linalg.norm(g); f = steady(t, v, g, long[rec])[0]; z = np.arange(14, len(f)); z = z[f[z - 14] & f[z - 7] & f[z]]; out[0] += len(z)
+            for i, rule.EARLIER in enumerate((2, 1, 0)): out[3 - i] += rule.quiet(rule.slow(t, v, g), z).sum()
     return out
 
 
 def gate(folder):
     F = free(); rng = np.random.default_rng([SEED, 2]); print("How often does a whale that hunts all the time pass as silent, because no slow click comes from there in 3 s?")
     with concurrent.futures.ProcessPoolExecutor(4) as pool:
-        for name, (n, now, first) in zip(F, pool.map(missed, [(folder, name, {k: F[name][k] for k in rng.choice(sorted(F[name]), min(PLACES * 5, len(F[name])), replace=False)}) for name in F])): print(f"  {name}: {now / n:.1%} of {n} seconds, with slow clicks as first published {first / n:.1%}")
-    print(flush=True)
+        for name, (n, now, first, second) in zip(F, pool.map(missed, [(folder, name, {k: F[name][k] for k in rng.choice(sorted(F[name]), min(PLACES * 5, len(F[name])), replace=False)}) for name in F])): print(f"  {name}: {now / n:.1%} of {n} seconds, by the version of 28 December, 02:53 UTC, {second / n:.1%}, by the one of 00:12 UTC {first / n:.1%}")
+    print(flush=True); R = by_recording(rows())
     for question, B in enumerate((calls(), forecasts())):
         B = [b for b in B if has_room(b)]; rng = np.random.default_rng([SEED, question]); H = hosts(B, F, rng, PLACES); lengths = np.array([b["z"] - b["a"] for b in B]); jobs = []
         for name in F:
             todo = collections.defaultdict(list)
             for g, (key, some, there) in enumerate(H):
-                if key[0] == name: [todo[n].append((g, some)) for n in there]
+                if key[0] == name: [todo[n].append((g, some, R[key])) for n in there]
             for part in (sorted(F[name])[k:k + 25] for k in range(0, len(F[name]), 25)): jobs.append((folder, name, {n: F[name][n] for n in part}, {n: todo[n] for n in part if n in todo}, lengths, WAIT[question], [SEED, question, len(jobs)]))
         with concurrent.futures.ProcessPoolExecutor(4) as pool: got = [x for part in pool.map(work, jobs) for x in part]
         none, laid, kept = collections.defaultdict(list), collections.defaultdict(list), {}
@@ -244,40 +253,64 @@ def gate(folder):
 
 
 # ------------------------------------------------------------------ score
-def report(folder, A, names, rng, brief=False):
-    """A: the calls, the forecasts, and the forecasts with the rows that have no whale near. names: for the recording of a call, the one whose clicks are read."""
-    C, R, kept = {}, collections.defaultdict(list), {}
-    for name in sorted({k[0] for k in names}): got = clicks(folder, name, sorted({n for k, n in names.items() if k[0] == name})); C.update({k: got[n] for k, n in names.items() if k[0] == name and n in got})
+def told(words, r):
+    if not r["silent"]: return f"{words:40s}none"
+    return (f"{words:40s}{r['hunts']:3d} of {r['silent']:3d} = {r['share']:5.1%}, usual {r['expected']:5.2f} = {r['usual']:4.1%}, more by {100 * r['more']:+5.1f} ({100 * r['low']:+5.1f} to {100 * r['high']:+5.1f}), p {r['p']:.4f} | without one encounter {100 * r['alone']:+5.1f} at least, with pulses {100 * r['pulses']:+5.1f}"
+            f" | {r['ended']:2d} of {r['after']:3d} ended before, usual {r['expected_ended']:5.2f} = {r['usual_ended']:4.1%}, turned round p {r['turned']:.4f} | {r['hunted']} of {r['encounters']} encounters | {r['fixed']} have no other place")
+
+
+def verdict(words, said, q, before): return f"{words} {said if q == 0 or before == 'holds' else f'none, because question 1 does not hold (it would be: {said})'}"
+
+
+def generators(): return [np.random.default_rng([SEED, q]) for q in (0, 1)]
+
+
+def write(path, got):
+    """got: for both questions, what `seen` says of every recording. places: at how many places (the true one is among them) so many hunts would begin beside its calls, or would have ended, as hunts:places."""
+    packed = lambda x: " ".join(f"{h}:{n}" for h, n in sorted(collections.Counter(x.tolist()).items()))
+    with open(path, "w", newline="") as f:
+        out = csv.writer(f, lineterminator="\n"); out.writerow(["question", "side", "recorder", "recording", "encounter", "silent", "hunts", "places", "pulses_silent", "pulses_hunts", "pulses_places"])
+        for q, S in enumerate(got):
+            for key, (e, *sides) in S.items():
+                for side, x in zip(("begins after", "ended before"), sides):
+                    if x: out.writerow([q + 1, side, *key, e, x[0], x[1], packed(x[2]), x[3], x[4], packed(x[5])])
+
+
+def again(path):
+    S = [collections.defaultdict(lambda: [0, None, None]) for _ in QUESTIONS]; said = []; wide = lambda s: np.repeat(*np.array([[int(k) for k in x.split(":")] for x in s.split()]).T)
+    for r in csv.DictReader(open(path)): x = S[int(r["question"]) - 1][r["recorder"], r["recording"]]; x[0] = int(r["encounter"]); x[1 + (r["side"] == "ended before")] = (int(r["silent"]), int(r["hunts"]), wide(r["places"]), int(r["pulses_silent"]), int(r["pulses_hunts"]), wide(r["pulses_places"]))
+    for q, (title, rng) in enumerate(zip(QUESTIONS, generators())): r = judge([tuple(x) for x in S[q].values()], rng); said.append(reading(r, q)); print(title, told("all", r), verdict("READING:", said[q], q, said[0]), sep="\n")
+
+
+def report(folder, A, names, rngs, brief=False, laid=False, table=None):
+    """A: the length of every recording. names: for the recording of a call, the one whose clicks are read. laid: that is another one, and the rows are laid into it. table: where to write what `again` needs."""
+    C, R, kept, got = {}, collections.defaultdict(list), {}, []
+    for name in sorted({k[0] for k in names}): heard = clicks(folder, name, sorted({n for k, n in names.items() if k[0] == name})); C.update({k: heard[n] for k, n in names.items() if k[0] == name and n in heard})
     for r in rows(): R[r["key"]].append(r)
-    for k, (t, v, _) in C.items():
-        keep = np.ones(len(t), bool)
-        for r in R[k]: keep &= ~((t >= r["a"] - .01) & (t <= r["z"] + rule.REPEAT) & (v @ r["u"] > cosd(ROW)))
-        C[k] = t[keep], v[keep]
+    for k, (t, v, _) in C.items(): C[k] = (put if laid else apart)(t, v, R[k])
     def flag(b):
-        k = b["key"], *b["u"], b["end"], rule.CONE, rule.LEAST, rule.PACE, rule.FIRST
-        if k not in kept: kept[k] = steady(*C[b["key"]], b["u"], b["end"])
+        k = b["key"], *b["u"], b["end"], rule.CONE, rule.LEAST, rule.PACE, rule.EARLIER
+        if k not in kept: t, v, *known = C[b["key"]]; kept[k] = steady(t, v, b["u"], b["end"], *known)
         return kept[k]
-    def count(B): return judge([seen(some, np.stack([moved(flag(b), b["a"], b["z"] - b["a"], b["end"]) for b in some])) for some in by_recording(b for b in B if b["key"] in C).values()], rng)
-    main = calls, forecasts; again = lambda q: [{**b, "end": A[b["key"]]} for b in main[q]() if b["key"] in A]
-    if brief: return tuple(reading(count(again(q)), q) for q in (0, 1))
-    def line(words, B, **other):
-        keep = {k: getattr(rule, k) for k in other}; [setattr(rule, k, x) for k, x in other.items()]; r = count(B()); [setattr(rule, k, x) for k, x in keep.items()]
-        if not r["silent"]: print(f"{words:40s}none"); return r
-        print(f"{words:40s}{r['hunts']:3d} of {r['silent']:3d} = {r['share']:5.1%}, usual {r['expected']:5.2f} = {r['usual']:4.1%}, more by {100 * r['more']:+5.1f} ({100 * r['low']:+5.1f} to {100 * r['high']:+5.1f}), p {r['p']:.4f} | without one encounter {100 * r['alone']:+5.1f} at least, with pulses {100 * r['pulses']:+5.1f}"
-              f" | {r['ended']:2d} of {r['after']:3d} ended before, usual {r['expected_ended']:5.2f} = {r['usual_ended']:4.1%}, turned round p {r['turned']:.4f} | {r['hunted']} of {r['encounters']} encounters | {r['fixed']} have no other place"); return r
-    print(len({b["key"] for q in (0, 1) for b in again(q)} - set(C)), "recordings are in none of the tables and are left out"); said = []
+    def found(B): return {key: seen(some, np.stack([moved(flag(b), b["a"], b["z"] - b["a"], b["end"]) for b in some])) for key, some in by_recording(b for b in B if b["key"] in C).items()}
+    main = calls, forecasts; mine = lambda q: [{**b, "end": A[b["key"]]} for b in main[q]() if b["key"] in A]
+    if brief: return tuple(reading(judge(list(found(mine(q)).values()), rngs[q]), q) for q in (0, 1))
+    def line(words, B, q, **other):
+        keep = {k: getattr(rule, k) for k in other}; [setattr(rule, k, x) for k, x in other.items()]; S = found(B()); r = judge(list(S.values()), rngs[q]); [setattr(rule, k, x) for k, x in keep.items()]; print(told(words, r)); return S, r
+    print(len({b["key"] for q in (0, 1) for b in mine(q)} - set(C)), "recordings are in none of the tables and are left out"); said = []
     for q, title in enumerate(QUESTIONS):
-        print("\n" + title); said.append(reading(line("all", lambda: again(q)), q)); print("READING:", said[q] if q == 0 or said[0] == "holds" else f"none, because question 1 does not hold (it would be: {said[q]})", "\nNo vote:")
-        part = lambda k: lambda: [b for b in again(q) if k(b)]
+        print("\n" + title); S, r = line("all", lambda: mine(q), q); got.append(S); said.append(reading(r, q)); print(verdict("READING:", said[q], q, said[0]), "\nNo vote:")
+        part = lambda k: lambda: [b for b in mine(q) if k(b)]
         for words, k in (("not in recordings T-1545 closed", lambda b: not b["closed"]), ("no row slower than 250 ms", lambda b: b["gap"] <= .25), *((("of one row", lambda b: len(b["way"]) == 1), ("of several rows", lambda b: len(b["way"]) > 1)) if q == 0 else ()),
-                         *((name, lambda b, name=name: b["key"][0] == name) for name in sorted({k[0] for k in names}))): line(words, part(k))
-        for words, which in (("also rows with no whale within 2 h", near_or_not), ("rows with own pulses, whale near or not", own_pulses)) if q else (): line(words, lambda: [{**b, "end": A[b["key"]]} for b in forecasts(which) if b["key"] in A])
+                         *((name, lambda b, name=name: b["key"][0] == name) for name in sorted({k[0] for k in names}))): line(words, part(k), q)
+        for words, which in (("also rows with no whale within 2 h", near_or_not), ("rows with own pulses, whale near or not", own_pulses)) if q else (): line(words, lambda: [{**b, "end": A[b["key"]]} for b in forecasts(which) if b["key"] in A], q)
         for words, other in (("within 15 s, out of 30 s", dict(SOON=15, SILENT=30)), ("within 60 s, out of 75 s", dict(SOON=60, SILENT=75)), ("within 120 s, out of 135 s", dict(SOON=120, SILENT=135)), ("within 6 degrees", dict(CONE=6.0)), ("within 15 degrees", dict(CONE=15.0)),
-                             ("8 regular intervals", dict(LEAST=8)), ("10 regular intervals", dict(LEAST=10)), ("intervals of 0.3 s and more", dict(PACE=(0.3, 2.0), SLOW=0.3)), ("slow clicks as first published", dict(FIRST=True))): line(words, part(lambda b: True), **other)
+                             ("8 regular intervals", dict(LEAST=8)), ("10 regular intervals", dict(LEAST=10)), ("intervals of 0.3 s and more", dict(PACE=(0.3, 2.0), SLOW=0.3)), ("silence as on 28 December, 02:53 UTC", dict(EARLIER=2)), ("silence as on 28 December, 00:12 UTC", dict(EARLIER=1))): line(words, part(lambda b: True), q, **other)
         print("Every one after which a hunt begins: seconds from its end to the first steady 15 s, and seconds of silence before it")
-        for b in again(q):
+        for b in mine(q):
             if b["key"] in C and b["fore"] and beside(f := flag(b), b["a"], b["z"] - b["a"])[0, 2]:
                 s = np.flatnonzero(f[0]); old = s[s + rule.SPAN <= b["a"]]; print(f"  {' '.join(b['key'])} {s[s >= b['z'] + rule.APART][0] - b['z']:5.1f} {b['a'] - (old[-1] + rule.SPAN if len(old) else 0):6.0f}{'' if len(old) else ' or more'}  encounter {b['encounter']}{'  pulses' if b['pulses'] else ''}")
+    if table: write(table, got)
     return tuple(said)
 
 
@@ -295,13 +328,13 @@ def write_hosts(k):
 
 def rehearse(folder, n):
     F = free(); said = collections.Counter()
-    for k in range(int(str(n))): H, rng = stand_ins(F, k); said[report(folder, {key: F[key[0]][h] for key, h in H.items()}, H, rng, brief=int(str(n)) > 1)] += 1
+    for k in range(int(str(n))): H, rng = stand_ins(F, k); said[report(folder, {key: F[key[0]][h] for key, h in H.items()}, H, [rng, rng], brief=int(str(n)) > 1, laid=True)] += 1
     print(f"{n} times the whole score with every recording of a call exchanged for one without a call. Question 1, question 2:"); [print(f"  {c:3d}  {x}, {y}") for (x, y), c in said.most_common()]
 
 
-def score(folder):
+def score(folder, table):
     if datetime.datetime.now(datetime.timezone.utc) < OPENS: raise SystemExit("Not before 29 December 2026, 12:00 UTC, and only after the outputs of T-3198 are public.")
-    A = lengths(); report(folder, A, {k: k[1] for k in A}, np.random.default_rng(SEED))
+    A = lengths(); report(folder, A, {k: k[1] for k in A}, generators(), table=table)
 
 
 if __name__ == "__main__":
@@ -312,4 +345,4 @@ if __name__ == "__main__":
             B = [b for b in B if b[k]]; R = [b for b in B if has_room(b)]; n = np.bincount([b["encounter"] for b in R]); n = n[n > 0]; at = lambda B: len({b["key"] for b in B})
             print(f"{len(B)} {words} in {at(B)} recordings. {len(R)} have {rule.SILENT} s on both sides, in {at(R)} recordings and {len(n)} encounters, the largest with {n.max()}\n  by recorder", dict(sorted(collections.Counter(b["key"][0] for b in R).items())), "| with pulses", sum(b["pulses"] for b in R),
                   "| in recordings T-1545 closed", sum(b["closed"] for b in R), "| longer than a minute", sum(b["z"] - b["a"] > 60 for b in R), "| longest", f"{max(b['z'] - b['a'] for b in R):.1f} s", *(["| of one row", sum(len(b["way"]) == 1 for b in R)] if words == "calls" else []))
-    else: {"make": make, "fetch": fetch, "gate": gate, "rehearse": rehearse, "hosts": write_hosts, "score": score}[what](*rest)
+    else: {"make": make, "fetch": fetch, "gate": gate, "rehearse": rehearse, "hosts": write_hosts, "score": score, "again": again}[what](*rest)

@@ -1,6 +1,6 @@
 """A second count of both questions, written from the rules of plan.md in plain loops. It shares nothing with callers.py but its tables. Here p is exact, not drawn.
 
-python3 second.py FOLDER HOSTS.csv     the calls laid into other recordings (columns recorder, recording, host, seconds; `callers.py hosts` writes such a file)
+python3 second.py FOLDER HOSTS.csv     the calls and all rows laid into other recordings (columns recorder, recording, host, seconds; `callers.py hosts` writes such a file)
 python3 second.py FOLDER               the calls where they are. Refused before 29 December 2026, 12:00 UTC"""
 import bisect, collections, csv, datetime, math, pathlib, statistics, sys
 if "--help" in sys.argv or len(sys.argv) not in (2, 3): print(__doc__); raise SystemExit
@@ -11,9 +11,9 @@ HERE, FOLDER = pathlib.Path(__file__).resolve().parent, pathlib.Path(sys.argv[1]
 def way(bearing, height): b, h = math.radians(bearing), math.radians(height); return math.cos(h) * math.cos(b), math.cos(h) * math.sin(b), math.sin(h)
 def norm(v): long = math.sqrt(sum(x * x for x in v)); return tuple(x / long for x in v)
 def within(u, v, degrees): return u[0] * v[0] + u[1] * v[1] + u[2] * v[2] > COS[degrees]
-COS = {d: math.cos(math.radians(d)) + 1e-9 for d in (3, 6, 10, 13)}                                         # exactly so many degrees are outside
+COS = {d: math.cos(math.radians(d)) + 1e-9 for d in (3, 6, 10, 13, 16)}                                         # exactly so many degrees are outside
 
-rows = [dict(where=(r["recorder"], r["recording"]), a=float(r["first"]), z=float(r["last"]), u=way(float(r["bearing"]), float(r["height"])), asked=r["asked"] == "1", caller=r["caller"], seconds=float(r["seconds"] or 0)) for r in csv.DictReader(open(HERE / "rows.csv"))]
+rows = [dict(where=(r["recorder"], r["recording"]), a=float(r["first"]), z=float(r["last"]), u=way(float(r["bearing"]), float(r["height"])), asked=r["asked"] == "1", caller=r["caller"], seconds=float(r["seconds"] or 0), gap=float(r["gap"])) for r in csv.DictReader(open(HERE / "rows.csv"))]
 
 # rule 1
 calls = []
@@ -37,6 +37,7 @@ else: host = {r["where"]: (r["where"][1], r["seconds"]) for r in rows if r["aske
 
 # rule 3
 def heard(where):
+    """Every click: its time, its direction, and if it belongs to rows, when the first of them is over and when the last of them began."""
     recorder, name = where[0], host[where][0]; con = duckdb.connect(); con.sql("set memory_limit='400MB'"); con.sql("set threads=1")
     for file, only in ((recorder, "true"), ("blake-codas-clicks", f"recorder = '{recorder}'")):
         got = con.execute(f"select second, bearing, height, khz, echo from '{FOLDER / file}.parquet' where recording = ? and {only} order by second", [name]).fetchall()
@@ -45,9 +46,12 @@ def heard(where):
     here, out = [r for r in rows if r["where"] == where], []
     for t, b, h, khz, echo in got:
         if round(khz, 3) < 4.6 and not echo:                                  # the tables keep 4.6 as 4.5999999
-            v = way(b, h)
-            if not any(r["a"] - .01 <= t <= r["z"] + .12 and within(v, r["u"], 6) for r in here): out.append((float(t), v))
-    return out
+            out.append((float(t), way(b, h)))
+    if len(sys.argv) == 3:                                                      # the rows are laid in, their clicks evenly spaced
+        for r in here: n = round((r["z"] - r["a"]) / r["gap"]); out += [(round(r["a"] + i * (r["z"] - r["a"]) / n, 6), r["u"]) for i in range(n + 1)]
+        out.sort(key=lambda x: x[0])
+    own = lambda t, v: [r for r in here if r["a"] - .01 <= t <= r["z"] + .12 and within(v, r["u"], 6)]
+    return [(t, v, min((r["z"] for r in own(t, v)), default=None), max((r["a"] for r in own(t, v)), default=None)) for t, v in out]
 
 
 # rules 4 and 5
@@ -66,7 +70,7 @@ def is_steady(here, u):
 
 
 def steady(clicks, u, end):
-    near = [(t, v) for t, v in clicks if within(v, u, 13)]; at = [t for t, _ in near]; out = []
+    near = [(t, v) for t, v, over, _ in clicks if over is None and within(v, u, 13)]; at = [t for t, _ in near]; out = []
     for s in range(int(end) - 14):
         i, j = bisect.bisect_left(at, s), bisect.bisect_left(at, s + 15)
         if j - i > 6 and is_steady(near[i:j], u): out.append(s)
@@ -76,17 +80,37 @@ def steady(clicks, u, end):
 # rules 6 to 8
 def lies(on, x, y): i = bisect.bisect_left(on, x); return i < len(on) and on[i] + 15 <= y             # a window between x and y
 def begins(on, x, y): i = bisect.bisect_left(on, x); return i < len(on) and on[i] <= y
-def slow(clicks, u):
-    """The clicks within 10 degrees of u that have no other within 6 degrees of them more than 0.12 and up to 0.4 s before or after."""
-    at, out = [t for t, _ in clicks], []
-    for t, v in clicks:
-        if within(v, u, 10) and not any(.12 < abs(s - t) <= .4 and within(v, w, 6) for s, w in clicks[bisect.bisect_left(at, t - .41):bisect.bisect_right(at, t + .41)]): out.append(t)
-    return out
+def between(c, x, y): return c["near"][bisect.bisect_left(c["at"], x):bisect.bisect_left(c["at"], y)]      # the clicks from x to y
 
 
-def clicked(t, x, y): i = bisect.bisect_left(t, x); return i < len(t) and t[i] < y
-def forth(c, a, z): return not lies(c["on"], a - 45, z + 3) and not clicked(c["near"], z, z + 3), begins(c["on"], z + 3, z + 30)
-def back(c, a, z): return not begins(c["on"], a - 3, z + 30) and not clicked(c["near"], a - 3, a), lies(c["on"], a - 45, a - 3)
+def slow(here, u, x, y):
+    """Is there a click from x to y, within 10 degrees of u, that has no other of those here within 6 degrees of it more than 0.12 and up to 0.4 s before or after?"""
+    return any(x <= t < y and within(v, u, 10) and not any(.12 < abs(s - t) <= .4 and within(v, w, 6) for s, w, *_ in here) for t, v, *_ in here)
+
+
+def hunting(c, here, first, last):
+    """Is one of the windows steady that begin at the whole seconds from first to last, with the clicks here?"""
+    return any(is_steady([(t, v) for t, v, *_ in here if s <= t < s + 15 and within(v, c["u"], 13)], c["u"]) for s in range(math.ceil(first), math.floor(last) + 1))
+
+
+def forth(c, a, z):
+    """Known 3 s after the call: the clicks before that moment, without those of rows that are over by z. The clicks of other rows count like any."""
+    here = [k for k in between(c, z - 5, z + 3) if k[2] is None or k[2] > z]
+    if slow(here, c["u"], z, z + 3): return False, False
+    odd = min((k[0] for k in here if k[2] is not None), default=z + 3)
+    if lies(c["on"], a - 45, odd): return False, False                                                                  # windows that end before a row that is not over
+    if odd < z + 3 and hunting(c, [k for k in between(c, odd - 15, z + 3) if k[2] is None or k[2] > z], max(a - 45, math.floor(odd - 15) + 1), z - 12): return False, False
+    return True, begins(c["on"], z + 3, z + 30)
+
+
+def back(c, a, z):
+    """The same with time running backwards. Known are the clicks from a - 3 s on, without those of rows that began at a or later."""
+    here = [k for k in between(c, a - 3, a + 5) if k[2] is None or k[3] < a]
+    if slow(here, c["u"], a - 3, a): return False, False
+    odd = max((k[0] for k in here if k[2] is not None), default=None)
+    if begins(c["on"], a - 3 if odd is None else math.floor(odd) + 1, z + 30): return False, False                      # windows that begin after a row that is not over
+    if odd is not None and hunting(c, [k for k in between(c, a - 3, odd + 16) if k[2] is None or k[3] < a], a - 3, min(odd, z + 30)): return False, False
+    return True, lies(c["on"], a - 45, a - 3)
 
 
 def shifted(c, d, end): a = round((c["a"] + d) % end if d else c["a"], 3); return a, round(a + c["z"] - c["a"], 3)
@@ -130,7 +154,7 @@ for title, some in (("1. Does a hunt begin where a call ends?", calls), ("2. Can
         if c["where"] not in host: continue
         if c["where"] not in known: known[c["where"]] = heard(c["where"])
         if known[c["where"]] is None: continue
-        end = host[c["where"]][1]; c["on"] = steady(known[c["where"]], c["u"], end); c["near"] = slow(known[c["where"]], c["u"]); by[c["where"]].append(c); room += c["forth"] and c["a"] >= 45 and c["z"] + 45 <= int(end)
+        end = host[c["where"]][1]; c["on"] = steady(known[c["where"]], c["u"], end); c["near"] = [k for k in known[c["where"]] if within(k[1], c["u"], 16)]; c["at"] = [k[0] for k in c["near"]]; by[c["where"]].append(c); room += c["forth"] and c["a"] >= 45 and c["z"] + 45 <= int(end)
     for where, here in by.items():
         for name, look, asked in (("forth", forth, [c for c in here if c["forth"]]), ("back", back, [c for c in here if c["back"]])):
             if asked and (x := count(asked, look))[0]: found[name].append(x); group[name].append(encounter[datetime.date(int(where[1][:4]), int(where[1][4:6]), int(where[1][6:8]))])

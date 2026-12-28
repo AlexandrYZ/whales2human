@@ -6,7 +6,7 @@ import collections, concurrent.futures, csv, pathlib, sys
 if __name__ == "__main__" and ("--help" in sys.argv or len(sys.argv) != 3): print(__doc__); raise SystemExit
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
-from steady import APART, SILENT, SPAN, beside, cosd, steady
+from steady import APART, SILENT, beside, cosd, steady, taken
 
 
 def rows(t):
@@ -24,9 +24,7 @@ def tags(path):
             if (tag := tag.strip('"')) in place: clicks[tag].append(float(t))
     print("place, tags, hunts that begin out of silence, such rows, of these just before a hunt, just after one"); all_ = collections.defaultdict(lambda: np.zeros(5, int))
     for tag, t in clicks.items():
-        t = np.sort(t); a, b = rows(t); keep = np.ones(len(t), bool)
-        for i, j in zip(a, b): keep[i:j + 1] = False
-        flag = steady(t[keep], np.tile(up, (keep.sum(), 1)), up, t[-1] + SILENT + 1); s = np.flatnonzero(flag[0]); hunts = 1 + (np.diff(s) > SILENT).sum() if len(s) else 0; x = beside(flag, t[a], t[b] - t[a]) if len(a) else np.zeros((0, 5), bool)
+        t = np.sort(t); a, b = rows(t); v = np.tile(up, (len(t), 1)); flag = steady(t, v, up, t[-1] + SILENT + 1, *taken(t, v, [(t[i], t[j], up) for i, j in zip(a, b)])); s = np.flatnonzero(flag[0]); hunts = 1 + (np.diff(s) > SILENT).sum() if len(s) else 0; x = beside(flag, t[a], t[b] - t[a]) if len(a) else np.zeros((0, 5), bool)
         all_[place[tag]] += [1, hunts, len(a), x[:, 2].sum(), x[:, 4].sum()]
     for p, v in sorted(all_.items()): print(f"  {p:18s}", *v)
     print("  all               ", *sum(all_.values()), flush=True)
