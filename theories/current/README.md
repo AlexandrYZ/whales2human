@@ -19,7 +19,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
-[T-4191 · Closing-to-middle interval ratio ln(ICI3 / ICI2) in Mediterranean 4-click codas (S782M)](s782m-4click-gap3-vs-gap2-ratio.md) · @kviz781 · [#4191](https://github.com/DenisSergeevitch/whales2human/pull/4191). Exploratory Mediterranean pattern across `year`, `BAL`, and `HEL` (`P1 = 0.9117`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Quantify `ln(ICI3 / ICI2)` stability across independent multi-year Mediterranean encounters.
+[T-4191 · Closing-to-middle interval ratio ln(ICI3 / ICI2) in Mediterranean 4-click codas (S782M)](s782m-4click-gap3-vs-gap2-ratio.md) · @kviz781 · [#4191](https://github.com/DenisSergeevitch/whales2human/pull/4191). Exploratory Mediterranean pattern across `year`, `BAL`, and `HEL` (`P1 = 0.9115`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Quantify `ln(ICI3 / ICI2)` stability across independent multi-year Mediterranean encounters.
 
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
