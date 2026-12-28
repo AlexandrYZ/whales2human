@@ -1,4 +1,4 @@
-# Does selecting similar bearings make two tracks drift alike?
+# T-4368 · Does selecting similar bearings make two tracks drift alike?
 
 **Independent reversals of the observed paths produce very little of the
 angular contrast off western Canada. Evidence for a local advantage is less
@@ -6,11 +6,13 @@ clear when the same animal must have both a near and a far neighbour at once.**
 Outside Barkley Canyon that comparison rests on four runs of dates. Dropping
 19–20 April changes its sign.
 
-@ormeilu · 28 December 2026 · exploratory audit of
+@ormeilu · [#4368](https://github.com/DenisSergeevitch/whales2human/pull/4368) · 28 December 2026 · exploratory audit of
 [@abarsegov's T-4259](https://github.com/DenisSergeevitch/whales2human/pull/4259).
 All observations are reused. [Plan](../experiments/pacific-neighbours/plan.md)
 at `722ff1646d` before scoring, after seeing the parent results and counting
-available times. [Calculation and run totals](../experiments/pacific-neighbours/result.txt)
+available times. The draft followed the calculations. Codex wrote the plan,
+scored the tracks and checked them with a separate implementation.
+[Calculation and run totals](../experiments/pacific-neighbours/result.txt)
 and [second implementation](../experiments/pacific-neighbours/check.txt).
 
 ## Which neighbour?
