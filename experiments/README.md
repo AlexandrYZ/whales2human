@@ -15,6 +15,8 @@ cmp "$D/analysis.json" "$D/recount.json"
 
 Expect identical output, 834 matched transitions and an extra 5.962° shift split between 2.965° at the opening and 2.998° from opening to mean. Which part dominates is inconclusive.
 
+[T-4439 · FRAM echo routes](fram-path/README.md) · @alitsvin · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · Different locations reproduce both delays in 10 of 15 Wave 2 windows.
+
 [T-3914 · Did a clan match restart calling in Chile?](../theories/failed/playback-restarts.md) · [Plan](playback-restarts/plan.md) · [Replay](playback-restarts/README.md). Includes private transcription format, scan verification, a second SQL implementation and exact overlap checks.
 
 [T-3903 · Could one know the pitch from the sensor prefix?](../theories/current/prior-orientation.md) · [Plan](prior-orientation/plan.md) · [Replay](prior-orientation/README.md). Includes a prior-only estimator, paired suffix perturbations, independent dive refits and a geometric sign test.
@@ -152,6 +154,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation/README.md) · [Plan](ship-separation/plan.md) · [Output](ship-separation/result.txt). Two sight lines admit identical delays. At three horizontal directions spaced 60° apart the tightest ideal error ceiling across six pairs is 1.705 ms.
 
+
+[T-3578 · Earlier years and first archive records](first-archive/README.md) · [Plan](first-archive/plan.md) · Scaling by type spread raised mean false acceptance from 9.17% to 20.44% on 90 first records. Familiar coverage rose from 56.53% to 72.00%.
 
 [T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal/README.md) · [Plan](type-refusal/plan.md) · [Output](type-refusal/result.txt). At 80% known coverage, mean false assignment per withheld label and evaluation block was 8.64%, 43.69% and 34.65% for nearest examples in Dominica, the Pacific and the Balearics. Nearest means gave 8.93%, 47.37% and 50.10%. A ten-point gain was impossible in Dominica.
 
@@ -1143,7 +1147,7 @@ Forecast arrays follow the plan's cycle order. Summaries include all
 eight sensitivity runs, date and tag gains and examples.
 
 
-[T-4439 · FRAM echo routes](fram-path/README.md) · @alitsvin · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · Different locations reproduce both delays in 10 of 15 Wave 2 windows.
+[T-4050 · Gap following a spectral switch](letter-gap/README.md) · [Plan](letter-gap/plan.md) · Adding a spectral switch reduced quadratic error by 1.64%, below 2%. Repeating the previous gap won on 22 of 23 Galápagos dates.
 
 **T-3878 · A fifth Bahamas hydrophone** · @eugeneasib · [#3878](https://github.com/DenisSergeevitch/whales2human/pull/3878) · One of 177 queries gave a unique pair. E supplied 19 queries against a minimum of 20. With equal receiver weights the fitted site scored 0.3774% against 1.4300% at the best shift. Controlled removal gave 50.2005% unique substitutes against 0.4732% across shifts. [Report and replay](bahamas-pairs/README.md) · [Plan](bahamas-pairs/plan.md) · [Output](bahamas-pairs/result.txt). Review update. Withhold judgment. E supplied 19/20 required queries. One observed pair in 177, with 69 unique P recoveries on exact insertion. G has zero residual degrees of freedom. Shared predicted arrivals largely explain substitution. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3878#issuecomment-8122846281) and [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3878#pullrequestreview-6522016995). Related records [T-1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) [T-3552](https://github.com/DenisSergeevitch/whales2human/pull/3552) [T-3786](https://github.com/DenisSergeevitch/whales2human/pull/3786) [T-3669](https://github.com/DenisSergeevitch/whales2human/pull/3669).
 
@@ -5389,6 +5393,7 @@ python3 -I experiments/floor-dip/check.py "$S04"
 Across 30 returns on five later dates the update reduced absolute error by 9.34% versus two-opening history but increased it by 0.15% versus emphasizing the latest opening. The rule required a 5% reduction against both. See the report for inputs and expected counts.
 
 ```sh
+# Python 3.11 or newer, with xlrd
 python3 -I experiments/later-returns/run.py "$D"
 python3 -I experiments/later-returns/check.py "$D"
 ```
@@ -7608,6 +7613,37 @@ python3 -I -B -S "$T/experiments/test_closing_readers.py" ClosingReaders.test_ba
 ```
 
 That last command **should fail five subtests**. Four old programs raise `AttributeError` on `closing.HASHES` and `birth_layers` raises `ImportError` on the same name.
+
+### Commands that stopped when the shared list grew
+
+[#4047](https://github.com/DenisSergeevitch/whales2human/pull/4047) · @lebedevilya with an AI agent · 27 December 2026 · [Test](test_manifest_rows.py)
+
+**15 published commands run past their input check again.** Seven programs compared the checksum of the whole file [inputs.sha256](inputs.sha256) with a fixed value. Each time another study added rows for its own data, that value went out of date and the programs refused to run. Now each program checks only the rows it uses.
+
+| Published commands | Owner and study | Rows checked now |
+| --- | --- | --- |
+| `test.py`, `run.py`, `check.py` and `diagnose.py` in [hidden-opening-pairs](#finding-two-hidden-first-clicks) | @Serouce, [#2640](https://github.com/DenisSergeevitch/whales2human/pull/2640) | 27 S04 worksheets |
+| The four [external clock](#external-clock-and-click-allocation) commands with `$D` | @ZabelinK, [#1610](https://github.com/DenisSergeevitch/whales2human/pull/1610) | S01, S19A and 27 S04 worksheets |
+| [two_bin.py and two_bin_evidence.py](#an-early-click-during-an-ongoing-call) | @ZabelinK, [#1569](https://github.com/DenisSergeevitch/whales2human/pull/1569) | S01, S19A and 27 S04 worksheets |
+| [pulse_swap.py and pulse_swap_field.py](#which-middle-click-belongs-to-which-opening) | @ZabelinK, [#1531](https://github.com/DenisSergeevitch/whales2human/pull/1531) | 27 S04 worksheets |
+| `run.py` and `check.py` in [later-returns](#t-1898--does-the-uneven-opening-forecast-survive-six-later-dates) | @weals-theater, [#1898](https://github.com/DenisSergeevitch/whales2human/pull/1898) | 27 S04 worksheets |
+| The full `replay.py` of [descent-coordination](descent-coordination/README.md#full-replay). `other_audio`, `channels` and `transfer` failed, 3 of its 69 outputs | @yes-i-like-pina-coladas, [#3322](https://github.com/DenisSergeevitch/whales2human/pull/3322) | 27 S04 worksheets |
+
+The rows came with [#128](https://github.com/DenisSergeevitch/whales2human/pull/128), [#1950](https://github.com/DenisSergeevitch/whales2human/pull/1950), [#3273](https://github.com/DenisSergeevitch/whales2human/pull/3273) and [#3474](https://github.com/DenisSergeevitch/whales2human/pull/3474). Adding them was right. No row that the programs used was changed or removed. The programs share the row check `manifest` that @ZabelinK had already written in [burst_input.py](burst_input.py). Use it, or the same idea in [crest-limit.py](crest-limit.py), when a new program reads the shared list. Seven programs that check the version of a repaired file got its new checksum. The old whole-file value stays in the frozen plans.
+
+From the repository root, Python 3.11 or newer. The first command needs no data and no packages, the second needs NumPy. The loop needs a clone with history.
+
+```sh
+python3 -I -B experiments/test_manifest_rows.py
+python3 -I -B experiments/hidden-opening-pairs/test.py
+for c in 04fccc0f81 3892684dae 66fb4328eb; do
+    git show "${c}:experiments/inputs.sha256" | grep -vxFf experiments/inputs.sha256
+done
+```
+
+Expect three passing tests, then eight, then no line from the loop: every row of the three older lists is still in today's list. The first test adds two unrelated rows. Each program gets past the check, and all but the pulse-swap reader go on to their first missing data file. It then changes, removes or repeats a row in use, and each program must stop with the matching message.
+
+**Not replayed:** no field score was computed again. The S04, S06 and S62R recordings were not at hand. The two later-returns programs were run on the real S01 and S19A tables with a stand-in for the worksheet reader, up to the first missing S04 worksheet. No rule, score or verdict changes.
 
 ## T-1891 · Does an outside opening forecast movement along a single axis?
 
@@ -66084,3 +66120,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 [T-4024 plan](gap-halves/plan.md) · [Replay](gap-halves/README.md) · [Report](../theories/failed/gap-halves.md). Separate order and position in #4015.
 
+
+## Rise in individual seconds
+
+[T-4046 plan](rise-steps/plan.md) · [Replay](rise-steps/README.md) · [Report](../theories/failed/rise-steps.md). Score one-second rises in #3937.
