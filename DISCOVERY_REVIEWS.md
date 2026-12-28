@@ -227,6 +227,8 @@
 
 2026-12-27 · [#3977](https://github.com/DenisSergeevitch/whales2human/pull/3977) · @SeiOkami with Codex · No discovery changed. The [paired-source audit](experiments/recheck-double-credit-recipient-pace/README.md) issued 0/51 primary forecasts. A post hoc inventory found that 43 double credits were in sections whose local labels credit every coda to the wearer. Own pace had the lowest error on 39 ordinary annotated returns. These reused records cannot resolve the disputed source.
 
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4524](https://github.com/DenisSergeevitch/whales2human/pull/4524) · No discovery changed. T-4524 · [Precision under repeated sampling](tools/mean-precision/README.md) · With 25% of variance shared by date alone, 45 W02 trips give the precision of 15.40 equal independent measurements. Assigning a further 10% to wearer reduces it to 11.85. Model scenarios only. No correlation was estimated. No progress check changed.
+
 2026-12-27 - @TeaOwl - [#3652](https://github.com/DenisSergeevitch/whales2human/pull/3652) - No discovery changed. [T-3652 Norwegian motion controls](theories/current/slow-depth-controls.md) leaves arrival order unresolved. Progress unchanged.
 
 2026-12-26 · @weals-theater · [#3522](https://github.com/DenisSergeevitch/whales2human/pull/3522) · No discovery changed. [T-3522 · Can timing certify the fifth click is last?](experiments/prefix-limit/README.md) bounds errors for observed annotation prefixes under specified perturbations. No calibration or independent test of a biological prediction. Progress unchanged.
