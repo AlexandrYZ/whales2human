@@ -68,12 +68,16 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
 
+[T-4097 · Which voices should we verify?](role-audit.md) · @astandrik · [#4097](https://github.com/DenisSergeevitch/whales2human/pull/4097). [T-3814](../failed/return-horizon.md) already flagged a clip with zero forecasts. [Which pairs of changes matter](role-audit.md#which-role-changes-count) depends on the timing assumptions.
+
 [T-4041 · Disputed duplicate rows](ambiguous-links.md) · [#4041](https://github.com/DenisSergeevitch/whales2human/pull/4041). All choices of the listed rows leave a positive opening-to-closing gain in S01 and S19A. Test alternative name assignments and segment boundaries with localized callers.
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
 [T-4092 · When reports arrive late](batch-switching.md) · @weals-theater · [#4092](https://github.com/DenisSergeevitch/whales2human/pull/4092). Two complete group sizes separate switching tendencies despite lost order under a two-state model. Check boundary exchanges on a chronological reference stream.
 
 [T-3747 · How little recorder drift could change a two-track forecast?](flank-yaw.md) On 85 measured directions a common error just over 0.4° per minute chosen separately for each file could let pace beat motion by 0.010. No ship reference coincided. Measure array orientation during the forecast.
+
+[T-4099 · Three sources and one unseen route](role-cycle.md) · @weals-theater · [#4099](https://github.com/DenisSergeevitch/whales2human/pull/4099). Which apparent cycles survive unequal detection, mistaken labels and missing events? Compare shared inputs with different response delays.
 
 [T-3725 · When one recorder misses a direction](ble-angle-loss.md) Both trains continued with matching times in 9/24 active cases. Seek the missing ≤13° versus ≥21° geometry on synchronized arrays.
 
@@ -379,6 +383,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3018 · Early and late coda tilt](disjoint-coda-tilt.md) needs independently marked prefixes and continuous follow-up. The Pacific positive prediction failed, and the Mediterranean and Dominica matched comparisons remain open.
 
 [T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. At the planned magnitude or smaller, [choosing the sign and size by date](../failed/paired-effort-bound.md) cannot reach 1% saving. The S2648R mtab_all stroke column is constant. Use independent stroke measures.
+
+[T-4096 · Which end has the longest gap?](edge-recount.md) · @weals-theater · [#4096](https://github.com/DenisSergeevitch/whales2human/pull/4096). Last leads in the Pacific and Mediterranean, first in Dominica. Compare fixed lengths with independently checked boundaries.
 
 [T-3459 · A local water profile cuts later elevation error by 0.344°, below the 0.5° target](ble-profile.md). Test a simultaneous profile against independently timed emissions.
 
