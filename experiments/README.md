@@ -153,6 +153,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3541 · Two sight lines cannot guarantee a baseline choice with a free clock](ship-separation/README.md) · [Plan](ship-separation/plan.md) · [Output](ship-separation/result.txt). Two sight lines admit identical delays. At three horizontal directions spaced 60° apart the tightest ideal error ceiling across six pairs is 1.705 ms.
 
 
+[T-3578 · Earlier years and first archive records](first-archive/README.md) · [Plan](first-archive/plan.md) · Scaling by type spread raised mean false acceptance from 9.17% to 20.44% on 90 first records. Familiar coverage rose from 56.53% to 72.00%.
+
 [T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal/README.md) · [Plan](type-refusal/plan.md) · [Output](type-refusal/result.txt). At 80% known coverage, mean false assignment per withheld label and evaluation block was 8.64%, 43.69% and 34.65% for nearest examples in Dominica, the Pacific and the Balearics. Nearest means gave 8.93%, 47.37% and 50.10%. A ten-point gain was impossible in Dominica.
 
 
@@ -2076,6 +2078,22 @@ python3 -I experiments/cross-ocean-coda-opening-vs-closing-var/check.py --data-d
 ```
 
 Expect `P1`: `S02 -0.2160` (`p=0.0002`, 118 d), `S782M -0.1532` (`p=0.2129`, 10 d), `S01 -0.1614` (`p=0.0004`, 75 d), `S19A -0.0315` (`p=0.8633`, 13 d); `G3_even` flat (`S02 +0.0339`, `S01 -0.0424`); `G3_uneven` negative (`S02 -0.4058`, `S01 -0.2612`, `p=0.0001`); `VERDICT: PARTIAL_OR_MIXED`; and `check.py PASSED (max abs diff = 5.551e-17 < 1e-9)`.
+
+<a id="one-whale-gaps"></a>
+
+## T-4043 · Is the steadier last gap there inside single whales?
+
+[Page](../theories/current/one-whale-gaps.md) · [Plan](one-whale-gaps/plan.md) · [Check on made-up codas](one-whale-gaps/power.txt) · [Output](one-whale-gaps/result.txt) · [Second program](one-whale-gaps/check.txt)
+
+Follow-up to [T-2953](#opening-vs-closing-gap-relative-variability-across-four-coda-archives-s02-s782m-s01-s19a). Python 3.11+. The first program needs NumPy, the second only the standard library. Both stop unless `DominicaCodas.csv` ([S01](../SOURCES.md#s01-dominica-dialogues)) has the pinned SHA-256. Run from the repository root with the table in `$D`.
+
+```sh
+python3 -I -B experiments/one-whale-gaps/score.py "$D/DominicaCodas.csv" --power | diff experiments/one-whale-gaps/power.txt -
+python3 -I -B experiments/one-whale-gaps/score.py "$D/DominicaCodas.csv" --score | diff experiments/one-whale-gaps/result.txt -
+python3 -I -B experiments/one-whale-gaps/check.py "$D/DominicaCodas.csv" | diff experiments/one-whale-gaps/check.txt -
+```
+
+Expect no differences. The first line takes one or two minutes, the others under half a minute. The main score has two intervals by dates, one from the function of T-2953 with 2,000 draws and the planned one with 10,000. The first program repeats the published -0.3048, then gives -0.1713 for one whale per cell and `UNDECIDED`, -0.2233 with a fixed gap cut in place of the label, and in a block added after scoring -0.1322 with that cut and without `5R1`. The second starts fifteen lines with `same` and draws its own intervals. Fixed seeds, no manual step.
 
 ## T-3434 · A timing check from continuous BLE sound
 
@@ -5371,6 +5389,7 @@ python3 -I experiments/floor-dip/check.py "$S04"
 Across 30 returns on five later dates the update reduced absolute error by 9.34% versus two-opening history but increased it by 0.15% versus emphasizing the latest opening. The rule required a 5% reduction against both. See the report for inputs and expected counts.
 
 ```sh
+# Python 3.11 or newer, with xlrd
 python3 -I experiments/later-returns/run.py "$D"
 python3 -I experiments/later-returns/check.py "$D"
 ```
@@ -7590,6 +7609,37 @@ python3 -I -B -S "$T/experiments/test_closing_readers.py" ClosingReaders.test_ba
 ```
 
 That last command **should fail five subtests**. Four old programs raise `AttributeError` on `closing.HASHES` and `birth_layers` raises `ImportError` on the same name.
+
+### Commands that stopped when the shared list grew
+
+[#4047](https://github.com/DenisSergeevitch/whales2human/pull/4047) · @lebedevilya with an AI agent · 27 December 2026 · [Test](test_manifest_rows.py)
+
+**15 published commands run past their input check again.** Seven programs compared the checksum of the whole file [inputs.sha256](inputs.sha256) with a fixed value. Each time another study added rows for its own data, that value went out of date and the programs refused to run. Now each program checks only the rows it uses.
+
+| Published commands | Owner and study | Rows checked now |
+| --- | --- | --- |
+| `test.py`, `run.py`, `check.py` and `diagnose.py` in [hidden-opening-pairs](#finding-two-hidden-first-clicks) | @Serouce, [#2640](https://github.com/DenisSergeevitch/whales2human/pull/2640) | 27 S04 worksheets |
+| The four [external clock](#external-clock-and-click-allocation) commands with `$D` | @ZabelinK, [#1610](https://github.com/DenisSergeevitch/whales2human/pull/1610) | S01, S19A and 27 S04 worksheets |
+| [two_bin.py and two_bin_evidence.py](#an-early-click-during-an-ongoing-call) | @ZabelinK, [#1569](https://github.com/DenisSergeevitch/whales2human/pull/1569) | S01, S19A and 27 S04 worksheets |
+| [pulse_swap.py and pulse_swap_field.py](#which-middle-click-belongs-to-which-opening) | @ZabelinK, [#1531](https://github.com/DenisSergeevitch/whales2human/pull/1531) | 27 S04 worksheets |
+| `run.py` and `check.py` in [later-returns](#t-1898--does-the-uneven-opening-forecast-survive-six-later-dates) | @weals-theater, [#1898](https://github.com/DenisSergeevitch/whales2human/pull/1898) | 27 S04 worksheets |
+| The full `replay.py` of [descent-coordination](descent-coordination/README.md#full-replay). `other_audio`, `channels` and `transfer` failed, 3 of its 69 outputs | @yes-i-like-pina-coladas, [#3322](https://github.com/DenisSergeevitch/whales2human/pull/3322) | 27 S04 worksheets |
+
+The rows came with [#128](https://github.com/DenisSergeevitch/whales2human/pull/128), [#1950](https://github.com/DenisSergeevitch/whales2human/pull/1950), [#3273](https://github.com/DenisSergeevitch/whales2human/pull/3273) and [#3474](https://github.com/DenisSergeevitch/whales2human/pull/3474). Adding them was right. No row that the programs used was changed or removed. The programs share the row check `manifest` that @ZabelinK had already written in [burst_input.py](burst_input.py). Use it, or the same idea in [crest-limit.py](crest-limit.py), when a new program reads the shared list. Seven programs that check the version of a repaired file got its new checksum. The old whole-file value stays in the frozen plans.
+
+From the repository root, Python 3.11 or newer. The first command needs no data and no packages, the second needs NumPy. The loop needs a clone with history.
+
+```sh
+python3 -I -B experiments/test_manifest_rows.py
+python3 -I -B experiments/hidden-opening-pairs/test.py
+for c in 04fccc0f81 3892684dae 66fb4328eb; do
+    git show "${c}:experiments/inputs.sha256" | grep -vxFf experiments/inputs.sha256
+done
+```
+
+Expect three passing tests, then eight, then no line from the loop: every row of the three older lists is still in today's list. The first test adds two unrelated rows. Each program gets past the check, and all but the pulse-swap reader go on to their first missing data file. It then changes, removes or repeats a row in use, and each program must stop with the matching message.
+
+**Not replayed:** no field score was computed again. The S04, S06 and S62R recordings were not at hand. The two later-returns programs were run on the real S01 and S19A tables with a stand-in for the worksheet reader, up to the first missing S04 worksheet. No rule, score or verdict changes.
 
 ## T-1891 · Does an outside opening forecast movement along a single axis?
 
@@ -66067,3 +66117,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 [T-4024 plan](gap-halves/plan.md) · [Replay](gap-halves/README.md) · [Report](../theories/failed/gap-halves.md). Separate order and position in #4015.
 
+
+## Rise in individual seconds
+
+[T-4046 plan](rise-steps/plan.md) · [Replay](rise-steps/README.md) · [Report](../theories/failed/rise-steps.md). Score one-second rises in #3937.
