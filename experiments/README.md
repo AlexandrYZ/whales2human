@@ -28791,6 +28791,10 @@ all eight directions.
 
 ## Buzz copy scale
 
+[Did the marked buzz finish?](buzz-finish/README.md) · [Plan](buzz-finish/plan.md).
+On seven reused groups, 44 of 973 double positives had an unfinished A
+buzz at forecast time. Eight still had one at the first B start.
+
 [Elapsed onset lag coverage audit](buzz-lag-coverage/README.md) on exact tagged buzz starts from the 2017 pairs, with the 2005 trio as a sensitivity.
 
 [T-339](../theories/failed/buzz-copy.md) · [Plan and decision log](buzz-copy-plan.md)
