@@ -128,7 +128,11 @@ def main(path, folder, table):
         score(a, beam(wide, floor), f"  a beam from a source {wide} m wide, {floor} dB to all sides")
     for tilt in (-10, 10):
         score(a, beam(), f"  the beam {abs(tilt)} degrees {'below' if tilt < 0 else 'above'} the axis of the body", np.radians(tilt))
-    score(norway(table), beam(), "  males off Norway, train by train")
+    males = norway(table)
+    score(males, beam(), "  males off Norway, train by train")
+    print("after the count: the width that Zimmer and others 2005 fitted, 1.1 m")
+    score(a, beam(1.1), "  Dominica")
+    score(males, beam(1.1), "  males off Norway, train by train")
 
 
 def made():

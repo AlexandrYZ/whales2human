@@ -26,4 +26,4 @@
 
 **Cannot tell: +0.3 dB (-0.3 to +0.9),** 804 tracks of 23 tags. The other widths and floors of the beam give 0.2 to 0.4. It hangs on where the beam goes: 10 degrees above the axis of the body it is +1.2 (0.6 to 1.7), 10 degrees below -0.8 (-1.4 to -0.2). The males off Norway: +1.0 (-0.1 to +2.6).
 
-The 13 kHz for the directivity are our assumption. The summary of Zimmer and others gives 26.7 dB and no frequency, and we could not open the paper itself.
+**The width in this plan was our own reckoning, not theirs.** We could open only the summary of [Zimmer and others 2005](https://www.marinebioacoustics.com/files/2005/Zimmer_et_al_2005c.pdf#page=9) then. In the paper the piston has a radius of 0.55 m, so it is 1.1 m wide, at 13 kHz. And the main axis is "aligned forward near an azimuth of 0° and an elevation of 0° with respect to the whale's body". With that width and no tilt, counted after we had seen the answer: **+0.35 dB (0.0 to 0.7) off Dominica,** which would be "less than half", and +0.5 (-0.2 to +1.5) for the males off Norway.
