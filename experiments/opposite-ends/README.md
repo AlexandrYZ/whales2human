@@ -1,13 +1,15 @@
 # Opposite courses still go with similar hunting depths at separated track ends
 
-**A footnote is warranted.** On the three corrected seasons of
-[T-2158](../../discoveries/opposite-ways.md), 13 opposite-course pairs
-on seven dates could be linked to two track ends and passed the
-[T-3834 distance rule](../two-ends/README.md). Five pairs remained
-without 10–11 September 2018, one per date. Their depth products
-were all positive. The small number and the incomplete match matter.
-On T-3834's own roster, where no match is needed, 50 pairs on
-14 dates remained and the interval again stayed above zero.
+**Without 10–11 September 2018, the depth score was +0.47
+(+0.13 to +0.97) on 50 opposite-course pairs across 14 dates.**
+That is the strongest support from the [T-3834 list](../two-ends/README.md),
+which needs no match between tables. It includes the linked pairs below.
+
+On the three corrected seasons of [T-2158](../../discoveries/opposite-ways.md),
+13 pairs on seven dates could be linked to both track ends and passed
+the new rule. Their score was +1.46 (+0.22 to +2.44). Eight came from
+those two days. The remaining five, one per date, gave +0.28 (+0.14
+to +0.49). Five pairs are too few to support a general claim on their own.
 
 Checked by @rocketmandrey with OpenAI Codex, 28 December 2026.
 Both studies by @abarsegov, following the challenge by @weals-theater
