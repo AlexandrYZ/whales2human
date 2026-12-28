@@ -27,6 +27,7 @@ def outcome(caller_depth, listener_depth, listener, end):
 
 def proxy_audit(data, train):
     day, side, starts, x, h, signs, y = train
+    available = np.zeros(len(day), bool)
     proxy = np.full(len(day), np.nan)
     f = h.copy()
     for i, (name, letters) in enumerate(base.DAYS.items()):
@@ -37,6 +38,9 @@ def proxy_audit(data, train):
         for r in np.flatnonzero(day == i):
             b = streams[side[r]]
             end = (starts[r] + 30) * S
+            available[r] = all(
+                np.isfinite(history(stream, starts[r] * S)[1]).all() for stream in streams
+            )
             proxy[r] = outcome(last(streams[1 - side[r]], end), last(b, end), b, end + BIN)
     for group in np.unique(base.GROUP):
         fit = base.GROUP[day] != group
@@ -51,6 +55,15 @@ def proxy_audit(data, train):
     )
     for q in (keep, ~keep):
         print("mean absolute pressure movement", int(q.sum()), abs(y[q]).mean() if q.any() else "-")
+    cost = (f + 0.5 * signs - y) ** 2 - (f - y) ** 2
+    for label, q in (
+        ("before issue", ~available),
+        ("issued", available),
+        ("no follow-up", available & ~keep),
+        ("covered", available & keep),
+    ):
+        if q.any():
+            print(label, q.sum(), "cost, cross", cost[q].mean(), (signs[q] * (y[q] - f[q])).mean())
     for truth in (y, proxy):
         errors = (np.column_stack((f, f + 0.5 * signs)) - truth[:, None]) ** 2
         daily = []
@@ -99,6 +112,7 @@ def issue(pair, t, strict):
         return "shared"
     if not np.isfinite([a, b]).all():
         return "boundary"
+    # features reads only the even indices of the original five-second grid.
     caller, listener = [base.features(u, np.repeat(z, 2), t) for u, z in past]
     sign = int(np.sign(caller[1, -1]))
     caller[1, -1] = abs(caller[1, -1])
@@ -111,6 +125,7 @@ def issue(pair, t, strict):
 def collect(data, name, model, shift=0, strict=False):
     offset = base.PAIRS[name]["ab"] * (S // 100) + shift * S
     rows = {}
+    trace = []
     for a, b, off in (("a", "b", offset), ("b", "a", -offset)):
         first, second = data[name + a], data[name + b]
         pair = first, (second[0] + off, *second[1:])
@@ -134,9 +149,22 @@ def collect(data, name, model, shift=0, strict=False):
             f = model(x)
             y = outcome(last(first, stop), last(pair[1], stop), pair[1], stop + BIN)
             counts[("score" if np.isfinite(y) else "lost") + str(sign)] += 1
+            if not shift and not strict:
+                b0, b10 = history(pair[1], t)[1][:2]
+                a10 = last(first, t + BIN)
+                trace.append((a == "a", sign, abs(a10 - b0) - abs(a10 - b10), *x[2:5], y))
             if np.isfinite(y):
                 rows[a, t // S] = x[1], f, sign, y, x[4]
         print(name, a, shift, strict, counts.total(), dict(counts))
+    if trace:
+        values = np.array(trace)
+        side, sign = values[:, :2].T
+        for direction, q in (("both", side >= 0), ("a", side == 1), ("b", side == 0)):
+            for stage, mask in (("issued", q), ("scored", q & np.isfinite(values[:, -1]))):
+                means = [
+                    values[mask & (sign == s), 2 : 6 + (stage == "scored")].mean(0) for s in (1, -1)
+                ]
+                print(direction, stage, "contrast A10 then fixed A30", means[0] - means[1])
     return rows
 
 
