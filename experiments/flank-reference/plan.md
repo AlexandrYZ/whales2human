@@ -124,3 +124,18 @@ recount bounds and witnesses. Python 3.11+ from root, no downloads.
 
     python3 -I experiments/flank-reference/audit.py
     python3 -I experiments/flank-reference/check.py
+
+## 28 December, after the first run
+
+The zero assumption mattered (8 files, +.006562 at .5 elsewhere against
++.013023 unrestricted). Nine of 20 steady ship pairs gave a large residual.
+Zero is stronger than anything a steady mark promises. In a separate
+sensitivity calculation give those eight files a common **cap**, keeping
+their rates independent. Increase the cap from 0 to .5 by .1, all others
+at .5. Report first attainable crossing and files gaining freedom there.
+Repeat keeping only references whose ID never appears as A or B in any
+scored row of their file. Try a negative control for coverage placement:
+among all sets of eight of 33 files, what fraction block the crossing
+when fixed to zero? Weight subsets equally, combine zero-improvement files
+by binomial counts. This describes leverage only. It assumes no exchangeability
+of ships or whales. No further tuning.
