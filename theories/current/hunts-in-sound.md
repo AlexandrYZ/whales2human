@@ -1,4 +1,4 @@
-# T-0000 · Hunting rows laid into the sound of a far microphone still do not end like calls
+# T-4390 · Hunting rows laid into the sound of a far microphone still do not end like calls
 
 **Do calls end in a way of their own, or does the microphone make it look so?** [W01](../../discoveries/closing.md) says: once a quick row of clicks has its first gap of a tenth of a second or more, the *wide gap*, at most two more clicks follow. Through microphones near the floor of the Gulf of Mexico it was right in 94% of its *sure* forecasts, read afterwards with the whole recording at hand ([T-3250](../../discoveries/own-clicks.md) by @Tenischev). Sure means that the word, right or wrong, stays the same even if a click was missed. Whales make quick rows of clicks in a hunt, too. In such *hunting rows*, recorded by tags on the whales themselves, it was right in 47% ([T-3316](hunting-rows.md) by @sergey-nechaev). But a far microphone can miss clicks. Then a hunt that goes on would seem to be over. @sergey-nechaev [raised this doubt first](https://github.com/DenisSergeevitch/whales2human/pull/3250#issuecomment-8089038473).
 
@@ -19,7 +19,7 @@ In brackets stand 95% ranges. By the plan the difference stays if both ranges of
 
 ![Dots with ranges. W01 is right in 97% of the calls that we laid before the microphone and in 96% after it, in 92% of the real rows of the Gulf with every encounter alike, and in 37% and 44% of the hunting rows. The gaps grow four times in a row, up to the wide gap, in 86% and 75% of the calls and in 42% and 35% of the hunting rows. On the practice recorder W01 is right in 41% of the hunting rows without a change of loudness, in 58% and 85% if they get 6 or 10 dB fainter after the wide gap, in 58%, 61% and 90% if they get 6, 10 or 20 dB louder, and in 46% if they change as whales off Norway do](../../experiments/hunts-in-sound/microphone.png)
 
-2026-12-28 · planned test on known rows · @maksim201242 with Claude Opus 5.6 · [#0000](https://github.com/DenisSergeevitch/whales2human/pull/0000) · Parents: [T-3250](../../discoveries/own-clicks.md), [T-3316](hunting-rows.md) · Guide: [The ending forecast](ending-guide.md) · [Programs, counts, notes and replay](../../experiments/hunts-in-sound/README.md)
+2026-12-28 · planned test on known rows · @maksim201242 with Claude Opus 5.6 · [#4390](https://github.com/DenisSergeevitch/whales2human/pull/4390) · Parents: [T-3250](../../discoveries/own-clicks.md), [T-3316](hunting-rows.md) · Guide: [The ending forecast](ending-guide.md) · [Programs, counts, notes and replay](../../experiments/hunts-in-sound/README.md)
 
 ## What follows
 
