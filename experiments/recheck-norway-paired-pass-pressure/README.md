@@ -22,6 +22,18 @@ A zero innovation forecast scored 17.089825 m. History and schedule scored 17.21
 
 The 293 nominal slots include 22 cues outside the shared pass, 18 absent pressure target endpoints, 18 missing history rows, and 11 without the required measured levels. One 186 pass produced no usable decision. The 199, 255 and 259 encounter groups had zero passes under the inherited matching rule. The same-whale tag pairs 248a/b and 250a/b were excluded from the pair analysis. [#401](https://github.com/DenisSergeevitch/whales2human/pull/401) supports proximate tracking for 241. The other scored pairs have model or exposure evidence of separation and the archive cannot establish direct paths or hearing even on 241.
 
+## Post hoc fixed-design sensitivity
+
+[Crimeacs's simulation](https://github.com/DenisSergeevitch/whales2human/pull/3980#issuecomment-8123310733) found little chance of crossing the 1 m gate at modest imposed shifts. Its independent simulated rows cannot establish population power. [Abarsegov's follow-up](https://github.com/DenisSergeevitch/whales2human/pull/3980#issuecomment-8124149105) checked shifts on the actual design. We reproduced the mean-gain sensitivity by adding a constant to the observed target magnitude at marked opportunities, retaining histories and exposures and refitting both held-encounter models.
+
+At +10, +15 and +20 m the mean gains were +0.138, +0.401 and +0.760 m. At +23.13 m the mean gain was approximately 1 m. The full registered rule has additional requirements. Leaving group 241 unchanged kept the mean below 1 m at the tested shifts through +40 m. Leaving group 182 unchanged gave +1.000 m at +29.02 m. Circularly moving the imposed shifts one scored opportunity earlier or later within each session and recipient kept 45 shifts and gave negative mean gains at the tested +15, +20 and +40 m values.
+
+These are sensitivity results for this fixed table and selected placements. They do not describe a physically consistent trajectory, estimate population power or exclude modest movements. The frozen forecast and its decision remain unchanged.
+
+Replay after generating the private cases file with the scorer below.
+
+`python -I -X utf8 experiments/recheck-norway-paired-pass-pressure/posthoc_shift.py path/to/private/cases.json`
+
 ## Timing and calibration
 
 | Comparison | Decisions | Exposure model, m | Exposure plus mark, m | Gain, m |
