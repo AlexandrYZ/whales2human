@@ -58694,7 +58694,7 @@ Expect 901 F2 opportunities across all 13 dates, including the six previously sc
 
 ## T-2001 · Stereo pulse shape
 
-[Plan](s07-pulse-shape-plan.md) · [Result](../theories/failed/stereo-pulse-shape.md) · [PR #2001](https://github.com/DenisSergeevitch/whales2human/pull/2001). Uses only already-spent S07 clips 1204–1422 except 1390 (one sw061b deployment) and S19A lines 2–219 at the checksums in `stereo-caller-label.sha256`. Keep `S07/*.wav` and the pinned retagged CSV under an external `D` in the paths the commands expect. Python 3.11+ with NumPy and SciPy.
+[Plan](s07-pulse-shape-plan.md) · [Result](../theories/failed/stereo-pulse-shape.md) · [PR #2001](https://github.com/DenisSergeevitch/whales2human/pull/2001). Uses only already-spent S07 clips 1204–1422 except 1390 (one sw061b deployment) and S19A lines 2–219 at the checksums in `stereo-caller-label.sha256`. Keep `S07/*.wav` and the pinned retagged CSV under an external `D` in the paths the commands expect. Python 3.11+ with NumPy and SciPy. [Detector chronology follow-up](recheck-s07-prefix-ghost-stereo-peak/README.md) · [Frozen plan](recheck-s07-prefix-ghost-stereo-peak/plan.md). Run the scorer and checker with pinned S07, S19A and a private case ledger. The control created 0/139 early crossings; 211/1,271 native decisions changed versus zero causal.
 
 ```sh
 python3 -I experiments/s07_pulse_shape.py "$D" --details > "$D/result.txt"
