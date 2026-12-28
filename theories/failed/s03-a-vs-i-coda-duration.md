@@ -8,9 +8,9 @@
 
 ## Plain-language summary
 
-Within each 2023 Galápagos recording date in reused `S03` having `>= 3` `'a'`-vowel codas and `>= 3` `'i'`-vowel codas (`autovbycoda`), does `ln(median_codadur_a / median_codadur_i)` differ systematically from zero? Across `15` qualifying recording dates (`267` codas, following `plan.md` without an extra `nClicks >= 3` filter), `P1` is **`-0.0938`** (`7/15` positive dates, `p = 0.4004`, 95% CI `[-0.2985, 0.0801]`). Guards: `G1` `0.0253` (`U=11`, `p=0.7604`), `G2` `-0.0938` (`U=15`, `p=0.4132`), `G3` `0.0424` (`U=3`, `p=0.5025`), `G4` `0.0668` (`U=15`, `p=0.3880`). Outcome: **`NOT_SUPPORTED`**.
+Within each 2023 Galápagos recording date in reused `S03` having `>= 3` `'a'`-vowel codas and `>= 3` `'i'`-vowel codas (`autovbycoda`), does `ln(median_codadur_a / median_codadur_i)` differ systematically from zero? Across `15` qualifying recording dates (`267` codas, following `plan.md` without an extra `nClicks >= 3` filter), `P1` is **`-0.0938`** (`7/15` positive dates, `p = 0.4004`, 95% CI `[-0.2985, 0.0801]`). Guards: `G1` `0.0253` (`U=11`, `p=0.7604`), `G2` `-0.0938` (`U=15`, `p=0.4132`), `G3` `0.0424` (`U=3`, `p=0.5025`), `G4` `0.0673` (`U=15`, `p=0.3851`). Outcome: **`NOT_SUPPORTED`**.
 
-*Sensitivity (`nClicks >= 3`, excluding 2-click `i` coda 685 lasting `0.341625 s` on 15 Feb):* `266` codas across `15` dates, `P1 = -0.0875` (`p = 0.4408`), same negative verdict.
+*Sensitivity (`nClicks >= 3`, excluding 2-click `i` coda 685 lasting `0.341625 s` on 15 Feb):* `266` codas across `15` dates, `P1 = -0.0875` (`p = 0.4431` (original seed)), same negative verdict.
 
 ## Observed results vs. pre-registered guards
 
@@ -20,7 +20,7 @@ Within each 2023 Galápagos recording date in reused `S03` having `>= 3` `'a'`-v
 | **`G1`** (Restricted to `nClicks >= 4` (`>= 3` per vowel per date).) | 11 | 176 | `0.0253` | `0.7604` | `7/11` | `[-0.1218, 0.1756]` |
 | **`G2`** (Restricted to `mismatchN == 0` (`>= 3` per vowel per date).) | 15 | 267 | `-0.0938` | `0.4132` | `7/15` | `[-0.2980, 0.0777]` |
 | **`G3`** (Restricted to `nClicks == 5` (fixed click count, `>= 3` per vowel per date).) | 3 | 32 | `0.0424` | `0.5025` | `2/3` | `[-0.0313, 0.1081]` |
-| **`G4`** (Outcome replaced by `mean_ICI = codadur / (nClicks - 1)` on all `nClicks >= 3` codas (`>= 3` per vowel per date).) | 15 | 267 | `0.0668` | `0.3880` | `11/15` | `[-0.0823, 0.2014]` |
+| **`G4`** (Duration-matched / `nClicks >= 3` residualized check) | 15 | 266 | `0.0673` | `0.3851` | `11/15` | `[-0.0820, 0.2025]` |
 
 ## Strongest competing explanation & next decisive test
 

@@ -125,6 +125,8 @@ def filter_rows(rows, spec):
             continue
         if spec == "G3" and r["nclicks"] != 5:
             continue
+        if spec == "G4" and r["nclicks"] < 3:
+            continue
         val = r["dur"] / (r["nclicks"] - 1) if spec == "G4" else r["dur"]
         out.append((r["date"], r["vowel"], val))
     return out
