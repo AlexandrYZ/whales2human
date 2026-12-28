@@ -8,7 +8,7 @@
 
 ## Plain-language summary
 
-Within foraging buzzes (`label == 'BUZZ'`, finite `zpeak0`) before the first active sonar in `S299R`, does off-axis apparent first-click level (`zpeak0`) vary systematically with buzz start depth (`Spearman rho(depth_first, zpeak0)`)? **The planned test did not pass (`NOT_SUPPORTED`).** Across `12` recording-day clusters (`15` whales, `1,049` observations), `P1` averages **`-0.3829`** (`2/12` positive days, exact two-sided `p_day = 0.00195`, 95% CI `[-0.5192, -0.2309]`), with guards `G1` `-0.2120` (`p = 0.04297`), `G2` `-0.3940` (`p = 0.00098`), `G3` `-0.3898` (`p = 0.00195`), `G4` `-0.4207` (`p = 0.00293`). Because the frozen `p_day < 0.01` gate across `P1` and `G1`–`G4` was not met, the verdict is `NOT_SUPPORTED` (note that a wide interval does not establish equivalence or zero effect).
+Within foraging buzzes (`label == 'BUZZ'`, finite `zpeak0`) before the first active sonar in `S299R`, does off-axis apparent recorded `zpeak0` level (`zpeak0`) vary systematically with buzz start depth (`Spearman rho(depth_first, zpeak0)`)? **The planned test did not pass (`NOT_SUPPORTED`).** Across `12` recording-day clusters (`15` whales, `1,049` observations), `P1` averages **`-0.3829`** (`2/12` positive days, exact two-sided `p_day = 0.00195`, 95% CI `[-0.5192, -0.2309]`), with guards `G1` `-0.2120` (`p = 0.04297`), `G2` `-0.3940` (`p = 0.00098`), `G3` `-0.3898` (`p = 0.00195`), `G4` `-0.4207` (`p = 0.00293`). Because the frozen `p_day < 0.01` gate across `P1` and `G1`–`G4` was not met, the verdict is `NOT_SUPPORTED` (note that a wide interval does not establish equivalence or zero effect).
 
 ## Observed results vs. pre-registered guards
 
@@ -24,6 +24,10 @@ Within foraging buzzes (`label == 'BUZZ'`, finite `zpeak0`) before the first act
 
 - **Strongest limitation:** `zpeak0` is the off-axis apparent level of the first click only (affected by tag placement and head orientation rather than calibrated on-axis source level), and all `15` whales (`12` day-clusters) are Norwegian males.
 - **Next decisive test:** Measure on-axis buzz source levels on calibrated multi-hydrophone arrays across foraging depths.
+
+
+
+**`zpeak0` measurement qualification:** Isojunno et al. (accepted manuscript lines 161–182) define `zpeak0` as the first-click level for regular click trains (`RC`), and their published Lombard fit selects `RC` rows. For `BUZZ` rows, the table label alone does not establish which click supplied `zpeak0` (for example, `sw17_186a` at `22742.6 s` has one detection and a first interval of `6.58 s` in a `5.8 s` buzz, and `60` included rows have median interval `> 0.1 s`). The frozen result above is therefore framed strictly as an association with the recorded `zpeak0` field, leaving click identity within buzzes open.
 
 ## Reproduction
 
