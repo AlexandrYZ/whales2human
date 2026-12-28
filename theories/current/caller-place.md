@@ -84,10 +84,15 @@ T-3198 was [scored once on 28 December 2026](https://github.com/DenisSergeevitch
 | How much their loudness changes | −0.45 dB (−1.01 to +0.12) | +0.10 dB (−0.39 to +0.59) |
 | | 93 cases, 10 encounters | 118 cases, 10 encounters |
 
-**No answer is shown near the caller either.** All four ranges hold zero, and whether near and far differ was not tested. Only a strong answer could show: when one in ten near listeners was made to fall silent, the range left out zero in 25% of 200 tries, as the rule said before.
+**No answer is shown near the caller either.** All four ranges hold zero. Only a strong answer could show: when one in ten near listeners was made to fall silent, the range left out zero in 25% of 200 tries, as the rule said before.
 
 - **Four in ten cases drop out:** in the first line 166 match no whale with a place and 10 have no distance, in the second 144 and 9. The distances take the caller as 20 m deep. [They](../../experiments/caller-place/near.csv) cover 228 of the 445 calls asked, because only some hunting whales have a depth. *(Corrected on 28 December 2026: here stood 248. For 20 of these no distance is known.)*
 - **"Near" means near and to the side.** T-3198 asks no whale less than 15 degrees from the caller. Of the 437 pairs under 2 km 117 (27%) are closer in direction than that, so this tells little about the closest neighbours
+
+**Two teams have counted it again** after the score, without a vote:
+
+- @solucas1 [wrote the join anew](https://github.com/DenisSergeevitch/whales2human/pull/3198#issuecomment-8135072886) and gets the same cases, changes and ranges. Against the moved calls the silences of the near listeners have *p* = .032, which our output does not print. **That is no answer:** it is one of four without a correction, without one encounter (3 October 2019) it is .46, and near listeners show as much before the call, +7.0 in 100 (−5.2 to +19.2)
+- @abarsegov [compared near and far within each call](https://github.com/DenisSergeevitch/whales2human/pull/4260#issuecomment-8135402984), 34 calls in nine encounters that have both. Near less far is +3.7 in 100 (−20.3 to +27.6), so whether they differ stays open. How the cases without a distance would fall can turn the sign
 
 ## How it went
 
