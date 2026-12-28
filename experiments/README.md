@@ -3778,6 +3778,19 @@ python3 -I experiments/receiver-listing/check.py --s06 "$D/S06" --retag "$D/reta
 
 Expect 495 sender candidates, 98 listed and 9 unlisted acoustic opportunities, then 11 listed and 0 unlisted after the sensor screen. Expect **0/0/0 matched pairs** across the three encounter groups versus 10 pairs required overall. The independent recount finds zero eligible opposite-class edges even without the moved-tag screen.
 
+## T-4321 · Motion before matching
+
+[Result and limits](../theories/failed/motion-selection.md) · [Plan and hashes](motion-selection/plan.md) · [Expected output](motion-selection/result.txt)
+
+Use Python 3.11+ and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) dialogue table as `$D/dialogues.csv`. The other four inputs are in the checkout.
+
+```sh
+python3 -I experiments/motion-selection/score.py "$D/dialogues.csv"
+python3 -I experiments/motion-selection/check.py "$D/dialogues.csv"
+```
+
+Expect 147 accepted and 45 rejected links, 19 comparable rejections, 52 comparisons and 227/528 for B. Without control reuse the range is 18/55 to 37/55.
+
 ## Mid-dive stroke changes
 
 [T-354 follow-up and replay](../theories/failed/concurrent-stroke-change.md#sources-and-replay) · [frozen plan](concurrent-stroke-change/plan.md). The checker reconstructs the 77 matched windows on the pinned S148M and S160W minute tables.

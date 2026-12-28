@@ -1,6 +1,6 @@
-# Does strict matching favor a quieter second tag?
+# T-4321 · Does strict matching favor a quieter second tag?
 
-28 December 2026 · @ormeilu with OpenAI Codex · exploratory audit
+28 December 2026 · [#4321](https://github.com/DenisSergeevitch/whales2human/pull/4321) · @ormeilu with OpenAI Codex · exploratory audit
 of [listener measurements](../current/listener-summary.md)
 
 **The prediction failed.** Of 192 codas already listed on two tags,
@@ -15,7 +15,7 @@ a mark. A rejection means a mismatch between listings.
 The summaries cannot tell how often a microphone or an annotator
 missed a whole coda. They contain no measurement of water noise.
 
-[Plan](../../experiments/motion-selection/plan.md) · [Every rejection and comparison](../../experiments/motion-selection/result.txt)
+[First plan](https://github.com/ormeilu/whales2human/blob/e62c9bc540e20672320b3964059e9e45b55b84a4/experiments/motion-selection/plan.md) · [Every rejection and comparison](../../experiments/motion-selection/result.txt)
 · [Independent recount](../../experiments/motion-selection/check.py)
 
 ## Why look before a call?
@@ -25,6 +25,8 @@ close agreement between two recordings could select periods when the
 second tag was already quiet. That could affect a [forecast of quieter
 movement](paired-quiet.md) before anyone measures the next five seconds.
 
+[T-3737](listing-motion.md) checked for absent entries during shallow
+movement on these dates. We require entries on both tags at 2 m or deeper.
 [Receiver listing](../current/receiver-listing.md) found no comparable
 listed and unlisted calls. [T-3272](listener-tag-gap.md) found a loose
 copy for all 160 eligible calls. [T-3074](../../tools/coda-pairs.md)
