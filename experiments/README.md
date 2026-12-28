@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-2986 · How faint may a whale be?](../tools/whale-minutes.md#how-faint-may-a-whale-be) · [Plan](whale-minutes/found-plan.md). In `whale-minutes`, with numpy: `python3 found.py say found.csv` gives [found.txt](whale-minutes/found.txt) from the table of the run, without any sound. Expect "+31% (+26% to +37%)" and "a slow whale is lost clearly more often". `python3 found_picture.py` draws the picture and gives [found-after.txt](whale-minutes/found-after.txt). The run itself fetches 5 GB and takes a quarter of an hour with eight processes: the steps are on top of [found.py](whale-minutes/found.py).
+
 [T-1362 · Gulf dive delays](../theories/current/first-click-cue.md#which-delay-repeats-for-the-same-whale) · [Plan](gulf-latency/plan.md) · Run `python3 -I experiments/gulf-latency/score.py` offline. Expect 201.14 s versus 97.67 s and a passing range check on [published summaries](gulf-latency/output.txt).
 
 [T-3806 · Post-bout angular recipient coverage](../theories/current/slow-angular-paired-response.md) · [Plan](slow-angular-paired-response/plan.md) · [Output](slow-angular-paired-response/result.json) · [Independent check](slow-angular-paired-response/check.txt). Standard library: `python3 -I experiments/slow-angular-paired-response/score.py experiments/slow-listeners > /tmp/t3806-result.json`; `python3 -I experiments/slow-angular-paired-response/check.py experiments/slow-listeners /tmp/t3806-result.json`. Expect 8 primary-season pairs / 7 weeks, all five coverage-inconclusive; 1 late pair; independent recount agrees.

@@ -137,7 +137,7 @@ JASCO, who made the recorders, [marked sperm whales, pilot whales and dolphins h
 **Losing marks at random can break too many histories.** With two isolated recordings added together, [six-click runs survived more often](../discoveries/six-in-mixtures.md) than the same number of random losses predicted. Click level helped on nine further pairs. These mixtures do not estimate the wild loss rate.
 
 - **A whale is a direction.** Whales closer than about 6 degrees can run into one row or swap clicks. A high `uneven` can be a sign of that, but nobody knows how many such rows it shows. A whale that is silent for more than a minute or two, or comes back in the next recording, gets a new number. So never add up whales over recordings.
-- **No row does not mean no whale.** A row needs about three minutes of steady clicks from one direction that moves by less than 3 degrees in 30 seconds. A whale that is heard more briefly, or swims past close by, can have none. At Wilmington most are missing, as @GusevV1987 pointed out: of 188 recordings in which [#2559](../discoveries/shared-depth-elsewhere.md) gives a whale a depth, 128 have no row here. At Savannah Deep it is 35 of 138, at Blake Escarpment 163 of 1,197. Clicks are beamed forward as well, so a whale that turns away disappears, and noise hides faint ones: compare hours with a like background at one recorder.
+- **No row does not mean no whale.** A row needs about three minutes of steady clicks from one direction that moves by less than 3 degrees in 30 seconds. [A faint whale that clicks slowly is lost first](#how-faint-may-a-whale-be). A whale that is heard more briefly, or swims past close by, can have none. At Wilmington most are missing, as @GusevV1987 pointed out: of 188 recordings in which [#2559](../discoveries/shared-depth-elsewhere.md) gives a whale a depth, 128 have no row here. At Savannah Deep it is 35 of 138, at Blake Escarpment 163 of 1,197. Clicks are beamed forward as well, so a whale that turns away disappears, and noise hides faint ones: compare hours with a like background at one recorder.
 - **Some recordings cannot be used.** In 379 of them `noise` is above -40, and no whale could be followed: 234 at `WIL2020-371` between 9 January and 21 July 2021, 143 at `VAC2019-510` between 26 October 2019 and 14 July 2020. And at `VAC2018-506` the delays stop fitting the array at about 21:30 on 26 June 2018. Before that day the middle `fit` is 94, from then on 26. Do not count these as hours without whales.
 - **The recordings are chosen.** They are those of [#2069](../theories/failed/start-stop.md): @abarsegov's program listened to the first 45 seconds of the first recording of every hour and took the hours with enough clicks. The folder `hours` shows what was left out. In 702 hours only some of the recordings are here. Without this folder you cannot count whales by hour of the day.
 - **Not every open recorder is here.** AEON has 15 more deployments inside the Gulf of Maine, 2021 to 2025, in the same archive (`aeon/audio/aeon2` to `aeon5-wib`). [#2233](../discoveries/gulf-course.md) used some.
@@ -159,9 +159,33 @@ We took whales that the tables follow alone, put their clicks among those of oth
 | 5 to 7 | 607 | 74% | 90% | 66%, 82% |
 | 8 or more | 154 | 79% | 92% | 62%, 77% |
 
-We did it 9,022 times with 2,297 clear whales of 31 recorders. The table has only the 6,469 times in which the whale kept 60 steady intervals between the other clicks and the background there. We left out the other 2,553. So this is the rate for clear whales. We did not measure it for faint ones.
+We did it 9,022 times with 2,297 clear whales of 31 recorders. The table has only the 6,469 times in which the whale kept 60 steady intervals between the other clicks and the background there. We left out the other 2,553. So this is the rate for clear whales. For faint ones see [below](#how-faint-may-a-whale-be).
 
 **Does the program invent whales?** We gave the clicks of 4,426 recordings random times within 20 seconds, so that the directions stay and the rhythm goes. It then followed 168 whales that do not exist, where the real recordings give 1,624. With 60 steady intervals and `uneven` from 0.5 to 10, none of the invented ones are left, and 1,389 of the real ones.
+
+## How faint may a whale be?
+
+**A faint whale that clicks slowly is lost sooner than one that clicks fast.** We took 66 loud whales with a click every 0.40 to 0.62 s and turned them down step by step in the sound of another recording of the same recorder. Then the same again with every second click silenced: the same whale, as loud, half as fast ([plan](https://github.com/lemonleks/whales2human/blob/b96f56071e/experiments/whale-minutes/found-plan.md), public before, [program](../experiments/whale-minutes/found.py), [output](../experiments/whale-minutes/found.txt), [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN)).
+
+![Share of the whales found against the loudness of their middle click. Fast whales pass one half at 11.4 dB and reach 94% at 16. The same whales with every second click silenced pass one half at 14.8 dB and reach 84% at 20. Whales that are slow by nature lie between the two.](../experiments/whale-minutes/found.png)
+
+| Middle click over the noise | Fast whale: found | The same whale, half as fast | Others, slow by nature |
+| --- | ---: | ---: | ---: |
+| 10 dB | 27% | 5% | 5% |
+| 12 dB | 59% | 21% | 41% |
+| 14 dB | 89% | 39% | 64% |
+| 16 dB | 94% | 67% | 68% |
+| 18 dB | 97% | 77% | 91% |
+| 20 dB | 97% | 84% | 95% |
+
+**By the plan a slow whale is lost clearly more often:** from 10 to 18 dB together 31 in 100 (26 to 37). To be found as often it must be 3.4 dB louder (2.7 to 3.9). The 22 that are slow by nature are other whales at other places. Half of them are found at 12.8 dB, 1.4 dB later than the fast ones (−0.1 to 4.6).
+
+- **Compare pace, number or size only among whales that are equally loud,** best with `loud` of 20 or more. Among faint rows too few whales click slowly
+- **`loud` does not tell how faint a whale is.** It is the middle of the clicks that were found, and none is taken under 11.8 dB. Whales whose middle click lay at 10 to 14 dB read 16 to 17. Rows with `loud` of 16 to 18 can stand for anything from 10 to 18 dB
+- **The spacing of the pulses goes first.** Of the whales that had one it is read right again at 14 dB in 68% if they are fast, in 25% of the same whales half as fast and in 37% of the slow ones
+- **The pace itself is right where it is read:** 19 of 686 rows that pass the lines on top of this page are wrong by more than 10%
+
+This says which whales are lost first, not how many are missing at a place. For that one must know how loud the whales there are. Most of the fast ones are from Blake Escarpment and Virginia Canyons.
 
 ## Which way is up? Some published directions were wrong
 
