@@ -61546,6 +61546,23 @@ three probabilities and both error flags at 0.5. The last command
 checks counts and verifies that replacing later outcomes leaves the
 table forecasts unchanged.
 
+## Whales heard at once off western Canada
+
+[Result](../discoveries/shared-course-pacific.md) · [plan and everything known before each step](pacific-boxes/plan.md) · [how the recordings are read](pacific-boxes/README.md) · [output of the one score](pacific-boxes/evaluation.txt)
+
+From the table in the repository, with Python 3.11 and numpy, in `experiments/pacific-boxes`:
+
+```sh
+python3 together.py score tracks-2024.csv.gz      # half a minute: the planned score, +0.21, 0.16%
+python3 recount.py tracks-2024.csv.gz             # a minute: a second program, +0.212, 0.25%
+python3 after.py tracks-2024.csv.gz               # two minutes: after.txt
+python3 figure.py tracks-2024.csv.gz shared-course-pacific.png        # needs matplotlib
+```
+
+`python3 shared_clicks.py check` repeats the two steps before that table, from the [clicks](pacific-boxes/gate) of every pair: the fit of the arrays, 99.2% or more, and the test for echoes, none of 430 pairs ([output](pacific-boxes/gate.txt)).
+
+`evaluate.sh`, `sides.py`, `jitter.py`, `seams.py`, `compass.py`, `water.py`, `water_runs.py`, `carried.py`, `alone.py` and `without_water.py` need the clicks and logs, which take days to read again with a free key of Ocean Networks Canada. All commands are in the [README](pacific-boxes/README.md). The Atlantic value beside it, +0.44, is in [runs-needed.txt](pacific-boxes/runs-needed.txt).
+
 ## Side by side elsewhere
 
 [T-2593 result](../theories/failed/rank-elsewhere.md) · [Plan](rank-elsewhere/plan.md) · [Hashes](rank-elsewhere/inputs.sha256). Put `gps.csv` of the [Gulf of California](https://doi.org/10.5441/001/1.rj857167) in `$D/irvine-goc-gps`, its `accessory.csv.zip` in `$D/irvine-goc`, and the FastLoc GPS and Argos tables of the [Gulf of Mexico](https://doi.org/10.5441/001/1.44cb3946) ([Argos](https://doi.org/10.5441/001/1.tj291471)) in `$D/irvine-gom-2011-2013`. `$W` is `experiments/adeon/corrected/heading-windows.csv` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Python 3.14, numpy 2.5.
