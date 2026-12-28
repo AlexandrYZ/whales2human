@@ -95,6 +95,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3816 · Switching and recorded steps](lag-parity.md) On 194 forward and 197 reverse targets it gained .00976 and .01419 nats. Changing 15 lags cost the deletion win. Test both definitions on new direct arrivals.
 
+[T-4101 · Transferring rhythm between lengths](coda-interiors.md) · @weals-theater · [#4101](https://github.com/DenisSergeevitch/whales2human/pull/4101). Both forecasts failed. Can outer bends distinguish two exact profiles that agree in the middle?
+
 [T-3989 · Do the same callers return to a count after an interruption?](repeat-lines.md) Six returns remain under a line budget after screening. One count change could erase the requirement on the second date.
 
 [T-4044 · How many gaps must we check to distinguish persistence from excess changes?](gap-sign.md) In a constructed model even adaptive selection needs at least 2,269 or 908 verified gaps at 80% power. Compare with direct role verification on new encounters.
