@@ -47080,7 +47080,10 @@ python3 count.py test > "$D/test.txt"; python3 count.py chance test >> "$D/test.
 python3 simple.py > "$D/simple.txt"
 for what in several teams cuts wide third tracker mixture motion "fewer ears" "fewer full" "fewer clean"; do printf '$ python3 after.py %s\n' "$what"; python3 after.py $what; echo; done > "$D/after.txt"
 python3 figure.py                                                               # test.png, whales.png, echo.png
-for f in practice test simple after; do cmp "$D/$f.txt" $f.txt && echo "$f.txt is the same"; done
+for f in practice test simple; do cmp "$D/$f.txt" "$f.txt" && echo "$f.txt is the same"; done
+# The last section needs the five external tables. Compare the eleven local sections.
+awk '$0 == "$ python3 after.py tables FOLDER" {exit} {print}' after.txt > "$D/after-local.txt"
+cmp "$D/after.txt" "$D/after-local.txt" && echo "All local sections of after.txt match"
 ```
 
 Expect [test.txt](echo-ears/test.txt): rule 1 with 54 m and 91 of 100 moments, rule 2 with 1262 m, rule 3 with 21 m and rule 4 with 100 of 100, all "HELD". The part *teams* of [after.txt](echo-ears/after.txt) has the same rules with each of the four published ways alone, and with the marks of the first one as the plan words it. [after.txt](echo-ears/after.txt) has one more part at its end, the comparison with the five tables of the Toulon team (`python3 after.py tables FOLDER`). It needs their files, which may not be copied ([S185B](../SOURCES.md#s185b-bahamas-tracks)). We noted them to the metre in a browser.
