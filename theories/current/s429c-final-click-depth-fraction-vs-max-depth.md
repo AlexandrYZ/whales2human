@@ -25,6 +25,10 @@ Within deep `> 120 s` segments (`>= 30` clicks, `>= 300 s`, `max_seg_z >= 200 m`
 - **Strongest competing explanation:** Mechanical `1 / max_seg_z` denominator coupling if whales stop clicking at a fixed absolute ascent depth (e.g. ~200–300 m) regardless of max depth.
 - **Next decisive test:** Test absolute cessation depth `z_last` vs. `max_dive_z` on continuous-pressure DTAGs with independent surface-to-surface dive boundaries.
 
+
+
+**Absolute-depth comparison (`z_last` vs. `max_seg_z`):** On the exact same `759` segments, the within-tag rank correlation between absolute final-listed-click depth (`z_last`) and `max_seg_z` is **`+0.3467`**, compared with **`-0.3321`** (`-0.3261` day-grouped) for the ratio `z_last / max_seg_z`. This sign flip shows that the shared denominator (`max_seg_z`) drives the negative fractional association; furthermore, click-list gaps do not establish when a whale actually stopped clicking, so the measurement strictly refers to the final listed click.
+
 ## Reproduction
 
 ```bash
