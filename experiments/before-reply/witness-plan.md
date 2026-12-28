@@ -9,3 +9,7 @@ An empty set of possible source locations would make every time exclusion vacuou
 3. Try to rescue a response by allowing **all** earlier assignments to be wrong. Keep the central directions and time. Use a B slant of one quarter of the recorded gap times 1,500 m/s, capped at 100 m. Recalculate the available waiting time from the straight distances. That model need not explain any marks assigned to other emitters. It tests exactly the cost of dropping the link to the earlier source.
 
 This addition neither changes the old counts nor selects new events. Keep every failure visible. No inference of detection probability, hearing or number of whales.
+
+## 28 December, after the mean-direction attempt
+
+The specified construction worked for 11 of the 12 cases at each depth. In early row 104 all three A elevations are negative and the mean is −2.762°. The assumed source above the receiver need not lie at the mean. Preserve that failure. For every A with a nonpositive mean elevation try the same azimuth and +0.5°, the midpoint of the first positive whole-degree interval. Keep the original three independent caps, depths and grid. Apply the same variant when dropping the earlier link. This tests existence within the allowed errors. It supplies no new evidence on the actual side of the horizon. Report the maximum angular departure from the A estimates. Count results both with and without this case.
