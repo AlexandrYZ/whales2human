@@ -79,6 +79,8 @@ Against it:
 - The +3.5% at the new moments is no second proof, because 54 of the 69 cases lie there. At those 140 s or more from every moment looked at before it is +2.4%, *p* = .103.
 - A change that both whales share within the last half minute looks the same.
 
+**Asked before, at tagged whales off Dominica:** after 34 codas of others they clicked 2.6% slower than at matched moments, one-sided *p* = .297. Where depth, speed and pace all matched, after 24 codas, they clicked 0.8% faster ([T-2415](coda-echolocation-pause.md) by @kviz781). That neither supports the lead nor speaks against it.
+
 It needs other calls. The list at Blake Escarpment is used up.
 
 ## What this can and cannot say
