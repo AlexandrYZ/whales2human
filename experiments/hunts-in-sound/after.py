@@ -100,6 +100,14 @@ def main(hunts, calls, s01, s02, clicks, sheets, folder):
         print(f"   first nine clicks {a} to {b} dB over the noise: {sum(r['word'] == 'right' for r in part)} of {len(part)}".replace("33 to 99", "33 or more"))
     print(f"   {len(wrong)} wrong ones come from {len({r['row'] for r in wrong})} different rows, the {len(sure(H))} sure forecasts as read from {len({r['row'] for r in sure(H)})}. {sum(r['word'] == 'right' and r['truth_sure'] not in ('right', 'wrong') for r in H)} right ones come from rows without a sure forecast before the microphone")
 
+    both_times = {}
+    for r in sure(H):
+        both_times.setdefault(r["row"], []).append(r)
+    twice = [v for v in both_times.values() if len(v) == 2]
+    apart = [v for v in twice if recorder(v[0]) != recorder(v[1])]
+    alike = lambda pairs: [a for a, b in pairs if a["word"] == b["word"]]
+    print(f"   {len(twice)} rows have a sure forecast in both of their layings. In {len(alike(twice))} the word is the same, {sum(r['word'] == 'right' for r in alike(twice))} times right. With the two places at different recorders it is {len(alike(apart))} of {len(apart)} (@sergey-nechaev found this in rows.csv)")
+
     print("\n3. HOW MANY OF THE ROWS OF T-3250 CAN BE HUNTING ROWS LIKE THESE? If all of its wrong forecasts were hunting rows, and no call was ever wrong:")
     all_, right = GULF
     x = count.share(sure(H), lambda r: r["word"] == "right", "tag")

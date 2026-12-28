@@ -15,6 +15,7 @@
    first nine clicks 28 to 33 dB over the noise: 7 of 61
    first nine clicks 33 or more dB over the noise: 1 of 64
    178 wrong ones come from 104 different rows, the 313 sure forecasts as read from 213. 20 right ones come from rows without a sure forecast before the microphone
+   100 rows have a sure forecast in both of their layings. In 90 the word is the same, 35 times right. With the two places at different recorders it is 83 of 89 (@sergey-nechaev found this in rows.csv)
 
 3. HOW MANY OF THE ROWS OF T-3250 CAN BE HUNTING ROWS LIKE THESE? If all of its wrong forecasts were hunting rows, and no call was ever wrong:
    51 of 846 are wrong. Every tag alike: 91 hunting rows, 11% (9% to 15%). All rows together: 104
