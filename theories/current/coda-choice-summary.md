@@ -10,6 +10,8 @@
 
 **Which count was available?** On the same dates [T-3378](../failed/count-at-entry.md) hid clicks from B’s first return click onward. The other role’s count class changed on 82 returns, appeared on 142 and disappeared on one. Giving the visible class 10% weight cost 0.0172 bits per return against B’s own recent calls.
 
+These tests copy only the class of A’s clicks visible strictly before B starts. Later clicks change 220 of 339 recent classes. [Testing every fixed weight](../failed/copy-weight.md) puts the best gain at zero on those seven dates and below .000031 bits even without March 2. [Timing and repetition](../failed/copy-weight.md#does-context-rescue-the-forecast) cost .0156 bits per return. Recent agreement rose from 63/339 to 218/339 when later clicks were revealed.
+
 A *coda* is a short sequence of clicks. Some studies group codas by count alone. Others distinguish rhythms within a count. A and B are labels in recordings. They can pool animals, and the recorder picking up A does not establish that B heard A. Most tests below ask **which coda B made, given a recorded return**. For whether or when B calls, see [pauses](pause-summary.md) and [joint starts](joining-summary.md).
 
 **Does a match last?** A [follow-up to T-3092](retained-count.md) traced the next call too. Of 19 exact matches with follow-up, 15 repeated, 13 of those at five. Only one change could be compared with and without a match in the same section. B went from five to four and repeated four both times. The stricter screen left no matches.
@@ -19,6 +21,8 @@ A *coda* is a short sequence of clicks. Some studies group codas by count alone.
 ## Which prediction are you testing?
 
 At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues after click five. Adding whether A reached six to B’s prefix and history reduced mean squared error by .000165 on seven reused dates, below the .005 target.
+
+[Conditioning on recording and previous count](sixth-context.md) leaves only five groups in which the number of joint sixths can change.
 
 | Prediction | What the comparison showed | What limits the answer |
 | --- | --- | --- |
@@ -38,6 +42,8 @@ At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues
 For [two initiators and a third voice](third-coda.md), the next recorded type matched a sender in three of five returns after close starts and three of five after staggered starts. No comparison matching both sender counts, order and conversation had a return in both windows. [Selection can change which forms we record](../../experiments/third-coda/choice-results.md) even at equal calling rates.
 
 **Count different answers before scoring.** With a matched earlier rhythm, the studied schedules give at most 366 disjoint ten-second windows with a listed answer, even with hindsight. Suppose that at each identical past the conditional form odds differ by at most a factor of 11/9 and all other conditional observation laws agree. With the count fixed or capped on every path, even the best test needs a budget of 614 distinct answers for 80% power at 5% size ([T-3315](../failed/choice-information.md)). Measure recognition delay inside and outside forecasts. Keep the fresh batch sealed until the full test can detect its target.
+
+**Budget for a difficult day.** In the [two-block test](answer-budget.md), the independent 50% versus 55% benchmark can stop at 405 answers in over half the trials under both laws. It still needs access to 642 on some paths. One hidden condition on the remaining 237 can make even that total insufficient.
 
 ## Two leads that still need a fair comparison
 
