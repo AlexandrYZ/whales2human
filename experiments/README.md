@@ -20960,6 +20960,17 @@ The first two commands after downloading score the next role. Expect history →
 
 The last two commands audit recorded series. Expect 225 initial links, 186 usable pairs, RR/RS/SR/SS = 122/2/4/58. Of 64 with any switch, 37 agree on both the switch and next train. The primary program prints date, A and B anchors, A and B successors, flags and first disagreement. The independent decimal recount prints A anchor, A successor, B anchor, B successor, flags and first disagreement. Its “ok” means “match”. CSV line numbers include the header. The two audit programs use the same data, with no manual assignments. The optional post hoc check finds six of 20 gap discrepancies consistent with changing one interior click.
 
+## Next switches across exports
+
+[T02 · Four next-turn disagreements](../theories/failed/dialogue-switch.md) · [Plan and follow-up checks](dialogue-switch/plan.md). Use Python 3.10+ and the two CSV downloads in [Next role agreement](#next-role-agreement). The first program verifies both digests. The second reconstructs links by scanning all start pairs.
+
+```sh
+python3 -I experiments/dialogue-switch/audit.py "$D/S01.csv" "$D/S19A.csv"
+python3 -I experiments/dialogue-switch/recount.py "$D/S01.csv" "$D/S19A.csv"
+```
+
+Expect 3,712 common trains, 2,457 mapped returns and 60 new pairs. All four switch discrepancies occur on the native lists. The recount prints S01 origins 186, 869, 1907 and 2113. The audit prints switch flags in order of common destination, native next row, joined fragments and then removal of one-sided starts.
+
 ## Fixed starts
 
 [T-294](../theories/failed/fixed-starts.md) holds the timing of every
