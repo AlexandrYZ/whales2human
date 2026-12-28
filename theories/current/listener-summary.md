@@ -17,6 +17,7 @@
 | | turn toward it? | **Open.** Seven of 31 stereo pairs needed later clicks. Two channel orders fit the earlier wearer calls equally well under a fixed axis and give opposite signs on four shared forecasts | [T-1474](signed-bearing-overlap.md), [turn audit](turn-mirror.md), [T-2480](../failed/contact-direction.md) |
 | | turn less? | **Open.** [Four possible knocks on 061b](../../experiments/flank-clock/README.md) could not establish the offset between sound and movement. Slightly less 2 to 4 s after a call, but a similar dip comes before it, and a test inside single exchanges failed. With a sensor fault repaired one of the two passes became inconclusive. On later reused dates the return-aligned shape gain was larger before the call | [stillness](stillness.md), [T-551](../failed/turn-timing.md), [T-2399 follow-up](../failed/return-clock-profile.md) |
 | | move suddenly? | No sign. 0.348 after, 0.361 before, 391 codas. A startle after 30 in 100 would have been found | [T-286](../failed/sudden-move.md), [T-2374](nod-control.md) |
+| | have a fluke-up recorded in the group in the next five-minute bin? | **Open.** Even granting the missing clocks in the Galápagos, at most 28 matched a/i comparisons fit, against 67 needed in one sign model. No individual identified. | [T-3798](../failed/galapagos-clock.md) |
 | | delay the next stroke? | **Open.** On 81 coda ends and 12,369 controls shared by two readings of pitch, adding the cue increased error under both. The crossing used to mark a stroke still needs independent validation | [T-426](stroke-pause.md), [posture audit](../../experiments/posture-audit/README.md), [shared moments](../../experiments/stroke-turnover/README.md) |
 | | swim harder? | No rise seen, 154 calls. After a silence undecided | [new tags](../failed/other-voice-strokes.md), [T-1493](woken.md) |
 | | resume stroking during a glide? | Open. All five surface cases already showed repeated tag motion. Only one low-motion comparison at any depth, with repeats in both windows. | [Partner calls](partner-fluke.md), [cycle audit](../failed/glide-return.md) |
@@ -40,6 +41,7 @@
 | | drift toward the side where clicks speed up? | The pace cue hurt both a [later-file forecast](../failed/faster-side.md) and a within-file one. In the latter, motion gave 208 correct sides in 304 and pace plus motion gave 194. Another 337 lacked a scorable direction. Adding 14 candidate directions from individual clicks left the loss in place. Two [elevation forecasts](../../experiments/flank-pace/elevation.md) were inconclusive on 160 measured changes. | [T-2444](../failed/faster-side.md), [T-3419](../failed/flank-pace.md) |
 | | reduce tail strokes after clicks listed on both tags? | Open. On one Norwegian pair, strokes fell by 1.75 versus 2.25 at other breaks matched on search activity. None of 26 trains also had a close movement match under those rules. | [T-2612](../failed/shared-effort.md), [#2885](https://github.com/DenisSergeevitch/whales2human/pull/2885), [T-3252](../failed/search-before-strokes.md) |
 | | start a click train on descent? | On 86 descents, adding a recent minute of clicks to both depth tracks raised error from .2547 to .2606. Removing matching runs still left error higher. Only five recent and earlier indicators differed. | [T-2862 forecast](../failed/descent-click-forecast.md) |
+| | choose between two hunting depths by pace? | Open. Choosing the faster track saved 0.375 m against pooling, less than choosing the deeper one. Only 34 of 743 local trios distinguish it from every fixed preference for track or depth rank. | [T-3368](pace-depth-choice.md), [T-3787](pace-crossover.md) |
 | **starts or stops clicking** | start or stop within a minute? | No sign. A habit above 3 in 100 is excluded, near companions not covered | [T-2069](../failed/start-stop.md) |
 | | change depth once a newcomer has a measured depth? | No average shift of 10 m. Whether it leaves is undetermined | [T-1760](newcomer.md) |
 | | leave its layer when a new track speeds up? | Open. No accelerated alert had both a stable depth history and a full next depth. One train on alternating paths passed the two-source screen. | [T-3742](../failed/intermittent-path.md) |
@@ -105,7 +107,10 @@ Of 318 pages picked by topic and title and read in full, 303 ask the question at
 
 **Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived.
 
-**Which tag starts a feeding buzz?** The [Norwegian chart repair](../../experiments/buzz-marks/README.md)
+**Which tag starts a feeding buzz?** With restored marks the update
+beats shared context on three of four pairs. An [exploratory replay](../../experiments/buzz-side/training.md)
+finds the third win sensitive to both training minutes and the set of dives scored.
+The [Norwegian chart repair](../../experiments/buzz-marks/README.md)
 changes at least one tag's latest cue or target in 116 of the 1,121
 paired windows in [T-1286](../failed/buzz-side.md). Including earlier
 history brings the count to 130.
