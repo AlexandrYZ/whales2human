@@ -46,3 +46,25 @@ flags and with affected windows omitted. Verify with a second
 construction. This permissive bound ignores recipient history
 constraints in the opposite direction and preserves neither the
 cue histogram nor selection outside the scored windows.
+
+## Which constraint rules out variation?
+
+The shared-window check on these same four T-3839 pairs found zero
+changes with all timing summaries fixed. Before evaluating alternatives,
+test whether this comes from holding mean lag fixed or from the overlap
+of count and recency windows alone. The original rotation groups use
+count and latest age, so dropping lag is a natural diagnostic. The
+rival is that even those groups cannot represent coherent histories.
+
+Keep the same scored rows, sender and six-minute length. Compare
+count alone, count plus age, count plus lag sum, and all three.
+When dropping age, also drop the latest binary flag it determines.
+Report how many rows admit an adjacency change given all windows,
+and the maximum number that can change simultaneously in a single
+history per sender. Count each row once per comparison. A positive
+maximum with count and age would refute the claim that these alone
+force the cue. Zero would rule out even this relaxation. Check the
+maxima by constructing witness histories and with a second algorithm.
+Repeat on original flags and omitted windows. The all-three count
+must reproduce zero or stop. Do not fit models or use stroke outcomes.
+A relaxed history does not hold all baseline predictors fixed.
