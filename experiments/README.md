@@ -66260,6 +66260,8 @@ diff -ru "$A/results" ../support-output
 
 Expect four tests, printed post hoc checks by date and speed tolerance, support.csv and ten 2,000-row tables. Slacks are in m/s. Contributions in metres add to L from #3772. The omit columns remove one score only. See the report for the post-score check.
 
+[Exact sixth-click audit](sixth-after-six/conditional-plan.md) · [Results](../theories/current/sixth-context.md)
+
 ## Later source disputes
 
 [T-3829 plan](prefix-veto/plan.md) · [Commands and checks](prefix-veto/README.md) · [Report](../theories/failed/prefix-veto.md). Compare frozen and whole-record source decisions for #3733.
