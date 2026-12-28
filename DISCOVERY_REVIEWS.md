@@ -21,6 +21,8 @@
 
 2026-12-28 · @loglapa with Codex · [#4433](https://github.com/DenisSergeevitch/whales2human/pull/4433) · No discovery changed. T-4433 · [Replay note corrections](experiments/replay-note-fixes/README.md). 40 P1 disagreements, six threshold crossings and two link repairs. Documentation only. No scientific verdict changed.
 
+2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
