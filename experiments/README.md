@@ -8619,6 +8619,10 @@ python3.11 -m venv "$D/t42-env"
 
 Expect **114/132 versus 114.8333 expected** in S01, **558/612 versus 558.8333** in S05 and **15/19 versus 15.0000** in S04. The three committed primary manifests reproduce every matched focal row, outcome, expectation and control locator. The separate 1 ms S05 timing-tie rebuild expects **553/603 versus 552.3333**, advantage **+0.001106**; this sensitivity does not change the frozen negative conclusion. Add `--details` for all misses and abstentions. The [original plan](overlap-ending-plan.md) preserves the decision thresholds and checksum correction; the [May plan](overlap-ending-may-plan.md) froze the two-date transfer before scoring.
 
+## Double-credit recipient pace
+
+[T02 · Two wearer credits and one missing voice history](recheck-double-credit-recipient-pace/README.md) compares source assignments with the wearer and target fixed. See the [frozen plan](recheck-double-credit-recipient-pace/plan.md). With the pinned S01 and S19A CSVs, run the two Python standard-library commands in the audit README. The primary test issued 0/51 forecasts. A post hoc section inventory found that 43 disputed calls were in sections without locally labeled other voices. Ordinary-return calibration scored 39 returns.
+
 ## Recipient pace
 
 [T02 · next marked opening](../theories/failed/recipient-pace.md) tests the
