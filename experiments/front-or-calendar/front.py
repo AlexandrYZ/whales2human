@@ -103,6 +103,7 @@ def tell(place, whales, front, sign, note="", **how):
 def forecast(place, whales, front, leave=()):
     """each year left out in turn: the calendar alone against the calendar and the front"""
     d = pd.DataFrame({"w": whales, "f": moved(front, whales.index)}, index=whales.index)
+    d.index.name = None
     d["year"], d["m"] = d.index.str[:4], d.index.str[5:]
     d = d[~d.year.isin(leave)]
     out = []

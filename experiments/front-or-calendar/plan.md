@@ -62,3 +62,21 @@ The adviser read this plan and named five points. No number for California or fo
    - **If r changes its sign in one of these, or the support comes from one year or one hydrophone alone, we call the relation unstable, whatever the rank**
 6. **How strong must a relation be to be seen?** We plant one: the whales as they are with the front of a wrong year, and to the whales a part of this front is added so that r would be about 0.3, 0.5 and 0.7 in the expected direction. How often does the rule of 5% find it? If it finds 0.5 in fewer than half of the cases, a "do not stand out" says little, and we say so
 
+## Outcome, counted once on 28 December, 20:45:44 UTC
+
+[`count.txt`](count.txt) holds the measure, [`beside.txt`](beside.txt) all that is told beside it. By the rule above:
+
+| | Months | r without the usual season | Other years at least as far | By the rule |
+| --- | ---: | ---: | ---: | --- |
+| California | 89 | −0.32 | 2 of 67 (3%) | Goes with the front, but **unstable** |
+| Gulf of Alaska, Continental Slope | 67 | +0.32 | 4 of 67 (6%) | **Open** |
+
+So neither place supports the idea by the rule, and neither speaks against it. Both lean the way that Figure 6 suggests.
+
+- **California rests on 2016 and on a slow change.** Without 2016 r is −0.19 (16% of the other years), after June 2017 −0.20 (22%), with a trend taken out −0.12 (18%). The sign never changes
+- **The slope is steadier.** +0.20 to +0.38 in every check, and 3% to 7% in every rank
+- **The 73 older months of the paper go the other way,** −0.35, as we knew before
+- **For a forecast the front helps little.** The error falls from 17.6 to 17.1 points off California and from 17.8 to 17.1 on the slope
+- **A weak relation could have been missed.** A planted r of 0.3 is found in 46% and 29% of the cases, one of 0.5 in all
+
+After the count one line of `front.py` was mended (the name of an index, without which the part "beside" stopped). No number of `count.txt` depends on it.
