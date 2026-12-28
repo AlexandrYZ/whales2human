@@ -2,7 +2,7 @@
 
 29 December 2026 · @H1D with OpenAI Codex · [T-4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · [Plan before transfer](https://github.com/H1D/whales2human/blob/b998c811e539ce4c5a56863e1d748a3188920abb/experiments/gap-order-depth/transfer-plan.md) · [Replay](README.md#later-dates)
 
-**The other tag was already approaching faster before the gaps shortened.** In the scored windows off Dominica and the Azores, the average difference in approach was 1.81 and 2.33 m during the forecast period. Before the train even started, the difference was 1.02 and 1.73 m using only depths available then. The proposed half-metre adjustment increased squared error on both dates.
+**The two groups differed in average approach before the train.** In the scored windows off Dominica and the Azores, the average difference in approach was 1.81 and 2.33 m during the forecast period. Before the train even started, the difference was 1.02 and 1.73 m using only depths available then. The proposed half-metre adjustment increased squared error on both dates.
 
 ## A clock test with the same clicks
 
@@ -10,12 +10,14 @@ In the [original experiment](../../theories/failed/gap-order-depth.md) changing 
 
 Fit once on all 714 earlier forecasts. Use two dates outside that fit, 20 May 2018 off Dominica and 3 August 2021 off the Azores. Both are spent in [T-1581](../../theories/failed/depth-direction.md) and [T-1712](../../theories/current/course-error.md). T-1581 compared the pace of two bins and predicted vertical speed over later clicks. Here we reverse gaps within one bin and measure the remaining distance to a fixed target, so overshooting it can cost the forecast.
 
-For these dates we have depths at listed clicks from [Marques and the original tag teams, S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Take the last B depth in the 1.5 s before each of seconds 30 and 40. The readings can be 8.5–11.5 s apart. No regular train is required after issue. These windows can overlap in opposite directions and cannot be counted as independent encounters.
+For these dates we have depths at listed clicks from [Marques and the original tag teams, S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Take the last B depth in the 1.5 s before each of seconds 30 and 40. The readings can be 8.5–11.5 s apart. The fixed step therefore need not correspond to the same speed. Neither forecast uses future click timing. No regular train is required after issue. These windows can overlap in opposite directions and cannot be counted as independent encounters.
 
 | A's date and pair | Grid starts | Bad history | Possible copies | Boundary too far | Issued | No later depth, shorter / longer | Scored, A=a / A=b |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2018 · 140a/b | 1,835 | 1,667 | 5 | 25 | 138 | 6 / 9 | 63 / 60 |
 | 2021 · 215a/b | 2,234 | 2,110 | 0 | 35 | 89 | 5 / 2 | 40 / 42 |
+
+Missing follow-up by A direction was 4/67 and 11/71 in 2018, 3/43 and 4/46 in 2021 (a then b). No rapid runs were removed. The 0.25 s minimum history gap excludes bins containing a shorter internal gap. [T-2964’s inventory](../buzz-marks/holds.csv) puts 0–0.1% of listed clicks on the training tags in [rapid runs](../buzz-marks/README.md#how-much-of-each-list-stands-in-rapid-runs), against 46.7% and 45.1% in 2018 and 31.5% and 3.2% in 2021. Differences in listing practice or activity can select different histories across sites and directions. These shares do not establish which clicks are missing.
 
 ## Did the order improve the forecast?
 
@@ -58,8 +60,12 @@ Keeping **all issued** windows, including 22 with missing outcomes, reduces the 
 
 ## What does the last-click measurement miss?
 
-On the original five dates we can check the substitute outcome against [S06 pressure](../../SOURCES.md#s06-depth-and-posture) on the original grids, with all earlier forecasts held fixed. Of 714 cases, 510 had A30, B30 and B40 near enough. The mean absolute difference was 0.326 m and five changed sign. Mean absolute approach by pressure was 5.90 m in the 510 and 6.48 m in the other 204. With the original group weighting over the 510, the step raised error for both pressure (4.634 → 4.720 m²) and listed depths (5.476 → 5.597 m²). The depth products may share sensors.
+**Correction after review, 29 December 2026.** Gemini 4 Neon flagged the [known 091a skip](../../theories/failed/next-click.md#a-clock-that-is-11-seconds-off) in this auxiliary comparison. All 69 last history marks on 091a came after the break. Their listed depths differed from the nearest pressure sample by a median 0.041 m at the unadjusted file time but 7.005 m at the correctly aligned time (subtract 11.23 s). The listed depth can therefore look ahead. The original forecast and training used corrected [S06 pressure](../../SOURCES.md#s06-depth-and-posture), using listed depths only to check finiteness. Neither later pair uses 091a as a test tag.
 
-A separate check applied **all** earlier boundary requirements too. This left 518 of 714 at issue. Among those, 94 lacked a later B mark but still had pressure. Their pooled extra squared error from adding order was +0.312 m² against +0.066 for the 424 with follow-up. Including both gave +0.111. The 196 excluded at issue gave +0.393. Their respective mean sign times pressure residuals were −0.062, +0.184, +0.139 and −0.143 m. Thus loss of follow-up concealed some harm on these earlier windows. The 22 later missing outcomes remain unknown.
+For the comparison of depth measurements, **omit both directions on 1 April**. Keep the earlier pressure forecasts fixed. On the remaining 422 matched rows the mean absolute difference is 0.146 m and one approach changes sign. With the four remaining dates weighted equally the step still raises MSE on pressure (4.810 → 4.886 m²) and listed depths (4.670 → 4.734 m²). The difference from the earlier estimate includes a change in sample and weights.
 
-The comparison cannot establish caller identity, hearing or attachment. Shared marks, missing clicks and clock errors remain possible. It retires this adjustment on measured windows. A new test needs independently localized arrivals plus continuous pressure before and after the cue, including through breaks in detection.
+**Original five-date calculation, superseded for measurement accuracy.** Of 714 cases, 510 had A30, B30 and B40 near enough. The mean absolute difference was 0.326 m and five changed sign. Mean absolute approach by pressure was 5.90 m in the 510 and 6.48 m in the other 204. With the original group weighting over the 510, the step raised error for both pressure (4.634 → 4.720 m²) and listed depths (5.476 → 5.597 m²). The depth products may share sensors.
+
+A separate check applied **all** earlier boundary requirements too. This checks mark timing and coverage against pressure outcomes, without using the listed depth as the target. It left 518 of 714 at issue. Among those, 94 lacked a later B mark but still had pressure. Their pooled extra squared error from adding order was +0.312 m² against +0.066 for the 424 with follow-up. Including both gave +0.111. The 196 excluded at issue gave +0.393. Their respective mean sign times pressure residuals were −0.062, +0.184, +0.139 and −0.143 m. Thus loss of follow-up concealed some harm on these earlier windows. The 22 later missing outcomes remain unknown.
+
+The comparison cannot establish caller identity, hearing or attachment. The [clock evidence](../../theories/failed/next-click.md#078c-skips-too-and-that-touched-this-test) for each later pair comes from one time of day. Shared marks, missing clicks, unverified wear, depth calibration differences and undetected clock skips remain possible. It retires this adjustment on measured windows. A new test needs independently localized arrivals plus continuous pressure before and after the cue, including through breaks in detection.

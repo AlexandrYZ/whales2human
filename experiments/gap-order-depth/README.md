@@ -15,7 +15,7 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check.py "$D/clall
 
 [score.py](score.py) verifies the inputs, reuses [pressure sampling](../pressure_bend.py), [history](../click_brake.py), [clock offsets, duplicate screen and ridge](../pace_transfer.py). Each primary history is rebuilt with pressure truncated, later marks removed and an extra mark at the exact cutoff. Expect 714 primary rows and MSE 6.2556692, 5.9283951, 6.0706154, 6.2861749 and 6.2374587. The alternative runs have 705, 712 and 602 rows. Add `--misses` to print all 378 local cases where order increased error, with zero-based B index in plan pair order and block start on the first clock.
 
-Run [check.py](check.py) second on the verified files. It separately bins original marks, checks delay bands by sorted ranks, samples pressure on a centisecond clock and solves augmented least squares. It checks primary counts 140/174/56/206/138, the first four errors within 0.0000001 m², and the 612-block sign diagnostic with 106 and 93 changes. This is a second calculation by the same agent on the same recordings. No manual event selection.
+Run [check.py](check.py) second on the verified files. It separately bins original marks, checks delay bands by sorted ranks, samples pressure on a centisecond clock and solves augmented least squares. It checks primary counts 140/174/56/206/138, all five MSEs within 0.0000001 m² in the primary, shifted and stricter runs, the primary best-step bound, and the 612-block diagnostic with 106 and 93 changes. This is a second calculation by the same agent on the same recordings. No manual event selection.
 
 ## Later dates
 
@@ -27,3 +27,15 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check_transfer.py 
 ```
 
 [transfer.py](transfer.py) reproduces the training set and checks that truncation and a cutoff mark leave issued features unchanged. Add `--misses` for all 112 nominal harms. [check_transfer.py](check_transfer.py) uses the separate [reconstruction](check.py), bins the later lists directly and fits by augmented least squares. It checks history and adjusted MSE at nominal times and on common starts for three offsets to 0.0000001 m². Expect 138/123/96 and 89/82/67 issued/scored/common starts. Nominal MSE 11.5125077 → 11.6765157 and 5.0183771 → 5.1910455. Both implementations print the earlier-target contrasts. No manual joins or event choices.
+
+## Review checks
+
+[Review plan](review-plan.md) · [Window placement](../../theories/failed/gap-order-depth.md#which-clock-moved) · [Correction to the listed-depth comparison](transfer.md#what-does-the-last-click-measurement-miss)
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/phase.py "$D/clall.txt" "$D/S06"
+```
+
+[phase.py](phase.py) reports each origin in seconds, offset change, total, ten direction counts (B first then second within each date), weighted signed mean and three MSEs. Expect 11 negative signed means in 20 origins, mean −0.014090 m, zero improvements over history. [score.py](score.py) also prints the clock changes by A index. [transfer.py](transfer.py) reproduces the original comparison and the 422-row check without 091. The scorers verify inputs before the separate recounts.
+
+Following review, the primary scorer checks that the log contrast sign matches the comparison of nanosecond medians, abstains below the support floor and rejects five-sample windows spanning the 091a skip. The second implementation forms median ratios before converting gaps to seconds and verifies the sampling rate. These guards changed no published forecast or exclusion count.

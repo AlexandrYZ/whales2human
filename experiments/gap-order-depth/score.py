@@ -18,13 +18,13 @@ from pressure_bend import (
     PAIRS,
     STEP,
     S,
-    depths,
     history,
     read,
     ridge,
     sensors,
     shared,
 )
+from pressure_bend import depths as pressure_depths
 
 
 def records(folder):
@@ -40,13 +40,25 @@ def records(folder):
     return tags
 
 
+def depths(tag, sensor, start, end):
+    # All five trailing samples must lie on one side of the 091a skip.
+    if tag == "sw15_091a" and start > 644323 * S // 100:
+        first = (start - 1123 * S // 100 + STEP - 1) // STEP - 5
+        if first < 6432 * 10:
+            return None
+    return pressure_depths(tag, sensor, start, end)
+
+
 def features(times, z, t):
     rows = []
     for k in range(3):
         start = t + k * BIN
         gaps = np.diff(times[(times >= start) & (times < start + BIN)])
         m = len(gaps) // 2
-        contrast = np.log(np.median(gaps[:m]) / S) - np.log(np.median(gaps[-m:]) / S)
+        # Half-nanosecond medians of gaps <=1.5 s are exact in binary64.
+        early, late = np.median(gaps[:m]), np.median(gaps[-m:])
+        contrast = np.log(early / S) - np.log(late / S)
+        assert np.sign(contrast) == np.sign(early - late)
         rows.append(
             [
                 z[2 * k + 2],
@@ -61,13 +73,13 @@ def features(times, z, t):
     return np.array(rows)
 
 
-def cases(data, tags, shift=0, strict=False, check=False):
+def cases(data, tags, shift=0, strict=False, check=False, phase=0, verbose=True):
     for day, (name, letters) in enumerate(DAYS.items()):
         pair = [name + c for c in letters]
         offsets = [0, PAIRS[name][letters] * (S // 100) + shift * S]
         streams = [(data[k][0] + off, *data[k][1:]) for k, off in zip(pair, offsets)]
         count = Counter()
-        for t in range(0, int(min(s[0][-1] for s in streams)) + 1, BLOCK):
+        for t in range(phase * S, int(min(s[0][-1] for s in streams)) + 1, BLOCK):
             stop = t + 3 * BIN
             past = [history(s, t) for s in streams]
             if None in past:
@@ -112,7 +124,8 @@ def cases(data, tags, shift=0, strict=False, check=False):
                 count[f"scored{sign:+}"] += 1
                 y = dist[-1] - abs(a - future[-1])
                 yield day, j, t // S, context, h, sign, y
-        print(name, count.total(), dict(count))
+        if verbose:
+            print(name, count.total(), dict(count))
 
 
 def report(label, v):
@@ -141,8 +154,7 @@ def evaluate(label, rows, details):
         sizes = [int(q.sum()) for q in masks]
         if not min(sizes) or (label == "primary" and sum(sizes) < 40):
             print("inconclusive support", name, sizes)
-            if not min(sizes):
-                return
+            return
         for q in masks:
             rotated[q] = np.roll(s[q], 1)
         dates.append(masks)
@@ -192,6 +204,9 @@ def clocks(runs):
         daily = np.array([products[q].mean(0) for q in masks]).reshape(-1, 2, 2).mean(1)
         means = np.mean([daily[GROUP == g].mean(0) for g in np.unique(GROUP)], axis=0)
         print(label, "changed", (sign != original).sum(), "own,sign only", *means)
+        for j in (0, 1):
+            q = side == j
+            print("A index", 1 - j, "changed", (sign[q] != original[q]).sum(), "of", q.sum())
 
 
 if __name__ == "__main__":

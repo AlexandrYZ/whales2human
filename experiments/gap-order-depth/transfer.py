@@ -25,7 +25,7 @@ def outcome(caller_depth, listener_depth, listener, end):
     return abs(caller_depth - listener_depth) - abs(caller_depth - last(listener, end))
 
 
-def proxy_audit(data, train):
+def proxy_audit(data, train, tags):
     day, side, starts, x, h, signs, y = train
     available = np.zeros(len(day), bool)
     proxy = np.full(len(day), np.nan)
@@ -64,6 +64,20 @@ def proxy_audit(data, train):
     ):
         if q.any():
             print(label, q.sum(), "cost, cross", cost[q].mean(), (signs[q] * (y[q] - f[q])).mean())
+    # The listed depths of 091a inherit a known timing mismatch after the gap.
+    times, listed, _ = data["sw15_091a"]
+    stops = (starts[(day == 4) & (side == 0)] + 30) * S
+    k = times.searchsorted(stops) - 1
+    assert (times[k] > 644323 * S // 100).all()
+    for correction in (0, 1123 * S // 100):
+        idx = np.rint((times[k] - correction) / base.STEP).astype(int)
+        diff = abs(listed[k] - tags["sw15_091a"][2][idx])
+        print(
+            "091a marks, subtract seconds, median absolute difference",
+            len(k),
+            correction / S,
+            np.median(diff),
+        )
     for truth in (y, proxy):
         errors = (np.column_stack((f, f + 0.5 * signs)) - truth[:, None]) ** 2
         daily = []
@@ -76,6 +90,19 @@ def proxy_audit(data, train):
             np.mean(
                 [np.array(daily)[base.GROUP == g].mean(0) for g in np.unique(base.GROUP)], axis=0
             ),
+        )
+
+        # Only 31 March now supplies group 4. Keep pressure predictions fixed.
+        good = keep & (day != 4)
+        print(
+            "without 091",
+            good.sum(),
+            "MAE",
+            abs(proxy[good] - y[good]).mean(),
+            "sign changes",
+            (np.sign(proxy[good]) != np.sign(y[good])).sum(),
+            "MSE",
+            np.mean(daily[:4], axis=0),
         )
 
 
@@ -196,9 +223,10 @@ def compare(label, rows, keys, details):
 if __name__ == "__main__":
     table, folder, *options = sys.argv[1:]
     data = base.read(Path(table))
-    train = tuple(map(np.array, zip(*base.cases(data, base.records(folder)))))
+    tags = base.records(folder)
+    train = tuple(map(np.array, zip(*base.cases(data, tags))))
     assert np.bincount(train[0]).tolist() == [140, 174, 56, 206, 138]
-    proxy_audit(data, train)
+    proxy_audit(data, train, tags)
     model = fit_context(train)
     for name in TEST:
         runs = [collect(data, name, model, shift) for shift in (0, -2, 2)]

@@ -55,15 +55,18 @@ def valid(bins):
     return True
 
 
-def copied(x, y):
+def copied(x, y, strict=False):
     x, y = list(itertools.chain(*x)), list(itertools.chain(*y))
-    n = max(4, math.ceil(min(len(x), len(y)) / 5))
+    minimum, divisor = (3, 10) if strict else (4, 5)
+    n = max(minimum, math.ceil(min(len(x), len(y)) / divisor))
     dt = sorted(a - b for a in x for b in y if abs(a - b) <= 3 * NS)
     return any(b - a <= 4000000 for a, b in zip(dt, dt[n - 1 :]))
 
 
 def pressure(tag, folder, wear, faults):
-    p = loadmat(Path(folder) / (tag + "prh10.mat"), variable_names=["p"])["p"].ravel()
+    sensor = loadmat(Path(folder) / (tag + "prh10.mat"), variable_names=["p", "fs"])
+    assert sensor["fs"].item() == 10
+    p = sensor["p"].ravel()
     for r in faults:
         if tag == r["tag"]:
             p[round(float(r["start_s"]) * 10) : round(float(r["end_s"]) * 10) + 1] = np.nan
@@ -74,6 +77,8 @@ def pressure(tag, folder, wear, faults):
             if start <= 644323:
                 return None
             start -= 1123
+            if math.ceil(start / 10) - 5 < 64320:
+                return None
         on, off = wear[tag]
         first = math.ceil(start / 10) - 5
         if first < (on + 30) * 10 or start + length > (off - 30) * 100:
@@ -92,7 +97,8 @@ def pressure(tag, folder, wear, faults):
 def measurements(bins, z):
     out = []
     for k, clicks in enumerate(bins):
-        g = [(v - u) / NS for u, v in itertools.pairwise(clicks)]
+        gaps = [v - u for u, v in itertools.pairwise(clicks)]
+        g = [gap / NS for gap in gaps]
         half = len(g) // 2
         out.extend(
             [
@@ -102,13 +108,13 @@ def measurements(bins, z):
                 sum(g),
                 math.log(median(g)),
                 pstdev(map(math.log, g)),
-                math.log(median(g[:half]) / median(g[-half:])),
+                math.log(median(gaps[:half]) / median(gaps[-half:])),
             ]
         )
     return out
 
 
-def rebuild(path, folder, shift=0):
+def rebuild(path, folder, shift=0, strict=False):
     pairs = [(a, b, cs + 100 * shift) for a, b, cs in PAIRS]
     bins = read_blocks(path, pairs)
     with (ROOT / "behaviour-labels/deployments.csv").open() as f:
@@ -119,7 +125,7 @@ def rebuild(path, folder, shift=0):
         readers = [pressure(tag, folder, wear, faults) for tag in (left, right)]
         for block in sorted(k for tag, k in bins if tag == left and (right, k) in bins):
             pair = [bins[tag, block] for tag in (left, right)]
-            if not all(map(valid, pair)) or copied(*pair):
+            if not all(map(valid, pair)) or copied(*pair, strict=strict):
                 continue
             starts = [block * 4000, block * 4000 - offset]
             past = [r(u, 3000) for r, u in zip(readers, starts)]
@@ -148,7 +154,7 @@ def weights_for(day, side):
     )
 
 
-def verify(rows):
+def verify(rows, expected):
     day, side, block, x, s, h, y = map(np.array, zip(*rows))
     f = h.copy()
     group = np.minimum(day, 3)
@@ -165,28 +171,51 @@ def verify(rows):
         f[~fit] += design[~fit] @ beta
     weights = weights_for(day, side)
     assert np.isclose(weights.sum(), 1)
-    mse = [weights @ (p - y) ** 2 for p in (h, f, f + 0.5 * s, f - 0.5 * s)]
+    moved = s.copy()
+    for d, j in itertools.product(range(5), range(2)):
+        q = (day == d) & (side == j)
+        moved[q] = np.roll(s[q], 1)
+    mse = [weights @ (p - y) ** 2 for p in (h, f, f + 0.5 * s, f - 0.5 * s, f + 0.5 * moved)]
     worst = np.argmax((f + 0.5 * s - y) ** 2 - (f - y) ** 2)
     print("counts", np.bincount(day), "tightening", int(sum(s > 0)))
     print("MSE", *(f"{v:.7f}" for v in mse))
     print("largest harm", day[worst], side[worst], block[worst] * 40, round(float(y[worst]), 6))
-    assert np.bincount(day).tolist() == [140, 174, 56, 206, 138]
-    np.testing.assert_allclose(mse, [6.2556692, 5.9283951, 6.0706154, 6.2861749], atol=1e-7, rtol=0)
+    assert len(day) == expected[0]
+    np.testing.assert_allclose(mse, expected[1:], atol=1e-7, rtol=0)
+    if len(day) == 714:
+        assert np.bincount(day).tolist() == [140, 174, 56, 206, 138]
+        cross = weights @ (s * (y - f))
+        assert np.isclose(cross**2 / (weights @ (s * s)), 0.0116165, rtol=0, atol=1e-7)
+        assert np.sum(abs(y - f - 0.5 * s) < abs(y - f)) == 336
 
     return dict(zip(zip(day, side, block), zip(s, y - f)))
 
 
 def sign_check(path, folder):
-    nominal = verify(rebuild(path, folder))
-    shifted = [
-        {(d, j, b): s for d, j, b, _, s, _, _ in rebuild(path, folder, offset)}
-        for offset in (-2, 2)
-    ]
-    keys = sorted(nominal.keys() & shifted[0].keys() & shifted[1].keys())
+    nominal = verify(
+        rebuild(path, folder), [714, 6.2556692, 5.9283951, 6.0706154, 6.2861749, 6.2374587]
+    )
+    early = verify(
+        rebuild(path, folder, -2), [705, 7.0997842, 6.7557588, 7.1343737, 6.8771438, 7.0809966]
+    )
+    late = verify(
+        rebuild(path, folder, 2), [712, 7.1103802, 6.6611920, 6.7720184, 7.0503656, 7.0087886]
+    )
+    verify(
+        rebuild(path, folder, strict=True),
+        [602, 6.3353140, 6.0118376, 6.1254459, 6.3982293, 6.3186094],
+    )
+    keys = sorted(nominal.keys() & early.keys() & late.keys())
     day, side, _ = np.array(keys).T
     weights = weights_for(day, side)
-    signs, residual = np.array([nominal[k] for k in keys]).T
-    matrix = np.array([signs] + [[r[k] for k in keys] for r in shifted])
+    matrix, errors = np.array([[run[k] for k in keys] for run in (nominal, early, late)]).transpose(
+        2, 0, 1
+    )
+    signs, residual = matrix[0], errors[0]
+    assert (matrix[:, side == 1] == signs[side == 1]).all() and (side == 1).sum() == 306
+    np.testing.assert_allclose(
+        (matrix * errors) @ weights, [0.12017555, -0.08330590, 0.15870614], atol=1e-7, rtol=0
+    )
     changed = np.sum(matrix != signs, axis=1)
     product = matrix @ (weights * residual)
     print("common", len(keys), "changed", changed, "sign only", product)
