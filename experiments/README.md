@@ -1217,6 +1217,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-2748 · Was a listener direction eligible before onset?](recheck-slow-listener-prefix/README.md#replay) · [Frozen plan](recheck-slow-listener-prefix/plan.md) · The primary split is 185 certified, 96 below 30 clicks and 330 indeterminate in the pinned T-2038 tables.
 
+[T-3850 · Rounding at two peak filters](listener-rounding/README.md) · [Plan](listener-rounding/plan.md) · [Output](listener-rounding/result.txt) · [Checks](listener-rounding/verify.txt). Exact bounds on the pooled one-minute result and three local counterexamples in reused AEON files.
+
 [T-2892 follow-up · Tag coverage after a companion leaves](../theories/failed/untagged-post-coverage.md) · [#3067](https://github.com/DenisSergeevitch/whales2human/pull/3067) · [Frozen plan](recheck-untagged-post-coverage/plan.md) · [Replay](../theories/failed/untagged-post-coverage.md#replay-and-sources). On 52 reused departures, expect 0.5 against 3.081 after matching, versus 3.527 expected under the original rule.
 
 [T02 · Do overlapping codas fill one another's gaps during descent?](../theories/failed/descent-coordination.md) · [Two-CSV check and full replay](descent-coordination/README.md) · [Acoustic examples](descent-coordination/sound.md)

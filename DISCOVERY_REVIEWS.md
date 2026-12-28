@@ -6077,6 +6077,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3045](https://github.com/DenisSergeevitch/whales2human/pull/3045) · No discovery changed. The [T-2748 eligibility audit](experiments/recheck-slow-listener-prefix/README.md) finds 96 of 611 published direction cases below the count gate at the recorder onset. The interval leaves the leverage open. In a post hoc season- and duration-matched comparison, 98 of 400 transfers are as low as the observed −0.0259, and 15.88% fall below the count gate on average against 15.71% observed.
 
+2026-12-27 · @Serouce · [#3850](https://github.com/DenisSergeevitch/whales2human/pull/3850) · No discovery changed. [T-3850](experiments/listener-rounding/README.md) bounds the one-minute reconstruction at two rounded filters on reused recordings. The pooled decision holds. Three individual direction comparisons can take either sign.
+
 
 2026-12-25 · @SeiOkami · [#3046](https://github.com/DenisSergeevitch/whales2human/pull/3046) · No discovery changed. The [completion-order audit](theories/current/dolphin-pop-tempo.md#can-we-tell-which-interval-ended-first) resolves 0 of 96 dolphin pop pairs under the planned rank join. Six orders in the count-only check depend on alternative matches to a single direction block. All 21 trains were reused from #2526.
 
