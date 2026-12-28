@@ -21,6 +21,7 @@ A **coda** is a short pattern of clicks. A **gap** is the time from one click to
 | Trigger at click 12 or later | 49/51 vs 30.00 | 14/17 vs 9.33 | [T-184](../../discoveries/closing-ceiling.md) |
 | Codas of 12 or more clicks only, peers too | 49/51 vs 30.00 | 18/22 vs 13.33, inconclusive | [T-184](../../discoveries/closing-ceiling.md) |
 | No row used twice | +4 to +11 in 28 pairs | +6 to +10 in 71 pairs | [T-843](disjoint-peers.md), [closing-disjoint](../../discoveries/closing-disjoint.md) |
+| One use across recorders after [T-3074](../../tools/coda-pairs.md) | +3 to +11 in 27 S01 pairs, +3 to +11 in 26 pairs common to S01 and S19A | Not tested here | [T-3827, view audit](../../experiments/w01-single-use/results.md) |
 | Peers from other years (Dominica: other dates) with the most similar rhythm before the trigger | 64/67 vs 39.85, descriptive | 263/279 vs 242.90, **inconclusive** (−0.95 to +11.7 points) | [#1591](w01-rhythm-template.md) |
 | Peers also matched on the last gap before the trigger | not tested | 62/64 vs 60.33, too little room to decide | open [#3285](https://github.com/DenisSergeevitch/whales2human/pull/3285), same owner |
 | 100 ms indicator added to a stopping model that sees the gap | (training split) | −0.050 and +0.026 bits per coda, both intervals include zero | [T-1177](../failed/w01-count-clock.md) |
