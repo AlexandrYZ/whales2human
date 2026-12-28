@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-28 | @crimeacs · [#4403](https://github.com/DenisSergeevitch/whales2human/pull/4403) | [T-4403 · Clock times for Pacific codas](experiments/pacific-clock/README.md) | Bermant, Bronstein, Wood, Gero and Gruber [S20](#s20-final-interval-pretraining), Supplementary File S7 (`c60e9712…`, CC BY 4.0): times joined to the rows of Hersh, Gero, Rendell, Cantor, Weilgart and colleagues [S02](#s02-pacific-codas) (`96bbf264…`) by number, day, clicks and gaps. The joined times are published with credit, no gaps of S02. [S19A](#s19a-retagged-deployment) for comparison. No sound. |
 | 2026-12-27 | @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) | T-3937 · [Net rise after a call](theories/failed/net-rise.md) | DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) timing (terms unclear, link only), Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure (CC BY 4.0). Same six tags. |
 | 2026-12-27 | @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) | T-3897 · [Where history changes errors](theories/failed/history-transfer.md) | DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) timing (terms unclear, link only), Jacobs et al. [S06](#s06-depth-and-posture) v2 pressure (CC BY 4.0), [T-3074 links](tools/coda-pairs.md) by @lemonleks. Same six tags. |
 | 2026-12-27 | @SeiOkami with Codex · [#3942](https://github.com/DenisSergeevitch/whales2human/pull/3942) | [T-3942](theories/current/coda-form-coverage.md) | Reuse [S01](#s01-dominica-dialogues) DominicaCodas.csv, [S02](#s02-pacific-codas) pacific_coda_data.csv v2 and clean [S782M](#s782m-mediterranean-dialects) S782M.csv on the T-2673 date inventory. Compare form coverage and timing contributions; release aggregates only. |
@@ -4382,6 +4383,7 @@ The paper's contribution statement credits Shane Gero and the Dominica Sperm Wha
 **Types:** `coda_type` is given for calls of 3 to 10 clicks only. The 808 dated calls without one have 2 or 11 to 29 clicks. Do not count them as one type ([#1664](https://github.com/DenisSergeevitch/whales2human/pull/1664)).
 **Before use:** `coda_number` is text. 3,077 dated calls on 55 days have a prefix such as `TON0001` or `WatGal001`. Reading the column as a number drops them ([#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479), [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599)).
 **Before use:** on 21 days from June 1992 to April 1993 the gaps are measured in steps of 12.5 ms, 2,276 rows in all. Each gap may be off by up to 9 ms, and different calls look equal. The days are not spread evenly over places and clans. [T-3399](experiments/pacific-steps/README.md) lists them, says when to leave them out and writes a copy without them.
+**Times exist for 16,219 rows, and the rows are not in time order:** [T-4403](experiments/pacific-clock/README.md) joins clock times from the supplement of [S20](#s20-final-interval-pretraining) and says where they can be trusted.
 
 ## S03 Galapagos codas
 
@@ -4966,6 +4968,8 @@ The [IDcall OSF deposit](https://osf.io/5fter/) supplies [`IDcallR_SpermWhaleCod
 ## S20 Final-interval pretraining
 
 **Peter C. Bermant, Michael M. Bronstein, Robert J. Wood, Shane Gero and David F. Gruber**, [Deep Machine Learning Techniques for the Detection and Classification of Sperm Whale Bioacoustics](https://doi.org/10.1038/s41598-019-48909-4), *Scientific Reports* (2019). We cite final-interval forecasting as prior methodological work. The first use here took no code, models or supplementary data. [T-2635](theories/current/two-whales.md) checks its whale identification. It uses the [supplementary Dominica table](https://pmc-oa-opendata.s3.amazonaws.com/PMC6715799.1/41598_2019_48909_MOESM2_ESM.xlsx) (SHA-256 `9c4e75adf35de264d42d90a625ce360c3479c216719f21129cdaa64f5036b2f0`), whose 8,719 rows match [S01](#s01-dominica-dialogues) `DominicaCodas.csv` in name, duration and intervals, so they are the same recordings. The [authors' program](https://github.com/dgruber212/Sperm_Whale_Machine_Learning/blob/26adf5d9956af5014eace6581cfe879367a876a0/RNNClassifier.py) was read as text and not run. The paper is CC BY 4.0. We found no licence file with the program.
+
+[T-4403](experiments/pacific-clock/README.md) uses the [supplementary Pacific table](https://pmc-oa-opendata.s3.amazonaws.com/PMC6715799.1/41598_2019_48909_MOESM3_ESM.xlsx) `ETP.xlsx` (Supplementary File S7, SHA-256 `c60e9712dd09a44ac912d4591f672cabc3ffea0241392fcb053ae20cfc16114e`): 16,995 codas of 1985 to 2014 with date and time, 16,219 of them rows of [S02](#s02-pacific-codas). **Before use:** on 31 days the gaps of 2,561 rows are exactly twice those of S02.
 
 ## S1821W Wear estimates
 
