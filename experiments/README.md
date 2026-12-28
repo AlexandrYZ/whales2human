@@ -4176,6 +4176,8 @@ See the [opening memory replay](../theories/failed/address-memory.md#coverage-an
 
 [T02 · Middle-click timing audit](trio-middle/README.md#coverage-and-replay) · [Plan](trio-middle/plan.md). The best 1 ms gain over history was −0.007910. Rebuild the 182 S01 and 175 S19A choices and check the bounds by enumeration.
 
+[T02 · Participation before a repeat](../theories/failed/before-repeat.md#replay) · [Plan](before-repeat/plan.md) · [Score](before-repeat/score.py) · [Independent check](before-repeat/check.py). On the pinned S01 dialogue CSV expect 83 resolved intervals, 13 shared turns and a maximum saving of −.005081 over history when shared credits are free.
+
 See the [interleaved pair replay](../theories/current/interleaved.md#coverage-and-replay) for S01 quartet forecasts.
 
 See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-replay) for S01 timing after a four-role cycle.
