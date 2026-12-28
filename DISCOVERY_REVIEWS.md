@@ -4788,6 +4788,7 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 for [#1645](https://github.com/DenisSergeevitch/whales2human/pull/1645). No discovery changed and the progress bar is unchanged. [Do associated units grow alike?](theories/current/unit-drift.md) cannot be answered with the open tables: full convergence would be noticed in 13–18% of simulations by encounter (9–10% by date), against 5% by chance. This is no evidence for or against it. No coda timing after 2010 was compared.*
 
+2026-12-27 · [#3957](https://github.com/DenisSergeevitch/whales2human/pull/3957) · @SeiOkami with Codex · No discovery changed. The [coverage audit](experiments/recheck-photo-coda-recurrence/README.md) found one primary and nine wider mixed forward photo dates versus 20 required. [Evidence](theories/current/coda-recurrence-photo-coverage.md).
 2026-12-24 · @SeiOkami · [#2427](https://github.com/DenisSergeevitch/whales2human/pull/2427) · No discovery changed. [Annual co-photography](experiments/annual-photo-dyads/README.md) recurred across six year pairs after conditioning on monthly sighting margins and roster sizes. The comparison concerns documented individual association and supplies no call-level audience evidence.
 
 2026-12-22 · @SeiOkami · [#1691](https://github.com/DenisSergeevitch/whales2human/pull/1691) · No discovery changed. [Recipient-state gate](theories/failed/buzz-recipient-gate.md) lost to the uniform cue update on the spent Norwegian deployments. No listener check passed.
