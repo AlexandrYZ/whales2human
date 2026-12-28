@@ -4,6 +4,8 @@
 
 **One pair with identical lists except for one key is enough to change a decision.** In a constructed example the upper tail is 0.01 in one order and 0.10 in the other, against a 0.025 cutoff in each of two comparisons. This is a property of the draw in [T-4413](https://github.com/DenisSergeevitch/whales2human/pull/4413) by @sergey-nechaev, pinned to [9abf1910](https://github.com/sergey-nechaev/whales2human/blob/9abf1910f210af93c35711a89c2be8082bb95335/experiments/who-turns/turns.py). No whale data or reserved outcomes were used. We cannot tell from this test whether the problem occurs in the field sample.
 
+**Correction before scoring.** [@sergey-nechaev confirmed](https://github.com/DenisSergeevitch/whales2human/pull/4499#pullrequestreview-6530230509) that the faulty draft was never used for a count. [Revised rule 7](https://github.com/sergey-nechaev/whales2human/blob/8a65cdd53bfdcbb84eb3254b6a56116e36205537/experiments/who-turns/plan.md#changes-before-the-count) preserves both margins. The author found no linked pairs in question 1 and two in question 2. For the latter the estimated old mean shift was 0.00005 against a draw spread of 0.07. The tenfold tail change describes the constructed example alone.
+
 ## Where the difference enters
 
 The parent asks how far down versus up the tagged whale moves 6 to 18 minutes after a coda, compared with similar moments. In `lot`, the forecast averages each record's own control keys uniformly. The draw for the second tag of a linked pair inherits the first tag's key when available and otherwise draws uniformly from its own list. A key is the reference tag, cycle and running number within the cycle. Matching by running number need not mean the same second.

@@ -6,6 +6,8 @@
 
 Partial overlap can distort the second distribution and cross both 0.025 thresholds when the order changes. Invariance would refute this example. [T-4413](https://github.com/DenisSergeevitch/whales2human/pull/4413) by @sergey-nechaev at 9abf1910. Public draw rules and two functions on synthetic lists only. No S19A data.
 
+**Correction before scoring.** [@sergey-nechaev confirmed](https://github.com/DenisSergeevitch/whales2human/pull/4499#pullrequestreview-6530230509) that the faulty draft was never used for a count. [Revised rule 7](https://github.com/sergey-nechaev/whales2human/blob/8a65cdd53bfdcbb84eb3254b6a56116e36205537/experiments/who-turns/plan.md#changes-before-the-count) preserves both margins. The author found no linked pairs in question 1 and two in question 2. For the latter the estimated old mean shift was 0.00005 against a draw spread of 0.07. The tenfold tail change describes the constructed example alone.
+
 ## Next check
 
-Count eligible linked pairs per question and compare both orders against uniform margins. Keep the original result and label any new analysis separately. See [Movement and hunting](listener-summary.md) and [Chance, ranges and power](chance-summary.md) for the wider questions.
+For future linked draws, test uniform margins and invariance to record order after matching. Keep the original result and label any new analysis separately. See [Movement and hunting](listener-summary.md) and [Chance, ranges and power](chance-summary.md) for the wider questions.
