@@ -66995,3 +66995,15 @@ python3 -I experiments/cross-ocean-coda-max-ici-position/check.py --data-dir "$D
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=2.776e-17`.
 
+### T-4081 · Opening interval contrast ln(ICI_1 / ICI_2) in regular (even) codas across three oceans
+
+[Result](../theories/failed/cross-ocean-coda-first-vs-second-ici.md) · [plan](cross-ocean-coda-first-vs-second-ici/plan.md) · [scorer](cross-ocean-coda-first-vs-second-ici/score.py) · [independent stdlib check](cross-ocean-coda-first-vs-second-ici/check.py). Reuses pinned `S02`, `S782M` (`clean`), `S01` (`utf-8-sig`), and overlapping `S19A` outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/cross-ocean-coda-first-vs-second-ici/score.py --self-test
+python3 -I experiments/cross-ocean-coda-first-vs-second-ici/score.py --data-dir "$D" --json-out "$D/t4081.json"
+python3 -I experiments/cross-ocean-coda-first-vs-second-ici/check.py --data-dir "$D" --score-json "$D/t4081.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"`, and `CHECK_PASS max_diff=5.204e-18`.
+
