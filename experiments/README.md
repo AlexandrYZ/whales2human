@@ -64360,4 +64360,4 @@ python3 -I experiments/s01-5r1-edge-vs-interior-ratio/score.py --data-dir "$D" -
 python3 -I experiments/s01-5r1-edge-vs-interior-ratio/check.py --data-dir "$D" --score-json "$D/t4182.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0182`, `p = 0.0631`), and `CHECK_PASS max_diff=3.469e-18`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0174`, `p = 0.0815`), and `CHECK_PASS max_diff=3.469e-18`.
