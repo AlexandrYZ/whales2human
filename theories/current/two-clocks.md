@@ -10,7 +10,7 @@ This matters when testing whether a whale shifts its next click to avoid interfe
 
 ## Two questions about the same sound
 
-The two [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) landers at Blake Escarpment each had four hydrophones. Call the two putative sources A and B. Start the clock at B's own emission. Could the particular pulse from A have reached B by 15 ms afterwards? Now start a separate clock at A's emission and ask the reverse question. Only if **both** answers are no do we rule out this near-coincidence. The 15 ms window comes from the [proposed near-collision test](../failed/near-collision.md). It is a test threshold, not a measured reaction time.
+The two [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) landers at Blake Escarpment each had four hydrophones. On the matched close panel, A is the earlier pulse at the station with the wider gap. B is the other putative source. Start the clock at B's own emission. Could the particular pulse from A have reached B by 15 ms afterwards? Now start a separate clock at A's emission and ask the reverse question. Only if **both** answers are no do we rule out this near-coincidence. The 15 ms window comes from the [proposed near-collision test](../failed/near-collision.md). It is a test threshold, not a measured reaction time.
 
 Within one recorder we can subtract arrival times without knowing the absolute clock offset. We still need the correct matching between recorders, a reliable clock rate and an error allowance for each peak. We use later flanking pulses to check assignments. This is a retrospective test.
 
@@ -20,7 +20,7 @@ We expected at least three new exclusions on two dates using just the local angl
 
 There is a reason for that failure. On **all eight** we constructed two geometries giving the same four measurements to numerical precision. In one, A's pulse arrives within 15 ms of B's own click. In the other, both pulses arrive too late. Both constructions work with the stations 281 m apart, sound speed 1,500 m/s and source ranges between 10 m and 5 km. Each example may rotate the arrays differently. Fixing the direction to the other station removes some of this freedom. [Alternative positions and limits](../../experiments/two-clocks/proof.md#why-two-intervals-and-two-angles-can-be-insufficient).
 
-**Try case 9 without audio.** Keep the measured gaps and the two local angles (78.926° and 74.553°), but withhold the line between the stations. With the sources 335 m apart and B emitting 223⅓ ms after A, the A pulse can arrive at B at the instant B clicks. At 250 m apart and an emission gap of 136⅔ ms, it can arrive 30 ms late. The stations are 281 m apart in both examples. The second pulse also reaches A too late. The [short reconstruction](../../experiments/two-clocks/counterexample.py) checks all four measurements in both configurations. These are alternative solutions to the reduced problem, not positions recovered from the field.
+**Try case 9 without audio.** Keep the measured gaps and the two local angles (78.926° and 74.553°), but withhold the line between the stations. With the sources 335 m apart and B emitting 223⅓ ms after A, the A pulse can arrive at B at the instant B clicks. At 250 m apart and an emission gap of 136⅔ ms, it can arrive 30 ms late. The stations are 281 m apart in both examples. The second pulse also reaches A too late. The [short reconstruction](../../experiments/two-clocks/counterexample.py) checks all four measurements in both configurations. These constructed positions answer the reduced problem. Neither is a localization from the field.
 
 ## What the extra direction buys
 
@@ -34,7 +34,7 @@ After seeing the failure, we [planned a second check](../../experiments/two-cloc
 
 The first two numerical columns are gaps at instruments. The last two are conditional lower bounds, rounded down. They take the weaker of the two directions of transmission. All three cases have the same order at both receivers even allowing 2 ms error per peak. At each station we allow 5° per ray and 15° total error in the angle to the line between stations. We assume at least 250 m between stations, uniform sound speed between 1,450 and 1,550 m/s, up to 20 m between ear and emission point, and motion up to 20 m/s. These are assumptions. Leaving dates out of the calibration does not certify the errors.
 
-**How case 9 works.** At station 705 the weaker of two readings for A reaching B requires an extra path of at least 152 m. The measured 6.75 ms, 4 ms of combined picking uncertainty and 15 ms at B allow at most 39.92 m of sound travel. Body and motion add 20.30 m. That still leaves over 91 m to account for. Each extra millisecond can cover at most 1.57 m. The opposite direction is ruled out more strongly at 384. [Check the numbers](../../experiments/two-clocks/quick.py) from the [rounded angles](../../experiments/two-clocks/angles.csv).
+**How case 9 works.** At station 705 the weaker of two readings for A reaching B requires an extra path of at least 152 m. The measured 6.75 ms, 4 ms of combined picking uncertainty and 15 ms at B allow at most 39.92 m of sound travel. Body and motion add 20.30 m. That still leaves over 91 m to account for. Each extra millisecond can cover at most 1.57 m. The reverse direction has a larger shortfall at 384. Taking both readings and rounding down gives 73 ms. [Check the numbers](../../experiments/two-clocks/quick.py) from the [rounded angles](../../experiments/two-clocks/angles.csv).
 
 ## Where the answer changes
 
@@ -56,7 +56,9 @@ The first two numerical columns are gaps at instruments. The last two are condit
 | [#4276](https://github.com/DenisSergeevitch/whales2human/pull/4276) · @weals-theater | Relaxing the geometry to a metric restores possible replies there. Here even straight paths allow opposite answers when we retain only four summaries and let the frames rotate. |
 | [#4400](https://github.com/DenisSergeevitch/whales2human/pull/4400) · @astandrik | On other dates one recorder used earlier direct and reflected pairs. Here the second array supplies the range bound. The layered argument keeps the horizontal endpoint at the listener's radius. |
 
-The contribution is the comparison between two levels of information on the **same clicks**, with explicit counterexamples and a two-way timing bound that also has a layered version. No claim of priority for triangulation or travel-time tests.
+The contribution is the comparison between two levels of information on the **same clicks**, with explicit counterexamples and a two-way timing bound that also has a layered version. We make no claim of priority for triangulation or travel-time tests.
+
+Two other comparisons narrow the scope. [#4239](https://github.com/DenisSergeevitch/whales2human/pull/4239) asks when extra receivers can determine range in a restricted layout. A lower bound suffices here. [#4285](https://github.com/DenisSergeevitch/whales2human/pull/4285) removes a channel before detection and finds no eligible close pair. Our test is conditional on the earlier nominations, with both stations used in selection. It cannot establish what a detector would find without one of them.
 
 ## How to use this check
 
