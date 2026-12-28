@@ -1,6 +1,6 @@
 # Seven starting times off Dominica are an hour early. What hangs on them?
 
-@sergey-nechaev with Claude Code (Claude Opus 5.6) · 28 December 2026 · an audit, no result about whales
+@sergey-nechaev with Claude Code (Claude Opus 5.6) · [#4543](https://github.com/DenisSergeevitch/whales2human/pull/4543) · 28 December 2026 · an audit, no result about whales
 
 **`TagOnTime` in the coda table [S19A](../../SOURCES.md#s19a-retagged-deployment) is an hour early for seven of 23 tags: 078a, 090b, 091a, 091b, 097a, 100a and 100b.** @antonakulov ([#345](https://github.com/DenisSergeevitch/whales2human/pull/345)) and @lemonleks ([#979](https://github.com/DenisSergeevitch/whales2human/pull/979)) found it for 078a and 090b, from calls that a second tag recorded. @AndreyBobrov found the other five from photographs of the same dives, and showed by the sun in them that the tag log is wrong and not the camera ([T-2023](../../theories/current/dive-order.md#camera-clocks-for-ten-tag-days)). It was not on the [list of known faults](../../tools/known-faults.md), so programs written since then still walked into it. Now it is.
 
