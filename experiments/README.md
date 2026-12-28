@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-3903 · Could one know the pitch from the sensor prefix?](../theories/current/prior-orientation.md) · [Plan](prior-orientation/plan.md) · [Replay](prior-orientation/README.md). Includes a prior-only estimator, paired suffix perturbations, independent dive refits and a geometric sign test.
+
 [T-3901 · Which hunting clicks must be heard?](../theories/current/collision-coverage.md) · [Plan](collision-coverage/plan.md) · [Replay](collision-coverage/README.md). Sharp count bounds, an exact search over delays and a second implementation.
 
 [T-3895 · One clock per tag in a shifted comparison](../theories/current/clock-couplings.md) · [Plan](clock-couplings/plan.md) · [Replay](clock-couplings/README.md). Rebuild 22 directional measurements. Solve for spread and tail limits over 27,936 closing triples and check them independently.
