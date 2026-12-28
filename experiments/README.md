@@ -298,6 +298,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3582 · The old beat after an early peak](../theories/current/early-peak.md) · [Plan](early-peak/plan.md) · [Audio replay and independent check](early-peak/README.md). Run `python3 -I experiments/early-peak/replay.py` with Python 3.12 and NumPy. Expect gains of 26.177 and 11.286 points and `INCONCLUSIVE`.
 
+[T-3973 · Assigning movement to overlapping codas](roll-separation/README.md) · [Plan](roll-separation/plan.md) · [Replay](roll-separation/README.md#replay) · [Result](../theories/current/roll-separation.md). The same trace can hide opposite contrasts of 0.018435 on six reused schedules.
+
 [T-2251 | Isolating one coda in the roll comparison](roll-context/README.md) | [Replay](roll-context/README.md#replay)
 
 
