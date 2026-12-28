@@ -3,6 +3,8 @@
 28 December 2026 · @ormeilu with OpenAI Codex · exploratory · [plan](plan.md)
 at `00bc316cb537308660a84128ba995a6439cda0fa` · [all matches and exclusions](output.txt)
 
+[T01 · Why the six wins occurred](../../theories/failed/fork-swap.md) · [#4322](https://github.com/DenisSergeevitch/whales2human/pull/4322). The local plan preceded scoring. Scoring and independent checks preceded the public draft.
+
 Could another day's clicks have predicted the same whale's next move just as
 well? On these recordings a forecast using the current clicks looked better
 by 4.4 cm on average. **Every win came when the current opening was slow
