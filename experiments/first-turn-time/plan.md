@@ -222,3 +222,5 @@ against any qualifying coda from scoring against the nearest, and the
 two 10 s conventions from the complete sensor inputs. Reproduce
 the original reference throughout. As a diagnostic also anchor
 the guard at an end. Do not select a new main result by agreement.
+
+**28 December 2026, post hoc check planned before the exclusions.** Repeat the two known `whole` turn rows (3.90 complete score before, 1.91 only after) with the same thresholds, preceding quiet rule, matching and date intervals, dropping sw16_115b and every start s with s < j < s+11 for any [s06.jumps(tag)](../../tools/s06.py#L85) boundary j from events and both sets of risk seconds. Separately also drop [s,s+11) overlapping [16754,19904) on sw14_106b or [3329,7168) on sw16_115a if present. Retain evidence for an increase only where the lower limit exceeds one.
