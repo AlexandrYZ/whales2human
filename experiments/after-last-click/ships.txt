@@ -1,0 +1,26 @@
+counted 2026-12-28 07:21:13 UTC, plan 19e2db4316
+SPERM WHALES NOTICED FROM SEISMIC SHIPS IN THE GULF OF MEXICO WHILE THE AIRGUNS WORKED. Ranges of 95%, whole ships drawn anew
+   SEEN, and the same whales heard: six reports not looked into before              8 of   41 =  20% (3 to 37), 11 ships
+ANSWER to the forecast that the hydrophones miss more than half of the sperm whales that are seen: yes
+   SEEN, and the same whales heard: all eight reports                              25 of   92 =  27% (16 to 40), 17 ships
+   SEEN, and any sperm whale heard from that ship on that day: all eight           27 of   92 =  29% (17 to 43), 17 ships
+   HEARD, by day or night, and the same whales seen: all eight                      9 of   57 =  16% (6 to 37), 15 ships
+ship by ship: seen, of these heard, heard in all
+   TGSA4-2025        Fulmar Explorer      1   1   0
+   TGSA4-2025        Sanco Swift          0   0   1
+   TGSAW1-2026       Eagle Explorer       6   0   4
+   TGSAW1-2026       Sanco Swift          9   4   1
+   ViridienLIII-2025 Fulmar Explorer      4   1   1
+   ViridienLIII-2025 Sanco Swift          1   0   2
+   WGE5-2024         Artemis Athene      14   1   1
+   WGE5-2024         REM Andes            9   3  22
+   WGE5-2024         Sanco Spirit        10   5  10
+   WGE7-2024         Artemis Athene       1   0   0
+   WGE7-2024         Rem Andes            3   2   2
+   WGE7-2024         Sanco Spirit         1   0   0
+   WGE8-2025         Artemis Odyssey      8   2   4
+   WGE8-2025         Fulmar Explorer      5   3   3
+   WGE8-2025         Rem Andes            5   3   2
+   WGE9-2026         Fulmar Explorer      5   0   1
+   WGE9-2026         Rem Andes            7   0   2
+   bpMadDog-2026     the one ship         3   0   1

@@ -4,9 +4,11 @@
 
 **In these silent half hours the whale came up.** Off Dominica it was above 2 m for a minute or more in every one, off Norway in all but 4 of 1,649. So ears and eyes do not fail at the same time. Off Dominica ears alone miss it in 12% of all half hours, eyes alone in 28%, both together in none.
 
-**A camera that sees in the dark, beside the hydrophones, can find whales that they miss.** How many hangs on the camera and the weather. We measured whales, not cameras, and nothing here is a reason to search for a shorter time.
+**At sea the ears miss far more than silence explains.** On eight seismic surveys in the Gulf observers saw 92 groups of sperm whales while the airguns worked. The hydrophones of the same ships noticed 25 of them, 27% (16 to 40). Of the 46 groups that came nearer than 1,500 m, the zone of the rule, they noticed 21. Perfect ears would have heard some nine in ten.
 
-@lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 28 December 2026. Both counts by plans that were public before: [listening](../../experiments/after-last-click/plan-rules.md) ([output](../../experiments/after-last-click/rules.txt)), [listening and looking](../../experiments/after-last-click/plan-cues.md) ([output](../../experiments/after-last-click/cues.txt)).
+**So who listens in the dark needs eyes as well.** A camera that sees in the dark can find whales that hydrophones miss. How many hangs on the camera and the weather. We measured whales, not cameras, and nothing here is a reason to search for a shorter time.
+
+@lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Claude Opus 5.6), 28 December 2026. Three counts, each by a plan that was public before: [listening](../../experiments/after-last-click/plan-rules.md) ([output](../../experiments/after-last-click/rules.txt)), [listening and looking](../../experiments/after-last-click/plan-cues.md) ([output](../../experiments/after-last-click/cues.txt)), [the ships](../../experiments/after-last-click/plan-ships.md) ([output](../../experiments/after-last-click/ships.txt)).
 
 ![Depth of one sperm whale over ten hours. It dives to 600 to 1,000 m and clicks there, and is silent when it comes up. After the third dive it stays near the surface for more than two hours without a click. For most of this time, marked in red, a watch of half an hour would have heard nothing.](../../experiments/after-last-click/one-whale.png)
 
@@ -41,6 +43,25 @@ We had forecast that eyes and ears fill each other's gaps, at 10, 20 and 30 minu
 **In fog no minute is a new chance.** If the view is clear in one watch of ten and closed for the whole of the other nine, perfect ears with such eyes still miss 11%. This part was not planned ([output](../../experiments/after-last-click/cues-after.txt)).
 
 Heat cameras on ships have found blows of whales by night, [in subtropical seas too](https://doi.org/10.1175/JTECH-D-19-0054.1), mostly of baleen whales. We know no test on resting sperm whales.
+
+## At sea: seen from the ship, and heard?
+
+The seismic ships in the Gulf must listen day and night while the airguns work, and look by day. They write down whom they notice and whether the other side noticed the same animals. Eight reports of 2024 to 2026, all by one contractor, print this row by row ([ships.csv](../../experiments/after-last-click/ships.csv)).
+
+| Groups of sperm whales seen while the airguns worked | Seen | Heard too | |
+| --- | ---: | ---: | --- |
+| **Six reports that we had not looked into before the plan** | 41 | **8** | **20% (3 to 37)** |
+| All eight, 17 ships | 92 | 25 | 27% (16 to 40) |
+| Any sperm whale heard from that ship on that day | 92 | 27 | 29% (17 to 43) |
+| Nearest to the airguns under 1,500 m, not planned | 46 | 21 | 46% (26 to 67) |
+| Farther, not planned | 46 | 4 | 9% |
+
+We had forecast that the hydrophones miss more than half of the sperm whales that are seen. **They do.** A whale that is up and can be seen has clicked in the half hour before in 76% (Dominica) and 89% (Norway) of the cases, and in the half hour before or after in 86 and 92%. So silence is the smaller part of what ears miss at sea. Distance, noise and clicks that point away are the larger.
+
+- **The other way round the hydrophones are needed as well.** They noticed 57 groups, day and night, and at least 32 of these nobody saw
+- The two watches talk to each other. A sighting makes the operator listen harder, so 27% is rather too high
+- **This is with airguns at work.** In silent hours, when the rule leans on the ears, they do better: in the same reports 72 groups of whales were heard for 56 seen, against 55 for 95 with the airguns on. How many of the seen ones were heard then, the reports do not print
+- From 2009 to 2015 only two sperm whales were surely both seen and heard ([Barkaszi and Kelly 2019](https://espis.boem.gov/final%20reports/BOEM_2019-012.pdf), p. 43), so nobody could ask this
 
 ## How often a listener alone misses it, place by place
 
@@ -90,11 +111,12 @@ Click times of the 118 tags in [S429C](../../SOURCES.md#s429c-click-times-of-tag
 
 **A dive whose clicks nobody listed would look like rest.** The authors also published how many clicks each dive has. We laid this list along the click times of all 118 tags. 30 of 968 dives have next to none. No silence with such a dive in it counts. If they did, the 13% would be 14%, and off Dominica ears and eyes together would miss 1.0% (0 to 3) of the half hours: two whales, `sw14_119b` and `sw15_078c`, dived without a listed click.
 
-A reviewing agent counted everything again with programs of its own and got the same numbers.
+A reviewing agent counted the tags again with programs of its own and got the same numbers.
 
 ## What can be wrong
 
-- **At sea eyes and ears are worse.** Hydrophones behind a ship hear less than the tag. How much is left of the gain, only a trial can show
+- **Eyes at sea are worse too.** How much a camera adds to towed hydrophones, only a trial can show. The ships say what ears miss of the seen, not what eyes miss
+- **The ships are 17 from eight surveys and one contractor.** Whether a seen and a heard whale are the same is the judgement of the people on board
 - **A whale that hunts in silence** would be missed by both. If the 30 dives were such, we left them out
 - **Few whales carry the result.** The silent half hours off Dominica come from 19 silences on 12 tags. Of the 150 moments at which both miss the whale in 20 minutes 141 come from one day, 10 April 2015
 - **It is one whale.** Others in its group may click or show themselves
@@ -119,6 +141,7 @@ A heat camera beside towed hydrophones for some nights over a group of females: 
 ```sh
 cd experiments/after-last-click
 python3 rules.py score          # the table by places and the delays, from rules.csv, a minute, numpy and pandas
+python3 ships.py score          # seen and heard from ships, from ships.csv
 python3 rules.py made           # made-up whales through the same counts, and cues.py made
 ```
 

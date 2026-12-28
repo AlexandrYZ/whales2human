@@ -3,6 +3,7 @@
     python3 ships.py read FOLDER [REPORT ...]     the lists of eight monitoring reports (PDF, turned into text by pdftotext -layout) -> ships.csv, checked against each report's own totals
     python3 ships.py score                        from ships.csv
     python3 ships.py ideal FILES                  what perfect ears would hear of a whale that is up, from tags. FILES as for rules.py
+    python3 ships.py after FOLDER                 not planned: how near the whales were, and the silent hours as far as the tables of measures tell
 
 The reports: https://www.fisheries.noaa.gov/marine-mammal-protection/issued-letters-authorization-oil-and-gas-industry-geophysical-survey . Needs numpy and pandas"""
 
@@ -40,7 +41,7 @@ def lists(t):
         m = ROW.match(line)
         if m and (m[1] or m[4]):
             out.append([what, ship, m[1] or m[4], int(m[2]), int(m[3]) if m[3] else None, m[5]])
-        elif re.match(r"^\s{20,}[A-Z][A-Za-z.]+( [A-Z][A-Za-z.]+){1,2}\s*$", line) and not re.search(r"Common|Name|Number|Behavio|Source|Action|Mitigation|Detection|Sighting|Travel|Diving|Whale|Dolphin|Turtle|Survey|Rights", line, re.I):
+        elif re.match(r"^\s{20,}[A-Z][A-Za-z.]+( [A-Z][A-Za-z.]+){1,2}\s*$", line) and not re.search(r"Common|Name|Number|Behavio|Source|Action|Mitigation|Detection|Sighting|Travel|Diving|Whale|Dolphin|Turtle|Survey|Rights|Volume|Power", line, re.I):
             ship = line.strip()
     return pd.DataFrame(out, columns=["what", "ship", "date", "number", "partner", "rest"])
 
@@ -72,7 +73,7 @@ def pairs(k, t):
     """Which rows of the two lists have a partner? Told by the row itself, by any other table with the same ship, date and number, or by the text. Records of the hydrophones count from 501, one list leaves the 5 out"""
     k = k.copy()
     k["days"] = k.date.map(days)
-    known = [(r.ship, r.days, *sorted((r.number, int(r.partner)))) for r in k.itertuples() if r.partner == r.partner and min(r.number, r.partner) < 500 <= max(r.number, r.partner)]
+    known = [(r.ship, r.days, *sorted((r.number, int(r.partner)))) for r in k.itertuples() if pd.notna(r.partner) and min(r.number, r.partner) < 500 <= max(r.number, r.partner)]
     k = k[k.what.notna()].copy()
     k["number"] = np.where((k.what == "heard") & (k.number < 500), k.number + 500, k.number)
     seen, heard = k[k.what == "seen"], k[k.what == "heard"]
@@ -111,6 +112,7 @@ def read(folder, *only):
         for what, r in totals(t).items():
             print("   the report's own number of whales", what, r)
         whale["report"] = name
+        whale["ship"] = whale.ship.fillna("the one ship")
         rows.append(whale[["report", "ship", "what", "date", "number", "paired"]])
     k = pd.concat(rows)
     print(k.groupby(["report", "ship", "what"], dropna=False).size().to_string())
@@ -149,6 +151,39 @@ def score():
         print(f"   {report:<18}{ship:<18}{(x.what == 'seen').sum():4d}{((x.what == 'seen') & x.paired).sum():4d}{(x.what == 'heard').sum():4d}")
 
 
+def after(folder):
+    """Not planned. The nearest distance to the airguns stands in the list of what was seen. The tables of measures say of each delay or shutdown whether observers, hydrophones or both gave the alarm, in silent hours too"""
+    near, alarm, sums = [], [], {}
+    for name, stem in REPORTS.items():
+        t = text(next(p for p in (pathlib.Path(folder) / f"{stem}.txt", pathlib.Path(folder) / f"{stem}.pdf") if p.exists()))
+        k = lists(t)
+        p = pairs(k, t)
+        for r in p[(p.what == "seen") & p.rest.str.match("sperm whale", case=False)].itertuples():
+            m = re.search(r"(?:volume|power|ramp[- ]?up|soft start)\*?\s+(\d[\d,]*)", r.rest, re.I)
+            near.append((name, r.ship, r.paired, float(m[1].replace(",", "")) if m else np.nan))
+        for r in k[k.what.isna()].itertuples():
+            m = re.match(r"(Both|Visual|Acoustic)\s+Sperm whale", r.rest, re.I)
+            if m:
+                alarm.append((name, r.ship, m[1].lower(), "silent" if re.search(r"\b(None|Silent)\b", r.rest) else "working"))
+        for what, rows in totals(t).items():
+            last = [i for i, (state, _) in enumerate(rows) if state == "silent"][-1]
+            sums[name, what] = [sum(n for state, n in rows[last:] if state == "silent"), sum(n for state, n in rows[last:] if state not in ("silent", "total", "project total"))]
+    k = pd.DataFrame(near, columns=["report", "ship", "paired", "m"])
+    print("NOT PLANNED. How near did the seen whales come to the airguns?", k.m.notna().sum(), "of", len(k), "rows give it")
+    for name, x in (("heard too", k[k.paired]), ("not heard", k[~k.paired])):
+        print(f"   {name}: middle {x.m.median():.0f} m, one in four nearer than {x.m.quantile(.25):.0f}, one in four farther than {x.m.quantile(.75):.0f}")
+    for low, high in ((0, 500), (500, 1000), (1000, 1500), (1500, 2500), (2500, 1e9)):
+        x = k[(k.m >= low) & (k.m < high)]
+        print(f"   {low:.0f} to {high:.0f} m: {x.paired.sum()} of {len(x)} heard")
+    show("nearer than 1,500 m, the zone of the rule: seen, and heard", k[k.m < 1500].fillna({"ship": "one"}), "paired")
+    a = pd.DataFrame(alarm, columns=["report", "ship", "who", "airguns"])
+    print("Delays and shutdowns for sperm whales, by who noticed them (tables of measures)")
+    print(a.groupby(["airguns", "who"]).size().unstack(fill_value=0).to_string())
+    s = pd.DataFrame(sums, index=["silent", "working"]).T.groupby(level=1).sum()
+    print("Whale groups of any kind noticed, by the reports' own sums")
+    print(s.to_string())
+
+
 def ideal(*files):
     """At the moments when a whale with a tag is above 2 m, so that it can be seen: did it click in the half hour before, or in the half hour before or after?"""
     import rules as R
@@ -177,6 +212,8 @@ def main():
             k.to_csv(HERE / "ships.csv", index=False)
     elif step == "score" and not rest:
         score()
+    elif step == "after" and len(rest) == 1:
+        after(*rest)
     elif step == "ideal" and len(rest) == 7:
         ideal(*rest)
     else:

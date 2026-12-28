@@ -1,0 +1,59 @@
+read 2026-12-28 07:20:59 UTC. The first try, a minute before, stopped at a table without partners. Mended: empty cells, and 'Reduced Volume' taken for a ship
+WGE5-2024: 296 rows, 156 seen and 140 heard, on Artemis Athene, REM Andes, Sanco Spirit. Lines with a sperm whale in the lists 66
+   the report's own number of whales seen [('silent', 9), ('soft start*', 0), ('full volume', 9), ('total', 18), ('silent', 3), ('soft start', 0), ('full volume', 11), ('total', 14), ('silent', 7), ('soft start', 0), ('full volume', 14), ('total', 21), ('silent', 19), ('soft start*', 0), ('full volume', 34), ('project total', 53)]
+   the report's own number of whales heard [('silent', 15), ('soft start', 2), ('full volume', 20), ('total', 37), ('silent', 11), ('soft start', 0), ('full volume', 10), ('total', 21), ('silent', 4), ('soft start', 0), ('full volume', 1), ('total', 5), ('silent', 30), ('soft start', 2), ('full volume', 31), ('project total', 63)]
+TGSA4-2025: 206 rows, 46 seen and 160 heard, on Fulmar Explorer, Sanco Swift. Lines with a sperm whale in the lists 2
+   the report's own number of whales seen [('silent', 0), ('ramp-up', 0), ('full volume', 0), ('total', 0), ('silent', 2), ('ramp-up', 0), ('full volume', 1), ('total', 3), ('project total', 3)]
+   the report's own number of whales heard [('silent', 1), ('ramp-up', 0), ('full volume', 1), ('total', 2), ('silent', 3), ('ramp-up', 0), ('full volume', 0), ('total', 3), ('project total', 5)]
+WGE7-2024: 58 rows, 18 seen and 40 heard, on Artemis Athene, Rem Andes, Sanco Spirit. Lines with a sperm whale in the lists 7
+   the report's own number of whales seen [('silent', 1), ('ramp up*', 0), ('full volume', 3), ('total', 4), ('silent', 0), ('ramp up', 0), ('full volume', 1), ('total', 1), ('silent', 1), ('ramp up', 0), ('full volume', 1), ('total', 2), ('silent', 2), ('ramp up', 0), ('full volume', 5), ('project total', 7)]
+   the report's own number of whales heard [('silent', 0), ('ramp up*', 0), ('full volume', 2), ('total', 2), ('silent', 0), ('ramp up', 0), ('full volume', 0), ('total', 0), ('silent', 0), ('ramp up', 0), ('full volume', 0), ('total', 0), ('silent', 0), ('ramp up', 0), ('full volume', 2), ('project total', 2)]
+ViridienLIII-2025: 163 rows, 64 seen and 99 heard, on Fulmar Explorer, Sanco Swift. Lines with a sperm whale in the lists 8
+   the report's own number of whales seen [('silent', 0), ('ramp-up', 0), ('full volume', 2), ('total', 2), ('silent', 0), ('ramp-up', 1), ('full volume', 3), ('total', 4), ('project total', 6)]
+   the report's own number of whales heard [('silent', 0), ('ramp-up', 0), ('full volume', 2), ('total', 2), ('silent', 4), ('ramp-up', 0), ('full volume', 1), ('total', 5), ('project total', 7)]
+WGE8-2025: 134 rows, 75 seen and 59 heard, on Artemis Odyssey, Fulmar Explorer, Rem Andes. Lines with a sperm whale in the lists 27
+   the report's own number of whales seen [('silent', 7), ('ramp up*', 1), ('full volume', 9), ('total', 17), ('silent', 1), ('ramp up', 2), ('full volume', 3), ('total', 6), ('silent', 6), ('ramp up', 1), ('full volume', 4), ('total', 11), ('silent', 14), ('ramp up', 4), ('full volume', 16), ('project total', 34)]
+   the report's own number of whales heard [('silent', 5), ('ramp up', 0), ('full volume', 4), ('total', 9), ('silent', 4), ('ramp up*', 2), ('full volume', 1), ('total', 7), ('silent', 3), ('ramp up', 0), ('full volume', 2), ('total', 5), ('silent', 12), ('ramp up', 2), ('full volume', 7), ('project total', 21)]
+TGSAW1-2026: 299 rows, 80 seen and 219 heard, on Eagle Explorer, Sanco Swift. Lines with a sperm whale in the lists 20
+   the report's own number of whales seen [('silent', 2), ('ramp up*', 0), ('full volume', 9), ('total', 11), ('silent', 7), ('ramp up', 0), ('full volume', 7), ('total', 14), ('silent', 9), ('ramp up', 0), ('full volume', 16), ('project total', 25)]
+   the report's own number of whales heard [('silent', 4), ('ramp up*', 0), ('full volume', 2), ('total', 6), ('silent', 4), ('ramp up*', 2), ('full volume', 2), ('total', 8), ('silent', 8), ('ramp up', 2), ('full volume', 4), ('project total', 14)]
+WGE9-2026: 66 rows, 37 seen and 29 heard, on Fulmar Explorer, Rem Andes. Lines with a sperm whale in the lists 15
+   the report's own number of whales seen [('silent', 7), ('ramp up', 0), ('full volume', 5), ('total', 12), ('silent', 2), ('ramp up', 0), ('full volume', 7), ('total', 9), ('silent', 9), ('ramp up', 0), ('full volume', 12), ('project total', 21)]
+   the report's own number of whales heard [('silent', 4), ('ramp up*', 0), ('full volume', 1), ('total', 5), ('silent', 9), ('ramp up', 1), ('full volume', 1), ('total', 11), ('silent', 13), ('ramp up', 1), ('full volume', 2), ('project total', 16)]
+bpMadDog-2026: 59 rows, 14 seen and 45 heard, on . Lines with a sperm whale in the lists 4
+   the report's own number of whales seen [('silent', 1), ('ramp-up*', 1), ('full volume', 2), ('total', 4)]
+   the report's own number of whales heard [('silent', 2), ('ramp-up*', 0), ('full volume', 1), ('total', 3)]
+report             ship             what 
+TGSA4-2025         Fulmar Explorer  seen      1
+                   Sanco Swift      heard     1
+TGSAW1-2026        Eagle Explorer   heard     4
+                                    seen      6
+                   Sanco Swift      heard     1
+                                    seen      9
+ViridienLIII-2025  Fulmar Explorer  heard     1
+                                    seen      4
+                   Sanco Swift      heard     2
+                                    seen      1
+WGE5-2024          Artemis Athene   heard     1
+                                    seen     14
+                   REM Andes        heard    22
+                                    seen      9
+                   Sanco Spirit     heard    10
+                                    seen     10
+WGE7-2024          Artemis Athene   seen      1
+                   Rem Andes        heard     2
+                                    seen      3
+                   Sanco Spirit     seen      1
+WGE8-2025          Artemis Odyssey  heard     4
+                                    seen      8
+                   Fulmar Explorer  heard     3
+                                    seen      5
+                   Rem Andes        heard     2
+                                    seen      5
+WGE9-2026          Fulmar Explorer  heard     1
+                                    seen      5
+                   Rem Andes        heard     2
+                                    seen      7
+bpMadDog-2026      the one ship     heard     1
+                                    seen      3
+numbers used twice in one list: 0 rows without a ship: 0

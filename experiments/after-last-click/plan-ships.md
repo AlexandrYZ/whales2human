@@ -25,3 +25,12 @@
 - With the airguns working it is louder than at night before the start, when the rule leans on the ears alone. The lists of the silent hours are not printed
 
 The reader of the lists was tried on the two reports that we had seen. It agrees with their own summary tables ship by ship: 9, 10 and 14 sperm whale groups seen among 9, 11 and 14 whale groups, 22, 10 and 1 heard of 22, 10 and 1.
+
+## After the count
+
+*Read and counted once, on 28 December 2026 at 07:21 UTC, plan `19e2db4316` ([what was read](ships-read.txt), [output](ships.txt), [perfect ears](ships-ideal.txt)). The text above is as it was then.*
+
+- **The forecast holds.** In the six reports not looked into before, 8 of 41 seen groups were heard, 20% (3 to 37). In all eight 25 of 92, 27% (16 to 40)
+- **Perfect ears:** of the time above 2 m a click came in the half hour before in 76% off Dominica and 89% off Norway, before or after in 86 and 92%
+
+The first try to read all eight stopped at a report without any partner in its lists. Two things were mended then, before any number was counted: empty cells, and the words "Reduced Volume" that were taken for a ship. Looks that we had not planned are in [ships-after.txt](ships-after.txt): how near the whales came, and the alarms in silent hours.
