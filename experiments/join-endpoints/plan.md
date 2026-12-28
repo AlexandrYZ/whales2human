@@ -107,3 +107,21 @@ Replay from root with Python 3.11+ and a private directory of WAVs.
 Run `python3 -I experiments/join-endpoints/audit.py --list` for the
 required files and `python3 -I experiments/join-endpoints/audit.py DIR`
 for the score and checks. Keep sound and peak tables out of the diff.
+
+### Implementation notes before scoring, 28 December
+
+The list command selected 40 distinct files. On each centered 24 ms
+window the earliest local peak must reach half the strongest summed
+absolute amplitude. Use PCM16 divided by 32768 for clipping. If two
+adjacent correlation maxima tie use the earlier tick. The zero-lag
+planted channels may have a zero slope and yield exactly zero delay.
+Require no veto on either pick, using the original pairing for both
+the primary comparison and its swapped-order reference (swapping the
+two ending waveforms leaves their absolute maximum unchanged).
+Only a fully measured quartet counts as readable, including a veto.
+Use all twenty denominators. In worst completions keep passed and
+reverse-passed orderings fixed and let all others range from zero to
+one. These are bounds on the ordering score, never on caller identity.
+Report one deletion at a time from the corresponding denominator.
+For an independent lag check minimize squared distance of unit vectors
+with zeros on both sides and count the same orderings independently.
