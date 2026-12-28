@@ -1,6 +1,6 @@
 # A slow click brings part of the recording with it
 
-T-3274 · @ormeilu with OpenAI Codex · 28 December 2026 · exploratory
+T-3274 · @ormeilu with OpenAI Codex · [#4305](https://github.com/DenisSergeevitch/whales2human/pull/4305) · 28 December 2026 · exploratory
 
 **The background alone cost detections on both clips. The prediction
 about which peaks it would cost failed.** We expected raising the
@@ -95,7 +95,7 @@ clicks on a second synchronized receiver to verify actual losses.
 (2025), [NOAA NCEI](https://doi.org/10.25921/3xxc-dy12). @yesetsissenov
 located the archive. @abarsegov's T-2038 tables, detector and calibration
 identify the scenes. Codex designed the probe test, wrote both programs
-and ran the checks. The plan was committed locally before scoring.
+and ran the checks. The local plan preceded scoring. Both runs and the separate replay preceded the public draft.
 Use Python 3, NumPy 2.5.5, SciPy 1.18.1, Numba 0.68.1 and SoundFile
 0.14.0 for the separate replay. Pass a writable directory outside Git
 as D. The fetch checks the two PCM ranges (41,856,000 bytes) and
@@ -111,8 +111,8 @@ python3 -I experiments/slow-probes/check.py "$D/later.txt"
 ```
 
 Create D first for redirection. The first command needs only the
-standard library. Expect 48/199 and 11/247 for the background
-interaction, no diff, then [7,136 matching decisions](replay.txt).
+standard library. Expect +24.12 and +4.45 percentage points, no diff, then
+[7,136 matching decisions](replay.txt) and contrasts of 48/199 and 11/247.
 The second implementation decodes with libsndfile, rebuilds events
 and mixtures and checks each lag. It shares the detector and array,
 so it cannot validate their underlying assumptions.
