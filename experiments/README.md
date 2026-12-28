@@ -266,8 +266,8 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 
 [T-3725 · Two recorders and a missing direction](ble-angle-loss/README.md) · [Plan](ble-angle-loss/plan.md). Rebuild 409 pairs and check the next ten seconds in 48 disagreements.
-[T-3725 · Which recorder loses a beat?](ble-beat-loss/README.md) · [Plan](ble-beat-loss/plan.md). Rebuild 355 forecasts from two raw audio prefixes and check one return on both stations.
 
+[T-3725 · Which recorder loses a beat?](ble-beat-loss/README.md) · [Plan](ble-beat-loss/plan.md). Rebuild 355 forecasts from two raw audio prefixes and check one return on both stations.
 
 [T-3737 · Missing marks before dives](../theories/failed/listing-motion.md#replay) · [Plan](listing-motion/plan.md) · [Recount](listing-motion/recount.txt). Expect 88/102 versus 152/161 shallow misses and 0 dives in 308 opportunities across 11 ascents.
 
