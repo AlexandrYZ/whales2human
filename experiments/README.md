@@ -189,6 +189,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3606 · A shared role assignment per scene still allows the partner gain to change sign](role-envelope/README.md) · [Plan](role-envelope/plan.md) · [Output](role-envelope/result.txt). On 1,209 common starts the coherent range is −0.011051 to +0.009520 bits versus −0.013949 to +0.012597 for independent changes per forecast.
 
 
+[T-3570 · False alarms on intact continuations](id-letterjoin/README.md) · [Plan](id-letterjoin/plan.md)
+
 [T-3570 · The spectral prefix beats pace across oceans but loses to a simple repeat rule](spectrum-export/README.md) · [Plan](spectrum-export/plan.md) · [Output](spectrum-export/result.txt). Across 23 Galápagos dates and 1,615 target positions, equal-date log loss fell from 1.1143 to 0.6335 nats. A post hoc repeat rule scored 0.5012.
 
 
@@ -322,6 +324,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 
 [T-3420 · An early bearing check for BLE AMAR705](ble-departure-bearing/README.md) · [Plan](ble-departure-bearing/plan.md). Median error was 20.41° on 100 accepted five-second blocks, above 15°. The moving track beat a constant bearing by only 0.29°.
+
+[T02 · Can two roles complete one familiar rhythm?](../theories/current/finish-for-me.md#replay-and-limits) · [Plan](finish-for-me/plan.md). No full match in 177 S19A or 24 May joins. Both parts fit separately in 161 and 19.
 
 [T-3237 · First or returning third number](../theories/current/first-or-back.md) · [Three replays](first-or-back/README.md). The short history ties the full block on FORK. Only four decisions outside FORK share a block with the other condition.
 
@@ -478,6 +482,10 @@ limit, spacing doubles separation, low and high change shrinkage.
 Best and worst identify tag and CSV line on each side. The JSONL keeps
 the full precision audit including link exclusions, windows and fold fits.
 
+
+## T-3838 · Do the 17 BLE minutes survive missing tracks and the label cutoff?
+
+[Plan](ble-shortlist-retest/plan.md) · [Replay](ble-shortlist-retest/README.md) · [Result](../theories/current/ble-shortlist-retest.md) Review update. The planned three-minute minimum was unreachable. Only rows 2, 7 and 8 have complete geometry on both links. Of these, only 2 and 8 also have both continuations and coverage.
 
 ## Paired departures
 
@@ -7085,6 +7093,10 @@ T02 · @ERuban · [#3432](https://github.com/DenisSergeevitch/whales2human/pull/
 ## Dates with paired catalogues
 
 [T-1889 · Can the second catalogue cover the movement test?](id-centre-bridgeaudit/README.md) · [Interpretation](../theories/current/double-jolt.md)
+
+## T-3845 · Movement at an overdue beat
+
+[Interpretation](../theories/failed/missing-click-control.md) · [Inputs and six replay commands](missing-click-control/README.md) · [First plan](missing-click-control/plan.md) · [Forecast](missing-click-control/return_test.txt). Rebuild 54 pairs from T-1889, compare 53 to local trains with one hidden mark, then predict the next entry on 4,781 delays. The gain of 0.000952 nat missed 0.001.
 
 ## T-1889 · Is movement unusually rough at the missing beat in a search train?
 
@@ -64046,6 +64058,16 @@ python3 -I experiments/near-collision-cross-ocean/make_report.py \
 
 Both `score.py` and the independent `check.py` (zero imports from `score.py`) use Python standard library only and verify all three pinned SHA-256 checksums before parsing. Expect `VERDICT: REPLICATED_WITH_RESIDUAL (2/3 base replications)` and `CHECK PASS`. Fixed seed `20261225`, 999 permutations, no manual steps.
 
+**Correction of 27 December 2026:** the Dominica numbers by year, one row per coda ([rules](near-collision-cross-ocean/recount-by-year.md)). About a minute for each program, needs `tools/coda-pairs.csv` as it stood on that day.
+
+```sh
+python3 -I experiments/near-collision-cross-ocean/recount_by_year.py "$D/S01/DominicaCodas.csv" > "$D/recount-by-year.json"
+cmp "$D/recount-by-year.json" experiments/near-collision-cross-ocean/recount-by-year.json
+python3 -I experiments/near-collision-cross-ocean/recount_by_year_check.py "$D/S01/DominicaCodas.csv"
+```
+
+Expect `equal to T-3187 in four of four cells`, no output of `cmp`, then `rows left out 445 with a / date 32 inside the / dates 4`, 25 lines of counts, ten lines for named whales without one whale or one day, and `CHECK PASS`.
+
 ## T-3214 · Pressure interruption and recovery during descent
 
 [Report](../theories/current/descent-pause-resumption.md) · [Plan](recheck-descent-pause-resumption/plan.md)
@@ -64718,6 +64740,14 @@ weak pulses added to S62R recordings. Compatible pulses followed 122 of
 687 rows and preceded 127. At fixed row lengths the level test remained sensitive to all
 four simulated fade models. Hidden continuations remain unresolved.
 
+## T-3840 · Paired-view next-coda forecast
+
+[Result](../theories/current/paired-view-next-coda.md) · [Frozen plan](paired-view-next-coda/plan.md) · [Summary](paired-view-next-coda/summary.json) · [Independent check](paired-view-next-coda/check.txt). Replay commands on result page with pinned S19A and T-3074 lists. Expect 208 directed pairs, 31 issues, 23 targets (2/21), 3 forecast arms fail; all simple comparisons win and recount PASS. Two views are not independent samples.
+
+## T-3839 · Partner buzz clustering and stroke effort
+
+[#3839](https://github.com/DenisSergeevitch/whales2human/pull/3839) · [Frozen plan](paired-buzz-clustering/plan.md) · [Report and exact replay](../theories/failed/paired-buzz-clustering.md#reproduce) · [Scorer](paired-buzz-clustering/score.py) · [Independent check](paired-buzz-clustering/check.py) · [Aggregate results](paired-buzz-clustering/results.json). Expect 815 scored across four reused pairs and independent PASS; both-context .148563 vs plus-adjacency .148763 MSE. Known 257 flag repairs applied and guards reported. No source rows included.
+
 ## T-3594 · Two tempos inside one coda type: not detected by this test
 
 [Note](../theories/failed/within-type-tempo-bimodality.md) · [plan](within-type-tempo-bimodality/plan.md) · [report](within-type-tempo-bimodality/report.md) · [results](within-type-tempo-bimodality/results.json). Python 3.11+ standard library only, from the repository root with external inputs in `$D`:
@@ -65140,3 +65170,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Later source disputes
 
 [T-3829 plan](prefix-veto/plan.md) · [Commands and checks](prefix-veto/README.md) · [Report](../theories/failed/prefix-veto.md). Compare frozen and whole-record source decisions for #3733.
+
+## Two recorder switches
+
+[T-3842 plan](view-history/plan.md) · [Replay](view-history/README.md) · [Report](../theories/failed/view-history.md). Separate timing measurements and intervening history in #3829.
