@@ -1195,6 +1195,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3189 · Faster ongoing turns](../theories/current/ongoing-turn-innovation.md#replay-and-limits) · [Frozen plan](recheck-ongoing-turn-innovation/plan.md). Rebuild 42 marked openings from pinned S19A and S06 v2. Expect zero earlier matches.
 
+[T02 · Competing starts](entry-bits/README.md) · [Plan](entry-bits/plan.md) · Single-tag prefix coverage.
+
 [T02 · Ordered coda prefix coverage](../theories/current/paired-ordered-prefix.md#recordings-and-replay) · [Frozen plan](recheck-paired-ordered-prefix/plan.md). With pinned S19A, expect seven issued cues, four jointly credited next marks and zero cue disagreements in both timing settings.
 
 [T-3205 · Peak buzz rate and next-pursuit effort](../theories/failed/next-pursuit-effort.md#replay-and-limit) · [Frozen plan](recheck-next-pursuit-effort/plan.md). On pinned S101B Data Sheet 1 expect 843 scores and mean squared errors of 0.134867 and 0.138622. The second replay verifies each opportunity and forecast independently.
@@ -6540,6 +6542,8 @@ python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 [T-2141 · Shared audio in the multi-date verifier](id-pcmfolds.md)
 
 [T-1480 · Filtering peaks before track recovery](id-clutter.md)
+
+[T-1186 · Returning to an earlier opening](return-shape/README.md) · [Plan](return-shape/plan.md) · S19A support audit.
 
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
 
@@ -58462,6 +58466,19 @@ Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_au
 
 - Plan (`6b6cab0b7`): [plan.md](tempo-decades-confounds/plan.md) · Score: [score.py](tempo-decades-confounds/score.py) · Independent check: [check.py](tempo-decades-confounds/check.py) · Report: [tempo-decades-confounds.md](../theories/failed/tempo-decades-confounds.md)
 - Run: `python3 -I experiments/tempo-decades-confounds/score.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"` and `python3 -I experiments/tempo-decades-confounds/check.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"`
+
+### Years shuffled once per clan or unit in T-1854
+
+Correction of 27 December 2026, [#4033](https://github.com/DenisSergeevitch/whales2human/pull/4033): [result](../theories/failed/tempo-decades-confounds.md#corrected-27-december-2026-call-types-of-one-year-are-not-independent) · [plan](tempo-decades-confounds/shared-year-plan.md) · [program](tempo-decades-confounds/shared_year.py) · [saved output](tempo-decades-confounds/shared-year.txt) · [second count](tempo-decades-confounds/check_shared_year.py). The program needs Python 3.11 or newer and nothing else, the second count also NumPy (tested with 2.2.5). Same two tables as above. `score.py` checks their digests.
+
+```sh
+E=experiments/tempo-decades-confounds
+python3 -I $E/shared_year.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv" | diff $E/shared-year.txt -
+python3 -I $E/check_shared_year.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv" $E/shared-year.txt
+```
+
+Expect no difference after about two minutes, then 20 lines and `CHECK PASS` after about one. The second count tests slopes, shared-year p and the clustered intervals. It does not test p with calendar years, p with panels chosen again, the numbers of orders or the shares past the old 5% limit.
+
 ### Historical Caribbean clock contrast
 
 [Replay and report](t1421-clock-contrast/README.md) for the equal-date difference between two five-click forms across eras in IDcall v2. An independent duration-ratio checker reproduces the uncertainty interval and omissions.
@@ -64458,6 +64475,19 @@ python3 -I experiments/file-tempo-contamination-audit/score.py "$D/S782M/data_Me
 python3 -I experiments/file-tempo-contamination-audit/check.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --results experiments/file-tempo-contamination-audit/results.json
 ```
 
+## T-3185 correction · Do the two seas differ in file tempo?
+
+[Result](../theories/current/file-tempo-contamination-audit.md#do-the-two-seas-differ) · [Plan](file-tempo-contamination-audit/seas-plan.md) · [Program](file-tempo-contamination-audit/seas.py) · [Second program](file-tempo-contamination-audit/seas_check.py) · [Output](file-tempo-contamination-audit/seas.json). Same table as above, Python 3.11 or newer, standard library only:
+
+```sh
+E=experiments/file-tempo-contamination-audit
+python3 -I $E/seas.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --json-out $E/seas.json
+python3 -I $E/seas_check.py "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" $E/seas.json
+python3 -I $E/render_report.py --results $E/results.json --seas $E/seas.json --out theories/current/file-tempo-contamination-audit.md
+```
+
+Expect for the run `main` a difference of +18.52 points with equal dates (p seas 0.1001) and +13.07 pooled (p seas 0.0855), both `not shown`, then `PASS: 136 numbers of seas.json came out again, 4 runs`. The first two take about a minute each. The third writes the page.
+
 ## Partner coda and the first search click
 
 [Page](../theories/current/partner-coda-first-click.md) · [plan](partner-coda-first-click/plan.md). Python 3.11 or newer with numpy, scipy and pandas. Put the S19A `retag.csv`, the S429C `clall.txt` and the S06 prh files of 119a/b, 061b/c, 078a/c, 090a/b and 091a/b outside the repository. Every file is checked by SHA-256. Expected: `score.txt` prints 57 dives, 49 at risk, 2,008 steps, 38 first clicks, 111 cue steps in 7 dives, gain -37.6877 bits, p = 0.8900, `VERDICT: inconclusive (exposure)`. Since 26 December 2026 the saved `score.txt` leaves out the rows that locate single clicks, which `score.py` prints. `recount.txt` gives the same counts and -37.6752 bits (p = 0.880 with 199 draws; until 26 December the order of the draws was not fixed and the page said 0.860). `posthoc.txt`, written after an independent review, prints `first clicks in cue steps left: 2` and also reads the prh files of 106a/b, 114a/b, 100a/b, 061a, 078b and 090c. Under two minutes in all.
@@ -64722,6 +64752,21 @@ python3 -I experiments/opening-tempo-within-whale/render_report.py
 ```
 
 Expect `VERDICT: REPLICATED_BOTH`, `S19A_FOCAL_BY_IDN_TYPE` `n=1288` (`10/13` dates scored, `Delta_MAE = +0.073758`, `beta = +0.605776`, `p_null = 0.0050`), `S01_NAMED_BY_IDN_TYPE` `n=2782` (`49/56` dates scored, `Delta_MAE = +0.044005`, `beta = +0.555126`, `p_null = 0.0050`), and `CHECK PASS` (`max_det_diff = 3.553e-15 < 1e-9`). Fixed seeds, no manual steps.
+
+### T-4027 The same result with codas that two tags recorded counted once
+
+Correction of 27 December 2026. [Plan](opening-tempo-within-whale/copies-plan.md) · [Results](../theories/current/opening-tempo-within-whale.md#7-codas-recorded-by-two-tags-counted-once-27-december-2026) · [program](opening-tempo-within-whale/copies.py) · [numbers](opening-tempo-within-whale/copies.json) · [second program](opening-tempo-within-whale/copies_check.py). The same two files, Python 3.11 or later, standard library only, about half a minute.
+
+```sh
+python3 -I experiments/opening-tempo-within-whale/copies.py \
+  "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/DominicaCodas.csv"
+python3 -I experiments/opening-tempo-within-whale/copies_check.py \
+  "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/DominicaCodas.csv"
+python3 -I experiments/opening-tempo-within-whale/render_report.py
+git diff --exit-code experiments/opening-tempo-within-whale/copies.json theories/current/opening-tempo-within-whale.md
+```
+
+Expect `REPLICATED_BOTH` three times, `S01_NAMED_BY_IDN_TYPE` under `once` with 2,732 rows and a gain of +0.043422, `CHECK PASS` with 292 values, and no difference at the end.
 
 ## T-3170 Who makes the rows that look like codas
 
@@ -66003,3 +66048,8 @@ Expected: the files as committed. `count.txt`, `power.txt` and `score-before-fix
 ## Reversal test for selected forecast 2729
 
 [T-4015 plan](rise-order/plan.md) · [Replay](rise-order/README.md) · [Report](../theories/failed/rise-order.md). 2729 failed the four-second net rise rule after one score omission.
+
+## Order within a pair of gaps
+
+[T-4024 plan](gap-halves/plan.md) · [Replay](gap-halves/README.md) · [Report](../theories/failed/gap-halves.md). Separate order and position in #4015.
+
