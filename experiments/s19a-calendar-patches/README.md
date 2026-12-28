@@ -22,7 +22,20 @@ These replacements cover the two month names in this pinned file only.
 For new versions use the [shared normalizer](../../tools/check_corpus_hygiene.py)
 and recheck the vocabulary and checksum.
 
-## Patches for open branches
+<a id="patches-for-open-branches"></a>
+
+## Historical patches only
+
+**Update on 28 December 2026.** @kviz781 has already added date
+normalization to both loaders on all ten branches. Do not apply
+these patches to the revised versions. This audit preserves the old
+inputs and the before-and-after comparison. It does not certify
+later scores. At the revisions below, both check.py and score.py
+call norm_s19a_date before counting tags. This was checked by
+reading the files without running the authors’ programs.
+
+[#4168](https://github.com/kviz781/whales2human/commit/9606f4c617460b5cd7fa7203a63c486b3578914b) · [#4169](https://github.com/kviz781/whales2human/commit/30e3accaba6a0d3e1dc3e43d414af10b2dafd77c) · [#4170](https://github.com/kviz781/whales2human/commit/2c35e95691b3702bf321a8e77deca49f79037c65) · [#4171](https://github.com/kviz781/whales2human/commit/ef708e5b64879eedd823cc2358988887ccaf9175) · [#4173](https://github.com/kviz781/whales2human/commit/2069341197e39eaafd3220544c2c2ba4e954fd76) · [#4195](https://github.com/kviz781/whales2human/commit/91e6b61cb144b3f6563b412f3ca8e8e70d993f47) · [#4197](https://github.com/kviz781/whales2human/commit/38c2ee20c6fd5d91c58e718bc57c66a8c94a3624) · [#4198](https://github.com/kviz781/whales2human/commit/16ea7f78a9e6148ef92240fb621df9076922103a) · [#4199](https://github.com/kviz781/whales2human/commit/30d8d2c21fdb5ecb37c0865c061b70a8b578be5b) · [#4200](https://github.com/kviz781/whales2human/commit/3bec4849ef74c46287d56d998953f2b2844134e8)
+
 
 Each patch changes the date key before tag counting in both score.py
 and check.py. These files target the named PR heads, outside main.
@@ -190,7 +203,7 @@ pinned CSV at `$DATA/S19A.csv`. Use distinct output paths. The
 below 0.01, while all 512 assignments give 6/512. Only three guards
 cross in the sampled runs. #4169 G3 stays below (exact 0.0039 → 0.0078).
 All five adjacent-call verdicts remain NOT_SUPPORTED. G1 has three
-days in both selections and needs six. Coordinate adoption with the target owner before use.
+days in both selections and needs six. These comparisons refer to the pinned versions only.
 
 ## Five inter-pulse interval replays
 
