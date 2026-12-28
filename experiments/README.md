@@ -52860,6 +52860,19 @@ P="$D/env/bin/python"; E=experiments/gulf-clocks
 
 Under a minute each. Expect `fitted 28, mirrored 32, zero 27` and p about .79. `after.py` and `power.py` were chosen and written after the score, `early.py` after the review.
 
+## GPS visibility and paired shallow exits
+
+[Result](../theories/current/gps-selection-paired-exits.md) · [Plan](recheck-dual-prefix-fix/plan.md) · [Analysis](recheck-dual-prefix-fix/README.md).
+Place the two pinned releases in INPUT_DIR and use a private case-file location. Python 3.11+ and NumPy.
+
+```sh
+python -I -X utf8 experiments/recheck-dual-prefix-fix/score.py INPUT_DIR --cases PRIVATE_CASES.json
+python -I -X utf8 experiments/recheck-dual-prefix-fix/check.py INPUT_DIR --cases PRIVATE_CASES.json
+```
+
+Expect paired support 4 dual / 6 other in two blocks, zero clock-stable strata, and a verified single-tag calibration difference of -3.22 percentage points.
+
+
 ## Gulf GPS witnesses
 
 [Result](../theories/current/gulf-surface-witness.md) · [Plan and hashes](gulf-surface-witness/plan.md).
