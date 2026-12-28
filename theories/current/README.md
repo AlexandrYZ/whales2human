@@ -319,6 +319,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3813 · A random second look](random-list.md) estimates the count of equal neighbors after selective omissions. Looking at whole gaps helps when changes go missing and can hurt for missed repeats.
 
+[T-1254 · Relative range on ADEON](adeon-relative-range.md) asks whether differential range change persists across disjoint intervals. Seven groups fall below the eight-group requirement. Independent range or orientation measurements would help resolve source-specific error.
 [T-2862 · Shared starts and incomplete coverage](shared-start-bounds.md) checks the limits of the click catalogue. Synchronized audio on both occupied tags through the descent is needed to tell which whale started.
 
 [T-3454 · Missing listings can reverse a five-point departure effect in a synthetic test](surface-coverage.md). Measure complete coverage independently of depth before interpreting apparent non-calls.
