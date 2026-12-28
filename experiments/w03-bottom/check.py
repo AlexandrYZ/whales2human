@@ -99,9 +99,10 @@ def fixed_lower(data, cap):
 
 if __name__ == "__main__":
     path = Path(sys.argv[1])
-    for row, cap in [(1784, 24975000), (1917, 30011000)]:
-        data = source(path, row)
-        print(row, "fixed forced", fixed_lower(data, cap))
+    data = source(path, 1917)
+    cap = 30011000
+    print(1784, "fixed forced", fixed_lower(source(path, 1784), 24975000))
+    print(1917, "fixed forced", fixed_lower(data, cap))
     for k in (0, 1):
         print("free", k, exclude(sorted(data), k, cap, True))
     for k in (0, 1, 2):

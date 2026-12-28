@@ -84,51 +84,62 @@ def solve(marks, fixed, surface=None, *, ordered=False, coupled=False):
     raise RuntimeError("no fit in search family")
 
 
-def verify(marks, fixed, witness, h, vertical=False):
+def verify(marks, fixed, witness, h, vertical=False, wide=False):
     """Reconstruct emissions and check the moving endpoint range in metres."""
     k, order, direct, bottom, delay = witness
     assert sorted(order) == list(range(10)) and (fixed is None or list(fixed) == order)
-    assert sum(bottom) == k and not any(bottom[5:])
-    times = [d - (20 if i < 5 else 5) for i, d in enumerate(direct)]
+    assert sum(bottom) == k and (wide or not any(bottom[5:]))
+    b_offset = F(84) if wide else F("7.5")
+    receipt = abs(30 - b_offset) / F("1.5")
+    times = [d - (20 if i < 5 else b_offset / F("1.5")) for i, d in enumerate(direct)]
     for start in (0, 5):
         a, b, c, d, e = times[start : start + 5]
         assert 200 <= b - a <= 320 and 200 <= c - b <= 320
         assert 100 <= d - c <= 200 and 100 <= e - d <= 200
         assert (c - a) * 5 >= (e - c) * 7
-    floor = h + 30 + F(3, 4) * delay if vertical else h + sqrt((30 + 1.5 * delay) ** 2 - 30**2) / 2
     height2 = (30 + F(3, 2) * delay) ** 2 - 30**2
     assert height2 > 0
+    floor = h + 30 + F(3, 4) * delay if vertical else h + sqrt(height2) / 2
+    if vertical:
+        assert floor > h + max(30, b_offset)
 
     def flight(duration, separation, image2=0):
         dt = duration / 1000
         distance2 = separation**2 + dt**2 + image2
         assert dt > 0 and distance2 == (1500**2 + 1) * dt**2
 
-    flight(F(15), F("22.5"))
+    flight(receipt, 30 - b_offset)
     for i, rank in enumerate(order):
-        surface = vertical and i == 3
-        picked = direct[i] + (delay if bottom[i] else 16 if surface else 0)
+        surface = vertical and (i == 3 or (wide and i == 4))
+        excess = delay if i < 5 else 60
+        picked = direct[i] + (excess if bottom[i] else F(4 * h, 3) if surface else 0)
         assert abs(picked - marks[rank]) <= 2
-        offset = 30 if i < 5 else F("7.5")
+        offset = 30 if i < 5 else b_offset
         if vertical:
             receiver = 2 * floor - h if bottom[i] else -h if surface else h
             flight(picked - times[i], h + offset - receiver)
         else:
             flight(picked - times[i], offset, height2 if bottom[i] else 0)
-    slack = times[5] - times[1] - 15
+    slack = times[5] - times[1] - receipt
     assert slack > 0
     picks = " ".join(str(j + 1) + ("*" if b else "") for j, b in zip(order, bottom))
     depth = f"{float(floor):.4f} m" if k else "unused"
     print(f"  A then B ranks {picks}, bottom {depth}, slack {float(slack):.6f} ms")
-    print("  excess ms", delay if k else 0, "direct ms", *direct)
+    print("  A bottom excess ms", delay if k else 0, "direct ms", *direct)
 
 
-def vertical_example(marks):
-    order = [0, 2, 4, 5, 7, 1, 3, 6, 8, 9]
-    errors = [0, -2, 2, -2, 0, 2, 0, 0, 0, 0]
-    extra = [112, 112, 112, 16, 0, 0, 0, 0, 0, 0]
+def vertical_example(marks, wide):
+    if wide:
+        order = [0, 1, 3, 5, 8, 2, 4, 6, 7, 9]
+        errors = [0, 0, 2, -2, 0, 0, 0, 0, 0, 0]
+        extra = [132, 0, 0, 28, 28, 0, 60, 0, 0, 0]
+    else:
+        order = [0, 2, 4, 5, 7, 1, 3, 6, 8, 9]
+        errors = [0, -2, 2, -2, 0, 2, 0, 0, 0, 0]
+        extra = [112, 112, 112, 16, 0, 0, 0, 0, 0, 0]
     direct = [marks[j] + e - d for j, e, d in zip(order, errors, extra)]
-    return 3, order, direct, [d == 112 for d in extra], F(112)
+    bottom = [d in (112, 132, 60) for d in extra]
+    return sum(bottom), order, direct, bottom, F(extra[0])
 
 
 def main(path):
@@ -158,11 +169,20 @@ def main(path):
             print(name, "lower (primary, wide)", *lower[:2], "coupled", *lower[2:], "upper", fit[0])
             verify(marks, assignment, fit, h)
             if row == 1917 and ordered:
-                print("  vertical, A4 surface, upper 3")
-                example = vertical_example(marks)
-                assert lower[2] <= example[0]
-                assert all(sorted(t) == t for t in (example[1][:5], example[1][5:]))
-                verify(marks, None, example, 12, vertical=True)
+                for wider, depth in ((False, 12), (True, 21)):
+                    example = vertical_example(marks, wider)
+                    print(
+                        "  vertical",
+                        "wide, A4 A5 surface" if wider else "primary, A4 surface",
+                        "upper",
+                        example[0],
+                    )
+                    assert lower[2 + wider] == example[0]
+                    assert all(sorted(t) == t for t in (example[1][:5], example[1][5:]))
+                    verify(marks, None, example, depth, vertical=True, wide=wider)
+            else:
+                assert lower[2] == lower[3] == fit[0]
+            print("  minimum (primary, wide)", *lower[2:])
     print(f"{len(cases)}/2 scored, 0 after dropping 2015-03-26")
 
 
