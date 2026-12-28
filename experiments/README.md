@@ -10768,7 +10768,7 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 
 ## T-4599 · Gap order and depth
 
-[Nonlinear bound on five dates](gap-order-depth/shape.md) · [Replay and expected scores](gap-order-depth/README.md) · [Plan](gap-order-depth/plan.md) · [Failed forecast](../theories/failed/gap-order-depth.md). On the same ten pressure records as T-2475, 714 forecasts. Adding gap order raised mean squared error from 5.92840 to 6.07062 m². [Two later dates](gap-order-depth/README.md#later-dates) added 123 and 82 forecasts with listed depths.
+[Nonlinear bound on five dates](gap-order-depth/shape.md) · [Three further pressure pairs](gap-order-depth/camera.md) · [Replay and expected scores](gap-order-depth/README.md) · [Plan](gap-order-depth/plan.md) · [Failed forecast](../theories/failed/gap-order-depth.md). On the same ten pressure records as T-2475, 714 forecasts. Adding gap order raised mean squared error from 5.92840 to 6.07062 m². [Two later dates](gap-order-depth/README.md#later-dates) added 123 and 82 forecasts with listed depths.
 
 ## Whose feeding buzz?
 

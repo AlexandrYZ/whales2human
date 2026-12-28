@@ -120,8 +120,8 @@ def measurements(bins, z):
     return out
 
 
-def rebuild(path, folder, shift=0, strict=False, *, phase=0, marks=None, ratios=None):
-    pairs = [(a, b, cs + 100 * shift) for a, b, cs in PAIRS]
+def rebuild(path, folder, shift=0, strict=False, *, phase=0, marks=None, ratios=None, deployments=PAIRS):
+    pairs = [(a, b, cs + 100 * shift) for a, b, cs in deployments]
     bins = read_blocks(read_marks(path, pairs) if marks is None else marks, pairs, phase)
     with (ROOT / "behaviour-labels/deployments.csv").open() as f:
         wear = {r["tag"]: (int(r["on_whale_s"]), int(r["off_whale_s"])) for r in csv.DictReader(f)}

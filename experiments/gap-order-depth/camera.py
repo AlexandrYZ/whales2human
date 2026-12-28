@@ -21,6 +21,40 @@ OFFSETS = {"sw14_106": 12898, "sw14_114": 4286, "sw15_100": 2751}
 WEIGHTS = np.array([0.5, 0.25, 0.25])
 
 
+def depth_check(tag, times, z, p, on, off):
+    """Predict the listed depth in the opposite half of wear. Never change clocks."""
+    shifts = np.array(sorted(range(-50, 51), key=lambda k: (abs(k), k)))
+    i, rem = np.divmod(times, score.STEP)
+    use = (times >= on * score.S) & (times < off * score.S) & np.isfinite(z)
+    use &= (i >= 50) & (i + 51 < len(p))
+    ix = i[use, None] + shifts
+    d = z[use, None] - (p[ix] + (p[ix + 1] - p[ix]) * rem[use, None] / score.STEP)
+    valid = np.isfinite(d).all(1)
+    first = 2 * times[use][valid] < (on + off) * score.S
+    d = d[valid]
+    errors = []
+    for train in (first, ~first):
+        bias = np.median(d[train], axis=0)
+        time = np.argmin(np.median(abs(d[train]), axis=0))
+        both = np.argmin(np.median(abs(d[train] - bias), axis=0))
+        test = d[~train]
+        err = abs(test[:, [0, 0, time, both]] - [0, bias[0], 0, bias[both]])
+        errors.append(err)
+        print(
+            tag,
+            "fit bias, time, both",
+            bias[0],
+            shifts[time] / 10,
+            (shifts[both] / 10, bias[both]),
+            "held n, errors",
+            len(err),
+            np.median(err, axis=0),
+        )
+    print(
+        tag, "pooled depth median absolute errors", np.median(np.vstack(errors), axis=0)
+    )
+
+
 def inputs(path, folder):
     # score.read and score.records already checked the click and wear table hashes.
     marks = {name + c: [] for name in OFFSETS for c in "ab"}
@@ -66,6 +100,7 @@ def inputs(path, folder):
         err = abs(z[use] - interp)
         med, high = np.nanpercentile(err, [50, 95])
         print(tag, "finite, median, p95", np.isfinite(err).sum(), med, high)
+        depth_check(tag, t, z, p, on - 30, off + 30)
         if not med <= 1:
             print("INCONCLUSIVE depth agreement", tag)
     return data, sensors
@@ -160,9 +195,15 @@ def main(path, folder, details=False):
                 print("INCONCLUSIVE support", name, label, counts)
             if not min(counts):
                 return
-            harm = sum(rows[k][2][2] > rows[k][2][1] for k in keys)
+            change = Counter(int(np.sign(rows[k][2][2] - rows[k][2][1])) for k in keys)
             print(
-                name, label, counts, "harm", int(harm), errors(rows, keys), flush=True
+                name,
+                label,
+                counts,
+                "loss change",
+                change,
+                errors(rows, keys),
+                flush=True,
             )
         nominal.append(errors(rows, start))
         pooled.append(errors(rows, rows))

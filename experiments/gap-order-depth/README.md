@@ -50,3 +50,15 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check_shape.py "$D
 ```
 
 The first command reports the 40 origins, their individual counts and bounds, four group omissions and a smaller model. Expect 28,091 overlapping rows and 5.9694711 m² history MSE. The second recounts raw cases and checks the common increasing curve through zero, free increasing and decreasing curves, and separate anchored curves. Expected ceilings in percent are 0.0542803, 0.0712138, 0.0892909 and 0.9954929. Run `python3 -I experiments/gap-order-depth/test_shape.py` without any data to compare both solvers to exhaustive enumeration on small weighted examples with ties, equal gaps and reversed order.
+
+## Three camera pairs
+
+[Results](camera.md) · [Plan](camera-plan.md) · [Depth diagnostic](depth-plan.md). Add six verified S06 v2 files to the ten above. Offsets from [T-2501](../three-more-pairs/three_more_pairs.py) use the [S19A](../../SOURCES.md#s19a-retagged-deployment) tag-on differences of Assayag, Gero, Paradise and Diamant. No S19A table needed.
+
+```sh
+python3 -I experiments/s06_host_check.py --out "$D/S06" --download sw14_106aprh10.mat sw14_106bprh10.mat sw14_114aprh10.mat sw14_114bprh10.mat sw15_100aprh10.mat sw15_100bprh10.mat
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/camera.py "$D/clall.txt" "$D/S06"
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check_camera.py "$D/clall.txt" "$D/S06"
+```
+
+Expect 55, 144 and 32 nominal forecasts and 35, 104 and 22 common to all shifts. The warnings for 106a depth and low counts are expected. Add `--misses` to the first scorer for 55 losses by date, zero-based B index, A start (seconds), sign, fitted correction, observed movement and the two forecasts. The second calculation rebuilds the nominal rows and uses the max-min formula for the monotone fit. It checks all six weighted MSEs, including 4.27459363 for history and 4.55843498 for the curve.

@@ -4,6 +4,8 @@
 
 29 December 2026 · @H1D with OpenAI Codex · [T-4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · [Plan before fitting](https://github.com/H1D/whales2human/blob/1072929eb07f21921bddd6fee7377cc8dd1d0d2b/experiments/gap-order-depth/shape-plan.md) · [Replay](README.md#nonlinear-bound) · exploratory reanalysis after the [window-placement check](../../theories/failed/gap-order-depth.md#which-clock-moved)
 
+We then [tested the original-grid fit on three other pressure pairs](camera.md). It lost on all three, with insufficient support for a firm conclusion.
+
 ## The objection to half a metre
 
 Perhaps a slight shortening does nothing, while a large change signals a depth worth visiting. Divide A's median gap in the first half of the cue by the median in the second half, skipping the central gap if needed. A ratio above one means shortening. Keep the existing forecast for how far B will approach A's fixed depth. Allow **any** correction in metres that never decreases as this ratio increases and is zero at one. The rule can wait for a threshold, jump, level off and have different shapes on either side. It cannot change with the tag, date or start time.
