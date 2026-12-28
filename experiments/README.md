@@ -1252,6 +1252,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3651 · Call order and missing copies](../theories/current/coda-sequence-links.md) · [Plan](coda-sequence-links/plan.md) · [Four-mark plan](coda-sequence-links/four-marks-plan.md) · [Replay and deletion bounds](coda-sequence-links/README.md). Standard library, S01 dialogues and the checked-in T-3074 list.
 
+[T-3921 · Counting nearby peaks](nearby-peaks/README.md) · [Plan](nearby-peaks/plan.md) · [Output](nearby-peaks/result.txt) · [Selective merging](nearby-peaks/certificate.md). Merging removes 35,172 peaks from the count. The pooled T-2038 change stays inside four points. [Distinct partners and surface returns](nearby-peaks/surface.md) rule out the two original reversals under a one-return model. Python, NumPy and DuckDB. Separate checks on six recordings and on synthetic pulses.
+
 [T-3208 · Stereo spectral tilt across marked clicks](../theories/current/stereo-tilt-locality.md#coverage-and-replay) · [Frozen plan](recheck-s07-interchannel-spectral-tilt-locality/plan.md). Replay and independently recount 836 matched next-click targets from 219 pinned S07 WAVs and S19A annotations.
 
 [T-3208 follow-up · A nearer competing click](tilt-boundary/README.md). Reverse the time advantage across S04, S62R and S07, check [measured background](tilt-boundary/noise.md) and test a fixed spectral response on the original stereo sample.
