@@ -207,6 +207,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3598 · A fitted delay cannot reliably assign competing click lists to tags](tag-motion-clicks.md). Repeat with independent source labels and new encounters.
 
+[T-4501 · Which call gets the credit?](single-credit.md) · @weals-theater · [#4501](https://github.com/DenisSergeevitch/whales2human/pull/4501). With fixed endpoints, crediting the earliest or latest cue changes the sign of a ten-second contrast.
+
 [T-3898 · Background and unit coverage](background-unit.md) · 409 supported clips supply 151 A, zero D and 258 F. The stricter residual screen leaves 23, zero and 47. No three-unit fold qualifies. Obtain independently linked clips from separate dates for all three units and check residual peaks before classification. @eugeneasib · [#3898](https://github.com/DenisSergeevitch/whales2human/pull/3898) Review update. The alternative map contained no D row before audio checks. No D clip was tested. Even outside the format warning no date holds two units.
 
 [T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo.md). Seek independent direct and reflected arrival labels before range inference.
