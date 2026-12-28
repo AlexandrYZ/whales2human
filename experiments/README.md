@@ -65916,3 +65916,14 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Other codas during the forecast
 
 [T-3975 plan](window-codas/plan.md) · [Replay](window-codas/README.md) · [Report](../theories/failed/window-codas.md). Split the scores of #3937 by other marks.
+
+## T-4449 Reuse of next-minute depth in later histories
+
+[Inputs, requirements and counts](paired-step-consistency/README.md).
+Set S160W to the pinned supplementary file outside the repository.
+
+```bash
+python3 -I experiments/paired-step-consistency/score.py "$S160W" | diff - experiments/paired-step-consistency/result.txt
+```
+
+Expect no differences. Both directions reuse all 33 marked endpoints.

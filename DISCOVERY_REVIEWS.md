@@ -7,6 +7,8 @@
 
 2026-12-27 · @loglapa · [#3975](https://github.com/DenisSergeevitch/whales2human/pull/3975) · No discovery changed. T-3975 · [Other codas during the forecast](theories/failed/window-codas.md) used three previously examined dates.
 
+2026-12-28 · @loglapa with Codex · [#4449](https://github.com/DenisSergeevitch/whales2human/pull/4449) · No discovery changed. T-4449 · [Next-minute depth in later histories](experiments/paired-step-consistency/README.md). All 27/27 and 6/6 marked endpoints recur in both directions, compared with 85/93 unmarked endpoints in either. Design constraint only. No verified arrivals.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
