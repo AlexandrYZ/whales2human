@@ -49,16 +49,26 @@ At most places the likeness fades with the angle, as it would if whales near eac
 The checks of the recorder and of the current were in the plan, without a vote. The rest was done after the score ([program](../experiments/pacific-boxes/after.py), [output](../experiments/pacific-boxes/after.txt)).
 
 - **Does the recorder turn?** Then whales on opposite sides would seem to go round together. They do not: more than 90 degrees apart the score for a common way is +0.21 (-0.03 to 0.49), and the plain product of their drifts is negative. At Barkley Canyon the frame has a compass, and the whales do not follow it (slope +0.08, error 0.15, where a turn that makes a likeness of 0.16 would give -0.74). At the other three the compass is coarse.
-- **Does the current carry them? Not where it was measured.** Only Clayoquot Slope has a current meter near by, 3.7 km away. Three looks:
-  - *The planned one* compares the common way with the way of the water. They lie within 45 degrees in 47% of the weight, above 50% our plan would have named the current. **It decides nothing:** the heaviest of its 16 runs of dates is 46 degrees off, and without that run or one other the current would have been named ([run by run](../experiments/pacific-boxes/water-runs.txt), asked for by Codex).
-  - *How much could this water do?* We gave every whale a direction of its own and added the current of its hour ([output](../experiments/pacific-boxes/carried.txt)). Whales that swim 0.3 m/s or more would be alike by +0.05 or less in the middle of the tries, and +0.25 was heard. By luck they reach it in 6 to 13% of the tries, because one place alone has few whales. Only for whales slower than 0.2 m/s would it be the rule.
-  - *Are they so slow?* Then every whale would go the way of the water, alone or not. All 380 tracks heard there do so by +0.10 (-0.13 to 0.29), where whales of 0.2 m/s would give +0.46 (0.28 to 0.61). 147 of them are in the pairs scored, the other 233 give -0.10. Turning the frame to its best direction, in case the compass is wrong, brings +0.16 against +0.47 ([output](../experiments/pacific-boxes/alone.txt)). **So this current alone does not make the likeness.**
-  - *What is left:* a small part, water that differs between the meter and the whales, and the other three recorders, where nobody measured it. The whales do go a little with the mean current of the day (+0.27) and not with its tide (-0.09). Water would carry with both, so whales and mean current may just follow the same slope. That is a guess.
+- **Does the current carry them?** At Clayoquot Slope, the one place with a current meter near by, water alone is [an unlikely cause, and not excluded](#the-water-at-clayoquot-slope). At the other three nobody measured it.
 - **Small errors of the bearings?** They would show in whales that hardly move. The whales that drift fastest are the most alike, +0.45 (0.21 to 0.75) for the 50 pairs above 0.2 degrees a minute.
 - **One whale heard twice, by an echo from rock?** Then the clicks of both tracks match at one delay. In the pairs scored 16 to 17% do, and as many if one track is moved by 20 to 60 seconds ([program](../experiments/pacific-boxes/sides.py), [output](../experiments/pacific-boxes/sides.txt)).
 - **Bent sound?** Whales on one side only: that is also what water would do that bends all sound from there. It would bend the sound of far whales most. Yet whales whose clicks come in steeply, so from near, are the most alike: +0.77 for the 22 pairs above 5 degrees, +0.35 for 54 pairs at 2 to 5, +0.14 for the 354 below. And the small steps of two bearings within minutes are not shared.
 - **One place, one day, one whale?** Without any one recorder +0.18 to +0.35, each below 2.5%. Without any one run of dates +0.20 to +0.24, without the five heaviest +0.29. Without any one whale +0.19 to +0.24.
 - **A habit of the place?** One whale of each pair replaced by one of another day in the same direction: +0.03 (-0.10 to 0.16).
+
+## The water at Clayoquot Slope
+
+The meter stands 3.7 km from the recorder. If water carries two whales, they drift alike without any whale choosing it. Five looks, only the first was planned:
+
+| Look | What it says |
+| --- | --- |
+| Common way beside the way of the water, by runs of dates ([output](../experiments/pacific-boxes/water-runs.txt)) | **Decides nothing.** Within 45 degrees in 47% of the weight, above 50% our plan would have named the current. Without one of two runs of dates it would have been named, as Codex asked us to show |
+| How alike would this water make whales that swim each its own way? ([output](../experiments/pacific-boxes/carried.txt)) | **Against water.** +0.05 or less in the middle of the tries for whales of 0.3 m/s or more, +0.25 was heard. By luck they reach it in 6 to 13% of the tries. Only whales slower than 0.2 m/s would do it as a rule |
+| Do whales heard alone go with the water? ([output](../experiments/pacific-boxes/alone.txt)) | **Against water,** which carries everyone. 233 tracks: -0.10 (-0.35 to 0.15). Whales of 0.2 m/s would give +0.47 |
+| Do the whales in the pairs go with it? (same output, asked after a [remark by Codex](https://github.com/abarsegov/whales2human/blob/dd2ed085621db411e5672a242f573fb32acf24d6/experiments/alone-links.md)) | **For water.** 147 tracks: +0.38 (0.09 to 0.57), about what whales of 0.2 m/s would give. 62 of the 233 lone tracks are the same whales at other moments |
+| Is the likeness gone when the water is taken out of every drift? ([output](../experiments/pacific-boxes/without-water.txt)) | **Against water.** At whatever distance we take the whales to be, +0.24 or more is left of +0.25. For made-up whales that water carries nothing is left, and as much as here in 3 to 6% of the tries |
+
+So whales in company do go with the water at this place, but little of their likeness seems to come from it. Perhaps they and the current follow the same slope. An earlier version of this page said that the water does not carry them. That was said of all whales together and was too firm.
 
 ## What does not fit, and what it does not show
 

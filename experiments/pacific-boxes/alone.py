@@ -44,7 +44,7 @@ def score(z, s):
 def main(path, folder, heading):
     files = {k: v for k, v in T.read(path).items() if k[1].startswith("CQSH")}
     r = table(files, water.current(folder), float(heading))
-    for name, keep in (("all whales", r[:, 0] > -1e9), ("whales in no pair of the score", r[:, 8] == 0)):
+    for name, keep in (("all whales", r[:, 0] > -1e9), ("whales in no pair of the score", r[:, 8] == 0), ("whales in a pair of the score", r[:, 8] == 1)):
         b, err, k, u, v, um, vm, who, _, day = r[keep].T
         who = np.unique(who, return_inverse=True)[1]
         rng, a, z = np.random.default_rng(1), np.radians(b), np.clip(k / err, -far.CUT, far.CUT)
