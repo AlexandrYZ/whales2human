@@ -15,6 +15,7 @@ You can read this page instead of the pages listed. A **slow click** (also *clan
 | Question | Where, what | Result | Page |
 | --- | --- | --- | --- |
 | Do hunting whales go on hunting in the minute after the first slow click? | Northeast Channel ([S-AEONL](../../SOURCES.md#s-aeonl-aeon-slow-clicks)), 1,047 listeners at 512 beginnings, 2022 and 2024–25, planned | Time clicking **−1.0 points (−2.7 to +0.5)** from 27.1%. Random moments vary as much | [T-2038](../../discoveries/slow-click-listeners.md) |
+| … does the grid used to find listeners matter? | Same files, search repeated through one degree, six selected recordings checked from sound | The pooled change stays inside ±4 points in both reconstructions. On sound, two peaks entering a sector can reverse a local comparison | [T-3831](listener-grid.md) |
 | … in the 15 s after? | same, 275 already clicking, after the score | 71% (66–76) go on, 76% (72–80) at random moments | [T-2038](../../discoveries/slow-click-listeners.md) |
 | … hidden by listeners that change opposite ways? | same tables, 611 listeners, planned | **−0.012 (−0.032 to +0.005)** of the minute, open | [T-2748](slow-two-ways.md) · [Only three pairs qualified before both time shifts](../../experiments/clang-pair/) |
 | … can the finished series forecast the next 30 s? | same, 666 cases, planned | gain **+0.17 points** (−0.49 to +0.88), failed | [T-2874](../failed/slow-cue-forecast.md) |
