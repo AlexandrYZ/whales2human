@@ -25122,7 +25122,7 @@ Tables hold one line for each event ([2022](start-stop/2022-events.csv), [2023](
 
 **From the audio**, 2.2 TB streamed and not kept: `start_stop.py clicks` for AEON, [`scan.py`](adeon/scan.py) for ADEON, then `events` of each program. [`array.json`](start-stop/array.json) and [`others-array.json`](start-stop/others-array.json) hold the shapes of the arrays, found from loud clicks. `python3 inputs.py check` asks the archive whether its files are still those we read. No step needs a manual decision.
 
-## After a clean beginning, does a neighbour change its click pace
+## T-4575 · After a clean beginning, does a neighbour change its click pace
 
 [Plan](clean-beginning-pace/plan.md) · [Result](../theories/current/clean-beginning-pace.md) · [Replay](clean-beginning-pace/README.md). Standard library. Expect 62 and 29 excess cases, 6 paired days, contrast 0.153141 and `VERDICT inconclusive`.
 
