@@ -65677,3 +65677,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Net rise after a call
 
 [T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
+
+## Codas as text on a 31 ms grid
+
+[T-4426](text-grid/README.md) · [plan](text-grid/plan.md). `python3 -I experiments/text-grid/text_grid.py DominicaCodas.csv` with the table of S01, about 4 minutes. Expect .991, .963, .988 and .989.
