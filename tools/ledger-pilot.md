@@ -48,10 +48,10 @@ T-4049 · [#4049](https://github.com/DenisSergeevitch/whales2human/pull/4049) ·
 
 `audit` has been here since 22 December, but no instruction named it and nothing ran it. [records.yml](../.github/workflows/records.yml) now runs it on each pull request that is not a draft, on the result of merging it into `main`. It reads only, has no secrets, and does not stop a merge by itself.
 
-We applied the audit of 27 December to 839 commits reviewed from 26 December on ([table](records-check.csv), `python3 -I tools/records_check_count.py`):
+The table has one row per review event: 839 events on 837 commits, from 26 December on. Two commits (in #3370 and #3537) were both sent back and approved at the same commit, so they are in both groups. We ran the audit of 27 December on each ([table](records-check.csv), `python3 -I tools/records_check_count.py`):
 
-- It flagged **11 of the 13** commits that were sent back for a broken table row or a missing record. We labelled those 13 from the review text before running it.
-- It flagged 34 of 684 approved commits (5%). 24 of them because of a wrong row in a shared index table, often left there by an earlier pull request. The tables are clean now, and the check should keep them so.
+- It flagged **11 of the 13** requests for changes that named a broken table row or a missing record. We labelled those 13 from the review text before running it.
+- It flagged the commit of 34 of 684 approvals (5%). 24 of them because of a wrong row in a shared index table, often left there by an earlier pull request. The tables are clean now, and the check should keep them so.
 - On the 60 merges before this change, 57 pass. #3443, #3446 and #3455 fail because each has two rows in the use log, where the audit expects one.
 - These faults are few: 13 of the 155 requests for changes. It saves some rounds of review and says nothing about the science.
 

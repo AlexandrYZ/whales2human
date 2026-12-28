@@ -63,8 +63,6 @@ Update all three records below in every PR. The maintainer verifies them and the
 | [LOG.md](LOG.md) | Append a dated row with ID, accountable `@owner`, linked PR, question or change, result versus comparison, verdict, source IDs and next step. Update the live track and owner. Preserve older rows and cross-link corrections. |
 | [SOURCES.md](SOURCES.md) | Add a use-log row with date, owner, linked PR, result IDs, source IDs and exact use. Add or correct full credits for new or changed sources. For reuse, link the earlier record. If no external material is involved, explicitly record that fact. |
 
-Before asking for review, commit the records and run `python3 -I tools/ledger_pilot.py audit --pr <PR number> --base origin/main`. It checks the three records, the shared tables and local links. [The same check](tools/ledger-pilot.md#the-audit-runs-on-every-pull-request) runs on every ready pull request.
-
 For a research change, put the argument in `discoveries/`, the open question in `theories/current/` or the retired prediction in `theories/failed/`. Put small original analyses and permitted derived summaries in `experiments/`. Update the relevant directory index. If moving a page, preserve incoming links. Include the [PR template](.github/pull_request_template.md).
 
 If a [question guide](theories/current/README.md#start-with-a-question) covers your result, cite it. Update the affected row or passage only when the answer, limits or next test change. Link the evidence and keep the original studies and their credit.
