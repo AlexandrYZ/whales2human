@@ -64360,4 +64360,4 @@ python3 -I experiments/s19a-turn-partner-dur-vs-b-self-interval/score.py --data-
 python3 -I experiments/s19a-turn-partner-dur-vs-b-self-interval/check.py --data-dir "$D" --score-json "$D/t4133.json"
 ```
 
-Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.2364`, `p = 0.0065`), and `CHECK_PASS max_diff=2.776e-17`.
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.2308`, `p = 0.0118`), and `CHECK_PASS max_diff=2.776e-17`.
