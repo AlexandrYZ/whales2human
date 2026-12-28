@@ -21,6 +21,8 @@
 
 2026-12-28 · @loglapa with Codex · [#4424](https://github.com/DenisSergeevitch/whales2human/pull/4424) · T-4424 · [Pace bearing coverage](experiments/pace-bearing-scope/README.md) narrows the interpretation of [#2331](discoveries/neighbour-forecast.md). Pace bearings still use whole tracks. Scores and translation progress unchanged.
 
+2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
