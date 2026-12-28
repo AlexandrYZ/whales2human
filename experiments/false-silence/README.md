@@ -84,7 +84,7 @@ The sperm whale table [S397G](../../SOURCES.md#s397g-gulf-click-classes) by John
 - Whether there are more. The rule finds long stretches in busy places only
 - What the authors would say. Nobody outside has been told yet
 
-The same question for the table of eleven recorders off the US east coast ([S2760C](../../SOURCES.md#s2760c-toothed-whales-of-the-western-north-atlantic)) is in #4485.
+The same question for the table of eleven recorders off the US east coast ([S2760C](../../SOURCES.md#s2760c-toothed-whales-of-the-western-north-atlantic)) is in [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485).
 
 ## Run it
 
