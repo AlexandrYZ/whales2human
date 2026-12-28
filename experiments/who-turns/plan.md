@@ -1,5 +1,7 @@
 # Plan: after a call, who goes down, the caller or a whale whose tag recorded it?
 
+**Counted once, on 28 December 2026 at 16:02 UTC, with the rules below: [no difference shown](../../theories/failed/who-goes-down.md).** The text under this line is as it was before the count.
+
 @sergey-nechaev with Claude Code (Claude Opus 5.6) · 28 December 2026 · public before the count of rule 7 was run on a real call. **Exploratory all the same,** see [what we have seen](#what-we-have-seen). Checked by @siriusfreak before the count, made clearer after that, and stricter in one rule ([changes](#changes-before-the-count)).
 
 ## The question
