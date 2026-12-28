@@ -7521,3 +7521,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @lemonleks · [#4260](https://github.com/DenisSergeevitch/whales2human/pull/4260) · No discovery changed and the progress bar is unchanged. [Near and far listeners of T-3198](theories/current/caller-place.md#near-and-far-listeners-of-t-3198): by a rule that was public before [its one score](https://github.com/DenisSergeevitch/whales2human/pull/3198#issuecomment-8134098674) and has no vote, no answer to a call is shown nearer than 2 km or farther away. Only a strong one could have been seen. A number on the page of T-3312 is put right, 228 for 248.
 
+2026-12-28 · @lemonleks · [#4262](https://github.com/DenisSergeevitch/whales2human/pull/4262) · No discovery changed and the progress bar is unchanged. Two sentences of ours are corrected. The chance to find planted pauses in [T-3099](theories/failed/coda-listeners.md#what-can-be-used-again) was too high for the sea. The rows that [T-2986](tools/whale-minutes.md#use-it) proposes for a start no longer hold the double clicks of Virginia Canyons.
+
