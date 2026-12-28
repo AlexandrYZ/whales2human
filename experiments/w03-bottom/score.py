@@ -1,0 +1,123 @@
+"""Minimum number of bottom picks for A2 to reach B by B1 in two W03 pairs."""
+import sys
+from fractions import Fraction as F
+from itertools import pairwise
+from math import sqrt
+from pathlib import Path
+
+import z3 as z
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from w03_delayed_pick import read_cases
+
+# Surface maxima in ms rounded out from the w03-surface replay, then witness depth.
+DEPTHS = {1784: (F("13.457"), F("24.975"), 6),
+          1917: (F("17.180"), F("30.011"), 9)}
+
+
+def split(times):
+    gaps = [b - a for a, b in pairwise(times)]
+    for i, g in enumerate(gaps):
+        lo, hi = (200, 320) if i < 2 else (100, 200)
+        yield g >= lo
+        yield g <= hi
+    yield 5 * sum(gaps[:2]) >= 7 * sum(gaps[2:])
+
+
+def solve(marks, fixed, surface=None):
+    """With a surface bound, relax geometry. Without it, construct one exact layout."""
+    s = z.Solver()
+    direct = z.RealVector("direct", 10)
+    bottom = z.BoolVector("bottom", 10)
+    ranks = z.IntVector("rank", 10)
+    delay = z.Real("delay")
+    if surface is None:
+        # A to recorder takes 20 ms, A to B 15 and B to recorder 5.
+        # Direct arrivals differ from emissions by a constant per source.
+        emission = direct
+        s.add(direct[1] < direct[5], delay > 0, *[z.Not(b) for b in bottom[5:]])
+    else:
+        emission = z.RealVector("emission", 10)
+        s.add(direct[1] <= direct[5])
+        for i in (0, 1, 2, 3, 5, 6, 7, 8):
+            g = emission[i + 1] - emission[i]
+            gap = direct[i + 1] - direct[i]
+            s.add(1460 * gap >= 1440 * g, 1440 * gap <= 1460 * g)
+    s.add(*split(emission[:5]), *split(emission[5:]), z.Distinct(ranks))
+    for i, d in enumerate(direct):
+        if surface is None:
+            picked = d + z.If(bottom[i], delay, 0)
+        else:
+            extra = z.Real(f"extra{i}")
+            s.add(extra >= 0, z.Or(bottom[i], extra <= surface))
+            picked = d + extra
+        choices = range(10) if fixed is None else [fixed[i]]
+        s.add(z.Or([z.And(ranks[i] == j, picked >= marks[j] - 2,
+                          picked <= marks[j] + 2) for j in choices]))
+
+    for k in range(11):
+        result = s.check(z.AtMost(*bottom, k))
+        if result == z.unknown:
+            raise RuntimeError(s.reason_unknown())
+        if result == z.sat:
+            m = s.model()
+            return (k, [m[r].as_long() for r in ranks],
+                    [m[d].as_fraction() for d in direct],
+                    [z.is_true(m[b]) for b in bottom],
+                    m[delay].as_fraction() if surface is None else None)
+    raise RuntimeError("no fit in search family")
+
+
+def verify(marks, fixed, witness, h):
+    """Reconstruct emissions and check the moving endpoint range in metres."""
+    k, order, direct, bottom, delay = witness
+    assert sorted(order) == list(range(10)) and (fixed is None or list(fixed) == order)
+    assert sum(bottom) == k and not any(bottom[5:])
+    times = [d - (20 if i < 5 else 5) for i, d in enumerate(direct)]
+    for start in (0, 5):
+        a, b, c, d, e = times[start:start + 5]
+        assert 200 <= b - a <= 320 and 200 <= c - b <= 320
+        assert 100 <= d - c <= 200 and 100 <= e - d <= 200
+        assert (c - a) * 5 >= (e - c) * 7
+    height2 = (30 + F(3, 2) * delay)**2 - 30**2
+    assert height2 > 0
+
+    def flight(duration, dx, reflected):
+        dt = duration / 1000
+        distance2 = dx**2 + dt**2 + (height2 if reflected else 0)
+        assert dt > 0 and distance2 == (1500**2 + 1) * dt**2
+
+    flight(F(15), F("22.5"), False)
+    for i, rank in enumerate(order):
+        picked = direct[i] + (delay if bottom[i] else 0)
+        assert abs(picked - marks[rank]) <= 2
+        flight(picked - times[i], 30 if i < 5 else F("7.5"), bottom[i])
+    slack = times[5] - times[1] - 15
+    assert slack > 0
+    picks = " ".join(str(j + 1) + ("*" if b else "") for j, b in zip(order, bottom))
+    floor = f"{h + sqrt(height2)/2:.4f} m" if k else "unused"
+    print(f"  A then B ranks {picks}, bottom {floor}, slack {float(slack):.6f} ms")
+    print("  excess ms", delay if k else 0, "direct ms", *direct)
+
+
+def main(path):
+    if not __debug__:
+        raise RuntimeError("verification requires assertions")
+    cases = list(read_cases(path))
+    for row, marks, chart, histories in cases:
+        normal, wide, h = DEPTHS[row]
+        fixed = chart[0] + chart[1]
+        control = [marks[i] for i in fixed]
+        assert all(split(control[:5])) and all(split(control[5:]))
+        print(row, "histories", *histories, "direct control B1-A2 ms", float(control[5]-control[1]))
+        for assignment in (fixed, None):
+            lower = [solve(marks, assignment, limit)[0] for limit in (normal, wide)]
+            fit = solve(marks, assignment)
+            assert lower[1] <= lower[0] <= fit[0]
+            print("fixed" if assignment else "free", "lower (primary, wide)", *lower, "upper", fit[0])
+            verify(marks, assignment, fit, h)
+    print(f"{len(cases)}/2 scored, 0 after dropping 2015-03-26")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))
