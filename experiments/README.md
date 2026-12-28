@@ -66330,3 +66330,15 @@ python3 -I experiments/s299r-rc-pause-vs-depth/check.py --data-dir "$D" --score-
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0904`, `p_day = 0.25830`), and `CHECK_PASS max_diff=2.776e-17`.
 
+### T-4076 · Click count per reliable regular search train vs. start depth in S299R
+
+[Result](../theories/failed/s299r-rc-click-count-vs-depth.md) · [plan](s299r-rc-click-count-vs-depth/plan.md) · [scorer](s299r-rc-click-count-vs-depth/score.py) · [independent stdlib check](s299r-rc-click-count-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
+
+```bash
+python3 -I experiments/s299r-rc-click-count-vs-depth/score.py --self-test
+python3 -I experiments/s299r-rc-click-count-vs-depth/score.py --data-dir "$D" --json-out "$D/t4076.json"
+python3 -I experiments/s299r-rc-click-count-vs-depth/check.py --data-dir "$D" --score-json "$D/t4076.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.3151`, `p_day = 0.00049`), and `CHECK_PASS max_diff=5.551e-17`.
+
