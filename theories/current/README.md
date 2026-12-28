@@ -105,6 +105,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3564 · Moderate masking fell short of the observed duration gap](noise-shortening.md). Repeat with measured field noise and blind annotation of whole trains.
 
+[T-3873 · Predicting a hidden array delay](bending-array.md) · The updated map covered 91.24% of 828 matched delays and scored 14.775 ms against 15.444 for an offset. Removing 017 reversed the order to 13.328 versus 13.123 ms. Test against synchronous geometry measurements and independent arrivals across deployments. @eugeneasib · [#3873](https://github.com/DenisSergeevitch/whales2human/pull/3873)
+
 [T-3585 · Counting isolated sounds before hunting trains can change the sign](isolated-start.md). Test isolated sounds with independently resolved tracks and orientation.
 
 [T-3562 · A timing cutoff separates every constructed archive label before listening](coda-transfer.md). Obtain independently labeled examples of both classes on one device within each archive.

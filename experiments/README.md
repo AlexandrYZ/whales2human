@@ -964,6 +964,8 @@ main case order, fits, tag and omitted-date gains and the ten maxima
 at each rotation. Use global_id across files and cycle within each.
 
 
+**T-3873 · Predicting a hidden array delay** · @eugeneasib · [#3873](https://github.com/DenisSergeevitch/whales2human/pull/3873) · The updated map covered 91.24% of 828 matched delays and scored 14.775 ms against 15.444 for an offset. Removing 017 reversed the order to 13.328 versus 13.123 ms. [Report and replay](bending-array/README.md) · [Plan](bending-array/plan.md) · [Output](bending-array/result.txt).
+
 ## Changes between calls
 
 [T-3525 results](../theories/failed/paired-innovation.md) · [Plan](paired-innovation-plan.md) · [Azores search](paired-innovation-archive.md) · [Ten tables](paired-innovation-results/)
