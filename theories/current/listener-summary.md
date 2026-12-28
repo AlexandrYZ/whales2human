@@ -89,6 +89,8 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 **Could the whole group pause together?** In a [separate test of joint gaps](../../experiments/group-hush/README.md) ([#3691](https://github.com/DenisSergeevitch/whales2human/pull/3691)), two tracks broke together once in 85 calls, against one expected. A third track kept clicking in that example. The rule passed in 12 of 100 trials with a shared draw per encounter and 10 with independent draws per track and call. This survey still cannot distinguish those habits.
 
+**A third direction cannot exclude selective loss.** In a [two-recorder calibration at Blake](../failed/joint-gap-witness.md), another train continued through 51 of 133 planted joint pauses and through the same 51 selective losses. The second recorder exposed all selective losses but could itself miss both tracks. Only one natural forecast had a match.
+
 **A control where hearing is certain.** *Added 25 December 2026 in [#2814](https://github.com/DenisSergeevitch/whales2human/pull/2814):* for hunting beaked whales the companions were counted on the listener's own tag. One more of them foretells less than 0.15 SD of change in the listener's depth in the next minute. For its pauses that holds only just, and its click level is undecided ([T-2814](../failed/heard-company.md)).
 
 ## These are not hundreds of separate answers
