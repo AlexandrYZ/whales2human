@@ -7194,3 +7194,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-27 · @kviz781 · [#4064](https://github.com/DenisSergeevitch/whales2human/pull/4064) · No discovery changed and the progress bar is unchanged. [T-4064 · Within-buzz pitch shift (pitch_mean - pitch_first) in S299R](theories/current/s299r-buzz-pitch-change-within-train.md): `SUPPORTED` (`P1` `+0.1491`, exact `p_day = 0.00049`, `12` day-clusters; stdlib `check.py` max diff `2.776e-17`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
+2026-12-27 · @kviz781 · [#4065](https://github.com/DenisSergeevitch/whales2human/pull/4065) · No discovery changed and the progress bar is unchanged. [T-4065 · Net vertical displacement rate during buzzes vs. preceding RC trains in S299R](theories/failed/s299r-buzz-vs-rc-vertical-excursion.md): `NOT_SUPPORTED` (`P1` `-0.0054`, exact `p_day = 0.79883`, `12` day-clusters; stdlib `check.py` max diff `3.469e-18`). Reused `S299R` before first sonar; Stage 3, zero listener claim.
+
