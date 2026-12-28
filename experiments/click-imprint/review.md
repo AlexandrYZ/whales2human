@@ -33,8 +33,17 @@ the replay converts CRLF to LF in memory before checking the original
 hashes. The external click file and OSF archive still require exact bytes.
 The commands use UTF-8 so the printed ± sign survives redirection.
 
-Run the [three offline tests](test_review.py) from the repository root.
-They check LF, CRLF, edits to each file and disabled assertions.
+The [T-3707 ship check](../slow-owners/README.md) also reads
+`transmission_slots.csv`. Its [scorer](../slow-owners/score.py) applies
+the same conversion to that CSV only. Both replays pass the verified
+text straight to the CSV reader. The OSF byte range and the
+[S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) pressure file
+still require exact bytes. The [separate recount](../slow-owners/recount.py)
+already handles both line endings.
+
+Run the [five offline tests](test_review.py) from the repository root.
+They check LF, CRLF, edits to each file, disabled assertions, the
+T-3707 ship calculation on flat tracks and exact binary checks.
 
 ```sh
 uv run --no-project --python 3.12 --with numpy==2.2.6 python -I experiments/click-imprint/test_review.py

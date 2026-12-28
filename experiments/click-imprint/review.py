@@ -4,6 +4,7 @@ import argparse
 import csv
 import sys
 from hashlib import sha256
+from io import StringIO
 from pathlib import Path
 
 import numpy as np
@@ -111,7 +112,7 @@ def read(path):
     data = path.read_bytes().replace(b"\r\n", b"\n")
     if sha256(data).hexdigest() != hashes[path.name]:
         raise ValueError(f"Check {path.name} against the pinned extract")
-    return list(csv.DictReader(data.decode("ascii").splitlines()))
+    return list(csv.DictReader(StringIO(data.decode("ascii"), newline="")))
 
 
 def rebuild(folder, clicks, joined):

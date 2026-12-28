@@ -1,10 +1,14 @@
 """Check the T-2648 text pins without the external click file or OSF archive."""
 
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from hashlib import sha256
+from io import StringIO
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -59,6 +63,39 @@ class TextPins(unittest.TestCase):
         result = self.check_files(flags=("-O",))
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("assertions enabled", result.stderr)
+
+    def test_slow_owners_ship(self):
+        src = ROOT.parent / "slow-owners" / "score.py"
+        script = self.root.parent / src.parent.name / src.name
+        script.parent.mkdir()
+        shutil.copyfile(src, script)
+        score = runpy.run_path(str(script))
+        # Flat tracks bracket all ship slots without the external pressure file.
+        tracks = dict.fromkeys("ab", ([0, 100_000 * score["U"]], [0, 0]))
+        path = self.root / TABLES[1].name
+        lf = TABLES[1].read_bytes().replace(b"\r\n", b"\n")
+        crlf = lf.replace(b"\n", b"\r\n")
+
+        def summary(data):
+            path.write_bytes(data)
+            with redirect_stdout(StringIO()) as output:
+                score["envelope"](tracks)
+            return output.getvalue()
+
+        reference = summary(lf)
+        self.assertIn("ship slots, flat violations, maximum lower m, b speed cap 363 ", reference)
+        self.assertEqual(summary(crlf), reference)
+        with self.assertRaisesRegex(ValueError, "Wrong SHA-256 for transmission_slots.csv"):
+            summary(crlf.replace(b"1", b"2", 1))
+
+    def test_external_bytes_stay_exact(self):
+        checked = runpy.run_path(str(ROOT.parent / "slow-owners" / "score.py"))["checked"]
+        path = self.root / "sample.bin"
+        raw = b"\x00\r\n\xff"
+        path.write_bytes(raw)
+        self.assertEqual(checked(path, sha256(raw).hexdigest()), raw)
+        with self.assertRaisesRegex(ValueError, "Wrong SHA-256"):
+            checked(path, sha256(b"\x00\n\xff").hexdigest())
 
 
 if __name__ == "__main__":
