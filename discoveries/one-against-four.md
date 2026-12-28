@@ -6,7 +6,7 @@
 
 - **Finding holds.** 70 of 100 lines of echoes really come from straight above their clicks (64 to 75), 60 were asked. The same lines 100 ms later: 2.
 - **Taking echoes out holds.** 98 of 100 lines go. 0.6 of 100 real clicks are lost with them.
-- **Distance: right if one knows the whale, rough without.** For the right echo one microphone and four agree at +.67 on who is farther away (+.49 to +.77). Left to itself, one microphone picks the right whale in half of the minutes, and the agreement is +.40 (+.11 to +.60).
+- **Distance: right if one knows the whale, rough without.** For the right echo one microphone and four agree at +.67 on who is farther away (+.49 to +.77). Left to itself, one microphone picks the right whale in half of the minutes, and the agreement is +.40 (+.11 to +.60). Beyond about 3 km nothing is shown, with help or without.
 - **Waves: not shown.** We had asked for a longer tail in higher waves: +.24, chance .042, and .01 was needed. The wind stood beside it without a vote: +.51, chance .0001.
 - **The sound stays true.** With the echoes taken out at each of the four microphones, 99.5 of 100 clicks come from the same direction as before.
 - **Two things one microphone cannot do.** It finds a whale in only 36 of 100 minutes in which four know one. And of the single echoes on the list of clicks only 28 of 100 go.
@@ -67,6 +67,8 @@ So we counted once more, without a vote ([blind.txt](../experiments/one-against-
 | without, one whale or more | 606 of 727 | 42 of 100 | +.55 (+.32 to +.66), 159 whales | 55 of 100 |
 
 In the season before, the two last rows give +.27 and +.26, and both ranges reach below zero. So take the distance of one microphone as a hint, best where a second sign says that the echo belongs to the whale.
+
+**It reaches to about 3 km.** In the review of our page about the islands @sergey-nechaev [showed](https://github.com/DenisSergeevitch/whales2human/pull/4244#pullrequestreview-6525608706) that the distance is borne out only that far, and advised to ask both ranges here, too. We did so after the count ([output](../experiments/one-against-four/near_far.txt)). With help the agreement is +.72 (+.44 to +.86) for the 85 whales that one microphone puts within 3 km, and +.22 (−.05 to +.52) for the 70 beyond. Without help it is +.51 and +.16 for any number of whales. Of the whales that one microphone puts beyond 3 km the four put only about half there. So a short delay does not mean "far".
 
 ## What it does not show
 
