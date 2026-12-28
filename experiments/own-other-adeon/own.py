@@ -183,6 +183,9 @@ def score():
         X = np.column_stack([np.ones(len(d["t"]))] + [np.where(np.isfinite(d[c]), d[c], np.nanmean(d[c])) for c in ("loud", "noise")])
         A[n] = usual(d, d["y"] - X[:, 1:] @ np.linalg.lstsq(X, d["y"], rcond=None)[0][1:])
     rules(table(D, base, A))
+    print("mean of the recorder-week taken out")
+    M = {n: d["y"] - (np.bincount(np.unique(d["week"], return_inverse=True)[1], d["y"]) / np.bincount(np.unique(d["week"], return_inverse=True)[1]))[np.unique(d["week"], return_inverse=True)[1]] for n, d in D.items()}
+    rules(table(D, base, M))
     print("clock hour of the day taken out")
     H = {}
     for n, d in D.items():

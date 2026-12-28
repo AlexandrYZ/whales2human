@@ -62,3 +62,11 @@ Lags of 12 to 30 and 30 to 90 minutes apart; own without the bearing; spacing fo
 ## What it cannot say
 
 No whale is known for sure. A forecast is no influence: a shared situation can make another whale's pace tell something, and a whale may answer faster than 12 minutes. Confirmation would need recorders not used here.
+
+## Note of 28 December, after the power, before the score
+
+[count.txt](count.txt), [power.txt](power.txt). 507 targets have an own and an other in 61 recorder-weeks, 180 an own and a neighbour in direction in 38.
+
+- **The shuffle does not break every tie,** as written above: it keeps what whales of one week share. So rule 1 "holds" in 30% of worlds where no whale's pace is tied to another's beyond the week. **A yes of rule 1 cannot tell one whale from another apart from a level of the week.** Rules 2 and 4 hold falsely in 1 to 3%.
+- **Rule 3** with an own share of 0.5 and nothing from others says "little or nothing" in 53% of worlds and is open in 39%; "adds" comes falsely in 7%. With 0.1 from others it says "adds" in 44% and wrongly "little or nothing" in 12%; with 0.25, "adds" in 63%, never "little or nothing". If the own past is weaker than 0.5 of the measured mean, "no verdict" becomes likely.
+- The rules stay as they are. One more row without a vote: the mean of the recorder-week taken out of the paces, in place of the 180 hours. It leans below zero in small weeks.
