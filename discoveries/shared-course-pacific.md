@@ -59,17 +59,18 @@ The checks of the recorder and of the current were in the plan, without a vote. 
 
 ## The water at Clayoquot Slope
 
-The meter stands 3.7 km from the recorder. If water carries two whales, they drift alike without any whale choosing it. Five looks, only the first was planned:
+The meter stands 3.7 km from the recorder. If water carries two whales, they drift alike without any whale choosing it. Six looks, only the first was planned:
 
 | Look | What it says |
 | --- | --- |
 | Common way beside the way of the water, by runs of dates ([output](../experiments/pacific-boxes/water-runs.txt)) | **Decides nothing.** Within 45 degrees in 47% of the weight, above 50% our plan would have named the current. Without one of two runs of dates it would have been named, as Codex asked us to show |
+| How fast do the whales swim? (asked after a [remark by Codex](https://github.com/abarsegov/whales2human/blob/claude/inbox/inbox/codex-notes.md), [output](https://github.com/abarsegov/whales2human/blob/dbaaa33e2aef4669ff747e770c0d458436edb030/experiments/water-or-whales/distance-2024.txt)) | **Against water, the strongest of the six.** 51 tracks have an echo off the surface that tells depth and distance: 525 m deep and 9 km away in the middle. If the others are as deep, whales in company are about 17 km away and swim 0.68 m/s (0.55 to 0.75). The water across the line of sight runs at 0.07 m/s. It makes whales of that speed [alike by +0.02 or less](https://github.com/abarsegov/whales2human/blob/dbaaa33e2aef4669ff747e770c0d458436edb030/experiments/water-or-whales/made-2024.txt) |
 | How alike would this water make whales that swim each its own way? ([output](../experiments/pacific-boxes/carried.txt)) | **Against water.** +0.05 or less in the middle of the tries for whales of 0.3 m/s or more, +0.25 was heard. By luck they reach it in 6 to 13% of the tries. Only whales slower than 0.2 m/s would do it as a rule |
 | Do whales heard alone go with the water? ([output](../experiments/pacific-boxes/alone.txt)) | **Against water,** which carries everyone. 233 tracks: -0.10 (-0.35 to 0.15). Whales of 0.2 m/s would give +0.47 |
 | Do the whales in the pairs go with it? (same output, asked after a [remark by Codex](https://github.com/abarsegov/whales2human/blob/dd2ed085621db411e5672a242f573fb32acf24d6/experiments/alone-links.md)) | **For water.** 147 tracks: +0.38 (0.09 to 0.57), about what whales of 0.2 m/s would give. 62 of the 233 lone tracks are the same whales at other moments |
 | Is the likeness gone when the water is taken out of every drift? ([output](../experiments/pacific-boxes/without-water.txt)) | **Against water.** At whatever distance we take the whales to be, +0.24 or more is left of +0.25. For made-up whales that water carries nothing is left, and as much as here in 3 to 6% of the tries. Among those tries that look as alike as the real whales it is 5 to 19%, most for whales of 0.2 m/s |
 
-So whales in company do go with the water at this place, but little of their likeness seems to come from it. Perhaps they and the current follow the same slope. An earlier version of this page said that the water does not carry them. That was said of all whales together and was too firm.
+So whales in company do go with the water at this place, but they swim too fast for it to carry them into one way. Perhaps they and the current follow the same slope. **Why we still do not call it excluded:** we had asked beforehand that the speed lies above 0.3 m/s for every depth from 400 to 1,000 m. It does down to 800 m. Whales 1,000 m deep would be nearer and swim 0.34 m/s (0.27 to 0.44). Four in five of the whales with an echo are 275 to 700 m deep. An earlier version of this page said that the water does not carry them. That was said of all whales together and was too firm.
 
 ## What does not fit, and what it does not show
 
