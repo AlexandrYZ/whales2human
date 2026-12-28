@@ -455,6 +455,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3458 · No unique noise delay in 16 epochs on two late BLE dates](ble-clock-noise.md). Pair independent synchronization marks with ordinary noise and measure sensitivity at lower coherence.
 
+[T-4418 · False links and wrong roles](shared-anchors.md) In chains of shared calls, one wrong role can cover two repeats. Releasing a link while retaining both marks covers at most one under the stated conditions.
+
 [T-3018 · Early and late coda tilt](disjoint-coda-tilt.md) needs independently marked prefixes and continuous follow-up. The Pacific positive prediction failed, and the Mediterranean and Dominica matched comparisons remain open.
 
 [T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. At the planned magnitude or smaller, [choosing the sign and size by date](../failed/paired-effort-bound.md) cannot reach 1% saving. [Removing the cap](../failed/paired-free.md) still gives at most 0.765%. The S2648R mtab_all stroke column is constant. Use independent stroke measures.
