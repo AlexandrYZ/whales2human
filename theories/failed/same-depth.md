@@ -12,6 +12,8 @@ So the shared depth of [T-1401](../current/shared-layer.md) can come from a comm
 
 @katymyk found in T-1401 that companions drift in hunting depth together, on click depths. We used pressure and asked for more: is the match in *this* dive better than with the neighbouring dives, half an hour or an hour away? A slow layer moves little in that time, a whale that follows its companion does not wait.
 
+*28 December 2026 · @rocketmandrey.* A layer can change enough in half an hour to an hour to favour the shared dive. [Simulations on the later studies’ dive times](../../experiments/shared-drift/README.md) show why this comparison cannot rule out a common change lasting hours. The 35 cases here were not rescored.
+
 Whole dives below 200 m on 13 tags. The hunting depth is the median of all depths deeper than 80% of the greatest depth. A case is two dives that overlap for at least half of the shorter one.
 
 | Pair | Cases | Apart in the same dive | Nearer (−) or farther (+) than neighbouring dives, log units |
@@ -41,7 +43,7 @@ The scoring program was written before the plan, at 16:12:32. Until the push it 
 
 ## Limits
 
-A larger test on other whales is open and not yet reviewed: [#1566](https://github.com/DenisSergeevitch/whales2human/pull/1566) reports −.048 (p = .0001) on 201 cases of one group in the Gulf of California. It gives the same limit: a short-lived patch of food or a sloping sea floor would do the same.
+A larger test on other whales was since [accepted](../current/same-depth-again.md): [#1566](https://github.com/DenisSergeevitch/whales2human/pull/1566) reports −.048 (p = .0001) on 201 cases of one group in the Gulf of California. It gives the same limit: a short-lived patch of food or a sloping sea floor would do the same.
 
 Six reused dates, two of them marked spent. The sample was the one of T-1401 in part, so the agreement over the day is no new confirmation. 133a and 133b hunted at very different depths, so they were hardly together under water.
 Neighbouring dives share the companion too: if whales settle on one depth for hours by signals, this test would not see it.
