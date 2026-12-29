@@ -298,3 +298,15 @@ a solution also exists at negative z. No search across other possible
 peaks or speeds. Report no positions. Exact incompatibility can come
 from measurement error. Existence says nothing about bottom depth,
 source identity or reflections.
+
+No exact root occurred at any of the ten sets of times. To put that
+result on a scale, also report the largest absolute delay error in
+metres across the six pairs at **one approximate point** per set.
+Fit only the point by unweighted least squares on all six range
+differences minus speed times delay. Hold observed times, positions
+and speed fixed. Use SciPy least_squares, trf, linear loss, analytic
+Jacobian, all three tolerances 1e−11, at most 2000 evaluations.
+Start at the sensor mean displaced down in z by half the largest
+pair separation. Bound z above by zero. Report the achieved error
+even on nonconvergence. This is an upper bound on the best possible
+worst discrepancy, no success cutoff or inferred uncertainty.
