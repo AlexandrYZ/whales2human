@@ -15,7 +15,7 @@ The 1.92386541-point remainder in each row comes from cohorts already containing
 
 The one-draw result reproduces [T-4596](https://github.com/DenisSergeevitch/whales2human/pull/4596), which also found 2.211% when checking successive prefixes of a single order. This study treats each attempt as an independent redraw conditional on the fixed hidden pool. Its worst-case values allow first-pass coverage to depend on true signs and the error allowance to renew on every draw. It uses no whale recordings or outside inputs. It provides no calibration for correlated encounter signs, recycled reviewer errors, changing eligibility or a prioritized queue. The planned next evidence is a frozen draw log with discarded samples, the maximum allowed attempts and the scope of the review error allowance.
 
-Run from the repository root with Python 3.8+ and the standard library:
+Run from the repository root with Python 3.9+ and the standard library:
 
 ```sh
 python3 -I experiments/listener-audit-restarts/audit.py
