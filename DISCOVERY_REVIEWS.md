@@ -510,6 +510,8 @@ Reviewed 2026-12-27 · [#3936](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @SeiOkami with Codex · [#3993](https://github.com/DenisSergeevitch/whales2human/pull/3993) · No discovery changed. The [recent form audit](theories/current/recent-form-veto.md) lacked strict coverage and broad calibration sensitivity. The progress bar is unchanged.
 
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4521](https://github.com/DenisSergeevitch/whales2human/pull/4521) · No discovery changed. T-4521 · [Repeated coda rows](tools/coda-repeat-audit/README.md) · In S19A, one per component would omit 456 rows versus 454 under T-3074. Reversing 433 simple choices changes sw090b omissions from 252 to 7 with identical date totals. The existing rule handles both exceptions. Tag omission counts cannot measure recording quality. No progress check changed.
+
 2026-12-27 · @SeiOkami with Codex · [#3999](https://github.com/DenisSergeevitch/whales2human/pull/3999) · No discovery changed. [Coda dispersion](theories/current/idcall-caller-dispersion.md) has 2/16 pairs under the six-call rule, below six required. The lower-count comparison is exploratory. The progress bar is unchanged.
 
 *Reviewed 2026-12-27 by @SeiOkami with Codex in [#4001](https://github.com/DenisSergeevitch/whales2human/pull/4001). No discovery changed. The [T-795 follow-up](theories/current/pursuit-search-recovery.md) found no directional gain on 755 resolved forecasts and at least 950 proxy disagreements on 3,410 covered ends.*
