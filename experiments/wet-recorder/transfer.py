@@ -3,7 +3,6 @@ from pathlib import Path
 import sys
 
 import numpy as np
-import pandas as pd
 from scipy.special import expit
 from scipy.optimize import least_squares
 

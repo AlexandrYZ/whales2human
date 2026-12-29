@@ -1,5 +1,4 @@
 """Fixed-odds audit and paired, past-only opportunities. Only summaries leave memory."""
-import csv
 import hashlib
 import json
 import sys
@@ -219,7 +218,8 @@ def pairs(issued, segments, delta=0):
             v["focal"] = has(focal, u)
             v["older"] = has(ends, u-300)
             v["history"] = u >= 360
-            v["fault"] = faults(a, u+lo, bad) | faults(b, v.t.to_numpy()-1, bad)
+            v["fault"] = (faults(a, u+lo, bad) | faults(a, idx+lo, bad)
+                          | faults(b, v.t.to_numpy()-1, bad))
             frames.append(v)
     return pd.concat(frames, ignore_index=True)
 
