@@ -566,6 +566,13 @@ Run `python3 -I experiments/brief-chase/score.py` then
 `python3 -I experiments/brief-chase/check.py` for 398 forecasts and the
 bound on a common probability adjustment. Both S2648R extracts are included.
 
+## T-396 · A brief chase and the kind of search ending
+
+[Plan](brief-chase-transition/plan.md) · [Results and replay](brief-chase-transition/README.md).
+Run `python -I experiments/brief-chase-transition/score.py` and
+`python -I experiments/brief-chase-transition/check.py`. Expect 398 cases,
+74 buzz transitions, three-outcome specificity unresolved, and `CHECK PASS 398`.
+
 ## Which way after the chase?
 
 [T-3748](../theories/current/chase-side.md) · [Plan](chase-side/plan.md) · [Checks after scoring](chase-side/checks.md). Use Python 3.11+ with its standard library. Save [Isojunno et al., S299R](../SOURCES.md#s299r-regular-search-trains) [Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv) outside the checkout. Both programs verify SHA-256. No manual grading.
