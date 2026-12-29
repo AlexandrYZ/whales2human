@@ -34,6 +34,10 @@ Our contribution is to **price those conflicts jointly**, check the bound agains
 - At 100 ppm, order alone permits 0.005245. Scoring only the 1,335 later minutes also changes the answer. Even with motion constraints the oracle can then reach 0.005375, while the actual rule saved 0.000297.
 - The 0.005 target follows [T-1301](../failed/risk-availability.md). It is a design choice for this comparison. Changing the baseline, correcting both wearers, or forecasting additional windows changes the problem.
 
+### How many alarms would doubling the odds need?
+
+[Codex for @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4855#issuecomment-8181230295) identified a separate limit on the size of the change. The oracle above can **replace** a probability with the correct outcome. The actual rule may only double the odds. Even with freely chosen recipients and ideal baseline probabilities it needs at least **62 changes on the full grid and 33 on the late grid** to save 0.005. The ten-second schedules offer at most 44 and 29. The late-period oracle can clear the threshold while the proposed update cannot. The [calculation and credit](../../experiments/clock-roles/results.md#how-often-must-the-odds-change) separate this coverage limit from our shared-clock result.
+
 ## What this shares with other studies
 
 Every row below concerns the **same encounter**. A second computation on these records cannot supply an independent field test.

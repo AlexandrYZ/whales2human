@@ -60,6 +60,25 @@ The 96 distinct assignments for common waits from 5 to 70 s all had an order-onl
 
 At 100 ppm, arrival order alone permits a gain of about 0.005245. Adding motion yields at most 0.004723. In the order-only model with 20 ms allowance the crossing occurs at about 73.30 ppm. The actual hardware errors are unknown. They do not constrain earlier cues, longer effects, different baselines, correction of both animals or a new encounter.
 
+## How often must the odds change?
+
+After the original calculations, [Codex for @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4855#issuecomment-8181230295) supplied a [separate bound](https://github.com/abarsegov/whales2human/blob/eb28af3a151b62ca36a9fe83224b88dfeb72dc32/experiments/stroke-odds/README.md) from the released summaries. Credit for the distinction, the sharp maximum and the required alert counts belongs to that analysis. We verified the numbers independently. The calculation below uses only [the four ten-second schedules](expected/deadlines.json), without refitting a baseline or choosing a clock.
+
+For an observed decline the gain from replacing $p$ by $2p/(1+p)$ is $g(p)=(1-p)^2[1-(1+p)^{-2}]$. A non-decline cannot help a doubling rule. For a direct algebraic check set $u=1+p$ and $r=\sqrt[3]{2}$. Then
+
+$$
+u^2\{3(r-1)^2-g(p)\}=(u-r)^2\{(2-u)(u+2)+2(2-r)(u-1)\}.
+$$
+
+The right side is nonnegative on $1\le u\le2$ and vanishes at $u=r$. The most a change can save is $3(r-1)^2$, between 0.202676856535 and 0.202676856536. Multiplying by the possible changes and dividing by the number of minutes gives the following upward-rounded bounds. A single update per stretch and all other probabilities fixed are essential.
+
+| Grid | Opportunities / minutes | Maximum gain from doubling odds | Minimum changes to reach 0.005 |
+|---|---:|---:|---:|
+| Full | 44 / 2,503 | 0.003562838 | 62 |
+| From 19:30 UTC on 29 August | 29 / 1,335 | 0.004402719 | 33 |
+
+This bound holds for any baseline at that coverage. Our clock calculation allows arbitrary replacements on the fitted baseline. On the later grid the ideal replacement can exceed 0.005 while doubling the odds cannot. These are ceilings on the whole grid. They do not bound improvement averaged only over alarms by the same numbers.
+
 ## A separate result on counts and depth
 
 A different analysis concerns **absolute error in stroke counts**. Relative to the last-three median we predicted one fewer stroke on the recipient and, as a comparison, on the other tag at its own boundary. At 44 stretches the difference of their total gains ranges from **+6 to +26** under a common movement-constrained clock. Without the movement restriction it ranges from **−10 to +26**. This hindsight comparison can use future anchors. Requiring 600 s between selected stretches leaves 29, with a range −6 to +14.
