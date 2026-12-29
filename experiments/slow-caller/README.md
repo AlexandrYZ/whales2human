@@ -21,6 +21,16 @@ The plan required 25 found baseline plants and at most 8 skips on each independe
 
 The plant recipe often failed to seed: a 14 s host frequently had no PLACE call of nine clicks at 22 dB, and the Pacific development host `1698–1712` s of `20110417_045730` held no PLACE call at all. Repeated plants on the same host are not independent trials. That limits the plant score. It does not hide the live result: the frozen walk does not follow the published slow endings.
 
+**Noted after the maintainer review, 29 December 2026.** The frozen plan is unchanged. Its live-diagnostic section says the two published Pacific calls are reread after the plant scores, but the dated note of 28 December records that the live baseline, including call 47 at `2085.3128` s, was read before scoring. Call 47 lies in the independent Pacific host `2084–2098` s of the same recording, `20200612_022345`. That host accounts for 6 of the 20 Pacific finds in [independent.csv](independent.csv).
+
+| Independent set | Found | Distinct hosts with a find | Tail recall on non-skipped plants |
+| --- | ---: | ---: | ---: |
+| Gulf, all plants | 5 | 2 (`2454` s and `2650` s) | .600 |
+| Pacific, all plants | 20 | 3 (`1054` s, `1068` s and `2084` s) | .309 |
+| Pacific, without the `2084–2098` s window | 14 | 2 (`1054` s and `1068` s) | .375 |
+
+The inconclusive verdict stays. The overlap is reported here and in the records. [Review](https://github.com/DenisSergeevitch/whales2human/pull/4593#pullrequestreview-6539533654).
+
 A later click of call 5 can still be the same whale. One microphone does not prove it. This check does not reopen W01 and does not move the Hear bar.
 
 ## Replay
