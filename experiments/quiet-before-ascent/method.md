@@ -47,6 +47,16 @@ Let o be the nominal offset of A minus B. Write t for the end of a candidate pau
 
 The union of feasible t is exactly [y−o−155, y−o−5]. Grant each target its own timing and unlimited warnings. Remove the regular train, copy, pressure-at-warning and 480 s conditions. Keep the fixed target list and the requirement that (t−30,t] contain no A mark. This includes the original rule as a special case. A detector may go quiet even if the animal continues clicking. Thus this is an upper bound on an opportunity in the table. It does not identify actual silence.
 
+## Missing dives and returns at depth
+
+29 December 2026, after [@YevgeniyMovsesov’s independent recount](https://github.com/DenisSergeevitch/whales2human/pull/5012#pullrequestreview-6549949304). The results were visible to the reviewer and to us. These are exploratory checks on the same seven pairs. Keep the original targets, alerts, fitted scores and audit lists fixed. No new audio was judged.
+
+**Missing dives.** The [fault register](../../tools/known-faults.csv) lists `clicks-missing-dives`. Use the [three interior intervals from T-2438](../click-gaps/README.md#what-the-missing-dives-do-to-merged-results) as closed intervals in local seconds. They are [9653,13086] and [13650,17300] on sw14_119b and [27720,30156] on sw15_078c. The last lies beyond our 16346 s cut and that tag is outside the event panel. For each B start y set T = y−o on A. Drop a target in the sensitivity analysis only if (T−185,T−5] meets a listed interval on **A**. This is the union of every 30 s window we could inspect. Keep the reverse direction. Leave the list as recorded, without inserting clicks. Recompute the joint removal costs both for half of the retained list (round up) and for the original 28 final climbs.
+
+**Return in one deep spell.** For consecutive A marks p, q an L-second gap can end in [p+L,q). Intersect with [T−155,T−5]. Equivalently, require q−p > L and T in [p+L+5,q+155). Use the wear boundaries as sentinels only for the opportunity count. A return requires two real bounding marks and every complete pressure bin indexed from floor(p) through floor(q) finite and ≥100 m. A shallower bin breaks the spell even when the next mark is deep. Missing depth alone cannot establish a crossing. Search all possible intervals and count each B start at most once per condition. Check L = 30 and 10 s. Vary only the return criterion to 80 and 120 m. This uses future observations and cannot be part of the warning.
+
+**Time comparison.** Replace the terminal start with each integer B second at depth ≥100 m with the same paired anchor 23–610 s earlier and full A wear over the 180 s search region. For each direction multiply the fraction admitting a 30 s gap by its observed number of terminal starts and sum. Repeat after excluding intersections from both seconds and starts. Adjacent seconds overlap and dive phase can differ. This descriptive reference supplies no significance test.
+
 ## Counting an error once
 
 Sort a stream's allowed cutoff windows [aᵢ,bᵢ] with both endpoints nondecreasing. For a selected t one must remove every mark in (t−L,t] to allow a gap of length L. Ignore all other limits. Choose cutoffs to reach at least k targets while paying for each distinct removed mark once.
