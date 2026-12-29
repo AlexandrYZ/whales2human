@@ -1,0 +1,19 @@
+After the end, before the start, of so many right forecasts
+   long rows: somebody goes on 16, 16, of 171. By the second measure 17, 33. The rows with somebody after them come from 8 encounters, most of them [4, 4, 3]
+   short rows: somebody goes on 36, 55, of 624. By the second measure 51, 88. The rows with somebody after them come from 18 encounters, most of them [8, 6, 3]
+   all: somebody goes on 52, 71, of 795. By the second measure 68, 121. The rows with somebody after them come from 20 encounters, most of them [10, 9, 4]
+   after the 51 wrong forecasts: 10
+
+The answer again: W01 is right in at least
+   67% of all rows and 52% of the long ones, the difference stays
+If real lost whales are seen so many times more seldom than ours
+   1.05: 66% of all rows and 50% of the long ones, the difference stays
+   1.1: 64% of all rows and 48% of the long ones, the difference stays
+   1.15: 63% of all rows and 46% of the long ones, open
+   1.2: 62% of all rows and 44% of the long ones, open
+   1.3: 59% of all rows and 41% of the long ones, open
+   1.4: 56% of all rows and 37% of the long ones, open
+   1.5: 53% of all rows and 33% of the long ones, open
+Without one encounter: the difference stays in 64 of 65 cases. The least is 66% of all rows and 47% of the long ones
+   without encounter 86, 48 right forecasts, 19 of them long: 66% of all rows and 47% of the long ones, open
+Without one tag: the difference stays in 37 of 37 cases. The least is 65% of all rows and 49% of the long ones
