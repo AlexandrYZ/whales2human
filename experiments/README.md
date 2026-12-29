@@ -21451,6 +21451,10 @@ Expect 827 unique matches over 17 fields. Each tab-separated row has the excerpt
 
 Development date means for history, span and shape are .237195, .240432 and .237179. The same scores for April 2016 are .246514, .231775 and .246434 and for May 2018 are .259609, .264267 and .263013. The 2016 case listing and excerpt deletions are post hoc. No manual choice determines a forecast.
 
+## T02 · Refit returns at the 106a cutoff
+
+[Corrected losses and commands](return-tag-off/README.md) · [Plan](return-tag-off/plan.md) · [Full results](return-tag-off/results.txt). Use `python3 -I experiments/return-tag-off/recount.py` with the standard library for the [main comparison](return-tag-off/recount.txt). The commands for #270, #3491 and #3504 still reproduce their archived outputs.
+
 ## Opposite forecasts of a return
 
 [T02 · Tempo and prior progress](../theories/failed/return-disagreements.md) · [Plan](return-disagreements/plan.md) · [Main results](return-disagreements/output.txt) · [Post hoc controls](return-disagreements/calibration.txt)
