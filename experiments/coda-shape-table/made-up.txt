@@ -1,0 +1,58 @@
+Columns: last gap / first gap; gap 3 / gap 2; edge gaps / inner gaps; second half / first half; share of first gap; share of last gap; unevenness; unevenness of inner gaps; longest gap / shortest gap 
+Mean over 1500 dates with [6, 8, 12, 20, 40] codas. Standard error about .01
+
+1. SHAPE HAS NOTHING TO DO WITH PACE. Duration against shape
+gaps know nothing of each other
+  as it is                           +0.744 +0.039 +0.458 +0.626 -0.726 +0.629 +0.658 +0.048 +0.681   largest 0.744
+  minus plain deal                   -0.007 +0.003 -0.010 -0.006 +0.002 -0.009 -0.010 +0.005 -0.011   largest 0.011
+  minus pace deal                    +0.018 +0.004 +0.007 +0.016 -0.009 +0.016 +0.016 +0.005 +0.014   largest 0.018
+one pace, equal jitter, even rhythm
+  as it is                           -0.001 -0.003 -0.006 -0.005 -0.008 -0.011 +0.004 -0.005 +0.002   largest 0.011
+  minus plain deal                   +0.003 -0.004 +0.003 -0.004 -0.018 -0.014 -0.074 -0.055 -0.089   largest 0.089
+  minus pace deal                    +0.006 +0.002 -0.002 -0.001 +0.022 +0.024 -0.015 -0.014 -0.013   largest 0.024
+one pace, equal jitter, uneven rhythm
+  as it is                           +0.066 +0.023 +0.054 +0.070 -0.051 +0.079 +0.078 +0.022 +0.077   largest 0.079
+  minus plain deal                   -0.227 -0.028 -0.175 -0.218 +0.144 -0.254 -0.273 -0.038 -0.270   largest 0.273
+  minus pace deal                    -0.012 +0.009 +0.000 -0.003 +0.029 +0.023 +0.018 +0.007 +0.004   largest 0.029
+one pace, first gap jitters most
+  as it is                           -0.116 +0.013 +0.022 -0.091 +0.103 -0.111 -0.111 +0.012 -0.099   largest 0.116
+  minus plain deal                   -0.201 -0.037 -0.194 -0.220 +0.106 -0.317 -0.322 -0.045 -0.287   largest 0.322
+  minus pace deal                    -0.030 -0.001 -0.026 -0.022 +0.026 -0.024 -0.026 +0.000 -0.025   largest 0.030
+pace strong on some dates, absent on others
+  as it is                           -0.092 +0.019 +0.208 -0.039 +0.140 +0.049 +0.031 +0.017 -0.021   largest 0.208
+  minus plain deal                   -0.101 -0.027 -0.095 -0.109 +0.056 -0.137 -0.145 -0.035 -0.145   largest 0.145
+  minus pace deal                    -0.007 -0.003 +0.012 +0.003 +0.016 +0.024 +0.021 -0.006 +0.004   largest 0.024
+another rhythm and jitter on every third date
+  as it is                           -0.006 -0.002 +0.005 -0.002 -0.001 -0.014 -0.074 +0.023 -0.068   largest 0.074
+  minus plain deal                   -0.012 +0.048 -0.073 +0.015 -0.028 -0.069 -0.228 -0.077 -0.214   largest 0.228
+  minus pace deal                    -0.000 +0.013 -0.010 +0.010 +0.017 +0.009 -0.035 -0.002 -0.032   largest 0.035
+Largest error: {'plain deal': 0.322, 'pace deal': 0.035}
+
+2. A SINGLE GAP WITH DURATION, plain deal (gap 1 to 4)
+gaps know nothing of each other
+  as it is                           +0.094 +0.224 +0.283 +0.847   largest 0.847
+  minus plain deal                   -0.014 -0.009 -0.006 +0.001   largest 0.014
+one pace, equal jitter, even rhythm
+  as it is                           +0.878 +0.880 +0.872 +0.876   largest 0.880
+  minus plain deal                   +0.434 +0.427 +0.427 +0.429   largest 0.434
+
+3. A KNOWN RELATION. ln(gap 3 / gap 2) follows the pace with slope b, uneven rhythm. Reading 2 of gap 3 / gap 2, share of last gap, unevenness
+  b = 0                              -0.012 +0.017 +0.013   largest 0.017
+  b = 0.1                            +0.081 +0.021 +0.029   largest 0.081
+  b = 0.2                            +0.155 +0.026 +0.041   largest 0.155
+  b = 0.4                            +0.308 +0.038 +0.069   largest 0.308
+  b = 0.8                            +0.478 +0.043 +0.106   largest 0.478
+
+4. CLICKS WITH ANYTHING. Codas of 4 to 8 clicks, even rhythm, jitter 15%, pace has nothing to do with clicks: share of last gap, unevenness, longest / shortest, mean gap, duration
+  as it is                           +0.004 +0.152 +0.332 +0.024 +0.796   largest 0.796
+  minus the deal                     +0.005 -0.035 -0.036 +0.024 +0.018   largest 0.036
+
+5. TYPES CUT OUT OF ONE CLOUD. One pace, equal jitter, nothing there. Codas get a type by the nearest of 4 centres in the gaps themselves. Inside a type
+  as it is                           -0.205 -0.013 -0.186 -0.186 +0.123 -0.249 -0.251 -0.009 -0.221   largest 0.251
+  minus pace deal                    -0.139 -0.034 -0.085 -0.136 +0.110 -0.096 -0.112 -0.033 -0.135   largest 0.139
+
+6. FALSE FINDS of one test at p < .05, reading 2, by number of dates. 'Slack 0' tests the mean against 0, 'slack .05' is the rule of the plan
+  one pace, first gap jitters most, 20 dates: {'slack 0': 0.085, 'slack 0.05': 0.013}
+  one pace, first gap jitters most, 100 dates: {'slack 0': 0.196, 'slack 0.05': 0.0}
+  pace strong on some dates, absent on others, 20 dates: {'slack 0': 0.061, 'slack 0.05': 0.004}
+  pace strong on some dates, absent on others, 100 dates: {'slack 0': 0.074, 'slack 0.05': 0.0}

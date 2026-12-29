@@ -1,0 +1,107 @@
+# Plan: one table for all comparisons of the shape of a coda
+
+Fixed before our program read any relation between two measures in the five tables. @egbred with Claude Code (Claude Opus 5.6), 29 December 2026. The time is that of the commit.
+
+## Question
+
+@kviz781 asks, one pull request at a time, whether two measures of one coda go together, or whether one gap is longer than another. For every such pair: was it asked, what is there, how much of it does arithmetic give, does it hold inside one published coda type, is it the same in every clan, unit or basin, and what does "not supported" mean there?
+
+## What was already seen
+
+Everything here is **exploratory, on used recordings**. Seen before this plan: the main numbers and guards on the pages of these pull requests; a first run of 82 cells (shape against duration in S01, S02 and S782M, with the plain deal of this plan, 29 December, 10:30 UTC); [T-1291](../../theories/failed/opening-tempo-closing.md); the reviews of [#4466](https://github.com/DenisSergeevitch/whales2human/pull/4466) and [#2578](https://github.com/DenisSergeevitch/whales2human/pull/2578). While writing: the number of codas and dates for each number of clicks, and the spread and mean covariance of ln gaps. No other score.
+
+## Rows
+
+`tables.py`. Files and checksums: `DominicaCodas.csv` (S01), `pacific_coda_data.csv` (S02), `s03_galapagos_2023.csv` (S03), `S19A.csv`, `med.csv` (S782M), as in [SOURCES.md](../../SOURCES.md).
+
+1. A coda needs day, month and year. Every date gets one spelling (S01 and S19A write some in two ways, S19A with Hebrew months). One row of S02 where year and date disagree is out.
+2. Gaps are read from `ICI1` to the first that is missing or not above 0. Their number plus one must be the listed number of clicks. S03 lists none, there it follows from the gaps. At least two gaps.
+3. A coda with a gap under 15 ms is out (`coda-odd-rows`, `dominica-tiny-gaps`).
+4. Every coda counts once: S01 without the rows that `tools/coda_pairs.py` calls second; S782M without the second rows of `experiments/mediterranean-repeats/repeats.csv`; S19A with one tag for each date, the one with most rows, first by name if equal; S02 without a row whose gaps all equal those of an earlier row of the same date and place.
+5. S02: the seven named clans. S782M: `codacontam` = clean, basin from `loc`. IPIs of S19A: 2 to 9 ms.
+6. The [21 coarse days](../pacific-steps/README.md) of S02 are out of the main numbers, as their own page advises for ratios of gaps. Every S02 cell is also scored with them.
+7. S01 and S19A are the same calls. S19A cells of gaps are printed, take no part in the family and never count as a second confirmation.
+
+## Measures
+
+`g1..gm` are the gaps, m = clicks − 1.
+
+| Name | Meaning | Least m |
+| --- | --- | ---: |
+| gap k | g_k | |
+| gap k+1 / gap k | ln(g_k+1 / g_k) | |
+| last gap / first gap | ln(g_m / g1) | 3 |
+| edge gaps / inner gaps | ln of the mean of g1 and g_m over the mean of the others | 3 |
+| second half / first half | ln of the mean of the last ⌊m/2⌋ gaps over that of the first ⌊m/2⌋ | 4 |
+| share of first gap, share of last gap | m·g1/sum, m·g_m/sum | 3 |
+| last minus first share | (g_m − g1)/sum | 3 |
+| unevenness | SD/mean of the gaps, divisor m | 2 |
+| unevenness of inner gaps | the same without g1 and g_m | 4 |
+| longest gap / shortest gap | ln(max/min) | 2 |
+| middle spread / median gap | (75% − 25% point)/median, linear between points | 3 |
+| mean step | ln(g_m/g1)/(m−1) | 3 |
+| last gap / gap before | ln(g_m/g_m−1) | 3 |
+| duration, mean gap, clicks | sum of gaps, sum/m, m+1 | |
+
+## Cells
+
+A cell is a table, a filter and two measures, or one measure for a level. It is scored if at least **8 dates have 6 codas or more**.
+
+- **One number of clicks** (3 to 10): duration with every gap, every gap k+1 / gap k, last/first, edge/inner, half/half, both shares, unevenness, unevenness of inner gaps, longest/shortest. With two gaps only gap 1, gap 2, gap 2 / gap 1 and unevenness. Every gap with every other gap. Levels: every gap k+1 / gap k, last/first, edge/inner, half/half.
+- **S01, types 1+1+3 and 5R1 with 5 clicks:** the same.
+- **Any number of clicks, 4 or more:** clicks with duration, mean gap, first gap, last gap, both shares, unevenness, unevenness of inner gaps, middle spread, longest/shortest. Duration with mean gap, first gap, last gap, both shares, last minus first share, unevenness, unevenness of inner gaps, middle spread, longest/shortest, mean step, last gap / gap before. Levels: mean step, half/half, last/first, edge/inner, last gap / gap before. Unevenness of inner gaps and half/half need 5 clicks.
+- **S19A, pulses inside the clicks (IPI), 3 or more in a coda** (mean and median: 1): mean with clicks, duration, first gap, last gap, mean gap; median with duration, mean gap; SD, SD/mean and range with clicks and duration; last minus first with duration. Level: ln(last/first). Label of the wearer (0/1) with duration, clicks, mean gap.
+- **S03, spectral peaks:** first peak, second peak, their difference, the spread of each inside a coda, the drift of the first, the share of clicks with the other vowel, each with clicks, duration, first gap, second gap, last gap, mean gap; first with second peak. Vowel (a = 1, i = 0) with duration, clicks, first gap, mean gap and the spread of the first peak.
+- **S01, type 1+1+3 (1) against 5R1 (0)** with duration.
+
+## Score
+
+For a relation, Spearman's rank correlation of the two measures over the codas of one date (equal values share the mean rank). For a level, the mean over the codas of the date. The cell is the mean over dates, each date once. Range: 95% by Student's t over dates. p: two-sided, by changing the sign of whole dates, exact.
+
+## Three readings
+
+**1. As it is.**
+
+**2. Beyond arithmetic.** The score of each date minus the mean score of 400 tables of made-up codas in which arithmetic alone works.
+
+- *Duration with a single gap: the plain deal.* Each gap position is dealt anew among the codas of the same date and number of clicks. No gap knows of another. A duration still contains the gap, and that is all that is left. This is right for a single gap, because "the gap goes with duration" says no more than "it is part of it" unless the gaps go together.
+- *Duration with a ratio, a share or unevenness: the pace deal.* The plain deal is wrong here. If whales play the same rhythm faster and slower, no ratio goes with duration, yet the plain deal predicts a link, because in it a long coda is one that happened to get a long last gap. The difference of the two would look like a finding. So the made-up codas keep one link: all gaps of a coda are stretched by one common factor. For each date and number of clicks: Z = ln gap minus its mean over the codas, v_k its variance, t² the mean covariance of all pairs of gaps, at least 0. Made-up coda = exp(mean_k + Z_k dealt anew · √max(0, 1 − t²/v_k) + pace), pace = the coda means of Z dealt anew and scaled to variance t². Without a common pace this is the plain deal.
+- *Any number of clicks, duration with anything:* the same inside each number of clicks that has 4 codas or more on the date. Reading 2 uses only these codas, on both sides.
+- *Clicks with anything:* each coda keeps its number of clicks. Its mean ln gap is dealt among the codas of the date, and the deviations of all gaps from their coda mean, times √(m/(m−1)), are dealt over all codas and positions. This is what a coda gives that has no rhythm: a spread measured on more gaps comes out larger. The same for spread and range of the IPIs, without logarithm, coda means staying.
+- *Level:* the gaps of each coda in random order.
+- *Gap with gap, and measures without a common part:* arithmetic gives 0. Reading 2 is reading 1 and is not counted again.
+
+**3. Inside one published type.** The same as reading 2, inside each type of a date with 6 codas or more, averaged over the types of the date. Not for S03 (no types), for cells that are one type already, and not for clicks. For a level: the mean over types, each type once. Types are made from the same gaps, and a type has fewer codas, so "not seen inside a type" is not "gone".
+
+**The controls are not perfect.** Before this plan was fixed we tried them on made-up codas in which shape has nothing to do with pace ([made_up.py](made_up.py), [output](made-up.txt)):
+
+- The plain deal was off by up to .32 for ratios, shares and unevenness, the pace deal by up to .035. So readings 2 and 3 of relations with a deal count only what goes beyond **.05**: p tests whether the mean is further than .05 from 0.
+- Types that are cut out of one cloud of codas by the gaps themselves make a link inside a type where there is none: up to -.25 as it is, up to -.14 after the pace deal. So reading 3 alone proves nothing. A relation **holds** in our table only if readings 2 and 3 are both "there" with the same sign.
+
+## Words
+
+- **there**: Holm's p over the whole family ≤ .05. The family is every scored cell with all its readings, without the gap cells of S19A.
+- **little**: not "there", and the whole 95% range lies within ±.1 (relation) or ±.05 (level, about 5%). A cell that is "there" and also within the margin gets the mark *small*.
+- **open**: anything else.
+- We say neither "refuted" nor "supported". Where the smallest p that the number of dates allows cannot pass Holm, the cell carries the mark *cannot*. A second column gives Holm inside the table alone, without a word.
+
+## Clans, units, basins
+
+Side by side, no gate. S02 clans, S01 units, S782M basins with 8 dates or more: the mean of each in readings 1 and 2, and a test of their difference: the labels are dealt anew among the dates, statistic: sum over groups of n·(mean − common mean)², 20,000 deals, 200,000 if p < .002. Holm over all these tests. Clan names were made from the codas of the same days ([T-2419](../../theories/current/clan-name-leak.md)), so clans differ in shape in part by their making.
+
+## Census
+
+Every pull request of @kviz781 on these tables, open or merged, as of 29 December, 13:45 UTC, with the commit read. In: those that take one number, or a pair, from each coda and average over dates. Out, each with a reason: order of codas, turns, exchanges, spread over codas, click trains. For each main number: our program follows the row rules of that pull request, not ours. Read as text only, never run. **Reproduced** = within .005.
+
+**Stop:** if fewer than 95% are reproduced after one round of repair and the reasons cannot be named, there is no table, only the list of faults.
+
+## What the rule can see
+
+- Codas of the real tables are dealt by reading 2, so nothing is there. Then gap 3 / gap 2 is tilted with the pace of the coda until the mean correlation with duration has risen by 0, .05, .1, .2, .3 or .4. 200 tables for each. Cells: S02 5 and 8 clicks, S01 5 and 6, S782M 4 and 6. How often does "main test and all four guards at p < .01, same sign, 6 units" find it, how often do we (p ≤ .05 / size of the family)? Basins are read from `loc`.
+- No effect: the whole family on 1,000 dealt tables, in how many is anything "there"? At most 5% is asked. In these the mean of the control is that of the real table. 40 more tables run through the whole program from the start.
+
+## Checks fixed now
+
+- Seed 20261229. The mean of 400 deals is off by about .001 to .005.
+- Dates of one place and year taken as one unit: how many "there" keep p < .01?
+- What would make the table useless: more than 5% false finds in the family, or main numbers that we cannot reproduce.
