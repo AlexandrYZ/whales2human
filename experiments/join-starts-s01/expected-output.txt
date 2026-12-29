@@ -83,3 +83,22 @@ sw133 sw133b 210 / {'sw133a': 52, 'sw133b': 158}
 sw134 sw134a 42 / {'sw134a': 42}
 observed (single view per day, cleaned): 43
 by chance: 37.081 (29 to 46), as many or more in 118 of 1000
+
+$ python3 -I experiments/join-starts-s01/once.py sperm-whale-dialogues.csv tools/coda-pairs.csv
+462 pairs of rows stand on two tags: {'sw078a sw078b': 5, 'sw078a sw078c': 21, 'sw078b sw078c': 6, 'sw090a sw090b': 256, 'sw091a sw091b': 70, 'sw119a sw119b': 94, 'sw133a sw133b': 10}
+every row: 60 pairs, by chance 45.0 (35 to 55), as many or more in 2 of 1000
+a shared coda leaves the tag with fewer rows: 52 pairs, by chance 41.1 (32 to 51), as many or more in 17 of 1000
+    without sw061: 38 pairs, by chance 27.8 (20 to 36), as many or more in 14 of 1000
+    without sw078: 48 pairs, by chance 37.7 (29 to 46), as many or more in 16 of 1000
+    without sw085: 47 pairs, by chance 34.4 (26 to 43), as many or more in 6 of 1000
+    without sw090: 45 pairs, by chance 36.8 (28 to 46), as many or more in 44 of 1000
+    without sw091: 47 pairs, by chance 39.1 (30 to 48), as many or more in 49 of 1000
+    without sw097: 51 pairs, by chance 40.6 (32 to 50), as many or more in 22 of 1000
+    without sw100: 48 pairs, by chance 38.3 (29 to 48), as many or more in 27 of 1000
+    without sw106: 48 pairs, by chance 37.9 (29 to 47), as many or more in 19 of 1000
+    without sw114: 52 pairs, by chance 40.4 (31 to 50), as many or more in 11 of 1000
+    without sw115: 52 pairs, by chance 40.4 (31 to 50), as many or more in 10 of 1000
+    without sw119: 51 pairs, by chance 40.4 (31 to 50), as many or more in 19 of 1000
+    without sw133: 46 pairs, by chance 38.5 (30 to 48), as many or more in 58 of 1000
+    without sw134: 51 pairs, by chance 40.5 (31 to 50), as many or more in 20 of 1000
+a shared coda leaves the tag with more rows: 50 pairs, by chance 40.3 (31 to 49), as many or more in 21 of 1000
