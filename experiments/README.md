@@ -355,6 +355,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3568 · Forecasting a second path](echo-reply/README.md) · [Plan](echo-reply/plan.md) · [Counts](echo-reply/result.txt) · [Recount](echo-reply/order.txt). One whale supplied 54/95 hits against 22/95. No matched comparison on the second date.
 
 
+[T-4548 · Recovery on unmarked windows](window-recovery/README.md) · [Plan](window-recovery/plan.md). Compare hidden listings and natural omissions in two S08 readings, including a [post hoc joint check](window-recovery/joint-plan.md).
+
 [T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history/README.md) · [Plan](partner-history/plan.md) · [Output](partner-history/result.txt). Ten partner labels changed equal-date scores by −0.00303 bits after shuffling, −0.00098 after removing shared histories and −0.00061 with whole dates held out.
 
 [T-3605 · Reconnecting whole conversations](bout-links/README.md) · [Plan](bout-links/plan.md) · [Output](bout-links/result.txt). Run `python3 -I experiments/bout-links/run.py PATH_TO_S19A`. One chain preserves the sign on 1,004 common starts on 2 March 2015.
