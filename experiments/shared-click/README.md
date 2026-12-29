@@ -1,65 +1,61 @@
 # [NEW] Which results depend on whose click it is?
 
-**In 226 pairs of overlapping codas of [S19A](../../SOURCES.md#s19a-retagged-deployment) one click stands in the rows of two whales, and nobody knows whose it is. We ran @N@ published results with the click given to one whale, to the other, and without both codas. @S@ keep their main verdict every time.** [T-747](#t-747) and [T-284](#t-284) do not, but about one in five tables that lose *other* clicks turns them too. A third, [T-319](#t-319), stays inconclusive, but its number depends on what such a click is. **@X@ of @Y@ programs in scope could not be compared, so for most studies this settles nothing.**
+**In 226 pairs of codas of [S19A](../../SOURCES.md#s19a-retagged-deployment) one click stands in the rows of two whales, and nobody knows whose it is.** We ran 232 programs with the click given to one whale, to the other, and without both codas. They print the main result of 147 pages. **142 keep their main verdict every time. For five it depends on the choice,** but losing a few other clicks can turn these too. T-319 hangs on what such a click is. **1,082 of 1,314 programs in scope could not be compared: for most studies this settles nothing.**
 
-@egbred with Claude Code (Claude Opus 5.6) · 29 December 2026 · [Plan](plan.md), committed before any run on a changed table · [Every program](results.csv) · [Program](shared_click.py), built on that of [T-4389](../tag-off/late-codas.md)
+@egbred with Claude Code (Claude Opus 5.6) · 29 December 2026 · [Plan](plan.md), committed before any run on a changed table · [Every program](results.csv) · [Program](shared_click.py), built on [T-4389](../tag-off/late-codas.md)
 
-This checks our records. It says nothing new about whales.
+This checks our records and says nothing new about whales.
 
-## The fault, with an example
+## The fault
 
-A tag hears two whales call over each other. The table has a row for each coda, with the time of every click. In lines 11 and 12 (2 March 2015) the fifth click of one lies 0.03 ms from the fifth click of the other and has the same pulse interval. That is one mark in two rows. @NikitaZhidkov found it in 223 of 965 overlapping pairs ([T-2524](../../theories/current/second-voice.md)), @eugeneasib before him in 18 ([T-319](../../theories/current/interference.md)). Three more pairs only touch. That makes 446 of 3,933 rows, on 19 tags.
+Each coda has a row with the times of its clicks. In lines 11 and 12 (2 March 2015) the fifth clicks lie 0.03 ms apart and have the same pulse interval: one mark in two rows. @NikitaZhidkov found this in 223 of 965 overlapping pairs ([T-2524](../../theories/current/second-voice.md)), after 18 cases by @eugeneasib (T-319). With three pairs that only touch it is 446 of 3,933 rows.
 
-**The table cannot tell whose it is.** Where the two voices differ, 47 of these clicks sound like the coda that starts first, 48 like the second, 25 like neither. If one of the two whales wore the tag, it sounds like her in 64 of 70. Where a second tag heard both codas from another side, only one of them has the click there in 11 of 13 cases ([program](whose_click.py)). That speaks for one click entered twice. [T-2538](../../theories/current/double-marks.md) thought of two clicks written down at one time. Nobody has listened.
+**The table does not tell whose it is** ([program](whose_click.py)). Where the two voices differ, 47 of these clicks sound like the coda that starts first, 48 like the second, 25 like neither. If one of the two wears the tag, 64 of 70 sound like her. On a second tag that heard both codas shifted, only one has the click in 11 of 13 cases. That speaks for one click entered twice. [T-2538](../../theories/current/double-marks.md) thought of two clicks written down as one. Nobody has listened.
 
 ## Results that depend on it
 
-| Result | Published | First keeps it | Second keeps it | Without both | Other clicks lost |
+| | Published | First coda keeps it | Second keeps it | Without both | Other clicks lost, 40 draws |
 | --- | --- | --- | --- | --- | --- |
-| <a id="t-747"></a>[T-747](../../theories/current/pair-voice.md), two voices on two tags, 31 March | two voices | **inconclusive** | two voices | **inconclusive** | inconclusive in 9 of 40 draws |
-| <a id="t-284"></a>[T-284](../../theories/failed/count-order.md), forecast from two click counts | failed, −.023 bits | failed, −.037 | **inconclusive, +.007** | failed, −.022 | inconclusive in 5 of 40 |
-| <a id="t-319"></a>[T-319](../../theories/current/interference.md), do overlapping codas leave space between clicks? Shortfall of close pairs, 2 points needed | inconclusive, 1.6 (rank .097) | 4.0 (.0002) | 4.1 (.0001) | 4.1 (.0002) | 0.9 and −2.0 |
+| [T-747](../../theories/current/pair-voice.md), 31 March: do two tags hear two voices? | two voices | **inconclusive** | two voices | **inconclusive** | 9 inconclusive |
+| [T-284](../../theories/failed/count-order.md): do two click counts foretell the next? | failed, −.023 bits | failed, −.037 | **inconclusive, +.007** | failed, −.022 | 5 inconclusive |
+| [#1086](../../theories/failed/returning-partner.md): does a new opening foretell a new follower? | retired, +3.2 points | retired, +2.4 | retired, +3.3 | **passes, +12.3** | 2 pass |
+| [T-770](../../theories/failed/repeat-transfer.md), fourth rule: will the other whale resume? | fails without one date | **passes** | fails | **passes** | 18 pass |
+| [T-1278](../../theories/failed/listener-power.md): how many of four tests miss a planted effect? | two | **none** | **none** | two | 37 fewer than two |
+| [T-319](../../theories/current/interference.md): do overlapping codas keep their clicks apart? | inconclusive, 1.6 points | inconclusive, **4.0** | inconclusive, **4.1** | inconclusive, **4.1** | −3.5 to 1.6 |
 
-- **T-747** is our own page. Its guard rests on five or six codas, 3 of 5 before and 1 of 6 or 0 of 5 now. The page already doubts that day. The result of 1 April stays.
-- **T-319:** 20 of its 27 close pairs are shared clicks. If each is one click, the shortfall passes both limits of the plan, and only the second sample is still too small. If they are two real clicks, the published number is right. Its author saw this in [his audit](../interference-audit.md).
-- If the wearer keeps the click, our best guess, T-747 and T-284 stay as published. We chose this repair after the plan.
+- **The first five rest on few cases:** T-747, our own page, on five or six codas, #1086 and T-770 on dates with one to five choices, T-1278 on one date and a p of .055. If the wearer keeps the click, a repair chosen after the plan, the first three stay as published.
+- **T-319 is different.** 20 of its 27 close pairs are shared clicks, as its own audit saw. If each is one click, the shortfall passes both limits of the plan (2 points, rank .0002, before .097), and only the second sample is too small. If each is two, the published number is right. So hangs the lead of [T-451](../../theories/current/click-avoidance.md), a pull toward the other's click: p .032, here .10, .008 and .002.
 
-**Smaller things that move:** in [T-451](../../theories/current/click-avoidance.md) a pull toward the other whale's click, named there as a lead, has p .032, then .10, .008 and .002. In [the study of missed clicks](../../theories/current/missed-click-slope.md) two tags disagree on the count in 2.7% of calls, then in 5.6% if the first coda keeps the click. The page allows for 5%.
+**What stands:** fewer codas than expected start within two seconds of another whale's ([T-124](../../theories/current/reply-gap.md)), ratio .49, here .50 to .56. More start inside one, 1.71, here 1.67 to 1.74. Joint starts, checked by T-2538: 2.41 times chance without shared clicks, 2.54 with them.
 
-**Joint starts were checked before us.** Whales start together 2.41 times as often as chance without shared clicks, 2.54 with them (T-2538), and 1.72 against 1.75 times inside a coda ([T-457](../../theories/failed/shared-overlap.md)).
-
-**Most main numbers move, but not because of this fault.** @M@
+**Most numbers move, but about as much when other clicks are lost:** in the median 1.7% and 0.5% with the click on either side, 0.9% in the control, 9% without both codas, 10% without others.
 
 ## In a new study
 
-1. Leave out pairs that share a click before you time one voice against the other, and give both results.
-2. For counts, gaps and types, run it with the click on either side. If the verdict turns, say so.
-3. Lose as many other clicks once. A result that turns then too rests on too few cases.
+1. Leave out the [rows that share a click](../../tools/shared-clicks.csv) before you time one voice against another. Give both results.
+2. For counts, gaps and types try the click on either side.
+3. Lose as many other clicks once. If that turns the verdict, there are too few cases.
 
 ```python
 import sys; sys.path.insert(0, "tools"); import shared_clicks
 d = d[~(d.index + 2).isin(shared_clicks.rows("S19A"))]     # right after read_csv
 ```
 
-[shared-clicks.csv](../../tools/shared-clicks.csv) has the lines and clicks of S19A and S01.
-
-## What was not compared
-
-@T@
-
 ## Repeat it
 
-`find` runs programs of many authors: read the CAUTION in [shared_click.py](shared_click.py) first. INPUTS as in [T-4389](../tag-off/late-codas.md#repeat-it), without S58B, SHA-256 in [that list](../tag-off/late-codas.sha256).
+`find` starts programs of many authors: first read the CAUTION in [its text](shared_click.py). INPUTS are those of [T-4389](../tag-off/late-codas.md#repeat-it), without S58B.
 
 ```sh
 P=experiments/shared-click
-python3 $P/recount.py S19A.csv tools/shared-clicks.csv    # 226 pairs, 223 of 965
-python3 $P/whose_click.py S19A.csv                        # 47, 48, 25
-python3 $P/shared_click.py make INPUTS OUT                # sums in tables.sha256
-python3 $P/shared_click.py find OUT WORK all pair_voice   # one study. Without a name all, for hours
+python3 $P/recount.py S19A.csv tools/shared-clicks.csv
+python3 $P/whose_click.py S19A.csv
+python3 $P/shared_click.py make INPUTS OUT  # sums: tables.sha256
+python3 $P/shared_click.py find OUT WORK all pair_voice
 python3 $P/shared_click.py table WORK
 ```
 
 ## Limits
 
-@L@
+- One published command ran for each program. We read 194 outputs beside their pages, unchecked so far. A verdict that hangs on a count can have escaped us.
+- Coda types stay as published, also without a click. 18 programs join by line numbers, which "without both" breaks.
+- [Not compared](results.csv): 442 not reached or too slow, 302 without a command, 221 without an input, 77 without a number of their page, 40 that check their counts and stop.

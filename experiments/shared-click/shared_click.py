@@ -575,7 +575,7 @@ def first_stage(program, page, run):
     if run["code"] == "time":
         return f"too slow, over {lc.LIMIT:.0f} s", None
     if lc.broken(run):
-        what = re.sub(r"\$[DO]/\S*/|REPO/\S*/|/\S+/", "", last(run))
+        what = re.sub(r"\$[DO]/\S*/|REPO/\S*/|/\S+/", "", last(run).replace(sys.executable, "python").replace(sys.prefix, "python"))
         return "input missing or error: " + what, None
     main = main_number(page, run) if page else None
     if main is None:
@@ -611,8 +611,9 @@ def crossed(a, b, c):
 def said(page):
     """The first word of verdict above the first heading of a page, else its folder"""
     text = re.split(r"(?m)^##+ ", Path(page).read_text(errors="replace"))[0] if page else ""
-    m = re.search(r"\b(not supported|unsupported|supported|inconclusive|undecided|unresolved|refuted|retired|withdrawn|failed|fails|did not (?:hold|help|improve|pass)|held|exploratory|"
-                  r"no verdict|descriptive|evidence gap|no (?:support|evidence|gain|improvement|sign))\b", re.sub(r"^#[^\n]*", "", text), re.I)
+    text = re.sub(r"^#[^\n]*", "", text)
+    m = re.search(r"\b(not[_ ]supported|unsupported|supported|inconclusive|undecided|undetermined|unresolved|refuted|retired?|withdrawn|reject(?:ed)?|failed|fails|not (?:shown|found|established)|"
+                  r"did not (?:hold|help|improve|pass)|evidence gap|no verdict|no (?:reliable|support|evidence|gain|improvement|sign))\b", text, re.I) or re.search(r"\b(exploratory|descriptive)\b", text, re.I)
     return m[0].lower() if m else {"discoveries": "discovery", "theories/current": "current theory", "theories/failed": "failed theory"}.get(str(Path(page).parent), "")
 
 
@@ -687,6 +688,7 @@ def table(work):
             row["read"] = "by eye" if p in seen else "to read" if look or any(x.split(":")[0] in REPAIRS for x in cross) else ""
             row["verdict_after"] = seen[p]["verdict_after"] if p in seen else "" if row["read"] or not done else "same"
             row["note"] = seen[p]["note"] if p in seen else ""
+            row["verdict_before"] = p in seen and seen[p]["verdict_before"] or row["verdict_before"]
             row["tests"] = "side" if p in seen and seen[p]["tests"] == "side" else "main" if main[6] == "opening" or p in seen and seen[p]["tests"] == "main" else "side"
     names = ("program page pr speaks_of_shared_clicks row_numbers compared reason main_number found_in line whole first second drop clicks rows moves stops verdict_words crossings verdict_before verdict_after tests read note").split()
     with open(work / "results.csv", "w", newline="") as f:
