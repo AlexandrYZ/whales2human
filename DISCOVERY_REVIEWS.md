@@ -7697,4 +7697,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 
-2026-12-28 · @cheack · [#4429](https://github.com/DenisSergeevitch/whales2human/pull/4429) · No discovery changed. [T-4429](theories/current/own-other-adeon.md) asks T-2310's question on the ADEON whale tables; another whale adds +0.17 (0.08 to 0.32), but a surely different whale on the same bearing tells as much as the "own" one, so nothing is read about the whale. The progress bar is unchanged.
+2026-12-28 · @cheack · [#4429](https://github.com/DenisSergeevitch/whales2human/pull/4429) · No discovery changed. [T-4429](theories/current/own-other-adeon.md) asks T-2310's question on the ADEON whale tables; by a retrospective fit another whale adds a slope of +0.17 (0.08 to 0.32), but a candidate other whale on the same bearing goes with the pace about as much as the "own" one, so nothing is read about the whale. The progress bar is unchanged.

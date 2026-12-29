@@ -6,24 +6,24 @@
 
 ## What was asked
 
-A hunting sperm whale clicks about twice a second. The [tables of @lemonleks](../../tools/whale-minutes.md) give, for whales heard on recorders with four hydrophones laid on the sea floor at places from Florida to Virginia, the direction, the pace and often the spacing of the pulses inside a click, which goes with the size of the head. A whale's **own** past was taken to be whales heard 12 to 90 minutes earlier with a spacing within 0.1 ms and a direction within 10 degrees; **another** whale one with a spacing more than 0.3 ms apart.
+A hunting sperm whale clicks about twice a second. The [tables of @lemonleks](../../tools/whale-minutes.md) give, for whales heard on recorders with four hydrophones laid on the sea floor at places from Florida to Virginia, the direction, the pace and often the spacing of the pulses inside a click, which goes with the size of the head. A whale's **own** past was taken to be whales heard 12 to 90 minutes earlier with a spacing within 0.1 ms and a direction within 10 degrees; **another** whale one with a spacing more than 0.3 ms apart. These are candidate identities: neither a near nor a far spacing shows which whale it was.
 
 ## Result
 
-A coefficient of 1 is a perfect forecast of the pace, 0 none. Intervals are 95%, whole weeks of a recorder drawn.
+The numbers are slopes of a fit looking back over the whole record, not forecasts. A slope of 1 means the pace moves one for one with the earlier pace on average, and the errors of single targets can still be large. Each pace is measured from the mean of its recorder within 180 hours on both sides, so later recordings enter it. Intervals are 95%, whole weeks of a recorder drawn. (The plan calls a coefficient of 1 a perfect forecast; that reading was wrong.)
 
 | Rule of the plan | Result | Verdict |
 | --- | --- | --- |
 | 1. Another whale alone tells something | +0.26 (0.14 to 0.39), 1,990 targets | held, but see below |
 | 2. The own tells more than another | +0.34 (0.03 to 0.56) more, 501 targets | held |
 | 3. What another whale adds beside the own | +0.17 (0.08 to 0.32) | "adds" |
-| 4. The own tells more than **a different whale on the same bearing** | +0.02 (-0.37 to +0.44), 174 targets | **not held** |
+| 4. The own tells more than **a candidate other whale on the same bearing** | +0.02 (-0.37 to +0.44), 174 targets | **not held** |
 
 The plan said: without rule 4, no yes of rules 2 and 3 is read as being about the whale.
 
 ## Why it does not settle anything
 
-- **The direction does about as much as the spacing.** Fitted together, the "own" whale gets +0.36 and a surely different whale on its bearing +0.34. What rule 2 calls the whale's own past may be what is shared by whales in one direction at that time.
+- **The direction does about as much as the spacing.** Fitted together, the "own" whale gets +0.36 and a candidate other whale on its bearing, one with a far spacing, +0.34. What rule 2 calls the whale's own past may be what is shared by whales in one direction at that time.
 - **A weak "own" leaves room for others.** By the counts made before the score, perhaps a third to a half of the "own" whales are other whales. Then another whale's pace would "add" even if a truly known whale needed no help.
 - **Rule 1 cannot tell a whale from a week.** In made-up worlds with no tie between whales beyond the week it held in 30% ([power](../../experiments/own-other-adeon/power.txt)).
 
