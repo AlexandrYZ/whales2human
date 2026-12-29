@@ -42,7 +42,6 @@ def intersection(rows):
 def admits(conditions):
     # The perturbations are independent errors in [-1, 1] half-ms units.
     corners = tuple(itertools.product((-1, 1), repeat=4))
-    pending = set(range(len(conditions)))
     survivors = []
     for c, limit, strict in conditions:
         extreme = sum(map(abs, c))
