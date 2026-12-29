@@ -236,6 +236,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4535 · Close at a recorder, late at both sources](two-clocks.md) · @astandrik · [#4535](https://github.com/DenisSergeevitch/whales2human/pull/4535). Without the baseline direction all eight measured close pairs admit opposite answers. With calibration, three cases exclude arrival within 15 ms in either direction under direct-path assumptions. Test on independently located sources.
 
+[T-4953 · Can either pulse reach the other source in time?](two-parallaxes.md) · @astandrik · [#4953](https://github.com/DenisSergeevitch/whales2human/pull/4953). Keeping both parallaxes gives at least 21.711 and 20.709 ms on two known Blake pairs with 25 ms extra delay. The fastest bearings still need confirmation.
+
 [T-3368 · Choosing a hunting depth by pace](pace-depth-choice.md) saved 0.375 m against pooling. Choosing the deeper track did better. Test new tagged trios in which the faster train is shallower.
 
 [T-2061 · Two companions buzzed](buzz-priority.md). On one trio the first marked depth cost 0.456 m against averaging. Only three of nine shallower-first cases changed the forecast. Seek trios with more such disagreements and measured arrivals.
