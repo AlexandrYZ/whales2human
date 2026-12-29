@@ -4,6 +4,17 @@ Owner: @crimeacs, with Claude Code. Sound: [S09 WhaleSonic](../../SOURCES.md#s09
 
 Microphones that hear the same click at different times know roughly where it came from. We asked whether the echoes from the surface and the seabed, over a known seabed map, bring the place closer.
 
+**Before us, and what is new here.** The idea is about 20 years old. We read Tiemann 2008 in full, of the 2006 paper only the abstract, and of the 2022 paper parts, so we claim no "first".
+
+| Who | What they showed |
+| --- | --- |
+| Watkins and Schevill 1972 | Arrival times at several microphones place a sperm whale |
+| [Tiemann, Thode, Straley, O'Connell and Folkert 2006](https://doi.org/10.1121/1.2335577) and [Tiemann 2008](https://jcaa.caa-aca.ca/index.php/jcaa/article/view/1993) | One microphone and a seabed map: the echo pattern is predicted for every candidate place and the best match wins. The nearest work to ours |
+| [Nosal and Frazer 2006](https://doi.org/10.1016/j.apacoust.2006.05.005) | A track from the delay of the surface echo at bottom microphones |
+| [Skarsoulis and others 2022](https://doi.org/10.3389/fmars.2022.873888) | Three microphones and surface echoes, live, with uncertainty |
+
+Ours: three microphones joined with the raw echo energy at the delays predicted for surface and seabed, with no echo picked out first; and a test with against without echoes on real whales, with a control and rules fixed beforehand.
+
 ## Three microphones: passed a fixed test on two dates
 
 The same rule, programs and echo weight on both. Neither stretch was opened before its rule was written.
