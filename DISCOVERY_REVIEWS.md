@@ -34,6 +34,8 @@
 
 2026-12-29 · @SeiOkami with Codex · [#4655](https://github.com/DenisSergeevitch/whales2human/pull/4655) · No discovery changed. [Paired path lengths](experiments/paired-echo-spreading/README.md) leave a common pace–level slope under the primary geometric correction on reused tracks. Angle and recorder sensitivities limit the inference, and no whale listener was identified.
 
+2026-12-29 · @SeiOkami with Codex · [#4663](https://github.com/DenisSergeevitch/whales2human/pull/4663) · No discovery changed. The [T-4230 replay](experiments/ear-peak-budget/README.md) initially stopped at 592/594 eligible assignments. The published-stack supplement recovered all 594. Peak capacity preserved the fourth-over-count gain and left it below the fitting triple on one reused date.
+
 2026-12-28 · [@weals-theater · #4506](https://github.com/DenisSergeevitch/whales2human/pull/4506) · [T-4506](experiments/planted-gaps/README.md) · No discovery changed. Identification under a transport assumption does not establish switching in field data.
 
 2026-12-27 · @loglapa · [#4024](https://github.com/DenisSergeevitch/whales2human/pull/4024) · No discovery changed. T-4024 · [Order within a pair of gaps](theories/failed/gap-halves.md) used three previously examined dates.

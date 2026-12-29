@@ -130,6 +130,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4230 · Will another recorder agree?](ear-vote.md) The fourth channel beat counting by 5.60 points but lost to the fitted triple by 1.06. Check loudness on a new day.
 
+[T-4230 · Distinct peaks in receiver selection](../../experiments/ear-peak-budget/README.md) After the initial replay stop, the published dependencies restored 594/594. Distinct-peak matching preserved +5.65 points over count and left a 1.12-point loss to the fitted triple. Check independent clocks and level.
+
 [T-3903 · Could one know the pitch from the sensor prefix?](prior-orientation.md) No. Using 52 windows on three dates, six 20° suffix rotations give at least one harmonic reversal in 26. A second implementation matches. Post hoc, at 15° axis uncertainty 558 of 1,304 outcomes admit both signs. Measure mounting orientation before the call and after slips.
 
 [T-4095 · Pulse spacing within a minute](ipi-order.md). Recorded spacing is more similar than under a within-minute exchange. Adjacency cannot be separated from elapsed time.
