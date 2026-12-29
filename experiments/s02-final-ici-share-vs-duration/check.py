@@ -6,6 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 
 CLANS = {"REG", "SH", "FP", "P1", "P2", "SL", "SP"}
+SEVEN_CLANS = {"REG", "SH", "FP", "PALI", "PO", "RI", "SI"}
 
 def pfloat(s):
     if s is None: return None
@@ -44,46 +45,49 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", type=Path, required=True); ap.add_argument("--score-json", type=Path, required=True)
     args = ap.parse_args()
-    rows = []
+    all_rows = []
     with (args.data_dir / "pacific_coda_data.csv").open("r", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             clan, dt, loc = (r.get("clan_name") or "").strip(), (r.get("date") or "").strip(), (r.get("loc") or "").strip()
-            if clan not in CLANS or not dt or len(dt) < 8: continue
+            if not dt or len(dt) < 8: continue
             nc = pfloat(r.get("nclicks"))
             icis = [v for k in range(1, 31) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
             if len(icis) >= 2 and nc is not None and int(round(nc)) == len(icis) + 1:
-                rows.append({"date": dt, "loc": loc, "clan": clan, "icis": icis})
-    scored = json.loads(args.score_json.read_text(encoding="utf-8"))["results"]
+                all_rows.append({"date": dt, "loc": loc, "clan": clan, "icis": icis})
+    payload = json.loads(args.score_json.read_text(encoding="utf-8"))
+    assert "results" in payload and "seven_clan_recount" in payload, "Missing results or seven_clan_recount in score JSON"
     max_diff = 0.0
-    for spec in ("P1", "G1", "G2", "G3", "G4"):
-        min_n = 20 if spec == "G1" else 6
-        by_k = defaultdict(list)
-        for r in rows:
-            if spec == "G3" and r["clan"] != "REG": continue
-            if spec == "G4" and r["clan"] != "SH": continue
-            if spec == "G2" and not r["loc"]: continue
-            v = coda_stat(r["icis"])
-            if v is not None:
-                key = (r["loc"], r["date"]) if spec == "G2" else r["date"]
-                by_k[key].append(v)
-        dvals, n_items = {}, 0
-        by_l = defaultdict(list)
-        for k in sorted(by_k):
-            arr = by_k[k]
-            if len(arr) < min_n: continue
-            stat = spearman_py([a[0] for a in arr], [a[1] for a in arr])
-            if stat is not None:
-                n_items += len(arr)
-                if spec == "G2": by_l[k[0]].append(stat)
-                else: dvals[k] = stat
-        if spec == "G2":
-            dvals = {loc: sum(vs) / len(vs) for loc, vs in by_l.items()}
-        vals = [dvals[k] for k in sorted(dvals)]
-        s = scored[spec]
-        assert len(vals) == s["units"] and n_items == s["items"], f"{spec} count mismatch"
-        if vals:
-            diff = abs(sum(vals) / len(vals) - s["mean_stat"])
-            max_diff = max(max_diff, diff); assert diff < 1e-12
+    for label, clan_set, scored in [("frozen", CLANS, payload["results"]), ("seven_clan_recount", SEVEN_CLANS, payload["seven_clan_recount"])]:
+        rows = [r for r in all_rows if r["clan"] in clan_set]
+        for spec in ("P1", "G1", "G2", "G3", "G4"):
+            min_n = 20 if spec == "G1" else 6
+            by_k = defaultdict(list)
+            for r in rows:
+                if spec == "G3" and r["clan"] != "REG": continue
+                if spec == "G4" and r["clan"] != "SH": continue
+                if spec == "G2" and not r["loc"]: continue
+                v = coda_stat(r["icis"])
+                if v is not None:
+                    key = (r["loc"], r["date"]) if spec == "G2" else r["date"]
+                    by_k[key].append(v)
+            dvals, n_items = {}, 0
+            by_l = defaultdict(list)
+            for k in sorted(by_k):
+                arr = by_k[k]
+                if len(arr) < min_n: continue
+                stat = spearman_py([a[0] for a in arr], [a[1] for a in arr])
+                if stat is not None:
+                    n_items += len(arr)
+                    if spec == "G2": by_l[k[0]].append(stat)
+                    else: dvals[k] = stat
+            if spec == "G2":
+                dvals = {loc: sum(vs) / len(vs) for loc, vs in by_l.items()}
+            vals = [dvals[k] for k in sorted(dvals)]
+            s = scored[spec]
+            assert len(vals) == s["units"] and n_items == s["items"], f"{spec} count mismatch"
+            if vals:
+                diff = abs(sum(vals) / len(vals) - s["mean_stat"])
+                max_diff = max(max_diff, diff); assert diff < 1e-12
     print(f"CHECK_PASS max_diff={max_diff:.3e}")
 
 if __name__ == "__main__": main()
