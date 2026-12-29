@@ -48,6 +48,8 @@ A different cue is [entry during the first five clicks](../failed/fifth-window.m
 
 **Was the form new to B?** The [foreign-type test](../failed/foreign-type.md) counted four matches in 162 returns after a form absent from B’s last two to five calls. [Looking further back](../../experiments/foreign-history/README.md) found earlier B marks in three. The fourth had only two prior B calls on record. On the sole match with an alternative in that minute, the form also appeared first in a third role within the bout. Seek cases where the roles offer different predictions.
 
+The [#5066 boundary audit](../../experiments/foreign-boundary/README.md) retains the four original matches. The repaired table adds one on mixed tag sw061b. Hiding either assigned label removes that match.
+
 **How much a "no" is worth** *(added 25 December 2026 in [#2806](https://github.com/DenisSergeevitch/whales2human/pull/2806))*. With an extra copied rhythm hidden in about every eleventh coda, 0 of 16 tests of this kind noticed it, among them T-251, T-252, T-298 and T-1111 ([T-2806](planted-answer.md)). A single "not shown" therefore says little about rare copying.
 
 For [two initiators and a third voice](third-coda.md), the next recorded type matched a sender in three of five returns after close starts and three of five after staggered starts. No comparison matching both sender counts, order and conversation had a return in both windows. [Selection can change which forms we record](../../experiments/third-coda/choice-results.md) even at equal calling rates.

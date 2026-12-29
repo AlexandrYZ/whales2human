@@ -1,0 +1,74 @@
+# The fifth match depends on two assigned labels
+
+T-1443 · [#5066](https://github.com/DenisSergeevitch/whales2human/pull/5066) · @Grigory1606 · [Plan](plan.md) · [Counts](result.txt) · [Question guide](../../theories/current/coda-choice-summary.md)
+
+All four matches from [@aklto's #3481](../../theories/failed/foreign-type.md)
+and [@ormeilu's #4340](../foreign-history/README.md) survive
+[@sergey-nechaev's repairs in #4592](https://github.com/DenisSergeevitch/whales2human/pull/4592).
+One more qualifies on 2 March 2015. The same recordings supplied every
+comparison. This is a retrospective sensitivity check, with no new test dates.
+
+| S19A version | Matches / returns | With earlier same-tag B form among hits | Matches with rival / opportunities | Uniform expected hits |
+|---|---:|---:|---:|---:|
+| Original | 4/162 | 3/4 | 1/75 | 2.176 |
+| Duplicate clicks only | 4/161 | 3/4 | 1/73 | 2.033 |
+| Full repair | 5/163 | 4/5 | 2/76 | 2.617 |
+| Full with S01 start times | 5/163 | 4/5 | 2/76 | 2.617 |
+| Full with both first-part labels hidden | 4/162 | 3/4 | 1/75 | 2.567 |
+| Delete 77 affected original rows | 4/153 | 3/4 | 1/66 | 2.533 |
+
+A is the immediately preceding nonfocal role. B is the focal role.
+The form must be absent from B's last two to five labelled codas.
+The prior column uses completed same-tag focal marks before A, a
+narrower history than the full role checks in #4340. We did not rerun
+its third-role forecast.
+
+## What produced the extra match?
+
+Lines 175 and 176 (header is line 1) on sw061b each split from ten
+clicks into five plus five. The first parts are about 462 ms apart
+from end to start. For each, all five nearest reference patterns
+vote for 1+1+3. The repair assigns this type from the gaps. The old
+decision-tree column still describes the unsplit series.
+S01 helps locate the boundaries but supplies no independent confirmation
+of the assigned types in this test.
+
+Hiding either first-part label keeps the times and rows intact and
+restores exactly the four original hit identities. This removes
+eligibility by construction. It cannot tell us whether the assigned
+labels are correct. Equal counts after masking do not imply equal
+comparison sets. Without sw061b alone, the original gives 4/92 and
+the full repair 4/91. The broader screen in #4340 already excludes
+this mixed tag. Deleting rows can also change which calls are neighbours.
+
+**Correction to the [plan](plan.md) after scoring.** Its reciprocal
+sum (total_weight) was 29.82 originally and 30.30 after repair.
+That counts weight even where B's actual form was unavailable.
+Following [the original scorer](../foreign-history/score.py#L195),
+the expected column gives zero for those cases and 1/k when B's
+form is one of k options. This recovers 457/210 and gives 157/60
+after repair. Neither observed count exceeds its reference. These
+are descriptive comparisons with repeated roles and few hits.
+There is no evidence here of a new exchange or copying.
+
+## Replay
+
+Python 3.10+ standard library, from the repository root. Obtain
+[S19A by Assayag et al.](../../SOURCES.md#s19a-retagged-deployment)
+and [S01 by Sharma et al.](../../SOURCES.md#s01-dominica-dialogues)
+under their source terms. Keep both outside the checkout.
+Use the [pinned repair directory](https://github.com/sergey-nechaev/whales2human/tree/0aaa32bd196cdf968538e404258dceaea8d8c581/experiments/s19a-rows)
+from the unmerged PR. Only mend.py and rows.csv are needed.
+
+```sh
+d=experiments/foreign-boundary
+python3 -I "$d/recount.py" /path/dswp-2014-2016-retagged-maor-2025.csv \
+  /path/sperm-whale-dialogues.csv /path/s19a-rows > /tmp/foreign-recount.txt
+diff -u "$d/result.txt" /tmp/foreign-recount.txt
+```
+
+The program checks all four SHA-256 digests, runs the repairs in a
+temporary directory and independently enumerates the returns without
+importing the original scorer. Expected diff is empty. The omission
+includes line 3608 in addition to the 76 listed rows, following the
+repair's handling of stray intervals.

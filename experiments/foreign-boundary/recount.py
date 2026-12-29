@@ -1,0 +1,124 @@
+"""Recount adjacent returns independently. Python 3.10+, standard library."""
+import csv
+import hashlib
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from fractions import Fraction
+from itertools import groupby
+from pathlib import Path
+
+
+def check(path, expected):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError(f"Unexpected revision of {path.name}")
+
+
+def read(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def gaps(r):
+    return tuple(float(r[f"ICI{i}"]) for i in range(1, 5))
+
+
+def votes(raw, target):
+    # For five-click donors require exactly four in-duration gaps.
+    pool = []
+    for r in raw:
+        if float(r["nClicks"]) != 5:
+            continue
+        x = gaps(r)
+        limit = float(r["Duration"]) + 0.0001
+        if min(x) < .001 or sum(x) >= limit:
+            continue
+        if any(float(r[f"ICI{i}"] or 0) > 0 and
+               sum(float(r[f"ICI{j}"] or 0) for j in range(1, i+1)) < limit
+               for i in range(5, 41)):
+            continue
+        pool.append((sum((a-b)**2 for a, b in zip(x, gaps(target))),
+                     r["guy_coda_type"]))
+    return Counter(label for _, label in sorted(pool)[:5])
+
+
+def count(rows, mask=(), exclude=False):
+    data = []
+    for line, r in enumerate(rows, 2):
+        if exclude and r["Tag"] == "sw061b":
+            continue
+        start = float(r["TsTo"])
+        form = "" if line in mask else r["guy_coda_type"].strip()
+        data.append((r["REC"], start, start + float(r["Duration"]), line,
+                     form, r["Focal"], r["Tag"]))
+    hits = set()
+    eligible = prior = rivals = wins = 0
+    expected = weight = Fraction()
+    for rec, block in groupby(sorted(data), key=lambda x: x[0]):
+        g = list(block)
+        for i in range(1, len(g)):
+            a, b = g[i-1:i+1]
+            if (a[5], b[5]) != ("0.0", "1.0") or not (a[4] and b[4]):
+                continue
+            if not 0 <= b[1] - a[2] <= 10:
+                continue
+            recent = [r[4] for r in g[:i] if r[5] == "1.0" and r[4]][-5:]
+            if len(recent) < 2 or a[4] in recent:
+                continue
+            eligible += 1
+            hit = a[4] == b[4]
+            if hit:
+                hits.add((rec, a[1], b[1]))
+                prior += any(r[6] == a[6] and r[5] == "1.0" and
+                             r[2] < a[1] and r[4] == a[4] for r in data)
+            options = {a[4]} | {r[4] for r in g[:i-1] if r[5] == "0.0"
+                                and b[1]-60 <= r[1] < a[1] and r[4]
+                                and r[4] not in recent}
+            if len(options) > 1:
+                rivals += 1
+                wins += hit
+                weight += Fraction(1, len(options))
+                expected += Fraction(int(b[4] in options), len(options))
+    return hits, (len(hits), eligible, prior, wins, rivals, expected, weight)
+
+
+def main(source, dialogue, repair):
+    check(source, "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
+    check(dialogue, "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2")
+    check(repair / "mend.py", "ef3cc9354ed76bdcd763c9cb080787f31c097dda4bcdad508271ac068c2aac17")
+    check(repair / "rows.csv", "cc8a588baa38900467b28ee3a0ca0a633abcd31f4bc0b908f520e7aeaf8e0494")
+    raw = read(source)
+    omit = {3608} | {int(r["line"]) for r in read(repair / "rows.csv")}
+    assert len(omit) == 77
+    tables = {"original": raw}
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, args in [("clicks", ["--clicks"]), ("full", []),
+                           ("S01", ["--s01", dialogue])]:
+            dest = Path(tmp) / name
+            subprocess.run([sys.executable, "-I", repair / "mend.py", source,
+                            dest, *args], check=True, stdout=subprocess.DEVNULL)
+            tables[name] = read(dest)
+    tables["omit"] = [r for i, r in enumerate(raw, 2) if i not in omit]
+    base = count(raw)[0]
+    print("version hits eligible prior_same_tag wins rivals expected total_weight")
+    for name, rows in tables.items():
+        hits, summary = count(rows)
+        print(name, *summary)
+        print(name+"-without-sw061b", *count(rows, exclude=True)[1])
+        print("added", len(hits-base), "lost", len(base-hits))
+        if name in ("full", "S01"):
+            a, b = rows[173:175]
+            assert hits-base == {(a["REC"], float(a["TsTo"]), float(b["TsTo"]))}
+            for line in (175, 176):
+                r = rows[line-2]
+                ballot = votes(raw, r)
+                print(line, r["guy_coda_type"], ballot.most_common())
+                assert ballot.most_common(1)[0][0] == r["guy_coda_type"]
+            for mask in [(175,), (176,), (175, 176)]:
+                h, s = count(rows, mask)
+                print("mask", mask, *s, "same hits as original", h == base)
+
+
+if __name__ == "__main__":
+    main(*map(Path, sys.argv[1:]))
