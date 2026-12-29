@@ -16,6 +16,8 @@ python3 -I experiments/resident-close-newcomer/posthoc.py
 ```
 
 Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inconclusive`.
+
+[T-4584 · Four-channel synthetic replay](ocean-replay/README.md) · [Plan](ocean-replay/plan.md) · [Failed primary test](ocean-replay/result.txt) · [Outage follow-up](ocean-replay/outage.txt) · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584). From this directory run `python3 -I -B ocean-replay/run.py` and `python3 -I -B ocean-replay/outage.py`. No recordings required.
 ## Faint trains before beginnings at Savannah Deep
 
 [Page](../theories/current/beginnings-savannah.md) · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · [Plan](savannah-beginnings/plan.md) · [Replay](savannah-beginnings/README.md)
@@ -497,6 +499,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 ## T-4580 El Niño and the whales off Hawaii
 
 [Page](nino-days/README.md), [mended file](nino-days/days-mended.csv), [plan and outcome](nino-days/plan.md). In `nino-days`: `python3 mend.py HOURS DAILY` puts the index right, `Rscript run.R control|without|draws|recorders|mended|local|years DAILY` fits the models, `python3 tell.py` counts the other years, `python3 boats.py HOURS NOAA` sets the boats beside the recorder. The page says where the files are.
+
+## T-4585 Sperm whales and climate in the Gulf of Alaska
+
+[Page](alaska-lag/README.md), [Table S3 with the climate first](alaska-lag/table-s3-climate-first.csv), [plan and outcome](alaska-lag/plan.md). In `alaska-lag`: `Rscript lag.R IN pairs|points|right|years|ways|groups`, base R, some seconds. IN and its checksums: `inputs.sha256`.
 
 ## T-4485 Density map and spring
 
@@ -51708,6 +51714,17 @@ ms². Inconclusive. The displaced-pair check reports
 38, 56 and 69 of 1,000 passing both gain conditions at 2, 3 and 4 ms.
 No mixes or audio required.
 
+## W04 T-28 peer-ceiling audit
+
+[Plan](w04-peer-ceiling/plan.md) · [Result](../discoveries/fourth-click-peer-ceiling.md) · [Scorer](w04-peer-ceiling/score.py) · [Independent check](w04-peer-ceiling/check.py). Rebuild T-28 from the pinned S28V workbook, then score the full eligible peer list and the six-click continuation contrast.
+
+```sh
+python3 -I experiments/w04-peer-ceiling/score.py "$D/S28V/rsos211737_si_002.xlsx" "$D/S01/DominicaCodas.csv"
+python3 -I experiments/w04-peer-ceiling/check.py "$D/S28V/rsos211737_si_002.xlsx"
+```
+
+Expect the published T-28 counts, matched **7/19 vs 0.3333**, full-list **7/19 vs 0.8409**, and among openings with at least six clicks **8/14** sharp against **11/40** mild. The 2019–2020 survey subset is underpowered.
+
 ## W04 disjoint mild peers
 
 [Plan](w04-disjoint-peers-plan.md) · [Result](../discoveries/fourth-click-new-encounters.md#does-reusing-mild-peers-account-for-the-excess) · [Scorer](w04_disjoint_peers.py).
@@ -62947,7 +62964,7 @@ python3 -I experiments/one-name/one_name.py synth "$S01" "$S19A" 200   # about 2
 
 ## Posture audit
 
-[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Sentences that no longer hold](posture-audit/sentences.csv) · [Inputs with checksums](posture-audit/inputs.csv).
+[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Sentences that no longer hold](posture-audit/sentences.csv) · [Inputs with checksums](posture-audit/inputs.csv) · [Second round](posture-audit/second-round.md).
 
 Runs a published program on [S06](../SOURCES.md#s06-depth-and-posture) records whose [drifting posture](../discoveries/drifting-posture.md) is put right, without a change to the program or the files. `$D` holds the inputs of the programs as their own sections name them, S06 in `$D/S06` and also directly in `$D`. Needs NumPy and SciPy.
 
@@ -62979,6 +62996,33 @@ python3 $A/lines.py check OUT                  # sentences.csv, read by hand: it
 `python3 $A/lines.py --help` names what a few of the 667 commands need besides, and what counts as saying something else. Where the disk refuses hard links, for example between two disks, `run.py` makes a full copy of all inputs for every command, 1.4 GB and more each time.
 
 Expect `other output` for the three commands, and the seven published tables byte for byte before the new ones. Command 7000 also reads three reports, `calves.pdf`, `latte.pdf` and `swss.pdf`, anywhere in `DATA`: [its own section](#slowing-as-the-forecast-time) says where they come from.
+
+**The second round.** [Result](posture-audit/second-round.md) · [Commands](posture-audit/later-commands.csv) · [Programs](posture-audit/later-programs.csv) · [Deciding numbers](posture-audit/later-decisions.csv) · [Sentences](posture-audit/later-sentences.csv). Each command stands in the column `ran` without the wrapper. Put `python3 -I experiments/posture-audit/turned.py raw` before it for the published angles, and `both` or `whole` for `raw` as the column `posture` says. A command with `MEND=1` needs `python3` without `-I`, which would ignore `PYTHONPATH`.
+
+```sh
+A=experiments/posture-audit
+python3 -I $A/turned.py raw experiments/fork-onsets.py "$D/retag.csv" "$D/S06"      # partner parent 4 3 0.789
+python3 -I $A/turned.py whole experiments/fork-onsets.py "$D/retag.csv" "$D/S06"    # partner parent 4 2 1.004
+export PYTHONPATH=experiments/two-companions/cut MEND=1                             # records cut and mended
+python3 $A/turned.py raw experiments/course-map/course_map.py "$D/S06" "$D/clall.txt" "$D/retag.csv"     # p of the whole map 0.0140
+python3 $A/turned.py both experiments/course-map/course_map.py "$D/S06" "$D/clall.txt" "$D/retag.csv"    # 0.0530, some minutes each
+# its second program as its page has it, with the clicks of pm13_061b, another whale (b007)
+python3 $A/turned.py raw experiments/course-map/recount.py "$D/S06" "$D/clall.txt" "$D/retag.csv"        # falls silent: 55 events, -8.0, p 0.136
+python3 $A/turned.py both experiments/course-map/recount.py "$D/S06" "$D/clall.txt" "$D/retag.csv"       # 55 events, -3.0, p 0.385
+# the same without that whale (b006)
+head -n 1 "$D/clall.txt" > "$D/clall_2014-16.txt"
+LC_ALL=C grep 'sw1[456]_' "$D/clall.txt" >> "$D/clall_2014-16.txt"
+python3 $A/turned.py raw experiments/course-map/recount.py "$D/S06" "$D/clall_2014-16.txt" "$D/retag.csv"   # 56 events, -8.3, p 0.130
+python3 $A/turned.py both experiments/course-map/recount.py "$D/S06" "$D/clall_2014-16.txt" "$D/retag.csv"  # 56 events, -1.4, p 0.591
+unset PYTHONPATH MEND
+python3 -I $A/later.py ALL.csv LIST.csv                                             # how the programs were chosen, in a copy of b7f50416eb
+python3 -I $A/check.py --later                                                      # the counts of the page
+```
+
+`$D` and `$F` are the folder of inputs as above, `$F` with all files at its top, and `OUT` is an empty folder. `$D/retag.csv` and `$D/S19A.csv` are S19A. `$D/S06_22` is S06 without 061a, 061c, 090c, 115a and 133b, `$D/S06_24` without 061a, 090c and 115a. The folders `IN`, `flat` and `cca` hold the files that these programs name in their own sections.
+
+**Two click lists.** `$D/clall.txt` is the whole list of S429C (SHA-256 `266067769bb2…`). `course_map.py`, `pitch_neighbour.py` and `scan_neighbour.py` check it and stop at any other. `course-map/recount.py` checks nothing and asks for 13 tags by the ending of the name. With the whole list it also gets the 22,397 clicks of pm13_061b, the only other tag with one of these endings (b003, b007). For the clean runs (b002, b006, b012) it gets `$D/clall_2014-16.txt`: the header and every line with `sw14_`, `sw15_` or `sw16_`, 1,416,779 clicks, SHA-256 `031f550d71f3bd796fedfd4d6a9be649164bbc80dbc1ac1fecf8dc220b491d07`. b002 and b003 are the records as published, so leave out `PYTHONPATH` and `MEND`. Expect 57 events, -7.7, p 0.150 (`raw`) and -0.9, p 0.664 (`both`) for b002, 56 events, -7.4, p 0.169 and -2.5, p 0.455 for b003.
+
 
 `decisions.csv` has a row for each deciding number: `published`, `repaired` (the run that decides) and `mixed` (new pitch and heading beside the published roll, only where the program reads roll, `Aw` or `Mw`), the `room` to the limit in each, and `lists`, the lists its commands stand on. Lists 1 and 2 were planned before their runs.
 
@@ -68243,7 +68287,6 @@ python3 -I experiments/s03-a-vs-i-coda-duration/score.py --data-dir "$D" --json-
 python3 -I experiments/s03-a-vs-i-coda-duration/check.py --data-dir "$D" --score-json "$D/t4109.json"
 ```
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0938`, `p = 0.4004`), and `CHECK_PASS max_diff=1.388e-17`.
-
 ### T-4110 · Partner coda duration vs. recipient next-turn duration change in S19A (NOT_SUPPORTED)
 
 [Result](../theories/failed/s19a-turn-duration-change-from-partner.md) · [plan](s19a-turn-duration-change-from-partner/plan.md) · [scorer](s19a-turn-duration-change-from-partner/score.py) · [stdlib verifier](s19a-turn-duration-change-from-partner/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
