@@ -32220,6 +32220,31 @@ and 471/2000 for the rotation control. Add `--cases` to the second
 program for case details. No source data or manual edits required
 beyond the workbook above.
 
+## Version 4 of the echo tools
+
+[Page](../discoveries/version-4.md) · [Plan](echo-version-4/plan.md) · [Details](mended-finder/details.md) · Output of the test: [the count](echo-version-4/new/count.txt), [a second program](echo-version-4/new/recount.txt) · Second reading, with three mends: [plan](mended-finder/plan.md), [all three versions side by side](mended-finder/beside.txt), [a second program](mended-finder/recount.txt) · [The comparison at equal reliability, corrected after the review](mended-finder/whole_scores.txt) · [One microphone against four, without the sounder](mended-finder/without_beat.txt)
+
+**The counts need no sound,** only Python 3.12, NumPy and SciPy, and Matplotlib for the picture (about two minutes):
+
+```sh
+cd experiments/echo-version-4; D=$(mktemp -d)
+python3 count4.py new > "$D/count.txt"; cmp "$D/count.txt" new/count.txt && echo "count.txt is the same"
+python3 recount4.py new > "$D/recount.txt"; cmp "$D/recount.txt" new/recount.txt && echo "recount.txt is the same"
+cd ../mended-finder
+python3 beside.py ../echo-version-4/new mended > "$D/beside.txt"
+python3 recount41.py mended > "$D/recount41.txt"; cmp "$D/recount41.txt" recount.txt && echo "the second program is the same"
+python3 without_beat.py heard.csv "$D/without" > "$D/without_beat.txt"
+python3 without_beat.py heard.csv "$D/without" delay > "$D/without_beat_delay.txt"
+python3 whole_scores.py ../echo-version-4/new mended > "$D/whole_scores.txt"
+python3 ticks.py lines > "$D/ticks.txt"
+for f in beside.txt without_beat.txt without_beat_delay.txt whole_scores.txt ticks.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
+python3 figure41.py ../echo-version-4/new mended "$D/mended-finder.png"
+```
+
+Expected: 7 lines that end in "is the same". The picture can differ by some bytes with another Matplotlib.
+
+**From the sound,** with soundfile, Numba and numcodecs, too: `sh run.sh SETS` in `experiments/echo-version-4` for the test, `sh run41.sh SETS` in `experiments/mended-finder` for the second reading. SETS is an empty folder outside the repository. About 70 GB pass through each time, one recording after another, in about two hours on four processor cores. `teach41.py` taught the weights of the look backwards ([back.json](mended-finder/back.json)). [heard.csv](mended-finder/heard.csv) is the table of [#4601](https://github.com/DenisSergeevitch/whales2human/pull/4601).
+
 ## Spectral balance and the next gap
 
 [T-633](../theories/failed/band-step.md) · [Plan](band-step-plan.md)
