@@ -37,6 +37,24 @@ Deleting each March tag in both roles and rematching leaves +6.67 to +19.05 perc
 
 The nominal timing contrast survives matching B's age and UTC band. It can reverse within the planned clock stresses. One close encounter and one decoy cannot resolve population uncertainty or establish a common-cycle explanation. The list preserves completed dives only, without continuous pressure, prior motion or sound. B may have made shallow excursions or started a descent earlier than the listed boundary. A's status as a completed deep dive requires future evidence. Individual reception, continuous surface state and proximity at these landmarks are unknown. A next test would use independent groups of pressure and audio tags with verified relative clocks, caller attribution, arrival and measured pre-cue movement.
 
+## Post hoc review of control support and timing
+
+[@cheack independently confirmed the main figures](https://github.com/DenisSergeevitch/whales2human/pull/4636#issuecomment-8178792195) and checked how many controls support the March estimate. A recipient-first recount of the pinned manifest found the same pattern. Only 3 of the 26 matched sets contained a control departure within 120 s, and those sets account for the entire expected count of 1.667. There were 14 sets with one control, three with two, eight with three, and one with six. Three of the six observed departures had no corresponding positive control. Four of the six came from March 28 and two from March 29, counting by UTC date of A's departure within this one encounter.
+
+| March check | Observed / matched | Expected |
+| --- | ---: | ---: |
+| First 60 s | 1 / 26 | 1.00 |
+| First 120 s, original comparison | 6 / 26 | 1.67 |
+| First 180 s | 6 / 26 | 3.33 |
+| First 300 s | 13 / 26 | 7.67 |
+| After 120 s through 240 s | 1 / 26 | 4.50 |
+| First 120 s, no UTC band | 10 / 43 | 61/21 (2.905 to three decimals) |
+| First 120 s, three-hour UTC bands | 5 / 17 | 1.50 |
+
+The first five rows use the original matched sets. The last two rematch while retaining the 24-hour distance limit. All rows use the original anchor and control coverage screen. The nominal surplus survives changing the UTC band, with different opportunities eligible, but there is no surplus in the first minute or from two to four minutes. The sparse controls make the baseline sensitive to a few sets. These checks leave the frozen verdict in place.
+
+Run `python -I experiments/phase-matched-departures/followup.py` offline to verify the control counts, dates and exact expectations. Expect `FOLLOW-UP CHECK PASS`.
+
 ## Replay
 
 Use Python 3.11+ and Git from the repository root, with the base commit and its [T-2405 manifest](../up-together/dives.csv) in the local object store. No downloads or auxiliary packages. The [plan](plan.md#inputs-and-reuse) pins the 2,106-row derived table of Irvine, Mate, Palacios and Follett (2019), [S-GOC](../../SOURCES.md#s-goc-gulf-of-california-depth-tags), CC0. No original rows or timestamps are added here.
