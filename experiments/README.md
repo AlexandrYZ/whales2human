@@ -6850,6 +6850,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1388 · The last gap of a call](last-gap/README.md)
 
+[T-1388 · Opening order across Mediterranean regions](../theories/failed/s782m-prefix-order-closing-gap-transfer.md) · [#4746](https://github.com/DenisSergeevitch/whales2human/pull/4746) · [Plan](s782m-prefix-order-closing-gap-transfer/plan.md) · [Independent replay](s782m-prefix-order-closing-gap-transfer/check.py). Adding order raised fourth-click forecast error in both directions on 2,501 previously used codas.
+
 [T-2603 · Fives and sixes elsewhere](five-six-elsewhere/README.md)
 
 [T-3379 · Smooth receiver paths](smooth-source/README.md) checks stationary-source examples against pressure, timing, speed and acceleration and repeats the arithmetic in integer ticks.
