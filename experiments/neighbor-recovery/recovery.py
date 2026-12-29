@@ -123,8 +123,13 @@ def verdict(means, signs, lower):
 def report(zero, votes):
     print("0 Full Noise Unrelated, %", np.round(100 * zero.mean(axis=(0, 2, 3)), 5),
           "ties", (zero == .5).sum(axis=(0, 2, 3)))
-    signed = 100 * votes.mean(axis=(-2, -1))
-    values = signed.reshape(len(votes), len(ARMS), 2, 2).mean(axis=-1)
+    # Pool sign counts before division so equal totals stay equal in each run.
+    by_step = votes.sum(axis=(-2, -1))
+    signed = 100 * by_step / (2 * base.LATE)
+    totals = by_step.reshape(len(votes), len(ARMS), 2, 2).sum(axis=-1)
+    values = 100 * totals / (4 * base.LATE)
+    print("listed credit at 2 and 5, per arm, out of", len(votes) * 4 * base.LATE)
+    print(totals.sum(axis=0))
     print("steps", *STEPS, "percent, ties and P(5)-P(2) [mean low high] pp")
     for j, name in enumerate(ARMS):
         print(name, np.round(signed[:, j].mean(0), 5), (votes[:, j] == .5).sum(axis=(0, 2, 3)),
@@ -140,6 +145,9 @@ def report(zero, votes):
     signs = (signed[:, 0, 2:] - signed[:, 1, 2:]).mean(0)
     print("Full minus Drop -5 +5", np.round(signs, 5), "positive runs", (d > 0).sum(),
           "omit", np.round([leave.min(), leave.max()], 5))
+    worst = np.argmin(d)
+    print("zero runs", (d == 0).sum(), "lowest run", RUNS[worst],
+          "Full Drop at 5", *totals[worst, :2, 1])
     change = votes[:, 0, 2:] - votes[:, 1, 2:]
     for label, mask in (("gain", change == 1), ("loss", change == -1)):
         examples = np.argwhere(mask)
