@@ -1,6 +1,6 @@
 # Clicks that fit large male sperm whales passed our test off Oregon in three of five more summers
 
-29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The plan](plan.md) was public before any click of these summers was measured. Counted once.
+29 December 2026, @lemonleks, [#5040](https://github.com/DenisSergeevitch/whales2human/pull/5040). [The plan](plan.md) was public before any click of these summers was measured. Counted once.
 
 **Do large males use the slope off Oregon every summer?** In July and August 2024 we had measured [clicks that fit whales of 15 to 17 m](../oregon-lengths/README.md) there on 25 days. Only grown males become so large, females reach at most 12 m. Nobody saw these whales: their size is worked out from the pulses in their clicks. We asked the same of five other summers, in four weeks of each.
 
