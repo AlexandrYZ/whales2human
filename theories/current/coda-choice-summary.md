@@ -52,6 +52,8 @@ For [two initiators and a third voice](third-coda.md), the next recorded type ma
 
 **Budget for a difficult day.** In the [two-block test](answer-budget.md), the independent 50% versus 55% benchmark can stop at 405 answers in over half the trials under both laws. It still needs access to 642 on some paths. One hidden condition on the remaining 237 can make even that total insufficient.
 
+**Count different predictions too.** In [T-4330](../failed/wait-and-form.md) current and matched earlier rhythms gave different binary forecasts in just one of 33 May windows. Even with the same probability of any return, changing the mix of early and late starts moved the model’s predicted share of fives by up to six percentage points. To test form beyond that timing effect, give both forecasts the same probabilities for each delay band.
+
 ## Two leads that still need a fair comparison
 
 - **Different openings.** [T-1741](count-surprise.md) expected B to change count. The fitted effect went the other way. The [reverse prediction](count-repeat-transfer.md#attempts-to-disprove-the-warning-in-reverse) improved forecasts on both 2018 dates, but all 1,944 tested reassignments within recording and prior count also improved them. Even the wrong pairing could help. On the earlier S01 dates [three apparent wins over recent frequency](count-conflicts.md) all depended on reusing the earlier answer. Seek conflicts on separate histories.
