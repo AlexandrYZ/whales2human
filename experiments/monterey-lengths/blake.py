@@ -47,6 +47,7 @@ if __name__ == "__main__":
     names = known.groupby("recording").size().sample(60, random_state=3).sort_index().index
     with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 2) as pool:
         q = pd.DataFrame([r for rows in pool.map(one, names) for r in rows], columns=["recording", "alone", "loud", "spacing"])
+    q.round({"spacing": 3}).to_csv(HERE / "blake.csv", index=False)
     k = known[known.recording.isin(names)]
     print(f"{len(names)} recordings with {len(k)} whales of known spacing, {k.spacing.min():.1f} to {k.spacing.max():.1f} ms, middle {k.spacing.median():.1f}")
     for title, x in (("trains that stand alone, as off Monterey", q[q.alone]), ("even trains with company let in", q)):
