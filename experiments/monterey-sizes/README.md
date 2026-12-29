@@ -113,17 +113,21 @@ With places and years put together, both are heard in all twelve months of the c
 
 ## Repeat it
 
+Pictures and tables go into the folder in which you stand. Take a new one outside the repository.
+
 ```sh
+P=/where/you/have/whales2human/experiments/monterey-sizes
+mkdir /tmp/monterey-sizes && cd /tmp/monterey-sizes
 git clone https://github.com/woestreich/cachalot_seasonal && git -C cachalot_seasonal checkout 3b83f194c4
-python3 figure4.py cachalot_seasonal/outputs/files/acoustic_outputs figure4.png
-python3 model.py cachalot_seasonal model.png
-python3 humps.py cachalot_seasonal/data/BLED humps.png
-python3 pace.py old cachalot_seasonal/data/BLED pace-days.csv
-python3 between.py cachalot_seasonal/data/BLED between-trains.csv
-python3 pace.py power
-python3 north.py AllSites_HourlyBinaryData.csv
-python3 sizes.py tags clall.txt
-python3 sizes.py try clall.txt
+python3 $P/figure4.py cachalot_seasonal/outputs/files/acoustic_outputs figure4.png
+python3 $P/model.py cachalot_seasonal model.png
+python3 $P/humps.py cachalot_seasonal/data/BLED humps.png
+python3 $P/pace.py old cachalot_seasonal/data/BLED pace-days.csv           # cmp pace-days.csv $P/pace-days.csv
+python3 $P/between.py cachalot_seasonal/data/BLED between-trains.csv       # cmp between-trains.csv $P/between-trains.csv
+python3 $P/pace.py power
+python3 $P/north.py AllSites_HourlyBinaryData.csv
+python3 $P/sizes.py tags clall.txt
+python3 $P/sizes.py try clall.txt
 ```
 
 You need numpy, scipy, pandas, numba and matplotlib. Data: William Oestreich and others, MIT licence, [S470O](../../SOURCES.md#s470o-monterey-catalogue). Natalie Posdaljian and others, CC0, [S2672G](../../SOURCES.md#s2672g-gulf-of-alaska-recorders). Tiago A. Marques and the tag teams, [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), no licence, so only numbers for whole groups stand here. Eight of the tags on females are repeats on the same animals. The finder of trains is by @yesetsissenov. GPT-6.3 Astra found what Figure 4 is made of and where the model keeps its whales, and attacked this page three times. We checked both findings with programs of our own.
