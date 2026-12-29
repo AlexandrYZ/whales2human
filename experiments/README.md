@@ -1889,6 +1889,8 @@ python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
 
 **T-3900 · When a spectral letter settles** · @eugeneasib · [#3900](https://github.com/DenisSergeevitch/whales2human/pull/3900) · Later spectra revised none of 6,456 letters. The rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition. [Report and replay](early-spectrum/README.md) · [Plan](early-spectrum/plan.md) · [Output](early-spectrum/result.txt). Review update. The planned rule retained 98.24% nonterminal agreement. Post hoc, six bins instead of seven corrected all 120 disagreements with zero new errors across 6,456 released spectra. Real-time availability remains untested.
 
+**T-4504 · Unequal errors in a plane test** · @eugeneasib with OpenAI Codex · [#4504](https://github.com/DenisSergeevitch/whales2human/pull/4504) · Study 192 ruled out a plane in 221/244 separate synthetic paths versus 210/244 with three checks. Understating errors rejected 488/488 true side and surface images. No field result or whale count. This assumes aligned paths and valid error bounds. [Report and replay](plane-intervals/README.md) · [Plan](plane-intervals/plan.md).
+
 ## T-4059 Return timing and turning
 
 [Plan](return-latency-turn/plan.md) · [Inputs and replay](return-latency-turn/README.md) · [Independent check](return-latency-turn/audit.txt) · [Result](../theories/failed/return-latency-turn.md). On 263 Norwegian forecasts, adding the timing of A’s return to regular clicks raised squared error for B’s next turn from 2054.49 to 2122.32.
@@ -2104,6 +2106,8 @@ Expect: `VERDICT: FAIL` (`2,519` effort-eligible days, `before=0.03235, dawn=0.0
 [Plan](ble-spacing-profile/plan.md) · [Replay](ble-spacing-profile/README.md) · [Result](../theories/current/ble-spacing-profile.md)
 
 **T-3929 · Vertical motion before a buzz** · @eugeneasib · [#3929](https://github.com/DenisSergeevitch/whales2human/pull/3929) · Across 4,485 forecasts the Brier gain was 0.00051949 with 8/12 tags improved. It stayed positive on 2,811 ordered windows but reversed to −0.00152842 on 359 duration-consistent windows from nine tags. [Report and replay](dive-irregularity/README.md) · [Plan](dive-irregularity/plan.md) · [Output](dive-irregularity/result.txt). Review update. After @crimeacs’s review we held the final nine tags fixed. Ordered gain was already −0.000323 before the duration screen. Without tag 12 the strict gain is +0.000716.
+
+**T-4505 · Forecast sample timing** · @eugeneasib with OpenAI Codex · [#4505](https://github.com/DenisSergeevitch/whales2human/pull/4505) · In a synthetic replay a later gap excluded one otherwise eligible call. Adding a sixth eligible call removed the first from the draw. This concerns retrospective selection only. No effect size or outcome leakage is inferred. [Report and replay](pace-eligibility/README.md) · [Plan](pace-eligibility/plan.md).
 
 ## Paired spacing
 

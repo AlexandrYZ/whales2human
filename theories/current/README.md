@@ -202,6 +202,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3317 · Direction from BLE delay differences](ble-vector-bounds.md) · @eugeneasib · [#3317](https://github.com/DenisSergeevitch/whales2human/pull/3317). Nominally 259.4 m at 59.7° from north. Held dates give 21.66 ms mean error versus 177.21 ms reversed. At up to 14 m height difference the angular bound reaches 30.8°. Check independent clock and ranging references across the change in tilt.
 
+[T-4504 · Unequal errors in a plane test](plane-intervals.md) · Study 192 ruled out a plane in 221/244 separate synthetic paths versus 210/244 with three checks. Understating errors rejected 488/488 true side and surface images. No field result or whale count. This assumes aligned paths and valid error bounds. @eugeneasib · [#4504](https://github.com/DenisSergeevitch/whales2human/pull/4504)
+
 [T-3852 · Which partner row survives](history-links.md) · 106/1,527 last rows change on five reused dates, 102 under individual switches. Length eligibility changes at zero starts. Removing all duplicates instead of preserving local histories loses 40/193 eligible starts. Keep recorder histories intact and test hidden intervening calls against a second tag. @eugeneasib · [#3852](https://github.com/DenisSergeevitch/whales2human/pull/3852) Review update. Disputed cuts change 106/1,527 last partner rows and leave 96 with none. Eligibility changes at zero starts for ten calls, eight for eleven. File order determines which tag loses most. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3852#issuecomment-8121854764).
 
 [T-3573 · Removing center samples leaves much of a planted spectral prediction](coda-background.md). [One tag read high on 16/16 openings](../../experiments/opening-transfer/README.md). Check both classes and direct paths on new encounters.
@@ -235,6 +237,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3542 · First crossings find more hidden arrivals with loud copies but fail the full test](ble-first-crossing.md). Calibrate all three methods with independently timed broadband pulses.
 
 [T-3863 · Resolution after rematching](coda-resolution.md) · Best worst-case detection was 73/222 (32.9%) at 1.05–1.30 s, with at most 10/222 null rejections. No tested lag passed. Obtain independently timed direct paths and caller labels for overlapping codas. @eugeneasib · [#3863](https://github.com/DenisSergeevitch/whales2human/pull/3863) Review update. Refusals cap worst-case detection at 62.2%. At +1.05 s lag and +110 ms offset, the three sessions contribute 0, 44 and 29 hits among 26, 44 and 38 answers. The denominator stays 222. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3863#issuecomment-8122508351).
+
+[T-4505 · Forecast sample timing](pace-eligibility.md) · In a synthetic replay a later gap excluded one otherwise eligible call. Adding a sixth eligible call removed the first from the draw. This concerns retrospective selection only. No effect size or outcome leakage is inferred. @eugeneasib · [#4505](https://github.com/DenisSergeevitch/whales2human/pull/4505)
 
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
 

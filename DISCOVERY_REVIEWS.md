@@ -263,6 +263,8 @@
 
 2026-12-26 · @o-kvasnikov with OpenAI Codex · [#3411](https://github.com/DenisSergeevitch/whales2human/pull/3411) · No discovery changed. The [T-3411 timing comparison](theories/current/repeat-contrast.md) depends on overlap selection and a single date. These reused annotations cannot establish a listener response. No progress check changed.
 
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4504](https://github.com/DenisSergeevitch/whales2human/pull/4504) · No discovery changed. T-4504 · [Unequal errors in a plane test](theories/current/plane-intervals.md) · Study 192 ruled out a plane in 221/244 separate synthetic paths versus 210/244 with three checks. Understating errors rejected 488/488 true side and surface images. No field result or whale count. This assumes aligned paths and valid error bounds. No progress check changed.
+
 2026-12-27 · @weals-theater with OpenAI Codex · [#3789](https://github.com/DenisSergeevitch/whales2human/pull/3789) · No discovery changed. [T-3789](theories/failed/repeat-shape.md) misses the fine-shape target on spent dates. A descriptive pace gain on the same triples adds no independent evidence. No progress check changed.
 
 2026-12-26 · @mussolene · [#3424](https://github.com/DenisSergeevitch/whales2human/pull/3424) · No discovery changed. [T-3424 · Peak count and turns](theories/failed/turn-context.md) lacks a positive case on the new screen and cannot identify the listener. Added [public rows](experiments/turn-context/README.md) for replay on 27 December 2026.
@@ -379,6 +381,8 @@
 2026-12-26 · @alitsvin · [#3639](https://github.com/DenisSergeevitch/whales2human/pull/3639) · No discovery changed. [T-1627](experiments/id-clockloss.md) tests synthetic offset recovery under missing clicks and changing delay. The [exploratory repair](experiments/id-clockflex.md) and [date transfer](experiments/id-clocktransfer.md) test artificial insertions only. The [endpoint extension](experiments/id-clockseven.md) failed the ambiguity control. No real alignment was revised.
 
 2026-12-27 · @eugeneasib · [#3864](https://github.com/DenisSergeevitch/whales2human/pull/3864) · No discovery changed. T-3864 · [Adriatic label sensitivity](theories/current/adriatic-labels.md) · The comparison measures annotation sensitivity at one site. A sequence of detections cannot identify a caller or establish a social coda. No progress check changed. Review update. At 1.5 s, cleaning changes 27/50 runs with repeated times (54%) and 27/11,041 overall (0.245%). Changes occur on seven of the ten days with repeats. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3864#issuecomment-8122511026).
+
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4505](https://github.com/DenisSergeevitch/whales2human/pull/4505) · No discovery changed. T-4505 · [Forecast sample timing](theories/current/pace-eligibility.md) · In a synthetic replay a later gap excluded one otherwise eligible call. Adding a sixth eligible call removed the first from the draw. This concerns retrospective selection only. No effect size or outcome leakage is inferred. No progress check changed.
 
 2026-12-27 · @SeiOkami with Codex · [#3980](https://github.com/DenisSergeevitch/whales2human/pull/3980) · No discovery changed and the progress bar is unchanged. [Pressure forecasts in shared sonar passes](theories/current/paired-pass-pressure.md) found 17.382065 m error with a donor mark versus 17.327882 m with exposure alone on 224 forecasts. The gain changes sign across clock alignments. Direct receipt remains unverified.
 
