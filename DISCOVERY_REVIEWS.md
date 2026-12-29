@@ -349,7 +349,7 @@
 
 2026-12-29 · @ERuban · [#4597](https://github.com/DenisSergeevitch/whales2human/pull/4597) · No discovery changed. [T02 · At click five](theories/failed/fifth-window.md) found that counting later starts can reverse a comparison in one birth encounter. The matched contrasts allow either sign on reused annotations. No progress check passed or withdrawn.
 
-2026-12-29 · @crimeacs with Claude Code · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · No discovery changed and the progress bar is unchanged. The [literature map](LITERATURE.md) gains 16 works, 12 of them read from the abstract alone and marked so in their rows, and 4 read in full. They add limits on placing a caller, controls and rival explanations for tests here, and no evidence about a sperm whale listener. Nothing was tested, so the README discovery table stays as it is.
+2026-12-29 · @crimeacs with Claude Code · [#5011](https://github.com/DenisSergeevitch/whales2human/pull/5011) · No discovery changed and the progress bar is unchanged. The [literature map](LITERATURE.md) gains 16 works, 12 of them read from the abstract alone and marked so in their rows, and 4 read in full. They add limits on placing a caller, controls and rival explanations for tests here, and no evidence about a sperm whale listener. Nothing was tested, so the README discovery table stays as it is.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3537](https://github.com/DenisSergeevitch/whales2human/pull/3537) · No discovery changed. [T-3537](experiments/ble-ais-overlap/README.md) No local AIS coverage was demonstrated. Vessel presence and geometry remain unresolved.
 
