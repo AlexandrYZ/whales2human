@@ -4987,6 +4987,19 @@ Expect strictly pre-exposure baseline (`2,934` trains, `863` buzzes, 12 day-clus
 
 [Result](recheck-search-buzz-warning-time/result.md) · [Plan](recheck-search-buzz-warning-time/plan.md) · [Scorer](recheck-search-buzz-warning-time/score.py) · [Independent check](recheck-search-buzz-warning-time/check.py). Python 3.11+ standard library. Pass the pinned [S299R Supplement_data.csv](../SOURCES.md#s299r-regular-search-trains) as a positional input to both scripts. Expect 5/863 buzz opportunities with one second of lead (377 unresolved) versus 2,046/2,071 regular continuations (25 unresolved) and `INDEPENDENT_CHECK PASS` for all 2,934 cases. Keep per-case details outside Git.
 
+## T-2472 · Search continuity before the next marked mode
+
+[Result](../theories/failed/search-continuity.md) · [Frozen plan](https://github.com/SeiOkami/whales2human/blob/af0fd11ccdc2927f72b4457ead7ef6765cd02dc2/experiments/search-continuity/plan.md) · [#4963](https://github.com/DenisSergeevitch/whales2human/pull/4963) · [Scorer](search-continuity/score.py) · [Independent check](search-continuity/check.py)
+
+Run from the repository root with Python 3.11+ and Git. Both scripts read and verify the two [S2648R v1 extracts](dc-blackfish-audit/extract/README.md) from the plan's pinned Git commit. Credit Burslem, Miller and Isojunno and the 3S field and audit teams. The adaptation is CC BY 4.0.
+
+```sh
+python -I experiments/search-continuity/score.py
+python -I experiments/search-continuity/check.py
+```
+
+The scorer prints date-level class counts, exclusions, all three losses and the boundary sensitivity. Expect `NOT_SUPPORTED` and 3,105 scored issues. The independent check sweeps interval endpoints and recalculates landmark labels, neighbor votes and losses. Expect `INDEPENDENT_CHECK PASS primary=3105 boundary=1816`. Add `--private-misses` and an unused local path to record every issue with higher error from the continuity feature. Keep the case file private.
+
 ## T-2473 · Cross-ocean transfer of search-click acceleration to Azores 2017 (`S744A`)
 
 [Failed transfer](../theories/failed/s744a-search-to-buzz-transfer.md) · [Plan](s744a-search-to-buzz-transfer/plan.md) · [Primary scorer](s744a-search-to-buzz-transfer/score.py) · [Independent L-BFGS-B checker](s744a-search-to-buzz-transfer/check.py). Place the pinned [S744A](../SOURCES.md#s744a-azores-click-trains) (`sw17_196a_data.mat`) file in `$DATA` outside the checkout. Both scripts verify its SHA-256 digest before scoring.
