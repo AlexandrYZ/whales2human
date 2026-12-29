@@ -3,6 +3,10 @@
 [Result](../../discoveries/pacific-neighbours.md) · [Plan](plan.md) ·
 [T-4259 source and instrument DOIs](https://github.com/abarsegov/whales2human/blob/dcb5112ef2f27a579965fb6a69790c949b1a92a6/SOURCES.md#s-onc-box-ocean-networks-canada-box-arrays)
 
+This replays the **incomplete first reading** (430 pairs), before
+[the change to the screen for crowded files](https://github.com/DenisSergeevitch/whales2human/pull/4259#issuecomment-8175725997).
+The corrected 448-pair comparison is outside this audit.
+
 From this directory, Python 3.14 or 3.15, standard library. Save the table
 outside the checkout. Both programs verify its SHA256 before reading it.
 
