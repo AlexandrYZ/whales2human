@@ -1,14 +1,16 @@
-"""Three things about the starting times that came up in the review of #4543 by @YevgeniyMovsesov, counted again.
+"""What came up in the reviews of #4543, counted again: 1 to 3 by @YevgeniyMovsesov, 4 and the count of tags in 3 by the maintainer.
 
     python3 -I experiments/hour-early/evidence.py D
 
 1. How deep was 078a when its wearer was photographed at the surface, by the written time and with an hour added? For every shift of the camera from -100 to
    350 s, which covers what other tags of 2015 show (T-2023), and up to ten minutes either way.
 2. Is the month in the column Date of S19A a number or a name, for the tags of 19 March to 10 April 2015?
-3. In how many rows of S58B have day and month changed places?
+3. In how many rows of S58B have day and month changed places? On how many of its tags is the starting time that of S19A?
+4. Upright rest of T-1666 by six hours of the local clock, with the hour added. Its own program counts them from sunset, put at 18:18 on every date.
 
 D holds S19A/dswp-2014-2016-retagged-maor-2025.csv, S1645B/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx, S06/sw15_078aprh10.mat and
-S58B/focal-coarticulation-metadata.csv. Needs numpy, scipy and openpyxl.
+S58B/focal-coarticulation-metadata.csv. Reads
+experiments/behaviour-labels/bouts.csv too. Needs numpy, scipy and openpyxl.
 """
 import collections, csv, pathlib, re, sys
 
@@ -56,3 +58,22 @@ for (day, same, number), n in sorted(days.items()):
     true = np.datetime64(day[:4]) + np.timedelta64(int(number) - 1, "D")
     print(f"  {day} {n:4d} rows{'' if same else ', other days in codadt or codaenddt'}{'' if str(true) == day else f', tag day {true}'}")
 print(f"  wrong places: {sum(n for (day, _, number), n in days.items() if str(np.datetime64(day[:4]) + np.timedelta64(int(number) - 1, 'D')) != day)} of {sum(days.values())}")
+start = {r["Tag"]: r["TagOnTime"] for r in calls}
+theirs = collections.defaultdict(set)
+for r in read("S58B/focal-coarticulation-metadata.csv"):
+    theirs[tag[r["codanum"]]].add(r["tagondt"][11:19])
+none = [t[2:] for t in sorted(theirs) if not start[t]]
+print(f"  start as in S19A: {sum(v == {start[t]} for t, v in theirs.items())} of {len(theirs)} tags. No time in S19A: {', '.join(none)}")
+
+print("Upright rest (T-1666) by six hours of the local clock, tag on the whale, an hour added for the seven tags")
+hours, rest = np.zeros(4), np.zeros(4)
+for r in csv.DictReader(open(pathlib.Path(__file__).resolve().parent.parent / "behaviour-labels/bouts.csv")):
+    name = "sw" + r["tag"][5:]
+    if start.get(name) and r["tag_position"] == "ok":
+        at = seconds(*start[name].split(":")) + 3600 * (name in EARLY) + np.arange(int(r["start_s"]), int(r["end_s"]))
+        n = np.bincount(at // 21600, minlength=4)
+        hours += n
+        rest += n * (r["behaviour"] == "drift_rest")
+for k in range(4):
+    if hours[k]:
+        print(f"  {6 * k}-{6 * k + 6} h  {100 * rest[k] / hours[k]:.1f}% of {hours[k] / 3600:.1f} h")
