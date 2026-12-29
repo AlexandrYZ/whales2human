@@ -20,6 +20,8 @@ A *coda* is a short sequence of clicks. Some studies group codas by count alone.
 
 **What if B kept its count?** In a [follow-up to T-1887](../failed/rhythm-at-fixed-count.md), moving towards the latest opening raised date-balanced error for the relative length of the middle gap from .06019 to .06712 on 129 returns. The increase was 11.5% with equal weight per date and 2.6% with equal weight per return. A stricter sample reversed the result. Without its single 16 April example the gain over repeating B was 0.48%.
 
+**Which gap came first?** At A’s third click, A’s observed order raised error from .04396 to .04691 against B’s own earlier order with the same cue magnitude. This [T-1887 follow-up](../failed/uneven-opening-order.md) used 65 listed returns on seven reused dates, with no final count required. The earlier unsigned forecast is identical under either order.
+
 ## Which prediction are you testing?
 
 At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues after click five. Adding whether A reached six to B’s prefix and history reduced mean squared error by .000165 on seven reused dates, below the .005 target. When [only marks visible on one recorder](sixth-selection.md) were used, adding A raised error by .002517. The sign depends on disputed credit and an incomplete interval series.
