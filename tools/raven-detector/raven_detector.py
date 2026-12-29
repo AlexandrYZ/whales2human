@@ -1,4 +1,4 @@
-"""The band limited energy detector of Raven Pro, in the open. It gives the same selections, begin and end
+"""The band limited energy detector of Raven Pro, in the open. With their settings it gives the selections of the published tables that we could test, begin and end
 
     python3 raven_detector.py SOUND.wav --min-frequency 1400 --max-frequency 4000 --min-duration 0.008125 --max-duration 0.0325 \\
         --min-separation 0.0325 --window 512 --step 26 --block 2 --hop 0.496 > selections.txt
@@ -48,7 +48,7 @@ class Detector:
         self.sound, self.power, self.first, self.over, self.silent, self.blocks = np.empty(0, np.float32), np.empty(0), 0, [], [], 0
 
     def push(self, sound):
-        """Power of the band in every frame. Single precision, as in Raven"""
+        """Power of the band in every frame. Single precision fits the published tables"""
         k, x = self.k, np.concatenate([self.sound, np.asarray(sound, np.float32)])
         n = max(0, (len(x) - k["window"]) // k["step"] + 1)
         power = np.empty(n)

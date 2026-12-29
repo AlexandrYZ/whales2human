@@ -7561,4 +7561,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4377](https://github.com/DenisSergeevitch/whales2human/pull/4377) · No discovery changed. The [T-2748 ship audit](experiments/passage-onsets/README.md) found no simultaneous selected passage for the three pairs. This limits a proposed control and supplies no new listener outcome.
 
-2026-12-28 · @lemonleks · [#4598](https://github.com/DenisSergeevitch/whales2human/pull/4598) · No discovery changed and the progress bar is unchanged. [A tool](tools/raven-detector/README.md): the band limited energy detector of Raven Pro in one open file, with the same selections in two studies.
+2026-12-28 · @lemonleks · [#4598](https://github.com/DenisSergeevitch/whales2human/pull/4598) · No discovery changed and the progress bar is unchanged. [A tool](tools/raven-detector/README.md): the band limited energy detector of Raven Pro in one open file. It gives all 17,452 selections of three sets of published tables of sperm whale clicks, and 21 of blue whales under settings that we assume.

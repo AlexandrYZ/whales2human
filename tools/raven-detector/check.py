@@ -2,12 +2,16 @@
 
     python3 check.py            clicks of sperm whales, the first 20 minutes of 16 days, and calls of blue whales, 1 GB of sound
     python3 check.py 1          one day of each set of settings, 0.3 GB, about two minutes
+    python3 check.py hop        the five days of 2015 and 2017 to 2022 once more with a noise hop of 0.5 s, as the paper prints it, in place of 0.496 s
 
-Sound: MBARI, Pacific Ocean Sound Recordings, CC BY 4.0. Tables: Oestreich and others 2024 (github.com/woestreich/cachalot_seasonal, MIT, Raven Pro 1.6.3)
-and MBARI's notebook on blue whale A calls (github.com/mbari-org/pacific-sound-notebooks), with the settings of Perillo 2021, Figure 3 (Raven Pro 1.5.0).
+Sound: MBARI, Pacific Ocean Sound Recordings, CC BY 4.0, each piece checked against inputs.sha256. Tables: Oestreich and others 2024 (github.com/woestreich/cachalot_seasonal,
+MIT, Raven Pro 1.6.3) and MBARI's notebook on blue whale A calls (github.com/mbari-org/pacific-sound-notebooks). The notebook names no settings, those of Perillo 2021, Figure 3, are tried.
 """
 
+import collections
+import hashlib
 import json
+import pathlib
 import re
 import sys
 import urllib.request
@@ -26,6 +30,7 @@ CLICKS = {
 }  # fmt: skip
 BLUE = [r.settings(2000, 70, 95, 9.984, 40.064, 1.024, 512, 26, *rest) for rest in ((60.032, 19.968, 50, 20, 4), (29.952, 1.024, 60, 30, 1))]
 MINUTES = 20
+SUMS = {x[2]: x[:2] for x in (y.split() for y in (pathlib.Path(__file__).resolve().parent / "inputs.sha256").read_text().splitlines()) if x[0] != "#"}
 
 
 def get(url, last=None):
@@ -35,7 +40,10 @@ def get(url, last=None):
 
 def sound(day, khz, seconds):
     """The first seconds of a day. The samples begin after the word data and their number, 332 bytes in"""
-    raw = get(SOUND.format(*day.split("-"), khz), 332 + 3 * 1000 * khz * seconds - 1)
+    url, last = SOUND.format(*day.split("-"), khz), 332 + 3 * 1000 * khz * seconds - 1
+    raw = get(url, last)
+    if [hashlib.sha256(raw).hexdigest(), f"0-{len(raw) - 1}"] != SUMS[url]:
+        raise SystemExit(f"{url} is not the piece of sound that we had, see inputs.sha256")
     assert raw[324:328] == b"data", day
     b = np.zeros(((len(raw) - 332) // 3, 4), np.uint8)
     b[:, 1:] = np.frombuffer(raw, np.uint8, offset=332).reshape(-1, 3)
@@ -47,9 +55,13 @@ def selections(day, folder):
     return np.array([[float(x) for x in np.array(line.split("\t"))[[3, 4, 7]]] for line in lines if "\tSpectrogram 1\t" in line])
 
 
-def rows(table):
-    """Begin and end to 0.01 microseconds, occupancy to the four digits of the tables"""
-    return {(round(a, 8), round(z, 8), *(round(o, 4) for o in filled)) for a, z, *filled in table.tolist()}
+def rows(table, digits=9):
+    """Begin and end with all digits of the tables, nine for the clicks and six for the blue whales, occupancy with its four. A row that stands twice counts twice"""
+    return collections.Counter((round(a, digits), round(z, digits), *(round(o, 4) for o in filled)) for a, z, *filled in table.tolist())
+
+
+def same(a, b):
+    return sum((a & b).values())
 
 
 def clicks(days_each):
@@ -58,7 +70,7 @@ def clicks(days_each):
         count = np.zeros(3, int)
         for day in days.split()[:days_each]:
             theirs, ours = (rows(t[t[:, 0] < 60 * MINUTES]) for t in (selections(day, folder), r.detect(sound(day, 16, 60 * MINUTES + 5), k)))
-            count += len(theirs), len(ours), len(theirs & ours)
+            count += theirs.total(), ours.total(), same(theirs, ours)
         good &= count[0] == count[1] == count[2]
         print(f"Clicks, settings of {name}: {count[0]:,} selections of Raven, {count[1]:,} here, {count[2]:,} with the same begin, end and occupancy", flush=True)
     return good
@@ -73,11 +85,23 @@ def blue():
     alone = np.array([not ((first[:, 0] < z) & (first[:, 1] > a)).any() for a, z in second])
     ours = np.concatenate([first, second[alone]])
     ours = ours[np.argsort(ours[:, 0])][int(table[0, 0]) - 1 : int(table[-1, 0])]
-    same = len(rows(table[:, 1:]) & rows(ours))
-    print(f"Calls of blue whales: {len(table)} selections of Raven, numbers {table[0, 0]:.0f} to {table[-1, 0]:.0f} of the day, {same} of ours with these numbers have the same begin and end")
-    return same == len(table)
+    n = same(rows(table[:, 1:], 6), rows(ours, 6))
+    print(f"Calls of blue whales, settings and joining assumed: {len(table)} selections of Raven, numbers {table[0, 0]:.0f} to {table[-1, 0]:.0f} of the day, {n} of ours with these numbers have the same begin and end")
+    return n == len(table)
+
+
+def hop():
+    """0.5 s are 308 steps of 26 samples, 0.496 s are 305"""
+    k, folder, days = CLICKS["2015 and 2017 to 2022"]
+    count = np.zeros(3, int)
+    for day in days.split():
+        theirs, ours = (rows(t[t[:, 0] < 60 * MINUTES]) for t in (selections(day, folder), r.detect(sound(day, 16, 60 * MINUTES + 5), k | {"hop": round(0.5 * 16000 / 26)})))
+        count += theirs.total(), ours.total(), same(theirs, ours)
+    print(f"With a hop of 0.5 s: {count[0]:,} selections of Raven, {count[1]:,} here, {count[2]:,} the same. {count[0] - count[2]:,} of Raven's are missing or different, {count[1] - count[2]:,} others appear")
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["hop"]:
+        sys.exit(hop())
     good = [clicks(int(sys.argv[1]) if len(sys.argv) > 1 else None), blue()]
     sys.exit(0 if all(good) else 1)
