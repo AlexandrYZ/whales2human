@@ -101,6 +101,10 @@ def recount(source, margin):
                 totals["prior credit"] += 1
                 continue
             totals["issued"] += 1
+            wearer = 0 if focal[previous[0]] == 1 else 1
+            other = 1 - wearer
+            vote1, vote2 = focal[now[wearer]] == 0, focal[now[other]] == 1
+            totals["issued credit disagreement"] += vote1 != vote2
             if any(index + 1 == len(tape) for index, tape in zip(slots, tapes)):
                 totals["no paired successor"] += 1
                 continue
@@ -117,11 +121,8 @@ def recount(source, margin):
                 totals["successor credit"] += 1
                 continue
             totals["scored"] += 1
-            wearer = 0 if focal[previous[0]] == 1 else 1
-            other = 1 - wearer
             base = sum(pace(line) for line in previous) / 2
             plus_wearer, plus_other = [(base + pace(now[index])) / 2 for index in (wearer, other)]
-            vote1, vote2 = focal[now[wearer]] == 0, focal[now[other]] == 1
             values = (base, plus_wearer if vote1 else base, plus_other if vote1 else base,
                       plus_wearer if vote2 else base, plus_other if vote2 else base,
                       plus_wearer, plus_other)

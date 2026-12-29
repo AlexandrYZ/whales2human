@@ -85,6 +85,8 @@
 
 2026-12-28 · @weals-theater · [#4497](https://github.com/DenisSergeevitch/whales2human/pull/4497) · [T-4497](experiments/three-roles/README.md) · No discovery changed. The ambiguity concerns a population sign under transition-dependent mark errors, with no verified source assignments or listener evidence.
 
+2026-12-29 · @SeiOkami with OpenAI Codex · [#4692](https://github.com/DenisSergeevitch/whales2human/pull/4692) · No discovery changed. The [recorder switch audit](experiments/paired-cue-credit-pace/README.md) scored 74 cases on reused recordings. All five disputed cue credits lacked a scored successor, and the credit-based forecasts increased opening pace error.
+
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
 
 2026-12-27 · @SeiOkami with Codex · [#3962](https://github.com/DenisSergeevitch/whales2human/pull/3962) · No discovery changed and the progress bar is unchanged. The [paired pitch phase audit](theories/current/paired-coda-pitch-phase.md) found seven readable pairs in one group and no held-group forecasts. The planted assay missed the registered thresholds even with noise-free traces. A post hoc separation screen improved plant recovery on 846 of 2,795 readable windows.

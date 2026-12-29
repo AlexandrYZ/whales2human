@@ -147,6 +147,7 @@ def opportunities(rows, peers, margin, trace=None):
             if trace is not None:
                 trace[stem, prior_pair[0].line, cue_pair[0].line, prior_pair[1].line, cue_pair[1].line] = values, votes
             measures["issued"] += 1
+            measures["issued credit disagreement"] += votes[0] != votes[1]
             if i + 2 >= len(a) or j + 2 >= len(b) or peers.get(a[i + 2].line) != b[j + 2].line:
                 measures["no paired successor"] += 1
                 continue
