@@ -23,13 +23,13 @@ The hydrophone is replaced every summer. So each line is one instrument, and its
 | 2017, and parts of 2016 and 2017 | 14.3% | 15.9% | 0.6% | 42.4% | **+1.6** |
 | 2022, and parts of 2021 and 2022 | 30.2% | 32.5% | 3.5% | 50.9% | **+2.3** |
 | 2023, and parts of 2022 and 2023 | 29.2% | 15.6% | 12.7% | 18.6% | **−13.6** |
-| Mean | 24.6% | 21.3% | −19.0 points | +12.7 points | **−3.2** |
+| Mean | 24.6% | 21.3% | 5.6% | 37.3% | **−3.2** |
 
 *The share of a day's recordings of five minutes in which the rule hears a sperm whale, two or three a day, then the mean over the days, as in [the first count](README.md#what-came-out). The summers with the ears of the winter: taken times 0.94, 1.00 and 0.86, by how often trains that we laid into the recordings are found again. 35 recordings of 28 January to 10 February 2022 are mended.*
 
 - **As the plan has it, nothing mended:** winter 2022 has 27.7%, and no difference can be given for this year, because only 48% of the loudest trains were found there and half were asked ([all numbers](winter-told.txt))
 - **As counted, without the correction for hearing:** +2.6, +2.3 and −11.1 points, in the mean −2.1
-- **The plan also asked that both parts of the summers lie above the winters.** The parts before the winter do not
+- **The plan also asked that both parts of the summers lie above the winters.** The parts after the winter do, by 13 points in the mean. The parts before it lie 19 points below
 - **The test of hearing:** eight loud trains at four levels, laid into 24 recordings of each season. 46 to 57% of them are found, and at no level nine in ten in every season ([before the mending](winter-pilot.txt), [after it](winter-mended-pilot.txt)). The mending changed nothing in 24 good recordings that we had damaged in the same way ([control](mend-control.txt))
 
 ## Month by month
