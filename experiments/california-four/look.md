@@ -32,3 +32,18 @@ Written on 29 December 2026 after the outcome above and before the sound of this
 **What is read.** All deployments of the same collection ([S-MBARC-SOCAL](../../SOURCES.md#s-mbarc-socal-mbarc-southern-california)) and of FLIP07 at 800 m or deeper: 26 deployments at the sites A2, C, D, E, G2, H, M and N, 2005 to 2009. Of each, every fourth recording in the order of time, beginning with the first ([single.csv](single.csv)). Files of another recorder in the folder of `socal29-e` are left out. The pieces and the rule are those from above, nothing is changed.
 
 **What it is for.** It gives a list of recordings with a whale. From it the plan draws the recordings of the test. Recordings that others here have opened as a whole, and those of [known.csv](known.csv), will not be drawn.
+
+# Correction and outcome, 29 December 2026
+
+**The four recorders have no sperm whale that we can be sure of. "64 have a sperm whale by the rule" above is a count of clicks, and the rule was too easy.** It asked for low, loud clicks and not for their rhythm. This is what the clicks are:
+
+- 10 November (20 of the 64 recordings, seven of the 19 recording times): the clicks repeat every 5.00 s, and in the 75 minutes of the practice recordings the differences of arrival at 1N, 2E and 3S stay the same to a few ms (1.29, 1.52 and .23 s). A source that does not move and keeps a clock is no whale. The recorders had just been put out. Whether somebody measured their places that evening we do not know.
+- Most other days: clicks at exact quarter, half or whole seconds.
+- 27 November, a practice recording, too: rows .158 s apart that swell and fade within half an hour. That looks like a ship.
+- [rhythm.py](rhythm.py) looks for a whale's steady but not exact row. It was made after this was seen. It still lets 13 of the 64 pass ([rhythm.txt](rhythm.txt)), among them recordings of the 5 s machine, whose two rows mix. So it is a help and no proof.
+
+**So the four recorders cannot check echoes for us, and [plan-judge.md](plan-judge.md) stops here.** Beside the 13 practice recordings none of their recordings was opened as a whole.
+
+**The single recorders.** Of 11,104 recordings 231 pass the look ([single_looked.csv](single_looked.csv), [single_looked.txt](single_looked.txt)). 121 of them, on 91 days of a recorder, have a row with a whale's rhythm, 62 a row of ten clicks or more ([single_rhythm.csv](single_rhythm.csv), [single_rhythm.txt](single_rhythm.txt)). Most are at the sites E, N, A2 and H. Some of these can be machines, too, and three quarters of the recordings were not looked at.
+
+**A fault of version 4, seen in the rehearsal.** The reading program was tried on two recordings that T-3412 had opened before. In one of them, SOCAL 19-E, 2 November 2007, the recorder ticks 50 times a second, 6 to 8 dB over the noise, and version 4 and the mended version made 944 lines of 21. [no_ticks.py](no_ticks.py) finds such a clock in the faint sounds and takes the ticks off the list. It is a draft, tried on known sound only.

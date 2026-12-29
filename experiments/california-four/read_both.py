@@ -37,6 +37,6 @@ if __name__ == "__main__":
     if a[0] == "tables":
         for k in ("four", "mended"): p = pathlib.Path(a[2]) / k; p.mkdir(parents=True, exist_ok=True); r.tables(str(pathlib.Path(a[1]) / k), str(p))
         sys.exit()
-    r.r4.load(); J = [(q, a[1]) for q in csv.DictReader(open(a[0]))]; t = time.time()
+    w = r.w; w.PREFIX, w.BUCKET = places_here.ISLANDS; r.r4.load(); w.PREFIX, w.BUCKET = places_here.HERE_; w.HEAD.clear(); w.LINE.clear(); J = [(q, a[1]) for q in csv.DictReader(open(a[0]))]; t = time.time()
     with get_context("fork").Pool(int(a[2]) if a[2:] else 4, maxtasksperchild=4) as p:
         for i, s in enumerate(p.imap_unordered(one, J, 1), 1): print(i, "of", len(J), s, "|", round(time.time() - t), "s in all", flush=True)

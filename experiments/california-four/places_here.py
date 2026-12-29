@@ -9,4 +9,5 @@ NEW = {r["deployment"]: r for r in csv.DictReader(open(HERE / "recorders.csv"))}
 places.islands.RECORDERS.update(NEW); places.region.MIC.update({r["place"]: float(r["mic_m"]) for r in NEW.values()})
 import whale as w
 
-w.PREFIX, w.BUCKET = "", "https://storage.googleapis.com/noaa-passive-bioacoustic/"                          # names from the root of the archive
+ISLANDS = w.PREFIX, w.BUCKET
+w.PREFIX, w.BUCKET = HERE_ = "", "https://storage.googleapis.com/noaa-passive-bioacoustic/"                          # names from the root of the archive
