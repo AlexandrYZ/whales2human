@@ -8,7 +8,7 @@
 
 ## Plain-language summary
 
-In one-view-per-date `S19A`, do codas inside labeled exchanges (`pair_category != ''`) differ systematically in mean click interval (`Duration / (nClicks - 1)`) from unlabelled (`pair_category` blank) codas (`pair_category == ''`), measured by within-date `ln(median_meanICI_exchange / median_meanICI_solo)`? Across `13` qualifying calendar dates (`3028` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`-0.0092`** (`7/13` positive, `p = 0.9447`, 95% CI `[-0.2418, 0.2215]`). Guards: `G1` `-0.0343` (`U=13`, `p=0.7699`), `G2` `-0.0109` (`U=13`, `p=0.9359`), `G3` `-0.0338` (`U=12`, `p=0.7842`), `G4` `-0.0426` (`U=13`, `p=0.7020`). Outcome: **`NOT_SUPPORTED`**.
+In one-view-per-date `S19A`, do codas inside labeled exchanges (`pair_category != ''`) differ systematically in mean click interval (`Duration / (nClicks - 1)`) from unpaired-annotation (`pair_category` blank) codas (`pair_category == ''`), measured by within-date `ln(median_meanICI_exchange / median_meanICI_solo)`? Across `13` qualifying calendar dates (`3028` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`-0.0092`** (`7/13` positive, `p = 0.9447`, 95% CI `[-0.2418, 0.2215]`). Guards: `G1` `-0.0343` (`U=13`, `p=0.7699`), `G2` `-0.0109` (`U=13`, `p=0.9359`), `G3` `-0.0338` (`U=12`, `p=0.7842`), `G4` `-0.0426` (`U=13`, `p=0.7020`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
@@ -30,6 +30,9 @@ In one-view-per-date `S19A`, do codas inside labeled exchanges (`pair_category !
 **Date normalization & correction history:** `S19A.csv` contains Hebrew month spellings (`מרץ` = `03`, `מאי` = `05`) that split `14` calendar dates into `18` raw `Date` strings (retaining `287` dual-tag links from `tools/coda-pairs.csv`, e.g., `sw090a`/`sw090b` on 31 March 2015). Both `score.py` and `check.py` now normalize `מרץ -> 03` and `מאי -> 05` (with an alias assertion) before selecting one tag view per calendar date, leaving `14` calendar dates and zero cross-tag duplicates. Original unnormalized run (preserved for transparency): raw Date labels (18 spellings).
 
 **Labeling note:** A blank `pair_category` indicates only an unlabelled/unpaired annotation in `S19A.csv` (for example, `sw061b00` at `14572.8078 s` follows another whale label at `14571.9758 s` in the same bout) and does not establish unlabelled/unpaired (`pair_category` blank) codas.
+
+
+**Annotation scope:** A blank `pair_category` in `S19A.csv` marks only an unpaired annotation and cannot establish solitary calling.
 
 ## Reproduction
 
