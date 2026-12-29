@@ -49,11 +49,12 @@ assert set(day.index) == set().union(*lists.values()) == set(hours.index) and le
 assert all(set(day.index[[k in x.split() for x in day.lists]]) == set(v) for k, v in lists.items())
 assert (new.published == yes[new.index]).all() and ((day.intervals_theirs > 0) == (yes[day.index] > 0)).all()
 n16 = day.loc[new.index]
+assert len(pair) == 245 and pair.day_2016.is_unique and pair.day_other.is_unique and (pair.day_2016.str[4:] == pair.day_other.str[4:]).all() and set(pair.day_2016) <= set(new.index)
 assert ((n16.intervals_other_settings > 0) == (new.counted_alike > 0)).all() and (n16.intervals_other_settings == new[f"in_rows_{B}"]).all() and (n16.intervals_ours == new[f"in_rows_{A}"]).all()
 assert ((row[f"rows_{A}"] > 0) == (n16.intervals_ours > 0)).all() and ((row[f"rows_{B}"] > 0) == (n16.intervals_other_settings > 0)).all()
 
 x = hours[new.index]
-print(f"The sound: {len(hours)} days, {(hours < 24).sum()} of them with less than 24 recorded hours. Of 2016 {len(x)} days, {(x < 24).sum()} with less than 24 hours, {(x < 12).sum()} with less than 12, together {x.sum():,.0f} hours")
+print(f"The sound: {len(hours)} days, {(hours < 24).sum()} of them with less than 24 recorded hours. Of 2016 {len(x)} days, {(x < 24).sum()} with less than 24 hours, {(x < 12).sum()} with less than 12, together {x.sum():,.0f} hours of {hours.sum():,.0f}")
 year = yes.index.str[:4]
 print("\nThe authors' tables by year: finds a day, median, and percent of days with whales. By chance, if every find moves by up to half a second (shifted) or gets a new place (mixed): percent of all days, and of days without whales as published")
 g, no = chance.groupby(year), chance[yes == 0].groupby(year[yes == 0])
@@ -80,6 +81,9 @@ for k, most in (("proof", 0), ("2016", 3), ("other", 1)):
     print(f"   {k}: {len(g)} days, {g.finds_the_same.sum():,} of {g.finds_theirs.sum():,} finds the same, days that do not agree {len(b)}, at most {most} may: {', '.join(b)}")
     assert len(b) <= most
 
+g = day[day.index.str[:4] != "2016"]
+print(f"   all {len(g)} days of other years: {g.finds_the_same.sum():,} of {g.finds_theirs.sum():,} finds the same")
+
 alike = yes.copy()
 alike[new.index] = new.counted_alike
 
@@ -96,6 +100,32 @@ n = int(new.counted_alike.sum())
 print(f"2016: {n} of 347. By the rule: " + ("it keeps the largest share" if n >= 177 else "it does not have the largest share" if n <= 170 else "too close to call"))
 other = int(yes[pair.day_other].sum())
 print(f"{len(pair)} pairs of days on one hydrophone: 2016 {int(yes[pair.day_2016].sum())} as published, {int(alike[pair.day_2016].sum())} counted alike, 2015 and 2017 {other}")
+
+
+def ring(v, block, r):
+    """Mean of as many days as there are, drawn as runs of days that follow each other, the last is followed by the first"""
+    return v[((r.integers(len(v), size=-(-len(v) // block))[:, None] + np.arange(block)) % len(v)).ravel()[: len(v)]].mean()
+
+
+print("\nAdded after the count, not in the plan. The lead of 2016 in points, and the middle 95% of 4,000 draws of runs of recorded days, because days beside each other are alike. No test of which year is first")
+for block in (5, 10, 20):
+    r, said = np.random.default_rng(2016), []
+    for name, v in (("as published", yes), ("counted alike", alike)):
+        d16, d18, c = v[year == "2016"].to_numpy(), v[year == "2018"].to_numpy(), v[pair.day_2016].to_numpy() - yes[pair.day_other].to_numpy()
+        low, high = np.percentile([100 * (ring(d16, block, r) - ring(d18, block, r)) for _ in range(4000)], [2.5, 97.5])
+        less, more = np.percentile([100 * ring(c, block, r) for _ in range(4000)], [2.5, 97.5])
+        said.append(f"{name} over 2018 {100 * (d16.mean() - d18.mean()):+.1f} ({low:+.1f} to {high:+.1f}), over the paired days of 2015 and 2017 {100 * c.mean():+.1f} ({less:+.1f} to {more:+.1f})")
+    print(f"   runs of {block} days: " + "; ".join(said))
+
+month = yes.index.str[5:7]
+a16, a18 = alike[year == "2016"], alike[year == "2018"]
+gap = {m: 100 * (a16[a16.index.str[5:7] != m].mean() - a18[a18.index.str[5:7] != m].mean()) for m in sorted(set(month))}
+print("   lead over 2018 without one month of the year:", ", ".join(f"{m} {v:+.1f}" for m, v in gap.items()))
+for m in ("10",):
+    x, y = a16[a16.index.str[5:7] == m], a18[a18.index.str[5:7] == m]
+    print(f"   month {m}: {int(x.sum())} of {len(x)} days in 2016 and {int(y.sum())} of {len(y)} in 2018. All other months: {int(a16.sum() - x.sum())} of {len(a16) - len(x)} and {int(a18.sum() - y.sum())} of {len(a18) - len(y)}")
+for y, g in pair.groupby(pair.day_other.str[:4]):
+    print(f"   pairs with {y}: {len(g)}, 2016 {int(alike[g.day_2016].sum())}, {y} {int(yes[g.day_other].sum())}")
 
 print("\nThe other way round: days of other years with the settings of 2016")
 for name, g in (("the hydrophone of 2016", [x for x in lists["other"] if x < "2017-06-13"]), ("its successor", [x for x in lists["other"] if x > "2017-06-13"])):
@@ -133,6 +163,9 @@ minutes[row.index], on[row.index], rows[row.index] = row[f"minutes_with_a_clock_
 now = share(alike.where(~((rows > 0) & (on == rows)), 0)), share(alike.where(minutes == 0, 0))
 print(pd.concat([was[0].days, was[0].yes, now[0].yes, was[1].yes, now[1].yes], axis=1, keys=["days", "all_rows_a_clock", "same_2016_alike", "any_clock", "any_2016_alike"]).to_string())
 
+k = yes[year != "2016"].groupby(yes.index[year != "2016"].str[:7]).mean().mul(100)
+k = k.groupby(k.index.str[5:]).mean()
+print(f"\nSeason without 2016: January {k['01']:.0f}%, July {k['07']:.0f}%")
 m = pd.DataFrame({"published": yes, "alike": alike}).groupby(yes.index.str[:7]).mean().mul(100)
 m = m.groupby(m.index.str[5:]).mean()
 print(f"\nSeason, mean of the years: January {m.published['01']:.0f}% as published and {m.alike['01']:.0f}% with 2016 counted alike, July {m.published['07']:.0f}% and {m.alike['07']:.0f}%")
