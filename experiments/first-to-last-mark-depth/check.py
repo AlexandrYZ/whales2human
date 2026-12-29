@@ -12,7 +12,7 @@ import statistics
 import subprocess
 import sys
 
-GROUPS = ("241a 241b", "244a 245a", "255b 255c", "259a 259b")
+GROUPS = ("241a", "244a 245a", "255c", "259a 259b")
 TAG_GROUP = {"sw19_" + label: g for g, tags in enumerate(GROUPS) for label in tags.split()}
 
 

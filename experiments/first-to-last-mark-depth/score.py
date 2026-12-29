@@ -14,7 +14,7 @@ import subprocess
 PIN = "6f11254c38c61fefe76c474b21d72c472bc13606"
 TABLE = "experiments/dc-blackfish-audit/extract/s2648r_mtabs_c2b.csv.gz"
 DIGEST = "e4277e3ffa4b596f8182f6c03256f9ea474e1e279bdf199ca0366647d6e74c77"
-GROUPS = (("241a", "241b"), ("244a", "245a"), ("255b", "255c"), ("259a", "259b"))
+GROUPS = (("241a",), ("244a", "245a"), ("255c",), ("259a", "259b"))
 GROUP = {"sw19_" + tag: index for index, tags in enumerate(GROUPS) for tag in tags}
 SCALES = (100, 50, 5, 1, 100, 100)
 
