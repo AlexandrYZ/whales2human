@@ -81,6 +81,26 @@ without each training wearer left positive gains on both tasks
 that training adds two points over the untrained rule failed for
 both tasks (-1.56 and +1.00 points).
 
+**Timing limit, added after [the recount by @YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/4614#pullrequestreview-6544704349).**
+The 17 s controls allow a movement pattern at the pace of the clicks.
+They cannot establish a separate sensor deflection at each click.
+We reproduced the shorter shifts on the three dates with local fits
+on both tags (119, 090 and 091). Keep G, the pairs and both sensors
+fixed. Add the same offset to every late time before conversion to
+each tag clock, average the two signs, then weight lists within wearer
+and wearers equally. G picked the listing tag 61.59% at zero, 61.32%
+at 0.1 s, 60.46% at 0.25 s, 60.58% at 0.5 s and 54.49% at 2 s.
+
+Across all six test wearers, a two-point gain on tag choice remains
+possible. The descriptive 95% t intervals for G minus the untrained
+rule are -1.17 to +3.16 points on tag and -3.01 to -0.12 on rhythm.
+For each task take the six printed omission leads over energy.
+Recover each individual lead as six times their mean minus five
+times its omission lead. Use the mean plus or minus 2.57058 times
+the sample standard deviation divided by sqrt(6). These post hoc
+intervals ignore shared dates and competing sensors. They leave the
+planned decisions unchanged.
+
 **The hardest case still needed help.** On 078b no early block
 qualified for local calibration. G chose the listing tag on 97 of
 194 trials, exactly 50%, the same as the shifted mean. For the
