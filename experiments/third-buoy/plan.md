@@ -180,3 +180,31 @@ then `python -I experiments/third-buoy/run.py CACHE pairs` and repeat with
 `third`. Keep cache outside the tree. Independently reconstruct links,
 time comparisons and decisive waveform scores. Report disagreements,
 counterexamples and limitations, then stop.
+
+## 29 December 2026 · additional path check before scoring recordings
+
+After the synthetic test, located the complete 1 Hz [#2110 tracks](../s09-wideband-rows/README.md)
+for the main panel. All 11 × 4 × 240 positions are present. No tracks
+needed for the supplement. Add a diagnostic for the strongest ambiguity,
+wrong links across instruments. Keep both decisions and denominators.
+
+Interpolate the published x,y,z at each corresponding arrival separately
+(linear between integer slice seconds). In metres compute
+1468 × |time difference in seconds| minus Euclidean sensor separation.
+For a common emission under straight-line constant-speed propagation this
+cannot be positive with exact times and positions, by the triangle
+inequality. Report both nominal violations and those exceeding a 20 m
+allowance. That allowance is an illustrative screen to cover a few metres
+of positioning uncertainty and several milliseconds of picking differences,
+not a measured error bound. On each gap check W vs T at all four flanks.
+For linked D also check W vs D and T vs D. Where q hits, check W's middle
+vs the actual T peak. With a single D mark check all three middle pairs.
+Count cases with **any** failure per set and show the two comparisons again
+on cases within the allowance. A feasible delay alone cannot establish
+a common source. No coordinates in the output.
+
+Implementation note. Source blocks use HDF5 Fletcher32. The first reader
+treated a positive multiple of 65535 as zero. The Dec 19 Rec-C Tetra-B
+second at file offset 648 exposed the difference. Corrected the one's
+complement representation and verified the full slice against native
+HDF5 before scoring. No block was skipped.
