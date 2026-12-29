@@ -4,6 +4,7 @@
     python3 look.py list files.csv                            the recordings by name, size and MD5, from the archive's list
     python3 look.py read files.csv looked.csv [PROCESSES]     four pieces of 2.5 MB of each recording
     python3 look.py count looked.csv                          recordings with a whale, and in which hours
+    python3 look.py single single.csv                         a quarter of the recordings of the single recorders of the same waters, 800 m deep or more; then read and count_single
 """
 import csv, datetime, json, pathlib, re, sys, time, urllib.parse, urllib.request
 from collections import defaultdict
@@ -16,10 +17,15 @@ PLACES, PIECE = (1 / 8, 3 / 8, 5 / 8, 7 / 8), 2_500_000              # of the fi
 LOUD, LOW, ALONE, LEAST = 18., 6., .03, 4                           # dB over the noise; dB; s; clicks, and different seconds
 
 
+SINGLE = ("socal02-c socal05-e socal07-e socal14-e socal18-d socal18-h socal19-e socal24-a2 socal25-a2 socal26-a2 socal26-h socal27-a2 socal27-e socal29-a2 socal29-e socal29-h socal30-h "
+          "socal31-a2 socal31-e socal31-g2 socal31-h socal31-m socal31-n socal32-a2 socal32-e flip07-h").split()      # all deployments of the collection 800 m deep or more
+EVERY = 4
+
+
 def files(site):
-    o, page = [], ""
+    o, page = [], ""; site = site if "-" in site else "flip07-" + site; part = "flip" if site[:4] == "flip" else "socal"
     while True:
-        q = json.load(urllib.request.urlopen("https://storage.googleapis.com/storage/v1/b/noaa-passive-bioacoustic/o?" + urllib.parse.urlencode(dict(prefix=f"mbarc_flip/audio/mbarc_lmr_flip07-{site}/audio/", fields="items(name,size,md5Hash),nextPageToken", maxResults=1000, **({"pageToken": page} if page else {}))), timeout=90))
+        q = json.load(urllib.request.urlopen("https://storage.googleapis.com/storage/v1/b/noaa-passive-bioacoustic/o?" + urllib.parse.urlencode(dict(prefix=f"mbarc_{part}/audio/mbarc_lmr_{site}/audio/", fields="items(name,size,md5Hash),nextPageToken", maxResults=1000, **({"pageToken": page} if page else {}))), timeout=90))
         o += [dict(site=site, file=f["name"], bytes=f["size"], md5=f["md5Hash"]) for f in q.get("items", []) if f["name"].endswith(".flac")]; page = q.get("nextPageToken")
         if not page: return o
 
@@ -62,6 +68,14 @@ def read(table, out, processes=8):
     write(out, O)
 
 
+def count_single(table):
+    R = list(csv.DictReader(open(table))); all_ = [0, 0]
+    for s in SINGLE:
+        q = [r for r in R if r["site"] == s]; h = [r for r in q if r["whale"] not in ("", "0")]; days = {re.findall(r"_(\d{6})_\d{6}", r["file"])[-1] for r in h}; all_[0] += len(q); all_[1] += len(h)
+        print(f"{s:10s} {len(q):5d} recordings, {sum(r['why'] != '' for r in q):3d} could not be read, {len(h):3d} with a sperm whale by the rule, on {len(days):2d} days")
+    print("all", *all_)
+
+
 def count(table):
     R = list(csv.DictReader(open(table))); H = defaultdict(dict)
     for s in SITES: q = [r for r in R if r["site"] == s]; print(f"{s}: {len(q)} recordings, {sum(r['why'] != '' for r in q)} could not be read, {sum(r['whale'] not in ('', '0') for r in q)} with a sperm whale by the rule")
@@ -76,4 +90,5 @@ def count(table):
 if __name__ == "__main__":
     what, *a = sys.argv[1:]
     if what == "list": write(a[0], [r for s in SITES for r in files(s)])
-    else: dict(read=read, count=count)[what](*a)
+    elif what == "single": write(a[0], [r for s in SINGLE for r in sorted((x for x in files(s) if s != "socal29-e" or "29A2" not in x["file"]), key=lambda x: re.findall(r"_(\d{6}_\d{6})", x["file"])[-1])[::EVERY]])      # some files of 29-a2 stand in the folder of 29-e
+    else: dict(read=read, count=count, count_single=count_single)[what](*a)

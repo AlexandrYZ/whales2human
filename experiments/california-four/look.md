@@ -24,3 +24,11 @@ A piece has a sperm whale if it has 4 such clicks or more, in 4 different second
 ## Outcome, 29 December 2026
 
 All 4,408 recordings could be read. 64 have a sperm whale by the rule: 23, 16, 17 and 8 at the four recorders ([looked.csv](looked.csv), [looked.txt](looked.txt), where the last line was added to the program after the look, to count the overlaps with the fourth recorder, whose recordings start at other times). The last line of looked.txt gives the recording times with a whale at two recorders or more. They are fewer than the 20 asked for above, and seven of them are one evening, 10 November. So the four recorders alone are thin for a test.
+
+# The same look at the single recorders nearby
+
+Written on 29 December 2026 after the outcome above and before the sound of this second list was opened. @Tenischev chose to keep the four recorders and to add the single ones of the same waters: the four can check an echo, the single ones bring more whales.
+
+**What is read.** All deployments of the same collection ([S-MBARC-SOCAL](../../SOURCES.md#s-mbarc-socal-mbarc-southern-california)) and of FLIP07 at 800 m or deeper: 26 deployments at the sites A2, C, D, E, G2, H, M and N, 2005 to 2009. Of each, every fourth recording in the order of time, beginning with the first ([single.csv](single.csv)). Files of another recorder in the folder of `socal29-e` are left out. The pieces and the rule are those from above, nothing is changed.
+
+**What it is for.** It gives a list of recordings with a whale. From it the plan draws the recordings of the test. Recordings that others here have opened as a whole, and those of [known.csv](known.csv), will not be drawn.
