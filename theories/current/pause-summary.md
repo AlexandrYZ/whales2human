@@ -48,6 +48,7 @@ In 2014–2016 two of the three closer comparisons shrink the pause to 0.89, and
   - [T-4332](serial-credit.md) tried a different comparison on common marmoset timings with synthetic cues. A mistake spanning both cue and return created false delays in 4,000 of 4,000 trials against 167 with independent mistakes. Check whether errors persist across the two marks. Even perfect labels failed when the simulated caller could anticipate the next start.
 - **Does it exist outside the tags?** Not shown. The remote recordings of 2022–23 give 0.44 (0.23–0.83). But 18 of the 20 cases may come from one day, judging by the file numbers, and with 25 codas that may have been missed it is 0.61 (0.30–1.25) ([T-1056](remote-shortage.md)). Telling whales apart by pulse interval changes the number on known callers too ([T-1081](listener-rule.md)).
 - **Remote recordings.** A planted start fell inside an ongoing call in [34 of 98 control slots vs 3 of 98 after a marked ending](remote-phase.md). The blind search failed calibration. Even granting perfect grouping, the measured loss pattern made the forecast worse on other recording blocks.
+  Keeping [both copies outside ongoing calls](remote-matched.md) leaves 61–64 pairs. The published counts allow the calibration to help or hurt on the largest block.
   - *Added 2026-12-22 by @AndreyBobrov in [#1672](https://github.com/DenisSergeevitch/whales2human/pull/1672):* off Hawaii, with callers told apart by direction, it was [not seen](../failed/hawaii-pause.md): 0.97 (0.74–1.27). 0.68 is excluded there, 0.78 is not.
 - **Does it count from the last click of the other coda, or from the first?** Cannot tell. In an older table of these recordings both fit equally well ([T-138](reply-gap-anchor.md)). With the disputed sixth click removed, a [fixed wait](gap-deadline.md) long enough to keep the contributing calls intact misses 45 of 47 early starts exclusive to the end clock.
 - **Do the two sets of tags agree?** In 2014–2016 the pause follows codas near the wearer's own pulse interval, in 2018 rather the others. That depends on how the intervals were measured ([T-1232](wrong-labels.md), [T-1059](../failed/audio-caller-check.md)), and the difference itself is not shown.
@@ -73,7 +74,7 @@ In 2014–2016 two of the three closer comparisons shrink the pause to 0.89, and
 
 | Page | Asked | Answer |
 | --- | --- | --- |
-| [T-124](reply-gap.md) | Do whales avoid quick replies? | Yes, 0.49 of chance, and travel time does not explain it |
+| [T-124](reply-gap.md) | Do whales avoid quick replies? | Unresolved. Wearers made 0.49 times as many quick starts as in the shuffles. Travel time cannot explain this, but [its own pause](own-cycle.md) explains most of the shortage in a separate comparison |
 | [T-465](own-cycle.md) | Is it just the wearer's own rhythm? | Mostly |
 | [T-1935](one-whale-ranges.md) | Was the range of T-465 wide enough? | No. It now includes 1 |
 | [T-516](may-own-cycle.md) | Does the rest exist in 2018? | Yes, 0.68, small sample |
