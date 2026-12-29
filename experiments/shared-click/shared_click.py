@@ -2,6 +2,7 @@
 
   python3 shared_click.py make INPUTS OUT [seed]       OUT/whole, three repairs (first, second, drop) and two controls (clicks, rows)
   python3 shared_click.py find OUT WORK all [part] [min]   run published commands on whole and, if they print what is published, on the others
+  python3 shared_click.py draws SEEDS WORK part        one program on more draws of the controls, SEEDS/n made by `make INPUTS SEEDS/n n controls`
   python3 shared_click.py table WORK                   sort the runs into WORK/results.csv, one row for each program in scope
 
 Start it in the root of a checkout. INPUTS is the folder that ../tag-off/late_codas.py (#4389) describes: S19A is needed, the other files are
@@ -36,6 +37,7 @@ lc.LIMIT = float(os.environ.get("SHARED_LIMIT", 120))              # s for one r
 SEED = 2524
 REPAIRS, CONTROLS = ("first", "second", "drop"), ("clicks", "rows")
 S19A, S01, DOM = lc.S19A, lc.S01, "S01/DominicaCodas.csv"
+NAMES = lc.NAMES | {S19A: (*lc.NAMES[S19A], "S19A/retagged.csv", "S19A/retag.csv", "S19A/S19A.csv", "S14/dswp-2014-2016-retagged-maor-2025.csv")}
 
 
 # ---- the tables
@@ -117,20 +119,24 @@ def write(lines, rows, new, gone):
     return "".join(out).encode("utf-8", "surrogateescape")
 
 
-def sides(found):
-    """{row: clicks to take out} if the click stays with the coda that starts first, the same if it stays with the second, all rows touched"""
-    first, second = defaultdict(set), defaultdict(set)
+def repairs(head, rows, found):
+    """{version: (clicks to take out of each row, rows to drop)} for a table with a clock"""
+    at = {k: n for n, k in enumerate(head)}
+    wears = lambda n: rows[n][at["Focal"]] == "1.0" if "Focal" in at else rows[n][at["Whale"]] == "1"
+    first, second, wearer = defaultdict(set), defaultdict(set), defaultdict(set)
     for m, j, n, k, _ in found:
-        first[n].add(k)
+        first[n].add(k)                                            # the click stays with the coda that starts first
         second[m].add(j)
-    return first, second, {x for f in found for x in (f[0], f[2])}
+        (wearer[m].add(j) if wears(n) and not wears(m) else wearer[n].add(k))                       # chosen after the plan
+    return dict(first=(first, set()), second=(second, set()), drop=({}, {x for f in found for x in (f[0], f[2])}), wearer=(wearer, set()))
 
 
 def changes(head, rows, seed=SEED):
     """{version: (clicks to take out of each row, rows to drop)}"""
     found, pairs = shared(head, rows)
     at = {k: n for n, k in enumerate(head)}
-    first, second, touched = sides(found)
+    out = repairs(head, rows, found)
+    first, second, touched = out["first"][0], out["second"][0], out["drop"][1]
     rng = random.Random(seed)
     over = sorted({x for p in pairs for x in p} - touched)
     clicks, taken = defaultdict(set), set()
@@ -150,7 +156,7 @@ def changes(head, rows, seed=SEED):
         rest = [x for x in range(len(rows)) if rows[x][at["Tag"]] == tag and x not in touched and x not in set(near)]
         rng.shuffle(near), rng.shuffle(rest)
         lost |= set((near + rest)[:number])
-    return dict(whole=({}, set()), first=(first, set()), second=(second, set()), drop=({}, touched), clicks=(clicks, set()), rows=({}, lost)), found, pairs
+    return dict(whole=({}, set()), **out, clicks=(clicks, set()), rows=({}, lost)), found, pairs
 
 
 def twins(head, rows, other, others):
@@ -173,7 +179,7 @@ def twins(head, rows, other, others):
 
 
 def make(inputs, out, seed=SEED, kinds=""):
-    """With kinds="controls" only the two controls, for more draws of them"""
+    """With kinds="controls" only the two controls, for more draws of them. With "wearer" a fourth repair, chosen after the plan"""
     inputs, out = Path(inputs).resolve(), Path(out).resolve()
     found = {f.name: f for f in sorted(inputs.rglob("*")) if f.is_file()}
     if out.exists() and any(out.iterdir()):
@@ -185,9 +191,9 @@ def make(inputs, out, seed=SEED, kinds=""):
           len({x for f in clicks for x in (f[0], f[2])}), "of", len(rows), "rows")
     others = {name: read(raw[name]) for name in raw if name != S19A}
     same = {name: twins(head, rows, t[0], t[1]) for name, t in others.items()}
-    own = {name: dict(zip(("first", "second", "drop"), sides(shared(t[0], t[1])[0]))) for name, t in others.items() if "TsTo" in t[0]}
+    own = {name: repairs(t[0], t[1], shared(t[0], t[1])[0]) for name, t in others.items() if "TsTo" in t[0]}
     for kind, (gone, lost) in versions.items():
-        if kinds == "controls" and kind not in CONTROLS:
+        if kind not in dict(controls=CONTROLS, wearer=["wearer"]).get(kinds, ("whole", *REPAIRS, *CONTROLS)):
             continue
         sums = {}
         for name in raw:
@@ -202,17 +208,20 @@ def make(inputs, out, seed=SEED, kinds=""):
                 h, r2, l2 = others[name]
                 here = {same[name][n]: g for n, g in gone.items() if n in same[name]}
                 away = {same[name][n] for n in lost if n in same[name]}
-                if name in own and kind in REPAIRS:                # S01 has a clock, so its own pairs count
-                    here, away = ({}, own[name][kind]) if kind == "drop" else (own[name][kind], set())
+                if name in own and kind in own[name]:              # S01 has a clock, so its own pairs count
+                    here, away = own[name][kind]
                 now = [without(h, r, here[n]) if n in here else r for n, r in enumerate(r2)]
                 new = write(l2, r2, now, away)
                 print(kind, name, len(here), "rows changed,", len(away), "rows dropped")
-            for to in (name, *lc.NAMES[name]):
+            for to in (name, *NAMES[name]):                     # one file under all the names that programs use
                 (out / kind / to).parent.mkdir(parents=True, exist_ok=True)
-                (out / kind / to).write_bytes(new)
+                if to == name:
+                    (out / kind / to).write_bytes(new)
+                elif not (out / kind / to).exists():
+                    os.link(out / kind / name, out / kind / to)
             for h in ("sha256", "sha1", "md5"):
                 sums[hashlib.new(h, new).hexdigest()] = hashlib.new(h, raw[name]).hexdigest()
-        taken = {Path(x).name for name in raw for x in (name, *lc.NAMES[name])}
+        taken = {Path(x).name for name in raw for x in (name, *NAMES[name])}
         for f in found.values():
             if f.name not in taken:
                 for to in (out / kind / f.relative_to(inputs), out / kind / f.name, *([out / kind / "S06" / f.name] if "prh" in f.name else [])):
@@ -230,13 +239,16 @@ CLICKS = re.compile(r"ICI|Duration")
 VOICES = re.compile(r"overlap|(?:other|another|second|different|two|both)[ _-](?:voice|whale|caller)|\brepl(?:y|ies)\b|\banswer|\bturns?\b|chorus|duet|\bpartner|"
                     r"interrupt|simultaneous|\bjoin(?:s|ed|ing)?[ _-](?:in|coda|call|the)", re.I)
 GUARDS = re.compile(r"shared?[ _-](?:a[ _-])?(?:click|mark)|same[ _-](?:click|mark)\b|coda-shared-click|marks?[ _-]in[ _-]both", re.I)
-LISTS = re.compile(r"coda[_-]pairs|source[_-]row|row[_-]?(?:number|index|id)|enumerate\(\s*(?:csv|rows)", re.I)   # may name rows by number
+LISTS = re.compile(r"coda[_-]pairs")                              # joins the table with a list of line numbers, so `drop` and `rows` mislead it
+
+
+OURS = "experiments/tag-off/", "experiments/shared-click/", "tools/shared_clicks.py", "tools/test_shared_clicks.py"
 
 
 def scope():
-    """{program: (its own text or an import speaks of shared clicks, may name rows by number)} for all that read S19A and its clicks and speak
+    """{program: (its own text or an import speaks of shared clicks, joins by line numbers)} for all that read S19A and its clicks and speak
     of more than one voice in their own text"""
-    text = {f: Path(f).read_text(errors="replace") for f in audit.tracked("*.py") if not f.startswith(("experiments/tag-off/", "experiments/shared-click/"))}
+    text = {f: Path(f).read_text(errors="replace") for f in audit.tracked("*.py") if not f.startswith(OURS)}
     named, uses = defaultdict(list), defaultdict(set)
     for f in text:
         named[Path(f).stem].append(f)
@@ -309,9 +321,11 @@ def find(out, work, which="all", part="", minutes="60"):
     before = {r["program"]: r["answer"] for r in csv.DictReader(open(HERE.parent / "tag-off/late-codas.csv"))}
 
     def rank(job):
-        """Those that ran on the published table already, the fastest first, then those that ran in T-4389, the untried, the slow, those without input"""
+        """Those that ran on the published table in under 30 s, the fastest first, then the new ones, first those that ran in T-4389 and last those without
+        input there, then the slow ones"""
         x = before.get(job[0], "")[:3]
-        return json.loads(at(job).read_text())["sec"]["whole"] if at(job).exists() else 1e9, {"": 1, "too": 2, "inp": 3}.get(x, 0), next((n for n, d in enumerate(lc.PLACES) if result[job[0]].startswith(d)), 3)
+        sec = json.loads(at(job).read_text())["sec"]["whole"] if at(job).exists() else 30
+        return sec, {"": 1, "too": 2, "inp": 3}.get(x, 0), next((n for n, d in enumerate(lc.PLACES) if result[job[0]].startswith(d)), 3)
 
     def done(job):
         if not at(job).exists():
@@ -343,7 +357,8 @@ def find(out, work, which="all", part="", minutes="60"):
                 except (OSError, RuntimeError) as e:
                     runs[name] = dict(code="stdin", out="", err=repr(e), files={}, args="")
             sec[name] = round(time.time() - start, 1)
-        at((program,)).write_text(json.dumps(old))
+        (w / "done.json").write_text(json.dumps(old))
+        os.replace(w / "done.json", at((program,)))                # whole or not at all, so that `table` can run beside this
 
     def worker(i):
         w = Path(tempfile.mkdtemp(prefix=f"w{i}-", dir=work))      # never a folder that was there before
@@ -366,6 +381,31 @@ def find(out, work, which="all", part="", minutes="60"):
         t.join()
     print(jobs.qsize(), "left")
 
+
+
+def draws(seeds, work, part):
+    """One program on the versions in SEEDS/1, SEEDS/2 ..., such as more draws of the controls. Keeps the runs in WORK/draws"""
+    seeds, work = Path(seeds).resolve(), Path(work).resolve()
+    (work / "draws").mkdir(exist_ok=True)
+    w = Path(tempfile.mkdtemp(prefix="d-", dir=work))
+    (w / "box/home").mkdir(parents=True)
+    for program, page, line, steps, k in (job for job in commands(work, {}) if part in job[0]):
+        f = work / "draws" / f"{hashlib.sha1(program.encode()).hexdigest()[:12]}.json"
+        runs = json.loads(f.read_text())["runs"] if f.exists() else {}
+        for n in sorted((int(x.name) for x in seeds.iterdir() if x.name.isdigit())):
+            for kind in sorted(x.name for x in (seeds / str(n)).iterdir()):
+                if f"{kind}{n}" in runs:
+                    continue
+                root, to, printed, names = seeds / str(n) / kind, w / "box/OUT", "", {}
+                for x in sorted(root.rglob("*")):
+                    names.setdefault(x.name, x)
+                shutil.rmtree(to, ignore_errors=True)
+                to.mkdir()
+                for s in chain(steps, k, names):
+                    run, printed = lc.once(s, root, names, to, w, printed)
+                runs[f"{kind}{n}"] = run
+        f.write_text(json.dumps(dict(program=program, runs=runs)))
+        print(program, len(runs), "runs")
 
 
 # ---- the main number
@@ -413,8 +453,8 @@ def flat(text):
 
 
 def output(run):
-    """{file: lines}, the printed text first"""
-    return {"": flat(run["out"]), **{k: flat(v) for k, v in sorted(run["files"].items()) if not k.endswith((".py", ".svg", ".html"))}}
+    """{file: lines}, the printed text first. `table` keeps them in the run, since it needs them often"""
+    return run.get("lines") or {"": flat(run["out"]), **{k: flat(v) for k, v in sorted(run["files"].items()) if not k.endswith((".py", ".svg", ".html"))}}
 
 
 VALUE = re.compile(r"(?<![\w.])[-+\u2212]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
@@ -423,55 +463,55 @@ shape = lambda x: re.sub(r"\s+", " ", VALUE.sub("#", x))
 
 
 def main_number(page, run):
-    """(number on the page, file, line, number of the line among those of its shape, place in the line, value) or None"""
+    """(number on the page, file, line, number of the line among those of its shape, place in the line, value, where on the page) or None"""
     text = re.sub(r"(?ms)^\s*(```|~~~).*?^\s*\1", "", Path(page).read_text(errors="replace"))
     text = re.sub(r"^# [^\n]*", lambda m: re.sub(r"^# \S+ [\u00b7.:]", "", m[0]), text)
     top = re.split(r"(?m)^##+ ", text)[0]
     parts = [" ; ".join(re.findall(r"\*\*(.+?)\*\*", top, re.S)), top, text]
     lines = {f: x for f, x in output(run).items() if len(x) < 20000}
-    every = [(abs(value(m[0])), "." in m[0], f, n, k) for f, x in lines.items() for n, y in enumerate(x) if not re.search(r"[0-9a-f]{40}", y)
-             for k, m in enumerate(VALUE.finditer(y))]
+    every = [(abs(value(m[0])), "." in m[0], f, n, k) for f, x in lines.items() for n, y in enumerate(x) if y and not re.search(r"[0-9a-f]{40}", y)
+             for k, m in enumerate(VALUE.finditer(y)) if not (y[0] == "." and m.start() < y.find(" = "))]        # no numbers of a JSON path
     together = defaultdict(set)                                    # {(file, line): sizes of its numbers}
     for size, _, f, n, _ in every:
         together[f, n].add(size)
     clean = [NOISE.sub(" ", x) for x in parts]
 
-    def take(x, hit):
+    def take(x, hit, part):
         _, _, f, n, k = hit
         line = lines[f][n]
-        return x, f, line, sum(shape(y) == shape(line) for y in lines[f][:n]), k, value(VALUE.findall(line)[k])
+        return x, f, line, sum(shape(y) == shape(line) for y in lines[f][:n]), k, value(VALUE.findall(line)[k]), ("opening", "opening", "body")[part]
     for digits_wanted in (3, 2):
-        for part in clean:
-            for x, size, places, digits, percent in tokens(part):
+        for part, text in enumerate(clean):
+            for x, size, places, digits, percent in tokens(text):
                 if not places or min(digits, 3) != digits_wanted or size in LIMITS:
                     continue
                 near = .5 * 10 ** -places + 1e-9
                 hits = [e for e in every if e[1] and (abs(e[0] - size) <= near or percent and abs(e[0] * 100 - size) <= near)]
                 if hits and (digits_wanted == 3 or len(hits) <= 6):
-                    return take(x, hits[0])
-    for part in clean:
-        for m in re.finditer(r"([\d,]+)(?: of (?:the |her |all )?| ?/ ?)([\d,]+)\b", part):
+                    return take(x, hits[0], part)
+    for part, text in enumerate(clean):
+        for m in re.finditer(r"([\d,]+)(?: of (?:the |her |all )?| ?/ ?)([\d,]+)\b", text):
             i, j = (float(y.replace(",", "") or 0) for y in m.groups())
             if j >= 5 and (hits := [e for e in every if e[0] == i and j in together[e[2], e[3]]]):
-                return take(m[0], hits[0])
-    for part in clean:
-        for x, size, places, digits, percent in tokens(part):
+                return take(m[0], hits[0], part)
+    for part, text in enumerate(clean):
+        for x, size, places, digits, percent in tokens(text):
             if not places and digits > 2 and (hits := [e for e in every if e[0] == size]):
-                return take(x, hits[0])
+                return take(x, hits[0], part)
     return None
 
 
 def same_place(run, main, whole):
     """The number at the place of the main number in another run, or None if its line is not there"""
-    _, f, line, nth, k, _ = main
+    f, line, nth, k = main[1:5]
     a, b = ([y for y in output(r).get(f, []) if shape(y) == shape(line)] for r in (whole, run))
     if len(a) != len(b):
         words = shape(line).split("#")[0].strip()
         if len(words) < 4:
             return None
-        a, b = ([y for y in output(r).get(f, []) if shape(y).startswith(words)] for r in (whole, run))
+        a, b = ([y for y in output(r).get(f, []) if shape(y).strip().startswith(words)] for r in (whole, run))
         nth = a.index(line) if line in a else nth
-        if len(a) != len(b):
+        if len(a) != len(b) or nth >= len(b):
             return None
     found = VALUE.findall(b[nth])
     return value(found[k]) if k < len(found) else None
@@ -502,7 +542,7 @@ def agreement(program, run):
 # ---- sorting them
 
 def pages(work, programs):
-    """{program: its page}: the result page that links it, else one that links its folder, else the README of its folder, else the page of its command"""
+    """{program: its page}: the result page that links it, else one that links its folder, else a page of its name, the README of its folder or the page of its command"""
     f = work / "pages.json"
     if not f.exists():
         exact, folder = defaultdict(list), defaultdict(list)
@@ -512,9 +552,15 @@ def pages(work, programs):
                     exact[x].append(page)
                     folder[str(Path(x).parent) if "." in Path(x).name else x].append(page)
         folder.pop("experiments", None)
+        named = {Path(x).stem: x for d in reversed(lc.PLACES[:3]) for x in audit.tracked(f"{d}/*.md")}
         out = {}
         for p, where in programs.items():
             own = str(Path(p).parent / "README.md")
+            stem = Path(p).stem.replace("_", "-")                  # wait_count_check.py belongs to wait-count.md, if no page links it
+            stem = stem if stem in named else re.sub(r"-(?:checks?|recount|posthoc\d?|after|review\d?|audit|second|revise)$", "", stem)
+            if where == "experiments/README.md" and str(Path(p).parent) == "experiments" and not exact[p] and stem in named and stem != "README":
+                out[p] = named[stem]
+                continue
             out[p] = (exact[p] or folder[str(Path(p).parent)] or [own if Path(own).exists() and own != "experiments/README.md" else where if where != "experiments/README.md" else ""])[0]
         f.write_text(json.dumps(out))
     return json.loads(f.read_text())
@@ -562,17 +608,42 @@ def crossed(a, b, c):
     return n
 
 
+def said(page):
+    """The first word of verdict above the first heading of a page, else its folder"""
+    text = re.split(r"(?m)^##+ ", Path(page).read_text(errors="replace"))[0] if page else ""
+    m = re.search(r"\b(not supported|unsupported|supported|inconclusive|undecided|unresolved|refuted|retired|withdrawn|failed|fails|did not (?:hold|help|improve|pass)|held|exploratory|"
+                  r"no verdict|descriptive|evidence gap|no (?:support|evidence|gain|improvement|sign))\b", re.sub(r"^#[^\n]*", "", text), re.I)
+    return m[0].lower() if m else {"discoveries": "discovery", "theories/current": "current theory", "theories/failed": "failed theory"}.get(str(Path(page).parent), "")
+
+
+def pr(page):
+    """The first pull request that a page links"""
+    m = re.search(r"/pull/(\d+)", Path(page).read_text(errors="replace")) if page else None
+    return m[1] if m else ""
+
+
+def far(old, new):
+    """Does the main number change its sign, cross a limit, move by more than a tenth or lose its line?"""
+    if new is None:
+        return True
+    return old * new < 0 or abs(new - old) > .1 * abs(old) + 1e-12 or any((old - t) * (new - t) < 0 for t in (.01, .025, .05, .1))
+
+
 def table(work):
     work = Path(work).resolve()
+    seen = {r["program"]: r for r in csv.DictReader(open(HERE / "read.csv"))} if (HERE / "read.csv").exists() else {}
     wanted, runs = json.loads((work / "scope.json").read_text()), {}
     where = {job[0]: job[1] for job in commands(work, wanted)}
     page = pages(work, where)
     for f in (work / "runs").glob("*.json"):
-        j = json.loads(f.read_text())
+        try:
+            j = json.loads(f.read_text())
+        except ValueError:
+            continue
         runs[j["program"]] = j
     go, rows, more = 0, [], REPAIRS + CONTROLS
     for p in sorted(wanted):
-        row = dict(program=p, page=page.get(p, ""), speaks_of_shared_clicks=int(wanted[p][0]), row_numbers=int(wanted[p][1]))
+        row = dict(program=p, page=page.get(p, ""), pr=pr(page.get(p, "")), speaks_of_shared_clicks=int(wanted[p][0]), row_numbers=int(wanted[p][1]))
         rows.append(row)
         if p not in where:
             row.update(compared="no", reason="no published command")
@@ -580,9 +651,11 @@ def table(work):
             row.update(compared="no", reason="not reached")
         else:
             r = runs[p]["runs"]
+            for x in r.values():
+                x["lines"] = output(x)
             reason, main = first_stage(p, page[p], r["whole"])
             if main:
-                row.update(main_number=main[0], line=re.sub(r"\s+", " ", main[2]).strip()[:140], whole=f"{main[5]:.6g}")
+                row.update(main_number=main[0], found_in=main[6], line=re.sub(r"\s+", " ", main[2]).strip()[:140], whole=f"{main[5]:.6g}")
             if reason:
                 row.update(compared="no", reason=reason)
                 continue
@@ -590,7 +663,9 @@ def table(work):
             if "rows" not in r:
                 row.update(compared="no", reason="not reached on the changed tables")
                 continue
-            again, stops, moves, talk, cross = r.get("again", r["whole"]), [], [], [], []
+            again, stops, moves, talk, cross, look = r.get("again", r["whole"]), [], [], [], [], []
+            if again["code"] != r["whole"]["code"]:                # the second run was cut off
+                again = r["whole"]
             for k in more:
                 if r[k]["code"] != r["whole"]["code"]:
                     stops.append(k)
@@ -604,14 +679,22 @@ def table(work):
                         cross.append(f"{k}:{n}")
                 new = same_place(r[k], main, r["whole"])
                 row[k] = "?" if new is None else f"{new:.6g}"
+                if k in REPAIRS and (k in talk or k in moves and far(main[5], new)):
+                    look.append(k)
             done = [k for k in REPAIRS if k not in stops]
             row.update(compared="yes" if len(done) == 3 else "in part" if done else "no", reason="" if done else "stops on every repaired table: " + last(r["first"])[:80],
-                       moves=" ".join(moves) or "no", stops=" ".join(stops), verdict_words=" ".join(talk) or "same", crossings=" ".join(cross))
-    names = ("program page speaks_of_shared_clicks row_numbers compared reason main_number line whole first second drop clicks rows moves stops verdict_words crossings").split()
+                       moves=" ".join(moves) or "no", stops=" ".join(stops), verdict_words=" ".join(talk) or "same", crossings=" ".join(cross), verdict_before=said(page[p]))
+            row["read"] = "by eye" if p in seen else "to read" if look or any(x.split(":")[0] in REPAIRS for x in cross) else ""
+            row["verdict_after"] = seen[p]["verdict_after"] if p in seen else "" if row["read"] or not done else "same"
+            row["note"] = seen[p]["note"] if p in seen else ""
+            row["tests"] = "side" if p in seen and seen[p]["tests"] == "side" else "main" if main[6] == "opening" or p in seen and seen[p]["tests"] == "main" else "side"
+    names = ("program page pr speaks_of_shared_clicks row_numbers compared reason main_number found_in line whole first second drop clicks rows moves stops verdict_words crossings verdict_before verdict_after tests read note").split()
     with open(work / "results.csv", "w", newline="") as f:
         w = csv.DictWriter(f, names, lineterminator="\n")
         w.writeheader(), w.writerows(rows)
     print(len(rows), "programs in scope,", len(where), "with a command,", len(runs), "tried,", go, "print what is published")
+    print("compared:", len(ran := [x for x in rows if x["compared"] in ("yes", "in part")]), "programs of", len({x["page"] for x in ran}), "pages,",
+          sum(x["moves"] != "no" for x in ran), "move,", sum(x.get("read") == "to read" for x in ran), "still to read")
     print(dict(Counter(x["compared"] for x in rows)), dict(Counter(re.sub(r"[:(,].*", "", x.get("reason", "")) for x in rows if x.get("reason"))))
 
 
@@ -621,6 +704,8 @@ if __name__ == "__main__":
         make(*rest)
     elif what == "find" and len(rest) in (2, 3, 4, 5):
         find(*rest)
+    elif what == "draws" and len(rest) == 3:
+        draws(*rest)
     elif what == "table" and len(rest) == 1:
         table(*rest)
     else:

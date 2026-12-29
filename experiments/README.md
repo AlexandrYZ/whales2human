@@ -6898,6 +6898,8 @@ python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 
 [T-4389 · Codas that one tag logged after it came off](tag-off/late-codas.md)
 
+[Which results depend on whose click it is, when one click stands in the rows of two whales?](shared-click/README.md) · [Plan](shared-click/plan.md) · [Every program](shared-click/results.csv)
+
 [T-1894 · An even step from click to click](scan-step/README.md)
 
 [T-1773 · Programs of the figures](sleeping-heart/paper/README.md)

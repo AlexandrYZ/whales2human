@@ -63,3 +63,12 @@ We read by eye the page and the outputs of every program whose words of verdict 
 ## What will be reported
 
 One row for each program in scope in `results.csv`, also for those not run. The number of results that stand, those that depend on the repair, by name, and those that we could not compare. **If nothing changes, that is the result,** and the page says so. No page of another author is called wrong: a changed verdict says that the conclusion hangs on a choice that the table leaves open.
+
+## Notes after the runs
+
+- **Pages by name (14:10).** 181 programs in `experiments/` had no page, because their pages link only the README. They now get the page of the same name, so `wait_count_check.py` belongs to `wait-count.md`. This came after 165 programs had been compared and read.
+- **A fourth repair, `wearer`.** The wearer of the tag keeps the click, and without a wearer the coda that starts first. We chose it after [whose_click.py](whose_click.py) and ran it only for the results that depend on the choice and for T-451.
+- **Row numbers.** 153 programs in scope join the table with a list of line numbers ([coda-pairs](../../tools/coda-pairs.md)). Without the rows those lines are wrong, so `drop` and `rows` mislead them. `results.csv` marks them in `row_numbers`.
+- **Ten slow programs.** `click_avoid.py` was compared. `shared_overlap.py` stops on repaired tables, because it finds no shared clicks there. `answer-or-together/score.py` did not end in 600 s. `near-start-bound/run.py` lacks the sound of S04. `wearer_join.py` was stopped, because T-2538 had answered the same question for it, and `prolong.py` and the rest for want of time. Programs that start several processes got one or two.
+- **Side checks.** A command can print a count and not the result of its page. The column `tests` says `main` if we saw the main result in the output, or, unread, if the number stands above the first heading of the page.
+- **Twenty more draws** of the controls were made for each result that depends on the choice.
