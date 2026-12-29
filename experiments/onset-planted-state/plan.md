@@ -175,3 +175,8 @@ Rules settled while coding are added here with a date, before the first run with
 8. **Mean scores** are printed for A, C, D, E and E2, as T-4582 did. A band has no score of its own.
 9. **The tool.** `false_alarm` of `tools/onset_bench.py` takes `share`, the chance of a response. Nothing else in that file changed, and without `share` every number is as before.
 10. **`--quick`** runs 200 studies without a response and 500 with one. The two checks on kept outputs need the full run and are left out there.
+
+**Corrected after the run, 29 December 2026.** Note 1 says that 8 studies without a response give 2 with one. The program gives 4, the larger of a quarter and four, and 10 for 40. A review of the page found it. The note stays as it was written.
+
+**Found after the run, 29 December 2026.** The plan does not say which of two bouts comes first when a world places both on the same second. The program takes the one that ends first, which is the order of `beginnings` in the tool. The second program keeps the order of their old `begin`. Only C reads it, through the gap. With the seeds of the plan it changes one count of 384: C with the silence at 5% in Q+, 1,939 studies here and 1,938 under the other reading, and with it "a drop is seen", 1,850 and 1,849. The [page](../../tools/onset-planted.md#the-second-count) keeps the counts of the program and names both.
+

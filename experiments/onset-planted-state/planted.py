@@ -9,6 +9,7 @@ Standard library only. The worlds, the responses and the comparisons are in tool
 the two programs of T-4582, the rules in plan.md beside this file. Reads the tables of T-2038 in experiments/slow-listeners,
 unchanged, and the kept outputs of T-4217 and T-4582 to check itself against. Nothing is written but the output."""
 import argparse
+import importlib.util
 import math
 import os
 import random
@@ -21,7 +22,11 @@ sys.path.insert(0, str(HERE.parents[1] / "tools"))
 sys.path.insert(0, str(HERE.parent / "onset-shared-state"))
 import onset_bench as ob
 import state
-import extra
+
+# extra.py of T-4582, loaded by its path: the file beside this one has the same name
+_spec = importlib.util.spec_from_file_location("shared_state_extra", HERE.parent / "onset-shared-state" / "extra.py")
+extra = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(extra)
 
 RESPONSES = (("silence at 10%", "silence", 0.10), ("silence at 5%", "silence", 0.05), ("exchange at 30%", "exchange", 0.30))
 JUDGED = state.JUDGED                 # A, B+, C, D+, E, E2, FA+, FE+, FE2+, G+, rule B, rule C
