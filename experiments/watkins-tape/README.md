@@ -38,11 +38,34 @@ The plan was locked by checksum on our own computer before the count and became 
 ## Repeat it
 
 ```sh
-curl -LO https://raw.githubusercontent.com/earthspecies/beans/main/data/file_hashes
+curl -LO https://raw.githubusercontent.com/earthspecies/beans/340128e0be9a85529752076536df822b5e76e689/data/file_hashes
 python3 -I experiments/watkins-tape/tape.py file_hashes
 ```
 
-The list has SHA-256 `ce59076ac6f5eaf9…`. Expect [output.txt](output.txt).
+The link is fixed to revision `340128e0be9a85529752076536df822b5e76e689`, the only one that ever changed this file. The list has 199,638 lines and SHA-256 `ce59076ac6f5eaf902c154262384607971c9c0a9926924f1efd9784c6aca7a01`. The program stops on any other list. Expect [output.txt](output.txt).
+
+**See each of the 339 answers.** `python3 -I experiments/watkins-tape/tape.py file_hashes list` prints every test clip with its tape and the answer of the lookup, on your own screen. We do not publish that list, because the archive does not allow reposting its metadata. Of the 317 right answers, 316 clips have their tape in training and one is named by the commonest species.
+
+## How the list marks the official parts
+
+The benchmark's own [script](https://github.com/earthspecies/beans/blob/340128e0be9a85529752076536df822b5e76e689/scripts/watkins.py) deals the clips of each species 60/20/20 and writes one table for each part. The list names a table, then the clips of that table. The Watkins block starts at line 130,877:
+
+| Line | Table (`data/watkins/annotations.….csv`) | Clips after it |
+| ---: | --- | ---: |
+| 130,877 | `train` | 1,017 |
+| 131,895 | `valid` | 339 |
+| 132,235 | `test` | 339 |
+| 132,575 | `train-low`, a fifth of `train` | 203 |
+| 132,779 | `valid` again | 339 |
+| 133,119 | `test` again | 339 |
+
+We count with the first three. The program checks this reading:
+
+- No clip comes before the first table, and none is in two of the three parts.
+- The second `valid` and `test` hold the same clips as the first, and `train-low` lies inside `train`.
+- Every species is dealt 60, 20 and 20% to within one clip, as the script does.
+
+*Added 28 December 2026 after review: the fixed link, the full checksum, this section and the `list` option. The earlier version used a moving link and a shortened checksum. All counts are unchanged.*
 
 ## Credit
 
