@@ -94,6 +94,7 @@ for name, panel in observed["panels"].items():
     close(maes, panel["mae_ms"])
     assert wtl == panel["weekly_wtl"]
 
+robust = True
 for index, kind in ((1, "week"), (2, "deployment")):
     replay = observed["deletions"][kind]
     assert set(replay) == {x[index] for x in records}
@@ -101,10 +102,20 @@ for index, kind in ((1, "week"), (2, "deployment")):
         subset = tally([x for x in records if x[index] != removed])
         if len(subset) < 8 or any(sum(k[0] == o for k in subset) < 2 for o in EXCLUDED):
             assert actual is None
+            robust = False
             continue
         (early, zero, fixed), _ = reduce_panel(subset.values())
         close([zero - early, fixed - early], actual)
+        robust &= min(zero - early, fixed - early) > Fraction(4, 1000)
 
 combined, _ = reduce_panel(weeks.values())
+early, zero, fixed = combined
+if len(weeks) < 8 or any(sum(k[0] == o for k in weeks) < 2 for o in EXCLUDED):
+    verdict = "INSUFFICIENT_SUPPORT"
+elif min(zero - early, fixed - early) <= Fraction(4, 1000):
+    verdict = "NO_DEMONSTRATED_IMPROVEMENT"
+else:
+    verdict = "SUPPORTED" if robust else "ROBUSTNESS_INCONCLUSIVE"
+assert observed["verdict"] == verdict
 print(f"Independent integer check passed: {len(records)} tracks in {len(weeks)} weeks")
-print("MAE (ms) early / zero / fixed: " + " / ".join(f"{x:.6f}" for x in combined))
+print("MAE (ms) early / zero / fixed: " + " / ".join(f"{float(x):.6f}" for x in combined))
