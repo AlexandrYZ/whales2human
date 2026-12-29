@@ -121,3 +121,17 @@ A [post hoc season- and duration-matched rotation](../../experiments/recheck-slo
 ## Can we name both directions before the comparison?
 
 [Pair audit](../../experiments/clang-pair/) · @ormeilu · [#3762](https://github.com/DenisSergeevitch/whales2human/pull/3762). Rebuilding two hunting directions from individual marks before both control windows left three pairs in 899 files. One pair changed in the predicted directions against its earlier pace, versus none five or ten seconds earlier. The quieter side already had eight clicks just before the onset and eight after. The other fell from six detections to one. No pair had an exchangeable partner in its stratum. A new test needs recent histories on both sides, independent recording coverage and several comparable pairs per group.
+
+## Can the ship records distinguish a shared disturbance?
+
+[Ship audit](../../experiments/passage-onsets/README.md) · @ormeilu · [#4377](https://github.com/DenisSergeevitch/whales2human/pull/4377).
+A change in both hunters before the first slow click could follow the rise
+of vessel noise. None of the three pairs above shares a recording with
+a passage retained for [array orientation](../../tools/whale-north.md).
+Of 982 slow-click recordings in two overlapping lists, 104 share a passage
+date and one shares the file. In that file each of the six confident sound
+directions in the later minute was closer to the slow series than to the
+ship. The comparison to the slow series was added after the ship check.
+The table cannot establish when ship noise reached either hunter. Testing
+this explanation still needs two prior rhythms and a separate measure of
+vessel exposure at a time distinct from the first click.
