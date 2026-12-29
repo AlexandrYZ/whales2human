@@ -164,6 +164,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-3565 · Proportional timing change](paired-replacement.md) | The leading prediction lost on both larger dates. | Separate reversals from smaller changes. |
 | [T-3516 · Timing and activity interactions](paired-incremental.md) | None of 2,000 forecasts beat speed alone. | Retain the direct projection alongside fitted baselines. |
 | [T-3967 · State age and next-minute labels](s23-state-age-next-minute.md) | On 3,479 Baseline minutes, Brier loss rose from 0.102257 to 0.103719 with age. Sonar support covered two of three required years. | Retain the retrospective-label limitation. Test forward-only states on new campaigns with measured exposure timing. |
+| [T-3967 · Preceding state duration and return](s23-preceding-state-return.md) | Brier loss went from 0.09237793 to 0.09244031 with duration on 1,036 transitions. | Test forward-only states on newly dated campaigns with verified arrivals. |
 | [T-3520 · Directional timing corrections](paired-regimes.md) | No direction rule passed the joint check across 20,000 forecasts. | Compare against the same sign rule without timing. |
 | [T-3525 · Changes between calls](paired-innovation.md) | The leading contrast gained on one date only. | Control for each call separately and check for shared calls. |
 | [T-3530 · Rate of timing change](paired-echoing.md) | The leading rate lost when the smallest date was omitted. | Compare with change alone and pace alone. |
