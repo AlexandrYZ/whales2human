@@ -4,17 +4,43 @@
 [T-2560](../../discoveries/pace-of-the-hour.md#what-it-means) ·
 [Plan](plan.md) in `c59d4a4672` · [Scores](results.txt)
 
-**With a gap of at least half an hour, four possible returns reverse the
-gain.** Removing the earlier track closest in pace to each target saves
-1.42% of the squared error. Removing one other possible earlier track per
-target costs 4.28% instead. Only four target tracks qualified. We cannot
-tell which histories actually belong to those whales.
+**Across 257 forecasts on 64 target tracks, using earlier pace reduced
+squared error by 30.41%.** We dropped the earlier track closest in pace
+to the target. Keeping the fitted models fixed and choosing possible
+returns separately for each target to do the most damage **after seeing
+the errors** left a 7.11% reduction. Both percentages use the same
+history and context baseline. About 23% of the original improvement
+remained. This is a conservative lower bound. The choices conflict
+across targets, so they cannot all describe the same animals.
 
-**Including short gaps, the forecast is harder to break.** In 257 forecasts
-of 64 tracks the error falls by at least 7.11% under our separation rules
-with the fitted models held fixed. That lower bound loses to a wrong-date
-control (10.50%) and drops to −21.07% without the busiest run. The two
-[planned robustness checks](plan.md#source-constraint-and-score) fail.
+| Earlier input | All 64 targets | Without 17–22 September 2018, 35 targets |
+| --- | ---: | ---: |
+| Drop nearest pace | +30.41% | +13.85% |
+| Worst choices separately for each target | +7.11% | −21.07% |
+
+The busiest run accounts for 29 targets. Removing its losses without
+refitting leaves the ordinary forecast ahead, while the lower bound changes
+sign. The full-sample bound also falls below the wrong-date control
+(+10.50%). The [planned robustness test](plan.md#source-constraint-and-score)
+therefore fails. Earlier tracks had ended before the target began, so
+this forecast cannot establish listening.
+
+## Why the bound is conservative
+
+In the [discussion](https://github.com/DenisSergeevitch/whales2human/pull/4371#issuecomment-8176210733),
+@abarsegov found a conflict in Canyon file `2018_0626_073400`.
+In our separate worst choices, both 26 and 30 claim earlier tracks
+21 and 23. Target 30 also claims 20 and 28, each separated from 26
+by the array. All those tracks cannot belong to one animal.
+
+@abarsegov's [joint analysis](https://github.com/abarsegov/whales2human/blob/97350a3a8b1e405cda3c4d2f270fe82a71ab0118/experiments/gulf-identities/README.md)
+assigns one identity per track within each file. Their worst joint
+assignment saves **10.87%** across all 64 targets, just above the
+cycled control, and **costs 16.47%** without the busiest run. We checked
+the [published assignments](https://github.com/abarsegov/whales2human/blob/97350a3a8b1e405cda3c4d2f270fe82a71ab0118/experiments/gulf-identities/certificate.json)
+against the separation edges and recalculated their losses with our fits.
+We did not repeat the search for the joint optimum. This follow-up uses
+the same recordings. The joint test also loses its advantage when September’s busiest run is omitted.
 
 ## Why an array
 
@@ -100,6 +126,15 @@ a short run many times. It gives no significance level.
 
 ## The four long-gap cases
 
+**The ordinary result is already unstable.** On nine forecasts of four
+targets, dropping the closest pace saves 1.42%. Omitting one of the
+three runs at a time gives −19.08% to +15.96%. We then used the errors
+to choose four disjoint possible returns that hurt the forecast. They
+turn that small saving into 4.28% more error. This example tests a
+guarantee. It neither identifies the whales nor estimates the effect
+of actual returns. The more permissive per-target search ranges from
+33.82% more error to 19.24% less.
+
 All earlier tracks had to end ≥30 minutes before the target's first center.
 All four cases require at least two earlier sources under the strict rule.
 Here is one simultaneous assignment of returns allowed by the constraints.
@@ -120,6 +155,16 @@ history and context. This is a counterexample to a guarantee about these
 tracks. It does not show that those four returns occurred. The next test
 needs independently identified animals through the gaps and more runs,
 with target movement and shared conditions observed before any proposed cue.
+
+## Review on 29 December 2026
+
+[@sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/4371#pullrequestreview-6527046199)
+reported a separate reconstruction from the plan. The
+[maintainer](https://github.com/DenisSergeevitch/whales2human/pull/4371#pullrequestreview-6528663237)
+reproduced the 64-target savings and bound. We moved the four-target
+example out of the discovery table and clarified the common baseline
+and omission with [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4371#issuecomment-8175737473).
+The plan, scoring rules and results are unchanged.
 
 ## Reproduce
 
