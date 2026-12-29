@@ -1,4 +1,4 @@
-# [NEW] One mark for two whales: which results depend on it?
+# T-5019 · One mark for two whales: which results depend on it?
 
 **Sperm whales talk in codas, short series of clicks, and often over each other. The table [S19A](../../SOURCES.md#s19a-retagged-deployment) lists when each click came. In 226 pairs of codas both whales have a click listed at the same time: one mark in two rows. Either both clicked, too close together for two marks, or one click is listed twice. The table does not say which.** We gave the mark to one whale, to the other, or left out both codas, and ran 232 published programs again. They print the main result of 148 pages. **On 123 it stays the same in all three versions, on 17 in those that ran to the end. On eight pages at least one reported decision changes.** If both whales clicked, two more change now and then. 1,082 of 1,314 programs could not be compared, so for most studies this settles nothing.
 
