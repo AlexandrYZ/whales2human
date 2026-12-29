@@ -68425,3 +68425,14 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4785 · Interval CV vs. total duration in one-copy 4-click Dominica codas (S01) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s01-4click-cv-vs-duration.md) · [Frozen plan](s01-4click-cv-vs-duration/plan.md) · [Score](s01-4click-cv-vs-duration/score.py) · [Independent check](s01-4click-cv-vs-duration/check.py) · [PR #4785](https://github.com/DenisSergeevitch/whales2human/pull/4785)
+
+```bash
+python3 experiments/s01-4click-cv-vs-duration/score.py --self-test
+python3 experiments/s01-4click-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out /tmp/s01-4click-cv-vs-duration.json
+python3 experiments/s01-4click-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in /tmp/s01-4click-cv-vs-duration.json
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0674` (`p=0.3420`, `29` dates, `746` codas), `CHECK_PASS max_diff=1.388e-17`.
