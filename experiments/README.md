@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T02 · Short overlapping codas and next listed role](incumbent-early-ending/README.md) · [#4638](https://github.com/DenisSergeevitch/whales2human/pull/4638) · [Frozen plan](incumbent-early-ending/plan.md) · [Independent replay](incumbent-early-ending/check.py). The pinned S01 replay gives 25 issued, 20 scored and no overlap shortfalls. Equal-date Brier 0.277688 → 0.240553 reverses without 2 March.
+
 [T-4515 · Strictly causal 6-channel S08 test of W01](../theories/current/s08-causal-6ch-w01.md) ([#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515)) · [Plan](s08-causal-6ch-w01/plan.md) · [Replay](s08-causal-6ch-w01/README.md) · [Results](s08-causal-6ch-w01/results.txt). Run `python3 -I experiments/s08-causal-6ch-w01/recount.py` offline (`ALL CHECKS PASS`; `5` eligible trains in `Stratum A`, `0` in `Stratum B`, `0` matched peers, Gate 0 `UNDERPOWERED`).
 
 [T-4383 · Two Cabrera releases](paired-release-check/README.md) · [Plan](paired-release-check/plan.md). Run `python3 -I experiments/paired-release-check/check.py` with network access. Expect 6,147 FLAC fingerprint matches, no shared basenames and five flagged endpoint discrepancies.
