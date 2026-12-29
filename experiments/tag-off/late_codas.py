@@ -2,15 +2,24 @@
 
   python3 late_codas.py make INPUTS OUT              write OUT/whole, OUT/other and OUT/without
   python3 late_codas.py find OUT WORK [part] [min]   run published commands on whole, other and without
-  python3 late_codas.py table WORK                   sort the runs into late-codas.csv, one row for each program
+  python3 late_codas.py table WORK                   sort the runs into WORK/late-codas.csv, one row for each program
 
-Start it in the root of a checkout. INPUTS holds the S19A table, S01/ (sperm-whale-dialogues.csv, DominicaCodas.csv) and, if there, the tables
-of S58B, the S06 files and others, under any names. In `other` the 25 rows belong to another whale (number 9, no name) and keep their place,
-since many programs name rows by number. In `without` they are missing. A program that checks a sum gets that of the original file.
+Start it in the root of a checkout. INPUTS holds the public files, in any folders, but each once and under its name in late-codas.sha256. `make`
+finds the tables with the 25 codas by these names: dswp-2014-2016-retagged-maor-2025.csv (S19A, always needed), sperm-whale-dialogues.csv and
+DominicaCodas.csv (S01), codamd.csv, codasp.csv and focal-coarticulation-metadata.csv (S58B). It names those that are missing and goes on
+without them. All other files are linked unchanged. OUT must not hold an earlier result. `find` takes no more programs after [min] minutes,
+60 if not given. Called again with the same WORK it goes on with those that are left.
+In `other` the 25 rows belong to another whale (number 9, no name) and keep their place, since many programs name rows by number. In
+`without` they are missing. A program that checks a SHA-256, SHA-1 or MD5 with hashlib gets that of the file in INPUTS.
 One program alone: python3 experiments/off-whale-audit/cut.py run OUT/other PROGRAM ARGUMENTS
 
 Commands, their inputs and the comparison are those of ../off-whale-audit/audit.py (#2403), which asked the same of the S06 records.
-Programs run without network, write only to WORK and cannot read keys. This needs macOS. Python 3.12, numpy, scipy, pandas.
+CAUTION: `find` runs programs of this repository by many authors. The macOS sandbox closes the network to them and lets them write only to a
+folder that this run has made for each worker in WORK, and to /dev. It DOES NOT STOP THEM FROM READING: they can open every file that you can
+open, except in the six folders of your home that audit.FENCE names (.ssh, .aws, .config, .claude, Library/Keychains, Documents). Keys and
+private files elsewhere are not protected, and what a program prints or writes can stay in WORK. cut.py alone sets up no sandbox. So run only
+commands that you trust, in an isolated environment, such as a virtual machine, that holds no credentials and no private files.
+This needs macOS. Python 3.12, numpy, scipy, pandas, openpyxl, xlrd, matplotlib, scikit-learn. A program without its package ends in an error.
 """
 import csv
 import hashlib
@@ -22,6 +31,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from collections import Counter, defaultdict
@@ -77,13 +87,25 @@ def edit(raw, numbers, drop):
 
 def make(inputs, out):
     inputs, out, sums = Path(inputs).resolve(), Path(out).resolve(), {}
-    found = {f.name: f for f in sorted(inputs.rglob("*")) if f.is_file()}
+    files = [f for f in sorted(inputs.rglob("*")) if f.is_file()]
+    found, number = {f.name: f for f in files}, Counter(f.name for f in files)
+    if twice := [n for n in (Path(x.split()[1]).name for x in open(HERE / "late-codas.sha256")) if number[n] > 1]:
+        sys.exit(f"INPUTS holds more than one {', '.join(twice)}")
+    if "sums.json" in map(str.lower, found):
+        sys.exit("INPUTS holds a sums.json, a name that this program needs in OUT")
+    if Path(S19A).name not in found:
+        sys.exit(f"INPUTS needs {Path(S19A).name}, see late-codas.sha256 for all names")
+    if old := [k for k in ("whole", "other", "without") if (out / k).exists()]:
+        sys.exit(f"{out} already holds {', '.join(old)}: name a new folder")
+    for name in NAMES:
+        if Path(name).name not in found:
+            print("missing", Path(name).name, "- no fair comparison for programs that read it")
     rows = csv.DictReader(io.StringIO(found[Path(S19A).name].read_text(encoding="utf-8")))
     numbers = {r["codaNUM2018"] for r in rows if r["Tag"] == "sw106a" and r["Focal"] == "1.0" and float(r["TsTo"]) >= OFF}
     for kind in ("whole", "other", "without"):
+        (out / kind).mkdir(parents=True)
         for name, more in NAMES.items():
             if Path(name).name not in found:
-                print("missing", name)
                 continue
             raw = found[Path(name).name].read_bytes()
             new, n = (raw, 0) if kind == "whole" else edit(raw, numbers, kind == "without")
@@ -101,7 +123,8 @@ def make(inputs, out):
                     if not to.exists():
                         to.symlink_to(f)
     for kind in ("other", "without"):
-        (out / kind / "sums.json").write_text(json.dumps(sums))
+        with open(out / kind / "sums.json", "x") as f:
+            f.write(json.dumps(sums))
 
 
 # ---- which programs
@@ -157,6 +180,8 @@ audit.ALIAS.update(dict.fromkeys(("S19A", "RETAG", "RETAG_CSV", "CSV", "R", "T",
 
 
 def once(s, root, names, out, w, printed):
+    """One command. It can write to out.parent only, so its input and what it prints are kept in w, where it cannot leave a link for us to follow."""
+    fence = ["/usr/bin/sandbox-exec", "-p", audit.FENCE % out.parent]
     given = [WORD.sub(lambda m: (m[1] or "") + "$" + m[2], a) for a in s["given"]]
     args = []
     for a in audit.place(given, root, out, names):
@@ -164,11 +189,16 @@ def once(s, root, names, out, w, printed):
         args.append(option + (str(out / Path(a).name) if BARE.fullmatch(a) and a not in names and not Path(a).exists() else a))
     stdin = subprocess.DEVNULL
     if s["stdin"]:
-        (w / "in").write_text(printed if s["stdin"] == "|" else Path(audit.place([s["stdin"]], root, out, names)[0]).read_text(errors="replace"))
+        if s["stdin"] != "|":
+            read = subprocess.run([*fence, "/bin/cat", audit.place([s["stdin"]], root, out, names)[0]], stdin=subprocess.DEVNULL, capture_output=True)
+            if read.returncode:
+                raise OSError(read.stderr.decode(errors="replace"))
+            printed = read.stdout.decode(errors="replace")
+        (w / "in").write_text(printed)
         stdin = open(w / "in")
     mode = ["whole"] if root.name == "whole" else ["run", str(root)]
-    command = ["/usr/bin/sandbox-exec", "-p", audit.FENCE % w.resolve(), sys.executable, "-I", "-B", str(audit.HERE / "cut.py"), *mode, s["program"], *args]
-    env = dict(PATH="/usr/bin:/bin", HOME=str(w / "home"), TMPDIR=str(out), PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
+    command = [*fence, sys.executable, "-I", "-B", str(audit.HERE / "cut.py"), *mode, s["program"], *args]
+    env = dict(PATH="/usr/bin:/bin", HOME=str(out.parent / "home"), TMPDIR=str(out), PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
                VECLIB_MAXIMUM_THREADS="1", LANG="en_US.UTF-8", MPLBACKEND="Agg")
     start = time.time()
     with open(w / "o", "wb") as o, open(w / "e", "wb") as e:
@@ -185,11 +215,11 @@ def once(s, root, names, out, w, printed):
     printed = (w / "o").read_text(errors="replace")
     if s["stdout"]:
         to = Path(audit.place([s["stdout"]], root, out, names)[0])
-        if to.is_relative_to(out):
+        if to.is_relative_to(out) and to.resolve().is_relative_to(out):
             to.write_text(printed)
     clean = lambda t: t.replace(str(out), "$O").replace(str(w), "W").replace(str(root), "$D").replace(str(Path.cwd()), "REPO")
     files = {str(f.relative_to(out)): clean(f.read_text(errors="replace")) for f in out.rglob("*")
-             if f.is_file() and f.stat().st_size < 5e6 and f.stat().st_mtime >= start - .01}
+             if not f.is_symlink() and f.is_file() and f.stat().st_size < 5e6 and f.stat().st_mtime >= start - .01}
     return dict(code=code, out=clean(printed), err=clean((w / "e").read_text(errors="replace"))[-1500:], files=files, args=clean(" ".join(args))), printed
 
 
@@ -228,25 +258,27 @@ def find(out, work, part="", minutes="60"):
         return [steps[i] for i in reversed(need)]
 
     def one(w, page, line, steps, k):
-        runs = {}
+        runs, to = {}, w / "box/OUT"
         for name in ("whole", "other", "without", "again"):
             if name != "whole" and broken(runs["whole"]) or name == "again" and all(runs["whole"][x] == runs[k][x] for k in ("other", "without")
                                                                                     for x in ("out", "files", "code")):
                 break
-            shutil.rmtree(w / "OUT", ignore_errors=True)
-            (w / "OUT").mkdir(parents=True)
+            if to.resolve() != to:
+                raise RuntimeError(f"a program put a link in the place of {to}")
+            shutil.rmtree(to, ignore_errors=True)                  # w is new, so this can only be the output of the version before
+            to.mkdir()
             root, printed = out / ("whole" if name == "again" else name), ""
             for s in chain(steps, k):
                 try:
-                    runs[name], printed = once(s, root, names[root.name], w / "OUT", w, printed)
-                except OSError as e:
+                    runs[name], printed = once(s, root, names[root.name], to, w, printed)
+                except (OSError, RuntimeError) as e:               # RuntimeError: a link that leads to itself
                     runs[name] = dict(code="stdin", out="", err=repr(e), files={}, args="")
         key = hashlib.sha1(steps[k]["program"].encode()).hexdigest()[:12]
         (work / "runs" / f"{key}.json").write_text(json.dumps(dict(program=steps[k]["program"], page=page, line=line, runs=runs)))
 
     def worker(i):
-        w = work / f"w{i}"
-        (w / "home").mkdir(parents=True, exist_ok=True)
+        w = Path(tempfile.mkdtemp(prefix=f"w{i}-", dir=work))      # never a folder that was there before
+        (w / "box/home").mkdir(parents=True)
         while time.time() < end:
             try:
                 with lock:
@@ -255,11 +287,14 @@ def find(out, work, part="", minutes="60"):
                 return
             one(w, *job)
 
-    threads = [threading.Thread(target=worker, args=(i,)) for i in range(int(os.environ.get("AUDIT_WORKERS", (os.cpu_count() or 2) // 2)))]
+    threads = [threading.Thread(target=worker, args=(i,)) for i in range(int(os.environ.get("AUDIT_WORKERS", max(1, (os.cpu_count() or 2) // 2))))]
     for t in threads:
         t.start()
     for t in threads:
         t.join()
+    left = {job[2][job[3]]["program"] for job in todo} - {json.loads(f.read_text())["program"] for f in (work / "runs").glob("*.json")}
+    if left:
+        sys.exit(f"{len(left)} of {len(todo)} programs were not run. The same command goes on with them")
 
 
 # ---- sorting them
@@ -324,7 +359,7 @@ def table(work):
         j = json.loads(f.read_text())
         done[j["program"]] = (verdict(j["runs"]), words(j["runs"]), crossings(j["runs"]), j["runs"]["whole"]["args"], f'{j["page"]}:{j["line"]}')
     linked = pages_of(done)
-    with open(HERE / "late-codas.csv", "w", newline="") as f:
+    with open(Path(work) / "late-codas.csv", "x", newline="") as f:    # never over a table that is there, least of all the published one
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["program", "answer", "verdict_words", "crossings", "arguments", "command_from", "result_pages"])
         for p, (answer, same, crossed, args, where) in sorted(done.items()):

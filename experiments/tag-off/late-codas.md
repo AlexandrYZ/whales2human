@@ -162,18 +162,33 @@ The column `crossings` of [our table](late-codas.csv) marks 56 programs in which
 
 ## Repeat it
 
-macOS, Python 3.12, numpy, scipy, pandas. `INPUTS` holds the public tables under their published names, outside the checkout. `late_codas.py` uses the runner of [T-2403](../off-whale-audit/audit.py).
+**Run only commands that you trust, in an isolated environment that holds no credentials and no private files,** such as a virtual machine with macOS. `late_codas.py find` starts programs of this repository by many authors, with the runner of [T-2403](../off-whale-audit/audit.py). The macOS sandbox closes the network to them and lets them write only to `/dev` and to a folder that the run has made for each worker in `WORK`. **It does not stop them from reading.** They can open every file that you can open, except in six folders of your home: `.ssh`, `.aws`, `.config`, `.claude`, `Library/Keychains` and `Documents`. Keys and private files anywhere else are not protected, and what a program prints or writes can stay in `WORK`. `cut.py` alone sets up no sandbox.
+
+`find` needs macOS. We used Python 3.12.16 with numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, openpyxl 3.1.5, xlrd 2.0.2, matplotlib 3.11.2 and scikit-learn 1.10.0. With another Python last digits can differ, and a program without its package ends as "input missing or error".
+
+**Inputs.** Put the public files into a folder outside the checkout, each once and under exactly these names. `make` looks for them in all subfolders.
+
+| Name | From | Without it |
+| --- | --- | --- |
+| `dswp-2014-2016-retagged-maor-2025.csv` | [S19A](../../SOURCES.md#s19a-retagged-deployment) | `make` stops |
+| `sperm-whale-dialogues.csv`, `DominicaCodas.csv` | [S01](../../SOURCES.md#s01-dominica-dialogues) | `make` says "missing" and goes on. A program that reads the table may stop or print something else, so its row says nothing |
+| `codamd.csv`, `codasp.csv`, `focal-coarticulation-metadata.csv` | [S58B](../../SOURCES.md#s58b-spectral-labels) | the same |
+
+These six hold the 25 codas, and `make` changes them. The other 30 files of our search are linked as they are: `Results.xlsx` ([S82R](../../SOURCES.md#s82r-recording-identifiers)), `pacific_coda_data.csv` ([S02](../../SOURCES.md#s02-pacific-codas)), `S03.csv`, which is `codasp.galapagos.20260423.csv` of [S03](../../SOURCES.md#s03-galapagos-codas) renamed, `clall.txt` ([S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)), [`deployments.csv`](../behaviour-labels/deployments.csv) of this repository and 25 records of [S06](../../SOURCES.md#s06-depth-and-posture). [late-codas.sha256](late-codas.sha256) has the names and the SHA-256 of all 36. `make` does not check the sums. If your folder has the subfolders of that list (`S19A`, `S01` and `S06`, the rest beside them), the first command below does.
 
 ```sh
-A=experiments/tag-off
-python3 $A/late_codas.py make INPUTS OUT                          # three folders of tables, 25 codas changed in two of them
-python3 $A/late_codas.py find OUT WORK stretch-change             # one study. Without a name all, for hours
-python3 $A/late_codas.py table WORK                               # writes late-codas.csv
-python3 -I $A/t34_recount.py INPUTS/S01/sperm-whale-dialogues.csv # +0.003601, -0.002658 and -0.006361
-python3 experiments/off-whale-audit/cut.py run OUT/without experiments/who-clicks/dominica.py OUT/without/retag.csv   # 419 of 455
+A=experiments/tag-off                                             # in the root of the checkout
+INPUTS=/path/to/inputs OUT=/path/to/a/new/folder WORK=/path/to/another
+(cd "$INPUTS" && shasum -a 256 -c -) < $A/late-codas.sha256
+python3 $A/late_codas.py make "$INPUTS" "$OUT"                    # three folders of tables, 25 codas changed in two of them
+python3 $A/late_codas.py find "$OUT" "$WORK" stretch-change       # one study, two programs
+python3 $A/late_codas.py find "$OUT" "$WORK" "" 600               # all, no new ones after 600 minutes. The same command again goes on
+python3 $A/late_codas.py table "$WORK"                            # writes WORK/late-codas.csv, if there is none yet
+python3 -I $A/t34_recount.py "$INPUTS/S01/sperm-whale-dialogues.csv"   # +0.003601, -0.002658 and -0.006361
+python3 experiments/off-whale-audit/cut.py run "$OUT/without" experiments/who-clicks/dominica.py "$OUT/without/retag.csv"   # 419 of 455, no sandbox
 ```
 
-The other seven run the same way, with the command that heads each block of the [saved output](results/late-codas.txt). `cut.py` answers with the published checksum when a program checks the changed tables, and changes nothing else in it. For T-3760 add the 25 lines (S19A, `sw106a`, `Focal` 1, from 30,625 s on, the header is line 1) to `FAULTS` in `stretch-change/score.py` or to `bad` in `recount.py`. Both then print 400, 311 and their gains.
+The other seven run the same way, with the command that heads each block of the [saved output](results/late-codas.txt). When a program checks the SHA-256, SHA-1 or MD5 of a changed table with `hashlib`, `cut.py` answers with that of the file in `INPUTS`. It also starts worker processes as forks, so that they get the same answer. The code of the program stays as it is. For T-3760 add the 25 lines (S19A, `sw106a`, `Focal` 1, from 30,625 s on, the header is line 1) to `FAULTS` in `stretch-change/score.py` or to `bad` in `recount.py`. Both then print 400, 311 and their gains.
 
 ## Limits
 
