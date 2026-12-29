@@ -8,7 +8,7 @@ This checks our records and says nothing new about whales.
 
 ## The fault
 
-Each coda has a row with the times of its clicks. In lines 11 and 12 (2 March 2015) the fifth clicks lie 0.03 ms apart and have the same pulse interval: one mark in two rows. @NikitaZhidkov found this in 223 of 965 overlapping pairs ([T-2524](../../theories/current/second-voice.md)), after 18 cases by @eugeneasib (T-319). With three pairs that only touch it is 446 of 3,933 rows.
+Each coda, a short pattern of clicks, has a row with its click times. In lines 11 and 12 (2 March 2015) the fifth clicks lie 0.03 ms apart with the same pulse interval: one mark in two rows. @NikitaZhidkov found this in 223 of 965 overlapping pairs ([T-2524](../../theories/current/second-voice.md)), after 18 cases by @eugeneasib (T-319). With three pairs that only touch it is 446 of 3,933 rows.
 
 **The table does not tell whose it is** ([program](whose_click.py)). Where the two voices differ, 47 of these clicks sound like the coda that starts first, 48 like the second, 25 like neither. If one of the two wears the tag, 64 of 70 sound like her. On a second tag that heard both codas shifted, only one has the click in 11 of 13 cases. That speaks for one click entered twice. [T-2538](../../theories/current/double-marks.md) thought of two clicks written down as one. Nobody has listened.
 
@@ -24,11 +24,11 @@ Each coda has a row with the times of its clicks. In lines 11 and 12 (2 March 20
 | [T-319](../../theories/current/interference.md): do overlapping codas keep their clicks apart? | inconclusive, 1.6 points | inconclusive, **4.0** | inconclusive, **4.1** | inconclusive, **4.1** | −3.5 to 1.6 |
 
 - **The first five rest on few cases:** T-747, our own page, on five or six codas, #1086 and T-770 on dates with one to five choices, T-1278 on one date and a p of .055. If the wearer keeps the click, a repair chosen after the plan, the first three stay as published.
-- **T-319 is different.** 20 of its 27 close pairs are shared clicks, as its own audit saw. If each is one click, the shortfall passes both limits of the plan (2 points, rank .0002, before .097), and only the second sample is too small. If each is two, the published number is right. So hangs the lead of [T-451](../../theories/current/click-avoidance.md), a pull toward the other's click: p .032, here .10, .008 and .002.
+- **T-319 is different.** 20 of its 27 close pairs are shared clicks, as its own audit saw. If each is one click, the shortfall passes both limits of the plan (2 points, rank .0002, before .097), and only the second sample is too small. If each is two, the published number is right. The lead of [T-451](../../theories/current/click-avoidance.md), a pull toward the other's click, hangs too: p .032, here .10, .008, .002.
 
 **What stands:** fewer codas than expected start within two seconds of another whale's ([T-124](../../theories/current/reply-gap.md)), ratio .49, here .50 to .56. More start inside one, 1.71, here 1.67 to 1.74. Joint starts, checked by T-2538: 2.41 times chance without shared clicks, 2.54 with them.
 
-**Most numbers move, but about as much when other clicks are lost:** in the median 1.7% and 0.5% with the click on either side, 0.9% in the control, 9% without both codas, 10% without others.
+**Most numbers move, but about as much when other clicks are lost:** median 1.7% and 0.5% with the click on either side, 0.9% in the control, 9% without both codas, 10% without others.
 
 ## In a new study
 
