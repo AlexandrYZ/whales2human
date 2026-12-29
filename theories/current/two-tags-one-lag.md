@@ -121,3 +121,7 @@ calibration. Holding the last early lag fixed put none within 10 ms.
 Only 411 of 1,106 eligible groups had usable links. Can this work on
 another double deployment with independent clock readings? This
 checks the click lists alone (@ivanbaluta, [#4395](https://github.com/DenisSergeevitch/whales2human/pull/4395)).
+
+## Can changing travel time explain the fixed-lag errors?
+
+On the same 248a/b deployment, the [direct-path audit](../../experiments/same-whale-path-bound/README.md) allows up to 25 m between receivers, 10 m/s receiver motion and 10 ms marking error per tag. The fixed-lag errors exceed its 75.971 ms envelope at the median in four of six hourly bands, with at least 143 of 411 linked starts above it. The assumptions concern direct arrivals and continued attachment. A hardware log and verified direct arrivals are needed to isolate clock drift. [#4634](https://github.com/DenisSergeevitch/whales2human/pull/4634)
