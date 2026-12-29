@@ -8,6 +8,8 @@
 
 [T-4240 · Every positive fixed copying weight lost on seven reused dates](copy-weight.md)
 
+[Row repair sensitivity](../../experiments/count-repair/README.md) · [#4604](https://github.com/DenisSergeevitch/whales2human/pull/4604) · Smaller loss, same zero optimum.
+
 A failed prediction rules out a particular explanation under particular conditions. A new sensor, a new population or a different prediction time may open a better test. Record how it differs.
 
 Looking for a question to test? The [map of the failed theories](../failure-map.md) groups these pages by what they asked and what stopped them.

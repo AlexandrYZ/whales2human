@@ -40,6 +40,8 @@
 
 2026-12-28 · @Grigory1606 · [#4240](https://github.com/DenisSergeevitch/whales2human/pull/4240) · No discovery changed. [T-4240](theories/failed/copy-weight.md) found no gain from fixed or context weights on the same seven dates.
 
+2026-12-28 · @Grigory1606 · [#4604](https://github.com/DenisSergeevitch/whales2human/pull/4604) · No discovery changed. [T-4604](experiments/count-repair/README.md) revises two exploratory scores on reused dates. Neither parent verdict changes.
+
 2026-12-27 · @loglapa · [#4079](https://github.com/DenisSergeevitch/whales2human/pull/4079) · No discovery changed. T-4079 · [Alignment of predicted rises](theories/current/rise-alignment.md) used three previously examined dates.
 
 2026-12-28 · @loglapa with Codex · [#4261](https://github.com/DenisSergeevitch/whales2human/pull/4261) · No discovery changed. [T-3839 · Rotation audit](theories/failed/paired-buzz-clustering.md#which-rotated-histories-are-possible) limits interpretation of the shift control. With both timing summaries fixed, shared minutes force adjacency in all 815 windows. Dropping lag permits 112 changes at once but still excludes every complete cyclic draw. The held-date forecast still failed.
