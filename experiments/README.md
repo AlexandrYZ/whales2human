@@ -10803,6 +10803,8 @@ give a 95% t interval of +7.0 to +14.6 points over nine dates and
 
 [T-3557 · Result](../theories/failed/clicks-without-direction.md) · [Plans, inputs and commands](clicks-without-direction/README.md) · [Replay without field data](clicks-without-direction/test_method.py). Reuse the T-2648 dates. Expect 1,387/2,445 gap orders and 1,717/3,069 recording lists correct for magnitude. With the full fit, shifting magnitude alone gives 58.95% for order and shifting direction alone 54.43%. [When both lists are active](clicks-without-direction/README.md#two-trains-at-once) check each sensor separately.
 
+[T-2648 · One sample either way](sample-shift/README.md) · [#4652](https://github.com/DenisSergeevitch/whales2human/pull/4652) · @ivanbaluta. Training one sample away reduced the acceleration preference for listed gaps by 11.94 points across dates. Moving both halves together recovered the average. [Plan](sample-shift/plan.md) and [replay](sample-shift/README.md#replay).
+
 ## Matching the call on two recorders
 
 [T-3643](../theories/failed/click-source-clocks.md) · [Replay and input hashes](click-source-clocks/README.md) · [Archive search](click-source-clocks/search.md). Regular clicks aligned 89/89 bracketed social calls within 100 ms on two reused dates. A constant did as well. Using the local marks on each instrument, movement picked the side given sole credit in 72/141 calls, 45.19% by side and date. No independently verified emitter.
