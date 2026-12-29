@@ -65,6 +65,26 @@ Of 7,018 directed slots, 6,178 had usable pressure on both tags through second 2
 
 Screening instead for possible copies just through second 20 removes 60 of 1,124, including two directions that passed the longer screen. Among the remaining 1,064, B fails regularity in 194. A prompt change that interrupts B's regular train can remove a case before we ever ask about depth.
 
+### Does selection change the apparent direction?
+
+[Yes for the comparison with continuing B's motion](https://github.com/H1D/whales2human/blob/63e570e5b2f1aec88885d715716ad56b942fd9ab/experiments/gap-order-depth/coverage-plan.md#does-loss-of-regularity-hide-departures-from-continuation). Keep the original depth target and times. Take actual approach minus the approach expected from continuing B's motion. Reverse the sign for widening gaps. Positive means a deviation in the proposed direction, even if B still moved away. This comparison needs no clicks in seconds 20–30. All 1,064 cases passing the early screen had pressure through the required times. They include 712 of the original 714.
+
+| Sample | Directions scored | Mean (m) | Range dropping one group (m) | Average of cell medians (m) |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 714 | +0.113 | +0.088 to +0.141 | +0.095 |
+| Early screen | 1,064 | −0.064 | −0.096 to −0.017 | −0.006 |
+| Early, outside original | 352 | −0.344 | −0.489 to −0.173 | −0.174 |
+| Early, B still regular | 870 | +0.062 | +0.042 to +0.097 | +0.075 |
+| Early, B failed | 194 | **−0.506** | −0.683 to −0.394 | **−0.597** |
+| Early, A still regular | 870 | −0.066 | −0.103 to +0.007 | +0.043 |
+| Early, A failed | 194 | −0.014 | −0.172 to +0.363 | −0.037 |
+
+Use the same weights across directions, dates and groups within each subset. On the five dates in order, failing B minus regular B gave −0.797, −0.545, −0.883, **+0.211** and −0.305 m. The omitted cases show no consistent excess in the predicted direction.
+
+[Checks after seeing the reversal](https://github.com/H1D/whales2human/blob/e41e48307a6daf78d1ed4a90c2f903720ff21af5/experiments/gap-order-depth/coverage-plan.md#challenge-the-sign-change-after-selection). Dropping any one 40 s block, including both directions where available, leaves the B-failed mean between −0.638 and −0.416 m. Within each date and direction, multiply the mean sign by the mean continuation error. This gives the average over all rearrangements of signs in that cell. For B failures these products average **+0.069 m**. The remaining within-cell covariance contributes **−0.574 m**. Imbalance alone cannot explain the negative mean.
+
+The two screens also reject different possible copies. A change in B's dive phase could affect both regularity and movement. These results concern selection on the continuation error. We cannot compute the original full history forecast when a required click bin fails or interpret the reversal as a response.
+
 ## Could a smaller step save the rule?
 
 Let s be +1 for shorter gaps and −1 for longer gaps. Multiply the remaining forecast error (observed minus predicted approach) by s. Its weighted mean was +0.107780 m. Expanding the square, a step of w metres saves 2 × 0.107780 × w − w² in mean squared error, since no sign was zero. Even with hindsight the largest saving is **0.0116165 m²**, below the required 0.059284 m². This bound applies to the same constant signed adjustment and the same forecasts. It leaves other uses of the train open.
