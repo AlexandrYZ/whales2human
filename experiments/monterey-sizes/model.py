@@ -1,4 +1,4 @@
-"""What if some of the females live in the north? The authors' model of male-only migration, with nothing changed but the home of some residents
+"""What if some of the whales that stay live in the north? The authors' model of male-only migration, with nothing changed but the home of some residents
 
     python3 model.py CACHALOT [PICTURE.png]
 
@@ -14,16 +14,16 @@ import pandas as pd
 ROOT = pathlib.Path(sys.argv[1])
 SIM = ROOT / "outputs/files/simulation_outputs"
 REACH, SOUTH, NORTH, TIMES = 450, 5000, 25000, 500
-NAMES = {"trackers": "all follow the food (the paper's choice)", "nomads": "all wander", "migrants": "all migrate", "partial": "only males migrate, all females in the south"}
+NAMES = {"trackers": "all follow the food (the paper's choice)", "nomads": "all wander", "migrants": "all go to and fro", "partial": "only males move, who stays is in the south"}
 
 
-def near(name):
+def near(name, reach=REACH):
     """For year, whale and day: is it within reach of the southern and of the northern hydrophone? And of the northern one if it lived 20,000 units further north"""
     q = pd.read_csv(SIM / f"{name}_lats.csv")
     lat, lon = (q[c].to_numpy().reshape(10, 100, 365) for c in ("latitude", "longitude"))
     global MONTH
     MONTH = q.month.to_numpy().reshape(10, 100, 365)[0, 0]
-    return np.hypot(lat - SOUTH, lon) < REACH, np.hypot(lat - NORTH, lon) < REACH
+    return np.hypot(lat - SOUTH, lon) < REACH, np.hypot(lat - NORTH, lon) < reach
 
 
 def months(day):
@@ -51,12 +51,19 @@ for name, title in NAMES.items():
     level[name] = fit(a, b)
     print(f"{title:46} south {line(a[1:].mean(axis=0))}\n{f'fit {level[name]:.1f} points':46} north {line(b[1:].mean(axis=0))}")
 
+print("\nAll follow the food, but the northern hydrophone hears a little further. Fit in points")
+for reach in (450, 495, 540, 585, 630):
+    a, b = near("trackers", reach)
+    a, b = months(a.any(axis=1)), months(b.any(axis=1))
+    print(f"   {reach} units: {fit(a, b):4.1f}")
+
+s, n = near("partial")
 r = np.random.default_rng(1229)
 move, males_s, males_n = s[:, 50:], s[:, :50].any(axis=1), n[:, :50].any(axis=1)
 counts, fits = range(0, 51, 5), []
-print("\nOnly males migrate, some of the 50 females live in the north. Fit in points, median of 500 choices (95% of them), and how often it is better than the paper's choice")
+print("\nOnly males move, some of the 50 that stay live in the north. Fit in points, median of 500 choices (95% of them), and how often it is better than the paper's choice")
 for k in counts:
-    f = []
+    f, each = [], []
     for _ in range(TIMES if 0 < k < 50 else 1):
         up = np.zeros(50, bool)
         up[r.permutation(50)[:k]] = True
@@ -64,8 +71,11 @@ for k in counts:
         f.append(fit(a, b))
         if k == 25 and len(f) == 1:
             one = a[1:].mean(axis=0), b[1:].mean(axis=0)
+        each.append([np.sqrt(((x[1:].mean(axis=0) - y) ** 2).mean()) for x, y in ((a, south), (b, north))])
     fits.append(np.percentile(f, (50, 2.5, 97.5)))
-    print(f"   {k:2} in the north: {fits[-1][0]:4.1f} ({fits[-1][1]:.1f} to {fits[-1][2]:.1f}), {100 * np.mean(np.array(f) < level['trackers']):3.0f}%")
+    print(
+        f"   {k:2} in the north: {fits[-1][0]:4.1f} ({fits[-1][1]:.1f} to {fits[-1][2]:.1f}), {100 * np.mean(np.array(f) < level['trackers']):3.0f}%. South alone {np.median(each, axis=0)[0]:.1f}, north alone {np.median(each, axis=0)[1]:.1f}"
+    )
 print(f"{'one choice with 25 in the north':46} south {line(one[0])}\n{'':46} north {line(one[1])}")
 
 if len(sys.argv) > 2:
@@ -80,9 +90,9 @@ if len(sys.argv) > 2:
     ax.plot(counts, fits[:, 0], color="#c05621", lw=2)
     ax.plot(0, fits[0, 0], "o", color="#c05621")
     ax.axhline(level["trackers"], color="#2b6cb0", lw=2)
-    ax.text(1.2, fits[0, 0] + 0.6, "as in the paper: no female in the north", va="center")
-    ax.text(14, fits[2, 0] + 1.4, "only males migrate", color="#c05621", va="center")
+    ax.text(1.2, fits[0, 0] + 0.6, "as in the paper: who stays, stays in the south", va="center")
+    ax.text(14, fits[2, 0] + 1.4, "only males move", color="#c05621", va="center")
     ax.text(0.3, level["trackers"] - 0.6, "all follow the food, the paper's choice", color="#2b6cb0", va="top")
-    ax.set(xlabel="females that live in the north, of 50", ylabel="distance from the recordings, points", xlim=(-0.5, 50), ylim=(0, 36))
+    ax.set(xlabel="whales that stay in the north, of the 50 that do not move", ylabel="difference from the recordings, points", xlim=(-0.5, 50), ylim=(0, 36))
     ax.spines[["top", "right"]].set_visible(False)
     fig.savefig(sys.argv[2], dpi=110)

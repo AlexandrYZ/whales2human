@@ -63,15 +63,27 @@ def tagged(clicks):
     return out
 
 
+def rows(t):
+    """The rule of the paper, presence.R: six or more intervals in a row that round to the same quarter of a second, 0.5 to 2 s. The median interval of each row"""
+    g = np.diff(t)
+    q = np.rint(np.where(g < 0.4, np.nan, g) / 0.25) * 0.25
+    first = np.flatnonzero(np.r_[True, q[1:] != q[:-1]])
+    return np.array([np.median(g[a:z]) for a, z in zip(first, np.r_[first[1:], len(q)]) if z - a >= 6 and 0.5 <= q[a] <= 2])
+
+
+def both(x):
+    return bool((x < FAST).any() and (x > SLOW).any())
+
+
 def tags(clicks):
-    whales = [(g, t[-1], found(ticks(t))) for g, t in tagged(clicks)]
+    whales = [(g, t[-1], found(ticks(t)), rows(t[t <= 3600])) for g, t in tagged(clicks)]
     for g in ("female", "male", "small"):
-        pace = [r[:, 2] for k, _, r in whales if k == g]
+        pace = [r[:, 2] for k, _, r, _ in whales if k == g]
         print(
             f"{g}: {len(pace)} tags, fast {100 * np.mean([(x < FAST).mean() for x in pace]):.0f}% of the trains, between {100 * np.mean([((x >= FAST) & (x <= SLOW)).mean() for x in pace]):.0f}%, slow {100 * np.mean([(x > SLOW).mean() for x in pace]):.0f}%"
         )
-        hour = [r[r[:, 1] <= 3600][:, 2] for k, long, r in whales if k == g and long >= 3600]
-        print(f"   first hour: fast and slow trains in {sum((x < FAST).any() and (x > SLOW).any() for x in hour)} of {len(hour)} tags")
+        hour = [(both(r[r[:, 1] <= 3600][:, 2]), both(x)) for k, long, r, x in whales if k == g and long >= 3600]
+        print(f"   first hour: fast and slow in {sum(x for _, x in hour)} of {len(hour)} tags by the paper's rows of six, in {sum(x for x, _ in hour)} by trains of 20 clicks")
         for n in (LEAST, 50):
             c = [np.r_[0, np.cumsum(x < FAST)] for x in pace if len(x) >= n]
             s = np.mean([np.bincount(kind(x[n:] - x[:-n], n), minlength=4)[1:] / (len(x) - n) for x in c], axis=0)
