@@ -140,3 +140,14 @@ A second team repeated the cells from this plan with a program of its own and fo
 It is used for every relation of duration with a ratio, a share or unevenness, as it is and inside a type, with 400 made-up tables, the same margin of .05 and a Holm family of its own (S19A left out). The first family stays as it was planned. **A relation passes the first model** if readings 2 and 3 are "there" with the same sign, **and passes both** if the two readings against the second model are "there" too, with that sign.
 
 Before we believe it, it is tried on made-up codas like the first: one pace, neighbours tied, gaps tied in two pairs, two whales, types by chance, and a last gap that really follows the pace less. If it errs by more than .06 in a world with one pace or with tied neighbours, the page says so.
+
+**A third model, 18:55 Warsaw.** Written after the second model had been run on the cells: none of 295 relations passes it on whole dates, one inside a type. The test on made-up codas shows why this says little. If the last gap really follows the pace only half or three quarters as much as the others, the first model finds it in 100% of the draws, the second in 12% and 0%. Each gap keeps its own spread there, and a gap that follows the pace less is, for that model, only a gap with less spread. So it cannot tell the link that [T-2631](../../theories/current/cross-ocean-gap-elasticity.md) asks for from no link. We keep it in the table and do not count with it.
+
+The third model is the first one with tied neighbours added, and this is what T-2955 describes: one pace that all gaps follow alike, and beyond it a tie that falls by half with every step.
+
+- For each table and number of clicks (and the same inside a type): u(h) = mean covariance of the ln gaps at distance h over the pairs and dates, divided by the mean variance. Fitted by least squares, weighted by the number of pairs: u(h) = a + b / 2^h, neither below 0.
+- For a date: t² as in the first model. Its pace has the variance t² · a / (mean of the fit over all pairs), the rest of t² belongs to the ties.
+- What is left of the variance of gap k after the pace is s_k², not below 0. The left-over parts of gaps i and j have the correlation c / 2^(h − 1), where c is chosen so that neighbours get the covariance t² · (b/2) / (mean of the fit), at most .95.
+- A made-up coda: the pace as in the first model; the left-over parts are the real Z_k times √(s_k² / v_k), given out among the codas in the order of normal numbers with these correlations.
+
+With b = 0 this is the first model. Same cells, 400 tables, margin .05, and a Holm family of its own. **A relation passes with neighbours tied** if it passes the first model and both readings against the third are "there" with the same sign. It is first tried on the same made-up codas.
