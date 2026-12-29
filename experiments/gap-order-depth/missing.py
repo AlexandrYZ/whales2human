@@ -11,7 +11,88 @@ import score
 import transfer
 
 
-def bounds(rows):
+def gaps(data, name, keys, y):
+    edges, seen, rates = [], set(), []
+    for (a, block), value in zip(keys, y):
+        b = "b" if a == "a" else "a"
+        offset = score.PAIRS[name]["ab"] * (score.S // 100) * (1 if a == "a" else -1)
+        end = (block + 1) * 40 * score.S
+        t, z, _ = data[name + b]
+        stop = end - offset
+        j = t.searchsorted(stop)
+        if np.isfinite(value):
+            i = t.searchsorted(stop - score.BIN) - 1
+            rates.append(abs(z[j - 1] - z[i]) * score.S / (t[j - 1] - t[i]))
+            continue
+        target = transfer.last(data[name + a], end - score.BIN)
+        i = j - 1
+        while i >= 0 and not np.isfinite(z[i]):
+            i -= 1
+        while j < len(t) and not np.isfinite(z[j]):
+            j += 1
+        assert i >= 0 and (b, i) not in seen
+        seen.add((b, i))
+        after = (z[j], (t[j] - stop) / score.S) if j < len(t) else (z[i], np.inf)
+        edges.append((target, z[i], (stop - t[i]) / score.S, *after))
+    print(
+        "max measured secant, no later reading",
+        max(rates),
+        sum(np.isinf(e[-1]) for e in edges),
+    )
+    return np.array(edges).T
+
+
+def bridge(edges, cap, signs, rms, margins):
+    target, before, dt, after, wait = edges
+
+    def interval(v):
+        low = np.maximum(before - v * dt, after - v * wait)
+        high = np.minimum(before + v * dt, after + v * wait)
+        far = np.maximum(abs(target - low), abs(target - high))
+        near = np.maximum(0, np.maximum(low - target, target - high))
+        return np.all(low <= high), cap - far, cap - near
+
+    def tests(v):
+        possible, low, high = interval(v)
+        best = np.clip(50 * signs, low, high)
+        r = signs * rms
+        return [
+            possible,
+            possible and margins(best)[0] >= 0,
+            possible and np.all((low <= r) & (r <= high)),
+        ]
+
+    speeds = []
+    for k in range(3):
+        left, right = 0.0, 1024.0
+        assert tests(right)[k]
+        for _ in range(40):
+            mid = (left + right) / 2
+            if tests(mid)[k]:
+                right = mid
+            else:
+                left = mid
+        speeds.append(right)
+    # Check the two possible endpoints directly, including an exact later mark.
+    dist = cap - signs * rms
+
+    def feasible(z, v):
+        return (abs(z - before) <= v * dt) & (abs(z - after) <= v * wait)
+
+    for v, expected in [(speeds[2] + 1e-6, True), (speeds[2] - 1e-6, False)]:
+        assert (
+            np.all(feasible(target + dist, v) | feasible(target - dist, v)) == expected
+        )
+    _, low, high = interval(speeds[1])
+    print(
+        "speeds: bridge, history, min RMS",
+        speeds,
+        "margins",
+        margins(np.clip(50 * signs, low, high)),
+    )
+
+
+def bounds(rows, data, name):
     keys = sorted(rows)
     s, d, h, f, y = np.array([rows[k] for k in keys]).T
     missing = ~np.isfinite(y)
@@ -56,6 +137,7 @@ def bounds(rows):
     lower_sq = (wm @ (optimum**2) - lam * margins(optimum)[0]) / wm.sum()
     np.testing.assert_allclose(np.sqrt(lower_sq), lo, rtol=0, atol=1e-10)
     print("RMS bounds", lo, hi, "multiplier", lam, "margins", m)
+    bridge(gaps(data, name, keys, y), cap, s[missing], lo, margins)
 
 
 def main(path, folder):
@@ -73,7 +155,7 @@ def main(path, folder):
         np.testing.assert_allclose(
             list(rows.values()), [other[k] for k in rows], atol=1e-9, rtol=0
         )
-        bounds(rows)
+        bounds(rows, data, name)
 
 
 if __name__ == "__main__":
