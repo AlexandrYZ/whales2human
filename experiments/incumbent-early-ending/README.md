@@ -28,6 +28,23 @@ The canonical and recording-section screens excluded 1,592 source rows. The sele
 
 The labels represent local annotation roles. Coverage, direct paths and two independent source assignments were unavailable. The test cannot infer exposure at either whale, a physical interruption, an identified recipient or a missing behavioral response. The next test needs synchronized recordings with source assignments and continuous follow-up, with positive and nonpositive click-count shortfalls represented in both overlapping and staggered histories within multiple independent encounters.
 
+## Post hoc check for tag release
+
+@egbred's [#4389](https://github.com/DenisSergeevitch/whales2human/pull/4389) flags role assignments on sw106a from 30,625 s onward. In this post hoc check, keep the original sequence and require the entire forecast window to end before the cutoff on that tag. Repeating selection on the truncated recording tails gives the same retained cases. This removes two staggered issues, one with a scored outcome.
+
+| Panel | Issued / scored, original → cut | Cut Brier, base → added | Cut Brier without 2 March, base → added |
+| --- | ---: | ---: | ---: |
+| Main | 25/20 → 23/19 | 0.386899 → 0.331413 | 0.404664 → 0.406571 |
+| Larger separation | 21/17 → 19/16 | 0.449736 → 0.367797 | 0.694106 → 0.700336 |
+
+The main cut retains 0/12 overlap shortfalls and 2/11 staggered shortfalls. Zero dates qualify and all five fitted interaction coefficients are negative. The evidence remains insufficient to test the proposed restart contrast.
+
+```sh
+python -I -B experiments/incumbent-early-ending/tagoff.py INPUT_CSV
+```
+
+Expect `Main cut: 23 issued, 19 scored` and `Original-sequence and truncated-tail selections agree`. The replay reads the pinned input and prints aggregates.
+
 ## Replay
 
 Read the [frozen plan](plan.md) at `26ac180983dd520055766d106e7ede9641dc0942`. The scorer and checker were committed before the first score in `cd9314150fa908ec61d630149859782716a74282`. No rules changed after scoring. Both scripts use the Python 3.11 standard library. Obtain Sharma et al.'s [S01 dialogue table](../../SOURCES.md#s01-dominica-dialogues), revision `7228c8eed2cc27ddd23b74c51aeccec9d762389e`, and verify SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`. Credit Project CETI and the Dominica Sperm Whale Project. The identical Zenodo 10817697 release is CC BY 4.0. Keep both the input and generated ledger outside the public tree.
