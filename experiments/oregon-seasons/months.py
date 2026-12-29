@@ -1,4 +1,4 @@
-"""Both counts together, month by month, seen after the counts: python3 months.py table writes months.csv, python3 months.py OUT.png draws it. From the tables here, no sound"""
+"""Both counts together, month by month, seen after the counts: python3 months.py table writes months.csv, python3 months.py OUT.png draws it. python3 months.py tried: other recordings of the same days. From the tables here, no sound"""
 
 import sys
 
@@ -68,7 +68,20 @@ def picture(t, out):
     fig.savefig(outside(out), dpi=110)
 
 
+def tried():
+    """tried.csv has all recordings that the two tests of hearing opened (pilot.py lay). The first twelve of each season and half of the day were tried whatever they hold. In how many of these does the rule hear a whale?"""
+    q = pd.read_csv(tell.HERE / "tried.csv")
+    q = q[(q["rank"] < 12) & (q.heard != "short")]
+    month, whale = q.date.str[5:7].astype(int), q.heard == "a whale"
+    other = ~q.time.str[3:5].isin(["00", "20", "40"])
+    kinds = {name: q.season.str.contains(name) for name in ("autumn", "spring", "winter", "summer")} | {"March to July": month.between(3, 7), "September to February": (month >= 9) | (month <= 2)}
+    for name, k in kinds.items():
+        print(f"{name}: a whale in {whale[k].sum()} of {k.sum()}, of those that do not begin at 00, 20 or 40 minutes in {whale[k & other].sum()} of {(k & other).sum()}")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "tried":
+        raise SystemExit(tried())
     t = table()
     if sys.argv[1] == "table":
         save(t, "months.csv")

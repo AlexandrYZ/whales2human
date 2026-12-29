@@ -2,8 +2,8 @@
 
 python3 mirror.py PRESENCE.csv YEAR2016.csv     the two tables of monterey.py
 
-Runs of twelve months from August to July, without December (a plan of ../monterey-lengths keeps the end of December 2018). Off Oregon the months of months.csv with 5 days or more. Off Monterey all days of a month with an answer, 10 or more, for 2023 the
-days that we have scanned. Then Monterey's runs of other years are put in the place of the right ones, in every way in which three of eight runs can be dealt to three places. The usual season stays in every run
+Runs of twelve months from August to July, without December (a plan of ../monterey-lengths keeps the end of December 2018). Off Oregon the months of months.csv with 5 days or more. Off Monterey all days of a month with an answer, 10 or more, for 2023 only
+the days that we have scanned, most of them days of the lists for Oregon. Then Monterey's runs of other years are put in the place of the right ones, in every way in which three of eight runs can be dealt to three places. The usual season stays in every run
 """
 
 import hashlib

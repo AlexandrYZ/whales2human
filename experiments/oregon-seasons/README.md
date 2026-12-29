@@ -89,6 +89,8 @@ By the plan we lowered the shares of spring by 3 to 8%, by how often these train
 
 **The differences stay when the winds are alike.** At 5 m/s of wind or less, by the buoy about 1 km away, whales are in 18% of the recordings of autumn and 40% of spring in the first pair, in 14 and 63% in the second, and in 25 and 37% in the third ([`weather.txt`](weather.txt)).
 
+**Other recordings of the same days say the same.** The test of hearing began with 24 other recordings of each season, whatever they hold, an hour or more from those that we count. The rule hears a whale in 6 of 72 in autumn and in 26 of 72 in spring ([`tried.csv`](tried.csv), `python3 months.py tried`). All recordings of the count begin on a full hour or 20 or 40 minutes after it. Of these others, those that begin at other minutes have a whale in 3 of 55 and in 18 of 48. So the difference does not come from something that the station does on the hour.
+
 **Does the instrument hear better with its age?** It is put in every summer, so each spring is heard by an instrument that is half a year older than in the autumn before. If its ears grew better, the sea itself would be louder in its recordings too. At the same winds it is not: between 3 and 8 kHz it is 0 to 2 dB quieter in spring ([`weather.txt`](weather.txt)). Whether a hydrophone changes in another way we cannot tell from its sound alone.
 
 The last pair is the weakest. In October 2022 whales are in 34% of the recordings, more than in June 2023 (21%). Without November and May hardly anything is left of this pair, at both places (+1.4 and −0.4).
