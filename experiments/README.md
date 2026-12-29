@@ -23478,6 +23478,8 @@ The checker prints the same values. No manual steps.
 
 ## Sudden movement after a coda
 
+The [two-tag clock audit](jerk-order/README.md#coverage-and-replay) compares 43 paired last clicks with jerk crossings. One sample changed order with a fixed offset. The same 20 windows remained positive.
+
 The [cross-sensor follow-up](coda-jerk-corroboration/README.md#replay) compares acceleration excursions with persistent magnetic changes and includes implanted-signal controls.
 
 [T-286](../theories/failed/sudden-move.md) · [Plan](sudden-move-plan.md) ·
