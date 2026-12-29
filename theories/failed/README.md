@@ -1875,6 +1875,8 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T02 · Cross-call pace change](third-pull.md) lost to shifted cues without the busiest date.
 
+[T-4443 · Timing under fixed stretches](fixed-stretches.md) · [#4443](https://github.com/DenisSergeevitch/whales2human/pull/4443). With the same endpoints only +0.0389 of +0.1734 remains. At 100 ms tolerance the retained amount exceeds half.
+
 [T-3276 · Two codas at once on the remote recordings](overlap-split.md): a rhythm tracker reproduced 434 of 925 held-out S62R codas against 444 for a gap threshold. In a re-check of [T-2163](../current/id-blindpartition.md), level or spectrum separates 92% of interleaved listed pairs, against 13% of odd/even halves of single codas and 24% when those are split in the pairs' click order.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
