@@ -136,6 +136,10 @@ def direction(interval, neutral):
 
 def compare(votes):
     n = votes.shape[-2] * votes.shape[-1]
+    # Descriptive check added after scoring. Equal leads can hide changed choices.
+    changed = votes[:, :, ARMS["isolated"]] != votes[:, :, ARMS["block"]]
+    print("block vs isolated listed choices changed", changed.sum(), "of", changed.size,
+          "first [run, method, fit, test, late, start]", np.argwhere(changed)[:1].tolist())
     counts = votes.sum(axis=(-2, -1))
     neutral = {name: all(base.neutral(p) for arm in (0, i + 1)
                          for p in counts[:, :, arm].mean(axis=0) / n)
