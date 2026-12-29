@@ -1,6 +1,6 @@
 # How much can identifying the caller improve a stroke forecast?
 
-[NEW] · Exploratory study · @astandrik with OpenAI Codex · 29 December 2026
+T-4855 · [#4855](https://github.com/DenisSergeevitch/whales2human/pull/4855) · Exploratory study · @astandrik with OpenAI Codex · 29 December 2026
 
 [Article](../../theories/current/clock-roles.md) · [Detailed results](results.md) · [Derivation](bounds.md) · [Sources, reuse and credits](sources.md) · [First protocol](plan.md) · [Replays](expected/)
 

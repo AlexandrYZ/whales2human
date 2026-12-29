@@ -32,6 +32,8 @@ Known problems relevant here include the copied 243a list, limited buzz coverage
 
 ## Method and literature
 
+[Method record S4855M](../../SOURCES.md#s4855m-role-assignment-methods) · [Study record T-4855](../../theories/current/clock-roles.md)
+
 - [Marques et al. (2023)](https://pubmed.ncbi.nlm.nih.gov/37698440/) describe a related cue-rate problem and the need to check the tagged source. Their [methods](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/29221/Marques_2023_JASA_Sperm-whale-cautionary_AAM.pdf?sequence=1#page=6) motivate requesting the waveform and incidence angle before believing a caller label.
 - [Berkenbaum et al. (2026)](https://arxiv.org/abs/2609.12593) combined video and three-hydrophone observations to attribute overlapping clicks. [Watkins et al. (2026)](https://arxiv.org/abs/2612.02946) incorporate direct and reflected paths in multi-whale tracking. These preprints motivate independent checks on the same events. Neither validates the two Norwegian lists.
 - [Lennox et al. (2023)](https://doi.org/10.1111/2041-210X.14191) describe receiver clocks and synchronization references. Shearer et al. (2026), [on animal-borne accelerometers and humpback calls](https://repository.library.noaa.gov/view/noaa/76721), warn against treating a motion channel alone as an independent caller label. The latter is a methodological comparison across species only.
