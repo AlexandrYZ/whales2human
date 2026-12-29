@@ -821,7 +821,7 @@ Reviewed 2026-12-26 in [#3293](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @raphaelorlev with OpenAI Codex · [#3558](https://github.com/DenisSergeevitch/whales2human/pull/3558) · No discovery changed. A [synthetic pace calibration check](theories/current/pace-gate.md) found a shortcut discrepancy. [Updated power estimates](theories/current/pace-gate.md#follow-up-before-the-field-score) change no field score or progress level.
 
-2026-12-29 · @raphaelorlev with OpenAI Codex · [#4666](https://github.com/DenisSergeevitch/whales2human/pull/4666) · No discovery changed. [Three-window audit](theories/current/pace-flanks.md) qualifies the before comparison for the pace lead in T-3198. The outer interval includes zero. The same directions on reused recordings cannot identify a listener or pass a new progress check.
+2026-12-29 · @raphaelorlev with OpenAI Codex · [#4666](https://github.com/DenisSergeevitch/whales2human/pull/4666) · No discovery changed. [Three-window audit](theories/current/pace-flanks.md) qualifies the before comparison for the pace lead in T-3198. The outer interval includes zero. [History matching](experiments/pace-flanks/history.md) cannot reach the planned 27 starts. The same directions on reused recordings cannot identify a listener or pass a new progress check.
 
 2026-12-27 · @raphaelorlev · [#3826](https://github.com/DenisSergeevitch/whales2human/pull/3826) · No discovery changed. [T-3826 · Turning up the sound or the list](theories/failed/reheard-level.md) gave a 0.44 dB difference below the planned 1 dB. A detector check on digital mixtures changes no translation stage. The median pair gave 0.176 dB and all earlier levels cancelled on the joint sample.
 

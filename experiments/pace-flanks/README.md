@@ -2,6 +2,8 @@
 
 [T-4666 result](../../theories/current/pace-flanks.md) · [#4666](https://github.com/DenisSergeevitch/whales2human/pull/4666) · [Primary plan](plan.md) · [Later check of the shifted reference](control-plan.md) · @raphaelorlev with OpenAI Codex
 
+[After review](history.md) · [Matching plan](history-plan.md) · [Independent count of feasible control times](history.md#reproduce). The full search can support 24 of 53 starts at most.
+
 ## Check the result offline
 
 From the repository root with Python 3.11 or newer, standard library only.

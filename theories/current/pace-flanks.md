@@ -40,6 +40,12 @@ The [deletion estimates](../../experiments/pace-flanks/results.txt) for A → C 
 
 Pooling different recordings cannot by itself explain the negative reference. These are [descriptive comparisons](../../experiments/pace-flanks/control.txt) on the same selected starts. They do not show why the gap usually shrinks.
 
+## Could ordinary recovery explain the slowing?
+
+[@abarsegov's review](https://github.com/DenisSergeevitch/whales2human/pull/4666#issuecomment-8180670284) compared moments with similar pace just before the call and a similar change from the earlier window. On the same 22 starts, the later log-interval difference drops from +0.02912 against clean shifts to +0.01873 when matching both features. Without the group beginning 26 August 2019 it is −0.00734. Only 22 starts had three disjoint matches for every direction. The review required 27.
+
+[Searching all possible times](../../experiments/pace-flanks/history.md) puts an upper bound of **24 starts** on that comparison in these files. It can reach 30 on the same roster if the comparison directions only have to qualify before the call. Six starts are lost to the later measurement requirement. A denser list of shifts alone cannot separate recovery from a response here.
+
 ## What could distinguish the explanations?
 
 The directions come from one recorder. They can contain [switches between steady sources](../../experiments/pace-source-change/README.md). The analysis selects for continuing clicks. A common activity change and a response to a call both remain possible. The [listener question](listener-summary.md) needs independent source assignment.
