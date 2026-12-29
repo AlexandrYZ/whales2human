@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+**T-3751 · Surface calls and deep search.** [Replay and inputs](../theories/current/surface-to-search.md#replay) · [Plan](surface-to-search/plan.md) · [Counts](surface-to-search/output.txt) · [Recount](surface-to-search/recount.txt). Expect 29 projections on one dive, with no depth-matched control.
+
 [T-4515 · Strictly causal 6-channel S08 test of W01](../theories/current/s08-causal-6ch-w01.md) ([#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515)) · [Plan](s08-causal-6ch-w01/plan.md) · [Replay](s08-causal-6ch-w01/README.md) · [Results](s08-causal-6ch-w01/results.txt). Run `python3 -I experiments/s08-causal-6ch-w01/recount.py` offline (`ALL CHECKS PASS`; `5` eligible trains in `Stratum A`, `0` in `Stratum B`, `0` matched peers, Gate 0 `UNDERPOWERED`).
 
 [T-4383 · Two Cabrera releases](paired-release-check/README.md) · [Plan](paired-release-check/plan.md). Run `python3 -I experiments/paired-release-check/check.py` with network access. Expect 6,147 FLAC fingerprint matches, no shared basenames and five flagged endpoint discrepancies.
@@ -68792,6 +68794,18 @@ python3 -I experiments/slowdown-heldout/posthoc_regions.py "$D"   # post hoc, th
 
 About a minute each. Expect `VERDICT (frozen rule): INCONCLUSIVE`, S28V 2019-20 gain `+0.03873` (CI `+0.01700` to `+0.06191`), S782M gain `-0.12389` (CI `-0.17745` to `-0.06867`), and the same numbers with `recount verdict: INCONCLUSIVE` from the recount. From `posthoc_split.py` expect, for S28V, `part at clicks with S = 0: +0.03523` and `S alone 0.502`; from `posthoc_regions.py`, `BAL 8%, HEL 92%`. Fixed seed 20261225, no manual step.
 
+## T-3799 · How much of a turn do two sensors determine?
+
+[Result](../theories/current/magnetic-twist.md) · [Plan](magnetic-twist/plan.md) · [Proof](magnetic-twist/geometry.md) · [Input and replay guide](magnetic-twist/README.md).
+Use NumPy and SciPy. D holds s.csv from S19A and the S06 folder in the T-429 manifest.
+Expect 87 of 456 comparisons reversible at 0.010 g.
+
+```sh
+python3 -I experiments/magnetic-twist/example.py
+python3 -I experiments/magnetic-twist/score.py "$D"
+python3 -I experiments/magnetic-twist/check.py "$D"
+```
+
 ## T-2023 · Does a coda reverse the expected order of departure?
 
 [Plan](leader-rest/plan.md) · [Results and inputs](leader-rest/README.md) · [Question](../theories/current/dive-order.md#can-a-call-overturn-the-expected-order). Python 3.12 with NumPy, SciPy and openpyxl. D holds photos.xlsx (S1645B), retag.csv (S19A) and the 19 S06 v2 MATs under S06/. Keep detailed output private.
@@ -68802,4 +68816,52 @@ python3 -I experiments/leader-rest/check.py "$D"
 ```
 
 Expect 32 hits in 51 resolved forecasts across 15 winning crossings. A later scan found 18 switches in two bouts and no qualifying departure after a switch.
+
+### T-4131 · Same-type vs. different-type non-overlapping response latency in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-same-type-vs-response-latency.md) · [plan](s19a-turn-same-type-vs-response-latency/plan.md) · [scorer](s19a-turn-same-type-vs-response-latency/score.py) · [stdlib verifier](s19a-turn-same-type-vs-response-latency/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-same-type-vs-response-latency/score.py --self-test
+python3 -I experiments/s19a-turn-same-type-vs-response-latency/score.py --data-dir "$D" --json-out "$D/t4131.json"
+python3 -I experiments/s19a-turn-same-type-vs-response-latency/check.py --data-dir "$D" --score-json "$D/t4131.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0447`, `p = 0.5913`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4132 · Partner coda duration on same-type vs. different-type turns in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-same-type-vs-partner-dur.md) · [plan](s19a-turn-same-type-vs-partner-dur/plan.md) · [scorer](s19a-turn-same-type-vs-partner-dur/score.py) · [stdlib verifier](s19a-turn-same-type-vs-partner-dur/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-same-type-vs-partner-dur/score.py --self-test
+python3 -I experiments/s19a-turn-same-type-vs-partner-dur/score.py --data-dir "$D" --json-out "$D/t4132.json"
+python3 -I experiments/s19a-turn-same-type-vs-partner-dur/check.py --data-dir "$D" --score-json "$D/t4132.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1632`, `p = 0.2948`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4134 · Partner closing interval (ICI_last) vs. recipient response latency in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-partner-last-ici-vs-response-latency.md) · [plan](s19a-turn-partner-last-ici-vs-response-latency/plan.md) · [scorer](s19a-turn-partner-last-ici-vs-response-latency/score.py) · [stdlib verifier](s19a-turn-partner-last-ici-vs-response-latency/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-partner-last-ici-vs-response-latency/score.py --self-test
+python3 -I experiments/s19a-turn-partner-last-ici-vs-response-latency/score.py --data-dir "$D" --json-out "$D/t4134.json"
+python3 -I experiments/s19a-turn-partner-last-ici-vs-response-latency/check.py --data-dir "$D" --score-json "$D/t4134.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1664`, `p = 0.0257`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4141 · Within-whale post-buzz pause duration vs. next RC opening interval in S299R (Exploratory)
+
+[Result](../theories/current/s299r-buzz-pause-vs-next-rc-ici-first.md) · [plan](s299r-buzz-pause-vs-next-rc-ici-first/plan.md) · [scorer](s299r-buzz-pause-vs-next-rc-ici-first/score.py) · [stdlib verifier](s299r-buzz-pause-vs-next-rc-ici-first/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-buzz-pause-vs-next-rc-ici-first/score.py --self-test
+python3 -I experiments/s299r-buzz-pause-vs-next-rc-ici-first/score.py --data-dir "$D" --json-out "$D/t4141.json"
+python3 -I experiments/s299r-buzz-pause-vs-next-rc-ici-first/check.py --data-dir "$D" --score-json "$D/t4141.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.3262`, `p = 0.0038`), and `CHECK_PASS max_diff=0.000e+00`.
 

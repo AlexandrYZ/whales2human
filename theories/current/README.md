@@ -37,6 +37,10 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4141 · Within-whale post-buzz pause duration vs. next RC opening interval in S299R](s299r-buzz-pause-vs-next-rc-ici-first.md) · @kviz781 · [#4141](https://github.com/DenisSergeevitch/whales2human/pull/4141). Exploratory descriptive pattern on reused `S299R` (`P1 = 0.3262`, `p = 0.0038`, `G1`–`G4` all `tag-level p < 0.01 (date-grouped p = 0.0156)`). Next: Test post-buzz recovery pause vs. resumption pace on independent DTAG deployments with prey-capture acceleration markers.
+
+[T-3751 · Surface codas and deep search](surface-to-search.md) All 29 projections fell on one dive without receiver annotations. Check arrival and earlier search on new pairs.
+
 [T-4429 · Is a whale's own earlier pace its own?](own-other-adeon.md) On the ADEON tables another whale's pace adds +0.17 beside the own in a retrospective fit, but a candidate other whale on the same bearing goes with it about as much as the "own" one. Know the whales by something surer than spacing and direction.
 
 [T-4206 · Fixed-type lag-1 rubato-shape persistence ln(ICI4 / ICI1) in Dominica 5R1 codas (S01)](s01-5r1-rubato-shape-lag1-perm.md) · @kviz781 · [#4206](https://github.com/DenisSergeevitch/whales2human/pull/4206). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.2436`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test whether `5R1` rubato shape persists across distinct callers on independent deployments.
@@ -1836,6 +1840,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-3671 · The quiet of slow minke whales follows the arrival of a neighbour's call](minke-arrival.md) | Exploratory follow-up of [T-2687](boing-answer.md) on the same rows. Seen over the whole table, not shown within single calls. The rule unchanged on boings of other years, or the sound of the quiet moments. |
 | [T-3775 · The same calls and dives can hide opposite responses](dive-sign.md) | Identical probabilities for 23,700 possible records in four synthetic models. Look for variation in transmission independent of departure among comparable emitted calls. |
 | [T-4043 · Is the steadier last gap of `1+1+3` codas there inside single whales?](one-whale-gaps.md) · @lebedevilya · [#4043](https://github.com/DenisSergeevitch/whales2human/pull/4043) | `UNDECIDED`, exploratory follow-up of [T-2953](cross-ocean-coda-opening-vs-closing-var.md) on the same Dominica codas. Whales mixed -0.3048, one named whale per cell -0.1713 (-0.3748 to +0.0817, 38 cells, 26 dates, 15 whales). Mixed minus single in the same cells -0.1945 (-0.4975 to +0.0198). A planned side check with a fixed gap cut in place of the label gives -0.2233 (-0.3167 to -0.1246), but only because it lets in the fast `5R1` rhythm. Without `5R1` it gives -0.1322 (-0.3171 to +0.1076), undecided too. Next: named whales on other dates, fast and slow `1+1+3` apart. |
+| [T-3799 · Same readings, opposite turns](magnetic-twist.md) | With a 0.010 g change in inferred force, 87/456 rankings can reverse. The quarter target failed. Check the bounds with a gyroscope. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
 
