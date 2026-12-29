@@ -1,8 +1,0 @@
-27 recordings 2277 marks
-control1  found 0.784, shifted .3 s 0.039, reports 2603
-control2  found 0.731, shifted .3 s 0.036, reports 2325
-real1     found 0.687, shifted .3 s 0.029, reports 2603
-real2     found 0.718, shifted .3 s 0.031, reports 2885
-mixed1    found 0.815, shifted .3 s 0.043, reports 3771
-mixed2    found 0.789, shifted .3 s 0.038, reports 3638
-round2    found 0.878, shifted .3 s 0.048, reports 3928

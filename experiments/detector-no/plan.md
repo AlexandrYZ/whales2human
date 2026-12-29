@@ -1,6 +1,6 @@
 # Plan: teach a click detector "no" as well as "yes"
 
-Our plan of 28 December 2026, copied unchanged below. It was locked by checksum on our own computer before the first training (SHA-256 14f5c22f50367b454e7a9ca4d8d3f48f4f1cce38432306d95959a336a1973cf5) and became public after the score. The files and folders it names are ours and mostly not public. The arm "real" is an earlier training of ours, of 25 December; the [result page](README.md) gives its numbers.
+Our plan of 28 December 2026, copied below with one change, the heading line (`# Plan: real Hawaii …` became `## real Hawaii …`). The exact locked file is [plan.locked.md](plan.locked.md). It was locked by checksum on our own computer before the first training (SHA-256 14f5c22f50367b454e7a9ca4d8d3f48f4f1cce38432306d95959a336a1973cf5) and became public after the score. The files and folders it names are ours and mostly not public. The arm "real" is an earlier training of ours, of 25 December; the [result page](README.md) gives its numbers.
 
 ## real Hawaii minutes laid over other sound, with that sound marked "no"
 28 December 2026, before any new network was scored. Ideas 1 and 2 of `../IDEAS.md` (BirdCODE; synthetic scenes).

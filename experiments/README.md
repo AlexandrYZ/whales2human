@@ -65963,4 +65963,4 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 ## Teach a click detector "no" as well as "yes"
 
-[T-4477](detector-no/README.md) · [plan](detector-no/plan.md) · [every network](detector-no/networks.csv). The recipe for the marks is on the page; the programs need our own tables.
+[T-4477](detector-no/README.md) · [plan](detector-no/plan.md) · [every network](detector-no/networks.csv). `cd experiments/detector-no && uv run --with numpy python replay.py` repeats the decision from [grouped counts](detector-no/counts/), expect [this output](detector-no/replay.txt). Training and scoring need our own tables.
