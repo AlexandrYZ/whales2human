@@ -6,13 +6,13 @@
 
 ## Abstract
 
-A third screen recovered **744 of 3,077 joint misses** across 10,000 synthetic targets and added seven alarms on 10,000 paired backgrounds. But the full rule now fired on **6,622 of the 10,000 backgrounds**. Only 63 recovered targets were weak. We therefore tried the third screen alone. Even allowing it to randomize its threshold, it could recover at most 11.815% and 6.283% of weak targets at an expected 1% background alarm rate in two further simulations. These are sharp limits for the scores in this experiment. They do not measure performance on whales.
+A third screen recovered **744 of 3,077 joint misses** across 10,000 synthetic targets and added seven alarms on 10,000 paired backgrounds. But the full rule now fired on **6,622 of the 10,000 backgrounds**. Only 63 recovered targets were weak. We therefore tried the third screen alone. Even allowing it to randomize its threshold, it could recover at most 11.815% and 6.283% of weak targets at an expected 1% background alarm rate in two further simulations. In this mixed condition the nominal weak amplitude was 1.054–1.674 before channel and pulse gains, against a colored-noise scale of 1.4875–2.0125 plus other interference. These are sharp limits for the scores at these settings. They do not measure performance on whales.
 
 ## Why count windows where everyone said no?
 
 A second observer may face the same echo or weak signal as the first. [T-4446](shared-review.md) showed how an earlier miss selects hard cases. [T-4464](hidden-audits.md) and [#4976](https://github.com/DenisSergeevitch/whales2human/pull/4976) explain what stays uncertain when only disagreements are verified. We ask whether another look can rescue those joint misses at low total cost. The strongest competing explanation is that the rule appears cheap because it leaves an expensive baseline untouched.
 
-For each artificial scene we generate a target and a paired background with the same nuisance conditions. A target corresponds to a simulated five-pulse emission in a direction chosen before generation. A sensor mask can erase a pulse. A background lacks that target and can contain another train. The decision is due at the end of 256 ms. Every primary window gets an answer. The simulation supplies ground truth, including all agreements.
+For related start and grouping failures see the [detection guide](start-detection-guide.md). For each artificial scene we generate a target and a paired background with the same nuisance conditions. A target corresponds to a simulated five-pulse emission in a direction chosen before generation. A sensor mask can erase a pulse. A background lacks that target and can contain another train. The decision is due at the end of 256 ms. Every primary window gets an answer. The simulation supplies ground truth, including all agreements.
 
 S uses a fixed spatial alignment. X also looks for rhythm and a second train. The baseline raises an alert if either score is at least 0.5. M examines local phase and energy around peaks, with access to the nominal direction and training on similar mixtures. We kept each baseline alert and added one after two negatives if M scored at least 0.93. All scores are model outputs without field calibration.
 
@@ -40,6 +40,21 @@ We gave the detector the advantage of choosing its best threshold **after** seei
 
 These mixtures attain the bounds. Their budget holds in expectation. They may exceed it on an individual draw. The [certificate and replay](../../experiments/joint-rescue/mixture.py) apply to thresholds chosen independently of the current window. A new score or a policy using additional evidence can escape this limit.
 
+## What changed after review?
+
+**Signal level matters.** Following [@YevgeniyMovsesov's review](https://github.com/DenisSergeevitch/whales2human/pull/4992#pullrequestreview-6548906768), we [fixed a test in advance](https://github.com/eugeneasib/whales2human/blob/d5c05d734af96a81d00eff3021158b0c7dbbe3dd/experiments/joint-rescue/level-plan.md). On fresh artificial indices we held M, its cutoff and each background fixed. We removed scenes with a replacement train present only on the negative side so that subtracting the background isolates the target, including any echo. The shared competitor remained.
+
+- N kept 1,191 of 2,000 originally weak pairs. At half, original and double target amplitude, M detected 10, 123 and 940. Doubling produced 818 gains and one loss. The matched backgrounds gave eight alarms.
+- V kept 1,186 of 2,000. The same counts were 14, 69 and 734. Doubling produced 667 gains and two losses. The matched backgrounds gave eight alarms.
+
+The median ratio of target energy to background energy over the original full window was −26.45 dB in N and −26.29 dB in V. Doubling amplitude adds about 6.02 dB. The lower bounds on the paired gain were 60.73 and 48.18 percentage points, both above the planned ten. These bounds condition on the trained detector and the restricted generator. An amplitude change can alter the conclusion even when background alarms stay fixed. The original weak-target limits still apply to their original tables.
+
+**M alone found more weak targets at the same total alarm count.** At the old pair's high alarm counts in the strict trial, choosing M's cutoff separately on each panel after scoring found 1,700 versus 979 weak targets in N and 1,923 versus 1,583 in V, each out of 2,000. This spent 2,146 and 3,177 alarms on 4,000 backgrounds. The direction supplied to M and the closer training distribution remain advantages.
+
+With one fixed cutoff per method chosen on both strict panels for at most 40 alarms each, the pair found 16 and 3 weak targets. M found 226 and 114. Moving those cutoffs to other artificial indices gave M 198 and 130 weak hits with 37 and **41** alarms per 4,000 backgrounds. The pair found 12 with 33 alarms in N and 3 with one alarm in V. V exceeded the limit. Neither method reached 1,000 weak hits in either repeat. These are exploratory checks. [Methods and exact output](../../experiments/joint-rescue/README.md#review-checks).
+
+**The platform discrepancy remains open.** [@vivogf's macOS arm64 repeat](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8188534097) gave 768 recoveries from 3,168 misses and 6,522 total background alarms. Our Linux reference gave 744 from 3,077 and 6,622 alarms. In both panels the published alert-mask hash prefixes differed for S and X and agreed for M. We have no macOS run of our own. The earlier threshold limits were reproduced there. No particular library, platform or training step is established as the cause.
+
 ## What else failed?
 
 **Changing the second detector.** Replacing X with the directional detector R reduced joint misses from 2,154 to 780 in N and 2,235 to 963 in V per 11,250 targets across nine conditions. But in the combined V stress condition misses rose from 244 to 456 per 1,250. A global 80% response quota let R answer just 479 and 717 of 2,500 mixed windows. Against an aligned, retrained X, the upper bound on growth in echo false alarms in N reached 2.98 points, above the one-point limit. [Six comparisons](../../experiments/joint-rescue/stats/guard.txt) show how the baseline matters.
@@ -50,7 +65,7 @@ These mixtures attain the bounds. Their budget holds in expectation. They may ex
 
 ## Interpretation and limits
 
-A nominal direction, matched training conditions, an erased pulse at a shared location, nearly opposed rivals and a balanced test can all favor a particular implementation. N and V share one simulator. Original results are exploratory. Only the randomized-threshold analysis was specified here before computing it, on reused scores. No animal identity, biological replication, listener response or progress check follows.
+A nominal direction, matched training conditions, an erased pulse at a shared location, nearly opposed rivals and a balanced test can all favor a particular implementation. N and V share one simulator. Original results are exploratory. In the original report only the randomized-threshold analysis was specified here before computing it, on reused scores. The later amplitude test had a separate prospective plan. No animal identity, biological replication, listener response or progress check follows.
 
 The [statistical appendix](../../experiments/joint-rescue/stats/README.md) gives identical aggregate tables with opposite decisions after regrouping and a 21-group counterexample to nominal coverage. Intervals for artificial draws cannot substitute for field uncertainty.
 

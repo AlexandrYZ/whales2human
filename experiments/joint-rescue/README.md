@@ -61,6 +61,25 @@ For the nine-condition checks we drew 5,000 paired resamples within condition an
 
 R reallocation used 5,000 whole-pair draws within strength, lower tail 0.025 per panel. The separate H trial used 5,000 whole-pair draws within condition. Its lower gain bounds against the forced 50% error were 34.65 and 30.50 points. All simulations are conditional on fixed fitted models. No across-study multiplicity or independent field replication is claimed.
 
+## Review checks
+
+[Study](../../theories/current/joint-rescue.md#what-changed-after-review) · [Plan for the amplitude test](level-plan.md) · [Output](review.txt) · [Earlier simulator](https://github.com/eugeneasib/whales2human/tree/06e769174eec6b95ed0f8f6319bad7ce3cb5d119/experiments/joint-rescue)
+
+After `run.py all` above, in the same directory and shell, run
+
+```sh
+python3 -IB review.py --work "$work" --jobs 3 > "$work/review.txt"
+diff -u review.txt "$work/review.txt"
+```
+
+If the original run failed its count check after writing the scores, keep the failure. Run `python3 -IB review.py --work "$work" --masks-only` for the six mask fingerprints without requiring the reference digests. The full check requires exact hashes for T, fit_local, both add arrays and both strict arrays. It recomputes all three scores on the first 40 strict pairs per panel. No models or score files are included.
+
+1. **Can M replace the pair?** On the strict arrays we compare M with max(S,X). At each budget keep the lowest observed cutoff feasible on the specified panel or panels, with equality included. Count all tied scores together. Check the decisions again by excluding the (budget + 1)-th highest background score and its ties, taking the stricter boundary across panels. The separate comparison against max(S,X) at 0.5 matches the total alarm count exactly in each panel. Those M cutoffs spend 1,221 and 1,788 alarms on backgrounds of weak pairs versus 989 and 1,561 for the pair.
+2. **Two denominators.** Limiting overall alerts on backgrounds to 40/4,000 in each panel allowed M 23/2,000 on weak-pair backgrounds in N. Constraining only the latter to 20/2,000 in each panel instead gave M 221 and 112 weak hits, the pair 19 and 17. Now the pair spent 53/4,000 overall in N. For a second diagnostic start at M ≥ 0.93. Randomly alert after a negative with probability (pair alarms − M alarms)/(backgrounds − M alarms), separately in each panel. In V the expected gain over the pair on weak targets changes from +18.60 when matching all background alarms to −7.49 when matching weak-pair background alarms. This is a different, deliberately noisy rule. It illustrates how the comparator changes. Only the expectation is matched.
+3. **Fixed cutoffs.** Carry the common overall cutoffs from strict, max(S,X) ≥ 0.9950054070386335 and M ≥ 0.8762359465326037, to mix indices 80000–83999 inclusive. Both are forced decisions on 4,000 target-background pairs per panel, 2,000 of them weak. Check at most 40 background alarms and at least 1,000 weak hits in each. S never fires there. The S/X joint counts in [review.txt](review.txt) give neither, X only, S only and both. All cutoff comparisons use known outcomes or previously inspected repeats.
+4. **Level.** On new indices follow the [separate plan](level-plan.md). Count each scene once for the difference between double and original amplitude. Each panel's lower bound subtracts sqrt(2 log(40)/n) from the mean paired difference. The two one-sided bounds cover both gains together with at least 95% confidence under independent synthetic draws conditional on the fitted model and eligibility. A second calculation using separate batches for each amplitude agreed on all counts and the median ratios.
+5. **Portability.** Following [the independent check](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8188534097), take the first 16 hex digits of SHA-256 on each add alert vector in row order as unsigned bytes at cutoffs 0.5, 0.5 and 0.93. Matching prefixes do not establish equal scores. As a sensitivity check, change one selected training value of T to the next larger representable value. For S use zero-based row 4576, column 3 in float32. For X use row 25020, column 8 in float64. With the original fit, both edits left training alerts unchanged. Refitting on the altered input and scoring the original T changed 93 and 75 of 27,000 decisions at 0.5. We selected these examples after searching. They show a possible mechanism, without estimating its frequency. To isolate the actual mismatch compare T, the fitted splits and test features across systems separately.
+
 ## Sources and credit
 
 [S4992M](../../SOURCES.md#s4992m) · @eugeneasib with OpenAI Codex (2026). Original simulator, scores and method checks under the project MIT license. Code and package pins here specify the version. Codex constructed the scenes, fit models, audited counts via alternate calculations and wrote the report. Independent calculations use the same input and do not constitute an independent laboratory replication.

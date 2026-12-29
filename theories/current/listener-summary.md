@@ -22,6 +22,7 @@
 | | move less regularly after sharper changes between click gaps? | Adding gap order raised eight-second movement entropy forecast error by 0.39% on 69 paired codas. The model left 45 forecasts unchanged. | [T-4091](../failed/gap-order-motion.md) |
 | | keep swimming longer before gliding on descent? | **Open.** Two of seven dives on one date matched an earlier descent for movement and recent calls. Neither pair had two measurable transitions to weak motion. | [T-426 previous descents](stroke-pause.md#previous-descents) |
 | | swim harder? | No rise seen, 154 calls. After a silence undecided | [new tags](../failed/other-voice-strokes.md), [T-1493](woken.md) |
+| | slow its hunting clicks relative to an earlier window? | **Open.** In 53 bouts with the same listening direction, the outer log interval changed by +0.0021 against −0.0265 at shifted times. The 95% interval for the difference includes zero. [Matching earlier pace](../../experiments/pace-flanks/history.md) can cover at most 24 of the required 27 starts. | [T-4666](pace-flanks.md), audit of [T-3198](https://github.com/DenisSergeevitch/whales2human/pull/3198) |
 | | resume stroking during a glide? | Open. All five surface cases already showed repeated tag motion. Only one low-motion comparison at any depth, with repeats in both windows. | [Partner calls](partner-fluke.md), [cycle audit](../failed/glide-return.md) |
 | | show a separate movement contribution for each overlapping coda? | In a model allowing a different contribution per coda, overlapping windows can hide opposite type differences on the same movement trace. | [T-3973](roll-separation.md) |
 | | change depth, rotation or course in 10 or 60 s? | Not shown. All three together, in all whales, after 1 coda in 3 would have been found | [T-1816](../failed/heard-codas-next-move.md) |
@@ -41,6 +42,7 @@
 | | turn toward the buzz site after its own chase? | Open. In 21 forecasts the previous ordinary train always lay on the same side. Only 13 next heading steps could be scored. | [T-3748](chase-side.md) |
 | | turn away from the other heading? | No stable sign. On the one pair diving together both readings reversed when we excluded recent buzz marks on the listener, leaving eight cases. | [T-3847](../failed/relative-swimmer-turn.md) |
 | **clicks on the hunt** | follow its pace? | Not shown. At most about 5% of the change. Choosing the closest direction over pooled history raised error by 0.065% on 1,882 forecasts. The sign changed with coverage. | [T-1171](side-by-side.md), [coverage check](../failed/pace-memory.md) |
+| | click at a pace like the tracks heard before it began? | In the Gulf, earlier tracks predicted pace on 64 targets. Without the busiest run, dropping the closest pace saved 14% but the worst choices of returns for each target cost 21%. | [T-2560 return audit](../../experiments/gulf-returns/README.md) |
 | | change its next interval with the other train’s beat? | Open. Adding phase raised forecast error from 35.77 to 36.03 ms on 1,528 Atlantic marks. The test missed its sensitivity requirement. | [Hawaii](past-phase.md), [Atlantic](frozen-directions.md) |
 | | change its pace by more, in either direction, next minute? | None of three cues cut squared error by 5% across two Atlantic sites. Later cues did better in two of three comparisons on 497 cases. | [T-3091](../failed/pace-change-warning.md) |
 | | end its own hunt within ten minutes when the other speeds up? | The speedup saved 0.84% of the error against a 3% target at 708 forecast moments. The target tag's own history beat both models that used the two tags' histories. Only listed clicks were tested. | [T-3348](../failed/paired-hunt-pace.md) |
@@ -64,6 +66,8 @@
 | | have a different ranking of turns? | **Open.** 87 of 456 rankings can reverse under a 0.010 g change in inferred force with identical readings. | [T-3799](magnetic-twist.md) |
 
 **Next pursuit depth.** On five other pairs outside the Mediterranean trio, [the first buzz beyond B’s range](../failed/buzz-frontier.md) beat B’s visited edge twice in 26 forecasts. Both approaches began before the rapid clicks on the proposed clocks. Look for arrivals while B is moving away.
+
+**Companion coda and vertical gap, 29 December 2026.** The gap closed by at least 10 m in 41 of 57 deep, separated windows on three reused Dominica dates. Continuing both animals' pre-coda movements also crossed 10 m in every one. Measure each wearer's own movement against its preceding trajectory and verify sound arrival on new synchronized tags. [T-4219 attribution audit](../../experiments/deep-coda-gap-attribution/README.md)
 
 **Buzz depth, 26 December 2026.** In the [within-hunt audit of T-2061](../../experiments/buzz-hunt-control/README.md), the three directions selected for apparent approaches kept +3.86 to +6.99 m at the same depth order. Matching hunt phase reduced all three. They share two recipients on two reused dates. The next test needs measured arrivals and the recipient's pursuit history.
 
@@ -116,11 +120,19 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 **A third direction cannot exclude selective loss.** In a [two-recorder calibration at Blake](../failed/joint-gap-witness.md), another train continued through 51 of 133 planted joint pauses and through the same 51 selective losses. The second recorder exposed all selective losses but could itself miss both tracks. Only one natural forecast had a match.
 
+**A nearby direction can carry the same rhythm.** In [two gaps at Blake](coda-two-recorders.md), the expected sector of the second recorder had at most one mark. Looking 15° to the side found six in each, including a triplet at the prior pace. Only seven directions had a unique pre-call link.
+
 **A control where hearing is certain.** *Added 25 December 2026 in [#2814](https://github.com/DenisSergeevitch/whales2human/pull/2814):* for hunting beaked whales the companions were counted on the listener's own tag. One more of them foretells less than 0.15 SD of change in the listener's depth in the next minute. For its pauses that holds only just, and its click level is undecided ([T-2814](../failed/heard-company.md)).
 
 ## These are not hundreds of separate answers
 
 Of 318 pages picked by topic and title and read in full, 303 ask the question at least in part: 131 after buzzes, 108 after codas. **275 of the 303 (91%) use, at least in part, the Dominica tags of 2014 to 2016 or the Norwegian tags.** 56 name one and the same table, of four pairs tagged in 2019.
+
+**Two different questions can use the same seconds of depth.** On three
+Dominica dates, [102 of 123 reversal forecasts](shared-pressure.md)
+used future readings also scored for ascent. Only 68 started at the
+same tick. On the one date when the preceding ending helped, all three
+calls behind the gain shared readings.
 
 **Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived. On the two 2017 pairs, [nine of 218 warnings](../../experiments/buzz-receipt/README.md) came too soon for both seconds of the buzz cue under a 1 km error allowance per position. None of the 18 delayed search endings was ruled out at its own deadline.
 
@@ -157,7 +169,9 @@ In the [first-start check](../failed/buzz-entry.md), 27 of 81 positive targets w
 - **A cue that works before it exists.** In 90 dives a companion's *next* hunt told more than the one just heard ([T-1369](../failed/companion-depth.md)). Try the event after the decision too.
 - **Deleting shared clicks can make two apparent pauses.** In [T-2679](../failed/s429c-paired-pause-synchrony.md), 129 of 8,235 forecasts where both measures changed supplied 69% of a small gain. In the [T-3149 audit](../../experiments/shared-gap-accounting/README.md), the earlier pause on the other tag raised error by 0.118% on 7,649 rows with unchanged pause measures.
 - **A missing beat can precede the warning.** In [Blake case 7](../../experiments/ble-pause-clock/README.md), restoring one peak 6.5 ms before the cue reset the clock used to predict a pause.
+- **Two time estimates can share a bad link.** In a [three-buoy check](third-buoy.md), estimates agreed within 0.125 ms while the linked marks were 827 ms apart. A direct arrival could differ by about 90 ms at most. Check travel times before using an inferred beat to score a pause.
 - **A fade was no reliable warning.** In [six Blake file pairs](../failed/ble-beat-loss.md), the last level predicted 24 of 37 one-sided misses. A trend and its reverse each predicted 25. In one example a weak pulse filled the gap at one recorder while the other kept all three beats.
+- **A second recording can tell us where to check a gap.** In [1,439 gaps at Blake](across-the-gap.md), transferring the timing from another recorder led to 1,172 four-channel matches. Local changes in pace gave 534. Check the waveform before scoring a pause. A match may be an echo.
 - **Strangers pass as partners** when their first hunts begin together, in 52% of made-up studies by one usual way of counting chance ([T-1930](strangers.md)).
 - **The receiver hears a different interval.** In [T-4400](before-reply.md) even a 220 ms gap was too short for a reply if at least one earlier direct and reflected pair belonged to B. A different assignment allowed a reply. At 20 m/s a path exists for [all 720 orders of the six interior pairs](before-reply.md#can-one-path-fit-all-the-earlier-pairs) in this example. Check the individual pulse and the path before interpreting a later peak.
 - **Clocks and lists.** Seconds of clock error turn signs. One click may be listed for both whales. A call that is not listed is not silence. Even the published role and link decisions can use later marks. In the [T-2913 deadline audit](../failed/paired-spacing-prefix.md), five of 600 decisions changed when only completed marks were available at issue. In a [two-tag check](../failed/click-source-clocks.md), allowing just ±5 ms left the earlier side open on all 116 singly credited codas from 31 March and 1 April 2015.
@@ -172,6 +186,8 @@ A [third-listener check](../failed/third-listener.md) adds an example outside th
 ## What would settle it
 
 **Balance the state before playback within groups.** [T-3914](../failed/playback-restarts.md) uses Rendell’s Chile table. The three same-day comparisons of restarting after quiet give 0, +50 and −100 percentage points for a clan match. Requiring the same preceding count and playback size leaves at most one disjoint pair.
+
+[Breathing after a coda](breath-window.md) needs the individual breath times. Two Azores drawings point to the same post-dive interval, but the shorter sound record may end too soon to verify it.
 
 Sound and movement of two whales of one group, on new days. If one call in five makes the listener briefly move much more, a test needs **12 days with at least 10 calls after a silence, or 19 days with at least 5**, for an 80% chance, which is about 40 days of recording, and these are still lower bounds ([T-1331](../../experiments/listener-days/README.md)). A silence there means 21 s without any marked coda, the listener's own included. A full reaction to 1 coda in 5 asks for 20 to 24 new days ([T-1816](../failed/heard-codas-next-move.md)).
 
