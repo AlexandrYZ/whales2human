@@ -1855,6 +1855,10 @@ Expect both frozen gates `FAIL` on `reused_s63w` and combined evaluation (`Witne
 
 **T-3881 · Hidden track labels** · @eugeneasib · [#3881](https://github.com/DenisSergeevitch/whales2human/pull/3881) · Moving and fixed 3° sectors both recovered 10 of 12 continuations. Removing each target's labelled peaks gave six substitutes for moving 3°, five for fixed 3° and ten for fixed 9°. The rotated control recovered none. [Report and replay](ten-second-tail/README.md) · [Plan](ten-second-tail/plan.md) · [Output](ten-second-tail/result.txt). Review update. The pooled comparison failed on a 10/12 tie. The per-date criterion was not evaluable because the second date has no labels. Seven reference tracks supply twelve queries.
 
+## T-4687 · Which half of the extra ring carries the clicks?
+
+[Result](../theories/failed/side-of-gap.md) · [Plan](side-of-gap/plan.md) · [Full replay](side-of-gap/README.md). Run `python3 -I experiments/side-of-gap/score.py` for the [two-recorder screen](side-of-gap/link-results.txt) with NumPy. Run `python3 -I experiments/side-of-gap/score_calls.py` with NumPy and SciPy for the [coda check](side-of-gap/calls-result.txt).
+
 ## T-3540 · Which clocks preserve tempo persistence?
 
 [T-3540 · Which clocks preserve tempo persistence?](tempo-merge/README.md) · [Plan](tempo-merge/plan.md) · Run `python3 -I experiments/tempo-merge/run.py R.csv C.csv PRIVATE_DIR` and `check.py` with the same inputs. See the report for fixed-bin and uncertain-time witnesses.
