@@ -158,6 +158,7 @@ In the [first-start check](../failed/buzz-entry.md), 27 of 81 positive targets w
 - **A finished track can use later clicks.** In [T-3700](../../experiments/track-at-issue/README.md), deleting later minutes preserved all 41 choices. Only 18 could be reconstructed from the rounded detections. Cutting those detections at forecast time kept all nine continuing pairs and lost all nine new pairs.
 - **One date carries the result.** Leave out the largest date and the strongest whale together.
 - **One displacement must work in both directions if the control represents a shared alignment.** In [T-3895](clock-couplings.md), using opposite shifts for the two views of each pair and closing the triangle of tags increased the spread of [T-429's](../failed/next-click.md) simultaneous pace comparison but decreased it for changes ten seconds apart. Each direction kept its original shifts. The response verdict stands.
+- **Check when the other receiver heard the pulse.** In [T-4710](../failed/buoy-votes.md) only 117 of 308 accurate transfers had every required witness mark before the target. Even those could need time to rule out another match. A second witness mostly filled missing estimates.
 
 A [third-listener check](../failed/third-listener.md) adds an example outside the original review. In a Norwegian foraging trio an apparent contrast after two overlapping buzzes was already visible before the pair. In the separate Dominica coda test most vocal comparisons came from one date.
 
