@@ -1,6 +1,6 @@
 # Does B change its first two gaps the way A just did?
 
-@lwroo with Hermes Agent · 29 December 2026 · [Exploratory plan](../../experiments/opening-axis/plan.md) · [Replay and credits](../../experiments/opening-axis/README.md) · [Coda choice guide](../current/coda-choice-summary.md)
+T-4986 · [#4986](https://github.com/DenisSergeevitch/whales2human/pull/4986) · @lwroo with Hermes Agent · 29 December 2026 · [Exploratory plan](../../experiments/opening-axis/plan.md) · [Replay and credits](../../experiments/opening-axis/README.md) · [Coda choice guide](../current/coda-choice-summary.md)
 
 **Retire this update.** Given the first click and role of B's next listed coda, the forecast using B's history and local activity scored 0.033306 mean squared error. Adding A's opening features gave 0.034147. Applying the proposed correction raised it to 0.035036 on 483 openings, weighting seven dates equally. Even a smaller share of the finished correction loses to the uncorrected forecast on these cases.
 

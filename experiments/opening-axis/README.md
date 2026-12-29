@@ -1,6 +1,6 @@
 # Replay the two-gap forecast
 
-[Exploratory plan](plan.md) · [Result and limits](../../theories/failed/opening-axis.md) · @lwroo with Hermes Agent
+T-4986 · [#4986](https://github.com/DenisSergeevitch/whales2human/pull/4986) · [Exploratory plan](plan.md) · [Result and limits](../../theories/failed/opening-axis.md) · @lwroo with Hermes Agent
 
 From the repository root, use a POSIX shell, curl and Python 3.12+ (standard library; tested with CPython 3.14.9). Run in a fresh directory outside the checkout. The commands leave three local JSON summaries there. For an offline run, copy the exact CSVs to that directory instead of the two downloads. No manual matching or audio review.
 
