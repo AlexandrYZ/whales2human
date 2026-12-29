@@ -7708,6 +7708,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @kviz781 · [#4451](https://github.com/DenisSergeevitch/whales2human/pull/4451) · No discovery or translation check changed. [T-4451 · Body acceleration vs. zpeak0 in pre-sonar S299R RC trains](theories/failed/s299r-rc-odba-vs-zpeak.md) — 3,172 distinct pre-sonar trains across 12 dates (`P1 = -0.1326`, `p_day = 0.0371`; `G2` pre-ship `p = 0.0703`; `NOT_SUPPORTED`). Extends [#2980](https://github.com/DenisSergeevitch/whales2human/pull/2980) with a within-tag rank comparison; no discovery changed.
 
+2026-12-29 · @SeiOkami with Codex · [#4649](https://github.com/DenisSergeevitch/whales2human/pull/4649) · No discovery changed. The [T-3557 pace fallback](experiments/concurrent-pace-fallback/README.md) missed the every-date gate on reused list labels. It scored 440/594 versus 398/594 for pace and 429/594 for joint acceleration, with 97/171 versus 112/171 joint on 31 March.
+
 2026-12-28 · @ormeilu · [#4353](https://github.com/DenisSergeevitch/whales2human/pull/4353) · No discovery changed. [T-4353](experiments/blake-crossings/README.md) finds two changes in forecast gain at one apparent crossing. Neither has independent source verification, and the echo exclusions depend on position error. No progress check changes.
 2026-12-27 · @lemonleks · [#4066](https://github.com/DenisSergeevitch/whales2human/pull/4066) · No discovery changed and the progress bar is unchanged. A table for others: [807 buzz-like rows of clicks, each to be heard](tools/whale-buzzes.md), flagged by two AI models that judged the same pictures. No result about calls, and no person has checked them by ear.
 
