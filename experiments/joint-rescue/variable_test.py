@@ -77,6 +77,7 @@ def test(get, wide, old_cut, fits, thresholds):
     caps, recovery, timing = [], [], []
     calls = {t: {} for t in 'NV'}
     replacements = {}
+    audit_scores = {}
     for arm in ('silent', 'double', 'free', 'linked', 'side', 'same'):
         for t in 'NV':
             x, alt = get(t, arm, 90000, 8000 if arm in ARMS else 2000)
@@ -89,6 +90,7 @@ def test(get, wide, old_cut, fits, thresholds):
             if arm not in ARMS:
                 print('STRESS_CAP', t, arm, ok)
                 continue
+            audit_scores[t, arm] = s
             calls[t][arm] = hits
             caps.append(ok)
             if arm in ('silent', 'double'):
@@ -106,6 +108,9 @@ def test(get, wide, old_cut, fits, thresholds):
     assert len(caps) == 8 and len(recovery) == 4 and len(timing) == 2
     print('caps', caps, 'gain', recovery, 'repair', all(caps) and all(recovery))
     print('timing', timing, all(timing))
+    # Separate diagnostic added after the initial extreme-condition counts.
+    from thresholds import audit
+    audit(audit_scores, cut)
 
 
 def main(jobs):
