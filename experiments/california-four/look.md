@@ -47,3 +47,5 @@ Written on 29 December 2026 after the outcome above and before the sound of this
 **The single recorders.** Of 11,104 recordings 231 pass the look ([single_looked.csv](single_looked.csv), [single_looked.txt](single_looked.txt)). 121 of them, on 91 days of a recorder, have a row with a whale's rhythm, 62 a row of ten clicks or more ([single_rhythm.csv](single_rhythm.csv), [single_rhythm.txt](single_rhythm.txt)). Most are at the sites E, N, A2 and H. Some of these can be machines, too, and three quarters of the recordings were not looked at.
 
 **A fault of version 4, seen in the rehearsal.** The reading program was tried on two recordings that T-3412 had opened before. In one of them, SOCAL 19-E, 2 November 2007, the recorder ticks 50 times a second, 6 to 8 dB over the noise, and version 4 and the mended version made 944 lines of 21. [no_ticks.py](no_ticks.py) finds such a clock in the faint sounds and takes the ticks off the list. It is a draft, tried on known sound only.
+
+**How it went on (29 December).** The four recorders are left out, their plan ([plan-judge.md](plan-judge.md)) stops there. The test runs at the single recorders, [plan.md](plan.md).
