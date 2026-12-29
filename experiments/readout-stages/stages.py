@@ -82,7 +82,7 @@ def verdict(interval, neutral):
 
 
 def points(values):
-    return " ".join(f"{100 * x:.5f}" for x in values)
+    return " ".join(f"{100 * x:z.5f}" for x in values)
 
 
 def report(votes):
@@ -132,7 +132,7 @@ def run():
         check_endpoints(rate, votes)
         results[rate] = votes
     print("#4678 LL and NN checked. Methods LL NL LN NN. Matrices in percent, fit then test 0 -1 +1.")
-    print("Contrasts in points, mean and 95% interval. H compares LN to NL on D.")
+    print("Contrasts in points, mean and 95% interval. H is LN minus NL. The stage rule uses H on D.")
     for rate, votes in results.items():
         for level, i in (("original", 1), ("lower", 3)):
             for j, op in enumerate(("D2", "I")):
