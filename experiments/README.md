@@ -68166,3 +68166,15 @@ python3 -I experiments/s19a-ipi-vs-mean-ici/check.py --data-dir "$D" --score-jso
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0214`, `p = 0.6859`), and `CHECK_PASS max_diff=1.388e-17`.
 
+### T-4199 · Within-coda final vs. opening IPI ratio ln(IPI_last / IPI_first) in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-within-coda-ipi-last-vs-first.md) · [plan](s19a-within-coda-ipi-last-vs-first/plan.md) · [scorer](s19a-within-coda-ipi-last-vs-first/score.py) · [stdlib verifier](s19a-within-coda-ipi-last-vs-first/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date, `65535` filler excluded) outside the repository.
+
+```bash
+python3 -I experiments/s19a-within-coda-ipi-last-vs-first/score.py --self-test
+python3 -I experiments/s19a-within-coda-ipi-last-vs-first/score.py --data-dir "$D" --json-out "$D/t4199.json"
+python3 -I experiments/s19a-within-coda-ipi-last-vs-first/check.py --data-dir "$D" --score-json "$D/t4199.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0015`, `p = 0.5328`), and `CHECK_PASS max_diff=8.674e-19`.
+
