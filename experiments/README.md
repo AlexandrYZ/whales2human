@@ -58992,6 +58992,17 @@ P="$D/env/bin/python"; E=experiments/same-depth-again
 
 Expect 201 cases, -0.048, p .0001. `after.py` was chosen after the score.
 
+### T-1566 follow-up · Vertical pace changes within overlapping dives
+
+[Plan](paired-vertical-pace/plan.md) · [Report](paired-vertical-pace/report.md) · [Movebank accessory archive](https://doi.org/10.5441/001/1.rj857167). With Python 3.11 and NumPy 1.26.4, use the pinned `accessory.csv.zip` from that archive. Set numerical library thread counts to one.
+
+```sh
+python -I -X utf8 experiments/paired-vertical-pace/run.py "$D/accessory.csv.zip"
+python -I -X utf8 experiments/paired-vertical-pace/check.py "$D/accessory.csv.zip"
+```
+
+Expect 204 anchors, 43 overlaps, eight blocks and a planned excess of +0.058532. The [post hoc block-weight diagnostic](paired-vertical-pace/report.md#post-hoc-comparison-of-block-and-overlap-weights) gives −0.019394 with equal overlap weights.
+
 ## T-2870 · How much weight should the latest dive get?
 
 [Result](../theories/current/dive-transfer.md) · [plan](dive-transfer/plan.md) · [commands and credits](dive-transfer/README.md#replay)
@@ -69256,6 +69267,44 @@ python3 -I experiments/slowdown-heldout/posthoc_regions.py "$D"   # post hoc, th
 
 About a minute each. Expect `VERDICT (frozen rule): INCONCLUSIVE`, S28V 2019-20 gain `+0.03873` (CI `+0.01700` to `+0.06191`), S782M gain `-0.12389` (CI `-0.17745` to `-0.06867`), and the same numbers with `recount verdict: INCONCLUSIVE` from the recount. From `posthoc_split.py` expect, for S28V, `part at clicks with S = 0: +0.03523` and `S alone 0.502`; from `posthoc_regions.py`, `BAL 8%, HEL 92%`. Fixed seed 20261225, no manual step.
 
+## Clock residual caller
+
+[Result](../theories/current/clock-residual-caller.md) · [Plan](hear-who-residual-plan.md) ·
+[Expected output](hear-who-residual-output.txt) · [Post hoc output](hear-who-residual-posthoc-output.txt) ·
+[Second-review output](hear-who-residual-side-output.txt) · [Excerpt table](hear-who-residual-excerpts.tsv).
+Needs S19A `retag.csv` ([S19A](../SOURCES.md#s19a-retagged-deployment), SHA-256 in
+[inputs.sha256](inputs.sha256); the scripts check it). Python 3.13.14, numpy 2.5.5; the recount
+uses the standard library only. No manual steps.
+
+```sh
+python3 -I experiments/hear_who_residual.py "$D/retag.csv" experiments/hear-who-residual-output.txt experiments/hear-who-residual-excerpts.tsv
+python3 -I experiments/hear_who_residual_check.py "$D/retag.csv"
+python3 -I experiments/hear_who_residual_posthoc.py "$D/retag.csv" experiments/hear-who-residual-posthoc-output.txt
+```
+
+Expect τ = 2.0 ms, held-out 27/29 agree (0.931), 9 excerpts, bootstrap 0.750–1.000,
+verdict INCONCLUSIVE; 119a/b double credits {Y: 35, abstain: 2}; post hoc Theil–Sen 28/30.
+
+Post hoc, after independent review (recording-file pairs as the unit):
+
+```sh
+python3 -I experiments/hear_who_residual_review.py "$D/retag.csv" experiments/hear-who-residual-review-output.txt
+```
+
+Expect 4 file pairs held out, file-pair bootstrap 0.826–1.000 and exact flip p 1/16 for the frozen rule.
+The recount also prints 144 matched, 84 single credits and the same 1/16.
+
+Post hoc, after a second review (what the rule names: motion allowance of #81, excerpt or coda,
+neither credits, line zero, slopes and file steps, agreements by cue):
+
+```sh
+python3 -I experiments/hear_who_residual_side.py "$D/retag.csv" experiments/hear-who-residual-side-output.txt
+```
+
+Expect 0 of 29 held-out decisions (0 of 22 development) clearing the allowance, nearest line coda
+3.9–298.2 s; 28 of 29 in excerpts with |median| ≥ 2 ms; within-excerpt rule 6/7; neither credits
+named 15 of 17 held out; 078a/c slopes 101–658 ppm; 119a/b agreements 4/4 in `sw119a001_3844`.
+
 ## T-3799 · How much of a turn do two sensors determine?
 
 [Result](../theories/current/magnetic-twist.md) · [Plan](magnetic-twist/plan.md) · [Proof](magnetic-twist/geometry.md) · [Input and replay guide](magnetic-twist/README.md).
@@ -69433,3 +69482,37 @@ python3 -I experiments/partner-bout-termination/score.py --data-dir "$DATA_DIR" 
 python3 -I experiments/partner-bout-termination/check.py --data-dir "$DATA_DIR" --null-dir /tmp/partner_bout_termination_nulls --score-json experiments/partner-bout-termination/results.json
 ```
 Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT` (`n = 729`, `17` dates; `ln_dur_partner` `beta = -0.00103`, `p = 0.9700`, `0/20` `turned` / `0/20` `family`; `type_match` `beta = -0.00673`, `p = 0.7333`, `1/20` `turned` / `0/20` `family`), and `CHECK_PASS max_diff=5.690e-16 verdict=NULL_OR_NO_ANSWER_ARTIFACT`.
+
+## T02 · A lull under changing caller labels
+
+[Result and replay](lag-deficit.md) · [Exploratory plan](lag-deficit-plan.md). On the retained S01 starts in [#1027](https://github.com/DenisSergeevitch/whales2human/pull/1027), 365 close pairs across labels suffice for a pooled deficit one to three seconds apart against the short shifts with up to five labels. The following rebound can reverse if membership of label 1 may change.
+
+## Killer-whale DTag pairs
+
+[Report](kw-dtag.md) · [plan](kw-dtag-plan.md) · sources [S1850K](../SOURCES.md#s1850k-killer-whale-tags) (Zenodo 13308835, reused) and [S-KW-DTAG](../SOURCES.md#s-kw-dtag-resident-killer-whale-dtag-audio) (the audio records 13333019 and 13328931). Standard library, plus pandas for the two recounts and SciPy for the optional prh loader. Downloads are about 20 MB: three files, MD5-checked against Zenodo, and 49 header fragments of 4 KB (23 for the first audit, 26 more for the post hoc check).
+
+```sh
+D="$HOME/whales2human-inputs/S-KW-DTAG"
+python3 -I experiments/kw_dtag/fetch.py "$D" 13308835 foraging_data.csv oo11_224bprh50.mat oo11_248aprh50.mat
+python3 -I experiments/kw_dtag/heads.py "$D/heads" 13333019 oo09_237c011.dtg oo09_237c012.dtg oo09_237d012.dtg oo09_237d021.dtg oo10_261a011.dtg oo10_261a022.dtg oo10_261m01.dtg oo10_261m06.dtg oo10_265a011.dtg oo10_265a022.dtg oo10_265m01.dtg oo10_265m14.dtg
+python3 -I experiments/kw_dtag/heads.py "$D/heads" 13328931 oo11_224a011.dtg oo11_224a031.dtg oo11_224b031.dtg oo11_224b033.dtg oo11_244a011.dtg oo11_244a022.dtg oo11_244b022.dtg oo11_244b024.dtg oo11_248a011.dtg oo11_248b011.dtg oo11_248b023.dtg
+python3 -I experiments/kw_dtag/check.py "$D"
+python3 -I experiments/kw_dtag/recount.py "$D"
+```
+
+`fetch.py` prints the SHA-256 of each file. Compare them with the same file names in [orca-side/inputs.sha256](orca-side/inputs.sha256), the S1850K hashes of #1850. Compare the header fragments with [kw_dtag/heads.sha256](kw_dtag/heads.sha256). Expected from `check.py`: 1,727 dive rows, 25 deployments (20 NRKW, 5 SRKW), 6 deep noisy dives on 4 whales with 5 lacking capture, then six same-day pairs (four `same tag -> sequential`, two `different populations`) and `usable listener pairs (rules 1 and 3): 0`. `recount.py` is written separately. It forms pairs from every same-day deployment in the table and prints the same counts and `usable pairs 0`. Manual step: the false-killer-whale overlap comes from Table 1 of the paper, not from the data files.
+
+Post hoc, after review: `python3 -I experiments/kw_dtag/overlap_all.py "$D"` fetches or reuses the first and last header of all 25 deployments (49 fragments, hashes in `kw_dtag/heads.sha256`) and checks all pairs. Expected: `D = 0:45:06.333333`. With the clock as read, 0 different-tag pairs overlap. With every header that disagrees with its file-name day shifted back 24 h, 1 pair overlaps (oo10_261a and oo10_261m, NRKW with SRKW, 49 min) and 0 same-population pairs reach ≥ 10 min. Shifting only tag 244 in 2010 gives 264m and 265m with 382 min, a scenario the report explains is inconsistent.
+
+Post hoc, after independent review (run after `overlap_all.py`, which fetches the 26 extra fragments):
+
+```sh
+python3 -I experiments/kw_dtag/recount_all.py "$D"
+P="$HOME/whales2human-inputs/S1869P"
+mkdir -p "$P"
+curl -L -o "$P/case_study_1_data.csv" https://raw.githubusercontent.com/EvanSidrow/PHMM/5e2512ff7ca29e9c84dd9ff436df850f6cca1aa8/case_study_1/dat/case_study_1_data.csv
+python3 -I experiments/kw_dtag/s1869p_pairs.py "$P/case_study_1_data.csv"
+```
+
+`recount_all.py` is a separate recount of `overlap_all.py`. Expected as in [kw_dtag/recount_all.txt](kw_dtag/recount_all.txt): 49 headers checked with no problems, 300 pairs (66 same tag, 234 different, 154 of those in one population), the three overlap counts of `overlap_all.py`, and a smallest same-population gap of 12.7 h (oo14_263m and oo14_264m). `s1869p_pairs.py` reads the 2020 table of S1869P (open #1869; the repository `evsi8432/PHMM` now redirects to `EvanSidrow/PHMM`; no licence stated, so the file is not copied here). It checks the SHA-256 that #1869 records. Expected as in [kw_dtag/s1869p_pairs.txt](kw_dtag/s1869p_pairs.txt): 11 whales, 2,169 dives, dive starts overlapping for L87-L88 463 min, D21-D26 274 min and R48-R58 76 min.
+
