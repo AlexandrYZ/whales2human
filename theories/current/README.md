@@ -28,6 +28,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Do short click gaps predict extra projected closing? | [Projected pair motion](mauritius-relative-motion.md) · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) and [alignment of predicted rises](rise-alignment.md) |
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
+| Who made this coda, and how far can the caller label be trusted? | [Caller labels](caller-label-summary.md) |
 | Does a male's slow click tell anything about other whales, or about his own next move? | [Male slow clicks](slow-click-summary.md) |
 | Is the timing error in a repeated coda fixed in milliseconds or in percent? | [Timing error](timing-error-guide.md) · [#4032](https://github.com/DenisSergeevitch/whales2human/pull/4032) |
 
@@ -474,7 +475,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3422 · Testing an early BLE AMAR384 north on the next recording](ble-departure-heading.md) · @eugeneasib · [#3422](https://github.com/DenisSergeevitch/whales2human/pull/3422). 45 calibration blocks gave a test median error of 0.87° on 107 blocks. The earlier published north did even better at 0.38°. Large centre or tilt changes can reverse the pass. Repeat the heading check on another approach with measured source and receiver positions.
 
-[T-3626 · A turn after the slow click](steering-onset.md) remains open. A whole-track statistic gave positive intervals in 253/300 trials with imposed drift throughout and 108/300 from the first click. The later score is −0.002 (−0.161 to +0.166) on 195 pairs. The sensitivity gain depends on the imposed change.
+[T-3626 · A turn after the slow click](steering-onset.md) remains open. A whole-track statistic gave positive intervals in 253/300 trials with imposed drift throughout and 108/300 from the first click. The later score is −0.002 (−0.161 to +0.166) on 195 pairs. The sensitivity gain depends on the imposed change. [Returning to the old path](../../experiments/turn-return/README.md) can make a temporary approach contribute negative drift.
 
 [T-3207 · Adjacent coda gaps across paired views](interior-gap-covariance.md) found a small negative between-tag difference covariance on 243 reused codas alongside positive covariance across views. The cause needs waveform-linked independent picks on additional paired encounters.
 
