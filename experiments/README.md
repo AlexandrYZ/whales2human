@@ -1473,6 +1473,8 @@ python3 -ISB experiments/two-clocks/quick.py
 
 [T-3956 · Regional rhythm at fixed type](recheck-s782m-shared-type-regional-rhythm-block-transfer/README.md) · [Frozen plan](recheck-s782m-shared-type-regional-rhythm-block-transfer/plan.md) · [Theory](../theories/current/mediterranean-regional-rhythm.md). Replay the score and independent check with pinned S782M CSV outside the checkout. Expect 3 scorable pairs of 5, and visit error 0.07602 vs 0.09635 on 19 date pairs.
 
+[T-2681 · Hellenic close opening and marked call length](../theories/current/s782m-opening-length.md) · [Plan](s782m-opening-length/plan.md). Replay with the pinned S782M table and the two scripts in the result. The independent ranks give 238 four-click and 103 longer codas on 22 dates, AUC 0.6288 against 0.5000.
+
 [T-3955 · Two-mark participation](recheck-s01-two-mark-participation/README.md) · [Frozen plan](recheck-s01-two-mark-participation/plan.md) · [#3955](https://github.com/DenisSergeevitch/whales2human/pull/3955). Run the two Python replays with pinned S01 and S19A CSVs. Expect 14 issued windows, nine resolved pairs and zero evaluated dates.
 
 [T-3942 · Coda form coverage](recheck-tempo-shape-architecture-transfer/README.md) · [Plan](recheck-tempo-shape-architecture-transfer/plan.md) · [Result](../theories/current/coda-form-coverage.md). Replay score.py and check.py with the three pinned CSVs in the order given in the experiment README. No uneven form met common support.
