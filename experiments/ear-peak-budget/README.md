@@ -56,3 +56,29 @@ The distinct-peak criterion changed one of 294 fourth-channel selections and fou
 The allocation limit removed 22 aligned and 22 shifted repeat credits across 594 judging assignments, where four shifts supply the latter total. Excess changed in 22 of those assignments. The slots share recordings and may share peaks across tracks, so these are audit counts for the local capacity rule. That rule leaves the original fourth-over-count gain intact here. The fitted-triple comparison still favors the fitted triple. An independent recording with calibrated levels, separate clocks, linked direct paths and a location reference remains the next test.
 
 Use the same `check.py` command with Python 3.11.9, NumPy 2.3.5, SciPy 1.17.1, Numba 0.62.1 and llvmlite 0.45.1. The replay exits successfully and prints `Published replay matches both baselines for all 20 rotations` and `Independent prefix matching and signed gain tally agree`. The [supplemental aggregate output](supplement-output.txt) includes every rotation and minute omission. The same standard-library `verify.py` command also checks the aggregate and prints `Published-stack recount confirmed: +5.64767 pp vs count, -1.12295 pp vs fitting triple.`
+
+## Review follow-up for the changed BCE/FA selection
+
+2026-12-29 · @SeiOkami with Codex · [Review by @DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/4663#pullrequestreview-6541892113)
+
+The [hit table](segment-hits.csv) contains all 297 eligible fit/track/minute rows before rotating the omitted receivers. Track and minute indices start at zero. Each row gives the eligible emission count and four counts per receiver in the order **original aligned / unique aligned / original pooled shifts / unique pooled shifts**. The four shifts are −2, −1, +1 and +2 s. This is enough to reconstruct the count, fourth-channel and fitted-triple rankings and all 20 rows of the [supplemental output](supplement-output.txt).
+
+For BCE/FA, the fit is BCE, F ranks and A judges. The other ten of eleven fourth-channel selections were identical. Here are the two rows that traded places.
+
+| Track | Minute | Change | Emissions | F hits | A hits |
+| ---: | ---: | --- | ---: | --- | --- |
+| 0 | 3 | Enters | 65 | 38 / 38 / 18 / 18 | 15 / 15 / 24 / 24 |
+| 0 | 9 | Leaves | 60 | 40 / 39 / 33 / 33 | 8 / 8 / 9 / 9 |
+
+At minute 9 on F, [peak CSV line 13422](https://github.com/DenisSergeevitch/whales2human/blob/17a427defdd6b1d084c02b253203027dbef7eb91/experiments/echo-ears/arrivals_several.csv#L13422) was the sole candidate for both aligned predictions 56 and 57 in sorted order. The [candidate-edge table](bce-contested.csv) records both edges and marks the greedy assignment to prediction 56. Peak references are physical CSV line numbers including the header. Prediction ordinals start at one after the segment coverage mask. The edge table contains every candidate in the affected matching component and carries no arrival times or coordinates.
+
+The lost credit lowered minute 9’s selector excess from 52.91667% to 51.25000%. Minute 3 stayed at 51.53846%. Their A excesses were 9.58333% and 13.84615% respectively, unchanged under either allocation rule. At 11 retained segments the swap raised the rotation’s fourth-minus-count gain from −1.69931 to −1.31178 points.
+
+From the repository root, use the same published-library stack as in the supplemental replay to regenerate the tables in memory and compare them byte for byte. The second command uses the standard library to reconstruct the rotation rankings and compare all 20 rows with the archived output. It independently checks the contested graph with augmenting-path matching and confirms that the peak references point to receiver F in the pinned table.
+
+```sh
+python -B -I experiments/ear-peak-budget/bce-detail.py
+python -I experiments/ear-peak-budget/verify-detail.py
+```
+
+Expect `All segment hits and BCE contested-peak rows reproduced` and `All 20 rotation rows and the BCE/FA allocation independently verified`. The original fitting and scoring code and archived replays are unchanged.
