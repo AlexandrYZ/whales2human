@@ -1,6 +1,6 @@
 # Does the warm front of the month tell more about where sperm whales are heard than the calendar does? Undecided
 
-29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The plan](plan.md) was public before the counts. Counted once, on 28 December.
+29 December 2026, @lemonleks, [#4930](https://github.com/DenisSergeevitch/whales2human/pull/4930). [The plan](plan.md) was public before the counts. Counted once, on 28 December.
 
 **A published study made a preliminary comparison: months in which sperm whales are heard often go along with the latitude of a warm front that wanders north every summer. So does everything that has a season. We took the usual season out of both. Off California a relation is left and passes our first line, but without the single year 2016 it is weak. On the slope of the Gulf of Alaska it stays just short of the line. So neither place decides.**
 
