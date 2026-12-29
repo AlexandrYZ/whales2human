@@ -116,3 +116,27 @@ Every pull request of @kviz781 on these tables, open or merged, as of 29 Decembe
 - **After the cells were seen:** `rule.py types` was added, the same planting inside every type, to see what reading 3 can find. A strong tilt turns the link round again, so the size of the tilt is searched only up to .5. The remark on type 5R1 of S01 on the page was looked up afterwards.
 - **An older design is in the census too.** Nine older studies score inside date, group, type and clicks. `older.py` recounts their 27 main numbers. Three of them name a cell, the others have none.
 - **The runs from the start.** 52 instead of 40 tables. From the 17th on, cells that do not count there were skipped to save time. On these dealt real tables the pace deal is a little worse than on made-up codas: over 12 of them, 95% of 375 cells with 20 dates or more lie within .056 of 0, the furthest at -.10.
+
+## After the second team, 29 December, 18:40 Warsaw
+
+A second team repeated the cells from this plan with a program of its own and found the faults below. Written before the repaired programs were run.
+
+**Repairs**
+
+1. *Rounding dust was ranked.* Two made-up gaps that both vary less than the common pace have a constant ratio. Its last binary digit still varied (1e-16), and the program ranked it. Now values that differ by less than 1e-9 are equal. A made-up table in which one of the two measures does not vary counts as correlation 0: there is no link in it. A real date in which one does not vary has no score, as before.
+2. *Any number of clicks, duration with first, last or mean gap* now uses the plain deal, as this plan says for single gaps. The program had used the pace deal.
+3. *The 21 coarse days* are now left out as whole days, as this plan says. The program had kept the finer rows of seven of them. We print which words differ.
+
+**Names.** Reading 2 of duration with a ratio, a share or unevenness is a comparison with a model, not with arithmetic as such. It is now called *beyond a common pace*, for a single gap *beyond independent gaps*.
+
+**A second model: tied neighbours.** The first model knows one common pace. [T-2955](../../theories/current/cross-ocean-coda-adjacent-gap-corr.md) showed that neighbouring gaps are tied beyond it. In the second model the correlation of two gaps falls with their distance:
+
+- For each table and number of clicks: the correlation of the ln gaps i and j inside each date with 6 codas or more, averaged over the pairs of one distance h = |i − j| and over the dates: P(h).
+- A date keeps its own strength: its correlation at distance h is P(h) times (mean correlation of all its pairs / mean of P over all pairs), from 0 to .98.
+- A made-up coda: normal numbers with these correlations are drawn for as many codas as the date has. In every gap position the real gaps of the date are then given out in the order of these numbers. So each position keeps exactly its gaps, and only the ties are made up.
+- Giving out so few values weakens the ties a little. Twice, P is multiplied for each distance by (seen in the table / seen in 20 made-up copies), so that the made-up tables show the ties of the real one. Both are printed.
+- Inside a type: the same with the groups of one date and type. Any number of clicks: inside each number of clicks with 4 codas or more. A number of clicks with fewer than 8 groups takes P of the nearest one that has them.
+
+It is used for every relation of duration with a ratio, a share or unevenness, as it is and inside a type, with 400 made-up tables, the same margin of .05 and a Holm family of its own (S19A left out). The first family stays as it was planned. **A relation passes the first model** if readings 2 and 3 are "there" with the same sign, **and passes both** if the two readings against the second model are "there" too, with that sign.
+
+Before we believe it, it is tried on made-up codas like the first: one pace, neighbours tied, gaps tied in two pairs, two whales, types by chance, and a last gap that really follows the pace less. If it errs by more than .06 in a world with one pace or with tied neighbours, the page says so.
