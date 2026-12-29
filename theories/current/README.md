@@ -1947,3 +1947,5 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 
 [T-4890 · Timing with a delayed first path](turning-ray.md) One of the two layered Blake exclusions survives 25 ms extra delay under the original directional assumptions. Two estimates conflict at one peak. · [@weals-theater · #4890](https://github.com/DenisSergeevitch/whales2human/pull/4890)
 
+[T-4896 · Which side of the array?](arrival-check.md) In 45 of 48 probes that passed all four comparisons a direction 6° away passed too. Check the 3° boundary on a wider array. · [@weals-theater · #4896](https://github.com/DenisSergeevitch/whales2human/pull/4896)
+
