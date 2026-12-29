@@ -17,7 +17,10 @@ Where codas of two whales overlap in [S19A](../../SOURCES.md#s19a-retagged-deplo
 
 1. Click times are `TsTo` plus the running sum of the gaps, up to `nClicks` clicks. A gap of 0 counts as a click.
 2. Two rows of one `Tag` with different `Whale` overlap if one starts before the last click of the other. That gives 965 pairs, as in T-2524. (967 if gaps of 0 are skipped. The two extra pairs hang on line 3608 of `sw119b`, which has such a gap and more clicks behind it than its `nClicks` says.)
-3. **A click is shared if a mark of each row lies less than 1 ms from the other.** 223 pairs, 440 rows, 278 pairs of marks, 19 tags. 277 of the 278 are at most 0.1 ms apart, which is the rounding of `TsTo`, and one is 0.91 ms apart, in a pair that shares other clicks as well. So every limit from 0.11 to 1 ms gives the same 223 pairs. The list is [shared-clicks.csv](../../tools/shared-clicks.csv).
+3. **A click is shared if a mark of each row lies less than 1 ms from the other.** 223 of the 965 pairs share a click, 440 rows. All but one of the marks are at most 0.1 ms apart, which is the rounding of `TsTo`. One is 0.91 ms apart, in a pair that shares other clicks as well. So every limit from 0.11 to 1 ms gives the same pairs.
+4. Three more pairs only touch: the last click of one coda is the first of the next, less than 0.04 ms apart, and the rounding sets them just past each other. They have the same fault and count too. **226 pairs, 446 rows, 281 pairs of marks, 19 tags.** Found by a second count, [recount.py](recount.py), after the first version of this plan and before any run on a changed table.
+
+The list is [shared-clicks.csv](../../tools/shared-clicks.csv).
 
 ## Versions of the table
 
@@ -28,11 +31,11 @@ Where codas of two whales overlap in [S19A](../../SOURCES.md#s19a-retagged-deplo
 | `second` | the click stays with the coda that starts second |
 | `drop` | both rows are left out |
 | `clicks` | control for `first` and `second`: for each pair one of its two rows is drawn, and the same places are taken out of another coda, one that shares no click. It has the same tag and number of clicks and overlaps another whale, if there is such a coda |
-| `rows` | control for `drop`: 440 rows that share no click are left out, as many on each tag, overlapping ones first |
+| `rows` | control for `drop`: 446 rows that share no click are left out, as many on each tag, overlapping ones first |
 
 - When a click leaves a row, `TsTo`, `Duration`, `nClicks`, `ICI`, `IPI` follow. Two gaps around an inner click become one. `CI`, `CB` and the four `overlap_pair` columns keep the partner that the authors gave and get the new times. In `drop` and `rows` the row numbers in the derived columns are counted anew.
 - **The coda types stay** (`guy_coda_type`, `decision_tree_coda_type`), because we know no published rule that gives them. No row is lost in `first` and `second`. Nine rows keep only two clicks, and the published table has none below three.
-- [S01](../../SOURCES.md#s01-dominica-dialogues) holds the same calls. `sperm-whale-dialogues.csv` is changed by the same rule (220 of its 943 pairs), `DominicaCodas.csv`, which has no clock, by coda number where all gaps agree. `Results.xlsx` ([S82R](../../SOURCES.md#s82r-recording-identifiers)) stays as it is.
+- [S01](../../SOURCES.md#s01-dominica-dialogues) holds the same calls. `sperm-whale-dialogues.csv` is changed by the same rule (223 pairs), `DominicaCodas.csv`, which has no clock, by coda number where all gaps agree. `Results.xlsx` ([S82R](../../SOURCES.md#s82r-recording-identifiers)) stays as it is.
 - A program that checks a SHA-256 gets that of the published file, as in T-4389.
 
 ## Which programs

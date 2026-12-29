@@ -180,7 +180,7 @@ def make(inputs, out, seed=SEED):
     raw = {name: found[Path(name).name].read_bytes() for name in (S19A, S01, DOM) if Path(name).name in found}
     head, rows, lines = read(raw[S19A])
     versions, clicks, pairs = changes(head, rows, int(seed))
-    print(len({(f[0], f[2]) for f in clicks}), "of", len(pairs), "overlapping pairs share a click,", len(clicks), "clicks,",
+    print(len({(f[0], f[2]) for f in clicks}), "pairs share a click, beside", len(pairs), "pairs that overlap,", len(clicks), "clicks,",
           len({x for f in clicks for x in (f[0], f[2])}), "of", len(rows), "rows")
     others = {name: read(raw[name]) for name in raw if name != S19A}
     same = {name: twins(head, rows, t[0], t[1]) for name, t in others.items()}

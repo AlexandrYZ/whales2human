@@ -1,7 +1,7 @@
 """Which rows of the Dominica coda tables hold a click that stands in the row of another whale too? The list is shared-clicks.csv.
 
   In a program:   sys.path.insert(0, "tools"); import shared_clicks
-                  shared_clicks.rows("S19A")      {line, ...} of the 440 rows that share a click. The header of the file is line 1
+                  shared_clicks.rows("S19A")      {line, ...} of the 446 rows that share a click. The header of the file is line 1
                   shared_clicks.clicks("S19A")    {line: {click: [(line, click) of the other whale, ...]}}, clicks count from 1
   With pandas:    d = d[~(d.index + 2).isin(shared_clicks.rows("S19A"))]          right after read_csv, before any sorting
   The list again: python3 -I tools/shared_clicks.py find S19A.csv DIALOGUES.csv > tools/shared-clicks.csv
@@ -24,7 +24,7 @@ FILES = {
 }
 SAME = 1.0  # ms. Two marks nearer than this are one click (T-2524). Nearly all are nearer than 0.1 ms, the rounding of TsTo
 GAPS = [f"ICI{k}" for k in range(1, 41)]
-COLUMNS = "table", "tag", "line", "click", "other_line", "other_click", "ms_apart"
+COLUMNS = "table", "tag", "line", "click", "other_line", "other_click", "ms_apart", "overlap"  # 0: the two codas only touch
 
 
 def read(raw):
@@ -55,11 +55,12 @@ def shared(head, rows, ms=SAME):
         calls.sort(key=lambda x: (x[0][0], x[1]))
         for i, (a, m) in enumerate(calls):
             for b, n in calls[i + 1 :]:
-                if b[0] > a[-1]:
+                if b[0] > a[-1] + ms / 1e3:
                     break
                 if rows[m][at["Whale"]] == rows[n][at["Whale"]]:
                     continue
-                pairs.append((m, n))
+                if b[0] <= a[-1]:  # or the two only touch: the last click of one is the first of the other, set apart by rounding
+                    pairs.append((m, n))
                 found += [(m, j, n, k, abs(x - y) * 1e3) for j, x in enumerate(a) for k, y in enumerate(b) if abs(x - y) * 1e3 < ms]
     return found, pairs
 
@@ -92,8 +93,9 @@ def main(what, *files):
         name = FILES.get(hashlib.sha256(raw).hexdigest()) or sys.exit(f"{f} is not one of the two files that this list was made for")
         head, r, _ = read(raw)
         tag = head.index("Tag") if "Tag" in head else head.index("REC")
-        for m, j, n, k, ms in shared(head, r)[0]:
-            w.writerow([name, r[m][tag][:6], m + 2, j + 1, n + 2, k + 1, f"{ms:.3f}"])
+        found, pairs = shared(head, r)
+        for m, j, n, k, ms in found:
+            w.writerow([name, r[m][tag][:6], m + 2, j + 1, n + 2, k + 1, f"{ms:.3f}", int((m, n) in set(pairs))])
     print(b.getvalue(), end="")
 
 
