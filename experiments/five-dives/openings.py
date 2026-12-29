@@ -6,25 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import CAMERA, EXPERIMENTS, boat_files, checked, rows, start
-
-
-def extra_names(root):
-    kinds = {}
-    for _, r in rows(root / "S120/IPI_dataset.xlsx"):
-        if r.get("A") == "2016":
-            kinds.setdefault(r["D"].strip(), set()).add(r.get("B", ""))
-    unknown = extra = 0
-    for name, labels in kinds.items():
-        if any(label.startswith("1") for label in labels):
-            continue
-        try:
-            dt = start(name)
-        except (ValueError, TypeError):
-            unknown += 1
-            continue
-        extra += dt.date() in {day.date() for day, _ in CAMERA.values()}
-    print("2016 names, other undated, other on the two dates:", len(kinds), unknown, extra)
+from match import CAMERA, EXPERIMENTS, boat_files, checked
 
 
 def bounds(options):
@@ -36,7 +18,6 @@ def bounds(options):
 
 
 def main(root):
-    extra_names(root)
     files = list(boat_files(root))
     with checked(EXPERIMENTS / "labels-use/dives.csv").open() as f:
         dives = list(csv.DictReader(f))

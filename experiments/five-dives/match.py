@@ -1,5 +1,6 @@
 """Search May 2016 tag dives using only timing, then look up clocks and photographs."""
 
+import argparse
 import csv
 from collections import defaultdict
 from datetime import datetime, timedelta
@@ -7,7 +8,6 @@ import hashlib
 import math
 from pathlib import Path
 import re
-import sys
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
@@ -64,22 +64,45 @@ def start(name):
     stamp = re.search(r"_(20\d{6})_(\d{6})", name)
     if stamp:
         return datetime.strptime("".join(stamp.groups()), "%Y%m%d%H%M%S")
-    return datetime.strptime("20" + re.search(r"_(\d{12})$", name)[1], "%Y%m%d%H%M%S")
+    stamp = re.search(r"_(\d{12})$", name)
+    if not stamp:
+        raise ValueError("missing recording time")
+    return datetime.strptime("20" + stamp[1], "%Y%m%d%H%M%S")
 
 
-def boat_files(root):
-    names, times = set(), defaultdict(list)
+def boat_files(root, systematic=False):
+    names, times, extra = set(), defaultdict(list), defaultdict(list)
     for sheet, row in rows(root / "S120/IPI_dataset.xlsx"):
-        if row.get("A") == "2016" and row.get("B", "").startswith("1"):
-            file = row["D"].strip()
+        if row.get("A") != "2016":
+            continue
+        file, kind = row["D"].strip(), row.get("B", "")
+        if kind.startswith("1"):
             names.add((sheet, file))
-            t = float(row.get("E", "nan"))
-            if math.isfinite(t) and t >= 0:
-                times[file].append(t)
+            target = times[file]
+        elif kind == "systematic recordings":
+            target = extra[file]
+        else:
+            raise ValueError("unknown recording type")
+        t = float(row.get("E", "nan"))
+        if math.isfinite(t) and t >= 0:
+            target.append(t)
     dates = {f: start(f) for _, f in names}
-    print("2016 sheet-files, distinct names:", len(names), len(dates))
+    print("2016 sheet-files, distinct first-click names:", len(names), len(dates))
+    days = {day.date() for day, _ in CAMERA.values()}
+    others = {}
+    extra_only = extra.keys() - dates.keys()
+    for name in extra_only:
+        try:
+            others[name] = start(name)
+        except ValueError:
+            continue
+    print("2016 names, undated extra names, extra names on the two dates:",
+          len(extra.keys() | dates.keys()), len(extra_only) - len(others),
+          sum(t.date() in days for t in others.values()))
+    if systematic:
+        dates, times = others, extra
     for f in sorted(dates, key=lambda f: (dates[f], f)):
-        if dates[f].date() in {dt.date() for dt, _ in CAMERA.values()}:
+        if dates[f].date() in days:
             yield dates[f], sorted(times[f])
 
 
@@ -142,9 +165,12 @@ def train(values, boat=False):
         if not keep or t - ms[keep[-1]] >= 150:
             keep.append(i)
     t = ms[keep]
-    if len(t) < 20 or t[-1] - t[0] < 20000:
-        return None
     return t, raw[keep], np.array(keep)
+
+
+def eligible(train):
+    t = train[0]
+    return len(t) >= 20 and t[-1] - t[0] >= 20000
 
 
 def ticks(ms, step=0):
@@ -154,17 +180,19 @@ def ticks(ms, step=0):
 
 def fit(boat, tag):
     """All offsets in parallel. Each mark can have at most one partner."""
+    last, pad = 600 * 200, 6  # 600 s in 5 ms ticks, padded for ±30 ms
     best = {}
     for step in sorted(range(-16, 17), key=lambda k: (abs(k), k)):
         diff = (tag[:, None] - ticks(boat, step)).ravel()
-        # Index 6 represents offset zero, including a six-tick left margin.
-        diff = diff[(diff >= -6) & (diff <= 120006)]
-        hist = np.bincount(diff + 6, minlength=120013)
+        # Index pad represents offset zero. The window counts both endpoints.
+        diff = diff[(diff >= -pad) & (diff <= last + pad)]
+        hist = np.bincount(diff + pad, minlength=last + 2 * pad + 1)
         prefix = np.empty(len(hist) + 1, dtype=np.int32)
         prefix[0] = 0
         np.cumsum(hist, out=prefix[1:])
         for mode, radius in (("main", 6), ("tight", 3)):
-            scores = prefix[7 + radius:120008 + radius] - prefix[6 - radius:120007 - radius]
+            lo, hi = pad - radius, pad + radius + 1
+            scores = prefix[hi:hi + last + 1] - prefix[lo:lo + last + 1]
             offset = int(scores.argmax())
             count = int(scores[offset])
             if mode not in best or count > best[mode][0]:
@@ -198,44 +226,63 @@ def runs(boat, tag, start_s, choice, radius):
 
 def outcome(dt, first, size, wins, reverse):
     key = max(wins, key=lambda d: wins[d][0])
-    n, step, offset = wins[key]
+    n, _, offset = wins[key]
     rival = max(v[0] for d, v in wins.items() if d != key)
     back = max(v[0] for v in reverse.values())
-    origin, wearer = CAMERA[key[0]]
+    origin, _ = CAMERA[key[0]]
     error = (origin - dt).total_seconds() + key[1] + offset / 200 - first
+    # A tie for first also fails the 20-point margin.
     passes = (5 * n >= 3 * size and 5 * (n - max(rival, back)) >= size
               and dt.date() == origin.date())
     return key, (n, rival, back), error, tuple(passes and abs(error + s) <= 120 for s in (-5, 0, 5))
 
 
-def main(root):
+def main(root, systematic=False):
     dives = {k: train(t) for k, t in tag_dives(root)}
-    photos = list(photographs(root))
-    print("Excluded tag starts:", [k for k, t in dives.items() if t is None])
-    for dt, times in boat_files(root):
+    photos = [] if systematic else list(photographs(root))
+    print("Excluded tag starts:", [k for k, t in dives.items() if not eligible(t)])
+    linked = defaultdict(set)
+    for i, (dt, times) in enumerate(boat_files(root, systematic), 1):
         boat = train(times, True)
-        if boat is None:
-            print(dt, "excluded boat", len(times))
+        who = "-" if systematic or not times else photo_name(photos, dt, times[0])
+        if not eligible(boat):
+            t = boat[0]
+            print(i, dt.date(), "excluded boat: raw, kept, span ms:", len(times), len(t),
+                  t[-1] - t[0] if len(t) else 0, "photo:", who)
             continue
         b = boat[0] - boat[0][0]
         scores = {}
         for key, tag in dives.items():
-            if tag is None:
+            if not eligible(tag):
                 continue
             t = ticks(tag[0] - 1000 * key[1])
             scores[key] = fit(b, t), fit(b[-1] - b[::-1], t)
-        who = photo_name(photos, dt, times[0])
-        print(dt, "original, kept, photo:", len(times), len(b), who)
+        print(i, dt.date(), "original, kept, photo:", len(times), len(b), who)
         for mode in ("main", "tight", "fixed"):
             wins = {d: f[mode] for d, (f, r) in scores.items()}
             reverse = {d: r[mode] for d, (f, r) in scores.items()}
             key, counts, error, flags = outcome(dt, times[0], len(b), wins, reverse)
+            if mode == "main":
+                own_day = [d for d in wins if CAMERA[d[0]][0].date() == dt.date()]
+                day_key, _, _, ok = outcome(dt, times[0], len(b),
+                                              {d: wins[d] for d in own_day},
+                                              {d: reverse[d] for d in own_day})
+                if ok[1]:
+                    linked["date only"].add(day_key)
             print(mode, key, "best, next, reverse:", *counts, "step, offset:", *wins[key][1:],
                   f"clock {error:+.3f}", "".join("Y" if x else "-" for x in flags))
             if flags[1]:
-                print("  retained, raw:", *runs(boat, dives[key], key[1], wins[key],
-                                                3 if mode == "tight" else 6))
+                linked[mode].add(key)
+                run = runs(boat, dives[key], key[1], wins[key], 3 if mode == "tight" else 6)
+                print("  retained, raw:", *run, "photo support:", who == CAMERA[key[0]][1])
+
+    for mode in ("main", "tight", "fixed", "date only"):
+        print(mode, "distinct tag dives:", sorted(linked[mode]))
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--systematic", action="store_true")
+    args = parser.parse_args()
+    main(args.root, args.systematic)
