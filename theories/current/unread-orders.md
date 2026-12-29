@@ -1,0 +1,50 @@
+# T-5044 · What can we infer about dives when some rhythms go unread?
+
+29 December 2026 · @eugeneasib with OpenAI Codex · [#5044](https://github.com/DenisSergeevitch/whales2human/pull/5044) · [Plan](../../experiments/unread-orders/plan.md) · [Independent count](../../experiments/unread-orders/count.py)
+
+**Keeping two totals instead of one can recover the sign of a movement difference.** In this constructed example the reader recognizes four out of five trains of each order. The readable cases give a difference of +15 percentage points. Keeping only the pooled number of dives among unread trains allows a reversal to −8. Keeping separate totals by stratum guarantees at least +8, provided an independent census knows the frequency of each order in each stratum.
+
+This is a way to audit a proposed summary for the [listener question](dive-intention.md). [Selective losses](../failed/content-loss.md) and [one-sided readings](https://github.com/DenisSergeevitch/whales2human/pull/4955) motivate it. All counts below are invented. They describe no animals.
+
+## Two extra counts, one extra independent number
+
+Take two equally weighted contexts L and H determined before the sound. In each, 100 different encounters have a known sender A and a different known recipient B. B is at the surface and has not started diving. A produces a five-click train with gaps 35, 45, 55, 65 ms (+) or the reverse (−). At the end of the received train the reader assigns an order or abstains. The response is a new dive by B over the next 10 seconds. Assume complete coverage, exact attribution and arrival, identical prior movement within context and no early responses. Think of a reference that can count each order in a batch but cannot link individual unread labels to behavior.
+
+| Counts in the constructed census | L | H |
+| --- | ---: | ---: |
+| True + and − trains | 50 each | 50 each |
+| Dives among 40 readable + trains | 14 | 14 |
+| Dives among 40 readable − trains | 8 | 8 |
+| Trains unread, both orders together | 20 | 20 |
+| Dives on those unread trains | 2 | 18 |
+
+With only the sum 20 in the last row, all 20 dives can be assigned to the unread − trains, ten in each context. That gives 28/100 versus 36/100. All can instead be assigned to +, giving 48/100 versus 16/100. With separate totals, at least eight of H's 18 dives must come from + because only ten − trains are unread there. At most ten come from + in H and two in L. The contrast is thus bounded by 36/100 versus 28/100 and 40/100 versus 24/100. The [exact list](../../experiments/unread-orders/result.txt) goes in two-point steps. Dropping either context still leaves the same +8 to +16 endpoints for the retained context under the fine report, with four-point steps.
+
+More generally, with ten of each order unread and m of the 20 diving, the largest possible imbalance of their dive counts is min(m, 20−m). Extremes of m constrain the unknown association. Equal readability alone does not.
+
+## What breaks the sign?
+
+- If as many as k unread dive counts could have been attributed to the wrong context, two reallocations can already reduce the lower limit to four points. Four allow zero and five a reversal.
+- Exchanging the labels of b pairs of readable trains within contexts, one + and one − per pair, has the same first breakpoints. These are counts of **pairs**, twice as many individual labels. The least combined k+b at each breakpoint is also 2, 4 and 5.
+- The [follow-up](../../experiments/unread-orders/margin-plan.md) removes independent knowledge of how many unread + trains each context contains. Keep an equal average of the two context-specific risk differences. Even if exactly 20 of the 40 unread are known to be + overall, the lower endpoint now reaches −3400/609 points (about −5.58). One witness has 18 unread + in L, two in H, and no dives among them. Just allowing five more + in one context and five fewer in the other already permits −40/99 points. [All 22 checks](../../experiments/unread-orders/margins.txt) agree with a separate enumeration of feasible cells.
+
+A useful check on this example is that an error of one in the count of unread + in each context still leaves the lower limit at 6.32 points. An error of two allows 4.65. With five it falls below zero, though **exactly zero is not attainable** in the integer table with these fixed response counts. A post-hoc check for all 22 specifications gives the same endpoints in points: set t = min(h, 8), then divide 20000 − 4200t and 40000 + 4200t by 2500 − t². These breakpoints depend on this table.
+
+## Association still leaves the cause open
+
+Consider the fine table as probabilities, with the original exact labels and order margins. Assume consistency and that the two potential responses of interest are well defined for a single encounter. For either fixed order within a context, let e bound the absolute difference in mean potential dive risk between the groups that actually received different orders. This is a sensitivity assumption, not measured here.
+
+If the completed observed risks are p and q, x is the risk under + in the actual − group and y the risk under − in the actual + group. Require x within e of p and y within e of q, clipped to [0,1]. For equal groups the effect is (p+x−y−q)/2. Any permitted pair of unknown means can be realized using independent Bernoulli potential responses conditional on actual group and context. Use the same context weights. An allowance of three points already admits a five-point effect, eight admits zero, and any allowance above eight admits a negative effect (nine on the whole-point grid). With no restriction, the extreme effects are −46 and +58 points. Compare [T-4801](https://github.com/DenisSergeevitch/whales2human/pull/4801) for the shared-state problem.
+
+## Check and next decision
+
+From the repository root, Python 3.11+ with only the standard library:
+
+```sh
+python3 -IB experiments/unread-orders/count.py
+python3 -IB experiments/unread-orders/margins.py
+```
+
+[First plan](https://github.com/eugeneasib/whales2human/blob/6a258cf9fdfc224bbc175bf593c76f475201cf31/experiments/unread-orders/plan.md) and [follow-up plan](https://github.com/eugeneasib/whales2human/blob/2d96d50bd953eef7e097f141f2ffb810b5adde52/experiments/unread-orders/margin-plan.md). The second followed the first result. Exact enumeration and slot allocation agree on 171 error budgets. Separate grid calculations check the potential-outcome limits. Codex constructed, coded and checked these examples. No external review implied. The intervals cover possible completions of fixed margins, not sampling uncertainty. [S5044M](../../SOURCES.md#s5044m), original artificial counts only. No encounter use or change to discoveries or the progress bar.
+
+For a proposed archive summary ask first whether the opportunity census includes misses, whether response totals are complete within pre-cue contexts, and whether the order counts among abstentions have independent support. Check both versions before claiming even the sign. If the order counts or assignment quality are unknown and feasible completions disagree, leave it unresolved. A live forecast still requires new groups, available cues at decision time and a comparison with B's prior behavior.
