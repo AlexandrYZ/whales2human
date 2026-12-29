@@ -152,7 +152,7 @@ def change(t, v, axis, start, middle, sign):
 def count(groups, keys, signals, held):
     """axes of cells: recording, placement, column, (sum, bouts)."""
     cells = np.zeros((len(keys), MOVES+1, 4, 2))
-    meta, actual = [], []
+    meta, actual, starts_table = [], [], []
     rng = np.random.default_rng(FIRST)
     previous = None
     for index, (station, name) in enumerate(keys):
@@ -174,6 +174,7 @@ def count(groups, keys, signals, held):
             duration = float(row['last']) - first
             bout = not any(first-30 <= other < first for other in firsts)
             starts = (first + offsets) % length
+            by_start = np.zeros((2, 3))  # actual / moved, paired sums X, Y and count
             if not bout:
                 starts = starts[:1]  # verify the full released coda listing only at time zero
             for k in np.flatnonzero((starts >= 15) & (starts + duration + 16 <= length)):
@@ -195,9 +196,13 @@ def count(groups, keys, signals, held):
                 for col, group in enumerate(values):
                     if group:
                         cells[index, k, col] += (sum(group)/len(group), 1)
+                if values[2]:
+                    by_start[int(k>0)] += (np.mean(values[2]), np.mean(values[3]), 1)
+            if bout:
+                starts_table.append((index, line, *by_start.ravel()))
         if (index+1) % 15 == 0:
             print(index+1, 'recordings processed', file=sys.stderr, flush=True)
-    return cells, meta, actual
+    return cells, meta, actual, starts_table
 
 
 def check(study, cells, meta, actual):
@@ -239,11 +244,12 @@ def main():
     a = p.parse_args()
     if a.work.resolve().is_relative_to(ROOT):
         p.error('Keep private intermediates outside the repository')
-    cells, meta, actual = count(*read(a.tables, a.study))
+    cells, meta, actual, by_start = count(*read(a.tables, a.study))
     check(a.study, cells, meta, actual)
     a.work.mkdir(parents=True, exist_ok=True)
     np.save(a.work/'cells.npy', cells, allow_pickle=False)
-    for name, rows in [('recordings', meta), ('listeners', [r[:7] for r in actual])]:
+    for name, rows in [('recordings', meta), ('listeners', [r[:7] for r in actual]),
+                       ('starts', by_start)]:
         with (a.work/(name+'.csv')).open('w', newline='') as f:
             csv.writer(f, lineterminator='\n').writerows(rows)
 
