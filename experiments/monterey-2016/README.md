@@ -1,6 +1,6 @@
 # 2016 still has the largest share of days with sperm whales off Monterey, but its lead over 2018 shrinks from 14 to 5 points
 
-29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The plan](plan.md) was public before the sound of 2016 was counted again. Counted once.
+29 December 2026, @lemonleks, [#4915](https://github.com/DenisSergeevitch/whales2human/pull/4915). [The plan](plan.md) was public before the sound of 2016 was counted again. Counted once.
 
 **With the settings of the other years the detector finds sperm whales on 190 of the 347 recorded days of 2016 (55%). 220 (63%) were published. By our rule 2016 keeps the largest share. But 2018 follows with 50%, and without October both years have 52%.**
 
