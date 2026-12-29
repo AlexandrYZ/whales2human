@@ -82,12 +82,14 @@ def count(lst, folder):
         k = R.get((r["recording"], float(r["mid"]))); r["row"] = bool(k) and float(k["strength"]) >= lim; r["on"] = r["aside"] = False
         if r["row"]: x = float(r["ms"]) / float(k["step"]); r["on"] = abs(x - round(x)) * float(k["step"]) <= NEAR; r["aside"] = abs(x - np.floor(x) - .5) * float(k["step"]) <= NEAR
     n = sum(float(r["strength"]) >= lim for r in R.values()); print(f"1 HALF-MINUTES with a line, without the two ticking recordings: {len(R)}; a row from strength {lim:.2f} on: {n} = {100 * n / len(R):.0f} of 100, by lot 1; in {len({k[0] for k, r in R.items() if float(r['strength']) >= lim})} of {len({k[0] for k in R})} recordings")
+    q = {(r["recording"], float(r["mid"])) for r in L}; u = q - set(R); print(f"  {len(q)} half-minutes have a line. {len(u)} of them have under {FEW} sounds in 30 s, so they could not be asked and count as without a row; {len({(r['recording'], float(r['mid'])) for r in L if (r['recording'], float(r['mid'])) in u and r['finder'] == 'old'})} have a line of version 3, {len({(r['recording'], float(r['mid'])) for r in L if (r['recording'], float(r['mid'])) in u and r['finder'] == 'new' and c.sure(r)})} a confirmed one of the mended version")
     print("2 LINES in half-minutes with a row: on the row, and half a step aside")
     for f, t in (("old", "version 3"), ("new", "mended")):
         for y, s in ((1, "confirmed"), (0, "not confirmed")):
             q = [r for r in L if r["finder"] == f and bool(c.sure(r)) == bool(y)]; v = [r for r in q if r["row"]]; a, z = sum(r["on"] for r in v), sum(r["aside"] for r in v); print(f"  {t}, {s}: {len(q)} lines, {len(v)} with a row, on it {a}, aside {z}; more on it than aside {a - z} = {100 * (a - z) / len(q):.0f} of 100 of all")
     print("3 THE FIND STEP, old and mended, drawn by weeks as in the plan")
     for t, q in (("as counted", L), ("without lines on a row", [r for r in L if not r["on"]]), ("without every half-minute with a row", [r for r in L if not r["row"]])): s = h.step(q, W, 10000); print(f"  {t}:", h.text(s), f"({s[5][1]:+.1f} to {s[5][2]:+.1f})")
+    s = h.step([r for r in L if not r["row"] and (r["recording"], float(r["mid"])) in R], W, 10000); print("  the same without those that could not be asked, too:", h.text(s), f"({s[5][1]:+.1f} to {s[5][2]:+.1f})")
     print("4 RECORDINGS with the most confirmed lines of the mended version on a row")
     G = c.group([r for r in L if r["finder"] == "new" and c.sure(r)], lambda r: r["recording"])
     for k, v in sorted(G.items(), key=lambda a: (-sum(r["on"] for r in a[1]), a[0]))[:10]: print(f"  {k}: {len(v)} confirmed, {sum(r['row'] for r in v)} with a row, on it {sum(r['on'] for r in v)}, aside {sum(r['aside'] for r in v)}; step in the middle {np.median([float(R[k, float(r['mid'])]['step']) for r in v]):.1f} ms")

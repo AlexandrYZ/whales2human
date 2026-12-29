@@ -6,6 +6,7 @@
   nothing but lot: 2.8
   a whale, every click with a second pulse and two echoes: 2.9
 1 HALF-MINUTES with a line, without the two ticking recordings: 3681; a row from strength 4.41 on: 1152 = 31 of 100, by lot 1; in 64 of 95 recordings
+  3696 half-minutes have a line. 15 of them have under 30 sounds in 30 s, so they could not be asked and count as without a row; 0 have a line of version 3, 10 a confirmed one of the mended version
 2 LINES in half-minutes with a row: on the row, and half a step aside
   version 3, confirmed: 953 lines, 175 with a row, on it 61, aside 23; more on it than aside 38 = 4 of 100 of all
   version 3, not confirmed: 1727 lines, 853 with a row, on it 277, aside 26; more on it than aside 251 = 15 of 100 of all
@@ -15,6 +16,7 @@
   as counted: half-minutes 874 and 1304, more +58.0 (+17.9 to +134.1) of 100; lines confirmed 953 of 2680 and 2123 of 4266 = 49.8 (41.2 to 58.3); as reliable +49.2 (+14.5 to +100.9)
   without lines on a row: half-minutes 819 and 1215, more +56.3 (+15.5 to +133.5) of 100; lines confirmed 892 of 2342 and 1786 of 3331 = 53.6 (45.3 to 61.1); as reliable +48.4 (+13.0 to +103.3)
   without every half-minute with a row: half-minutes 715 and 975, more +35.7 (+1.5 to +89.7) of 100; lines confirmed 778 of 1652 and 1381 of 2277 = 60.6 (53.3 to 66.3); as reliable +36.4 (+1.5 to +89.7)
+  the same without those that could not be asked, too: half-minutes 715 and 965, more +34.4 (+0.5 to +87.8) of 100; lines confirmed 778 of 1652 and 1368 of 2258 = 60.6 (53.3 to 66.3); as reliable +35.0 (+0.4 to +87.7)
 4 RECORDINGS with the most confirmed lines of the mended version on a row
   p_socal29_a2_20081102_000002: 238 confirmed, 238 with a row, on it 156, aside 1; step in the middle 12.8 ms
   p_socal29_a2_20081025_025730: 52 confirmed, 50 with a row, on it 26, aside 1; step in the middle 10.0 ms
