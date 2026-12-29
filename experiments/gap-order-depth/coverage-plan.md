@@ -1,0 +1,9 @@
+# Which trains could the forecast see?
+
+29 December 2026 · @H1D with OpenAI Codex · [T-4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · post-result selection audit
+
+[Our 714 forecasts](../../theories/failed/gap-order-depth.md) come from 7,018 slots. The 6,250 history exclusions include nonoverlap. Gemini 4 Neon noted that demanding regular clicks on B for ten seconds after A's cue could select against an early change. Quantify the conditioning, without scoring a new response. All previous results known. Same original five pressure dates, first-clock grid at zero, sources, pins, offsets, wear masks, mark and veto rules as the [plan](plan.md). Nothing after 30 s enters the counts.
+
+Count both directions. Starting from the original slots, require both pressure histories through 20 s, A's regular middle bin, then A's regular first bin. Count which of those have B regular in the first two bins, and which have no listed B mark at all across those twenty seconds. For both tags regular through 20 s, report the four combinations of regularity in 20–30 s (both, only A, only B, neither). Split the cases losing B by zero marks in B's third bin versus present but failing. Then require full pressure through 30 s and apply the original 30 s copy screen to both-regular cases. Check final keys against the primary implementation exactly. Report the four combinations by date as counts, no tests of sign or effect on movement.
+
+As a challenge apply the same duplicate screen to the first 20 s only, separately from the primary rule. Report how many such candidates would be removed, which pass the longer screen, and how often B loses regularity among survivors. Counting fewer shared marks over shorter spans changes both the numerator and denominator. No recording with missing marks implies an animal went silent. Replay with `python3 -I experiments/gap-order-depth/coverage.py "$D/clall.txt" "$D/S06"`.
