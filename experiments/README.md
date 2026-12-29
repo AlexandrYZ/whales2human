@@ -37603,6 +37603,10 @@ switchability and losses from history, augmented model, training
 prevalence and substitution. Singleton dates have no substitute.
 Gain rows give the average reduction, 95% date interval and omission range.
 
+## Which switch counts force shorter gaps? (T02)
+
+[Report and commands](../theories/failed/adjacent-gaps.md#replay) · [Plan](adjacent-gap-bounds-plan.md) · [Phase check](ratio-phase.md). Use the pinned S01 dialogue CSV. Forbid overlapping calls from one label, keeping the impossible line 3508 bout fixed or dropping it. Then excerpt switch counts force shorter pooled gaps between different labels, while tag counts allow reversal. Permitting overlaps also allows reversal within the excerpt constraints.
+
 ## Ordinary wearer openings
 
 [Plan](fourth-cross-audit-plan.md) · [Results](../theories/current/fourth-cross.md#ordinary-wearer-openings)
