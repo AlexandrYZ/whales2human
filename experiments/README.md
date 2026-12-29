@@ -12136,6 +12136,18 @@ improved. Run `python3 -I experiments/pitch-phase/bound.py` without any
 downloads to check why no fixed shift can pass both score thresholds
 on these later pairs. The sum of the gains is at most .003923.
 
+## T-4581 · Four buoys and the other microphones
+
+[Study](../theories/current/layered-clock.md) · [Proof](layered-clock/proof.md) · [Plan and full replay](layered-clock/README.md) · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581).
+The offline example shows why a common arrival order can still leave too little time for a reply. Combined errors leave that example unresolved.
+
+```sh
+python3 -ISB experiments/layered-clock/quick.py
+python3 -ISB experiments/layered-clock/test_layer.py
+```
+
+For the six-date S09 audit, expect 44/47 conditional timing exclusions in horizontal layers. All eight marks passed on side sensors for 8/47 pairs versus 46/111 others.
+
 ## T-4006 · Two marks on each of four buoys
 
 [Result](../theories/failed/buoy-pairs.md) ·
