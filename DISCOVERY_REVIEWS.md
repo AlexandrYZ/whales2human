@@ -7332,6 +7332,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-26 · @ormeilu · [#3382](https://github.com/DenisSergeevitch/whales2human/pull/3382) · No discovery changed. [The coda forecast](experiments/stroke-turnover/README.md) lost under both readings on shared moments. This measurement audit on reused dates leaves the listener check and progress bar unchanged.
 
+2026-12-28 · @ormeilu · [#4310](https://github.com/DenisSergeevitch/whales2human/pull/4310) · No discovery changed. The [previous-dive audit](experiments/descent-coast/README.md) found two pairs matching movement and recent calling on one reused day. Neither had two resolved transitions. The listener stage stays open.
+
 2026-12-26 · [#3385](https://github.com/DenisSergeevitch/whales2human/pull/3385) · No discovery changed. [Earlier links](experiments/stay-clock-support/) support nine of twelve comparisons. The [photo check](experiments/photo-clock-090/) recovers March 31 retrospectively, using later dives. Prior speed or depth ties sound. No new encounter or progress change.
 
 2026-12-27 · @eugeneasib · [#3930](https://github.com/DenisSergeevitch/whales2human/pull/3930) · No discovery changed. T-3930 · [Local hunting phases](theories/current/tactic-phase.md) · The primary threshold passed, but internal persistence is unresolved. Labels use a classifier fitted across held-out and later dives. Project CETI 2024 lacks matching labels and clock fields. No progress check changed. Review update. After @crimeacs’s review we refit 199 local shuffles without final targets. The observed gain of −0.000004 nats beat the mean of −0.000429, but 31/199 draws matched or beat it (adjusted 0.160).
