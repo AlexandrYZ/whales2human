@@ -65172,6 +65172,17 @@ python3 -I $N/windows.py measure $T $D/tables > $D/left.csv                     
 
 [bench.py](no-answer/bench.py) and [shape.py](no-answer/shape.py) check the tables themselves ([plan](no-answer/plan.md#the-tables)). What was filled in by hand cannot be repeated by a program: the reading of the pages in [read.csv](no-answer/read.csv), which has a line and a sentence for each command, the windows in [windows.csv](no-answer/windows.csv), and the last columns of `asserts.csv`, `opens.csv` and `apart.csv`. One agent did it.
 
+## T-4341 Caller labels on one page
+
+[T-4341](../theories/current/caller-label-summary.md) · [Pages read](caller-label-guide/pages.csv) · [Lookup of the numbers](caller-label-guide/lookup.txt). No input outside this repository and no recording.
+
+```sh
+python3 -I tools/check_guide_numbers.py theories/current/caller-label-summary.md --all --chance
+```
+
+The table lists 91 pages: 82 read in full and 9 only in part, which the guide does not cite. `state_on_the_page` is one agent's short wording of the verdict that the page gives itself. The pages were chosen by title and by following links from T-748, T-749, T-750, T-914 and the [list of known faults](../tools/known-faults.md), and eleven were added after a second reading, so other pages on the question can be missing.
+
+
 ## Pace on the way up and down
 
 [T-2991 result](../theories/failed/adeon-updown-pace.md) · [plan](adeon-updown-pace/plan.md) · [blind design run](adeon-updown-pace/design.txt) · [output](adeon-updown-pace/output.txt)
