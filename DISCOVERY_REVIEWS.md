@@ -9,6 +9,8 @@
 
 2026-12-27 · @loglapa · [#3975](https://github.com/DenisSergeevitch/whales2human/pull/3975) · No discovery changed. T-3975 · [Other codas during the forecast](theories/failed/window-codas.md) used three previously examined dates.
 
+2026-12-28 · @alitsvin with Codex · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · No discovery changed. [Two-reflection alternatives](experiments/fram-path/README.md) concern geometry only.
+
 2026-12-27 · @loglapa · [#4015](https://github.com/DenisSergeevitch/whales2human/pull/4015) · No discovery changed. T-4015 · [Reversal test for selected forecast 2729](theories/failed/rise-order.md) failed after one score omission on reused dates.
 
 2026-12-27 · @loglapa · [#4024](https://github.com/DenisSergeevitch/whales2human/pull/4024) · No discovery changed. T-4024 · [Order within a pair of gaps](theories/failed/gap-halves.md) used three previously examined dates.
@@ -54,6 +56,8 @@
 2026-12-28 · @ormeilu · [#4382](https://github.com/DenisSergeevitch/whales2human/pull/4382) · No discovery changed. The [T-3601 simulation](experiments/wave-block-power/README.md) lost more dates under clustered acoustic screening without changing the first qualifying grid sizes. No listener outcome was measured.
 
 2026-12-28 · @ormeilu · [#4383](https://github.com/DenisSergeevitch/whales2human/pull/4383) · No discovery changed. The [Cabrera releases](experiments/paired-release-check/README.md) share one glider survey. The five filename discrepancies concern archive flags. No listener outcome was scored.
+
+2026-12-28 · @weals-theater · [#4437](https://github.com/DenisSergeevitch/whales2human/pull/4437) · [T-4437](experiments/decision-price/README.md) · No discovery changed. An analytical result on artificial answers links a pair of hidden-switch explanations to the least asymptotic mean work. No recording evidence or listener assignment.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
 
@@ -7612,4 +7616,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @katymyk · [#4423](https://github.com/DenisSergeevitch/whales2human/pull/4423) · No discovery changed and the progress bar is unchanged. [A tide later](theories/failed/tide-return.md), the fourth test of [T-1401](theories/current/shared-layer.md), asks if the tide is why four companions drift in hunting depth together. With the second whale one to four tides later their hunts no longer agree: -.07 against +.57 at the same time, 699 matches. The rule set in advance calls that "less than half is the tide". Made-up seas where half of what they share is a tide give so little in under 1% of tries and a quarter in 3 to 7%. A tenth, the size [T-2620](theories/current/tide-by-pressure.md) suggests, cannot be told from none. Exploratory, on used recordings of one group. No sound was used, so this says nothing about calls.
 
 2026-12-28 · @lemonleks · [#4435](https://github.com/DenisSergeevitch/whales2human/pull/4435) · No discovery changed and the progress bar is unchanged. [A sperm whale that is silent for half an hour has nearly always come up in that time](theories/current/after-last-click.md): by public plans a sperm whale that is there has not clicked for half an hour at 14% of the moments in the Gulf of Mexico (2 to 20), and the tag recorded a visit to the top two metres within all 5,429 such windows off Dominica and all but 4 of 1,649 off Norway. It uses that a long gap in the clicks is a visit to the surface ([T-2438](experiments/click-gaps/README.md)) and says nothing on what calls mean.
+
+2026-12-28 · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436) · No discovery changed and the progress bar is unchanged. [Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](theories/current/softer-when-faster.md): inside a track 1.5 dB for half the time between clicks (1.0 to 2.2), counted once by a public plan on 18 recorders. It bears on [T-2963](theories/current/s299r-rc-source-level-vs-pace.md), which found the same sign on tags off Norway and stays undecided, and not on whom a whale answers.
 
