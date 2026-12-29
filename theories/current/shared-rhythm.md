@@ -33,6 +33,8 @@ In [two overlapping rhythms](clock-order.md), a shared change of speed fits all 
 
 [Coverage of marked openings](../../experiments/s07-grid-cue-coverage/README.md) improved on two earlier-cue clocks after joining exact stereo overlaps on one spent date. The audit fell short of its coverage breadth requirement. @SeiOkami [#2366](https://github.com/DenisSergeevitch/whales2human/pull/2366).
 
+The [AMI addressee pace control](../../experiments/ami-addressed-opening/README.md) applied the five-mark pace forecast to people with an annotated addressee and a same-cue bystander. After excluding punctuation tokens in the [post-scoring correction](../../experiments/ami-addressed-opening/README.md#post-scoring-punctuation-correction), 30 of 366 issues supplied two measurable openings against 80 required (originally 12 of 294). The human positive control remains inconclusive. @SeiOkami [#2486](https://github.com/DenisSergeevitch/whales2human/pull/2486).
+
 [Four-call alternation under ambiguous caller credits](../../experiments/credit-consistent-alternation/results.md) had a positive lower bound across 67 windows when dates were weighted equally. On omitting 1 April 2015 or combining it with 31 March, an admissible caller assignment erased the excess. @SeiOkami [#2517](https://github.com/DenisSergeevitch/whales2human/pull/2517).
 
 [A surprising fifth click](../failed/fifth-uncertainty.md) gave little warning of when another role's fifth click would be hard to time. The fixed adjustment lost to uniform rescaling on both sets of reused dates. @venglov ([#2367](https://github.com/DenisSergeevitch/whales2human/pull/2367)).
@@ -323,6 +325,8 @@ The [bottom pressure test](bottom-pressure.md) found two apparent breaks that de
 <a id="key-search"></a>
 
 [None of the 180 stored signals](../../experiments/key-search/README.md) matches the last two broadcasts of Nov 27 at second 7, on any of four buoys. Starts 78 and 79 match only keys 80 and 81 on all four. The speaker was not silent: at each start the four buoys share one sound, different from the other starts. So reordering the stored signals cannot repair the labels. Either they slipped by two and the last two signals were never stored, or other signals were played than the ones saved. **Which signals did the transmitter play that evening?** Only an independent log can tell. Keep these four starts out of tests that rely on the stored voltage. @ERuban · [#3142](https://github.com/DenisSergeevitch/whales2human/pull/3142).
+
+[T-4581](layered-clock.md#a-moving-speaker-exposed-a-failure) recovered the November key discrepancy. The last scheduled entries of three January files also lacked a matching key. This time the cross-buoy test did not find a shared sound. The reason remains open. Picking an earlier supported peak improved January ranging but worsened it on four other dates.
 
 <a id="drive-contrast"></a>
 
