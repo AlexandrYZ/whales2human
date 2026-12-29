@@ -224,6 +224,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4396 · One large date](listener-belt.md) In a balanced artificial forecast, counting one large date narrows the mean interval without improving the chance of a positive lower endpoint. · [@weals-theater · #4396](https://github.com/DenisSergeevitch/whales2human/pull/4396)
 
+[T-4253 · Selecting an apparent listener on a paired date](paired-date-listener-selection.md) gives 17.88% null passage after paired screening vs 2.07% for either control at 15/20 wins. Verify candidate assignment before the cue and keep related groups together. · @SeiOkami with Codex · [#4670](https://github.com/DenisSergeevitch/whales2human/pull/4670)
+
 [T-3944 · Does a sperm whale begin to click when it becomes audible?](already-clicking.md) · @codeproger · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944). Before about half of 841 beginnings at one recorder a faint train is already there, by our counts more than half of them the same whale. [A list](../../experiments/turn-to-starter/results/marks.csv) marks each of 1,272. Try the same search at a second recorder.
 
 [T-4437 · Minimum cost of an adjacency decision](decision-price.md) · [#4437](https://github.com/DenisSergeevitch/whales2human/pull/4437). Can the small-risk limit be approached with a useful finite budget? A first-answer score improves the two guaranteed information rates. · [@weals-theater · #4437](https://github.com/DenisSergeevitch/whales2human/pull/4437)
