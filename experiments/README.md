@@ -67926,6 +67926,17 @@ Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.5567`, `p_day = 0.0005
 
 [Counterexample and replay](pace-slope-check/README.md) · [Plan](pace-slope-check/plan.md) · [Patch for #4429](pace-slope-check/4429.patch).
 
+## T-4432 Travel forecasts on either side of the later click screen
+
+[Plan and derived comparisons](search-mask-complement/README.md) · T-472 and #3940.
+Use Python 3.11+ from the root with the two repository tables.
+
+```bash
+python3 -I experiments/search-mask-complement/score.py | diff - experiments/search-mask-complement/result.txt
+```
+
+Expect no differences. Two of four dates reverse rank.
+
 ## Alignment of predicted rises
 
 [T-4079 plan](rise-alignment/plan.md) · [Replay](rise-alignment/README.md) · [Report](../theories/current/rise-alignment.md). Permute rises in #4046.
