@@ -90,6 +90,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-4231 · Calf listener after a companion coda](calf-listener-depth/README.md) · [Plan](calf-listener-depth/plan.md) · [Score](calf-listener-depth/output.txt) · [Recount](calf-listener-depth/recount-output.txt). On S19A and S06 expect 31 wearer Focal codas, 0 scored cues and verdict `inconclusive`.
 
+[T-4546 · Priorities for fresh observations](observation-priorities/README.md) · [Scope](observation-priorities/plan.md) · [#4546](https://github.com/DenisSergeevitch/whales2human/pull/4546). Check joint support for controls, dates and large depth gaps before observing responses. Compare matched coverage scenarios.
+
 [T-4057 · Companion coda and the listener's depth gap](companion-coda-depth/README.md) · [Plan](companion-coda-depth/plan.md) · [Score](companion-coda-depth/output.txt) · [Recount](companion-coda-depth/recount-output.txt). Needs the pinned S19A table and the eight S06 prh10 files of sw14_119a/b, sw15_078a/c, sw15_090a/b and sw15_091a/b. Expect 0 scored cues, floor missed, `VERDICT: inconclusive`.
 
 [T-4219 · Companion coda and depth gap on three other pairs](companion-depth-other-pairs/README.md) · [Plan](companion-depth-other-pairs/plan.md) · [Score](companion-depth-other-pairs/output.txt) · [Recount](companion-depth-other-pairs/recount-output.txt). On S19A and S06 expect 194 wearer Focal codas, 57 gap-pass cues and 0 scored cues. Verdict `inconclusive`.
@@ -346,10 +348,14 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3601 · Whole-series loss](wave-block-power/README.md) · [Plan](wave-block-power/plan.md) · [Output](wave-block-power/result.txt). At equal retention, 7.92% versus 1.97% of dates lacked three pairs. Run `python3 -I experiments/wave-block-power/check.py` with NumPy 2.3.5.
 
 
+[T-4547 · Independent repeated searches](repeat-search/README.md) · [Plan](repeat-search/plan.md) · [Proof](repeat-search/proof.md) · [Shared failures](repeat-search/blind.md). Two search procedures, with linked hidden labels and randomized pairings.
+
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap/README.md) · [Plan](path-overlap/plan.md) · [Output](path-overlap/result.txt). Timing split 234/240 two-train mixtures and 224/240 inverted copies. A waveform veto kept all 234 and stopped all 224 false splits.
 
 [T-3568 · Forecasting a second path](echo-reply/README.md) · [Plan](echo-reply/plan.md) · [Counts](echo-reply/result.txt) · [Recount](echo-reply/order.txt). One whale supplied 54/95 hits against 22/95. No matched comparison on the second date.
 
+
+[T-4548 · Recovery on unmarked windows](window-recovery/README.md) · [Plan](window-recovery/plan.md). Compare hidden listings and natural omissions in two S08 readings, including a [post hoc joint check](window-recovery/joint-plan.md).
 
 [T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history/README.md) · [Plan](partner-history/plan.md) · [Output](partner-history/result.txt). Ten partner labels changed equal-date scores by −0.00303 bits after shuffling, −0.00098 after removing shared histories and −0.00061 with whole dates held out.
 
@@ -358,6 +364,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3569 · None of 606 short consecutive triples had support on both other receivers](spectrum-views/README.md) · [Plan](spectrum-views/plan.md) · [Output](spectrum-views/result.txt). Allowing intervening peaks after the primary failure gave 17 matches among 91,254 candidates. Only 13 triples from two minutes could be scored.
 
+
+[T-4550 · Louder trains](louder-train/README.md) · [Plan](louder-train/plan.md). Paired searches, repeated backgrounds and sharp threshold coverage bounds at two sites.
 
 [T-3606 · Role verification and sign changes](id-rolecert/README.md) · [Plan](id-rolecert/plan.md)
 
@@ -371,6 +379,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3571 · Removing shared audio changes the pooled sign of a two-back count forecast](older-coda/README.md) · [Plan](older-coda/plan.md) · [Output](older-coda/result.txt). With disjoint triples the pooled gain went from +0.0382 bits on 623 targets to −0.0565 on 283. Equal groups gained 0.0498 with surrogate rank 0.096.
 
+
+[T-4555 · Locating an unmatched click](hidden-click/README.md) · [Plan](hidden-click/plan.md) · [Proof](hidden-click/proof.md) · @weals-theater · [#4555](https://github.com/DenisSergeevitch/whales2human/pull/4555). Test the position after merging both intervals beside a masked mark, with variable rate and rival patterns.
 
 [T-3573 · The right and wrong coda earn the same score on two tags](opening-transfer/README.md) · [Plan](opening-transfer/plan.md) · [Output](opening-transfer/result.txt). Across 16 unclipped pairs, +0.281704 bits for both the adjusted opening and rotated links.
 
@@ -1947,6 +1957,8 @@ python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
 [Signed-step audit](../theories/failed/paired-effort-bound.md) · [Plan](paired-effort-bound-plan.md). Run `python3 -I experiments/paired-effort-bound.py` with Python 3.11+ and the committed #3404 report at 27cff6c5a4. No download needed. Expect six contrasts and upper bounds of about 0.63264% and 0.63689%.
 
 [Unrestricted steps](../theories/failed/paired-free.md) · [Plan](paired-free-plan.md). Run `python3 -I experiments/paired-free.py experiment_clean.RData` with Python 3.11+ and NumPy on S2648R v1. Expect 0.11660%, 0.36749% and 0.76481% on all six dates.
+
+[Sequential updates](../theories/failed/paired-online.md) · [Plan](paired-online-plan.md). Run `python3 -I experiments/paired-online.py experiment_clean.RData` with the same inputs. Expect adapted MSE .110359 and recent .110534.
 
 [Plan](paired-effort-plan.md) · [Results](../theories/failed/paired-effort.md).
 Set D to an external directory containing [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals)
@@ -21627,7 +21639,7 @@ The May pair addendum ([plan](w03-voices-may-plan.md)) needs `sw140b_Coda_27.fla
 
 Expect 3,933 detected clicks. The positive control is **32/74** (fails the 70 % rule), with **14,937** A6/b6 candidates at 6 start times. Verdict *ABSTAIN*. We kept the failed method as frozen rather than retuning it on this clip.
 
-[Whales avoid replying within two seconds](../theories/current/reply-gap.md) uses the S19A table (download as in the [voice marker audit](#voice-marker-audit)). Standard library only; about 10 s.
+[The shortage of starts within two seconds](../theories/current/reply-gap.md) uses the S19A table (download as in the [voice marker audit](#voice-marker-audit)). Standard library only; about 10 s.
 
 ```sh
 python3 -I experiments/reply_direction.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
@@ -21640,6 +21652,8 @@ Expect, on 10 dates:
 - **Δ:** −0.016, date bootstrap −0.162 to +0.328.
 
 Verdict *A supported*. The without-sw061b and no-voice-check runs give the same verdict. A second implementation written only from the [plan](reply-direction-plan.md) reproduced the counts. The plan's criterion for the travel-time explanation had the wrong sign; see the report.
+
+[Can a common clock pass rule A?](reply-wait/README.md) Two simulated whales with no access to each other's calls passed in 176 of 200 panels when half their blocks shared one clock. That example missed the shortage after removing close starts. With a [wider spread](reply-wait/README.md#a-wider-spread) chosen after the result, all five numbers fit separately at about 500 pairs. At [about 1,380 pairs](reply-wait/README.md#more-pairs) one was on the edge when a whale could not overlap itself. Their combination was unusual at both sizes.
 
 ## T-417 Quiet-wearer recruitment
 
@@ -58522,6 +58536,8 @@ python3 -I -B experiments/listener_cycle_stop.py "$D"
 Expect the original 1.131285 gain per 1,000 forecasts, then a slope of −.069462 and gain .008021 on the full marks. Removing disputed credits gives −.049024 and .006308. Under doubling, look for a screened 55-clock power bracket near .1331 and the screened next-start limit .25487. Roundoff can change trailing digits. Two independent implementations checked the grid, fitted phase and forecast. Small exact tests check the power calculations. No manual outcome decisions.
 
 ## Same depth again
+
+[T-1566 and T-2003 · Can a common change lasting hours favour the same dive?](shared-drift/README.md) · [Plan](shared-drift/plan.md) · [Depth comparisons](shared-drift/observed.txt) · [Challenges](shared-drift/challenge.txt).
 
 [Result](../theories/current/same-depth-again.md) · [Plan](same-depth-again/plan.md) · [Expected output](same-depth-again/output.txt).
 Needs `accessory.csv.zip` (46 MB, the file "Sperm whales Gulf of California 2007-2008-accessory.csv.zip") from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D`. Python 3.12.16, numpy 2.2.6, pandas. The first run checks the hash and writes a cache `depth.npz` in `$D`.
