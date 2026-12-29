@@ -18953,6 +18953,9 @@ It prints the same implementation check, per-clan counts, verdicts, field-effort
 ## Companion-date intake gate and arrival-gap separation floor
 
 [Plan](companion-intake-plan.md) · [support audit](companion_support.py) · [synthetic power check](companion_power.py) · [arrival-gap floor](arrival_gap_floor.py) · [theory](../theories/current/companion-addressee.md).
+
+[Selection check](companion-selection.md) · [Worked example](../theories/current/companion-addressee.md#stage-b-what-to-record-before-the-physical-checks): which opportunities to record before the Stage B checks. No recordings needed.
+
 Keep external inputs outside the checkout. Download [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) and [S82R Results.xlsx](../SOURCES.md#s82r-recording-identifiers) into `$D/S82R`. Both scripts verify pinned SHA-256 hashes and keep real acoustic form-vs-companion distances strictly blind.
 
 ```sh
