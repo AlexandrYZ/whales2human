@@ -10303,6 +10303,8 @@ dates with five examples. The zero-lead bound is 4.6229 seconds.
 
 ## Third click forecast
 
+[T-88 · Choosing among six timing cues](third-choice/README.md) · [#4380](https://github.com/DenisSergeevitch/whales2human/pull/4380) · [Plan](third-choice/plan.md). On 461 paired forecasts, expect 24 of 128 artificial labelings flagged before repeating selection and two afterwards. Includes a separate recount.
+
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
 
 ```sh
