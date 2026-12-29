@@ -234,6 +234,40 @@ channels and another reference. Both shifted-time probes also hit.
 The same script prints all pairwise worst excesses for the Jan 4
 example and the contradictory Dec 29 flanks.
 
+### Can the four times come from one point?
+
+Run `python -I experiments/third-buoy/joint.py EXTRA` after the case
+command, or with an empty external directory to fetch only the
+catalogue and track ranges. Without EXTRA it uses the main tracks
+only. P, A, M, B, N are sequential marks with M the gap. The A and B
+labels here denote temporal anchors. Use both witnesses' recorded
+times, the retained target peak and the ordinary D mark. Do not use
+the projected timestamps as arrivals.
+
+[Exact check](https://github.com/Serouce/whales2human/commit/02733f568335eca136200c154bb3e10a3cae01c7)
+and [size of discrepancy](https://github.com/Serouce/whales2human/commit/69d90377d1d184ef2bcd00ffe1e9d11256d03d08)
+were specified in that order after seeing the scores. Expect no exact
+roots. All ten corresponding quadratics had negative discriminants.
+An independent elimination solved for three coordinates as affine
+functions of distance to A using 3 × 3 determinants and 75-digit
+decimal arithmetic. It confirmed all ten signs.
+
+Maximum error over the six pairs at one fitted point, in metres.
+
+| Date | P | A | M | B | N |
+|---|---:|---:|---:|---:|---:|
+| Dec 18 | 0.546 | 0.486 | 0.348 | 0.448 | 0.252 |
+| Jan 4 | 0.487 | 0.732 | 0.814 | 0.509 | 0.356 |
+
+As a separate check, subtract the sensor mean from the coordinates
+and fit the three spatial variables plus one common range offset.
+Minimize the four residuals `range_i − offset − d_i` with a three-point
+numerical Jacobian, starting the offset at half the maximum sensor
+separation and retaining the negative z constraint in the original
+frame. The same ten maximum pairwise errors agreed to 0.0001 m.
+The synthetic test includes both an exactly recoverable source and
+a set of four times passing all pairwise bounds with no common point.
+
 ## Sources and overlap
 
 [S09 WhaleSonic](../../SOURCES.md#s09-whalesonic), Jörg Rychen et al.,

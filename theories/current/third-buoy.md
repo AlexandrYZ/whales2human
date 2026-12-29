@@ -252,6 +252,23 @@ allowance. Neither had a D link. Keeping only admissible flanks gives
 9 vs 6 in 11 gaps and the same 10 vs 3 visible joint matches. Those
 diagnostics leave the published scores and decisions unchanged.
 
+### Can one point explain four arrivals?
+
+In two of the three gaps with a single D mark we also had a second
+witness. After inspecting the Jan 4 example we checked the **actual
+arrival times** on all four buoys at once, including the measured
+target peak. An admissible delay for each pair is necessary but
+insufficient. [Joint check and independent arithmetic](../../experiments/third-buoy/README.md#can-the-four-times-come-from-one-point).
+
+Neither middle had an exact common point in the nominal straight-path
+model. Neither did any of their eight flanking sets. But the discrepancies
+were small. At a fitted point the worst error among the six delays
+was **0.24 ms** on Dec 18 and **0.55 ms** on Jan 4. Even the flanks
+were within 0.50 ms at their own fitted points. We adjusted no arrival
+time. This gives examples of approximate consistency, with no error
+model to separate geometry, propagation and picking errors. There
+is no test here that one animal produced the sequence.
+
 ## What to try next
 
 On new synchronized encounters, reject impossible travel times **before**

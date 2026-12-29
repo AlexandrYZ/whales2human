@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 import numpy as np
+from scipy.optimize import least_squares
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -58,6 +59,26 @@ def solutions(xyz, delays):
     return len(valid), sum(valid)
 
 
+def approximate(xyz, delays):
+    i, j = np.triu_indices(4, 1)
+
+    def errors(x):
+        v = np.linalg.norm(x-xyz, axis=1) - delays
+        return v[i]-v[j]
+
+    def derivative(x):
+        u = x-xyz
+        u /= np.linalg.norm(u, axis=1, keepdims=True)
+        return u[i]-u[j]
+
+    x0 = xyz.mean(axis=0)
+    x0[2] -= np.linalg.norm(xyz[i]-xyz[j], axis=1).max()/2
+    fit = least_squares(errors, x0, jac=derivative, method="trf", loss="linear",
+                        bounds=(-np.inf, [np.inf, np.inf, 0]), max_nfev=2000,
+                        ftol=1e-11, xtol=1e-11, gtol=1e-11)
+    return abs(errors(fit.x)).max(), fit.success
+
+
 def report(folder, tracks):
     for date, rows in arrivals(folder):
         for label, samples in zip("PAMBN", rows, strict=True):
@@ -66,8 +87,11 @@ def report(folder, tracks):
                 t, *coords = tracks[date, dev].T
                 assert t[0] <= tick/16000 <= t[-1]
                 xyz.append([np.interp(tick/16000, t, x) for x in coords])
-            n, below = solutions(np.array(xyz), (samples-samples[0])*1468/16000)
-            print(date, label, "solutions", n, "negative z", below)
+            delays = (samples-samples[0])*1468/16000
+            n, below = solutions(np.array(xyz), delays)
+            error, ok = approximate(np.array(xyz), delays)
+            print(date, label, "solutions", n, "negative z", below,
+                  "max error m", round(error, 5), "converged", ok)
 
 
 if __name__ == "__main__":

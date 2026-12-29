@@ -5,6 +5,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import joint
 from pulse import FS, Marks, detect, lander
 from run import paired, third
 
@@ -49,6 +50,19 @@ def main():
     doubled = Marks(np.r_[d.t, d.t+500][j], np.vstack([d.u]*2)[j], np.vstack([d.v]*2)[j])
     assert evaluate(doubled)["state"] == "ambiguous"
     print("Synthetic transfer, direction, duplicate, disagreement and abstention OK")
+
+    # A known point, then a tetrahedron with pairwise feasible but jointly impossible times.
+    xyz = np.array([[0., 0., -5.], [300., 0., -20.], [0., 400., -15.], [-100., -200., -50.]])
+    ranges = np.linalg.norm(xyz - [235., 200., -45.], axis=1)
+    delays = ranges-ranges[0]
+    assert joint.solutions(xyz, delays)[1] >= 1
+    assert joint.approximate(xyz, delays)[0] < 1e-5
+    xyz = np.vstack([np.zeros(3), np.eye(3)])
+    delays = np.array([0., -.9, -.9, -.9])
+    i, j = np.triu_indices(4, 1)
+    assert np.all(abs(delays[i]-delays[j]) < np.linalg.norm(xyz[i]-xyz[j], axis=1))
+    assert joint.solutions(xyz, delays) == (0, 0)
+    print("Synthetic common source and contradictory times OK")
 
 
 if __name__ == "__main__":
