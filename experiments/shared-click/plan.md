@@ -1,0 +1,62 @@
+# Plan: which results depend on whose click it is?
+
+29 December 2026, by @egbred with Claude Code (Claude Opus 5.6). **Written before any program was run on a changed table.** The scores of the studies themselves are published and known, so this is a rerun after the fact and no test of their claims.
+
+## The fault
+
+Where codas of two whales overlap in [S19A](../../SOURCES.md#s19a-retagged-deployment), one click can stand in both rows ([T-2524](../../theories/current/second-voice.md), `coda-shared-click` in [known-faults.csv](../../tools/known-faults.csv)). One click has one caller, and the table does not say which. **Question: which published results on overlap, turns, replies and calling together change with the answer?**
+
+## Seen before this plan
+
+- The table itself: the distances between marks, the counts below, which columns follow from which.
+- Our scout's count of 223 of 967 pairs and its word search over the programs.
+- Outputs of the programs on the **published** table (stage 1 below), used to write the program that finds the main number. No output on a changed table.
+- [T-4389](../tag-off/late-codas.md), whose runner and rule for a change we take over.
+
+## A shared click
+
+1. Click times are `TsTo` plus the running sum of the gaps, up to `nClicks` clicks. A gap of 0 counts as a click.
+2. Two rows of one `Tag` with different `Whale` overlap if one starts before the last click of the other. That gives 965 pairs, as in T-2524. (967 if gaps of 0 are skipped. The two extra pairs hang on line 3608 of `sw119b`, which has such a gap and more clicks behind it than its `nClicks` says.)
+3. **A click is shared if a mark of each row lies less than 1 ms from the other.** 223 pairs, 440 rows, 278 pairs of marks, 19 tags. 277 of the 278 are at most 0.1 ms apart, which is the rounding of `TsTo`, and one is 0.91 ms apart, in a pair that shares other clicks as well. So every limit from 0.11 to 1 ms gives the same 223 pairs. The list is [shared-clicks.csv](../../tools/shared-clicks.csv).
+
+## Versions of the table
+
+| Folder | What changes |
+| --- | --- |
+| `whole` | nothing |
+| `first` | the click stays with the coda that starts first and leaves the other row |
+| `second` | the click stays with the coda that starts second |
+| `drop` | both rows are left out |
+| `clicks` | control for `first` and `second`: for each pair one of its two rows is drawn, and the same places are taken out of another coda, one that shares no click. It has the same tag and number of clicks and overlaps another whale, if there is such a coda |
+| `rows` | control for `drop`: 440 rows that share no click are left out, as many on each tag, overlapping ones first |
+
+- When a click leaves a row, `TsTo`, `Duration`, `nClicks`, `ICI`, `IPI` follow. Two gaps around an inner click become one. `CI`, `CB` and the four `overlap_pair` columns keep the partner that the authors gave and get the new times. In `drop` and `rows` the row numbers in the derived columns are counted anew.
+- **The coda types stay** (`guy_coda_type`, `decision_tree_coda_type`), because we know no published rule that gives them. No row is lost in `first` and `second`. Nine rows keep only two clicks, and the published table has none below three.
+- [S01](../../SOURCES.md#s01-dominica-dialogues) holds the same calls. `sperm-whale-dialogues.csv` is changed by the same rule (220 of its 943 pairs), `DominicaCodas.csv`, which has no clock, by coda number where all gaps agree. `Results.xlsx` ([S82R](../../SOURCES.md#s82r-recording-identifiers)) stays as it is.
+- A program that checks a SHA-256 gets that of the published file, as in T-4389.
+
+## Which programs
+
+In scope is a program on `main` at `7975f76d1` that reads S19A and its clicks, itself or through an import, and whose own text speaks of overlap, another voice, turns, replies or joining. The words are in `VOICES` of [shared_click.py](shared_click.py). Programs that already speak of shared clicks are in scope too and get a mark. Each program runs once, with its first published command.
+
+**Stage 1, published table only.** 120 s for each. A program is *not run* further, with its reason, if it has no published command, lacks an input, ends in an error, is too slow, or **does not print what is published**:
+
+- its page is the result page that links it (discoveries first, then current, then failed theories), else the README of its folder;
+- its **main number** is the first number of that page that the program prints, in this order: bold text before the first heading, other text before it, the rest of the page. Numbers with three or more digits come before those with two, whole numbers come last. Dates, IDs, limits such as .05 and code do not count. The program picks it, we do not;
+- if there is no such number, or if saved output in the folder has the same lines with other numbers in more than one of ten, the program does not print what is published.
+
+**Stage 2.** The others run on the five changed tables, the fastest first, and once more on the published one, to see what moves by itself. Up to ten that were too slow and matter get 600 s.
+
+## What counts as changed
+
+As in T-4389: **a result changes if the main verdict of its page would be another one by the rule of its own plan.** The program compares:
+
+1. every line of output, against a second run on the published table;
+2. lines with a word of verdict;
+3. the main number, and numbers that change sign or cross .01, .025, .05 or .1.
+
+We read by eye the page and the outputs of every program whose words of verdict differ or whose main number changes its sign, crosses such a limit or moves by more than a tenth, and the lines with the main number of all others that move. We also read ten that do not move, drawn with seed 2524. A result **depends on whose click it is** if its verdict differs between `first`, `second` and `drop`, or between one of them and the published table. If a control does the same, the result depends on losing clicks at all, and we say so. For each such result the controls are drawn 20 more times if a run is short enough.
+
+## What will be reported
+
+One row for each program in scope in `results.csv`, also for those not run. The number of results that stand, those that depend on the repair, by name, and those that we could not compare. **If nothing changes, that is the result,** and the page says so. No page of another author is called wrong: a changed verdict says that the conclusion hangs on a choice that the table leaves open.
