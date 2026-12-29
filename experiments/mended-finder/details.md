@@ -26,11 +26,11 @@ To the [page](../../discoveries/version-4.md). Outputs: [the locked test](../ech
 
 *How to read it: "BLE" is Blake, "SAV" Savannah, "WIL" Wilmington, "HAT" Hatteras, "VAC" Virginia Canyons, "AE22023-705" the Gulf of Maine, "2022" the Northeast Channel. The last row is chance: a line 40 ms beside the whale's.*
 
-## Lines and false lines
+## Lines, and lines left in shaken sound
 
-All sounds are shaken, so no true echo is left and every line is false. The test shook by up to 20 ms, the second reading by up to 40 ms, because strong echoes survive 20. So version 4 and the mended one were not shaken alike. Version 3 has both.
+The times of all sounds are shaken, so echoes should no longer make a line, and what is left is mostly chance. It is no count of false lines: a strong echo can survive, and a machine or a wrong delay is not noticed. The test shook by up to 20 ms, the second reading by up to 40 ms, because strong echoes survive 20. So version 4 and the mended one were not shaken alike. Version 3 has both.
 
-| Place | Recordings | Version 3: lines, false by 20 ms, by 40 ms | Version 4: lines, false by 20 ms | Mended: lines, false by 40 ms | Pieces switched off: version 4, mended |
+| Place | Recordings | Version 3: lines, left by 20 ms, by 40 ms | Version 4: lines, left by 20 ms | Mended: lines, left by 40 ms | Pieces switched off: version 4, mended |
 | --- | ---: | --- | --- | --- | --- |
 | atlantic | 205 | 1,819, 81, 19 | 3,240, 65 | 3,488, 8 | 6, 3 |
 | islands | 187 | 4,069, 404, 173 | 8,756, 116 | 8,999, 103 | 24, 13 |
