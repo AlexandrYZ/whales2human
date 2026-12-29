@@ -12,6 +12,8 @@ hunting at a different depth, heads for that depth in the minute after the buzz.
 Plans, each pushed before its score: [first](../../experiments/towards-buzz/plan.md) (`e4edf59d7`), [second](../../experiments/towards-buzz/other-dates-plan.md) (`c890675e3`), [third](../../experiments/towards-buzz/heard-plan.md) (`616383d40`) · output: [first](../../experiments/towards-buzz/output.txt), [second](../../experiments/towards-buzz/other-dates-output.txt), [third](../../experiments/towards-buzz/heard-output.txt) · [replay](../../experiments/README.md#towards-a-buzz).
 Exploratory: every date was used in this project before. Parent: [T01](../current/dive-intention.md).
 
+[Follow-up on five pairs outside the trio](buzz-frontier.md) · The next pursuit was closer to the first buzz beyond B’s range than to its visited edge twice in 26 forecasts.
+
 ## Why ask again
 
 [T-1088](buzz-depth-pull.md), [#347](buzz-turnback.md) and [#1038](buzz-time-direction.md) found no such pull off Norway. Their records come by the minute, so the
