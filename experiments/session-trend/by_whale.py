@@ -1,8 +1,9 @@
-"""How are the 2014 to 2016 rows of S28V sorted? Written after sunburst345's note in #4271.
+"""How are the 2014 to 2016 rows of S28V, S01 and S82R sorted? Written after sunburst345's note in #4271.
 
-Usage: python3 -I experiments/session-trend/by_whale.py S28V.xlsx S19A.csv
+Usage: python3 -I experiments/session-trend/by_whale.py S28V.xlsx S19A.csv DominicaCodas.csv S82R.xlsx
 S28V has no times and no whale numbers. S19A has both for the same tags. A row is matched by tag,
 number of clicks and the first four gaps to 0.1 ms, and only if that key is unique in both tables.
+S01 and S82R are matched by codaNUM2018, which S19A keeps.
 Whale numbers are compared inside one tag and one bout of S19A, because on sw061b the numbers of
 the whales without the tag start again in every bout.
 """
@@ -39,7 +40,7 @@ def say(name, d, order):
 
 
 def main():
-    for p in sys.argv[1:3]:
+    for p in sys.argv[1:5]:
         print(hashlib.sha256(open(p, "rb").read()).hexdigest())
     v = pd.read_excel(sys.argv[1], sheet_name="FULL")
     v["row"] = np.arange(len(v))
@@ -72,6 +73,12 @@ def main():
     print(f"Steps of the S28V list that lead to the next matched call by the clock: {np.count_nonzero(d == 1)} of {len(d)}")
     k = m[m.codaNUM2018.notna()].sort_values("row")
     print(f"Steps of the S28V list that go back in S01's key codaNUM2018: {sum((np.diff(g.codaNUM2018) < 0).sum() for _, g in k.groupby('tag'))} of {len(k) - k.tag.nunique()}")
+    tables = {"S01 DominicaCodas.csv": pd.read_csv(sys.argv[3], low_memory=False), "S82R sheet allcodas": pd.read_excel(sys.argv[4], sheet_name="allcodas")}
+    for name, d in tables.items():
+        d = pd.DataFrame(dict(codaNUM2018=pd.to_numeric(d.codaNUM2018, errors="coerce"), row=np.arange(len(d)))).dropna()
+        d = d.merge(r.assign(tag=r.Tag)[["codaNUM2018", "tag", "TsTo", "Whale", "Bout"]].dropna(), on="codaNUM2018", validate="one_to_one")
+        say(f"{name}, {len(d)} matched calls, rows as listed", d, "row")
+        say("The same calls by the clock of S19A", d, "TsTo")
 
 
 main()
