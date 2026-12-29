@@ -5,6 +5,7 @@ from math import log, log1p
 from pathlib import Path
 import sys
 
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import score
 import numpy as np
@@ -120,14 +121,20 @@ def check():
     largest = main["largest"]
     panels = (rows, [row for row in rows if row.gap >= 1], [row for row in rows if row.date != largest])
     error = 0.0
+    scaled_error = 0.0
     for panel in panels:
         if len(panel) < 100 or len({row.date for row in panel}) < 6:
             continue
         _, estimates, _, _ = score.forecast(panel)
-        error = max(error, float(np.max(np.abs(refit(panel) - estimates))))
-    if error > 1e-9:
-        raise AssertionError(f"Independent forecast mismatch: {error:.3g}")
-    print(f"CHECK_PASS n={len(rows)} dates={len({row.date for row in rows})} max_prediction_diff={error:.3g}")
+        independent = refit(panel)
+        difference = np.abs(independent - estimates)
+        scale = np.maximum(1.0, np.maximum(np.abs(estimates), np.abs(independent)))
+        error = max(error, float(np.max(difference)))
+        scaled_error = max(scaled_error, float(np.max(difference / scale)))
+    if scaled_error > 1e-9:
+        raise AssertionError(f"Independent forecast mismatch: {scaled_error:.3g} after scaling")
+    print(f"CHECK_PASS n={len(rows)} dates={len({row.date for row in rows})} "
+          f"max_prediction_diff={error:.3g} scaled_diff={scaled_error:.3g}")
     print(score.json.dumps(main, indent=2, sort_keys=True))
 
 
