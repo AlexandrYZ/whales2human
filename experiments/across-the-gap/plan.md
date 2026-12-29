@@ -152,3 +152,14 @@ Replay from the repository root with
 `python -I experiments/across-the-gap/run.py CACHE`, outside-tree cache.
 Keep locators, predictions and misses. Independently recount decisive cases
 from source samples, check the sign of the delays, then stop.
+
+### 29 December 2026 · additional dependence check
+
+The independent roster, after scoring started and before viewing waveform
+scores, showed eight pairs of overlapping q windows on the same target
+in one file, including centers one sample apart. Different links can
+probe one pulse. Keep the planned unit and decision. Also show the gain
+after excluding **both** members of every such pair (same target and file,
+q difference ≤128 samples) and separately with just the earliest gap by
+target a then witness M per file pair and target. These are extra
+diagnostics prompted by the roster.

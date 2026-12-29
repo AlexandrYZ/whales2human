@@ -75,6 +75,18 @@ def main(root):
     show("shift found", col("shift") == 1)
     show("short found", col("short") == 1)
     show("still gaps", col("shift") + col("short") == 0)
+    # Additional dependence checks prompted by the independently rebuilt roster.
+    isolated = np.ones(len(rows), bool)
+    first = np.zeros(len(rows), bool)
+    for p, t in set(zip(pair, target)):
+        ids = np.flatnonzero((pair == p) & (target == t))
+        first[min(ids, key=lambda i: (int(cases[i]["a"]), int(cases[i]["wM"])))] = True
+        ids = sorted(ids, key=lambda i: int(cases[i]["at_q"]))
+        for i, j in zip(ids, ids[1:]):
+            if int(cases[j]["at_q"]) - int(cases[i]["at_q"]) <= 128:
+                isolated[i] = isolated[j] = False
+    show("no overlap", isolated)
+    show("first only", first)
     print("paired wins ties losses")
     for k in METHODS[1:]:
         d = col("q") - col(k)
