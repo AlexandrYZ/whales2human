@@ -4137,6 +4137,8 @@ Expect 24,237 rows, 22,829 eligible calls and 177 matched cells across 26 blocks
 
 [Galápagos rhythm at fixed click count](../theories/failed/galapagos-archive-rhythm.md#replay) gives the pinned S02/S19 replay and independent check for the T-201 follow-up.
 
+[Galápagos chronological rhythm replay](../theories/failed/s03-prior-date-rhythm.md#replay) compares the latest date with a uniform choice of earlier dates at the same three-coda budget per length.
+
 
 See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continuation forecasts.
 
