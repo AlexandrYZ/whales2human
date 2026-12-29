@@ -10524,6 +10524,8 @@ diff -u experiments/watkins/aggregate.csv "$D/watkins-aggregate.csv"
 
 Expect 1,485 scoreable codas and mean absolute errors of 120.8906 ms for the trained rule, 126.5109 ms for the second gap, 134.2220 ms for the early mean and 33.5760 ms for the constant training median. The planned verdict is **inconclusive incremental transfer**. The aggregate CSV contains scores by year and day. NumPy or platform differences may affect the final printed digits of the full-precision CSV.
 
+The [chronological calibration audit](watkins-past-year-median/README.md) scores 1,073 known Watkins codas in five years using only completed years for local calibration. The replay uses the same pinned S19 CSV and the Python standard library.
+
 ## Balearic coda pace
 
 The [Balearic follow-up](../discoveries/balearic-pace.md) reuses the fitted Watkins timing rule and trains one new alternative using the seven S01 development dates. It evaluates both on Balearic Islands recordings from the same IDcall release. Their [separate plan and source-only fit](balearic/LOCK.md) were frozen before opening the Balearic outcomes.
