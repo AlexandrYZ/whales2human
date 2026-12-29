@@ -138,6 +138,8 @@
 
 2026-12-29 · @SeiOkami with Codex · [#4657](https://github.com/DenisSergeevitch/whales2human/pull/4657) · No discovery changed. The [audit-size comparison](experiments/three-role-cell-audit/README.md) distinguishes two prescribed synthetic mechanisms and measures no whale response.
 
+2026-12-29 · @SeiOkami with Codex · [#4661](https://github.com/DenisSergeevitch/whales2human/pull/4661) · No discovery changed. [Matched ordering comparison](theories/current/s03-date-gap-order.md) reuses previously scored dates and leaves callers and recording conditions unresolved.
+
 2026-12-28 · @eugeneasib with OpenAI Codex · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) · No discovery changed. [T-4573](theories/current/pulse-lag-continuity.md) is a synthetic methods audit. On 4,096 pairs at noise SD 0.10, 3,886 correct continuations under separation become 3,886 false continuations at equal projection with an invalid guarantee. No biological evidence or progress change.
 
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.

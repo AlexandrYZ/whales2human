@@ -5081,6 +5081,10 @@ python3 -I experiments/recheck-s03-whole-profile-null/check.py "$S03"
 
 Expect 563 eligible codas and 291 scored codas in 25 cells across 17 dates, observed −0.4088. The additive and proportional null averages are −0.5382 and −0.0004. Independent replay uses a different matching direction and seeds.
 
+## T-3064 · Matched Galápagos gap order
+
+[Result](../theories/current/s03-date-gap-order.md) · [Frozen plan](s03-date-gap-order/plan.md). Run `python -I experiments/s03-date-gap-order/score.py S03.csv` and `python -I experiments/s03-date-gap-order/check.py S03.csv` with the original pinned [S03 CSV](../SOURCES.md#s03-galapagos-codas). Expect 344 targets on 21 qualifying dates and ordering losses .02036 versus .05660. The independent replay enumerates the complete donor pairs and checks all 23 date omissions.
+
 ## T-2463 · Depth-matched ascent vs. descent click pace across seven regions (S429C)
 
 [Result](../theories/current/ascent-descent-click-pace.md) · [Plan](ascent-descent-click-pace/plan.md) · [Primary scorer](ascent-descent-click-pace/score.py) · [Independent stdlib checker](ascent-descent-click-pace/check.py). Place the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and `ListOfTagsUsed.txt` files in `$DATA` outside the checkout. Both scripts verify SHA-256 digests before scoring.
