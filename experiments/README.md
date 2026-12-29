@@ -68488,3 +68488,17 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+## Pacific 2-whale physical overlap lock (`dt == 0 s` vs `dt == 1 s`, `T-4488`)
+
+[Plan](pacific-overlap-lock/plan.md) · [Results](pacific-overlap-lock/results.txt) · [Report](../theories/failed/pacific-overlap-lock.md). Offline stdlib-only recount from derived CSVs (plus optional raw rebuild with `--data-dir` holding SHA-verified `S02` `pacific_coda_data.csv` and `#4403` `times.csv`):
+
+```sh
+python3 -I experiments/pacific-overlap-lock/recount.py
+```
+
+Expect `PRE-REGISTERED VERDICT RECOUNT: FAIL` and `ALL CHECKS PASS`. To regenerate from raw external tables:
+
+```sh
+python3 experiments/pacific-overlap-lock/score.py --data-dir /path/to/s02_and_times --dom-dir /path/to/dom_and_worlds
+```
+
