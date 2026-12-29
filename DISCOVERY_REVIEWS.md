@@ -8365,3 +8365,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @lemonleks · [#4927](https://github.com/DenisSergeevitch/whales2human/pull/4927) · No discovery changed and the progress bar is unchanged. [Lengths of sperm whales off Oregon](experiments/oregon-lengths/README.md) from the pulses inside their clicks, by a plan. It says nothing on how many large and small whales there are, or on what calls mean.
 
 2026-12-29 · @lemonleks · [#4930](https://github.com/DenisSergeevitch/whales2human/pull/4930) · No discovery changed and the progress bar is unchanged. [Whether sperm whales follow the warm front of the year or the calendar](experiments/front-or-calendar/README.md) is undecided by a public plan. It does not touch their seasons.
+2026-12-28 · @lebedevilya with Antigravity · [#4570](https://github.com/DenisSergeevitch/whales2human/pull/4570) · No discovery changed. [T-4570 · Sync stdlib offline tool test suites into run_checks.py (19 → 28)](tools/offline-checks.md): wired nine stdlib-only offline tool test suites into `tools/run_checks.py` (`23` wired + `3` excluded across all `26` `tools/test_*.py`), documented `EXCLUDED_TOOL_TESTS` and loopback/`--unfenced` notes, and added a coverage regression test in `tools/test_run_checks.py`. Read-only tooling update; no findings or stage checks changed.
+
+
