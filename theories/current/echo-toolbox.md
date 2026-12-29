@@ -59,6 +59,8 @@ Three ships had to be heard. Two were, and neither passed: the good one did as w
 
 ## Version 0.5, 29 December: three microphones, and what reviewers corrected
 
+[#4997](https://github.com/DenisSergeevitch/whales2human/pull/4997)
+
 **New command `place`: where was each clicking whale, heard by three microphones over a known seabed?** It is the way of [T-4611](https://github.com/DenisSergeevitch/whales2human/pull/4611), where a fixed test passed on two dates in Norway. The program finds the clicks, sorts them into whales and gives each place three times: arrival times alone, with echoes, and with the sound just before the clicks as the control.
 
 | Within 200 m of the four-buoy place, tracks equal | 11 January 2024 | 29 December 2023 |
