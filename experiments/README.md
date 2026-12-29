@@ -68130,3 +68130,15 @@ python3 -I experiments/s782m-4click-gap3-vs-gap2-ratio/check.py --data-dir "$D" 
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.9115`, `p = 0.0001`), and `CHECK_PASS max_diff=0.000e+00`.
 
+### T-4195 · Partner vs. recipient median IPI (body-size proxy) coupling in S19A exchanges (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-partner-vs-recipient-ipi.md) · [plan](s19a-turn-partner-vs-recipient-ipi/plan.md) · [scorer](s19a-turn-partner-vs-recipient-ipi/score.py) · [stdlib verifier](s19a-turn-partner-vs-recipient-ipi/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date, `65535` filler excluded) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-partner-vs-recipient-ipi/score.py --self-test
+python3 -I experiments/s19a-turn-partner-vs-recipient-ipi/score.py --data-dir "$D" --json-out "$D/t4195.json"
+python3 -I experiments/s19a-turn-partner-vs-recipient-ipi/check.py --data-dir "$D" --score-json "$D/t4195.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.2191`, `p = 0.0263`), and `CHECK_PASS max_diff=2.776e-17`.
+
