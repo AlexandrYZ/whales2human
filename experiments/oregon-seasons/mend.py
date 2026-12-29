@@ -56,10 +56,10 @@ def control(raw24, raw, out, k=0, n=1):
 
     def again(x):
         """The fault put in, and mended"""
-        y = x.copy()
-        y[bad] = -2_360_000
+        y, here = x.copy(), bad[bad < len(x) - 1]
+        y[here] = -2_360_000
         z, many, left = mend(y)
-        assert many == len(bad) and left == 0
+        assert many == len(here) and left == 0
         return z
 
     for i, r in list(enumerate(some.itertuples()))[int(k) :: int(n)]:
