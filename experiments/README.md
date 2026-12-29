@@ -3253,6 +3253,10 @@ Expect `VERDICT: NULL_OR_NO_COUPLING`, `118` listed tags / `838` dives / `2,035,
 
 [Plan](past-noise/plan.md) · [Replay](past-noise/README.md) · [Result](../theories/current/past-noise.md). With NumPy, `python3 -I experiments/past-noise/score.py` gives 226, 436 and 65 losses. On the separate common panel `python3 -I experiments/past-noise/clock_score.py` gives 207, 408 and 37 versus 213, 216 and 212 after shifting the clock.
 
+## T-4624 · A pulse inside a detector gap
+
+[Plan](across-the-gap/plan.md) · [Rebuild from audio](across-the-gap/README.md) · [Result](../theories/current/across-the-gap.md). With NumPy, `python3 -I experiments/across-the-gap/score.py` gives 1,172 matches vs 534 for local pace in 1,439 gaps. The date deletion range is +43.26 to +44.98 percentage points.
+
 ## T-3313 · Can a third hydrophone check a predicted sequence of arrivals?
 
 [Plan](third-hydrophone-check/plan.md) · [Replay](third-hydrophone-check/README.md) · [Result](../theories/current/third-hydrophone-check.md)
