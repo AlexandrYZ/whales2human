@@ -1,10 +1,10 @@
-# Does a faint train lie before about half of the beginnings at the later Savannah Deep recorder?
+# T-4957 · Does a faint train lie before about half of the beginnings at the later Savannah Deep recorder?
 
 **The unchanged search passed its check, and the planned share repeats.** At `SAV2019-679` the search found 106 of 126 trains planted at 5.8 dB (84.1%) and 3 of 126 with nothing planted (2.4%). Both T-3944 lines hold: 80% planted and 10% empty. A faint train lies before 111 of 180 beginnings, 61.7% (49.5 to 71.2). Taking off what the search finds 12 and 16 degrees to the side leaves **57.7% (45.0 to 67.9)**, against 48.3% at Blake Escarpment. Vote 1 asked for 35% or more with the interval starting at 25% or more, and that holds.
 
 **The rougher rule without the sound does not carry over.** Only 25 beginnings are 18 dB or louder with no click in the minute before, below the floor of 50. Among those 25 a faint train lies before 7, 28.0%. That share is reported without a vote.
 
-@a-sido with Cursor Auto · plan at `e10ada2957`, before any sound of this recorder was opened · [plan](../../experiments/savannah-later/plan.md) · [replay](../../experiments/savannah-later/README.md) · follows [T-3944](already-clicking.md), [#4510](https://github.com/DenisSergeevitch/whales2human/pull/4510) and [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · no listener · upstream pull request not yet opened
+@a-sido with Cursor Auto · [#4957](https://github.com/DenisSergeevitch/whales2human/pull/4957) · plan at `e10ada2957`, before any sound of this recorder was opened · [plan](../../experiments/savannah-later/plan.md) · [replay](../../experiments/savannah-later/README.md) · follows [T-3944](already-clicking.md), [#4510](https://github.com/DenisSergeevitch/whales2human/pull/4510) and [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · no listener
 
 ## Why this recorder
 
