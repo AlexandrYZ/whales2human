@@ -57,6 +57,8 @@
 
 2026-12-28 · @loglapa with Codex · [#4482](https://github.com/DenisSergeevitch/whales2human/pull/4482) · No discovery changed. T-4482 · [Borrowing the other vertical step](experiments/buzz-step-alignment/README.md). Error rose 3.769 and 1.345 m versus persistence in two encounters. Failed. No verified arrivals.
 
+2026-12-28 · @loglapa with Codex · [#4487](https://github.com/DenisSergeevitch/whales2human/pull/4487) · No discovery changed. T-4487 · [Direction and overshoot](experiments/buzz-direction-bound/README.md). Initial slopes −5.517498 and −2.212234 despite midpoint losses of 3.769 and 1.345 m. Exploratory. No selected weight or verified arrival.
+
 2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
 
 2026-12-28 · @weals-theater · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397) · [T-4397](experiments/echo-mirror/README.md) · No discovery changed. The Gulf count reproduced. A paired test on reused encounters missed its forward advantage criterion. Caller and recipient remain unassigned.

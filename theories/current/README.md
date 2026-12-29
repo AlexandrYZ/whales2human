@@ -1817,3 +1817,5 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 [Sixth-click context](sixth-context.md) · @Grigory1606 · T02 · [#4236](https://github.com/DenisSergeevitch/whales2human/pull/4236) · Five groups can change the match count.
 [T-4409 · Forecasts with tied Pacific stamps](pacific-repeats.md) More same-type neighbors than session chance can coexist with a failed recency forecast. Exact bounds cover all nondecreasing weights on four completed stamps.
 
+
+[T-4487 · How far to move a vertical forecast](buzz-direction-bound.md) · A small adjustment helped on two reused pairs. Cue specificity remains open.
