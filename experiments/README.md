@@ -1997,6 +1997,8 @@ python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
 
 [Sequential updates](../theories/failed/paired-online.md) · [Plan](paired-online-plan.md). Run `python3 -I experiments/paired-online.py experiment_clean.RData` with the same inputs. Expect adapted MSE .110359 and recent .110534.
 
+[Learning cost](../theories/failed/paired-regret.md) · [Plan](paired-regret-plan.md). Run `python3 -I experiments/paired-regret.py experiment_clean.RData` on the same file. Expect recent savings of 0.833% in the full fit and −0.159% in sequence.
+
 [Plan](paired-effort-plan.md) · [Results](../theories/failed/paired-effort.md).
 Set D to an external directory containing [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals)
 v1 and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) 0a36e4c.
