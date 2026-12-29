@@ -4,7 +4,7 @@
 - **Destination:** [`theories/current/min-ici-refractory-floor.md`](../../theories/current/min-ici-refractory-floor.md)
 - **Pre-registered plan:** [`plan.md`](plan.md) (frozen before scoring)
 - **Framing:** Exploratory reanalysis of five familiar public sperm-whale coda catalogues (`S02`, `S782M`, `S01`, `S03`, `S19A`). No discovery row or progress bar is changed.
-- **Reproducibility:** Deterministic seed `20261228`, `B_boot = 2,000`, `B_perm = 10,000`, `nClicks = 4..10`, `min_ICI >= 15 ms`. Independently verified by [`check.py`](check.py).
+- **Reproducibility:** Deterministic seed `20261228`, `B_boot = 2,000`, `B_perm = 10,000`, `nClicks = 4..10`, `min_ICI >= 15 ms`. Independently verified by [`check.py`](check.py); report and theory note rendered directly from [`results.json`](results.json) by [`render_docs.py`](render_docs.py).
 
 ## 1. Headline Result
 
@@ -44,7 +44,7 @@ Across **12 non-overlapping multi-ocean cohorts** (31,374 retained `4..10`-click
 
 ### Heterogeneity Structure
 
-The extreme heterogeneity (`I^2 = 96.1%`) is strongly structured by baseline tempo. The two fastest-click cohorts — Mediterranean Hellenic (`S782M_HEL`, median `min_ICI = 34.2 ms`, `beta_delta = +0.8473`, `beta_raw = +0.3238`) and Pacific Rapid-Increasing (`S02_RI`, median `min_ICI = 47.0 ms`, `beta_delta = +0.0061`) — show either a strong positive departure above the i.i.d. baseline or a flat i.i.d. slope, whereas Pacific Regular (`S02_REG`, median `167.0 ms`) is mildly positive (`+0.1523`, CI crosses 0). All nine remaining cohorts across the Pacific, Balearic Mediterranean, Dominica Caribbean, and Galápagos 2023 show negative `beta_delta` (seven with 95% CIs strictly below 0).
+The extreme heterogeneity (`I^2 = 96.1%`) is strongly structured by baseline tempo. The two fastest-click cohorts — Mediterranean Hellenic (`S782M_HEL`, median `min_ICI = 34.2 ms`, `beta_delta = +0.8473`, `beta_raw = +0.3238`) and Pacific Rapid-Increasing (`S02_RI`, median `min_ICI = 47.0 ms`, `beta_delta = +0.0061`) — show either a strong positive departure above the i.i.d. baseline or a flat i.i.d. slope, whereas Pacific Regular (`S02_REG`, median `167.0 ms`) is mildly positive (`+0.1523`, CI crosses 0). All nine remaining cohorts across the Pacific, Balearic Mediterranean, Dominica Caribbean, and Galápagos 2023 show negative `beta_delta` (eight of nine with 95% CIs strictly below 0; only `S02_FP` crosses zero among those nine).
 
 ## 4. Pre-Registered Sensitivity Analyses and Validation
 
