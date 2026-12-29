@@ -47,6 +47,14 @@
 
 2026-12-28 · @loglapa with Codex · [#4431](https://github.com/DenisSergeevitch/whales2human/pull/4431) · No discovery changed. T-4431 · [Pace slope interpretation](experiments/pace-slope-check/README.md) clarifies a coefficient in #2671. Estimates and the #2310 verdict stand.
 
+2026-12-28 · @loglapa with Codex · [#4432](https://github.com/DenisSergeevitch/whales2human/pull/4432) · No discovery changed. T-4432 · [Search screen and rejected travel predictions](experiments/search-mask-complement/README.md). Opposite rankings on two of four dates in #472 and #3940. Selection audit only. No verified arrival.
+
+2026-12-28 · @loglapa with Codex · [#4433](https://github.com/DenisSergeevitch/whales2human/pull/4433) · No discovery changed. T-4433 · [Replay note corrections](experiments/replay-note-fixes/README.md). 40 P1 pairs corrected and 14 shell blocks restored upstream. One link and 11 shell blocks still need patches. Documentation only. No scientific verdict changed.
+
+2026-12-28 · @loglapa with Codex · [#4449](https://github.com/DenisSergeevitch/whales2human/pull/4449) · No discovery changed. T-4449 · [Next-minute depth in later histories](experiments/paired-step-consistency/README.md). All 27/27 and 6/6 marked endpoints recur in both directions, compared with 85/93 unmarked endpoints in either. Design constraint only. No verified arrivals.
+
+2026-12-28 · @loglapa with Codex · [#4482](https://github.com/DenisSergeevitch/whales2human/pull/4482) · No discovery changed. T-4482 · [Borrowing the other vertical step](experiments/buzz-step-alignment/README.md). Error rose 3.769 and 1.345 m versus persistence in two encounters. Failed. No verified arrivals.
+
 2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
 
 2026-12-28 · @weals-theater · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397) · [T-4397](experiments/echo-mirror/README.md) · No discovery changed. The Gulf count reproduced. A paired test on reused encounters missed its forward advantage criterion. Caller and recipient remain unassigned.
@@ -7151,6 +7159,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ormeilu · [#4305](https://github.com/DenisSergeevitch/whales2human/pull/4305) · No discovery changed. [T-3274 · Background carried with slow clicks](experiments/slow-probes/README.md) tests detector recovery over 250 ms on two reused clips. Only May met the five-point threshold. Neither a listener response nor a change to the one-minute result follows. No progress check changed.
 
+2026-12-28 · @Serouce · [#4442](https://github.com/DenisSergeevitch/whales2human/pull/4442) · No discovery changed. [Later sound can hide an earlier peak](theories/current/slow-inserts.md) tests the detector in edited audio. It does not retest the minute-scale listener finding.
+
 2026-12-27 · @ormeilu · [#3707](https://github.com/DenisSergeevitch/whales2human/pull/3707) · No discovery changed. [T-3707 · Four apparent replies](theories/current/slow-owners.md) admits both zero and eight credited hits on one reused Norwegian pair. The male who made the marks is unknown. No Listener check or change to the progress bar.
 
 2026-12-25, revised 2026-12-26 · @aklto · [#3275](https://github.com/DenisSergeevitch/whales2human/pull/3275) · No discovery changed and the progress bar is unchanged. [Does the fainter view of one call lose its last clicks?](theories/current/tail-views.md) asked about the faint-tail rival of Stage 1 Hear “settled” (ending half) on two-tag Dominica days not used to choose W01. No verdict: 77 calls linked, 100 planned, and with one clock per tag pair these dates hold at most 88. Ends and starts differed once each, and the far view ended first once in 62. The caller labels of the first count were wrong for 176 of 679 rows and are corrected on the page; the verdict does not depend on them. Reanalysis of reused recordings; the caller half of the stage stays disputed. [Plan](experiments/tail-views-plan.md) · [output](experiments/tail-views-output.md).
@@ -7830,6 +7840,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-28 · @cheack · [#4429](https://github.com/DenisSergeevitch/whales2human/pull/4429) · No discovery changed. [T-4429](theories/current/own-other-adeon.md) asks T-2310's question on the ADEON whale tables; by a retrospective fit another whale adds a slope of +0.17 (0.08 to 0.32), but a candidate other whale on the same bearing goes with the pace about as much as the "own" one, so nothing is read about the whale. The progress bar is unchanged.
+2026-12-28 · @sergey-nechaev · [#4480](https://github.com/DenisSergeevitch/whales2human/pull/4480) · No discovery changed. [After a call in the Gulf of Mexico, do the others that hunt click more slowly?](theories/failed/pace-after-a-call.md) Planned, counted once: no slowing shown. A slowing by 3%, the lead of T-3198, is ruled out. One by 1.5% is ruled out by the plan's main calibration, but stays open if every tag of our check weighs the same. Counted again from the sound by @solucas1 with Claude Code: the same.
+
 
 
 2026-12-28 · @cheack · [#4486](https://github.com/DenisSergeevitch/whales2human/pull/4486) · [T-2331](discoveries/neighbour-forecast.md) is qualified and the progress bar is unchanged. [T-4486](theories/current/depth-companion-hour.md) scored the companion and a whale heard 20 to 90 minutes earlier on the same forecasts: the difference +7.0% (-2.5 to +16.8) is not shown, so the 21% for depth is not shown to be about the same minutes. One sentence added to the finding page and to its README row. Evidence: [output](experiments/depth-companion-hour/score.txt), [second program](experiments/depth-companion-hour/second.txt).
