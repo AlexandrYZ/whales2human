@@ -41,6 +41,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4158 · Permutation-referenced lag-1 coda duration persistence across four ocean catalogues](cross-ocean-seq-duration-lag1-perm.md) · @kviz781 · [#4158](https://github.com/DenisSergeevitch/whales2human/pull/4158). Exploratory cross-ocean lag-1 persistence (`S02` `0.2850`, `S782M` `0.4887`, `S01` `0.5647`, `S03` `0.2154`, all `p < 0.01`). Next: Separate within-caller lag-1 persistence from cross-caller lag-1 persistence on independent multi-tag recordings.
+
 [T-4486 · Is the depth another whale tells about this moment?](depth-companion-hour.md) A companion takes away 19.5%, a whale of the hour 12.5%, on the same forecasts. The difference is not shown. It needs more days from another array.
 
 [T-4179 · Tempo elasticity of opening vs. closing gaps in Dominica 1+1+3 codas (S01)](s01-113-opening-vs-closing-elasticity.md) · @kviz781 · [#4179](https://github.com/DenisSergeevitch/whales2human/pull/4179). Exploratory fixed-type pattern on reused `S01` (`P1 = 0.3328`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test opening-vs-closing elasticity within single known callers (`IDN`) on independent Caribbean encounters.

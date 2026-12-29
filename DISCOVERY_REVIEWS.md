@@ -8115,6 +8115,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4629](https://github.com/DenisSergeevitch/whales2human/pull/4629) · No discovery changed. The T-3214 [Synthetic pressure-window audit](experiments/recheck-descent-pause-phase/README.md) found onset-dependent misses in 403/576 two-second interruption cells and detected 50/72 paths with renewed slowing near the end. All paths were synthetic. The field comparison remains coverage-limited.
 
+2026-12-27 · @kviz781 · [#4158](https://github.com/DenisSergeevitch/whales2human/pull/4158) · No discovery changed and the progress bar is unchanged. [T-4158 · Permutation-referenced lag-1 coda duration persistence across four ocean catalogues](theories/current/cross-ocean-seq-duration-lag1-perm.md): `Exploratory` (`S02` `0.2850`, `S782M` `0.4887`, `S01` `0.5647`, `S03` `0.2154`; `CHECK_PASS counts_exact=True`). Reused catalogues; Stage 2, zero listener claim.
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4630](https://github.com/DenisSergeevitch/whales2human/pull/4630) · No discovery changed. The [T-2582 influence audit](experiments/paired-buzz-search-transfer-tail/README.md) found that omitting three favorable cases on each reused Norwegian date moved the earlier-control contrasts from +5.004 to −0.159 ms and +2.699 to +0.603 ms. The parent forecast remains retired.
 
