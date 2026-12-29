@@ -9,6 +9,40 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import match
 import openings as clocks
+import followup
+
+
+class ReviewChecks(unittest.TestCase):
+    def test_only_focal_rows_with_the_selected_id(self):
+        def row(focal, whale, clicks):
+            return dict(Tag="sw114b", Focal=focal, IDN=whale, nClicks=str(clicks))
+
+        rows = [row("1.0", "5987", 5), row("1.0", "5987", 6), row("0.0", "5987", 7),
+                row("", "0", 8), row("1.0", "0", 9)]
+        self.assertEqual(followup.focal_counts(rows), {("5987", "sw114b"): {5: 1, 6: 1}})
+
+    def test_late_window_stops_at_dive_end_or_ten_minutes(self):
+        times = np.r_[799.95, np.arange(800, 821), 821, 1399, 1400]
+        self.assertIsNone(followup.window(times, 800, 820))
+        self.assertEqual(list(followup.window(times, 800, 821)), list(range(0, 4200, 200)))
+        self.assertEqual(followup.window(times, 800, 1500)[-1], 599 * 200)
+
+    def test_gap_shuffle_preserves_the_partial_block(self):
+        boat = np.r_[0, np.cumsum(np.arange(1, 13))]
+
+        class Reverse:
+            def permutation(self, n):
+                return range(n - 1, -1, -1)
+
+        result = followup.shuffled(boat, 5, Reverse())
+        self.assertEqual(list(np.diff(result)), [11, 12, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5])
+        self.assertEqual(result[-1], boat[-1])
+
+    def test_an_exact_tie_cannot_pass_timing(self):
+        boat = np.arange(25) * 1000
+        tag = match.ticks(boat)
+        _, h, a, r, hit, passed, lead = followup.score(boat, {1: tag, 2: tag})
+        self.assertEqual((h, a, r, hit, passed, lead), (25, 25, 25, True, False, 0))
 
 
 class Timing(unittest.TestCase):

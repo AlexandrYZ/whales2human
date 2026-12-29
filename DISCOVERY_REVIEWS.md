@@ -6094,7 +6094,7 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2547](https://github.com/DenisSergeevitch/whales2human/pull/2547) · No discovery changed and the progress bar is unchanged. [Names from photographs](theories/failed/photo-names.md): the pulse interval of hunting clicks named the photographed whale in 48% of cases against 30% with shuffled names, p .084 where .02 was asked. The test was too weak to settle it. It does not show that any caller label of a coda is wrong.
 
-2026-12-29 · @ivanbaluta · [#4616](https://github.com/DenisSergeevitch/whales2human/pull/4616) · No discovery changed. [Four timing matches](experiments/five-dives/README.md) on two different dates leave the five published dives unresolved. The longest joint run is 31 clicks. Neither the caller labels nor the progress checks change.
+2026-12-29 · @ivanbaluta · [#4616](https://github.com/DenisSergeevitch/whales2human/pull/4616) · No discovery changed. [Four timing matches](experiments/five-dives/README.md) on two different dates leave the five published dives unresolved. The longest joint run is 31 clicks. The [Table I correction](experiments/five-dives/README.md#which-dives-does-table-i-count) withdraws the subset counts. Caller labels and progress stay unchanged.
 
 Reviewed 2026-12-25 in [#2946](https://github.com/DenisSergeevitch/whales2human/pull/2946) by @eugeneasib. No discovery changed. [T-2946 · Can tag rotation pick the wearer’s coda in a held-out recording block?](theories/failed/wearer-rotation-match.md) No gain over level. Training and test blocks share a wearer, tag and date. The target is the annotation. HEAR stays at 3/4.
 
