@@ -69927,3 +69927,16 @@ python3 -I experiments/s19a-same-vs-cross-caller-mean-ici-lag1/check.py --data-d
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.4907`, `p = 0.0004`), and `CHECK_PASS max_diff=1.110e-16`.
+
+### T-4146 · Paired vs. unpaired-annotation coda duration in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-solo-vs-exchange-coda-duration.md) · [plan](s19a-solo-vs-exchange-coda-duration/plan.md) · [scorer](s19a-solo-vs-exchange-coda-duration/score.py) · [stdlib verifier](s19a-solo-vs-exchange-coda-duration/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-solo-vs-exchange-coda-duration/score.py --self-test
+python3 -I experiments/s19a-solo-vs-exchange-coda-duration/score.py --data-dir "$D" --json-out "$D/t4146.json"
+python3 -I experiments/s19a-solo-vs-exchange-coda-duration/check.py --data-dir "$D" --score-json "$D/t4146.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0855`, `p = 0.3872`), and `CHECK_PASS max_diff=1.388e-17`.
+
