@@ -162,3 +162,16 @@ Standard library only. The output goes to `experiments/onset-planted-state/outpu
 ## Notes after this plan
 
 Rules settled while coding are added here with a date, before the first run with a response in any world with a state.
+
+**29 December 2026, with the program and its tests written and before any run with a response in a world with a state.**
+
+1. **Nothing was scored yet.** The three new tests count places, planted steps and the order of random numbers on the development tables and read no score. To see that the program ends it was run twice, with 8 and with 40 studies without a response a cell (`--studies`), which gives 2 and 10 with one. The output went to a file that I did not open: I read the exit code, the number of lines and the number of verdict lines (6). The first of the two stopped with an error in the verdict lines, because 8 studies give no cut-off for a true 5%. Such a number is now "not a number" there and counts against the expectation.
+2. **The four fitted strengths come out as T-4582 printed them:** −0.596 and +0.511 for `minute`, −0.396 and +0.411 for `quarter` (`--worlds`, which reads the tables as they are and no response). The second check finds the kept block of a fitted world by its strength with three digits, so another strength stops the program.
+3. **A true 5% in two worlds.** Each world has its own cut-off, from its own 2,000 studies without a response. Where a comparison has none, as E2 had none in T-4217, its line prints "-" and it is in no comparison with U.
+4. **Expectation 3 for D** reads the shares found at a true 5%: "by less than 5 points" is the difference of the share in the world and in U, and "differs" is the count study by study, each world at its own cut-off. A difference the other way is fewer found at a high end or more at a low end.
+5. **"More often" in expectations 4 and 5** is a larger share at a true 5%, by any amount.
+6. **The third check** compares the lines as the program of T-4217 prints them for 5,000 studies: 16 lines for each of the two responses, both readings of every band among them. The cut-offs come from the 2,000 studies of R without a response.
+7. **Study by study** with nothing gained and nothing lost counts as no difference.
+8. **Mean scores** are printed for A, C, D, E and E2, as T-4582 did. A band has no score of its own.
+9. **The tool.** `false_alarm` of `tools/onset_bench.py` takes `share`, the chance of a response. Nothing else in that file changed, and without `share` every number is as before.
+10. **`--quick`** runs 200 studies without a response and 500 with one. The two checks on kept outputs need the full run and are left out there.
