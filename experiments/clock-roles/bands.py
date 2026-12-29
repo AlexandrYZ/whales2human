@@ -106,7 +106,7 @@ def lift(region, shape, dx, dy):
     return intersect(expand(region, dx, dy), shape)
 
 
-def extrema(events, objectives, limits=Limits(), include_roles=True):
+def extrema(events, objectives, limits=Limits(), include_roles=True, fixed=None):
     """All extrema in parallel. Component optima may use different witnesses."""
     data, unit = prepare(events, limits)
     keys = list(objectives)
@@ -118,6 +118,8 @@ def extrema(events, objectives, limits=Limits(), include_roles=True):
     for j, (k, shapes, dx, dy) in enumerate(data):
         new = {}
         for sign, shape in enumerate(shapes):
+            if fixed and k in fixed and fixed[k] != 1 - 2 * sign:
+                continue
             if shape is None:
                 continue
             weights = tuple(objectives[name].get(k, (0, 0))[sign] for name in keys)
