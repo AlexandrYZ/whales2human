@@ -89,6 +89,11 @@ def main(path):
     scorer = runpy.run_path(str(Path(__file__).with_name("score.py")))
     raw, manifest, blocks, expected = scorer["inputs"](path)
     records, repeats = scorer["read"](raw, blocks, expected)
+    header, *source_lines = raw.splitlines(keepends=True)
+    reverse_raw = header + b"".join(line.rstrip(b"\r\n") + b"\n" for line in reversed(source_lines))
+    if scorer["read"](reverse_raw, blocks, expected) != (records, repeats):
+        raise RuntimeError("Intake changes when source rows are reversed")
+    print("Reversed source rows reproduce the same ordered input")
     observed, dates = reference(raw, manifest)
     identities = {(area, day, key) for (area, day, _, _), key in observed.items()}
     for n, (area, day, key, *_rest) in enumerate(records, start=1):
