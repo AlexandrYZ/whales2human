@@ -26,6 +26,8 @@ cmp "$D/analysis.json" "$D/recount.json"
 
 Expect identical output, 834 matched transitions and an extra 5.962° shift split between 2.965° at the opening and 2.998° from opening to mean. Which part dominates is inconclusive.
 
+[T-4439 · FRAM echo routes](fram-path/README.md) · @alitsvin · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · Different locations reproduce both delays in 10 of 15 Wave 2 windows.
+
 [T-3914 · Did a clan match restart calling in Chile?](../theories/failed/playback-restarts.md) · [Plan](playback-restarts/plan.md) · [Replay](playback-restarts/README.md). Includes private transcription format, scan verification, a second SQL implementation and exact overlap checks.
 
 [T01 · Fork at the same dive stage](../theories/failed/fork-swap.md) · [Plan](fork-swap/plan.md) · [Inputs and replay](fork-swap/README.md). Check 55 matches and the single remaining two-tag comparison.
@@ -435,6 +437,14 @@ Expect 4/9 and 9/12 graded, pair error 32.29867° and 69.07846°, site error 32.
 ## T02 · Pulse history and recorder rotation
 
 [#3752](https://github.com/DenisSergeevitch/whales2human/pull/3752) · [Plan](pulse-turn/plan.md) · [Inputs, command and results](../theories/failed/pulse-turn.md#replay) · [Program](pulse-turn/replay.py). Expect 24 paired cases and three changes against two.
+
+## T-4435 Silent and up
+
+[Page](../theories/current/after-last-click.md). In `after-last-click`: `python3 rules.py score` prints how often a whale that is there has not clicked for so many minutes, from [rules.csv](after-last-click/rules.csv) with numpy and pandas ([output](after-last-click/rules.txt)). `python3 ships.py score` counts the sightings from seismic ships in [ships.csv](after-last-click/ships.csv) ([output](after-last-click/ships.txt)). `python3 cues.py count` sets clicks beside visits to the surface ([output](after-last-click/cues.txt)) and needs the tables named in the [plan](after-last-click/plan-rules.md). `silence.py` is the first count, whose guess of the depth failed off Norway.
+
+## T-4436 Softer when faster
+
+[Page](../theories/current/softer-when-faster.md). In `softer-when-faster`: `python3 softer.py score` counts the planned test from [blocks.csv.gz](softer-when-faster/blocks.csv.gz) with numpy and pandas ([output](softer-when-faster/score.txt)), `python3 echoes.py slope` and `python3 after.py height` the looks afterwards. `blocks` and `pairs` make the two tables from the released clicks and the kept output of `whale-minutes/listen.py`.
 
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
@@ -1163,6 +1173,8 @@ main case order, fits, tag and omitted-date gains and the ten maxima
 at each rotation. Use global_id across files and cycle within each.
 
 
+[T-4427 · When a fourth pulse predicts a second peak](secondary-arrivals/README.md) · @wargoblin · [#4427](https://github.com/DenisSergeevitch/whales2human/pull/4427) · [Recount offline or replay the sound](secondary-arrivals/README.md#replay). On 56 selected MBARC dates, 286/657 short forecasts matched vs 4 and 4 at ±1.5 ms. [A rapid train](secondary-arrivals/example.txt) also fits two predicted peaks. [Open question](../theories/current/secondary-arrivals.md).
+
 **T-3875 · Early pairs and late echoes** · @eugeneasib · [#3875](https://github.com/DenisSergeevitch/whales2human/pull/3875) · The filter found 210/348 copies and rejected 18/348 distinct trains as echoes. Correlation found 60 copies and rejected 50 distinct trains. No tested condition met both limits. [Report and replay](echo-filter/README.md) · [Plan](echo-filter/plan.md) · [Output](echo-filter/result.txt). Review update. No planned condition reached 80% recall. The primary filter found 210/348 copies and called 18/348 distinct trains echoes. Interleaving frequencies post hoc raised recall to 256/348 (73.6%), still short. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3875#pullrequestreview-6521544270).
 
 ## Directional timing corrections
@@ -1508,6 +1520,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-3797 · Signed pitch at the third click](../theories/failed/pitch-clock.md) · [Replay and sources](pitch-clock/README.md) · [Plan](pitch-clock/plan.md). Compare a cycle fitted before a call to recent movement, then add gap order. Change training and testing selection separately. Move all sensor times while keeping cases fixed.
 
+[T-4421 · Random review depth](random-reviews/README.md) · [Plan](random-reviews/plan.md) · [Calibration check](random-reviews/calibration.md) · [#4421](https://github.com/DenisSergeevitch/whales2human/pull/4421). How often must a search ask for more votes to estimate true adjacency at finite variance?
+
 [T-3808 · Moving source at fixed radius](axis-tolerance/README.md) · [Plan](axis-tolerance/plan.md) · [Result](../theories/current/axis-tolerance.md). Verify posture error bounds and continuous motion with all 226 paired arrivals.
 
 [T-3540 · Role changes on the tempo roster](role-jump/README.md) · [Plan](role-jump/plan.md)
@@ -1570,6 +1584,8 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 ```
 
 [T-3111 · Negative control](multi-timing/README.md) · [Report](../theories/failed/multi-timing.md)
+
+[T-3495 · How close can the source be?](translation-floor/README.md) · [Plan](translation-floor/plan.md) · [Proof](translation-floor/separation.md) · [Replay](translation-floor/README.md#replay). Four inputs, seven reports and 40 tests. Compare a 5 µs clock shift and a disputed first arrival.
 
 [T-3495 · Posture check](body-axis/README.md) · [Plan](body-axis/plan.md)
 
@@ -22677,6 +22693,20 @@ curl -o "$D/srtm15plus-goc.csv" 'https://coastwatch.pfeg.noaa.gov/erddap/griddap
 Expect follow +0.45 (p 0.0198), agreement +0.57, +0.47 with the floor out and the verdict NOT THE SEA FLOOR. Up to a minute each. Without the third argument `checks.py` leaves out the second chart.
 `review.py` holds the checks asked for in review: expect 1% taken out without 28 March, 44% without 29 March and 53% on 28 March alone, and "NOT THE SEA FLOOR" in 62% and 80% of the made-up seas where the floor is half and the chart is wrong by 100 and 150 m. It takes about a minute on six cores, most of it for the made-up seas.
 
+## A tide later
+
+[Fourth test of T-1401](../theories/failed/tide-return.md) · [plan and definitions](tide-return/plan.md) · expected output: [made-up seas](tide-return/power.txt), [score](tide-return/output.txt), [checks](tide-return/checks.txt), [second program](tide-return/recount.txt).
+Needs the two files of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D/GOC`, as for the two tests above, checked by hash. No chart and no other input. Python 3.11 or newer with NumPy 2.5.5 (`P`). The second program needs no packages. No manual steps.
+
+```sh
+"$P" -I experiments/tide-return/tide_return.py "$D/GOC" --plan
+"$P" -I experiments/tide-return/tide_return.py "$D/GOC"
+"$P" -I experiments/tide-return/checks.py "$D/GOC"
+"$P" -I experiments/tide-return/recount.py "$D/GOC"
+```
+
+Expect agreement +0.57 at the same time, -0.07 one to four tides later (36 pairs, 699 matches), a share of -0.13 and the verdict LESS THAN HALF IS THE TIDE. The first command reads the times of the hunts and no depth, and prints the limits of the rule from 2,000 made-up seas of each kind. Each command takes under a minute on six cores. The second program prints +0.5697, -0.0745 and a share of -0.131.
+
 ## Sonar onset
 
 [T-1284](../theories/failed/sonar-on.md) · [plan](sonar-on/plan.md) · expected output:
@@ -40888,6 +40918,22 @@ Add `--details` to the first command running the experiment for
 signed residuals indexed by original one-based minute-table position.
 The second analysis reuses later data. Expect 415/392 minutes and
 scores 0.00453, 0.04992 and 0.04873 m for the three differences.
+
+## Horizontal range at matched clicks
+
+[T-401 follow-up](range-at-click/README.md) · [Plan](range-at-click/plan.md).
+Use the [three inputs and package versions](range-at-click/README.md#replay)
+in a fresh Python 3.12 environment. From the root run
+
+```sh
+python -I experiments/range-at-click/test_method.py &&
+python -I experiments/range-at-click/run.py "$D"
+```
+
+Expect 13 tests, `Decision fail` and 545.177 ms for the moving
+estimate against 369.249 and 479.676 ms at fixed distances. The
+[six-hour spread](range-at-click/README.md#how-much-did-one-hour-matter)
+is an exploratory check added after scoring.
 
 ## T-507 Norwegian shared runs
 
@@ -63271,6 +63317,35 @@ python3 $E/second.py $D/clicks 2022 2023 2024 VAC2018-506 VAC2018-510 VAC2019-51
 
 In a forecast table `half_minute` is the moment, counted from the start of the recording, and `bearing` the last one of the whale. `last`, `long` and `next` are its drifts over the two and four minutes before and the two after, in degrees a minute. `neighbours` and `older` list bearing:drift of the other whales. The tables hold 10,026 forecasts, of which the score leaves out 1,305 on dates used by T-1254 or T-1522 or shared by two recorders of one place.
 
+## T-4415 Competing neighbours
+
+[Result](../theories/failed/competing-neighbours.md) · [Plan and dates](competing-neighbours/plan.md)
+· [Input hashes](competing-neighbours/inputs.sha256)
+· [Follow-up on weights](competing-neighbours/weights.md)
+
+From the repository root with CPython 3.11 and the standard library.
+Both programs verify the 14 pinned files in [whale-minutes](whale-minutes).
+No audio, fitting or manual steps. Use a new directory outside the checkout.
+
+```sh
+out=$(mktemp -d)
+python3 -I experiments/competing-neighbours/score.py --rows "$out/cases.csv"
+python3 -I experiments/competing-neighbours/check.py --rows "$out/cases.csv"
+```
+
+Expect `all 102 14 7 -0.529949` and `retire`. The separate calculation
+should print `issued scored blocks wins gain tail 115 102 14 7 -195869/369600 2477/4096`.
+The best-completed block curve starts with slope −3397/74880.
+
+The local CSV contains all decisions. B is the focal direction, A
+nearest in estimated space, C nearest in angle. IDs are local to the
+UTC file. The issue is at the end of zero-based minute m. Distances
+are in metres, angles in degrees. A positive margin in squared metres
+means A stays closer than C throughout the range test. Intervals,
+predictions and gain (pooled absolute error minus distance error)
+are in ms. Empty y or late means no eligible interval one or two
+minutes ahead. The console gives the exclusions and every block.
+
 ## T-3795 Four click tracks
 
 [Result](../theories/failed/pair-drift.md) · [Plan and dates](pair-drift/plan.md)
@@ -67347,6 +67422,29 @@ python3 -I experiments/s19a-coda-ipi-vs-duration/check.py --data-dir "$D" --scor
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0441`, exact `p = 0.6860`, `13` days), and `CHECK_PASS max_diff=7.105e-15`.
+
+## After a call, who goes down
+
+T-4413. [Result](../theories/failed/who-goes-down.md) · [plan](who-turns/plan.md) · [program](who-turns/turns.py) and [a second one](who-turns/second.py) · recorded [count](who-turns/score.txt) with its [sums at all draws](who-turns/sums.csv) and [figure](who-turns/after-a-call.png), [points of the dives](who-turns/states.txt), [test with exchanged data](who-turns/known.txt), [rehearsal](who-turns/rehearse.txt) and [grid of the Azores drawing](who-turns/grid.txt)
+
+Counted once, on 28 December 2026. Needs the table of [S19A](../SOURCES.md#s19a-retagged-deployment) and a folder with the depth files of [S06](../SOURCES.md#s06-depth-and-posture), Python 3.10 or later, NumPy and SciPy, for the figure also Matplotlib. `score` writes `sums.csv` beside the program.
+
+```sh
+W=experiments/who-turns; T=S19A.csv; D=S06-folder
+python3 $W/turns.py score $T $D | diff - $W/score.txt && echo the same             # three seconds
+python3 $W/turns.py again $W/sums.csv                                              # both answers from that table alone
+python3 $W/second.py $T $D score                                                   # the second program
+python3 $W/figure.py $W/score.txt after-a-call.png
+python3 $W/turns.py states $T $D | diff - $W/states.txt && echo the same           # half a minute
+python3 $W/turns.py known $T $D | diff - $W/known.txt && echo the same             # five seconds
+python3 $W/turns.py rehearse $T $D 400 | diff - $W/rehearse.txt && echo the same   # a minute
+python3 $W/second.py $T $D                                                         # 17 calls +0.3319 and +0.3001, 21 calls +0.2694 and +0.2420
+python3 $W/azores.py grid $T $D | diff - $W/grid.txt && echo the same              # ten seconds
+```
+
+[when.py](who-turns/when.py) looks after the count at when whales at the surface leave: `python3 $W/when.py $T $D` prints [its output](who-turns/when.txt) in a second.
+
+[deep_callers.py](who-turns/deep_callers.py) is a side count without a vote on the tables of [#4386](https://github.com/DenisSergeevitch/whales2human/pull/4386), which is not on main yet: `python3 $W/deep_callers.py CHECKOUT-OF-4386` prints [its output](who-turns/deep-callers.txt) in a second.
 
 ## T-3849 Does a warning of the last click also predict a rise?
 
