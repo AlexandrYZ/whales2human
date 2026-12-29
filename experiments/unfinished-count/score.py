@@ -122,7 +122,7 @@ class Trial:
     flag: int
 
 
-def trials(rows, flags):
+def trials(rows, flags, cases):
     sections = defaultdict(list)
     for r in rows:
         sections[r.tag, r.rec].append(r)
@@ -133,6 +133,8 @@ def trials(rows, flags):
         own = [r for r in section if r.focal]
         others = [(r.line, r.times) for r in section if not r.focal]
         flow["only A" if not own else "first B"] += 1
+        if cases and own:
+            print("excluded", own[0].tag, own[0].line, "first B")
         for i in range(1, len(own)):
             q, p = own[i], own[i-1]
             t = q.times[0]
@@ -140,10 +142,12 @@ def trials(rows, flags):
             past = [r.times for r in own[:i]]
             hist, left, cue = visible(t, past, others)
             if t - left > 30:
+                if cases:
+                    print("excluded", q.tag, q.line, "long gap after", p.line)
                 flow["long gap"] += 1
                 continue
             assert hist
-            # Erase later marks and append the cutoff to every earlier row.
+            # Erase later marks and put an extra mark exactly at the cutoff.
             def edit(ts):
                 return tuple(s for s in ts if s < t) + (t,)
             changed = visible(t, [edit(ts) for ts in past],
@@ -173,8 +177,9 @@ def completion(train, k, wait):
     return frequencies(final or [clip(k)]), len(final)
 
 
-def evaluate(sample, donors, labels, days, cases=False):
+def evaluate(sample, donors, labels, days, cases=False, brief=False):
     scores, counts, losses = [], Counter(), []
+    ungated = []
     for day in days:
         train = [r for r in donors if r.day in days and r.day != day]
         assert train
@@ -190,7 +195,7 @@ def evaluate(sample, donors, labels, days, cases=False):
                 cell = x.q.tag, x.q.rec, x.classes[-1], x.recent
                 forecasts[x] = a, size, cell
                 groups[cell].append(a)
-        estimates = []
+        estimates, ungated_day = [], []
         hits = Counter()
         for x in tests:
             y = clip(x.q.n)
@@ -202,6 +207,9 @@ def evaluate(sample, donors, labels, days, cases=False):
             hits["return"] += 1
             g = [0.] * 6
             size = 0
+            # Post hoc diagnostic only. Apply the five boost even without A.
+            hits["five with cue" if x.cue else "five without cue"] += y == 5
+            ungated_day.append(gain(y == 5))
             if x.cue:
                 hits["cue"] += 1
                 hits["hit"] += clip(x.k) == y
@@ -219,6 +227,7 @@ def evaluate(sample, donors, labels, days, cases=False):
                 j = y - 3
                 g = [gain(clip(x.k) == y), gain(ordinary[j]), gain(a[j]), gain(y == 5),
                      mean(gain(v[j]) for v in groups[cell]), gain(truth == y)]
+                hits["higher" if g[2] > g[3] else "lower" if g[2] < g[3] else "tie"] += 1
             if cases:
                 print("case", x.q.tag, x.previous, x.cue, x.q.line, x.classes[-1],
                       x.k, labels.get(x.cue), y, int(x.recent), REASONS[x.flag],
@@ -227,10 +236,17 @@ def evaluate(sample, donors, labels, days, cases=False):
         score = list(map(mean, zip(*estimates)))
         counts.update(hits)
         scores.append(score)
-        print(DATES[day][0], len(train), *(hits[key] for key in
-              ("return", "cue", "hit", "recent", "movable")), *(f"{s:+.7f}" for s in score))
+        ungated.append(mean(ungated_day))
+        if not brief:
+            keys = ("return", "cue", "hit", "recent", "movable")
+            print(DATES[day][0], len(train), *(hits[key] for key in keys),
+                  *(f"{s:+.7f}" for s in score))
     avg = list(map(mean, zip(*scores)))
+    if brief:
+        print("Equal dates", *(f"{s:+.7f}" for s in avg))
+        return avg, counts
     print("Total", dict(counts))
+    print("Post hoc five on all, added by uncued", f"{mean(ungated):+.7f}", f"{mean(ungated)-avg[3]:+.7f}")
     print("Equal dates", *(f"{s:+.7f}" for s in avg))
     brier = list(map(mean, zip(*losses)))
     print("Recent A Brier (visible ordinary completion)", *(f"{v:.7f}" for v in brier))
@@ -246,7 +262,7 @@ def main():
     labels = {r.line: clip(r.n) for r in rows}
     donors = [r for r in rows if not r.focal and len(r.times) == r.n]
     print("Rows, B, complete A", len(rows), sum(r.focal for r in rows), len(donors))
-    sample = trials(rows, flags)
+    sample = trials(rows, flags, args.cases)
     print("Date donors returns cues hits recent movable | visible ordinary completion five shifted revealed")
     if args.cases:
         print("case tag P A Q Pclass k Afinal Qfinal recent guard matches p | six gains as above")
@@ -254,9 +270,10 @@ def main():
     keys = ("return", "cue", "hit", "recent", "recent_hit")
     assert [counts[k] for k in keys] == [991, 547, 196, 339, 63]
     assert round(scores[0], 6) == -.017202
+    assert counts["revealed_hit"] == 218
     for omit in DATES:
-        print("Remove", DATES[omit][0], "and refit")
-        evaluate(sample, donors, labels, [day for day in DATES if day != omit])
+        print("Remove", DATES[omit][0], "and refit", end="  ")
+        evaluate(sample, donors, labels, [day for day in DATES if day != omit], brief=True)
     print("Guarded")
     evaluate([x for x in sample if REASONS[x.flag] == "keep"],
              [r for r in donors if REASONS[flags[r.line]] == "keep"], labels, list(DATES), args.cases)
