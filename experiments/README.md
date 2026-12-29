@@ -62366,12 +62366,22 @@ python3 -I $A/turned.py whole experiments/fork-onsets.py "$D/retag.csv" "$D/S06"
 export PYTHONPATH=experiments/two-companions/cut MEND=1                             # records cut and mended
 python3 $A/turned.py raw experiments/course-map/course_map.py "$D/S06" "$D/clall.txt" "$D/retag.csv"     # p of the whole map 0.0140
 python3 $A/turned.py both experiments/course-map/course_map.py "$D/S06" "$D/clall.txt" "$D/retag.csv"    # 0.0530, some minutes each
+# its second program as its page has it, with the clicks of pm13_061b, another whale (b007)
+python3 $A/turned.py raw experiments/course-map/recount.py "$D/S06" "$D/clall.txt" "$D/retag.csv"        # falls silent: 55 events, -8.0, p 0.136
+python3 $A/turned.py both experiments/course-map/recount.py "$D/S06" "$D/clall.txt" "$D/retag.csv"       # 55 events, -3.0, p 0.385
+# the same without that whale (b006)
+head -n 1 "$D/clall.txt" > "$D/clall_2014-16.txt"
+LC_ALL=C grep 'sw1[456]_' "$D/clall.txt" >> "$D/clall_2014-16.txt"
+python3 $A/turned.py raw experiments/course-map/recount.py "$D/S06" "$D/clall_2014-16.txt" "$D/retag.csv"   # 56 events, -8.3, p 0.130
+python3 $A/turned.py both experiments/course-map/recount.py "$D/S06" "$D/clall_2014-16.txt" "$D/retag.csv"  # 56 events, -1.4, p 0.591
 unset PYTHONPATH MEND
 python3 -I $A/later.py ALL.csv LIST.csv                                             # how the programs were chosen, in a copy of b7f50416eb
 python3 -I $A/check.py --later                                                      # the counts of the page
 ```
 
-`$D` and `$F` are the folder of inputs as above, `$F` with all files at its top, and `OUT` is an empty folder. `$D/retag.csv` and `$D/S19A.csv` are S19A. `$D/S06_22` is S06 without 061a, 061c, 090c, 115a and 133b, `$D/S06_24` without 061a, 090c and 115a. For `clall_dominica.txt` and `clall_pm.txt` take the whole `clall.txt`. The folders `IN`, `flat` and `cca` hold the files that these programs name in their own sections.
+`$D` and `$F` are the folder of inputs as above, `$F` with all files at its top, and `OUT` is an empty folder. `$D/retag.csv` and `$D/S19A.csv` are S19A. `$D/S06_22` is S06 without 061a, 061c, 090c, 115a and 133b, `$D/S06_24` without 061a, 090c and 115a. The folders `IN`, `flat` and `cca` hold the files that these programs name in their own sections.
+
+**Two click lists.** `$D/clall.txt` is the whole list of S429C (SHA-256 `266067769bb2…`). `course_map.py`, `pitch_neighbour.py` and `scan_neighbour.py` check it and stop at any other. `course-map/recount.py` checks nothing and asks for 13 tags by the ending of the name. With the whole list it also gets the 22,397 clicks of pm13_061b, the only other tag with one of these endings (b003, b007). For the clean runs (b002, b006, b012) it gets `$D/clall_2014-16.txt`: the header and every line with `sw14_`, `sw15_` or `sw16_`, 1,416,779 clicks, SHA-256 `031f550d71f3bd796fedfd4d6a9be649164bbc80dbc1ac1fecf8dc220b491d07`. b002 and b003 are the records as published, so leave out `PYTHONPATH` and `MEND`. Expect 57 events, -7.7, p 0.150 (`raw`) and -0.9, p 0.664 (`both`) for b002, 56 events, -7.4, p 0.169 and -2.5, p 0.455 for b003.
 
 
 `decisions.csv` has a row for each deciding number: `published`, `repaired` (the run that decides) and `mixed` (new pitch and heading beside the published roll, only where the program reads roll, `Aw` or `Mw`), the `room` to the limit in each, and `lists`, the lists its commands stand on. Lists 1 and 2 were planned before their runs.

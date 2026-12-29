@@ -1,7 +1,7 @@
 study,pull_request,owner,page,commands,quantity,asks,published,repaired,verdict,change,note
 T-1931,#1931,Danikanik,theories/failed/course-map.md,b001,"chance of the whole map, records as published (planned score)",at most 0.03,0.0450,0.3440,nothing shown,same,
 T-1931,#1931,Danikanik,theories/failed/course-map.md,b005,"chance of the whole map, records cut and mended",at most 0.03,0.0140,0.0530,nothing shown,the lead goes,the page calls the cell a lead because this number passed; without windows across the edges of a repaired stay it is .0530 too
-T-1931,#1931,Danikanik,theories/failed/course-map.md,b007,"a second program: whales that fall silent, chance, records cut and mended",,0.136,0.385,nothing shown,same,
+T-1931,#1931,Danikanik,theories/failed/course-map.md,b007,"a second program: whales that fall silent, chance, records cut and mended",,0.136,0.385,nothing shown,same,"with the clicks of pm13_061b, another whale, as on the page; without them (b006) 0.130 and 0.591"
 T-1931,#1931,Danikanik,theories/current/course-minutes.md,b014,"chance of the common news within ten minutes, records as published (planned score)",at most 0.01,0.0049,0.0170,they change together,misses its limit,the page has rested on the next two numbers since 24 December
 T-1931,#1931,Danikanik,theories/current/course-minutes.md,b023,"the same, records cut and mended",at most 0.01,0.0001,0.0001,they change together,same,
 T-1931,#1931,Danikanik,theories/current/course-minutes.md,b021,"the same, the six pairs with whole compasses",at most 0.01,0.0001,0.0001,they change together,same,

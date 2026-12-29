@@ -1,6 +1,6 @@
 # T-2669 · Which results that came later change when the drifting posture is put right?
 
-@sergey-nechaev with Claude Code (Opus 5.6) · 28 December 2026 · [#4587](https://github.com/DenisSergeevitch/whales2human/pull/4587) · [Plan](plan.md#a-second-round-28-december-2026-1705-utc-programs-that-came-to-main-after-the-first-list), pushed in [`ec30bdca8`](https://github.com/sergey-nechaev/whales2human/commit/ec30bdca8c09e6e4504ea9b35a653cda31173a5f) before any run
+@sergey-nechaev with Claude Code (Opus 5.6) · 28 December 2026 · [#4587](https://github.com/DenisSergeevitch/whales2human/pull/4587) · [Plan](plan.md#a-second-round-28-december-2026-1705-utc-programs-that-came-to-main-after-the-first-list), pushed in [`ec30bdca8`](https://github.com/sergey-nechaev/whales2human/commit/ec30bdca8c09e6e4504ea9b35a653cda31173a5f) before the runs of this audit. A quarter of an hour earlier we had run two programs of T-2642 and two of [#4492](https://github.com/DenisSergeevitch/whales2human/pull/4492), with the angles as published and put right. That was the first look which the plan names under "Already seen"
 
 **No verdict that a page holds today changes. One lead and one example go.** On ten of the 27 [S06](../../SOURCES.md#s06-depth-and-posture) tags the published pitch, roll and heading drift during dives although the tag sat still ([#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647)). The [first round](README.md) ran the programs that were on `main` on 24 December. Later 157 more came that read such an angle, and 45 of them name the repair. We looked at the 112 others and at 55 that get an angle from one of these in the same folder. 117 of the 167 could be run, once with the angles as published and once put right. **91 print another output.** Of 56 deciding numbers with a limit three change sides. One of the three was the only reason to keep the [nine sounds before a turn](../../theories/failed/course-map.md) as a lead.
 
@@ -16,7 +16,7 @@ This checks our records. It says nothing new about whales.
 
 By the letter of our plan the second row is a changed verdict, the only one. We had guessed at most two.
 
-- **Nine sounds.** After a companion fell silent, the listener's course seemed to move 12.1° away from the companion's (z −3.44, where 3.01 is needed). Put right it is 7.3° (z −2.10, 3.04 needed). On the records as published the chance goes from .0450 to .3440. In the second program the 8.0° of the cut and mended records become 3.0°, and the chance goes from .136 to .385. Without the windows that cross an edge of a repaired stay the map gives .0530 again.
+- **Nine sounds.** After a companion fell silent, the listener's course seemed to move 12.1° away from the companion's (z −3.44, where 3.01 is needed). Put right it is 7.3° (z −2.10, 3.04 needed). On the records as published the chance goes from .0450 to .3440. The second program counts the clicks of another whale by mistake ([below](#another-whale-in-one-program)). Replayed with that fault, as its page has it, the 8.0° of the cut and mended records become 3.0° in 55 events, and the chance goes from .136 to .385. Without that whale 8.3° become 1.4° in 56 events, and .130 goes to .591. Without the windows that cross an edge of a repaired stay the map gives .0530 again.
 - **Course within minutes.** Over ten minutes the agreement goes from +.168 to +.152 on records cut and mended, +.005 and +.006 by chance. Over two minutes it is weaker than the page says, +.071 (p .027) instead of +.096 (p .002), and p goes up to .088 when a date is left out. 31 March gets stronger, +.257 instead of +.191.
 
 ## What else no longer holds on a page
@@ -40,11 +40,20 @@ Smaller lines turn round on [coda-turn](../../theories/failed/coda-turn.md), [li
 
 ## Another whale in one program
 
-[recount.py](../course-map/recount.py), the second program of the nine sounds, takes from the click list [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) every tag whose name ends in `061b`. That is sw15_061b, and also pm13_061b, a whale of another sea and year with 22,397 listed clicks. Without it there are 57 events instead of 56, and the listener moves 7.7° away instead of 7.4, chance .150 instead of .169. So its reading stays. **The last four characters of 14 names stand on two tags of this list.** Choose a tag by its whole name. [recount.py of T-3279](../partner-coda-first-click/recount.py) by @aklto already does and says why. We searched the 606 programs on `main` that name the list and found no second one that mixes them up. The [fault list](../../tools/known-faults.md) has a row for it now, `clicks-shared-endings`.
+[recount.py](../course-map/recount.py), the second program of the nine sounds, takes from the click list [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) every tag whose name ends in `061b`. That is sw15_061b, and also pm13_061b, a whale of another sea and year with 22,397 listed clicks. Its reading is the same with and without that whale. Events after a companion fell silent, how far the listener moves away, and the chance:
+
+| Records | Posture | With pm13_061b, as its page has it | Without it |
+| --- | --- | --- | --- |
+| as published | as published | 56 events, 7.4°, .169 | 57 events, 7.7°, .150 |
+| as published | put right | 56 events, 2.5°, .455 | 57 events, 0.9°, .664 |
+| cut and mended | as published | 55 events, 8.0°, .136 | 56 events, 8.3°, .130 |
+| cut and mended | put right | 55 events, 3.0°, .385 | 56 events, 1.4°, .591 |
+
+The [guide](../README.md#posture-audit) has the commands for both columns. **The last four characters of 14 names stand on two tags of this list.** Choose a tag by its whole name. [recount.py of T-3279](../partner-coda-first-click/recount.py) by @aklto already does and says why. We searched the 606 programs on `main` that name the list and found no second one that mixes them up. The [fault list](../../tools/known-faults.md) has a row for it now, `clicks-shared-endings`.
 
 ## What was run
 
-[later.py](later.py) chose the programs, before any run. [later-programs.csv](later-programs.csv) says what became of each, and [later-commands.csv](later-commands.csv) has the 144 commands. `python3 -I check.py --later` prints the counts of this page from the tables.
+[later.py](later.py) chose the programs before the runs of the audit. `limit.py` and `after_review.py` of T-2642, known from the first look, ran again in it. #4492 was not on `main` and is not counted. [later-programs.csv](later-programs.csv) says what became of each, and [later-commands.csv](later-commands.csv) has the 144 commands. `python3 -I check.py --later` prints the counts of this page from the tables.
 
 | Result | Programs |
 | --- | ---: |
