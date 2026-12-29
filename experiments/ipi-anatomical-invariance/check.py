@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import importlib.util
 import json
 import math
 import os
@@ -369,9 +370,11 @@ def main() -> None:
         no_ov: bool = False,
         no_any_ov: bool = False,
         no_dual: bool = False,
+        source_rows: list[dict[str, Any]] | None = None,
     ) -> tuple[list[dict[str, Any]], dict[str, int]]:
+        src = dedup if source_rows is None else source_rows
         c = {
-            "input_dedup": len(dedup),
+            "input_dedup": len(src),
             "focal_match": 0,
             "excluded_unid_or_empty_name": 0,
             "excluded_overlap": 0,
@@ -382,7 +385,7 @@ def main() -> None:
             "eligible_codas": 0,
         }
         tmp = []
-        for r in dedup:
+        for r in src:
             if r["focal"] != focal_val:
                 continue
             c["focal_match"] += 1
@@ -690,49 +693,109 @@ def main() -> None:
     recomp_s5 = check_arm(p_rows, "mean_ipi", min_cell=3)["test3_coda_type"]
 
     # Independent verdict evaluation
-    def excl0(lo: float, hi: float) -> bool:
-        return (lo > 0 and hi > 0) or (lo < 0 and hi < 0)
+    def eval_verdict_indep(
+        prim: dict[str, Any], s1_arm: dict[str, Any], s2_arm: dict[str, Any]
+    ) -> dict[str, Any]:
+        def excl0(lo: float, hi: float) -> bool:
+            return (lo > 0 and hi > 0) or (lo < 0 and hi < 0)
 
-    def surv(obs: float, alt: float) -> bool:
-        return (obs * alt > 0) and (abs(alt) >= 0.5 * abs(obs))
+        def surv(obs: float, alt: float) -> bool:
+            return (obs * alt > 0) and (abs(alt) >= 0.5 * abs(obs))
 
-    t1 = recomp_primary["test1_nclicks"]
-    t2 = recomp_primary["test2_lndur_given_nclicks"]
-    t3 = recomp_primary["test3_coda_type"]
-    ld = recomp_primary["lodo"]
+        t1 = prim["test1_nclicks"]
+        t2 = prim["test2_lndur_given_nclicks"]
+        t3 = prim["test3_coda_type"]
+        ld = prim["lodo"]
 
-    t1_d = t1["p_perm_two_sided"] < 0.01 and excl0(*t1["boot_ci95"]) and excl0(ld["beta_nclicks_min"], ld["beta_nclicks_max"]) and abs(t1["beta_ms_per_click"]) >= 0.005
-    t2_d = t2["p_perm_two_sided"] < 0.01 and excl0(*t2["boot_ci95"]) and excl0(ld["beta_lndur_min"], ld["beta_lndur_max"]) and abs(t2["beta_ms_per_lndur"]) >= 0.020
-    t3_d = t3["p_perm_one_sided"] < 0.01 and t3["r2_type_adj"] >= 0.020 and t3["boot_ci95_r2_type_adj"][0] > 0.0 and ld["r2_type_adj_min"] > 0.0
+        t1_d = t1["p_perm_two_sided"] < 0.01 and excl0(*t1["boot_ci95"]) and excl0(ld["beta_nclicks_min"], ld["beta_nclicks_max"]) and abs(t1["beta_ms_per_click"]) >= 0.005
+        t2_d = t2["p_perm_two_sided"] < 0.01 and excl0(*t2["boot_ci95"]) and excl0(ld["beta_lndur_min"], ld["beta_lndur_max"]) and abs(t2["beta_ms_per_lndur"]) >= 0.020
+        t3_d = t3["p_perm_one_sided"] < 0.01 and t3["r2_type_adj"] >= 0.020 and t3["boot_ci95_r2_type_adj"][0] > 0.0 and ld["r2_type_adj_min"] > 0.0
 
-    t1_b = (not t1_d) and t1["p_perm_two_sided"] < 0.05 and excl0(*t1["boot_ci95"])
-    t2_b = (not t2_d) and t2["p_perm_two_sided"] < 0.05 and excl0(*t2["boot_ci95"])
-    t3_b = (not t3_d) and t3["p_perm_one_sided"] < 0.05 and t3["boot_ci95_r2_type_adj"][0] > 0.0
+        t1_b = (not t1_d) and t1["p_perm_two_sided"] < 0.05 and excl0(*t1["boot_ci95"])
+        t2_b = (not t2_d) and t2["p_perm_two_sided"] < 0.05 and excl0(*t2["boot_ci95"])
+        t3_b = (not t3_d) and t3["p_perm_one_sided"] < 0.05 and t3["boot_ci95_r2_type_adj"][0] > 0.0
 
-    t1_s1 = recomp_s1["test1_nclicks"]["p_perm_two_sided"] < 0.01 and surv(t1["beta_ms_per_click"], recomp_s1["test1_nclicks"]["beta_ms_per_click"])
-    t1_s2 = recomp_s2["test1_nclicks"]["p_perm_two_sided"] < 0.01 and surv(t1["beta_ms_per_click"], recomp_s2["test1_nclicks"]["beta_ms_per_click"])
-    t2_s1 = recomp_s1["test2_lndur_given_nclicks"]["p_perm_two_sided"] < 0.01 and surv(t2["beta_ms_per_lndur"], recomp_s1["test2_lndur_given_nclicks"]["beta_ms_per_lndur"])
-    t2_s2 = recomp_s2["test2_lndur_given_nclicks"]["p_perm_two_sided"] < 0.01 and surv(t2["beta_ms_per_lndur"], recomp_s2["test2_lndur_given_nclicks"]["beta_ms_per_lndur"])
-    t3_s1 = recomp_s1["test3_coda_type"]["p_perm_one_sided"] < 0.01 and surv(t3["r2_type_adj"], recomp_s1["test3_coda_type"]["r2_type_adj"])
-    t3_s2 = recomp_s2["test3_coda_type"]["p_perm_one_sided"] < 0.01 and surv(t3["r2_type_adj"], recomp_s2["test3_coda_type"]["r2_type_adj"])
+        t1_s1 = s1_arm["test1_nclicks"]["p_perm_two_sided"] < 0.01 and surv(t1["beta_ms_per_click"], s1_arm["test1_nclicks"]["beta_ms_per_click"])
+        t1_s2 = s2_arm["test1_nclicks"]["p_perm_two_sided"] < 0.01 and surv(t1["beta_ms_per_click"], s2_arm["test1_nclicks"]["beta_ms_per_click"])
+        t2_s1 = s1_arm["test2_lndur_given_nclicks"]["p_perm_two_sided"] < 0.01 and surv(t2["beta_ms_per_lndur"], s1_arm["test2_lndur_given_nclicks"]["beta_ms_per_lndur"])
+        t2_s2 = s2_arm["test2_lndur_given_nclicks"]["p_perm_two_sided"] < 0.01 and surv(t2["beta_ms_per_lndur"], s2_arm["test2_lndur_given_nclicks"]["beta_ms_per_lndur"])
+        t3_s1 = s1_arm["test3_coda_type"]["p_perm_one_sided"] < 0.01 and surv(t3["r2_type_adj"], s1_arm["test3_coda_type"]["r2_type_adj"])
+        t3_s2 = s2_arm["test3_coda_type"]["p_perm_one_sided"] < 0.01 and surv(t3["r2_type_adj"], s2_arm["test3_coda_type"]["r2_type_adj"])
 
-    any_sb = (t1_d and t1_s1 and t1_s2) or (t2_d and t2_s1 and t2_s2) or (t3_d and t3_s1 and t3_s2)
-    if any_sb:
-        verdict, dest = "COVARIES_WITH_STRUCTURE", "theories/current/ipi-anatomical-invariance.md"
-    elif t1_d or t2_d or t3_d or t1_b or t2_b or t3_b:
-        verdict, dest = "MIXED_OR_OVERLAP_ARTIFACT", "theories/current/ipi-anatomical-invariance.md"
-    else:
-        verdict, dest = "INVARIANT_WITHIN_WHALE", "theories/failed/ipi-anatomical-invariance.md"
+        any_sb = (t1_d and t1_s1 and t1_s2) or (t2_d and t2_s1 and t2_s2) or (t3_d and t3_s1 and t3_s2)
+        if any_sb:
+            verdict, dest = "COVARIES_WITH_STRUCTURE", "theories/current/ipi-anatomical-invariance.md"
+        elif t1_d or t2_d or t3_d or t1_b or t2_b or t3_b:
+            verdict, dest = "MIXED_OR_OVERLAP_ARTIFACT", "theories/current/ipi-anatomical-invariance.md"
+        else:
+            verdict, dest = "INVARIANT_WITHIN_WHALE", "theories/failed/ipi-anatomical-invariance.md"
 
-    recomp_decision = {
-        "verdict": verdict,
-        "destination": dest,
-        "per_test": {
-            "test1_nclicks": {"detected": t1_d, "borderline": t1_b, "survives_s1_median": t1_s1, "survives_s2_non_overlap": t1_s2, "survives_both": t1_d and t1_s1 and t1_s2},
-            "test2_lndur_given_nclicks": {"detected": t2_d, "borderline": t2_b, "survives_s1_median": t2_s1, "survives_s2_non_overlap": t2_s2, "survives_both": t2_d and t2_s1 and t2_s2},
-            "test3_coda_type": {"detected": t3_d, "borderline": t3_b, "survives_s1_median": t3_s1, "survives_s2_non_overlap": t3_s2, "survives_both": t3_d and t3_s1 and t3_s2},
-        },
-    }
+        return {
+            "verdict": verdict,
+            "destination": dest,
+            "per_test": {
+                "test1_nclicks": {"detected": t1_d, "borderline": t1_b, "survives_s1_median": t1_s1, "survives_s2_non_overlap": t1_s2, "survives_both": t1_d and t1_s1 and t1_s2},
+                "test2_lndur_given_nclicks": {"detected": t2_d, "borderline": t2_b, "survives_s1_median": t2_s1, "survives_s2_non_overlap": t2_s2, "survives_both": t2_d and t2_s1 and t2_s2},
+                "test3_coda_type": {"detected": t3_d, "borderline": t3_b, "survives_s1_median": t3_s1, "survives_s2_non_overlap": t3_s2, "survives_both": t3_d and t3_s1 and t3_s2},
+            },
+        }
+
+    recomp_decision = eval_verdict_indep(recomp_primary, recomp_s1, recomp_s2)
+    verdict = recomp_decision["verdict"]
+
+    # Independent post-hoc attachment-cutoff sensitivity (tools/s06.py:31 END)
+    s06_path = find_repo_root() / "tools" / "s06.py"
+    spec_s06 = importlib.util.spec_from_file_location("_s06_check", s06_path)
+    if spec_s06 is None or spec_s06.loader is None:
+        sys.exit(f"CHECK_FAIL: could not load {s06_path}")
+    mod_s06 = importlib.util.module_from_spec(spec_s06)
+    spec_s06.loader.exec_module(mod_s06)
+    s06_end = {str(k): float(v) for k, v in mod_s06.END.items()}
+
+    att_dedup: list[dict[str, Any]] = []
+    att_trig: dict[str, dict[str, Any]] = {}
+    for r in dedup:
+        tag = r["tag"]
+        s06_k = f"sw{r['date'][2:4]}_{tag[2:]}" if (tag.startswith("sw") and "_" not in tag) else tag
+        cut = s06_end.get(s06_k)
+        if cut is not None and r["tsto"] is not None and r["tsto"] >= cut:
+            ent = att_trig.setdefault(
+                s06_k,
+                {
+                    "s19a_tag": tag,
+                    "cutoff_s": cut,
+                    "excluded_dedup_total": 0,
+                    "excluded_focal1": 0,
+                    "excluded_focal0": 0,
+                    "excluded_focal1_lines": [],
+                },
+            )
+            ent["excluded_dedup_total"] += 1
+            if r["focal"] == 1:
+                ent["excluded_focal1"] += 1
+                ent["excluded_focal1_lines"].append(r["line"])
+            elif r["focal"] == 0:
+                ent["excluded_focal0"] += 1
+            continue
+        att_dedup.append(r)
+    for ent in att_trig.values():
+        ent["excluded_focal1_lines"].sort()
+    att_trig_sorted = {k: att_trig[k] for k in sorted(att_trig)}
+
+    ap_rows, ap_fun = build_arm(1, True, source_rows=att_dedup)
+    as2_rows, as2_fun = build_arm(1, True, no_ov=True, source_rows=att_dedup)
+    as2s_rows, as2s_fun = build_arm(1, True, no_any_ov=True, source_rows=att_dedup)
+    as3_rows, as3_fun = build_arm(0, False, source_rows=att_dedup)
+    as4_rows, as4_fun = build_arm(1, True, no_dual=True, source_rows=att_dedup)
+
+    recomp_att_primary = check_arm(ap_rows, "mean_ipi", lodo=True, whales=True)
+    recomp_att_s1 = check_arm(ap_rows, "median_ipi", lodo=True, whales=False)
+    recomp_att_s2 = check_arm(as2_rows, "mean_ipi")
+    recomp_att_s2s = check_arm(as2s_rows, "mean_ipi")
+    recomp_att_s3 = check_arm(as3_rows, "mean_ipi")
+    recomp_att_s4 = check_arm(as4_rows, "mean_ipi")
+    recomp_att_s5 = check_arm(ap_rows, "mean_ipi", min_cell=3)["test3_coda_type"]
+    recomp_att_decision = eval_verdict_indep(recomp_att_primary, recomp_att_s1, recomp_att_s2)
 
     diffs: list[float] = []
     errors: list[str] = []
@@ -754,6 +817,43 @@ def main() -> None:
     )
     compare_recursive("decision", recomp_decision, recorded["decision"], diffs, errors)
 
+    rec_att = recorded.get("post_hoc_attachment_screen")
+    if not isinstance(rec_att, dict):
+        errors.append("post_hoc_attachment_screen: missing from results.json")
+    else:
+        compare_recursive("post_hoc_attachment_screen.cutoff_source", "tools/s06.py:31", rec_att.get("cutoff_source"), diffs, errors)
+        compare_recursive("post_hoc_attachment_screen.excluded_dedup_rows_total", len(dedup) - len(att_dedup), rec_att.get("excluded_dedup_rows_total"), diffs, errors)
+        compare_recursive("post_hoc_attachment_screen.cutoffs_triggered", att_trig_sorted, rec_att.get("cutoffs_triggered"), diffs, errors)
+        compare_recursive(
+            "post_hoc_attachment_screen.funnel",
+            {
+                "primary_focal1": ap_fun,
+                "s2_non_overlap": as2_fun,
+                "s2_strict_non_overlap": as2s_fun,
+                "s3_focal0": as3_fun,
+                "s4_drop_dual_focal": as4_fun,
+            },
+            rec_att.get("funnel"),
+            diffs,
+            errors,
+        )
+        compare_recursive("post_hoc_attachment_screen.primary_focal1_mean_ipi", recomp_att_primary, rec_att.get("primary_focal1_mean_ipi"), diffs, errors)
+        compare_recursive(
+            "post_hoc_attachment_screen.sensitivities",
+            {
+                "s1_focal1_median_ipi": recomp_att_s1,
+                "s2_focal1_non_overlap": recomp_att_s2,
+                "s2_focal1_strict_non_overlap": recomp_att_s2s,
+                "s3_focal0_mean_ipi": recomp_att_s3,
+                "s4_focal1_drop_dual_focal": recomp_att_s4,
+                "s5_focal1_type_min_cell_3": recomp_att_s5,
+            },
+            rec_att.get("sensitivities"),
+            diffs,
+            errors,
+        )
+        compare_recursive("post_hoc_attachment_screen.decision", recomp_att_decision, rec_att.get("decision"), diffs, errors)
+
     if errors:
         print(f"CHECK_FAIL ({len(errors)} mismatches):")
         for e in errors[:20]:
@@ -761,7 +861,10 @@ def main() -> None:
         sys.exit(1)
 
     max_diff = max(diffs) if diffs else 0.0
-    print(f"CHECK_PASS verified_floats={len(diffs)} max_diff={max_diff:.3e} verdict={verdict}")
+    print(
+        f"CHECK_PASS verified_floats={len(diffs)} max_diff={max_diff:.3e} "
+        f"verdict={verdict} attachment_screen_verdict={recomp_att_decision['verdict']}"
+    )
 
 
 if __name__ == "__main__":

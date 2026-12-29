@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import importlib.util
 import json
 import math
 import os
@@ -162,6 +163,55 @@ def load_coda_pairs_s19a(pairs_csv: Path) -> tuple[set[int], list[tuple[int, int
             drop_lines.add(ct if ct else max(l1, l2))
             pair_list.append((l1, l2))
     return drop_lines, pair_list
+
+
+def load_s06_end_cutoffs(s06_path: Path) -> dict[str, float]:
+    spec = importlib.util.spec_from_file_location("_s06_cutoffs", s06_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Could not load s06 module from {s06_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return {str(k): float(v) for k, v in mod.END.items()}
+
+
+def map_s19a_tag_to_s06(tag: str, date_iso: str) -> str:
+    if tag.startswith("sw") and "_" not in tag and len(date_iso) >= 4:
+        return f"sw{date_iso[2:4]}_{tag[2:]}"
+    return tag
+
+
+def apply_attachment_screen(
+    dedup_rows: list[dict[str, Any]],
+    s06_end_cutoffs: dict[str, float],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    kept: list[dict[str, Any]] = []
+    triggered: dict[str, dict[str, Any]] = {}
+    for r in dedup_rows:
+        s06_key = map_s19a_tag_to_s06(r["tag"], r["date"])
+        cutoff = s06_end_cutoffs.get(s06_key)
+        if cutoff is not None and r["tsto"] is not None and r["tsto"] >= cutoff:
+            entry = triggered.setdefault(
+                s06_key,
+                {
+                    "s19a_tag": r["tag"],
+                    "cutoff_s": cutoff,
+                    "excluded_dedup_total": 0,
+                    "excluded_focal1": 0,
+                    "excluded_focal0": 0,
+                    "excluded_focal1_lines": [],
+                },
+            )
+            entry["excluded_dedup_total"] += 1
+            if r["focal"] == 1:
+                entry["excluded_focal1"] += 1
+                entry["excluded_focal1_lines"].append(r["line"])
+            elif r["focal"] == 0:
+                entry["excluded_focal0"] += 1
+            continue
+        kept.append(r)
+    for entry in triggered.values():
+        entry["excluded_focal1_lines"].sort()
+    return kept, {k: triggered[k] for k in sorted(triggered)}
 
 
 def linear_quantile(sorted_vals: list[float], q: float) -> float:
@@ -967,6 +1017,9 @@ def main() -> None:
     pairs_path = Path(args.coda_pairs) if args.coda_pairs else (repo_root() / "tools" / "coda-pairs.csv")
     if not pairs_path.is_file():
         raise FileNotFoundError(f"Could not find coda-pairs.csv at {pairs_path}")
+    s06_path = repo_root() / "tools" / "s06.py"
+    if not s06_path.is_file():
+        raise FileNotFoundError(f"Could not find s06.py at {s06_path}")
 
     dedup_rows, global_funnel = load_and_clean(data_path, pairs_path)
 
@@ -987,6 +1040,26 @@ def main() -> None:
     s5_res = analyze_arm(primary_rows, "mean_ipi", run_lodo=False, run_whales=False, min_cell_n=3)
 
     decision = evaluate_verdict(primary_res, s1_res, s2_res)
+
+    # Post-hoc attachment-cutoff sensitivity (tools/s06.py:31 END cutoffs; sw106a TsTo < 30625.0 s)
+    s06_end_cutoffs = load_s06_end_cutoffs(s06_path)
+    att_dedup_rows, att_triggered = apply_attachment_screen(dedup_rows, s06_end_cutoffs)
+    att_primary_rows, att_primary_funnel = filter_arm(att_dedup_rows, focal_val=1, require_named=True)
+    att_s2_rows, att_s2_funnel = filter_arm(att_dedup_rows, focal_val=1, require_named=True, exclude_overlap=True)
+    att_s2_strict_rows, att_s2_strict_funnel = filter_arm(
+        att_dedup_rows, focal_val=1, require_named=True, exclude_any_overlap=True
+    )
+    att_s3_rows, att_s3_funnel = filter_arm(att_dedup_rows, focal_val=0, require_named=False)
+    att_s4_rows, att_s4_funnel = filter_arm(att_dedup_rows, focal_val=1, require_named=True, exclude_dual_focal=True)
+
+    att_primary_res = analyze_arm(att_primary_rows, "mean_ipi", run_lodo=True, run_whales=True)
+    att_s1_res = analyze_arm(att_primary_rows, "median_ipi", run_lodo=True, run_whales=False)
+    att_s2_res = analyze_arm(att_s2_rows, "mean_ipi", run_lodo=False, run_whales=False)
+    att_s2_strict_res = analyze_arm(att_s2_strict_rows, "mean_ipi", run_lodo=False, run_whales=False)
+    att_s3_res = analyze_arm(att_s3_rows, "mean_ipi", run_lodo=False, run_whales=False)
+    att_s4_res = analyze_arm(att_s4_rows, "mean_ipi", run_lodo=False, run_whales=False)
+    att_s5_res = analyze_arm(att_primary_rows, "mean_ipi", run_lodo=False, run_whales=False, min_cell_n=3)
+    att_decision = evaluate_verdict(att_primary_res, att_s1_res, att_s2_res)
 
     payload = {
         "experiment": "ipi-anatomical-invariance",
@@ -1028,6 +1101,33 @@ def main() -> None:
             "s5_focal1_type_min_cell_3": s5_res["test3_coda_type"],
         },
         "decision": decision,
+        "post_hoc_attachment_screen": {
+            "description": (
+                "Post-hoc sensitivity screening S19A against tools/s06.py:31 END attachment cutoffs "
+                "(sw14_106a / sw106a TsTo < 30625.0 s; excludes 25 post-detachment Focal==1 FRUIT "
+                "codas on S19A lines 3272 and 3289 onward, and 34 post-detachment Focal==0 sw106a codas)."
+            ),
+            "cutoff_source": "tools/s06.py:31",
+            "excluded_dedup_rows_total": len(dedup_rows) - len(att_dedup_rows),
+            "cutoffs_triggered": att_triggered,
+            "funnel": {
+                "primary_focal1": att_primary_funnel,
+                "s2_non_overlap": att_s2_funnel,
+                "s2_strict_non_overlap": att_s2_strict_funnel,
+                "s3_focal0": att_s3_funnel,
+                "s4_drop_dual_focal": att_s4_funnel,
+            },
+            "primary_focal1_mean_ipi": att_primary_res,
+            "sensitivities": {
+                "s1_focal1_median_ipi": att_s1_res,
+                "s2_focal1_non_overlap": att_s2_res,
+                "s2_focal1_strict_non_overlap": att_s2_strict_res,
+                "s3_focal0_mean_ipi": att_s3_res,
+                "s4_focal1_drop_dual_focal": att_s4_res,
+                "s5_focal1_type_min_cell_3": att_s5_res["test3_coda_type"],
+            },
+            "decision": att_decision,
+        },
     }
 
     def sanitize_json(obj: Any) -> Any:
@@ -1065,6 +1165,26 @@ def main() -> None:
         f"  T3 R2_type      = {t3['r2_type']:.6f}, R2_adj = {t3['r2_type_adj']:+.6f} "
         f"(95% CI [{t3['boot_ci95_r2_type_adj'][0]:+.6f}, {t3['boot_ci95_r2_type_adj'][1]:+.6f}], "
         f"p={t3['p_perm_one_sided']:.4f})"
+    )
+    at1 = att_primary_res["test1_nclicks"]
+    at2 = att_primary_res["test2_lndur_given_nclicks"]
+    at3 = att_primary_res["test3_coda_type"]
+    print(
+        f"post-hoc attachment-screened Focal==1 (n={att_primary_res['n_codas']}, strata={att_primary_res['n_strata']}, "
+        f"dates={att_primary_res['n_dates']}, verdict={att_decision['verdict']}):"
+    )
+    print(
+        f"  T1 beta_nclicks = {at1['beta_ms_per_click']:+.6f} ms/click "
+        f"(95% CI [{at1['boot_ci95'][0]:+.6f}, {at1['boot_ci95'][1]:+.6f}], p={at1['p_perm_two_sided']:.4f})"
+    )
+    print(
+        f"  T2 beta_lndur|n = {at2['beta_ms_per_lndur']:+.6f} ms "
+        f"(95% CI [{at2['boot_ci95'][0]:+.6f}, {at2['boot_ci95'][1]:+.6f}], p={at2['p_perm_two_sided']:.4f})"
+    )
+    print(
+        f"  T3 R2_type      = {at3['r2_type']:.6f}, R2_adj = {at3['r2_type_adj']:+.6f} "
+        f"(95% CI [{at3['boot_ci95_r2_type_adj'][0]:+.6f}, {at3['boot_ci95_r2_type_adj'][1]:+.6f}], "
+        f"p={at3['p_perm_one_sided']:.4f})"
     )
 
 
