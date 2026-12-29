@@ -79,11 +79,17 @@ def load_s19a(data_dir: Path) -> list[dict]:
             icis.append(v)
         valid_icis = icis if len(icis) == nc - 1 else []
         ipis = []
+        has_sentinel = False
         for k in range(1, 41):
             v = pfloat(r.get(f"IPI{k}"))
             if v is None or v <= 0:
                 break
+            if v >= 65535.0:
+                has_sentinel = True
+                break
             ipis.append(v)
+        if has_sentinel:
+            ipis = []
         foc_f = pfloat(r.get("Focal"))
         focal = int(round(foc_f)) if foc_f is not None else -1
         rows.append({
@@ -163,9 +169,14 @@ def evaluate_spec(rows, spec: str, seed: int) -> dict:
 def run_self_test():
     syn = []
     for d in range(8):
-        for i in range(12):
-            syn.append({"date": f"2015-03-{d+1:02d}", "year": 2015, "tag": "t1", "nclicks": 5, "dur": 1.0 + 0.1 * i, "focal": i % 2, "pair_cat": "", "icis": [0.2 + 0.01 * i, 0.2, 0.2, 0.2 + 0.02 * i], "ipis": [3.0, 3.1 + 0.05 * i, 3.2 + 0.1 * i]})
-    assert len(syn) == 96
+        dt = f"2015-03-{d+1:02d}"
+        for i in range(8):
+            for nc in (4, 5, 6):
+                icis = [0.15 + 0.01 * i + (0.02 + 0.005 * i) * k for k in range(nc - 1)]
+                ipis = [3.0 + 0.05 * i + (0.02 + 0.01 * i) * k for k in range(nc)]
+                syn.append({"date": dt, "year": 2015, "tag": "t1", "nclicks": nc, "dur": sum(icis), "focal": i % 2, "pair_cat": "", "icis": icis, "ipis": ipis})
+    res = evaluate_spec(syn, "P1", 1)
+    assert res["units"] == 8 and res["mean_stat"] is not None
     print("SELF_TEST_PASS")
 
 def main():
