@@ -11,7 +11,19 @@
 
 Rule 8 asks for .025 or less in both ways. The first misses it.
 
-- **The lean is up on all four days** (+.07, +.10, +.12, +.08), and no day carries it alone.
+- **The lean is up on all four days** (+.07, +.10, +.12, +.08).
+- **The verdict hangs on one day that has no codas.** @vivogf asked in the [review](https://github.com/DenisSergeevitch/whales2human/pull/5017) to leave out whole days, their codas and their comparison cycles ([program](../../experiments/who-turns-azores/days_out.py), [output](../../experiments/who-turns-azores/days_out.txt), after the score, no vote). Without day 230, which serves only as comparison, both ways would pass .025. Without day 222 little is left. The planned verdict stays, as the plan counts all seven tags.
+
+| Whole day left out | Codas, days | More by | Chance | Every minute alike | Chance |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 211 | 23, 3 | +.112 | .029 | +.160 | .006 |
+| 222 | 17, 3 | +.060 | .197 | +.108 | .075 |
+| 226 | 25, 3 | +.095 | .054 | +.116 | .026 |
+| 228 | 25, 3 | +.068 | .134 | +.125 | .036 |
+| 230, no codas | 30, 4 | +.116 | .008 | +.140 | .002 |
+
+The lines "without" in the [score](../../experiments/who-turns-azores/score.txt) drop only the codas of a day and keep its cycles for the other days.
+
 - **It is not rare without any effect.** In the 400 made-up studies in which a coda means nothing, 13% come out as high in both ways ([after.txt](../../experiments/who-turns-azores/after.txt), written after the score).
 - **The printed 95% limits (+.076 to +.108) are far too narrow,** as they come from four days that happen to agree. From the spread of the made-up studies we get roughly +.09 (−.05 to +.26). That was reckoned after the score.
 - **A tie is not excluded either.** If every second coda came with one more dive, the test would miss it in about 4 of 10 studies.

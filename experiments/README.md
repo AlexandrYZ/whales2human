@@ -69020,6 +69020,7 @@ python3 -I $W/run.py . rehearse page68.svg 400   # half a minute
 python3 -I $W/run.py . score page68.svg          # +0.092, chance 0.0365, and +0.130, chance 0.0090
 python3 -I $W/second.py . page68.svg             # the same by a second program
 python3 -I $W/after.py . page68.svg              # after the score: 13.2% of studies without effect are as high
+python3 -I $W/days_out.py . page68.svg           # after the score: whole days left out, +0.060 to +0.116
 ```
 
 ## Seven starting times that are an hour early
