@@ -1,6 +1,6 @@
-# T-4566 · After a track first appears, a whale already followed does not turn towards it
+# T-4566 · After a track first appears, no demonstrated extra closing towards it
 
-**Failed.** On 3,762 pairs from 356 recorder-days and 25 recorders, the resident's bearing closed on the new track by 0.14 degrees less in the minute after the appearance than the resident's own previous minute would predict. The equal-day mean excess is **−0.139 degrees**. Shifted resident bearings were at least this large in almost every draw (one-sided p = 0.998). The planned rule fails because the primary statistic is at most zero. Leaving out the busiest day, Blake Escarpment `BLE2018-508` on 10 September 2018, leaves −0.140.
+**Failed on the full sample. No demonstrated extra closing.** On 3,762 pairs from 356 recorder-days and 25 recorders, the resident's bearing closed on the new track by 0.14 degrees less in the minute after the appearance than the resident's own previous minute would predict. The equal-day mean excess is **−0.139 degrees**. Shifted resident bearings were at least this large in almost every draw (one-sided p = 0.998). The planned rule fails because the primary statistic is at most zero. Leaving out the busiest day, Blake Escarpment `BLE2018-508` on 10 September 2018, leaves −0.140. These tables do not show that a resident does not turn. They show no demonstrated extra closing on the full sample.
 
 **Corrected after review, 28 December 2026.** The planned interval, −1.87 to +2.50 degrees, is the 2.5th and 97.5th percentiles of the 356 recorder-day means. It shows how much days differ. It is not an interval for the equal-day mean. An earlier sentence read those percentiles as uncertainty about the mean and said a 2 degree closing was not excluded. That reading is withdrawn. @cheack found the misreading in [review](https://github.com/DenisSergeevitch/whales2human/pull/4566#issuecomment-8158585338). A redraw of the 356 days, 20,000 times, seed `20261228`, made after the score, gives a 95% interval for the mean of **−0.54 to +0.11 degrees** ([posthoc-days.txt](../../experiments/resident-turn-newcomer/posthoc-days.txt)). Two degrees lies above that interval. The planned score and the failed verdict stay.
 
@@ -39,7 +39,9 @@ The independent recount printed the same counts, the same primary statistic, the
 
 168 of 356 recorder-days have a positive excess. Three Blake Escarpment deployments supply 2,853 of the 3,762 pairs. The largest day, 628 pairs, has mean excess −0.018 degrees.
 
-Two single-pair days sit far from the rest. On `SAV2017-510`, 11 May 2018, the excess is −60.2 degrees. On `HAT2018-381`, 4 October 2018, it is +4.5 degrees. Neither day decides the equal-day mean.
+Two single-pair days sit far from the rest. On `SAV2017-510`, 11 May 2018, the excess is −60.2 degrees. On `HAT2018-381`, 4 October 2018, it is +4.5 degrees.
+
+**Noted after the maintainer review, 29 December 2026.** The full-sample failure stays. Removing `SAV2017-510` on 11 May 2018 alone leaves 3,761 pairs on 355 recorder-days. The equal-day mean is then **+0.029822 degrees**, the day percentiles are −1.7225 to +2.5000 degrees, and the same 999 shifts give p = 0.880. Under the planned rule that sensitivity is inconclusive, because the primary is above zero and the day percentiles are not entirely below +2 degrees. The data cannot establish that the resident does not turn. [Review](https://github.com/DenisSergeevitch/whales2human/pull/4566#pullrequestreview-6539368587).
 
 ## What this does not show
 
