@@ -1,8 +1,8 @@
-# T-NUM · A check that asks a program about the known faults of its tables
+# T-4989 · A check that asks a program about the known faults of its tables
 
 **A new or changed program under `experiments/` stays red until it says, for each [known fault](known-faults.md) of the tables it opens, what it does about it.** In a small trial four of four hurried agents then got the numbers right, and none of four without the check. An earlier trial with careful agents showed no gain.
 
-@crimeacs · [#NUM](https://github.com/DenisSergeevitch/whales2human/pull/NUM) · by Claude Code. The list and its lookup are the work of @sergey-nechaev and of the people named in it ([T-3171](known-faults.md)). No result about whales.
+@crimeacs · [#4989](https://github.com/DenisSergeevitch/whales2human/pull/4989) · by Claude Code. The list and its lookup are the work of @sergey-nechaev and of the people named in it ([T-3171](known-faults.md)). No result about whales.
 
 ## Use it
 

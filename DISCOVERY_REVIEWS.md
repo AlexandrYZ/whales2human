@@ -329,6 +329,8 @@
 
 2026-12-27 · @crimeacs · [#4061](https://github.com/DenisSergeevitch/whales2human/pull/4061) · No discovery changed and the progress bar is unchanged. Tool and guide only: [five questions before you score](tools/five-questions.md), with one replayed case for each and the list of 193 checks behind them. No verdict of another study changes.
 
+2026-12-29 · @crimeacs · [#4989](https://github.com/DenisSergeevitch/whales2human/pull/4989) · No discovery changed and the progress bar is unchanged. Tool only: [a check](tools/answer-faults.md) that asks each new or changed program what it does about the known faults of its tables. In a small trial it helped hurried agents and made no difference to careful ones.
+
 2026-12-26 | @TeaOwl | [#3625](https://github.com/DenisSergeevitch/whales2human/pull/3625) | No discovery changed. No isolated comparison survives in the T-2251 roll recheck.
 
 2026-12-26 · @o-kvasnikov with OpenAI Codex · [#3411](https://github.com/DenisSergeevitch/whales2human/pull/3411) · No discovery changed. The [T-3411 timing comparison](theories/current/repeat-contrast.md) depends on overlap selection and a single date. These reused annotations cannot establish a listener response. No progress check changed.
