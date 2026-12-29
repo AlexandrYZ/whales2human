@@ -16,6 +16,8 @@ python3 -I experiments/resident-close-newcomer/posthoc.py
 ```
 
 Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inconclusive`.
+
+[T-4584 · Four-channel synthetic replay](ocean-replay/README.md) · [Plan](ocean-replay/plan.md) · [Failed primary test](ocean-replay/result.txt) · [Outage follow-up](ocean-replay/outage.txt) · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584). From this directory run `python3 -I -B ocean-replay/run.py` and `python3 -I -B ocean-replay/outage.py`. No recordings required.
 ## Faint trains before beginnings at Savannah Deep
 
 [Page](../theories/current/beginnings-savannah.md) · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · [Plan](savannah-beginnings/plan.md) · [Replay](savannah-beginnings/README.md)
@@ -497,6 +499,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 ## T-4580 El Niño and the whales off Hawaii
 
 [Page](nino-days/README.md), [mended file](nino-days/days-mended.csv), [plan and outcome](nino-days/plan.md). In `nino-days`: `python3 mend.py HOURS DAILY` puts the index right, `Rscript run.R control|without|draws|recorders|mended|local|years DAILY` fits the models, `python3 tell.py` counts the other years, `python3 boats.py HOURS NOAA` sets the boats beside the recorder. The page says where the files are.
+
+## T-4585 Sperm whales and climate in the Gulf of Alaska
+
+[Page](alaska-lag/README.md), [Table S3 with the climate first](alaska-lag/table-s3-climate-first.csv), [plan and outcome](alaska-lag/plan.md). In `alaska-lag`: `Rscript lag.R IN pairs|points|right|years|ways|groups`, base R, some seconds. IN and its checksums: `inputs.sha256`.
 
 ## T-4485 Density map and spring
 
@@ -12135,6 +12141,18 @@ Later arrival error rose .823382 → .872037 even as the paired score
 improved. Run `python3 -I experiments/pitch-phase/bound.py` without any
 downloads to check why no fixed shift can pass both score thresholds
 on these later pairs. The sum of the gains is at most .003923.
+
+## T-4581 · Four buoys and the other microphones
+
+[Study](../theories/current/layered-clock.md) · [Proof](layered-clock/proof.md) · [Plan and full replay](layered-clock/README.md) · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581).
+The offline example shows why a common arrival order can still leave too little time for a reply. Combined errors leave that example unresolved.
+
+```sh
+python3 -ISB experiments/layered-clock/quick.py
+python3 -ISB experiments/layered-clock/test_layer.py
+```
+
+For the six-date S09 audit, expect 44/47 conditional timing exclusions in horizontal layers. All eight marks passed on side sensors for 8/47 pairs versus 46/111 others.
 
 ## T-4006 · Two marks on each of four buoys
 
@@ -48205,6 +48223,10 @@ Both commands also print a **post hoc** split by the worksheet inter-pulse inter
 
 Expect 194 near and 120 away on May 20 (18 and 16 files), then 29 near and 27 away on May 23 (8 and 5 files). Scaling error minus local error is .1114070 and .0942293 on May 20, then .1185192 and .0118020 on May 23. The last gain falls below .02. Of the 41 and 5 intervals below the 2.5 ms search floor, 6 and 0 fall within tolerance. The overall other-file errors are 1.7066767 and 1.2866190. Predicting zero gives 1.0.
 
+## A slowing walk after the T-3250 caller reader
+
+[Failed method](../theories/failed/slow-caller-walk.md) · [#4593](https://github.com/DenisSergeevitch/whales2human/pull/4593) · [Plan](slow-caller/plan.md) · [Scores](slow-caller/README.md) · [Recount](slow-caller/check.py), no sound. Expect `CHECK PASS`. The frozen walk recovered 1 of 8 later eye marks on Pacific call 5 and none on call 47, and changed no independent planted row. From the sound: `python3 -I experiments/slow-caller/bench.py --live`.
+
 ## Where a rapid call ends
 
 [Page](../discoveries/own-clicks.md) · [Plan, with its dated notes](own-clicks/plan.md) · Output of the test, with calls read afterwards: [the count and the verdicts](own-clicks/count.txt), [a jump or a length](own-clicks/jump.txt), [how the readers misread](own-clicks/made-up.txt), [the second program](own-clicks/recount.txt), [the reasons](own-clicks/reasons.txt), [the blind look](own-clicks/look.txt) · **The forecast at its moment:** [the count](own-clicks/live.txt), asked in a review and planned before the sound was read that way · Asked after the count: [from more sides](own-clicks/around.txt), [is the last click an echo?](own-clicks/echoed.txt), [does a call stand twice?](own-clicks/twice.txt), [do the calls slow down or break off?](own-clicks/slowing.txt) and [the same off Dominica](own-clicks/slowing-dominica.txt), both asked in the review · Tables: every call with its gaps ([first half](own-clicks/calls-1.csv), [second half](own-clicks/calls-2.csv)), the same calls as the other readers have them ([first half](own-clicks/others-1.csv), [second half](own-clicks/others-2.csv)), made-up calls ([Gulf](own-clicks/made-gulf.csv), [Pacific](own-clicks/made-pacific.csv), without a jump: [Gulf](own-clicks/slow-gulf.csv), [Pacific](own-clicks/slow-pacific.csv)), [every call that W01 gets wrong or leaves open, with a reason](own-clicks/reasons.csv), [what the eye wrote down](own-clicks/looks.csv), [the same beside the readers](own-clicks/looked.csv), what each reader had at the moment of its forecast ([1](own-clicks/live-1.csv), [2](own-clicks/live-2.csv), [3](own-clicks/live-3.csv)), the same for made-up calls ([Gulf](own-clicks/made-live-gulf.csv), [Pacific](own-clicks/made-live-pacific.csv)), [why a forecast is not made at its moment](own-clicks/silent.csv), 200 stretches drawn by lot in which the program was asked at every arrival ([list](own-clicks/drawn.csv), [rows](own-clicks/everywhere.csv)), [603 recordings with size, MD5 and SHA-256](own-clicks/recordings.csv), [how long each of them is](own-clicks/lengths.csv), read from its head by [lengths.py](own-clicks/lengths.py) · [The practice](own-clicks/practice)
@@ -51695,6 +51717,17 @@ Expect 97, 143 and 32 forecasts, equal-date MSE 1102.0734 → 1110.4343
 ms². Inconclusive. The displaced-pair check reports
 38, 56 and 69 of 1,000 passing both gain conditions at 2, 3 and 4 ms.
 No mixes or audio required.
+
+## W04 T-28 peer-ceiling audit
+
+[Plan](w04-peer-ceiling/plan.md) · [Result](../discoveries/fourth-click-peer-ceiling.md) · [Scorer](w04-peer-ceiling/score.py) · [Independent check](w04-peer-ceiling/check.py). Rebuild T-28 from the pinned S28V workbook, then score the full eligible peer list and the six-click continuation contrast.
+
+```sh
+python3 -I experiments/w04-peer-ceiling/score.py "$D/S28V/rsos211737_si_002.xlsx" "$D/S01/DominicaCodas.csv"
+python3 -I experiments/w04-peer-ceiling/check.py "$D/S28V/rsos211737_si_002.xlsx"
+```
+
+Expect the published T-28 counts, matched **7/19 vs 0.3333**, full-list **7/19 vs 0.8409**, and among openings with at least six clicks **8/14** sharp against **11/40** mild. The 2019–2020 survey subset is underpowered.
 
 ## W04 disjoint mild peers
 
@@ -58497,7 +58530,7 @@ repaired shuffle. The lines before it did not change.
 python3 -I tools/onset_bench.py | diff experiments/onset-bench/output.txt -     # 4 minutes on eight cores, --jobs N for fewer
 python3 -I tools/onset_bench.py --published                                    # the counts of the pages on the tables as they are
 python3 -I tools/onset_bench.py --quick                                        # a tenth of the studies
-python3 -I tools/test_onset_bench.py                                           # 24 tests
+python3 -I tools/test_onset_bench.py                                           # 34 tests, 24 of them for this bench
 ~~~
 
 No output of `diff` means that every cell came out again. Seeds are fixed and the result does not depend on the number of processes. [The first run](onset-bench/output-first.txt) is kept as it came out, before the lines marked "Added after the first run" were printed. No manual steps.
@@ -58518,6 +58551,34 @@ Every other run that the page cites is in one script, written on 28 December aft
 
 ~~~sh
 python3 -I experiments/onset-bench/extra.py | diff experiments/onset-bench/extra.txt -     # 10 minutes on eighteen cores
+~~~
+
+## Onset bench with a shared state
+
+[T-4582](../tools/onset-state.md) · [Plan](onset-shared-state/plan.md), public in `149f433331` before any run, with twelve notes in `8226a93e1f` before the first. Standard library only, tested with Python 3.13. It reads the same tables as the [Onset bench](#onset-bench), checks their SHA-256 and stops on any other file. The worlds are in `tools/onset_bench.py`. From the repository root:
+
+~~~sh
+python3 -I experiments/onset-shared-state/state.py | diff experiments/onset-shared-state/output.txt -     # 18 minutes on twelve cores, --jobs N for fewer
+python3 -I experiments/onset-shared-state/state.py --measure                                              # only what the tables show, and the fitted strengths
+python3 -I experiments/onset-shared-state/state.py --quick                                                # a tenth of the studies
+python3 -I tools/test_onset_bench.py                                                                      # 34 tests, ten of them for these worlds
+~~~
+
+No output of `diff` means that every one of the 56 cells came out again. Seeds are fixed and the result does not depend on the number of processes. The program stops if the counts of the pages or the 20 counts of T-4217's output for weeks redrawn do not come out. No manual steps.
+
+Six runs were made after the first. Two were asked by the second count: the pairing by day against 2,000 other dealings, and the window of 15 s fitted to its own excess. Two set the programs side by side: every cell that both ran, and eight cells of the first program with the seeds of the second. Two were asked by [a review of the page](onset-shared-state/review.md): the fitted cells against their reference study by study, and the clicks of the 20 s before a beginning. Expect [their output](onset-shared-state/extra.txt). Each can be run alone by its name: `day`, `quarter`, `agree`, `seeds`, `paired`, `clicks`.
+
+~~~sh
+python3 -I experiments/onset-shared-state/extra.py | diff experiments/onset-shared-state/extra.txt -     # 7 minutes on fourteen cores
+~~~
+
+The second program was written from the two plans, the tables and the second program of T-4217 by a second agent of the same model (Claude Code, Fable 5.2). No person recounted. [Its report](onset-shared-state/second-count.md) lists thirteen places where the plan was unclear. It has its own seeds, so expect [its output](onset-shared-state/recount.txt), in the order of the commands below, and not that of the first. `RECOUNT_PROCS` sets the number of processes.
+
+~~~sh
+python3 -I experiments/onset-shared-state/recount.py asis
+python3 -I experiments/onset-shared-state/recount.py measure
+python3 -I experiments/onset-shared-state/recount.py cells           # 6 minutes on six cores
+python3 -I experiments/onset-shared-state/recount.py cells dev       # 2 minutes
 ~~~
 
 ## Which clicks could have arrived?
@@ -62907,7 +62968,7 @@ python3 -I experiments/one-name/one_name.py synth "$S01" "$S19A" 200   # about 2
 
 ## Posture audit
 
-[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Sentences that no longer hold](posture-audit/sentences.csv) · [Inputs with checksums](posture-audit/inputs.csv).
+[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Sentences that no longer hold](posture-audit/sentences.csv) · [Inputs with checksums](posture-audit/inputs.csv) · [Second round](posture-audit/second-round.md).
 
 Runs a published program on [S06](../SOURCES.md#s06-depth-and-posture) records whose [drifting posture](../discoveries/drifting-posture.md) is put right, without a change to the program or the files. `$D` holds the inputs of the programs as their own sections name them, S06 in `$D/S06` and also directly in `$D`. Needs NumPy and SciPy.
 
@@ -62939,6 +63000,33 @@ python3 $A/lines.py check OUT                  # sentences.csv, read by hand: it
 `python3 $A/lines.py --help` names what a few of the 667 commands need besides, and what counts as saying something else. Where the disk refuses hard links, for example between two disks, `run.py` makes a full copy of all inputs for every command, 1.4 GB and more each time.
 
 Expect `other output` for the three commands, and the seven published tables byte for byte before the new ones. Command 7000 also reads three reports, `calves.pdf`, `latte.pdf` and `swss.pdf`, anywhere in `DATA`: [its own section](#slowing-as-the-forecast-time) says where they come from.
+
+**The second round.** [Result](posture-audit/second-round.md) · [Commands](posture-audit/later-commands.csv) · [Programs](posture-audit/later-programs.csv) · [Deciding numbers](posture-audit/later-decisions.csv) · [Sentences](posture-audit/later-sentences.csv). Each command stands in the column `ran` without the wrapper. Put `python3 -I experiments/posture-audit/turned.py raw` before it for the published angles, and `both` or `whole` for `raw` as the column `posture` says. A command with `MEND=1` needs `python3` without `-I`, which would ignore `PYTHONPATH`.
+
+```sh
+A=experiments/posture-audit
+python3 -I $A/turned.py raw experiments/fork-onsets.py "$D/retag.csv" "$D/S06"      # partner parent 4 3 0.789
+python3 -I $A/turned.py whole experiments/fork-onsets.py "$D/retag.csv" "$D/S06"    # partner parent 4 2 1.004
+export PYTHONPATH=experiments/two-companions/cut MEND=1                             # records cut and mended
+python3 $A/turned.py raw experiments/course-map/course_map.py "$D/S06" "$D/clall.txt" "$D/retag.csv"     # p of the whole map 0.0140
+python3 $A/turned.py both experiments/course-map/course_map.py "$D/S06" "$D/clall.txt" "$D/retag.csv"    # 0.0530, some minutes each
+# its second program as its page has it, with the clicks of pm13_061b, another whale (b007)
+python3 $A/turned.py raw experiments/course-map/recount.py "$D/S06" "$D/clall.txt" "$D/retag.csv"        # falls silent: 55 events, -8.0, p 0.136
+python3 $A/turned.py both experiments/course-map/recount.py "$D/S06" "$D/clall.txt" "$D/retag.csv"       # 55 events, -3.0, p 0.385
+# the same without that whale (b006)
+head -n 1 "$D/clall.txt" > "$D/clall_2014-16.txt"
+LC_ALL=C grep 'sw1[456]_' "$D/clall.txt" >> "$D/clall_2014-16.txt"
+python3 $A/turned.py raw experiments/course-map/recount.py "$D/S06" "$D/clall_2014-16.txt" "$D/retag.csv"   # 56 events, -8.3, p 0.130
+python3 $A/turned.py both experiments/course-map/recount.py "$D/S06" "$D/clall_2014-16.txt" "$D/retag.csv"  # 56 events, -1.4, p 0.591
+unset PYTHONPATH MEND
+python3 -I $A/later.py ALL.csv LIST.csv                                             # how the programs were chosen, in a copy of b7f50416eb
+python3 -I $A/check.py --later                                                      # the counts of the page
+```
+
+`$D` and `$F` are the folder of inputs as above, `$F` with all files at its top, and `OUT` is an empty folder. `$D/retag.csv` and `$D/S19A.csv` are S19A. `$D/S06_22` is S06 without 061a, 061c, 090c, 115a and 133b, `$D/S06_24` without 061a, 090c and 115a. The folders `IN`, `flat` and `cca` hold the files that these programs name in their own sections.
+
+**Two click lists.** `$D/clall.txt` is the whole list of S429C (SHA-256 `266067769bb2…`). `course_map.py`, `pitch_neighbour.py` and `scan_neighbour.py` check it and stop at any other. `course-map/recount.py` checks nothing and asks for 13 tags by the ending of the name. With the whole list it also gets the 22,397 clicks of pm13_061b, the only other tag with one of these endings (b003, b007). For the clean runs (b002, b006, b012) it gets `$D/clall_2014-16.txt`: the header and every line with `sw14_`, `sw15_` or `sw16_`, 1,416,779 clicks, SHA-256 `031f550d71f3bd796fedfd4d6a9be649164bbc80dbc1ac1fecf8dc220b491d07`. b002 and b003 are the records as published, so leave out `PYTHONPATH` and `MEND`. Expect 57 events, -7.7, p 0.150 (`raw`) and -0.9, p 0.664 (`both`) for b002, 56 events, -7.4, p 0.169 and -2.5, p 0.455 for b003.
+
 
 `decisions.csv` has a row for each deciding number: `published`, `repaired` (the run that decides) and `mixed` (new pitch and heading beside the published roll, only where the program reads roll, `Aw` or `Mw`), the `room` to the limit in each, and `lists`, the lists its commands stand on. Lists 1 and 2 were planned before their runs.
 
@@ -68216,7 +68304,6 @@ python3 -I experiments/s03-a-vs-i-coda-duration/score.py --data-dir "$D" --json-
 python3 -I experiments/s03-a-vs-i-coda-duration/check.py --data-dir "$D" --score-json "$D/t4109.json"
 ```
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0938`, `p = 0.4004`), and `CHECK_PASS max_diff=1.388e-17`.
-
 ### T-4110 · Partner coda duration vs. recipient next-turn duration change in S19A (NOT_SUPPORTED)
 
 [Result](../theories/failed/s19a-turn-duration-change-from-partner.md) · [plan](s19a-turn-duration-change-from-partner/plan.md) · [scorer](s19a-turn-duration-change-from-partner/score.py) · [stdlib verifier](s19a-turn-duration-change-from-partner/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
