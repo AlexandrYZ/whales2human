@@ -440,6 +440,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [Pauses underway before the opening](pause-age.md) yielded one match at the same pause age and no recoveries on either side. Require histories within continuous recording coverage.
 
+[T-4514 · One reflected trajectory](shared-track.md) · @weals-theater · [#4514](https://github.com/DenisSergeevitch/whales2human/pull/4514). Four measurements can rule out a fixed reflection that passes every triple.
+
 [T-3422 · Testing an early BLE AMAR384 north on the next recording](ble-departure-heading.md) · @eugeneasib · [#3422](https://github.com/DenisSergeevitch/whales2human/pull/3422). 45 calibration blocks gave a test median error of 0.87° on 107 blocks. The earlier published north did even better at 0.38°. Large centre or tilt changes can reverse the pass. Repeat the heading check on another approach with measured source and receiver positions.
 
 [T-3626 · A turn after the slow click](steering-onset.md) remains open. A whole-track statistic gave positive intervals in 253/300 trials with imposed drift throughout and 108/300 from the first click. The later score is −0.002 (−0.161 to +0.166) on 195 pairs. The sensitivity gain depends on the imposed change.
