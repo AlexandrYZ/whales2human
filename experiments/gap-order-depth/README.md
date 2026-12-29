@@ -47,6 +47,8 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check_transfer.py 
 
 [transfer.py](transfer.py) reproduces the training set and checks that truncation and a cutoff mark leave issued features unchanged. Add `--misses` for all 112 nominal harms. [check_transfer.py](check_transfer.py) uses the separate [reconstruction](check.py), bins the later lists directly and fits by augmented least squares. It checks history and adjusted MSE at nominal times and on common starts for three offsets to 0.0000001 m². Expect 138/123/96 and 89/82/67 issued/scored/common starts. Nominal MSE 11.5125077 → 11.6765157 and 5.0183771 → 5.1910455. Both implementations print the earlier-target contrasts. No manual joins or event choices.
 
+For the [pressure comparison](transfer.md#does-the-timing-pattern-repeat-with-continuous-pressure), run the primary and camera recounts plus the selection command below. The timing lines give the pair's first tag, B position (pooled, first or second tag), shorter and wider counts and three unadjusted approach contrasts in metres (0–10, 20–30 and 30–40 s). Expect 24 lines over eight dates. The selection run checks the change between the last two intervals on the five original dates across 40 starts. Expect all five increases together at starts 0, 22, 28 and 37.
+
 ## Review checks
 
 [Review plan](review-plan.md) · [Window placement](../../theories/failed/gap-order-depth.md#which-clock-moved) · [Correction to the listed-depth comparison](transfer.md#what-does-the-last-click-measurement-miss)

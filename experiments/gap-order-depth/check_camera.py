@@ -46,7 +46,7 @@ def main(path, folder):
     marks = check.read_marks(path, PAIRS)
     losses = []
     for a, b, offset in PAIRS:
-        directions = []
+        directions, traces = [], []
         for j, phase in [(0, offset // 100 % 40), (1, 0)]:
             selected = {t: marks[t] for t in (a, b)}
             rows = check.rebuild(
@@ -55,6 +55,7 @@ def main(path, folder):
             err, cross = [], []
             for _, listener, _, x, s, h, y in rows:
                 if listener == j:
+                    traces.append((j, s, x, y))
                     f = baseline(x)
                     g = curve(s * x[39])
                     cross.append(g * (y - f))
@@ -63,6 +64,7 @@ def main(path, folder):
                     )
             print(a, j, len(err), "cross", np.mean(cross))
             directions.append(np.mean(err, axis=0))
+        check.timing(a, traces)
         losses.append(np.mean(directions, axis=0))
     total = np.average(losses, axis=0, weights=[2, 1, 1])
     print(np.array(losses), total)

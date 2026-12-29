@@ -209,6 +209,17 @@ def capped(d, f, s, y, weights):
     )
 
 
+def timing(tag, rows):
+    """Unadjusted approach contrasts, using A10 as the target before the cue."""
+    side, sign, x, y = map(np.array, zip(*rows))
+    b10, b0, a10 = x[:, 5], x[:, 5] - x[:, 6], x[:, 26]
+    approach = np.column_stack((abs(a10 - b0) - abs(a10 - b10), x[:, 4], y))
+    for label, keep in [("both", side >= 0), ("first", side == 0), ("second", side == 1)]:
+        short, long = [approach[keep & (sign == s)] for s in (1, -1)]
+        print("timing", tag, label, len(short), len(long),
+              short.mean(0) - long.mean(0) if len(short) and len(long) else "unsupported")
+
+
 def verify(rows, expected):
     day, side, block, x, s, h, y = map(np.array, zip(*rows))
     f = predict(day, x, h, y)
@@ -228,6 +239,9 @@ def verify(rows, expected):
     np.testing.assert_allclose(mse, expected[1:], atol=1e-7, rtol=0)
     if len(day) == 714:
         assert np.bincount(day).tolist() == [140, 174, 56, 206, 138]
+        for d, (tag, _, _) in enumerate(PAIRS):
+            m = day == d
+            timing(tag, zip(side[m], s[m], x[m], y[m]))
         cross = weights @ (s * (y - f))
         assert np.isclose(cross**2 / (weights @ (s * s)), 0.0116165, rtol=0, atol=1e-7)
         assert np.sum(abs(y - f - 0.5 * s) < abs(y - f)) == 336

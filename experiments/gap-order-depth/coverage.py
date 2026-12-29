@@ -92,12 +92,14 @@ def grid(rows, original):
 def collect(marks, pressure, phase):
     bins = check.read_blocks(marks, check.PAIRS, phase)
     rows, original, total = {}, {}, Counter()
+    changes = []
     for day, (a, b, offset) in enumerate(check.PAIRS):
         readers = [pressure[a], pressure[b]]
         end = min(
             max(t for t, _ in marks[a]), max(t for t, _ in marks[b]) + offset * 10**7
         )
         count = Counter()
+        delta = {1: [], -1: []}
         for block in range((end - phase * check.NS) // (40 * check.NS) + 1):
             count["slots"] += 2
             start = phase + 40 * block
@@ -148,10 +150,18 @@ def collect(marks, pressure, phase):
                     count["kept despite early veto"] += int(short)
                     count["kept"] += 1
                     original[day, j, start] = sign, error
+                    if sign:
+                        # Change in approach across issue, with A frozen at 30 s.
+                        d20, d30, d40 = (
+                            abs(target - v) for v in (z[j][-3], z[j][-1], later[-1])
+                        )
+                        delta[sign].append((d30 - d40) - (d20 - d30))
+        assert delta[1] and delta[-1]
+        changes.append(np.mean(delta[1]) - np.mean(delta[-1]))
         if not phase:
             print(a, dict(count))
         total.update(count)
-    return rows, original, total
+    return rows, original, total, changes
 
 
 def cells(rows):
@@ -179,9 +189,10 @@ def main(path, folder):
     with (check.ROOT / "pressure-faults/faults.csv").open() as f:
         faults = list(csv.DictReader(f))
     pressure = {tag: check.pressure(tag, folder, wear, faults) for tag in marks}
-    results, strata = [], []
+    results, strata, timing = [], [], []
     for phase in range(40):
-        rows, original, total = collect(marks, pressure, phase)
+        rows, original, total, changes = collect(marks, pressure, phase)
+        timing.append(changes)
         if not phase:
             print("total", dict(total))
             assert original.keys() == primary.keys() and len(primary) == 714
@@ -192,6 +203,14 @@ def main(path, folder):
         results.append(grid(rows, original))
         strata.append(cells(rows))
         print("origin", phase, *results[-1])
+    timing = np.array(timing)
+    print(
+        "change by date at zero, mean, positive",
+        timing[0],
+        timing.mean(0),
+        (timing > 0).sum(0),
+    )
+    print("origins with all five positive", np.flatnonzero((timing > 0).all(1)))
     out = np.array(results)
     orig, early, failed, regular = out[:, 3:].T
     counts, sums = map(np.array, zip(*strata))

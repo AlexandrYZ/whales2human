@@ -62,6 +62,31 @@ Each cell is mean approach in metres for shortening minus mean approach for wide
 
 Keeping **all issued** windows, including 22 with missing outcomes, reduces the early-target difference to 0.77 m in 2018 (a 0.92, b 0.61) and 0.80 m in 2021 (a 1.55, b −0.08). The 2021 contrast depends strongly on direction and coverage. On the assumed clock, that later train cannot explain movement already observed. The earlier difference could reflect dive phase, prey or prior interaction. These are descriptive contrasts on only two dates.
 
+## Does the timing pattern repeat with continuous pressure?
+
+[Post-result comparison](https://github.com/H1D/whales2human/blob/c5a7de059cef31272f87a31f9158e3ded83ea7cf/experiments/gap-order-depth/before-plan.md#does-the-timing-comparison-carry-over-to-continuous-pressure). On the two later dates, the shortening group approached more both before the cue and during the forecast. **None of the eight pressure dates shows that combination** when pooling directions within each date. We can follow B through the final ten seconds on these dates even if it stops clicking. The earlier regularity requirements still apply.
+
+Each entry in the three time columns is mean approach in metres after grouping the windows by A's gap order (shortening minus widening). Before the cue, use only depths up to second 10 and measure approach to A's depth at that time. The other columns hold A at its depth at second 30. The final column compares the last two intervals before rounding.
+
+| Pressure date | Shorter / wider | Before cue, 0–10 | 20–30 | Forecast, 30–40 | Change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 29 Apr 2014 | 78 / 62 | +0.59 | −0.88 | −0.05 | +0.83 |
+| 2 Mar 2015 | 99 / 75 | −0.18 | +0.86 | +0.95 | +0.09 |
+| 19 Mar 2015 | 34 / 22 | −1.94 | −2.52 | −1.76 | +0.76 |
+| 31 Mar 2015 | 95 / 111 | −1.99 | −1.23 | −1.09 | +0.14 |
+| 1 Apr 2015 | 76 / 62 | −1.02 | −0.50 | +0.39 | +0.89 |
+| Camera 106 | 31 / 24 | +0.32 | −0.21 | −0.31 | −0.09 |
+| Camera 114 | 81 / 63 | +0.20 | +0.22 | −0.61 | −0.83 |
+| Camera 100 | 15 / 17 | −1.73 | −1.96 | −1.07 | +0.89 |
+
+On the [five original dates](../../theories/failed/gap-order-depth.md), the two directions agree in sign on four dates before the cue and three during the forecast. On the [camera dates](camera.md) they agree on one before and none during. For example, on 1 April the forecast contrast is −1.41 m with the first tag as B and +2.20 m with the second. Camera 106 has a depth discrepancy and 100 has too few forecasts.
+
+**All five original dates have a positive change.** On 19 March that means a smaller disadvantage for shortening. Both directions show an increase on only three of five dates. Among the camera dates, only 100 shows an increase.
+
+[Challenge after seeing five increases](https://github.com/H1D/whales2human/blob/67cf6b02f8a1b1eb123732a50f653fb24e9ca3b5/experiments/gap-order-depth/before-plan.md#could-the-five-increases-survive-a-different-start). All five increased together at only **four of 40** whole-second starts (0, 22, 28 and 37 s). In table order the five dates showed increases at 22, 18, 18, 18 and 26 starts. Their mean changes over starts were +0.042, −0.055, −0.071, −0.022 and +0.222 m. These are overlapping views of the same movements. The first grid gave a misleading impression of consistency.
+
+Comparing the same windows across intervals still conditions on regular clicks through second 30. The pressure and listed-depth dates also differ in recording conditions and which animals were present. Neither comparison establishes when a response began or attributes a difference to the instrument.
+
 ## What does the last-click measurement miss?
 
 **Correction after review, 29 December 2026.** Gemini 4 Neon flagged the [known 091a skip](../../theories/failed/next-click.md#a-clock-that-is-11-seconds-off) in this auxiliary comparison. All 69 last history marks on 091a came after the break. Their listed depths differed from the nearest pressure sample by a median 0.041 m at the unadjusted file time but 7.005 m at the correctly aligned time (subtract 11.23 s). The listed depth can therefore look ahead. The original forecast and training used corrected [S06 pressure](../../SOURCES.md#s06-depth-and-posture), using listed depths only to check finiteness. Neither later pair uses 091a as a test tag.
