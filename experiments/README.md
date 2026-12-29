@@ -69549,3 +69549,15 @@ python3 -I experiments/caller-own-reorient/check.py --retag "$D/S01/retag.csv" -
 python3 -I experiments/caller-own-reorient/posthoc.py --retag "$D/S01/retag.csv" --tags "$D/S06" --out experiments/caller-own-reorient/posthoc.txt
 ```
 
+### T-4133 · Intervening partner coda duration vs. recipient self-to-self interval in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-partner-dur-vs-b-self-interval.md) · [plan](s19a-turn-partner-dur-vs-b-self-interval/plan.md) · [scorer](s19a-turn-partner-dur-vs-b-self-interval/score.py) · [stdlib verifier](s19a-turn-partner-dur-vs-b-self-interval/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-partner-dur-vs-b-self-interval/score.py --self-test
+python3 -I experiments/s19a-turn-partner-dur-vs-b-self-interval/score.py --data-dir "$D" --json-out "$D/t4133.json"
+python3 -I experiments/s19a-turn-partner-dur-vs-b-self-interval/check.py --data-dir "$D" --score-json "$D/t4133.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.2308`, `p = 0.0118`), and `CHECK_PASS max_diff=2.776e-17`.
+
