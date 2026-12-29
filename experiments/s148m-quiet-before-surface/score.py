@@ -43,7 +43,7 @@ def read_records(path):
         if not re.fullmatch(r"sw\d\d_\d\d\d[a-z]", str(tag)):
             raise ValueError(f"Invalid tag identifier: {tag!r}")
         phase = None if str(session) in {"<NA>", "nan", "None", ""} else str(session)
-        records[str(tag)].append((float(utc), float(sec), float(depth), float(prop), phase))
+        records[str(tag)].append((float(utc), float(sec), float(depth), float(prop) / 60, phase))
     return records
 
 

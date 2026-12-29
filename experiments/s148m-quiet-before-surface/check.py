@@ -51,7 +51,7 @@ def opportunities(frame):
         if t - age not in depth:
             continue
         flags = [prop[i] for i in range(t - 10, t)]
-        if not all(isfinite(value) and 0 <= value <= 1 for value in flags):
+        if not all(isfinite(value) and 0 <= value <= 60 for value in flags):
             continue
         trend = depth[t] - depth[t - 5]
         classification = (
@@ -102,17 +102,21 @@ def check_boundary(score):
         "sfromtot": [float(60 * i) for i in range(21)],
         "Start_UTC": [float(1000 + 60 * i) for i in range(21)],
         "depth_first": [1.] + [100.] * 18 + [1., 100.],
-        "RC_prop": [0.] * 15 + [1.] + [0.] * 5,
+        "RC_prop": [0.] * 15 + [60.] + [0.] * 5,
         "Session": ["Baseline"] * 21,
     })
     tag = "sw16_001a"
-    for expected, edit in (([(15, (2, 1, 0, True), True)], {}), ([], {"RC_prop": float("nan")})):
+    variants = [(True, {}), (False, {"RC_prop": 60.}), (None, {"RC_prop": float("nan")})]
+    for quiet, edit in variants:
+        expected = [] if quiet is None else [(15, (2, 1, 0, quiet), True)]
         # t=5 misses the depth prefix, t=10 has a complete window and no late event.
         trial = fixture.copy()
         for col, value in edit.items():
             trial.loc[7, col] = value
         obs = list(opportunities(trial))
-        records = {tag: list(trial[["Start_UTC", "sfromtot", "depth_first", "RC_prop", "Session"]].itertuples(index=False, name=None))}
+        fields = ["Start_UTC", "sfromtot", "depth_first", "RC_prop", "Session"]
+        records = {tag: [(utc, sec, d, prop / 60, phase)
+                         for utc, sec, d, prop, phase in trial[fields].itertuples(index=False, name=None)]}
         other, _ = score["risk_set"](records, {tag: tag})
         late = [r for r in obs if r[0] == 15]
         assert late == expected
