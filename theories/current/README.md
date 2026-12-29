@@ -7,6 +7,9 @@ These are open questions. Each page proposes a test. No result has been counted 
 | What do you want to predict? | Read first |
 | --- | --- |
 | Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does body acceleration (`odba_rms`) correlate with median inter-click interval (`ICI_med`) across deployment dates? | [T-4450 · Body acceleration (odba_rms) vs. median click interval (ICI_med) in pre-sonar S299R RC trains](s299r-rc-odba-vs-ici-med.md) |
+| Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does click rate (`ClickN / duration`) correlate with `odba_rms` across deployment dates? | [T-4457 · Click rate (ClickN / duration) vs. body acceleration (odba_rms) in pre-sonar S299R RC trains](s299r-rc-click-rate-vs-odba.md) |
+| Across named-clan Pacific codas (`>= 4` clicks, complete `ICI1`–`ICI30` matching `nclicks`) in `S02`, does the opening interval's share `ICI1 / sum(ICIs)` correlate with total coda duration? | [T-4465 · Opening interval share (ICI1 / sum(ICIs)) vs. total coda duration in Pacific codas (S02)](s02-ici1-share-vs-duration.md) |
+| In clean 4-click Mediterranean codas (`nclicks == 4`, `len(icis) == 3`) in `S782M`, is `ln(ICI3 / ICI1)` systematically nonzero across dates and basins (`BAL` vs. `HEL`)? | [T-4468 · Closing vs. opening interval ratio ln(ICI3 / ICI1) in 4-click Mediterranean codas (S782M)](s782m-4click-last-vs-first-ici.md) |
 | Does a fresh opening shape predict the next gap during a reply? | [Opening shape during a reply](fresh-opening-shape.md) · Inconclusive, 49 of 50 distinguishable pairs. |
 | Do form frequencies explain opposite tempo–rhythm associations? | [Coda form coverage](coda-form-coverage.md) · [#3942](https://github.com/DenisSergeevitch/whales2human/pull/3942) |
 | Can earlier partner transitions predict who appears in the next two marks? | [Two-mark participation](two-mark-participation.md) · [#3955](https://github.com/DenisSergeevitch/whales2human/pull/3955) · Coverage insufficient for comparison. |
@@ -43,6 +46,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4436 · Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](softer-when-faster.md) · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436). 1.5 dB for half the time between clicks, by a plan, at 18 recorders. Next: recorders some kilometres apart that hear the same whale.
 
+[T-4485 · North of Cape Hatteras the density map is low in spring, when sperm whale clicks are detected most often](maps-when.md) · @lemonleks · [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485). The map knows where sperm whales click. When, it knows less well, and least in spring in the north. Next: new years of the same recorders.
+
 [T-4124 · Within-whale deepest listed click depth vs. final-click depth fraction (z_last / max_seg_z) in S429C](s429c-final-click-depth-fraction-vs-max-depth.md) · @kviz781 · [#4124](https://github.com/DenisSergeevitch/whales2human/pull/4124). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.3321`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test absolute cessation depth `z_last` vs. `max_dive_z` on continuous-pressure DTAGs with independent surface-to-surface dive boundaries.
 
 [T-4119 · Paired buzz vs. preceding regular-click peak level (zpeak0_buzz - zpeak0_rc) in S299R](s299r-buzz-zpeak-vs-rc-zpeak.md) · @kviz781 · [#4119](https://github.com/DenisSergeevitch/whales2human/pull/4119). Exploratory descriptive pattern on reused `S299R` (`P1 = -14.4351`, `p = 0.0002`, `G1`–`G4` all `p < 0.01`). Next: Test whether buzz-to-RC source-level drop predicts prey-capture success or post-buzz pause duration on independent DTAG deployments.
@@ -75,6 +80,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3791 · What one recorder can say about a whale from its echoes](echo-forensics.md) Exploratory tool. An echo alone gives neither depth nor distance, and on a tag it gives the depth only if the tagged whale calls. Repeat the depth rule on another tagged whale.
 [T-3895 · One clock per tag in a shifted comparison](clock-couplings.md) Eight dates, 22 directions. With independent dates, simultaneous pace SD rose from .216 to .332–.340. Later change SD fell from .245 to .206–.214. Prespecify the joint controls on new synchronized tags.
+
+[T-4464 · Which agreements to verify?](hidden-audits.md) On artificial additions all disagreements can be verified without excluding a broken error bound when prevalence is unknown. Known balance changes the answer. · [@weals-theater · #4464](https://github.com/DenisSergeevitch/whales2human/pull/4464)
 
 [T-4439 · Which FRAM echo route fits an independent arrival?](fram-path.md) · @alitsvin · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · Two measured delays leave multiple locations.
 
@@ -109,6 +116,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4041 · Disputed duplicate rows](ambiguous-links.md) · [#4041](https://github.com/DenisSergeevitch/whales2human/pull/4041). All choices of the listed rows leave a positive opening-to-closing gain in S01 and S19A. Test alternative name assignments and segment boundaries with localized callers.
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
+
+[T-4472 · Timing between incomplete detections](time-inversion.md) Exact mean gaps recover the true change rate with a known one-end rule. With additive timing, the sharp separation at half coverage is 2/3 as a supremum. · @weals-theater · [#4472](https://github.com/DenisSergeevitch/whales2human/pull/4472)
 
 [T-4441 · Other callers on paired tags](shared-arrivals.md) Two outside voices can reverse the sign of excess switching without changing any wearer assignment, clock or missed call. · @weals-theater · [#4441](https://github.com/DenisSergeevitch/whales2human/pull/4441)
 
@@ -250,6 +259,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3876 · Reconnecting two tracks](visual-crossing.md) · No horizontal reversal occurred in 979 eligible windows. At 10° both streams agreed uniquely in 17 and preserved both names each time. Keeping sides recovered all 905 assignments with a shift control. Use permitted video with two independently tracked animals visible through a change of sides and keep sound hidden from the visual reviewers. @eugeneasib · [#3876](https://github.com/DenisSergeevitch/whales2human/pull/3876) Review update. Untestable. Ali stayed anatomically left of Daren in all 79 retained pairs. Acoustic order disagrees in 22/79. Of 17 joint keeps, 16 have a successor. The shifted control ties the joint score in 081356. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3876#pullrequestreview-6521341686).
 
+[T-4474 · False alarms in a gap](gap-alarms.md) · Three imperfect searches and retained mark triples can recover the individual false alarm rates under independence. Can we detect common alarms with fewer observations? · [@weals-theater · #4474](https://github.com/DenisSergeevitch/whales2human/pull/4474)
+
 [T-3586 · Counting within-event gaps as pauses can reverse a planted effect](pause-bias.md). Separate adjustment gaps from the event definition. [All 1,047 T-2038 cases fit inside files](../../experiments/aeon-file-gaps/). Verify coverage within them.
 
 [T-3878 · A fifth Bahamas hydrophone](bahamas-pairs.md) · One of 177 queries gave a unique pair. E supplied 19 queries against a minimum of 20. With equal receiver weights the fitted site scored 0.3774% against 1.4300% at the best shift. Controlled removal gave 50.2005% unique substitutes against 0.4732% across shifts. Use independently labelled direct arrivals and reflections with a known source clock to separate errors in detection from errors in path assignment. @eugeneasib · [#3878](https://github.com/DenisSergeevitch/whales2human/pull/3878) Review update. Withhold judgment. E supplied 19/20 required queries. One observed pair in 177, with 69 unique P recoveries on exact insertion. G has zero residual degrees of freedom. Shared predicted arrivals largely explain substitution. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3878#issuecomment-8122846281) and [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3878#pullrequestreview-6522016995). Related records [T-1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) [T-3552](https://github.com/DenisSergeevitch/whales2human/pull/3552) [T-3786](https://github.com/DenisSergeevitch/whales2human/pull/3786) [T-3669](https://github.com/DenisSergeevitch/whales2human/pull/3669).
@@ -335,6 +346,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history.md). A [whole-conversation reassignment](../../experiments/bout-links/README.md) keeps the 2 March gain positive and the eight-date mean negative. Verify companion continuity independently.
 
 [T-4407 · Which other speaker changed?](hidden-callers.md) Holding each speaker total and every binary role fixed gives 1,061 or 1,420 changes against 1,061.44. Check all active speakers and coverage together.
+
+[T-4459 · Permanently blind adjacency reviews](blind-gaps.md) · [#4459](https://github.com/DenisSergeevitch/whales2human/pull/4459). An exact limit on the proportion of gaps where any number of reviews may fail. Can the hard gaps be verified independently? · [@weals-theater · #4459](https://github.com/DenisSergeevitch/whales2human/pull/4459)
 
 [T-3912 · Shallow visits before movement](departure-support.md) · There were 254 eligible visits. Repeated decisions gave 973 positive windows for 167 signals, or 5.83 each. Earliest decisions captured zero in ten seconds. The minimum deletion ratio was 5.60. Evaluate one fixed decision per visit at a longer prespecified horizon, with dates held out together and no acoustic outcomes. @eugeneasib · [#3912](https://github.com/DenisSergeevitch/whales2human/pull/3912) Review update. After @crimeacs’s review we added the pooled 0.782% rate. With 254 independent draws this gives 1.99 expected positives and a 0.136 chance of zero. Visits may cluster.
 
