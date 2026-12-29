@@ -36,7 +36,7 @@ PINGS = {  # s from one ping of the station to the next, by the days between two
     ("2023-08-29", "2024-08-15"): 1.4354,
 }
 GATE = True  # a pair of plan.md falls out below 0.8, winter.py has no such line
-PASS_DEAF, ONLY = False, ()  # winter.py, a second time: files in which the station's own ping is not found are passed over like short ones, and only these seasons are laid
+MEND, ONLY = False, ()  # winter.py, beside the verdict: the fault of early 2022 is mended (mend.py), and only these seasons are laid
 PAIRS = (("2016 autumn", "2017 spring"), ("2021 autumn", "2022 spring"), ("2022 autumn", "2023 spring"))
 
 
@@ -48,6 +48,10 @@ def read(path):
     x = np.concatenate([q.data for q in parts]).astype("f4")  # in the order of the file, as there
     gaps = [b.stats.starttime - a.stats.endtime - 1 / FS for a, b in zip(parts, parts[1:])]
     odd = dict(rate=parts[0].stats.sampling_rate, seconds=round(len(x) / FS, 2), gaps=sum(g > 0.02 for g in gaps), gap_s=round(sum(g for g in gaps if g > 0.02), 2), back=sum(g < -0.02 for g in gaps), clipped=int((np.abs(x) >= 0.999 * 2**23).sum()))
+    if MEND:
+        from mend import mend
+
+        x, odd["mended"], odd["far_left"] = mend(x)
     return even(x - np.median(x)), odd
 
 
@@ -225,9 +229,8 @@ def lay(raw24, raw, out, k=0, n=1):
                 yes, _, knocks, about = answer(x, ping(r.date))
                 odd |= dict(noise_db=round(float(p.noise(x)), 1), floor_db=round(float(floor(x)), 1), knocks=knocks) | about
                 row = dict(season=season, hours=hours, rank=r.rank, date=r.date, time=r.time, file=r.file, bytes=file.stat().st_size, sha256=hashlib.sha256(file.read_bytes()).hexdigest())
-                deaf = PASS_DEAF and np.isnan(about["ping_s"])
-                if odd["seconds"] < WHOLE or yes or deaf:
-                    rows = [row | dict(passed="deaf" if deaf else "a whale" if yes else "short") | odd]
+                if odd["seconds"] < WHOLE or yes:
+                    rows = [row | dict(passed="a whale" if yes else "short") | odd]
                 else:
                     rows, i = [], 2 * done + (hours == "others")
                     for j in range(2):

@@ -67,12 +67,15 @@ Whales could be missed so if sound carries less far in winter, or if they click 
 | 2022, and the parts of 2021 and 2022 | 19, 27, 40, **48** | 27, 40, 65, 77 |
 | 2023, and the parts of 2022 and 2023 | 27, 33, 52, 71 | 23, 35, 60, 81 |
 
-**We can see why.** Nine of the 24 recordings of winter 2022 are from 29 January to 10 February, and in all nine the instrument was deaf. It gave a digital noise that has the same size all the time, 40 to 80 times that of the sea before and after, and the station's own ping is not in it. The last good file is from 25 January 16:15 UTC, then there are no files, and from 27 January 20:20 on they are deaf, until 10 February between 14:45 and 22:00. A deaf instrument says nothing about whales. We had not thought of that, and the 870 recordings of the first plan have none like it.
+**We can see why, and we can mend it** (this part was written anew at 16:17 UTC, still before the count). Nine of the 24 recordings of winter 2022 are from 29 January to 10 February, and in these nine the rule finds none of the 72 trains, not even the station's own ping. At 16:11 UTC we wrote here that the instrument had been deaf, and that we would leave such recordings out. That was wrong. **The sound is there, but one sample in every 476 is false:** it lies more than two million counts below the others, 135 times a second, once in each packet of the instrument. All other samples hold the sea as before and after. OOI's archive has it so in all 35 files of the count from 28 January to 10 February 2022, and in none of the 18 that we looked at in the week before and the week after. The last good file before it is from 25 January 16:15 UTC, then there are no files until 27 January 20:20. The fault ends on 10 February between 19:20 and 22:00.
 
-**So we also count without deaf recordings, beside the verdict and without one of its own,** because we chose this after the test:
-- Every recording in which the station's ping is not found is left out, in the count and in the test of hearing, and with it a day that keeps fewer than two. This is asked of all six seasons alike
-- The test of hearing is done again for winter 2022: deaf files are passed over like short ones, and the next files of the list are taken until there are 24. The other seasons stay as they are
-- Then the same steps, the same 15 points, the same judges. We will write: "by the plan open. Without the recordings of a deaf instrument, chosen before the count was read, …"
+**So we also count with these files mended, beside the verdict and without one of its own,** because we chose this after the test:
+- **The mending** ([`mend.py`](mend.py)): each false sample becomes the mean of its two neighbours. A sample is taken for false only if it is more than 500,000 counts from the median, stands alone, and another one like it lies exactly 476 samples before or after. No other file has a hundred of them, so no other file is touched
+- **Its control:** the same false samples are put into 24 good files, two with a whale and two without of each season of the first plan, and mended. Into the files without a whale our trains are laid before that, as if whales had clicked while the fault was there. We tell in how many the answer changes, each way
+- **The test of hearing** for winter 2022 is done with the same 24 recordings, the same trains, places and levels, the nine mended. If the rule now hears a whale in one of the nine, it is passed over and the next file of the list is taken, as the plan says
+- **The count** has the same files and days as before, the 35 mended. No day is left out. Then the same 15 points and the same judges, who also look at every mended recording with a whale and at some without
+
+We will write: "by the plan open. With the faulty files mended, chosen before the count was read, …"
 
 ## What we will say
 

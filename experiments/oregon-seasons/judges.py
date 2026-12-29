@@ -85,6 +85,15 @@ def rest(raw, out, blind):
     pictures(some.sample(frac=1, random_state=int(r.integers(1 << 30))).reset_index(drop=True), raw, out, blind, "key-rest.csv")
 
 
+def mended(raw, out, blind):
+    """winter.py: of the files with the fault of early 2022, mended, all with a whale and as many without, or all if there are fewer"""
+    q = pd.read_csv(HERE / "winter-mended-files.csv").merge(pd.read_csv(HERE / f"{tell.SLOTS}.csv"))
+    q["yes"], pilot.MEND = q.train * (1 - q.knocks), True
+    yes, no, r = q[q.yes == 1], q[q.yes == 0], np.random.default_rng(62)
+    some = pd.concat([yes, no.sample(min(len(no), max(len(yes), 5)), random_state=int(r.integers(1 << 30)))])
+    pictures(some.sample(frac=1, random_state=int(r.integers(1 << 30))).reset_index(drop=True).assign(odd=0), raw, out, blind, "key-mended.csv")
+
+
 def draw(raw, out, blind):
     q = tell.heard()[1].merge(pd.read_csv(HERE / f"{tell.SLOTS}.csv"))
     r = np.random.default_rng(60)

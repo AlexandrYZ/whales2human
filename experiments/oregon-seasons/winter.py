@@ -2,11 +2,15 @@
 
 python3 winter.py files ARCHIVE.csv             winter.csv, the files of more.csv under the names of their seasons, and winter-pilot.csv, the order in which files are tried for the pilot. ARCHIVE.csv as for days.py
 python3 winter.py lay RAW2024 RAW OUT [K N]     as pilot.py lay, and winter.py pilot OUT as pilot.py tell
-python3 winter.py lay-heard RAW2024 RAW OUT2 [K N]    winter 2022 once more, files of a deaf instrument passed over. OUT2 holds the other seasons of OUT. winter.py pilot-heard OUT2 writes winter-heard-plants.csv
+python3 winter.py lay-mended RAW2024 RAW OUT2 [K N]    winter 2022 once more, its faulty files mended (mend.py). OUT2 holds the other files of OUT. winter.py pilot-mended OUT2 writes winter-mended-plants.csv
+python3 winter.py mend RAW OUT3 [K N]           reads the files of the count that have the fault once more, mended. Prints no result. winter.py mend-table OUT3 writes winter-mended-files.csv
 python3 winter.py power                         how often would the rule hold on made-up years?
 python3 winter.py count                         the rule, once, from winter-files.csv (measure.py run and table with winter.csv)
 python3 winter.py draw RAW OUT BLIND            as judges.py draw, and winter.py answers OUT A.csv B.csv as judges.py tell. OUT is another folder than that of the first plan
 python3 winter.py judged                        the rule after the judges
+python3 winter.py draw-mended RAW OUT3 BLIND    all recordings with a whale among the mended ones and as many without, for the judges, and winter.py tell-mended OUT3 A.csv B.csv writes winter-judged-mended.csv
+python3 winter.py rest RAW OUT BLIND            as judges.py rest: all other recordings with a whale, and winter.py tell-rest OUT A.csv B.csv writes winter-judged-rest.csv
+python3 winter.py seen                          only the recordings that both call sperm whale, of all that have a whale by the rule
 python3 winter.py monterey MONTEREY.csv HOURS.csv    both places on the days that have an answer for Monterey (monterey.py), and on those with 23 recorded hours there (days.py hours IN SCAN winter.csv). Stops if a day with sound has no answer
 """
 
@@ -19,7 +23,7 @@ import pandas as pd
 import days
 import pilot
 import tell
-from fetch import save
+from fetch import outside, pinned, same, save
 from more import STRETCHES
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -37,6 +41,7 @@ SEASONS = {  # the parts of a summer before and after the seasons of plan.md, he
 pilot.LIST, pilot.GATE = "winter-pilot", False
 PAIRS = pilot.PAIRS = tell.PAIRS = (("winter 2017", "summers 2016 and 2017"), ("winter 2022", "summers 2021 and 2022"), ("winter 2023", "summers 2022 and 2023"))
 tell.SLOTS, tell.HOURS, tell.JUDGED = "winter", None, "winter-judged.csv"
+REST, MENDED, FAULT = "winter-judged-rest.csv", "winter-judged-mended.csv", ("2022-01-27", "2022-02-10")
 
 
 def files(archive):
@@ -53,8 +58,8 @@ def verdict(low, high, before, after):
     return tell.verdict(high - low) and (before - low).mean() > 0 and (after - low).mean() > 0
 
 
-def rule(q, w, part=None):
-    """Winter, summer, and the part of the summer before and after the winter, percent, with the winter's ears and after the judges"""
+def rule(q, w, part=None, decides=True):
+    """Winter, summer, and the part of the summer before and after the winter, percent, with the winter's ears and after the judges. decides=False: the numbers alone, for what has no verdict"""
     a = tell.shares(q)
     middle = {b: q[q.season == x].date.min() for x, b in PAIRS}
     arm = q[q.season.isin(middle)]
@@ -64,42 +69,80 @@ def rule(q, w, part=None):
     for n, (x, y) in enumerate(PAIRS):
         print(f"{x} {low[n]:.1f}%, {y} {high[n]:.1f}% ({before[n]:.1f} before the winter, {after[n]:.1f} after it), {high[n] - low[n]:+.1f} points")
     held = np.isfinite(high).all() and verdict(low, high, before, after)
-    print(f"mean {(high - low).mean():+.1f} points, the summers before {(before - low).mean():+.1f}, after {(after - low).mean():+.1f}:", "holds" if held else "does not hold")
+    print(f"mean {(high - low).mean():+.1f} points, the summers before {(before - low).mean():+.1f}, after {(after - low).mean():+.1f}" + (": holds" if held else ": does not hold") * decides)
     return held
 
 
-def lay_heard(*a):
-    pilot.PASS_DEAF, pilot.ONLY = True, ("winter 2022",)
+def lay_mended(*a):
+    pilot.MEND, pilot.ONLY = True, ("winter 2022",)
     pilot.lay(*a)
 
 
-def hearing(q):
-    """Without the recordings of a deaf instrument, those in which the station's own ping is not found, and without a day that keeps fewer than two. And the ears of the winter from the test of hearing without them"""
-    v, k, out = pd.read_csv(HERE / "winter-heard-plants.csv"), q[q.ping_s.notna()], q[q.ping_s.isna()]
-    assert v.ping_s.notna().all()
-    print("recordings of a deaf instrument in the count:", out.groupby("season").size().to_dict(), "from", out.date.min(), "to", out.date.max())
-    return k[k.groupby("date").yes.transform("size") >= 2], pilot.ears(new=v)
+def faulty():
+    """The files of the count from the days of the fault"""
+    q = pd.read_csv(HERE / "winter.csv")
+    return q[q.date.between(*FAULT)]
 
 
-def without_deaf(q, part=None):
-    print("\nBeside it, no verdict, added after the test of hearing was read and before the count: without the recordings of a deaf instrument")
-    k, w = hearing(q)
+def mend_files(raw, out, k=0, n=1):
+    import measure
+
+    pilot.MEND, out, pins = True, outside(out), pinned(HERE / "winter.csv")
+    out.mkdir(parents=True, exist_ok=True)
+    for r in faulty().iloc[int(k) :: int(n)].itertuples():
+        stem = f"{r.date}T{r.time[:5].replace(':', '')}"
+        path = out / f"{stem}.csv"
+        if not path.exists():
+            row = measure.one(same(raw / r.file.replace(":", ""), pins[r.file]), out, stem)
+            pd.DataFrame([row | dict(sha256=pins[r.file])]).to_csv(path.with_suffix(".part"), index=False)
+            path.with_suffix(".part").rename(path)
+        print(stem, flush=True)
+
+
+def mend_table(out):
+    q, pins = faulty(), pinned(HERE / "winter.csv")
+    rows = pd.concat([pd.read_csv(out / f"{r.date}T{r.time[:5].replace(':', '')}.csv") for r in q.itertuples()], ignore_index=True)
+    assert (rows.pop("sha256").to_numpy() == q.file.map(pins).to_numpy()).all()
+    save(pd.concat([q[["season", "date", "time"]].reset_index(drop=True), rows], axis=1), "winter-mended-files.csv")
+    print(
+        f"{len(rows)} files, {int((rows.mended > 0).sum())} with the fault, {rows.mended.min()} to {rows.mended.max()} samples mended in each, {rows.far_left.sum()} far ones left. The station's ping is found in {rows.ping_s.notna().sum()}, at {rows.ping_s.min():.4f} to {rows.ping_s.max():.4f} s, in {rows.ping_in.min():.0%} or more of its cycles"
+    )
+
+
+def mended(q):
+    """The count and the ears of the winter with the faulty files mended. Nothing is left out"""
+    m, v, first = pd.read_csv(HERE / "winter-mended-files.csv"), pd.read_csv(HERE / "winter-mended-plants.csv"), pilot.laid_in()
+    out = q[q.ping_s.isna()]
+    assert set(zip(out.date, out.time)) == set(zip(m.date[m.mended > 0], m.time[m.mended > 0])), "the files without a ping are not those with the fault"
+    assert m.ping_s.notna().all() and v.ping_s.notna().all(), "the ping is not found in a mended file"
+    old, new = (t[t.season != "winter 2022"].reset_index(drop=True)[first.columns] for t in (first, v))
+    assert new.equals(old), "the test of hearing of another season than winter 2022 has changed"
+    k = q.set_index(["season", "date", "time"])
+    m = m.assign(yes=m.train * (1 - m.knocks), whole=m.seconds >= pilot.WHOLE, sea=True).set_index(["season", "date", "time"])
+    k = pd.concat([k.drop(m.index), m[k.columns]]).sort_index().reset_index()
+    assert len(k) == len(q) and k.whole.all()
+    return k, pilot.ears(new=v)
+
+
+def beside_mended(q, part=None):
+    print("\nBeside it, no verdict. Added after the test of hearing was read and before the count: the faulty files of early 2022 mended")
+    k, w = mended(q)
     print("as counted")
-    rule(k, dict.fromkeys(w, 1), part)
+    rule(k, dict.fromkeys(w, 1), part, decides=False)
     print("with the ears of the winter")
-    rule(k, w, part)
+    rule(k, w, part, decides=False)
 
 
 def count():
     every, q = tell.heard()
+    w, _ = pilot.ears(), mended(q)  # stops here if one of the tables is not what it should be
     tell.counted(every, q)
-    w = pilot.ears()
     print("as counted")
     rule(q, dict.fromkeys(w, 1))
     print("with the ears of the winter")
     held = rule(q, w)
     print("THE RULE:", "held, if it does after the judges too" if held else "open")
-    without_deaf(q)
+    beside_mended(q)
     tell.beside(every, q)
 
 
@@ -110,11 +153,31 @@ def judged():
     held = rule(q, w)
     print("and after the judges")
     print("THE RULE, before the judges and after them:", "held" if rule(q, w, part) and held else "open")
-    without_deaf(q, part)
+
+
+def seen():
+    """Every recording with a whale looked at by both, not ten of a season, the mended ones too. No verdict"""
+    q, w = mended(tell.heard()[1])
+    k = pd.concat([pd.read_csv(HERE / f) for f in (tell.JUDGED, REST, MENDED)])
+    print(f"of {(k.yes == 0).sum()} recordings without a whale both call {((k.yes == 0) & (k.a == 'sperm whale') & (k.b == 'sperm whale')).sum()} sperm whale")
+    whales = q[q.yes == 1]
+    k = k[(k.yes == 1) & pd.Series(list(zip(k.date, k.time)), k.index).isin(set(zip(whales.date, whales.time)))].drop_duplicates(["date", "time"], keep="last")
+    assert set(zip(k.date, k.time)) == set(zip(whales.date, whales.time)), "not every recording with a whale was looked at"
+    both = k[(k.a == "sperm whale") & (k.b == "sperm whale")]
+    print("both call sperm whale:", ", ".join(f"{s} {(both.season == s).sum()} of {n}" for s, n in k.groupby("season").size().items()))
+    ok = set(zip(both.date, both.time))
+    g = q.assign(yes=[int(x in ok) for x in zip(q.date, q.time)])
+    print("only what both call sperm whale, as counted")
+    rule(g, dict.fromkeys(w, 1), decides=False)
+    print("with the ears of the winter")
+    rule(g, w, decides=False)
+    r = np.random.default_rng(7)
+    a = {s: after.redrawn(r, v.to_numpy()) for s, v in g.groupby(["season", "date"]).yes.mean().groupby("season")}
+    after.spread("the days redrawn", w, a, dict.fromkeys(a, 1))
 
 
 def monterey(name, hours):
-    m, h, q = pd.read_csv(name).set_index("date").yes, pd.read_csv(hours).set_index("date").hours, tell.heard()[1]
+    m, h, q = pd.read_csv(name).set_index("date").yes, pd.read_csv(hours).set_index("date").hours, mended(tell.heard()[1])[0]
     assert m.index.is_unique and m.isin([0, 1]).all() and h.index.is_unique and h.between(0, 24.01).all()
     late = [d for d in q.date.unique() if h[d] >= 23 and d not in m.index]
     assert not late, f"{len(late)} days with sound off Monterey have no answer, the first is {late[0]}"
@@ -124,7 +187,7 @@ def monterey(name, hours):
     for title, k in (("the days with an answer for Monterey", q), ("those of them with 23 recorded hours or more there", q[q.sea >= 23])):
         day = k.groupby(["season", "part", "date"]).agg(oregon=("yes", "mean"), monterey=("there", "first")).reset_index()
         t = pd.concat([day.groupby(by).agg(days=("date", "size"), oregon=("oregon", "mean"), monterey=("monterey", "mean")) for by in ("season", "part")]).sort_index()
-        print(f"{title}: days, percent of the files off Oregon, percent of the days off Monterey")
+        print(f"{title}, the faulty files mended: days, percent of the files off Oregon, percent of the days off Monterey")
         print(t.assign(oregon=(100 * t.oregon).round(1), monterey=(100 * t.monterey).round(1)).drop_duplicates().to_string())
 
 
@@ -189,19 +252,10 @@ def power(times=2000):
 
 
 if __name__ == "__main__":
+    import after
     import judges
 
-    todo = {
-        "files": files,
-        "lay": pilot.lay,
-        "pilot": pilot.tell,
-        "lay-heard": lay_heard,
-        "pilot-heard": lambda out: pilot.tell(out, "winter-heard-plants.csv"),
-        "power": power,
-        "count": count,
-        "draw": judges.draw,
-        "answers": judges.answers,
-        "judged": judged,
-        "monterey": monterey,
-    }
+    todo = {"files": files, "lay": pilot.lay, "pilot": pilot.tell, "power": power, "count": count, "draw": judges.draw, "answers": judges.answers, "judged": judged, "monterey": monterey, "seen": seen}
+    todo |= {"lay-mended": lay_mended, "pilot-mended": lambda out: pilot.tell(out, "winter-mended-plants.csv"), "mend": mend_files, "mend-table": mend_table}
+    todo |= {"rest": judges.rest, "tell-rest": lambda *a: judges.answers(*a, "key-rest.csv", REST), "draw-mended": judges.mended, "tell-mended": lambda *a: judges.answers(*a, "key-mended.csv", MENDED)}
     todo[sys.argv[1]](*[pathlib.Path(a) for a in sys.argv[2:5]], *sys.argv[5:])
