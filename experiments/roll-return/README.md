@@ -4,6 +4,8 @@ T-2251 · [#3721](https://github.com/DenisSergeevitch/whales2human/pull/3721) ·
 
 **Unresolved.** Could the wearer simply be returning to its usual posture after calling? On six previously examined dates, only three had both types of incoming coda after a listed call by the wearer within five seconds, in the same bout and attributed caller role. Matching depth and prior movement left **one pair on one date**. The plan required five dates. This bottleneck precedes any test of how well the magnetometer tracks roll.
 
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* with [every click listed once](../../experiments/s19a-rows/README.md) two pairs are left, both on 26 March 2015. With the joined codas cut apart too there are five on two dates, and without the 77 changed rows three on 26 March. Five dates were asked, so the question stays unresolved.
+
 [Movement guide](../../theories/current/listener-summary.md) · [T-1079](../../theories/failed/same-call.md) found no transfer to six other listeners. [T-2251](../../theories/current/date-weights.md) reported a tentative +0.024 of gravity after 1+1+3. [#2997](../recheck-belly-projection/README.md) found a similar roll contrast before and after the marks. [#3625](https://github.com/DenisSergeevitch/whales2human/pull/3625) found no isolated pairs. Here we kept neighboring calls and compared like histories. The sample and score differ from T-2251. Its future test remains open.
 
 ## What moved on 26 March 2015?

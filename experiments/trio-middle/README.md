@@ -55,6 +55,15 @@ voice. Moving its second click later by just 130 µs silences both
 votes. S19A has no scores on that date. Different coverage and
 weighting can matter even when the underlying encounters overlap.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired S19A has the same
+two scores on 24 April 2016. The two tables now agree: as marked the
+gain in S19A is −0.0104 instead of −0.0331 (S01 −0.0105), and the first
+radius that reaches +0.005 is 1,638 µs instead of 3,825 µs, as in S01.
+The answer above stays.
+
 ## What was checked
 
 The [frozen method](plan.md) retains the caller's recent followers

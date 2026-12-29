@@ -144,6 +144,13 @@ A start. It asks if the acoustic pattern tracked earlier movement.
   early dates with the opposite slope, then lost on both later dates.
   That post hoc restriction cannot establish a reverse response.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [every click listed once](../../experiments/s19a-rows/README.md)
+leaving out March 2 (*Check the loss*) gives the same gain on the later
+dates, +1.1%. With the joined codas cut apart too it gives a loss of
+10.8%. The verdict stays.
+
 ## Which whales were involved?
 
 The [replay](../../experiments/README.md#t-800-rhythm-change-and-participation)

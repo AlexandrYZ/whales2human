@@ -9,6 +9,8 @@ T-936 · [#936](https://github.com/DenisSergeevitch/whales2human/pull/936)
 
 **Correction, 26 December 2026 · Retire the broad first-gap prediction under revised posture.** On the 46 alternate windows the first-position fit lost to unordered history by 0.000394, the third gap by 0.002023 and the ensemble by 0.000663. The T-921 loss of 0.002402 comes from the two older fits. These are shared windows. A loss on this supported panel suffices under the original rule. See [the posture audit by @sergey-nechaev](../../experiments/posture-audit/README.md) and [the reconstruction in #3595](../../experiments/first-gap-correction/README.md). The results below use the original published angles.
 
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* the retirement hangs on a second fault. With [every click listed once](../../experiments/s19a-rows/README.md) the least of the four comparisons reads −.002278 and the rule stays retired. With the joined codas cut apart too it reads +.001613 and the rule would be open, without advancing.
+
 ## Original decision, 21 December 2026
 
 **Keep the first-gap question open.** When the three pauses were

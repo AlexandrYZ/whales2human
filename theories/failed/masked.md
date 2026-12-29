@@ -4,6 +4,8 @@
 
 **When we hid a whole series, adding the surrounding other voices increased the error on each of three later dates.** On 63 masks the model using the same role's two neighboring rhythms got the click count right 33 times. Adding the other rhythms gave 31. Copying the closest same-role neighbor gave 49. The primary comparison scores the entire train, including the spacing between clicks.
 
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* S19A gives the masks of 12 April 2016 here and decides which rows of S01 count as sound. With [every click listed once](../../experiments/s19a-rows/README.md) three more masks come in on 12 April. The other voices then cost accuracy on two of the three dates and save .0029 on 20 May 2018. With the joined codas cut apart too they cost .0035 on 20 May, and the title holds.
+
 Take 23 May 2018, `sw143a_Coda_7` row 24. Both models got five clicks. The series lasted 1,363 ms. The first model predicted 1,352 ms, the second 1,154 ms. The full timing loss rose from 0.061 to 0.372. The reverse also happened. On 20 May, `sw140b_Coda_25` row 31, adding the other voices recovered a sixth click and lowered loss from 0.294 to 0.175. Row numbers include headers.
 
 ## The missing part

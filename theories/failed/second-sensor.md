@@ -7,6 +7,13 @@ in both signals lost to matched controls in both date groups.
 The only later joint delay crossed the magnetic threshold just
 three samples beyond the last allowed sample.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired it is five
+of 15. The new one follows line 156 and could not be checked, like
+two others.
+
 [PR #427](https://github.com/DenisSergeevitch/whales2human/pull/427) ·
 @vezmenov with OpenAI Codex for design, implementation, replay
 and verification. [Plan and decisions](../../experiments/second-sensor-plan.md)

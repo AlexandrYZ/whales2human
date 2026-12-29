@@ -162,6 +162,12 @@ omission stayed negative (−0.520 to −0.145), including −0.472 without
 2 March. The two timing controls gave −0.410 and −0.685. In May
 both dates gave −0.333, but 23 May fell short of five matches.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [every click listed once](../../experiments/s19a-rows/README.md)
+this check gives −0.534, and the resamples run from −1.042 to −0.107.
+The rule asked for a rise, so nothing is gained.
+
 The original +0.480 covered 13 dates. Keeping just the seven dates
 represented here, the original matches already gave **−0.109**
 (287 pairs). The last check also changes control direction and

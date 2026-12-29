@@ -20,8 +20,8 @@ def main():
     print(f"programs: {len(programs)}, in the groups of the plan {sum(r['group'] not in ('another route', 'no such command') for r in programs)}")
     for result, n in count(r["result"] for r in programs).most_common():
         print(f"  {n:5} {result}")
-    opened = [r for r in programs if r["result"] in ("another output", "the same output", "stops on a repaired table", "too slow")]
-    print(f"open the table and ran: {len(opened)}, a result with the codas cut apart: {sum(bool(r['both'] or r['exact']) and (r['both'] + r['exact']).strip('*') not in ('stops', 'slow') for r in opened)}")
+    opened = [r for r in programs if r["result"] in ("another output", "the same output", "stops on a repaired table")]
+    print(f"open the table and end: {len(opened)}, a result with the codas cut apart: {sum(bool(r['both'] or r['exact']) and (r['both'] + r['exact']).strip('*') not in ('stops', 'slow') for r in opened)}")
     print("past their own checks only:", sum("*" in r["clicks"] + r["both"] + r["exact"] and not {r["clicks"], r["both"], r["exact"]} & {"other", "same"} for r in opened))
     commands = rows("commands.csv")
     print(f"commands: {len(commands)} of {len({c['program'] for c in commands})} programs,", ", ".join(f"{n} {k}" for k, n in count(c["how"] for c in commands).most_common()))

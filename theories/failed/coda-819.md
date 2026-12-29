@@ -10,6 +10,8 @@ Running differences averaged 12.54 clicks versus 11.60 after rotating call lists
 
 Do two annotated roles balance cumulative clicks across a recorded excerpt? See also [#765](https://github.com/DenisSergeevitch/whales2human/pull/765). The earlier difference averaged 12.20 versus 12.61 in 33 excerpts. That 3.3% reduction missed the planned 5%. Date omissions reversed neither period’s direction. No thresholds changed.
 
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* with [two faults in the rows of S19A](../../experiments/s19a-rows/README.md) repaired four earlier excerpts come back, one of them the only one of 16 April 2014. The earlier difference is then 15.30 against 16.33 (6.3%), and 15.30 against 16.30 (6.1%) with the joined codas cut apart too, so the 5% is met there. The later period still goes the other way, 13.10 against 12.21 in 24 excerpts, and the prediction fails as before.
+
 We reuse [S19A](../../SOURCES.md#s19a-retagged-deployment). Credit to Assayag et al. and DSWP (S19A). Only derived summaries are included.
 
 ## Selection
