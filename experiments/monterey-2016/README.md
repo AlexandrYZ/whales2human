@@ -75,8 +75,9 @@ In brackets the middle 95% of the differences if the recorded days are drawn aga
 ## Run it
 
 ```sh
-python3 rows.py                                 # the counts of days, the comparisons and the picture, from the tables here, no download
+python3 rows.py [OUT.png]                       # the counts of days, the comparisons and the picture, from the tables here, no download
 
+# in a copy of this folder, because these write their tables beside them
 python3 scan.py DAYS.txt OUT                    # the sound, 4 GB for a day: days-proof.txt, days-2016.txt and days-other.txt, one after the other
 python3 count.py proof OUT TABLES.zip
 python3 count.py tell OUT TABLES.zip IN

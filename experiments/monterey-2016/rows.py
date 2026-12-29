@@ -1,7 +1,7 @@
 """The count of 2016 again from the rows in this folder, without the tables of finds, and its picture
 
 python3 rows.py pairs IN     writes pairs.csv: 245 days of 2016 and the same day of 2015 or 2017, both with 23 recorded hours or more, and hours.csv: the recorded hours of the 472 days. IN as in count.py
-python3 rows.py              the numbers of the page from 2016.csv, days.csv, rows-2016.csv, chance.csv, clocks.csv, pairs.csv and hours.csv, and years.png. Stops if they do not fit each other
+python3 rows.py [OUT.png]    the numbers of the page from 2016.csv, days.csv, rows-2016.csv, chance.csv, clocks.csv, pairs.csv and hours.csv. Stops if they do not fit each other. With OUT.png the picture too
 """
 
 import pathlib
@@ -186,6 +186,8 @@ m = pd.DataFrame({"published": yes, "alike": alike}).groupby(yes.index.str[:7]).
 m = m.groupby(m.index.str[5:]).mean()
 print(f"\nSeason, mean of the years: January {m.published['01']:.0f}% as published and {m.alike['01']:.0f}% with 2016 counted alike, July {m.published['07']:.0f}% and {m.alike['07']:.0f}%")
 
+if len(sys.argv) < 2:
+    sys.exit()
 import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
@@ -208,4 +210,4 @@ ax.set_xticks(x, [y if y != "2015" else "2015\nfrom August" for y in a.index])
 ax.set(ylabel="Days with sperm whales, %", ylim=(0, 80))
 ax.tick_params(axis="x", length=0)
 fig.tight_layout()
-fig.savefig(HERE / "years.png", dpi=110)
+fig.savefig(sys.argv[1], dpi=110)
