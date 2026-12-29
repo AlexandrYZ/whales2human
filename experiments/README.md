@@ -506,6 +506,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-4927 Lengths of sperm whales off Oregon
+
+[Page](oregon-lengths/README.md), [plan](oregon-lengths/plan.md), [output](oregon-lengths/told.txt), every whale of [spring](oregon-lengths/spring.csv), [summer](oregon-lengths/third.csv) and [autumn](oregon-lengths/autumn.csv). In `experiments/oregon-lengths`: `python3 tell.py count` prints the count from the tables there, without a download. `whales.py` measures the whales in OOI's sound, 18 GB, with the trains of `oregon-pair/pair.py`. Needs numpy, scipy, pandas, numba and obspy, the control soundfile too.
+
 ## T-5004 Sperm whale detections from autumn to spring, off Oregon and off Monterey
 
 [Page](oregon-seasons/README.md), [plan](oregon-seasons/plan.md), outputs [told.txt](oregon-seasons/told.txt), [judged.txt](oregon-seasons/judged.txt), [after.txt](oregon-seasons/after.txt) and [pilot2.txt](oregon-seasons/pilot2.txt). In `experiments/oregon-seasons`: `python3 tell.py oregon`, `python3 tell.py judged`, `python3 tell.py both monterey.csv` and `python3 after.py`, ten seconds each, from the tables there. Expect +24.1, +40.4 and +13.3 points off Oregon and −20.3, −35.0 and −9.3 off Monterey, and with all recordings looked at a mean of +12.6 off Oregon. numpy, scipy, pandas, numba. With the sound: `fetch.py` (33 GB, checked by SHA-256) and `measure.py`, with obspy.
@@ -69153,4 +69157,3 @@ Expect `WAVE 1: Manifest files=120 | Split check: PASS | Geometry check: 6/6 PAS
 python3 experiments/midwater-three-ears/score.py
 python3 experiments/midwater-three-ears/score_wave2.py
 ```
-
