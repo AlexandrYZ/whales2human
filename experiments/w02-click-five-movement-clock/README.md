@@ -25,6 +25,22 @@ The sw078c restriction removed published row 1532 for pressure coverage. All oth
 
 Previous checks [#1973](https://github.com/DenisSergeevitch/whales2human/pull/1973) and [#3599](https://github.com/DenisSergeevitch/whales2human/pull/3599) tested return survival using earlier speed and movement order using the same excursions respectively. Here the changes in motion available around a call were small relative to the existing forecast. These dates already shaped W02, pressure and sound clocks were assumed aligned, and the selected calls already had a submerged tagged caller. The next test needs new synchronized pressure and acoustic records with verified callers and similar prior motion across fast and slow openings.
 
+## Review checks on the same 44 trips
+
+[YevgeniyMovsesov reproduced the primary scores and tested two limits](https://github.com/DenisSergeevitch/whales2human/pull/4758#pullrequestreview-6544594377). We verified both post hoc checks from the pinned inputs. Exchanging fast labels within each tag and original W02 descent class preserves their counts in those groups. After refitting each held-date forecast for all 80 assignments, 29/80 reached or exceeded the observed tempo gain for each motion window. This comparison depends on exchangeability within those groups and leaves the reused dates and caller labels as they were.
+
+The ridge coefficient also changes how much tempo appears to help. The objective uses half the coefficient times the sum of squared slopes.
+
+| Ridge coefficient | Motion before click one | Motion before click five | Tempo gain before click one | Tempo gain before click five |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.1 | .008504 | .008885 | .001935 | .002455 |
+| 1 (frozen) | .025455 | .025635 | .007586 | .007835 |
+| 3 | .052597 | .052764 | .013237 | .013419 |
+
+Motion alone at 0.1 had lower error at both windows than motion plus tempo at the frozen coefficient of 1. This sensitivity leaves the primary verdict unresolved. Fix the penalty on separate development data before a new test. These results describe forecasts on the original cohort and do not establish what information the whale used.
+
+With the same inputs as below, run `python -I experiments/w02-click-five-movement-clock/followup.py DATA`. The final line should read `exchange reached observed: click_one=29/80 click_five=29/80`.
+
 ## Replay
 
 Use Sharma et al.'s [S01](../../SOURCES.md#s01-dominica-dialogues) dialogue CSV as `DATA/sperm-whale-dialogues.csv` and Jacobs et al.'s [S06 v2](../../SOURCES.md#s06-depth-and-posture) pressure MAT files in `DATA/S06/`. NumPy and SciPy are required. The scripts verify the input digests and use the pinned pressure-fault rules. The checker recomputes window medians and return runs sample by sample, then fits the same forecasts by Newton iteration.
