@@ -214,6 +214,8 @@ def entrance():
 
 
 def strict(folder):
+    if pathlib.Path(folder).resolve().is_relative_to(listen.HERE.parents[1]):
+        sys.exit("FOLDER has to lie outside the repository")
     halves = {(r["recorder"], r["recording"], r["whale"], r["half"]): r for r in csv.DictReader(gzip.open(listen.HERE / "halved.csv.gz", "rt"))}
     good = lambda r: int(r["steady"] or 0) >= 60 and 0.5 <= float(r["uneven"] or 99) < 10
     for version, half in (("loud", ""), ("first", "1"), ("second", "2")):

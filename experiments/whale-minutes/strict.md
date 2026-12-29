@@ -39,11 +39,12 @@ Then we ran **the program of each page** with a version in place of this folder 
 
 ## Count it again
 
-In this folder, with numpy, scipy and numba, without the internet, in a minute:
+In this folder, with numpy, scipy and numba, without the internet, in a minute. Both folders are new and lie outside the repository:
 
 ```sh
-python3 halved.py strict TABLES
-python3 strict_pages.py TABLES WORK > strict.txt     # WORK: a new folder on the same disk
+python3 halved.py strict /tmp/strict/tables
+python3 strict_pages.py /tmp/strict/tables /tmp/strict/work > /tmp/strict/strict.txt
+diff strict.txt /tmp/strict/strict.txt && echo "the same as in the repository"
 ```
 
-[strict_pages.py](strict_pages.py) links the repository into WORK four times and puts a version in place of the tables. Many programs check the digests of their inputs, so a stricter table gives the digest of the one whose place it takes. For T-3170 it keeps the rows of its test for which a whale with `pulses` and 60 clicks or more is left within two hours, and uses the functions `fresh` and `share` of that page.
+[strict_pages.py](strict_pages.py) first holds every table of this folder and of the three versions against [strict-tables.csv](strict-tables.csv), which has the SHA-256 of each. If one has changed, is missing or is too many, it stops and runs nothing. Then it links the repository into the second folder four times and puts a version in place of the tables. Six of the pages check the digests of their tables by a list. In the copies these lists hold the digests of the version, so each page checks the stricter tables as it checks the whole ones. For T-3170 the program keeps the rows of its test for which a whale with `pulses` and 60 clicks or more is left within two hours, and uses the functions `fresh` and `share` of that page.

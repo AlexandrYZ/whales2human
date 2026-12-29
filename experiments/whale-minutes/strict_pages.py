@@ -1,9 +1,13 @@
 """The programs of eleven pages on stricter tables: does each answer stay? All from this repository, without the internet, in a minute
 
-    python3 halved.py strict TABLES                         the three stricter versions of the tables
-    python3 strict_pages.py TABLES WORK > strict.txt        WORK: a new folder on the same disk, the repository is linked into it four times
+    python3 halved.py strict TABLES                 the three stricter versions of the tables
+    python3 strict_pages.py TABLES WORK             prints strict.txt
+    python3 strict_pages.py list TABLES             writes strict-tables.csv, the SHA-256 of every table of every version. Only for new tables
 
-Each program runs as its page has it, only the tables are others. Many of them check the digests of their inputs: a table that stands for another one gives the digest of that one. Needs numpy, scipy and numba"""
+TABLES and WORK are new folders outside the repository. It is linked into WORK four times, or copied (4 GB) if that is another disk.
+Before anything runs, all tables of this folder and of the three versions have to be those of strict-tables.csv, none more and none missing.
+Each program runs as its page has it, only the tables are others. Six pages check the digests of their tables by a list. In the copies these lists have the digests of the
+version, so the pages check the stricter tables as they check the whole ones. Needs numpy, scipy and numba"""
 
 import csv
 import datetime as dt
@@ -15,7 +19,6 @@ import multiprocessing
 import os
 import pathlib
 import re
-import runpy
 import shutil
 import subprocess
 import sys
@@ -40,42 +43,65 @@ PROGRAMS = {  # page: (folder in experiments, program and arguments). It runs in
 percent = lambda x: f"{100 * math.expm1(float(x)):+.1f}%"
 
 
-def stand_in(root):
-    """From now on a stricter table has the digest of the one whose place it takes"""
-    same, plain = {}, {n: getattr(hashlib, n) for n in ("sha256", "sha1")}
-    blob = lambda h, b: h(b"blob %d\0" % len(b) + b).hexdigest()
-    for p in (root / "experiments/whale-minutes").rglob("*.csv*"):
-        a, b = p.read_bytes(), (HERE / p.relative_to(root / "experiments/whale-minutes")).read_bytes()
-        for h in plain.values():
-            same |= {h(a).hexdigest(): h(b).hexdigest(), blob(h, a): blob(h, b)}
+KINDS = ("whales", "minutes", "recordings", "hours", "slow")
+PINS = ("depth-return/inputs.sha256", "flank-pace/inputs.csv", "pair-drift/inputs.sha256", "pace-depth-choice/inputs.sha256", "opposite-drift/inputs.sha256", "opposite-drift/metadata-3158.sha256")
 
-    class Digest:
-        def __init__(self, h):
-            self.h = h
 
-        def update(self, b):
-            self.h.update(b)
+def listed(folder):
+    """Every table of a version and the SHA-256 of what is in it. A .gz is unpacked for that, because zlib may pack the same rows in another way"""
+    names = [f"{k}/{p.name}" for k in KINDS for p in sorted((folder / k).glob("*.csv.gz"))] + ["days.csv", "recorders.csv", "moved.csv"]
+    raw = {n: (folder / n).read_bytes() for n in names}
+    return {n: hashlib.sha256(gzip.decompress(b) if n.endswith(".gz") else b).hexdigest() for n, b in raw.items()}
 
-        def hexdigest(self):
-            return same.get(self.h.hexdigest(), self.h.hexdigest())
-    for n, h in plain.items():
-        setattr(hashlib, n, lambda *a, h=h, **k: Digest(h(*a, **k)))
+
+def write_list(tables):
+    with open(HERE / "strict-tables.csv", "w", newline="") as f:
+        o = csv.writer(f, lineterminator="\n")
+        o.writerow(["version", "table", "sha256"])
+        o.writerows([v, *x] for v in VERSIONS for x in listed(HERE if v == "whole" else tables / v).items())
+
+
+def check(tables):
+    """Stops if a table of any version is not the one in strict-tables.csv"""
+    want = {v: {} for v in VERSIONS}
+    for r in csv.DictReader(open(HERE / "strict-tables.csv")):
+        want[r["version"]][r["table"]] = r["sha256"]
+    for v in VERSIONS:
+        have = listed(HERE if v == "whole" else tables / v)
+        odd = sorted(n for n in want[v].keys() | have.keys() if want[v].get(n) != have.get(n))
+        if odd:
+            sys.exit(f"{v}: {len(odd)} tables are not those of strict-tables.csv, the first is {odd[0]}. Nothing was run")
+
+
+def link(a, b):
+    try:
+        os.link(a, b)
+    except OSError:  # another disk
+        shutil.copy2(a, b)
 
 
 def make(tables, work, version):
     root = work / version
-    shutil.copytree(ROOT, root, copy_function=os.link, ignore=shutil.ignore_patterns(".git", ".ruff_cache", "__pycache__"))
-    for p in (tables / version).rglob("*.csv*") if version != "whole" else ():
-        to = root / "experiments/whale-minutes" / p.relative_to(tables / version)
-        to.unlink(missing_ok=True)
-        shutil.copy(p, to)
-    # T-3851 wants its tables in a folder of their own, and their digests in a list
+    shutil.copytree(ROOT, root, copy_function=link, ignore=shutil.ignore_patterns(".git", ".ruff_cache", "__pycache__"))
+    there = root / "experiments/whale-minutes"
+    if version != "whole":
+        mine = {}
+        for n in listed(HERE):
+            (there / n).unlink()
+            shutil.copy(tables / version / n, there / n)
+            mine[hashlib.sha256((HERE / n).read_bytes()).hexdigest()] = hashlib.sha256((there / n).read_bytes()).hexdigest()
+        for pin in PINS:
+            p = root / "experiments" / pin
+            t = p.read_text()
+            p.unlink()  # a link, so the list of the page itself is not touched
+            p.write_text(re.sub(r"\b[0-9a-f]{64}\b", lambda m: mine.get(m.group(), m.group()), t))
+    # T-3851 wants its tables in a folder of their own, and their digests in a list. Two of the tables are newer than its list, so it gets a new one for every version
     pins = json.loads((HERE.parent / "group-pace-agreement/inputs.json").read_text())
     for f in pins["files"]:
         name = f["path"].split("whale-minutes/")[1]
         (root / "tables" / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(root / "experiments/whale-minutes" / name, root / "tables" / name)
-        b = (HERE / name).read_bytes()  # two of the tables are newer than its list
+        shutil.copy(there / name, root / "tables" / name)
+        b = (there / name).read_bytes()
         f["sha"] = hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
     (root / "tables/inputs.json").write_text(json.dumps(pins))
 
@@ -86,7 +112,7 @@ def one(job):
     folder, call, inside = PROGRAMS[page]
     program, *rest = call.split()
     file = root / "experiments" / folder / program
-    r = subprocess.run([sys.executable, "-W", "ignore", __file__, "run", str(root), str(file), *rest], cwd=file.parent if inside else root, capture_output=True, text=True, env=os.environ | {"PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "1"})
+    r = subprocess.run([sys.executable, "-W", "ignore", str(file), *rest], cwd=file.parent if inside else root, capture_output=True, text=True, env=os.environ | {"PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "1"})
     if r.returncode:
         raise RuntimeError(f"{page}, {version}: {r.stderr[-600:]}")
     return page, version, r.stdout
@@ -141,6 +167,9 @@ def key(page, t):
 
 def main(tables, work):
     tables, work = pathlib.Path(tables).resolve(), pathlib.Path(work).resolve()
+    if work.is_relative_to(ROOT) or tables.is_relative_to(ROOT) or work.exists():
+        sys.exit("TABLES and WORK have to lie outside the repository, and WORK must be new")
+    check(tables)
     work.mkdir(parents=True)
     for version in VERSIONS:
         make(tables, work, version)
@@ -152,12 +181,9 @@ def main(tables, work):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["run"]:
-        stand_in(pathlib.Path(sys.argv[2]))
-        sys.argv = sys.argv[3:]
-        sys.path[0] = str(pathlib.Path(sys.argv[0]).parent)
-        runpy.run_path(sys.argv[0], run_name="__main__")
-    elif len(sys.argv) == 3:
-        main(*sys.argv[1:])
-    else:
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
+    if sys.argv[1] == "list":
+        write_list(pathlib.Path(sys.argv[2]).resolve())
+    else:
+        main(*sys.argv[1:])
