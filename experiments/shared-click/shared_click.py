@@ -2,7 +2,7 @@
 
   python3 shared_click.py make INPUTS OUT [seed]       OUT/whole, three changed versions (first, second, drop) and two controls (clicks, rows)
   python3 shared_click.py find OUT WORK all [part] [min]   run published commands on whole and, if they print what is published, on the others
-  python3 shared_click.py draws SEEDS WORK part        one program on more draws, SEEDS/n made by `make INPUTS SEEDS/n n controls`, `... n apart` or `... n nudge`
+  python3 shared_click.py draws SEEDS WORK part        one program on more draws, SEEDS/n made by `make INPUTS SEEDS/n n controls`, `... n apart`, `... n one` or `... n nudge`
   python3 verdicts.py WORK                             the verdicts of the flagged studies by their own plans, for every version and draw
   python3 shared_click.py table WORK                   sort the runs into WORK/results.csv, one row for each program in scope
 
@@ -11,7 +11,7 @@ linked if they are there. The runner, its sandbox and its CAUTION are those of t
 authors. The sandbox closes the network and lets them write only to a folder made for this run. IT DOES NOT STOP THEM FROM READING. Run it only
 in an isolated environment without credentials and private files. macOS, Python 3.12, numpy, scipy, pandas, openpyxl, scikit-learn, matplotlib.
 What each version does, and what counts as changed, is in plan.md, which was written before any comparison. None of them restores the truth:
-first, second and drop can take away a real click, and in `apart` the distance of the two clicks is drawn.
+first, second and drop can take away a real click, and in `apart` and `one` the distance of the two clicks is drawn.
 """
 import csv
 import hashlib
@@ -38,6 +38,7 @@ audit = lc.audit
 lc.LIMIT = float(os.environ.get("SHARED_LIMIT", 120))              # s for one run of one command
 SEED = 2524
 APART = 8.0                                                        # ms: marks of two whales nearer than this are too rare, see whose_click.py
+MISSING = [74, 38, 48, 36, 12, 23, 4, 13, 9, 4]                    # how many are missing at 0 to 2 ms, 2 to 4 ms ... 18 to 20 ms, see there too
 VERSIONS, CONTROLS = ("first", "second", "drop"), ("clicks", "rows")
 S19A, S01, DOM = lc.S19A, lc.S01, "S01/DominicaCodas.csv"
 NAMES = lc.NAMES | {S19A: (*lc.NAMES[S19A], "S19A/retagged.csv", "S19A/retag.csv", "S19A/S19A.csv", "S14/dswp-2014-2016-retagged-maor-2025.csv")}
@@ -68,10 +69,12 @@ def without(head, row, gone):
     return row
 
 
-def apart(head, rows, found, seed):
+def apart(head, rows, found, seed, one=False):
     """{row: {click: s to move it}} for the scenario that both whales clicked, a little apart. The marks of a shared click get one distance between
     0 and APART, drawn at random, half of it to each side of their middle, and a random order. The draw hangs on the seed and on the gaps of the two
-    codas, so S19A and S01 get the same one"""
+    codas, so S19A and S01 get the same one, but for 8 of 419 rows whose gaps round differently in the two tables.
+    With one=True, as the second tag shows it (a reviewer's version): one of the two codas, drawn at random, keeps its marks, and the marks of the
+    other move by the whole distance to one side. The distance is drawn like the missing near marks, 0 to 20 ms"""
     at = {k: n for n, k in enumerate(head)}
     name = lambda n: " ".join(f"{float(rows[n][at[k]]):.4f}" for k in GAPS[:4])
     groups = []
@@ -84,10 +87,15 @@ def apart(head, rows, found, seed):
         where = {(n, k): time.setdefault(n, marks(head, rows[n]))[k] for n, k in g}
         middle = (min(where.values()) + max(where.values())) / 2
         rng = random.Random(f"{seed} {rows[first][at['Tag']] if 'Tag' in at else rows[first][at['REC']][:6]} {name(first)} {name(others[0])} {min(k for n, k in g if n == first)}")
-        half, side = rng.uniform(0, APART) / 2000, rng.choice((-1, 1))
+        if one:
+            k = rng.choices(range(len(MISSING)), MISSING)[0]
+            far, side, moves = rng.uniform(2 * k, 2 * k + 2) / 1000, rng.choice((-1, 1)), rng.random() < .5
+        else:
+            half, side = rng.uniform(0, APART) / 2000, rng.choice((-1, 1))
         for (n, k), t in where.items():
             own = [x for (q, _), x in where.items() if q == n]     # marks of one row keep their distance to each other
-            out[n][k] = middle + (side if n == first else -side) * half + t - sum(own) / len(own) - t
+            shift = (side * far if (n == first) == moves else 0) if one else (side if n == first else -side) * half
+            out[n][k] = middle + shift + t - sum(own) / len(own) - t
     return out
 
 
@@ -232,7 +240,7 @@ def twins(head, rows, other, others):
 
 
 def make(inputs, out, seed=SEED, kinds=""):
-    """With kinds="controls" only the two controls, for more draws of them. "wearer", "apart" and "nudge" were added after the plan, see its notes"""
+    """With kinds="controls" only the two controls, for more draws of them. "wearer", "apart", "one" and "nudge" were added after the plan, see its notes"""
     inputs, out = Path(inputs).resolve(), Path(out).resolve()
     found = {f.name: f for f in sorted(inputs.rglob("*")) if f.is_file()}
     if out.exists() and any(out.iterdir()):
@@ -245,13 +253,15 @@ def make(inputs, out, seed=SEED, kinds=""):
     others = {name: read(raw[name]) for name in raw if name != S19A}
     same = {name: twins(head, rows, t[0], t[1]) for name, t in others.items()}
     own = {name: remarked(t[0], t[1], shared(t[0], t[1])[0]) for name, t in others.items() if "TsTo" in t[0]}
-    moves = dict(apart={S19A: apart(head, rows, clicks, seed)}, nudge={S19A: nudge([changes(head, rows, int(seed) + k)[0]["clicks"][0] for k in (0, 100)], seed)})
+    moves = dict(apart={S19A: apart(head, rows, clicks, seed)}, one={S19A: apart(head, rows, clicks, seed, True)},
+                 nudge={S19A: nudge([changes(head, rows, int(seed) + k)[0]["clicks"][0] for k in (0, 100)], seed)})
     versions |= dict.fromkeys(moves, ({}, set()))
     for move in moves.values():
         move |= {name: {k: move[S19A][n] for n, k in same[name].items() if n in move[S19A]} for name in others}
-    moves["apart"] |= {name: apart(t[0], t[1], shared(t[0], t[1])[0], seed) for name, t in others.items() if name in own}
+    for kind in ("apart", "one"):
+        moves[kind] |= {name: apart(t[0], t[1], shared(t[0], t[1])[0], seed, kind == "one") for name, t in others.items() if name in own}
     for kind, (gone, lost) in versions.items():
-        if kind not in dict(controls=CONTROLS, wearer=["wearer"], apart=["apart"], nudge=["nudge"]).get(kinds, ("whole", *VERSIONS, *CONTROLS)):
+        if kind not in dict(controls=CONTROLS, wearer=["wearer"], apart=["apart"], one=["one"], nudge=["nudge"]).get(kinds, ("whole", *VERSIONS, *CONTROLS)):
             continue
         sums = {}
         for name in raw:

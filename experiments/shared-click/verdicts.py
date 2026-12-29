@@ -96,9 +96,24 @@ def t310(r):                                                       # reciprocity
     return ", ".join(s["verdict"][k] for k in ("concordance", "direct", "mirror")), 100 * s["main"]["equal_date"]["excess"]["concordance"]
 
 
+def t631(r):                                                       # calling-listener-plan.md:77-85. The number is the relative gain in percent
+    n, dates = map(int, re.search(r"main cued n dates (\d+) (\d+)", r["out"]).groups())
+    gain = 100 * number(r["out"], r"(?m)^gain [-+\d.e]+ relative ([-+\d.e]+)")
+    return "inconclusive" if n < 40 or dates < 6 else "retired" if gain <= 0 else "check the rest" if gain >= 1 else "inconclusive", gain
+
+
+def t3277(r):                                                      # tag-position-voice/plan.md. Printed. The number is that of the cases, 30 are needed
+    return re.search(r"verdict: (\w+)", r["out"])[1].lower(), number(r["out"], r"(?m)^cases (\d+)")
+
+
+def t4365(r):                                                      # coda-clock-transfer/plan.md. Printed. The number is the mean of medians in ms
+    return re.search(r"Decision (\w+)", r["out"])[1], number(r["out"], r"line mean of medians ms ([\d.]+)")
+
+
 STUDIES = {"T-747": ("pair_voice.py", t747), "T-284": ("count_order.py", t284), "#1086": ("returning_partner.py", t1086), "T-770": ("repeat_transfer.py", t770),
            "T-1278": ("listener-power.py", t1278), "T-1028": ("half-second/score.py", t1028), "T-39": ("bend.py", t39), "T-271": ("partner_shape_release.py", t271),
-           "T-310": ("reciprocity.py", t310), "T-319": ("interference.py", t319), "T-451": ("click_avoid.py", t451)}
+           "T-310": ("reciprocity.py", t310), "T-319": ("interference.py", t319), "T-451": ("click_avoid.py", t451),
+           "T-631": ("calling_listener.py", t631), "T-3277": ("tag-position-voice/score.py", t3277), "#4365": ("coda-clock-transfer/run.py", t4365)}
 
 
 def main(work):
@@ -114,7 +129,7 @@ def main(work):
         for k in ("whole", "first", "second", "drop", "wearer1"):
             if k in got:
                 print(f"  {k.rstrip('1'):7}", got[k][0], "" if got[k][1] is None else f"{got[k][1]:+.4g}")
-        for kind in ("apart", "nudge", "clicks", "rows"):
+        for kind in ("apart", "one", "nudge", "clicks", "rows"):
             some = [v for k, v in got.items() if re.fullmatch(kind + r"\d+", k)]
             if some:
                 x = sorted(v[1] for v in some if v[1] is not None)
