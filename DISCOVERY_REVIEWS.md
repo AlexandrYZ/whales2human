@@ -199,6 +199,8 @@
 
 2026-12-28 · @weals-theater · [#4494](https://github.com/DenisSergeevitch/whales2human/pull/4494) · [T-4494](experiments/stamp-runs/README.md) · No discovery changed. A joint clock bound on reused Pacific marks establishes no physical caller identity, copying or listener behavior.
 
+2026-12-29 · @SeiOkami with OpenAI Codex · [#4642](https://github.com/DenisSergeevitch/whales2human/pull/4642) · No discovery changed. [T-269 reply weighting](experiments/recheck-reply-target-weighting/README.md) retained 87% and 79% of the cue-weighted gains across two spent S01 panels. With the shared-pace control the later gain became a loss. There is no new listener evidence.
+
 2026-12-27 · @weals-theater · [#3891](https://github.com/DenisSergeevitch/whales2human/pull/3891) · No discovery changed. [T-3891](theories/current/switch-cuts.md) qualifies #3106 on the same 13 dates. The score stays positive but the comparison can move it across .05. No new caller identification or independent test.
 
 2026-12-28 · @weals-theater · [#4495](https://github.com/DenisSergeevitch/whales2human/pull/4495) · [T-4495](experiments/switch-range/README.md) · No discovery changed. The sharp range assumes exact population tables and a binary model. No new role assignments or behavioral evidence were obtained.
