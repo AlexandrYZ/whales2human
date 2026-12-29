@@ -123,6 +123,8 @@ T-2038 already looked at 15 s, 30 s and 1 minute after the *first* slow click in
 
 **A later test of the two baselines.** [T-3946](quiet-baseline.md) used other times in the same recordings to learn how much earlier activity tends to persist. With weights of 0.24 on the most recent excess and 0.09 on the earlier one, mean squared error fell 5.78% against the strongest fixed rule away from slow clicks. A later check using a fitted weight on just the most recent count saved 7.03%. Applying the original two-weight adjustment to 906 of the 1,047 cases gave −5.31% [−15.42, +4.33]. Restricting the reference to earlier times after the score gave a larger drop. No response is established.
 
+**Did predicting 10% fewer help at the right time?** In an [audit of that earlier-only drop](../../experiments/slow-onset-support/README.md), 302 of 753 histories lay outside what any average of earlier comparison periods could reproduce. Those 302 accounted for the entire net shortfall under the original formula. On 217 pairs with both histories supported, a 10% cut saved 6.52 squared clicks at real starts and 6.10 at false ones. The difference reversed between seasons.
+
 ## Which recordings are spent
 
 Do not use these again for a slow-click question about listeners, answers, audience or the caller's next move:

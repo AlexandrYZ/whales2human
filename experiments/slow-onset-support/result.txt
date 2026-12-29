@@ -4,6 +4,7 @@
 2022 case flow 591 [('false outside', 34), ('no common', 108), ('no earlier', 76), ('no-pair', 49), ('none', 33), ('other bout', 17), ('paired', 132), ('real outside', 142)]
 2024 case flow 456 [('false outside', 48), ('no common', 68), ('no earlier', 77), ('no-pair', 44), ('none', 15), ('other bout', 8), ('paired', 85), ('real outside', 111)]
 Earlier-only replay and partition
+files 292 starts 308 dates 148
 2022
 all 433 weeks 30 Y 3613 F 3938.110077 shortfall 325.110077 change -8.255485%
 joint 255 weeks 29 Y 1617 F 1670.124020 shortfall 53.124020 change -3.180843%
@@ -42,6 +43,7 @@ delete one week min 5.708010 3.648930 -0.659867
 omitted weeks [2754 2754 2732]
 delete one week max 7.799721 6.938626 2.059080
 omitted weeks [2846 2732 2754]
+without busiest week 2024-08-15 (n=16) 6.696946 5.608344 1.088602
 verdict unresolved
 date, cases, mean real saving, mean false saving, mean extra saving
 2022-05-02 1 6.261422 -38.155946 44.417367

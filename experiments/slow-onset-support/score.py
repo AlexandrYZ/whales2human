@@ -1,6 +1,8 @@
 """Audit T-3946 on archived direction labels. Use --cases for the local ledger."""
+import contextlib
+import io
 from collections import Counter, defaultdict
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 import sys
 
@@ -8,6 +10,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "quiet-baseline"))
 from windows import anchors, clock, data, rows, tick, week
+sys.path.pop(0)
 
 WEIGHTS = np.array([0.242362, 0.094333])  # published order L, E
 RECENT = np.array([0.285818, 0.])
@@ -43,7 +46,7 @@ def forecast(target, refs, weights=WEIGHTS):
     return avg[2] + weights @ (target[:2] - avg[:2])
 
 
-def history(cases, year, ledger):
+def history(cases, year, ledger, extra=None):
     lengths = {r['recording']: int(r['seconds']) for r in rows(year, 'recordings')}
     bouts = defaultdict(list)
     for r in rows(year, 'bouts'):
@@ -82,6 +85,8 @@ def history(cases, year, ledger):
         h = times[before][-1]
         sham = refs[-1]
         common = refs[times[before] + width <= h]
+        if extra is not None:
+            extra.append((c, where, refs, sham, common))
         if not len(common):
             reason = 'no common'
         elif c.mix:
@@ -135,6 +140,9 @@ def totals(label, selected):
 
 def report(earlier, pairs):
     print('Earlier-only replay and partition')
+    print('files', len({c.name for c, *_ in earlier}),
+          'starts', len({(c.name, c.start) for c, *_ in earlier}),
+          'dates', len({week(c.name)[1].date() for c, *_ in earlier}))
     for season in (2022, 2024, None):
         selected = [r for r in earlier if season is None or r[0].year == season]
         print(season or 'pooled')
@@ -168,8 +176,8 @@ def report(earlier, pairs):
         if k is not None:
             c, sham, common, h = pairs[k]
             print(c.name, c.start/100, c.listener, 'false bin', h)
-            show('Y, B, 0.9 B, saving', [c.cue[2], forecast(c.cue, common),
-                                        .9*forecast(c.cue, common), x[k, 4]])
+            b = max(0., forecast(c.cue, common))
+            show('Y, B, 0.9 B, saving', [c.cue[2], b, .9*b, x[k, 4]])
 
     blocks = np.array([[len(x[weeks == w]), *x[weeks == w, 4:].sum(0)] for w in sorted(set(weeks))])
     n = len(blocks)
@@ -183,6 +191,9 @@ def report(earlier, pairs):
     for label, fn in [('min', np.argmin), ('max', np.argmax)]:
         show('delete one week ' + label, deleted[fn(deleted, axis=0), np.arange(3)])
         print('omitted weeks', np.unique(weeks)[fn(deleted, axis=0)])
+    busiest = int(blocks[:, 0].argmax())
+    start = date(1970, 1, 1) + timedelta(weeks=int(np.unique(weeks)[busiest]))
+    show(f'without busiest week {start} (n={int(blocks[busiest, 0])})', deleted[busiest])
     requirements = np.vstack([lo, np.array(by_season)[:, 4:], deleted])[:, [0, 2]]
     if n < 12 or len({c.year for c in keys}) < 2:
         verdict = 'insufficient'
@@ -198,9 +209,6 @@ def report(earlier, pairs):
 
 
 def main():
-    import contextlib
-    import io
-
     ledger = sys.argv[1:] == ['--cases']
     with contextlib.redirect_stdout(io.StringIO() if ledger else sys.stdout):
         cases = data()  # hash checks and the original window construction
