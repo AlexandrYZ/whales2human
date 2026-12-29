@@ -37,3 +37,33 @@ Use [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), Tiago A.
 Report O + 28923 + fitted shift in seconds minus (f + recorder correction + first raw E) over every fitted origin for each reading. Compare with the original 08:52:29 and zero correction. Only call the link conditionally supported if the independent choice above passes and **all** its main errors have magnitude <=120 s and the held-out photo fits somewhere for every nonzero L. Otherwise distinguish a clock contradiction from a possible but unanchored link. Do not promote the run to a sensor test or identify a caller here. The next check needs an independent recorder timestamp if unresolved, a separate sensor test if supported.
 
 Run `python3 -I experiments/march-clock/check.py "$D"`. Independently reconstruct the decisive matches and errors. No external data files in git, no external contact.
+
+## 29 December 2026 - input check before fitting the two clocks
+
+The exact-start prerequisite above failed. The pressure reader gives
+28924 s, absent at 28923 s. The original analysis stops at that gate.
+I inspected the pressure and table starts, the three 5151 photo episodes
+and the four filename times. No new launch scores, clock fits or
+acoustic replay used to choose this amendment. The earlier 191 hits
+and failure of the clock were already known.
+
+[The dive table](../labels-use/depths.py) uses
+[zero-adjusted one-second means](../behaviour-labels/labels.py).
+The pressure rule above takes medians without that zero adjustment.
+Here are the seven starts in seconds.
+
+| Source | Starts in order |
+| --- | --- |
+| Table, >=100 m | 2688, 10429, 17512, 22479, 25434, 28923, 31913 |
+| Pressure | 2687, 10429, 17512, 22480, 25435, 28924, 31913 |
+
+Separate exploratory diagnostic. Require the same seven starts in
+order with a unique counterpart in both directions within the existing
+five-second photo tolerance. Exclude the sixth dive in **both** lists.
+Repeat all clock and launch comparisons above on each list separately.
+For the withheld fluke and launch delay use the corresponding sixth
+start (28923 or 28924). For acoustic errors keep **28923** with its
+original search window and shift in both cases. Moving the acoustic
+origin by a second while keeping the shift would move the same click
+twice. Require agreement across both reconstructions for a conditional
+diagnostic link. Neither version can undo the original stop.
