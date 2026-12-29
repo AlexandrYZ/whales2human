@@ -24,9 +24,10 @@ On single-tag-per-calendar-date `S19A` dates containing both `Focal == 1` (focal
 - Next decisive test: measure the same relationship on new multi-tag recordings with verified caller attribution and pre-call recipient baselines.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.515e-17`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.515e-17).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s19a-focal-vs-nonfocal-mean-ici/score.py --self-test
-python3 experiments/s19a-focal-vs-nonfocal-mean-ici/score.py --data-dir "$DATA_DIR" --json-out /tmp/s19a-focal-vs-nonfocal-mean-ici.json
-python3 experiments/s19a-focal-vs-nonfocal-mean-ici/check.py --data-dir "$DATA_DIR" --json-in /tmp/s19a-focal-vs-nonfocal-mean-ici.json
+python3 experiments/s19a-focal-vs-nonfocal-mean-ici/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-focal-vs-nonfocal-mean-ici.json"
+python3 experiments/s19a-focal-vs-nonfocal-mean-ici/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-focal-vs-nonfocal-mean-ici.json"
 ```
