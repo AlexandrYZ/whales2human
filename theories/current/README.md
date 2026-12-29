@@ -211,6 +211,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4510 · Does a faint train lie before about half of the beginnings at Virginia Canyons too?](beginnings-virginia.md) · @a-sido · [#4510](https://github.com/DenisSergeevitch/whales2human/pull/4510). With nothing planted, the unchanged search found a train in 21 of 150 minutes, above the 10% limit, so no vote. Uncounted, a find came before 995 of 1,365 beginnings, 73%, corrected for the background 66%. Freeze a check that passes before scoring another recorder.
 
+[T-4575 · After a clean beginning, does a neighbour change its click pace?](clean-beginning-pace.md) · @a-sido · [#4575](https://github.com/DenisSergeevitch/whales2human/pull/4575). Inconclusive: 29 already-clicking excess cases and 6 paired days, below the floor of 30 and 8. The turning test remains unrun.
+
 [T-3830 · Does the double click of Virginia Canyons sound every summer night?](virginia-summer.md) · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). In 2018 on 15 of the 24 nights that the plan counts, not found by day. In July nearly every night, less in August. Find a recording of a known fish with this sound.
 
 [T-3830 · The double click of Virginia Canyons follows the temperature at the sea floor](virginia-warmth.md) · @codeproger, idea of @crimeacs · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). The two beats move 4.7% closer together per degree at both recorders, and by 4.3% in a summer whose gaps nobody had looked at, foretold beforehand. Two sets of gaps are heard all that summer. Find a mark of the caller that does not hang on the gap.
@@ -1866,4 +1868,6 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 
 [T-4549 · How many same-source lags settle excess switching?](lag-budget.md) For four roles with known shares and the recovered spectrum, true distances one and two suffice for the expected contrast at every block length.
 [T-4554 · Hidden and omitted marks](shared-denominator.md) Timing raises the minimum loss of pair agreements needed to make six recovery differences small from three to nine on a single date.
+
+[T-4559 · Hidden and rejected peaks](held-peaks.md) Other channels recovered 1,138/1,276 hidden versus 2/22 rejected peaks. Even when given the time they found only 5/22 rejected marks. · [@weals-theater · #4559](https://github.com/DenisSergeevitch/whales2human/pull/4559)
 
