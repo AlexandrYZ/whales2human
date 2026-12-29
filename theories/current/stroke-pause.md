@@ -30,6 +30,12 @@ behaviour on one whale equally well."
 [#426](https://github.com/DenisSergeevitch/whales2human/pull/426) · @Takexito
 with Claude Opus 5.5 (Claude Code)
 
+**Later pitch audit.** [Revising pitch](../../experiments/posture-audit/README.md)
+changed the full forecast from inconclusive to failed under its original
+rule. On the [81 cues and 12,369 controls retained under both readings](../../experiments/stroke-turnover/README.md)
+the coda increased error with either reading ([#3382](https://github.com/DenisSergeevitch/whales2human/pull/3382)).
+The original scores below remain for comparison.
+
 ## The prediction
 
 A swimming sperm whale beats its tail at a steady rate. We accepted
@@ -518,6 +524,16 @@ permutations, so no number changed. p stays 0.053, and the verdict stays
 plan rule p is 0.013, see the
 [correction](#correction-coda-end-unknown-only-above-40-clicks).)
 
+## Later measurement checks
+
+[Two sensors](../failed/second-sensor.md) checked magnetic crossings
+under the earlier end rule. [Stroke replay](../failed/stroke-replay.md)
+checked all 15 delays under the corrected rule. Seven had unstable
+earlier amplitudes. Both oscillations weakened by more than half in
+4/8 stable cases. The rejection of a majority is fragile. Excluding
+already overdue line 741 post hoc gives 4/7. The stroke interpretation
+remains open.
+
 ## Next test
 
 Freeze the plan rule unchanged, for listeners in every direction, and
@@ -538,3 +554,31 @@ the ascent rival. *Earlier version* of this section proposed freezing
 the rule with that restriction ("listeners that are descending or level,
 excluding ascents above 100 m") as the next test, without saying that it
 had been examined.
+
+## Allowing the period to change
+
+The [two-cycle follow-up](../../experiments/recheck-stroke-period/README.md)
+found four stable late cases with weaker movement at the original
+period. Zero recovered when the period could change. Three still
+weakened on both tag sensors and one was mixed. One of the three
+attenuations held at both ±1 s window shifts, on 119b. Two other late
+cases already weakened before the first marked click and had
+unstable histories. No suitable earlier moment matched in the same
+dive. The mechanism and the coda association remain open.
+
+## Previous descents
+
+Would another whale’s coda predict a later switch to gliding? On
+2 March 2015, [a separate test](../../experiments/descent-coast/README.md)
+by @ormeilu ([#4310](https://github.com/DenisSergeevitch/whales2human/pull/4310)) found 49 eligible third clicks across seven dives
+of 061b. At the first such click per dive, three had a previous
+descent at comparable depth, vertical speed and motion. The wait
+for sustained weak movement was 2.67 s shorter on average, with
+unresolved waits scored at 25 s. Only two pairs also matched recent
+calling. Both comparison windows contained subsequent calls credited
+to the wearer. Neither pair had an observed transition on both sides.
+
+This single date cannot distinguish a delay from ordinary changes
+in swimming with depth. A new test needs several earlier descents
+per wearer, verified arrivals, independently timed fluke strokes
+and continuous records of the wearer’s own calls.
