@@ -27,8 +27,12 @@ def reference(raw, manifest):
         day = date(year, month, day)
         if (area, day) not in dates or area == "CAR" and 2014 <= year <= 2016:
             continue
-        key = int(Fraction(key))
-        if area == "BAL" and (135 <= key <= 148 or 1032 <= key <= 1038 or key in (278, 279, 1029, 1030)):
+        first_digit = next(i for i, ch in enumerate(key) if ch in "0123456789")
+        suffix, prefix = int(key[first_digit:]), key[:first_digit]
+        if suffix <= 0 or prefix not in ("", "DSWP", "EJ", "WAT"):
+            raise ValueError("Invalid coda ID")
+        key = suffix, prefix
+        if area == "BAL" and not prefix and (135 <= suffix <= 148 or 1032 <= suffix <= 1038 or suffix in (278, 279, 1029, 1030)):
             continue
         signature = area, day, group.strip(), tuple(map(Fraction, (x, y, z)))
         if signature not in first or first[signature] > key:

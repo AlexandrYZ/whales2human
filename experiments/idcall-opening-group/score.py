@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import subprocess
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -52,16 +53,19 @@ def read(raw, blocks, expected):
             if (area, day.isoformat()) not in blocks or area == "CAR" and 2014 <= day.year <= 2016:
                 continue
             block = blocks[area, day.isoformat()]
-            key = F(row["codanum"])
+            match = re.fullmatch(r"(DSWP|EJ|WAT)?([0-9]+)", row["codanum"])
+            if match is None or int(match[2]) <= 0:
+                raise ValueError("Invalid selected coda ID")
+            key = int(match[2]), match[1] or ""
             gaps = tuple(F(row[f"ICI{i}"]) for i in range(1, 4))
             group = row["grpvar"].strip()
-            if not group or key <= 0 or key.denominator != 1 or (area, key) in seen or min(gaps) <= 0:
+            if not group or (area, key) in seen or min(gaps) <= 0:
                 raise ValueError("Invalid selected record")
             seen.add((area, key))
             if groups.setdefault((area, group), block) != block:
                 raise ValueError("Recurring group crosses components")
             counts[block] += 1
-            if area == "BAL" and key in BAL_REPEATS:
+            if area == "BAL" and not key[1] and key[0] in BAL_REPEATS:
                 repeats[area] += 1
                 continue
             vector = (area, day, group, gaps)
@@ -74,7 +78,7 @@ def read(raw, blocks, expected):
         span = sum(gaps)
         grid = all((gap * 1000).denominator == 1 for gap in gaps)
         sign = int(gaps[0] > gaps[1]) - int(gaps[0] < gaps[1])
-        records.append((area, day, int(key), group, span, gaps[-1] / span, grid, sign))
+        records.append((area, day, key, group, span, gaps[-1] / span, grid, sign))
     return sorted(records), repeats
 
 
