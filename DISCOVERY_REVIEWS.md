@@ -70,6 +70,8 @@
 
 2026-12-28 · @weals-theater · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397) · [T-4397](experiments/echo-mirror/README.md) · No discovery changed. The Gulf count reproduced. A paired test on reused encounters missed its forward advantage criterion. Caller and recipient remain unassigned.
 
+2026-12-29 · @weals-theater · [#4549](https://github.com/DenisSergeevitch/whales2human/pull/4549) · [T-4549](experiments/lag-budget/README.md) · No discovery changed. Exact probabilities at chosen lags can settle a shuffle comparison under the recording model. No true distances or recipients were verified.
+
 2026-12-28 · @weals-theater · [#4398](https://github.com/DenisSergeevitch/whales2human/pull/4398) · [T-4398](experiments/joint-order/README.md) · No discovery changed. The three-error stress test can erase excess changes on a reused list. The timing and labeling faults are hypothetical and cannot establish actual caller behavior.
 
 2026-12-28 · @weals-theater · [#4399](https://github.com/DenisSergeevitch/whales2human/pull/4399) · [T-4399](experiments/hidden-share/README.md) · No discovery changed. The [threshold](experiments/hidden-share/proof.md) and [sample cost](experiments/hidden-share/power.md) concern constructed observation models. No caller, listener or field prevalence was identified.
