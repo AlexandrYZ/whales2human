@@ -14,6 +14,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Exact group-level design for two content-specific playback contrasts | [T-4529 · causal-specificity](causal-specificity.md) · [#4529](https://github.com/DenisSergeevitch/whales2human/pull/4529). Design only: historical 4 groups, 66 bouts; aggregate post/pre cessation 10/31 vs 8/32. Four independent paired groups cannot attain one-sided .05. Hypothetical 80% directional probability requires 23 groups for conservative joint power ≥80%; no new causal claim. |
 | Does received acoustic density distinguish projected visual overlap? | [T-4530 · multimodal-overlap](multimodal-overlap.md) · [#4530](https://github.com/DenisSergeevitch/whales2human/pull/4530). Under-supported: 29 eligible windows in two camera groups; 16 + 1 matched pairs; equal-group rank fraction 0.28125, shuffle p=.68. Projection is not contact or source identity. |
 | Can prior same-unit catalogue presence predict newly catalogued types? | [T-4531 · cultural-catalogue](cultural-catalogue.md) · [#4531](https://github.com/DenisSergeevitch/whales2human/pull/4531). Under-supported: 1,504 eligible named rows, five focal-years, three years, two units, 11 targets. Clan prior 2.2814 to blended unit prior 2.2372 nats (+1.94%, CI crosses zero); other-unit decoy 2.2653. Catalogue presence is not acquisition or hearing. |
+| Did a whale that becomes audible already click faintly? | [Beginnings at Savannah Deep](beginnings-savannah.md) · The search missed its planted check by one train, so the share is not counted. |
 | Does a fresh opening shape predict the next gap during a reply? | [Opening shape during a reply](fresh-opening-shape.md) · Inconclusive, 49 of 50 distinguishable pairs. |
 | Do form frequencies explain opposite tempo–rhythm associations? | [Coda form coverage](coda-form-coverage.md) · [#3942](https://github.com/DenisSergeevitch/whales2human/pull/3942) |
 | Can earlier partner transitions predict who appears in the next two marks? | [Two-mark participation](two-mark-participation.md) · [#3955](https://github.com/DenisSergeevitch/whales2human/pull/3955) · Coverage insufficient for comparison. |
@@ -65,6 +66,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4193 · Within-date coda duration vs. interval CV across Mediterranean BAL and HEL (S782M)](s782m-ici-cv-vs-duration.md) · @kviz781 · [#4193](https://github.com/DenisSergeevitch/whales2human/pull/4193). Exploratory Mediterranean pattern across `year`, `BAL`, and `HEL` (`P1 = -0.3139`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test interval CV vs. duration within fixed coda types on independent deployments.
 
 [`< 3.74 ms` Social-coda dual-path IPI & `T-2994` bridge](social-coda-dual-ipi.md) · `@rskvazh` · [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172). Pre-registered blind 4-half test on `PIPAN_200` and `DCLDE 2018` (`4,920` screened, `120` full files, `0` errors) is `UNDERPOWERED` (`0/63` clean social tracks cleared `min(d1_q, d2_q) >= 2.0`, `0/11` Stratum C single calls verified), while secondary all-class diagnostics (concentrated in `ladd_d_03`) show `14/15` (`93.3%`) `q >= 1.5` echo agreement and `0` seabed-shifted tracks (`11/14` 2-half matches). Needs `>= 180–300 s` isolated foraging/mixed windows or single-click waveform IPI.
+
+[T-4573 · Does a two-channel lag identify the same click source?](pulse-lag-continuity.md) · @eugeneasib · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) · Synthetic test. Bound motion, clock drift and projected separation independently.
 
 [T-4256 · Five of six grown males click at the pace taken for females in five windows in a row](pace-of-males.md) · @lemonleks · [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256). Fast clicks alone do not tell females. Next: users of the published procedures who sort these tags blind, or tags on males at other places.
 
@@ -1825,3 +1828,5 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 
 
 [T-4487 · How far to move a vertical forecast](buzz-direction-bound.md) · A small adjustment helped on two reused pairs. Cue specificity remains open.
+
+[T-4910 · Caller counts after repair](caller-repairs.md) The lower bound stays positive after splitting rows with name counts fixed by date and type. Can plausible exchanges across types reverse gain on fixed calls? · @weals-theater · [#4910](https://github.com/DenisSergeevitch/whales2human/pull/4910)
