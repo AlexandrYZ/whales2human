@@ -1,6 +1,7 @@
 """Written in review, after the score. Tempo AND shape, all three numbers and their chance level, standard library only.
+Added after the second review: the chance level with one sign for each date, all 4,096 assignments.
 Usage: python3 -I both.py dswp-2014-2016-retagged-maor-2025.csv"""
-import csv, math, random, sys
+import csv, itertools, math, random, sys
 from collections import defaultdict
 KEEP = 'sw061b sw078a sw085a sw090b sw091b sw097a sw100b sw103a sw106a sw114b sw115b sw119a sw133b sw134a'.split()   # one tag a day
 rows, seen = defaultdict(list), set()
@@ -50,4 +51,8 @@ for m, D in DIST.items():
         w = {t: min(60, cnt[t]) for t in den if den[t] > 0}; tot = sum(w.values())
         c = [w[t] / den[t] * v / tot for t, v in num if t in w]; obs = sum(c)
         hit = sum(sum(v if rng.random() < .5 else -v for v in c) >= obs - 1e-12 for _ in range(20000))
-        print(f'{m:6s} {name:24s} {obs:+.4f}  p {(1 + hit) / 20001:.3f}')
+        d = defaultdict(float)
+        for t, v in num:
+            if t in w: d[t] += w[t] / den[t] * v / tot
+        date = sum(sum(a * b for a, b in zip(k, d.values())) >= obs - 1e-12 for k in itertools.product((1, -1), repeat=len(d))) / 2 ** len(d)
+        print(f'{m:6s} {name:24s} {obs:+.4f}  p {(1 + hit) / 20001:.3f}  one sign for each date {date:.4f}')

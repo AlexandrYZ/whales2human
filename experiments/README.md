@@ -65461,4 +65461,4 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 ## Do two callers grow more alike?
 
-[T-4414](../theories/failed/partner-closing.md) · [plan](partner-closing/plan.md) · [pairs](partner-closing/pairs.csv). `python3 -I experiments/partner-closing/both.py TABLE` with the table of S19A. Expect 633 pairs, 60 exchanges, tempo +.0156, +.0135, +.0078 and shape +.0180, +.0241, +.0136.
+[T-4414](../theories/failed/partner-closing.md) · [plan](partner-closing/plan.md) · [pairs](partner-closing/pairs.csv). `python3 -I experiments/partner-closing/both.py TABLE` with the table of S19A. Expect 633 pairs, 60 exchanges, tempo +.0156, +.0135, +.0078 and shape +.0180, +.0241, +.0136. With one sign for each date the first shape number has p .0532. [again.py](partner-closing/again.py) gives other rules and the made-up studies.

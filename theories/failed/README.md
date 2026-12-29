@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-4414 · Two callers grow more alike](partner-closing.md) | Tempo and shape both missed the comparison with the partner moved in time. | Shape on unused days, with that comparison as the one score. |
+| [T-4414 · Two callers grow more alike](partner-closing.md) | Tempo and shape both missed the comparison with the partner moved in time. Too weak to rule the effect out. | Shape on unused days, with that comparison as the one score, callers followed inside one conversation. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3937 · Net rise after a call](net-rise.md) | Net rise retained both gains on reused data. | Verify sources and arrivals on fresh paired dives. |
 | [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
