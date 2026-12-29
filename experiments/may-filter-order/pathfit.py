@@ -165,7 +165,7 @@ def metrics(s, base, common, prefix, rails=False):
     scores = s[identity, orders].mean(1)
     cycle = [s[identity, np.roll(identity, j)].mean() for j in range(1, n)]
     diag = s.diagonal().mean()
-    strict = s.diagonal() > np.where(np.eye(n, dtype=bool), -1, s).max(1) + TOL
+    strict = s.diagonal() > np.where(np.eye(n, dtype=bool), -np.inf, s).max(1) + TOL
     rank = int((scores >= diag - TOL).sum())
     return {
         "training": round(float(prefix), 7),

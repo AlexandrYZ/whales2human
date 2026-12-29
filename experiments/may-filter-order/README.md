@@ -99,10 +99,23 @@ are artificial stress tests on this one train.
 per band](spectrum-plan.md) learned from positions 2–4 to predict
 late log power across 2–20 kHz. Smaller RMS dB error is better.
 On a15 the corrected error is 4.76 dB vs 3.97 for the common
-late spectrum, on b19 5.94 vs 4.63. Zero of three individual
-donors win on either tag. The bandwidth sensitivity fails too.
-The spectrum rule itself recovers just 4/24 planted sequences
-jointly. Cross-recorder comparisons do not give a positive real-data
+late spectrum, on b19 5.94 vs 4.63. The correct donor wins on 1/3 and
+2/3 targets, respectively. Neither recording passes the full test.
+The bandwidth sensitivity fails too. The spectrum rule passes the
+planted-control criterion. Stable copies pass jointly in 14/24
+backgrounds (a15 23/24, b19 14/24). Rotations and repetitions
+each pass jointly in 0/24.
+
+**Correction, 29 December 2026.** [The initial calculation](https://github.com/wargoblin/whales2human/blob/b678e591578e33064db5ce55d9ffae8b702d3d9e/experiments/may-filter-order/spectra.tsv)
+counted 0/3 on each tag and 4/24 jointly for stable copies. As
+flagged in review, replacing a donor's own entry by −1 when taking
+the best alternative imposed a hidden 1 dB cutoff on negative RMS
+scores. We now exclude that cell with negative infinity. Replaying all
+four inputs changes the spectral win counts and synthetic gates.
+The individual scores, rankings, primary waveform results and
+failure on the real sequence are unchanged.
+
+Cross-recorder comparisons do not give a positive real-data
 control. For early a15 to early b19 the waveform score reaches .894,
 yet the common template scores .955. For late to late the supplied
 order ranks last in both directions. [Scores](spectra.tsv),

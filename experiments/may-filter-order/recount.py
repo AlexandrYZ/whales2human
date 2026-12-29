@@ -70,8 +70,46 @@ def controls():
         print(summary["mode"], total, "of", len(by))
 
 
+def spectral_checks():
+    grid = table("spectral-grid")
+    assert len(grid) == 18 * 9
+    for result in table("spectra"):
+        key = ("source", "target", "method")
+        candidates = [r for r in grid if all(r[k] == result[k] for k in key)]
+        assert len(candidates) == 9
+        wins = 0
+        for click in ("5", "6", "7"):
+            row = {
+                r["donor"]: float(r["score"]) for r in candidates if r["click"] == click
+            }
+            assert len(row) == 3
+            own = row.pop(click)
+            wins += own > max(row.values()) + 1e-10
+        assert wins == int(result["wins"]), result
+    for mode, expected in (("stable", 14), ("cycle", 0), ("repeat", 0)):
+        by_shift = {}
+        for r in table("spectral-controls"):
+            if r["mode"] != mode:
+                continue
+            passed = (
+                int(r["wins"]) == 3
+                and int(r["rank"]) == 1
+                and not int(r["rail"])
+                and float(r["own"]) > float(r["common"]) + 1e-10
+            )
+            assert int(passed) == int(r["gate"])
+            by_shift.setdefault(r["shift"], {})[r["device"]] = passed
+        assert len(by_shift) == 24 and all(
+            set(pair) == {"a15", "b19"} for pair in by_shift.values()
+        )
+        joint = sum(all(pair.values()) for pair in by_shift.values())
+        assert joint == expected
+        print("spectrum", mode, joint, "of", len(by_shift))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled")
     permutations_by_device()
     controls()
+    spectral_checks()

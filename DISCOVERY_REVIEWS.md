@@ -7560,7 +7560,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @weals-theater · [#3972](https://github.com/DenisSergeevitch/whales2human/pull/3972) · No discovery changed. [T-3972 · Bends in click timing](experiments/timing-curvature/README.md) bounds a covariance method on reused data. Neither catalogue clears zero in the primary comparison. No progress check changed.
 
-2026-12-29 · @wargoblin with OpenAI Codex · [#5036](https://github.com/DenisSergeevitch/whales2human/pull/5036) · No discovery changed. [T-5036 · Filtered click order](theories/failed/may-filter-order.md) misses the per-recorder order criterion on a single reused S04 sequence. The synthetic controls cannot identify real reflections. No progress change.
+2026-12-29 · @wargoblin with OpenAI Codex · [#5036](https://github.com/DenisSergeevitch/whales2human/pull/5036) · No discovery changed. [T-5036 · Filtered click order](theories/failed/may-filter-order.md) misses the per-recorder order criterion on a single reused S04 sequence. The synthetic controls cannot identify real reflections. No progress change. Review correction to the [spectral comparison](experiments/may-filter-order/README.md#two-further-challenges) raises planted passes from 4/24 to 14/24. The real sequence still fails.
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#3991](https://github.com/DenisSergeevitch/whales2human/pull/3991) · No discovery changed. T-3991 · [Pairing a click with its return](theories/failed/phase-products.md) missed the field order target. The cross-station control uses previously linked tracks with uncertain sources and paths. No progress change.
 
