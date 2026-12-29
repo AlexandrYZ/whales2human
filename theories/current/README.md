@@ -90,6 +90,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4435 · A sperm whale that is silent for half an hour has nearly always come up in that time](after-last-click.md) · @lemonleks · [#4435](https://github.com/DenisSergeevitch/whales2human/pull/4435). A whale that is there has not clicked for half an hour at one moment in seven in the Gulf of Mexico. Off Dominica and Norway it nearly always came up in that time. Next: a heat camera beside towed hydrophones.
 
+[T-4435 · Can a quiet click record forecast the next surfacing?](../../experiments/s148m-quiet-before-surface/README.md) · [#4658](https://github.com/DenisSergeevitch/whales2human/pull/4658). Exploratory S148M follow-up. Four of 16 date blocks met the two-arm coverage floor, and the held-block cue forecast was inconclusive. Next: independent tag dates with documented exposure and click coverage.
+
 [T-4436 · Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](softer-when-faster.md) · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436). 1.5 dB for half the time between clicks, by a plan, at 18 recorders. Next: recorders some kilometres apart that hear the same whale.
 
 [Paired path-length audit of T-4436](../../experiments/paired-echo-spreading/README.md) · @SeiOkami with Codex · [#4655](https://github.com/DenisSergeevitch/whales2human/pull/4655). The common slope was +0.99 dB before and +1.05 dB after geometric correction on 601 reused tracks. A +1° shift in arrival angles and removal of Blake Escarpment were inconclusive. Compare the same emissions at well-spaced receivers with independent range.
