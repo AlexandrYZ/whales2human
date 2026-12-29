@@ -60117,6 +60117,7 @@ python3 -I experiments/archive_screen_2/narwhal_check.py "$D/S-NARWHAL-CALLS"
 python3 -I experiments/archive_screen_2/narwhal_pairs.py "$D/S-NARWHAL-CLICKS"  # fetches Zenodo 7991775 if missing, MD5 checked
 python3 -I experiments/archive_screen_2/narwhal_xcheck.py "$D/S-NARWHAL-CLICKS" "$D/S-NARWHAL-CALLS"  # post hoc after review
 python3 -I experiments/archive_screen_2/review2_checks.py "$D/S-NARWHAL-CALLS" "$D/S-NARWHAL-CLICKS" "$D/screen2"  # post hoc after the second review, no network
+python3 -I experiments/archive_screen_2/check_downloaders.py  # offline: neither downloader replaces a file it did not verify
 python3 -I experiments/archive_screen_2/ncei_list.py https://www.ncei.noaa.gov/data/oceans/archive/arc0086/0142174/ "$D/screen2/ncei_0142174_files.tsv"
 python3 -I experiments/archive_screen_2/beluga_heads.py "$D/screen2/beluga"
 curl -s -o "$D/screen2/beluga/0142174.1.1.xml" https://www.ncei.noaa.gov/data/oceans/archive/arc0086/0142174/0142174.1.1.xml

@@ -2,9 +2,10 @@
 
 Usage: python3 -I experiments/archive_screen_2/fetch_narwhal.py DIR
 
-Downloads to a temporary name, checks figshare's MD5, then renames, so a
-partial file never carries the final name. Reuses a file already present if
-its MD5 matches. Prints SHA-256 for experiments/inputs.sha256.
+Downloads to a temporary name, checks figshare's MD5, then gives it the final
+name, so a partial file never carries it. Reuses a file already present if its
+MD5 matches. Any other file of the same name is left unchanged and stops the
+script. Prints SHA-256 for experiments/inputs.sha256.
 """
 import hashlib
 import os
@@ -25,12 +26,38 @@ def digest(path, algo):
     return h.hexdigest()
 
 
+def place(tmp, dest, want, digest):
+    """Give tmp its final name without ever replacing a file already there."""
+    try:
+        os.link(tmp, dest)  # fails if dest exists, unlike os.replace
+    except FileExistsError:
+        if digest(dest) != want:
+            sys.exit(f"{dest} appeared during the download with other contents. It was left "
+                     "unchanged; use an empty folder.")
+    finally:
+        os.remove(tmp)
+
+
+def have(dest, want, digest):
+    """True for a verified file, False for none; stop on any other file."""
+    if not os.path.lexists(dest):
+        return False
+    if os.path.isfile(dest) and digest(dest) == want:
+        return True
+    sys.exit(f"{dest} exists but is not the expected file (MD5 differs). It was left "
+             "unchanged; use an empty folder.")
+
+
+def md5sum(path):
+    return digest(path, "md5")
+
+
 def main():
     d = sys.argv[1]
     os.makedirs(d, exist_ok=True)
     for name, fid, md5 in FILES:
         dest = os.path.join(d, name)
-        if not (os.path.exists(dest) and digest(dest, "md5") == md5):
+        if not have(dest, md5, md5sum):
             tmp = dest + f".part-{os.getpid()}"
             req = urllib.request.Request(f"https://ndownloader.figshare.com/files/{fid}", headers=UA)
             with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
@@ -43,7 +70,7 @@ def main():
             if got != md5:
                 os.remove(tmp)
                 sys.exit(f"MD5 mismatch for {name}: {got} != {md5}")
-            os.replace(tmp, dest)
+            place(tmp, dest, md5, md5sum)
         print(digest(dest, "sha256"), " ", name, " md5 OK")
 
 

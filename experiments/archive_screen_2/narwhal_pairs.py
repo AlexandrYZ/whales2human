@@ -4,7 +4,8 @@ Usage: python3 -I experiments/archive_screen_2/narwhal_pairs.py DIR
 
 Fetches README.md and originaldata.txt of Zenodo record 7991775 (CC0; the
 open mirror of Dryad doi:10.5061/dryad.zcrjdfnj2) into DIR if missing, via a
-temporary name and Zenodo's MD5, then prints the columns, each whale's time
+temporary name and Zenodo's MD5. A verified file is reused. Any other file of the
+same name is left unchanged and stops the script. Then prints the columns, each whale's time
 span and row count as read, and the overlap of every pair of whales.
 Times are parsed as the file gives them (format guessed from the README and
 the authors' 01_data_processing.Rmd, which uses m/d/y H:M:S and, for Freya,
@@ -32,10 +33,32 @@ def md5(path):
     return h.hexdigest()
 
 
+def place(tmp, dest, want, digest):
+    """Give tmp its final name without ever replacing a file already there."""
+    try:
+        os.link(tmp, dest)  # fails if dest exists, unlike os.replace
+    except FileExistsError:
+        if digest(dest) != want:
+            sys.exit(f"{dest} appeared during the download with other contents. It was left "
+                     "unchanged; use an empty folder.")
+    finally:
+        os.remove(tmp)
+
+
+def have(dest, want, digest):
+    """True for a verified file, False for none; stop on any other file."""
+    if not os.path.lexists(dest):
+        return False
+    if os.path.isfile(dest) and digest(dest) == want:
+        return True
+    sys.exit(f"{dest} exists but is not the expected file (MD5 differs). It was left "
+             "unchanged; use an empty folder.")
+
+
 def fetch(d):
     for name, ref in FILES.items():
         dest = os.path.join(d, name)
-        if os.path.exists(dest) and md5(dest) == ref:
+        if have(dest, ref, md5):
             continue
         tmp = dest + f".part-{os.getpid()}"
         with urllib.request.urlopen(urllib.request.Request(REC + name + "?download=1", headers=UA), timeout=600) as r, \
@@ -48,7 +71,7 @@ def fetch(d):
         if md5(tmp) != ref:
             os.remove(tmp)
             sys.exit(f"MD5 mismatch {name}")
-        os.replace(tmp, dest)
+        place(tmp, dest, ref, md5)
     for name in FILES:
         p = os.path.join(d, name)
         h = hashlib.sha256(open(p, "rb").read()).hexdigest()
