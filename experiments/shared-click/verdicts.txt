@@ -132,8 +132,8 @@ T-631 calling_listener.py
   apart   4 of 20 differ: {'retired': 4, 'inconclusive': 16} -0.02712 to +0.3188 
   one     2 of 20 differ: {'inconclusive': 18, 'retired': 2} -0.03044 to +0.3172 
   nudge   0 of 20 differ: {'inconclusive': 20} +0.05028 to +0.2236 
-  clicks  8 of 20 differ: {'check the rest': 2, 'inconclusive': 12, 'retired': 6} -1.276 to +1.439 
-  rows    17 of 20 differ: {'retired': 15, 'check the rest': 2, 'inconclusive': 3} -3.13 to +1.312 
+  clicks  6 of 20 differ: {'inconclusive': 14, 'retired': 6} -1.276 to +1.439 
+  rows    15 of 20 differ: {'retired': 15, 'inconclusive': 5} -3.13 to +1.312 
 
 T-3277 tag-position-voice/score.py
   whole   undecided +20

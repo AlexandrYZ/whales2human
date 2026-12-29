@@ -104,7 +104,9 @@ def t310(r):                                                       # reciprocity
 def t631(r):                                                       # calling-listener-plan.md:77-85. The number is the relative gain in percent
     n, dates = map(int, re.search(r"main cued n dates (\d+) (\d+)", r["out"]).groups())
     gain = 100 * number(r["out"], r"(?m)^gain [-+\d.e]+ relative ([-+\d.e]+)")
-    return "inconclusive" if n < 40 or dates < 6 else "retired" if gain <= 0 else "check the rest" if gain >= 1 else "inconclusive", gain
+    least, hits, of = map(float, re.search(r"omission ([-+\d.e]+) \S+ tail (\d+) (\d+)", r["out"]).groups())
+    rest = gain >= 1 and least > 0 and hits / of <= .05             # more conditions follow
+    return "inconclusive" if n < 40 or dates < 6 else "retired" if gain <= 0 else "check the rest" if rest else "inconclusive", gain
 
 
 def t3277(r):                                                      # tag-position-voice/plan.md. Printed. The number is that of the cases, 30 are needed
