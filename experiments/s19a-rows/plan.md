@@ -64,3 +64,17 @@ None of this is on the [list of known faults](../../tools/known-faults.md), and 
 - `mend.py --by-time --s01`: the same, and it also stands behind the row it is cut from. This shows whether the order of the rows matters.
 
 Of the 295 such programs that have run so far 170 are concerned. Four have been tried to see that it works. Of their outputs we know how many lines changed, nothing else.
+
+**29 December 2026, 03:29 UTC: which repeats are seen and which are inferred.** The maintainer matched all 76 rows to S82R, found the 24 cuts again and [asked for two distinctions](https://github.com/DenisSergeevitch/whales2human/pull/4592#pullrequestreview-6539533278). [describe.txt](describe.txt) now makes them. The tables stay as they are.
+
+- **Seen or inferred.** In 50 of the 53 rows the second entry stands as a gap below 1 ms, 88 gaps in all. On lines 396, 1637 and 1802 only `nClicks` shows it. It is higher than the listed gaps allow, by 14, 1 and 1. Line 396 lists 54 clicks, but a row has only 40 gap fields, so these 14 are the difference to its 17 + 18 + 5 clicks. The column `twice` of [rows.csv](rows.csv) adds up both kinds: 104 = 88 seen + 16 inferred.
+- **The count is not always too high.** In 51 of the 53 rows `nClicks` is higher than the number of clicks. On lines 156 and 3641 it is right, 7 and 5 as in S01. There only the gaps need the repair, and a lower count would take away real clicks. `mend.py` keeps both counts.
+
+**At the same time: what this plan says wrongly about the programs.** We found these errors ourselves while reading. The rules stay, and more programs run.
+
+- **422 of the 2,659 programs have no command in a page:** 211 of the 1,839 and 211 of the 820. The runner lists such programs but never starts them. We try them with the usual arguments.
+- **238 of the 332 programs that should have run on the way had not run,** and the outputs of the others had not been compared. Seven of the 332 load the click list of S429C and are left out. The other 325 got a run of their own. Two of the 451 are left out as well: they read tables that stay closed until [#4223](https://github.com/DenisSergeevitch/whales2human/pull/4223) is counted.
+- **Commands inside a shell loop had not run as meant.** The runner takes them once, with the loop variable left as it stands. That concerns 48 loops with 40 programs. We ran their 58 commands on S19A by hand.
+- **A program that stops at a check of its own has not been tested.** 321 programs end on the published table and stop on a mended one, most of them because they expect a count of the published table. They run again without these checks. The page will name the programs, and which checks ask for a published total and which for a sound input.
+- **The list of programs had a gap.** A program can know the table by its checksum, through a list of files or by a column that only this table has. We noticed it because the program of [T-151](../../theories/failed/duration-before-entry.md) was missing while a follow-up of it was there. So we followed every route, also through other programs. 3,168 more programs could reach the table, 2,219 of them with a command in a page. 320 of these load the click list of S429C, another large file or sound. 120 name tables that stay closed until #4223 is counted, and nine are shared tools. **The other 1,770 run too,** 60 s at most. The runner notes which of them open the table, and these are read by the same rules.
+- The note before these two is dated 23:20 UTC. It was committed at 23:17 UTC.

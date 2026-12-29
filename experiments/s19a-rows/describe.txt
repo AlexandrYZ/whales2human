@@ -1,7 +1,10 @@
 3933 rows. 53 hold a click twice, 24 hold two or three codas, 76 have one of the two faults.
 
-A click twice. 88 gaps are shorter than 1 ms, 86 of them shorter than 0.01 ms. The next longer gap in the table is 2.83 ms.
-In 48 of the 53 rows at least one of these gaps is above zero. In the other 5 (lines 156, 396, 1637, 1802, 3641) they are exactly zero.
+A click twice. 88 gaps are shorter than 1 ms, in 50 rows. 86 of these gaps are shorter than 0.01 ms. The next longer gap in the table is 2.83 ms.
+In 48 of the 50 rows at least one of the gaps is above zero. In the other 2 (lines 156, 3641) they are exactly zero.
+In 3 more rows no such gap is listed, but nClicks is higher than the listed gaps allow: line 396 by 14, line 1637 by 1, line 1802 by 1. Line 396 lists 54 clicks, and a row has 40 gap fields.
+So the column twice of rows.csv adds up to 104: 88 clicks seen as a short gap and 16 inferred from the count.
+In 51 of the 53 rows nClicks is higher than the clicks of the coda or its parts. On the other 2 (lines 156, 3641) it is right, as in S01. There only the gaps need the repair.
 In 11 of the rows nClicks stops before the last gap, so a program that reads nClicks - 1 gaps loses the end of the coda.
 
 Clicks as listed -> clicks of the coda or its parts, number of rows

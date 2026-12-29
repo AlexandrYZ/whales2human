@@ -15,10 +15,16 @@ def main(s19a):
     two, cut = [int(r["line"]) for r in R if int(r["twice"])], {int(r["line"]): [int(n) for n in r["clicks"].split()] for r in R if " " in r["clicks"]}
     new = mend(rows, cut); at = lambda l: rows[l - 2]
     print(f"{len(rows)} rows. {len(two)} hold a click twice, {len(cut)} hold two or three codas, {len(set(two) | set(cut))} have one of the two faults.")
-    small = [g for r in rows for g in listed(r) if g < ONE]
-    print(f"\nA click twice. {len(small)} gaps are shorter than 1 ms, {sum(g < 1e-5 for g in small)} of them shorter than 0.01 ms. The next longer gap in the table is {1000 * min(g for r in rows for g in listed(r) if g >= ONE):.2f} ms.")
-    zero = [l for l in two if not any(0 < float(at(l)[f"ICI{i}"] or 0) < ONE for i in range(1, 41))]
-    print(f"In {len(two) - len(zero)} of the {len(two)} rows at least one of these gaps is above zero. In the other {len(zero)} (lines {', '.join(map(str, zero))}) they are exactly zero.")
+    small = [g for r in rows for g in listed(r) if g < ONE]; short = {l: sum(g < ONE for g in listed(at(l))) for l in two}; seen = [l for l in two if short[l]]
+    twice, clicks = ({int(r["line"]): f(r) for r in R} for f in (lambda r: int(r["twice"]), lambda r: sum(map(int, r["clicks"].split()))))
+    name = lambda lines: ", ".join(map(str, lines)); count = lambda l: int(at(l)["nClicks"])
+    print(f"\nA click twice. {len(small)} gaps are shorter than 1 ms, in {len(seen)} rows. {sum(g < 1e-5 for g in small)} of these gaps are shorter than 0.01 ms. The next longer gap in the table is {1000 * min(g for r in rows for g in listed(r) if g >= ONE):.2f} ms.")
+    zero = [l for l in seen if not any(0 < g < ONE for g in listed(at(l)))]
+    print(f"In {len(seen) - len(zero)} of the {len(seen)} rows at least one of the gaps is above zero. In the other {len(zero)} (lines {name(zero)}) they are exactly zero.")
+    print(f"In {len(two) - len(seen)} more rows no such gap is listed, but nClicks is higher than the listed gaps allow:", ", ".join(f"line {l} by {twice[l]}" for l in two if not short[l]) + ". Line 396 lists", count(396), "clicks, and a row has 40 gap fields.")
+    print(f"So the column twice of rows.csv adds up to {sum(twice.values())}: {sum(short.values())} clicks seen as a short gap and {sum(twice.values()) - sum(short.values())} inferred from the count.")
+    right = [l for l in two if count(l) == clicks[l]]
+    print(f"In {sum(count(l) > clicks[l] for l in two)} of the {len(two)} rows nClicks is higher than the clicks of the coda or its parts. On the other {len(right)} (lines {name(right)}) it is right, as in S01. There only the gaps need the repair.")
     print(f"In {sum(any(float(at(l)[f'ICI{i}'] or 0) for i in range(int(at(l)['nClicks']), 41)) for l in two if int(at(l)['nClicks']) < 41)} of the rows nClicks stops before the last gap, so a program that reads nClicks - 1 gaps loses the end of the coda.")
     print("\nClicks as listed -> clicks of the coda or its parts, number of rows")
     size = lambda n: str(n) if n < 6 else "6+"
