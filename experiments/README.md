@@ -3437,6 +3437,8 @@ Expect 7,990 releases, 7,802 available widths, 164 with too few marks and 24 wit
 
 [T-2582 · Matched long and short rapid runs](recheck-buzz-short-run-search/README.md) · [Frozen plan](recheck-buzz-short-run-search/plan.md). Replay on pinned S429C. Expect one complete pair on each original date and 12,453 admissions checked across three clock settings.
 
+[T-2582 · Influence of the largest matched transfer contrasts](paired-buzz-search-transfer-tail/README.md) ([#4630](https://github.com/DenisSergeevitch/whales2human/pull/4630)). Replay on the pinned derived ledger. Expect three omissions on each positive transfer date to bring its earlier-control contrast below 1 ms.
+
 Use the authors' **clall.txt** link under Related Files in the
 [Marques supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd).
 Keep the file outside the clone. The scorer checks [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
@@ -66369,6 +66371,9 @@ The download takes a minute or two, `power.py` about three minutes with six proc
 
 [T-3409 · Replay three channels in Mauritius scene 6](late-field/README.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Check the delay window and its failure later on the same recorder.
 [T-3401 · Check the visible turn forecast](turn-window/README.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Refit both held-out groups from 35 public anchors.
+
+[T-3401 · Unresolved projected-turn ratings](visual-turn-outcome-bounds/README.md) · [#4631](https://github.com/DenisSergeevitch/whales2human/pull/4631). Run `python -I experiments/visual-turn-outcome-bounds/check.py`. On seven reused Mauritius anchors, the 25 ms sound model loses to visual history across all eight outcome completions.
+
 ## T-3145 A neighbour's click arrives
 
 [Past-click calibration audit](heard-prefix/README.md) · [Plan](heard-prefix/plan.md) · [Paired results](heard-prefix/summary.txt). Run `python3 -I experiments/heard-prefix/summary.py` with the Python 3.11+ standard library, or follow the [full replay](heard-prefix/README.md#replay-and-checks). At a known 2.2 ms amplitude expect 0 of 64 limits too low with the completed cycle and 64 of 64 with the past-click rule.
