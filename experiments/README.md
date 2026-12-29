@@ -440,6 +440,10 @@ Expect 4/9 and 9/12 graded, pair error 32.29867° and 69.07846°, site error 32.
 
 [Page](../theories/current/after-last-click.md). In `after-last-click`: `python3 rules.py score` prints how often a whale that is there has not clicked for so many minutes, from [rules.csv](after-last-click/rules.csv) with numpy and pandas ([output](after-last-click/rules.txt)). `python3 ships.py score` counts the sightings from seismic ships in [ships.csv](after-last-click/ships.csv) ([output](after-last-click/ships.txt)). `python3 cues.py count` sets clicks beside visits to the surface ([output](after-last-click/cues.txt)) and needs the tables named in the [plan](after-last-click/plan-rules.md). `silence.py` is the first count, whose guess of the depth failed off Norway.
 
+## T-4436 Softer when faster
+
+[Page](../theories/current/softer-when-faster.md). In `softer-when-faster`: `python3 softer.py score` counts the planned test from [blocks.csv.gz](softer-when-faster/blocks.csv.gz) with numpy and pandas ([output](softer-when-faster/score.txt)), `python3 echoes.py slope` and `python3 after.py height` the looks afterwards. `blocks` and `pairs` make the two tables from the released clicks and the kept output of `whale-minutes/listen.py`.
+
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
 [Replay from two tables](repeat-contrast/README.md) · [Plan](repeat-contrast/plan.md) · [Open question](../theories/current/repeat-contrast.md).
