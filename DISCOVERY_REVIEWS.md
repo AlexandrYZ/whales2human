@@ -83,6 +83,8 @@
 
 2026-12-27 · @SeiOkami with Codex · [#3963](https://github.com/DenisSergeevitch/whales2human/pull/3963) · No discovery changed. [Timing-adjusted first marks](theories/current/first-mark-timing-adjustment.md) show higher mean loss with the same-date correction, while the interval still allows the registered useful gain.
 
+2026-12-28 · @weals-theater · [#4444](https://github.com/DenisSergeevitch/whales2human/pull/4444) · [T-4444](experiments/gap-triad/README.md) · No discovery changed. Algebraic identification with three conditionally independent searches gives no evidence that recordings satisfy the conditions or that calls elicit a response.
+
 2026-12-28 · @weals-theater · [#4421](https://github.com/DenisSergeevitch/whales2human/pull/4421) · [T-4421](experiments/random-reviews/README.md) · No discovery changed. The [moment threshold](experiments/random-reviews/proof.md), [calibration check](experiments/random-reviews/calibration.md) and [decision bounds](experiments/random-reviews/decision.md) require hypothetical votes. No actual gap, listener or response resolved.
 
 2026-12-27 · @loglapa · [#3829](https://github.com/DenisSergeevitch/whales2human/pull/3829) · No discovery changed. T-3829 · [Later source disputes](theories/failed/prefix-veto.md) changed a training sample.
