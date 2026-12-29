@@ -5,7 +5,7 @@ P stands for a statement of [`discoveries/published.md`](../../discoveries/publi
 | # | Where | Paper | Verdict | One reason |
 | --- | --- | --- | --- | --- |
 | P1 | Short answer: no coda has a published meaning | Sharma 2024, Beguš 2025 | stands | Both say so (Nat Commun "no characterisation of call semantics"; Open Mind p. 1868) |
-| P2 | Short answer: several studies support who is calling (clan, unit, probably the individual, size) | Gero 2016a and others | detail | "Probably" is fair. The individual cue holds for `5R` codas only, see C2 and C3 |
+| P2 | Short answer: several studies support who is calling (clan, unit, probably the individual, size) | Gero 2016a and others | detail | "Probably" is fair. Off Dominica the individual cue was found in `5R1` and `5Reg` codas, not in `1+1+3`, see C2 and C3 |
 | P3 | Short answer: single studies add sonar, mature females, build and exchange | Møhl, Marcoux, Sharma | stands | As in the rows |
 | P4 | Short answer: a listener's response shown by experiment for killer whale sounds, sonar and airguns | Curé, Isojunno, Miller 2009 | detail | True. The sonar is 1–2 kHz only and the killer whale result is one set of five playbacks, see C1 |
 | P5 | Short answer: only systematic coda playback, no consistent reaction, low power | Rendell 2005 | stands | Thesis pp. 80, 91 |
@@ -19,7 +19,7 @@ P stands for a statement of [`discoveries/published.md`](../../discoveries/publi
 | P13 | Clan row | Hersh 2022 | detail | Numbers right. The Mantel tests are one-tailed (pp. 5, 7) and run on 22,829 codas of 191 days with 25 or more. T-1334 reran them, so nobody is misled |
 | P14 | Clan row | Leitão 2025 | stands | p = 0.03, r² = 0.11 for non-identity, 0.56 for identity (p. 9, Fig. 4). "42 points" is the repository's own count |
 | P15 | Identity row: 73 to 83% | Gero 2016a | **change** | C2. The shuffle gives 38 to 73%, and `1+1+3` does not tell individuals apart |
-| P16 | Identity row | Oliveira 2016 | detail | Tests used four whales (`5Reg`) and two (`3Reg`), with no shuffled chance level; one whale was recognised in 10% of its codas (p. 2866, Table III). Read says "abstract", the full text is open |
+| P16 | Identity row | Oliveira 2016 | detail | Tests used four whales (`5Reg`) and two (`3Reg`), with no shuffled chance level; for one whale only 10% of its `5Reg` codas were given to it with a probability above 0.5 (p. 2866, Table III). Read says "abstract", the full text is open |
 | P17 | Identity row: "point the same way" | Schulz 2011, Antunes 2011 | **change** | C3. They do not: one finds most repertoires indistinguishable, the other no reliable individual cue in `1+3` and `1+1+3`. Both are unit F of Gero 2016a |
 | P18 | Sonar row | Møhl 2003 | stands | Abstract and p. 1143. Read says "abstract", most of the text is open |
 | P19 | Mature females row | Marcoux 2006 | stands | 95% of 10,653, 9 to 11 m (abstract p. 609). "111 days" is not in the abstract and no open full text was found, so it is unchecked |
@@ -46,7 +46,7 @@ P stands for a statement of [`discoveries/published.md`](../../discoveries/publi
 | P40 | Nobody has shown: a listener uses the identity cues | Gero 2016a | stands | p. 10: "we lack two crucial pieces of knowledge", receivers and use |
 | P41 | Nobody has shown: a coda causes a response | Rendell 2005 and older reports | stands | Thesis pp. 80, 91–92 |
 | P42 | Test 1: the `1+1+3` chorus | Sharma 2024 preprint | stands | 67.35 and 19.61, pre-dive window 15 min (p. 9) |
-| P43 | Test 2: identity as the null | Gero 2016a and others | detail | Follows C2 and C3: the null knows the individual from `5R` codas only, and at the shuffled level |
+| P43 | Test 2: identity as the null | Gero 2016a and others | detail | Follows C2 and C3: for `5R1` the comparison is the shuffled rate of the same unit |
 | P44 | Test 3: silence | Rendell 2005 | stands | "Did not consistently cease vocalising" (thesis p. 91) |
 | P45 | Section "The coda playbacks" | Rendell thesis | stands | Pages 85 to 91 and t = −0.469 agree. The counts 31, 10 and 8 of 32 were not recounted: the table could not be read in our scan of the thesis |
 | P46 | Section "The odds ratio" | Sharma 2024 preprint | stands | The three sentences stand in that order on p. 9; "Granger causality" and "do not substitute for playback" on p. 10 |
