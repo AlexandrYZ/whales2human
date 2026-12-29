@@ -68425,3 +68425,14 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4724 · Vertical speed (vspeed_mean) vs. body acceleration (odba_rms) in focal pre-sonar S299R BUZZ bouts (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s299r-focal-buzz-vspeed-vs-odba.md) · [Frozen plan](s299r-focal-buzz-vspeed-vs-odba/plan.md) · [Score](s299r-focal-buzz-vspeed-vs-odba/score.py) · [Independent check](s299r-focal-buzz-vspeed-vs-odba/check.py) · [PR #4724](https://github.com/DenisSergeevitch/whales2human/pull/4724)
+
+```bash
+python3 experiments/s299r-focal-buzz-vspeed-vs-odba/score.py --self-test
+python3 experiments/s299r-focal-buzz-vspeed-vs-odba/score.py --data-dir "$DATA_DIR" --json-out /tmp/s299r-focal-buzz-vspeed-vs-odba.json
+python3 experiments/s299r-focal-buzz-vspeed-vs-odba/check.py --data-dir "$DATA_DIR" --json-in /tmp/s299r-focal-buzz-vspeed-vs-odba.json
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0516` (`p=0.5244`, `12` dates, `893` rows), `CHECK_PASS max_diff=2.082e-17`.
