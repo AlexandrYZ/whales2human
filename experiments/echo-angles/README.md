@@ -2,7 +2,7 @@
 
 27 December 2026, corrected 29 December after two reviews · @crimeacs with Claude Code · [#4384](https://github.com/DenisSergeevitch/whales2human/pull/4384)
 
-**Exploratory tool check, no finding about whales. Our echo finder listens to one hydrophone. For 34 groups of clicks at Blake Escarpment in which it had found an echo, four hydrophones could measure the direction. In 23 of them the echo comes from where a simple model puts a surface echo. The groups come from few whales on eight dates: with whole dates drawn again the share lies between .34 and .93, so it is open whether most such echoes are right.**
+**Exploratory tool check, no finding about whales. Our echo finder listens to one hydrophone. For 34 groups of clicks at Blake Escarpment in which it had found an echo, four hydrophones could measure the direction. In 23 of them the echo comes from where a simple model puts a surface echo. The 37 groups we selected lie on eight dates, the 34 measured ones on seven: with these seven dates drawn again the share lies between .34 and .93, so it is open whether most such echoes are right.**
 
 32 of 36 groups lie inside steady clicking, so they are probably pieces of hunting trains and not calls.
 
@@ -41,7 +41,7 @@ The scored run used 868 m for both landers. NOAA gives 868 m for AMAR384 and 900
 | Echo higher by 0, 3, 5 degrees | 30, 24, **23** |
 | Elevation within 5, 10, 15 degrees | 18, **23**, 23 |
 
-**How few whales.** 30 of the 37 groups with an echo come from 26 and 29 November 2018 and 7 June 2020. The share right is .68. With whole dates drawn again 20,000 times it is .34 to .93 (95%), and under one half in 14% of the draws. Without 29 November 2018 it is .58.
+**How few whales.** 30 of the 37 groups with an echo come from 26 and 29 November 2018 and 7 June 2020. The share right is .68. Only seven dates carry this share: the one group of 16 October 2019 has two measurable clicks and is left out. With the seven dates drawn again 20,000 times it is .34 to .93 (95%), and under one half in 14% of the draws. Without 29 November 2018 it is .58.
 
 **Controls.**
 - Delay moved by 30 and 45 ms, both ways: 1 right of 43 measured. This control is weak: 105 of 148 looks could not be measured, and such a small move hardly changes the expected elevation.
