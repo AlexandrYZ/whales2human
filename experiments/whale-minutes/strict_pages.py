@@ -20,6 +20,8 @@ import shutil
 import subprocess
 import sys
 
+import numpy as np
+
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT, VERSIONS = HERE.parents[1], ("whole", "loud", "first", "second")
 PROGRAMS = {  # page: (folder in experiments, program and arguments). It runs in its folder if that is asked for, else at the root
@@ -98,8 +100,19 @@ def codas(work, version):
     when = lambda s: dt.datetime.strptime(s, "%Y%m%dT%H%M%SZ").timestamp()
     rows = [r for r in M.fresh(M.read(HERE.parent / "coda-makers/results/sets.csv")) if r["kind"] == "run" and r["group"] == "blake-near"]
     whales = {n: [when(w["recording"]) for w in csv.DictReader(gzip.open(work / version / f"experiments/whale-minutes/whales/{n}.csv.gz", "rt")) if w["pulses"] and int(w["clicks"]) >= 60] for n in {r["recorder"] for r in rows}}
-    k, n, met, share, low, high = M.share([r for r in rows if any(abs(t - when(r["recording"])) <= 7200 for t in whales[r["recorder"]])])
-    return f"{k} of {n} rows, {share:.0%} ({low:.1%} to {high:.1%}), {met} encounters. Its line: {M.LIMIT:.0%}, {M.LEAST} rows"
+    rows = [r for r in rows if any(abs(t - when(r["recording"])) <= 7200 for t in whales[r["recorder"]])]
+    k, n, met, share, low, high = M.share(rows)
+    return f"{k} of {n} rows, {share:.0%} ({low:.1%} to {high:.1%} by its 10,000 random draws), {met} encounters. Of all draws {below(rows, M):.3%} fall to {M.LIMIT:.0%} or less, 2.5% would be too many. It asks for {M.LEAST} rows"
+
+
+def below(rows, M):
+    """Share of all ways to draw the encounters again that fall to the line of the page or below it, listed and not drawn at random. Shown by @sergey-nechaev"""
+    e = M.encounters(rows)
+    n, k = np.bincount(e), np.bincount(e, [int(r["clear"]) for r in rows]).astype(int)
+    half = len(n) // 2
+    a, b = (np.indices((len(n),) * m).reshape(m, -1) for m in (half, len(n) - half))
+    x, y, p, q = k[a].sum(axis=0), n[a].sum(axis=0), k[b].sum(axis=0), n[b].sum(axis=0)
+    return sum(int(((x + c) / (y + d) <= M.LIMIT).sum()) for c, d in zip(p, q)) / len(n) ** len(n)
 
 
 def key(page, t):

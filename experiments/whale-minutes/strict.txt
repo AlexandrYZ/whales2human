@@ -1,8 +1,8 @@
 T-3170
-   whole  15 of 24 rows, 62% (25.0% to 82.9%), 8 encounters. Its line: 24%, 20 rows
-   loud   9 of 15 rows, 60% (20.0% to 87.5%), 6 encounters. Its line: 24%, 20 rows
-   first  13 of 22 rows, 59% (23.8% to 80.6%), 8 encounters. Its line: 24%, 20 rows
-   second 13 of 22 rows, 59% (23.8% to 80.6%), 8 encounters. Its line: 24%, 20 rows
+   whole  15 of 24 rows, 62% (25.0% to 82.9% by its 10,000 random draws), 8 encounters. Of all draws 2.292% fall to 24% or less, 2.5% would be too many. It asks for 20 rows
+   loud   9 of 15 rows, 60% (20.0% to 87.5% by its 10,000 random draws), 6 encounters. Of all draws 3.018% fall to 24% or less, 2.5% would be too many. It asks for 20 rows
+   first  13 of 22 rows, 59% (23.8% to 80.6% by its 10,000 random draws), 8 encounters. Of all draws 2.345% fall to 24% or less, 2.5% would be too many. It asks for 20 rows
+   second 13 of 22 rows, 59% (23.8% to 80.6% by its 10,000 random draws), 8 encounters. Of all draws 2.345% fall to 24% or less, 2.5% would be too many. It asks for 20 rows
 T-3356
    whole  BY THE RULE: [1388, 931] tracks, off by 2023 +39, 2024 +8. Mean +24 degrees (-3 to +50), without the busiest weeks +25: THE SAME WAY AS THE CURRENT
    loud   BY THE RULE: [109, 60] tracks, off by 2023 +56, 2024 +66. Mean +61 degrees (+30 to +91), without the busiest weeks +67: CANNOT TELL
