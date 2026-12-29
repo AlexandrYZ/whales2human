@@ -16,6 +16,8 @@ python3 -I experiments/resident-close-newcomer/posthoc.py
 ```
 
 Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inconclusive`.
+
+[T-4584 · Four-channel synthetic replay](ocean-replay/README.md) · [Plan](ocean-replay/plan.md) · [Failed primary test](ocean-replay/result.txt) · [Outage follow-up](ocean-replay/outage.txt) · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584). From this directory run `python3 -I -B ocean-replay/run.py` and `python3 -I -B ocean-replay/outage.py`. No recordings required.
 ## Faint trains before beginnings at Savannah Deep
 
 [Page](../theories/current/beginnings-savannah.md) · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · [Plan](savannah-beginnings/plan.md) · [Replay](savannah-beginnings/README.md)
