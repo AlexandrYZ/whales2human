@@ -1,4 +1,4 @@
-"""Counted after the answer was known: how firm it is, a line that fits the question better, and which lost whales we do not see. No sound is needed. tally.py, the program of the plan, works out the shares and ranges.
+"""Counted after the answer was known: how firm it is, a second line, and which lost whales we do not see. No sound is needed. tally.py, the program of the plan, works out the shares and ranges.
 
 python3 after.py tables test-five-rows.csv CLALL.txt words.csv lost.csv      from the lines for single laid rows, which we do not publish: counts by tag, and by pace and loudness
 python3 after.py count > after.txt"""
@@ -129,7 +129,7 @@ def main():
     rows = {s: middle[s] * len(q) for s, q in parts(right).items()}
     print(f"   {sum(rows.values()):.0f} lost hunts, {sum(rows.values()) / len(right):.0%} of the right forecasts, {middle['long']:.0%} in long rows. W01 is then right in {(len(right) - sum(rows.values())) / len(sure):.0%} of all rows and {(len(parts(right)['long']) - rows['long']) / len(parts(sure)['long']):.0%} of the long ones")
 
-    print("\n3. A LINE THAT FITS BETTER: how often is W01 really right in hunting rows that change, as the microphone hears them? Really right means right, and the whale is not lost. Of all sure forecasts")
+    print("\n3. A SECOND LINE: how often is W01 really right in hunting rows that change, as the microphone hears them? Really right means right, and the whale is not lost. Of all sure forecasts")
     line, sizes = defaultdict(list), {"all rows": tally.SIZES, "long rows": ("long",)}
     with ProcessPoolExecutor(7) as pool:
         shares = pool.map(really, [(k, sizes[what]) for k in tally.ASKED for what in sizes])

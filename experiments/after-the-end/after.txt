@@ -7,7 +7,7 @@
 2. THE MIDDLE, without the ends of the ranges
    86 lost hunts, 11% of the right forecasts, 15% in long rows. W01 is then right in 84% of all rows and 75% of the long ones
 
-3. A LINE THAT FITS BETTER: how often is W01 really right in hunting rows that change, as the microphone hears them? Really right means right, and the whale is not lost. Of all sure forecasts
+3. A SECOND LINE: how often is W01 really right in hunting rows that change, as the microphone hears them? Really right means right, and the whale is not lost. Of all sure forecasts
    10 dB louder: all rows 28% (16% to 41%), with all tags together 33% (12% to 53%); long rows 26% (13% to 41%), with all tags together 30% (8% to 58%)
    20 dB louder: all rows 24% (12% to 37%), with all tags together 28% (10% to 48%); long rows 26% (12% to 41%), with all tags together 30% (6% to 60%)
    10 dB louder, another voice: all rows 23% (11% to 36%), with all tags together 27% (9% to 45%); long rows 27% (12% to 42%), with all tags together 30% (7% to 60%)

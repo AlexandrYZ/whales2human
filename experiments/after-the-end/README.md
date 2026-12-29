@@ -13,7 +13,7 @@
 | What stands just after and before each of the 846 rows of the Gulf | [rows.csv](rows.csv) |
 | How often we see a lost whale, by kind of change and tag | [test-five.csv](test-five.csv) for the five changes, [test-more.csv](test-more.csv) for the other kinds |
 | The same count by a second program, which another agent wrote from the words of the plan, before the test | [check/second.py](check/second.py), [check/second.txt](check/second.txt) |
-| Counted after the answer: how firm it is, a line that fits better, which whales we do not see | [after.py](after.py), [after.txt](after.txt) |
+| Counted after the answer: how firm it is, a second line, which whales we do not see | [after.py](after.py), [after.txt](after.txt) |
 | For it: the words of the laid rows by change and tag, and the lost whales by pace and loudness | [words.csv](words.csv), [lost.csv](lost.csv) |
 | The picture | [figure.py](figure.py), [after-the-end.png](after-the-end.png), from result.txt and chance.txt |
 
@@ -55,11 +55,12 @@ figure.py needs Pillow. We found no licence for S429C. So the lines for single l
 - **After the wrong forecasts** somebody goes on in 10 of 51. There the program had followed the whale past the wide gap.
 - **Fewer after than before.** By the second measure somebody starts after 68 rows and before 121. The program calls a forecast sure less often if somebody clicks inside the wide gap, because a click of the whale could hide there. On practice sound a strange voice started after 3% of the laid rows that had a right forecast and did end, and after 9% of those with an open one (a trial that is not in this folder). So we do not take the voices before a row, or at any other moment, off from those after it.
 - **Laid rows that do end.** After 5 of 56 somebody is found, and by the second measure after 9.
+- **Whales that we lose without any change** are few, 17 of 553 rows, and we saw 4 of them. In the hunting rows of T-4390 they count as right, too, so they do not favour the Gulf.
 
 Counted after the answer, all in after.txt:
 
 - **How firm the answer is.** For all rows together it holds up to 1.3 times worse sight, with up to 30% of slow whales, and in all the other trials here. The long rows lie less than 4 points above their line. They fall below it at 1.15 times worse sight, without encounter 82 or 86, without recorder dep03_s6 or dep03_s7, if we draw recorders and not encounters, or if rows of one encounter are alike by 0.2 and not 0.15.
-- **A line that fits better.** A long hunting row is often long only because it goes on after the wide gap. If we lose its whale there, the row seems shorter and its forecast right. The line of the plan, 48%, comes from rows without a sudden change and does not know this. So we also took our rows with a change, as the program heard them, and counted a lost whale as a wrong forecast, as we do in the Gulf. By this W01 is right in 23% to 28% of all rows, 41% at most, and in 23% to 27% of the long ones, 44% at most. With all hunting rows together, and not every tag alike, the ends are 53% and 63%. Then only all rows of the Gulf together lie above.
+- **A second line.** The 48% of the plan comes from rows without a sudden change, and the few whales lost there count as right. So we also took our rows with a change, as the program heard them, and counted a lost whale as a wrong forecast, as we do in the Gulf. By this W01 is right in 23% to 28% of all rows, 41% at most, and in 23% to 27% of the long ones, 44% at most. With all tags together, and not every tag alike, the ends are 53% and 63%. Then only all rows of the Gulf together lie above. This line also answers another doubt. A long hunting row is often long only because it goes on after the wide gap. If we lose its whale there, the row seems shorter. In our rows with a change this has happened already.
 - **Slow whales.** We see 80% of the lost whales that go on with gaps below 150 ms, and 14% of those with 250 ms and more. 64 of the 3,239 lost whales are left out here, because the program had taken another gap for the wide one.
 - **Quiet rows.** 36% of the right forecasts lie below 26 dB over the noise, but only 14% of our lost whales. Weighed like the rows of the Gulf, W01 is right in at least 67% of all rows and 49% of the long ones. With finer steps of loudness, for which one needs the lines for single rows, it comes down to 48%, the line itself.
 - **The recordings.** The size and the SHA-256 of all 143 stand in [recordings.csv](../own-clicks/recordings.csv) of T-3250.
