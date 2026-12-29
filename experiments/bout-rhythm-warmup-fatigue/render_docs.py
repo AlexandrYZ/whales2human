@@ -82,7 +82,7 @@ def render_report(res: dict[str, Any]) -> str:
     chk = res["decision_checks"]
 
     lines = [
-        "# T-NEW · Within-Run Coda Rhythm Precision Warm-Up vs. Fatigue Across Oceans",
+        "# T-5075 · Within-Run Coda Rhythm Precision Warm-Up vs. Fatigue Across Oceans",
         "",
         f"**Verdict:** `{res['verdict']}` → [`{res['destination']}`](../../{res['destination']}).  ",
         f"**Plan:** [plan.md](plan.md) (frozen in commit `{res['frozen_plan_commit']}` prior to writing or running `score.py`).  ",
@@ -213,7 +213,7 @@ def render_theory(res: dict[str, Any]) -> str:
     h78 = res["hygiene_counts"]["S782M"]
 
     lines = [
-        "# T-NEW · Within-Run Coda Rhythm Precision Warm-Up vs. Fatigue Across Oceans",
+        "# T-5075 · Within-Run Coda Rhythm Precision Warm-Up vs. Fatigue Across Oceans",
         "",
         f"**Pre-registered verdict: `{res['verdict']}`.** Neither consistent cross-ocean rhythm warm-up nor fatigue is established within contiguous same-type coda runs (`L >= 4`).",
         "",

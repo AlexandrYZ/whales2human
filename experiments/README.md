@@ -69071,7 +69071,7 @@ for w in 0 1 2 3 4 5 6 7 8 9; do python3 -I $E/tags.py CODAS.csv clall.txt S06 $
 for w in 1 2 3 6 7 8 9; do python3 -I $E/quieter.py laid $D CODAS.csv clall.txt S06 $w 200 8; done | diff - $E/quieter-laid.txt && echo the same     # a quarter of an hour with 8 processes: question 1 with a stricter silence
 ```
 
-## T-NEW · Within-run coda rhythm precision warm-up vs. fatigue across oceans
+## T-5075 · Within-run coda rhythm precision warm-up vs. fatigue across oceans
 
 [Result](../theories/failed/bout-rhythm-warmup-fatigue.md) · [Frozen plan](bout-rhythm-warmup-fatigue/plan.md) · [Report](bout-rhythm-warmup-fatigue/report.md) · [Pinned input SHA-256s](bout-rhythm-warmup-fatigue/inputs.sha256)
 

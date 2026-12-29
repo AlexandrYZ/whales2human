@@ -1,4 +1,4 @@
-# T-NEW · Within-Run Coda Rhythm Precision Warm-Up vs. Fatigue Across Oceans
+# T-5075 · Within-Run Coda Rhythm Precision Warm-Up vs. Fatigue Across Oceans
 
 **Pre-registered verdict: `HETEROGENEOUS_OR_NULL`.** Neither consistent cross-ocean rhythm warm-up nor fatigue is established within contiguous same-type coda runs (`L >= 4`).
 

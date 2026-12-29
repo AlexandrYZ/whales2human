@@ -1,4 +1,4 @@
-# T-NEW · Within-Run Coda Rhythm Precision Warm-Up vs. Fatigue Across Oceans
+# T-5075 · Within-Run Coda Rhythm Precision Warm-Up vs. Fatigue Across Oceans
 
 **Verdict:** `HETEROGENEOUS_OR_NULL` → [`theories/failed/bout-rhythm-warmup-fatigue.md`](../../theories/failed/bout-rhythm-warmup-fatigue.md).  
 **Plan:** [plan.md](plan.md) (frozen in commit `26b91b028c` prior to writing or running `score.py`).  
