@@ -68425,3 +68425,14 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4748 · First spectral peak (mean_pk1) vs. mean inter-click interval in Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-pk1-vs-mean-ici.md) · [Frozen plan](s03-pk1-vs-mean-ici/plan.md) · [Score](s03-pk1-vs-mean-ici/score.py) · [Independent check](s03-pk1-vs-mean-ici/check.py) · [PR #4748](https://github.com/DenisSergeevitch/whales2human/pull/4748)
+
+```bash
+python3 experiments/s03-pk1-vs-mean-ici/score.py --self-test
+python3 experiments/s03-pk1-vs-mean-ici/score.py --data-dir "$DATA_DIR" --json-out /tmp/s03-pk1-vs-mean-ici.json
+python3 experiments/s03-pk1-vs-mean-ici/check.py --data-dir "$DATA_DIR" --json-in /tmp/s03-pk1-vs-mean-ici.json
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0431` (`p=0.3870`, `23` dates, `685` codas), `CHECK_PASS max_diff=1.388e-17`.
