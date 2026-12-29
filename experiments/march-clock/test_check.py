@@ -1,6 +1,7 @@
 """Clock checks without access to external datasets."""
 
 import contextlib
+from datetime import datetime
 import io
 from pathlib import Path
 import sys
@@ -11,6 +12,17 @@ import check
 
 
 class Clocks(unittest.TestCase):
+    def test_other_dates_count_files_and_thin_by_whale(self):
+        ordered = [(datetime(2015, 3, day, 3, 16, 40), "") for day in (25, 26, 27)]
+        photos = [dict(day=f"2015-03-{day}", part="F", whale="1", s=s)
+                  for day in (25, 26, 27) for s in (1054, 1060)]
+        photos.extend(dict(day="2015-03-25", part="F", whale=w, s=s)
+                      for w, s in [("2", 980), ("3", 920), ("0", 1150)])
+        counts = check.other_dates(ordered, photos, thin=True)
+        self.assertEqual(counts["before"], [(1, ordered[0][0].date(), True, False)])
+        self.assertEqual(counts["after"], [(3, ordered[2][0].date(), False, False)])
+        self.assertTrue(check.other_dates(ordered, photos, thin=False)["after"][0][3])
+
     def test_mask_includes_boundaries_and_precedes_grouping(self):
         rows = [dict(day=check.DAY.isoformat(), part="F", whale=check.ID, s=s)
                 for s in [399, 400, 1600, 1601]]

@@ -58,7 +58,22 @@ The second row uses the fitted 30 ms match in the original search window. The fi
 
 The two refits also stay outside 120 s on the ahead scale and inside it on the slower scale. We reproduced the reported pair only. The [original competition](https://github.com/ivanbaluta/whales2human/blob/4d1496a4b9132f3d2e37e0ae836b788e5f170796/experiments/boat-2015/README.md) across all dives and reversed gaps stands.
 
-One reused date leaves no sample after omission. A procedure that can start recording before a dive, an incorrect photo assignment or an offset in the recorder itself could change the interpretation. The [tag clock](../../theories/current/dive-order.md#camera-clocks-for-ten-tag-days) alone cannot identify the recorder clock, an emitter or a listener. A dated recorder-to-camera synchronization record or another independently timed event on this recorder could settle the choice. We left the 87-mark run out of sensor analysis.
+The clock test uses a single date. Dropping that date leaves no calibration sample. A procedure that can start recording before a dive, an incorrect photo assignment or an offset in the recorder itself could change the interpretation. The [tag clock](../../theories/current/dive-order.md#camera-clocks-for-ten-tag-days) alone cannot identify the recorder clock, an emitter or a listener. A dated recorder-to-camera synchronization record or another independently timed event on this recorder could settle the choice. We left the 87-mark run out of sensor analysis.
+
+## Does the launch window transfer to other dates?
+
+**Only 9 of 42 other 2015 files started 20-80 s after an eligible fluke photo.** I checked this after reading [@YevgeniyMovsesov's recount](https://github.com/DenisSergeevitch/whales2human/pull/4623#pullrequestreview-6545073472). This exploratory check uses all 46 first-click files except the four from 26 March. Each of the remaining 42 had an eligible photo within 15 minutes on its date. Take the filename time minus three hours, before adding any click arrival time. Leave the photos on their recorded clocks.
+
+| File starts | Files / dates | 20-80 s after a photo | 60-150 s before a photo |
+| --- | ---: | ---: | ---: |
+| Before 26 March | 16 / 8 | 6 | 4 |
+| After 26 March | 26 / 8 | 3 | 10 |
+
+I used the [same fluke codes and thinning](../photo-offsets/run.py) for each positive whale ID on each date. Keep the first frame and any frame more than 20 s after the preceding raw frame. Count a file once per window if any retained photo qualifies, including endpoints. Keeping every frame changes only the last cell to 11. For file 36 a frame 60 s after launch follows one at 54 s.
+
+The 9 matches span 6 of 16 dates. Omitting one date at a time gives 7/40 to 9/38 (17.5% to 23.7%). A nearby photo could show a different whale. Starts well before a photo are common even on later dates, so the 2016 window is a poor guide to the 2015 recorder clock.
+
+The five accepted links in [#4620](https://github.com/ivanbaluta/whales2human/blob/4d1496a4b9132f3d2e37e0ae836b788e5f170796/experiments/boat-2015/README.md) give first-mark errors of +40.330 to +52.551 s. Comparing opposite endpoints with the 30 ms fit above puts file 18 **24.522-46.743 s below** those errors on the slower scale and **109.257-131.478 s above** on the ahead scale. The slower scale comes closer. All five links already passed a 120 s clock check and come from three later dates, three links on 10 April alone. Without a drift estimate they cannot calibrate 26 March independently.
 
 ## Replay
 
@@ -76,4 +91,4 @@ python3 -I experiments/march-clock/test_check.py
 python3 -I experiments/march-clock/check.py "$D"
 ```
 
-Expect seven tests, `original exact start absent - stop` and a separate `Diagnostic: recorder unresolved`. All times in the output are seconds except the 5 ms shift ticks. A separate implementation rebuilt the clocks, searched timing by FFT and reproduced the fits and runs. We checked eight origin sets, 48 dive omissions, 144 launch comparisons and 36 acoustic error intervals across both reconstructions. They agreed. These are calculation checks on the same day.
+Expect eight tests, `original exact start absent - stop` and a separate `Diagnostic: recorder unresolved`. All times in the output are seconds except the 5 ms shift ticks. A separate implementation rebuilt the clocks, searched timing by FFT and reproduced the fits and runs. We checked eight origin sets, 48 dive omissions, 144 launch comparisons and 36 acoustic error intervals across both reconstructions. They agreed. These are calculation checks on the same day. The post hoc output follows the decision and prints the file numbers and date counts with and without thinning, plus the date omissions for the thinned photos.

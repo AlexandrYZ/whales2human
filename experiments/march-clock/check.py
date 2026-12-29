@@ -1,6 +1,6 @@
 """Do other launches on 26 March pick a recorder clock without using file 18?"""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 from datetime import date, timedelta
 import hashlib
@@ -40,15 +40,58 @@ def starts(path):
             files[i] = t.hour * 3600 + t.minute * 60 + t.second
     if len(names) != 46 or list(files) != [17, 18, 19, 20] or ordered[TARGET - 1][1] != NAME:
         raise ValueError("check boat file inventory")
-    return files
+    return files, ordered
+
+
+def identified_fluke(r):
+    return r["part"] in photo.FLUKES and r["whale"].isdigit() and int(r["whale"]) > 0
+
+
+def other_dates(ordered, records, *, thin):
+    """Post hoc check on the unadjusted photo clock. No votes for 26 March."""
+    by_whale = defaultdict(list)
+    for r in records:
+        if identified_fluke(r):
+            by_whale[r["day"], r["whale"]].append(r["s"])
+    shots = defaultdict(set)
+    for (day, _), seconds in by_whale.items():
+        groups = photo.episodes(seconds) if thin else [seconds]
+        for group in groups:
+            shots[day].update(group)
+    counts = {"before": [], "after": []}
+    for i, (stamp, _) in enumerate(ordered, 1):
+        t = stamp - timedelta(hours=3)
+        if t.date() == DAY:
+            continue
+        start = t.hour * 3600 + t.minute * 60 + t.second
+        gaps = [start - s for s in shots[t.date().isoformat()] if abs(start - s) <= 900]
+        if gaps:
+            counts["before" if t.date() < DAY else "after"].append(
+                (i, t.date(), any(20 <= g <= 80 for g in gaps), any(-150 <= g <= -60 for g in gaps)))
+    return counts
+
+
+def report_other_dates(ordered, records):
+    for thin in (True, False):
+        counts = other_dates(ordered, records, thin=thin)
+        for side, rows in counts.items():
+            print("post hoc", "thinned" if thin else "all frames", side, "files, days",
+                  len(rows), len({r[1] for r in rows}))
+            for j, label in [(2, "20-80 s after"), (3, "60-150 s before")]:
+                print(label, "file numbers, days", [r[0] for r in rows if r[j]],
+                      len({r[1] for r in rows if r[j]}))
+        if thin:
+            total = Counter(day for rows in counts.values() for _, day, _, _ in rows)
+            hits = Counter(day for rows in counts.values() for _, day, hit, _ in rows if hit)
+            for day in sorted(total):
+                print("omit", day, "20-80 s hits, files", hits.total() - hits[day], total.total() - total[day])
 
 
 def split_photos(rows, target):
     other, held = defaultdict(list), defaultdict(list)
     for r in rows:
         w = r["whale"]
-        if (r["day"] == DAY.isoformat() and r["part"] in photo.FLUKES
-                and w.isdigit() and int(w) > 0):
+        if r["day"] == DAY.isoformat() and identified_fluke(r):
             group = held if abs(r["s"] - target) <= 600 else other
             group[w].append(r["s"])
     return [{w: photo.episodes(v) for w, v in group.items()} for group in (other, held)]
@@ -220,7 +263,7 @@ def reveal(clocks, choice, held, start, shifts):
 
 def main(root):
     book = root / "S120/IPI_dataset.xlsx"
-    files = starts(book)
+    files, ordered = starts(book)
     target = files.pop(TARGET)
     records = photo.photographs.rows(root / "S1645B/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx")
     other, held = split_photos(records, target)
@@ -230,6 +273,7 @@ def main(root):
     clocks, choice = calibrate(files, other, samples)
     print("recorder convention before reveal", choice or "unresolved")
     print("Diagnostic:", reveal(clocks, choice, held, target, acoustic(root, book)))
+    report_other_dates(ordered, records)
 
 
 if __name__ == "__main__":
