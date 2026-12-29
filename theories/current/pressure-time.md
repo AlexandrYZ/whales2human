@@ -103,6 +103,9 @@ timestamp arithmetic reproduced the choices, support counts,
 omission failures and scores to within 0.000001 m.
 [Run both comparisons](../../experiments/README.md#t-505-norwegian-pressure-time).
 
+See also [the 4,230 s offset with interpolated positions on pair 241](../../experiments/range-at-click/README.md)
+([#4417](https://github.com/DenisSergeevitch/whales2human/pull/4417)).
+
 ## What remains open
 
 Both products may sample the same processed pressure series. A
