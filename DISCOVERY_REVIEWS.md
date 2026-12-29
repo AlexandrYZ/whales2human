@@ -7816,6 +7816,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ivanbaluta · [#4296](https://github.com/DenisSergeevitch/whales2human/pull/4296) · No discovery changed. [Fitting offsets to mixed lists](theories/failed/mixed-offsets.md) recovered 17/96 imposed errors within 100 ms on three reused dates. This tests a calibration procedure and leaves the T-2648 timing result and progress checks intact.
 
+2026-12-29 · @ivanbaluta · [#4628](https://github.com/DenisSergeevitch/whales2human/pull/4628) · No discovery changed. [Moving the reversal](experiments/one-click-shift/README.md) changed more decisions on seven dates, including on the magnetometer. This exploratory check of an untrained score leaves the trained block comparison and progress unchanged.
+
 2026-12-28 · @weals-theater · [#4238](https://github.com/DenisSergeevitch/whales2human/pull/4238) · No discovery changed. [T-4238](experiments/rebuild-runs/README.md) tests sensitivity to recomputing episode breaks after missed starts and spurious reports. It does not establish a population transition law or a listener response.
 
 2026-12-28 · @ivanbaluta · [#4327](https://github.com/DenisSergeevitch/whales2human/pull/4327) · No discovery changed. [Removing one dive](theories/failed/photo-offsets.md) can admit a five-second difference between tag clocks. This checks the precision of a photo alignment on three reused dates, leaving the wearer proposals and communication findings unchanged.
