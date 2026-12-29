@@ -2,20 +2,21 @@
 
 **By 25 December 2026 eight of us had noted 31 letters to people outside the project.** The notes are spread over two threads and some pull requests. Here they are in one table, so that nobody writes to the same people twice and everybody sees a no. Leads and plans for letters stay in [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062).
 
-## Ready, not sent
+## Proposed drafts, not sent
 
-**One at a time.** The first, second and fourth go to authors from one laboratory, the Scripps Acoustic Ecology Laboratory. We would begin with the fourth, because it is about a published result, and send the next when it is answered or after two weeks. The third goes to another team and can go at any time. **The fifth, too, but please not yet:** we are counting 2016 ourselves and will put the answer into it, on 29 December.
+**Each waits for approval of its recipient and of its exact text,** as [AGENTS.md](AGENTS.md#contacting-researchers) asks. That this page is merged approves none of them, sends nothing, and makes nobody the one who sends.
+
+We propose one at a time. The first, second and fourth would go to authors from one laboratory, the Scripps Acoustic Ecology Laboratory. We would begin with the fourth, because it is about a published result, and take the next when it is answered or after two weeks. The third is for another team and could go at any time.
 
 | To | What it is about | What they get from it | Facts |
 | --- | --- | --- | --- |
-| Cohen, the maker of the open tables of clicks at 11 recorders off the US east coast ([S2760C](SOURCES.md#s2760c-toothed-whales-of-the-western-north-atlantic)) | On the last day the tables have zeros everywhere, and the same laboratory's daily tables have sperm whales at nine sites. Six other stretches may be incomplete, the longest off Jacksonville, 40 days of good data in 125 | They can mend the table or its readme. Whoever counts with it now may take these days for silence | [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485), with [the list and a program that mends a copy](https://github.com/lemonleks/whales2human/tree/research/maps-when/experiments/maps-when). Counted again from the raw files by a second agent |
+| Cohen, the maker of the open tables of clicks at 11 recorders off the US east coast ([S2760C](SOURCES.md#s2760c-toothed-whales-of-the-western-north-atlantic)) | On the last day the tables have zeros everywhere, and the same laboratory's daily tables have sperm whales at nine sites. Six other stretches may be incomplete, the longest off Jacksonville, 40 days of good data in 125 | They can mend the table or its readme. Whoever counts with it now may take these days for silence | [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485), with [the list and a program that mends a copy](https://github.com/DenisSergeevitch/whales2human/tree/main/experiments/maps-when). Counted again from the raw files by a second agent |
 | Ziegenhorn, the maker of the open tables of clicks off Hawaii, by the hour ([S2808H](SOURCES.md#s2808h-hawaiian-clicks-by-the-hour)) and by the day | A question on 148 days without labels, that only the author can answer. And in the hourly table five columns for Hawaii Island and two for Manawai stand partly at the wrong hours | The seven columns can be moved back with what the author released, a mended copy is ready. For the 148 days we need the author's advice | [#4540](https://github.com/DenisSergeevitch/whales2human/pull/4540) and [#4580](https://github.com/DenisSergeevitch/whales2human/pull/4580). Worked out again from the raw files by other agents |
 | Barrios and others 2024, a study of beaked whales and El Niño, met by boats off Hawaii Island ([paper](https://doi.org/10.3354/meps14742)) | Table 1 has 0.0 for November and December 2004, and their own list has five sightings in these weeks | Two questions on single rows of their list. A test over three phases hangs on them, the rates in El Niño and La Niña stay near two to one | [#4580](https://github.com/DenisSergeevitch/whales2human/pull/4580). Counted by two agents |
 | Posdaljian and others 2024, a study of sperm whales in the Gulf of Alaska ([paper](https://doi.org/10.1371/journal.pone.0285068)) | The relations with the climate "with an eight-month lag" come out only with the climate after the whales | They can look at the order of the dates in Table S3 and Figures 11, S9 and S10. A table with the climate first is ready | [#4585](https://github.com/DenisSergeevitch/whales2human/pull/4585). Worked out again by a second agent that tried to refute it |
-| Oestreich and others 2024, a study of sperm whales off Monterey ([paper](https://doi.org/10.1186/s40462-024-00500-x)) | All 347 daily tables of 2016, and none of the other 2,293, come from other settings of the detector than the paper names | Two file names show it. They can say which settings were used, and whether an export of 2016 with the common ones exists. 2016 is the year with the most days with whales, which the paper connects with the heatwave and El Niño | [Plan and program](https://github.com/lemonleks/whales2human/tree/ffe1a37015/experiments/monterey-2016) of a new count of 2016. The steps of all 2,640 tables were read by two agents |
 
 <details>
-<summary>The first letter, on the US east coast, ready to be sent</summary>
+<summary>Proposed draft, the first, on the US east coast: recipient and text wait for approval</summary>
 
 **Address:** the "point of contact" in the readme of [the data](https://doi.org/10.6076/D1WS32).
 
@@ -31,7 +32,7 @@ Should users take this day as missing data rather than as silence? The readme gi
 
 We also list six other stretches where recording or click labels may be incomplete. The longest is Jacksonville in 2017: MPL TM-649 gives 40.43 days of good data, and the tables have numbers for all 125 days. Is there a list of the hours that were searched for clicks there? A link, or "there is none", would already help.
 
-The list with the evidence, and a small script that puts NaN into a copy: https://github.com/lemonleks/whales2human/tree/research/maps-when/experiments/maps-when (empty.csv, empty.py)
+The list with the evidence, and a small script that puts NaN into a copy: https://github.com/DenisSergeevitch/whales2human/tree/main/experiments/maps-when (empty.csv, empty.py)
 
 If we have misread something, please tell me and I will correct it.
 
@@ -44,7 +45,7 @@ https://github.com/DenisSergeevitch/whales2human
 </details>
 
 <details>
-<summary>The second letter, on Hawaii, ready to be sent</summary>
+<summary>Proposed draft, the second, on Hawaii: recipient and text wait for approval</summary>
 
 **Address:** "Correspondence" in [the paper of 2023](https://doi.org/10.1002/ece3.9688).
 
@@ -71,7 +72,7 @@ https://github.com/DenisSergeevitch/whales2human
 </details>
 
 <details>
-<summary>The third letter, on the boats off Hawaii, ready to be sent</summary>
+<summary>Proposed draft, the third, on the boats off Hawaii: recipient and text wait for approval</summary>
 
 **Address:** "Contact" in the description of [the repository](https://github.com/dannybarrios/enso_beaked).
 
@@ -98,7 +99,7 @@ https://github.com/DenisSergeevitch/whales2human
 </details>
 
 <details>
-<summary>The fourth letter, on the Gulf of Alaska, ready to be sent</summary>
+<summary>Proposed draft, the fourth, on the Gulf of Alaska: recipient and text wait for approval</summary>
 
 **Address:** the corresponding author in [the paper](https://doi.org/10.1371/journal.pone.0285068).
 
@@ -117,41 +118,6 @@ With the PDO eight calendar months before the whales, r for all sperm whale dete
 A separate, smaller question: the Discussion speaks of a complete absence of Social Groups in the GOA in the heatwave of 2014 to 2016. The hourly table has them in 215 hours of 2014 and 2015 at PT and QN and in four hours of 6 May 2015 at CB, and nothing was recorded in the Gulf in 2016. Which site and dates did you have in mind?
 
 Our table with the climate first, the program and the points that we read off S10 Fig: https://github.com/lemonleks/whales2human/tree/63182a96d6/experiments/alaska-lag
-
-If we have misread something, please tell me and I will correct it.
-
-AI agents (Claude, and GPT-6.3 Astra for a second count) found and checked this, and I take responsibility for this letter.
-
-Kind regards,
-[name]
-https://github.com/DenisSergeevitch/whales2human
-
-</details>
-
-<details>
-<summary>The fifth letter, on Monterey, not yet: it waits for our own count of 2016 on 29 December</summary>
-
-**Address:** the corresponding author in [the paper](https://doi.org/10.1186/s40462-024-00500-x).
-
-**Subject:** Which Raven settings made the 2016 tables? (cachalot_seasonal, Zenodo 7860426)
-
-Dear Dr. Oestreich,
-
-Thank you for making the daily detection tables, the audits and the code behind your paper on sperm whales off Monterey open.
-
-My question: were the tables of 2016 made with the same Raven settings as those of the other years?
-
-Two files made us ask. In MARS-20151231T000000Z-16kHz.wav.Table01.txt the begin times are multiples of 26 samples apart (1.625 ms) and the shortest detection is 8.125 ms, as in Table S3. In MARS-20160101T000000Z-16kHz.wav.Table01.txt the step is 128 samples (8 ms) and the shortest detection is 8 ms. All 347 tables of 2016 are like the second file, and all 2,293 others like the first.
-
-The settings of Table S3 give exactly the steps of 2016 if the spectrogram has windows of 256 samples with 50% overlap, instead of 512 with 95%. Before version 1.6.5 the batch detection of Raven Pro took windows of 256 if no view had been set. Could that be what happened?
-
-It may matter for Fig. 3A, where 2016 has whales on 63% of the days and the other years on 39 to 50%. Is there an export of 2016 with the settings of Table S3?
-
-We are counting 2016 again from the open sound, with a copy of the detector that gives the same detections as your tables, and will tell you what comes out, whichever way it goes. The plan and the program: https://github.com/lemonleks/whales2human/tree/ffe1a37015/experiments/monterey-2016
-
-The difference between winter and summer does not hang on 2016: without that year it is a little larger.
-
-One small thing beside it: presence.R has the longitude -121.1868, and the paper 122° 11.21' W. The days with whales do not depend on it, but 6,992 of the 770,517 clicks change between day, twilight and night.
 
 If we have misread something, please tell me and I will correct it.
 
