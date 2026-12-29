@@ -45,6 +45,25 @@ Under reply weighting the primary gain retained 87% of the cue-weighted gain on 
 
 This audit shares the S01 dates of [#3026](https://github.com/DenisSergeevitch/whales2human/pull/3026), which checked timing feasibility after moving cue tempos. We retain the original times and cue values. T-269's forecasts condition on the existence of a marked reply and use its local role at onset. A row ID cannot establish an animal's identity or whether it heard the cue. A decisive later comparison would use newly recorded exchanges with localized callers, continuous annotation and a prospectively fixed evaluation unit and shared-pace baseline.
 
+## Post hoc check for tag release on 16 April 2014
+
+29 December 2026. Following [@egbred’s audit in #4389](https://github.com/DenisSergeevitch/whales2human/pull/4389), we ended sw106a at 30,625 s for all roles. We kept the prefix of each REC and the original pairs and predictors, without joining sequences. Both ends of 12 of this date's 26 original pairs fell after the cutoff. The remaining 14 cues target 11 distinct replies, down from 22. We refitted the same models on the reduced development rows.
+
+| Comparison | Panel | Cues / replies after cutoff | Original gain per cue / reply | Gain per cue / reply after cutoff |
+| --- | --- | ---: | ---: | ---: |
+| Primary | Development | 547 / 456 | +0.012822 / +0.011144 | +0.010995 / +0.010125 |
+| Primary | Later | 163 / 148 | +0.006702 / +0.005304 | +0.009362 / +0.007854 |
+| Shared history | Development | 547 / 456 | +0.000412 / +0.000430 | +0.000635 / +0.000624 |
+| Shared history | Later | 163 / 148 | −0.000330 / −0.000274 | −0.000156 / −0.000107 |
+
+Reply weighting retained 92.1% and 83.9% of the primary gains after the cutoff, both above half. The later shared-history comparison still favored the baseline under both weights. Replay with the pinned CSV from the repository root.
+
+```sh
+python -I -B experiments/recheck-reply-target-weighting/tagoff.py S01.csv
+```
+
+Expect `sw106a: 59 marks removed; 26/22 -> 14/11 cues/replies` and `Independent cutoff roster and loss checks passed`.
+
 ## Replay
 
 Use Python 3.10+ and the standard library. Substitute the path of the [ledger-pinned S01 CSV](../../SOURCES.md#s01-dominica-dialogues) for S01.csv. There are no manual decisions. Sharma et al., Project CETI, Gero and the Dominica Sperm Whale Project supplied the observations and annotations. The plan lists the exact version and terms.
