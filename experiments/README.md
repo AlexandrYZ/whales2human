@@ -11245,6 +11245,10 @@ python3 -I experiments/wilkinson_field.py "$D/field"
 
 Expect 12 timing exclusions and two horizontal-angle exclusions. The lines for hits, other and unknown on the calibrated sample are `0 2 1` before and `1 3 6` after.
 
+## Energy after second differences
+
+[T-2648 · Matching filtered pulse energy](../theories/current/filtered-energy.md) · [#4685](https://github.com/DenisSergeevitch/whales2human/pull/4685) · @ivanbaluta. The smaller stage gap for split pulses survived matching isolated pulses and full blocks. [Plan](filtered-energy/plan.md), [replay without recordings](../theories/current/filtered-energy.md#replay) and [output](filtered-energy/results.txt).
+
 ## Spectral changes on two tags
 
 [T02 · #2416](../theories/current/two-tag-shape.md) · [Plan and timing correction](two-tag-shape-plan.md).
