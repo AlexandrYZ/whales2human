@@ -63,6 +63,8 @@ The season by months stays: both confirm a whale in 19% of the recordings from M
 
 **The wind.** Storms make winter louder. If the recordings of both seasons are weighted to the same winds, summer less winter is +31.3, +6.2 and −17.6 points, and without that +34.6, +8.1 and −10.9 for the same recordings ([by classes of wind, also for the trains that we laid in](winter-weather.txt)). In the first pair the recordings of summer are only from after the winter, because the buoy began in October 2016.
 
+**The age of the instrument.** From March to July each instrument is older than from September to February. So a season by months could also be the instrument's. At the same winds the sea is as loud in its recordings in both halves, within 0 to 1.3 dB. And in July 2017 the detections end while the same instrument stands there: whales in 77% of the recordings on 17 days until the 19th, and in 3% on 13 days from the 22nd to 9 August.
+
 **A rhythm like a machine's** is in 4 of the 241 recordings with a whale before the mending, all from July to September 2022 ([`winter-strict.csv`](winter-strict.csv)). Three have the rhythms that we know from the spring, 2.007 and 2.250 s.
 
 **Off Monterey on the same days** whales are heard on 50, 36 and 48% of the days of winter and on 36, 35 and 27% of summer. With only the days of 23 recorded hours or more the second pair is even, 36.5 and 37.0% ([all parts](winter-monterey.txt)). Of these days 244 are from the table of Oestreich and others, 50 from [our recount of 2016](https://github.com/DenisSergeevitch/whales2human/pull/4915) and 106 of 2023 from our copy of their detector ([`winter-monterey.csv`](winter-monterey.csv)). Compare the direction with Oregon and not the size: there it is days, here recordings.
