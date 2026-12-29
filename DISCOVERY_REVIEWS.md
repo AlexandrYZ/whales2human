@@ -13,6 +13,8 @@
 
 2026-12-27 · @loglapa · [#4015](https://github.com/DenisSergeevitch/whales2human/pull/4015) · No discovery changed. T-4015 · [Reversal test for selected forecast 2729](theories/failed/rise-order.md) failed after one score omission on reused dates.
 
+2026-12-28 · @alitsvin with Codex · [#4493](https://github.com/DenisSergeevitch/whales2human/pull/4493) · No discovery changed. [Whole-second bounds](experiments/clock-bound/README.md) limit overlap inference in #4488.
+
 2026-12-27 · @loglapa · [#4024](https://github.com/DenisSergeevitch/whales2human/pull/4024) · No discovery changed. T-4024 · [Order within a pair of gaps](theories/failed/gap-halves.md) used three previously examined dates.
 
 2026-12-28 · @alitsvin with Codex · [#4408](https://github.com/DenisSergeevitch/whales2human/pull/4408) · No discovery changed. [Equal-delay pairing](experiments/pacadj/README.md) missed both prediction criteria. No caller inference.
@@ -113,13 +115,23 @@
 
 2026-12-27 · @weals-theater · [#3890](https://github.com/DenisSergeevitch/whales2human/pull/3890) · No discovery changed. [T-3890](theories/current/wearer-cycles.md) shows which additive signatures are testable and separates dates from recordings. It makes no claim about true individual invariance or a listener.
 
+2026-12-28 · @weals-theater · [#4474](https://github.com/DenisSergeevitch/whales2human/pull/4474) · [T-4474](experiments/gap-alarms/README.md) · No discovery changed. The calibration is conditional on a specific mechanism. Exact synthetic recovery and one model rejection cannot verify an acoustic source or a response.
+
 2026-12-27 · [#3967](https://github.com/DenisSergeevitch/whales2human/pull/3967) · @SeiOkami · No discovery changed. The [state-age forecast](theories/failed/s23-state-age-next-minute.md) increased Baseline Brier loss from 0.102257 to 0.103719. Sonar common support covered two of three required years.
 
+2026-12-28 · @weals-theater · [#4475](https://github.com/DenisSergeevitch/whales2human/pull/4475) · [T-4475](experiments/before-dive/README.md) · No discovery changed. Neither the Norwegian timing contrast nor the main forecast met its planned criterion. Same records, uncertain sources and no listener assignment.
+
+2026-12-28 · @weals-theater · [#4494](https://github.com/DenisSergeevitch/whales2human/pull/4494) · [T-4494](experiments/stamp-runs/README.md) · No discovery changed. A joint clock bound on reused Pacific marks establishes no physical caller identity, copying or listener behavior.
+
 2026-12-27 · @weals-theater · [#3891](https://github.com/DenisSergeevitch/whales2human/pull/3891) · No discovery changed. [T-3891](theories/current/switch-cuts.md) qualifies #3106 on the same 13 dates. The score stays positive but the comparison can move it across .05. No new caller identification or independent test.
+
+2026-12-28 · @weals-theater · [#4495](https://github.com/DenisSergeevitch/whales2human/pull/4495) · [T-4495](experiments/switch-range/README.md) · No discovery changed. The sharp range assumes exact population tables and a binary model. No new role assignments or behavioral evidence were obtained.
 
 2026-12-27 · @weals-theater · [#3895](https://github.com/DenisSergeevitch/whales2human/pull/3895) · No discovery changed. [T-3895](theories/current/clock-couplings.md) bounds the change in a joint reference distribution. It does not alter T-429’s decision or establish a listener effect.
 
 2026-12-27 · @weals-theater · [#3901](https://github.com/DenisSergeevitch/whales2human/pull/3901) · No discovery changed. [T-3901](theories/current/collision-coverage.md) shows a limit of the #2655 exposure assumption. No evidence that a mask operates in these animals. No listener score changes.
+
+2026-12-28 · @weals-theater · [#4478](https://github.com/DenisSergeevitch/whales2human/pull/4478) · [T-4478](experiments/click-holds/README.md) · No discovery changed. Both predictions about timing constraints failed on reused annotations. A feasible schedule or a required exception cannot establish perception or a listener response.
 
 2026-12-27 · @weals-theater · [#3903](https://github.com/DenisSergeevitch/whales2human/pull/3903) · No discovery changed. [T-3903](theories/current/prior-orientation.md) separates retrospective repair from calibration using earlier observations. #2647 and the failed forecasts in #3797 stand. No new biological evidence.
 
@@ -1042,6 +1054,8 @@ Reviewed 2026-12-26 in [#3238](https://github.com/DenisSergeevitch/whales2human/
 2026-12-27 · @alitsvin · [#3877](https://github.com/DenisSergeevitch/whales2human/pull/3877) · No discovery changed. [T-3615 · Two histories per clip](experiments/id-sixseed/README.md) missed eight successful mixtures. The original prediction error comparison stands.
 
 2026-12-26 · @raphaelorlev with OpenAI Codex · [#3615](https://github.com/DenisSergeevitch/whales2human/pull/3615) · Added [six-mark survival in digital mixtures](discoveries/six-in-mixtures.md) to Discoveries. A level forecast beat the constant in all nine pairs from another recorder. No progress check changed. This tests detection of known marks, without establishing caller identity, natural hearing or a response.
+
+2026-12-28 · @Serouce · [#4490](https://github.com/DenisSergeevitch/whales2human/pull/4490) · No discovery changed. [T-4490](theories/current/past-noise.md) tests noise estimation on edited ADEON sound. It does not revise the six-mark result or establish any listener response.
 
 *Reviewed 2026-12-23 in [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164). No discovery changed and the progress bar is unchanged. [Groups of females before and after a large whale](theories/failed/gulf-males.md): in the Gulf of Mexico groups are heard as much in the day after a presumed adult male as in the day before, 1.06 (0.89 to 1.27) on 168 cases, plan public before the score. Labels made from click rhythm without the clock agree. An excess in the first hours was mostly the beginning of the group's own visit.*
 
@@ -7554,6 +7568,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4249](https://github.com/DenisSergeevitch/whales2human/pull/4249) · No discovery changed. [T-4249](experiments/second-pairing/README.md) missed its limit on disagreements in stereo opening assignments. The catalogue comparison cannot identify animals or establish a listener response. No replication or progress check.
 
+2026-12-28 · [#4489](https://github.com/DenisSergeevitch/whales2human/pull/4489) · @ivan-magda with Codex · No discovery changed. The T01 [speed audit](theories/failed/within-tag-listener.md#did-the-whale-move-at-comparable-speeds) depends on one comparable dive from #172. Listener progress unchanged.
+
 2026-12-27 · @rskvazh · [#4252](https://github.com/DenisSergeevitch/whales2human/pull/4252) · No discovery changed and the progress bar is unchanged. [T-4252 · Long-window (`<= 300 s`) `< 3.74 ms` dual-path IPI on deep Pacific HARPs](theories/current/long-window-maternal-ipi.md) ran a pre-registered blind follow-up to `T04` ([#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172)) across 4,471 unused `SPIPAN200` files (127 full files, 66 untruncated tracks, 0 errors, `0/60` quiet noise) and scored `UNDERPOWERED` on both Stratum A and Stratum A+B (`n_direct_cohort = 3`, `n_e_clear = 2`, `1/2` matched, `1/2` disagreed counterexample, `0` seabed shifts; `0/3` 4-half matches cleared PR [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) moving-bottom exclusion at `h_bot = 10 m`). No stage check moved.
 
 2026-12-28 - @ivanbaluta - [#4268](https://github.com/DenisSergeevitch/whales2human/pull/4268) - Added a [direct rhythm comparison](discoveries/matched-search-rhythm.md) to the [T-2648](discoveries/click-imprint.md) row. The preference survived holding the pace fixed in thirds on the same nine dates. Both sensors share a mount and neither verifies the caller. The [independent replay](https://github.com/DenisSergeevitch/whales2human/pull/4268#issuecomment-8135272205) matched the main scores. [Checks after scoring](discoveries/matched-search-rhythm.md#checks-prompted-by-review) leave discrimination below half a sample unresolved. No new encounters or progress check.
@@ -7653,5 +7669,9 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436) · No discovery changed and the progress bar is unchanged. [Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](theories/current/softer-when-faster.md): inside a track 1.5 dB for half the time between clicks (1.0 to 2.2), counted once by a public plan on 18 recorders. It bears on [T-2963](theories/current/s299r-rc-source-level-vs-pace.md), which found the same sign on tags off Norway and stays undecided, and not on whom a whale answers.
 
 2026-12-28 · @kviz781 · [#4450](https://github.com/DenisSergeevitch/whales2human/pull/4450) · No discovery or translation check changed. [T-4450 · Body acceleration vs. ICI_med in pre-sonar S299R RC trains](theories/current/s299r-rc-odba-vs-ici-med.md) — 3,172 distinct pre-sonar trains across 15 tags / 12 dates (`P1 = -0.4216`, `p_day = 0.0005`, all four guards negative on every date; `SUPPORTED`). Stage 3 individual biosonar/kinematics; no listener or translation check changed.
+2026-12-28 · @hey-dmitri with OpenAI Codex · [#4484](https://github.com/DenisSergeevitch/whales2human/pull/4484) · No discovery changed and progress bar is unchanged. [T-4484](experiments/sonar-dose-forecast/README.md) tests strictly past measured sonar dose, not whale communication; 630 overlapping forecasts across seven recording groups (six supported); dose worsened held-group Brier 0.232504→0.233479; 198/199 local decoys matched/exceeded real; future dose better than past; no discovery changed. Reused encounters and the original contemporaneous association are not disproved.
 
 2026-12-29 · @ivanbaluta · [#4612](https://github.com/DenisSergeevitch/whales2human/pull/4612) · No discovery changed. [Depth at arrival](theories/failed/lag-bounds.md) rules out a 110 ms correction on one reused encounter under the direct path assumptions. A rate difference can pass the checks. Neither clock drift nor caller identity was measured.
+
+2026-12-28 · @lemonleks · [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485) · No discovery changed and the progress bar is unchanged. [North of Cape Hatteras the density map is low in spring, when sperm whale clicks are detected most often](theories/current/maps-when.md): one count by a public plan, mixed by its rule, and a look afterwards at spring at six recorders. It is about where and when sperm whales are heard off the US east coast and says nothing on what calls mean. It uses the same table of clicks as [T-2760](theories/current/dolphin-masking.md).
+
