@@ -78,6 +78,10 @@ The original scorer also mapped duplicate onsets in each direction separately. A
 
 The supplement command above prints the intermediate-offset and table-rounding results. The checker in the replay below runs the boundary regression.
 
+## Click-interval boundary and within-minute closure
+
+[Further review by @vivogf](https://github.com/DenisSergeevitch/whales2human/pull/4662#issuecomment-8182395107) found that binary subtraction could miss an exact 2 ms difference between click intervals of 0.200 s and 0.202 s. The scorer and checker now compare those intervals using exact decimal values. Regression cases cover the inclusive boundary, both sides of it, swapped intervals and equal intervals. Among 1,745 real cross-tag Focal pairs with equal click counts, the smallest maximum interval difference is 2.2129 ms. The correction leaves all counts and 230 endpoint comparisons unchanged. The review also counted 48/57 windows with at least 10 m of closure at some sample within the next minute, versus 41/57 at the fixed endpoint. The seven extra windows share a depth-order reversal on one date. This post hoc comparison uses the same encounters and keeps the frozen endpoint outcome as the primary result.
+
 ## Replay
 
 The [plan](plan.md) pins S19A from the Dominica Sperm Whale Project via Assayag, Gero, Paradise and Diamant, and six S06 v2 depths from Jacobs and colleagues (CC BY 4.0). Original annotation terms remain unclear. Only aggregate summaries are reported. See the [S19A](../../SOURCES.md#s19a-retagged-deployment) and [S06](../../SOURCES.md#s06-depth-and-posture) ledgers.

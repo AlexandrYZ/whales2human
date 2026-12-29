@@ -102,7 +102,8 @@ def clips_to_none(candidates, records, masked, timing):
             for (_, b_id, b_start, _, b_gaps) in b_rows:
                 if len(a_gaps) != len(b_gaps):
                     continue
-                if max(abs(x - y) for x, y in zip(a_gaps, b_gaps)) <= 0.002:
+                if max(abs(Fraction(str(x)) - Fraction(str(y)))
+                       for x, y in zip(a_gaps, b_gaps)) <= Fraction(1, 500):
                     contour_matches += 1
                     start_difference = Fraction(str(a_start)) - Fraction(str(b_start))
                     if abs(start_difference - Fraction(str(shift))) <= 2:
@@ -197,8 +198,30 @@ def check_duplicate_boundary():
         require_equal(checker[date]["no_conflict"], want, "checker duplicate boundary")
 
 
+def check_ici_boundary():
+    date, a, b, _, _ = cfg.PAIRS[0]
+    trace = np.zeros(2)
+    records = {tag: score.Record(trace, 10.0) for tag in cfg.WEAR}
+    counted_records = {tag: (trace, 10.0, np.zeros(3)) for tag in cfg.WEAR}
+    for a_ici, b_ici, expected in (
+        (0.2, 0.202, 0), (0.202, 0.2, 0), (0.2, 0.2, 0),
+        (0.2, 0.201999, 0), (0.201999, 0.2, 0),
+        (0.2, 0.202001, 2), (0.202001, 0.2, 2),
+    ):
+        codas = {tag: [] for tag in cfg.WEAR}
+        candidates = []
+        for tag, row, start, ici in [(a, 2, 12998.0, a_ici), (b, 3, 100.0, b_ici)]:
+            codas[tag].append(score.Coda(row, start, start + ici, (ici,)))
+            candidates.append((tag, row, start, start + ici, (ici,)))
+        scorer, _ = score.screens(codas, records, 0)
+        checker, _, _ = clips_to_none(candidates, counted_records, True, 0)
+        require_equal(scorer[date]["no_conflict"], expected, "scorer ICI boundary")
+        require_equal(checker[date]["no_conflict"], expected, "checker ICI boundary")
+
+
 def check_synthetic():
     check_duplicate_boundary()
+    check_ici_boundary()
     crossing = np.array([[19, 20, 6], [4, 5, 18]], dtype=float)
     expected = (0.0, 15.0, 12.0, 3.0, 3.0, 0.0, 0.0, True)
     require_equal(gap_table(crossing, True), expected, "synthetic matrix calculation")

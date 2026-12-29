@@ -4,6 +4,7 @@ Run from repository root: python -I -B experiments/deep-coda-gap-attribution/fol
 """
 
 from collections import defaultdict
+from decimal import Decimal
 from pathlib import Path
 import sys
 
@@ -88,6 +89,51 @@ def review_clock_and_rounding(codas, records, by_date):
           f" {observed_mean:.6f} -> {observed_mean:.2f}")
 
 
+def review_ici_and_within_minute(codas, by_date):
+    differences = [
+        max(abs(Decimal(str(x)) - Decimal(str(y))) for x, y in zip(a.intervals, b.intervals))
+        for _, tag_a, tag_b, _, _ in score.cfg.PAIRS
+        for a in codas[tag_a] for b in codas[tag_b]
+        if len(a.intervals) == len(b.intervals)
+    ]
+    print(f"Cross-tag equal-count contour pairs={len(differences)}"
+          f" minimum maximum ICI difference={1000 * min(differences):.4f} ms")
+
+    at_end = 0
+    anywhere = 0
+    extra_groups = set()
+    common_crossings = None
+    extra_n = 0
+    for day, rows in by_date.items():
+        for a_time, _, caller, t_c, other, t_r in rows:
+            if caller.rate != other.rate:
+                raise ValueError("Within-minute recount requires equal sample rates")
+            rate = caller.rate
+            ticks = range(round(60 * rate) + 1)
+            difference = [
+                caller.sample(t_c + tick / rate) - other.sample(t_r + tick / rate)
+                for tick in ticks
+            ]
+            initial_gap = abs(difference[0])
+            end_closes = initial_gap - abs(difference[-1]) >= 10
+            within_closes = initial_gap - min(map(abs, difference)) >= 10
+            at_end += end_closes
+            anywhere += within_closes
+            if within_closes and not end_closes:
+                extra_n += 1
+                extra_groups.add(day)
+                crossings = {
+                    (day, round(a_time * rate) + tick)
+                    for tick in ticks[1:]
+                    if difference[tick - 1] * difference[tick] < 0
+                }
+                common_crossings = crossings if common_crossings is None else common_crossings & crossings
+    total = sum(map(len, by_date.values()))
+    print(f"Closure >=10 m at endpoint={at_end}/{total} within-minute={anywhere}/{total}"
+          f" extra={extra_n} extra_dates={len(extra_groups)}"
+          f" depth-order crossings shared by extras={len(common_crossings or set())}")
+
+
 def main(csv_path, s06_folder):
     score.require_pin(csv_path, score.cfg.S19A)
     codas, _ = score.read_codas(csv_path)
@@ -109,6 +155,7 @@ def main(csv_path, s06_folder):
     print("All dates, spaced")
     tally(retained, 60)
     review_clock_and_rounding(codas, records, by_date)
+    review_ici_and_within_minute(codas, by_date)
 
 
 if __name__ == "__main__":

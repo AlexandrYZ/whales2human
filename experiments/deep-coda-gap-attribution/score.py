@@ -108,7 +108,8 @@ def read_records(folder):
 
 def same_intervals(a, b):
     return len(a.intervals) == len(b.intervals) and all(
-        abs(x - y) <= 0.002 for x, y in zip(a.intervals, b.intervals)
+        abs(Decimal(str(x)) - Decimal(str(y))) <= Decimal("0.002")
+        for x, y in zip(a.intervals, b.intervals)
     )
 
 
