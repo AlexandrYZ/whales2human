@@ -68430,9 +68430,10 @@ Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.
 - [Theory note](../theories/failed/s299r-focal-rc-pitch-mean-vs-ici-med.md) · [Frozen plan](s299r-focal-rc-pitch-mean-vs-ici-med/plan.md) · [Score](s299r-focal-rc-pitch-mean-vs-ici-med/score.py) · [Independent check](s299r-focal-rc-pitch-mean-vs-ici-med/check.py) · [PR #4887](https://github.com/DenisSergeevitch/whales2human/pull/4887)
 
 ```bash
+D=$(mktemp -d)
 python3 experiments/s299r-focal-rc-pitch-mean-vs-ici-med/score.py --self-test
-python3 experiments/s299r-focal-rc-pitch-mean-vs-ici-med/score.py --data-dir "$DATA_DIR" --json-out /tmp/s299r-focal-rc-pitch-mean-vs-ici-med.json
-python3 experiments/s299r-focal-rc-pitch-mean-vs-ici-med/check.py --data-dir "$DATA_DIR" --json-in /tmp/s299r-focal-rc-pitch-mean-vs-ici-med.json
+python3 experiments/s299r-focal-rc-pitch-mean-vs-ici-med/score.py --data-dir "$DATA_DIR" --json-out "$D/s299r-focal-rc-pitch-mean-vs-ici-med.json"
+python3 experiments/s299r-focal-rc-pitch-mean-vs-ici-med/check.py --data-dir "$DATA_DIR" --json-in "$D/s299r-focal-rc-pitch-mean-vs-ici-med.json"
 ```
 
-Expect: `NOT_SUPPORTED`, `P1=0.0407` (`p=0.4673`, `12` dates, `2905` rows), `CHECK_PASS max_diff=1.388e-17`.
+Expect: `NOT_SUPPORTED`, `P1=0.0407` (`p=0.4673`, `12` units, `2905` items), `CHECK_PASS max_diff=1.388e-17`.
