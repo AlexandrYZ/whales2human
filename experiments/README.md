@@ -21635,7 +21635,7 @@ The May pair addendum ([plan](w03-voices-may-plan.md)) needs `sw140b_Coda_27.fla
 
 Expect 3,933 detected clicks. The positive control is **32/74** (fails the 70 % rule), with **14,937** A6/b6 candidates at 6 start times. Verdict *ABSTAIN*. We kept the failed method as frozen rather than retuning it on this clip.
 
-[Whales avoid replying within two seconds](../theories/current/reply-gap.md) uses the S19A table (download as in the [voice marker audit](#voice-marker-audit)). Standard library only; about 10 s.
+[The shortage of starts within two seconds](../theories/current/reply-gap.md) uses the S19A table (download as in the [voice marker audit](#voice-marker-audit)). Standard library only; about 10 s.
 
 ```sh
 python3 -I experiments/reply_direction.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
@@ -21648,6 +21648,8 @@ Expect, on 10 dates:
 - **Δ:** −0.016, date bootstrap −0.162 to +0.328.
 
 Verdict *A supported*. The without-sw061b and no-voice-check runs give the same verdict. A second implementation written only from the [plan](reply-direction-plan.md) reproduced the counts. The plan's criterion for the travel-time explanation had the wrong sign; see the report.
+
+[Can a common clock pass rule A?](reply-wait/README.md) Two simulated whales with no access to each other's calls passed in 176 of 200 panels when half their blocks shared one clock. That example missed the shortage after removing close starts. With a [wider spread](reply-wait/README.md#a-wider-spread) chosen after the result, all five numbers fit separately at about 500 pairs. At [about 1,380 pairs](reply-wait/README.md#more-pairs) one was on the edge when a whale could not overlap itself. Their combination was unusual at both sizes.
 
 ## T-417 Quiet-wearer recruitment
 
