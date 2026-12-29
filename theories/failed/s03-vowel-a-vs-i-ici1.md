@@ -23,9 +23,10 @@ On `S03` Galapagos dates with `>= 3` `a`-vowel and `>= 3` `i`-vowel codas (`auto
 - Next decisive test: measure spectral-peak vs. timing structure on new individually attributed multi-tag recordings with pre-call listener baselines.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=8.674e-18`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=8.674e-18).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s03-vowel-a-vs-i-ici1/score.py --self-test
-python3 experiments/s03-vowel-a-vs-i-ici1/score.py --data-dir "$DATA_DIR" --json-out /tmp/s03-vowel-a-vs-i-ici1.json
-python3 experiments/s03-vowel-a-vs-i-ici1/check.py --data-dir "$DATA_DIR" --json-in /tmp/s03-vowel-a-vs-i-ici1.json
+python3 experiments/s03-vowel-a-vs-i-ici1/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-vowel-a-vs-i-ici1.json"
+python3 experiments/s03-vowel-a-vs-i-ici1/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-vowel-a-vs-i-ici1.json"
 ```

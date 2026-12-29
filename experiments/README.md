@@ -68430,9 +68430,10 @@ Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.
 - [Theory note](../theories/failed/s03-vowel-a-vs-i-ici1.md) · [Frozen plan](s03-vowel-a-vs-i-ici1/plan.md) · [Score](s03-vowel-a-vs-i-ici1/score.py) · [Independent check](s03-vowel-a-vs-i-ici1/check.py) · [PR #4750](https://github.com/DenisSergeevitch/whales2human/pull/4750)
 
 ```bash
+D=$(mktemp -d)
 python3 experiments/s03-vowel-a-vs-i-ici1/score.py --self-test
-python3 experiments/s03-vowel-a-vs-i-ici1/score.py --data-dir "$DATA_DIR" --json-out /tmp/s03-vowel-a-vs-i-ici1.json
-python3 experiments/s03-vowel-a-vs-i-ici1/check.py --data-dir "$DATA_DIR" --json-in /tmp/s03-vowel-a-vs-i-ici1.json
+python3 experiments/s03-vowel-a-vs-i-ici1/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-vowel-a-vs-i-ici1.json"
+python3 experiments/s03-vowel-a-vs-i-ici1/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-vowel-a-vs-i-ici1.json"
 ```
 
-Expect: `NOT_SUPPORTED`, `P1=0.0187` (`p=0.4366`, `15` dates, `267` codas), `CHECK_PASS max_diff=8.674e-18`.
+Expect: `NOT_SUPPORTED`, `P1=0.0187` (`p=0.4366`, `15` units, `267` items), `CHECK_PASS max_diff=8.674e-18`.
