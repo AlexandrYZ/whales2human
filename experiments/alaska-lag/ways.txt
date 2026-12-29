@@ -36,5 +36,5 @@ from to, r and the number of other years as far from zero
 CB : in the list of months 59 of 67 are out of step with the calendar
 GOA : in the list of months 62 of 70 are out of step with the calendar
 All-Site : in the list of months 21 of 85 are out of step with the calendar
-GOA, Adult Males, ONI 9 rows later, seasons left in: r squared 0.08196 p 0.0396 
-GOA, Adult Males, ONI 10 rows later, seasons left in: r squared 0.0796 p 0.0449 
+GOA, Adult Males, ONI 9 rows later, seasons left in: r squared 0.08196 p 0.0396 , r -0.286 . The same 9 months before the whales: r -0.179 p 0.17 
+GOA, Adult Males, ONI 10 rows later, seasons left in: r squared 0.0796 p 0.0449 , r -0.282 . The same 10 months before the whales: r -0.069 p 0.6 

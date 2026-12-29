@@ -145,7 +145,8 @@ if (a[2] == "ways") {
   for (k in 9:10) { # two published results that do not come out with the seasons taken out
     y <- presence$GOA[names(whales$GOA[, 1]), "Adult Males"]; n <- length(y)
     t <- cor.test(climate$ONI[names(y)][(1 + k):n], y[1:(n - k)])
-    cat("GOA, Adult Males, ONI", k, "rows later, seasons left in: r squared", signif(t$estimate^2, 4), "p", signif(t$p.value, 3), "\n")
+    b <- cor.test(climate$ONI[later(names(y), -k)], y)
+    cat("GOA, Adult Males, ONI", k, "rows later, seasons left in: r squared", signif(t$estimate^2, 4), "p", signif(t$p.value, 3), ", r", round(t$estimate, 3), ". The same", k, "months before the whales: r", round(b$estimate, 3), "p", signif(b$p.value, 2), "\n")
   }
 }
 if (a[2] == "groups") {
@@ -171,5 +172,5 @@ if (a[2] == "picture") {
   A <- pairs("GOA", "Inclusive", "PDO", 8, "later"); B <- pairs("GOA", "Inclusive", "PDO", 8, "calendar")
   head <- 'Sperm whales in the Gulf of Alaska and the PDO: as published the climate comes 8 to 26 months after the whales, r -0.55. With the climate eight months before the whales r is -0.18'
   writeLines(c(sprintf('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 340" font-family="Helvetica, Arial, sans-serif" role="img"><title>%s</title><style>.t{font-size:14px;font-weight:600;fill:#1f2933}.n{font-size:12px;fill:#52606d}.g{stroke:#d9e2ec}</style><rect width="930" height="340" fill="#fff"/>', head),
-    panel(A, 46, "As published: r = \u22120.55", "The climate comes 8 to 26 months after the whales", "#c2410c"), panel(B, 510, "The climate 8 months before the whales: r = \u22120.18", "Each point is a month: share of the hours with sperm whales", "#1f5fa8"), "</svg>"), "lag.svg", useBytes = TRUE)
+    panel(A, 46, "As published: r = \u22120.55", "The climate comes 8 to 26 months after the whales", "#c2410c"), panel(B, 510, "The climate 8 months before the whales: r = \u22120.18", "A point is a month: share of hours with whales, seasons taken out", "#1f5fa8"), "</svg>"), "lag.svg", useBytes = TRUE)
 }

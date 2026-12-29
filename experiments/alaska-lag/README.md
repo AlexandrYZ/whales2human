@@ -10,6 +10,8 @@
 
 ![Two pictures of the Gulf of Alaska. As published, with the PDO 8 to 26 months after the whales, r is −0.55. With the PDO eight months before the whales it is −0.18](lag.svg)
 
+*The seasons are taken out as in the paper, so a month can pass 100%.*
+
 ## What to cite
 
 | r of the PDO and all sperm whale detections, in brackets the months | Same month | "Eight-month lag" as published | PDO eight months before the whales |
@@ -43,9 +45,11 @@ Our rule, set before, was: at most 5% speaks for the PDO, 20% or more does not, 
 | `class` | As the authors tell them by their clicks. Inclusive: all sperm whale detections. Social Groups: presumably females and young. Mid-Size: large females or young males. Adult Males |
 | `index` | PDO, ONI (Oceanic Niño Index, for El Niño), NPGO (North Pacific Gyre Oscillation) |
 | `lag` | 0 is the same month. 8 to 12: months of the calendar where the climate comes first, rows of the paper's list of months where it comes after |
-| `printed_r` | As published. Empty: no significant result was reported. For Adult Males of the Gulf with ONI the paper prints r squared, 0.08196 and 0.0796, and we took the root with a minus |
+| `printed_r` | As published. Empty: no significant result was reported. For Adult Males of the Gulf with ONI at lags of 9 and 10 the paper prints r squared, 0.08196 and 0.0796. Here is the root, and **the minus is ours**, from our own r |
 | `climate_after_r`, `_p`, `_months` | In the order of the paper, by our count, with the number of months |
 | `climate_before_r`, `_p`, `_months` | **With the climate before the whales. For a lag use these** |
+
+**All columns of ours take the seasons out,** as the paper seems to have done everywhere but in the two cells given as r squared. For these two the table is no like-for-like correction. With the seasons left in, their r is −0.286 and −0.282 with the climate after the whales, and −0.179 and −0.069 with it before ([ways.txt](ways.txt)).
 
 With the climate first 9 of the 62 published results with a lag still have a p below 0.05, one of them with the other sign. 16 other results fall below 0.05 instead. The mean size of the 62 correlations goes from 0.37 to 0.14. This p takes each month as independent, and nothing is allowed for the many tests, so these 25 are not 25 established relations.
 
@@ -65,10 +69,10 @@ In [Figure S7](https://doi.org/10.1371/journal.pone.0285068.s007) the PDO begins
 
 ## How we know
 
-- **Without a lag we get all nine published correlations,** r and p to the last digit. By them we chose how to count ([lag.R](lag.R)): hours with whales over hours recorded, by month, and the seasons taken out of the logarithm with the function `stl` of R. The figures of the paper lack seven to ten months that have recordings, and these were lost after that step
+- **Without a lag we get all nine published correlations,** r and p to the last digit. By them we chose how to count ([lag.R](lag.R)): hours with whales over hours recorded, by month, and the seasons taken out of the logarithm with the function `stl` of R. The figures of the paper lack seven to ten months that have recordings. We found out which from the heights of the PDO bars in Figures S7 and S8, 61 and 75 bars, whose PDO we match within 0.01 in the mean ([figures.py](figures.py), [every bar](figure-months.csv)). The published numbers come out if these months are lost after that step
 - **With the climate after the whales** r is within 0.02 of the published one in 60 of 62 cells. In 59 r and p agree to the last digit. The two results given as r squared agree, with their p, if the seasons are left in. And one has p = 0.0016 in Table S3 and 0.016 in Figure S9, as we do ([pairs.txt](pairs.txt))
 - **With the climate before the whales** 1 of the 62 is within 0.02 if we count by rows of the list, and 2 by months of the calendar
-- **The points of a figure agree.** We read the 53 points of the panel "Inclusive, PDO" of Figure S10 off the picture. Each lies on a pair of a month of whales and a later PDO. With an earlier PDO 5 do ([points.txt](points.txt))
+- **The points of a figure agree.** We read the 53 points of the panel "Inclusive, PDO" of Figure S10 off the picture. At each of them there is a dot, and no dot is left over ([check](figures.txt), [pixels](points-s10-pixels.csv)). Each lies on a pair of a month of whales and a later PDO. With an earlier PDO 5 do ([points.txt](points.txt))
 - **Rows are not months.** The recorders had pauses, and the list of months closes them up. So eight rows further down is eight months in 16 of the 53 pairs, and 10 to 26 months in the others. The seasons were taken out of the same list. After the first pause it is out of step with the calendar, at CB in 59 of 67 months
 - **A second AI agent,** GPT-6.3 Astra, wrote a program of its own without seeing ours, tried other orders of the dates, and came to the same one. It also found the better way to count the recorded hours, and we counted everything again with it. The [plan](plan.md#outcome-28-december-1947-to-2010-utc) says what changed
 
@@ -90,6 +94,7 @@ We know of what the numbers are made, not how it came about. The authors' progra
 # IN: AllSites_HourlyBinaryData.csv from Dryad and pdo.txt, nino34.txt, npgo.txt. inputs.sha256 says where our versions come from
 for what in pairs points right years ways groups; do Rscript lag.R IN $what > $what.txt; done
 Rscript lag.R IN picture
+python3 figures.py points IN && python3 figures.py months IN   # what we read off the figures. Needs numpy, pandas, Pillow, and s007, s008, s010 in IN
 ```
 
-R 4.6, nothing but base R, some seconds.
+R 4.6, nothing but base R, some seconds. `lag.R` does not need the figures.

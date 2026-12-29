@@ -65,7 +65,7 @@
 <circle cx="269.0" cy="205.1" r="4" fill="#c2410c" fill-opacity="0.75"/>
 <path d="M74.9 180.6L424.5 272.3" stroke="#c2410c" stroke-width="2.5"/>
 <text x="246.0" y="326.0" class="n" text-anchor="middle">PDO index</text>
-<text x="510.0" y="24" class="t">The climate 8 months before the whales: r = −0.18</text><text x="510.0" y="44" class="n">Each point is a month: share of the hours with sperm whales</text>
+<text x="510.0" y="24" class="t">The climate 8 months before the whales: r = −0.18</text><text x="510.0" y="44" class="n">A point is a month: share of hours with whales, seasons taken out</text>
 <path d="M510.0 292.0H910.0" class="g"/><text x="504.0" y="296.0" class="n" text-anchor="end">0%</text>
 <path d="M510.0 242.0H910.0" class="g"/><text x="504.0" y="246.0" class="n" text-anchor="end">25%</text>
 <path d="M510.0 192.0H910.0" class="g"/><text x="504.0" y="196.0" class="n" text-anchor="end">50%</text>
