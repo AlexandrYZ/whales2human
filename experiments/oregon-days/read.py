@@ -6,6 +6,8 @@ python3 read.py table OUT BUOY          recordings.csv, trains.csv, days.csv and
 python3 read.py again                   makes days.csv and months.csv once more from recordings.csv in this folder, and stops if they are not the same. Then what the two AI models say, counted
 python3 read.py draw RAW OUT BLIND      pictures of all recordings with a whale that no reviewer has seen yet, mixed with 48 without. From recordings.csv in this folder. The key goes to OUT/key-days.csv
 python3 read.py judged OUT A.csv B.csv  their answers, in days-judged.csv. With it in this folder, table fills the columns of the reviewers
+python3 read.py alike RAW OUT BLIND     60 recordings with a whale and 60 without, all cut by the same rule, so that the picture does not hang on the answer of the program. The key goes to OUT/key-alike.csv
+python3 read.py told OUT A.csv B.csv    what the reviewers say of these, in alike.csv
 """
 
 import pathlib
@@ -152,6 +154,27 @@ def draw(raw, out, blind):
     judges.pictures(pd.concat([new, *none]).sample(frac=1, random_state=int(r.integers(1 << 30))).reset_index(drop=True), raw, out, blind, "key-days.csv")
 
 
+def alike(raw, out, blind):
+    """For a recording with a whale the reviewers see the loudest train that the program has found, for one without the 40 loudest sounds. Here both are cut as if no train had been found"""
+    t = pd.read_csv(HERE / "recordings.csv")
+    t = t.assign(date=t.date_utc, time=t.begin_utc.str[11:19], season=t.date_utc.str[:7], odd=t.whale, yes=0)
+    r = np.random.default_rng(535)
+    some = pd.concat([t[t.whale == v].sample(60, random_state=int(r.integers(1 << 30))) for v in (1, 0)])
+    judges.tell.SLOTS = "../oregon-days/grid"
+    judges.pictures(some.sample(frac=1, random_state=int(r.integers(1 << 30))).reset_index(drop=True), raw, out, blind, "key-alike.csv")
+
+
+def told(out, a, b):
+    k = pd.read_csv(out / "key-alike.csv")
+    k = pd.DataFrame(dict(begin_utc=k.date + "T" + k.time + "Z", whale=k.odd.astype(int))).assign(**{m: k.number.map(pd.read_csv(f).set_index("number").answer.str.strip()) for m, f in zip(MODELS, (a, b))})
+    assert k[list(MODELS)].isin(judges.ANSWERS).all(axis=None), "an answer is missing"
+    save(k.sort_values("begin_utc"), "alike.csv")
+    yes = k[list(MODELS)] == judges.ANSWERS[0]
+    for v in (1, 0):
+        x = yes[k.whale == v]
+        print(f"{len(x)} recordings {'with' if v else 'without'} a whale by the rule, cut alike: both models say sperm whale {x.all(axis=1).sum()}, one of them {(x.sum(axis=1) == 1).sum()}")
+
+
 def by_day(t, archive):
     """A row for each day of the archive, UTC. A day has an answer if two of its recordings count"""
     yes = (t.whale == 1).astype(int)
@@ -273,5 +296,5 @@ def wind(buoy):
 
 
 if __name__ == "__main__":
-    todo = {"again": again, "wind": wind, "run": lambda raw, out, k=0, n=1: run(raw, out, str(k), str(n)), "table": table, "draw": draw, "judged": lambda out, a, b: judges.answers(out, a, b, "key-days.csv", "days-judged.csv")}
+    todo = {"again": again, "wind": wind, "run": lambda raw, out, k=0, n=1: run(raw, out, str(k), str(n)), "table": table, "draw": draw, "judged": lambda out, a, b: judges.answers(out, a, b, "key-days.csv", "days-judged.csv"), "alike": alike, "told": told}
     todo[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
