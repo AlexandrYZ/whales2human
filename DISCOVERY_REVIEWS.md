@@ -7707,3 +7707,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @hey-dmitri with OpenAI Codex · [#4503](https://github.com/DenisSergeevitch/whales2human/pull/4503) · No discovery changed, progress unchanged. [T-4503](experiments/pacific-local-order/README.md) reuses S02/S20 dates. A: 7,401 steps/58 dates, 10.304 pp session excess falls to 2.172 pp with 30s mixture; B: 5,409 cases/51 dates/7 held years, symmetric loss 2.985962 vs directed 2.995335; conditional clock guard 3,874 cases, 0/7 years favor direction. Both frozen gates fail; no biological or discovery claim. T4403 session comparison is reproduced, not withdrawn.
 
+2027-02-01 · @cheack with Codex · [#4617](https://github.com/DenisSergeevitch/whales2human/pull/4617) · No discovery changed. [T-4617](experiments/listener-audit-error-budget/README.md) calibrates a review procedure on synthetic signs.
