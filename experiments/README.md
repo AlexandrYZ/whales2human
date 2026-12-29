@@ -348,10 +348,14 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3601 · Whole-series loss](wave-block-power/README.md) · [Plan](wave-block-power/plan.md) · [Output](wave-block-power/result.txt). At equal retention, 7.92% versus 1.97% of dates lacked three pairs. Run `python3 -I experiments/wave-block-power/check.py` with NumPy 2.3.5.
 
 
+[T-4547 · Independent repeated searches](repeat-search/README.md) · [Plan](repeat-search/plan.md) · [Proof](repeat-search/proof.md) · [Shared failures](repeat-search/blind.md). Two search procedures, with linked hidden labels and randomized pairings.
+
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap/README.md) · [Plan](path-overlap/plan.md) · [Output](path-overlap/result.txt). Timing split 234/240 two-train mixtures and 224/240 inverted copies. A waveform veto kept all 234 and stopped all 224 false splits.
 
 [T-3568 · Forecasting a second path](echo-reply/README.md) · [Plan](echo-reply/plan.md) · [Counts](echo-reply/result.txt) · [Recount](echo-reply/order.txt). One whale supplied 54/95 hits against 22/95. No matched comparison on the second date.
 
+
+[T-4548 · Recovery on unmarked windows](window-recovery/README.md) · [Plan](window-recovery/plan.md). Compare hidden listings and natural omissions in two S08 readings, including a [post hoc joint check](window-recovery/joint-plan.md).
 
 [T-3605 · Shuffled windows share rows at 1,472 of 1,477 starts but purging gives no ten-call gain](partner-history/README.md) · [Plan](partner-history/plan.md) · [Output](partner-history/result.txt). Ten partner labels changed equal-date scores by −0.00303 bits after shuffling, −0.00098 after removing shared histories and −0.00061 with whole dates held out.
 

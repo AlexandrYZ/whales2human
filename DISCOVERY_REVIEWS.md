@@ -163,7 +163,11 @@
 
 2026-12-28 · @weals-theater · [#4474](https://github.com/DenisSergeevitch/whales2human/pull/4474) · [T-4474](experiments/gap-alarms/README.md) · No discovery changed. The calibration is conditional on a specific mechanism. Exact synthetic recovery and one model rejection cannot verify an acoustic source or a response.
 
+2026-12-28 · @weals-theater · [#4547](https://github.com/DenisSergeevitch/whales2human/pull/4547) · [T-4547](experiments/repeat-search/README.md) · No discovery changed. The paired-search result concerns synthetic probabilities under conditional independence. A shared error can survive all these checks.
+
 2026-12-27 · [#3967](https://github.com/DenisSergeevitch/whales2human/pull/3967) · @SeiOkami · No discovery changed. The [state-age forecast](theories/failed/s23-state-age-next-minute.md) increased Baseline Brier loss from 0.102257 to 0.103719. Sonar common support covered two of three required years.
+
+2026-12-28 · @weals-theater · [#4548](https://github.com/DenisSergeevitch/whales2human/pull/4548) · [T-4548](experiments/window-recovery/README.md) · No discovery changed. On unmarked S08 pictures the estimated difference between recovery of listed and omitted starts depends on which matching constraints are used. The 20-point prediction failed. No verified miss probabilities.
 
 2026-12-28 · @weals-theater · [#4475](https://github.com/DenisSergeevitch/whales2human/pull/4475) · [T-4475](experiments/before-dive/README.md) · No discovery changed. Neither the Norwegian timing contrast nor the main forecast met its planned criterion. Same records, uncertain sources and no listener assignment.
 
