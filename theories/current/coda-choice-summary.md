@@ -20,7 +20,7 @@ A *coda* is a short sequence of clicks. Some studies group codas by count alone.
 
 ## Which prediction are you testing?
 
-At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues after click five. Adding whether A reached six to B’s prefix and history reduced mean squared error by .000165 on seven reused dates, below the .005 target.
+At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues after click five. Adding whether A reached six to B’s prefix and history reduced mean squared error by .000165 on seven reused dates, below the .005 target. When [only marks visible on one recorder](sixth-selection.md) were used, adding A raised error by .002517. The sign depends on disputed credit and an incomplete interval series.
 
 [Conditioning on recording and previous count](sixth-context.md) leaves only five groups in which the number of joint sixths can change.
 
@@ -56,7 +56,7 @@ For [two initiators and a third voice](third-coda.md), the next recorded type ma
 
 ## What would change the answer?
 
-[T-3160](historical-count-clock.md) found eight earlier Dominica dates with enough different counts for the approach comparison under an ideal ordering. Only four could qualify even granting every indexed clip link. No verified sequence emerged from the surviving indexed fragments.
+[T-3160](historical-count-clock.md) found eight earlier Dominica dates with enough different counts for the approach comparison under an ideal ordering. Only four could qualify even granting every indexed clip link. No verified sequence emerged from the surviving indexed fragments. On 23 January 2005, [allowing two separate returns and one new time offset](../../experiments/count-fragment-order/README.md) leaves six candidates. All six contradict the samples if the cuts come from one unchanged mono channel.
 
 Look for unused encounters with independently identified callers, verified arrivals and continuous coverage. Seek cases where the two histories disagree, including uncommon counts. [Switching classifiers](copy-verdict.md) can remove the choice itself. A [later call from A](../failed/coda-context.md#a-flaw-in-our-plan-and-what-the-test-could-have-seen) might reflect B’s answer, so it cannot by itself separate copying from shared activity.
 
