@@ -34798,6 +34798,8 @@ Shape, energy and delayed windows each recovered 10/22 exact orders on two recei
 
 [Disjoint named-roster follow-up](disjoint-roster-repertoire/README.md) uses the S01 CSV only and provides its own replay and independent check.
 
+[Exact-form span follow-up](s01-disjoint-roster-exact-form-span-transfer/README.md) includes the S01 replay and an independent recount of matched donor comparisons.
+
 Python 3.11+, openpyxl 3.1.5. Set `D` to a directory outside the repository.
 Save the linked inputs ([S82R](../SOURCES.md#s82r-recording-identifiers)) unchanged at
 the paths below. The script checks SHA-256. No manual decisions.
