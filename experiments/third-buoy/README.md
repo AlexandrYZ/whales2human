@@ -153,6 +153,87 @@ limit, and cases over the 20 m allowance. The last restriction uses
 only flanks. See also @meowfield's geometry screen in
 [the earlier Norway study](../s09_3of4_pace.py).
 
+## Separate replay of the fixed supplement
+
+Use **another** empty directory EXTRA outside the checkout. The first
+240 seconds of the first listed full segment on each of eight dates
+come from [#1469](../s09-3of4-pace-slices.tsv). They share no seconds
+with the first panel. Dec 24 and 29 and Jan 2, 4, 8 and 11 share
+dates with it. Dec 7 starts at 08:25 UTC and ends before the failure.
+Dec 11 uses the morning file. No selection by the present scores.
+These are previously examined encounters, including the earlier wave
+and zero-window studies. The 32 converted arrays require 1.97 GB plus
+space for the original compressed bytes and intermediate arrays.
+
+```sh
+python -I experiments/third-buoy/audio.py EXTRA experiments/third-buoy/supplement
+python -I experiments/third-buoy/run.py EXTRA pairs experiments/third-buoy/supplement
+python -I experiments/third-buoy/check.py EXTRA pairs EXTRA
+python -I experiments/third-buoy/run.py EXTRA third experiments/third-buoy/supplement
+python -I experiments/third-buoy/check.py EXTRA third EXTRA
+python -I experiments/third-buoy/score.py EXTRA supplement
+python -I experiments/third-buoy/visible.py EXTRA experiments/third-buoy/supplement
+python -I experiments/third-buoy/separation.py EXTRA experiments/third-buoy/supplement
+```
+
+For a quick recount without downloading audio, run
+`python -I experiments/third-buoy/score.py experiments/third-buoy/supplement supplement`
+and `python -I experiments/third-buoy/visible.py experiments/third-buoy/supplement`.
+The last separation command can also run on its own. It requests only
+the catalogue and the [trajectory ranges](supplement/tracks.csv) if
+absent. It compares the source values to 30 previously published rows
+from [earlier windows](../s09-3of4-pace-buoys.tsv) and
+[zero windows](../s09-3of4-pace-zero-buoys.tsv). Only Dec 7, Dec 29 and
+Jan 2 have such overlapping rows. The four Top channels at file seconds
+1880–1890 on Dec 29 exactly matched the four 10 s digests of #1469.
+The new [slice pins](supplement/slices.csv) cover all channels.
+
+All 32 unconverted matrices matched native HDF5 reads and 2,560
+time-grid samples matched the direct resampling check above. We checked
+both panels with the original Blake code. A replay in empty results
+directories with verified converted files reproduced all six output
+tables per panel after normalizing line endings. The [supplementary
+A/B/C lock](https://github.com/Serouce/whales2human/commit/9dd18a3343c5f769793be23c0702449a3c23b924)
+precedes D. The same reduced flanks file as above for these 12 gaps
+has SHA-256
+`47a59aef5af6b4e2424b0dcb80cfe50d09882d6446dbed0643d133cc4bb3818d`.
+Again the reduced and full inputs gave identical D output tables.
+
+The columns in [pairs](supplement/pairs.csv), [gaps](supplement/gaps.csv),
+[D counts](supplement/third.csv), [matches](supplement/matches.csv),
+[visible cases](supplement/visible.csv) and [visible D counts](supplement/visible-d.csv)
+have the same meanings as above. Use the local output folder for the
+independent check. The audio command records the panel there and refuses
+a different manifest. Do not append one panel to the other.
+
+Expect 9 vs 7 hits in 12 gaps, one D comparison and 10 vs 3 joint
+matches in ten visible controls. None of the three counts is sufficient
+for the corresponding decision. Removing gaps recovered by either
+change of detector settings gives 5 vs 6 in eight.
+
+### Recheck only the Jan 4 pulse
+
+```sh
+python -I experiments/third-buoy/case.py
+python -I experiments/third-buoy/case.py EXTRA
+```
+
+The first command reads rows only. The second can start in an empty
+directory outside the checkout. It downloads only the Jan 4 C audio,
+the catalogue and the supplement track ranges. It rechecks the C
+waveform and separations. Verifying the three other buoys' original
+detections still needs the full replay.
+
+The [case](case.py) was chosen after scoring. Use the ordinary detector's
+four-channel power on the original grid, before alignment. Compare the
+maximum from sample 2,195,262 through 2,195,390 inclusive with the
+median at every eighth sample in [137,138) s and [136.5,137.5) s.
+The ratios are 14.978661 and 16.333197. The shifted ordinary detector
+finds sample 2,195,327. The row's `power` of 30.9156 uses aligned side
+channels and another reference. Both shifted-time probes also hit.
+The same script prints all pairwise worst excesses for the Jan 4
+example and the contradictory Dec 29 flanks.
+
 ## Sources and overlap
 
 [S09 WhaleSonic](../../SOURCES.md#s09-whalesonic), Jörg Rychen et al.,

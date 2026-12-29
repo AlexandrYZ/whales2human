@@ -7,8 +7,12 @@ time before trusting the link.** On eleven four-minute excerpts in
 northern Norway, the [Blake rule](https://github.com/DenisSergeevitch/whales2human/pull/4624)
 pointed to a coherent pulse in **38 of 41** selected detector gaps.
 The best alternative found **23**. A third buoy could adjudicate just
-two of those hits and halfway also matched both. Automatic repair of
-click lists remains untested.
+two of those hits and halfway also matched both. In eight further
+excerpts the score was **9 of 12 vs 7**, too few for a separate
+verdict. One additional gap had a D match. The ordinary detector
+[recovered that pulse](#the-same-pulse-crosses-the-gate) when its
+noise window shifted by half a second. Automatic repair of click
+lists remains untested.
 
 [Plan and decisions](../../experiments/third-buoy/plan.md) ·
 [Data, code and checks](../../experiments/third-buoy/) ·
@@ -160,10 +164,93 @@ At C sample 2,678,484 the projection and mapped D time agreed exactly,
 but the C mark came 12.375 ms later. The distance check cannot resolve
 all paths.
 
-## Fixed supplement
+## Eight further excerpts
 
-The two D comparisons triggered the eight [preselected further excerpts](../../experiments/third-buoy/plan.md).
-The separate replay is in progress. It cannot change the main decisions.
+The two D comparisons triggered the [fixed supplement](../../experiments/third-buoy/plan.md).
+We used eight disjoint four-minute intervals from @meowfield's
+[#1469](../../experiments/s09-3of4-pace-slices.tsv). Six dates repeat.
+The closest starts are 12 minutes apart. Animals and conditions may
+repeat. We [locked the new pairs](https://github.com/Serouce/whales2human/commit/9dd18a3343c5f769793be23c0702449a3c23b924)
+before running D with just the four target flanks. No pooling.
+
+The 631 sequences produced 130 links, 122 unique within a direction,
+115 after collapsing the witnesses. The two shifted searches left three
+and zero. Of the 115, 25 were crowded and 78 had one ordinary mark.
+The projection found a pulse in 77 of those 78 and predicted the mark
+within 4 ms in 73. That left just 12 [gaps](../../experiments/third-buoy/supplement/gaps.csv).
+
+| Date | Gaps | Projection | Local tempo | Halfway | Mirror | Single D marks in gaps | Visible controls with one D mark |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dec 7 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Dec 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Dec 24 | 1 | 0 | 0 | 0 | 0 | 0 | 2 |
+| Dec 29 | 6 | 4 | 4 | 3 | 3 | 0 | 0 |
+| Jan 2 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
+| Jan 4 | 2 | 2 | 1 | 1 | 1 | 1 | 2 |
+| Jan 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Jan 11 | 2 | 2 | 1 | 1 | 1 | 0 | 0 |
+| **Total** | **12** | **9** | **7** | **5** | **5** | **1** | **10** |
+
+**Transfer inconclusive.** The margin shrank to 16.7 points, four
+wins, six ties and two losses against local tempo. Removing one date
+left 10–33.3 points. Whole-date resampling gave 0–45.5 points. No
+adjacent dates here. Just nine file directions and 12 gaps against
+minima of ten and 40. A, B and C contributed 4/5, 1/2 and 4/5 hits
+vs 4, 2 and 1. The advantage fails on two targets.
+
+* On disjoint searches the score was 7 vs 5 in ten. Moving 120 ms
+  either way gave two hits each in 12. Reversing direction gave none.
+  Keeping every witness gave 11 vs 9 in 15. No retained projected
+  windows overlapped. Requiring clear windows left 8 vs 6 in 11.
+* Both hits wholly below the power gate reappeared with shifted
+  noise boundaries. Two other hits reappeared with shorter spacing.
+  **The remaining eight gave 5 vs 6.** The entire net lead came from
+  gaps sensitive to the detector settings. On Dec 24 the probe failed
+  even with power 620 times background. Its weakest side correlation
+  was negative.
+
+**Third buoy inconclusive.** Eleven gaps had no D link. One had
+a single D mark. Neither shift had a link. Removing Jan 4 removes
+the only comparison. The [visible control](../../experiments/third-buoy/supplement/visible.csv)
+also fell short of 20 cases on four dates. Of 78, 66 had no link,
+two had crowded D middles and ten on three dates had one. No shifted
+links. The joint score was 10/10 vs 3 for local tempo and zero for
+halfway and mirror. It was 7 vs 3 on disjoint windows and 5 vs 1
+counting each D mark once. Dropping a date left 62.5–75 points,
+resampling gave 50–100. The gap mark on D appears in two of these
+controls. The Dec 18 gap mark also appears twice among the main
+controls.
+
+### The same pulse crosses the gate
+
+On Jan 4 the retained A sequence predicted C sample **2,195,326**.
+The unused second witness B predicted **2,195,327**. Both probes
+picked **2,195,327**. The D mark projected to **2,195,329**, just
+0.125 ms from the peak. Local tempo missed the D time by 8.31 ms,
+halfway by 9.81 and mirror by 19.38. Only the projection passed the
+4 ms timing test. All six pairwise delays fit the nominal spacing
+at all five times. Even here both 120 ms probes found other pulses.
+A waveform hit alone does not select the beat.
+
+We [inspected this case](../../experiments/third-buoy/case.py) after
+scoring. On the unchanged C waveform the ordinary four-channel power
+peaked at **14.979** times the background from seconds 137–138,
+just below the 15-fold gate. Starting the noise window half a second
+earlier gave **16.333**. The resulting 12.13 dB also cleared the
+11.8 dB cut. The ordinary detector then marked the exact same sample.
+One apparent pause depends on where a software window begins. This
+case was selected because D linked. It gives no frequency estimate.
+
+### A second way for two estimates to agree
+
+In the Dec 29 supplement, B and C predicted A samples 2,950,950
+and 2,950,949. Both probes missed. The surrounding times exceed the
+direct-path bound by up to **1,604 m** for A–B and **1,414 m** for
+A–C. All three alternatives found pulses there. This was the only
+flagged retained gap. A visible pair on Dec 24 also exceeded the
+allowance. Neither had a D link. Keeping only admissible flanks gives
+9 vs 6 in 11 gaps and the same 10 vs 3 visible joint matches. Those
+diagnostics leave the published scores and decisions unchanged.
 
 ## What to try next
 
