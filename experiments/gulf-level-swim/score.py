@@ -16,7 +16,7 @@ PATHS = {
     "depths": ("gulf-fast-start/deployments", "3546563e0e06c66ff98c9a58d9aa6fba84fdd5a55991693ec6ebc30bc90cbedb"),
 }
 MOMENTS = (0, *range(-2880, -899, 180), *range(900, 3241, 180))
-NAMES = ("raw", "parent steep", "level screen ±3 ms", "level screen exact fit")
+NAMES = ("raw", "parent steep", "level screen 3 ms", "level screen exact fit")
 MAX_TRAVEL = 120 / (1 - 2 / 1450)
 
 
@@ -137,13 +137,12 @@ def summarize(encounters, counts):
           f"{len(components)} date groups (largest {max(map(len, components))}), "
           f"{len(deployments)} deployments (largest {max(map(len, deployments.values()))})")
 
-    contrasts = None
     for index, name in enumerate(NAMES):
         values = {}
         totals = [Counter(), Counter()]
         for (key, moment), tally in counts.items():
             column = tally[index]
-            values[key, moment] = (column[1] - column[-1]) / (tally[0].total() + 3)
+            values[key, moment] = (column[1] - column[-1]) / (sum(tally[0].values()) + 3)
             totals[moment != 0].update(column)
 
         calls = {key: values[key, 0] for key in encounters}
@@ -153,7 +152,7 @@ def summarize(encounters, counts):
         print(f"{name}: {mean(calls.values()):+.6f} vs {mean(controls.values()):+.6f}, difference {effect:+.6f}")
         for label, total in zip(("call", "control"), totals):
             print(f"  {label} piece appearances: {total[1]} positive, {total[-1]} negative, "
-                  f"{total[0]} zero, {total[None]} abstentions, {total.total()} total")
+                  f"{total[0]} zero, {total[None]} abstentions, {sum(total.values())} total")
         if index == 2:
             limits = bootstrap(contrasts, components)
             deletion = [
@@ -171,7 +170,6 @@ def summarize(encounters, counts):
             elif min(limits[0], *deletion[0], *deletion[1]) > 0:
                 verdict = "positive and robust"
             print(f"  screen verdict: {verdict}")
-    return contrasts
 
 
 if __name__ == "__main__":
