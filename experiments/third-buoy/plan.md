@@ -208,3 +208,42 @@ treated a positive multiple of 65535 as zero. The Dec 19 Rec-C Tetra-B
 second at file offset 648 exposed the difference. Corrected the one's
 complement representation and verified the full slice against native
 HDF5 before scoring. No block was skipped.
+
+## 29 December 2026 · positive control chosen after the first two tests
+
+The main result was 38/41 vs 23/41 for local tempo. Only two of the
+38 hits had a comparable D mark. Both q and halfway agreed with both.
+That triggers the eight specified additional slices. At this point
+supplementary acquisition has begun. No supplementary scores and no
+D comparisons on visible T middles have been computed. We already know
+365 of 380 T marks alone were near q on the main panel.
+
+Do we have enough resolution on D to distinguish the times even when T
+has a visible middle? Add a **separate positive control**. It does not
+change either gap test, select a replacement for D or relax any gate.
+The idea is retrospective on the main panel. Use the same check on the
+supplement, keeping the panels separate.
+
+* Take the retained visible T cases from the original pair step, no
+  filter on waveform hits or timing. Withhold the time of the single T
+  mark from matching. Use only date, T and p,a,b,n to find D flanks.
+  Repeat the original third-buoy match and ±5 s controls, including
+  one-to-one competition among these visible cases per file and T.
+  Keep all missing and ambiguous cases. D has already been processed
+  in the main gap check. It never supplies a prediction.
+* Among cases with one D mark, report timing within 64 samples of r for
+  each of q, halfway, linear and mirror, then count each prediction
+  that is within 64 of **both** r and the ordinary T mark. This joint
+  score is the control of interest. Also report how often r and the T
+  mark are within 64 of each other. We withhold times only after the
+  ordinary detections. Their existence conditions this easier task.
+* Use the same day and adjacent-day resampling, disjoint subset and
+  individual day deletions. Count one use of each D mark as a check,
+  alphabetically first T then earliest a. To interpret a positive control
+  require ≥20 comparisons on ≥4 dates, ≥5 disjoint, more than twice the
+  shifted D links at either shift. Require a majority of joint q matches,
+  ≥10 points gain over the highest aggregate alternative, positive on
+  disjoint cases and after each date deletion. Otherwise call it failed
+  with enough comparisons, inconclusive with fewer. No inference from
+  visible cases to the probability a gap is a pause or to the correctness
+  of a proposed insertion.
