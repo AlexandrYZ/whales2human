@@ -5,9 +5,11 @@ import csv
 import io
 import math
 import random
+import subprocess
 import sys
 import tempfile
 import unittest
+from itertools import product
 from fractions import Fraction as F
 from pathlib import Path
 
@@ -18,10 +20,115 @@ import parallax as p
 import summary
 import witness
 import check_lean
+import delays
 
 ROOT = Path(__file__).resolve().parent
 
 PICKS = geo.load_picks(ROOT / "lags.csv")
+
+
+class FirstArrivals(unittest.TestCase):
+    def test_stations_and_strict_thresholds(self):
+        # P and Q trade places between cases. Compute thresholds from the archived picks.
+        for case, p_id, q_id, upper, lower in [
+            (9, 705, 384, F(184463, 5800), F(-194)),
+            (18, 384, 705, F(178571, 5800), F(-2629, 16)),
+        ]:
+            clock = delays.clock(PICKS, case)
+            self.assertEqual((clock.p, clock.q), (p_id, q_id))
+            self.assertEqual((clock.upper, clock.lower), (upper, lower))
+            eps = F(1, 10**9)
+            self.assertEqual(clock.scores(upper, lower), (15, 15))
+            self.assertTrue(clock.passes(upper - eps, lower + eps))
+            self.assertFalse(clock.passes(upper, 0))
+            self.assertFalse(clock.passes(0, lower))
+            self.assertFalse(clock.passes(upper + eps, 0))
+            self.assertFalse(clock.passes(0, lower - eps))
+
+    def test_independent_common_shifts(self):
+        for case in c.GAPS:
+            clock = delays.clock(PICKS, case)
+            for shifts in [(0, 0), (40, 60), (F(8001, 4), F(3, 16))]:
+                p, q = shifts
+                self.assertEqual(
+                    clock.measured({clock.p: (p, p), clock.q: (q, q)}), clock.scores(0, 0)
+                )
+                self.assertEqual(
+                    clock.measured({clock.p: (p + 40, p + 10), clock.q: (q + 2, q + 7)}),
+                    clock.scores(30, -5),
+                )
+            self.assertTrue(clock.passes(30, -5))
+            self.assertFalse(clock.passes(40, 0))
+            self.assertFalse(clock.passes(0, -200))
+
+    def test_original_rectangle_and_pick_budget(self):
+        for case in c.GAPS:
+            clock = delays.clock(PICKS, case)
+            ab, ba = clock.scores(25, -25)
+            self.assertEqual(min(ab, ba), p.matched(PICKS, case)[1])
+            self.assertEqual(ba, c.long_gap(case))
+            # Start with the two individual delays, pick-error signs and 64-tick
+            # gap extremes. The old allowance must not be charged a second time.
+            z = F(438213 if case == 9 else 422896, 10**6)
+            gaps = c.GAPS[case]
+            for ap, bp, aq, bq in product((0, 25), repeat=4):
+                scores = clock.measured({clock.p: (ap, bp), clock.q: (aq, bq)})
+                for direction, (g, w, first, second) in enumerate(
+                    [(gaps[clock.p], 250 * z, ap, bp), (-gaps[clock.q], F(0), bq, aq)]
+                ):
+                    latest = max(
+                        F(g + tick, 16) + first - second + e1 - e2
+                        for tick, e1, e2 in product((-64, 64), (-2, 2), (-2, 2))
+                    )
+                    self.assertEqual(scores[direction], (1000 * w - 1450 * latest - 20000) / 1470)
+                    self.assertGreaterEqual(scores[direction], (ab, ba)[direction])
+
+    def test_decision_is_not_rounded(self):
+        nine, eighteen = (delays.clock(PICKS, i) for i in (9, 18))
+        self.assertTrue(nine.passes(31, 0))
+        self.assertFalse(eighteen.passes(31, 0))
+        self.assertTrue(nine.passes(F("31.8039"), 0))
+        self.assertFalse(nine.passes(F("31.804"), 0))
+        self.assertTrue(eighteen.passes(F("30.7881"), 0))
+        self.assertFalse(eighteen.passes(F("30.7882"), 0))
+
+    def test_delays_command(self):
+        def run(*args):
+            return subprocess.run(
+                [sys.executable, "-ISB", str(ROOT / "delays.py"), *args],
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+
+        # The physical station IDs stay fixed when the two roles switch between dates.
+        same = ("--at-384", "40", "40", "--at-705", "31", "0")
+        nine = run("9", *same)
+        self.assertEqual(nine.returncode, 0, nine.stderr)
+        self.assertIn("delta705=31 delta384=0", nine.stdout)
+        self.assertIn("both>15=True", nine.stdout)
+        boundary = run("18", "--at-384", "0", "0", "--at-705", "0", "2629/16")
+        self.assertEqual(boundary.returncode, 0, boundary.stderr)
+        self.assertIn("BA=15.000000 both>15=False", boundary.stdout)
+        for args in [
+            ("9", "--at-705", "0", "0"),
+            ("9", *same[:-1], "1/0"),
+            ("9", *same[:-1], "-1"),
+        ]:
+            fail = run(*args)
+            self.assertEqual(fail.returncode, 2)
+            self.assertNotIn("Traceback", fail.stderr)
+            self.assertNotIn("both>15=", fail.stdout)
+
+    def test_receiver_input_contract(self):
+        clock = delays.clock(PICKS, 9)
+        for pair in [
+            {384: (0, 0)},
+            {384: (0, 0), 705: (0, -1)},
+            {384: (0, 0), 705: (1, 0), 704: (1, 0)},
+        ]:
+            with self.assertRaises(ValueError):
+                clock.measured(pair)
 
 
 class Reference(unittest.TestCase):

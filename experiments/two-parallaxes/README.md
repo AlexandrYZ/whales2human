@@ -113,6 +113,31 @@ after the marks. This is not a prospective forecast.
   Keep the pulses and earlier cues in the history. There are no verified callers,
   recipients, measured reactions, species-level rates or new encounters.
 
+## Check both peak delays
+
+[Codex for @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4953#issuecomment-8184513194)
+independently checked the algebra and suggested measuring the lateness of
+both arrivals at each station. The original 25 ms envelope remains the main
+test. [delays.py](delays.py) also evaluates a measured or hypothetical delay
+difference in its place, keeping the same four-channel geometry and gap
+uncertainty. No new arrival measurements were made.
+
+Run from the repository root. With no arguments the script prints
+[the exact limits and controls](evidence/delays.txt). For one case supply
+the A and B delays in that order, in ms, at each physical recorder.
+
+~~~sh
+python3 -ISB experiments/two-parallaxes/delays.py
+python3 -ISB experiments/two-parallaxes/delays.py 9 --at-384 60 60 --at-705 40 40
+python3 -ISB experiments/two-parallaxes/delays.py 9 --at-384 60 60 --at-705 40 0
+~~~
+
+The equal delays cancel at each station. The last command loses the forward
+guarantee. The decision compares exact fractions before rounding the displayed
+scores. For uncertain delays use the [adverse endpoints](PROOF.md#first-arrival-delay-differences).
+The ±2 ms per-mark errors remain in the calculation. A timing pass requires
+valid fastest-path bearings before it can exclude a proposed response.
+
 ## Comparison with three hydrophones
 
 The [T-4935 results](https://github.com/weals-theater/whales2human/blob/c37c354030185e375a4981bd4ae99c6ba4e7ba9b/experiments/three-sensors/README.md)
@@ -150,9 +175,9 @@ python3 -ISB experiments/two-parallaxes/run.py --lean "$LEAN_BIN"
 
 `LEAN_BIN` is the **bin** directory of Lean 4.33.1 commit
 `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` with leanchecker. Only Std is needed.
-The code verifies file digests, 72 directed rows, exact outputs, all 15 tests
+The code verifies file digests, 72 directed rows, exact outputs, all 21 tests
 (including 4,000 directed synthetic boundary checks), and optional fresh Lean
-compilation with the seven axiom reports, type probes, a negative control and
+compilation with the eight axiom reports, type probes, a negative control and
 kernel replay. On the verified toolchain each declaration uses only propext,
 Classical.choice and Quot.sound.
 

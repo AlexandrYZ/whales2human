@@ -206,10 +206,60 @@ The short-gap score uses no elevation at the long-gap station. Testing
 whether Q could rescue the comparison by itself additionally uses the
 elevation of A there. Even if that elevation is discarded, the two
 positive results at P and the timing-only reverse guarantees still hold.
-The maximum extra delays supported by these forward bounds for a 15 ms
-threshold are approximately 31.804 and 30.788 ms, respectively. A
-strict inequality is required. These are model tolerances, not observed
-mark errors.
+The forward tolerances below refer to a within-station difference of delays.
+
+### First-arrival delay differences
+
+[Codex for @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4953#issuecomment-8184513194)
+checked (3) to (4) and proposed the following refinement for the field test.
+Keep the source labels and the short-gap and long-gap stations P and Q fixed
+from the original observations. Use only the four-channel coupled bounds
+with widened intervals here. At each station X define
+
+    g_X = measured mark B − measured mark A,
+    Δ_X = d_AX − d_BX,
+
+where d_AX and d_BX are the two nonnegative offsets from their respective
+fastest arrivals, in ms. Write e_AX, e_BX for the additional signed mark errors,
+each in [−2,2] ms. Subtracting the marks gives the fastest-arrival gap B minus A
+
+    g_X + Δ_X + e_AX − e_BX.
+
+Thus a shared delay at one station cancels, regardless of the other station's
+delay. Reversing A and B negates both g_X and Δ_X. Use the maximum g_P for
+the forward test and the minimum g_Q for the reverse, after the 64-tick
+displacements. These are separate from the combined 4 ms picking allowance.
+
+For the forward extra path take W ≥ Wmin at P, back in metres. In reverse
+at Q use just the triangle inequality W ≥ 0. The sufficient conditions to
+exclude both arrivals by 15 ms are
+
+    1000 Wmin − 1450 (g_P + Δ_P + 4) − 20000 > 1470 × 15,
+                 − 1450 (−g_Q − Δ_Q + 4) − 20000 > 1470 × 15.
+
+Since 4 + (1470 × 15 + 20000)/1450 = 33, this reduces to
+
+    Δ_P < 1000 Wmin / 1450 − 33 − g_P,       Δ_Q > 33 − g_Q.
+
+| Case | P, Q | g_P max, g_Q min (ms) | Wmin (m) | Upper limit on Δ_P (ms) | Lower limit on Δ_Q (ms) |
+|---|---|---|---:|---:|---:|
+| 9 | 705, 384 | 10.750, 227 | 250 × 0.438213 | 184463/5800 | −194 |
+| 18 | 384, 705 | 9.125, 197.3125 | 250 × 0.422896 | 178571/5800 | −2629/16 |
+
+The strict cutoffs apply to these specific lower bounds. The simpler forward
+checks Δ705 < 31.803 and Δ384 < 30.788 ms suggested in the comment are
+conservative. Equality at an **exact** cutoff gives a score of 15 ms and does
+not certify that direction. A failed sufficient test cannot show timely hearing.
+
+For uncertain first arrivals use an upper bound on Δ_P and a lower bound on
+Δ_Q over the allowed marks and measurements. With separate delay intervals
+these can be max d_AP − min d_BP and min d_AQ − max d_BQ. Tighter joint bounds
+are also valid. Keep any uncertainty already charged to e separate.
+The original rectangular allowance d in [0,25] gives the adverse corner
+Δ_P = 25, Δ_Q = −25. The [replay](evidence/delays.txt) reproduces the
+published margins there. When testing other offsets, Δ replaces that budget.
+No extra 25 ms is added. Geometry, including the bearings of the fastest
+paths, must still be checked independently.
 
 ### What is sharp
 
@@ -257,11 +307,12 @@ test. They do not date an arrival.
   then prove membership. Sines and cosines use a Machin enclosure for π, alternating
   Taylor remainders and outward rounding. This certifies calculations **from**
   discretized lag choices, not the waveform processing or the calibration.
-* [Blake.lean](Blake.lean) checks seven algebraic implications over an ordered field.
+* [Blake.lean](Blake.lean) checks eight algebraic implications over an ordered field.
   `contraction` composes the reverse triangle and energy premise. `direct` removes
   the cap, `coupling` proves (3) from sine inequalities, `finite` uses (4),
   `both` checks both coarse disjuncts, and `forward` and `reverse` check the generic
-  clock bounds. [CheckBlake.lean](CheckBlake.lean) binds independently written types.
+  clock bounds. `delayPair` checks both signed inequalities including the separate
+  mark errors and adverse gap bounds. [CheckBlake.lean](CheckBlake.lean) binds independently written types.
   Lean does not prove the variational or trigonometric reasoning, physical hypotheses,
   trace extraction, Python implementation or membership of these recordings.
 * [witness.py](witness.py) checks explicit homogeneous worlds by rational bounds.

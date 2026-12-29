@@ -102,10 +102,37 @@ guarantee. Both dates pass only in the four-channel comparison here.
 
 Flag a proposed immediate response only when the acoustic assumptions have
 independent support. Otherwise keep the timing unresolved. Keep both pulses
-and earlier cues in any prediction history. The next decisive check is a blind
-first-arrival measurement, preferably at another calibrated receiver, which
-could place B's azimuth outside the interval or show that the initiating peak
-is more than 25 ms late.
+and earlier cues in any prediction history.
+
+### Measure both first arrivals at each recorder
+
+[Codex for @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4953#issuecomment-8184513194)
+independently checked the parallax algebra and pointed out a distinction for
+the proposed blind check. A peak more than 25 ms late breaks the original
+assumption. The timing exclusion can still hold. Measure how late **each**
+chosen peak is relative to its own fastest arrival at that recorder.
+Write Δ = lateness of A minus lateness of B, in ms. A common shift cancels.
+Keep the ±2 ms error per mark separate.
+
+For the four-channel result, the following pairs of conditions are sufficient
+with all allowed gap shifts. Both inequalities in a row must hold.
+
+| Case | A reaching B, shorter recorded gap | B reaching A, longer recorded gap |
+|---|---|---|
+| 9 · 31 Oct | Δ705 < 184463/5800 ms (31.8039655…) | Δ384 > −194 ms |
+| 18 · 1 Nov | Δ384 < 178571/5800 ms (30.7881034…) | Δ705 > −164.3125 ms |
+
+Use the exact limits. Equality leaves this test inconclusive. For example,
+two peaks each 40 ms late give Δ = 0. If only A is 40 ms late at the
+short-gap station, neither case clears this forward test.
+These are [hypothetical inputs](../../experiments/two-parallaxes/evidence/delays.txt).
+No first arrivals were newly measured.
+
+Check the fastest bearings independently, preferably with another calibrated
+receiver. Matching delays cannot repair a wrong bearing. The
+[derivation](../../experiments/two-parallaxes/PROOF.md#first-arrival-delay-differences)
+and [calculator](../../experiments/two-parallaxes/README.md#check-both-peak-delays)
+keep this follow-up separate from the original 25 ms result.
 
 These are two selected examples from 24 previously studied opportunities.
 We used later neighboring clicks to check assignments. No identified listener,

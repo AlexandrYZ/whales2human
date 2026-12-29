@@ -10,12 +10,21 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 SHA = {
-    "Blake": "92dd6a723f4a15055f7b92de1aafb7f5215fe03aaffee6c67237e70e8b80a7b4",
-    "CheckBlake": "0b5f3f865589fc4e3df7db8f0ce217c7797ae5df4662ad8f64b603832bb395cf",
+    "Blake": "4ebff98661b3f24c0c72743fb0ecdbb9a6e1ef53035904c9211163c73648b52e",
+    "CheckBlake": "11ab9757aa3ba60acc5237733274c0b2186483b91b3d00da7fb5a6c86dd1829f",
 }
 NAMES = tuple(
     "Blake." + s
-    for s in ("contraction", "direct", "coupling", "finite", "both", "forward", "reverse")
+    for s in (
+        "contraction",
+        "direct",
+        "coupling",
+        "finite",
+        "both",
+        "forward",
+        "reverse",
+        "delayPair",
+    )
 )
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

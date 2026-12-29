@@ -30,6 +30,14 @@ example : ∀ (d w g h : R), 250 ≤ d → 41*d ≤ 100*w → 4*g ≤ 43 →
 example : ∀ (w g h : R), 0 ≤ w → 16*g ≤ -3157 →
     1000*w-1450*(g+29)-20000 ≤ 1470*h → 152 < h := Blake.reverse
 
+example : ∀ (w p q x y hi lo a b c d e f i j h k : R),
+    w ≤ p → 0 ≤ q → x ≤ hi → lo ≤ y →
+    e ≤ 2 → -2 ≤ f → -2 ≤ i → j ≤ 2 →
+    1450*(hi+(a-b)+33) < 1000*w → 33 < lo+(c-d) →
+    1000*p-1450*(x+(a-b)+(e-f))-20000 ≤ 1470*h →
+    1000*q-1450*(-y+(d-c)+(j-i))-20000 ≤ 1470*k →
+    15 < h ∧ 15 < k := Blake.delayPair
+
 #print axioms Blake.contraction
 #print axioms Blake.direct
 #print axioms Blake.coupling
@@ -37,3 +45,4 @@ example : ∀ (w g h : R), 0 ≤ w → 16*g ≤ -3157 →
 #print axioms Blake.both
 #print axioms Blake.forward
 #print axioms Blake.reverse
+#print axioms Blake.delayPair

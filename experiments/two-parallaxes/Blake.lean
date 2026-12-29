@@ -89,4 +89,16 @@ theorem reverse (w g h : F) (triangle : 0 ≤ w) (gap : 16*g ≤ -3157)
     (clock : 1000*w-1450*(g+29)-20000 ≤ 1470*h) : 152 < h := by
   grind
 
+/-- Follow-up to #4953. Time gaps and the four mark errors are in ms.
+At P use the upper endpoint of measured B minus A, at Q the lower.
+Each signed correction uses two delays at the same station. -/
+theorem delayPair (w wp wq gp gq high low ap bp aq bq ea eb fa fb h k : F)
+    (rangeP : w ≤ wp) (rangeQ : 0 ≤ wq) (gapP : gp ≤ high) (gapQ : low ≤ gq)
+    (pickAP : ea ≤ 2) (pickBP : -2 ≤ eb) (pickAQ : -2 ≤ fa) (pickBQ : fb ≤ 2)
+    (limitP : 1450*(high+(ap-bp)+33) < 1000*w) (limitQ : 33 < low+(aq-bq))
+    (clockP : 1000*wp-1450*(gp+(ap-bp)+(ea-eb))-20000 ≤ 1470*h)
+    (clockQ : 1000*wq-1450*(-gq+(bq-aq)+(fb-fa))-20000 ≤ 1470*k) :
+    15 < h ∧ 15 < k := by
+  grind
+
 end Blake

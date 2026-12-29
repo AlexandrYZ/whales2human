@@ -56,7 +56,7 @@ def run(args):
             if evidence and task.stdout != (E / evidence).read_text():
                 raise ValueError("Output changed: " + evidence + "\n" + task.stdout)
             if script == "test_blake.py":
-                if "Ran 15 tests" not in task.stderr or not task.stderr.strip().endswith("OK"):
+                if "Ran 21 tests" not in task.stderr or not task.stderr.strip().endswith("OK"):
                     raise ValueError(task.stderr)
             print(script, "OK", flush=True)
             return task.stdout
@@ -68,6 +68,7 @@ def run(args):
         assert (work / "directions.csv").read_text() == (E / "directions.csv").read_text()
         call("witness.py", evidence="witness.log")
         print(call("parallax.py", evidence="parallax.log").strip())
+        print(call("delays.py", evidence="delays.txt").strip())
         call("test_blake.py")
         if args.experiments:
             parent = args.experiments / "two-clocks"
@@ -102,7 +103,7 @@ def run(args):
         if args.lean:
             print(call("check_lean.py", args.lean).strip())
         print(
-            "PASS. Full clock calculation and 15 tests.",
+            "PASS. Full clock calculation and 21 tests.",
             "Original audio" if args.audio else "Bundled measurements",
             "and Lean." if args.lean else "(Lean not rerun).",
         )
