@@ -88,3 +88,51 @@ On new encounters, measure positions independently before and after
 a cue and keep both outer tracks visible even through pauses in clicks.
 If a response is proposed, bound travel times to both potential
 receivers and compare to each animal's previous motion.
+
+## Post-hoc localization sensitivity
+
+@abarsegov independently recovered all 94 issued episodes and all 13
+strict discordances and showed that the original sufficient guard
+leaves room for actual sign changes under its hypothetical bounds.
+[Review comment](https://github.com/DenisSergeevitch/whales2human/pull/4654#issuecomment-8180214346)
+· [Independent report](https://github.com/abarsegov/whales2human/blob/20e46a58c73582c5e8b9dac2e0f9feab91986e5f/experiments/outer-range/README.md)
+
+We verified the distinction on the original pinned data. With the
+middle point, bearings and depths fixed, independently changing the
+four outer ranges by up to 5% permits both distances to shrink in
+7/7 earlier and 4/6 later strict discordances. The minimum caps at
+which this becomes possible range from 0.156% to 3.848%, rounded.
+The same range budget permits at least one distance to grow in all
+9 nominal joint approaches, and both distances to grow in 6/9.
+
+In later issue 12, V's distance still grows by at least 3.860 m.
+In later issue 26, U's still grows by at least 5.293 m. For each
+remaining side, with all ranges held at the catalogue values, shift
+its initial bearing upward and its final bearing downward by the
+same amount. The shifts +0.18844°/−0.18844° for issue 12 and
++0.23530°/−0.23530° for issue 26 are small enough to lie within the
+original hypothetical bearing allowance, and each makes that side
+approach. The other side can keep its original position estimates.
+
+By contrast, scaling all ranges, including the fixed middle point's
+range, by one common factor k in [0.95, 1.05] leaves all 13 nominal
+discordances strict. Each change in squared distance becomes Hk² + Z,
+where H and Z are its original horizontal and vertical components.
+For every discordance, one side has a positive value at both ends
+of the factor interval and hence throughout it.
+
+The range check takes the exact extrema of each endpoint's squared
+distance as a quadratic in its range. The maximum is at an endpoint
+of the allowed range interval. The minimum is at the quadratic
+vertex clipped to the interval. Taking the largest initial distance
+minus the smallest final distance gives the most favorable change
+for approach. The independence assumption makes those extrema
+jointly attainable for both sides. These are possibilities under
+specified perturbations. The actual magnitudes and correlations of
+localization errors remain unknown. The catalogue verdict is unchanged.
+
+Replay from the repository root:
+
+```sh
+python -I experiments/outer-depth-spatial/followup.py
+```
