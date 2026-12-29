@@ -1966,6 +1966,9 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
+
+[T-3401 · Unresolved projected-turn ratings](../../experiments/visual-turn-outcome-bounds/README.md) · [#4631](https://github.com/DenisSergeevitch/whales2human/pull/4631). Mauritius loses at both minimum peak spacings across all completions. Dominica is sensitive to the ratings.
+
 - [T-4107 · Within-date per-coda vowel mismatch fraction (mismatchpct) vs. click count in S03](s03-mismatch-rate-vs-click-count.md) · @kviz781 · [#4107](https://github.com/DenisSergeevitch/whales2human/pull/4107) (`P1 = 0.1436`, `p = 0.0052`, `NOT_SUPPORTED`, reused `S03`).
 [T-3635 · Click inter-pulse interval (`IPI`) vs. coda duration in single-wearer `S19A` cells](s19a-coda-ipi-vs-duration.md) · [#3635](https://github.com/DenisSergeevitch/whales2human/pull/3635). No common-direction coupling across `13` days (`19` tags, `1,048` focal codas; Spearman `+0.0438`, `p = 0.6875`, `G4` OLS `-0.5876 ms`, `p = 0.3538`, `NOT_SUPPORTED` after filtering `65535`).
 - [T-4125 · Within-whale elapsed time between qualifying deep segments vs. next segment max depth in S429C](s429c-inter-segment-gap-vs-next-max-depth.md) · @kviz781 · [#4125](https://github.com/DenisSergeevitch/whales2human/pull/4125) (`P1 = 0.1598`, `p = 0.0042`, `NOT_SUPPORTED`, reused `S429C`).
