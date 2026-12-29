@@ -17,8 +17,9 @@ has to add to what its depth, vertical speed, pitch, horizontal-speed
 proxy, time since the surface and maximum depth already say.
 
 **Answer: no gain, on reused dates.** The cue chosen on development
-dates was the coda's length (ln of its duration). It made the forecast
-worse on 5 later dates, all reused: **−0.02377 (−0.05617 to −0.00418)
+dates was the coda's length (ln of its duration). On 5 later dates, all
+reused, it made the forecast worse on average (on 4 of the 5):
+**−0.02377 (−0.05617 to −0.00418)
 on 116 codas in 16 excursions.** The planned run had 128 codas in 18
 excursions and −0.01402 (−0.04440 to +0.00804), but two of its returns
 came [after the tag had left the whale](#returns-after-the-tag-came-off).
@@ -40,8 +41,9 @@ recordings.")*
 *Post hoc, 29 December 2026, after @DenisSergeevitch's review of #3254,
 from [caller_deep_stay_wear.py](../../experiments/caller_deep_stay_wear.py)
 ([output](../../experiments/caller-deep-stay-wear-output.txt)). The plan,
-the scorer and the planned numbers below are unchanged. This part has
-not been checked by a separate reviewer.*
+the scorer and the planned numbers below are unchanged. A separate
+reviewer agent recomputed the main numbers and the checks below from the
+raw files with its own code; that code is not in the repository.*
 
 - **Two of the 18 held-out returns are not the whale's.** The planned
   scorer let a held-out record run until 60 s after its last sample
@@ -56,9 +58,9 @@ not been checked by a separate reviewer.*
 
 - **Rule.** Wear times come from
   [deployments.csv](../../experiments/behaviour-labels/deployments.csv).
-  A return counts only if the whole surface visit ends before the end of
-  wear. Otherwise the coda is censored and dropped, as the plan does with
-  censored codas. No development coda is affected. With the ends in
+  A return counts only if the first 5 s at 10 m or shallower end before
+  the end of wear. Otherwise the coda is censored and dropped, as the
+  plan does with censored codas. No development coda is affected. With the ends in
   [tools/s06.py](../../tools/s06.py) (29,540 and 22,280 s for these two)
   the result is the same.
 
@@ -84,7 +86,22 @@ not been checked by a separate reviewer.*
   more often. The whales were still down 1,361–1,382 s (sw091b) and
   1,868–1,938 s (sw133a) after these codas. For any return between the
   end of wear and 90 minutes after the coda, the mean over all 18
-  excursions lies between −0.03082 and −0.00462.
+  excursions lies between −0.03082 and −0.00462. (The longest stay
+  between two surface visits among the scored codas is 61 minutes.)
+- **The page's other checks, on the same basis.** None changes the
+  verdict:
+
+| Check | Planned | Within wear |
+|---|---:|---:|
+| Corrected clocks for 078 and 090 | −0.01210 | −0.02135 (−0.05075 to −0.00359) |
+| Clusters as the plan words them | 15 | 14, same interval |
+| Unweighted standardization | −0.01398 | −0.02379 |
+| Without the pitch columns | −0.02133 | −0.03535 (−0.08644 to −0.00237) |
+| Codas not ascending | −0.01900 | −0.03409 (88 codas, 11 excursions) |
+| Without the held-out tags of TBB and JOCASTA | −0.02201 | −0.03076 (10 excursions) |
+| Excursions printed by #876 | −0.02009 (15) | −0.02620 (14) |
+| Excursions not printed by #876 (sw133a) | +0.01631 (3) | −0.00676 (2) |
+
 - **Annotation time and sensor time.** Coda times are seconds in S19A's
   annotation. Depths, returns and wear times are seconds of the sensor
   record (sample number / rate). The scorer looks one up in the other
@@ -120,7 +137,8 @@ not been checked by a separate reviewer.*
   dives of about 45 minutes. Over the 15 the gain is −0.02009.
 - The 3 excursions #876 did not print are all on sw133a (21 codas). Over
   them the gain is +0.01631. Within documented wear 14 of 16 are printed
-  (102 of 116 codas) and 2 are not.
+  (102 of 116 codas), and the 2 others give −0.00676: the plus sign came
+  from the false return.
 - [Which recordings count](../../experiments/README.md#which-recordings-count)
   says the dates from 2015-04-01 on were already scored and remain
   exploratory. #1937, by the same owner on the same dates, is labelled
@@ -204,9 +222,9 @@ returns that came after the end of wear. The corrected numbers are
   "long coda, short stay" rule wrongly shortened the forecast. The
   largest gains are short codas (ln duration about −1.16, about 0.31 s)
   on sw091b and sw133a. They were also made while descending and were
-  followed by long stays (3,014–3,559 s; in
-  two of them, sw133a line 3725 and sw091b line 2807, that end is the
-  tag's, not the whale's). (Corrected post hoc after
+  followed by long stays (3,014–3,559 s; in three of the five, sw133a
+  lines 3718 and 3725 and sw091b line 2807, that end is the tag's, not
+  the whale's). (Corrected post hoc after
   review: the first version called the sw103a codas short and the
   others long.) *(Replaced: "3,014–3,563 s"; 3,563 s is from the
   `--corrected-clock` run.)*
@@ -333,8 +351,8 @@ changes the verdict.*
 ## What this does and does not show
 
 - **The rival left little room.** The movement rival alone leaves a
-  squared error of 0.034 on ln R (0.021 within documented wear), a typical error of about 20% on the
-  time left. A deep coda's stage of the dive is almost fixed by depth,
+  squared error of 0.034 on ln R (0.021 within documented wear), a
+  typical error of about 15 to 20% on the time left. A deep coda's stage of the dive is almost fixed by depth,
   vertical speed and time since the surface. Any acoustic cue has only a
   small residual to explain, and here ln duration did not explain it on
   the later dates.

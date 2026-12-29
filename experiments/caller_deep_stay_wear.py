@@ -4,8 +4,8 @@ Asked for in the review of #3254. The planned run, its scorer and the plan are u
     python3 -I experiments/caller_deep_stay_wear.py RETAG.csv S06_DIR [EXTRA_SHA256_LIST]
 
 Wear times come from behaviour-labels/deployments.csv (seconds = sensor sample / rate).
-A coda counts only if the tag was on the whale, and its return only if the whole 5 s
-surface visit ends before the documented end of wear. Time since the surface counts only
+A coda counts only if the tag was on the whale, and its return only if the first 5 s of
+the surface visit end before the documented end of wear. Time since the surface counts only
 from a surface sample on the whale. Everything else is imported from the planned scorer.
 Prints S19A line numbers, tag names and derived values only.
 """
@@ -21,6 +21,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import caller_deep_stay as ds  # noqa: E402
+import caller_deep_stay_review as rv  # noqa: E402
 import caller_dive as cd  # noqa: E402
 
 # Ends of wear in tools/s06.py (END), typed from it: second source for the same tags.
@@ -192,6 +193,42 @@ def main():
     line("  shared-click clocks for 078 and 090", score(e3, m2, quiet=True))
     line("  without the repeat whales (sw091a, sw097a, sw133a)", score(ev1, meta, quiet=True, drop=("sw091a", "sw097a", "sw133a")))
 
+    print("\nThe page's other checks, planned run and within wear (both post hoc):")
+    r1 = {t: cut(recs[t], *wear[t]) for t in tags}
+    for name, ev, s, rr in (("planned", ev0, s0, recs), ("within wear", ev1, s1, r1)):
+        dev, held, excs = s["dev"], s["held"], sorted(s["g"])
+        lit = []
+        for e in held:
+            vs = rr[e["tag"]]["vstart"]
+            st = vs[np.r_[True, np.diff(vs) > 1]]
+            j = e["exc"][1]
+            lit.append(dict(e, span_lo=float(st[st <= vs[j - 1]][-1]) / rr[e["tag"]]["fs"] if j > 0 else 0.0))
+        n, lo, hi = rv.boot(excs, s["g"], cd.clusters(lit, meta))
+        print(f"  {name}: clusters as the plan words them {n}, {lo:+.5f} .. {hi:+.5f}")
+        q = rv.lodo(dev, meta, False)
+        r, f = rv.fit(dev, ds.RIVAL, False), rv.fit(dev, ds.RIVAL + [s["cue"]], False)
+        a, b = ds.exc_gain(r, f, held)
+        print(f"    unweighted standardization: best on development {max(q, key=lambda c: q[c][0])}, "
+              f"gain {np.mean([a[k] - b[k] for k in a]):+.5f}")
+        nop = [c for c in ds.RIVAL if c not in ("pitch", "hspeed")]
+        q = rv.lodo(dev, meta, True, nop)
+        a, b = ds.exc_gain(ds.fit(dev, nop), ds.fit(dev, nop + [s["cue"]]), held)
+        g = {k: a[k] - b[k] for k in a}
+        n, lo, hi = rv.boot(sorted(g), g, cd.clusters(held, meta))
+        dd = defaultdict(list)
+        for k in g:
+            dd[meta[k[0]][0]].append(g[k])
+        print(f"    without the pitch columns: best on development {max(q, key=lambda c: q[c][0])}, gain "
+              f"{np.mean(list(g.values())):+.5f} ({lo:+.5f} .. {hi:+.5f}), dates {sum(np.mean(v) > 0 for v in dd.values())}/{len(dd)}")
+        na = [e for e in held if e["vz"] >= -0.5]
+        a, b = ds.exc_gain(s["r"], s["f"], na)
+        print(f"    codas not ascending: {len(na)} codas, {len(a)} excursions, gain {np.mean([a[k] - b[k] for k in a]):+.5f}")
+        for lab, ks in (("printed by #876 (all tags but sw133a)", [k for k in excs if k[0] != "sw133a"]),
+                        ("not printed by #876 (sw133a)", [k for k in excs if k[0] == "sw133a"])):
+            print(f"    {lab}: {len(ks)} excursions, gain {np.mean([s['g'][k] for k in ks]):+.5f}")
+
+    print(f"\nLongest time from a scored coda to a return within wear {max(e['R'] for t in tags for e in ev1[t]):.0f} s; "
+          f"longest stay between two visits {max(e['span_hi'] - e['span_lo'] for t in tags for e in ev1[t]):.0f} s")
     print("\nBounds for the censored held-out excursions (return any time from the end of wear to 90 min after the coda):")
     fixed, lohi = [s1["g"][k] for k in s1["g"]], []
     for k in sorted({e["exc"] for e in s0["held"]}):

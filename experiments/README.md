@@ -68729,5 +68729,6 @@ Each run takes a few seconds. Expected results:
 - Returns within documented wear
   ([caller-deep-stay-wear-output.txt](caller-deep-stay-wear-output.txt)):
   116 codas in 16 excursions, gain −0.02377 (−0.05617 to −0.00418), 1
-  of 5 dates positive, `FAILED`.
+  of 5 dates positive, `FAILED`. The page's other checks follow for both
+  runs, for example −0.03535 without the pitch columns.
 
