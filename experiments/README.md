@@ -1633,6 +1633,12 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 python3 -ISB experiments/two-clocks/quick.py
 ```
 
+[T-4953 · Two parallaxes at Blake](two-parallaxes/README.md) · [#4953](https://github.com/DenisSergeevitch/whales2human/pull/4953) · [Question](../theories/current/two-parallaxes.md) · [Proof](two-parallaxes/PROOF.md). Recheck 15 ms in both directions from the signed lag measurements with Python 3.12. Separate instructions cover the original audio, calibration and Lean.
+
+```sh
+python3 -ISB experiments/two-parallaxes/run.py
+```
+
 [T-2256 · Joint gaps on two recorders](paired-blackouts/README.md) · [Limits](../theories/failed/joint-gap-witness.md). Rebuild 133 planted pauses and selective losses on nine Blake dates, then test shifted clocks and earlier link cutoffs.
 
 [T-3326 · Did B already click?](ble-pause-clock/README.md) Rebuild the warning clock and check case 7 against false placements on both recorders.

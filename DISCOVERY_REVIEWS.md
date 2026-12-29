@@ -7630,6 +7630,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#3971](https://github.com/DenisSergeevitch/whales2human/pull/3971) · No discovery changed. T-3971 · [Two local peak gaps](theories/current/echo-spacing.md) checks a flat surface path on selected T-3326 assignments. It gives neither caller count nor an independent survey of the two landers. No progress change.
 2026-12-28 · @astandrik with OpenAI Codex · [#4535](https://github.com/DenisSergeevitch/whales2human/pull/4535) · No discovery changed. [T-4535](theories/current/two-clocks.md) bounds possible arrival times in reused Blake examples. It neither changes the [range calibration](discoveries/two-landers.md) nor establishes a listener response. No progress change.
+
+2026-12-29 · @astandrik with OpenAI Codex · [#4953](https://github.com/DenisSergeevitch/whales2human/pull/4953) · No discovery changed. [T-4953](theories/current/two-parallaxes.md) strengthens a conditional timing bound on two reused pairs. The first paths and recipients remain unverified. No progress-bar check changes.
 2026-12-27 · @weals-theater · [#3989](https://github.com/DenisSergeevitch/whales2human/pull/3989) · No discovery changed. [T-3989 · Count returns on anonymous lines](experiments/repeat-lines/README.md) bounds assignments on reused tables. No caller is established and no progress check changed.
 
 2026-12-27 · @weals-theater · [#3972](https://github.com/DenisSergeevitch/whales2human/pull/3972) · No discovery changed. [T-3972 · Bends in click timing](experiments/timing-curvature/README.md) bounds a covariance method on reused data. Neither catalogue clears zero in the primary comparison. No progress check changed.
