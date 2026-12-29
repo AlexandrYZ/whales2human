@@ -81,7 +81,7 @@ def more(raw, runs, chosen, extra):
 def describe(events, weights, q=Limits(), track=True):
     if any(s.a <= r.a or s.b <= r.b for r, s in zip(events, events[1:])):
         return {"unordered": True, "n": len(events)}
-    ans = extrema(events, weights, q)
+    ans = extrema(events, weights, q, positive_only=True)
     vertical = [
         max(
             [

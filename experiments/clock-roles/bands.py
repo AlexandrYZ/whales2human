@@ -43,7 +43,16 @@ def tight(rect):
 
 def intersect(a, b):
     return tight(
-        tuple((min if i % 2 else max)(x, y) for i, (x, y) in enumerate(zip(a, b, strict=True)))
+        (
+            max(a[0], b[0]),
+            min(a[1], b[1]),
+            max(a[2], b[2]),
+            min(a[3], b[3]),
+            max(a[4], b[4]),
+            min(a[5], b[5]),
+            max(a[6], b[6]),
+            min(a[7], b[7]),
+        )
     )
 
 
@@ -55,7 +64,36 @@ def expand(region, dx, dy):
 
 
 def contains(a, b):
-    return all((x >= y if i % 2 else x <= y) for i, (x, y) in enumerate(zip(a, b, strict=True)))
+    return (
+        a[0] <= b[0]
+        and a[1] >= b[1]
+        and a[2] <= b[2]
+        and a[3] >= b[3]
+        and a[4] <= b[4]
+        and a[5] >= b[5]
+        and a[6] <= b[6]
+        and a[7] >= b[7]
+    )
+
+
+def trim(states, path):
+    # One candidate per equal reward and retained role mask. A missed containment
+    # costs work, while an actual containment is safe regardless of next actions.
+    if len(states) < 5:
+        return states
+    candidates = {}
+    keep = {}
+    for region, values in states.items():
+        key = values[0] if path else values
+        old = candidates.get(key)
+        if old is not None:
+            if contains(old, region):
+                continue
+            if contains(region, old):
+                del keep[old]
+        candidates[key] = region
+        keep[region] = values
+    return keep
 
 
 def prepare(events, limits):
@@ -106,7 +144,9 @@ def lift(region, shape, dx, dy):
     return intersect(expand(region, dx, dy), shape)
 
 
-def extrema(events, objectives, limits=Limits(), include_roles=True, fixed=None):
+def extrema(
+    events, objectives, limits=Limits(), include_roles=True, fixed=None, positive_only=False
+):
     """All extrema in parallel. Component optima may use different witnesses."""
     data, unit = prepare(events, limits)
     keys = list(objectives)
@@ -114,7 +154,6 @@ def extrema(events, objectives, limits=Limits(), include_roles=True, fixed=None)
     # For each reached region keep negative minima and maxima, plus role bits.
     zero = (0,) * (2 * size)
     states = {None: (zero, 0, 0)}
-    peak = 0
     for j, (k, shapes, dx, dy) in enumerate(data):
         new = {}
         for sign, shape in enumerate(shapes):
@@ -129,8 +168,9 @@ def extrema(events, objectives, limits=Limits(), include_roles=True, fixed=None)
                 if r is None:
                     continue
                 bounds = tuple(x + y for x, y in zip(ranges, step, strict=True))
-                seen_a = a | (1 << j) if sign == 0 else a
-                seen_b = b | (1 << j) if sign == 1 else b
+                bit = (1 << j) if include_roles and (k > 0 or not positive_only) else 0
+                seen_a = a | bit if sign == 0 else a
+                seen_b = b | bit if sign == 1 else b
                 if r in new:
                     prev, u, v = new[r]
                     bounds = tuple(map(max, bounds, prev))
@@ -139,8 +179,7 @@ def extrema(events, objectives, limits=Limits(), include_roles=True, fixed=None)
                 new[r] = (bounds, seen_a, seen_b)
         if not new:
             return None
-        states = new
-        peak = max(peak, len(new))
+        states = trim(new, False)
     lohi = tuple(map(max, zip(*(v[0] for v in states.values()))))
     ans = {name: [-lohi[i], lohi[i + size]] for i, name in enumerate(keys)}
     if include_roles:
@@ -149,7 +188,9 @@ def extrema(events, objectives, limits=Limits(), include_roles=True, fixed=None)
             a |= i
             b |= j
         ans["role"] = {
-            e.key: int(bool(a & (1 << i))) - int(bool(b & (1 << i))) for i, e in enumerate(events)
+            e.key: int(bool(a & (1 << i))) - int(bool(b & (1 << i)))
+            for i, e in enumerate(events)
+            if e.key > 0 or not positive_only
         }
     return ans
 
@@ -175,6 +216,7 @@ def backtrack(events, objective, sense, limits=Limits()):
                     choices[r] = score, old, 1 - 2 * i
         if not choices:
             return None
+        choices = trim(choices, True)
         values = {k: w[0] for k, w in choices.items()}
         memo.append(choices)
     s = max(values, key=values.get)
