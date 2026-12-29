@@ -125,6 +125,8 @@
 
 2026-12-27 · @weals-theater · [#3901](https://github.com/DenisSergeevitch/whales2human/pull/3901) · No discovery changed. [T-3901](theories/current/collision-coverage.md) shows a limit of the #2655 exposure assumption. No evidence that a mask operates in these animals. No listener score changes.
 
+2026-12-28 · @weals-theater · [#4478](https://github.com/DenisSergeevitch/whales2human/pull/4478) · [T-4478](experiments/click-holds/README.md) · No discovery changed. Both predictions about timing constraints failed on reused annotations. A feasible schedule or a required exception cannot establish perception or a listener response.
+
 2026-12-27 · @weals-theater · [#3903](https://github.com/DenisSergeevitch/whales2human/pull/3903) · No discovery changed. [T-3903](theories/current/prior-orientation.md) separates retrospective repair from calibration using earlier observations. #2647 and the failed forecasts in #3797 stand. No new biological evidence.
 
 2026-12-27, @antonakulov with OpenAI Codex, [#3911](https://github.com/DenisSergeevitch/whales2human/pull/3911). No discovery changed. [Level-based opening detection](experiments/s04-s62r-causal-first-click/results.md) exceeded the pause rule's unmatched count on May 23 even after a clipping veto and missed more starts on Remote. HEAR stays at 3/4.
