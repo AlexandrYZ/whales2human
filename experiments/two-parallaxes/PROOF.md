@@ -224,6 +224,29 @@ No claim is made that the scalar equality case comes from a physical ray.
 The coarser inputs in the table cannot guarantee .42, as a rational counterexample
 in the tests shows.
 
+### Three-sensor summary transfer
+
+Only the [T-4935 comparison](README.md#comparison-with-three-hydrophones)
+changes the measurement model. Use the four published `grid 8 highest` arcs
+in 384 A, 384 B, 705 A, 705 B order. They agree with `grid 8 all peaks` on
+these two cases. The arc centers are signed relative to 384→705. Convert
+to interior angles by subtracting from 180° at 705 and preserving the
+radii. Add ±10° per instrument to angles relative to the baseline. Do not
+add it to the local separations and do not add our 6° allowance. Apply
+(3) with these endpoints. For each initiating ray replace C by the inverse
+of T-4935's rounded-down lower bound on the horizontal norm of the ray
+direction scaled by 1450/c. Its [slowness argument](https://github.com/weals-theater/whales2human/blob/c37c354030185e375a4981bd4ae99c6ba4e7ba9b/experiments/three-sensors/bound.md)
+gives a ≤ C x in metres. Use the same downward half-millidegree
+rounding for the half angle in the 1−cos term as T-4935.
+
+For A→B use the larger measured gap across actual readings at each station.
+Compare the direct score at Q with the stronger of the direct and coupled
+scores at P. For B→A, the negative of the smaller measured gap at Q
+already suffices by the triangle inequality. All hypotheses pay 4+25 ms
+and the same body and motion allowances. Case 18's signed scores change
+from −15.221 to −11.121 ms rounded down. Both indicate an inconclusive
+test. They do not date an arrival.
+
 ## 5. What the checks can and cannot certify
 
 * [geometry.py](geometry.py) reconstructs the direction from signed pair delays in units

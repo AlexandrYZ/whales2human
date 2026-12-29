@@ -89,6 +89,15 @@ bound on widened intervals clears it in 8/8 fits on **each** pair. At ±15°
 heading uncertainty this guarantee is lost. Excluding entire files flagged
 for possible hum removes both pairs.
 
+**Can we drop the raised microphone?** [T-4935](https://github.com/weals-theater/whales2human/blob/c37c354030185e375a4981bd4ae99c6ba4e7ba9b/experiments/three-sensors/README.md)
+appeared during this draft. Its three base channels allow opposite emission
+orders. This is consistent with a signal arriving too late either way.
+All 72 base-channel lags in the three original readings of our two cases
+match that study. Applying the new constraint to its separate
+[three-sensor model](../../experiments/two-parallaxes/README.md#comparison-with-three-hydrophones)
+raises case 9 from 22.485 to 22.609 ms. Case 18 still has no positive
+guarantee. Both dates pass only in the four-channel comparison here.
+
 ## How to use the result
 
 Flag a proposed immediate response only when the acoustic assumptions have
@@ -113,7 +122,7 @@ new encounter, absence of listening or behavioral prediction follows.
 * [T-4890](https://github.com/DenisSergeevitch/whales2human/pull/4890)
   introduced the rotated-time improvement and identified the conflicting peak.
   [#4935](https://github.com/DenisSergeevitch/whales2human/pull/4935) asks
-  what three base microphones can support. Here all four enter the fits.
+  what three base microphones can support. Our primary fits retain all four.
   [Full comparison and provenance](../../experiments/two-parallaxes/README.md#credit-and-overlap).
 * UNH, JASCO Applied Sciences, ADEON and NOAA NCEI, [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
   via [S4535](../../SOURCES.md#s4535-two-station-timing). Codex performed the

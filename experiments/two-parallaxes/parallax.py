@@ -106,8 +106,11 @@ def coarse(readings, case, verbose=False):
 
 
 def best_grid(vals):
+    return certified(*constants(vals))
+
+
+def certified(r, K, v, q, C):
     # A grid is used only to propose an exact sufficient bound. No inference from a miss.
-    r, K, v, q, C = constants(vals)
 
     def passes(n):
         target = F(n, 10**6)

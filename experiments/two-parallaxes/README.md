@@ -113,6 +113,30 @@ after the marks. This is not a prospective forecast.
   Keep the pulses and earlier cues in the history. There are no verified callers,
   recipients, measured reactions, species-level rates or new encounters.
 
+## Comparison with three hydrophones
+
+The [T-4935 results](https://github.com/weals-theater/whales2human/blob/c37c354030185e375a4981bd4ae99c6ba4e7ba9b/experiments/three-sensors/README.md)
+appeared while preparing this PR. @weals-theater shows that the base
+sensor delays and common clocks can allow both emission orders on five
+pairs. A receiver's order alone cannot tell us the emission order.
+That finding is compatible with excluding a reply in either direction.
+The original T-4935 control at unit amplitude clipped. The revised half-scale
+control passed. We do not reinterpret that outcome.
+
+[Supplementary check](COMPARISON.md#supplement-after-the-three-sensor-results-became-public)
+on the two shared pairs only. All 72 signed delays on base pairs (2 cases ×
+2 stations × 2 peaks × 3 readings × 3 lags) and all original and
+re-picked gaps agree exactly. A different uncertainty rule matters.
+T-4935 uses ±0.5 sample per base lag and leaves both out-of-plane signs
+possible. Using its published arcs, lower horizontal slowness bounds
+and observed gap extrema, the direct estimate for case 9 is 22.485 ms.
+The additional parallax inequality raises it to 22.609 ms. For case 18,
+neither calculation guarantees a positive delay. [Signed scores](evidence/three.log).
+We retain the T-4935 timing and lag assumptions for this comparison.
+**The two-date result relies on our four-channel measurement model.**
+This is a calculation on the published bounds. A failure here does not
+establish impossibility for every three-channel method.
+
 ## Reproduce
 
 From the repository root with Python 3.12 and assertions enabled, run the
@@ -162,6 +186,16 @@ archived heads of T-4890 in [sources.json](sources.json) have identical
 contents for all 15 study files. The later head is used for links. No
 checkout of the other open PRs is necessary.
 
+To reproduce the supplementary comparison, save the byte-exact
+[T-4935 result.txt](https://github.com/weals-theater/whales2human/blob/c37c354030185e375a4981bd4ae99c6ba4e7ba9b/experiments/three-sensors/result.txt) outside the checkout.
+Set `THREE` to that file path. [three.py](three.py) verifies the SHA-256
+before parsing. It imports no T-4935 code. See the [joint proof](PROOF.md#three-sensor-summary-transfer)
+for the separate error model.
+
+~~~sh
+python3 -ISB experiments/two-parallaxes/run.py --three "$THREE"
+~~~
+
 ### Reading the records
 
 * [lags.csv](lags.csv) contains signed relative delays in sixteenths of one sample,
@@ -196,7 +230,7 @@ a second biological sample nor independent human review.
 | @astandrik [#4400](../../theories/current/before-reply.md) and [#4535](../../theories/current/two-clocks.md) | Earlier single-recorder echo method, then the two-station assignment, clocks, three readings and motion budget. The latter uses these exact events. | Retain the measured factors and bound both source ranges together. No earlier echo must be assigned correctly for this inequality. |
 | @astandrik [#4581](../../theories/current/layered-clock.md) | The fixed-depth energy comparison and a warning about uneven sensor support. | Use the mathematical step only. No WhaleSonic data enter this study. |
 | @weals-theater [#4890](https://github.com/DenisSergeevitch/whales2human/pull/4890) | Same two events. Rotation preserves the time to the receiver, hence the uncapped coefficient and the 29/27 transfer. The frequency conflict and rival peaks were first reported there. | Recover the full coefficients, link the two parallaxes and exhibit alternative timing assignments if the long-gap B bearing is dropped. The original failure of a single 3D cap stands. |
-| @weals-theater [#4935](https://github.com/DenisSergeevitch/whales2human/pull/4935) and [#4896](https://github.com/DenisSergeevitch/whales2human/pull/4896) | [Three-sensor plan](https://github.com/weals-theater/whales2human/blob/751d31257edbd9a04a4619f76a41a14906b6df37/experiments/three-sensors/plan.md) includes both cases, with two signs for the missing component. Separate gap-probe work cautions against inferring a unique angle. | Use four-channel fits throughout. Checking which lags changed does not remove a channel or validate a three-channel rule. |
+| @weals-theater [#4935](https://github.com/DenisSergeevitch/whales2human/pull/4935) and [#4896](https://github.com/DenisSergeevitch/whales2human/pull/4896) | [Three-sensor plan](https://github.com/weals-theater/whales2human/blob/751d31257edbd9a04a4619f76a41a14906b6df37/experiments/three-sensors/plan.md) includes both cases, with two signs for the missing component. Separate gap-probe work cautions against inferring a unique angle. | The main test retains all four channels. The supplementary comparison uses the published three-channel angle intervals without assuming the missing component. |
 | @sergey-nechaev [#3198](https://github.com/DenisSergeevitch/whales2human/pull/3198) | Case 18 overlaps a listed site interval. | Use the existing overlap mask only, without reading or scoring the other study's outcomes. |
 
 [Skarsoulis et al. (2022)](https://doi.org/10.3389/fmars.2022.873888)

@@ -128,6 +128,13 @@
       "number": 4935,
       "version": "751d31257edbd9a04a4619f76a41a14906b6df37",
       "fork": "weals-theater/whales2human"
+    },
+    {
+      "number": 4935,
+      "version": "c37c354030185e375a4981bd4ae99c6ba4e7ba9b",
+      "fork": "weals-theater/whales2human",
+      "path": "experiments/three-sensors/result.txt",
+      "sha256": "8b5ee6d04dceb78bf4a1c58ba7a0a8a53579765fc69983eda085820c02530357"
     }
   ],
   "calibration_version": "268f1a2ff60a5277a4dba05213d3f18bf8a6b1d4",

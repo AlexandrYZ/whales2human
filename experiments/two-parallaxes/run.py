@@ -97,6 +97,8 @@ def run(args):
                 call(
                     "sensitivity.py", parent, args.replay, packages=True, evidence="sensitivity.log"
                 )
+        if args.three:
+            print(call("three.py", args.three, evidence="three.log").strip())
         if args.lean:
             print(call("check_lean.py", args.lean).strip())
         print(
@@ -117,6 +119,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--replay", type=loc, help="full T-4535 run directory for calibration tests"
     )
+    parser.add_argument("--three", type=loc, help="T-4935 result.txt at c37c354")
     parser.add_argument("--lean", type=loc, help="Lean 4.33.1 SDK bin directory")
     args = parser.parse_args()
     if (args.replay and not args.audio) or (args.audio and not args.experiments):
