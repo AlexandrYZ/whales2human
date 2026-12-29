@@ -125,10 +125,40 @@ def test(a, b, choices):
     return out
 
 
+def recount_returns(a, b, starts, seconds):
+    """Try the earliest cutoff and every instant when a mark leaves the window."""
+    duration = seconds * M
+    totals = Counter()
+    for s in starts:
+        t = s * M - a.offset + b.offset
+        lo, hi = t - 155 * M, t - 5 * M
+        probes = [lo]
+        probes.extend(
+            x + duration
+            for x in a.x[bisect_right(a.x, lo - duration) : bisect_right(a.x, hi - duration)]
+        )
+        # A quiet cutoff has equal ranks at the two ends. The rank identifies its gap.
+        ranks = {
+            bisect_right(a.x, u)
+            for u in probes
+            if bisect_right(a.x, u - duration) == bisect_right(a.x, u)
+        }
+        totals["possible"] += int(bool(ranks))
+        totals["witnesses"] += len(ranks)
+        internal = [j for j in ranks if 0 < j < len(a.x)]
+        totals["bracketed"] += int(bool(internal))
+        totals["right_edge"] += int(len(a.x) in ranks)
+        totals["left_edge"] += int(0 in ranks)
+        # beg is reset by every missing or shallow bin in the second pressure parser.
+        totals["same_spell"] += int(any(a.beg[a.x[j] // M] <= a.x[j - 1] // M for j in internal))
+    return totals
+
+
 def check(repo, folder, root):
     q = json.loads((root / "departure.json").read_text())
     detail = json.loads((root / "departure-private.json").read_text())
     seen = [0, 0]
+    returns = {10: Counter(), 30: Counter()}
     for tags in read(repo, folder):
         a, b = tags[:2]
         if a.name.startswith("sw15_091"):
@@ -136,14 +166,21 @@ def check(repo, folder, root):
         for m, n in ((a, b), (b, a)):
             labels, counts = label(m, n)
             assert labels == detail.pop(m.name)
+            for seconds, record in returns.items():
+                record.update(recount_returns(m, n, labels["terminal10"], seconds))
             stats = test(m, n, labels)
             answer = q["parts"][m.name[:-1]][m.name]
             assert all(stats[k] == Counter(answer[k]) for k in labels)
             seen[0] += counts[0]
             seen[1] += counts[1]
+    gaps = json.loads((root / "interruptions.json").read_text())["gaps"]
+    for seconds, record in returns.items():
+        assert all(gaps[str(seconds)][key] == value for key, value in record.items())
     assert not detail
     assert seen == [q["starts"]["10"], q["starts"]["20"]]
-    print("all labels, final ascents, quiet opportunities and pressure histories confirmed")
+    print(
+        "all labels, final ascents, quiet opportunities, returns and pressure histories confirmed"
+    )
 
 
 if __name__ == "__main__":

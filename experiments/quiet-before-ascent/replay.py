@@ -98,6 +98,7 @@ def report(work):
         json.dumps(normalized(summary), indent=1, sort_keys=True, allow_nan=False) + "\n",
         newline="\n",
     )
+    (out / "interruptions.json").write_text((work / "interruptions.json").read_text(), newline="\n")
     # One line per source stream.
     lines = []
     for name, groups in tables.items():
@@ -151,6 +152,7 @@ def execute(repo, data, work):
     import history
     import upper
     import departure
+    import interruptions
     import windows
     import protect
     import exits
@@ -172,6 +174,7 @@ def execute(repo, data, work):
         history.record,
         upper.bound,
         departure.run,
+        interruptions.run,
         windows.run,
         protect.trial,
         exits.run,
@@ -194,7 +197,7 @@ def execute(repo, data, work):
     assert {p.name for p in out.iterdir()} == {p.name for p in REFERENCE.iterdir()}
     for p in out.iterdir():
         assert (REFERENCE / p.name).read_bytes() == p.read_bytes(), p.name
-    print("PASS · six public tables reproduced, elapsed seconds", round(monotonic() - now, 2))
+    print("PASS · seven public tables reproduced, elapsed seconds", round(monotonic() - now, 2))
 
 
 if __name__ == "__main__":

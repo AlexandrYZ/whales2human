@@ -57,6 +57,14 @@ The union of feasible t is exactly [y−o−155, y−o−5]. Grant each target i
 
 **Time comparison.** Replace the terminal start with each integer B second at depth ≥100 m with the same paired anchor 23–610 s earlier and full A wear over the 180 s search region. For each direction multiply the fraction admitting a 30 s gap by its observed number of terminal starts and sum. Repeat after excluding intersections from both seconds and starts. Adjacent seconds overlap and dive phase can differ. This descriptive reference supplies no significance test.
 
+## Checking the reduced lists
+
+[interruptions.py](interruptions.py) removes the affected starts, then runs [the joint cost calculation](windows.py) on the remaining windows. [verify.py](verify.py) checks every entry using a separate identity. Suppose all f excluded targets already admit a gap. Deleting marks cannot make any of those gaps disappear. For every set of deletions, the full count therefore exceeds the retained count by exactly f. With the same actions and prices the minimum cost for k retained successes equals the original cost for k+f successes, even when windows overlap.
+
+For final climbs f = 2, so [rows 29 and 30](evidence/budgets.csv) price 27 and 28 retained successes. For local starts f = 10, so row 120 prices 110. The direct calculation and this shift agree at all 54 and 220 demands including zero. If excluded targets were blocked, new clicks were inserted or the clocks were refitted, this argument would need to be checked again.
+
+For the return counts the main calculation projects gaps onto possible start times. [The second parser's check](audit_departure.py) instead probes the first cutoff and every instant when a mark leaves the 30 or 10 s window. A quiet interval can begin only at such a point. It checks equal ranks at both ends, then uses the last break in the pressure history to test continuity. A gap lasting exactly L between marks cannot qualify, because the later mark falls inside the window.
+
 ## Counting an error once
 
 Sort a stream's allowed cutoff windows [aᵢ,bᵢ] with both endpoints nondecreasing. For a selected t one must remove every mark in (t−L,t] to allow a gap of length L. Ignore all other limits. Choose cutoffs to reach at least k targets while paying for each distinct removed mark once.
@@ -83,6 +91,12 @@ Post-review design, 29 December 2026, following [@vivogf’s proposal](https://g
 **Lower bound.** In date order the [numbers of protectable targets](evidence/date-loss.csv) are 2, 7, 5, 9, 5, 8 and 2. This includes a seventh mark for one of the eight targets on 31 March. Four dates together can supply at most 2+5+5+2 = 14 groups. Each of the other three may supply at most N−28. Thus N ≤ 14 + 3(N−28), so N ≥ 35. Equivalently, for N=34 the combined capacity is only 32. Each disjoint group costs at least six marks by the six probes. A fixed selection therefore needs at least 210. The count vector (2,7,5,7,5,7,2) attains it using six marks per group. No substitution after seeing a judgement is allowed.
 
 **Checks.** [The count verifier](verify.py) recomputes availability from the margin diagonal and actual protection from the challenge diagonal. [The raw audit](audit_protect.py) walks the chosen marks backwards to check each cover. [The form simulation](blind.py) also scores seven trials with an entire date left blank. A lost date with seven groups and one further failure on another date can cost eight groups. No combined guarantee is claimed.
+
+## One date and one more rejection
+
+[@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/5012#pullrequestreview-6549949304) suggested budgeting for a missing date and one additional rejection. Keep all 55 targets. Take one cover per protected climb and count a cover as lost if any of its required marks fails. To have 28 groups left after both losses, a selection of N must have at most N−29 groups per date. Summing the smaller of this cap and each date's [available groups](evidence/date-loss.csv) gives fewer than N for every N from 29 through 36. At 36 only 35 fit.
+
+At N = 37 the cap of eight gives exactly (2,7,5,8,5,8,2). The eighth cover on 31 March costs seven marks. The other 36 cost six each, giving **223**. A larger selection would need at least 38 × 6 = 228. The [count verifier](verify.py) recomputes these prices from the diagonal of the ±1 s cover tables. This minimum applies to the stated class of fixed single covers. It leaves open designs with redundant checks. We have generated no additional listening forms.
 
 ## Shared-motion forecast
 

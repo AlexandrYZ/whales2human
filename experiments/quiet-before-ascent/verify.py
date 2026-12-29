@@ -58,6 +58,7 @@ def total(parts):
 def check_dates(groups, rows):
     """Recount actual protections from the challenge diagonal. Neither direction is a date."""
     totals = {}
+    fees = {}
     for g in groups:
         day = g["tag"][:-1]
         r = totals.setdefault(day, [0, 0, 0, 0])
@@ -66,6 +67,8 @@ def check_dates(groups, rows):
             fee, exposed = cover[-1], loss[-1]
             assert fee is None or fee >= 6
             assert exposed in (0, 1) and (not exposed or fee == 6)
+            if fee is not None:
+                fees.setdefault(day, []).append(fee)
             r[1] += fee is not None
             r[2] += fee == 6
             r[3] += exposed
@@ -92,6 +95,16 @@ def check_dates(groups, rows):
             20 + selected,
         ]
         assert 35 - selected >= 28
+    # Optional design: survive a whole date and one more lost group, one cover per target.
+    for n in range(29, 37):
+        assert sum(min(v[1], n - 29) for v in totals.values()) < n
+    allocation = [min(v[1], 8) for day, v in sorted(totals.items())]
+    assert allocation == [2, 7, 5, 8, 5, 8, 2] and sum(allocation) == 37
+    combined = sum(
+        sum(sorted(fees[day])[:k]) for day, k in zip(sorted(totals), allocation, strict=True)
+    )
+    assert combined == 223 < 38 * 6
+    print("One lost date plus one more group, 37 covers:", combined, "marks")
     # Include the seventh-mark candidate in the capacity, even if we ignore its extra cost.
     assert sum(sorted(v[1] for v in totals.values())[:4]) == 14
     # Fewer than 35 chains cannot work.
@@ -105,7 +118,74 @@ def check_dates(groups, rows):
     )
 
 
+def check_retained(data, panel, groups, costs):
+    # Each excluded target already fits. Deletions cannot close any of its windows.
+    streams = data["streams"]
+    assert set(streams) == {g["tag"] for g in groups}
+    key = "terminal10" if panel == "terminal" else "local"
+    dropped = 0
+    for g in groups:
+        tag = g["tag"]
+        row = streams[tag][key]
+        assert row["n"] == g["n"]
+        assert row["fit"] == sum(v[-1] == 0 for v in g["erase"])
+        assert 0 <= row["excluded"] <= row["fit"]
+        if tag == "sw14_119b":
+            assert row["by_dive"] == ([1, 1] if key == "terminal10" else [5, 5])
+            assert row["excluded"] == sum(row["by_dive"])
+        else:
+            assert row["excluded"] == 0
+        dropped += row["excluded"]
+    retained = data["retained"][key]
+    assert retained == costs[dropped:]
+    n = len(retained) - 1
+    k = (n + 1) // 2
+    possible = retained.count(0) - 1
+    if panel == "terminal":
+        assert (possible, n, k, retained[k], retained[28]) == (15, 53, 27, 329, 362)
+    else:
+        assert (possible, n, k, retained[k]) == (51, 219, 110, 1344)
+    print(
+        f"{panel} excluding affected windows {possible}/{n}, min removals for {k} = {retained[k]}"
+    )
+    if panel == "terminal":
+        print("Min removals for the original 28 =", retained[28])
+
+
+def check_returns(data):
+    before = after = Fraction(0)
+    for tag, row in data["streams"].items():
+        t, s = row["terminal10"], row["seconds"]
+        if tag == "sw14_119b":
+            assert s["n"] - s["kept"] == s["fit"] - s["kept_fit"] == 4147
+        else:
+            assert (s["n"], s["fit"]) == (s["kept"], s["kept_fit"])
+        assert 0 < s["kept"] <= s["n"] and 0 <= s["kept_fit"] <= s["kept"]
+        assert s["kept_fit"] <= s["fit"] <= s["n"]
+        assert s["fit"] - s["kept_fit"] <= s["n"] - s["kept"]
+        before += t["n"] * Fraction(s["fit"], s["n"])
+        after += (t["n"] - t["excluded"]) * Fraction(s["kept_fit"], s["kept"])
+    assert (round(before * 100), round(after * 100)) == (1537, 1350)
+    for seconds, hits, brackets, crosses, deep, same, witnesses in (
+        ("30", 17, 15, 15, 14, 0, 17),
+        ("10", 35, 33, 16, 32, 17, 44),
+    ):
+        r = data["gaps"][seconds]
+        assert r["possible"] == hits and r["bracketed"] == brackets
+        assert r["crossing"] == crosses and r["next_deep"] == deep
+        assert r["same_80m"] == r["same_spell"] == r["same_120m"] == same
+        assert r["left_edge"] == 0 and r["right_edge"] == r["shallow_by_edge"] == 2
+        assert r["witnesses"] == witnesses and r["has_missing"] == 1
+        assert r["shortest_right_us"] == 3168756625
+        assert r["shortest_bracket_us"] == (875348283 if seconds == "30" else 10035492)
+        print(seconds, "s gaps", hits, "bracketed", brackets, "same deep spell", same, "/ 55")
+    print(
+        f"Direction-weighted reference {float(before):.2f}/55, after exclusions {float(after):.2f}/53"
+    )
+
+
 def interval_costs(c):
+    sensitivity = load("interruptions")
     raw = (E / "intervals.jsonl").read_text().splitlines()
     records_by_stream = [json.loads(line) for line in raw]
     assert len(records_by_stream) == 28
@@ -137,6 +217,7 @@ def interval_costs(c):
                     assert row[name + "_" + col] == (str(v[i]) if i < len(v) else "")
         erase = solutions["erase"]
         assert len(erase) == n + 1
+        check_retained(sensitivity, name, groups, erase)
         m = c["panels"]["terminal10" if n == 55 else "local"]["free"]
         assert erase.count(0) - 1 == m["upper"] == m["fit"]
         assert erase[k - 1] < cost and erase[k] == cost == m["price_half"]
@@ -170,6 +251,7 @@ def interval_costs(c):
             assert shape["confirmed_if_accepted"] == 210
         else:
             assert single[114] == 32 and sum(single[:115]) == 1469
+            assert sum(single[:120]) == 1634  # The ten excluded starts cost zero individually.
         print(
             name,
             "possible",
@@ -183,6 +265,8 @@ def interval_costs(c):
             "after 7 failures <=",
             upper,
         )
+
+    check_returns(sensitivity)
 
 
 def alerts(c):

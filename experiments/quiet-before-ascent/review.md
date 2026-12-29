@@ -29,6 +29,10 @@ Following [@vivogf’s check](https://github.com/DenisSergeevitch/whales2human/p
 
 [Computed rows](evidence/date-loss.csv) · [Why 210 is minimal](method.md#one-missing-date). The first list could lose nine groups, leaving only 26. Either a full date or seven arbitrary marks may fail. Losing a seven-group date plus a mark elsewhere can cost eight groups and invalidate the guarantee. If this happens, use the actual surviving marks to check. This date guarantee applies only to the terminal list.
 
+[Missing dives](method.md#missing-dives-and-returns-at-depth) in a click list and a missing date of **confirmations** are different problems. The former changes which opportunities we can interpret. The latter tests the reliability of the proposed verification. The 210-mark design still uses all 55 pressure starts. It makes no use of subsequent marks resuming at depth.
+
+For a budget allowing both failures, [@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/5012#pullrequestreview-6549949304) suggested 37 groups across dates (2, 7, 5, 8, 5, 8, 2). The [223-mark calculation](method.md#one-date-and-one-more-rejection) is a design option only. The forms below use the original budgets.
+
 ## Protocol
 
 1. Freeze a selection, the rules for marked times, independent reader assignments and a set of controls before revealing movement. Prefer the smaller terminal audit first. No replacing difficult cases. A coordinator with authorized recordings should check the sensor time base, drift, calibration, attachment and processing delay. If the clocks or target list change beyond the stated allowances, rebuild the study.

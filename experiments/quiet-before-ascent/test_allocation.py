@@ -53,6 +53,20 @@ class DateLoss(unittest.TestCase):
             with self.assertRaises(ValueError):
                 by_date(prices, k, 28)
 
+    def test_lost_date_plus_one_more_chain(self):
+        # Requiring 29 intact groups after losing a date allows one more to fail.
+        prices = {
+            f"d{k}a": costs([6] * n + ([7] if k == 5 else []))
+            for k, n in enumerate([2, 7, 5, 9, 5, 7, 2])
+        }
+        for n in range(29, 37):
+            with self.assertRaises(ValueError):
+                by_date(prices, n, 29)
+        fee, allocation = by_date(prices, 37, 29)
+        self.assertEqual((fee, allocation), (223, (2, 7, 5, 8, 5, 8, 2)))
+        self.assertEqual(min(sum(allocation) - lost - 1 for lost in allocation), 28)
+        self.assertEqual(by_date(prices, 38, 29)[0], 229)
+
     def test_two_directions_share_a_cap(self):
         fees = {"d0b": [0, 1, 2], "d1a": [0, 3, 6], "d0a": [0, 1, 2], "d2b": [0, 4, 8]}
         first = by_date(fees, 6, 4)
