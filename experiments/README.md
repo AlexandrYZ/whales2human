@@ -603,6 +603,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-297 · Which side adds inward speed?](../theories/failed/which-side.md#replay) · [Plan](which-side/plan.md) · [Scores](which-side/output.txt). On the two April 1 tags expect 3/9 for the listener, 1/9 for the caller, 6/9 for history and 3/9 before the cue.
 
+[T-297 · Timing of the paired speed change](which-side-onset-bound/README.md) · [Plan](which-side-onset-bound/plan.md). Run `python -I experiments/which-side-onset-bound/check.py` from the repository root. Both timings reproduce 9/9 published summaries, including 3/3 listener wins. Git with the pinned base and Python 3.9+ are sufficient.
+
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
 
 [T-4290 · Listener gain intervals](listener-gain-coverage/README.md) · [Plan](listener-gain-coverage/plan.md) · [Result](../theories/failed/listener-gain-coverage.md). Enumerate the complete synthetic panel law and verify coverage from binary labels.
