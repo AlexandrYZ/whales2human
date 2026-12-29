@@ -7,7 +7,7 @@ python3 season.py run RAW OUT [K N]             one small table for each recordi
 python3 season.py draw RAW OUT BLIND            pictures of all recordings with a whale and of 48 without, for two reviewers. The number stands in each picture
 python3 season.py controls OUT A.csv B.csv      how many of the 48 each reviewer calls sperm whale, nothing else. season.py answers OUT A.csv B.csv writes season-judged.csv, if it is eight at most
 python3 season.py count                         the rule, once
-python3 season.py beside PRESENCE.csv YEAR2016.csv BUOY OUT    what is told beside it. The two tables of ../oregon-seasons/monterey.py, the five files of WIND, and OUT of run
+python3 season.py beside PRESENCE.csv YEAR2016.csv BUOY OUT TRIED    what is told beside it. The two tables of ../oregon-seasons/monterey.py, the five files of WIND, OUT of run, and tried.txt in OUT of lay
 RAW, RAW2024 and OUT lie outside the repository, as in ../oregon-seasons
 """
 
@@ -159,6 +159,7 @@ def count():
         if title == "the days of the plan":
             held = verdict(a, b)
             print("THE RULE:", "holds" if all(held) else "open", dict(zip(("part 1", "part 2", "part 3"), map(bool, held))))
+            one_visit(q, w)
 
 
 def known():
@@ -275,14 +276,46 @@ def answers(out, a, b):
     judges.answers(out, a, b, "key-season.csv", "season-judged.csv")
 
 
-def beside(presence, year, buoy, out):
-    """What the plan promises beside the count, without a verdict"""
+def one_visit(q, w):
+    """The rule without any seven days in a row: what is left of its three parts, and whether it still holds each time"""
+    d = by_day(q[(q.beside == "") & (q.season.str[-6:] != "August")])
+    at, rows = pd.to_datetime(d.date), []
+    for first in sorted(set(at)):
+        k = d[~at.between(first, first + pd.Timedelta(days=6))].reset_index(drop=True)
+        g = groups(k)
+        a, b = (differences(k[c].to_numpy(), g, w) for c in ("heard", "seen"))
+        rows.append((first.strftime("%Y-%m-%d"), np.mean([a[y] for y in YEARS]), np.mean([a[c] for c in INSIDE]), np.mean([b[y] for y in YEARS]), all(verdict(a, b))))
+    t = pd.DataFrame(rows, columns=["first", "part 1", "part 2", "part 3", "holds"])
+    low = "; ".join(f"{c} {t[c].min():+.1f} without the week from {t['first'][t[c].idxmin()]}" for c in ("part 1", "part 2", "part 3"))
+    print(f"\nwithout any seven days in a row the rule holds in {int(t.holds.sum())} of {len(t)} ways. The least that is left: {low}")
+
+
+def other_minutes(tried):
+    """The recordings of the test of hearing as they are, before anything is laid in: the first twelve of each season and half of the day were tried whatever they hold. They begin an hour or more from those of the count, most of them at other minutes"""
+    q = pd.read_csv(tried)
+    q = q[(q["rank"] < 12) & (q.passed != "short")]
+    q = q.assign(whale=q.passed == "a whale", minute=np.where(q.time.str[3:5].isin(["00", "20", "40"]), "at 00, 20 or 40", "other minutes"))
+    print("\nother recordings of the same days, tried for the test of hearing: with a whale, and all")
+    print(q.groupby(["season", "minute"]).whale.agg(["sum", "size"]).unstack(fill_value=0).to_string())
+
+
+def beside(presence, year, buoy, out, tried):
+    """What the plan promises beside the count, without a verdict. tried: the table of all files of the test of hearing, tried.txt in its OUT"""
     import mirror
 
     every, q = (k.assign(sea=True) for k in heard())
     first, summer = every.beside == "", every.season.str[-6:] == "August"
     plan = q[(q.beside == "") & (q.season.str[-6:] != "August")]
     tell.beside(every[first & ~summer], plan)
+    arm = plan[plan.season == f"2018 to 2019, {UP}"]
+    for name, k in (("June and July 2018, before the winter, a young instrument", arm.date < "2019"), ("March 2019, after it", arm.date >= "2019")):
+        v = arm[k].groupby("date").yes.mean()
+        print(f"{name}: {100 * v.mean():.1f}% on {len(v)} days")
+    minute = plan.time.str[3:5]
+    for m in ("00", "20", "40"):
+        c = tell.shares(plan[minute == m])
+        print(f"only recordings that begin at minute {m}:", ", ".join(f"{c.get(y, np.nan) - c.get(x, np.nan):+.1f}" for x, y in PAIRS))
+    other_minutes(tried)
     print("\nthe wind")
     weather.told(plan, pilot.laid_in(), weather.buoy(buoy, WIND, 46050))
     after.rhythm(out, name="season-strict.csv")
@@ -304,4 +337,4 @@ if __name__ == "__main__":
         "run": lambda raw, out, k=0, n=1: read.run(raw, out, str(k), str(n), "season.csv"),
     }
     todo |= {"table": lambda out: measure.table(HERE / "season.csv", out), "draw": draw, "controls": controls, "answers": answers, "count": count, "beside": beside}
-    todo[sys.argv[1]](*[pathlib.Path(a) for a in sys.argv[2:6]], *sys.argv[6:])
+    todo[sys.argv[1]](*[pathlib.Path(a) for a in sys.argv[2:7]], *sys.argv[7:])
