@@ -17,7 +17,7 @@ When recipient `B` has a prior coda in the same `(REC, Bout)` and an intervening
 | **`P1`** (Intervening non-overlapping `A` (`t_A_start > t_B_prev_end` and `0 < t_B_next - t_A_end <= 5.0 s`, `>= 6` turns/date).) | 13 | 550 | `0.2308` | `0.0118` | `10/13` | `[0.0813, 0.3573]` |
 | **`G1`** (Tighter response window `0 < t_B_next - t_A_end <= 2.0 s` (`>= 6` turns/date).) | 12 | 334 | `0.2582` | `0.0149` | `10/12` | `[0.0897, 0.4123]` |
 | **`G2`** (Exclude recording `sw061b00` (`>= 6` turns/date).) | 13 | 372 | `0.2291` | `0.0124` | `9/13` | `[0.0823, 0.3594]` |
-| **`G3`** (Restricted to `Focal_B == 1` (`>= 6` turns/date).) | 7 | 158 | `0.3913` | `0.0297` | `6/7` | `[0.1879, 0.5508]` |
+| **`G3`** (Restricted to `Focal_B == 1` (`>= 6` turns/date).) | 7 | 158 | `0.3913` | `0.0297` | `6/7` | `[0.1879, 0.5758]` |
 | **`G4`** (Restricted to `nClicks_A >= 5` (`>= 6` turns/date).) | 12 | 477 | `0.1874` | `0.0284` | `9/12` | `[0.0485, 0.3089]` |
 
 ## Strongest competing explanation & next decisive test
