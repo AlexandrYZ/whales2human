@@ -1,6 +1,6 @@
 # Plan: one table for all comparisons of the shape of a coda
 
-Fixed before our program read any relation between two measures in the five tables. @egbred with Claude Code (Claude Opus 5.6), 29 December 2026. The time is that of the commit.
+Fixed after a first run of 82 cells and before the main run. Later changes are dated below. @egbred with Claude Code (Claude Opus 5.6), 29 December 2026. The time is that of the commit.
 
 ## Question
 
@@ -119,7 +119,7 @@ Every pull request of @kviz781 on these tables, open or merged, as of 29 Decembe
 
 ## After the second team, 29 December, 18:30 Warsaw
 
-A second team repeated the cells from this plan with a program of its own and found the faults below. Written before the repaired programs were run.
+A second team, that is another agent of ours that had not seen our code, repeated the cells from this plan with a program of its own and found the faults below. Written before the repaired programs were run.
 
 **Repairs**
 
@@ -141,13 +141,13 @@ It is used for every relation of duration with a ratio, a share or unevenness, a
 
 Before we believe it, it is tried on made-up codas like the first: one pace, neighbours tied, gaps tied in two pairs, two whales, types by chance, and a last gap that really follows the pace less. If it errs by more than .06 in a world with one pace or with tied neighbours, the page says so.
 
-**A third model, 18:50 Warsaw.** Written after the second model had been run on the cells: none of 295 relations passes it on whole dates, one inside a type. The test on made-up codas shows why this says little. If the last gap really follows the pace only half or three quarters as much as the others, the first model finds it in 100% of the draws, the second in 12% and 0%. Each gap keeps its own spread there, and a gap that follows the pace less is, for that model, only a gap with less spread. So it cannot tell the link that [T-2631](../../theories/current/cross-ocean-gap-elasticity.md) asks for from no link. We keep it in the table and do not count with it.
+**A third model, 18:50 Warsaw.** Written after the second model had been run on the cells: none of 295 relations passes it on whole dates, one inside a type. The test on made-up codas shows why this says little. If the last gap really follows the pace only half or three quarters as much as the others, the measure that shows it most often is found by the first model in 100% of the draws, by the second in 37% and 0%. Each gap keeps its own spread there, and a gap that follows the pace less is, for that model, only a gap with less spread. So it cannot tell the link that [T-2631](../../theories/current/cross-ocean-gap-elasticity.md) asks for from no link. We keep it in the table and do not count with it.
 
 The third model is the first one with tied neighbours added, and this is what T-2955 describes: one pace that all gaps follow alike, and beyond it a tie that falls by half with every step.
 
 - For each table and number of clicks (and the same inside a type): u(h) = mean covariance of the ln gaps at distance h over the pairs and dates, divided by the mean variance. Fitted by least squares, weighted by the number of pairs: u(h) = a + b / 2^h, neither below 0.
 - For a date: t² as in the first model. Its pace has the variance t² · a / (mean of the fit over all pairs), the rest of t² belongs to the ties.
-- What is left of the variance of gap k after the pace is s_k², not below 0. The left-over parts of gaps i and j have the correlation c / 2^(h − 1), where c is chosen so that neighbours get the covariance t² · (b/2) / (mean of the fit), at most .74: ties that fall by half with every step cannot be stronger (the first try had .95 here and stopped with an error on made-up codas).
+- What is left of the variance of gap k after the pace is s_k², not below 0. The left-over parts of gaps i and j have the correlation c / 2^(h − 1), where c is chosen so that neighbours get the covariance t² · (b/2) / (mean of the fit), that is, this covariance divided by the mean of s_k² over the gaps, at most .74: ties that fall by half with every step cannot be stronger (the first try had .95 here and stopped with an error on made-up codas).
 - A made-up coda: the pace as in the first model; the left-over parts are the real Z_k times √(s_k² / v_k), given out among the codas in the order of normal numbers with these correlations.
 
 With b = 0 this is the first model. Same cells, 400 tables, margin .05, and a Holm family of its own. **A relation passes with neighbours tied** if it passes the first model and both readings against the third are "there" with the same sign. It is first tried on the same made-up codas.
@@ -160,7 +160,8 @@ With b = 0 this is the first model. Same cells, 400 tables, margin .05, and a Ho
 - **The second team's repaired copy of our program** and ours differ by at most .017 in reading 2 and .029 in reading 3 (cells with 23 dates or fewer), and in 2 words.
 - **The error of -.10 in one Dominica cell** (6 clicks, gap 5 / gap 4, in the note on the runs from the start) was the rounding dust: over 40 dealt tables -.083 with the old ranking and -.012 with the new one.
 
-## Noticed afterwards, 29 December, 20:30 Warsaw
+## Second round, 29 December, 20:45 Warsaw
 
-- **All three models are on the page**, also the second. By the rule above a relation must pass the first and the third model. None does: the two that pass both readings of the third are "open" against the first on whole dates.
-- **One direction repeats.** Reading the cells side by side we saw that the share of the first gap goes up with duration in every set of one table and one number of clicks. `signs.py` counts this for every measure, so that it is not picked out alone ([signs.txt](signs.txt)). It is a description of cells already seen, without p.
+- **The page calls the three models A, B and C** and shows all of them. By the rule above a relation must pass the first and the third. None does: the two that pass both readings of the third are "open" against the first on whole dates.
+- **A second team built the third model from this text** with a program of its own: 510 readings of 295 pairs, half of the differences below .007, the largest .033, the same counts (11, 5, 2). Five words differ, all at a border: 5 clicks S02 unevenness and S782M share of first gap, 8 clicks S02 gap 3 / gap 2, and inside a type S02 4 clicks or more last minus first share and unevenness.
+- **One direction, noticed afterwards.** The share of the first gap goes up with duration beyond the third model in every set of one table and one number of clicks. `signs.py` counts this for every measure ([signs.txt](signs.txt)). The second team tried to break it. The count alone proves nothing: in its simulated calls that kept the real types of each day, without a rule inside a type, 16 or 17 of 17 sets went the same way, with a mean of +.11. In calls of one named Dominica whale on one day and of one type the second gap showed it, the first did not clearly (+.04, −.02 to +.10). These programs are not in this folder, so the page does not lean on their numbers. It names the direction as a lead only.

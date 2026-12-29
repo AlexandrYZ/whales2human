@@ -1,34 +1,38 @@
 # T-NNNN · Which measures of a coda go together?
 
-**The gaps of a coda go together, neighbours most. In longer calls the first gap tends to take a larger share, but no link of shape with duration passes all our checks.**
+**Many gaps go together, close neighbours most. No link between the shape of a coda and its duration passes our rule.**
 
-*A **gap** is the time between two clicks of a **coda**, a short call.* We ask of each pair:
+*A **gap** is the time between two clicks of a **coda**, a short call. Its shape is how the gaps compare: a ratio of two, the share of one, how uneven they are.* We read every pair of measures in up to three ways:
 
-1. **As it is.** Each day we rank the calls by both measures and correlate the ranks.
-2. **Beyond a model.** Is that more than in simulated calls that keep only, say, one common pace?
-3. **Inside a type.** The same as 2 among calls of one published type.
+1. **As it is.** Each day we rank the calls by both measures and correlate the ranks. Every day counts once.
+2. **Beyond a model.** From that we subtract the average correlation in simulated calls.
+3. **Inside a type.** The same as 2, among calls of one published type.
 
-**Gaps.** 92 of 195 tested pairs passed 1 and 3, all in the same direction, and 87 keep p < .01 if a place and year count once. In 5-click Pacific calls neighbours have +.61, gaps two apart +.51, three apart +.41.
+**Gaps.** 92 of 195 pairs passed 1 and 3, all in the same direction. 87 keep p < .01 if a place and year count once. In 5-click Pacific calls neighbours have +.61, gaps two apart +.51, three apart +.41.
 
-**Shape.** Of 215 pairs of duration with a ratio of gaps, a share or unevenness (80 more have no reading 3), these passed:
+**Shape.** 215 pairs of duration with a measure of shape have all readings. (80 more have none inside a type.) These passed:
 
 | Simulated calls keep | 2, whole days | 3, inside a type | Both |
 | --- | ---: | ---: | ---: |
-| 1. one common pace | 20 | 6 | 0 |
-| 2. ties that fall with distance, no pace of its own | 0 | 1 | 0 |
-| 3. one pace, and neighbours tied more closely | 11 | 5 | 2 |
+| **A.** one common pace | 20 | 6 | 0 |
+| **B.** ties that fall with distance, no pace of its own | 0 | 1 | 0 |
+| **C.** one pace, and neighbours tied more closely | 11 | 5 | 2 |
 
-**We ask a pair to pass with models 1 and 3, in both readings. None does.** Tied neighbours alone make 3 to 8 pairs pass with model 1 and none with model 3 (8 simulated tables). Model 2 finds next to nothing, but it also misses links that we put in on purpose, so we do not count with it. We made model 3 after seeing this ([plan](plan.md)).
+(A, B and C are the first, second and third model in the plan and the files.)
 
-The two that pass with model 3 are in 8-click Pacific calls: in long ones the first gap takes a larger share, and last / first gap is smaller. But the model fits badly there ([fits](ties.csv)), the Plus-One clan goes the other way, and both fail by place and year (p .09, .05).
+**Our rule:** readings 2 and 3, against A and against C, all in one direction. **None of the 215 pairs passes.**
 
-**One direction repeats.** Take calls of one table with the same number of clicks. The longer the call, the larger the share of its first gap: so in 17 of 17 such sets beyond model 3, on average +.17, and in 15 of 15 inside a type. Last / first gap goes the other way in all of them. No other measure is so steady ([all](signs.txt)). We noticed this afterwards, and the sets share days and whales. It needs a rule fixed in advance and new recordings.
+- Why two models: in 8 simulated tables with one pace and tied neighbours and nothing else, 3 to 8 pairs passed reading 2 against A, none against C ([output](rule.txt)).
+- We added C, and wrote this rule, after we had seen the results of A and B. B often missed changes that we had put into simulated calls, and sometimes showed a link where there was none ([output](made-up.txt)). It stands here for comparison.
+- Two pairs pass against C alone, both in 8-click Pacific calls: in long ones the first gap takes a larger share, and last / first gap is smaller. But C fits badly there ([fits](ties.csv)), the Plus-One clan goes the other way, and neither keeps p < .01 if a place and year count once.
 
-**Much was known.** @kviz781 found that neighbouring gaps are tied beyond the common pace ([T-2955](../../theories/current/cross-ocean-coda-adjacent-gap-corr.md)) and that the last gap seems to follow the pace less, the same direction as ours ([T-2631](../../theories/current/cross-ocean-gap-elasticity.md), undecided), and warned that such links hang on the null ([T-2673](../../theories/failed/residual-profile-tempo-coupling.md)).
+**A lead, not a result.** At one number of clicks, longer calls give a larger share to the first gap than C expects: in 17 of 17 sets of one table and one number of clicks, on average +.17 ([all measures](signs.txt)). We noticed this afterwards, and the count is weaker than it looks. The sets share days and whales. Two whales with a pace and rhythm of their own already make +.10 in simulated calls, and types cut from the gaps +.12 inside a type. As it is, the direction is missing in Pacific calls of 4 and 5 clicks. It needs a rule fixed in advance, named whales and new recordings.
+
+**Much was known.** @kviz781 found that neighbouring gaps are tied beyond the common pace ([T-2955](../../theories/current/cross-ocean-coda-adjacent-gap-corr.md)), asked whether the last gap follows the pace less ([T-2631](../../theories/current/cross-ocean-gap-elasticity.md), undecided), and warned that such links hang on the null ([T-2673](../../theories/failed/residual-profile-tempo-coupling.md)).
 
 **This table rests on 173 studies of @kviz781,** each in [the census](census.csv) beside our cell. Our code gives their 203 main numbers within .005.
 
-@egbred with Claude Code (Claude Opus 5.6) · #NNNN · 29 December 2026 · exploratory, on used recordings · [plan](plan.md) fixed before the main run, 82 cells had been seen · [1,009 cells](cells.csv) · repaired after a second team's check
+@egbred with Claude Code (Claude Opus 5.6) · #NNNN · 29 December 2026 · exploratory, on used recordings · [plan](plan.md) fixed after a first run of 82 cells and before the main run, later changes are dated · [1,009 cells](cells.csv) · a second agent of ours built it again from the plan with its own programs
 
 ## Look a pair up
 
@@ -37,51 +41,40 @@ python3 tools/coda-shape/lookup.py S02 "gap 2" duration
 python3 tools/coda-shape/lookup.py 4895          # the pair of a pull request
 ```
 
-**There** passes Holm's test over 2,102 tests. **Little** does not, but its 95% range lies inside ±.1 (mean ratio: 5%). **Open** is the rest.
+- **There:** passes a correction for 2,102 tests (Holm). Beyond a model it must also be more than .05 away from 0.
+- **Little:** does not, and the whole 95% range lies inside ±.1 (for the mean of a ratio: 5%).
+- **Open:** the rest. It does not mean that there is nothing.
 
-## Three examples
-
-| Pair | Table | As it is | Beyond one pace | Inside a type | By group, as it is |
+| Example | Table | As it is | Beyond A | Inside a type | By group, as it is |
 | --- | --- | ---: | ---: | ---: | --- |
-| Gap 3, gap 4 (8 clicks), the strongest | Pacific | +.82 | the same | +.82 | 4 clans, +.69 to +.89 |
+| Gap 3, gap 4 (8 clicks), the strongest in both readings | Pacific | +.82 | the same | +.82 | 4 clans, +.69 to +.89 |
 | Gap 1, gap 2 (4 clicks) | Mediterranean | +.72 | the same | +.52 | 2 basins, +.67 and +.76 |
-| Gap 5 / gap 4, duration (6 clicks), [#4895](https://github.com/DenisSergeevitch/whales2human/pull/4895) | Pacific | −.17 | −.22 (tied neighbours −.13, open) | −.18, open | 7 clans, −.41 to +.04 |
+| Gap 5 / gap 4, duration (6 clicks), [#4895](https://github.com/DenisSergeevitch/whales2human/pull/4895) | Pacific | −.17 | −.22 (against C: −.13, open) | −.18, open | 7 clans, −.41 to +.04 |
 
-## How a shared sum makes a link
+## A shared sum makes a link by itself
 
-A whale clicks every 0.2 s. No gap changes, yet the longer call has the smaller part.
-
-| Gaps | Duration | Last gap / duration |
-| --- | ---: | ---: |
-| 0.2, 0.2, 0.2, 0.2 | 0.8 s | 1/4 |
-| 0.2, 0.2, 0.2, 0.2, 0.2 | 1.0 s | 1/5 |
+A whale clicks every 0.2 s. With four gaps the call lasts 0.8 s and the last gap is 1/4 of it. With five gaps it lasts 1.0 s, and the last gap is 1/5. No gap changed, yet the longer call has the smaller part.
 
 [#4465](https://github.com/DenisSergeevitch/whales2human/pull/4465) and [#4466](https://github.com/DenisSergeevitch/whales2human/pull/4466) compare the part of the first and last gap over calls of any length, and warn of this. We add how much: −.39 and −.34 in simulated calls, −.38 and −.40 in the same real ones. Seven ways to simulate give −.33 to −.48 ([output](parts.txt)).
 
-At one length too: gaps 0.2, 0.2, 0.2 and then 0.1, 0.2 or 0.3 give durations 0.7, 0.8, 0.9 and last / first gap 0.5, 1, 1.5, a link of +1.
+**For the next study:**
 
-**For the next study:** multiply a part by the number of gaps. Then compare with simulated calls of the same day and number of clicks, each a little faster or slower as a whole, every gap varying around that. In tests this erred by up to .04, without the common pace by .32. With tied neighbours it erred by .13, the second model by .05 ([output](made-up.txt)).
+- Divide a gap by the mean gap of its call. 1 is then an average gap, whatever the number of clicks.
+- Compare with simulated calls of the same day and number of clicks that share one pace. Without a pace the comparison erred by up to .32, with it by .04.
+- Look at the ties between the gaps first. With tied neighbours A erred by .13 and C by .05. With gaps that move in two pairs, A and C together still showed a link that was not there in 43 of 100 draws ([output](made-up.txt)).
 
 ## What "not supported" can mean
 
-The rule of the studies asks for p < .01 in the main test and four checks, one sign. At 19:03 UTC 114 open ones did not:
+The rule of the studies asks for p < .01 in the main test and in four checks, one sign. Of 114 open studies that did not meet it at 19:03 UTC, 30 are *there* in our table as it is, 8 *little*, 75 *open*, and one has too few days. Of the 30, 12 had a check with too few days or units to pass, 16 a check that missed .01, and in 2 the sign turned.
 
-| Our word, as it is | Studies | |
-| --- | ---: | --- |
-| there | 30 | 12: a check had too few days or units to pass. 16: checks missed .01, in six more than one. 2: the sign turned |
-| little | 8 | |
-| open | 75 | in 30 the range leaves out 0 |
-| too few days | 1 | |
-
-We raised the link of gap 3 / gap 2 with duration by .3 in simulated tables. The rule found it in about half of the 5-click Pacific, all 4-click Mediterranean and none of four other sets. Our reading 2, one pace: 100%, 20% and 0.5 to 96% ([output](rule.txt)).
+We raised the link of gap 3 / gap 2 with duration by .3 in simulated tables. The rule found it in about half of the 5-click Pacific tables, in all 4-click Mediterranean ones and in none of four other sets. Our reading 2 against A found it in 100%, 20% and 0.5 to 96% ([output](rule.txt)). The two ask different things: a rise from −.22 to +.08, as in Dominica's 5-click calls, leaves little for the first to see.
 
 ## Limits
 
-- Callers are unknown: whales of different pace would link gaps too.
-- Gaps that move in pairs, as T-2955 saw in Dominica's 1+1+3, can pass both models.
-- Dominica's type 5R1 shows no common stretch (six pairs, −.18 to +.17, open).
-- Types were cut from the gaps, clans [named from the codas](../../theories/current/clan-name-leak.md). Both can mislead.
-- With one pace and nothing else, 2.8% of 1,000 simulated tables had a false find (2,019 of 2,102 tests, model means fixed).
+- Callers are unknown. Whales of different pace link gaps too.
+- Types were cut from the gaps, clans [named from the codas](../../theories/current/clan-name-leak.md). In simulated calls without any rule, such types alone made links of up to .15 inside a type.
+- For Dominica's type 5R1 all six pairs of gaps are open (−.18 to +.17).
+- False finds: with one pace and nothing else, 2.8% of 1,000 simulated tables had one (2,019 of the 2,102 tests, one fixed cut-off, model means fixed). For the rule with two models this was not measured.
 
 ## Repeat it
 
