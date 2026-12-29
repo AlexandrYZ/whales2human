@@ -68425,3 +68425,13 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+
+### T-4716 · Neighboring calls of S01 by the list and by the clock
+
+[Result and table](s01-clock-neighbors/README.md) · [program](s01-clock-neighbors/clock.py) · [saved output](s01-clock-neighbors/clock.txt). Reuses pinned `S01` and `S19A`. Scores the same calls of 2014 to 2016 in list order and by the clock for T-4158 to T-4160, T-4162, T-4201 and T-4203 to T-4206.
+
+```bash
+python3 -I experiments/s01-clock-neighbors/clock.py "$D/DominicaCodas.csv" "$D/dswp-2014-2016-retagged-maor-2025.csv" | diff - experiments/s01-clock-neighbors/clock.txt
+```
+
+Expect no difference, about half a minute.

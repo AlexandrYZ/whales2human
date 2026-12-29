@@ -1,4 +1,4 @@
-# T-9999 · Neighboring calls of S01, by the list and by the clock
+# T-4716 · Neighboring calls of S01, by the list and by the clock
 
 **The likeness of neighboring calls stays when the calls are put in time order, but it is smaller than in the list.** Nine pages by @kviz781 ask whether a call resembles the next one of the same date in [S01](../../SOURCES.md#s01-dominica-dialogues). S01 has no times, so "next" there means next in the list, as the pages say. The list is not in time order: 2005 to 2010 is sorted by number of clicks ([T-1459](../../theories/failed/session-trend.md)), 2014 to 2016 by whale inside a bout ([#4681](https://github.com/DenisSergeevitch/whales2human/pull/4681)).
 
