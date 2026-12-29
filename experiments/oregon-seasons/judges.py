@@ -45,6 +45,20 @@ def picture(x, clicks, start, path):
     plt.close(fig)
 
 
+def shown(x, s, out):
+    """The clicks of the loudest train, or the 40 loudest sounds if there is none, in the 20 seconds with most of them, and where these begin"""
+    if s.yes:
+        z = np.load(out / f"{s.date}T{s.time[:5].replace(':', '')}.npz")
+        loud = [np.median(pilot.loud(pilot.cut(x, z["sample"][z["train"] == k] / FS)[0])) for k in range(z["train"].max() + 1)]
+        c = z["sample"][z["train"] == np.argmax(loud)]
+    else:
+        t, level = pilot.p.hear(x)[:2]
+        c = np.sort((t[np.argsort(level)[-40:]] * FS).astype(int))
+    first = max(c, key=lambda a: ((c >= a) & (c < a + PIECE * FS)).sum())
+    start = min(max(first / FS - 0.5, 0), len(x) / FS - PIECE)
+    return c[(c >= start * FS) & (c < (start + PIECE) * FS)], start
+
+
 def draw(raw, out, blind):
     q = tell.heard()[1].merge(pd.read_csv(HERE / "slots.csv"))
     r = np.random.default_rng(60)
@@ -54,16 +68,7 @@ def draw(raw, out, blind):
     blind.mkdir(parents=True)
     for n, s in enumerate(some.itertuples(), 1):
         x, _ = pilot.read(raw / s.file.replace(":", ""))
-        if s.yes:
-            z = np.load(out / f"{s.date}T{s.time[:5].replace(':', '')}.npz")
-            loud = [np.median(pilot.loud(pilot.cut(x, z["sample"][z["train"] == k] / FS)[0])) for k in range(z["train"].max() + 1)]
-            c = z["sample"][z["train"] == np.argmax(loud)]
-        else:
-            t, level = pilot.p.hear(x)[:2]
-            c = np.sort((t[np.argsort(level)[-40:]] * FS).astype(int))
-        first = max(c, key=lambda a: ((c >= a) & (c < a + PIECE * FS)).sum())  # the 20 seconds with most of them
-        start = min(max(first / FS - 0.5, 0), len(x) / FS - PIECE)
-        picture(x, c[(c >= start * FS) & (c < (start + PIECE) * FS)], start, blind / f"{n:02d}.png")
+        picture(x, *shown(x, s, out), blind / f"{n:02d}.png")
     some.assign(number=range(1, len(some) + 1))[["number", "season", "date", "time", "yes"]].to_csv(out / "key.csv", index=False)
     print(len(some), "pictures")
 
