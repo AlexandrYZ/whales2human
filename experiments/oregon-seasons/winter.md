@@ -44,7 +44,9 @@ Both counts together, 742 days ([`months.csv`](months.csv), [`months.py`](months
 
 From February to March the share goes from 8 to 28%, from 13 to 67% and from 22 to 44%. August changes from year to year: 1% in 2016, 0% in 2017, 7% in 2021, 49% in 2022 and 18% in 2023.
 
-**The two places go against each other month by month.** Over 33 months, without the Decembers and with all days that Monterey has, the shares off Oregon and off Monterey have r = −0.49. That is more than two opposite seasons: if we put other years of Monterey beside our three, in all 336 ways, r is −0.08 in the middle, and only 3 of the 336 are as low as the right one, itself among them ([`mirror.py`](mirror.py), [output](mirror.txt)). But the most of it comes from 2016 to 2017 (r = −0.77). Without this year −0.28 is left. We looked for this after we had seen the picture, so it is a lead as well.
+Other recordings of the same days, opened first for the two tests of hearing whatever they hold, say the same: whales in 50 of 130 from March to July and in 17 of 136 from September to February ([`tried.csv`](tried.csv), `python3 months.py tried`).
+
+**The two places go against each other month by month.** Over 33 months, without the Decembers, the shares off Oregon and off Monterey have r = −0.49. Off Monterey these are all days of a month that have an answer, for 2023 only the days that we have scanned. That is more than two opposite seasons: if we put other years of Monterey beside our three, in all 336 ways, r is −0.08 in the middle, and only 3 of the 336 are as low as the right one, itself among them ([`mirror.py`](mirror.py), [output](mirror.txt)). But the most of it comes from 2016 to 2017 (r = −0.77). Without this year −0.28 is left. We looked for this after we had seen the picture, so it is a lead as well.
 
 ## Can we trust it?
 
