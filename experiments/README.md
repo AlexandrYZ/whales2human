@@ -65472,4 +65472,4 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 ## Does another whale call soon after a diving call?
 
-[T-4416](../theories/failed/diving-answer.md) · [plan](diving-answer/plan.md). `python3 -I experiments/diving-answer/answer.py TABLE experiments/galapagos-ocean/extensions/dominica/retag_context.csv` with the table of S19A. Expect −.023 and +.173 on 12 whales.
+[T-4416](../theories/failed/diving-answer.md) · [plan](diving-answer/plan.md). `python3 -I experiments/diving-answer/answer.py TABLE experiments/galapagos-ocean/extensions/dominica/retag_context.csv` with the table of S19A. Expect −.023 and +.173 on 12 whales. [review.py](diving-answer/review.py) holds the corrections: `score` compares both readings of a stretch, dates, overlap and duplicates, `power` gives the share of made-up answers that are found.

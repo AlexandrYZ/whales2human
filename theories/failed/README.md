@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-4416 · A quick answer to the diving call](diving-answer.md) | Others start no more calls in the 4 s after it than after the same whale's other calls. | The stretch 4 to 10 s after, on unused paired tags. |
+| [T-4416 · A quick answer to the diving call](diving-answer.md) | Others start no more calls in the 4 s after it than after the same whale's other calls. | A fixed rule for overlapping calls, then unused paired tags. |
 | [T-3733 · Movement donors](motion-donor.md) | Current timing tied borrowed timing on April 1. | Check the influence of single cases and match quality. |
 | [T-3937 · Net rise after a call](net-rise.md) | Net rise retained both gains on reused data. | Verify sources and arrivals on fresh paired dives. |
 | [T-3897 · Where history changes errors](history-transfer.md) | One window accounted for most error change. | Keep both recorder histories. |
