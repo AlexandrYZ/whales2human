@@ -122,9 +122,13 @@ def evaluate_spec(rows, spec: str, seed: int) -> dict:
 def run_self_test():
     syn = []
     for d in range(8):
+        dt = f"2020-01-{d+1:02d}"
         for i in range(10):
-            syn.append({"date": f"2020-01-{d+1:02d}", "vowel": "a" if i % 2 == 0 else "i", "mmpct": 0.1, "pk1": 1000.0 + 10.0 * i, "pk2": 2000.0 + 20.0 * i, "dpk2": 50.0 + 5.0 * i, "dur": 0.8 + 0.05 * i, "icis": [0.2 + 0.01 * i, 0.25 + 0.01 * i, 0.3]})
-    assert len(syn) == 80
+            nc = 3 + (i % 4)
+            icis = [0.15 + 0.01 * i + 0.01 * k for k in range(nc - 1)]
+            syn.append({"date": dt, "vowel": "a" if i % 2 == 0 else "i", "mmpct": 0.1, "pk1": 1000.0 + 15.0 * i, "pk2": 2000.0 + 25.0 * i, "dpk2": 50.0 + 5.0 * i, "dur": 0.6 + 0.05 * i, "icis": icis})
+    res = evaluate_spec(syn, "P1", 1)
+    assert res["units"] == 8 and res["mean_stat"] is not None
     print("SELF_TEST_PASS")
 
 def main():

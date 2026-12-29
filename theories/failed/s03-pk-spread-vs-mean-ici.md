@@ -23,9 +23,10 @@ Across `S03` Galapagos codas (`>= 3` clicks, finite `mean_pk1` and `mean_pk2`), 
 - Next decisive test: measure spectral-peak vs. timing structure on new individually attributed multi-tag recordings with pre-call listener baselines.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=1.388e-17`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=1.388e-17).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s03-pk-spread-vs-mean-ici/score.py --self-test
-python3 experiments/s03-pk-spread-vs-mean-ici/score.py --data-dir "$DATA_DIR" --json-out /tmp/s03-pk-spread-vs-mean-ici.json
-python3 experiments/s03-pk-spread-vs-mean-ici/check.py --data-dir "$DATA_DIR" --json-in /tmp/s03-pk-spread-vs-mean-ici.json
+python3 experiments/s03-pk-spread-vs-mean-ici/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk-spread-vs-mean-ici.json"
+python3 experiments/s03-pk-spread-vs-mean-ici/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk-spread-vs-mean-ici.json"
 ```
