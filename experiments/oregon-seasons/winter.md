@@ -1,14 +1,16 @@
-# Off Oregon we heard sperm whales as often in January to March as in July to September
+# We had predicted more sperm whales off Oregon in July to September than in January to March, and did not find it
 
 29 December 2026, @lemonleks. The second question of [T-5004](README.md). [The plan](plan-winter.md) was public before the count. Counted once, on 1,046 recordings of 2016 to 2017 and 2021 to 2023 that the first count had not used.
 
-**By the plan the question stays open.** If the whales went north for the summer and south for the winter, we would hear fewer off Oregon in winter. The plan asked for more than 15 points. In the winter of 2022 our test of hearing failed, because for two weeks [the archive's files are damaged](plan-winter.md#what-the-test-of-hearing-said-and-what-we-add-before-the-count).
+**By the plan the question stays open.** If the whales went north for the summer and south for the winter, we would hear more off Oregon in summer. The plan asked for more than 15 points. In the winter of 2022 our test of hearing failed, because for two weeks [the archive's files are damaged](plan-winter.md#what-the-test-of-hearing-said-and-what-we-add-before-the-count).
 
-**With the damaged files mended, which we chose before the count was read, there is no difference to be seen:** whales in 25% of the recordings of winter and in 21% of summer, that is −3 points where more than +15 were asked.
+**With the damaged files mended, which we chose before the count was read, the summers are not above the winters:** whales in 21% of the recordings of summer and in 25% of winter, −3 points. With only the recordings that both AI reviewers confirm it is +2 points, and by other days it could be anything from −5 to 9.
 
-**The reason is in the months. In all three years the detections rise from February to March, stay high until July, and are low from September to February.** So our quarters cut the season in two: March is the best month of the winters, September the worst of the summers. We saw this after the count, so it is a lead and no result. A test in years that we have not looked at comes next.
+**The months may show why. In all three years the detections rise from February to March, and in the mean they are much higher from March to July (39%) than from September to February (11%).** Our two quarters cut through that: March is the best month of all three winters, and the summers hold September. We saw this after the count, so it is a lead and no result. The next step is [the same question to three years that we have not looked at](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md), its plan is public.
 
-![Month by month from August to July in three years. Off Oregon the share of recordings with sperm whales is under 20% from September to February in nearly all months, and mostly between 25 and 65% from March to July. Off Monterey the share of days with sperm whales mostly goes the other way](months.png)
+![Month by month from August to July in three years. Off Oregon the share of recordings with sperm whales is under 20% from September to February in nearly all months, and mostly between 21 and 67% from March to July. With only those that both AI reviewers confirm it is 0 to 16% and 5 to 40%. Off Monterey the share of days with sperm whales mostly goes the other way](months.png)
+
+*Off Monterey the same days as off Oregon. Months with fewer than five days at a place are left out.*
 
 ## What came out
 
@@ -36,15 +38,26 @@ Both counts together, 742 days ([`months.csv`](months.csv), [`months.py`](months
 
 From February to March the share goes from 8 to 28%, from 13 to 67% and from 22 to 44%. August changes from year to year: 1% in 2016, 0% in 2017, 7% in 2021, 49% in 2022 and 18% in 2023.
 
-**The two places go against each other month by month.** Over 33 months, without the Decembers, the shares off Oregon and off Monterey have r = −0.49. That is more than two opposite seasons: if we put other years of Monterey beside our three, in all 336 ways, r is −0.08 in the middle, and only 3 of the 336 are as low as the right one, itself among them ([`mirror.py`](mirror.py)). We looked for this after we had seen the picture, so it is a lead as well.
+**The two places go against each other month by month.** Over 33 months, without the Decembers and with all days that Monterey has, the shares off Oregon and off Monterey have r = −0.49. That is more than two opposite seasons: if we put other years of Monterey beside our three, in all 336 ways, r is −0.08 in the middle, and only 3 of the 336 are as low as the right one, itself among them ([`mirror.py`](mirror.py), [output](mirror.txt)). But the most of it comes from 2016 to 2017 (r = −0.77). Without this year −0.28 is left. We looked for this after we had seen the picture, so it is a lead as well.
 
 ## Can we trust it?
 
-**Are they sperm whales?** SEEN
+**Are they sperm whales?** GPT-6.3 Astra and Claude Fable 5.2 looked at pictures of all 245 recordings with a whale by our rule, mixed with 93 without, and knew neither date nor season ([the brief](brief.md), answers in [`winter-judged.csv`](winter-judged.csv), [`winter-judged-rest.csv`](winter-judged-rest.csv) and [`winter-judged-mended.csv`](winter-judged-mended.csv)). No person has listened yet. Both confirm 123: 51 of 122 in winter, 72 of 123 in summer, and 2 of the 93 others.
+
+| Only what both confirm, with the ears of the winter | Winter | Summer | Difference |
+| --- | ---: | ---: | ---: |
+| 2017, and parts of 2016 and 2017 | 8.0% | 11.1% | +3.1 |
+| 2022, and parts of 2021 and 2022 | 14.8% | 16.1% | +1.3 |
+| 2023, and parts of 2022 and 2023 | 8.0% | 9.5% | +1.5 |
+| Mean, and 95% of 20,000 draws of the days | 10.3% | 12.2% | **+2.0** (−5.1 to 9.5) |
+
+The season by months stays: both confirm a whale in 19% of the recordings from March to July and in 4% from September to February.
+
+**One round of answers was thrown away.** GPT-6.3 Astra had asked for its pictures six at a time, and they came in mixed order. It called 17 of 40 recordings without a whale sperm whales. We saw that by these 40, and gave it all pictures again in order. Then it called 3 of the 40 so. The verdict is open with both rounds ([`winter-judged.txt`](winter-judged.txt)).
 
 **The wind.** Storms make winter louder. At the same winds the summers are +31.3, +6.2 and −17.6 points above the winters, and without that +34.6, +8.1 and −10.9, on the days for which the buoy has wind. In the first line these are only days after the winter, because the buoy began in October 2016.
 
-**A rhythm like a machine's** is in 4 of the 241 recordings with a whale by our rule, all from July to September 2022 ([`winter-strict.csv`](winter-strict.csv)). Three have the rhythms that we know from the spring, 2.007 and 2.250 s.
+**A rhythm like a machine's** is in 4 of the 241 recordings with a whale before the mending, all from July to September 2022 ([`winter-strict.csv`](winter-strict.csv)). Three have the rhythms that we know from the spring, 2.007 and 2.250 s.
 
 **Off Monterey the same days** were as in the published years: whales on 50, 36 and 48% of the days of winter and on 36, 35 and 27% of summer. By the rule of the plan this has no verdict.
 
@@ -54,7 +67,7 @@ From February to March the share goes from 8 to 28%, from 13 to 67% and from 22 
 
 - **Where the whales are from September to February.** They may have left, or click less, or be heard less far
 - **That March to July is the season in other years.** T-1778 found 10% in the autumn of 2023, 40% in the spring and 48% in the summer of 2024 with the same station, but we knew these numbers before
-- One hydrophone, three years, and some of the same days as in the first question off Monterey
+- One hydrophone, three years
 
 ## Run it
 
@@ -65,7 +78,7 @@ work=$(mktemp -d)
 export PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba"
 python3 winter.py count                   # winter-told.txt
 python3 winter.py judged                  # the plan's last step
-python3 winter.py seen                    # all recordings looked at
+python3 winter.py seen                    # winter-seen.txt, all recordings looked at
 python3 months.py table                   # months.csv, it says where it lies
 python3 months.py "$work/months.png"
 python3 winter.py monterey winter-monterey.csv winter-hours.csv

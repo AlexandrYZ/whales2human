@@ -95,8 +95,15 @@ The last pair is the weakest. In October 2022 whales are in 34% of the recording
 
 - **That whales swim from one place to the other.** [Oestreich and others](https://pmc.ncbi.nlm.nih.gov/articles/PMC11421108/) think that they follow their food north in summer. This count fits that, and it does not show it. A place can be busier because more whales come, because they stay longer, because they click more, or because sound carries farther in that season
 - **How many there are, or who they are.** An earlier count found clicks here that fit [large males](https://github.com/DenisSergeevitch/whales2human/pull/4927)
-- **Winter and summer.** January to March against July to September has [its own plan](plan-winter.md) and is not counted yet
 - One hydrophone at each place, three years of ten
+
+## Winter and summer
+
+January to March against July to September was [a second question with its own plan](winter.md). **By that plan it stays open,** because the test of hearing failed for the winter of 2022, when files of the archive are damaged. With these mended we did not find the higher summer that we had predicted: −3 points by our rule, +2 with only what both reviewers confirm (−5 to 9).
+
+![Month by month from August to July in three years. Off Oregon the share of recordings with sperm whales is low from September to February and high from March to July. Off Monterey the share of days with sperm whales mostly goes the other way](months.png)
+
+**The months may show why: in all three years the detections off Oregon rise from February to March, and in the mean they are 39% from March to July and 11% from September to February.** We saw that after both counts. So it is a lead, and [its test](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md) is planned in three years that we have not looked at.
 
 ## Take the data
 
