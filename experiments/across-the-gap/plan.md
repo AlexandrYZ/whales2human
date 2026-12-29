@@ -189,3 +189,10 @@ stricter subset where **none** of q, halfway, linear or mirror has any
 ordinary detection in its ±64-sample window, in **any** direction.
 Apply that restriction symmetrically. No new decision threshold, model
 tuning or claim that a rejected peak was the same physical pulse.
+
+The first breakdown put 672 windows at the usable screen. For those
+alone list each existing requirement failed by **all** raw picks in
+the window, allowing several failures. Use R for six-pair residual
+≥0.5 sample, N for raw norm outside (0.4, 1.6), C for minimum pair
+correlation ≤0.35, mixed if none individually empties it. This further
+description was chosen after the stage counts.

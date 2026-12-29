@@ -87,6 +87,23 @@ def main(root):
                 isolated[i] = isolated[j] = False
     show("no overlap", isolated)
     show("first only", first)
+    if (root / "gates.csv").is_file():
+        def key(r):
+            return r["pair"], r["target"], r["wM"]
+
+        audit = {key(r): r for r in read(root / "gates.csv")}
+        assert len(audit) == len(rows)
+        labels = [audit[key(r)] for r in cases]
+        print("first empty stage, gaps, q hits, q misses")
+        for stage in ("power", "maximum", "spacing", "usable", "calibration", "centroid", "cone"):
+            mask = np.array([r["stage"] == stage for r in labels])
+            hits = col("q")[mask].sum()
+            print(stage, mask.sum(), hits, mask.sum() - hits)
+        show("in cone before frequency cut", np.array([r["pre"] == "1" for r in labels]))
+        show("all four windows clear", np.array([r["clear"] == "1" for r in labels]))
+        for reason in sorted({r["failed"] for r in labels} - {""}):
+            mask = np.array([r["failed"] == reason for r in labels])
+            print("usable", reason, mask.sum(), "gaps", col("q")[mask].sum(), "hits")
     print("paired wins ties losses")
     for k in METHODS[1:]:
         d = col("q") - col(k)
