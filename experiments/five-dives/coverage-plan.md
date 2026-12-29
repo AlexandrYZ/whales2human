@@ -25,3 +25,23 @@ This is a coverage check under assumed clocks and windows.
 A later recording, a different clock or unpublished file could
 fall outside. It cannot identify an animal or establish which
 dives Bøttcher et al. kept.
+
+## Separate systematic recordings
+
+29 December 2026 · after the clock check, before aligning the
+other names. Seven additional names on 12-13 May in S120 belong
+to systematic recordings. Two more also occur in the first-click
+selection. I have seen dates, sizes and time ranges and that
+only three dive openings on 133a can meet a first-click file
+even at ±300 s. [#772](../../theories/current/ipiclock.md)
+documents shared marks between recording types.
+
+Can another part of the same archive locate further tag dives?
+As a separate descriptive check only, take 2016 rows labelled
+`systematic recordings` on the two filename dates. Pool by name,
+drop every name that appears in the first-click set and repeat the
+[primary timing search](plan.md) unchanged on the remainder. Report
+the timing comparison and clock check, no photo attribution for
+group recordings. Do not count any of these as first-click files
+or as evidence of inclusion in the five. The short opening window
+can miss later coverage and the boat may receive several animals.
