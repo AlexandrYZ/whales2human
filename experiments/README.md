@@ -11019,6 +11019,8 @@ give a 95% t interval of +7.0 to +14.6 points over nine dates and
 
 ## Click timing in acceleration magnitude and direction
 
+[T-2648 · One sample either way](sample-shift/README.md) · [#4652](https://github.com/DenisSergeevitch/whales2human/pull/4652) · @ivanbaluta. Training one sample away reduced the acceleration preference for listed gaps by 11.94 points across dates. Moving both halves together recovered the average. [Plan](sample-shift/plan.md) and [replay](sample-shift/README.md#replay).
+
 [T-3557 · Result](../theories/failed/clicks-without-direction.md) · [Plans, inputs and commands](clicks-without-direction/README.md) · [Replay without field data](clicks-without-direction/test_method.py). Reuse the T-2648 dates. Expect 1,387/2,445 gap orders and 1,717/3,069 recording lists correct for magnitude. With the full fit, shifting magnitude alone gives 58.95% for order and shifting direction alone 54.43%. [When both lists are active](clicks-without-direction/README.md#two-trains-at-once) check each sensor separately.
 
 [Concurrent pace fallback](concurrent-pace-fallback/README.md) recombines the published overlap counts offline. Run `python -I experiments/concurrent-pace-fallback/score.py` and `python -I experiments/concurrent-pace-fallback/check.py`. On four reused dates expect 440/594 for fallback, 398/594 for pace and 429/594 for joint acceleration. The every-date requirement failed.
