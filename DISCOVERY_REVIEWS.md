@@ -152,6 +152,8 @@
 
 2026-12-29 · @SeiOkami with Codex · [#4669](https://github.com/DenisSergeevitch/whales2human/pull/4669) · No discovery changed. [The final-second peak-rate contrast](experiments/projected-overlap-enrichment/README.md) was smaller than the earlier contrast in both reused camera groups at both detector spacings.
 
+2026-12-29 · @SeiOkami with OpenAI Codex · [#4692](https://github.com/DenisSergeevitch/whales2human/pull/4692) · No discovery changed. The [recorder switch audit](experiments/paired-cue-credit-pace/README.md) scored 74 cases on reused recordings. All five disputed cue credits lacked a scored successor, and the credit-based forecasts increased opening pace error.
+
 2026-12-28 · @eugeneasib with OpenAI Codex · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) · No discovery changed. [T-4573](theories/current/pulse-lag-continuity.md) is a synthetic methods audit. On 4,096 pairs at noise SD 0.10, 3,886 correct continuations under separation become 3,886 false continuations at equal projection with an invalid guarantee. No biological evidence or progress change.
 
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
