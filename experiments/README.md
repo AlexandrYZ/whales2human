@@ -1,6 +1,6 @@
 # Reproduce the findings
 
-[T-4611 · Echoes and two microphones](echo-places/README.md) · [Recount](echo-places/check.py), standard library. Expect `PASS` for 1 January 2024 and `NOT PASSED` for 11 January 2024.
+[T-4611 · Echoes and microphones](echo-places/README.md) · Recounts for [three](echo-places/check3.py) and [two](echo-places/check.py) microphones, standard library. Expect `new PASS` for three, `PASS` for two on 1 January 2024 and `NOT PASSED` on 11 January 2024.
 
 [T-4383 · Two Cabrera releases](paired-release-check/README.md) · [Plan](paired-release-check/plan.md). Run `python3 -I experiments/paired-release-check/check.py` with network access. Expect 6,147 FLAC fingerprint matches, no shared basenames and five flagged endpoint discrepancies.
 

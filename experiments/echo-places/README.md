@@ -1,10 +1,32 @@
-# Do echoes help two microphones place a sperm whale? One evening yes, the next no
+# Echoes help three microphones place a sperm whale; two are not enough
 
 Owner: @crimeacs, with Claude Code. Sound: [S09 WhaleSonic](../../SOURCES.md#s09-whalesonic), Rychen et al., ETH Zurich, CC BY 4.0. A tool study: it says nothing about calls or listeners.
 
-**Do not use this method to place whales yet.** It passed a fixed test on 1 January 2024 and did not pass its repeat on 11 January 2024.
+Microphones that hear the same click at different times know roughly where it came from. We asked whether the echoes from the surface and the seabed, over a known seabed map, bring the place closer.
 
-Two microphones know only which of them heard a click first, and by how much. That leaves a long streak of possible places. We asked whether the echoes from the surface and the seabed, over a known seabed map, narrow it down.
+## Three microphones: passed a fixed test on new sound
+
+11 January 2024, seconds 9000 to 10500, chosen by the clock and not opened before.
+
+| Tracks counted equally, 12 tracks, 49 places | Three alone | Sound before each click (control) | With echoes |
+| --- | ---: | ---: | ---: |
+| **Within 200 m of the four-buoy place** | .65 | .74 | **.97** |
+| Typical miss | 128 m | 106 m | 58 m |
+| 90% area holds the place | .99 | 1.00 | 1.00 |
+
+- Gain over three alone .32 (95% over tracks .13 to .53), better on 7 tracks, same on 5, worse on none. Over the control .23 (.10 to .39).
+- **Rule, fixed before the sound was opened:** .10 or more above both; both stay above 0 without any one track; the area holds the place in .80 or more; no verdict under 6 tracks or if three alone reach .90.
+- **The three microphones sort the clicks by themselves** (`whale3.py`): the likeliest pair of arrival differences on a 50 m grid, then 12 or more clicks heard at all three within 2 ms. 83% were clicks that the four buoys also gave to that whale. The fourth buoy serves only to check: both differences within 3 ms and 8 clicks the same.
+- Echo weight .3, chosen on seconds 3600 to 5100. There: .74 alone, .72 control, .97 with echoes (88 places). The rule was shaped on it, so it is no evidence.
+- **Before the real echoes were opened:** made-up untidy echoes passed 10 of 10, echoes of another whale 0 of 10, the control did not pass.
+
+**What it cannot show.** Same day, place and buoys as the sound the rule was shaped on, perhaps some of the same whales. 113 of 162 picks had no four-buoy place and could not be checked. Six tracks have one or two places. The four-buoy place uses the arrival times of the three microphones too, but no echoes, so it flatters "three alone" and not the echoes. The rule was written on our computer, not in public.
+
+Count again: `python3 -I experiments/echo-places/check3.py`, standard library, from [three_cases.csv](three_cases.csv).
+
+## Two microphones: passed one evening, not the next
+
+**Do not place whales with two microphones this way.** It passed on 1 January 2024 and did not pass on 11 January.
 
 | Tracks counted equally | 1 January | 11 January |
 | --- | ---: | ---: |
@@ -19,7 +41,7 @@ Two microphones know only which of them heard a click first, and by how much. Th
 
 **The control matters most.** Sound before a click cannot hold that click's echoes. On 1 January it did not help much. On 11 January it brought the place almost as close as the real echoes. So the better place is not shown there. The smaller area is (.52 against .81 for the control).
 
-## Method
+## Method for two microphones
 
 1. Four drifting buoys about 500 to 700 m apart, places and clocks from the archive. All four give the place we check against, from arrival times (`whale_place.py`): 8 clicks or more, spread under 100 m.
 2. For each pair of buoys and each 30 s: probability on a 25 m grid and 15 depths = arrival difference (2 ms, heavy tails) times echo terms (weight 6 for four seabed bounces, 1 for the surface echo) over the seabed map (`post.py`). Weights were set on seconds 0 to 600 of 1 January and never changed.
@@ -60,7 +82,7 @@ These are ideas for a new test, no confirmation.
 
 Programs: `ladder.py`, then `mirror.py two|confirmed|four`, `mirror_sum.py`, `three.py`, `sorter.py`.
 
-## Count it again
+## Count two microphones again
 
 ```sh
 python3 -I experiments/echo-places/check.py
@@ -79,6 +101,18 @@ python3 whale2.py score jan11 fwd
 python3 whale2_merge.py jan11 fwd fwd
 ```
 
+From the sound, three microphones: `whale3_fetch.py 70239762752`, then with `NORWAY_FILE=$ECHO_DATA/part3.hdf5 NORWAY_MID=9750`:
+
+```sh
+python3 whale2.py truth 9000 10500 jan11b
+python3 whale3.py sort jan11b
+python3 whale3.py score jan11b .3 back
+SEED=1 python3 whale3.py score jan11b .3 plant   # seeds 1 to 10
+python3 rule3.py jan11b five
+python3 whale3.py score jan11b .3 fwd
+python3 rule3.py jan11b score
+```
+
 ## Next
 
-Three microphones with a lower echo weight, set on this sound, then one locked test on sound not opened yet, against three microphones without echoes and against the sound before the clicks. A better click sorter for two microphones is open to anyone.
+Three microphones on another evening. Anyone may take it.
