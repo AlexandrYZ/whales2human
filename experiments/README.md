@@ -952,6 +952,8 @@ the full precision audit including link exclusions, windows and fold fits.
 
 **T-3856 · Arrival order from earlier calls** · @eugeneasib · [#3856](https://github.com/DenisSergeevitch/whales2human/pull/3856) · 72/101 orders resolved (49 earlier, 23 later), none reversed. A fixed clock resolved 87. With 2.5 s path allowance none resolved. [Report and replay](arrival-order/README.md) · [Plan](arrival-order/plan.md) · [Output](arrival-order/result.txt). Review update. The planned clock resolved 72/101. Adding remote duration to local onset resolved 101/101 at ±10 ms after selection for aligned clicks. This checks the clock conditional on matching. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3856#issuecomment-8121857015).
 
+[T-4708 · Can uncorrelated clocks reverse a pulse's arrival order?](paired-clock-tails/README.md) · [#4708](https://github.com/DenisSergeevitch/whales2human/pull/4708) · [Plan](paired-clock-tails/plan.md) · [Expected output](paired-clock-tails/expected.txt). Run `python3 -I -B experiments/paired-clock-tails/check.py` offline. Expect 97 tables and 4 to 16 reversals per 64 units of artificial weight.
+
 ## Timing and activity interactions
 
 [T-3516 results](../theories/failed/paired-incremental.md) · [Plan](paired-incremental-plan.md) · [Source screen](paired-incremental-archive.md)
@@ -1563,6 +1565,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3325 · Can any displacement fit all BLE contrasts?](ble-common-vector/README.md) · [Plan](ble-common-vector/plan.md). No single deletion works across 60 file pairs or nine dates. After removing the known pair, the 139 remaining contrasts still require 121.59 m more tolerance on each side.
 
+[T-5041 · Forecasting again after a new wearer start](race-update/README.md) · Two independent readers, a support argument, grid bounds, mixture limits and an overlap check on 11 dates.
+
 [T-3493 · Can shared activity fit both roles given the next occupied interval?](occupied-roles/README.md) · [Result](../theories/current/occupied-roles.md). After joining, at least one total misses by 15.75 out of 262 even with edge allowances at .25 s. The gap closes at one second or with within-slot changes plus a small rate floor.
 
 [T-3359 · Stroke forecasts after shared hunting clicks](caller-controls/) · [Plan](caller-controls/plan.md) · [Result](../theories/current/caller-controls.md). Rebuild 26 decisions and find nine close comparisons on the caller’s list. Check the ceiling with continuously variable delays.
@@ -1618,6 +1622,8 @@ python3 -ISB experiments/two-clocks/quick.py
 [T-3978 · Interior-click compactness after the longer gap](recheck-s07-click-compactness/README.md) · [Frozen plan](recheck-s07-click-compactness/plan.md). Run score.py and check.py with the pinned WAV directory, retag CSV and private case path. Expect 11 acoustic pairs and an inconclusive result. The post hoc annotation-only replay gives 28 greedy pairs and a maximum of 32. See the report for commands and input pins.
 
 [T-3967 · State age and next-minute labels](recheck-s23-state-dwell-hazard-baseline-and-sonar-interior/README.md) · [Plan](recheck-s23-state-dwell-hazard-baseline-and-sonar-interior/plan.md). Replay the scorer and independent checker with the pinned S23 CSV and a private case path as documented in the report. Age raised Baseline Brier loss; sonar support was insufficient.
+
+[T-3967 · Five-minute returns](s23-preceding-state-return/README.md) · [Plan](s23-preceding-state-return/plan.md). Rebuild 1,036 eligible transitions from the pinned S23 CSV and check the two forecasts independently.
 
 [T01 · Paired coda pitch phase](recheck-paired-coda-pitch-phase/README.md) · [Frozen plan](recheck-paired-coda-pitch-phase/plan.md) · [Pinned inputs](recheck-paired-coda-pitch-phase/inputs.sha256). Run the two replays on authorized inputs. Expect seven readable pairs in one group, zero held-group forecasts, and 78.53% planted recovery.
 
@@ -3315,6 +3321,8 @@ Expect `VERDICT: NULL_OR_NO_COUPLING`, `118` listed tags / `838` dives / `2,035,
 ## T-4490 · When does the detector miss a peak?
 
 [Plan](past-noise/plan.md) · [Replay](past-noise/README.md) · [Result](../theories/current/past-noise.md). With NumPy, `python3 -I experiments/past-noise/score.py` gives 226, 436 and 65 losses. On the separate common panel `python3 -I experiments/past-noise/clock_score.py` gives 207, 408 and 37 versus 213, 216 and 212 after shifting the clock.
+
+[T-2986 · Reported span under attenuation](lander-faint-span/README.md) · [Plan](lander-faint-span/plan.md). Run `python -I experiments/lander-faint-span/check.py` on the pinned #4270 calibration. Expect 32 contractions versus 2 extensions in 57 passing pairs at 14 versus 20 dB.
 
 ## T-4624 · A pulse inside a detector gap
 
@@ -11271,6 +11279,10 @@ prior B and target, two check flags and the seven errors in summary
 order. Expect 21 scores among 32 initial attempts. With the corrected
 release expect 17 among 31 and context, latest and older errors of
 4.591405, 4.513532 and 4.481829 dB². No manual pairing.
+
+## Swapping split pulses
+
+[T-2648 · Swapping the two pulse amplitudes](../theories/failed/split-amplitude-swap.md) · [#4699](https://github.com/DenisSergeevitch/whales2human/pull/4699) · @ivanbaluta. At 10 Hz after second differences the stage gap widened while all four reads lost accuracy. [Plan](pulse-swap/plan.md), [replay without recordings](../theories/failed/split-amplitude-swap.md#replay) and [output](pulse-swap/results.txt).
 
 ## Predicting another spectrum
 
@@ -63792,6 +63804,8 @@ WORK="$WORK" python3 second/recount.py score 2022 2023 2024   # the second progr
 
 Expected: [score](slow-click-beat/score.txt), [second program](slow-click-beat/second/score.txt), [after the score](slow-click-beat/after_score.txt), [sensitivity](slow-click-beat/development.txt). The published sensitivity was run on the 101 recordings of 2023 that were ready then, so a new run differs a little.
 
+[Next slow-click gap](slow-gap-correction/README.md) · The fixed correction forecast missed on 374 intervals after excluding series with possible filled marks. Replay the pinned exports with `python -I experiments/slow-gap-correction/score.py` and recount with `python -I experiments/slow-gap-correction/check.py` from the root.
+
 ## T-2827 off-mask pace reference audit
 
 [#3075](https://github.com/DenisSergeevitch/whales2human/pull/3075) · [Result](../theories/current/slow-click-beat.md#does-the-mask-protect-the-pace-reference) · [Frozen plan](recheck-slow-click-mask/plan.md) · [Expected output](recheck-slow-click-mask/score.json)
@@ -69421,3 +69435,7 @@ python3 -I experiments/partner-bout-termination/score.py --data-dir "$DATA_DIR" 
 python3 -I experiments/partner-bout-termination/check.py --data-dir "$DATA_DIR" --null-dir /tmp/partner_bout_termination_nulls --score-json experiments/partner-bout-termination/results.json
 ```
 Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT` (`n = 729`, `17` dates; `ln_dur_partner` `beta = -0.00103`, `p = 0.9700`, `0/20` `turned` / `0/20` `family`; `type_match` `beta = -0.00673`, `p = 0.7333`, `1/20` `turned` / `0/20` `family`), and `CHECK_PASS max_diff=5.690e-16 verdict=NULL_OR_NO_ANSWER_ARTIFACT`.
+
+## T02 · A lull under changing caller labels
+
+[Result and replay](lag-deficit.md) · [Exploratory plan](lag-deficit-plan.md). On the retained S01 starts in [#1027](https://github.com/DenisSergeevitch/whales2human/pull/1027), 365 close pairs across labels suffice for a pooled deficit one to three seconds apart against the short shifts with up to five labels. The following rebound can reverse if membership of label 1 may change.

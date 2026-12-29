@@ -307,6 +307,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3856 · Arrival order from earlier calls](arrival-order.md) · 72/101 orders resolved (49 earlier, 23 later), none reversed. A fixed clock resolved 87. With 2.5 s path allowance none resolved. Measure clock rate and direct propagation independently, then check held-out endings. @eugeneasib · [#3856](https://github.com/DenisSergeevitch/whales2human/pull/3856) Review update. The planned clock resolved 72/101. Adding remote duration to local onset resolved 101/101 at ±10 ms after selection for aligned clicks. This checks the clock conditional on matching. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3856#issuecomment-8121857015).
 
+[T-4708 · Which receiver was first?](paired-clock-tails.md) · [#4708](https://github.com/DenisSergeevitch/whales2human/pull/4708) · @eugeneasib. With two fixed clock error distributions and zero correlation, reversal risk spans 6.25% to 25% in a one-millisecond example. Check signed residuals against a separate timing reference.
+
 [T-4194 · Bearing calibration across dates](bearing-transfer.md) · The adaptive rule recovered 64/131 links against 70 at 2.5° and 73 at 7.5°. Substitutions after deletion were 7, 11 and 12 respectively. Each made three intact errors. Test a frozen operating point on separately labelled deployments with independently constructed candidate lists. @eugeneasib with OpenAI Codex · [#4194](https://github.com/DenisSergeevitch/whales2human/pull/4194)
 
 [T-4400 · Could the click reach B in time?](before-reply.md) · @astandrik · [#4400](https://github.com/DenisSergeevitch/whales2human/pull/4400) · Earlier pairs exclude a reply under stated path assumptions in 12 windows. A [straight-ray audit](../../experiments/earlier-echo-uniform-ray-reply-feasibility/README.md) shows how the conditional count changes under a uniform speed. Test the source link with a hidden second recorder and measure sound-speed profiles.
@@ -672,6 +674,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-4277 · Pace after a loudness cut](pace-loss.md) On planted tracks, a change in which levels go with which recordings can erase the difference in retention even at fixed donor and level frequencies.
 
+[T-2986 · How attenuation changes reported span](pace-loss.md#does-the-tracker-also-shorten-retained-trains). On 57 passing pairs from those same calibration trials, 32 spans were at least 10% shorter at 14 than at 20 dB and 2 were longer by the reverse ratio. Test the two edges separately with independent click times.
+
 [T-4275 · Switching between occupied intervals](role-intervals.md) Forbidding two simultaneous calls in one role removes 47% of the excess. Check the residual against individual pauses with independent voice assignments.
 
 [T-4274 · How local is a repeated click count?](count-bursts.md) Pairing successive calls preserves most of the same-role rank advantage. Pairing also protects many exact repeats by construction. [Counting returns](../../experiments/count-bursts/returns.md) can miss unbounded memory.
@@ -691,6 +695,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 [T-4241 · A faster control grid cannot rescue the depth-gap test](quiet-support.md) · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241). Only nine cues can have any match across the clock range. The test requires 20 with eight each.
 
 [T-4239 · What can one matched arrival tell us?](near-tag.md) In a specified geometry three extra receivers can identify range for a sufficiently close source without knowing the common speed. Test timing, location error and whether the same direct pulse was matched.
+
+[T-5041 · Forecasting again after a new wearer start](race-update.md) · [#5041](https://github.com/DenisSergeevitch/whales2human/pull/5041) · The published pairing forbids 161 supported repeat decisions if both delays predict the same stream. The two original aggregate fits still hold.
 
 [T-4238 · The break may be a missing start](rebuild-runs.md) At 28 bad listed rows, 117 missed starts can erase the positive excess if ten-second boundaries are recomputed. Verify timing and coverage at the breaks.
 
