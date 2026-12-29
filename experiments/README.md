@@ -6,6 +6,16 @@
 
 
 [T-4574 · Can a quiet control manufacture an apparent reply?](reply-background/README.md) · [Plan](reply-background/plan.md) · [Output](reply-background/result.txt) · [#4574](https://github.com/DenisSergeevitch/whales2human/pull/4574). From this directory run `python3 -I -B reply-background/check.py`. Standard library only. No recordings.
+
+[T-4578 · Resident closing after a listed appearance](../theories/current/resident-close-newcomer.md) · [Plan](resident-close-newcomer/plan.md) · [score](resident-close-newcomer/score.py) · [recount](resident-close-newcomer/recount.py) · [post hoc](resident-close-newcomer/posthoc.py). Inconclusive: 586 pairs, equal-day excess 5.883821 m, shift p 0.4050.
+
+```sh
+python3 -I experiments/resident-close-newcomer/score.py
+python3 -I experiments/resident-close-newcomer/recount.py
+python3 -I experiments/resident-close-newcomer/posthoc.py
+```
+
+Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inconclusive`.
 ## Faint trains before beginnings at Savannah Deep
 
 [Page](../theories/current/beginnings-savannah.md) · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · [Plan](savannah-beginnings/plan.md) · [Replay](savannah-beginnings/README.md)
