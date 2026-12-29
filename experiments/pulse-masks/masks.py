@@ -143,3 +143,135 @@ def replay(rate, votes):
             for k in range(len(stages.METHODS)):
                 if base.decide(m[:, k], d[:, k])[0] != "yes":
                     raise ValueError("alignment differs from #4699")
+
+
+def describe(stats, indices):
+    # Sum over runs and early/late blocks, average over masks for a single run set.
+    for stream, label in enumerate(("listed", "unrelated")):
+        rows = stats[:, indices, stream]
+        totals = rows[..., :-2].sum(axis=(0, 2)).mean(axis=0)
+        marks, protected_n, pairs, kept, both, one, movement, cross, energy = totals
+        print(label, "marks protected pairs", int(marks), int(protected_n), int(pairs),
+              "kept", int(kept), "pairs both one", both, one)
+        print(label, "mean shift cross% energy scale min max",
+              *(f"{x:.8f}" for x in (movement/marks, 100*cross/energy, energy/marks,
+                                      rows[..., -2].min(), rows[..., -1].max())))
+
+
+def gap(y):
+    return y[:, 2] - y[:, 1]  # LN minus NL
+
+
+def measures(counts):
+    return {"D": base.lead(counts), "center": counts[..., 0, 0],
+            "shifted": counts[..., 1:, 0].mean(axis=-1),
+            "E": base.lead(counts.swapaxes(-2, -1))}
+
+
+def report(votes, counts, indices, n):
+    # One set of mean credits per run, never classify an average projection.
+    listed = 1 + 2*np.array(indices)
+    groups = ([0], listed, listed + 1)
+    means = np.stack([counts[:, :, ix].mean(axis=2) for ix in groups], axis=2)
+    m, d = means / n, base.lead(means) / n
+    neutral = True
+    for k, method in enumerate(stages.METHODS):
+        guards = [base.neutral(m[:, k, a].mean(axis=0)) for a in (0, 2)]
+        neutral = neutral and all(guards)
+        print(method, "controls", *guards, "alignment, opposite corners",
+              *base.decide(m[:, k], d[:, k]))
+        for a, label in enumerate(base.ARMS):
+            ties = (votes[:, k, groups[a]] == .5).sum()
+            print(label, "ties", ties, stages.points(m[:, k, a].mean(axis=0).ravel()),
+                  "D", stages.points(base.interval(d[:, k, a])))
+
+    h = gap(d)
+    for a in (0, 2):
+        print(base.ARMS[a], "H", stages.points(base.interval(h[:, a])),
+              "listed minus control", stages.points(base.interval(h[:, 1] - h[:, a])))
+    y = measures(means[:, :, 1])
+    for name, values in y.items():
+        print(name, "means", stages.points(values.mean(axis=0) / n),
+              "H", stages.points(base.interval(gap(values) / n)))
+    print("stage", stages.verdict(base.interval(h[:, 1]), neutral))
+    return y, neutral
+
+
+def direction(interval, neutral):
+    if not neutral:
+        return "inconclusive"
+    if interval[1] > 0:
+        return "larger"
+    if interval[2] < 0:
+        return "smaller"
+    return "unresolved"
+
+
+def compare(votes):
+    n = votes.shape[-2] * votes.shape[-1]
+    counts = votes.sum(axis=(-2, -1))
+    scores, neutral = {}, {}
+    for rule, indices in RULES.items():
+        print("placement", rule)
+        scores[rule], neutral[rule] = report(votes, counts, indices, n)
+
+    for left, right in (("random", "free"), ("full", "random"), ("full", "free"),
+                        ("scaled", "free"), ("scaled", "random"),
+                        ("phase", "free"), ("phase", "random")):
+        print(left, "minus", right)
+        for name, y in scores[left].items():
+            change = gap(y - scores[right][name]) / n
+            ci = base.interval(change)
+            print(name, "H", stages.points(ci), direction(ci, neutral[left] and neutral[right]))
+
+    random = 1 + 2*np.array(RULES["random"])
+    free = 1 + 2*RULES["free"][0]
+    draws = gap(base.lead(counts[:, :, random]) - scores["free"]["D"][:, :, None]) / n
+    # Use counts for exact equality, including a zero average across nonzero draws.
+    x = gap(scores["random"]["D"] - scores["free"]["D"]) / n
+    np.testing.assert_allclose(draws.mean(axis=1), x, rtol=0, atol=1e-15)
+    omit = (x.sum() - x) / (len(x) - 1)
+    se = np.sqrt(draws.var(axis=1, ddof=1).sum() / (len(x)**2 * DRAWS))
+    print("random minus free D H by draw", stages.points(draws.mean(axis=0)))
+    print("mask SE", stages.points([se]), "by run", stages.points(x))
+    print("positive zero negative", (x > 0).sum(), (x == 0).sum(), (x < 0).sum(),
+          "omit", stages.points([omit.min(), omit.max()]),
+          "first negative", np.flatnonzero(x < 0)[:1].tolist())
+    for k, method in enumerate(stages.METHODS):
+        for name in ("D", "center"):
+            delta = scores["random"][name][:, k] - scores["free"][name][:, k]
+            print(method, name, "random minus free", stages.points(base.interval(delta / n)))
+        center = votes[:, k, :, 0, 0]
+        diff = center[:, random] - center[:, free, None]
+        gain, loss = np.argwhere(diff > 0), np.argwhere(diff < 0)
+        print(method, "gains losses unchanged", len(gain), len(loss), (diff == 0).sum(),
+              "first gain/loss", gain[:1].tolist(), loss[:1].tolist())
+
+
+def evaluate(key):
+    values, stats = record(*key)
+    return base.credit(values), stats
+
+
+def output(rate, votes, stats):
+    replay(rate, votes)
+    print("Hz", rate, "#4699 checked. Placements averaged over draws within run.")
+    print("Matrices in percent, fit and test 0 -1 +1. Contrasts in points, mean and 95% interval.")
+    for rule, indices in RULES.items():
+        print("clean", rule)
+        describe(stats, indices)
+    for j, op in enumerate(("D2", "I")):
+        print("Hz", rate, op)
+        compare(votes[:, :, :, j])
+
+
+def run():
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        for rate in readout.parent.RATES:
+            runs = pool.map(evaluate, ((rate, rep) for rep in range(base.REPEATS)))
+            votes, stats = zip(*runs)
+            output(rate, np.stack(votes), np.stack(stats))
+
+
+if __name__ == "__main__":
+    run()
