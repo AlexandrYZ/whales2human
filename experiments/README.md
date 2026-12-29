@@ -68591,6 +68591,17 @@ python3 -I experiments/s429c-bottom-regular-ici-vs-duration/check.py --data-dir 
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0827`, `p = 0.0760`), and `CHECK_PASS max_diff=2.776e-17`.
+### Post-overlap acoustic and coda-type perturbation in focal sperm whales (`S19A`)
+
+[Result](../theories/failed/post-overlap-perturbation.md) · [plan](post-overlap-perturbation/plan.md) (`9db184f471`) · [report](post-overlap-perturbation/report.md) · [scorer](post-overlap-perturbation/score.py) · [stdlib verifier](post-overlap-perturbation/check.py). Reuses pinned `S19A` (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, two-tag copies deduplicated via `tools/coda-pairs.csv`) and `S01` (`sperm-whale-dialogues.csv` `1856c8bf...`, `DominicaCodas.csv` `53dd44fb...`) solely for 20 `turned` + 20 `family` `tools/no_answer.py` null worlds outside the repository.
+
+```bash
+python3 -I experiments/post-overlap-perturbation/score.py --self-test
+python3 -I experiments/post-overlap-perturbation/score.py --data-dir "$D"
+python3 -I experiments/post-overlap-perturbation/check.py --data-dir "$D"
+```
+
+Expect `SELF_TEST_PASS`, `Verdict: NULL_OR_NO_ANSWER_ARTIFACT` (`P1 = +0.015521`, `p_perm = 0.1889`; `P2 = +0.004102`, `p_perm = 0.6982`; `P3 = +0.008696`, `p_perm = 0.7186`; `turned`/`family` false alarms `0/20, 2/20, 0/20` and `0/20, 1/20, 0/20`), and `CHECK_PASS max_diff=2.082e-17 verdict=NULL_OR_NO_ANSWER_ARTIFACT worlds=40`.
 
 
 [T-4476 · Do two whales start codas together on the Dominica codas table?](../theories/current/synchronous-whale-responses.md) · @stghoul with OpenCode · [#4476](https://github.com/DenisSergeevitch/whales2human/pull/4476) · [Programs](join-starts-s01/README.md) · [Expected output](join-starts-s01/expected-output.txt). Standard-library recount of [S01](../SOURCES.md#s01-dominica-dialogues) as a check of [T-1408](../theories/current/joining-summary.md): 79 of 316 label pairs under 100 ms. Five nulls/sensitivities bracket it: a 5–30 s shift of one whale gives 34.6 mean (25–46); a uniform-within-2 s-bin shuffle preserving busy periods gives 54.5 (44–65) against the observed 79; @sergey-nechaev's both-sides control, which removes the 25 shared-click double entries (the [T-2524](../theories/current/second-voice.md) fault) from **both** sides, leaves 60 against 45.0 (35–55) with 2 of 1,000 shuffles reaching it at 2 s resolution; @sergey-nechaev's shared-once control (`once.py`, using [tools/coda-pairs.csv](../tools/coda-pairs.csv), T-3074), which counts every coda listed on two tags of one day once on both sides, gives 52 against 41.1 (32–51) with 17 of 1,000 (50 against 40.3 with 21 when the shared coda leaves the larger tag); and @DenisSergeevitch's single-view sensitivity (`single-view.py`, observed 43 reproduced exactly by @stghoul), keeping only the largest tag per day, gives 43 against 37.081 (29–46) with 118 of 1,000 — **the 2-second excess ranges between 0.2% and 11.8% of shuffles reaching it across the counting choices, and the S19A `Name` column shows the within-day tags are different whales, so the view question is how to count co-recorded calls, not which whale to keep**. @sergey-nechaev's chance.py, both-sides.py and once.py run verbatim reproduce his numbers byte-identically.
