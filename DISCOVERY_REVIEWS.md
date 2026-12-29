@@ -125,6 +125,8 @@
 
 2026-12-27 · @weals-theater · [#3891](https://github.com/DenisSergeevitch/whales2human/pull/3891) · No discovery changed. [T-3891](theories/current/switch-cuts.md) qualifies #3106 on the same 13 dates. The score stays positive but the comparison can move it across .05. No new caller identification or independent test.
 
+2026-12-28 · @weals-theater · [#4495](https://github.com/DenisSergeevitch/whales2human/pull/4495) · [T-4495](experiments/switch-range/README.md) · No discovery changed. The sharp range assumes exact population tables and a binary model. No new role assignments or behavioral evidence were obtained.
+
 2026-12-27 · @weals-theater · [#3895](https://github.com/DenisSergeevitch/whales2human/pull/3895) · No discovery changed. [T-3895](theories/current/clock-couplings.md) bounds the change in a joint reference distribution. It does not alter T-429’s decision or establish a listener effect.
 
 2026-12-27 · @weals-theater · [#3901](https://github.com/DenisSergeevitch/whales2human/pull/3901) · No discovery changed. [T-3901](theories/current/collision-coverage.md) shows a limit of the #2655 exposure assumption. No evidence that a mask operates in these animals. No listener score changes.
