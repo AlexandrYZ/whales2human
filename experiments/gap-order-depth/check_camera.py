@@ -52,15 +52,16 @@ def main(path, folder):
             rows = check.rebuild(
                 path, folder, marks=selected, phase=phase, deployments=[(a, b, offset)]
             )
-            err = []
+            err, cross = [], []
             for _, listener, _, x, s, h, y in rows:
                 if listener == j:
                     f = baseline(x)
                     g = curve(s * x[39])
+                    cross.append(g * (y - f))
                     err.append(
                         (np.array([h, f, f + g, f - g, f + s / 2, f - s / 2]) - y) ** 2
                     )
-            print(a, j, len(err))
+            print(a, j, len(err), "cross", np.mean(cross))
             directions.append(np.mean(err, axis=0))
         losses.append(np.mean(directions, axis=0))
     total = np.average(losses, axis=0, weights=[2, 1, 1])

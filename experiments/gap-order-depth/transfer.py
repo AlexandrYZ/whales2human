@@ -149,7 +149,7 @@ def issue(pair, t, strict):
     return sign, x
 
 
-def collect(data, name, model, shift=0, strict=False):
+def collect(data, name, model, shift=0, strict=False, *, issued=None):
     offset = base.PAIRS[name]["ab"] * (S // 100) + shift * S
     rows = {}
     trace = []
@@ -180,6 +180,8 @@ def collect(data, name, model, shift=0, strict=False):
                 b0, b10 = history(pair[1], t)[1][:2]
                 a10 = last(first, t + BIN)
                 trace.append((a == "a", sign, abs(a10 - b0) - abs(a10 - b10), *x[2:5], y))
+            if issued is not None:
+                issued[a, t // (4 * BIN)] = (sign, x[0], x[1], f, y)
             if np.isfinite(y):
                 rows[a, t // S] = x[1], f, sign, y, x[4]
         print(name, a, shift, strict, counts.total(), dict(counts))

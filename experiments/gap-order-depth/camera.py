@@ -205,6 +205,10 @@ def main(path, folder, details=False):
                 errors(rows, keys),
                 flush=True,
             )
+        # For each direction, mean g*(y-f) is a quarter of the reversal loss gap.
+        for j in (0, 1):
+            loss = np.mean([rows[k][2] for k in start if k[0] == j], axis=0)
+            print(name, j, "cross", (loss[3] - loss[2]) / 4)
         nominal.append(errors(rows, start))
         pooled.append(errors(rows, rows))
         loss = np.array([errors(trial, common) for trial in trials])

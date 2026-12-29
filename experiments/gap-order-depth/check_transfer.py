@@ -55,7 +55,7 @@ def ends(bins, z, i):
         return [z[t] for t in ticks]
 
 
-def recount(tags, name, shift, predict):
+def recount(tags, name, shift, predict, *, distance=False):
     for a, b, sign in (("a", "b", 1), ("b", "a", -1)):
         first, za = blocks(tags[name + a], 0)
         second, zb = blocks(tags[name + b], sign * (PAIRS[name] + 100 * shift) * 10**7)
@@ -82,7 +82,7 @@ def recount(tags, name, shift, predict):
             target = np.nan
             if second[i][3] and second[i][3][-1] >= (40 * i + 38.5) * NS:
                 target = d[-1] - abs(left[-1] - zb[second[i][3][-1]])
-            yield (a, i), (cue, before, h, f, target)
+            yield (a, i), (cue, d[-1] if distance else before, h, f, target)
 
 
 def verify(tags, name, predict):
