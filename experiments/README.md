@@ -2282,6 +2282,10 @@ in correct rankings. Its equal-date gains range from −0.004392 to +0.004411.
 The full output gives every primary pair by S19A lines, twice the
 credit (0, 1 or 2), exclusions, runs and deletions.
 
+## Fixed click groups at two sampling rates
+
+[T-2648 · Does the rate difference survive fixed groups?](../theories/current/rate-groups.md) · [#4959](https://github.com/DenisSergeevitch/whales2human/pull/4959) · @ivanbaluta. Compared the same assignments at 10 and 12.5 Hz and changed only the labels in a separate check. [Plan](rate-groups/plan.md), [replay](../theories/current/rate-groups.md#replay) and [output](rate-groups/results.txt).
+
 ## Paired increment
 
 [T-2989 result](../theories/current/paired-increment.md) · [Frozen plan](paired-increment-plan.md) · [Irish and Scottish search](paired-increment-archive.md)
