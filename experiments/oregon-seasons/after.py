@@ -84,7 +84,9 @@ def main():
     print("without one of the eight trains that were laid in, mean:", ", ".join(f"{m:.2f}" for m in left))
     strict = pd.read_csv(HERE / "strict.csv")
     odd = pd.Series(list(zip(q.date, q.time))).isin(set(zip(strict.date, strict.time))).to_numpy()
-    said(f"without a whale in the {strict.groupby(['date', 'time']).ngroups} files of {len(q[q.yes == 1])} with a rhythm like a machine's, as counted", points(q.assign(yes=q.yes * ~odd), alone))
+    fewer = q.assign(yes=q.yes * ~odd)
+    said(f"without a whale in the {strict.groupby(['date', 'time']).ngroups} files of {len(q[q.yes == 1])} with a rhythm like a machine's, as counted", points(fewer, alone))
+    said("the same, after both", points(fewer, w, part))
     for name, d in (("as counted", points(q, alone)), ("after both", points(q, w, part))):
         print(f"without one pair of seasons, {name}: mean", ", ".join(f"{np.delete(d, i).mean():.1f}" for i in range(3)))
     m = pd.read_csv(HERE / "monterey.csv").set_index("date").yes

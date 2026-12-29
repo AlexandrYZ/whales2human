@@ -1,4 +1,4 @@
-# From autumn to spring sperm whale detections rose off Oregon and fell off Monterey, in each of three years
+# From autumn to spring sperm whale detection rates rose off Oregon and fell off Monterey, in three pairs of seasons
 
 29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The plan](plan.md) was public before the count. It is a second version, because the first failed its own test of hearing, and so the count is no blind confirmation. Counted once.
 
@@ -27,9 +27,10 @@
 | Both, the last step of the plan. More than 15 were asked, and more in spring in all three years | **15.5** |
 
 **The rule held.** Then GPT-6.3 Astra asked how much hangs on small things, and we tried it ([`after.py`](after.py), [output](after.txt)). This changes no verdict:
-- **Another fair weighting gives 14.9.** The plan counts each judged recording alike. If it is weighted like its day in the count, the last step falls below 15
+- **Another fair weighting gives 14.85.** The plan counts each judged recording alike. If it is weighted like its day in the count, the last step falls below 15
 - **One picture can turn it:** one confirmed less in the spring of 2017, 2022 or 2023, or one more in the autumn of 2022, gives 14.0 to 14.9
 - **Without one of the three pairs** the last step gives 10.2 to 19.1, and 18.7 to 32.2 points as counted
+- **Without one of the eight trains** that the test of hearing lays in (below) it gives 14.60 to 15.74. Two of the eight bring it below 15
 
 **Seen after the count:** the year with the largest difference off Oregon also has the largest off Monterey, and the smallest goes with the smallest. With three years that is a hint and no more.
 
@@ -50,9 +51,9 @@
 | Without any train of clicks | 20 | 0 |
 | Rejected by our rule, although there is knocking or many clicks | 20 | 0 |
 
-The trains that both confirm are mostly loud and long. The others are 7 dB fainter in the middle, and there the reviewers often cannot tell. The dashed line in the picture is the part that they confirm: 1 to 10% in autumn and 16 to 28% in spring.
+The trains that both confirm are mostly loud and long. The others are 7 dB fainter in the middle, and there the reviewers often cannot tell. The dashed line in the picture is an estimate: the share of each season times the part of its pictures that both accept, without the correction for hearing. It is 1 to 10% in autumn and 16 to 28% in spring.
 
-**A machine is mixed into some trains.** In four of the 201 recordings with a whale, all of spring 2022, a part of the clicks comes exactly every 2.2501 s ([`strict.csv`](strict.csv)). That is another device, not the ping that we take away. If none of the four had a whale, the difference of that pair would be 37.0 points and not 40.4.
+**Some trains hold a rhythm like a machine's.** In four of the 201 recordings with a whale by our rule, all of spring 2022, eight gaps in a row or more differ by less than 0.5 ms, at about 2.2501 s ([`strict.csv`](strict.csv)). It is not the ping that we take away, and we do not know what it is. If none of the four had a whale, the difference of that pair would be 37.0 points and not 40.4, and the last step of the plan 14.87.
 
 **Does the station hear as well in autumn as in spring?** We laid eight loud trains of clicks, all from the spring of 2024, at four levels into 24 recordings of each season in which the rule hears no whale:
 
@@ -62,9 +63,9 @@ The trains that both confirm are mostly loud and long. The others are 7 dB faint
 | 2021 and 2022 | 94 | 91 |
 | 2022 and 2023 | 89 | 97 |
 
-By the plan we lowered the shares of spring by 3 to 8%, to what the same station would have found with the ears of autumn. The differences are then 21.8, 39.1 and 10.7 points. This tests a few loud trains and not real whales. No level that we tried was found nine times in ten in every season.
+By the plan we lowered the shares of spring by 3 to 8%, by how often these trains were found in autumn and in spring. The differences are then 21.8, 39.1 and 10.7 points. This tests a few loud trains and not real whales. No level that we tried was found nine times in ten in every season.
 
-**The first version of this test failed,** and we saw then that the springs have more sounds. In spring 2022 it found only 25% of the loudest trains. Two likely reasons: it laid them into recordings that were already dense with clicks, and it missed the station's ping. We changed both at once before the count, so we cannot say which it was. [The plan](plan.md#what-the-first-version-gave-and-why-there-is-a-second) tells it in full.
+**The first version of this test failed,** and we saw then that the springs have more sounds. In spring 2022 it found only 25% of the loudest trains. Two likely reasons: it laid them into recordings that were already dense with clicks, and it missed the station's ping. We changed both at once before the count, so we cannot say which it was. [The plan](plan.md#what-the-first-version-gave-and-why-there-is-a-second) tells it in full, and [here is its first version](https://github.com/lemonleks/whales2human/blob/f48cf2ce0b/experiments/oregon-seasons/plan.md).
 
 **The direction stays the same in other checks:**
 
@@ -96,14 +97,15 @@ The last pair is the weakest. In October 2022 whales are in 34% of the recording
 
 ## Run it
 
-From the tables here, without any sound, in this folder:
+From the tables here, without any sound, in this folder. The programs write nothing into the repository:
 
 ```sh
+work=$(mktemp -d)
+export PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba"
 python3 tell.py oregon               # the rule for Oregon
 python3 tell.py judged               # the same after the two reviewers
 python3 tell.py both monterey.csv    # the same days off Monterey
 python3 after.py                     # how much hangs on small things
-work=$(mktemp -d)                    # the programs write nothing into the repository
 python3 figure.py "$work/seasons.png"
 ```
 
@@ -114,7 +116,7 @@ python3 fetch.py slots.csv "$work/raw"
 python3 measure.py run slots.csv "$work/raw" "$work/out" && python3 measure.py table slots.csv "$work/out"    # the table of slots-files.csv, it says where it lies
 ```
 
-We used Python 3.12, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, numba 0.68.1, obspy 1.5.2 and matplotlib 3.11.2. `days.py`, `pilot.py`, `judges.py` and `monterey.py` made the lists, the test of hearing, the pictures and `monterey.csv`, and say at their head how. They start from OOI's list of files of 29 December 2026, which is too large for this folder. For the 57 days of 2023 `monterey.py` needs the folder [monterey-2016 at 08c12c814a](https://github.com/lemonleks/whales2human/tree/08c12c814afea2dd531d563c4fe45c76f77a5bc0/experiments/monterey-2016) beside this one, [#4915](https://github.com/DenisSergeevitch/whales2human/pull/4915).
+We used Python 3.12, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, numba 0.68.1, obspy 1.5.2 and matplotlib 3.11.2. `days.py`, `pilot.py`, `judges.py` and `monterey.py` made the lists, the test of hearing, the pictures and `monterey.csv`, and say at their head how. The days, and yes or no off Monterey, replay from the tables here. OOI's list of files of 29 December 2026 and our scan of MBARI's sound of 2023 are not supplied for a rebuild from the source. The scan is that of [#4915](https://github.com/DenisSergeevitch/whales2human/pull/4915) at [08c12c814a](https://github.com/lemonleks/whales2human/tree/08c12c814afea2dd531d563c4fe45c76f77a5bc0/experiments/monterey-2016).
 
 *Sound off Oregon: [Ocean Observatories Initiative](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), HYDBBA105, October 2016 to June 2017 and October 2021 to June 2023. The rule and the first count of this station are by @yesetsissenov ([T-1778](../oregon-pair/README.md)). Off Monterey: the table of William K. Oestreich and others ([MIT](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/LICENSE)) for 228 days, our repeat of 2016 for 52, and our copy of their detector for the 57 of 2023. Pacific Ocean Sound Recordings was accessed on 29 December 2026 from https://registry.opendata.aws/pacific-sound. It is by the Monterey Bay Aquarium Research Institute, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
