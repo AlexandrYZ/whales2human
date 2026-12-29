@@ -3435,6 +3435,8 @@ Expect 7,990 releases, 7,802 available widths, 164 with too few marks and 24 wit
 
 [T-2582 · Matched long and short rapid runs](recheck-buzz-short-run-search/README.md) · [Frozen plan](recheck-buzz-short-run-search/plan.md). Replay on pinned S429C. Expect one complete pair on each original date and 12,453 admissions checked across three clock settings.
 
+[T-2582 · Influence of the largest matched transfer contrasts](paired-buzz-search-transfer-tail/README.md) ([#4630](https://github.com/DenisSergeevitch/whales2human/pull/4630)). Replay on the pinned derived ledger. Expect three omissions on each positive transfer date to bring its earlier-control contrast below 1 ms.
+
 Use the authors' **clall.txt** link under Related Files in the
 [Marques supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd).
 Keep the file outside the clone. The scorer checks [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
