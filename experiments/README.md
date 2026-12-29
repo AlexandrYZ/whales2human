@@ -653,6 +653,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T02 · A third voice after a joint start](../theories/current/third-coda.md) · [Quick recount and full replay](third-coda/README.md) · [Timing](third-coda/three-way-results.md) · [Caller ambiguity](third-coda/caller-results.md) · [Selection](third-coda/choice-results.md)
 
+[T02 · Timing errors after entry](remote-flanks/README.md) · [Plan](remote-flanks/plan.md) · [#4605](https://github.com/DenisSergeevitch/whales2human/pull/4605). Compare unsigned errors with sham entries, then count support for swapping incoming calls. [Unsigned plan](remote-flanks/scatter-plan.md).
+
 [T02 · The gap after another voice's first click](foreign-click/README.md) · [Plan](foreign-click/plan.md) · [Score](foreign-click/score.txt) · [Paired rows and conflicting credits](foreign-click/README.md#one-coda-two-tags) · [#3506](https://github.com/DenisSergeevitch/whales2human/pull/3506)
 
 [T02 · Does entry by click five predict a sixth mark?](../theories/failed/fifth-window.md) · [Replay](fifth-window/README.md) · [Plan](fifth-window/plan.md) · [Matched ranges](fifth-window/result.txt) · [Look-ahead checks](fifth-window/check.txt) · [#4597](https://github.com/DenisSergeevitch/whales2human/pull/4597)
@@ -55941,6 +55943,8 @@ ceilings and their minimum at 2,000 microseconds (183 and 135).
 ## Wait for a buzz during regular clicking
 
 [T-4291](buzz-wait/README.md) · [Plan](buzz-wait/plan.md) · [Result](../theories/current/buzz-wait.md). Compare 30 s restricted waits on Norwegian tag pairs and check a single clock shift per device.
+
+[T-4291 follow-up · Which starts could fit?](buzz-opportunity/README.md) · [Plan](buzz-opportunity/plan.md) · [#4606](https://github.com/DenisSergeevitch/whales2human/pull/4606) · [Result](../theories/failed/buzz-opportunity.md). Rebuild 82 matches, compare delays and full intervals, and score three forecasts on 721 windows.
 
 ## Buzz after buzz
 
