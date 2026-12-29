@@ -8988,6 +8988,10 @@ python -I experiments/w03-surface/score.py "$D" --check
 Expect 2/2 pairs and exact checks passed. With free assignment the
 required delays are 0 and 57 ms against ceilings of 13.46 and 17.18 ms.
 
+## W03 missed and double-marked arrivals
+
+Run `python -I experiments/w03-missed-and-double-mark/check.py` with SciPy. At 1917/1918 the single surface-double model fails through the wider 30.010 ms delay ceiling. With unrelated contamination, the minimum lies between 20.839076 and 20.839992 ms. [Plan, source and replay](w03-missed-and-double-mark/README.md).
+
 ## W03 partially shared marks
 
 [Plan](w03-shared-marks-plan.md) · [Result](../theories/current/w03-shared-marks.md).
