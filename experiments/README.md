@@ -2,6 +2,8 @@
 
 [T-4515 · Strictly causal 6-channel S08 test of W01](../theories/current/s08-causal-6ch-w01.md) ([#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515)) · [Plan](s08-causal-6ch-w01/plan.md) · [Replay](s08-causal-6ch-w01/README.md) · [Results](s08-causal-6ch-w01/results.txt). Run `python3 -I experiments/s08-causal-6ch-w01/recount.py` offline (`ALL CHECKS PASS`; `5` eligible trains in `Stratum A`, `0` in `Stratum B`, `0` matched peers, Gate 0 `UNDERPOWERED`).
 
+[T-4515 · Reader 2 channel support](s08-reader2-channel-support/README.md) · [#4671](https://github.com/DenisSergeevitch/whales2human/pull/4671) · [Plan](s08-reader2-channel-support/plan.md) · [Check](s08-reader2-channel-support/check.py). Matching beam sums gave identical R2 output with three-phone or one-phone pulses in one synthetic scene.
+
 [T-4383 · Two Cabrera releases](paired-release-check/README.md) · [Plan](paired-release-check/plan.md). Run `python3 -I experiments/paired-release-check/check.py` with network access. Expect 6,147 FLAC fingerprint matches, no shared basenames and five flagged endpoint discrepancies.
 
 [T-4019 · Unknown-count coda repair](../theories/failed/coda-unknown-corruption.md) · [Frozen plan](coda-unknown-corruption/plan.md) · [Replay and exact counts](coda-unknown-corruption/README.md) · [Review plan](coda-unknown-corruption/review-plan.md) · [120-panel mechanism audit](coda-unknown-corruption/mechanism-report.md). The primary gate fails; compare oracle restrictions, five template banks and independent checks.
