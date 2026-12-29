@@ -36090,6 +36090,8 @@ calls. Use a fresh details path for each run.
 
 ## Must whales swim the same way to be alike?
 
+[T-2158 · Check at both ends of the tracks](opposite-ends/README.md) · [Plan](opposite-ends/plan.md) · [Date counts](opposite-ends/score.txt). Thirteen linked pairs pass the new distance check, five without the two busiest dates.
+
 [Page](../discoveries/opposite-ways.md), [plan](moves-together/company-plan.md). **Without the audio**, four minutes with Python 3.11, numpy and matplotlib:
 
 ```sh
@@ -67983,6 +67985,18 @@ python3 -I experiments/buzz-step-alignment/check.py "$S160W"
 
 Expect no differences and negative gains on both encounters.
 
+## T-4487 Did the midpoint move too far?
+
+[Source, dependencies and result](buzz-direction-bound/README.md).
+Set S160W to the pinned supplementary file outside the repository.
+
+```bash
+python3 -I experiments/buzz-direction-bound/score.py "$S160W" | diff - experiments/buzz-direction-bound/result.txt
+python3 -I experiments/buzz-direction-bound/check.py "$S160W"
+```
+
+Expect no differences and initial slopes of −5.517498 and −2.212234.
+
 ## Alignment of predicted rises
 
 [T-4079 plan](rise-alignment/plan.md) · [Replay](rise-alignment/README.md) · [Report](../theories/current/rise-alignment.md). Permute rises in #4046.
@@ -68478,5 +68492,19 @@ python3 own_calls.py S19A.csv clall.txt | diff - own-calls.txt && echo the same 
 python3 alone.py calls.csv clall.txt | diff - alone.txt && echo the same     # a minute: can the rule that a call stands alone change the count?
 python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 calls of a second count, from the tables of #4386
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
+```
+
+## Pacific 2-whale physical overlap lock (`dt == 0 s` vs `dt == 1 s`, `T-4488`)
+
+[Plan](pacific-overlap-lock/plan.md) · [Results](pacific-overlap-lock/results.txt) · [Report](../theories/failed/pacific-overlap-lock.md). Offline stdlib-only recount from derived CSVs (plus optional raw rebuild with `--data-dir` holding SHA-verified `S02` `pacific_coda_data.csv` and `#4403` `times.csv`):
+
+```sh
+python3 -I experiments/pacific-overlap-lock/recount.py
+```
+
+Expect `PRE-REGISTERED VERDICT RECOUNT: FAIL` and `ALL CHECKS PASS`. To regenerate from raw external tables:
+
+```sh
+python3 experiments/pacific-overlap-lock/score.py --data-dir /path/to/s02_and_times --dom-dir /path/to/dom_and_worlds
 ```
 
