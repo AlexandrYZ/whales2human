@@ -18,6 +18,16 @@ summers 2021 and 2022       72  44%   72  54%         0         48  60%
 winter 2023                 56  73%   96  42%     40  18%           0  
 summers 2022 and 2023       88  62%   96  43%       8  0%           0  
 
+how loud is the sea itself, and does the instrument hear better with its age? The floor at 3 to 8 kHz, dB of a count, median
+band                   5 m/s or less  to 10 m/s  over 10 m/s  no wind known
+season                                                                     
+winter 2017                     42.7       53.4         58.7           47.8
+summers 2016 and 2017           43.1       50.8         56.2           47.8
+winter 2022                     43.4       53.0         61.5            NaN
+summers 2021 and 2022           44.7       52.6         56.7           44.4
+winter 2023                     46.3       54.8         59.4           50.0
+summers 2022 and 2023           43.0       53.0         57.1           42.9
+
 in points, the recordings of both seasons weighted to the same winds (the winds of both together):
 summers 2016 and 2017 less winter 2017: +31.3, not weighted +34.6
 summers 2021 and 2022 less winter 2022: +6.2, not weighted +8.1

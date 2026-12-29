@@ -29,13 +29,13 @@ PINS = {
 BANDS = ["5 m/s or less", "to 10 m/s", "over 10 m/s", "no wind known"]
 
 
-def buoy(folder, pins=PINS):
+def buoy(folder, pins=PINS, name=46098):
     """Mean wind of eight or ten minutes, m/s, by time in UTC"""
     out = []
     for year, pin in pins.items():
-        raw = (folder / f"46098h{year}.txt.gz").read_bytes()
+        raw = (folder / f"{name}h{year}.txt.gz").read_bytes()
         if hashlib.sha256(raw).hexdigest() != pin:
-            raise SystemExit(f"46098h{year}.txt.gz is not the file that we read")
+            raise SystemExit(f"{name}h{year}.txt.gz is not the file that we read")
         t = pd.read_csv(io.BytesIO(gzip.decompress(raw)), sep=r"\s+", skiprows=[1])
         t.index = pd.to_datetime(dict(year=t["#YY"], month=t.MM, day=t.DD, hour=t.hh, minute=t["mm"]))
         out.append(t.WSPD[t.WSPD < 99])
@@ -66,6 +66,11 @@ def told(q, v, wind):
         g = k.groupby(["season", "band"], observed=False)[value].agg(["size", "mean"])
         text = g["size"].astype(str) + "  " + (100 * g["mean"]).map(lambda x: f"{x:.0f}%" if x == x else "")
         print(f"{name}\n{text.unstack().reindex(order).to_string()}\n")
+    print(
+        "how loud is the sea itself, and does the instrument hear better with its age? The floor at 3 to 8 kHz, dB of a count, median\n"
+        + q.pivot_table(index="season", columns="band", values="floor_db", aggfunc="median", observed=False).reindex(order).round(1).to_string()
+        + "\n"
+    )
     known = q[q.band != BANDS[3]]
     print("in points, the recordings of both seasons weighted to the same winds (the winds of both together):")
     for a, b in tell.PAIRS:

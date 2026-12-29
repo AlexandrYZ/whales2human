@@ -89,6 +89,8 @@ By the plan we lowered the shares of spring by 3 to 8%, by how often these train
 
 **The differences stay when the winds are alike.** At 5 m/s of wind or less, by the buoy about 1 km away, whales are in 18% of the recordings of autumn and 40% of spring in the first pair, in 14 and 63% in the second, and in 25 and 37% in the third ([`weather.txt`](weather.txt)).
 
+**Does the instrument hear better with its age?** It is put in every summer, so each spring is heard by an instrument that is half a year older than in the autumn before. If its ears grew better, the sea itself would be louder in its recordings too. At the same winds it is not: between 3 and 8 kHz it is 0 to 2 dB quieter in spring ([`weather.txt`](weather.txt)). Whether a hydrophone changes in another way we cannot tell from its sound alone.
+
 The last pair is the weakest. In October 2022 whales are in 34% of the recordings, more than in June 2023 (21%). Without November and May hardly anything is left of this pair, at both places (+1.4 and −0.4).
 
 ## What it does not tell
@@ -99,11 +101,11 @@ The last pair is the weakest. In October 2022 whales are in 34% of the recording
 
 ## Winter and summer
 
-January to March against July to September was [a second question with its own plan](winter.md). **By that plan it stays open,** because the test of hearing failed for the winter of 2022, when files of the archive are damaged. With these mended we did not find the higher summer that we had predicted: −3 points by our rule, +2 with only what both reviewers confirm (−5 to 9).
+Are whales heard more in July to September than in January to March? This was [a second question with its own plan](winter.md). **By that plan it stays open,** because the test of hearing failed for the winter of 2022, when files of the archive are damaged. With these mended the summers do not lie above the winters: −3 points by our rule, +2 with only what both reviewers confirm (−5 to 9 when the days are drawn anew).
 
 ![Month by month from August to July in three years. Off Oregon the share of recordings with sperm whales is low from September to February and high from March to July. Off Monterey the share of days with sperm whales mostly goes the other way](months.png)
 
-**The months may show why: in all three years the detections off Oregon rise from February to March, and in the mean they are 39% from March to July and 11% from September to February.** We saw that after both counts. So it is a lead, and [its test](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md) is planned in three years that we have not looked at.
+**The months may show why: in all three years the detections off Oregon rise from February to March, and in the mean they are 39% from March to July and 11% from September to February.** We saw that after both counts. So it is a lead. It has [a plan of its own](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md) for three other years.
 
 ## Take the data
 

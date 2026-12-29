@@ -18,6 +18,16 @@ season
 2022 autumn       64  44%  128  48%         0             0  
 2023 spring       56  66%  104  50%     24  25%        8  25%
 
+how loud is the sea itself, and does the instrument hear better with its age? The floor at 3 to 8 kHz, dB of a count, median
+band         5 m/s or less  to 10 m/s  over 10 m/s  no wind known
+season                                                           
+2016 autumn           45.3       53.0         57.6           54.8
+2017 spring           43.7       51.9         57.1           48.6
+2021 autumn           45.0       54.4         60.2           55.9
+2022 spring           43.8       53.0         58.9            NaN
+2022 autumn           45.4       53.0         62.8           47.8
+2023 spring           43.8       53.0         60.8           49.1
+
 in points, the recordings of both seasons weighted to the same winds (the winds of both together):
 2017 spring less 2016 autumn: +23.0, not weighted +24.4
 2022 spring less 2021 autumn: +36.2, not weighted +41.0
