@@ -153,6 +153,8 @@ The [gap-magnitude forecast](../failed/gap-size-checks.md) ([#1270](https://gith
 
 ## Does the cue predict reply tempo?
 
+The [interleaved third-click forecast](../failed/two-offsets.md) lost to repeating the second caller’s opening interval on all three later dates. Only eight pairs qualified. Two separate timing effects could closely mimic the rhythm adjustment on these openings, so the comparison cannot establish a response.
+
 At the marked reply start, adding the cue's tempo reduced error
 in the predicted log mean gap on all seven development dates in
 [@yesetsissenov's #269](https://github.com/DenisSergeevitch/whales2human/pull/269).
