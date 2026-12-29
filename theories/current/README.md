@@ -35,6 +35,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4204 · Fixed-type lag-1 rhythm-proportion persistence in Dominica 1+1+3 codas (S01)](s01-113-rhythm-ratio-lag1-perm.md) · @kviz781 · [#4204](https://github.com/DenisSergeevitch/whales2human/pull/4204). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.4210`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test tempo-invariant rhythm-proportion persistence strictly across different callers on new dual-tag encounters.
+
 [T-4203 · Fixed-type lag-1 opening-gap (ICI1) persistence in Dominica 1+1+3 codas (S01)](s01-113-ici1-lag1-perm.md) · @kviz781 · [#4203](https://github.com/DenisSergeevitch/whales2human/pull/4203). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.4332`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Compare fixed-type `ICI1` persistence across same-caller vs. cross-caller turns on new deployments.
 
 [T-4201 · Fixed-type lag-1 duration persistence in Dominica 1+1+3 codas (S01)](s01-113-duration-lag1-perm.md) · @kviz781 · [#4201](https://github.com/DenisSergeevitch/whales2human/pull/4201). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.5406`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Decompose fixed-type `1+1+3` duration persistence into same-caller vs. cross-caller transitions on independent deployments.
