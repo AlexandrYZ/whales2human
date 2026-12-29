@@ -8120,6 +8120,8 @@ Keep both arms of each comparison inside one recording window. Compare frozen pa
 
 ## Which recordings count
 
+[T-4545 · Check proposed recording splits](recording-split-check/README.md) · [Scope](recording-split-check/plan.md) · [#4545](https://github.com/DenisSergeevitch/whales2human/pull/4545). Screen training, discovery, tuning, testing and control roles against recorded uses, shared dates and wearer paths.
+
 The optional [encounter register](../tools/encounter-register.md) checks known overlaps and spent dates. Check the original records and open PRs for other views.
 
 **Before you write a plan,** `python3 -I tools/known_faults.py SOURCE` prints [what is known to be wrong](../tools/known-faults.md) in a source or a tag.
