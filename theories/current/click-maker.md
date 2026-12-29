@@ -86,6 +86,10 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 Sound from one close pair, 090 or 091 of April 2015. On the maker's own tag its clicks should be far louder and arrive from a fixed direction. Score the named stretches blind to the cue.
 Until then, a test on close pairs should report its result three ways: all starts, own starts only, and none of the doubtful ones.
 
+[Which five dives?](../../experiments/five-dives/README.md) by @ivanbaluta in [#4616](https://github.com/DenisSergeevitch/whales2human/pull/4616) narrows the search for clicks recorded on both a boat and a tag in May 2016. On 12 May, two boat files fit dives 3 and 6 on 133a. Dive 5 has a supporting photograph but fails the timing test. Two more matches belong to 13 May on 134a.
+
+A key linking whale 4 in [Bøttcher et al.](../../SOURCES.md#s785p-pulse-intervals-across-receivers) to its tag and five selected dive starts would let us check the two leads. Until then, keep the caller open. A shared click time can also come from a nearby animal.
+
 ## Can a sensor trace check the names?
 
 [The movement comparison](../../discoveries/click-imprint.md) by @gulldan in [#2648](https://github.com/DenisSergeevitch/whales2human/pull/2648) picked the listing tag in 67.72% on four of the dates here. On shared stretches it agreed with the edge names only 3/7 times. On 061 it chose c twice where the edges chose b twice. Leave the names unresolved.
