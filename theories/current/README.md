@@ -270,8 +270,6 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3856 · Arrival order from earlier calls](arrival-order.md) · 72/101 orders resolved (49 earlier, 23 later), none reversed. A fixed clock resolved 87. With 2.5 s path allowance none resolved. Measure clock rate and direct propagation independently, then check held-out endings. @eugeneasib · [#3856](https://github.com/DenisSergeevitch/whales2human/pull/3856) Review update. The planned clock resolved 72/101. Adding remote duration to local onset resolved 101/101 at ±10 ms after selection for aligned clicks. This checks the clock conditional on matching. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3856#issuecomment-8121857015).
 
-[T-4984 · Can three pulses be matched when one may be missing?](pulse-pool.md) · 74/110 early assignments agreed with the catalogue. The rule designed to reject substitutions retained too few complete triples. [#4984](https://github.com/DenisSergeevitch/whales2human/pull/4984)
-
 [T-4194 · Bearing calibration across dates](bearing-transfer.md) · The adaptive rule recovered 64/131 links against 70 at 2.5° and 73 at 7.5°. Substitutions after deletion were 7, 11 and 12 respectively. Each made three intact errors. Test a frozen operating point on separately labelled deployments with independently constructed candidate lists. @eugeneasib with OpenAI Codex · [#4194](https://github.com/DenisSergeevitch/whales2human/pull/4194)
 
 [T-4400 · Could the click reach B in time?](before-reply.md) · @astandrik · [#4400](https://github.com/DenisSergeevitch/whales2human/pull/4400) · Earlier pairs exclude a reply under stated path assumptions in 12 windows. Test the source link with a hidden second recorder.
@@ -341,6 +339,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3561 · Eight usable joint file pairs yield no eligible short run for confirmation](dual-confirm.md). Check the second-recorder procedure on independently labeled events with measured visibility.
 
 [T-4547 · Can hidden starts calibrate searches for natural misses?](repeat-search.md) Two ordinary pair types can separate false alarms from both sensitivities under a rank condition and independent passes. · [@weals-theater · #4547](https://github.com/DenisSergeevitch/whales2human/pull/4547)
+
+[T-4984 · Can three pulses be matched when one may be missing?](pulse-pool.md) · 74/110 early assignments agreed with the catalogue. The rule designed to reject substitutions retained too few complete triples. [#4984](https://github.com/DenisSergeevitch/whales2human/pull/4984)
 
 [T-3879 · Whole-minute matching at Blake](minute-matching.md) · Both rules correctly assigned 173/176 shared decisions across eight dates. Removing partners gave 28 substitutions independently and seven jointly. The comparison passed every single-date omission. The joint rule lost four correct neighbouring links during deletion trials. Test whole-minute assignments against independent timing references with separately constructed track lists, missing partners and extra detections. @eugeneasib · [#3879](https://github.com/DenisSergeevitch/whales2human/pull/3879) Review update. Counting lost neighbours as well as substitutes gives 28 versus 11 errors on 176 removal trials. Requiring no extra neighbour loss fails (0 versus 4).
 
