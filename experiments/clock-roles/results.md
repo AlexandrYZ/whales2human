@@ -1,12 +1,14 @@
-# What assigning the other whale can buy
+# Detailed results for the paired stroke forecast
 
-**One paired encounter off Norway, 29–30 August 2019.** Two body tags listed many of the same clicks. We used the delay and the depth of each tag to ask which animal could have produced the sound. On a small subset of minutes, a cue improved a forecast of fewer fluke strokes. The same rule improved the forecast more at two earlier time shifts. Better identification on these windows alone cannot deliver a 0.005 Brier gain across the full recording under the stated timing model.
+[Study and comparison with earlier work](../../theories/current/clock-roles.md) · [Reproducibility guide](README.md)
+
+**One paired encounter off Norway, 29–30 August 2019.** Two body tags listed many of the same clicks. We used the delay and the depth of each tag to ask which animal could have produced the sound. On a small subset of minutes, a cue improved a forecast of fewer fluke strokes. Applying the same odds adjustment to baseline forecasts six and eight minutes earlier gave larger gains. Better identification on these windows alone cannot deliver a 0.005 Brier gain across the full recording under the stated timing model.
 
 [Sources and limitations](sources.md) · [Proof and certificate](bounds.md) · [Replay](README.md)
 
 ## What was available before the next minute?
 
-The two lists contain 168,025 and 91,942 detections. We reconstructed 1,525 matching five-click seeds, 2,050 distinct pairs of marks and 50 stretches. A seed requires four matching intervals. None of four time shifts produced a retained stretch. This checks repeatability of the sequences across instruments. It cannot resolve a third caller, multipath or a missed direct arrival.
+On the one shared deployment, the two lists contain 168,025 and 91,942 detections. We reconstructed 1,525 matching five-click seeds, 2,050 distinct pairs of marks and 50 stretches. A seed requires four matching intervals. None of four time shifts produced a retained stretch. This checks repeatability of the sequences across instruments. It cannot resolve a third caller, multipath or a missed direct arrival.
 
 [T-1338](../../theories/current/click-maker.md) assigned 45 stretches from the rhythm at either edge. A clock chosen to agree with these names placed the named tag first in 45/45. We recovered 27 such grid choices and 30/45 agreements without adjustment. The final edge and the fitted clock are unavailable at the first mark. The start alone named 30 stretches, 26 with the required minute coverage for the older forecast.
 
@@ -50,13 +52,13 @@ Give the model the correct future outcomes and allow it to change any probabilit
 | Additionally use depths, 3 m/s motion, 30 m slack, ±1 s reference | **0.004496** |
 | Let both wearers change on all 44 pairs, for comparison | 0.008368 |
 
-Upper bounds in this table round **up** to six decimal places. The exact motion upper bound at 10 s is 0.00449508757 or less. The [finite proof](Order.lean) and [input-free check](offline.py) verify the order-only arithmetic. The old [T-1301](../../theories/failed/risk-availability.md) resolution target of 0.005 was used as a comparison on this new outcome. It has no privileged biological interpretation.
+Upper bounds in this table round **up** to six decimal places. The exact motion upper bound at 10 s is 0.00449508757 or less. The [finite proof](Order.lean) and [two-file check](offline.py) verify the order-only arithmetic. The earlier [T-1301](../../theories/failed/risk-availability.md) resolution target of 0.005 was used as a comparison on this new outcome. It has no privileged biological interpretation.
 
-**Changing the denominator changes the answer.** The initial 628 wearer-minutes through the early calibration period had no assigned alarms. The next 540 had one. After 19:30 UTC there were 12 among 1,335 minutes. At that later denominator the motion-constrained oracle can reach **0.005375** but the actual rule saved **0.000297**. This later subset remains part of the same encounter. Using the field clock without the 1.4 s common adjustment left +0.02057 on the 13 and +0.000107 overall.
+**Changing the denominator changes the answer.** The 628 wearer-minutes before 15:00 UTC on 29 August had no assigned alarms. The next 540 had one. After 19:30 UTC there were 12 among 1,335 minutes. At that later denominator the motion-constrained oracle can reach **0.005375** but the actual rule saved **0.000297**. This later subset remains part of the same encounter. Using the field clock without the 1.4 s common adjustment left +0.02057 on the 13 and +0.000107 overall.
 
 The 96 distinct assignments for common waits from 5 to 70 s all had an order-only upper gain below 0.004884 at 50 ppm. A second implementation reproduced the entire sweep's endpoints. One of 183 distinct trigger-minute combinations had not accumulated its full seed evidence by the cutoff. The upper screen even allowed that opportunity. No two stretches used the same candidate minute on a tag.
 
-At 100 ppm, arrival order alone permits 0.005245. Adding motion yields at most 0.004723. In the order-only model with 20 ms allowance the crossing occurs at about 73.30 ppm. The actual hardware errors are unknown. They do not constrain earlier cues, longer effects, different baselines, correction of both animals or a new encounter.
+At 100 ppm, arrival order alone permits a gain of about 0.005245. Adding motion yields at most 0.004723. In the order-only model with 20 ms allowance the crossing occurs at about 73.30 ppm. The actual hardware errors are unknown. They do not constrain earlier cues, longer effects, different baselines, correction of both animals or a new encounter.
 
 ## A separate result on counts and depth
 
@@ -66,6 +68,8 @@ With only the first paired mark, stretches 30 and 31 are unusually influential. 
 
 [T-1573](../../theories/failed/listener-choice.md) asked whether changing names could save **2 m** on a different target, next-minute depth. We recovered 136 conflicts, 2,372 compatible lists and 53 reaching 2 m, all requiring b on stretch 33. Under our stronger range and speed assumptions the best gain on those same 26 forecasts was **0.5752 m**. At 3 m/s, the twelfth-mark pairing forced a on 33. The bound held at both 50 and 100 ppm. This is a conditional extension. T-1573 had already identified high implied speeds between 30 and 31. None of these screens verifies a true caller.
 
+The [2 m/s scenario](expected/stress.json) illustrates a limitation of range checks alone. The vertical change on b between two starts already requires at least 2.0504 m/s, even with the favorable clock allowance. We withhold a physical interpretation of the 2 m/s scalar fit. At 3 m/s the examples check the selected instants, leaving intermediate motion and the assumed source open.
+
 ## Next measurement
 
-A third independent clock reference or a tag recording with verified near and foreign pulses would test the ordering assumption. For this record, first check continuity through stretches 28–32. If the aim is resolving as many **other** directions as possible with a single verified name, inspecting 46 or 47 resolves at least three others in the first-mark relaxation, whichever side is confirmed. These priorities serve different questions. An independent test needs new paired encounters, prior movement, genuine arrivals, measured drift and complete coverage, including minutes without a proposed trigger. Measure event yield before spending a holdout on a fixed whole-record threshold.
+A third independent clock reference or a tag recording with verified near and foreign pulses would test the ordering assumption. For this record, first check continuity through stretches 28–32. If the aim is to resolve as many **other** directions as possible with a single verified name, inspecting 46 or 47 resolves at least three others in the first-mark relaxation, whichever side is confirmed. These priorities serve different questions. An independent test needs new paired encounters, prior movement, genuine arrivals, measured drift and complete coverage, including minutes without a proposed trigger. Measure event yield before spending a holdout on a fixed whole-record threshold.

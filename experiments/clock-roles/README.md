@@ -1,12 +1,18 @@
-# One pair of whales, 44 possible recipients and a forecast ceiling
+# How much can identifying the caller improve a stroke forecast?
 
-Local exploratory study · @astandrik with OpenAI Codex · 29 December 2026
+[NEW] · Exploratory study · @astandrik with OpenAI Codex · 29 December 2026
 
-[Findings](results.md) · [Derivation](bounds.md) · [Sources, reuse and credits](sources.md) · [First protocol](plan.md) · [Replays](expected/)
+[Article](../../theories/current/clock-roles.md) · [Detailed results](results.md) · [Derivation](bounds.md) · [Sources, reuse and credits](sources.md) · [First protocol](plan.md) · [Replays](expected/)
 
 On two Norwegian tags we tried to predict whether the next minute would contain fewer fluke strokes than the median of the last three. In 13 minutes with an inferred recipient, a rule based on shared clicks reduced Brier error by 0.02093. It saved **0.000109 over 2,503 eligible wearer-minutes**. Two earlier time shifts did better locally. One switched role can remove the local gain.
 
 Could better identification alone rescue it? Hold the baseline and windows fixed. Give a forecaster every outcome and allow it to correct **one recipient per matched stretch**. Even before using depth or swimming speed, a common clock with rate error ≤50 ppm and a 20 ms order allowance caps the overall gain at **0.004880** for the chosen 10 s wait. This result uses one reused encounter. It is conditional on the matches and the timing assumptions. It is not evidence of reception by a whale.
+
+## Where to start
+
+- To check the main claim without the two datasets, use the two commands below. The first checks the cost of 25 conflicts. The second ties the finite data to the Lean proof.
+- To trace the 44 opportunities and the 13 alarms to the original records, follow [the forecast](forecast.py), [the independent reconstruction](independent.py) and [the comparison](compare.py). The [deadline sweep](deadlines.py) checks all target changes from 5 to 70 s.
+- To check what is new, see the [comparison with seven related studies](../../theories/current/clock-roles.md#what-this-shares-with-other-studies), [T-1573 transfer](expected/transfer.json) and [42-link crosswalk](expected/leverage.json). All use previously examined observations.
 
 ## Two ways to verify
 
@@ -47,7 +53,7 @@ Expect 24 tests, 19 matching summaries, regeneration of the certificate, 2,503 i
 
 ## Reading the work in order
 
-The references below name local Git checkpoints. They document an exploratory sequence with later questions informed by earlier answers. These checkpoints were kept locally.
+The references below name the plan commits in this branch. They were recorded locally before each corresponding score and first published together. Later questions were informed by earlier answers. The study is exploratory.
 
 | Protocol | First plan commit | Main implementation and result |
 |---|---|---|
