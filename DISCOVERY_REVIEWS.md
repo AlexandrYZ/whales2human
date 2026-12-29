@@ -8308,3 +8308,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @lemonleks · [#4927](https://github.com/DenisSergeevitch/whales2human/pull/4927) · No discovery changed and the progress bar is unchanged. [Lengths of sperm whales off Oregon](experiments/oregon-lengths/README.md) from the pulses inside their clicks, by a plan. It says nothing on how many large and small whales there are, or on what calls mean.
 
 2026-12-29 · @lemonleks · [#4930](https://github.com/DenisSergeevitch/whales2human/pull/4930) · No discovery changed and the progress bar is unchanged. [Whether sperm whales follow the warm front of the year or the calendar](experiments/front-or-calendar/README.md) is undecided by a public plan. It does not touch their seasons.
+
+2026-12-29 · @lemonleks · [#5071](https://github.com/DenisSergeevitch/whales2human/pull/5071) · No discovery changed and the progress bar is unchanged. [Twelve questions about sperm whale communication](theories/current/testable-questions.md), each with its smallest test and the candidates that public recordings hold for it. No qualifying comparison could be verified.

@@ -34,6 +34,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does the next marked return avoid the latest outside form? | [Recent form audit](recent-form-veto.md) |
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
 | Do short click gaps predict extra projected closing? | [Projected pair motion](mauritius-relative-motion.md) · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) |
+| Which questions about calls between whales can the public recordings test at all? | [Twelve questions and their candidates](testable-questions.md) · [#5071](https://github.com/DenisSergeevitch/whales2human/pull/5071) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) and [alignment of predicted rises](rise-alignment.md) |
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
 | Who made this coda, and how far can the caller label be trusted? | [Caller labels](caller-label-summary.md) |

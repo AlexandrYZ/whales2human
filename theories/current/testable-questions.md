@@ -1,6 +1,6 @@
-# T-NNNN · Twelve questions about what sperm whales say to each other: what can today's open recordings test?
+# T-5071 · Twelve questions about what sperm whales say to each other: what can today's open recordings test?
 
-29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A count of occasions, no test and no answer.
+29 December 2026, @lemonleks, [#5071](https://github.com/DenisSergeevitch/whales2human/pull/5071). A count of occasions, no test and no answer.
 
 **We took twelve questions that published work on sperm whales prompts, wrote down the smallest test for each, and looked how many occasions for it the public recordings hold. In the sources that we examined we could not verify one comparison that qualifies, for any of the twelve.** Three tests have a few candidates, on two dates at most. For the other nine something that the test needs is missing, or it is not said whether it is there. The numbers below count records, stretches and dates. They are no confirmed independent encounters. No outcome was opened.
 
