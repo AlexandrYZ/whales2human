@@ -148,6 +148,14 @@ The best choices in each row beat history in all four groups. With at most one d
 
 [Same budget, different choices](https://github.com/H1D/whales2human/blob/23c3feab298a75b4aba1d6921688f721c3b135c5/experiments/gap-order-depth/review-plan.md#does-the-choice-of-blocks-matter-as-much-as-the-number). Among about 2.37 × 10²⁷ sets of 16 blocks, only 2,509 could pass even with the best deletions. Drawing 16 distinct blocks uniformly and then one passing deletion uniformly in each gives an expected margin of −0.20280 m². This describes how carefully one would have to select the changes. It gives no probability for real mark errors. Choosing with the answers in hand tests a single comparison and cannot qualify the forecast.
 
+### How many changes would pass every check?
+
+**44 of 357 paired blocks** with the original models held fixed. The [16-block minimum](#could-an-extra-mark-change-the-conclusion) covers only the nominal comparison with history. For the [joint check](https://github.com/H1D/whales2human/blob/f4ffc65360cd33f4261c1bc45da824c2e4b534b4/experiments/gap-order-depth/review-plan.md#do-16-edits-suffice-for-the-other-checks), remove the same marks on every clock and keep all originally scored windows. [The bound and replay](../../experiments/gap-order-depth/README.md#joint-deletion-check) rule out every choice of 43 or fewer and exhibit a choice of 44 that also passes both controls, each group, both clock shifts and the stricter screen.
+
+The example reduces nominal MSE from 5.95943 to 5.89589 m², a 1.07% gain. At −2 s the gain is only 0.00030 m². [Refitting on the same hypothetical changes](https://github.com/H1D/whales2human/blob/32bced3f51d6a28816475b984adeeb072461ac0c/experiments/gap-order-depth/review-plan.md#does-that-particular-set-still-work-after-refitting) breaks the example. It still gains 1.09% on the nominal comparison, but now loses by 0.00117 m² at +2 s. The minimum with retraining remains unknown.
+
+We chose these edits with the answers available. They measure how much the result can change under one specified kind of annotation error. We have no evidence those clicks were spurious. All observed scores above retain the original marks.
+
 ## What remains open
 
 [Marques and the Dominica tag teams' click lists](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and [Jacobs et al.'s pressure records](../../SOURCES.md#s06-depth-and-posture) give two movement records during [estimated wear](../../SOURCES.md#s1821w-wear-estimates). Even after rejecting concentrated cross-tag delays, a listed click could be a copy, echo or third animal. Missing marks can change gap order. Neither a direct arrival at B nor the time of any response is established. Shared prey, dive phase or a turn already under way could account for apparent following. The failed forecast cannot show that whales ignore one another.

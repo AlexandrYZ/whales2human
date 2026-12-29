@@ -16,6 +16,7 @@ All follow-ups below came after the primary result. Each uses previously studied
 | After the failed forecast | Could the test miss a known signal? | [Constructed cases](sensitivity.md) | [Conditional sensitivity](#conditional-sensitivity) |
 | After review | Does requiring regular clicks affect the comparison? | [Selection audit](../../theories/failed/gap-order-depth.md#does-selection-change-the-apparent-direction) | [Selection](#selection) |
 | After selection checks | Can a single extra mark change the cue? | [Deletion bounds](../../theories/failed/gap-order-depth.md#could-an-extra-mark-change-the-conclusion) | [Single mark deletions](#single-mark-deletions) |
+| After the single-comparison bound | Can the same edits pass all criteria? | [44-block example](../../theories/failed/gap-order-depth.md#how-many-changes-would-pass-every-check) | [Joint deletion check](#joint-deletion-check) |
 
 ## Primary forecast
 
@@ -125,3 +126,26 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/marks.py "$D/clall
 ```
 
 Expect 13,460 allowed deletions and 250 directions with at least one reversal. For both edit rules the first nonnegative margin occurs at 16 changes. The script counts sets by taking the most helpful blocks first and pruning a branch if the largest remaining gains cannot close the deficit. Expect 2,509 sets for the unrestricted rule. A separate local check rebuilt both feature vectors from the edited lists, fit by singular value decomposition and maximized the margin by dynamic programming over edit counts. Counting from the least helpful choice first with gains rounded up and down to 12 decimals gave the same total both ways.
+
+## Joint deletion check
+
+[Why test all criteria?](review-plan.md#do-16-edits-suffice-for-the-other-checks) · [Results](../../theories/failed/gap-order-depth.md#how-many-changes-would-pass-every-check). Same inputs as the primary run. Allow one deletion at most in each paired block. Freeze the original models and scored windows in each of the four runs. Shift the same physical marks with their tag. A mark from seconds 10–20 stays within its own 30 s history even at ±2 s. A block absent from one run contributes nothing there. Keep each candidate only if it preserves every scored history in all four runs. Expect 13,350 candidates across 357 blocks.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/joint.py "$D/clall.txt" "$D/S06"
+```
+
+**Why fewer than 44 cannot work.** For a win, each of these five margins must be nonnegative. Take 99% of history MSE minus adjusted MSE, then plain history MSE minus adjusted MSE in groups 2 and 4 separately and at the two shifted clocks (−2, +2). Any nonnegative combination must also be nonnegative. Each row below is one such combination found using linear optimization and rounded. The proof uses the printed weights directly. We can ignore the other criteria for this lower bound, including rotation which links neighboring blocks.
+
+| Overall 1% | Group 2 | Group 4 | −2 s | +2 s |
+| ---: | ---: | ---: | ---: | ---: |
+| 52.37 | 31.52 | 8.72 | 190.73 | 0.11 |
+| 0 | 4 | 0 | 1 | 0 |
+| 0 | 1 | 8 | 10 | 0 |
+| 0 | 1 | 0 | 10 | 0 |
+
+For each combination take the best change per block. For the first combination, adding the top 42 changes to the starting value gives −0.91862. All 42 are positive, so smaller budgets fail too. Adding the 43rd gives +0.08137. Any block beating the 43rd change by more than this slack must be included. A block falling short by more than the slack cannot be included. That forces 36 blocks and leaves 12 options for the final seven. For each of the 792 sets, even allowing **different** deletions to maximize each combination, at least one upper limit is negative. The largest of those minima is −0.00747. A separate raw reconstruction recomputed every feature and fit by singular value decomposition. Rounding each of its starting margins and increments upwards to 11 decimal places and explicitly forcing each block in and out gave the same exclusion.
+
+**Why 44 can work.** Integer optimization supplies a candidate only. The replay removes its marks in memory on the original tag clocks, reconstructs all four samples and tests the actual margins, including cyclic rotation with the changed signs. Expect counts 714, 705, 712 and 602, no new cases, rotation margin +0.25058 m² and a smallest win of +0.00030 m². The final vector gives margins against continuation and history at 1%, reversal, each group's history, then history at −2 s, +2 s and under the stricter copy screen.
+
+**Refit check.** The two tested environments returned the same [frozen set](review-plan.md#does-that-particular-set-still-work-after-refitting). Other solver versions may select a different optimum. The script checks the candidate directly and only reports refitting for the recorded fingerprint. For that set expect a negative gain of −0.00117 m² at +2 s after refitting. Use the versions above to reproduce the example.
