@@ -127,6 +127,23 @@ Each start receives equal weight. These are repeated views of five dates. The tw
 
 [Yes in a conditional sensitivity check](../../experiments/gap-order-depth/sensitivity.md). We added a half-metre signal to the answers in 16 constructed configurations. In the initial construction five passed all primary tests and none also passed both clock shifts with the addition tied to the scored original blocks. Other constructions allowed up to three of 16 through under the original caller timing. These constructed errors measure a limitation of the decision rule. They cannot estimate how often a whale responds.
 
+## Could an extra mark change the conclusion?
+
+**The cue is fragile.** In 250 of 714 directions, removing one click from the middle bin could switch which half was faster while both trains still passed all screens. That is 213 of 357 paired blocks. [Post-result audit](https://github.com/H1D/whales2human/blob/3a96b056e6e0baa922d04a11d064b4adfd6b13ca/experiments/gap-order-depth/review-plan.md#could-one-extra-mark-change-the-verdict-against-history) · [Replay](../../experiments/gap-order-depth/README.md#single-mark-deletions)
+
+Across both tags there were 13,778 possible single deletions. Of these, 318 broke regularity and no others triggered the copy screen. The remaining 13,460 included 1,376 sign reversals and seven ties. In date order 43, 59, 20, 76 and 52 directions could reverse. None of this identifies a real annotation error.
+
+Keep the trained models fixed. Recompute both directions in the affected block, including B's history when the edited tag plays B. Measure the margin in m² as 99% of history error minus adjusted error. Zero or above passes the 1% comparison. The original margin was **−0.20150**.
+
+| Allowed edits | Uniform choice of one per eligible block | Worst, may skip | Best, may skip |
+| --- | ---: | ---: | ---: |
+| Any passing deletion | −0.23047 | −0.84403 | +0.35086 |
+| Only reversals | −0.23882 | −0.74636 | +0.27274 |
+
+The best choices in each row beat history in all four groups. With at most one deletion per block, even the best **15** fall short (−0.00244). **16** can pass (+0.00541) in either row. The blocks do not overlap and training stays fixed, so the largest gains from different blocks add directly.
+
+[Same budget, different choices](https://github.com/H1D/whales2human/blob/23c3feab298a75b4aba1d6921688f721c3b135c5/experiments/gap-order-depth/review-plan.md#does-the-choice-of-blocks-matter-as-much-as-the-number). Among about 2.37 × 10²⁷ sets of 16 blocks, only 2,509 could pass even with the best deletions. Drawing 16 distinct blocks uniformly and then one passing deletion uniformly in each gives an expected margin of −0.20280 m². This describes how carefully one would have to select the changes. It gives no probability for real mark errors. Choosing with the answers in hand tests a single comparison and cannot qualify the forecast.
+
 ## What remains open
 
 [Marques and the Dominica tag teams' click lists](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and [Jacobs et al.'s pressure records](../../SOURCES.md#s06-depth-and-posture) give two movement records during [estimated wear](../../SOURCES.md#s1821w-wear-estimates). Even after rejecting concentrated cross-tag delays, a listed click could be a copy, echo or third animal. Missing marks can change gap order. Neither a direct arrival at B nor the time of any response is established. Shared prey, dive phase or a turn already under way could account for apparent following. The failed forecast cannot show that whales ignore one another.

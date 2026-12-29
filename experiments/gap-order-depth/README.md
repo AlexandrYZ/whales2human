@@ -15,6 +15,7 @@ All follow-ups below came after the primary result. Each uses previously studied
 | Planned before applying the curve | Does the most promising fit work on other pressure pairs? | [231 more forecasts](camera.md) | [Three camera pairs](#three-camera-pairs) |
 | After the failed forecast | Could the test miss a known signal? | [Constructed cases](sensitivity.md) | [Conditional sensitivity](#conditional-sensitivity) |
 | After review | Does requiring regular clicks affect the comparison? | [Selection reversal](../../theories/failed/gap-order-depth.md#does-selection-change-the-apparent-direction) | [Selection](#selection) |
+| After selection checks | Can a single extra mark change the cue? | [Deletion bounds](../../theories/failed/gap-order-depth.md#could-an-extra-mark-change-the-conclusion) | [Single mark deletions](#single-mark-deletions) |
 
 ## Primary forecast
 
@@ -110,3 +111,13 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/coverage.py "$D/cl
 ```
 
 Expect 1,124 directed slots with both tags regular through 20 seconds, 764 through 30 seconds and 714 after screening. The recount uses separate pressure readers and mark bins, then checks the exact keys against the primary implementation. The last part reports the [selection check](../../theories/failed/gap-order-depth.md#does-selection-change-the-apparent-direction). With only the first two bins required and screened, expect 1,064 cases and a signed continuation error of −0.0640 m overall, −0.5056 m where B fails the next bin. At the original start each subset prints ten counts (first then second tag as B by date), five date means, overall mean, four group omissions, product of means, covariance, average of medians and limits after single block deletions. The last 40 lines of individual scores give the origin, three counts (original, early, B failed) and four signed means (original, early, B failed, B regular). Expect 28,091, 42,875 and 8,285 overlapping rows and only three original-positive to early-negative reversals.
+
+## Single mark deletions
+
+[Plan](review-plan.md#could-one-extra-mark-change-the-verdict-against-history) · [Results](../../theories/failed/gap-order-depth.md#could-an-extra-mark-change-the-conclusion). Same verified inputs as the primary run.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/marks.py "$D/clall.txt" "$D/S06"
+```
+
+Expect 13,460 allowed deletions and 250 directions with at least one reversal. For both edit rules the first nonnegative margin occurs at 16 changes. The script counts sets by taking the most helpful blocks first and pruning a branch if the largest remaining gains cannot close the deficit. Expect 2,509 sets for the unrestricted rule. A separate local check rebuilt both feature vectors from the edited lists, fit by singular value decomposition and maximized the margin by dynamic programming over edit counts. Counting from the least helpful choice first with gains rounded up and down to 12 decimals gave the same total both ways.
