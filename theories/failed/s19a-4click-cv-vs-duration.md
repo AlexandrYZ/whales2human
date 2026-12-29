@@ -24,9 +24,10 @@ In single-tag-per-calendar-date 4-click `S19A` codas (`nClicks == 4`, contiguous
 - Next decisive test: measure the same relationship on new multi-tag recordings with verified caller attribution and pre-call recipient baselines.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.776e-17`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.776e-17).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s19a-4click-cv-vs-duration/score.py --self-test
-python3 experiments/s19a-4click-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out /tmp/s19a-4click-cv-vs-duration.json
-python3 experiments/s19a-4click-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in /tmp/s19a-4click-cv-vs-duration.json
+python3 experiments/s19a-4click-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-4click-cv-vs-duration.json"
+python3 experiments/s19a-4click-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-4click-cv-vs-duration.json"
 ```
