@@ -161,7 +161,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4444 · Three gap searches](gap-triad.md) · Three searches with unknown, transition-dependent sensitivity can identify the sign under conditional independence. Two can agree forever with opposite tendencies. Can shared masking be detected? · [@weals-theater · #4444](https://github.com/DenisSergeevitch/whales2human/pull/4444)
 
-[T-4291 · Wait for a feeding buzz](buzz-wait.md) · @ormeilu · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291). Three encounters supplied matches, four required. Resolve the clock on 259a and verify faint trains on new pairs.
+[T-4291 · Wait for a feeding buzz](buzz-wait.md) · @ormeilu · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291). Three encounters supplied matches, four required. Resolve the clock on 259a and verify faint trains on new pairs. The [comparison audit](../failed/buzz-opportunity.md) found that 38 of the 82 controls could hold no start.
 
 [T-4097 · Which voices should we verify?](role-audit.md) · @astandrik · [#4097](https://github.com/DenisSergeevitch/whales2human/pull/4097). [T-3814](../failed/return-horizon.md) already flagged a clip with zero forecasts. [Which pairs of changes matter](role-audit.md#which-role-changes-count) depends on the timing assumptions.
 
