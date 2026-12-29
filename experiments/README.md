@@ -3132,6 +3132,8 @@ Expect `VERDICT: NULL_OR_NO_COUPLING`, `118` listed tags / `838` dives / `2,035,
 
 [Plan](past-noise/plan.md) · [Replay](past-noise/README.md) · [Result](../theories/current/past-noise.md). With NumPy, `python3 -I experiments/past-noise/score.py` gives 226, 436 and 65 losses. On the separate common panel `python3 -I experiments/past-noise/clock_score.py` gives 207, 408 and 37 versus 213, 216 and 212 after shifting the clock.
 
+[T-2986 · Reported span under attenuation](lander-faint-span/README.md) · [Plan](lander-faint-span/plan.md). Run `python -I experiments/lander-faint-span/check.py` on the pinned #4270 calibration. Expect 32 contractions versus 2 extensions in 57 passing pairs at 14 versus 20 dB.
+
 ## T-3313 · Can a third hydrophone check a predicted sequence of arrivals?
 
 [Plan](third-hydrophone-check/plan.md) · [Replay](third-hydrophone-check/README.md) · [Result](../theories/current/third-hydrophone-check.md)
