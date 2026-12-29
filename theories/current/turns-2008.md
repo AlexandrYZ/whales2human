@@ -1,6 +1,6 @@
 # The study of 2008 on overlapping codas: more overlaps than expected, but no excess of quick codas after the end of another
 
-29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A distinction that two of our reading pages left out. No new data.
+29 December 2026, @lemonleks, [#5068](https://github.com/DenisSergeevitch/whales2human/pull/5068). A distinction that two of our reading pages left out. No new data.
 
 **Schulz and others (2008) counted 22% of codas within 2 s of another whale's coda. That includes the 15 to 16% that overlapped it.** In both groups overlaps were more frequent than expected. Codas that began in the 2 s after the other had ended were less frequent than expected, in one of the two groups beyond chance. In the Group of Seven "the close production of codas by different whales appeared to be a result of coda overlapping and not adjacent or antiphonal calling" (page 5 of the PDF).
 
