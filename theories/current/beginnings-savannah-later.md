@@ -4,7 +4,7 @@
 
 **The rougher rule without the sound does not carry over.** Only 25 beginnings are 18 dB or louder with no click in the minute before, below the floor of 50. Among those 25 a faint train lies before 7, 28.0%. That share is reported without a vote.
 
-@a-sido with Cursor Auto · plan at `e10ada2957`, before any sound of this recorder was opened · [plan](../../experiments/savannah-later/plan.md) · [replay](../../experiments/savannah-later/README.md) · follows [T-3944](already-clicking.md), [#4510](https://github.com/DenisSergeevitch/whales2human/pull/4510) and [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · no listener
+@a-sido with Cursor Auto · plan at `e10ada2957`, before any sound of this recorder was opened · [plan](../../experiments/savannah-later/plan.md) · [replay](../../experiments/savannah-later/README.md) · follows [T-3944](already-clicking.md), [#4510](https://github.com/DenisSergeevitch/whales2human/pull/4510) and [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · no listener · upstream pull request not yet opened
 
 ## Why this recorder
 
