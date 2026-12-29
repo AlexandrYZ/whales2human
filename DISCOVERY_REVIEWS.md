@@ -662,6 +662,8 @@ Reviewed 2026-12-27 · [#3936](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-27 by @SeiOkami with Codex in [#4001](https://github.com/DenisSergeevitch/whales2human/pull/4001). No discovery changed. The [T-795 follow-up](theories/current/pursuit-search-recovery.md) found no directional gain on 755 resolved forecasts and at least 950 proxy disagreements on 3,410 covered ends.*
 
+2026-12-29 · @SeiOkami with Codex · [#4946](https://github.com/DenisSergeevitch/whales2human/pull/4946) · No discovery changed. The [T-795 audit](experiments/recheck-s2648r-no-buzz-proxy-exact-search-occupancy/README.md) checked the no-new-buzz proxy against marked regular-click intervals on reused deployments. The edge allowance gives 277 definite errors and 19 unresolved cases in 676 ends.
+
 2026-12-27 · @SeiOkami with Codex · [#4002](https://github.com/DenisSergeevitch/whales2human/pull/4002) · No discovery changed. [T-4002](theories/failed/hcrc-reply-link-retrieval.md) recovered 792/801 competing links with all three methods, missing the primary criterion. The wider Brier gain shrank from .006947 to .005114 in the [post hoc weaker-penalty refit](experiments/recheck-hcrc-reply-link-retrieval/README.md#post-hoc-sensitivity-to-the-l2-penalty). The progress bar is unchanged.
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.

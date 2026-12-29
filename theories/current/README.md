@@ -1551,6 +1551,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-790 · Rounding neighboring gaps](tempoalias.md) | Use independently timed raw clicks and compare openings closely matched on total duration with a separate timing-error model. |
 | [T-791 · Editing swapped intervals](arrows.md) | Blindly audit an independently annotated sample for actual transpositions before estimating any benefit from edits. |
 | [T-795 · Regular clicks around one buzz](split-budget.md) · [Pursuit gaps and return to search](pursuit-search-recovery.md) | The order forecast tied baseline; obtain continuous search timing and prey or dive context. Check the forced minimum on both sides against independently annotated regular intervals on another tag. |
+| [T-795 · Does no new buzz identify a return to search?](../../experiments/recheck-s2648r-no-buzz-proxy-exact-search-occupancy/README.md) | At least 277 of 676 covered ends disagree with the proxy under the edge allowance. Obtain independently marked RC intervals and documented coverage of zeros. |
 | [T-797 · Same-site opening tempo](footprint.md) | Separate same-site recordings by actual session, recorder and independently identified caller. |
 | [T-805 · Holding out recording files](file-split.md) | Test whole sessions with animal IDs and type labels fitted on other dates. |
 | [T-828 · Ten reference codas](type-budget.md) | Compare pooling and splitting on new dates at equal recording effort. |
