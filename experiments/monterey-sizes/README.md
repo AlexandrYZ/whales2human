@@ -28,7 +28,9 @@ We took the even trains of clicks of every day from August 2015 to December 2022
 
 In winter the time is 10% shorter (95% limits 2 to 17%, visits drawn anew). It is shorter in all five years that are nearly complete, May 2017 to April 2022, on both hydrophones (16 and 9%), and in the study's own table of clicks, 0.76 against 0.83 s as means of the months. The study finds no change with the season. It compares twelve months at once, with one number for each of 89 months, and this can miss much.
 
-**Most of the difference comes from a few very slow visits.** Without the 23 that are slower than 1.2 s it is 2.5%. They really are slow. In the sound of 44 such trains, from five days of 2015 to 2017, nothing stands halfway between two clicks, so no second click was missed ([`between.py`](between.py)).
+**Most of the difference comes from a few very slow visits.** Without the 23 that are slower than 1.2 s it is 2.5%. Are they slow, or did the finder miss clicks? We went back to the sound of 463 trains of 1.1 s and slower, from 125 days until 9 December 2018 ([`between.py`](between.py)). In three of them, all in winter, two of three clicks were missed. In the other 460 most gaps are empty. The sound of 18 of the 23 slow visits is reserved for tests with a plan, and we have not opened it.
+
+**These are mostly whales that click alone.** The finder keeps a train only if there are few other clicks around it. Groups of females that hunt together are hardly seen this way. At Blake Escarpment in the Atlantic, where such groups are heard, it found [one train in 60 recordings](https://github.com/lemonleks/whales2human/blob/research/monterey-lengths/experiments/monterey-lengths/plan.md) with known whales.
 
 **What it means we do not know.** Other whales may come in winter, or the same ones may hunt in another way. And one cannot take summer from winter to find who comes in addition: the visits last longer in winter, and on a day more than one whale can be heard.
 
@@ -97,7 +99,7 @@ With places and years put together, both are heard in all twelve months of the c
 
 ## What would decide it
 
-- **The size of each whale,** from the short time between the pulses inside its clicks. The sound off Monterey is [open](https://registry.opendata.aws/pacific-sound/), also at 256,000 samples a second. It needs a trial first, because the clicks of far whales may be too faint for it
+- **The size of each whale,** from the short time between the pulses inside its clicks. The sound off Monterey is [open](https://registry.opendata.aws/pacific-sound/), also at 256,000 samples a second. On the open days it works for large whales that click alone, and [a plan for a count is public](https://github.com/lemonleks/whales2human/blob/research/monterey-lengths/experiments/monterey-lengths/plan.md). Small whales in groups it does not see yet
 - **The same whales in both places:** photographs, tags, genes
 - **Hardly the days with the pace of females.** Such days can be told: nine in ten of 20 trains in a row are fast on 81% of the stretches from tags on females and on 2% of those from large males. We had [planned to count days by pace](plan.md) and stopped before the count. In made-up histories with more visits of females in winter, eleven years of such days would leave the question open in 61 to 76% of the cases
 
