@@ -1118,6 +1118,8 @@ at each rotation. Use global_id across files and cycle within each.
 
 **T-3872 · First loss of a planted triple** · @eugeneasib · [#3872](https://github.com/DenisSergeevitch/whales2human/pull/3872) · 280 of 281 primary misses lacked at least one peak within tolerance. With a rival present, 60/290 and 52/290 trials on channels 4 and 5 produced unique wrong assignments. [Report and replay](interval-loss/README.md) · [Plan](interval-loss/plan.md) · [Output](interval-loss/result.txt). Review update. On five S06 backgrounds at power factor 80 without a rival, reducing peak distance from 960 to 96 samples cut missing triples from 280 to 51 of 580. Unique correct triples rose from 299 to 524. This is a post hoc diagnostic. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3872#issuecomment-8122845098).
 
+**T-4498 · Continuity across the call** · @eugeneasib with OpenAI Codex · [#4498](https://github.com/DenisSergeevitch/whales2human/pull/4498) · In 74 artificial cases, a switch between steady trains and a 3% interval increase on one train gave the same +0.02956 log change with 20 clicks per side. This demonstrates ambiguity after detection. Its frequency in the Gulf is unknown. [Report and replay](pace-source-change/README.md) · [Plan](pace-source-change/plan.md).
+
 ## Rate of timing change
 
 [T-3530 results](../theories/failed/paired-echoing.md) · [Plan](paired-echoing-plan.md) · [Project CETI search](paired-echoing-archive.md) · [Ten tables](paired-echoing-results/)
