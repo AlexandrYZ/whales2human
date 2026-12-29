@@ -105,3 +105,8 @@ Every pull request of @kviz781 on these tables, open or merged, as of 29 Decembe
 - Seed 20261229. The mean of 400 deals is off by about .001 to .005.
 - Dates of one place and year taken as one unit: how many "there" keep p < .01?
 - What would make the table useless: more than 5% false finds in the family, or main numbers that we cannot reproduce.
+
+## Notes added later
+
+- **29 December, before the first score of a cell.** #4465 and #4466 take the plain share g/sum over any number of clicks, not multiplied by m. Two pairs more for "any number of clicks": duration with *part of first gap* (g1/sum) and *part of last gap* (g_m/sum). S03 "all" means 3 clicks or more. A two-valued measure (vowel, label, type) needs 3 codas of each value on a date.
+- **Reproduction came first**, with the row rules of each study: 203 of 203 main numbers of 173 pull requests within .005.
