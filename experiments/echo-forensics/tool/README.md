@@ -7,6 +7,7 @@ What one underwater microphone can say about a whale from echoes. Rust. Only two
     echo-forensics call SOUND.flac upto=1500 steady=1 < calls.txt     the search inside `check` alone, with every setting open
     echo-forensics track depth=880 water=water.txt < track.txt        where the whale can have been
     echo-forensics ear SOUND.wav depth=1650                           minutes of clicking at a deep seabed microphone: every whale with distance and depth from two echoes
+    echo-forensics place MICS seabed=S.txt speed=1472                 THREE microphones over a known seabed: where was each clicking whale? Sorts the clicks itself, always runs the control
     echo-forensics head SOUND < groups.txt                            6 or more hunting clicks per row: a second pulse at one delay
     echo-forensics ship SOUND depth=891 seabed=S.txt water=W.txt < bearings.txt   NOT PROVEN: distance of one loud ship, bearing known
     echo-forensics tag water=water.txt < delays.txt                   depth of a recorder on the CALLING whale; if another whale calls, a least depth for both
@@ -29,7 +30,8 @@ See [the result](../../../theories/current/echo-forensics.md). `python3 -I ../re
 | --- | --- |
 | `check` | finds 18 of the 19 calls of T-3791 again, with two new ones |
 | `mark` | same rule as T-4250: 71 of 87 marked clicks of known origin are echoes, 118 more unknown |
-| `ear` | port of T-3251: 127 of its 128 minutes the same. Not on landers (T-4254). Up or down is not proven |
+| `ear` | port of T-3251: 127 of its 128 minutes the same. Not on landers (T-4254): the late copies there do not shift as a seabed copy must. Up or down is not proven |
+| `place` | with the click times of T-4611 it gives the same answer as the scored Python in 95 of 96 places, .93 and .98 within 200 m. When it also sorts the clicks: .84 and .98, against .54 and .87 without echoes. One fjord system |
 | `head` | our own test: .375 of sperm whale groups, .049 of dolphin groups on 8 days. Not in this repository, so take it as our word |
 | `ship` | **no verdict**: 2 of 4 fresh ships heard, none passed |
 
@@ -41,5 +43,7 @@ See [the result](../../../theories/current/echo-forensics.md). `python3 -I ../re
 - Give a bounce only when it is known to be the seabed. A wrong one narrows the answer falsely.
 - `check` and `mark` keep only the seconds around each call in memory, so day-long files are fine. The other commands read the whole file.
 - `ear` needs the height of the microphone over the seabed to about 1 m. A slope of the seabed acts like a wrong height.
+- `place` needs exactly three microphones on one clock, 48,000 samples a second or more, and holds the sound of all three in memory. The answer has no depth, and rows can be the same whale.
+- A delay that grows means going down or coming nearer. `track` and `follow` cannot tell which without another fact.
 - `ship`: use no distance when it says heard = NO. Not tried on whales: one microphone gives no direction.
 - `count` and `size`: "at least two whales" is safe; "one" proves nothing; `size` favours 7 to 11 ms even in noise: add the word `flat`.

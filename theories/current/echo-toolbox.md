@@ -57,6 +57,35 @@ The noise of a ship and its echoes off the seabed draw stripes in the sound, and
 
 Three ships had to be heard. Two were, and neither passed: the good one did as well with a flat seabed. Our rehearsal had taken every ship to be as clear as the first, and that was wrong. YM Uniform is at the edge: heard in the Python that was scored, just not heard in the Rust. The command stays in with this result in its text, so that nobody has to try the same again without knowing. It was not tried on whales.
 
+## Version 0.5, 29 December: three microphones, and what reviewers corrected
+
+**New command `place`: where was each clicking whale, heard by three microphones over a known seabed?** It is the way of [T-4611](https://github.com/DenisSergeevitch/whales2human/pull/4611), where a fixed test passed on two dates in Norway. The program finds the clicks, sorts them into whales and gives each place three times: arrival times alone, with echoes, and with the sound just before the clicks as the control.
+
+| Within 200 m of the four-buoy place, tracks equal | 11 January 2024 | 29 December 2023 |
+| --- | ---: | ---: |
+| Same clicks as T-4611: alone, control, **echoes** | .65, .72, **.93** | .80, .75, **.98** |
+| The Python there on the same 5 m grid | .65, .72, .97 | .81, .75, .98 |
+| From sound alone, own sorting: alone, control, **echoes** | .54, .70, **.84** | .87, .82, **.98** |
+| Checkable places, tracks (own sorting) | 39, 10 | 39, 10 |
+
+`check_place.py` counts the first two rows again. **This is a port on sound already used, no new evidence.** On 11 January only the seconds around the checked clicks were on our disk (91% of each half minute).
+
+Two traps we fell into, and the program now handles:
+
+- **A seabed map that is too small.** Our first comparison gave .71, because whales outside the map were quietly placed inside it. Now it warns.
+- **Dropouts.** Missing seconds lowered the noise level, and noise became clicks. Exact zeros no longer count.
+
+**Corrected in the program and its guide after reviews:**
+
+| Who | What was wrong or missing | Now |
+| --- | --- | --- |
+| @DenisSergeevitch (T-4611) | The 90% area counted neighbouring squares as hits | A finer grid, exact squares |
+| @DenisSergeevitch (T-4254) | "The late copy at landers is not the seabed" said more than the test | "As a group the late copies did not follow the seabed; why is open" |
+| @abarsegov (T-4250) | Chance can explain more marks than we allowed for | `mark` prints that it is for looking, with the counts of known and unknown origin |
+| @Tenischev ([#4010](https://github.com/DenisSergeevitch/whales2human/pull/4010)) | A growing delay means deeper **or** nearer | `follow` and the guide say so |
+
+`place` needs three microphones on one clock, their places, 48,000 samples a second and a good seabed map. It gives no depth and no name of a whale. Two microphones are not enough (T-4611). Nobody has tried it outside one fjord system.
+
 ## What this does not show
 
 - That the rules are right. A program that repeats a rule proves the rule no more than before. `check` rests on T-3791 and `mark` on one recorded day of T-4250.
