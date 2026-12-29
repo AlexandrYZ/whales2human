@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-- [T-4146 · Exchange vs. solo coda duration in S19A](s19a-solo-vs-exchange-coda-duration.md) · @kviz781 · [#4146](https://github.com/DenisSergeevitch/whales2human/pull/4146) (`P1 = -0.0855`, `p = 0.3872`, `NOT_SUPPORTED`, reused `S19A`).
+- [T-4146 · Paired vs. unpaired-annotation coda duration in S19A](s19a-solo-vs-exchange-coda-duration.md) · @kviz781 · [#4146](https://github.com/DenisSergeevitch/whales2human/pull/4146) (`P1 = -0.0855`, `p = 0.3872`, `NOT_SUPPORTED`, reused `S19A`).
