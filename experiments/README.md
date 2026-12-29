@@ -68425,3 +68425,14 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4767 · Elapsed time between consecutive qualifying deep segments vs. next-segment median ICI (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-elapsed-gap-vs-next-ici-med.md) · [Frozen plan](s429c-seg-elapsed-gap-vs-next-ici-med/plan.md) · [Score](s429c-seg-elapsed-gap-vs-next-ici-med/score.py) · [Independent check](s429c-seg-elapsed-gap-vs-next-ici-med/check.py) · [PR #4767](https://github.com/DenisSergeevitch/whales2human/pull/4767)
+
+```bash
+python3 experiments/s429c-seg-elapsed-gap-vs-next-ici-med/score.py --self-test
+python3 experiments/s429c-seg-elapsed-gap-vs-next-ici-med/score.py --data-dir "$DATA_DIR" --json-out /tmp/s429c-seg-elapsed-gap-vs-next-ici-med.json
+python3 experiments/s429c-seg-elapsed-gap-vs-next-ici-med/check.py --data-dir "$DATA_DIR" --json-in /tmp/s429c-seg-elapsed-gap-vs-next-ici-med.json
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0581` (`p=0.2434`, `86` tags, `1024` segments), `CHECK_PASS max_diff=2.776e-17`.
