@@ -68284,6 +68284,10 @@ Expected: the files as committed. `count.txt`, `power.txt` and `score-before-fix
 
 [T-4015 plan](rise-order/plan.md) · [Replay](rise-order/README.md) · [Report](../theories/failed/rise-order.md). 2729 failed the four-second net rise rule after one score omission.
 
+## Does another whale call soon after a diving call?
+
+[T-4416](../theories/failed/diving-answer.md) · [plan](diving-answer/plan.md). `python3 -I experiments/diving-answer/answer.py TABLE experiments/galapagos-ocean/extensions/dominica/retag_context.csv` with the table of S19A. Expect −.023 and +.173 on 12 whales. [review.py](diving-answer/review.py) holds the corrections: `score` compares both readings of a stretch, dates, overlap and duplicates, `power` gives the share of made-up answers that are found.
+
 ## Order within a pair of gaps
 
 [T-4024 plan](gap-halves/plan.md) · [Replay](gap-halves/README.md) · [Report](../theories/failed/gap-halves.md). Separate order and position in #4015.
