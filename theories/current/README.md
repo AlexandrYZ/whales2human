@@ -59,6 +59,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4159 · Permutation-referenced lag-1 coda click-count persistence across four ocean catalogues](cross-ocean-seq-nclicks-lag1-perm.md) · @kviz781 · [#4159](https://github.com/DenisSergeevitch/whales2human/pull/4159). Exploratory cross-ocean lag-1 persistence (`S02` `0.2841`, `S782M` `0.3466`, `S01` `0.6992`, `S03` `0.3066`, all `p < 0.01`). Next: Test lag-1 click-count persistence strictly across distinct callers on independent paired deployments.
 
+[T-4578 · After a track first appears, does a resident close the distance?](resident-close-newcomer.md) · @a-sido · [#4578](https://github.com/DenisSergeevitch/whales2human/pull/4578). Inconclusive: equal-day excess +5.9 m, shift p 0.405. The day-mean spread is not an interval for that mean. A post-hoc redraw puts the mean interval near −22 to +38 m. The clean-beginning turning test remains unrun.
+
 [T-4078 · Short-timescale lag-1 autocorrelation of click IPI in chronological focal-labeled (`Focal == 1`; caller identity open) S19A sequences](s19a-coda-ipi-lag1-autocorr.md) · @kviz781 · [#4078](https://github.com/DenisSergeevitch/whales2human/pull/4078). `SUPPORTED` (`P1 = +0.5567`, `p_day = 0.00050`, reused `S19A` `2–9 ms` valid IPI). Next: Test lag-1 click IPI persistence on calibrated on-axis array recordings while controlling for whale orientation and dive depth.
 
 [T-4252 · Long-window (`<= 300 s`) `< 3.74 ms` dual-path IPI on deep Pacific HARPs](long-window-maternal-ipi.md) · @rskvazh · [#4252](https://github.com/DenisSergeevitch/whales2human/pull/4252) (follow-up to `T04` / [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172) and [T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412)). Blind screen of 4,471 unused `SPIPAN200` files (127 full files, 66 untruncated tracks, 0 errors, `0/60` quiet noise) remained `UNDERPOWERED` (`n_direct_cohort = 3`, `n_e_clear = 2`, `1/2` 4-half matched, `1/2` disagreed counterexample, `0` seabed shifts; `0/3` 4-half matches excluded PR [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) moving-bottom bounce at `h = 10 m`). Test `< 3.74 ms` IPI on multi-hydrophone/tagged recordings or steep-angle / tall-mooring (`h >= 20 m`) encounters.
@@ -89,6 +91,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4087 · Permutation-referenced lag-1 autocorrelation of deepest listed click depth per segment in S429C](s429c-segment-max-depth-lag1-perm.md) · @kviz781 · [#4087](https://github.com/DenisSergeevitch/whales2human/pull/4087). `SUPPORTED` (`P1 = +0.3650`, `p = 0.0005`, `38/48` pos tags, `G1`–`G4` all `p < 0.01` incl. rapid-click removal and day clustering, reused `S429C`). Next: Test lag-1 maximum dive depth persistence on multi-day pressure-sensor tags while controlling for local seafloor bathymetry.
 
+[T-4574 · Can a quiet control manufacture an apparent reply?](reply-background.md) · @eugeneasib · [#4574](https://github.com/DenisSergeevitch/whales2human/pull/4574) · Synthetic test. Measure background classification errors before interpreting a paired excess.
+
 [T-4064 · Within-buzz pitch shift (pitch_mean - pitch_first) in S299R](s299r-buzz-pitch-change-within-train.md) · @kviz781 · [#4064](https://github.com/DenisSergeevitch/whales2human/pull/4064). `SUPPORTED` (`P1 = +0.1491`, `p_day = 0.00049`, `12/12` pos days, `G1`–`G4` all `p < 0.01`, reused `S299R` before first sonar). Next: Compare high-rate (`>= 5 Hz`) pitch trajectories from buzz onset to buzz end across pelagic and benthic foraging dives on multi-region DTAGs.
 
 [T-4057 · After a companion's coda, does the listener close the depth gap?](companion-coda-depth.md) On four spent Dominica pairs, 12 companion Focal codas had both whales at least 5 m deep and at least 10 m apart. None had 8 matched quiet controls. The floor asked for 20 scored cues. New paired dates with frequent like moments are needed.
@@ -108,6 +112,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3903 · Could one know the pitch from the sensor prefix?](prior-orientation.md) No. Using 52 windows on three dates, six 20° suffix rotations give at least one harmonic reversal in 26. A second implementation matches. Post hoc, at 15° axis uncertainty 558 of 1,304 outcomes admit both signs. Measure mounting orientation before the call and after slips.
 
 [T-4095 · Pulse spacing within a minute](ipi-order.md). Recorded spacing is more similar than under a within-minute exchange. Adjacency cannot be separated from elapsed time.
+
+[T-4584 · Which stage loses a synthetic exchange?](ocean-replay.md) · @eugeneasib · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584) · A known outage can be bridged, but the samples need not identify a listener.
 
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.
 
@@ -157,7 +163,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4444 · Three gap searches](gap-triad.md) · Three searches with unknown, transition-dependent sensitivity can identify the sign under conditional independence. Two can agree forever with opposite tendencies. Can shared masking be detected? · [@weals-theater · #4444](https://github.com/DenisSergeevitch/whales2human/pull/4444)
 
-[T-4291 · Wait for a feeding buzz](buzz-wait.md) · @ormeilu · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291). Three encounters supplied matches, four required. Resolve the clock on 259a and verify faint trains on new pairs.
+[T-4291 · Wait for a feeding buzz](buzz-wait.md) · @ormeilu · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291). Three encounters supplied matches, four required. Resolve the clock on 259a and verify faint trains on new pairs. The [comparison audit](../failed/buzz-opportunity.md) found that 38 of the 82 controls could hold no start.
 
 [T-4097 · Which voices should we verify?](role-audit.md) · @astandrik · [#4097](https://github.com/DenisSergeevitch/whales2human/pull/4097). [T-3814](../failed/return-horizon.md) already flagged a clip with zero forecasts. [Which pairs of changes matter](role-audit.md#which-role-changes-count) depends on the timing assumptions.
 
@@ -524,6 +530,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4306 · Repeated review of possible omissions](review-bounds.md) A nonmonotone score narrows a population guarantee. How large can shared errors and hidden counts get in a verified gap?
 
+[T-4600 · Rechecking triple flags on clips marked empty](empty-clip-audit.md) Can a blind check find enough missed starts to explain the agreement?
+
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
 [T-3359 · Shared hunting clicks and strokes](caller-controls.md) has nine close comparisons, even with flexible timing. New pairs need verified arrivals and stroke times during comparable searches.
@@ -626,6 +634,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 [T-4274 · How local is a repeated click count?](count-bursts.md) Pairing successive calls preserves most of the same-role rank advantage. Pairing also protects many exact repeats by construction. [Counting returns](../../experiments/count-bursts/returns.md) can miss unbounded memory.
 
 [T-4242 · Can all recorders agree on the order and still rule out a reply?](buoy-order.md) Check the time needed to reach the second source. An incorrect match between recorders can also create a false exclusion.
+
+[T-4581 · Which timing exclusions have support on the other microphones?](layered-clock.md) · @astandrik · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581). Seven of 44 layered exclusions passed the eight-mark check. Test the proposed links against independent arrivals near a receiver.
 
 [T-4228 · A pooled next-click test can miss a single responder](one-responder.md) · @weals-theater · [#4228](https://github.com/DenisSergeevitch/whales2human/pull/4228). On seven dates it recovered 39.8% with one train changed, versus 90% with separately changed scores on both sides. Test a known direction.
 
@@ -1054,7 +1064,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-1931 · Two companions on one page](two-companions.md) | Tagged companions change course and speed in the same hour. Of 14 tests of who goes first or whether a sound does, one passed and stands, in one pair (p = .002, 0.8% of the error), possibly by mending GPS errors. Next: two tags with sound, depth, position and checked clocks, or a playback. |
 | [T-1931 · Rest together](rest-together.md) | Three companions off Mexico began 24 of 84 long rests within 2 min of the partner's (chance 10.3, p = .002), but 20 of them in one series. With the start of each series kept p = .06. A second series with two tags on it would settle it. |
 | [T-1931 · First down](first-down.md): a whale that dived while a companion was hunting went 14% of the way to its depth (p = .012), but a common drift of depth passes this test too. Against later dives only p = .09. | Repeat on other whales, then on pairs with sound. |
-| [T-1931 · Course within minutes](course-minutes.md) | Companions off Dominica share one course as it changes, loosely (+0.09, p = .005; +0.19 on whole compasses, p = .0001). Turns within the same ten minutes are not established. Sound, slope or prey: not told apart. Test on new dates with whole compasses. |
+| [T-1931 · Course within minutes](course-minutes.md) | Companions off Dominica share one course as it changes, loosely (+0.09, p = .005; +0.19 on whole compasses, p = .0001; [with the posture put right](../../experiments/posture-audit/second-round.md) +0.08, p = .017 and +0.18, p = .0001). Turns within the same ten minutes are not established. Sound, slope or prey: not told apart. Test on new dates with whole compasses. |
 | [T-1931 · One hour ahead](one-ahead.md) | In one pair the companion's last hour removed 0.8% of the error of a forecast of the next hour (p = .002). With the best fixes the link is weaker, so it may mend GPS errors. A common course would do that too, and another sea says no. Score the frozen forecast on other lasting pairs. |
 | [T-1931 · Shared turn, second sea](shared-turn-again.md) | One pair in the Gulf of Mexico changed course and speed in the same hour, on 18 days within 25 (+0.71, first sea +0.70). Three pairs were needed, so no verdict. Score two more pairs that stay together. |
 | [T-1747 · Coda vowel and call length](vowel-length.md) | Inconclusive. The published 0.13 s gap between `a` and `i` codas is about 0.02 s between neighbours and 0.05 to 0.11 s inside a bout, and depth may explain part of it. Seek long runs around a change of vowel at a steady depth. |
@@ -1259,7 +1269,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T02 · Split openings](split-switch.md) | Test both cue types on independent paired tags. The two split trials came from one recording and the movement check was inconclusive. |
 | [T02 · Fixed directions](rotation.md) | A moving receiver can fit most short histories. Try a measured rotation instead. |
 | [T-539 · Companions call regularly](companion-regular.md) | Synchronized tag pairs where whale B is level while whale A descends, to tell a response to A from B's own descent. The current pairs have none. |
-| [T01 · Heading dwell during an ongoing turn](heading-dwell.md) · @SeiOkami [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274) | One dwell in ten eligible sweeps, with one earlier and zero later supported dates against three required in each. Seek synchronized pairs with both opening speeds and completed turns during verified wear. |
+| [T01 · Heading dwell during an ongoing turn](heading-dwell.md) · @SeiOkami [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274) | One dwell in ten eligible sweeps ([eleven](../../experiments/posture-audit/second-round.md) with the posture put right), with one earlier and zero later supported dates against three required in each. Seek synchronized pairs with both opening speeds and completed turns during verified wear. |
 | [T-210 · Recipient sex](recipient-sex.md) | Age-matched companions of both sexes where sex and a rising trajectory give different forecasts. |
 | [T-27 · Life stage from a whale's own codas](role-from-voice.md) | Young whales from units other than F, J and U, or later years, each compared with adults of its own unit and year. The pooled test on 14 whales was inconclusive. |
 | [T-287 · Young whales and tilt](young-tilt.md) | New synchronized pairs with both quick and slow openings from the same adults around calves, juveniles and adults. |
@@ -1330,7 +1340,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
 | [T-1010 · Vertical retreat after a feeding buzz](buzz-vertical-retreat.md) | **Insufficient support. Estimated saving −0.30%.** Only one of four deployments qualified and 53/54 marked minutes followed recent buzzing. Verify arrival and both cue categories on new pairs. The [Dominica checklist](buzz-vertical-retreat.md#five-paired-dates-off-dominica) identifies 686 tag minutes to review. In [13 of 33 Dominica retreats](buzz-vertical-retreat.md#did-the-whales-actually-separate-in-depth) the simultaneous depth gap did not increase. |
 | [T-1013 · Companion age and spectrum coverage](age-spectrum.md) | Same adult following independently localized callers from multiple age classes on several dates. |
-| [T01 · Partner call and strokes](partner-fluke.md) | [One of three crossings](../failed/fork-onsets.md) passed a three-peak check. Two-tag days on which the caller is still and the listener is gliding, with callers checked by voice. |
+| [T01 · Partner call and strokes](partner-fluke.md) | [One of three crossings](../failed/fork-onsets.md) passed a three-peak check, [none of two](../../experiments/posture-audit/second-round.md) with the posture put right. Two-tag days on which the caller is still and the listener is gliding, with callers checked by voice. |
 | [T-124 · Reply gap](reply-gap.md) | The direction split of reply timing, frozen, on tags outside S19A, with caller–listener distance. [Allowing intervening marks](../failed/reply-adjacency.md) recovers 10.2% of the deficit on reused S19A dates. |
 | [T-165 · Same caller, different companion](companion-addressee.md) | An expanded identity-verified archive with recording-level companion rosters clearing ≥20 informative whole-date permutations and ≥50% power, or synchronized two-recipient (`P` vs `Q`) encounters clearing the arrival-gap separation floor. [Log candidates before the Stage B checks](companion-addressee.md#stage-b-what-to-record-before-the-physical-checks). |
 | [T-187 · Energy within a click](third-pulse.md) | Independent seven-click codas recorded from multiple directions with caller orientation. |
@@ -1484,6 +1494,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-1056 · Remote shortage](remote-shortage.md) | Supported under the frozen rule but fragile (post hoc) on the CETI 2022–23 remote recordings: HR 0.44 (0.23–0.83), but 0.60–0.61 with possibly missed quick codas added. Whether it matches the tags is open: labelled wearers show no shortage on comparable cues (0.946), the same listener rule on the tags gives 0.57 to 0.73. Next: independent caller labels for remote recordings, annotate quick codas and document the remaining dates. |
 | [T-1056 · Matched recovery](remote-matched.md) | Outside ongoing calls, the pooled recovery ratio can range from 0.639 to 1.364. To tell whether calibration transfers, count hits on each side of intact pairs by block. |
 | [W04 · New Dominica recordings](fourth-remote.md) | Inconclusive on 2022–2023 sheets: 6/7 vs 0.00 on 2 recordings from one or two days (inferred). Check on the S62R audio, with #63, whether the sharp sevens are merged calls and the mild rows were cut short. |
+| [W04 · T-28 peer-ceiling audit](../../discoveries/fourth-click-peer-ceiling.md) | Exploratory rebuild of the spent S28V table: 7/19 vs 0.33 reproduced; every eligible mild peer gives 7/19 vs 0.84 and still meets T-28's hold gates. Survey rows remain underpowered. Next: audio of the seven hits, or a labelled sample with at least ten matched sharp cases. |
 | [W04 · History order beyond fourth-click sharpness](w04-two-prior-sequence.md) | Unresolved on 309 calls from six reused dates. With the sharp flag held fixed, ordered history gained .000271 Brier over latest-only and .001723 over an unordered pair, with both date intervals crossing zero. Seek new continuous recordings with independently resolved sources and boundaries. |
 | [W04 · Seven-click rows on the S62R audio](remote-sevens.md) | Unresolved under its plan: of the 9 sharp sevens, a pulse-interval and level test calls 1 two-source and 1 single-source, and leaves 7 unresolved (of the 6 scored in #1058's 6/7: 1 two-source, 0 single-source, 5 unresolved). #1058's own rule (fewer than 5 single-source) would read merged calls. The rescored W04 is 5/7 or 0/7. Post hoc, 5/9 hold a second consistent pulse interval against 43/144 other sevens (Fisher p 0.14, rows not independent). Next: a split rule that does not assume the junction, or audio with bearings. |
 | [T03 · S62R seven-click ceiling](seven-ceiling.md) | Inconclusive under its plan, with little power. The S62R sheets hold 162 sevens (155 without the repeats of two second annotation passes) and no eights. On the audio a same-IPI click followed 28/92 sevens and 31/83 sixes (D −0.069, 95% −0.20 to +0.31; recall of hidden last clicks 0.86 and 0.73). Matches before the first click were at least as common (37/92, 38/83) and, like those after the end, often keep the row's rhythm (cut starts or same-rhythm copies; replaced: "or duplicate rows", which cannot produce a match), so after minus before cannot separate a cut train from a copy. 41% of sevens could not be tested. Next: compare the two annotation passes of CETI23-037 and of CETI23-224, then a blind coda detector for unannotated trains of eight or more clicks. |
@@ -1826,6 +1837,9 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
 
 [Sixth-click context](sixth-context.md) · @Grigory1606 · T02 · [#4236](https://github.com/DenisSergeevitch/whales2human/pull/4236) · Five groups can change the match count.
+
+[Row repair sensitivity](../../experiments/count-repair/README.md) · [#4604](https://github.com/DenisSergeevitch/whales2human/pull/4604) · Four groups after repair.
+
 [T-4409 · Forecasts with tied Pacific stamps](pacific-repeats.md) More same-type neighbors than session chance can coexist with a failed recency forecast. Exact bounds cover all nondecreasing weights on four completed stamps.
 
 
