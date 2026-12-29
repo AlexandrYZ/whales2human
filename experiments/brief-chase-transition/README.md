@@ -111,3 +111,15 @@ conditions and incomplete detection remain plausible. The next test needs
 synchronized raw audio with direct arrivals on B, verified wearer assignments
 and observable prey or movement context. The present comparison leaves cue
 specificity unresolved.
+
+## After review on timing and type of end
+
+[@abarsegov reproduced the three-class losses and suggested separating the two components](https://github.com/DenisSergeevitch/whales2human/pull/4646#issuecomment-8177363060). Let `h` be the sum of the two end probabilities and `z` the buzz-transition probability minus the other-end probability. With observed `h` equal to 1 for either end and 0 for continued search, and observed `z` equal to +1, −1 or 0, the three-class Brier loss equals 1.5 times the squared error of `h` plus 0.5 times the squared error of `z`. Replaying the same 398 predictions gave equal-group gains (shared history minus current cue) of **−0.000963737** for whether the train ends within 15 s and **+0.000966419** for the signed contrast, totaling **+0.000002682**. The near-zero total combines two changes of similar size in opposite directions. The signed contrast uses all opportunities, including those where search continued. This exploratory decomposition leaves the frozen verdict in place. See the reviewer's [separate conditional-risk forecast and annotation-omission analysis](https://github.com/abarsegov/whales2human/blob/a5a18678105dd05260a378656185002439920f3c/experiments/chase-contrast/README.md) for related work.
+
+From the repository root, pass the scorer's case output to the [decomposition replay](followup.py):
+
+```sh
+python -I experiments/brief-chase-transition/score.py --cases | python -I experiments/brief-chase-transition/followup.py
+```
+
+Expect `equal-group gain -0.000963737088 +0.000966419028 +0.000002681939` and `CHECK PASS 398 forecasts in 6 groups`.
