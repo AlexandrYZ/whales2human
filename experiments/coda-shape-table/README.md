@@ -1,4 +1,4 @@
-# T-NNNN · Which measures of a coda go together?
+# T-5052 · Which measures of a coda go together?
 
 **Many gaps go together. None of the 215 comparisons of shape with duration passes our rule.**
 
@@ -30,7 +30,7 @@
 
 **This table rests on 173 studies of @kviz781,** each in [the census](census.csv) beside our cell. With the selection rules of each study our code gives all 203 main numbers within .005.
 
-@egbred with Claude Code (Claude Opus 5.6) · #NNNN · 29 December 2026 · exploratory, on used recordings · [plan](plan.md) fixed after a first run of 82 cells and before the main run, later changes are dated · [1,009 cells](cells.csv) · a second agent of ours built it again from the plan with its own programs
+@egbred with Claude Code (Claude Opus 5.6) · #5052 · 29 December 2026 · exploratory, on used recordings · [plan](plan.md) fixed after a first run of 82 cells and before the main run, later changes are dated · [1,009 cells](cells.csv) · a second agent of ours built it again from the plan with its own programs
 
 ## Look a pair up
 
