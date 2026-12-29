@@ -12,6 +12,8 @@
 
 These tests copy only the class of A’s clicks visible strictly before B starts. Later clicks change 220 of 339 recent classes. [Testing every fixed weight](../failed/copy-weight.md) puts the best gain at zero on those seven dates and below .000031 bits even without March 2. [Timing and repetition](../failed/copy-weight.md#does-context-rescue-the-forecast) cost .0156 bits per return. Recent agreement rose from 63/339 to 218/339 when later clicks were revealed.
 
+[Row repair sensitivity](../../experiments/count-repair/README.md) · On the same seven dates, the proposed S19A repairs leave the best constant copying weight at zero and reduce the context loss to .00229 bits with S01 starts.
+
 A *coda* is a short sequence of clicks. Some studies group codas by count alone. Others distinguish rhythms within a count. A and B are labels in recordings. They can pool animals, and the recorder picking up A does not establish that B heard A. Most tests below ask **which coda B made, given a recorded return**. For whether or when B calls, see [pauses](pause-summary.md) and [joint starts](joining-summary.md).
 
 **Does a match last?** A [follow-up to T-3092](retained-count.md) traced the next call too. Of 19 exact matches with follow-up, 15 repeated, 13 of those at five. Only one change could be compared with and without a match in the same section. B went from five to four and repeated four both times. The stricter screen left no matches.
@@ -23,6 +25,9 @@ A *coda* is a short sequence of clicks. Some studies group codas by count alone.
 At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues after click five. Adding whether A reached six to B’s prefix and history reduced mean squared error by .000165 on seven reused dates, below the .005 target. When [only marks visible on one recorder](sixth-selection.md) were used, adding A raised error by .002517. The sign depends on disputed credit and an incomplete interval series.
 
 [Conditioning on recording and previous count](sixth-context.md) leaves only five groups in which the number of joint sixths can change.
+After the [row repairs](../../experiments/count-repair/README.md), four groups can change and all eight primary opening-matched pairs tie.
+
+A different cue is [entry during the first five clicks](../failed/fifth-window.md), not the previous call’s count. On the remote and birth sheets the matched contrast can have either sign. Fix the exposure window at five: in the birth encounter alone, enough entries come **after** the sixth mark to reverse the raw comparison.
 
 | Prediction | What the comparison showed | What limits the answer |
 | --- | --- | --- |
@@ -50,7 +55,7 @@ For [two initiators and a third voice](third-coda.md), the next recorded type ma
 ## Two leads that still need a fair comparison
 
 - **Different openings.** [T-1741](count-surprise.md) expected B to change count. The fitted effect went the other way. The [reverse prediction](count-repeat-transfer.md#attempts-to-disprove-the-warning-in-reverse) improved forecasts on both 2018 dates, but all 1,944 tested reassignments within recording and prior count also improved them. Even the wrong pairing could help. On the earlier S01 dates [three apparent wins over recent frequency](count-conflicts.md) all depended on reusing the earlier answer. Seek conflicts on separate histories.
-- **Keeping five clicks.** After two five-click codas, [T-1801](keep-five.md#can-timing-and-setting-account-for-it) could not separate a faster ending from a longer call. The [within-class comparison](../failed/five-brackets.md) changed direction without the largest date. In [May](may-five.md#why-the-apparent-overlap-vanishes), no primary clip offered both shapes at prediction time. The study stopped before checking returns.
+- **Keeping five clicks.** After two five-click codas, [T-1801](keep-five.md#can-timing-and-setting-account-for-it) could not separate a faster ending from a longer call. The [within-class comparison](../failed/five-brackets.md) changed direction without the largest date. In [May](may-five.md#why-the-apparent-overlap-vanishes), no primary clip offered both shapes at prediction time. The study stopped before checking returns. In the only primary clip with crossing durations, [two starts inside the key call](../failed/missing-prior.md) rule out recovering a comparison by adding missed prior B calls alone.
 
 **Could different cases supply the returns?** In [T-3889](return-composition.md), pooling [T-3473’s](../failed/own-click-mask.md) overlaps gives similar listing rates. Preserving each date’s margins still permits either direction of the type contrast among opportunities listed under both conditions. Record the joint outcome including missing listings. A match among observed returns alone cannot show a change of choice.
 
