@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from coda_rows import audit, day, load, overlapping, shared_click, usable  # noqa: E402
+from coda_rows import PAIRS, audit, day, load, mark_copies, overlapping, shared_click, usable  # noqa: E402
 
 FIELDS = ["Tag", "TsTo", "guy_coda_type", "Focal", "nClicks", "Unit", "Date", "Bout", "Whale"] + [f"ICI{k}" for k in range(1, 41)]
 
@@ -52,7 +52,26 @@ class Rows(unittest.TestCase):
         n, days, found = audit(rows, [[2, 3], [4]])
         found = {name: k for name, k, _ in found}
         self.assertEqual((n, days), (2, 1))
-        self.assertEqual((found["counted twice"], found["no role"], found["shared click"], found["same coda"]), (1, 1, 1, 0))
+        self.assertEqual((found["repeated coda"], found["no role"], found["shared click"], found["same coda"]), (1, 1, 1, 0))
+
+    def linked(self, *cases):
+        """The audit of real line numbers of S19A, with the real links of T-3074 and made-up rows"""
+        rows = table(*[("t", 10 * k, "1.0", 1, .2, .2) for k in range(5)])
+        for r, line in zip(rows, (1328, 1331, 1455, 1458, 1469)):
+            r["line"] = line
+        with open(PAIRS, encoding="utf-8", newline="") as f:
+            mark_copies(rows, csv.DictReader(f))
+        return {name: k for name, k, _ in audit(rows, cases)[2]}
+
+    def test_one_coda_on_three_tags_is_one_coda_with_two_extra_rows(self):
+        found = self.linked([1328], [1455], [1469])
+        self.assertEqual((found["repeated coda"], found["extra rows"], found["full links"], found["partial links"]), (1, 2, 3, 0))
+
+    def test_a_partial_link_is_not_the_same_coda(self):
+        found = self.linked([1331], [1458])
+        self.assertEqual((found["repeated coda"], found["extra rows"], found["full links"], found["partial links"]), (0, 0, 0, 1))
+        found = self.linked([1331, 1458])
+        self.assertEqual((found["same coda"], found["part of other"]), (0, 1))
 
 
 if __name__ == "__main__":

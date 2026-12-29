@@ -19,11 +19,23 @@ For the 251 pairs of our [T-3770](https://github.com/DenisSergeevitch/whales2hum
 | | Count | What it means |
 | --- | ---: | --- |
 | no role | **11** pairs | nobody says who the wearer was. We had taken the later coda. @DenisSergeevitch found these in review, before this tool existed |
-| counted twice | **2** codas | both rows of a coda are in the study: one pair of codas stands there twice, once from each tag. We had missed that |
+| repeated coda, extra rows | **2** codas, 2 rows too many | both rows of a coda are in the study: one pair of codas stands there twice, once from each tag. We had missed that |
+| full links, partial links | 2 links, 0 | see below what may be counted |
 | clock jump | 2 pairs | rows after a jump of the clock on `sw091a`. No harm here, since we compare within one tag |
-| two wearers, zero gap, shared click | 0 | |
+| two wearers, zero gap, same coda, part of other, shared click | 0 | |
 
 Without the 11 the slope goes from +.454 to +.437, and one verdict changes. Leaving out the pair that repeats an earlier one changes nothing.
+
+**Count codas, not links.** The list of copies joins rows two by two. A coda that three tags heard has three links, but it is one coda with two extra rows. Lines 1328, 1455 and 1469 are such a case, and the audit prints:
+
+| | Count | May I count it? |
+| --- | ---: | --- |
+| repeated coda | 1 | yes: this many codas stand in your study more than once |
+| extra rows | 2 | yes: leave out this many rows if each coda may count once |
+| full links | 3 | no: pairs of rows, only there to show how the rows hang together |
+| partial links | 0 | no: see the next lines |
+
+**A partial link is not the same coda.** Three rows of S19A hold two codas each, and another row matches only a part of them (`part` in [coda-pairs.csv](coda-pairs.csv)). Lines 1331 and 1458 are such a pair: 0 repeated codas, 1 partial link. Look at both rows and decide. In a program, `copy_of` holds the full matches of a row and `part_of` the partial ones. `usable` still keeps one row of each link, partial ones too.
 
 ## Start a new study with it
 

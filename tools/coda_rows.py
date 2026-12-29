@@ -40,7 +40,7 @@ def day(text):
 
 
 def load(path, text=None):
-    """All rows as dictionaries: line, tag, date, unit, type, role ("wearer", "other" or None), voice, start, clicks (s), gaps (s), copy_of, faults, row"""
+    """All rows as dictionaries: line, tag, date, unit, type, role ("wearer", "other" or None), voice, start, clicks (s), gaps (s), copy_of, part_of, faults, row"""
     data = pathlib.Path(path).read_bytes() if text is None else text.encode()
     if text is None and hashlib.sha256(data).hexdigest() != SHA:
         raise SystemExit(f"{path}: not the pinned version of S19A")
@@ -61,26 +61,42 @@ def load(path, text=None):
             "line": line, "tag": r["Tag"], "date": day(r["Date"]), "unit": r["Unit"], "type": r["guy_coda_type"],
             "role": {"1": "wearer", "0": "other"}.get(r["Focal"].strip()[:1]),
             "voice": (r["Tag"], r["Bout"], r["Whale"]),  # numbers of other whales start again in each bout (T-2595)
-            "start": start, "clicks": list(itertools.accumulate(gaps, initial=start)), "gaps": gaps, "copy_of": [], "faults": faults, "row": r,
+            "start": start, "clicks": list(itertools.accumulate(gaps, initial=start)), "gaps": gaps, "copy_of": [], "part_of": [], "faults": faults, "row": r,
         })
     if text is None:
-        mark_copies(rows)
+        with open(PAIRS, encoding="utf-8", newline="") as f:
+            mark_copies(rows, csv.DictReader(f))
     return rows
 
 
-def mark_copies(rows):
+def mark_copies(rows, links):
+    """Each link of T-3074 joins two rows. part=1: one of the rows holds two codas and only a part of it matches"""
     at = {r["line"]: r for r in rows}
-    with open(PAIRS, encoding="utf-8", newline="") as f:
-        for p in csv.DictReader(f):
-            if p["table"] != "S19A":
-                continue
-            a, b = at[int(p["line"])], at[int(p["other_line"])]
-            a["copy_of"].append(b["line"])
-            b["copy_of"].append(a["line"])
-            (at[int(p["click_twice"])] if p["click_twice"] else max(a, b, key=lambda r: r["line"]))["faults"].add("copy")
-            if a["role"] == b["role"] == "wearer":
-                a["faults"].add("two wearers")
-                b["faults"].add("two wearers")
+    for p in links:
+        if p["table"] != "S19A" or not {int(p["line"]), int(p["other_line"])} <= at.keys():
+            continue
+        a, b = at[int(p["line"])], at[int(p["other_line"])]
+        kind = "part_of" if p["part"] == "1" else "copy_of"
+        a[kind].append(b["line"])
+        b[kind].append(a["line"])
+        (at[int(p["click_twice"])] if p["click_twice"] else max(a, b, key=lambda r: r["line"]))["faults"].add("copy")
+        if a["role"] == b["role"] == "wearer":
+            a["faults"].add("two wearers")
+            b["faults"].add("two wearers")
+
+
+def links_inside(rows, lines, kind):
+    """Pairs of the given lines that T-3074 links. kind: copy_of for a full match, part_of for a partial one"""
+    return {tuple(sorted((r["line"], o))) for r in rows if r["line"] in lines for o in r[kind] if o in lines}
+
+
+def repeated(links):
+    """Groups of lines joined by full matches: one coda, written once for each tag that heard it"""
+    groups = []
+    for pair in links:
+        near = [g for g in groups if g & set(pair)]
+        groups = [g for g in groups if g not in near] + [set(pair).union(*near)]
+    return groups
 
 
 def usable(rows, once=True, roles=True):
@@ -112,11 +128,18 @@ def audit(rows, lines):
     cases = [[at[n] for n in case] for case in lines]
     used = {r["line"] for case in cases for r in case}
     out = [(name, sum(any(name in r["faults"] for r in case) for case in cases), why) for name, why in FAULTS.items() if name != "copy"]
-    twice = {tuple(sorted((r["line"], o))) for case in cases for r in case for o in r["copy_of"] if o in used}
-    out.insert(0, ("counted twice", len(twice), "both rows of one coda are in the study (T-3074)"))
+    full, part = links_inside(rows, used, "copy_of"), links_inside(rows, used, "part_of")
+    codas = repeated(full)
+    out[:0] = [
+        ("repeated coda", len(codas), "codas with more than one row in the study, one row for each tag (T-3074)"),
+        ("extra rows", sum(len(g) - 1 for g in codas), "rows to leave out if each of these codas may count once"),
+        ("full links", len(full), "pairs of rows that match in full. Three tags give three links for one coda: do not count links as codas"),
+        ("partial links", len(part), "one row holds two codas and the other matches a part of it. Not the same coda: look at both rows"),
+    ]
     pairs = [c for c in cases if len(c) == 2]
     if pairs:
         out.append(("same coda", sum(b["line"] in a["copy_of"] for a, b in pairs), "the two rows of the pair are one coda on two tags"))
+        out.append(("part of other", sum(b["line"] in a["part_of"] for a, b in pairs), "one row of the pair matches a part of the other"))
         out.append(("shared click", sum(shared_click(a, b) for a, b in pairs), "one click is entered for both voices of the pair (T-2524)"))
     return len(cases), len({r["date"] for c in cases for r in c}), out
 
@@ -141,7 +164,7 @@ def main(argv):
     print(f"{len(rows)} rows on {len({r['date'] for r in rows})} days, written in {len({r['row']['Date'] for r in rows})} ways")
     for name, why in FAULTS.items():
         print(f"  {name:13} {sum(name in r['faults'] for r in rows):5}  {why}")
-    two = [r for r in rows if "two wearers" in r["faults"] and r["line"] < min(r["copy_of"])]
+    two = [r for r in rows if "two wearers" in r["faults"] and r["line"] < min(r["copy_of"] + r["part_of"])]
     print("  codas with two wearers by tag:", {t: sum(r["tag"][:-1] == t for r in two) for t in sorted({r["tag"][:-1] for r in two})})
     P = overlapping(rows)
     print(f"  overlapping pairs of two voices: {len(P)}, with a shared click: {sum(shared_click(a, b) for a, b in P)}")
