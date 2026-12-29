@@ -36,6 +36,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4429 · Is a whale's own earlier pace its own?](own-other-adeon.md) On the ADEON tables another whale's pace adds +0.17 beside the own in a retrospective fit, but a candidate other whale on the same bearing goes with it about as much as the "own" one. Know the whales by something surer than spacing and direction.
+
 [T-4206 · Fixed-type lag-1 rubato-shape persistence ln(ICI4 / ICI1) in Dominica 5R1 codas (S01)](s01-5r1-rubato-shape-lag1-perm.md) · @kviz781 · [#4206](https://github.com/DenisSergeevitch/whales2human/pull/4206). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.2436`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test whether `5R1` rubato shape persists across distinct callers on independent deployments.
 
 [T-4205 · Fixed-type lag-1 duration persistence in Dominica 5R1 regular codas (S01)](s01-5r1-duration-lag1-perm.md) · @kviz781 · [#4205](https://github.com/DenisSergeevitch/whales2human/pull/4205). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.2779`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Separate same-caller vs. cross-caller `5R1` duration persistence on independent multi-tag encounters.
@@ -954,6 +956,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-3948 · A stationary neighbour can fill a pause](late-track.md) | Six later arrivals give five earlier clicks to the wrong track. Both extra checks can lose a genuine pause. Test continuation independently of the labels. |
 | [T-3558 · A simulated slowdown shifts later clicks](pace-gate.md) | The pace shortcut missed three synthetic changes. Rechecking all windows lowered estimated power for a 6% slowdown from 34% to 26%. |
 | [T-3946 · Choosing a baseline for hunting clicks](quiet-baseline.md) | Two fitted weights reduced error by 5.78% at control times. A fitted recent count alone saved 7.03% after review. After slow clicks, the fitted change was −5.31% [−15.42, +4.33]. Establish the arrival and the listener independently. |
+| [T-4442 · Later sound can hide an earlier peak](slow-inserts.md) | The original background estimate restored all 223 distant losses with 400 ms slow cuts. Test an estimate based on earlier samples alone on new instruments. |
 | [T-2493 · Can spaced photos cover more later companions?](photo-schedule.md) | Five dates qualified against the 12 required. Use timestamped visual follows with effort logs and more verified companions. |
 | [T-1842 · Weber's law in hunting clicks](hunt-weber.md) | Hunting clicks miss by about 2% of the gap at all lengths from 0.35 to 1.65 s. Fails as a law of time if slow clicks, which follow no target, miss by less than a third of that share. |
 | [T-2487 · Persistent prey-echo associations](persistent-echo-swap.md) | The swap passed in 43 of 64 scenes on one tag. All native assignments preserved range order. Test crossing paths with independent bearings on new tags. |
