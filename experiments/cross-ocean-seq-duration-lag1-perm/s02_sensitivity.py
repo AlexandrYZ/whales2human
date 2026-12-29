@@ -55,20 +55,20 @@ def eval_s02(rows: list[tuple[str, float, float]], seed: int) -> dict:
     by_d = defaultdict(list)
     for dt, ord_v, val in rows:
         by_d[dt].append((ord_v, val))
-    rng = np.random.default_rng(seed)
     dvals = {}
     pairs = 0
-    for dt in sorted(by_d):
+    for d_idx, dt in enumerate(sorted(by_d)):
         arr = [v for _, v in sorted(by_d[dt], key=lambda x: x[0])]
-        if len(arr) < 7:
+        if len(arr) < 8:
             continue
         a = np.asarray(arr, dtype=float)
         obs = spearman_rho(a[:-1], a[1:])
         if obs is None:
             continue
+        rng_p = np.random.default_rng(seed + d_idx)
         nulls = []
         for _ in range(N_NULL):
-            perm = rng.permutation(a)
+            perm = rng_p.permutation(a)
             r0 = spearman_rho(perm[:-1], perm[1:])
             if r0 is not None:
                 nulls.append(r0)
@@ -95,12 +95,13 @@ def main():
             icis25 = [v for k in range(1, 26) if (v := pfloat(r.get(f"ICI{k}"))) is not None and v > 0]
             if len(icis30) > len(icis25):
                 gt25_count += 1
-            if not dt or len(icis30) < 2:
-                continue
             ord_v = pfloat(r.get("coda_number"))
-            val = float(sum(icis30))
             if ord_v is None:
                 nonnum_count += 1
+            if not dt or len(icis30) < 2:
+                continue
+            val = float(sum(icis30))
+            if ord_v is None:
                 all30.append((dt, float(row_idx), val))
             else:
                 all30.append((dt, ord_v, val))

@@ -29,10 +29,10 @@ Along catalogue adjacency within each recording date across four ocean catalogue
 **Clock-order vs. list-order sensitivity (@egbred):** `S01` is not in time order (`2014–2016` is grouped by bout and whale, and `2005–2010` is sorted by click count). On matched `2014–2016` calls (`3,071` calls across `14` dates, one tag per date), the mean excess lag-1 Spearman correlation for coda duration is **`+0.558`** by the clock of `S19A` vs. **`+0.720`** in `S01` list order (list higher on `14/14` dates). Also note that normalizing the four dual-spelled `S01` dates (`02/03/2015` vs. `02-03-2015`) consolidates `95` raw date strings into `91` calendar dates (`+0.560` vs. `+0.566`).
 
 
-**S02 plan-departure & catalogue-adjacency sensitivity:** In the original `score.py`, two departures from the plan occurred on `S02`: (1) `score.py:76` substituted CSV row index for `3011` nonnumeric `coda_number` values instead of restricting to numeric IDs, and (2) `score.py:46` stopped at `ICI25` although `7` rows contain later positive intervals (`ICI26`–`ICI30`). Both checks are replayable via `experiments/cross-ocean-seq-duration-lag1-perm/s02_sensitivity.py` (ordering described strictly as **catalogue adjacency**, not clock order):
+**S02 plan-departure & catalogue-adjacency sensitivity:** In the original `score.py`, two departures from the plan occurred on `S02`: (1) `score.py:76` substituted CSV row index for `3,113` nonnumeric `coda_number` values instead of restricting to numeric IDs, and (2) `score.py:46` stopped at `ICI25` although `7` rows contain later positive intervals (`ICI26`–`ICI30`). Both checks are replayable via `experiments/cross-ocean-seq-duration-lag1-perm/s02_sensitivity.py` (ordering described strictly as **catalogue adjacency**, not clock order):
 - Original `S02` (`ICI1`–`ICI25`, file-position fallback): `mean_excess_rho = +0.2850`, `23,772` pairs, `226` dates.
-- `S02` all 30 fields (`ICI1`–`ICI30`, file-position fallback): `mean_excess_rho = +0.280941`, `23,796` pairs, `230` dates.
-- `S02` all 30 fields (`ICI1`–`ICI30`, numeric `coda_number` IDs only): `mean_excess_rho = +0.282335`, `20,860` pairs, `186` dates.
+- `S02` all 30 fields (`ICI1`–`ICI30`, file-position fallback): `mean_excess_rho = +0.285006`, `23,772` pairs, `226` dates.
+- `S02` all 30 fields (`ICI1`–`ICI30`, numeric `coda_number` IDs only): `mean_excess_rho = +0.281023`, `20,848` pairs, `184` dates.
 
 ## Reproduction
 
