@@ -51,6 +51,24 @@ after repair. Neither observed count exceeds its reference. These
 are descriptive comparisons with repeated roles and few hits.
 There is no evidence here of a new exchange or copying.
 
+## Three post hoc checks
+
+* **Earlier use.** On sw061b, 36 of 86 focal rows ending strictly before
+  A started already carried 1+1+3. All 36 are unchanged source rows.
+  This counts the whole tag history in the full repair. The eligibility
+  rule uses only the last two to five labelled focal calls within the
+  recording. A familiar form can therefore qualify as locally absent.
+* **Other dates.** An initial local check excluded only the 324 rows
+  dated `02-03-2015`. Another 946 use `02-מרץ-2015`. Excluding all
+  1,270 rows from the original donor pool leaves five votes for 1+1+3
+  out of five for each first part. Only the two votes were recomputed
+  using other dates. This tests label stability, not annotation accuracy.
+* **Which pairs changed?** Matching by recording and both start times
+  retains 158 eligible pairs, adds five and loses four (162 to 163).
+  These are changes in eligible pairs, distinct from the one additional
+  matching pair and zero lost matches. A shifted start counts as a
+  different key. The code checks that keys are unique in both tables.
+
 ## Replay
 
 Python 3.10+ standard library, from the repository root. Obtain

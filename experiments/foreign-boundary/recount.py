@@ -43,7 +43,7 @@ def votes(raw, target):
     return Counter(label for _, label in sorted(pool)[:5])
 
 
-def count(rows, mask=(), exclude=False):
+def count(rows, mask=(), exclude=False, *, pairs=None):
     data = []
     for line, r in enumerate(rows, 2):
         if exclude and r["Tag"] == "sw061b":
@@ -67,6 +67,11 @@ def count(rows, mask=(), exclude=False):
             if len(recent) < 2 or a[4] in recent:
                 continue
             eligible += 1
+            if pairs is not None:
+                key = (rec, a[1], b[1])
+                if key in pairs:
+                    raise ValueError("Ambiguous return identity")
+                pairs.add(key)
             hit = a[4] == b[4]
             if hit:
                 hits.add((rec, a[1], b[1]))
@@ -81,6 +86,32 @@ def count(rows, mask=(), exclude=False):
                 weight += Fraction(1, len(options))
                 expected += Fraction(int(b[4] in options), len(options))
     return hits, (len(hits), eligible, prior, wins, rivals, expected, weight)
+
+
+def follow_up(raw, full):
+    print("Post hoc checks on the full repair")
+    before, after = set(), set()
+    count(raw, pairs=before)
+    count(full, pairs=after)
+    print("eligible pairs retained", len(before & after),
+          "added", len(after - before), "lost", len(before - after))
+
+    a, b = full[173:175]
+    assert a["Date"] == b["Date"] == "02-03-2015"
+    assert a["Tag"] == b["Tag"] == "sw061b"
+    label = b["guy_coda_type"]
+    prior = [r for r in full if r["Tag"] == b["Tag"] and r["Focal"] == "1.0"
+             and float(r["TsTo"]) + float(r["Duration"]) < float(a["TsTo"])]
+    matching = [r for r in prior if r["guy_coda_type"].strip() == label]
+    print("earlier focal rows", len(prior), "same form", len(matching),
+          "unchanged", sum(r in raw for r in matching))
+
+    # S19A uses both numeric and Hebrew month names across tags.
+    excluded = {"02-03-2015", "02-מרץ-2015"}
+    other_dates = [r for r in raw if r["Date"] not in excluded]
+    print("excluded rows across both date spellings", len(raw) - len(other_dates))
+    for line, target in [(175, a), (176, b)]:
+        print("excluding 2 March 2015", line, votes(other_dates, target).most_common())
 
 
 def main(source, dialogue, repair):
@@ -118,6 +149,8 @@ def main(source, dialogue, repair):
             for mask in [(175,), (176,), (175, 176)]:
                 h, s = count(rows, mask)
                 print("mask", mask, *s, "same hits as original", h == base)
+
+    follow_up(raw, tables["full"])
 
 
 if __name__ == "__main__":
