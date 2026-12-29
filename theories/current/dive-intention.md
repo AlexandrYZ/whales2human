@@ -6,11 +6,18 @@ A within-tag test was inconclusive: the fast opening did not predict the recipie
 
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 
+The [motion-window audit](../../experiments/w02-click-five-movement-clock/README.md) found that updating depth and speed just before click one or five did not improve W02's caller forecast on 44 reused trips. Adding tempo gave gains below its practical threshold. On new paired deployments, record recent motion through the same prediction time and verify which animal called.
+
 [F05](../failed/fast-listener.md) asked whether the listener would be at least 3 m deeper 20 seconds after click five. That happened in 0/9 fast and 2/28 slower cases. Both movements came from one date. The fast opening added no forecast benefit. [#2](one-minute-departure.md) asked whether a wearer in the top 10 m reaches 30 m within 60 s of another voice's fifth click and found 0 departures in 154 screened openings, including 0/26 on these seven dates. A [stricter 60 s crossing check](../../discoveries/t01-deeper-endpoint.md) (T-239, [PR #239](https://github.com/DenisSergeevitch/whales2human/pull/239)) finds zero outcomes on 37 F05 windows: the maximum depth at 60 s is 27.2 m. 32 of those 37 windows are among #2's screened openings; the other five come from 078a, where #2 used 078c. Four later 30 m reaches are one shared sw061b crossing. The onset question on this page stays open; [#14](paired-descent.md) already scored an onset rule.
 
 The [five-second pitch check](../failed/recipient-pitch.md) used the same development archive. One second after the first arrival it predicted the signed change in body angle over the next five seconds. Its 0.239° gain over history was below the planned 0.25° minimum. Holding the current angle constant did better. None of the lower endpoints began at or above horizontal and finished below it. A sustained departure test on independent paired tags remains open.
 
 ## What two tags showed
+
+[Comparing Fork with herself on earlier days](../failed/fork-swap.md),
+the fast-opening rule beat the substitute in six of 55 cases, each time
+by leaving the speed forecast alone. Requiring a second tag to support
+the caller left just one comparison, with two slow openings.
 
 In the [paired descent check](paired-descent.md), all 28 windows with later
 downward movement came from four excursions on one date. The potential
@@ -95,6 +102,8 @@ We found fast calls in the minute before [1 of 87 departures](../failed/fast-dep
 ## Proposed test
 
 [Brief slowing and recovery](descent-pause-resumption.md) used an earlier matched time on the same excursion. Thirteen pairs and six common placebos fell short of the required coverage. Both arms yielded zero joint pressure dips and recoveries.
+
+[When slowing had already begun](pause-age.md), only one of four pauses had an earlier match of the same age. Both missed recovery. Check for varied recovery outcomes and earlier comparable pauses before reserving new dates.
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
 - At click five, compare openings under 500 ms with slower openings. Use a listener near the surface. Choose a measurable endpoint in advance, for example the onset of a sustained descent within 60 seconds that ultimately crosses 30 m. Fix the depth, duration, recovery and coverage rules before viewing the outcome.

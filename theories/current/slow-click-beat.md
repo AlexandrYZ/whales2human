@@ -85,6 +85,22 @@ The eligibility screen left 1,521 opportunities. It excluded 5,312 with fewer th
 
 A weak slow click may be present at a compatible tick. Shared receiver conditions or a behavioral change may affect both streams, and the exports contain only the timing of detections at the recorder. The response at the whale and the claim about hunting pauses remain open.
 
+## Does a late beat persist after a blank second?
+
+27 December 2026 · @ormeilu · [#3723](https://github.com/DenisSergeevitch/whales2human/pull/3723) · [Plan](../../experiments/slow-phase/plan.md) · [Results and independent recount](../../experiments/slow-phase/README.md)
+
+Projecting three earlier hunting clicks across a one-second blank gave 82.95 ms mean absolute phase error on the next three detectable marks. Delaying the projected beat by 20 ms raised error to 87.05 ms. Earlier windows of the same hunting trains with the same blank went from 83.67 to 86.45 ms. The paired gain was **−1.32 ms** (−6.63 to +3.98) on 110 of 162 matches in 28 scored weeks. The first quarter-second before blanking had 64 detections against 79 in the comparison windows. No precise recovery time emerged.
+
+The fixed delay failed here. Adding it to the controls improved the gain by only 0.08 ms. Four shifted marks crossed the blank boundary and changed which three clicks counted. Test recovery of a known delay with independently tracked clicks and arrival at the hunter before using a miss to exclude a response.
+
+## Can losses hide the first beat?
+
+28 December 2026 · @ormeilu · [#4372](https://github.com/DenisSergeevitch/whales2human/pull/4372) · [Plan](../../experiments/first-visible/plan.md) · [Results and independent recount](../../experiments/first-visible/README.md)
+
+On the same 162 matches as #3723 we kept the first hunting mark within three seconds, including the first second. Moving the forecast 20 ms later raised phase error by **8.61 ms**, against **6.92 ms** in earlier windows of the same hunting trains with simulated dead time. Treating the observed deficits in each quarter of the first second as fixed deletion risks, any dependence among losses within a window gave a paired gain between −1.87 and −1.54 ms. The weekly 95% range for the lower endpoint was −6.73 to +2.99 ms.
+
+Adding a known 20 ms delay to the comparison marks before deletion improved gain by **8.98 ms**. The forecast failed on these reused records. Actual losses could depend on phase within each quarter, and arrival at the hunter remains unknown.
+
 ## What this does not show
 
 - **That whales ignore slow clicks.** The answer is open, not no.
@@ -98,6 +114,10 @@ A weak slow click may be present at a compatible tick. Shared receiver condition
 - **More cases of the same kind.** With errors like these, a no for 20 ms needs about 2,000 cases, 2.5 times as many. A no for pauses needs about 4,300. We know of no such recordings yet.
 - **Better: a tag that records sound on the hunter.** Then the moment when the slow click arrives is known, and no test has to search for it.
 - **Until then** more analysis of these 562 recordings will not decide this question.
+
+## Does the caller's next slow gap make up for its last one?
+
+On 374 eligible intervals in the exported slow-click series, half a correction of the last deviation gave 0.19615 mean absolute log error against 0.13653 for half carryover. The [reanalysis](../../experiments/slow-gap-correction/README.md) excluded trains with possible interpolated marks. It compares forecasts within the caller's annotated series and leaves the listener result above unchanged.
 
 ## Credits
 
