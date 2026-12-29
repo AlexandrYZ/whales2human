@@ -69196,6 +69196,16 @@ python3 -I experiments/s01-5r1-duration-lag1-perm/check.py --data-dir "$D" --sco
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2779`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4716 · Neighboring calls of S01 by the list and by the clock
+
+[Result and table](s01-clock-neighbors/README.md) · [program](s01-clock-neighbors/clock.py) · [saved output](s01-clock-neighbors/clock.txt). Reuses pinned `S01` and `S19A`. Scores the same calls of 2014 to 2016 in list order and by the clock for T-4158 to T-4160, T-4162, T-4201 and T-4203 to T-4206.
+
+```bash
+python3 -I experiments/s01-clock-neighbors/clock.py "$D/DominicaCodas.csv" "$D/dswp-2014-2016-retagged-maor-2025.csv" | diff - experiments/s01-clock-neighbors/clock.txt
+```
+
+Expect no difference, about half a minute.
+
 ### T-4206 · Fixed-type lag-1 rubato-shape persistence ln(ICI4 / ICI1) in Dominica 5R1 codas (S01) (Exploratory)
 
 [Result](../theories/current/s01-5r1-rubato-shape-lag1-perm.md) · [plan](s01-5r1-rubato-shape-lag1-perm/plan.md) · [scorer](s01-5r1-rubato-shape-lag1-perm/score.py) · [stdlib verifier](s01-5r1-rubato-shape-lag1-perm/check.py). Reuses pinned `S01` (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`) outside the repository.
