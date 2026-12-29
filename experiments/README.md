@@ -67306,6 +67306,8 @@ four simulated fade models. Hidden continuations remain unresolved.
 
 ## T-3840 · Paired-view next-coda forecast
 
+[Outcome measurement audit (#4659)](paired-view-outcome-bound/README.md) estimates the RMS revision needed to tie the fixed cue-view forecasts with the simple comparator. Run `python -I experiments/paired-view-outcome-bound/check.py` on the pinned public summary. The checker verifies 24 bounds on 23 outcomes from two reused encounters and three synthetic geometries.
+
 [Result](../theories/current/paired-view-next-coda.md) · [Frozen plan](paired-view-next-coda/plan.md) · [Summary](paired-view-next-coda/summary.json) · [Independent check](paired-view-next-coda/check.txt). Replay commands on result page with pinned S19A and T-3074 lists. Expect 208 directed pairs, 31 issues, 23 targets (2/21), 3 forecast arms fail; all simple comparisons win and recount PASS. Two views are not independent samples.
 
 ## T-3839 · Partner buzz clustering and stroke effort

@@ -176,6 +176,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3840 · Two views of the same cue](paired-view-next-coda.md) · All three conditional forecasts fail frozen gates on 23 targets; both views lose to simple history, and only two reused encounters score. Next: synchronized independently attributed tagged pairs and power planning.
 
+[T-3840 / #4659 · How far would the next-coda measurement have to move?](../../experiments/paired-view-outcome-bound/README.md) · All six aggregate comparisons require larger outcome revisions than the cue-view benchmark. Pace and unevenness are unresolved at that benchmark on the 21-case encounter alone. Blindly reannotate target codas in synchronized views.
+
 [T-3806 · Which marked hunting direction changes after a slow-click bout?](slow-angular-paired-response.md) · @hey-dmitri · [#3806](https://github.com/DenisSergeevitch/whales2human/pull/3806) · Eight matched pairs on seven weeks; five tests inconclusive. The later clear-bout design has at most 16 prefix-compatible recordings. Seek fresh verified receivers.
 
 [T-4219 · On three other pairs, a companion coda and a depth gap still give no matched cue](companion-depth-other-pairs.md) · @a-sido · [#4219](https://github.com/DenisSergeevitch/whales2human/pull/4219). Inconclusive. 57 gap-pass cues, 0 with 8 matched controls. Seek new pairs where that joint depth state repeats.
