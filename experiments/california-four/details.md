@@ -81,7 +81,7 @@ So version 3 has lines in more half-minutes than the mended version. The mended 
 
 ## Taking out
 
-One piece of 10 minutes or less of each recording with three lines or more. "Confirmed line" and the other kinds are told by the lines of both versions together.
+One piece of each recording with three lines or more. "Confirmed line" and the other kinds are told by the lines of both versions together.
 
 | Mended version against version 3, 82 recordings | Of | Old | New | Difference |
 | --- | ---: | --- | --- | --- |
