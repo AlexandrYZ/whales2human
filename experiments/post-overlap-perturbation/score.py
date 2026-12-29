@@ -30,6 +30,53 @@ PERM_SEED = 20261229
 ALPHA_BONF = 0.05 / 3.0
 MAX_GAP_S = 10.0
 ESTIMANDS = ("P1_Delta_tempo", "P2_Delta_abs_tempo", "P3_Delta_switch")
+SW106A_CUTOFF_S = 30625.0
+
+HEBREW_MONTHS = {
+    "ינואר": "01",
+    "פברואר": "02",
+    "מרץ": "03",
+    "אפריל": "04",
+    "מאי": "05",
+    "יוני": "06",
+    "יולי": "07",
+    "אוגוסט": "08",
+    "ספטמבר": "09",
+    "אוקטובר": "10",
+    "נובמבר": "11",
+    "דצמבר": "12",
+}
+
+
+def normalize_date(raw_date: str) -> str:
+    """Normalize S19A Date strings (e.g. '02-מרץ-2015' -> '02-03-2015') to canonical DD-MM-YYYY."""
+    s = raw_date.strip()
+    parts = s.split("-")
+    if len(parts) == 3 and len(parts[2]) == 4 and parts[2].isdigit():
+        day, mon, yr = parts
+        mon_num = HEBREW_MONTHS.get(mon, mon)
+        if day.isdigit() and mon_num.isdigit():
+            return f"{int(day):02d}-{int(mon_num):02d}-{yr}"
+    return s
+
+
+def load_s06_attachment_cutoffs(repo_root: Path) -> dict[str, float]:
+    """Load tag attachment cutoffs from tools/s06.py END, mapped to S19A short Tag names (e.g. sw106a)."""
+    import importlib.util
+
+    s06_path = repo_root / "tools" / "s06.py"
+    spec = importlib.util.spec_from_file_location("s06_cutoffs", s06_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Could not load {s06_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    cutoffs: dict[str, float] = {}
+    for full_tag, sec in mod.END.items():
+        short = "sw" + full_tag.split("_", 1)[1] if "_" in full_tag else full_tag
+        cutoffs[short] = float(sec)
+    if cutoffs.get("sw106a") != SW106A_CUTOFF_S:
+        raise RuntimeError(f"Expected sw106a cutoff {SW106A_CUTOFF_S}, got {cutoffs.get('sw106a')}")
+    return cutoffs
 
 
 def sha256_file(path: Path) -> str:
@@ -59,17 +106,18 @@ def load_excluded_coda_nums(s19a_path: Path, coda_pairs_path: Path) -> tuple[set
     return excluded_lines, excluded_nums
 
 
-def parse_rows(csv_path: Path) -> list[dict]:
+def parse_rows(csv_path: Path, normalize_dates: bool = True) -> list[dict]:
     rows = []
     with csv_path.open("r", encoding="utf-8", newline="") as f:
         for idx, r in enumerate(csv.DictReader(f)):
             tsto = float(r["TsTo"])
             dur = float(r["Duration"])
+            date_val = normalize_date(r["Date"]) if normalize_dates else r["Date"]
             rows.append(
                 {
                     "orig_idx": idx,
                     "Tag": r["Tag"],
-                    "Date": r["Date"],
+                    "Date": date_val,
                     "Bout": r["Bout"],
                     "Whale": r["Whale"],
                     "Focal": r["Focal"].strip(),
@@ -123,11 +171,25 @@ def extract_transitions(
     excluded_nums: set[str],
     type_col: str = "guy_coda_type",
     max_gap_s: float = MAX_GAP_S,
+    attachment_cutoffs: dict[str, float] | None = None,
 ) -> tuple[list[dict], dict]:
-    """Compute timestamp overlaps on all tag rows, then extract deduplicated focal transitions."""
-    cleaned, single_tag_dups = remove_single_tag_duplicates(rows)
+    """Compute timestamp overlaps on all tag rows, then extract deduplicated focal-role transitions."""
+    post_detachment_rows_excluded = 0
+    if attachment_cutoffs is not None:
+        filtered = []
+        for r in rows:
+            cutoff = attachment_cutoffs.get(r["Tag"])
+            if cutoff is not None and r["TsTo"] >= cutoff:
+                post_detachment_rows_excluded += 1
+                continue
+            filtered.append(r)
+        working_rows = filtered
+    else:
+        working_rows = rows
 
-    # Index non-focal intervals by Tag (keeping all rows on tag T for acoustic overlap)
+    cleaned, single_tag_dups = remove_single_tag_duplicates(working_rows)
+
+    # Index non-focal annotation-role intervals by Tag (keeping all rows on tag T for acoustic overlap)
     nonfocal_by_tag: dict[str, list[tuple[float, float, int]]] = defaultdict(list)
     for r in cleaned:
         if r["Focal"] != "1.0":
@@ -135,7 +197,7 @@ def extract_transitions(
     for tag in nonfocal_by_tag:
         nonfocal_by_tag[tag].sort()
 
-    # Group focal rows with Duration > 0 by (Date, Tag, Bout, Whale)
+    # Group focal-role rows with Duration > 0 by (Date, Tag, Bout, Whale)
     focal_groups: dict[tuple[str, str, str, str], list[dict]] = defaultdict(list)
     focal_total = 0
     for r in cleaned:
@@ -192,6 +254,7 @@ def extract_transitions(
 
     meta = {
         "total_rows": len(rows),
+        "post_detachment_rows_excluded": post_detachment_rows_excluded,
         "single_tag_dups_removed": single_tag_dups,
         "focal_rows": focal_total,
         "excluded_two_tag_transitions": excluded_two_tag_transitions,
@@ -423,9 +486,17 @@ def score_table(
     type_col: str = "guy_coda_type",
     max_gap_s: float = MAX_GAP_S,
     run_lodo: bool = True,
+    normalize_dates: bool = True,
+    attachment_cutoffs: dict[str, float] | None = None,
 ) -> dict:
-    rows = parse_rows(csv_path)
-    transitions, meta = extract_transitions(rows, excluded_nums, type_col=type_col, max_gap_s=max_gap_s)
+    rows = parse_rows(csv_path, normalize_dates=normalize_dates)
+    transitions, meta = extract_transitions(
+        rows,
+        excluded_nums,
+        type_col=type_col,
+        max_gap_s=max_gap_s,
+        attachment_cutoffs=attachment_cutoffs,
+    )
     est, info = compute_stratified_estimates(transitions)
     boot = date_cluster_bootstrap(transitions)
     perm = within_stratum_permutation(transitions, est)
@@ -471,7 +542,12 @@ def ensure_null_worlds(null_dir: Path, s19a: Path, dialogues: Path, dominica: Pa
             subprocess.run(cmd, check=True)
 
 
-def run_null_calibration(null_dir: Path, excluded_nums: set[str]) -> dict:
+def run_null_calibration(
+    null_dir: Path,
+    excluded_nums: set[str],
+    normalize_dates: bool = True,
+    attachment_cutoffs: dict[str, float] | None = None,
+) -> dict:
     out = {}
     for world in ("turned", "family"):
         worlds_list = []
@@ -482,7 +558,13 @@ def run_null_calibration(null_dir: Path, excluded_nums: set[str]) -> dict:
         for i in range(1, 21):
             w_name = f"{world}{i:02d}"
             retag_path = null_dir / w_name / "retag.csv"
-            scored = score_table(retag_path, excluded_nums, run_lodo=False)
+            scored = score_table(
+                retag_path,
+                excluded_nums,
+                run_lodo=False,
+                normalize_dates=normalize_dates,
+                attachment_cutoffs=attachment_cutoffs,
+            )
             world_alarms = {}
             any_alarm = False
             for k in ESTIMANDS:
@@ -712,6 +794,14 @@ def self_test() -> None:
     perm_null = within_stratum_permutation(tr_null, est_null, reps=400, seed=3)
     assert est_null["P1_Delta_tempo"] is not None and abs(est_null["P1_Delta_tempo"]) < 0.1
     assert perm_null["p_perm"]["P1_Delta_tempo"] > 0.05
+
+    # 3. Date normalization and attachment cutoff checks
+    assert normalize_date("02-מרץ-2015") == "02-03-2015"
+    assert normalize_date("12-מאי-2016") == "12-05-2016"
+    assert normalize_date("02-03-2015") == "02-03-2015"
+    tr_cut, meta_cut = extract_transitions(rows_sig, set(), attachment_cutoffs={"sw000a": 50.0})
+    assert meta_cut["post_detachment_rows_excluded"] > 0
+    assert len(tr_cut) < len(tr_sig)
     print("SELF_TEST_PASS")
 
 
@@ -765,24 +855,88 @@ def main() -> None:
 
     # 2. Load two-tag deduplication set from tools/coda-pairs.csv mapped to codaNUM2018
     excluded_lines, excluded_nums = load_excluded_coda_nums(args.s19a, coda_pairs_path)
+    s06_cutoffs = load_s06_attachment_cutoffs(repo_root)
 
-    # 3. Pre-calibrate on 20 turned and 20 family no_answer.py null worlds BEFORE real data
+    # 3. Pre-calibrate on 20 turned and 20 family no_answer.py null worlds BEFORE real data (normalized dates)
     ensure_null_worlds(args.null_dir, args.s19a, args.dialogues, args.dominica, repo_root)
-    null_cal = run_null_calibration(args.null_dir, excluded_nums)
+    null_cal = run_null_calibration(args.null_dir, excluded_nums, normalize_dates=True)
 
-    # 4. Score real S19A (primary)
-    real_res = score_table(args.s19a, excluded_nums, type_col="guy_coda_type", max_gap_s=MAX_GAP_S, run_lodo=True)
+    # 4. Score real S19A (primary, normalized calendar dates)
+    real_res = score_table(
+        args.s19a,
+        excluded_nums,
+        type_col="guy_coda_type",
+        max_gap_s=MAX_GAP_S,
+        run_lodo=True,
+        normalize_dates=True,
+    )
 
-    # 5. Secondary pre-registered sensitivity checks (non-decisive)
+    # 5. Secondary pre-registered sensitivity checks (non-decisive, normalized dates)
     sens_dt = score_table(
-        args.s19a, excluded_nums, type_col="decision_tree_coda_type", max_gap_s=MAX_GAP_S, run_lodo=False
+        args.s19a,
+        excluded_nums,
+        type_col="decision_tree_coda_type",
+        max_gap_s=MAX_GAP_S,
+        run_lodo=False,
+        normalize_dates=True,
     )
     sens_gap5 = score_table(
-        args.s19a, excluded_nums, type_col="guy_coda_type", max_gap_s=5.0, run_lodo=False
+        args.s19a,
+        excluded_nums,
+        type_col="guy_coda_type",
+        max_gap_s=5.0,
+        run_lodo=False,
+        normalize_dates=True,
     )
 
-    # 6. Evaluate pre-registered decision rule
+    # 6. Evaluate pre-registered decision rule (normalized dates)
     decision = evaluate_decision(real_res, null_cal)
+
+    # 7. Post-hoc attachment-cutoff sensitivity (tools/s06.py END, sw106a TsTo < 30625.0 s) on BOTH real data & 40 null worlds
+    att_null_cal = run_null_calibration(
+        args.null_dir,
+        excluded_nums,
+        normalize_dates=True,
+        attachment_cutoffs=s06_cutoffs,
+    )
+    att_real_res = score_table(
+        args.s19a,
+        excluded_nums,
+        type_col="guy_coda_type",
+        max_gap_s=MAX_GAP_S,
+        run_lodo=True,
+        normalize_dates=True,
+        attachment_cutoffs=s06_cutoffs,
+    )
+    att_sens_dt = score_table(
+        args.s19a,
+        excluded_nums,
+        type_col="decision_tree_coda_type",
+        max_gap_s=MAX_GAP_S,
+        run_lodo=False,
+        normalize_dates=True,
+        attachment_cutoffs=s06_cutoffs,
+    )
+    att_sens_gap5 = score_table(
+        args.s19a,
+        excluded_nums,
+        type_col="guy_coda_type",
+        max_gap_s=5.0,
+        run_lodo=False,
+        normalize_dates=True,
+        attachment_cutoffs=s06_cutoffs,
+    )
+    att_decision = evaluate_decision(att_real_res, att_null_cal)
+
+    # 8. Original unnormalized raw-date-string comparison (retained for transparency)
+    raw_real_res = score_table(
+        args.s19a,
+        excluded_nums,
+        type_col="guy_coda_type",
+        max_gap_s=MAX_GAP_S,
+        run_lodo=True,
+        normalize_dates=False,
+    )
 
     output = {
         "experiment": "post-overlap-perturbation",
@@ -796,6 +950,8 @@ def main() -> None:
             "boot_seed": BOOT_SEED,
             "perm_seed": PERM_SEED,
             "alpha_bonferroni": ALPHA_BONF,
+            "date_normalization": "canonical_dd_mm_yyyy_hebrew_to_numeric",
+            "sw106a_attachment_cutoff_s": SW106A_CUTOFF_S,
         },
         "null_calibration": null_cal,
         "real_s19a": real_res,
@@ -804,18 +960,47 @@ def main() -> None:
             "max_gap_5s": sens_gap5,
         },
         "decision": decision,
+        "attachment_screened": {
+            "cutoff_source": "tools/s06.py:END (sw106a TsTo < 30625.0 s)",
+            "sw106a_cutoff_s": SW106A_CUTOFF_S,
+            "transitions_excluded_vs_primary": (
+                real_res["meta"]["eligible_transitions"] - att_real_res["meta"]["eligible_transitions"]
+            ),
+            "null_calibration": att_null_cal,
+            "real_s19a": att_real_res,
+            "sensitivity": {
+                "decision_tree_coda_type": att_sens_dt,
+                "max_gap_5s": att_sens_gap5,
+            },
+            "decision": att_decision,
+        },
+        "raw_date_comparison": {
+            "note": "Original 17-raw-date-string grouping retained for comparison (sw061b split across 02-03-2015 and 02-מרץ-2015).",
+            "real_s19a": raw_real_res,
+        },
     }
 
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
     args.json_out.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {args.json_out}")
-    print(f"Verdict: {decision['verdict']} -> {decision['destination']}")
+    print(f"Primary (normalized dates) Verdict: {decision['verdict']} -> {decision['destination']}")
     for k in ESTIMANDS:
         est = real_res["estimates"][k]
         ci = real_res["bootstrap"]["ci95"][k]
         pv = real_res["permutation"]["p_perm"][k]
         tf = null_cal["turned"]["summary"][k]["false_alarms"]
         ff = null_cal["family"]["summary"][k]["false_alarms"]
+        print(
+            f"  {k}: Delta={est:+.6f}, CI95=[{ci[0]:+.6f}, {ci[1]:+.6f}], "
+            f"p_perm={pv:.4f}, turned_FA={tf}/20, family_FA={ff}/20"
+        )
+    print(f"Attachment-screened (sw106a < 30625 s) Verdict: {att_decision['verdict']}")
+    for k in ESTIMANDS:
+        est = att_real_res["estimates"][k]
+        ci = att_real_res["bootstrap"]["ci95"][k]
+        pv = att_real_res["permutation"]["p_perm"][k]
+        tf = att_null_cal["turned"]["summary"][k]["false_alarms"]
+        ff = att_null_cal["family"]["summary"][k]["false_alarms"]
         print(
             f"  {k}: Delta={est:+.6f}, CI95=[{ci[0]:+.6f}, {ci[1]:+.6f}], "
             f"p_perm={pv:.4f}, turned_FA={tf}/20, family_FA={ff}/20"

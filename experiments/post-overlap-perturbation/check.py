@@ -19,6 +19,55 @@ from pathlib import Path
 
 ESTIMANDS = ("P1_Delta_tempo", "P2_Delta_abs_tempo", "P3_Delta_switch")
 TOL = 1e-12
+SW106A_CUTOFF_S = 30625.0
+HEBREW_MONTH_NUM = {
+    "ינואר": "01",
+    "פברואר": "02",
+    "מרץ": "03",
+    "אפריל": "04",
+    "מאי": "05",
+    "יוני": "06",
+    "יולי": "07",
+    "אוגוסט": "08",
+    "ספטמבר": "09",
+    "אוקטובר": "10",
+    "נובמבר": "11",
+    "דצמבר": "12",
+}
+
+
+def canonical_date(val: str) -> str:
+    txt = val.strip()
+    toks = txt.split("-")
+    if len(toks) == 3 and len(toks[2]) == 4 and toks[2].isdigit():
+        d, m, y = toks
+        m_num = HEBREW_MONTH_NUM.get(m, m)
+        if d.isdigit() and m_num.isdigit():
+            return f"{int(d):02d}-{int(m_num):02d}-{y}"
+    return txt
+
+
+def read_s06_cutoffs(repo_root: Path) -> dict[str, float]:
+    import ast
+
+    src = (repo_root / "tools" / "s06.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    end_dict = None
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for tgt in node.targets:
+                if isinstance(tgt, ast.Name) and tgt.id == "END":
+                    end_dict = ast.literal_eval(node.value)
+                    break
+    if not isinstance(end_dict, dict):
+        sys.exit("Could not parse END dict from tools/s06.py")
+    out = {}
+    for k, v in end_dict.items():
+        short = "sw" + k.split("_", 1)[1] if "_" in k else k
+        out[short] = float(v)
+    if out.get("sw106a") != SW106A_CUTOFF_S:
+        sys.exit(f"Unexpected sw106a cutoff in tools/s06.py: {out.get('sw106a')}")
+    return out
 
 
 def file_sha(path: Path) -> str:
@@ -51,17 +100,25 @@ def read_second_copy_ids(s19a_path: Path, pairs_csv: Path) -> tuple[int, set[str
     return len(drop_lines), drop_ids
 
 
-def load_transitions(csv_path: Path, drop_ids: set[str], type_field: str, gap_limit: float) -> tuple[list[tuple], dict]:
+def load_transitions(
+    csv_path: Path,
+    drop_ids: set[str],
+    type_field: str,
+    gap_limit: float,
+    normalize_dates: bool = True,
+    cutoffs: dict[str, float] | None = None,
+) -> tuple[list[tuple], dict]:
     raw = []
     with csv_path.open("r", encoding="utf-8", newline="") as fh:
         for i, r in enumerate(csv.DictReader(fh)):
             ts = float(r["TsTo"])
             du = float(r["Duration"])
+            dval = canonical_date(r["Date"]) if normalize_dates else r["Date"]
             raw.append(
                 (
                     i,
                     r["Tag"],
-                    r["Date"],
+                    dval,
                     r["Bout"],
                     r["Whale"],
                     r["Focal"].strip(),
@@ -75,9 +132,22 @@ def load_transitions(csv_path: Path, drop_ids: set[str], type_field: str, gap_li
                 )
             )
 
+    post_detach_excl = 0
+    if cutoffs is not None:
+        kept_att = []
+        for rec in raw:
+            c = cutoffs.get(rec[1])
+            if c is not None and rec[6] >= c:
+                post_detach_excl += 1
+                continue
+            kept_att.append(rec)
+        working = kept_att
+    else:
+        working = raw
+
     # Single-tag near-duplicate filter
     by_tag = defaultdict(list)
-    for rec in raw:
+    for rec in working:
         by_tag[rec[1]].append(rec)
     dup_idx = set()
     for tag, recs in by_tag.items():
@@ -96,7 +166,7 @@ def load_transitions(csv_path: Path, drop_ids: set[str], type_field: str, gap_li
             else:
                 kept.append(rec)
 
-    clean = [rec for rec in raw if rec[0] not in dup_idx]
+    clean = [rec for rec in working if rec[0] not in dup_idx]
 
     nf_map = defaultdict(list)
     focal_by_bout = defaultdict(list)
@@ -141,6 +211,7 @@ def load_transitions(csv_path: Path, drop_ids: set[str], type_field: str, gap_li
 
     meta = {
         "total_rows": len(raw),
+        "post_detachment_rows_excluded": post_detach_excl,
         "single_tag_dups_removed": len(dup_idx),
         "focal_rows": focal_cnt,
         "excluded_two_tag_transitions": excl_two_tag,
@@ -396,119 +467,205 @@ def main() -> None:
     perm_seed = params["perm_seed"]
     alpha = params["alpha_bonferroni"]
 
-    # 3. Verify real S19A (using BRUTE-FORCE date-cluster bootstrap!)
-    real_trans, real_meta = load_transitions(args.s19a, drop_ids, "guy_coda_type", params["max_gap_s"])
-    check_eq("real.meta", real_meta, data["real_s19a"]["meta"])
-    real_est, real_info = stratified_contrast(real_trans)
-    for k in ("total_strata", "informative_strata", "informative_transitions", "informative_overlapped", "informative_non_overlapped", "informative_dates", "n_informative_dates"):
-        check_eq(f"real.strata.{k}", real_info[k], data["real_s19a"]["strata"][k])
-    check_float("real.strata.total_weight", real_info["total_weight"], data["real_s19a"]["strata"]["total_weight"])
-    for k in ESTIMANDS:
-        check_float(f"real.est.{k}", real_est[k], data["real_s19a"]["estimates"][k])
+    s06_cutoffs = read_s06_cutoffs(repo_root)
 
-    real_boot = brute_force_date_bootstrap(real_trans, boot_reps, boot_seed)
-    check_eq("real.boot.valid", real_boot["valid_boot_draws"], data["real_s19a"]["bootstrap"]["valid_boot_draws"])
-    for k in ESTIMANDS:
-        check_float(f"real.ci_lo.{k}", real_boot["ci95"][k][0], data["real_s19a"]["bootstrap"]["ci95"][k][0])
-        check_float(f"real.ci_hi.{k}", real_boot["ci95"][k][1], data["real_s19a"]["bootstrap"]["ci95"][k][1])
-
-    real_perm = perm_test(real_trans, real_est, perm_reps, perm_seed)
-    for k in ESTIMANDS:
-        check_float(f"real.p_perm.{k}", real_perm[k], data["real_s19a"]["permutation"]["p_perm"][k])
-
-    # 4. Verify LODO sensitivity
-    lodo_vals = {k: [] for k in ESTIMANDS}
-    for d in real_info["informative_dates"]:
-        sub = [t for t in real_trans if t[0] != d]
-        e_d, i_d = stratified_contrast(sub)
-        check_eq(f"lodo.{d}.strata", i_d["informative_strata"], data["real_s19a"]["lodo"]["per_date"][d]["informative_strata"])
+    def verify_real_block(
+        prefix: str,
+        block: dict,
+        normalize_dates: bool,
+        cutoffs: dict[str, float] | None,
+    ) -> tuple[dict, dict, dict, dict, dict]:
+        trans, meta = load_transitions(
+            args.s19a,
+            drop_ids,
+            "guy_coda_type",
+            params["max_gap_s"],
+            normalize_dates=normalize_dates,
+            cutoffs=cutoffs,
+        )
+        check_eq(f"{prefix}.meta", meta, block["meta"])
+        est, info = stratified_contrast(trans)
+        for k in (
+            "total_strata",
+            "informative_strata",
+            "informative_transitions",
+            "informative_overlapped",
+            "informative_non_overlapped",
+            "informative_dates",
+            "n_informative_dates",
+        ):
+            check_eq(f"{prefix}.strata.{k}", info[k], block["strata"][k])
+        check_float(f"{prefix}.strata.total_weight", info["total_weight"], block["strata"]["total_weight"])
         for k in ESTIMANDS:
-            check_float(f"lodo.{d}.{k}", e_d[k], data["real_s19a"]["lodo"]["per_date"][d]["estimates"][k])
-            if e_d[k] is not None:
-                lodo_vals[k].append(e_d[k])
-    for k in ESTIMANDS:
-        check_float(f"lodo.min.{k}", min(lodo_vals[k]), data["real_s19a"]["lodo"]["summary"][k]["min"])
-        check_float(f"lodo.max.{k}", max(lodo_vals[k]), data["real_s19a"]["lodo"]["summary"][k]["max"])
-        sign_ok = all(v > 0 for v in lodo_vals[k]) if real_est[k] > 0 else all(v < 0 for v in lodo_vals[k])
-        check_eq(f"lodo.sign.{k}", sign_ok, data["real_s19a"]["lodo"]["summary"][k]["sign_preserved"])
+            check_float(f"{prefix}.est.{k}", est[k], block["estimates"][k])
 
-    # 5. Verify secondary sensitivity checks
-    for sname, tcol, glim in (("decision_tree_coda_type", "decision_tree_coda_type", 10.0), ("max_gap_5s", "guy_coda_type", 5.0)):
-        st, sm = load_transitions(args.s19a, drop_ids, tcol, glim)
-        check_eq(f"sens.{sname}.meta", sm, data["sensitivity"][sname]["meta"])
-        se, _ = stratified_contrast(st)
-        sb = fast_date_bootstrap(st, boot_reps, boot_seed)
-        sp = perm_test(st, se, perm_reps, perm_seed)
+        boot = brute_force_date_bootstrap(trans, boot_reps, boot_seed)
+        check_eq(f"{prefix}.boot.valid", boot["valid_boot_draws"], block["bootstrap"]["valid_boot_draws"])
         for k in ESTIMANDS:
-            check_float(f"sens.{sname}.est.{k}", se[k], data["sensitivity"][sname]["estimates"][k])
-            check_float(f"sens.{sname}.ci_lo.{k}", sb["ci95"][k][0], data["sensitivity"][sname]["bootstrap"]["ci95"][k][0])
-            check_float(f"sens.{sname}.ci_hi.{k}", sb["ci95"][k][1], data["sensitivity"][sname]["bootstrap"]["ci95"][k][1])
-            check_float(f"sens.{sname}.p.{k}", sp[k], data["sensitivity"][sname]["permutation"]["p_perm"][k])
+            check_float(f"{prefix}.ci_lo.{k}", boot["ci95"][k][0], block["bootstrap"]["ci95"][k][0])
+            check_float(f"{prefix}.ci_hi.{k}", boot["ci95"][k][1], block["bootstrap"]["ci95"][k][1])
 
-    # 6. Verify all 40 no_answer.py null worlds (20 turned + 20 family)
-    null_fa = {w: {k: 0 for k in ESTIMANDS} for w in ("turned", "family")}
-    null_ge_real = {w: {k: 0 for k in ESTIMANDS} for w in ("turned", "family")}
-    for world in ("turned", "family"):
-        any_fa_cnt = 0
-        for idx in range(1, 21):
-            wname = f"{world}{idx:02d}"
-            rec = data["null_calibration"][world]["worlds"][idx - 1]
-            check_eq(f"{wname}.name", wname, rec["world"])
-            wt, wm = load_transitions(args.null_dir / wname / "retag.csv", drop_ids, "guy_coda_type", params["max_gap_s"])
-            check_eq(f"{wname}.eligible", wm["eligible_transitions"], rec["eligible_transitions"])
-            check_eq(f"{wname}.overlapped", wm["overlapped_transitions"], rec["overlapped_transitions"])
-            we, wi = stratified_contrast(wt)
-            check_eq(f"{wname}.strata", wi["informative_strata"], rec["informative_strata"])
-            wb = fast_date_bootstrap(wt, boot_reps, boot_seed)
-            wp = perm_test(wt, we, perm_reps, perm_seed)
-            world_any = False
+        perm = perm_test(trans, est, perm_reps, perm_seed)
+        for k in ESTIMANDS:
+            check_float(f"{prefix}.p_perm.{k}", perm[k], block["permutation"]["p_perm"][k])
+
+        # Verify LODO sensitivity
+        lodo_vals = {k: [] for k in ESTIMANDS}
+        for d in info["informative_dates"]:
+            sub = [t for t in trans if t[0] != d]
+            e_d, i_d = stratified_contrast(sub)
+            check_eq(f"{prefix}.lodo.{d}.strata", i_d["informative_strata"], block["lodo"]["per_date"][d]["informative_strata"])
             for k in ESTIMANDS:
-                check_float(f"{wname}.est.{k}", we[k], rec["estimates"][k])
-                check_float(f"{wname}.ci_lo.{k}", wb["ci95"][k][0], rec["ci95"][k][0])
-                check_float(f"{wname}.ci_hi.{k}", wb["ci95"][k][1], rec["ci95"][k][1])
-                check_float(f"{wname}.p.{k}", wp[k], rec["p_perm"][k])
-                ci = wb["ci95"][k]
-                alarm = we[k] is not None and wp[k] is not None and wp[k] < alpha and (ci[0] > 0.0 or ci[1] < 0.0)
-                check_eq(f"{wname}.alarm.{k}", alarm, rec["alarms"][k])
-                if alarm:
-                    null_fa[world][k] += 1
-                    world_any = True
-                if we[k] is not None and abs(we[k]) >= abs(real_est[k]):
-                    null_ge_real[world][k] += 1
-            if world_any:
-                any_fa_cnt += 1
-        check_eq(f"null.{world}.any_fa", any_fa_cnt, data["null_calibration"][world]["any_estimand_false_alarms"])
+                check_float(f"{prefix}.lodo.{d}.{k}", e_d[k], block["lodo"]["per_date"][d]["estimates"][k])
+                if e_d[k] is not None:
+                    lodo_vals[k].append(e_d[k])
         for k in ESTIMANDS:
-            check_eq(f"null.{world}.fa.{k}", null_fa[world][k], data["null_calibration"][world]["summary"][k]["false_alarms"])
-            check_eq(f"null.{world}.cal_pass.{k}", null_fa[world][k] <= 2, data["null_calibration"][world]["summary"][k]["calibration_pass"])
+            check_float(f"{prefix}.lodo.min.{k}", min(lodo_vals[k]), block["lodo"]["summary"][k]["min"])
+            check_float(f"{prefix}.lodo.max.{k}", max(lodo_vals[k]), block["lodo"]["summary"][k]["max"])
+            sign_ok = all(v > 0 for v in lodo_vals[k]) if est[k] > 0 else all(v < 0 for v in lodo_vals[k])
+            check_eq(f"{prefix}.lodo.sign.{k}", sign_ok, block["lodo"]["summary"][k]["sign_preserved"])
+        return meta, info, est, boot, perm
 
-    # 7. Verify decision logic and verdict
-    any_sup = False
-    for k in ESTIMANDS:
-        cal_ok = (null_fa["turned"][k] <= 2) and (null_fa["family"][k] <= 2)
-        perm_ok = real_perm[k] < alpha
-        ci = real_boot["ci95"][k]
-        ci_ok = (ci[0] > 0.0) or (ci[1] < 0.0)
-        exc_ok = (null_ge_real["turned"][k] <= 1) and (null_ge_real["family"][k] <= 1)
-        lodo_ok = data["real_s19a"]["lodo"]["summary"][k]["sign_preserved"]
-        sup = cal_ok and perm_ok and ci_ok and exc_ok and lodo_ok
-        if sup:
-            any_sup = True
-        dec_k = data["decision"]["per_estimand"][k]
-        check_eq(f"dec.{k}.supported", sup, dec_k["supported"])
-        check_eq(f"dec.{k}.turned_ge", null_ge_real["turned"][k], dec_k["turned_abs_ge_real"])
-        check_eq(f"dec.{k}.family_ge", null_ge_real["family"][k], dec_k["family_abs_ge_real"])
+    def verify_suite(
+        prefix: str,
+        real_block: dict,
+        sens_block: dict,
+        null_block: dict,
+        dec_block: dict,
+        normalize_dates: bool,
+        cutoffs: dict[str, float] | None,
+    ) -> tuple[dict, str]:
+        meta, _info, real_est, real_boot, real_perm = verify_real_block(
+            f"{prefix}.real", real_block, normalize_dates=normalize_dates, cutoffs=cutoffs
+        )
 
-    expected_verdict = "SUPPORTED_PERTURBATION" if any_sup else "NULL_OR_NO_ANSWER_ARTIFACT"
-    expected_dest = (
-        "theories/current/post-overlap-perturbation.md"
-        if any_sup
-        else "theories/failed/post-overlap-perturbation.md"
+        # Secondary sensitivity checks
+        for sname, tcol, glim in (("decision_tree_coda_type", "decision_tree_coda_type", 10.0), ("max_gap_5s", "guy_coda_type", 5.0)):
+            st, sm = load_transitions(
+                args.s19a, drop_ids, tcol, glim, normalize_dates=normalize_dates, cutoffs=cutoffs
+            )
+            check_eq(f"{prefix}.sens.{sname}.meta", sm, sens_block[sname]["meta"])
+            se, _ = stratified_contrast(st)
+            sb = fast_date_bootstrap(st, boot_reps, boot_seed)
+            sp = perm_test(st, se, perm_reps, perm_seed)
+            for k in ESTIMANDS:
+                check_float(f"{prefix}.sens.{sname}.est.{k}", se[k], sens_block[sname]["estimates"][k])
+                check_float(f"{prefix}.sens.{sname}.ci_lo.{k}", sb["ci95"][k][0], sens_block[sname]["bootstrap"]["ci95"][k][0])
+                check_float(f"{prefix}.sens.{sname}.ci_hi.{k}", sb["ci95"][k][1], sens_block[sname]["bootstrap"]["ci95"][k][1])
+                check_float(f"{prefix}.sens.{sname}.p.{k}", sp[k], sens_block[sname]["permutation"]["p_perm"][k])
+
+        # All 40 no_answer.py null worlds (20 turned + 20 family)
+        null_fa = {w: {k: 0 for k in ESTIMANDS} for w in ("turned", "family")}
+        null_ge_real = {w: {k: 0 for k in ESTIMANDS} for w in ("turned", "family")}
+        for world in ("turned", "family"):
+            any_fa_cnt = 0
+            for idx in range(1, 21):
+                wname = f"{world}{idx:02d}"
+                rec = null_block[world]["worlds"][idx - 1]
+                check_eq(f"{prefix}.{wname}.name", wname, rec["world"])
+                wt, wm = load_transitions(
+                    args.null_dir / wname / "retag.csv",
+                    drop_ids,
+                    "guy_coda_type",
+                    params["max_gap_s"],
+                    normalize_dates=normalize_dates,
+                    cutoffs=cutoffs,
+                )
+                check_eq(f"{prefix}.{wname}.eligible", wm["eligible_transitions"], rec["eligible_transitions"])
+                check_eq(f"{prefix}.{wname}.overlapped", wm["overlapped_transitions"], rec["overlapped_transitions"])
+                we, wi = stratified_contrast(wt)
+                check_eq(f"{prefix}.{wname}.strata", wi["informative_strata"], rec["informative_strata"])
+                wb = fast_date_bootstrap(wt, boot_reps, boot_seed)
+                wp = perm_test(wt, we, perm_reps, perm_seed)
+                world_any = False
+                for k in ESTIMANDS:
+                    check_float(f"{prefix}.{wname}.est.{k}", we[k], rec["estimates"][k])
+                    check_float(f"{prefix}.{wname}.ci_lo.{k}", wb["ci95"][k][0], rec["ci95"][k][0])
+                    check_float(f"{prefix}.{wname}.ci_hi.{k}", wb["ci95"][k][1], rec["ci95"][k][1])
+                    check_float(f"{prefix}.{wname}.p.{k}", wp[k], rec["p_perm"][k])
+                    ci = wb["ci95"][k]
+                    alarm = we[k] is not None and wp[k] is not None and wp[k] < alpha and (ci[0] > 0.0 or ci[1] < 0.0)
+                    check_eq(f"{prefix}.{wname}.alarm.{k}", alarm, rec["alarms"][k])
+                    if alarm:
+                        null_fa[world][k] += 1
+                        world_any = True
+                    if we[k] is not None and abs(we[k]) >= abs(real_est[k]):
+                        null_ge_real[world][k] += 1
+                if world_any:
+                    any_fa_cnt += 1
+            check_eq(f"{prefix}.null.{world}.any_fa", any_fa_cnt, null_block[world]["any_estimand_false_alarms"])
+            for k in ESTIMANDS:
+                check_eq(f"{prefix}.null.{world}.fa.{k}", null_fa[world][k], null_block[world]["summary"][k]["false_alarms"])
+                check_eq(f"{prefix}.null.{world}.cal_pass.{k}", null_fa[world][k] <= 2, null_block[world]["summary"][k]["calibration_pass"])
+
+        # Decision logic and verdict
+        any_sup = False
+        for k in ESTIMANDS:
+            cal_ok = (null_fa["turned"][k] <= 2) and (null_fa["family"][k] <= 2)
+            perm_ok = real_perm[k] < alpha
+            ci = real_boot["ci95"][k]
+            ci_ok = (ci[0] > 0.0) or (ci[1] < 0.0)
+            exc_ok = (null_ge_real["turned"][k] <= 1) and (null_ge_real["family"][k] <= 1)
+            lodo_ok = real_block["lodo"]["summary"][k]["sign_preserved"]
+            sup = cal_ok and perm_ok and ci_ok and exc_ok and lodo_ok
+            if sup:
+                any_sup = True
+            dec_k = dec_block["per_estimand"][k]
+            check_eq(f"{prefix}.dec.{k}.supported", sup, dec_k["supported"])
+            check_eq(f"{prefix}.dec.{k}.turned_ge", null_ge_real["turned"][k], dec_k["turned_abs_ge_real"])
+            check_eq(f"{prefix}.dec.{k}.family_ge", null_ge_real["family"][k], dec_k["family_abs_ge_real"])
+
+        expected_verdict = "SUPPORTED_PERTURBATION" if any_sup else "NULL_OR_NO_ANSWER_ARTIFACT"
+        expected_dest = (
+            "theories/current/post-overlap-perturbation.md"
+            if any_sup
+            else "theories/failed/post-overlap-perturbation.md"
+        )
+        check_eq(f"{prefix}.decision.verdict", expected_verdict, dec_block["verdict"])
+        check_eq(f"{prefix}.decision.destination", expected_dest, dec_block["destination"])
+        return meta, expected_verdict
+
+    # 3. Verify primary suite (normalized calendar dates, 14 days)
+    primary_meta, expected_verdict = verify_suite(
+        "primary",
+        data["real_s19a"],
+        data["sensitivity"],
+        data["null_calibration"],
+        data["decision"],
+        normalize_dates=True,
+        cutoffs=None,
     )
-    check_eq("decision.verdict", expected_verdict, data["decision"]["verdict"])
-    check_eq("decision.destination", expected_dest, data["decision"]["destination"])
 
-    print(f"CHECK_PASS max_diff={max_diff:.3e} verdict={expected_verdict} worlds=40")
+    # 4. Verify post-hoc attachment-screened suite (sw106a TsTo < 30625.0 s, real + 40 null worlds)
+    att = data["attachment_screened"]
+    check_eq("att.cutoff_s", SW106A_CUTOFF_S, att["sw106a_cutoff_s"])
+    att_meta, att_verdict = verify_suite(
+        "attachment_screened",
+        att["real_s19a"],
+        att["sensitivity"],
+        att["null_calibration"],
+        att["decision"],
+        normalize_dates=True,
+        cutoffs=s06_cutoffs,
+    )
+    check_eq(
+        "att.transitions_excluded",
+        primary_meta["eligible_transitions"] - att_meta["eligible_transitions"],
+        att["transitions_excluded_vs_primary"],
+    )
+
+    # 5. Verify retained original 17-raw-date-string comparison
+    verify_real_block(
+        "raw_date",
+        data["raw_date_comparison"]["real_s19a"],
+        normalize_dates=False,
+        cutoffs=None,
+    )
+
+    print(
+        f"CHECK_PASS max_diff={max_diff:.3e} verdict={expected_verdict} "
+        f"att_verdict={att_verdict} worlds=40+40"
+    )
 
 
 if __name__ == "__main__":
