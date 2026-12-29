@@ -4,6 +4,7 @@ python3 summers.py files ARCHIVE.csv        summers.csv: the files of five summe
 python3 summers.py power OUT                how often would the rule hold if every summer were like that of 2024, and if there were no large whale? OUT as for lengths.py open
 python3 summers.py measure RAW OUT [K N]    fetches and reads them, day by day. OUT is a folder outside the repository, a small table for each file. Prints no length. With K and N a worker takes the K-th of every N days
 python3 summers.py tell OUT                 the count, once. files.csv and trains.csv go beside the other temporary files
+python3 summers.py again                    the same verdict from files.csv and trains.csv in this folder, without any sound
 """
 
 import hashlib
@@ -192,6 +193,15 @@ def tell(out):
     print("   and the times of all large trains, ms:", {int(y): sorted(g.all_ms.round(2).tolist()) for y, g in t[t.large].groupby("year")})
 
 
+def again():
+    f, t = pd.read_csv(HERE / "files.csv"), pd.read_csv(HERE / "trains.csv")
+    big = t[lengths.large(t)]
+    got = [(y, pd.Timestamp(d), which(d), big.all_ms[big.date == d].tolist()) for y, d in f.groupby(["year", "date"]).groups]
+    v = verdict(got)
+    print(f.groupby(["year", "date"])[["heard", "clicks_enough", "large"]].max().groupby("year").sum().assign(days=f.groupby("year").date.nunique(), recordings=f.groupby("year").size()).to_string())
+    print(f"{v.to_string()}\nsummers that count: {int(v.counts.sum())} of {len(YEARS)}, four were asked")
+
+
 if __name__ == "__main__":
     step, *a = sys.argv[1:]
-    {"files": files, "power": power, "measure": measure, "tell": tell}[step](*[pathlib.Path(x) for x in a[:2]], *a[2:])
+    {"files": files, "power": power, "measure": measure, "tell": tell, "again": again}[step](*[pathlib.Path(x) for x in a[:2]], *a[2:])
