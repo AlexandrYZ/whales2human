@@ -288,17 +288,20 @@ def answers(out, a, b):
 
 
 def one_visit(q, w):
-    """The rule without any seven days in a row: what is left of its three parts, and whether it still holds each time"""
+    """The rule without any seven days in a row, also those that begin on a day without sound: what is left of its three parts, and whether it still holds each time"""
     d = by_day(q[(q.beside == "") & (q.season.str[-6:] != "August")])
     at, rows = pd.to_datetime(d.date), []
-    for first in sorted(set(at)):
+    for first in pd.date_range(at.min() - pd.Timedelta(days=6), at.max()):
         k = d[~at.between(first, first + pd.Timedelta(days=6))].reset_index(drop=True)
+        if len(k) == len(d):
+            continue
         g = groups(k)
         a, b = (differences(k[c].to_numpy(), g, w) for c in ("heard", "seen"))
         rows.append((first.strftime("%Y-%m-%d"), np.mean([a[y] for y in YEARS]), np.mean([a[c] for c in INSIDE]), np.mean([b[y] for y in YEARS]), all(verdict(a, b))))
     t = pd.DataFrame(rows, columns=["first", "part 1", "part 2", "part 3", "holds"])
     low = "; ".join(f"{c} {t[c].min():+.1f} without the week from {t['first'][t[c].idxmin()]}" for c in ("part 1", "part 2", "part 3"))
     print(f"\nwithout any seven days in a row the rule holds in {int(t.holds.sum())} of {len(t)} ways. The least that is left: {low}")
+    print("it does not hold without the weeks from:", ", ".join(t["first"][~t.holds].head(14)) or "none")
 
 
 def other_minutes(tried):

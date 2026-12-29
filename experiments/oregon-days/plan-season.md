@@ -70,6 +70,18 @@ The last two lines are made to deceive this rule. We chose the 12.5 points so th
 - **Other minutes.** All recordings that count begin on a full hour or 20 or 40 minutes after it, and in the known years four trains with a machine's rhythm began on a full hour. So we tell the three kinds apart. And the test of hearing tries 24 other recordings of each season before anything else, whatever they hold, 103 of these 144 at other minutes. We tell in how many of them the rule hears a whale
 - **Do the two places still go against each other?** In the known years the months with more whales off Oregon had fewer off Monterey (r = −0.49 over 33 months, but −0.28 without 2016 to 2017, [`mirror.py`](../oregon-seasons/mirror.py)). The same program is run once with the new years, the days of the verdict and August, and once more with all days. [Monterey's table](https://pmc.ncbi.nlm.nih.gov/articles/PMC11421108/) is known, Oregon is not. Months with 5 days or more here and 10 there, no Decembers. We will give r, its place among the 336 ways to deal the eight years of Monterey, r without each year, and r after the usual month is taken away
 
+*The next three were written at 20:30 UTC, after the test of hearing ([`season-pilot.txt`](season-pilot.txt)) and before any answer was read, on the advice of GPT-6.3 Astra. The three parts of the rule stay as they are:*
+
+- **One visit:** we take away every seven days of the calendar that hold one of our days or more, also those that begin on a day without sound, and name the weeks without which the rule fails
+- **The age of the instrument:** "louder at the same winds" means by more than 3 dB in any band of wind that both parts of a year have
+- **What will stand first on the page:**
+  - All three parts hold: that in each of three more years whales were heard in more recordings from March to July, by how many points with the ears of September to February, and that it holds within calendar years and with both reviewers. If it fails without one week, the second sentence names the week
+  - Parts 1 and 2 without the reviewers, or 1 and 3 without the calendar years: what the program hears, and in the same breath which part fails and that the question stays open. A good or a bad year is then as likely as a season
+  - None: that these years do not show it, the smallest and the largest difference of the three, and that our rule misses a true season in one of four cases
+  - The other way round: by how many points fewer. We asked for more and not for fewer, so that is open too
+
+The table of all days is made in each case. It is no second try.
+
 ## What it cannot tell
 
 - That the same whales come and go, or where they are from September to February
