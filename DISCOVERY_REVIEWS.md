@@ -41,6 +41,8 @@
 
 2026-12-28 · @loglapa with Codex · [#4237](https://github.com/DenisSergeevitch/whales2human/pull/4237) · No discovery changed. The [second implementation](experiments/mirrored-risk/check.txt) agrees with T-3792 on the joint omission of days 078 and 091. The primary output is unchanged.
 
+2026-12-28 · @loglapa · [#4392](https://github.com/DenisSergeevitch/whales2human/pull/4392) · No discovery changed. T-4392 · [Unfinished rows and silence](experiments/hunt-issue-cutoff/README.md) checks the revised filter in #4223 on synthetic inputs only. In a separate construction, direction selection hid a steady train. The old patch is historical.
+
 2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
 
 2026-12-28 · @weals-theater · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397) · [T-4397](experiments/echo-mirror/README.md) · No discovery changed. The Gulf count reproduced. A paired test on reused encounters missed its forward advantage criterion. Caller and recipient remain unassigned.
@@ -7793,6 +7795,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @kviz781 · [#4450](https://github.com/DenisSergeevitch/whales2human/pull/4450) · No discovery or translation check changed. [T-4450 · Body acceleration vs. ICI_med in pre-sonar S299R RC trains](theories/current/s299r-rc-odba-vs-ici-med.md) — 3,172 distinct pre-sonar trains across 15 tags / 12 dates (`P1 = -0.4216`, `p_day = 0.0005`, all four guards negative on every date; `SUPPORTED`). Stage 3 individual biosonar/kinematics; no listener or translation check changed.
 2026-12-28 · @hey-dmitri with OpenAI Codex · [#4484](https://github.com/DenisSergeevitch/whales2human/pull/4484) · No discovery changed and progress bar is unchanged. [T-4484](experiments/sonar-dose-forecast/README.md) tests strictly past measured sonar dose, not whale communication; 630 overlapping forecasts across seven recording groups (six supported); dose worsened held-group Brier 0.232504→0.233479; 198/199 local decoys matched/exceeded real; future dose better than past; no discovery changed. Reused encounters and the original contemporaneous association are not disproved.
+2026-12-28 · @ivan-magda · [#4394](https://github.com/DenisSergeevitch/whales2human/pull/4394) · No discovery changed. [Predecessor gaps](experiments/pace-certificates/README.md) tighten the eligibility bound on known directions without changing T-2038 or identifying recipients. No progress check changes.
 
 2026-12-28 · @lemonleks · [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485) · No discovery changed and the progress bar is unchanged. [North of Cape Hatteras the density map is low in spring, when sperm whale clicks are detected most often](theories/current/maps-when.md): one count by a public plan, mixed by its rule, and a look afterwards at spring at six recorders. It is about where and when sperm whales are heard off the US east coast and says nothing on what calls mean. It uses the same table of clicks as [T-2760](theories/current/dolphin-masking.md).
 
