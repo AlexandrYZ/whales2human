@@ -55,6 +55,25 @@ How often would it hold, before the judges (`python3 winter.py power`: runs of 5
 
 Whales could be missed so if sound carries less far in winter, or if they click in another way. So even if the rule holds, it speaks of whales that are heard, not of whales that are there.
 
+## What the test of hearing said, and what we add before the count
+
+*Written on 29 December at 16:10 UTC, after the test of hearing was read (16:02 UTC) and before the count.*
+
+**By the rule above the question stays open, whatever the count says.** In winter 2022 only 48% of the loudest trains are found ([`winter-pilot.txt`](winter-pilot.txt)), and half were asked.
+
+| Percent of the trains found, from the faintest to the loudest | Winter | Summer |
+| --- | --- | --- |
+| 2017, and the parts of 2016 and 2017 | 21, 42, 67, 94 | 31, 44, 71, 79 |
+| 2022, and the parts of 2021 and 2022 | 19, 27, 40, **48** | 27, 40, 65, 77 |
+| 2023, and the parts of 2022 and 2023 | 27, 33, 52, 71 | 23, 35, 60, 81 |
+
+**We can see why.** Nine of the 24 recordings of winter 2022 are from 29 January to 10 February, and in all nine the instrument was deaf. It gave a digital noise that has the same size all the time, 40 to 80 times that of the sea before and after, and the station's own ping is not in it. The last good file is from 25 January 16:15 UTC, then there are no files, and from 27 January 20:20 on they are deaf, until 10 February between 14:45 and 22:00. A deaf instrument says nothing about whales. We had not thought of that, and the 870 recordings of the first plan have none like it.
+
+**So we also count without deaf recordings, beside the verdict and without one of its own,** because we chose this after the test:
+- Every recording in which the station's ping is not found is left out, in the count and in the test of hearing, and with it a day that keeps fewer than two. This is asked of all six seasons alike
+- The test of hearing is done again for winter 2022: deaf files are passed over like short ones, and the next files of the list are taken until there are 24. The other seasons stay as they are
+- Then the same steps, the same 15 points, the same judges. We will write: "by the plan open. Without the recordings of a deaf instrument, chosen before the count was read, …"
+
 ## What we will say
 
 - **If both plans hold:** off Oregon, in these three years, whales were heard more in April to June than in October to December, and more in July to September than in January to March. In Monterey's published table, of partly other years, both differences go the other way. This does not put all four quarters in an order

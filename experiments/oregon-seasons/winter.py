@@ -2,6 +2,7 @@
 
 python3 winter.py files ARCHIVE.csv             winter.csv, the files of more.csv under the names of their seasons, and winter-pilot.csv, the order in which files are tried for the pilot. ARCHIVE.csv as for days.py
 python3 winter.py lay RAW2024 RAW OUT [K N]     as pilot.py lay, and winter.py pilot OUT as pilot.py tell
+python3 winter.py lay-heard RAW2024 RAW OUT2 [K N]    winter 2022 once more, files of a deaf instrument passed over. OUT2 holds the other seasons of OUT. winter.py pilot-heard OUT2 writes winter-heard-plants.csv
 python3 winter.py power                         how often would the rule hold on made-up years?
 python3 winter.py count                         the rule, once, from winter-files.csv (measure.py run and table with winter.csv)
 python3 winter.py draw RAW OUT BLIND            as judges.py draw, and winter.py answers OUT A.csv B.csv as judges.py tell. OUT is another folder than that of the first plan
@@ -67,6 +68,28 @@ def rule(q, w, part=None):
     return held
 
 
+def lay_heard(*a):
+    pilot.PASS_DEAF, pilot.ONLY = True, ("winter 2022",)
+    pilot.lay(*a)
+
+
+def hearing(q):
+    """Without the recordings of a deaf instrument, those in which the station's own ping is not found, and without a day that keeps fewer than two. And the ears of the winter from the test of hearing without them"""
+    v, k, out = pd.read_csv(HERE / "winter-heard-plants.csv"), q[q.ping_s.notna()], q[q.ping_s.isna()]
+    assert v.ping_s.notna().all()
+    print("recordings of a deaf instrument in the count:", out.groupby("season").size().to_dict(), "from", out.date.min(), "to", out.date.max())
+    return k[k.groupby("date").yes.transform("size") >= 2], pilot.ears(new=v)
+
+
+def without_deaf(q, part=None):
+    print("\nBeside it, no verdict, added after the test of hearing was read and before the count: without the recordings of a deaf instrument")
+    k, w = hearing(q)
+    print("as counted")
+    rule(k, dict.fromkeys(w, 1), part)
+    print("with the ears of the winter")
+    rule(k, w, part)
+
+
 def count():
     every, q = tell.heard()
     tell.counted(every, q)
@@ -76,6 +99,7 @@ def count():
     print("with the ears of the winter")
     held = rule(q, w)
     print("THE RULE:", "held, if it does after the judges too" if held else "open")
+    without_deaf(q)
     tell.beside(every, q)
 
 
@@ -86,6 +110,7 @@ def judged():
     held = rule(q, w)
     print("and after the judges")
     print("THE RULE, before the judges and after them:", "held" if rule(q, w, part) and held else "open")
+    without_deaf(q, part)
 
 
 def monterey(name, hours):
@@ -166,5 +191,17 @@ def power(times=2000):
 if __name__ == "__main__":
     import judges
 
-    todo = {"files": files, "lay": pilot.lay, "pilot": pilot.tell, "power": power, "count": count, "draw": judges.draw, "answers": judges.answers, "judged": judged, "monterey": monterey}
+    todo = {
+        "files": files,
+        "lay": pilot.lay,
+        "pilot": pilot.tell,
+        "lay-heard": lay_heard,
+        "pilot-heard": lambda out: pilot.tell(out, "winter-heard-plants.csv"),
+        "power": power,
+        "count": count,
+        "draw": judges.draw,
+        "answers": judges.answers,
+        "judged": judged,
+        "monterey": monterey,
+    }
     todo[sys.argv[1]](*[pathlib.Path(a) for a in sys.argv[2:5]], *sys.argv[5:])

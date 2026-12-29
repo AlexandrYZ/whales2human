@@ -36,6 +36,7 @@ PINGS = {  # s from one ping of the station to the next, by the days between two
     ("2023-08-29", "2024-08-15"): 1.4354,
 }
 GATE = True  # a pair of plan.md falls out below 0.8, winter.py has no such line
+PASS_DEAF, ONLY = False, ()  # winter.py, a second time: files in which the station's own ping is not found are passed over like short ones, and only these seasons are laid
 PAIRS = (("2016 autumn", "2017 spring"), ("2021 autumn", "2022 spring"), ("2022 autumn", "2023 spring"))
 
 
@@ -211,7 +212,7 @@ def lay(raw24, raw, out, k=0, n=1):
     out.mkdir(parents=True, exist_ok=True)
     source = sources(raw24)
     for m, ((season, hours), g) in enumerate(planned()[0].groupby(["season", "hours"])):
-        if m % int(n) != int(k):
+        if m % int(n) != int(k) or (ONLY and season not in ONLY):
             continue
         done = 0
         for r in g.sort_values("rank").itertuples():
@@ -224,8 +225,9 @@ def lay(raw24, raw, out, k=0, n=1):
                 yes, _, knocks, about = answer(x, ping(r.date))
                 odd |= dict(noise_db=round(float(p.noise(x)), 1), floor_db=round(float(floor(x)), 1), knocks=knocks) | about
                 row = dict(season=season, hours=hours, rank=r.rank, date=r.date, time=r.time, file=r.file, bytes=file.stat().st_size, sha256=hashlib.sha256(file.read_bytes()).hexdigest())
-                if odd["seconds"] < WHOLE or yes:
-                    rows = [row | dict(passed="a whale" if yes else "short") | odd]
+                deaf = PASS_DEAF and np.isnan(about["ping_s"])
+                if odd["seconds"] < WHOLE or yes or deaf:
+                    rows = [row | dict(passed="deaf" if deaf else "a whale" if yes else "short") | odd]
                 else:
                     rows, i = [], 2 * done + (hours == "others")
                     for j in range(2):
@@ -279,7 +281,7 @@ def ears(show=print, new=None):
     return out
 
 
-def tell(out):
+def tell(out, name=None):
     """Writes the table of the trains, and that of all files that were tried, which tells where whales were heard and stays in OUT until the count is done"""
     q = pd.concat([pd.read_csv(f) for f in sorted(out.glob("*.csv"))], ignore_index=True).sort_values(["season", "hours", "rank"])
     tried, order = q.drop_duplicates("file"), planned()[0]
@@ -290,7 +292,7 @@ def tell(out):
             raise SystemExit(f"{k}: the list ran out before twelve files without a whale. The rule stays open")
     tried.drop(columns=["i", "plant", "level", "found", "turned"]).to_csv(out / "tried.txt", index=False)
     q = q[q.passed == "no"].astype({"i": int, "plant": int, "level": int, "found": int, "turned": int}).sort_values(["season", "i", "plant", "level"])
-    save(q.drop(columns=["passed", "rank", "bytes", "sha256"]), f"{LIST}-plants.csv")
+    save(q.drop(columns=["passed", "rank", "bytes", "sha256"]), name or f"{LIST}-plants.csv")
     f = laid_in(q).drop_duplicates(["season", "i"])
     print(
         f.groupby("season")
