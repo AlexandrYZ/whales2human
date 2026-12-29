@@ -5,7 +5,7 @@ P stands for a statement of [`discoveries/published.md`](../../discoveries/publi
 | # | Where | Paper | Verdict | One reason |
 | --- | --- | --- | --- | --- |
 | P1 | Short answer: no coda has a published meaning | Sharma 2024, Beguš 2025 | stands | Both say so (Nat Commun "no characterisation of call semantics"; Open Mind p. 1868) |
-| P2 | Short answer: several studies support who is calling (clan, unit, probably the individual, size) | Gero 2016a and others | detail | "Probably" is fair. Off Dominica the individual cue was found in `5R1` and `5Reg` codas, not in `1+1+3`, see C2 and C3 |
+| P2 | Short answer: several studies support who is calling (clan, unit, probably the individual, size) | Gero 2016a and others | detail | "Probably" is fair. Off Dominica the individual cue is clearest in `5R1` and `5Reg` codas. For `1+1+3` the authors call it not reliable, see C2 and C3 |
 | P3 | Short answer: single studies add sonar, mature females, build and exchange | Møhl, Marcoux, Sharma | stands | As in the rows |
 | P4 | Short answer: a listener's response shown by experiment for killer whale sounds, sonar and airguns | Curé, Isojunno, Miller 2009 | detail | True. The sonar is 1–2 kHz only and the killer whale result is one set of five playbacks, see C1 |
 | P5 | Short answer: only systematic coda playback, no consistent reaction, low power | Rendell 2005 | stands | Thesis pp. 80, 91 |
@@ -18,7 +18,7 @@ P stands for a statement of [`discoveries/published.md`](../../discoveries/publi
 | P12 | Coda types row | Rendell and Whitehead 2003 | stands | Abstract p. 225. The abstract says units "seem to" group within clans |
 | P13 | Clan row | Hersh 2022 | detail | Numbers right. The Mantel tests are one-tailed (pp. 5, 7) and run on 22,829 codas of 191 days with 25 or more. T-1334 reran them, so nobody is misled |
 | P14 | Clan row | Leitão 2025 | stands | p = 0.03, r² = 0.11 for non-identity, 0.56 for identity (p. 9, Fig. 4). "42 points" is the repository's own count |
-| P15 | Identity row: 73 to 83% | Gero 2016a | **change** | C2. The shuffle gives 38 to 73%, and `1+1+3` does not tell individuals apart |
+| P15 | Identity row: 73 to 83% | Gero 2016a | **change** | C2. The shuffle gives 38 to 73% |
 | P16 | Identity row | Oliveira 2016 | detail | Tests used four whales (`5Reg`) and two (`3Reg`), with no shuffled chance level; for one whale only 10% of its `5Reg` codas were given to it with a probability above 0.5 (p. 2866, Table III). Read says "abstract", the full text is open |
 | P17 | Identity row: "point the same way" | Schulz 2011, Antunes 2011 | **change** | C3. They do not: one finds most repertoires indistinguishable, the other no reliable individual cue in `1+3` and `1+1+3`. Both are unit F of Gero 2016a |
 | P18 | Sonar row | Møhl 2003 | stands | Abstract and p. 1143. Read says "abstract", most of the text is open |
