@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check
 import score
 
 
@@ -55,6 +56,37 @@ def run(data, tags, phase, shift=0):
     return stats.mean(0)
 
 
+def wearers(data, tags, shift, strict):
+    """Known repeated wearers join groups 1, 3 and 4. Only group 2 is left."""
+    rows = score.cases(data, tags, shift, strict, verbose=False)
+    day, side, _, x, h, s, y = map(np.array, zip(*rows))
+    assert list(score.DAYS) == ["sw14_119", "sw15_061", "sw15_078", "sw15_090", "sw15_091"]
+    counts = np.bincount(2 * day + side, minlength=10)
+    assert min(counts) > 0
+    if not shift and not strict:
+        assert min(counts.reshape(5, 2).sum(1)) >= 40
+    second = day == 1
+    f = h.copy()
+    for train in (second, ~second):
+        f[~train] += score.ridge(x, y - h, train)
+    # Independent least squares, taking 061 as one fold, all other days as another.
+    other = check.predict(second.astype(int), x, h, y)
+    np.testing.assert_allclose(f, other, atol=1e-10, rtol=0)
+    rotated = s.copy()
+    for k in range(10):
+        keep = 2 * day + side == k
+        rotated[keep] = np.roll(s[keep], 1)
+    losses = (np.array([h, f, f + s / 2, f - s / 2, f + rotated / 2]) - y) ** 2
+    stats = np.vstack([losses, s * (y - f), s * s])
+    w = check.weights_for(day, side)
+    a, b = [stats[:, m] @ (w[m] / w[m].sum()) for m in (second, ~second)]
+    print("wearer split", shift, strict, second.sum(), (~second).sum())
+    score.report("061", a)
+    score.report("linked", b)
+    score.report("four groups", stats @ w)
+    score.report("two components", (a + b) / 2)
+
+
 if __name__ == "__main__":
     data = score.read(Path(sys.argv[1]))
     tags = score.records(sys.argv[2])
@@ -70,3 +102,5 @@ if __name__ == "__main__":
     print("ordered beats history", (phases[:, 2] < phases[:, 1]).sum())
     for origin in (0, -2):
         run(data, tags, origin, -2)
+    for shift, strict in [(0, False), (-2, False), (2, False), (0, True)]:
+        wearers(data, tags, shift, strict)

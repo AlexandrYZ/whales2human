@@ -33,6 +33,19 @@ The rule gained 2.96% against continuation but lost **2.40%** against both histo
 
 Of 7,018 directed grid slots counted from time zero (including slots before both tags were present), 6,250 lacked the required regular histories, 52 failed the shared-mark screen and two lacked usable pressure histories. All 714 issued forecasts had pressure follow-up, including 382 with shorter and 332 with longer gaps. That is **357 paired windows**, with two forecasts per window. No future clicks were required. Removing groups 1 through 4 in turn from the averages without refitting leaves losses of 3.35%, 1.32%, 2.97% and 1.86% against both histories. These are sensitivity checks. Four groups with overlapping training sets do not give precise population uncertainty.
 
+## Could repeated whales affect the score?
+
+Yes. Two [wearer codes](../../experiments/tag-names/names.txt) recur across the original folds. Code 5759 links 119b and 091a, and 5151 links 078a and 090b. Keeping the last two dates together therefore links four dates (540 forecasts) against 2 March (174). The original split tests dates. It does **not** hold out individuals. [T-2858](../current/tag-names.md) gives a likely wearer for 061c, without certainty. If that wearer connects the groups too, no split remains.
+
+[Post-result check](https://github.com/H1D/whales2human/blob/dacb0f9f5b9933e88793e5034da68fd7f1529ba8/experiments/gap-order-depth/review-plan.md#added-29-december-after-reviewing-repeated-wearer-codes). Train the history forecast on one side of that split and predict the other. The step **helped** on the linked dates (6.5473 to 6.5430 m², 0.065%) but continuation there did better at 5.7717. On 2 March the step hurt by 5.03% (6.8914 to 7.2379). With only one training date for the four linked dates, even the baseline gets worse.
+
+| Scoring weights | Continue | Histories | Step | Reverse | Rotate | Most any constant step could save |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original four groups | 6.2557 | 6.6333 | 6.7168 | 7.0499 | 6.9246 | 0.418% |
+| Equal halves of the split | 6.7397 | 6.7194 | 6.8905 | 7.0482 | 7.1142 | 0.093% |
+
+Extra error against history at −2 s, +2 s and under the stricter copy screen was respectively 4.80%, 0.24% and 1.23% with the original weights, and 6.17%, 0.44% and 2.20% with equal halves. No other comparison was redefined. In particular, the later curve bound still refers to the original date split.
+
 ## Which trains disappear before the forecast?
 
 [Selection audit after review](https://github.com/H1D/whales2human/blob/bf75729fadd3608ba43b8a219ee26cbc295d4b56/experiments/gap-order-depth/coverage-plan.md) · [Replay](../../experiments/gap-order-depth/README.md#selection)
