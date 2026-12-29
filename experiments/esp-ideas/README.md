@@ -11,11 +11,11 @@ Three papers were read only in part, because their publishers' pages were closed
 | No | Idea, and the paper it comes from | What we found | Page |
 | ---: | --- | --- | --- |
 | 1, 2 | Lay training calls over other sound and mark that sound "no" (BirdCODE, synthetic scenes) | Hawaii clicks found at the strict cut go from .21 and .16 to .66 and .65, false clicks among dolphins stay near the old number. With equal numbers of reports the gain is only +.05. Development sound only, against our older recipe and not the detector we use. **On five unseen Dominica days it failed:** +.044 marked clicks where .05 was asked, and the detector we use finds more | [#4477](https://github.com/DenisSergeevitch/whales2human/pull/4477) |
-| 11 | Clock times for Pacific codas (a data file of the project) | The next coda within 10 seconds is of the same type 10.3 points more often than chance | [#4403](https://github.com/DenisSergeevitch/whales2human/pull/4403) |
+| 11 | Clock times for Pacific codas (a data file of the project) | The next coda within 10 seconds is of the same type 10.3 points more often than two calls of the same session. Against calls within 20 seconds it is 2.4 points, so this is clustering, not a repeat by the next call | [#4403](https://github.com/DenisSergeevitch/whales2human/pull/4403) |
 | 12 | Does a file's name give the answer? (BEANS) | In the public Watkins test the tape number alone names 317 of 339 clips | [#4425](https://github.com/DenisSergeevitch/whales2human/pull/4425) |
-| 20 | Clean the sound first (biodenoising) | Two common cleaners weaken or erase clicks | [#4428](https://github.com/DenisSergeevitch/whales2human/pull/4428) |
+| 20 | Clean the sound first (biodenoising) | With sea sound added, two common cleaners in two settings each lose most clicks. On sound as recorded a network does, too, and for the other by default no harm is shown | [#4428](https://github.com/DenisSergeevitch/whales2human/pull/4428) |
 | 9 | Codas written as text (ISPA) | Steps of 10 ms lose almost nothing, 31 ms is undecided | [#4426](https://github.com/DenisSergeevitch/whales2human/pull/4426) |
-| 3, 4 | Wait until another animal calls, against chance from other stretches (crows, finches) | No quick answer seen in the 4 seconds after a diving call. Later answers stay open | [#4416](https://github.com/DenisSergeevitch/whales2human/pull/4416) |
+| 3, 4 | Wait until another animal calls, against chance from other stretches (crows, finches) | No quick answer seen in the 4 seconds after a diving call. An answer to one call in four would have been seen in 24 of 100 studies by the full rule, in 80 by its first part alone. Later answers stay open | [#4416](https://github.com/DenisSergeevitch/whales2human/pull/4416) |
 | 8 | Do two callers grow more alike? (elephants) | Not shown. Small effects stay open | [#4414](https://github.com/DenisSergeevitch/whales2human/pull/4414) |
 
 ## Does the form of the diving call follow the sinking speed?
