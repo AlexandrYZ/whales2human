@@ -58879,7 +58879,7 @@ repaired shuffle. The lines before it did not change.
 python3 -I tools/onset_bench.py | diff experiments/onset-bench/output.txt -     # 4 minutes on eight cores, --jobs N for fewer
 python3 -I tools/onset_bench.py --published                                    # the counts of the pages on the tables as they are
 python3 -I tools/onset_bench.py --quick                                        # a tenth of the studies
-python3 -I tools/test_onset_bench.py                                           # 34 tests, 24 of them for this bench
+python3 -I tools/test_onset_bench.py                                           # 37 tests, 24 of them for this bench
 ~~~
 
 No output of `diff` means that every cell came out again. Seeds are fixed and the result does not depend on the number of processes. [The first run](onset-bench/output-first.txt) is kept as it came out, before the lines marked "Added after the first run" were printed. No manual steps.
@@ -58910,7 +58910,7 @@ python3 -I experiments/onset-bench/extra.py | diff experiments/onset-bench/extra
 python3 -I experiments/onset-shared-state/state.py | diff experiments/onset-shared-state/output.txt -     # 18 minutes on twelve cores, --jobs N for fewer
 python3 -I experiments/onset-shared-state/state.py --measure                                              # only what the tables show, and the fitted strengths
 python3 -I experiments/onset-shared-state/state.py --quick                                                # a tenth of the studies
-python3 -I tools/test_onset_bench.py                                                                      # 34 tests, ten of them for these worlds
+python3 -I tools/test_onset_bench.py                                                                      # 37 tests, ten of them for these worlds
 ~~~
 
 No output of `diff` means that every one of the 56 cells came out again. Seeds are fixed and the result does not depend on the number of processes. The program stops if the counts of the pages or the 20 counts of T-4217's output for weeks redrawn do not come out. No manual steps.

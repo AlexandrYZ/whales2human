@@ -104,6 +104,12 @@ def apart(k1, k2, n):
     return (p1 - p2) / se if se else 0.0
 
 
+def five_points(k1, k2, n):
+    """Whether two counts of n studies lie 5 points or more apart. In whole numbers: two shares taken from each other can
+    give 4.9999999999999964 for exactly 5 (1,606 and 1,356 of 5,000)"""
+    return 20 * abs(k1 - k2) >= n
+
+
 # ------------------------------------------------------------------ the checks on kept outputs
 def kept_counts(name, title):
     """The studies at p <= .05 that a kept output of T-4582 has in the block with this title, by line; None without the block"""
@@ -298,7 +304,8 @@ def main(argv):
     for label, _, _ in RESPONSES:
         for w in ENDS:
             d, z = true5(label, w, "D+") - true5(label, "U", "D+"), z_of(label, w, "D+", True)
-            if not abs(d) < 5:
+            counts = [None if cuts[x]["D+"] is None else sum(found(resp[label, x], "D+", cuts[x]["D+"])) for x in (w, "U")]
+            if None in counts or five_points(*counts, n):
                 far.append(f"{label} in {w} ({d:+.1f} points)")
             if z is None or (differs(z) and z * SIGN[w] < 0):
                 wrong.append(f"{label} in {w} ({'no cut-off' if z is None else f'{z:+.1f}'})")

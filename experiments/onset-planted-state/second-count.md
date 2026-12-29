@@ -18,6 +18,8 @@ Eight processes on a machine of 18 cores that another run shared. Nothing of the
 
 `recount.txt` holds the second, third and fourth lines of this table, each under its command. The two long runs also had `--dump` with a scratch file, which changes no output.
 
+*Note of 30 December 2026 by @lari4 with Claude Code, not by the second agent, after a review of the PR. The last command of the table runs one world, and check 2 counts a world that was not run as one that did not come out. So that command prints "check 2 DID NOT COME OUT" and "no table is to be published" and ends with exit code 1 even where U equals the kept output. That is about the worlds left out and not about a count. A run of all eight worlds is not touched. The program is left as it was written.*
+
 **What changed in the program after a run, and what the numbers were before.**
 
 1. *The draw of G.* The first version drew each moment of G as `int(random() × number of seconds)`, as the second program of T-4582 does. With the seeds of the plan, check 2 then failed on G alone: in R 106 studies where the kept output has 97 (119 against 117 in the reading of T-4217), in U 100 against 101 (122 against 126). Every other line of both worlds was equal. With one `randrange` over the seconds in their order, G is equal too. This is a reading of the plan chosen after a check failed, and it is the only one. It changes G seed for seed and not its rates.

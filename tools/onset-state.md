@@ -171,7 +171,7 @@ print(false_alarm(my_test, state="noise", studies=200))             # also "comp
 ```sh
 python3 -I experiments/onset-shared-state/state.py | diff experiments/onset-shared-state/output.txt -     # 18 minutes on twelve cores
 python3 -I experiments/onset-shared-state/state.py --measure                                              # what the tables show, seconds
-python3 -I tools/test_onset_bench.py                                                                      # 34 tests
+python3 -I tools/test_onset_bench.py                                                                      # 37 tests
 python3 -I experiments/onset-shared-state/extra.py | diff experiments/onset-shared-state/extra.txt -      # the six runs after the first, 7 minutes on fourteen cores
 python3 -I experiments/onset-shared-state/recount.py measure                                              # the second program
 python3 -I tools/onset_bench.py | diff experiments/onset-bench/output.txt -                               # the table of T-4217, unchanged

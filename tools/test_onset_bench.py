@@ -497,6 +497,9 @@ class PlantedInAState(unittest.TestCase):
             for u in study.units:
                 for f in u.marks.floor:
                     self.assertTrue(all(s[j] == 0 for s in u.steps for j in range(f, min(f + ob.SPAN, len(s)))))
+        for share in (0.05, 0.0):                                                           # a chance without a response is refused, before any study
+            with self.assertRaises(ValueError):
+                ob.false_alarm(lambda study, rng: self.fail("a study was made"), records="development", studies=1, share=share)
 
 
 if __name__ == "__main__":

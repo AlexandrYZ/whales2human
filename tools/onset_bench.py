@@ -625,7 +625,10 @@ def run(records, world, how, seeds, pool=None):
 def false_alarm(test, records="test", world="redrawn", studies=200, seed=0, how=None, state=None, share=None):
     """{level: (share of studies found, low, high)} for your own test(study, rng) -> p. how: "silence" or "exchange" plants a response.
     state: a world where caller and listeners share a state, see make_study. With both, the onsets get their place from the
-    records as they were and the response is put in afterwards (T-5027). share: another chance of a response than PLANT has."""
+    records as they were and the response is put in afterwards (T-5027). share: another chance of a response than PLANT has,
+    refused without how, because nothing would be planted and the rate of false alarms would come back as a sight."""
+    if share is not None and not how:
+        raise ValueError("share needs how: without a response there is nothing to plant")
     recs, p = records_of(records), []
     for s in range(seed, seed + studies):
         rng = random.Random(s)

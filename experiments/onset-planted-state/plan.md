@@ -180,3 +180,8 @@ Rules settled while coding are added here with a date, before the first run with
 
 **Found after the run, 29 December 2026.** The plan does not say which of two bouts comes first when a world places both on the same second. The program takes the one that ends first, which is the order of `beginnings` in the tool. The second program keeps the order of their old `begin`. Only C reads it, through the gap. With the seeds of the plan it changes one count of 384: C with the silence at 5% in Q+, 1,939 studies here and 1,938 under the other reading, and with it "a drop is seen", 1,850 and 1,849. The [page](../../tools/onset-planted.md#the-second-count) keeps the counts of the program and names both.
 
+**After a review of the open PR, 30 December 2026.** No count and no verdict changed.
+
+- Expectation 6 says "the same directions as in 1, further out". The program judges the directions and that all eight differ, and says nothing of "further out". The second program judges it, as a larger difference from U in studies found than at the fitted end of the same side, and it comes out with both sets of seeds. The [page](../../tools/onset-planted.md#what-the-plan-expected) now says so.
+- "5 points or more" in expectation 3 is now read in whole numbers of studies. Taken from two shares, a difference of exactly 5 could come out as 4.9999999999999964 and pass as less. No difference here is exactly 5; the nearest is 4.96.
+- Note 9: `false_alarm` now refuses `share` without `how`, which planted nothing and gave back the rate with nobody responding.
