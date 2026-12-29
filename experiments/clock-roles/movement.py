@@ -75,8 +75,10 @@ def select(pairs, subset):
         if ids.isdisjoint(used):
             keys.append(k)
             used.update(ids)
+
     def count(i):
         return Counter(pairs[k][i].test for k in keys)
+
     overlaps = [
         sum(abs(pairs[j][i].mark - pairs[k][i].mark) < 4 for j, k in combinations(keys, 2))
         for i in (0, 1)
@@ -91,10 +93,14 @@ def select(pairs, subset):
     }
 
 
-def assemble(root):
-    raw = raw_marks(root)
-    x, y, seeds, runs, f, both, st, match = templates(raw)
-    seq = minute_data(root)
+def assemble(root, prepared=None):
+    if prepared is None:
+        raw = raw_marks(root)
+        batch = templates(raw)
+        seq = minute_data(root)
+    else:
+        raw, batch, seq = prepared
+    x, y, seeds, runs, f, both, st, match = batch
     minutes, prefix = forecast(x, y, seeds, runs, f, seq)
     pairs, dropped = windows(seq, runs, x, y, seeds)
     guarded, guarddrop = windows(seq, runs, x, y, seeds, margin=6)

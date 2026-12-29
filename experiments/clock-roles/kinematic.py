@@ -28,8 +28,22 @@ def predicate(z, lower, upper):
     return z3.And(z >= lower, z <= upper)
 
 
+def distance_interval(lag, c, h):
+    speeds = c if isinstance(c, tuple) else (c, c)
+    low, high = sorted(k * lag for k in speeds)
+    return low - h, high + h
+
+
+def inside(distance, lag, c, h):
+    low, high = distance_interval(lag, c, h)
+    return low <= distance <= high
+
+
 class Fit:
-    def __init__(self, events, speed=3, linear=False):
+    def __init__(self, events, speed=3, linear=False, c=C, h=H, rate=RATE):
+        self.c = c if isinstance(c, tuple) else (c, c)
+        self.h = h
+        self.rate = rate
         self.events = events
         self.speed = speed
         self.linear = linear
@@ -42,7 +56,7 @@ class Fit:
         self.z.add(predicate(bias, -1, 1))
         if linear:
             slope = z3.Real("slope")
-            self.z.add(predicate(slope, rat(-RATE), rat(RATE)))
+            self.z.add(predicate(slope, rat(-rate), rat(rate)))
             for e in events:
                 self.z.add(self.errors[e.key] == bias + slope * rat(e.b - REF))
         else:
@@ -50,15 +64,24 @@ class Fit:
                 [(e.b, self.errors[e.key]) for e in events] + [(F(REF), bias)], key=lambda p: p[0]
             )
             for (x, t), (y, u) in zip(ticks, ticks[1:]):
-                dx = rat(RATE * (y - x))
+                dx = rat(rate * (y - x))
                 self.z.add(predicate(t - u, -dx, dx))
         for e in events:
             r = self.ranges[e.key]
-            lag = (rat(e.delay) + self.errors[e.key]) * C
+            lag = rat(e.delay) + self.errors[e.key]
+            lo, hi = self.c
+
+            def compatible(q):
+                if lo == hi:
+                    return predicate(r - lo * q, -h, h)
+                return z3.Or(
+                    predicate(r, lo * q - h, hi * q + h), predicate(r, hi * q - h, lo * q + h)
+                )
+
             self.z.add(
                 r >= rat(e.gap),
-                z3.Implies(self.a[e.key], predicate(r - lag, -H, H)),
-                z3.Implies(z3.Not(self.a[e.key]), predicate(r + lag, -H, H)),
+                z3.Implies(self.a[e.key], compatible(lag)),
+                z3.Implies(z3.Not(self.a[e.key]), compatible(-lag)),
             )
         if speed is not None:
             require(
@@ -66,7 +89,7 @@ class Fit:
                 "range reduction needs common ordering",
             )
             for e, f in zip(events, events[1:]):
-                lim = rat(speed * ((f.a - e.a) + (1 + RATE) * (f.b - e.b)))
+                lim = rat(speed * ((f.a - e.a) + (1 + rate) * (f.b - e.b)))
                 self.z.add(predicate(self.ranges[f.key] - self.ranges[e.key], -lim, lim))
 
     def possible(self, *assume):
@@ -84,14 +107,15 @@ class Fit:
         slope = None
         for j, e in enumerate(self.events):
             k = e.key
-            require(abs(shifts[k]) <= 1 + RATE * abs(e.b - REF), "bias")
+            require(abs(shifts[k]) <= 1 + self.rate * abs(e.b - REF), "bias")
             require(
-                radii[k] >= e.gap and abs(radii[k] - C * signs[k] * (e.delay + shifts[k])) <= H,
+                radii[k] >= e.gap
+                and inside(radii[k], signs[k] * (e.delay + shifts[k]), self.c, self.h),
                 "direct pulse slack",
             )
             for f in self.events[:j]:
                 i = f.key
-                require(abs(shifts[k] - shifts[i]) <= RATE * abs(e.b - f.b), "clock speed")
+                require(abs(shifts[k] - shifts[i]) <= self.rate * abs(e.b - f.b), "clock speed")
                 if self.linear:
                     s = (shifts[k] - shifts[i]) / (e.b - f.b)
                     if slope is None:
@@ -100,7 +124,7 @@ class Fit:
                 if self.speed is not None:
                     require(
                         abs(radii[k] - radii[i])
-                        <= self.speed * (abs(e.a - f.a) + (1 + RATE) * abs(e.b - f.b)),
+                        <= self.speed * (abs(e.a - f.a) + (1 + self.rate) * abs(e.b - f.b)),
                         "range speed",
                     )
         return signs, shifts
@@ -157,16 +181,15 @@ def root_interval(q, ceil=False, unit=10**8):
     return F(k + int(ceil and k * k < z), unit)
 
 
-def line_witness(events, signs, shifts, v):
+def line_witness(events, signs, shifts, v, sound=C, slack=H):
     """Try a line in the horizontal plane, using true elapsed times on each tag."""
     intervals = []
     budget = []
     prior = None
     for e in events:
         k = e.key
-        dist = C * signs[k] * (e.delay + shifts[k])
-        lo = max(e.gap, dist - H)
-        hi = dist + H
+        lo, hi = distance_interval(signs[k] * (e.delay + shifts[k]), sound, slack)
+        lo = max(lo, e.gap)
         require(hi >= lo, "clock witness")
         lower = root_interval(lo * lo - e.gap**2, True)
         upper = root_interval(hi * hi - e.gap**2)
@@ -196,18 +219,18 @@ def line_witness(events, signs, shifts, v):
         require(abs(dx) <= a and abs(dy) <= b, "horizontal budget")
         x, y = pos[-1]
         pos.append((x + dx, y + dy))
-    verify_line(events, signs, shifts, v, pos)
+    verify_line(events, signs, shifts, v, pos, sound, slack)
     return pos
 
 
-def verify_line(events, signs, shifts, v, pos):
+def verify_line(events, signs, shifts, v, pos, sound=C, slack=H):
     """Direct squared inequalities, independent of the interval construction."""
     for i, e in enumerate(events):
         t = shifts[e.key]
-        d = C * signs[e.key] * (e.delay + t)
+        low, high = distance_interval(signs[e.key] * (e.delay + t), sound, slack)
         x, y = pos[i]
         require(
-            d + H >= 0 and max(d - H, 0) ** 2 <= (x - y) ** 2 + (e.za - e.zb) ** 2 <= (d + H) ** 2,
+            high >= 0 and max(low, 0) ** 2 <= (x - y) ** 2 + (e.za - e.zb) ** 2 <= high**2,
             "three-dimensional direct distance",
         )
         if i:
