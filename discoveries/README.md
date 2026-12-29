@@ -94,6 +94,7 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [W02 agreement](dive-redundancy.md) | Recount of the published W02 agreement | Recount (T-224), reanalysis | Joint table added to the published 40/45 agreement and two date contrasts |
 | [T-2648](click-imprint.md) | Which of two orders of the same search gaps fits the tag record? | Planned comparison on nine other dates, exploratory | [Both plans and sensor checks](../experiments/click-imprint/README.md), paired forecast inconclusive. [Matched pace in thirds](matched-search-rhythm.md) gave 62.54% versus 51.71% shifted. |
 | [T-2648 follow-up](click-imprint.md#matched-rhythms-on-two-tags) | Which tag distinguishes the rhythm when pace is matched in thirds? | Four reused dates, exploratory | [Listing advantage, worse tag choice after subtraction](../experiments/paired-rhythm/README.md) |
+| [T-4368 · Pacific neighbours](pacific-neighbours.md) | Does the same track drift more like its near neighbour? | Inconclusive outside Barkley on the incomplete first 2024 table | [Replay and independent recount](../experiments/pacific-neighbours/README.md) |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. A within-tag test of the [recipient question](../theories/current/dive-intention.md) was inconclusive — two dives on one date cannot separate the tempos — and now sits in [unsuccessful tests](../theories/failed/within-tag-listener.md); the two-tag test remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.
 

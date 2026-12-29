@@ -24242,6 +24242,8 @@ python3 -I bahamas.py "$HOME/whales2human-inputs/monaco"
 
 Expect three whales at 1.03, 1.02 and 0.96 m/s, mean cos +0.986 with p 0.0038, and a rank score of -0.185. No step needs a manual decision.
 
+[T-4368 · Pacific neighbours](../discoveries/pacific-neighbours.md) compares near and far tracks on common windows. [Replay both calculations](pacific-neighbours/README.md) with the incomplete first 2024 table and Python 3.14 or 3.15.
+
 ## T-377 Rate direction
 
 [Plan](rate-direction-plan.md) · [Results](../theories/failed/rate-direction.md)
