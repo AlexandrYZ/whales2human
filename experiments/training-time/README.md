@@ -36,6 +36,10 @@ T-2648 · @ivanbaluta · [#4645](https://github.com/DenisSergeevitch/whales2huma
 
 Both groupings passed the [planned rule](plan.md#decision-before-scoring). The original beat each control on average. It beat their mean on 7/7 dates and 5/5 wearers. Dropping any one group left +11.44 to +14.23 pp by date and +6.61 to +10.46 pp by wearer, above the five-point margin. For wearer 5719 the earlier control did beat the original individually.
 
+**How precisely is the gain known?** We reproduced the descriptive 95% intervals in [the recount by @YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/4645#pullrequestreview-6544712907). The lead over the mean of the two 30 s controls spans +5.97 to +19.58 pp across seven dates (784 pairs) and +0.47 to +16.85 pp across five wearers (545 pairs). For wearers the interval includes gains below five points, even though the mean and every omission cleared that threshold.
+
+Use the individual `lead` values printed under `date` and `other` for `primary 784 A R` before rounding to the table precision. Take their mean plus or minus the 97.5th percentile of Student's t with n - 1 degrees of freedom times their sample standard deviation divided by sqrt(n). This post hoc check treats groups within each summary as independent. It leaves the planned decision unchanged.
+
 Only 1/128 date and 1/32 wearer sign assignments reached the observed means. These fractions describe sensitivity to assigning signs. Dates share wearers, some wearers share dates, and the two analyses overlap. They do not give independent replications or account for previous searches. Joining 12 and 13 May gave +12.96 pp on six groups (omissions +11.40 to +14.74). The four [photo agreements](../tag-names/names.txt) gave +8.80 pp (omissions +6.12 to +10.37).
 
 ## What else can explain it?
