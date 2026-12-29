@@ -93,6 +93,12 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 Sound from one close pair, 090 or 091 of April 2015. On the maker's own tag its clicks should be far louder and arrive from a fixed direction. Score the named stretches blind to the cue.
 Until then, a test on close pairs should report its result three ways: all starts, own starts only, and none of the doubtful ones.
 
+[Which five dives?](../../experiments/five-dives/README.md) by @ivanbaluta in [#4616](https://github.com/DenisSergeevitch/whales2human/pull/4616) compares boat and tag click times in May 2016. On 12 May, two boat files fit dives 3 and 6 on 133a. Dive 5 has a supporting photograph but fails the timing test. Two more matches belong to 13 May on 134a.
+
+The [corrected reading of Table I](../../experiments/five-dives/README.md#which-dives-does-table-i-count) separates the earlier Dtag comparison from the May 2016 synchronized recordings. A count of seven dives cannot identify the deployment. S19A connects 114b and 133a through 5987, but the focal coda counts differ from the accepted counts in the paper.
+
+A key linking whale 4 in [Bøttcher et al.](../../SOURCES.md#s785p-pulse-intervals-across-receivers) to its tag and five selected dive starts would let us check the two leads. Until then, keep the caller open. A shared click time can also come from a nearby animal.
+
 ## Can a sensor trace check the names?
 
 [Moving the start by one click after calibration](../../experiments/trained-shift/README.md) preserved the preference for listed times on average (@ivanbaluta, [#4639](https://github.com/DenisSergeevitch/whales2human/pull/4639)). On the same 2,426 blocks the rate went from 65.19% to 66.61% across dates, with 515 changes of choice. In a separate comparison of 784 late pairs from these recordings, decisions changed more with separate reversals than with one common reversal. Time shifts and the magnetometer gave similar differences. Keep the start fixed in advance and check individual choices against independent labels.
