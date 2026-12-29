@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5035 · Pace or loudness across two minutes](../theories/failed/track-ranks.md#replay) · [Plan](track-ranks/plan.md) · Run `python3 -I experiments/track-ranks/score.py` for [150 and 12 matches attempted](track-ranks/score.txt). Add `--cases` for the decisions.
+
 [T-4617 · One review error across redraws](listener-audit-error-budget/README.md) · [Plan](listener-audit-error-budget/plan.md). Run `python3 -I experiments/listener-audit-error-budget/audit.py`. Expect 9.937% adaptive, 2.733% preassigned, and 2.514% clean.
 
 **T-3751 · Surface calls and deep search.** [Replay and inputs](../theories/current/surface-to-search.md#replay) · [Plan](surface-to-search/plan.md) · [Counts](surface-to-search/output.txt) · [Recount](surface-to-search/recount.txt). Expect 29 projections on one dive, with no depth-matched control.
