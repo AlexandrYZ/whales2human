@@ -34,6 +34,7 @@ PINGS = {  # s from one ping of the station to the next, by the days between two
     ("2021-08-23", "2023-08-15"): 1.8808,
     ("2023-08-29", "2024-08-15"): 1.4354,
 }
+GATE = True  # a pair of plan.md falls out below 0.8, winter.py has no such line
 PAIRS = (("2016 autumn", "2017 spring"), ("2021 autumn", "2022 spring"), ("2022 autumn", "2023 spring"))
 
 
@@ -311,7 +312,8 @@ def tell(out):
     print((100 * q.pivot_table(index="season", columns="level", values="found")).round(0).assign(all=(100 * q.groupby("season").found.mean()).round(1), file_turned=(100 * q.groupby("season").turned.mean()).round(1)).to_string())
     for name, k in (("knocking files", q.knocks == 1), (f"files with {DENSE:,} clicks or more", q.clicks >= DENSE), ("the others", (q.knocks == 0) & (q.clicks < DENSE))):
         print(f"in {name}:", ", ".join(f"{s} {int(g.found.sum())} of {len(g)}" for s, g in q[k].groupby("season")))
-    usable(PAIRS)
+    if GATE:
+        usable(PAIRS)
     ears()
 
 

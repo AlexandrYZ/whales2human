@@ -31,7 +31,7 @@ SEASONS = {  # the parts of a summer before and after the seasons of plan.md, he
     "2023 January to March": "winter 2023",
     "2023 July to August": "summers 2022 and 2023",
 }
-pilot.LIST = "winter-pilot"
+pilot.LIST, pilot.GATE = "winter-pilot", False
 PAIRS = pilot.PAIRS = tell.PAIRS = (("winter 2017", "summers 2016 and 2017"), ("winter 2022", "summers 2021 and 2022"), ("winter 2023", "summers 2022 and 2023"))
 tell.SLOTS, tell.HOURS, tell.JUDGED = "winter", None, "winter-judged.csv"
 
