@@ -68142,3 +68142,15 @@ python3 -I experiments/s19a-turn-partner-vs-recipient-ipi/check.py --data-dir "$
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.2191`, `p = 0.0263`), and `CHECK_PASS max_diff=2.776e-17`.
 
+### T-4197 · Within-date median IPI (body-size proxy) vs. coda duration in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-ipi-vs-coda-duration.md) · [plan](s19a-ipi-vs-coda-duration/plan.md) · [scorer](s19a-ipi-vs-coda-duration/score.py) · [stdlib verifier](s19a-ipi-vs-coda-duration/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date, `65535` filler excluded) outside the repository.
+
+```bash
+python3 -I experiments/s19a-ipi-vs-coda-duration/score.py --self-test
+python3 -I experiments/s19a-ipi-vs-coda-duration/score.py --data-dir "$D" --json-out "$D/t4197.json"
+python3 -I experiments/s19a-ipi-vs-coda-duration/check.py --data-dir "$D" --score-json "$D/t4197.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0267`, `p = 0.6896`), and `CHECK_PASS max_diff=2.776e-17`.
+
