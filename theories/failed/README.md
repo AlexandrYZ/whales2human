@@ -14,6 +14,8 @@
 
 A failed prediction rules out a particular explanation under particular conditions. A new sensor, a new population or a different prediction time may open a better test. Record how it differs.
 
+[T-4912 · Even a window chosen with the answers misses the copying target](count-window.md)
+
 Looking for a question to test? The [map of the failed theories](../failure-map.md) groups these pages by what they asked and what stopped them.
 
 | Claim we set aside | What defeated it | What to preserve |
@@ -115,6 +117,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [Ascent loss](ascent-loss.md) | Training on absolute deviations erased the four-second ascent gain. | Check how often the speed forecast is already exact. |
 | [T-3688 · One depth path](path-check.md) | A single path retained most of the ascent gain. | Compare with signed steps and shifted timing. |
 | [T-3794 · Exclude moving bottom reflections from median delay](moving-bottom.md) | Only 33/129 Atlantic and 1/43 Pacific matches excluded, below 75%. | Check direct and reflected spacing within each half and measure movement. |
+| [T-3412 · Calibrate a later echo offset with the earlier one](dual-viewpoint-path-offset.md) | Early offset gave 0.129200 ms MAE vs 0.122480 ms for both baselines across 61 tracks in 19 ocean-weeks. | Verify the paths and pulse picks on synchronized receivers with independently measured angles. |
 | [T-3914 · Did a clan match restart calling in Chile?](playback-restarts.md) | Of 66 listed bouts, 20 support same-day Short vs Regular comparisons after quiet. Differences by group 0, +50 and −100 pp. Earlier activity already differs by −50.79 pp. | Balance both stimuli within state and verify reception in new groups. |
 | [T-4022 · Portable short-coda timing fragments](short-long-motifs.md) | Ordered fragments lose to an even-pace control, prefix history, absolute tempo and shuffled order at unseen longer positions. | Compare independently annotated and rhythm-family-matched lengths; do not infer grammar or its absence. |
 | [Training-date agreement](paired-transfer.md) | Agreement erased the prior ascent improvement. | Report when the model makes no correction. |
