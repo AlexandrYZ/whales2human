@@ -1,5 +1,6 @@
 """Which part of the T-1259 residual accounts for the rotation contrast?"""
 import argparse
+from itertools import product
 from statistics import fmean
 
 import numpy as np
@@ -31,7 +32,25 @@ def rotate(cell, rng):
     exact = errors.mean(axis=1).T
     verify(cell, exact)
     draws = rng.integers(n, size=999)
-    return exact - errors[0, 0, :, None], errors.mean(axis=2)[:, draws]
+    by_offset = errors.mean(axis=2)
+    return exact - errors[0, 0, :, None], by_offset[:, draws], by_offset[1]
+
+
+def count_rotations(offsets):
+    """Count combinations without enumerating trillions of complete rotations."""
+    halves = [np.zeros(1), np.zeros(1)]
+    for cell in sorted(offsets, key=len, reverse=True):
+        i = int(len(halves[0]) > len(halves[1]))
+        halves[i] = np.add.outer(halves[i], cell).ravel()
+    left, right = halves
+    right.sort()
+    left.sort()
+    limit = 1e-10 - left[::-1]
+    count = int(np.searchsorted(right, limit, side="right").sum())
+    total = len(left) * len(right)
+    if total <= 331776:
+        assert count == sum(sum(row) <= 1e-10 for row in product(*offsets))
+    print("  X combinations", count, "/", total, f"({count/total:.4%})")
 
 
 def means(rows):
@@ -50,18 +69,22 @@ def audit(d, active):
     n_dir = d.groupby("a").size()
     assert len(n_dir) == 2
     draws = np.zeros((3, 999))
+    offsets = []
+    d["moves"] = d.groupby("cell").seconds.transform("nunique") > 1
     for _, cell in d.groupby("cell"):
         assert cell.ar.is_monotonic_increasing
-        excess, sampled = rotate(cell, rng)
+        excess, sampled, x_loss = rotate(cell, rng)
         d.loc[cell.index, ["both", "X", "E"]] = excess
-        d.loc[cell.index, "moves"] = cell.seconds.nunique() > 1
-        draws += sampled * len(cell) / (2 * n_dir[cell.a.iloc[0]])
+        weight = len(cell) / (2 * n_dir[cell.a.iloc[0]])
+        draws += sampled * weight
+        if cell.moves.iloc[0]:
+            offsets.append((x_loss - x_loss[0]) * weight)
 
     observed = ((d.cue - d.y)**2).groupby(d.a).mean().mean()
     ranks = (draws <= observed + 1e-10).sum(axis=1)
     both, x, e = means(d)
     share = (x + both - e) / 2
-    fixed = d[d.moves == False]  # noqa: E712
+    fixed = d[~d.moves]
     fixed_excess = (fixed.both / fixed.a.map(n_dir)).sum() / 2
     movable = len(d) - len(fixed)
     status = ("insufficient" if movable < 20 else
@@ -69,6 +92,7 @@ def audit(d, active):
     print("split" if active else "original", "cells", d.cell.nunique(),
           "movable X", movable, "observed", f"{observed:.6f}",
           "counts", *ranks, "excess", fmt([both, x, e]), status)
+    count_rotations(offsets)
     print("  contributions X E", fmt([share, both-share]),
           "constant-X cells (joint)", fmt([fixed_excess]))
     for a, sub in d.groupby("a"):
