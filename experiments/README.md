@@ -68425,3 +68425,14 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4737 · Mean within-coda IPI vs. opening interval (ICI1) in single-view S19A codas (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s19a-ipi-mean-vs-ici1.md) · [Frozen plan](s19a-ipi-mean-vs-ici1/plan.md) · [Score](s19a-ipi-mean-vs-ici1/score.py) · [Independent check](s19a-ipi-mean-vs-ici1/check.py) · [PR #4737](https://github.com/DenisSergeevitch/whales2human/pull/4737)
+
+```bash
+python3 experiments/s19a-ipi-mean-vs-ici1/score.py --self-test
+python3 experiments/s19a-ipi-mean-vs-ici1/score.py --data-dir "$DATA_DIR" --json-out /tmp/s19a-ipi-mean-vs-ici1.json
+python3 experiments/s19a-ipi-mean-vs-ici1/check.py --data-dir "$DATA_DIR" --json-in /tmp/s19a-ipi-mean-vs-ici1.json
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0178` (`p=0.7352`, `14` dates, `3173` codas), `CHECK_PASS max_diff=1.041e-17`.
