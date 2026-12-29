@@ -7,7 +7,7 @@ python3 season.py run RAW OUT [K N]             one small table for each recordi
 python3 season.py draw RAW OUT BLIND            pictures of all recordings with a whale and of 48 without, for two reviewers. The number stands in each picture
 python3 season.py controls OUT A.csv B.csv      how many of the 48 each reviewer calls sperm whale, nothing else. season.py answers OUT A.csv B.csv writes season-judged.csv, if it is eight at most
 python3 season.py count                         the rule, once
-python3 season.py beside PRESENCE.csv YEAR2016.csv BUOY OUT    what is told beside it. The two tables of ../oregon-seasons/monterey.py, the wind as ../oregon-seasons/weather.py tells, for 2016 to 2019, and OUT of run
+python3 season.py beside PRESENCE.csv YEAR2016.csv BUOY OUT    what is told beside it. The two tables of ../oregon-seasons/monterey.py, the five files of WIND, and OUT of run
 RAW, RAW2024 and OUT lie outside the repository, as in ../oregon-seasons
 """
 
@@ -39,7 +39,13 @@ MORE, WITHIN, SURE = 15, 12.5, 5  # points, for the three parts of the rule
 EARS = (0.93, 0.97, 0.92, 0.94, 1.00, 0.86)  # what our six tests of hearing left of the better season, for power()
 WRONG = 8  # of the 48 recordings without a whale. A reviewer who calls more of them sperm whale is asked again
 CONFIRMED = 211 / 446  # of all recordings with a whale of the two counts both reviewers confirm so many
-WIND = {y: weather.PINS[y] for y in (2016, 2017)} | {2018: "e67b948c0745b54096560a8d3eb7ba242fa37fcc027f6c3fa62928e1e8eb6016", 2019: "9daa9fb670724e98659c323c3b08cc166a4663b323453b777070115d263b71f0"}  # as weather.py
+WIND = {  # NDBC 46050, Stonewall Bank, 46 km away, https://www.ndbc.noaa.gov/data/historical/stdmet/46050hYEAR.txt.gz. The buoy beside the station has no wind before October 2016 and gaps after it
+    2015: "bf9974d21456b45c1af12c42a4cccf014b642026961d367205b1f284e66cb1d8",
+    2016: "233dc196f08f3376a6320fab5668b2e46a602e067e31187de64d6a9b5035763d",
+    2017: "63a615a917df4db51bb84fd133c44d28311a5b9dd078d5eb1934720d49110c58",
+    2018: "b4fc80bb9a833311c1dbf5442986afc9e8e72ca695750817aa805089bf331420",
+    2019: "f5e7b9332f0023142a7c358e3eb9803b234c4cad24db2abe4ae82010a86dafc6",
+}
 PAIRS = tuple((f"{y}, {DOWN}", f"{y}, {UP}") for y in YEARS)
 pilot.LIST, pilot.GATE, pilot.MEND, pilot.PAIRS, tell.PAIRS = "../oregon-days/season-pilot", False, True, PAIRS, PAIRS
 tell.SLOTS, tell.HOURS, tell.JUDGED = "../oregon-days/season", None, "../oregon-days/season-judged.csv"
@@ -278,7 +284,7 @@ def beside(presence, year, buoy, out):
     plan = q[(q.beside == "") & (q.season.str[-6:] != "August")]
     tell.beside(every[first & ~summer], plan)
     print("\nthe wind")
-    weather.told(plan, pilot.laid_in(), weather.buoy(buoy, WIND))
+    weather.told(plan, pilot.laid_in(), weather.buoy(buoy, WIND, 46050))
     after.rhythm(out, name="season-strict.csv")
     old = pd.read_csv(OLD / "months.csv")
     for title, k in (("the days of the plan and August", q[q.beside == ""]), ("all days", q)):
