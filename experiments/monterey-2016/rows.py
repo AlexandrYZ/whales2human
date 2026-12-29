@@ -1,7 +1,7 @@
 """The count of 2016 again from the rows in this folder, without the tables of finds, and its picture
 
-python3 rows.py pairs IN     writes pairs.csv: 245 days of 2016 and the same day of 2015 or 2017, both with 23 recorded hours or more. IN as in count.py
-python3 rows.py              the numbers of the page from 2016.csv, days.csv, rows-2016.csv, chance.csv, clocks.csv and pairs.csv, and years.png. Stops if they do not fit each other
+python3 rows.py pairs IN     writes pairs.csv: 245 days of 2016 and the same day of 2015 or 2017, both with 23 recorded hours or more, and hours.csv: the recorded hours of the 472 days. IN as in count.py
+python3 rows.py              the numbers of the page from 2016.csv, days.csv, rows-2016.csv, chance.csv, clocks.csv, pairs.csv and hours.csv, and years.png. Stops if they do not fit each other
 """
 
 import pathlib
@@ -20,6 +20,9 @@ if sys.argv[1:2] == ["pairs"]:
 
     p = pd.read_csv(pathlib.Path(sys.argv[2]) / "presence.csv")
     pd.DataFrame(count.pairs(p.date, pathlib.Path(sys.argv[2])), columns=["day_2016", "day_other"]).to_csv(HERE / "pairs.csv", index=False)
+    h = count.hours(pathlib.Path(sys.argv[2]))
+    days = sorted({x for f in ("proof", "2016", "other") for x in (HERE / f"days-{f}.txt").read_text().split()})
+    h.reindex(days).round(3).to_csv(HERE / "hours.csv", index_label="date", header=["hours"])
     sys.exit()
 
 
@@ -33,7 +36,8 @@ def listed(name):
     return (HERE / name).read_text().split()
 
 
-yes, clock = table("chance.csv").published, table("clocks.csv")
+chance, clock = table("chance.csv"), table("clocks.csv")
+yes, hours = chance.published, table("hours.csv").hours
 new, day, row = table("2016.csv"), table("days.csv"), table("rows-2016.csv")
 pair = pd.read_csv(HERE / "pairs.csv")
 lists = {"proof": listed("days-proof.txt"), "2016": listed("days-2016.txt"), "other": listed("days-other.txt")}
@@ -41,14 +45,34 @@ lists = {"proof": listed("days-proof.txt"), "2016": listed("days-2016.txt"), "ot
 # do the tables fit each other?
 assert len(yes) == 2640 and set(clock.index) == set(yes.index)
 assert sorted(new.index) == sorted(row.index) == sorted(lists["2016"]) and len(new) == 347
-assert set(day.index) == set().union(*lists.values()) and len(day) == 472
+assert set(day.index) == set().union(*lists.values()) == set(hours.index) and len(day) == 472 and hours.notna().all()
 assert all(set(day.index[[k in x.split() for x in day.lists]]) == set(v) for k, v in lists.items())
 assert (new.published == yes[new.index]).all() and ((day.intervals_theirs > 0) == (yes[day.index] > 0)).all()
 n16 = day.loc[new.index]
 assert ((n16.intervals_other_settings > 0) == (new.counted_alike > 0)).all() and (n16.intervals_other_settings == new[f"in_rows_{B}"]).all() and (n16.intervals_ours == new[f"in_rows_{A}"]).all()
 assert ((row[f"rows_{A}"] > 0) == (n16.intervals_ours > 0)).all() and ((row[f"rows_{B}"] > 0) == (n16.intervals_other_settings > 0)).all()
 
-print("The proof: the authors' finds and those of our copy with the authors' settings of each day")
+x = hours[new.index]
+print(f"The sound: {len(hours)} days, {(hours < 24).sum()} of them with less than 24 recorded hours. Of 2016 {len(x)} days, {(x < 24).sum()} with less than 24 hours, {(x < 12).sum()} with less than 12, together {x.sum():,.0f} hours")
+year = yes.index.str[:4]
+print("\nThe authors' tables by year: finds a day, median, and percent of days with whales. By chance, if every find moves by up to half a second (shifted) or gets a new place (mixed): percent of all days, and of days without whales as published")
+g, no = chance.groupby(year), chance[yes == 0].groupby(year[yes == 0])
+print(
+    pd.DataFrame(
+        {
+            "finds": g.finds.median().round(),
+            "whales": 100 * g.published.mean(),
+            "shifted": 100 * g.shifted.mean(),
+            "mixed": 100 * g.mixed.mean(),
+            "shifted_no": 100 * no.shifted.mean(),
+            "mixed_no": 100 * no.mixed.mean(),
+        }
+    )
+    .round(1)
+    .to_string()
+)
+
+print("\nThe proof: the authors' finds and those of our copy with the authors' settings of each day")
 bad = (day.finds_the_same < 0.999 * day[["finds_theirs", "finds_ours"]].max(axis=1)) | ((day.intervals_theirs > 0) != (day.intervals_ours > 0))
 for k, most in (("proof", 0), ("2016", 3), ("other", 1)):
     g = day.loc[lists[k]]
@@ -58,7 +82,6 @@ for k, most in (("proof", 0), ("2016", 3), ("other", 1)):
 
 alike = yes.copy()
 alike[new.index] = new.counted_alike
-year = yes.index.str[:4]
 
 
 def share(x):
@@ -73,6 +96,11 @@ n = int(new.counted_alike.sum())
 print(f"2016: {n} of 347. By the rule: " + ("it keeps the largest share" if n >= 177 else "it does not have the largest share" if n <= 170 else "too close to call"))
 other = int(yes[pair.day_other].sum())
 print(f"{len(pair)} pairs of days on one hydrophone: 2016 {int(yes[pair.day_2016].sum())} as published, {int(alike[pair.day_2016].sum())} counted alike, 2015 and 2017 {other}")
+
+print("\nThe other way round: days of other years with the settings of 2016")
+for name, g in (("the hydrophone of 2016", [x for x in lists["other"] if x < "2017-06-13"]), ("its successor", [x for x in lists["other"] if x > "2017-06-13"])):
+    x, y = yes[g] > 0, day.intervals_other_settings[g] > 0
+    print(f"   {name}: {len(g)} days, whales on {x.sum()} as published and on {y.sum()} with the settings of 2016, from no to yes {(~x & y).sum()}, from yes to no {(x & ~y).sum()}")
 
 print("\nThe days of 2016 that change, and those that stay yes. Rows of equal distances under the settings that gave the yes")
 lost, won, kept = new.published > new.counted_alike, new.published < new.counted_alike, (new.published > 0) & (new.counted_alike > 0)

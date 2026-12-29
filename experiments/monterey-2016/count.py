@@ -105,11 +105,16 @@ def front(yes, folder):
     return month.corr(line), (month - month.groupby(usual).transform("mean")).corr(line - line.groupby(usual).transform("mean"))
 
 
+def hours(folder):
+    """Recorded hours of each day"""
+    m = scipy.io.loadmat(folder / "recording_time.mat")["D"][0, 0]
+    return pd.Series(m[1][43].sum(axis=1) / 720, pd.to_datetime(m[4].ravel() - 719529, unit="D").strftime("%Y-%m-%d"))
+
+
 def pairs(index, folder):
     """The same days of the calendar on the same hydrophone, August to December 2015 and January to May 2017 beside 2016, with 23 recorded hours or more on both"""
-    m = scipy.io.loadmat(folder / "recording_time.mat")["D"][0, 0]
-    hours = pd.Series(m[1][43].sum(axis=1) / 720, pd.to_datetime(m[4].ravel() - 719529, unit="D").strftime("%Y-%m-%d"))
-    full = set(hours.index[hours >= 23]) & set(index)
+    h = hours(folder)
+    full = set(h.index[h >= 23]) & set(index)
     return [(f"2016{x[4:]}", x) for x in sorted(full) if ("2015-08" <= x < "2016" or "2017" <= x < "2017-06") and f"2016{x[4:]}" in full]
 
 
@@ -124,9 +129,7 @@ def tell(out, tables, folder):
     print(f"      from yes to no {int((was & ~now).sum())}, from no to yes {int((~was & now).sum())}. Our copy with the settings of 2016: {int((old > 0).sum())} days")
     for y, g in p.groupby("year"):
         print(f"      {y}: {100 * g.yn.mean():.1f}% of {len(g)} days as published")
-    print(
-        "BY THE RULE:", "2016 keeps the largest share of days with whales" if n >= 177 else "2016 does not have the largest share once all years are counted alike" if n <= 170 else "too close to call"
-    )
+    print("BY THE RULE:", "2016 keeps the largest share of days with whales" if n >= 177 else "2016 does not have the largest share once all years are counted alike" if n <= 170 else "too close to call")
     both = pairs(p.index, folder)
     a, b = [x for x, _ in both], [x for _, x in both]
     print(f"Same hydrophone, same days of the calendar, {len(both)} pairs: 2016 {int(was[a].sum())} as published and {int(now[a].sum())} counted alike, 2015 and 2017 {int(p.yn[b].sum())}")
@@ -139,16 +142,12 @@ def tell(out, tables, folder):
     for name, yes in (("published", p.yn), ("2016 counted alike", fresh), ("without 2016", p.yn[p.year != 2016])):
         r, s = front(yes, folder)
         print(f"{name}: January less July {season(yes):.1f} points, Figure 6 for California r {r:.2f}, without the usual season {s:.2f}")
-    pd.DataFrame({"published": was.astype(int), "counted_alike": now.astype(int), "in_rows_settings_of_2016": old, "in_rows_settings_of_other_years": new}).sort_index().to_csv(
-        HERE / "2016.csv", index_label="date"
-    )
+    pd.DataFrame({"published": was.astype(int), "counted_alike": now.astype(int), "in_rows_settings_of_2016": old, "in_rows_settings_of_other_years": new}).sort_index().to_csv(HERE / "2016.csv", index_label="date")
     other = [x for x in listed("days-other.txt") if (out / f"{x}.npz").exists()]
     for name, g in (("the hydrophone of 2016", [x for x in other if x < "2017-06"]), ("its successor", [x for x in other if x > "2017-06"])):
         if g:
             a, b = p.yn[g] > 0, pd.Series({x: rows(out, x, "OLD") > 0 for x in g})
-            print(
-                f"Other years, {name}: whales on {int(a.sum())} of {len(g)} days as published, on {int(b.sum())} with the settings of 2016, from no to yes {int((b & ~a).sum())}, from yes to no {int((a & ~b).sum())}"
-            )
+            print(f"Other years, {name}: whales on {int(a.sum())} of {len(g)} days as published, on {int(b.sum())} with the settings of 2016, from no to yes {int((b & ~a).sum())}, from yes to no {int((a & ~b).sum())}")
 
 
 if __name__ == "__main__":
