@@ -4,25 +4,44 @@ Owner: @crimeacs, with Claude Code. Sound: [S09 WhaleSonic](../../SOURCES.md#s09
 
 Microphones that hear the same click at different times know roughly where it came from. We asked whether the echoes from the surface and the seabed, over a known seabed map, bring the place closer.
 
-## Three microphones: passed a fixed test on new sound
+## Three microphones: passed a fixed test on two dates
 
-11 January 2024, seconds 9000 to 10500, chosen by the clock and not opened before.
+The same rule, programs and echo weight on both. Neither stretch was opened before its rule was written.
 
-| Tracks counted equally, 12 tracks, 49 places | Three alone | Sound before each click (control) | With echoes |
-| --- | ---: | ---: | ---: |
-| **Within 200 m of the four-buoy place** | .65 | .74 | **.97** |
-| Typical miss | 128 m | 106 m | 58 m |
-| 90% area holds the place | .99 | 1.00 | 1.00 |
+| Tracks counted equally | 11 January 2024 | 29 December 2023 |
+| --- | ---: | ---: |
+| Places, tracks | 49, 12 | 47, 9 |
+| **Within 200 m of the four-buoy place:** three alone | .65 | .79 |
+| the same with sound before each click (control) | .74 | .76 |
+| the same **with echoes** | **.97** | **.98** |
+| Gain over three alone (95% over tracks) | .32 (.13 to .53) | .19 (.02 to .41) |
+| Gain over the control | .23 (.10 to .39) | .22 (.05 to .45) |
+| Lowest gain without one track, over alone and control | .25, .16 | .09, .12 |
+| Typical miss: alone, control, echoes | 128, 106, 58 m | 213, 168, 77 m |
+| 90% area holds the place, neighbouring squares allowed | 1.00 | 1.00 |
+| **90% area holds the exact 25 m square** | **not known** | **.83** |
 
-- Gain over three alone .32 (95% over tracks .13 to .53), better on 7 tracks, same on 5, worse on none. Over the control .23 (.10 to .39).
-- **Rule, fixed before the sound was opened:** .10 or more above both; both stay above 0 without any one track; the area holds the place in .80 or more; no verdict under 6 tracks or if three alone reach .90.
-- **The three microphones sort the clicks by themselves** (`whale3.py`): the likeliest pair of arrival differences on a 50 m grid, then 12 or more clicks heard at all three within 2 ms. 83% were clicks that the four buoys also gave to that whale. The fourth buoy serves only to check: both differences within 3 ms and 8 clicks the same.
-- Echo weight .3, chosen on seconds 3600 to 5100. There: .74 alone, .72 control, .97 with echoes (88 places). The rule was shaped on it, so it is no evidence.
-- **Before the real echoes were opened:** made-up untidy echoes passed 10 of 10, echoes of another whale 0 of 10, the control did not pass.
+- **Rule, fixed before the sound was opened:** .10 or more above both; both stay above 0 without any one track; the area holds the place in .80 or more; no verdict under 6 tracks or if three alone reach .90. `check3.py` and `rule3.py` apply all of it.
+- **Correction, after review by @DenisSergeevitch:** our program counted the area as right when it held the square of the four-buoy place *or one of its eight neighbours*, a tolerance of 25 to 35 m that we had not stated. Counted for the exact square, 29 December gives .83 and still passes. With the sound before the clicks it is .80 and with three alone .81, so the area is a little too small in all three. For 11 January the exact count needs the sound again, which we had deleted. **Until then the third condition is not shown for that date.**
+- **29 December leans on one track.** Track 11 has two places and goes from 0 to 1. Without it the gain over three alone is .09. On 5 of the 9 tracks three microphones were already right each time.
+- 11 January: seconds 9000 to 10500, chosen by the clock. 29 December: seconds 300 to 1800, chosen from the archive's overview text (four buoys about 600 m apart, deep water, many sperm whales, before orca calls begin). Another place in the same fjord system, about 2 km east of Haukøya.
+- **The three microphones sort the clicks by themselves** (`whale3.py`): the likeliest pair of arrival differences on a 50 m grid, then 12 or more clicks heard at all three within 2 ms. For each pick we took the share of its clicks that the four buoys also gave to that whale. The median over picks is .83 on 11 January and .85 on 29 December. The fourth buoy serves only to check: both differences within 3 ms and 8 clicks the same.
+- Echo weight .3, chosen on seconds 3600 to 5100 of 11 January. There: .74 alone, .72 control, .97 with echoes (88 places). The rule was shaped on it, so it is no evidence.
+- **Before the real echoes were opened,** on each date: made-up untidy echoes passed 10 of 10, echoes of another whale 0 of 10, the control did not pass.
 
-**What it cannot show.** Same day, place and buoys as the sound the rule was shaped on, perhaps some of the same whales. 113 of 162 picks had no four-buoy place and could not be checked. Six tracks have one or two places. The four-buoy place uses the arrival times of the three microphones too, but no echoes, so it flatters "three alone" and not the echoes. The rule was written on our computer, not in public.
+**What it cannot show.** Two dates, one fjord system, the same four buoys. 11 January is the day and place on which the rule was shaped, perhaps with some of the same whales. 113 of 162 picks and 66 of 113 had no four-buoy place and could not be checked. Five of the 12 tracks and two of the 9 have one or two places. The four-buoy place uses the arrival times of the three microphones too, but no echoes, so it flatters "three alone" and not the echoes. The rules were written on our computer, not in public.
 
-Count again: `python3 -I experiments/echo-places/check3.py`, standard library, from [three_cases.csv](three_cases.csv).
+### Check it
+
+| What | How |
+| --- | --- |
+| Count again | `python3 -I experiments/echo-places/check3.py`, standard library, from [three_cases.csv](three_cases.csv) |
+| **29 December from the sound, without the 28 GB file** | `python3 experiments/echo-places/recheck3.py`, numpy, scipy and h5py, seconds. It computes every place and area again from [excerpt_dec29.hdf5](excerpt_dec29.hdf5) (3.8 MB: averaged sound after and before the clicks, buoy tracks, seabed map patch) and the click times |
+| Each pick: file, seconds, microphones, track, four-buoy place | [picks.csv](picks.csv), both dates |
+| Click times of each pick, by three and by four buoys | [pick_clicks.csv](pick_clicks.csv), both dates, in seconds of the file |
+| The original sound of 29 December | [sound_dec29.csv](sound_dec29.csv): byte range and SHA-256 for each buoy, channel and 100 s. The sum is over the compressed pieces in order of time (`pin.py`) |
+
+The excerpt is adapted from WhaleSonic, Rychen et al., CC BY 4.0. Its SHA-256 is `923b5763565265ad948a712bff57dee78e79063df27feab8210206be0c3fb2f5`. The averaging itself (`stack` in `whale_echo.py`) can be checked only with the original sound.
 
 ## Two microphones: passed one evening, not the next
 
@@ -31,13 +50,15 @@ Count again: `python3 -I experiments/echo-places/check3.py`, standard library, f
 | Tracks counted equally | 1 January | 11 January |
 | --- | ---: | ---: |
 | 90% area with echoes, against without | .28 | **.52** (.50 or less needed) |
-| 90% area holds the four-buoy place | .99 | .89 |
+| 90% area holds the four-buoy place or a neighbouring square | .99 | .89 |
 | Change of the log probability of that place | +1.89 | +0.72 |
 | Typical miss, two microphones alone | 940 m | 1,478 m |
 | Typical miss, with echoes | 109 m | 465 m |
 | **Control: typical miss with the sound just before each click** | 713 m | **521 m** |
 | Tracks, cases | 7, 198 | 13, 108 |
 | Fixed test | passed | **not passed** |
+
+The count for the exact square is not known for these two evenings, so read "passed" on 1 January with that tolerance.
 
 **The control matters most.** Sound before a click cannot hold that click's echoes. On 1 January it did not help much. On 11 January it brought the place almost as close as the real echoes. So the better place is not shown there. The smaller area is (.52 against .81 for the control).
 
@@ -113,6 +134,8 @@ python3 whale3.py score jan11b .3 fwd
 python3 rule3.py jan11b score
 ```
 
+From the sound, 29 December: `whale4_fetch.py 28211313439`, then the same steps with `NORWAY_FILE=$ECHO_DATA/dec29.hdf5 NORWAY_MID=1050`, `truth 300 1800 dec29` and the name `dec29`. `strict3.py dec29` counts the exact square.
+
 ## Next
 
-Three microphones on another evening. Anyone may take it.
+The exact count for 11 January, and three microphones in another region. Anyone may take the second.

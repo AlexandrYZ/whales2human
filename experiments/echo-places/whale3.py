@@ -46,7 +46,7 @@ def main():
                 e=max(abs(np.median(o['T'][:,x['s'][n]]-o['T'][:,a])-x['d'][n-1]) for n in(1,2));n=(np.abs(x['T'][:,a][:,None]-o['T'][:,a][None]).min(1)<5e-4).sum()
                 if e<.003 and n>=8 and(b is None or n>b[0]):b=(n,k,o)
             if b:L.append(dict(w=x['w'],k=b[1],s=x['s'],T=x['T'],q=b[2]['q'],xy=b[2]['q'][:2]-M0,tr=lab[x['w'],b[1]],share=b[0]/len(x['T'])))
-        g=groups(tr['Tr']) if tr['Tr'] else [];pickle.dump(L,open(CD+nm+'_three.pkl','wb'));print('picks by three microphones',len(S),'| checkable',len(L),'| clicks the same',round(float(np.median([l['share'] for l in L])),2),'| merged tracks',dict(zip(*[v.tolist() for v in np.unique([g[l['tr']] for l in L],return_counts=True)])),'| four-buoy places to find',sum(1 for (w,k) in lab if w%30==0 and R[w][k]['n']>=8),'found by a triple',len({(l['w'],l['k']) for l in L}))
+        g=groups(tr['Tr']) if tr['Tr'] else [];pickle.dump(L,open(CD+nm+'_three.pkl','wb'));print('picks by three microphones',len(S),'| checkable',len(L),'| clicks shared with the four-buoy place, median over picks',round(float(np.median([l['share'] for l in L])),2),'| merged tracks',dict(zip(*[v.tolist() for v in np.unique([g[l['tr']] for l in L],return_counts=True)])),'| four-buoy places to find',sum(1 for (w,k) in lab if w%30==0 and R[w][k]['n']>=8),'found by a triple',len({(l['w'],l['k']) for l in L}))
         return
     LAM=[float(v) for v in sys.argv[3].split(',')];kinds=sys.argv[4:];L=pickle.load(open(CD+nm+'_three.pkl','rb'));g=groups(tr['Tr']);rg=np.random.default_rng(int(os.environ.get('SEED',5)))
     J=[(i,r,b) for i,l in enumerate(L) for r in l['s'] for b in sorted({'back' if k in('back','plant') else 'fwd' for k in kinds})]
