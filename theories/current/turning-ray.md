@@ -12,6 +12,14 @@ gives only 4.862 ms on one side. We cannot certify the proposed
 15 ms margin there. The estimates are lower bounds under the
 model. Neither is a measured response latency.
 
+**An unresolved bearing on 31 October.** In a [split-frequency
+check](../../experiments/turning-ray/bands.md), two accepted estimates
+on the same peak were 31.3862° apart. Both cannot be within 5° of
+the same ray. Three competing lags involving one hydrophone suffice
+to bring the estimates together when selected using the broad band.
+That choice does not establish which path arrived first. The other
+date had insufficient high-frequency coverage.
+
 **What would decide applicability?** Get independent evidence of
 the earliest arrivals and their bearings at the two arrays.
 Check that both fit the same source pair, horizontal geometry and

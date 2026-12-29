@@ -12,6 +12,12 @@ delay left both cases open at a 15 ms margin. This tightens a
 conditional limit on timing. It does not measure an animal's
 reaction time.
 
+**The direction assumption remains unresolved in the surviving case.**
+A [frequency check on four original recordings](bands.md) finds
+two accepted directions 31.3862° apart at one peak on 31 October.
+The disagreement can disappear under another choice of correlation
+peaks. We cannot establish which bearing describes the earliest path.
+
 [Plan](plan.md) · [Derivation and counterexample](proof.md) ·
 [Output](results.txt) · [Open question](../../theories/current/turning-ray.md)
 
@@ -84,9 +90,9 @@ heading uncertainty, 5° ray cap and a 6° horizontal bearing cap
 on the measured elevation subset up to 30°. Retain 20 m receiver
 offset, 20 m/s movement, and the original joint geometry screen.
 All three readings must still bound the bearing of the **shortest
-path**. A later echo may violate that condition. We do not
-re-estimate directions, certify the baseline or recalibrate the
-arrays. The [proof](proof.md) includes a case with horizontal
+path**. A later echo may violate that condition. The follow-up
+remeasures local directions only. It cannot certify the baseline
+or recalibrate the arrays. The [proof](proof.md) includes a case with horizontal
 speed variation where the new inequality fails.
 
 Neither pulse could have triggered the other **in that pair**
@@ -131,6 +137,6 @@ python3 -IB experiments/turning-ray/physics.py
   See the [two-station credits](../../SOURCES.md#s4535-two-station-timing).
   The horizontal energy check also draws on
   [T-4581](https://github.com/DenisSergeevitch/whales2human/pull/4581).
-  NCEI access and citation terms apply to the source. We used
-  published derived summaries only. No sound or source tables
-  redistributed.
+  NCEI access and citation terms apply to the source. The timing
+  calculation uses published summaries. The [frequency follow-up](bands.md#replay)
+  uses four original FLAC files. No sound or source tables redistributed.
