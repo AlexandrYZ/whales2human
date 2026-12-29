@@ -75,11 +75,10 @@ def audit(rows, panels):
             intercept = method == "raw"
             others = [panel for day, panel in panels.items() if day != date]
             train = np.concatenate(others if intercept else [p - p.mean(axis=0) for p in others])
-            reference, sse, errors, shifts = [], [], [], {}
+            sse, errors, shifts = [], [], {}
             for n_features in (2, 4):
                 beta = fit(train, n_features, intercept)
                 pred = forecast(test, beta, intercept)
-                reference.append(pred)
                 loss = (test[:, 0] - pred) ** 2
                 errors.append(loss)
                 sse.append(float(loss.sum()))
