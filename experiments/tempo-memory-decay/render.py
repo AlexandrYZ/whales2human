@@ -148,7 +148,7 @@ All 95% date-cluster bootstrap intervals (`B_boot = {data['b_boot']}`, `{data['b
 
 Because the correlation denominator $\\sqrt{{(\\sum e_t^2)(\\sum e_{{t+k}}^2)}}$ varies across permutations, the closed-form ratio of expected sums $r_{{\\text{{null\\_ratio\\_approx}}}}(k) = \\mathbb{{E}}[\\sum e_t e_{{t+k}}] / \\sqrt{{\\mathbb{{E}}[\\sum e_t^2]\\mathbb{{E}}[\\sum e_{{t+k}}^2]}}$ is an approximation to $\\mathbb{{E}}[r_{{\\text{{perm}}}}(k)]$ (for a single centered run $[-1,-1,-1,-1,-1,5]$ at lag 5, $\\mathbb{{E}}[r_{{\\text{{perm}}}}] = +1/3$ whereas the ratio formula gives $-1/5$; verified in `score.py --self-test`). Across all 9 specifications, switching bootstrap and LODO from the ratio approximation to consistent within-draw shuffles produces max absolute differences of **{ras['max_abs_headline_null_diff']:.4f}** (headline null), **{ras['max_abs_lodo_fold_diff']:.4f}** (LODO lag folds), **{ras['max_abs_lodo_range_diff']:.4f}** (LODO ranges including $\\Delta_{{\\text{{decay}}}}$ and $r_{{2|1}}$), and **{ras['max_abs_ci95_bound_diff']:.4f}** (95% CI bounds, largest on `S19A_primary` $r_{{2|1}}$ lower bound `{s19['ci95']['pacf2'][0]:+.4f}` vs. `{s19['ci95_ratio_approx']['pacf2'][0]:+.4f}`), with **{ras['n_specs_regime_changed']}/9 classification changes**.
 
-| Specification | Max $|\\bar{{r}}_{{\\text{{perm}}}} - r_{{\\text{{ratio}}}}|$ | Max LODO lag fold diff | Max LODO range diff | Max 95% CI bound diff | Regime (shuffles vs. ratio) |
+| Specification | Max $\\lvert \\bar{{r}}_{{\\text{{perm}}}} - r_{{\\text{{ratio}}}} \\rvert$ | Max LODO lag fold diff | Max LODO range diff | Max 95% CI bound diff | Regime (shuffles vs. ratio) |
 | --- | ---: | ---: | ---: | ---: | --- |
 {approx_rows}
 
