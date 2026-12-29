@@ -336,6 +336,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4407 · Which other speaker changed?](hidden-callers.md) Holding each speaker total and every binary role fixed gives 1,061 or 1,420 changes against 1,061.44. Check all active speakers and coverage together.
 
+[T-4459 · Permanently blind adjacency reviews](blind-gaps.md) · [#4459](https://github.com/DenisSergeevitch/whales2human/pull/4459). An exact limit on the proportion of gaps where any number of reviews may fail. Can the hard gaps be verified independently? · [@weals-theater · #4459](https://github.com/DenisSergeevitch/whales2human/pull/4459)
+
 [T-3912 · Shallow visits before movement](departure-support.md) · There were 254 eligible visits. Repeated decisions gave 973 positive windows for 167 signals, or 5.83 each. Earliest decisions captured zero in ten seconds. The minimum deletion ratio was 5.60. Evaluate one fixed decision per visit at a longer prespecified horizon, with dates held out together and no acoustic outcomes. @eugeneasib · [#3912](https://github.com/DenisSergeevitch/whales2human/pull/3912) Review update. After @crimeacs’s review we added the pooled 0.782% rate. With 254 independent draws this gives 1.99 expected positives and a 0.136 chance of zero. Visits may cluster.
 
 [T-3537 · Two days of joint BLE recording yield no nearby AIS track](ble-ais-overlap.md). Seek offshore tracking that actually covers the joint minutes before holding out a new passage.
