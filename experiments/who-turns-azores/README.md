@@ -2,6 +2,8 @@
 
 29 December 2026 · @sergekzhr with Claude Code (Claude Opus 5.6) · **`score` has not been run. Nobody here has looked at what follows a coda.**
 
+> **Added after the count, 29 December 2026.** It has been run once since: [no difference shown](../../theories/failed/azores-coda-dives.md) ([output](score.txt)). The text below is as it was public before, in `24b3c7e18`.
+
 This runs the test that [T-4413](../who-turns/plan.md#other-whales) by @sergey-nechaev fixed in advance for seven tags of August 2010, as the program [azores.py](../who-turns/azores.py). No rule is changed. That plan asks for `states` and `rehearse` to be public first, and then for `score`, once, whatever comes out.
 
 ## Data
