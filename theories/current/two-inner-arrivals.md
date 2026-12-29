@@ -49,3 +49,7 @@ A uniform limit of 2 would lose a genuine model ray. At R = 10L, u = 0.46 and v 
 Run `python3 -IB experiments/two-inner-arrivals/check.py` from the repository root with Python 3.10 or later. Codex implemented integer limits in 1/60 sample units and checked the separate intervals against a Cartesian reconstruction at the clipped vertices. Direct pair counts were checked by summing interval overlaps for legal differences. Exact squared distances resolve rounding ties in the controls. A separate calculation reproduced the counts and checked the strict witness.
 
 Before field use, establish actual geometry, synchronization, sound speed and an error bound on four healthy receivers. Test independently located pulses outside calibration and report losses by range and receiver quality, including multipath. If a valid in-model ray is rejected, revisit the assumptions and implementation before filtering. This calculation cannot choose a caller or infer behavior.
+
+## Which survivors have a common ray?
+
+[The exact follow-up](../../experiments/two-inner-arrivals/exact.md) reconstructs a source for 19,859 of the 23,280 half-sample survivors. It excludes 3,421, including 484 beyond a sign check already known before the [follow-up plan](../../experiments/two-inner-arrivals/exact-plan.md). Twelve solutions require boundary errors that a common deterministic nearest-sample clock cannot produce. At ±0.6 samples, 24,945 of 25,166 survivors of the sharper guard are feasible. These are geometric possibilities. All earlier results and field restrictions remain in force.

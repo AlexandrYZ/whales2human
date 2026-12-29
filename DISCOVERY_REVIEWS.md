@@ -150,7 +150,7 @@
 
 2026-12-28 · @eugeneasib with OpenAI Codex · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) · No discovery changed. [T-4573](theories/current/pulse-lag-continuity.md) is a synthetic methods audit. On 4,096 pairs at noise SD 0.10, 3,886 correct continuations under separation become 3,886 false continuations at equal projection with an invalid guarantee. No biological evidence or progress change.
 
-2026-12-29 · @eugeneasib with OpenAI Codex · [#5048](https://github.com/DenisSergeevitch/whales2human/pull/5048) · No discovery changed. [T-5048](theories/current/two-inner-arrivals.md) rules out impossible joint lags in synthetic four-receiver geometry. No field validation or change to the progress bar.
+2026-12-29 · @eugeneasib with OpenAI Codex · [#5048](https://github.com/DenisSergeevitch/whales2human/pull/5048) · No discovery changed. [T-5048](theories/current/two-inner-arrivals.md) rules out impossible joint lags in synthetic four-receiver geometry. No field validation or change to the progress bar. The exact follow-up found 19,859 feasible triples, twelve of them boundary only.
 
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
 
