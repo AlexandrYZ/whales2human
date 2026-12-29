@@ -10,7 +10,7 @@ c = pd.read_csv(path("s19a.csv"), usecols=["Tag", "Focal", "Whale", "nClicks"])
 c.index += 2  # physical lines in S19A
 c["day"] = c.Tag.str[2:].map(dates("S19A"))
 assert c.day.notna().all()
-print("S19A views, tags, encounters:", len(c), c.Tag.nunique(), c.day.nunique())
+print("S19A views, tags, dates:", len(c), c.Tag.nunique(), c.day.nunique())
 print("Days with at least three annotated tags (not evidence of synchrony):", int((c.groupby("day").Tag.nunique() >= 3).sum()))
 p = pd.read_csv(path("coda-pairs.csv"), usecols=["table", "line", "other_line", "part"])
 p = p[p.table == "S19A"]

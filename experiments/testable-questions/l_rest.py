@@ -39,7 +39,7 @@ for d in sorted({day[t] for t in records}):
 
 def totals(label, tags):
     days = {day[t] for t in tags}
-    print(f"{label}: {len(tags)} on {len(set(tags))} tags, {len(days)} dates, {len({cluster[d] for d in days})} encounter blocks")
+    print(f"{label}: {len(tags)} on {len(set(tags))} tags, {len(days)} dates, {len({cluster[d] for d in days})} blocks of dates")
 
 
 raw = [t for t, (_, bouts, *_) in records.items() for _ in bouts]

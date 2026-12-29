@@ -1,4 +1,4 @@
-"""Counts exchanges of one long coda pattern by one voice or several, with both whales tagged long enough to see a dive. Opens no outcome: no depth and no dive.
+"""Counts exchanges of one long coda pattern by one putative voice or several, with both whales tagged long enough to see a dive. Opens no outcome: no depth and no dive.
 
 Usage: python3 -B a_dive.py IN
 Views of several recorders are never added up as separate follows.

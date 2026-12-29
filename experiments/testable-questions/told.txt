@@ -53,7 +53,7 @@ Credits are not verified callers. Independent range in quiet and complete coda c
 Separated pairs not already closing, quiet matches, eligible encounters and fresh subset unknown.
 
 $ python3 -B f_alarm.py IN
-Monterey, T-2734, screened encounters (not exposures at whales)
+Monterey, T-2734, screened alarms (not exposures at whales)
 Either window: 38 ; both blind image readers positive: 21
 Hour after: prior train, coverage and background screen: 32
 Also both readers positive: 19
@@ -80,27 +80,27 @@ S299R has no slow-click labels. Marked S300F plots do not identify callers.
 Matched quiet ascents with known pair geometry, independent and fresh contrasts: unknown.
 
 $ python3 -B h_overlap.py IN
-S19A views 3933 on 14 encounters
-T-3074 links 461 on 5 encounters
-One whole link only 445 on 5 encounters
-Exactly one wearer credit 213 on 4 encounters
-Same count, length within 5 ms, median pulse spacing within 0.10 ms (3+ per view) 159 on 4 encounters
-S19A 30s blocks with two signatures: 7 on 2 encounters
+S19A views 3933 on 14 dates
+T-3074 links 461 on 5 dates
+One whole link only 445 on 5 dates
+Exactly one wearer credit 213 on 4 dates
+Same count, length within 5 ms, median pulse spacing within 0.10 ms (3+ per view) 159 on 4 dates
+S19A 30s blocks with two signatures: 7 on 2 dates
   two calls each, shifts possible: 5 blocks by date {'2015-04-01': 3, '2015-03-31': 2} ; omit busiest: 1 dates
-S19A 60s blocks with two signatures: 9 on 3 encounters
+S19A 60s blocks with two signatures: 9 on 3 dates
   two calls each, shifts possible: 5 blocks by date {'2015-04-01': 3, '2015-03-31': 2} ; omit busiest: 1 dates
 Tag coverage outside listed marks and independent localisation missing; proxy only.
-S08 straight-leg group assignments 507 on 1 encounters
-Reliable pulse spacing 233 on 1 encounters
-After possible echo exclusions 232 on 1 encounters
-S08 30s interior with follow-up room 198 on 1 encounters
-S08 30s blocks with two signatures: 12 on 1 encounters
+S08 straight-leg group assignments 507 on 1 dates
+Reliable pulse spacing 233 on 1 dates
+After possible echo exclusions 232 on 1 dates
+S08 30s interior with follow-up room 198 on 1 dates
+S08 30s blocks with two signatures: 12 on 1 dates
   two calls each, shifts possible: 0 blocks by date {} ; omit busiest: 0 dates
-S08 60s interior with follow-up room 200 on 1 encounters
-S08 60s blocks with two signatures: 9 on 1 encounters
+S08 60s interior with follow-up room 200 on 1 dates
+S08 60s blocks with two signatures: 9 on 1 dates
   two calls each, shifts possible: 2 blocks by date {'2017-07-19': 2} ; omit busiest: 0 dates
-S08 #1437 directions only, no second pulse measure in the table 1052 on 4 encounters
-Provisional only, no gap or echo mask: #1437 30s blocks with two signatures: 67 on 4 encounters
+S08 #1437 directions only, no second pulse measure in the table 1052 on 4 dates
+Provisional only, no gap or echo mask: #1437 30s blocks with two signatures: 67 on 4 dates
   two calls each, shifts possible: 9 blocks by date {'2017-09-18': 5, '2017-07-16': 2, '2017-07-31': 2} ; omit busiest: 2 dates
 30 s proxy dates (not proven animals): 2 ; new: none; minimum two-sided exact sign p: 0.5
 60 s proxy dates (not proven animals): 3 ; new: none; minimum two-sided exact sign p: 0.25
@@ -108,7 +108,7 @@ Provisional only, no gap or echo mask: #1437 30s blocks with two signatures: 67 
 Schulz pp. 5–6 PDF, adjacent shares from printed counts: 6.6% 7.0%
 
 $ python3 -B i_who_answers.py IN
-S19A views, tags, encounters: 3933 23 14
+S19A views, tags, dates: 3933 23 14
 Days with at least three annotated tags (not evidence of synchrony): 1
 T-3074 links: 461 on 5 days
 Whole shared cues 448 on 5 dates: {'2015-03-31': 254, '2014-04-29': 94, '2015-04-01': 70, '2015-03-19': 20, '2016-05-12': 10}
@@ -158,54 +158,54 @@ No calibrated aspect or complete audibility in these tables. Decoys match rhythm
 Prior use: compare date list to theories/current/vowel-match.md:74–75. No new recordings in this join.
 
 $ python3 -B l_rest.py IN
-Dominica S06 v2 / T-1632 contiguous drift stretches (one potential edge per side): 67 on 10 tags, 7 dates, 6 encounter blocks
+Dominica S06 v2 / T-1632 contiguous drift stretches (one potential edge per side): 67 on 10 tags, 7 dates, 6 blocks of dates
 Hours of labelled drift: 9.13
-Drift stretches on S01 deployments: 67 on 10 tags, 7 dates, 6 encounter blocks
-Drift stretches on S19A deployments: 67 on 10 tags, 7 dates, 6 encounter blocks
+Drift stretches on S01 deployments: 67 on 10 tags, 7 dates, 6 blocks of dates
+Drift stretches on S19A deployments: 67 on 10 tags, 7 dates, 6 blocks of dates
 
 start; 60 s each side. Same tag, same adjacent phases; no control reused within this test.
-On tag both sides: 67 on 10 tags, 7 dates, 6 encounter blocks
-Shallow, position ok, isolated edge: 33 on 8 tags, 7 dates, 6 encounter blocks
-Same deployment has a coda table: 33 on 8 tags, 7 dates, 6 encounter blocks
-With posture-only control: 29 on 8 tags, 7 dates, 6 encounter blocks
-Full edge audio in 47-clip S07 index: 0 on 0 tags, 0 dates, 0 encounter blocks
-Full clip audio at edge and control: 0 on 0 tags, 0 dates, 0 encounter blocks
+On tag both sides: 67 on 10 tags, 7 dates, 6 blocks of dates
+Shallow, position ok, isolated edge: 33 on 8 tags, 7 dates, 6 blocks of dates
+Same deployment has a coda table: 33 on 8 tags, 7 dates, 6 blocks of dates
+With posture-only control: 29 on 8 tags, 7 dates, 6 blocks of dates
+Full edge audio in 47-clip S07 index: 0 on 0 tags, 0 dates, 0 blocks of dates
+Full clip audio at edge and control: 0 on 0 tags, 0 dates, 0 blocks of dates
 Posture matches without largest block: 19
 If every posture block qualified, minimum two-sided exact sign p: 0.03125
 80% power would require directional probability 0.9635 (grid 0.0001).
 S01/S19A continuous coda audit missing. True two-sided coverage, audited controls, eligible and fresh follows unknown.
 
 end; 60 s each side. Same tag, same adjacent phases; no control reused within this test.
-On tag both sides: 67 on 10 tags, 7 dates, 6 encounter blocks
-Shallow, position ok, isolated edge: 33 on 8 tags, 7 dates, 6 encounter blocks
-Same deployment has a coda table: 33 on 8 tags, 7 dates, 6 encounter blocks
-With posture-only control: 28 on 8 tags, 7 dates, 6 encounter blocks
-Full edge audio in 47-clip S07 index: 0 on 0 tags, 0 dates, 0 encounter blocks
-Full clip audio at edge and control: 0 on 0 tags, 0 dates, 0 encounter blocks
+On tag both sides: 67 on 10 tags, 7 dates, 6 blocks of dates
+Shallow, position ok, isolated edge: 33 on 8 tags, 7 dates, 6 blocks of dates
+Same deployment has a coda table: 33 on 8 tags, 7 dates, 6 blocks of dates
+With posture-only control: 28 on 8 tags, 7 dates, 6 blocks of dates
+Full edge audio in 47-clip S07 index: 0 on 0 tags, 0 dates, 0 blocks of dates
+Full clip audio at edge and control: 0 on 0 tags, 0 dates, 0 blocks of dates
 Posture matches without largest block: 18
 If every posture block qualified, minimum two-sided exact sign p: 0.03125
 80% power would require directional probability 0.9635 (grid 0.0001).
 S01/S19A continuous coda audit missing. True two-sided coverage, audited controls, eligible and fresh follows unknown.
 
 start; 30 s each side. Same tag, same adjacent phases; no control reused within this test.
-On tag both sides: 67 on 10 tags, 7 dates, 6 encounter blocks
-Shallow, position ok, isolated edge: 51 on 8 tags, 7 dates, 6 encounter blocks
-Same deployment has a coda table: 51 on 8 tags, 7 dates, 6 encounter blocks
-With posture-only control: 47 on 8 tags, 7 dates, 6 encounter blocks
-Full edge audio in 47-clip S07 index: 0 on 0 tags, 0 dates, 0 encounter blocks
-Full clip audio at edge and control: 0 on 0 tags, 0 dates, 0 encounter blocks
+On tag both sides: 67 on 10 tags, 7 dates, 6 blocks of dates
+Shallow, position ok, isolated edge: 51 on 8 tags, 7 dates, 6 blocks of dates
+Same deployment has a coda table: 51 on 8 tags, 7 dates, 6 blocks of dates
+With posture-only control: 47 on 8 tags, 7 dates, 6 blocks of dates
+Full edge audio in 47-clip S07 index: 0 on 0 tags, 0 dates, 0 blocks of dates
+Full clip audio at edge and control: 0 on 0 tags, 0 dates, 0 blocks of dates
 Posture matches without largest block: 32
 If every posture block qualified, minimum two-sided exact sign p: 0.03125
 80% power would require directional probability 0.9635 (grid 0.0001).
 S01/S19A continuous coda audit missing. True two-sided coverage, audited controls, eligible and fresh follows unknown.
 
 end; 30 s each side. Same tag, same adjacent phases; no control reused within this test.
-On tag both sides: 67 on 10 tags, 7 dates, 6 encounter blocks
-Shallow, position ok, isolated edge: 51 on 8 tags, 7 dates, 6 encounter blocks
-Same deployment has a coda table: 51 on 8 tags, 7 dates, 6 encounter blocks
-With posture-only control: 46 on 8 tags, 7 dates, 6 encounter blocks
-Full edge audio in 47-clip S07 index: 0 on 0 tags, 0 dates, 0 encounter blocks
-Full clip audio at edge and control: 0 on 0 tags, 0 dates, 0 encounter blocks
+On tag both sides: 67 on 10 tags, 7 dates, 6 blocks of dates
+Shallow, position ok, isolated edge: 51 on 8 tags, 7 dates, 6 blocks of dates
+Same deployment has a coda table: 51 on 8 tags, 7 dates, 6 blocks of dates
+With posture-only control: 46 on 8 tags, 7 dates, 6 blocks of dates
+Full edge audio in 47-clip S07 index: 0 on 0 tags, 0 dates, 0 blocks of dates
+Full clip audio at edge and control: 0 on 0 tags, 0 dates, 0 blocks of dates
 Posture matches without largest block: 32
 If every posture block qualified, minimum two-sided exact sign p: 0.03125
 80% power would require directional probability 0.9635 (grid 0.0001).

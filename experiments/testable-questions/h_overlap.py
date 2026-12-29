@@ -1,4 +1,4 @@
-"""Counts stretches with two calls from each of two voices, where calls could overlap or not. Opens no outcome: no gap between calls, no order, no answer.
+"""Counts stretches with two calls from each of two putative voices, where calls could overlap or not. Opens no outcome: no gap between calls, no order, no answer.
 
 Usage: python3 -B h_overlap.py IN
 """
@@ -12,7 +12,7 @@ from inputs import dates, path
 
 
 def report(label, frame):
-    print(label, len(frame), "on", frame.day.nunique(), "encounters")
+    print(label, len(frame), "on", frame.day.nunique(), "dates")
 
 
 # Same call from two tags, not adjacent calls. Use one fixed receiver per pair.
@@ -27,7 +27,7 @@ p = p[p.table == "S19A"]
 # Do not choose two of three views or use a partial link. A row is admissible
 # only in a single link, so each surviving call can enter only once.
 lines = pd.concat([p.line, p.other_line]).value_counts()
-print("T-3074 links", len(p), "on", c.loc[p.line, "day"].nunique(), "encounters")
+print("T-3074 links", len(p), "on", c.loc[p.line, "day"].nunique(), "dates")
 p = p[(p.part == 0) & (p.line.map(lines) == 1) & (p.other_line.map(lines) == 1)]
 a = c.loc[np.minimum(p.line, p.other_line)].reset_index(drop=True)
 b = c.loc[np.maximum(p.line, p.other_line)].reset_index(drop=True)
@@ -59,7 +59,7 @@ def support(title, frame, group, within, apart):
         if any(apart(i, j) for i, j in pairs):
             twins = [(i, j) for i, j in pairs if within(i, j)]
             counts.append((key[0], any(all(apart(i, j) for i in u for j in v) for u, v in combinations(twins, 2))))
-    print(title, "blocks with two signatures:", len(counts), "on", len({d for d, _ in counts}), "encounters")
+    print(title, "blocks with two signatures:", len(counts), "on", len({d for d, _ in counts}), "dates")
     keep = pd.Series([d for d, repeat in counts if repeat], dtype=str).value_counts()
     print("  two calls each, shifts possible:", int(keep.sum()), "blocks by date", keep.to_dict(), "; omit busiest:", max(0, len(keep) - 1), "dates")
     return set(keep.index)
@@ -129,7 +129,7 @@ report("S08 #1437 directions only, no second pulse measure in the table", near)
 near["bin"] = near.start // 30
 near = near[(near.end > near.start) & (near.end + 2 <= (near.bin + 1) * 30)]
 near_dates = support("Provisional only, no gap or echo mask: #1437 30s", near, ["day", "bin"], lambda i, j: abs(i.delay_ms - j.delay_ms) <= 0.15, lambda i, j: abs(i.delay_ms - j.delay_ms) >= 1)
-# #124 and #1408 use the tags; #1437 and #1475 use these Hawaiian encounters.
+# #124 and #1408 use the tags; #1437 and #1475 use these Hawaiian dates.
 for name, found in [("30 s", tag_days | array_days), ("60 s", tags_wide | wide_days), ("30 s plus near directions only", tag_days | array_days | near_dates)]:
     print(name, "proxy dates (not proven animals):", len(found), "; new: none;", "minimum two-sided exact sign p:", min(1, 2 / 2 ** len(found)) if found else "undefined")
 print("Schulz pp. 5–6 PDF, adjacent shares from printed counts:", f"{21 / 318:.1%}", f"{40 / 575:.1%}")
