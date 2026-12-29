@@ -57479,6 +57479,20 @@ on four dates and increased it by 0.108% on a separate date.
 equal-date error went from .196688 to .194972. Excluding seven
 decisions on a possibly detached tag reversed the gain.
 
+## Tilt warnings
+
+[T01 · Can an early tilt warn of a companion's descent?](../theories/failed/tilt-warning.md) · [Plan](tilt-warning-plan.md) · [Timing and loss checks](tilt-warning-bounds.md) · @ZabelinK with OpenAI Codex. CPython 3.13, NumPy 2.5.5 and SciPy 1.18.1 with assertions enabled. Use a single numerical thread. Under `$D` put the 13 Jacobs et al. [S06](../SOURCES.md#s06-depth-and-posture) v2 files in the [#1546 list](after-tagging/inputs.sha256), Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) `S01/sperm-whale-dialogues.csv` and Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment) `S19A/retagged.csv`. The two coda tables share recordings. DSWP and Project CETI.
+
+```sh
+python3 -I -B experiments/tilt_warning.py
+python3 -I -B experiments/tilt_warning.py "$D"
+python3 -I -B experiments/tilt_warning.py "$D" --scores --sensitivity
+python3 -I -B experiments/tilt_calls.py "$D"
+python3 -I -B experiments/tilt_crossing.py "$D"
+```
+
+The first command runs synthetic checks. The census finds 86 usable tilt alerts in 56,492 eligible seconds. The score prints two hits and mean Brier gain −.000006328. The tables list seven and six starts in one unsuccessful window. Reconstruct twelve joint departures. With a one-second offset allowance, eight have both tilt confirmations before either 10 m crossing.
+
 ## Pace before tilt
 
 [T-509 audit](../theories/current/pace-before-tilt.md) · [Plan](pace-before-tilt/plan.md).
