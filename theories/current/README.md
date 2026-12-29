@@ -37,6 +37,16 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4486 · Is the depth another whale tells about this moment?](depth-companion-hour.md) A companion takes away 19.5%, a whale of the hour 12.5%, on the same forecasts. The difference is not shown. It needs more days from another array.
 
+[T-4205 · Fixed-type lag-1 duration persistence in Dominica 5R1 regular codas (S01)](s01-5r1-duration-lag1-perm.md) · @kviz781 · [#4205](https://github.com/DenisSergeevitch/whales2human/pull/4205). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.2779`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Separate same-caller vs. cross-caller `5R1` duration persistence on independent multi-tag encounters.
+
+[T-4204 · Fixed-type lag-1 rhythm-proportion persistence in Dominica 1+1+3 codas (S01)](s01-113-rhythm-ratio-lag1-perm.md) · @kviz781 · [#4204](https://github.com/DenisSergeevitch/whales2human/pull/4204). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.4210`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test tempo-invariant rhythm-proportion persistence strictly across different callers on new dual-tag encounters.
+
+[T-4203 · Fixed-type lag-1 opening-gap (ICI1) persistence in Dominica 1+1+3 codas (S01)](s01-113-ici1-lag1-perm.md) · @kviz781 · [#4203](https://github.com/DenisSergeevitch/whales2human/pull/4203). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.4332`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Compare fixed-type `ICI1` persistence across same-caller vs. cross-caller turns on new deployments.
+
+[T-4201 · Fixed-type lag-1 duration persistence in Dominica 1+1+3 codas (S01)](s01-113-duration-lag1-perm.md) · @kviz781 · [#4201](https://github.com/DenisSergeevitch/whales2human/pull/4201). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.5406`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Decompose fixed-type `1+1+3` duration persistence into same-caller vs. cross-caller transitions on independent deployments.
+
+[T-4191 · Closing-to-middle interval ratio ln(ICI3 / ICI2) in Mediterranean 4-click codas (S782M)](s782m-4click-gap3-vs-gap2-ratio.md) · @kviz781 · [#4191](https://github.com/DenisSergeevitch/whales2human/pull/4191). Exploratory Mediterranean pattern across `year`, `BAL`, and `HEL` (`P1 = 0.9115`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Quantify `ln(ICI3 / ICI2)` stability across independent multi-year Mediterranean encounters.
+
 [T-4180 · Second vs. first opening gap ratio ln(ICI2 / ICI1) in Dominica 1+1+3 codas (S01)](s01-113-gap1-vs-gap2-symmetry.md) · @kviz781 · [#4180](https://github.com/DenisSergeevitch/whales2human/pull/4180). Exploratory fixed-type pattern on reused `S01` (`P1 = -0.0215`, `p = 0.0003`, `G1`–`G4` all `p < 0.01`). Next: Compare `ln(ICI2 / ICI1)` across independent eastern Caribbean deployments outside `S01`.
 
 [T-4162 · Permutation-referenced lag-1 closing interval (ICI_last) persistence across four ocean catalogues](cross-ocean-seq-ici-last-lag1-perm.md) · @kviz781 · [#4162](https://github.com/DenisSergeevitch/whales2human/pull/4162). Exploratory cross-ocean lag-1 persistence (`S02` `0.2639`, `S782M` `0.3775`, `S01` `0.4976`, `S03` `0.2219`, all `p < 0.01`). Next: Compare closing-interval lag-1 persistence within vs. across callers on independent paired recordings.
