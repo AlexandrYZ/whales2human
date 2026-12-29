@@ -41304,6 +41304,22 @@ python -I experiments/depth-delay/run.py "$D"
 Expect nine tests. The main run prints `Decision pass` and the
 stricter 2 ms comparison prints `Decision fail`.
 
+## Does the latest depth update help?
+
+[T-1514 follow-up](../theories/failed/depth-age.md) · [Plan](depth-age/plan.md).
+Use the same [two inputs and Python 3.12 environment](depth-delay/README.md#replay)
+as the preceding comparison. Run from the repository root.
+
+```sh
+python -I experiments/depth-age/test_method.py &&
+python -I experiments/depth-age/age.py "$D"
+```
+
+Expect seven tests and `Freshness decision fail`. Mean errors for
+the update, hold and trend are 369.249, 361.537 and 363.905 ms.
+Each age row gives minutes withheld, errors with a common and a
+refitted length, then gains over hold and trend with the common fit.
+
 ## T-505 Norwegian pressure time
 
 [Question and results](../theories/current/pressure-time.md) ·
