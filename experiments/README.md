@@ -51432,6 +51432,7 @@ python3 tide_north.py score 2023:123.2:1.9:-1 2024:-142.8:1.3:-1          # scor
 python3 tide_north.py score 2022:-141.9:0.8:-1 2023:123.2:1.9:-1 2024:-142.8:1.3:-1    # all-three.txt. It prints BY THE RULE, in the file we wrote "all three, no vote"
 python3 after.py 2022:-141.9:-1 2023:123.2:-1 2024:-142.8:-1              # after.txt and tide-north.png
 python3 elsewhere.py                                                      # elsewhere.txt, other recorders and other periods
+python3 buoy.py 2022:-141.9:0.8:-1 2023:123.2:1.9:-1 2024:-142.8:1.3:-1    # buoy.txt, the tide measured at buoy N01. `python3 buoy.py fit` fetches the currents and makes buoy-depths.json
 python3 inside_gulf.py                                                    # inside_gulf.txt, needs scipy
 ```
 
@@ -61869,6 +61870,19 @@ python -I experiments/recheck-dolphin-pop-phase-excursion/score.py DATA --cases 
 python -I experiments/recheck-dolphin-pop-phase-excursion/check.py DATA --cases PRIVATE_CASES.json
 ```
 
+## Dolphin prefix bearing errors
+
+[T-2526](../theories/current/dolphin-bearing-turn-errors.md) · [Plan](recheck-dolphin-prefix-bearing-errors/plan.md) · [Analysis](recheck-dolphin-prefix-bearing-errors/README.md) · [#3985](https://github.com/DenisSergeevitch/whales2human/pull/3985)
+
+Use Python 3.10+ and the CC0 workbook named and hash-pinned in the [plan](recheck-dolphin-prefix-bearing-errors/plan.md). Run from the project root with `$DATA` set to its path.
+
+```sh
+python3 -I -X utf8 experiments/recheck-dolphin-prefix-bearing-errors/score.py "$DATA"
+python3 -I -X utf8 experiments/recheck-dolphin-prefix-bearing-errors/check.py "$DATA"
+```
+
+Both report inconclusive stability. To inspect the full case list, supply `--cases` with a path outside the repository. The full-panel gain reverses without RR.
+
 ## Dolphin pop completion order
 
 [T-2526 follow-up](../theories/current/dolphin-pop-tempo.md#can-we-tell-which-interval-ended-first) · [Plan](recheck-dolphin-pop-completion-order/plan.md) · [#3046](https://github.com/DenisSergeevitch/whales2human/pull/3046)
@@ -67734,4 +67748,64 @@ python3 -I experiments/s429c-bottom-regular-ici-vs-duration/check.py --data-dir 
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0827`, `p = 0.0760`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4109 · Within-date duration ratio of 'a'-vowel vs. 'i'-vowel codas in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-a-vs-i-coda-duration.md) · [plan](s03-a-vs-i-coda-duration/plan.md) · [scorer](s03-a-vs-i-coda-duration/score.py) · [stdlib verifier](s03-a-vs-i-coda-duration/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-a-vs-i-coda-duration/score.py --self-test
+python3 -I experiments/s03-a-vs-i-coda-duration/score.py --data-dir "$D" --json-out "$D/t4109.json"
+python3 -I experiments/s03-a-vs-i-coda-duration/check.py --data-dir "$D" --score-json "$D/t4109.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0938`, `p = 0.4004`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4110 · Partner coda duration vs. recipient next-turn duration change in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-duration-change-from-partner.md) · [plan](s19a-turn-duration-change-from-partner/plan.md) · [scorer](s19a-turn-duration-change-from-partner/score.py) · [stdlib verifier](s19a-turn-duration-change-from-partner/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-duration-change-from-partner/score.py --self-test
+python3 -I experiments/s19a-turn-duration-change-from-partner/score.py --data-dir "$D" --json-out "$D/t4110.json"
+python3 -I experiments/s19a-turn-duration-change-from-partner/check.py --data-dir "$D" --score-json "$D/t4110.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.2706`, `p = 0.0006`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4111 · Partner click count vs. recipient next-turn click-count shift in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-nclicks-change-from-partner.md) · [plan](s19a-turn-nclicks-change-from-partner/plan.md) · [scorer](s19a-turn-nclicks-change-from-partner/score.py) · [stdlib verifier](s19a-turn-nclicks-change-from-partner/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-nclicks-change-from-partner/score.py --self-test
+python3 -I experiments/s19a-turn-nclicks-change-from-partner/score.py --data-dir "$D" --json-out "$D/t4111.json"
+python3 -I experiments/s19a-turn-nclicks-change-from-partner/check.py --data-dir "$D" --score-json "$D/t4111.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3585`, `p = 0.0008`), and `CHECK_PASS max_diff=0.000e+00`.
+
+### T-4112 · Partner coda duration vs. recipient non-overlapping response latency in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-response-latency-vs-partner-dur.md) · [plan](s19a-turn-response-latency-vs-partner-dur/plan.md) · [scorer](s19a-turn-response-latency-vs-partner-dur/score.py) · [stdlib verifier](s19a-turn-response-latency-vs-partner-dur/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-response-latency-vs-partner-dur/score.py --self-test
+python3 -I experiments/s19a-turn-response-latency-vs-partner-dur/score.py --data-dir "$D" --json-out "$D/t4112.json"
+python3 -I experiments/s19a-turn-response-latency-vs-partner-dur/check.py --data-dir "$D" --score-json "$D/t4112.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1695`, `p = 0.0287`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4113 · Partner opening interval (ICI1) vs. recipient next-turn ICI1 change in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-ici1-change-from-partner.md) · [plan](s19a-turn-ici1-change-from-partner/plan.md) · [scorer](s19a-turn-ici1-change-from-partner/score.py) · [stdlib verifier](s19a-turn-ici1-change-from-partner/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-ici1-change-from-partner/score.py --self-test
+python3 -I experiments/s19a-turn-ici1-change-from-partner/score.py --data-dir "$D" --json-out "$D/t4113.json"
+python3 -I experiments/s19a-turn-ici1-change-from-partner/check.py --data-dir "$D" --score-json "$D/t4113.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3276`, `p = 0.0017`), and `CHECK_PASS max_diff=5.551e-17`.
 
