@@ -101,10 +101,37 @@ def read_coda_pairs_excludes(pairs_path: Path) -> set[int]:
     return excludes
 
 
-def read_s19a(csv_path: Path, pairs_path: Path) -> tuple[list[dict], dict[str, int]]:
+def read_coda_pairs_dual_focal(csv_path: Path, pairs_path: Path) -> tuple[set[int], int]:
+    focals: set[int] = set()
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
+        for lineno, r in enumerate(csv.DictReader(fh), start=2):
+            if to_float(r.get("Focal")) == 1.0:
+                focals.add(lineno)
+    both: set[int] = set()
+    npairs = 0
+    with pairs_path.open("r", encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            if row.get("table", "").strip() != "S19A":
+                continue
+            l1 = int(row["line"])
+            l2 = int(row["other_line"])
+            if l1 in focals and l2 in focals:
+                npairs += 1
+                both.add(l1)
+                both.add(l2)
+    return both, npairs
+
+
+def read_s19a(
+    csv_path: Path, pairs_path: Path, drop_both_dual_focal: bool = False
+) -> tuple[list[dict], dict[str, int]]:
     assert file_sha256(csv_path) == EXPECTED_SHA_S19A, "S19A SHA-256 mismatch"
     drop_lines = read_coda_pairs_excludes(pairs_path)
     stats: dict[str, int] = defaultdict(int)
+    if drop_both_dual_focal:
+        dual_lines, npairs = read_coda_pairs_dual_focal(csv_path, pairs_path)
+        stats["n_dual_focal_pairs"] = npairs
+        drop_lines = drop_lines | dual_lines
     raw_items: list[dict] = []
 
     with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
@@ -338,7 +365,22 @@ def ols2(x1x1: float, x1x2: float, x2x2: float, x1y: float, x2y: float) -> tuple
     return (x2x2 * x1y - x1x2 * x2y) / d, (x1x1 * x2y - x1x2 * x1y) / d
 
 
-def compute_cell(rows: list[dict], dkey: str, contrast: str, outcome: str) -> dict:
+def compute_cell(
+    rows: list[dict],
+    dkey: str,
+    contrast: str,
+    outcome: str,
+    centroid_mode: str = "contrast_specific",
+) -> dict:
+    full_ctrs: dict[tuple, list[float]] = {}
+    if outcome == "rhythm_dev" and centroid_mode == "full_stratum":
+        all_b: dict[tuple, list[dict]] = defaultdict(list)
+        for r in rows:
+            all_b[(r["date"], r["unit"], r["ctype"], r["nc"])].append(r)
+        for sk, rs in all_b.items():
+            m = len(rs[0]["rel"])
+            full_ctrs[sk] = [sum(r["rel"][j] for r in rs) / len(rs) for j in range(m)]
+
     buckets: dict[tuple, list[tuple[int, dict]]] = defaultdict(list)
     for r in rows:
         if contrast == "A1_switch_in_within":
@@ -381,7 +423,10 @@ def compute_cell(rows: list[dict], dkey: str, contrast: str, outcome: str) -> di
             vals = [r["ln_dur"] for _, r in items]
         else:
             m = len(items[0][1]["rel"])
-            ctr = [sum(r["rel"][j] for _, r in items) / len(items) for j in range(m)]
+            if centroid_mode == "full_stratum":
+                ctr = full_ctrs[k]
+            else:
+                ctr = [sum(r["rel"][j] for _, r in items) / len(items) for j in range(m)]
             vals = [math.sqrt(sum((r["rel"][j] - ctr[j]) ** 2 for j in range(m))) for _, r in items]
 
         n = len(items)
@@ -453,7 +498,13 @@ def compute_cell(rows: list[dict], dkey: str, contrast: str, outcome: str) -> di
         if b is not None:
             lodo_b.append(b)
 
-    rb = random.Random(seed_for(f"{dkey}:{contrast}:{outcome}:boot"))
+    spfx = (
+        f"{dkey}:{contrast}:{outcome}"
+        if centroid_mode == "contrast_specific"
+        else f"{dkey}:{contrast}:{outcome}:{centroid_mode}"
+    )
+
+    rb = random.Random(seed_for(f"{spfx}:boot"))
     bc, be, bb = [], [], []
     for _ in range(BOOT_B):
         sw = swd = seq = ssiy = ssig = ssgg = ssgy = 0.0
@@ -473,7 +524,7 @@ def compute_cell(rows: list[dict], dkey: str, contrast: str, outcome: str) -> di
         if b_hat is not None:
             bb.append(b_hat)
 
-    rp = random.Random(seed_for(f"{dkey}:{contrast}:{outcome}:perm"))
+    rp = random.Random(seed_for(f"{spfx}:perm"))
     gc = gb = vb = 0
     for _ in range(PERM_P):
         psiy = psig = 0.0
@@ -586,6 +637,40 @@ def main() -> int:
             max_diff = diff
         assert diff <= TOL, f"Value mismatch at {ctx}: {a} vs {b} (diff={diff})"
 
+    def chk_cell(got: dict, exp: dict, ctx: str) -> None:
+        for ik in ("n_dates", "n_strata", "n_novel", "n_repeat", "n_tokens"):
+            assert got[ik] == exp[ik], f"Int mismatch {ctx}.{ik}: {got[ik]} vs {exp[ik]}"
+        chk_num(got["cmh"]["estimate"], exp["cmh"]["estimate"], f"{ctx}.cmh.est")
+        chk_num(got["cmh"]["ci95"][0], exp["cmh"]["ci95"][0], f"{ctx}.cmh.ci0")
+        chk_num(got["cmh"]["ci95"][1], exp["cmh"]["ci95"][1], f"{ctx}.cmh.ci1")
+        chk_num(got["cmh"]["perm_p"], exp["cmh"]["perm_p"], f"{ctx}.cmh.p")
+        chk_num(got["cmh"]["lodo_range"][0], exp["cmh"]["lodo_range"][0], f"{ctx}.cmh.lodo0")
+        chk_num(got["cmh"]["lodo_range"][1], exp["cmh"]["lodo_range"][1], f"{ctx}.cmh.lodo1")
+        assert got["cmh"]["lodo_sign_stable"] == exp["cmh"]["lodo_sign_stable"], f"{ctx}.cmh.lodo_stable"
+
+        chk_num(got["eq_date"]["estimate"], exp["eq_date"]["estimate"], f"{ctx}.eq.est")
+        chk_num(got["eq_date"]["ci95"][0], exp["eq_date"]["ci95"][0], f"{ctx}.eq.ci0")
+        chk_num(got["eq_date"]["ci95"][1], exp["eq_date"]["ci95"][1], f"{ctx}.eq.ci1")
+
+        chk_num(got["pos_ols_log"]["beta_novel"], exp["pos_ols_log"]["beta_novel"], f"{ctx}.ols.bn")
+        chk_num(got["pos_ols_log"]["beta_pos"], exp["pos_ols_log"]["beta_pos"], f"{ctx}.ols.bp")
+        chk_num(got["pos_ols_log"]["ci95"][0], exp["pos_ols_log"]["ci95"][0], f"{ctx}.ols.ci0")
+        chk_num(got["pos_ols_log"]["ci95"][1], exp["pos_ols_log"]["ci95"][1], f"{ctx}.ols.ci1")
+        chk_num(got["pos_ols_log"]["perm_p"], exp["pos_ols_log"]["perm_p"], f"{ctx}.ols.p")
+        chk_num(got["pos_ols_log"]["lodo_range"][0], exp["pos_ols_log"]["lodo_range"][0], f"{ctx}.ols.lodo0")
+        chk_num(got["pos_ols_log"]["lodo_range"][1], exp["pos_ols_log"]["lodo_range"][1], f"{ctx}.ols.lodo1")
+        assert got["pos_ols_log"]["lodo_sign_stable"] == exp["pos_ols_log"]["lodo_sign_stable"], f"{ctx}.ols.lodo_stable"
+
+        chk_num(got["pos_ols_lin"]["beta_novel"], exp["pos_ols_lin"]["beta_novel"], f"{ctx}.lin.bn")
+        chk_num(got["pos_ols_lin"]["beta_pos"], exp["pos_ols_lin"]["beta_pos"], f"{ctx}.lin.bp")
+
+        exp_pt = exp["per_type"]["types"]
+        assert len(got["per_type"]) == len(exp_pt), f"{ctx}.per_type len"
+        for g_t, e_t in zip(got["per_type"], exp_pt):
+            assert g_t["coda_type"] == e_t["coda_type"], f"{ctx}.pt.type"
+            assert g_t["n_tokens"] == e_t["n_tokens"], f"{ctx}.pt.n"
+            chk_num(g_t["cmh"], e_t["cmh"], f"{ctx}.pt.{g_t['coda_type']}")
+
     datasets = {
         "S19A": read_s19a(s19a_p, pairs_p),
         "S782M_ALL": read_s782m(s782m_p),
@@ -602,54 +687,21 @@ def main() -> int:
         for contrast in ("A1_switch_in_within", "A2_novel_all", "A3_first_in_bout"):
             recomputed[dkey][contrast] = {}
             for outcome in ("tempo", "rhythm_dev"):
-                got = compute_cell(rows, dkey, contrast, outcome)
+                got = compute_cell(rows, dkey, contrast, outcome, centroid_mode="contrast_specific")
                 exp = ref["results"][dkey][contrast][outcome]
                 recomputed[dkey][contrast][outcome] = got
-                ctx = f"{dkey}.{contrast}.{outcome}"
-                for ik in ("n_dates", "n_strata", "n_novel", "n_repeat", "n_tokens"):
-                    assert got[ik] == exp[ik], f"Int mismatch {ctx}.{ik}: {got[ik]} vs {exp[ik]}"
-                chk_num(got["cmh"]["estimate"], exp["cmh"]["estimate"], f"{ctx}.cmh.est")
-                chk_num(got["cmh"]["ci95"][0], exp["cmh"]["ci95"][0], f"{ctx}.cmh.ci0")
-                chk_num(got["cmh"]["ci95"][1], exp["cmh"]["ci95"][1], f"{ctx}.cmh.ci1")
-                chk_num(got["cmh"]["perm_p"], exp["cmh"]["perm_p"], f"{ctx}.cmh.p")
-                chk_num(got["cmh"]["lodo_range"][0], exp["cmh"]["lodo_range"][0], f"{ctx}.cmh.lodo0")
-                chk_num(got["cmh"]["lodo_range"][1], exp["cmh"]["lodo_range"][1], f"{ctx}.cmh.lodo1")
-                assert got["cmh"]["lodo_sign_stable"] == exp["cmh"]["lodo_sign_stable"], f"{ctx}.cmh.lodo_stable"
-
-                chk_num(got["eq_date"]["estimate"], exp["eq_date"]["estimate"], f"{ctx}.eq.est")
-                chk_num(got["eq_date"]["ci95"][0], exp["eq_date"]["ci95"][0], f"{ctx}.eq.ci0")
-                chk_num(got["eq_date"]["ci95"][1], exp["eq_date"]["ci95"][1], f"{ctx}.eq.ci1")
-
-                chk_num(got["pos_ols_log"]["beta_novel"], exp["pos_ols_log"]["beta_novel"], f"{ctx}.ols.bn")
-                chk_num(got["pos_ols_log"]["beta_pos"], exp["pos_ols_log"]["beta_pos"], f"{ctx}.ols.bp")
-                chk_num(got["pos_ols_log"]["ci95"][0], exp["pos_ols_log"]["ci95"][0], f"{ctx}.ols.ci0")
-                chk_num(got["pos_ols_log"]["ci95"][1], exp["pos_ols_log"]["ci95"][1], f"{ctx}.ols.ci1")
-                chk_num(got["pos_ols_log"]["perm_p"], exp["pos_ols_log"]["perm_p"], f"{ctx}.ols.p")
-                chk_num(got["pos_ols_log"]["lodo_range"][0], exp["pos_ols_log"]["lodo_range"][0], f"{ctx}.ols.lodo0")
-                chk_num(got["pos_ols_log"]["lodo_range"][1], exp["pos_ols_log"]["lodo_range"][1], f"{ctx}.ols.lodo1")
-                assert got["pos_ols_log"]["lodo_sign_stable"] == exp["pos_ols_log"]["lodo_sign_stable"], f"{ctx}.ols.lodo_stable"
-
-                chk_num(got["pos_ols_lin"]["beta_novel"], exp["pos_ols_lin"]["beta_novel"], f"{ctx}.lin.bn")
-                chk_num(got["pos_ols_lin"]["beta_pos"], exp["pos_ols_lin"]["beta_pos"], f"{ctx}.lin.bp")
-
-                exp_pt = exp["per_type"]["types"]
-                assert len(got["per_type"]) == len(exp_pt), f"{ctx}.per_type len"
-                for g_t, e_t in zip(got["per_type"], exp_pt):
-                    assert g_t["coda_type"] == e_t["coda_type"], f"{ctx}.pt.type"
-                    assert g_t["n_tokens"] == e_t["n_tokens"], f"{ctx}.pt.n"
-                    chk_num(g_t["cmh"], e_t["cmh"], f"{ctx}.pt.{g_t['coda_type']}")
+                chk_cell(got, exp, f"{dkey}.{contrast}.{outcome}")
 
     # Independently verify decision rules
     def ci_nonzero(ci: list[float], sgn: int) -> bool:
         return ci[0] > 0.0 if sgn > 0 else ci[1] < 0.0
 
-    any_supported = False
-    for outcome in ("tempo", "rhythm_dev"):
-        s19 = recomputed["S19A"]["A1_switch_in_within"][outcome]
-        s78 = recomputed["S782M_ALL"]["A1_switch_in_within"][outcome]
-        c80 = recomputed["S782M_CODAMAX80"]["A1_switch_in_within"][outcome]
-        bal = recomputed["S782M_BAL"]["A1_switch_in_within"][outcome]
-        hel = recomputed["S782M_HEL"]["A1_switch_in_within"][outcome]
+    def eval_gates(table: dict[str, dict], outcome: str) -> dict[str, bool]:
+        s19 = table["S19A"]["A1_switch_in_within"][outcome]
+        s78 = table["S782M_ALL"]["A1_switch_in_within"][outcome]
+        c80 = table["S782M_CODAMAX80"]["A1_switch_in_within"][outcome]
+        bal = table["S782M_BAL"]["A1_switch_in_within"][outcome]
+        hel = table["S782M_HEL"]["A1_switch_in_within"][outcome]
         e1, e2 = s19["cmh"]["estimate"], s78["cmh"]["estimate"]
         same = (e1 > 0 and e2 > 0) or (e1 < 0 and e2 < 0)
         sgn = 1 if (same and e1 > 0) else (-1 if same else 0)
@@ -658,9 +710,23 @@ def main() -> int:
         c3 = same and b1 is not None and b2 is not None and (b1 * sgn > 0) and (b2 * sgn > 0) and ci_nonzero(s19["pos_ols_log"]["ci95"], sgn) and ci_nonzero(s78["pos_ols_log"]["ci95"], sgn)
         c4 = same and bool(s19["cmh"]["lodo_sign_stable"]) and bool(s78["cmh"]["lodo_sign_stable"])
         c5 = same and ci_nonzero(c80["cmh"]["ci95"], sgn) and not ci_nonzero(bal["cmh"]["ci95"], -sgn) and not ci_nonzero(hel["cmh"]["ci95"], -sgn)
-        sup = same and c2 and c3 and c4 and c5
-        assert sup == ref["decision"][outcome]["supported"], f"Decision mismatch for {outcome}"
-        if sup:
+        return {
+            "c1_same_sign": same,
+            "c2_boot_and_perm": c2,
+            "c3_pos_guard": c3,
+            "c4_lodo": c4,
+            "c5_med_sub": c5,
+            "supported": same and c2 and c3 and c4 and c5,
+        }
+
+    any_supported = False
+    primary_gates: dict[str, dict[str, bool]] = {}
+    for outcome in ("tempo", "rhythm_dev"):
+        gates = eval_gates(recomputed, outcome)
+        primary_gates[outcome] = gates
+        for gk, gv in gates.items():
+            assert gv == ref["decision"][outcome][gk], f"Decision mismatch for {outcome}.{gk}"
+        if gates["supported"]:
             any_supported = True
 
     exp_verdict = "SUPPORTED_CROSS_OCEAN" if any_supported else "HETEROGENEOUS_OR_NULL"
@@ -671,6 +737,58 @@ def main() -> int:
     )
     assert ref["decision"]["verdict"] == exp_verdict, f"Verdict mismatch: {ref['decision']['verdict']} vs {exp_verdict}"
     assert ref["decision"]["destination"] == exp_dest, f"Destination mismatch: {ref['decision']['destination']} vs {exp_dest}"
+
+    # Verify post-hoc sensitivity 1: full-stratum centroid
+    ph = ref["post_hoc_sensitivities"]
+    fs_ref = ph["full_stratum_centroid"]
+    fs_recomputed: dict[str, dict] = {}
+    for dkey, (rows, _) in datasets.items():
+        fs_recomputed[dkey] = {}
+        for contrast in ("A1_switch_in_within", "A2_novel_all", "A3_first_in_bout"):
+            got = compute_cell(rows, dkey, contrast, "rhythm_dev", centroid_mode="full_stratum")
+            exp = fs_ref["results"][dkey][contrast]["rhythm_dev"]
+            fs_recomputed[dkey][contrast] = {"rhythm_dev": got}
+            chk_cell(got, exp, f"full_stratum.{dkey}.{contrast}.rhythm_dev")
+
+    fs_gates = eval_gates(fs_recomputed, "rhythm_dev")
+    for gk, gv in fs_gates.items():
+        assert gv == fs_ref["decision"]["rhythm_dev"][gk], f"Full-stratum gate mismatch {gk}"
+    exp_fs_changed = [
+        gk for gk in ("c1_same_sign", "c2_boot_and_perm", "c3_pos_guard", "c4_lodo", "c5_med_sub", "supported")
+        if fs_gates[gk] != primary_gates["rhythm_dev"][gk]
+    ]
+    assert fs_ref["decision"]["gates_changed"] == exp_fs_changed, f"gates_changed mismatch: {fs_ref['decision']['gates_changed']} vs {exp_fs_changed}"
+
+    # Verify post-hoc sensitivity 2: S19A drop-both dual-focal pairs
+    db_ref = ph["s19a_drop_both_dual_focal"]
+    db_rows, db_counts = read_s19a(s19a_p, pairs_p, drop_both_dual_focal=True)
+    assert db_counts == db_ref["counts"], f"S19A drop-both counts mismatch: {db_counts} vs {db_ref['counts']}"
+    db_cs_rec: dict[str, dict] = {}
+    db_fs_rec: dict[str, dict] = {}
+    for contrast in ("A1_switch_in_within", "A2_novel_all", "A3_first_in_bout"):
+        db_cs_rec[contrast] = {}
+        for outcome in ("tempo", "rhythm_dev"):
+            got = compute_cell(db_rows, "S19A_DROP_BOTH", contrast, outcome, centroid_mode="contrast_specific")
+            exp = db_ref["contrast_specific"][contrast][outcome]
+            db_cs_rec[contrast][outcome] = got
+            chk_cell(got, exp, f"s19a_drop_both.cs.{contrast}.{outcome}")
+        got_fs = compute_cell(db_rows, "S19A_DROP_BOTH", contrast, "rhythm_dev", centroid_mode="full_stratum")
+        exp_fs = db_ref["full_stratum"][contrast]["rhythm_dev"]
+        db_fs_rec[contrast] = {"rhythm_dev": got_fs}
+        chk_cell(got_fs, exp_fs, f"s19a_drop_both.fs.{contrast}.rhythm_dev")
+
+    tbl_db_cs = dict(recomputed)
+    tbl_db_cs["S19A"] = db_cs_rec
+    for outcome in ("tempo", "rhythm_dev"):
+        g = eval_gates(tbl_db_cs, outcome)
+        for gk, gv in g.items():
+            assert gv == db_ref["decision_contrast_specific"][outcome][gk], f"DB CS gate mismatch {outcome}.{gk}"
+
+    tbl_db_fs = dict(fs_recomputed)
+    tbl_db_fs["S19A"] = db_fs_rec
+    g_fs = eval_gates(tbl_db_fs, "rhythm_dev")
+    for gk, gv in g_fs.items():
+        assert gv == db_ref["decision_full_stratum"]["rhythm_dev"][gk], f"DB FS gate mismatch rhythm_dev.{gk}"
 
     print(f"CHECK_PASS max_diff={max_diff:.3e} verdict={exp_verdict}")
     return 0

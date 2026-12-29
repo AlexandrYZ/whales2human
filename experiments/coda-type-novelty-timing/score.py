@@ -111,13 +111,44 @@ def load_coda_pairs_second_lines(coda_pairs_csv: Path, table: str = "S19A") -> s
     return second_lines
 
 
-def load_s19a(path: Path, coda_pairs_csv: Path) -> tuple[list[dict], dict[str, int]]:
+def load_coda_pairs_dual_focal_lines(
+    s19a_path: Path, coda_pairs_csv: Path, table: str = "S19A"
+) -> tuple[set[int], int]:
+    """Return all 1-based line numbers from pairs where BOTH rows have Focal == 1."""
+    focal_lines: set[int] = set()
+    with s19a_path.open("r", encoding="utf-8-sig", newline="") as f:
+        for line_no, r in enumerate(csv.DictReader(f), start=2):
+            if parse_float(r.get("Focal")) == 1.0:
+                focal_lines.add(line_no)
+
+    dual_lines: set[int] = set()
+    n_pairs = 0
+    with coda_pairs_csv.open("r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if (r.get("table") or "").strip() != table:
+                continue
+            l1 = int(r["line"])
+            l2 = int(r["other_line"])
+            if l1 in focal_lines and l2 in focal_lines:
+                n_pairs += 1
+                dual_lines.add(l1)
+                dual_lines.add(l2)
+    return dual_lines, n_pairs
+
+
+def load_s19a(
+    path: Path, coda_pairs_csv: Path, drop_both_dual_focal: bool = False
+) -> tuple[list[dict], dict[str, int]]:
     actual_sha = sha256_file(path)
     if actual_sha != S19A_SHA:
         raise ValueError(f"S19A SHA-256 mismatch: {actual_sha} != {S19A_SHA}")
 
     coda_pairs_drop = load_coda_pairs_second_lines(coda_pairs_csv, "S19A")
     counts: dict[str, int] = defaultdict(int)
+    if drop_both_dual_focal:
+        dual_lines, n_dual_pairs = load_coda_pairs_dual_focal_lines(path, coda_pairs_csv, "S19A")
+        counts["n_dual_focal_pairs"] = n_dual_pairs
+        coda_pairs_drop = coda_pairs_drop | dual_lines
     candidates: list[dict] = []
 
     with path.open("r", encoding="utf-8-sig", newline="") as f:
@@ -382,12 +413,39 @@ def percentile(sorted_vals: list[float], q: float) -> float:
     return sorted_vals[lo] * (1.0 - frac) + sorted_vals[hi] * frac
 
 
-def build_strata(rows: list[dict], contrast: str, outcome: str) -> list[dict]:
+def build_strata(
+    rows: list[dict],
+    contrast: str,
+    outcome: str,
+    centroid_mode: str = "contrast_specific",
+) -> list[dict]:
     """Build matched strata for a given contrast and outcome.
 
     contrast in {"A1_switch_in_within", "A2_novel_all", "A3_first_in_bout"}
     outcome in {"tempo", "rhythm_dev"}
+    centroid_mode in {"contrast_specific", "full_stratum"}:
+      - "contrast_specific": compute r_bar over tokens retained in the contrast
+        (matches the originally scored results; excludes pos == 0 in A1).
+      - "full_stratum": compute r_bar over all kept tokens in
+        (Date, Tag/File, CodaType, nClicks) before contrast filtering
+        (matches plan.md line 16 literally).
     """
+    if centroid_mode not in {"contrast_specific", "full_stratum"}:
+        raise ValueError(f"Unknown centroid_mode: {centroid_mode}")
+
+    full_centroids: dict[tuple, list[float]] = {}
+    if outcome == "rhythm_dev" and centroid_mode == "full_stratum":
+        full_by_s: dict[tuple, list[dict]] = defaultdict(list)
+        for r in rows:
+            full_by_s[(r["date"], r["seq_unit"], r["coda_type"], r["nclicks"])].append(r)
+        for skey, rs in full_by_s.items():
+            dim = len(rs[0]["rel"])
+            n_all = len(rs)
+            full_centroids[skey] = [
+                sum(r["rel"][j] for r in rs) / n_all
+                for j in range(dim)
+            ]
+
     grouped: dict[tuple, list[tuple[int, dict]]] = defaultdict(list)
     for r in rows:
         if contrast == "A1_switch_in_within":
@@ -436,11 +494,14 @@ def build_strata(rows: list[dict], contrast: str, outcome: str) -> list[dict]:
             ys = [r["ln_dur"] for _, r in items]
         else:
             dim = len(items[0][1]["rel"])
-            n_tot = len(items)
-            centroid = [
-                sum(r["rel"][j] for _, r in items) / n_tot
-                for j in range(dim)
-            ]
+            if centroid_mode == "full_stratum":
+                centroid = full_centroids[skey]
+            else:
+                n_tot = len(items)
+                centroid = [
+                    sum(r["rel"][j] for _, r in items) / n_tot
+                    for j in range(dim)
+                ]
             ys = [
                 math.sqrt(sum((r["rel"][j] - centroid[j]) ** 2 for j in range(dim)))
                 for _, r in items
@@ -511,8 +572,9 @@ def score_cell(
     outcome: str,
     boot_b: int = BOOT_B,
     perm_p: int = PERM_P,
+    centroid_mode: str = "contrast_specific",
 ) -> dict:
-    strata = build_strata(rows, contrast, outcome)
+    strata = build_strata(rows, contrast, outcome, centroid_mode=centroid_mode)
     if not strata:
         return {
             "n_dates": 0,
@@ -592,8 +654,14 @@ def score_cell(
             if b_l is not None:
                 lodo_beta_log.append(b_l)
 
+    seed_prefix = (
+        f"{dataset_key}:{contrast}:{outcome}"
+        if centroid_mode == "contrast_specific"
+        else f"{dataset_key}:{contrast}:{outcome}:{centroid_mode}"
+    )
+
     # Date-cluster bootstrap (refitting CMH, eq-date, and log-pos OLS on every draw)
-    rng_boot = random.Random(deterministic_seed(f"{dataset_key}:{contrast}:{outcome}:boot"))
+    rng_boot = random.Random(deterministic_seed(f"{seed_prefix}:boot"))
     boot_cmh: list[float] = []
     boot_eq: list[float] = []
     boot_beta_log: list[float] = []
@@ -634,7 +702,7 @@ def score_cell(
     )
 
     # Within-stratum permutation test (preserving n1, n0, y_tilde, lp_tilde)
-    rng_perm = random.Random(deterministic_seed(f"{dataset_key}:{contrast}:{outcome}:perm"))
+    rng_perm = random.Random(deterministic_seed(f"{seed_prefix}:perm"))
     abs_cmh_obs = abs(cmh_obs)
     abs_beta_obs = abs(beta_log) if beta_log is not None else None
     ge_cmh = 0
@@ -857,10 +925,15 @@ def run_self_test() -> None:
             })
     res_t = score_cell(rows, "SYN", "A1_switch_in_within", "tempo", boot_b=200, perm_p=200)
     res_r = score_cell(rows, "SYN", "A1_switch_in_within", "rhythm_dev", boot_b=200, perm_p=200)
+    res_r_full = score_cell(
+        rows, "SYN", "A1_switch_in_within", "rhythm_dev", boot_b=200, perm_p=200, centroid_mode="full_stratum"
+    )
     assert abs(res_t["cmh"]["estimate"] - planted_tempo) < 0.015, res_t["cmh"]
     assert res_t["cmh"]["perm_p"] < 0.02, res_t["cmh"]
     assert res_r["cmh"]["estimate"] > 0.01, res_r["cmh"]
     assert res_r["cmh"]["perm_p"] < 0.02, res_r["cmh"]
+    assert res_r_full["cmh"]["estimate"] > 0.01, res_r_full["cmh"]
+    assert res_r_full["cmh"]["perm_p"] < 0.02, res_r_full["cmh"]
     print("SELF_TEST_PASS")
 
 
@@ -925,7 +998,9 @@ def main() -> int:
         for contrast in contrasts:
             scored[dkey][contrast] = {}
             for outcome in outcomes:
-                scored[dkey][contrast][outcome] = score_cell(drows, dkey, contrast, outcome)
+                scored[dkey][contrast][outcome] = score_cell(
+                    drows, dkey, contrast, outcome, centroid_mode="contrast_specific"
+                )
 
     dec_tempo = evaluate_outcome_decision(scored, "tempo")
     dec_rhythm = evaluate_outcome_decision(scored, "rhythm_dev")
@@ -936,6 +1011,69 @@ def main() -> int:
         verdict = "HETEROGENEOUS_OR_NULL"
         destination = "theories/failed/coda-type-novelty-timing.md"
 
+    # Post-hoc sensitivity 1: Full-stratum centroid (matching plan.md line 16 literally)
+    full_stratum_scored: dict[str, dict] = {}
+    for dkey, (drows, _) in datasets.items():
+        full_stratum_scored[dkey] = {}
+        for contrast in contrasts:
+            full_stratum_scored[dkey][contrast] = {
+                "rhythm_dev": score_cell(
+                    drows, dkey, contrast, "rhythm_dev", centroid_mode="full_stratum"
+                )
+            }
+    dec_rhythm_full = evaluate_outcome_decision(full_stratum_scored, "rhythm_dev")
+    gate_keys = (
+        "c1_same_sign",
+        "c2_boot_and_perm",
+        "c3_pos_guard",
+        "c4_lodo",
+        "c5_med_sub",
+        "supported",
+    )
+    full_stratum_gates_changed = [
+        k for k in gate_keys if dec_rhythm_full[k] != dec_rhythm[k]
+    ]
+    full_stratum_verdict = (
+        "SUPPORTED_CROSS_OCEAN"
+        if (dec_tempo["supported"] or dec_rhythm_full["supported"])
+        else "HETEROGENEOUS_OR_NULL"
+    )
+
+    # Post-hoc sensitivity 2: Drop both rows of the 51 S19A coda-pairs.csv pairs where both rows have Focal == 1
+    s19a_db_rows, s19a_db_counts = load_s19a(
+        s19a_path, coda_pairs_csv, drop_both_dual_focal=True
+    )
+    db_contrast_specific: dict[str, dict] = {}
+    db_full_stratum: dict[str, dict] = {}
+    for contrast in contrasts:
+        db_contrast_specific[contrast] = {}
+        for outcome in outcomes:
+            db_contrast_specific[contrast][outcome] = score_cell(
+                s19a_db_rows,
+                "S19A_DROP_BOTH",
+                contrast,
+                outcome,
+                centroid_mode="contrast_specific",
+            )
+        db_full_stratum[contrast] = {
+            "rhythm_dev": score_cell(
+                s19a_db_rows,
+                "S19A_DROP_BOTH",
+                contrast,
+                "rhythm_dev",
+                centroid_mode="full_stratum",
+            )
+        }
+
+    scored_with_db_cs = dict(scored)
+    scored_with_db_cs["S19A"] = db_contrast_specific
+    dec_db_tempo = evaluate_outcome_decision(scored_with_db_cs, "tempo")
+    dec_db_rhythm_cs = evaluate_outcome_decision(scored_with_db_cs, "rhythm_dev")
+
+    scored_with_db_fs = dict(full_stratum_scored)
+    scored_with_db_fs["S19A"] = db_full_stratum
+    dec_db_rhythm_fs = evaluate_outcome_decision(scored_with_db_fs, "rhythm_dev")
+
     output = {
         "meta": {
             "experiment": "coda-type-novelty-timing",
@@ -943,6 +1081,7 @@ def main() -> int:
             "boot_b": BOOT_B,
             "perm_p": PERM_P,
             "bout_gap_s": BOUT_GAP_S,
+            "primary_centroid_definition": "contrast_specific",
             "sha256": {
                 "S19A": S19A_SHA,
                 "S782M": S782M_SHA,
@@ -956,6 +1095,47 @@ def main() -> int:
             "tempo": dec_tempo,
             "rhythm_dev": dec_rhythm,
         },
+        "post_hoc_sensitivities": {
+            "full_stratum_centroid": {
+                "description": (
+                    "Post-hoc sensitivity matching plan.md line 16 literally: compute r_bar "
+                    "across all kept tokens in (Date, Tag/File, CodaType, nClicks) before "
+                    "filtering to the contrast (A1 still excludes pos == 0 tokens from the comparison)."
+                ),
+                "results": full_stratum_scored,
+                "decision": {
+                    "verdict": full_stratum_verdict,
+                    "rhythm_dev": dec_rhythm_full,
+                    "gates_changed": full_stratum_gates_changed,
+                },
+            },
+            "s19a_drop_both_dual_focal": {
+                "description": (
+                    "Post-hoc sensitivity on provisional S19A focal/caller labels: drop both "
+                    "rows of the 51 tools/coda-pairs.csv pairs where both rows have Focal == 1."
+                ),
+                "counts": s19a_db_counts,
+                "contrast_specific": db_contrast_specific,
+                "full_stratum": db_full_stratum,
+                "decision_contrast_specific": {
+                    "verdict": (
+                        "SUPPORTED_CROSS_OCEAN"
+                        if (dec_db_tempo["supported"] or dec_db_rhythm_cs["supported"])
+                        else "HETEROGENEOUS_OR_NULL"
+                    ),
+                    "tempo": dec_db_tempo,
+                    "rhythm_dev": dec_db_rhythm_cs,
+                },
+                "decision_full_stratum": {
+                    "verdict": (
+                        "SUPPORTED_CROSS_OCEAN"
+                        if (dec_db_tempo["supported"] or dec_db_rhythm_fs["supported"])
+                        else "HETEROGENEOUS_OR_NULL"
+                    ),
+                    "rhythm_dev": dec_db_rhythm_fs,
+                },
+            },
+        },
     }
 
     out_path = Path(args.json_out)
@@ -967,14 +1147,24 @@ def main() -> int:
     for dkey in ("S19A", "S782M_ALL", "S782M_BAL", "S782M_HEL", "S782M_CODAMAX80", "S782M_T3340"):
         t = scored[dkey]["A1_switch_in_within"]["tempo"]
         r = scored[dkey]["A1_switch_in_within"]["rhythm_dev"]
+        rf = full_stratum_scored[dkey]["A1_switch_in_within"]["rhythm_dev"]
         print(
             f"{dkey:16s} A1 tempo={t['cmh']['estimate']:+.5f} "
             f"[{t['cmh']['ci95'][0]:+.5f}, {t['cmh']['ci95'][1]:+.5f}] p={t['cmh']['perm_p']:.4f} "
             f"pos_beta={t['pos_ols_log']['beta_novel']:+.5f} | "
-            f"rhythm={r['cmh']['estimate']:+.5f} "
-            f"[{r['cmh']['ci95'][0]:+.5f}, {r['cmh']['ci95'][1]:+.5f}] p={r['cmh']['perm_p']:.4f} "
-            f"pos_beta={r['pos_ols_log']['beta_novel']:+.5f}"
+            f"rhythm(cs)={r['cmh']['estimate']:+.5f} "
+            f"[{r['cmh']['ci95'][0]:+.5f}, {r['cmh']['ci95'][1]:+.5f}] p={r['cmh']['perm_p']:.4f} | "
+            f"rhythm(fs)={rf['cmh']['estimate']:+.5f} "
+            f"[{rf['cmh']['ci95'][0]:+.5f}, {rf['cmh']['ci95'][1]:+.5f}] p={rf['cmh']['perm_p']:.4f}"
         )
+    db_cs = db_contrast_specific["A1_switch_in_within"]["rhythm_dev"]
+    db_fs = db_full_stratum["A1_switch_in_within"]["rhythm_dev"]
+    print(
+        f"S19A_DROP_BOTH   kept={s19a_db_counts['kept_rows']} (pairs={s19a_db_counts['n_dual_focal_pairs']}) | "
+        f"rhythm(cs)={db_cs['cmh']['estimate']:+.5f} [{db_cs['cmh']['ci95'][0]:+.5f}, {db_cs['cmh']['ci95'][1]:+.5f}] p={db_cs['cmh']['perm_p']:.4f} | "
+        f"rhythm(fs)={db_fs['cmh']['estimate']:+.5f} [{db_fs['cmh']['ci95'][0]:+.5f}, {db_fs['cmh']['ci95'][1]:+.5f}] p={db_fs['cmh']['perm_p']:.4f}"
+    )
+    print(f"full_stratum_gates_changed: {full_stratum_gates_changed}")
     return 0
 
 
