@@ -75,7 +75,7 @@ Scales differ from page to page, so compare numbers only within a row. A single 
 
 | Following in … | Best limit so far | Page |
 | --- | --- | --- |
-| course, two minutes ahead | If half of the link were direct attention, the test would have shown it in 94% of made-up data sets. Up to about 0.3 of the link stays possible, nearly half if the measured movement is half noise | [T-1522](../../discoveries/group-keeps-course.md) |
+| course, two minutes ahead | The limit near 0.3 assumes a shared course pooled with current neighbours and accurate measurement. If only earlier movement represents that course, [about half the link fits](../../experiments/course-pool/README.md#which-course-is-shared). The same observations allow both readings | [T-1522](../../discoveries/group-keeps-course.md) |
 | changes of click pace | By less than about 5% of the other's change in the next 10 seconds, three encounters. Within five minutes a planned test in the Gulf of Mexico could not exclude it, +0.09 (-0.02 to 0.19) | [T-1171](side-by-side.md), [T-2560](../../discoveries/pace-of-the-hour.md) |
 | depth of the last hunt | Undecided. The pull is +0.13 m for each metre (one-sided 95% limits -0.11 and +0.52) for four whales of the Gulf of California, and -0.07 (-0.27 to +0.13) on ten older dates. Without one of those dates it is +0.19 | [unheard control](unheard-control.md), corrects the argument of [T-1369](../failed/companion-depth.md) |
 | depth when another is first heard hunting nearby | +1.7 m (-3.3 to +4.2) in the next minute, so no average shift of 10 m. Whether they leave more often is undecided | [T-1760](newcomer.md) |
@@ -93,7 +93,7 @@ Scales differ from page to page, so compare numbers only within a row. A single 
 ## What would settle it
 
 - **Two groups that meet and part, with positions every hour.** Alike from the first hour speaks for the place. A likeness that grows after they meet, and stays when they move on, speaks for company. So far there are 13 meetings of whales "mostly apart", and one meeting holds 38 of the 66 steps ([T-2496](passing-strangers.md)).
-- **The prey under both whales,** by echo sounder, on the same dives. I found no page that has it.
+- **The prey under both whales,** by echo sounder, on the same dives. At three ADEON sites [none of 894 paired pace histories](../../experiments/layer-footprint/README.md) fit the nominal beam by their minute directions, even with continuous sampling.
 - **Sound and position on both tags,** in the hour in which both turn ([T-1929](shared-turn.md)). By the next hour it is too late.
 - **Whales 5 to 30 km apart at the same hour.** For the click pace there is one test at 10 km in the Gulf of Mexico: +0.16, undecided by its plan ([ten km apart](ten-km.md)). It looks like less than at one place, clearly only within the first hour, but it rests on 9 runs of dates and two unlike recorders. A new season with recorders of one kind would help.
 
