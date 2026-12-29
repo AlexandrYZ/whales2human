@@ -457,7 +457,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3918 · Three screens for ascent](ascent-filters.md) · Six 31 March exclusions raised actual MAE by 0.000282 m through composition and 0.000349 m through refitting. Both gains remained positive until joint motion support left 16 cases, all with zero measured ascent and zero forecasts. Test independently identified climbs with comparable prior movement across dates before revisiting the forecast. @eugeneasib · [#3918](https://github.com/DenisSergeevitch/whales2human/pull/3918) Review update. Following @crimeacs’s review we found that 19 March supplies 94.1% of both filtered equal-date gains. Training for the held-out 31 March forecasts did not change and 1 April forecasts stayed zero.
 
-[T-3234 · New regular-click sources and resident pace](adeon-new-track-directional-pace.md) has three matched encounters with no directional separation. Establish a source-resolved arrival and match controls whose pace forecasts point in different directions.
+[T-3234 · New regular-click sources and resident pace](adeon-new-track-directional-pace.md) had three matched encounters with no directional separation. [An earlier loud track](../../experiments/earlier-direction/README.md) gives opposing adjustments in 11 groups, short of 15. Resolve the arrival independently before selecting a pace minute.
 
 [T-3700 · Tracks at forecast time](adeon-new-track-directional-pace.md#tracks-at-forecast-time) · Rebuilding from earlier detections preserved nine continuing pairs and lost nine new ones in the verified subset.
 
