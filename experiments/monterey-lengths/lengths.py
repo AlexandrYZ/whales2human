@@ -366,7 +366,7 @@ def trace(files, out, at):
 
 
 def whales():
-    """One row for each length in a visit: days of a visit within 0.15 ms are one whale. From whales.csv and trains.csv"""
+    """One row for each length in a visit: days of a visit within 0.15 ms are taken as one. From whales.csv and trains.csv"""
     days = pd.Series(sorted(pd.read_csv(HERE / "trains.csv").date.unique()))
     n = (pd.to_datetime(days) - pd.Timestamp("2015-01-01")).dt.days
     visit = dict(zip(days, np.cumsum(np.r_[True, np.diff(n) > 2])))
@@ -395,19 +395,22 @@ def hours(times=1000):
                 x[k] = r.permutation(s[k])
             drawn.append(np.abs(x[i] - x[j]) < WIDE / 2)
         drawn = np.array(drawn)
-        print(f"{part}: two trains of one day with {LARGE} ms or more, within {WIDE / 2} ms")
+        print(f"{part}: two trains of one day with {LARGE} ms or more, how often within {WIDE / 2} ms? By chance: the times of a season change places, {times:,} drawings, at most: in 97.5% of them")
         for a, b in ((0, 5), (5, 20), (20, 60), (60, 180), (180, 360), (360, 1440)):
             k = (apart >= a) & (apart < b)
             c = 100 * drawn[:, k].mean(axis=1)
+            days, d = np.unique(day[i[k]], return_inverse=True)
+            same, n = np.abs(s[i] - s[j]) < WIDE / 2, np.bincount(d)
+            e = [100 * (np.bincount(d, x) / n).mean() for x in drawn[:, k]]  # every day counts once
             print(
-                f"   {a:4d} to {b:4d} minutes apart: {k.sum():4d} pairs on {len(set(day[i[k]])):2d} days, {100 * (np.abs(s[i] - s[j]) < WIDE / 2)[k].mean():.0f}% alike. With the times of the season in another order {c.mean():.0f}%, at most {np.quantile(c, 0.975):.0f}% in 97.5% of the drawings"
+                f"   {a:4d} to {b:4d} minutes apart: {k.sum():4d} pairs on {len(days):2d} days, {100 * same[k].mean():.0f}% alike, by chance {c.mean():.0f}%, at most {np.quantile(c, 0.975):.0f}%. Each day once: {100 * (np.bincount(d, same[k]) / n).mean():.0f}%, by chance {np.mean(e):.0f}%, at most {np.quantile(e, 0.975):.0f}%"
             )
 
 
 def again(times=10000):
     """Do whales of the same length come closer together in time than others? The lengths change places between the whales of the second hydrophone, 13 June 2017 to 2022: among all of them, and only within a year and season"""
     w = whales()
-    print(f"{len(w)} lengths in {w.visit.nunique()} visits, one for each whale that can be told apart in a visit")
+    print(f"{len(w)} lengths in {w.visit.nunique()} visits, one for each group of alike times in a visit")
     w = w[w["first"] > "2017-06-12"].reset_index(drop=True)
     y, v, day = w.spacing.to_numpy(), w.visit.to_numpy(), (pd.to_datetime(w["first"]) - pd.Timestamp("2015-01-01")).dt.days.to_numpy()
     i, j = np.triu_indices(len(y), 1)

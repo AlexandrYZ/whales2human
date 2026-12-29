@@ -67,7 +67,7 @@ for a, d in zip(ax, richest()):
         a.annotate("", (n * own, 0), (n * own, -0.9), arrowprops={"arrowstyle": "-|>", "color": SUMMER, "lw": 1.5}, annotation_clip=False)
     a.set_title(f"{pd.Timestamp(d):%-d %B %Y}\n{own:.2f} ms, about {metres(own):.1f} m", fontsize=10.5, pad=20)
     a.spines[["left", "bottom"]].set_visible(False)
-ax[0].set_ylabel("Trains of clicks, first to last of the day, hour in UTC")
+ax[0].set_ylabel("Trains of clicks, the earliest on top, hour in UTC")
 fig.supxlabel("Milliseconds after the loudest pulse of the click", fontsize=11, color=INK)
 fig.tight_layout()
 fig.savefig(HERE / "pulses.png", dpi=110)
