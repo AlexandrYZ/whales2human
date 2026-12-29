@@ -47,7 +47,7 @@ def one(q):
                 k += 1
                 if k not in B: continue
                 x, t0 = rh.cut(name, size, s0, min(s0 + rs.PIECE, b, n)); t0 += late; z = w.clicks(x); y = SOUNDS(z)
-                for u in B[k]: v = [follow(y["t"], y["s"], z["L"], r.l.FB, float(u["mid"]) - t0, float(u["ms"]) + d, float(u["way"])) for d in (0, FAR)]; b = [no_beat.twice(y["t"], y["s"], z["L"], r.l.FB, float(u["mid"]) - t0, float(u["ms"]) + d, float(u["way"])) for d in (0, FAR)]; o.append([*u.values(), v[0][0], *("" if e is None else round(e, 3) for _, e in v), *(round(e, 3) for e in b)])
+                for u in B[k]: v = [follow(y["t"], y["s"], z["L"], r.l.FB, float(u["mid"]) - t0, float(u["ms"]) + d, float(u["way"])) for d in (0, FAR)]; at2 = [no_beat.twice(y["t"], y["s"], z["L"], r.l.FB, float(u["mid"]) - t0, float(u["ms"]) + d, float(u["way"])) for d in (0, FAR)]; o.append([*u.values(), v[0][0], *("" if e is None else round(e, 3) for _, e in v), *(round(e, 3) for e in at2)])
     finally: w.fetch = far; view.release()
     return o
 
