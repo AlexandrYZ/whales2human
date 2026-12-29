@@ -5677,6 +5677,10 @@ python3 -IB experiments/northeast-dip/run.py sw16_134aprh13.mat "$D/S06/sw16_134
 
 [Replay and credits](two-track-minutes/README.md) · [Report](../theories/current/two-track-minutes.md) · [Same-recording checks and cases](two-track-minutes/followup/README.md)
 
+## T-4679 · Two recorders at a coda
+
+[Result](../theories/current/coda-two-recorders.md) · [Plan](coda-two-recorders/plan.md) · [Input check](coda-two-recorders/README.md). Run `python3 -I experiments/coda-two-recorders/score.py` with the Python 3.11+ standard library for [coverage and control counts](coda-two-recorders/results.txt).
+
 ## T-1809
 
 [Within-rhythm compression](../theories/failed/five-brackets.md) · [Plan and tag list](five-brackets/plan.md)

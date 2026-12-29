@@ -120,6 +120,8 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 **A third direction cannot exclude selective loss.** In a [two-recorder calibration at Blake](../failed/joint-gap-witness.md), another train continued through 51 of 133 planted joint pauses and through the same 51 selective losses. The second recorder exposed all selective losses but could itself miss both tracks. Only one natural forecast had a match.
 
+**A nearby direction can carry the same rhythm.** In [two gaps at Blake](coda-two-recorders.md), the expected sector of the second recorder had at most one mark. Looking 15° to the side found six in each, including a triplet at the prior pace. Only seven directions had a unique pre-call link.
+
 **A control where hearing is certain.** *Added 25 December 2026 in [#2814](https://github.com/DenisSergeevitch/whales2human/pull/2814):* for hunting beaked whales the companions were counted on the listener's own tag. One more of them foretells less than 0.15 SD of change in the listener's depth in the next minute. For its pauses that holds only just, and its click level is undecided ([T-2814](../failed/heard-company.md)).
 
 ## These are not hundreds of separate answers
