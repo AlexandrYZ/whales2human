@@ -1915,6 +1915,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-4550 · Louder trains](louder-train.md) | A stronger insertion lost a finding at Blake only. Identical donor segments can give different results at Virginia. | Verify pre-existing trains and successful insertions separately. |
 | [T-3333 · A second reading can settle the pace forecast](pace-coverage.md) | Even perfect results on 165 checks and all 14 possible additions leave the lower bound at −0.419. | Check the total distance between forecasts on measured and missing cases before scoring. |
 | [T-3849 · A speedup on another tag warns of a rise](clicks-and-rise.md) | The transferred forecast lost to own history. Fitting to pressure raised error 0.830% when adding the cue. | 37 windows from 15 runs showed both a rise and continuing regular intervals. Score movement separately from the last click. |
+| [T-4928 · The other tag’s depth explains most of the quiet before diving](wet-recorder.md) | Hiding each date reduced the expectation on marked windows from 4.489 to 3.140, short of half. Only eight forward windows added a listing on the second tag alone. | Require comparable departures and report cue gains separately where the cue occurs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
 
