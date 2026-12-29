@@ -25703,6 +25703,16 @@ Tables hold one line for each event ([2022](start-stop/2022-events.csv), [2023](
 
 **From the audio**, 2.2 TB streamed and not kept: `start_stop.py clicks` for AEON, [`scan.py`](adeon/scan.py) for ADEON, then `events` of each program. [`array.json`](start-stop/array.json) and [`others-array.json`](start-stop/others-array.json) hold the shapes of the arrays, found from loud clicks. `python3 inputs.py check` asks the archive whether its files are still those we read. No step needs a manual decision.
 
+## T-4575 · After a clean beginning, does a neighbour change its click pace
+
+[Plan](clean-beginning-pace/plan.md) · [Result](../theories/current/clean-beginning-pace.md) · [Replay](clean-beginning-pace/README.md). Standard library. Expect 62 and 29 excess cases, 6 paired days, contrast 0.153141 and `VERDICT inconclusive`.
+
+```sh
+python3 -I experiments/clean-beginning-pace/score.py
+python3 -I experiments/clean-beginning-pace/recount.py
+python3 -I experiments/clean-beginning-pace/posthoc.py
+```
+
 ## Does a sperm whale begin to click when it becomes audible
 
 [Page](../theories/current/already-clicking.md), [plan with two amendments](turn-to-starter/gate.md), [the method in words](turn-to-starter/method.md), [second program](turn-to-starter/second/notes.md). Python 3 with numpy, scipy, numba, pyarrow, soundfile and matplotlib. Run from the root of the repository.
