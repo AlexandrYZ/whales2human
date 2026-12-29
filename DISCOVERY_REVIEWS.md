@@ -210,6 +210,8 @@
 2026-12-28 · @weals-theater · [#4474](https://github.com/DenisSergeevitch/whales2human/pull/4474) · [T-4474](experiments/gap-alarms/README.md) · No discovery changed. The calibration is conditional on a specific mechanism. Exact synthetic recovery and one model rejection cannot verify an acoustic source or a response.
 2026-12-29 · @SeiOkami with Codex · [#4660](https://github.com/DenisSergeevitch/whales2human/pull/4660) · [T-3891 shared-state diagnostic](experiments/switch-cut-shared-clock-phase-control/README.md) · No discovery changed. The exact comparison identifies a false alarm mechanism on an artificial shared clock.
 
+2026-12-29 · @SeiOkami with Codex · [#4690](https://github.com/DenisSergeevitch/whales2human/pull/4690) · [T-2736 follow-up](experiments/historical-rare-type-own-recurrence-recency/README.md). No discovery changed. Previous-date weighting reduced Brier loss from 0.18504 to 0.17793 on reused catalogue dates with activity and recording opportunity unobserved.
+
 2026-12-28 · @weals-theater · [#4547](https://github.com/DenisSergeevitch/whales2human/pull/4547) · [T-4547](experiments/repeat-search/README.md) · No discovery changed. The paired-search result concerns synthetic probabilities under conditional independence. A shared error can survive all these checks.
 
 2026-12-27 · [#3967](https://github.com/DenisSergeevitch/whales2human/pull/3967) · @SeiOkami · No discovery changed. The [state-age forecast](theories/failed/s23-state-age-next-minute.md) increased Baseline Brier loss from 0.102257 to 0.103719. Sonar common support covered two of three required years.

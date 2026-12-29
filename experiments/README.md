@@ -3053,6 +3053,8 @@ the analysis. No manual annotation or external data service is required.
 
 [Crossed company support audit](recheck-returning-caller-company/README.md) uses the same pinned S01 file. The scorer and separate recount reconstruct the 60 parent triples and find 0 of 26 complete roster × year comparisons.
 
+[Rare coda recurrence](historical-rare-type-own-recurrence-recency/README.md#replay) uses the same pinned S01 catalogue alone. One-mark expected Brier falls from 0.18504 to 0.17793 across 37 rare-label opportunities on 17 reused dates. The exact-fraction checker reproduces the comparison.
+
 ## Paired previous
 
 [T-2954 result](../theories/current/paired-previous.md) · [Frozen plan](paired-previous-plan.md) · [Mascarene search](paired-previous-archive.md)
