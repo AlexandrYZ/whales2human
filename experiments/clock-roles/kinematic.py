@@ -255,6 +255,33 @@ def weights_for(data):
     return metrics
 
 
+def realize(events, weights, speed, linear, point, sense):
+    # A solver is free to return a different clock on an optimal face. If this
+    # one misses the horizontal test, try an independent path to the *same*
+    # bound. Free drift is not an admissible witness for an affine fit.
+    score, signs, shifts = point
+    if line_witness(events, signs, shifts, speed) is not None:
+        return True
+    if linear:
+        return False
+    from bands import Limits, backtrack
+
+    alt, labels, corrections = backtrack(events, weights, sense, Limits(v=speed))
+    require(alt == score, "second method changed optimum")
+    require(
+        sum(w[int(labels[k] == B)] for k, w in weights.items()) == score, "second witness value"
+    )
+    for i, e in enumerate(events):
+        require(abs(corrections[e.key]) <= 1 + RATE * abs(e.b - REF), "second clock anchor")
+        if i:
+            p = events[i - 1]
+            require(
+                abs(corrections[e.key] - corrections[p.key]) <= RATE * (e.b - p.b),
+                "second clock rate",
+            )
+    return line_witness(events, labels, corrections, speed) is not None
+
+
 def solve(data, speed, linear):
     events = data[0]
     f = Fit(events, speed, linear)
@@ -275,7 +302,10 @@ def solve(data, speed, linear):
         wins = f.span(weights)
         result[name] = {
             "bounds": [v for v, _, _ in wins],
-            "line_witness": [line_witness(events, s, e, speed) is not None for _, s, e in wins],
+            "line_witness": [
+                realize(events, weights, speed, linear, point, sense)
+                for point, sense in zip(wins, (-1, 1), strict=True)
+            ],
         }
         print(
             speed, "linear" if linear else "free", name, result[name], file=sys.stderr, flush=True
