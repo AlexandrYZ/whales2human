@@ -414,9 +414,131 @@ def process_one(idx, meta, tmp_dir):
     return wins
 
 
+def run_excl_w1_swap_only(manifest, w1_dates):
+    """Recompute swap null using ONLY eligible non-Wave-1-date donor files (96 files, 324 wins).
+
+    Verifies exact 324/324 parity on real_1e/real_rz/sec_real_1e/sec_real_rz against the
+    committed test_windows_wave2.csv and preserves every existing column verbatim.
+    """
+    t0 = time.time()
+    csv_path = os.path.join(OUT_DIR, "test_windows_wave2.csv")
+    with open(csv_path, newline="") as f:
+        rd = csv.DictReader(f)
+        orig_fields = list(rd.fieldnames)
+        rows = list(rd)
+
+    elig_rows = [r for r in rows if r["date"] not in w1_dates]
+    elig_file_set = {r["file"] for r in elig_rows}
+    assert len(rows) == 499, f"expected 499 rows, got {len(rows)}"
+    assert len(elig_rows) == 324, f"expected 324 non-W1-date windows, got {len(elig_rows)}"
+    assert len(elig_file_set) == 96, f"expected 96 non-W1-date active files, got {len(elig_file_set)}"
+
+    idx_by_file = {m["file"]: i for i, m in enumerate(manifest)}
+    target_items = [(idx_by_file[fn], manifest[idx_by_file[fn]]) for fn in sorted(elig_file_set)]
+    print(f"[excl-w1-swap] Streaming {len(target_items)} eligible non-W1-date FLACs with size+MD5 verification...", flush=True)
+
+    elig_wins = []
+    done = 0
+    lock = threading.Lock()
+    tmp_dir = tempfile.mkdtemp(prefix="fram_w2_exswap_")
+    try:
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+            fut_map = {ex.submit(process_one, idx, meta, tmp_dir): meta["file"] for idx, meta in target_items}
+            for fut in as_completed(fut_map):
+                fn = fut_map[fut]
+                wins = fut.result()
+                with lock:
+                    elig_wins.extend(wins)
+                    done += 1
+                    if done % 16 == 0 or done == len(target_items):
+                        print(f"  [{done:2d}/{len(target_items)}] elapsed={time.time()-t0:5.1f}s wins={len(elig_wins)}", flush=True)
+    finally:
+        if os.path.isdir(tmp_dir):
+            for fn in os.listdir(tmp_dir):
+                os.remove(os.path.join(tmp_dir, fn))
+            os.rmdir(tmp_dir)
+
+    elig_wins.sort(key=lambda w: (w["manifest_idx"], w["t0"]))
+    assert len(elig_wins) == len(elig_rows), f"window count mismatch: {len(elig_wins)} vs {len(elig_rows)}"
+    orig_by_key = {(r["file"], int(r["t0"])): r for r in elig_rows}
+
+    # Verify 324/324 exact parity with committed test_windows_wave2.csv
+    for w in elig_wins:
+        o = orig_by_key[(w["file"], w["t0"])]
+        assert int(o["real_1e"]) == w["rp"]["1e"] and int(o["real_rz"]) == w["rp"]["rz"], f"PRI mismatch at {w['file']} t0={w['t0']}"
+        assert int(o["sec_real_1e"]) == w["rs"]["1e"] and int(o["sec_real_rz"]) == w["rs"]["rz"], f"SEC mismatch at {w['file']} t0={w['t0']}"
+    print("[excl-w1-swap] Verified 324/324 exact parity on real_1e/real_rz/sec_real_1e/sec_real_rz.", flush=True)
+
+    # Swap pairing strictly within eligible non-W1-date windows (different file)
+    swap_map = {}
+    M = len(elig_wins)
+    for i, w in enumerate(elig_wins):
+        j = None
+        for step in range(1, M):
+            cand = (i + step) % M
+            if elig_wins[cand]["file"] != w["file"]:
+                j = cand
+                break
+        assert j is not None and elig_wins[j]["date"] not in w1_dates
+        sp = eval_stack(elig_wins[j]["le_win"], w["pks"], Z_PRI, W_PRI)
+        ss = eval_stack(elig_wins[j]["le_win"], w["pks"], Z_SEC, W_SEC)
+        swap_map[(w["file"], w["t0"])] = (sp["1e"], sp["rz"], ss["1e"], ss["rz"])
+
+    new_cols = ["excl_w1_swap_1e", "excl_w1_swap_rz", "excl_w1_sec_swap_1e", "excl_w1_sec_swap_rz"]
+    out_fields = orig_fields + [c for c in new_cols if c not in orig_fields]
+    for r in rows:
+        key = (r["file"], int(r["t0"]))
+        if key in swap_map:
+            p1, prz, s1, srz = swap_map[key]
+            r["excl_w1_swap_1e"] = p1
+            r["excl_w1_swap_rz"] = prz
+            r["excl_w1_sec_swap_1e"] = s1
+            r["excl_w1_sec_swap_rz"] = srz
+        else:
+            for c in new_cols:
+                r[c] = ""
+
+    with open(csv_path, "w", newline="") as f:
+        wr = csv.DictWriter(f, fieldnames=out_fields)
+        wr.writeheader()
+        wr.writerows(rows)
+
+    for tag, rk, jk, sk1, sk in [
+        ("PRI z>=7.5", "real_rz", "jit_rz", "excl_w1_swap_1e", "excl_w1_swap_rz"),
+        ("SEC z>=6.5", "sec_real_rz", "sec_jit_rz", "excl_w1_sec_swap_1e", "excl_w1_sec_swap_rz"),
+    ]:
+        sr = sum(int(r[rk]) for r in elig_rows)
+        sj = sum(int(r[jk]) for r in elig_rows)
+        ss1 = sum(int(r[sk1]) for r in elig_rows)
+        ssz = sum(int(r[sk]) for r in elig_rows)
+        w_rs = sum(1 for r in elig_rows if int(r[rk]) == 1 and int(r[sk]) == 0)
+        w_sr = sum(1 for r in elig_rows if int(r[rk]) == 0 and int(r[sk]) == 1)
+        pw_s = mcnemar_one_sided(w_rs, w_sr)
+
+        af = sorted({r["file"] for r in elig_rows})
+        fr = {r["file"] for r in elig_rows if int(r[rk]) == 1}
+        fs = {r["file"] for r in elig_rows if int(r[sk]) == 1}
+        pf_s = mcnemar_one_sided(len(fr - fs), len(fs - fr))
+
+        ad = sorted({r["date"] for r in elig_rows})
+        dr = {r["date"] for r in elig_rows if int(r[rk]) == 1}
+        dj = {r["date"] for r in elig_rows if int(r[jk]) == 1}
+        ds = {r["date"] for r in elig_rows if int(r[sk]) == 1}
+        pd_j = mcnemar_one_sided(len(dr - dj), len(dj - dr))
+        pd_s = mcnemar_one_sided(len(dr - ds), len(ds - dr))
+        print(
+            f"[excl-w1-swap {tag}] wins={sr}/{M} (jit={sj}, swap_1e={ss1}, swap_rz={ssz}, p={pw_s:.3e}) "
+            f"| files={len(fr)}/{len(af)} (swap={len(fs)}, p={pf_s:.3e}) "
+            f"| dates={len(dr)}/{len(ad)} (jit={len(dj)} p={pd_j:.3e}, swap={len(ds)} p={pd_s:.3e})",
+            flush=True,
+        )
+    print(f"[excl-w1-swap] Updated {csv_path} in {time.time()-t0:.1f} s.", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rebuild-manifest", action="store_true", help="Rebuild manifest_wave2.csv from live GCS listing instead of reading the committed manifest.")
+    ap.add_argument("--excl-w1-swap-only", action="store_true", help="Recompute only excl_w1_swap_* on the 96 active non-Wave-1-date files and append columns to test_windows_wave2.csv.")
     args = ap.parse_args()
 
     t_start = time.time()
@@ -434,6 +556,16 @@ def main():
         ts_list = sorted(datetime.strptime(m["utc_ts"], "%Y-%m-%dT%H:%M:%SZ") for m in manifest)
         min_gap_s = min((ts_list[i] - ts_list[i - 1]).total_seconds() for i in range(1, len(ts_list)))
         print(f"Loaded committed manifest {man_path} ({len(manifest)} files, min gap = {min_gap_s / 3600.0:.2f} h).", flush=True)
+
+    w1_dates = set()
+    w1_man_path = os.path.join(OUT_DIR, "manifest.csv")
+    if os.path.exists(w1_man_path):
+        with open(w1_man_path, newline="") as wf:
+            w1_dates = {mr["date"] for mr in csv.DictReader(wf)}
+
+    if args.excl_w1_swap_only:
+        run_excl_w1_swap_only(manifest, w1_dates)
+        return
     print(
         f"Selected {len(manifest)} disjoint Wave 2 files across {len(WAVE2_MONTHS)} active months "
         f"(min spacing = {min_gap_s / 3600.0:.2f} h).",
@@ -491,7 +623,23 @@ def main():
         w["jp"] = eval_stack(w["le_win"], pj, Z_PRI, W_PRI)
         w["js"] = eval_stack(w["le_win"], pj, Z_SEC, W_SEC)
 
-    # Cross-file swapped-trigger null (next active window from a DIFFERENT file)
+    # Eligible-donor swap null strictly excluding all Wave 1 UTC dates
+    elig_wins = [w for w in active_wins if w["date"] not in w1_dates]
+    elig_swap_map = {}
+    M_el = len(elig_wins)
+    for i, w in enumerate(elig_wins):
+        j_el = None
+        for step in range(1, M_el):
+            cand = (i + step) % M_el
+            if elig_wins[cand]["file"] != w["file"]:
+                j_el = cand
+                break
+        if j_el is not None:
+            esp = eval_stack(elig_wins[j_el]["le_win"], w["pks"], Z_PRI, W_PRI)
+            ess = eval_stack(elig_wins[j_el]["le_win"], w["pks"], Z_SEC, W_SEC)
+            elig_swap_map[(w["file"], w["t0"])] = (esp["1e"], esp["rz"], ess["1e"], ess["rz"])
+
+    # Cross-file swapped-trigger null (next active window from a DIFFERENT file; original full-wave)
     pos_map = {(w["file"], w["t0"]): i for i, w in enumerate(active_wins)}
     rows = []
     for i, w in enumerate(active_wins):
@@ -569,6 +717,10 @@ def main():
             "ipi_e1_snr": w["ipi_e1_snr"],
             "ipi_e2_ms": w["ipi_e2_ms"],
             "ipi_e2_snr": w["ipi_e2_snr"],
+            "excl_w1_swap_1e": elig_swap_map[(w["file"], w["t0"])][0] if (w["file"], w["t0"]) in elig_swap_map else "",
+            "excl_w1_swap_rz": elig_swap_map[(w["file"], w["t0"])][1] if (w["file"], w["t0"]) in elig_swap_map else "",
+            "excl_w1_sec_swap_1e": elig_swap_map[(w["file"], w["t0"])][2] if (w["file"], w["t0"]) in elig_swap_map else "",
+            "excl_w1_sec_swap_rz": elig_swap_map[(w["file"], w["t0"])][3] if (w["file"], w["t0"]) in elig_swap_map else "",
         })
 
     csv_path = os.path.join(OUT_DIR, "test_windows_wave2.csv")
@@ -694,21 +846,25 @@ def main():
             with open(w1_man_path, newline="") as wf:
                 w1_dates = {mr["date"] for mr in csv.DictReader(wf)}
 
-        def date_stats(sub_rows):
+        def date_stats(sub_rows, swap_key):
             ad = sorted({r["date"] for r in sub_rows})
             dr = {r["date"] for r in sub_rows if r[rkrz] == 1}
             dj = {r["date"] for r in sub_rows if r[jkrz] == 1}
-            ds = {r["date"] for r in sub_rows if r[skrz] == 1}
+            ds = {r["date"] for r in sub_rows if int(r[swap_key]) == 1}
             pj = mcnemar_one_sided(len(dr - dj), len(dj - dr))
             ps = mcnemar_one_sided(len(dr - ds), len(ds - dr))
             return len(ad), len(dr), len(dj), pj, len(ds), ps
 
-        nad, ndr, ndj, pdj, nds, pds = date_stats(rows)
+        nad, ndr, ndj, pdj, nds, pds = date_stats(rows, skrz)
+        excl_sk = "excl_w1_swap_rz" if is_primary else "excl_w1_sec_swap_rz"
         sub_excl = [r for r in rows if r["date"] not in w1_dates]
-        ex_nad, ex_ndr, ex_ndj, ex_pdj, ex_nds, ex_pds = date_stats(sub_excl)
+        ex_nad, ex_ndr, ex_ndj, ex_pdj, ex_nds, ex_pds = date_stats(sub_excl, excl_sk)
         ex_rw = sum(r[rkrz] for r in sub_excl)
         ex_jw = sum(r[jkrz] for r in sub_excl)
-        ex_sw = sum(r[skrz] for r in sub_excl)
+        ex_sw = sum(int(r[excl_sk]) for r in sub_excl)
+        ex_w_rs = sum(1 for r in sub_excl if r[rkrz] == 1 and int(r[excl_sk]) == 0)
+        ex_w_sr = sum(1 for r in sub_excl if r[rkrz] == 0 and int(r[excl_sk]) == 1)
+        ex_pw_s = mcnemar_one_sided(ex_w_rs, ex_w_sr)
 
         lines = [
             f"--- {tag} ---",
@@ -718,7 +874,7 @@ def main():
             f"  swap 1e / rz   : {s1}/{N} ({100*s1/max(1,N):.1f}%) / {srz}/{N} ({100*srz/max(1,N):.1f}%)  [real_only={rs_only}, swap_only={sr_only}, ratio={rat_swp:.2f}x, p={p_swp:.3e}]",
             f"  spaced files   : real={f_real}/{n_act_files} | jit={f_jit}/{n_act_files} [ro={f_rj}, jo={f_jr}, p={pf_jit:.3e}] | swap={f_swp}/{n_act_files} [ro={f_rs}, so={f_sr}, p={pf_swp:.3e}]",
             f"  UTC dates (all): real={ndr}/{nad} | jit={ndj}/{nad} (p={pdj:.3e}) | swap={nds}/{nad} (p={pds:.3e})",
-            f"  excl W1 dates  : wins={ex_rw}/{len(sub_excl)} (jit={ex_jw}, swap={ex_sw}) | dates={ex_ndr}/{ex_nad} (jit={ex_ndj} p={ex_pdj:.3e}, swap={ex_nds} p={ex_pds:.3e})",
+            f"  excl W1 dates  : wins={ex_rw}/{len(sub_excl)} (jit={ex_jw}, elig_swap={ex_sw} p={ex_pw_s:.3e}) | dates={ex_ndr}/{ex_nad} (jit={ex_ndj} p={ex_pdj:.3e}, elig_swap={ex_nds} p={ex_pds:.3e})",
             f"  LOMO min exc/rat vs jitter : {lomo_min_exc_jit} / {lomo_min_rat_jit:.2f}x",
             f"  LOMO min exc/rat vs swap   : {lomo_min_exc_swp} / {lomo_min_rat_swp:.2f}x",
             f"  Zone B [1120..1752] (632ms): {nB} ({rate_B:.2f} per 100ms)",

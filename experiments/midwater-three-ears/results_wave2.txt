@@ -10,7 +10,7 @@ Total active 30s windows: 499  |  Elapsed: 607.8 s  |  Jitter seed: 20261229
   swap 1e / rz   : 1/499 (0.2%) / 0/499 (0.0%)  [real_only=15, swap_only=0, ratio=infx, p=3.052e-05]
   spaced files   : real=10/151 | jit=0/151 [ro=10, jo=0, p=9.766e-04] | swap=0/151 [ro=10, so=0, p=9.766e-04]
   UTC dates (all): real=9/93 | jit=0/93 (p=1.953e-03) | swap=0/93 (p=1.953e-03)
-  excl W1 dates  : wins=11/324 (jit=0, swap=0) | dates=7/57 (jit=0 p=7.812e-03, swap=0 p=7.812e-03)
+  excl W1 dates  : wins=11/324 (jit=0, elig_swap_1e=1, elig_swap_rz=0 p=4.883e-04) | files=8/96 (elig_swap=0 p=3.906e-03) | dates=7/57 (jit=0 p=7.812e-03, elig_swap=0 p=7.812e-03)
   LOMO min exc/rat vs jitter : 10 / infx
   LOMO min exc/rat vs swap   : 10 / infx
   Zone B [1120..1752] (632ms): 3 (0.47 per 100ms)
@@ -28,7 +28,7 @@ Total active 30s windows: 499  |  Elapsed: 607.8 s  |  Jitter seed: 20261229
   swap 1e / rz   : 7/499 (1.4%) / 0/499 (0.0%)  [real_only=24, swap_only=0, ratio=infx, p=5.960e-08]
   spaced files   : real=18/151 | jit=1/151 [ro=17, jo=0, p=7.629e-06] | swap=0/151 [ro=18, so=0, p=3.815e-06]
   UTC dates (all): real=15/93 | jit=1/93 (p=6.104e-05) | swap=0/93 (p=3.052e-05)
-  excl W1 dates  : wins=16/324 (jit=1, swap=0) | dates=10/57 (jit=1 p=1.953e-03, swap=0 p=9.766e-04)
+  excl W1 dates  : wins=16/324 (jit=1, elig_swap_1e=4, elig_swap_rz=0 p=1.526e-05) | files=13/96 (elig_swap=0 p=1.221e-04) | dates=10/57 (jit=1 p=1.953e-03, elig_swap=0 p=9.766e-04)
   LOMO min exc/rat vs jitter : 17 / 18.00x
   LOMO min exc/rat vs swap   : 18 / infx
   Zone B [1120..1752] (632ms): 7 (1.11 per 100ms)

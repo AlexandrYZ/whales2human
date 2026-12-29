@@ -187,6 +187,25 @@ def main():
     eval_table(rows1, "W1 SECONDARY z>=6.5", "sec_real_1e", "sec_real_rz", "sec_jit_1e", "sec_jit_rz", "sec_swap_1e", "sec_swap_rz",
                "sec_n_zoneB", "sec_n_zoneC", "sec_adj_cont", "sec_r_m", "sec_lag1_ms", "sec_lag2_ms", require_enc=False)
 
+    # Wave 1 <24 h midnight-cluster grouping (merges 2016-08-31/09-01 [10.0m] and 2016-10-31/11-01 [10.5m])
+    w1_act_files = sorted({r["file"] for r in rows1})
+    w1_clusters = []
+    prev_ts = None
+    for fn in w1_act_files:
+        ts = datetime.strptime(fn.split("_")[-1][:15], "%Y%m%d-%H%M%S")
+        if prev_ts is not None and (ts - prev_ts).total_seconds() < 86400.0:
+            w1_clusters[-1].append(fn)
+        else:
+            w1_clusters.append([fn])
+        prev_ts = ts
+    for tag, rk, jk, sk in [("W1 PRI", "real_rz", "jit_rz", "swap_rz"), ("W1 SEC", "sec_real_rz", "sec_jit_rz", "sec_swap_rz")]:
+        rc = sum(1 for cl in w1_clusters if any(r[rk] == "1" for r in rows1 if r["file"] in cl))
+        jc = sum(1 for cl in w1_clusters if any(r[jk] == "1" for r in rows1 if r["file"] in cl))
+        sc = sum(1 for cl in w1_clusters if any(r[sk] == "1" for r in rows1 if r["file"] in cl))
+        pj = binom_sf(rc, rc + jc, 0.5) if (rc + jc) else 1.0
+        ps = binom_sf(rc, rc + sc, 0.5) if (rc + sc) else 1.0
+        print(f"  [{tag} <24h clusters] real={rc}/{len(w1_clusters)} | jit={jc} (p={pj:.4f}) | swap={sc} (p={ps:.4f})")
+
     # --- WAVE 2 ---
     with open(os.path.join(HERE, "manifest_wave2.csv")) as f:
         man2 = list(csv.DictReader(f))
@@ -228,10 +247,16 @@ def main():
     print(f"\nDATE OVERLAP: W1={len(w1_dates)} dates, W2={len(w2_dates)} dates, shared={len(shared_dates)} UTC dates")
 
     rows2_no_w1 = [r for r in rows2 if r["date"] not in w1_dates]
-    print(f"\nWAVE 2 EXCLUDING ALL {len(w1_dates)} WAVE 1 UTC DATES:")
-    eval_table(rows2_no_w1, "W2-NO-W1D PRI z>=7.5", "real_1e", "real_rz", "jit_1e", "jit_rz", "swap_1e", "swap_rz",
+    for r in rows2:
+        vals = (r.get("excl_w1_swap_1e", ""), r.get("excl_w1_swap_rz", ""), r.get("excl_w1_sec_swap_1e", ""), r.get("excl_w1_sec_swap_rz", ""))
+        if r["date"] not in w1_dates:
+            assert all(v in ("0", "1") for v in vals), f"missing excl_w1_swap_* on eligible row {r['file']} t0={r['t0']}: {vals}"
+        else:
+            assert all(v == "" for v in vals), f"unexpected excl_w1_swap_* on excluded W1-date row {r['file']} t0={r['t0']}: {vals}"
+    print(f"\nWAVE 2 EXCLUDING ALL {len(w1_dates)} WAVE 1 UTC DATES (eligible-donor swap only; 0/{len(rows2_no_w1)} W1-date donors):")
+    eval_table(rows2_no_w1, "W2-NO-W1D PRI z>=7.5", "real_1e", "real_rz", "jit_1e", "jit_rz", "excl_w1_swap_1e", "excl_w1_swap_rz",
                "n_zoneB", "n_zoneC", "adj_cont", "r_m", "lag1_ms", "lag2_ms", require_enc=False)
-    eval_table(rows2_no_w1, "W2-NO-W1D SEC z>=6.5", "sec_real_1e", "sec_real_rz", "sec_jit_1e", "sec_jit_rz", "sec_swap_1e", "sec_swap_rz",
+    eval_table(rows2_no_w1, "W2-NO-W1D SEC z>=6.5", "sec_real_1e", "sec_real_rz", "sec_jit_1e", "sec_jit_rz", "excl_w1_sec_swap_1e", "excl_w1_sec_swap_rz",
                "sec_n_zoneB", "sec_n_zoneC", "sec_adj_cont", "sec_r_m", "sec_lag1_ms", "sec_lag2_ms", require_enc=False)
 
     # Verify decisive_recordings.sha256 covers all W1+W2 primary/secondary hit files
