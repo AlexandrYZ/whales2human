@@ -64,6 +64,8 @@
 
 2026-12-27 · @loglapa · [#4079](https://github.com/DenisSergeevitch/whales2human/pull/4079) · No discovery changed. T-4079 · [Alignment of predicted rises](theories/current/rise-alignment.md) used three previously examined dates.
 
+2026-12-29 · @vivogf · [#4912](https://github.com/DenisSergeevitch/whales2human/pull/4912) · No discovery changed. [T-4912](theories/failed/count-window.md) bounds a count forecast on reused dates. One common window and weight stay below the +.02 bit target even in hindsight.
+
 2026-12-28 · @loglapa with Codex · [#4261](https://github.com/DenisSergeevitch/whales2human/pull/4261) · No discovery changed. [T-3839 · Rotation audit](theories/failed/paired-buzz-clustering.md#which-rotated-histories-are-possible) limits interpretation of the shift control. With both timing summaries fixed, shared minutes force adjacency in all 815 windows. Dropping lag permits 112 changes at once but still excludes every complete cyclic draw. The held-date forecast still failed.
 
 2026-12-28 · @loglapa · [#4220](https://github.com/DenisSergeevitch/whales2human/pull/4220) · No discovery changed. [T-4220 · S19A calendar patches](experiments/s19a-calendar-patches/README.md) corrects sampling on reused dates. All five adjacent-call and five IPI verdicts survive guard changes. Separately, excluding 17 comparisons with suspect wearer labels preserves the five primary adjacent-call signs. The ten patches now serve only as historical controls.
