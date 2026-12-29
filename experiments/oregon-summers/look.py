@@ -60,11 +60,17 @@ def answers(out, a, b):
         key[n], key[f"{n}_ms"] = key.number.map(v.answer), key.number.map(pd.to_numeric(v.ms))
     save(key, "looked.csv")
     whale = {n: key[n] == judges.ANSWERS[0] for n in "ab"}
-    near = {n: (key[f"{n}_ms"] - key.ms).abs() <= 1 for n in "ab"}
     for name, k in (("large trains", key.yes == 1), ("recordings without a whale", key.yes == 0)):
         print(f"{name}: both say one sperm whale of {(whale['a'] & whale['b'] & k).sum()} of {k.sum()}, the first of {(whale['a'] & k).sum()}, the second of {(whale['b'] & k).sum()}")
-    k = key.yes == 1
-    print(f"the next pulse within 1 ms of the program's: both {(near['a'] & near['b'] & k).sum()} of {k.sum()}, the first {(near['a'] & k).sum()}, the second {(near['b'] & k).sum()}")
+    k, r = key.yes == 1, np.random.default_rng(532)
+    for n in "ab":  # all of these trains have 7 to 9 ms, so whoever always says 8 is never far off. Do the answers follow the program's from picture to picture?
+        v = key[k & key[f"{n}_ms"].notna()]
+        read, true = v[f"{n}_ms"].to_numpy(), v.ms.to_numpy()
+        error = np.abs(read - true).mean()
+        mixed = np.array([np.abs(r.permutation(read) - true).mean() for _ in range(20000)])
+        print(
+            f"reader {n}: a distance for {len(v)} of {k.sum()} large trains, {error:.2f} ms beside the program's in the mean. One and the same number for all would be {np.abs(np.median(true) - true).mean():.2f} beside it, the reader's own numbers mixed up {mixed.mean():.2f}, and as near as here in {(1 + (mixed <= error).sum()) / 20001:.2%} of the mixtures"
+        )
     sure = key[k & whale["a"] & whale["b"]]
     print("days with a large train that both call one sperm whale:", sure.groupby(sure.date.str[:4]).date.nunique().to_dict(), "of", key[k].groupby(key.date.str[:4]).date.nunique().to_dict())
 
