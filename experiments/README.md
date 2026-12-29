@@ -26,6 +26,8 @@
 
 [T-4532 · Can acoustic pace reconstruct Hatteras instrument echo depth?](environment-echo-depth/README.md) · [#4532](https://github.com/DenisSergeevitch/whales2human/pull/4532) · [Plan](environment-echo-depth/plan.md) · [Results](environment-echo-depth/result.json) · [Independent check](environment-echo-depth/check.py). Not supported: 204 matched hours, 56 held weeks; 38 kHz MAE 19.526 to 19.801 m (−1.41%); 125 kHz +1.42%. Echo depth is not whale-specific prey or intentional signal content.
 
+[T-4533 · Cross-tag held-gap timing correction](dual-view-timing/README.md) · [#4533](https://github.com/DenisSergeevitch/whales2human/pull/4533) · [Frozen plan](dual-view-timing/plan.md) · [Results](dual-view-timing/result.json) · [Independent replay](dual-view-timing/check.py). NOT_SUPPORTED: 365 full pairs, four dates; uncorrected 0.25468 ms vs additive 0.34012 and scale 0.35824 ms (−33.55%, −40.66%). Adjacent 0.24463 ms uncertain; selection stress 126,000 synthetic draws shows matching itself may create negative adjacent discrepancy.
+
 [T-4022 · Short-to-long coda fragments](short-long-motifs/README.md) · [#4022](https://github.com/DenisSergeevitch/whales2human/pull/4022) · [Frozen plan](short-long-motifs/plan.md) · [Results](short-long-motifs/result.json) · [Independent replay](short-long-motifs/check.py). 779 unseen-position predictions, ordered 1.65711 bits/gap vs 1.31702 even pace; failed joint gate. 4,674 independent model predictions verified.
 
 [T-4240 · Fixed copying weights](../theories/failed/copy-weight.md) · [Plan](count-at-entry/weight-plan.md) · [Context test](count-at-entry/context-plan.md)
