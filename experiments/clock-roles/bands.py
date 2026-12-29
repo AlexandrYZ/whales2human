@@ -195,7 +195,7 @@ def extrema(
     return ans
 
 
-def backtrack(events, objective, sense, limits=Limits()):
+def backtrack(events, objective, sense, limits=Limits(), fixed=None):
     """Return signs and a rational correction attaining one extreme."""
     if sense not in (-1, 1):
         raise ValueError("sense")
@@ -205,6 +205,8 @@ def backtrack(events, objective, sense, limits=Limits()):
     for key, shapes, dx, dy in data:
         choices = {}
         for i, shape in enumerate(shapes):
+            if fixed and key in fixed and fixed[key] != 1-2*i:
+                continue
             if shape is None:
                 continue
             for old, value in values.items():
