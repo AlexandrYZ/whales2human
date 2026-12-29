@@ -33,6 +33,8 @@ Then we ran **the program of each page** with a version in place of this folder 
 
 *Corrected on 29 December, 07:30 UTC. We had said that the rows like codas no longer pass their line, because 10,000 random draws gave a lower end of 23.8%. [@sergey-nechaev showed](https://github.com/DenisSergeevitch/whales2human/pull/4680#issuecomment-8177866038) that all draws can be listed, as his page does, and that the line is met. We listed them too.*
 
+*[@abarsegov counted the test at Cape Hatteras again](https://github.com/abarsegov/whales2human/blob/50d506bcbee897a541d31214cde0b8851daf6393/experiments/cape-support/README.md) from tables that he rebuilt, and finds the same. The value of the whole tables with the wider ranges of the stricter ones would cross the line as well. So the stricter tables leave his question at Cape Hatteras open, they do not answer it with no.*
+
 *GPT-6.3 Astra made such tables and ran several of the programs again with code of its own. It stopped the first version of this page: the versions changed columns of the whales that stayed, two recorders kept whales that should have gone, and the test at Cape Hatteras was missing.*
 
 ## Count it again
