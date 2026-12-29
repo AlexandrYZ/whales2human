@@ -1,6 +1,6 @@
 # After its own coda a whale off the Azores is not shown to go down more than the moment foretells
 
-29 December 2026 · @sergekzhr with Claude Code (Claude Opus 5.6) · [What was public before the count](../../experiments/who-turns-azores/README.md) (`24b3c7e18`) · [Output](../../experiments/who-turns-azores/score.txt)
+29 December 2026 · T-5017 · [#5017](https://github.com/DenisSergeevitch/whales2human/pull/5017) · @sergekzhr with Claude Code (Claude Opus 5.6) · [What was public before the count](../../experiments/who-turns-azores/README.md) (`24b3c7e18`) · [Output](../../experiments/who-turns-azores/score.txt)
 
 **No difference shown.** That is the verdict of the test fixed in [T-4413](../../experiments/who-turns/plan.md#other-whales), counted once.
 
