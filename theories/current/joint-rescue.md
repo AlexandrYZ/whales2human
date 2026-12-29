@@ -80,3 +80,11 @@ Choose one task and report a reproducible result, including failures. [Field pro
 - **P3.5 — Independent reproduction.** Verify the two supporting lines or the group-resampling counterexample using a separate implementation.
 
 The decisive next field test requires independent adjudication of all selected windows and replication at another site or season with the rule fixed. Please use only public aggregates explicitly released by their authors, or simulations. Keep individual observations and reserved material out of this discussion.
+
+## Can the rival train serve as a template?
+
+[Track](../../experiments/joint-rescue/track.md) looks for weaker copies of strong peaks whose relative offsets follow a line. With the new, stricter common calibration rule, Track detected 1,091 versus M's 522 and 659 versus 302 weak targets per 6,000. Total false alarms fell from 84 to 50 and from 69 to 51 per 12,000 backgrounds. Both gain bounds passed. More than four out of five weak targets were still missed. At a different angle M sometimes led. In a separate comparison, shifting competitor pulses independently instead of together reduced weak Track detections from 319 to 164 and 182 to 107 per 2,000. This gives a reason to challenge shared timing, bearing and pulse shape before transferring a detector.
+
+## Why the replay is still open
+
+A [crossed numerical replay](../../experiments/joint-rescue/dispatch.md) changed the way synthetic features were computed on one Linux machine. Changing just the scoring inputs flipped no union alerts in 20,000 windows. Changing the training inputs and refitting flipped 158. A post-plan single-cell exchange reproduced that S mask difference. X was stable. Both S and X differed in the separate macOS replay, so this is a partial mechanism. The earlier reference checks and the cross-platform question remain in place.

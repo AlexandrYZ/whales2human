@@ -16,8 +16,13 @@ def unit(v):
     return v / np.linalg.norm(v)
 
 
-def synth(tag, m, i, mutate=None):
+def synth(tag, m, i, mutate=None, *, rival_offsets=None):
     """Return two waveforms, commanded delays, and metadata (never a predictor)."""
+    if rival_offsets is not None:
+        shift = np.asarray(rival_offsets)
+        if (m not in (4, 8) or shift.shape != (5,) or shift.dtype.kind not in 'iu'
+                or int(shift.min()) < -60 or int(shift.max()) > 60):
+            raise ValueError('Need a competitor and five integer offsets in [-60, 60]')
     rng = np.random.default_rng([STATES[tag], 8028, m, i])
     r = rng.uniform
     u = unit(rng.standard_normal(3))
@@ -57,6 +62,8 @@ def synth(tag, m, i, mutate=None):
     chirp = r(-0.016, 0.016)
 
     def pulse(y, time, position, amp, phase):
+        if time + LEVEL[0] < 0 or time + LEVEL[-1] >= NS:
+            raise ValueError('Pulse outside the recording window')
         delta = MICS @ position * SCALE + drift * time / NS
         t = LEVEL - delta[:, None]
         envelope = np.exp(-0.5 * (t / (width * np.where(t <= 0, 0.84, 1.15))) ** 2)
@@ -65,7 +72,8 @@ def synth(tag, m, i, mutate=None):
         dt = rng.integers(-78, 79)
         tempo = rng.integers(-7, 8)
         for j, t in enumerate(times):
-            pulse(x, t + dt + j * tempo, rival, r(3.3, 5.3), r(-1, 1))
+            margin = 0 if rival_offsets is None else int(shift[j])
+            pulse(x, t + dt + j * tempo + margin, rival, r(3.3, 5.3), r(-1, 1))
     # Same primary background in both cases. Random negative distractor from
     # a different bearing, at the same times as the true train in the positive.
     alt = bool(r() < 0.4)

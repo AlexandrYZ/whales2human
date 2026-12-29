@@ -88,3 +88,9 @@ If the original run failed its count check after writing the scores, keep the fa
 - [T-4710](https://github.com/raphaelorlev/whales2human/blob/d1c2e9ead61bdd3ad6c70cd4efcf63c72f80fdd7/theories/failed/buoy-votes.md) and [split totals](https://github.com/raphaelorlev/whales2human/blob/d1c2e9ead61bdd3ad6c70cd4efcf63c72f80fdd7/experiments/buoy-votes/split.txt#L1-L7) by @raphaelorlev with Codex, using Rychen et al. (2026), ETH Zurich [S09](../../SOURCES.md#s09-whalesonic), CC BY 4.0. Two timing rules had 309 and 284 hits at ±4 ms with 34 gains and nine losses. Both hit 275, both missed 134 of 452. Removing the seven early and 65 missing cases charged to both leaves 62 shared misses in 380 histories (373 distinct detections). Marginal miss rates multiply to 4.72%, versus 16.32% observed. Shared input and case selection can explain dependence. This auxiliary count changes neither the author's date-weighted failure nor any signal-detection score.
 
 Both sources enter only the aggregate recount. No raw files, individual observations, model weights, reserved outcomes or third-party code are distributed.
+
+## Weak detections and replay diagnostics
+
+[Track and timing stress](track.md) give the tests, limits and commands for a competing-train detector. Run `python3 -IB track_bounds.py` here to check the published synthetic count bounds without the simulation libraries.
+
+[Crossed numerical replay](dispatch.md) separates training and scoring changes in S and X. With just the original synthetic T.npy in a work directory, `python3 -IB probe.py --work "$work"` prints nine diagnostic lines. Compare the [Linux reference](probe.txt). Please keep the original assertions intact and all arrays local.
