@@ -5,7 +5,7 @@
     python3 look.py read files.csv looked.csv [PROCESSES]     four pieces of 2.5 MB of each recording
     python3 look.py count looked.csv                          recordings with a whale, and in which hours
 """
-import csv, json, pathlib, re, sys, time, urllib.parse, urllib.request
+import csv, datetime, json, pathlib, re, sys, time, urllib.parse, urllib.request
 from collections import defaultdict
 from multiprocessing import get_context
 import numpy as np
@@ -68,6 +68,9 @@ def count(table):
     for r in R:
         if r["whale"] not in ("", "0"): d, h = re.findall(r"_(\d{6})_(\d{6})", r["file"])[-1]; H[d, h[:4]][r["site"]] = r["clicks"]
     for k, v in sorted(H.items()): print(*k, "; ".join(f"{s}: {c}" for s, c in sorted(v.items())))
+    # recording times with a whale at two recorders or more: 1n, 2e and 3s start together, 4w does not, so its recordings count for each one that they overlap
+    at = lambda f: datetime.datetime.strptime(f, "%y%m%d %H%M"); T = {k: at(" ".join(k)) for k in H}; own = [k for k in sorted(H) if set(H[k]) - {"4w"}]; west = [T[k] for k in H if "4w" in H[k]]
+    two = [k for k in own if len(set(H[k]) - {"4w"}) + any(abs((T[k] - x).total_seconds()) < 2250 for x in west) >= 2]; print(len(two), "recording times with a whale at two recorders or more, on", len({k[0] for k in two}), "days:", ", ".join(" ".join(k) for k in two))
 
 
 if __name__ == "__main__":

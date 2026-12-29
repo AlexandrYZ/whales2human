@@ -20,3 +20,7 @@ A piece has a sperm whale if it has 4 such clicks or more, in 4 different second
 **What the look is not.** It measures no echo, no line and no distance, and no version of our tools is run. Its count is a count of recordings, not of whales.
 
 **What follows.** If the four recorders have at least 20 recording times with a whale at two recorders or more, the plan for the test is written for them, and locked before a whole recording is opened. If they have fewer, we say so and ask which other place takes their turn.
+
+## Outcome, 29 December 2026
+
+All 4,408 recordings could be read. 64 have a sperm whale by the rule: 23, 16, 17 and 8 at the four recorders ([looked.csv](looked.csv), [looked.txt](looked.txt), where the last line was added to the program after the look, to count the overlaps with the fourth recorder, whose recordings start at other times). The last line of looked.txt gives the recording times with a whale at two recorders or more. They are fewer than the 20 asked for above, and seven of them are one evening, 10 November. So the four recorders alone are thin for a test.
