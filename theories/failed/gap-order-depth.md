@@ -96,7 +96,7 @@ Screening instead for possible copies just through second 20 removes 60 of 1,124
 
 ### Does selection change the apparent direction?
 
-[Yes for the comparison with continuing B's motion](https://github.com/H1D/whales2human/blob/63e570e5b2f1aec88885d715716ad56b942fd9ab/experiments/gap-order-depth/coverage-plan.md#does-loss-of-regularity-hide-departures-from-continuation). Keep the original depth target and times. Take actual approach minus the approach expected from continuing B's motion. Reverse the sign for widening gaps. Positive means a deviation in the proposed direction, even if B still moved away. This comparison needs no clicks in seconds 20–30. All 1,064 cases passing the early screen had pressure through the required times. They include 712 of the original 714.
+The apparent direction changes on the original grid, but the result depends on where the windows start. [Compare with continuing B's motion](https://github.com/H1D/whales2human/blob/63e570e5b2f1aec88885d715716ad56b942fd9ab/experiments/gap-order-depth/coverage-plan.md#does-loss-of-regularity-hide-departures-from-continuation). Keep the original depth target and times. Take actual approach minus the approach expected from continuing B's motion. Reverse the sign for widening gaps. Positive means a deviation in the proposed direction, even if B still moved away. This comparison needs no clicks in seconds 20–30. All 1,064 cases passing the early screen had pressure through the required times. They include 712 of the original 714.
 
 | Sample | Directions scored | Mean (m) | Range dropping one group (m) | Average of cell medians (m) |
 | --- | ---: | ---: | ---: | ---: |
@@ -112,7 +112,7 @@ Use the same weights across directions, dates and groups within each subset. On 
 
 [Checks after seeing the reversal](https://github.com/H1D/whales2human/blob/e41e48307a6daf78d1ed4a90c2f903720ff21af5/experiments/gap-order-depth/coverage-plan.md#challenge-the-sign-change-after-selection). Dropping any one 40 s block, including both directions where available, leaves the B-failed mean between −0.638 and −0.416 m. Within each date and direction, multiply the mean sign by the mean continuation error. This gives the average over all rearrangements of signs in that cell. For B failures these products average **+0.069 m**. The remaining within-cell covariance contributes **−0.574 m**. Imbalance alone cannot explain the negative mean.
 
-**The reversal did not survive changes of window origin.** [Repeat both screens at each of the 40 integer starts](https://github.com/H1D/whales2human/blob/9a7fd6a2689ac26a594cb7a32af02049a61f8e15/experiments/gap-order-depth/coverage-plan.md#could-the-apparent-reversal-come-from-the-choice-of-grid). Only **3 of 40** gave a positive original mean and negative early mean. B failures had the lower mean at 21 starts. Across starts their mean was +0.007 m, despite −0.506 m on the original grid.
+**The reversal did not survive changes of window origin.** [Repeat both screens at each of the 40 integer starts](https://github.com/H1D/whales2human/blob/9a7fd6a2689ac26a594cb7a32af02049a61f8e15/experiments/gap-order-depth/coverage-plan.md#could-the-apparent-reversal-come-from-the-choice-of-grid). The early screen changed the sign at **one in five starts in each direction**. Of 15 positive original means, three turned negative. Of 25 negative original means, five turned positive. The mean for B failures was lower than for regular B at 21 of 40 starts. Across starts their mean was +0.007 m, despite −0.506 m on the original grid.
 
 | Sample | Overlapping rows | Mean over origins (m) | Range (m) | Negative origins |
 | --- | ---: | ---: | ---: | ---: |
@@ -121,7 +121,9 @@ Use the same weights across directions, dates and groups within each subset. On 
 | Early, B still regular | 34,590 | −0.039 | −0.250 to +0.186 | 26 |
 | Early, B failed | 8,285 | +0.007 | −1.070 to +0.617 | 23 |
 
-Each start receives equal weight. These are repeated views of five dates. The two screens also reject different possible copies. A change in B's dive phase could affect both regularity and movement. These results concern selection on the continuation error. We cannot compute the original full history forecast when a required click bin fails or interpret the reversal as a response.
+[Weighting check prompted by Gemini 4 Neon](https://github.com/H1D/whales2human/blob/e5858b10e48332831de6b5a0e997c2c627813cf5/experiments/gap-order-depth/coverage-plan.md#how-much-weight-can-a-few-windows-carry). Each start receives equal weight. At the 11 s start, just three cases with B failing on tag 078b on 19 March carry 12.5% of that start's B-failure mean. Pooling starts within each date and direction before applying the same group weights gives −0.026 m for B failures and −0.040 m for regular B. Even the sign of the small B-failure average depends on weighting.
+
+These are repeated views of five dates. The two screens also reject different possible copies. A change in B's dive phase could affect both regularity and movement. These results concern selection on the continuation error. We cannot compute the original full history forecast when a required click bin fails or interpret the reversal as a response.
 
 ## Could the test miss its own signal?
 

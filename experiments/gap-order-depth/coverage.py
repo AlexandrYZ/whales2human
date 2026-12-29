@@ -154,6 +154,16 @@ def collect(marks, pressure, phase):
     return rows, original, total
 
 
+def cells(rows):
+    # Separate B failures from regular B, then count by date and direction.
+    day, side, _ = map(np.array, zip(*rows))
+    _, regular, sign, error = map(np.array, zip(*rows.values()))
+    index = 10 * regular + 2 * day + side
+    counts = np.bincount(index, minlength=20)
+    sums = np.bincount(index, weights=sign * error, minlength=20)
+    return counts.reshape(2, 10), sums.reshape(2, 10)
+
+
 def main(path, folder):
     data, tags = score.read(Path(path)), score.records(folder)
     primary = {
@@ -169,7 +179,7 @@ def main(path, folder):
     with (check.ROOT / "pressure-faults/faults.csv").open() as f:
         faults = list(csv.DictReader(f))
     pressure = {tag: check.pressure(tag, folder, wear, faults) for tag in marks}
-    results = []
+    results, strata = [], []
     for phase in range(40):
         rows, original, total = collect(marks, pressure, phase)
         if not phase:
@@ -180,9 +190,28 @@ def main(path, folder):
                 np.testing.assert_allclose(original[key], v, atol=1e-10, rtol=0)
             compare(rows, primary)
         results.append(grid(rows, original))
+        strata.append(cells(rows))
         print("origin", phase, *results[-1])
     out = np.array(results)
     orig, early, failed, regular = out[:, 3:].T
+    counts, sums = map(np.array, zip(*strata))
+    weights = check.weights_for(*divmod(np.arange(10), 2))
+    np.testing.assert_allclose(
+        (sums / counts) @ weights, out[:, 5:], rtol=0, atol=1e-12
+    )
+    for phase, cell in np.argwhere(counts[:, 0] == counts[:, 0].min()):
+        day, side = divmod(cell, 2)
+        print(
+            "smallest B failure cell",
+            phase,
+            check.PAIRS[day][side],
+            counts[phase, 0, cell],
+            weights[cell],
+        )
+    print(
+        "pooled by date and side, failed then regular",
+        (sums.sum(0) / counts.sum(0)) @ weights,
+    )
     print("counts", out[:, :3].sum(0))
     print(
         "mean, min, max, negative",
@@ -192,8 +221,9 @@ def main(path, folder):
         (out[:, 3:] < 0).sum(0),
     )
     print(
-        "reversal, lower when B failed",
+        "positive to negative, negative to positive, lower when B failed",
         ((orig > 0) & (early < 0)).sum(),
+        ((orig < 0) & (early > 0)).sum(),
         (failed < regular).sum(),
     )
 
