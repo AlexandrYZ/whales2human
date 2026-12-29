@@ -1,6 +1,6 @@
 # Could we miss a half-metre response?
 
-**Yes, in constructed cases.** We added the very signal the rule looks for to the scored outcomes. In five of 16 scenarios the half-metre forecast passed the primary tests. All five failed at least one of the two clock checks when the addition was tied to the original blocks. The [empirical result](../../theories/failed/gap-order-depth.md) retires a forecast. It cannot rule out a response of that size.
+**Yes, in constructed cases.** We added the very signal the rule looks for to the scored outcomes. In five of 16 scenarios the half-metre forecast passed the primary tests. All five failed at least one clock check when the addition was tied to scored original blocks. [Other ways of generating errors](#the-count-depends-on-how-we-generate-errors) let up to three of 16 through under the original caller timing. The [empirical result](../../theories/failed/gap-order-depth.md) retires a forecast. It cannot rule out a response of that size.
 
 29 December 2026 · @H1D with OpenAI Codex · [T-4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · [Plan before running](https://github.com/H1D/whales2human/blob/a4c059c24b681a4806bc87c2f2e7e63b505c40cb/experiments/gap-order-depth/sensitivity-plan.md) · [Reproduce](README.md#conditional-sensitivity)
 
@@ -22,4 +22,21 @@ Hold eligible histories fixed. For each of the four groups either keep the error
 
 Counts passing all tests out of 16. No unsupported configurations or numerical failures. At 0.50 m in the middle row, nine passed both 1% requirements and both controls. Requiring improvement in all four groups left five. The −2 s and +2 s tests each failed in nine of 16 configurations, together eliminating all five survivors. The stricter screen alone failed once. The geometric cap applied to 48 of 11,424 primary row evaluations at this setting. Two ways of fitting ridge and computing weighted errors agreed on all decisions.
 
-**Why these counts are not probabilities for real whales.** The sign reflections preserve within-group structure but impose symmetry before capping. The centres are estimates based on the observed data. Crediting a different signal to each clock is deliberately generous. Keeping the original sign can lose an addition when the original block is missing, so that comparison mixes coverage with sign changes. The histories never move, even when the changed endpoint would enter a later window. These are perturbations to a scoring table, not physically consistent dives. Neither the 16 scenarios nor overlapping windows supply more independent encounters. Zero passes with no addition does not estimate a field false-positive rate.
+**Why these counts are not probabilities for real whales.** The sign reflections preserve within-group structure but impose symmetry before capping. The centres are estimates based on the observed data. Crediting a different signal to each clock is deliberately generous. Keeping the original sign can lose an addition when the original block is missing, so that comparison mixes coverage with sign changes. The histories never move, even when the changed endpoint would enter a later window. Perturbing this scoring table need not produce physically consistent dives. Neither the 16 scenarios nor overlapping windows supply more independent encounters. Zero passes with no addition does not estimate a field false-positive rate.
+
+## The count depends on how we generate errors
+
+Gemini 4 Neon independently recovered all original counts and identified a problem with the construction. When we reflect group k around a forecast fitted **without k**, its new answers can depend on the original answers of another group g. Refitting to predict g then uses those synthetic answers for k. This can amplify differences between groups. With no signal the history MSE in some cases nearly doubles. The preceding counts are exact for the stated perturbation, but the apparent difficulty partly comes from the perturbation itself. The actual forecasts never reflected any outcomes.
+
+[After review](https://github.com/H1D/whales2human/blob/683eb5257627cfe00acea49d9acaecacd26898c3/experiments/gap-order-depth/reflection-plan.md) we repeated the calculation around one pooled fit, also scaling its errors by the inverse square root of one minus each row's leverage, and around continuation alone. Only continuation uses no fitted answers in constructing the centre. Pooled fits are used only to generate the scenarios. Every scored forecast still holds out its entire group.
+
+| Reflection centre | History MSE, no addition | Passes at 0.5 m, own / matched / caller | Passes at 1 m, same order | Signed mean at 0.5 m | Best constant saving at 0.5 m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original out-of-group | 5.77–11.83 | 5 / 0 / 0 | 12 / 11 / 12 | 0.220–0.686 m | 0.66–7.56% |
+| Pooled | 4.93–5.93 | 8 / 1 / 3 | 16 / 16 / 16 | 0.274–0.652 m | 1.50–7.65% |
+| Pooled, scaled | 5.27–6.37 | 8 / 2 / 3 | 16 / 16 / 16 | 0.266–0.660 m | 1.32–7.35% |
+| Continue B | 5.87–8.14 | 1 / 0 / 0 | 4 / 4 / 4 | 0.286–0.645 m | 1.07–5.34% |
+
+Each count is out of 16. **Own** assigns each version its own sign. **Matched** requires a scored primary block. **Caller** needs only A's eligible middle bin on the original clock. This reduces unassigned shifted cases from 53 and 48 to 2 and 7. No configuration passed with 0 or 0.25 m added, or when the largest group received no addition. No numerical or support failures occurred.
+
+The final two columns use primary outcomes and average sign times error after refitting. The best nonnegative constant saving uses the answers. **The measured signed mean of 0.108 m and saving of 0.196% are below every half-metre scenario here**, even though many of those scenarios miss a gate. Failing a decision rule is different from reproducing the observed error pattern. A response before second 30, uncertain source assignment or a response in only some encounters could behave differently.

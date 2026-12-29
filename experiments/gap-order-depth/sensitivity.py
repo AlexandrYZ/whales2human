@@ -9,6 +9,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check
 import score
+from click_brake import window
 
 WORLDS = np.array(list(product((-1, 1), repeat=4)))
 
@@ -77,11 +78,71 @@ def prepare(data, tags, offset, strict):
             *list(np.array(group_gains) > 0),
             b - c > 0,
         ]
-        return passed
+        cross = weights @ (s * err)
+        return passed, (b, cross, 100 * max(0, cross) ** 2 / b)
 
     keys = list(zip(day, side, t))
     assert len(set(keys)) == len(keys)
-    return keys, s, group, x[:, 0], f, y, decisions
+    scale = x.std(0)
+    z = (x - x.mean(0)) / np.where(scale > 0, scale, 1)
+    projection = np.linalg.solve(z.T @ z + 10 * np.eye(x.shape[1]), z.T)
+    leverage = 1 / len(y) + (z * projection.T).sum(1)
+    pooled = h + (y - h).mean() + z @ (projection @ (y - h))
+    assert np.all((0 <= leverage) & (leverage < 1))
+    centres = {
+        "original": (f, y - f),
+        "pooled": (pooled, y - pooled),
+        "scaled": (pooled, (y - pooled) / np.sqrt(1 - leverage)),
+        "continue": (h, y - h),
+    }
+    return keys, s, group, x[:, 0], centres, y, decisions
+
+
+def nominal(data, key):
+    day, side, t = key
+    name, letters = list(score.DAYS.items())[day]
+    stream = data[name + letters[1 - side]]
+    offset = (1 - side) * score.PAIRS[name][letters] * (score.S // 100)
+    start = (t + 10) * score.S - offset
+    if window(stream, start) is None:
+        return 0
+    i, j = stream[0].searchsorted([start, start + score.BIN])
+    gaps = np.diff(stream[0][i:j])
+    m = len(gaps) // 2
+    return int(np.sign(np.median(gaps[:m]) - np.median(gaps[-m:])))
+
+
+def scenarios(runs, additions, centre, mode, amount):
+    trials, clipped = [], []
+    for run, options in zip(runs, additions):
+        _, _, group, d, centres, y, decide = run
+        f, errors = centres[centre]
+        raw = f + WORLDS[:, group - 1] * errors + amount * options[mode]
+        clipped.append(int(np.count_nonzero(raw > d)))
+        outcomes = np.minimum(d, raw)
+        if amount == 0 and centre != "scaled":
+            np.testing.assert_allclose(outcomes[-1], y, rtol=0, atol=1e-12)
+        passed, metrics = zip(*(decide(target) for target in outcomes))
+        if not trials and mode == "own" and amount in (0, 0.5):
+            print(
+                centre,
+                amount,
+                "history MSE, signed mean, oracle % ranges",
+                np.min(metrics, axis=0),
+                np.max(metrics, axis=0),
+            )
+        trials.append(np.array(passed))
+    result = np.column_stack([trials[0][:, :8], *(alt[:, -1] for alt in trials[1:])])
+    assert result.shape == (16, 11)
+    print(
+        centre,
+        mode,
+        amount,
+        np.logical_and.accumulate(result, axis=1).sum(0)[[1, 3, 7, 9, 10]],
+        (~result).sum(0),
+        "capped",
+        clipped,
+    )
 
 
 def main(path, folder):
@@ -91,46 +152,38 @@ def main(path, folder):
         for args in [(0, False), (-2, False), (2, False), (0, True)]
     ]
     signs = dict(zip(*runs[0][:2]))
-    for keys, s, *_ in runs:
-        matched = np.array([signs.get(k, 0) for k in keys])
-        assert all(signs.values()) and all(s)
-        print(
-            len(keys),
-            "agree, opposite, absent",
-            *(int((s * matched == v).sum()) for v in (1, -1, 0)),
-        )
     largest = np.bincount(runs[0][2]).argmax()
+    additions = []
+    for keys, s, groups, *_ in runs:
+        matched = np.array([signs.get(k, 0) for k in keys])
+        actual = np.array([nominal(data, k) for k in keys])
+        assert all(signs.values()) and all(s)
+        assert np.all(actual[matched != 0] == matched[matched != 0])
+        additions.append(
+            {
+                "own": s,
+                "matched": matched,
+                "missing": matched * (groups != largest),
+                "caller": actual,
+            }
+        )
+        for label, u in [("matched", matched), ("caller", actual)]:
+            print(
+                len(keys),
+                label,
+                "agree, opposite, absent",
+                *(int((s * u == v).sum()) for v in (1, -1, 0)),
+            )
     print(
         "largest group",
         largest,
         "passes after 1%, controls, groups, shifts, strict",
         "then failures: continue history reverse roll g1 g2 g3 g4 early late strict",
     )
-    for mode in ("own", "matched", "missing"):
-        for amount in (0, 0.25, 0.50, 1):
-            trials, clipped = [], []
-            for keys, s, group, d, f, y, decide in runs:
-                u = s if mode == "own" else np.array([signs.get(k, 0) for k in keys])
-                if mode == "missing":
-                    u = u * (group != largest)
-                raw = f + WORLDS[:, group - 1] * (y - f) + amount * u
-                clipped.append(int(np.count_nonzero(raw > d)))
-                outcomes = np.minimum(d, raw)
-                if amount == 0:
-                    np.testing.assert_allclose(outcomes[-1], y, rtol=0, atol=1e-12)
-                trials.append(np.array([decide(target) for target in outcomes]))
-            result = np.column_stack(
-                [trials[0][:, :8], *(alt[:, -1] for alt in trials[1:])]
-            )
-            assert result.shape == (16, 11)
-            print(
-                mode,
-                amount,
-                np.logical_and.accumulate(result, axis=1).sum(0)[[1, 3, 7, 9, 10]],
-                (~result).sum(0),
-                "capped",
-                clipped,
-            )
+    for centre in runs[0][4]:
+        for mode in additions[0]:
+            for amount in (0, 0.25, 0.50, 1):
+                scenarios(runs, additions, centre, mode, amount)
 
 
 if __name__ == "__main__":

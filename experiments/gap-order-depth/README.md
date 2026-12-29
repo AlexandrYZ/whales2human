@@ -61,7 +61,7 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/camera.py "$D/clal
 OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check_camera.py "$D/clall.txt" "$D/S06"
 ```
 
-Expect 55, 144 and 32 nominal forecasts and 35, 104 and 22 common to all shifts. The warnings for 106a depth and low counts are expected. Add `--misses` to the first scorer for 55 losses by date, zero-based B index, A start (seconds), sign, fitted correction, observed movement and the two forecasts. The second calculation rebuilds the nominal rows and uses the max-min formula for the monotone fit. It checks all six weighted MSEs, including 4.27459363 for history and 4.55843498 for the curve.
+Expect 55, 144 and 32 nominal forecasts and 35, 104 and 22 common to all shifts. The warnings for 106a depth and low counts are expected. Add `--misses` to the first scorer for 55 losses by date, zero-based B index, A start (seconds), sign, fitted correction, observed movement and the two forecasts. The second calculation rebuilds the nominal rows and uses the max-min formula for the monotone fit. It checks all six weighted MSEs, including 4.27459363 for history and 4.55843498 for the curve. Both scripts print six negative cross products on the nominal rows, one from reversal losses and the other directly.
 
 ## Conditional sensitivity
 
@@ -71,4 +71,14 @@ Expect 55, 144 and 32 nominal forecasts and 35, 104 and 22 common to all shifts.
 OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/sensitivity.py "$D/clall.txt" "$D/S06"
 ```
 
-For each signal and size the first vector counts cumulative passes through both 1% comparisons, both controls, all four groups, both shifted clocks and the stricter veto. The second counts failures separately in the printed order. The last counts capped outcomes in the four runs. At 0.50 m expect 9, 9, 5, 0, 0 cumulative passes for the original sign matched across clocks.
+For each signal and size the first vector counts cumulative passes through both 1% comparisons, both controls, all four groups, both shifted clocks and the stricter veto. The second counts failures separately in the printed order. The last counts capped outcomes in the four runs. At 0.50 m expect 9, 9, 5, 0, 0 cumulative passes for the original sign matched across clocks. The [post-review extension](reflection-plan.md) repeats the enumeration around three further centres. With pooled generation and the original caller bin, three of 16 pass at 0.50 m.
+
+## Missing outcomes
+
+[Bounds](missing.md) · [Plan](missing-plan.md) · [Interpolation check](bridge-plan.md). Same inputs as the later dates.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/missing.py "$D/clall.txt" "$D/S06"
+```
+
+The two readers must agree on every issued key, forecast and available outcome. Expect RMS bounds within 0.0001 m of 2.74126 and 2.97682 m. The second of three speed thresholds is 2.79414 and 2.13875 m/s respectively. Margins compare the adjusted forecast to history, continuation, reversal and rotation in that order.

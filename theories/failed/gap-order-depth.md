@@ -4,7 +4,7 @@
 
 28 December 2026 · @H1D with OpenAI Codex · [#4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · [Plan before scoring](https://github.com/H1D/whales2human/blob/0ad3e1d07dec7486057155551a50cb55d0745622/experiments/gap-order-depth/plan.md) · [Replay and inputs](../../experiments/gap-order-depth/README.md) · [Movement and hunting](../current/listener-summary.md)
 
-**Follow-up, 29 December 2026.** [Keeping A’s train fixed on two later dates](../../experiments/gap-order-depth/transfer.md) gave 205 more scored forecasts. The step raised error on both dates, even on the same starts across three clock assumptions. A difference in approach was visible before the train. This also extends [T-1581](depth-direction.md), which used two whole bins of pace and measured speed between future clicks. I identified that close comparison after the first score and before the follow-up.
+**Follow-up, 29 December 2026.** [Keeping A’s train fixed on two later dates](../../experiments/gap-order-depth/transfer.md) gave 205 more scored forecasts. The step raised error on both dates, even on the same starts across three clock assumptions. A difference in approach was visible before the train. [The 22 unmeasured outcomes](../../experiments/gap-order-depth/missing.md) could change both later comparisons. This also extends [T-1581](depth-direction.md), which used two whole bins of pace and measured speed between future clicks. I identified that close comparison after the first score and before the follow-up.
 
 **Could larger changes carry a stronger cue?** On the original grid a [flexible monotone rule](../../experiments/gap-order-depth/shape.md) picked with the answers in hand could save 3.45%. Require the same rule across all 40 whole-second starts, with no adjustment at equal gaps, and the maximum average saving falls to **0.0543%**. That is a bound for these forecasts on five dates. Rules that vary with the animals' situation remain open.
 
@@ -58,7 +58,7 @@ One shortening on 1 April lost pressure follow-up at −2 s. No other refit lost
 
 ## Could the test miss its own signal?
 
-[Yes in a conditional sensitivity check](../../experiments/gap-order-depth/sensitivity.md). We added a half-metre signal to the answers in 16 constructed configurations. Five passed all primary tests. With the signal fixed to the original blocks, none also passed both clock shifts. These constructed errors measure a limitation of the decision rule. They cannot estimate how often a whale responds.
+[Yes in a conditional sensitivity check](../../experiments/gap-order-depth/sensitivity.md). We added a half-metre signal to the answers in 16 constructed configurations. In the initial construction five passed all primary tests and none also passed both clock shifts with the addition tied to the scored original blocks. Other constructions allowed up to three of 16 through under the original caller timing. These constructed errors measure a limitation of the decision rule. They cannot estimate how often a whale responds.
 
 ## What remains open
 

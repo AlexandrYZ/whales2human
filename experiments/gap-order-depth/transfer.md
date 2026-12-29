@@ -41,6 +41,10 @@ The largest harms were both after shortening. At 20,920 s on 140a the step raise
 
 All 163 common starts retained the same cue in all three runs. All comparisons met the support floor. Even fixing the train did not rescue the forecast. The offsets are stress tests, not measured error limits.
 
+## Could missing outcomes change the result?
+
+[Yes under some completions](missing.md). Keeping all observed outcomes, we can construct depths for the 22 missing endpoints that reverse all four nominal comparisons. Fitting these hypothetical depths between surrounding listed marks requires a vertical speed limit of at least 2.79 m/s in 2018 and 2.14 m/s in 2021 under the stated assumptions. The unknown end readings cannot be inferred from these bounds.
+
 ## How early does the difference appear?
 
 The [transfer plan](transfer-plan.md) compared the ten seconds immediately before issue with the next ten. Those first ten seconds **already follow the cue**. After seeing those scores we [recorded another check](https://github.com/H1D/whales2human/blob/d96c87fb2e88d9b9e84664de6216279466a44c5a/experiments/gap-order-depth/before-plan.md) going back to before the cue.

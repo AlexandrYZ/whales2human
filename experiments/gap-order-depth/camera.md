@@ -19,6 +19,8 @@ All 231 issued forecasts had follow-up. Counts are by direction with B on the a 
 
 The curve helped 36 times, hurt 55 and left 140 errors unchanged. For example, on 16 April it added 1.14 m when history already predicted 1.41 m too much approach. The half-metre step **helped** on 10 April by 8.59% against history, though continuing B still did better and 32 forecasts fell short of 40. [One wearer recurs](../dive-order/clocks.txt) on 114 and 100. Weight those dates together as one group, 106 as the other, directions equally within dates. Dropping either group leaves losses on every remaining date for the curve. Two groups cannot support population inference.
 
+**Would shrinking the curve help?** After seeing the scores, Gemini 4 Neon found that even an arbitrarily small positive multiple of this curve would hurt on this grid. We [recorded](missing-plan.md) and verified the calculation two ways. For correction g, history residual r and scale k, extra MSE is k² mean(g²) − 2k mean(gr). With B first on a then b, the six means of gr in m² were (−0.04385, −0.07320), (−0.01165, −0.05562) and (−0.01320, −0.05667) in table order. Each is negative. Thus every k > 0 increases measured error even if chosen separately per direction. The support and depth limitations still apply.
+
 Changing the start grid to every whole second gave 2,168, 5,346 and 1,498 overlapping rows. The curve still lost on every date, 5.0501 versus 4.8503 m² overall. This pooling weights available starts within direction, unlike the equal-origin bound.
 
 ## How much could uncertainty in the clocks help?
