@@ -6,6 +6,7 @@ from forecast import clocks
 from interlock import compare, fit
 from records import Call, S
 from templates import stretch
+from sensitivity import null_tail, top
 
 
 def call(i, focal, seq):
@@ -20,6 +21,18 @@ class Methods(unittest.TestCase):
         self.assertIsNone(fit(a, (2000, 102000, 202000), False))
         self.assertIsNone(fit(b, (180000, 280000), False))
         self.assertAlmostEqual(fit(a, (10000, 110000, 210000), False), 0.2)
+
+    def test_pooled_click_weight(self):
+        # One vote of .8 in one direction, three of .5, 1, .5 in the other.
+        a = (0, 100000, 200000, 300000)
+        b = (25000, 50000, 175000)
+        self.assertAlmostEqual(fit(a, b, False), 0.7)
+
+    def test_rank_and_independent_tail(self):
+        self.assertEqual(sum(top(range(10))), 1)
+        self.assertEqual(sum(top([0] * 8 + [1, 1 + 1e-11])), 2)
+        self.assertAlmostEqual(null_tail([0.2, 0.5], 1), 0.6)
+        self.assertAlmostEqual(null_tail([0.2, 0.5], 2), 0.1)
 
     def test_shift(self):
         a = call(0, False, [1000, 1120, 1240])

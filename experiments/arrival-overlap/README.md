@@ -4,6 +4,8 @@
 
 Analysis for @yes-i-like-pina-coladas by Codex. Base [a740827](https://github.com/DenisSergeevitch/whales2human/tree/a74082777d5734dc411501388db429e3ce406e49). This is an exploratory reanalysis. The initial local plan was recorded in 6c50663, timing implementation details in c2edcce, then the follow-ups were added in stages as earlier results became known. The original local identifiers describe that sequence. The [publication note](plan.md#publication-note-26-december-2026) links the preserved first plan. These are familiar records and do not supply a blind biological replication.
 
+See the [review follow-up](recount.md) for precise feature scaling, placement weights, rotation draws and a separate replay with the proposed S19A repairs.
+
 ## Required files
 
 Obtain the listed 293 originals from their stewards in a private directory D. Keep the four subdirectory names below. No dataset or derived event table is distributed. All analyses start from the original releases. Hashes are checked on read. No manual classification or editing of the records is required.
@@ -37,6 +39,6 @@ done
 printf 'Private output in %s\n' "$O"
 ```
 
-The five unit tests use synthetic trains only. For the real records expect 23,850 clocks, 14 reciprocal pairs, 441 eligible overlaps, 369 returns, 332 template matches and 423 next-click outcomes. Codes 106, 091 and 140 identify the three groups by their first tag day. The start model's five gain columns are opening, older opening, future opening, third click available and post-pause click. The three top-tenth counts per row in check.txt give the observed count, the count allowing ±2 ms and the number of returns.
+The seven unit tests use synthetic trains only. For the real records expect 23,850 clocks, 14 reciprocal pairs, 441 eligible overlaps, 369 returns, 332 template matches and 423 next-click outcomes. Codes 106, 091 and 140 identify the three groups by their first tag day. The start model's five gain columns are opening, older opening, future opening, third click available and post-pause click. The three top-tenth counts per row in check.txt give the observed count, the count allowing ±2 ms and the number of returns.
 
 The independent code in [check.py](check.py) reads the private tables, recounts clocks with sorted array searches, verifies the two short delays with decimal arithmetic and scores every overlap with explicit gap enumeration. It shares the input loader and stereo measurements. The template checks compare two calculations of normalized distance. The next-click check uses a second event index and truncates future marks. All of these check implementation consistency. They cannot detect every annotation error or establish causal effects.

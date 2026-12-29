@@ -67,10 +67,20 @@ def same(x, y):
     )
 
 
-def raw(root):
+# Default output of #4592 at 9e9b5ea. Only used for a separate sensitivity run.
+REPAIRED = "8351d107d0d365ebe27d778b8a428c37c540effe7d870628b4e52e71407d9de4"
+
+
+def raw(root, *, repaired=None, s19_only=False):
     series = defaultdict(list)
     skips = Counter()
-    with checked(root / "S19A" / S19).open(encoding="utf-8-sig", newline="") as f:
+    if repaired is None:
+        source = checked(root / "S19A" / S19)
+    else:
+        source = repaired
+        if sha256(source.read_bytes()).hexdigest() != REPAIRED:
+            raise ValueError("Unexpected #4592 repair")
+    with source.open(encoding="utf-8-sig", newline="") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
             tag = r["Tag"][2:]
             if r["Focal"] not in ("0.0", "1.0"):
@@ -87,9 +97,12 @@ def raw(root):
                 skips["S19A incomplete"] += 1
                 continue
             series[tag].append(Call(tag, tag, i, r["Focal"] == "1.0", tuple(ticks)))
-    if i != 3934:
+    if i != (3934 if repaired is None else 3961):
         raise ValueError("S19A rows")
-    for file in sorted(k for k in PINS if k.endswith(".xls") and k.startswith("sw14")):
+    sheets = [] if s19_only else sorted(
+        k for k in PINS if k.endswith(".xls") and k.startswith("sw14")
+    )
+    for file in sheets:
         f = checked(root / "S04" / file)
         checked(f.with_suffix(".flac"))
         sheet = xlrd.open_workbook(str(f)).sheet_by_index(0)
@@ -126,8 +139,8 @@ def conflicts(series):
     }
 
 
-def read(root):
-    series = raw(root)
+def read(root, *, repaired=None, s19_only=False):
+    series = raw(root, repaired=repaired, s19_only=s19_only)
     bad = conflicts(series)
     print("conflict rows all views", dict(sorted(Counter(c.tag for c in bad).items())))
     inputs = {}
@@ -170,7 +183,7 @@ def read(root):
             "disputed",
             sum(c in bad for c in calls),
         )
-    if len(inputs) != 30:
+    if len(inputs) != (13 if s19_only else 30):
         raise ValueError("Check view selection")
     return series, bad, inputs
 
