@@ -138,4 +138,4 @@ Plan, programs, weights and lists were public at 18:14:03 UTC on 28 December ([v
 
 - **The judge** stands on @abarsegov's [four-microphone tracks](../experiments/adeon) and on @lemonleks' [tables and shapes of the recorders](../tools/whale-minutes.md) (T-2986). It is the one of [T-4255](one-against-four.md).
 - **The sound:** ADEON and AEON, University of New Hampshire and partners, and the Pacific Islands recorders of NOAA, from NOAA's archive. Weather: ERA5 ([Hersbach and colleagues 2020](https://doi.org/10.1002/qj.3803)).
-- **Next:** version 3, version 4 and the mended one side by side at a place where none of them has been, with a plan before the sound is opened.
+- **Next:** version 3, version 4 and the mended one side by side at a place where none of them has been, with a plan before the sound is opened. **Done on 29 December off California** ([NEW](california-test.md)): taking out passes, finding misses one of its four marks, the steepness of the waves does not pass.
