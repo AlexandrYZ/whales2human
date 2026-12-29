@@ -17,6 +17,7 @@ On normalized `S01` dates with `>= 6` one-copy `1+1+3` codas and `>= 6` one-copy
 ## Interpretation & Scope
 - `S01` (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`) normalizes `/` and `-` date separators to `DD/MM/YYYY`, stops at the first missing/nonpositive ICI, enforces `nClicks == len(icis) + 1`, and drops later-listed dual-tag views from `tools/coda-pairs.csv` (`table == 'DominicaCodas'`) directly in `P1`.
 - `G2` computes each `(unit, date)` score separately before averaging across dates within each social unit; `G3` and `G4` split early (`<= 2014`) vs. later (`>= 2015`) field years.
+- Note that `G4` has 7 qualifying later dates, placing the exact two-sided sign-flip minimum at `2 / 2^7 = 0.015625` (below the `< 0.01` threshold's resolution).
 - No discovery or translation check changed. This is a within-coda structural measurement on a reused catalogue with no listener-response claim.
 
 ## Strongest Limitation & Next Decisive Test
@@ -24,9 +25,10 @@ On normalized `S01` dates with `>= 6` one-copy `1+1+3` codas and `>= 6` one-copy
 - Next decisive test: test whether interval structure predicts an independently tagged listener's next behavioral change on new multi-tag recordings.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=3.331e-16`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=3.331e-16).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s01-113-vs-5r1-duration-gap/score.py --self-test
-python3 experiments/s01-113-vs-5r1-duration-gap/score.py --data-dir "$DATA_DIR" --json-out /tmp/s01-113-vs-5r1-duration-gap.json
-python3 experiments/s01-113-vs-5r1-duration-gap/check.py --data-dir "$DATA_DIR" --json-in /tmp/s01-113-vs-5r1-duration-gap.json
+python3 experiments/s01-113-vs-5r1-duration-gap/score.py --data-dir "$DATA_DIR" --json-out "$D/s01-113-vs-5r1-duration-gap.json"
+python3 experiments/s01-113-vs-5r1-duration-gap/check.py --data-dir "$DATA_DIR" --json-in "$D/s01-113-vs-5r1-duration-gap.json"
 ```
