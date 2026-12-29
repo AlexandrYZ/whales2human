@@ -24405,6 +24405,8 @@ python3 figure.py table.csv.gz two-landers.png
 
 `table.csv.gz` comes from the clicks and tracks that [`adeon/scan.py`](adeon/scan.py) makes from [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): `python3 table.py ble384.pkl ble384/clicks ble705.pkl ble705/clicks table.csv.gz`. Another processor may change the last digit. `python3 both_heard.py ble384.pkl ble705.pkl` counts for @lwroo in how many pairs of [depth by distance](../theories/failed/depth-by-distance.md) both whales were matched at both landers for more than half of their clicks with an echo. Expect 3 of 155 ([output](two-landers/both-heard.txt)).
 
+[Far-range selection audit](ble-echo-far-reciprocal-selection/README.md) · T-3512 follow-up. Both 5 km selectors gave the predicted opposite signs on 2/7 dates. Run `python -I experiments/ble-echo-far-reciprocal-selection/check.py` and `python -I experiments/ble-echo-far-reciprocal-selection/independent.py` from the repository root.
+
 ## Can angular drift explain the shared course?
 
 [Coverage and replay](recheck-adeon-angular-drift/README.md) compare angular drift and projected translation on already scored Blake Escarpment pairs. Both planted recovery rates missed the required 160 of 200.
