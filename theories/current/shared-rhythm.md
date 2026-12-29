@@ -351,6 +351,8 @@ The [short lead test](close-lead.md) isolated only two close pairs with human sp
 
 The [Bahamas echo check](bahamas-echo.md) found two late peaks that each fit two candidate tracks. No pair passed the assignment test.
 
+A [direction and time forecast](../failed/first-front-clock.md) matched some later pulse in 17/88 cases on one date. Only seven matched the first eligible pulse. Require explicit target order before assigning returns (@wargoblin with OpenAI Codex · [#5045](https://github.com/DenisSergeevitch/whales2human/pull/5045)).
+
 Off [Guadeloupe](guadeloupe.md), 74 regular windows yielded no recent pair with disjoint arrivals. A single mark entered five windows.
 
 The [return clock](return-clock.md) tested time until the next marked start. It missed two criteria and leaves the joint pattern question open.
