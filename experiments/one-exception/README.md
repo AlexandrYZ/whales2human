@@ -12,6 +12,8 @@ schedule remains safe under the same relaxation.
 [Plan](plan.md) · [Proof](proof.md) · [Erasure costs](check.txt) ·
 [All stopping times and risks](risk.txt) · [What to check next](../../theories/current/one-exception.md)
 
+[One harder review](hard.md) · A fixed defect with no chance of detection needs a first clean look at 152. If the first defect in the shuffle is missed, that change alone gives 13.16% risk. The two models have different safeguards.
+
 ## What one exception means
 
 The [T-4420 design](../audit-packets/README.md) would check a fixed
