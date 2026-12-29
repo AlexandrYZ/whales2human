@@ -23,6 +23,16 @@ class Mark(NamedTuple):
     depth: float
 
 
+class Window(NamedTuple):
+    cell: tuple
+    cue: int
+    hit: bool
+    deadline: float
+    buzz: float | None
+    earlier: float
+    earlier_end: float
+
+
 def read(path):
     if hashlib.sha256(path.read_bytes()).hexdigest() != CSV:
         raise ValueError("Wrong S299R release")
@@ -49,7 +59,7 @@ def gap(a, b, t, deadline):
     lat1, lat2, dlon = map(math.radians, (a.lat, b.lat, a.lon-b.lon))
     hav = math.sin((lat2-lat1)/2)**2 + math.cos(lat1)*math.cos(lat2)*math.sin(dlon/2)**2
     chord = math.sqrt((a.depth-b.depth)**2 + 4*(6371000-a.depth)*(6371000-b.depth)*hav)
-    allowed = 2040 + (t-a.start) + (t-b.start) + 161*(deadline-t+20)
+    allowed = 2040 + (t-a.start) + abs(t-b.start) + 161*(deadline-t+20)
     return chord - allowed
 
 
@@ -61,6 +71,12 @@ def classify(a, b, following, s):
     if (following and not following.regular and following.start <= s+50
             and following.start-a.end <= 10 and following.end > s+70):
         return following.key
+    return None
+
+
+def clip(mark, when):
+    if mark and mark.start <= when:
+        return mark._replace(end=min(mark.end, when+1))
     return None
 
 
@@ -81,17 +97,18 @@ def windows(tracks, night):
                 for s in range(first, min(b.end, a.end, hi-119), 50):
                     cue = classify(a, b, nxt, s)
                     # Retain only marks visible through decision, clip ongoing intervals.
-                    def clip(mark):
-                        if mark and mark.start <= s+70:
-                            return mark._replace(end=min(mark.end, s+71))
-                    assert classify(clip(a), clip(b), clip(nxt), s) == cue
+                    decision = s+70
+                    assert classify(clip(a, decision), clip(b, decision),
+                                    clip(nxt, decision), s) == cue
                     if cue is None:
                         continue
                     cuts = (150, 300, 600, 1200)
                     cell = (recipient, b.depth//200, sum(s-a.start >= v for v in cuts),
                             sum(s-b.start >= v for v in cuts))
                     margin = gap(nxt, b, nxt.start, b.end) if cue and b.end <= s+120 else None
-                    yield (b.key, a.key, s*100), (cell, cue, b.end <= s+120, gap(a, b, s, s+120), margin)
+                    yield (b.key, a.key, s*100), Window(
+                        cell, cue, b.end <= s+120, gap(a, b, s, s+120), margin,
+                        gap(a, b, a.start, s+120), gap(a, b, a.start, b.end))
 
 
 def check(path):
@@ -99,6 +116,11 @@ def check(path):
     tracks = read(path)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import score
+    # Exercise the strict inequality and a missing coordinate at the boundary.
+    a, b = (Mark(i, 0, 100, True, 0, 0, 0) for i in (1, 2))
+    for d, late in [(24580, False), (24580.01, True), (math.nan, False)]:
+        points = {1: (0, 0, 0), 2: (0, 0, d)}
+        assert (score.shortfall(points, a, b, 0, 12) > 0) == late
     data = score.grid.read(path)
     xyz = score.positions(path, data)
     marks = {m.key: m for seq in data.values() for m in seq}
@@ -111,32 +133,39 @@ def check(path):
 
         assert len(rows) == len(own) and set(own) == set(map(key, rows))
         for r in rows:
-            _, cue, hit, gap12, margin = own[key(r)]
+            _, cue, hit, gap12, margin, early, early_end = own[key(r)]
             assert (cue, hit) == (r.cue, score.ending(r))
             assert abs(gap12-score.shortfall(xyz, r.a, r.b, r.s, 12)) < 1e-5
+            assert abs(early-score.from_first(r, xyz)) < 1e-5
             if margin is not None:
+                assert abs(early_end-score.from_first(r, xyz, at_end=True)) < 1e-5
                 m = marks[cue]
                 value = score.shortfall(xyz, m, r.b, m.start, (r.b.end-m.start)/1000)
                 assert abs(margin-value) < 1e-5 or math.isnan(margin) and math.isnan(value)
-        for blocked in (False, True):
-            sample = {k: v for k, v in own.items() if not blocked or v[3] > 0}
+        for label, sub in (
+            ("original", rows),
+            ("deadline", score.screened(rows, xyz)),
+            ("earlier", [r for r in rows if score.from_first(r, xyz) > 0]),
+        ):
+            sample = {k: v for k, v in own.items() if label == "original" or getattr(v, label) > 0}
+            assert set(sample) == set(map(key, sub))
             matches = {}
-            for k, (cell, cue, *_) in sample.items():
-                if cue:
-                    controls = {j for j, v in sample.items() if v[0] == cell and not v[1]
+            for k, w in sample.items():
+                if w.cue:
+                    controls = {j for j, v in sample.items() if v.cell == w.cell and not v.cue
                                 and j[0] != k[0] and j[1] != k[1]}
                     if controls:
                         matches[k] = controls
-            sub = score.screened(rows, xyz) if blocked else rows
             pairs = list(score.grid.matches(sub))
             assert matches == {key(r): set(map(key, g)) for r, g in pairs}
-            rates = [Fraction(sum(own[j][2] for j in g), len(g)) for g in matches.values()]
-            diff = 100 * (sum(own[k][2] for k in matches)-sum(rates))/len(rates)
+            rates = [Fraction(sum(own[j].hit for j in g), len(g)) for g in matches.values()]
+            diff = 100 * (sum(own[k].hit for k in matches)-sum(rates))/len(rates)
             assert abs(float(diff)-score.summarize(pairs).delta) < 1e-10
-            hits = [own[k][4] for k in matches if own[k][2]]
-            print(night, "deadline" if blocked else "original", len(sample), "windows",
+            hits = [own[k].buzz for k in matches if own[k].hit]
+            print(night, label, len(sample), "windows",
                   len(matches), "matched", len(hits), "hits", sum(v > 0 for v in hits),
-                  "too early", f"{float(diff):+.6f} pp")
+                  "buzzes too late", sum(own[k].earlier_end > 0 and own[k].hit for k in matches),
+                  "regular starts too late", f"{float(diff):+.6f} pp")
 
 
 if __name__ == "__main__":

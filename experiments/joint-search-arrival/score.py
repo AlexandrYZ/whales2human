@@ -56,14 +56,22 @@ def positions(path, data):
 def shortfall(points, a, b, start, horizon, error=1000, anywhere=False):
     """Positive if even the fastest path is too long. Missing stays NaN."""
     distance = math.dist(points[a.key], points[b.key])
-    ages = (start-a.start + start-b.start)/1000
+    ages = (start-a.start + abs(start-b.start))/1000
     if anywhere:
         ages += (a.end-a.start + b.end-b.start)/1000
+    # A can carry a click no faster by swimming and emitting later.
+    # Add B's speed to sound speed for the entire remaining transit.
     return distance - 2*error - 10*(ages+4) - 1610*(horizon+2)
 
 
 def screened(rows, points, horizon=12, error=1000, anywhere=False):
     return [r for r in rows if shortfall(points, r.a, r.b, r.s, horizon, error, anywhere) > 0]
+
+
+def from_first(r, points, error=1000, at_end=False):
+    """Post hoc. Could B have received even the start of A's regular train?"""
+    deadline = r.b.end if at_end else r.s+12000
+    return shortfall(points, r.a, r.b, r.a.start, (deadline-r.a.start)/1000, error)
 
 
 def ending(r):
@@ -160,9 +168,17 @@ def audit(day, data, points, by_id, details):
     print(day, "excluded at 1 and 5 km", sum(v > 0 for v in margins), sum(v > 8000 for v in margins),
           "first possible error (m)", min((max(0, v/2+1000) for v in margins if math.isfinite(v)), default=None))
 
-    drops = [summarize(list(grid.matches([r for r in blocked if r.block != block])))
-             for block in sorted({r.block for r in rows})]
-    ranges(day+"-drop", drops)
+    earlier = [r for r in rows if from_first(r, points) > 0]
+    show(day+"-earlier", earlier, details)
+    show(day+"-earlier-5km", [r for r in rows if from_first(r, points, 5000) > 0])
+    early = [(r.cue, r.b.key) for r, _ in original
+             if ending(r) and from_first(r, points, at_end=True) > 0]
+    print(day, "earlier train too late for ending", early)
+    # Both sensitivity checks remove complete blocks before re-matching.
+    for name, cohort in (("drop", blocked), ("earlier-drop", earlier)):
+        drops = [summarize(list(grid.matches([r for r in cohort if r.block != block])))
+                 for block in sorted({r.block for r in rows})]
+        ranges(day+"-"+name, drops)
     shifts, compatible, omitted = [], [], []
     for shift in range(-2000, 2001, 100):
         moved = [r for r in grid.windows(day, data, shift) if r.lag() > 7000] if shift else rows
@@ -177,6 +193,8 @@ def audit(day, data, points, by_id, details):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--rows", action="store_true", help="print matched cases including misses")
