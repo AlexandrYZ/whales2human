@@ -45,10 +45,10 @@ In scope is a program on `main` at `7975f76d1` that reads S19A and its clicks, i
 **Stage 1, published table only.** 120 s for each. A program is *not run* further, with its reason, if it has no published command, lacks an input, ends in an error, is too slow, or **does not print what is published**:
 
 - its page is the result page that links it (discoveries first, then current, then failed theories), else the README of its folder;
-- its **main number** is the first number of that page that the program prints, in this order: bold text before the first heading, other text before it, the rest of the page. Numbers with three or more digits come before those with two, whole numbers come last. Dates, IDs, limits such as .05 and code do not count. The program picks it, we do not;
+- its **main number** is the first number of that page that the program prints, in this order: bold text before the first heading, other text before it, the rest of the page. Decimal numbers with three or more digits come first, then those with two, then counts such as "4 of 6" with both numbers on one line of output, then whole numbers from 100 on. Dates, IDs, limits such as .05 and code do not count. The program picks it, we do not;
 - if there is no such number, or if saved output in the folder has the same lines with other numbers in more than one of ten, the program does not print what is published.
 
-**Stage 2.** The others run on the five changed tables, the fastest first, and once more on the published one, to see what moves by itself. Up to ten that were too slow and matter get 600 s.
+**Stage 2.** The others run on the five changed tables, and once more on the published one, to see what moves by itself. The time is limited, so the programs that ran in T-4389 come first, then those that nobody tried, then those that were too slow or lacked an input there, and within each group discoveries, current and failed theories in this order. What is not reached is listed as such. Up to ten that were too slow and matter get 600 s.
 
 ## What counts as changed
 

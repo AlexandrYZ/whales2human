@@ -1,7 +1,7 @@
 """Which published results depend on whose click it is, when one click of S19A stands in the rows of two whales?
 
   python3 shared_click.py make INPUTS OUT [seed]       OUT/whole, three repairs (first, second, drop) and two controls (clicks, rows)
-  python3 shared_click.py find OUT WORK [part] [min]   run published commands on whole and, if they print what is published, on the others
+  python3 shared_click.py find OUT WORK all [part] [min]   run published commands on whole and, if they print what is published, on the others
   python3 shared_click.py table WORK                   sort the runs into WORK/results.csv, one row for each program in scope
 
 Start it in the root of a checkout. INPUTS is the folder that ../tag-off/late_codas.py (#4389) describes: S19A is needed, the other files are
@@ -289,27 +289,33 @@ def moved(runs, name):
     return any(runs["whole"][x] != runs[name][x] for x in ("out", "files", "code"))
 
 
-def find(out, work, which="", part="", minutes="60"):
-    """which: `whole` runs every program on the published table only, `changed` goes on with those in WORK/go.json, the fastest first"""
+def find(out, work, which="all", part="", minutes="60"):
+    """`whole`: only the published table. `all`: each program on the published table and, if it prints what is published, on the changed ones"""
     out, work, end = Path(out).resolve(), Path(work).resolve(), time.time() + 60 * float(minutes)
     (work / "runs").mkdir(parents=True, exist_ok=True)
     if not (work / "scope.json").exists():
         (work / "scope.json").write_text(json.dumps(scope()))
-    wanted = json.loads((work / "scope.json").read_text())
-    todo = [job for job in commands(work, wanted) if part in job[0]]
-    kinds = ("whole", *REPAIRS, *CONTROLS) if which == "changed" else ("whole",)
+    todo = commands(work, json.loads((work / "scope.json").read_text()))
+    page = pages(work, {job[0]: job[1] for job in todo})
+    kinds = ("whole", *REPAIRS, *CONTROLS)
     names = {k: {} for k in kinds}
     for k, found in names.items():
         for f in sorted((out / k).rglob("*")):
             found.setdefault(f.name, f)
     at = lambda job: work / "runs" / f"{hashlib.sha1(job[0].encode()).hexdigest()[:12]}.json"
-    if which == "changed":
-        go = json.loads((work / "go.json").read_text())            # {program: seconds of the first run}, written by `table`
-        todo = sorted((job for job in todo if job[0] in go and "rows" not in json.loads(at(job).read_text())["runs"]), key=lambda job: go[job[0]])
-    else:
-        linked = lc.pages_of({job[0] for job in todo})
-        rank = lambda job: next(n for n, d in enumerate(lc.PLACES) if linked[job[0]][0].startswith(d))
-        todo = sorted((job for job in todo if not at(job).exists()), key=rank)
+    before = {r["program"]: r["answer"] for r in csv.DictReader(open(HERE.parent / "tag-off/late-codas.csv"))}
+
+    def rank(job):
+        """Those that ran on the published table already, then those that ran in T-4389, the untried, the slow and those without input"""
+        x = before.get(job[0], "")[:3]
+        return not at(job).exists(), {"": 1, "too": 2, "inp": 3}.get(x, 0), next((n for n, d in enumerate(lc.PLACES) if page[job[0]].startswith(d)), 3)
+
+    def done(job):
+        if not at(job).exists():
+            return False
+        runs = json.loads(at(job).read_text())["runs"]
+        return which == "whole" or "rows" in runs or bool(first_stage(job[0], page[job[0]], runs["whole"])[0])
+    todo = sorted((job for job in todo if part in job[0] and not done(job)), key=rank)
     jobs, lock = queue.Queue(), threading.Lock()
     for job in todo:
         jobs.put(job)
@@ -319,8 +325,10 @@ def find(out, work, which="", part="", minutes="60"):
         old = json.loads(at((program,)).read_text()) if at((program,)).exists() else dict(program=program, page=page, line=line, runs={}, sec={})
         runs, sec, to = old["runs"], old["sec"], w / "box/OUT"
         for name in (*kinds, "again"):
-            if name in runs or name == "again" and (which != "changed" or not any(moved(runs, x) for x in kinds[1:])):
+            if name in runs or name == "again" and not any(moved(runs, x) for x in kinds[1:]):
                 continue
+            if name == "first" and (which == "whole" or first_stage(program, page[program], runs["whole"])[0]):
+                break
             if to.resolve() != to:
                 raise RuntimeError(f"a program put a link in the place of {to}")
             shutil.rmtree(to, ignore_errors=True)                  # w is new, so this can only be the output of the version before
@@ -414,25 +422,36 @@ def main_number(page, run):
     text = re.sub(r"^# [^\n]*", lambda m: re.sub(r"^# \S+ [\u00b7.:]", "", m[0]), text)
     top = re.split(r"(?m)^##+ ", text)[0]
     parts = [" ; ".join(re.findall(r"\*\*(.+?)\*\*", top, re.S)), top, text]
-    found = defaultdict(list)                                      # size rounded -> places, for each number of decimals
     lines = {f: x for f, x in output(run).items() if len(x) < 20000}
-    every = [(abs(value(m[0])), f, n, k) for f, x in lines.items() for n, y in enumerate(x) for k, m in enumerate(VALUE.finditer(y))]
-    parts = [tokens(NOISE.sub(" ", x)) for x in parts]
-    ways = [lambda t: t[2] and t[3] > 2, lambda t: t[2] and t[3] == 2, lambda t: not t[2] and t[3] > 1]
-    for way in range(3):
-        for part in parts if way < 2 else parts:
-            for x, size, places, digits, percent in part:
-                if not ways[way]((x, size, places, digits)) or size in LIMITS and digits < 3:
+    every = [(abs(value(m[0])), "." in m[0], f, n, k) for f, x in lines.items() for n, y in enumerate(x) if not re.search(r"[0-9a-f]{40}", y)
+             for k, m in enumerate(VALUE.finditer(y))]
+    together = defaultdict(set)                                    # {(file, line): sizes of its numbers}
+    for size, _, f, n, _ in every:
+        together[f, n].add(size)
+    clean = [NOISE.sub(" ", x) for x in parts]
+
+    def take(x, hit):
+        _, _, f, n, k = hit
+        line = lines[f][n]
+        return x, f, line, sum(shape(y) == shape(line) for y in lines[f][:n]), k, value(VALUE.findall(line)[k])
+    for digits_wanted in (3, 2):
+        for part in clean:
+            for x, size, places, digits, percent in tokens(part):
+                if not places or min(digits, 3) != digits_wanted or size in LIMITS:
                     continue
-                key = size, places, percent
-                if key not in found:
-                    near = .5 * 10 ** -places + 1e-9
-                    found[key] = [e for e in every if abs(e[0] - size) <= near or percent and abs(e[0] * 100 - size) <= near]
-                hits = found[key]
-                if hits and (way == 0 or len(hits) <= 6):
-                    _, f, n, k = hits[0]
-                    line = lines[f][n]
-                    return x, f, line, sum(shape(y) == shape(line) for y in lines[f][:n]), k, value(VALUE.findall(line)[k])
+                near = .5 * 10 ** -places + 1e-9
+                hits = [e for e in every if e[1] and (abs(e[0] - size) <= near or percent and abs(e[0] * 100 - size) <= near)]
+                if hits and (digits_wanted == 3 or len(hits) <= 6):
+                    return take(x, hits[0])
+    for part in clean:
+        for m in re.finditer(r"([\d,]+)(?: of (?:the |her |all )?| ?/ ?)([\d,]+)\b", part):
+            i, j = (float(y.replace(",", "") or 0) for y in m.groups())
+            if j >= 5 and (hits := [e for e in every if e[0] == i and j in together[e[2], e[3]]]):
+                return take(m[0], hits[0])
+    for part in clean:
+        for x, size, places, digits, percent in tokens(part):
+            if not places and digits > 2 and (hits := [e for e in every if e[0] == size]):
+                return take(x, hits[0])
     return None
 
 
@@ -545,7 +564,7 @@ def table(work):
     for f in (work / "runs").glob("*.json"):
         j = json.loads(f.read_text())
         runs[j["program"]] = j
-    go, rows, more = {}, [], REPAIRS + CONTROLS
+    go, rows, more = 0, [], REPAIRS + CONTROLS
     for p in sorted(wanted):
         row = dict(program=p, page=page.get(p, ""), speaks_of_shared_clicks=int(wanted[p][0]), row_numbers=int(wanted[p][1]))
         rows.append(row)
@@ -561,7 +580,7 @@ def table(work):
             if reason:
                 row.update(compared="no", reason=reason)
                 continue
-            go[p] = runs[p]["sec"]["whole"]
+            go += 1
             if "rows" not in r:
                 row.update(compared="no", reason="not reached on the changed tables")
                 continue
@@ -582,12 +601,11 @@ def table(work):
             done = [k for k in REPAIRS if k not in stops]
             row.update(compared="yes" if len(done) == 3 else "in part" if done else "no", reason="" if done else "stops on every repaired table: " + last(r["first"])[:80],
                        moves=" ".join(moves) or "no", stops=" ".join(stops), verdict_words=" ".join(talk) or "same", crossings=" ".join(cross))
-    (work / "go.json").write_text(json.dumps(go))
     names = ("program page speaks_of_shared_clicks row_numbers compared reason main_number line whole first second drop clicks rows moves stops verdict_words crossings").split()
     with open(work / "results.csv", "w", newline="") as f:
         w = csv.DictWriter(f, names, lineterminator="\n")
         w.writeheader(), w.writerows(rows)
-    print(len(rows), "programs in scope,", len(where), "with a command,", len(runs), "tried,", len(go), "print what is published")
+    print(len(rows), "programs in scope,", len(where), "with a command,", len(runs), "tried,", go, "print what is published")
     print(dict(Counter(x["compared"] for x in rows)), dict(Counter(re.sub(r"[:(,].*", "", x.get("reason", "")) for x in rows if x.get("reason"))))
 
 
