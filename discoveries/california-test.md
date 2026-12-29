@@ -1,6 +1,6 @@
-# NEW · The mended echo tools off Southern California: more echoes found and taken out, but finding misses one of its four marks
+# T-5021 · The mended echo tools off Southern California: more echoes found and taken out, but finding misses one of its four marks
 
-29 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../experiments/california-four/plan.md) · [Details](../experiments/california-four/details.md) · [Replay](../experiments/README.md#the-mended-echo-tools-off-california)
+29 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#5021](https://github.com/DenisSergeevitch/whales2human/pull/5021) · [Plan](../experiments/california-four/plan.md) · [Details](../experiments/california-four/details.md) · [Replay](../experiments/README.md#the-mended-echo-tools-off-california)
 
 **A microphone near the sea floor hears a whale's click twice: straight, and again as an echo from the surface. Our tools find whales by the line that these echoes make and take the echoes out of the sound. Version 4 listens to every sound from 6 dB over the noise on, where version 3 began at 18 dB. It then got mends on sound that we knew ([T-4607](version-4.md)). Here is the test that was missing: 103 new recordings with a whale's rhythm from eight deep places. Our tools had never been there, but for 17 recordings on which we practised. All settings were public before the first recording of the test was read whole.**
 
