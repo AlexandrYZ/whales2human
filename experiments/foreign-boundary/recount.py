@@ -24,9 +24,8 @@ def gaps(r):
     return tuple(float(r[f"ICI{i}"]) for i in range(1, 5))
 
 
-def votes(raw, target):
+def eligible_fives(raw):
     # For five-click donors require exactly four in-duration gaps.
-    pool = []
     for r in raw:
         if float(r["nClicks"]) != 5:
             continue
@@ -38,9 +37,18 @@ def votes(raw, target):
                sum(float(r[f"ICI{j}"] or 0) for j in range(1, i+1)) < limit
                for i in range(5, 41)):
             continue
-        pool.append((sum((a-b)**2 for a, b in zip(x, gaps(target))),
-                     r["guy_coda_type"]))
-    return Counter(label for _, label in sorted(pool)[:5])
+        yield r
+
+
+def ballot(pool, target):
+    y = gaps(target)
+    ranked = ((sum((a-b)**2 for a, b in zip(x, y)), label)
+              for x, label in pool)
+    return Counter(label for _, label in sorted(ranked)[:5])
+
+
+def votes(raw, target):
+    return ballot([(gaps(r), r["guy_coda_type"]) for r in eligible_fives(raw)], target)
 
 
 def count(rows, mask=(), exclude=False, *, pairs=None):
@@ -112,6 +120,28 @@ def follow_up(raw, full):
     print("excluded rows across both date spellings", len(raw) - len(other_dates))
     for line, target in [(175, a), (176, b)]:
         print("excluding 2 March 2015", line, votes(other_dates, target).most_common())
+
+    fives = [r for r in prior if float(r["nClicks"]) == 5]
+    print("earlier focal fives", len(fives), "same form",
+          sum(r["guy_coda_type"] == label for r in fives))
+    pool = [(gaps(r), r["guy_coda_type"]) for r in eligible_fives(other_dates)]
+    test = [r for r in eligible_fives(raw) if r["Date"] in excluded]
+    unanimous = [r for r in test if ballot(pool, r)[label] == 5]
+    print("other-date donors", len(pool), "test", len(test), "source positives",
+          sum(r["guy_coda_type"] == label for r in test))
+    print("unanimous calls for", label, len(unanimous), "source labels",
+          Counter(r["guy_coda_type"] for r in unanimous).most_common())
+
+    # Same-tag, same-bout C definition in #4340. Roles need not be individuals.
+    for i, r in enumerate(full, 2):
+        lead = float(a["TsTo"]) - float(r["TsTo"])
+        if (r["Tag"] == a["Tag"] and r["Bout"] == a["Bout"]
+                and r["Focal"] == "0.0" and r["Whale"] != a["Whale"]
+                and r["guy_coda_type"] == label and lead > float(r["Duration"])):
+            print("C line", i, "lead seconds", round(lead, 4),
+                  "same recording", r["REC"] == a["REC"],
+                  "original form", raw[i-2]["guy_coda_type"] if i <= len(raw)+1 else None,
+                  "unchanged row", r in raw)
 
 
 def main(source, dialogue, repair):

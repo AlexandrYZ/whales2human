@@ -69,6 +69,30 @@ There is no evidence here of a new exchange or copying.
   matching pair and zero lost matches. A shifted start counts as a
   different key. The code checks that keys are unique in both tables.
 
+## How common was the form? Further exploratory checks
+
+Among the 86 earlier focal rows, 57 had five clicks in the repaired
+table. **36/57 (63.2%)** had the target form. This conditions on length
+after seeing the hit. It is not a forecast of the next form.
+
+We also applied the same four-gap distance and five-neighbour vote to
+all eligible original five-click rows on 2 March. The reference pool
+contained 2,138 rows from other dates. Of 832 test rows, 738 already
+carried 1+1+3. The vote unanimously selected 1+1+3 for 735 rows.
+**733/735 (99.73%)** agreed with the source, and two were labelled 5R3.
+This is agreement conditional on a unanimous vote for one common class.
+It does not measure overall accuracy or validate the two split fragments.
+Multiple rows can share a recording or donor and the labels may reflect
+similar rules.
+
+Following [#4340's role rule](../foreign-history/score.py#L131), we looked
+for completed nonfocal calls in the same tag and bout with a different
+Whale code from A. Two such C calls on the same recording started
+31.4308 and 23.5882 seconds before A. Line 166 changed from 6i to
+1+1+3 during repair. Line 168 already carried 1+1+3 and was unchanged.
+Only the latter is an unchanged example of the form in that role.
+The table cannot establish three distinct individuals or who heard whom.
+
 ## Replay
 
 Python 3.10+ standard library, from the repository root. Obtain
