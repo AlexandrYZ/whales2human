@@ -183,7 +183,7 @@ A [third-listener check](../failed/third-listener.md) adds an example outside th
 
 ## What would settle it
 
-**Balance the state before playback within groups.** [T-3914](../failed/playback-restarts.md) uses Rendell’s Chile table. The three same-day comparisons of restarting after quiet give 0, +50 and −100 percentage points for a clan match. Requiring the same preceding count and playback size leaves at most one disjoint pair.
+**Balance the state before playback within groups.** [T-3914](../failed/playback-restarts.md) uses Rendell’s Chile table. The three same-day comparisons of restarting after quiet give 0, +50 and −100 percentage points for a clan match. Requiring the same preceding count and playback size leaves at most one disjoint pair. [Adding match to history](../../experiments/restart-transfer/README.md) raised forecast error in each omitted group. The stimulus advantage disappeared without group 2.
 
 [Breathing after a coda](breath-window.md) needs the individual breath times. Two Azores drawings point to the same post-dive interval, but the shorter sound record may end too soon to verify it.
 
