@@ -2,7 +2,8 @@
 
 import csv
 import sys
-from collections import Counter
+from bisect import bisect_left
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -89,21 +90,27 @@ def grid(rows, original):
     ]
 
 
-def collect(marks, pressure, phase):
+def collect(marks, pressure, phase, gaps):
     bins = check.read_blocks(marks, check.PAIRS, phase)
     rows, original, total = {}, {}, Counter()
     changes = []
     enrollment = np.zeros((3, 10, 2))
+    edges = np.zeros((2, 10, 2))  # blank B before first or after last mark
     for day, (a, b, offset) in enumerate(check.PAIRS):
         readers = [pressure[a], pressure[b]]
-        end = min(
-            max(t for t, _ in marks[a]), max(t for t, _ in marks[b]) + offset * 10**7
-        )
-        count = Counter()
+        times = [
+            sorted(t + shift for t, _ in marks[tag])
+            for tag, shift in [(a, 0), (b, offset * 10**7)]
+        ]
+        original_end, end = sorted(t[-1] for t in times)
+        original_count = Counter()
         delta = {1: [], -1: []}
         for block in range((end - phase * check.NS) // (40 * check.NS) + 1):
-            count["slots"] += 2
             start = phase + 40 * block
+            # Preserve the published slot counts on the original span only.
+            extra = start * check.NS > original_end
+            count = Counter() if extra else original_count
+            count["slots"] += 2
             starts = [100 * start, 100 * start - offset]
             if any(r(t, 2000) is None for r, t in zip(readers, starts)):
                 continue
@@ -117,8 +124,10 @@ def collect(marks, pressure, phase):
                 if not check.valid(caller[:1]):
                     continue
                 count["A ready"] += 1
-                if not any(listener[:2]):
+                empty = not any(listener[:2])
+                if empty:
                     count["empty B"] += 1
+                loss = "empty lost" if empty else "irregular lost"
                 ready = check.valid(listener[:2])
                 if any(None in part for part in listener[:2]):
                     count["unassessable"] += 1
@@ -138,20 +147,31 @@ def collect(marks, pressure, phase):
                     continue
                 z = [r(t, 3000) for r, t in zip(readers, starts)]
                 if None in z:
-                    count["lost history" if ready else "irregular lost"] += int(not short)
+                    count["lost history" if ready else loss] += int(not short)
                     continue
                 keep = ready and ca and lb and not check.copied(caller, listener)
                 count["late veto"] += int(ready and ca and lb and not keep)
                 later = readers[j](starts[j] + 3000, 1000)
                 if later is None:
-                    count["lost follow-up" if ready else "irregular lost"] += int(not short)
+                    count["lost follow-up" if ready else loss] += int(not short)
                     continue
                 target = z[1 - j][-1]
                 projected = 2 * z[j][-1] - z[j][-3]
                 sign = np.sign(check.measurements(caller[:2], z[1 - j][::2])[13])
                 error = abs(target - projected) - abs(target - later[-1])
                 if not short:
-                    kind = 2 if ready else int(any(listener[:2]))
+                    if extra:
+                        assert empty and start * check.NS > times[j][-1]
+                        edges[1, 2 * day + j] += (1, sign * error)
+                        continue
+                    if empty:
+                        k = bisect_left(times[j], start * check.NS)
+                        if k == 0:
+                            edges[0, 2 * day + j] += (1, sign * error)
+                        else:
+                            assert times[j][k] >= (start + 20) * check.NS
+                            gaps[2 * day + j, k].append((sign, error))
+                    kind = 2 if ready else int(not empty)
                     enrollment[kind, 2 * day + j] += (1, sign * error)
                     if ready:
                         rows[day, j, start] = ca, lb, sign, error
@@ -166,29 +186,105 @@ def collect(marks, pressure, phase):
                         )
                         # At constant velocity the distance curve can bend
                         # only when B passes the fixed target depth.
-                        geometry = -2 * max(0, abs(z[j][-1] - z[j][-3]) - d30)
+                        velocity = z[j][-1] - z[j][-3]
+                        geometry = -2 * max(0, abs(velocity) - d30)
+                        toward = (target - z[j][-1]) * velocity
+                        if geometry:
+                            crossing = (
+                                "before"
+                                if toward < 0
+                                else "after"
+                                if toward > 0
+                                else "at"
+                            )
+                            count["cross " + crossing] += 1
                         change = (d30 - d40) - (d20 - d30)
                         assert abs(change - geometry - error) < 1e-10
-                        delta[sign].append((change, geometry, error))
+                        delta[sign].append(
+                            (change, geometry, error, geometry if toward < 0 else 0)
+                        )
         assert delta[1] and delta[-1]
         changes.append(np.mean(delta[1], axis=0) - np.mean(delta[-1], axis=0))
         if not phase:
-            print(a, dict(count))
-        total.update(count)
-    return rows, original, total, changes, enrollment
+            print(a, dict(original_count))
+        total.update(original_count)
+    return rows, original, total, changes, enrollment, edges
 
 
-def report_enrollment(label, enrollment):
-    for name, cells in zip(
-        ("empty", "irregular", "regular", "any"), [*enrollment, enrollment.sum(0)]
-    ):
+def report_enrollment(label, enrollment, edges):
+    print(label, "leading and trailing blanks", edges[:, :, 0].astype(int))
+    combined = enrollment.sum(0)
+    for name, cells in [
+        ("empty", enrollment[0]),
+        ("irregular", enrollment[1]),
+        ("regular", enrollment[2]),
+        ("any", combined),
+        ("interior empty", enrollment[0] - edges[0]),
+        ("interior all", combined - edges[0]),
+        ("extended empty", enrollment[0] + edges[1]),
+        ("extended all", combined + edges[1]),
+    ]:
         counts, sums = cells.T
         print(label, name, int(counts.sum()), counts.astype(int))
         if min(counts) == 0:
             continue
         dates = (sums / counts).reshape(5, 2).mean(1)
         groups = np.r_[dates[:3], dates[3:].mean()]
-        print("dates, mean, omissions", dates, groups.mean(), (groups.sum() - groups) / 3)
+        print(
+            "dates, mean, omissions", dates, groups.mean(), (groups.sum() - groups) / 3
+        )
+
+
+def report_gaps(gaps, totals, edges):
+    # The next mark identifies one bracketing interval within a tag.
+    counts, sums = (totals[0] - edges[0]).T
+    regular = totals[2, :, 1] / totals[2, :, 0]
+    weights = check.weights_for(*divmod(np.arange(10), 2))
+    cell = np.array([i for i, _ in gaps])
+    size = np.array([len(v) for v in gaps.values()])
+    summaries = []
+    both = 0
+    for v in gaps.values():
+        sign, error = np.array(v).T
+        both += int(sign.min() < 0 < sign.max())
+        signed = np.mean(sign * error)
+        rotated = sign.mean() * error.mean()
+        loss = np.mean(sign**2) / 4 - signed
+        summaries.append([signed, rotated, signed - rotated, loss])
+    values = np.array(summaries)
+    np.testing.assert_array_equal(np.bincount(cell, weights=size), counts)
+    np.testing.assert_allclose(
+        np.bincount(cell, weights=size * values[:, 0]), sums, atol=1e-10
+    )
+    print(
+        "gaps per direction, both signs, largest share",
+        np.bincount(cell),
+        both,
+        max(size / counts[cell]),
+    )
+
+    def estimate(mass):
+        denominator = np.bincount(cell, weights=mass, minlength=10)
+        if min(denominator) == 0:
+            return None
+        means = np.array(
+            [np.bincount(cell, weights=mass * v) / denominator for v in values.T]
+        )
+        return np.r_[means @ weights, (means[0] > regular).sum(), (means[2] > 0).sum()]
+
+    print("signed, rotation, within, MSE increase, above regular, positive within")
+    for label, mass in [("rows", size), ("gaps", np.ones(len(cell)))]:
+        print(label, estimate(mass))
+        deleted = []
+        for i in range(len(cell)):
+            remaining = mass.copy()
+            remaining[i] = 0
+            result = estimate(remaining)
+            if result is not None:
+                deleted.append(result)
+        print("gap omissions", len(deleted), "unsupported", len(cell) - len(deleted))
+        if deleted:
+            print("omission ranges", np.min(deleted, axis=0), np.max(deleted, axis=0))
 
 
 def cells(rows):
@@ -218,11 +314,21 @@ def main(path, folder):
     pressure = {tag: check.pressure(tag, folder, wear, faults) for tag in marks}
     results, strata, timing, samples = [], [], [], []
     losses = Counter()
+    boundaries = []
+    gaps = defaultdict(list)
     for phase in range(40):
-        rows, original, total, changes, enrollment = collect(marks, pressure, phase)
+        rows, original, total, changes, enrollment, edges = collect(
+            marks, pressure, phase, gaps
+        )
         samples.append(enrollment)
+        boundaries.append(edges)
         losses.update(total)
-        assert enrollment[2, :, 0].sum() == len(rows)
+        assert enrollment[:, :, 0].min() > 0
+        check_counts, check_sums = cells(rows)
+        np.testing.assert_array_equal(enrollment[2, :, 0], check_counts.sum(0))
+        np.testing.assert_allclose(
+            enrollment[2, :, 1], check_sums.sum(0), atol=1e-10, rtol=0
+        )
         timing.append(changes)
         if not phase:
             print("total", dict(total))
@@ -232,23 +338,37 @@ def main(path, folder):
                 np.testing.assert_allclose(original[key], v, atol=1e-10, rtol=0)
             compare(rows, primary)
         results.append(grid(rows, original))
-        strata.append(cells(rows))
+        strata.append((check_counts, check_sums))
         print("origin", phase, *results[-1])
     print("enrollment totals", dict(losses))
-    report_enrollment("nominal B", samples[0])
-    report_enrollment("pooled B", np.sum(samples, axis=0))
+    report_enrollment("nominal B", samples[0], boundaries[0])
+    report_enrollment("pooled B", np.sum(samples, axis=0), np.sum(boundaries, axis=0))
+    report_gaps(gaps, np.sum(samples, axis=0), np.sum(boundaries, axis=0))
     # Compare irregular-but-present B with regular B, with no empty cells.
     n, total = np.moveaxis(np.array(samples)[:, 1:], 3, 0)
     assert n.min() > 0
     pooled = (total.sum(0) / n.sum(0)).reshape(2, 5, 2)
     per_start = (total / n).reshape(40, 2, 5, 2).mean(3)
     for label, by_side, by_start in [
-        ("irregular above regular", pooled[0] > pooled[1], per_start[:, 0] > per_start[:, 1]),
+        (
+            "irregular above regular",
+            pooled[0] > pooled[1],
+            per_start[:, 0] > per_start[:, 1],
+        ),
         ("regular negative", pooled[1] < 0, per_start[:, 1] < 0),
     ]:
-        print(label, "directions", by_side.sum(1), "starts", by_start.sum(0),
-              "all five", np.flatnonzero(by_start.all(1)))
-    timing, geometry, departure = np.moveaxis(timing, 2, 0)
+        print(
+            label,
+            "directions",
+            by_side.sum(1),
+            "starts",
+            by_start.sum(0),
+            "all five",
+            np.flatnonzero(by_start.all(1)),
+        )
+    timing, geometry, departure, past = np.moveaxis(timing, 2, 0)
+    assert losses["cross at"] == 0
+    print("nominal geometry before and after 30 s", past[0], geometry[0] - past[0])
     print(
         "change by date at zero, mean, positive",
         timing[0],
@@ -257,7 +377,9 @@ def main(path, folder):
     )
     print("origins with all five positive", np.flatnonzero((timing > 0).all(1)))
     for label, term in [("geometry", geometry), ("departure", departure)]:
-        print(label, "at zero", term[0], "all positive", np.flatnonzero((term > 0).all(1)))
+        print(
+            label, "at zero", term[0], "all positive", np.flatnonzero((term > 0).all(1))
+        )
         for phase in np.flatnonzero((timing > 0).all(1)):
             print(label, phase, term[phase])
     out = np.array(results)

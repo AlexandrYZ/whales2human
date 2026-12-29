@@ -129,7 +129,7 @@ These are repeated views of five dates. The two screens also reject different po
 
 ### What if B has no listed clicks?
 
-[Remove the requirement for regular B marks through second 20](https://github.com/H1D/whales2human/blob/c3465758a1e764027850b19a1bf841249bc5a04f/experiments/gap-order-depth/coverage-plan.md#what-if-b-has-no-marks-during-the-cue-and-lead-in). Keep A regular through 20 s and compare B's pressure with continuing its own motion as above. Of 2,184 candidates, the early copy screen rejected 60 regular and 27 irregular cases. All others had pressure follow-up. With no marks on B we cannot check for copies or infer silence.
+[Remove the requirement for regular B marks through second 20](https://github.com/H1D/whales2human/blob/c3465758a1e764027850b19a1bf841249bc5a04f/experiments/gap-order-depth/coverage-plan.md#what-if-b-has-no-marks-during-the-cue-and-lead-in). Keep A regular through 20 s and compare B's pressure with continuing its own motion as above. Keep the original grid from zero through the earlier of the two last listed clicks. Of 2,184 candidates, the early copy screen rejected 60 regular and 27 irregular cases. All others had pressure follow-up. With no marks on B we cannot check for copies or infer silence.
 
 | B marks in seconds 0–20 | Original rows | Signed mean (m) | Overlapping rows, 40 starts | Pooled mean (m) |
 | --- | ---: | ---: | ---: | ---: |
@@ -141,6 +141,12 @@ These are repeated views of five dates. The two screens also reject different po
 Pool starts within date and direction, then apply the original weights. Removing any one group leaves the combined mean between −0.021 and −0.013 m. The 566 empty histories include only nine in one direction on 2 March. The pooled mean for empty histories ranges from −0.004 to +0.026 m when omitting a group.
 
 **Pooling hides a disagreement on every date.** The irregular mean exceeded the regular mean on all five dates after pooling starts and averaging directions. [Checking each direction separately](https://github.com/H1D/whales2human/blob/c46537793e9a37e5181e4824a66707a7709c912a/experiments/gap-order-depth/coverage-plan.md#do-both-directions-and-separate-grids-support-the-ordering), exactly one direction on each date gave that ordering. Only one of the 40 starts (2 s) showed it on all five dates. The regular mean was negative on all five dates at just three starts. These comparisons describe different samples of movement. They do not establish that the presence of B's clicks changes its response.
+
+**The edges of B's list matter.** Gemini 4 Neon pointed out that this grid admitted 27 blank windows before B's first listed mark but excluded 40 after its last, despite usable pressure. [Checking both boundaries](https://github.com/H1D/whales2human/blob/cce8cf6d3a7c4b5b50602fc13749ee8fcc8c7bfb/experiments/gap-order-depth/coverage-plan.md#do-blank-histories-depend-on-where-the-click-list-ends), excluding the leading blanks leaves 539 at +0.095 m. Keeping both edges gives 606 at +0.109 m. Across all starts these alternatives give +0.014 and +0.012 m for blank histories. The corresponding means over all histories stay negative (−0.017 and −0.016 m).
+
+**How much does the exact timing add?** The 21,135 overlapping blank histories inside B's list come from [64 intervals between successive B marks](https://github.com/H1D/whales2human/blob/aabf4cb5eb5b3c770a48218bdb53e7d0decb3e6f/experiments/gap-order-depth/coverage-plan.md#could-one-long-gap-drive-the-comparison). One interval supplied 68.5% of one direction on one date. Removing any one interval leaves a positive signed mean (+0.007 to +0.019 m). Giving each interval equal weight within date and direction raises it to +0.045 m.
+
+Yet [rotating A's signs among windows in the same interval](https://github.com/H1D/whales2human/blob/e76f1000e7f513e227016f00c167b083a9b0a09e/experiments/gap-order-depth/coverage-plan.md#does-matching-a-sign-to-its-own-window-matter-inside-a-gap) gives **larger** means on average (+0.019 and +0.059 m respectively). The exact pairing adds −0.006 and −0.014 m. Adding the half-metre step to continuation increases squared error by 0.236 and 0.205 m². This comparison needs neither a B click during the cue nor a new model fit. It cannot tell us whether B heard A.
 
 ## Could the test miss its own signal?
 

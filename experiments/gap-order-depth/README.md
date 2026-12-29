@@ -127,6 +127,15 @@ Expect 1,124 directed slots with both tags regular through 20 seconds, 764 throu
 
 [Removing the B click requirement](../../theories/failed/gap-order-depth.md#what-if-b-has-no-listed-clicks) uses the same run. Expect 87,187 overlapping candidates, 3,399 copy exclusions, 23 pressure losses and 83,765 scored. The nominal and pooled B lines give direction counts, date means, overall mean and four group omissions. The irregular mean exceeds the regular mean in one direction per date and at 21, 23, 18, 22 and 21 starts respectively after averaging directions. All five agree at 2 s only.
 
+The same run separates 1,128 leading blanks and 1,734 trailing blanks across all starts. Interior removes leading blanks. Extended adds trailing blanks to the original sample. For the [64 interior gaps](../../theories/failed/gap-order-depth.md#what-if-b-has-no-listed-clicks) expect 2–12 gaps per direction and both signs in 54 gaps. Within each gap, mean sign times mean departure averages all rotations including the original. Subtract this from the observed signed mean to measure the contribution of matching each sign to its actual window. These overlapping windows cannot give independent trials.
+
+| Weight within direction | Signed mean (m) | Mean over rotations (m) | Difference (m) | Difference after omitting one gap (m) | Directions above regular B | Directions above rotations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Equal rows | +0.01361 | +0.01915 | −0.00554 | −0.01495 to +0.000002 | 9/10 | 5/10 |
+| Equal gaps | +0.04528 | +0.05931 | −0.01403 | −0.01799 to −0.00647 | 7/10 | 4/10 |
+
+All 64 omissions retain all ten directions. With equal rows 8–10 directions stay above regular B. The last two columns count comparisons of signed means, with higher values indicating closer alignment to the forecast sign. The geometric split above counts crossings before and after the boundary separately (12 and 13 nominal, 620 and 589 pooled).
+
 ## Single mark deletions
 
 [Plan](review-plan.md#could-one-extra-mark-change-the-verdict-against-history) · [Results](../../theories/failed/gap-order-depth.md#could-an-extra-mark-change-the-conclusion). Same verified inputs as the primary run.
