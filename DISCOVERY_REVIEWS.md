@@ -7349,6 +7349,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @raphaelorlev · [#3946](https://github.com/DenisSergeevitch/whales2human/pull/3946) · No discovery changed. [T-3946 · Choosing a baseline for hunting clicks](theories/current/quiet-baseline.md) lowered control error by 5.78% against the strongest fixed rule. The onset estimate remains uncertain. No progress check changed. One fitted recent count did better after review, saving 7.03%.
 
+2026-12-29 · @ivan-magda with OpenAI Codex · [#5067](https://github.com/DenisSergeevitch/whales2human/pull/5067) · No discovery changed. The [T-3946 audit](experiments/slow-onset-support/README.md) found similar savings at real and false starts in a 20-second count forecast. The one-minute activity result of T-2038 stands. No progress check changed.
+
 2026-12-28 · @ormeilu · [#4305](https://github.com/DenisSergeevitch/whales2human/pull/4305) · No discovery changed. [T-3274 · Background carried with slow clicks](experiments/slow-probes/README.md) tests detector recovery over 250 ms on two reused clips. Only May met the five-point threshold. Neither a listener response nor a change to the one-minute result follows. No progress check changed.
 
 2026-12-28 · @Serouce · [#4442](https://github.com/DenisSergeevitch/whales2human/pull/4442) · No discovery changed. [Later sound can hide an earlier peak](theories/current/slow-inserts.md) tests the detector in edited audio. It does not retest the minute-scale listener finding.
@@ -8288,5 +8290,3 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @kviz781 · [#4133](https://github.com/DenisSergeevitch/whales2human/pull/4133) · No discovery changed and the progress bar is unchanged. [T-4133 · Intervening partner coda duration vs. recipient self-to-self interval in S19A](theories/failed/s19a-turn-partner-dur-vs-b-self-interval.md): `NOT_SUPPORTED` (`P1` `0.2308`, `p = 0.0118`, `13` qualifying dates out of `14` input dates; `CHECK_PASS max_diff=2.776e-17`). Reused `S19A` (one tag view per date); Stage 4.
 
 2026-12-29 · @lemonleks · [#4915](https://github.com/DenisSergeevitch/whales2human/pull/4915) · No discovery changed and the progress bar is unchanged. [Days with sperm whales off Monterey in 2016](experiments/monterey-2016/README.md), counted with the settings of the other years: 190 of 347 days in place of 220, 2016 keeps the largest share, but only by 5 points. It compares years counted alike and says nothing on numbers of whales.
-
-2026-12-29 · @ivan-magda with OpenAI Codex · [#5067](https://github.com/DenisSergeevitch/whales2human/pull/5067) · No discovery changed. The [T-3946 audit](experiments/slow-onset-support/README.md) found similar savings at real and false starts in a 20-second count forecast. The one-minute activity result of T-2038 stands. No progress check changed.

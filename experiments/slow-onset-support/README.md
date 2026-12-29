@@ -22,7 +22,7 @@ The original calculation allowed negative expectations. [After the score](challe
 
 ## What a false start tests
 
-A noisy count forecast can improve when scaled down even if a call tells us nothing. We took the **last eligible earlier window** as a false start. For both forecasts we then used only reference windows ending before the false start's history. This left the same references for both, fewer than in the table above. We required both histories to have joint support in this smaller set. Only the timing moved. Each forecast uses the hunting direction's own recent counts, with the coefficients learned in another season.
+A noisy count forecast can improve when scaled down even if a call tells us nothing. We took the **last eligible earlier window** as a false start. For both forecasts we then used only reference windows ending before the false start's history. This left the same references for both, fewer than in the table above. We required both histories to have joint support in this smaller set. Each forecast uses the hunting direction’s own recent counts at that time, with the coefficients learned in another season.
 
 We used the first full five-second bin at least 2.7 s after the estimated second slow click, then counted four bins. We floored negative forecasts at zero. The [plan preserved before scoring](https://github.com/ivan-magda/whales2human/blob/b794ea3fd59831b2f946a8a9b0666a20f1a05676/experiments/slow-onset-support/plan.md) required clear gains over both the original forecast and the same reduction at the false time.
 
