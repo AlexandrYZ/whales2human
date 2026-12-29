@@ -8,9 +8,13 @@ Sperm whales that hunt at the same time [tend to swim the same way](shared-cours
 
 **How large it is hangs on what counts as a track.** @GusevV1987 [measured the whales again from the sound](#measured-again-from-the-sound) with their own program. The common course is there, but at +0.20 (0.07 to 0.37) by rules they had fixed beforehand. With our rules, adapted to their clicks afterwards, they get +0.41.
 
-**About half of it belongs to the day and not to the recording.** If one whale of a pair is replaced by a whale of the same day from another recording, +0.21 is left on average, and the +0.37 of whales heard together is seldom reached (p .02). @siriusfreak [found this](https://github.com/DenisSergeevitch/whales2human/pull/2233#pullrequestreview-6483641163) in review. So either a situation lasts for hours, or the same whales are heard again. This test cannot tell the two apart.
+**About half of it belongs to the day and not to the recording.** If one whale of a pair is replaced by a whale of the same day from another recording, +0.21 is left on average, and the +0.37 of whales heard together is seldom reached (p .02). @siriusfreak [found this](https://github.com/DenisSergeevitch/whales2human/pull/2233#pullrequestreview-6483641163) in review. So either a situation lasts for hours, or the same whales are heard again. This test cannot tell the two apart. Asked again with whales told apart by their pulses, it [stayed open inside the Gulf](own-course.md): a surely different whale gives +0.27, but the widened interval reaches 0.
 
 **A tide that keeps its phase, as in the models, does not explain it.** At the entrance of the Gulf, where the tide is strong, our measure does see it: whales heard days apart swim alike when the tide is in the same phase and opposite ways half a period later. Inside the Gulf we see nothing of the kind. A swing as small as that at the entrance would escape us there.
+
+> **Tracked again on 2026-12-26, stands.** For some recorders our program had fitted a bent frame of hydrophones. With [the makers' frame](gulf-water.md#with-distances-measured-inside) all 472 pairs inside the Gulf have +0.35 (0.16 to 0.52), before +0.29 (0.14 to 0.42) ([output](../experiments/gulf-water/built-score.txt)). The numbers below are as first scored.
+
+> **A leaning recorder does not explain it, checked on 2026-12-28.** The vertical is found from the horizon only and can be 20 degrees wrong. Bent by so much in six ways, the first test gives [+0.32 to +0.44](../experiments/aeon/inner-bent.txt), and all six intervals stay above 0.
 
 This is a shared situation. **It is no evidence that one whale listens to another.**
 
@@ -107,11 +111,11 @@ At the entrance the likeness of two whales of one recording is small, +0.09 (0.0
 
 ## Weak points
 
-- **Other currents are not excluded.** Wind, eddies and internal waves can move water for hours without keeping step with the tide. That whales of one day are alike in different recordings would fit them. No current was measured inside the Gulf. We have no station of the first model there, and only 20 summer days of the second.
+- **Other currents fell short in a model, but are not excluded.** Wind, eddies and internal waves can move water for hours without keeping step with the tide. By a [later planned test](gulf-water.md) the water of a model of the Gulf is too little for this common course if whales swim 1 m/s. With speeds measured at other places the margin is gone, so water is not ruled out. That whales of one day are alike in different recordings would fit them. No current was measured inside the Gulf. We have no station of the first model there, and only 20 summer days of the second.
 - **A recorder that rocks** in a current could turn all bearings a little in the pattern of a common course. We did not test this. For a whale 1 km away, even one at the surface, the recorder would have to lean by about 0.9 degrees more every minute to give the middle drift of 0.2 degrees a minute, and more for whales farther off.
 - One planned test held, the other could not decide. All of it comes from 43 days.
 - Later whales that may be the same whale cannot tell us how long the common course lasts.
-- North of the recorders is unknown. So the swing with the tide does not show whether whales go with the current or against it.
+- North of the recorders was unknown here. So the swing with the tide did not show whether whales go with the current or against it. Ships have since told: [rather with it](gulf-water.md#1-at-the-entrance). Our table of the first model has the axes of its grid, [32 degrees off true east and north](gulf-water.md#what-we-had-got-wrong). Nothing on this page depends on that. With north from ships the tide seems to show [in Jordan Basin too](gulf-water.md#the-tide-as-a-yardstick), where the free fit of the next section could not see it.
 - The currents come from models of 2025, 5 km from the recorder in the first. The tide keeps its phase over years, but its form near the sea floor depends on the model.
 
 **Next.** A place inside the Gulf with a measured current, or recorders that also give the distance.
