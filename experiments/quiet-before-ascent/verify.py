@@ -1,0 +1,193 @@
+"""Verify the counts-only certificate offline. Python 3.11+, no third-party packages.
+These checks start from published aggregate costs, not from raw recordings.
+"""
+
+from fractions import Fraction
+import csv
+import json
+from pathlib import Path
+from itertools import pairwise
+from math import isclose
+
+ROOT = Path(__file__).resolve().parent
+E = ROOT / "evidence"
+
+
+def load(name):
+    return json.loads((E / (name + ".json")).read_text())
+
+
+def records(name):
+    with (E / (name + ".csv")).open() as f:
+        return list(csv.reader(f))[1:]
+
+
+def prices(table):
+    """Price[k] for at least k covered windows, starting at the right end."""
+    options = [[0]]
+    for i in range(len(table) - 1, -1, -1):
+        assert len(table[i]) == i + 1
+        v = options[0].copy()
+        for j in range(i, len(table)):
+            fee = table[j][i]
+            if fee is None:
+                continue
+            assert type(fee) is int and fee >= 0
+            for n, c in enumerate(options[j - i]):
+                k = j - i + 1 + n
+                while len(v) <= k:
+                    v.append(10**30)
+                v[k] = min(v[k], fee + c)
+        for k in range(len(v) - 1, 0, -1):
+            v[k - 1] = min(v[k - 1], v[k])
+        options.insert(0, v)
+    return options[0]
+
+
+def total(parts):
+    cur = [0]
+    for q in parts:
+        cur = [
+            min(cur[k - i] + q[i] for i in range(max(0, k - len(cur) + 1), min(len(q), k + 1)))
+            for k in range(len(cur) + len(q) - 1)
+        ]
+    assert cur[0] == 0 and all(a <= b for a, b in pairwise(cur))
+    return cur
+
+
+def interval_costs(c):
+    raw = (E / "intervals.jsonl").read_text().splitlines()
+    records_by_stream = [json.loads(line) for line in raw]
+    assert len(records_by_stream) == 28
+    with (E / "budgets.csv").open() as f:
+        schedule = list(csv.DictReader(f))
+    assert [int(x["k"]) for x in schedule] == list(range(230))
+    for name, n, cost, check, budget in [
+        ("terminal", 55, 296, 168, 210),
+        ("local", 229, 1204, 652, 742),
+    ]:
+        k = (n + 1) // 2
+        groups = [t for t in records_by_stream if t["panel"] == name]
+        assert (
+            len(groups) == len({t["tag"] for t in groups}) == 14
+            and sum(t["n"] for t in groups) == n
+        )
+        solutions = {}
+        for label, col in [
+            ("erase", "erase"),
+            ("trust", "trust"),
+            ("margin", "trust_1s"),
+            ("challenge", None),
+        ]:
+            assert all(len(t[label]) == t["n"] for t in groups)
+            v = total(prices(t[label]) for t in groups)
+            solutions[label] = v
+            if col:
+                for i, row in enumerate(schedule):
+                    assert row[name + "_" + col] == (str(v[i]) if i < len(v) else "")
+        erase = solutions["erase"]
+        assert len(erase) == n + 1
+        m = c["panels"]["terminal10" if n == 55 else "local"]["free"]
+        assert erase.count(0) - 1 == m["upper"] == m["fit"]
+        assert erase[k - 1] < cost and erase[k] == cost == m["price_half"]
+        assert solutions["trust"][k] == m["protect"][0]
+        assert solutions["margin"][k] == m["protect"][1] == check
+        r = 35 if n == 55 else 130
+        trials = solutions["challenge"]
+        saved = c[name + "_audit"]["cautious"][str(r)]
+        assert saved["verify"] == solutions["margin"][r] == budget
+        assert len(trials) == n + 1 and trials.count(0) - 1 == n - r
+        assert trials[k] == 8 and saved["can_fail"] == 7
+        upper = max(i for i, cost0 in enumerate(trials) if cost0 <= 7)
+        assert upper == (27 if n == 55 else 113)
+        single = sorted(row[-1] for b in groups for row in b["erase"])
+        if n == 55:
+            shape = c["chain"]
+            listing = (
+                (ROOT / "Terminal.lean")
+                .read_text()
+                .split("def fees : List Nat := ", 1)[1]
+                .split("def debt", 1)[0]
+            )
+            assert single == json.loads(listing)
+            assert shape["minimum_same_tag_start_separation_s"] > 180
+            assert (
+                sum(single[:28]) == 296
+                and sum(max(0, 31 - v) for v in single) == shape["discount"] == 572
+            )
+            assert shape["covered"] == 35 and shape["probes_per_target"] == 6
+            assert shape["confirmed_if_accepted"] == 210
+        else:
+            assert single[114] == 32 and sum(single[:115]) == 1469
+        print(
+            name,
+            "possible",
+            m["fit"],
+            "/",
+            n,
+            "min removals",
+            cost,
+            "selected",
+            budget,
+            "after 7 failures <=",
+            upper,
+        )
+
+
+def alerts(c):
+    bands = [list(map(int, row)) for row in records("bands")]
+    assert len(bands) == 12 and bands[0][0] == 3 and bands[-1][1] == 480
+    assert all(x[1] == y[0] for x, y in pairwise(bands))
+    lean = (ROOT / "RiseWarning.lean").read_text()
+    for i, (lo, hi, f, m, k, miss, slack) in enumerate(bands):
+        assert lo < hi and 0 <= k <= min(f, m) and 0 < f and miss == f - k
+        assert 5 * f - 6 * m - 5 * k == slack >= 0
+        assert f"(c{i} : {lo} ≤ u → u ≤ {hi} → Counts n h {f} {m} {k})" in lean
+    witness = records("attained")
+    assert len(witness) == len({day for day, *_ in witness}) == 7
+    assert all(abs(int(t)) == 5 and 0 <= int(h) <= int(n) for d, t, n, h, b in witness)
+    assert tuple(sum(int(r[i]) for r in witness) for i in (2, 3, 4)) == (11, 5, 229)
+    a = c["warnings"]["totals"]
+    assert (a["wait30_hits_0"], a["wait30_alerts"]) == (4, 14)
+    assert (a["issue_guard_hits_0"], a["issue_guard_alerts"]) == (1, 1)
+    assert a["wait30_hits_0"] == c["endpoint_counts"]["warnings_to_local"]
+    print("Compulsory warning precision: 4/14 at 30 s, ceiling 5/11 over 3..480 s")
+
+
+def audit():
+    c = load("counts")
+    interval_costs(c)
+    alerts(c)
+    g = c["grid"]["base"]
+    assert (g["all"], g["n"], g["missing"], g["unique_times"]) == (6494, 6455, 39, 6139)
+    row = next(t for t in g["thresholds"] if t["wait"] == 30)
+    assert tuple(row[k] for k in ("n", "hits", "hit_starts", "lost")) == (371, 116, 19, 13)
+    for name in ("own", "context", "plus", "earlier"):
+        value = float(Fraction(g["exact"][name]))
+        assert isclose(value, g["loss"][name], abs_tol=1e-11)
+        assert abs(value - g["unrounded"][name]) < 1e-8
+    assert all(b["omit_gain"]["context"] < 0 for b in g["groups"])
+    assert g["loss"]["context_gain"] < 0
+    assert row["inc"] < 0.005 < row["inc_missing"]
+    assert 0 < Fraction(c["increment_bound"]["all"]["max_gain"]) < Fraction(4071, 10**6)
+    for panel, n, v in [
+        ("all10", 83, 41),
+        ("all20", 83, 41),
+        ("terminal10", 55, 17),
+        ("local", 229, 61),
+    ]:
+        q = c["panels"][panel]["free"]
+        assert sum(k["n"] for k in q["by_day"].values()) == q["n"] == n
+        assert sum(k["fit"] + k["unknown"] for k in q["by_day"].values()) == v == q["upper"]
+        assert all(
+            [v - k["fit"] - k["unknown"], n - k["n"]] == q["omit"][day]
+            for day, k in q["by_day"].items()
+        )
+    assert c["panels"]["all10"]["stress"]["upper"] == 42
+    print("PASS. Conditional on published counts. Use replay.py to verify the measurements.")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("enable assertions")
+    audit()

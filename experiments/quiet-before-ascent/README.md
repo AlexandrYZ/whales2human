@@ -1,0 +1,46 @@
+# T-5012 · Which ascents could a pause have warned of?
+
+[Article](../../theories/failed/quiet-before-ascent.md) · [Public plan](plan.md) · [Earlier decisions](protocol.md) · [Mathematics](method.md) · [Proposed review](review.md)
+
+**The shortest check needs no field files.** In the 55 eligible final climbs, 17 have room for a recorded pause. To get 28 takes at least 296 exclusions in the right places. To keep 28 out of reach despite all other marks being wrong, one can instead verify 203 out of 210 specific clicks. This last check is a proposal, conditional on source and timing. No clips or judgements are provided.
+
+## From counts
+
+Run from the repository root with Python 3.11 or newer.
+
+```sh
+python3 -ISB experiments/quiet-before-ascent/verify.py
+```
+
+This rebuilds the costs from [block prices](evidence/intervals.jsonl) and checks the [cost curves](evidence/budgets.csv), [12 bands](evidence/bands.csv), [attaining assignment](evidence/attained.csv) and [counts](evidence/counts.json). Expect 17/55, 296, 210 and 27 after seven failures. For local starts expect 61/229, 1,204, 742 and 113. The common-wait precision ceiling is 5/11. This calculation trusts the supplied measurements.
+
+Each JSON line covers one A stream and one panel. In each triangle row j, column i is the cost for the consecutive targets i through j. `erase` buys a single connected span of exclusions. `trust` buys a connected cover at exact times. `margin` does so allowing one second of timing error. `challenge` prices removals from the proposed verified subset with that margin. Null means infeasible. In the CSV k is the number to make possible for removal costs or to rule out for verification costs. Blank cells are infeasible. Row zero represents zero demand.
+
+## Inputs
+
+We checked the same three repository tables at [the original local baseline](https://github.com/DenisSergeevitch/whales2human/tree/f5fe308f875b8d762185b6b80a42a785431ef1a3) and [this plan's parent](https://github.com/DenisSergeevitch/whales2human/tree/efc1afd3cc82abc693bccf573b363886f70b6d42). They were byte-identical. [tags.py](tags.py) pins their LF-normalized hashes. The project [recording guidance](../README.md#which-recordings-count) applies. Other labels, hydrophones and re-annotations of these dates do not create new encounters.
+
+1. [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Tiago A. Marques, [cue-rate analysis supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd), f35af43, 2024. Credit the field and annotation teams, including the Dominica Sperm Whale Project. Save the original Related Files `clall.txt` in an external data directory. 417,146,705 bytes, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Use fields 2 and 3. Separate redistribution terms unclear. Local analysis only.
+2. [S06 v2](../../SOURCES.md#s06-depth-and-posture). Ellen Jacobs, Shane Gero, Chloe Malinka, Pernille Tønnesen, Kristian Beedholm, Stacy DeRuiter and Peter Teglberg Madsen, [The active space of sperm whale codas](https://doi.org/10.1242/jeb.246442), [Mendeley Data v2](https://data.mendeley.com/datasets/msvscjgtfp/2), 2024, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Use the 17 `S06/<tag>prh10.mat` files listed in [the clock table](method.md#pressure-starts-and-clocks), 784,982,272 bytes in total. The [file pins](../behaviour-labels/inputs.sha256) check the exact bytes. Use `p` at 10 Hz for pressure medians, motion histories and onset labels.
+3. [S1821W](../../SOURCES.md#s1821w-wear-estimates), @yesetsissenov, [#1632](https://github.com/DenisSergeevitch/whales2human/pull/1632), 2026. Use [estimated on-animal intervals](../behaviour-labels/deployments.csv), linked only, with a 30 s inward margin. Apply the [pressure fault list](../pressure-faults/faults.csv) from [#1927](../pressure-faults/README.md) by @sergey-nechaev with extra padding. Exclude unreliable sensor intervals as specified in the [method](method.md). Physical attachment and drift remain uncertain.
+
+## Replay from source
+
+Use a local Python environment with NumPy and SciPy. The [existing S06 helper](../gaps-before-climb/fetch_pressure.py) can fetch the 17 pressure files separately. The replay is offline. Set `DATA` to the external directory above, and `D` to a **new** private path outside the repository and the data folder.
+
+```sh
+python -IB -m unittest discover -s experiments/quiet-before-ascent -p 'test_*.py' -v
+python -IB experiments/quiet-before-ascent/replay.py "$DATA" "$D"
+```
+
+Expect 18 tests. The full replay verifies 17 files, 430,644 listed marks before the wear cut, 411,212 retained and 462,279 valid pressure seconds. It rebuilds the grid, events and clocks, finds the least correction prices and generates two temporary audits with simulated answers. It checks the results with a second parser and algorithms before comparing all five aggregate files. Costs count distinct marks.
+
+Keep `D` private. It holds exact detection times, keys for the reviewer design, temporary data products and candidate corrections. No real waveform review runs automatically. The only manual steps are obtaining inputs and, separately, the proposed [blinded validation](review.md).
+
+## Verification scope
+
+* [Second source pass](audit_raw.py) parses rational seconds and recomputes pressure medians by order statistics. It checks every primary prediction using augmented least squares, all forecast keys, all 14 lists of possible anchors and pressure starts. [Alternate event labels](audit_departure.py) count successive gains. [Interval checks](audit_ends.py) re-evaluate the censoring and timing stresses.
+* [A separate dynamic program](audit_windows.py) checks the cost of removal. [Reverse coverage](audit_protect.py) checks the trust prices, the constructed subsets and all failure budgets. [bands.py](bands.py) gives an upper certificate without needing an optimizer over every warning policy.
+* [Tests](test_decisions.py) include exact cutoffs, shared hits, mask failures and noninterference with the checkout. Two sets of 1,000 tiny random cases verify prices against enumeration of all subsets, with additional boundary cases. The first local count of zero-price targets included the zero-demand entry. A consistency check stopped that run. [The regression test](test_windows.py) excludes that state.
+* Integer counts and tick values stay exact. Floating summaries are compared at eleven decimal places. [upper.py](upper.py) uses integer gains and rational weights. It reports a rigorous upper relaxation for growing increments, not a fitted model's score.
+* Optional Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. Set `LEAN_BIN` to the real SDK bin directory, with `lean` and `leanchecker`. Run `python3 -ISB experiments/quiet-before-ascent/check_lean.py "$LEAN_BIN"`. The script checks the three file hashes, declarations and 16 axiom reports, replays all three modules and requires type errors for the stronger 5/12 and incorrect price 295. It uses only Std. [Proof scope](method.md#limits-of-the-proofs).

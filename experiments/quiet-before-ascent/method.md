@@ -1,0 +1,79 @@
+# Which warnings are possible?
+
+[Result](../../theories/failed/quiet-before-ascent.md) · [Replay](README.md) · [Record of earlier choices](protocol.md)
+
+## Pressure starts and clocks
+
+Add the following seconds to each local timestamp to obtain nominal common time. Use both directions. For event coverage and cost use only the first two tags on the seven included dates. A tag then supplies the marks for exactly one B stream. The wider forecast uses all directions, including six on 19 March.
+
+| Date | Tag suffixes after sw | Seconds added in order | Block | Event panel |
+|---|---|---|---:|---|
+| 2014-04-16 | 14_106a,b | 0, 12898 | 1 | yes |
+| 2014-04-24 | 14_114a,b | 0, 4286 | 2 | yes |
+| 2014-04-29 | 14_119a,b | 0, 1870.17 | 3 | yes |
+| 2015-03-02 | 15_061b,c | 0, 3833.84 | 4 | yes |
+| 2015-03-19 | 15_078a,b,c | 0, 1224.22, 2466.84 | 5 | a,b |
+| 2015-03-31 | 15_090a,b | 0, 1449.72 | 6 | yes |
+| 2015-04-01 | 15_091a,b | 0, 2011.47 | 6 | no |
+| 2015-04-10 | 15_100a,b | 0, 2751 | 7 | yes |
+
+Use [T-3357's clock and wear conventions](../gaps-before-climb/plan.md) with the explicit endpoint choices in the [first plan](protocol.md#first-score). Sort unique S429C times rounded to microseconds, ties to even. Ignore reported click depth. Use 10 Hz S06 pressure only. z(t) is the median of all ten samples in [t−1,t) at integer second t. Require a complete bin. Trim [wear](../behaviour-labels/deployments.csv) inward by 30 s, exclude the [faults](../pressure-faults/faults.csv) with 1 s extra either side, advance 091a pressure from zero-based sample 64320 by 11.23 s and stop 078c at 16346. Discard both 091 tags and 078c for the seven-pair test. These choices bound some known timing problems. Neither accurate drift nor the acoustic travel time is measured.
+
+For each tag at a proposed anchor, require the last 300 pressure seconds at least 100 m deep, ending at depth ≥200 m. B fails the motion screen if it gained >5 m in the last 60 or 120 s or gained ≥3 m in both of the last two disjoint ten-second spans. Pressure comparisons use each clock's last complete second. The retrospective scoring mask requires A wear from at least 60 s before through 480 s after the anchor, with the upper wear end excluded, and valid B pressure through 680 s later.
+
+A local start y requires z(i) − z(i+10) ≥ 5 m for i=y,…,y+50 and failure of the test at y−1. For a terminal start take the longest qualifying suffix through the first depth <100 m after a continuous spell ≥100 m. Require at least 60 s and observed shallower boundaries on both sides. [The earlier two-case audit](../between-climbs/README.md) motivates this endpoint. For the alternate definition use a 20 s difference of ≥10 m, stepping by one second.
+
+Retain a start if **some whole B second** 23 through 610 s earlier passes the paired anchor checks. Transfer that second to A before flooring. No mark on A is required. The endpoints come from 3 + 10 + 10 and 480 + 10 + 120. Fix the resulting lists before asking if any gap could fit. This conditions the result on enough history and follow-up. We also count all complete terminal starts and credit incomplete A coverage to the hypothesis.
+
+## One warning per qualifying pause
+
+The last eight A marks must have consecutive intervals in [0.30,2.00] s. At the last mark, apply the paired screens. In the aligned preceding closed minute, use all pairwise time differences within ±3 s. Reject the candidate if a closed 4 ms band holds at least four differences and at least one fifth of the smaller mark count. This tests for possible duplicated trains. It does not assign sources.
+
+Set a common wait u in [3,480] s. Call the next inter-mark gap d. Fire only if d > u, at the last mark plus u + 10 s. Count every alert, correct or false. Each alert can match at most one B start 10–120 s later and each start can match once. The fixed rule uses u = 30 s and nominal clocks. Shifts of the issued alarms by ±120 s leave the risk set frozen. The earlier shift is deliberately noncausal. Neither is a permutation test.
+
+The precision challenge adds a constant in [−5,5] s to the second tag per date, with opposite signs in the two directions. Recompute eligibility. In the [twelve closed bands](evidence/bands.csv), F alerts must survive the whole band at every shift. M alerts have any possible hit in the band. K of those possible hits belong to F. We deliberately overcount possibilities, even admitting all measured starts to this numerator. For an anchor x on the B clock and onset y, a signed shift s and wait must satisfy
+
+    y − x − 130 ≤ s + u ≤ y − x − 20,     u < d.
+
+[bands.py](bands.py) projects these inequalities onto each eligible B second, including its far boundary for a conservative bound. For compulsory alerts require eligibility at every such second and survival at the largest wait. Any real copy veto would also appear in an enlarged screen. Use B marks from −65 to +5 seconds, a count lower bound from −55 to −5 seconds, and differences within ±8 s. The spread of a cluster of differences is invariant under a clock translation. Thus failing to find a possible copy there suffices for inclusion in F.
+
+If n alerts give h hits, h ≤ M and F + h ≤ n + K. Each hit outside F costs another alert. Every band satisfies 6M + 5K ≤ 5F, so 11h ≤ 5n. The [attaining assignment](evidence/attained.csv) uses 200 s and adds +5 s to the second clock except −5 s on 29 April 2014. The check applies the actual copy screen and one-to-one matching. This assignment was found with hindsight. Requiring B to pass again at issue changes which alarms count. A 203.669358 s wait with that additional guard at nominal clocks gives 1/1. The original precision limit does not cover that choice.
+
+## Giving every target the best possible timing
+
+Let o be the nominal offset of A minus B. Write t for the end of a candidate pause on A time. With delay d in [0,30] s and relative clock error e in [−5,5] s the required lead is
+
+    10 ≤ y − (t + o + e + d) ≤ 120.
+
+The union of feasible t is exactly [y−o−155, y−o−5]. Grant each target its own timing and unlimited warnings. Remove the regular train, copy, pressure-at-warning and 480 s conditions. Keep the fixed target list and the requirement that (t−30,t] contain no A mark. This includes the original rule as a special case. A detector may go quiet even if the animal continues clicking. Thus this is an upper bound on an opportunity in the table. It does not identify actual silence.
+
+## Counting an error once
+
+Sort a stream's allowed cutoff windows [aᵢ,bᵢ] with both endpoints nondecreasing. For a selected t one must remove every mark in (t−L,t] to allow a gap of length L. Ignore all other limits. Choose cutoffs to reach at least k targets while paying for each distinct removed mark once.
+
+* For a block i through j, what would one connected deletion cost? If aⱼ > bᵢ, every such span contains (bᵢ−L,aⱼ], which suffices. Otherwise choose the cheapest single cutoff in the common intersection [aⱼ,bᵢ]. Its minimum occurs at aⱼ or at x+L for a mark x. Those are the points where the cost can first fall.
+* For each prefix ending at j either skip j or buy a connected block i..j and solve the remaining demand on the first i−1 slots. Demand zero costs zero. The minimum sum is exact. A set of purchased blocks achieves at least its promised coverage at no greater cost. Conversely, the connected components of any optimal deletion union can be assigned consecutive runs of targets. Both ends of the windows are ordered. If a component serves the extremes it serves everything between them. Different components have disjoint costs. Minimize over splits of demand between streams.
+* [A second program](audit_windows.py) keeps the last selected cutoff s. Candidate times are aᵢ or x+L. Rounding left to the most recent candidate retains every covered window and cannot add a required mark. If B(t) counts marks through t, the next cutoff adds B(t)−max(B(s), B(t−L)) removals. The new targets have s < aᵢ ≤ t ≤ bᵢ. Keep the minimum previous price and minimum price minus B(s) for each previous rank and covered count. This avoids double charging.
+* Among the 55 terminal targets, the minimum distance on the same timeline is 2,950 s. Each target can draw on only 180 s. At test price 31 the sum of max(0,31−price) across all 55 is 572. Therefore h possible warnings require at least 31h−572 removals. For h=28 this gives 296, and the first 28 prices attain it. Among the 229 local starts, several opportunities overlap. The sum of individual minima overstates the necessary number of removals.
+
+## Six clicks
+
+To rule out a gap throughout [a,b], we need to cover this whole range with marks. A click at x rules out cutoffs in [x,x+L). With timing uncertainty ±e its guaranteed interval is [x+e,x+L−e). For a connected block start at its leftmost cutoff. Choose the mark extending furthest to the right among those covering the first uncovered point. Repeat until the final right endpoint is covered. No single mark can cover two successive such probes. Hence the greedy price is exact. The same block recurrence applies because a connected covered demand must fit in one connected component of the union. A [reverse sweep](audit_protect.py) checks this price independently.
+
+At L=30, test a,a+30,…,a+150. These six probes need six different marks. With e=1, six ordered times suffice if x₁+1 ≤ a, successive gaps are ≤28 s, and a+150 < x₆+29. [chain.py](chain.py) checks these inequalities on all 35 chosen groups. In the other direction, retaining only the proposed verified list and applying the removal algorithm to x+e and length L−2e gives the least number of failed validations that could spoil the guarantee. Unconfirmed marks are allowed to be wrong. No outcomes from that [review](review.md) have been collected.
+
+This uses standard interval optimization. For comparison, Chlamtáč et al. [Theorem 1.4](https://arxiv.org/pdf/1605.04284) gives polynomial algorithms for minimum union on interval hypergraphs. Here each target chooses among cutoffs, a shared mark is charged once, and the reverse check must cover the entire cutoff range. The new result concerns the measured opportunity and audit budgets on these recordings. No priority claim for a general mathematical algorithm.
+
+## Shared-motion forecast
+
+The original forecast differs from the one-alert test. On B's integer ten-second grid use A through floor(t+offsetB−offsetA−10) and B through t. Apply the deep-history and B motion screens at those respective cutoffs. Pressure for 180 s after t is needed to grade the outcome. Predict any new local start in [t+10,t+120]. Long pauses can trigger repeated forecasts. The [plan](protocol.md#first-score) specifies every feature, weighting, threshold and guard. In particular, the tentative increase of 0.10 uses the most recent eight regular marks within both tags' wear, passing the copy test. Age is between 30 and 480 s inclusive. Include opportunities with no signal. Keep the current B tag active or quiet.
+
+Fit the probability using the other six blocks, with standardized training features and a 0.1 ridge penalty excluding the intercept. Clip to [0,1] and round predictions to the nearest millionth before the probability change. Each block weighs the same. Split each B time's weight among the eligible A tags. As sensitivity checks group recurring wearers across blocks 2 and 7 and across 3, 5 and 6, and separately shift non-reference tags in each group together by ±5 s. All of this conditions on retrospective wear and timing estimates.
+
+For binary y, increasing p by v saves 2(y−p)v−v² in Brier loss. Zero outcomes cannot help. For positives the best possible saving is (1−p)². Sum over eligible signal rows with their weights. The 39 ungraded outcomes include 13 signal rows. When allowing any missing label, give every such row a positive outcome and recompute the weights on the enlarged grid with the predictions fixed. This deliberately favorable check can reach 0.005284, so the complete-label bound alone does not rule out the goal.
+
+A separate check allows a different nonnegative, nondecreasing pre-clipping increase for **each directed pause**. [upper.py](upper.py) splits [0,1] into closed cells 0.0001 wide. Allow every positive to take its cell's top and every negative its bottom. Optimize over nondecreasing cell indices by prefix maxima with integer gains. This enlarges the feasible set and gives an upper bound of 0.004070001 rounded to nine decimals. The bound does not apply to forecasts that also decrease risk or change the baseline.
+
+## Limits of the proofs
+
+[Terminal.lean](Terminal.lean) proves the conditional deficit and six-click arguments. [RiseWarning.lean](RiseWarning.lean) proves the weighted inequality and the precision limit conditional on the band premises. [CheckRise.lean](CheckRise.lean) pins the conclusions, and the counts-only check compares the Lean constants to the evidence. Pressure extraction, composition of the pools, the general interval algorithms and physical attribution remain separate checks.
