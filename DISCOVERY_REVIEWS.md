@@ -5557,6 +5557,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @yes-i-like-pina-coladas · [#3324](https://github.com/DenisSergeevitch/whales2human/pull/3324) · No discovery changed. [T02 · A coda in progress](theories/current/coda-in-progress.md). The large waiting difference failed. The May contrast is unstable and the close-start response remains unresolved. The progress bar is unchanged.
 
+2026-12-29 · @vivogf · [#4940](https://github.com/DenisSergeevitch/whales2human/pull/4940) · No discovery changed. [T02 · Early slots](experiments/early-slot/README.md). Two selected slots fall below 42 marked short thirds in relative level on 20 May. No qualifying controls on 23 May, so the two-date test is inconclusive. Neither silence nor a response follows. No progress check changes.
+
 2026-12-27 · @eugeneasib · [#3894](https://github.com/DenisSergeevitch/whales2human/pull/3894) · No discovery changed. T-3894 · [Window cuts and short runs](theories/current/window-edges.md) · The cuts overlap within 24 selected clips. At the lower pulse power over 94% of middle trials were unusable. ENS training labels were unavailable. No progress check changed. Review update. At 80P, rerunning the detector on cuts matched simple deletion on all six dates. The 4.44-point increase in short runs reflects the six-hit threshold. At 12P the two procedures differed.
 
 2026-12-27 · @ormeilu · [#3686](https://github.com/DenisSergeevitch/whales2human/pull/3686) · No discovery changed. [The next complete gap](theories/failed/late-flanks.md) was harder to predict with half the other voice’s delay. The screened gain reversed on group deletion. Reused timing labels leave the listener check open.
