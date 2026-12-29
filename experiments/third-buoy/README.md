@@ -194,8 +194,8 @@ both panels with the original Blake code. A replay in empty results
 directories with verified converted files reproduced all six output
 tables per panel after normalizing line endings. The [supplementary
 A/B/C lock](https://github.com/Serouce/whales2human/commit/9dd18a3343c5f769793be23c0702449a3c23b924)
-precedes D. The same reduced flanks file as above for these 12 gaps
-has SHA-256
+precedes D. The reduced file for these 12 gaps uses the seven columns
+listed above. Its SHA-256 is
 `47a59aef5af6b4e2424b0dcb80cfe50d09882d6446dbed0643d133cc4bb3818d`.
 Again the reduced and full inputs gave identical D output tables.
 
@@ -220,9 +220,10 @@ python -I experiments/third-buoy/case.py EXTRA
 
 The first command reads rows only. The second can start in an empty
 directory outside the checkout. It downloads only the Jan 4 C audio,
-the catalogue and the supplement track ranges. It rechecks the C
-waveform and separations. Verifying the three other buoys' original
-detections still needs the full replay.
+the catalogue and the supplement track ranges. A fresh run fetched
+249,185,093 compressed audio bytes in 32 ranges. Its converted file and
+all eight track arrays matched our earlier local copies byte for byte.
+Verifying the other buoys' original detections needs the full replay.
 
 The [case](case.py) was chosen after scoring. Use the ordinary detector's
 four-channel power on the original grid, before alignment. Compare the
@@ -240,7 +241,9 @@ Run `python -I experiments/third-buoy/joint.py EXTRA` after the case
 command, or with an empty external directory to fetch only the
 catalogue and track ranges. Without EXTRA it uses the main tracks
 only. P, A, M, B, N are sequential marks with M the gap. The A and B
-labels here denote temporal anchors. Use both witnesses' recorded
+labels here denote temporal anchors. For earlier four-buoy ranging on
+S09 see @rskvazh's [#2110](../s09-wideband-rows/README.md). This check
+uses no assigned tracks of animals. Use both witnesses' recorded
 times, the retained target peak and the ordinary D mark. Do not use
 the projected timestamps as arrivals.
 
