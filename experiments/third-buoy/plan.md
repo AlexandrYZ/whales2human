@@ -270,3 +270,31 @@ allowance on all available flanks **before consulting middles**. This
 is a flag on fixed links. Resolving collisions anew or changing which
 witness wins would be a different experiment. No new success threshold.
 Keep all counts even if no more such cases occur.
+
+## 29 December 2026 · after both panels, check joint consistency
+
+The supplementary replay gave 9 vs 7 hits in 12 gaps. Its one D mark
+agreed with the Jan 4 C peak. At that peak all six pairwise delays
+passed the spacing check. This prompted a stricter question. Could
+one point give all four times together? This check was chosen after
+the scores and the Jan 4 power inspection. It changes no decisions.
+
+Use both panels. Take every retained gap hit with a single D mark and
+a second witness for the same target bracket, even if that witness
+misses. Two qualify, Dec 18 and Jan 4. For the middle take the actual
+times on both witnesses and D, and the selected peak on the target.
+Also check each of the four flanks separately. Keep the same 1 Hz
+tracks, interpolation and nominal 1468 m/s. No new time corrections.
+
+At each time test for any common point in 3D under this exact model.
+Relative to A let b be the displacement of each other buoy and d its
+arrival delay times speed. If R is distance to A and x the point
+relative to A, solve the three linear equations
+`b·x + d R = (b·b − d²)/2` together with `x·x = R²`.
+Use the solution line of the linear system and both roots of the
+resulting quadratic. Check nonnegative distances and all original
+range differences to 0.00001 m, a numerical check only. Record whether
+a solution also exists at negative z. No search across other possible
+peaks or speeds. Report no positions. Exact incompatibility can come
+from measurement error. Existence says nothing about bottom depth,
+source identity or reflections.
