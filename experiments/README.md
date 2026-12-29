@@ -68133,6 +68133,18 @@ python3 -IB check.py "$DATA"
 Expect six tests, 777 original pairs, 340 measured windows and 37
 rises with the click run still continuing. Keep `$D` private.
 
+### T-4192 · Within-date click count vs. mean click interval across Mediterranean BAL and HEL (S782M) (NOT_SUPPORTED)
+
+[Result](../theories/failed/s782m-nclicks-vs-mean-ici.md) · [plan](s782m-nclicks-vs-mean-ici/plan.md) · [scorer](s782m-nclicks-vs-mean-ici/score.py) · [stdlib verifier](s782m-nclicks-vs-mean-ici/check.py). Reuses pinned `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`, `clean`, 33 `T-3340` duplicates excluded) outside the repository.
+
+```bash
+python3 -I experiments/s782m-nclicks-vs-mean-ici/score.py --self-test
+python3 -I experiments/s782m-nclicks-vs-mean-ici/score.py --data-dir "$D" --json-out "$D/t4192.json"
+python3 -I experiments/s782m-nclicks-vs-mean-ici/check.py --data-dir "$D" --score-json "$D/t4192.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0411`, `p = 0.4815`), and `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4189 · Opening pair ratio ln(ICI2 / ICI1) in Mediterranean 4-click codas across BAL and HEL (S782M) (NOT_SUPPORTED)
 
 [Result](../theories/failed/s782m-4click-gap2-vs-gap1-symmetry.md) · [plan](s782m-4click-gap2-vs-gap1-symmetry/plan.md) · [scorer](s782m-4click-gap2-vs-gap1-symmetry/score.py) · [stdlib verifier](s782m-4click-gap2-vs-gap1-symmetry/check.py). Reuses pinned `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`, `clean`, 33 `T-3340` duplicates excluded) outside the repository.
