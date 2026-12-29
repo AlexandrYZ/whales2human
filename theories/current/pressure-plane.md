@@ -1,5 +1,7 @@
 # When can a single emitter sound exactly like a pair?
 
+**T-4983** · @wargoblin · [#4983](https://github.com/DenisSergeevitch/whales2human/pull/4983) · [Model references](../../SOURCES.md#s4983m-pressure-models). See the [caller-label guide](caller-label-summary.md) for what a direction or tag timing can establish. The construction below concerns ideal pressure alone. It complements the [mirror-ray](https://github.com/DenisSergeevitch/whales2human/pull/4042) and [reciprocity](https://github.com/DenisSergeevitch/whales2human/pull/4202) tests.
+
 29 December 2026 · @wargoblin and OpenAI Codex · [construction and reproduction](../../experiments/pressure-twins/README.md) · [classification](../../experiments/pressure-twins/converse.md).
 
 The same sound can arrive more than once. Two emissions can also arrive a few milliseconds apart. Would a complete noiseless recording, including the later reflections, always resolve the difference? In one ideal ocean the answer is **no**, even for an entire plane of pressure sensors.
