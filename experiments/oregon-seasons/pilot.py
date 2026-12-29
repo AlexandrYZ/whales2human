@@ -36,6 +36,7 @@ PINGS = {  # s from one ping of the station to the next, by the days between two
     ("2023-08-29", "2024-08-15"): 1.4354,
 }
 GATE = True  # a pair of plan.md falls out below 0.8, winter.py has no such line
+MEND, ONLY = False, ()  # winter.py, beside the verdict: the fault of early 2022 is mended (mend.py), and only these seasons are laid
 PAIRS = (("2016 autumn", "2017 spring"), ("2021 autumn", "2022 spring"), ("2022 autumn", "2023 spring"))
 
 
@@ -47,6 +48,10 @@ def read(path):
     x = np.concatenate([q.data for q in parts]).astype("f4")  # in the order of the file, as there
     gaps = [b.stats.starttime - a.stats.endtime - 1 / FS for a, b in zip(parts, parts[1:])]
     odd = dict(rate=parts[0].stats.sampling_rate, seconds=round(len(x) / FS, 2), gaps=sum(g > 0.02 for g in gaps), gap_s=round(sum(g for g in gaps if g > 0.02), 2), back=sum(g < -0.02 for g in gaps), clipped=int((np.abs(x) >= 0.999 * 2**23).sum()))
+    if MEND:
+        from mend import mend
+
+        x, odd["mended"], odd["far_left"] = mend(x)
     return even(x - np.median(x)), odd
 
 
@@ -211,7 +216,7 @@ def lay(raw24, raw, out, k=0, n=1):
     out.mkdir(parents=True, exist_ok=True)
     source = sources(raw24)
     for m, ((season, hours), g) in enumerate(planned()[0].groupby(["season", "hours"])):
-        if m % int(n) != int(k):
+        if m % int(n) != int(k) or (ONLY and season not in ONLY):
             continue
         done = 0
         for r in g.sort_values("rank").itertuples():
@@ -279,7 +284,7 @@ def ears(show=print, new=None):
     return out
 
 
-def tell(out):
+def tell(out, name=None):
     """Writes the table of the trains, and that of all files that were tried, which tells where whales were heard and stays in OUT until the count is done"""
     q = pd.concat([pd.read_csv(f) for f in sorted(out.glob("*.csv"))], ignore_index=True).sort_values(["season", "hours", "rank"])
     tried, order = q.drop_duplicates("file"), planned()[0]
@@ -290,7 +295,7 @@ def tell(out):
             raise SystemExit(f"{k}: the list ran out before twelve files without a whale. The rule stays open")
     tried.drop(columns=["i", "plant", "level", "found", "turned"]).to_csv(out / "tried.txt", index=False)
     q = q[q.passed == "no"].astype({"i": int, "plant": int, "level": int, "found": int, "turned": int}).sort_values(["season", "i", "plant", "level"])
-    save(q.drop(columns=["passed", "rank", "bytes", "sha256"]), f"{LIST}-plants.csv")
+    save(q.drop(columns=["passed", "rank", "bytes", "sha256"]), name or f"{LIST}-plants.csv")
     f = laid_in(q).drop_duplicates(["season", "i"])
     print(
         f.groupby("season")
