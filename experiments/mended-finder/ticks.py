@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Some recorders tick 50 times a second, 6 to 8 dB over the noise. Version 4 hears sounds from 6 dB on. How many of its lines at the islands are such ticks, and what is left of the count without them? Made after the test.
+"""Some recorders tick 50 times a second, 6 to 8 dB over the noise. Version 4 hears sounds from 6 dB on. Which island recordings are flagged for such a period, how many lines stand in them, and what is left of the count without these recordings? Made after the test.
 
     python3 ticks.py lines > ticks.txt               from the tables alone
     python3 ticks.py sound > ticks_sound.txt         100 s of each recording found: do its faint sounds stand on a clock of 50 a second? Needs the public sound
 
 A row of ticks every 20 ms gives lines at 40, 60, 80 ... ms. So we ask for each recording with LEAST lines or more: how well do the delays stand on a comb of 20 ms (0 to 1)? A whale's echo stays at one delay or drifts, so HIGH needs lines at VARIED delays, too.
+The flag is for a whole recording. Every line in it is counted, also one that does not follow the clock. So these are not counts of ticks, and how many single lines come from the recorder stays open.
 "Half-minutes with a line" counts each time and piece once, however many lines a version puts there.
 """
 import collections, csv, pathlib, sys
@@ -29,8 +30,8 @@ def ticking(L):
 def lines():
     for name, F in SETS:
         L, C = c.table(F, "islands-lines.csv.gz"), c.table(F, "islands-cleaned.csv.gz"); A = [r for r in c.table(F, "islands-recordings.csv.gz") if not r["error"]]; T = ticking(L); bad = {rec for _, rec in T}; W = collections.Counter((k[0], k[1]) for k in {(r["finder"], r["recording"], r["piece"], r["mid"]) for r in L}); n = lambda k: lambda r: c.num(r, k)
-        print(f"{name.upper()}\n lines on a comb of 20 ms: version 3 {sum(v[0] for k, v in T.items() if k[0] == 'old')}, {name} {sum(v[0] for k, v in T.items() if k[0] == 'new')}"); [print(f"   {rec}: {v[0]} lines of the {'new' if k == 'new' else 'old'} one, on the comb {v[1]:.2f}") for (k, rec), v in sorted(T.items())]
-        for title, keep in (("all recordings", lambda r: True), ("without the ticking ones", lambda r: r["recording"] not in bad)):
+        print(f"{name.upper()}\n all lines in recordings flagged for a comb of 20 ms (not each one a tick): version 3 {sum(v[0] for k, v in T.items() if k[0] == 'old')}, {name} {sum(v[0] for k, v in T.items() if k[0] == 'new')}"); [print(f"   {rec}: {v[0]} lines of the {'new' if k == 'new' else 'old'} one, together on the comb {v[1]:.2f}") for (k, rec), v in sorted(T.items())]
+        for title, keep in (("all recordings", lambda r: True), ("without the flagged ones", lambda r: r["recording"] not in bad)):
             R = [r for r in A if keep(r)]; U = c.Units(R, n("lines_old"), n("shaken_old"), n("lines_new"), n("shaken_new"), lambda r: W["old", r["recording"]], lambda r: W["new", r["recording"]]); a = U.all
             print(f" {title}, {len(R)}\n   lines {a[0]:.0f} and {a[2]:.0f}, left when shaken {a[1]:.0f} and {a[3]:.0f}, more lines less those left: {c.say(U.get(lambda x: 100 * ((x[2] - x[3]) - (x[0] - x[1])) / np.maximum(x[0] - x[1], 1e-9)), True)} of 100")
             print(f"   half-minutes with a line {a[4]:.0f} and {a[5]:.0f}, more: {c.say(U.get(lambda x: 100 * (x[5] / np.maximum(x[4], 1e-9) - 1)), True)} of 100; lines in such a half-minute {a[0] / a[4]:.2f} and {a[2] / a[5]:.2f}")

@@ -45,7 +45,7 @@ The times of all sounds are shaken, so echoes should no longer make a line, and 
 | Wake east | 20 | 369, 12, 3 | 847, 2 | 847, 2 | 0, 0 |
 | Wake west | 6 | 151, 6, 1 | 256, 12 | 256, 1 | 0, 0 |
 
-**1,906 of the 8,756 lines and 1,909 of the 8,999 are ticks of recorders, 50 a second** ([ticks.txt](ticks.txt), found on 29 December). Without the six recordings that hold them: 4,017, 6,850 and 7,090 lines.
+**1,906 of the 8,756 lines and 1,909 of the 8,999 stand in six recordings flagged for periodicity,** 50 a second ([ticks.txt](ticks.txt), found on 29 December). The flag is for a recording, and every line in it is counted, also one that does not follow the clock. The short looks at the sound show a steady tick in four of the six ([ticks_sound.txt](ticks_sound.txt)). How many of these lines come from a recorder is open. Without the six recordings: 4,017, 6,850 and 7,090 lines.
 
 ## Taking out, US Atlantic
 
