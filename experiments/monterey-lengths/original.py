@@ -22,6 +22,7 @@ from scipy.signal import butter, find_peaks, hilbert, resample_poly, sosfiltfilt
 import lengths as l
 
 HERE = pathlib.Path(__file__).resolve().parent
+SEEN = {r.date: (r.file, r.first_byte, r.last_byte, r.sha256) for r in pd.read_csv(HERE / "original.csv").itertuples()}
 HOST = "https://pacific-sound-256khz-{}.s3.us-west-2.amazonaws.com/"
 FS, SR = 256000, 64000
 LOW, HIGH = (butter(4, b, "band", fs=SR, output="sos") for b in ([2000, 15000], [20000, 30000]))
@@ -42,7 +43,7 @@ def get(url, a=None, b=None):
 
 
 def minute(date, second):
-    """A minute of a day at 64,000 samples a second, and where it lies. The files are ten minutes long"""
+    """A minute of a day at 64,000 samples a second, and where it lies. The files are ten minutes long. Stops if it is not the piece of original.csv"""
     y, m, d = date.split("-")
     names = re.findall(r"<Key>(.*?)</Key>", get(HOST.format(y) + "?" + urlencode({"list-type": 2, "prefix": f"{m}/MARS_{y}{m}{d}_"})).decode())
     starts = [int(n[-10:-8]) * 3600 + int(n[-8:-6]) * 60 + int(n[-6:-4]) for n in names]
@@ -55,9 +56,12 @@ def minute(date, second):
     i = min(int((second - starts[k]) * FS), n - 60 * FS)
     a, b = at + 8 + 3 * i, at + 7 + 3 * (i + 60 * FS)
     piece = get(url, a, b)
+    this = names[k], a, b, hashlib.sha256(piece).hexdigest()
+    if SEEN.get(date, this) != this:
+        raise SystemExit(f"{date}: not the piece of sound of original.csv")
     raw = np.frombuffer(piece, np.uint8).reshape(-1, 3).astype(np.int32)
     x = (((raw[:, 0] | raw[:, 1] << 8 | raw[:, 2] << 16) ^ 0x800000) - 0x800000).astype(np.float32)
-    return resample_poly(x, 1, 4).astype(float), (names[k], a, b, hashlib.sha256(piece).hexdigest())
+    return resample_poly(x, 1, 4).astype(float), this
 
 
 def scaled(curves):

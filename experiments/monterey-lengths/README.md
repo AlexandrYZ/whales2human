@@ -4,9 +4,9 @@
 
 **From their clicks in the open recordings off Monterey, California, we measured sperm whales of 15 to 17 m on 92 days, in winter and in summer.** Females reach at most 12 m, and males are fully grown at 15.5 to 15.9 m on average ([sources in Posdaljian and others 2024](https://doi.org/10.1371/journal.pone.0285068)). So these lengths fit large males near their full size. A click of a sperm whale is a series of pulses, some thousandths of a second apart. This time grows with the head, and so it tells the length of the body.
 
-![Each dot is a day with a measured whale. They lie between 15 and 17 m, and all twelve months have some](whales.png)
+![Each dot is a day with a measured whale. By the older equation the 92 lengths are 14.9 to 17.3 m, and all twelve months have some](whales.png)
 
-*A dot is a day, not another whale. Blue is November to April, orange May to October. The years are laid over one another.*
+*A dot is a day, not another whale. Blue is November to April, orange May to October. The years are laid over one another. The lengths are those of the equation of 1.258 m for each millisecond, by [Growcott and others 2011](https://doi.org/10.1121/1.3578455).*
 
 **Males near Antarctica have such lengths too.** Near Heard Island, at 53° south, where almost all sperm whales are grown males, [Miller and others 2024](https://doi.org/10.1121/10.0026242) measured 15.1 to 16.0 m from the pulses in 34 sessions, 15.8 m in the middle. Off Monterey, at 37° north, the same equation gives 15.2 to 16.9 m on 92 days, 16.1 m in the middle, and 16.3 m on the 15 days in June to August. This is no comparison of the two populations. We kept only the long times, and the whales were not chosen in the same way.
 
@@ -58,7 +58,7 @@ For each train we looked for a time that comes back inside its clicks, once in t
 
 ## What it does not tell
 
-- **How many males there are.** The time is no name. [In one whale it can vary by some 0.2 ms](https://doi.org/10.1121/1.5047657), and two whales can have the same. Alike times lie in the same years here, but within a year they are not closer together than others (`python3 lengths.py again`). So we cannot say whether a male came back
+- **How many males there are.** The time is no name. [In one whale it can vary by some 0.2 ms](https://doi.org/10.1121/1.5047657), and two whales can have the same. Two visits with alike times lie 563 days apart on average. If the times change places between all visits it is 678 days, and 544 if they do so only within the same year and season (`python3 lengths.py again`). So we cannot say whether a male came back
 - **Whether the males of summer are those of winter,** or how many go north. It only says that not all grown males are away in summer
 - **The exact length.** [One equation](https://doi.org/10.1121/1.3578455), from 33 males off New Zealand, gives 14.9 to 17.3 m for our whales, [a newer one](https://doi.org/10.1111/mms.12795), as Miller and others use it, 15.2 to 16.9 m. A single whale can be off by about a metre
 - **Whether smaller males are missing.** Times between 3 and 7 ms were measured on 5 of 112 days, but quieter whales are harder to measure
@@ -75,11 +75,11 @@ For each train we looked for a time that comes back inside its clicks, once in t
 
 ## Run it
 
-Tables, pictures and sound go into the folder in which you stand. Take a new one outside the repository, the programs refuse to write into it.
+Tables, pictures and measures go into the folder in which you stand, here a new one. The programs refuse to write into the repository, and they stop if a file of sound is not the one that we read.
 
 ```sh
 P=/where/you/have/whales2human/experiments/monterey-lengths
-mkdir /tmp/monterey-lengths && cd /tmp/monterey-lengths
+cd "$(mktemp -d)" && export PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR=$PWD/numba   # so nothing is written beside the programs
 
 # from the tables of the repository, no download
 python3 $P/lengths.py recount                              # the count, and the years before it

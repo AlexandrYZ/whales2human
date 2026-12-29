@@ -34,6 +34,7 @@ import sizes as z  # noqa: E402
 
 FS = 16000
 URL = "https://pacific-sound-16khz.s3.us-west-2.amazonaws.com/{0}/{1}/MARS-{0}{1}{2}T000000Z-16kHz.wav"
+ETAG = pd.read_csv(HERE / "sound.csv").set_index("file").etag.to_dict()
 SOS = butter(4, [1500, 7600], "band", fs=FS, output="sos")
 FQ = np.fft.rfftfreq(1024, 1 / FS)
 BAND, FINE = (FQ > 1800) & (FQ < 7400), 4096
@@ -46,10 +47,11 @@ TRAINS, WIDE, LARGE = 3, 0.3, 7  # a whale is measured by three trains of a day 
 
 
 def new(name):
-    """Where a table or a picture goes: into the folder from which we are called, never into the repository"""
-    if pathlib.Path.cwd().is_relative_to(HERE.parents[1]):
-        sys.exit("Call this from a folder outside the repository, the result is written there")
-    return pathlib.Path.cwd() / name
+    """Where a table, a picture or a folder goes: into the folder from which we are called, never into the repository"""
+    out = (pathlib.Path.cwd() / name).resolve()
+    if out.is_relative_to(HERE.parents[1]):
+        sys.exit(f"{out} lies in the repository. Call this from a folder outside")
+    return out
 
 
 def metres(spacing):
@@ -61,13 +63,16 @@ def metres(spacing):
 
 
 def fetch(url, a, b):
+    """A piece of a file. If a file of sound.csv is no longer the one that we read, the archive refuses it (412)"""
+    seen = ETAG.get(url.split(".com/")[1])
+    headers = {"Range": f"bytes={a}-{b}"} | ({"If-Match": f'"{seen}"'} if seen else {})
     for last in (False, False, False, True):
         try:
-            raw = urllib.request.urlopen(urllib.request.Request(url, headers={"Range": f"bytes={a}-{b}"}), timeout=60).read()
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60).read()
             if len(raw) == b - a + 1:
                 return raw
-        except OSError:
-            if last:
+        except OSError as e:
+            if last or getattr(e, "code", 0) == 412:
                 raise
     raise RuntimeError(url)
 
@@ -474,6 +479,7 @@ if __name__ == "__main__":
     step, first, second = sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
     files = listed(first, sys.argv[4], sys.argv[5])
     if step == "pull":
+        second = new(second)
         second.mkdir(exist_ok=True)
         with Pool(int(sys.argv[6]) if len(sys.argv) > 6 else 2) as pool:
             n = sum(pool.imap_unordered(pull, [(f, second) for f in files], chunksize=5))
