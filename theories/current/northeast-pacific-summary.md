@@ -1,6 +1,6 @@
 # When are sperm whales heard from Alaska to California, and does it show that they travel with the seasons?
 
-29 December 2026 · @lemonleks · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · A summary of published studies and of exploratory counts here. No new recording was opened for it
+29 December 2026 · @lemonleks · [#5013](https://github.com/DenisSergeevitch/whales2human/pull/5013) · A summary of published studies and of exploratory counts here. No new recording was opened for it
 
 **In the open Gulf of Alaska sperm whales are heard less in winter. Off Monterey, California, they are heard more in winter and least in July. And on the same 333 days, in three pairs of seasons, the detections rose from autumn to spring off Oregon and fell off Monterey.** This fits a journey with the seasons. But no recording shows that the same whales swam from one place to the other. Tags show that some males went from Alaska past California to Mexico. They left in several months of the year, and only one tag still sent in January or February.
 
