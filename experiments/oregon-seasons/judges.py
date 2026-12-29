@@ -60,7 +60,7 @@ def shown(x, s, out):
 
 
 def draw(raw, out, blind):
-    q = tell.heard()[1].merge(pd.read_csv(HERE / "slots.csv"))
+    q = tell.heard()[1].merge(pd.read_csv(HERE / f"{tell.SLOTS}.csv"))
     r = np.random.default_rng(60)
     some = [g.sample(min(EACH, len(g)), random_state=int(r.integers(1 << 30))) for _, g in q[q.yes == 1].groupby("season")]
     some.append(q[q.trains + q.knocks == 0].sample(NONE, random_state=int(r.integers(1 << 30))))
@@ -78,7 +78,7 @@ def answers(out, a, b):
     A, B = (pd.read_csv(f).set_index("number").answer.str.strip() for f in (a, b))
     assert all(set(v.index) == set(key.number) and v.index.is_unique and v.isin(ANSWERS).all() for v in (A, B)), "an answer is missing"
     key["a"], key["b"] = key.number.map(A), key.number.map(B)
-    key.to_csv(HERE / "judged.csv", index=False)
+    key.to_csv(HERE / tell.JUDGED, index=False)
     none = key[key.yes == 0]
     print(f"files without a train: called sperm whale by the first {(none.a == ANSWERS[0]).sum()} and the second {(none.b == ANSWERS[0]).sum()} of {len(none)}")
     print((key[key.yes == 1].assign(both=lambda k: (k.a == ANSWERS[0]) & (k.b == ANSWERS[0])).groupby("season").both.agg(["sum", "size"])).to_string())

@@ -1,0 +1,176 @@
+"""The other half of the year: January to March against July to September. The plan is plan-winter.md. The programs are those of plan.md, with other lists and a rule of its own for the hearing
+
+python3 winter.py files ARCHIVE.csv             winter.csv, the files of more.csv under the names of their seasons, and winter-pilot.csv, 24 other files of each season. ARCHIVE.csv as for days.py
+python3 winter.py lay RAW2024 RAW OUT           as pilot.py lay, and winter.py pilot OUT as pilot.py tell
+python3 winter.py power                         how often would the rule hold on made-up years?
+python3 winter.py count                         the rule, once, from winter-files.csv (measure.py run and table with winter.csv)
+python3 winter.py draw RAW OUT BLIND            as judges.py draw, and winter.py answers OUT A.csv B.csv as judges.py tell. OUT is another folder than that of the first plan
+python3 winter.py judged                        the rule after the judges
+python3 winter.py monterey PRESENCE.csv         both places on the days for which the table has a yes or no (date, yes)
+"""
+
+import pathlib
+import sys
+
+import numpy as np
+import pandas as pd
+import pilot
+import tell
+from days import FULL, STEP
+from more import STRETCHES
+
+HERE = pathlib.Path(__file__).resolve().parent
+SEASONS = {  # the parts of a summer before and after the seasons of plan.md, heard by the same hydrophone as the winter between them
+    "2016 July to September": "summers 2016 and 2017",
+    "2017 January to March": "winter 2017",
+    "2017 July to August": "summers 2016 and 2017",
+    "2021 August to September": "summers 2021 and 2022",
+    "2022 January to March": "winter 2022",
+    "2022 July to August": "summers 2021 and 2022",
+    "2022 August to September": "summers 2022 and 2023",
+    "2023 January to March": "winter 2023",
+    "2023 July to August": "summers 2022 and 2023",
+}
+pilot.LIST = "winter-pilot"
+PAIRS = pilot.PAIRS = tell.PAIRS = (("winter 2017", "summers 2016 and 2017"), ("winter 2022", "summers 2021 and 2022"), ("winter 2023", "summers 2022 and 2023"))
+tell.SLOTS, tell.HOURS, tell.JUDGED = "winter", None, "winter-judged.csv"
+
+
+def files(archive):
+    q = pd.read_csv(HERE / "more.csv")
+    q.assign(season=q.season.map(SEASONS)).to_csv(HERE / "winter.csv", index=False)
+    f = pd.read_csv(archive, dtype={"time": str})
+    f = f[(f.mb >= FULL) & f.file.str.startswith("OO-HYEA1--YDH") & f.time.fillna("").str.match(r"\d\d:\d[05]:00")]
+    f = f.assign(at=pd.to_datetime(f.date + " " + f.time)).drop_duplicates("at", keep="last").set_index("at").sort_index()
+    f = f[f.date.isin(q.date)]
+    parts = []
+    for name, (first, last) in STRETCHES.items():
+        g = f[(f.date >= first) & (f.date <= last)]
+        beside = np.abs((((g.index - pd.Timestamp(first)).total_seconds() // 60).astype(int) + STEP // 2) % STEP - STEP // 2)
+        parts.append(g[beside >= 60].assign(season=SEASONS[name]))
+    free, r, some = pd.concat(parts), np.random.default_rng(521), []
+    early = (free.index.hour < 13) & (free.index.hour >= 3)
+    for name in sorted(set(SEASONS.values())):
+        for band, g in (("3 to 13", free[early & (free.season == name)]), ("others", free[~early & (free.season == name)])):
+            left = sorted(set(g.date) - {x.date for x in some})
+            for d in r.choice(left, 12, replace=False):
+                some.append(g[g.date == d].sample(1, random_state=int(r.integers(1 << 30))).assign(hours=band).iloc[0])
+    some = pd.DataFrame(some).sort_index()
+    some[["season", "hours", "date", "time", "file"]].to_csv(HERE / "winter-pilot.csv", index=False)
+    print(q.assign(season=q.season.map(SEASONS)).groupby("season").agg(days=("date", "nunique"), files=("file", "size")).to_string())
+    print(len(some), "files for the pilot,", round(some.mb.sum() / 1000, 1), "GB, in both lists:", some.file.isin(q.file).sum())
+
+
+def verdict(low, high, before, after):
+    """Shares in percent, one for each year. Summer above winter in all three and by more than 15 points in the mean, and each part of the summers above winter in the mean"""
+    return tell.verdict(high - low) and (before - low).mean() > 0 and (after - low).mean() > 0
+
+
+def rule(q, w, part=None):
+    """Winter, summer, and the part of the summer before and after the winter, percent, with the winter's ears and after the judges"""
+    a = tell.shares(q)
+    middle = {b: q[q.season == x].date.min() for x, b in PAIRS}
+    arm = q[q.season.isin(middle)]
+    arm = tell.shares(arm.assign(season=np.where(arm.date < arm.season.map(middle), "before ", "after ") + arm.season))
+    part = pd.Series(1.0, a.index) if part is None else part
+    low, high, before, after = (np.array(v) for v in zip(*((a[x] * part[x], *(w[y] * part[y] * v for v in (a[y], arm["before " + y], arm["after " + y]))) for x, y in PAIRS)))
+    for n, (x, y) in enumerate(PAIRS):
+        print(f"{x} {low[n]:.1f}%, {y} {high[n]:.1f}% ({before[n]:.1f} before the winter, {after[n]:.1f} after it), {high[n] - low[n]:+.1f} points")
+    held = np.isfinite(high).all() and verdict(low, high, before, after)
+    print(f"mean {(high - low).mean():+.1f} points, the summers before {(before - low).mean():+.1f}, after {(after - low).mean():+.1f}:", "holds" if held else "does not hold")
+    return held
+
+
+def count():
+    every, q = tell.heard()
+    tell.counted(every, q)
+    w = pilot.ears()
+    print("as counted")
+    rule(q, dict.fromkeys(w, 1))
+    print("with the ears of the winter")
+    held = rule(q, w)
+    print("THE RULE:", "held, if it does after the judges too" if held else "open")
+    tell.beside(every, q)
+
+
+def judged():
+    q, w = tell.heard()[1], pilot.ears(lambda *_: None)
+    part = tell.confirmed(q)
+    print("both judges say sperm whale:", {k: f"{v:.0%}" for k, v in part.items()})
+    held = rule(q, w)
+    print("and after the judges")
+    print("THE RULE, before the judges and after them:", "held" if rule(q, w, part) and held else "open")
+
+
+def monterey(name):
+    m, q = pd.read_csv(name).set_index("date").yes, tell.heard()[1]
+    q = q[q.date.isin(m.index)]
+    a, days = tell.shares(q), q.drop_duplicates("date")
+    for x in (s for pair in PAIRS for s in pair):
+        d = days[days.season == x].date
+        print(f"{x}: {len(d)} days with both places, " + (f"Oregon {a[x]:.1f}% of the files, Monterey {100 * m[d].mean():.1f}% of the days" if len(d) else "none"))
+
+
+def runs(r, old, n, part, block, kept=1.0):
+    """A share for each of the days of n, the files of each day: runs of days, a part of them from the second season of old and the rest from the first. Of the files with a whale a part is kept"""
+    p = []
+    while len(p) < len(n):
+        v = old[int(r.random() < part)]
+        p += v[(r.integers(len(v)) + np.arange(block)) % len(v)].tolist()
+    return r.binomial(n, kept * np.array(p[: len(n)])) / n
+
+
+def recovered(r, chance, files=24):
+    """A pilot: two trains at each level in each file, found with this chance, and some files are louder than others"""
+    return r.binomial(2, np.clip(r.beta(4, 4, (files, 1)) * 2 * chance, 0, 1)) / 2
+
+
+FOUND = np.array([0.1, 0.45, 0.8, 0.95])  # chance at 50, 54, 58 and 62 dB, about as in three files of 2024
+MADE_UP = (  # part of the days taken from the second season, in the first and in the second of a pair, and the part of the whales and of the trains that are heard in the first
+    ("no difference, half and half", 0.5, 0.5, 1),
+    ("no difference, both like the second season", 1, 1, 1),
+    ("no difference, but a quarter of the files with a whale missed in the first season", 1, 1, 0.75),
+    ("no difference, but half of them missed", 1, 1, 0.5),
+    ("half of the difference of 2023 to 2024", 0.25, 0.75, 1),
+    ("the difference of 2023 to 2024", 0, 1, 1),
+    ("the same, and a quarter missed in the first season", 0, 1, 0.75),
+)
+
+
+def before(first, last):
+    """T-1778's shares day by day between two dates, hydrophone 105 alone"""
+    f = pd.read_csv(HERE.parent / "oregon-pair" / "files.csv")
+    f = f[(f.seconds >= pilot.WHOLE) & f.date.between(first, last)]
+    v = (f.train_105 * (1 - f.knocking_105)).groupby(f.date).mean().to_numpy()
+    print(f"T-1778 from {first} to {last}: {100 * v.mean():.1f}% on {len(v)} days")
+    return v
+
+
+def power(times=2000):
+    """How often does the rule hold, before the judges? Days and files as many as in winter.csv"""
+    old = before("2023-10-01", "2023-12-31"), before("2024-07-01", "2024-08-31")
+    q, arms = pd.read_csv(HERE / "winter.csv"), []
+    for x, y in PAIRS:
+        n, m = (q[q.season == v].groupby("date").size() for v in (x, y))
+        arms.append((n.to_numpy(), m[m.index < n.index[0]].to_numpy(), m[m.index > n.index[0]].to_numpy()))
+    for name, a, b, kept in MADE_UP:
+        held = []
+        for block in (5, 10, 20):
+            r, k = np.random.default_rng([521, block]), 0
+            for _ in range(times):
+                v = []
+                for x, y, z in arms:
+                    low, one, two = runs(r, old, x, a, block, kept), runs(r, old, y, b, block), runs(r, old, z, b, block)
+                    w = pilot.handicap(recovered(r, kept * FOUND), recovered(r, FOUND))
+                    v.append((low.mean(), w * np.r_[one, two].mean(), w * one.mean(), w * two.mean()))
+                v = 100 * np.array(v)
+                k += np.isfinite(v).all() and verdict(*v.T)
+            held.append(100 * k / times)
+        print(f"{name}: holds in " + ", ".join(f"{h:.1f}" for h in held) + "% with runs of 5, 10 and 20 days", flush=True)
+
+
+if __name__ == "__main__":
+    import judges
+
+    todo = {"files": files, "lay": pilot.lay, "pilot": pilot.tell, "power": power, "count": count, "draw": judges.draw, "answers": judges.answers, "judged": judged, "monterey": monterey}
+    todo[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))

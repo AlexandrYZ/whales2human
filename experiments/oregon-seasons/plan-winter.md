@@ -1,0 +1,60 @@
+# Plan: is winter the low season off Oregon, when it is a high one off Monterey?
+
+29 December 2026, @lemonleks. Written before any file of these months was opened, and before the pilot or the count of [the first plan](plan.md) was looked at.
+
+**Why.** The first plan compares October to December with April to June. But off Monterey these two are not far apart. In the table of [Oestreich and others](https://doi.org/10.1186/s40462-024-00500-x), with 2016 counted like the other years, whales are heard on 54% of the days in October to December and on 44% in April to June. The gap between the other two quarters is larger: 54% in January to March and 32% in July to September. If whales go north for the summer and come back for the winter, one prediction is that off Oregon they are heard less in January to March than in July to September. We chose the first pair because T-1778 had seen it off Oregon in 2023 and 2024. What the whales do there in winter we do not know. T-1778 keeps 8 January to 24 March 2024 closed, and we have not found a published table.
+
+## The question
+
+**In the same three years: are the whales heard less in January to March than in July to September off Oregon?**
+
+| Winter, January to March | Summer, July to September | Days | Files |
+| --- | --- | --- | --- |
+| 2017 | 2016 from 29 July, 2017 to 9 August | 71 and 82 | 183 and 204 |
+| 2022 | 2021 from 27 August, 2022 to 18 August | 53 and 63 | 133 and 169 |
+| 2023 | 2022 from 21 August, 2023 to 14 August | 73 and 68 | 182 and 175 |
+
+- **One instrument in each line.** The hydrophone is replaced in summer. So each winter is held against the part of a summer before it and the part of a summer after it that the same instrument heard, all their days in one mean
+- **The files** ([`winter.csv`](winter.csv)): one of five minutes every 520 minutes, counted from the first midnight of each stretch ([`more.py`](more.py)), on days with 100 files or more of full size and two or more on the grid
+- None of them is among the 870 files of the first plan. They are exactly the 1,046 files of `more.csv`, which we had announced to be told beside it as a curve. Years, place and instruments are the same, so the two counts are not independent
+
+## With the ears of the winter
+
+Storms make winter louder, and a station that hears less then would make a season where there is none. So we lay trains of clicks into other files first, as in the first plan: 24 files of each season ([`winter-pilot.csv`](winter-pilot.csv)), the same eight trains, four levels and places.
+
+- A line is used only if 22 files or more are whole in winter and in summer, and half or more of the loudest trains are found in both. Else the rule stays open
+- **Then every share of the summer is made smaller, as if it had been heard in winter.** We take the smallest ratio, trains found in winter to trains found in summer: over all levels together, and at each level at which summer finds half or more. The summer's shares are taken times this number, at most 1
+- So a poor pilot does not stop the count, it makes the task harder. We will not lower the 15 points for it
+
+## The rule
+
+A file has a whale by the same steps as in the first plan: the rule of T-1778 for hydrophone 105, no knocking, files of 290 seconds or more, days with two files or more, the mean over the days. **It holds if, with the ears of the winter,**
+- summer is above winter in all three lines, and by more than 15 points in the mean, and
+- the parts of the summers before the winters lie above the winters in the mean of the three lines, and so do the parts after them. Else a change from year to year could look like a season
+- **and if all this still stands after two judges:** two blind AI judges of different makers look at ten files with a whale of each season, or at all if there are fewer, and each share is taken times the part that both call a sperm whale
+
+If not, it is open, not proved wrong. Counted once: `python3 winter.py count`, then `python3 winter.py judged`.
+
+How often would it hold, before the judges (`python3 winter.py power`: runs of 5, 10 or 20 days drawn from T-1778's October to December 2023, 10%, and its July and August 2024, 43%, and made-up pilots):
+
+| If in truth | It holds in |
+| --- | --- |
+| winter and summer are alike | 0 to 1% |
+| they are alike, but a quarter of the whales are missed in winter | under 1% |
+| they are alike, but half of them are missed | 0% |
+| the difference is half of that of 2023 to 2024 | 36% |
+| it is as large, 33 points | nearly always |
+| it is as large, and a quarter of the whales are missed in winter | 95 to 96% |
+
+## What we will say
+
+- **If both plans hold:** off Oregon, in these three years, whales were heard more in April to June than in October to December, and more in July to September than in January to March. Off Monterey it was the other way round. This does not put all four quarters in an order
+- **If one holds:** which pair goes the other way than off Monterey, and which stays open
+
+**Told beside it:** each part of each summer by itself, without the ears of the winter, and what the first plan tells beside its count, with calendar months of equal weight. The share of laid-in trains found at each level, and the contrast above the lowest level at which all six seasons find 90% or more of them, there and at all louder ones, or that there is no such level. This cannot turn an open result into one that holds. And both places on the days for which the table of Monterey has an answer (`python3 winter.py monterey`), without a verdict.
+
+## What it cannot tell
+
+As in [the first plan](plan.md#what-it-cannot-tell): that whales move from one place to the other, how many there are, how far the station hears, or what is special in these three years. A quarter with few detections is not a quarter without whales.
+
+*GPT-6.3 Astra stopped the first version of this plan. It let years of different numbers look like a season, and a loss of hearing at one level pass unseen.*

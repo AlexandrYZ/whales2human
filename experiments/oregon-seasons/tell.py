@@ -14,7 +14,8 @@ import pandas as pd
 import pilot
 
 HERE = pathlib.Path(__file__).resolve().parent
-PAIRS = (("2016 autumn", "2017 spring"), ("2021 autumn", "2022 spring"), ("2022 autumn", "2023 spring"))
+PAIRS = pilot.PAIRS
+SLOTS, HOURS, JUDGED = "slots", "hours.csv", "judged.csv"  # winter.py takes others
 MORE = 15  # points
 
 
@@ -37,14 +38,15 @@ def alike(a, b):
 
 def heard():
     """The files that count. Stops if one of slots.csv is missing, stands there twice or has no answer. A file under 290 s is no silence, it is left out, and with it a day that keeps fewer than two. So is a day with less than 23 recorded hours off Monterey (hours.csv)"""
-    q, s = pd.read_csv(HERE / "slots-files.csv"), pd.read_csv(HERE / "slots.csv")
+    q, s = pd.read_csv(HERE / f"{SLOTS}-files.csv"), pd.read_csv(HERE / f"{SLOTS}.csv")
     assert sorted(zip(q.season, q.date, q.time)) == sorted(zip(s.season, s.date, s.time)) and not q.duplicated(["date", "time"]).any(), "not every file is there once"
     assert q.train.isin([0, 1]).all() and q.knocks.isin([0, 1]).all() and np.isfinite(q.seconds).all() and np.isfinite(q.floor_db).all()
     q["yes"] = q.train * (1 - q.knocks)
     q["whole"] = q.seconds >= pilot.WHOLE
-    h = pd.read_csv(HERE / "hours.csv").set_index("date").hours
-    assert h.index.is_unique and set(h.index) == set(q.date) and h.between(0, 24.01).all(), "hours.csv does not fit"
-    q["sea"] = q.date.map(h) >= 23
+    if HOURS:
+        h = pd.read_csv(HERE / HOURS).set_index("date").hours
+        assert h.index.is_unique and set(h.index) == set(q.date) and h.between(0, 24.01).all(), "hours.csv does not fit"
+    q["sea"] = q.date.map(h) >= 23 if HOURS else True
     return q, q[q.whole & q.sea & (q.groupby("date").whole.transform("sum") >= 2)]
 
 
@@ -58,9 +60,8 @@ def longest(g):
     return g.date[at[stay == k].index].unique()
 
 
-def oregon():
-    ready = pilot.usable(PAIRS)
-    every, q = heard()
+def counted(every, q):
+    """Days and files of each season, and what was left out"""
     g = every.groupby("season")
     print(
         pd.DataFrame(
@@ -77,15 +78,33 @@ def oregon():
             }
         ).to_string()
     )
-    a = shares(q)
-    diff = [a[y] - a[x] for x, y in PAIRS]
-    for (x, y), d in zip(PAIRS, diff):
-        print(f"{x} {a[x]:.1f}%, {y} {a[y]:.1f}%, {d:+.1f} points")
-    held = len(ready) == len(PAIRS) and verdict(diff)
-    print(f"mean {np.mean(diff):+.1f} points. THE RULE, all three pairs passed the pilot, spring above autumn in all three and by more than {MORE} points in the mean:", "held, if it does after the judges too" if held else "open")
 
+
+def rule(q, w=None, part=None):
+    """The rule for a pair of seasons in each of three years. w: what is left of the second season with the ears of the first. part: what the judges leave of each season"""
+    a, w = shares(q) * (1 if part is None else part), w or {y: 1 for _, y in PAIRS}
+    diff = [w[y] * a[y] - a[x] for x, y in PAIRS]
+    for (x, y), d in zip(PAIRS, diff):
+        print(f"{x} {a[x]:.1f}%, {y} {w[y] * a[y]:.1f}%, {d:+.1f} points")
+    held = bool(np.isfinite(diff).all()) and verdict(diff)
+    print(f"mean {np.mean(diff):+.1f} points:", "holds" if held else "does not hold")
+    return held
+
+
+def oregon():
+    ready = len(pilot.usable(PAIRS)) == len(PAIRS)
+    every, q = heard()
+    counted(every, q)
+    held = rule(q) and ready
+    print(f"THE RULE, all three pairs passed the pilot, spring above autumn in all three and by more than {MORE} points in the mean:", "held, if it does after the judges too" if held else "open")
+    print("Beside it: would it hold if spring had been heard with the ears of autumn?")
+    rule(q, pilot.ears())
+    beside(every, q)
+
+
+def beside(every, q):
     print("\nBeside it, no verdict")
-    month = q.assign(month=q.date.str[:7]).groupby(["season", "month", "date"]).yes.mean().groupby(["season", "month"]).agg(["mean", "size"])
+    month = q.assign(month=q.date.str[5:7]).groupby(["season", "month", "date"]).yes.mean().groupby(["season", "month"]).agg(["mean", "size"])
     print((100 * month["mean"]).round(1).to_frame("percent").assign(days=month["size"]).to_string())
     b = 100 * month["mean"].groupby("season").mean()
     print("every month with the same weight:", ", ".join(f"{b[y] - b[x]:+.1f}" for x, y in PAIRS))
@@ -111,17 +130,25 @@ def oregon():
     print("share of days with a whale in any file:", ", ".join(f"{days[x]:.0f} to {days[y]:.0f}" for x, y in PAIRS))
 
 
-def judged():
-    """Each share times the part of its ten that both judges call sperm whale"""
-    q, k = heard()[1], pd.read_csv(HERE / "judged.csv")
+def confirmed(q):
+    """The part of the files drawn from each season that both judges call sperm whale. Stops if they are not ten different files with a whale, or all of them if there are fewer. A season without a whale has no part, its share is 0"""
+    k = pd.read_csv(HERE / JUDGED)
     k = k[k.yes == 1]
-    part = ((k.a == "sperm whale") & (k.b == "sperm whale")).groupby(k.season).mean()
-    a = shares(q) * part
-    diff = [a[y] - a[x] for x, y in PAIRS]
-    for (x, y), d in zip(PAIRS, diff):
-        print(f"{x} {a[x]:.1f}% ({part[x]:.0%} of those drawn are sperm whales to both), {y} {a[y]:.1f}% ({part[y]:.0%}), {d:+.1f} points")
-    held = len(pilot.usable(PAIRS)) == len(PAIRS) and verdict(diff)
-    print(f"mean {np.mean(diff):+.1f} points. THE RULE after the judges:", "held" if held else "open")
+    whales = q[q.yes == 1]
+    assert not k.duplicated(["date", "time"]).any() and set(zip(k.season, k.date, k.time)) <= set(zip(whales.season, whales.date, whales.time)), "a judged file has no whale here"
+    assert k.groupby("season").size().to_dict() == whales.groupby("season").size().clip(upper=10).to_dict(), "not ten files of each season"
+    return ((k.a == "sperm whale") & (k.b == "sperm whale")).groupby(k.season).mean().reindex(sorted(set(q.season)), fill_value=0)
+
+
+def judged():
+    """Each share times the part of its ten that both judges call sperm whale. The rule must hold before that and after it"""
+    q = heard()[1]
+    part = confirmed(q)
+    print("both judges say sperm whale:", {k: f"{v:.0%}" for k, v in part.items()})
+    before, after = rule(q), rule(q, None, part)
+    print("THE RULE, before the judges and after them:", "held" if before and after and len(pilot.usable(PAIRS)) == len(PAIRS) else "open")
+    print("Beside it, after the judges and with the ears of autumn:")
+    rule(q, pilot.ears(lambda *_: None), part)
 
 
 def both(name):

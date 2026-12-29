@@ -85,4 +85,9 @@ A file within 10 ms of 300 seconds is cut or filled with silence to 300, any oth
 - **That each train is a whale.** No person listens. T-1778's two AI judges took all ten pieces for sperm whales that were drawn from files in which the pair and hydrophone 105 both found a train, and ours are AI too
 - **A special year.** The two halves of 2016 were heard by two instruments
 
+*Added at 11:38 UTC, before the pilot or anything else was looked at:*
+- *The program now does what stands above: the rule must hold before the judges and after them. Until then `tell.py judged` had looked only at the shares after them. It also stops if a season has not ten judged files, or all of its files with a whale if there are fewer*
+- *Beside the count, without a verdict: would it hold if spring had been heard with the ears of autumn? Spring's shares are taken times the smallest ratio of trains found, autumn to spring, over all levels together and at each level at which spring finds half or more*
+- *The other months of the three years are no longer a mere curve. They have [a plan of their own](plan-winter.md), January to March against July to September. And [a third plan](analyst.md) compares the rule with a person's marks of April 2018*
+
 *GPT-6.3 Astra turned our first idea, all months of all years, into these three pairs, and asked for the test of hearing. A second one stopped the first version of this plan: a test that failed would not have stopped the count, missing files would have gone unseen, and nobody would have looked whether the trains are whales.*

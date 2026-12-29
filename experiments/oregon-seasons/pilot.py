@@ -24,6 +24,8 @@ BEFORE, AFTER, EDGE = int(0.002 * FS), int(0.020 * FS), int(0.001 * FS)  # sampl
 LONG, LEAST = 60, 20  # seconds and clicks of a train that is laid in
 LEVELS = (50, 54, 58, 62)  # dB of a count: the loudest 0.27 ms of the median click at 3 to 8 kHz
 WHOLE = 290  # s, shorter files are not used
+LIST = "pilot"  # winter.py takes another list and other pairs
+PAIRS = (("2016 autumn", "2017 spring"), ("2021 autumn", "2022 spring"), ("2022 autumn", "2023 spring"))
 
 
 def read(path):
@@ -137,7 +139,7 @@ def found(y, times):
 
 def planned():
     """What has to be laid in: two trains at four levels into each file of pilot.csv, the same ones into the i-th file of every season"""
-    q = pd.read_csv(HERE / "pilot.csv")
+    q = pd.read_csv(HERE / f"{LIST}.csv")
     q["i"] = 2 * q.groupby(["season", "hours"]).cumcount() + (q.hours == "others")  # so each train comes three times in each season and band of hours
     assert len(q) == 144 and (q.groupby("season").size() == 24).all() and not q.duplicated("date").any()
     return q, [(r.season, r.date, r.i, (r.i + 3 * j) % 8, level) for r in q.itertuples() for j in range(2) for level in LEVELS]
@@ -145,7 +147,7 @@ def planned():
 
 def lay(raw24, raw, out):
     out.mkdir(parents=True, exist_ok=True)
-    source, q, pins = sources(raw24), planned()[0], pinned(HERE / "pilot.csv")
+    source, q, pins = sources(raw24), planned()[0], pinned(HERE / f"{LIST}.csv")
     for r in q.sort_values(["i", "season"]).itertuples():
         path = out / f"{r.date}.csv"
         if path.exists():
@@ -168,7 +170,7 @@ def lay(raw24, raw, out):
 
 def laid_in():
     """The trains of pilot-plants.csv. Stops if one is missing, stands there twice or has no answer"""
-    q = pd.read_csv(HERE / "pilot-plants.csv")
+    q = pd.read_csv(HERE / f"{LIST}-plants.csv")
     assert sorted(zip(q.season, q.date, q.i, q.plant, q.level)) == sorted(planned()[1]), "not every train is there once"
     assert q.found.isin([0, 1]).all() and q.dropped.isin([0, 1]).all() and np.isfinite(q.seconds).all() and (q.groupby("date").seconds.nunique() == 1).all()
     return q.assign(whole=q.seconds >= WHOLE, good=q.found * (1 - q.dropped))
@@ -186,8 +188,29 @@ def usable(pairs, show=print):
     return out
 
 
+def handicap(low, high):
+    """How much worse does the station hear in the first season of a pair? The smallest share, first over second, of the trains found: all together, and at each level at which the second finds half or more.
+    At most 1. low and high: found, a row for each file and a column for each level"""
+    if min(len(low), len(high)) < 22 or min(low[:, -1].mean(), high[:, -1].mean()) < 0.5:
+        return np.nan
+    x, y = low.mean(0), high.mean(0)
+    return min([1, x.mean() / y.mean()] + [a / b for a, b in zip(x, y) if b >= 0.5])
+
+
+def ears(show=print):
+    """The shares of the second season of a pair are taken times this, as if they had been heard with the ears of the first"""
+    q, out = laid_in(), {}
+    for a, b in PAIRS:
+        x, y = (q[q.whole & (q.season == s)].pivot_table(index="date", columns="level", values="good") for s in (a, b))
+        out[b] = handicap(x.to_numpy(), y.to_numpy())
+        show(
+            f"{a}, {len(x)} whole files, and {b}, {len(y)}: percent of the trains found at {', '.join(map(str, x.columns))} dB {(100 * x.mean()).round().astype(int).tolist()} and {(100 * y.mean()).round().astype(int).tolist()}. The shares of {b} are taken times {out[b]:.2f}"
+        )
+    return out
+
+
 def tell(out):
-    pd.concat([pd.read_csv(out / f"{d}.csv") for d in planned()[0].date], ignore_index=True).to_csv(HERE / "pilot-plants.csv", index=False)
+    pd.concat([pd.read_csv(out / f"{d}.csv") for d in planned()[0].date], ignore_index=True).to_csv(HERE / f"{LIST}-plants.csv", index=False)
     q = laid_in()
     f = q.drop_duplicates("date")
     print(
@@ -212,10 +235,9 @@ def tell(out):
     print("where the station knocks before anything is laid in, files:", w[w.knocks == 1].groupby("season").date.nunique().to_dict(), "; knocking only with the train, trains:", w[(w.knocks == 0) & (w.dropped == 1)].groupby("season").size().to_dict())
     print("percent of the trains found, by level:")
     print((100 * w.pivot_table(index="season", columns="level", values="good")).round(0).assign(all=(100 * w.groupby("season").good.mean()).round(1)).to_string())
-    pairs = (("2016 autumn", "2017 spring"), ("2021 autumn", "2022 spring"), ("2022 autumn", "2023 spring"))
-    usable(pairs)
+    usable(PAIRS)
     r = np.random.default_rng(144)
-    for a, b in pairs:
+    for a, b in PAIRS:
         x, y = (w[w.season == s].groupby("i").good.mean().to_numpy() for s in (a, b))
         many = [r.choice(x, len(x)).mean() / r.choice(y, len(y)).mean() for _ in range(9999)]
         print(f"{a} / {b}: {x.mean() / y.mean():.2f} ({np.percentile(many, 2.5):.2f} to {np.percentile(many, 97.5):.2f})")
