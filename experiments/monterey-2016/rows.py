@@ -132,6 +132,12 @@ for name, g in (("the hydrophone of 2016", [x for x in lists["other"] if x < "20
     x, y = yes[g] > 0, day.intervals_other_settings[g] > 0
     print(f"   {name}: {len(g)} days, whales on {x.sum()} as published and on {y.sum()} with the settings of 2016, from no to yes {(~x & y).sum()}, from yes to no {(x & ~y).sum()}")
 
+both = [x for x in lists["other"] if x[:4] == "2018" and f"2016{x[4:]}" in new.index]
+then = [f"2016{x[4:]}" for x in both]
+print(
+    f"   the {len(both)} days of 2018 among them with the same day of the calendar in 2016: with the settings of 2016 {int(yes[then].sum())} in 2016 and {int((day.intervals_other_settings[both] > 0).sum())} in 2018, with those of the other years {int(new.counted_alike[then].sum())} and {int(yes[both].sum())}"
+)
+
 print("\nThe days of 2016 that change, and those that stay yes. Rows of equal distances under the settings that gave the yes")
 lost, won, kept = new.published > new.counted_alike, new.published < new.counted_alike, (new.published > 0) & (new.counted_alike > 0)
 for name, k, s in (("from yes to no", lost, A), ("from no to yes", won, B), ("yes under both, settings of 2016", kept, A), ("yes under both, settings of other years", kept, B)):

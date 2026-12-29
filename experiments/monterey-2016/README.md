@@ -2,7 +2,7 @@
 
 29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The plan](plan.md) was public before the sound of 2016 was counted again. Counted once.
 
-**With the settings of the other years the detector finds sperm whales on 190 of the 347 days of 2016 (55%), and not on 220 (63%). By our rule 2016 keeps the largest share. But 2018 follows with 50%, and one month makes this difference: without October both years have 52%.**
+**With the settings of the other years the detector finds sperm whales on 190 of the 347 days of 2016 (55%), and not on 220 (63%). By our rule 2016 keeps the largest share. But 2018 follows with 50%, and without October both years have 52%.**
 
 ![Share of recorded days with sperm whales in each year: 45% in 2015 from August on, 55% in 2016 where 63% were published, 48% in 2017, 50% in 2018, 47% in 2019, 43% in 2020, 41% in 2021, 39% in 2022](years.png)
 
@@ -38,13 +38,13 @@ The steps and lengths fit another spectrogram in 2016: windows of 256 samples th
 
 In brackets the middle 95% of the differences if the recorded days are drawn again in runs of ten that follow each other, because days beside each other are alike. We added this after the count, it is not in the plan. With runs of 5 or 20 days the ranges are about as wide. As published the range over 2018 lies above zero, and counted alike it does not. It compares two years and is no test of which year is first.
 
-- **34 days go from yes to no, and four from no to yes.** Most days lost were weak: 13 had a single row of alike distances and 23 at most two. The 186 days that stay had 37 in the middle. One lost day, 16 November, had 14
-- **Counted alike is not counted right.** The authors looked and listened on 12 days of 2016 and found whales on five. Two of the five are among the days lost, 13 June and 4 October. These 12 days helped them to set the rule of six distances, so they are no independent proof
+- **34 days go from yes to no, and four from no to yes.** Of the days lost 13 had a single row of alike distances and 23 at most two. The 186 days that stay had 37 in the middle. One lost day, 16 November, had 14
+- **Counted alike is not counted right.** The authors looked and listened on 12 days of 2016 and found whales on five. Two of the five are among the days lost, 13 June and 4 October, each with one row of seven distances. So a lost day can be a day with whales. These 12 days helped them to set the rule of six distances, so they are no independent proof
 
 ## Four reasons to be careful
 
-- **October makes the difference to 2018.** In that month whales are found on 22 of 26 days of 2016 and on 8 of 31 of 2018. All other months together have 168 of 321 days and 170 of 326, 52% each. GPT-6.3 Astra saw this after the count
-- **With the settings of 2016 the other years rise.** We ran them over 120 days of other years, drawn before. On the hydrophone of 2016 they give whales on 32 of 60 days in place of 29. On the next one, 18 days of 2017 and 42 of 2018, they give 38 of 60 in place of 29. That is 63%, as much as in 2016. It is a sample and no ranking of whole years
+- **Without October the lead over 2018 is 0.2 points.** In that month whales are found on 22 of 26 days of 2016 and on 8 of 31 of 2018. All other months together have 168 of 321 days and 170 of 326, 52% each. GPT-6.3 Astra saw this after the count
+- **With the settings of 2016 the other years rise.** We ran them over 120 days of other years, drawn before. On the hydrophone of 2016 they give whales on 32 of 60 days in place of 29. On the next one, 18 days of 2017 and 42 of 2018, they give 38 of 60 in place of 29. That is 63%, as much as in all of 2016. It is a sample and no ranking of whole years: on the 40 days of the calendar that it shares with 2018, 2016 leads with both settings, 29 against 26 with its own and 26 against 19 with those of the other years
 - **Ticking machines.** On many days [our search](clocks.py) finds a beat like that of a clock for some minutes. If all these days are set to no, 2016 and 2018 are level: 146 of 347 days and 151 of 357, 42% each. That is harsh: of the 44 and 27 days with whales that go, only 4 and 1 have a row on such a beat. If only the days are set to no on which every row keeps the beat, 2016 and 2018 lose one each
 - **Rows by chance.** Where finds are dense, six distances can be alike by chance. In the published tables that happens more often in 2016 than in other years: a row is left on 18 to 20% of its days if the finds are moved at random, and on 6 to 10% in the others
 
