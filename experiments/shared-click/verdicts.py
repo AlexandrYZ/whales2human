@@ -62,7 +62,9 @@ def t1028(r):                                                      # half-second
     gain, turned = number(r["out"], r"update, gain .*([+-][\d.]+)\n"), number(r["out"], r"strict wins (\d+)")
     if ticks < 100 or starts < 20 or dates < 4:
         return "inconclusive", gain
-    return "retired" if gain <= 0 or wins < scored / 2 else "check the rest" if gain >= .01 and turned >= 949 else "inconclusive", gain
+    alone, _, updated = map(float, re.search(r"loss own context update, gain ([\d.]+) ([\d.]+) ([\d.]+)", r["out"]).groups())
+    rest = gain >= .01 and turned >= 949 and updated < alone       # more conditions follow, no run gets there
+    return "retired" if gain <= 0 or wins < scored / 2 else "check the rest" if rest else "inconclusive", gain
 
 
 def t39(r):                                                        # bend-plan.md:54-60. The number is the gain on the separate date

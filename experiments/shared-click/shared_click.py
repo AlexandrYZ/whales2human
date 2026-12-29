@@ -1,15 +1,17 @@
-"""Which published results depend on whose click it is, when one click of S19A stands in the rows of two whales?
+"""Which published results depend on what we do with one mark of S19A that stands in the rows of two whales?
 
-  python3 shared_click.py make INPUTS OUT [seed]       OUT/whole, three repairs (first, second, drop) and two controls (clicks, rows)
+  python3 shared_click.py make INPUTS OUT [seed]       OUT/whole, three changed versions (first, second, drop) and two controls (clicks, rows)
   python3 shared_click.py find OUT WORK all [part] [min]   run published commands on whole and, if they print what is published, on the others
-  python3 shared_click.py draws SEEDS WORK part        one program on more draws, SEEDS/n made by `make INPUTS SEEDS/n n controls` or `... n apart`
+  python3 shared_click.py draws SEEDS WORK part        one program on more draws, SEEDS/n made by `make INPUTS SEEDS/n n controls`, `... n apart` or `... n nudge`
+  python3 verdicts.py WORK                             the verdicts of the flagged studies by their own plans, for every version and draw
   python3 shared_click.py table WORK                   sort the runs into WORK/results.csv, one row for each program in scope
 
 Start it in the root of a checkout. INPUTS is the folder that ../tag-off/late_codas.py (#4389) describes: S19A is needed, the other files are
 linked if they are there. The runner, its sandbox and its CAUTION are those of that program: `find` starts programs of this repository by many
 authors. The sandbox closes the network and lets them write only to a folder made for this run. IT DOES NOT STOP THEM FROM READING. Run it only
 in an isolated environment without credentials and private files. macOS, Python 3.12, numpy, scipy, pandas, openpyxl, scikit-learn, matplotlib.
-What each repair does, and what counts as changed, is in plan.md, which was written before any comparison.
+What each version does, and what counts as changed, is in plan.md, which was written before any comparison. None of them restores the truth:
+first, second and drop can take away a real click, and in `apart` the distance of the two clicks is drawn.
 """
 import csv
 import hashlib
@@ -36,7 +38,7 @@ audit = lc.audit
 lc.LIMIT = float(os.environ.get("SHARED_LIMIT", 120))              # s for one run of one command
 SEED = 2524
 APART = 8.0                                                        # ms: marks of two whales nearer than this are too rare, see whose_click.py
-REPAIRS, CONTROLS = ("first", "second", "drop"), ("clicks", "rows")
+VERSIONS, CONTROLS = ("first", "second", "drop"), ("clicks", "rows")
 S19A, S01, DOM = lc.S19A, lc.S01, "S01/DominicaCodas.csv"
 NAMES = lc.NAMES | {S19A: (*lc.NAMES[S19A], "S19A/retagged.csv", "S19A/retag.csv", "S19A/S19A.csv", "S14/dswp-2014-2016-retagged-maor-2025.csv")}
 
@@ -170,7 +172,7 @@ def write(lines, rows, new, gone):
     return "".join(out).encode("utf-8", "surrogateescape")
 
 
-def repairs(head, rows, found):
+def remarked(head, rows, found):
     """{version: (clicks to take out of each row, rows to drop)} for a table with a clock"""
     at = {k: n for n, k in enumerate(head)}
     wears = lambda n: rows[n][at["Focal"]] == "1.0" if "Focal" in at else rows[n][at["Whale"]] == "1"
@@ -186,7 +188,7 @@ def changes(head, rows, seed=SEED):
     """{version: (clicks to take out of each row, rows to drop)}"""
     found, pairs = shared(head, rows)
     at = {k: n for n, k in enumerate(head)}
-    out = repairs(head, rows, found)
+    out = remarked(head, rows, found)
     first, second, touched = out["first"][0], out["second"][0], out["drop"][1]
     rng = random.Random(seed)
     over = sorted({x for p in pairs for x in p} - touched)
@@ -242,14 +244,14 @@ def make(inputs, out, seed=SEED, kinds=""):
           len({x for f in clicks for x in (f[0], f[2])}), "of", len(rows), "rows")
     others = {name: read(raw[name]) for name in raw if name != S19A}
     same = {name: twins(head, rows, t[0], t[1]) for name, t in others.items()}
-    own = {name: repairs(t[0], t[1], shared(t[0], t[1])[0]) for name, t in others.items() if "TsTo" in t[0]}
+    own = {name: remarked(t[0], t[1], shared(t[0], t[1])[0]) for name, t in others.items() if "TsTo" in t[0]}
     moves = dict(apart={S19A: apart(head, rows, clicks, seed)}, nudge={S19A: nudge([changes(head, rows, int(seed) + k)[0]["clicks"][0] for k in (0, 100)], seed)})
     versions |= dict.fromkeys(moves, ({}, set()))
     for move in moves.values():
         move |= {name: {k: move[S19A][n] for n, k in same[name].items() if n in move[S19A]} for name in others}
     moves["apart"] |= {name: apart(t[0], t[1], shared(t[0], t[1])[0], seed) for name, t in others.items() if name in own}
     for kind, (gone, lost) in versions.items():
-        if kind not in dict(controls=CONTROLS, wearer=["wearer"], apart=["apart"], nudge=["nudge"]).get(kinds, ("whole", *REPAIRS, *CONTROLS)):
+        if kind not in dict(controls=CONTROLS, wearer=["wearer"], apart=["apart"], nudge=["nudge"]).get(kinds, ("whole", *VERSIONS, *CONTROLS)):
             continue
         sums = {}
         for name in raw:
@@ -375,7 +377,7 @@ def find(out, work, which="all", part="", minutes="60"):
         (work / "scope.json").write_text(json.dumps(scope()))
     todo = commands(work, json.loads((work / "scope.json").read_text()))
     result = pages(work, {job[0]: job[1] for job in todo})
-    kinds = ("whole", *REPAIRS, *CONTROLS)
+    kinds = ("whole", *VERSIONS, *CONTROLS)
     names = {k: {} for k in kinds}
     for k, found in names.items():
         for f in sorted((out / k).rglob("*")):
@@ -712,7 +714,7 @@ def table(work):
         except ValueError:
             continue
         runs[j["program"]] = j
-    go, rows, more = 0, [], REPAIRS + CONTROLS
+    go, rows, more = 0, [], VERSIONS + CONTROLS
     for p in sorted(wanted):
         row = dict(program=p, page=page.get(p, ""), pr=pr(page.get(p, "")), speaks_of_shared_clicks=int(wanted[p][0]), row_numbers=int(wanted[p][1]))
         rows.append(row)
@@ -750,12 +752,12 @@ def table(work):
                         cross.append(f"{k}:{n}")
                 new = same_place(r[k], main, r["whole"])
                 row[k] = "?" if new is None else f"{new:.6g}"
-                if k in REPAIRS and (k in talk or k in moves and far(main[5], new)):
+                if k in VERSIONS and (k in talk or k in moves and far(main[5], new)):
                     look.append(k)
-            done = [k for k in REPAIRS if k not in stops]
-            row.update(compared="yes" if len(done) == 3 else "in part" if done else "no", reason="" if done else "stops on every repaired table: " + last(r["first"])[:80],
+            done = [k for k in VERSIONS if k not in stops]
+            row.update(compared="yes" if len(done) == 3 else "in part" if done else "no", reason="" if done else "stops on every changed table: " + last(r["first"])[:80],
                        moves=" ".join(moves) or "no", stops=" ".join(stops), verdict_words=" ".join(talk) or "same", crossings=" ".join(cross), verdict_before=said(page[p]))
-            row["read"] = "by eye" if p in seen else "to read" if look or any(x.split(":")[0] in REPAIRS for x in cross) else ""
+            row["read"] = "by eye" if p in seen else "to read" if look or any(x.split(":")[0] in VERSIONS for x in cross) else ""
             row["verdict_after"] = seen[p]["verdict_after"] if p in seen else "" if row["read"] or not done else "same"
             row["note"] = seen[p]["note"] if p in seen else ""
             row["part"] = seen[p]["part"] if p in seen else ""

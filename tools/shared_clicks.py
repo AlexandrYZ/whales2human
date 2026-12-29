@@ -1,13 +1,20 @@
-"""Which rows of the Dominica coda tables hold a click that stands in the row of another whale too? The list is shared-clicks.csv.
+"""Which rows of the Dominica coda tables share a mark with the row of another whale? The list is shared-clicks.csv.
+
+One mark can stand for one click, listed twice, or for two clicks that came too close together. The tables do not say which, and the second is
+often the case: experiments/shared-click/README.md.
 
   In a program:   sys.path.insert(0, "tools"); import shared_clicks
-                  shared_clicks.rows("S19A")      {line, ...} of the 446 rows that share a click. The header of the file is line 1
+                  shared_clicks.rows("S19A")      {line, ...} of the 446 rows that share a mark. The header of the file is line 1
                   shared_clicks.clicks("S19A")    {line: {click: [(line, click) of the other whale, ...]}}, clicks count from 1
   With pandas:    d = d[~(d.index + 2).isin(shared_clicks.rows("S19A"))]          right after read_csv, before any sorting
+                  The columns past_codas, codas_history and *overlap_pair keep the old row numbers: use d.loc and not d.iloc with them
   The list again: python3 -I tools/shared_clicks.py find S19A.csv DIALOGUES.csv > tools/shared-clicks.csv
 
+To time one voice against another, KEEP the rows: they all are overlaps, so without them overlaps are lost first (T-2538). Give the result as
+published, with the mark taken out of either coda, and with the two clicks a little apart. For the rhythm, the clicks or the pulse interval of
+single codas leave the rows out, and give both results.
+
 "S19A" is dswp-2014-2016-retagged-maor-2025.csv, "dialogues" is sperm-whale-dialogues.csv of S01. The lines belong to these versions of the files.
-One click has one caller, and the tables do not say which. What that does to a result: experiments/shared-click/README.md.
 Python 3.11 or later, standard library only."""
 
 import csv
@@ -22,7 +29,7 @@ FILES = {
     "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856": "S19A",
     "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2": "dialogues",
 }
-SAME = 1.0  # ms. Two marks nearer than this are one click (T-2524). Nearly all are nearer than 0.1 ms, the rounding of TsTo
+SAME = 1.0  # ms. Two marks nearer than this are one mark (T-2524). Nearly all are nearer than 0.1 ms, the rounding of TsTo
 GAPS = [f"ICI{k}" for k in range(1, 41)]
 COLUMNS = "table", "tag", "line", "click", "other_line", "other_click", "ms_apart", "overlap"  # 0: the two codas only touch
 
@@ -44,7 +51,7 @@ def marks(head, row):
 
 
 def shared(head, rows, ms=SAME):
-    """([(row, click, row, click, ms apart), ...], [(row, row), ...]): marks of two whales of one tag that are the same click, and all pairs
+    """([(row, click, row, click, ms apart), ...], [(row, row), ...]): marks of two whales of one tag that are the same, and all pairs
     of rows that overlap. The first row of each starts earlier, on a tie it stands earlier. Rows and clicks count from 0"""
     at = {k: n for n, k in enumerate(head)}
     tags = defaultdict(list)
