@@ -33,6 +33,25 @@ The rule gained 2.96% against continuation but lost **2.40%** against both histo
 
 Of 7,018 directed grid slots counted from time zero (including slots before both tags were present), 6,250 lacked the required regular histories, 52 failed the shared-mark screen and two lacked usable pressure histories. All 714 issued forecasts had pressure follow-up, including 382 with shorter and 332 with longer gaps. That is **357 paired windows**, with two forecasts per window. No future clicks were required. Removing groups 1 through 4 in turn from the averages without refitting leaves losses of 3.35%, 1.32%, 2.97% and 1.86% against both histories. These are sensitivity checks. Four groups with overlapping training sets do not give precise population uncertainty.
 
+## Which trains disappear before the forecast?
+
+[Selection audit after review](https://github.com/H1D/whales2human/blob/bf75729fadd3608ba43b8a219ee26cbc295d4b56/experiments/gap-order-depth/coverage-plan.md) · [Replay](../../experiments/gap-order-depth/README.md#selection)
+
+Of 7,018 directed slots, 6,178 had usable pressure on both tags through second 20. A had a regular train in the middle ten seconds on 2,644 and also in the first ten on 2,184. In **566** of these, B had no marks listed in those twenty seconds. Only 1,124 had both tags regular through the end of the cue.
+
+| Date | Both regular through 20 s | Both still regular at 20–30 s | Only A | Only B | Neither |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 29 Apr | 230 | 152 | 33 | 33 | 12 |
+| 2 Mar | 246 | 182 | 30 | 30 | 4 |
+| 19 Mar | 102 | 56 | 20 | 20 | 6 |
+| 31 Mar | 294 | 220 | 34 | 34 | 6 |
+| 1 Apr | 252 | 154 | 43 | 43 | 12 |
+| Total | 1,124 | 764 | 160 | 160 | 40 |
+
+**B failed the next regularity check in 200 of 1,124 directions.** In 190 there were marks that did not meet the rule. Only ten bins were empty. Neither situation establishes silence. The A-only and B-only totals match by construction because the roles swap. Requiring pressure first leaves 50 copy exclusions among the 764. The original order counted 52 copy exclusions before checking pressure on the full grid. Both routes give exactly the same 714 keys.
+
+Screening instead for possible copies just through second 20 removes 60 of 1,124, including two directions that passed the longer screen. Among the remaining 1,064, B fails regularity in 194. A prompt change that interrupts B's regular train can remove a case before we ever ask about depth.
+
 ## Could a smaller step save the rule?
 
 Let s be +1 for shorter gaps and −1 for longer gaps. Multiply the remaining forecast error (observed minus predicted approach) by s. Its weighted mean was +0.107780 m. Expanding the square, a step of w metres saves 2 × 0.107780 × w − w² in mean squared error, since no sign was zero. Even with hindsight the largest saving is **0.0116165 m²**, below the required 0.059284 m². This bound applies to the same constant signed adjustment and the same forecasts. It leaves other uses of the train open.

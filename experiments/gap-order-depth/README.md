@@ -82,3 +82,13 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/missing.py "$D/cla
 ```
 
 The two readers must agree on every issued key, forecast and available outcome. Expect RMS bounds within 0.0001 m of 2.74126 and 2.97682 m. The second of three speed thresholds is 2.79414 and 2.13875 m/s respectively. Margins compare the adjusted forecast to history, continuation, reversal and rotation in that order.
+
+## Selection
+
+[Plan](coverage-plan.md) · [Counts by date](../../theories/failed/gap-order-depth.md#which-trains-disappear-before-the-forecast). Same five pressure dates. Count regularity at 20 and 30 seconds before testing movement.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/coverage.py "$D/clall.txt" "$D/S06"
+```
+
+Expect 1,124 directed slots with both tags regular through 20 seconds, 764 through 30 seconds and 714 after screening. The recount uses separate pressure readers and mark bins, then checks the exact keys against the primary implementation.
