@@ -111,6 +111,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 
 [T-4600 · Triple flags on clips marked empty](empty-clip-audit/README.md) · [Exploratory plan](empty-clip-audit/plan.md) · [Exact check](empty-clip-audit/check.py). In a synthetic example, a missed start and a shared false alarm give the same probabilities for all 512 three-clip outcomes.
 
+[T-4576 · Ordered intervals and count forecasts](../theories/failed/ordered-rhythm.md) · [Plan](ordered-rhythm/plan.md) · [Replay](ordered-rhythm/run.py)
+
 [T-4250 · Can an echo pass for a click of a call?](echo-clicks/README.md) · [Rule](echo-clicks/echo_rule.py) · [Recount](echo-clicks/check.py), standard library. Expect `right among known 82%`.
 
 [T-4384 · Echoes checked by direction](echo-angles/README.md) · [Recount](echo-angles/check.py), standard library. Expect `right 23 of 34` with both lander depths.

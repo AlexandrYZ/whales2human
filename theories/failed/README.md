@@ -10,6 +10,8 @@
 
 [Row repair sensitivity](../../experiments/count-repair/README.md) · [#4604](https://github.com/DenisSergeevitch/whales2human/pull/4604) · Smaller loss, same zero optimum.
 
+[T-4576 · Ordered intervals failed to improve count forecasts on 14 reused dates](ordered-rhythm.md)
+
 A failed prediction rules out a particular explanation under particular conditions. A new sensor, a new population or a different prediction time may open a better test. Record how it differs.
 
 Looking for a question to test? The [map of the failed theories](../failure-map.md) groups these pages by what they asked and what stopped them.
