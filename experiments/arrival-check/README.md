@@ -168,6 +168,34 @@ the basis of four positive comparisons. They leave the original
 timing result and the two hypothetical insertions in #4683 intact.
 No source table changed.
 
+### Does the alternative need a different peak?
+
+[@abarsegov's independent reading](https://github.com/DenisSergeevitch/whales2human/pull/4896#issuecomment-8181922836)
+of the published tables identified **four** alternatives for 168
+and **two** for 220 for which no sensor's peak moves, even on
+rescanning. We repeated this stricter test on the recordings for
+every probe after recording a [local plan](fixed-plan.md). The
+numbers for these two probes and the original 16-sample results
+were already known. This extension is exploratory.
+
+Require every rescan index to equal its own original index exactly.
+All other sector rules stay fixed. At least one alternative remains
+for **33/48** gap wins, **11/13** without a nearby listing, and
+**224/249** visible controls. Both gap fractions exceed the planned
+one half. Omitting any one represented date gives 28/42 to 30/42
+for gap wins and 7/9 to 10/11 for unlisted wins. The zero-shift
+alternatives for 168 are at 0°, 45°, 90° and 315° around the ring.
+For 220 they are at 180° and 225°. The nominal minimum differences
+of squared correlations are 0.284552 on channel 3 and 0.553253
+on channel 2 respectively. Selection of a different sample is
+unnecessary for these ambiguities. Both edits remain hypothetical.
+
+Run `python -IB fixed.py "$TABLES" "$AUDIO"` as below. Compare
+[fixed.txt](fixed.txt) for all dates and counts. As a separate
+check, in a temporary copy of [verify.py](verify.py) replace
+`if new and max(abs(u-v) for u,v in zip(base,new[0]))<=16:`
+with `if new and base == new[0]:`. The resulting counts also agree.
+
 ## Inputs and replay
 
 All ten dates and both views were used in [#4679](https://github.com/DenisSergeevitch/whales2human/pull/4679)
