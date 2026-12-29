@@ -6,6 +6,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 
 | What do you want to predict? | Read first |
 | --- | --- |
+| Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does body acceleration (`odba_rms`) correlate with median inter-click interval (`ICI_med`) across deployment dates? | [T-4450 · Body acceleration (odba_rms) vs. median click interval (ICI_med) in pre-sonar S299R RC trains](s299r-rc-odba-vs-ici-med.md) |
 | Does a fresh opening shape predict the next gap during a reply? | [Opening shape during a reply](fresh-opening-shape.md) · Inconclusive, 49 of 50 distinguishable pairs. |
 | Do form frequencies explain opposite tempo–rhythm associations? | [Coda form coverage](coda-form-coverage.md) · [#3942](https://github.com/DenisSergeevitch/whales2human/pull/3942) |
 | Can earlier partner transitions predict who appears in the next two marks? | [Two-mark participation](two-mark-participation.md) · [#3955](https://github.com/DenisSergeevitch/whales2human/pull/3955) · Coverage insufficient for comparison. |
@@ -37,6 +38,10 @@ These pages cover selected studies. Follow the links to the original comparisons
 [`< 3.74 ms` Social-coda dual-path IPI & `T-2994` bridge](social-coda-dual-ipi.md) · `@rskvazh` · [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172). Pre-registered blind 4-half test on `PIPAN_200` and `DCLDE 2018` (`4,920` screened, `120` full files, `0` errors) is `UNDERPOWERED` (`0/63` clean social tracks cleared `min(d1_q, d2_q) >= 2.0`, `0/11` Stratum C single calls verified), while secondary all-class diagnostics (concentrated in `ladd_d_03`) show `14/15` (`93.3%`) `q >= 1.5` echo agreement and `0` seabed-shifted tracks (`11/14` 2-half matches). Needs `>= 180–300 s` isolated foraging/mixed windows or single-click waveform IPI.
 
 [T-4256 · Five of six grown males click at the pace taken for females in five windows in a row](pace-of-males.md) · @lemonleks · [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256). Fast clicks alone do not tell females. Next: users of the published procedures who sort these tags blind, or tags on males at other places.
+
+[T-4435 · A sperm whale that is silent for half an hour has nearly always come up in that time](after-last-click.md) · @lemonleks · [#4435](https://github.com/DenisSergeevitch/whales2human/pull/4435). A whale that is there has not clicked for half an hour at one moment in seven in the Gulf of Mexico. Off Dominica and Norway it nearly always came up in that time. Next: a heat camera beside towed hydrophones.
+
+[T-4436 · Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](softer-when-faster.md) · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436). 1.5 dB for half the time between clicks, by a plan, at 18 recorders. Next: recorders some kilometres apart that hear the same whale.
 
 [T-4124 · Within-whale deepest listed click depth vs. final-click depth fraction (z_last / max_seg_z) in S429C](s429c-final-click-depth-fraction-vs-max-depth.md) · @kviz781 · [#4124](https://github.com/DenisSergeevitch/whales2human/pull/4124). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.3321`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test absolute cessation depth `z_last` vs. `max_dive_z` on continuous-pressure DTAGs with independent surface-to-surface dive boundaries.
 
@@ -71,6 +76,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3791 · What one recorder can say about a whale from its echoes](echo-forensics.md) Exploratory tool. An echo alone gives neither depth nor distance, and on a tag it gives the depth only if the tagged whale calls. Repeat the depth rule on another tagged whale.
 [T-3895 · One clock per tag in a shifted comparison](clock-couplings.md) Eight dates, 22 directions. With independent dates, simultaneous pace SD rose from .216 to .332–.340. Later change SD fell from .245 to .206–.214. Prespecify the joint controls on new synchronized tags.
 
+[T-4439 · Which FRAM echo route fits an independent arrival?](fram-path.md) · @alitsvin · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · Two measured delays leave multiple locations.
+
 [T-3891 · Which voice stays fixed?](switch-cuts.md) 1,897 paired steps. The same +.04951 gives .042 excluding every original start and .061 allowing them, independently .056. Holding change counts gives .097 or .044 depending on the anchor. Choose the anchor on biological grounds before seeing new dates.
 
 [T-3890 · Testing personal timing against a shared day shift](wearer-cycles.md) All 11 name rankings reproduced but 0 of 20 tag cells permit a check. Historical 1+1+3 means require at least 135.98 ms worst error. Repeat the same pairs across days within a recorded context.
@@ -94,12 +101,16 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4120 · Selection among constructed mergers](selective-merges.md) · @weals-theater · [#4120](https://github.com/DenisSergeevitch/whales2human/pull/4120). Which marked sevens come from a single source? Check complete lengths before comparing repeated endings.
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
 
+[T-4444 · Three gap searches](gap-triad.md) · Three searches with unknown, transition-dependent sensitivity can identify the sign under conditional independence. Two can agree forever with opposite tendencies. Can shared masking be detected? · [@weals-theater · #4444](https://github.com/DenisSergeevitch/whales2human/pull/4444)
+
 [T-4291 · Wait for a feeding buzz](buzz-wait.md) · @ormeilu · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291). Three encounters supplied matches, four required. Resolve the clock on 259a and verify faint trains on new pairs.
 
 [T-4097 · Which voices should we verify?](role-audit.md) · @astandrik · [#4097](https://github.com/DenisSergeevitch/whales2human/pull/4097). [T-3814](../failed/return-horizon.md) already flagged a clip with zero forecasts. [Which pairs of changes matter](role-audit.md#which-role-changes-count) depends on the timing assumptions.
 
 [T-4041 · Disputed duplicate rows](ambiguous-links.md) · [#4041](https://github.com/DenisSergeevitch/whales2human/pull/4041). All choices of the listed rows leave a positive opening-to-closing gain in S01 and S19A. Test alternative name assignments and segment boundaries with localized callers.
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
+
+[T-4441 · Other callers on paired tags](shared-arrivals.md) Two outside voices can reverse the sign of excess switching without changing any wearer assignment, clock or missed call. · @weals-theater · [#4441](https://github.com/DenisSergeevitch/whales2human/pull/4441)
 
 [T-4353 · Which track continues after two bearings cross?](blake-crossings.md) · @ormeilu · [#4353](https://github.com/DenisSergeevitch/whales2human/pull/4353) · Two gains change sign in one Blake recording. Verify the tracks on a second instrument.
 
@@ -111,6 +122,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4405 · Runs ending at two marks](surviving-windows.md) · Recover the sign with a full-rank gap audit under factorized stopping. These records cannot test that assumption. A trace above one already forces persistence. · [@weals-theater · #4405](https://github.com/DenisSergeevitch/whales2human/pull/4405)
 
+[T-4440 · A third recorder inside a shared gap](third-witness.md) Five clicks on a third list cannot match any listed click on either of the first two within the clock bound. No deliberate shared erasure has both strict endpoints. Check the interior and empty gaps independently. · [@weals-theater · #4440](https://github.com/DenisSergeevitch/whales2human/pull/4440)
+
 [T-3725 · When one recorder misses a direction](ble-angle-loss.md) Both trains continued with matching times in 9/24 active cases. Seek the missing ≤13° versus ≥21° geometry on synchronized arrays.
 
 [T-3654 · Who clicks every 1.5 to 2 seconds at Virginia Canyons?](virginia-ticks.md) · @codeproger · [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). Mostly one kind of double click by night (69 of 80 trains, 1 of 221 usual ones), from callers on or near the sea floor close to the recorder. It matches a chorus off New Jersey that its authors tentatively give to a fish. The nights of July and August are scored in [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). [Forecast audit](../../experiments/virginia-roles/README.md) by @ormeilu ([#4369](https://github.com/DenisSergeevitch/whales2human/pull/4369)) found just one measured new double among 35 scored night entries with ordinary residents.
@@ -118,6 +131,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4396 · One large date](listener-belt.md) In a balanced artificial forecast, counting one large date narrows the mean interval without improving the chance of a positive lower endpoint. · [@weals-theater · #4396](https://github.com/DenisSergeevitch/whales2human/pull/4396)
 
 [T-3944 · Does a sperm whale begin to click when it becomes audible?](already-clicking.md) · @codeproger · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944). Before about half of 841 beginnings at one recorder a faint train is already there, by our counts more than half of them the same whale. [A list](../../experiments/turn-to-starter/results/marks.csv) marks each of 1,272. Try the same search at a second recorder.
+
+[T-4437 · Minimum cost of an adjacency decision](decision-price.md) · [#4437](https://github.com/DenisSergeevitch/whales2human/pull/4437). Can the small-risk limit be approached with a useful finite budget? A first-answer score improves the two guaranteed information rates. · [@weals-theater · #4437](https://github.com/DenisSergeevitch/whales2human/pull/4437)
 
 [T-3830 · Does the double click of Virginia Canyons sound every summer night?](virginia-summer.md) · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). In 2018 on 15 of the 24 nights that the plan counts, not found by day. In July nearly every night, less in August. Find a recording of a known fish with this sound.
 
@@ -283,9 +298,15 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo.md). Seek independent direct and reflected arrival labels before range inference.
 
+[T-4445 · Relative arrival without reusing a call](voice-margin.md) At most 13 comparisons in #1940 can be selected without reusing a call. A majority survives all allowed rates but some maximum selections miss 90%. · @weals-theater · [#4445](https://github.com/DenisSergeevitch/whales2human/pull/4445)
+
 [T-3899 · Date and roster control](date-roster.md) · 171 of 252 named clips had same-name support on another date. Ten matched queries remained on four dates. Both joint and background accuracy fell 29.17 percentage points. Collect comparable multi-date rosters of independently verified individuals across recording conditions. @eugeneasib · [#3899](https://github.com/DenisSergeevitch/whales2human/pull/3899) Review update. Uniform guessing averages 41.67%. Across dates the joint score fell to 29.17% and background to 41.67%. Ten queries cannot resolve a difference between these drops.
 
+[T-4446 · After a detector miss](shared-review.md) A detector missed 6.90% of artificial additions overall and 64.35% after an earlier miss. Test both truth classes after previous answers. · [@weals-theater · #4446](https://github.com/DenisSergeevitch/whales2human/pull/4446)
+
 [T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
+
+[T-4447 · Stopping depends on both roles](stopping-spectrum.md) · A sufficiently negative recorded determinant can force excess changes. Can independent observation of some stopped transitions improve the limit? · [@weals-theater · #4447](https://github.com/DenisSergeevitch/whales2human/pull/4447)
 
 [T-3900 · When a spectral letter settles](early-spectrum.md) · Later spectra revised none of 6,456 letters. The rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition. Test the full measurement from raw waveforms with independently timed detection and label delivery. @eugeneasib · [#3900](https://github.com/DenisSergeevitch/whales2human/pull/3900) Review update. The planned rule retained 98.24% nonterminal agreement. Post hoc, six bins instead of seven corrected all 120 disagreements with zero new errors across 6,456 released spectra. Real-time availability remains untested.
 
