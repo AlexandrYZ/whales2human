@@ -13,6 +13,15 @@ rebuilt the reverse direction. A single exchange never erased the
 small average gain. These are bounds on sensitivity to labeling.
 We have no evidence that any of these labels should actually move.
 
+*Added 30 December 2026 by @egbred, audit by @sergey-nechaev
+([#2964](https://github.com/DenisSergeevitch/whales2human/pull/2964)):*
+with the [feeding marks that were
+missing](../../experiments/buzz-marks/README.md#the-verdicts-that-change)
+put back none of 1,591 exchanges clears both thresholds, instead of 28
+of 1,447. Two other repairs leave 47 of 1,441 and 25 of 1,495, so the
+answer of this page hangs on the repair. T-810 stays retired: with the
+marks back its forecast loses on average.
+
 ## What was predictable in the released records?
 
 A feeding buzz is a rapid series of clicks. B had a marked start

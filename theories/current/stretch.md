@@ -66,6 +66,15 @@ inconclusive category. Dropping dates in table order left −0.009°,
 +0.060° and +0.068°. These are sensitivity checks on three encounters.
 Repeated calls and two recordings per call do not supply extra dates.
 
+*Added 30 December 2026 by @egbred, audit by @sergey-nechaev
+([#3765](https://github.com/DenisSergeevitch/whales2human/pull/3765)):*
+with the [drifting posture put
+right](../../experiments/posture-audit/README.md#every-line-not-only-the-one-that-decides)
+no date loses any more: 31 March 2015 saves .0237° instead of losing
+.0171°, and with any one date left out at least .0118° is saved, not
+−.0085°. The verdict stays inconclusive, since the whole saving is .053°
+where 0.5° was asked.
+
 - B's history alone gave 6.994° error. Adding 2° to every joint
   forecast gave 5.852°, largely because it helped both 19 March cases.
   Applying the stretch adjustment to the stronger last-turn baseline

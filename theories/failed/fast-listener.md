@@ -6,6 +6,15 @@ later in **0 of 9** fast cases and **2 of 28** slower ones. Both movements
 came from one tag on one day. The prediction failed on these recordings.
 There is too little independent evidence to tell how often it works elsewhere.
 
+*Added 30 December 2026 by @egbred, audit by @sergey-nechaev
+([#2669](https://github.com/DenisSergeevitch/whales2human/pull/2669)):*
+with the [drifting posture put
+right](../../experiments/posture-audit/README.md#by-the-letter-only) the
+gain is +.00029 instead of −.00002. The plan fails a gain of zero or
+less and calls one below .01 inconclusive, so by its letter this is now
+inconclusive. It is no support: with the second release of the calls it
+stays below zero, and no fast opening comes before a deeper move.
+
 The [annotation audit](listener-clock.md) found an apparent fifth click
 only 0.3 µs after the fourth in a second release. Counting near-coincident
 marks once recovered the same 37 opportunities and both movements.

@@ -9,6 +9,15 @@ an explicit nonfocal label reverses the average but leaves the gain
 dependent on individual dates. The data do not settle whether the
 wearer responds.
 
+*Added 30 December 2026 by @egbred, audit by @sergey-nechaev
+([#2669](https://github.com/DenisSergeevitch/whales2human/pull/2669)):*
+with the [drifting posture put
+right](../../experiments/posture-audit/README.md#by-the-letter-only) the
+error no longer rises: .515220 without the cue, .515217 with it. The
+plan retires a saving of zero or less, so by its letter this is now
+inconclusive. It is no support, for four of six dates still lose, though
+two losses below (all 132 decisions, 27 calls) become small gains.
+
 ## What was transferred?
 
 [#18](https://github.com/DenisSergeevitch/whales2human/pull/18)

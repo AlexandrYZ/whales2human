@@ -259,6 +259,16 @@ perturbations. A change of sign this small is weak evidence about
 direction. Omitting 091a leaves the same −0.003738 in either scenario.
 The full panel's overall gain survives both shifts.
 
+*Added 30 December 2026 by @egbred, audit by @sergey-nechaev
+([#2669](https://github.com/DenisSergeevitch/whales2human/pull/2669)):*
+with the [drifting posture put
+right](../../experiments/posture-audit/README.md#by-the-letter-only) the
+gain at +11.27 s is +.0000031 instead of −.0000053, so by its letter the
+prediction holds. Two more tiny losses on this page turn round, −.000037
+to +.000234 and −.0006 to +.0001. None of this is support: without 091a
+the gain stays negative, and the calibrated forecast still misses its
+planned margin.
+
 On the 20 filtered 091a calls alone, repeating the wearer's recent
 turn rate beats the cut at both offsets. The original mean losses are
 0.203159 for repetition, 0.492290 for the cut and 0.573693 for the
