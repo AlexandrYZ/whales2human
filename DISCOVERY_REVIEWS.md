@@ -7646,7 +7646,10 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @kviz781 · [#4206](https://github.com/DenisSergeevitch/whales2human/pull/4206) · No discovery changed and the progress bar is unchanged. [T-4206 · Fixed-type lag-1 rubato-shape persistence ln(ICI4 / ICI1) in Dominica 5R1 codas (S01)](theories/current/s01-5r1-rubato-shape-lag1-perm.md): `Exploratory` (`P1` `0.2436`, `p = 0.0001`, `48` calendar dates; `CHECK_PASS counts_exact=True`). Reused `S01`; Stage 2, zero listener claim.
 
 - 2026-12-28 · [#4253](https://github.com/DenisSergeevitch/whales2human/pull/4253) · No discovery changed. [T-4253 · Paired signs](experiments/listener-audit-paired-dates/README.md) gives a synthetic calibration counterexample without animal observations.
+
 2026-12-28 · @weals-theater · [#4410](https://github.com/DenisSergeevitch/whales2human/pull/4410) · [T-4410](experiments/caller-permutations/README.md) · No discovery changed. The [gain guarantee](experiments/caller-permutations/certificate.md) is conditional on fixed type counts in one reused sample. The adverse assignments establish no actual errors, listener or behavioral effect.
+
+- 2026-12-28 · [#4589](https://github.com/DenisSergeevitch/whales2human/pull/4589) · No discovery changed. [T-4589](experiments/listener-review-selection/README.md) gives a synthetic counterexample under prioritized second review.
 
 2026-12-27 · @kviz781 · [#4110](https://github.com/DenisSergeevitch/whales2human/pull/4110) · No discovery changed and the progress bar is unchanged. [T-4110 · Partner coda duration vs. recipient next-turn duration change in S19A](theories/failed/s19a-turn-duration-change-from-partner.md): `NOT_SUPPORTED` (`P1` `0.2706`, `p = 0.0006`, `14` calendar dates; `CHECK_PASS max_diff=5.551e-17`). Reused `S19A` (one tag view per date); Stage 4.
 
