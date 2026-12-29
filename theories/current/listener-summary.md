@@ -92,6 +92,8 @@ On the reused T-2911 click records, the retrospective hunt-start flag gave 16 hi
 
 **Follow-up across recordings, 25 December.** [T-2310](../../discoveries/own-pace.md) compared earlier histories for tracks heard again. Starting with two tracks instead, [T-2930](../failed/forward-pace.md) could check the next pace in only 165 of 386 cases. Giving the other track a fifth of the forecast lost per check and gained per date. Neither interval excludes zero.
 
+[A smaller weight learned in 2022](../failed/pace-weight.md) raised error from 13.02 to 13.75 on 101 later matches. On those links every positive weight up to a fifth lost. Changing three links allowed a small gain near zero weight.
+
 On 93 cases with both earlier and later matches, the other track helped estimate the past more than the future. [Removing the earlier match from local history](../failed/pace-time-direction.md) slightly widened the gap (1.011 to 1.084 points). The matches still depend on which tracks were heard again.
 
 [Forward pace follow-up](../failed/forward-pace-file-coverage.md). The published recording manifests attest a file start in 37 of 45 forecast windows with no later pace row. Sampled files alone cannot show whether the proposed listener continued hunting.

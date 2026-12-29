@@ -66257,6 +66257,19 @@ python3 -I $E/second.py $P
 
 About a minute in all. Expect `left  23, expected  28.6, ratio 0.81, p 0.426` and `VERDICT NOT SHOWN`. Without `--score` the first program prints the counts and the power. Fixed seeds, no manual step.
 
+## T-2930 · Can a smaller contribution from another hunter help?
+
+@ivan-magda · [#5059](https://github.com/DenisSergeevitch/whales2human/pull/5059) · [Result](../theories/failed/pace-weight.md) · [Plan](pace-weight/plan.md) · [Scores and misses](pace-weight/output.txt)
+
+From the repository root with Python 3.12, NumPy and SciPy, using the 13 checked-in [T-2930 tables](forward-pace/tables.sha256).
+
+```sh
+python3 -IB experiments/pace-weight/score.py
+python3 -IB experiments/pace-weight/check.py
+```
+
+Expect a weight of 0.19402919 on 64 matches in 2022 and a gain of −0.72428214 on 101 later matches. Both readers give −0.4353703925 as the largest later gain at that weight over the permitted assignments.
+
 ## T-2930 · Forecast pace before knowing whether the track returns
 
 @khakhulin · [#2930](https://github.com/DenisSergeevitch/whales2human/pull/2930) · [Result](../theories/failed/forward-pace.md) · [Plan](forward-pace/plan.md) · [Replay and independent reconstruction](forward-pace/README.md#replay)

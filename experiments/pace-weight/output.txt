@@ -36,6 +36,9 @@ Changes=1 max slope=-0.72363095
 Changes=2 max slope=-0.07365014
 Extreme 2023 938 gain=-16.32009450
 Extreme georges2024 697 gain=+9.59684095
+omit-2023-recorder 77/170 gain=-0.56221426 slope=-0.10630613
+loud-at-issue 25/32 gain=-0.51627334 slope=+1.74437213
+also-loud-at-match 18/32 gain=-0.73616418 slope=+2.32420814
 Date issued checked gain_at_frozen_weight (2022 in sample)
 2022-05-01 3 0 -
 2022-05-02 2 1 +9.71471354

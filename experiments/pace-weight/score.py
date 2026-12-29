@@ -179,6 +179,32 @@ def identity(rows, sent, options, weight):
         print("Extreme", *rows[j].key, f"gain={g[j]:+.8f}")
 
 
+def sensitivity(sent, weight):
+    """Post hoc fault checks. Do not change any issued forecast."""
+    snr = {}
+    for prefix in sorted({v[1] for v in FILES.values()}):
+        table = PARENT.parent / "aeon" / (prefix + "pace.csv")
+        with table.open() as f:
+            snr[prefix] = {j: float(q["snr"]) for j, q in enumerate(csv.DictReader(f), 2)}
+
+    def loud(i, track):
+        return snr[FILES[i.name][1]][track.line] >= 20
+
+    later = [i for i in sent if i.t.year > 2022]
+    both = [i for i in later if loud(i, i.a) and loud(i, i.b)]
+    for label, selected in [("omit-2023-recorder", [i for i in later if i.name != "2023"]),
+                            ("loud-at-issue", both), ("also-loud-at-match", both)]:
+        rows = [i for i in selected if sent[i][1] and
+                (label != "also-loud-at-match" or loud(i, sent[i][1]))]
+        if not rows:
+            print(label, "no checks", len(selected), "issues")
+            continue
+        r, d = arrays(rows, sent)
+        start = np.mean([slope(x, z) for x, z in zip(r, d)])
+        print(f"{label} {len(rows)}/{len(selected)} gain={gain(r,d,weight).mean():+.8f}"
+              f" slope={start:+.8f}")
+
+
 def main():
     sent, options = rebuild()
     early = [i for i in options if i.t.year == 2022]
@@ -189,6 +215,7 @@ def main():
         print(label)
         diagnose(rows, sent, options)
     identity(later, sent, options, w)
+    sensitivity(sent, w)
     print("Date issued checked gain_at_frozen_weight (2022 in sample)")
     for t in sorted({i.t.date() for i in sent}):
         daily = [i for i in options if i.t.date() == t]
