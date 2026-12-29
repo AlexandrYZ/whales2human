@@ -40,7 +40,25 @@ Made-up, untidy echoes should usually pass. With the first count only 5 of 20 ma
 - Two microphones picked out a whale 378 times, 108 could be checked.
 - A track is not a whale. Two evenings, one region.
 - The four-buoy place shares the arrival times with the pair. It does not share the echoes.
-- Looked at afterwards: two microphones chose the same clicks as four buoys in 44% of cases. Where half or more agreed, 53% of places were within 200 m against 30% for the control (38 cases). Elsewhere 28% against 25%. So sorting may be the weak link. That is a hint.
+
+## Looked at afterwards, on the same sound: the likely reason
+
+These are ideas for a new test, no confirmation.
+
+**The mirror.** Two microphones cannot tell the two sides of their line apart, unless the seabed slopes. Within 1.5 km the seabed (5 to 95%) ran from 81 to 399 m on 1 January and from 237 to 343 m on 11 January, nearly flat under the buoys. Where the mirror place was over 400 m away, the right side was chosen in 30 of 63 cases.
+
+| 11 January, place within 200 m, tracks equal | Echoes | Sound before the clicks |
+| --- | ---: | ---: |
+| Of the whale | .37 | .24 |
+| Of the whale or its mirror place | .67 | .39 |
+| The same, only clicks that four buoys confirm | .81 | .31 |
+| Three microphones, clicks sorted by four | .94 | .72 |
+
+- Whale or mirror, echoes minus control: +.28 (95% over tracks .05 to .52), and +.50 (.24 to .74) with confirmed clicks.
+- Three microphones without echoes: .80, typical miss 109 m, against 73 m with echoes (59 places, 17 tracks). The four-buoy place shares arrival times with them. Their 90% area held it only 75% of the time, so the echo weight is too high there.
+- Two microphones picked 45% surely right clicks. A straight line in time and loudness raised that to 57% at most.
+
+Programs: `ladder.py`, then `mirror.py two|confirmed|four`, `mirror_sum.py`, `three.py`, `sorter.py`.
 
 ## Count it again
 
@@ -63,4 +81,4 @@ python3 whale2_merge.py jan11 fwd fwd
 
 ## Next
 
-A click sorter for two microphones that is tested alone, before a third evening. We do not plan it now. Anyone may take it.
+Three microphones with a lower echo weight, set on this sound, then one locked test on sound not opened yet, against three microphones without echoes and against the sound before the clicks. A better click sorter for two microphones is open to anyone.
