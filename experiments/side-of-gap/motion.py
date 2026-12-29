@@ -11,7 +11,7 @@ C3, C10 = np.cos(np.radians([3., 10.]))+1e-9
 
 
 def readers(folder):
-    for row in (HERE/'readers.sha256').read_text().splitlines():
+    for row in (HERE/'project-files.lock').read_text().splitlines():
         ref, name = row.split()
         with (folder/name).open('rb') as f:
             if file_digest(f,'sha256').hexdigest()!=ref:
