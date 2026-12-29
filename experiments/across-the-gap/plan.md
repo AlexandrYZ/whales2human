@@ -163,3 +163,29 @@ after excluding **both** members of every such pair (same target and file,
 q difference ≤128 samples) and separately with just the earliest gap by
 target a then witness M per file pair and target. These are extra
 diagnostics prompted by the roster.
+
+### 29 December 2026 · follow the gates after seeing the first scores
+
+The independent pass found 1,172 hits at q, 534 at linear and just 91 hits
+with the entire q search below the power gate. Before counting downstream
+rejections, add a descriptive audit of what the word *gap* means here.
+Do not change the original decision. This is a post-result question.
+
+For each ±64-sample q window record how far **any** original target
+candidate gets. Stop at the first empty stage in the order below.
+
+1. Any energy above 15 times its original noise.
+2. Any such local maximum using the same ties.
+3. Any detection retained after the 128-sample spacing competition.
+4. Any row passing uncalibrated usable.
+5. Any passing calibrated directions, SNR and correlation.
+6. Any also passing the centroid cut.
+7. Any also in the 6° cone at a. This last count should always be zero.
+
+Give the breakdown for hits and misses. Also flag an in-cone candidate
+before the centroid cut and measure the smallest angle from a among
+ordinary picks when present. Show the main comparison again on the
+stricter subset where **none** of q, halfway, linear or mirror has any
+ordinary detection in its ±64-sample window, in **any** direction.
+Apply that restriction symmetrically. No new decision threshold, model
+tuning or claim that a rejected peak was the same physical pulse.
