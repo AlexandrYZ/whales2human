@@ -18,6 +18,12 @@
 
 [T-4511 · Count-controlled shape transport and role specificity](shape-affinity-transfer/README.md) · [#4511](https://github.com/DenisSergeevitch/whales2human/pull/4511) · [Frozen plan](shape-affinity-transfer/plan.md) · [Aggregate results](shape-affinity-transfer/result.json) · [Independent replay](shape-affinity-transfer/check.py). A: 3,868 Pacific cases, +0.03446 nats within count; 276 Dominica cross-role cases, +0.01114 over local baseline, 5/9 days improve vs transferred count. B: +0.01698 vs own-role factor, +0.00869 vs count baseline; only 1/199 shape decoys worse. Both frozen gates failed.
 
+[T-4528 · Joint marked feeding-state forecast and synchronization feasibility](joint-feeding-state/README.md) · [#4528](https://github.com/DenisSergeevitch/whales2human/pull/4528) · [Plan](joint-feeding-state/plan.md) · [Results](joint-feeding-state/result.json) · [Independent check](joint-feeding-state/check.py). Under-supported: 585 paired windows, four dates (three supported). J 0.960041 to D 0.960674 nats; no incremental association gain. Coverage 144 exact-grid windows; 1,911 within 30 s, not scored. 14,400 synthetic prospective realizations show the design needs substantially more independent coverage.
+
+[T-4529 · Exact group-level design for two content-specific playback contrasts](causal-specificity/README.md) · [#4529](https://github.com/DenisSergeevitch/whales2human/pull/4529) · [Plan](causal-specificity/plan.md) · [Results](causal-specificity/result.json) · [Independent check](causal-specificity/check.py). Design only: historical 4 groups, 66 bouts; aggregate post/pre cessation 10/31 vs 8/32. Four independent paired groups cannot attain one-sided .05. Hypothetical 80% directional probability requires 23 groups for conservative joint power ≥80%; no new causal claim.
+
+[T-4530 · Does received acoustic density distinguish projected visual overlap?](multimodal-overlap/README.md) · [#4530](https://github.com/DenisSergeevitch/whales2human/pull/4530) · [Plan](multimodal-overlap/plan.md) · [Results](multimodal-overlap/result.json) · [Independent check](multimodal-overlap/check.py). Under-supported: 29 eligible windows in two camera groups; 16 + 1 matched pairs; equal-group rank fraction 0.28125, shuffle p=.68. Projection is not contact or source identity.
+
 [T-4022 · Short-to-long coda fragments](short-long-motifs/README.md) · [#4022](https://github.com/DenisSergeevitch/whales2human/pull/4022) · [Frozen plan](short-long-motifs/plan.md) · [Results](short-long-motifs/result.json) · [Independent replay](short-long-motifs/check.py). 779 unseen-position predictions, ordered 1.65711 bits/gap vs 1.31702 even pace; failed joint gate. 4,674 independent model predictions verified.
 
 [T-4240 · Fixed copying weights](../theories/failed/copy-weight.md) · [Plan](count-at-entry/weight-plan.md) · [Context test](count-at-entry/context-plan.md)
@@ -18955,6 +18961,9 @@ It prints the same implementation check, per-clan counts, verdicts, field-effort
 ## Companion-date intake gate and arrival-gap separation floor
 
 [Plan](companion-intake-plan.md) · [support audit](companion_support.py) · [synthetic power check](companion_power.py) · [arrival-gap floor](arrival_gap_floor.py) · [theory](../theories/current/companion-addressee.md).
+
+[Selection check](companion-selection.md) · [Worked example](../theories/current/companion-addressee.md#stage-b-what-to-record-before-the-physical-checks): which opportunities to record before the Stage B checks. No recordings needed.
+
 Keep external inputs outside the checkout. Download [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) and [S82R Results.xlsx](../SOURCES.md#s82r-recording-identifiers) into `$D/S82R`. Both scripts verify pinned SHA-256 hashes and keep real acoustic form-vs-companion distances strictly blind.
 
 ```sh
@@ -37789,7 +37798,10 @@ Expect 19 recordings, 472 codas, `m` 1.1674 s. End window 90/64.34 = 1.399 [1.11
 ## Phase response
 
 [Plan](phase-response-plan.md) · [analysis](phase_response.py) · [independent recount](phase_response_check.py) · [result](../theories/failed/phase-response.md).
-Use the S01 and S05 CSVs above, the 27 S04 sheets in `$D/S04` and the
+
+[Follow-up check](phase-response-control.md) · [Worked example](../theories/failed/phase-response.md#when-to-forecast-the-future-cue): updating the forecast can remove a shared timing shift from the future cue. No recordings are needed for this calculation.
+
+For the original analysis, use the S01 and S05 CSVs above, the 27 S04 sheets in `$D/S04` and the
 [S19A](../SOURCES.md#s19a-retagged-deployment) CSV directly in `$D`. All are SHA-256 checked.
 Standard library, plus `xlrd==2.0.2` for `--sample confirm`.
 
