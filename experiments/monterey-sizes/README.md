@@ -13,20 +13,24 @@
 
 *Points: how far the model's share of days with whales lies from the recorded one, over all months and both places (root mean square).*
 
-This does not say that only the males move. It says that the question is open. **And there is something new in the same data: [in winter the whales click faster](#in-winter-the-whales-click-faster).**
+This does not say that only the males move. It says that the question is open. **And there is a lead in the same data: [in winter the clicks come faster](#in-winter-the-clicks-come-faster).**
 
-## In winter the whales click faster
+## In winter the clicks come faster
 
-We took the even trains of clicks of every day from August 2015 to December 2022, without 2016, which was [made with other settings](https://github.com/lemonleks/whales2human/blob/research/monterey-2016/experiments/monterey-2016/plan.md). They make 257 visits of whales ([`pace.py`](pace.py), [the days](pace-days.csv)):
+We took the even trains of clicks of every day from August 2015 to December 2022, without 2016, which was [made with other settings](https://github.com/lemonleks/whales2human/blob/research/monterey-2016/experiments/monterey-2016/plan.md). Days with trains at most two days apart are one visit, and each visit has one vote ([`pace.py`](pace.py), [the days](pace-days.csv)):
 
 | | November to April | May to October |
 | --- | ---: | ---: |
 | Days with trains | 39% | 22% |
-| Time from click to click, mean of the visits | 0.74 s | 0.83 s |
+| Visits | 144 | 113 |
+| Time from click to click | 0.74 s | 0.83 s |
+| Visits slower than 1.2 s | 6 | 17 |
 
-In winter the time is 10% shorter (95% limits 2 to 17%, visits drawn anew), and so it was in six of seven years. The study's own table of clicks says the same, 0.76 and 0.83 s as the means of its months. The study finds no change with the season. It compares twelve months at once, with one number for each of 89 months, and this can miss much.
+In winter the time is 10% shorter (95% limits 2 to 17%, visits drawn anew). It is shorter in all five years that are nearly complete, May 2017 to April 2022, on both hydrophones (16 and 9%), and in the study's own table of clicks, 0.76 against 0.83 s as means of the months. The study finds no change with the season. It compares twelve months at once, with one number for each of 89 months, and this can miss much.
 
-**Who comes in addition in winter?** Suppose the whales of summer are there in winter too and click as before. Then the days that winter has more have a pace of 0.65 s (0.57 to 0.74). On tags females click at 0.49 s (from 0.43 to 0.60), large males at 0.70 s (from 0.53 to 0.84). So it could be large males alone, or males and females together, but not females alone. Whales also change their pace with the depth of their food. So this is a hint, not a count of heads.
+**Most of the difference comes from a few very slow visits.** Without the 23 that are slower than 1.2 s it is 2.5%. They really are slow. In the sound of 44 such trains, from five days of 2015 to 2017, nothing stands halfway between two clicks, so no second click was missed ([`between.py`](between.py)).
+
+**What it means we do not know.** Other whales may come in winter, or the same ones may hunt in another way. And one cannot take summer from winter to find who comes in addition: the visits last longer in winter, and on a day more than one whale can be heard.
 
 **It is not a test yet.** We saw it while we were checking the study. The test is on the sound of 2023 to 2026, in which nobody here has looked at the pace. [Its plan is public.](plan-pace.md)
 
@@ -72,7 +76,7 @@ We took the authors' own simulated tracks and let some of the 50 that stay live 
 
 - With 25 to 35 of the 50 in the north it is 13.9 to 14.9 points off, a little better than the favoured model
 - The gain is all in the north. Off Monterey it fits worse than the favoured one, 14.6 against 9.9 points with 30 in the north
-- The favoured model gains as much from a small change. If its northern hydrophone hears a fifth further, it is 13.1 points off
+- The favoured model gains from a small change too. If its northern hydrophone hears a fifth further, it is 13.1 points off
 
 These changes are trials, not estimates of where females live or how far clicks can be heard. **But the order of the models depends on them, so the fit does not decide between the two.**
 
@@ -110,10 +114,11 @@ git clone https://github.com/woestreich/cachalot_seasonal && git -C cachalot_sea
 python3 figure4.py cachalot_seasonal/outputs/files/acoustic_outputs figure4.png
 python3 model.py cachalot_seasonal model.png
 python3 humps.py cachalot_seasonal/data/BLED humps.png
-python3 pace.py cachalot_seasonal/data/BLED pace-days.csv
+python3 pace.py old cachalot_seasonal/data/BLED pace-days.csv
+python3 between.py cachalot_seasonal/data/BLED
 python3 north.py AllSites_HourlyBinaryData.csv
 python3 sizes.py tags clall.txt
 python3 sizes.py try clall.txt
 ```
 
-You need numpy, scipy, pandas, numba and matplotlib. Data: William Oestreich and others, MIT licence, [S470O](../../SOURCES.md#s470o-monterey-catalogue). Natalie Posdaljian and others, CC0, [S2672G](../../SOURCES.md#s2672g-gulf-of-alaska-recorders). Tiago A. Marques and the tag teams, [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), no licence, so only numbers for whole groups stand here. Eight of the tags on females are repeats on the same animals. The finder of trains is by @yesetsissenov. GPT-6.3 Astra found what Figure 4 is made of and where the model keeps its whales, and attacked this page twice. We checked both findings with programs of our own.
+You need numpy, scipy, pandas, numba and matplotlib. Data: William Oestreich and others, MIT licence, [S470O](../../SOURCES.md#s470o-monterey-catalogue). Natalie Posdaljian and others, CC0, [S2672G](../../SOURCES.md#s2672g-gulf-of-alaska-recorders). Tiago A. Marques and the tag teams, [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), no licence, so only numbers for whole groups stand here. Eight of the tags on females are repeats on the same animals. The finder of trains is by @yesetsissenov. GPT-6.3 Astra found what Figure 4 is made of and where the model keeps its whales, and attacked this page three times. We checked both findings with programs of our own.
