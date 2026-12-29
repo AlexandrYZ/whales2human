@@ -68425,3 +68425,14 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4894 · Log ratio ln(ICI4 / ICI3) vs. total duration in 6-click Pacific codas (S02) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s02-6click-ici43-vs-dur.md) · [Frozen plan](s02-6click-ici43-vs-dur/plan.md) · [Score](s02-6click-ici43-vs-dur/score.py) · [Independent check](s02-6click-ici43-vs-dur/check.py) · [PR #4894](https://github.com/DenisSergeevitch/whales2human/pull/4894)
+
+```bash
+python3 experiments/s02-6click-ici43-vs-dur/score.py --self-test
+python3 experiments/s02-6click-ici43-vs-dur/score.py --data-dir "$DATA_DIR" --json-out /tmp/s02-6click-ici43-vs-dur.json
+python3 experiments/s02-6click-ici43-vs-dur/check.py --data-dir "$DATA_DIR" --json-in /tmp/s02-6click-ici43-vs-dur.json
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0169` (`p=0.6285`, `130` dates, `2909` codas), `CHECK_PASS max_diff=4.163e-17`.
