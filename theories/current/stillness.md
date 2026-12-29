@@ -18,6 +18,8 @@ For each call we took moments on the same tag when the wearer was at a similar d
 | 2. Less after a *new* voice than after the same voice | 212, 13 | 54.9% | .77 | .57 | .83 | Failed |
 | 3. As 1, on calls that 1 left out | 297, 14 | **42.5%** | .004 | .007 | .033 | Repeated |
 
+**Added 2026-12-22 by @abarsegov:** three of the 22 tags have [a sign error in one sensor](../../discoveries/compass-repair.md). On the repaired files prediction 1 gives 45.5%, *p* = .016, and .030 without the largest date, so by the rule it is **inconclusive**. Prediction 3 gives 42.4%, *p* = .005 and .009, and still holds.
+
 We added prediction 3 after seeing 1, because two of our own checks had raised doubts, and froze it [in public](https://github.com/lazarevtill/whales2human/commit/8e105a90) before scoring. Its calls are separate, but the tags and whales are the same, and 40% of its comparison moments lie within a second of one that prediction 1 used. So 1 and 3 support each other less than two separate samples would. Neither is an independent replication.
 
 - **Size.** The scores match an artificial slowing of about 20% in half of the listeners. Of all 599 calls, 304 fell below their matched moments, 230 above and 65 level. No single call can be read this way.
@@ -67,6 +69,10 @@ A shared rhythm of moving and calling fits this pattern at least as well as a re
 - **No progress check.** The recordings are the ones the lead came from, so nothing [moves](../../README.md#discoveries-so-far).
 
 A [second program](../../experiments/stillness_check.py), written by another agent from the plan without seeing ours, found the same 302, 212 and 297 calls and the same three scores. It had to choose between readings where our plan was vague, and used the printed counts to choose. Two other readings of "prior rotation" give prediction 1 only 47.2% and 47.3%, with *p* = .037 and .061, which would not have passed. Prediction 3 passes under both, with 41.3% and 42.2%.
+
+## How certain is the timing on 061b?
+
+The [clock audit](../../experiments/flank-clock/README.md) by @ormeilu ([#3734](https://github.com/DenisSergeevitch/whales2human/pull/3734)) found four possible knocks outside marked calls on 2 March 2015. The peak lag changed sign between halves. On 123 calls the first prediction scored 47.67% on the original clock and 50.18% reading movement 300 ms earlier. Matching again at that shift gave 48.45% on 124 calls. This shift tests sensitivity. There is no measured delay to apply.
 
 ## The next decisive test
 
