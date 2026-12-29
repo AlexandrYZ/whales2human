@@ -2,6 +2,20 @@
 
 [Result](../../theories/failed/gap-order-depth.md) · [Plan](plan.md) · [Later clock diagnostic](clock.md) · [#4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · @H1D with OpenAI Codex
 
+Start with the primary commands below. Each follow-up reuses the same inputs unless it names extra files. The original prediction and exclusions remain fixed.
+
+| Question | Results | Commands |
+| --- | --- | --- |
+| Did the step help on two later dates? | [205 scored of 227](transfer.md) | [Later dates](#later-dates) |
+| Could the 22 missing depths reverse those comparisons? | [Possible completions](missing.md) | [Missing outcomes](#missing-outcomes) |
+| Does the clock shift change the train? | [Review](../../theories/failed/gap-order-depth.md#which-clock-moved) | [Review checks](#review-checks) |
+| Could a larger change carry a stronger cue? | [Monotone bound](shape.md) | [Nonlinear bound](#nonlinear-bound) |
+| Does the most promising fit work on other pressure pairs? | [231 more forecasts](camera.md) | [Three camera pairs](#three-camera-pairs) |
+| Could the test miss a known signal? | [Constructed cases](sensitivity.md) | [Conditional sensitivity](#conditional-sensitivity) |
+| Which encounters can enter? | [Counts before prediction](../../theories/failed/gap-order-depth.md#which-trains-disappear-before-the-forecast) | [Selection](#selection) |
+
+## Primary forecast
+
 From repository root, use an external directory `$D`. Tested with Python 3.12.13, NumPy 2.2.6, SciPy 1.15.3 and pandas 2.2.3. No random draws. Run without Python optimization so hash and regression checks remain active.
 
 * Follow [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) to the “Related Files” link in Tiago A. Marques's [2024 supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd). Save the original `clall.txt` as `$D/clall.txt`, preserving CRLF. Credit the Dominica Sperm Whale Project and tag annotation teams. Separate terms unclear, local analysis only. The shared reader inventories extra tags. Only the ten in the primary plan enter its selection or scoring. Follow-ups name their additional inputs below.
