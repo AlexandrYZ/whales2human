@@ -47,6 +47,12 @@
 
 2026-12-28 · @loglapa with Codex · [#4431](https://github.com/DenisSergeevitch/whales2human/pull/4431) · No discovery changed. T-4431 · [Pace slope interpretation](experiments/pace-slope-check/README.md) clarifies a coefficient in #2671. Estimates and the #2310 verdict stand.
 
+2026-12-28 · @loglapa with Codex · [#4432](https://github.com/DenisSergeevitch/whales2human/pull/4432) · No discovery changed. T-4432 · [Search screen and rejected travel predictions](experiments/search-mask-complement/README.md). Opposite rankings on two of four dates in #472 and #3940. Selection audit only. No verified arrival.
+
+2026-12-28 · @loglapa with Codex · [#4433](https://github.com/DenisSergeevitch/whales2human/pull/4433) · No discovery changed. T-4433 · [Replay note corrections](experiments/replay-note-fixes/README.md). 40 P1 pairs corrected and 14 shell blocks restored upstream. One link and 11 shell blocks still need patches. Documentation only. No scientific verdict changed.
+
+2026-12-28 · @loglapa with Codex · [#4449](https://github.com/DenisSergeevitch/whales2human/pull/4449) · No discovery changed. T-4449 · [Next-minute depth in later histories](experiments/paired-step-consistency/README.md). All 27/27 and 6/6 marked endpoints recur in both directions, compared with 85/93 unmarked endpoints in either. Design constraint only. No verified arrivals.
+
 2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
 
 2026-12-28 · @weals-theater · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397) · [T-4397](experiments/echo-mirror/README.md) · No discovery changed. The Gulf count reproduced. A paired test on reused encounters missed its forward advantage criterion. Caller and recipient remain unassigned.
@@ -7150,6 +7156,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @raphaelorlev · [#3946](https://github.com/DenisSergeevitch/whales2human/pull/3946) · No discovery changed. [T-3946 · Choosing a baseline for hunting clicks](theories/current/quiet-baseline.md) lowered control error by 5.78% against the strongest fixed rule. The onset estimate remains uncertain. No progress check changed. One fitted recent count did better after review, saving 7.03%.
 
 2026-12-28 · @ormeilu · [#4305](https://github.com/DenisSergeevitch/whales2human/pull/4305) · No discovery changed. [T-3274 · Background carried with slow clicks](experiments/slow-probes/README.md) tests detector recovery over 250 ms on two reused clips. Only May met the five-point threshold. Neither a listener response nor a change to the one-minute result follows. No progress check changed.
+
+2026-12-28 · @Serouce · [#4442](https://github.com/DenisSergeevitch/whales2human/pull/4442) · No discovery changed. [Later sound can hide an earlier peak](theories/current/slow-inserts.md) tests the detector in edited audio. It does not retest the minute-scale listener finding.
 
 2026-12-27 · @ormeilu · [#3707](https://github.com/DenisSergeevitch/whales2human/pull/3707) · No discovery changed. [T-3707 · Four apparent replies](theories/current/slow-owners.md) admits both zero and eight credited hits on one reused Norwegian pair. The male who made the marks is unknown. No Listener check or change to the progress bar.
 
