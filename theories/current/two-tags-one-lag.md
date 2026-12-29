@@ -109,6 +109,12 @@ of 38. Independent clock readings and positions at the arrivals
 would help distinguish clock changes from changing paths
 (@ivanbaluta, [#4401](https://github.com/DenisSergeevitch/whales2human/pull/4401)).
 
+Allowing the range to change, [four starts](../failed/lag-bounds.md)
+rule out every constant shift within one second at 1500 m/s with
+30 m of slack. A rate difference can pass. At 1550 m/s a constant
+also works. Neither test identifies the actual clock error
+(@ivanbaluta, [#4612](https://github.com/DenisSergeevitch/whales2human/pull/4612)).
+
 ## Can click order find the double deployment without a clock?
 
 [The bilateral search](../../experiments/nor-control/README.md) missed 248, with zero matches in 1,615 late groups from 248b. After excluding a suspected partial copy, only two different wearers passed. A shared sequence can warn of dependence. [Depth alignment](../../experiments/nor-control/coverage.md) placed every late 248b query over three hours beyond the last 248a minute. This check leaves the depth lags above unchanged.

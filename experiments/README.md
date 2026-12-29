@@ -41293,6 +41293,21 @@ python3 -I experiments/surface_pairs.py "$D/S01/sperm-whale-dialogues.csv" "$D/S
 
 154 directed links, six eligible windows, no crossings. One false alarm vs zero for both controls. All 57 later links began below 44 m. Inconclusive. Seek both tempos before verified departures on new paired tags.
 
+## Depth and movement limits on arrival differences
+
+[T-1514 result](../theories/failed/lag-bounds.md) · [Plan](lag-bounds/plan.md).
+Use the [two T-505 inputs](#t-505-norwegian-pressure-time) in D
+outside the checkout. With the [listed versions](../theories/failed/lag-bounds.md#replay)
+run from the repository root.
+
+```sh
+python -I experiments/lag-bounds/test_method.py &&
+python -I experiments/lag-bounds/bounds.py "$D"
+```
+
+Expect six tests, then `joint n 42 bound/constant ms 289.721766 none`.
+The 110 ms budget fails in all variants.
+
 ## Earlier depths and arrival differences
 
 [T-1514 follow-up](depth-delay/README.md) · [Plan](depth-delay/plan.md).
