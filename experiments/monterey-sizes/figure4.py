@@ -59,6 +59,14 @@ print(
 short, long = clicks.ICI < 0.6, clicks.ICI > 0.8
 by = pd.DataFrame({"under 0.6 s": 100 * short, "over 0.8 s": 100 * long})[~MACHINE].groupby(clicks.month).mean()
 print("share in each month, without the machine:\n" + by.round(1).T.to_string())
+mean = clicks[~MACHINE].groupby(["year", "month"]).ICI.mean()
+winter = mean.index.get_level_values("month").isin([11, 12, 1, 2, 3, 4])
+r = np.random.default_rng(1)
+draw = [r.choice(mean[k], (10000, k.sum())).mean(axis=1) for k in (winter, ~winter)]
+low, high = np.percentile(draw[0] / draw[1], (2.5, 97.5))
+print(
+    f"mean interval, mean of the single months: November to April {mean[winter].mean():.2f} s, May to October {mean[~winter].mean():.2f} s, ratio {mean[winter].mean() / mean[~winter].mean():.2f} ({low:.2f} to {high:.2f})"
+)
 each = pd.DataFrame({"short": short, "long": long}).groupby([clicks.year, clicks.month])
 print(f"single months: {len(each)}, with both kinds {int((each.sum() > 0).all(axis=1).sum())}. Share under 0.6 s from {100 * each.short.mean().min():.0f} to {100 * each.short.mean().max():.0f}%")
 

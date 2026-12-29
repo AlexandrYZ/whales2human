@@ -1,11 +1,10 @@
 """Can the click pace of a day tell females from large males off Monterey, and would it tell whether both come in the same season?
 
     python3 sizes.py tags CLICKS                on tagged whales of known size and sex
-    python3 sizes.py lay CLICKS TABLES IN       the same whales laid into days of Monterey without whales, some clicks lost
     python3 sizes.py plant TABLES [PROCESSES]   single trains laid into every day: found as well in winter as in summer?
     python3 sizes.py try CLICKS                 made-up histories of seven and of eleven years: how often would the days tell the truth?
 
-It looks at no train of the sound itself. CLICKS is clall.txt of S429C, every click of tagged whales, by Tiago A. Marques and the tag teams. It has no licence, so nothing of it is here but numbers for whole groups. TABLES is the folder data/BLED of github.com/woestreich/cachalot_seasonal, commit 3b83f194c4, IN the folder with their presence.csv
+It looks at no train of the sound itself. CLICKS is clall.txt of S429C, every click of tagged whales, by Tiago A. Marques and the tag teams. It has no licence, so nothing of it is here but numbers for whole groups. TABLES is the folder data/BLED of github.com/woestreich/cachalot_seasonal, commit 3b83f194c4
 """
 
 import csv
@@ -64,11 +63,11 @@ def tagged(clicks):
 
 
 def rows(t):
-    """The rule of the paper, presence.R: six or more intervals in a row that round to the same quarter of a second, 0.5 to 2 s. The median interval of each row"""
+    """The rule of the paper, presence.R: six or more intervals in a row that round to the same quarter of a second, 0.5 to 2 s. The intervals of each row"""
     g = np.diff(t)
     q = np.rint(np.where(g < 0.4, np.nan, g) / 0.25) * 0.25
     first = np.flatnonzero(np.r_[True, q[1:] != q[:-1]])
-    return np.array([np.median(g[a:z]) for a, z in zip(first, np.r_[first[1:], len(q)]) if z - a >= 6 and 0.5 <= q[a] <= 2])
+    return [g[a:z] for a, z in zip(first, np.r_[first[1:], len(q)]) if z - a >= 6 and 0.5 <= q[a] <= 2]
 
 
 def both(x):
@@ -82,8 +81,13 @@ def tags(clicks):
         print(
             f"{g}: {len(pace)} tags, fast {100 * np.mean([(x < FAST).mean() for x in pace]):.0f}% of the trains, between {100 * np.mean([((x >= FAST) & (x <= SLOW)).mean() for x in pace]):.0f}%, slow {100 * np.mean([(x > SLOW).mean() for x in pace]):.0f}%"
         )
-        hour = [(both(r[r[:, 1] <= 3600][:, 2]), both(x)) for k, long, r, x in whales if k == g and long >= 3600]
-        print(f"   first hour: fast and slow in {sum(x for _, x in hour)} of {len(hour)} tags by the paper's rows of six, in {sum(x for x, _ in hour)} by trains of 20 clicks")
+        hour = [(both(r[r[:, 1] <= 3600][:, 2]), both(np.array([np.median(i) for i in x])), np.concatenate(x).mean()) for k, long, r, x in whales if k == g and long >= 3600]
+        print(
+            f"   first hour: fast and slow in {sum(x[1] for x in hour)} of {len(hour)} tags by the paper's rows of six, in {sum(x[0] for x in hour)} by trains of 20 clicks. Mean of all intervals in these rows under 0.6 s in {sum(x[2] < FAST for x in hour)}"
+        )
+        print(
+            f"   pace of a tag, geometric mean of its trains: {np.mean([np.exp(np.log(x).mean()) for x in pace]):.2f} s, from {min(np.exp(np.log(x).mean()) for x in pace):.2f} to {max(np.exp(np.log(x).mean()) for x in pace):.2f}"
+        )
         for n in (LEAST, 50):
             c = [np.r_[0, np.cumsum(x < FAST)] for x in pace if len(x) >= n]
             s = np.mean([np.bincount(kind(x[n:] - x[:-n], n), minlength=4)[1:] / (len(x) - n) for x in c], axis=0)
@@ -93,33 +97,6 @@ def tags(clicks):
 def tables(folder):
     """Every day but those of 2016, which were made with other settings"""
     return [f for f in sorted(folder.rglob("MARS-*.txt")) if f.name[5:9] != "2016"]
-
-
-def lay(clicks, folder, inputs):
-    """Two hours of each tag in 6 winter and 6 summer days that have no whales as published"""
-    p = pd.read_csv(inputs / "presence.csv")
-    empty = set(p.date[p.yn == 0].str.replace("-", ""))
-    days = [f for f in tables(folder) if f.name[5:13] in empty]
-    halves = [[f for f in days if (int(f.name[9:11]) in WINTER) == w] for w in (True, False)]
-    whales = tagged(clicks)
-    for lost in (0.05, 0.15, 0.3):
-        r = np.random.default_rng(1224)
-        out = []
-        for g, t in whales:
-            for w in (0, 1):
-                for i in r.integers(0, len(halves[w]), 6):
-                    a = r.uniform(0, max(0, t[-1] - 7200))
-                    x = t[(t >= a) & (t < a + 7200)] - a
-                    x = ticks(x[r.random(len(x)) >= lost] + r.uniform(0, 79000))
-                    if len(x):
-                        here = m.load(halves[w][i])
-                        x = np.unique(np.r_[here[(here >= x[0] - 60 * m.TICK) & (here <= x[-1] + 60 * m.TICK)], x])
-                    c = found(x)[:, 2]
-                    out.append((g, w, int(kind((c < FAST).sum(), len(c)))))
-        print(f"{100 * lost:.0f}% of the clicks lost")
-        for (g, w), x in pd.DataFrame(out, columns=["group", "summer", "kind"]).groupby(["group", "summer"]).kind:
-            n = np.bincount(x, minlength=4)
-            print(f"   {g:6} {('winter', 'summer')[w]}: {n[1:].sum():3} of {len(x)} have {LEAST} trains. Of these like a female {n[1]:3}, like a large male {n[2]:3}, neither {n[3]:3}")
 
 
 def one_plant(f):
@@ -191,8 +168,6 @@ if __name__ == "__main__":
     step, first = sys.argv[1], pathlib.Path(sys.argv[2])
     if step == "tags":
         tags(first)
-    elif step == "lay":
-        lay(first, pathlib.Path(sys.argv[3]), pathlib.Path(sys.argv[4]))
     elif step == "try":
         attempt(first)
     elif step == "plant":
