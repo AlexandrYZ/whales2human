@@ -1,0 +1,5181 @@
+{
+  "schema_version": 1,
+  "experiment": "terminal-gap-ratio-scaling",
+  "frozen_plan_commit": "4bdceaae9da86d67936bad3948d347efc7a8c1eb",
+  "constants": {
+    "base_seed": 20261229,
+    "boot_draws": 1000,
+    "perm_draws": 2000,
+    "min_ici_s": 0.015,
+    "min_n": 4,
+    "max_n": 10,
+    "min_date_codas": 5,
+    "min_date_distinct_n": 2,
+    "z_95": 1.959963984540054,
+    "sw106a_cutoff_s": 30625.0,
+    "non_regular_ratio": 1.3
+  },
+  "checksums": {
+    "S02": "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
+    "S782M": "67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71",
+    "S01": "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45",
+    "S03": "7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d",
+    "S19A": "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856",
+    "coda_pairs_csv": "61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b"
+  },
+  "dataset_stats": {
+    "S02": {
+      "total_rows": 24237,
+      "excluded": {
+        "clan": 682,
+        "date": 36,
+        "ici": 47,
+        "nclicks": 4566
+      },
+      "duplicates_collapsed": 100,
+      "duplicates_by_cohort": {
+        "S02_FP": 76,
+        "S02_PO": 4,
+        "S02_REG": 2,
+        "S02_RI": 2,
+        "S02_SH": 14,
+        "S02_SI": 2
+      },
+      "coarse_step_rows_retained": 1063,
+      "retained_unique": 18806
+    },
+    "S782M": {
+      "total_rows": 5291,
+      "excluded": {
+        "contam": 412,
+        "ici": 1,
+        "nclicks": 412
+      },
+      "duplicates_collapsed": 15,
+      "duplicates_by_cohort": {
+        "S782M_BAL": 15
+      },
+      "retained_unique": 4451
+    },
+    "S01": {
+      "total_rows": 8719,
+      "excluded": {
+        "codatype": 600,
+        "ici": 13,
+        "nclicks": 82
+      },
+      "coda_pairs_matched": 420,
+      "coda_pairs_dropped": 417,
+      "coda_pairs_dropped_by_cohort": {
+        "S01_EC1": 417
+      },
+      "exact_duplicates_collapsed": 2,
+      "exact_duplicates_by_cohort": {
+        "S01_EC1": 2
+      },
+      "retained_unique": 7605
+    },
+    "S03": {
+      "total_rows": 687,
+      "excluded": {
+        "ici": 6,
+        "nclicks": 150
+      },
+      "duplicates_collapsed": 0,
+      "retained_unique": 531
+    },
+    "S19A": {
+      "total_rows": 3933,
+      "canonical_focal_iso_dates": 14,
+      "excluded": {
+        "ici": 11,
+        "nclicks": 66,
+        "non_focal": 2510,
+        "sw106a_tag_off": 25
+      },
+      "coda_pairs_matched_dual_focal": 51,
+      "coda_pairs_dropped_once": 51,
+      "exact_duplicates_collapsed_once": 0,
+      "retained_unique": 1270,
+      "coda_pairs_dropped_both": 102,
+      "exact_duplicates_collapsed_both": 0,
+      "retained_unique_drop_both": 1219
+    }
+  },
+  "counts": {
+    "primary_12_unique_codas": 31393,
+    "all_13_unique_codas": 32663,
+    "primary_12_qualifying_dates_sum": 357,
+    "primary_12_qualifying_codas_sum": 30584
+  },
+  "verdict": "HETEROGENEOUS_OR_NULL",
+  "destination": "theories/failed/terminal-gap-ratio-scaling.md",
+  "primary": {
+    "cohorts": {
+      "S02_REG": {
+        "n_codas": 8037,
+        "n_all_dates": 50,
+        "n_qualifying_dates": 50,
+        "n_qualifying_codas": 8037,
+        "equal_date_slope": 0.11176095554195685,
+        "median_date_slope": 0.08910405141076788,
+        "frac_positive_dates": 0.8,
+        "n_positive_dates": 40,
+        "pooled_within_date_slope": 0.11889062536406353,
+        "boot_ci_low": 0.059611494090247394,
+        "boot_ci_high": 0.1758253045223537,
+        "boot_se": 0.030191670344514778,
+        "p_perm": 0.0004997501249375312,
+        "lodo_min": 0.0943835656702347,
+        "lodo_max": 0.1283056533707208,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "2000-07-21",
+        "lodo_top_leverage_slope": 0.0943835656702347,
+        "classification": "GROWS",
+        "per_n": {
+          "4": {
+            "count": 168,
+            "coda_mean": 0.15244728709877228,
+            "equal_date_mean": 0.11382846662321718,
+            "qual_dates_present": 31
+          },
+          "5": {
+            "count": 4383,
+            "coda_mean": -0.016194814730338992,
+            "equal_date_mean": 0.0021485305113404627,
+            "qual_dates_present": 50
+          },
+          "6": {
+            "count": 875,
+            "coda_mean": 0.024826331157083468,
+            "equal_date_mean": 0.04097044821141149,
+            "qual_dates_present": 50
+          },
+          "7": {
+            "count": 927,
+            "coda_mean": 0.0932086758068401,
+            "equal_date_mean": 0.08900415994659001,
+            "qual_dates_present": 50
+          },
+          "8": {
+            "count": 1136,
+            "coda_mean": 0.11650892319947463,
+            "equal_date_mean": 0.10814525543781438,
+            "qual_dates_present": 48
+          },
+          "9": {
+            "count": 375,
+            "coda_mean": 0.07638024309640462,
+            "equal_date_mean": 0.11684655524512323,
+            "qual_dates_present": 44
+          },
+          "10": {
+            "count": 173,
+            "coda_mean": 0.07554960760676156,
+            "equal_date_mean": 0.09749164902088385,
+            "qual_dates_present": 40
+          }
+        },
+        "source": "S02",
+        "label": "Pacific (REG)"
+      },
+      "S02_SH": {
+        "n_codas": 2449,
+        "n_all_dates": 51,
+        "n_qualifying_dates": 49,
+        "n_qualifying_codas": 2444,
+        "equal_date_slope": 0.4600640231927936,
+        "median_date_slope": 0.3430432670388997,
+        "frac_positive_dates": 0.7755102040816326,
+        "n_positive_dates": 38,
+        "pooled_within_date_slope": 0.40718947451038656,
+        "boot_ci_low": 0.28469588701670984,
+        "boot_ci_high": 0.6497817529624383,
+        "boot_se": 0.09468838828158684,
+        "p_perm": 0.0004997501249375312,
+        "lodo_min": 0.4164435884532454,
+        "lodo_max": 0.5007142488102331,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "1991-03-08",
+        "lodo_top_leverage_slope": 0.4164435884532454,
+        "classification": "GROWS",
+        "per_n": {
+          "4": {
+            "count": 857,
+            "coda_mean": 0.35287285327015405,
+            "equal_date_mean": 0.26810100289630007,
+            "qual_dates_present": 49
+          },
+          "5": {
+            "count": 580,
+            "coda_mean": 0.35168640261722717,
+            "equal_date_mean": 0.43464612134898134,
+            "qual_dates_present": 48
+          },
+          "6": {
+            "count": 351,
+            "coda_mean": 0.4734515385752039,
+            "equal_date_mean": 0.4755859472193916,
+            "qual_dates_present": 47
+          },
+          "7": {
+            "count": 293,
+            "coda_mean": 0.7282065302854217,
+            "equal_date_mean": 0.5764321867757813,
+            "qual_dates_present": 43
+          },
+          "8": {
+            "count": 159,
+            "coda_mean": 0.7075314710020579,
+            "equal_date_mean": 0.6271128113689531,
+            "qual_dates_present": 31
+          },
+          "9": {
+            "count": 134,
+            "coda_mean": 0.7921355730173963,
+            "equal_date_mean": 0.7334274070580474,
+            "qual_dates_present": 32
+          },
+          "10": {
+            "count": 75,
+            "coda_mean": 0.7820760921369206,
+            "equal_date_mean": 0.6263607657840153,
+            "qual_dates_present": 25
+          }
+        },
+        "source": "S02",
+        "label": "Pacific (SH)"
+      },
+      "S02_FP": {
+        "n_codas": 2182,
+        "n_all_dates": 27,
+        "n_qualifying_dates": 26,
+        "n_qualifying_codas": 2167,
+        "equal_date_slope": 0.873122973675944,
+        "median_date_slope": 0.5487053397182533,
+        "frac_positive_dates": 0.7692307692307693,
+        "n_positive_dates": 20,
+        "pooled_within_date_slope": 0.9821241674165561,
+        "boot_ci_low": 0.47416745367208446,
+        "boot_ci_high": 1.320306834303178,
+        "boot_se": 0.22087897315172605,
+        "p_perm": 0.0004997501249375312,
+        "lodo_min": 0.7968570339906629,
+        "lodo_max": 0.9737231843183831,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "2000-11-28",
+        "lodo_top_leverage_slope": 0.7968570339906629,
+        "classification": "GROWS",
+        "per_n": {
+          "4": {
+            "count": 561,
+            "coda_mean": 0.2772834065972613,
+            "equal_date_mean": 0.33127057921119796,
+            "qual_dates_present": 22
+          },
+          "5": {
+            "count": 543,
+            "coda_mean": 1.0594339606223737,
+            "equal_date_mean": 0.9526666448907073,
+            "qual_dates_present": 25
+          },
+          "6": {
+            "count": 801,
+            "coda_mean": 1.0730408039692623,
+            "equal_date_mean": 1.051985590641715,
+            "qual_dates_present": 24
+          },
+          "7": {
+            "count": 192,
+            "coda_mean": 1.057363948017309,
+            "equal_date_mean": 1.0234032587480133,
+            "qual_dates_present": 23
+          },
+          "8": {
+            "count": 48,
+            "coda_mean": 0.9315575769998278,
+            "equal_date_mean": 0.9750134523552556,
+            "qual_dates_present": 15
+          },
+          "9": {
+            "count": 18,
+            "coda_mean": 0.7587322656855233,
+            "equal_date_mean": 0.6798641021551929,
+            "qual_dates_present": 12
+          },
+          "10": {
+            "count": 19,
+            "coda_mean": 0.7954990407554912,
+            "equal_date_mean": 0.8578463891728522,
+            "qual_dates_present": 11
+          }
+        },
+        "source": "S02",
+        "label": "Pacific (FP)"
+      },
+      "S02_PALI": {
+        "n_codas": 1946,
+        "n_all_dates": 15,
+        "n_qualifying_dates": 15,
+        "n_qualifying_codas": 1946,
+        "equal_date_slope": 0.6895779056798365,
+        "median_date_slope": 0.7095923403804135,
+        "frac_positive_dates": 0.9333333333333333,
+        "n_positive_dates": 14,
+        "pooled_within_date_slope": 0.725109415178218,
+        "boot_ci_low": 0.5344097289630613,
+        "boot_ci_high": 0.835336148899605,
+        "boot_se": 0.07544051483145414,
+        "p_perm": 0.0004997501249375312,
+        "lodo_min": 0.6580152755840781,
+        "lodo_max": 0.7467726409634518,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "2013-02-16",
+        "lodo_top_leverage_slope": 0.6580152755840781,
+        "classification": "GROWS",
+        "per_n": {
+          "4": {
+            "count": 679,
+            "coda_mean": -0.32638427009967946,
+            "equal_date_mean": -0.3130406856471806,
+            "qual_dates_present": 15
+          },
+          "5": {
+            "count": 312,
+            "coda_mean": 0.4701058824285792,
+            "equal_date_mean": 0.3180839117737359,
+            "qual_dates_present": 13
+          },
+          "6": {
+            "count": 135,
+            "coda_mean": 0.13491529845685243,
+            "equal_date_mean": 0.1155554588835818,
+            "qual_dates_present": 14
+          },
+          "7": {
+            "count": 377,
+            "coda_mean": -0.21159272748993718,
+            "equal_date_mean": -0.08806849175446854,
+            "qual_dates_present": 14
+          },
+          "8": {
+            "count": 189,
+            "coda_mean": 0.4248914803998473,
+            "equal_date_mean": 0.2450596333822225,
+            "qual_dates_present": 14
+          },
+          "9": {
+            "count": 169,
+            "coda_mean": 0.5249306747827703,
+            "equal_date_mean": 0.4924826437475151,
+            "qual_dates_present": 14
+          },
+          "10": {
+            "count": 85,
+            "coda_mean": 0.6871778194245242,
+            "equal_date_mean": 0.5668471117106019,
+            "qual_dates_present": 13
+          }
+        },
+        "source": "S02",
+        "label": "Pacific (PALI)"
+      },
+      "S02_PO": {
+        "n_codas": 1973,
+        "n_all_dates": 15,
+        "n_qualifying_dates": 15,
+        "n_qualifying_codas": 1973,
+        "equal_date_slope": -0.07814310791629257,
+        "median_date_slope": -0.06908131008709899,
+        "frac_positive_dates": 0.4,
+        "n_positive_dates": 6,
+        "pooled_within_date_slope": -0.06341496970668986,
+        "boot_ci_low": -0.19720851788444127,
+        "boot_ci_high": 0.04193026410361307,
+        "boot_se": 0.059512960349810747,
+        "p_perm": 0.0079960019990005,
+        "lodo_min": -0.11683707156121768,
+        "lodo_max": -0.05359565312057589,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "1987-04-19",
+        "lodo_top_leverage_slope": -0.05359565312057589,
+        "classification": "NULL",
+        "per_n": {
+          "4": {
+            "count": 234,
+            "coda_mean": 0.5010831439956444,
+            "equal_date_mean": 0.5432820339506148,
+            "qual_dates_present": 15
+          },
+          "5": {
+            "count": 605,
+            "coda_mean": 0.505616730313572,
+            "equal_date_mean": 0.5018100892327408,
+            "qual_dates_present": 15
+          },
+          "6": {
+            "count": 470,
+            "coda_mean": 0.5680930757932264,
+            "equal_date_mean": 0.5807090969554275,
+            "qual_dates_present": 15
+          },
+          "7": {
+            "count": 276,
+            "coda_mean": 0.3716692719308886,
+            "equal_date_mean": 0.38585220167537443,
+            "qual_dates_present": 15
+          },
+          "8": {
+            "count": 279,
+            "coda_mean": 0.34672401432910277,
+            "equal_date_mean": 0.457879042465665,
+            "qual_dates_present": 15
+          },
+          "9": {
+            "count": 74,
+            "coda_mean": 0.564487784755451,
+            "equal_date_mean": 0.6074459207687437,
+            "qual_dates_present": 13
+          },
+          "10": {
+            "count": 35,
+            "coda_mean": 0.7108729119004519,
+            "equal_date_mean": 0.722708175391807,
+            "qual_dates_present": 10
+          }
+        },
+        "source": "S02",
+        "label": "Pacific (PO)"
+      },
+      "S02_RI": {
+        "n_codas": 1484,
+        "n_all_dates": 19,
+        "n_qualifying_dates": 19,
+        "n_qualifying_codas": 1484,
+        "equal_date_slope": 0.3011039565361483,
+        "median_date_slope": 0.1321664395380319,
+        "frac_positive_dates": 0.8421052631578947,
+        "n_positive_dates": 16,
+        "pooled_within_date_slope": 0.2579194145169145,
+        "boot_ci_low": 0.05575256269827958,
+        "boot_ci_high": 0.5838690548352198,
+        "boot_se": 0.13678279033052157,
+        "p_perm": 0.0004997501249375312,
+        "lodo_min": 0.2245979072506555,
+        "lodo_max": 0.35707045358058026,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "2001-02-09",
+        "lodo_top_leverage_slope": 0.2245979072506555,
+        "classification": "GROWS",
+        "per_n": {
+          "4": {
+            "count": 521,
+            "coda_mean": 0.7005082399338224,
+            "equal_date_mean": 0.722716783138161,
+            "qual_dates_present": 19
+          },
+          "5": {
+            "count": 286,
+            "coda_mean": 0.884298197779105,
+            "equal_date_mean": 0.8780572450353784,
+            "qual_dates_present": 19
+          },
+          "6": {
+            "count": 239,
+            "coda_mean": 0.8404788764948263,
+            "equal_date_mean": 0.9168623900918913,
+            "qual_dates_present": 18
+          },
+          "7": {
+            "count": 184,
+            "coda_mean": 0.9148803186269625,
+            "equal_date_mean": 0.8968870646593319,
+            "qual_dates_present": 17
+          },
+          "8": {
+            "count": 137,
+            "coda_mean": 0.8713461245008837,
+            "equal_date_mean": 0.8929518674186162,
+            "qual_dates_present": 14
+          },
+          "9": {
+            "count": 89,
+            "coda_mean": 0.8039598381605093,
+            "equal_date_mean": 0.9652879756575659,
+            "qual_dates_present": 11
+          },
+          "10": {
+            "count": 28,
+            "coda_mean": 0.724921691983676,
+            "equal_date_mean": 0.987414815503718,
+            "qual_dates_present": 7
+          }
+        },
+        "source": "S02",
+        "label": "Pacific (RI)"
+      },
+      "S02_SI": {
+        "n_codas": 735,
+        "n_all_dates": 16,
+        "n_qualifying_dates": 16,
+        "n_qualifying_codas": 735,
+        "equal_date_slope": 0.12468464103539276,
+        "median_date_slope": 0.10669886760586891,
+        "frac_positive_dates": 0.8125,
+        "n_positive_dates": 13,
+        "pooled_within_date_slope": 0.09722548619298682,
+        "boot_ci_low": 0.046727946061768846,
+        "boot_ci_high": 0.21780977569142204,
+        "boot_se": 0.045170586311420124,
+        "p_perm": 0.00399800099950025,
+        "lodo_min": 0.09250463701112865,
+        "lodo_max": 0.1408283870565252,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "1991-02-03",
+        "lodo_top_leverage_slope": 0.09250463701112865,
+        "classification": "GROWS",
+        "per_n": {
+          "4": {
+            "count": 275,
+            "coda_mean": 0.18018511900827816,
+            "equal_date_mean": 0.18369062566889596,
+            "qual_dates_present": 14
+          },
+          "5": {
+            "count": 136,
+            "coda_mean": 0.2135155638011585,
+            "equal_date_mean": 0.21760427079700512,
+            "qual_dates_present": 15
+          },
+          "6": {
+            "count": 193,
+            "coda_mean": 0.27965352578837754,
+            "equal_date_mean": 0.2667558492630411,
+            "qual_dates_present": 16
+          },
+          "7": {
+            "count": 48,
+            "coda_mean": 0.31258294790564467,
+            "equal_date_mean": 0.35042760787855864,
+            "qual_dates_present": 13
+          },
+          "8": {
+            "count": 34,
+            "coda_mean": 0.30115216115307664,
+            "equal_date_mean": 0.3167317663465118,
+            "qual_dates_present": 13
+          },
+          "9": {
+            "count": 27,
+            "coda_mean": 0.15429403192171762,
+            "equal_date_mean": 0.15531744921015245,
+            "qual_dates_present": 11
+          },
+          "10": {
+            "count": 22,
+            "coda_mean": 0.24161404066643496,
+            "equal_date_mean": 0.2538591312913178,
+            "qual_dates_present": 12
+          }
+        },
+        "source": "S02",
+        "label": "Pacific (SI)"
+      },
+      "S782M_BAL": {
+        "n_codas": 2256,
+        "n_all_dates": 71,
+        "n_qualifying_dates": 24,
+        "n_qualifying_codas": 1771,
+        "equal_date_slope": -0.2222305001177132,
+        "median_date_slope": -0.16721321451188054,
+        "frac_positive_dates": 0.4166666666666667,
+        "n_positive_dates": 10,
+        "pooled_within_date_slope": -0.026458413837366627,
+        "boot_ci_low": -0.6049839353343411,
+        "boot_ci_high": 0.157122417998115,
+        "boot_se": 0.19756499275876394,
+        "p_perm": 0.0704647676161919,
+        "lodo_min": -0.308288845074218,
+        "lodo_max": -0.12379732017950722,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "2021-07-04",
+        "lodo_top_leverage_slope": -0.12379732017950722,
+        "classification": "NULL",
+        "per_n": {
+          "4": {
+            "count": 2080,
+            "coda_mean": 0.6319599427523188,
+            "equal_date_mean": 0.6343564747474975,
+            "qual_dates_present": 24
+          },
+          "5": {
+            "count": 114,
+            "coda_mean": 0.6060933628908907,
+            "equal_date_mean": 0.5586123183242248,
+            "qual_dates_present": 24
+          },
+          "6": {
+            "count": 50,
+            "coda_mean": 0.6376936078442444,
+            "equal_date_mean": 0.6918304525601069,
+            "qual_dates_present": 14
+          },
+          "7": {
+            "count": 7,
+            "coda_mean": 0.6178560683055803,
+            "equal_date_mean": 0.606690485494678,
+            "qual_dates_present": 4
+          },
+          "8": {
+            "count": 2,
+            "coda_mean": 0.5860517174400914,
+            "equal_date_mean": 0.5860517174400914,
+            "qual_dates_present": 2
+          },
+          "9": {
+            "count": 0,
+            "coda_mean": null,
+            "equal_date_mean": null,
+            "qual_dates_present": 0
+          },
+          "10": {
+            "count": 3,
+            "coda_mean": 0.7279370198680924,
+            "equal_date_mean": 0.6234202617578551,
+            "qual_dates_present": 2
+          }
+        },
+        "source": "S782M",
+        "label": "Mediterranean (BAL)"
+      },
+      "S782M_HEL": {
+        "n_codas": 2195,
+        "n_all_dates": 41,
+        "n_qualifying_dates": 40,
+        "n_qualifying_codas": 2169,
+        "equal_date_slope": -1.003769305738085,
+        "median_date_slope": -1.1353378592253753,
+        "frac_positive_dates": 0.125,
+        "n_positive_dates": 5,
+        "pooled_within_date_slope": -1.1131667330911663,
+        "boot_ci_low": -1.2311234512093083,
+        "boot_ci_high": -0.7746910203343459,
+        "boot_se": 0.12347533894068698,
+        "p_perm": 0.0004997501249375312,
+        "lodo_min": -1.0414532747472554,
+        "lodo_max": -0.9573167161233258,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "2009-08-07",
+        "lodo_top_leverage_slope": -0.9573167161233258,
+        "classification": "SHRINKS",
+        "per_n": {
+          "4": {
+            "count": 1215,
+            "coda_mean": 1.3906068924815527,
+            "equal_date_mean": 1.238839703934536,
+            "qual_dates_present": 40
+          },
+          "5": {
+            "count": 422,
+            "coda_mean": 0.6330469400000707,
+            "equal_date_mean": 0.6632187865023472,
+            "qual_dates_present": 38
+          },
+          "6": {
+            "count": 223,
+            "coda_mean": 0.7013350705470341,
+            "equal_date_mean": 0.7008815687717768,
+            "qual_dates_present": 36
+          },
+          "7": {
+            "count": 164,
+            "coda_mean": 0.7066118555064655,
+            "equal_date_mean": 0.6629875496741674,
+            "qual_dates_present": 32
+          },
+          "8": {
+            "count": 114,
+            "coda_mean": 0.5625862271166552,
+            "equal_date_mean": 0.5745139591626036,
+            "qual_dates_present": 29
+          },
+          "9": {
+            "count": 39,
+            "coda_mean": 0.4958190591698012,
+            "equal_date_mean": 0.4538302198746086,
+            "qual_dates_present": 20
+          },
+          "10": {
+            "count": 18,
+            "coda_mean": 0.2460772408898232,
+            "equal_date_mean": 0.349828773806504,
+            "qual_dates_present": 9
+          }
+        },
+        "source": "S782M",
+        "label": "Mediterranean (HEL)"
+      },
+      "S01_EC1": {
+        "n_codas": 6756,
+        "n_all_dates": 91,
+        "n_qualifying_dates": 74,
+        "n_qualifying_codas": 6478,
+        "equal_date_slope": 0.8390642345329763,
+        "median_date_slope": 1.0398620042973516,
+        "frac_positive_dates": 0.8783783783783784,
+        "n_positive_dates": 65,
+        "pooled_within_date_slope": 0.767950886548057,
+        "boot_ci_low": 0.630187759593194,
+        "boot_ci_high": 1.0149420700265606,
+        "boot_se": 0.09521307606950322,
+        "p_perm": 0.0004997501249375312,
+        "lodo_min": 0.8178066061862407,
+        "lodo_max": 0.8935422612175624,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "2005-01-26",
+        "lodo_top_leverage_slope": 0.8178066061862407,
+        "classification": "GROWS",
+        "per_n": {
+          "4": {
+            "count": 724,
+            "coda_mean": -0.2790441087405348,
+            "equal_date_mean": -0.26202753838091497,
+            "qual_dates_present": 53
+          },
+          "5": {
+            "count": 5079,
+            "coda_mean": -0.5102419114947975,
+            "equal_date_mean": -0.40697207851181993,
+            "qual_dates_present": 73
+          },
+          "6": {
+            "count": 183,
+            "coda_mean": 0.1914847530406433,
+            "equal_date_mean": 0.18789715526369125,
+            "qual_dates_present": 48
+          },
+          "7": {
+            "count": 337,
+            "coda_mean": -0.05394569009440208,
+            "equal_date_mean": 0.1979318444243937,
+            "qual_dates_present": 49
+          },
+          "8": {
+            "count": 228,
+            "coda_mean": 0.2517079643102142,
+            "equal_date_mean": 0.2715059809855251,
+            "qual_dates_present": 49
+          },
+          "9": {
+            "count": 147,
+            "coda_mean": 0.3514210432518167,
+            "equal_date_mean": 0.3847445593208457,
+            "qual_dates_present": 43
+          },
+          "10": {
+            "count": 58,
+            "coda_mean": 0.3878747242141073,
+            "equal_date_mean": 0.4316903619594192,
+            "qual_dates_present": 29
+          }
+        },
+        "source": "S01",
+        "label": "Caribbean (EC1)"
+      },
+      "S01_EC2": {
+        "n_codas": 849,
+        "n_all_dates": 6,
+        "n_qualifying_dates": 6,
+        "n_qualifying_codas": 849,
+        "equal_date_slope": 0.18565781680566762,
+        "median_date_slope": 0.05845669281118129,
+        "frac_positive_dates": 1.0,
+        "n_positive_dates": 6,
+        "pooled_within_date_slope": 0.21282630209051207,
+        "boot_ci_low": 0.039161693736117914,
+        "boot_ci_high": 0.3647686991496431,
+        "boot_se": 0.08469786653969974,
+        "p_perm": 0.0004997501249375312,
+        "lodo_min": 0.10964537020114455,
+        "lodo_max": 0.21835698208214183,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "2008-04-25",
+        "lodo_top_leverage_slope": 0.10964537020114455,
+        "classification": "GROWS",
+        "per_n": {
+          "4": {
+            "count": 40,
+            "coda_mean": 0.0662955264861922,
+            "equal_date_mean": 0.03291962654077392,
+            "qual_dates_present": 6
+          },
+          "5": {
+            "count": 638,
+            "coda_mean": 0.02406064280532527,
+            "equal_date_mean": 0.024299375030674347,
+            "qual_dates_present": 6
+          },
+          "6": {
+            "count": 70,
+            "coda_mean": 0.06428050291241288,
+            "equal_date_mean": 0.053252982831531785,
+            "qual_dates_present": 6
+          },
+          "7": {
+            "count": 35,
+            "coda_mean": 0.17478272461562006,
+            "equal_date_mean": 0.1124076368959049,
+            "qual_dates_present": 5
+          },
+          "8": {
+            "count": 19,
+            "coda_mean": 0.11009481603677411,
+            "equal_date_mean": 0.12065764854864178,
+            "qual_dates_present": 5
+          },
+          "9": {
+            "count": 25,
+            "coda_mean": 0.18983068720665552,
+            "equal_date_mean": 0.18282548823608255,
+            "qual_dates_present": 6
+          },
+          "10": {
+            "count": 22,
+            "coda_mean": 0.2026761670944217,
+            "equal_date_mean": 0.19382894592442798,
+            "qual_dates_present": 6
+          }
+        },
+        "source": "S01",
+        "label": "Caribbean (EC2)"
+      },
+      "S03_GAL": {
+        "n_codas": 531,
+        "n_all_dates": 23,
+        "n_qualifying_dates": 23,
+        "n_qualifying_codas": 531,
+        "equal_date_slope": 0.7099916679185541,
+        "median_date_slope": 0.5181650294853665,
+        "frac_positive_dates": 0.8695652173913043,
+        "n_positive_dates": 20,
+        "pooled_within_date_slope": 0.4537809473657455,
+        "boot_ci_low": 0.338820583651142,
+        "boot_ci_high": 1.1051772153079744,
+        "boot_se": 0.19255187502397228,
+        "p_perm": 0.0004997501249375312,
+        "lodo_min": 0.6102705794784854,
+        "lodo_max": 0.8137696573788809,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "2023-05-02",
+        "lodo_top_leverage_slope": 0.6102705794784854,
+        "classification": "GROWS",
+        "per_n": {
+          "4": {
+            "count": 175,
+            "coda_mean": 0.25144127255841525,
+            "equal_date_mean": 0.24749861766830042,
+            "qual_dates_present": 23
+          },
+          "5": {
+            "count": 176,
+            "coda_mean": 0.4949661955479691,
+            "equal_date_mean": 0.69911945496914,
+            "qual_dates_present": 23
+          },
+          "6": {
+            "count": 74,
+            "coda_mean": 0.7947765935799126,
+            "equal_date_mean": 0.5622384589281382,
+            "qual_dates_present": 20
+          },
+          "7": {
+            "count": 48,
+            "coda_mean": 0.8098553734931939,
+            "equal_date_mean": 0.6101036154946068,
+            "qual_dates_present": 17
+          },
+          "8": {
+            "count": 27,
+            "coda_mean": 0.6616758333827547,
+            "equal_date_mean": 0.632179843993972,
+            "qual_dates_present": 12
+          },
+          "9": {
+            "count": 24,
+            "coda_mean": 0.5510231465758083,
+            "equal_date_mean": 0.352804459124342,
+            "qual_dates_present": 9
+          },
+          "10": {
+            "count": 7,
+            "coda_mean": 0.892496452759009,
+            "equal_date_mean": 0.892496452759009,
+            "qual_dates_present": 7
+          }
+        },
+        "source": "S03",
+        "label": "Galapagos 2023"
+      },
+      "S19A_FOCAL": {
+        "n_codas": 1270,
+        "n_all_dates": 13,
+        "n_qualifying_dates": 13,
+        "n_qualifying_codas": 1270,
+        "equal_date_slope": 0.865453223270758,
+        "median_date_slope": 1.3508316287872577,
+        "frac_positive_dates": 0.9230769230769231,
+        "n_positive_dates": 12,
+        "pooled_within_date_slope": 1.1556490162759536,
+        "boot_ci_low": 0.3153262134686277,
+        "boot_ci_high": 1.2977343193112691,
+        "boot_se": 0.26168811538930786,
+        "p_perm": 0.0004997501249375312,
+        "lodo_min": 0.7965836077673281,
+        "lodo_max": 1.1003536950004273,
+        "lodo_same_sign": true,
+        "lodo_top_leverage_date": "2015-03-31",
+        "lodo_top_leverage_slope": 0.7965836077673281,
+        "classification": "GROWS",
+        "per_n": {
+          "4": {
+            "count": 33,
+            "coda_mean": -0.04353979702103403,
+            "equal_date_mean": -0.12160406129418438,
+            "qual_dates_present": 6
+          },
+          "5": {
+            "count": 1090,
+            "coda_mean": -0.5540009942405812,
+            "equal_date_mean": -0.46360138190215144,
+            "qual_dates_present": 13
+          },
+          "6": {
+            "count": 58,
+            "coda_mean": -0.11746920525092078,
+            "equal_date_mean": 0.02446178084021596,
+            "qual_dates_present": 10
+          },
+          "7": {
+            "count": 16,
+            "coda_mean": 0.12563754085561288,
+            "equal_date_mean": 0.10915377097364957,
+            "qual_dates_present": 7
+          },
+          "8": {
+            "count": 27,
+            "coda_mean": 0.2968280508111653,
+            "equal_date_mean": 0.20271239067287908,
+            "qual_dates_present": 10
+          },
+          "9": {
+            "count": 35,
+            "coda_mean": 0.3849892253561524,
+            "equal_date_mean": 0.3197623557648446,
+            "qual_dates_present": 7
+          },
+          "10": {
+            "count": 11,
+            "coda_mean": 0.2934301775721218,
+            "equal_date_mean": 0.3273003314913324,
+            "qual_dates_present": 5
+          }
+        },
+        "source": "S19A",
+        "label": "Dominica focal (overlaps S01)"
+      }
+    },
+    "rollup_12": {
+      "cohorts_included": [
+        "S02_REG",
+        "S02_SH",
+        "S02_FP",
+        "S02_PALI",
+        "S02_PO",
+        "S02_RI",
+        "S02_SI",
+        "S782M_BAL",
+        "S782M_HEL",
+        "S01_EC1",
+        "S01_EC2",
+        "S03_GAL"
+      ],
+      "n_pos_sign": 9,
+      "n_neg_sign": 3,
+      "n_grows": 9,
+      "n_shrinks": 1,
+      "n_null": 2,
+      "n_underpowered": 0,
+      "meta": {
+        "k": 12,
+        "df": 11,
+        "equal_cohort_mean": 0.2492404384289316,
+        "equal_cohort_sd": 0.5332918758327996,
+        "fe_mean": 0.16708170221867988,
+        "fe_se": 0.01961700906207643,
+        "cochran_q": 241.5462902256555,
+        "i2_pct": 95.44600747553453,
+        "tau2": 0.11643554159357837,
+        "re_mean": 0.23977335197399463,
+        "re_se": 0.1045358710621921,
+        "re_ci_low": 0.03488680959957527,
+        "re_ci_high": 0.444659894348414,
+        "re_z": 2.293694494891088,
+        "re_p": 0.02180805319230744,
+        "re_weights_pct": {
+          "S02_REG": 9.312330970310637,
+          "S02_SH": 8.714213325623398,
+          "S02_FP": 6.613936445498096,
+          "S02_PALI": 8.947869908157786,
+          "S02_PO": 9.108177328559956,
+          "S02_RI": 8.085939109684086,
+          "S02_SI": 9.223602584791136,
+          "S782M_BAL": 7.028961417014385,
+          "S782M_HEL": 8.298608130344684,
+          "S01_EC1": 8.707294856237167,
+          "S01_EC2": 8.840557283396427,
+          "S03_GAL": 7.118508640382243
+        }
+      },
+      "loco": {
+        "S02_REG": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.2617385732368384,
+          "equal_cohort_sd": 0.5574749884790003,
+          "fe_mean": 0.2075003822049713,
+          "fe_se": 0.025806801852453095,
+          "cochran_q": 235.73590972292158,
+          "i2_pct": 95.75796491431714,
+          "tau2": 0.18313833043741967,
+          "re_mean": 0.2553920119137342,
+          "re_se": 0.13476120400315283,
+          "re_ci_low": -0.008735094445700364,
+          "re_ci_high": 0.5195191182731687,
+          "re_z": 1.895144925447231,
+          "re_p": 0.05807320420476437,
+          "re_weights_pct": {
+            "S02_SH": 9.453504967394915,
+            "S02_FP": 7.830339743934261,
+            "S02_PALI": 9.617444478723936,
+            "S02_PO": 9.728181995771711,
+            "S02_RI": 8.997163462282334,
+            "S02_SI": 9.807057127848692,
+            "S782M_BAL": 8.174173431608553,
+            "S782M_HEL": 9.154234852729225,
+            "S01_EC1": 9.448604245922006,
+            "S01_EC2": 9.542528306708267,
+            "S03_GAL": 8.246767387076094
+          }
+        },
+        "S02_SH": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.23007465799585322,
+          "equal_cohort_sd": 0.5549698451892269,
+          "fe_mean": 0.15394259465506788,
+          "fe_se": 0.020052057939259797,
+          "cochran_q": 231.54302698281043,
+          "i2_pct": 95.68114828146287,
+          "tau2": 0.12002789933333667,
+          "re_mean": 0.21898541323024928,
+          "re_se": 0.11091173571024064,
+          "re_ci_low": 0.0016024057753526444,
+          "re_ci_high": 0.4363684206851459,
+          "re_z": 1.9744115609402553,
+          "re_p": 0.04833496454572752,
+          "re_weights_pct": {
+            "S02_REG": 10.171548252139448,
+            "S02_FP": 7.2869013446512545,
+            "S02_PALI": 9.78483476977821,
+            "S02_PO": 9.95504070679985,
+            "S02_RI": 8.866686534356328,
+            "S02_SI": 10.077485319873611,
+            "S782M_BAL": 7.7338278627838335,
+            "S782M_HEL": 9.093697076976227,
+            "S01_EC1": 9.529077657661425,
+            "S01_EC2": 9.670798494069226,
+            "S03_GAL": 7.830101980910588
+          }
+        },
+        "S02_FP": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.19252384431556682,
+          "equal_cohort_sd": 0.519979669103482,
+          "fe_mean": 0.16146830026007994,
+          "fe_se": 0.01969483747870289,
+          "cochran_q": 231.24739488483624,
+          "i2_pct": 95.67562696004418,
+          "tau2": 0.11318265109143102,
+          "re_mean": 0.19497928267681197,
+          "re_se": 0.10678759475097836,
+          "re_ci_low": -0.014320557030764153,
+          "re_ci_high": 0.4042791223843881,
+          "re_z": 1.8258607952683157,
+          "re_p": 0.06787123290399058,
+          "re_weights_pct": {
+            "S02_REG": 9.994891578297947,
+            "S02_SH": 9.33583832363639,
+            "S02_PALI": 9.593012635064124,
+            "S02_PO": 9.769667814857275,
+            "S02_RI": 8.646145775058056,
+            "S02_SI": 9.896971204309683,
+            "S782M_BAL": 7.491785992741325,
+            "S782M_HEL": 8.87930858783807,
+            "S01_EC1": 9.328229102837893,
+            "S01_EC2": 9.474853283456126,
+            "S03_GAL": 7.589295701903119
+          }
+        },
+        "S02_PALI": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.20920975958794025,
+          "equal_cohort_sd": 0.5400813253875577,
+          "fe_mean": 0.12918991236568608,
+          "fe_se": 0.020315879768578543,
+          "cochran_q": 190.09898000835707,
+          "i2_pct": 94.73958250614476,
+          "tau2": 0.10162385010383618,
+          "re_mean": 0.19416847958483072,
+          "re_se": 0.10313624333391443,
+          "re_ci_low": -0.007974842850400787,
+          "re_ci_high": 0.3963118020200622,
+          "re_z": 1.8826406053611033,
+          "re_p": 0.05974908961509036,
+          "re_weights_pct": {
+            "S02_REG": 10.37406206171298,
+            "S02_SH": 9.618509452005126,
+            "S02_FP": 7.071995040326998,
+            "S02_PO": 10.11460057749159,
+            "S02_RI": 8.839679004174764,
+            "S02_SI": 10.261094387841812,
+            "S782M_BAL": 7.562494023473082,
+            "S782M_HEL": 9.101637572273289,
+            "S01_EC1": 9.609851182674431,
+            "S01_EC2": 9.776949832994388,
+            "S03_GAL": 7.669126865031537
+          }
+        },
+        "S02_PO": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.27900257900577013,
+          "equal_cohort_sd": 0.5487694280456485,
+          "fe_mean": 0.19697405985470628,
+          "fe_se": 0.020778272385207755,
+          "cochran_q": 222.49786878606236,
+          "i2_pct": 95.50557492772424,
+          "tau2": 0.12826501430763743,
+          "re_mean": 0.2720876374953079,
+          "re_se": 0.11449836243871173,
+          "re_ci_low": 0.0476749708266192,
+          "re_ci_high": 0.4965003041639966,
+          "re_z": 2.376345230622403,
+          "re_p": 0.017485094893541504,
+          "re_weights_pct": {
+            "S02_REG": 10.148803999394675,
+            "S02_SH": 9.553150570320977,
+            "S02_FP": 7.40451131897995,
+            "S02_PALI": 9.786681486298844,
+            "S02_RI": 8.91982683704672,
+            "S02_SI": 10.060884188943596,
+            "S782M_BAL": 7.8362909378576315,
+            "S782M_HEL": 9.135090090313712,
+            "S01_EC1": 9.546219365196302,
+            "S01_EC2": 9.67956045666903,
+            "S03_GAL": 7.928980748978559
+          }
+        },
+        "S02_RI": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.24452557314645737,
+          "equal_cohort_sd": 0.5590588626531664,
+          "fe_mean": 0.16426717456787296,
+          "fe_se": 0.019821921845509658,
+          "cochran_q": 240.56608536232702,
+          "i2_pct": 95.8431380778639,
+          "tau2": 0.12041778579872338,
+          "re_mean": 0.23461251288437374,
+          "re_se": 0.11070423976813627,
+          "re_ci_low": 0.017636190002939867,
+          "re_ci_high": 0.4515888357658076,
+          "re_z": 2.119273059241058,
+          "re_p": 0.03406739707637128,
+          "re_weights_pct": {
+            "S02_REG": 10.100961930855664,
+            "S02_SH": 9.472159871845285,
+            "S02_FP": 7.242934013359975,
+            "S02_PALI": 9.7181193696354,
+            "S02_PO": 9.886633107197547,
+            "S02_SI": 10.007849158761795,
+            "S782M_BAL": 7.686077658234719,
+            "S782M_HEL": 9.033666750091307,
+            "S01_EC1": 9.46487093012963,
+            "S01_EC2": 9.605206710448485,
+            "S03_GAL": 7.781520499440194
+          }
+        },
+        "S02_SI": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.2605636927374351,
+          "equal_cohort_sd": 0.5578062342326502,
+          "fe_mean": 0.17693672817373407,
+          "fe_se": 0.021777936993120587,
+          "cochran_q": 240.4605449686478,
+          "i2_pct": 95.84131359208895,
+          "tau2": 0.15784149179440665,
+          "re_mean": 0.25325362021363634,
+          "re_se": 0.1258407099921513,
+          "re_ci_low": 0.006610360840070079,
+          "re_ci_high": 0.49989687958720264,
+          "re_z": 2.0124935740543086,
+          "re_p": 0.04416793338594647,
+          "re_weights_pct": {
+            "S02_REG": 9.975169869676913,
+            "S02_SH": 9.493515237679286,
+            "S02_FP": 7.66392100217934,
+            "S02_PALI": 9.683615682756962,
+            "S02_PO": 9.812592652028034,
+            "S02_RI": 8.969579431005355,
+            "S782M_BAL": 8.04368839606648,
+            "S782M_HEL": 9.149054937642727,
+            "S01_EC1": 9.487847865758955,
+            "S01_EC2": 9.596620392850264,
+            "S03_GAL": 8.12439453235568
+          }
+        },
+        "S782M_BAL": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.292101432842263,
+          "equal_cohort_sd": 0.5372066561356792,
+          "fe_mean": 0.17095826389777463,
+          "fe_se": 0.019714434950813677,
+          "cochran_q": 237.62454723438782,
+          "i2_pct": 95.79168056651311,
+          "tau2": 0.11681982006765337,
+          "re_mean": 0.27474457027159505,
+          "re_se": 0.10857807907747266,
+          "re_ci_low": 0.06193544576920665,
+          "re_ci_high": 0.48755369477398347,
+          "re_z": 2.5303870966031665,
+          "re_p": 0.011393674741224626,
+          "re_weights_pct": {
+            "S02_REG": 10.013644243959456,
+            "S02_SH": 9.37244713073532,
+            "S02_FP": 7.118766110108113,
+            "S02_PALI": 9.62296484886291,
+            "S02_PO": 9.794816644271986,
+            "S02_RI": 8.698631772180837,
+            "S02_SI": 9.918542173236572,
+            "S782M_HEL": 8.9267495764123,
+            "S01_EC1": 9.365028784869175,
+            "S01_EC2": 9.507913422252015,
+            "S03_GAL": 7.6604952931113175
+          }
+        },
+        "S782M_HEL": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.36315041517138763,
+          "equal_cohort_sd": 0.37624974994387705,
+          "fe_mean": 0.1974003253704552,
+          "fe_se": 0.01986937229978083,
+          "cochran_q": 149.30071918112597,
+          "i2_pct": 93.30210862020807,
+          "tau2": 0.07331134148082082,
+          "re_mean": 0.34746964221679516,
+          "re_se": 0.08903439563419743,
+          "re_ci_low": 0.17296543338847797,
+          "re_ci_high": 0.5219738510451124,
+          "re_z": 3.902645036693378,
+          "re_p": 9.514718900368793e-05,
+          "re_weights_pct": {
+            "S02_REG": 10.680161929398007,
+            "S02_SH": 9.634650290167247,
+            "S02_FP": 6.492381222174613,
+            "S02_PALI": 10.03400182490574,
+            "S02_PO": 10.314639365421097,
+            "S02_RI": 8.614484224392964,
+            "S02_SI": 10.520162318358667,
+            "S782M_BAL": 7.056162561438649,
+            "S01_EC1": 9.622996694870363,
+            "S01_EC2": 9.849185194649714,
+            "S03_GAL": 7.18117437422294
+          }
+        },
+        "S01_EC1": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.1956200933285639,
+          "equal_cohort_sd": 0.5242979884737147,
+          "fe_mean": 0.13729182718760086,
+          "fe_se": 0.02004711791623437,
+          "cochran_q": 189.52740032524073,
+          "i2_pct": 94.72371805721,
+          "tau2": 0.09718918397699956,
+          "re_mean": 0.1809077499828824,
+          "re_se": 0.1009728135112457,
+          "re_ci_low": -0.016995327916838526,
+          "re_ci_high": 0.37881082788260334,
+          "re_z": 1.7916481049895085,
+          "re_p": 0.07318935223064633,
+          "re_weights_pct": {
+            "S02_REG": 10.392899227633903,
+            "S02_SH": 9.604353896934532,
+            "S02_FP": 6.984339785796371,
+            "S02_PALI": 9.910054386037418,
+            "S02_PO": 10.121523120354373,
+            "S02_RI": 8.796912895996803,
+            "S02_SI": 10.274668624804436,
+            "S782M_BAL": 7.484529411683527,
+            "S782M_HEL": 9.067886279187332,
+            "S01_EC2": 9.769283758929644,
+            "S03_GAL": 7.593548612641654
+          }
+        },
+        "S01_EC2": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.25502067675831924,
+          "equal_cohort_sd": 0.5589268467914966,
+          "fe_mean": 0.16602872019780437,
+          "fe_se": 0.020165338114344244,
+          "cochran_q": 241.49546137941078,
+          "i2_pct": 95.85913542934493,
+          "tau2": 0.12765287581361226,
+          "re_mean": 0.2456567749867331,
+          "re_se": 0.11409983472930281,
+          "re_ci_low": 0.02202520827532714,
+          "re_ci_high": 0.46928834169813904,
+          "re_z": 2.1529985172155923,
+          "re_p": 0.03131879507140725,
+          "re_weights_pct": {
+            "S02_REG": 10.126264340632064,
+            "S02_SH": 9.529270832090337,
+            "S02_FP": 7.378566664185423,
+            "S02_PALI": 9.76328738021508,
+            "S02_PO": 9.92324799292544,
+            "S02_RI": 8.894888041057454,
+            "S02_SI": 10.038125742236145,
+            "S782M_BAL": 7.8104134961265945,
+            "S782M_HEL": 9.11046899126207,
+            "S01_EC1": 9.522325996725346,
+            "S03_GAL": 7.903140522544036
+          }
+        },
+        "S03_GAL": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.2073539630207841,
+          "equal_cohort_sd": 0.5382203575304857,
+          "fe_mean": 0.1613875490489181,
+          "fe_se": 0.019719614372506158,
+          "cochran_q": 233.5130385456242,
+          "i2_pct": 95.71758388213249,
+          "tau2": 0.11480707351578193,
+          "re_mean": 0.20371095376305184,
+          "re_se": 0.10777623594310688,
+          "re_ci_low": -0.007526587074728919,
+          "re_ci_high": 0.4149484946008326,
+          "re_z": 1.8901286724337558,
+          "re_p": 0.05874075324126362,
+          "re_weights_pct": {
+            "S02_REG": 10.037898818942981,
+            "S02_SH": 9.384696481338471,
+            "S02_FP": 7.100306146438429,
+            "S02_PALI": 9.639731611201592,
+            "S02_PO": 9.814810593505916,
+            "S02_RI": 8.699829517556365,
+            "S02_SI": 9.940924255424186,
+            "S782M_BAL": 7.550567179427012,
+            "S782M_HEL": 8.93150964432332,
+            "S01_EC1": 9.377147745358503,
+            "S01_EC2": 9.522578006483219
+          }
+        }
+      },
+      "loco_re_mean_min": 0.1809077499828824,
+      "loco_re_mean_max": 0.34746964221679516,
+      "loco_all_ci_gt_0": false,
+      "loco_all_ci_lt_0": false
+    }
+  },
+  "sensitivities": {
+    "s02_fine_grid": {
+      "cohorts": {
+        "S02_REG": {
+          "n_codas": 8037,
+          "n_all_dates": 50,
+          "n_qualifying_dates": 50,
+          "n_qualifying_codas": 8037,
+          "equal_date_slope": 0.11176095554195685,
+          "median_date_slope": 0.08910405141076788,
+          "frac_positive_dates": 0.8,
+          "n_positive_dates": 40,
+          "pooled_within_date_slope": 0.11889062536406353,
+          "boot_ci_low": 0.05522202601055847,
+          "boot_ci_high": 0.17667975649373022,
+          "boot_se": 0.030883764759377045,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.0943835656702347,
+          "lodo_max": 0.1283056533707208,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2000-07-21",
+          "lodo_top_leverage_slope": 0.0943835656702347,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 168,
+              "coda_mean": 0.15244728709877228,
+              "equal_date_mean": 0.11382846662321718,
+              "qual_dates_present": 31
+            },
+            "5": {
+              "count": 4383,
+              "coda_mean": -0.016194814730338992,
+              "equal_date_mean": 0.0021485305113404627,
+              "qual_dates_present": 50
+            },
+            "6": {
+              "count": 875,
+              "coda_mean": 0.024826331157083468,
+              "equal_date_mean": 0.04097044821141149,
+              "qual_dates_present": 50
+            },
+            "7": {
+              "count": 927,
+              "coda_mean": 0.0932086758068401,
+              "equal_date_mean": 0.08900415994659001,
+              "qual_dates_present": 50
+            },
+            "8": {
+              "count": 1136,
+              "coda_mean": 0.11650892319947463,
+              "equal_date_mean": 0.10814525543781438,
+              "qual_dates_present": 48
+            },
+            "9": {
+              "count": 375,
+              "coda_mean": 0.07638024309640462,
+              "equal_date_mean": 0.11684655524512323,
+              "qual_dates_present": 44
+            },
+            "10": {
+              "count": 173,
+              "coda_mean": 0.07554960760676156,
+              "equal_date_mean": 0.09749164902088385,
+              "qual_dates_present": 40
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (REG)"
+        },
+        "S02_SH": {
+          "n_codas": 2074,
+          "n_all_dates": 42,
+          "n_qualifying_dates": 39,
+          "n_qualifying_codas": 2065,
+          "equal_date_slope": 0.5341493241495229,
+          "median_date_slope": 0.43844175974816507,
+          "frac_positive_dates": 0.7948717948717948,
+          "n_positive_dates": 31,
+          "pooled_within_date_slope": 0.4034928787906412,
+          "boot_ci_low": 0.3071771831543957,
+          "boot_ci_high": 0.751307492304562,
+          "boot_se": 0.11384551119145511,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.4809994408194812,
+          "lodo_max": 0.5874465907440971,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "1991-03-08",
+          "lodo_top_leverage_slope": 0.4809994408194812,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 745,
+              "coda_mean": 0.3580121671461324,
+              "equal_date_mean": 0.28318447062349017,
+              "qual_dates_present": 39
+            },
+            "5": {
+              "count": 456,
+              "coda_mean": 0.3826587599886527,
+              "equal_date_mean": 0.449175603216625,
+              "qual_dates_present": 38
+            },
+            "6": {
+              "count": 273,
+              "coda_mean": 0.44225538427607636,
+              "equal_date_mean": 0.5126150562251359,
+              "qual_dates_present": 37
+            },
+            "7": {
+              "count": 253,
+              "coda_mean": 0.7757226322968231,
+              "equal_date_mean": 0.6293434119895621,
+              "qual_dates_present": 33
+            },
+            "8": {
+              "count": 144,
+              "coda_mean": 0.7241173556045057,
+              "equal_date_mean": 0.6580175819816362,
+              "qual_dates_present": 26
+            },
+            "9": {
+              "count": 131,
+              "coda_mean": 0.7966698424656571,
+              "equal_date_mean": 0.7349761173816878,
+              "qual_dates_present": 29
+            },
+            "10": {
+              "count": 72,
+              "coda_mean": 0.8007989007799605,
+              "equal_date_mean": 0.6670856486190966,
+              "qual_dates_present": 22
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (SH)"
+        },
+        "S02_FP": {
+          "n_codas": 1685,
+          "n_all_dates": 24,
+          "n_qualifying_dates": 23,
+          "n_qualifying_codas": 1670,
+          "equal_date_slope": 0.8182278792549184,
+          "median_date_slope": 0.510645586155866,
+          "frac_positive_dates": 0.7391304347826086,
+          "n_positive_dates": 17,
+          "pooled_within_date_slope": 0.8747300134130999,
+          "boot_ci_low": 0.34659492788355684,
+          "boot_ci_high": 1.2995476365665752,
+          "boot_se": 0.24359968280238825,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.7198220025792781,
+          "lodo_max": 0.9350792636817004,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "1993-04-13",
+          "lodo_top_leverage_slope": 0.7198220025792781,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 389,
+              "coda_mean": 0.3047215971402487,
+              "equal_date_mean": 0.3373062435480234,
+              "qual_dates_present": 19
+            },
+            "5": {
+              "count": 440,
+              "coda_mean": 1.0095673262277545,
+              "equal_date_mean": 0.9462907503359159,
+              "qual_dates_present": 23
+            },
+            "6": {
+              "count": 679,
+              "coda_mean": 1.0499933670603523,
+              "equal_date_mean": 1.0320085497347447,
+              "qual_dates_present": 21
+            },
+            "7": {
+              "count": 107,
+              "coda_mean": 1.0222800730932942,
+              "equal_date_mean": 1.047957391208087,
+              "qual_dates_present": 19
+            },
+            "8": {
+              "count": 35,
+              "coda_mean": 0.8331509230733201,
+              "equal_date_mean": 0.90915993304839,
+              "qual_dates_present": 12
+            },
+            "9": {
+              "count": 17,
+              "coda_mean": 0.7357220705461035,
+              "equal_date_mean": 0.6371330584369685,
+              "qual_dates_present": 11
+            },
+            "10": {
+              "count": 18,
+              "coda_mean": 0.781713978894643,
+              "equal_date_mean": 0.8392680126650618,
+              "qual_dates_present": 10
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (FP)"
+        },
+        "S02_PALI": {
+          "n_codas": 1946,
+          "n_all_dates": 15,
+          "n_qualifying_dates": 15,
+          "n_qualifying_codas": 1946,
+          "equal_date_slope": 0.6895779056798365,
+          "median_date_slope": 0.7095923403804135,
+          "frac_positive_dates": 0.9333333333333333,
+          "n_positive_dates": 14,
+          "pooled_within_date_slope": 0.725109415178218,
+          "boot_ci_low": 0.529317529138379,
+          "boot_ci_high": 0.8219342770153387,
+          "boot_se": 0.07457123458561579,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.6580152755840781,
+          "lodo_max": 0.7467726409634518,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2013-02-16",
+          "lodo_top_leverage_slope": 0.6580152755840781,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 679,
+              "coda_mean": -0.32638427009967946,
+              "equal_date_mean": -0.3130406856471806,
+              "qual_dates_present": 15
+            },
+            "5": {
+              "count": 312,
+              "coda_mean": 0.4701058824285792,
+              "equal_date_mean": 0.3180839117737359,
+              "qual_dates_present": 13
+            },
+            "6": {
+              "count": 135,
+              "coda_mean": 0.13491529845685243,
+              "equal_date_mean": 0.1155554588835818,
+              "qual_dates_present": 14
+            },
+            "7": {
+              "count": 377,
+              "coda_mean": -0.21159272748993718,
+              "equal_date_mean": -0.08806849175446854,
+              "qual_dates_present": 14
+            },
+            "8": {
+              "count": 189,
+              "coda_mean": 0.4248914803998473,
+              "equal_date_mean": 0.2450596333822225,
+              "qual_dates_present": 14
+            },
+            "9": {
+              "count": 169,
+              "coda_mean": 0.5249306747827703,
+              "equal_date_mean": 0.4924826437475151,
+              "qual_dates_present": 14
+            },
+            "10": {
+              "count": 85,
+              "coda_mean": 0.6871778194245242,
+              "equal_date_mean": 0.5668471117106019,
+              "qual_dates_present": 13
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (PALI)"
+        },
+        "S02_PO": {
+          "n_codas": 1838,
+          "n_all_dates": 15,
+          "n_qualifying_dates": 15,
+          "n_qualifying_codas": 1838,
+          "equal_date_slope": -0.08556147870449558,
+          "median_date_slope": -0.06908131008709899,
+          "frac_positive_dates": 0.3333333333333333,
+          "n_positive_dates": 5,
+          "pooled_within_date_slope": -0.07190895834010215,
+          "boot_ci_low": -0.20246190740488834,
+          "boot_ci_high": 0.03478904816612842,
+          "boot_se": 0.06135987321969042,
+          "p_perm": 0.0024987506246876563,
+          "lodo_min": -0.12478532597714949,
+          "lodo_max": -0.06154390753650769,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "1987-04-19",
+          "lodo_top_leverage_slope": -0.06154390753650769,
+          "classification": "NULL",
+          "per_n": {
+            "4": {
+              "count": 225,
+              "coda_mean": 0.5035383872797079,
+              "equal_date_mean": 0.5676444081564793,
+              "qual_dates_present": 15
+            },
+            "5": {
+              "count": 540,
+              "coda_mean": 0.5028854957446558,
+              "equal_date_mean": 0.503349289843598,
+              "qual_dates_present": 15
+            },
+            "6": {
+              "count": 438,
+              "coda_mean": 0.5689123387471962,
+              "equal_date_mean": 0.5793898388777781,
+              "qual_dates_present": 15
+            },
+            "7": {
+              "count": 257,
+              "coda_mean": 0.36265449554895673,
+              "equal_date_mean": 0.39304949455113397,
+              "qual_dates_present": 15
+            },
+            "8": {
+              "count": 270,
+              "coda_mean": 0.33792769084155305,
+              "equal_date_mean": 0.4580906786286608,
+              "qual_dates_present": 15
+            },
+            "9": {
+              "count": 73,
+              "coda_mean": 0.5606837440025061,
+              "equal_date_mean": 0.5878845175227696,
+              "qual_dates_present": 12
+            },
+            "10": {
+              "count": 35,
+              "coda_mean": 0.7108729119004519,
+              "equal_date_mean": 0.722708175391807,
+              "qual_dates_present": 10
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (PO)"
+        },
+        "S02_RI": {
+          "n_codas": 1484,
+          "n_all_dates": 19,
+          "n_qualifying_dates": 19,
+          "n_qualifying_codas": 1484,
+          "equal_date_slope": 0.3011039565361483,
+          "median_date_slope": 0.1321664395380319,
+          "frac_positive_dates": 0.8421052631578947,
+          "n_positive_dates": 16,
+          "pooled_within_date_slope": 0.2579194145169145,
+          "boot_ci_low": 0.06609351548624359,
+          "boot_ci_high": 0.5997288793925847,
+          "boot_se": 0.13563282662283008,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.2245979072506555,
+          "lodo_max": 0.35707045358058026,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2001-02-09",
+          "lodo_top_leverage_slope": 0.2245979072506555,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 521,
+              "coda_mean": 0.7005082399338224,
+              "equal_date_mean": 0.722716783138161,
+              "qual_dates_present": 19
+            },
+            "5": {
+              "count": 286,
+              "coda_mean": 0.884298197779105,
+              "equal_date_mean": 0.8780572450353784,
+              "qual_dates_present": 19
+            },
+            "6": {
+              "count": 239,
+              "coda_mean": 0.8404788764948263,
+              "equal_date_mean": 0.9168623900918913,
+              "qual_dates_present": 18
+            },
+            "7": {
+              "count": 184,
+              "coda_mean": 0.9148803186269625,
+              "equal_date_mean": 0.8968870646593319,
+              "qual_dates_present": 17
+            },
+            "8": {
+              "count": 137,
+              "coda_mean": 0.8713461245008837,
+              "equal_date_mean": 0.8929518674186162,
+              "qual_dates_present": 14
+            },
+            "9": {
+              "count": 89,
+              "coda_mean": 0.8039598381605093,
+              "equal_date_mean": 0.9652879756575659,
+              "qual_dates_present": 11
+            },
+            "10": {
+              "count": 28,
+              "coda_mean": 0.724921691983676,
+              "equal_date_mean": 0.987414815503718,
+              "qual_dates_present": 7
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (RI)"
+        },
+        "S02_SI": {
+          "n_codas": 679,
+          "n_all_dates": 14,
+          "n_qualifying_dates": 14,
+          "n_qualifying_codas": 679,
+          "equal_date_slope": 0.1353640095582473,
+          "median_date_slope": 0.10745892725077506,
+          "frac_positive_dates": 0.8571428571428571,
+          "n_positive_dates": 12,
+          "pooled_within_date_slope": 0.10042981672712094,
+          "boot_ci_low": 0.045459840694268755,
+          "boot_ci_high": 0.23438592292837043,
+          "boot_se": 0.04869873982285292,
+          "p_perm": 0.004497751124437781,
+          "lodo_min": 0.09905472557046982,
+          "lodo_max": 0.15481289869977355,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "1991-02-03",
+          "lodo_top_leverage_slope": 0.09905472557046982,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 256,
+              "coda_mean": 0.17732820519466996,
+              "equal_date_mean": 0.17717533889126422,
+              "qual_dates_present": 12
+            },
+            "5": {
+              "count": 132,
+              "coda_mean": 0.21690528073108004,
+              "equal_date_mean": 0.2208394548496231,
+              "qual_dates_present": 13
+            },
+            "6": {
+              "count": 186,
+              "coda_mean": 0.2828202908520285,
+              "equal_date_mean": 0.27629013702338734,
+              "qual_dates_present": 14
+            },
+            "7": {
+              "count": 45,
+              "coda_mean": 0.2560355931288278,
+              "equal_date_mean": 0.24799523560588285,
+              "qual_dates_present": 11
+            },
+            "8": {
+              "count": 25,
+              "coda_mean": 0.31826686647360747,
+              "equal_date_mean": 0.3295606543853828,
+              "qual_dates_present": 11
+            },
+            "9": {
+              "count": 21,
+              "coda_mean": 0.13840958777499393,
+              "equal_date_mean": 0.14986023548764266,
+              "qual_dates_present": 10
+            },
+            "10": {
+              "count": 14,
+              "coda_mean": 0.2365648624241132,
+              "equal_date_mean": 0.2502138868835432,
+              "qual_dates_present": 10
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (SI)"
+        },
+        "S782M_BAL": {
+          "n_codas": 2256,
+          "n_all_dates": 71,
+          "n_qualifying_dates": 24,
+          "n_qualifying_codas": 1771,
+          "equal_date_slope": -0.2222305001177132,
+          "median_date_slope": -0.16721321451188054,
+          "frac_positive_dates": 0.4166666666666667,
+          "n_positive_dates": 10,
+          "pooled_within_date_slope": -0.026458413837366627,
+          "boot_ci_low": -0.6049839353343411,
+          "boot_ci_high": 0.157122417998115,
+          "boot_se": 0.19756499275876394,
+          "p_perm": 0.0704647676161919,
+          "lodo_min": -0.308288845074218,
+          "lodo_max": -0.12379732017950722,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2021-07-04",
+          "lodo_top_leverage_slope": -0.12379732017950722,
+          "classification": "NULL",
+          "per_n": {
+            "4": {
+              "count": 2080,
+              "coda_mean": 0.6319599427523188,
+              "equal_date_mean": 0.6343564747474975,
+              "qual_dates_present": 24
+            },
+            "5": {
+              "count": 114,
+              "coda_mean": 0.6060933628908907,
+              "equal_date_mean": 0.5586123183242248,
+              "qual_dates_present": 24
+            },
+            "6": {
+              "count": 50,
+              "coda_mean": 0.6376936078442444,
+              "equal_date_mean": 0.6918304525601069,
+              "qual_dates_present": 14
+            },
+            "7": {
+              "count": 7,
+              "coda_mean": 0.6178560683055803,
+              "equal_date_mean": 0.606690485494678,
+              "qual_dates_present": 4
+            },
+            "8": {
+              "count": 2,
+              "coda_mean": 0.5860517174400914,
+              "equal_date_mean": 0.5860517174400914,
+              "qual_dates_present": 2
+            },
+            "9": {
+              "count": 0,
+              "coda_mean": null,
+              "equal_date_mean": null,
+              "qual_dates_present": 0
+            },
+            "10": {
+              "count": 3,
+              "coda_mean": 0.7279370198680924,
+              "equal_date_mean": 0.6234202617578551,
+              "qual_dates_present": 2
+            }
+          },
+          "source": "S782M",
+          "label": "Mediterranean (BAL)"
+        },
+        "S782M_HEL": {
+          "n_codas": 2195,
+          "n_all_dates": 41,
+          "n_qualifying_dates": 40,
+          "n_qualifying_codas": 2169,
+          "equal_date_slope": -1.003769305738085,
+          "median_date_slope": -1.1353378592253753,
+          "frac_positive_dates": 0.125,
+          "n_positive_dates": 5,
+          "pooled_within_date_slope": -1.1131667330911663,
+          "boot_ci_low": -1.2311234512093083,
+          "boot_ci_high": -0.7746910203343459,
+          "boot_se": 0.12347533894068698,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": -1.0414532747472554,
+          "lodo_max": -0.9573167161233258,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2009-08-07",
+          "lodo_top_leverage_slope": -0.9573167161233258,
+          "classification": "SHRINKS",
+          "per_n": {
+            "4": {
+              "count": 1215,
+              "coda_mean": 1.3906068924815527,
+              "equal_date_mean": 1.238839703934536,
+              "qual_dates_present": 40
+            },
+            "5": {
+              "count": 422,
+              "coda_mean": 0.6330469400000707,
+              "equal_date_mean": 0.6632187865023472,
+              "qual_dates_present": 38
+            },
+            "6": {
+              "count": 223,
+              "coda_mean": 0.7013350705470341,
+              "equal_date_mean": 0.7008815687717768,
+              "qual_dates_present": 36
+            },
+            "7": {
+              "count": 164,
+              "coda_mean": 0.7066118555064655,
+              "equal_date_mean": 0.6629875496741674,
+              "qual_dates_present": 32
+            },
+            "8": {
+              "count": 114,
+              "coda_mean": 0.5625862271166552,
+              "equal_date_mean": 0.5745139591626036,
+              "qual_dates_present": 29
+            },
+            "9": {
+              "count": 39,
+              "coda_mean": 0.4958190591698012,
+              "equal_date_mean": 0.4538302198746086,
+              "qual_dates_present": 20
+            },
+            "10": {
+              "count": 18,
+              "coda_mean": 0.2460772408898232,
+              "equal_date_mean": 0.349828773806504,
+              "qual_dates_present": 9
+            }
+          },
+          "source": "S782M",
+          "label": "Mediterranean (HEL)"
+        },
+        "S01_EC1": {
+          "n_codas": 6756,
+          "n_all_dates": 91,
+          "n_qualifying_dates": 74,
+          "n_qualifying_codas": 6478,
+          "equal_date_slope": 0.8390642345329763,
+          "median_date_slope": 1.0398620042973516,
+          "frac_positive_dates": 0.8783783783783784,
+          "n_positive_dates": 65,
+          "pooled_within_date_slope": 0.767950886548057,
+          "boot_ci_low": 0.630187759593194,
+          "boot_ci_high": 1.0149420700265606,
+          "boot_se": 0.09521307606950322,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.8178066061862407,
+          "lodo_max": 0.8935422612175624,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2005-01-26",
+          "lodo_top_leverage_slope": 0.8178066061862407,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 724,
+              "coda_mean": -0.2790441087405348,
+              "equal_date_mean": -0.26202753838091497,
+              "qual_dates_present": 53
+            },
+            "5": {
+              "count": 5079,
+              "coda_mean": -0.5102419114947975,
+              "equal_date_mean": -0.40697207851181993,
+              "qual_dates_present": 73
+            },
+            "6": {
+              "count": 183,
+              "coda_mean": 0.1914847530406433,
+              "equal_date_mean": 0.18789715526369125,
+              "qual_dates_present": 48
+            },
+            "7": {
+              "count": 337,
+              "coda_mean": -0.05394569009440208,
+              "equal_date_mean": 0.1979318444243937,
+              "qual_dates_present": 49
+            },
+            "8": {
+              "count": 228,
+              "coda_mean": 0.2517079643102142,
+              "equal_date_mean": 0.2715059809855251,
+              "qual_dates_present": 49
+            },
+            "9": {
+              "count": 147,
+              "coda_mean": 0.3514210432518167,
+              "equal_date_mean": 0.3847445593208457,
+              "qual_dates_present": 43
+            },
+            "10": {
+              "count": 58,
+              "coda_mean": 0.3878747242141073,
+              "equal_date_mean": 0.4316903619594192,
+              "qual_dates_present": 29
+            }
+          },
+          "source": "S01",
+          "label": "Caribbean (EC1)"
+        },
+        "S01_EC2": {
+          "n_codas": 849,
+          "n_all_dates": 6,
+          "n_qualifying_dates": 6,
+          "n_qualifying_codas": 849,
+          "equal_date_slope": 0.18565781680566762,
+          "median_date_slope": 0.05845669281118129,
+          "frac_positive_dates": 1.0,
+          "n_positive_dates": 6,
+          "pooled_within_date_slope": 0.21282630209051207,
+          "boot_ci_low": 0.039161693736117914,
+          "boot_ci_high": 0.3647686991496431,
+          "boot_se": 0.08469786653969974,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.10964537020114455,
+          "lodo_max": 0.21835698208214183,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2008-04-25",
+          "lodo_top_leverage_slope": 0.10964537020114455,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 40,
+              "coda_mean": 0.0662955264861922,
+              "equal_date_mean": 0.03291962654077392,
+              "qual_dates_present": 6
+            },
+            "5": {
+              "count": 638,
+              "coda_mean": 0.02406064280532527,
+              "equal_date_mean": 0.024299375030674347,
+              "qual_dates_present": 6
+            },
+            "6": {
+              "count": 70,
+              "coda_mean": 0.06428050291241288,
+              "equal_date_mean": 0.053252982831531785,
+              "qual_dates_present": 6
+            },
+            "7": {
+              "count": 35,
+              "coda_mean": 0.17478272461562006,
+              "equal_date_mean": 0.1124076368959049,
+              "qual_dates_present": 5
+            },
+            "8": {
+              "count": 19,
+              "coda_mean": 0.11009481603677411,
+              "equal_date_mean": 0.12065764854864178,
+              "qual_dates_present": 5
+            },
+            "9": {
+              "count": 25,
+              "coda_mean": 0.18983068720665552,
+              "equal_date_mean": 0.18282548823608255,
+              "qual_dates_present": 6
+            },
+            "10": {
+              "count": 22,
+              "coda_mean": 0.2026761670944217,
+              "equal_date_mean": 0.19382894592442798,
+              "qual_dates_present": 6
+            }
+          },
+          "source": "S01",
+          "label": "Caribbean (EC2)"
+        },
+        "S03_GAL": {
+          "n_codas": 531,
+          "n_all_dates": 23,
+          "n_qualifying_dates": 23,
+          "n_qualifying_codas": 531,
+          "equal_date_slope": 0.7099916679185541,
+          "median_date_slope": 0.5181650294853665,
+          "frac_positive_dates": 0.8695652173913043,
+          "n_positive_dates": 20,
+          "pooled_within_date_slope": 0.4537809473657455,
+          "boot_ci_low": 0.338820583651142,
+          "boot_ci_high": 1.1051772153079744,
+          "boot_se": 0.19255187502397228,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.6102705794784854,
+          "lodo_max": 0.8137696573788809,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2023-05-02",
+          "lodo_top_leverage_slope": 0.6102705794784854,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 175,
+              "coda_mean": 0.25144127255841525,
+              "equal_date_mean": 0.24749861766830042,
+              "qual_dates_present": 23
+            },
+            "5": {
+              "count": 176,
+              "coda_mean": 0.4949661955479691,
+              "equal_date_mean": 0.69911945496914,
+              "qual_dates_present": 23
+            },
+            "6": {
+              "count": 74,
+              "coda_mean": 0.7947765935799126,
+              "equal_date_mean": 0.5622384589281382,
+              "qual_dates_present": 20
+            },
+            "7": {
+              "count": 48,
+              "coda_mean": 0.8098553734931939,
+              "equal_date_mean": 0.6101036154946068,
+              "qual_dates_present": 17
+            },
+            "8": {
+              "count": 27,
+              "coda_mean": 0.6616758333827547,
+              "equal_date_mean": 0.632179843993972,
+              "qual_dates_present": 12
+            },
+            "9": {
+              "count": 24,
+              "coda_mean": 0.5510231465758083,
+              "equal_date_mean": 0.352804459124342,
+              "qual_dates_present": 9
+            },
+            "10": {
+              "count": 7,
+              "coda_mean": 0.892496452759009,
+              "equal_date_mean": 0.892496452759009,
+              "qual_dates_present": 7
+            }
+          },
+          "source": "S03",
+          "label": "Galapagos 2023"
+        }
+      },
+      "rollup_12": {
+        "cohorts_included": [
+          "S02_REG",
+          "S02_SH",
+          "S02_FP",
+          "S02_PALI",
+          "S02_PO",
+          "S02_RI",
+          "S02_SI",
+          "S782M_BAL",
+          "S782M_HEL",
+          "S01_EC1",
+          "S01_EC2",
+          "S03_GAL"
+        ],
+        "n_pos_sign": 9,
+        "n_neg_sign": 3,
+        "n_grows": 9,
+        "n_shrinks": 1,
+        "n_null": 2,
+        "n_underpowered": 0,
+        "meta": {
+          "k": 12,
+          "df": 11,
+          "equal_cohort_mean": 0.2511113721181279,
+          "equal_cohort_sd": 0.5310341779272411,
+          "fe_mean": 0.1698160922067834,
+          "fe_se": 0.020278612225272448,
+          "cochran_q": 239.78730592420658,
+          "i2_pct": 95.41260119771438,
+          "tau2": 0.12398896233233891,
+          "re_mean": 0.2404234192736891,
+          "re_se": 0.10789006329708402,
+          "re_ci_low": 0.02896278092165766,
+          "re_ci_high": 0.45188405762572054,
+          "re_z": 2.228411143032364,
+          "re_p": 0.02585311070494653,
+          "re_weights_pct": {
+            "S02_REG": 9.316478118239473,
+            "S02_SH": 8.499661134449301,
+            "S02_FP": 6.349359353001264,
+            "S02_PALI": 8.985164732407588,
+            "S02_PO": 9.111468986209449,
+            "S02_RI": 8.17519210810765,
+            "S02_SI": 9.211947588199862,
+            "S782M_BAL": 7.1403522894220375,
+            "S782M_HEL": 8.36015052780211,
+            "S01_EC1": 8.748495121752798,
+            "S01_EC2": 8.874677452733147,
+            "S03_GAL": 7.227052587675312
+          }
+        },
+        "loco": {
+          "S02_REG": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.26377959180687066,
+            "equal_cohort_sd": 0.5550483239416736,
+            "fe_mean": 0.21381576836868815,
+            "fe_se": 0.026886523472196906,
+            "cochran_q": 233.5755601859031,
+            "i2_pct": 95.71873016507335,
+            "tau2": 0.19494794831830817,
+            "re_mean": 0.25642033890944804,
+            "re_se": 0.13906653017725423,
+            "re_ci_low": -0.01614505169292285,
+            "re_ci_high": 0.528985729511819,
+            "re_z": 1.8438681009917672,
+            "re_p": 0.06520236493499483,
+            "re_weights_pct": {
+              "S02_SH": 9.30191727526978,
+              "S02_FP": 7.605330368756004,
+              "S02_PALI": 9.645211652799976,
+              "S02_PO": 9.732378622610435,
+              "S02_RI": 9.06492828486771,
+              "S02_SI": 9.801108501015639,
+              "S782M_BAL": 8.265454386544489,
+              "S782M_HEL": 9.200781140934728,
+              "S01_EC1": 9.479520661448008,
+              "S01_EC2": 9.568246271627915,
+              "S03_GAL": 8.335122834125322
+            }
+          },
+          "S02_SH": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.22538064920618286,
+            "equal_cohort_sd": 0.5490516392825048,
+            "fe_mean": 0.15787769251527883,
+            "fe_se": 0.020608176996839336,
+            "cochran_q": 229.21016136401488,
+            "i2_pct": 95.63719167575702,
+            "tau2": 0.12516456134895618,
+            "re_mean": 0.21321556428733285,
+            "re_se": 0.11326870248996254,
+            "re_ci_low": -0.00878701316857608,
+            "re_ci_high": 0.4352181417432418,
+            "re_z": 1.882387275569147,
+            "re_p": 0.05978345230745349,
+            "re_weights_pct": {
+              "S02_REG": 10.172823466775343,
+              "S02_FP": 6.953618306910863,
+              "S02_PALI": 9.814309982993366,
+              "S02_PO": 9.951011577211327,
+              "S02_RI": 8.936838418952323,
+              "S02_SI": 10.059736879001584,
+              "S782M_BAL": 7.813686603459074,
+              "S782M_HEL": 9.137335740490004,
+              "S01_EC1": 9.558064699741573,
+              "S01_EC2": 9.69469906937701,
+              "S03_GAL": 7.90787525508754
+            }
+          },
+          "S02_FP": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.1995553260147833,
+            "equal_cohort_sd": 0.5245103299212058,
+            "fe_mean": 0.16529134842743676,
+            "fe_se": 0.020349243273666943,
+            "cochran_q": 232.6527256047992,
+            "i2_pct": 95.7017481854106,
+            "tau2": 0.1220418927268268,
+            "re_mean": 0.2012732529069336,
+            "re_se": 0.11068511995469148,
+            "re_ci_low": -0.015665595828757345,
+            "re_ci_high": 0.41821210164262457,
+            "re_z": 1.8184309958675928,
+            "re_p": 0.06899828449517013,
+            "re_weights_pct": {
+              "S02_REG": 9.960670018540366,
+              "S02_SH": 9.07477880178395,
+              "S02_PALI": 9.601042807333455,
+              "S02_PO": 9.738093198907436,
+              "S02_RI": 8.723552127699653,
+              "S02_SI": 9.847162662825024,
+              "S782M_BAL": 7.605951015846752,
+              "S782M_HEL": 8.923715936055489,
+              "S01_EC1": 9.34439525860865,
+              "S01_EC2": 9.48120332041035,
+              "S03_GAL": 7.699434851988872
+            }
+          },
+          "S02_PALI": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.21125077815797252,
+            "equal_cohort_sd": 0.5377954854665876,
+            "fe_mean": 0.1283108093832899,
+            "fe_se": 0.021072731689684304,
+            "cochran_q": 187.3269436382512,
+            "i2_pct": 94.66173962710293,
+            "tau2": 0.10859523744999448,
+            "re_mean": 0.19460019074287227,
+            "re_se": 0.10663298397717372,
+            "re_ci_low": -0.014396617416424867,
+            "re_ci_high": 0.4035969989021694,
+            "re_z": 1.8249530631584798,
+            "re_p": 0.06800811265364799,
+            "re_weights_pct": {
+              "S02_REG": 10.37945455085838,
+              "S02_SH": 9.354198665296032,
+              "S02_FP": 6.770787899220563,
+              "S02_PO": 10.119763080790735,
+              "S02_RI": 8.953822242193619,
+              "S02_SI": 10.246842108825588,
+              "S782M_BAL": 7.702236484215367,
+              "S782M_HEL": 9.18157705568834,
+              "S01_EC1": 9.663878225814134,
+              "S01_EC2": 9.82179737816929,
+              "S03_GAL": 7.805642308927944
+            }
+          },
+          "S02_PO": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.2817179949201845,
+            "equal_cohort_sd": 0.5457396129988746,
+            "fe_mean": 0.20112879154268196,
+            "fe_se": 0.021485889195214276,
+            "cochran_q": 220.34146187288852,
+            "i2_pct": 95.46158951883108,
+            "tau2": 0.13656155835003597,
+            "re_mean": 0.2736195188353065,
+            "re_se": 0.11816568843861425,
+            "re_ci_low": 0.042019025287241524,
+            "re_ci_high": 0.5052200123833714,
+            "re_z": 2.315558115479933,
+            "re_p": 0.020582407984558206,
+            "re_weights_pct": {
+              "S02_REG": 10.153868912155751,
+              "S02_SH": 9.33848960060358,
+              "S02_FP": 7.127596447794786,
+              "S02_PALI": 9.824719561725276,
+              "S02_RI": 9.010922935839075,
+              "S02_SI": 10.050252495816197,
+              "S782M_BAL": 7.951963563414474,
+              "S782M_HEL": 9.197905177602337,
+              "S01_EC1": 9.588277906476407,
+              "S01_EC2": 9.714475979289185,
+              "S03_GAL": 8.041527419282936
+            }
+          },
+          "S02_RI": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.24656659171648965,
+            "equal_cohort_sd": 0.5567085247758278,
+            "fe_mean": 0.16681423797410092,
+            "fe_se": 0.020509133901802108,
+            "cochran_q": 238.82892596839287,
+            "i2_pct": 95.81290249518459,
+            "tau2": 0.12864983290042165,
+            "re_mean": 0.23530575478337967,
+            "re_se": 0.11447970762606295,
+            "re_ci_low": 0.010929650875620922,
+            "re_ci_high": 0.4596818586911384,
+            "re_z": 2.055436370889271,
+            "re_p": 0.03983687554433502,
+            "re_weights_pct": {
+              "S02_REG": 10.11206434921911,
+              "S02_SH": 9.254674702738532,
+              "S02_FP": 6.971412817335665,
+              "S02_PALI": 9.764946662133744,
+              "S02_PO": 9.897380679990777,
+              "S02_SI": 10.002643417082286,
+              "S782M_BAL": 7.815759755657285,
+              "S782M_HEL": 9.107691781630676,
+              "S01_EC1": 9.516442607394834,
+              "S01_EC2": 9.648991171872469,
+              "S03_GAL": 7.907992054944614
+            }
+          },
+          "S02_SI": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.26163385962357155,
+            "equal_cohort_sd": 0.5556397103591116,
+            "fe_mean": 0.17704311458898114,
+            "fe_se": 0.0223043557198053,
+            "cochran_q": 239.18182785269966,
+            "i2_pct": 95.81908036669135,
+            "tau2": 0.1650010493832267,
+            "re_mean": 0.2529945671421036,
+            "re_se": 0.12878424092202204,
+            "re_ci_low": 0.000582093158611019,
+            "re_ci_high": 0.5054070411255962,
+            "re_z": 1.964483894386504,
+            "re_p": 0.04947400221248196,
+            "re_weights_pct": {
+              "S02_REG": 9.993911042281466,
+              "S02_SH": 9.31962705958889,
+              "S02_FP": 7.392905225530131,
+              "S02_PALI": 9.72396468355295,
+              "S02_PO": 9.827437108982426,
+              "S02_RI": 9.043415323189803,
+              "S782M_BAL": 8.128774600840723,
+              "S782M_HEL": 9.201463272903823,
+              "S01_EC1": 9.52818213724947,
+              "S01_EC2": 9.632874747674242,
+              "S03_GAL": 8.207444798206073
+            }
+          },
+          "S782M_BAL": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.2941424514122952,
+            "equal_cohort_sd": 0.5345605054384683,
+            "fe_mean": 0.17399049118598223,
+            "fe_se": 0.020386286767850377,
+            "cochran_q": 235.80756154776114,
+            "i2_pct": 95.75925388721066,
+            "tau2": 0.12450582718544384,
+            "re_mean": 0.2760532208247614,
+            "re_se": 0.11217315809705747,
+            "re_ci_low": 0.05619787092241124,
+            "re_ci_high": 0.4959085707271116,
+            "re_z": 2.4609561280775143,
+            "re_p": 0.013856730919491723,
+            "re_weights_pct": {
+              "S02_REG": 10.029375174423958,
+              "S02_SH": 9.153361522568993,
+              "S02_FP": 6.844192475168409,
+              "S02_PALI": 9.674127016231042,
+              "S02_PO": 9.809568032136044,
+              "S02_RI": 8.805201745633704,
+              "S02_SI": 9.917304380682907,
+              "S782M_HEL": 9.003676950517256,
+              "S01_EC1": 9.420296144549614,
+              "S01_EC2": 9.555634754962169,
+              "S03_GAL": 7.78726180312591
+            }
+          },
+          "S782M_HEL": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.36519143374141994,
+            "equal_cohort_sd": 0.3720333182228286,
+            "fe_mean": 0.20234769386623902,
+            "fe_se": 0.020557750989665727,
+            "cochran_q": 146.94547811470864,
+            "i2_pct": 93.19475486534277,
+            "tau2": 0.07758107168118289,
+            "re_mean": 0.34910762021282477,
+            "re_se": 0.0916831629834897,
+            "re_ci_low": 0.1694119227764691,
+            "re_ci_high": 0.5288033176491804,
+            "re_z": 3.8077615218804355,
+            "re_p": 0.0001402304067398734,
+            "re_weights_pct": {
+              "S02_REG": 10.70327289449595,
+              "S02_SH": 9.283883997238224,
+              "S02_FP": 6.13912294373697,
+              "S02_PALI": 10.110183023147608,
+              "S02_PO": 10.333380190699721,
+              "S02_RI": 8.758111844819934,
+              "S02_SI": 10.513477085860483,
+              "S782M_BAL": 7.208289397908087,
+              "S01_EC1": 9.701248780293014,
+              "S01_EC2": 9.917789136579112,
+              "S03_GAL": 7.331240705220897
+            }
+          },
+          "S01_EC1": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.19766111189859617,
+            "equal_cohort_sd": 0.5220014825152092,
+            "fe_mean": 0.1380157860500971,
+            "fe_se": 0.020754805108657143,
+            "cochran_q": 188.03353318814533,
+            "i2_pct": 94.68179966070517,
+            "tau2": 0.10397419516563716,
+            "re_mean": 0.18119907860183856,
+            "re_se": 0.10445106212327529,
+            "re_ci_low": -0.0235212413067368,
+            "re_ci_high": 0.3859193985104139,
+            "re_z": 1.7347748784783412,
+            "re_p": 0.08278068747736544,
+            "re_weights_pct": {
+              "S02_REG": 10.397629003916524,
+              "S02_SH": 9.329990841651483,
+              "S02_FP": 6.680356572752277,
+              "S02_PALI": 9.960303085622902,
+              "S02_PO": 10.126324885526365,
+              "S02_RI": 8.915570378330386,
+              "S02_SI": 10.259011858864566,
+              "S782M_BAL": 7.629061093330043,
+              "S782M_HEL": 9.151142374264833,
+              "S01_EC2": 9.815769840236042,
+              "S03_GAL": 7.734840065504573
+            }
+          },
+          "S01_EC2": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.2570616953283515,
+            "equal_cohort_sd": 0.5565336145897263,
+            "fe_mean": 0.16885277076786295,
+            "fe_se": 0.020886076017731566,
+            "cochran_q": 239.75019538850313,
+            "i2_pct": 95.82899192895526,
+            "tau2": 0.1368673115748604,
+            "re_mean": 0.2465050414135173,
+            "re_se": 0.11814547990380525,
+            "re_ci_low": 0.014944155865858288,
+            "re_ci_high": 0.47806592696117634,
+            "re_z": 2.086453426861723,
+            "re_p": 0.03693756974202345,
+            "re_weights_pct": {
+              "S02_REG": 10.127877769068041,
+              "S02_SH": 9.31624528668175,
+              "S02_FP": 7.1140555408924016,
+              "S02_PALI": 9.800275733815754,
+              "S02_PO": 9.925422462748848,
+              "S02_RI": 8.990102411845887,
+              "S02_SI": 10.024753530385585,
+              "S782M_BAL": 7.935426318657704,
+              "S782M_HEL": 9.17627764259635,
+              "S01_EC1": 9.564916495130314,
+              "S03_GAL": 8.024646808177353
+            }
+          },
+          "S03_GAL": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.20939498159081638,
+            "equal_cohort_sd": 0.5359343545525592,
+            "fe_mean": 0.16375766790170956,
+            "fe_se": 0.020392014128372854,
+            "cochran_q": 231.82904510308109,
+            "i2_pct": 95.68647664680947,
+            "tau2": 0.12242385650851462,
+            "re_mean": 0.20380854253187006,
+            "re_se": 0.11136964440547233,
+            "re_ci_low": -0.014471949473888412,
+            "re_ci_high": 0.4220890345376285,
+            "re_z": 1.830018795694885,
+            "re_p": 0.06724712831988117,
+            "re_weights_pct": {
+              "S02_REG": 10.053033385263873,
+              "S02_SH": 9.161450031736631,
+              "S02_FP": 6.823767370718441,
+              "S02_PALI": 9.691154661654691,
+              "S02_PO": 9.829072623537963,
+              "S02_RI": 8.807830642639395,
+              "S02_SI": 9.938824133467499,
+              "S782M_BAL": 7.682101857455639,
+              "S782M_HEL": 9.009367522601229,
+              "S01_EC1": 9.432850846795871,
+              "S01_EC2": 9.570546924128774
+            }
+          }
+        },
+        "loco_re_mean_min": 0.18119907860183856,
+        "loco_re_mean_max": 0.34910762021282477,
+        "loco_all_ci_gt_0": false,
+        "loco_all_ci_lt_0": false
+      }
+    },
+    "s02_post1993": {
+      "cohorts": {
+        "S02_REG": {
+          "n_codas": 4990,
+          "n_all_dates": 15,
+          "n_qualifying_dates": 15,
+          "n_qualifying_codas": 4990,
+          "equal_date_slope": 0.17505422909312393,
+          "median_date_slope": 0.09088177483148151,
+          "frac_positive_dates": 0.7333333333333333,
+          "n_positive_dates": 11,
+          "pooled_within_date_slope": 0.2398297961008744,
+          "boot_ci_low": -0.005999474924570533,
+          "boot_ci_high": 0.3417082174216199,
+          "boot_se": 0.09098185860915883,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.11875431265289405,
+          "lodo_max": 0.2374816196045955,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2000-07-21",
+          "lodo_top_leverage_slope": 0.11875431265289405,
+          "classification": "NULL",
+          "per_n": {
+            "4": {
+              "count": 64,
+              "coda_mean": 0.2876240783812555,
+              "equal_date_mean": 0.19154528618090447,
+              "qual_dates_present": 10
+            },
+            "5": {
+              "count": 3458,
+              "coda_mean": -0.02121583160509352,
+              "equal_date_mean": 0.01368408194580322,
+              "qual_dates_present": 15
+            },
+            "6": {
+              "count": 437,
+              "coda_mean": -0.0068401244069941445,
+              "equal_date_mean": 0.01411302778967239,
+              "qual_dates_present": 15
+            },
+            "7": {
+              "count": 368,
+              "coda_mean": 0.15641951739837828,
+              "equal_date_mean": 0.173270410393021,
+              "qual_dates_present": 15
+            },
+            "8": {
+              "count": 561,
+              "coda_mean": 0.1709317241417009,
+              "equal_date_mean": 0.24461063331682867,
+              "qual_dates_present": 13
+            },
+            "9": {
+              "count": 69,
+              "coda_mean": 0.16722684295839899,
+              "equal_date_mean": 0.26826070751639775,
+              "qual_dates_present": 12
+            },
+            "10": {
+              "count": 33,
+              "coda_mean": 0.10392661475215688,
+              "equal_date_mean": 0.13640119449833693,
+              "qual_dates_present": 9
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (REG)"
+        },
+        "S02_SH": {
+          "n_codas": 1868,
+          "n_all_dates": 34,
+          "n_qualifying_dates": 32,
+          "n_qualifying_codas": 1863,
+          "equal_date_slope": 0.40180155190712835,
+          "median_date_slope": 0.37253845986910783,
+          "frac_positive_dates": 0.75,
+          "n_positive_dates": 24,
+          "pooled_within_date_slope": 0.35998321103251485,
+          "boot_ci_low": 0.16376726477874248,
+          "boot_ci_high": 0.6272965483465732,
+          "boot_se": 0.1178348384155189,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.35801111064323854,
+          "lodo_max": 0.4628644021765293,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2000-03-31",
+          "lodo_top_leverage_slope": 0.35801111064323854,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 647,
+              "coda_mean": 0.3773668682694294,
+              "equal_date_mean": 0.3133818005916717,
+              "qual_dates_present": 32
+            },
+            "5": {
+              "count": 411,
+              "coda_mean": 0.33756158133874836,
+              "equal_date_mean": 0.3736981337046354,
+              "qual_dates_present": 31
+            },
+            "6": {
+              "count": 248,
+              "coda_mean": 0.4135746117535807,
+              "equal_date_mean": 0.47261657984380373,
+              "qual_dates_present": 30
+            },
+            "7": {
+              "count": 234,
+              "coda_mean": 0.7617245721090906,
+              "equal_date_mean": 0.5819732002817222,
+              "qual_dates_present": 28
+            },
+            "8": {
+              "count": 137,
+              "coda_mean": 0.7151634237609386,
+              "equal_date_mean": 0.6155237779817115,
+              "qual_dates_present": 23
+            },
+            "9": {
+              "count": 124,
+              "coda_mean": 0.7746496920215125,
+              "equal_date_mean": 0.6879582936540636,
+              "qual_dates_present": 26
+            },
+            "10": {
+              "count": 67,
+              "coda_mean": 0.7860428960702206,
+              "equal_date_mean": 0.6451535171935551,
+              "qual_dates_present": 21
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (SH)"
+        },
+        "S02_FP": {
+          "n_codas": 1083,
+          "n_all_dates": 17,
+          "n_qualifying_dates": 16,
+          "n_qualifying_codas": 1068,
+          "equal_date_slope": 0.7137901075825777,
+          "median_date_slope": 0.46282675383696226,
+          "frac_positive_dates": 0.75,
+          "n_positive_dates": 12,
+          "pooled_within_date_slope": 0.6249142400572163,
+          "boot_ci_low": 0.27701451456647824,
+          "boot_ci_high": 1.2339690274355277,
+          "boot_se": 0.2502078651444762,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.5760580170342178,
+          "lodo_max": 0.7939607645101691,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2000-11-28",
+          "lodo_top_leverage_slope": 0.5760580170342178,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 241,
+              "coda_mean": 0.4954271431924932,
+              "equal_date_mean": 0.46283485313828343,
+              "qual_dates_present": 14
+            },
+            "5": {
+              "count": 266,
+              "coda_mean": 0.9694628966635127,
+              "equal_date_mean": 0.8588945021372845,
+              "qual_dates_present": 16
+            },
+            "6": {
+              "count": 431,
+              "coda_mean": 1.2152744138724734,
+              "equal_date_mean": 1.0514337522556498,
+              "qual_dates_present": 15
+            },
+            "7": {
+              "count": 84,
+              "coda_mean": 0.9566080783154975,
+              "equal_date_mean": 1.0427251325789493,
+              "qual_dates_present": 14
+            },
+            "8": {
+              "count": 31,
+              "coda_mean": 0.8232098833287878,
+              "equal_date_mean": 0.8926328231185767,
+              "qual_dates_present": 9
+            },
+            "9": {
+              "count": 15,
+              "coda_mean": 0.7562360397928333,
+              "equal_date_mean": 0.6494143378239327,
+              "qual_dates_present": 9
+            },
+            "10": {
+              "count": 15,
+              "coda_mean": 0.7140493147763484,
+              "equal_date_mean": 0.7466956893164033,
+              "qual_dates_present": 8
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (FP)"
+        },
+        "S02_PALI": {
+          "n_codas": 1916,
+          "n_all_dates": 14,
+          "n_qualifying_dates": 14,
+          "n_qualifying_codas": 1916,
+          "equal_date_slope": 0.7054576464675391,
+          "median_date_slope": 0.720962796457107,
+          "frac_positive_dates": 0.9285714285714286,
+          "n_positive_dates": 13,
+          "pooled_within_date_slope": 0.7276859425952632,
+          "boot_ci_low": 0.5319964289219427,
+          "boot_ci_high": 0.844361149993708,
+          "boot_se": 0.08017114313063854,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.6726886402711612,
+          "lodo_max": 0.7682734952951018,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2013-02-16",
+          "lodo_top_leverage_slope": 0.6726886402711612,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 665,
+              "coda_mean": -0.3303384067329134,
+              "equal_date_mean": -0.32550339319190297,
+              "qual_dates_present": 14
+            },
+            "5": {
+              "count": 307,
+              "coda_mean": 0.4667934339262392,
+              "equal_date_mean": 0.2884667193821924,
+              "qual_dates_present": 12
+            },
+            "6": {
+              "count": 131,
+              "coda_mean": 0.12216620557647087,
+              "equal_date_mean": 0.08194833339083056,
+              "qual_dates_present": 13
+            },
+            "7": {
+              "count": 370,
+              "coda_mean": -0.21614029839429888,
+              "equal_date_mean": -0.09705675092441958,
+              "qual_dates_present": 13
+            },
+            "8": {
+              "count": 189,
+              "coda_mean": 0.4248914803998473,
+              "equal_date_mean": 0.2450596333822225,
+              "qual_dates_present": 14
+            },
+            "9": {
+              "count": 169,
+              "coda_mean": 0.5249306747827703,
+              "equal_date_mean": 0.4924826437475151,
+              "qual_dates_present": 14
+            },
+            "10": {
+              "count": 85,
+              "coda_mean": 0.6871778194245242,
+              "equal_date_mean": 0.5668471117106019,
+              "qual_dates_present": 13
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (PALI)"
+        },
+        "S02_PO": {
+          "n_codas": 0,
+          "n_all_dates": 0,
+          "n_qualifying_dates": 0,
+          "n_qualifying_codas": 0,
+          "equal_date_slope": null,
+          "median_date_slope": null,
+          "frac_positive_dates": null,
+          "n_positive_dates": 0,
+          "pooled_within_date_slope": null,
+          "boot_ci_low": null,
+          "boot_ci_high": null,
+          "boot_se": null,
+          "p_perm": null,
+          "lodo_min": null,
+          "lodo_max": null,
+          "lodo_same_sign": null,
+          "lodo_top_leverage_date": null,
+          "lodo_top_leverage_slope": null,
+          "classification": "UNDERPOWERED",
+          "per_n": {
+            "4": {
+              "count": 0,
+              "coda_mean": null,
+              "equal_date_mean": null,
+              "qual_dates_present": 0
+            },
+            "5": {
+              "count": 0,
+              "coda_mean": null,
+              "equal_date_mean": null,
+              "qual_dates_present": 0
+            },
+            "6": {
+              "count": 0,
+              "coda_mean": null,
+              "equal_date_mean": null,
+              "qual_dates_present": 0
+            },
+            "7": {
+              "count": 0,
+              "coda_mean": null,
+              "equal_date_mean": null,
+              "qual_dates_present": 0
+            },
+            "8": {
+              "count": 0,
+              "coda_mean": null,
+              "equal_date_mean": null,
+              "qual_dates_present": 0
+            },
+            "9": {
+              "count": 0,
+              "coda_mean": null,
+              "equal_date_mean": null,
+              "qual_dates_present": 0
+            },
+            "10": {
+              "count": 0,
+              "coda_mean": null,
+              "equal_date_mean": null,
+              "qual_dates_present": 0
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (PO)"
+        },
+        "S02_RI": {
+          "n_codas": 1243,
+          "n_all_dates": 16,
+          "n_qualifying_dates": 16,
+          "n_qualifying_codas": 1243,
+          "equal_date_slope": 0.29174906065256184,
+          "median_date_slope": 0.1129552979851042,
+          "frac_positive_dates": 0.8125,
+          "n_positive_dates": 13,
+          "pooled_within_date_slope": 0.2575658710660675,
+          "boot_ci_low": -0.005092458238549566,
+          "boot_ci_high": 0.5727480432336032,
+          "boot_se": 0.1466708523507769,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.19931814178439802,
+          "lodo_max": 0.3582851973803078,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2001-02-09",
+          "lodo_top_leverage_slope": 0.19931814178439802,
+          "classification": "NULL",
+          "per_n": {
+            "4": {
+              "count": 475,
+              "coda_mean": 0.7359621390827579,
+              "equal_date_mean": 0.7987885452666784,
+              "qual_dates_present": 16
+            },
+            "5": {
+              "count": 234,
+              "coda_mean": 0.9598984276293355,
+              "equal_date_mean": 0.9555368928405108,
+              "qual_dates_present": 16
+            },
+            "6": {
+              "count": 185,
+              "coda_mean": 0.9733876469167677,
+              "equal_date_mean": 1.0005409825675406,
+              "qual_dates_present": 15
+            },
+            "7": {
+              "count": 155,
+              "coda_mean": 0.9427966233717963,
+              "equal_date_mean": 0.8985855971774709,
+              "qual_dates_present": 14
+            },
+            "8": {
+              "count": 110,
+              "coda_mean": 0.9520126610053781,
+              "equal_date_mean": 0.973952798483012,
+              "qual_dates_present": 11
+            },
+            "9": {
+              "count": 64,
+              "coda_mean": 0.8693971834376774,
+              "equal_date_mean": 0.9544297782635365,
+              "qual_dates_present": 9
+            },
+            "10": {
+              "count": 20,
+              "coda_mean": 0.8911180506256805,
+              "equal_date_mean": 1.100412152191227,
+              "qual_dates_present": 6
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (RI)"
+        },
+        "S02_SI": {
+          "n_codas": 588,
+          "n_all_dates": 11,
+          "n_qualifying_dates": 11,
+          "n_qualifying_codas": 588,
+          "equal_date_slope": 0.09394357026485918,
+          "median_date_slope": 0.10354383335079934,
+          "frac_positive_dates": 0.8181818181818182,
+          "n_positive_dates": 9,
+          "pooled_within_date_slope": 0.09528669842770628,
+          "boot_ci_low": 0.010394587145393966,
+          "boot_ci_high": 0.18506050844685948,
+          "boot_se": 0.04478139273782803,
+          "p_perm": 0.05297351324337831,
+          "lodo_min": 0.06153233016384794,
+          "lodo_max": 0.11508508221950449,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2017-10-28",
+          "lodo_top_leverage_slope": 0.06153233016384794,
+          "classification": "NULL",
+          "per_n": {
+            "4": {
+              "count": 228,
+              "coda_mean": 0.1753533827501654,
+              "equal_date_mean": 0.1739286262209613,
+              "qual_dates_present": 10
+            },
+            "5": {
+              "count": 110,
+              "coda_mean": 0.2200236976120408,
+              "equal_date_mean": 0.22297978311101022,
+              "qual_dates_present": 11
+            },
+            "6": {
+              "count": 165,
+              "coda_mean": 0.2856081067576062,
+              "equal_date_mean": 0.2737765841161152,
+              "qual_dates_present": 11
+            },
+            "7": {
+              "count": 36,
+              "coda_mean": 0.2567085956542843,
+              "equal_date_mean": 0.20291266284470158,
+              "qual_dates_present": 8
+            },
+            "8": {
+              "count": 18,
+              "coda_mean": 0.3189532623748924,
+              "equal_date_mean": 0.31196453689072284,
+              "qual_dates_present": 9
+            },
+            "9": {
+              "count": 19,
+              "coda_mean": 0.13346338758487292,
+              "equal_date_mean": 0.14591154058836475,
+              "qual_dates_present": 9
+            },
+            "10": {
+              "count": 12,
+              "coda_mean": 0.16434005603545085,
+              "equal_date_mean": 0.14528893341540713,
+              "qual_dates_present": 8
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (SI)"
+        },
+        "S782M_BAL": {
+          "n_codas": 2256,
+          "n_all_dates": 71,
+          "n_qualifying_dates": 24,
+          "n_qualifying_codas": 1771,
+          "equal_date_slope": -0.2222305001177132,
+          "median_date_slope": -0.16721321451188054,
+          "frac_positive_dates": 0.4166666666666667,
+          "n_positive_dates": 10,
+          "pooled_within_date_slope": -0.026458413837366627,
+          "boot_ci_low": -0.6049839353343411,
+          "boot_ci_high": 0.157122417998115,
+          "boot_se": 0.19756499275876394,
+          "p_perm": 0.0704647676161919,
+          "lodo_min": -0.308288845074218,
+          "lodo_max": -0.12379732017950722,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2021-07-04",
+          "lodo_top_leverage_slope": -0.12379732017950722,
+          "classification": "NULL",
+          "per_n": {
+            "4": {
+              "count": 2080,
+              "coda_mean": 0.6319599427523188,
+              "equal_date_mean": 0.6343564747474975,
+              "qual_dates_present": 24
+            },
+            "5": {
+              "count": 114,
+              "coda_mean": 0.6060933628908907,
+              "equal_date_mean": 0.5586123183242248,
+              "qual_dates_present": 24
+            },
+            "6": {
+              "count": 50,
+              "coda_mean": 0.6376936078442444,
+              "equal_date_mean": 0.6918304525601069,
+              "qual_dates_present": 14
+            },
+            "7": {
+              "count": 7,
+              "coda_mean": 0.6178560683055803,
+              "equal_date_mean": 0.606690485494678,
+              "qual_dates_present": 4
+            },
+            "8": {
+              "count": 2,
+              "coda_mean": 0.5860517174400914,
+              "equal_date_mean": 0.5860517174400914,
+              "qual_dates_present": 2
+            },
+            "9": {
+              "count": 0,
+              "coda_mean": null,
+              "equal_date_mean": null,
+              "qual_dates_present": 0
+            },
+            "10": {
+              "count": 3,
+              "coda_mean": 0.7279370198680924,
+              "equal_date_mean": 0.6234202617578551,
+              "qual_dates_present": 2
+            }
+          },
+          "source": "S782M",
+          "label": "Mediterranean (BAL)"
+        },
+        "S782M_HEL": {
+          "n_codas": 2195,
+          "n_all_dates": 41,
+          "n_qualifying_dates": 40,
+          "n_qualifying_codas": 2169,
+          "equal_date_slope": -1.003769305738085,
+          "median_date_slope": -1.1353378592253753,
+          "frac_positive_dates": 0.125,
+          "n_positive_dates": 5,
+          "pooled_within_date_slope": -1.1131667330911663,
+          "boot_ci_low": -1.2311234512093083,
+          "boot_ci_high": -0.7746910203343459,
+          "boot_se": 0.12347533894068698,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": -1.0414532747472554,
+          "lodo_max": -0.9573167161233258,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2009-08-07",
+          "lodo_top_leverage_slope": -0.9573167161233258,
+          "classification": "SHRINKS",
+          "per_n": {
+            "4": {
+              "count": 1215,
+              "coda_mean": 1.3906068924815527,
+              "equal_date_mean": 1.238839703934536,
+              "qual_dates_present": 40
+            },
+            "5": {
+              "count": 422,
+              "coda_mean": 0.6330469400000707,
+              "equal_date_mean": 0.6632187865023472,
+              "qual_dates_present": 38
+            },
+            "6": {
+              "count": 223,
+              "coda_mean": 0.7013350705470341,
+              "equal_date_mean": 0.7008815687717768,
+              "qual_dates_present": 36
+            },
+            "7": {
+              "count": 164,
+              "coda_mean": 0.7066118555064655,
+              "equal_date_mean": 0.6629875496741674,
+              "qual_dates_present": 32
+            },
+            "8": {
+              "count": 114,
+              "coda_mean": 0.5625862271166552,
+              "equal_date_mean": 0.5745139591626036,
+              "qual_dates_present": 29
+            },
+            "9": {
+              "count": 39,
+              "coda_mean": 0.4958190591698012,
+              "equal_date_mean": 0.4538302198746086,
+              "qual_dates_present": 20
+            },
+            "10": {
+              "count": 18,
+              "coda_mean": 0.2460772408898232,
+              "equal_date_mean": 0.349828773806504,
+              "qual_dates_present": 9
+            }
+          },
+          "source": "S782M",
+          "label": "Mediterranean (HEL)"
+        },
+        "S01_EC1": {
+          "n_codas": 6756,
+          "n_all_dates": 91,
+          "n_qualifying_dates": 74,
+          "n_qualifying_codas": 6478,
+          "equal_date_slope": 0.8390642345329763,
+          "median_date_slope": 1.0398620042973516,
+          "frac_positive_dates": 0.8783783783783784,
+          "n_positive_dates": 65,
+          "pooled_within_date_slope": 0.767950886548057,
+          "boot_ci_low": 0.630187759593194,
+          "boot_ci_high": 1.0149420700265606,
+          "boot_se": 0.09521307606950322,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.8178066061862407,
+          "lodo_max": 0.8935422612175624,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2005-01-26",
+          "lodo_top_leverage_slope": 0.8178066061862407,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 724,
+              "coda_mean": -0.2790441087405348,
+              "equal_date_mean": -0.26202753838091497,
+              "qual_dates_present": 53
+            },
+            "5": {
+              "count": 5079,
+              "coda_mean": -0.5102419114947975,
+              "equal_date_mean": -0.40697207851181993,
+              "qual_dates_present": 73
+            },
+            "6": {
+              "count": 183,
+              "coda_mean": 0.1914847530406433,
+              "equal_date_mean": 0.18789715526369125,
+              "qual_dates_present": 48
+            },
+            "7": {
+              "count": 337,
+              "coda_mean": -0.05394569009440208,
+              "equal_date_mean": 0.1979318444243937,
+              "qual_dates_present": 49
+            },
+            "8": {
+              "count": 228,
+              "coda_mean": 0.2517079643102142,
+              "equal_date_mean": 0.2715059809855251,
+              "qual_dates_present": 49
+            },
+            "9": {
+              "count": 147,
+              "coda_mean": 0.3514210432518167,
+              "equal_date_mean": 0.3847445593208457,
+              "qual_dates_present": 43
+            },
+            "10": {
+              "count": 58,
+              "coda_mean": 0.3878747242141073,
+              "equal_date_mean": 0.4316903619594192,
+              "qual_dates_present": 29
+            }
+          },
+          "source": "S01",
+          "label": "Caribbean (EC1)"
+        },
+        "S01_EC2": {
+          "n_codas": 849,
+          "n_all_dates": 6,
+          "n_qualifying_dates": 6,
+          "n_qualifying_codas": 849,
+          "equal_date_slope": 0.18565781680566762,
+          "median_date_slope": 0.05845669281118129,
+          "frac_positive_dates": 1.0,
+          "n_positive_dates": 6,
+          "pooled_within_date_slope": 0.21282630209051207,
+          "boot_ci_low": 0.039161693736117914,
+          "boot_ci_high": 0.3647686991496431,
+          "boot_se": 0.08469786653969974,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.10964537020114455,
+          "lodo_max": 0.21835698208214183,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2008-04-25",
+          "lodo_top_leverage_slope": 0.10964537020114455,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 40,
+              "coda_mean": 0.0662955264861922,
+              "equal_date_mean": 0.03291962654077392,
+              "qual_dates_present": 6
+            },
+            "5": {
+              "count": 638,
+              "coda_mean": 0.02406064280532527,
+              "equal_date_mean": 0.024299375030674347,
+              "qual_dates_present": 6
+            },
+            "6": {
+              "count": 70,
+              "coda_mean": 0.06428050291241288,
+              "equal_date_mean": 0.053252982831531785,
+              "qual_dates_present": 6
+            },
+            "7": {
+              "count": 35,
+              "coda_mean": 0.17478272461562006,
+              "equal_date_mean": 0.1124076368959049,
+              "qual_dates_present": 5
+            },
+            "8": {
+              "count": 19,
+              "coda_mean": 0.11009481603677411,
+              "equal_date_mean": 0.12065764854864178,
+              "qual_dates_present": 5
+            },
+            "9": {
+              "count": 25,
+              "coda_mean": 0.18983068720665552,
+              "equal_date_mean": 0.18282548823608255,
+              "qual_dates_present": 6
+            },
+            "10": {
+              "count": 22,
+              "coda_mean": 0.2026761670944217,
+              "equal_date_mean": 0.19382894592442798,
+              "qual_dates_present": 6
+            }
+          },
+          "source": "S01",
+          "label": "Caribbean (EC2)"
+        },
+        "S03_GAL": {
+          "n_codas": 531,
+          "n_all_dates": 23,
+          "n_qualifying_dates": 23,
+          "n_qualifying_codas": 531,
+          "equal_date_slope": 0.7099916679185541,
+          "median_date_slope": 0.5181650294853665,
+          "frac_positive_dates": 0.8695652173913043,
+          "n_positive_dates": 20,
+          "pooled_within_date_slope": 0.4537809473657455,
+          "boot_ci_low": 0.338820583651142,
+          "boot_ci_high": 1.1051772153079744,
+          "boot_se": 0.19255187502397228,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.6102705794784854,
+          "lodo_max": 0.8137696573788809,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2023-05-02",
+          "lodo_top_leverage_slope": 0.6102705794784854,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 175,
+              "coda_mean": 0.25144127255841525,
+              "equal_date_mean": 0.24749861766830042,
+              "qual_dates_present": 23
+            },
+            "5": {
+              "count": 176,
+              "coda_mean": 0.4949661955479691,
+              "equal_date_mean": 0.69911945496914,
+              "qual_dates_present": 23
+            },
+            "6": {
+              "count": 74,
+              "coda_mean": 0.7947765935799126,
+              "equal_date_mean": 0.5622384589281382,
+              "qual_dates_present": 20
+            },
+            "7": {
+              "count": 48,
+              "coda_mean": 0.8098553734931939,
+              "equal_date_mean": 0.6101036154946068,
+              "qual_dates_present": 17
+            },
+            "8": {
+              "count": 27,
+              "coda_mean": 0.6616758333827547,
+              "equal_date_mean": 0.632179843993972,
+              "qual_dates_present": 12
+            },
+            "9": {
+              "count": 24,
+              "coda_mean": 0.5510231465758083,
+              "equal_date_mean": 0.352804459124342,
+              "qual_dates_present": 9
+            },
+            "10": {
+              "count": 7,
+              "coda_mean": 0.892496452759009,
+              "equal_date_mean": 0.892496452759009,
+              "qual_dates_present": 7
+            }
+          },
+          "source": "S03",
+          "label": "Galapagos 2023"
+        }
+      },
+      "rollup_12": {
+        "cohorts_included": [
+          "S02_REG",
+          "S02_SH",
+          "S02_FP",
+          "S02_PALI",
+          "S02_RI",
+          "S02_SI",
+          "S782M_BAL",
+          "S782M_HEL",
+          "S01_EC1",
+          "S01_EC2",
+          "S03_GAL"
+        ],
+        "n_pos_sign": 9,
+        "n_neg_sign": 2,
+        "n_grows": 6,
+        "n_shrinks": 1,
+        "n_null": 4,
+        "n_underpowered": 1,
+        "meta": {
+          "k": 11,
+          "df": 10,
+          "equal_cohort_mean": 0.2627736435790173,
+          "equal_cohort_sd": 0.5322756165522134,
+          "fe_mean": 0.2330538572749582,
+          "fe_se": 0.027979105237075683,
+          "cochran_q": 203.28463878473698,
+          "i2_pct": 95.0807891536806,
+          "tau2": 0.19000857757259762,
+          "re_mean": 0.25748032810735444,
+          "re_se": 0.13779140732368214,
+          "re_ci_low": -0.012585867626151215,
+          "re_ci_high": 0.5275465238408601,
+          "re_z": 1.8686239810477747,
+          "re_p": 0.06167514695798075,
+          "re_weights_pct": {
+            "S02_REG": 9.575282918773153,
+            "S02_SH": 9.311949685701974,
+            "S02_FP": 7.516044503824691,
+            "S02_PALI": 9.665475229413174,
+            "S02_RI": 8.976167580131607,
+            "S02_SI": 9.88806899822632,
+            "S782M_BAL": 8.289569576530315,
+            "S782M_HEL": 9.250199152077515,
+            "S01_EC1": 9.537388954102285,
+            "S01_EC2": 9.628892318548358,
+            "S03_GAL": 8.360961082670613
+          }
+        },
+        "loco": {
+          "S02_REG": {
+            "k": 10,
+            "df": 9,
+            "equal_cohort_mean": 0.2715455850276066,
+            "equal_cohort_sd": 0.5602290359521488,
+            "fe_mean": 0.23911185141837457,
+            "fe_se": 0.029404014236833052,
+            "cochran_q": 202.83580409548136,
+            "i2_pct": 95.56291353977949,
+            "tau2": 0.2197988100231397,
+            "re_mean": 0.26672465466666917,
+            "re_se": 0.1548956913107119,
+            "re_ci_low": -0.036865321662759964,
+            "re_ci_high": 0.5703146309960982,
+            "re_z": 1.7219630346697945,
+            "re_p": 0.08507621495366738,
+            "re_weights_pct": {
+              "S02_SH": 10.267151215360846,
+              "S02_FP": 8.495905987037654,
+              "S02_PALI": 10.605611918819015,
+              "S02_RI": 9.942630206179063,
+              "S02_SI": 10.817052611428403,
+              "S782M_BAL": 9.269639116877597,
+              "S782M_HEL": 10.207695681812874,
+              "S01_EC1": 10.483361103542194,
+              "S01_EC2": 10.570739232398186,
+              "S03_GAL": 9.340212926544167
+            }
+          },
+          "S02_SH": {
+            "k": 10,
+            "df": 9,
+            "equal_cohort_mean": 0.24887085274620616,
+            "equal_cohort_sd": 0.5589585240563114,
+            "fe_mean": 0.22297153340881887,
+            "fe_se": 0.028802826498219882,
+            "cochran_q": 201.11128289389637,
+            "i2_pct": 95.524865700972,
+            "tau2": 0.20569102473277534,
+            "re_mean": 0.2429979023074903,
+            "re_se": 0.15004619216825135,
+            "re_ci_low": -0.05108723035965829,
+            "re_ci_high": 0.5370830349746389,
+            "re_z": 1.6194872978516468,
+            "re_p": 0.10534245730493577,
+            "re_weights_pct": {
+              "S02_REG": 10.522033049475363,
+              "S02_FP": 8.391457068208268,
+              "S02_PALI": 10.613815616742265,
+              "S02_RI": 9.909122568131012,
+              "S02_SI": 10.839793089943816,
+              "S782M_BAL": 9.199733692043399,
+              "S782M_HEL": 10.1901632719958,
+              "S01_EC1": 10.483433126149405,
+              "S01_EC2": 10.57660295191224,
+              "S03_GAL": 9.27384556539843
+            }
+          },
+          "S02_FP": {
+            "k": 10,
+            "df": 9,
+            "equal_cohort_mean": 0.21767199717866123,
+            "equal_cohort_sd": 0.5384562175410866,
+            "fe_mean": 0.22696637839266987,
+            "fe_se": 0.028155695216654564,
+            "cochran_q": 199.5463168776208,
+            "i2_pct": 95.48976892140806,
+            "tau2": 0.1908945182228518,
+            "re_mean": 0.22038465351282352,
+            "re_se": 0.14359091006361427,
+            "re_ci_low": -0.061048358719190426,
+            "re_ci_high": 0.5018176657448374,
+            "re_z": 1.5348092258429713,
+            "re_p": 0.12483069593179599,
+            "re_weights_pct": {
+              "S02_REG": 10.352020870286264,
+              "S02_SH": 10.068557970883322,
+              "S02_PALI": 10.449091699876666,
+              "S02_RI": 9.707007452272244,
+              "S02_SI": 10.688626783407486,
+              "S782M_BAL": 8.967367581387197,
+              "S782M_HEL": 10.002077075718843,
+              "S01_EC1": 10.311234494657139,
+              "S01_EC2": 10.409719772859281,
+              "S03_GAL": 9.044296298651561
+            }
+          },
+          "S02_PALI": {
+            "k": 10,
+            "df": 9,
+            "equal_cohort_mean": 0.21850524329016507,
+            "equal_cohort_sd": 0.5393007077797489,
+            "fe_mean": 0.16753757578049353,
+            "fe_se": 0.029856301651401976,
+            "cochran_q": 163.7484347684246,
+            "i2_pct": 94.5037642572108,
+            "tau2": 0.18266888932834105,
+            "re_mean": 0.20927743369621715,
+            "re_se": 0.1424053275621615,
+            "re_ci_low": -0.06983187953224851,
+            "re_ci_high": 0.4883867469246828,
+            "re_z": 1.4695899182905585,
+            "re_p": 0.14167285240343352,
+            "re_weights_pct": {
+              "S02_REG": 10.620392612684046,
+              "S02_SH": 10.317410821507275,
+              "S02_FP": 8.268047633037554,
+              "S02_RI": 9.93199888703641,
+              "S02_SI": 10.981106434391648,
+              "S782M_BAL": 9.147136989450459,
+              "S782M_HEL": 10.24645546456211,
+              "S01_EC1": 10.576753722416159,
+              "S01_EC2": 10.682152163603364,
+              "S03_GAL": 9.228545271310969
+            }
+          },
+          "S02_RI": {
+            "k": 10,
+            "df": 9,
+            "equal_cohort_mean": 0.25987610187166277,
+            "equal_cohort_sd": 0.5609763104016212,
+            "fe_mean": 0.23083728830993358,
+            "fe_se": 0.02850251179316634,
+            "cochran_q": 203.1184444495933,
+            "i2_pct": 95.56908776827824,
+            "tau2": 0.20164234127748543,
+            "re_mean": 0.25433365463860313,
+            "re_se": 0.14842306408061548,
+            "re_ci_low": -0.03657020543448375,
+            "re_ci_high": 0.54523751471169,
+            "re_z": 1.7135723225634438,
+            "re_p": 0.08660730030430741,
+            "re_weights_pct": {
+              "S02_REG": 10.494189103792849,
+              "S02_SH": 10.2211630308128,
+              "S02_FP": 8.336693656272635,
+              "S02_PALI": 10.587509997904867,
+              "S02_SI": 10.817408884049584,
+              "S782M_BAL": 9.15320369185254,
+              "S782M_HEL": 10.157018878239187,
+              "S01_EC1": 10.454951603239941,
+              "S01_EC2": 10.549669843123478,
+              "S03_GAL": 9.228191310712123
+            }
+          },
+          "S02_SI": {
+            "k": 10,
+            "df": 9,
+            "equal_cohort_mean": 0.27965665091043307,
+            "equal_cohort_sd": 0.5579545348602039,
+            "fe_mean": 0.32213028990602466,
+            "fe_se": 0.035834337606492954,
+            "cochran_q": 187.45560452741196,
+            "i2_pct": 95.19886320673655,
+            "tau2": 0.26583943406459326,
+            "re_mean": 0.27626922614594784,
+            "re_se": 0.16936989953272175,
+            "re_ci_low": -0.05568967700335409,
+            "re_ci_high": 0.6082281292952498,
+            "re_z": 1.6311589421033663,
+            "re_p": 0.10285678622484654,
+            "re_weights_pct": {
+              "S02_REG": 10.464928838740386,
+              "S02_SH": 10.255149116243253,
+              "S02_FP": 8.73397425793496,
+              "S02_PALI": 10.536046992959317,
+              "S02_RI": 9.982942707763822,
+              "S782M_BAL": 9.409267839202201,
+              "S782M_HEL": 10.2054902642447,
+              "S01_EC1": 10.434938117797907,
+              "S01_EC2": 10.507245360674043,
+              "S03_GAL": 9.470016504439409
+            }
+          },
+          "S782M_BAL": {
+            "k": 10,
+            "df": 9,
+            "equal_cohort_mean": 0.3112740579486903,
+            "equal_cohort_sd": 0.5348334526245936,
+            "fe_mean": 0.2423719965419683,
+            "fe_se": 0.02826397412538852,
+            "cochran_q": 197.8653251909536,
+            "i2_pct": 95.45145164201237,
+            "tau2": 0.19138761125614778,
+            "re_mean": 0.30089866189993114,
+            "re_se": 0.14436517742094976,
+            "re_ci_low": 0.017948113533134635,
+            "re_ci_high": 0.5838492102667276,
+            "re_z": 2.0842883808645243,
+            "re_p": 0.0371339436006003,
+            "re_weights_pct": {
+              "S02_REG": 10.43811990536448,
+              "S02_SH": 10.152985990006453,
+              "S02_FP": 8.205509755251603,
+              "S02_PALI": 10.535754104320608,
+              "S02_RI": 9.789248157938987,
+              "S02_SI": 10.776660031044088,
+              "S782M_HEL": 10.086107606232057,
+              "S01_EC1": 10.397095468943526,
+              "S01_EC2": 10.496154219779918,
+              "S03_GAL": 9.122364761118273
+            }
+          },
+          "S782M_HEL": {
+            "k": 10,
+            "df": 9,
+            "equal_cohort_mean": 0.3894279385107275,
+            "equal_cohort_sd": 0.3445817388998241,
+            "fe_mean": 0.2999971374086906,
+            "fe_se": 0.028726314848772017,
+            "cochran_q": 97.51842570060624,
+            "i2_pct": 90.77097488465296,
+            "tau2": 0.09405652455641633,
+            "re_mean": 0.3839333588841379,
+            "re_se": 0.10591091762975917,
+            "re_ci_low": 0.17635177476022165,
+            "re_ci_high": 0.5915149430080541,
+            "re_z": 3.6250593184952176,
+            "re_p": 0.00028889513351649187,
+            "re_weights_pct": {
+              "S02_REG": 10.961262154180233,
+              "S02_SH": 10.391846337415043,
+              "S02_FP": 7.160147228611252,
+              "S02_PALI": 11.163100129514172,
+              "S02_RI": 9.706007426960356,
+              "S02_SI": 11.676973641669933,
+              "S782M_BAL": 8.428321462622288,
+              "S01_EC1": 10.877520368695718,
+              "S01_EC2": 11.080800574752027,
+              "S03_GAL": 8.554020675578979
+            }
+          },
+          "S01_EC1": {
+            "k": 10,
+            "df": 9,
+            "equal_cohort_mean": 0.20514458448362136,
+            "equal_cohort_sd": 0.5236465506444122,
+            "fe_mean": 0.17577744611041413,
+            "fe_se": 0.029271465395233294,
+            "cochran_q": 158.94540177064212,
+            "i2_pct": 94.33767828465591,
+            "tau2": 0.1679553855199201,
+            "re_mean": 0.19531433836597595,
+            "re_se": 0.13699385114492346,
+            "re_ci_low": -0.0731886759815153,
+            "re_ci_high": 0.4638173527134672,
+            "re_z": 1.4257160940702094,
+            "re_p": 0.15395030899829848,
+            "re_weights_pct": {
+              "S02_REG": 10.64914419767823,
+              "S02_SH": 10.320760223742857,
+              "S02_FP": 8.139905985899878,
+              "S02_PALI": 10.762136803563763,
+              "S02_RI": 9.905283502017785,
+              "S02_SI": 11.042146081238725,
+              "S782M_BAL": 9.06689162766803,
+              "S782M_HEL": 10.244081329799105,
+              "S01_EC2": 10.716273731079777,
+              "S03_GAL": 9.153376517311845
+            }
+          },
+          "S01_EC2": {
+            "k": 10,
+            "df": 9,
+            "equal_cohort_mean": 0.27048522625635224,
+            "equal_cohort_sd": 0.5604196625890239,
+            "fe_mean": 0.23885946650979997,
+            "fe_se": 0.029643217504875613,
+            "cochran_q": 202.93314130214702,
+            "i2_pct": 95.56504179541581,
+            "tau2": 0.22470672859852417,
+            "re_mean": 0.26572625640089903,
+            "re_se": 0.15651870542436325,
+            "re_ci_low": -0.041044769137686954,
+            "re_ci_high": 0.572497281939485,
+            "re_z": 1.6977284323969168,
+            "re_p": 0.08955902888768923,
+            "re_weights_pct": {
+              "S02_REG": 10.514910993285822,
+              "S02_SH": 10.26779102761598,
+              "S02_FP": 8.526694193554887,
+              "S02_PALI": 10.599085476533102,
+              "S02_RI": 9.949718920509614,
+              "S02_SI": 10.805821550918001,
+              "S782M_BAL": 9.2887806496249,
+              "S782M_HEL": 10.209547949000516,
+              "S01_EC1": 10.479474899982266,
+              "S03_GAL": 9.358174338974912
+            }
+          },
+          "S03_GAL": {
+            "k": 10,
+            "df": 9,
+            "equal_cohort_mean": 0.2180518411450636,
+            "equal_cohort_sd": 0.5388433046130505,
+            "fe_mean": 0.22276654765855697,
+            "fe_se": 0.028279243056749365,
+            "cochran_q": 197.0171160040463,
+            "i2_pct": 95.43186897537616,
+            "tau2": 0.19083380061142932,
+            "re_mean": 0.21619608004187554,
+            "re_se": 0.14422813907054555,
+            "re_ci_low": -0.06648587809362796,
+            "re_ci_high": 0.4988780381773791,
+            "re_z": 1.4989868234806019,
+            "re_p": 0.13387705039728287,
+            "re_weights_pct": {
+              "S02_REG": 10.44729017789389,
+              "S02_SH": 10.16113373270804,
+              "S02_FP": 8.207835625740307,
+              "S02_PALI": 10.545284500810798,
+              "S02_RI": 9.796154592093439,
+              "S02_SI": 10.787100823739966,
+              "S782M_BAL": 9.049524856742533,
+              "S782M_HEL": 10.094021808824246,
+              "S01_EC1": 10.40611594408811,
+              "S01_EC2": 10.505537937358673
+            }
+          }
+        },
+        "loco_re_mean_min": 0.19531433836597595,
+        "loco_re_mean_max": 0.3839333588841379,
+        "loco_all_ci_gt_0": false,
+        "loco_all_ci_lt_0": false
+      }
+    },
+    "non_regular_only": {
+      "cohorts": {
+        "S02_REG": {
+          "n_codas": 1105,
+          "n_all_dates": 47,
+          "n_qualifying_dates": 36,
+          "n_qualifying_codas": 1074,
+          "equal_date_slope": 0.0382154693228382,
+          "median_date_slope": 0.008058980570521812,
+          "frac_positive_dates": 0.5,
+          "n_positive_dates": 18,
+          "pooled_within_date_slope": 0.15702956547564728,
+          "boot_ci_low": -0.12393422235664428,
+          "boot_ci_high": 0.22660313374424615,
+          "boot_se": 0.08826641503512647,
+          "p_perm": 0.7766116941529235,
+          "lodo_min": -0.011962878930538424,
+          "lodo_max": 0.06990634285730139,
+          "lodo_same_sign": false,
+          "lodo_top_leverage_date": "1985-04-12",
+          "lodo_top_leverage_slope": -0.011962878930538424,
+          "classification": "NULL",
+          "per_n": {
+            "4": {
+              "count": 45,
+              "coda_mean": 0.5674968271052234,
+              "equal_date_mean": 0.49314455470471336,
+              "qual_dates_present": 15
+            },
+            "5": {
+              "count": 455,
+              "coda_mean": 0.08094047131393643,
+              "equal_date_mean": 0.1422929119332905,
+              "qual_dates_present": 30
+            },
+            "6": {
+              "count": 139,
+              "coda_mean": 0.17017803233950654,
+              "equal_date_mean": 0.2407900301720577,
+              "qual_dates_present": 25
+            },
+            "7": {
+              "count": 177,
+              "coda_mean": 0.3086945137821211,
+              "equal_date_mean": 0.23437049443171715,
+              "qual_dates_present": 27
+            },
+            "8": {
+              "count": 168,
+              "coda_mean": 0.260821856764133,
+              "equal_date_mean": 0.23910973603180244,
+              "qual_dates_present": 33
+            },
+            "9": {
+              "count": 84,
+              "coda_mean": 0.1922307882571291,
+              "equal_date_mean": 0.17565395270551923,
+              "qual_dates_present": 27
+            },
+            "10": {
+              "count": 37,
+              "coda_mean": 0.2340846673652772,
+              "equal_date_mean": 0.21246268187904335,
+              "qual_dates_present": 24
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (REG)"
+        },
+        "S02_SH": {
+          "n_codas": 2095,
+          "n_all_dates": 50,
+          "n_qualifying_dates": 48,
+          "n_qualifying_codas": 2091,
+          "equal_date_slope": 0.4559280717691226,
+          "median_date_slope": 0.4371202082174648,
+          "frac_positive_dates": 0.7708333333333334,
+          "n_positive_dates": 37,
+          "pooled_within_date_slope": 0.38409718603361903,
+          "boot_ci_low": 0.24005207156200936,
+          "boot_ci_high": 0.669709732350528,
+          "boot_se": 0.10906085089571667,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.41129154370695276,
+          "lodo_max": 0.4998835763008957,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "1991-03-08",
+          "lodo_top_leverage_slope": 0.41129154370695276,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 730,
+              "coda_mean": 0.40557484795228327,
+              "equal_date_mean": 0.3438308279866946,
+              "qual_dates_present": 46
+            },
+            "5": {
+              "count": 407,
+              "coda_mean": 0.4829153217591338,
+              "equal_date_mean": 0.4823338023433953,
+              "qual_dates_present": 46
+            },
+            "6": {
+              "count": 319,
+              "coda_mean": 0.5222807002364384,
+              "equal_date_mean": 0.5107545854952082,
+              "qual_dates_present": 45
+            },
+            "7": {
+              "count": 279,
+              "coda_mean": 0.765135840954926,
+              "equal_date_mean": 0.5992636765351758,
+              "qual_dates_present": 42
+            },
+            "8": {
+              "count": 154,
+              "coda_mean": 0.7281432668376042,
+              "equal_date_mean": 0.6342440538749272,
+              "qual_dates_present": 31
+            },
+            "9": {
+              "count": 132,
+              "coda_mean": 0.8025098255326262,
+              "equal_date_mean": 0.7567723642490305,
+              "qual_dates_present": 31
+            },
+            "10": {
+              "count": 74,
+              "coda_mean": 0.792589643038938,
+              "equal_date_mean": 0.6522894091338646,
+              "qual_dates_present": 24
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (SH)"
+        },
+        "S02_FP": {
+          "n_codas": 1987,
+          "n_all_dates": 27,
+          "n_qualifying_dates": 25,
+          "n_qualifying_codas": 1934,
+          "equal_date_slope": 0.7126509584017141,
+          "median_date_slope": 0.4459997806977671,
+          "frac_positive_dates": 0.8,
+          "n_positive_dates": 20,
+          "pooled_within_date_slope": 0.7680365995820067,
+          "boot_ci_low": 0.2949000580653227,
+          "boot_ci_high": 1.1208924141024628,
+          "boot_se": 0.2099513717144453,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.6296370919611277,
+          "lodo_max": 0.8107565105178285,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2001-03-07",
+          "lodo_top_leverage_slope": 0.6296370919611277,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 391,
+              "coda_mean": 0.4035709281846587,
+              "equal_date_mean": 0.40931586980147894,
+              "qual_dates_present": 21
+            },
+            "5": {
+              "count": 536,
+              "coda_mean": 1.073523294396037,
+              "equal_date_mean": 0.9947478005101323,
+              "qual_dates_present": 24
+            },
+            "6": {
+              "count": 787,
+              "coda_mean": 1.0916773687217352,
+              "equal_date_mean": 1.075530078349631,
+              "qual_dates_present": 24
+            },
+            "7": {
+              "count": 191,
+              "coda_mean": 1.0628998849179232,
+              "equal_date_mean": 1.0501615252098797,
+              "qual_dates_present": 23
+            },
+            "8": {
+              "count": 46,
+              "coda_mean": 0.9697486894673901,
+              "equal_date_mean": 0.9852532393576122,
+              "qual_dates_present": 15
+            },
+            "9": {
+              "count": 17,
+              "coda_mean": 0.7923058404896635,
+              "equal_date_mean": 0.7245807028951977,
+              "qual_dates_present": 11
+            },
+            "10": {
+              "count": 19,
+              "coda_mean": 0.7954990407554912,
+              "equal_date_mean": 0.8578463891728522,
+              "qual_dates_present": 11
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (FP)"
+        },
+        "S02_PALI": {
+          "n_codas": 1808,
+          "n_all_dates": 15,
+          "n_qualifying_dates": 15,
+          "n_qualifying_codas": 1808,
+          "equal_date_slope": 0.7354238922762847,
+          "median_date_slope": 0.7242855637389938,
+          "frac_positive_dates": 0.9333333333333333,
+          "n_positive_dates": 14,
+          "pooled_within_date_slope": 0.7705479458874978,
+          "boot_ci_low": 0.5509076695166265,
+          "boot_ci_high": 0.8921037377058794,
+          "boot_se": 0.08599544046539134,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.7060957850890368,
+          "lodo_max": 0.7986073740731269,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2013-02-16",
+          "lodo_top_leverage_slope": 0.7060957850890368,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 558,
+              "coda_mean": -0.3839949143688334,
+              "equal_date_mean": -0.37259057683058533,
+              "qual_dates_present": 15
+            },
+            "5": {
+              "count": 299,
+              "coda_mean": 0.4864943604476716,
+              "equal_date_mean": 0.33867196855116277,
+              "qual_dates_present": 12
+            },
+            "6": {
+              "count": 133,
+              "coda_mean": 0.1363317127083364,
+              "equal_date_mean": 0.12014285112250757,
+              "qual_dates_present": 14
+            },
+            "7": {
+              "count": 376,
+              "coda_mean": -0.21242539433956287,
+              "equal_date_mean": -0.08874714157347749,
+              "qual_dates_present": 14
+            },
+            "8": {
+              "count": 188,
+              "coda_mean": 0.4274269271617526,
+              "equal_date_mean": 0.25116816297181405,
+              "qual_dates_present": 14
+            },
+            "9": {
+              "count": 169,
+              "coda_mean": 0.5249306747827703,
+              "equal_date_mean": 0.4924826437475151,
+              "qual_dates_present": 14
+            },
+            "10": {
+              "count": 85,
+              "coda_mean": 0.6871778194245242,
+              "equal_date_mean": 0.5668471117106019,
+              "qual_dates_present": 13
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (PALI)"
+        },
+        "S02_PO": {
+          "n_codas": 1819,
+          "n_all_dates": 15,
+          "n_qualifying_dates": 15,
+          "n_qualifying_codas": 1819,
+          "equal_date_slope": -0.10593644262314564,
+          "median_date_slope": -0.12479368583754427,
+          "frac_positive_dates": 0.26666666666666666,
+          "n_positive_dates": 4,
+          "pooled_within_date_slope": -0.12497136555856997,
+          "boot_ci_low": -0.2192418843034216,
+          "boot_ci_high": 0.014444714516906286,
+          "boot_se": 0.06023011913390659,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": -0.14763726522001117,
+          "lodo_max": -0.0872545853452336,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "1989-04-17",
+          "lodo_top_leverage_slope": -0.0872545853452336,
+          "classification": "NULL",
+          "per_n": {
+            "4": {
+              "count": 203,
+              "coda_mean": 0.566656817586876,
+              "equal_date_mean": 0.6036775822054948,
+              "qual_dates_present": 15
+            },
+            "5": {
+              "count": 545,
+              "coda_mean": 0.5522701845106305,
+              "equal_date_mean": 0.5520536186728348,
+              "qual_dates_present": 15
+            },
+            "6": {
+              "count": 445,
+              "coda_mean": 0.5953726646281258,
+              "equal_date_mean": 0.6327961705627373,
+              "qual_dates_present": 15
+            },
+            "7": {
+              "count": 247,
+              "coda_mean": 0.4049281312281648,
+              "equal_date_mean": 0.4091919025150242,
+              "qual_dates_present": 15
+            },
+            "8": {
+              "count": 272,
+              "coda_mean": 0.35421992505843397,
+              "equal_date_mean": 0.46593637557397893,
+              "qual_dates_present": 15
+            },
+            "9": {
+              "count": 73,
+              "coda_mean": 0.5729840829439946,
+              "equal_date_mean": 0.6090177480846349,
+              "qual_dates_present": 13
+            },
+            "10": {
+              "count": 34,
+              "coda_mean": 0.7279129985796227,
+              "equal_date_mean": 0.7274234816453674,
+              "qual_dates_present": 10
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (PO)"
+        },
+        "S02_RI": {
+          "n_codas": 1428,
+          "n_all_dates": 19,
+          "n_qualifying_dates": 19,
+          "n_qualifying_codas": 1428,
+          "equal_date_slope": 0.2743832958476218,
+          "median_date_slope": 0.09374415643217653,
+          "frac_positive_dates": 0.7894736842105263,
+          "n_positive_dates": 15,
+          "pooled_within_date_slope": 0.2290720067203775,
+          "boot_ci_low": 0.032760897069518534,
+          "boot_ci_high": 0.5550409242703541,
+          "boot_se": 0.13215312178793825,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.1963927654127664,
+          "lodo_max": 0.3288653117426912,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2001-02-09",
+          "lodo_top_leverage_slope": 0.1963927654127664,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 489,
+              "coda_mean": 0.7430744850247015,
+              "equal_date_mean": 0.7428952211904292,
+              "qual_dates_present": 19
+            },
+            "5": {
+              "count": 271,
+              "coda_mean": 0.9312159511633074,
+              "equal_date_mean": 0.8943796851691135,
+              "qual_dates_present": 19
+            },
+            "6": {
+              "count": 236,
+              "coda_mean": 0.849679402497003,
+              "equal_date_mean": 0.9236102947044209,
+              "qual_dates_present": 18
+            },
+            "7": {
+              "count": 182,
+              "coda_mean": 0.9239116269682315,
+              "equal_date_mean": 0.9006865682363624,
+              "qual_dates_present": 17
+            },
+            "8": {
+              "count": 133,
+              "coda_mean": 0.8935225147532869,
+              "equal_date_mean": 0.9048362701795292,
+              "qual_dates_present": 14
+            },
+            "9": {
+              "count": 89,
+              "coda_mean": 0.8039598381605093,
+              "equal_date_mean": 0.9652879756575659,
+              "qual_dates_present": 11
+            },
+            "10": {
+              "count": 28,
+              "coda_mean": 0.724921691983676,
+              "equal_date_mean": 0.987414815503718,
+              "qual_dates_present": 7
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (RI)"
+        },
+        "S02_SI": {
+          "n_codas": 545,
+          "n_all_dates": 16,
+          "n_qualifying_dates": 15,
+          "n_qualifying_codas": 541,
+          "equal_date_slope": 0.29282887535195473,
+          "median_date_slope": 0.2377512648219935,
+          "frac_positive_dates": 0.9333333333333333,
+          "n_positive_dates": 14,
+          "pooled_within_date_slope": 0.2343057888361698,
+          "boot_ci_low": 0.1770791938338977,
+          "boot_ci_high": 0.4139048210505724,
+          "boot_se": 0.059301722481022695,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.24709132767766093,
+          "lodo_max": 0.31718780745224373,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "1999-03-16",
+          "lodo_top_leverage_slope": 0.24709132767766093,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 226,
+              "coda_mean": 0.21093937671085022,
+              "equal_date_mean": 0.22752466779631872,
+              "qual_dates_present": 14
+            },
+            "5": {
+              "count": 104,
+              "coda_mean": 0.2508712681435364,
+              "equal_date_mean": 0.22648359743730456,
+              "qual_dates_present": 14
+            },
+            "6": {
+              "count": 131,
+              "coda_mean": 0.3653778688849733,
+              "equal_date_mean": 0.3723456965048804,
+              "qual_dates_present": 15
+            },
+            "7": {
+              "count": 39,
+              "coda_mean": 0.3719229378891227,
+              "equal_date_mean": 0.42448249843755187,
+              "qual_dates_present": 12
+            },
+            "8": {
+              "count": 24,
+              "coda_mean": 0.4024173194685159,
+              "equal_date_mean": 0.4069255665251308,
+              "qual_dates_present": 9
+            },
+            "9": {
+              "count": 8,
+              "coda_mean": 0.3552003537493349,
+              "equal_date_mean": 0.3785953721530267,
+              "qual_dates_present": 6
+            },
+            "10": {
+              "count": 13,
+              "coda_mean": 0.38664398477010054,
+              "equal_date_mean": 0.46958687525181236,
+              "qual_dates_present": 6
+            }
+          },
+          "source": "S02",
+          "label": "Pacific (SI)"
+        },
+        "S782M_BAL": {
+          "n_codas": 2174,
+          "n_all_dates": 71,
+          "n_qualifying_dates": 22,
+          "n_qualifying_codas": 1663,
+          "equal_date_slope": 0.00237178128784523,
+          "median_date_slope": 0.03954674572444844,
+          "frac_positive_dates": 0.5454545454545454,
+          "n_positive_dates": 12,
+          "pooled_within_date_slope": 0.002236305775099219,
+          "boot_ci_low": -0.3946171344211994,
+          "boot_ci_high": 0.36250084650686987,
+          "boot_se": 0.18177913700540105,
+          "p_perm": 0.9885057471264368,
+          "lodo_min": -0.07851022544578765,
+          "lodo_max": 0.11944390210112836,
+          "lodo_same_sign": false,
+          "lodo_top_leverage_date": "2005-07-20",
+          "lodo_top_leverage_slope": -0.07851022544578765,
+          "classification": "NULL",
+          "per_n": {
+            "4": {
+              "count": 2008,
+              "coda_mean": 0.6497036129749284,
+              "equal_date_mean": 0.6560001991352795,
+              "qual_dates_present": 22
+            },
+            "5": {
+              "count": 104,
+              "coda_mean": 0.6625348202239714,
+              "equal_date_mean": 0.6516028066786249,
+              "qual_dates_present": 22
+            },
+            "6": {
+              "count": 50,
+              "coda_mean": 0.6376936078442444,
+              "equal_date_mean": 0.6918304525601069,
+              "qual_dates_present": 14
+            },
+            "7": {
+              "count": 7,
+              "coda_mean": 0.6178560683055803,
+              "equal_date_mean": 0.606690485494678,
+              "qual_dates_present": 4
+            },
+            "8": {
+              "count": 2,
+              "coda_mean": 0.5860517174400914,
+              "equal_date_mean": 0.5860517174400914,
+              "qual_dates_present": 2
+            },
+            "9": {
+              "count": 0,
+              "coda_mean": null,
+              "equal_date_mean": null,
+              "qual_dates_present": 0
+            },
+            "10": {
+              "count": 3,
+              "coda_mean": 0.7279370198680924,
+              "equal_date_mean": 0.6234202617578551,
+              "qual_dates_present": 2
+            }
+          },
+          "source": "S782M",
+          "label": "Mediterranean (BAL)"
+        },
+        "S782M_HEL": {
+          "n_codas": 1967,
+          "n_all_dates": 41,
+          "n_qualifying_dates": 39,
+          "n_qualifying_codas": 1940,
+          "equal_date_slope": -1.2977743236888166,
+          "median_date_slope": -1.3278280999666174,
+          "frac_positive_dates": 0.05128205128205128,
+          "n_positive_dates": 2,
+          "pooled_within_date_slope": -1.2492012880609316,
+          "boot_ci_low": -1.6190906820938575,
+          "boot_ci_high": -1.0173774595085376,
+          "boot_se": 0.15040274496475164,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": -1.342661341638407,
+          "lodo_max": -1.201777312991511,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2005-08-08",
+          "lodo_top_leverage_slope": -1.201777312991511,
+          "classification": "SHRINKS",
+          "per_n": {
+            "4": {
+              "count": 1093,
+              "coda_mean": 1.5339014103458188,
+              "equal_date_mean": 1.4300821265938246,
+              "qual_dates_present": 39
+            },
+            "5": {
+              "count": 354,
+              "coda_mean": 0.7342632459402783,
+              "equal_date_mean": 0.7561035002590721,
+              "qual_dates_present": 37
+            },
+            "6": {
+              "count": 196,
+              "coda_mean": 0.7818681277488275,
+              "equal_date_mean": 0.7687785368110474,
+              "qual_dates_present": 35
+            },
+            "7": {
+              "count": 155,
+              "coda_mean": 0.7398037580975293,
+              "equal_date_mean": 0.7011967084746041,
+              "qual_dates_present": 31
+            },
+            "8": {
+              "count": 113,
+              "coda_mean": 0.5664590504970046,
+              "equal_date_mean": 0.5907167447848706,
+              "qual_dates_present": 29
+            },
+            "9": {
+              "count": 38,
+              "coda_mean": 0.504293244144514,
+              "equal_date_mean": 0.4597812782032424,
+              "qual_dates_present": 20
+            },
+            "10": {
+              "count": 18,
+              "coda_mean": 0.2460772408898232,
+              "equal_date_mean": 0.349828773806504,
+              "qual_dates_present": 9
+            }
+          },
+          "source": "S782M",
+          "label": "Mediterranean (HEL)"
+        },
+        "S01_EC1": {
+          "n_codas": 5914,
+          "n_all_dates": 90,
+          "n_qualifying_dates": 72,
+          "n_qualifying_codas": 5560,
+          "equal_date_slope": 1.0409629543052699,
+          "median_date_slope": 1.1720830488056375,
+          "frac_positive_dates": 0.8888888888888888,
+          "n_positive_dates": 64,
+          "pooled_within_date_slope": 1.0693341518376098,
+          "boot_ci_low": 0.8440633422516106,
+          "boot_ci_high": 1.2294101782191205,
+          "boot_se": 0.10151073219168483,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 1.0024741945777107,
+          "lodo_max": 1.099819217231285,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2010-02-25",
+          "lodo_top_leverage_slope": 1.0024741945777107,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 400,
+              "coda_mean": -0.4891695557868509,
+              "equal_date_mean": -0.3189298023784565,
+              "qual_dates_present": 46
+            },
+            "5": {
+              "count": 4631,
+              "coda_mean": -0.5573976805696397,
+              "equal_date_mean": -0.4319003833225126,
+              "qual_dates_present": 71
+            },
+            "6": {
+              "count": 168,
+              "coda_mean": 0.20472254883336755,
+              "equal_date_mean": 0.20197874329648227,
+              "qual_dates_present": 47
+            },
+            "7": {
+              "count": 313,
+              "coda_mean": -0.05916154219033445,
+              "equal_date_mean": 0.21981337078750895,
+              "qual_dates_present": 45
+            },
+            "8": {
+              "count": 205,
+              "coda_mean": 0.2733685732554716,
+              "equal_date_mean": 0.3041132610838786,
+              "qual_dates_present": 46
+            },
+            "9": {
+              "count": 140,
+              "coda_mean": 0.3669767882711777,
+              "equal_date_mean": 0.3984696957403141,
+              "qual_dates_present": 42
+            },
+            "10": {
+              "count": 57,
+              "coda_mean": 0.39154826708651636,
+              "equal_date_mean": 0.43461609779804417,
+              "qual_dates_present": 29
+            }
+          },
+          "source": "S01",
+          "label": "Caribbean (EC1)"
+        },
+        "S01_EC2": {
+          "n_codas": 73,
+          "n_all_dates": 6,
+          "n_qualifying_dates": 5,
+          "n_qualifying_codas": 70,
+          "equal_date_slope": 0.7371728088506487,
+          "median_date_slope": 0.35296348191703364,
+          "frac_positive_dates": 0.6,
+          "n_positive_dates": 3,
+          "pooled_within_date_slope": 0.6062353542568698,
+          "boot_ci_low": -0.20701036789055136,
+          "boot_ci_high": 1.9565712899140304,
+          "boot_se": 0.5601918716443227,
+          "p_perm": 0.02348825587206397,
+          "lodo_min": 0.1656300835737603,
+          "lodo_max": 1.0895420975421566,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2008-04-24",
+          "lodo_top_leverage_slope": 0.1656300835737603,
+          "classification": "NULL",
+          "per_n": {
+            "4": {
+              "count": 6,
+              "coda_mean": 0.20604515922143551,
+              "equal_date_mean": 0.20604515922143551,
+              "qual_dates_present": 3
+            },
+            "5": {
+              "count": 29,
+              "coda_mean": -0.17386755374984653,
+              "equal_date_mean": 0.07662497393864902,
+              "qual_dates_present": 5
+            },
+            "6": {
+              "count": 7,
+              "coda_mean": 0.4030167893627353,
+              "equal_date_mean": 0.3364857395497206,
+              "qual_dates_present": 4
+            },
+            "7": {
+              "count": 8,
+              "coda_mean": 0.6600986523906657,
+              "equal_date_mean": 0.5808639700428814,
+              "qual_dates_present": 2
+            },
+            "8": {
+              "count": 10,
+              "coda_mean": 0.168222757270826,
+              "equal_date_mean": 0.18928364496070774,
+              "qual_dates_present": 3
+            },
+            "9": {
+              "count": 6,
+              "coda_mean": 0.5616856867545253,
+              "equal_date_mean": 0.528083755167229,
+              "qual_dates_present": 3
+            },
+            "10": {
+              "count": 7,
+              "coda_mean": 0.43755144499382637,
+              "equal_date_mean": 0.3893714968486637,
+              "qual_dates_present": 3
+            }
+          },
+          "source": "S01",
+          "label": "Caribbean (EC2)"
+        },
+        "S03_GAL": {
+          "n_codas": 479,
+          "n_all_dates": 23,
+          "n_qualifying_dates": 23,
+          "n_qualifying_codas": 479,
+          "equal_date_slope": 0.6242555612170397,
+          "median_date_slope": 0.4808572299965456,
+          "frac_positive_dates": 0.8260869565217391,
+          "n_positive_dates": 19,
+          "pooled_within_date_slope": 0.32587785316043033,
+          "boot_ci_low": 0.2523421391575547,
+          "boot_ci_high": 0.9831597094102256,
+          "boot_se": 0.18888729216872585,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 0.5206373770178113,
+          "lodo_max": 0.7241364549182067,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2023-05-02",
+          "lodo_top_leverage_slope": 0.5206373770178113,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 135,
+              "coda_mean": 0.3218518737595666,
+              "equal_date_mean": 0.3403439594539322,
+              "qual_dates_present": 23
+            },
+            "5": {
+              "count": 168,
+              "coda_mean": 0.5174127788089495,
+              "equal_date_mean": 0.7097510354163635,
+              "qual_dates_present": 23
+            },
+            "6": {
+              "count": 72,
+              "coda_mean": 0.8172148950710678,
+              "equal_date_mean": 0.5789104637625403,
+              "qual_dates_present": 20
+            },
+            "7": {
+              "count": 47,
+              "coda_mean": 0.827592201333048,
+              "equal_date_mean": 0.6497210623992664,
+              "qual_dates_present": 16
+            },
+            "8": {
+              "count": 26,
+              "coda_mean": 0.6844206745030922,
+              "equal_date_mean": 0.6332715191145252,
+              "qual_dates_present": 12
+            },
+            "9": {
+              "count": 24,
+              "coda_mean": 0.5510231465758083,
+              "equal_date_mean": 0.352804459124342,
+              "qual_dates_present": 9
+            },
+            "10": {
+              "count": 7,
+              "coda_mean": 0.892496452759009,
+              "equal_date_mean": 0.892496452759009,
+              "qual_dates_present": 7
+            }
+          },
+          "source": "S03",
+          "label": "Galapagos 2023"
+        },
+        "S19A_FOCAL": {
+          "n_codas": 1107,
+          "n_all_dates": 12,
+          "n_qualifying_dates": 12,
+          "n_qualifying_codas": 1107,
+          "equal_date_slope": 1.486982666497073,
+          "median_date_slope": 1.455330019500244,
+          "frac_positive_dates": 0.9166666666666666,
+          "n_positive_dates": 11,
+          "pooled_within_date_slope": 1.4950949435947791,
+          "boot_ci_low": 0.6056882611978803,
+          "boot_ci_high": 2.3738767390836713,
+          "boot_se": 0.4357255562093055,
+          "p_perm": 0.0004997501249375312,
+          "lodo_min": 1.1840578914568474,
+          "lodo_max": 1.7997404032227409,
+          "lodo_same_sign": true,
+          "lodo_top_leverage_date": "2014-04-29",
+          "lodo_top_leverage_slope": 1.1840578914568474,
+          "classification": "GROWS",
+          "per_n": {
+            "4": {
+              "count": 7,
+              "coda_mean": -0.21303701980690098,
+              "equal_date_mean": -0.23364051875894537,
+              "qual_dates_present": 5
+            },
+            "5": {
+              "count": 968,
+              "coda_mean": -0.621862249721715,
+              "equal_date_mean": -0.5470065665737273,
+              "qual_dates_present": 12
+            },
+            "6": {
+              "count": 56,
+              "coda_mean": -0.12181689916396964,
+              "equal_date_mean": 0.02670573156530134,
+              "qual_dates_present": 9
+            },
+            "7": {
+              "count": 13,
+              "coda_mean": 0.1645984120565513,
+              "equal_date_mean": 0.13333924899571378,
+              "qual_dates_present": 6
+            },
+            "8": {
+              "count": 22,
+              "coda_mean": 0.35777180882992116,
+              "equal_date_mean": 0.3290387862590767,
+              "qual_dates_present": 6
+            },
+            "9": {
+              "count": 33,
+              "coda_mean": 0.40034200011645676,
+              "equal_date_mean": 0.35111134142379696,
+              "qual_dates_present": 6
+            },
+            "10": {
+              "count": 8,
+              "coda_mean": 0.35872396282931174,
+              "equal_date_mean": 0.379297060142595,
+              "qual_dates_present": 4
+            }
+          },
+          "source": "S19A",
+          "label": "Dominica focal (overlaps S01)"
+        }
+      },
+      "rollup_12": {
+        "cohorts_included": [
+          "S02_REG",
+          "S02_SH",
+          "S02_FP",
+          "S02_PALI",
+          "S02_PO",
+          "S02_RI",
+          "S02_SI",
+          "S782M_BAL",
+          "S782M_HEL",
+          "S01_EC1",
+          "S01_EC2",
+          "S03_GAL"
+        ],
+        "n_pos_sign": 10,
+        "n_neg_sign": 2,
+        "n_grows": 7,
+        "n_shrinks": 1,
+        "n_null": 4,
+        "n_underpowered": 0,
+        "meta": {
+          "k": 12,
+          "df": 11,
+          "equal_cohort_mean": 0.29254024185986477,
+          "equal_cohort_sd": 0.6108337761586441,
+          "fe_mean": 0.24547126806976793,
+          "fe_se": 0.028984371240349648,
+          "cochran_q": 254.64992465751962,
+          "i2_pct": 95.68034429431151,
+          "tau2": 0.24141471594921582,
+          "re_mean": 0.2715964842451082,
+          "re_se": 0.15020641814421332,
+          "re_ci_low": -0.02280268556431364,
+          "re_ci_high": 0.56599565405453,
+          "re_z": 1.8081549883197945,
+          "re_p": 0.07058238190946646,
+          "re_weights_pct": {
+            "S02_REG": 9.05355303954467,
+            "S02_SH": 8.90689607342321,
+            "S02_FP": 7.902773712674192,
+            "S02_PALI": 9.06795315397336,
+            "S02_PO": 9.207373743704682,
+            "S02_RI": 8.71525067623812,
+            "S02_SI": 9.211545399485912,
+            "S782M_BAL": 8.220542883214037,
+            "S782M_HEL": 8.545044443380947,
+            "S01_EC1": 8.963151403786055,
+            "S01_EC2": 4.0635380499083,
+            "S03_GAL": 8.142377420666516
+          }
+        },
+        "loco": {
+          "S02_REG": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.3156606757268672,
+            "equal_cohort_sd": 0.635116976158591,
+            "fe_mean": 0.2705205641462974,
+            "fe_se": 0.03068597350894851,
+            "cochran_q": 248.47012424299623,
+            "i2_pct": 95.97537127231429,
+            "tau2": 0.272683196607177,
+            "re_mean": 0.2959267110536683,
+            "re_se": 0.16651298258779695,
+            "re_ci_low": -0.030432737776758867,
+            "re_ci_high": 0.6222861598840954,
+            "re_z": 1.777199029496908,
+            "re_p": 0.07553549908535394,
+            "re_weights_pct": {
+              "S02_SH": 9.74306707378447,
+              "S02_FP": 8.753103442232167,
+              "S02_PALI": 9.89957531317061,
+              "S02_PO": 10.034557810411272,
+              "S02_RI": 9.556022226618106,
+              "S02_SI": 10.03858954480349,
+              "S782M_BAL": 9.069067128461535,
+              "S782M_HEL": 9.389157022539647,
+              "S01_EC1": 9.797804174397896,
+              "S01_EC2": 4.727478566076545,
+              "S03_GAL": 8.991577697504264
+            }
+          },
+          "S02_SH": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.277686802777205,
+            "equal_cohort_sd": 0.6383709320542135,
+            "fe_mean": 0.22947699946098743,
+            "fe_se": 0.030065580203845588,
+            "cochran_q": 250.64310691373728,
+            "i2_pct": 96.0102633089999,
+            "tau2": 0.26219212550209536,
+            "re_mean": 0.254484484602098,
+            "re_se": 0.16342818086356406,
+            "re_ci_low": -0.06582886394938564,
+            "re_ci_high": 0.5747978331535817,
+            "re_z": 1.557164029223033,
+            "re_p": 0.11943154622795313,
+            "re_weights_pct": {
+              "S02_REG": 9.89275689194093,
+              "S02_FP": 8.720613087234009,
+              "S02_PALI": 9.907279093027938,
+              "S02_PO": 10.04769811298199,
+              "S02_RI": 9.550560533682043,
+              "S02_SI": 10.05189452173659,
+              "S782M_BAL": 9.046589910808104,
+              "S782M_HEL": 9.377647745326167,
+              "S01_EC1": 9.801507536001958,
+              "S01_EC2": 4.636882465853128,
+              "S03_GAL": 8.966570101407143
+            }
+          },
+          "S02_FP": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.2543483585378785,
+            "equal_cohort_sd": 0.6254405718720785,
+            "fe_mean": 0.23639450055370412,
+            "fe_se": 0.029264583343305693,
+            "cochran_q": 249.602295979018,
+            "i2_pct": 95.9936265967519,
+            "tau2": 0.24362328549206572,
+            "re_mean": 0.23381644991336956,
+            "re_se": 0.1571763722533565,
+            "re_ci_low": -0.07424357892386987,
+            "re_ci_high": 0.541876478750609,
+            "re_z": 1.4876055895759892,
+            "re_p": 0.13685493848995817,
+            "re_weights_pct": {
+              "S02_REG": 9.826178283612917,
+              "S02_SH": 9.668381503056366,
+              "S02_PALI": 9.841669785075942,
+              "S02_PO": 9.991634701771671,
+              "S02_RI": 9.46211133794456,
+              "S02_SI": 9.9961212332335,
+              "S782M_BAL": 8.92929671394854,
+              "S782M_HEL": 9.278852042438887,
+              "S01_EC1": 9.728915202681023,
+              "S01_EC2": 4.431775786571614,
+              "S03_GAL": 8.845063409664983
+            }
+          },
+          "S02_PALI": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.25227809182200844,
+            "equal_cohort_sd": 0.6237242617751823,
+            "fe_mean": 0.18267973651067132,
+            "fe_se": 0.030785691942824548,
+            "cochran_q": 218.02916095594463,
+            "i2_pct": 95.41345755945892,
+            "tau2": 0.23962113750048336,
+            "re_mean": 0.22524512718791134,
+            "re_se": 0.15698468207595215,
+            "re_ci_low": -0.08243919580542541,
+            "re_ci_high": 0.532929450181248,
+            "re_z": 1.434822329218933,
+            "re_p": 0.15133773324994326,
+            "re_weights_pct": {
+              "S02_REG": 9.960786337108427,
+              "S02_SH": 9.798282630066337,
+              "S02_FP": 8.686686010256013,
+              "S02_PO": 10.131268859338222,
+              "S02_RI": 9.585986859986194,
+              "S02_SI": 10.135892972757771,
+              "S782M_BAL": 9.038273776413332,
+              "S782M_HEL": 9.39749499675594,
+              "S01_EC1": 9.860612011889776,
+              "S01_EC2": 4.452942574142564,
+              "S03_GAL": 8.951772971285429
+            }
+          },
+          "S02_PO": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.3287653949946839,
+            "equal_cohort_sd": 0.6269831238610725,
+            "fe_mean": 0.35137535753757393,
+            "fe_se": 0.03306468915251379,
+            "cochran_q": 210.35068725415871,
+            "i2_pct": 95.24603407265441,
+            "tau2": 0.2628923478627282,
+            "re_mean": 0.3105184483352102,
+            "re_se": 0.1638757504573292,
+            "re_ci_low": -0.010672120500628324,
+            "re_ci_high": 0.6317090171710487,
+            "re_z": 1.8948407404307483,
+            "re_p": 0.05811350397880604,
+            "re_weights_pct": {
+              "S02_REG": 9.921284691583146,
+              "S02_SH": 9.773133013245776,
+              "S02_FP": 8.748442213426227,
+              "S02_PALI": 9.935811039892144,
+              "S02_RI": 9.578958677920166,
+              "S02_SI": 10.080461748230048,
+              "S782M_BAL": 9.074685526563773,
+              "S782M_HEL": 9.405957071604657,
+              "S01_EC1": 9.830006752243872,
+              "S01_EC2": 4.656653813205485,
+              "S03_GAL": 8.9946054520847
+            }
+          },
+          "S02_RI": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.29419087331552324,
+            "equal_cohort_sd": 0.6406197997208481,
+            "fe_mean": 0.24401022995343755,
+            "fe_se": 0.02970769274763267,
+            "cochran_q": 254.59964268210132,
+            "i2_pct": 96.07226471543552,
+            "tau2": 0.25863246337396634,
+            "re_mean": 0.27203846048151553,
+            "re_se": 0.1622491912544114,
+            "re_ci_low": -0.04596411089788194,
+            "re_ci_high": 0.5900410318609131,
+            "re_z": 1.6766706716889048,
+            "re_p": 0.09360689870949374,
+            "re_weights_pct": {
+              "S02_REG": 9.880812928175585,
+              "S02_SH": 9.73094222978428,
+              "S02_FP": 8.696317431268453,
+              "S02_PALI": 9.895511679967713,
+              "S02_PO": 10.03766756311381,
+              "S02_SI": 10.041916707790262,
+              "S782M_BAL": 9.025353272326827,
+              "S782M_HEL": 9.359814128519005,
+              "S01_EC1": 9.788467418805137,
+              "S01_EC2": 4.5986408929216225,
+              "S03_GAL": 8.944555747327305
+            }
+          },
+          "S02_SI": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.29251400245149295,
+            "equal_cohort_sd": 0.6406478621033281,
+            "fe_mean": 0.23060732743315915,
+            "fe_se": 0.03322304338200851,
+            "cochran_q": 253.81201741040297,
+            "i2_pct": 96.06007623199714,
+            "tau2": 0.3219427373140896,
+            "re_mean": 0.27248138410465034,
+            "re_se": 0.17985856524372357,
+            "re_ci_low": -0.0800349260840954,
+            "re_ci_high": 0.6249976942933961,
+            "re_z": 1.5149758574767624,
+            "re_p": 0.12977851816494235,
+            "re_weights_pct": {
+              "S02_REG": 9.810675630900096,
+              "S02_SH": 9.690089133467533,
+              "S02_FP": 8.838013994017498,
+              "S02_PALI": 9.82246448899458,
+              "S02_PO": 9.936131490439218,
+              "S02_RI": 9.531060310311695,
+              "S782M_BAL": 9.11277283405392,
+              "S782M_HEL": 9.38842406542941,
+              "S01_EC1": 9.736457311206005,
+              "S01_EC2": 5.088275769080504,
+              "S03_GAL": 9.04563497209954
+            }
+          },
+          "S782M_BAL": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.3189191928209575,
+            "equal_cohort_sd": 0.6334386195959237,
+            "fe_mean": 0.251813000483774,
+            "fe_se": 0.02935999470484736,
+            "cochran_q": 252.814805842416,
+            "i2_pct": 96.04453545880015,
+            "tau2": 0.24902516537187028,
+            "re_mean": 0.29605525672783206,
+            "re_se": 0.15904151559672638,
+            "re_ci_low": -0.01566038588841695,
+            "re_ci_high": 0.6077708993440811,
+            "re_z": 1.8614967017701503,
+            "re_p": 0.06267406597092363,
+            "re_weights_pct": {
+              "S02_REG": 9.849149325961255,
+              "S02_SH": 9.694258200809065,
+              "S02_FP": 8.629748993648063,
+              "S02_PALI": 9.864349927878868,
+              "S02_PO": 10.011446703655789,
+              "S02_RI": 9.491628360815442,
+              "S02_SI": 10.015845973910551,
+              "S782M_HEL": 9.31145300021929,
+              "S01_EC1": 9.753689612226806,
+              "S01_EC2": 4.494030143541505,
+              "S03_GAL": 8.884399757333366
+            }
+          },
+          "S782M_HEL": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.43711429327338125,
+            "equal_cohort_sd": 0.3667803546945943,
+            "fe_mean": 0.3049945888657345,
+            "fe_se": 0.02953804965325266,
+            "cochran_q": 145.30605730870022,
+            "i2_pct": 93.1179744428994,
+            "tau2": 0.14097719660948782,
+            "re_mean": 0.4123710100910376,
+            "re_se": 0.1233059710412215,
+            "re_ci_low": 0.1706957477715046,
+            "re_ci_high": 0.6540462724105707,
+            "re_z": 3.3442906828346612,
+            "re_p": 0.0008249325359091303,
+            "re_weights_pct": {
+              "S02_REG": 10.22017267577179,
+              "S02_SH": 9.945847260701875,
+              "S02_FP": 8.216052877109576,
+              "S02_PALI": 10.247432288436691,
+              "S02_PO": 10.514419839362791,
+              "S02_RI": 9.596190806047849,
+              "S02_SI": 10.52249503411699,
+              "S782M_BAL": 8.737092356656408,
+              "S01_EC1": 10.050369605878743,
+              "S01_EC2": 3.343145472985523,
+              "S03_GAL": 8.606781782931762
+            }
+          },
+          "S01_EC1": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.22450181345573705,
+            "equal_cohort_sd": 0.5910362815781817,
+            "fe_mean": 0.17486011404072854,
+            "fe_se": 0.030243412463367675,
+            "cochran_q": 187.7876438300406,
+            "i2_pct": 94.67483600302764,
+            "tau2": 0.19650395765750156,
+            "re_mean": 0.19299898965954812,
+            "re_se": 0.1434281328409063,
+            "re_ci_low": -0.0881149850784548,
+            "re_ci_high": 0.474112964397551,
+            "re_z": 1.3456146004049772,
+            "re_p": 0.17842684053885988,
+            "re_weights_pct": {
+              "S02_REG": 10.069574673602684,
+              "S02_SH": 9.871307256602957,
+              "S02_FP": 8.550721973785771,
+              "S02_PALI": 10.08911853016893,
+              "S02_PO": 10.279049750205994,
+              "S02_RI": 9.614330333319671,
+              "S02_SI": 10.284752644296253,
+              "S782M_BAL": 8.96181366619164,
+              "S782M_HEL": 9.388081966245924,
+              "S01_EC2": 4.031132232132654,
+              "S03_GAL": 8.860116973447516
+            }
+          },
+          "S01_EC2": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.2521190994061571,
+            "equal_cohort_sd": 0.6235885059155443,
+            "fe_mean": 0.24415143224811772,
+            "fe_se": 0.029023245406580418,
+            "cochran_q": 253.87743315065487,
+            "i2_pct": 96.06109141883995,
+            "tau2": 0.24252060714410256,
+            "re_mean": 0.25187560660088765,
+            "re_se": 0.15368279215822503,
+            "re_ci_low": -0.04933713107278803,
+            "re_ci_high": 0.5530883442745633,
+            "re_z": 1.6389317441706006,
+            "re_p": 0.10122747567704282,
+            "re_weights_pct": {
+              "S02_REG": 9.435600948383902,
+              "S02_SH": 9.28341964318954,
+              "S02_FP": 8.240888104703394,
+              "S02_PALI": 9.450542318259636,
+              "S02_PO": 9.595192435778939,
+              "S02_RI": 9.084522427241023,
+              "S02_SI": 9.59952026296682,
+              "S782M_BAL": 8.570922967927821,
+              "S782M_HEL": 8.907844428642656,
+              "S01_EC1": 9.341796599381214,
+              "S03_GAL": 8.48974986352505
+            }
+          },
+          "S03_GAL": {
+            "k": 11,
+            "df": 10,
+            "equal_cohort_mean": 0.26238430373648525,
+            "equal_cohort_sd": 0.6312098449261679,
+            "fe_mean": 0.23633723492706638,
+            "fe_se": 0.029331755166806674,
+            "cochran_q": 250.53154122751923,
+            "i2_pct": 96.00848661569582,
+            "tau2": 0.24605804824054703,
+            "re_mean": 0.2405020178983157,
+            "re_se": 0.15810113358896194,
+            "re_ci_low": -0.06937050985100551,
+            "re_ci_high": 0.550374545647637,
+            "re_z": 1.5211909771854204,
+            "re_p": 0.12821191904829002,
+            "re_weights_pct": {
+              "S02_REG": 9.846785935105483,
+              "S02_SH": 9.69015075743997,
+              "S02_FP": 8.615210899818482,
+              "S02_PALI": 9.862160796637403,
+              "S02_PO": 10.0109725512001,
+              "S02_RI": 9.485326238485879,
+              "S02_SI": 10.015423912190904,
+              "S782M_BAL": 8.955863824262973,
+              "S782M_HEL": 9.303282089477594,
+              "S01_EC1": 9.750244550425185,
+              "S01_EC2": 4.464578444956023
+            }
+          }
+        },
+        "loco_re_mean_min": 0.19299898965954812,
+        "loco_re_mean_max": 0.4123710100910376,
+        "loco_all_ci_gt_0": false,
+        "loco_all_ci_lt_0": false
+      }
+    },
+    "s19a_focal_drop_both": {
+      "n_codas": 1219,
+      "n_all_dates": 13,
+      "n_qualifying_dates": 12,
+      "n_qualifying_codas": 1182,
+      "equal_date_slope": 0.8256597418836648,
+      "median_date_slope": 1.212270252701836,
+      "frac_positive_dates": 0.9166666666666666,
+      "n_positive_dates": 11,
+      "pooled_within_date_slope": 1.1516158875590523,
+      "boot_ci_low": 0.19833750654034485,
+      "boot_ci_high": 1.2659844221062124,
+      "boot_se": 0.27810784211594314,
+      "p_perm": 0.0004997501249375312,
+      "lodo_min": 0.7472166955644348,
+      "lodo_max": 1.0782972127353865,
+      "lodo_same_sign": true,
+      "lodo_top_leverage_date": "2015-03-31",
+      "lodo_top_leverage_slope": 0.7472166955644348,
+      "classification": "GROWS",
+      "per_n": {
+        "4": {
+          "count": 33,
+          "coda_mean": -0.04353979702103403,
+          "equal_date_mean": -0.12160406129418438,
+          "qual_dates_present": 6
+        },
+        "5": {
+          "count": 1043,
+          "coda_mean": -0.5562596622326702,
+          "equal_date_mean": -0.45492055617646715,
+          "qual_dates_present": 12
+        },
+        "6": {
+          "count": 57,
+          "coda_mean": -0.1275084749531538,
+          "equal_date_mean": -0.02335015104157794,
+          "qual_dates_present": 9
+        },
+        "7": {
+          "count": 14,
+          "coda_mean": 0.14359582324904713,
+          "equal_date_mean": 0.12735780545232897,
+          "qual_dates_present": 6
+        },
+        "8": {
+          "count": 26,
+          "coda_mean": 0.3127644258928655,
+          "equal_date_mean": 0.2382935120046479,
+          "qual_dates_present": 9
+        },
+        "9": {
+          "count": 35,
+          "coda_mean": 0.3849892253561524,
+          "equal_date_mean": 0.3197623557648446,
+          "qual_dates_present": 7
+        },
+        "10": {
+          "count": 11,
+          "coda_mean": 0.2934301775721218,
+          "equal_date_mean": 0.3273003314913324,
+          "qual_dates_present": 5
+        }
+      },
+      "source": "S19A",
+      "label": "Dominica focal drop-both (overlaps S01)"
+    }
+  }
+}
