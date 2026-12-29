@@ -1,0 +1,22 @@
+# A quick look before the plan: are there sperm whales at the four recorders?
+
+Written on 29 December 2026, before any sound of these four recorders was opened by us.
+
+**Why.** We want to test versions 3 and 4 of our echo tools and the mended version 4 ([T-4607](../mended-finder/plan.md)) at a place where none of them has been. The place is the diamond of four recorders in the San Nicolas Basin off Southern California, November and December 2007 (`FLIP07` in [SMBARC](../../SOURCES.md#smbarc-mbarc-flip-raw-audio)). [T-1207](../../theories/failed/mbarc-flip-array.md) found no certain sperm whale in 197 seconds of it, and clocks that do not agree. A test needs whales. So we first look where they are, by a rule written down here.
+
+**What is read.** All 4,408 recordings of the four recorders ([files.csv](files.csv)). Of each, four pieces of 2.5 MB, about 11 seconds each, at one, three, five and seven eighths of the file: 2 of 100 seconds.
+
+**The rule.** In a piece we count the clicks that
+
+1. stand 18 dB or more over the noise,
+2. have 6 dB more energy from 3 to 16 kHz than from 25 to 60 kHz (a dolphin's or beaked whale's click has not),
+3. do not lie in the recorder's own disk noise, .00 to .06 s and 3.10 to 3.56 s after each start of 75 s,
+4. come more than 30 ms after the one before.
+
+A piece has a sperm whale if it has 4 such clicks or more, in 4 different seconds or more. A recording has one if one of its pieces has.
+
+**How the rule was made.** On 102 recordings of other Southern California recorders that [T-3412](../../discoveries/dual-viewpoint-ipi.md) had opened: the 42 in which its own look had counted 3 whale clicks or more, and 60 drawn by lot from the rest. Of its 17 recordings with whales (10 clicks or more in the first 30 s) our rule keeps 8. Of the 9 others, 3 have no such click at all in our four pieces and 6 have too few. So the look misses whales that pass in some minutes, and its count is a least count. Of the 25 with 3 to 9 clicks it keeps 3, of the 60 drawn by lot 1. The tables are [known.csv](known.csv) and [known_looked.csv](known_looked.csv). The numbers 4 and 4 were chosen on this sound.
+
+**What the look is not.** It measures no echo, no line and no distance, and no version of our tools is run. Its count is a count of recordings, not of whales.
+
+**What follows.** If the four recorders have at least 20 recording times with a whale at two recorders or more, the plan for the test is written for them, and locked before a whole recording is opened. If they have fewer, we say so and ask which other place takes their turn.
