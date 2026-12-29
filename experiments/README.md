@@ -44,6 +44,8 @@ Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inc
 [T-89 · Matched active and silent pass timing](norway-pass-pretrend/README.md) · [Plan](norway-pass-pretrend/plan.md) · [Independent replay](norway-pass-pretrend/check.py). Run `python -I experiments/norway-pass-pretrend/check.py` from the repository root. Expect 55 candidate starts, seven matched pairs and five recording groups. The upward contrast was +20.542 m after onset versus +11.020 m before onset. The timing result was inconclusive.
 
 [T-4436 · Path length and fast clicks](paired-echo-spreading/README.md) ([#4655](https://github.com/DenisSergeevitch/whales2human/pull/4655)) · [Plan](paired-echo-spreading/plan.md) · [Independent check](paired-echo-spreading/check.py). On 601 reused tracks, the common slope was +0.99 dB raw and +1.05 dB after correcting for spherical spreading. A +1° angle shift and exclusion of Blake Escarpment gave inconclusive results.
+
+[T-89 · S23 pass order](s23-pass-order/README.md) · [#4845](https://github.com/DenisSergeevitch/whales2human/pull/4845) · [Frozen plan](s23-pass-order/plan.md) · [Independent recount](s23-pass-order/check.py). Of two covered pairs per modality, both playback pairs had control first and the sonar orders split 1–1. Five Baseline minutes before each start left zero pairs.
 ## Faint trains before beginnings at Savannah Deep
 
 [Page](../theories/current/beginnings-savannah.md) · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · [Plan](savannah-beginnings/plan.md) · [Replay](savannah-beginnings/README.md)
