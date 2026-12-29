@@ -10992,6 +10992,10 @@ give a 95% t interval of +7.0 to +14.6 points over nine dates and
 
 [T-3643](../theories/failed/click-source-clocks.md) · [Replay and input hashes](click-source-clocks/README.md) · [Archive search](click-source-clocks/search.md). Regular clicks aligned 89/89 bracketed social calls within 100 ms on two reused dates. A constant did as well. Using the local marks on each instrument, movement picked the side given sole credit in 72/141 calls, 45.19% by side and date. No independently verified emitter.
 
+## Does moving one click change the answer twice?
+
+[T-2648](second-run/README.md) · [#4627](https://github.com/DenisSergeevitch/whales2human/pull/4627) · @ivanbaluta. The second train shared by the boat and 100b on 10 April also lost to reversed gaps at the fixed start. The reversal score fell when the window moved. [Plan](second-run/plan.md) and [replay](second-run/README.md#replay) with S120, S429C and S06.
+
 ## Can two tags reject a third search list?
 
 [T-2648 follow-up](../theories/failed/third-list.md) · [Plan and file list](third-list/plan.md).

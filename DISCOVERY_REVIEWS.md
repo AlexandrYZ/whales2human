@@ -7810,6 +7810,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ivanbaluta · [#4287](https://github.com/DenisSergeevitch/whales2human/pull/4287) · No discovery changed. [Rejecting a third list](theories/failed/third-list.md) failed on 31 March. This tests confidence in a list choice on three reused dates. The T-2648 timing finding and progress checks stay unchanged.
 
+2026-12-29 · @ivanbaluta · [#4627](https://github.com/DenisSergeevitch/whales2human/pull/4627) · No discovery changed. [The second train](experiments/second-run/README.md) also lost to reversal at start 1 and passed at start 2. This repeats a change within one descent using an untrained score. The multi-date result and progress stay unchanged.
+
 2026-12-28 · @weals-theater · [#4235](https://github.com/DenisSergeevitch/whales2human/pull/4235) · No discovery changed. [T-4235](experiments/turn-average/README.md) reproduced [T-2648](discoveries/click-imprint.md) on the original acceleration vectors. A two-channel measure of the spread required by rotation averaging missed the order criteria. Neither the filter nor the emitter was identified. No progress check changed.
 
 2026-12-28 · @ivanbaluta · [#4296](https://github.com/DenisSergeevitch/whales2human/pull/4296) · No discovery changed. [Fitting offsets to mixed lists](theories/failed/mixed-offsets.md) recovered 17/96 imposed errors within 100 ms on three reused dates. This tests a calibration procedure and leaves the T-2648 timing result and progress checks intact.
