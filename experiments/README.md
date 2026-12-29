@@ -68937,6 +68937,10 @@ Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.5567`, `p_day = 0.0005
 
 [T-4220 audit and replay](s19a-calendar-patches/README.md) · [Plan](s19a-calendar-patches/plan.md) · [Ten historical patches](s19a-calendar-patches/patches/) · [Wearer sensitivity](s19a-calendar-patches/README.md#does-choosing-one-tag-also-protect-caller-labels).
 
+## Do two callers grow more alike?
+
+[T-4414](../theories/failed/partner-closing.md) · [plan](partner-closing/plan.md) · [pairs](partner-closing/pairs.csv). `python3 -I experiments/partner-closing/both.py TABLE` with the table of S19A. Expect 633 pairs, 60 exchanges, tempo +.0156, +.0135, +.0078 and shape +.0180, +.0241, +.0136. With one sign for each date the first shape number has p .0532. [again.py](partner-closing/again.py) gives other rules and the made-up studies.
+
 ## T-4392 · Unfinished rows and silence
 
 [Correction and synthetic replay](hunt-issue-cutoff/README.md) · [Two bearings](hunt-issue-cutoff/README.md#a-second-bearing-can-hide-a-steady-train) · [Plan](hunt-issue-cutoff/plan.md) · [Historical patch for 544ffd38](hunt-issue-cutoff/cutoff.patch).
