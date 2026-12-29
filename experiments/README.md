@@ -750,6 +750,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T02 · Does a whale change a coda while making it?](../theories/current/coda-in-progress.md) · [Methods](coda-in-progress/README.md) · [First plan](coda-in-progress/plan.md) · [Screen future opportunities](coda-in-progress/opportunity-plan.md). The comparison of 102 pending gaps matched at the same age gives −0.52 ms. [What to keep before rematching](coda-in-progress/evidence.md#what-to-keep-before-rematching).
 
+[T02 · Matching two bands before another voice enters](band-matching/README.md) · [Plan](band-matching/plan.md) · [#5042](https://github.com/DenisSergeevitch/whales2human/pull/5042). On the same 59 calls the date mean moves from +0.4134 to −0.4559 dB. Changing controls for one case is sufficient.
+
 [T02 · The one possible stop](stop-witness/README.md) · Run `python3 -I experiments/stop-witness/audit.py` from the root. Expect 46.5383 ms maximum gap difference, 1 ending against 1 expected in 23 sets matched on history and no second-tag pair for any of the four cases behind the direct bound.
 ## Paired residual
 
