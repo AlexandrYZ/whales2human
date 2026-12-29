@@ -74,6 +74,8 @@
 
 2026-12-28 · @weals-theater · [#4398](https://github.com/DenisSergeevitch/whales2human/pull/4398) · [T-4398](experiments/joint-order/README.md) · No discovery changed. The three-error stress test can erase excess changes on a reused list. The timing and labeling faults are hypothetical and cannot establish actual caller behavior.
 
+2026-12-29 · @weals-theater · [#4557](https://github.com/DenisSergeevitch/whales2human/pull/4557) · [T-4557](experiments/hidden-boundary/README.md) · No discovery changed. The 10% saving failed without the largest date. The constraints on hypothetical omissions do not verify coverage, individual callers or a response.
+
 2026-12-28 · @weals-theater · [#4399](https://github.com/DenisSergeevitch/whales2human/pull/4399) · [T-4399](experiments/hidden-share/README.md) · No discovery changed. The [threshold](experiments/hidden-share/proof.md) and [sample cost](experiments/hidden-share/power.md) concern constructed observation models. No caller, listener or field prevalence was identified.
 
 2026-12-29 · @weals-theater · [#4554](https://github.com/DenisSergeevitch/whales2human/pull/4554) · [T-4554](experiments/shared-denominator/README.md) · No discovery changed. Recovery differences are conditional on alignment and the absence of false marks. One Dominica date supplies all three triples. The looser allowance gives no observed omission at the optimum. No new source, listener or behavioral inference.
