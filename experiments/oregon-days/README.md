@@ -6,6 +6,7 @@
 
 - **A 1 in `whale` is a train of clicks,** no whale that was seen, and no count of whales. **A 0 means that the program found none** in these five minutes. A blank means that there is no answer. A day has two or three recordings, so 10 to 15 minutes of 24 hours
 - **What two AI models say of a picture of each 1** stands beside it. They looked at 20 seconds, nobody has listened
+- **Look at one yourself, and listen to it:** `python3 read.py one BEGIN FOLDER` fetches a recording (40 MB), reads it again and writes 20 seconds of it as a picture and as a WAV file. Three to begin with: `EXBOTH`, a 1 for which both models say sperm whale, `EXSPLIT`, a 1 on which they disagree, `EXZERO`, a 0. If you know these sounds and say something else, we would like to know
 - **Place:** 44.37° north, 124.95° west, on the slope, 578 to 583 m deep. **NDAYS days** have an answer. From 10 March 2019 to 26 August 2021 there is none
 
 ![Every day from September 2015 to December 2024, one line for each year, by the share of its recordings with sperm whales. White: no answer](days.png)
@@ -29,11 +30,12 @@ It is the rule of [T-1778](../oregon-pair/README.md) by @yesetsissenov for one h
 | Asked | Answer |
 | --- | --- |
 | **Two AI models,** each with a picture of 20 seconds and not a word on what it is | Of the ALLYES recordings with a 1 both say sperm whale for **BOTHYES**, one of them for ONEYES. Of ALLEASY quiet ones with a 0 that they were shown both say so for BOTHEASY, of ALLODD with knocking or many clicks for BOTHODD |
+| **The same two models, all pictures cut alike.** Above, a picture of a 1 shows the loudest train that the program found, a picture of a 0 the 20 seconds with most of the 40 loudest sounds. So it hangs on the answer. Here both are cut as if there were no train | Of 60 recordings with a 1 both say sperm whale for ALIKEYES, one of them for ALIKEONE. Of 60 with a 0 both for ALIKENO, one of them for ALIKENOONE |
 | **A second hydrophone beside it** (T-1778, 2023 and 2024) | Of 269 recordings with a 1 the two together confirm 268, and they hear a whale in 116 more. This is no independent proof, one of the two is the same |
 | **Trains of a real whale, laid into the sound** at four levels, in 18 parts of a year from 2015 to 2023 | Found: 46 to 68% in a part of a year over all levels, 71 to 94% of the loudest, 15 to 42% of the faintest. The last two deployments, 820 recordings, were not tested so |
 | **A person** | Not yet. A comparison with the marks of an analyst for April 2018 has [a public plan](../oregon-seasons/analyst.md) |
 
-The models are GPT-6.3 Astra and Claude Fable 5.2. They were told that ships give no rows of clicks, and that is not so, so a ship may have passed with both of them.
+So the models check what the program points at, and not the whole five minutes. They are GPT-6.3 Astra and Claude Fable 5.2. They were told that ships give no rows of clicks, and that is not so, so a ship may have passed with both of them.
 
 ## How it was made
 
