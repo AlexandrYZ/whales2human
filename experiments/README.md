@@ -67218,6 +67218,7 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ## Clock times for Pacific codas
 
 [T-4403](pacific-clock/README.md) · [plan](pacific-clock/plan.md) · [times](pacific-clock/times.csv). Joins the times of S20 to the rows of S02 and asks whether calls of one type cluster in time. Expect 16,219 rows and .283 against .180 in the session, .214 within 60 s.
+
 ## Other codas during the forecast
 
 [T-3975 plan](window-codas/plan.md) · [Replay](window-codas/README.md) · [Report](../theories/failed/window-codas.md). Split the scores of #3937 by other marks.
