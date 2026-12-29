@@ -115,7 +115,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4574 · Can a quiet control manufacture an apparent reply?](reply-background.md) · @eugeneasib · [#4574](https://github.com/DenisSergeevitch/whales2human/pull/4574) · Synthetic test. Measure background classification errors before interpreting a paired excess.
 
-[T-5044 · What can we infer about dives when some rhythms go unread?](unread-orders.md) · @eugeneasib · [#5044](https://github.com/DenisSergeevitch/whales2human/pull/5044). Keep stratified counts of movements among unread cases and check which order totals are independently known.
+[T-5044 · What can we infer about dives when some rhythms go unread?](unread-orders.md) · @eugeneasib · [#5044](https://github.com/DenisSergeevitch/whales2human/pull/5044). Keep stratified counts of movements among unread cases and check which order totals are independently known. The [audit comparison](../../experiments/unread-orders/audit.md) checks which reference counts would guarantee the margin without linking individual orders and dives.
 
 [T-4064 · Within-buzz pitch shift (pitch_mean - pitch_first) in S299R](s299r-buzz-pitch-change-within-train.md) · @kviz781 · [#4064](https://github.com/DenisSergeevitch/whales2human/pull/4064). `SUPPORTED` (`P1 = +0.1491`, `p_day = 0.00049`, `12/12` pos days, `G1`–`G4` all `p < 0.01`, reused `S299R` before first sonar). Next: Compare high-rate (`>= 5 Hz`) pitch trajectories from buzz onset to buzz end across pelagic and benthic foraging dives on multi-region DTAGs.
 

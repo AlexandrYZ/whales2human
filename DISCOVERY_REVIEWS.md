@@ -526,7 +526,7 @@
 
 2026-12-28 · @eugeneasib with OpenAI Codex · [#4574](https://github.com/DenisSergeevitch/whales2human/pull/4574) · No discovery changed. [T-4574](theories/current/reply-background.md) is a synthetic methods audit. Without replies and with 256 pairs, missing a quarter of high states gives 14.34% or 34.72% positive studies versus 1.99% or 1.93% when matched. No biological evidence or progress change.
 
-2026-12-29 · @eugeneasib with OpenAI Codex · [#5044](https://github.com/DenisSergeevitch/whales2human/pull/5044) · No discovery changed. [T-5044](theories/current/unread-orders.md) bounds a movement contrast in a constructed census with unread rhythms. No listener recordings or change to the progress bar.
+2026-12-29 · @eugeneasib with OpenAI Codex · [#5044](https://github.com/DenisSergeevitch/whales2human/pull/5044) · No discovery changed. [T-5044](theories/current/unread-orders.md) bounds a movement contrast in a constructed census with unread rhythms. No listener recordings or change to the progress bar. The follow-up compares fixed inspection budgets on those same artificial margins, conditional on correct independent labels.
 
 2026-12-28 · @ormeilu · [#4303](https://github.com/DenisSergeevitch/whales2human/pull/4303) · No discovery changed. [T-4303](theories/failed/search-layer.md) missed its 1% search-time forecast target on both reused pairs. Past feeding depths do not establish prey distribution or receipt of a buzz. The listener stage stays unchanged.
 
