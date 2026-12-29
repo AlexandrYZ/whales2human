@@ -68949,6 +68949,19 @@ Expect `PRE-REGISTERED VERDICT RECOUNT: FAIL` and `ALL CHECKS PASS`. To regenera
 python3 experiments/pacific-overlap-lock/score.py --data-dir /path/to/s02_and_times --dom-dir /path/to/dom_and_worlds
 ```
 
+## T-4430 · After a coda on its tag, does a tagged male go down?
+
+[Result](../theories/current/norway-coda-dives.md) · [Plan](norway-call-turns/plan.md). One input: `Pipeline/experiment_clean.RData` of [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals), [version 1](https://osf.io/download/6ac6e69e73f202a07cf7ce6f/?version=1), 320,502,077 bytes, SHA-256 `22da2fa0fb7addd25370766265a278a475922f5265cd5bf8181d16ace4602bd9`. The programs check it. Needs Python 3.9 or later and NumPy. Keep the file outside the repository. Nothing in it is run. The programs print "calls" for codas recorded on the tag. Who made them is not known.
+
+```sh
+python3 -I experiments/norway-call-turns/turns.py blind    experiment_clean.RData   # 29 codas on 15 days, net way without a coda +0.294
+python3 -I experiments/norway-call-turns/turns.py future   experiment_clean.RData   # the answer changes at 0 of 300
+python3 -I experiments/norway-call-turns/turns.py rehearse experiment_clean.RData   # false alarms and power, about two minutes
+python3 -I experiments/norway-call-turns/turns.py score    experiment_clean.RData   # seen +0.375, foretold +0.294, chance 0.1428; writes days.csv
+python3 -I experiments/norway-call-turns/second.py score   experiment_clean.RData   # the same by a second program, chance 0.1437
+python3 -I experiments/norway-call-turns/early.py clocks   experiment_clean.RData   # after the score: matched before the coda, +0.153 by our weights, +0.17185 by those of T-4475
+```
+
 ## Seven starting times that are an hour early
 
 [Result](hour-early/README.md) · [the programs that read them](hour-early/programs.csv) · [all lines that change](hour-early/changes.txt). `TagOnTime` in [S19A](../SOURCES.md#s19a-retagged-deployment), S82R and S58B is an hour early for 078a, 090b, 091a, 091b, 097a, 100a and 100b. [hour.py](hour-early/hour.py) runs a finished program as if they were right, without changing a file. `$D` holds `S19A/`, `S06/`, `S01/`, `S82R/Results.xlsx` and `S429C/clall.txt`. Needs NumPy, SciPy, pandas and openpyxl.
