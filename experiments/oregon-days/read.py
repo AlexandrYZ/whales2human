@@ -1,7 +1,7 @@
 """Is a sperm whale in a recording of grid.csv, and could it have been heard? The rule of ../oregon-pair (T-1778) for hydrophone 105 as in ../oregon-seasons
 
 python3 read.py run RAW OUT [K N]       one small table for each recording. Prints no result. RAW as ../oregon-seasons/fetch.py leaves it, OUT a folder outside the repository. With K and N a worker takes the K-th of every N
-python3 read.py table OUT BUOY          recordings.csv, days.csv and months.csv, once every recording is there. BUOY holds the wind of the years 2015 to 2024, WIND says of which files
+python3 read.py table OUT BUOY          recordings.csv, days.csv and months.csv, once every recording is there. BUOY holds the wind of the years 2015 to 2024 of two buoys, WIND says of which files
 """
 
 import pathlib
@@ -14,31 +14,35 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "oregon-seasons"))
 import measure  # noqa: E402
 import pilot  # noqa: E402
+import weather  # noqa: E402
 from fetch import outside, pinned, same, save  # noqa: E402
 
 pilot.MEND = True  # one sample in 476 is false from 27 January to 10 February 2022, ../oregon-seasons/mend.py
 pilot.PINGS |= {("2015-08-03", "2016-07-21"): 2.1500, ("2018-06-25", "2019-06-19"): 1.8808, ("2024-08-22", "2024-12-31"): 1.8808}  # ../oregon-summers/period.txt and period.txt
-INSTRUMENTS = {  # first day: serial number, by OOI's list of deployments
-    "2015-08-03": "ATOSU-58324-00013",
-    "2016-07-22": "ATOSU-58324-00015",
-    "2017-08-10": "ATOSU-58324-00013",
-    "2018-06-25": "ATOSU-58324-00014",
-    "2021-08-23": "ATOSU-58324-00013",
-    "2022-08-20": "ATOSU-58324-00015",
-    "2023-08-29": "ATOSU-58324-00013",
-    "2024-08-22": "ATOSU-58324-00015",
+DEPLOYMENTS = {  # first day, number and serial number of the hydrophone, by OOI's list of deployments
+    "2015-08-03": (2, "ATOSU-58324-00013"),
+    "2016-07-22": (3, "ATOSU-58324-00015"),
+    "2017-08-10": (4, "ATOSU-58324-00013"),
+    "2018-06-25": (5, "ATOSU-58324-00014"),
+    "2021-08-23": (8, "ATOSU-58324-00013"),
+    "2022-08-20": (9, "ATOSU-58324-00015"),
+    "2023-08-29": (10, "ATOSU-58324-00013"),
+    "2024-08-22": (11, "ATOSU-58324-00015"),
 }
 MOST = 300.01  # seconds of sound in a file
-WIND = {  # NDBC 46050, Stonewall Bank, 46 km away, https://www.ndbc.noaa.gov/data/historical/stdmet/46050hYEAR.txt.gz. The buoy beside the station has no wind before October 2016 and gaps after it
-    2015: "bf9974d21456b45c1af12c42a4cccf014b642026961d367205b1f284e66cb1d8",
-    2016: "233dc196f08f3376a6320fab5668b2e46a602e067e31187de64d6a9b5035763d",
-    2017: "63a615a917df4db51bb84fd133c44d28311a5b9dd078d5eb1934720d49110c58",
-    2018: "b4fc80bb9a833311c1dbf5442986afc9e8e72ca695750817aa805089bf331420",
-    2019: "f5e7b9332f0023142a7c358e3eb9803b234c4cad24db2abe4ae82010a86dafc6",
-    2021: "c1683c3f449da0fc08b2615d7b2ecf93603f48e419e33a19888c2452b8f0877b",
-    2022: "69c48ea8fb00d4f2c5964b0d9d115e7698ebecc0b1d1c961ad356fb4da95ae45",
-    2023: "2c037515dda1c2ce2eccd2495afeeff324943cda5b9880465ebb6e2b8e824f55",
-    2024: "31f64cb2254ee207960676006774259be331a63ee38669d70aa509a73bb5e1fd",
+WIND = {  # https://www.ndbc.noaa.gov/data/historical/stdmet/BUOYhYEAR.txt.gz. 46050 is Stonewall Bank, 46 km away. 46098 lies about 1 km from the station, has no wind before October 2016 and gaps after it
+    46050: {
+        2015: "bf9974d21456b45c1af12c42a4cccf014b642026961d367205b1f284e66cb1d8",
+        2016: "233dc196f08f3376a6320fab5668b2e46a602e067e31187de64d6a9b5035763d",
+        2017: "63a615a917df4db51bb84fd133c44d28311a5b9dd078d5eb1934720d49110c58",
+        2018: "b4fc80bb9a833311c1dbf5442986afc9e8e72ca695750817aa805089bf331420",
+        2019: "f5e7b9332f0023142a7c358e3eb9803b234c4cad24db2abe4ae82010a86dafc6",
+        2021: "c1683c3f449da0fc08b2615d7b2ecf93603f48e419e33a19888c2452b8f0877b",
+        2022: "69c48ea8fb00d4f2c5964b0d9d115e7698ebecc0b1d1c961ad356fb4da95ae45",
+        2023: "2c037515dda1c2ce2eccd2495afeeff324943cda5b9880465ebb6e2b8e824f55",
+        2024: "31f64cb2254ee207960676006774259be331a63ee38669d70aa509a73bb5e1fd",
+    },
+    46098: weather.PINS | {2018: "e67b948c0745b54096560a8d3eb7ba242fa37fcc027f6c3fa62928e1e8eb6016", 2019: "9daa9fb670724e98659c323c3b08cc166a4663b323453b777070115d263b71f0", 2024: "d3590489c987ef40c12f981477870ba8115597a6f1bc2f5fdc01e33eb1cb89fc"},
 }
 OTHER = "other or more sound than five minutes of this hydrophone"
 
@@ -101,9 +105,29 @@ def before(q):
     return same.str[2:], day.str[2:]
 
 
-def table(out, buoy):
-    import weather
+def by_day(t, archive):
+    """A row for each day of the archive, UTC. A day has an answer if two of its recordings count"""
+    g = t.groupby("date").agg(read=("time", "size"), count=("counts", "sum"), knocking=("state", lambda v: (v == "knocking").sum()), with_a_whale=("whale", "sum"))
+    d = archive[["date", "state"]].merge(g.astype(float).reset_index(), how="left", on="date")
+    mine = d.state == "read"
+    d.loc[mine, "state"] = np.where(d["count"][mine] >= 2, "answer", "fewer than two recordings that count")
+    d.loc[d.state != "answer", "with_a_whale"] = np.nan
+    return d.assign(percent=100 * d.with_a_whale / d["count"])
 
+
+def by_month(d):
+    """Every month from the first to the last, also those without an answer. Three shares that are not the same: of all recordings, of the recordings of a day and then the mean of the days, and of the days with a whale in any recording"""
+    k = d[d.state == "answer"]
+    k = k.assign(month=k.date.str[:7], any=(k.with_a_whale > 0).astype(float))
+    m = k.groupby("month").agg(days=("date", "size"), recordings=("count", "sum"), with_a_whale=("with_a_whale", "sum"), knocking=("knocking", "sum"), days_with_a_whale=("any", "sum"), percent_mean_of_the_days=("percent", "mean"))
+    m["percent_of_recordings"], m["percent_of_days"] = 100 * m.with_a_whale / m.recordings, 100 * m.days_with_a_whale / m.days
+    m = m.reindex(sorted(set(d.date.str[:7]))).rename_axis("month").reset_index()
+    whole = ["days", "recordings", "with_a_whale", "knocking", "days_with_a_whale"]
+    m[whole] = m[whole].astype("Int64")
+    return m
+
+
+def table(out, buoy):
     q, pins = pd.read_csv(HERE / "grid.csv"), pinned(HERE / "grid.csv")
     rows = [pd.read_csv(out / f"{r.date}T{r.time[:5].replace(':', '')}.csv") for r in q.itertuples()]  # stops if one is missing
     assert all(len(x) == 1 and x.sha256[0] == pins[f] for x, f in zip(rows, q.file)), "a row of OUT is not from the file of the list"
@@ -112,16 +136,20 @@ def table(out, buoy):
     assert t.state.isin(["usable", "knocking", "short", "ping not found", OTHER]).all() and t[read][["train", "knocks", "clicks", "trains", "floor_db"]].notna().all(axis=None), "an answer is missing"
     t["counts"] = t.state.isin(["usable", "knocking"]).astype(int)
     t["whale"] = np.where(t.counts == 1, ((t.state == "usable") & (t.train == 1)).astype(int), np.nan)
-    starts = sorted(INSTRUMENTS)
-    t["instrument"] = [INSTRUMENTS[max(s for s in starts if s <= d)] for d in t.date]
-    wind, middle = weather.buoy(buoy, WIND, 46050), pd.to_datetime(t.date + " " + t.time) + pd.Timedelta(seconds=150)
-    t["wind_m_s"] = wind.reindex(middle, method="nearest", tolerance=pd.Timedelta("60min")).to_numpy()
+    begin = pd.to_datetime(t.date + " " + t.time).dt.tz_localize("UTC")
+    t["begin_utc"], t["oregon_date"] = begin.dt.strftime("%Y-%m-%dT%H:%M:%SZ"), begin.dt.tz_convert("America/Los_Angeles").dt.strftime("%Y-%m-%d")
+    t["deployment"] = [DEPLOYMENTS[max(s for s in DEPLOYMENTS if s <= d)][0] for d in t.date]
+    for name, years in WIND.items():
+        w = weather.buoy(buoy, years, name)
+        t[f"wind_{name}_m_s"] = w.reindex(begin.dt.tz_localize(None) + pd.Timedelta(seconds=150), method="nearest", tolerance=pd.Timedelta("30min")).to_numpy()
     t["read_before_for"], t["other_recordings_of_the_day_read_for"] = before(t)
-    whole = ["train", "knocks", "trains", "clicks", "mended", "counts", "whale"]
+    t["file"] = q.file
+    whole = ["train", "knocks", "trains", "clicks", "mended", "counts", "whale", "gaps", "back", "clipped"]
     t[whole] = t[whole].astype("Int64")
     first = [
-        "date",
-        "time",
+        "begin_utc",
+        "oregon_date",
+        "deployment",
         "state",
         "counts",
         "whale",
@@ -131,34 +159,25 @@ def table(out, buoy):
         "longest_s",
         "clicks",
         "floor_db",
-        "wind_m_s",
+        "wind_46050_m_s",
+        "wind_46098_m_s",
         "seconds",
+        "gaps",
+        "gap_s",
+        "back",
+        "clipped",
         "ping_s",
         "ping_in",
         "mended",
-        "instrument",
-        "streams",
-        "read_before_for",
-        "other_recordings_of_the_day_read_for",
-        "sha256",
     ]
-    save(t[first], "recordings.csv")
+    save(t[[*first, "read_before_for", "other_recordings_of_the_day_read_for", "file", "sha256"]].rename(columns={"back": "packets_out_of_time"}), "recordings.csv")
     a = pd.read_csv(HERE / "archive.csv")
-    g = t.groupby("date").agg(read=("time", "size"), count=("counts", "sum"), knocking=("state", lambda v: (v == "knocking").sum()), with_a_whale=("whale", "sum"))
-    d = a[["date", "state"]].merge(g.reset_index(), how="left", on="date")
-    d.loc[d.state == "read", "state"] = np.where(d["count"][d.state == "read"] >= 2, "answer", "fewer than two recordings that count")
-    d.loc[d.state != "answer", "with_a_whale"] = np.nan
-    d["percent"] = (100 * d.with_a_whale.astype(float) / d["count"].astype(float)).round(1)
-    d[["read", "count", "knocking", "with_a_whale"]] = d[["read", "count", "knocking", "with_a_whale"]].astype("Int64")
-    save(d, "days.csv")
-    k = d[d.state == "answer"].assign(month=lambda v: v.date.str[:7], any=lambda v: 100 * (v.with_a_whale > 0))
-    m = (
-        k.groupby("month")
-        .agg(days=("date", "size"), recordings=("count", "sum"), with_a_whale=("with_a_whale", "sum"), knocking=("knocking", "sum"), percent=("percent", "mean"), days_with_a_whale=("any", "mean"))
-        .round({"percent": 1, "days_with_a_whale": 1})
-        .reset_index()
-    )
-    save(m.rename(columns={"days_with_a_whale": "percent_of_days"}), "months.csv")
+    d, m = by_day(t, a), None
+    m = by_month(d)
+    shown = d.assign(percent=d.percent.round(1))
+    shown[["read", "count", "knocking", "with_a_whale"]] = shown[["read", "count", "knocking", "with_a_whale"]].astype("Int64")
+    save(shown, "days.csv")
+    save(m.round(1), "months.csv")
     print(t.state.value_counts().to_string())
     print(d.state.value_counts().to_string())
     for name in ("slots", "winter"):  # the same recordings, read twice
