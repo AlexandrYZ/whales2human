@@ -29,10 +29,10 @@ PINS = {
 BANDS = ["5 m/s or less", "to 10 m/s", "over 10 m/s", "no wind known"]
 
 
-def buoy(folder):
+def buoy(folder, pins=PINS):
     """Mean wind of eight or ten minutes, m/s, by time in UTC"""
     out = []
-    for year, pin in PINS.items():
+    for year, pin in pins.items():
         raw = (folder / f"46098h{year}.txt.gz").read_bytes()
         if hashlib.sha256(raw).hexdigest() != pin:
             raise SystemExit(f"46098h{year}.txt.gz is not the file that we read")
@@ -56,6 +56,10 @@ def main(folder, winter=""):
     wind, q, v = buoy(folder), tell.heard()[1], pilot.laid_in()
     if winter:  # with the faulty files of early 2022 mended
         q, v = winter.mended(q, lambda *_: None)[0], pd.read_csv(tell.HERE / "winter-mended-plants.csv")
+    told(q, v, wind)
+
+
+def told(q, v, wind):
     q, v = q.assign(band=band(q, wind)), v.assign(band=band(v, wind))
     order = [s for pair in tell.PAIRS for s in pair]
     for name, k, value in (("recordings, and percent of them with a whale", q, "yes"), ("trains that were laid in, and percent of them found", v, "found")):

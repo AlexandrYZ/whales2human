@@ -46,6 +46,7 @@ def picture(x, clicks, start, path):
     axes["c"].plot(ms, e.mean(0), color="k", lw=1)
     axes["c"].set(xlabel="ms", ylabel="mean level, dB")
     fig.tight_layout()
+    fig.text(0.004, 0.982, path.stem, fontsize=13, weight="bold")  # since the third round, winter.md says why
     fig.savefig(path, dpi=75)
     plt.close(fig)
 
