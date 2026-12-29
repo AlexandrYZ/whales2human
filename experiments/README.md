@@ -76,6 +76,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 
 [T-4258 · Neighbours of a buzz](../theories/failed/turn-to-hunter.md). `python3 turn-to-hunter/check.py` counts the numbers of the page from [minutes.csv](turn-to-hunter/minutes.csv) with numpy, in seconds and without the internet ([output](turn-to-hunter/check.txt)). Expect −4% and −14% of a full turn towards the other whale, and "no prompt turning towards it on balance".
 
+[T-4598 · Click selection depends on later background](raven-future-noise-deadline/README.md) · [#4942](https://github.com/DenisSergeevitch/whales2human/pull/4942) · [Frozen plan](raven-future-noise-deadline/plan.md). Run `python -I experiments/raven-future-noise-deadline/score.py` and `python -I experiments/raven-future-noise-deadline/check.py`. The pair requires a wait of at least 1.237 s after the planted burst. Both commands run offline.
+
 [T-4258 · Quick runs versus quiet stops](buzz-cessation-matched-bearing-break/README.md) · [#4668](https://github.com/DenisSergeevitch/whales2human/pull/4668). Run `python -I experiments/buzz-cessation-matched-bearing-break/check.py` offline. Expect `CHECK PASS: 57 matches / 15 dates; unresolved`.
 
 [T-4484 · Past measured sonar dose](sonar-dose-forecast/README.md) · [#4484](https://github.com/DenisSergeevitch/whales2human/pull/4484) · [Frozen plan](sonar-dose-forecast/plan.md) · [Results](sonar-dose-forecast/result.json) · [Independent check](sonar-dose-forecast/check.json). 630 overlapping forecasts across seven recording groups (six supported); dose worsened held-group Brier 0.232504→0.233479; 198/199 local decoys matched/exceeded real; future dose better than past; no discovery changed.
