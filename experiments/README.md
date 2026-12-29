@@ -1,5 +1,19 @@
 # Reproduce the findings
 
+## Opening-gap predictability of remaining coda duration
+
+[Summary](../theories/current/first-gap-duration-predictability.md) · [Frozen plan](first-gap-duration-predictability/plan.md) (`9461d8299e`) · [Full report](first-gap-duration-predictability/report.md) · [Scorer](first-gap-duration-predictability/score.py) · [Independent verifier](first-gap-duration-predictability/check.py) · [Doc renderer](first-gap-duration-predictability/render_docs.py) · [Results](first-gap-duration-predictability/results.json) · [Input hashes](first-gap-duration-predictability/inputs.sha256). Standard library only; requires local external CSVs (`S02`, `S782M`, `S01`, `S03`, `S19A`) matching `inputs.sha256`.
+
+```bash
+python3 -I experiments/first-gap-duration-predictability/score.py --self-test
+python3 -I experiments/first-gap-duration-predictability/score.py --data-dir "$WHALES_DATA_DIR"
+python3 -I experiments/first-gap-duration-predictability/check.py --self-test
+python3 -I experiments/first-gap-duration-predictability/check.py --data-dir "$WHALES_DATA_DIR"
+python3 -I experiments/first-gap-duration-predictability/render_docs.py --check
+```
+
+Expect `SELF-TEST PASS`, `DONE verdict=STRONG_CROSS_OCEAN r_RE=+0.6525 p_RE=6.598e-16 median_R2_LODO=+0.3079`, `CHECK_SELF_TEST PASS`, `CHECK PASS: 0 mismatches`, and `RENDER_DOCS CHECK PASS`.
+
 **T-3751 · Surface calls and deep search.** [Replay and inputs](../theories/current/surface-to-search.md#replay) · [Plan](surface-to-search/plan.md) · [Counts](surface-to-search/output.txt) · [Recount](surface-to-search/recount.txt). Expect 29 projections on one dive, with no depth-matched control.
 
 [T-4515 · Strictly causal 6-channel S08 test of W01](../theories/current/s08-causal-6ch-w01.md) ([#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515)) · [Plan](s08-causal-6ch-w01/plan.md) · [Replay](s08-causal-6ch-w01/README.md) · [Results](s08-causal-6ch-w01/results.txt). Run `python3 -I experiments/s08-causal-6ch-w01/recount.py` offline (`ALL CHECKS PASS`; `5` eligible trains in `Stratum A`, `0` in `Stratum B`, `0` matched peers, Gate 0 `UNDERPOWERED`).
