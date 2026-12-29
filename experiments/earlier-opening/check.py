@@ -39,7 +39,8 @@ def primary(issued, source):
             q = max(candidates, key=lambda p: p["time"])
             elapsed = float(r["time"] - q["time"])
             x = r["logs"] + r["x"][4:] + q["logs"] + [math.log1p(elapsed)]
-            yield r["day"], r["target"], x + [r["repeat"], q["repeat"]]
+            varies = any(k["repeat"] != r["repeat"] for k in issued if k["key"] == r["key"])
+            yield r["day"], r["target"], varies, x + [r["repeat"], q["repeat"]]
 
 
 def main():
@@ -56,9 +57,10 @@ def main():
     issued, _ = check["verify"](args.retag, args.dump)
     with args.retag.open(encoding="utf-8-sig", newline="") as f:
         source = dict(enumerate(csv.DictReader(f), 2))
-    days, y, x = map(np.asarray, zip(*primary(issued, source)))
+    days, y, varies, x = map(np.asarray, zip(*primary(issued, source)))
     models = [x[:, :-2], x[:, :-1], np.delete(x, -2, axis=1), x]
     losses, misses, support = [], np.zeros(4, dtype=int), 0
+    refits = []
     print("date rows B | Brier: history current earlier both")
     for day in sorted(set(days)):
         test = days == day
@@ -69,9 +71,20 @@ def main():
         misses += ((pred >= .5) != y[test, None]).sum(axis=0)
         losses.append(np.mean((pred - y[test, None]) ** 2, axis=0))
         print(day, sum(test), sum(y[test]), *(f"{v:.9f}" for v in losses[-1]))
+        # Same 156 evaluation rows, different training samples (steps 2 and 3).
+        if any(test & varies):
+            held = test & varies
+            rivals = [np.column_stack((x[:, :17], z)) for z in (x[:, -2], x[:, -1])]
+            contrasts = []
+            for train in (~test & varies, ~test):
+                errors = [np.mean((check["irls"](m[train], y[train], days[train], m[held])
+                                   - y[held]) ** 2) for m in rivals]
+                contrasts.append(errors[0] - errors[1])
+            refits.append(contrasts)
     print("total", len(y), sum(y), *(f"{v:.9f}" for v in np.mean(losses, axis=0)))
     print("dates with both earlier indicators and both outcomes", support)
     print("misses", *misses)
+    print("refitting on same test rows", sum(varies), *(f"{v:+.9f}" for v in np.mean(refits, 0)))
 
 
 if __name__ == "__main__":

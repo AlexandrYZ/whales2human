@@ -165,6 +165,30 @@ def detail(issued, rows, pred):
             print(*fields, "|", r["unknown"], "" if prev else "first issue")
 
 
+def accounting(rows, selected, expanded, primary):
+    """Post hoc: hold step 3 fits fixed as the evaluation mix changes."""
+    print("After scoring: earlier advantage with step 3 fits")
+    errors = defaultdict(list)
+    for i, r in enumerate(rows):
+        y = r["target"]
+        gap = (expanded["current"][i] - y)**2 - (expanded["earlier"][i] - y)**2
+        errors[r["day"]].append((r["varies"], gap))
+    print("  shared date, varying n, all n, change from refitting / shared dates")
+    for day, v in selected.items():
+        old_rows = [g for varies, g in errors[day] if varies]
+        change = np.mean(old_rows) - (v["current"] - v["earlier"])
+        print(" ", day, len(old_rows), len(errors[day]), f"{change / len(selected):+.8f}")
+    for days, restricted in ((selected, True), (selected, False), (errors, False)):
+        by_day = [[g for varies, g in errors[d] if varies or not restricted] for d in days]
+        print("  dates", len(days), "n", sum(map(len, by_day)),
+              f"{np.mean([np.mean(v) for v in by_day]):+.8f}")
+    print("primary row-weighted Brier", end="")
+    for k, p in primary.items():
+        loss = np.mean((p - [r["target"] for r in rows])**2)
+        print(f" {k}={loss:.8f}", end="")
+    print()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
@@ -195,8 +219,12 @@ def main():
           sum(r["prev"]["target"] is None for r in rows))
     print("prior repeat x B next (None = unknown)",
           dict(Counter((r["prev"]["repeat"], r["target"]) for r in paired)))
-    report("no wrap, varying groups", [r for r in rows if r["varies"]])
-    report("no wrap, all groups", rows)
+    print("primary tags, episode views", len({r["key"][0] for r in rows}),
+          len({r["key"][:3] for r in rows}))
+    print("current repeat x B among scored pairs",
+          dict(Counter((r["repeat"], r["target"]) for r in rows)))
+    _, selected, _ = report("no wrap, varying groups", [r for r in rows if r["varies"]])
+    _, _, expanded = report("no wrap, all groups", rows)
     mean, losses, pred = report("primary, both histories", rows, balanced=True)
     if support(rows) < 3:
         verdict = "inconclusive"
@@ -209,6 +237,7 @@ def main():
     report("pulse screen", [r for r in rows if r["far"] and r["prev"]["far"]], balanced=True)
     report("interior issues", [r for r in rows if r["interior"]], following=True)
     catalogue_checks(rows)
+    accounting(rows, selected, expanded, pred)
     if args.rows:
         detail(issued, rows, pred)
 

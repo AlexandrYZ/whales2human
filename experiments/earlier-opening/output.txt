@@ -13,6 +13,8 @@ circular comparison n 188 dates 10 groups 37
   later same 99 -0.00077369
 issues with prior 370 scored after unknown 36
 prior repeat x B next (None = unknown) {(1, 0): 106, (1, 1): 98, (1, None): 89, (0, 1): 24, (0, 0): 35, (0, None): 18}
+primary tags, episode views 17 59
+current repeat x B among scored pairs {(1, 0): 110, (1, 1): 105, (0, 1): 17, (0, 0): 31}
 no wrap, varying groups n 156 dates 9 groups 33
   Brier history=0.19376825 current=0.18662722 earlier=0.18343944
   gains current=+0.00714103 earlier=+0.01032881
@@ -54,3 +56,18 @@ release and duplicate screens n 218 dates 11 groups 60
   Brier history=0.17203603 current=0.17053588 earlier=0.16763815 both=0.16312525
   gains current=+0.00150015 earlier=+0.00439788 both=+0.00891078
   mixed dates 8 misses {'history': 59, 'current': 58, 'earlier': 57, 'both': 61}
+After scoring: earlier advantage with step 3 fits
+  shared date, varying n, all n, change from refitting / shared dates
+  2014-04-16 8 11 -0.00196397
+  2015-03-02 103 130 +0.00253806
+  2015-03-19 9 21 +0.00180128
+  2015-03-26 14 23 -0.00141358
+  2015-03-31 3 16 -0.00125459
+  2015-04-01 3 19 +0.00199228
+  2015-04-07 10 11 -0.00748100
+  2015-04-10 2 5 -0.00071063
+  2016-04-12 4 4 +0.00139124
+  dates 9 n 156 -0.00191312
+  dates 9 n 240 -0.00514394
+  dates 12 n 263 -0.00225625
+primary row-weighted Brier history=0.17421498 current=0.17462854 earlier=0.17835237 both=0.17765107
