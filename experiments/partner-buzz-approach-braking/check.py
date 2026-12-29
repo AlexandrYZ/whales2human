@@ -11,7 +11,7 @@ import numpy as np
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from score import Case, inputs, run, summarize
+from score import Case, cases, inputs, run, summarize
 
 
 def time_map(table, offset):
@@ -132,7 +132,30 @@ def augmented_fit(features, y, weights, test, has_cue=False):
     return coefficients[0] + ((test - means) / scales) @ coefficients[1:]
 
 
+def verify_cutoff():
+    times = np.arange(-120000, 480000, 60000)
+    valid = np.ones(len(times), dtype=bool)
+    shared = dict(t=times, unique=valid, base=valid, pre=valid, bad=~valid)
+    a = dict(shared, d=np.full(len(times), 800.0), flag=np.ones(len(times)))
+    b = dict(shared, d=400.0 + np.arange(len(times)) * 20, flag=np.zeros(len(times)))
+    issue = 180000
+
+    def at_issue(donor, recipient):
+        rows, _ = cases({"A": donor, "B": recipient}, (("synthetic", ("A", "B")),))
+        return next(row for row in rows if row.key[:3] == ("A", "B", issue))
+
+    original = at_issue(a, b)
+    changed_a = dict(a, flag=np.where(times >= issue, 0.0, a["flag"]))
+    changed_b = dict(b, d=b["d"] + np.where(times == issue + 60000, 3, 0))
+    changed = at_issue(changed_a, changed_b)
+    assert (original.key, original.features, original.mark) == (
+        changed.key, changed.features, changed.mark
+    )
+    assert original.future != changed.future and changed.target == original.target - 3
+
+
 def main(folder):
+    verify_cutoff()
     tables, groups = inputs(folder)
     original = run(tables, groups)
     alternate = run(tables, groups, alternative_join, augmented_fit)
