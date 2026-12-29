@@ -45,6 +45,8 @@
 
 2026-12-28 · @loglapa with Codex · [#4424](https://github.com/DenisSergeevitch/whales2human/pull/4424) · T-4424 · [Pace bearing coverage](experiments/pace-bearing-scope/README.md) narrows the interpretation of [#2331](discoveries/neighbour-forecast.md). Pace bearings still use whole tracks. Scores and translation progress unchanged.
 
+2026-12-28 · @loglapa with Codex · [#4431](https://github.com/DenisSergeevitch/whales2human/pull/4431) · No discovery changed. T-4431 · [Pace slope interpretation](experiments/pace-slope-check/README.md) clarifies a coefficient in #2671. Estimates and the #2310 verdict stand.
+
 2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
 
 2026-12-28 · @weals-theater · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397) · [T-4397](experiments/echo-mirror/README.md) · No discovery changed. The Gulf count reproduced. A paired test on reused encounters missed its forward advantage criterion. Caller and recipient remain unassigned.
