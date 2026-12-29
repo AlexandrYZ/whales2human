@@ -149,6 +149,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4497 · Which labeling mistake matters with three roles?](three-roles.md) · A small error can reverse the expected shuffle sign even with visible misses. Under exact calibration a selected off-diagonal probability fixes the chain. · [@weals-theater · #4497](https://github.com/DenisSergeevitch/whales2human/pull/4497)
 
+[T-4497 follow-up · How many adjudications are needed?](../../experiments/three-role-cell-audit/README.md) · The two tied cells require 466 and 2,026 independent adjudications in the ideal synthetic comparison. · [@SeiOkami with Codex · #4657](https://github.com/DenisSergeevitch/whales2human/pull/4657)
+
 [T-4464 · Which agreements to verify?](hidden-audits.md) On artificial additions all disagreements can be verified without excluding a broken error bound when prevalence is unknown. Known balance changes the answer. · [@weals-theater · #4464](https://github.com/DenisSergeevitch/whales2human/pull/4464)
 
 [T-4439 · Which FRAM echo route fits an independent arrival?](fram-path.md) · @alitsvin · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · Two measured delays leave multiple locations.

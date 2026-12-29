@@ -143,6 +143,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-4497 · Three distinct labels and a hidden sign](three-roles/README.md) · [Plan](three-roles/plan.md) · [Proof](three-roles/proof.md) · [One-cell check](three-roles/cell.md). Reversible alternatives and a uniform sufficient margin.
 
+[T-4497 · Audit size for tied calibration cells](three-role-cell-audit/README.md) · [Plan](three-role-cell-audit/plan.md) · [Exact checker](three-role-cell-audit/check.py). Compare six fixed-budget decisions for two cells in one reported class.
+
 [T-4494 · Whole-second schedules](stamp-runs/README.md) · [Plan](stamp-runs/plan.md) · [Proof](stamp-runs/method.md). Exact changes and deletion costs when each coda has an uncertain start and a fixed span.
 
 [T-3891 · Which voice stays fixed?](../theories/current/switch-cuts.md) · [Plan](switch-cuts/plan.md) · [Replay](switch-cuts/README.md). Includes an exact four-ring example, uniform cuts conditional on change counts and an independent reconstruction.
