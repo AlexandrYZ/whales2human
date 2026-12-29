@@ -16,7 +16,7 @@ The plan asked for both differences above zero. Neither is ([output](../../exper
 
 ## Tried to change the answer, after the score
 
-[Output](../../experiments/depth-companion-hour/after.txt). The difference is positive everywhere, and how sure it is hangs on the weights.
+[Output](../../experiments/depth-companion-hour/after.txt). With the planned coefficients the difference is positive in every row. How sure it is hangs on the weights, and so can its direction: fitted the same way with every day alike, B turns round (-11.7).
 
 | Companion more than earlier | A | B |
 | --- | ---: | ---: |
