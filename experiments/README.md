@@ -40754,6 +40754,8 @@ rescorings 5/8 and 0/8). Its output is recorded in
 
 ## Slow clicks and their audience
 
+[T-2122 · Could the skipped hours change the answer?](slow-audience/hour-coverage/sensitivity.md) From the root with Python 3.9+ standard library, run `python3 -I experiments/slow-audience/hour-coverage/sensitivity.py` and `python3 -I experiments/slow-audience/hour-coverage/test_sensitivity.py`. Expect 169 hours used both ways, one-sided interval thresholds 0.25215 after and 0.17886 before, and six passing tests.
+
 [What changes if we leave out the missing hours?](slow-audience/hour-coverage/README.md) · [Plan](slow-audience/hour-coverage/plan.md) · [Output](slow-audience/hour-coverage/results.txt) · [#3609](https://github.com/DenisSergeevitch/whales2human/pull/3609), a check of [#2122](https://github.com/DenisSergeevitch/whales2human/pull/2122). From the repository root with Python 3.9 or later and the standard library, run `python3 -I experiments/slow-audience/hour-coverage/audit_hours.py` and `python3 -I experiments/slow-audience/hour-coverage/test_hours.py`. Expect −2.79% for 428 call hours, +4.21% for 26 with all six neighbors, −2.51% for 216 with matching lags and four passing tests.
 
 [Page](../discoveries/slow-click-audience.md), plans on the [audience](slow-audience/audience-plan.md) and on the [hours around](slow-audience/hours-plan.md). **Without the audio**, about five minutes with Python 3.11, numpy, scipy, numba and matplotlib:
