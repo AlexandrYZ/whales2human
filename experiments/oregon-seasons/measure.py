@@ -11,8 +11,9 @@ import sys
 
 import numpy as np
 import pandas as pd
+
 import pilot
-from fetch import pinned, same
+from fetch import pinned, same, save
 
 HERE = pathlib.Path(__file__).resolve().parent
 FS = pilot.FS
@@ -51,7 +52,7 @@ def table(name, out):
     q = pd.read_csv(name)
     rows = [pd.read_csv(out / f"{r.date}T{r.time[:5].replace(':', '')}.csv") for r in q.itertuples()]  # stops if one is missing
     assert all(len(x) == 1 for x in rows)
-    pd.concat([q[["season", "date", "time"]], pd.concat(rows, ignore_index=True)], axis=1).to_csv(HERE / f"{pathlib.Path(name).stem}-files.csv", index=False)
+    save(pd.concat([q[["season", "date", "time"]], pd.concat(rows, ignore_index=True)], axis=1), f"{pathlib.Path(name).stem}-files.csv")
     print(len(q), "files")
 
 

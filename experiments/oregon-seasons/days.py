@@ -19,6 +19,8 @@ import numpy as np
 import pandas as pd
 import scipy.io
 
+from fetch import save
+
 HERE = pathlib.Path(__file__).resolve().parent
 STEP, FULL, SHARED = 520, 30, 23  # minutes, MB, hours
 SEASONS = {
@@ -54,7 +56,7 @@ def hours(folder, scan):
     if len(both):
         print(f"{len(both)} days with both: largest difference {both.abs().max():.2f} hours, mean {both.mean():+.4f}")
     if set(days) <= set(old.index) | set(noise):
-        pd.DataFrame({"date": days, "hours": [round(old.get(d, noise.get(d)), 2) for d in days]}).to_csv(HERE / "hours.csv", index=False)
+        save(pd.DataFrame({"date": days, "hours": [round(old.get(d, noise.get(d)), 2) for d in days]}), "hours.csv")
         print("hours.csv is written")
 
 
@@ -86,7 +88,7 @@ def second(archive):
     f = f[f.date.isin(pd.read_csv(HERE / "slots.csv").date)]
     for t in pd.to_datetime(old.date + " " + old.time):
         f = f[np.abs((f.index - t).total_seconds()) >= 3600]
-    order(f, [(k, *v) for k, v in SEASONS.items()], 522).to_csv(HERE / "pilot2.csv", index=False)
+    save(order(f, [(k, *v) for k, v in SEASONS.items()], 522), "pilot2.csv")
 
 
 def main(archive, folder):
@@ -109,8 +111,8 @@ def main(archive, folder):
                 pilot.append(some[some.date == d].sample(1, random_state=int(r.integers(1 << 30))).assign(season=name, hours=band).iloc[0])
         full = pd.Series(good).str[:7].value_counts().sort_index().to_dict()
         print(f"{name}: OOI has 100 good files on {(n >= 100).sum()} of {len(days)} days, MBARI {SHARED} hours on {(sea >= SHARED).sum()}, both and the grid on {len(good)} {full}, {len(slots[-1])} files, {slots[-1].mb.sum() / 1000:.0f} GB")
-    pd.concat(slots)[["season", "date", "time", "file"]].to_csv(HERE / "slots.csv", index=False)
-    pd.DataFrame(pilot).sort_index()[["season", "hours", "date", "time", "file"]].to_csv(HERE / "pilot.csv", index=False)
+    save(pd.concat(slots)[["season", "date", "time", "file"]], "slots.csv")
+    save(pd.DataFrame(pilot).sort_index()[["season", "hours", "date", "time", "file"]], "pilot.csv")
 
 
 if __name__ == "__main__":

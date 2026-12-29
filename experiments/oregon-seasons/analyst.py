@@ -15,6 +15,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import hypergeom
 
+from fetch import save
+
 HERE = pathlib.Path(__file__).resolve().parent
 SHA256 = "b606276be5a0213b1a32fe4b35067ba0d98a836ee9e542156f700c549cd247d5"  # https://ndownloader.figshare.com/files/39253103, supplement 1 of doi 10.3389/fmars.2023.1025464, CC BY 4.0
 NOTHING, WHOLE = 900, 290  # files marked "Vocalizations Absent" that are drawn, seconds
@@ -41,7 +43,7 @@ def files(supplement, archive):
     print(f"{len(a)} files of the supplement, {len(q)} of them listed with 30 MB or more on a five-minute mark:", q.label.value_counts().to_dict())
     some = pd.concat([q[q.label != "nothing"], q[q.label == "nothing"].sample(NOTHING, random_state=2018)]).sort_values("at")
     some = some.assign(season="April 2018", stands_for=np.where(some.label == "nothing", (q.label == "nothing").sum() / NOTHING, 1))
-    some[["season", "date", "time", "file", "label", "calls", "alone", "stands_for"]].to_csv(HERE / "analyst.csv", index=False)
+    save(some[["season", "date", "time", "file", "label", "calls", "alone", "stands_for"]], "analyst.csv")
     print(len(some), "files,", round(some.mb.sum() / 1000), "GB")
 
 
@@ -115,7 +117,7 @@ def judged(out, a, b):
     A, B = (pd.read_csv(f).set_index("number").answer.str.strip() for f in (a, b))
     assert all(set(v.index) == set(key.number) and v.index.is_unique and v.isin(judges.ANSWERS).all() for v in (A, B)), "an answer is missing"
     key = key.assign(a=key.number.map(A), b=key.number.map(B))
-    key.to_csv(HERE / "analyst-judged.csv", index=False)
+    save(key, "analyst-judged.csv")
     kind = np.where(key.yes == 0, "neither", np.where(key.label == "sperm whale", "rule and person", "only the rule"))
     print("called sperm whale by both judges\n" + ((key.a == judges.ANSWERS[0]) & (key.b == judges.ANSWERS[0])).groupby(kind).agg(["sum", "size"]).to_string())
 

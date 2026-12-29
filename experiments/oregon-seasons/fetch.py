@@ -1,11 +1,14 @@
-"""Fetches the files of slots.csv, pilot.csv or another list from OOI and writes their size and SHA-256
+"""Fetches the files of slots.csv, pilot.csv or another list from OOI and compares them with LIST-inputs.csv, their SHA-256 as they were fetched first
 
-python3 fetch.py LIST.csv RAW [CONNECTIONS]     LIST-inputs.csv. Run it again after a break, files that are there stay
+python3 fetch.py LIST.csv RAW [CONNECTIONS]     Run it again after a break, files that are there stay
+
+No program here writes into this folder. New tables go into the folder oregon-seasons of the system's place for temporary files (save), to be compared with those that are here
 """
 
 import hashlib
 import pathlib
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -40,6 +43,13 @@ def fetch(raw, date, file):
     raise SystemExit(f"{file} does not come")
 
 
+def save(table, name):
+    folder = pathlib.Path(tempfile.gettempdir()) / "oregon-seasons"
+    folder.mkdir(exist_ok=True)
+    table.to_csv(folder / name, index=False)
+    print("written:", folder / name)
+
+
 def pinned(name):
     """{file: SHA-256} as they were fetched"""
     return pd.read_csv(name.with_name(name.stem + "-inputs.csv")).set_index("file").sha256.to_dict()
@@ -65,8 +75,12 @@ def main(name, raw, connections=5):
             got.append(x)
             if len(got) % 20 == 0:
                 print(time.strftime("%H:%M:%S", time.gmtime()), len(got), "of", len(q), flush=True)
-    pd.DataFrame(got, columns=["file", "bytes", "sha256"]).to_csv(name.with_name(name.stem + "-inputs.csv"), index=False)
     print(len(got), "files", sum(x[1] for x in got) / 1e9, "GB")
+    if name.with_name(name.stem + "-inputs.csv").exists():
+        pins = pinned(name)
+        other = [f for f, _, sha in got if pins[f] != sha]
+        raise SystemExit(f"not the files that were fetched first: {other}" if other else 0)
+    save(pd.DataFrame(got, columns=["file", "bytes", "sha256"]), name.stem + "-inputs.csv")
 
 
 if __name__ == "__main__":

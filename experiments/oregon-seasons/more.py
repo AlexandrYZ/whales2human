@@ -7,7 +7,9 @@ import pathlib
 import sys
 
 import pandas as pd
-from days import FULL, HERE, STEP
+
+from days import FULL, STEP
+from fetch import save
 
 # whole days between two replacements of the hydrophone, without the seasons of slots.csv
 STRETCHES = {
@@ -34,4 +36,4 @@ if __name__ == "__main__":
         good = sorted(set(n.index[n >= 100]) & set(g.index[g >= 2]))
         out.append(grid[grid.date.isin(good)].assign(season=name))
         print(f"{name}: {len(good)} days, {len(out[-1])} files, {out[-1].mb.sum() / 1000:.0f} GB")
-    pd.concat(out)[["season", "date", "time", "file"]].to_csv(HERE / "more.csv", index=False)
+    save(pd.concat(out)[["season", "date", "time", "file"]], "more.csv")

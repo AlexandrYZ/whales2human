@@ -12,11 +12,13 @@ python3 winter.py monterey PRESENCE.csv         both places on the days for whic
 import pathlib
 import sys
 
-import days
 import numpy as np
 import pandas as pd
+
+import days
 import pilot
 import tell
+from fetch import save
 from more import STRETCHES
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -39,9 +41,9 @@ tell.SLOTS, tell.HOURS, tell.JUDGED = "winter", None, "winter-judged.csv"
 def files(archive):
     q = pd.read_csv(HERE / "more.csv")
     q = q.assign(season=q.season.map(SEASONS))
-    q.to_csv(HERE / "winter.csv", index=False)
+    save(q, "winter.csv")
     f = days.whole(archive)
-    days.order(f[f.date.isin(q.date)], [(SEASONS[k], *v) for k, v in STRETCHES.items()], 521).to_csv(HERE / "winter-pilot.csv", index=False)
+    save(days.order(f[f.date.isin(q.date)], [(SEASONS[k], *v) for k, v in STRETCHES.items()], 521), "winter-pilot.csv")
     print(q.groupby("season").agg(days=("date", "nunique"), files=("file", "size")).to_string())
 
 

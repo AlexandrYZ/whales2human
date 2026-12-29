@@ -12,11 +12,14 @@ import sys
 import matplotlib
 import numpy as np
 import pandas as pd
+
 import pilot
 import tell
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+
+from fetch import save
 
 HERE = pathlib.Path(__file__).resolve().parent
 FS, PIECE, EACH, NONE, ODD = pilot.FS, 20, 10, 20, 20  # samples a second, seconds shown, files of a season, files without a train, files that the rule rejects although they knock or have many clicks
@@ -80,7 +83,7 @@ def answers(out, a, b):
     A, B = (pd.read_csv(f).set_index("number").answer.str.strip() for f in (a, b))
     assert all(set(v.index) == set(key.number) and v.index.is_unique and v.isin(ANSWERS).all() for v in (A, B)), "an answer is missing"
     key["a"], key["b"] = key.number.map(A), key.number.map(B)
-    key.to_csv(HERE / tell.JUDGED, index=False)
+    save(key, tell.JUDGED)
     for name, k in (("files without a train", (key.yes == 0) & (key.odd == 0)), ("files that the rule rejects although they knock or have many clicks", key.odd == 1)):
         print(
             f"{name}: called sperm whale by the first {(key.a[k] == ANSWERS[0]).sum()}, the second {(key.b[k] == ANSWERS[0]).sum()} and both {((key.a == ANSWERS[0]) & (key.b == ANSWERS[0]))[k].sum()} of {k.sum()}, by season",

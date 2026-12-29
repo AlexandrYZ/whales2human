@@ -20,7 +20,8 @@ from scipy import ndimage, signal
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "oregon-pair"))
 import pair as p  # noqa: E402
-from fetch import fetch  # noqa: E402
+
+from fetch import fetch, save  # noqa: E402
 
 FS = p.FS
 BEFORE, AFTER, EDGE = int(0.002 * FS), int(0.020 * FS), int(0.001 * FS)  # samples kept around a click
@@ -164,7 +165,7 @@ def plants(raw):
             rows.append((path.name[:10], path.name[11:13] + ":" + path.name[13:15], len(k), round(k[-1] / FS - k[0] / FS, 1), round(np.median(loud(w)) - floor(x), 1), " ".join(str(v) for v in k)))
         print(path.name, len(rows), flush=True)
     q = pd.DataFrame(rows, columns=["date", "time", "clicks", "seconds", "over_noise_db", "samples"]).sort_values("over_noise_db", ascending=False).drop_duplicates("date")
-    q.head(8).to_csv(HERE / "plants.csv", index=False)
+    save(q.head(8), "plants.csv")
     print(q.drop(columns="samples").head(20).to_string())
 
 
@@ -288,7 +289,7 @@ def tell(out):
             raise SystemExit(f"{k}: the list ran out before twelve files without a whale. The rule stays open")
     tried.drop(columns=["i", "plant", "level", "found", "turned"]).to_csv(out / "tried.txt", index=False)
     q = q[q.passed == "no"].astype({"i": int, "plant": int, "level": int, "found": int, "turned": int}).sort_values(["season", "i", "plant", "level"])
-    q.drop(columns=["passed", "rank", "bytes", "sha256"]).to_csv(HERE / f"{LIST}-plants.csv", index=False)
+    save(q.drop(columns=["passed", "rank", "bytes", "sha256"]), f"{LIST}-plants.csv")
     q = laid_in()
     f = q.drop_duplicates(["season", "i"])
     print(
