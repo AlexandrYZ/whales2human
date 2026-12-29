@@ -58531,6 +58531,8 @@ Expect the original 1.131285 gain per 1,000 forecasts, then a slope of −.06946
 
 ## Same depth again
 
+[T-1566 and T-2003 · Can a common change lasting hours favour the same dive?](shared-drift/README.md) · [Plan](shared-drift/plan.md) · [Depth comparisons](shared-drift/observed.txt) · [Challenges](shared-drift/challenge.txt).
+
 [Result](../theories/current/same-depth-again.md) · [Plan](same-depth-again/plan.md) · [Expected output](same-depth-again/output.txt).
 Needs `accessory.csv.zip` (46 MB, the file "Sperm whales Gulf of California 2007-2008-accessory.csv.zip") from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D`. Python 3.12.16, numpy 2.2.6, pandas. The first run checks the hash and writes a cache `depth.npz` in `$D`.
 
