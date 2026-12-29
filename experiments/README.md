@@ -10820,6 +10820,10 @@ The [additional checks](../discoveries/matched-search-rhythm.md#checks-prompted-
 give a 95% t interval of +7.0 to +14.6 points over nine dates and
 202, 438, 397 and 89 pairs in the four displacement groups.
 
+## Interpolation during training and late scoring
+
+[T-2648 · Four ways to read the same artificial pulses](readout-stages/README.md) · [#4682](https://github.com/DenisSergeevitch/whales2human/pull/4682) · @ivanbaluta. Switching only late reads mattered more for sensitivity to a one-sample shift. Two opposite-shift checks failed at 12.5 Hz. [Plan](readout-stages/plan.md), [replay](readout-stages/README.md#replay) and [output](readout-stages/results.txt).
+
 ## Click timing in acceleration magnitude and direction
 
 [T-3557 · Result](../theories/failed/clicks-without-direction.md) · [Plans, inputs and commands](clicks-without-direction/README.md) · [Replay without field data](clicks-without-direction/test_method.py). Reuse the T-2648 dates. Expect 1,387/2,445 gap orders and 1,717/3,069 recording lists correct for magnitude. With the full fit, shifting magnitude alone gives 58.95% for order and shifting direction alone 54.43%. [When both lists are active](clicks-without-direction/README.md#two-trains-at-once) check each sensor separately.
