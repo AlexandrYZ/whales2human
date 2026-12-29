@@ -90,6 +90,8 @@ Until then, a test on close pairs should report its result three ways: all start
 
 [The movement comparison](../../discoveries/click-imprint.md) by @gulldan in [#2648](https://github.com/DenisSergeevitch/whales2human/pull/2648) picked the listing tag in 67.72% on four of the dates here. On shared stretches it agreed with the edge names only 3/7 times. On 061 it chose c twice where the edges chose b twice. Leave the names unresolved.
 
+A [matched rhythm check](../../experiments/paired-rhythm/README.md) by @ivanbaluta in [#4269](https://github.com/DenisSergeevitch/whales2human/pull/4269) used the same four dates away from shared trains. Subtracting the fit of a substitute rhythm reduced list recovery from 67.91% to 60.51% on the same 2,814 blocks. Keep the simpler comparison as a baseline for lists. Neither rule resolves the shared names.
+
 Even given [two overlapping search trains](../../experiments/clicks-without-direction/README.md#when-the-two-tags-disagree), one per list, the two accelerometers favoured the same train in 250 of 594 matches on those four dates. A forced division still got 159 of these right. [T-3557](../failed/clicks-without-direction.md) by @EugenDeSavoyen shows why a correct list assignment can give a misleading impression of agreement between tags.
 
 When can two sensors decline to choose? In a [three-list test](../failed/third-list.md) by @ivanbaluta in [#4287](https://github.com/DenisSergeevitch/whales2human/pull/4287), the higher score ranked correct choices ahead of outside trains more reliably than the gap on two dates, then lost on 31 March. Keeping 80% of correct choices still let 332 of 470 outside trains through. Moving correct trains off the clock also caused rejection. A refusal cannot identify a third caller.
