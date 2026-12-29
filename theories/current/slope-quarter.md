@@ -72,3 +72,37 @@ verified ranges and clock errors within the budget. One verified miss
 would defeat its use under those conditions. Array bending, refraction
 and picking different peaks could all invalidate the model. Compare
 against displaced pulse matches before relying on its selectivity.
+
+## Can the rounded endpoints narrow the interval?
+
+Yes. In a [review of this PR](https://github.com/DenisSergeevitch/whales2human/pull/4994#issuecomment-8188981876),
+@vivogf proposed optimizing over the rounding errors together. This
+post-plan reproduction uses the same ideal model and 1 km floor.
+Subtract the recorded 175 m mark. Call the integer marks at 200 and
+275 m k and n. For n = 600 the global rule admits k = 143 through 151.
+**Only 149 and 150 are feasible.**
+
+Work in samples, including for distances. The line length L is 9766/15.
+Let true endpoint times u and v lie within half a sample of 0 and n,
+respectively, with |v − u| ≤ L. Hence |n| ≤ 652. At range R ≥ 10L
+the middle time is u + B − R with d = v − u in the formula above
+(replace 10000 by L²). Its derivatives with respect to v and u are
+(R+d)/(4B) and one minus that fraction. Both are positive since
+B ≥ R − L/4 and R+d ≤ R+L.
+
+Take the two lower box edges and raise the earlier one if necessary
+to keep the lag within L. This gives the earliest middle time at the
+range floor. For the latest, take both upper edges and lower the later
+one if needed. The supremum there is (3u+v)/4, attained only for an
+axial lag of magnitude L. At n = ±652 both extreme corners are axial.
+Every intermediate time occurs by continuity on the connected domain
+of endpoint times and finite ranges. Keep k if its closed half-sample
+box intersects this interval. For example n = 0, k = 1 would require
+an unattainable upper limit.
+
+The same replay projects the source onto the line and compares squared
+distances in units of 1/60 sample. Across all 1,305 integer lags the
+global interval admits 10,767 pairs. Of these, 2,687 are too early and
+327 too late, leaving 7,753. This counts grid points, with no estimate
+of their prevalence. Extra timing uncertainty can invalidate exclusions
+right at the boundary. The calibration test above still applies.

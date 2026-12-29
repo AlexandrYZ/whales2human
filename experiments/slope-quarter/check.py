@@ -20,3 +20,38 @@ for r in (1000, 5000, 10000, threshold):
     if r == threshold:
         assert abs(residual - 1) < 1e-8
     print(f"{r:.6f} m: depth {source[1]:.6f}, max {bound:.6f}, replay {residual:.6f}")
+
+# Post-plan review check. Units of 1/60 sample make the aperture,
+# half-sample boxes and quarter of an axial lag exact integers.
+length = 4 * 9766
+floor = 10 * length
+early = late = kept = 0
+for n in range(-652, 653):
+    # Smallest jointly feasible endpoint times (u,v) in the two boxes.
+    u = max(-30, 60*n - 30 - length)
+    v = max(60*n - 30, -30 - length)
+    # And the largest. At a nonaxial upper corner the limit is open.
+    U = min(30, 60*n + 30 + length)
+    V = min(60*n + 30, 30 + length)
+    # Project the source onto the receiver axis at the range floor.
+    # 2*length*z = floor^2 + length^2 - (floor + v - u)^2.
+    twice_l_z = floor**2 + length**2 - (floor + v - u)**2
+    middle_squared = floor**2 + (length//4)**2 - twice_l_z//4
+    assert twice_l_z % 4 == 0
+    feasible = []
+    for k in range(n//4 - 8, n//4 + 2):
+        if not -1000 <= 250*n - 1000*k <= 7108:
+            continue
+        latest = 60*k + 30
+        earliest = 60*k - 30
+        upper = (3*U + V)//4
+        if (floor + latest - u)**2 < middle_squared:
+            early += 1
+        elif earliest > upper or (earliest == upper and abs(V-U) < length):
+            late += 1
+        else:
+            kept += 1
+            feasible.append(k)
+    if n in (-652, 0, 600, 652):
+        print(f"lag {n}: {feasible}")
+print(f"global {early + late + kept}, early {early}, late {late}, retained {kept}")
