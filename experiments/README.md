@@ -3820,6 +3820,8 @@ histories, outcome and errors in the printed header order.
 
 ## Paired posture
 
+[T-1613 · Compass and posture audit](compass-stay-turns/README.md). Compare four heading variants on the same deep, within-stay windows. A fixed frame changed 388 of 1,307 and 262 of 1,540 threshold classifications after compass repair.
+
 [T-2027 result](../theories/failed/paired-posture.md) · [Plan](paired-posture-plan.md) · [Independent recording search](paired-posture-archive.md)
 
 Follow the [paired swing download](#paired-swing) into external D.
