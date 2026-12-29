@@ -2574,6 +2574,10 @@ T-2847 · [#2847](https://github.com/DenisSergeevitch/whales2human/pull/2847) ·
 
 [Plan](pace-gate/plan.md) · [Synthetic examples](../theories/current/pace-gate.md) · [Pinned replay](pace-gate/README.md). Run `python3 -I experiments/pace-gate/check.py` with Python 3.11+ and the standard library. Expect changes to the post sum (−0.182322), earlier sum (+0.182322) and post count (−1) where the shortcut gives zero. No recordings required.
 
+## T-4666 · Three windows of hunting pace
+
+[Result](../theories/current/pace-flanks.md) · [Plan](pace-flanks/plan.md) · [Replay](pace-flanks/README.md). Run `python3 -I experiments/pace-flanks/recount.py` with the Python 3.11+ standard library. Expect the [same-direction counts and paired estimates](pace-flanks/recount.txt). The full reconstruction uses the four external tables of T-3198.
+
 ## T-3826 · Turning up the sound or the list
 
 [Plan](reheard-level/plan.md) · [Replay](reheard-level/README.md) · [Result](../theories/failed/reheard-level.md). Run `python3 -I experiments/reheard-level/report.py` with NumPy for the saved results. Expect +0.443942 dB over 24 pairs. No audio needed for this step.
