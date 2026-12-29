@@ -3,9 +3,9 @@
 29 December 2026 · @eugeneasib with OpenAI Codex · [#4955](https://github.com/DenisSergeevitch/whales2human/pull/4955)
 · [S4955M](../../SOURCES.md#s4955m) · [Methods and replays](../../experiments/rhythm-read/README.md)
 
-**A screen made identical decisions on two versions of every artificial
-train. The reader that followed it reported only one version on 148 of
-4,000 backgrounds for one rhythm family and 131 for the other.** Dropping
+**On the exact schedules the screen made identical decisions for both
+orders in all 4,000 pairs per family. The reader reported only one order
+on 148 backgrounds for one family and 131 for the other.** Dropping
 these unmatched backgrounds would change which scenes enter a later
 comparison. This is a measurement problem. We did not test animal behavior.
 
@@ -55,7 +55,7 @@ label. These are six versions per background.
 A small departure from the template was enough to undo much of this.
 Moving the first and third interior pulses later by 0.25 ms and the
 second earlier by the same amount left 730 and 774 correct pairs.
-At 1 ms it left **zero in both families**.
+At 1 ms it left **zero in both families**. The screen also switched once for W2 at 1 ms.
 
 ## Searching near each slot helps but can fill in a missing pulse
 

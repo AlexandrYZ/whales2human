@@ -1,4 +1,4 @@
-"""Post hoc structural check. No signals, scores or fitted thresholds."""
+"""Post hoc structural check and deterministic waveform example. No fitting."""
 from pathlib import Path
 import sys
 import numpy as np
