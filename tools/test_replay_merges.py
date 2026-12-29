@@ -8,6 +8,7 @@ Usage:
 """
 from __future__ import annotations
 
+import atexit
 import csv
 import os
 import shutil
@@ -15,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 TOOLS_DIR = Path(__file__).resolve().parent
@@ -30,9 +32,67 @@ LOG_HEADER = (
 )
 LOG_BASE_ROW = "| 2026-12-26 | T-100 | @alice | #100 | Base? | Base. | Done. | None. |\n"
 
+_MODULE_HOOKS_DIR: tempfile.TemporaryDirectory[str] | None = None
+_MODULE_ENV_BACKUP: dict[str, str] | None = None
+
+
+def _cleanup_hooks_dir() -> None:
+    global _MODULE_HOOKS_DIR
+    if _MODULE_HOOKS_DIR is not None:
+        _MODULE_HOOKS_DIR.cleanup()
+        _MODULE_HOOKS_DIR = None
+
+
+atexit.register(_cleanup_hooks_dir)
+
+
+def _ensure_hooks_dir() -> str:
+    global _MODULE_HOOKS_DIR
+    if _MODULE_HOOKS_DIR is None:
+        _MODULE_HOOKS_DIR = tempfile.TemporaryDirectory(prefix="replay_merges_hooks_")
+    return _MODULE_HOOKS_DIR.name
+
+
+def _isolated_git_env(base_env: dict[str, str] | None = None) -> dict[str, str]:
+    """Return an environment stripped of inherited GIT_* overrides and isolated from global config/hooks."""
+    src = os.environ if base_env is None else base_env
+    env = {k: v for k, v in src.items() if not k.startswith("GIT_")}
+    env.update(
+        {
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": os.devnull,
+            "GIT_ATTR_NOSYSTEM": "1",
+            "GIT_TERMINAL_PROMPT": "0",
+            "GIT_CONFIG_COUNT": "2",
+            "GIT_CONFIG_KEY_0": "core.hooksPath",
+            "GIT_CONFIG_VALUE_0": _ensure_hooks_dir(),
+            "GIT_CONFIG_KEY_1": "init.templateDir",
+            "GIT_CONFIG_VALUE_1": "",
+        }
+    )
+    return env
+
+
+def setUpModule() -> None:
+    global _MODULE_ENV_BACKUP
+    if _MODULE_ENV_BACKUP is None:
+        _MODULE_ENV_BACKUP = os.environ.copy()
+    isolated = _isolated_git_env(_MODULE_ENV_BACKUP)
+    os.environ.clear()
+    os.environ.update(isolated)
+
+
+def tearDownModule() -> None:
+    global _MODULE_ENV_BACKUP
+    if _MODULE_ENV_BACKUP is not None:
+        os.environ.clear()
+        os.environ.update(_MODULE_ENV_BACKUP)
+        _MODULE_ENV_BACKUP = None
+    _cleanup_hooks_dir()
+
 
 def _git_env(date: str = "2026-12-27T12:00:00Z") -> dict[str, str]:
-    env = os.environ.copy()
+    env = _isolated_git_env()
     env.update(
         {
             "GIT_AUTHOR_NAME": "Test User",
@@ -213,6 +273,9 @@ class TestPureHelpers(unittest.TestCase):
 class TestReplayOnSyntheticRepo(unittest.TestCase):
     def setUp(self) -> None:
         self._orig_cwd = os.getcwd()
+        env_patch = unittest.mock.patch.dict(os.environ, _isolated_git_env(), clear=True)
+        env_patch.start()
+        self.addCleanup(env_patch.stop)
         tmp = tempfile.TemporaryDirectory(prefix="replay_merges_test_")
         self.addCleanup(tmp.cleanup)
         self.addCleanup(os.chdir, self._orig_cwd)
@@ -459,6 +522,7 @@ class TestReplayMergesCLI(unittest.TestCase):
         return subprocess.run(
             [sys.executable, "-I", str(script), *args],
             cwd=cwd,
+            env=_isolated_git_env(),
             capture_output=True,
             text=True,
             check=False,
@@ -664,6 +728,149 @@ class TestReplayMergesCLI(unittest.TestCase):
             self.assertIn("added_lines: 1 clean, 1 refused, 1 settled", res.stdout)
             self.assertIn("edits: 1 clean, 1 refused, 1 settled", res.stdout)
             self.assertIn("3 of these merges are recorded in replay-open-prs.csv, 0 of them with another outcome", res.stdout)
+
+
+class TestGitIsolation(unittest.TestCase):
+    @staticmethod
+    def _snapshot_repo(repo: Path) -> dict[str, object]:
+        index_bytes = (repo / ".git" / "index").read_bytes()
+        head_text = (repo / ".git" / "HEAD").read_text(encoding="utf-8")
+        config_local = _run_git(repo, "config", "--local", "--list").stdout
+        index_stage = _run_git(repo, "ls-files", "--stage").stdout
+        status = _run_git(repo, "--no-optional-locks", "status", "--porcelain=v1").stdout
+        refs = _run_git(repo, "show-ref").stdout
+        working_files = {
+            p.relative_to(repo).as_posix(): p.read_bytes()
+            for p in sorted(repo.rglob("*"))
+            if p.is_file() and ".git" not in p.parts
+        }
+        return {
+            "config_local": config_local,
+            "index_bytes": index_bytes,
+            "index_stage": index_stage,
+            "status": status,
+            "refs": refs,
+            "head": head_text,
+            "working_files": working_files,
+        }
+
+    def test_inherited_git_env_and_hooks_leave_second_repo_unchanged(self) -> None:
+        base_log = LOG_HEADER + LOG_BASE_ROW
+        row_main = "| 2026-12-27 | T-601 | @m | #601 | Main | R | S | N |\n"
+        row_branch = "| 2026-12-27 | T-602 | @b | #602 | Branch | R | S | N |\n"
+        orig_cwd = os.getcwd()
+        self.addCleanup(os.chdir, orig_cwd)
+
+        with tempfile.TemporaryDirectory(prefix="replay_iso_other_") as tmp_other, tempfile.TemporaryDirectory(
+            prefix="replay_iso_target_"
+        ) as tmp_target, tempfile.TemporaryDirectory(
+            prefix="replay_iso_tools_"
+        ) as tmp_tools, tempfile.TemporaryDirectory(
+            prefix="replay_iso_poison_"
+        ) as tmp_poison:
+            other_repo = Path(tmp_other).resolve()
+            target_repo = Path(tmp_target).resolve()
+            tools_dir = Path(tmp_tools).resolve()
+            poison_dir = Path(tmp_poison).resolve()
+
+            # Create a second disposable repository with distinctive config and files.
+            _init_repo(other_repo, {"sentinel.txt": "untouched\n", "LOG.md": "other repo log\n"})
+            _run_git(other_repo, "config", "user.name", "Sentinel Owner")
+            _run_git(other_repo, "config", "custom.sentinel", "keep-me")
+            before = self._snapshot_repo(other_repo)
+
+            # Create a poison global config and pre-commit hook that would fail and leave a marker if invoked.
+            poison_hooks = poison_dir / "hooks"
+            poison_hooks.mkdir()
+            hook_marker = poison_dir / "hook_ran"
+            pre_commit = poison_hooks / "pre-commit"
+            pre_commit.write_text(
+                f"#!/bin/sh\necho ran > '{hook_marker}'\nexit 1\n",
+                encoding="utf-8",
+            )
+            pre_commit.chmod(0o755)
+            poison_gitconfig = poison_dir / "gitconfig"
+            poison_gitconfig.write_text(
+                f"[user]\n\tname = Poison Global\n[core]\n\thooksPath = {poison_hooks}\n",
+                encoding="utf-8",
+            )
+
+            polluted_env = {
+                "GIT_DIR": str(other_repo / ".git"),
+                "GIT_WORK_TREE": str(other_repo),
+                "GIT_INDEX_FILE": str(other_repo / ".git" / "index"),
+                "GIT_COMMON_DIR": str(other_repo / ".git"),
+                "GIT_OBJECT_DIRECTORY": str(other_repo / ".git" / "objects"),
+                "GIT_CONFIG_GLOBAL": str(poison_gitconfig),
+                "GIT_CONFIG_COUNT": "1",
+                "GIT_CONFIG_KEY_0": "core.hooksPath",
+                "GIT_CONFIG_VALUE_0": str(poison_hooks),
+            }
+
+            with unittest.mock.patch.dict(os.environ, polluted_env):
+                # 1. Fixture helpers must target target_repo, not other_repo, and ignore poison hooks/config.
+                _init_repo(target_repo, {"LOG.md": base_log})
+                toplevel = _run_git(target_repo, "rev-parse", "--show-toplevel").stdout.strip()
+                self.assertEqual(toplevel, str(target_repo))
+                _run_git(target_repo, "checkout", "-b", "pr-iso")
+                branch_sha = _commit_files(target_repo, {"LOG.md": base_log + row_branch}, "Branch log")
+                _run_git(target_repo, "checkout", "main")
+                main_sha = _commit_files(target_repo, {"LOG.md": base_log + row_main}, "Main log")
+                merge_sha = _make_merge_commit(
+                    target_repo,
+                    "main",
+                    "pr-iso",
+                    resolved_files={"LOG.md": base_log + row_main + row_branch},
+                    message="Merge isolated",
+                )
+
+                # 2. CLI runner must isolate subprocesses even when caller os.environ is polluted.
+                cli_helper = TestReplayMergesCLI()
+                script = cli_helper._stage_tools(tools_dir)
+                (tools_dir / "replay-merges.csv").write_text(
+                    f"into,merge,tool_of_3499,added_lines,edits\nmain,{merge_sha},same,same,same\n",
+                    encoding="utf-8",
+                )
+                res_cli = cli_helper._run_cli(
+                    script,
+                    ["main", "--ref", "main", "--since", "2026-12-26", "--jobs", "1"],
+                    cwd=target_repo,
+                )
+                self.assertEqual(res_cli.returncode, 0, res_cli.stdout + res_cli.stderr)
+                self.assertIn("1 merges, git stops in 1", res_cli.stdout)
+
+                # 3. End-to-end test module startup (setUpModule) under polluted inherited env.
+                res_sub = subprocess.run(
+                    [
+                        sys.executable,
+                        "-I",
+                        str(Path(__file__).resolve()),
+                        "TestReplayOnSyntheticRepo.test_show_existing_and_missing_file",
+                    ],
+                    cwd=TOOLS_DIR.parent,
+                    env=os.environ.copy(),
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(res_sub.returncode, 0, res_sub.stdout + res_sub.stderr)
+
+                # 4. Whole-process isolation protects direct in-process replay_merges calls.
+                with unittest.mock.patch.dict(os.environ, _isolated_git_env(os.environ), clear=True):
+                    os.chdir(target_repo)
+                    self.assertEqual(rm.show("HEAD", "LOG.md"), base_log + row_main + row_branch)
+                    self.assertEqual(rm.show("HEAD", "sentinel.txt"), "")
+                    self.assertEqual(
+                        rm.past_merges("main", "2026-12-26", "main"),
+                        [("main", merge_sha, main_sha, branch_sha)],
+                    )
+                    _, found = rm.replay("main", merge_sha, main_sha, branch_sha)
+                    by_rule = {rule: outcome for rule, _, outcome, _ in found}
+                    self.assertEqual(by_rule, {"added_lines": "same", "edits": "same"})
+
+            after = self._snapshot_repo(other_repo)
+            self.assertEqual(after, before)
+            self.assertFalse(hook_marker.exists(), "Poison pre-commit hook should never run")
 
 
 if __name__ == "__main__":
