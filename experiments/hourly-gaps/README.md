@@ -95,8 +95,24 @@ neither the detector's error rate nor actual lost clicks.
   12, 19, 13, 18, **0**, 1, 18 and 18 marks strictly inside
   the respective 4.999 s half-widths. The 1 ms mark error allows
   the other boundary marks to escape. This example touches W.
-  Jointly satisfying all seven cycles is harder than satisfying
-  each separately.
+
+**Correction after review.** The guaranteed counts in the earlier
+table are lower bounds. Their largest value of 15 cannot establish
+an additional cost for fitting all cycles together.
+[@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/4954#issuecomment-6544584942)
+and [@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/4954#issuecomment-6550021508)
+found separate minima of **7, 19, 11, 16, 0, 16, 15** in the same
+order. Cycle −3 alone requires 19, exactly the joint threshold.
+
+[We reproduced each minimum](minima.txt) by [sweeping](minima.py)
+the entire allowed range of the displaced center for that cycle.
+A mark counts strictly inside 4.999 s. Test both endpoints and
+every mark time ±4.999 s in the range. The count is constant between
+contacts and at a contact cannot exceed either adjacent count.
+Exact band elimination gives the same answer for each cycle alone.
+Dropping −3, the largest remaining separate minimum is 16 and the
+joint minimum is 17. Dropping any other one leaves both at 19.
+These are checks of the same marks after seeing the review.
 
 | Period range, s | Clock offset | Nominal center span | Closed cells covered | After dropping any one repeat |
 | --- | ---: | ---: | ---: | --- |
@@ -217,6 +233,7 @@ python3 -IB predict.py "$CSV" "$CLICKS"
 python3 -IB sensitivity.py "$CSV" "$CLICKS"
 python3 -IB verify.py "$CSV" "$CLICKS"
 python3 -IB exact.py "$CSV" "$CLICKS"
+python3 -IB minima.py "$CSV" "$CLICKS"
 ```
 
 Compare the first four field outputs with [check.txt](check.txt),
