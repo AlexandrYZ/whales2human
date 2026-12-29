@@ -170,3 +170,40 @@ for training_label, training_mask in (("full-data", np.ones_like(clean)), ("clea
     assert clean_gallery_n == 101, clean_gallery_n
     assert clean_gallery_wrong == 2, clean_gallery_wrong
     print(f"Independent {training_label} Newton refit with clean-only galleries and clean queries: {clean_gallery_wrong}/{clean_gallery_n} wrong-only.")
+
+# Post-review sensitivity, limited to the pair with wrong-only decisions.
+# In each fold hold the refit and query set fixed. Enumerate all ways of
+# trimming the larger gallery, with equal weight for every subset.
+for panel, eligible in (("all", np.ones_like(clean)), ("clean", clean)):
+    a, b = "5560", "5561"
+    candidates = (label == a) | (label == b)
+    dates = sorted(set(day[eligible & (label == a)]) & set(day[eligible & (label == b)]))
+    expected, differences = [], []
+    for enroll, query in combinations(dates, 2):
+        train = eligible & ~candidates & (day < query) & (day != enroll)
+        model = fit_newton(train)
+        test = np.flatnonzero(eligible & candidates & (day == query))
+        ga, gb = [np.flatnonzero(eligible & (label == k) & (day == enroll)) for k in (a, b)]
+        keep = min(len(ga), len(gb))
+        if model is None or not keep:
+            continue
+        pa, pb = [predict(model, test, g) for g in (ga, gb)]
+        is_a = label[test] == a
+        errors, rates, into_b = [], [], []
+        for ca in combinations(range(len(ga)), keep):
+            yes_a = pa[:, ca].mean(axis=1) >= .80
+            for cb in combinations(range(len(gb)), keep):
+                yes_b = pb[:, cb].mean(axis=1) >= .80
+                incoming = int((is_a & yes_b & ~yes_a).sum())
+                outgoing = int((~is_a & yes_a & ~yes_b).sum())
+                into_b.append(incoming)
+                errors.append(incoming + outgoing)
+                rates.append(incoming / is_a.sum() - outgoing / (~is_a).sum())
+        expected.append(np.mean(errors))
+        differences.append(np.mean(rates))
+        print(panel, enroll, query, "subsets", len(errors),
+              "net toward 5561", sum(d > 0 for d in rates),
+              "three into 5561", into_b.count(3), "of", is_a.sum(), "queries",
+              "mean errors", round(expected[-1], 6))
+    print(panel, "5560/5561 mean errors summed over folds", round(sum(expected), 4),
+          "equal-fold net into 5561", round(float(np.mean(differences)), 6))
