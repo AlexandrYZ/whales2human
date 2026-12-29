@@ -80,7 +80,7 @@ By the plan we lowered the shares of spring by 3 to 8%, by how often these train
 | Without the days of the first test | +22.4 | +45.8 | +10.1 |
 | Days with a whale in any recording, autumn and spring | 17 to 52% | 15 to 78% | 35 to 53% |
 
-**So storms do not make the difference.** At 5 m/s of wind or less, by the buoy about 1 km away, whales are in 18% of the recordings of autumn and 40% of spring in the first pair, in 14 and 63% in the second, and in 25 and 37% in the third ([`weather.txt`](weather.txt)).
+**The differences stay when the winds are alike.** At 5 m/s of wind or less, by the buoy about 1 km away, whales are in 18% of the recordings of autumn and 40% of spring in the first pair, in 14 and 63% in the second, and in 25 and 37% in the third ([`weather.txt`](weather.txt)).
 
 The last pair is the weakest. In October 2022 whales are in 34% of the recordings, more than in June 2023 (21%). Without November and May hardly anything is left of this pair, at both places (+1.4 and −0.4).
 

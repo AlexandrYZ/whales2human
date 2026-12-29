@@ -28,7 +28,7 @@ def said(name, d):
 
 
 def redrawn(r, v, draws=20000, block=7):
-    """A season's share again and again, from its own days in blocks of seven that follow each other, the first after the last"""
+    """A season's share again and again, from its own days in blocks of seven that follow each other in the count (days without a recording are passed over), the first after the last"""
     n = len(v)
     return 100 * v[(r.integers(n, size=(draws, -(-n // block), 1)) + np.arange(block)).reshape(draws, -1)[:, :n] % n].mean(1)
 
@@ -61,6 +61,7 @@ def all_seen(q, w, k):
     print(f"\nall {len(full)} recordings with a whale looked at. Of {(rest.yes == 0).sum()} others mixed in both call {(rest.both & (rest.yes == 0)).sum()} sperm whale")
     g = full.groupby("season").both.agg(["sum", "size"])
     print("both call sperm whale:", ", ".join(f"{s} {n} of {m}" for s, n, m in g.itertuples()))
+    said("each season's share times this part of it, as in the plan, with the ears of autumn", points(q, w, g["sum"] / g["size"]))
     ok = set(zip(full.date[full.both], full.time[full.both]))
     seen = q.assign(yes=[int(x in ok) for x in zip(q.date, q.time)])
     a = tell.shares(seen)
