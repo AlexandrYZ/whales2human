@@ -1039,6 +1039,8 @@ Reviewed 2026-12-26 in [#3311](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @ormeilu · [#3695](https://github.com/DenisSergeevitch/whales2human/pull/3695) · No discovery changed. [T-3695 · Another receiver or a tighter clock?](theories/current/arrival-budget.md) compares measurement scenarios using spent listing margins and simulated dives. No independent listener outcomes or progress checks.
 
+2026-12-29 · @ivanbaluta · [#4678](https://github.com/DenisSergeevitch/whales2human/pull/4678) · No discovery changed. [Direct sample reads](experiments/sample-readout/README.md) preserved both patterns from #4665 even when reversal and background offsets used whole samples. Timing within a sample and the physical source of a field trace remain unresolved.
+
 2026-12-28 · @ormeilu · [#4297](https://github.com/DenisSergeevitch/whales2human/pull/4297) · No discovery changed. [T-3695 · Missing depth outcomes](experiments/depth-followup/README.md) bounds forecast gains under simulated losses. Four crossings on reused dates cannot establish a listener response. No progress check changed.
 
 2026-12-24 · @ormeilu · [#2402](https://github.com/DenisSergeevitch/whales2human/pull/2402) · No discovery changed. [Faster calling and the next 20 seconds](theories/failed/eight-onsets.md). Pace lost to prior vertical speed on reused dates. No level change.

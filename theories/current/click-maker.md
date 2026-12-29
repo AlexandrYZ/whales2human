@@ -75,6 +75,8 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 
 *Corrected 2026-12-22 after [review](https://github.com/DenisSergeevitch/whales2human/pull/1338): the first version gave the clock correction with the wrong sign, as below 4230 s. No count changed.*
 
+[Reading whole samples](../../experiments/sample-readout/README.md) on the same artificial pulses as [#4665](https://github.com/ivanbaluta/whales2human/blob/0914c63727980f2087833eb3d26377a53aa83ba6/experiments/nearest-pulse/README.md) raised the advantage of aligned reads over shifting training alone from 61.00 to 68.34 points at 10 Hz (@ivanbaluta, [#4678](https://github.com/DenisSergeevitch/whales2human/pull/4678)). Even reversing the rounded indices gave 68.08 points. The effect can arise without interpolation and cannot by itself show timing precision within a sample.
+
 ## Limits
 
 - A third whale's clicks are pinned on one of the two tags in about six of ten made-up cases. The order of arrival can expose this only when the timing disagrees.
