@@ -35,6 +35,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4201 · Fixed-type lag-1 duration persistence in Dominica 1+1+3 codas (S01)](s01-113-duration-lag1-perm.md) · @kviz781 · [#4201](https://github.com/DenisSergeevitch/whales2human/pull/4201). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.5406`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Decompose fixed-type `1+1+3` duration persistence into same-caller vs. cross-caller transitions on independent deployments.
+
 [T-4191 · Closing-to-middle interval ratio ln(ICI3 / ICI2) in Mediterranean 4-click codas (S782M)](s782m-4click-gap3-vs-gap2-ratio.md) · @kviz781 · [#4191](https://github.com/DenisSergeevitch/whales2human/pull/4191). Exploratory Mediterranean pattern across `year`, `BAL`, and `HEL` (`P1 = 0.9115`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Quantify `ln(ICI3 / ICI2)` stability across independent multi-year Mediterranean encounters.
 
 [T-4180 · Second vs. first opening gap ratio ln(ICI2 / ICI1) in Dominica 1+1+3 codas (S01)](s01-113-gap1-vs-gap2-symmetry.md) · @kviz781 · [#4180](https://github.com/DenisSergeevitch/whales2human/pull/4180). Exploratory fixed-type pattern on reused `S01` (`P1 = -0.0215`, `p = 0.0003`, `G1`–`G4` all `p < 0.01`). Next: Compare `ln(ICI2 / ICI1)` across independent eastern Caribbean deployments outside `S01`.
