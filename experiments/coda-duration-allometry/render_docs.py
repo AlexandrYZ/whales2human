@@ -246,9 +246,9 @@ def render_theory(d: dict[str, Any]) -> str:
     tot_eff = sum(prim[c]["n_eff_dates"] for c in PRIMARY_ORDER)
 
     lines: list[str] = [
-        "# T-NEW · Coda duration vs. click-count allometry across five multi-ocean catalogues",
+        "# T-5002 · Coda duration vs. click-count allometry across five multi-ocean catalogues",
         "",
-        f"@lebedevilya with Antigravity · [NEW] · 2026-12-29 · Verdict: **`{v['verdict']}`** · [Frozen plan](../../experiments/coda-duration-allometry/plan.md) (`{d['frozen_plan_commit'][:10]}`) · [Full report](../../experiments/coda-duration-allometry/report.md) · [Scorer](../../experiments/coda-duration-allometry/score.py) · [Independent verifier](../../experiments/coda-duration-allometry/check.py)",
+        f"@lebedevilya with Antigravity · [#5002](https://github.com/DenisSergeevitch/whales2human/pull/5002) · 2026-12-29 · Verdict: **`{v['verdict']}`** · [Frozen plan](../../experiments/coda-duration-allometry/plan.md) (`{d['frozen_plan_commit'][:10]}`) · [Full report](../../experiments/coda-duration-allometry/report.md) · [Scorer](../../experiments/coda-duration-allometry/score.py) · [Independent verifier](../../experiments/coda-duration-allometry/check.py)",
         "",
         "> **Scope & independence note:** Exploratory cross-catalogue reanalysis of five familiar public sperm-whale coda catalogues ([S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues), [S03](../../SOURCES.md#s03-galapagos-codas), and [S19A](../../SOURCES.md#s19a-retagged-deployment), crediting Assayag et al. 2026 / DSWP). No discovery row or progress bar is changed, and no caller-intent, listener-response, or linguistic claim is made.",
         "",
