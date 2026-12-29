@@ -844,6 +844,8 @@ Reviewed 2026-12-26 in [#3299](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @loglapa · [#2954](https://github.com/DenisSergeevitch/whales2human/pull/2954) · No discovery changed. T-2954 · [Previous ending and reversal](theories/current/paired-previous.md) improved on one date only. No progress check changed.
 
+2026-12-28 · @ormeilu · [#4376](https://github.com/DenisSergeevitch/whales2human/pull/4376) · No discovery changed. [Shared pressure samples](theories/current/shared-pressure.md) links all three helpful March 19 reversal forecasts to readings used for ascent. Recounting spent measurements leaves the listener check open.
+
 2026-12-24 · @loglapa · [#2650](https://github.com/DenisSergeevitch/whales2human/pull/2650) · No discovery changed. T-2650 · [Quicker finishes and vertical speed](theories/failed/paired-rise.md) increased error on all three reused dates. No progress check changed.
 
 2026-12-26 · @weals-theater · [#3466](https://github.com/DenisSergeevitch/whales2human/pull/3466) · No discovery changed. [How many disjoint timing comparisons can 551 codas support?](theories/current/end-capacity.md). These sharp bounds concern a measurement on reused calls. They give no new evidence of a response and pass no progress check.

@@ -2971,6 +2971,8 @@ the analysis. No manual annotation or external data service is required.
 
 [T-2954 result](../theories/current/paired-previous.md) · [Frozen plan](paired-previous-plan.md) · [Mascarene search](paired-previous-archive.md)
 
+[T-2954 · Shared pressure samples](../theories/current/shared-pressure.md) · [Plan](shared-pressure/plan.md) · [Counts](shared-pressure/result.txt). With the [S19A table](../SOURCES.md#s19a-retagged-deployment), run `python3 -I experiments/shared-pressure/audit.py RETAG_CSV` and `python3 -I experiments/shared-pressure/check.py RETAG_CSV`. Expect 102 of 123 future windows sharing readings with ascent, versus 68 identical decision ticks. Published pressure eligibility and Brier means, no MAT files.
+
 Use the [paired swing download](#paired-swing) with the S19A CSV and
 S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
 flat in external directory D. Hashes checked. Python 3.13.18, NumPy

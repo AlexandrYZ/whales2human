@@ -123,6 +123,12 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 Of 318 pages picked by topic and title and read in full, 303 ask the question at least in part: 131 after buzzes, 108 after codas. **275 of the 303 (91%) use, at least in part, the Dominica tags of 2014 to 2016 or the Norwegian tags.** 56 name one and the same table, of four pairs tagged in 2019.
 
+**Two different questions can use the same seconds of depth.** On three
+Dominica dates, [102 of 123 reversal forecasts](shared-pressure.md)
+used future readings also scored for ascent. Only 68 started at the
+same tick. On the one date when the preceding ending helped, all three
+calls behind the gain shared readings.
+
 **Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived. On the two 2017 pairs, [nine of 218 warnings](../../experiments/buzz-receipt/README.md) came too soon for both seconds of the buzz cue under a 1 km error allowance per position. None of the 18 delayed search endings was ruled out at its own deadline.
 
 **Which tag starts a feeding buzz?** With restored marks the update
