@@ -22,6 +22,7 @@
 
 [T-4383 · Two Cabrera releases](paired-release-check/README.md) · [Plan](paired-release-check/plan.md). Run `python3 -I experiments/paired-release-check/check.py` with network access. Expect 6,147 FLAC fingerprint matches, no shared basenames and five flagged endpoint discrepancies.
 
+[T-1469 · Exact four-buoy branches](s09-tdoa-branches/README.md) · [Plan](s09-tdoa-branches/plan.md) · [Output](s09-tdoa-branches/results.txt). Run `python -I experiments/s09-tdoa-branches/check.py` offline. Expect `CHECK PASS: 140 windows x 4 panels` and 3 nominal straddles.
 
 [T-4574 · Can a quiet control manufacture an apparent reply?](reply-background/README.md) · [Plan](reply-background/plan.md) · [Output](reply-background/result.txt) · [#4574](https://github.com/DenisSergeevitch/whales2human/pull/4574). From this directory run `python3 -I -B reply-background/check.py`. Standard library only. No recordings.
 
@@ -571,6 +572,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [Page](monterey-lengths/README.md), [plan](monterey-lengths/plan.md), [output](monterey-lengths/told.txt), [every measured whale](monterey-lengths/whales.csv), [every train](monterey-lengths/trains.csv). In `experiments/monterey-lengths`: `lengths.py` fetches the sound of the trains and counts, `original.py` compares with the sound at 256,000 samples a second, `blake.py` tries the program on small whales. Needs numpy, scipy, pandas, numba and matplotlib.
 
+## T-4927 Lengths of sperm whales off Oregon
+
+[Page](oregon-lengths/README.md), [plan](oregon-lengths/plan.md), [output](oregon-lengths/told.txt), every whale of [spring](oregon-lengths/spring.csv), [summer](oregon-lengths/third.csv) and [autumn](oregon-lengths/autumn.csv). In `experiments/oregon-lengths`: `python3 tell.py count` prints the count from the tables there, without a download. `whales.py` measures the whales in OOI's sound, 18 GB, with the trains of `oregon-pair/pair.py`. Needs numpy, scipy, pandas, numba and obspy, the control soundfile too.
+
 ## T-4915 The year 2016 off Monterey, counted like the others
 
 [Page](monterey-2016/README.md), [plan](monterey-2016/plan.md), [every day of 2016](monterey-2016/2016.csv). In `experiments/monterey-2016`: `python3 rows.py` works out the counts of days, all comparisons and the picture from the tables there, without a download. `scan.py`, `count.py`, `after.py` and `tables.py` do it from MBARI's sound, 4 GB for a day. Needs numpy, scipy, pandas and matplotlib.
@@ -769,6 +774,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 [T-3813 · Inspect events or complete gaps?](random-list/README.md) · [Plan](random-list/plan.md) · [Proof](random-list/proof.md) · [Finding](../theories/current/random-list.md). Exact variances for independent event, complete gap and two-stage inspection with artificial omissions on S19A.
 
 [T02 · Does a whale change a coda while making it?](../theories/current/coda-in-progress.md) · [Methods](coda-in-progress/README.md) · [First plan](coda-in-progress/plan.md) · [Screen future opportunities](coda-in-progress/opportunity-plan.md). The comparison of 102 pending gaps matched at the same age gives −0.52 ms. [What to keep before rematching](coda-in-progress/evidence.md#what-to-keep-before-rematching).
+
+[T02 · May click assignment bounds](may-pending-wait-source-allocation/README.md) · Same 12 matched sets, +11.55 to +24.83 ms under alternative pulse allocations.
 
 [T02 · The one possible stop](stop-witness/README.md) · Run `python3 -I experiments/stop-witness/audit.py` from the root. Expect 46.5383 ms maximum gap difference, 1 ending against 1 expected in 23 sets matched on history and no second-tag pair for any of the four cases behind the direct bound.
 ## Paired residual
@@ -1553,6 +1560,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3217 · Bracketed pulse spacing off Hawaii](recheck-hawaii-bracketed-cross-receiver-pulse-residual/README.md) · [Frozen plan](recheck-hawaii-bracketed-cross-receiver-pulse-residual/plan.md). Two matched comparisons on one of eight studied encounters. The independent replay recounts both pairs and all exclusions.
 
+[T-1090 · Front witness for Hawaiian pulse-spacing splits](hawaii-ipi-split-witness/README.md) · Two pinned derived tables from 19 July 2017. Replay 114/229 transfers against 34.99% shuffled, with an independent pair recount.
+
 
 [T-3220 · Which tag first records reduced stroking after a feeding buzz?](../theories/failed/paired-buzz-first-stroke-drop.md#replay-and-evidence-limits) · [Frozen plan](recheck-paired-buzz-first-stroke-drop/plan.md). Replay 184 forecasts on two spent Norway pairs and the four-pair false-zero sensitivities from three pinned inputs.
 
@@ -2324,6 +2333,8 @@ Expect 53 splash and 131 quiet-act bouts, then zero qualifying splash rosters an
 **T-4500 · Shared timing within encounters** · @eugeneasib with OpenAI Codex · [#4500](https://github.com/DenisSergeevitch/whales2human/pull/4500) · With ten independent synthetic encounters and four files apiece, one event passing both questions has probability 10.74% at fully shared phase, versus 0.0133% under independent files. This is a constructed lower bound for passing, with no field error rate implied. [Report and replay](shared-hunt-phase/README.md) · [Plan](shared-hunt-phase/plan.md).
 
 [T-4625 · Equal-encounter rates](../theories/current/pooled-group-rates.md) · [#4625](https://github.com/DenisSergeevitch/whales2human/pull/4625) · [Plan](pooled-group-rates/plan.md) · [Replay](pooled-group-rates/README.md) · Run `python3 -I -B experiments/pooled-group-rates/check.py` from the root. Six successes in groups of two and eight allow means from 37.5% to 75%. Under fair signs for 20 independent groups, counting four copies separately raised the two-sided false alarm rate from 4.14% to 26.32%.
+
+**T-4574 · Paired reply occupancy** · @SeiOkami with OpenAI Codex · [#4925](https://github.com/DenisSergeevitch/whales2human/pull/4925) · A synthetic spontaneous-only model reproduces the entire paired table for a 10% true response at a high-state rate of 53/80. [Report and replay](reply-background-joint/README.md) · [Plan](reply-background-joint/plan.md).
 
 ## T-2807 · Pacific continental-slope pre-sunrise silence test (`T-2802` replication)
 
