@@ -113,7 +113,7 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 | Found | Missed |
 | --- | --- |
-| Whales feed less during sonar and killer whale sounds, p = 0.0006, 13 of 31 exposures scored ([matched moments](../failed/partner-strokes.md)) | Known sonar effects in three sets of whales: 0.93 times the expected buzz minutes, a range up to 1.02, with all 97 observable starts scored ([rate over time](../failed/continuous-pos-control.md)) |
+| Whales make fewer feeding buzzes during sonar and killer whale sounds, p = 0.0006, 13 of 31 exposures scored ([matched moments](../failed/partner-strokes.md)) | Known sonar effects in three sets of whales: 0.93 times the expected buzz minutes, a range up to 1.02, with all 97 observable starts scored ([rate over time](../failed/continuous-pos-control.md)) |
 | A planted startle after 30 of 100 remarks of people, in 87% ([sudden move](nod-control.md)) | People who nod: found in only 1% of samples ([the same test](nod-control.md)) and in 6 of 100 ([alike moves](alike-control.md)) |
 | A planted 40° turn after codas with a slow opening ([turn](injected-response.md)) | A planted 20° turn after every such coda: found in 0 of 200 ([the same test](injected-response.md)) |
 | Pauses cut into hunting clicks off Hawaii at one pairing of coda and track in five, drawn afresh each time: found in at most 157 of 200 trials, or 95 to 116 without one of the three largest encounters ([paired trials](../../experiments/track-persistence/README.md)) | The same chance for each pairing, but drawn once per track, so that the same tracks pause every time: found in at most 92 of 200 ([the same trials](../../experiments/track-persistence/README.md)) |

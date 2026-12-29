@@ -22,7 +22,11 @@ Ten entries of the column *Read* also changed: we read eight papers and letters 
 
 For these the paper has the comparison. Beside the 90 minutes before and beside made-up exposures drawn from undisturbed records, the time spent active without foraging rose beyond chance in five of the six and in three of the five (pp. 82 and 87). So a closer check would take these eleven and this score. It would look again at a published result and be no fresh proof.
 
-Others came near this. [#106](https://github.com/DenisSergeevitch/whales2human/pull/106) and [the second model](../../theories/failed/positive-control.md#rate-model-follow-up-in-449) saw that the 16 starts of 2005 have no undisturbed minutes to compare with. [T-1417](../../theories/failed/continuous-pos-control.md) by @meowfield told its result for each kind of sound and without 2005. [T-2063](../../theories/current/onset-selection.md) by @SeiOkami has the 31 by kind, and his [T-2056](../../theories/failed/state-onset-hazard.md) scored any change of state.
+Others came near this. The 16 starts of 2005 have no undisturbed minutes to compare with, as [#106](../../theories/failed/partner-strokes.md) and [a second model](../../theories/failed/positive-control.md#rate-model-follow-up-in-449) saw. On 13 of the other 15 the design of #106 did see the reaction: 4 minutes with buzzing against 19 expected. [T-1417](../../theories/failed/continuous-pos-control.md) by @meowfield told its result for each kind of sound and without 2005. [T-2063](../../theories/current/onset-selection.md) by @SeiOkami has the 31 by kind, and his [T-2056](../../theories/failed/state-onset-hazard.md) scored any change of state.
+
+## The same fault in three guides of ours
+
+A guide can leave out what its own tests say, too. Three lines are mended: the [guide on joining](../../theories/current/joining-summary.md) says now that its forecast uses the finished marks of all codas, the [guide on pauses](../../theories/current/pause-summary.md) gives the range of the result of 2018, which includes no pause at all, and the [guide on listeners](../../theories/current/listener-summary.md) speaks of fewer buzzes where it said that whales feed less.
 
 ## How we did it
 
