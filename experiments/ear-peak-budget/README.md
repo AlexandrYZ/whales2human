@@ -1,8 +1,10 @@
-# Fourth-receiver audit stopped at the original fit check
+# Does the fourth-receiver advantage survive distinct peak matching?
 
 2026-12-29 · T-4230 · @SeiOkami with Codex · [#4663](https://github.com/DenisSergeevitch/whales2human/pull/4663) · [Original study](../ear-vote/README.md) · [Frozen plan](https://github.com/SeiOkami/whales2human/blob/1b669eac47142797dbee5f02623b70c0c3380308/experiments/ear-peak-budget/plan.md)
 
-**The replay gave 592 eligible assignments versus 594 published.** The ABE fit yielded 39 eligible track-minutes versus 40. Both rotations of that fit were affected (ABE/CF and ABE/FC). The other nine fits matched their published eligibility counts. The fit-window total also failed the check against the published 217,425. Per the frozen stop rule, no selection contrasts were evaluated. This leaves open whether one peak supporting multiple predictions explains the reported fourth-over-count gain.
+## Initial replay stop
+
+**The initial replay gave 592 eligible assignments versus 594 published.** The ABE fit yielded 39 eligible track-minutes versus 40. Both rotations of that fit were affected (ABE/CF and ABE/FC). The other nine fits matched their published eligibility counts. The fit-window total also failed the check against the published 217,425. Per the frozen stop rule, no selection contrasts were evaluated. The initial run supplied no result on peak reuse. A [separately planned supplemental replay](#supplemental-replay-with-the-published-dependency-set) later passed all baseline checks.
 
 | Fit | Published eligible track-minutes | Replay |
 | --- | ---: | ---: |
@@ -36,3 +38,21 @@ python -I experiments/ear-peak-budget/verify.py
 This standard-library verifier exits successfully after printing `Frozen stop confirmed: 592/594 eligible assignments; no selection contrast.` It reconstructs the twenty comparison rows and independently checks both differing rotations. No unique-peak effect or biological finding is claimed.
 
 [SMONACO](../../SOURCES.md#smonaco-bahamas-workshop-recordings), NAVSEA Newport and AUTEC, described by Adam et al. (2006), with Eva-Marie Nosal's clock correction and @Tenischev's derived arrivals and echo lines from #3786. The source license is unspecified. Only aggregate statistics are included.
+
+## Supplemental replay with the published dependency set
+
+**The fourth receiver kept its advantage over emission count, with a gain of 5.65 percentage points after limiting each peak to one prediction within a track-minute and shift.** It still trailed the fitted triple by 1.12 points. This is a post-stop exploratory supplement on the same recording.
+
+Before running again, the coordinator used the original upstream fitter for ABE alone. The initial library set gave 39 eligible track-minutes and the published set gave 40, both on Windows with Python 3.11.9. The two runs produced 1,727 and 1,761 emissions before screening. The [dated supplemental protocol](supplement.md) fixed the unchanged full replay on the published library versions before scoring. The original failed replay remains above. The supplemental run restored all 20 published rotation rows for both baselines, the 217,425 fitting windows and all 594 eligible assignments. Each rule retained 294 assignments and declined 300. Another 50 were sparse.
+
+| Peak accounting | Count | Fourth | Fitted triple | Fourth minus count | Fourth minus fitted triple |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 20.30548% | 25.90647% | 26.96693% | +5.60098 pp | −1.06047 pp |
+| Unique on the judge only | 20.23162% | 25.85991% | 26.91284% | +5.62829 pp | −1.05293 pp |
+| Unique on ranking and judge | 20.23162% | 25.87928% | 27.00224% | +5.64767 pp | −1.12295 pp |
+
+The distinct-peak criterion changed one of 294 fourth-channel selections and four of 294 fitted-triple selections. The fourth-over-count mean was positive for four of five judging receivers. B still lost by 0.49 points. The CEF/AB rotation lost 11.12 points. The gain was 7.65 points with selector and judge on the same recorder and 4.31 across different recorders. Deleting individual minutes with selections fixed gave gains between 4.56 and 6.37 points. The overall criterion passed on this encounter, though the cross-recorder subset and some minute omissions came in below five points.
+
+The allocation limit removed 22 aligned and 22 shifted repeat credits across 594 judging assignments, where four shifts supply the latter total. Excess changed in 22 of those assignments. The slots share recordings and may share peaks across tracks, so these are audit counts for the local capacity rule. That rule leaves the original fourth-over-count gain intact here. The fitted-triple comparison still favors the fitted triple. An independent recording with calibrated levels, separate clocks, linked direct paths and a location reference remains the next test.
+
+Use the same `check.py` command with Python 3.11.9, NumPy 2.3.5, SciPy 1.17.1, Numba 0.62.1 and llvmlite 0.45.1. The replay exits successfully and prints `Published replay matches both baselines for all 20 rotations` and `Independent prefix matching and signed gain tally agree`. The [supplemental aggregate output](supplement-output.txt) includes every rotation and minute omission. The same standard-library `verify.py` command also checks the aggregate and prints `Published-stack recount confirmed: +5.64767 pp vs count, -1.12295 pp vs fitting triple.`
