@@ -8189,3 +8189,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 *Reviewed 2026-12-21 by @ZabelinK in [#1037](https://github.com/DenisSergeevitch/whales2human/pull/1037). No discovery changed. The [lag bound](experiments/lag-deficit.md) separates the middle interval from the rebound under caller reassignment, without identifying a response.*
 
+*Reviewed 2026-12-22 in [#1949](https://github.com/DenisSergeevitch/whales2human/pull/1949), revised 2026-12-23 after independent review. No discovery changed. [Listener data from other toothed whales](experiments/kw-dtag.md) reuses the Tennessen et al. killer-whale movement record [S1850K](SOURCES.md#s1850k-killer-whale-tags) (#1850, #1856) and adds its two audio records as [S-KW-DTAG](SOURCES.md#s-kw-dtag-resident-killer-whale-dtag-audio). The loader reproduces the published counts. No pair of different tags within one population records at the same time, checked by header clock on all 234 different-tag pairs and by a separate recount. It also records one candidate false-killer-whale pair behind a Dryad login, and, post hoc, three overlapping killer-whale pairs in the 2020 tables of open #1869, which state no licence and hold no audio. This is a data audit with no pattern, so Stage 4 (Listener) stays at 0 of 4 and no progress check moves.*
+
+
