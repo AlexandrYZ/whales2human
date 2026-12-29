@@ -1566,6 +1566,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-3327 · Do timing and pulse spacing share a displaced mark?](../theories/current/pulse-anchor.md) · [Replay](pulse-anchor/README.md). Check local lag changes, spacing ratios and how two unusual links affect later ranks.
 
+[T-4419 · Target depth and prior movement](depth-target/README.md) · [Plan](depth-target/plan.md) · [Bounds](depth-target/bounds.md) · [Review checks](depth-target/design.txt). Seven pairs, ideal endpoints and restored clocks.
+
 [T-2868 follow-up · Preceding companion turn](../theories/current/prior-companion-turn.md#replay) · [Frozen plan](recheck-prior-companion-turn/plan.md) · [Aggregate output](recheck-prior-companion-turn/result.json). Replay the six pinned S06 v2 files and recount 66 outcome-covered, 50 matched and 46 trio forecasts.
 
 **T-3879 · Whole-minute matching at Blake** · @eugeneasib · [#3879](https://github.com/DenisSergeevitch/whales2human/pull/3879) · Both rules correctly assigned 173/176 shared decisions across eight dates. Removing partners gave 28 substitutions independently and seven jointly. The comparison passed every single-date omission. The joint rule lost four correct neighbouring links during deletion trials. [Report and replay](minute-matching/README.md) · [Plan](minute-matching/plan.md) · [Output](minute-matching/result.txt). Review update. Counting lost neighbours as well as substitutes gives 28 versus 11 errors on 176 removal trials. Requiring no extra neighbour loss fails (0 versus 4).
