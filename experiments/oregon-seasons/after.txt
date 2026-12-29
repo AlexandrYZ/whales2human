@@ -21,7 +21,15 @@ without one pair of seasons, as counted: mean 26.9, 18.7, 32.2
 without one pair of seasons, after both: mean 17.2, 10.2, 19.1
 without May and November, Oregon: +29.3, +45.6, +1.4, mean 25.42
 without May and November, Monterey: -9.0, -20.2, -0.4, mean -9.86
-as counted, the days redrawn: mean 17.1 to 34.9 in 95% of the draws, above 15 in 99%, all three pairs above 0 in 91%
-after both, only the days redrawn: mean 11.0 to 20.2 in 95% of the draws, above 15 in 58%, all three pairs above 0 in 94%
-after both, only the pictures redrawn: mean 9.0 to 21.2 in 95% of the draws, above 15 in 53%, all three pairs above 0 in 94%
-after both, days and pictures redrawn: mean 7.5 to 23.2 in 95% of the draws, above 15 in 51%, all three pairs above 0 in 86%
+as counted, the days redrawn: mean 17.1 to 34.9 in 95% of the draws, above 15 in 99%, all three pairs above 0 in 91%, the mean above 0 in 100.00%
+after both, only the days redrawn: mean 11.0 to 20.2 in 95% of the draws, above 15 in 58%, all three pairs above 0 in 94%, the mean above 0 in 100.00%
+after both, only the pictures redrawn: mean 9.0 to 21.2 in 95% of the draws, above 15 in 53%, all three pairs above 0 in 94%, the mean above 0 in 100.00%
+after both, days and pictures redrawn: mean 7.5 to 23.2 in 95% of the draws, above 15 in 51%, all three pairs above 0 in 86%, the mean above 0 in 100.00%
+
+all 201 recordings with a whale looked at. Of 48 others mixed in both call 2 sperm whale
+both call sperm whale: 2016 autumn 3 of 9, 2017 spring 22 of 50, 2021 autumn 2 of 10, 2022 autumn 13 of 32, 2022 spring 28 of 56, 2023 spring 20 of 44
+each season's share times this part of it, as in the plan, with the ears of autumn: +10.4, +21.6, +5.8, mean 12.56
+percent of the recordings that both call sperm whale: 2016 autumn 2.2, 2017 spring 13.7, 2021 autumn 1.4, 2022 autumn 7.8, 2022 spring 23.3, 2023 spring 15.1
+only these, as counted: +11.4, +21.9, +7.3, mean 13.55
+only these, with the ears of autumn: +10.4, +21.3, +6.1, mean 12.60
+the same, the days redrawn: mean 6.9 to 18.2 in 95% of the draws, above 15 in 20%, all three pairs above 0 in 85%, the mean above 0 in 100.00%

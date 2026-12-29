@@ -36,7 +36,7 @@ def redrawn(r, v, draws=20000, block=7):
 def spread(name, w, a, part):
     d = np.array([w[y] * a[y] * part[y] - a[x] * part[x] for x, y in tell.PAIRS])
     m = d.mean(0)
-    print(f"{name}: mean {np.quantile(m, 0.025):.1f} to {np.quantile(m, 0.975):.1f} in 95% of the draws, above {tell.MORE} in {np.mean(m > tell.MORE):.0%}, all three pairs above 0 in {np.mean((d > 0).all(0)):.0%}")
+    print(f"{name}: mean {np.quantile(m, 0.025):.1f} to {np.quantile(m, 0.975):.1f} in 95% of the draws, above {tell.MORE} in {np.mean(m > tell.MORE):.0%}, all three pairs above 0 in {np.mean((d > 0).all(0)):.0%}, the mean above 0 in {np.mean(m > 0):.2%}")
 
 
 def ranges(q, w, k):

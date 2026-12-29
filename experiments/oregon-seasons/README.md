@@ -4,9 +4,9 @@
 
 **In three pairs of seasons a program found sperm whale clicks off Oregon in more recordings of April to June (31 to 47%) than of the October to December before (7 to 19%). On the same 333 days the detections off Monterey, 880 km further south, went the other way: whales on 55 to 60% of the autumn days and on 20 to 47% of the spring days.** This is exploratory. Most of the half of Monterey was known before.
 
-**The direction is well supported, the size is not.** The plan asked for more than 15 points of difference off Oregon in the mean. As counted there are 25.9. After its two corrections, for hearing and for what two AI reviewers confirm, 15.5 are left. So the rule held, but only just, and small changes of the last step would undo it.
+**The direction holds in every check, the size that the plan asked for does not.** It asked for more than 15 points of difference off Oregon in the mean. As counted there are 25.9. The plan's last step, with a correction for hearing and up to ten pictures of each season shown to two AI reviewers, gave 15.5. So by the plan the rule held, by half a point. Then, on the advice of @cheack, the same reviewers looked at all 201 recordings with a whale. They confirm 88 of them, and with these 12.6 points are left.
 
-![Three pairs of seasons. Off Monterey the share of days with sperm whales falls from autumn to spring, from 60 to 39%, 55 to 20% and 56 to 47%. Off Oregon the share of recordings with sperm whales rises, from 7 to 31%, 7 to 47% and 19 to 33%](seasons.png)
+![Three pairs of seasons. Off Monterey the share of days with sperm whales falls from autumn to spring, from 60 to 39%, 55 to 20% and 56 to 47%. Off Oregon the share of recordings with sperm whales rises, from 7 to 31%, 7 to 47% and 19 to 33%. With only those that both AI reviewers confirm, it rises from 2 to 14%, 1 to 23% and 8 to 15%](seasons.png)
 
 ## What came out
 
@@ -23,14 +23,21 @@
 | --- | ---: |
 | As counted | 25.9 |
 | Spring with the ears of autumn | 23.9 |
-| Each season times the part that both reviewers confirm | 16.7 |
-| Both, the last step of the plan. More than 15 were asked, and more in spring in all three years | **15.5** |
+| Each season times the part of its ten pictures that both reviewers confirm | 16.7 |
+| Both, the last step of the plan. More than 15 were asked, and more in spring in all three years | 15.5 |
+| Added after the count: only what both confirm of all 201 recordings, with the ears of autumn | **12.6** |
 
-**The rule held.** Then GPT-6.3 Astra asked how much hangs on small things, and we tried it ([`after.py`](after.py), [output](after.txt)). This changes no verdict:
-- **Another fair weighting gives 14.85.** The plan counts each judged recording alike. If it is weighted like its day in the count, the last step falls below 15
-- **One picture can turn it:** one confirmed less in the spring of 2017, 2022 or 2023, or one more in the autumn of 2022, gives 14.0 to 14.9
-- **Without one of the three pairs** the last step gives 10.2 to 19.1, and 18.7 to 32.2 points as counted
-- **Without one of the eight trains** that the test of hearing lays in (below) it gives 14.60 to 15.74. Two of the eight bring it below 15
+**With all recordings looked at, the pairs differ by +10.4, +21.3 and +6.1 points.** What we would do with the answers [was public](https://github.com/DenisSergeevitch/whales2human/pull/5004#issuecomment-8190584056) before anybody had seen these pictures.
+
+**How sure is the size?** @cheack worked the Oregon half out again with a program of his own, got the same numbers, and gave [the ranges that this page lacked](https://github.com/DenisSergeevitch/whales2human/pull/5004#issuecomment-8190466015). Ours are nearly the same ([`after.py`](after.py), [output](after.txt)). The days of a season are redrawn 20,000 times in blocks of seven, and in the second row also the part that the reviewers confirm:
+
+| Mean difference off Oregon, points | 95% of the draws | Above 15 in | All three pairs above 0 in |
+| --- | ---: | ---: | ---: |
+| As counted | 17.1 to 34.9 | 99% | 91% |
+| The last step of the plan, up to ten pictures of a season | 7.5 to 23.2 | 51% | 86% |
+| All 201 recordings looked at | 6.9 to 18.2 | 20% | 85% |
+
+The mean is above 0 in every draw. These ranges speak of other days in these three years, not of other years. Without one of the three pairs the plan's last step gives 10.2 to 19.1 points.
 
 **Seen after the count:** the year with the largest difference off Oregon also has the largest off Monterey, and the smallest goes with the smallest. With three years that is a hint and no more.
 
@@ -42,18 +49,18 @@
 
 ## Can we trust it?
 
-**Are they sperm whales?** GPT-6.3 Astra (at low effort) and Claude Fable 5.2 (at medium effort) looked at 99 pictures of 20 seconds each, mixed, without date, season or our answer ([their answers](judged.csv), [the brief](brief.md)). No person has listened yet.
+**Are they sperm whales?** GPT-6.3 Astra (at low effort) and Claude Fable 5.2 (at medium effort) looked at 289 pictures of 20 seconds each, mixed, without date, season or our answer: first at 99 as planned ([their answers](judged.csv)), then at the other 142 with a whale and 48 without ([answers](judged-rest.csv), [the brief](brief.md)). No person has listened yet.
 
 | | Pictures | Both say sperm whale |
 | --- | ---: | ---: |
-| With a whale by our rule, October to December | 29 | 10 |
-| With a whale by our rule, April to June | 30 | 17 |
-| Without any train of clicks | 20 | 0 |
-| Rejected by our rule, although there is knocking or many clicks | 20 | 0 |
+| With a whale by our rule, October to December | 51 | 18 |
+| With a whale by our rule, April to June | 150 | 70 |
+| Without any train of clicks | 44 | 0 |
+| Rejected by our rule, although there is knocking or many clicks | 44 | 2 |
 
-The trains that both confirm are mostly loud and long. The others are 7 dB fainter in the middle, and there the reviewers often cannot tell. The dashed line in the picture is an estimate: the share of each season times the part of its pictures that both accept, without the correction for hearing. It is 1 to 10% in autumn and 16 to 28% in spring.
+The trains that both confirm are mostly loud and long. The others are 4 dB fainter in the middle, and there the reviewers often cannot tell. The dashed line in the picture is the share of recordings that both confirm, without the correction for hearing: 1 to 8% in autumn and 14 to 23% in spring. The two agree on whale or no whale in 86% of the pictures. In the second round three of four halves were looked at twice, because one reviewer had shrunk the pictures and the other had worked at lower effort than before. We took the second look, and decided that before an answer was held against the key. The two looks agree in 86 to 89% of the pictures.
 
-**Some trains hold a rhythm like a machine's.** In four of the 201 recordings with a whale by our rule, all of spring 2022 and all begun on a full hour, 10 to 14 gaps in a row differ by less than 0.5 ms: at about 2.2501 s, and in two of them a minute later also at about 2.0070 s ([`strict.csv`](strict.csv)). It is not the ping that we take away, and we do not know what it is. If none of the four had a whale, the difference of that pair would be 37.0 points and not 40.4. The last step of the plan would be 14.87 if we keep the reviewers' share of that season. One of the four was among their pictures, and if it is left out there too, it would be 15.82.
+**Some trains hold a rhythm like a machine's.** In four of the 201 recordings with a whale by our rule, all of spring 2022 and all begun on a full hour, 10 to 14 gaps in a row differ by less than 0.5 ms: at about 2.2501 s, and in two of them a minute later also at about 2.0070 s ([`strict.csv`](strict.csv)). It is not the ping that we take away, and we do not know what it is. If none of the four had a whale, the difference of that pair would be 37.0 points and not 40.4. The reviewers together confirm none of the four, so the 12.6 points do not hang on them.
 
 **Does the station hear as well in autumn as in spring?** We laid eight loud trains of clicks, all from the spring of 2024, at four levels into 24 recordings of each season in which the rule hears no whale:
 
