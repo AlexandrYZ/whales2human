@@ -13,12 +13,15 @@
 | What stands just after and before each of the 846 rows of the Gulf | [rows.csv](rows.csv) |
 | How often we see a lost whale, by kind of change and tag | [test-five.csv](test-five.csv) for the five changes, [test-more.csv](test-more.csv) for the other kinds |
 | The same count by a second program, which another agent wrote from the words of the plan, before the test | [check/second.py](check/second.py), [check/second.txt](check/second.txt) |
-| Counted afterwards | [after.py](after.py), [after.txt](after.txt) |
+| Counted after the answer: how firm it is, a line that fits better, which whales we do not see | [after.py](after.py), [after.txt](after.txt) |
+| For it: the words of the laid rows by change and tag, and the lost whales by pace and loudness | [words.csv](words.csv), [lost.csv](lost.csv) |
 | The picture | [figure.py](figure.py), [after-the-end.png](after-the-end.png), from result.txt and chance.txt |
 
 **Columns of rows.csv.** `word` is the word of W01, as in T-3250. `as_table` is 1 if start, clicks and word are the same as there. `after_same`: sounds just after the end that the program would give to the same whale if loudness did not count. `after_new`: sounds at least 6 dB louder than the end of the row, with a voice not heard before it. `after_any`: the second measure. `after_ms`: how far the first of them is from the end. The same with `before`. `cut` is 1 if somebody is seen after a false end in the middle of the row.
 
 **Columns of test-five.csv and test-more.csv.** Counts of rows: `read` that count, `wrong` with a wrong word, `lost` whales, `seen` of them, `seen_any` by the second measure, `ended` rows that end where the program says so, `after` and `after_any` of these with somebody after them, `cuts` false ends, `cut` of these with somebody after them.
+
+**words.csv and lost.csv** hold the five changes only. `right` and `wrong` are the words of W01 as the program heard them. A lost whale has the word right, too. `step` puts the lost whales in order twice: by the middle one of the three gaps after the wide gap, and by loudness over the noise.
 
 ## Count again
 
@@ -30,6 +33,7 @@ python3 follow.py real $CALLS 4 rows.csv done.csv
 python3 follow.py places $CALLS places.csv
 python3 follow.py laid CLALL.txt SHEET2,SHEET3 KEEP places.csv 10000 14616 7 louder10,louder20,other_louder10,other_louder20,fainter10 test-five-rows.csv test-five.csv
 python3 follow.py laid CLALL.txt SHEET2,SHEET3 KEEP places.csv 10000 11154 7 other,other_fainter10,fainter20,real,constant test-more-rows.csv test-more.csv
+python3 after.py tables test-five-rows.csv CLALL.txt words.csv lost.csv
 ```
 
 Without the sound, from the tables here:
@@ -37,7 +41,7 @@ Without the sound, from the tables here:
 ```sh
 python3 tally.py rows.csv test-five.csv,test-more.csv > result.txt
 python3 check/second.py real rows.csv test-five.csv,test-more.csv > check/second.txt
-python3 after.py rows.csv test-five.csv,test-more.csv > after.txt
+python3 after.py count > after.txt
 python3 figure.py
 ```
 
@@ -45,12 +49,17 @@ figure.py needs Pillow. We found no licence for S429C. So the lines for single l
 
 ## Notes
 
-- **Where the rows went.** All 336 stretches of sound were there, and all 846 rows came out as in the table of T-3250. The 4,616 and 1,154 numbers found their sound, too. Between 2,039 and 2,226 rows of each of the five changes count. Rows without a wide gap have nothing to change, and others were not read as a row that counts.
+- **Where the rows went.** All 336 stretches of sound were there, and all 846 rows came out as in the table of T-3250. 376 of the 577 hunting rows have a wide gap. The 3,008 pieces of sound for them were there, too. Between 2,039 and 2,226 rows of each of the five changes count. The others were not read as a row that counts.
+- **How the sound came.** Our computer kept the pieces that it had fetched, through a small addition from outside this folder. It changes where the bytes come from, and not what they are.
 - **Who goes on after a row.** 52 rows, from 20 of the 65 encounters. After 42 of them it is the voice of the row, after 11 a loud newcomer, and after one of these both.
 - **After the wrong forecasts** somebody goes on in 10 of 51. There the program had followed the whale past the wide gap.
-- **Fewer after than before.** By the second measure somebody starts after 68 rows and before 121. The program calls a forecast sure less often if somebody clicks just after the row. On practice sound a strange voice started after 3% of the laid rows that had a right forecast and did end, and after 9% of those with an open one (a trial that is not in this folder). So we do not take the voices before a row, or at any other moment, off from those after it.
+- **Fewer after than before.** By the second measure somebody starts after 68 rows and before 121. The program calls a forecast sure less often if somebody clicks inside the wide gap, because a click of the whale could hide there. On practice sound a strange voice started after 3% of the laid rows that had a right forecast and did end, and after 9% of those with an open one (a trial that is not in this folder). So we do not take the voices before a row, or at any other moment, off from those after it.
 - **Laid rows that do end.** After 5 of 56 somebody is found, and by the second measure after 9.
-- **Quiet rows.** 36% of the right forecasts lie below 26 dB over the noise, but only 14% of our lost whales. Weighed like the rows of the Gulf, we see the whales that get 10 dB fainter in 60% and 56% of the cases instead of 61% and 60%. W01 is then right in at least 67% of all rows and 51% of the long ones, and the answer is the same. This needs the lines for single rows.
-- **How firm the answer is.** The share of lost hunts that fits grows in step with how much worse we see them. At 1.1 times the long rows still lie above their line, at 1.15 times below. All rows together reach theirs at 1.3 times.
-- **Encounter 86** at recorder dep03_s7 has 48 right forecasts, 19 of them long, and somebody goes on after only one of them. Without it the long rows fall to 47%.
+
+Counted after the answer, all in after.txt:
+
+- **How firm the answer is.** For all rows together it holds up to 1.3 times worse sight, with up to 30% of slow whales, and in all the other trials here. The long rows lie less than 4 points above their line. They fall below it at 1.15 times worse sight, without encounter 82 or 86, without recorder dep03_s6 or dep03_s7, if we draw recorders and not encounters, or if rows of one encounter are alike by 0.2 and not 0.15.
+- **A line that fits better.** A long hunting row is often long only because it goes on after the wide gap. If we lose its whale there, the row seems shorter and its forecast right. The line of the plan, 48%, comes from rows without a sudden change and does not know this. So we also took our rows with a change, as the program heard them, and counted a lost whale as a wrong forecast, as we do in the Gulf. By this W01 is right in 23% to 28% of all rows, 41% at most, and in 23% to 27% of the long ones, 44% at most. With all hunting rows together, and not every tag alike, the ends are 53% and 63%. Then only all rows of the Gulf together lie above.
+- **Slow whales.** We see 80% of the lost whales that go on with gaps below 150 ms, and 14% of those with 250 ms and more. 64 of the 3,239 lost whales are left out here, because the program had taken another gap for the wide one.
+- **Quiet rows.** 36% of the right forecasts lie below 26 dB over the noise, but only 14% of our lost whales. Weighed like the rows of the Gulf, W01 is right in at least 67% of all rows and 49% of the long ones. With finer steps of loudness, for which one needs the lines for single rows, it comes down to 48%, the line itself.
 - **The recordings.** The size and the SHA-256 of all 143 stand in [recordings.csv](../own-clicks/recordings.csv) of T-3250.

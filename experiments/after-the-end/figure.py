@@ -18,7 +18,7 @@ gulf = round(100 * 795 / 846), round(100 * 171 / 193)
 
 lines = [("head", "W01 is right: at most two more clicks after the wide gap")]
 for i, name in enumerate(("all rows", "rows of more than 25 clicks")):
-    lines += [("name", name), ("bar", "rows of the Gulf, worst case to as heard", (int(least[i]), gulf[i]), GULF), ("dot", "hunting rows laid into the same sound", hunts[i], HUNT)]
+    lines += [("name", name), ("bar", "rows of the Gulf", (int(least[i]), gulf[i]), GULF), ("dot", "hunting rows laid into the same sound", hunts[i], HUNT)]
 lines += [("space",), ("head", "Somebody goes on within a quarter of a second")]
 for s, name in (("long", "rows of more than 25 clicks"), ("short", "rows of 9 to 25 clicks")):
     lines += [("name", name), ("dot", "just after the end", sides[s][0], GULF), ("open", "the same, just before the start", sides[s][1], GULF)]
@@ -47,13 +47,13 @@ for x in lines:
     if x[0] == "bar":
         low, high = x[2]
         d.rounded_rectangle([X(low) * UP, (m - 7) * UP, X(high) * UP, (m + 7) * UP], radius=7 * UP, fill=x[3])
-        text(X(high) + 12, m, f"{high}%", 16, INK)
+        text(X(high) + 12, m, f"{high}% as heard", 16, INK)
         text(X(low) - 12, m, f"at least {low}%", 16, INK, "rm")
     if x[0] in ("dot", "open"):
         v, low, high = x[2]
         d.line([(X(low) * UP, m * UP), (X(high) * UP, m * UP)], fill=x[3], width=2 * UP)
         d.ellipse([(X(v) - 7) * UP, (m - 7) * UP, (X(v) + 7) * UP, (m + 7) * UP], fill=x[3] if x[0] == "dot" else "white", outline=x[3], width=2 * UP)
-        text(X(high) + 12, m, f"{v}%", 16, INK)
+        text(X(high) + 12, m, f"{v}% ({low}% to {high}%)", 16, INK)
     y += tall[x[0]]
 im.resize((W, H), Image.LANCZOS).save(HERE / "after-the-end.png", optimize=True)
 print("after-the-end.png", W, H)
