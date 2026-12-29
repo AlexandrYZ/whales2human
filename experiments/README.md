@@ -68430,9 +68430,10 @@ Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.
 - [Theory note](../theories/failed/s429c-seg-elapsed-gap-vs-next-depth-max.md) · [Frozen plan](s429c-seg-elapsed-gap-vs-next-depth-max/plan.md) · [Score](s429c-seg-elapsed-gap-vs-next-depth-max/score.py) · [Independent check](s429c-seg-elapsed-gap-vs-next-depth-max/check.py) · [PR #4816](https://github.com/DenisSergeevitch/whales2human/pull/4816)
 
 ```bash
+D=$(mktemp -d)
 python3 experiments/s429c-seg-elapsed-gap-vs-next-depth-max/score.py --self-test
-python3 experiments/s429c-seg-elapsed-gap-vs-next-depth-max/score.py --data-dir "$DATA_DIR" --json-out /tmp/s429c-seg-elapsed-gap-vs-next-depth-max.json
-python3 experiments/s429c-seg-elapsed-gap-vs-next-depth-max/check.py --data-dir "$DATA_DIR" --json-in /tmp/s429c-seg-elapsed-gap-vs-next-depth-max.json
+python3 experiments/s429c-seg-elapsed-gap-vs-next-depth-max/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-elapsed-gap-vs-next-depth-max.json"
+python3 experiments/s429c-seg-elapsed-gap-vs-next-depth-max/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-elapsed-gap-vs-next-depth-max.json"
 ```
 
-Expect: `NOT_SUPPORTED`, `P1=0.0233` (`p=0.5815`, `86` tags, `1024` segments), `CHECK_PASS max_diff=8.674e-18`.
+Expect: `NOT_SUPPORTED`, `P1=0.0233` (`p=0.5815`, `86` units, `1024` items), `CHECK_PASS max_diff=8.674e-18`.

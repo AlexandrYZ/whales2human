@@ -159,7 +159,7 @@ def evaluate_spec(tag_loc, segs200, segs400, spec: str, seed: int) -> dict:
         loc = tag_loc.get(tag, "")
         if spec == "G3" and loc != "Azores":
             continue
-        if spec == "G4" and loc == "Azores":
+        if spec == "G4" and (not loc or loc == "Azores"):
             continue
         arr = [v for s in slist if (v := seg_stat(s)) is not None]
         if len(arr) < min_n:
@@ -171,9 +171,25 @@ def evaluate_spec(tag_loc, segs200, segs400, spec: str, seed: int) -> dict:
     return unit_stats(dvals, n_items, seed)
 
 def run_self_test():
-    syn = {"t1": [(10.0 * i, 500.0 + i) for i in range(40)]}
-    segs = build_segments(syn, 200.0)
-    assert len(segs["t1"]) == 1
+    syn = {}
+    tag_loc = {}
+    for ti in range(8):
+        tag = f"t{ti}"
+        tag_loc[tag] = "Azores" if ti % 2 == 0 else "Norway"
+        pts = []
+        t0 = 0.0
+        for s in range(8):
+            t_cur = t0
+            for k in range(40 + 2 * s):
+                dt = 7.5 + 0.2 * s + 0.05 * (k % 5) + 0.02 * ((k * k) % 7)
+                t_cur += dt
+                z = 500.0 + (8.0 + s) * k - (15.0 if (k % (3 + (s % 3)) == 0) else 0.0)
+                pts.append((t_cur, z))
+            t0 = t_cur + 600.0 + 80.0 * s
+        syn[tag] = pts
+    s200 = build_segments(syn, 200.0)
+    res = evaluate_spec(tag_loc, s200, s200, "P1", 1)
+    assert res["units"] == 8 and res["mean_stat"] is not None
     print("SELF_TEST_PASS")
 
 def main():
