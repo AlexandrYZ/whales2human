@@ -63804,6 +63804,8 @@ WORK="$WORK" python3 second/recount.py score 2022 2023 2024   # the second progr
 
 Expected: [score](slow-click-beat/score.txt), [second program](slow-click-beat/second/score.txt), [after the score](slow-click-beat/after_score.txt), [sensitivity](slow-click-beat/development.txt). The published sensitivity was run on the 101 recordings of 2023 that were ready then, so a new run differs a little.
 
+[Next slow-click gap](slow-gap-correction/README.md) · The fixed correction forecast missed on 374 intervals after excluding series with possible filled marks. Replay the pinned exports with `python -I experiments/slow-gap-correction/score.py` and recount with `python -I experiments/slow-gap-correction/check.py` from the root.
+
 ## T-2827 off-mask pace reference audit
 
 [#3075](https://github.com/DenisSergeevitch/whales2human/pull/3075) · [Result](../theories/current/slow-click-beat.md#does-the-mask-protect-the-pace-reference) · [Frozen plan](recheck-slow-click-mask/plan.md) · [Expected output](recheck-slow-click-mask/score.json)
