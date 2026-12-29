@@ -55,7 +55,7 @@ def count():
     common = a.keys() & b.keys()
     both = sum(a[date] > 0 > b[date] for date in common)
     left, right = (sum(scores[date] for date in common) / len(common) for scores in by_side)
-    print(f"Common dates: {len(common)}; scores {left:+.4f} / {right:+.4f}; both signs {both}/{len(common)}")
+    print(f"Common dates: {len(common)}; scores {float(left):+.4f} / {float(right):+.4f}; both signs {both}/{len(common)}")
 
 
 if __name__ == "__main__":

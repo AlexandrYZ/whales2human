@@ -111,11 +111,11 @@ def selectors(windows, tolerance, high_water=False, comparisons=False):
         return
     signs = sum(a[date] > 0 > b[date] for date in days)
     left, right = mean(a[date] for date in days), mean(b[date] for date in days)
-    print(f"Common dates: {len(days)}; scores {left:+.4f} / {right:+.4f}; both signs {signs}/{len(days)}")
+    print(f"Common dates: {len(days)}; scores {float(left):+.4f} / {float(right):+.4f}; both signs {signs}/{len(days)}")
     if comparisons:
         for date in sorted(a.keys() | b.keys()):
-            first = f"{a[date]:+.4f}" if date in a else "absent"
-            second = f"{b[date]:+.4f}" if date in b else "absent"
+            first = f"{float(a[date]):+.4f}" if date in a else "absent"
+            second = f"{float(b[date]):+.4f}" if date in b else "absent"
             print(f"{date}: {first} / {second}")
     omissions = [
         (mean(a[date] for date in days if date != omit), mean(b[date] for date in days if date != omit))
@@ -124,7 +124,7 @@ def selectors(windows, tolerance, high_water=False, comparisons=False):
     stable = bool(omissions) and all(x > 0 > y for x, y in omissions)
     if omissions:
         x, y = zip(*omissions)
-        print(f"Omit one date: {min(x):+.4f} to {max(x):+.4f} / {min(y):+.4f} to {max(y):+.4f}")
+        print(f"Omit one date: {float(min(x)):+.4f} to {float(max(x)):+.4f} / {float(min(y)):+.4f} to {float(max(y)):+.4f}")
     decision = "insufficient dates"
     if len(days) >= 6:
         decision = (
