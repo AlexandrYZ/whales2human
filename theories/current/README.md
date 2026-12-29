@@ -35,6 +35,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4160 · Permutation-referenced lag-1 coda tempo (mean ICI) persistence across four ocean catalogues](cross-ocean-seq-mean-ici-lag1-perm.md) · @kviz781 · [#4160](https://github.com/DenisSergeevitch/whales2human/pull/4160). Exploratory cross-ocean lag-1 persistence (`S02` `0.3204`, `S782M` `0.5086`, `S01` `0.6181`, `S03` `0.2293`, all `p < 0.01`). Next: Decompose sequential tempo persistence into same-caller vs. different-caller transitions on new dual-tag encounters.
+
 [T-4159 · Permutation-referenced lag-1 coda click-count persistence across four ocean catalogues](cross-ocean-seq-nclicks-lag1-perm.md) · @kviz781 · [#4159](https://github.com/DenisSergeevitch/whales2human/pull/4159). Exploratory cross-ocean lag-1 persistence (`S02` `0.2841`, `S782M` `0.3466`, `S01` `0.6992`, `S03` `0.3066`, all `p < 0.01`). Next: Test lag-1 click-count persistence strictly across distinct callers on independent paired deployments.
 
 [T-4078 · Short-timescale lag-1 autocorrelation of click IPI in chronological focal-labeled (`Focal == 1`; caller identity open) S19A sequences](s19a-coda-ipi-lag1-autocorr.md) · @kviz781 · [#4078](https://github.com/DenisSergeevitch/whales2human/pull/4078). `SUPPORTED` (`P1 = +0.5567`, `p_day = 0.00050`, reused `S19A` `2–9 ms` valid IPI). Next: Test lag-1 click IPI persistence on calibrated on-axis array recordings while controlling for whale orientation and dive depth.
