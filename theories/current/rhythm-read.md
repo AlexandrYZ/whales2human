@@ -115,3 +115,9 @@ and include competing trains. To measure transfer, use newly authorized
 continuous recordings with independent start, slot and source marks,
 hold out whole dates and count unmatched detections per hour as well as
 lost slots. See the [start detection guide](start-detection-guide.md).
+
+## When the weakest pulse has to clear a floor
+
+A [common expanded alignment graph and three reading thresholds](../../experiments/rhythm-read/floor.md) gave a conditional improvement after the previous failures. Estimating pulse level from the endpoints increased correct difficult pairs by 238 in W2 and 158 in P5 per 8,000 relative to the same reader with the High floor. All 19 new bounds passed. The gain in readings and the protection against omissions relative to Low largely came from different subsets. High still issued fewer labels on incomplete forms. When only the outer pulse levels were halved or doubled on a new panel, both families failed the respective transfer checks.
+
+[Using the two stronger interior votes](../../experiments/rhythm-read/inner.md) to set the threshold then passed all six family-by-level challenges on 4,000 new backgrounds. The endpoint threshold passed two. With doubled endpoints the interior rule still traded more omission labels for extra correct pairs. These are counts on one synthetic generator. Test unequal interior levels and independent signal shapes before transfer.

@@ -119,3 +119,7 @@ also distinguishes a nearby mark from the right position. @AlexandrYZ
 by 0.25 ms on fixed mixtures. Our four-sample stress moves pulses instead.
 The [natural-mark follow-up](https://github.com/DenisSergeevitch/whales2human/pull/3386)
 was inconclusive. These comparisons use published summaries only.
+
+## Level-dependent thresholds
+
+[Floor comparison](floor.md) and [inner reference](inner.md) give the frozen criteria, exact commands and limitations. The first adaptive threshold passed its 19 new bounds, then failed the changed-level check. After this failure the interior rule passed six descriptive conditions on new backgrounds. Run `floor.py`, `floor_check.py`, `stress.py` and `inner.py` with `OPENBLAS_NUM_THREADS=1 python3 -IB`. The two pilot replays use old synthetic backgrounds.
