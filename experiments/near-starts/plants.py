@@ -2,7 +2,8 @@
 
     python3 plants.py plant CLICKS SOUND PLANTS.csv.gz JOBS NUMBER   SOUND: a folder for the recordings with listed codas
     python3 plants.py single CLICKS SINGLE.txt JOBS                  listed codas alone, one voice each: does the finder make a second one?
-    python3 plants.py read PLANTS.csv.gz"""
+    python3 plants.py read PLANTS.csv.gz
+    python3 plants.py after CLICKS CASES.csv                         after the score: one coda cut into halves, and which recordings the cases come from"""
 
 import base64
 import collections
@@ -222,7 +223,30 @@ def single(clicks, out, jobs):
     print(text, end="")
 
 
+def after(clicks, cases):
+    codas, told = listed(clicks), []
+
+    def part(c, k):
+        v = c["alone"]["c"][k]
+        m = v.mean(0)
+        s, high = voices.peak(m)
+        return dict(spacing=s, high=high, cepstrum=m, clean=np.mean([abs(voices.peak(x)[0] - s) < voices.SAME for x in v]) >= voices.SHARE and high >= voices.CLEAN)
+
+    for c in codas:
+        n = len(c["alone"]["t"])
+        if n >= 8:
+            a, b = part(c, slice(0, n // 2)), part(c, slice(n // 2, n))
+            if a["clean"] and b["clean"]:
+                told.append(voices.two(a, b))
+    print(f"first against second half of one coda of 8 clicks or more: {sum(told)} of {len(told)} called two whales")
+    known = {c["key"] for c in codas}
+    with open(cases) as f:
+        later = {(r["recorder"], r["recording"], r["later"]) for r in csv.DictReader(f)}
+    print(f"later codas in the {len(known)} recordings with a listed coda: {sum(k[:2] in known for k in later)}, in all others: {sum(k[:2] not in known for k in later)}")
+    print(f"clean among {len(codas)} listed codas: {sum(c['clean'] for c in codas)}")
+
+
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    steps = {"plant": (plant, 5), "single": (single, 3), "read": (read, 1)}
+    steps = {"plant": (plant, 5), "single": (single, 3), "read": (read, 1), "after": (after, 2)}
     steps[step][0](*rest) if step in steps and len(rest) == steps[step][1] else sys.exit(__doc__)
