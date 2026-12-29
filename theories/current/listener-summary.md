@@ -123,6 +123,12 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 Of 318 pages picked by topic and title and read in full, 303 ask the question at least in part: 131 after buzzes, 108 after codas. **275 of the 303 (91%) use, at least in part, the Dominica tags of 2014 to 2016 or the Norwegian tags.** 56 name one and the same table, of four pairs tagged in 2019.
 
+**Two different questions can use the same seconds of depth.** On three
+Dominica dates, [102 of 123 reversal forecasts](shared-pressure.md)
+used future readings also scored for ascent. Only 68 started at the
+same tick. On the one date when the preceding ending helped, all three
+calls behind the gain shared readings.
+
 **Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived. On the two 2017 pairs, [nine of 218 warnings](../../experiments/buzz-receipt/README.md) came too soon for both seconds of the buzz cue under a 1 km error allowance per position. None of the 18 delayed search endings was ruled out at its own deadline.
 
 **Which tag starts a feeding buzz?** With restored marks the update
@@ -159,6 +165,7 @@ In the [first-start check](../failed/buzz-entry.md), 27 of 81 positive targets w
 - **Deleting shared clicks can make two apparent pauses.** In [T-2679](../failed/s429c-paired-pause-synchrony.md), 129 of 8,235 forecasts where both measures changed supplied 69% of a small gain. In the [T-3149 audit](../../experiments/shared-gap-accounting/README.md), the earlier pause on the other tag raised error by 0.118% on 7,649 rows with unchanged pause measures.
 - **A missing beat can precede the warning.** In [Blake case 7](../../experiments/ble-pause-clock/README.md), restoring one peak 6.5 ms before the cue reset the clock used to predict a pause.
 - **A fade was no reliable warning.** In [six Blake file pairs](../failed/ble-beat-loss.md), the last level predicted 24 of 37 one-sided misses. A trend and its reverse each predicted 25. In one example a weak pulse filled the gap at one recorder while the other kept all three beats.
+- **A second recording can tell us where to check a gap.** In [1,439 gaps at Blake](across-the-gap.md), transferring the timing from another recorder led to 1,172 four-channel matches. Local changes in pace gave 534. Check the waveform before scoring a pause. A match may be an echo.
 - **Strangers pass as partners** when their first hunts begin together, in 52% of made-up studies by one usual way of counting chance ([T-1930](strangers.md)).
 - **The receiver hears a different interval.** In [T-4400](before-reply.md) even a 220 ms gap was too short for a reply if at least one earlier direct and reflected pair belonged to B. A different assignment allowed a reply. At 20 m/s a path exists for [all 720 orders of the six interior pairs](before-reply.md#can-one-path-fit-all-the-earlier-pairs) in this example. Check the individual pulse and the path before interpreting a later peak.
 - **Clocks and lists.** Seconds of clock error turn signs. One click may be listed for both whales. A call that is not listed is not silence. Even the published role and link decisions can use later marks. In the [T-2913 deadline audit](../failed/paired-spacing-prefix.md), five of 600 decisions changed when only completed marks were available at issue. In a [two-tag check](../failed/click-source-clocks.md), allowing just ±5 ms left the earlier side open on all 116 singly credited codas from 31 March and 1 April 2015.
