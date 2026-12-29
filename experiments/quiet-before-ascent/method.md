@@ -62,7 +62,7 @@ To rule out a gap throughout [a,b], we need to cover this whole range with marks
 
 At L=30, test a,a+30,…,a+150. These six probes need six different marks. With e=1, six ordered times suffice if x₁+1 ≤ a, successive gaps are ≤28 s, and a+150 < x₆+29. [chain.py](chain.py) checks these inequalities on all 35 chosen groups. In the other direction, retaining only the proposed verified list and applying the removal algorithm to x+e and length L−2e gives the least number of failed validations that could spoil the guarantee. Unconfirmed marks are allowed to be wrong. No outcomes from that [review](review.md) have been collected.
 
-This uses standard interval optimization. For comparison, Chlamtáč et al. [Theorem 1.4](https://arxiv.org/pdf/1605.04284) gives polynomial algorithms for minimum union on interval hypergraphs. Here each target chooses among cutoffs, a shared mark is charged once, and the reverse check must cover the entire cutoff range. The new result concerns the measured opportunity and audit budgets on these recordings. No priority claim for a general mathematical algorithm.
+This uses standard interval optimization. For comparison, [Chlamtáč et al. (S5012I)](../../SOURCES.md#s5012i-interval-hypergraphs) give polynomial algorithms for minimum union on interval hypergraphs in [Theorem 1.4](https://arxiv.org/pdf/1605.04284v1#page=3). Here each target chooses among cutoffs, a shared mark is charged once, and the reverse check must cover the entire cutoff range. The new result concerns the measured opportunity and audit budgets on these recordings. No priority claim for a general mathematical algorithm.
 
 ## Shared-motion forecast
 
