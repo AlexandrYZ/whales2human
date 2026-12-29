@@ -1,4 +1,5 @@
 """Which matched flanks already rule out a common direct arrival under the path model?"""
+import csv
 from itertools import groupby
 from pathlib import Path
 import sys
@@ -43,6 +44,23 @@ def original(cache, folder):
             tracks[date, device] = np.column_stack((np.arange(240), block.T))
         if not stored:
             np.save(path, grids, allow_pickle=False)
+    if folder != HERE:
+        count = 0
+        for name in ("buoys", "zero-buoys"):
+            path = HERE.parent / f"s09-3of4-pace-{name}.tsv"
+            with path.open(encoding="utf8") as f:
+                for r in csv.DictReader(f, delimiter="\t"):
+                    day = r["date"]
+                    row = files.get((day, "A"))
+                    if not row or r["file"] != row["file"]:
+                        continue
+                    i = int(r["t0_abs"]) - int(row["start"])
+                    if 0 <= i < 240:
+                        for dev in "ABCD":
+                            fixed = [float(r[dev+"_"+axis]) for axis in "xyz"]
+                            assert np.array_equal(tracks[day, dev][i, 1:], fixed)
+                        count += 1
+        print("Earlier track rows checked", count)
     return tracks
 
 

@@ -59,6 +59,16 @@ def convert(cache, row, previous):
         np.save(buf, raw if dev == "B" else raw[0], allow_pickle=False)
         key = f"{day}/Rec-" + ("B_4ch.npy" if dev == "B" else dev+"_top.npy")
         check(buf.getbuffer(), previous[key], key)
+    else:
+        # In the supplement one earlier ten-second excerpt falls inside Dec 29.
+        with (HERE.parent / "s09-3of4-pace-slices.tsv").open(encoding="utf8") as f:
+            for entry in csv.DictReader(f, delimiter="\t"):
+                if (entry["file"] == row["file"] and
+                        entry["channel"] == f"recorders/Rec-{dev}/channels/Tetra-Top"):
+                    lo = int(entry["first_sample"]) - int(row["start"])*100000
+                    hi = int(entry["last_sample"]) - int(row["start"])*100000
+                    if 0 <= lo < hi <= raw.shape[1]:
+                        check(raw[0, lo:hi], entry["sha256"], (day, dev, lo))
     wave = np.empty((4, 240*16000), "<f4")
     for j, i in enumerate((1, 2, 3, 0)):
         wave[j] = resample_poly(raw[i].astype(float), 4, 25, window=("kaiser", 5.0),
