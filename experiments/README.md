@@ -1946,6 +1946,10 @@ scenario by B line to recover A line and both timestamps.
 
 **T-4499 · Linked control draws** · @eugeneasib with OpenAI Codex · [#4499](https://github.com/DenisSergeevitch/whales2human/pull/4499) · With nine of ten control keys shared, reversing tag order changed an exact synthetic upper tail from 0.01 to 0.10. A symmetric coupling preserved both margins in 630/630 settings. A post-selection example gives no estimate of partial overlap or impact on real tags. [Report and replay](linked-draws/README.md) · [Plan](linked-draws/plan.md).
 
+## Removing neighboring pulses at each read
+
+[T-2648 · Does the advantage per mark survive?](../theories/failed/pulse-neighbors.md) · [#4914](https://github.com/DenisSergeevitch/whales2human/pull/4914) · @ivanbaluta. At 10 Hz after second differences, neighboring pulses raised the contrast in all 32 fresh simulations. The isolated contrast was negative. [Plan](pulse-neighbors/plan.md), [replay](../theories/failed/pulse-neighbors.md#replay) and [output](pulse-neighbors/results.txt).
+
 ## Paired interval
 
 [T-3353 result](../theories/failed/paired-interval.md) · [Frozen plan](paired-interval-plan.md) · [Archive search](paired-interval-archive.md)

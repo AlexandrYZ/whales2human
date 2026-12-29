@@ -141,3 +141,151 @@ def record(rate, rep):
     values, centers, counts, ties = map(np.stack, zip(*arms))
     return (terms.changes(values), centers, counts, ties, overlap, moved, shared,
             solo, oriented[:, 0].copy())
+
+
+def per_mark(delta, overlap, once=False):
+    """Retain leading axes. Pool occurrences within each record before division."""
+    weights = np.ones(overlap.shape[-1])
+    if not once:
+        weights[1:-1] = 2
+    means = []
+    for group in (overlap, ~overlap):
+        w = group * weights
+        value = (delta*w).sum(axis=(-2, -1))
+        means.append(value / w.sum() if w.sum() else np.full_like(value, np.nan))
+    return np.stack([*means, means[0] - means[1]], axis=-1)
+
+
+def paired(complete, single):
+    return np.stack([complete, single, complete - single], axis=-1)
+
+
+def measure(full, solo, oriented, overlap, moved, reference):
+    # stream, early, method, draw, block, mark
+    c, s = [per_mark(x.mean(axis=3), overlap) for x in (full, solo)]
+    means = paired(c, s).mean(axis=(1, 2))
+    np.testing.assert_allclose(means[0, :, 0], reference["per mark"], rtol=1e-12, atol=1e-12)
+    listed = paired(c[0], s[0])[..., 2, :]
+    stats = {"by group": means[0], "unrelated": means[1, 2],
+             "early": listed.mean(axis=1), "method": listed.mean(axis=0)}
+    stats["once"] = paired(*[per_mark(x[0].mean(axis=(0, 1, 2)), overlap, once=True)[2]
+                             for x in (full, solo)])
+    stats["same direction"] = per_mark(oriented.mean(axis=(0, 1, 2)), overlap)
+    stats["full contributions"] = reference["listed"]
+    stats["isolated contributions"] = terms.contrasts(*terms.split(windows(solo[0]), windows(overlap)))
+
+    changed = overlap != moved
+    h = full[0] - solo[0]
+    parts = np.stack([np.where(m, h, 0) for m in (~changed, changed)])
+    np.testing.assert_array_equal(parts.sum(axis=0), h)
+    stats["by orientation"] = per_mark(parts.mean(axis=(1, 2, 3)), overlap)
+    np.testing.assert_allclose(stats["by orientation"].sum(axis=0), means[0, :, 2],
+                               rtol=1e-12, atol=1e-12)
+    return stats
+
+
+def summarize(data):
+    full, _, _, _, overlap, moved, _, solo, oriented = data
+    reference, size, counts, ties, gain = terms.summarize(data[:7])
+    rows = [measure(x, y, a, overlap, moved, ref)
+            for x, y, a, ref in zip(full, solo, oriented, reference, strict=True)]
+    size.extend([int(m.sum()) for m in (overlap & moved, overlap & ~moved,
+                                       ~overlap & moved, ~overlap & ~moved)])
+    return rows, size, counts, ties, gain
+
+
+def verdict(contrasts, net, neutral):
+    if not neutral or not np.isfinite(contrasts).all() or not np.isfinite(net).all():
+        return "inconclusive", "inconclusive"
+    c, s, h = [parent.direction(base.interval(x), True) for x in contrasts.T]
+    if c == s == "positive":
+        result = "survives"
+    elif c == "positive" and s == "negative":
+        result = "reverses"
+    elif c == "negative":
+        result = "negative full contrast"
+    else:
+        result = "unresolved"
+    specific = [parent.direction(base.interval(x), True) for x in net.T]
+    if [c, s] != specific[:2] and result in ("survives", "reverses"):
+        result = "inconclusive against unrelated pulses"
+    effect = h if h == specific[2] else "unresolved"
+    return result, effect
+
+
+def runs(label, x, start):
+    if not np.isfinite(x).all():
+        print(label, "unavailable")
+        return
+    omit = (x.sum() - x) / (len(x) - 1)
+    print(label, "by run", terms.fmt(x))
+    print(label, "+ 0 -", *terms.signs(x), "omit", terms.fmt([omit.min(), omit.max()]),
+          "first +/-", (np.flatnonzero(x > 0)[:1] + start).tolist(),
+          (np.flatnonzero(x < 0)[:1] + start).tolist())
+
+
+def report(rows, start, neutral):
+    series = {key: np.stack([r[key] for r in rows]) for key in rows[0]}
+    contrasts = series["by group"][:, 2]
+    net = contrasts - series["unrelated"]
+    for k, name in enumerate(("C", "S", "H")):
+        for i, group in enumerate(("O", "B", "O-B")):
+            terms.show(name + " " + group, series["by group"][:, i, k])
+        terms.show(name + " unrelated", series["unrelated"][:, k])
+        terms.show(name + " net", net[:, k])
+        terms.show(name + " once", series["once"][:, k])
+        for key, labels in (("early", ("F", "G")), ("method", stages.METHODS)):
+            for label, x in zip(labels, series[key][:, :, k].T, strict=True):
+                terms.show(name + " " + label, x)
+        runs(name, contrasts[:, k], start)
+    for key in ("full contributions", "isolated contributions"):
+        for name, x in zip(("O", "B", "sum", "O-B"), series[key].T, strict=True):
+            terms.show(key + " " + name, x)
+    for i, label in enumerate(("O", "B", "O-B")):
+        terms.show("same direction " + label, series["same direction"][:, i])
+        for j, kind in enumerate(("unchanged", "changed")):
+            terms.show("H " + kind + " " + label, series["by orientation"][:, j, i])
+    result, effect = verdict(contrasts, net, neutral)
+    for label, x in zip(("full", "isolated"), contrasts.T[:2], strict=True):
+        sign = parent.direction(base.interval(x), neutral) if np.isfinite(x).all() else "unavailable"
+        print(label, "sign", sign)
+    print("positive contrast across both reads", result, "neighbor effect", effect)
+
+
+def output(rate, start, results):
+    rows, size, counts, ties, gain = zip(*results)
+    if start == 2*N:
+        per, total, points = PREVIOUS[rate]
+        c = [[x["by group"][2, 0] for x in row] for row in rows]
+        diff = [[x["full contributions"][3] for x in row] for row in rows]
+        np.testing.assert_allclose(np.mean(c, axis=0), per, atol=1e-7, rtol=0)
+        np.testing.assert_allclose(np.mean(diff, axis=0), total, atol=1e-7, rtol=0)
+        np.testing.assert_allclose(np.mean(gain, axis=0)*100, points, atol=1e-6, rtol=0)
+        print("#4909 replay passed")
+    print("Hz", rate, "runs", start, "through", start + N - 1)
+    totals = np.sum(size, axis=0)
+    print("Marks O B shared, occurrences O B, windows without O B", *totals[:7])
+    print("Fractions O B", terms.fmt(totals[3:5] / totals[3:5].sum()))
+    print("Over draws O unchanged changed B changed unchanged", *totals[7:])
+    print("Mean and 95% interval. C full, S isolated, H full minus isolated.")
+    for j, op in enumerate(("D2", "I")):
+        print("Hz", rate, op, "first", start, "ties", np.sum(ties, axis=0)[j])
+        ok = terms.controls(np.stack(counts)[:, :, j])
+        terms.show("full accuracy points", np.stack(gain)[:, j]*100)
+        report([r[j] for r in rows], start, ok)
+
+
+def evaluate(key):
+    return summarize(record(*key))
+
+
+def run():
+    with ProcessPoolExecutor(max_workers=6) as pool:
+        for rate in readout.parent.RATES:
+            for start in (2*N, 3*N):
+                keys = ((rate, r) for r in range(start, start + N))
+                output(rate, start, pool.map(evaluate, keys))
+
+
+if __name__ == "__main__":
+    run()
