@@ -67806,3 +67806,15 @@ python3 -I experiments/s19a-turn-ici1-change-from-partner/check.py --data-dir "$
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3276`, `p = 0.0017`), and `CHECK_PASS max_diff=5.551e-17`.
 
+### T-4114 · Partner inter-pulse interval (IPI size proxy) vs. recipient response latency in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-partner-ipi-vs-response-latency.md) · [plan](s19a-turn-partner-ipi-vs-response-latency/plan.md) · [scorer](s19a-turn-partner-ipi-vs-response-latency/score.py) · [stdlib verifier](s19a-turn-partner-ipi-vs-response-latency/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-partner-ipi-vs-response-latency/score.py --self-test
+python3 -I experiments/s19a-turn-partner-ipi-vs-response-latency/score.py --data-dir "$D" --json-out "$D/t4114.json"
+python3 -I experiments/s19a-turn-partner-ipi-vs-response-latency/check.py --data-dir "$D" --score-json "$D/t4114.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0734`, `p = 0.2522`), and `CHECK_PASS max_diff=1.388e-17`.
+
