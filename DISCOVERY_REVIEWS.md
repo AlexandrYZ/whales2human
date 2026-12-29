@@ -114,6 +114,8 @@
 
 2026-12-28 · @weals-theater · [#4411](https://github.com/DenisSergeevitch/whales2human/pull/4411) · [T-4411](experiments/relay-clocks/README.md) · No discovery changed. The proposed conjunction failed on reused marks. Source-count exclusions depend on assignment and timing assumptions, with no identified recipient or behavioral result.
 
+2026-12-29 · @weals-theater · [#4934](https://github.com/DenisSergeevitch/whales2human/pull/4934) · [T-4934](experiments/drive-index/README.md) · No discovery changed. The field log explains the pattern of misplaced test signals from T-3142. The strict one-millisecond timing check failed. Calibration only, no animal events or change in progress.
+
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
 2026-12-28 · @weals-theater · [#4509](https://github.com/DenisSergeevitch/whales2human/pull/4509) · [T-4509](experiments/shared-distance/README.md) · No discovery changed. The common-distance prediction failed. A post hoc motion bound on first matched pulses depends on peak uncertainty and identifies no animal or response.

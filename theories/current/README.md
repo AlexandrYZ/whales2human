@@ -696,6 +696,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-4911 · One gap with two omissions](one-exception.md) A single extra omission can change a stopping guarantee. Count all gaps exceeding the stated limit on independently synchronized records.
 
+[T-4934 · Matching four reference signals to buoy times](drive-index.md) · @weals-theater · [#4934](https://github.com/DenisSergeevitch/whales2human/pull/4934). A cut to the track list explains the T-3142 discrepancy. Arrival time remains open.
+
 [T-4242 · Can all recorders agree on the order and still rule out a reply?](buoy-order.md) Check the time needed to reach the second source. An incorrect match between recorders can also create a false exclusion.
 
 [T-4581 · Which timing exclusions have support on the other microphones?](layered-clock.md) · @astandrik · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581). Seven of 44 layered exclusions passed the eight-mark check. Test the proposed links against independent arrivals near a receiver.
