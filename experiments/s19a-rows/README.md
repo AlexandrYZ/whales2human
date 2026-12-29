@@ -134,7 +134,7 @@ python3 experiments/s19a-rows/replay.py ORIGINALS WORK --page theories/failed/ax
 python3 experiments/s19a-rows/replay.py ORIGINALS WORK --lot 40 --seed 1
 ```
 
-The second line draws 40 of the 2,599 commands and compares each result with the list. Two such draws, with seeds 1 and 2, gave no other result than the list.
+The second line draws 40 of the 2,599 commands and compares each result with the list. Two draws from the list of 29 December, 11:58 UTC, with seeds 1 and 2, gave no other result than the list.
 
 ## Limits
 
