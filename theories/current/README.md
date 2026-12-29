@@ -325,6 +325,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3561 · Eight usable joint file pairs yield no eligible short run for confirmation](dual-confirm.md). Check the second-recorder procedure on independently labeled events with measured visibility.
 
+[T-4547 · Can hidden starts calibrate searches for natural misses?](repeat-search.md) Two ordinary pair types can separate false alarms from both sensitivities under a rank condition and independent passes. · [@weals-theater · #4547](https://github.com/DenisSergeevitch/whales2human/pull/4547)
+
 [T-3879 · Whole-minute matching at Blake](minute-matching.md) · Both rules correctly assigned 173/176 shared decisions across eight dates. Removing partners gave 28 substitutions independently and seven jointly. The comparison passed every single-date omission. The joint rule lost four correct neighbouring links during deletion trials. Test whole-minute assignments against independent timing references with separately constructed track lists, missing partners and extra detections. @eugeneasib · [#3879](https://github.com/DenisSergeevitch/whales2human/pull/3879) Review update. Counting lost neighbours as well as substitutes gives 28 versus 11 errors on 176 removal trials. Requiring no extra neighbour loss fails (0 versus 4).
 
 [T-3588 · Similar bearings leave large uncertainty in horizontal range](bearing-neighbors.md). Test synchronous localizations during a slow-click series with calibrated timing.
@@ -340,6 +342,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3589 · The second channel adds no midpoint hits in ten gaps left quiet on the first](missed-alternates.md). Validate weak-click sensitivity on independently marked intervals before interpreting long gaps. [Both phones missed added pulses in three gaps at half amplitude](../../experiments/quiet-midpoints/README.md).
 
 [T-3882 · Blake lander motion](lander-shift.md) · Across four settings equal weighting of five shared cells gave 41 to 58 false shifts and 55 to 68 detections per 100. All angles with equal track weights gave zero false shifts and 98 to 100 detections. Check independent position and orientation records before applying any correction across 5 November 2019. @eugeneasib · [#3882](https://github.com/DenisSergeevitch/whales2human/pull/3882) Review update. Shared directions with ordinary weights gave 0 false shifts and 95–100 detections per 100. Equal cell weights caused the failure. With both recorders noisy the 705-only fit failed even under ordinary weights.
+
+[T-4555 · Which click has no counterpart?](hidden-click.md) · @weals-theater · [#4555](https://github.com/DenisSergeevitch/whales2human/pull/4555). A unique unmatched position can be a missing click or a false mark. Five of eight natural discrepancies are at the ends.
 
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit.md). Use independently assigned sources and run detection separately at both rates.
 
