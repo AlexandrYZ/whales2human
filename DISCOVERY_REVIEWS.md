@@ -7860,3 +7860,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-28 · @kirill-developer · [#4488](https://github.com/DenisSergeevitch/whales2human/pull/4488) · No discovery changed. [Pacific same-second annotations (`dt == 0 s` vs `dt == 1 s`)](theories/failed/pacific-overlap-lock.md) (`ccfa838f60`): pre-registered `FAIL` (no `0 s -> 1 s` causal jump, `dt1 - dt0 = -0.0143`; `dt==0 s` drop `<= 10 ms` CI `[-0.0028, +0.0892]`). Post-hoc diagnostics note `+0.0579` raw `dt==0 s` excess (`+0.1401` cond. `same_nclicks`, `diff_nclicks` `Duration_r = +0.1902`, `0/1,325` within `0-2 ms`, `67/619` align within `15 ms` after dropping one click; caller identity left open) vs Dominica `S19A` `-0.1264`. Progress bar (`assets/progress.json`) and README discovery table unchanged.
+
+2026-12-29 · @vivogf · [#4833](https://github.com/DenisSergeevitch/whales2human/pull/4833) · No discovery changed. [T03 · Missed May continuations](experiments/may-control/README.md) checks peak selection on reused S04 recordings. Neither missed positive control is recoverable by reordering. The four W01 forecasts and the need for independent boundaries stand.
