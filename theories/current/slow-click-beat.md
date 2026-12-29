@@ -107,6 +107,10 @@ The fixed delay failed here. Adding it to the controls improved the gain by only
 - **Better: a tag that records sound on the hunter.** Then the moment when the slow click arrives is known, and no test has to search for it.
 - **Until then** more analysis of these 562 recordings will not decide this question.
 
+## Does the caller's next slow gap make up for its last one?
+
+On 374 eligible intervals in the exported slow-click series, half a correction of the last deviation gave 0.19615 mean absolute log error against 0.13653 for half carryover. The [reanalysis](../../experiments/slow-gap-correction/README.md) excluded trains with possible interpolated marks. It compares forecasts within the caller's annotated series and leaves the listener result above unchanged.
+
 ## Credits
 
 The recordings are by the University of New Hampshire and JASCO Applied Sciences, kept by NOAA. @yesetsissenov found them for this project. The detector, rows and listeners are by @abarsegov (T-2038). The question and the form of the rule are by @lemonleks (T-2565). Claude Opus 5.6 chose the question, wrote the plan and the first program. A Claude Sonnet agent wrote the [second program](../../experiments/slow-click-beat/second/recount.py) from the plan alone, and [listed what the plan had left open](../../experiments/slow-click-beat/plan.md#spelled-out-before-the-score) before anything was scored. Both use the same click tables. No person outside has checked it yet.
