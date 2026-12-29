@@ -58,6 +58,12 @@ class Rows(unittest.TestCase):
 
     def test_gaps_stop_at_the_first_zero(self): self.assertEqual(T.gaps({"ICI1": ".1", "ICI2": ".2", "ICI3": "0", "ICI4": ".3"}, 5), (.1, .2))
 
+    def test_signs_count_sets_of_one_number_of_clicks(self):
+        import signs
+        row = lambda codas, v, kind="relation": {"kind": kind, "measure_a": "duration", "measure_b": "share of first gap", "first_model": "common pace", "table": "S02", "codas": codas, "beyond_tied": v}
+        rows = [row(f"{n} clicks", "+0.2" if n < 12 else "-0.1") for n in range(3, 13)] + [row("4+ clicks", "+0.5"), row("5 clicks", "+0.5", "level")]
+        got = signs.sets(rows); self.assertEqual(len(got["share of first gap"]), 10); up, n, mean, low, high = signs.count(got["share of first gap"], "beyond_tied"); self.assertEqual((up, n, low, high), (9, 10, -0.1, 0.2)); self.assertAlmostEqual(mean, 0.17)
+
     def test_one_table_from_start_to_end(self):
         """A made-up table: pace only. Every gap goes with duration beyond the plain deal, no ratio does beyond the pace deal"""
         rng = np.random.default_rng(5); U = np.log([.1, .12, .2, .3]); C.B = 60; rows = [T.Coda(0, f"2001-01-{d:02d}", "A" if d % 2 else "B", "5R", tuple(np.exp(U + .3 * rng.normal() + .08 * rng.normal(size=4))), {}) for d in range(1, 25) for _ in range(20)]

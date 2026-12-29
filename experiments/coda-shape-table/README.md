@@ -1,6 +1,6 @@
 # T-NNNN · Which measures of a coda go together?
 
-**The gaps of a coda go together, neighbours most. Whether its shape goes with its duration depends on what we compare the calls with.**
+**The gaps of a coda go together, neighbours most. In longer calls the first gap tends to take a larger share, but no link of shape with duration passes all our checks.**
 
 *A **gap** is the time between two clicks of a **coda**, a short call.* We ask of each pair:
 
@@ -14,12 +14,17 @@
 
 | Simulated calls keep | 2, whole days | 3, inside a type | Both |
 | --- | ---: | ---: | ---: |
-| one common pace | 20 | 6 | 0 |
-| one pace, and neighbours tied more closely (plan: third model) | 11 | 5 | 2 |
+| 1. one common pace | 20 | 6 | 0 |
+| 2. ties that fall with distance, no pace of its own | 0 | 1 | 0 |
+| 3. one pace, and neighbours tied more closely | 11 | 5 | 2 |
 
-Tied neighbours alone make 3 to 8 pairs pass the first line (in 8 simulated tables, 0 in the second). The two are in 8-click Pacific calls: in long ones the first gap takes a larger share, and last / first gap is smaller. But the model fits badly there ([fits](ties.csv)), the Plus-One clan goes the other way, and both fail by place and year (p .09, .05).
+**We ask a pair to pass with models 1 and 3, in both readings. None does.** Tied neighbours alone make 3 to 8 pairs pass with model 1 and none with model 3 (8 simulated tables). Model 2 finds next to nothing, but it also misses links that we put in on purpose, so we do not count with it. We made model 3 after seeing this ([plan](plan.md)).
 
-**Much was known.** @kviz781 found that neighbouring gaps are tied beyond the common pace ([T-2955](../../theories/current/cross-ocean-coda-adjacent-gap-corr.md)) and that the last gap seems to follow the pace less ([T-2631](../../theories/current/cross-ocean-gap-elasticity.md), undecided), and warned that such links hang on the null ([T-2673](../../theories/failed/residual-profile-tempo-coupling.md)).
+The two that pass with model 3 are in 8-click Pacific calls: in long ones the first gap takes a larger share, and last / first gap is smaller. But the model fits badly there ([fits](ties.csv)), the Plus-One clan goes the other way, and both fail by place and year (p .09, .05).
+
+**One direction repeats.** Take calls of one table with the same number of clicks. The longer the call, the larger the share of its first gap: so in 17 of 17 such sets beyond model 3, on average +.17, and in 15 of 15 inside a type. Last / first gap goes the other way in all of them. No other measure is so steady ([all](signs.txt)). We noticed this afterwards, and the sets share days and whales. It needs a rule fixed in advance and new recordings.
+
+**Much was known.** @kviz781 found that neighbouring gaps are tied beyond the common pace ([T-2955](../../theories/current/cross-ocean-coda-adjacent-gap-corr.md)) and that the last gap seems to follow the pace less, the same direction as ours ([T-2631](../../theories/current/cross-ocean-gap-elasticity.md), undecided), and warned that such links hang on the null ([T-2673](../../theories/failed/residual-profile-tempo-coupling.md)).
 
 **This table rests on 173 studies of @kviz781,** each in [the census](census.csv) beside our cell. Our code gives their 203 main numbers within .005.
 
@@ -83,5 +88,5 @@ We raised the link of gap 3 / gap 2 with duration by .3 in simulated tables. The
 ```sh
 cd experiments/coda-shape-table      # D: folder with the five files, names in tables.py. NumPy
 python3 cells.py "$D" scores.json && python3 words.py scores.json cells.csv census.csv
-python3 rule.py "$D" power 2.38e-5   # also: types, family, again. The other programs say in their first lines how to run them
+python3 signs.py cells.csv && python3 rule.py "$D" power 2.38e-5   # also: types, family, again. The other programs say in their first lines how to run them
 ```
