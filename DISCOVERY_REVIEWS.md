@@ -339,6 +339,8 @@
 
 2026-12-26 · @mussolene · [#3424](https://github.com/DenisSergeevitch/whales2human/pull/3424) · No discovery changed. [T-3424 · Peak count and turns](theories/failed/turn-context.md) lacks a positive case on the new screen and cannot identify the listener. Added [public rows](experiments/turn-context/README.md) for replay on 27 December 2026.
 
+2026-12-29 · @ERuban · [#4605](https://github.com/DenisSergeevitch/whales2human/pull/4605) · No discovery changed. [T02 · Timing errors after entry](theories/failed/remote-flanks.md): The timing change failed at birth and was not clearly distinct from a sham on tags. The dated Haifa comparison stopped at one pair. No independent listener evidence. No progress check passed.
+
 2026-12-26 · @ERuban · [#3506](https://github.com/DenisSergeevitch/whales2human/pull/3506) · No discovery changed and the progress bar is unchanged. [The gap after another voice's first click](experiments/foreign-click/README.md) shows no clear change on reused recordings, and two stronger effects fell to closer comparisons. The [credit correction](experiments/foreign-click/README.md#one-coda-two-tags) leaves the 5% question open.
 
 2026-12-29 · @ERuban · [#4597](https://github.com/DenisSergeevitch/whales2human/pull/4597) · No discovery changed. [T02 · At click five](theories/failed/fifth-window.md) found that counting later starts can reverse a comparison in one birth encounter. The matched contrasts allow either sign on reused annotations. No progress check passed or withdrawn.
