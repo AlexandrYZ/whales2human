@@ -349,8 +349,6 @@
 
 2026-12-29 · @ERuban · [#4597](https://github.com/DenisSergeevitch/whales2human/pull/4597) · No discovery changed. [T02 · At click five](theories/failed/fifth-window.md) found that counting later starts can reverse a comparison in one birth encounter. The matched contrasts allow either sign on reused annotations. No progress check passed or withdrawn.
 
-2026-12-29 · @crimeacs with Claude Code · [#5011](https://github.com/DenisSergeevitch/whales2human/pull/5011) · No discovery changed and the progress bar is unchanged. The [literature map](LITERATURE.md) gains 16 works, 12 of them read from the abstract alone and marked so in their rows, and 4 read in full. They add limits on placing a caller, controls and rival explanations for tests here, and no evidence about a sperm whale listener. Nothing was tested, so the README discovery table stays as it is.
-
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3537](https://github.com/DenisSergeevitch/whales2human/pull/3537) · No discovery changed. [T-3537](experiments/ble-ais-overlap/README.md) No local AIS coverage was demonstrated. Vessel presence and geometry remain unresolved.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3541](https://github.com/DenisSergeevitch/whales2human/pull/3541) · No discovery changed. [T-3541](experiments/ship-separation/README.md) Allowing 3° errors erases the conservative guarantee for the closest pair. No ship, clock or position measured.
@@ -7487,6 +7485,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-27 · @lwroo · [#3869](https://github.com/DenisSergeevitch/whales2human/pull/3869) · No discovery changed. The [failed forecast](theories/failed/next-mark.md) scores an imposed mask, not a response or a natural pause.
 
 2026-12-28 · @lwroo · [#4564](https://github.com/DenisSergeevitch/whales2human/pull/4564) · No discovery changed. [T-2165](experiments/id-partialstream.md#which-marks-need-a-second-look) checks which intervals can be compared on the same worksheets, not whether callers adjusted their timing.
+
+2026-12-29 · @crimeacs with Claude Code · [#5011](https://github.com/DenisSergeevitch/whales2human/pull/5011) · No discovery changed and the progress bar is unchanged. The [literature map](LITERATURE.md) gains 16 works, 12 of them read from the abstract alone and marked so in their rows, and 4 read in full. They add limits on placing a caller, controls and rival explanations for tests here, and no evidence about a sperm whale listener. Nothing was tested, so the README discovery table stays as it is.
 
 2026-12-26 · [#3616](https://github.com/DenisSergeevitch/whales2human/pull/3616) · @lebedevilya · No discovery changed and the progress bar is unchanged. [T-3616](theories/current/marking-error-4click.md): the usual marking error of 2.8 ms per click cannot turn a fixed-percentage error into the fixed-ms score of T-2124. In the Mediterranean 8 ms as planned, 6 ms with short gaps allowed (7 and 5 ms without 2006-08-09) reaches it, but with the scatter in the wrong gaps: the last gap then holds 39 to 40% of the squared error against 53% in the real calls (added after scoring). So one fixed percentage plus equal marking errors does not describe these calls at any tested level that reaches the score. Percentages that differ by gap position, a few large misses and mixed rhythms stay open. The marks of that catalogue were never measured.
 
