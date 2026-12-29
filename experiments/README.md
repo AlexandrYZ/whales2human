@@ -11019,6 +11019,8 @@ give a 95% t interval of +7.0 to +14.6 points over nine dates and
 
 [T-3557 · Result](../theories/failed/clicks-without-direction.md) · [Plans, inputs and commands](clicks-without-direction/README.md) · [Replay without field data](clicks-without-direction/test_method.py). Reuse the T-2648 dates. Expect 1,387/2,445 gap orders and 1,717/3,069 recording lists correct for magnitude. With the full fit, shifting magnitude alone gives 58.95% for order and shifting direction alone 54.43%. [When both lists are active](clicks-without-direction/README.md#two-trains-at-once) check each sensor separately.
 
+[Concurrent pace fallback](concurrent-pace-fallback/README.md) recombines the published overlap counts offline. Run `python -I experiments/concurrent-pace-fallback/score.py` and `python -I experiments/concurrent-pace-fallback/check.py`. On four reused dates expect 440/594 for fallback, 398/594 for pace and 429/594 for joint acceleration. The every-date requirement failed.
+
 ## Does a sensor trace follow the 55 marks shared with the boat?
 
 [T-2648](shared-run/README.md) · [#4621](https://github.com/DenisSergeevitch/whales2human/pull/4621) · @ivanbaluta. On 10 April 2015 the first 48 shared marks on 100b lost to reversed gaps on both clocks. Moving one click later changed the answer. [Plan](shared-run/plan.md) and [replay](shared-run/README.md#replay) with S120, S429C and S06.
