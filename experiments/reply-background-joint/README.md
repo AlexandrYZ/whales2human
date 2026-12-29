@@ -28,3 +28,11 @@ python -I experiments/reply-background-joint/check.py
 ```
 
 The scorer verifies the pinned plan's SHA-256 and inverts the three table moments using rational arithmetic. The independent check enumerates all spontaneous and added-call outcomes, solves the four-cell mixture directly, and verifies the bound by the inequality above. Expect `minimum common high occupancy: 53/80` and `independent exact bound and joint table verified: 53/80 261/640 139/640 99/640 141/640`.
+
+## Post hoc check with residual dependence
+
+[Review by @eugeneasib](https://github.com/DenisSergeevitch/whales2human/pull/4925#issuecomment-8183610090) gives a sharp sensitivity result at the original rates `L = 1/8` and `H = 5/8`. Keep the conditional marginal probabilities `p` and `q` and let the occupancy indicators have covariance within each pair of states. Since `p(q − L) ≤ H(q − L)`, the matched marginals imply `E[pq] ≤ 135/640`. The joint target is `141/640`, so the mean within-state covariance must be at least **3/320**.
+
+That bound is attainable with state weights `(3/8, 1/8, 0, 1/2)` in the order above. In each state, increase the two diagonal probabilities by `3/320` and decrease the two off-diagonal probabilities by the same amount. All cells stay nonnegative, the marginal probabilities are unchanged, and the mixture reproduces the exact target table. The `53/80` threshold above applies under conditional independence. A field comparison would need to measure residual dependence within activity strata in addition to calibrating occupancy rates. This extension uses synthetic probabilities only.
+
+Run `python -I experiments/reply-background-joint/followup.py` from the repository root. The [standalone exact check](followup.py) verifies the bound and the witness. Expect `sharp mean within-state covariance: 3/320`.
