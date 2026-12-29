@@ -132,6 +132,8 @@
 
 2026-12-28 · @weals-theater · [#4497](https://github.com/DenisSergeevitch/whales2human/pull/4497) · [T-4497](experiments/three-roles/README.md) · No discovery changed. The ambiguity concerns a population sign under transition-dependent mark errors, with no verified source assignments or listener evidence.
 
+2026-12-29 · @SeiOkami with OpenAI Codex · [#4647](https://github.com/DenisSergeevitch/whales2human/pull/4647) · No discovery changed. [Named-peer catalogue weighting](experiments/catalogue-same-unit-named-partner-history/README.md) fell short of its forecast benchmark on reused historical labels. No contact or hearing was measured.
+
 2026-12-28 · @eugeneasib with OpenAI Codex · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) · No discovery changed. [T-4573](theories/current/pulse-lag-continuity.md) is a synthetic methods audit. On 4,096 pairs at noise SD 0.10, 3,886 correct continuations under separation become 3,886 false continuations at equal projection with an invalid guarantee. No biological evidence or progress change.
 
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
