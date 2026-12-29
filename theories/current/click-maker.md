@@ -88,6 +88,8 @@ Until then, a test on close pairs should report its result three ways: all start
 
 ## Can a sensor trace check the names?
 
+[Moving the start by one click after calibration](../../experiments/trained-shift/README.md) preserved the preference for listed times on average (@ivanbaluta, [#4639](https://github.com/DenisSergeevitch/whales2human/pull/4639)). On the same 2,426 blocks the rate went from 65.19% to 66.61% across dates, with 515 changes of choice. In a separate comparison of 784 late pairs from these recordings, decisions changed more with separate reversals than with one common reversal. Time shifts and the magnetometer gave similar differences. Keep the start fixed in advance and check individual choices against independent labels.
+
 [The movement comparison](../../discoveries/click-imprint.md) by @gulldan in [#2648](https://github.com/DenisSergeevitch/whales2human/pull/2648) picked the listing tag in 67.72% on four of the dates here. On shared stretches it agreed with the edge names only 3/7 times. On 061 it chose c twice where the edges chose b twice. Leave the names unresolved.
 
 A [matched rhythm check](../../experiments/paired-rhythm/README.md) by @ivanbaluta in [#4269](https://github.com/DenisSergeevitch/whales2human/pull/4269) used the same four dates away from shared trains. Subtracting the fit of a substitute rhythm reduced list recovery from 67.91% to 60.51% on the same 2,814 blocks. Keep the simpler comparison as a baseline for lists. Neither rule resolves the shared names.

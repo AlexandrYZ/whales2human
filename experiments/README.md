@@ -10971,6 +10971,8 @@ Expect 1,407 pairs. The difference in gains over shifted timing is
 
 ## Order of search clicks on a tag
 
+[T-2648 · Moving a trained window by one click](trained-shift/README.md) · [#4639](https://github.com/DenisSergeevitch/whales2human/pull/4639) · @ivanbaluta. On 2,426 matched blocks the average preference held at both starts while 515 decisions changed. [Plan](trained-shift/plan.md) and [replay](trained-shift/README.md#replay).
+
 [T-4003 · Order inside one coda](coda-imprint/README.md) · [Plan](coda-imprint/plan.md) · [Replay](coda-imprint/README.md#replay) · [Result](../theories/failed/coda-imprint.md). A planted search trace needed about 2.59 times its fitted amplitude to reach 60% on 430 schedules.
 
 [T-2648 · Moving a window by one click](one-click-shift/README.md) · [#4628](https://github.com/DenisSergeevitch/whales2human/pull/4628) · @ivanbaluta. On seven other dates after excluding 10 April 2015, separate reversals changed 13.79% of decisions against 8.59% with one common reversal. [Plan](one-click-shift/plan.md) and [replay](one-click-shift/README.md#replay).
