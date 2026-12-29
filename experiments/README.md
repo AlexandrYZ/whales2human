@@ -5536,6 +5536,39 @@ with waveform support. Inputs are checked against [launch](inputs.sha256),
 [later](recipient-pace.sha256), [extra sheets](sensor-shape.sha256)
 and [audio](may-audio.sha256) hashes.
 
+### Local mean check
+
+[T-1741 follow-up](../theories/current/count-repeat-transfer.md#what-changes-when-we-subtract-the-local-mean)
+· [Plan](count-surprise/offset-plan.md). Use the same [training inputs](#opening-mismatch-and-count-change)
+and the S04 files from [the transfer](#count-repetition-on-later-recordings).
+No S19A or later motion files needed. Uses the original dialogue CSV,
+seven training sensor files, the first sheet of each of 17 workbooks
+and nine mono FLACs, all hash checked. For a smaller download use only
+these [S04 names](audio-caller-check-files.tsv) under `$D/S04`. Expand
+`140b 11` as `sw140b_Coda_11`, with the extensions shown.
+
+| Tag | .xls | .flac |
+|---|---|---|
+| 140a | 2, 3, 15, 16 | none |
+| 140b | 11–14, 25 | 11–13, 25 |
+| 143a | 1–7, 9 | 2–5, 7 |
+
+Run from the repository root in a Python 3.12 virtual environment.
+
+```sh
+python3 -m pip install numpy==2.6.0 scipy==1.18.1 xlrd==2.0.2 soundfile==0.14.0
+python3 -I experiments/count-surprise/test_offset.py
+python3 -I experiments/count-surprise/offset.py "$D" --details
+```
+
+Expect eight synthetic tests. The 42 case lines give date, recording,
+B/A/return rows (header 1), repeat, both probabilities, 30 ms opening
+flag and three raw/centered pairs of five-bit masks (0, +30, −30 ms).
+Within each mask read B1, B2, A1, A2, return start. Expect 20 complete
+turns raw and 41 centered, equal-date gains −.002640 and +.015607.
+The 22 reused lines identify each repeated position by file, zero-based
+sample and number of uses. Omit `--details` for summaries, single-clip omissions and subset limits.
+
 ### Opening conflicts
 
 [T-1741 audit](../theories/current/count-conflicts.md) · [Plan and pins](count-surprise/conflict-plan.md).
