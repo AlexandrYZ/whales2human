@@ -2,7 +2,7 @@
 
 **One coda is a hint, not a name.** It can help choose between whales on a list, but much depends on which whales they are. In an exploratory test two family members were told apart with a score of 80%, against 50% by guessing, but in a later check without one whale it was 51%. In the other whale tests rhythm added little to a coda's duration or click count. One coda may hint at the family. For a day of codas, click count and duration do nearly as well as the full rhythm. One coda scored 45% among seven Pacific clans, against 14% by guessing, but the clans were named from codas, so part of that may be built in. Tables from two seas differ, and so do their clans, teams and marking. Use this to make comparisons fair, not to name a caller.
 
-[T-99999](https://github.com/DenisSergeevitch/whales2human/pull/99999) · @egbred with Claude Code · 29 December 2026 · Summary of 26 study pages, no new result
+[T-4987](https://github.com/DenisSergeevitch/whales2human/pull/4987) · @egbred with Claude Code · 29 December 2026 · Summary of 26 study pages, no new result
 
 A *coda* is a short pattern of clicks. A *unit* is a family group, a *clan* many units that share codas. `5R1` is five even clicks, `1+1+3` two slow and three quick ones. **New days** means whole days kept out of training, not new whales.
 
