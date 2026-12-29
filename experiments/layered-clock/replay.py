@@ -91,6 +91,13 @@ def run(parent, cache, out, network=False, detail=False, lean=None, timing_only=
     if timing_only:
         print("Timing check complete", flush=True)
         return
+    table = out / "side-marks.tsv"
+    step("export_sides", deps, data, wave, table)
+    if table.read_bytes() != (HERE / table.name).read_bytes().replace(b"\r\n", b"\n"):
+        raise ValueError("Side measurements differ from the published table")
+    step("recount", table)
+    if detail:
+        step("check_sides", deps, data, wave)
     for name, target, paths in [
         ("acoustic", "waves.json", [deps, data, wave]),
         ("angle", "angles.json", [deps, data, wave]),

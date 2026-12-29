@@ -7,6 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from acoustic import features, assess
+from export_sides import rounded
 
 
 class LocalSignals(unittest.TestCase):
@@ -44,6 +45,12 @@ class LocalSignals(unittest.TestCase):
     def test_gap(self):
         for x in (self.noise, np.ones((4, 8000)), self.signal([(1, 950), (2, 935)])):
             self.assertFalse(any(assess(*features(x)).values()))
+
+    def test_rounding_cannot_promote_a_measurement(self):
+        for value, cut in [(0.5499999, 0.55), (2.9999999, 3), (10**0.65 - 1e-7, 10**0.65)]:
+            with self.assertRaises(ValueError):
+                rounded([value], [cut])
+        self.assertEqual(rounded([0.55, -0.6], [0.55]), ("0.55000", "-0.60000"))
 
     def test_boundaries(self):
         self.assertFalse(assess([0, 3, 3, 0], [0.55 - 1e-9, 0, 0, 0, 0, 0])["sides"])
