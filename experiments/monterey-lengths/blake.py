@@ -1,6 +1,6 @@
 """Can lengths.py measure small whales? Sixty recordings of Blake Escarpment, where ../adeon/length.py measured whales of all sizes with four hydrophones. Here only the first one is used
 
-python3 blake.py [PROCESSES]   fetches 1.3 GB from NOAA's archive and keeps no sound
+python3 blake.py [PROCESSES]   fetches 1.3 GB from NOAA's archive and keeps no sound. Writes blake.csv into the folder from which it is called, never into the repository
 
 It needs ../../tools/raven-detector, https://github.com/DenisSergeevitch/whales2human/pull/4598
 """
@@ -42,12 +42,13 @@ def one(name):
 
 
 if __name__ == "__main__":
+    out = l.new("blake.csv")
     known = pd.read_csv(HERE.parent / "adeon" / "length-development.csv")
     known = known[(known.clear == 1) & (known.clicks >= 150)]
     names = known.groupby("recording").size().sample(60, random_state=3).sort_index().index
     with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 2) as pool:
         q = pd.DataFrame([r for rows in pool.map(one, names) for r in rows], columns=["recording", "alone", "loud", "spacing"])
-    q.round({"spacing": 3}).to_csv(HERE / "blake.csv", index=False)
+    q.round({"spacing": 3}).to_csv(out, index=False)
     k = known[known.recording.isin(names)]
     print(f"{len(names)} recordings with {len(k)} whales of known spacing, {k.spacing.min():.1f} to {k.spacing.max():.1f} ms, middle {k.spacing.median():.1f}")
     for title, x in (("trains that stand alone, as off Monterey", q[q.alone]), ("even trains with company let in", q)):

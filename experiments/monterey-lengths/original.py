@@ -1,6 +1,6 @@
 """Do MBARI's original recordings, 256,000 samples a second, give the same spacing? Added after the count
 
-    python3 original.py TABLES OUT   one train of each of the days that lengths.py pulses takes, 46 MB each. Writes original.csv
+    python3 original.py TABLES OUT   one train of each of the days that lengths.py pulses takes, 46 MB each. Writes original.csv into the folder from which it is called, never into the repository
     python3 original.py              what original.csv says, no download
 
 Another sound and another way: the method of T-2222 by @rskvazh, ../adeon_wideband_ipi_extract.py. Of the minute around the middle of the train the loudest clicks, up to 150, not only those of the train, 1.8 to 32 kHz: mean cepstrum plus half the mean autocorrelation of the envelope. Told are the highest peak of all between 2 and 10 ms and the highest between 7 and 9.6 ms.
@@ -103,8 +103,7 @@ def one(row):
     return row.date, round(row.begin, 2), round(row.spacing, 2), n, *((np.nan, np.nan) if v is None else (highest(v, 2, 10), highest(v, 7, 9.6))), *piece
 
 
-def tell():
-    o = pd.read_csv(HERE / "original.csv")
+def tell(o):
     g = o[o.highest_ms.notna()]
     at, own = g["highest_7_to_9.6_ms"].to_numpy(), g.spacing_ms.to_numpy()
     near = np.abs(at[:, None] - own[None]) < 0.105  # both have two digits
@@ -115,9 +114,12 @@ def tell():
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
+        out = l.new("original.csv")
         q = l.read(l.listed(pathlib.Path(sys.argv[1]), "2015-08-01", "2018-12-09"), pathlib.Path(sys.argv[2]))
         s = l.best(q).sort_values("loud", ascending=False).groupby("date").head(1).sort_values("date")
         with ThreadPoolExecutor(2) as pool:
             o = pd.DataFrame(pool.map(one, s.itertuples()), columns=["date", "begin_s", "spacing_ms", "loud_clicks", "highest_ms", "highest_7_to_9.6_ms", "file", "first_byte", "last_byte", "sha256"])
-        o.to_csv(HERE / "original.csv", index=False)
-    tell()
+        o.to_csv(out, index=False)
+    else:
+        o = pd.read_csv(HERE / "original.csv")
+    tell(o)

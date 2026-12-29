@@ -10,6 +10,8 @@
     python3 lengths.py again                                 do the lengths come back in other visits? From whales.csv, added after the count
     python3 lengths.py recount                               both counts from trains.csv alone, in seconds, added after the count
 
+Tables are written into the folder from which a program is called, never into the repository. What is counted from tables is read from those in this folder.
+
 TABLES is the folder data/BLED of github.com/woestreich/cachalot_seasonal, commit 3b83f194c4, or tables made alike, IN the folder with their presence.csv.
 
 A click of a sperm whale is a series of pulses. The time from one to the next is the time that sound needs through the head and back, so it grows with the body. The mean cepstrum of many clicks has a peak at this time, the spacing. Method of ../adeon/length.py by @abarsegov, for one hydrophone.
@@ -41,6 +43,13 @@ LAG = LAG[KEEP]
 MOST, LOUD, CLICKS = 24, 12, 16  # trains of a day, dB over the sound 60 ms before, clicks of a train that are so loud
 LOW, HIGH, HALVES = 1.9, 12, 0.08  # ms: where the peak may lie, how well odd and even clicks must agree
 TRAINS, WIDE, LARGE = 3, 0.3, 7  # a whale is measured by three trains of a day within 0.3 ms. 7 ms is 14.5 or 14.9 m, females do not grow so long
+
+
+def new(name):
+    """Where a table or a picture goes: into the folder from which we are called, never into the repository"""
+    if pathlib.Path.cwd().is_relative_to(HERE.parents[1]):
+        sys.exit("Call this from a folder outside the repository, the result is written there")
+    return pathlib.Path.cwd() / name
 
 
 def metres(spacing):
@@ -275,6 +284,7 @@ def tell(q, times=10000):
 
 def quiet(files, inputs):
     """Loud sounds on days without whales as published: five stretches of 40 s a day with 12 finds or more. Writes quiet.csv"""
+    out = new("quiet.csv")
     p = pd.read_csv(inputs / "presence.csv")
     empty = set(p.date[p.yn == 0])
     files = [f for f in files if name(f) in empty]
@@ -294,7 +304,7 @@ def quiet(files, inputs):
 
     with ThreadPoolExecutor(6) as pool:
         q = pd.DataFrame([r for day in pool.map(one, files) for r in day], columns=["date", "second", "loud_sounds", "spacing_ms"])
-    q.round({"spacing_ms": 3}).to_csv(HERE / "quiet.csv", index=False)
+    q.round({"spacing_ms": 3}).to_csv(out, index=False)
     q = q[q.loud_sounds >= CLICKS]
     print(f"{len(q)} stretches with {CLICKS} loud sounds or more on {q.date.nunique()} days without whales: {q.spacing_ms.notna().sum()} with a spacing, {(q.spacing_ms >= LARGE).sum()} of {LARGE} ms and more")
 
@@ -437,15 +447,16 @@ def again(times=10000):
 
 def write(folder, parts):
     """Every train and every day with a measured whale, for others to use"""
+    trains_csv, whales_csv = new("trains.csv"), new("whales.csv")
     q = pd.concat([read(listed(folder, first, last), pathlib.Path(out)).assign(part=f"{first[:4]} to {last[:4]}") for out, first, last in parts])
     t = q[["date", "begin", "end", "pace", "loud", "spacing", "part"]].set_axis(["date", "begin_s", "end_s", "pace_s", "loud_clicks", "spacing_ms", "part"], axis=1)
-    t.astype({"loud_clicks": int}).round({"begin_s": 2, "end_s": 2, "pace_s": 5, "spacing_ms": 6}).to_csv(HERE / "trains.csv", index=False)
+    t.astype({"loud_clicks": int}).round({"begin_s": 2, "end_s": 2, "pace_s": 5, "spacing_ms": 6}).to_csv(trains_csv, index=False)
     d = pd.concat([measured(x).assign(part=k) for k, x in q.groupby("part")]).reset_index()
     rest = [whale(x[(x - at).abs() > WIDE]) for x, at in ((q.spacing[q.date == a], b) for a, b in zip(d.date, d.spacing))]  # another time that three other trains share
     d["also_ms"], d["also_trains"] = [a for a, _ in rest], [n for _, n in rest]
     d = d.assign(season=np.where(d.winter, "November to April", "May to October"), length_2011_m=5.736 + 1.258 * d.spacing, length_2021_m=8.593 + 0.9016 * d.spacing).rename(columns={"spacing": "spacing_ms"})
     d.loc[d.spacing_ms < LARGE, ["length_2011_m", "length_2021_m"]] = np.nan  # the short ones may be no whales
-    d[["date", "season", "spacing_ms", "trains", "length_2011_m", "length_2021_m", "also_ms", "also_trains", "part"]].round({"spacing_ms": 2, "also_ms": 2, "length_2011_m": 1, "length_2021_m": 1}).to_csv(HERE / "whales.csv", index=False)
+    d[["date", "season", "spacing_ms", "trains", "length_2011_m", "length_2021_m", "also_ms", "also_trains", "part"]].round({"spacing_ms": 2, "also_ms": 2, "length_2011_m": 1, "length_2021_m": 1}).to_csv(whales_csv, index=False)
     print(len(t), "trains,", len(d), "days with a measured spacing,", int((d.spacing_ms >= LARGE).sum()), f"of them {LARGE} ms or more, in the months", sorted(set(d.date[d.spacing_ms >= LARGE].str[5:7])))
     print("a second time on", int((d.also_trains > 0).sum()), "days, on", int(((d.also_ms >= LARGE) & (d.spacing_ms < LARGE)).sum()), "of them only the second is large, on", int(((d.also_ms >= LARGE) & (d.spacing_ms >= LARGE)).sum()), "both are")
 

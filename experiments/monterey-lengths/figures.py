@@ -1,4 +1,4 @@
-"""The two pictures of README.md
+"""The two pictures of README.md, written into the folder from which this is called, never into the repository
 
 python3 figures.py pulses TABLES   fetches the trains of the four days with the most measured trains again and writes pulses.csv: energy after the loudest pulse, one column for each train
 python3 figures.py draw            pulses.png from pulses.csv, trains.csv and whales.csv, whales.png from whales.csv
@@ -13,6 +13,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+
+import lengths as l  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 WINTER, SUMMER, INK = "#1f5fa8", "#c2410c", "#334155"
@@ -35,15 +37,14 @@ def richest():
 if sys.argv[1] == "pulses":
     from concurrent.futures import ThreadPoolExecutor
 
-    import lengths as l
-
+    table = l.new("pulses.csv")
     files, out = {l.name(f): f for f in l.listed(pathlib.Path(sys.argv[2]), "2015-08-01", "2022-12-30")}, {}
     known = pd.read_csv(HERE / "trains.csv")
     for d in richest():
         c = [t for t, n in zip(l.taken(l.trains(files[d])), known.loud_clicks[known.date == d]) if n >= l.CLICKS]
         with ThreadPoolExecutor(6) as pool:
             out |= {f"{d} {t[0]:.2f}": 10 * np.log10(e[416:752]) for t, e in zip(c, pool.map(lambda t: l.around(d, t), c))}  # 1 to 22 ms
-    pd.DataFrame({"ms": np.arange(16, 352) / l.FS * 1000} | out).round({"ms": 4} | dict.fromkeys(out, 1)).to_csv(HERE / "pulses.csv", index=False)
+    pd.DataFrame({"ms": np.arange(16, 352) / l.FS * 1000} | out).round({"ms": 4} | dict.fromkeys(out, 1)).to_csv(table, index=False)
     sys.exit()
 
 plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False, "text.color": INK, "axes.labelcolor": INK, "axes.edgecolor": "#94a3b8", "xtick.color": INK, "ytick.color": INK})
@@ -70,7 +71,7 @@ for a, d in zip(ax, richest()):
 ax[0].set_ylabel("Trains of clicks, the earliest on top, hour in UTC")
 fig.supxlabel("Milliseconds after the loudest pulse of the click", fontsize=11, color=INK)
 fig.tight_layout()
-fig.savefig(HERE / "pulses.png", dpi=110)
+fig.savefig(l.new("pulses.png"), dpi=110)
 
 w = w[w.spacing_ms >= 7]
 fig, a = plt.subplots(figsize=(9, 4.6))
@@ -94,4 +95,4 @@ b.set(ylabel="From pulse to pulse, ms", yticks=[4, 5, 6, 7, 8, 9])
 b.spines["right"].set_visible(True)
 b.spines["right"].set_color("#94a3b8")
 fig.tight_layout()
-fig.savefig(HERE / "whales.png", dpi=110)
+fig.savefig(l.new("whales.png"), dpi=110)

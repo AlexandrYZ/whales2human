@@ -75,26 +75,32 @@ For each train we looked for a time that comes back inside its clicks, once in t
 
 ## Run it
 
+Tables, pictures and sound go into the folder in which you stand. Take a new one outside the repository, the programs refuse to write into it.
+
 ```sh
-# from the tables here, no download
-python3 lengths.py recount                              # the count, and the years before it
-python3 lengths.py hours && python3 lengths.py again && python3 original.py && python3 figures.py draw
+P=/where/you/have/whales2human/experiments/monterey-lengths
+mkdir /tmp/monterey-lengths && cd /tmp/monterey-lengths
+
+# from the tables of the repository, no download
+python3 $P/lengths.py recount                              # the count, and the years before it
+python3 $P/lengths.py hours && python3 $P/lengths.py again && python3 $P/original.py && python3 $P/figures.py draw
 
 # from the sound
 git clone https://github.com/woestreich/cachalot_seasonal && git -C cachalot_seasonal checkout 3b83f194c4
 T=cachalot_seasonal/data/BLED
-python3 lengths.py pull $T open 2015-08-01 2018-12-09   # 4 GB
-python3 lengths.py tell $T open 2015-08-01 2018-12-09
-python3 lengths.py pull $T new 2019-01-01 2022-12-30    # 5 GB
-python3 lengths.py tell $T new 2019-01-01 2022-12-30
-python3 lengths.py write $T open 2015-08-01 2018-12-09 new 2019-01-01 2022-12-30
-python3 lengths.py pulses $T open 2015-08-01 2018-12-09
-python3 lengths.py trace $T new 2019-01-01 2022-12-30 8.6
-python3 lengths.py quiet $T cachalot_seasonal/outputs/files/acoustic_outputs 2015-08-01 2018-12-09
-python3 original.py $T open                             # 1.5 GB
-python3 figures.py pulses $T
-python3 blake.py                                        # 1.3 GB
-python3 ../monterey-sizes/between.py $T slow-trains.csv 2019-01-01 2022-12-30
+python3 $P/lengths.py pull $T open 2015-08-01 2018-12-09   # 4 GB
+python3 $P/lengths.py tell $T open 2015-08-01 2018-12-09
+python3 $P/lengths.py pull $T new 2019-01-01 2022-12-30    # 5 GB
+python3 $P/lengths.py tell $T new 2019-01-01 2022-12-30
+python3 $P/lengths.py write $T open 2015-08-01 2018-12-09 new 2019-01-01 2022-12-30
+cmp trains.csv $P/trains.csv && cmp whales.csv $P/whales.csv
+python3 $P/lengths.py pulses $T open 2015-08-01 2018-12-09
+python3 $P/lengths.py trace $T new 2019-01-01 2022-12-30 8.6
+python3 $P/lengths.py quiet $T cachalot_seasonal/outputs/files/acoustic_outputs 2015-08-01 2018-12-09
+python3 $P/original.py $T open                             # 1.5 GB
+python3 $P/figures.py pulses $T
+python3 $P/blake.py                                        # 1.3 GB
+python3 $P/../monterey-sizes/between.py $T slow-trains.csv 2019-01-01 2022-12-30
 ```
 
 numpy, scipy, pandas, numba, matplotlib. `blake.py` needs [this detector](https://github.com/lemonleks/whales2human/blob/59229ba324/tools/raven-detector/raven_detector.py) in `../../tools/raven-detector`, and the SHA-256 of its recordings are in [`../dive-starts/recordings.csv`](../dive-starts/recordings.csv). [What each step printed](told.txt).
