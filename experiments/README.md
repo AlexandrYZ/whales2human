@@ -3775,10 +3775,6 @@ python3 -I experiments/three-tag-history/check.py DATA
 
 [T-2924 · How many distinct delay paths survive a simultaneous coda screen off Hawaii?](overlap-directions/README.md) · [Result](../theories/failed/overlap-directions.md)
 
-## Does a sensor trace follow the 55 marks shared with the boat?
-
-[T-2648](shared-run/README.md) · [#4621](https://github.com/DenisSergeevitch/whales2human/pull/4621) · @ivanbaluta. On 10 April 2015 the first 48 shared marks on 100b lost to reversed gaps on both clocks. Moving one click later changed the answer. [Plan](shared-run/plan.md) and [replay](shared-run/README.md#replay) with S120, S429C and S06.
-
 ## T-2547 Names from photographs
 
 [Result](../theories/failed/photo-names.md) · [plan and later notes](photo-names/plan.md) · [program](photo-names/names.py), [counts](photo-names/design.txt), [made-up whales](photo-names/simulation.txt), [score](photo-names/output.txt) · [recount](photo-names/recount.py), [output](photo-names/recount.txt) · [after the score](photo-names/after.py), [output](photo-names/after.txt) · [review by a second agent](photo-names/check.py), [output](photo-names/check.txt) · [after the review](photo-names/review.py), [output](photo-names/review.txt).
@@ -10828,6 +10824,10 @@ python -I experiments/third-list/run.py "$D/S429C/clall.txt" "$D/S06"
 Expect six tests, 737 pairs, `Control checks True` and
 `Observed checks False`. The mean ranking gain was 8.88 points
 but the rule lost 1.44 points on 31 March.
+
+## Does a sensor trace follow the 55 marks shared with the boat?
+
+[T-2648](shared-run/README.md) · [#4621](https://github.com/DenisSergeevitch/whales2human/pull/4621) · @ivanbaluta. On 10 April 2015 the first 48 shared marks on 100b lost to reversed gaps on both clocks. Moving one click later changed the answer. [Plan](shared-run/plan.md) and [replay](shared-run/README.md#replay) with S120, S429C and S06.
 
 ## Motion at search clicks
 
