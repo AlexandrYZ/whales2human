@@ -169,7 +169,7 @@ This page, the plan's note, SOURCES.md, LOG.md, DISCOVERY_REVIEWS.md and the PR 
 
 ## Downloader correction (2026-12-29)
 
-`narwhal_pairs.py` and `fetch_narwhal.py` replaced a file of the same name whose contents differed, although the instructions said that files are fetched only if missing. @DenisSergeevitch found this in review. Both now reuse a verified file, stop with an explanation at any other file of that name and leave it unchanged, and never replace a file that appears during a download. [`check_downloaders.py`](archive_screen_2/check_downloaders.py) tests this offline, including an unrelated `README.md` that stays byte-identical. No count changes: the files behind this page passed the same MD5 checks.
+`narwhal_pairs.py` and `fetch_narwhal.py` replaced a file of the same name whose contents differed, although the instructions said that files are fetched only if missing. @DenisSergeevitch found this in review. Both now look at all their file names before any download. They reuse a verified file, stop with an explanation at any other file of that name and leave it unchanged, and never replace a file that appears during a download. `beluga_heads.py` had the same fault and now stops too. An independent review of the first fix found that it failed on disks without hard links; that is corrected as well. [`check_downloaders.py`](archive_screen_2/check_downloaders.py) tests this offline, including an unrelated `README.md` that stays byte-identical. No count changes: the files behind this page passed the same MD5 checks.
 
 ## Reproduce
 

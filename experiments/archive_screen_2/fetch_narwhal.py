@@ -3,12 +3,14 @@
 Usage: python3 -I experiments/archive_screen_2/fetch_narwhal.py DIR
 
 Downloads to a temporary name, checks figshare's MD5, then gives it the final
-name, so a partial file never carries it. Reuses a file already present if its
-MD5 matches. Any other file of the same name is left unchanged and stops the
-script. Prints SHA-256 for experiments/inputs.sha256.
+name, so a partial file never carries it (on a disk without hard links the last
+step is a copy, and a run killed during it leaves a file that the next run
+refuses). Reuses a file already present if its MD5 matches. Any other file of
+the same name is left unchanged and stops the script before any download. Prints SHA-256 for experiments/inputs.sha256.
 """
 import hashlib
 import os
+import shutil
 import sys
 import urllib.request
 
@@ -29,9 +31,15 @@ def digest(path, algo):
 def place(tmp, dest, want, digest):
     """Give tmp its final name without ever replacing a file already there."""
     try:
-        os.link(tmp, dest)  # fails if dest exists, unlike os.replace
+        try:
+            os.link(tmp, dest)  # fails if dest exists, unlike os.replace
+        except FileExistsError:
+            raise
+        except OSError:  # no hard links here (exFAT, some network drives)
+            with open(tmp, "rb") as src, open(dest, "xb") as out:  # "x" refuses an existing name
+                shutil.copyfileobj(src, out)
     except FileExistsError:
-        if digest(dest) != want:
+        if not (os.path.isfile(dest) and digest(dest) == want):
             sys.exit(f"{dest} appeared during the download with other contents. It was left "
                      "unchanged; use an empty folder.")
     finally:
@@ -44,7 +52,7 @@ def have(dest, want, digest):
         return False
     if os.path.isfile(dest) and digest(dest) == want:
         return True
-    sys.exit(f"{dest} exists but is not the expected file (MD5 differs). It was left "
+    sys.exit(f"{dest} exists but is not the expected file. It was left "
              "unchanged; use an empty folder.")
 
 
@@ -55,9 +63,10 @@ def md5sum(path):
 def main():
     d = sys.argv[1]
     os.makedirs(d, exist_ok=True)
+    present = {n: have(os.path.join(d, n), m, md5sum) for n, _, m in FILES}  # all names first
     for name, fid, md5 in FILES:
         dest = os.path.join(d, name)
-        if not have(dest, md5, md5sum):
+        if not present[name]:
             tmp = dest + f".part-{os.getpid()}"
             req = urllib.request.Request(f"https://ndownloader.figshare.com/files/{fid}", headers=UA)
             with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:

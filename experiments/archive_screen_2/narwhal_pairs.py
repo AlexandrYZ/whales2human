@@ -5,7 +5,7 @@ Usage: python3 -I experiments/archive_screen_2/narwhal_pairs.py DIR
 Fetches README.md and originaldata.txt of Zenodo record 7991775 (CC0; the
 open mirror of Dryad doi:10.5061/dryad.zcrjdfnj2) into DIR if missing, via a
 temporary name and Zenodo's MD5. A verified file is reused. Any other file of the
-same name is left unchanged and stops the script. Then prints the columns, each whale's time
+same name is left unchanged and stops the script before any download. Then prints the columns, each whale's time
 span and row count as read, and the overlap of every pair of whales.
 Times are parsed as the file gives them (format guessed from the README and
 the authors' 01_data_processing.Rmd, which uses m/d/y H:M:S and, for Freya,
@@ -16,6 +16,7 @@ import datetime as dt
 import hashlib
 import itertools
 import os
+import shutil
 import sys
 import urllib.request
 
@@ -36,9 +37,15 @@ def md5(path):
 def place(tmp, dest, want, digest):
     """Give tmp its final name without ever replacing a file already there."""
     try:
-        os.link(tmp, dest)  # fails if dest exists, unlike os.replace
+        try:
+            os.link(tmp, dest)  # fails if dest exists, unlike os.replace
+        except FileExistsError:
+            raise
+        except OSError:  # no hard links here (exFAT, some network drives)
+            with open(tmp, "rb") as src, open(dest, "xb") as out:  # "x" refuses an existing name
+                shutil.copyfileobj(src, out)
     except FileExistsError:
-        if digest(dest) != want:
+        if not (os.path.isfile(dest) and digest(dest) == want):
             sys.exit(f"{dest} appeared during the download with other contents. It was left "
                      "unchanged; use an empty folder.")
     finally:
@@ -51,15 +58,14 @@ def have(dest, want, digest):
         return False
     if os.path.isfile(dest) and digest(dest) == want:
         return True
-    sys.exit(f"{dest} exists but is not the expected file (MD5 differs). It was left "
+    sys.exit(f"{dest} exists but is not the expected file. It was left "
              "unchanged; use an empty folder.")
 
 
 def fetch(d):
-    for name, ref in FILES.items():
-        dest = os.path.join(d, name)
-        if have(dest, ref, md5):
-            continue
+    todo = [n for n, ref in FILES.items() if not have(os.path.join(d, n), ref, md5)]  # all names first
+    for name in todo:
+        dest, ref = os.path.join(d, name), FILES[name]
         tmp = dest + f".part-{os.getpid()}"
         with urllib.request.urlopen(urllib.request.Request(REC + name + "?download=1", headers=UA), timeout=600) as r, \
                 open(tmp, "wb") as f:
