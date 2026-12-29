@@ -45,6 +45,7 @@ WIND = {  # https://www.ndbc.noaa.gov/data/historical/stdmet/BUOYhYEAR.txt.gz. 4
     46098: weather.PINS | {2018: "e67b948c0745b54096560a8d3eb7ba242fa37fcc027f6c3fa62928e1e8eb6016", 2019: "9daa9fb670724e98659c323c3b08cc166a4663b323453b777070115d263b71f0", 2024: "d3590489c987ef40c12f981477870ba8115597a6f1bc2f5fdc01e33eb1cb89fc"},
 }
 OTHER = "other or more sound than five minutes of this hydrophone"
+STATION = 44.3695, -124.9537  # degrees north and east, OOI's list of deployments
 
 
 def streams(path):
@@ -83,6 +84,17 @@ def run(raw, out, k=0, n=1, name="grid.csv"):
         pd.DataFrame([row | dict(sha256=pins[r.file])]).to_csv(path.with_suffix(".part"), index=False)
         path.with_suffix(".part").rename(path)
         print(stem, flush=True)
+
+
+def sun(utc):
+    """Degrees of the sun above the horizon at the station, by the short formula of the Astronomical Almanac, good to 0.01 degree. No bending of the light by the air"""
+    days = (utc - pd.Timestamp("2000-01-01 12:00", tz="UTC")).dt.total_seconds() / 86400
+    mean, anomaly = np.radians(280.460 + 0.9856474 * days), np.radians(357.528 + 0.9856003 * days)
+    along, tilt = mean + np.radians(1.915 * np.sin(anomaly) + 0.020 * np.sin(2 * anomaly)), np.radians(23.439 - 0.0000004 * days)
+    north, east = np.arcsin(np.sin(tilt) * np.sin(along)), np.arctan2(np.cos(tilt) * np.sin(along), np.cos(along))
+    turn = np.radians(15 * (18.697374558 + 24.06570982441908 * days) + STATION[1]) - east
+    here = np.radians(STATION[0])
+    return np.degrees(np.arcsin(np.sin(here) * np.sin(north) + np.cos(here) * np.cos(north) * np.cos(turn)))
 
 
 def before(q):
@@ -138,6 +150,7 @@ def table(out, buoy):
     t["whale"] = np.where(t.counts == 1, ((t.state == "usable") & (t.train == 1)).astype(int), np.nan)
     begin = pd.to_datetime(t.date + " " + t.time).dt.tz_localize("UTC")
     t["begin_utc"], t["oregon_date"] = begin.dt.strftime("%Y-%m-%dT%H:%M:%SZ"), begin.dt.tz_convert("America/Los_Angeles").dt.strftime("%Y-%m-%d")
+    t["sun_deg"] = sun(begin).round(1)
     t["deployment"] = [DEPLOYMENTS[max(s for s in DEPLOYMENTS if s <= d)][0] for d in t.date]
     for name, years in WIND.items():
         w = weather.buoy(buoy, years, name)
@@ -149,6 +162,7 @@ def table(out, buoy):
     first = [
         "begin_utc",
         "oregon_date",
+        "sun_deg",
         "deployment",
         "state",
         "counts",

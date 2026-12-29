@@ -24,7 +24,7 @@
 
 That of T-1778 by @yesetsissenov for hydrophone 105, with the pings taken away at the rhythm of each instrument, just as in [T-5004](../oregon-seasons/README.md). The rhythm of the last one, from 22 August 2024 on, is 1.8808 s ([`period.txt`](period.txt), found on other recordings). A recording has a sperm whale if at least one train of ten clicks or more passes.
 
-**What we know of its faults,** from T-5004: two AI reviewers together confirm 211 of 446 recordings with a whale by this rule. The others are fainter. Of 181 without a whale by the rule they see one in four. Of the trains of clicks that we laid in, the station finds 46 to 57% in the winters and 50 to 56% in the summers, all levels together. So a recording without a whale by the rule may hold a faint one.
+**What we know of its faults,** from T-5004: two AI reviewers together confirm 211 of 446 recordings with a whale by this rule. The others are fainter. Of 181 pictures of recordings without a whale by the rule they called 4 sperm whale. Of the trains of clicks that we laid in, the station finds 46 to 57% in the winters and 50 to 56% in the summers, all levels together. So a recording without a whale by the rule may hold a faint one.
 
 ## What the table will hold
 

@@ -133,9 +133,8 @@ def by_day(q):
     return q.groupby(["season", "date"]).agg(heard=("yes", "mean"), seen=("both", "mean")).reset_index()
 
 
-def count():
-    """Once"""
-    every, q = heard()
+def both_said(q):
+    """The recordings that count, with a 1 where both reviewers say sperm whale. Stops if an answer is missing"""
     k = pd.read_csv(HERE / "season-judged.csv")
     whales, none = k[k.yes == 1], k[k.yes == 0].merge(q, on=["season", "date", "time"], suffixes=("", "_there"))
     assert k[["a", "b"]].isin(judges.ANSWERS).all(axis=None) and not k.duplicated(["date", "time"]).any(), "an answer of a reviewer is missing"
@@ -143,7 +142,19 @@ def count():
     assert len(none) == (k.yes == 0).sum() == 48 and none.odd.sum() == 24 and (none.yes_there == 0).all() and (none.beside == "").all(), "not the 48 recordings without a whale"
     assert max((none[x] == judges.ANSWERS[0]).sum() for x in "ab") <= WRONG, "a reviewer has called too many of the 48 sperm whale"
     both = set(zip(*(whales[c][(whales.a == "sperm whale") & (whales.b == "sperm whale")] for c in ("date", "time"))))
-    q = q.assign(both=[int(v in both) for v in zip(q.date, q.time)])
+    return q.assign(both=[int(v in both) for v in zip(q.date, q.time)])
+
+
+def judged_days():
+    """A row for each day of the plan"""
+    q = both_said(heard()[1])
+    return by_day(q[(q.beside == "") & (q.season.str[-6:] != "August")])
+
+
+def count():
+    """Once"""
+    every, q = heard()
+    q = both_said(q)
     print(every.groupby(["season", "state"]).size().unstack(fill_value=0).to_string())
     w = {b[: len("2015 to 2016")]: v for b, v in pilot.ears().items()}
     for title, k in (("the days of the plan", q[q.beside == ""]), ("with the days of the five summers and April 2018, no verdict", q)):
