@@ -445,6 +445,7 @@
 2026-12-28 · @eugeneasib with OpenAI Codex · [#4500](https://github.com/DenisSergeevitch/whales2human/pull/4500) · No discovery changed. T-4500 · [Shared timing within encounters](theories/current/shared-hunt-phase.md) · With ten independent synthetic encounters and four files apiece, one event passing both questions has probability 10.74% at fully shared phase, versus 0.0133% under independent files. This is a constructed lower bound for passing, with no field error rate implied. No progress check changed.
 
 2026-12-27 · @ormeilu · [#3699](https://github.com/DenisSergeevitch/whales2human/pull/3699) · No discovery changed. [Only one of two rises](theories/failed/pause-follow-through.md) persisted for three minutes. Neither late warning had a previous full dive on B. Reused dates and uncertain sources leave the Listener stage unchanged.
+2026-12-27 · @ormeilu · [#3720](https://github.com/DenisSergeevitch/whales2human/pull/3720) · No discovery changed. [The stroke forecast](theories/failed/trio-rise.md) failed transfer and only one of 96 marked minutes had two rises, with unresolved order. No Listener check passed.
 
 2026-12-26 · @mussolene with OpenAI Codex · [#3109](https://github.com/DenisSergeevitch/whales2human/pull/3109) · No discovery changed. [Offline control](theories/current/multi-scene.md) scores a processing method without verified listeners.
 

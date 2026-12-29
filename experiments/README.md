@@ -20690,6 +20690,12 @@ runs have verified the inputs. It rebuilds cases and both forecasts from
 those inputs without importing the scorer. Expect exclusions 2383, 2550,
 2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
 
+## T-3720 First sustained rise
+
+[Plan](trio-rise/plan.md) · [Sources, commands and results](../theories/failed/trio-rise.md#replay).
+On S148M and S160W expect 51 and 45 marked votes. The
+[recount](trio-rise/check.py) verifies all 429 forecasts.
+
 ## T-372 Trio activity
 
 [Plan](trio-effort-plan.md) · [Results](../theories/failed/trio-effort.md)
