@@ -1,15 +1,39 @@
 """Synthetic checks for the screen. No external files needed."""
 
 import contextlib
+from datetime import date
+from decimal import Decimal
 import io
 from pathlib import Path
 import runpy
 import unittest
 
 audit = runpy.run_path(str(Path(__file__).with_name("check.py")))
+intervals = runpy.run_path(str(Path(__file__).with_name("intervals.py")))
 
 
 class Screen(unittest.TestCase):
+    def test_pool_by_mark_exclude_both_dates(self):
+        day = date(2016, 5, 12)
+
+        def rows(*values):
+            return [(0, i, [Decimal(v)]) for i, v in enumerate(values)]
+
+        groups = {("A", day, "1st clicks", "b"): rows("5"),
+                  ("A", day, "1st clicks", "a"): rows("3", "3"),
+                  ("A", date(2016, 5, 13), "1st clicks", "c"): rows("4"),
+                  ("A", day, "systematic recordings", "d"): rows("7"),
+                  ("A", date(2016, 5, 14), "1st clicks", "e"): rows("6")}
+        may, other = intervals["split"](groups)
+        self.assertEqual(intervals["pooled"](may, (1, 2)), [3, 3, 5])
+        self.assertEqual(list(other.values()), [[6]])
+
+    def test_even_median_and_inclusive_unrounded_edge(self):
+        files = {"even": [Decimal("3.32"), Decimal("3.34")], "far": [Decimal("3.331")]}
+        close = intervals["close_files"]
+        self.assertEqual(close(files, Decimal("0.02")), {"even": Decimal("3.33")})
+        self.assertEqual(close(files, Decimal("0.02"), intervals["median_high"]), {})
+
     def test_dive_limits(self):
         # Enumerate all positive two-dive splits, including 47 + 1.
         for total in range(2, 151):

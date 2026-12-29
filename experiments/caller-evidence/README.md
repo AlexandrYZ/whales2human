@@ -21,6 +21,22 @@ Nine blocks would fit 460 pooled marks only by mixing animals. Eight fit arithme
 
 **Which dates could overlap?** Page 370 puts the synchronous recordings in May 2016. None of the four test dates of #4614 fall in that month. Among the 27 [S06 v2 sensor files](../behaviour-labels/inputs.sha256), only 133a, 133b and 134a do. [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) has 133a and the Dominica alias 134ad, no 133b. Only 133a of the three entered #4614, in training. Two possible list keys and two paper numbers do not establish a pairing. The paper could include deployments outside this release. Keep May together pending identification. [Photographs of 133b](../../theories/current/tag-names.md) illustrate the risk of assigning the nearby adult.
 
+## How close are the May pulse intervals?
+
+This exploratory check follows [@YevgeniyMovsesov's recount](https://github.com/DenisSergeevitch/whales2human/pull/4615#pullrequestreview-6545091612) after the results of #4615 and #4616 were available. In Table III, whale 4 has a median interval of **3.31 ms** on the SoundTrap (IQR 0.27 ms) and 3.39 ms on the tag. The paper used the signal envelope. [S120](../../SOURCES.md#s120-dominica-pulse-intervals) column F uses phase. Even an exact match between these summaries cannot identify the whale.
+
+I pooled all 2016 first-click rows by recording name across sheets, with no thinning or interval filter. The numbers below refer to the 13 files ordered by start on 12-13 May 2016 in [#4616](https://github.com/ivanbaluta/whales2human/blob/a67a9ff81b9c0bf21d04b0f50bc1483ced81f8ff/experiments/five-dives/README.md). Each mark contributes once to the pooled median.
+
+| Selection | Boat files | Marks | Median phase IPI |
+| --- | --- | ---: | ---: |
+| Could meet openings 3, 5 and 6 on 133a by the clock | 3, 6, 7 | 75 + 115 + 49 = 239 | 3.29 ms |
+| Passed the timing test on 134a | 8, 12 | 161 + 244 = 405 | 3.10 ms |
+| Passed the timing test on 133a | 3, 7 | 75 + 49 = 124 | 3.31 ms |
+
+File 6 failed the click timing test. Dropping it brings the median to 3.31 ms. Even keeping it, **239 marks cannot account one for one for 414 selected synchronous clicks across five dives**. That limits the three files alone. We do not know which raw recordings or other workbook entries overlap the paper.
+
+The first row differs from 3.31 by 0.02 ms. Across the ten other 2016 dates, **3 of 46** individual file medians fall within that distance, including endpoints, before rounding. One each on 8 April, 4 May and 16 May gives 3.3125 ms. I averaged the middle pair for even counts. Restricting the comparisons to 2-6 ms still gives 3/46. Taking the upper middle value after that filter gives the review's 2/46. I cannot tell which rule the review used. The files share dates and we compared single files with a three-file pool, so the fraction gives no probability of a correct identification.
+
 ## Why four long cuts do not give four receivers
 
 For [tape 91003, 21 October 1991](../../SOURCES.md#s1575w-dominica-transponder-cruise), [#1575](../../theories/current/independent-recording-leads.md) found 76 notes crediting a tagged clicker. Both catalogue conversions agree on all 76 keys and durations, with none missing. None has a populated vocal animal list or position time.
@@ -76,4 +92,12 @@ python3 -I experiments/caller-evidence/check.py "$D/wmmsdb.v20180720.json.xz" \
   "$D/wmmsdb.20190601.b32a76a.json.xz" --files "$D" --clall "$D/S429C/clall.txt"
 ```
 
-Expect three tests, ceilings 8 and 0, 72 short and 4 long, four mono headers above threshold and May list matches yes/no/yes in sensor name order. The program checks the selected fields against both conversions and the long files against the original table. An independent parser recounted the cuts, separately verified the headers and archive hashes, and checked the paper ceilings by distributing positive counts over dives. The paper values are entered by hand. Inspect Table I and page 370, the other linked methods and the archive inventories manually. No programs from the releases were run.
+Expect five tests, ceilings 8 and 0, 72 short and 4 long, four mono headers above threshold and May list matches yes/no/yes in sensor name order. The program checks the selected fields against both conversions and the long files against the original table. An independent parser recounted the cuts, separately verified the headers and archive hashes, and checked the paper ceilings by distributing positive counts over dives. The paper values are entered by hand. Inspect Tables I and III and page 370, the other linked methods and the archive inventories manually. No programs from the releases were run.
+
+For the separate [pulse comparison](intervals.py), put the [Mevorach et al. workbook](../../SOURCES.md#s120-dominica-pulse-intervals) (Project CETI and DSWP, 547f93d) at `$D/S120/IPI_dataset.xlsx`. The [reader](../mark_spacing.py) checks the hash and imports NumPy (tested with 2.2.6). Only the first output line describes the full workbook. The May comparison uses its own date split.
+
+```sh
+python3 -I experiments/caller-evidence/intervals.py "$D/S120/IPI_dataset.xlsx"
+```
+
+Expect 13 files on the two May dates, 46 on ten other dates and counts of 3, 3 and 2 within 0.02 ms under the three rules above.
