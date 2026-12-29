@@ -17,8 +17,9 @@ Commands, their inputs and the comparison are those of ../off-whale-audit/audit.
 CAUTION: `find` runs programs of this repository by many authors. The macOS sandbox closes the network to them and lets them write only to a
 folder that this run has made for each worker in WORK, and to /dev. It DOES NOT STOP THEM FROM READING: they can open every file that you can
 open, except in the six folders of your home that audit.FENCE names (.ssh, .aws, .config, .claude, Library/Keychains, Documents). Keys and
-private files elsewhere are not protected, and what a program prints or writes can stay in WORK. cut.py alone sets up no sandbox. So run only
-commands that you trust, in an isolated environment, such as a virtual machine, that holds no credentials and no private files.
+private files elsewhere are not protected, the service of the keychain stays within reach (#4618), and what a program prints or writes can stay
+in WORK. This guards against accidents and not against a program written to do harm. cut.py alone sets up no sandbox. So run only commands
+that you trust, in an isolated environment, such as a virtual machine, that holds no credentials and no private files.
 This needs macOS. Python 3.12, numpy, scipy, pandas, openpyxl, xlrd, matplotlib, scikit-learn. A program without its package ends in an error.
 """
 import csv
