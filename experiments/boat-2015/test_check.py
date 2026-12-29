@@ -9,6 +9,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check
+import followup
 from check import match
 
 
@@ -73,6 +74,34 @@ class Transfer(unittest.TestCase):
         result = {mode: r for mode, r, _, _ in check.search(check.ORIGIN["090a"], a, dives)}
         self.assertFalse(result["main"].timing)
         self.assertTrue(result["090"].linked())
+
+    def test_later_windows_are_half_open_and_clipped(self):
+        times = np.array([599.8, 600, 620, 1199.8, 1200, 1201])
+        np.testing.assert_array_equal(check.window(times, 600, 1400)[1], [600, 620, 1199.8])
+        np.testing.assert_array_equal(check.window(times, 600, 620)[1], [600])
+
+    def test_later_clock_and_competing_window_from_the_same_dive(self):
+        marks = np.cumsum(np.random.default_rng(42).uniform(0.35, 1.4, 48))
+        marks -= marks[0]
+        boat = match.train(marks)
+        first = check.ORIGIN["090c"] + timedelta(seconds=1312)
+        groups = {delay: {("090c", 100 + delay): match.train(marks + 112 + delay),
+                          ("090a", 100 + delay): match.train(np.arange(22) * 3 + 100 + delay)}
+                  for delay in (600, 1200)}
+        rows = followup.compare((1, first, boat), groups)
+        main = {d: r for d, mode, r, _, _ in rows if mode == "main"}
+        self.assertTrue(main[1200].linked())
+        self.assertFalse(main[600].linked())
+        self.assertEqual(main["all"].next_dive, 48)
+        self.assertFalse(main["all"].timing)
+
+    def test_original_seconds_respect_inclusive_boundaries(self):
+        b = np.array([0., 1.])
+        for shift in (0., 600.):
+            t = np.array([0.030, 0.970]) + shift
+            self.assertEqual(followup.unrounded_fit(b, t)["fixed"], (2, 0, int(shift * 200)))
+            t[1] -= 0.00001
+            self.assertEqual(followup.unrounded_fit(b, t)["fixed"][0], 1)
 
     def test_decision(self):
         days = {1, 2}

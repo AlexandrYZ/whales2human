@@ -72,6 +72,29 @@ File 29 picked 090b even at fixed scale. In the full search its nearest rival ro
 
 **One accepted run passed 48 marks at 30 ms.** Runs require adjacent hits on both lists with unscaled gaps of 0.25 to 1.5 s. The original column also disallows an intervening original mark. File 43 reached 55 by both counts, compared with at most 31 in May 2016. At 15 ms the run fell to 39 despite 296 hits. At fixed scale it fell to 38 and the file failed with 148/308. The length is relevant to the [48-mark comparison](../../discoveries/click-imprint.md), but 100b belonged to the [training set](https://github.com/ivanbaluta/whales2human/blob/e687c56bdfbdd0a53b6b17712c6b5ced4b529ec3/experiments/rhythm-transfer/plan.md). Any future test would need to keep this encounter out of training and establish the source independently. Several dates and possibly the same animals recur across studies. This is an offline timing check. It gives no listener prediction or caller label.
 
+## A match 23 minutes into a dive
+
+**File 27 fits 090c on 31 March, 1411.985 s into the dive that began at tag second 12980.** The [review by @YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/4620#pullrequestreview-6545239519) found this while looking for accidental matches. We reproduced it after seeing the scores. The [plan](plan.md) covered the first 600 s of each dive. File 27 scored at most 37/101 in that search. The five planned links stand. This sixth candidate shares a day with file 29.
+
+We repeated the search at four later offsets from **each dive start**, using the same inputs, thinning and thresholds. At 600, 1200, 1800 and 2400 s, respectively, 57, 57, 57 and 31 windows qualified. Each includes its left edge and stops before the earliest of 600 s later, dive end or tag removal. The cutoff on 078c still applies. These windows cover at most the first 3000 s. We also let all 260 windows compete at once, including the 58 openings. Any other window can be the runner-up, even within the same dive. We used the window start for the clock check.
+
+| Search for file 27 | 090c hits / 101 | Next window | Best reversal |
+| --- | ---: | ---: | ---: |
+| 30 ms, windows starting at +1200 s | 77 | 38 | 37 |
+| 15 ms, same windows | 71 | 28 | 26 |
+| Fixed scale, same windows | 76 | 35 | 36 |
+| 30 ms, all windows | 77 | 40 | 39 |
+| 15 ms, all windows | 71 | 28 | 28 |
+| Fixed scale, all windows | 76 | 37 | 36 |
+
+At 30 ms the four later searches per file gave 28/80 fits reaching 60% on tag days and 22/84 on other days. Of these, only file 27 at +1200 s beat both rivals by the required margin. It also passed the date and clock checks. It was the only later pass at 15 ms and at fixed scale too. These are repeated searches of 20 and 21 files, respectively. They cannot give an independent error rate. With all windows competing at 30 ms, the five original links survive alongside file 27. File 18 still misses the clock limit.
+
+With k = -1 and a shift of 211.985 s in that window, the nominal clocks differ by +43.512 s, close to +40.330 s for file 29. The longest run is **nine consecutive marks** on both counts. The photo rule abstains. A file labelled "first clicks" can match a tag well into a dive. Timing alone cannot tell us whether the wearer made those clicks.
+
+**The tighter result depends on rounding.** For file 27 only, we kept the same retained indices and compared the original seconds without rounding either series. Holding the fitted scale and shift from each rounded search gave 74/101 at 30 ms and 57/101 at 15 ms. Refitting the same scales and 5 ms shifts across all 260 windows still picked 090c. At 30 ms it scored 76 against 37 and 37. At 15 ms it scored 61 against 27 and 27, exactly the minimum count for 60%.
+
+**Another year.** We also repeated the reviewer's control with the 2016 first-click files from the same workbook against just the 58 openings in 2015. As in [#4619](https://github.com/DenisSergeevitch/whales2human/pull/4619), we used the 2016 filename times directly. Two of 59 files missed the mark count or span. Of 57 files on 12 days, 23 reached 60% hits at 30 ms, six at 15 ms and 15 at fixed scale. None passed the full timing rule in any mode, even before checking dates. In the opposite direction #4619 found one wrong-year pass in 41 files at 30 ms. Keep the date check.
+
 ## Replay
 
 Use Python 3.12.10 and NumPy 2.2.6 from the repository root. Set `D` to a directory outside the checkout with these files.
@@ -85,8 +108,11 @@ The [matcher](../five-dives/match.py) checks SHA-256 for those three inputs and 
 ```sh
 python3 -I experiments/boat-2015/test_check.py
 python3 -I experiments/boat-2015/check.py "$D"
+python3 -I experiments/boat-2015/followup.py "$D"
 ```
 
-Expect seven tests, 58 openings, 41 eligible boat files and `Decision: transfer on this panel`. Each score row gives mode, file, number of marks, tag, opening second, hits, next dive, reversal, best other tag, k, shift in 5 ms ticks, timing pass, same day, signed clock difference in seconds, full decisions at -150/0/+150 s and the two run lengths. Mode `090` restricts only the tag panel. The program prints the first top-scoring row even on ties.
+Expect ten tests, 58 openings, 41 eligible boat files and `Decision: transfer on this panel`. Each score row gives mode, file, number of marks, tag, opening second, hits, next dive, reversal, best other tag, k, shift in 5 ms ticks, timing pass, same day, signed clock difference in seconds, full decisions at -150/0/+150 s and the two run lengths. Mode `090` restricts only the tag panel. The program prints the first top-scoring row even on ties.
 
-A separate implementation parsed the inputs, searched shifts by FFT and checked the leading counts directly. With the shared matcher's binary64 conversion and ties-to-even rounding to ms, all 46 file checks and all 164 result rows agreed, including scores, shifts, clock decisions and runs. An initial cross-check rounded the decimal text directly. A few rejected fits then differed, including a tie for file 13 in the 090 search. All eligibility, timing and link decisions were unchanged under that reading. No threshold or clock was adjusted after scoring.
+The [follow-up](followup.py) prints the year, file, delay in seconds (or `all`), mode, tag, window start, retained count, hits, runner-up, reversal, k, shift in ticks, clock difference, both runs and full decision for each timing pass and file 27. In the summaries `enough` counts scores at or above 60% before testing the margins. Expect one later pass in 80 searches on tag days, zero in 84 on other days and zero in 57 files from 2016. The last three rows give the unrounded winner, hits, k, shift in ticks and both rivals.
+
+For the original opening search, a separate implementation parsed the inputs, searched shifts by FFT and checked the leading counts directly. With the shared matcher's binary64 conversion and ties-to-even rounding to ms, all 46 file checks and all 164 result rows agreed, including scores, shifts, clock decisions and runs. An initial cross-check rounded the decimal text directly. A few rejected fits then differed, including a tie for file 13 in the 090 search. All eligibility, timing and link decisions were unchanged under that reading. No threshold or clock was adjusted after scoring.

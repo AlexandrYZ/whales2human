@@ -49,10 +49,10 @@ def camera_start(stamp):
     return stamp - timedelta(hours=3)
 
 
-def boats(root):
+def boats(root, year=2015):
     days, arrivals = defaultdict(set), defaultdict(list)
     for _, row in match.rows(root / "S120/IPI_dataset.xlsx"):
-        if row.get("A") == "2015" and row.get("B", "").startswith("1"):
+        if row.get("A") == str(year) and row.get("B", "").startswith("1"):
             name = row["D"].strip()
             days[name].add(row.get("C"))
             t = float(row.get("E", "nan"))
@@ -61,7 +61,7 @@ def boats(root):
 
     starts, trains, flags = {}, {}, defaultdict(set)
     for i, (dt, name) in enumerate(sorted((match.start(f), f) for f in days), 1):
-        start = camera_start(dt)
+        start = camera_start(dt) if year == 2015 else dt
         starts[i] = start
         train = trains[i] = match.train(arrivals[name], boat=True)
         if not all(same_day(v, dt.date()) for v in days[name]):
@@ -75,13 +75,18 @@ def boats(root):
         flags[j].add("shared")
     print("file pairs sharing 19 gaps", sorted(pairs))
     counts = Counter(dt.date() for dt in starts.values())
-    overlap = [counts[d] for d in sorted(set(DAY.values()))]
-    if len(starts) != 46 or len(counts) != 17 or overlap != [2, 4, 8, 2, 6]:
+    overlap = [counts[d] for d in sorted(set(DAY.values()).intersection(counts))]
+    expected = {2015: (46, 17, [2, 4, 8, 2, 6]), 2016: (59, 12, [])}
+    if (len(starts), len(counts), overlap) != expected[year]:
         raise ValueError("different first-click inventory")
     return starts, trains, flags
 
 
-def openings(root):
+def window(times, left, end):
+    return match.train(times[(times >= left) & (times < min(left + 600, end))])
+
+
+def windows(root, delays):
     times = defaultdict(list)
     with match.checked(root / "S429C/clall.txt").open() as f:
         next(f)
@@ -97,7 +102,8 @@ def openings(root):
     with match.checked(match.EXPERIMENTS / "behaviour-labels/deployments.csv").open() as f:
         wear = {r["tag"][5:]: (int(r["on_whale_s"]), int(r["off_whale_s"]))
                 for r in csv.DictReader(f) if r["tag"].startswith("sw15_")}
-    dives, ends = {}, {}
+    groups = {delay: {} for delay in delays}
+    ends = {}
     with match.checked(match.EXPERIMENTS / "labels-use/dives.csv").open() as f:
         for r in csv.DictReader(f):
             tag = r["tag"].removeprefix("sw15_")
@@ -105,16 +111,25 @@ def openings(root):
                 continue
             start = int(r["start_s"])
             on, off = wear[tag]
-            end = min(start + 600, off, int(r["end_s"]))
+            end = min(off, int(r["end_s"]))
             t = times[tag]
             if tag == "078c":
                 t = t[t <= 16346.25]
-            train = match.train(t[(t >= start) & (t < end)])
-            if on <= start < off and match.eligible(train):
-                dives[tag, start] = train
-                ends[tag, start] = end
-            else:
-                print("excluded opening", tag, start, "kept", len(train[0]))
+            for delay, group in groups.items():
+                left = start + delay
+                train = window(t, left, end)
+                if on <= start < off and match.eligible(train):
+                    # The clock and matcher both use the left edge, including the delay.
+                    group[tag, left] = train
+                    ends[tag, left] = min(left + 600, end)
+                elif delay == 0:
+                    print("excluded opening", tag, start, "kept", len(train[0]))
+    return groups, ends, wear
+
+
+def openings(root):
+    groups, ends, wear = windows(root, [0])
+    dives = groups[0]
     print("eligible openings", len(dives), sorted(Counter(t for t, _ in dives).items()))
     return dives, ends, wear
 
@@ -157,7 +172,7 @@ def decide(first, size, forward, backward):
     return Result(winner, hits, rival, reverse, other, timing, DAY[tag] == first.date(), error)
 
 
-def search(first, boat, dives):
+def fit_windows(boat, dives):
     b = boat[0] - boat[0][0]
     rev = b[-1] - b[::-1]
     fits, backwards = {}, {}
@@ -165,12 +180,17 @@ def search(first, boat, dives):
         t = match.ticks(train[0] - key[1] * 1000)
         fits[key] = match.fit(b, t)
         backwards[key] = match.fit(rev, t)
-    for mode in ("main", "tight", "fixed", "090"):
+    return fits, backwards
+
+
+def search(first, boat, dives, fitted=None, modes=("main", "tight", "fixed", "090")):
+    fits, backwards = fit_windows(boat, dives) if fitted is None else fitted
+    for mode in modes:
         keys = [k for k in dives if mode != "090" or DAY[k[0]] == MARCH31]
         grid = "main" if mode == "090" else mode
         forward = {k: fits[k][grid] for k in keys}
         backward = {k: backwards[k][grid] for k in keys}
-        result = decide(first, len(b), forward, backward)
+        result = decide(first, len(boat[0]), forward, backward)
         key = result.winner
         best = forward[key]
         run = match.runs(boat, dives[key], key[1], best, 3 if grid == "tight" else 6)

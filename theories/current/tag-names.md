@@ -18,7 +18,7 @@ The five seconds above are an approximate guide. In a [check of relative time](.
 
 On 31 March 2015 the camera fits put two openings at 17:10:25, on 090a and 090b. The clocks alone cannot separate them. Of 31 marks in the one boat file near those openings, 30 fit 090b and at most 19 fit any other tag that day. The photo rule could give no name for that file.
 
-[The 2015 timing check](../../experiments/boat-2015/README.md) by @ivanbaluta ([#4620](https://github.com/DenisSergeevitch/whales2human/pull/4620)) linked five dives on three days. A tighter tolerance let a recording from 11 April match all 40 marks against a dive on 31 March and beat both rivals. Checking the date removed it. A shared sequence leaves open which whale clicked.
+[The 2015 timing check](../../experiments/boat-2015/README.md) by @ivanbaluta ([#4620](https://github.com/DenisSergeevitch/whales2human/pull/4620)) linked five dive openings on three days. A [post hoc search](../../experiments/boat-2015/README.md#a-match-23-minutes-into-a-dive) also linked file 27 to 090c on 31 March, 23 minutes into its dive. The clock difference was +43.5 s, close to the +40.3 s for file 29. A tighter tolerance let a recording from 11 April match all 40 marks against a dive on 31 March and beat both rivals. Checking the date removed it. A shared sequence leaves open which whale clicked.
 
 ## How
 
