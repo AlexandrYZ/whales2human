@@ -113,6 +113,8 @@
 
 2026-12-27 · @weals-theater · [#3889](https://github.com/DenisSergeevitch/whales2human/pull/3889) · No discovery changed. [T-3889](theories/current/return-composition.md) shows how a selection limit survives known margins in a hypothetical assignment. No causal regrading of #3473 or evidence of listener response.
 
+2026-12-28 · @weals-theater · [#4496](https://github.com/DenisSergeevitch/whales2human/pull/4496) · [T-4496](experiments/pair-rotation/README.md) · No discovery changed. A design condition for recovering the sign under independent searches gives no evidence for real-world source changes or listener behavior.
+
 2026-12-27 · @weals-theater · [#3890](https://github.com/DenisSergeevitch/whales2human/pull/3890) · No discovery changed. [T-3890](theories/current/wearer-cycles.md) shows which additive signatures are testable and separates dates from recordings. It makes no claim about true individual invariance or a listener.
 
 2026-12-28 · @weals-theater · [#4474](https://github.com/DenisSergeevitch/whales2human/pull/4474) · [T-4474](experiments/gap-alarms/README.md) · No discovery changed. The calibration is conditional on a specific mechanism. Exact synthetic recovery and one model rejection cannot verify an acoustic source or a response.
