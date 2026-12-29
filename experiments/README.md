@@ -10775,6 +10775,24 @@ Expect 10 first rests and 21 returns, 31,028 seconds, 901 forecasts, no exceptio
 
 [T-2461 follow-up](../theories/current/return-to-rest.md#paired-catalogue-check--25-december-2026) · [Results and replay](recheck-paired-rest-gap/README.md#replay) · [Plan](recheck-paired-rest-gap/plan.md). The check uses the pinned S19A CSV, six S06 v2 sensor files and S1821W wear limits for the paired Dominica records. Both scripts compare the same eligible departures before adding the companion catalogue. The result is 0/16 filled gaps before departure and 1/16 after, on two reused dates with acoustic alignment.
 
+## Matched search rhythms on two tags
+
+[T-2648 follow-up](paired-rhythm/README.md) · [Plan](paired-rhythm/plan.md).
+Use [these inputs](click-imprint/README.md#inputs-and-commands) with
+only the first ten MAT files. Python 3.12, NumPy 2.2.6, SciPy 1.15.3.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python -I experiments/paired-rhythm/test_method.py
+python -I experiments/paired-rhythm/run.py "$D/S429C/clall.txt" --control
+python -I experiments/paired-rhythm/run.py "$D/S429C/clall.txt" "$D/S06"
+```
+
+Expect 1,407 pairs. The difference in gains over shifted timing is
++39.98 points for list-specific pulses, -0.20 for equal pulses and
++15.44 on observed acceleration. Tag choice falls from 67.91% to
+60.51% after subtracting the matched alternative.
+
 ## Order of search clicks on a tag
 
 [T-4003 · Order inside one coda](coda-imprint/README.md) · [Plan](coda-imprint/plan.md) · [Replay](coda-imprint/README.md#replay) · [Result](../theories/failed/coda-imprint.md). A planted search trace needed about 2.59 times its fitted amplitude to reach 60% on 430 schedules.
