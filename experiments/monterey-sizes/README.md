@@ -1,6 +1,6 @@
 # Do female sperm whales move with the seasons as the males do? The recordings off Monterey leave it open
 
-29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A check of published data and of a published model.
+29 December 2026, @lemonleks, [#4610](https://github.com/DenisSergeevitch/whales2human/pull/4610). A check of published data and of a published model.
 
 **Sperm whales are heard off Monterey, California, on more days in winter than in summer. That stands. Whether the females take part in this, or only the males, the recordings do not show yet.** A [study of 2024](https://doi.org/10.1186/s40462-024-00500-x) favours one of four ideas: all whales, females and males, follow their food with the seasons. We looked at its reasons against the idea that only the males move:
 

@@ -410,6 +410,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-4610 Do females move with the seasons?
+
+[Page](monterey-sizes/README.md), [stopped plan](monterey-sizes/plan.md), [plan for the pace of 2023 to 2026](monterey-sizes/plan-pace.md). In `experiments/monterey-sizes`: `figure4.py` and `model.py` need only the authors' repository and take seconds, `humps.py` and `pace.py` their daily tables, `between.py` also 0.2 GB of sound, `sizes.py` the clicks of tagged whales. Needs numpy, scipy, pandas, numba and matplotlib.
+
 ## T-4016 · Two overlapping rhythms
 
 [Replay and counts](clock-order/README.md) · [First plan](clock-order/plan.md) · [Joint plan](clock-order/joint-plan.md). Start with `python3 -I experiments/clock-order/clock.py ../retag.csv` on S19A. Expect one rigid obstruction in 969 comparisons.
