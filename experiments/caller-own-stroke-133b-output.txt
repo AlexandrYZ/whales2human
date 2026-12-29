@@ -35,7 +35,7 @@ development points 3189 (tags with an own coda), 3189 with every listed tag
   held: equal-date mean gain -0.00009; positive on 3/7 scored dates
   rotation p=0.269, future placebo -0.00049; the plan's rule would read NOT HELD
 
-## B. sw133b kept, as the plan lists it: 1262 points, cue+ 274
+## B. sw133b kept, read as the scorer would: 1262 points, cue+ 274
   2015-04-01: n=331 cue+=96 rival=0.18839 cue=0.18824 gain=+0.00015 scored
   2015-04-07: n=52 cue+=13 rival=0.24516 cue=0.24495 gain=+0.00021 scored
   2015-04-10: n=223 cue+=70 rival=0.16476 cue=0.16488 gain=-0.00012 scored
@@ -45,9 +45,10 @@ development points 3189 (tags with an own coda), 3189 with every listed tag
   2016-05-13: n=60 cue+=13 rival=0.16955 cue=0.17002 gain=-0.00047 scored
   held: equal-date mean gain +0.00024; positive on 4/7 scored dates
   rotation p=0.298, future placebo -0.00202; the plan's rule would read NOT HELD
-  sw133b alone: 220 points, cue+ 0, mean outcome 2.201, mean forecast rival 1.641 and cue model 1.643, gain +0.00340
+  sw133b alone: 220 points, coded cue 0, mean outcome 2.201, mean forecast rival 1.641 and cue model 1.643, gain +0.00340
+  without its date: gain -0.00011, positive on 3/6
 
-## B2. As B, with the 12.5 Hz files indexed at 10 Hz, by the letter of the plan: 1262 points, cue+ 274
+## B2. As B, with the 12.5 Hz files indexed at 10 Hz as the plan's text says: 1262 points, cue+ 274
   2015-04-01: n=331 cue+=96 rival=0.18839 cue=0.18824 gain=+0.00015 scored
   2015-04-07: n=52 cue+=13 rival=0.24516 cue=0.24495 gain=+0.00021 scored
   2015-04-10: n=223 cue+=70 rival=0.16476 cue=0.16488 gain=-0.00012 scored
@@ -56,18 +57,34 @@ development points 3189 (tags with an own coda), 3189 with every listed tag
   2016-05-12: n=328 cue+=30 rival=0.35583 cue=0.35460 gain=+0.00123 scored
   2016-05-13: n=60 cue+=13 rival=0.18928 cue=0.18931 gain=-0.00003 scored
   held: equal-date mean gain +0.00015; positive on 4/7 scored dates
+  rotation p=0.210, future placebo -0.00157; the plan's rule would read NOT HELD
 
-points with a window (t-21, t+15] outside documented wear: held {'sw133b': 17}, development {'sw106a': 1}
+tags whose pitch sign changes when it is taken inside documented wear: ['sw133b']
 
-## C. sw133b kept, held points inside documented wear only: 1245 points, cue+ 274
+## B1. sw133b kept, pitch sign from a descent inside documented wear: 1262 points, cue+ 274
   2015-04-01: n=331 cue+=96 rival=0.18839 cue=0.18824 gain=+0.00015 scored
   2015-04-07: n=52 cue+=13 rival=0.24516 cue=0.24495 gain=+0.00021 scored
   2015-04-10: n=223 cue+=70 rival=0.16476 cue=0.16488 gain=-0.00012 scored
   2016-04-12: n=218 cue+=45 rival=0.18198 cue=0.18179 gain=+0.00019 scored
   2016-04-24: n=50 cue+=7 rival=0.23360 cue=0.23419 gain=-0.00059 scored
-  2016-05-12: n=311 cue+=30 rival=0.44251 cue=0.44026 gain=+0.00225 scored
+  2016-05-12: n=328 cue+=30 rival=0.42018 cue=0.41850 gain=+0.00169 scored
   2016-05-13: n=60 cue+=13 rival=0.16955 cue=0.17002 gain=-0.00047 scored
-  held: equal-date mean gain +0.00023; positive on 4/7 scored dates
+  held: equal-date mean gain +0.00015; positive on 4/7 scored dates
+  rotation p=0.298, future placebo -0.00140; the plan's rule would read NOT HELD
+  sw133b alone: 220 points, coded cue 0, mean outcome 2.201, mean forecast rival 1.680 and cue model 1.682, gain +0.00251
+  without its date: gain -0.00011, positive on 3/6
+
+points with a window (t-21, t+15] outside documented wear: held {'sw133b': 17}, development {'sw106a': 1}
+
+## C. As B1, held points inside documented wear only: 1245 points, cue+ 274
+  2015-04-01: n=331 cue+=96 rival=0.18839 cue=0.18824 gain=+0.00015 scored
+  2015-04-07: n=52 cue+=13 rival=0.24516 cue=0.24495 gain=+0.00021 scored
+  2015-04-10: n=223 cue+=70 rival=0.16476 cue=0.16488 gain=-0.00012 scored
+  2016-04-12: n=218 cue+=45 rival=0.18198 cue=0.18179 gain=+0.00019 scored
+  2016-04-24: n=50 cue+=7 rival=0.23360 cue=0.23419 gain=-0.00059 scored
+  2016-05-12: n=311 cue+=30 rival=0.39333 cue=0.39160 gain=+0.00173 scored
+  2016-05-13: n=60 cue+=13 rival=0.16955 cue=0.17002 gain=-0.00047 scored
+  held: equal-date mean gain +0.00016; positive on 4/7 scored dates
 
 ## D. As C, development points inside documented wear only (refit): 1245 points, cue+ 274
   2015-04-01: n=331 cue+=96 rival=0.18850 cue=0.18834 gain=+0.00015 scored
@@ -75,9 +92,9 @@ points with a window (t-21, t+15] outside documented wear: held {'sw133b': 17}, 
   2015-04-10: n=223 cue+=70 rival=0.16483 cue=0.16496 gain=-0.00013 scored
   2016-04-12: n=218 cue+=45 rival=0.18215 cue=0.18195 gain=+0.00020 scored
   2016-04-24: n=50 cue+=7 rival=0.23361 cue=0.23424 gain=-0.00063 scored
-  2016-05-12: n=311 cue+=30 rival=0.44238 cue=0.43995 gain=+0.00243 scored
+  2016-05-12: n=311 cue+=30 rival=0.39342 cue=0.39155 gain=+0.00187 scored
   2016-05-13: n=60 cue+=13 rival=0.16963 cue=0.17014 gain=-0.00051 scored
-  held: equal-date mean gain +0.00025; positive on 4/7 scored dates
+  held: equal-date mean gain +0.00017; positive on 4/7 scored dates
 
 ## E. sw133b left out, both splits inside documented wear (refit): 1042 points, cue+ 274
   2015-04-01: n=331 cue+=96 rival=0.18850 cue=0.18834 gain=+0.00015 scored

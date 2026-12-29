@@ -212,15 +212,16 @@ Not checked: the pressure faults audited in [#2032](https://github.com/DenisSerg
 
 ## Post hoc, after the maintainer's review (29 December 2026)
 
-The plan lists sw133b as a held tag; the scorer dropped it for having no own coda. [`caller_own_stroke_133b.py`](caller_own_stroke_133b.py) keeps it, repeats the plan's rotation null and placebo, reads the two 12.5 Hz files both ways, and adds runs inside documented wear. Its full output is [saved](caller-own-stroke-133b-output.txt). Run A repeats the planned held score, p and placebo exactly.
+The plan lists sw133b as a held tag; the scorer dropped it for having no credited own coda, a rule copied from T-1938 that this plan does not state. S19A leaves `Focal` blank on all its 157 codas, so its caller is unknown and its points are coded as without the cue. [`caller_own_stroke_133b.py`](caller_own_stroke_133b.py) keeps it, repeats the plan's rotation null and placebo, takes its pitch sign both ways, reads the two 12.5 Hz files both ways, and adds runs inside documented wear. Its full output is [saved](caller-own-stroke-133b-output.txt), about 30 s. Run A repeats the planned held score, p and placebo exactly.
 
-| Run | Held points | Gain | Dates |
-|---|---:|---:|---:|
-| A. Planned run, without sw133b | 1,042 | −0.00009 | 3/7 |
-| B. sw133b kept | 1,262 | +0.00024 | 4/7 |
-| B2. As B, 12.5 Hz files indexed at 10 Hz | 1,262 | +0.00015 | 4/7 |
-| C. As B, held points inside documented wear | 1,245 | +0.00023 | 4/7 |
-| D. As C, development inside documented wear, refit | 1,245 | +0.00025 | 4/7 |
-| E. Without sw133b, both splits inside documented wear, refit | 1,042 | −0.00010 | 3/7 |
+| Run | Held points | Gain | Dates | Rotation p |
+|---|---:|---:|---:|---:|
+| A. Planned run, without sw133b | 1,042 | −0.00009 | 3/7 | .269 |
+| B. sw133b kept, read as the scorer would (its pitch upside down) | 1,262 | +0.00024 | 4/7 | .298 |
+| B1. sw133b kept, pitch sign from inside documented wear | 1,262 | **+0.00015** | 4/7 | .298 |
+| B2. As B, 12.5 Hz files indexed at 10 Hz | 1,262 | +0.00015 | 4/7 | .210 |
+| C. As B1, held points inside documented wear | 1,245 | +0.00016 | 4/7 | – |
+| D. As C, development inside documented wear, refit | 1,245 | +0.00017 | 4/7 | – |
+| E. Without sw133b, both splits inside documented wear, refit | 1,042 | −0.00010 | 3/7 | – |
 
-With sw133b the rotation p is .298 and the placebo −0.00202, so the plan's rule still reads not held.
+Every run with p reads not held by the plan's rule (p > .20). Without 2016-05-12, B and B1 give −0.00011 (3/6).
