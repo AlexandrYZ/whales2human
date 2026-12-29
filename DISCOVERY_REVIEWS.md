@@ -195,6 +195,8 @@
 
 2026-12-28 · @weals-theater · [#4447](https://github.com/DenisSergeevitch/whales2human/pull/4447) · [T-4447](experiments/stopping-spectrum/README.md) · No discovery changed. Model limits under stopping and artificial counts contain no observed switching result or listener prediction.
 
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4498](https://github.com/DenisSergeevitch/whales2human/pull/4498) · No discovery changed. T-4498 · [Continuity across the call](theories/current/pace-source-change.md) · In 74 artificial cases, a switch between steady trains and a 3% interval increase on one train gave the same +0.02956 log change with 20 clicks per side. This demonstrates ambiguity after detection. Its frequency in the Gulf is unknown. No progress check changed.
+
 2026-12-27 · @weals-theater with OpenAI Codex · [#3788](https://github.com/DenisSergeevitch/whales2human/pull/3788) · No discovery changed. [T-3788](theories/failed/one-bad-ear.md) constrains apparent splits on selected search trains below the 0.10 ms voice contrast. No identified callers, change to the [T-2686 scores](discoveries/who-clicks.md) or progress check.
 
 2026-12-26 · @loglapa · [#3488](https://github.com/DenisSergeevitch/whales2human/pull/3488) · No discovery changed. T-3488 · [Four cues and five movement paths](theories/failed/paired-panel.md) produced no candidate across 20 forecasts. No progress check changed. Corrected the exclusion counts after review. One timing mismatch and 41 overlaps left the same 81 cases.
@@ -244,6 +246,8 @@
 2026-12-28 · @weals-theater · [#4459](https://github.com/DenisSergeevitch/whales2human/pull/4459) · [T-4459](experiments/blind-gaps/README.md) · No discovery changed. These bounds concern the expected true shuffle sign in a binary model. There is no direct listener evidence.
 
 2026-12-27 | @TeaOwl | [#3638](https://github.com/DenisSergeevitch/whales2human/pull/3638) | No discovery changed. Neither T-3279 hit has a same-listener match.
+
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4499](https://github.com/DenisSergeevitch/whales2human/pull/4499) · No discovery changed. T-4499 · [Linked control draws](theories/current/linked-draws.md) · With nine of ten control keys shared, reversing tag order changed an exact synthetic upper tail from 0.01 to 0.10. A symmetric coupling preserved both margins in 630/630 settings. A post-selection example gives no estimate of partial overlap or impact on real tags. No progress check changed.
 
 2026-12-27 · @eugeneasib · [#3857](https://github.com/DenisSergeevitch/whales2human/pull/3857) · No discovery changed. T-3857 · [Motion on the sample grid](theories/current/motion-phase.md) · The planned five-point contrast fails. Synthetic pickup can retain structure without identifying the caller. No progress check changed. Review update. Four dates leave the 1.51-point lead over equal impulses undecided (approximate paired 95% interval −26.2 to +29.3 points). Neither control comparison excludes zero. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3857#issuecomment-8122503296).
 
