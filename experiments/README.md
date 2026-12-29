@@ -63969,6 +63969,8 @@ Fixed seeds. Each prints its text file, and `count` the first lines of `score.tx
 
 ## T-2706 Ship passes
 
+The [passage mirror audit](gulf-ship-passes-mirror/README.md) checks whether different forward and reverse eligibility changes the 45–105 minute contrast. Run `python -I experiments/gulf-ship-passes-mirror/score.py` and `python -I experiments/gulf-ship-passes-mirror/check.py` for the result and SQLite recount. Both read the pinned derived CSV from Git.
+
 [Result](../theories/failed/ship-passes.md) · [plan](ship-passes/plan.md) · [closest approaches](ship-passes/passes.py) · [program](ship-passes/ships.py), [counts](ship-passes/results/count.txt), [made-up passages](ship-passes/results/trials.txt), [score](ship-passes/results/score.txt) · [after the score](ship-passes/after.py), [output](ship-passes/results/after.txt) · [reviewer's program](ship-passes/check.py), [output](ship-passes/results/check.txt) · [one row per passage](ship-passes/results/rows.csv) and [its program](ship-passes/rows.py). Python with NumPy, one processor.
 
 Keep both tables outside the repository: [S397G](../SOURCES.md#s397g-gulf-click-classes) (`R4.x267.180.0012.zip`) and [S2706L](../SOURCES.md#s2706l-sperm-whale-clicks-per-minute-in-the-gulf-of-mexico) (`R4.x261.000.0022.zip`). GRIIDC packs each download anew, so compare the checksums of the files inside with [inputs.sha256](ship-passes/inputs.sha256).
