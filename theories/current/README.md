@@ -35,6 +35,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4191 · Closing-to-middle interval ratio ln(ICI3 / ICI2) in Mediterranean 4-click codas (S782M)](s782m-4click-gap3-vs-gap2-ratio.md) · @kviz781 · [#4191](https://github.com/DenisSergeevitch/whales2human/pull/4191). Exploratory Mediterranean pattern across `year`, `BAL`, and `HEL` (`P1 = 0.9115`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Quantify `ln(ICI3 / ICI2)` stability across independent multi-year Mediterranean encounters.
+
 [T-4180 · Second vs. first opening gap ratio ln(ICI2 / ICI1) in Dominica 1+1+3 codas (S01)](s01-113-gap1-vs-gap2-symmetry.md) · @kviz781 · [#4180](https://github.com/DenisSergeevitch/whales2human/pull/4180). Exploratory fixed-type pattern on reused `S01` (`P1 = -0.0215`, `p = 0.0003`, `G1`–`G4` all `p < 0.01`). Next: Compare `ln(ICI2 / ICI1)` across independent eastern Caribbean deployments outside `S01`.
 
 [T-4162 · Permutation-referenced lag-1 closing interval (ICI_last) persistence across four ocean catalogues](cross-ocean-seq-ici-last-lag1-perm.md) · @kviz781 · [#4162](https://github.com/DenisSergeevitch/whales2human/pull/4162). Exploratory cross-ocean lag-1 persistence (`S02` `0.2639`, `S782M` `0.3775`, `S01` `0.4976`, `S03` `0.2219`, all `p < 0.01`). Next: Compare closing-interval lag-1 persistence within vs. across callers on independent paired recordings.
