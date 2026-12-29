@@ -67954,6 +67954,17 @@ Expect 40 corrected P1 pairs, six historical threshold crossings,
 11 further patches, 33 unchanged commands and 22 removed guide errors.
 Both checks concern documentation only.
 
+## T-4449 Reuse of next-minute depth in later histories
+
+[Inputs, requirements and counts](paired-step-consistency/README.md).
+Set S160W to the pinned supplementary file outside the repository.
+
+```bash
+python3 -I experiments/paired-step-consistency/score.py "$S160W" | diff - experiments/paired-step-consistency/result.txt
+```
+
+Expect no differences. Both directions reuse all 33 marked endpoints.
+
 ## Alignment of predicted rises
 
 [T-4079 plan](rise-alignment/plan.md) · [Replay](rise-alignment/README.md) · [Report](../theories/current/rise-alignment.md). Permute rises in #4046.

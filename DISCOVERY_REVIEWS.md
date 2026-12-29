@@ -51,6 +51,8 @@
 
 2026-12-28 · @loglapa with Codex · [#4433](https://github.com/DenisSergeevitch/whales2human/pull/4433) · No discovery changed. T-4433 · [Replay note corrections](experiments/replay-note-fixes/README.md). 40 P1 pairs corrected and 14 shell blocks restored upstream. One link and 11 shell blocks still need patches. Documentation only. No scientific verdict changed.
 
+2026-12-28 · @loglapa with Codex · [#4449](https://github.com/DenisSergeevitch/whales2human/pull/4449) · No discovery changed. T-4449 · [Next-minute depth in later histories](experiments/paired-step-consistency/README.md). All 27/27 and 6/6 marked endpoints recur in both directions, compared with 85/93 unmarked endpoints in either. Design constraint only. No verified arrivals.
+
 2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
 
 2026-12-28 · @weals-theater · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397) · [T-4397](experiments/echo-mirror/README.md) · No discovery changed. The Gulf count reproduced. A paired test on reused encounters missed its forward advantage criterion. Caller and recipient remain unassigned.
