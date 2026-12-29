@@ -2,13 +2,13 @@
 
 29 December 2026, @lemonleks. The second question of [T-5004](README.md). [The plan](plan-winter.md) was public before the count. Counted once, on 1,046 recordings of 2016 to 2017 and 2021 to 2023 that the first count had not used.
 
-If the whales went north for the summer and south for the winter, we would hear more off Oregon in summer. That was our prediction.
+If this slope were a place for the summer, and the whales went south for the winter, we would hear more in summer. That was our prediction. Oregon could also be a place that they pass in spring and autumn.
 
 **By the plan the question stays open.** It asked for more detections in summer in all three years and for more than 15 points in the mean. In the winter of 2022 our test of hearing failed, because for two weeks [the archive's files are damaged](plan-winter.md#what-the-test-of-hearing-said-and-what-we-add-before-the-count).
 
 **With the damaged files mended the summers do not lie above the winters:** whales in 21% of the recordings of summer and in 25% of winter, −3 points. With only the recordings that both AI reviewers confirm it is +2 points, and −5 to 9 in 95% of the draws when the days are drawn anew. This part is exploratory. We chose the mending after the test of hearing and before the count was read.
 
-**The months may show why. In all three years the detections rise from February to March, and in the mean they are much higher from March to July (39%) than from September to February (11%).** Our two quarters cut through that: March is the best month of all three winters, and the summers hold September. We saw this after the count, so it is a lead and no result. It has become [a question with a plan of its own](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md), for three other years. The few days of them that we had seen are left out of its verdict.
+**The months may show why. In all three years the detections rise from February to March, and in the mean they are much higher from March to July (39%) than from September to February (11%).** Our two quarters cut through that: March is the best month of all three winters, and the summers hold September. We saw this after the count, so it was a lead and no result. It became [a question with a plan of its own](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md), for three other years. **[They do not show it by that plan](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md):** March to July lies above September to February by 9 points in the mean and not by 29, and in one of the three years not at all.
 
 ![Month by month from August to July in three years. Off Oregon the share of recordings with sperm whales is under 20% from September to February in nearly all months, and mostly between 21 and 67% from March to July. With only those that both AI reviewers confirm it is 0 to 16% and 5 to 40%. Off Monterey the share of days with sperm whales mostly goes the other way](months.png)
 
@@ -46,11 +46,11 @@ From February to March the share goes from 8 to 28%, from 13 to 67% and from 22 
 
 Other recordings of the same days, opened first for the two tests of hearing whatever they hold, say the same: whales in 50 of 130 from March to July and in 17 of 136 from September to February ([`tried.csv`](tried.csv), `python3 months.py tried`).
 
-**The two places go against each other month by month.** Over 33 months, without the Decembers, the shares off Oregon and off Monterey have r = −0.49. Off Monterey these are all days of a month that have an answer, for 2023 only the days that we have scanned. That is more than two opposite seasons: if we put other years of Monterey beside our three, in all 336 ways, r is −0.08 in the middle, and only 3 of the 336 are as low as the right one, itself among them ([`mirror.py`](mirror.py), [output](mirror.txt)). But the most of it comes from 2016 to 2017 (r = −0.77). Without this year −0.28 is left. We looked for this after we had seen the picture, so it is a lead as well.
+**The two places go against each other month by month.** Over 33 months, without the Decembers, the shares off Oregon and off Monterey have r = −0.49. Off Monterey these are all days of a month that have an answer, for 2023 only the days that we have scanned. That is more than two opposite seasons: if we put other years of Monterey beside our three, in all 336 ways, r is −0.08 in the middle, and only 3 of the 336 are as low as the right one, itself among them ([`mirror.py`](mirror.py), [output](mirror.txt)). But the most of it comes from 2016 to 2017 (r = −0.77). Without this year −0.28 is left. We looked for this after we had seen the picture. **[In three other years](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md) it did not come again:** r = +0.37 over 22 months. So we take it back as a hint at whales that move between the two places.
 
 ## Can we trust it?
 
-**Are they sperm whales?** GPT-6.3 Astra and Claude Fable 5.2 looked at pictures of all 245 recordings with a whale by our rule, mixed with 93 without, and knew neither date nor season ([the brief](brief.md), answers in [`winter-judged.csv`](winter-judged.csv), [`winter-judged-rest.csv`](winter-judged-rest.csv) and [`winter-judged-mended.csv`](winter-judged-mended.csv)). No person has listened yet. Each picture shows 20 seconds. Both confirm 123 of the 245: 51 of 122 in winter, 72 of 123 in summer. Of the 93 without a whale by our rule they call 2 sperm whale.
+**Are they sperm whales?** GPT-6.3 Astra and Claude Fable 5.2 looked at pictures of all 245 recordings with a whale by our rule, mixed with 93 without, and knew neither date nor season ([the brief](brief.md), answers in [`winter-judged.csv`](winter-judged.csv), [`winter-judged-rest.csv`](winter-judged-rest.csv) and [`winter-judged-mended.csv`](winter-judged-mended.csv)). No person has listened yet. Each picture shows 20 seconds. Both call 123 of the 245 sperm whale: 51 of 122 in winter, 72 of 123 in summer. Of the 93 without a whale by our rule they call 2 sperm whale.
 
 | Only what both confirm, with the ears of the winter | Winter | Summer | Difference |
 | --- | ---: | ---: | ---: |
@@ -76,7 +76,7 @@ The season by months stays: both confirm a whale in 19% of the recordings from M
 ## What it does not tell
 
 - **Where the whales are from September to February.** They may have left, or click less, or be heard less far
-- **That March to July is the season in other years.** T-1778 found 10% in the autumn of 2023, 40% in the spring and 48% in the summer of 2024 with the same station, but we knew these numbers before
+- **That March to July is the season in other years.** In [three that we asked](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md) it is not, by our rule. T-1778 found 10% in the autumn of 2023, 40% in the spring and 48% in the summer of 2024 with the same station, but we knew these numbers before
 - One hydrophone, three years. The ranges speak of other days in these years, not of other years, other reviewers or another test of hearing
 
 ## Run it

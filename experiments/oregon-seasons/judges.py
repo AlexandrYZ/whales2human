@@ -28,12 +28,14 @@ FS, PIECE, EACH, NONE, ODD = pilot.FS, 20, 10, 20, 20  # samples a second, secon
 ANSWERS = ("sperm whale", "not", "cannot tell")
 
 
-def picture(x, clicks, start, path):
-    """Above: 20 seconds. Below: the clicks of the train under each other, or the loudest sounds if there is no train, and their mean level"""
+def picture(x, clicks, start, path, mark=False):
+    """Above: 20 seconds, with a triangle over each sound shown below, if mark. Below: the clicks of the train under each other, or the loudest sounds if there is no train, and their mean level"""
     fig, axes = plt.subplot_mosaic("aa;bc", figsize=(12, 8), height_ratios=(3, 2))
     y = x[int(start * FS) : int((start + PIECE) * FS)]
     axes["a"].specgram(y, NFFT=512, Fs=FS, noverlap=128, cmap="magma", vmin=np.percentile(20 * np.log10(np.abs(y) + 1), 50) - 60)
     axes["a"].set(ylim=(0, 32000), xlabel="seconds", ylabel="Hz")
+    if mark:
+        axes["a"].plot(clicks / FS - start, np.full(len(clicks), 1.02), "v", color="#c2410c", ms=6, transform=axes["a"].get_xaxis_transform(), clip_on=False)
     w = np.pad(x, 2048)[clicks[:, None] + 2048 + np.arange(-256, 1408)]
     f = np.fft.rfftfreq(1664, 1 / FS)
     z = np.zeros(w.shape, "c16")

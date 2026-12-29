@@ -31,6 +31,7 @@ def fetch(raw, date, file):
                 if len(data) != int(f.headers["Content-Length"]):
                     raise OSError("cut off")
             part = path.with_suffix(".part")
+            part.parent.mkdir(parents=True, exist_ok=True)  # files that came late lie in addendum/
             part.write_bytes(data)
             part.rename(path)
             return path
