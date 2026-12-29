@@ -1,0 +1,134 @@
+"""The count of 2016 again from the rows in this folder, without the tables of finds, and its picture
+
+python3 rows.py pairs IN     writes pairs.csv: 245 days of 2016 and the same day of 2015 or 2017, both with 23 recorded hours or more. IN as in count.py
+python3 rows.py              the numbers of the page from 2016.csv, days.csv, rows-2016.csv, chance.csv, clocks.csv and pairs.csv, and years.png. Stops if they do not fit each other
+"""
+
+import pathlib
+import sys
+
+import numpy as np
+import pandas as pd
+
+HERE = pathlib.Path(__file__).resolve().parent
+EARS = "2016-01-30 2016-02-16 2016-03-01 2016-06-13 2016-10-04".split()  # the authors looked and listened: whales
+DEAF = "2016-04-15 2016-05-19 2016-07-20 2016-08-25 2016-09-16 2016-11-11 2016-12-09".split()  # none
+A, B = "settings_of_2016", "settings_of_other_years"
+
+if sys.argv[1:2] == ["pairs"]:
+    import count
+
+    p = pd.read_csv(pathlib.Path(sys.argv[2]) / "presence.csv")
+    pd.DataFrame(count.pairs(p.date, pathlib.Path(sys.argv[2])), columns=["day_2016", "day_other"]).to_csv(HERE / "pairs.csv", index=False)
+    sys.exit()
+
+
+def table(name):
+    q = pd.read_csv(HERE / name).set_index("date")
+    assert q.index.is_unique, name
+    return q
+
+
+def listed(name):
+    return (HERE / name).read_text().split()
+
+
+yes, clock = table("chance.csv").published, table("clocks.csv")
+new, day, row = table("2016.csv"), table("days.csv"), table("rows-2016.csv")
+pair = pd.read_csv(HERE / "pairs.csv")
+lists = {"proof": listed("days-proof.txt"), "2016": listed("days-2016.txt"), "other": listed("days-other.txt")}
+
+# do the tables fit each other?
+assert len(yes) == 2640 and set(clock.index) == set(yes.index)
+assert sorted(new.index) == sorted(row.index) == sorted(lists["2016"]) and len(new) == 347
+assert set(day.index) == set().union(*lists.values()) and len(day) == 472
+assert all(set(day.index[[k in x.split() for x in day.lists]]) == set(v) for k, v in lists.items())
+assert (new.published == yes[new.index]).all() and ((day.intervals_theirs > 0) == (yes[day.index] > 0)).all()
+n16 = day.loc[new.index]
+assert ((n16.intervals_other_settings > 0) == (new.counted_alike > 0)).all() and (n16.intervals_other_settings == new[f"in_rows_{B}"]).all() and (n16.intervals_ours == new[f"in_rows_{A}"]).all()
+assert ((row[f"rows_{A}"] > 0) == (n16.intervals_ours > 0)).all() and ((row[f"rows_{B}"] > 0) == (n16.intervals_other_settings > 0)).all()
+
+print("The proof: the authors' finds and those of our copy with the authors' settings of each day")
+bad = (day.finds_the_same < 0.999 * day[["finds_theirs", "finds_ours"]].max(axis=1)) | ((day.intervals_theirs > 0) != (day.intervals_ours > 0))
+for k, most in (("proof", 0), ("2016", 3), ("other", 1)):
+    g = day.loc[lists[k]]
+    b = [x for x in lists[k] if bad[x]]
+    print(f"   {k}: {len(g)} days, {g.finds_the_same.sum():,} of {g.finds_theirs.sum():,} finds the same, days that do not agree {len(b)}, at most {most} may: {', '.join(b)}")
+    assert len(b) <= most
+
+alike = yes.copy()
+alike[new.index] = new.counted_alike
+year = yes.index.str[:4]
+
+
+def share(x):
+    g = x.groupby(year)
+    return pd.DataFrame({"days": g.size(), "yes": g.sum(), "percent": (100 * g.mean()).round(1)})
+
+
+a, b = share(yes), share(alike)
+print("\nDays with whales by year, as published and with 2016 counted alike")
+print(a.assign(yes_alike=b.yes, percent_alike=b.percent).to_string())
+n = int(new.counted_alike.sum())
+print(f"2016: {n} of 347. By the rule: " + ("it keeps the largest share" if n >= 177 else "it does not have the largest share" if n <= 170 else "too close to call"))
+other = int(yes[pair.day_other].sum())
+print(f"{len(pair)} pairs of days on one hydrophone: 2016 {int(yes[pair.day_2016].sum())} as published, {int(alike[pair.day_2016].sum())} counted alike, 2015 and 2017 {other}")
+
+print("\nThe days of 2016 that change, and those that stay yes. Rows of equal distances under the settings that gave the yes")
+lost, won, kept = new.published > new.counted_alike, new.published < new.counted_alike, (new.published > 0) & (new.counted_alike > 0)
+for name, k, s in (("from yes to no", lost, A), ("from no to yes", won, B), ("yes under both, settings of 2016", kept, A), ("yes under both, settings of other years", kept, B)):
+    g = row[k]
+    if len(g):
+        r, on = g[f"rows_{s}"], g[f"rows_on_a_clock_{s}"]
+        print(
+            f"   {name}: {len(g)} days. Rows a day, median {r.median():.0f}, one row only on {(r == 1).sum()} days, longest row of a day, median {g[f'longest_{s}'].median():.0f} distances, only half-second rows on {(g[f'half_second_rows_{s}'] == r).sum()} days, all rows on a clock on {(on == r).sum()} days"
+        )
+print("   lost:", ", ".join(new.index[lost]))
+print("   won:", ", ".join(new.index[won]))
+print(
+    "   25 to 28 July:",
+    "; ".join(
+        f"{x} {int(new.published[x])} to {int(new.counted_alike[x])}, rows {row[f'rows_{A}'][x]} and {row[f'rows_{B}'][x]}, on a clock {row[f'rows_on_a_clock_{A}'][x]} and {row[f'rows_on_a_clock_{B}'][x]}"
+        for x in (f"2016-07-{i}" for i in (25, 26, 27, 28))
+        if x in new.index
+    ),
+)
+hand = pd.Series({**dict.fromkeys(EARS, 1), **dict.fromkeys(DEAF, 0)})
+for name, x in (("as published", yes), ("2016 counted alike", alike)):
+    off = hand.index[hand != x[hand.index]]
+    print(f"   the authors' ears on 12 days agree with the yes or no {name} on {12 - len(off)}" + (f", not on {', '.join(off)}" if len(off) else ""))
+
+print("\nClocks: every yes set to no if all rows of the day keep the beat of a clock, or, harder, if any clock ticks on that day. All days stay in the count of days")
+minutes, on, rows = (clock[c].copy() for c in ("minutes_with_a_clock", "on_a_clock", "rows"))
+was = share(yes.where(~((rows > 0) & (on == rows)), 0)), share(yes.where(minutes == 0, 0))
+minutes[row.index], on[row.index], rows[row.index] = row[f"minutes_with_a_clock_{B}"], row[f"rows_on_a_clock_{B}"], row[f"rows_{B}"]
+now = share(alike.where(~((rows > 0) & (on == rows)), 0)), share(alike.where(minutes == 0, 0))
+print(pd.concat([was[0].days, was[0].yes, now[0].yes, was[1].yes, now[1].yes], axis=1, keys=["days", "all_rows_a_clock", "same_2016_alike", "any_clock", "any_2016_alike"]).to_string())
+
+m = pd.DataFrame({"published": yes, "alike": alike}).groupby(yes.index.str[:7]).mean().mul(100)
+m = m.groupby(m.index.str[5:]).mean()
+print(f"\nSeason, mean of the years: January {m.published['01']:.0f}% as published and {m.alike['01']:.0f}% with 2016 counted alike, July {m.published['07']:.0f}% and {m.alike['07']:.0f}%")
+
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+INK, BLUE, RED = "#334155", "#1f5fa8", "#c2410c"
+plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False, "text.color": INK, "axes.labelcolor": INK, "axes.edgecolor": "#94a3b8", "xtick.color": INK, "ytick.color": INK})
+fig, ax = plt.subplots(figsize=(9, 4.4))
+x = np.arange(len(a))
+for k, y in zip(x, a.index):
+    if y == "2016":
+        ax.bar(k, a.percent[y], 0.7, facecolor="none", edgecolor=RED, lw=1.5, ls=(0, (4, 3)))
+        ax.text(k, max(a.percent[y], b.percent[y]) + 1, f"{a.percent[y]:.0f}%\nas published", ha="center", va="bottom", color=RED, fontsize=10)
+        ax.bar(k, b.percent[y], 0.7, color=RED)
+        ax.text(k, b.percent[y] - 1.5, f"{b.percent[y]:.0f}%", ha="center", va="top", color="white", fontweight="bold")
+    else:
+        ax.bar(k, a.percent[y], 0.7, color=BLUE)
+        ax.text(k, a.percent[y] - 1.5, f"{a.percent[y]:.0f}%", ha="center", va="top", color="white")
+ax.set_xticks(x, [y if y != "2015" else "2015\nfrom August" for y in a.index])
+ax.set(ylabel="Days with sperm whales, %", ylim=(0, 80))
+ax.tick_params(axis="x", length=0)
+fig.tight_layout()
+fig.savefig(HERE / "years.png", dpi=110)

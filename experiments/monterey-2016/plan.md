@@ -101,3 +101,22 @@ A machine that ticks passes the rule better than any whale, and mixing the finds
 We tell for each year on how many days **all** rows keep the beat of a clock, and the shares without these days, as published and with 2016 counted alike. This is not part of the rule above. The search was tried on the days named here, on 26 July 2016, 10 January and 13 July 2018, and on clocks and whales that we laid into days without rows (`python3 clocks.py try`). When this was written it had not been run over all days.
 
 **What came out, 23:45 UTC.** The first version held every row against one common phase and called no day a clock's day. On the nine days named above we saw that this was wrong and mended it: a row is held against the beat by its own phase, and a window may have up to five clocks. Then, of 2,640 days, a clock ticks on 406 for some minutes, and **on three days all rows keep its beat**, one each in 2015, 2016 and 2018 ([`clocks.csv`](clocks.csv)). Without these three days no year changes by more than 0.7 points. A clock on a ship that passes close by can be missed. So here is the hard check too: without every day on which any clock ticks, 2016 still has the largest share as published, 165 of 347 days against 151 of 357 in 2018.
+
+## Added 29 December, 05:42 UTC, before the count: what we tell of the days that change, and what the answers mean
+
+350 of the 472 days were scanned at this time. Of the new finds nobody had seen anything, not even their number.
+
+**What the three answers mean:**
+- **177 or more:** 2016 keeps the largest share of recorded days with whales. This does not prove that El Niño was the reason
+- **170 or fewer:** it does not. This does not prove that the days lost had no whales
+- **171 to 176:** within the three days that we may have read wrongly, so we cannot say
+
+**Every day that changes is named,** from yes to no and from no to yes. Under the settings that gave the yes we tell for each group: how many separate rows of equal distances a day has and on how many days it is only one, how long the longest row is, on how many days all rows have half a second from find to find, and on how many all keep the beat of a clock. Beside them the same for the days that stay yes. In the published tables only 19 of the 220 days have a single row, and 36 have at most two. So if 2016 falls to 170 or fewer, some of the days lost had three rows or more.
+
+**Clocks.** The search of `clocks.py` runs on the new finds of 2016 too. A yes is set to no if all rows of the day keep the beat of a clock, and in the hard check if any clock ticks on that day. All days stay in the count of days, as above.
+
+**The authors' ears.** The 12 days on which they looked and listened helped them to set their rule of six distances (`daily_performance.R`). So they are no independent proof for either setting. We name each day that differs.
+
+**25 to 28 July 2016** each by itself.
+
+[`after.py`](after.py) writes this day by day once the count is told: `days.csv` with the proof of all 472 days, and `rows-2016.csv`. [`rows.py`](rows.py) works out every number of the page from these tables and stops if they do not fit each other. [`pairs.csv`](pairs.csv) names the 245 pairs of days. The programs were tried on invented finds only.
