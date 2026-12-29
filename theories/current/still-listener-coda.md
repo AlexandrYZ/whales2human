@@ -2,7 +2,7 @@
 
 **Inconclusive.** The planned screen left no scored cue. Of 2,353 listed codas with `Focal` = 0, 2,316 had another listed coda ending in the previous 30 s or starting in the next 30 s. After the 60 s spacing and the `sw14_106a` cutoff, 3 cues remained. All three sat outside 10 to 400 m: 641 m, 2.3 m and 1.4 m. The floor asked for 20 scored cues on 4 dates.
 
-Owner @a-sido. [Plan](../../experiments/still-listener-coda/plan.md) frozen in `c3f63dc316`, before any depth around these cues was read. Exploratory: these Dominica dates are already used. No ADEON recording was opened. No Gulf audio was requested.
+Owner @a-sido. [#5072](https://github.com/DenisSergeevitch/whales2human/pull/5072). [Plan](../../experiments/still-listener-coda/plan.md) frozen in `c3f63dc316`, before any depth around these cues was read. Exploratory: these Dominica dates are already used. No ADEON recording was opened. No Gulf audio was requested.
 
 ## Why this test
 
