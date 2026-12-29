@@ -9104,6 +9104,13 @@ python -I experiments/w03-surface/score.py "$D" --check
 Expect 2/2 pairs and exact checks passed. With free assignment the
 required delays are 0 and 57 ms against ceilings of 13.46 and 17.18 ms.
 
+## W03 bottom reflections
+
+[Replay and independent check](w03-bottom/README.md) · [Result](../discoveries/paired-starts.md#could-the-bottom-hide-click-two).
+Use the S01 dialogue CSV with Python and z3-solver. At 1917/1918 expect
+five necessary bottom picks with fixed labels, three with ordered regrouping
+(two under wider depth limits) and two with crossings.
+
 ## W03 partially shared marks
 
 [Plan](w03-shared-marks-plan.md) · [Result](../theories/current/w03-shared-marks.md).
