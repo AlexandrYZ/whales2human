@@ -134,7 +134,7 @@ def main():
             loc = tag_loc.get(tag, "")
             if spec == "G3" and loc != "Azores":
                 continue
-            if spec == "G4" and loc == "Azores":
+            if spec == "G4" and (not loc or loc == "Azores"):
                 continue
             arr = [v for s in slist if (v := seg_stat(s)) is not None]
             if len(arr) < min_n:
