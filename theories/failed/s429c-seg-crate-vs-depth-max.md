@@ -12,10 +12,10 @@ Within qualifying deep segments (`z >= 200 m` per click, `>= 30` clicks, `>= 300
 | `G1` | 53 | 844 | -0.0816 | [-0.2012, 0.0384] | 0.1810 | 24/53 |
 | `G2` | 87 | 973 | -0.0962 | [-0.1884, -0.0019] | 0.0511 | 36/87 |
 | `G3` | 23 | 301 | -0.1932 | [-0.3634, -0.0214] | 0.0438 | 8/23 |
-| `G4` | 73 | 869 | -0.0765 | [-0.1811, 0.0288] | 0.1580 | 31/73 |
+| `G4` | 45 | 431 | -0.1511 | [-0.2909, -0.0105] | 0.0411 | 17/45 |
 
 ## Interpretation & Scope
-- `S429C` (`clall.txt` SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`, `ListOfTagsUsed.txt` SHA-256 `4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`) filters every click strictly to `z >= 200 m` (`z >= 400 m` in `G2`) before segmenting at gaps `>= 300 s` and retaining segments with `>= 30` clicks and `>= 300 s` duration.
+- `S429C` (`clall.txt` SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`, `ListOfTagsUsed.txt` SHA-256 `4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`) filters every click strictly to `z >= 200 m` (`z >= 400 m` in `G2`, and `G4` restricted strictly to documented non-Azores tags in `ListOfTagsUsed.txt`) before segmenting at gaps `>= 300 s` and retaining segments with `>= 30` clicks and `>= 300 s` duration.
 - No discovery or translation check changed. This is a single-tag foraging-click measurement with no listener-response claim.
 
 ## Strongest Limitation & Next Decisive Test
@@ -23,9 +23,10 @@ Within qualifying deep segments (`z >= 200 m` per click, `>= 30` clicks, `>= 300
 - Next decisive test: measure whether deep-segment click patterns predict an independently tagged neighbor's foraging or dive change after controlling for the neighbor's prior trajectory.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=5.551e-17`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=5.551e-17).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s429c-seg-crate-vs-depth-max/score.py --self-test
-python3 experiments/s429c-seg-crate-vs-depth-max/score.py --data-dir "$DATA_DIR" --json-out /tmp/s429c-seg-crate-vs-depth-max.json
-python3 experiments/s429c-seg-crate-vs-depth-max/check.py --data-dir "$DATA_DIR" --json-in /tmp/s429c-seg-crate-vs-depth-max.json
+python3 experiments/s429c-seg-crate-vs-depth-max/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-crate-vs-depth-max.json"
+python3 experiments/s429c-seg-crate-vs-depth-max/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-crate-vs-depth-max.json"
 ```
