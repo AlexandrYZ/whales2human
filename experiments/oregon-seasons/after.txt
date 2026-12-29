@@ -21,3 +21,7 @@ without one pair of seasons, as counted: mean 26.9, 18.7, 32.2
 without one pair of seasons, after both: mean 17.2, 10.2, 19.1
 without May and November, Oregon: +29.3, +45.6, +1.4, mean 25.42
 without May and November, Monterey: -9.0, -20.2, -0.4, mean -9.86
+as counted, the days redrawn: mean 17.1 to 34.9 in 95% of the draws, above 15 in 99%, all three pairs above 0 in 91%
+after both, only the days redrawn: mean 11.0 to 20.2 in 95% of the draws, above 15 in 58%, all three pairs above 0 in 94%
+after both, only the pictures redrawn: mean 9.0 to 21.2 in 95% of the draws, above 15 in 53%, all three pairs above 0 in 94%
+after both, days and pictures redrawn: mean 7.5 to 23.2 in 95% of the draws, above 15 in 51%, all three pairs above 0 in 86%

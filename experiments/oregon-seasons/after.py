@@ -1,4 +1,4 @@
-"""How much hangs on small things? Added after the count, most of it asked for by a reviewer (GPT-6.3 Astra). It changes no verdict
+"""How much hangs on small things? Added after the count, most of it asked for by a reviewer (GPT-6.3 Astra), the ranges and the look at all recordings with a whale by @cheack. It changes no verdict
 
 python3 after.py                 from the tables in this folder
 python3 after.py rhythm OUT [winter]    strict.csv, or winter-strict.csv for the recordings of plan-winter.md: every stretch of a train with eight gaps in a row or more that differ by less than 0.5 ms, as a machine's do. OUT is what measure.py run has written
@@ -25,6 +25,51 @@ def points(q, w, part=None):
 
 def said(name, d):
     print(f"{name}: {', '.join(f'{v:+.1f}' for v in d)}, mean {np.mean(d):.2f}")
+
+
+def redrawn(r, v, draws=20000, block=7):
+    """A season's share again and again, from its own days in blocks of seven that follow each other, the first after the last"""
+    n = len(v)
+    return 100 * v[(r.integers(n, size=(draws, -(-n // block), 1)) + np.arange(block)).reshape(draws, -1)[:, :n] % n].mean(1)
+
+
+def spread(name, w, a, part):
+    d = np.array([w[y] * a[y] * part[y] - a[x] * part[x] for x, y in tell.PAIRS])
+    m = d.mean(0)
+    print(f"{name}: mean {np.quantile(m, 0.025):.1f} to {np.quantile(m, 0.975):.1f} in 95% of the draws, above {tell.MORE} in {np.mean(m > tell.MORE):.0%}, all three pairs above 0 in {np.mean((d > 0).all(0)):.0%}")
+
+
+def ranges(q, w, k):
+    """The days redrawn, the confirmed part of a season's pictures drawn from a beta distribution, and both. The three pairs of years and the ears stay as they are"""
+    r, one = np.random.default_rng(7), dict.fromkeys(w | dict(tell.PAIRS), 1)
+    a = {s: redrawn(r, v.to_numpy()) for s, v in q.groupby(["season", "date"]).yes.mean().groupby("season")}
+    g = k.groupby("season").both.agg(["sum", "size"])
+    p = {s: r.beta(n + 0.5, m - n + 0.5, 20000) for s, n, m in g.itertuples()}
+    spread("as counted, the days redrawn", dict.fromkeys(w, 1), a, one)
+    spread("after both, only the days redrawn", w, a, tell.confirmed(q))
+    spread("after both, only the pictures redrawn", w, tell.shares(q), p)
+    spread("after both, days and pictures redrawn", w, a, p)
+
+
+def all_seen(q, w, k):
+    """Every recording with a whale looked at by both, not ten of a season"""
+    rest = pd.read_csv(HERE / "judged-rest.csv")
+    rest["both"] = (rest.a == "sperm whale") & (rest.b == "sperm whale")
+    full = pd.concat([k, rest[rest.yes == 1]])[["season", "date", "time", "both"]]
+    whales = q[q.yes == 1]
+    assert not full.duplicated(["date", "time"]).any() and set(zip(full.date, full.time)) == set(zip(whales.date, whales.time)), "not every recording with a whale was looked at once"
+    print(f"\nall {len(full)} recordings with a whale looked at. Of {(rest.yes == 0).sum()} others mixed in both call {(rest.both & (rest.yes == 0)).sum()} sperm whale")
+    g = full.groupby("season").both.agg(["sum", "size"])
+    print("both call sperm whale:", ", ".join(f"{s} {n} of {m}" for s, n, m in g.itertuples()))
+    ok = set(zip(full.date[full.both], full.time[full.both]))
+    seen = q.assign(yes=[int(x in ok) for x in zip(q.date, q.time)])
+    a = tell.shares(seen)
+    print("percent of the recordings that both call sperm whale:", ", ".join(f"{s} {v:.1f}" for s, v in a.items()))
+    alone = dict.fromkeys(w, 1)
+    said("only these, as counted", points(seen, alone))
+    said("only these, with the ears of autumn", points(seen, w))
+    r, one = np.random.default_rng(7), dict.fromkeys(a.index, 1)
+    spread("the same, the days redrawn", w, {s: redrawn(r, v.to_numpy()) for s, v in seen.groupby(["season", "date"]).yes.mean().groupby("season")}, one)
 
 
 def rhythm(out, winter=""):
@@ -103,6 +148,9 @@ def main():
     b = 100 * m[days.index].groupby(days).mean()
     said("without May and November, Oregon", points(r, alone))
     said("without May and November, Monterey", [b[y] - b[x] for x, y in tell.PAIRS])
+    ranges(q, w, k)
+    if (HERE / "judged-rest.csv").exists():
+        all_seen(q, w, k)
 
 
 if __name__ == "__main__":

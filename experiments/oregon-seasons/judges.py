@@ -1,6 +1,8 @@
 """Are the trains sperm whales? Pictures for two judges who know neither date nor season, and what comes of their answers
 
 python3 judges.py draw RAW OUT BLIND        ten files with a whale of each season, 20 files without any train, and 20 that the rule rejects although they knock or have many clicks, each as BLIND/NN.png. The key goes to OUT/key.csv, nobody looks into it before both have answered
+python3 judges.py rest RAW OUT BLIND        after the count, on the advice of @cheack: all other files with a whale, 24 without any train and 24 that the rule rejects as above, each as BLIND/NNN.png. The key goes to OUT/key-rest.csv
+python3 judges.py tell-rest OUT A.csv B.csv     their answers, in judged-rest.csv
 python3 judges.py tell OUT A.csv B.csv      A and B: number, answer ("sperm whale", "not", "cannot tell"). Writes judged.csv: the part of the ten of each season that both call sperm whale
 
 RAW holds the sound, OUT what measure.py run has written
@@ -62,6 +64,27 @@ def shown(x, s, out):
     return c[(c >= start * FS) & (c < (start + PIECE) * FS)], start
 
 
+def pictures(some, raw, out, blind, key):
+    pins, out, blind = pinned(HERE / f"{tell.SLOTS}.csv"), outside(out), outside(blind)
+    blind.mkdir(parents=True)
+    some = some.assign(number=range(1, len(some) + 1))
+    some.fillna({"odd": 0})[["number", "season", "date", "time", "yes", "odd"]].to_csv(out / key, index=False)
+    for s in some.itertuples():
+        x, _ = pilot.read(same(raw / s.file.replace(":", ""), pins[s.file]))
+        picture(x, *shown(x, s, out), blind / f"{s.number:0{len(str(len(some)))}d}.png")
+    print(len(some), "pictures")
+
+
+def rest(raw, out, blind):
+    q = tell.heard()[1].merge(pd.read_csv(HERE / f"{tell.SLOTS}.csv"))
+    seen = pd.read_csv(HERE / tell.JUDGED)
+    q = q[~pd.Series(list(zip(q.date, q.time))).isin(set(zip(seen.date, seen.time)))]
+    r, odd = np.random.default_rng(61), (q.yes == 0) & ((q.knocks == 1) | (q.clicks >= pilot.DENSE))
+    none = q[(q.trains == 0) & ~odd].sample(24, random_state=int(r.integers(1 << 30)))
+    some = pd.concat([q[q.yes == 1], none, q[odd].sample(24, random_state=int(r.integers(1 << 30))).assign(odd=1)])
+    pictures(some.sample(frac=1, random_state=int(r.integers(1 << 30))).reset_index(drop=True), raw, out, blind, "key-rest.csv")
+
+
 def draw(raw, out, blind):
     q = tell.heard()[1].merge(pd.read_csv(HERE / f"{tell.SLOTS}.csv"))
     r = np.random.default_rng(60)
@@ -70,21 +93,15 @@ def draw(raw, out, blind):
     some.append(q[(q.trains == 0) & ~odd].sample(NONE, random_state=int(r.integers(1 << 30))))
     some.append(q[odd].sample(min(ODD, odd.sum()), random_state=int(r.integers(1 << 30))).assign(odd=1))
     some = pd.concat(some).sample(frac=1, random_state=int(r.integers(1 << 30))).reset_index(drop=True)
-    pins, out, blind = pinned(HERE / f"{tell.SLOTS}.csv"), outside(out), outside(blind)
-    blind.mkdir(parents=True)
-    for n, s in enumerate(some.itertuples(), 1):
-        x, _ = pilot.read(same(raw / s.file.replace(":", ""), pins[s.file]))
-        picture(x, *shown(x, s, out), blind / f"{n:02d}.png")
-    some.assign(number=range(1, len(some) + 1)).fillna({"odd": 0})[["number", "season", "date", "time", "yes", "odd"]].to_csv(out / "key.csv", index=False)
-    print(len(some), "pictures")
+    pictures(some, raw, out, blind, "key.csv")
 
 
-def answers(out, a, b):
-    key = pd.read_csv(out / "key.csv")
+def answers(out, a, b, key="key.csv", name=None):
+    key = pd.read_csv(out / key)
     A, B = (pd.read_csv(f).set_index("number").answer.str.strip() for f in (a, b))
     assert all(set(v.index) == set(key.number) and v.index.is_unique and v.isin(ANSWERS).all() for v in (A, B)), "an answer is missing"
     key["a"], key["b"] = key.number.map(A), key.number.map(B)
-    save(key, tell.JUDGED)
+    save(key, name or tell.JUDGED)
     for name, k in (("files without a train", (key.yes == 0) & (key.odd == 0)), ("files that the rule rejects although they knock or have many clicks", key.odd == 1)):
         print(
             f"{name}: called sperm whale by the first {(key.a[k] == ANSWERS[0]).sum()}, the second {(key.b[k] == ANSWERS[0]).sum()} and both {((key.a == ANSWERS[0]) & (key.b == ANSWERS[0]))[k].sum()} of {k.sum()}, by season",
@@ -94,4 +111,4 @@ def answers(out, a, b):
 
 
 if __name__ == "__main__":
-    {"draw": draw, "tell": answers}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
+    {"draw": draw, "rest": rest, "tell": answers, "tell-rest": lambda *a: answers(*a, "key-rest.csv", "judged-rest.csv")}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
