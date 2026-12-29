@@ -34,3 +34,5 @@ python3 pings.py beats sounds/ heard.csv
 After the count, named as such: what the beat did to our echo lines, and other machines.
 
 *Added on 28 December 2026 at 23:19 UTC, after the count: "T-3472" above is a slip in the number. The page that is meant is T-4255. Nothing else in this plan was changed.*
+
+*Added on 29 December 2026 at 03:40 UTC, after the review: "pings.py" above means the program as it was then, now in [first/pings.py](first/pings.py). It lost 1 ms in every 30 s. The mended one and the second count are described on the page. The rules above were not changed.*

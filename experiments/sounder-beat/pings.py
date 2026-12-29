@@ -22,7 +22,7 @@ def fetch(name):
 
 def peaks(x, fs):
     """Times and loudness over the background of the short sounds."""
-    n, out, back = len(x), [], []
+    n = len(x)
     size, edge = fs * 30, fs // 10
     w = max(1, int(fs * .001)); hop = int(round(fs * STEP))
     env = []
@@ -32,9 +32,10 @@ def peaks(x, fs):
         f[(q < 2000) | (q > 7500)] = 0
         y = np.fft.irfft(f, hi - lo) ** 2
         c = np.concatenate([[0], np.cumsum(y, dtype=np.float64)])
-        s = np.arange(a, min(n, a + size) - w, hop) - lo
+        # one grid of steps over the whole recording. The first version stopped each block one window short and so lost 1 ms every 30 s
+        s = np.arange(-(-a // hop) * hop, min(n - w, a + size), hop) - lo
         env.append((c[s + w] - c[s]) / w)
-    e = 10 * np.log10(np.concatenate(env) + 1e-20)
+    e = 10 * np.log10(np.concatenate(env) + 1e-20); assert len(e) == len(range(0, n - w, hop))
     per = int(1 / STEP); k = len(e) // per
     m = np.median(e[:k * per].reshape(k, per), 1)
     b = np.interp(np.arange(len(e)), (np.arange(k) + .5) * per, m)

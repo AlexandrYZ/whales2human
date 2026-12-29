@@ -24,4 +24,4 @@ for k, first in FIRST.items():
         q = rng.integers(0, len(x), len(x)); u, v = x[q], y[q]; f = abs(u[i] - u[j]) > 10
         if f.any(): M.append(np.median((v[j] - v[i])[f] / (u[j] - u[i])[f]))
     lo, hi = np.percentile(M, [2.5, 97.5])
-    print(f"{k}, {len(x)}, {x.min():.0f} to {x.max():.0f}, {m:.3f} ({lo:.3f} to {hi:.3f}), {-c / m:+.1f}, within 6 s of the line: {(abs(e) <= 6).sum()} of {len(e)}, others {' '.join(f'{v:+.0f}' for v in e if abs(v) > 6) or 'none'}, gap {np.median(a[:, 2]):.1f} ({a[:, 2].min():.1f} to {a[:, 2].max():.1f}), listens {LISTEN[k]:.1f}, {np.median(a[:, 2]) - LISTEN[k]:+.1f}, period {np.median(a[:, 3]):.5f}")
+    print(f"{k}, {len(x)}, {x.min():.0f} to {x.max():.0f}, {m:.3f} ({lo:.3f} to {hi:.3f}), {-c / m:+.1f}, within 6 s of the line: {(abs(e) <= 6).sum()} of {len(e)}, others {' '.join(f'{v:+.0f}' for v in e if abs(v) > 6) or 'none'}, gap {np.median(a[:, 2]):.1f} ({a[:, 2].min():.1f} to {a[:, 2].max():.1f}), listens {LISTEN[k]:.1f}, {np.median(a[:, 2]) - LISTEN[k]:+.1f}, period {np.median(a[:, 3]):.5f} ({a[:, 3].min():.5f} to {a[:, 3].max():.5f})")
