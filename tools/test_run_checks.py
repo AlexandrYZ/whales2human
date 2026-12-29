@@ -52,6 +52,7 @@ def main() -> None:
         "tools/test_recheck.py",
         "tools/test_relations.py",
         "tools/test_replays.py",
+        "tools/test_source_wear.py",
         "tools/test_who_was_asked.py",
     ):
         assert expected in ls.stdout, f"missing {expected} in {ls.stdout}"
