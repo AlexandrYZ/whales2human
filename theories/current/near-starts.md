@@ -23,6 +23,8 @@
 
 **Many of the later cases may be no codas.** If both rows must have a usual gap of 0.1 s or more, 8 cases stay in the first second and 4 of 12 in the next two. That is 4 times as many for each second (*p* .019 without any correction). But seconds 1 to 3 are then unusually empty: this rule leaves 9 pairs in the first second, 2.0 a second in seconds 1 to 3 and 5.7 a second in seconds 3 to 10. Against seconds 3 to 10 the first second has 1.6 times as many, not 4. We chose the rule after seeing the cases, so it is a lead and nothing more.
 
+**This lead has no control here.** We wanted to compare it with callers in clearly different directions, at least 8 degrees apart. With both rows clean only 10 later codas in 4 encounters are left, so that comparison was [stopped before any score](https://github.com/solucas1/whales2human/blob/468591a9464c8c9923628dc23bb4eb8126faed64/experiments/callers-apart/plan.md#8-outcome-29-december-2026-stopped-before-the-score).
+
 **On the tags off Dominica** the number is 3.58 (1.88 to 6.83) for 0.15 to 1 s against 1 to 3 s. In these bins we get 1.99 (0.80 to 4.14) with the planned correction, and 3.29 (1.40 to 7.35) with the one made after the score.
 
 ## Can the finder be trusted?
