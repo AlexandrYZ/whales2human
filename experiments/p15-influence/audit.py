@@ -90,8 +90,10 @@ def locate(receivers, delays):
     return valid[0]
 
 
-def score(nav, sender, pre, post, later=False, method="separate"):
-    def anchor(points, t):
+def score(nav, sender, pre, post, later=False, methods="SSS", positions=None):
+    def anchor(points, t, label):
+        block = {"A": 0, "E": 1, "M": 1, "L": 2, "first": 2, "last": 2}[label]
+        method = "joint" if methods[block] == "J" else "separate"
         ts = points[:, 0]
         lags = []
         for series in points[:, 1:].T:
@@ -101,23 +103,26 @@ def score(nav, sender, pre, post, later=False, method="separate"):
         for i, time in enumerate(t + np.array([0, *lags])):
             s = int(time)
             receivers.append(nav[s][i] + (time - s) * (nav[s + 1][i] - nav[s][i]))
-        return locate(np.array(receivers), np.array(lags)), np.array(lags)
+        position = locate(np.array(receivers), np.array(lags))
+        if positions is not None:
+            positions[label] = position
+        return position, np.array(lags)
 
     require(len(sender) >= 4, "sender count")
     for points in (pre, post):
         require(len(points) >= 5 and np.ptp(points[:, 0]) >= 15, "support")
-    a, da = anchor(sender, BUZZ)
-    m, dm = anchor(pre, T)
-    e, _ = anchor(pre, pre[0, 0])
+    a, da = anchor(sender, BUZZ, "A")
+    m, dm = anchor(pre, T, "M")
+    e, _ = anchor(pre, pre[0, 0], "E")
     mid = np.median(post[:, 0])
-    l, _ = anchor(post, mid)
+    late, _ = anchor(post, mid, "L")
     require(100 <= norm(a - m) <= 3000 and max(abs(da - dm)) >= .025, "separation")
     require(T - pre[0, 0] >= 15 and 20 <= mid - T <= 60, "timing")
     before = (m - e) / (T - pre[0, 0])
-    after = (l - m) / (mid - T)
+    after = (late - m) / (mid - T)
     if later:
         first, last = post[0, 0], post[-1, 0]
-        after = (anchor(post, last)[0] - anchor(post, first)[0]) / (last - first)
+        after = (anchor(post, last, "last")[0] - anchor(post, first, "first")[0]) / (last - first)
     require(max(norm(before), norm(after)) <= 4.5, "speed")
     axis = (a - m) / norm(a - m)
     return before @ axis, after @ axis, (after - before) @ axis
@@ -162,8 +167,8 @@ def main():
             print(f"{name} valid={len(values)} nonnegative={sum(values >= 0)} "
                   f"range=[{min(values):+.5f},{max(values):+.5f}]")
             if disputed is not None:
-                print("absolute shift >= disputed:", sum(abs(values-base[2]) >= abs(disputed-base[2])))
-    for label, options in [("later", dict(later=True)), ("joint", dict(method="joint"))]:
+                print("absolute shift >= disputed:", sum(abs(values - base[2]) >= abs(disputed - base[2])))
+    for label, options in [("later", dict(later=True)), ("joint", dict(methods="JJJ"))]:
         show(label + " intact", b, d, **options)
         show(label + " drop shared", clean, d, **options)
 
