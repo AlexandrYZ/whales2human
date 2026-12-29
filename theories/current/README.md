@@ -92,6 +92,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4436 · Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](softer-when-faster.md) · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436). 1.5 dB for half the time between clicks, by a plan, at 18 recorders. Next: recorders some kilometres apart that hear the same whale.
 
+[Paired path-length audit of T-4436](../../experiments/paired-echo-spreading/README.md) · @SeiOkami with Codex · [#4655](https://github.com/DenisSergeevitch/whales2human/pull/4655). The common slope was +0.99 dB before and +1.05 dB after geometric correction on 601 reused tracks. A +1° shift in arrival angles and removal of Blake Escarpment were inconclusive. Compare the same emissions at well-spaced receivers with independent range.
+
 [T-4485 · North of Cape Hatteras the density map is low in spring, when sperm whale clicks are detected most often](maps-when.md) · @lemonleks · [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485). The map knows where sperm whales click. When, it knows less well, and least in spring in the north. Next: new years of the same recorders.
 
 [T-4124 · Within-whale deepest listed click depth vs. final-click depth fraction (z_last / max_seg_z) in S429C](s429c-final-click-depth-fraction-vs-max-depth.md) · @kviz781 · [#4124](https://github.com/DenisSergeevitch/whales2human/pull/4124). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.3321`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test absolute cessation depth `z_last` vs. `max_dive_z` on continuous-pressure DTAGs with independent surface-to-surface dive boundaries.
