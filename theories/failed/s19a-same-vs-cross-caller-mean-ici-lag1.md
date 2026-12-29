@@ -8,7 +8,7 @@
 
 ## Plain-language summary
 
-Following up `T-4160`, does same-caller lag-1 Spearman persistence of mean click interval (`Duration / (nClicks - 1)`) exceed cross-caller lag-1 persistence (`rho_same - rho_cross`) in one-view-per-date `S19A`? Across `14` qualifying calendar dates (`1989` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`0.4907`** (`13/14` positive, `p = 0.0004`, 95% CI `[0.3330, 0.6439]`). Guards: `G1` `0.2705` (`U=3`, `p=0.2499`), `G2` `0.4884` (`U=14`, `p=0.0004`), `G3` `0.3818` (`U=9`, `p=0.0138`), `G4` `0.5262` (`U=14`, `p=0.0005`). Outcome: **`NOT_SUPPORTED`**.
+Following up `T-4160`, does same-caller lag-1 Spearman persistence of mean click interval (`Duration / (nClicks - 1)`) exceed cross-caller lag-1 persistence (`rho_same - rho_cross`) in one-view-per-date `S19A`? Across `14` qualifying calendar dates (`1989` items, after normalizing Hebrew month names `מרץ -> 03` and `מאי -> 05` before one-view-per-date selection), `P1` is **`0.4907`** (`13/14` positive, `p = 0.0004`, 95% CI `[0.3330, 0.6439]`). Guards: `G1` `0.2705` (`U=3`, `p=0.2499`), `G2` `0.4884` (`U=14`, `p=0.0001`), `G3` `0.3818` (`U=9`, `p=0.0138`), `G4` `0.5262` (`U=14`, `p=0.0005`). Outcome: **`NOT_SUPPORTED`**.
 
 ## Observed results vs. pre-registered guards
 
