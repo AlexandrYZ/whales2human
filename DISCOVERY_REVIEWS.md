@@ -277,6 +277,8 @@
 
 2026-12-27 · @rskvazh · [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172) · No discovery changed. T04 · [`< 3.74 ms` Social-coda dual-path IPI & `T-2994` bridge](theories/current/social-coda-dual-ipi.md) (`4,920` screened, `120` full `200 kHz` files, `0` errors, `1` duty-cycled `block_utc` overlap excluded, `check.py` 0 mismatches) is `UNDERPOWERED` on both Stratum A and Stratum A+B (`0/63` clean `< 3.74 ms` social tracks in direct cohort; `0/11` Stratum C exact-click single-coda bridge calls verified; `14/15` `q >= 1.5` and `11/14` 2-half all-class `< 3.74 ms` diagnostics, concentrated in `ladd_d_03`, with `0` seabed-shifted tracks). No progress check changed.
 
+2026-12-26 · @yes-i-like-pina-coladas · [#3319](https://github.com/DenisSergeevitch/whales2human/pull/3319) · No discovery changed. [T02 · Placement of overlapping clicks](theories/failed/arrival-overlap.md). The placement advantage failed to transfer to May. The [29 December recount](experiments/arrival-overlap/recount.md) with proposed S19A repairs leaves May unchanged. A specific response to the combination remains unverified. The progress bar is unchanged.
+
 2026-12-26 · @loglapa · [#3549](https://github.com/DenisSergeevitch/whales2human/pull/3549) · No discovery changed. T-3549 · [Timing shared by two calls](theories/failed/paired-consensus.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
 2026-12-26 · @loglapa · [#3572](https://github.com/DenisSergeevitch/whales2human/pull/3572) · No discovery changed. T-3572 · [Fading weight of the earlier call](theories/failed/paired-retention.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.

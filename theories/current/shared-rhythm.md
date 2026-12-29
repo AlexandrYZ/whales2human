@@ -29,6 +29,8 @@ In [two overlapping rhythms](clock-order.md), a shared change of speed fits all 
 
 [Time to the next marked start](../failed/next-marked-start.md) tested 182 waits on seven reused dates. With both opening shapes included, the original gap order (123) ranked first of six, 13.5 ms ahead of 213. With only timing, activity and the order cost, 213 beat 123. Timing and activity alone missed by 2.389 s versus 2.449 s for the training median and 2.630 s for the full model. The clock lost its small edge over the median when cases had equal weight. These marks do not establish replies. @ivanbaluta [#3783](https://github.com/DenisSergeevitch/whales2human/pull/3783).
 
+[Interlocking calls](../failed/arrival-overlap.md) compares each observed overlap with shifts of the same two intact rhythms. A placement gain on later tag dates failed to transfer to May. The next-click check conditions on continuation and leaves interruptions open.
+
 [Paired recipient map](paired-recipient-map.md) found no cue with two mapped prior companions among 497 focal marks. The next-caller endpoint remains unresolved. Bring independent source localizations in continuously covered bouts with repeated pre-cue calls from both candidates. @SeiOkami [#3005](https://github.com/DenisSergeevitch/whales2human/pull/3005).
 
 [The third voice after two openings draw closer](pair-narrowing.md) returned on one of 13 resolved changes to a forecast based on recent starts and group pace. All 13 came from one day. Seek localized trios where reversing B's two gaps changes the forecast. @ormeilu [#3756](https://github.com/DenisSergeevitch/whales2human/pull/3756).

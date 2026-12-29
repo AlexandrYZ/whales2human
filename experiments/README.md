@@ -257,6 +257,8 @@ Expect: `CHECK PASS (0 mismatches)`, `stratum_a_verdict = UNDERPOWERED`, `stratu
 [T-3781 · Passing the same depth twice](../theories/failed/depth-return.md) · [Plan](depth-return/plan.md) · [By date](depth-return/daily.csv). Run `python3 -I experiments/depth-return/returns.py` from the root and [repeat separately](depth-return/check.py). The upward difference across 405 returns falls short of the planned threshold.
 
 
+[T02 · Interlocking calls](../theories/failed/arrival-overlap.md) · [Plan, input versions and replay](arrival-overlap/README.md). Check 441 overlaps against admissible shifts and 423 next marks against the preceding pace.
+
 [T-3784 · Could it be the same whale?](track-gap/README.md) · [Plan](track-gap/plan.md) · [Scores](track-gap/result.txt). From the repository root, `python3 -I experiments/track-gap/check.py --pairs` exports the distance margin for each of the 3,081 original pairs. [One path](track-gap/example.py) can fit both summaries of a pair at under 2.44 m/s. [Follow-up checks](track-gap/review.md#replay) reproduce the 518 links lost under a rule using end estimates and the 5.589% and 0.019% minima under disjoint removals.
 <a id="second-click-lag"></a>
 
