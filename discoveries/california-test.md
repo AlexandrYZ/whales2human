@@ -85,6 +85,8 @@ An engine beats many times a second, but it wanders a little, so our check for t
 
 *How to read it: the last row is the strictest. It also throws away whales that clicked while a ship went by. At equal reliability it says +36, too.*
 
+15 half-minutes have too few sounds to be asked. They stay in the last row. Only the mended version has lines there, 10 of them confirmed. Without them, too, it is +34 (+.5 to +88). @vivogf [found this](https://github.com/DenisSergeevitch/whales2human/pull/5021#issuecomment-8194198534). The same comment looks only at the best line of each half-minute. Then no gain is left in about 4 of 100 draws without the ships, so this shorter list is good for listening but shows no sure gain in finding.
+
 Of the confirmed lines of the mended version 337 stand on the row and 53 half a step aside, where only chance puts them. So about 284 of 2,123 are beats, for version 3 about 38 of 953. The mended version is fooled more often because it hears fainter sounds.
 
 **Taking out** keeps its gain without the 16 recordings in which such lines gather: 45 of 100 loud clicks gone instead of 35, +10.3 (+3.4 to +17.1). If every recording goes that has even one such line, by chance or not, 33 are out, among them some of the best, and no gain is left (+.6, −3.3 to +4.5).
