@@ -564,6 +564,9 @@ Expect 4/9 and 9/12 graded, pair error 32.29867° and 69.07846°, site error 32.
 Check why excluding overlaps reverses the estimate across 647 pairs and why a fixed three-second comparison of 100 repeats remains inconclusive.
 
 
+[T-1362 · Two disputed starts](two-start-clocks/README.md) · [Plan](two-start-clocks/plan.md) · [Output](two-start-clocks/output.txt) · [Independent count](two-start-clocks/check.txt). On pinned S429C expect 56 and 21 earlier matches, one conflict and an April lead of 0.8297 s after one second of travel.
+
+
 [T-297 · Which side adds inward speed?](../theories/failed/which-side.md#replay) · [Plan](which-side/plan.md) · [Scores](which-side/output.txt). On the two April 1 tags expect 3/9 for the listener, 1/9 for the caller, 6/9 for history and 3/9 before the cue.
 
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
