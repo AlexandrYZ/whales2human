@@ -335,11 +335,11 @@ def render_theory(res: Dict[str, Any]) -> str:
         )
 
     lines: List[str] = [
-        "# T-NEW · Does the log terminal-gap ratio grow or shrink with click count (`n = 4..10`) across oceans?",
+        "# T-5003 · Does the log terminal-gap ratio grow or shrink with click count (`n = 4..10`) across oceans?",
         "",
         headline,
         "",
-        f"- **Owner:** @lebedevilya with Antigravity · **Date:** 2026-12-29 · **PR:** [NEW] · "
+        f"- **Owner:** @lebedevilya with Antigravity · **Date:** 2026-12-29 · **PR:** [#5003](https://github.com/DenisSergeevitch/whales2human/pull/5003) · "
         f"**Frozen plan:** [`plan.md`](../../experiments/terminal-gap-ratio-scaling/plan.md) (`{plan_short}` / `{plan_sha}`)",
         "- **Report & code:** [`report.md`](../../experiments/terminal-gap-ratio-scaling/report.md) · "
         "[`results.json`](../../experiments/terminal-gap-ratio-scaling/results.json) · "
