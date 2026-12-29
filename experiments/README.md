@@ -566,6 +566,12 @@ Expect 4/9 and 9/12 graded, pair error 32.29867° and 69.07846°, site error 32.
 Check why excluding overlaps reverses the estimate across 647 pairs and why a fixed three-second comparison of 100 repeats remains inconclusive.
 
 
+[T-1362 · Two disputed starts](two-start-clocks/README.md) · [Plan](two-start-clocks/plan.md) · [Output](two-start-clocks/output.txt) · [Independent count](two-start-clocks/check.txt). On pinned S429C expect 56 and 21 earlier matches, one conflict and an April lead of 0.8297 s after one second of travel.
+
+
+[T-3719 · Early neighbour](../theories/failed/early-neighbour.md) · [Replay and inputs](early-neighbour/README.md). Two short windows recovered 1/9 new pairs and accepted 4/9 drifting copies.
+
+
 [T-297 · Which side adds inward speed?](../theories/failed/which-side.md#replay) · [Plan](which-side/plan.md) · [Scores](which-side/output.txt). On the two April 1 tags expect 3/9 for the listener, 1/9 for the caller, 6/9 for history and 3/9 before the cue.
 
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
@@ -20685,6 +20691,12 @@ Run the [independent check](clan_depth_check.py) after the two corrected
 runs have verified the inputs. It rebuilds cases and both forecasts from
 those inputs without importing the scorer. Expect exclusions 2383, 2550,
 2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
+
+## T-3720 First sustained rise
+
+[Plan](trio-rise/plan.md) · [Sources, commands and results](../theories/failed/trio-rise.md#replay).
+On S148M and S160W expect 51 and 45 marked votes. The
+[recount](trio-rise/check.py) verifies all 429 forecasts.
 
 ## T-372 Trio activity
 
@@ -68755,4 +68767,30 @@ cmp beside.txt experiments/hour-early/beside.txt
 
 `changes.sh` runs 17 programs twice, side by side, in about a minute. [beside.py](hour-early/beside.py) counts how often a second tagged whale goes down beside the wearer's codas on the way down ([rule and result](hour-early/README.md#the-usual-share)). Fixed seeds, no manual step.
 
+
+## Slowdown against a counting rival in two other seas
+
+[Result](../theories/failed/slowdown-heldout.md) · [Plan](slowdown-heldout/plan.md) (committed before any fit and left as it was; its title and its list of earlier uses are [corrected on the result page](../theories/failed/slowdown-heldout.md#corrections-26-december-2026)) · [Recorded outputs](slowdown-heldout/outputs.md), also saved unedited as `.txt` files beside it. Put [S02](../SOURCES.md#s02-pacific-codas) `pacific_coda_data.csv` at the top of a data folder `D`, [S28V](../SOURCES.md#s28v-caribbean-repertoires) `rsos211737_si_002.xlsx` in `D/S28V` and [S782M](../SOURCES.md#s782m-mediterranean-dialects) `mediterranean_codas.csv` in `D/S782M`. Each script checks the three SHA-256 digests first.
+
+```sh
+python3 -I experiments/slowdown-heldout/score.py "$D"
+python3 -I experiments/slowdown-heldout/check.py "$D"
+python3 -I experiments/slowdown-heldout/diag.py "$D"   # post hoc, after the score
+python3 -I experiments/slowdown-heldout/check_posthoc.py "$D"   # post hoc, after review
+python3 -I experiments/slowdown-heldout/posthoc_split.py "$D"   # post hoc, after a second, independent review
+python3 -I experiments/slowdown-heldout/posthoc_regions.py "$D"   # post hoc, the same split by region
+```
+
+About a minute each. Expect `VERDICT (frozen rule): INCONCLUSIVE`, S28V 2019-20 gain `+0.03873` (CI `+0.01700` to `+0.06191`), S782M gain `-0.12389` (CI `-0.17745` to `-0.06867`), and the same numbers with `recount verdict: INCONCLUSIVE` from the recount. From `posthoc_split.py` expect, for S28V, `part at clicks with S = 0: +0.03523` and `S alone 0.502`; from `posthoc_regions.py`, `BAL 8%, HEL 92%`. Fixed seed 20261225, no manual step.
+
+## T-2023 · Does a coda reverse the expected order of departure?
+
+[Plan](leader-rest/plan.md) · [Results and inputs](leader-rest/README.md) · [Question](../theories/current/dive-order.md#can-a-call-overturn-the-expected-order). Python 3.12 with NumPy, SciPy and openpyxl. D holds photos.xlsx (S1645B), retag.csv (S19A) and the 19 S06 v2 MATs under S06/. Keep detailed output private.
+
+```sh
+python3 -I experiments/leader-rest/order.py "$D"
+python3 -I experiments/leader-rest/check.py "$D"
+```
+
+Expect 32 hits in 51 resolved forecasts across 15 winning crossings. A later scan found 18 switches in two bouts and no qualifying departure after a switch.
 

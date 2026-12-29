@@ -114,6 +114,8 @@ does not identify which peak came from the surface.
   A zero count with zero eligible comparisons cannot support a
   claim of good direction recovery.
 
+Additional [Norway comparison](norway.md) · [Plan](norway-plan.md) · [Offline replay](norway.py). No receiver at 1 m met the repeat criterion for the short gaps. All nine individual matches crossed the lower cutoff after small changes of filter.
+
 ## Map check and scope
 
 The authors' map code assigns C the mean northing of B. The actual
