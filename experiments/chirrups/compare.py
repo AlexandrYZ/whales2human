@@ -63,9 +63,28 @@ def share(rows, yes):
     return f"{u[:, 0].sum():.0f} of {len(rows)}, {x:.0%} ({max(0, low):.0%} to {min(1, high):.0%}), {len(u)} units. Every unit alike {np.mean(u[:, 0] / u[:, 1]):.0%}"
 
 
+def alike(rows, yes):
+    """the same share with every encounter or tag counted once"""
+    n = defaultdict(list)
+    for r in rows:
+        n[r["unit"]].append(yes(r))
+    u = np.array([np.mean(v) for v in n.values()])
+    many = u[np.random.default_rng(1).integers(len(u), size=(20000, len(u)))].mean(1)
+    wide = float(cover.factor(np.ones(len(u))))
+    low, high = (u.mean() + wide * (np.quantile(many, q) - u.mean()) for q in (.025, .975))
+    return f"{u.mean():.0%} ({max(0, low):.0%} to {min(1, high):.0%})"
+
+
 pace = lambda r: float(np.median(r["g"][2:8]))                       # ms, gaps 3 to 8
 turn = lambda r: float(np.median(r["g"][-6:])) / pace(r)             # the pace in the last six gaps that we look at, by that
 even = lambda r: 1 / EVEN <= turn(r) <= EVEN
+
+
+def steady(r):
+    """The pace at four places, from gaps 3 to 8 to the last six that we read, with even steps between them, as @vivogf asked: all within the same factor of the first"""
+    at = [int(2 + i * (len(r["g"]) - 8) / 3) for i in range(4)]
+    p = np.array([np.median(r["g"][a:a + 6]) for a in at]) / pace(r)
+    return bool((p >= 1 / EVEN).all() and (p <= EVEN).all())
 
 
 def wander(g):
@@ -111,12 +130,27 @@ def main(clall, s01, s02):
     big = max({r["unit"] for r in seas["Pacific Islands"]}, key=lambda e: sum(r["unit"] == e and r["n"] >= LONG for r in seas["Pacific Islands"]))
     q = [r for r in seas["Pacific Islands"] if r["n"] >= LONG]
     print(f"   Pacific Islands without encounter {big}, {sum(r['unit'] == big for r in q)} rows, {np.mean([even(r) for r in q if r['unit'] == big]):.0%} of them even: {share([r for r in q if r['unit'] != big], even)}")
+    print("\n   THE PACE AT FOUR PLACES, all within that factor of the first. Counted after the review of @vivogf")
+    for low, high in ((LONG, 60), (61, 120), (61, 10 ** 6)):
+        for name in ("Gulf of Mexico", "Pacific Islands", "hunting rows of tagged whales (S429C)"):
+            q = [r for r in sets[name] if low <= r["n"] <= high]
+            print((f"   four places, rows of {low} clicks and more, {name}: " if high > 10 ** 5 else f"   four places, rows of {low} to {high} clicks, {name}: ") + f"{sum(map(steady, q))} of {len(q)}, {np.mean([steady(r) for r in q]):.0%}, the middle row with {np.median([r['n'] for r in q]):.0f} clicks. Every unit alike {alike(q, steady)}, {len({r['unit'] for r in q})} units")
+    q = [r for r in seas["Gulf of Mexico"] if r["n"] >= LONG]
+    big = Counter(r["unit"] for r in q).most_common(1)[0]
+    print(f"   Of the {len(q)} rows of {LONG} clicks and more in the Gulf {sum(map(steady, q))} have about one pace at four places. Encounter {big[0]} has {big[1]} of the rows and {sum(steady(r) for r in q if r['unit'] == big[0])} of these")
+    print("\n   VERY LONG ROWS. How many rows of 61 clicks and more are there beside those of 36 to 60?")
+    for name in ("Gulf of Mexico", "Pacific Islands", "hunting rows of tagged whales (S429C)"):
+        q = [r["n"] for r in sets[name] if r["n"] >= LONG]
+        print(f"   {name}: {sum(n > 60 for n in q)} and {sum(n <= 60 for n in q)}")
+    h, few = [r for r in sets["hunting rows of tagged whales (S429C)"] if r["n"] >= LONG], sum(r["n"] > 60 for r in seas["Gulf of Mexico"])
+    part = np.mean([r["n"] <= 60 for r in h])
+    print(f"   If all {few} of the Gulf were hunts as long as those on the tags, {few * part / (1 - part):.0f} of the others would be, too, together {few / (1 - part) / sum(r['n'] >= LONG for r in seas['Gulf of Mexico']):.0%} of all rows of {LONG} clicks and more. Among the hunting rows {share(h, lambda r: r['n'] <= 60)} have 36 to 60 clicks")
     print("\n   How much does the pace wander within a row? The widest by the narrowest middle one of seven gaps in a row. And do the gaps go short, long, short, long? Three of four steps or more turn round, and the odd and the even gaps differ by a factor of 1.15 or more")
     rng = np.random.default_rng(1)
-    for name in ("Gulf of Mexico", "Pacific Islands", "hunting rows of tagged whales (S429C)"):
-        q = [r for r in sets[name] if r["n"] >= LONG]
+    for name, high in [(name, high) for high in (60, 10 ** 6) for name in ("Gulf of Mexico", "Pacific Islands", "hunting rows of tagged whales (S429C)")]:
+        q = [r for r in sets[name] if LONG <= r["n"] <= high]
         pairs, mixed = np.array([paired(r["g"]) for r in q]), sum(paired(rng.permutation(r["g"])) for r in q)
-        print(f"   {name}: {np.median([wander(r['g']) for r in q]):.2f} in the middle row of {len(q)}. Short, long, short, long: {pairs.sum()}, with the gaps of each row shuffled {mixed}. Without these rows {np.mean([even(r) for r, x in zip(q, pairs) if not x]):.0%} are even")
+        print(f"   {name}, rows of {LONG} " + ("clicks and more" if high > 60 else "to 60 clicks") + f": {np.median([wander(r['g']) for r in q]):.2f} in the middle row of {len(q)}. Short, long, short, long: {pairs.sum()}, with the gaps of each row shuffled {mixed}. Without these rows {np.mean([even(r) for r, x in zip(q, pairs) if not x]):.0%} are even")
     print("\n   The gap at a click, by the pace at the start, the middle one of rows of more than 100 clicks")
     at = 10, 20, 30, 45, 60, 90
     for name in ("Gulf of Mexico", "hunting rows of tagged whales (S429C)"):
@@ -130,13 +164,15 @@ def main(clall, s01, s02):
         q = [r["g"] for r in q if r["n"] >= 26]
         print(f"   {name}, {len(q)} rows of 26 clicks and more, from the first gap on: " + " ".join(f"{np.median([g[k] for g in q]):.0f}" for k in range(16)))
 
-    print("\n4. HOW DO THEY FOLLOW EACH OTHER? The end of a row is put at its last click if the unread gaps were as wide as the others. They are often wider, so the rows end later and overlap more often")
+    print("\n4. HOW DO THEY FOLLOW EACH OTHER? The end of a row is put at its last click if the unread gaps were as wide as the others. This is an estimate")
     for name, q in seas.items():
         places = defaultdict(list)
         for r in q:
-            places[r["place"]].append((r["start"], r["start"] + (r["n"] - 1) * float(np.median(r["g"])) / 1e3))
-        w = np.array([b[0] - a[1] for v in places.values() for a, b in zip(sorted(v), sorted(v)[1:])])
-        print(f"   {name}: {len(places)} stretches of four minutes with rows, up to {max(map(len, places.values()))} rows in one. To the next row {np.median(w[w > 0]):.1f} s in the middle. At least {np.mean(w < 0):.0%} of the rows begin before the one before them is over")
+            places[r["place"]].append(r)
+        pairs = [(a, b) for v in places.values() for v in [sorted(v, key=lambda r: r["start"])] for a, b in zip(v, v[1:])]
+        w = np.array([b["start"] - a["start"] - (a["n"] - 1) * float(np.median(a["g"])) / 1e3 for a, b in pairs])
+        sure = sum(1e3 * (b["start"] - a["start"]) < a["g"].sum() - .05 * len(a["g"]) - .1 for a, b in pairs)
+        print(f"   {name}: {len(places)} stretches of four minutes with rows, up to {max(map(len, places.values()))} rows in one. To the next row {np.median(w[w > 0]):.1f} s in the middle. By this estimate {sum(w < 0)} of {len(pairs)} rows, {np.mean(w < 0):.0%}, begin before the one before them is over. For {sure} it is sure from the gaps that we read")
     print("\n5. DO LONGER ROWS RUN QUICKER? Rank correlation of clicks and gap. Weilgart 1990, p. 86: r = -0.30")
     rank = lambda v: np.argsort(np.argsort(v))
     for name, q in sets.items():
