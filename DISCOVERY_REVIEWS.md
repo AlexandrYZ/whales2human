@@ -1572,6 +1572,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @weals-theater · [#3462](https://github.com/DenisSergeevitch/whales2human/pull/3462) · No discovery changed. [Can dependence alone change who goes next?](theories/current/race-ranks.md). The construction fits known local-role counts on reused dates. Neither a response nor a new progress check follows.
 
+2026-12-29 · @vivogf · [#4985](https://github.com/DenisSergeevitch/whales2human/pull/4985) · No discovery changed. [T-3462 per file](theories/current/recording-ranks.md) limits an expected count on existing annotations, with no new listener evidence.
+
 2026-12-24 · @SeiOkami · [#2520](https://github.com/DenisSergeevitch/whales2human/pull/2520) · No discovery changed. [Early fluking during active and silent sonar passes](theories/failed/sonar-fluke-onset.md) did not meet the registered onset or lead criteria. The movement benchmark is exploratory and uses previously analyzed sonar encounters.
 
 *Reviewed 2026-12-22 in [#1771](https://github.com/DenisSergeevitch/whales2human/pull/1771) by @maxtre16. No discovery changed. The [fixed opening update](theories/failed/role-delta.md) lost to repetition even with cue intervals from another annotation of the same encounters. The progress bar is unchanged.*
