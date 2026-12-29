@@ -1865,3 +1865,5 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 [T-4487 · How far to move a vertical forecast](buzz-direction-bound.md) · A small adjustment helped on two reused pairs. Cue specificity remains open.
 
 [T-4549 · How many same-source lags settle excess switching?](lag-budget.md) For four roles with known shares and the recovered spectrum, true distances one and two suffice for the expected contrast at every block length.
+[T-4554 · Hidden and omitted marks](shared-denominator.md) Timing raises the minimum loss of pair agreements needed to make six recovery differences small from three to nine on a single date.
+

@@ -76,6 +76,8 @@
 
 2026-12-28 · @weals-theater · [#4399](https://github.com/DenisSergeevitch/whales2human/pull/4399) · [T-4399](experiments/hidden-share/README.md) · No discovery changed. The [threshold](experiments/hidden-share/proof.md) and [sample cost](experiments/hidden-share/power.md) concern constructed observation models. No caller, listener or field prevalence was identified.
 
+2026-12-29 · @weals-theater · [#4554](https://github.com/DenisSergeevitch/whales2human/pull/4554) · [T-4554](experiments/shared-denominator/README.md) · No discovery changed. Recovery differences are conditional on alignment and the absence of false marks. One Dominica date supplies all three triples. The looser allowance gives no observed omission at the optimum. No new source, listener or behavioral inference.
+
 2026-12-28 · @weals-theater · [#4402](https://github.com/DenisSergeevitch/whales2human/pull/4402) · [T-4402](experiments/turn-edges/README.md) · No discovery changed. The prediction that most comparisons cancel failed. The remaining exact bounds concern fixed scoring rules and recorded roles. They do not test whether one whale answered another.
 
 2026-12-28 · @weals-theater · [#4404](https://github.com/DenisSergeevitch/whales2human/pull/4404) · [T-4404](experiments/echo-route/README.md) · No discovery changed. The selected Gulf contrast does not require multiple contributors under these assignment rules. No individual trajectory, source count or response established.
