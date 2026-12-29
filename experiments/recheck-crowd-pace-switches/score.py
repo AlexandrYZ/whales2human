@@ -23,13 +23,13 @@ DIRECTIONS = ("gain", "loss")
 MARGIN = -math.log(0.979)
 
 
-def git_blob(path):
-    return subprocess.check_output(["git", "show", f"{PIN}:{path}"])
+def git_blob(path, revision=PIN):
+    return subprocess.check_output(["git", "show", f"{revision}:{path}"])
 
 
 def inputs():
     manifest = {}
-    for line in git_blob("experiments/competing-neighbours/inputs.sha256").decode().splitlines():
+    for line in git_blob("experiments/competing-neighbours/inputs.sha256", "6c9f82c3829cba7495a9a3fd31b5f87b5e2a8f32").decode().splitlines():
         digest, path = line.split()
         manifest[path] = digest
 
