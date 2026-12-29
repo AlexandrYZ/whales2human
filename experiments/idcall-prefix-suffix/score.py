@@ -169,7 +169,9 @@ def save_misses(path, cells, components, signs):
         writer = csv.writer(stream)
         writer.writerow(("date", "stretched_row", "other_row", "pair_score"))
         for (date, _), rows in cells.items():
-            sign = signs.get(components[date], 0)
+            if components[date] not in signs:
+                continue
+            sign = signs[components[date]]
             negatives = [(line, span) for line, span, flag in rows if not flag]
             for line, span, flag in rows:
                 if flag:

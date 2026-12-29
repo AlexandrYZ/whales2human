@@ -104,8 +104,12 @@ def recount(path):
     positives = sum(flag for _, flag in calls)
     n_days = len({day for day, _ in cells})
     print(f"Calls {len(calls)}, stretched {positives}, strata {len(cells)}, dates {n_days}")
+    pairs = sum(sum(flag for _, flag in rows) * sum(not flag for _, flag in rows)
+                for rows in cells.values())
     if n_days < 6 or len(scores) < 5:
-        print("Coverage gap")
+        components = len({blocks[day] for day, _ in cells})
+        pooled = f"{float(pairwise(calls)):.6f}" if calls else "unavailable"
+        print(f"Coverage gap. Components {components}, pairs {pairs}, pooled increasing {pooled}")
         return
     observed = mean(scores.values())
     pooled = pairwise(calls)
@@ -124,8 +128,6 @@ def recount(path):
             numerator = sum(rank for index, rank in zip(order, ranks) if labels[index])
             shuffle[key] = F(numerator - count * (count + 1), 2 * count * (len(labels) - count))
         extremes += mean(evaluate(shuffle, blocks).values()) >= observed
-    pairs = sum(sum(flag for _, flag in rows) * sum(not flag for _, flag in rows)
-                for rows in cells.values())
     print(f"Components {len(scores)}, pairs {pairs}, held {float(observed):.6f}, "
           f"pooled increasing {float(pooled):.6f}, tail {(1 + extremes)/1000:.3f}")
     print(f"Omission range {float(min(omissions)):.6f} to {float(max(omissions)):.6f}")
