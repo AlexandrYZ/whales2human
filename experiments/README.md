@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-4515 · Strictly causal 6-channel S08 test of W01](../theories/current/s08-causal-6ch-w01.md) ([#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515)) · [Plan](s08-causal-6ch-w01/plan.md) · [Replay](s08-causal-6ch-w01/README.md) · [Results](s08-causal-6ch-w01/results.txt). Run `python3 -I experiments/s08-causal-6ch-w01/recount.py` offline (`ALL CHECKS PASS`; `5` eligible trains in `Stratum A`, `0` in `Stratum B`, `0` matched peers, Gate 0 `UNDERPOWERED`).
+
 [T-4383 · Two Cabrera releases](paired-release-check/README.md) · [Plan](paired-release-check/plan.md). Run `python3 -I experiments/paired-release-check/check.py` with network access. Expect 6,147 FLAC fingerprint matches, no shared basenames and five flagged endpoint discrepancies.
 
 [T-4019 · Unknown-count coda repair](../theories/failed/coda-unknown-corruption.md) · [Frozen plan](coda-unknown-corruption/plan.md) · [Replay and exact counts](coda-unknown-corruption/README.md) · [Review plan](coda-unknown-corruption/review-plan.md) · [120-panel mechanism audit](coda-unknown-corruption/mechanism-report.md). The primary gate fails; compare oracle restrictions, five template banks and independent checks.
@@ -199,6 +201,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3814 · Can the right deadline rescue a return forecast?](return-horizon/README.md) · [Result](../theories/failed/return-horizon.md) · [Bounds](return-horizon/bounds.md). The best common blend of five forecasts gained less than 0.004453 across four groups on the full roster. [Score deletions](return-horizon/bounds.md#score-deletions) include the clip that reverses the comparison to wearer history. Includes May insertion and role checks.
 
 [T-3507 · First vs. final interval variability in regular (`even`) codas (`S02`, `S01`, `S782M`, `S19A`)](cross-ocean-even-coda-first-vs-last-var/plan.md) · [`score.py`](cross-ocean-even-coda-first-vs-last-var/score.py) · [`check.py`](cross-ocean-even-coda-first-vs-last-var/check.py) · [Report](../theories/failed/cross-ocean-even-coda-first-vs-last-var.md).
+
+[T-4514 · One reflected trajectory](shared-track/README.md) · [Plan](shared-track/plan.md) · [Proof](shared-track/proof.md) · [#4514](https://github.com/DenisSergeevitch/whales2human/pull/4514). Synthetic position checks with bounded acceleration.
 
 [T-3513 · Phrase-final lengthening in regular (`even`) codas (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-final-lengthening/plan.md) · [`score.py`](cross-ocean-coda-final-lengthening/score.py) · [`check.py`](cross-ocean-coda-final-lengthening/check.py) · [Report](../theories/failed/cross-ocean-coda-final-lengthening.md).
 

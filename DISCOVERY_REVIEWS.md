@@ -5,6 +5,9 @@
 # Discovery review history
 2026-12-29 · @solucas1 with Claude Code · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · No discovery changed and the progress bar is unchanged. [T-NEW](theories/current/near-starts.md) tells two whales side by side at Blake Escarpment apart by their pulse spacing and asks if their codas start together: undetermined, 8 cells in the first second and 12 in the next two.
 
+*Reviewed 2026-12-28 in [#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515) by @kirill-developer with Antigravity. No discovery changed and the progress bar is unchanged (`Hear 3/4`, `Pattern 3/4`). [T-4515 · Strictly causal 6-channel S08 test of W01](theories/current/s08-causal-6ch-w01.md) passed `DEV` calibration (`v2` after review fixes for click-9 probing and Reader 2 own-trigger `1.00 s` coverage/audit: `6/6` truncation, `91.6% / 98.14%` recovery, null `-0.0685 / -0.1643`; `v1` `-0.1905 / -0.1643`) and scanned `556` untouched `S08` minutes (`43,661` detected 6-ch clicks, `18` `field_encounters`), but failed Gate 0 (`UNDERPOWERED`: `5` eligible trains in `Stratum A` with `r1 = 2/4`, `r2 = 2/5`, `0` matched peers; `0` in `Stratum B`). Cross-check with [T-1539](experiments/hawaii-codas-card.md) confirmed only `1` W01 rapid opening in the same `556` minutes. Independent stdlib `recount.py` passed (`ALL CHECKS PASS`).*
+
+
 *Reviewed 2026-12-27 in [#3978](https://github.com/DenisSergeevitch/whales2human/pull/3978) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. [Interior-click compactness after the longer gap](theories/current/interior-click-compactness.md) had 11 of 30 required acoustic pairs. A post hoc annotation audit gave 28 greedy pairs and a maximum of 32 before sound screens. One channel missed null calibration tolerance and the broader model lost to the baseline. The S04 comparison remains unmeasured.*
 
 2026-12-27 · @codeproger · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944) · No discovery changed and the progress bar is unchanged. T-3944 looks into the sound before 1,272 moments at which a sperm whale becomes audible at one recorder. [Before about half of them a faint train is already there](theories/current/already-clicking.md), by our counts more than half of them the same whale. That agrees with [T-2069](theories/failed/start-stop.md), which had said that most starts are turns. A [planned gate](experiments/turn-to-starter/gate.md) failed, so whether hunting whales turn towards one that begins was not tested. T-1760 and T-3175 do not rest on such beginnings. Exploratory, stage `SENDER`.
@@ -95,6 +98,8 @@
 
 2026-12-27 · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) · No discovery changed and the progress bar is unchanged. T-3830 asks who makes the double click of [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). [In the summer of 2018](theories/current/virginia-summer.md) it sounds on most nights (15 of the 24 that the plan counts), not on every one, and we did not find it by day. The first program departed from the plan in two points and gave 17, [corrected after the review](experiments/virginia-summer/plan.md#correction-27-december-2026-after-the-score). [The gap between its two beats follows the temperature at the sea floor](theories/current/virginia-warmth.md), an idea of @crimeacs. From it we [foretold the gap of a summer in which nobody had looked at it](theories/current/virginia-warmth.md#the-forecast-for-the-summer-of-2018): the change per degree came true, the level missed by 2.1%, 2% was allowed. The link with the temperature speaks against a sperm whale, and no result names the animal. Exploratory, stage `SENDER`.
 
+2026-12-28 · @weals-theater · [#4514](https://github.com/DenisSergeevitch/whales2human/pull/4514) · [T-4514](experiments/shared-track/README.md) · No discovery changed. A common plane can pass every triple yet violate a velocity constraint. The examples are artificial and the motion bound must be justified separately.
+
 2026-12-27 · @SeiOkami with Codex · [#3963](https://github.com/DenisSergeevitch/whales2human/pull/3963) · No discovery changed. [Timing-adjusted first marks](theories/current/first-mark-timing-adjustment.md) show higher mean loss with the same-date correction, while the interval still allows the registered useful gain.
 
 2026-12-28 · @weals-theater · [#4444](https://github.com/DenisSergeevitch/whales2human/pull/4444) · [T-4444](experiments/gap-triad/README.md) · No discovery changed. Algebraic identification with three conditionally independent searches gives no evidence that recordings satisfy the conditions or that calls elicit a response.
@@ -102,6 +107,8 @@
 2026-12-28 · @weals-theater · [#4421](https://github.com/DenisSergeevitch/whales2human/pull/4421) · [T-4421](experiments/random-reviews/README.md) · No discovery changed. The [moment threshold](experiments/random-reviews/proof.md), [calibration check](experiments/random-reviews/calibration.md) and [decision bounds](experiments/random-reviews/decision.md) require hypothetical votes. No actual gap, listener or response resolved.
 
 2026-12-27 · @loglapa · [#3829](https://github.com/DenisSergeevitch/whales2human/pull/3829) · No discovery changed. T-3829 · [Later source disputes](theories/failed/prefix-veto.md) changed a training sample.
+
+2026-12-28 · @weals-theater · [#4516](https://github.com/DenisSergeevitch/whales2human/pull/4516) · [T-4516](experiments/pulse-loss/README.md) · No discovery changed. A pulse-loss bound on reused links assumes one moving source per train, direct paths and strictly increasing lists. It establishes no biological identity or listener response.
 
 2026-12-27 · @SeiOkami with Codex · [#3964](https://github.com/DenisSergeevitch/whales2human/pull/3964) · No discovery changed and the progress bar is unchanged. [T-3964 · Faster clicking during a pursuit and vertical braking](theories/current/own-buzz-braking.md) found zero sustained reversals in 776 covered windows. The one-second cue did not beat recent speed.
 
@@ -164,6 +171,8 @@
 2026-12-27 · @loglapa · [#3611](https://github.com/DenisSergeevitch/whales2human/pull/3611) · No discovery changed. T-3611 · [Placement of intervening clicks](theories/failed/paired-lateweight.md) lost to counting starts on reused dates. No progress check changed.
 
 2026-12-27 · @loglapa · [#3622](https://github.com/DenisSergeevitch/whales2human/pull/3622) · No discovery changed. T-3622 · [Spacing of intervening clicks](theories/failed/paired-gapbalance.md) lost to counting starts on reused dates. No progress check changed.
+
+2026-12-28 · @eugeneasib with OpenAI Codex · [#4517](https://github.com/DenisSergeevitch/whales2human/pull/4517) · No discovery changed. T-4517 · [Encounter guide audit](tools/registry-audit.md) · 76 views vs 71 documented, 27 S06 vs 22. Five additions in #3176 reused existing dates. All 17 groups retained their state. Documentation and test correction only. Date grouping does not establish independence. No progress check changed.
 
 2026-12-27 · @loglapa · [#3636](https://github.com/DenisSergeevitch/whales2human/pull/3636) · No discovery changed. T-3636 · [Intervening call boundaries](theories/failed/paired-rowreset.md) lost to counting starts on reused dates. No progress check changed.
 

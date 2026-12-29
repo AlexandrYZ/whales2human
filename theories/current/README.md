@@ -63,6 +63,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4057 · After a companion's coda, does the listener close the depth gap?](companion-coda-depth.md) On four spent Dominica pairs, 12 companion Focal codas had both whales at least 5 m deep and at least 10 m apart. None had 8 matched quiet controls. The floor asked for 20 scored cues. New paired dates with frequent like moments are needed.
 
+[T-4515 · Strictly causal 6-channel S08 test of W01](s08-causal-6ch-w01.md) · @kirill-developer · [#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515). Pre-registered strictly causal 3-hydrophone bearing-locked test across `556` untouched `S08` minutes (`43,661` detected 6-ch clicks, `18` encounters; `v2` `DEV` calibration passed: `6/6` truncation, `91.6% / 98.1%` recovery, null `-0.0685 / -0.1643`). Gate 0 `UNDERPOWERED`: `5` eligible trains in `Stratum A` (`r1` `2/4`, `r2` `2/5`, `0` matched peers), `0` in `Stratum B` (`T-1539` confirms only `1` W01 opening inside the `556` min). Seek fresh multi-channel rapid-coda arrays outside Hawaii.
+
 [T-3972 · Can two recorders rescue a seven-click test?](timing-curvature.md) Compare the two halves across independently picked recordings of the same call. The halves share one click.
 
 [T-3922 · A Gulf tag recorded a played coda](gulf-playback.md) 65 reported dives, 14 unbracketed runs. Two date codes fit only by extending beyond the listed clicks. No bracketed fit. Look for the dated stimulus and aligned audio, then compare ordinary surfacings.
@@ -83,6 +85,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3791 · What one recorder can say about a whale from its echoes](echo-forensics.md) Exploratory tool. An echo alone gives neither depth nor distance, and on a tag it gives the depth only if the tagged whale calls. Repeat the depth rule on another tagged whale.
 [T-3895 · One clock per tag in a shifted comparison](clock-couplings.md) Eight dates, 22 directions. With independent dates, simultaneous pace SD rose from .216 to .332–.340. Later change SD fell from .245 to .206–.214. Prespecify the joint controls on new synchronized tags.
+
+[T-4516 · Can pulse loss be independently verified?](pulse-loss.md) Under direct propagation even equally long lists can require losses on both sides. Verify on independently localized trains. · [@weals-theater · #4516](https://github.com/DenisSergeevitch/whales2human/pull/4516)
 
 [T-4497 · Which labeling mistake matters with three roles?](three-roles.md) · A small error can reverse the expected shuffle sign even with visible misses. Under exact calibration a selected off-diagonal probability fixes the chain. · [@weals-theater · #4497](https://github.com/DenisSergeevitch/whales2human/pull/4497)
 
@@ -439,6 +443,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3214 · A pressure dip and recovery during descent](descent-pause-resumption.md) found earlier same-excursion comparisons for 13 of 43 eligible marked openings. Six pairs supported the placebo. Seek better-covered pressure and independently assigned arrivals.
 
 [Pauses underway before the opening](pause-age.md) yielded one match at the same pause age and no recoveries on either side. Require histories within continuous recording coverage.
+
+[T-4514 · One reflected trajectory](shared-track.md) · @weals-theater · [#4514](https://github.com/DenisSergeevitch/whales2human/pull/4514). Four measurements can rule out a fixed reflection that passes every triple.
 
 [T-3422 · Testing an early BLE AMAR384 north on the next recording](ble-departure-heading.md) · @eugeneasib · [#3422](https://github.com/DenisSergeevitch/whales2human/pull/3422). 45 calibration blocks gave a test median error of 0.87° on 107 blocks. The earlier published north did even better at 0.38°. Large centre or tilt changes can reverse the pass. Repeat the heading check on another approach with measured source and receiver positions.
 
