@@ -24675,6 +24675,8 @@ Expect 22,370 FLAC and 639 WAV files, two files with the value 192 throughout, a
 
 ## Slow clicks and hunting whales
 
+[T-3626 · Same bearings, opposite range changes](slow-bearing-range-witness/README.md) · [Plan](slow-bearing-range-witness/plan.md). Run `python -I experiments/slow-bearing-range-witness/check.py` from the repository root. Expect opposed horizontal paths on 169/175 eligible pairs while keeping the four measured bearings fixed.
+
 [T-3626 · Does the steering test see a turn after the first click?](steering-onset/README.md) · [Plan](steering-onset/plan.md) · [Result](../theories/current/steering-onset.md). Replay eight derived tables. At 20% assignment expect 253 vs 108 positive intervals in 300 trials, 1,580 vs 625 detections with both criteria in 2,000 trials and 56 pairs with opposite changes at the same score. [Later fits](steering-onset/after-plan.md) give −0.002 on 195 pairs. [Matched targets](steering-onset/cross-plan.md) test the dependence on units.
 
 [T-2038 · Can a simulated pause remove its own evidence?](slow-silence-selection/README.md#replay) · [Plan](slow-silence-selection/plan.md). Recheck the 30-click minimum in the shift simulation. Expect 905 detections per 1,000 trials before selection and 897 after. [Post-review replay](slow-silence-selection/marks.md#reproduce-the-review-check) with T-2986 individual marks gives 893 for a minute and 779 for silence to file end.
